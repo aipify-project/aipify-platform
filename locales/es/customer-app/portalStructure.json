@@ -7375,7 +7375,13 @@
         "appearancePreviewBrandingLabel": "Marca",
         "appearancePreviewOn": "Activado",
         "appearancePreviewOff": "Desactivado",
-        "appearancePreviewEmpty": "Sin definir"
+        "appearancePreviewEmpty": "Sin definir",
+        "appearanceEditorSave": "Guardar apariencia",
+        "appearanceEditorReload": "Recargar",
+        "appearanceEditorSaving": "Guardando…",
+        "appearanceEditorSaved": "Guardado",
+        "appearanceEditorError": "Aipify no pudo guardar la apariencia. No se cambió nada.",
+        "appearanceEditorWelcomePlaceholder": "Mensaje de bienvenida opcional"
       },
       "bedrift": {
         "dashboardTitle": "Resumen de Buddy Business",
