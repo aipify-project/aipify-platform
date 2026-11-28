@@ -11,18 +11,24 @@ export const KOMPIS_WEB_SALES_CANONICAL_URL = "https://aipify.ai/";
  * Cookie/UI locale sites share one indexable URL.
  * Reciprocal hreflang points each language tag + x-default at the same canonical.
  */
-export const KOMPIS_WEB_SALES_HREFLANG: NonNullable<
-  NonNullable<Metadata["alternates"]>["languages"]
-> = {
-  en: KOMPIS_WEB_SALES_CANONICAL_URL,
-  no: KOMPIS_WEB_SALES_CANONICAL_URL,
-  sv: KOMPIS_WEB_SALES_CANONICAL_URL,
-  da: KOMPIS_WEB_SALES_CANONICAL_URL,
-  pl: KOMPIS_WEB_SALES_CANONICAL_URL,
-  uk: KOMPIS_WEB_SALES_CANONICAL_URL,
-  es: KOMPIS_WEB_SALES_CANONICAL_URL,
-  "x-default": KOMPIS_WEB_SALES_CANONICAL_URL,
-};
+export function buildPublicCookieLocaleLanguages(
+  canonicalUrl: string,
+): NonNullable<NonNullable<Metadata["alternates"]>["languages"]> {
+  return {
+    en: canonicalUrl,
+    no: canonicalUrl,
+    sv: canonicalUrl,
+    da: canonicalUrl,
+    pl: canonicalUrl,
+    uk: canonicalUrl,
+    es: canonicalUrl,
+    "x-default": canonicalUrl,
+  };
+}
+
+export const KOMPIS_WEB_SALES_HREFLANG = buildPublicCookieLocaleLanguages(
+  KOMPIS_WEB_SALES_CANONICAL_URL,
+);
 
 /**
  * @deprecated Prefer `kompisWebSalesBrowserTitle(locale)`.
