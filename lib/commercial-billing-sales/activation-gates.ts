@@ -11,6 +11,7 @@
  */
 
 import {
+  COMMERCIAL_BILLING_APPLY_EVIDENCE,
   COMMERCIAL_BILLING_SALES_MASTER,
   COMMERCIAL_BILLING_SQL_CANDIDATES,
   COMMERCIAL_OPEN_OWNER_APPROVALS,
@@ -21,10 +22,18 @@ import {
 export type ActivationReadiness = {
   /** Fact: foundation SQL applied on Staging (version 20261128201827). */
   stagingFoundationApplied: boolean;
-  /** Fact: foundation SQL applied on Production. */
+  /** Fact: foundation SQL applied on Production (version 20261128213429). */
   productionFoundationApplied: boolean;
-  /** Fact: get_sales_partner_program_license_snapshot callable (any environment under evaluation). */
+  /**
+   * Fact: get_sales_partner_program_license_snapshot is INSTALLED on Staging (not Production, not
+   * executable by anyone yet). Environment-specific: never read this as "Production has the snapshot"
+   * — use productionSnapshotRpcAvailable for that, or resolveActivationReadinessForEnvironment().
+   */
   snapshotRpcAvailable: boolean;
+  /** Fact: snapshot RPC installed on Production. NOT applied (separate owner YES). */
+  productionSnapshotRpcAvailable: boolean;
+  /** Fact: EXECUTE on the snapshot RPC granted to any role (service-side matrix). NOT granted anywhere. */
+  snapshotRpcExecuteGranted: boolean;
   /** Writer: Stripe live objects / secrets. */
   stripeLive: boolean;
   /** Writer: live Checkout Session creation. */
@@ -43,6 +52,8 @@ export const ACTIVATION_FACT_KEYS = [
   "stagingFoundationApplied",
   "productionFoundationApplied",
   "snapshotRpcAvailable",
+  "productionSnapshotRpcAvailable",
+  "snapshotRpcExecuteGranted",
 ] as const satisfies readonly ActivationReadinessKey[];
 
 export const ACTIVATION_WRITER_KEYS = [
@@ -54,15 +65,19 @@ export const ACTIVATION_WRITER_KEYS = [
 ] as const satisfies readonly ActivationReadinessKey[];
 
 /**
- * Parent-verified baseline (2026-11-28):
- *  - Staging auedugihkduoaikfusqe: foundation migration 20261128201827 present, snapshot RPC absent.
- *  - Production qbcqoixhrvhnuwphefvw: commercial license tables/RPCs absent.
+ * Parent-verified baseline (2026-11-28, see COMMERCIAL_BILLING_APPLY_EVIDENCE):
+ *  - Staging auedugihkduoaikfusqe: foundation migration 20261128201827 present; snapshot RPC INSTALLED,
+ *    no EXECUTE grants.
+ *  - Production qbcqoixhrvhnuwphefvw: foundation migration 20261128213429 present (0 seeds, no
+ *    anon/authenticated grants); snapshot RPC NOT installed.
  * Every writer is closed.
  */
 export const ACTIVATION_READINESS: Readonly<ActivationReadiness> = Object.freeze({
   stagingFoundationApplied: true,
-  productionFoundationApplied: false,
-  snapshotRpcAvailable: false,
+  productionFoundationApplied: true,
+  snapshotRpcAvailable: true,
+  productionSnapshotRpcAvailable: false,
+  snapshotRpcExecuteGranted: false,
   stripeLive: false,
   checkoutLive: false,
   payoutLive: false,
@@ -76,9 +91,37 @@ export const ACTIVATION_CODE_LOCKS = {
 } as const;
 
 export const ACTIVATION_ENVIRONMENTS = {
-  staging: { projectRef: "auedugihkduoaikfusqe", foundationMigrationVersion: "20261128201827" },
-  production: { projectRef: "qbcqoixhrvhnuwphefvw", foundationMigrationVersion: null },
+  staging: {
+    projectRef: "auedugihkduoaikfusqe",
+    foundationMigrationVersion: "20261128201827",
+    snapshotMigrationVersion: "20261128213534",
+  },
+  production: {
+    projectRef: "qbcqoixhrvhnuwphefvw",
+    foundationMigrationVersion: "20261128213429",
+    snapshotMigrationVersion: null,
+  },
 } as const;
+
+export type ActivationEnvironmentName = keyof typeof ACTIVATION_ENVIRONMENTS;
+
+/**
+ * Environment-scoped readiness: facts for ONE database. `snapshotRpcAvailable` here means "installed
+ * in THIS environment", so Production correctly reports false while Staging reports true.
+ * Writers stay closed exactly as in ACTIVATION_READINESS.
+ */
+export function resolveActivationReadinessForEnvironment(env: ActivationEnvironmentName): ActivationReadiness {
+  const e = COMMERCIAL_BILLING_APPLY_EVIDENCE;
+  const own = env === "production" ? e.production : e.staging;
+  return {
+    ...ACTIVATION_READINESS,
+    stagingFoundationApplied: e.staging.foundationApplied,
+    productionFoundationApplied: e.production.foundationApplied,
+    snapshotRpcAvailable: own.snapshotRpcInstalled,
+    productionSnapshotRpcAvailable: e.production.snapshotRpcInstalled,
+    snapshotRpcExecuteGranted: own.snapshotRpcExecuteGranted,
+  };
+}
 
 /**
  * Merge observed FACTS onto the closed baseline. Writer keys are ignored on purpose: callers cannot
@@ -100,6 +143,7 @@ export function resolveActivationReadiness(observed?: Partial<ActivationReadines
 export type ActivationAction =
   | "apply_production_foundation_sql"
   | "apply_staging_snapshot_read_sql"
+  | "apply_production_snapshot_read_sql"
   | "grant_snapshot_rpc_execute"
   | "read_license_snapshot_rpc"
   | "create_stripe_live_objects"
@@ -122,12 +166,18 @@ const ACTION_SPECS: Readonly<Record<ActivationAction, ActionSpec>> = {
   apply_production_foundation_sql: {
     writer: true,
     requires: ["stagingFoundationApplied"],
+    // Already APPLIED on Production (20261128213429). Kept so a re-apply stays writer-locked + owner-gated.
     ownerApproval: "production_sql_apply_license_foundation",
   },
   apply_staging_snapshot_read_sql: {
     writer: true,
     requires: ["stagingFoundationApplied"],
     ownerApproval: "staging_apply_snapshot_read_rpc_only",
+  },
+  apply_production_snapshot_read_sql: {
+    writer: true,
+    requires: ["productionFoundationApplied", "snapshotRpcAvailable"],
+    ownerApproval: "production_apply_snapshot_read_rpc_only",
   },
   grant_snapshot_rpc_execute: {
     writer: true,
@@ -136,7 +186,8 @@ const ACTION_SPECS: Readonly<Record<ActivationAction, ActionSpec>> = {
   },
   read_license_snapshot_rpc: {
     writer: false,
-    requires: ["snapshotRpcAvailable"],
+    // Installed AND executable. Installed-without-grants (today's Staging) must stay denied.
+    requires: ["snapshotRpcAvailable", "snapshotRpcExecuteGranted"],
     ownerApproval: null,
   },
   create_stripe_live_objects: {
@@ -151,7 +202,7 @@ const ACTION_SPECS: Readonly<Record<ActivationAction, ActionSpec>> = {
   },
   enable_purchase_cta: {
     writer: true,
-    requires: ["checkoutLive", "productionFoundationApplied", "snapshotRpcAvailable"],
+    requires: ["checkoutLive", "productionFoundationApplied", "productionSnapshotRpcAvailable", "snapshotRpcExecuteGranted"],
     ownerApproval: "live_checkout_session_creation",
   },
   activate_payout: {
@@ -264,13 +315,14 @@ export type OpenOwnerApproval = {
   yesPackage: string | null;
   /** V2 split of a combined V1 approval. */
   v2Addition: boolean;
+  /** V3 addition after the Production foundation / Staging snapshot applies. */
+  v3Addition: boolean;
 };
 
 const KOMPIS_BLOCKING = new Set<string>([
   "stripe_live_activation_and_secrets",
   "live_checkout_session_creation",
-  "production_sql_apply_license_foundation",
-  "staging_apply_snapshot_read_rpc_only",
+  "production_apply_snapshot_read_rpc_only",
   "execute_grant_role_matrix",
   "vat_rate_source_and_stripe_tax_vs_manual",
   "stripe_invoice_vs_accounting_system_of_record",
@@ -285,14 +337,28 @@ export const COMMERCIAL_ACTIVATION_YES_PACKAGES = {
     sqlSha256: COMMERCIAL_BILLING_SQL_CANDIDATES.foundation.sha256,
     projectRef: ACTIVATION_ENVIRONMENTS.production.projectRef,
     stagingLedgerVersion: ACTIVATION_ENVIRONMENTS.staging.foundationMigrationVersion,
-    status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
+    /** APPLIED on Production by parent 2026-11-28 (ledger 20261128213429). Do NOT re-apply. */
+    status: "APPLIED_PRODUCTION_20261128213429",
+    productionLedgerVersion: ACTIVATION_ENVIRONMENTS.production.foundationMigrationVersion,
   },
   snapshotReadStaging: {
     doc: "docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_STAGING_YES_PACKAGE_V2.md",
     sqlPath: COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.path,
     sqlSha256: COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256,
     projectRef: ACTIVATION_ENVIRONMENTS.staging.projectRef,
+    /** APPLIED on Staging by parent 2026-11-28. Production snapshot is NOT applied (separate YES). */
+    status: "APPLIED_STAGING_NO_EXECUTE_GRANTS",
+    stagingLedgerVersion: ACTIVATION_ENVIRONMENTS.staging.snapshotMigrationVersion,
+    productionSnapshot: "NOT_APPLIED_SEPARATE_YES",
+    executeGrants: "deferred_separate_yes",
+  },
+  snapshotReadProduction: {
+    doc: "docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_PRODUCTION_YES_PACKAGE_V3.md",
+    sqlPath: COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.path,
+    sqlSha256: COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256,
+    projectRef: ACTIVATION_ENVIRONMENTS.production.projectRef,
     status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
+    productionFoundationLedgerVersion: ACTIVATION_ENVIRONMENTS.production.foundationMigrationVersion,
     executeGrants: "deferred_separate_yes",
   },
 } as const;
@@ -302,10 +368,14 @@ const YES_PACKAGE_BY_APPROVAL: Readonly<Record<string, string>> = {
   staging_apply_snapshot_read_rpc_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
   execute_grant_role_matrix: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
   staging_apply_snapshot_read_rpc_and_execute_grants: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
+  production_apply_snapshot_read_rpc_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadProduction.doc,
 };
 
-/** V2 additions: V1's combined snapshot+grants approval is split into two separate YES decisions. */
-const V2_ADDITIONS = ["staging_apply_snapshot_read_rpc_only", "execute_grant_role_matrix"] as const;
+/** V2 additions: V1's combined snapshot+grants approval was split; the snapshot half is now APPLIED on Staging, so only the EXECUTE grant matrix remains open. */
+const V2_ADDITIONS = ["execute_grant_role_matrix"] as const;
+
+/** V3: Production snapshot read RPC is its own YES (Staging snapshot is applied; Production is not). */
+const V3_ADDITIONS = ["production_apply_snapshot_read_rpc_only"] as const;
 
 /** Every open owner decision (V1 list unchanged, plus V2 splits). Always status "open" in code. */
 export function listOpenOwnerApprovals(): readonly OpenOwnerApproval[] {
@@ -315,6 +385,7 @@ export function listOpenOwnerApprovals(): readonly OpenOwnerApproval[] {
     blocksFirstKompisPayment: KOMPIS_BLOCKING.has(key),
     yesPackage: YES_PACKAGE_BY_APPROVAL[key] ?? null,
     v2Addition: false,
+    v3Addition: false,
   }));
   const v2: OpenOwnerApproval[] = V2_ADDITIONS.map((key) => ({
     key,
@@ -322,8 +393,17 @@ export function listOpenOwnerApprovals(): readonly OpenOwnerApproval[] {
     blocksFirstKompisPayment: true,
     yesPackage: YES_PACKAGE_BY_APPROVAL[key] ?? null,
     v2Addition: true,
+    v3Addition: false,
   }));
-  return Object.freeze([...v1, ...v2]);
+  const v3: OpenOwnerApproval[] = V3_ADDITIONS.map((key) => ({
+    key,
+    status: "open",
+    blocksFirstKompisPayment: true,
+    yesPackage: YES_PACKAGE_BY_APPROVAL[key] ?? null,
+    v2Addition: false,
+    v3Addition: true,
+  }));
+  return Object.freeze([...v1, ...v2, ...v3]);
 }
 
 /** Cross-check helper: the matrix writers must agree with the V1 compile-time master switches. */
@@ -335,7 +415,21 @@ export function activationMatrixAgreesWithMasterSwitches(): boolean {
     r.checkoutLive === s.liveCheckoutSessionCreationEnabled &&
     r.payoutLive === s.payoutActivationEnabled &&
     r.percentCommission === s.percentCommissionActivatable &&
-    r.invoiceSend === s.invoiceSendingEnabled &&
-    r.productionFoundationApplied === s.productionSqlApplied
+    r.invoiceSend === s.invoiceSendingEnabled
+  );
+}
+
+/** Cross-check helper: the fact baseline must agree with the parent-verified apply evidence. */
+export function activationFactsAgreeWithApplyEvidence(): boolean {
+  const e = COMMERCIAL_BILLING_APPLY_EVIDENCE;
+  const r = ACTIVATION_READINESS;
+  return (
+    r.stagingFoundationApplied === e.staging.foundationApplied &&
+    r.productionFoundationApplied === e.production.foundationApplied &&
+    r.snapshotRpcAvailable === e.staging.snapshotRpcInstalled &&
+    r.productionSnapshotRpcAvailable === e.production.snapshotRpcInstalled &&
+    r.snapshotRpcExecuteGranted === (e.staging.snapshotRpcExecuteGranted || e.production.snapshotRpcExecuteGranted) &&
+    ACTIVATION_ENVIRONMENTS.production.foundationMigrationVersion === e.production.foundationLedgerVersion &&
+    ACTIVATION_ENVIRONMENTS.staging.foundationMigrationVersion === e.staging.foundationLedgerVersion
   );
 }
