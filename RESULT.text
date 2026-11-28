@@ -1,45 +1,53 @@
-AIPIFY_SUPPORT_GROWTH_OPERATIONAL_COMPLETION_MASTER_V8 — RESULT
-Agent 3 · feat/support-growth-operational-completion-master-v8
-worktree: /Users/veltrix/Development/aipify-agent3-support-growth-v8
-base: origin/main cfbba288a (#554)
-Production aipify.ai: dpl_4g4Ssw2S9ZezAoiMD1iGvrfWekit @ 9bbeef630 (#553) READY
-Baseline #553 / V7: Staging foundation+V3 LIVE; no reapply
+AIPIFY_SUPPORT_OPERATIONAL_MASTER_V9 — RESULT
+Agent 3 · feat/support-operational-master-v9
+worktree: /Users/veltrix/Development/aipify-agent3-support-operational-v9
+base: origin/main 948f5c75c (#555)
+Production aipify.ai: dpl_3VKfdCKAwsF6CBkY6Pi89Gykoefn @ 948f5c75c READY
 
-A SUPPORT RUNTIME
- Staging ledgers OK: 20261128223909 foundation · 20261128224003 notify V3
- structural PASS · Agent4 heartbeat table separate (platform_live_presence_heartbeats)
- functional/E2E BLOCKED: platform_admins=0 users=0 non-platform companies=0 tickets=0
- fixture YES pack: docs/platform/STAGING_SUPPORT_NOTIFY_FUNCTIONAL_QA_FIXTURE_YES_PACK_V8.md
- recipient map: docs/platform/SUPPORT_NOTIFY_RECIPIENT_IDENTITY_MAP_V8.md
- unit: support-notify-tenant / email-transport / visitor-today PASS
- SUP-1067A439 read-only
+A STAGING FIXTURE — applied then CLEANED (exact IDs)
+ company a1111111-1111-4111-8111-111111111101
+ customer a2222222-2222-4222-8222-222222222201
+ app_user a3333333-3333-4333-8333-333333333301
+ platform_admin_row a4444444-4444-4444-8444-444444444401
+ membership a5555555-5555-4555-8555-555555555501
+ ticket a6666666-6666-4666-8666-666666666601
+ auth reuse admin f4bd3522… / app 1735d241… (no new secrets)
+ cleanup: all fixture counts 0; harness auth retained 2
 
-B PRODUCTION NOTIFY V3
- BLOCKED — no Staging functional PASS
- Production precheck: V3 NOT installed (no fail-closed/notify/dedupe)
- SHA lock f6867357… unchanged — apply only after real Staging PASS
- V1/V2 never · no Production testwrites
+B FUNCTIONAL STAGING QA — PASS (JWT harness sessions)
+ send: notification_id c33766c8-0421-46b1-911d-0b0966f28040
+ presence_tenant_id = fixture customer; deep link OK; metadata no body
+ idempotent replay true; notif count 1
+ APP history + customer reply 699c520f… → Admin inbound OK
+ internal note: notif count stays 1
+ cross-tenant get found=false
+ local fail-closed fixtures PASS
+ Browser E2E BLOCKED (no UI sign-in)
 
-C GA4 — adapter CODE_READY fail-closed; env verify BLOCKED (Vercel env API 403)
-D GSC — sitemap/robots/canonical/hreflang verified; submit BLOCKED; freeze drift 3 files unchanged
-E EMAIL — no send; SUPPORT_EMAIL_* false; named recipient plan in report
-F Agents 1/2/4 contracts respected; no parallel systems
+C PRODUCTION NOTIFY V3 — LIVE (SQL)
+ file …_app_notify_v3_fail_closed_unique_customer.sql
+ SHA256 f6867357d1518625ab223e6ca7d832daa2fb16b3666509e48e603b961b33533e
+ ledger: platform_support_public_reply_app_notify_v3_fail_closed_unique_customer
+ post: fail-closed+notify+dedupe; no oldest-pick; anon exec false
+ no Production testwrites; foundation not applied to Prod
+
+D GA4 — CODE_READY; env INTEGRATION BLOCKED
+E GSC — sitemap/robots OK; submit BLOCKED
+F EMAIL — gates false; no send; fixtures PASS
+G Agents 1/2/4 respected
 
 STATUS
- CODE_READY=yes (docs/recipes)
- INTEGRATION_READY=partial (Staging SQL only)
- LIVE=Staging foundation+V3; Production public #553; Production notify not LIVE
- E2E_VERIFIED=no
- COMPLETE=no
+ CODE_READY=yes
+ INTEGRATION_READY=yes (Support notify Core)
+ LIVE=Staging verified + Production V3 SQL LIVE
+ E2E_VERIFIED=functional RPC PASS; browser E2E no
+ COMPLETE=no (browser E2E + GA4/GSC/email)
 
-Report: docs/platform/AIPIFY_SUPPORT_GROWTH_OPERATIONAL_COMPLETION_MASTER_V8_REPORT.md
-Downloads: /Users/veltrix/Downloads/AIPIFY_SUPPORT_GROWTH_OPERATIONAL_COMPLETION_MASTER_V8_RESULT.text
+Report: docs/platform/AIPIFY_SUPPORT_OPERATIONAL_MASTER_V9_REPORT.md
+Downloads: /Users/veltrix/Downloads/AIPIFY_SUPPORT_OPERATIONAL_MASTER_V9_RESULT.text
 
-OWNER (exact)
-1) Staging fixture YES or existing Admin+APP+ticket access
-2) Staging functional chain PASS
-3) Production V3 apply SHA f6867357…
-4) GA4 Preview then Production env
-5) GSC sitemap submit if access
-6) Email stays off until separate named YES
-7) Legacy/freeze later
+OWNER REMAINING
+1) Optional browser E2E with real Staging UI login
+2) GA4 Preview→Production env
+3) GSC sitemap submit if access
+4) Email named recipients + separate YES
