@@ -312,7 +312,7 @@
     "sellersCommissionRates": "Provisionspriser",
     "sellersAttribution": "Salgslinks",
     "sellersAcademy": "Academy og tests",
-    "sellersMaterials": "Salgsmateriale",
+    "sellersMaterials": "Markedsføringsmateriale",
     "sellersLeadsSales": "Leads og salg",
     "sellersSettlements": "Afregning og udbetalinger",
     "sellersMessages": "Kommunikation",
@@ -7572,8 +7572,8 @@
       "subtitle": "Se Akademiforsøg og certificeringer. Spørgsmålsbanken ligger i partnerappen."
     },
     "materials": {
-      "title": "Salgsmateriale",
-      "subtitle": "Publicer de salgsfiler Core allerede gemmer. Manglende filer bliver ikke opfundet."
+      "title": "Markedsføringsmateriale",
+      "subtitle": "Administrer bannere, links, filer og e-mailskabeloner til sælgerpanelet."
     },
     "leadsSales": {
       "title": "Leads og salg",
@@ -8844,5 +8844,111 @@
     "collapse": "Skjul status",
     "visitorsHint": "Unikke offentlige besøgende for kalenderdagen. Kræver godkendt GA4 Data API-aggregat (Agent 3). Forsinket GA4-data mærkes aldrig som eksakt realtid.",
     "source": "Kilde"
+  },
+  "marketingMaterials": {
+    "platform": {
+      "title": "Markedsføringsmateriale",
+      "subtitle": "Administrer bannere, links, filer og e-mailskabeloner til sælgerpanelet."
+    },
+    "seller": {
+      "title": "Markedsføringsmateriale",
+      "subtitle": "Godkendte bannere, links, filer og e-mailskabeloner til salgsarbejde."
+    },
+    "platformTabs": {
+      "overview": "Oversigt",
+      "banners": "Bannere",
+      "links": "Links",
+      "files": "Filer",
+      "emails": "E-mails",
+      "categories": "Kategorier",
+      "settings": "Indstillinger"
+    },
+    "sellerTabs": {
+      "overview": "Oversigt",
+      "banners": "Bannere",
+      "links": "Links",
+      "files": "Filer",
+      "emails": "E-mailskabeloner",
+      "favorites": "Favoritter"
+    },
+    "counts": {
+      "banners": "Bannere",
+      "links": "Links",
+      "files": "Filer",
+      "emails": "E-mailskabeloner",
+      "available": "tilgængelige",
+      "active": "Aktive",
+      "total": "I alt"
+    },
+    "types": {
+      "banner": "Banner",
+      "link": "Link",
+      "file": "Fil",
+      "email": "E-mailskabelon"
+    },
+    "actions": {
+      "download": "Download",
+      "copyLink": "Kopiér link",
+      "copyText": "Kopiér tekst",
+      "open": "Åbn",
+      "favorite": "Tilføj favorit",
+      "unfavorite": "Fjern favorit",
+      "preview": "Forhåndsvis",
+      "useTemplate": "Brug skabelon",
+      "saveDraft": "Gem kladde",
+      "publish": "Publicér",
+      "withdraw": "Træk tilbage",
+      "upload": "Upload bannere",
+      "createPack": "Opret bannerpakke",
+      "selectFiles": "Vælg filer",
+      "createLink": "Opret link",
+      "createEmail": "Opret e-mailskabelon",
+      "retry": "Prøv igen"
+    },
+    "filters": {
+      "product": "Produkt",
+      "language": "Sprog",
+      "format": "Format",
+      "category": "Kategori",
+      "allProducts": "Alle produkter",
+      "allLanguages": "Alle sprog",
+      "allFormats": "Alle formater",
+      "favoritesOnly": "Kun favoritter",
+      "search": "Søg efter materiale…"
+    },
+    "empty": {
+      "title": "Intet materiale endnu",
+      "body": "Intet vises, før en administrator gemmer og publicerer materiale i Core.",
+      "sellerBody": "Ingen publicerede materialer er tilgængelige for dit program endnu."
+    },
+    "gates": {
+      "writesOffTitle": "Publicering er ikke aktiveret",
+      "writesOffBody": "Kladder og publicering er lukket, indtil ejeren aktiverer marketingsmateriale-skrivere.",
+      "storageOffTitle": "Filupload er ikke aktiveret",
+      "storageOffBody": "Privat lagring er lukket, indtil separat Storage-YES er godkendt.",
+      "backendOffTitle": "Materialetjenesten er ikke klar",
+      "backendOffBody": "Core-materiale er ikke tilgængeligt endnu. Antal forbliver utilgængelige."
+    },
+    "help": {
+      "approvedTitle": "Godkendt materiale fra Aipify",
+      "approvedBody": "Alt her er godkendt og holdes opdateret til sikker brug i salg.",
+      "howTitle": "Sådan bruger du materiale",
+      "howStep1": "Find det rigtige produktmateriale.",
+      "howStep2": "Filtrer efter sprog og format.",
+      "howStep3": "Download, kopiér eller brug en skabelon.",
+      "tipsTitle": "Tips til bedre resultater",
+      "tip1": "Brug fremhævede bannere til kampagner.",
+      "tip2": "Brug kun seneste publicerede version.",
+      "tip3": "Behold dit personlige salgslink ved deling.",
+      "recentTitle": "Senest tilføjet"
+    },
+    "status": {
+      "draft": "Kladde",
+      "approved": "Godkendt",
+      "published": "Aktiv",
+      "withdrawn": "Tilbagetrukket"
+    },
+    "featured": "Fremhævet",
+    "unavailable": "—"
   }
 }

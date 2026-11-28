@@ -1,0 +1,23 @@
+-- PREPARED_ONLY — do not apply or create Storage buckets without separate owner YES.
+-- Agent 4 — Marketing Materials Storage V1
+--
+-- PURPOSE
+-- Private bucket contract for banner/file binaries after upload validation.
+-- Mirrors Product Center private-bucket pattern; separate bucket name.
+--
+-- OUT OF SCOPE until YES
+-- Creating the bucket, policies, or activating MARKETING_MATERIALS_STORAGE_ACTIVATED.
+--
+-- RULES (documented for apply pack)
+-- 1. Bucket private: marketing-materials
+-- 2. Path: {program_key}/{material_type}/{material_id}/{version}/{safe_filename}
+-- 3. No public raw paths; signed URL TTL ≤ 120s
+-- 4. Server validates size, MIME, magic bytes; reject HTML/SVG/script/executables
+-- 5. Quarantine / scan before publish recommended
+-- 6. No service_role to client; no physical delete without YES
+-- 7. Draft/withdrawn never issued to sellers
+--
+-- This file intentionally contains NO executable DDL that mutates Production.
+-- Owner YES must authorize a follow-up executable migration.
+
+select 'marketing_materials_storage_v1_prepared_only' as status;

@@ -654,7 +654,7 @@
     "sellersCommissionRates": "Commission rates",
     "sellersAttribution": "Enlaces de venta",
     "sellersAcademy": "Academy & tests",
-    "sellersMaterials": "Materiales de venta",
+    "sellersMaterials": "Materiales de marketing",
     "sellersLeadsSales": "Leads & sales",
     "sellersSettlements": "Settlements & payouts",
     "sellersMessages": "Comunicación",
@@ -1354,8 +1354,8 @@
       "subtitle": "Vea los intentos de Academia y las certificaciones. El banco de preguntas permanece en la app del socio."
     },
     "materials": {
-      "title": "Materiales de venta",
-      "subtitle": "Publique los archivos de venta que Core ya guarda. Los archivos que faltan no se inventan."
+      "title": "Materiales de marketing",
+      "subtitle": "Gestiona banners, enlaces, archivos y plantillas de correo para el panel de vendedores."
     },
     "leadsSales": {
       "title": "Leads & sales",
@@ -2665,5 +2665,111 @@
     "collapse": "Ocultar estado",
     "visitorsHint": "Visitantes públicos únicos del día calendario. Requiere un agregado aprobado de GA4 Data API (Agente 3). Los datos GA4 retrasados nunca se etiquetan como tiempo real exacto.",
     "source": "Fuente"
+  },
+  "marketingMaterials": {
+    "platform": {
+      "title": "Materiales de marketing",
+      "subtitle": "Gestiona banners, enlaces, archivos y plantillas de correo para el panel de vendedores."
+    },
+    "seller": {
+      "title": "Materiales de marketing",
+      "subtitle": "Banners, enlaces, archivos y plantillas de correo aprobados para el trabajo comercial."
+    },
+    "platformTabs": {
+      "overview": "Resumen",
+      "banners": "Banners",
+      "links": "Enlaces",
+      "files": "Archivos",
+      "emails": "Correos",
+      "categories": "Categorías",
+      "settings": "Ajustes"
+    },
+    "sellerTabs": {
+      "overview": "Resumen",
+      "banners": "Banners",
+      "links": "Enlaces",
+      "files": "Archivos",
+      "emails": "Plantillas de correo",
+      "favorites": "Favoritos"
+    },
+    "counts": {
+      "banners": "Banners",
+      "links": "Enlaces",
+      "files": "Archivos",
+      "emails": "Plantillas de correo",
+      "available": "disponibles",
+      "active": "Activos",
+      "total": "Total"
+    },
+    "types": {
+      "banner": "Banner",
+      "link": "Enlace",
+      "file": "Archivo",
+      "email": "Plantilla de correo"
+    },
+    "actions": {
+      "download": "Descargar",
+      "copyLink": "Copiar enlace",
+      "copyText": "Copiar texto",
+      "open": "Abrir",
+      "favorite": "Añadir a favoritos",
+      "unfavorite": "Quitar favorito",
+      "preview": "Vista previa",
+      "useTemplate": "Usar plantilla",
+      "saveDraft": "Guardar borrador",
+      "publish": "Publicar",
+      "withdraw": "Retirar",
+      "upload": "Subir banners",
+      "createPack": "Crear paquete de banners",
+      "selectFiles": "Seleccionar archivos",
+      "createLink": "Crear enlace",
+      "createEmail": "Crear plantilla de correo",
+      "retry": "Reintentar"
+    },
+    "filters": {
+      "product": "Producto",
+      "language": "Idioma",
+      "format": "Formato",
+      "category": "Categoría",
+      "allProducts": "Todos los productos",
+      "allLanguages": "Todos los idiomas",
+      "allFormats": "Todos los formatos",
+      "favoritesOnly": "Solo favoritos",
+      "search": "Buscar materiales…"
+    },
+    "empty": {
+      "title": "Aún no hay materiales",
+      "body": "No se muestra nada hasta que un administrador guarde y publique materiales en Core.",
+      "sellerBody": "Todavía no hay materiales publicados para tu programa."
+    },
+    "gates": {
+      "writesOffTitle": "Publicación no activada",
+      "writesOffBody": "Guardar y publicar permanecen cerrados hasta que el propietario active los writers.",
+      "storageOffTitle": "Carga de archivos no activada",
+      "storageOffBody": "El almacenamiento privado permanece cerrado hasta un YES de Storage separado.",
+      "backendOffTitle": "Servicio de materiales no listo",
+      "backendOffBody": "Los materiales de Core aún no están disponibles. Los conteos permanecen no disponibles."
+    },
+    "help": {
+      "approvedTitle": "Materiales aprobados de Aipify",
+      "approvedBody": "Todo aquí está aprobado y se mantiene actualizado para un uso seguro en ventas.",
+      "howTitle": "Cómo usar los materiales",
+      "howStep1": "Encuentra el material del producto adecuado.",
+      "howStep2": "Filtra por idioma y formato.",
+      "howStep3": "Descarga, copia o usa una plantilla.",
+      "tipsTitle": "Consejos para mejores resultados",
+      "tip1": "Prefiere banners destacados en campañas.",
+      "tip2": "Usa solo la última versión publicada.",
+      "tip3": "Conserva tu enlace de ventas personal al compartir.",
+      "recentTitle": "Añadidos recientemente"
+    },
+    "status": {
+      "draft": "Borrador",
+      "approved": "Aprobado",
+      "published": "Activo",
+      "withdrawn": "Retirado"
+    },
+    "featured": "Destacado",
+    "unavailable": "—"
   }
 }

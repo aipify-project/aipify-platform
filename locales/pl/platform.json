@@ -338,7 +338,7 @@
     "sellersCommissionRates": "Stawki prowizji",
     "sellersAttribution": "Linki sprzedażowe",
     "sellersAcademy": "Akademia i testy",
-    "sellersMaterials": "Materiały sprzedażowe",
+    "sellersMaterials": "Materiały marketingowe",
     "sellersLeadsSales": "Leady i sprzedaż",
     "sellersSettlements": "Rozliczenia i wypłaty",
     "sellersMessages": "Komunikacja",
@@ -8094,8 +8094,8 @@
       "subtitle": "Zobacz próby Akademii i certyfikacje. Bank pytań pozostaje w aplikacji partnera."
     },
     "materials": {
-      "title": "Materiały sprzedażowe",
-      "subtitle": "Publikuj pliki sprzedażowe, które Core już przechowuje. Brakujące pliki nie są wymyślane."
+      "title": "Materiały marketingowe",
+      "subtitle": "Zarządzaj banerami, linkami, plikami i szablonami e-mail dla panelu sprzedawcy."
     },
     "leadsSales": {
       "title": "Leady i sprzedaż",
@@ -9344,5 +9344,111 @@
     "collapse": "Ukryj status",
     "visitorsHint": "Unikalni publiczni odwiedzający w dniu kalendarzowym. Wymaga zatwierdzonego agregatu GA4 Data API (Agent 3). Opóźnione dane GA4 nigdy nie są oznaczane jako dokładny czas rzeczywisty.",
     "source": "Źródło"
+  },
+  "marketingMaterials": {
+    "platform": {
+      "title": "Materiały marketingowe",
+      "subtitle": "Zarządzaj banerami, linkami, plikami i szablonami e-mail dla panelu sprzedawcy."
+    },
+    "seller": {
+      "title": "Materiały marketingowe",
+      "subtitle": "Zatwierdzone banery, linki, pliki i szablony e-mail do pracy sprzedażowej."
+    },
+    "platformTabs": {
+      "overview": "Przegląd",
+      "banners": "Banery",
+      "links": "Linki",
+      "files": "Pliki",
+      "emails": "E-maile",
+      "categories": "Kategorie",
+      "settings": "Ustawienia"
+    },
+    "sellerTabs": {
+      "overview": "Przegląd",
+      "banners": "Banery",
+      "links": "Linki",
+      "files": "Pliki",
+      "emails": "Szablony e-mail",
+      "favorites": "Ulubione"
+    },
+    "counts": {
+      "banners": "Banery",
+      "links": "Linki",
+      "files": "Pliki",
+      "emails": "Szablony e-mail",
+      "available": "dostępne",
+      "active": "Aktywne",
+      "total": "Razem"
+    },
+    "types": {
+      "banner": "Baner",
+      "link": "Link",
+      "file": "Plik",
+      "email": "Szablon e-mail"
+    },
+    "actions": {
+      "download": "Pobierz",
+      "copyLink": "Kopiuj link",
+      "copyText": "Kopiuj tekst",
+      "open": "Otwórz",
+      "favorite": "Dodaj do ulubionych",
+      "unfavorite": "Usuń ulubione",
+      "preview": "Podgląd",
+      "useTemplate": "Użyj szablonu",
+      "saveDraft": "Zapisz szkic",
+      "publish": "Opublikuj",
+      "withdraw": "Wycofaj",
+      "upload": "Prześlij banery",
+      "createPack": "Utwórz pakiet banerów",
+      "selectFiles": "Wybierz pliki",
+      "createLink": "Utwórz link",
+      "createEmail": "Utwórz szablon e-mail",
+      "retry": "Spróbuj ponownie"
+    },
+    "filters": {
+      "product": "Produkt",
+      "language": "Język",
+      "format": "Format",
+      "category": "Kategoria",
+      "allProducts": "Wszystkie produkty",
+      "allLanguages": "Wszystkie języki",
+      "allFormats": "Wszystkie formaty",
+      "favoritesOnly": "Tylko ulubione",
+      "search": "Szukaj materiałów…"
+    },
+    "empty": {
+      "title": "Brak materiałów",
+      "body": "Lista jest pusta, dopóki administrator nie zapisze i nie opublikuje materiałów w Core.",
+      "sellerBody": "Brak opublikowanych materiałów dla Twojego programu."
+    },
+    "gates": {
+      "writesOffTitle": "Publikowanie nieaktywne",
+      "writesOffBody": "Zapisywanie i publikowanie jest zamknięte do aktywacji writerów Marketing Materials.",
+      "storageOffTitle": "Przesyłanie plików nieaktywne",
+      "storageOffBody": "Prywatne przechowywanie jest zamknięte do osobnego Storage YES.",
+      "backendOffTitle": "Usługa materiałów niegotowa",
+      "backendOffBody": "Materiały Core są niedostępne. Liczniki pozostają niedostępne."
+    },
+    "help": {
+      "approvedTitle": "Zatwierdzone materiały od Aipify",
+      "approvedBody": "Wszystko tutaj jest zatwierdzone i aktualizowane do bezpiecznej sprzedaży.",
+      "howTitle": "Jak korzystać z materiałów",
+      "howStep1": "Znajdź właściwy materiał produktowy.",
+      "howStep2": "Filtruj według języka i formatu.",
+      "howStep3": "Pobierz, skopiuj lub użyj szablonu.",
+      "tipsTitle": "Wskazówki dla lepszych wyników",
+      "tip1": "Preferuj wyróżnione banery w kampaniach.",
+      "tip2": "Używaj tylko najnowszej opublikowanej wersji.",
+      "tip3": "Zachowaj osobisty link sprzedażowy przy udostępnianiu.",
+      "recentTitle": "Ostatnio dodane"
+    },
+    "status": {
+      "draft": "Szkic",
+      "approved": "Zatwierdzony",
+      "published": "Aktywny",
+      "withdrawn": "Wycofany"
+    },
+    "featured": "Wyróżniony",
+    "unavailable": "—"
   }
 }

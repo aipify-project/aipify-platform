@@ -338,7 +338,7 @@
     "sellersCommissionRates": "Provisionspriser",
     "sellersAttribution": "Säljlänkar",
     "sellersAcademy": "Academy och tester",
-    "sellersMaterials": "Säljmaterial",
+    "sellersMaterials": "Marknadsmaterial",
     "sellersLeadsSales": "Leads och försäljning",
     "sellersSettlements": "Avräkning och utbetalningar",
     "sellersMessages": "Kommunikation",
@@ -8094,8 +8094,8 @@
       "subtitle": "Se Akademiförsök och certifieringar. Frågebanken finns i partnerappen."
     },
     "materials": {
-      "title": "Säljmaterial",
-      "subtitle": "Publicera säljfilerna Core redan lagrar. Saknade filer hittas inte på."
+      "title": "Marknadsmaterial",
+      "subtitle": "Hantera banners, länkar, filer och e-postmallar för säljarpanelen."
     },
     "leadsSales": {
       "title": "Leads och försäljning",
@@ -9344,5 +9344,111 @@
     "collapse": "Dölj status",
     "visitorsHint": "Unika offentliga besökare för kalenderdagen. Kräver godkänt GA4 Data API-aggregat (Agent 3). Fördröjd GA4-data märks aldrig som exakt realtid.",
     "source": "Källa"
+  },
+  "marketingMaterials": {
+    "platform": {
+      "title": "Marknadsmaterial",
+      "subtitle": "Hantera banners, länkar, filer och e-postmallar för säljarpanelen."
+    },
+    "seller": {
+      "title": "Marknadsmaterial",
+      "subtitle": "Godkända banners, länkar, filer och e-postmallar för säljarbete."
+    },
+    "platformTabs": {
+      "overview": "Översikt",
+      "banners": "Banners",
+      "links": "Länkar",
+      "files": "Filer",
+      "emails": "E-post",
+      "categories": "Kategorier",
+      "settings": "Inställningar"
+    },
+    "sellerTabs": {
+      "overview": "Översikt",
+      "banners": "Banners",
+      "links": "Länkar",
+      "files": "Filer",
+      "emails": "E-postmallar",
+      "favorites": "Favoriter"
+    },
+    "counts": {
+      "banners": "Banners",
+      "links": "Länkar",
+      "files": "Filer",
+      "emails": "E-postmallar",
+      "available": "tillgängliga",
+      "active": "Aktiva",
+      "total": "Totalt"
+    },
+    "types": {
+      "banner": "Banner",
+      "link": "Länk",
+      "file": "Fil",
+      "email": "E-postmall"
+    },
+    "actions": {
+      "download": "Ladda ner",
+      "copyLink": "Kopiera länk",
+      "copyText": "Kopiera text",
+      "open": "Öppna",
+      "favorite": "Lägg till favorit",
+      "unfavorite": "Ta bort favorit",
+      "preview": "Förhandsgranska",
+      "useTemplate": "Använd mall",
+      "saveDraft": "Spara utkast",
+      "publish": "Publicera",
+      "withdraw": "Dra tillbaka",
+      "upload": "Ladda upp banners",
+      "createPack": "Skapa bannerpaket",
+      "selectFiles": "Välj filer",
+      "createLink": "Skapa länk",
+      "createEmail": "Skapa e-postmall",
+      "retry": "Försök igen"
+    },
+    "filters": {
+      "product": "Produkt",
+      "language": "Språk",
+      "format": "Format",
+      "category": "Kategori",
+      "allProducts": "Alla produkter",
+      "allLanguages": "Alla språk",
+      "allFormats": "Alla format",
+      "favoritesOnly": "Endast favoriter",
+      "search": "Sök material…"
+    },
+    "empty": {
+      "title": "Inget material ännu",
+      "body": "Inget visas förrän en administratör sparar och publicerar material i Core.",
+      "sellerBody": "Inga publicerade material finns för ditt program ännu."
+    },
+    "gates": {
+      "writesOffTitle": "Publicering är inte aktiverad",
+      "writesOffBody": "Utkast och publicering är stängda tills ägaren aktiverar skrivare för marknadsmaterial.",
+      "storageOffTitle": "Filuppladdning är inte aktiverad",
+      "storageOffBody": "Privat lagring är stängd tills separat Storage-YES godkänns.",
+      "backendOffTitle": "Materialtjänsten är inte redo",
+      "backendOffBody": "Core-material är inte tillgängligt ännu. Antal förblir otillgängliga."
+    },
+    "help": {
+      "approvedTitle": "Godkänt material från Aipify",
+      "approvedBody": "Allt här är godkänt och hålls uppdaterat för säker användning i försäljning.",
+      "howTitle": "Så använder du material",
+      "howStep1": "Hitta rätt produktmaterial.",
+      "howStep2": "Filtrera på språk och format.",
+      "howStep3": "Ladda ner, kopiera eller använd en mall.",
+      "tipsTitle": "Tips för bättre resultat",
+      "tip1": "Använd utvalda banners för kampanjer.",
+      "tip2": "Använd endast senaste publicerade version.",
+      "tip3": "Behåll din personliga säljlänk vid delning.",
+      "recentTitle": "Senast tillagt"
+    },
+    "status": {
+      "draft": "Utkast",
+      "approved": "Godkänt",
+      "published": "Aktiv",
+      "withdrawn": "Tillbakadragen"
+    },
+    "featured": "Utvald",
+    "unavailable": "—"
   }
 }
