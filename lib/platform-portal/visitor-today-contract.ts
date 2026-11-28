@@ -3,17 +3,20 @@
  *
  * Agent 3 owns this analytics contract + fail-closed adapters.
  * Agent 4 owns top-bar / presence UI consumption — never invent parallel visitor models.
+ * Aligns with `visitors-today-contract.ts` (Agent 4 policy): GA4 `activeUsers`.
  *
  * Definitions:
- * - unique visitors: distinct visitors for the calendar day in `dayTimeZone`
- * - sessions / events: not this metric (do not substitute)
+ * - metric: GA4 activeUsers for the calendar day in `dayTimeZone` (unique users, not sessions)
+ * - sessions / pageviews: not this metric (do not substitute)
  * - freshness: GA4 reporting can be delayed; never label as realtime unless source proves it
  * - value 0 = measured empty day; unavailable/null = not measured / source failed / stale gate
  */
 
 import type { TrafficCount } from "@/lib/platform-portal/traffic-status";
+import { VISITORS_TODAY_INTEGRATION } from "@/lib/platform-portal/visitors-today-contract";
 
-export const VISITOR_TODAY_METRIC = "unique_visitors_today" as const;
+/** GA4 Data API metric name — same as Agent 4 VISITORS_TODAY_INTEGRATION.metric */
+export const VISITOR_TODAY_METRIC = VISITORS_TODAY_INTEGRATION.metric;
 export const VISITOR_TODAY_DEFAULT_TIMEZONE = "Europe/Oslo" as const;
 
 export type VisitorTodaySource =
