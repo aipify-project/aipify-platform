@@ -16,7 +16,7 @@ import {
 } from "@/lib/marketing-materials/parse";
 import type { MarketingMaterialRecord } from "@/lib/marketing-materials/types";
 import { marketingMaterialsProductDisplayName } from "@/lib/marketing-materials/product-names";
-import { AipifyStatusBadge } from "@/components/shared/AipifyStatusBadge";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 
 type Props = {
   labels: MarketingMaterialsLabels;
