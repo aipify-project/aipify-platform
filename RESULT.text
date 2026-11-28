@@ -1,40 +1,42 @@
-AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V5 — RESULT
-Agent 3 · feat/public-growth-support-activation-master-v5
+AIPIFY_SUPPORT_GROWTH_INTEGRATION_ACTIVATION_MASTER_V6 — RESULT
+Agent 3 · feat/support-growth-integration-activation-master-v6
 worktree: aipify-core-support-complete-two-way-communication-v1
-base: 7718ac5a8 · #546 fee716a5a LIVE on aipify.ai dpl_GVe6X3Q5LhXD8ykQUgeB14bJxtbF
+base: origin/main 951b1bd92 (#548)
+Production aipify.ai: dpl_7sTjTwCYsxPJe43FStDLPbCGukyc @ 141d18315 (#547) READY — lags #548
 
-A STAGING PRESENCE FOUNDATION — CODE_READY (NOT applied)
- file docs/sql-candidates/20261128_staging_presence_notifications_foundation_for_support_notify_v1.sql
- SHA256 1e9dde4ceadff9acbe09222aad879a0f5b6ed888cba7f99cce81d03b4153a47a
- mirrors Production customers.id tenant contract; Agent 4 heartbeat untouched
+A SQL — CODE_READY / NOT applied
+ foundation Staging
+  file docs/sql-candidates/20261128_staging_presence_notifications_foundation_for_support_notify_v1.sql
+  SHA256 1e9dde4ceadff9acbe09222aad879a0f5b6ed888cba7f99cce81d03b4153a47a
+  Staging still missing presence_notifications (verified)
+ V1 b599dab2… UNCHANGED — do not run
+ V2 37b5963b… UNCHANGED — superseded (oldest-customer pick)
+ V3 NEW CODE_READY — fail-closed unique customer
+  file docs/sql-candidates/20261128_platform_support_public_reply_app_notify_v3_fail_closed_unique_customer.sql
+  SHA256 f6867357d1518625ab223e6ca7d832daa2fb16b3666509e48e603b961b33533e
+ Prod proof: 0 multi-customer companies today; V2 unsafe under ambiguity
+ YES pack: docs/platform/SUPPORT_NOTIFY_FAIL_CLOSED_APPROVAL_PACK_V6.md
 
-B NOTIFY
- V1 b599dab2… UNCHANGED — do not run until foundation + prefer v2
- V2 CODE_READY (NEW YES required) — company_id→customers.id fix
-  file …_app_notify_v2_customer_tenant.sql
-  SHA256 37b5963b6e44917cbc1c984f1ace2ff5547eba223e2b0deadb7cfbb083f505ba
- reason: Production tenant_id is customers.id; V1 would soft-fail
- unit: support-notify-tenant.test.ts PASS
- E2E BLOCKED (no sessions); SUP-1067A439 read-only
+B Support chain — fixtures PASS; E2E BLOCKED (no sessions); SUP-1067A439 read-only
+ unit: support-notify-tenant.test.ts PASS (multi/guest/note/cross-tenant)
 
-C GA4 — setup pack CODE_READY; Data API BLOCKED (env missing)
- measurement ID present; need GA4_PROPERTY_ID + credentials (no secrets in chat)
+C GA4 — adapter PASS fail-closed; Data API BLOCKED (property/credentials); no secrets
 
-D GSC — BLOCKED submit; sitemap verified approved URLs only
+D GSC — sitemap 200 · 6 approved aipify.ai URLs · submit BLOCKED (no GSC session)
 
-E EMAIL — fixtures PASS; Prod gates false; named recipient table awaits owner
+E EMAIL — fixtures PASS; Prod SUPPORT_EMAIL_* false; no public mailto
 
-F LEGACY/FREEZE — decision-ready only; not approved
+F LEGACY/FREEZE — matrix 41 rows decision-ready; 3-file freeze drift unchanged; no edits
 
-G Agent1/2/4 contracts respected; no parallel systems
+G STATUS
+ CODE_READY=yes · INTEGRATION_READY=no · LIVE=no · E2E_VERIFIED=blocked · COMPLETE=no
+ Report: docs/platform/AIPIFY_SUPPORT_GROWTH_INTEGRATION_ACTIVATION_MASTER_V6_REPORT.md
 
-H NOT COMPLETE — no apply/secrets/sends/redirects/freeze edits
- Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V5_REPORT.md
-
-OWNER ACTIONS
+OWNER ACTIONS (single pack)
 1) YES Staging foundation SHA 1e9dde4c…
-2) YES notify v2 Staging→Prod SHA 37b5963b…
-3) GA4 property+Data API env
-4) GSC sitemap submit
-5) Staging email named recipients
-6) Legacy/freeze later
+2) YES Staging notify V3 SHA f6867357… after foundation PASS
+3) YES Production notify V3 same SHA after Staging verify
+4) GA4 property+Data API env
+5) GSC sitemap submit
+6) Staging email named recipients (Prod gates stay false)
+7) Legacy/freeze later
