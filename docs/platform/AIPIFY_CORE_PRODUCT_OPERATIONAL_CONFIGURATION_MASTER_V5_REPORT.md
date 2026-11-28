@@ -1,16 +1,16 @@
 # AIPIFY_CORE_PRODUCT_OPERATIONAL_CONFIGURATION_MASTER_V5
 
-**Overall:** Operational configuration **CODE_READY / INTEGRATION_READY** · Appearance theme writer **BLOCKED** (candidate) · Presence producer **BLOCKED** (Agent 4) · Signed-in E2E **BLOCKED**
+**Overall:** Operational configuration **LIVE** (APP code) · Appearance theme writer **BLOCKED** (candidate) · Presence producer **BLOCKED** (Agent 4) · Signed-in E2E **BLOCKED**
 
 | | |
 | --- | --- |
 | Branch | `agent/core-product-operational-configuration-master-v5-20261128` |
-| PR | [#540](https://github.com/aipify-project/aipify-platform/pull/540) · tip `43c6df42c` · **CODE_READY** (not merged) |
-| Baseline | `origin/main` includes #538 (`330bafc37`) + #539 (`39afd264f`) |
-| #538 Production | **LIVE** — `app.aipify.ai` → `dpl_G1MnFE4oWDZGaychFV25MweCN4PP` READY · commit `330bafc37` · aliases include `app.aipify.ai` |
-| #539 Production | **READY** — `39afd264f` → `dpl_C9ixMhyEeWUKtVeqxwjSHpB49GA9` / `dpl_6BE3eiXB2p9C71yykJG2wep7JYcG` |
+| PR | [#540](https://github.com/aipify-project/aipify-platform/pull/540) **MERGED** · merge `df498c1ab` |
+| Baseline | `origin/main` includes #538 + #539 + #540 |
+| #540 Production | **LIVE** — `app.aipify.ai` → `dpl_B4hC41LmuJbG6dim44Nu8fFZTcBd` READY · commit `df498c1ab` · aliases include `app.aipify.ai` |
+| #538 Production | Preserved in ancestry (usage/license journey) |
 | Public-chain freeze | untouched |
-| SQL apply / Stripe / provision / media upload / presence writer | none in this PR |
+| SQL apply / Stripe / provision / media upload / presence writer | none applied |
 
 ---
 
@@ -18,8 +18,8 @@
 
 | Phase | Status | Notes |
 | --- | --- | --- |
-| A Release #538 | **LIVE** | Deploy proof above; V5 builds on that baseline |
-| B Core configuration | **CODE_READY** | `buildOperationalConfigurationSnapshot` composes Agent 1 rules + quota + provision gate + appearance fail-closed |
+| A Release #538/#540 | **LIVE** | #540 Production deploy proof above |
+| B Core configuration | **LIVE** | `buildOperationalConfigurationSnapshot` composes Agent 1 rules + quota + provision gate + appearance fail-closed |
 | C Appearance | **BLOCKED** (theme writer) / **INTEGRATION_READY** (install chrome) | Fail-closed adapter + SQL candidate SHA `6a95f4dc…`; Connection domain API for icon/tone/welcome variant |
 | D/E Widget/domains/install | **INTEGRATION_READY** | Connection summary authoritative; never “connected” without proof |
 | F Provision/onboarding | **BLOCKED** (activation) | `WEBSITE_KOMPIS_SITE_PROVISION_LIVE=false`; boolean entitlement ≠ invented expiry |
@@ -29,7 +29,7 @@
 | J Product Center/media | **LIVE** (#531 reads) / upload **BLOCKED** in Production | No new media writes |
 | K Commercial | **CODE_READY** (reads) | Agent 1 `AGENT_CONTRACT_RULES` — no purchase CTA / no commission in APP |
 | L Presence | **BLOCKED** | No `lib/platform-portal/live-presence/` on main — see coordination doc |
-| M Design/test/release | **CODE_READY** | 1560 width; en/no/sv/da/pl/uk/es; contract tests |
+| M Design/test/release | **LIVE** | 1560 width; en/no/sv/da/pl/uk/es; contract tests; PR checks green then merged |
 
 ---
 
