@@ -1,32 +1,40 @@
-AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V4 — RESULT
-Agent 3 · feat/public-growth-support-activation-master-v4
-worktree aipify-core-support-complete-two-way-communication-v1
-main base a4c152bba · #541 9bb89cda9 in ancestry
-Prod: aipify.ai dpl_7d7UCebLBvjdt1AeUm52Cp3hVXBX @ ab9405dce (includes #541)
-     app.aipify.ai dpl_8DXLbjHzYdunsmMwMYcbZMpinTwH @ ab9405dce
+AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V5 — RESULT
+Agent 3 · feat/public-growth-support-activation-master-v5
+worktree: aipify-core-support-complete-two-way-communication-v1
+base: 7718ac5a8 · #546 fee716a5a LIVE on aipify.ai dpl_GVe6X3Q5LhXD8ykQUgeB14bJxtbF
 
-A NOTIFY SQL — BLOCKED no apply
- SHA256 b599dab2c473efa5df9d91088789f9a7d18da7fe50358455764b90333d8fe26a
- Staging missing presence_notifications / record_presence_notification
- Production ready but blocked until Staging proof
- See docs/platform/AIPIFY_SUPPORT_NOTIFY_SQL_V4_APPLY_STOP.md
+A STAGING PRESENCE FOUNDATION — CODE_READY (NOT applied)
+ file docs/sql-candidates/20261128_staging_presence_notifications_foundation_for_support_notify_v1.sql
+ SHA256 1e9dde4ceadff9acbe09222aad879a0f5b6ed888cba7f99cce81d03b4153a47a
+ mirrors Production customers.id tenant contract; Agent 4 heartbeat untouched
 
-B SUPPORT — LIVE inbox; notify BLOCKED; E2E BLOCKED
- SUP-1067A439 read-only
+B NOTIFY
+ V1 b599dab2… UNCHANGED — do not run until foundation + prefer v2
+ V2 CODE_READY (NEW YES required) — company_id→customers.id fix
+  file …_app_notify_v2_customer_tenant.sql
+  SHA256 37b5963b6e44917cbc1c984f1ace2ff5547eba223e2b0deadb7cfbb083f505ba
+ reason: Production tenant_id is customers.id; V1 would soft-fail
+ unit: support-notify-tenant.test.ts PASS
+ E2E BLOCKED (no sessions); SUP-1067A439 read-only
 
-C GA4 — BLOCKED
- NEXT_PUBLIC_GA_MEASUREMENT_ID present; Data API property/credentials UNSET
- visitorsToday fail-closed unavailable
+C GA4 — setup pack CODE_READY; Data API BLOCKED (env missing)
+ measurement ID present; need GA4_PROPERTY_ID + credentials (no secrets in chat)
 
-D GSC — BLOCKED submit (no authorized access)
- sitemap verified: home,privacy,terms,growth-partners,CSP,contact/support
+D GSC — BLOCKED submit; sitemap verified approved URLs only
 
-E EMAIL — fixtures PASS; Production gates remain false
- RESEND_API_KEY exists (unused); no real sends
+E EMAIL — fixtures PASS; Prod gates false; named recipient table awaits owner
 
-F LEGACY/FREEZE — NOT approved; matrix+drift report only
+F LEGACY/FREEZE — decision-ready only; not approved
 
-G Agent1 purchase coreValidated · Agent2 inbox · Agent4 activeUsers wait
+G Agent1/2/4 contracts respected; no parallel systems
 
-H NOT COMPLETE
- Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V4_REPORT.md
+H NOT COMPLETE — no apply/secrets/sends/redirects/freeze edits
+ Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V5_REPORT.md
+
+OWNER ACTIONS
+1) YES Staging foundation SHA 1e9dde4c…
+2) YES notify v2 Staging→Prod SHA 37b5963b…
+3) GA4 property+Data API env
+4) GSC sitemap submit
+5) Staging email named recipients
+6) Legacy/freeze later
