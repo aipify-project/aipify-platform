@@ -8728,7 +8728,13 @@
         "appearancePreviewBrandingLabel": "Merkevare",
         "appearancePreviewOn": "På",
         "appearancePreviewOff": "Av",
-        "appearancePreviewEmpty": "Ikke satt"
+        "appearancePreviewEmpty": "Ikke satt",
+        "appearanceEditorSave": "Lagre utseende",
+        "appearanceEditorReload": "Last inn på nytt",
+        "appearanceEditorSaving": "Lagrer…",
+        "appearanceEditorSaved": "Lagret",
+        "appearanceEditorError": "Aipify kunne ikke lagre utseende. Ingenting ble endret.",
+        "appearanceEditorWelcomePlaceholder": "Valgfri velkomstmelding"
       },
       "bedrift": {
         "dashboardTitle": "Oversikt for Kompis Bedrift",
