@@ -28,3 +28,9 @@ export {
   readWebsiteKompisAppearanceSettings,
   writeWebsiteKompisAppearanceSettings,
 } from "./server";
+export {
+  WEBSITE_KOMPIS_APPEARANCE_RUNTIME_CONSUMPTION,
+  APPEARANCE_VISITOR_BIND_FREEZE_YES_PACKET,
+  projectAppearanceForAppPreview,
+  resolveAppearanceRuntimeBindStatus,
+} from "./runtime-consumption";

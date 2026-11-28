@@ -15,7 +15,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import {
-  defaultWebsiteKompisAppearancePreview,
+  projectAppearanceForAppPreview,
   readWebsiteKompisAppearanceSettings,
   resolveWebsiteKompisAppearanceWriterGate,
 } from "@/lib/website-kompis-appearance";
@@ -40,15 +40,9 @@ export default async function WebsiteKompisAppearancePage() {
 
   const writerLive = gate.writerLive && appearanceRead.kind === "available";
   const writerUnavailable = !writerLive;
-  const preview =
-    appearanceRead.kind === "available"
-      ? {
-          accentToken: appearanceRead.settings.accentToken,
-          welcomeMessage: appearanceRead.settings.welcomeMessage,
-          showBranding: appearanceRead.settings.showBranding,
-          bindsPublicWidgetRuntime: false as const,
-        }
-      : defaultWebsiteKompisAppearancePreview();
+  const preview = projectAppearanceForAppPreview(
+    appearanceRead.kind === "available" ? appearanceRead.settings : null,
+  );
 
   const cards: Array<{
     href: string;
