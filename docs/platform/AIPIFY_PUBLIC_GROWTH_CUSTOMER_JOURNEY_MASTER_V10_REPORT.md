@@ -28,7 +28,7 @@ Base: `origin/main` `23f26e61b` (#558)
 | `platform_admins` for harness | 0 (cleaned) |
 | Browser E2E | **BLOCKED** — no authorized UI session passwords |
 | SUP-1067A439 | Untouched |
-| Production app HEAD | Merge `23f26e61b` deploy `dpl_8mA2JsXAFbytpLG78TGbdUkWAghf` was **BUILDING** during V10 verify — do not assume LIVE from merge alone |
+| Production app HEAD | Merge `23f26e61b` deploy `dpl_8mA2JsXAFbytpLG78TGbdUkWAghf` reached **READY** (aliases include `app.aipify.ai`) after verify start |
 
 ## B — Public journey contract
 
