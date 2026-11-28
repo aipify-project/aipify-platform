@@ -16,14 +16,18 @@ export type ConversionJourneyStep = {
   notes: string;
 };
 
-/** Ordered public journey: visit → CTA → signup → trial → checkout → purchase → support. */
+/**
+ * Ordered public journey: visit → CTA → signup → trial → checkout → purchase → support.
+ * Public product/pricing discovery uses page_view on `/` (+ section anchors), not a separate
+ * product_view event. APP catalog uses module_view (Agent 2). Purchases stay coreValidated.
+ */
 export const PUBLIC_CONVERSION_JOURNEY_V3: readonly ConversionJourneyStep[] = [
   {
     event: "page_view",
     owner: "shared",
     requiresConsent: true,
     requiresCoreValidation: false,
-    notes: "MarketingAnalyticsShell; SPA dedupe; no Platform/Super.",
+    notes: "MarketingAnalyticsShell; SPA dedupe; no Platform/Super. Covers / and /#product/#pricing.",
   },
   {
     event: "partner_referral_visit",

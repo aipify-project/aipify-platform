@@ -4,9 +4,12 @@ import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/Kompis
 import PublicSafeBackLink from "@/components/marketing/PublicSafeBackLink";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
+import { buildPublicCookieLocaleLanguages } from "@/lib/marketing/kompis-web-sales/sales-metadata";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { buildCspRegistrationFormLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
+
+const CSP_CANONICAL = "https://aipify.ai/certified-sales-partner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await loadKompisWebSalesRouteContext();
@@ -16,7 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t("marketing.certifiedSalesPartner.meta.title"),
     description: t("marketing.certifiedSalesPartner.meta.description"),
     robots: { index: true, follow: true },
-    alternates: { canonical: "https://aipify.ai/certified-sales-partner" },
+    alternates: {
+      canonical: CSP_CANONICAL,
+      languages: buildPublicCookieLocaleLanguages(CSP_CANONICAL),
+    },
   };
 }
 
