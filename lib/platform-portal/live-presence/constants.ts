@@ -20,3 +20,10 @@ export const PLATFORM_LIVE_PRESENCE_HEARTBEAT_RPC =
 
 export const PLATFORM_LIVE_PRESENCE_HEARTBEAT_API_PATH =
   "/api/live-presence/heartbeat";
+
+/**
+ * APP/SALE shell heartbeats are not Production-activated until a separate owner YES.
+ * While false, top-bar online metrics stay not_measured even if the snapshot RPC
+ * returns 0 — empty tables must not look like a live “nobody online” reading.
+ */
+export const PLATFORM_LIVE_PRESENCE_WRITERS_ACTIVATED = false;

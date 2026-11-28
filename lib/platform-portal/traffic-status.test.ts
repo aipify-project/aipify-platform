@@ -129,5 +129,6 @@ for (const count of [
 assert.equal(view.newAppCustomersToday.state, "value");
 assert.match(view.sources.visitorsToday, /GA4/);
 assert.match(view.sources.operational, /limited/i);
+assert.match(view.sources.appCustomersOnline, /writers not activated|no producer|presence/i);
 
 console.log("traffic-status.test.ts: ok");
