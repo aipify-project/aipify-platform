@@ -1,7 +1,0 @@
-2026-11-29 00:00:26.517 CET [59185] LOG:  starting PostgreSQL 18.6 (Postgres.app) on aarch64-apple-darwin23.6.0, compiled by Apple clang version 15.0.0 (clang-1500.3.9.4), 64-bit
-2026-11-29 00:00:26.518 CET [59185] LOG:  listening on IPv6 address "::1", port 55433
-2026-11-29 00:00:26.518 CET [59185] LOG:  listening on IPv4 address "127.0.0.1", port 55433
-2026-11-29 00:00:26.519 CET [59185] LOG:  Unix-domain socket path "/Users/veltrix/Development/aipify-product-operational-runtime-master-v7-20261128/.tmp/v9-appearance-pg/.s.PGSQL.55433" is too long (maximum 103 bytes)
-2026-11-29 00:00:26.519 CET [59185] WARNING:  could not create Unix-domain socket in directory "/Users/veltrix/Development/aipify-product-operational-runtime-master-v7-20261128/.tmp/v9-appearance-pg"
-2026-11-29 00:00:26.519 CET [59185] FATAL:  could not create any Unix-domain sockets
-2026-11-29 00:00:26.520 CET [59185] LOG:  database system is shut down
