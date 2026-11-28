@@ -4,7 +4,6 @@ import PublicSafeBackLink from "@/components/marketing/PublicSafeBackLink";
 import SupportIntakeForm from "@/components/marketing/SupportIntakeForm";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
-import { buildPublicCookieLocaleLanguages } from "@/lib/marketing/kompis-web-sales/sales-metadata";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSupportIntakeGateState } from "@/lib/support-intake";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
@@ -24,10 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
         : "marketing.supportIntake.subtitleInactive",
     ),
     robots: { index: true, follow: true },
-    alternates: {
-      canonical: SUPPORT_CANONICAL,
-      languages: buildPublicCookieLocaleLanguages(SUPPORT_CANONICAL),
-    },
+    alternates: { canonical: SUPPORT_CANONICAL },
   };
 }
 

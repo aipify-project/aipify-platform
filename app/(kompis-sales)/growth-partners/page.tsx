@@ -4,7 +4,6 @@ import type { GrowthPartnersPageLabels } from "@/components/marketing/growth-par
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
-import { buildPublicCookieLocaleLanguages } from "@/lib/marketing/kompis-web-sales/sales-metadata";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSection } from "@/lib/marketing/parse-marketing";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
@@ -28,10 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta?.title,
     description: meta?.description,
     robots: { index: true, follow: true },
-    alternates: {
-      canonical: GROWTH_PARTNERS_CANONICAL,
-      languages: buildPublicCookieLocaleLanguages(GROWTH_PARTNERS_CANONICAL),
-    },
+    alternates: { canonical: GROWTH_PARTNERS_CANONICAL },
   };
 }
 
