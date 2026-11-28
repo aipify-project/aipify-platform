@@ -34,3 +34,9 @@ export {
   projectAppearanceForAppPreview,
   resolveAppearanceRuntimeBindStatus,
 } from "./runtime-consumption";
+export {
+  APPEARANCE_WIDGET_RUNTIME_CHAIN,
+  PUBLIC_APPEARANCE_DTO_DEFAULTS,
+  toPublicAppearanceDto,
+} from "./public-appearance-dto";
+export type { PublicAppearanceDtoV1 } from "./public-appearance-dto";

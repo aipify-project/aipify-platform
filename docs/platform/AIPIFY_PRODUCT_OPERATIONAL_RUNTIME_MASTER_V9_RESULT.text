@@ -1,0 +1,102 @@
+AIPIFY_PRODUCT_OPERATIONAL_RUNTIME_MASTER_V9 — RESULT
+Agent 2 | Owner-approved Production Appearance SQL + master job
+Generated: 2026-11-28
+
+OVERALL
+Production appearance schema+grants LIVE · APP writer BLOCKED · visitor bind BLOCKED · E2E_VERIFIED no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Branch: agent/product-operational-runtime-master-v9-20261128
+Baseline main includes #550 b156d428c · #554 cfbba288a
+Worktree: /Users/veltrix/Development/aipify-product-operational-runtime-master-v7-20261128
+
+---
+PHASE A — Production SQL (owner-approved)
+STATUS: LIVE
+Files (exact SHA verified shasum -a 256):
+1) website_kompis_appearance_settings_v1.sql
+   SHA256 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696
+   Project qbcqoixhrvhnuwphefvw
+   Ledger 20261128230151 website_kompis_appearance_settings_v1
+2) website_kompis_appearance_settings_grants_v1.sql
+   SHA256 e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934
+   Ledger 20261128230204 website_kompis_appearance_settings_grants_v1
+Local disposable Postgres.app test: schema leaves EXECUTE revoked; grants → authenticated EXECUTE only among client roles; RLS on; anon false; table SELECT false
+Post-schema evidence: table EXISTS · auth/anon EXECUTE false
+Post-grants evidence: auth get/upsert EXECUTE true · anon false · table SELECT false · RLS true · policy_count 0 · search_path=public · security definer
+Staging NOT reapplied (ledgers 20261128222557 / 20261128222606 unchanged)
+Observed: Production lists service_role EXECUTE (postgres owner default); Staging listing authenticated+postgres only — reported, not repaired
+No writer flip · no secrets · no Production testwrites · no freeze
+
+PHASE B — Storage/access
+STATUS: INTEGRATION_READY
+Core get/upsert RPCs LIVE with grants · APP GET|PATCH /api/app/website-kompis/appearance still 503 while writer gated
+Production writer fail-closed (production_closed)
+Staging save/reload E2E: BLOCKED (no authorized isolated session) — not re-run
+Owner QA: Staging env AIPIFY_CORE_ENV=staging + WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=staging → save/reload + cross-tenant denial
+
+PHASE C — Production writer packet
+STATUS: CODE_READY (not activated)
+docs/platform/AIPIFY_APPEARANCE_PRODUCTION_WRITER_ACTIVATION_PACKET_V9.md
+SQL grants ≠ writer permission
+
+PHASE D — Core → widget
+STATUS: INTEGRATION_READY adapter · widget BLOCKED
+lib/website-kompis-appearance/public-appearance-dto.ts (allowlisted DTO, visitorBound=false)
+Freeze packet: docs/platform/AIPIFY_APPEARANCE_VISITOR_BIND_FREEZE_YES_PACKET_V9.md
+No frozen file edits · adapterReady=true · widgetOperative=false
+
+PHASE E — Provision
+STATUS: BLOCKED
+WEBSITE_KOMPIS_SITE_PROVISION_LIVE=false · provision-state fixtures PASS
+
+PHASE F — Product Center media
+STATUS: LIVE bucket · upload BLOCKED
+Production csp-product-media private · 2097152 · png/jpeg/webp
+PRODUCT_MEDIA_UPLOAD_ACTIVATION closed · synthetic_media_qa_v1 E2E BLOCKED (session/product/env)
+Packet: AIPIFY_PRODUCT_MEDIA_UPLOAD_PRODUCTION_YES_PACKET_V9.md
+
+PHASE G — Web/Bedrift/APP
+STATUS: LIVE preserved
+1560 · en/no/sv/da/pl/uk/es · Kompis NO/SV/DA · Buddy else · ungated catalog · gated ops
+
+PHASE H — Commercial handshake
+STATUS: CODE_READY
+purchaseCtaAllowed=false · no Stripe/financial writes · Agent 1 owns checkout
+
+PHASE I — Presence / Support
+STATUS: BLOCKED mount
+APP_LIVE_PRESENCE_PRODUCER_MOUNT_LIVE=false · Agent 3/4 untouched · no presence SQL reapply
+
+PHASE J — QA / delivery
+STATUS: local CODE_READY · E2E_VERIFIED no · COMPLETE no
+Tests PASS: public-appearance-dto · activation-v7 · runtime-consumption · operational-configuration · provision-state
+RESULT: this file + docs/platform/AIPIFY_PRODUCT_OPERATIONAL_RUNTIME_MASTER_V9_REPORT.md
+
+---
+FILES CHANGED (V9 code/docs PR)
+NEW
+- lib/website-kompis-appearance/public-appearance-dto.ts (+ test)
+- docs/platform/AIPIFY_APPEARANCE_PRODUCTION_WRITER_ACTIVATION_PACKET_V9.md
+- docs/platform/AIPIFY_APPEARANCE_VISITOR_BIND_FREEZE_YES_PACKET_V9.md
+- docs/platform/AIPIFY_PRODUCT_MEDIA_UPLOAD_PRODUCTION_YES_PACKET_V9.md
+- docs/platform/AIPIFY_PRODUCT_OPERATIONAL_RUNTIME_MASTER_V9_REPORT.md
+- docs/platform/AIPIFY_PRODUCT_OPERATIONAL_RUNTIME_MASTER_V9_RESULT.text
+MODIFIED
+- lib/website-kompis-appearance/activation-gate.ts (Production ledger evidence)
+- lib/website-kompis-appearance/index.ts (exports)
+
+---
+REMAINING EXACT YES (order)
+1) Production writer — AIPIFY_APPEARANCE_PRODUCTION_WRITER_ACTIVATION_PACKET_V9.md
+2) Visitor bind freeze — named Website Kompis Public Chain + AIPIFY_APPEARANCE_VISITOR_BIND_FREEZE_YES_PACKET_V9.md
+3) Provision LIVE / media upload / presence mount / Stripe — separate
+4) Signed-in E2E session
+
+STATUS LABELS (distinct)
+CODE_READY: writer/media packets · commercial gates
+INTEGRATION_READY: Core RPCs + APP API + public DTO adapter
+LIVE: Production schema+grants · media bucket · APP shell
+E2E_VERIFIED: no
+COMPLETE: no

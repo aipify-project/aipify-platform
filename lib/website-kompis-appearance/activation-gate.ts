@@ -22,7 +22,14 @@ export const WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE = {
   productionProjectRef: "qbcqoixhrvhnuwphefvw",
   stagingLedgerSchema: "20261128222557_website_kompis_appearance_settings_v1",
   stagingLedgerGrants: "20261128222606_website_kompis_appearance_settings_grants_v1",
-  applyBlockedUntilOwnerYes: true,
+  /** Master V9 owner-approved Production apply evidence */
+  productionLedgerSchema: "20261128230151_website_kompis_appearance_settings_v1",
+  productionLedgerGrants: "20261128230204_website_kompis_appearance_settings_grants_v1",
+  productionSchemaApplied: true,
+  productionGrantsApplied: true,
+  /** Writer activation remains blocked until separate Production writer YES */
+  applyBlockedUntilOwnerYes: false,
+  productionWriterBlockedUntilOwnerYes: true,
 } as const;
 
 export type AppearanceWriterGateReason =
