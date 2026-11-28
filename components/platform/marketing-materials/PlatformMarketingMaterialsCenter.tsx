@@ -23,9 +23,11 @@ type Props = {
   locale: string;
 };
 
-function statusKind(status: MarketingMaterialRecord["status"]): "completed" | "waiting" | "attention" {
+function statusKind(
+  status: MarketingMaterialRecord["status"],
+): "completed" | "waiting" | "needs_attention" {
   if (status === "published") return "completed";
-  if (status === "withdrawn") return "attention";
+  if (status === "withdrawn") return "needs_attention";
   return "waiting";
 }
 
