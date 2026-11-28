@@ -143,11 +143,14 @@ test("agent interop rules keep customer/seller separation and no purchase CTA fr
 test("SQL candidates: bytes match recorded SHAs and sidecars", () => {
   const f = COMMERCIAL_BILLING_SQL_CANDIDATES.foundation;
   const s = COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead;
+  const g = COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants;
   assert.equal(sha(f.path), f.sha256);
   assert.equal(sha(s.path), s.sha256);
+  assert.equal(sha(g.path), g.sha256);
   assert.equal(f.sha256, "2ee4239b4566c04a0c136e9fc3a311ba7c6e7664c392ccd18916d6fb9b2dd30d");
   assert.equal(s.sha256, "57269903f43b080ef3156c41fbf354250a2a20ada66d04e638e8ade9aecb0e0d");
-  for (const c of [f, s]) {
+  assert.equal(g.sha256, "d3e26f7e922b63967a2517355ad96fce0d66b12ddd195b2ea179e7a26972e25e");
+  for (const c of [f, s, g]) {
     const sidecar = readFileSync(join(root, `${c.path}.sha256`), "utf8");
     assert.ok(sidecar.startsWith(c.sha256), c.path);
   }
@@ -156,6 +159,9 @@ test("SQL candidates: bytes match recorded SHAs and sidecars", () => {
   assert.equal(s.applyStatus, "STAGING_APPLIED_PRODUCTION_NOT_APPLIED");
   assert.equal(s.stagingApplied, true);
   assert.equal(s.productionApplied, false);
+  assert.equal(g.applyStatus, "PREPARED_ONLY");
+  assert.equal(g.stagingApplied, false);
+  assert.equal(g.productionApplied, false);
 });
 
 test("snapshot read SQL: PREPARED_ONLY, exactly one candidate, security definer, revoke-all and no grants", () => {
@@ -255,4 +261,27 @@ test("docs: V3 integration master + Production snapshot YES package exist", () =
   const prodSnap = join(root, "docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_PRODUCTION_YES_PACKAGE_V3.md");
   assert.ok(existsSync(prodSnap));
   assert.ok(readFileSync(prodSnap, "utf8").includes(COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256));
+});
+
+test("docs: V4 runtime master + EXECUTE grants + Stripe test-mode YES packages exist", () => {
+  const v4 = join(root, "docs/platform/AIPIFY_COMMERCIAL_REVENUE_RUNTIME_MASTER_V4.md");
+  assert.ok(existsSync(v4) && statSync(v4).size > 800);
+  const md = readFileSync(v4, "utf8");
+  for (const needle of [
+    "runIsolatedPaymentRuntime",
+    "CODE_READY",
+    "E2E_VERIFIED",
+    COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.sha256,
+    "Agent 2",
+    "Agent 3",
+    "Agent 4",
+  ]) {
+    assert.ok(md.includes(needle), `V4 docs missing: ${needle}`);
+  }
+  const grants = join(root, "docs/platform/AIPIFY_COMMERCIAL_RPC_EXECUTE_GRANTS_YES_PACKAGE_V4.md");
+  const stripe = join(root, "docs/platform/AIPIFY_COMMERCIAL_STRIPE_TEST_MODE_FIRST_PAYMENT_YES_PACKAGE_V4.md");
+  assert.ok(existsSync(grants));
+  assert.ok(existsSync(stripe));
+  assert.ok(readFileSync(grants, "utf8").includes(COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.sha256));
+  assert.ok(readFileSync(stripe, "utf8").includes("YES STRIPE TEST-MODE FIRST PAYMENT"));
 });
