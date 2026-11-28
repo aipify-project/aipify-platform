@@ -86,10 +86,11 @@ export const COMMERCIAL_BILLING_SQL_CANDIDATES = {
   executeGrants: {
     path: "docs/platform/sql-candidates/sales_partner_commercial_rpc_execute_grants_v1.sql",
     sha256: "d3e26f7e922b63967a2517355ad96fce0d66b12ddd195b2ea179e7a26972e25e",
-    applyStatus: "PREPARED_ONLY",
-    stagingApplied: false,
+    applyStatus: "STAGING_APPLIED_PRODUCTION_NOT_APPLIED",
+    stagingApplied: true,
+    stagingLedgerVersion: "20261128224952",
     productionApplied: false,
-    grants: "service_role_only_when_applied",
+    grants: "service_role_only",
   },
 } as const;
 
@@ -106,7 +107,10 @@ export const COMMERCIAL_BILLING_APPLY_EVIDENCE = {
     snapshotRpcInstalled: true,
     snapshotLedgerVersion: "20261128213534",
     snapshotRpcSha256: "57269903f43b080ef3156c41fbf354250a2a20ada66d04e638e8ade9aecb0e0d",
-    snapshotRpcExecuteGranted: false,
+    /** service_role EXECUTE applied V5 (ledger 20261128224952). anon/authenticated remain 0. */
+    snapshotRpcExecuteGranted: true,
+    executeGrantsLedgerVersion: "20261128224952",
+    executeGrantsAnonAuthenticated: false,
   },
   production: {
     projectRef: "qbcqoixhrvhnuwphefvw",
@@ -136,7 +140,13 @@ export const COMMERCIAL_RESOLVED_OWNER_APPROVALS = {
     resolvedBy: "parent_apply_staging_snapshot_read",
     ledgerVersion: "20261128213534",
     projectRef: "auedugihkduoaikfusqe",
-    executeGrants: "NOT_GRANTED_separate_yes",
+    executeGrants: "APPLIED_SERVICE_ROLE_20261128224952",
+  },
+  staging_apply_execute_grants_service_role_only: {
+    resolvedBy: "parent_apply_staging_execute_grants_v5",
+    ledgerVersion: "20261128224952",
+    projectRef: "auedugihkduoaikfusqe",
+    grants: "service_role_only",
   },
 } as const;
 

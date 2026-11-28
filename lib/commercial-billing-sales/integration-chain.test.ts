@@ -322,7 +322,7 @@ test("chain: mapping → intent → signed webhook → entitlement → receipt �
   assert.equal(contract.purchaseCtaGate.allowed, false);
 });
 
-test("chain: purchase CTA / checkout / Stripe live stay closed even with every fact true (no EXECUTE, no live)", () => {
+test("chain: purchase CTA / checkout / Stripe live stay closed even with every fact true (no live)", () => {
   const allFacts = {
     stagingFoundationApplied: true,
     productionFoundationApplied: true,
@@ -338,10 +338,9 @@ test("chain: purchase CTA / checkout / Stripe live stay closed even with every f
     assert.equal(d.allowed, false, action);
     if (!d.allowed) assert.ok(d.reasons.includes("writer_locked_in_code") && d.reasons.includes("owner_approval_required"), action);
   }
-  // Today's evidence, per environment: installed-without-EXECUTE never opens a snapshot read.
-  for (const env of ["staging", "production"] as const) {
-    assert.equal(evaluateActivation("read_license_snapshot_rpc", resolveActivationReadinessForEnvironment(env)).allowed, false, env);
-  }
+  // Staging service_role EXECUTE opens the non-writer snapshot read gate; Production stays closed.
+  assert.equal(evaluateActivation("read_license_snapshot_rpc", resolveActivationReadinessForEnvironment("staging")).allowed, true);
+  assert.equal(evaluateActivation("read_license_snapshot_rpc", resolveActivationReadinessForEnvironment("production")).allowed, false);
 });
 
 // ------------------------------------------------------------------ negatives

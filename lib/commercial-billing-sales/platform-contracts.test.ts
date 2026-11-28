@@ -159,9 +159,10 @@ test("SQL candidates: bytes match recorded SHAs and sidecars", () => {
   assert.equal(s.applyStatus, "STAGING_APPLIED_PRODUCTION_NOT_APPLIED");
   assert.equal(s.stagingApplied, true);
   assert.equal(s.productionApplied, false);
-  assert.equal(g.applyStatus, "PREPARED_ONLY");
-  assert.equal(g.stagingApplied, false);
+  assert.equal(g.applyStatus, "STAGING_APPLIED_PRODUCTION_NOT_APPLIED");
+  assert.equal(g.stagingApplied, true);
   assert.equal(g.productionApplied, false);
+  assert.equal(g.stagingLedgerVersion, "20261128224952");
 });
 
 test("snapshot read SQL: PREPARED_ONLY, exactly one candidate, security definer, revoke-all and no grants", () => {

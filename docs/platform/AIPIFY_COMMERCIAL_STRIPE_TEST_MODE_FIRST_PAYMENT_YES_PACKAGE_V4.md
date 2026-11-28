@@ -1,33 +1,42 @@
 # Stripe test-mode — first authorized test payment YES Package V4
 
-**APPLY_BLOCKED_UNTIL_OWNER_YES**
+**STATUS: OWNER YES EXISTS · PREFLIGHT BLOCKED (Preview Stripe test credentials missing)**
 
-This package does **not** enable Production Stripe LIVE, live Checkout Session
-creation on Production, or purchase CTA. It authorizes an isolated Stripe
-**test-mode** credential set + one controlled test payment for QA.
+Owner authorized one isolated Stripe test-mode Checkout (V5). Payment was **not** run because
+isolation/test-mode could not be proven for Staging/Preview.
 
-## Preconditions (already verified)
+## Blocker (exact)
 
-| Item | Status |
-|------|--------|
-| Commercial fixture runtime (`runIsolatedPaymentRuntime`) | CODE_READY |
-| Production foundation SQL | Applied `20261128213429` |
-| Staging snapshot SQL | Applied `20261128213534`, 0 EXECUTE |
-| EXECUTE grants | NOT applied (separate YES) |
-| purchaseCtaAllowed | false (code-locked) |
+Vercel project `aipify-platform` (`prj_tPgcqwgUAAkGvBy802arVXVYf1fv`):
 
-## Owner setup recipe (no secrets in this doc)
+| Key | Preview | Production |
+|-----|---------|------------|
+| `STRIPE_SECRET_KEY` | MISSING | present — **do not use for Staging test** |
+| `STRIPE_WEBHOOK_SECRET` | MISSING | present — **do not use for Staging test** |
+| `AIPIFY_APP_COMMERCE_TEST_CHECKOUT` | MISSING | N/A (Production checkout always closed in code) |
 
-1. Create / select a Stripe **test-mode** account (or test workspace) dedicated to Aipify commercial QA.
-2. In Vercel / secrets store, configure **test** keys only (names illustrative — do not paste values):
-   - `STRIPE_SECRET_KEY` = `sk_test_…`
-   - `STRIPE_WEBHOOK_SECRET` = `whsec_…` (from a test endpoint)
-   - Optional publishable `pk_test_…` for APP surfaces owned by Agent 2
-3. Point a **test** webhook endpoint at the staging/preview webhook route; verify signature with the test `whsec`.
-4. Confirm `livemode=false` on all events; Production rejects `livemode=true` while LIVE wiring is off.
-5. Do **not** create live products/prices; use fixture mapping or explicitly approved test Price ids.
+Local agent environment: all Stripe keys MISSING.
 
-## Exact owner YES line (copy)
+## Exact owner setup (Preview only)
+
+1. Stripe Dashboard → **Test mode** → create/select test webhook endpoint  
+   URL: `https://<preview-host>/api/webhooks/stripe`
+2. Vercel → Project → Settings → Environment Variables → **Preview**:
+   - `STRIPE_SECRET_KEY` = `sk_test_…` (never `sk_live_`)
+   - `STRIPE_WEBHOOK_SECRET` = `whsec_…` from the test endpoint
+   - `AIPIFY_APP_COMMERCE_TEST_CHECKOUT` = `1`
+3. Redeploy Preview. Confirm server sees `sk_test_` via `isStripeSecretTestMode` (no secret logging).
+4. Ensure one published commerce offer has `stripe_price_id` starting with `price_` (test Price).
+5. Re-invoke Agent 1 for **one** authorized test Checkout only.
+
+## Routes / gates (repo facts)
+
+- Webhook: `app/api/webhooks/stripe/route.ts` → `STRIPE_WEBHOOK_SECRET`
+- Commerce checkout: `lib/app-commerce/create-commerce-checkout.ts` + `checkout-policy.ts`
+- Production checkout: always closed (`production_checkout_closed`)
+- `purchaseCtaAllowed=false` remains until separate LIVE YES
+
+## Exact owner YES line (already granted for Staging test; re-confirm if env changes)
 
 ```
 YES STRIPE TEST-MODE FIRST PAYMENT
@@ -35,20 +44,3 @@ on isolated test credentials only (sk_test / whsec test).
 No Production LIVE keys. No purchase CTA. No payout.
 One authorized test Checkout + signed webhook on Staging/preview only.
 ```
-
-## First authorized test payment checklist
-
-1. Owner YES above recorded
-2. Test credentials configured (never committed)
-3. EXECUTE grants YES applied on Staging (if Core hydrate required)
-4. Agent 2 APP surface uses existing DTOs with `purchaseCtaAllowed=false` until checkout LIVE YES
-5. Run one test Checkout → webhook `invoice.paid` → entitlement active → receipt readable
-6. Capture evidence: session id (cs_test_…), event id, tenant id, amount/currency — no secrets
-
-## Explicitly still blocked after this YES
-
-- Production Stripe LIVE / `sk_live_`
-- Production live Checkout Session creation
-- Purchase CTA (`purchaseCtaAllowed`)
-- Percent commission activation / payout automation
-- Fabricated invoices / real invoice send

@@ -66,10 +66,10 @@ export const ACTIVATION_WRITER_KEYS = [
 
 /**
  * Parent-verified baseline (2026-11-28, see COMMERCIAL_BILLING_APPLY_EVIDENCE):
- *  - Staging auedugihkduoaikfusqe: foundation migration 20261128201827 present; snapshot RPC INSTALLED,
- *    no EXECUTE grants.
- *  - Production qbcqoixhrvhnuwphefvw: foundation migration 20261128213429 present (0 seeds, no
- *    anon/authenticated grants); snapshot RPC NOT installed.
+ *  - Staging auedugihkduoaikfusqe: foundation 20261128201827; snapshot 20261128213534;
+ *    service_role EXECUTE 20261128224952 (anon/authenticated still 0).
+ *  - Production qbcqoixhrvhnuwphefvw: foundation 20261128213429; snapshot RPC NOT installed;
+ *    no end-user EXECUTE; no Production execute-grants apply in V5.
  * Every writer is closed.
  */
 export const ACTIVATION_READINESS: Readonly<ActivationReadiness> = Object.freeze({
@@ -77,7 +77,8 @@ export const ACTIVATION_READINESS: Readonly<ActivationReadiness> = Object.freeze
   productionFoundationApplied: true,
   snapshotRpcAvailable: true,
   productionSnapshotRpcAvailable: false,
-  snapshotRpcExecuteGranted: false,
+  /** Staging service_role EXECUTE only. Production remains false via resolveActivationReadinessForEnvironment. */
+  snapshotRpcExecuteGranted: true,
   stripeLive: false,
   checkoutLive: false,
   payoutLive: false,
@@ -95,11 +96,13 @@ export const ACTIVATION_ENVIRONMENTS = {
     projectRef: "auedugihkduoaikfusqe",
     foundationMigrationVersion: "20261128201827",
     snapshotMigrationVersion: "20261128213534",
+    executeGrantsMigrationVersion: "20261128224952",
   },
   production: {
     projectRef: "qbcqoixhrvhnuwphefvw",
     foundationMigrationVersion: "20261128213429",
     snapshotMigrationVersion: null,
+    executeGrantsMigrationVersion: null,
   },
 } as const;
 
@@ -347,10 +350,10 @@ export const COMMERCIAL_ACTIVATION_YES_PACKAGES = {
     sqlSha256: COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256,
     projectRef: ACTIVATION_ENVIRONMENTS.staging.projectRef,
     /** APPLIED on Staging by parent 2026-11-28. Production snapshot is NOT applied (separate YES). */
-    status: "APPLIED_STAGING_NO_EXECUTE_GRANTS",
+    status: "APPLIED_STAGING_EXECUTE_SERVICE_ROLE_20261128224952",
     stagingLedgerVersion: ACTIVATION_ENVIRONMENTS.staging.snapshotMigrationVersion,
     productionSnapshot: "NOT_APPLIED_SEPARATE_YES",
-    executeGrants: "deferred_separate_yes",
+    executeGrants: "STAGING_SERVICE_ROLE_APPLIED_PRODUCTION_SEPARATE_YES",
   },
   snapshotReadProduction: {
     doc: "docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_PRODUCTION_YES_PACKAGE_V3.md",
@@ -359,18 +362,19 @@ export const COMMERCIAL_ACTIVATION_YES_PACKAGES = {
     projectRef: ACTIVATION_ENVIRONMENTS.production.projectRef,
     status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
     productionFoundationLedgerVersion: ACTIVATION_ENVIRONMENTS.production.foundationMigrationVersion,
-    executeGrants: "deferred_separate_yes",
+    executeGrants: "after_snapshot_separate_yes",
   },
   executeGrants: {
     doc: "docs/platform/AIPIFY_COMMERCIAL_RPC_EXECUTE_GRANTS_YES_PACKAGE_V4.md",
     sqlPath: COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.path,
     sqlSha256: COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.sha256,
-    status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
+    status: "STAGING_APPLIED_PRODUCTION_NOT_APPLIED",
+    stagingLedgerVersion: ACTIVATION_ENVIRONMENTS.staging.executeGrantsMigrationVersion,
     grants: "service_role_only",
   },
   stripeTestModeFirstPayment: {
     doc: "docs/platform/AIPIFY_COMMERCIAL_STRIPE_TEST_MODE_FIRST_PAYMENT_YES_PACKAGE_V4.md",
-    status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
+    status: "BLOCKED_PREVIEW_STRIPE_TEST_CREDENTIALS_MISSING",
     productionLive: false,
     purchaseCta: false,
   },
@@ -381,12 +385,13 @@ const YES_PACKAGE_BY_APPROVAL: Readonly<Record<string, string>> = {
   staging_apply_snapshot_read_rpc_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
   execute_grant_role_matrix: COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.doc,
   staging_apply_snapshot_read_rpc_and_execute_grants: COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.doc,
+  production_execute_grants_service_role_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.doc,
   production_apply_snapshot_read_rpc_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadProduction.doc,
   stripe_live_activation_and_secrets: COMMERCIAL_ACTIVATION_YES_PACKAGES.stripeTestModeFirstPayment.doc,
 };
 
-/** V2 additions: V1's combined snapshot+grants approval was split; the snapshot half is now APPLIED on Staging, so only the EXECUTE grant matrix remains open. */
-const V2_ADDITIONS = ["execute_grant_role_matrix"] as const;
+/** V2 additions: Staging EXECUTE applied V5; Production EXECUTE of the same candidate remains open. */
+const V2_ADDITIONS = ["production_execute_grants_service_role_only"] as const;
 
 /** V3: Production snapshot read RPC is its own YES (Staging snapshot is applied; Production is not). */
 const V3_ADDITIONS = ["production_apply_snapshot_read_rpc_only"] as const;

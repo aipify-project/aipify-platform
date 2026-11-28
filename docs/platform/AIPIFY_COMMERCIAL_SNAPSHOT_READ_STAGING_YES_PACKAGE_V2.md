@@ -1,11 +1,12 @@
 # Sales Partner License Snapshot Read — Staging YES Package V2
 
-**STATUS: APPLIED_STAGING_NO_EXECUTE_GRANTS (2026-11-28) — DO NOT RE-APPLY**
+**STATUS: APPLIED_STAGING_EXECUTE_SERVICE_ROLE_20261128224952 — DO NOT RE-APPLY SNAPSHOT SQL**
 
-Owner YES was consumed by the parent Agent 1 apply under
-`AIPIFY_COMMERCIAL_REVENUE_INTEGRATION_MASTER_V3`. Ledger version
-`20261128213534` on Staging `auedugihkduoaikfusqe`. EXECUTE grants were
-**not** part of this apply.
+Owner YES for the snapshot RPC was consumed under
+`AIPIFY_COMMERCIAL_REVENUE_INTEGRATION_MASTER_V3` (ledger `20261128213534`).
+EXECUTE for `service_role` was applied later under
+`AIPIFY_COMMERCIAL_REVENUE_OPERATIONAL_ACTIVATION_MASTER_V5` (grants ledger
+`20261128224952`). Do not re-apply this snapshot SQL file.
 
 ## Candidate (bytes frozen)
 
@@ -15,7 +16,7 @@ Owner YES was consumed by the parent Agent 1 apply under
 | SHA-256 | `57269903f43b080ef3156c41fbf354250a2a20ada66d04e638e8ade9aecb0e0d` |
 | Target | Staging Core `auedugihkduoaikfusqe` only |
 | RPC | `get_sales_partner_program_license_snapshot(uuid)` |
-| Grants | **None in candidate** — `REVOKE ALL`; EXECUTE role matrix is a **separate YES** |
+| Grants | Candidate itself has no EXECUTE; `service_role` granted via separate grants SQL V5 |
 | Depends on | Foundation tables (Staging applied `20261128201827`) |
 
 ## Staging apply evidence (2026-11-28)
@@ -24,7 +25,7 @@ Owner YES was consumed by the parent Agent 1 apply under
 |-------|-------|
 | Ledger | `20261128213534` |
 | RPC | installed, security definer |
-| EXECUTE grants | **0** (anon / authenticated / PUBLIC) |
+| EXECUTE grants | anon/authenticated/PUBLIC **0**; `service_role` granted V5 (`20261128224952`) |
 | Seeds | none |
 | Foundation tables | unchanged |
 | CSP partners | unchanged (10 on Staging) |
@@ -40,6 +41,6 @@ on auedugihkduoaikfusqe only. No EXECUTE grants. No Production. No Stripe.
 
 ## Separate follow-up YES (not this package)
 
-1. **EXECUTE grant role matrix** for snapshot / capacity / activate RPCs
+1. **Production EXECUTE grants** — same grants SQL SHA (Staging already applied)
 2. **Production snapshot read SQL** — see
    `docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_PRODUCTION_YES_PACKAGE_V3.md`
