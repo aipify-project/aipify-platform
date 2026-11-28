@@ -81,3 +81,12 @@ Do **not** treat a shortened SHA as approval. Use full SHA-256 below.
 - #525/#530 price/commission contracts preserved  
 - #531 content/media read paths LIVE; Production upload closed  
 - #538/#540 operational journeys LIVE on APP  
+
+## Staging applied (Master V7 — 2026-11-28)
+
+| Candidate | Staging ledger | Project |
+| --- | --- | --- |
+| Appearance schema SHA `6a95f4dc…` | `20261128222557_website_kompis_appearance_settings_v1` | `auedugihkduoaikfusqe` |
+| Appearance grants SHA `e9670e81…` | `20261128222606_website_kompis_appearance_settings_grants_v1` | `auedugihkduoaikfusqe` |
+
+Production (`qbcqoixhrvhnuwphefvw`) still has **no** appearance table/RPCs. APP writer uses Staging-only env gate — never a global true.

@@ -7666,7 +7666,13 @@
         "appearancePreviewBrandingLabel": "Брендинг",
         "appearancePreviewOn": "Увімк.",
         "appearancePreviewOff": "Вимк.",
-        "appearancePreviewEmpty": "Не задано"
+        "appearancePreviewEmpty": "Не задано",
+        "appearanceEditorSave": "Зберегти вигляд",
+        "appearanceEditorReload": "Перезавантажити",
+        "appearanceEditorSaving": "Збереження…",
+        "appearanceEditorSaved": "Збережено",
+        "appearanceEditorError": "Aipify не зміг зберегти вигляд. Нічого не змінено.",
+        "appearanceEditorWelcomePlaceholder": "Необов’язкове вітання"
       },
       "bedrift": {
         "dashboardTitle": "Огляд Buddy Business",

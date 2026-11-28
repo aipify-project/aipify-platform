@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon, type HubFeatureIconKind } from "@/components/app/hubs/HubFeatureIcon";
+import { WebsiteKompisAppearanceEditor } from "@/components/app/website-kompis/WebsiteKompisAppearanceEditor";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { hubCommon, hubT } from "@/lib/app-portal/hubs/hub-copy";
 import {
@@ -12,15 +13,16 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
 import {
   defaultWebsiteKompisAppearancePreview,
   readWebsiteKompisAppearanceSettings,
+  resolveWebsiteKompisAppearanceWriterGate,
 } from "@/lib/website-kompis-appearance";
 
 /**
- * Kompis Web appearance — fail-closed for theme/welcome Core writer until activation YES.
- * Install chrome (icon / tone / welcome variant) is edited on Connection via existing
- * domain settings API — not duplicated here. Public-chain runtime is not mutated.
+ * Kompis Web appearance — Core writer only when Staging activation env is set.
+ * Production stays fail-closed. Public-chain runtime is not mutated.
  */
 export default async function WebsiteKompisAppearancePage() {
   const locale = await getLocale();
@@ -28,8 +30,16 @@ export default async function WebsiteKompisAppearancePage() {
   const t = createTranslator(dict);
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
-  const appearanceRead = await readWebsiteKompisAppearanceSettings();
-  const writerUnavailable = appearanceRead.kind !== "available";
+  const gate = resolveWebsiteKompisAppearanceWriterGate();
+
+  let appearanceRead = await readWebsiteKompisAppearanceSettings();
+  if (gate.writerLive) {
+    const supabase = await createClient();
+    appearanceRead = await readWebsiteKompisAppearanceSettings(supabase);
+  }
+
+  const writerLive = gate.writerLive && appearanceRead.kind === "available";
+  const writerUnavailable = !writerLive;
   const preview =
     appearanceRead.kind === "available"
       ? {
@@ -135,7 +145,29 @@ export default async function WebsiteKompisAppearancePage() {
               {hubT(t, "web.appearanceCandidateReadyNote")}
             </p>
           </section>
-        ) : null}
+        ) : (
+          <WebsiteKompisAppearanceEditor
+            initial={appearanceRead.kind === "available" ? appearanceRead.settings : null}
+            defaults={{
+              accentToken: preview.accentToken,
+              welcomeMessage: preview.welcomeMessage,
+              showBranding: preview.showBranding,
+            }}
+            labels={{
+              accentLabel: hubT(t, "web.appearancePreviewAccentLabel"),
+              welcomeLabel: hubT(t, "web.appearancePreviewWelcomeLabel"),
+              brandingLabel: hubT(t, "web.appearancePreviewBrandingLabel"),
+              brandingOn: hubT(t, "web.appearancePreviewOn"),
+              brandingOff: hubT(t, "web.appearancePreviewOff"),
+              save: hubT(t, "web.appearanceEditorSave"),
+              reload: hubT(t, "web.appearanceEditorReload"),
+              saving: hubT(t, "web.appearanceEditorSaving"),
+              saved: hubT(t, "web.appearanceEditorSaved"),
+              errorGeneric: hubT(t, "web.appearanceEditorError"),
+              welcomePlaceholder: hubT(t, "web.appearanceEditorWelcomePlaceholder"),
+            }}
+          />
+        )}
         <p
           className="rounded-xl border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--app-text-muted)]"
           role="note"

@@ -8651,7 +8651,13 @@
         "appearancePreviewBrandingLabel": "Branding",
         "appearancePreviewOn": "On",
         "appearancePreviewOff": "Off",
-        "appearancePreviewEmpty": "Not set"
+        "appearancePreviewEmpty": "Not set",
+        "appearanceEditorSave": "Save appearance",
+        "appearanceEditorReload": "Reload",
+        "appearanceEditorSaving": "Saving…",
+        "appearanceEditorSaved": "Saved",
+        "appearanceEditorError": "Aipify could not save appearance. Nothing was changed.",
+        "appearanceEditorWelcomePlaceholder": "Optional welcome message"
       },
       "bedrift": {
         "dashboardTitle": "Buddy Business overview",

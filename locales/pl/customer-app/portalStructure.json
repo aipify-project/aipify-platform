@@ -7666,7 +7666,13 @@
         "appearancePreviewBrandingLabel": "Branding",
         "appearancePreviewOn": "Wł.",
         "appearancePreviewOff": "Wył.",
-        "appearancePreviewEmpty": "Nie ustawiono"
+        "appearancePreviewEmpty": "Nie ustawiono",
+        "appearanceEditorSave": "Zapisz wygląd",
+        "appearanceEditorReload": "Odśwież",
+        "appearanceEditorSaving": "Zapisywanie…",
+        "appearanceEditorSaved": "Zapisano",
+        "appearanceEditorError": "Aipify nie mógł zapisać wyglądu. Nic nie zostało zmienione.",
+        "appearanceEditorWelcomePlaceholder": "Opcjonalna wiadomość powitalna"
       },
       "bedrift": {
         "dashboardTitle": "Przegląd Buddy Business",
