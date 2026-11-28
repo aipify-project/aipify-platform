@@ -13,3 +13,18 @@ export {
   validateWebsiteKompisAppearanceDraft,
   writeWebsiteKompisAppearanceFailClosed,
 } from "./fail-closed";
+export {
+  WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE,
+  WEBSITE_KOMPIS_APPEARANCE_RPC,
+  WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE,
+  resolveWebsiteKompisAppearanceWriterGate,
+} from "./activation-gate";
+export {
+  defaultWebsiteKompisAppearancePreview,
+  buildWebsiteKompisAppearancePreview,
+  previewFromSettings,
+} from "./preview";
+export {
+  readWebsiteKompisAppearanceSettings,
+  writeWebsiteKompisAppearanceSettings,
+} from "./server";

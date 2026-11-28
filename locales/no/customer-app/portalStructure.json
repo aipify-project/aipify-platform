@@ -8720,7 +8720,15 @@
         "usageCard": "Se svarkvote og gjenværende kapasitet uten å finne opp nullverdier.",
         "appearanceInstallChromeCard": "Åpne Tilkobling for å redigere startikon, tone og velkomststil for et verifisert domene — via eksisterende Core-installasjonsinnstillinger.",
         "appearanceWriterUnavailable": "Temaeditor ikke aktivert",
-        "appearanceWriterBlockedBody": "Aksentfarge og fri tekst-velkomst kan ikke redigeres her ennå. Core-utseendeinnstillinger krever egen eiergodkjenning. Installasjonsutseende forblir under Tilkobling."
+        "appearanceWriterBlockedBody": "Aksentfarge og fri tekst-velkomst kan ikke redigeres her ennå. Core-utseendeinnstillinger krever egen eiergodkjenning. Installasjonsutseende forblir under Tilkobling.",
+        "appearancePreviewLocalTitle": "Lokale forhåndsvisningsverdier",
+        "appearancePreviewLocalBody": "Forhåndsvisning bruker samme APP-skjema (aksent, velkomst, merkevare). Den endrer ikke den frosne offentlige besøks-widgeten før Core-publisering er godkjent.",
+        "appearancePreviewAccentLabel": "Aksent",
+        "appearancePreviewWelcomeLabel": "Velkomst",
+        "appearancePreviewBrandingLabel": "Merkevare",
+        "appearancePreviewOn": "På",
+        "appearancePreviewOff": "Av",
+        "appearancePreviewEmpty": "Ikke satt"
       },
       "bedrift": {
         "dashboardTitle": "Oversikt for Kompis Bedrift",

@@ -12,10 +12,13 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
-import { readWebsiteKompisAppearanceFailClosed } from "@/lib/website-kompis-appearance";
+import {
+  defaultWebsiteKompisAppearancePreview,
+  readWebsiteKompisAppearanceSettings,
+} from "@/lib/website-kompis-appearance";
 
 /**
- * Kompis Web appearance — fail-closed for theme/welcome Core writer (candidate only).
+ * Kompis Web appearance — fail-closed for theme/welcome Core writer until activation YES.
  * Install chrome (icon / tone / welcome variant) is edited on Connection via existing
  * domain settings API — not duplicated here. Public-chain runtime is not mutated.
  */
@@ -25,8 +28,17 @@ export default async function WebsiteKompisAppearancePage() {
   const t = createTranslator(dict);
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
-  const appearanceRead = readWebsiteKompisAppearanceFailClosed();
-  const writerUnavailable = appearanceRead.kind === "writer_unavailable";
+  const appearanceRead = await readWebsiteKompisAppearanceSettings();
+  const writerUnavailable = appearanceRead.kind !== "available";
+  const preview =
+    appearanceRead.kind === "available"
+      ? {
+          accentToken: appearanceRead.settings.accentToken,
+          welcomeMessage: appearanceRead.settings.welcomeMessage,
+          showBranding: appearanceRead.settings.showBranding,
+          bindsPublicWidgetRuntime: false as const,
+        }
+      : defaultWebsiteKompisAppearancePreview();
 
   const cards: Array<{
     href: string;
@@ -130,6 +142,43 @@ export default async function WebsiteKompisAppearancePage() {
         >
           {hubT(t, "web.appearanceHonestNote")}
         </p>
+        <section
+          className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-4 text-sm"
+          aria-label={hubT(t, "web.appearancePreviewLocalTitle")}
+        >
+          <h2 className="text-base font-semibold text-[var(--app-text)]">
+            {hubT(t, "web.appearancePreviewLocalTitle")}
+          </h2>
+          <p className="mt-2 text-[var(--app-text-muted)]">
+            {hubT(t, "web.appearancePreviewLocalBody")}
+          </p>
+          <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
+                {hubT(t, "web.appearancePreviewAccentLabel")}
+              </dt>
+              <dd className="font-medium text-[var(--app-text)]">{preview.accentToken}</dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
+                {hubT(t, "web.appearancePreviewWelcomeLabel")}
+              </dt>
+              <dd className="font-medium text-[var(--app-text)]">
+                {preview.welcomeMessage ?? hubT(t, "web.appearancePreviewEmpty")}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
+                {hubT(t, "web.appearancePreviewBrandingLabel")}
+              </dt>
+              <dd className="font-medium text-[var(--app-text)]">
+                {preview.showBranding
+                  ? hubT(t, "web.appearancePreviewOn")
+                  : hubT(t, "web.appearancePreviewOff")}
+              </dd>
+            </div>
+          </dl>
+        </section>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {cards.map((card) => (
             <AppIconActionCard

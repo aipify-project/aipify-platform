@@ -7367,7 +7367,15 @@
         "usageCard": "Revisa el cupo de respuestas y la capacidad restante sin inventar ceros.",
         "appearanceInstallChromeCard": "Abre Conexión para editar el icono de inicio, el tono y el estilo de bienvenida de un dominio verificado, con la configuración de instalación Core existente.",
         "appearanceWriterUnavailable": "Editor de tema no activado",
-        "appearanceWriterBlockedBody": "El color de acento y el mensaje libre de bienvenida aún no se pueden editar aquí. La configuración de apariencia de Core requiere una aprobación aparte del propietario. El aspecto de instalación permanece en Conexión."
+        "appearanceWriterBlockedBody": "El color de acento y el mensaje libre de bienvenida aún no se pueden editar aquí. La configuración de apariencia de Core requiere una aprobación aparte del propietario. El aspecto de instalación permanece en Conexión.",
+        "appearancePreviewLocalTitle": "Valores locales de vista previa",
+        "appearancePreviewLocalBody": "La vista previa usa el mismo esquema de APP (acento, bienvenida, marca). No cambia el widget público congelado hasta que se apruebe la publicación en Core.",
+        "appearancePreviewAccentLabel": "Acento",
+        "appearancePreviewWelcomeLabel": "Bienvenida",
+        "appearancePreviewBrandingLabel": "Marca",
+        "appearancePreviewOn": "Activado",
+        "appearancePreviewOff": "Desactivado",
+        "appearancePreviewEmpty": "Sin definir"
       },
       "bedrift": {
         "dashboardTitle": "Resumen de Buddy Business",

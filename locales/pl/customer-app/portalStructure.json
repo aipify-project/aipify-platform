@@ -7658,7 +7658,15 @@
         "usageCard": "Sprawdź limit odpowiedzi i pozostałą pojemność bez wymyślania zer.",
         "appearanceInstallChromeCard": "Otwórz Połączenie, aby edytować ikonę startową, ton i styl powitania dla zweryfikowanej domeny — przez istniejące ustawienia instalacji Core.",
         "appearanceWriterUnavailable": "Edytor motywu nieaktywny",
-        "appearanceWriterBlockedBody": "Kolor akcentu i dowolny tekst powitalny nie są jeszcze edytowalne tutaj. Ustawienia wyglądu Core wymagają osobnej zgody właściciela. Wygląd instalacji pozostaje w Połączeniu."
+        "appearanceWriterBlockedBody": "Kolor akcentu i dowolny tekst powitalny nie są jeszcze edytowalne tutaj. Ustawienia wyglądu Core wymagają osobnej zgody właściciela. Wygląd instalacji pozostaje w Połączeniu.",
+        "appearancePreviewLocalTitle": "Lokalny podgląd domyślny",
+        "appearancePreviewLocalBody": "Podgląd używa tego samego schematu APP (akcent, powitanie, branding). Nie zmienia zamrożonego publicznego widżetu, dopóki publikacja Core nie zostanie zatwierdzona.",
+        "appearancePreviewAccentLabel": "Akcent",
+        "appearancePreviewWelcomeLabel": "Powitanie",
+        "appearancePreviewBrandingLabel": "Branding",
+        "appearancePreviewOn": "Wł.",
+        "appearancePreviewOff": "Wył.",
+        "appearancePreviewEmpty": "Nie ustawiono"
       },
       "bedrift": {
         "dashboardTitle": "Przegląd Buddy Business",

@@ -8719,7 +8719,15 @@
         "usageCard": "Granska svarsutrymme och återstående kapacitet utan att hitta på nollvärden.",
         "appearanceInstallChromeCard": "Öppna Anslutning för att redigera startikon, ton och välkomststil för en verifierad domän — via befintliga Core-installationsinställningar.",
         "appearanceWriterUnavailable": "Temaredigeraren är inte aktiverad",
-        "appearanceWriterBlockedBody": "Accentfärg och fri text-välkomst kan inte redigeras här ännu. Core-utseendeinställningar kräver separat ägargodkännande. Installationsutseende finns under Anslutning."
+        "appearanceWriterBlockedBody": "Accentfärg och fri text-välkomst kan inte redigeras här ännu. Core-utseendeinställningar kräver separat ägargodkännande. Installationsutseende finns under Anslutning.",
+        "appearancePreviewLocalTitle": "Lokala förhandsvisningsvärden",
+        "appearancePreviewLocalBody": "Förhandsvisning använder samma APP-schema (accent, välkomst, varumärke). Den ändrar inte den frysta publika besökarwidgeten förrän Core-publicering är godkänd.",
+        "appearancePreviewAccentLabel": "Accent",
+        "appearancePreviewWelcomeLabel": "Välkomst",
+        "appearancePreviewBrandingLabel": "Varumärke",
+        "appearancePreviewOn": "På",
+        "appearancePreviewOff": "Av",
+        "appearancePreviewEmpty": "Inte angivet"
       },
       "bedrift": {
         "dashboardTitle": "Översikt för Kompis Bedrift",

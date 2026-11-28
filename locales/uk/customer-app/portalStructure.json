@@ -7658,7 +7658,15 @@
         "usageCard": "Перегляньте ліміт відповідей і залишок без вигаданих нулів.",
         "appearanceInstallChromeCard": "Відкрийте Підключення, щоб змінити іконку запуску, тон і стиль привітання для перевіреного домену — через наявні налаштування встановлення Core.",
         "appearanceWriterUnavailable": "Редактор теми не активовано",
-        "appearanceWriterBlockedBody": "Колір акценту та вільний текст привітання тут ще не редагуються. Налаштування вигляду Core потребують окремого схвалення власника. Вигляд встановлення залишається в Підключенні."
+        "appearanceWriterBlockedBody": "Колір акценту та вільний текст привітання тут ще не редагуються. Налаштування вигляду Core потребують окремого схвалення власника. Вигляд встановлення залишається в Підключенні.",
+        "appearancePreviewLocalTitle": "Локальні значення попереднього перегляду",
+        "appearancePreviewLocalBody": "Попередній перегляд використовує ту саму схему APP (акцент, вітання, брендинг). Він не змінює заморожений публічний віджет, доки публікацію Core не схвалено.",
+        "appearancePreviewAccentLabel": "Акцент",
+        "appearancePreviewWelcomeLabel": "Вітання",
+        "appearancePreviewBrandingLabel": "Брендинг",
+        "appearancePreviewOn": "Увімк.",
+        "appearancePreviewOff": "Вимк.",
+        "appearancePreviewEmpty": "Не задано"
       },
       "bedrift": {
         "dashboardTitle": "Огляд Buddy Business",

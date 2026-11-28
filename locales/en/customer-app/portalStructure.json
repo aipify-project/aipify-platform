@@ -8643,7 +8643,15 @@
         "usageCard": "Review answer allowance and remaining capacity without inventing zeros.",
         "appearanceInstallChromeCard": "Open Connection to edit launcher icon, tone, and welcome style for a verified domain — using the existing Core install settings.",
         "appearanceWriterUnavailable": "Theme editor not activated",
-        "appearanceWriterBlockedBody": "Accent colour and free-text welcome are not editable here yet. Core appearance settings need a separate owner approval. Install chrome settings stay on Connection."
+        "appearanceWriterBlockedBody": "Accent colour and free-text welcome are not editable here yet. Core appearance settings need a separate owner approval. Install chrome settings stay on Connection.",
+        "appearancePreviewLocalTitle": "Local preview defaults",
+        "appearancePreviewLocalBody": "Preview uses the same APP schema (accent token, welcome, branding). It does not change the frozen public visitor widget until Core publish is approved.",
+        "appearancePreviewAccentLabel": "Accent",
+        "appearancePreviewWelcomeLabel": "Welcome",
+        "appearancePreviewBrandingLabel": "Branding",
+        "appearancePreviewOn": "On",
+        "appearancePreviewOff": "Off",
+        "appearancePreviewEmpty": "Not set"
       },
       "bedrift": {
         "dashboardTitle": "Buddy Business overview",
