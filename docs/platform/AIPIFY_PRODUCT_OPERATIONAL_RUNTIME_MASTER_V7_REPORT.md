@@ -4,7 +4,8 @@
 
 | | |
 | --- | --- |
-| Branch | `agent/product-operational-runtime-master-v7-20261128` |
+| Branch | `agent/product-operational-runtime-master-v7-20261128` · tip `49cacd5ab` |
+| PR | [#550](https://github.com/aipify-project/aipify-platform/pull/550) open · **not merged** (no Production deploy without owner review) |
 | Baseline | main includes #545/`7718ac5a8` + #547 |
 | Staging project | `auedugihkduoaikfusqe` (aipify-core-staging) |
 | Production project | `qbcqoixhrvhnuwphefvw` — **no appearance objects** |
