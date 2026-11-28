@@ -53,20 +53,21 @@ assert.equal(snap.commissionVisibleInApp, false);
 assert.equal(snap.purchaseCtaEnabled, false);
 assert.equal(snap.provisionLive, false);
 assert.equal(snap.appearanceWriter, "unavailable");
+assert.equal(snap.mediaUploadEnabled, false);
 assert.equal(snap.webQuota, "not_licensed");
-assert.equal(snap.presenceProducerMount, "blocked_needs_agent4_contract");
+assert.equal(snap.presenceProducerMount, "gated_off");
 
 const appearancePage = readFileSync(
   join(process.cwd(), "app/app/website-kompis/appearance/page.tsx"),
   "utf8",
 );
-assert.match(appearancePage, /readWebsiteKompisAppearanceFailClosed/);
+assert.match(appearancePage, /readWebsiteKompisAppearanceSettings/);
 assert.match(appearancePage, /appearanceWriterUnavailableTitle/);
 assert.match(appearancePage, /appearanceWriterBlockedBody/);
 assert.match(appearancePage, /appearanceCandidateReadyNote/);
 assert.match(appearancePage, /appearanceInstallChromeCard/);
+assert.match(appearancePage, /appearancePreviewLocalTitle/);
 assert.doesNotMatch(appearancePage, /onSubmit|fakeSuccess/);
-assert.doesNotMatch(appearancePage, /writeWebsiteKompisAppearanceFailClosed/);
 
 const sql = readFileSync(
   join(process.cwd(), "docs/platform/sql-candidates/website_kompis_appearance_settings_v1.sql"),

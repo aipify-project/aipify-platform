@@ -34,6 +34,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveAppLayoutBranch } from "@/lib/tenant/resolve-app-layout-branch";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
+import { AppLivePresenceProducer } from "@/components/app/live-presence/AppLivePresenceProducer";
 import { buildAnalyticsConsentLabels } from "@/lib/product-analytics/consent";
 import { redirect } from "next/navigation";
 import { cookies, headers } from "next/headers";
@@ -345,6 +346,8 @@ export default async function AppLayout({
           }}
         >
           <NavigationUseTracker />
+          {/* Fail-closed: APP_LIVE_PRESENCE_PRODUCER_MOUNT_LIVE=false → no heartbeat until owner YES */}
+          <AppLivePresenceProducer />
           {suspendedNotice ? (
             <DynamicNavigationSuspendedBanner
               notice={suspendedNotice}

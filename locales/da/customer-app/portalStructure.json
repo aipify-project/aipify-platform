@@ -8719,7 +8719,15 @@
         "usageCard": "Se svarloft og resterende kapacitet uden at opfinde nuller.",
         "appearanceInstallChromeCard": "Åbn Forbindelse for at redigere startikon, tone og velkomststil for et verificeret domæne — via eksisterende Core-installationsindstillinger.",
         "appearanceWriterUnavailable": "Temaredigering er ikke aktiveret",
-        "appearanceWriterBlockedBody": "Accentfarve og fri tekst-velkomst kan ikke redigeres her endnu. Core-udseendeindstillinger kræver separat ejergodkendelse. Installationsudseende forbliver under Forbindelse."
+        "appearanceWriterBlockedBody": "Accentfarve og fri tekst-velkomst kan ikke redigeres her endnu. Core-udseendeindstillinger kræver separat ejergodkendelse. Installationsudseende forbliver under Forbindelse.",
+        "appearancePreviewLocalTitle": "Lokale forhåndsvisningsværdier",
+        "appearancePreviewLocalBody": "Forhåndsvisning bruger samme APP-skema (accent, velkomst, branding). Den ændrer ikke den frosne offentlige besøgs-widget, før Core-publicering er godkendt.",
+        "appearancePreviewAccentLabel": "Accent",
+        "appearancePreviewWelcomeLabel": "Velkomst",
+        "appearancePreviewBrandingLabel": "Branding",
+        "appearancePreviewOn": "Til",
+        "appearancePreviewOff": "Fra",
+        "appearancePreviewEmpty": "Ikke angivet"
       },
       "bedrift": {
         "dashboardTitle": "Oversigt for Kompis Bedrift",
