@@ -1,12 +1,12 @@
 # AIPIFY_CORE_PRODUCT_CONFIGURATION_ACTIVATION_MASTER_V6
 
-**Overall:** Activation scaffolding **CODE_READY / INTEGRATION_READY** · Appearance/provision/media/presence writers **BLOCKED** (fail-closed) · E2E **BLOCKED** · Not **COMPLETE**
+**Overall:** Activation scaffolding **LIVE** (APP code) · Appearance/provision/media/presence writers **BLOCKED** (fail-closed) · E2E **BLOCKED** · Not **COMPLETE**
 
 | | |
 | --- | --- |
-| Branch | `agent/core-product-configuration-activation-master-v6-20261128` · tip `f356fbcb0` |
-| Baseline main | includes #544 + Agent 3 V3 · feature LIVE from #540 `df498c1ab` |
-| #540 Production | **LIVE** — `app.aipify.ai` → `dpl_B4hC41LmuJbG6dim44Nu8fFZTcBd` |
+| Branch | `agent/core-product-configuration-activation-master-v6-20261128` |
+| PR | [#545](https://github.com/aipify-project/aipify-platform/pull/545) **MERGED** · merge `7718ac5a8` |
+| #545 Production | **LIVE** — `app.aipify.ai` → `dpl_HH4Fn4nWab1XfJxC1QuarKkJCTu6` READY · commit `7718ac5a8` |
 | Public-chain freeze | untouched |
 | SQL apply / Stripe / provision / media / presence activation | **none** |
 
@@ -16,15 +16,15 @@
 
 | Phase | Status | Delivery |
 | --- | --- | --- |
-| A Activation package | **CODE_READY** | Exact paths + full SHA for appearance schema/grants, presence, media; Staging YES text |
-| B Appearance | **INTEGRATION_READY** (adapter) / writer **BLOCKED** | Gate + server read/write + API 503 fail-closed + local preview schema |
-| C APP→Core→runtime | **CODE_READY** | Contract doc; preview `bindsPublicWidgetRuntime=false`; freeze documented, not edited |
+| A Activation package | **LIVE** (docs) | Exact paths + full SHA for appearance schema/grants, presence, media; Staging YES text |
+| B Appearance | **LIVE** (fail-closed adapter) / writer **BLOCKED** | Gate + server read/write + API 503 + local preview schema |
+| C APP→Core→runtime | **LIVE** (contract) | Contract doc; preview `bindsPublicWidgetRuntime=false`; freeze documented, not edited |
 | D Provision | **BLOCKED** | Gate remains false; Agent 1 entitlement coordination in package |
 | E Product Center | **LIVE** (reads) / upload **BLOCKED** | #525/#530/#531 preserved; Production upload closed |
 | F Web/Bedrift ops | **LIVE** (#538/#540) | Domains/connection/knowledge/usage/support reused; no invented quota |
-| G Presence | **INTEGRATION_READY** (mount prepared) / activation **BLOCKED** | `AppLivePresenceProducer` in APP layout; `MOUNT_LIVE=false` |
-| H Commercial/Support | **CODE_READY** | `purchaseCtaAllowed=false`; Support links Agent 3 |
-| I QA | **CODE_READY** (local) / E2E **BLOCKED** | Unit/contract tests; no signed-in session |
+| G Presence | **LIVE** (mount gated off) / activation **BLOCKED** | `AppLivePresenceProducer` in APP layout; `MOUNT_LIVE=false` |
+| H Commercial/Support | **LIVE** (reads) | `purchaseCtaAllowed=false`; Support links Agent 3 |
+| I QA | **LIVE** (local tests) / E2E **BLOCKED** | Unit/contract tests; no signed-in session |
 
 ---
 
