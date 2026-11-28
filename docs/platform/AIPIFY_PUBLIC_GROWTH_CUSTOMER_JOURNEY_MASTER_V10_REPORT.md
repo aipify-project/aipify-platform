@@ -50,7 +50,9 @@ No general redesign. Reused Kompis Web sales chrome. Honest `checkoutUnavailable
 | robots | Declares sitemap; `/start` Allow + noindex; APP/Platform Disallow |
 | Home hreflang | en/no/sv/da/pl/uk/es + x-default (live) |
 | Growth Partners hreflang | Present (live) |
-| CSP / support / privacy / terms | Shared `buildPublicCookieLocaleLanguages()` added this job (ships with PR) |
+| CSP / support / privacy / terms | Shared `buildPublicCookieLocaleLanguages()` in merge `d8ca3fc0e` |
+| Post-deploy proof | **`app.aipify.ai`**: support shows 8 locales + x-default hreflang |
+| Apex `aipify.ai` | Not listed on `aipify-platform` project domains (only `app.aipify.ai` + `*.vercel.app`). Apex support/privacy/terms still lack new languages after Production READY — owner must attach/align apex domain assignment (no domain changes this job). |
 | `/start` | Intentional noindex · not in sitemap |
 | Legacy redirects / freeze | Unchanged · no YES |
 
@@ -80,7 +82,7 @@ Agent 1 pricing/checkout · Agent 2 Bedrift/APP/Appearance · Agent 4 assets/GA4
 
 ## Remaining owner actions
 
-1. Confirm Production deploy `dpl_8mA2JsXAFbytpLG78TGbdUkWAghf` reaches READY for #558 docs merge  
+1. Align apex `aipify.ai` to the same Production deployment as `app.aipify.ai` (domain not on `aipify-platform` today)  
 2. Optional browser E2E with real Staging UI login  
 3. GA4 Preview → Production env  
 4. GSC sitemap submit if access  
