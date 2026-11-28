@@ -7712,7 +7712,12 @@
         "connectionSoftwareCard": "Przeglądaj produkty i uprawnienia APP bez opuszczania kontekstu tej przestrzeni.",
         "licenseActive": "Buddy Business ma licencję w tej przestrzeni",
         "licenseInactive": "Buddy Business nie ma jeszcze licencji w tej przestrzeni",
-        "licenseUnknown": "Nie udało się potwierdzić statusu licencji Buddy Business"
+        "licenseUnknown": "Nie udało się potwierdzić statusu licencji Buddy Business",
+        "subnavAria": "Sekcje Buddy Business",
+        "capacityUnavailable": "Szczegóły pojemności są teraz niedostępne.",
+        "capacityUnknown": "Pojemność pracowników nie jest raportowana dla tej przestrzeni.",
+        "capacityLine": "{active} z {capacity} miejsc pracowniczych w użyciu",
+        "capacityActiveOnly": "{active} aktywnych pracowników (pojemność nieznana)"
       },
       "account": {
         "overviewTitle": "Centrum konta",

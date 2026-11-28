@@ -1,0 +1,83 @@
+AIPIFY_KOMPIS_BEDRIFT_ENTERPRISE_COMPLETE_MASTER_V1 — RESULT
+Agent 2 | Aipify Group AS
+Generated: 2026-11-29
+
+OVERALL
+Appearance Production writer CODE_READY (env set; LIVE after this PR deploys) · visitor bind BLOCKED · Bedrift INTEGRATION_READY · E2E_VERIFIED no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Branch: agent/kompis-bedrift-enterprise-complete-master-v1-20261129
+Baseline: origin/main @ f736e5e0 (#557)
+Worktree: /Users/veltrix/Development/aipify-product-operational-runtime-master-v7-20261128
+
+LEDGERS (read-only verified)
+Production appearance: 20261128230151 schema · 20261128230204 grants
+Staging appearance: 20261128222557 · 20261128222606 unchanged
+No SQL reapply
+
+---
+PHASE A — Appearance runtime
+Writer STATUS: CODE_READY → Production LIVE after deploy
+- Gate: AIPIFY_CORE_ENV=production AND WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=production AND VERCEL_ENV=production
+- Kill-switch WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE=false
+- Staging path unchanged; Staging activation rejected on Production
+- Vercel Production env set: AIPIFY_CORE_ENV=production · WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=production
+- Rollback: unset WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION
+- Signed-in save/reload E2E: BLOCKED (no authorized session)
+
+Visitor bind STATUS: BLOCKED
+- Reason: published snapshot pipeline missing (must not read drafts publicly)
+- Candidate: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql
+  SHA256 7c849aca324e9db9982548e1a2810e79bfeb5cdd2fe031c2230f209c789c8add
+- Freeze files NOT edited
+- Pre-existing hash drift: WebsiteKompisEmbedWidget.tsx manifest≠workspace (documented)
+- Packet: docs/platform/AIPIFY_APPEARANCE_VISITOR_BIND_BLOCKED_V1.md
+- Adapter PublicAppearanceDtoV1 remains outside freeze (visitorBound=false)
+
+PHASE B — Dashboard: INTEGRATION_READY (license + capacity null≠0 + subnav)
+PHASE C — Employees: INTEGRATION_READY (Team Center reuse)
+PHASE D — Knowledge: INTEGRATION_READY (employee-knowledge; public chain untouched)
+PHASE E — Documents: INTEGRATION_READY (DocumentManagementPanel)
+PHASE F — Communications: INTEGRATION_READY (no external email)
+PHASE G — Meetings: INTEGRATION_READY (no AI transcript claim)
+PHASE H — Connections: INTEGRATION_READY (provision LIVE=false)
+PHASE I — Capacity: INTEGRATION_READY (get_license_subscription_center)
+PHASE J — Admin: CODE_READY (existing settings)
+PHASE K — Commercial: BLOCKED checkout (purchaseCtaAllowed=false · provision false · media upload closed)
+PHASE L — Design/i18n: CODE_READY (1560 · horizontal subnav · en/no/sv/da/pl/uk/es)
+PHASE M — QA: local PASS · E2E_VERIFIED no
+
+TESTS
+- activation-v7.test.ts PASS
+- public-appearance-dto.test.ts PASS
+- kompis-bedrift-enterprise-complete-v1.test.ts PASS
+
+FILES (new/changed)
+- lib/website-kompis-appearance/activation-gate.ts
+- lib/website-kompis-appearance/activation-v7.test.ts
+- lib/website-kompis-appearance/public-appearance-dto.test.ts
+- components/app/kompis-bedrift/KompisBedriftSubnav.tsx
+- app/app/kompis-bedrift/layout.tsx
+- app/app/kompis-bedrift/page.tsx
+- lib/app-portal/hubs/kompis-bedrift-subnav-labels.ts
+- lib/commercial-packages/load-bedrift-capacity-read.ts
+- lib/product-catalog/kompis-bedrift-enterprise-complete-v1.test.ts
+- docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql
+- docs/platform/AIPIFY_APPEARANCE_VISITOR_BIND_BLOCKED_V1.md
+- docs/platform/AIPIFY_APPEARANCE_PRODUCTION_WRITER_ACTIVATION_PACKET_V9.md
+- docs/platform/AIPIFY_KOMPIS_BEDRIFT_ENTERPRISE_COMPLETE_MASTER_V1_REPORT.md
+- locales/{en,no,sv,da,pl,uk,es}/customer-app/portalStructure.json (capacity/subnav keys)
+
+OWNER ACTIONS
+1. After merge: confirm Production deploy READY on app.aipify.ai
+2. Signed-in QA: appearance save/reload + cross-tenant denial
+3. Published snapshot SQL YES then Public Chain bind YES (exact packet)
+4. Provision/Stripe/media/presence remain separate
+
+STATUS LABELS
+CODE_READY: writer code · packets · i18n
+INTEGRATION_READY: Bedrift hubs wired to Core panels · capacity read
+LIVE: Production SQL appearance (prior) · writer env set · writer code LIVE after deploy
+E2E_VERIFIED: no
+COMPLETE: no

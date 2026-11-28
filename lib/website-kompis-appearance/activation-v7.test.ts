@@ -32,7 +32,39 @@ assert.equal(
     AIPIFY_CORE_ENV: "production",
     WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION: "staging",
   }).reason,
-  "production_closed",
+  "production_activation_required",
+);
+assert.equal(
+  resolveWebsiteKompisAppearanceWriterGate({
+    VERCEL_ENV: "production",
+    AIPIFY_CORE_ENV: "production",
+    WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION: "production",
+  }).writerLive,
+  true,
+);
+assert.equal(
+  resolveWebsiteKompisAppearanceWriterGate({
+    VERCEL_ENV: "production",
+    AIPIFY_CORE_ENV: "production",
+    WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION: "production",
+  }).reason,
+  "production_live",
+);
+assert.equal(
+  resolveWebsiteKompisAppearanceWriterGate({
+    VERCEL_ENV: "preview",
+    AIPIFY_CORE_ENV: "production",
+    WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION: "production",
+  }).writerLive,
+  false,
+);
+assert.equal(
+  resolveWebsiteKompisAppearanceWriterGate({
+    VERCEL_ENV: "production",
+    AIPIFY_CORE_ENV: "staging",
+    WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION: "staging",
+  }).writerLive,
+  false,
 );
 
 assert.equal(

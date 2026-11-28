@@ -7421,7 +7421,12 @@
         "connectionSoftwareCard": "Explora productos y derechos de APP sin salir del contexto de este espacio de trabajo.",
         "licenseActive": "Buddy Business tiene licencia en este espacio de trabajo",
         "licenseInactive": "Buddy Business aún no tiene licencia en este espacio de trabajo",
-        "licenseUnknown": "No se pudo confirmar el estado de licencia de Buddy Business"
+        "licenseUnknown": "No se pudo confirmar el estado de licencia de Buddy Business",
+        "subnavAria": "Secciones de Buddy Business",
+        "capacityUnavailable": "Los detalles de capacidad no están disponibles en este momento.",
+        "capacityUnknown": "La capacidad de empleados no está informada para este espacio de trabajo.",
+        "capacityLine": "{active} de {capacity} puestos de empleado en uso",
+        "capacityActiveOnly": "{active} empleados activos (capacidad desconocida)"
       },
       "account": {
         "overviewTitle": "Centro de cuenta",
