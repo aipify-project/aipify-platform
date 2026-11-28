@@ -1,45 +1,34 @@
-AIPIFY_PUBLIC_GROWTH_SUPPORT_ANALYTICS_COMPLETE_MASTER_V2 — RESULT
-Agent 3 · branch feat/public-growth-support-analytics-master-v2
+AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V3 — RESULT
+Agent 3 · feat/public-growth-support-activation-master-v3
 worktree: aipify-core-support-complete-two-way-communication-v1
-(NOT Agent 1 commercial/billing worktree)
+base: origin/main df498c1ab (#540); #537 ancestor OK
+Prod verify: aipify.ai dpl_FxEGaqqJXGu5dGfrJugynNB7vnDi @ 091fb392e (#534 incl #537; not yet #540)
 
-A BASELINE
-- aipify.ai/www: dpl_3Q81Usbic7kL8kgwVzDuCyUAMv17 @ 03f7bebce (includes #535+#536) LIVE
-- app.aipify.ai: dpl_4o5P78xvonzGyqyFrMrQ7LaRobUb @ 03f7bebce LIVE
-- #535 verified on Production alias HEAD (not inferred from older dpl_3P7FNf7)
-- Freeze: 3-file DRIFT reported; no freeze edits
+A NOTIFY SQL — CODE_READY
+ file docs/sql-candidates/20261128_platform_support_public_reply_app_notify_v1.sql
+ SHA256 b599dab2c473efa5df9d91088789f9a7d18da7fe50358455764b90333d8fe26a
+ preflight OK; NOT applied
 
-B SUPPORT
-- Inbox two-way LIVE; notify SQL CODE_READY (not applied)
-- Candidate SHA256 b599dab2c473efa5df9d91088789f9a7d18da7fe50358455764b90333d8fe26a
-- E2E BLOCKED (no authorized sessions); SUP-1067A439 read-only
+B SUPPORT FLOW — LIVE inbox; notify CODE_READY; E2E BLOCKED
+ SUP-1067A439 read-only
 
-C EMAIL
-- CODE_READY / gated; SUPPORT_EMAIL_* remain false; approval pack V2
+C EMAIL/GUEST — CODE_READY fail-closed
+ email-transport.ts + guest-reply-token.ts; gates false; no send
 
-D LEGACY
-- Exact 301 matrix V2 prepared; NO new redirects applied
-- robots: removed /login from allow (disallow kept)
+D LEGACY — CODE_READY matrix v3 (no new redirects)
+ lib/marketing/public-legacy-activation-matrix-v3.ts
 
-E-G SEO
-- hreflang reciprocal same-URL on sales home + growth-partners CODE_READY
-- sitemap/robots LIVE smoke 200
+E FREEZE — 3-file DRIFT reported; no edits
+ docs/platform/PUBLIC_CHAIN_FREEZE_DRIFT_REPORT_V3.md
 
-H GSC
-- robots/sitemap LIVE; indexed counts BLOCKED without GSC access; recipe V2
+F SEO — LIVE smoke 200 robots/sitemap/sales; hreflang from #537
 
-I/J ANALYTICS → AGENT 4
-- visitor-today contract + fail-closed GA4 adapter CODE_READY
-- wired to Platform traffic status visitorsToday (unavailable until YES)
-- no new tracking tags
+G GSC — BLOCKED counts; recipe ready
 
-K COORDINATION
-- Agent 1/2/4 worktrees untouched
+H/I GA4/AGENT4 — activeUsers aligned; fail-closed until YES
 
-L STATUS SUMMARY
-- LIVE: Production #535/#536 baseline, two-way inbox, public SEO smoke
-- CODE_READY: notify SQL, email pack, 301 matrix, hreflang, visitor-today
-- BLOCKED: notify apply, email send, E2E, GSC counts, GA4 live fetch, freeze fix
-- NOT COMPLETE for full journey end-to-end (honest)
+J CONVERSION — CODE_READY fixtures; purchase needs Agent 1 coreValidated
 
-Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ANALYTICS_COMPLETE_MASTER_V2_REPORT.md
+K NOT COMPLETE full journey
+ Samlet YES: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_PACK_V3.md
+ Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V3_REPORT.md

@@ -19,6 +19,7 @@ async function main() {
     note: "test",
   });
   assert.equal(unavailable.metric, VISITOR_TODAY_METRIC);
+  assert.equal(VISITOR_TODAY_METRIC, "activeUsers");
   assert.equal(unavailable.count.state, "unavailable");
   assert.equal(unavailable.freshness, "unavailable");
   assert.equal(visitorTodayToTrafficCount(unavailable).state, "unavailable");
