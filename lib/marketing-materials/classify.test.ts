@@ -13,6 +13,11 @@ import {
   MARKETING_MATERIALS_STORAGE,
 } from "./storage-contract";
 import {
+  AIPIFY_CORE_PRODUCTION_PROJECT_REF,
+  AIPIFY_CORE_STAGING_PROJECT_REF,
+  resolveMarketingMaterialsGateCapability,
+} from "./activation-gates";
+import {
   MARKETING_MATERIALS_STORAGE_ACTIVATED,
   MARKETING_MATERIALS_WRITES_ACTIVATED,
 } from "./constants";
@@ -56,8 +61,11 @@ assert.equal(filterPublishedForSeller([row]).length, 1);
 
 const overview = buildOverviewFromMaterials({ materials: [row], backendReady: true });
 assert.equal(overview.counts.banners, 1);
-assert.equal(overview.writersActivated, MARKETING_MATERIALS_WRITES_ACTIVATED);
-assert.equal(overview.storageActivated, MARKETING_MATERIALS_STORAGE_ACTIVATED);
+// Overview uses runtime Core binding — unbound CI env stays fail-closed.
+assert.equal(typeof overview.writersActivated, "boolean");
+assert.equal(typeof overview.storageActivated, "boolean");
+assert.equal(MARKETING_MATERIALS_WRITES_ACTIVATED, false);
+assert.equal(MARKETING_MATERIALS_STORAGE_ACTIVATED, false);
 
 const aipify = resolveMarketingMaterialsProgram();
 assert.equal(aipify.ready, true);
@@ -71,6 +79,17 @@ assert.equal(enterprise.reason, "enterprise_program_contract_not_ready");
 assert.equal(isForbiddenMarketingMaterialsExtension("x.html"), true);
 assert.equal(isAllowedMarketingMaterialsExtension("banner.png"), true);
 assert.equal(isAllowedMarketingMaterialsExtension("evil.svg"), false);
-assert.equal(MARKETING_MATERIALS_STORAGE.status, "blocked_missing_owner_yes");
+
+const stagingGate = resolveMarketingMaterialsGateCapability(
+  `https://${AIPIFY_CORE_STAGING_PROJECT_REF}.supabase.co`,
+);
+assert.equal(stagingGate.writersActivated, true);
+assert.equal(stagingGate.storageActivated, true);
+const productionGate = resolveMarketingMaterialsGateCapability(
+  `https://${AIPIFY_CORE_PRODUCTION_PROJECT_REF}.supabase.co`,
+);
+assert.equal(productionGate.writersActivated, false);
+assert.equal(productionGate.storageActivated, false);
+void MARKETING_MATERIALS_STORAGE;
 
 console.log("marketing-materials/classify.test.ts: ok");

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
+import { isMarketingMaterialsWritesActivated } from "@/lib/marketing-materials/activation-gates";
 import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -37,6 +38,13 @@ export async function POST(request: Request) {
     const supabase = await createClient();
     const denied = await guardPrivilegedPlatformApi(supabase);
     if (denied) return denied;
+
+    if (!isMarketingMaterialsWritesActivated()) {
+      return NextResponse.json(
+        { found: false, error: "writers_not_activated", environment: "fail_closed" },
+        { status: 403, headers: NO_STORE },
+      );
+    }
 
     const body = (await request.json().catch(() => null)) as {
       action?: string;

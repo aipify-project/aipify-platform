@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import {
+  isMarketingMaterialsStorageActivated,
+  isMarketingMaterialsWritesActivated,
+} from "@/lib/marketing-materials/activation-gates";
+import {
   MARKETING_MATERIALS_PLATFORM_TABS,
-  MARKETING_MATERIALS_STORAGE_ACTIVATED,
-  MARKETING_MATERIALS_WRITES_ACTIVATED,
   type MarketingMaterialType,
   type MarketingMaterialsPlatformTab,
 } from "@/lib/marketing-materials/constants";
@@ -38,6 +40,8 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const writersOn = isMarketingMaterialsWritesActivated();
+  const storageOn = isMarketingMaterialsStorageActivated();
 
   async function load() {
     setPhase("loading");
@@ -98,7 +102,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
   }, [materials, search, tab]);
 
   async function runAction(action: "publish" | "withdraw", materialId: string) {
-    if (!MARKETING_MATERIALS_WRITES_ACTIVATED) {
+    if (!writersOn) {
       setNotice(labels.gates.writesOffBody);
       return;
     }
@@ -153,7 +157,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
         ))}
       </nav>
 
-      {!MARKETING_MATERIALS_WRITES_ACTIVATED ? (
+      {!writersOn ? (
         <div className={AppLayoutClasses.cardMuted} role="status">
           <p className="font-semibold text-[color:var(--aipify-text-primary)]">
             {labels.gates.writesOffTitle}
@@ -164,7 +168,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
         </div>
       ) : null}
 
-      {!MARKETING_MATERIALS_STORAGE_ACTIVATED ? (
+      {!storageOn ? (
         <div className={AppLayoutClasses.cardMuted} role="status">
           <p className="font-semibold text-[color:var(--aipify-text-primary)]">
             {labels.gates.storageOffTitle}
@@ -231,14 +235,31 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
               <article className={`${AppLayoutClasses.card} xl:col-span-5`}>
                 <h2 className="font-semibold">{labels.actions.upload}</h2>
                 <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-                  {labels.gates.storageOffBody}
+                  {storageOn
+                    ? labels.platformSubtitle
+                    : labels.gates.storageOffBody}
                 </p>
-                <input type="file" disabled multiple className="mt-3 block text-sm" aria-disabled="true" />
+                <input
+                  type="file"
+                  disabled={!storageOn || !writersOn}
+                  multiple
+                  accept=".png,.jpg,.jpeg,.webp,.gif,image/png,image/jpeg,image/webp,image/gif"
+                  className="mt-3 block text-sm disabled:opacity-50"
+                  aria-disabled={!storageOn || !writersOn}
+                />
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <button type="button" disabled className="rounded-xl border px-3 py-1.5 text-sm font-semibold opacity-50">
+                  <button
+                    type="button"
+                    disabled={!storageOn || !writersOn}
+                    className="rounded-xl border px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
+                  >
                     {labels.actions.selectFiles}
                   </button>
-                  <button type="button" disabled className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-1.5 text-sm font-semibold text-white opacity-50">
+                  <button
+                    type="button"
+                    disabled={!writersOn}
+                    className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                  >
                     {labels.actions.createPack}
                   </button>
                 </div>
@@ -253,7 +274,11 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                 ).map(([type, cta]) => (
                   <article key={type} className={AppLayoutClasses.card}>
                     <p className="font-semibold">{labels.types[type as MarketingMaterialType]}</p>
-                    <button type="button" disabled className="mt-3 rounded-xl border px-3 py-1.5 text-sm font-semibold opacity-50">
+                    <button
+                      type="button"
+                      disabled={!writersOn}
+                      className="mt-3 rounded-xl border px-3 py-1.5 text-sm font-semibold disabled:opacity-50"
+                    >
                       {cta}
                     </button>
                   </article>
@@ -262,8 +287,8 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
               <article className={`${AppLayoutClasses.card} xl:col-span-4`}>
                 <h2 className="font-semibold">{labels.platformTabs.settings}</h2>
                 <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
-                  <li>{labels.gates.writesOffTitle}</li>
-                  <li>{labels.gates.storageOffTitle}</li>
+                  <li>{writersOn ? labels.actions.publish : labels.gates.writesOffTitle}</li>
+                  <li>{storageOn ? labels.actions.upload : labels.gates.storageOffTitle}</li>
                 </ul>
               </article>
             </div>
@@ -275,7 +300,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                 {tab === "categories" ? labels.platformTabs.categories : labels.platformTabs.settings}
               </h2>
               <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.gates.writesOffBody}
+                {writersOn ? labels.platformSubtitle : labels.gates.writesOffBody}
               </p>
             </article>
           ) : null}
@@ -343,7 +368,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                           {item.status !== "published" ? (
                             <button
                               type="button"
-                              disabled={busy}
+                              disabled={busy || !writersOn}
                               onClick={() => void runAction("publish", item.id)}
                               className="rounded-lg border px-2 py-1 text-xs font-semibold disabled:opacity-50"
                             >
@@ -352,7 +377,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                           ) : (
                             <button
                               type="button"
-                              disabled={busy}
+                              disabled={busy || !writersOn}
                               onClick={() => void runAction("withdraw", item.id)}
                               className="rounded-lg border px-2 py-1 text-xs font-semibold disabled:opacity-50"
                             >

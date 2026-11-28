@@ -1,17 +1,22 @@
 import {
+  isMarketingMaterialsStorageActivated,
+} from "./activation-gates";
+import {
   MARKETING_MATERIALS_ALLOWED_FILE_EXTENSIONS,
   MARKETING_MATERIALS_FORBIDDEN_EXTENSIONS,
-  MARKETING_MATERIALS_STORAGE_ACTIVATED,
+  MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS,
 } from "./constants";
 
 export const MARKETING_MATERIALS_STORAGE = {
-  status: MARKETING_MATERIALS_STORAGE_ACTIVATED
-    ? ("activated" as const)
-    : ("blocked_missing_owner_yes" as const),
+  get status() {
+    return isMarketingMaterialsStorageActivated()
+      ? ("activated" as const)
+      : ("blocked_missing_owner_yes" as const);
+  },
   bucket: "marketing-materials",
-  pathPrefixRule: "{program_key}/{material_type}/{material_id}/{version}/{safe_filename}",
-  signedUploadTtlSeconds: 120,
-  signedDownloadTtlSeconds: 120,
+  pathPrefixRule: "marketing/{program_key}/{material_type}/{material_id}/{safe_filename}",
+  signedUploadTtlSeconds: MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS,
+  signedDownloadTtlSeconds: MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS,
   maxBytes: 25 * 1024 * 1024,
   allowedExtensions: MARKETING_MATERIALS_ALLOWED_FILE_EXTENSIONS,
   forbiddenExtensions: MARKETING_MATERIALS_FORBIDDEN_EXTENSIONS,
@@ -38,12 +43,12 @@ export function isAllowedMarketingMaterialsExtension(filename: string): boolean 
   return (MARKETING_MATERIALS_ALLOWED_FILE_EXTENSIONS as readonly string[]).includes(ext);
 }
 
-/** Client never gets a write path while storage is gated. */
+/** Client never gets a write path while storage is gated for this Core binding. */
 export function assertMarketingMaterialsStorageWriteAllowed(): {
   ok: boolean;
   reason: string | null;
 } {
-  if (!MARKETING_MATERIALS_STORAGE_ACTIVATED) {
+  if (!isMarketingMaterialsStorageActivated()) {
     return { ok: false, reason: "storage_not_activated" };
   }
   return { ok: true, reason: null };

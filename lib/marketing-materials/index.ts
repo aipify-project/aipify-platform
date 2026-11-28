@@ -1,4 +1,5 @@
 export * from "./constants";
+export * from "./activation-gates";
 export * from "./types";
 export * from "./classify";
 export * from "./parse";

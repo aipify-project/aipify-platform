@@ -16,7 +16,19 @@ assert.match(
 );
 assert.match(
   read("components/platform/marketing-materials/PlatformMarketingMaterialsCenter.tsx"),
-  /MARKETING_MATERIALS_WRITES_ACTIVATED/,
+  /isMarketingMaterialsWritesActivated/,
+);
+assert.match(
+  read("app/api/platform/sellers/materials/route.ts"),
+  /isMarketingMaterialsWritesActivated/,
+);
+assert.match(
+  read("app/api/platform/sellers/materials/storage/route.ts"),
+  /createSignedUploadUrl/,
+);
+assert.match(
+  read("app/api/certified-sales-partner/materials/download/route.ts"),
+  /createSignedUrl/,
 );
 assert.match(
   read("components/sales-partner/marketing-materials/SellerMarketingMaterialsCenter.tsx"),

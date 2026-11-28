@@ -1,6 +1,7 @@
 /**
- * Marketing Materials Master V1 — activation gates and shared constants.
- * Writers / publish / storage stay fail-closed until separate owner YES.
+ * Marketing Materials Master — activation gates and shared constants.
+ * Global boolean flags stay false so Production never flips by accident.
+ * Staging activation is env-scoped via activation-gates.ts (Core project ref).
  */
 
 /** Existing CSP Core materials list/upsert/publish/withdraw remain the read/write spine. */
@@ -22,11 +23,20 @@ export const MARKETING_MATERIALS_MASTER_RPCS = [
   "mm_seller_overview",
 ] as const;
 
-/** Platform Admin may call existing CSP publish/upsert only when true. */
+/**
+ * Global/compile-time default — always false.
+ * Runtime Staging/Production decisions: isMarketingMaterialsWritesActivated().
+ */
 export const MARKETING_MATERIALS_WRITES_ACTIVATED = false;
 
-/** Private bucket signed upload/download — requires separate Storage YES. */
+/**
+ * Global/compile-time default — always false.
+ * Runtime Staging/Production decisions: isMarketingMaterialsStorageActivated().
+ */
 export const MARKETING_MATERIALS_STORAGE_ACTIVATED = false;
+
+/** Signed URL rest lifetime after issue (seller download / admin upload). */
+export const MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS = 120 as const;
 
 /** Enterprise / licensed company programs — fail-closed until Agent 1 contract proves ready. */
 export const MARKETING_MATERIALS_ENTERPRISE_PROGRAMS_ACTIVATED = false;
@@ -38,12 +48,15 @@ export const MARKETING_MATERIALS_SQL_CANDIDATE_PATH =
 export const MARKETING_MATERIALS_SQL_CANDIDATE_SHA256 =
   "d6d955219adb5ef8b4d767b66d8ab05dda02526a6da58d702006fa983942a76e" as const;
 
-/** V2 candidate — syntax fix for mm_list_categories. Requires new owner YES before apply. */
+/** V2 candidate — Staging applied 2026-11-28 (ledger marketing_materials_complete_master_v2). */
 export const MARKETING_MATERIALS_SQL_CANDIDATE_V2_PATH =
   "docs/platform/sql-candidates/marketing_materials_complete_master_v2.sql" as const;
 
 export const MARKETING_MATERIALS_SQL_CANDIDATE_V2_SHA256 =
   "1a55a80b0cc6d321e5e4f221180cf9ce96ea5da827a2b1a6e745e81d0690dd44" as const;
+
+export const MARKETING_MATERIALS_STAGING_CORE_V2_LEDGER_VERSION = "20261128224121" as const;
+export const MARKETING_MATERIALS_STAGING_STORAGE_LEDGER_VERSION = "20261128224304" as const;
 
 /** Documentation-only storage note (not executable DDL). */
 export const MARKETING_MATERIALS_STORAGE_SQL_CANDIDATE_PATH =
@@ -52,7 +65,7 @@ export const MARKETING_MATERIALS_STORAGE_SQL_CANDIDATE_PATH =
 export const MARKETING_MATERIALS_STORAGE_SQL_CANDIDATE_SHA256 =
   "043d53b8a15d71c3d7f7296783ec19539677ab136feab9ad50e0eac74a0ed50c" as const;
 
-/** Executable private-bucket candidate — not applied until separate Storage YES. */
+/** Executable private-bucket candidate — Staging applied 2026-11-28. */
 export const MARKETING_MATERIALS_STORAGE_EXECUTABLE_PATH =
   "docs/platform/sql-candidates/marketing_materials_storage_executable_v1.sql" as const;
 

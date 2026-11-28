@@ -318,6 +318,29 @@ export function SellerMarketingMaterialsCenter({
   );
 }
 
+function isPrivateStoragePath(path: string): boolean {
+  return path.startsWith("marketing/");
+}
+
+function isSafePublicHref(path: string): boolean {
+  return path.startsWith("https://") || path.startsWith("http://") || path.startsWith("/");
+}
+
+async function requestSignedDownload(materialId: string, assetPath: string): Promise<string | null> {
+  try {
+    const res = await fetch("/api/certified-sales-partner/materials/download", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ material_id: materialId, asset_path: assetPath }),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json().catch(() => null)) as { signed_url?: string } | null;
+    return typeof body?.signed_url === "string" ? body.signed_url : null;
+  } catch {
+    return null;
+  }
+}
+
 function MaterialCard({
   item,
   labels,
@@ -333,7 +356,20 @@ function MaterialCard({
   copied: string | null;
   onCopy: (value: string, id: string) => void;
 }) {
-  const shareTarget = personalSalesLink || item.assetPath;
+  const shareTarget = personalSalesLink || (item.type === "link" ? item.assetPath : "");
+  const privateAsset = isPrivateStoragePath(item.assetPath);
+  // Never use private bucket paths as raw <img src>.
+  const showPublicPreview =
+    item.type === "banner" &&
+    item.mimeHint?.startsWith("image/") &&
+    item.assetPath.startsWith("/") &&
+    !privateAsset;
+
+  async function downloadPrivate() {
+    const url = await requestSignedDownload(item.id, item.assetPath);
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
+  }
+
   return (
     <article className={AppLayoutClasses.card}>
       <p className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
@@ -354,7 +390,7 @@ function MaterialCard({
           {item.productKeys.map((key) => marketingMaterialsProductDisplayName(key, locale)).join(", ")}
         </p>
       ) : null}
-      {item.type === "banner" && item.mimeHint?.startsWith("image/") && item.assetPath.startsWith("/") ? (
+      {showPublicPreview ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={item.assetPath}
@@ -365,32 +401,54 @@ function MaterialCard({
       <div className="mt-4 flex flex-wrap gap-2">
         {item.type === "link" || item.type === "banner" ? (
           <>
+            {shareTarget ? (
+              <button
+                type="button"
+                className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+                onClick={() => onCopy(shareTarget, `${item.id}-link`)}
+              >
+                {labels.actions.copyLink}
+              </button>
+            ) : null}
+            {privateAsset ? (
+              <button
+                type="button"
+                className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+                onClick={() => void downloadPrivate()}
+              >
+                {labels.actions.download}
+              </button>
+            ) : isSafePublicHref(item.assetPath) ? (
+              <a
+                href={item.assetPath}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+              >
+                {item.type === "link" ? labels.actions.open : labels.actions.download}
+              </a>
+            ) : null}
+          </>
+        ) : null}
+        {item.type === "file" ? (
+          privateAsset ? (
             <button
               type="button"
               className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-              onClick={() => onCopy(shareTarget, `${item.id}-link`)}
+              onClick={() => void downloadPrivate()}
             >
-              {copied === `${item.id}-link` ? labels.actions.copyLink : labels.actions.copyLink}
+              {labels.actions.download}
             </button>
+          ) : isSafePublicHref(item.assetPath) ? (
             <a
               href={item.assetPath}
               target="_blank"
               rel="noreferrer"
               className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
             >
-              {item.type === "link" ? labels.actions.open : labels.actions.download}
+              {labels.actions.download}
             </a>
-          </>
-        ) : null}
-        {item.type === "file" ? (
-          <a
-            href={item.assetPath}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-          >
-            {labels.actions.download}
-          </a>
+          ) : null
         ) : null}
         {item.type === "email" ? (
           <>

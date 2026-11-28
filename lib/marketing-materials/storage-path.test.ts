@@ -5,8 +5,25 @@ import {
   MARKETING_MATERIALS_OBJECT_PATH_PATTERN,
 } from "./storage-path";
 import { MARKETING_MATERIALS_STORAGE_ACTIVATED } from "./constants";
+import {
+  AIPIFY_CORE_PRODUCTION_PROJECT_REF,
+  AIPIFY_CORE_STAGING_PROJECT_REF,
+  resolveMarketingMaterialsGateCapability,
+} from "./activation-gates";
 
 assert.equal(MARKETING_MATERIALS_STORAGE_ACTIVATED, false);
+assert.equal(
+  resolveMarketingMaterialsGateCapability(
+    `https://${AIPIFY_CORE_PRODUCTION_PROJECT_REF}.supabase.co`,
+  ).storageActivated,
+  false,
+);
+assert.equal(
+  resolveMarketingMaterialsGateCapability(
+    `https://${AIPIFY_CORE_STAGING_PROJECT_REF}.supabase.co`,
+  ).storageActivated,
+  true,
+);
 
 const path = buildMarketingMaterialsObjectPath({
   programKey: "aipify_partner_internal",

@@ -1,7 +1,9 @@
 import {
+  isMarketingMaterialsStorageActivated,
+  isMarketingMaterialsWritesActivated,
+} from "./activation-gates";
+import {
   MARKETING_MATERIALS_AIPIFY_PROGRAM_KEY,
-  MARKETING_MATERIALS_STORAGE_ACTIVATED,
-  MARKETING_MATERIALS_WRITES_ACTIVATED,
 } from "./constants";
 import {
   classifyMaterialStatus,
@@ -138,8 +140,8 @@ export function buildOverviewFromMaterials(input: {
     featuredBanners,
     recent,
     programKey: MARKETING_MATERIALS_AIPIFY_PROGRAM_KEY,
-    writersActivated: MARKETING_MATERIALS_WRITES_ACTIVATED,
-    storageActivated: MARKETING_MATERIALS_STORAGE_ACTIVATED,
+    writersActivated: isMarketingMaterialsWritesActivated(),
+    storageActivated: isMarketingMaterialsStorageActivated(),
     backendReady: input.backendReady,
   };
 }
