@@ -8697,7 +8697,12 @@
         "connectionSoftwareCard": "Browse APP products and entitlements without leaving this workspace context.",
         "licenseActive": "Buddy Business is licensed for this workspace",
         "licenseInactive": "Buddy Business is not licensed for this workspace yet",
-        "licenseUnknown": "Buddy Business license status could not be confirmed"
+        "licenseUnknown": "Buddy Business license status could not be confirmed",
+        "subnavAria": "Buddy Business sections",
+        "capacityUnavailable": "Capacity details are unavailable right now.",
+        "capacityUnknown": "Employee capacity is not reported for this workspace.",
+        "capacityLine": "{active} of {capacity} employee seats in use",
+        "capacityActiveOnly": "{active} employees active (capacity unknown)"
       },
       "account": {
         "overviewTitle": "Account center",

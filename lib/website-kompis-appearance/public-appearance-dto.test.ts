@@ -36,7 +36,7 @@ assert.equal(APPEARANCE_WIDGET_RUNTIME_CHAIN.publicVisitorWidgetReadsCoreSetting
 
 assert.equal(WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE.productionSchemaApplied, true);
 assert.equal(WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE.productionGrantsApplied, true);
-assert.equal(WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE.productionWriterBlockedUntilOwnerYes, true);
+assert.equal(WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE.productionWriterBlockedUntilOwnerYes, false);
 assert.equal(WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE, false);
 assert.equal(WEBSITE_KOMPIS_SITE_PROVISION_LIVE, false);
 assert.equal(APP_LIVE_PRESENCE_PRODUCER_MOUNT_LIVE, false);

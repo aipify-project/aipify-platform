@@ -8774,7 +8774,12 @@
         "connectionSoftwareCard": "Bla gjennom APP-produkter og rettigheter uten å forlate denne arbeidsområdetskonteksten.",
         "licenseActive": "Kompis Bedrift er lisensiert for dette arbeidsområdet",
         "licenseInactive": "Kompis Bedrift er ikke lisensiert for dette arbeidsområdet ennå",
-        "licenseUnknown": "Lisensstatus for Kompis Bedrift kunne ikke bekreftes"
+        "licenseUnknown": "Lisensstatus for Kompis Bedrift kunne ikke bekreftes",
+        "subnavAria": "Kompis Bedrift-seksjoner",
+        "capacityUnavailable": "Kapasitetsdetaljer er utilgjengelige akkurat nå.",
+        "capacityUnknown": "Ansattkapasitet er ikke rapportert for dette arbeidsområdet.",
+        "capacityLine": "{active} av {capacity} ansattseter i bruk",
+        "capacityActiveOnly": "{active} ansatte aktive (kapasitet ukjent)"
       },
       "account": {
         "overviewTitle": "Kontosenter",

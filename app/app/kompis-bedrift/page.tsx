@@ -8,11 +8,35 @@ import {
   formatHubContextLine,
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
+import { loadBedriftCapacityRead } from "@/lib/commercial-packages/load-bedrift-capacity-read";
 import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+
+function formatCapacityNote(
+  t: ReturnType<typeof createTranslator>,
+  capacity: Awaited<ReturnType<typeof loadBedriftCapacityRead>>,
+): string {
+  if (capacity.kind === "unavailable") {
+    return hubT(t, "bedrift.capacityUnavailable");
+  }
+  const active = capacity.employeesActive;
+  const seats = capacity.employeesCapacity;
+  if (active == null && seats == null) {
+    return hubT(t, "bedrift.capacityUnknown");
+  }
+  if (seats == null) {
+    return hubT(t, "bedrift.capacityActiveOnly").replace(
+      "{active}",
+      active == null ? "—" : String(active),
+    );
+  }
+  return hubT(t, "bedrift.capacityLine")
+    .replace("{active}", active == null ? "—" : String(active))
+    .replace("{capacity}", String(seats));
+}
 
 /** Kompis Bedrift product dashboard hub. */
 export default async function KompisBedriftDashboardPage() {
@@ -20,9 +44,10 @@ export default async function KompisBedriftDashboardPage() {
   const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
   const t = createTranslator(dict);
   const common = hubCommon(t);
-  const [ctx, productReads] = await Promise.all([
+  const [ctx, productReads, capacity] = await Promise.all([
     resolveHubWorkspaceContext(),
     loadSubscriptionProductReads(),
+    loadBedriftCapacityRead(),
   ]);
 
   const bedriftAccess = productReads.access.bedrift;
@@ -32,6 +57,7 @@ export default async function KompisBedriftDashboardPage() {
       : bedriftAccess === "not_licensed"
         ? { label: hubT(t, "bedrift.licenseInactive"), tone: "amber" as const }
         : { label: hubT(t, "bedrift.licenseUnknown"), tone: "slate" as const };
+  const capacityNote = formatCapacityNote(t, capacity);
 
   const cards: Array<{
     href: string;
@@ -105,6 +131,7 @@ export default async function KompisBedriftDashboardPage() {
       status={status}
     >
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
+        <p className="text-sm text-[var(--app-text-muted)]">{capacityNote}</p>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {cards.map((card) => (
             <AppIconActionCard

@@ -7712,7 +7712,12 @@
         "connectionSoftwareCard": "Переглядайте продукти й права APP, не виходячи з контексту цієї робочої області.",
         "licenseActive": "Buddy Business ліцензовано для цього робочого простору",
         "licenseInactive": "Buddy Business ще не ліцензовано для цього робочого простору",
-        "licenseUnknown": "Не вдалося підтвердити статус ліцензії Buddy Business"
+        "licenseUnknown": "Не вдалося підтвердити статус ліцензії Buddy Business",
+        "subnavAria": "Розділи Buddy Business",
+        "capacityUnavailable": "Деталі ємності зараз недоступні.",
+        "capacityUnknown": "Ємність співробітників не повідомлена для цього робочого простору.",
+        "capacityLine": "{active} з {capacity} місць співробітників у використанні",
+        "capacityActiveOnly": "{active} активних співробітників (ємність невідома)"
       },
       "account": {
         "overviewTitle": "Центр облікового запису",
