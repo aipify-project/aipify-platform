@@ -1,42 +1,47 @@
-AIPIFY_SUPPORT_GROWTH_INTEGRATION_ACTIVATION_MASTER_V6 — RESULT
-Agent 3 · feat/support-growth-integration-activation-master-v6
+AIPIFY_SUPPORT_GROWTH_OPERATIONAL_ACTIVATION_MASTER_V7 — RESULT
+Agent 3 · feat/support-growth-integration-activation-master-v6 (PR #553 baseline b45bf16185)
 worktree: aipify-core-support-complete-two-way-communication-v1
-base: origin/main 951b1bd92 (#548)
-Production aipify.ai: dpl_7sTjTwCYsxPJe43FStDLPbCGukyc @ 141d18315 (#547) READY — lags #548
+origin/main: 3580b2d74 (#552)
+Production aipify.ai: dpl_7uws5DTXcvhYhZEXa1WH84j9wuyp @ 951b1bd92 (#548) READY
 
-A SQL — CODE_READY / NOT applied
- foundation Staging
-  file docs/sql-candidates/20261128_staging_presence_notifications_foundation_for_support_notify_v1.sql
+A SQL
+ 1 Staging foundation LIVE auedugihkduoaikfusqe
+  file …_staging_presence_notifications_foundation_for_support_notify_v1.sql
   SHA256 1e9dde4ceadff9acbe09222aad879a0f5b6ed888cba7f99cce81d03b4153a47a
-  Staging still missing presence_notifications (verified)
- V1 b599dab2… UNCHANGED — do not run
- V2 37b5963b… UNCHANGED — superseded (oldest-customer pick)
- V3 NEW CODE_READY — fail-closed unique customer
-  file docs/sql-candidates/20261128_platform_support_public_reply_app_notify_v3_fail_closed_unique_customer.sql
+  ledger: staging_presence_notifications_foundation_for_support_notify_v1
+  post: table+fn+RLS+FK customers; smoke foundation_smoke_ok; grants locked
+ 2 Staging notify V3 LIVE auedugihkduoaikfusqe
+  file …_app_notify_v3_fail_closed_unique_customer.sql
   SHA256 f6867357d1518625ab223e6ca7d832daa2fb16b3666509e48e603b961b33533e
- Prod proof: 0 multi-customer companies today; V2 unsafe under ambiguity
- YES pack: docs/platform/SUPPORT_NOTIFY_FAIL_CLOSED_APPROVAL_PACK_V6.md
+  ledger: platform_support_public_reply_app_notify_v3_fail_closed_unique_customer
+  post: fail-closed markers; no oldest-pick; dedupe index; anon exec false
+ 3 Production V3 BLOCKED — no Staging functional PASS (0 tickets; no sessions; no seeds)
+  V1/V2 not run · no email · no heartbeat · SUP-1067A439 untouched
 
-B Support chain — fixtures PASS; E2E BLOCKED (no sessions); SUP-1067A439 read-only
- unit: support-notify-tenant.test.ts PASS (multi/guest/note/cross-tenant)
+B Support chain
+ structural PASS (unit fixtures + Staging RPC markers + auth fail-closed probe)
+ functional BLOCKED · E2E BLOCKED (no authorized Staging sessions)
 
-C GA4 — adapter PASS fail-closed; Data API BLOCKED (property/credentials); no secrets
+C GA4 — adapter PASS fail-closed; Data API BLOCKED (env); null!=0
+D GSC — sitemap 200 approved URLs; hreflang 7 langs+x-default; submit BLOCKED
+E EMAIL — no send/activation; SUPPORT_EMAIL_* false; fixtures PASS
+F LEGACY/FREEZE — matrix dump ready; 3-file drift unchanged; no edits
 
-D GSC — sitemap 200 · 6 approved aipify.ai URLs · submit BLOCKED (no GSC session)
+STATUS
+ CODE_READY=yes (docs/code)
+ INTEGRATION_READY=partial (Staging SQL LIVE; Prod notify not)
+ LIVE=Staging foundation+V3 only
+ E2E_VERIFIED=no
+ COMPLETE=no
 
-E EMAIL — fixtures PASS; Prod SUPPORT_EMAIL_* false; no public mailto
+Report: docs/platform/AIPIFY_SUPPORT_GROWTH_OPERATIONAL_ACTIVATION_MASTER_V7_REPORT.md
+YES pack (Prod remaining): docs/platform/SUPPORT_NOTIFY_FAIL_CLOSED_APPROVAL_PACK_V6.md
+PR: https://github.com/aipify-project/aipify-platform/pull/553
 
-F LEGACY/FREEZE — matrix 41 rows decision-ready; 3-file freeze drift unchanged; no edits
-
-G STATUS
- CODE_READY=yes · INTEGRATION_READY=no · LIVE=no · E2E_VERIFIED=blocked · COMPLETE=no
- Report: docs/platform/AIPIFY_SUPPORT_GROWTH_INTEGRATION_ACTIVATION_MASTER_V6_REPORT.md
-
-OWNER ACTIONS (single pack)
-1) YES Staging foundation SHA 1e9dde4c…
-2) YES Staging notify V3 SHA f6867357… after foundation PASS
-3) YES Production notify V3 same SHA after Staging verify
-4) GA4 property+Data API env
-5) GSC sitemap submit
-6) Staging email named recipients (Prod gates stay false)
-7) Legacy/freeze later
+OWNER UNBLOCK
+1) Staging Admin+APP sessions → functional Support chain PASS
+2) Then YES/apply Production V3 SHA f6867357…
+3) GA4 property+Data API env
+4) GSC sitemap submit if access
+5) Email stays off until separate named YES
+6) Legacy/freeze later
