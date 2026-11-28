@@ -1,34 +1,32 @@
-AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V3 — RESULT
-Agent 3 · feat/public-growth-support-activation-master-v3
-worktree: aipify-core-support-complete-two-way-communication-v1
-base: origin/main df498c1ab (#540); #537 ancestor OK
-Prod verify: aipify.ai dpl_FxEGaqqJXGu5dGfrJugynNB7vnDi @ 091fb392e (#534 incl #537; not yet #540)
+AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V4 — RESULT
+Agent 3 · feat/public-growth-support-activation-master-v4
+worktree aipify-core-support-complete-two-way-communication-v1
+main base a4c152bba · #541 9bb89cda9 in ancestry
+Prod: aipify.ai dpl_7d7UCebLBvjdt1AeUm52Cp3hVXBX @ ab9405dce (includes #541)
+     app.aipify.ai dpl_8DXLbjHzYdunsmMwMYcbZMpinTwH @ ab9405dce
 
-A NOTIFY SQL — CODE_READY
- file docs/sql-candidates/20261128_platform_support_public_reply_app_notify_v1.sql
+A NOTIFY SQL — BLOCKED no apply
  SHA256 b599dab2c473efa5df9d91088789f9a7d18da7fe50358455764b90333d8fe26a
- preflight OK; NOT applied
+ Staging missing presence_notifications / record_presence_notification
+ Production ready but blocked until Staging proof
+ See docs/platform/AIPIFY_SUPPORT_NOTIFY_SQL_V4_APPLY_STOP.md
 
-B SUPPORT FLOW — LIVE inbox; notify CODE_READY; E2E BLOCKED
+B SUPPORT — LIVE inbox; notify BLOCKED; E2E BLOCKED
  SUP-1067A439 read-only
 
-C EMAIL/GUEST — CODE_READY fail-closed
- email-transport.ts + guest-reply-token.ts; gates false; no send
+C GA4 — BLOCKED
+ NEXT_PUBLIC_GA_MEASUREMENT_ID present; Data API property/credentials UNSET
+ visitorsToday fail-closed unavailable
 
-D LEGACY — CODE_READY matrix v3 (no new redirects)
- lib/marketing/public-legacy-activation-matrix-v3.ts
+D GSC — BLOCKED submit (no authorized access)
+ sitemap verified: home,privacy,terms,growth-partners,CSP,contact/support
 
-E FREEZE — 3-file DRIFT reported; no edits
- docs/platform/PUBLIC_CHAIN_FREEZE_DRIFT_REPORT_V3.md
+E EMAIL — fixtures PASS; Production gates remain false
+ RESEND_API_KEY exists (unused); no real sends
 
-F SEO — LIVE smoke 200 robots/sitemap/sales; hreflang from #537
+F LEGACY/FREEZE — NOT approved; matrix+drift report only
 
-G GSC — BLOCKED counts; recipe ready
+G Agent1 purchase coreValidated · Agent2 inbox · Agent4 activeUsers wait
 
-H/I GA4/AGENT4 — activeUsers aligned; fail-closed until YES
-
-J CONVERSION — CODE_READY fixtures; purchase needs Agent 1 coreValidated
-
-K NOT COMPLETE full journey
- Samlet YES: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_PACK_V3.md
- Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V3_REPORT.md
+H NOT COMPLETE
+ Report: docs/platform/AIPIFY_PUBLIC_GROWTH_SUPPORT_ACTIVATION_MASTER_V4_REPORT.md
