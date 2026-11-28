@@ -361,14 +361,28 @@ export const COMMERCIAL_ACTIVATION_YES_PACKAGES = {
     productionFoundationLedgerVersion: ACTIVATION_ENVIRONMENTS.production.foundationMigrationVersion,
     executeGrants: "deferred_separate_yes",
   },
+  executeGrants: {
+    doc: "docs/platform/AIPIFY_COMMERCIAL_RPC_EXECUTE_GRANTS_YES_PACKAGE_V4.md",
+    sqlPath: COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.path,
+    sqlSha256: COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.sha256,
+    status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
+    grants: "service_role_only",
+  },
+  stripeTestModeFirstPayment: {
+    doc: "docs/platform/AIPIFY_COMMERCIAL_STRIPE_TEST_MODE_FIRST_PAYMENT_YES_PACKAGE_V4.md",
+    status: "APPLY_BLOCKED_UNTIL_OWNER_YES",
+    productionLive: false,
+    purchaseCta: false,
+  },
 } as const;
 
 const YES_PACKAGE_BY_APPROVAL: Readonly<Record<string, string>> = {
   production_sql_apply_license_foundation: COMMERCIAL_ACTIVATION_YES_PACKAGES.foundationProduction.doc,
   staging_apply_snapshot_read_rpc_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
-  execute_grant_role_matrix: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
-  staging_apply_snapshot_read_rpc_and_execute_grants: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging.doc,
+  execute_grant_role_matrix: COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.doc,
+  staging_apply_snapshot_read_rpc_and_execute_grants: COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.doc,
   production_apply_snapshot_read_rpc_only: COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadProduction.doc,
+  stripe_live_activation_and_secrets: COMMERCIAL_ACTIVATION_YES_PACKAGES.stripeTestModeFirstPayment.doc,
 };
 
 /** V2 additions: V1's combined snapshot+grants approval was split; the snapshot half is now APPLIED on Staging, so only the EXECUTE grant matrix remains open. */

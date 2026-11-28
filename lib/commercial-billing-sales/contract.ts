@@ -79,6 +79,18 @@ export const COMMERCIAL_BILLING_SQL_CANDIDATES = {
     productionApplied: false,
     grants: "none",
   },
+  /**
+   * EXECUTE grants for commercial RPCs (service_role only). PREPARED_ONLY — not applied anywhere.
+   * Separate YES per environment. Does not open anon/authenticated.
+   */
+  executeGrants: {
+    path: "docs/platform/sql-candidates/sales_partner_commercial_rpc_execute_grants_v1.sql",
+    sha256: "d3e26f7e922b63967a2517355ad96fce0d66b12ddd195b2ea179e7a26972e25e",
+    applyStatus: "PREPARED_ONLY",
+    stagingApplied: false,
+    productionApplied: false,
+    grants: "service_role_only_when_applied",
+  },
 } as const;
 
 /**

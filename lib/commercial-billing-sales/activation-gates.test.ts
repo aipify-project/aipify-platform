@@ -154,6 +154,7 @@ test("YES packages pin full SHAs matching SQL candidates on disk", () => {
     COMMERCIAL_ACTIVATION_YES_PACKAGES.foundationProduction,
     COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadStaging,
     COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadProduction,
+    COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants,
   ]) {
     const sql = join(root, pkg.sqlPath);
     assert.equal(existsSync(sql), true, pkg.sqlPath);
@@ -161,14 +162,21 @@ test("YES packages pin full SHAs matching SQL candidates on disk", () => {
     assert.equal(hash, pkg.sqlSha256, pkg.sqlPath);
     assert.equal(existsSync(join(root, pkg.doc)), true, pkg.doc);
   }
+  assert.equal(existsSync(join(root, COMMERCIAL_ACTIVATION_YES_PACKAGES.stripeTestModeFirstPayment.doc)), true);
   assert.equal(
     COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadProduction.sqlSha256,
     COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256,
+  );
+  assert.equal(
+    COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.sqlSha256,
+    COMMERCIAL_BILLING_SQL_CANDIDATES.executeGrants.sha256,
   );
   const open = listOpenOwnerApprovals();
   const prodSnap = open.find((o) => o.key === "production_apply_snapshot_read_rpc_only");
   assert.equal(prodSnap?.v3Addition, true);
   assert.equal(prodSnap?.yesPackage, COMMERCIAL_ACTIVATION_YES_PACKAGES.snapshotReadProduction.doc);
+  const exec = open.find((o) => o.key === "execute_grant_role_matrix");
+  assert.equal(exec?.yesPackage, COMMERCIAL_ACTIVATION_YES_PACKAGES.executeGrants.doc);
 });
 
 test("Agent 2/3/4 contract rules: no purchase CTA; analytics verified-only; no statusbar mutate", () => {

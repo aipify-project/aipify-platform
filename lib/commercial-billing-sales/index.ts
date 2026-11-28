@@ -254,3 +254,18 @@ export type {
   VerifiedPurchaseAnalyticsEvent,
   VerifiedPurchaseAnalyticsResult,
 } from "./activation-contracts";
+
+export {
+  COMMERCIAL_RUNTIME_MASTER,
+  assertCommercialRuntimeAllowed,
+  buildCommercialRuntimeReadiness,
+  mapVariantsOffline,
+  runIsolatedPaymentRuntime,
+} from "./runtime";
+export type {
+  CommercialRuntimeBlocker,
+  CommercialRuntimeResult,
+  CommercialRuntimeStep,
+  CommercialRuntimeTarget,
+  IsolatedRuntimeInput,
+} from "./runtime";
