@@ -31,17 +31,33 @@ export const MARKETING_MATERIALS_STORAGE_ACTIVATED = false;
 /** Enterprise / licensed company programs — fail-closed until Agent 1 contract proves ready. */
 export const MARKETING_MATERIALS_ENTERPRISE_PROGRAMS_ACTIVATED = false;
 
+/** V1 candidate — Staging apply aborted (syntax). Kept for audit; do not reapply. */
 export const MARKETING_MATERIALS_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/marketing_materials_complete_master_v1.sql" as const;
 
 export const MARKETING_MATERIALS_SQL_CANDIDATE_SHA256 =
   "d6d955219adb5ef8b4d767b66d8ab05dda02526a6da58d702006fa983942a76e" as const;
 
+/** V2 candidate — syntax fix for mm_list_categories. Requires new owner YES before apply. */
+export const MARKETING_MATERIALS_SQL_CANDIDATE_V2_PATH =
+  "docs/platform/sql-candidates/marketing_materials_complete_master_v2.sql" as const;
+
+export const MARKETING_MATERIALS_SQL_CANDIDATE_V2_SHA256 =
+  "1a55a80b0cc6d321e5e4f221180cf9ce96ea5da827a2b1a6e745e81d0690dd44" as const;
+
+/** Documentation-only storage note (not executable DDL). */
 export const MARKETING_MATERIALS_STORAGE_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/marketing_materials_storage_v1.sql" as const;
 
 export const MARKETING_MATERIALS_STORAGE_SQL_CANDIDATE_SHA256 =
   "043d53b8a15d71c3d7f7296783ec19539677ab136feab9ad50e0eac74a0ed50c" as const;
+
+/** Executable private-bucket candidate — not applied until separate Storage YES. */
+export const MARKETING_MATERIALS_STORAGE_EXECUTABLE_PATH =
+  "docs/platform/sql-candidates/marketing_materials_storage_executable_v1.sql" as const;
+
+export const MARKETING_MATERIALS_STORAGE_EXECUTABLE_SHA256 =
+  "32ce6a4d8fefa7e8fa74d11905a25719687364b6a585e68e63040e4f46335b19" as const;
 
 export const MARKETING_MATERIALS_TYPES = [
   "banner",

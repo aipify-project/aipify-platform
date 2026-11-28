@@ -3,6 +3,7 @@ export * from "./types";
 export * from "./classify";
 export * from "./parse";
 export * from "./storage-contract";
+export * from "./storage-path";
 export * from "./program-adapter";
 export * from "./labels";
 export * from "./product-names";
