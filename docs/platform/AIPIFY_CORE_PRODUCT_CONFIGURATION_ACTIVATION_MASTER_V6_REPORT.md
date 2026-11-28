@@ -4,8 +4,8 @@
 
 | | |
 | --- | --- |
-| Branch | `agent/core-product-configuration-activation-master-v6-20261128` |
-| Baseline main | `ab9405dce` (#544) · feature LIVE from #540 `df498c1ab` |
+| Branch | `agent/core-product-configuration-activation-master-v6-20261128` · tip `f356fbcb0` |
+| Baseline main | includes #544 + Agent 3 V3 · feature LIVE from #540 `df498c1ab` |
 | #540 Production | **LIVE** — `app.aipify.ai` → `dpl_B4hC41LmuJbG6dim44Nu8fFZTcBd` |
 | Public-chain freeze | untouched |
 | SQL apply / Stripe / provision / media / presence activation | **none** |
