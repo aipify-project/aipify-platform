@@ -1,0 +1,116 @@
+AIPIFY_PRODUCT_OPERATIONAL_PRODUCTION_MASTER_V8 — RESULT
+Agent 2 | Product & Customer Experience
+Generated: 2026-11-28
+
+OVERALL
+#550 MERGED · APP LIVE (fail-closed Production writer) · Production deploy READY · Staging appearance STAGING_RUNTIME_VERIFIED · Production Core/writer BLOCKED · Visitor runtime bind BLOCKED (freeze) · E2E_VERIFIED no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Branch: agent/product-operational-runtime-master-v7-20261128
+PR: https://github.com/aipify-project/aipify-platform/pull/550
+State: MERGED 2026-11-28T22:41:15Z
+Merge commit: b156d428cf9b5e97faf3317085b311fc40eb36f5
+Pre-merge HEAD: c68e82a9174abe615fc0bcca1f763c19ed4387df
+Worktree: /Users/veltrix/Development/aipify-product-operational-runtime-master-v7-20261128
+
+BASELINE CONFIRM (read-only — no reapply)
+Schema SHA256: 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696
+Grants SHA256: e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934
+Staging ledgers: 20261128222557 website_kompis_appearance_settings_v1 · 20261128222606 website_kompis_appearance_settings_grants_v1
+Staging table: website_kompis_appearance_settings EXISTS
+Production table: NULL
+Public-chain freeze: untouched
+
+---
+PHASE A — #550 review / merge
+STATUS: LIVE (APP on Production after green CI)
+- Rebased onto main; force-with-lease pushed
+- Preview CI: Vercel aipify-platform + aipify-platform-iz5z SUCCESS @ c68e82a91 (dpl_GuT8X7cxodWRtMkwTDDnMSA6L3nE READY)
+- Merge: ordinary merge → b156d428c
+- Production deploy: dpl_EiPLQecywWtNzSLe3D5s7nvXcAfF READY @ b156d428c · aliases include app.aipify.ai
+- Smoke: GET /app/website-kompis/appearance → auth redirect (expected); no writer activation
+- Activation on merge: NONE (Production writer closed; WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE=false)
+
+PHASE B — Appearance Production YES packet
+STATUS: CODE_READY (packet only — not applied)
+Doc: docs/platform/AIPIFY_APPEARANCE_PRODUCTION_YES_PACKET_V8.md
+Order: (1) schema YES SHA 6a95f4dc… → (2) grants YES SHA e9670e81… → (3) separate Production writer design → (4) optional freeze visitor bind
+Staging save/reload E2E: BLOCKED (no authorized isolated session)
+Owner recipe: Staging runtime + AIPIFY_CORE_ENV=staging + WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=staging → /app/website-kompis/appearance save/reload + cross-tenant denial
+
+PHASE C — Runtime consumption
+STATUS: INTEGRATION_READY (honest unbound)
+Code: lib/website-kompis-appearance/runtime-consumption.ts
+- APP preview uses same Core schema projection (projectAppearanceForAppPreview)
+- publicVisitorWidgetReadsCoreSettings=false
+- bindStatus: app_preview_only | core_persisted_unbound (visitor_bound future only)
+- Freeze YES packet named Website Kompis Public Chain — not executed
+- Install chrome remains separate Connection domains API
+
+PHASE D — Provision
+STATUS: BLOCKED
+WEBSITE_KOMPIS_SITE_PROVISION_LIVE=false preserved. No real resources.
+
+PHASE E — Product Center
+STATUS: LIVE reads · media upload BLOCKED
+No SQL reapply. No publish flips.
+Unblock: media Production YES + authorized session for Staging synthetic_media_qa_v1 only.
+
+PHASE F — Web/Bedrift
+STATUS: LIVE preserved
+1560 · en/no/sv/da/pl/uk/es · Kompis NO/SV/DA · Buddy else · catalog ungated · ops gated · Core contracts reused
+
+PHASE G — Commercial (Agent 1)
+STATUS: CODE_READY
+purchaseCtaAllowed=false. No Stripe/secrets/payments from Agent 2.
+
+PHASE H — Presence (Agent 4)
+STATUS: BLOCKED mount
+APP_LIVE_PRESENCE_PRODUCER_MOUNT_LIVE=false. No global statusbar / SALE shell changes. Agent 3 Support reused.
+
+PHASE I — QA
+STATUS: local CODE_READY · E2E_VERIFIED no
+Local PASS: runtime-consumption.test.ts · activation-v7.test.ts · operational-configuration.test.ts
+Signed-in E2E: BLOCKED
+Full product→entitlement→provision→settings→Core→runtime: fixtures/gates only; provision LIVE false
+
+---
+FILES — V8 DELTA (on merged #550)
+NEW
+- lib/website-kompis-appearance/runtime-consumption.ts
+- lib/website-kompis-appearance/runtime-consumption.test.ts
+- docs/platform/AIPIFY_APPEARANCE_PRODUCTION_YES_PACKET_V8.md
+- docs/platform/AIPIFY_PRODUCT_OPERATIONAL_PRODUCTION_MASTER_V8_REPORT.md
+MODIFIED
+- lib/website-kompis-appearance/index.ts
+- app/app/website-kompis/appearance/page.tsx
+
+EXISTING REUSED (V7 / prior)
+- activation-gate Staging-only · WebsiteKompisAppearanceEditor · V7 report · provision/presence/commercial gates · locales portalStructure
+
+---
+DEPLOY
+Merge commit: b156d428cf9b5e97faf3317085b311fc40eb36f5
+Production deploy id: dpl_EiPLQecywWtNzSLe3D5s7nvXcAfF
+State: READY
+SHA: b156d428cf9b5e97faf3317085b311fc40eb36f5
+Inspector: https://vercel.com/unonight-platform-s-projects/aipify-platform/EiPLQecywWtNzSLe3D5s7nvXcAfF
+Alias: app.aipify.ai
+Smoke: Production appearance remains fail-closed (production_closed); no writer; no Core appearance objects
+
+---
+COMBINED REMAINING EXACT YES
+1) Production schema: website_kompis_appearance_settings_v1.sql SHA 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696 → qbcqoixhrvhnuwphefvw · effect table+RPCs EXECUTE revoked · rollback DROP upsert/get/TABLE
+2) Production grants: website_kompis_appearance_settings_grants_v1.sql SHA e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934 → after (1) · RLS + GRANT EXECUTE authenticated · rollback REVOKE
+3) Production writer activation: separate env design (not Staging reuse) · after (2) · keep WRITER_LIVE=false kill-switch
+4) Visitor bind freeze YES: named Website Kompis Public Chain + published snapshot pipeline
+5) Provision LIVE / media upload / presence mount / Stripe checkout — each separate exact YES
+6) Signed-in Staging E2E session for appearance save/reload + cross-tenant denial
+
+STATUS LABELS (kept distinct)
+CODE_READY: yes (packet + commercial DTOs)
+INTEGRATION_READY: yes (runtime map unbound honesty)
+LIVE: APP #550 yes (Production deploy READY) · Staging Core appearance yes · Production Core no · Production writer no · visitor bind no
+E2E_VERIFIED: no
+COMPLETE: no
