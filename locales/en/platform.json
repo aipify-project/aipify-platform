@@ -338,7 +338,7 @@
     "sellersCommissionRates": "Commission rates",
     "sellersAttribution": "Sales links",
     "sellersAcademy": "Academy & tests",
-    "sellersMaterials": "Sales materials",
+    "sellersMaterials": "Marketing materials",
     "sellersLeadsSales": "Leads & sales",
     "sellersSettlements": "Settlements & payouts",
     "sellersMessages": "Communication",
@@ -8094,8 +8094,8 @@
       "subtitle": "See Academy attempts and certifications. The question bank stays in the partner app."
     },
     "materials": {
-      "title": "Sales materials",
-      "subtitle": "Publish the sales files Core already stores. Missing files are not invented."
+      "title": "Marketing materials",
+      "subtitle": "Manage banners, links, files, and email templates for the seller panel."
     },
     "leadsSales": {
       "title": "Leads & sales",
@@ -9350,5 +9350,111 @@
     "collapse": "Hide status",
     "visitorsHint": "Unique public visitors for the calendar day. Requires an approved GA4 Data API aggregate (Agent 3). Delayed GA4 data is never labeled exact realtime.",
     "source": "Source"
+  },
+  "marketingMaterials": {
+    "platform": {
+      "title": "Marketing materials",
+      "subtitle": "Manage banners, links, files, and email templates for the seller panel."
+    },
+    "seller": {
+      "title": "Marketing materials",
+      "subtitle": "Approved banners, links, files, and email templates for sales work."
+    },
+    "platformTabs": {
+      "overview": "Overview",
+      "banners": "Banners",
+      "links": "Links",
+      "files": "Files",
+      "emails": "Emails",
+      "categories": "Categories",
+      "settings": "Settings"
+    },
+    "sellerTabs": {
+      "overview": "Overview",
+      "banners": "Banners",
+      "links": "Links",
+      "files": "Files",
+      "emails": "Email templates",
+      "favorites": "Favorites"
+    },
+    "counts": {
+      "banners": "Banners",
+      "links": "Links",
+      "files": "Files",
+      "emails": "Email templates",
+      "available": "available",
+      "active": "Active",
+      "total": "Total"
+    },
+    "types": {
+      "banner": "Banner",
+      "link": "Link",
+      "file": "File",
+      "email": "Email template"
+    },
+    "actions": {
+      "download": "Download",
+      "copyLink": "Copy link",
+      "copyText": "Copy text",
+      "open": "Open",
+      "favorite": "Add to favorites",
+      "unfavorite": "Remove favorite",
+      "preview": "Preview",
+      "useTemplate": "Use template",
+      "saveDraft": "Save draft",
+      "publish": "Publish",
+      "withdraw": "Withdraw",
+      "upload": "Upload banners",
+      "createPack": "Create banner pack",
+      "selectFiles": "Select files",
+      "createLink": "Create link",
+      "createEmail": "Create email template",
+      "retry": "Try again"
+    },
+    "filters": {
+      "product": "Product",
+      "language": "Language",
+      "format": "Format",
+      "category": "Category",
+      "allProducts": "All products",
+      "allLanguages": "All languages",
+      "allFormats": "All formats",
+      "favoritesOnly": "Favorites only",
+      "search": "Search materials…"
+    },
+    "empty": {
+      "title": "No materials yet",
+      "body": "Nothing is listed until an administrator saves and publishes materials in Core.",
+      "sellerBody": "No published materials are available for your program yet."
+    },
+    "gates": {
+      "writesOffTitle": "Publishing not activated",
+      "writesOffBody": "Draft save and publish stay closed until the owner activates Marketing Materials writers.",
+      "storageOffTitle": "File upload not activated",
+      "storageOffBody": "Private storage upload stays closed until a separate Storage YES is approved.",
+      "backendOffTitle": "Materials service not ready",
+      "backendOffBody": "Core materials are not available yet. Counts stay unavailable."
+    },
+    "help": {
+      "approvedTitle": "Approved materials from Aipify",
+      "approvedBody": "Everything here is approved and kept current for safe use in sales.",
+      "howTitle": "How to use materials",
+      "howStep1": "Find the right product material.",
+      "howStep2": "Filter by language and format.",
+      "howStep3": "Download, copy, or use a template.",
+      "tipsTitle": "Tips for better results",
+      "tip1": "Prefer featured banners for campaigns.",
+      "tip2": "Use the latest published version only.",
+      "tip3": "Keep your personal sales link when sharing.",
+      "recentTitle": "Recently added"
+    },
+    "status": {
+      "draft": "Draft",
+      "approved": "Approved",
+      "published": "Active",
+      "withdrawn": "Withdrawn"
+    },
+    "featured": "Featured",
+    "unavailable": "—"
   }
 }

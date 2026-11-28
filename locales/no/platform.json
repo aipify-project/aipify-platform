@@ -319,7 +319,7 @@
     "sellersCommissionRates": "Provisjonspriser",
     "sellersAttribution": "Salgslenker",
     "sellersAcademy": "Academy og tester",
-    "sellersMaterials": "Salgsmateriell",
+    "sellersMaterials": "Markedsmateriell",
     "sellersLeadsSales": "Leads og salg",
     "sellersSettlements": "Oppgjør og utbetalinger",
     "sellersMessages": "Kommunikasjon",
@@ -7827,8 +7827,8 @@
       "subtitle": "Se Akademi-forsøk og sertifiseringer. Spørsmålsbanken ligger i partnerappen."
     },
     "materials": {
-      "title": "Salgsmateriell",
-      "subtitle": "Publiser salgsfilene Core allerede lagrer. Manglende filer blir ikke funnet på."
+      "title": "Markedsmateriell",
+      "subtitle": "Administrer bannere, lenker, filer og e-postmaler for selgerpanelet."
     },
     "leadsSales": {
       "title": "Leads og salg",
@@ -9105,5 +9105,111 @@
     "collapse": "Skjul status",
     "visitorsHint": "Unike offentlige besøkende for kalenderdagen. Krever godkjent GA4 Data API-aggregat (Agent 3). Forsinket GA4-data merkes aldri som eksakt sanntid.",
     "source": "Kilde"
+  },
+  "marketingMaterials": {
+    "platform": {
+      "title": "Markedsmateriell",
+      "subtitle": "Administrer bannere, lenker, filer og e-postmaler for selgerpanelet."
+    },
+    "seller": {
+      "title": "Markedsmateriell",
+      "subtitle": "Godkjente bannere, lenker, filer og e-postmaler for salgsarbeid."
+    },
+    "platformTabs": {
+      "overview": "Oversikt",
+      "banners": "Bannere",
+      "links": "Lenker",
+      "files": "Filer",
+      "emails": "E-poster",
+      "categories": "Kategorier",
+      "settings": "Innstillinger"
+    },
+    "sellerTabs": {
+      "overview": "Oversikt",
+      "banners": "Bannere",
+      "links": "Lenker",
+      "files": "Filer",
+      "emails": "E-postmaler",
+      "favorites": "Favoritter"
+    },
+    "counts": {
+      "banners": "Bannere",
+      "links": "Lenker",
+      "files": "Filer",
+      "emails": "E-postmaler",
+      "available": "tilgjengelig",
+      "active": "Aktive",
+      "total": "Totalt"
+    },
+    "types": {
+      "banner": "Banner",
+      "link": "Lenke",
+      "file": "Fil",
+      "email": "E-postmal"
+    },
+    "actions": {
+      "download": "Last ned",
+      "copyLink": "Kopier lenke",
+      "copyText": "Kopier tekst",
+      "open": "Åpne",
+      "favorite": "Legg til favoritt",
+      "unfavorite": "Fjern favoritt",
+      "preview": "Forhåndsvis",
+      "useTemplate": "Bruk mal",
+      "saveDraft": "Lagre utkast",
+      "publish": "Publiser",
+      "withdraw": "Trekk tilbake",
+      "upload": "Last opp bannere",
+      "createPack": "Opprett bannerpakke",
+      "selectFiles": "Velg filer",
+      "createLink": "Opprett lenke",
+      "createEmail": "Opprett e-postmal",
+      "retry": "Prøv igjen"
+    },
+    "filters": {
+      "product": "Produkt",
+      "language": "Språk",
+      "format": "Format",
+      "category": "Kategori",
+      "allProducts": "Alle produkter",
+      "allLanguages": "Alle språk",
+      "allFormats": "Alle formater",
+      "favoritesOnly": "Kun favoritter",
+      "search": "Søk etter materiell…"
+    },
+    "empty": {
+      "title": "Ingen materiell ennå",
+      "body": "Ingenting vises før en administrator lagrer og publiserer materiell i Core.",
+      "sellerBody": "Ingen publiserte materialer er tilgjengelige for programmet ditt ennå."
+    },
+    "gates": {
+      "writesOffTitle": "Publisering er ikke aktivert",
+      "writesOffBody": "Lagring og publisering er stengt til eier aktiverer markedsmateriell-skrivere.",
+      "storageOffTitle": "Filopplasting er ikke aktivert",
+      "storageOffBody": "Privat lagring er stengt til separat Storage-YES er godkjent.",
+      "backendOffTitle": "Materialtjenesten er ikke klar",
+      "backendOffBody": "Core-materiell er ikke tilgjengelig ennå. Tellinger forblir utilgjengelige."
+    },
+    "help": {
+      "approvedTitle": "Godkjent materiell fra Aipify",
+      "approvedBody": "Alt her er godkjent og holdes oppdatert for trygg bruk i salg.",
+      "howTitle": "Slik bruker du materiell",
+      "howStep1": "Finn riktig produktmateriell.",
+      "howStep2": "Filtrer på språk og format.",
+      "howStep3": "Last ned, kopier eller bruk en mal.",
+      "tipsTitle": "Tips for bedre resultater",
+      "tip1": "Bruk fremhevede bannere til kampanjer.",
+      "tip2": "Bruk kun siste publiserte versjon.",
+      "tip3": "Behold din personlige salgslenke ved deling.",
+      "recentTitle": "Sist lagt til"
+    },
+    "status": {
+      "draft": "Utkast",
+      "approved": "Godkjent",
+      "published": "Aktiv",
+      "withdrawn": "Trukket tilbake"
+    },
+    "featured": "Fremhevet",
+    "unavailable": "—"
   }
 }
