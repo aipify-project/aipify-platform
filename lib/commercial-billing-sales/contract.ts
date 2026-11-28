@@ -23,7 +23,6 @@ export const COMMERCIAL_BILLING_SALES_MASTER = {
     stripeLiveEnabled: false as const,
     liveCheckoutSessionCreationEnabled: false as const,
     realPaymentsEnabled: false as const,
-    productionSqlApplied: false as const,
     payoutActivationEnabled: false as const,
     percentCommissionActivatable: false as const,
     invoiceSendingEnabled: false as const,
@@ -57,29 +56,82 @@ export const COMMERCIAL_BILLING_SALES_MASTER = {
 } as const;
 
 export const COMMERCIAL_BILLING_SQL_CANDIDATES = {
-  /** Staging-applied by parent (migration version 20261128201827). Bytes must never change. */
+  /**
+   * Applied by parent: Staging (ledger 20261128201827) and Production (ledger 20261128213429,
+   * 2026-11-28; tables + RPCs present, 0 seeds, no anon/authenticated grants). Bytes must never change.
+   */
   foundation: {
     path: "docs/platform/sql-candidates/sales_partner_commercial_license_foundation_v1.sql",
     sha256: "2ee4239b4566c04a0c136e9fc3a311ba7c6e7664c392ccd18916d6fb9b2dd30d",
     stagingApplied: true,
-    productionApplied: false,
+    productionApplied: true,
   },
-  /** PREPARED_ONLY snapshot read RPC. revoke all, no grants. Not applied anywhere. */
+  /**
+   * Snapshot read RPC (security definer, `revoke all`, NO EXECUTE grants anywhere).
+   * Applied on STAGING only (parent-verified 2026-11-28). Production snapshot is NOT applied.
+   * The SQL file itself keeps its original `-- PREPARED_ONLY` header (bytes are SHA-pinned).
+   */
   snapshotRead: {
     path: "docs/platform/sql-candidates/sales_partner_license_snapshot_read_v1.sql",
     sha256: "57269903f43b080ef3156c41fbf354250a2a20ada66d04e638e8ade9aecb0e0d",
-    applyStatus: "PREPARED_ONLY",
+    applyStatus: "STAGING_APPLIED_PRODUCTION_NOT_APPLIED",
+    stagingApplied: true,
+    productionApplied: false,
     grants: "none",
+  },
+} as const;
+
+/**
+ * Parent-verified, read-only observations per environment (2026-11-28). Facts, never switches:
+ * nothing in code can change what is applied in a database; this only records what was verified.
+ */
+export const COMMERCIAL_BILLING_APPLY_EVIDENCE = {
+  verifiedOn: "2026-11-28",
+  staging: {
+    projectRef: "auedugihkduoaikfusqe",
+    foundationLedgerVersion: "20261128201827",
+    foundationApplied: true,
+    snapshotRpcInstalled: true,
+    snapshotLedgerVersion: "20261128213534",
+    snapshotRpcSha256: "57269903f43b080ef3156c41fbf354250a2a20ada66d04e638e8ade9aecb0e0d",
+    snapshotRpcExecuteGranted: false,
+  },
+  production: {
+    projectRef: "qbcqoixhrvhnuwphefvw",
+    foundationLedgerVersion: "20261128213429",
+    foundationApplied: true,
+    foundationSeeds: 0,
+    cspPartnersUnchanged: 2,
+    anonOrAuthenticatedGrants: false,
+    snapshotRpcInstalled: false,
+    snapshotRpcExecuteGranted: false,
   },
 } as const;
 
 export const SALES_PARTNER_LICENSE_SNAPSHOT_RPC = "get_sales_partner_program_license_snapshot" as const;
 
+/**
+ * Owner decisions already CONSUMED by a parent-executed apply (2026-11-28). Kept for traceability;
+ * they are no longer open and must never be re-requested.
+ */
+export const COMMERCIAL_RESOLVED_OWNER_APPROVALS = {
+  production_sql_apply_license_foundation: {
+    resolvedBy: "parent_apply_production_foundation",
+    ledgerVersion: "20261128213429",
+    projectRef: "qbcqoixhrvhnuwphefvw",
+  },
+  staging_apply_snapshot_read_rpc_only: {
+    resolvedBy: "parent_apply_staging_snapshot_read",
+    ledgerVersion: "20261128213534",
+    projectRef: "auedugihkduoaikfusqe",
+    executeGrants: "NOT_GRANTED_separate_yes",
+  },
+} as const;
+
+/** Still-open owner decisions from the V1 list (consumed apply decisions removed, see above). */
 export const COMMERCIAL_OPEN_OWNER_APPROVALS = [
   "stripe_live_activation_and_secrets",
   "live_checkout_session_creation",
-  "production_sql_apply_license_foundation",
-  "staging_apply_snapshot_read_rpc_and_execute_grants",
   "percent_commission_basis_and_core_contract",
   "vat_rate_source_and_stripe_tax_vs_manual",
   "stripe_invoice_vs_accounting_system_of_record",

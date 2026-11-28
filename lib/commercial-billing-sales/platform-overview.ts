@@ -97,7 +97,7 @@ export type CommercialOverview = {
     settlementManualOnly: true;
     foundationSqlStagingApplied: Metric<boolean>;
     foundationSqlProductionApplied: Metric<boolean>;
-    snapshotReadSqlStatus: "PREPARED_ONLY";
+    snapshotReadSqlStatus: "STAGING_APPLIED_PRODUCTION_NOT_APPLIED";
     licenseSnapshotRpcReachable: Metric<boolean>;
     productCenterAndCommissionEditorPreserved: true;
   };

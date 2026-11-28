@@ -349,8 +349,8 @@ export type Agent4PresenceEventName = (typeof AGENT4_PRESENCE_CONTRACT.eventName
 /** Ordered, owner-gated path to the first paying Kompis customer. Reuses the existing product catalog. */
 export const KOMPIS_FIRST_REVENUE_PATH = [
   { step: 1, id: "catalog_product", note: "Existing Kompis product + variant + price per interval from Product Center (#525/#530). No new catalog.", gate: null },
-  { step: 2, id: "foundation_sql_production", note: "Foundation tables/RPCs on Production.", gate: "production_sql_apply_license_foundation" },
-  { step: 3, id: "snapshot_rpc_staging_then_production", note: "Snapshot read RPC on Staging first; Production needs its own YES.", gate: "staging_apply_snapshot_read_rpc_only" },
+  { step: 2, id: "foundation_sql_production", note: "APPLIED on Production (ledger 20261128213429; 0 seeds, no anon/authenticated grants).", gate: null },
+  { step: 3, id: "snapshot_rpc_staging_then_production", note: "Snapshot read RPC APPLIED on Staging (no EXECUTE grants). Production snapshot NOT applied — needs its own YES.", gate: "production_apply_snapshot_read_rpc_only" },
   { step: 4, id: "execute_role_matrix", note: "Server-side-only EXECUTE; never to anon/authenticated.", gate: "execute_grant_role_matrix" },
   { step: 5, id: "license_levels_and_vat", note: "License level/seat catalog, VAT source and commission amounts decided by owner.", gate: "license_levels_and_seat_caps_catalog" },
   { step: 6, id: "stripe_live_and_checkout", note: "Stripe live + live Checkout Session creation (server-priced).", gate: "stripe_live_activation_and_secrets" },

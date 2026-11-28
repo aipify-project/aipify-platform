@@ -1,8 +1,13 @@
 # Sales Partner License Snapshot Read — Staging YES Package V2
 
-**APPLY_BLOCKED_UNTIL_OWNER_YES**
+**STATUS: APPLIED_STAGING_NO_EXECUTE_GRANTS (2026-11-28) — DO NOT RE-APPLY**
 
-## Candidate
+Owner YES was consumed by the parent Agent 1 apply under
+`AIPIFY_COMMERCIAL_REVENUE_INTEGRATION_MASTER_V3`. Ledger version
+`20261128213534` on Staging `auedugihkduoaikfusqe`. EXECUTE grants were
+**not** part of this apply.
+
+## Candidate (bytes frozen)
 
 | Field | Value |
 |-------|-------|
@@ -13,30 +18,19 @@
 | Grants | **None in candidate** — `REVOKE ALL`; EXECUTE role matrix is a **separate YES** |
 | Depends on | Foundation tables (Staging applied `20261128201827`) |
 
-## Current blocker (verified 2026-11-28)
+## Staging apply evidence (2026-11-28)
 
-Staging `snapshot_fn = 0` — RPC not installed. APP/Core hydrate returns `rpc_missing` / fail-closed until this apply (+ later EXECUTE grants).
+| Field | Value |
+|-------|-------|
+| Ledger | `20261128213534` |
+| RPC | installed, security definer |
+| EXECUTE grants | **0** (anon / authenticated / PUBLIC) |
+| Seeds | none |
+| Foundation tables | unchanged |
+| CSP partners | unchanged (10 on Staging) |
+| Production snapshot | **NOT** applied (separate YES) |
 
-## Preflight (Staging)
-
-```sql
-select to_regclass('public.sales_partner_programs') as programs;
--- expect: sales_partner_programs
-select count(*)::int as snapshot_fn
-from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-where n.nspname = 'public'
-  and p.proname = 'get_sales_partner_program_license_snapshot';
--- expect: 0 before apply
-```
-
-## Postflight
-
-1. RPC exists, security definer
-2. No EXECUTE for `anon`/`authenticated` until separate grant YES
-3. No seed data
-4. Foundation tables unchanged
-
-## Exact owner YES line (copy)
+## Exact owner YES line (historical — already consumed)
 
 ```
 YES STAGING APPLY docs/platform/sql-candidates/sales_partner_license_snapshot_read_v1.sql
@@ -46,4 +40,6 @@ on auedugihkduoaikfusqe only. No EXECUTE grants. No Production. No Stripe.
 
 ## Separate follow-up YES (not this package)
 
-EXECUTE grants for snapshot/capacity/activate RPCs — role matrix review required before any `GRANT EXECUTE`.
+1. **EXECUTE grant role matrix** for snapshot / capacity / activate RPCs
+2. **Production snapshot read SQL** — see
+   `docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_PRODUCTION_YES_PACKAGE_V3.md`

@@ -1,8 +1,10 @@
 export {
+  COMMERCIAL_BILLING_APPLY_EVIDENCE,
   COMMERCIAL_BILLING_SALES_MASTER,
   COMMERCIAL_BILLING_SQL_CANDIDATES,
   COMMERCIAL_OPEN_OWNER_APPROVALS,
   COMMERCIAL_PAYMENT_GRACE_DAYS,
+  COMMERCIAL_RESOLVED_OWNER_APPROVALS,
   SALES_PARTNER_LICENSE_SNAPSHOT_RPC,
 } from "./contract";
 
@@ -208,6 +210,7 @@ export {
   ACTIVATION_READINESS,
   ACTIVATION_WRITER_KEYS,
   ActivationBlockedError,
+  activationFactsAgreeWithApplyEvidence,
   activationMatrixAgreesWithMasterSwitches,
   assertActivationAllowed,
   COMMERCIAL_ACTIVATION_YES_PACKAGES,
@@ -215,9 +218,11 @@ export {
   evaluateActivation,
   listOpenOwnerApprovals,
   resolveActivationReadiness,
+  resolveActivationReadinessForEnvironment,
 } from "./activation-gates";
 export type {
   ActivationAction,
+  ActivationEnvironmentName,
   ActivationDecision,
   ActivationDenyReason,
   ActivationReadiness,

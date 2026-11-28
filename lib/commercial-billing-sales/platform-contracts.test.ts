@@ -56,7 +56,7 @@ test("H: overview readiness flags are fixed — live, payments, payout, percent 
   assert.equal(r.payoutActivationEnabled, false);
   assert.equal(r.percentCommissionActivatable, false);
   assert.equal(r.settlementManualOnly, true);
-  assert.equal(r.snapshotReadSqlStatus, "PREPARED_ONLY");
+  assert.equal(r.snapshotReadSqlStatus, "STAGING_APPLIED_PRODUCTION_NOT_APPLIED");
   assert.equal(r.productCenterAndCommissionEditorPreserved, true);
   assert.deepEqual(buildCommercialOverview().openOwnerApprovals, COMMERCIAL_OPEN_OWNER_APPROVALS);
 });
@@ -151,8 +151,11 @@ test("SQL candidates: bytes match recorded SHAs and sidecars", () => {
     const sidecar = readFileSync(join(root, `${c.path}.sha256`), "utf8");
     assert.ok(sidecar.startsWith(c.sha256), c.path);
   }
-  assert.equal(f.productionApplied, false);
-  assert.equal(s.applyStatus, "PREPARED_ONLY");
+  assert.equal(f.stagingApplied, true);
+  assert.equal(f.productionApplied, true);
+  assert.equal(s.applyStatus, "STAGING_APPLIED_PRODUCTION_NOT_APPLIED");
+  assert.equal(s.stagingApplied, true);
+  assert.equal(s.productionApplied, false);
 });
 
 test("snapshot read SQL: PREPARED_ONLY, exactly one candidate, security definer, revoke-all and no grants", () => {
@@ -231,4 +234,25 @@ test("docs: master document exists with Agent 2/3 DTO contracts, flow, SQL SHAs,
   }
   for (const a of COMMERCIAL_OPEN_OWNER_APPROVALS) assert.ok(md.includes(a), `docs missing approval ${a}`);
   assert.doesNotMatch(md, /aipify\.com/i);
+});
+
+test("docs: V3 integration master + Production snapshot YES package exist", () => {
+  const v3 = join(root, "docs/platform/AIPIFY_COMMERCIAL_REVENUE_INTEGRATION_MASTER_V3.md");
+  assert.ok(existsSync(v3) && statSync(v3).size > 800);
+  const md = readFileSync(v3, "utf8");
+  for (const needle of [
+    "purchaseCtaAllowed=false",
+    "20261128213429",
+    "20261128213534",
+    COMMERCIAL_BILLING_SQL_CANDIDATES.foundation.sha256,
+    COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256,
+    "Agent 2",
+    "Agent 3",
+    "Agent 4",
+  ]) {
+    assert.ok(md.includes(needle), `V3 docs missing: ${needle}`);
+  }
+  const prodSnap = join(root, "docs/platform/AIPIFY_COMMERCIAL_SNAPSHOT_READ_PRODUCTION_YES_PACKAGE_V3.md");
+  assert.ok(existsSync(prodSnap));
+  assert.ok(readFileSync(prodSnap, "utf8").includes(COMMERCIAL_BILLING_SQL_CANDIDATES.snapshotRead.sha256));
 });

@@ -1,10 +1,12 @@
 # Commercial License Foundation — Production YES Package V2
 
-**APPLY_BLOCKED_UNTIL_OWNER_YES**
+**STATUS: APPLIED_PRODUCTION (2026-11-28) — DO NOT RE-APPLY**
 
-Exact owner approval text must name this file, the SHA below, and project `qbcqoixhrvhnuwphefvw`.
+Owner YES was consumed by the parent Agent 1 apply under
+`AIPIFY_COMMERCIAL_REVENUE_INTEGRATION_MASTER_V3`. Ledger version
+`20261128213429` on Production `qbcqoixhrvhnuwphefvw`.
 
-## Candidate
+## Candidate (bytes frozen)
 
 | Field | Value |
 |-------|-------|
@@ -13,7 +15,7 @@ Exact owner approval text must name this file, the SHA below, and project `qbcqo
 | Target | Production Core `qbcqoixhrvhnuwphefvw` (`Aipify Core`) |
 | Scope | Additive tables + capacity/activate RPCs only |
 | Grants | **None** — `REVOKE ALL` from `public`/`anon`/`authenticated`; EXECUTE omitted |
-| Seeds | **None** |
+| Seeds | **None** (0 license/program/membership seed rows) |
 | Stripe / checkout / payout | **None** |
 
 ## Staging evidence (already applied — do not re-apply)
@@ -24,39 +26,25 @@ Exact owner approval text must name this file, the SHA below, and project `qbcqo
 | Ledger | `supabase_migrations` version `20261128201827` name `sales_partner_commercial_license_foundation_v1` |
 | Postflight | 4 tables present; `assert_sales_partner_seller_capacity` + `activate_sales_partner_seller_seat` security definer; 0 license/program seed rows; CSP partners unchanged |
 
+## Production apply evidence (2026-11-28)
+
+| Field | Value |
+|-------|-------|
+| Ledger | `20261128213429` |
+| Tables | 4 present (`sales_partner_license_levels`, `sales_partner_program_licenses`, `sales_partner_programs`, `sales_partner_program_memberships`) |
+| RPCs | `assert_sales_partner_seller_capacity`, `activate_sales_partner_seller_seat` — security definer |
+| Seeds | 0 |
+| CSP partners | unchanged (2) |
+| Grants to anon/authenticated | none |
+| Snapshot RPC | **NOT** installed (separate YES) |
+
 ## Dependencies
 
 - `gen_random_uuid()` available (pgcrypto / Postgres default)
 - Does **not** depend on snapshot read RPC
 - Does **not** alter `csp_*` free Partner plane
 
-## Production preflight (read-only)
-
-```sql
-select to_regclass('public.sales_partner_license_levels') as levels,
-       to_regclass('public.sales_partner_program_licenses') as licenses;
--- expect: null, null before apply
-select count(*)::int as commercial_fns
-from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-where n.nspname = 'public'
-  and p.proname in (
-    'assert_sales_partner_seller_capacity',
-    'activate_sales_partner_seller_seat'
-  );
--- expect: 0 before apply
-```
-
-Verified 2026-11-28: Production levels/licenses **null**, commercial_fns **0**.
-
-## Postflight
-
-1. Four tables exist; RPCs security definer
-2. No grants to `anon`/`authenticated`/`PUBLIC`
-3. Zero seed rows in license/program/membership tables
-4. `csp_partner_profiles` count unchanged
-5. Ledger row recorded for this apply
-
-## Rollback
+## Rollback (owner-only; not authorized by this package)
 
 ```sql
 DROP FUNCTION public.activate_sales_partner_seller_seat(uuid, uuid, text);
@@ -67,7 +55,7 @@ DROP TABLE public.sales_partner_program_licenses;
 DROP TABLE public.sales_partner_license_levels;
 ```
 
-## Exact owner YES line (copy)
+## Exact owner YES line (historical — already consumed)
 
 ```
 YES PRODUCTION APPLY docs/platform/sql-candidates/sales_partner_commercial_license_foundation_v1.sql
