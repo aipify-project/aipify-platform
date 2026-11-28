@@ -2,6 +2,7 @@ import { listCspPlatformPartners } from "@/lib/certified-sales-partner/partner-a
 import { resolveAuthoritativeTimeZone } from "@/lib/platform-presentation-quality/bcp47";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { PLATFORM_LIVE_PRESENCE_WRITERS_ACTIVATED } from "@/lib/platform-portal/live-presence/constants";
 import { loadPlatformLivePresenceSnapshot } from "@/lib/platform-portal/live-presence/load-presence-snapshot";
 import {
   buildPlatformTrafficStatus,
@@ -100,7 +101,10 @@ export async function loadPlatformTrafficStatus(now = new Date()): Promise<Platf
     resolveVisitorTodayFromGa4({ now, dayTimeZone }),
   ]);
 
-  const presenceMeasured = presence?.measured === true;
+  // RPC may return measured zeros before APP/SALE writers mount — keep not_measured
+  // until owner YES for Production writer activation (Agents 1/2).
+  const presenceMeasured =
+    PLATFORM_LIVE_PRESENCE_WRITERS_ACTIVATED && presence?.measured === true;
   const visitorsToday = visitorTodayToTrafficCount(visitorToday);
   const visitorsSource =
     visitorToday.source === "ga4_data_api"
@@ -116,11 +120,13 @@ export async function loadPlatformTrafficStatus(now = new Date()): Promise<Platf
     dayTimeZone,
     newAppCustomersToday,
     newSellersToday,
-    appCustomersOnline: presenceMeasured ? presence.appCustomersOnline : NOT_MEASURED,
-    sellersOnline: presenceMeasured ? presence.sellersOnline : NOT_MEASURED,
-    signedInUsers: presenceMeasured ? presence.signedInUsers : NOT_MEASURED,
+    appCustomersOnline:
+      presenceMeasured && presence ? presence.appCustomersOnline : NOT_MEASURED,
+    sellersOnline: presenceMeasured && presence ? presence.sellersOnline : NOT_MEASURED,
+    signedInUsers: presenceMeasured && presence ? presence.signedInUsers : NOT_MEASURED,
     visitorsToday,
     presenceMeasured,
+    presenceWritersActivated: PLATFORM_LIVE_PRESENCE_WRITERS_ACTIVATED,
     visitorsSource,
   });
 }

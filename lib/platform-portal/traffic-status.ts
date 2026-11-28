@@ -168,6 +168,8 @@ const SOURCE_REGISTRY_CUSTOMERS = "get_platform_portal_customers + environment f
 const SOURCE_SELLER_REGISTRY = "csp_partner_profiles registry";
 const SOURCE_PRESENCE_RPC = "get_platform_admin_live_status_presence_snapshot";
 const SOURCE_PRESENCE_PENDING = "presence snapshot not applied / no producer";
+const SOURCE_PRESENCE_WRITERS_PENDING =
+  "Production presence RPC ready · APP/SALE writers not activated (Agent 1/2)";
 const SOURCE_VISITORS_PENDING =
   "Agent 3 visitor-today · not_configured (GA4 Data API)";
 const SOURCE_OPERATIONAL = "platform_admin_api (limited — not full service health)";
@@ -183,9 +185,17 @@ export function buildPlatformTrafficStatus(input: {
   /** Agent 3 visitor-today contract → Agent 4 top-bar. Omit = not_measured. */
   visitorsToday?: TrafficCount;
   presenceMeasured?: boolean;
+  /** When false, online metrics stay unavailable even if RPC returns zeros. */
+  presenceWritersActivated?: boolean;
   visitorsSource?: string;
 }): PlatformTrafficStatus {
   const presenceMeasured = input.presenceMeasured === true;
+  const writersActivated = input.presenceWritersActivated === true;
+  const presenceSource = presenceMeasured
+    ? SOURCE_PRESENCE_RPC
+    : writersActivated
+      ? SOURCE_PRESENCE_PENDING
+      : SOURCE_PRESENCE_WRITERS_PENDING;
   return {
     checkedAt: input.checkedAt,
     dayTimeZone: input.dayTimeZone,
@@ -204,9 +214,9 @@ export function buildPlatformTrafficStatus(input: {
       operational: SOURCE_OPERATIONAL,
       newAppCustomersToday: SOURCE_REGISTRY_CUSTOMERS,
       newSellersToday: SOURCE_SELLER_REGISTRY,
-      appCustomersOnline: presenceMeasured ? SOURCE_PRESENCE_RPC : SOURCE_PRESENCE_PENDING,
-      sellersOnline: presenceMeasured ? SOURCE_PRESENCE_RPC : SOURCE_PRESENCE_PENDING,
-      signedInUsers: presenceMeasured ? SOURCE_PRESENCE_RPC : SOURCE_PRESENCE_PENDING,
+      appCustomersOnline: presenceSource,
+      sellersOnline: presenceSource,
+      signedInUsers: presenceSource,
       visitorsToday: input.visitorsSource?.trim() || SOURCE_VISITORS_PENDING,
     },
   };
