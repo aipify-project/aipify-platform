@@ -30,7 +30,9 @@ function resolveLicenseLevelKey(meta: Record<string, unknown> | null): string | 
   const m = offer.match(OFFER_LEVEL_RE);
   if (m) return m[1].toLowerCase();
   const explicit = metaString(meta, ["license_level_key", "variant_key"]).toLowerCase();
-  if (["starter", "business", "professional", "enterprise"].includes(explicit)) return explicit;
+  if (["starter", "business", "professional", "enterprise", "custom"].includes(explicit)) {
+    return explicit;
+  }
   return null;
 }
 

@@ -3,15 +3,14 @@ import { redirect } from "next/navigation";
 import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortalSessionProvider";
 import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-access";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 
 /**
- * Phase B — APP thin-host gate for Sales Partner (CSP).
- * Reuses partner_identity server gate; does not retire /partners.
- * Feature owner: CUSTOMER APP (module host) + CSP Core APIs.
+ * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
+ * Feature owner: CUSTOMER APP (module host) + commercial Core APIs.
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
-  const access = await resolvePartnersPortalServerAccess();
+  const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner");
   }
