@@ -78,7 +78,7 @@ export function ProductOfAipifyAnalyticsPanel({ labels }: Props) {
       <section className={AppLayoutClasses.card} aria-live="polite">
         <div className="flex flex-wrap items-center gap-3">
           <AipifyStatusBadge
-            status={overview.available ? "completed" : "waiting"}
+            kind={overview.available ? "completed" : "waiting"}
             label={overview.available ? labels.wired : labels.unavailableTitle}
           />
         </div>
