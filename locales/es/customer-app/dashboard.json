@@ -496,6 +496,7 @@
     "restore": "Restaurar acceso",
     "restoreConfirm": "¿Restaurar el acceso de esta persona en la organización?",
     "restoreBlocked": "No se pudo completar la restauración ahora. El acceso permanece suspendido.",
+    "lastOwnerProtected": "No se puede suspender al último propietario activo. Asigne otro propietario primero.",
     "inviteExpires": "Caduca"
   }
 }

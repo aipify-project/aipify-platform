@@ -375,6 +375,7 @@
     "restore": "Gendan adgang",
     "restoreConfirm": "Gendanne denne persons adgang for organisationen?",
     "restoreBlocked": "Gendannelse kunne ikke fuldføres lige nu. Adgangen forbliver suspenderet.",
+    "lastOwnerProtected": "Den sidste aktive ejer kan ikke suspenderes. Tildel en anden ejer først.",
     "inviteExpires": "Udløber"
   },
   "learning": {

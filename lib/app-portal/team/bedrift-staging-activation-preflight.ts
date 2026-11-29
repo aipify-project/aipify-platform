@@ -169,6 +169,36 @@ export const BEDRIFT_STAGING_INSPECT_V15_POST_APPLY = {
   },
 } as const;
 
+/**
+ * Production read-only inspect (qbcqoixhrvhnuwphefvw) for V16 YES pack.
+ * Do not apply Staging prerequisite here. Gaps: member status, restore,
+ * appearance published, last-owner on suspend.
+ */
+export const BEDRIFT_PRODUCTION_INSPECT_V16 = {
+  project: BEDRIFT_PRODUCTION_PROJECT_REF,
+  present: {
+    get_customer_team_center: true,
+    member_status_ou_status: false,
+    suspend_organization_user: true,
+    suspend_last_owner: false,
+    restore_organization_user: false,
+    team_invitations: true,
+    organization_users: true,
+    appearance_settings: true,
+    appearance_published: false,
+    publish_appearance: false,
+    get_public_appearance: false,
+    irp_require: true,
+    mta_require: true,
+    irp_log: true,
+  },
+  yes_pack: "docs/platform/AIPIFY_APP_OPERATIONAL_COMPLETION_V16_PRODUCTION_YES_PACK.md",
+  last_owner_sql: {
+    file: "docs/platform/sql-candidates/suspend_organization_user_last_owner_containment_v1.sql",
+    sha256: "8bce00597357160694937c005177b1f54ce3fd0c1c2faf66b8acaaf5ab559e57",
+  },
+} as const;
+
 /** Ledger snapshot from V12 inspect (auedugihkduoaikfusqe). */
 export const BEDRIFT_STAGING_INSPECT_V12 = {
   project: BEDRIFT_STAGING_PROJECT_REF,

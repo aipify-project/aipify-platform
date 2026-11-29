@@ -66,6 +66,8 @@ type TeamCenterPanelProps = {
     restore: string;
     restoreConfirm: string;
     restoreBlocked: string;
+    /** Shown when Core refuses to suspend the last active owner. */
+    lastOwnerProtected: string;
     inviteExpires: string;
   };
 };
@@ -177,11 +179,16 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
       });
       if (!res.ok) {
         setActionFailed(true);
-        setActionMessage(
-          body.action === "restore" && res.status === 503
-            ? labels.restoreBlocked
-            : labels.actionError,
-        );
+        const payload = (await res.json().catch(() => null)) as
+          | { code?: string; error?: string }
+          | null;
+        if (body.action === "suspend" && (payload?.code === "last_owner_protected" || res.status === 409)) {
+          setActionMessage(labels.lastOwnerProtected);
+        } else if (body.action === "restore" && res.status === 503) {
+          setActionMessage(labels.restoreBlocked);
+        } else {
+          setActionMessage(labels.actionError);
+        }
       } else {
         setActionMessage(labels.actionSaved);
         await refresh();

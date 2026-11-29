@@ -375,6 +375,7 @@
     "restore": "Gjenopprett tilgang",
     "restoreConfirm": "Gjenopprette tilgangen for denne personen i organisasjonen?",
     "restoreBlocked": "Gjenoppretting kunne ikke fullføres akkurat nå. Tilgangen forblir suspendert.",
+    "lastOwnerProtected": "Den siste aktive eieren kan ikke suspenderes. Tilordne en annen eier først.",
     "inviteExpires": "Utløper"
   },
   "learning": {

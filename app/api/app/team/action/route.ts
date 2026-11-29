@@ -66,7 +66,14 @@ export async function POST(request: Request) {
         p_user_id: userId,
       });
       if (error) {
-        return appPortalRpcErrorResponse("[app/team/action]", error.message);
+        const message = error.message ?? "";
+        if (/last active owner/i.test(message)) {
+          return NextResponse.json(
+            { error: "last_owner_protected", ok: false, code: "last_owner_protected" },
+            { status: 409 },
+          );
+        }
+        return appPortalRpcErrorResponse("[app/team/action]", message);
       }
       return NextResponse.json({ ok: true, action: "suspend", result: data });
     }

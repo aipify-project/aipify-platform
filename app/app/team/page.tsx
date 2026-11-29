@@ -74,6 +74,7 @@ export default async function TeamPage() {
         restore: t("customerApp.team.restore"),
         restoreConfirm: t("customerApp.team.restoreConfirm"),
         restoreBlocked: t("customerApp.team.restoreBlocked"),
+        lastOwnerProtected: t("customerApp.team.lastOwnerProtected"),
         inviteExpires: t("customerApp.team.inviteExpires"),
       }}
     />
