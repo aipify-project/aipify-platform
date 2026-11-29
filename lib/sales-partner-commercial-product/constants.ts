@@ -65,6 +65,28 @@ export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED: boolean = false;
 export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql" as const;
 
+/** Vulnerable V1 executable. Do not apply. Kept so the blocked SHA stays pinned. */
+export const SALES_PARTNER_BRANDING_V1_EXECUTABLE_SHA256 =
+  "87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc" as const;
+
+export const SALES_PARTNER_BRANDING_STAGING_REPAIR_SQL_PATH =
+  "supabase/migrations/candidates/20261129153000_sales_partner_branding_write_gate_staging_repair_v1.sql" as const;
+
+export const SALES_PARTNER_BRANDING_STAGING_REPAIR_SHA256 =
+  "1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866" as const;
+
+export const SALES_PARTNER_BRANDING_PRODUCTION_FOUNDATION_SQL_PATH =
+  "docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql" as const;
+
+export const SALES_PARTNER_BRANDING_PRODUCTION_FOUNDATION_SHA256 =
+  "f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624" as const;
+
+export const STAGING_CUSTOMER_NUMBER_MIN_SQL_PATH =
+  "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql" as const;
+
+export const STAGING_CUSTOMER_NUMBER_MIN_SHA256 =
+  "fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c" as const;
+
 /** Product of Aipify attribution persistence — fail-closed until separate YES. */
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED: boolean = false;
 
