@@ -76,6 +76,8 @@ export function SellerMarketingMaterialsCenter({
     personalSalesLink,
   );
   const [showAllLocales, setShowAllLocales] = useState(false);
+  /** false until Core/APP MM write YES — never show upload/publish as available. */
+  const [writesActivated, setWritesActivated] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -86,6 +88,7 @@ export function SellerMarketingMaterialsCenter({
         materials?: unknown[];
         favorite_ids?: unknown[];
         personal_sales_link?: string | null;
+        writes_activated?: boolean;
       } | null;
       return { res, body };
     }
@@ -136,6 +139,7 @@ export function SellerMarketingMaterialsCenter({
             })),
           );
           setMaterials(parsed);
+          setWritesActivated(body.writes_activated === true);
           if (typeof body.personal_sales_link === "string" && body.personal_sales_link) {
             setResolvedPersonalLink(body.personal_sales_link);
           } else if (personalSalesLink) {
@@ -360,6 +364,19 @@ export function SellerMarketingMaterialsCenter({
           <p className="max-w-3xl text-base text-[color:var(--aipify-text-secondary)]">
             {labels.sellerSubtitle}
           </p>
+          {phase === "ready" && !writesActivated ? (
+            <div
+              className="mt-4 max-w-3xl rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3"
+              role="status"
+            >
+              <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                {labels.gates.writesOffTitle}
+              </p>
+              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.gates.writesOffBody}
+              </p>
+            </div>
+          ) : null}
         </div>
         <button
           type="button"

@@ -713,7 +713,8 @@
         "materials": "Markedsføringsmateriale",
         "messages": "Sælgerbeskeder",
         "academy": "Academy",
-        "email_templates": "E-mailskabeloner"
+        "email_templates": "E-mailskabeloner",
+        "customers": "Mine kunder"
       },
       "surfaceBodies": {
         "onboarding": "Tjekliste efter licensbekræftelse — aldrig markeret færdig uden Core.",
@@ -725,7 +726,8 @@
         "materials": "Godkendt markedsføringsmateriale til sælgere.",
         "messages": "Sælgerkommunikation via Aipify Core (Agent 3).",
         "academy": "Træning og hjælp til sælgerprogrammet.",
-        "email_templates": "Produktsystembeskeder — Stripe ejer betalingskvitteringer."
+        "email_templates": "Produktsystembeskeder — Stripe ejer betalingskvitteringer.",
+        "customers": "Leads og kunder til sælgerprogrammet — aldrig opdigtede tal."
       }
     },
     "commission": {
@@ -741,6 +743,19 @@
         "percent_blocked": "Procentafregning forbliver blokeret, indtil Core aktiverer den.",
         "payout_manual": "Udbetalinger er manuelle — aldrig automatisk bankoverførsel fra denne skærm."
       }
+    },
+    "sellers": {
+      "title": "Sælgere",
+      "subtitle": "Administrer sælgere i virksomhedens program inden for licenseret kapacitet. Nul sælgere er en gyldig starttilstand.",
+      "activeLabel": "Aktive sælgere",
+      "availableLabel": "Ledige pladser",
+      "statusEmpty": "Ingen sælgere endnu",
+      "statusActive": "Sælgere aktive",
+      "emptyTitle": "Ingen sælgere endnu",
+      "emptyBody": "Inviter sælgere, når invitationslevering er tilgængelig for organisationen. Kapacitet kommer fra din bekræftede Sales Partner-licens.",
+      "listTitle": "Sælgerliste",
+      "inviteCta": "Inviter sælger",
+      "inviteBlocked": "Sælgerinvitationer åbner, når Core-invitationslevering er autoriseret for organisationen. Kapacitet og tal ovenfor er live fra Core."
     }
   }
 }

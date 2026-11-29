@@ -8,6 +8,10 @@ import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-pane
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
  * Feature owner: CUSTOMER APP (module host) + commercial Core APIs.
+ *
+ * Paid tenant_commercial owners must not mount the CSP portal session provider —
+ * that fetch can stall the free-partner plane and was trapping paid owners on
+ * "Aipify is preparing your content".
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
   const access = await resolveCommercialPanelAccess();
@@ -27,9 +31,15 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     );
   }
 
-  return (
+  const shell = (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
-      <CspPortalSessionProvider>{children}</CspPortalSessionProvider>
+      {children}
     </div>
   );
+
+  if (access.source === "tenant_commercial") {
+    return shell;
+  }
+
+  return <CspPortalSessionProvider>{shell}</CspPortalSessionProvider>;
 }

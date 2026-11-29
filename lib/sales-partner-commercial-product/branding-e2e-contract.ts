@@ -144,13 +144,32 @@ export function evaluateBrandingE2EReadiness(input: {
   };
 }
 
+/**
+ * No-row rollback (Production verified 2026-11-29: branding_rows=0 for paid tenant).
+ * Original UI default primaryColor = #7C3AED (not persisted). After proof restore that
+ * color via Save, then delete the branding row for owner_organization_id so Core returns
+ * to zero rows (original state). Never leave #6366F1 persisted.
+ */
+export const BRANDING_E2E_NO_ROW_ROLLBACK = {
+  originalPersisted: false,
+  originalPrimaryColorDefault: "#7C3AED",
+  testPrimaryColor: BRANDING_E2E_SCOPE.testPrimaryColor,
+  restoreSteps: [
+    "Save primaryColor back to #7C3AED",
+    "Confirm GET primaryColor=#7C3AED",
+    "DELETE sales_partner_program_branding for the paid owner_organization_id (owner SQL YES or Core admin path)",
+    "Confirm branding_rows=0 and UI shows default #7C3AED with persisted=false",
+  ],
+} as const;
+
 /** Owner click steps when browser automation is unavailable. */
 export const BRANDING_E2E_OWNER_CLICK_STEPS = [
   "Sign in as the paid tenant owner/admin (no helper account).",
   "Open /app/settings/sales-partner/branding",
-  "Confirm current primary color is visible (Core GET).",
-  "Change only primaryColor to #6366F1 and Save.",
-  "Reload page — primaryColor must remain #6366F1.",
-  "Restore original primaryColor and Save + reload.",
+  "Confirm current primary color is visible (Core GET). If no row: expect default #7C3AED and persisted=false.",
+  "Change only primaryColor to #6366F1 and Save (Save must stay disabled while pending).",
+  "Reload page — primaryColor must remain #6366F1 and persisted=true.",
+  "Restore original primaryColor (#7C3AED) and Save + reload.",
+  "If original was no row: delete branding row after restore so Core returns to branding_rows=0.",
   "Confirm audit row for upsert exists; no other branding fields changed.",
 ] as const;

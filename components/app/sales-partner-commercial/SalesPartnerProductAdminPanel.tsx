@@ -41,9 +41,14 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12_000);
     (async () => {
       try {
-        const res = await fetch("/api/app/sales-partner/products", { credentials: "same-origin" });
+        const res = await fetch("/api/app/sales-partner/products", {
+          credentials: "same-origin",
+          signal: controller.signal,
+        });
         const data = (await res.json().catch(() => null)) as {
           model?: ClientModel;
           canPersist?: boolean;
@@ -69,10 +74,14 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
           setPhase("error");
           setNotice(labels.retry);
         }
+      } finally {
+        window.clearTimeout(timeout);
       }
     })();
     return () => {
       cancelled = true;
+      controller.abort();
+      window.clearTimeout(timeout);
     };
   }, [labels]);
 
@@ -110,6 +119,47 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
     return (
       <div className="flex min-h-[320px] items-center justify-center">
         <AipifyLoader centered />
+      </div>
+    );
+  }
+
+  if (phase === "error") {
+    return (
+      <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+        <h1 className="text-2xl font-semibold">{labels.productsTitle}</h1>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="alert">
+          {notice ?? labels.retry}
+        </p>
+        <button
+          type="button"
+          className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white"
+          onClick={() => {
+            setPhase("loading");
+            setNotice(null);
+            void (async () => {
+              try {
+                const res = await fetch("/api/app/sales-partner/products", {
+                  credentials: "same-origin",
+                  signal: AbortSignal.timeout(15_000),
+                });
+                const data = (await res.json().catch(() => null)) as { model?: ClientModel } | null;
+                if (!res.ok || !data?.model) {
+                  setPhase("error");
+                  setNotice(labels.retry);
+                  return;
+                }
+                setModel(data.model);
+                setSelectedKey(data.model.rows[0]?.productKey ?? null);
+                setPhase("ready");
+              } catch {
+                setPhase("error");
+                setNotice(labels.retry);
+              }
+            })();
+          }}
+        >
+          {labels.retry}
+        </button>
       </div>
     );
   }

@@ -7,6 +7,7 @@ import {
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import {
   buildSalesPartnerProductAdminModel,
   isSalesPartnerTenantProductWritesActivated,
@@ -14,6 +15,8 @@ import {
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
 import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
 import { SALES_PARTNER_COMMERCIAL_PRODUCT_KEY } from "@/lib/sales-partner-commercial-product/constants";
+
+const CATALOG_READ_TIMEOUT_MS = 10_000;
 
 /**
  * Tenant Sales Partner product catalog for APP admin.
@@ -23,9 +26,7 @@ import { SALES_PARTNER_COMMERCIAL_PRODUCT_KEY } from "@/lib/sales-partner-commer
 export async function GET() {
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const access = await requireReadyAppPortalContext(supabase);
@@ -66,34 +67,56 @@ export async function GET() {
     }> | null = null;
 
     if (licenseActive) {
-      const catalog = await loadAppCommerceCatalog({ supabase });
-      const spProducts = catalog.products.filter(
-        (p) => p.productKey === SALES_PARTNER_COMMERCIAL_PRODUCT_KEY || p.productKey.startsWith("sales_partner"),
-      );
-      if (spProducts.length > 0) {
-        catalogRows = spProducts.map((p) => {
-          const price = p.prices[0] ?? null;
-          const priceAvailable = Boolean(price?.stripePriceId && price.amount > 0);
-          return {
-            productKey: p.productKey,
-            title: p.title ?? p.productKey,
-            subtitle: p.description,
-            status:
-              p.publicationStatus === "published"
-                ? "active"
-                : p.publicationStatus === "draft"
-                  ? "draft"
-                  : "unlisted",
-            offeredToSellers: p.publicationStatus === "published",
-            licenseLevelKey,
-            priceAvailable,
-            priceLabel:
-              priceAvailable && price
-                ? `${price.amount} ${price.currency}/${price.interval}`
-                : null,
-            maxActiveSellers,
-          };
-        });
+      let catalogTimedOut = false;
+      const catalog = await Promise.race([
+        loadAppCommerceCatalog({ supabase }),
+        new Promise<null>((resolve) => {
+          setTimeout(() => {
+            catalogTimedOut = true;
+            resolve(null);
+          }, CATALOG_READ_TIMEOUT_MS);
+        }),
+      ]);
+      if (!catalog && catalogTimedOut) {
+        return NextResponse.json(
+          {
+            error: "catalog_timeout",
+            access_state: "timeout",
+          },
+          { status: 504 },
+        );
+      }
+      if (catalog) {
+        const spProducts = catalog.products.filter(
+          (p) =>
+            p.productKey === SALES_PARTNER_COMMERCIAL_PRODUCT_KEY ||
+            p.productKey.startsWith("sales_partner"),
+        );
+        if (spProducts.length > 0) {
+          catalogRows = spProducts.map((p) => {
+            const price = p.prices[0] ?? null;
+            const priceAvailable = Boolean(price?.stripePriceId && price.amount > 0);
+            return {
+              productKey: p.productKey,
+              title: p.title ?? p.productKey,
+              subtitle: p.description,
+              status:
+                p.publicationStatus === "published"
+                  ? "active"
+                  : p.publicationStatus === "draft"
+                    ? "draft"
+                    : "unlisted",
+              offeredToSellers: p.publicationStatus === "published",
+              licenseLevelKey,
+              priceAvailable,
+              priceLabel:
+                priceAvailable && price
+                  ? `${price.amount} ${price.currency}/${price.interval}`
+                  : null,
+              maxActiveSellers,
+            };
+          });
+        }
       }
     }
 

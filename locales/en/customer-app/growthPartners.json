@@ -712,7 +712,8 @@
         "materials": "Marketing materials",
         "messages": "Seller messages",
         "academy": "Academy",
-        "email_templates": "Email templates"
+        "email_templates": "Email templates",
+        "customers": "My customers"
       },
       "surfaceBodies": {
         "onboarding": "Checklist after license confirmation — never marked complete without Core.",
@@ -724,7 +725,8 @@
         "materials": "Approved marketing materials for sellers.",
         "messages": "Seller communication via Aipify Core (Agent 3).",
         "academy": "Training and help for your seller program.",
-        "email_templates": "Product system messages — Stripe owns payment receipts."
+        "email_templates": "Product system messages — Stripe owns payment receipts.",
+        "customers": "Leads and customers for your seller program — never invented counts."
       }
     },
     "commission": {
@@ -740,6 +742,19 @@
         "percent_blocked": "Percent settlement stays blocked until Core activates it.",
         "payout_manual": "Payouts are manual — never automatic bank transfer from this screen."
       }
+    },
+    "sellers": {
+      "title": "Sellers",
+      "subtitle": "Manage sellers in your company program within licensed capacity. Zero sellers is a valid starting state.",
+      "activeLabel": "Active sellers",
+      "availableLabel": "Available seats",
+      "statusEmpty": "No sellers yet",
+      "statusActive": "Sellers active",
+      "emptyTitle": "No sellers yet",
+      "emptyBody": "Invite sellers when invitation delivery is available for your organization. Capacity comes from your confirmed Sales Partner license.",
+      "listTitle": "Seller roster",
+      "inviteCta": "Invite seller",
+      "inviteBlocked": "Seller invitations open when Core invitation delivery is authorized for your organization. Capacity and counts above are live from Core."
     }
   }
 }

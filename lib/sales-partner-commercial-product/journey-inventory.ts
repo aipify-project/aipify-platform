@@ -36,14 +36,14 @@ export const SALES_PARTNER_COMMERCIAL_JOURNEY: readonly JourneyStep[] = [
     actor: "owner_admin",
     href: SALES_PARTNER_COMMERCIAL_SURFACE_BASE,
     status: "live_ui_thin",
-    notes: "Gated by resolveCommercialPanelAccess (license SoR or CSP)",
+    notes: "Gated by resolveCommercialPanelAccess (tenant_commercial preferred, CSP fallback)",
   },
   {
     id: "owner_sellers",
     actor: "owner_admin",
-    href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/customers`,
+    href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers`,
     status: "live_ui_thin",
-    notes: "Seat capacity from Core license max_active_sellers — never hardcode 10 globally",
+    notes: "Seat capacity from Core license max_active_sellers / active_seller_count — never hardcode 10 globally",
   },
   {
     id: "owner_products",
