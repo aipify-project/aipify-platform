@@ -13,11 +13,26 @@ const blocked = "docs/platform/sql-candidates/sales_partner_program_branding_v1_
 const repair = "supabase/migrations/candidates/20261129153000_sales_partner_branding_write_gate_staging_repair_v1.sql";
 const foundation = "docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql";
 const customerNumber = "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql";
+const customersIdentity = "supabase/migrations/candidates/20261129156000_staging_customers_identity_columns_min_v1.sql";
+const tenantModules = "supabase/migrations/candidates/20261129157000_staging_tenant_modules_license_helpers_min_v1.sql";
 
 assert.equal(sha(blocked), "87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc");
 assert.equal(sha(repair), "1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866");
 assert.equal(sha(foundation), "f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624");
 assert.equal(sha(customerNumber), "fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c");
+assert.equal(sha(customersIdentity), "e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973");
+assert.equal(sha(tenantModules), "8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603");
+
+const customersSql = readFileSync(join(root, customersIdentity), "utf8");
+assert.match(customersSql, /add column if not exists customer_number/);
+assert.doesNotMatch(customersSql, /drop table/i);
+assert.doesNotMatch(customersSql, /setval\(/);
+
+const modulesSql = readFileSync(join(root, tenantModules), "utf8");
+assert.match(modulesSql, /create table if not exists public\.tenant_modules/);
+assert.match(modulesSql, /is_tenant_module_enabled/);
+assert.doesNotMatch(modulesSql, /sales_partner_commercial['"]\s*,/);
+assert.doesNotMatch(modulesSql, /insert into public\.tenant_modules/i);
 
 for (const path of [repair, foundation]) {
   const sql = readFileSync(join(root, path), "utf8");

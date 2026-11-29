@@ -1,0 +1,97 @@
+AGENT 4 — EXECUTE V14 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/wt-agent4-sp-branding-security-v14-20261129
+YES_REF: YES_AGENT4_V14_STAGING_REPAIR_AND_CUSTOMER_NUMBER
+Owner scope clarification: branding repair only. Customer-number candidate NOT installed.
+#584: not merged. Kompis: untouched. Production SQL: none. Writer flags: unchanged false. Email: none.
+
+STATUS
+CODE_READY: YES for candidates and contract pins on #636 branch
+INTEGRATION_READY: PARTIAL — Staging branding write-gate repair applied
+LIVE: no new Production deploy claimed this turn; #636 Vercel still pending at RESULT write
+OPERATIONAL: NO — gate remains false; app writer flag false
+E2E_VERIFIED: NO — no authenticated session probe claimed
+COMPLETE: NO
+
+================================================================
+APPLIED — Staging branding write-gate repair
+================================================================
+ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+FILE=supabase/migrations/candidates/20261129153000_sales_partner_branding_write_gate_staging_repair_v1.sql
+SHA256=1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866 MATCH
+Prior branding install ledger 20261129133754: present, not replayed
+Preflight: branding table present, upsert present, write_gate absent, upsert_has_gate false
+Apply: success via Supabase apply_migration name sales_partner_branding_write_gate_staging_repair_v1
+
+Ledgers:
+- MCP actual: 20261129150918 name sales_partner_branding_write_gate_staging_repair_v1
+- Canonical map insert: 20261129153000 name sales_partner_branding_write_gate_staging_repair_v1_canonical
+  (DDL already applied; canonical row is mapping/audit only)
+
+Postflight:
+- writes_enabled = false
+- gate RLS true, policies 0
+- anon cannot select gate; authenticated cannot update gate
+- anon upsert execute false; authenticated upsert execute true
+- _sp_branding_assert_write_actor execute false for anon and authenticated
+- upsert body contains branding_writer_not_activated and _sp_branding_assert_write_actor
+- no client set_sales_partner_branding_write_gate function
+- audit_rows = 0
+- upsert MD5 before af9d04cdab8a511ba3d47e87266fdf34 → after 796078bcc3aa14c8c2c844536483c72d
+- Production branding table and write_gate remain absent
+
+Gate-off evidence: structural/postflight only. Authenticated JWT RPC probe was not executed.
+Missing is_tenant_module_enabled still fail-closes any future gate-on write path.
+
+ROLLBACK containment: set writes_enabled=false (already false). Do not DROP tables or history.
+
+================================================================
+NOT APPLIED
+================================================================
+Customer-number min 20261129155000 SHA fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+Reason: Staging customers still lacks identity columns.
+
+Production branding V2 foundation: not authorized.
+Writer activation: not done.
+Email: not done.
+
+================================================================
+PREPARED FOUNDATION CANDIDATES (not applied)
+================================================================
+Order:
+1) supabase/migrations/candidates/20261129156000_staging_customers_identity_columns_min_v1.sql
+   SHA256 e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973
+   YES: YES_AGENT4_V14_STAGING_CUSTOMERS_IDENTITY_MIN
+2) supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql
+   SHA256 fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+   YES: YES_AGENT4_V13_STAGING_CUSTOMER_NUMBER_MIN (after 1)
+3) supabase/migrations/candidates/20261129157000_staging_tenant_modules_license_helpers_min_v1.sql
+   SHA256 8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603
+   YES: YES_AGENT4_V14_STAGING_TENANT_MODULES_MIN
+   Creates tenant_modules + helpers. No license seed.
+
+Production branding after Staging authenticated gate-off proof:
+docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+SHA256 f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+YES: YES_AGENT4_V13_PRODUCTION_BRANDING_FOUNDATION
+
+================================================================
+#636 / #633
+================================================================
+#636 open on feat/sales-partner-branding-security-v14 (includes this execute RESULT after push).
+Vercel checks were still PENDING at RESULT draft; merge deferred until green.
+#633 remains open on older tip b86ee35d0 — marked as superseded by #636 in PR comment. Not force-updated. Prefer close #633 after #636 merges to avoid duplicate delivery.
+#584 not merged.
+
+================================================================
+INDEPENDENT STREAMS
+================================================================
+Product of Aipify: Production schema present; persistence flags remain false. No click writes.
+Marketing materials: UI/contracts remain fail-closed. No writer/storage/embed YES.
+Email/legal: unchanged drafts; no send.
+Local contract test updated and PASS for new candidate hashes.
+
+END
+Not E2E_VERIFIED. Not COMPLETE.
+Staging branding direct-write hole closed at the database gate while writes_enabled=false.
