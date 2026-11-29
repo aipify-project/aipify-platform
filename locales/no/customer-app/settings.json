@@ -1357,7 +1357,13 @@
       "tabCapacity": "Kapasitet og bruk",
       "tabLicense": "Lisenssenter",
       "tabInvoices": "Fakturaer",
-      "productsUnavailable": "Produkttilgang er midlertidig utilgjengelig. Dette er ikke det samme som null produkter."
+      "productsUnavailable": "Produkttilgang er midlertidig utilgjengelig. Dette er ikke det samme som null produkter.",
+      "extraWebsitesTitle": "Legg til flere nettsider",
+      "extraWebsitesSubtitle": "Kompis Web-abonnementet inkluderer én nettside. Ekstra nettsider får egen lisens og svarkvote.",
+      "extraWebsitesDiscount": "50 % rabatt",
+      "extraWebsitesManage": "Administrer nettsider",
+      "extraWebsitesCheckoutUnavailable": "Bestilling av ekstra nettsider åpnes når organisasjonens betaling er klar.",
+      "extraWebsitesOrder": "Bestill oppsett"
     },
     "pricingPhilosophy": {
       "title": "Prisingsfilosofi",

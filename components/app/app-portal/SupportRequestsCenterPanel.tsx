@@ -28,6 +28,7 @@ import {
   CUSTOMER_PROFILE_CHANGE_CATEGORY,
   isCustomerProfileChangeIntent,
 } from "@/lib/app-portal/support-requests/profile-change-intent";
+import { useOptionalDashboardProfile } from "@/components/dashboard/DashboardProfileProvider";
 
 type Props = {
   labels: SupportRequestsLabels;
@@ -49,6 +50,7 @@ type SenderContext = {
 };
 
 export function SupportRequestsCenterPanel({ labels, locale }: Props) {
+  const dashboardProfile = useOptionalDashboardProfile();
   const [data, setData] = useState<SupportRequestListResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<SupportInboxView>("all");
@@ -154,13 +156,23 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       let workspaceName = "";
       let companyName = "";
       let customerNumber = "";
-      let fullName = "";
+      let fullName = (dashboardProfile?.profile?.user?.full_name ?? "").trim();
+      const companyFromProfile = (dashboardProfile?.profile?.company?.name ?? "").trim();
       if (orgRes.ok) {
         const org = (await orgRes.json()) as Record<string, unknown>;
-        workspaceName = String(org.workspace_name ?? org.licensed_to ?? "").trim();
-        companyName = String(org.company_name ?? org.organization_name ?? org.licensed_to ?? "").trim();
-        customerNumber = String(org.customer_number ?? org.customerNumber ?? "").trim();
-        fullName = String(org.user_full_name ?? org.full_name ?? "").trim();
+        // Organization context exposes workspace_name / licensed_to — not invented company fields.
+        workspaceName = String(org.workspace_name ?? "").trim();
+        companyName = String(
+          org.licensed_to ?? org.workspace_name ?? companyFromProfile ?? "",
+        ).trim();
+        customerNumber = String(
+          org.customer_number ?? org.customerNumber ?? org.customer_id ?? "",
+        ).trim();
+        if (!fullName) {
+          fullName = String(org.user_full_name ?? org.full_name ?? "").trim();
+        }
+      } else if (companyFromProfile) {
+        companyName = companyFromProfile;
       }
       let avatarUrl: string | null = null;
       if (avatarRes.ok) {
@@ -170,8 +182,8 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       if (!cancelled) {
         setSender({
           fullName: fullName || labels.customerSender,
-          workspaceName: workspaceName || companyName || "—",
-          companyName: companyName || workspaceName || "—",
+          workspaceName,
+          companyName,
           customerNumber,
           avatarUrl,
         });
@@ -181,7 +193,11 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [labels.customerSender]);
+  }, [
+    labels.customerSender,
+    dashboardProfile?.profile?.user?.full_name,
+    dashboardProfile?.profile?.company?.name,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -313,12 +329,16 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
             <SenderAvatar sender={sender} />
             <div className="min-w-0 text-sm">
               <p className="font-medium text-slate-900">{sender?.fullName ?? labels.customerSender}</p>
-              <p className="text-slate-600">
-                {labels.form.senderCompany}: {sender?.companyName ?? "—"}
-                {sender?.workspaceName && sender.workspaceName !== sender.companyName
-                  ? ` · ${labels.form.senderWorkspace}: ${sender.workspaceName}`
-                  : null}
-              </p>
+              {sender?.companyName && sender.companyName !== "—" ? (
+                <p className="text-slate-600">
+                  {labels.form.senderCompany}: {sender.companyName}
+                  {sender.workspaceName &&
+                  sender.workspaceName !== "—" &&
+                  sender.workspaceName !== sender.companyName
+                    ? ` · ${labels.form.senderWorkspace}: ${sender.workspaceName}`
+                    : null}
+                </p>
+              ) : null}
               {sender?.customerNumber ? (
                 <p className="text-slate-500">
                   {labels.form.senderCustomerNumber}: {sender.customerNumber}
@@ -339,31 +359,67 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
             />
           </Field>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label={labels.form.category} requiredHint={labels.form.required}>
-              <select
-                value={formCategory}
-                onChange={(e) => setFormCategory(e.target.value as SupportRequestCategory)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{labels.categories[c]}</option>
-                ))}
-              </select>
-            </Field>
-            <Field label={labels.form.priority} requiredHint={labels.form.required}>
-              <select
-                value={formPriority}
-                onChange={(e) => setFormPriority(e.target.value as SupportRequestPriority)}
-                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm"
-              >
-                {PRIORITIES.map((p) => (
-                  <option key={p} value={p}>{labels.priorities[p]}</option>
-                ))}
-              </select>
-              <p className="mt-1.5 text-xs text-slate-500">{labels.priorityHints[formPriority]}</p>
-            </Field>
-          </div>
+          <Field label={labels.form.category} requiredHint={labels.form.required}>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label={labels.form.category}>
+              {CATEGORIES.map((c) => {
+                const selected = formCategory === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setFormCategory(c)}
+                    className={`rounded-xl border px-3 py-2.5 text-left text-sm transition ${
+                      selected
+                        ? "border-violet-500 bg-violet-50 text-violet-950 ring-2 ring-violet-200"
+                        : "border-slate-200 bg-slate-50/80 text-slate-800 hover:border-slate-300 hover:bg-white"
+                    }`}
+                  >
+                    {labels.categories[c]}
+                  </button>
+                );
+              })}
+            </div>
+          </Field>
+
+          <Field label={labels.form.priority} requiredHint={labels.form.required}>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4" role="radiogroup" aria-label={labels.form.priority}>
+              {PRIORITIES.map((p) => {
+                const selected = formPriority === p;
+                const tone = supportPriorityTone(p);
+                const toneCls =
+                  tone === "urgent"
+                    ? selected
+                      ? "border-rose-500 bg-rose-50 ring-2 ring-rose-200 text-rose-950"
+                      : "border-rose-100 bg-rose-50/60 text-rose-900 hover:border-rose-200"
+                    : tone === "high"
+                      ? selected
+                        ? "border-amber-500 bg-amber-50 ring-2 ring-amber-200 text-amber-950"
+                        : "border-amber-100 bg-amber-50/60 text-amber-900 hover:border-amber-200"
+                      : tone === "medium"
+                        ? selected
+                          ? "border-sky-500 bg-sky-50 ring-2 ring-sky-200 text-sky-950"
+                          : "border-sky-100 bg-sky-50/60 text-sky-900 hover:border-sky-200"
+                        : selected
+                          ? "border-slate-400 bg-slate-100 ring-2 ring-slate-200 text-slate-900"
+                          : "border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300";
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setFormPriority(p)}
+                    className={`rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition ${toneCls}`}
+                  >
+                    {labels.priorities[p]}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-xs text-slate-500">{labels.priorityHints[formPriority]}</p>
+          </Field>
 
           <Field label={labels.form.product}>
             {products.length > 0 ? (
@@ -394,10 +450,6 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
               className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
             />
           </Field>
-
-          <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-600">
-            {labels.detail.noAttachments}
-          </p>
 
           {formError ? <p className="text-sm text-rose-700" role="alert">{formError}</p> : null}
 
@@ -439,7 +491,6 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
         <div>
           <h1 className="text-2xl font-semibold text-slate-900">{labels.title}</h1>
           <p className="mt-1 text-sm text-slate-600">{labels.subtitle}</p>
-          <p className="mt-2 max-w-2xl text-xs text-slate-500">{labels.unreadUnavailableNote}</p>
         </div>
         <button
           type="button"
@@ -636,15 +687,39 @@ function StatusChip({
       : tone === "resolved"
         ? "bg-emerald-50 text-emerald-900 ring-emerald-200"
         : tone === "closed"
-          ? "bg-slate-100 text-slate-700 ring-slate-300"
+          ? "bg-rose-50 text-rose-900 ring-rose-200"
           : tone === "open"
             ? "bg-sky-50 text-sky-900 ring-sky-200"
             : "bg-slate-100 text-slate-700 ring-slate-200";
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${cls}`}>
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
+      {tone === "closed" ? <ClosedStatusIcon /> : <StatusGlyph tone={tone} />}
       {label}
     </span>
+  );
+}
+
+function StatusGlyph({ tone }: { tone: ReturnType<typeof supportStatusTone> }) {
+  const color =
+    tone === "waiting"
+      ? "text-amber-600"
+      : tone === "resolved"
+        ? "text-emerald-600"
+        : tone === "open"
+          ? "text-sky-600"
+          : "text-slate-500";
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden className={color}>
+      <circle cx="6" cy="6" r="4.25" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function ClosedStatusIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden className="text-rose-700">
+      <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
   );
 }
 
@@ -661,7 +736,7 @@ function PriorityChip({
       : tone === "high"
         ? "bg-amber-50 text-amber-900 ring-amber-200"
         : tone === "medium"
-          ? "bg-violet-50 text-violet-900 ring-violet-200"
+          ? "bg-sky-50 text-sky-900 ring-sky-200"
           : "bg-slate-100 text-slate-700 ring-slate-200";
   return (
     <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset ${cls}`}>

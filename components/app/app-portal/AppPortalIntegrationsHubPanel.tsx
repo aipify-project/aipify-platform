@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
-  APP_PORTAL_INTEGRATIONS_FAQ_ARTICLES,
   filterActiveHubConnections,
+  filterCustomerIntegrationsCatalogProviders,
   parseAppPortalIntegrationsHub,
   refreshAppPortalIntegrationSurfaces,
   type AppPortalIntegrationsHub,
@@ -17,19 +17,17 @@ import { integrationCategoryLabel } from "@/lib/app-portal/integrations/category
 
 type AppPortalIntegrationsHubPanelProps = {
   labels: AppPortalIntegrationsLabels;
-  faqLabels: Record<string, string>;
-  answerLabels: Record<string, string>;
+  /** Retained for call-site compatibility; FAQ block removed from hub (V8). */
+  faqLabels?: Record<string, string>;
+  answerLabels?: Record<string, string>;
 };
 
 export function AppPortalIntegrationsHubPanel({
   labels,
-  faqLabels,
-  answerLabels,
 }: AppPortalIntegrationsHubPanelProps) {
   const router = useRouter();
   const [hub, setHub] = useState<AppPortalIntegrationsHub | null>(null);
   const [loading, setLoading] = useState(true);
-  const [openFaq, setOpenFaq] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -147,7 +145,7 @@ export function AppPortalIntegrationsHubPanel({
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-slate-900">{labels.hub.providersTitle}</h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-          {hub.providers.map((provider) => (
+          {filterCustomerIntegrationsCatalogProviders(hub.providers).map((provider) => (
             <li key={provider.provider_key} className="rounded-xl border border-slate-100 p-4">
               <p className="font-medium text-slate-900">{provider.display_name}</p>
               <p className="mt-1 text-sm text-slate-600">
@@ -164,43 +162,6 @@ export function AppPortalIntegrationsHubPanel({
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="font-semibold text-slate-900">{labels.guidance.whyAccess}</h2>
-        <dl className="mt-4 space-y-3 text-sm text-slate-600">
-          <div><dt className="font-medium text-slate-800">{labels.guidance.whatCanRead}</dt></div>
-          <div><dt className="font-medium text-slate-800">{labels.guidance.whatCannotDo}</dt></div>
-          <div><dt className="font-medium text-slate-800">{labels.guidance.howStored}</dt></div>
-          <div><dt className="font-medium text-slate-800">{labels.guidance.howRevoke}</dt></div>
-          <div><dt className="font-medium text-slate-800">{labels.guidance.howRotate}</dt></div>
-          <div><dt className="font-medium text-slate-800">{labels.guidance.ifFails}</dt></div>
-        </dl>
-      </section>
-
-      <section className="space-y-3">
-        <h2 className="text-lg font-semibold text-slate-900">{labels.hub.helpTitle}</h2>
-        {APP_PORTAL_INTEGRATIONS_FAQ_ARTICLES.map((article) => {
-          const question = faqLabels[article.titleKey] ?? article.slug;
-          const answer = answerLabels[`customerApp.portalStructure.integrations.faqAnswers.${article.slug}`] ?? "";
-          const isOpen = openFaq === article.slug;
-          return (
-            <article key={article.slug} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenFaq(isOpen ? null : article.slug)}
-                className="flex w-full items-center justify-between px-5 py-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-              >
-                <span className="font-medium text-slate-900">{question}</span>
-                <span className="text-slate-400">{isOpen ? "−" : "+"}</span>
-              </button>
-              {isOpen && answer ? (
-                <div className="border-t border-slate-100 px-5 py-4 text-sm text-slate-600">{answer}</div>
-              ) : null}
-            </article>
-          );
-        })}
       </section>
     </div>
   );

@@ -1212,7 +1212,13 @@
       "tabCapacity": "Місткість і використання",
       "tabLicense": "Центр ліцензій",
       "tabInvoices": "Рахунки",
-      "productsUnavailable": "Дані про доступ до продуктів тимчасово недоступні. Це не те саме, що нуль продуктів."
+      "productsUnavailable": "Дані про доступ до продуктів тимчасово недоступні. Це не те саме, що нуль продуктів.",
+      "extraWebsitesTitle": "Додати більше сайтів",
+      "extraWebsitesSubtitle": "Підписка Kompis Web включає один сайт. Додаткові сайти отримують власну ліцензію та квоту відповідей.",
+      "extraWebsitesDiscount": "Знижка 50%",
+      "extraWebsitesManage": "Керувати сайтами",
+      "extraWebsitesCheckoutUnavailable": "Замовлення додаткових сайтів відкриється, коли оплата організації буде готова.",
+      "extraWebsitesOrder": "Замовити налаштування"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

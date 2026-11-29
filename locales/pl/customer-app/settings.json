@@ -1212,7 +1212,13 @@
       "tabCapacity": "Pojemność i użycie",
       "tabLicense": "Centrum licencji",
       "tabInvoices": "Faktury",
-      "productsUnavailable": "Dostęp do produktów jest tymczasowo niedostępny. To nie to samo co zero produktów."
+      "productsUnavailable": "Dostęp do produktów jest tymczasowo niedostępny. To nie to samo co zero produktów.",
+      "extraWebsitesTitle": "Dodaj więcej stron",
+      "extraWebsitesSubtitle": "Subskrypcja Kompis Web obejmuje jedną stronę. Dodatkowe strony mają własną licencję i limit odpowiedzi.",
+      "extraWebsitesDiscount": "50% zniżki",
+      "extraWebsitesManage": "Zarządzaj stronami",
+      "extraWebsitesCheckoutUnavailable": "Zamawianie dodatkowych stron będzie dostępne, gdy płatność organizacji będzie gotowa.",
+      "extraWebsitesOrder": "Zamów konfigurację"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

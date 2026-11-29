@@ -874,7 +874,13 @@
       "tabCapacity": "Capacity and usage",
       "tabLicense": "License center",
       "tabInvoices": "Invoices",
-      "productsUnavailable": "Product access details are temporarily unavailable. This is not the same as having zero products."
+      "productsUnavailable": "Product access details are temporarily unavailable. This is not the same as having zero products.",
+      "extraWebsitesTitle": "Add more websites",
+      "extraWebsitesSubtitle": "Your Kompis Web subscription includes one website. Extra sites receive their own license and answer quota.",
+      "extraWebsitesDiscount": "50% discount",
+      "extraWebsitesManage": "Manage websites",
+      "extraWebsitesCheckoutUnavailable": "Ordering extra websites opens when your organization’s checkout is ready.",
+      "extraWebsitesOrder": "Order setup"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

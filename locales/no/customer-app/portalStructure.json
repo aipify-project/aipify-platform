@@ -1867,7 +1867,7 @@
         "replySending": "Sender…",
         "replySent": "Svaret er lagret i portalen.",
         "replyError": "Svaret kunne ikke lagres. Teksten er fortsatt her — prøv igjen.",
-        "replyHint": "Svar lagres i Aipify-saken din. E-postutsending er av.",
+        "replyHint": "Svaret ditt lagres i denne Aipify-saken.",
         "closeCase": "Lukk sak",
         "reopenCase": "Gjenåpne sak",
         "attachments": "Vedlegg",
@@ -1882,7 +1882,7 @@
         "technical": "Teknisk",
         "billing": "Fakturering",
         "integrations": "Integrasjoner",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Produkter",
         "account": "Konto",
         "security": "Sikkerhet",
         "general": "Generelt"
@@ -1936,7 +1936,8 @@
         "validationDescription": "Legg inn en beskrivelse før du sender.",
         "profileChangeTitle": "Endring av kunde- eller firmaopplysninger",
         "profileChangeDescription": "Beskriv hvilke kunde- eller firmafelt som skal oppdateres (navn, telefon, adresse). Ikke inkluder passord eller betalingsopplysninger."
-      }
+      },
+      "requestCreated": "Kundeservicehenvendelse opprettet"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",
@@ -2030,7 +2031,7 @@
         "technical": "Teknisk",
         "billing": "Fakturering",
         "integrations": "Integrasjoner",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Produkter",
         "account": "Konto",
         "security": "Sikkerhet",
         "general": "Generelt"

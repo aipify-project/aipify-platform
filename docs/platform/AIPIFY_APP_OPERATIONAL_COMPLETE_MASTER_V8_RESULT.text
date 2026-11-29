@@ -1,0 +1,96 @@
+AIPIFY_APP_OPERATIONAL_COMPLETE_MASTER_V8 — RESULT
+Agent 2 | 2026-11-29 | Ordinary APP operational completion (nav, support UX, integrations catalog, multi-site gates, YES pack)
+
+BRANCH: agent/app-operational-complete-master-v8-20261129
+BASE: origin/main bf708272d
+WORKTREE: /Users/veltrix/Development/aipify-kompis-design-pack-protected-runtime-v6-20261129
+YES PACK: docs/platform/AIPIFY_APP_OPERATIONAL_COMPLETE_MASTER_V8_YES_PACK.md
+#584: do not merge (unchanged)
+
+────────────────────────────────────────
+PER-FUNCTION STATUS
+────────────────────────────────────────
+
+A Staging Core Identity/Team parity
+  STATUS: INTEGRATION_READY (YES pack only — no SQL apply this job)
+  EVIDENCE: Candidate SHAs verified byte-identical:
+    0cd4902b… member_status · ee604acc… restore_user · 9c9f2baf… appearance snapshot · 2ddc6f47… grants
+  Baseline 1.1–1.5 SHAs carried forward from Continuation YES pack.
+  BLOCKED: OWNER YES required before Staging apply. Prior V5 YES does not authorize this baseline.
+
+B Navigation duplicates (Kundeforhold / Kundeservice)
+  STATUS: CODE_READY
+  CHANGES:
+    - ADMINISTRATION_NAV keeps supportTickets only; accountProfile removed from Admin group
+    - accountProfile remains capability + footer (customerProfileLink)
+    - Footer customerSupportLink removed from app/app/layout.tsx (Admin entry is sole primary)
+    - Topbar Contact Support shortcut retained
+  VERIFY: nav-contract-v8 node assert OK
+
+C–D Integrations catalog + hub polish
+  STATUS: CODE_READY
+  CHANGES:
+    - Hide stripe + canva from customer-available catalog (lib/app-portal/integrations/customer-catalog-visibility.ts)
+    - Existing connections still render (filter applies to available providers only)
+    - Removed static FAQ accordion + long guidance blocks from hub
+  TESTS: customer-catalog-visibility.test.ts OK
+  BLOCKED for full connector E2E: external provider OAuth/secrets without separate YES
+
+E–H Multi-website commercial + capacity + site selector
+  STATUS: CODE_READY (commerce gated) / INTEGRATION_READY (Agent 1)
+  CHANGES:
+    - lib/kompis-multi-website/agent1-contract.ts — 1 included site, 50% extra, purchaseCtaAllowed=false, no price hardcode
+    - AddExtraWebsitesCard on subscription capacity tab (i18n en/no/sv/da/pl/uk/es)
+    - Existing site-context / FAQ isolation reused (no public-chain edits)
+  CHECKOUT: OFF until Agent 1 quote + YES
+  TESTS: multi-website-v8.test.ts OK
+
+I Support / Kundeservice — eight findings
+  STATUS: CODE_READY
+  CHANGES:
+    1. Nav duplicates fixed (see B)
+    2. Closed status = red icon+text; open sky; waiting amber; removed unread Core-field note from inbox
+    3. Category business_packs label → Products / Produkter (all 7 locales); internal enum preserved
+    4. Priority visual chips (low/medium/high/urgent) on create form
+    5. Empty “Ingen vedlegg” removed from new-case form (upload stays off until storage YES)
+    6. Sender card hides “Bedrift: —” when company missing; shows name/avatar/customer number when present
+    7. Product picker unchanged contract (billing portfolio); empty list honesty retained
+    8. System events localized via localizeSupportSystemEvent; replyHint no longer shows email-off; requestCreated keys added
+  TESTS: inbox-design-v3.test.ts OK
+  E2E: not run (no new Staging users / no Production writes)
+
+J Appearance / Design Pack
+  STATUS: LIVE (prior #586/#592) — not rebuilt
+  CONTINUE: YES pack §2–§5 for Staging writer / publish / freeze bind
+  FREEZE: no protected public-chain files touched this job
+
+K Kompis Bedrift
+  STATUS: INTEGRATION_READY (blocked on Staging Team/Identity baseline §1)
+  No duplicate of #577 invite work. Invite email remains Agent 4 / OFF.
+
+────────────────────────────────────────
+DELIVERY
+────────────────────────────────────────
+
+PR: https://github.com/aipify-project/aipify-platform/pull/595
+COMMIT: a8339bd1b
+MERGE/LIVE: pending green CI on ordinary APP code
+SQL APPLY: none
+PROTECTED CHAIN DIFF: none
+COMPLETE: NO — Staging Core parity, Agent 1 checkout, attachment storage, Bedrift invite transport, and authenticated E2E remain open
+
+────────────────────────────────────────
+ONE YES PACK (dependency order)
+────────────────────────────────────────
+
+1) Staging Identity/Team baseline 1.1–1.5 (exact SHAs in YES pack)
+2) Staging Appearance writer env
+3) Staging additive SQL 3.1–3.4 (verified SHAs)
+4) Publish-live constant (separate)
+5) Named Website Kompis Public Chain bind (separate freeze YES)
+6) Production follow-on of 3.1–3.4 after Staging green
+7) Agent 1 Design Pack + extra-website commerce YES
+8) Agent 4 invite email transport YES
+
+Copy-paste entry point:
+  docs/platform/AIPIFY_APP_OPERATIONAL_COMPLETE_MASTER_V8_YES_PACK.md

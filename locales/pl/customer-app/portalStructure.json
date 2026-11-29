@@ -581,7 +581,7 @@
       "systemSender": "System",
       "customerSender": "Ty",
       "openingMessage": "Opis sprawy",
-      "statusChanged": "Zaktualizowano status",
+      "statusChanged": "Status zaktualizowany",
       "unreadUnavailableNote": "Read/unread markers require a future Core field — not invented in the APP.",
       "views": {
         "all": "Wszystkie",
@@ -617,7 +617,7 @@
         "replySending": "Wysyłanie…",
         "replySent": "Odpowiedź zapisana w portalu.",
         "replyError": "Nie udało się zapisać odpowiedzi. Tekst nadal tu jest — spróbuj ponownie.",
-        "replyHint": "Odpowiedzi są zapisywane w sprawie Aipify. Wysyłka e-mail jest wyłączona.",
+        "replyHint": "Twoja odpowiedź jest zapisywana w tej sprawie Aipify.",
         "closeCase": "Zamknij sprawę",
         "reopenCase": "Reopen case",
         "attachments": "Załączniki",
@@ -632,7 +632,7 @@
         "technical": "Techniczne",
         "billing": "Rozliczenia",
         "integrations": "Integracje",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Produkty",
         "account": "Konto",
         "security": "Bezpieczeństwo",
         "general": "Ogólne"
@@ -686,7 +686,8 @@
         "validationDescription": "Dodaj opis przed wysłaniem.",
         "profileChangeTitle": "Zmiana danych klienta lub firmy",
         "profileChangeDescription": "Opisz, które pola klienta lub firmy wymagają aktualizacji (imię, telefon, adres). Nie podawaj haseł ani danych płatniczych."
-      }
+      },
+      "requestCreated": "Zgłoszenie do obsługi utworzone"
     },
     "supportAssistant": {
       "title": "Support Assistant",
