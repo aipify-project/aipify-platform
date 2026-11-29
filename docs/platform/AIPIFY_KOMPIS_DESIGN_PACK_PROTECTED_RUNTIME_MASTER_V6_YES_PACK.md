@@ -76,3 +76,15 @@ Team status · restore · invite transport · Staging fixture — separate YES; 
 ## Copy-paste Staging schema YES
 
 > Staging YES: apply `website_kompis_appearance_published_snapshot_v1.sql` SHA256 `9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a` to `auedugihkduoaikfusqe` only. No grants. No Production. No freeze. No Design Pack Stripe price.
+
+## Copy-paste Staging grants YES
+
+> Staging YES: apply `website_kompis_appearance_published_snapshot_grants_v1.sql` SHA256 `2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0` to `auedugihkduoaikfusqe` only after schema PASS. No Production. No publish-live flip. No freeze.
+
+## Copy-paste Production schema YES
+
+> Production YES: apply `website_kompis_appearance_published_snapshot_v1.sql` SHA256 `9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a` to `qbcqoixhrvhnuwphefvw` only after Staging schema+grants PASS and Staging smoke green. No grants yet. No freeze. No Design Pack Stripe price.
+
+## Copy-paste Production grants YES
+
+> Production YES: apply `website_kompis_appearance_published_snapshot_grants_v1.sql` SHA256 `2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0` to `qbcqoixhrvhnuwphefvw` only after Production schema PASS. Separate YES required to flip `WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE` and visitor bind.

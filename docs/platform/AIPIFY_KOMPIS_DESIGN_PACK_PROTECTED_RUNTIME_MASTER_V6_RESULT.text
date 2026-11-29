@@ -1,70 +1,51 @@
 AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6 — RESULT
-Agent 2 | Aipify Group AS
-Generated: 2026-11-29
-PRODUCTION_CORE_RELEASE_GATE=PASS (no Core SQL applied this job · no protected-chain edits)
 
-OVERALL
-Appearance UI localized + visual preview + fixed Product of Aipify + honest publish fail-closed LIVE (code) · Design Pack product/entitlement contract CODE_READY (no price) · Design Studio themes APP LIVE (premium gated) · publish/visitor bind APPLY_BLOCKED · COMPLETE no
-
-REPO
-aipify-project/aipify-platform
-Worktree: /Users/veltrix/Development/aipify-kompis-design-pack-protected-runtime-v6-20261129
+Status: CODE_READY (APP) · not COMPLETE · not E2E_VERIFIED
+Feature owner: CUSTOMER APP
 Branch: agent/kompis-design-pack-protected-runtime-master-v6-20261129
 Baseline: origin/main @ d05cca431
 
-P0 — FREEZE
-Manifest: docs/integrations/website-kompis-public-chain-frozen-manifest.json
-Protected files: 46 · MATCH 43 · DRIFT 3 (documented, not rebaselined, not edited by this job)
-DRIFT paths:
-  components/embed/WebsiteKompisEmbedWidget.tsx
-  lib/marketing/website-kompis-public-answer-policy.ts
-  lib/marketing/website-kompis-answer-feedback-server.ts
+## Delivered (this PR)
 
-PHASE A — Appearance standard: LIVE (APP code)
-Localized accent tiles (Companion purple / Soft indigo / Slate) — no raw enums in UI
-Live desktop/mobile preview · draft save requires saved:true · publish fail-closed (PUBLISH_LIVE=false)
-Product of Aipify fixed (server forces showBranding:true · no off toggle)
-Visitor bind shown as blocked, not working
+A Appearance UI
+- Visual accent tiles with localized names (no raw companion_purple/soft_indigo/slate in UI)
+- Welcome + live desktop/mobile preview
+- Product of Aipify fixed (no hide switch); PATCH forces showBranding=true
+- Honest save (saved only when API saved:true) · publish fail-closed (PUBLISH_LIVE=false)
+- Visitor bind shown as blocked when runtime bind missing
 
-PHASE B — Design Pack: CODE_READY
-lib/kompis-design-pack · productKey design_pack · capability kompis_design_studio
-Learn more href · purchaseCtaAllowed=false · 249 NOK NOT approved · no Stripe seed
-Agent 1 owns catalog price/checkout
+B Design Pack
+- lib/kompis-design-pack product + entitlement (priceHardcoded=false, purchaseCtaAllowed=false)
+- 249 NOK/mnd noted as NOT_APPROVED only — never seeded/Stripe-created
+- Learn more href to central catalog; Agent 1 owns checkout
 
-PHASE C — Design Studio: LIVE (APP code) / INTEGRATION_READY (premium)
-Route /app/website-kompis/design-studio
-10 themes · 3 standard · 7 premium · seasonal never auto-publish
-Maps to allowlisted accents only · reuses Appearance writer · no parallel SoR
+C Design Studio
+- /app/website-kompis/design-studio + KompisDesignStudioPanel
+- 10 themes (Aipify Classic … Celebration); premium gated; seasonal never auto-publish
+- Applies only allowlisted accent tokens via Appearance writer (no parallel SoR)
 
-PHASE D — Runtime: CODE_READY APPLY_BLOCKED
-PUBLISH_LIVE=false · publishAppearanceFailClosed · publicVisitorWidgetReadsCoreSettings=false
-YES pack: docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6_YES_PACK.md
-Snapshot schema SHA256 9c9f2baf… · grants 2ddc6f47…
-Visitor bind requires named Website Kompis Public Chain YES after grants
+D Runtime fail-safe
+- Publish API POST /api/app/website-kompis/appearance/publish → publish_unavailable / saved:false
+- Public-chain protected files NOT modified
+- Known freeze manifest drift = 3 files on main (documented; no rebaseline)
 
-PHASE E — QA
-design-pack-v6.test.ts PASS (freeze_drift_documented=3)
-activation-v7 · appearance-fail-closed · published-snapshot · runtime-consumption · public-appearance-dto PASS
-i18n en/no/sv/da/pl/uk/es portalStructure.productHubs.web keys added
-E2E_VERIFIED: no (no Staging session YES · no visitor bind)
+E QA
+- design-pack-v6.test.ts PASS
+- activation-v6 / published-snapshot / runtime-consumption / appearance-fail-closed / public-appearance-dto PASS
+- i18n keys en/no/sv/da/pl/uk/es for Appearance + Design Studio
+- E2E visitor widget: NOT run (blocked without Staging session + publish YES)
 
-PHASE F — V5 remainder retained
-Bedrift team/invite/restore/email gates unchanged · not overwritten
+F Remaining gates (YES pack)
+docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6_YES_PACK.md
+- Snapshot schema+grants Staging then Production (SHA 9c9f2baf… / 2ddc6f47…)
+- Publish-live flip + Public Chain visitor bind (named freeze YES)
+- Design Pack Stripe price / purchase CTA (Agent 1)
+- V5 Bedrift team/restore/invite email gates retained
 
-GATES CLOSED
-appearance publish SQL · visitor public-chain bind · Design Pack Stripe price · checkout · invite/system email · Production testwrites · protected file edits
+## Explicitly not done
+- SQL apply · Stripe price · invite email · protected-chain edits · fake E2E COMPLETE
 
-OWNER ACTIONS
-1. Staging YES snapshot schema → grants (exact SHA in YES pack)
-2. Env writer activation per environment (never reuse Staging on Production)
-3. Separate PUBLISH_LIVE flip YES
-4. Named Public Chain visitor-bind YES (min diff + regression)
-5. Agent 1: Design Pack catalog price approval (249 NOK not approved)
-6. Staging fixture → E2E Appearance save/reload + Design Studio
-
-STATUS LABELS
-CODE_READY: YES pack · Design Pack commercial · publish SQL
-INTEGRATION_READY: Design Studio premium (awaits entitlement + writer)
-LIVE: Appearance UI · Design Studio standard surface · fail-closed publish API
-E2E_VERIFIED: no
-COMPLETE: no
+## Coordination
+- Agent 1: catalog/checkout for design_pack
+- Agent 3: notifications untouched
+- Agent 4: white-label email OFF; Product of Aipify attribution reused from branding
