@@ -109,26 +109,26 @@
     },
     "operativeCategories": {
       "companyProfile": {
-        "title": "Profile",
-        "description": "Company information shown for this workspace.",
+        "title": "Perfil",
+        "description": "Información de la empresa mostrada en este espacio de trabajo.",
         "links": {
           "profile": {
             "href": "/app/settings/company-profile",
-            "label": "Profile and company information"
+            "label": "Perfil e información de la empresa"
           }
         }
       },
       "accountSecurity": {
-        "title": "Security",
-        "description": "Sign-in verification and organization security controls.",
+        "title": "Seguridad",
+        "description": "Verificación de inicio de sesión y controles de seguridad de la organización.",
         "links": {
           "signInVerification": {
             "href": "/app/settings/two-factor",
-            "label": "Sign-in verification"
+            "label": "Verificación de inicio de sesión"
           },
           "security": {
             "href": "/app/settings/security",
-            "label": "Security overview"
+            "label": "Resumen de seguridad"
           }
         }
       },
@@ -138,13 +138,13 @@
         "links": {
           "billing": {
             "href": "/app/settings/billing",
-            "label": "Subscription and billing"
+            "label": "Suscripción y facturación"
           }
         }
       },
       "integrations": {
-        "title": "Integrations",
-        "description": "Connected systems used by your organization.",
+        "title": "Integraciones",
+        "description": "Sistemas conectados que usa su organización.",
         "links": {
           "connectedApps": {
             "href": "/app/platform/integrations",
@@ -158,7 +158,7 @@
         "links": {
           "developer": {
             "href": "/app/settings/developer",
-            "label": "Developer settings"
+            "label": "Ajustes de desarrollador"
           }
         }
       },
@@ -176,8 +176,8 @@
     "sections": {
       "quietHours": "Periodos de silencio"
     },
-    "operativeTitle": "Settings",
-    "operativeSubtitle": "Manage security, billing, integrations, and developer access for your organization.",
+    "operativeTitle": "Ajustes",
+    "operativeSubtitle": "Gestione seguridad, facturación, integraciones y acceso de desarrollador de su organización.",
     "timezone": "Timezone",
     "timezoneHint": "Greetings and briefings use your local timezone.",
     "save": "Save preferences",

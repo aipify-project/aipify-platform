@@ -6697,11 +6697,11 @@
       },
       "kcLinks": {
         "setupGuide": "Przewodnik konfiguracji integracji",
-        "setupGuideHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq",
+        "setupGuideHref": "/app/support/knowledge",
         "faq": "FAQ integracji",
-        "faqHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq",
+        "faqHref": "/app/support/knowledge",
         "findApiKey": "Gdzie znaleźć klucz połączenia",
-        "findApiKeyHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq#where-do-i-find-my-api-key"
+        "findApiKeyHref": "/app/support/knowledge"
       },
       "companionPrompts": {
         "whereFindKey": "Gdzie znajdę klucz połączenia dla tej integracji?",
@@ -6917,7 +6917,7 @@
           "findKey": "Help finding my key",
           "contactSupport": "Contact support"
         },
-        "findKeyHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq#where-do-i-find-my-api-key",
+        "findKeyHref": "/app/support/knowledge",
         "contactSupportHref": "/app/support/contact",
         "unauthorized": {
           "title": "The connection key was not accepted",

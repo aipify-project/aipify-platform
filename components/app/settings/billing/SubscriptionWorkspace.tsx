@@ -422,7 +422,7 @@ export function SubscriptionWorkspace({
                   subtitle: portfolio.extraWebsitesSubtitle,
                   discountBadge: portfolio.extraWebsitesDiscount,
                   manageSites: portfolio.extraWebsitesManage,
-                  manageSitesHref: "/app/website-kompis",
+                  manageSitesHref: "/app/website-kompis/connection?section=domains",
                   checkoutUnavailable: portfolio.extraWebsitesCheckoutUnavailable,
                   orderSetup: portfolio.extraWebsitesOrder,
                   addLine: portfolio.extraWebsitesAddLine,

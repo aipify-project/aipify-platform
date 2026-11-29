@@ -1,0 +1,11 @@
+AIPIFY_APP_COMPLETE_FUNCTIONAL_QUALITY_MASTER_V15_CONTINUE
+
+Token YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4 used. Staging auedugihkduoaikfusqe:
+1 prerequisite APPLIED · 2 member-status APPLIED · 3 restore APPLIED · 4 appearance snapshot APPLIED · 5 grants APPLIED
+anon EXECUTE revoked on team RPCs. No Production SQL. Flags WRITER/PUBLISH still false.
+
+APP fixes: knowledge deep links → /app/support/knowledge (7 locales); restore error honesty; /app/support → requests; appearance reload enabled when writer false.
+
+Not E2E / COMPLETE.
+
+STOP after merge LIVE.

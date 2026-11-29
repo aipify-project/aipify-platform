@@ -129,8 +129,15 @@ export function CustomerSettingsCenterPanel({
     }
 
     const supabase = createClient();
-    await supabase.rpc("update_user_timezone", { p_timezone: timezone });
+    const { error: timezoneError } = await supabase.rpc("update_user_timezone", {
+      p_timezone: timezone,
+    });
+    if (timezoneError) {
+      setSaveError("save_failed");
+      return;
+    }
 
+    await load();
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
   }
@@ -158,30 +165,52 @@ export function CustomerSettingsCenterPanel({
         {labels.categories.map((category) => {
           const primary = category.links[0];
           if (!primary) return null;
+          const secondaryLinks = category.links.slice(1);
           return (
-            <Link
+            <div
               key={category.id}
-              href={primary.href}
-              className="group flex items-start gap-4 rounded-2xl border border-aipify-border bg-white p-5 shadow-sm transition hover:border-violet-200 hover:shadow-md"
+              className="flex flex-col rounded-2xl border border-aipify-border bg-white p-5 shadow-sm"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-100">
-                {categoryIcon(category.id)}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-start justify-between gap-2">
-                  <span className="text-base font-semibold text-aipify-text group-hover:text-violet-800">
-                    {category.title}
+              <Link
+                href={primary.href}
+                className="group flex items-start gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+              >
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-100">
+                  {categoryIcon(category.id)}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="text-base font-semibold text-aipify-text group-hover:text-violet-800">
+                      {category.title}
+                    </span>
+                    <ChevronRight
+                      className="mt-0.5 h-5 w-5 shrink-0 text-slate-300 transition group-hover:text-violet-600"
+                      aria-hidden
+                    />
                   </span>
-                  <ChevronRight
-                    className="mt-0.5 h-5 w-5 shrink-0 text-slate-300 transition group-hover:text-violet-600"
-                    aria-hidden
-                  />
+                  <span className="mt-1 block text-sm leading-relaxed text-aipify-text-secondary">
+                    {category.description}
+                  </span>
+                  <span className="mt-2 block text-sm font-medium text-violet-700 group-hover:underline">
+                    {primary.label}
+                  </span>
                 </span>
-                <span className="mt-1 block text-sm leading-relaxed text-aipify-text-secondary">
-                  {category.description}
-                </span>
-              </span>
-            </Link>
+              </Link>
+              {secondaryLinks.length > 0 ? (
+                <ul className="mt-4 space-y-2 border-t border-aipify-border pt-3">
+                  {secondaryLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="inline-flex min-h-10 items-center text-sm font-medium text-violet-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           );
         })}
       </div>

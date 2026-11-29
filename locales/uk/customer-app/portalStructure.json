@@ -6697,11 +6697,11 @@
       },
       "kcLinks": {
         "setupGuide": "Посібник з налаштування інтеграції",
-        "setupGuideHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq",
+        "setupGuideHref": "/app/support/knowledge",
         "faq": "FAQ інтеграцій",
-        "faqHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq",
+        "faqHref": "/app/support/knowledge",
         "findApiKey": "Де знайти ключ підключення",
-        "findApiKeyHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq#where-do-i-find-my-api-key"
+        "findApiKeyHref": "/app/support/knowledge"
       },
       "companionPrompts": {
         "whereFindKey": "Де знайти ключ підключення для цієї інтеграції?",
@@ -6917,7 +6917,7 @@
           "findKey": "Help finding my key",
           "contactSupport": "Contact support"
         },
-        "findKeyHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq#where-do-i-find-my-api-key",
+        "findKeyHref": "/app/support/knowledge",
         "contactSupportHref": "/app/support/contact",
         "unauthorized": {
           "title": "The connection key was not accepted",
