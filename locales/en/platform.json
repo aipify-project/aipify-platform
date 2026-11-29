@@ -9358,7 +9358,7 @@
     },
     "seller": {
       "title": "Marketing materials",
-      "subtitle": "Approved banners, links, files, and email templates for sales work."
+      "subtitle": "Ready-made materials you can use to market Aipify and our products."
     },
     "platformTabs": {
       "overview": "Overview",
@@ -9429,9 +9429,9 @@
     },
     "gates": {
       "writesOffTitle": "Publishing not activated",
-      "writesOffBody": "Draft save and publish stay closed until the owner activates Marketing Materials writers.",
+      "writesOffBody": "Draft save and publish stay closed until Marketing Materials publishing is activated for this environment.",
       "storageOffTitle": "File upload not activated",
-      "storageOffBody": "Private storage upload stays closed until a separate Storage YES is approved.",
+      "storageOffBody": "Private file upload stays closed until storage is activated for this environment.",
       "backendOffTitle": "Materials service not ready",
       "backendOffBody": "Core materials are not available yet. Counts stay unavailable."
     },
@@ -9455,6 +9455,50 @@
       "withdrawn": "Withdrawn"
     },
     "featured": "Featured",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marketing",
+      "selectProduct": "Select product",
+      "moreLanguages": "More languages",
+      "availableFormats": "Available formats",
+      "shareBannerTitle": "Share this banner on your website",
+      "personalSalesLink": "Your personal sales link",
+      "htmlCodeReady": "HTML code (ready to use)",
+      "referralInserted": "Your personal sales link is inserted automatically",
+      "copyHtml": "Copy HTML code",
+      "downloadBanner": "Download banner",
+      "embedDisabledTitle": "Website image embed not activated",
+      "embedDisabledBody": "Copy your personal sales link and download the banner. Permanent website image embed stays closed until a public delivery path is approved.",
+      "copied": "Copied",
+      "dimensionMismatch": "Image dimensions do not match the selected format. The original is preserved — no automatic crop.",
+      "languageNeutral": "Language neutral",
+      "preferredLanguageMissing": "No published material in your interface language — choose another language below.",
+      "designSuggestions": "Design suggestions",
+      "linkOnlyHtmlHint": "HTML includes your personal sales link. Image embed activates after public delivery is approved."
+    },
+    "formats": {
+      "webRecommended": "Recommended for web",
+      "squareSocial": "Square (social media)",
+      "portraitFeed": "Portrait (feed)",
+      "storiesReels": "Stories / Reels (mobile)",
+      "widescreenPresentation": "Widescreen (presentation)",
+      "wideHeader": "Wide header",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Medium rectangle",
+      "halfPage": "Half page",
+      "custom": "Custom size"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "product": "Product",
+      "category": "Category",
+      "audience": "Audience",
+      "language": "Language",
+      "url": "URL",
+      "subject": "Subject",
+      "content": "Content",
+      "materialKey": "Material key"
+    }
   }
 }

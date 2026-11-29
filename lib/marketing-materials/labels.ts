@@ -84,6 +84,50 @@ export type MarketingMaterialsLabels = {
   };
   featured: string;
   unavailable: string;
+  premium: {
+    eyebrow: string;
+    selectProduct: string;
+    moreLanguages: string;
+    availableFormats: string;
+    shareBannerTitle: string;
+    personalSalesLink: string;
+    htmlCodeReady: string;
+    referralInserted: string;
+    copyHtml: string;
+    downloadBanner: string;
+    embedDisabledTitle: string;
+    embedDisabledBody: string;
+    copied: string;
+    dimensionMismatch: string;
+    languageNeutral: string;
+    preferredLanguageMissing: string;
+    designSuggestions: string;
+    linkOnlyHtmlHint: string;
+  };
+  formats: {
+    webRecommended: string;
+    squareSocial: string;
+    portraitFeed: string;
+    storiesReels: string;
+    widescreenPresentation: string;
+    wideHeader: string;
+    leaderboard: string;
+    mediumRectangle: string;
+    halfPage: string;
+    custom: string;
+  };
+  fields: {
+    title: string;
+    description: string;
+    product: string;
+    category: string;
+    audience: string;
+    language: string;
+    url: string;
+    subject: string;
+    content: string;
+    materialKey: string;
+  };
 };
 
 const NS = "platform.marketingMaterials";
@@ -187,5 +231,49 @@ export function buildMarketingMaterialsLabels(t: Translator): MarketingMaterials
     },
     featured: t(`${NS}.featured`),
     unavailable: t(`${NS}.unavailable`),
+    premium: {
+      eyebrow: t(`${NS}.premium.eyebrow`),
+      selectProduct: t(`${NS}.premium.selectProduct`),
+      moreLanguages: t(`${NS}.premium.moreLanguages`),
+      availableFormats: t(`${NS}.premium.availableFormats`),
+      shareBannerTitle: t(`${NS}.premium.shareBannerTitle`),
+      personalSalesLink: t(`${NS}.premium.personalSalesLink`),
+      htmlCodeReady: t(`${NS}.premium.htmlCodeReady`),
+      referralInserted: t(`${NS}.premium.referralInserted`),
+      copyHtml: t(`${NS}.premium.copyHtml`),
+      downloadBanner: t(`${NS}.premium.downloadBanner`),
+      embedDisabledTitle: t(`${NS}.premium.embedDisabledTitle`),
+      embedDisabledBody: t(`${NS}.premium.embedDisabledBody`),
+      copied: t(`${NS}.premium.copied`),
+      dimensionMismatch: t(`${NS}.premium.dimensionMismatch`),
+      languageNeutral: t(`${NS}.premium.languageNeutral`),
+      preferredLanguageMissing: t(`${NS}.premium.preferredLanguageMissing`),
+      designSuggestions: t(`${NS}.premium.designSuggestions`),
+      linkOnlyHtmlHint: t(`${NS}.premium.linkOnlyHtmlHint`),
+    },
+    formats: {
+      webRecommended: t(`${NS}.formats.webRecommended`),
+      squareSocial: t(`${NS}.formats.squareSocial`),
+      portraitFeed: t(`${NS}.formats.portraitFeed`),
+      storiesReels: t(`${NS}.formats.storiesReels`),
+      widescreenPresentation: t(`${NS}.formats.widescreenPresentation`),
+      wideHeader: t(`${NS}.formats.wideHeader`),
+      leaderboard: t(`${NS}.formats.leaderboard`),
+      mediumRectangle: t(`${NS}.formats.mediumRectangle`),
+      halfPage: t(`${NS}.formats.halfPage`),
+      custom: t(`${NS}.formats.custom`),
+    },
+    fields: {
+      title: t(`${NS}.fields.title`),
+      description: t(`${NS}.fields.description`),
+      product: t(`${NS}.fields.product`),
+      category: t(`${NS}.fields.category`),
+      audience: t(`${NS}.fields.audience`),
+      language: t(`${NS}.fields.language`),
+      url: t(`${NS}.fields.url`),
+      subject: t(`${NS}.fields.subject`),
+      content: t(`${NS}.fields.content`),
+      materialKey: t(`${NS}.fields.materialKey`),
+    },
   };
 }
