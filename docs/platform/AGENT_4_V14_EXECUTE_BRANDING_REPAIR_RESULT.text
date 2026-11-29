@@ -7,9 +7,9 @@ Owner scope clarification: branding repair only. Customer-number candidate NOT i
 #584: not merged. Kompis: untouched. Production SQL: none. Writer flags: unchanged false. Email: none.
 
 STATUS
-CODE_READY: YES for candidates and contract pins on #636 branch
+CODE_READY: YES — #636 MERGED squash 6710e7f2d942064b8bfc9cf88c7155641fe53697
 INTEGRATION_READY: PARTIAL — Staging branding write-gate repair applied
-LIVE: no new Production deploy claimed this turn; #636 Vercel still pending at RESULT write
+LIVE: #636 preview checks green then merged to main; Production branding objects remain absent
 OPERATIONAL: NO — gate remains false; app writer flag false
 E2E_VERIFIED: NO — no authenticated session probe claimed
 COMPLETE: NO
@@ -79,9 +79,10 @@ YES: YES_AGENT4_V13_PRODUCTION_BRANDING_FOUNDATION
 ================================================================
 #636 / #633
 ================================================================
-#636 open on feat/sales-partner-branding-security-v14 (includes this execute RESULT after push).
-Vercel checks were still PENDING at RESULT draft; merge deferred until green.
-#633 remains open on older tip b86ee35d0 — marked as superseded by #636 in PR comment. Not force-updated. Prefer close #633 after #636 merges to avoid duplicate delivery.
+#636 MERGED (squash) mergeCommit=6710e7f2d942064b8bfc9cf88c7155641fe53697 at 2026-11-29T15:24:32Z
+  https://github.com/aipify-project/aipify-platform/pull/636
+  Vercel aipify-platform + aipify-platform-iz5z + Preview Comments: SUCCESS before merge.
+#633 CLOSED as superseded by #636 (avoid duplicate delivery).
 #584 not merged.
 
 ================================================================
