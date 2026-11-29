@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import KompisWebLegalShell from "@/components/marketing/kompis-web-sales/KompisWebLegalShell";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { buildPublicCookieLocaleLanguages } from "@/lib/marketing/kompis-web-sales/sales-metadata";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSection, recordValues } from "@/lib/marketing/parse-marketing";
 
@@ -16,10 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta.privacyTitle,
     description: meta.privacyDescription,
     robots: { index: true, follow: true },
-    alternates: {
-      canonical: PRIVACY_CANONICAL,
-      languages: buildPublicCookieLocaleLanguages(PRIVACY_CANONICAL),
-    },
+    alternates: { canonical: PRIVACY_CANONICAL },
   };
 }
 
