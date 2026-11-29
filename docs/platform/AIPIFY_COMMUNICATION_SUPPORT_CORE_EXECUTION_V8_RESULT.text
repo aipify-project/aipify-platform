@@ -8,6 +8,14 @@ Branch: agent/communication-support-core-execution-v8-20261129
 origin/main at ship start: 64c20a437 (includes #608 V7 219a5a112 + #611/#615)
 #584 NOT merged. Kompis public chain NOT touched. Agent 2 layout / Agent 4 templates / Agent 1 commerce NOT overwritten.
 
+SHIP
+PR #616 https://github.com/aipify-project/aipify-platform/pull/616
+Merge SHA: 16d605cae5c494a96603f10cf9eea7bfb5ab74c2
+Code HEAD (pre-merge): a23c1a135e825635a4c9a90f6bf657a5693b5fa1
+Production deploy aipify-platform: dpl_Bw8AVX84RDu8bSKBjtw9LSeLxJXb (READY · app.aipify.ai)
+Production deploy aipify-platform-iz5z: dpl_59G3anJrnU9B4ZSPeeC4NXMqp3Se (READY · aipify.ai / www / super)
+Preview (CI green): dpl_5qkx8L2WNpJSBHNKz9eHsmonSRAU · dpl_9AmF2dee4BVTaCVDYPdiHc69V6HU
+
 A — SQL YES (V7 token)
 Token: YES_SUPPORT_CORE_V7_PRODUCTION_ITEMS_1_2_3
 ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw

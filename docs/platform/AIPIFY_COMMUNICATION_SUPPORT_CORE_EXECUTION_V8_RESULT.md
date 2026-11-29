@@ -2,6 +2,15 @@
 
 See companion `.text` for the operator checklist. Agent 3 · 2026-11-29.
 
+## Ship
+
+| | |
+|--|--|
+| PR | [#616](https://github.com/aipify-project/aipify-platform/pull/616) |
+| Merge SHA | `16d605cae5c494a96603f10cf9eea7bfb5ab74c2` |
+| Production `aipify-platform` | `dpl_Bw8AVX84RDu8bSKBjtw9LSeLxJXb` READY |
+| Production `aipify-platform-iz5z` | `dpl_59G3anJrnU9B4ZSPeeC4NXMqp3Se` READY |
+
 ## Verdict
 
 V7 Production YES items **1–3 are LIVE** on `qbcqoixhrvhnuwphefvw`. Tenant-commercial DMs and attachments remain **fail-closed** with exact SQL YES packs ready — not fake sends, not dead upload UI.
