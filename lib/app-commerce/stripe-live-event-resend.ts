@@ -1,6 +1,7 @@
 /**
- * Authorized resend of existing LIVE Stripe payment events into APP webhook.
- * Owner YES only. No new Checkout. No new charge. Signs with Production whsec.
+ * Authorized resend of existing LIVE Stripe payment events into APP webhook
+ * or direct Core fulfillment (same activate + payment_profile path).
+ * Owner YES only. No new Checkout. No new charge.
  */
 import { createHmac } from "crypto";
 import {
@@ -9,6 +10,14 @@ import {
   isStripeSecretTestMode,
 } from "./checkout-policy";
 import { AIPIFY_STRIPE_LIVE_WEBHOOK_URL } from "./stripe-live-webhook-destination";
+import { maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe } from "./stripe-sp-license-webhook";
+import {
+  buildPaymentWebhookPayload,
+  resolveAipifyCustomerIdFromStripeObject,
+} from "./webhook-customer";
+import { upsertStripePaymentProfileForCustomer } from "./stripe-payment-profile";
+import { mapStripeEventToPaymentEvent } from "@/lib/billing/stripe-client";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const STRIPE_API = "https://api.stripe.com/v1";
 
@@ -32,10 +41,13 @@ export type ResentEventResult = {
   bodyPreview: string;
 };
 
+export type ResendMode = "signed_webhook" | "direct_fulfillment";
+
 export type ResendExistingPaymentResult =
   | {
       ok: true;
       target: ResendTarget;
+      mode: ResendMode;
       matchedEventCount: number;
       results: ResentEventResult[];
       webhookUrl: string;
@@ -52,6 +64,8 @@ export type ResendExistingPaymentResult =
       message: string;
       missingPermission: string | null;
       scanned: number;
+      webhookSecretPresent?: boolean;
+      webhookSecretLooksValid?: boolean;
     };
 
 type StripeEvent = {
@@ -149,44 +163,25 @@ async function listEventsOfType(
   };
 }
 
-/**
- * Find existing LIVE paid events for the target org/price and deliver them
- * to the APP webhook with a valid Production signature (authorized replay).
- */
-export async function resendExistingLivePaymentEvents(
+async function collectMatchingEvents(
+  secret: string,
   target: ResendTarget
-): Promise<ResendExistingPaymentResult> {
-  const secretGate = liveSecret();
-  if (!secretGate.ok) {
-    return {
-      ok: false,
-      reason: secretGate.reason,
-      message:
-        secretGate.reason === "secret_missing"
-          ? "STRIPE_SECRET_KEY missing"
-          : "STRIPE_SECRET_KEY is not LIVE mode",
-      missingPermission: null,
-      scanned: 0,
-    };
-  }
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim() ?? "";
-  if (!webhookSecret.startsWith("whsec_")) {
-    return {
-      ok: false,
-      reason: "webhook_secret_missing",
-      message: "STRIPE_WEBHOOK_SECRET missing or not whsec_",
-      missingPermission: null,
-      scanned: 0,
-    };
-  }
-
-  // Purchase window: 2026-11-29 — scan from start of that UTC day.
+): Promise<
+  | { ok: true; matched: StripeEvent[]; scanned: number }
+  | {
+      ok: false;
+      reason: "permission_denied" | "stripe_error";
+      message: string;
+      missingPermission: string | null;
+      scanned: number;
+    }
+> {
   const createdGte = Math.floor(Date.UTC(2026, 10, 29, 0, 0, 0) / 1000);
   const matched: StripeEvent[] = [];
   let scanned = 0;
 
   for (const type of RESEND_EVENT_TYPES) {
-    const listed = await listEventsOfType(secretGate.secret, type, createdGte);
+    const listed = await listEventsOfType(secret, type, createdGte);
     if (listed.status >= 400) {
       const classified = classifyStripeApiFailure({
         status: listed.status,
@@ -207,30 +202,132 @@ export async function resendExistingLivePaymentEvents(
     }
   }
 
-  // Prefer checkout.session.completed first for license activation.
   matched.sort((a, b) => {
     const rank = (t: string | undefined) =>
       t === "checkout.session.completed" ? 0 : t === "invoice.payment_succeeded" ? 1 : 2;
     return rank(a.type) - rank(b.type);
   });
 
-  if (matched.length === 0) {
+  return { ok: true, matched, scanned };
+}
+
+async function fulfillEventDirect(event: StripeEvent): Promise<ResentEventResult> {
+  const eventId = typeof event.id === "string" ? event.id : "";
+  const type = typeof event.type === "string" ? event.type : "unknown";
+  const object = asRecord(event.data?.object) ?? {};
+  const supabase = createServiceRoleClient();
+
+  const mappedEvent = mapStripeEventToPaymentEvent(type);
+  if (mappedEvent) {
+    const customerId = resolveAipifyCustomerIdFromStripeObject(object);
+    await supabase.rpc("handle_payment_webhook_event", {
+      p_provider: "stripe",
+      p_event_type: mappedEvent,
+      p_payload: buildPaymentWebhookPayload(object),
+      p_customer_id: customerId,
+    });
+  }
+
+  let spLicense: { attempted: boolean; applied: boolean; reason?: string; licenseId?: string } | null =
+    null;
+  if (eventId) {
+    spLicense = await maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe({
+      eventId,
+      eventType: type,
+      object,
+    });
+  }
+
+  let paymentProfile: { ok: boolean; reason?: string } | null = null;
+  if (type === "checkout.session.completed") {
+    const aipifyCustomerId = resolveAipifyCustomerIdFromStripeObject(object);
+    const stripeCustomerId =
+      typeof object.customer === "string" && object.customer.startsWith("cus_")
+        ? object.customer
+        : "";
+    if (aipifyCustomerId && stripeCustomerId) {
+      paymentProfile = await upsertStripePaymentProfileForCustomer({
+        supabase,
+        aipifyCustomerId,
+        stripeCustomerId,
+      });
+    }
+  }
+
+  const applied = spLicense?.applied === true;
+  return {
+    eventId,
+    type,
+    httpStatus: applied || spLicense?.reason === undefined ? 200 : 422,
+    matched: true,
+    bodyPreview: JSON.stringify({
+      mode: "direct_fulfillment",
+      sp_license: spLicense,
+      payment_profile: paymentProfile,
+    }).slice(0, 240),
+  };
+}
+
+/**
+ * Find existing LIVE paid events for the target org/price and either:
+ * - deliver them to the APP webhook with a valid Production signature, or
+ * - fulfill Core directly (same activate + payment_profile chain) when whsec is unavailable.
+ */
+export async function resendExistingLivePaymentEvents(
+  target: ResendTarget,
+  options?: { preferDirectFulfillment?: boolean }
+): Promise<ResendExistingPaymentResult> {
+  const secretGate = liveSecret();
+  if (!secretGate.ok) {
+    return {
+      ok: false,
+      reason: secretGate.reason,
+      message:
+        secretGate.reason === "secret_missing"
+          ? "STRIPE_SECRET_KEY missing"
+          : "STRIPE_SECRET_KEY is not LIVE mode",
+      missingPermission: null,
+      scanned: 0,
+    };
+  }
+
+  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim() ?? "";
+  const webhookSecretPresent = webhookSecret.length > 0;
+  const webhookSecretLooksValid = webhookSecret.startsWith("whsec_");
+  const useDirect =
+    options?.preferDirectFulfillment === true || !webhookSecretLooksValid;
+
+  const collected = await collectMatchingEvents(secretGate.secret, target);
+  if (!collected.ok) {
+    return {
+      ok: false,
+      reason: collected.reason,
+      message: collected.message,
+      missingPermission: collected.missingPermission,
+      scanned: collected.scanned,
+      webhookSecretPresent,
+      webhookSecretLooksValid,
+    };
+  }
+
+  if (collected.matched.length === 0) {
     return {
       ok: false,
       reason: "no_matching_events",
       message: "No LIVE matching Stripe events found for org/price since 2026-11-29 UTC",
       missingPermission: null,
-      scanned,
+      scanned: collected.scanned,
+      webhookSecretPresent,
+      webhookSecretLooksValid,
     };
   }
 
   const results: ResentEventResult[] = [];
-  for (const event of matched) {
+  for (const event of collected.matched) {
     const eventId = typeof event.id === "string" ? event.id : "";
     const type = typeof event.type === "string" ? event.type : "unknown";
     if (!eventId) continue;
 
-    // Retrieve full event object for accurate payload.
     const full = await stripeGet<StripeEvent & { error?: { message?: string } }>(
       secretGate.secret,
       `/events/${encodeURIComponent(eventId)}`
@@ -243,6 +340,11 @@ export async function resendExistingLivePaymentEvents(
         matched: true,
         bodyPreview: (full.data.error?.message ?? "retrieve_failed").slice(0, 180),
       });
+      continue;
+    }
+
+    if (useDirect) {
+      results.push(await fulfillEventDirect(full.data));
       continue;
     }
 
@@ -269,7 +371,8 @@ export async function resendExistingLivePaymentEvents(
   return {
     ok: true,
     target,
-    matchedEventCount: matched.length,
+    mode: useDirect ? "direct_fulfillment" : "signed_webhook",
+    matchedEventCount: collected.matched.length,
     results,
     webhookUrl: AIPIFY_STRIPE_LIVE_WEBHOOK_URL,
   };

@@ -71,23 +71,25 @@ export async function POST(request: Request) {
         ? body.stripeProductId.trim()
         : DEFAULT_PRODUCT;
 
+    // Destination ensure is best-effort: rk_live_ often lacks webhook_read.
+    // Fulfillment proceeds via direct Core activate when whsec/webhook perms are unavailable.
     let destination: Awaited<ReturnType<typeof ensureAipifyStripeLiveWebhookDestination>> | null =
       null;
+    let destinationError: {
+      reason: string;
+      message: string;
+      missingPermission: string | null;
+    } | null = null;
     if (body.ensureWebhookDestination !== false) {
       destination = await ensureAipifyStripeLiveWebhookDestination();
       if (!destination.ok) {
-        return NextResponse.json(
-          {
-            ok: false,
-            stage: "webhook_destination",
-            reason: destination.reason,
-            message: destination.message,
-            missingPermission: destination.missingPermission,
-          },
-          { status: destination.reason === "permission_denied" ? 403 : 500 }
-        );
-      }
-      if (destination.signingSecret) {
+        destinationError = {
+          reason: destination.reason,
+          message: destination.message,
+          missingPermission: destination.missingPermission,
+        };
+        destination = null;
+      } else if (destination.signingSecret) {
         return NextResponse.json(
           {
             ok: false,
@@ -104,11 +106,14 @@ export async function POST(request: Request) {
       }
     }
 
-    const resend = await resendExistingLivePaymentEvents({
-      organizationId,
-      stripePriceId,
-      stripeProductId,
-    });
+    const resend = await resendExistingLivePaymentEvents(
+      {
+        organizationId,
+        stripePriceId,
+        stripeProductId,
+      },
+      { preferDirectFulfillment: true }
+    );
 
     if (!resend.ok) {
       return NextResponse.json(
@@ -119,9 +124,12 @@ export async function POST(request: Request) {
           message: resend.message,
           missingPermission: resend.missingPermission,
           scanned: resend.scanned,
+          webhookSecretPresent: resend.webhookSecretPresent ?? null,
+          webhookSecretLooksValid: resend.webhookSecretLooksValid ?? null,
           destination: destination && destination.ok
             ? { action: destination.action, endpoint: destination.endpoint }
             : null,
+          destinationError,
         },
         {
           status:
@@ -138,9 +146,11 @@ export async function POST(request: Request) {
       ok: true,
       yes: YES_TOKEN,
       stage: "event_resend",
+      mode: resend.mode,
       destination: destination && destination.ok
         ? { action: destination.action, endpoint: destination.endpoint }
         : null,
+      destinationError,
       matchedEventCount: resend.matchedEventCount,
       results: resend.results,
       webhookUrl: resend.webhookUrl,
