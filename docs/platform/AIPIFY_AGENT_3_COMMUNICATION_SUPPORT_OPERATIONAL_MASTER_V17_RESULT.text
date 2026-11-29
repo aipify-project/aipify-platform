@@ -1,0 +1,110 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V17_RESULT
+DATE: 2026-11-29
+REPO: aipify-project/aipify-platform
+WORKTREE: aipify-agent3-communication-support-operational-v17
+BRANCH: agent/communication-support-operational-master-v17-20261129
+BASELINE_AT_START: origin/main 3c76ecd1b (#668 V16 RESULT pin)
+NO SUBAGENTS · #584 NOT MERGED · No SQL applied this order
+
+══════════════════════════════════════════════════════════════════
+0 — LIVE STATE RECONCILIATION (supersedes stale V16 blockers)
+══════════════════════════════════════════════════════════════════
+Production qbcqoixhrvhnuwphefvw (read-only 2026-11-29):
+  submit_voc_feedback uses_app_resolve=true, uses_presence_tenant=false
+  → Agent 2 F1 LIVE — do NOT reapply 7e789faa… / do NOT apply f5a68ff8…
+  feedback_rows=0 → zero rows alone ≠ persist failure (no authorized E2E write yet)
+  admin_reply_* columns ABSENT
+Commercial / TCM (not stale zero-license assumption):
+  sales_partner_program_licenses=1
+  sales_partner_paid_license_activations=1
+  sales_partner_programs=1
+  sales_partner_program_memberships=1
+  tcm_program_messages=0
+  Agent 1 owns module/fulfillment reconciliation; Agent 3 does not invent module rows
+
+Reply SQL conflict resolution (canonical ONE path):
+  SCHEMA (Agent 2 V18-F2): docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
+    SHA256 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2
+  RPC (Agent 3 V17): docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
+    SHA256 b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
+    action reply_customer; updates _voc273_build_feedback_row + record_voc_feedback_action
+  SUPERSEDED: docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql (8878a263…)
+  Never apply V16 + V18-F2 together.
+
+══════════════════════════════════════════════════════════════════
+1 — VoC COMPLETE CHAIN
+══════════════════════════════════════════════════════════════════
+CODE this PR:
+  Platform reply UI (wants_response) → POST feedback-actions → reply_customer
+  Hardened feedback-actions (auth, validation, no-store)
+  reply-notification-contract aligned to reply_customer + V18-F2/V17 hashes
+  Shared outbox event feedback_admin_reply remains suppressed (email OFF)
+
+STATUS:
+  F1 Core persist path     | LIVE (not E2E_VERIFIED)
+  Reply schema+RPC         | BLOCKED on YES (V18-F2 then V17 RPC)
+  Platform reply UX        | CODE_READY → LIVE after merge (shows unavailable until RPC)
+  APP history DTO          | READY (Agent 2 already parses admin_reply_*)
+  E2E                      | E2E_BLOCKED — needs owner YES + authorized sessions
+  COMPLETE                 | false
+
+Manual owner E2E (after YES V18-F2 + V17 RPC; no new users):
+  1) APP owner submits feedback (wants_response=true) → expect ok+id
+  2) Platform VoC center lists same id/type/priority/company
+  3) Admin Save reply → history shows admin_reply_text; APP history matches
+  4) Double-submit same reply → idempotent; tenant B denied
+
+══════════════════════════════════════════════════════════════════
+2 — GLOBAL COMMUNICATION CENTER
+══════════════════════════════════════════════════════════════════
+#662 bridge LIVE — not rebuilt. Active drafts exclude Stripe-owned + forbidden 3-day grace.
+Transport OFF. Agent 4 product templates / Agent 1 billing dates unchanged.
+
+STATUS: LIVE (preview/draft) | OPERATIONAL send=false | COMPLETE=false
+
+══════════════════════════════════════════════════════════════════
+3 — SYSTEMSTATUS
+══════════════════════════════════════════════════════════════════
+Consumes Agent 1 /api/payment-provider-health/overview when available;
+maps Stripe card → fulfillment signal; canonical vs legacy webhook URL retained.
+No credential/endpoint mutation. Direct fulfillment ≠ webhook success.
+
+STATUS: LIVE honesty improved | Stripe OPERATIONAL only if Agent 1 signal proves it
+
+══════════════════════════════════════════════════════════════════
+4 — TCM / SUPPORT
+══════════════════════════════════════════════════════════════════
+#645 preserved. Writer true — not replayed. Paid license/program evidence exists (counts above).
+tcm_messages=0 — authorized E2E write still requires exact YES (no mass send).
+CSP plane untouched. Attachments remain disabled (prior proposal SHA verify before any YES).
+
+STATUS: INTEGRATION_READY for authorized TCM E2E | E2E_VERIFIED=false
+
+══════════════════════════════════════════════════════════════════
+5 — SKILLS / SEO
+══════════════════════════════════════════════════════════════════
+Skills inventory from V16 retained. Agent 2 owns marketplace hide.
+SEO/GA credentials: no new properties; Kompis public chain untouched.
+
+══════════════════════════════════════════════════════════════════
+TESTS
+══════════════════════════════════════════════════════════════════
+PASS tsx reply-notification-contract.test.ts
+PASS tsx payment-health-to-system-status.test.ts
+PASS tsx system-health-contract.test.ts
+
+══════════════════════════════════════════════════════════════════
+PR / MERGE / DEPLOY
+══════════════════════════════════════════════════════════════════
+PR: (fill)
+MERGE_SHA: (fill)
+PRODUCTION_READY: (fill both; ancestry must include MERGE_SHA)
+
+══════════════════════════════════════════════════════════════════
+REMAINING DECISIONS
+══════════════════════════════════════════════════════════════════
+1) YES V18-F2 schema 3107403072… (Agent 2 / coordinated) if columns still absent
+2) YES Agent 3 V17 reply_customer RPC d34f7395… (after or with F2; idempotent columns)
+3) YES TCM E2E one thread (tenant/seller from existing paid program; cleanup plan)
+4) Email transport YES with exact recipient — still OFF
+5) Do NOT reapply F1; do NOT apply superseded V16 8878a263…

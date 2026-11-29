@@ -4676,7 +4676,13 @@
       "updateStatus": "Update status",
       "linkPhase": "Link to phase",
       "notify": "Notify customer",
-      "applying": "Applying…"
+      "applying": "Applying…",
+      "reply": "Reply to customer",
+      "replyPlaceholder": "Write a reply the customer can see in feedback history…",
+      "replySend": "Save reply",
+      "replyUnavailable": "Customer-visible replies are not available in Core yet. Your draft was not saved.",
+      "replyFailed": "The reply could not be saved. Please try again.",
+      "replySaved": "Reply saved for the customer history."
     },
     "filters": {
       "type": "Feedback type",

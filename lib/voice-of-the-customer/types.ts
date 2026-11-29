@@ -146,6 +146,12 @@ export type VocFeedbackCenterLabels = {
     updateStatus: string;
     linkPhase: string;
     notify: string;
+    reply: string;
+    replyPlaceholder: string;
+    replySend: string;
+    replyUnavailable: string;
+    replyFailed: string;
+    replySaved: string;
     applying: string;
   };
   filters: {

@@ -5989,7 +5989,13 @@
       "updateStatus": "Opdater status",
       "linkPhase": "Link til fase",
       "notify": "Underret kunde",
-      "applying": "Anvender…"
+      "applying": "Anvender…",
+      "reply": "Svar til kunde",
+      "replyPlaceholder": "Skriv et svar, kunden kan se i feedbackhistorikken…",
+      "replySend": "Gem svar",
+      "replyUnavailable": "Kundesynlige svar er ikke tilgængelige i Core endnu. Kladde blev ikke gemt.",
+      "replyFailed": "Svaret kunne ikke gemmes. Prøv igen.",
+      "replySaved": "Svaret er gemt i kundens historik."
     },
     "filters": {
       "type": "Feedbacktype",

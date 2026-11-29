@@ -6,7 +6,14 @@ import { AipifyEmptyState } from "@/components/branding";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { createClient } from "@/lib/supabase/client";
 import { buildSystemHealthSnapshot } from "@/lib/platform/system-health-contract";
+import {
+  extractStripeHealthCard,
+  mapStripeCardToFulfillmentSignal,
+  resolveStripeWebhookUrlFromHealth,
+} from "@/lib/platform/payment-health-to-system-status";
+import { parsePaymentProviderHealthCenter } from "@/lib/payment-provider-health";
 import type { PaymentProviderSummary, PlatformMetrics, PlatformServiceStatus } from "@/lib/platform/types";
+import type { StripeFulfillmentHealthSignal } from "@/lib/platform/stripe-webhook-health";
 
 type PlatformSystemStatusPanelProps = {
   labels: {
@@ -95,6 +102,11 @@ function serviceDetail(
 export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStatusPanelProps) {
   const [metrics, setMetrics] = useState<PlatformMetrics | null>(null);
   const [providers, setProviders] = useState<PaymentProviderSummary[]>([]);
+  const [stripeWebhookUrl, setStripeWebhookUrl] = useState(
+    "https://app.aipify.ai/api/webhooks/stripe",
+  );
+  const [stripeFulfillment, setStripeFulfillment] =
+    useState<StripeFulfillmentHealthSignal | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -102,10 +114,26 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
 
     async function load() {
       const supabase = createClient();
-      const [metricsResult, providersResult] = await Promise.all([
+      const [metricsResult, providersResult, healthRes] = await Promise.all([
         supabase.rpc("get_platform_metrics"),
         supabase.rpc("list_platform_payment_providers"),
+        fetch("/api/payment-provider-health/overview", { credentials: "same-origin" }).catch(
+          () => null,
+        ),
       ]);
+
+      let nextWebhookUrl = "https://app.aipify.ai/api/webhooks/stripe";
+      let nextFulfillment: StripeFulfillmentHealthSignal | null = null;
+      if (healthRes?.ok) {
+        try {
+          const center = parsePaymentProviderHealthCenter(await healthRes.json());
+          const card = extractStripeHealthCard(center);
+          nextWebhookUrl = resolveStripeWebhookUrlFromHealth(card);
+          nextFulfillment = mapStripeCardToFulfillmentSignal(card);
+        } catch {
+          // Keep canonical URL + unknown fulfillment — never invent healthy.
+        }
+      }
 
       if (!cancelled) {
         setMetrics(
@@ -118,6 +146,8 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
             ? []
             : (providersResult.data as PaymentProviderSummary[]),
         );
+        setStripeWebhookUrl(nextWebhookUrl);
+        setStripeFulfillment(nextFulfillment);
         setLoading(false);
       }
     }
@@ -134,11 +164,10 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
       buildSystemHealthSnapshot({
         metrics,
         providers,
-        // Canonical destination documented by Agent 1 — fulfillment still unknown without signal.
-        stripeWebhookUrl: "https://app.aipify.ai/api/webhooks/stripe",
-        stripeFulfillment: null,
+        stripeWebhookUrl,
+        stripeFulfillment,
       }),
-    [metrics, providers],
+    [metrics, providers, stripeWebhookUrl, stripeFulfillment],
   );
 
   if (loading) {

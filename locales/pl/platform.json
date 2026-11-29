@@ -4676,7 +4676,13 @@
       "updateStatus": "Aktualizuj status",
       "linkPhase": "Połącz z fazą",
       "notify": "Powiadom klienta",
-      "applying": "Stosowanie…"
+      "applying": "Stosowanie…",
+      "reply": "Odpowiedź dla klienta",
+      "replyPlaceholder": "Napisz odpowiedź widoczną w historii opinii klienta…",
+      "replySend": "Zapisz odpowiedź",
+      "replyUnavailable": "Widoczne dla klienta odpowiedzi nie są jeszcze dostępne w Core. Szkic nie został zapisany.",
+      "replyFailed": "Nie udało się zapisać odpowiedzi. Spróbuj ponownie.",
+      "replySaved": "Odpowiedź zapisano w historii klienta."
     },
     "filters": {
       "type": "Typ opinii",

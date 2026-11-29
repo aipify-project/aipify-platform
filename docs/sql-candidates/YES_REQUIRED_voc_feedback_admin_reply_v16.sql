@@ -1,12 +1,12 @@
--- YES REQUIRED — Voice of the Customer admin reply text + customer-visible status (Production)
--- Target: qbcqoixhrvhnuwphefvw (name Staging separately if desired)
--- Status: NOT APPLIED · requires separate exact owner YES naming this file SHA256
+-- SUPERSEDED — do not apply.
+-- Canonical schema: docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
+--   SHA256 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2 (Agent 2 V18-F2)
+-- Canonical RPC: docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
+-- Kept for audit trail only. Conflicts with V18-F2 column defaults if both applied.
 --
--- Context: Production voc_feedback_submissions has workflow_status but NO reply text column.
--- Agent 2 owns V17-F1 company_id alignment (apply first / independently).
--- This candidate adds reply persistence only — does NOT enable email transport.
--- Does NOT create a parallel support ticket table.
--- In-app notification uses shared system email outbox (suppressed until separate YES).
+-- Original intent: Voice of the Customer admin reply text + customer-visible status (Production)
+-- Target: qbcqoixhrvhnuwphefvw
+-- Status: SUPERSEDED · NOT APPLIED
 
 BEGIN;
 
