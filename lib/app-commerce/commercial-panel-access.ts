@@ -1,5 +1,6 @@
 /**
- * Sales Partner panel gate: CSP partner OR operational tenant_commercial license.
+ * Sales Partner panel gate: operational tenant_commercial license OR CSP/growth partner.
+ * Paid APP owners must never be trapped on the free CSP plane.
  * Fail-closed — never grants from client claims.
  */
 
@@ -19,59 +20,59 @@ export type CommercialPanelAccess =
       userId: string;
       organizationId: string | null;
       maxActiveSellers: number | null;
+      activeSellerCount: number | null;
       licenseLevelKey: string | null;
       /** Commercial program id from Core license snapshot — never invent. */
       programId: string | null;
     };
 
 /**
- * Panel access: existing CSP/growth portal OR active commercial license for tenant.
+ * Prefer operational tenant_commercial when the session org has a live license.
+ * CSP/growth remains available for free Aipify partners without a paid program.
  */
 export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPanelAccess> => {
-  const portal = await resolvePartnersPortalServerAccess();
-  if (portal.kind === "unauthorized") return { kind: "unauthorized" };
-  if (portal.kind === "allowed") {
-    return {
-      kind: "allowed",
-      source: portal.source,
-      userId: portal.userId,
-      organizationId: null,
-      maxActiveSellers: null,
-      licenseLevelKey: null,
-      programId: null,
-    };
-  }
-
   try {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) return { kind: "unauthorized" };
 
     const tenant = await resolveCommerceTenantContext(supabase);
-    if (!tenant?.organizationId) {
-      return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
+    if (tenant?.organizationId) {
+      const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
+      if (commercial.ready && commercial.mayOperate) {
+        return {
+          kind: "allowed",
+          source: "tenant_commercial",
+          userId: user.id,
+          organizationId: tenant.organizationId,
+          maxActiveSellers: commercial.snapshot.maxActiveSellers,
+          activeSellerCount: commercial.snapshot.activeSellerCount,
+          licenseLevelKey: commercial.snapshot.licenseLevelKey,
+          programId: commercial.snapshot.program.programId,
+        };
+      }
+      // Paid license present but not operational — do not fall through to free CSP plane.
+      if (commercial.ready && !commercial.mayOperate) {
+        return { kind: "denied", reason: "commercial_license_not_operational" };
+      }
     }
 
-    const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
-    if (!commercial.ready) {
-      return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
-    }
-    if (!commercial.mayOperate) {
+    const portal = await resolvePartnersPortalServerAccess();
+    if (portal.kind === "unauthorized") return { kind: "unauthorized" };
+    if (portal.kind === "allowed") {
       return {
-        kind: "denied",
-        reason: "commercial_license_not_operational",
+        kind: "allowed",
+        source: portal.source,
+        userId: portal.userId,
+        organizationId: null,
+        maxActiveSellers: null,
+        activeSellerCount: null,
+        licenseLevelKey: null,
+        programId: null,
       };
     }
 
-    return {
-      kind: "allowed",
-      source: "tenant_commercial",
-      userId: user.id,
-      organizationId: tenant.organizationId,
-      maxActiveSellers: commercial.snapshot.maxActiveSellers,
-      licenseLevelKey: commercial.snapshot.licenseLevelKey,
-      programId: commercial.snapshot.program.programId,
-    };
+    return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
   } catch {
     return { kind: "denied", reason: "panel_access_error" };
   }

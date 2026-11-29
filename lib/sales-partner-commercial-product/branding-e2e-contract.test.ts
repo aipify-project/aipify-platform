@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   BRANDING_E2E_ASSERT_LICENSE_SOR_TOKEN,
+  BRANDING_E2E_NO_ROW_ROLLBACK,
   BRANDING_E2E_OWNER_CLICK_STEPS,
   BRANDING_E2E_SCOPE,
   BRANDING_E2E_TESTWRITE_TOKEN,
@@ -14,6 +15,9 @@ assert.equal(BRANDING_E2E_SCOPE.field, "primaryColor");
 assert.match(BRANDING_E2E_SCOPE.testPrimaryColor, /^#[0-9A-Fa-f]{6}$/);
 assert.equal(SALES_PARTNER_BRANDING_WRITES_ACTIVATED, true);
 assert.ok(BRANDING_E2E_OWNER_CLICK_STEPS.length >= 5);
+assert.equal(BRANDING_E2E_NO_ROW_ROLLBACK.originalPersisted, false);
+assert.equal(BRANDING_E2E_NO_ROW_ROLLBACK.originalPrimaryColorDefault, "#7C3AED");
+assert.equal(BRANDING_E2E_NO_ROW_ROLLBACK.testPrimaryColor, "#6366F1");
 
 const blockedLicense = evaluateBrandingE2EReadiness({
   writesEnabled: true,

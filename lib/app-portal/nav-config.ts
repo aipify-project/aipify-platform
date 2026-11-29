@@ -19,6 +19,7 @@ export type AppPortalNavId =
   | "supportTickets"
   | "salesPartnerOverview"
   | "salesPartnerProducts"
+  | "salesPartnerSellers"
   | "salesPartnerCustomers"
   | "salesPartnerCommissions"
   | "salesPartnerAcademy"
@@ -319,6 +320,11 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
     labelKey: "customerApp.portalStructure.nav.salesPartnerProducts",
   },
   {
+    id: "salesPartnerSellers",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerSellers,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerSellers",
+  },
+  {
     id: "salesPartnerCustomers",
     href: FOUNDATION_NAV_BINDINGS.salesPartnerCustomers,
     labelKey: "customerApp.portalStructure.nav.salesPartnerCustomers",
@@ -541,6 +547,9 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
     pathname.startsWith("/app/settings/sales-partner-branding")
   ) {
     return "salesPartnerBranding";
+  }
+  if (pathname.startsWith("/app/sales-partner/sellers")) {
+    return "salesPartnerSellers";
   }
   if (
     pathname.startsWith("/app/sales-partner/customers") ||

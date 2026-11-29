@@ -15,6 +15,7 @@ export type CommercialPageContext =
       licenseActive: true;
       licenseLevelKey: string | null;
       maxActiveSellers: number | null;
+      activeSellerCount: number | null;
       organizationId: string | null;
       programId: string | null;
       labels: Awaited<ReturnType<typeof getSalesPartnerCommercialLabels>>;
@@ -36,6 +37,7 @@ export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageCo
     licenseActive: true,
     licenseLevelKey: access.licenseLevelKey,
     maxActiveSellers: access.maxActiveSellers,
+    activeSellerCount: access.activeSellerCount,
     organizationId: access.organizationId,
     programId: access.programId,
     labels,

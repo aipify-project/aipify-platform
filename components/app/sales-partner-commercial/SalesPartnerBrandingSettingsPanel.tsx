@@ -31,6 +31,7 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   const [persisted, setPersisted] = useState(false);
   const [writesActivated, setWritesActivated] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   async function loadBranding(opts?: { keepSavedNotice?: boolean }) {
     setLoading(true);
@@ -94,6 +95,7 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   }, []);
 
   async function onSave() {
+    if (saving || !writesActivated) return;
     const result = validateSalesPartnerWhiteLabel({
       companyName,
       programName,
@@ -119,33 +121,39 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       return;
     }
 
-    const res = await fetch("/api/app/sales-partner/branding", {
-      method: "PATCH",
-      credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(result.value),
-    });
-    const data = (await res.json().catch(() => null)) as {
-      saved?: boolean;
-      persisted?: boolean;
-      error?: string;
-    } | null;
-
-    if (data?.saved === true && data?.persisted === true) {
-      setPersisted(true);
-      // Re-read authoritative Core snapshot after save.
-      await loadBranding({ keepSavedNotice: true });
-      return;
-    }
-    setPersisted(false);
+    setSaving(true);
     setSavedFlash(false);
-    const reason = data?.error?.trim();
-    setNotice(
-      reason === "branding_writer_not_activated" || !writesActivated
-        ? labels.brandingSaveBlocked
-        : labels.brandingIssues[reason as keyof typeof labels.brandingIssues] ??
-            labels.brandingSaveBlocked,
-    );
+    try {
+      const res = await fetch("/api/app/sales-partner/branding", {
+        method: "PATCH",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(result.value),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        saved?: boolean;
+        persisted?: boolean;
+        error?: string;
+      } | null;
+
+      if (data?.saved === true && data?.persisted === true) {
+        setPersisted(true);
+        // Re-read authoritative Core snapshot after save — never trust client body alone.
+        await loadBranding({ keepSavedNotice: true });
+        return;
+      }
+      setPersisted(false);
+      setSavedFlash(false);
+      const reason = data?.error?.trim();
+      setNotice(
+        reason === "branding_writer_not_activated" || !writesActivated
+          ? labels.brandingSaveBlocked
+          : labels.brandingIssues[reason as keyof typeof labels.brandingIssues] ??
+              labels.brandingSaveBlocked,
+      );
+    } finally {
+      setSaving(false);
+    }
   }
 
   if (loading) {
@@ -290,14 +298,17 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
         <button
           type="button"
           onClick={() => void onSave()}
-          className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
+          disabled={saving || !writesActivated}
+          aria-busy={saving}
+          className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
         >
           {labels.save}
         </button>
         <button
           type="button"
           onClick={() => void loadBranding()}
-          className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 text-sm font-semibold"
+          disabled={saving || loading}
+          className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
         >
           {labels.retry}
         </button>

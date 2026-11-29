@@ -196,7 +196,8 @@
         "materials": "Materiales de marketing",
         "messages": "Mensajes a vendedores",
         "academy": "Academy",
-        "email_templates": "Plantillas de correo"
+        "email_templates": "Plantillas de correo",
+        "customers": "Mis clientes"
       },
       "surfaceBodies": {
         "onboarding": "Lista tras confirmar la licencia: nunca se marca completa sin Core.",
@@ -208,7 +209,8 @@
         "materials": "Materiales de marketing aprobados para vendedores.",
         "messages": "Comunicación de vendedores vía Aipify Core (Agent 3).",
         "academy": "Formación y ayuda para el programa de vendedores.",
-        "email_templates": "Mensajes del producto: Stripe gestiona los recibos de pago."
+        "email_templates": "Mensajes del producto: Stripe gestiona los recibos de pago.",
+        "customers": "Leads y clientes de tu programa de vendedores — nunca cifras inventadas."
       }
     },
     "commission": {
@@ -224,6 +226,19 @@
         "percent_blocked": "La liquidación porcentual permanece bloqueada hasta que Core la active.",
         "payout_manual": "Los pagos son manuales: nunca una transferencia bancaria automática desde esta pantalla."
       }
+    },
+    "sellers": {
+      "title": "Vendedores",
+      "subtitle": "Administra vendedores del programa de tu empresa dentro de la capacidad licenciada. Cero vendedores es un estado inicial válido.",
+      "activeLabel": "Vendedores activos",
+      "availableLabel": "Plazas disponibles",
+      "statusEmpty": "Sin vendedores aún",
+      "statusActive": "Vendedores activos",
+      "emptyTitle": "Sin vendedores aún",
+      "emptyBody": "Invita vendedores cuando la entrega de invitaciones esté disponible para tu organización. La capacidad proviene de tu licencia Sales Partner confirmada.",
+      "listTitle": "Lista de vendedores",
+      "inviteCta": "Invitar vendedor",
+      "inviteBlocked": "Las invitaciones de vendedores se abren cuando la entrega de invitaciones de Core está autorizada para tu organización. La capacidad y los recuentos de arriba son datos en vivo de Core."
     }
   }
 }

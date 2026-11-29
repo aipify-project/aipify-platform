@@ -12,6 +12,7 @@ type Props = {
   licenseActive: boolean;
   licenseLevelKey: string | null;
   maxActiveSellers: number | null;
+  activeSellerCount?: number | null;
   organizationId: string | null;
 };
 
@@ -20,8 +21,10 @@ export function SalesPartnerCommercialDashboard({
   licenseActive,
   licenseLevelKey,
   maxActiveSellers,
+  activeSellerCount = null,
 }: Props) {
   const surfaces = listAdminCommercialSurfaces().filter((s) => s.id !== "overview");
+  const active = typeof activeSellerCount === "number" ? activeSellerCount : null;
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
@@ -44,7 +47,9 @@ export function SalesPartnerCommercialDashboard({
           ) : null}
           {typeof maxActiveSellers === "number" ? (
             <span className="text-sm text-[color:var(--aipify-text-muted)]">
-              {labels.opsCapacityLabel}: {maxActiveSellers} {labels.seatsLabel}
+              {labels.opsCapacityLabel}:{" "}
+              {active != null ? `${active}/` : ""}
+              {maxActiveSellers} {labels.seatsLabel}
             </span>
           ) : null}
         </div>
