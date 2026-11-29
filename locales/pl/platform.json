@@ -4596,7 +4596,14 @@
     "actionError": "Nie udało się wykonać działania. Nic nie zostało zmienione. Spróbuj ponownie.",
     "recipientPreviewLabel": "Podgląd odbiorców",
     "recipientPreviewUnavailable": "Liczba odbiorców nie jest jeszcze potwierdzona. Nic nie jest wymyślane.",
-    "recipientPreviewCount": "{count} unikalnych odbiorców (tylko portal, e-mail wyłączony)"
+    "recipientPreviewCount": "{count} unikalnych odbiorców (tylko portal, e-mail wyłączony)",
+    "deliveryStateLabel": "Status dostarczenia",
+    "deliveryStates": {
+      "recorded": "Zarejestrowano",
+      "delivered": "Dostarczono",
+      "read": "Przeczytano",
+      "unknown": "Nieznany"
+    }
   },
   "voiceOfCustomer": {
     "title": "Centrum Opinii Klientów",

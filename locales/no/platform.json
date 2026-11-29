@@ -6378,7 +6378,14 @@
     "actionError": "Handlingen kunne ikke fullføres. Ingenting er endret. Prøv igjen.",
     "recipientPreviewLabel": "Mottakerforhåndsvisning",
     "recipientPreviewUnavailable": "Mottakerantall er ikke bekreftet ennå. Ingenting er oppdiktet.",
-    "recipientPreviewCount": "{count} unike mottakere (kun portal, e-post av)"
+    "recipientPreviewCount": "{count} unike mottakere (kun portal, e-post av)",
+    "deliveryStateLabel": "Leveringsstatus",
+    "deliveryStates": {
+      "recorded": "Registrert",
+      "delivered": "Levert",
+      "read": "Lest",
+      "unknown": "Ukjent"
+    }
   },
   "revenueOperations": {
     "title": "Revenue Operations",

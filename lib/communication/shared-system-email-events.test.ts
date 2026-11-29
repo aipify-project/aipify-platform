@@ -10,6 +10,8 @@ import {
 
 assert.deepEqual([...SHARED_SYSTEM_EMAIL_EVENTS], [
   "support_public_reply",
+  "support_customer_reply",
+  "support_new_request",
   "seller_message_received",
   "seller_announcement_published",
 ]);

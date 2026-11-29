@@ -19,3 +19,8 @@ export function parseAnnouncementDeliveryState(raw: unknown): AnnouncementDelive
     ? (value as AnnouncementDeliveryState)
     : "unknown";
 }
+
+/** Recorded is persistence only — never treat as delivered or read. */
+export function isAnnouncementDelivered(state: AnnouncementDeliveryState): boolean {
+  return state === "delivered" || state === "read";
+}

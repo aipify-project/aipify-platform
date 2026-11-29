@@ -90,6 +90,11 @@ function nonEmptyStringOrNull(value: unknown): string | null {
   return trimmed ? trimmed : null;
 }
 
+function asProvenCount(value: unknown): number | null {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return null;
+  return Math.floor(value);
+}
+
 /**
  * Normalises one raw RPC list row. Identity enrichment fields are copied only when Core
  * returns a non-empty string; otherwise they are null — nothing is derived or invented.
@@ -153,6 +158,8 @@ export type PlatformSupportTicketsCountsOk = {
     open: number;
     waiting: number;
     resolved_or_closed: number;
+    waiting_for_aipify: number | null;
+    needs_attention: number | null;
   };
 };
 
@@ -537,6 +544,14 @@ export async function getPlatformSupportTicketCounts(
       ? (row.counts as Record<string, unknown>)
       : {};
 
+  const total = asProvenCount(counts.total);
+  const open = asProvenCount(counts.open);
+  const waiting = asProvenCount(counts.waiting);
+  const resolved = asProvenCount(counts.resolved_or_closed);
+  if (total === null || open === null || waiting === null || resolved === null) {
+    return deny("unknown", "Unable to load support ticket counts.");
+  }
+
   return {
     ok: true,
     live: true,
@@ -546,10 +561,12 @@ export async function getPlatformSupportTicketCounts(
         ? row.privacy_note
         : "Counts are APP ticket SoT only.",
     counts: {
-      total: Number(counts.total) || 0,
-      open: Number(counts.open) || 0,
-      waiting: Number(counts.waiting) || 0,
-      resolved_or_closed: Number(counts.resolved_or_closed) || 0,
+      total,
+      open,
+      waiting,
+      resolved_or_closed: resolved,
+      waiting_for_aipify: asProvenCount(counts.waiting_for_aipify),
+      needs_attention: asProvenCount(counts.needs_attention),
     },
   };
 }

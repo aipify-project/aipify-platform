@@ -45,7 +45,7 @@ function parseItem(raw: unknown): SupportRequestItem {
     related_module_label: str(d.related_module_label) || undefined,
     channel: str(d.channel) || undefined,
     resolved_at: str(d.resolved_at) || undefined,
-    attachments: Array.isArray(d.attachments) ? d.attachments : [],
+    attachments: [],
     last_message_excerpt: str(d.last_message_excerpt) || undefined,
     last_message_author: str(d.last_message_author) || undefined,
     // Defense in depth — drop even if a leaky Core payload still includes keys.

@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { parseSupportRequestDetail } from "@/lib/app-portal/support-requests";
+import { assertCustomerReplyAllowed } from "@/lib/platform-portal/support-center/closed-ticket-customer-reply";
 import { createClient } from "@/lib/supabase/server";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -27,6 +29,22 @@ export async function POST(request: Request, context: RouteContext) {
     const body = typeof payload.body === "string" ? payload.body.trim() : "";
     if (body.length < 1 || body.length > 5000) {
       return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+    }
+
+    const existing = await supabase.rpc("get_app_portal_support_request", { p_id: id });
+    if (existing.error) {
+      return NextResponse.json({ error: existing.error.message }, { status: 400 });
+    }
+    const detail = parseSupportRequestDetail(existing.data);
+    if (!detail.found) {
+      return NextResponse.json({ error: "not_found" }, { status: 404 });
+    }
+    const closed = assertCustomerReplyAllowed(detail.request?.status);
+    if (!closed.ok) {
+      return NextResponse.json(
+        { error: closed.error, requires_reopen: true },
+        { status: 409 },
+      );
     }
 
     const { data, error } = await supabase.rpc("reply_app_portal_support_request", {

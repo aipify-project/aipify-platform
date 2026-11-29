@@ -24,6 +24,13 @@ const withRows = parseGlobalAnnouncementCenter({
 assert.ok(withRows);
 assert.equal(withRows.overview.delivery_success_rate, 92);
 assert.equal(withRows.announcements[0]?.analytics?.delivery_success_rate, null);
+assert.equal(withRows.announcements[0]?.delivery_state, "unknown");
+assert.equal(
+  parseGlobalAnnouncementCenter({
+    announcements: [{ id: "a2", delivery_state: "recorded" }],
+  })?.announcements[0]?.delivery_state,
+  "recorded",
+);
 assert.equal(withRows.analytics_summary[0]?.delivery_success_rate, null);
 
 console.log("global-announcements parse.test.ts: ok");

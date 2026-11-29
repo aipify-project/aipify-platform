@@ -4596,7 +4596,14 @@
     "actionError": "Åtgärden kunde inte slutföras. Inget har ändrats. Försök igen.",
     "recipientPreviewLabel": "Mottagarförhandsgranskning",
     "recipientPreviewUnavailable": "Mottagarantalet är inte bevisat ännu. Inget hittas på.",
-    "recipientPreviewCount": "{count} unika mottagare (endast portal, e-post av)"
+    "recipientPreviewCount": "{count} unika mottagare (endast portal, e-post av)",
+    "deliveryStateLabel": "Leveransstatus",
+    "deliveryStates": {
+      "recorded": "Registrerad",
+      "delivered": "Levererad",
+      "read": "Läst",
+      "unknown": "Okänd"
+    }
   },
   "voiceOfCustomer": {
     "title": "Kundfeedbackcenter",
