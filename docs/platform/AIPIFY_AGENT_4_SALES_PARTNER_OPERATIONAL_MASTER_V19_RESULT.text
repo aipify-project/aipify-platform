@@ -1,41 +1,43 @@
 AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_MASTER_V19_RESULT
 Agent 4 | 2026-11-29 | aipify-project/aipify-platform
 Worktree: wt-agent4-sp-operational-v19-20261129
-Baseline origin/main: c03e1368a299ac8c3f1b39525726b44457fd4bf9 (#659 pins; includes #656 9a99578a5)
+Baseline origin/main at start: c03e1368a299ac8c3f1b39525726b44457fd4bf9 (#659 pins; includes #656 9a99578a5)
 
 ================================================================
 STATUS BY CAPABILITY
 ================================================================
 Branding foundation / DB gate / APP writer: LIVE (V18 — not reapplied)
-Branding E2E testwrite: E2E_BLOCKED (YES received; missing Core commercial license/program + owner session)
-Branding UI a11y/color pickers: CODE_READY → LIVE with this PR
-Commercial license/nav/dashboard E2E: BLOCKED on Agent 1 entitlement (programs=0 licenses=0 modules_on=0)
+Branding E2E testwrite: E2E_BLOCKED (YES received; see inventory below)
+Branding UI a11y/color pickers: LIVE (included in #661 → Production tip containing d5418c5d8)
+Commercial license/nav/dashboard E2E: BLOCKED — paid program/license present; tenant_modules sales_partner_commercial still off; owner session unavailable to Agent 4
 MM catalog read: LIVE · writes/storage/embed: fail-closed (decision pack ready)
-Product-agnostic communication model: CODE_READY (transport false)
+Product-agnostic communication model: LIVE code (transport false)
 Kompis plans page: retained; payment_grace_3_days marked legacySupersededBy (not deleted)
 Legal drafts: draft-marked · not published
 Email send: fail-closed · invoice_receipt still Stripe-owned blocked
 COMPLETE: no
 
-Overall: CODE_READY yes · INTEGRATION_READY partial · LIVE branding infra · OPERATIONAL no · E2E_VERIFIED no · COMPLETE no
+Overall: CODE_READY yes · INTEGRATION_READY partial · LIVE branding infra + V19 ordinary code · OPERATIONAL no · E2E_VERIFIED no · COMPLETE no
 
 ================================================================
 E2E_BLOCKED DETAIL (YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE)
 ================================================================
 Token received. Exact scope from V18 pack: one harmless primaryColor + reload + restore.
-Production verification (qbcqoixhrvhnuwphefvw):
-- writes_enabled=true (unchanged)
-- branding_rows=0 audit_rows=0
-- sales_partner_programs=0
-- sales_partner_program_licenses=0
+Production verification recount (qbcqoixhrvhnuwphefvw) at RESULT pin:
+- writes_enabled=true (unchanged; no reapply)
+- branding_rows=0 · audit_rows=0
+- sales_partner_programs=1 (kind=tenant_commercial, active=true, program_key=tenant_sales_partner_program)
+- sales_partner_program_licenses=1 (status=active, license_level_key=starter, source=paid_subscription, max_active_sellers=10, not expired)
 - tenant_modules sales_partner_commercial enabled+licensed=0
-No authorized APP owner session available without auth bypass (forbidden).
-No Production upsert executed. No license seeded.
+Upsert hard-requires is_tenant_module_enabled(org, 'sales_partner_commercial') — would raise tenant_commercial license inactive.
+Branding RPC program_key remains tenant_commercial (separate from sales_partner_programs.program_key text).
+No authorized APP owner/admin session available to Agent 4 without auth bypass (forbidden).
+No Production upsert executed. No license/module seeded. No service_role forged write.
 Contract: lib/sales-partner-commercial-product/branding-e2e-contract.ts
-Next: Agent 1 Core entitlement for TENANT + owner session; then same-scope testwrite.
+Next (Agent 1): enable sales_partner_commercial tenant_modules for the paid TENANT (no free license). Then owner session + same-scope testwrite.
 
 ================================================================
-ORDINARY V19 CODE
+ORDINARY V19 CODE (merged #661)
 ================================================================
 - Branding E2E readiness contract + unit tests
 - Color picker + aria-live save status on branding panel
@@ -46,15 +48,49 @@ ORDINARY V19 CODE
 - YES pack V19
 
 ================================================================
+TESTS EXECUTED (this pin)
+================================================================
+npx tsx lib/sales-partner-commercial-product/branding-e2e-contract.test.ts — pass
+npx tsx lib/product-communication/agnostic-template-model.test.ts — pass
+npx tsx lib/sales-partner-commercial-product/branding-write-gate.contract.test.ts — pass
+Production Core read-only inventory — pass (no writes)
+No Production testwrite · No email · No MM activation · No Staging login
+
+================================================================
+ALREADY INSTALLED (do not reapply)
+================================================================
+Production branding foundation SHA f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+  ledger 20261129174154 / canonical 20261129190000
+Production DB gate ON SHA a4033854d6ceb99640ae9f56f65437b20f8e58b2d174a4adb40e879336c3cfd8
+  ledger 20261129182203 · writes_enabled=true
+APP writer SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true (#656 → 9a99578a5)
+MM schema/storage Production ledger 20261129002137 / 20261129002438
+Staging branding gate remains false
+
+================================================================
 GUARDS
 ================================================================
 NO SUBAGENTS · No #584 · Kompis public chain untouched · No V18 reapply
 No Production branding write · No MM/email/legal activation · No payment replay
 
 ================================================================
-PR / DEPLOY (filled after merge)
+PR / DEPLOY
 ================================================================
-PR:
-Merge SHA:
-Production aipify-platform:
-Production aipify-platform-iz5z:
+PR: https://github.com/aipify-project/aipify-platform/pull/661
+Merge SHA: d5418c5d88d9702f4b3e0de7e3b0fa9fd5a24cea
+Production tip containing V19 (aliases READY at pin):
+  aipify-platform READY dpl_5Yso7PvM8dbf2qVmZDt9natz2NX1
+    SHA 2e1309d0d1c4cc7fe3bb085d7ab6c2f48b55c905 (ancestor includes d5418c5d8)
+    aliases include app.aipify.ai
+  aipify-platform-iz5z READY dpl_43gdzAShPusnqFJ6Qctzg31bCYof
+    SHA 2e1309d0d1c4cc7fe3bb085d7ab6c2f48b55c905 (ancestor includes d5418c5d8)
+    aliases include aipify.ai / www.aipify.ai
+Note: later main tips (e.g. #662/#663) were BUILDING/QUEUED at pin time; V19 already LIVE via tip above.
+Direct d5418c5d8 deploys were CANCELED as superseded by tip containing the same commit.
+
+================================================================
+NEXT ACTIONS / OWNERS
+================================================================
+Agent 1: sync sales_partner_commercial tenant_modules for paid TENANT; confirm owner can open APP branding
+Agent 4: retry YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE when module_on + owner session exist (same one-field scope)
+Owner YES still required for: MM writes/storage/embed, PoA attribution persistence, email send, legal publish, branding gate rollback

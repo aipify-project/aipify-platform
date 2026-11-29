@@ -15,17 +15,19 @@ RECEIVED THIS TURN — OUTCOME
 ================================================================
 YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE
 Requested scope: one harmless primaryColor change + reload + restore
-RESULT: E2E_BLOCKED — Production inventory at verification time:
-  sales_partner_programs=0
-  sales_partner_program_licenses=0
+RESULT: E2E_BLOCKED
+Production recount at RESULT pin (qbcqoixhrvhnuwphefvw):
+  sales_partner_programs=1 (active tenant_commercial / starter paid_subscription / max_sellers=10)
+  sales_partner_program_licenses=1 (active, not expired)
   tenant_modules sales_partner_commercial enabled+licensed=0
-  branding_rows=0 · audit_rows=0
+  branding_rows=0 · audit_rows=0 · writes_enabled=true
+Upsert requires is_tenant_module_enabled(..., 'sales_partner_commercial') — currently false.
 No authorized owner session available to Agent 4 without auth bypass.
-No Production write executed (no license seed, no forged session).
-Retry when Agent 1 Core entitlement exists + owner session; same token scope still applies unless superseded.
+No Production write executed (no module seed, no forged session).
+Retry when Agent 1 enables tenant_modules for the paid TENANT + owner session; same token scope still applies unless superseded.
 
 ================================================================
-STILL GATED
+STILL GATED (exact tokens from V18 packs — do not invent)
 ================================================================
 MM (order + detail: docs/platform/AGENT_4_V19_MM_ACTIVATION_DECISION_PACK.text):
 YES_AGENT4_V18_MM_WRITES_ON
@@ -47,4 +49,4 @@ YES_AGENT4_V19_PRODUCTION_BRANDING_APP_WRITER_OFF
 ================================================================
 NOT IN SCOPE
 ================================================================
-#584 · Kompis public chain · license seed · payment replay · foundation reapply
+#584 · Kompis public chain · license/module seed by Agent 4 · payment replay · foundation reapply
