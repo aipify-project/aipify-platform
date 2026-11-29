@@ -1,3 +1,4 @@
+import type { Locale } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import type { Translator } from "@/lib/i18n/translate";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -110,7 +111,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
 }
 
 export async function getSalesPartnerCommercialLabels(
-  locale: string,
+  locale: Locale,
 ): Promise<SalesPartnerCommercialLabels> {
   const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
   return buildSalesPartnerCommercialLabels(createTranslator(dict));

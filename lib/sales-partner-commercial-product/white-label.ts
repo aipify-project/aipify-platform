@@ -93,7 +93,9 @@ export function defaultSalesPartnerWhiteLabel(
 }
 
 export function validateSalesPartnerWhiteLabel(
-  input: Partial<SalesPartnerWhiteLabelBranding> & {
+  input: Partial<Omit<SalesPartnerWhiteLabelBranding, "allowRemoveVendorAttribution">> & {
+    /** Tenants may attempt true — always rejected; output remains false. */
+    allowRemoveVendorAttribution?: boolean;
     logoByteLength?: number;
     logoMime?: string | null;
     domainVerified?: boolean;
