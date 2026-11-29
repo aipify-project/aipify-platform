@@ -1,0 +1,31 @@
+AGENT 4 → AGENT 1 — V20 FULFILLMENT DEPENDENCY (no apply by Agent 4)
+
+Invariant (code): paid commercial entitlement SoR is
+  sales_partner_program_licenses + sales_partner_programs
+Activation RPC: activate_sales_partner_commercial_license_from_payment
+tenant_modules.sales_partner_commercial is OPTIONAL menu projection only.
+Module alone must never grant access.
+
+Observed Production inconsistency (qbcqoixhrvhnuwphefvw):
+  programs=1 licenses=1 active starter paid_subscription max_sellers=10
+  tenant_modules sales_partner_commercial enabled+licensed=0
+  Branding write assert STILL checks is_tenant_module_enabled alone → false negative for paid tenant
+
+Agent 4 ships (ordinary code + YES pack):
+  YES_AGENT4_V20_BRANDING_ASSERT_LICENSE_SOR
+  File: docs/platform/sql-candidates/sales_partner_branding_assert_license_sor_v1.sql
+  SHA256: 042c2cbbde4e9250adee2f938839854e8671118da8fc89be30f51e47534bac69
+  Effect: branding assert uses license SoR; does not insert modules/licenses
+
+Agent 1 owned (separate YES — Agent 4 does not apply):
+  1) Repair activate_sales_partner_commercial_license_from_payment to idempotently
+     project tenant_modules (module_key=sales_partner_commercial, enabled+licensed+status)
+     for ALL future paid activations — without free grants.
+  2) Reconcile the EXISTING paid tenant under exact owner YES (one org, idempotent),
+     OR accept branding SoR fix alone if menu already uses license-nav-access.
+  3) Do not create another payment, replay webhook, refund, or seed free license.
+
+APP consumers already use resolveSalesPartnerNavAccess / resolveCommercialPanelAccess
+(license SoR). Menu capability does not require tenant_modules for Sales Partner.
+
+No Agent 4 Production write until branding assert YES + owner session E2E.

@@ -56,6 +56,12 @@
         "message": "Це панель продавця Certified Aipify Sales Partner. Увійдіть обліковим записом, який ви використали для заявки, або спочатку подайте партнерську заявку.",
         "primaryLabel": "Подати заявку Certified Sales Partner",
         "secondaryLabel": "Повернутися до огляду"
+      },
+      "commercial_license_required": {
+        "title": "Потрібна ліцензія Sales Partner",
+        "message": "Ця область для організацій з активною комерційною ліцензією Sales Partner. Відкрийте магазин Sales Partner, щоб переглянути плани, або поверніться до робочого простору, якщо ліцензія ще активується.",
+        "primaryLabel": "Переглянути плани Sales Partner",
+        "secondaryLabel": "Повернутися до панелі"
       }
     }
   }

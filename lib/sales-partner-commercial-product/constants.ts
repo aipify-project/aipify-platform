@@ -94,6 +94,16 @@ export const SALES_PARTNER_BRANDING_PRODUCTION_DB_GATE_ON_SHA256 =
 /** MCP ledger from YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON apply. */
 export const SALES_PARTNER_BRANDING_PRODUCTION_DB_GATE_ON_LEDGER = "20261129182203" as const;
 
+/**
+ * Align branding write assert with license SoR (not tenant_modules alone).
+ * Token: YES_AGENT4_V20_BRANDING_ASSERT_LICENSE_SOR — do not apply without exact YES.
+ */
+export const SALES_PARTNER_BRANDING_ASSERT_LICENSE_SOR_SQL_PATH =
+  "docs/platform/sql-candidates/sales_partner_branding_assert_license_sor_v1.sql" as const;
+
+export const SALES_PARTNER_BRANDING_ASSERT_LICENSE_SOR_SHA256 =
+  "042c2cbbde4e9250adee2f938839854e8671118da8fc89be30f51e47534bac69" as const;
+
 export const STAGING_CUSTOMER_NUMBER_MIN_SQL_PATH =
   "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql" as const;
 

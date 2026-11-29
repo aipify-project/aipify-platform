@@ -56,6 +56,12 @@
         "message": "To panel sprzedawcy Certified Aipify Sales Partner. Zaloguj się kontem użytym we wniosku lub najpierw złóż wniosek partnerski.",
         "primaryLabel": "Złóż wniosek Certified Sales Partner",
         "secondaryLabel": "Wróć do pulpitu"
+      },
+      "commercial_license_required": {
+        "title": "Wymagana licencja Sales Partner",
+        "message": "Ten obszar jest przeznaczony dla organizacji z aktywną komercyjną licencją Sales Partner. Otwórz sklep Sales Partner, aby zobaczyć plany, lub wróć do przestrzeni roboczej, jeśli licencja jest nadal aktywowana.",
+        "primaryLabel": "Zobacz plany Sales Partner",
+        "secondaryLabel": "Wróć do pulpitu"
       }
     }
   }

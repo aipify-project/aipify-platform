@@ -1,0 +1,49 @@
+AGENT 4 — V20 CONSOLIDATED YES PACK
+Do not apply until the named token is received.
+
+================================================================
+ALREADY APPLIED (do not reapply)
+================================================================
+Production branding foundation f0f802f2… · 20261129174154 / 20261129190000
+Production DB gate ON a4033854… · ledger 20261129182203 · writes_enabled=true
+APP writer SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true (#656)
+MM schema/storage 20261129002137 / 20261129002438
+Staging branding gate remains false
+
+================================================================
+NEW THIS TURN — REQUIRES EXACT YES
+================================================================
+1) YES_AGENT4_V20_BRANDING_ASSERT_LICENSE_SOR
+   File: docs/platform/sql-candidates/sales_partner_branding_assert_license_sor_v1.sql
+   SHA256: 042c2cbbde4e9250adee2f938839854e8671118da8fc89be30f51e47534bac69
+   Env: Production qbcqoixhrvhnuwphefvw (optional Staging mirror after proof)
+   Preflight: writes_enabled=true; APP writer true; paid license may exist without module row
+   Effect: _sp_branding_assert_write_actor uses license SoR; CSP deny retained; no inserts
+   Blast: branding upsert authz only
+   Rollback: restore prior assert body (emergency YES) OR Agent 1 module projection
+   Test after: negative module-alone; positive paid license; CSP deny; then E2E token below
+
+2) YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE (still valid; after (1) + owner session)
+   Scope: one primaryColor #6366F1 → readback → restore original → audit
+   Owner click steps: BRANDING_E2E_OWNER_CLICK_STEPS
+   Forbidden: auth bypass, license/module seed, multi-field edits
+
+================================================================
+STILL GATED (unchanged tokens)
+================================================================
+YES_AGENT4_V18_MM_WRITES_ON
+YES_AGENT4_V18_MM_STORAGE_ON
+YES_AGENT4_V18_MM_PUBLIC_EMBED_ON
+YES_AGENT4_V18_POA_ATTRIBUTION_PERSISTENCE_ON
+YES_AGENT4_V18_EMAIL_STAGING_SEND recipient=<owner_approved>
+YES_AGENT4_V18_EMAIL_PRODUCTION_SEND recipient=<owner_approved>
+YES_AGENT4_V19_LEGAL_PUBLISH / YES_AGENT4_V20_LEGAL_PUBLISH
+
+Agent 1 owned (not Agent 4 apply):
+  Fulfillment RPC tenant_modules projection + existing paid TENANT reconcile
+  See AGENT_4_V20_AGENT1_FULFILLMENT_DEPENDENCY.text
+
+================================================================
+NOT IN SCOPE
+================================================================
+#584 · Kompis public chain · free license · payment replay · foundation/gate reapply

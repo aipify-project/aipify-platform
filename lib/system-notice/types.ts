@@ -4,6 +4,7 @@ export type SystemNoticeStatus =
   | "unauthorized_panel"
   | "growth_partner_required"
   | "csp_partner_required"
+  | "commercial_license_required"
   | "business_pack_required"
   | "professional_plan_required"
   | "enterprise_access_required"

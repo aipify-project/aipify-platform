@@ -160,6 +160,12 @@
         "message": "Dette er Selgerpanelet for Certified Aipify Sales Partner. Logg inn med kontoen du brukte i søknaden, eller send inn en partnersøknad først.",
         "primaryLabel": "Søk som Certified Sales Partner",
         "secondaryLabel": "Tilbake til oversikten"
+      },
+      "commercial_license_required": {
+        "title": "Sales Partner-lisens kreves",
+        "message": "Dette området er for organisasjoner med aktiv Sales Partner kommersiell lisens. Åpne Sales Partner-butikken for å se planer, eller gå tilbake til arbeidsområdet hvis lisensen fortsatt aktiveres.",
+        "primaryLabel": "Se Sales Partner-planer",
+        "secondaryLabel": "Tilbake til oversikten"
       }
     },
     "applyCertifiedSalesPartner": "Søk som Certified Sales Partner"
