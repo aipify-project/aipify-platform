@@ -4,7 +4,7 @@ Status: CODE_READY (APP) · PR OPEN · not COMPLETE · not E2E_VERIFIED
 Feature owner: CUSTOMER APP
 PR: https://github.com/aipify-project/aipify-platform/pull/586
 Branch: agent/kompis-design-pack-protected-runtime-master-v6-20261129
-HEAD: ec8de119b
+HEAD: d745fd9ea
 Baseline: origin/main @ d05cca431
 
 ## Delivered (this PR)
