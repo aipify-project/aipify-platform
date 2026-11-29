@@ -25,6 +25,11 @@ export const AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_EVENTS = [
   "customer.subscription.deleted",
 ] as const;
 
+export type SaasStripeDeliveryEvidenceState =
+  | "native_delivery_unverified"
+  | "operator_signed_processing_verified"
+  | "configuration_present";
+
 export type SaasStripeWebhookAlignment = {
   canonicalLiveUrl: typeof AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_URL;
   legacyProvidersUiUrl: typeof AIPIFY_LEGACY_PAYMENT_PROVIDERS_STRIPE_WEBHOOK_URL;
@@ -32,6 +37,14 @@ export type SaasStripeWebhookAlignment = {
   apiVersion: typeof AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_API_VERSION;
   events: typeof AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_EVENTS;
   dualDestinationAllowedWithoutYes: false;
+  /** Distinct from operator-signed commerce-ops replay — native Stripe→destination not yet observed. */
+  deliveryEvidence: {
+    configuration: "present";
+    operatorSignedProcessing: "verified_v20";
+    nativeStripeToDestination: "pending";
+    invoiceEventNativeDelivery: "pending";
+    state: SaasStripeDeliveryEvidenceState;
+  };
   note: string;
 };
 
@@ -43,8 +56,15 @@ export function getSaasStripeWebhookAlignment(): SaasStripeWebhookAlignment {
     apiVersion: AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_API_VERSION,
     events: AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_EVENTS,
     dualDestinationAllowedWithoutYes: false,
+    deliveryEvidence: {
+      configuration: "present",
+      operatorSignedProcessing: "verified_v20",
+      nativeStripeToDestination: "pending",
+      invoiceEventNativeDelivery: "pending",
+      state: "native_delivery_unverified",
+    },
     note:
-      "SaaS APP fulfillment uses app.aipify.ai destination we_1UhE4d…. Legacy api.aipify.ai / aipify.tech remain untouched — do not dual-register SaaS fulfillment without YES.",
+      "SaaS APP destination we_1UhE4d… is configured. Operator-signed processing verified (V20). Native Stripe→destination delivery still pending. Legacy api.aipify.ai / aipify.tech untouched — do not dual-register or delete without YES. Do not show All systems operational for commerce while native delivery and invoice reconcile remain open.",
   };
 }
 

@@ -76,6 +76,7 @@ export type CommerceCheckoutResult =
         | "offer_not_found"
         | "offer_not_purchasable"
         | "active_subscription_exists"
+        | "active_commercial_license_exists"
         | "tenant_unresolved"
         | "purchase_not_authorized"
         | "stripe_live_required"

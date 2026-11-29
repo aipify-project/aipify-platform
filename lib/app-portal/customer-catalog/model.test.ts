@@ -194,7 +194,23 @@ assert.equal(
 );
 
 const salesPartnerLicensed = buildCustomerCatalog({
-  billing: null,
+  billing: {
+    catalog_products: [
+      {
+        id: "sales_partner_commercial",
+        category: "sales_growth",
+        name: "Sales Partner",
+        published: true,
+        price_status: "published",
+        monthly: {
+          offer_id: "sales_partner_commercial_starter_month_nok",
+          price_status: "published",
+          amount: 499,
+          currency: "NOK",
+        },
+      },
+    ],
+  },
   access: {
     webKind: "no_module",
     webPlan: null,
@@ -202,6 +218,7 @@ const salesPartnerLicensed = buildCustomerCatalog({
     salesPartnerCommercial: "licensed",
   },
   billingUnavailable: false,
+  commerceCheckoutEnabled: true,
 });
 const spCard = salesPartnerLicensed.products.find((product) => product.id === "sales_partner");
 assert.equal(spCard?.state, "active");
