@@ -54,7 +54,9 @@ export function SalesPartnerOnboardingPanel({ labels, licenseActive = false }: P
             >
               <div>
                 <p className="text-sm font-semibold">{title}</p>
-                {step.href && step.status === "available" ? (
+                {step.href &&
+                (step.status === "available" ||
+                  step.status === "blocked_until_branding_writer") ? (
                   <Link href={step.href} className="mt-1 inline-block text-sm font-medium underline">
                     {labels.onboardingOpen}
                   </Link>

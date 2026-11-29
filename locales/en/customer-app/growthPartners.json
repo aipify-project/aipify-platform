@@ -552,7 +552,17 @@
       "licenseActive": "An active Sales Partner license is confirmed for this workspace.",
       "licenseUnavailable": "License status is unavailable until Core entitlement is connected.",
       "adminTitle": "Company administration",
-      "sellerTitle": "Seller portal"
+      "sellerTitle": "Seller portal",
+      "features": {
+        "seller_portal": "Seller portal",
+        "admin_capacity": "Admin capacity controls",
+        "white_label_branding": "White-label branding",
+        "standard_email_library": "Standard email library",
+        "marketing_materials": "Marketing materials",
+        "checkout_purchase": "In-app purchase",
+        "live_email_send": "Live email delivery",
+        "seller_broadcast": "Seller announcements"
+      }
     },
     "status": {
       "available": "Available",

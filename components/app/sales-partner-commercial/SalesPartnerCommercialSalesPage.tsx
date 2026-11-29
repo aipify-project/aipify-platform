@@ -136,7 +136,9 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
               key={feature.id}
               className="flex items-center justify-between gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 text-sm"
             >
-              <span className="font-medium capitalize">{feature.id.replaceAll("_", " ")}</span>
+              <span className="font-medium">
+                {labels.featureLabels[feature.id] ?? feature.id}
+              </span>
               <AipifyStatusBadge
                 kind={featureStatusKind(feature.availability)}
                 label={
