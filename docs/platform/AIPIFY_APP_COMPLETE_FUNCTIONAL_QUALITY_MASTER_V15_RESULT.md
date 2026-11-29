@@ -2,6 +2,16 @@
 
 origin/main at start: `a8b393f8d` (#629). Isolated worktree. #584 not merged. SQL **SKIP** — `YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4` not supplied.
 
+## Delivery
+
+| | |
+| --- | --- |
+| PR | [#631](https://github.com/aipify-project/aipify-platform/pull/631) MERGED |
+| Merge SHA | `6546eae995986088e7acd2ddf39299631b0c3c7a` |
+| Production READY `aipify-platform` | `dpl_9qDepkLrrwZsUBDhSSv3eYfWiiYJ` |
+| Production READY `aipify-platform-iz5z` | `dpl_Fpd8gkwBAbKtG7AcwNSFP5ibyWta` |
+
+
 Not E2E_VERIFIED / COMPLETE (no authorized authenticated session).
 
 ## Route register
