@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-29  
 **Branch:** `agent/app-settings-security-operational-master-v9-20261129`  
-**HEAD:** `dc6fb469a`  
+**HEAD:** `37227cba7`  
 **PR:** [#596](https://github.com/aipify-project/aipify-platform/pull/596)  
 **Base:** `a739f2c3e` (#595 merged)  
 **Feature owner:** CUSTOMER APP
