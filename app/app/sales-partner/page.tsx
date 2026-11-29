@@ -1,1 +1,24 @@
-export { default } from "@/app/partners/page";
+import { redirect } from "next/navigation";
+import { SalesPartnerCommercialDashboard } from "@/components/app/sales-partner-commercial";
+import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
+
+export default async function SalesPartnerOverviewPage() {
+  const ctx = await loadCommercialSalesPartnerPage();
+  if (ctx.mode === "unauthorized") {
+    redirect("/login?next=/app/sales-partner");
+  }
+  if (ctx.mode === "csp") {
+    const PartnersHome = (await import("@/app/partners/page")).default;
+    return <PartnersHome />;
+  }
+
+  return (
+    <SalesPartnerCommercialDashboard
+      labels={ctx.labels}
+      licenseActive={ctx.licenseActive}
+      licenseLevelKey={ctx.licenseLevelKey}
+      maxActiveSellers={ctx.maxActiveSellers}
+      organizationId={ctx.organizationId}
+    />
+  );
+}

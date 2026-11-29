@@ -689,6 +689,44 @@
       "mediaHint": "Legg til produktbilder når medieopplasting er tilgjengelig for arbeidsområdet.",
       "searchPlaceholder": "Søk i produkter",
       "stickyHint": "Endringer lagres når produktredigering er aktivert for organisasjonen."
+    },
+    "ops": {
+      "dashboardTitle": "Sales Partner-arbeidsområde",
+      "dashboardSubtitle": "Bedriftens selgerprogram — merkevare, produkter, selgere, lenker, provisjon, materiell og meldinger etter lisensbekreftelse.",
+      "planLabel": "Plan",
+      "capacityLabel": "Kapasitet",
+      "awaitingFulfillment": "Tilgang åpnes automatisk når Core bekrefter Sales Partner-lisensen. Ingen manuell lisensopprettelse kreves.",
+      "open": "Åpne",
+      "coreSourceNote": "Live tall og invitasjoner kommer fra Aipify Core — arbeidsområdet finner ikke på selgerdata.",
+      "emptyTitle": "Ingenting å vise ennå",
+      "emptyBody": "Når Core har bekreftede oppføringer for dette området, vises de her. Fullfør oppsett eller vent på at oppfyllelse blir ferdig.",
+      "emptyAction": "Åpne programoppsett",
+      "emptyWaitingCore": "Venter på Core-data",
+      "itemsReady": "{count} elementer klare i Core",
+      "surfaces": {
+        "onboarding": "Programoppsett",
+        "branding": "White-label-merkevare",
+        "products": "Produktadministrasjon",
+        "sellers": "Selgere og invitasjoner",
+        "links": "Salgslenker",
+        "commissions": "Provisjon",
+        "materials": "Markedsmateriell",
+        "messages": "Salgermeldinger",
+        "academy": "Academy",
+        "email_templates": "E-postmaler"
+      },
+      "surfaceBodies": {
+        "onboarding": "Sjekkliste etter lisensbekreftelse — aldri markert fullført uten Core.",
+        "branding": "Programnavn, farger og support under bedriftens merkevare.",
+        "products": "Velg hvilke tilbud selgere kan promotere.",
+        "sellers": "Inviter og administrer selgere innen lisensiert kapasitet.",
+        "links": "Delbare salgslenker for selgerprogrammet.",
+        "commissions": "Provisjonssynlighet fra Core-oppgjørsbevis.",
+        "materials": "Godkjent markedsmateriell for selgere.",
+        "messages": "Selgerkommunikasjon via Aipify Core (Agent 3).",
+        "academy": "Opplæring og hjelp for selgerprogrammet.",
+        "email_templates": "Produktsystemmeldinger — Stripe eier betalingskvitteringer."
+      }
     }
   }
 }

@@ -10,7 +10,7 @@ import {
   KOMPIS_BEDRIFT_MODULE_KEY,
   WEBSITE_KOMPIS_MODULE_KEY,
 } from "@/lib/core/access-control-plane/tenant-module-lookup";
-import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
+import { resolveSalesPartnerNavAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
 import {
   buildFailClosedAppMenuCapabilityBundle,
   resolveAppMenuCapabilityBundle,
@@ -117,12 +117,13 @@ export async function loadAppMenuCapabilityBundle(
 
     // Entitlement adapter: tenant_modules via is_tenant_module_enabled (no new schema).
     // Job 62: denied → sentinel; enabled → key; missing/error → empty (fail-closed for Web).
+    // Sales Partner: CSP identity OR operational commercial license / module (no manual license).
     const activeModuleKeys = new Set<string>();
     const tenantId = context.customer_id ?? context.organization_id;
     let salesPartnerAuthorized = false;
     if (tenantId) {
       try {
-        const [websiteKompis, kompisBedrift, partnerAccess] = await Promise.all([
+        const [websiteKompis, kompisBedrift, partnerNav] = await Promise.all([
           supabase.rpc("is_tenant_module_enabled", {
             p_tenant_id: tenantId,
             p_module_key: WEBSITE_KOMPIS_MODULE_KEY,
@@ -131,11 +132,11 @@ export async function loadAppMenuCapabilityBundle(
             p_tenant_id: tenantId,
             p_module_key: KOMPIS_BEDRIFT_MODULE_KEY,
           }),
-          userHasCspPartnerAccess(supabase, user.id).catch(() => false),
+          resolveSalesPartnerNavAccess(supabase, user.id, tenantId),
         ]);
         applyTenantModuleLookup(activeModuleKeys, WEBSITE_KOMPIS_MODULE_KEY, websiteKompis);
         applyTenantModuleLookup(activeModuleKeys, KOMPIS_BEDRIFT_MODULE_KEY, kompisBedrift);
-        salesPartnerAuthorized = partnerAccess === true;
+        salesPartnerAuthorized = partnerNav.authorized === true;
       } catch {
         // Fail closed: leave empty so Web and Bedrift stay hidden; partner stays false.
       }

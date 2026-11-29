@@ -4,6 +4,7 @@ import { resolveSoftwareModuleAccess } from "@/lib/app-module-manifest/resolve";
 import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import type { AppMenuCapabilityBundle } from "@/lib/core/app-menu-capability";
+import { resolveSalesPartnerNavAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
 import { buildWorkspacePartnerSummary } from "./partner-summary";
 import { buildWorkspaceTicketSummary } from "./ticket-summary";
 import type { WorkspaceDashboardBundle } from "./types";
@@ -17,8 +18,16 @@ export async function loadWorkspaceDashboardBundle(input: {
   licenseStatusLabel: string | null;
   licenseStatusTone?: "emerald" | "amber" | "slate";
   webNeedsSetup?: boolean;
+  /** Organization / customer tenant id for commercial license nav. */
+  tenantId?: string | null;
 }): Promise<WorkspaceDashboardBundle> {
-  const partnerAuthorized = await userHasCspPartnerAccess(
+  const navAccess = await resolveSalesPartnerNavAccess(
+    input.supabase,
+    input.userId,
+    input.tenantId ?? input.capabilityBundle.organizationId,
+  ).catch(() => ({ authorized: false as const, source: "none" as const }));
+  const partnerAuthorized = navAccess.authorized === true;
+  const cspAuthorized = await userHasCspPartnerAccess(
     input.supabase,
     input.userId
   ).catch(() => false);
@@ -51,13 +60,13 @@ export async function loadWorkspaceDashboardBundle(input: {
         p_priority: null,
         p_search: null,
       }),
-      partnerAuthorized
+      cspAuthorized
         ? input.supabase.rpc("get_growth_partner_economy_overview").then(
             (result) => result,
             () => ({ data: null, error: { message: "economy_unavailable" } })
           )
         : Promise.resolve({ data: null, error: null }),
-      partnerAuthorized
+      cspAuthorized
         ? callCspRpc(input.supabase, "csp_get_partner_overview").then(
             (result) => (result.ready ? result.data : null),
             () => null
@@ -72,7 +81,7 @@ export async function loadWorkspaceDashboardBundle(input: {
   });
 
   const partner = buildWorkspacePartnerSummary({
-    authorized: partnerAuthorized,
+    authorized: cspAuthorized,
     overviewPayload: partnerOverview,
     economyPayload: partnerEconomy.data,
     economyError: partnerEconomy.error?.message ?? null,

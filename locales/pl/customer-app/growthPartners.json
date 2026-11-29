@@ -185,6 +185,44 @@
       "mediaHint": "Dodaj zdjęcia produktów, gdy przesyłanie multimediów będzie dostępne.",
       "searchPlaceholder": "Szukaj produktów",
       "stickyHint": "Zmiany są zapisywane, gdy edycja produktów jest włączona dla organizacji."
+    },
+    "ops": {
+      "dashboardTitle": "Obszar Sales Partner",
+      "dashboardSubtitle": "Program sprzedawców firmy — branding, produkty, sprzedawcy, linki, prowizje, materiały i wiadomości po potwierdzeniu licencji.",
+      "planLabel": "Plan",
+      "capacityLabel": "Pojemność",
+      "awaitingFulfillment": "Dostęp otwiera się automatycznie, gdy Core potwierdzi licencję Sales Partner. Nie jest wymagane ręczne tworzenie licencji.",
+      "open": "Otwórz",
+      "coreSourceNote": "Aktualne liczby i zaproszenia pochodzą z Aipify Core — obszar nie wymyśla danych sprzedawców.",
+      "emptyTitle": "Nic jeszcze do wyświetlenia",
+      "emptyBody": "Gdy Core ma potwierdzone rekordy dla tego obszaru, pojawią się tutaj. Dokończ konfigurację lub poczekaj na fulfillment.",
+      "emptyAction": "Otwórz konfigurację programu",
+      "emptyWaitingCore": "Oczekiwanie na dane Core",
+      "itemsReady": "{count} elementów gotowych w Core",
+      "surfaces": {
+        "onboarding": "Konfiguracja programu",
+        "branding": "Branding white-label",
+        "products": "Administracja produktami",
+        "sellers": "Sprzedawcy i zaproszenia",
+        "links": "Linki sprzedażowe",
+        "commissions": "Prowizja",
+        "materials": "Materiały marketingowe",
+        "messages": "Wiadomości sprzedawców",
+        "academy": "Academy",
+        "email_templates": "Szablony e-mail"
+      },
+      "surfaceBodies": {
+        "onboarding": "Lista po potwierdzeniu licencji — nigdy nie oznaczana jako ukończona bez Core.",
+        "branding": "Nazwa programu, kolory i wsparcie pod marką firmy.",
+        "products": "Wybierz oferty, które sprzedawcy mogą promować.",
+        "sellers": "Zapraszaj i zarządzaj sprzedawcami w ramach licencjonowanej pojemności.",
+        "links": "Udostępniane linki sprzedażowe programu.",
+        "commissions": "Widoczność prowizji z dowodów rozliczeń Core.",
+        "materials": "Zatwierdzone materiały marketingowe dla sprzedawców.",
+        "messages": "Komunikacja sprzedawców przez Aipify Core (Agent 3).",
+        "academy": "Szkolenie i pomoc dla programu sprzedawców.",
+        "email_templates": "Komunikaty produktowe — Stripe obsługuje potwierdzenia płatności."
+      }
     }
   }
 }

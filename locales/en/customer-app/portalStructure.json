@@ -144,7 +144,11 @@
       "salesPartnerCustomers": "My customers",
       "salesPartnerCommissions": "Sales and commission",
       "salesPartnerAcademy": "Academy and help",
-      "kompisWebUsage": "Usage and plan"
+      "kompisWebUsage": "Usage and plan",
+      "salesPartnerMaterials": "Marketing materials",
+      "salesPartnerLinks": "Sales links",
+      "salesPartnerMessages": "Messages",
+      "salesPartnerBranding": "Program branding"
     },
     "dashboard": {
       "title": "APP Dashboard",

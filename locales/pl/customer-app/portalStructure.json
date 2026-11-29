@@ -287,7 +287,11 @@
       "salesPartnerCustomers": "Moi klienci",
       "salesPartnerCommissions": "Sprzedaż i prowizja",
       "salesPartnerAcademy": "Akademia i pomoc",
-      "kompisWebUsage": "Użycie i plan"
+      "kompisWebUsage": "Użycie i plan",
+      "salesPartnerMaterials": "Materiały marketingowe",
+      "salesPartnerLinks": "Linki sprzedażowe",
+      "salesPartnerMessages": "Wiadomości",
+      "salesPartnerBranding": "Branding programu"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",

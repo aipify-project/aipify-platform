@@ -45,6 +45,10 @@ test("Phase B nav bindings match foundation bindings and APP hosts", () => {
     SALES_PARTNER_PHASE_B_NAV_BINDINGS.salesPartnerCommissions,
   );
   assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerAcademy, SALES_PARTNER_PHASE_B_NAV_BINDINGS.salesPartnerAcademy);
+  assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerMaterials, SALES_PARTNER_PHASE_B_NAV_BINDINGS.salesPartnerMaterials);
+  assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerLinks, SALES_PARTNER_PHASE_B_NAV_BINDINGS.salesPartnerLinks);
+  assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerMessages, SALES_PARTNER_PHASE_B_NAV_BINDINGS.salesPartnerMessages);
+  assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerBranding, SALES_PARTNER_PHASE_B_NAV_BINDINGS.salesPartnerBranding);
   assert.ok(!FOUNDATION_NAV_BINDINGS.salesPartnerCommissions.includes("business-continuity"));
 });
 

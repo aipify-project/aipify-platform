@@ -86,13 +86,13 @@ export function buildSalesPartnerOnboardingModel(input?: {
       },
       {
         id: "commission",
-        status: gate("depends_agent"),
-        href: null,
+        status: gate("available"),
+        href: "/app/sales-partner/commissions",
       },
       {
         id: "invite_sellers",
-        status: gate("depends_agent"),
-        href: null,
+        status: gate("available"),
+        href: "/app/sales-partner/customers",
       },
       {
         id: "marketing_materials",

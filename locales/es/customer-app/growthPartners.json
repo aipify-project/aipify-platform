@@ -172,6 +172,44 @@
       "mediaHint": "Añada imágenes de producto cuando la carga de medios esté disponible.",
       "searchPlaceholder": "Buscar productos",
       "stickyHint": "Los cambios se guardan cuando la edición de productos esté habilitada para su organización."
+    },
+    "ops": {
+      "dashboardTitle": "Espacio Sales Partner",
+      "dashboardSubtitle": "Programa de vendedores de la empresa: marca, productos, vendedores, enlaces, comisiones, materiales y mensajes tras confirmar la licencia.",
+      "planLabel": "Plan",
+      "capacityLabel": "Capacidad",
+      "awaitingFulfillment": "El acceso se abre automáticamente cuando Core confirma la licencia de Sales Partner. No se requiere crear la licencia manualmente.",
+      "open": "Abrir",
+      "coreSourceNote": "Los recuentos e invitaciones en vivo provienen de Aipify Core: este espacio no inventa datos de vendedores.",
+      "emptyTitle": "Aún no hay nada que mostrar",
+      "emptyBody": "Cuando Core tenga registros confirmados para esta área, aparecerán aquí. Complete la configuración o espere a que termine el cumplimiento.",
+      "emptyAction": "Abrir configuración del programa",
+      "emptyWaitingCore": "Esperando datos de Core",
+      "itemsReady": "{count} elementos listos en Core",
+      "surfaces": {
+        "onboarding": "Configuración del programa",
+        "branding": "Marca white-label",
+        "products": "Administración de productos",
+        "sellers": "Vendedores e invitaciones",
+        "links": "Enlaces de venta",
+        "commissions": "Comisión",
+        "materials": "Materiales de marketing",
+        "messages": "Mensajes a vendedores",
+        "academy": "Academy",
+        "email_templates": "Plantillas de correo"
+      },
+      "surfaceBodies": {
+        "onboarding": "Lista tras confirmar la licencia: nunca se marca completa sin Core.",
+        "branding": "Nombre del programa, colores y soporte con la marca de la empresa.",
+        "products": "Elija qué ofertas pueden promocionar los vendedores.",
+        "sellers": "Invite y gestione vendedores dentro de la capacidad licenciada.",
+        "links": "Enlaces de venta compartibles del programa.",
+        "commissions": "Visibilidad de comisiones desde evidencias de liquidación de Core.",
+        "materials": "Materiales de marketing aprobados para vendedores.",
+        "messages": "Comunicación de vendedores vía Aipify Core (Agent 3).",
+        "academy": "Formación y ayuda para el programa de vendedores.",
+        "email_templates": "Mensajes del producto: Stripe gestiona los recibos de pago."
+      }
     }
   }
 }
