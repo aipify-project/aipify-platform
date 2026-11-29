@@ -152,11 +152,22 @@ const modelSource = readFileSync(join(process.cwd(), "lib/app-portal/customer-ca
 assert.doesNotMatch(page + view, /PUBLIC_PLAN_PRICES|create-checkout-session|trialDays|14-day|599/);
 assert.match(page, /getCustomerBillingCenter/);
 assert.match(modelSource, /checkoutEnabled: false/);
-assert.match(view, /pricingHeading/);
-assert.match(view, /perMonth/);
-assert.match(view, /perYear/);
+assert.match(view, /aspect-video/);
+assert.match(view, /CatalogPurchaseModal/);
+assert.match(view, /taxExclusive/);
+assert.match(view, /manageProduct/);
 assert.match(view, /purchaseClosed/);
 assert.doesNotMatch(view, /AppWorkspaceHero/);
+assert.doesNotMatch(view, /appSoftwareDetailHref/);
+
+const lifetimeCatalog = buildCustomerCatalog({
+  billing: null,
+  access: { webKind: "known_plan", webPlan: "pro", bedrift: "not_licensed" },
+  license: { planName: "Unonight Lifetime", licenseStatus: "lifetime" },
+  billingUnavailable: false,
+});
+assert.equal(lifetimeCatalog.products.find((product) => product.id === "website_kompis")?.lifetime, true);
+assert.equal(lifetimeCatalog.products.find((product) => product.id === "website_kompis")?.state, "active");
 
 const installPanel = readFileSync(
   join(process.cwd(), "components/app/platform-install/PlatformInstallDashboardPanel.tsx"),

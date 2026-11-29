@@ -36,6 +36,10 @@ export {
   SALES_PARTNER_STARTER_STRIPE_BINDING,
   SALES_PARTNER_STARTER_LIVE_BINDING,
 } from "./stripe-retrieve";
+export {
+  EMBEDDED_CHECKOUT_ACTIVATION,
+  isEmbeddedCheckoutLiveEnabled,
+} from "./embedded-checkout-contract";
 export { decidePaymentRecovery } from "./payment-recovery";
 export {
   validatePlatformProductDraft,

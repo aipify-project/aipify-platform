@@ -37,6 +37,17 @@
     "emptyDescription": "Prova en annan kategori, eller öppna Prenumeration för att se aktiva tjänster.",
     "salesGrowth": "Försäljning och tillväxt",
     "addons": "Tilläggspaket",
-    "requiresProduct": "Kräver"
+    "requiresProduct": "Kräver",
+    "stateLifetime": "Livstid",
+    "manageProduct": "Hantera",
+    "taxExclusive": "Exkl. moms",
+    "selectPlan": "Välj plan",
+    "orderSummary": "Ordersammanfattning",
+    "acceptTerms": "Jag godkänner köpvillkoren",
+    "termsLinkLabel": "Villkor",
+    "continueToPayment": "Fortsätt till säker betalning",
+    "closePurchase": "Stäng",
+    "purchaseDialogTitle": "Slutför köp",
+    "noCommitment": "Ingen bindningstid. Avsluta när du vill."
   }
 }

@@ -37,6 +37,17 @@
     "emptyDescription": "Prøv en annen kategori, eller åpne Abonnement for å se aktive tjenester.",
     "salesGrowth": "Salg og vekst",
     "addons": "Tilleggspakker",
-    "requiresProduct": "Krever"
+    "requiresProduct": "Krever",
+    "stateLifetime": "Livstid",
+    "manageProduct": "Administrer",
+    "taxExclusive": "Eks. MVA",
+    "selectPlan": "Velg plan",
+    "orderSummary": "Ordresammendrag",
+    "acceptTerms": "Jeg godtar kjøpsvilkårene",
+    "termsLinkLabel": "Vilkår",
+    "continueToPayment": "Fortsett til sikker betaling",
+    "closePurchase": "Lukk",
+    "purchaseDialogTitle": "Fullfør kjøp",
+    "noCommitment": "Ingen bindingstid. Avslutt når du vil."
   }
 }
