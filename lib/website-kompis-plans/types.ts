@@ -55,4 +55,14 @@ export type WebsiteKompisCommunicationTemplate = {
   deliveryStatus: "draft_preview_only";
   requiresLedgerEvent: boolean;
   requiresStripeEvent: boolean;
+  /**
+   * When set, template is retained for migration map only.
+   * Approved billing standard: Smart Retries 8/14d, 7d renewal notice, 5d extra access — Agent 1 Core dates.
+   * Do not send legacy 3-day grace copy.
+   */
+  legacySupersededBy?:
+    | "renewal_reminder"
+    | "renewal_failed_extra_access"
+    | "access_suspended_after_failed_renewal"
+    | "stripe_owned_payment_notice";
 };

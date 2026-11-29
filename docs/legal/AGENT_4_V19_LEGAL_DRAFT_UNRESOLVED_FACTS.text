@@ -1,0 +1,30 @@
+AGENT 4 V19 — Legal drafts status (NOT published)
+Related: lib/legal/public-policy.ts · docs/legal/AIPIFY_LEGAL_PUBLIC_PAGES_REVIEW_PACK_V7.md
+Continues V17/V18 unresolved facts.
+
+DRAFT MARKING REQUIRED until YES_AGENT4_V18_LEGAL_PUBLISH / YES_AGENT4_V19_LEGAL_PUBLISH.
+
+Policies in scope (en/no/sv/da/pl/uk/es):
+Privacy · Terms · Subscription & Refund · Cookie · DPA
+
+Documented facts usable in drafts:
+- Aipify Group AS, Norway · ABOS product
+- Stripe owns payment receipts/refunds (#7355E7 / #6D4CDD)
+- Approved renewal standard (Agent 1): Smart Retries 8 within 14 days, 7-day renewal notice, 5-day extra access on failed renewal, then suspend; reactivate on confirmed payment; no binding; cancel at paid period end
+- Core owns product/access notices; Agent 3 owns outbox/transport
+- Product of Aipify required; UTM without person/tenant IDs
+- Customer owns operational data; Aipify owns intelligence layer
+- billing.aipify.ai / pay.aipify.ai under activation — do not claim live DNS
+
+UNRESOLVED (do not invent):
+1. VAT registration / tax treatment by country
+2. Named sub-processors with retention
+3. SLA uptime commitments
+4. Exact refund window beyond Stripe + owner commercial policy
+5. Full cookie vendor inventory
+6. DNS verification for billing/pay hosts
+7. DPA signature workflow / governing-law annex details
+8. Any Stripe “approval” of Aipify legal text
+9. White-label trademark rights beyond Product of Aipify lock
+
+STATUS: draft-marked only. No publication without legal/owner YES.

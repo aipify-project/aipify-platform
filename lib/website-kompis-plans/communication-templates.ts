@@ -3,6 +3,9 @@ import type { WebsiteKompisCommunicationTemplate } from "./types";
 /**
  * Draft communication catalog for Platform preview.
  * No send pipeline — customer transactional email catalogs are MISSING in Core.
+ * Product-agnostic replacements live in lib/product-communication/agnostic-template-model.ts.
+ * Agent 1 owns Product Center/billing dates; Agent 3 owns outbox; Agent 4 owns product templates.
+ * Do not delete this page or lose mapped templates during consolidation.
  */
 export const WEBSITE_KOMPIS_COMMUNICATION_TEMPLATES: readonly WebsiteKompisCommunicationTemplate[] =
   [
@@ -41,6 +44,8 @@ export const WEBSITE_KOMPIS_COMMUNICATION_TEMPLATES: readonly WebsiteKompisCommu
       deliveryStatus: "draft_preview_only",
       requiresLedgerEvent: false,
       requiresStripeEvent: true,
+      /** Stripe owns payment receipts — Core must not duplicate invoice_receipt. */
+      legacySupersededBy: "stripe_owned_payment_notice",
     },
     {
       id: "payment_failed",
@@ -53,6 +58,8 @@ export const WEBSITE_KOMPIS_COMMUNICATION_TEMPLATES: readonly WebsiteKompisCommu
       deliveryStatus: "draft_preview_only",
       requiresLedgerEvent: false,
       requiresStripeEvent: true,
+      /** Superseded by approved billing standard — keep for map; never send as 3-day grace. */
+      legacySupersededBy: "renewal_failed_extra_access",
     },
     {
       id: "reactivated",

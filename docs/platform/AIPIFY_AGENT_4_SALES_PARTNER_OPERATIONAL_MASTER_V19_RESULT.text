@@ -1,0 +1,60 @@
+AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_MASTER_V19_RESULT
+Agent 4 | 2026-11-29 | aipify-project/aipify-platform
+Worktree: wt-agent4-sp-operational-v19-20261129
+Baseline origin/main: c03e1368a299ac8c3f1b39525726b44457fd4bf9 (#659 pins; includes #656 9a99578a5)
+
+================================================================
+STATUS BY CAPABILITY
+================================================================
+Branding foundation / DB gate / APP writer: LIVE (V18 — not reapplied)
+Branding E2E testwrite: E2E_BLOCKED (YES received; missing Core commercial license/program + owner session)
+Branding UI a11y/color pickers: CODE_READY → LIVE with this PR
+Commercial license/nav/dashboard E2E: BLOCKED on Agent 1 entitlement (programs=0 licenses=0 modules_on=0)
+MM catalog read: LIVE · writes/storage/embed: fail-closed (decision pack ready)
+Product-agnostic communication model: CODE_READY (transport false)
+Kompis plans page: retained; payment_grace_3_days marked legacySupersededBy (not deleted)
+Legal drafts: draft-marked · not published
+Email send: fail-closed · invoice_receipt still Stripe-owned blocked
+COMPLETE: no
+
+Overall: CODE_READY yes · INTEGRATION_READY partial · LIVE branding infra · OPERATIONAL no · E2E_VERIFIED no · COMPLETE no
+
+================================================================
+E2E_BLOCKED DETAIL (YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE)
+================================================================
+Token received. Exact scope from V18 pack: one harmless primaryColor + reload + restore.
+Production verification (qbcqoixhrvhnuwphefvw):
+- writes_enabled=true (unchanged)
+- branding_rows=0 audit_rows=0
+- sales_partner_programs=0
+- sales_partner_program_licenses=0
+- tenant_modules sales_partner_commercial enabled+licensed=0
+No authorized APP owner session available without auth bypass (forbidden).
+No Production upsert executed. No license seeded.
+Contract: lib/sales-partner-commercial-product/branding-e2e-contract.ts
+Next: Agent 1 Core entitlement for TENANT + owner session; then same-scope testwrite.
+
+================================================================
+ORDINARY V19 CODE
+================================================================
+- Branding E2E readiness contract + unit tests
+- Color picker + aria-live save status on branding panel
+- lib/product-communication/agnostic-template-model.ts (billing standard 8/14/7/5; PoA UTM without PII; transport false)
+- Kompis communication map: legacy 3-day grace + invoice_paid Stripe ownership markers; page retained
+- MM activation decision pack (exact V18 tokens, order, rollback)
+- Legal unresolved facts V19
+- YES pack V19
+
+================================================================
+GUARDS
+================================================================
+NO SUBAGENTS · No #584 · Kompis public chain untouched · No V18 reapply
+No Production branding write · No MM/email/legal activation · No payment replay
+
+================================================================
+PR / DEPLOY (filled after merge)
+================================================================
+PR:
+Merge SHA:
+Production aipify-platform:
+Production aipify-platform-iz5z:
