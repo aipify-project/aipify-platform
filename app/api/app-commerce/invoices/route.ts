@@ -34,22 +34,28 @@ export async function GET() {
   }
 
   let stripeHostedInvoices: Awaited<ReturnType<typeof listStripeHostedInvoicesForCustomer>> = [];
-  if (tenant.customerId) {
-    try {
-      const admin = createServiceRoleClient();
-      const stripeCustomerId = await readStripeCustomerIdForAipifyCustomer({
+  try {
+    const admin = createServiceRoleClient();
+    // payment_profiles.customer_id may be org id or customers.id — try both, never cross-tenant.
+    const lookupIds = [tenant.customerId, tenant.organizationId].filter(
+      (id, index, all): id is string => Boolean(id) && all.indexOf(id) === index,
+    );
+    let stripeCustomerId: string | null = null;
+    for (const aipifyCustomerId of lookupIds) {
+      stripeCustomerId = await readStripeCustomerIdForAipifyCustomer({
         supabase: admin,
-        aipifyCustomerId: tenant.customerId,
+        aipifyCustomerId,
       });
-      if (stripeCustomerId) {
-        stripeHostedInvoices = await listStripeHostedInvoicesForCustomer({
-          stripeCustomerId,
-          limit: 24,
-        });
-      }
-    } catch {
-      stripeHostedInvoices = [];
+      if (stripeCustomerId) break;
     }
+    if (stripeCustomerId) {
+      stripeHostedInvoices = await listStripeHostedInvoicesForCustomer({
+        stripeCustomerId,
+        limit: 24,
+      });
+    }
+  } catch {
+    stripeHostedInvoices = [];
   }
 
   const model = buildCommerceInvoiceReadModel({

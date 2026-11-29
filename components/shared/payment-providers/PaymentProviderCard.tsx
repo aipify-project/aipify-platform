@@ -23,6 +23,7 @@ import {
 } from "@/lib/payment-providers";
 import type { PaymentProviderCard as ProviderCardData, PaymentProviderLabels } from "@/lib/payment-providers";
 import {
+  AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_DESTINATION_ID,
   AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_URL,
   getSaasStripeWebhookAlignment,
 } from "@/lib/app-commerce/saas-stripe-webhook";
@@ -200,6 +201,9 @@ export function PaymentProviderCard({
               <code className="mt-1 block truncate text-xs text-neutral-800">
                 {AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_URL}
               </code>
+              <p className="mt-1 truncate text-xs text-neutral-600">
+                {AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_DESTINATION_ID}
+              </p>
               <p className="mt-1 text-xs leading-snug text-neutral-600">
                 {labels.fields.saasCommercialWebhookNote || getSaasStripeWebhookAlignment().note}
               </p>

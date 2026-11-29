@@ -203,8 +203,9 @@ async function collectMatchingEvents(
   }
 
   matched.sort((a, b) => {
+    // Prefer invoice events for ledger/PDF reconcile; checkout last (license already idempotent).
     const rank = (t: string | undefined) =>
-      t === "checkout.session.completed" ? 0 : t === "invoice.payment_succeeded" ? 1 : 2;
+      t === "invoice.paid" ? 0 : t === "invoice.payment_succeeded" ? 1 : t === "checkout.session.completed" ? 2 : 3;
     return rank(a.type) - rank(b.type);
   });
 
@@ -223,7 +224,7 @@ async function fulfillEventDirect(event: StripeEvent): Promise<ResentEventResult
     await supabase.rpc("handle_payment_webhook_event", {
       p_provider: "stripe",
       p_event_type: mappedEvent,
-      p_payload: buildPaymentWebhookPayload(object),
+      p_payload: buildPaymentWebhookPayload(object, { stripeEventId: eventId }),
       p_customer_id: customerId,
     });
   }

@@ -50,7 +50,9 @@ export async function POST(request: Request) {
 
     if (mappedEvent) {
       const customerId = resolveAipifyCustomerIdFromStripeObject(object);
-      const paymentPayload = buildPaymentWebhookPayload(object);
+      const paymentPayload = buildPaymentWebhookPayload(object, {
+        stripeEventId: typeof event.id === "string" ? event.id : null,
+      });
       // Staging Core may lack payment SoR — ignore RPC errors so SP/CSP bridges still run.
       // Do not force plan_key=starter into subscriptions — Lifetime must stay intact.
       await supabase.rpc("handle_payment_webhook_event", {
