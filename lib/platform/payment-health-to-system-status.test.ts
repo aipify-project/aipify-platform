@@ -15,7 +15,7 @@ const center: PaymentProviderHealthCenter = {
     {
       provider_key: "stripe",
       name: "Stripe",
-      health_status: "degraded",
+      health_status: "warning",
       environment: "live",
       api_connection_status: "connected",
       webhook_status: "not_configured",
