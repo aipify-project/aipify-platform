@@ -920,8 +920,15 @@
       "openRelated": "Open related page",
       "tabArchive": "Archive",
       "tabTrash": "Deleted",
-      "archiveBlocked": "Archive is not stored yet for your inbox. Messages stay in Inbox and Sent until Core folder state is enabled.",
-      "trashBlocked": "Soft-delete is not active yet. Messages are not removed for Aipify or for you."
+      "archiveBlocked": "Archived messages appear here after you move them from Inbox or Sent.",
+      "trashBlocked": "Deleted messages appear here after you move them. Restore anytime — nothing is hard-deleted.",
+      "moveToArchive": "Move to archive",
+      "moveToTrash": "Move to deleted",
+      "restoreToInbox": "Restore to inbox",
+      "folderActionOk": "Folder updated.",
+      "folderActionError": "Could not update folder. Try again.",
+      "archiveEmpty": "No archived messages.",
+      "trashEmpty": "No deleted messages."
     },
     "avatar": {
       "title": "Profile photo",

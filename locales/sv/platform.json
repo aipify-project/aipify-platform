@@ -8658,7 +8658,7 @@
       "folderInbox": "Inkorg",
       "folderSent": "Skickat",
       "folderArchive": "Arkiv",
-      "archiveBlocked": "Arkiv är inte ett separat lagrat läge. Meddelandena stannar i historiken.",
+      "archiveBlocked": "Arkiverade säljartrådar visas här när du flyttar dem.",
       "auditFallback": "Registrerad händelse",
       "materialFilterAll": "Alla",
       "materialFilterDraft": "Utkast",
@@ -8734,10 +8734,17 @@
       "ratesEstimatedAmount": "uppskattning {amount}",
       "ratesExVatNote": "Kundpriser och provisioner är exkl. moms. Äldre produktsatser hålls åtskilda och används aldrig som automatisk variantsprovision.",
       "folderTrash": "Borttaget",
-      "trashBlocked": "Soft-delete-lagring är inte aktiv ännu. Meddelanden tas inte bort för motparten.",
+      "trashBlocked": "Borttagna säljartrådar visas här. Återställ när som helst — motpartens historik raderas aldrig permanent.",
       "backToList": "Tillbaka till listan",
       "foldersNav": "Mappar",
-      "bulkUnavailable": "Massarkivering och radering kräver Core-mappstatus. Markering är endast för granskning."
+      "bulkUnavailable": "Välj konversationer för granskning. Använd arkiv eller borttaget på en öppen tråd.",
+      "moveToArchive": "Flytta till arkiv",
+      "moveToTrash": "Flytta till borttaget",
+      "restoreToInbox": "Återställ till inkorg",
+      "folderActionOk": "Mapp uppdaterad.",
+      "folderActionError": "Kunde inte uppdatera mapp. Försök igen.",
+      "archiveEmpty": "Inga arkiverade meddelanden.",
+      "trashEmpty": "Inga borttagna meddelanden."
     },
     "messages": {
       "title": "Kommunikation",

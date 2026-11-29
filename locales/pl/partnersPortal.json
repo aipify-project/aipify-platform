@@ -796,8 +796,15 @@
       "openRelated": "Otwórz powiązaną stronę",
       "tabArchive": "Archiwum",
       "tabTrash": "Kosz",
-      "archiveBlocked": "Archiwum nie jest jeszcze przechowywane dla Twojej skrzynki. Wiadomości pozostają w Odebranych i Wysłanych, dopóki stan folderów Core nie zostanie włączony.",
-      "trashBlocked": "Miękkie usuwanie nie jest jeszcze aktywne. Wiadomości nie są usuwane dla Aipify ani dla Ciebie."
+      "archiveBlocked": "Zarchiwizowane wiadomości pojawią się tutaj po przeniesieniu z Odebranych lub Wysłanych.",
+      "trashBlocked": "Usunięte wiadomości pojawią się tutaj po przeniesieniu. Przywróć w dowolnym momencie — nic nie jest trwale usuwane.",
+      "moveToArchive": "Przenieś do archiwum",
+      "moveToTrash": "Przenieś do usuniętych",
+      "restoreToInbox": "Przywróć do skrzynki",
+      "folderActionOk": "Folder zaktualizowany.",
+      "folderActionError": "Nie udało się zaktualizować folderu. Spróbuj ponownie.",
+      "archiveEmpty": "Brak zarchiwizowanych wiadomości.",
+      "trashEmpty": "Brak usuniętych wiadomości."
     },
     "avatar": {
       "title": "Zdjęcie profilowe",

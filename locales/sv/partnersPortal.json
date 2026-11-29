@@ -920,8 +920,15 @@
       "openRelated": "Öppna relaterad sida",
       "tabArchive": "Arkiv",
       "tabTrash": "Papperskorg",
-      "archiveBlocked": "Arkiv lagras inte ännu för din inkorg. Meddelanden stannar i Inkorg och Skickat tills Core-mappstatus är aktiverad.",
-      "trashBlocked": "Mjuk radering är inte aktiv ännu. Meddelanden tas inte bort för Aipify eller för dig."
+      "archiveBlocked": "Arkiverade meddelanden visas här när du flyttar dem från Inkorg eller Skickat.",
+      "trashBlocked": "Borttagna meddelanden visas här när du flyttar dem. Återställ när som helst — inget raderas permanent.",
+      "moveToArchive": "Flytta till arkiv",
+      "moveToTrash": "Flytta till borttaget",
+      "restoreToInbox": "Återställ till inkorg",
+      "folderActionOk": "Mapp uppdaterad.",
+      "folderActionError": "Kunde inte uppdatera mapp. Försök igen.",
+      "archiveEmpty": "Inga arkiverade meddelanden.",
+      "trashEmpty": "Inga borttagna meddelanden."
     },
     "avatar": {
       "title": "Profilbild",

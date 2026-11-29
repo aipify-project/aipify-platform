@@ -173,6 +173,13 @@ export type PartnersPortalMessagesLabels = {
   tabTrash: string;
   archiveBlocked: string;
   trashBlocked: string;
+  moveToArchive: string;
+  moveToTrash: string;
+  restoreToInbox: string;
+  folderActionOk: string;
+  folderActionError: string;
+  archiveEmpty: string;
+  trashEmpty: string;
   searchPlaceholder: string;
   backToList: string;
   noSelectionTitle: string;
@@ -212,6 +219,13 @@ export function buildPartnersPortalMessagesLabels(t: Translator): PartnersPortal
     tabTrash: t(`${m}.tabTrash`),
     archiveBlocked: t(`${m}.archiveBlocked`),
     trashBlocked: t(`${m}.trashBlocked`),
+    moveToArchive: t(`${m}.moveToArchive`),
+    moveToTrash: t(`${m}.moveToTrash`),
+    restoreToInbox: t(`${m}.restoreToInbox`),
+    folderActionOk: t(`${m}.folderActionOk`),
+    folderActionError: t(`${m}.folderActionError`),
+    archiveEmpty: t(`${m}.archiveEmpty`),
+    trashEmpty: t(`${m}.trashEmpty`),
     searchPlaceholder: t(`${m}.searchPlaceholder`),
     backToList: t(`${m}.backToList`),
     noSelectionTitle: t(`${m}.noSelectionTitle`),

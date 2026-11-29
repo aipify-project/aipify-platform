@@ -14,10 +14,20 @@ export async function GET(request: Request) {
     const denied = await guardPrivilegedPlatformApi(supabase);
     if (denied) return denied;
 
-    const partnerId = new URL(request.url).searchParams.get("partner_id");
+    const url = new URL(request.url);
+    const partnerId = url.searchParams.get("partner_id");
+    const rawFolder = (url.searchParams.get("folder") ?? "").trim();
+    const folder =
+      rawFolder === "inbox" ||
+      rawFolder === "sent" ||
+      rawFolder === "archive" ||
+      rawFolder === "trash"
+        ? rawFolder
+        : null;
     const result = await callCspRpc(supabase, "csp_list_partner_messages", {
       p_partner_id: partnerId && partnerId.trim() ? partnerId.trim() : null,
       p_limit: 200,
+      ...(folder ? { p_folder: folder } : {}),
     });
     if (!result.ready) {
       const closed = failClosedJson(result);

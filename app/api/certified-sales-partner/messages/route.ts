@@ -14,9 +14,18 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const rawLimit = Number(url.searchParams.get("limit") ?? "50");
     const limit = Number.isFinite(rawLimit) ? Math.min(100, Math.max(1, Math.floor(rawLimit))) : 50;
+    const rawFolder = (url.searchParams.get("folder") ?? "").trim();
+    const folder =
+      rawFolder === "inbox" ||
+      rawFolder === "sent" ||
+      rawFolder === "archive" ||
+      rawFolder === "trash"
+        ? rawFolder
+        : null;
 
     const result = await callCspRpc(gate.access.supabase, "csp_list_partner_messages", {
       p_limit: limit,
+      ...(folder ? { p_folder: folder } : {}),
     });
     if (!result.ready) {
       const closed = failClosedJson(result);

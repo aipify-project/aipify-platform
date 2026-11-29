@@ -109,6 +109,13 @@ export type SellersOpsLabels = {
   folderSent: string;
   folderArchive: string;
   folderTrash: string;
+  moveToArchive: string;
+  moveToTrash: string;
+  restoreToInbox: string;
+  folderActionOk: string;
+  folderActionError: string;
+  archiveEmpty: string;
+  trashEmpty: string;
   archiveBlocked: string;
   trashBlocked: string;
   foldersNav: string;
@@ -233,6 +240,7 @@ export function CertifiedSellersOpsPanel({
   const [variantRatesPersistEnabled, setVariantRatesPersistEnabled] = useState(false);
   const [query, setQuery] = useState("");
   const [partnerFilter, setPartnerFilter] = useState("");
+  const [messageFolder, setMessageFolder] = useState<"inbox" | "sent" | "archive" | "trash">("inbox");
   const [recipients, setRecipients] = useState<CspMessageRecipient[]>([]);
   const [recipientsPhase, setRecipientsPhase] = useState<Phase>("loading");
   const [actionNotice, setActionNotice] = useState<string | null>(null);
@@ -291,16 +299,19 @@ export function CertifiedSellersOpsPanel({
         return "/api/platform/sellers/audit";
       case "commissionRates":
         return "/api/platform/sellers/commission-rates";
-      case "messages":
-        return partnerFilter.trim()
-          ? `/api/platform/sellers/messages?partner_id=${encodeURIComponent(partnerFilter.trim())}`
-          : "/api/platform/sellers/messages";
+      case "messages": {
+        const params = new URLSearchParams();
+        if (partnerFilter.trim()) params.set("partner_id", partnerFilter.trim());
+        params.set("folder", messageFolder);
+        const qs = params.toString();
+        return qs ? `/api/platform/sellers/messages?${qs}` : "/api/platform/sellers/messages";
+      }
       case "materials":
         return "/api/platform/sellers/materials";
       default:
         return null;
     }
-  }, [section, partnerFilter]);
+  }, [section, partnerFilter, messageFolder]);
 
   const loadSeqRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
@@ -413,6 +424,33 @@ export function CertifiedSellersOpsPanel({
       loadSeqRef.current += 1;
     };
   }, []);
+
+  const moveMessagesFolder = useCallback(
+    async (messageIds: string[], folder: "inbox" | "sent" | "archive" | "trash", restore = false) => {
+      const ids = messageIds.filter(Boolean).slice(0, 100);
+      if (ids.length === 0) return false;
+      try {
+        const res = await fetch("/api/platform/sellers/messages/folder", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message_ids: ids, folder, restore }),
+        });
+        const body = (await res.json().catch(() => null)) as { found?: boolean } | null;
+        if (!res.ok || body?.found === false) {
+          setActionNotice(l.folderActionError);
+          return false;
+        }
+        setActionNotice(l.folderActionOk);
+        invalidateCspUnreadBadges();
+        await load({ silent: true });
+        return true;
+      } catch {
+        setActionNotice(l.folderActionError);
+        return false;
+      }
+    },
+    [l.folderActionError, l.folderActionOk, load],
+  );
 
   const markMessagesRead = useCallback(async (messageIds: string[]) => {
     const ids = messageIds.filter(Boolean);
@@ -933,9 +971,12 @@ export function CertifiedSellersOpsPanel({
             busy={busy}
             notice={actionNotice}
             phase={phase}
+            folder={messageFolder}
+            onFolderChange={setMessageFolder}
             onSend={sendAdminMessage}
             onRetryRecipients={() => void loadRecipients()}
             onMarkRead={markMessagesRead}
+            onMoveFolder={moveMessagesFolder}
           />
         ) : null}
       </div>

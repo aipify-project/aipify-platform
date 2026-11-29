@@ -45,7 +45,7 @@ test("messages list fetch lives only in messages center panel", () => {
   assert.match(panel, new RegExp(PARTNER_MESSAGES_API_PATH.replace(/\//g, "\\/")));
   assert.match(panel, /AbortController/);
   assert.match(panel, /CSP_MESSAGES_CLIENT_FETCH_TIMEOUT_MS|15_000|15000/);
-  assert.match(panel, /tabArchive|archiveBlocked/);
+  assert.match(panel, /tabArchive|moveToArchive|archiveEmpty/);
 
   const notificationsRedirect = readFileSync(
     path.join(root, "app/app/sales-partner/notifications/page.tsx"),

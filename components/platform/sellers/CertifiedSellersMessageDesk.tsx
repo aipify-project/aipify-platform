@@ -27,6 +27,13 @@ type Labels = {
   folderArchive: string;
   folderTrash: string;
   trashBlocked: string;
+  moveToArchive: string;
+  moveToTrash: string;
+  restoreToInbox: string;
+  folderActionOk: string;
+  folderActionError: string;
+  archiveEmpty: string;
+  trashEmpty: string;
   foldersNav: string;
   backToList: string;
   bulkUnavailable: string;
@@ -81,9 +88,12 @@ export function CertifiedSellersMessageDesk({
   busy,
   notice,
   phase,
+  folder,
+  onFolderChange,
   onSend,
   onRetryRecipients,
   onMarkRead,
+  onMoveFolder,
 }: {
   rows: Row[];
   recipients: CspMessageRecipient[];
@@ -93,11 +103,14 @@ export function CertifiedSellersMessageDesk({
   busy: boolean;
   notice: string | null;
   phase: "loading" | "ready" | "closed" | "forbidden" | "error";
+  folder: FolderId;
+  onFolderChange: (folder: FolderId) => void;
   onSend: (partnerId: string, subject: string, body: string) => Promise<boolean>;
   onRetryRecipients: () => void;
   onMarkRead?: (messageIds: string[]) => Promise<void>;
+  onMoveFolder?: (messageIds: string[], folder: FolderId, restore?: boolean) => Promise<boolean>;
 }) {
-  const [folder, setFolder] = useState<FolderId>("inbox");
+  const [folderBusy, setFolderBusy] = useState(false);
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [openedByUser, setOpenedByUser] = useState(false);
@@ -144,20 +157,16 @@ export function CertifiedSellersMessageDesk({
   }, [rows]);
 
   const folderCounts = useMemo(() => {
-    const inbox = conversations.length;
-    const sent = conversations.filter((c) =>
-      c.rows.some((row) => text(row, "direction") === "admin_to_partner"),
-    ).length;
-    return { inbox, sent, archive: 0, trash: 0 };
-  }, [conversations]);
+    const count = conversations.length;
+    return {
+      inbox: folder === "inbox" ? count : 0,
+      sent: folder === "sent" ? count : 0,
+      archive: folder === "archive" ? count : 0,
+      trash: folder === "trash" ? count : 0,
+    };
+  }, [conversations, folder]);
 
   const visible = conversations.filter((conversation) => {
-    if (folder === "sent") {
-      if (!conversation.rows.some((row) => text(row, "direction") === "admin_to_partner")) {
-        return false;
-      }
-    }
-    if (folder === "archive" || folder === "trash") return false;
     const partner = recipients.find((item) => item.id === conversation.partnerId);
     const name = partner?.displayName || "";
     const haystack = `${name} ${conversation.preview} ${conversation.subject}`.toLowerCase();
@@ -172,8 +181,6 @@ export function CertifiedSellersMessageDesk({
   );
   const selected = recipients.find((item) => item.id === recipientId) ?? null;
   const filteredRecipients = filterCspMessageRecipients(recipients, recipientQuery);
-  const folderBlocked = folder === "archive" || folder === "trash";
-
   useEffect(() => {
     if (!openedByUser || !active || !onMarkRead) return;
     const unreadIds = active.rows
@@ -240,7 +247,7 @@ export function CertifiedSellersMessageDesk({
                 <button
                   type="button"
                   onClick={() => {
-                    setFolder(item.id);
+                    onFolderChange(item.id);
                     setActiveId(null);
                     setOpenedByUser(false);
                     setMobileThread(false);
@@ -282,15 +289,16 @@ export function CertifiedSellersMessageDesk({
             </p>
           ) : null}
           {phase === "loading" ? <AipifyLoader centered size="sm" label={l.loading} /> : null}
-          {folderBlocked ? (
+          {phase === "ready" && visible.length === 0 ? (
             <p className="px-3 pb-4 text-sm text-[color:var(--aipify-text-secondary)]">
-              {folder === "archive" ? l.archiveBlocked : l.trashBlocked}
+              {folder === "archive"
+                ? l.archiveEmpty || l.archiveBlocked
+                : folder === "trash"
+                  ? l.trashEmpty || l.trashBlocked
+                  : l.emptyBody}
             </p>
           ) : null}
-          {!folderBlocked && phase === "ready" && visible.length === 0 ? (
-            <p className="px-3 pb-4 text-sm text-[color:var(--aipify-text-secondary)]">{l.emptyBody}</p>
-          ) : null}
-          {!folderBlocked ? (
+          {phase === "ready" && visible.length > 0 ? (
             <ul className="max-h-[36rem] overflow-y-auto">
               {visible.map((conversation) => {
                 const partner = recipients.find((item) => item.id === conversation.partnerId);
@@ -375,6 +383,51 @@ export function CertifiedSellersMessageDesk({
                   {recipients.find((item) => item.id === active.partnerId)?.displayName ||
                     l.unnamedRecipient}
                 </Link>
+                {onMoveFolder ? (
+                  <div className="ml-auto flex flex-wrap gap-2">
+                    {folder === "archive" || folder === "trash" ? (
+                      <button
+                        type="button"
+                        disabled={folderBusy || busy}
+                        className="rounded-lg border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+                        onClick={() => {
+                          const ids = active.rows.map((row) => text(row, "id")).filter(Boolean);
+                          setFolderBusy(true);
+                          void onMoveFolder(ids, "inbox", true).finally(() => setFolderBusy(false));
+                        }}
+                      >
+                        {l.restoreToInbox}
+                      </button>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          disabled={folderBusy || busy}
+                          className="rounded-lg border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+                          onClick={() => {
+                            const ids = active.rows.map((row) => text(row, "id")).filter(Boolean);
+                            setFolderBusy(true);
+                            void onMoveFolder(ids, "archive").finally(() => setFolderBusy(false));
+                          }}
+                        >
+                          {l.moveToArchive}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={folderBusy || busy}
+                          className="rounded-lg border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+                          onClick={() => {
+                            const ids = active.rows.map((row) => text(row, "id")).filter(Boolean);
+                            setFolderBusy(true);
+                            void onMoveFolder(ids, "trash").finally(() => setFolderBusy(false));
+                          }}
+                        >
+                          {l.moveToTrash}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ) : null}
               </div>
               <ol className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
                 {thread.map((row) => {
@@ -416,6 +469,7 @@ export function CertifiedSellersMessageDesk({
                   );
                 })}
               </ol>
+              {folder === "archive" || folder === "trash" ? null : (
               <form
                 className="space-y-2 border-t border-[color:var(--aipify-border)] p-3"
                 onSubmit={(event) => {
@@ -441,6 +495,7 @@ export function CertifiedSellersMessageDesk({
                   <p className="text-sm text-[color:var(--aipify-text-secondary)]">{notice}</p>
                 ) : null}
               </form>
+              )}
             </>
           ) : (
             <p className="p-4 text-sm text-[color:var(--aipify-text-secondary)]">{l.threadEmpty}</p>
