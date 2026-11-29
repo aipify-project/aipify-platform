@@ -13,15 +13,14 @@ import {
   isSalesPartnerTenantProductWritesActivated,
 } from "@/lib/sales-partner-commercial-product/product-admin";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
-import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
-import { SALES_PARTNER_COMMERCIAL_PRODUCT_KEY } from "@/lib/sales-partner-commercial-product/constants";
-
-const CATALOG_READ_TIMEOUT_MS = 10_000;
+import { loadTenantCommercialProductCatalog } from "@/lib/sales-partner-commercial-product/tenant-product-catalog";
 
 /**
  * Tenant Sales Partner product catalog for APP admin.
- * Reads present Core when available; writes fail-closed until Agent 1 activates.
- * Does not invent prices or product cards.
+ *
+ * Shows the business's own offerings for sellers — NEVER Aipify Product Center
+ * subscription SKUs (Sales Partner Starter/Growth/…) the company purchased.
+ * Writes fail-closed until Agent 1 activates tenant product writers.
  */
 export async function GET() {
   try {
@@ -42,15 +41,13 @@ export async function GET() {
     const organizationId = access.context.organization_id;
 
     let licenseActive = false;
-    let licenseLevelKey: string | null = null;
-    let maxActiveSellers: number | null = null;
+    let programId: string | null = null;
 
     if (organizationId) {
       const commercial = await readTenantCommercialLicenseForOwner(organizationId);
       if (commercial.ready && commercial.mayOperate) {
         licenseActive = true;
-        licenseLevelKey = commercial.snapshot.licenseLevelKey;
-        maxActiveSellers = commercial.snapshot.maxActiveSellers;
+        programId = commercial.snapshot.program.programId;
       }
     }
 
@@ -60,64 +57,26 @@ export async function GET() {
       subtitle?: string | null;
       status?: "draft" | "active" | "unlisted" | "unavailable";
       offeredToSellers?: boolean;
-      licenseLevelKey?: string | null;
       priceAvailable?: boolean;
       priceLabel?: string | null;
-      maxActiveSellers?: number | null;
     }> | null = null;
+    let catalogNotice: string | null = null;
 
-    if (licenseActive) {
-      let catalogTimedOut = false;
-      const catalog = await Promise.race([
-        loadAppCommerceCatalog({ supabase }),
-        new Promise<null>((resolve) => {
-          setTimeout(() => {
-            catalogTimedOut = true;
-            resolve(null);
-          }, CATALOG_READ_TIMEOUT_MS);
-        }),
-      ]);
-      if (!catalog && catalogTimedOut) {
-        return NextResponse.json(
-          {
-            error: "catalog_timeout",
-            access_state: "timeout",
-          },
-          { status: 504 },
-        );
-      }
-      if (catalog) {
-        const spProducts = catalog.products.filter(
-          (p) =>
-            p.productKey === SALES_PARTNER_COMMERCIAL_PRODUCT_KEY ||
-            p.productKey.startsWith("sales_partner"),
-        );
-        if (spProducts.length > 0) {
-          catalogRows = spProducts.map((p) => {
-            const price = p.prices[0] ?? null;
-            const priceAvailable = Boolean(price?.stripePriceId && price.amount > 0);
-            return {
-              productKey: p.productKey,
-              title: p.title ?? p.productKey,
-              subtitle: p.description,
-              status:
-                p.publicationStatus === "published"
-                  ? "active"
-                  : p.publicationStatus === "draft"
-                    ? "draft"
-                    : "unlisted",
-              offeredToSellers: p.publicationStatus === "published",
-              licenseLevelKey,
-              priceAvailable,
-              priceLabel:
-                priceAvailable && price
-                  ? `${price.amount} ${price.currency}/${price.interval}`
-                  : null,
-              maxActiveSellers,
-            };
-          });
-        }
-      }
+    if (licenseActive && organizationId) {
+      const tenantCatalog = await loadTenantCommercialProductCatalog({
+        organizationId,
+        programId,
+      });
+      catalogNotice = tenantCatalog.notice;
+      catalogRows = tenantCatalog.rows.map((row) => ({
+        productKey: row.productKey,
+        title: row.title,
+        subtitle: row.subtitle,
+        status: row.status,
+        offeredToSellers: row.offeredToSellers,
+        priceAvailable: row.priceAvailable,
+        priceLabel: row.priceLabel,
+      }));
     }
 
     const built = buildSalesPartnerProductAdminModel({
@@ -136,7 +95,11 @@ export async function GET() {
         rows: model.rows,
         emptyReason: model.emptyReason,
       },
+      catalog_source: "tenant_commercial",
+      catalog_notice: catalogNotice,
       canPersist: isSalesPartnerTenantProductWritesActivated(),
+      /** Explicit: Aipify subscription SKUs are not tenant offerings. */
+      excludes_aipify_subscription_catalog: true,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load products";
@@ -154,9 +117,7 @@ export async function GET() {
 export async function PATCH() {
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const access = await requireReadyAppPortalContext(supabase);
@@ -190,6 +151,44 @@ export async function PATCH() {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     console.error("[sales-partner/products PATCH]", message);
+    return NextResponse.json(
+      { error: message, access_state, persisted: false },
+      { status: rpcErrorStatus(message, access_state) },
+    );
+  }
+}
+
+export async function POST() {
+  try {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    const access = await requireReadyAppPortalContext(supabase);
+    if (!access.ok) return access.response;
+
+    const permission = await requireOrganizationViewPermission(
+      supabase,
+      "settings.manage",
+      "settings.manage",
+    );
+    if (!permission.ok) return permission.response;
+
+    // Create product requires Core tenant product writer — fail closed honestly.
+    return NextResponse.json(
+      {
+        ok: false,
+        persisted: false,
+        notice: "product_writer_not_activated",
+        message: "Create product opens when tenant product writing is authorized for your organization.",
+      },
+      { status: 423 },
+    );
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Failed to create product";
+    const access_state = isDatabaseExecutionError(message)
+      ? "database_execution_error"
+      : classifyAppPortalError(message);
     return NextResponse.json(
       { error: message, access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state) },

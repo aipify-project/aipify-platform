@@ -19,6 +19,7 @@ export default async function SalesPartnerOverviewPage() {
       licenseLevelKey={ctx.licenseLevelKey}
       maxActiveSellers={ctx.maxActiveSellers}
       activeSellerCount={ctx.activeSellerCount}
+      pendingInvitationCount={ctx.pendingInvitationCount}
       organizationId={ctx.organizationId}
     />
   );

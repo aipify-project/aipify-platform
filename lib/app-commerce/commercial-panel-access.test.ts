@@ -18,6 +18,7 @@ assert.ok(
 );
 assert.match(src, /commercial_license_not_operational/);
 assert.match(src, /activeSellerCount/);
+assert.match(src, /readTenantCommercialMembershipSummary/);
 assert.match(src, /Paid license present but not operational/);
 assert.match(src, /Paid APP owners must never be trapped/);
 
@@ -46,11 +47,35 @@ const productsPanel = readFileSync(
   "utf8",
 );
 assert.match(productsPanel, /AbortController/);
+assert.match(productsPanel, /productsCreateCta/);
 
 const productsRoute = readFileSync(
   join(process.cwd(), "app/api/app/sales-partner/products/route.ts"),
   "utf8",
 );
-assert.match(productsRoute, /CATALOG_READ_TIMEOUT_MS/);
+assert.match(productsRoute, /loadTenantCommercialProductCatalog/);
+assert.match(productsRoute, /excludes_aipify_subscription_catalog/);
+assert.doesNotMatch(productsRoute, /loadAppCommerceCatalog/);
 
-console.log("commercial-panel-access V23 contracts: ok");
+const catalogGuard = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/tenant-product-catalog.ts"),
+  "utf8",
+);
+assert.match(catalogGuard, /isAipifyCommercialSubscriptionProductKey/);
+assert.match(catalogGuard, /empty_unconfigured/);
+
+const materials = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/materials/route.ts"),
+  "utf8",
+);
+assert.match(materials, /tenant_materials_unconfigured/);
+assert.match(materials, /tenant_commercial/);
+
+const invite = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/invite/route.ts"),
+  "utf8",
+);
+assert.match(invite, /seller_invite_writer_not_activated/);
+assert.match(invite, /delivered: false/);
+
+console.log("commercial-panel-access V24 contracts: ok");

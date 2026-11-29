@@ -9576,7 +9576,7 @@
       "dimensionMismatch": "Image dimensions do not match the selected format. The original is preserved — no automatic crop.",
       "languageNeutral": "Language neutral",
       "preferredLanguageMissing": "No published material in your interface language — choose another language below.",
-      "designSuggestions": "Design suggestions",
+      "designSuggestions": "Material library",
       "linkOnlyHtmlHint": "HTML includes your personal sales link. Image embed activates after public delivery is approved."
     },
     "formats": {

@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-access";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
+import { readTenantCommercialMembershipSummary } from "@/lib/sales-partner-commercial-product/tenant-membership-summary";
 import { resolveCommerceTenantContext } from "./resolve-tenant";
 
 export type CommercialPanelAccess =
@@ -20,7 +21,9 @@ export type CommercialPanelAccess =
       userId: string;
       organizationId: string | null;
       maxActiveSellers: number | null;
+      /** Active memberships with role=seller only (owners excluded). */
       activeSellerCount: number | null;
+      pendingInvitationCount: number | null;
       licenseLevelKey: string | null;
       /** Commercial program id from Core license snapshot — never invent. */
       programId: string | null;
@@ -28,6 +31,7 @@ export type CommercialPanelAccess =
 
 /**
  * Prefer operational tenant_commercial when the session org has a live license.
+ * Paid license present but not operational → deny (do not fall through to CSP).
  * CSP/growth remains available for free Aipify partners without a paid program.
  */
 export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPanelAccess> => {
@@ -40,15 +44,24 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
     if (tenant?.organizationId) {
       const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
       if (commercial.ready && commercial.mayOperate) {
+        const programId = commercial.snapshot.program.programId;
+        const membership = await readTenantCommercialMembershipSummary({
+          organizationId: tenant.organizationId,
+          programId,
+          snapshotActiveMembershipCount: commercial.snapshot.activeSellerCount,
+          maxActiveSellers: commercial.snapshot.maxActiveSellers,
+        });
+
         return {
           kind: "allowed",
           source: "tenant_commercial",
           userId: user.id,
           organizationId: tenant.organizationId,
           maxActiveSellers: commercial.snapshot.maxActiveSellers,
-          activeSellerCount: commercial.snapshot.activeSellerCount,
+          activeSellerCount: membership?.activeSellerCount ?? 0,
+          pendingInvitationCount: membership?.pendingInvitationCount ?? 0,
           licenseLevelKey: commercial.snapshot.licenseLevelKey,
-          programId: commercial.snapshot.program.programId,
+          programId,
         };
       }
       // Paid license present but not operational — do not fall through to free CSP plane.
@@ -67,6 +80,7 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
         organizationId: null,
         maxActiveSellers: null,
         activeSellerCount: null,
+        pendingInvitationCount: null,
         licenseLevelKey: null,
         programId: null,
       };

@@ -36,7 +36,7 @@
       "faq3q": "What if a price is missing?",
       "faq3a": "Missing catalog prices are shown as unavailable — never as zero — and checkout stays closed.",
       "ctaContact": "Kontakt ze sprzedażą",
-      "ctaViewBranding": "Program branding",
+      "ctaViewBranding": "Ustawienia programu",
       "ctaViewEmails": "Email templates",
       "seatsLabel": "aktywni sprzedawcy",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
@@ -159,9 +159,9 @@
       "listTitle": "Katalog",
       "sidebarTitle": "Status i kanały",
       "sidebarBody": "Wybierz, jak każdy produkt pojawia się dla sprzedawców. Zapisywanie otwiera się, gdy edycja produktów jest dostępna.",
-      "emptyTitle": "No products to show yet",
-      "emptyBody": "Opublikowane produkty katalogu pojawią się tutaj, gdy licencja Sales Partner jest aktywna, a produkty są opublikowane dla organizacji.",
-      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyTitle": "Brak produktów dla sprzedawców",
+      "emptyBody": "Firma nie opublikowała jeszcze ofert dla sprzedawców. Utwórz produkt programu — to nie jest subskrypcja Aipify zakupiona przez organizację.",
+      "emptyAction": "Utwórz produkt",
       "emptyCatalog": "The product catalog is not published for this workspace yet.",
       "licenseInactive": "Activate a Sales Partner license before managing products.",
       "saveBlocked": "Zapisywanie zmian produktów nie jest jeszcze dostępne w tej przestrzeni roboczej.",
@@ -184,7 +184,8 @@
       "offerLabel": "Widoczne dla sprzedawców",
       "mediaHint": "Dodaj zdjęcia produktów, gdy przesyłanie multimediów będzie dostępne.",
       "searchPlaceholder": "Szukaj produktów",
-      "stickyHint": "Zmiany są zapisywane, gdy edycja produktów jest włączona dla organizacji."
+      "stickyHint": "Zmiany są zapisywane, gdy edycja produktów jest włączona dla organizacji.",
+      "createCta": "Utwórz produkt"
     },
     "ops": {
       "dashboardTitle": "Obszar Sales Partner",
@@ -224,7 +225,10 @@
         "academy": "Szkolenie i pomoc dla programu sprzedawców.",
         "email_templates": "Komunikaty produktowe — Stripe obsługuje potwierdzenia płatności.",
         "customers": "Leady i klienci programu sprzedażowego — nigdy wymyślane liczby."
-      }
+      },
+      "nextActionsTitle": "Zalecane następne kroki",
+      "salesUnavailable": "Sprzedaż w okresie pojawia się tutaj, gdy Core potwierdzi przypisaną sprzedaż — brak danych to niedostępne, nie zero.",
+      "commissionUnavailable": "Sumy prowizji pojawiają się, gdy Core ma dowody rozliczenia — nigdy wymyślane."
     },
     "commission": {
       "policyTitle": "Zasady prowizji z Core",
@@ -251,7 +255,15 @@
       "emptyBody": "Zaproś sprzedawców, gdy dostarczanie zaproszeń będzie dostępne dla organizacji. Pojemność pochodzi z potwierdzonej licencji Sales Partner.",
       "listTitle": "Lista sprzedawców",
       "inviteCta": "Zaproś sprzedawcę",
-      "inviteBlocked": "Zaproszenia sprzedawców otwierają się, gdy dostarczanie zaproszeń Core jest autoryzowane dla organizacji. Pojemność i liczby powyżej są na żywo z Core."
+      "inviteBlocked": "Zaproszenia sprzedawców otwierają się, gdy dostarczanie zaproszeń Core jest autoryzowane dla organizacji. Pojemność i liczby powyżej są na żywo z Core.",
+      "pendingLabel": "Oczekujące zaproszenia",
+      "inviteEmailLabel": "E-mail sprzedawcy",
+      "inviteEmailPlaceholder": "imie@firma.example",
+      "inviteInvalidEmail": "Podaj prawidłowy adres e-mail.",
+      "inviteAtCapacity": "Wszystkie miejsca sprzedawców są zajęte w tym planie.",
+      "inviteSent": "Zaproszenie dostarczone.",
+      "inviteRecordedNotSent": "Zaproszenie zapisane. Dostarczanie e-maili otworzy się po zatwierdzeniu dla organizacji.",
+      "ownerNotSeatNote": "Właściciele programu nie są liczeni jako miejsca sprzedawców. Aktywni sprzedawcy to tylko członkowie z rolą sprzedawcy."
     }
   }
 }

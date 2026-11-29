@@ -540,7 +540,7 @@
       "faq3q": "What if a price is missing?",
       "faq3a": "Missing catalog prices are shown as unavailable — never as zero — and checkout stays closed.",
       "ctaContact": "Kontakta försäljning",
-      "ctaViewBranding": "Program branding",
+      "ctaViewBranding": "Programinställningar",
       "ctaViewEmails": "Email templates",
       "seatsLabel": "aktiva säljare",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
@@ -663,9 +663,9 @@
       "listTitle": "Katalog",
       "sidebarTitle": "Status och kanaler",
       "sidebarBody": "Välj hur varje produkt visas för säljare. Sparande öppnas när produktredigering är tillgänglig för organisationen.",
-      "emptyTitle": "No products to show yet",
-      "emptyBody": "Publicerade katalogprodukter visas här när Sales Partner-licensen är aktiv och produkter är publicerade för organisationen.",
-      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyTitle": "Inga produkter för säljare ännu",
+      "emptyBody": "Företaget har inte publicerat erbjudanden för säljare ännu. Skapa en produkt för programmet — detta är inte Aipify-prenumerationen organisationen köpt.",
+      "emptyAction": "Skapa produkt",
       "emptyCatalog": "The product catalog is not published for this workspace yet.",
       "licenseInactive": "Activate a Sales Partner license before managing products.",
       "saveBlocked": "Att spara produktändringar är ännu inte tillgängligt för den här arbetsytan.",
@@ -688,7 +688,8 @@
       "offerLabel": "Synlig för säljare",
       "mediaHint": "Lägg till produktbilder när medieuppladdning är tillgänglig för arbetsytan.",
       "searchPlaceholder": "Sök produkter",
-      "stickyHint": "Ändringar sparas när produktredigering är aktiverad för organisationen."
+      "stickyHint": "Ändringar sparas när produktredigering är aktiverad för organisationen.",
+      "createCta": "Skapa produkt"
     },
     "ops": {
       "dashboardTitle": "Sales Partner-arbetsyta",
@@ -728,7 +729,10 @@
         "academy": "Utbildning och hjälp för säljarprogrammet.",
         "email_templates": "Produktsystemmeddelanden — Stripe äger betalningskvitton.",
         "customers": "Leads och kunder för säljarprogrammet — aldrig påhittade siffror."
-      }
+      },
+      "nextActionsTitle": "Rekommenderade nästa steg",
+      "salesUnavailable": "Periodens försäljning visas här när Core har bekräftad attribuerad försäljning — saknad data är otillgänglig, inte noll.",
+      "commissionUnavailable": "Provisionsbelopp visas när Core har kvalificerande avräkningsunderlag — aldrig påhittade."
     },
     "commission": {
       "policyTitle": "Provisionsregler från Core",
@@ -755,7 +759,15 @@
       "emptyBody": "Bjud in säljare när inbjudningsleverans är tillgänglig för organisationen. Kapacitet kommer från din bekräftade Sales Partner-licens.",
       "listTitle": "Säljarlista",
       "inviteCta": "Bjud in säljare",
-      "inviteBlocked": "Säljarinbjudningar öppnar när Core-inbjudningsleverans är godkänd för organisationen. Kapacitet och antal ovan är live från Core."
+      "inviteBlocked": "Säljarinbjudningar öppnar när Core-inbjudningsleverans är godkänd för organisationen. Kapacitet och antal ovan är live från Core.",
+      "pendingLabel": "Väntande inbjudningar",
+      "inviteEmailLabel": "Säljarens e-post",
+      "inviteEmailPlaceholder": "namn@foretag.example",
+      "inviteInvalidEmail": "Ange en giltig e-postadress.",
+      "inviteAtCapacity": "Alla säljarplatser används för den här planen.",
+      "inviteSent": "Inbjudan levererad.",
+      "inviteRecordedNotSent": "Inbjudan sparad. E-postleverans öppnar när den är godkänd för organisationen.",
+      "ownerNotSeatNote": "Programägare räknas inte som säljarplatser. Aktiva säljare är endast medlemmar med säljarroll."
     }
   }
 }

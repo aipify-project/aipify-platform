@@ -9570,7 +9570,7 @@
       "dimensionMismatch": "Wymiary obrazu nie pasują do wybranego formatu. Oryginał jest zachowany — bez automatycznego kadrowania.",
       "languageNeutral": "Neutralny językowo",
       "preferredLanguageMissing": "Brak opublikowanego materiału w języku interfejsu — wybierz inny język poniżej.",
-      "designSuggestions": "Propozycje designu",
+      "designSuggestions": "Biblioteka materiałów",
       "linkOnlyHtmlHint": "HTML zawiera Twój osobisty link sprzedażowy. Osadzanie obrazu aktywuje się po zatwierdzeniu publicznej dostawy."
     },
     "formats": {

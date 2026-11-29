@@ -36,7 +36,7 @@
       "faq3q": "What if a price is missing?",
       "faq3a": "Missing catalog prices are shown as unavailable — never as zero — and checkout stays closed.",
       "ctaContact": "Зв’язатися з відділом продажів",
-      "ctaViewBranding": "Program branding",
+      "ctaViewBranding": "Налаштування програми",
       "ctaViewEmails": "Email templates",
       "seatsLabel": "активні продавці",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
@@ -159,9 +159,9 @@
       "listTitle": "Каталог",
       "sidebarTitle": "Статус і канали",
       "sidebarBody": "Оберіть, як кожен продукт з’являється для продавців. Збереження відкривається, коли редагування доступне.",
-      "emptyTitle": "No products to show yet",
-      "emptyBody": "Опубліковані продукти каталогу з’являться тут після активації ліцензії Sales Partner і публікації продуктів для організації.",
-      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyTitle": "Ще немає продуктів для продавців",
+      "emptyBody": "Компанія ще не опублікувала пропозиції для продавців. Створіть продукт програми — це не підписка Aipify, яку придбала організація.",
+      "emptyAction": "Створити продукт",
       "emptyCatalog": "The product catalog is not published for this workspace yet.",
       "licenseInactive": "Activate a Sales Partner license before managing products.",
       "saveBlocked": "Збереження змін продуктів ще недоступне для цієї робочої області.",
@@ -184,7 +184,8 @@
       "offerLabel": "Видимо для продавців",
       "mediaHint": "Додайте зображення продуктів, коли завантаження медіа стане доступним.",
       "searchPlaceholder": "Пошук продуктів",
-      "stickyHint": "Зміни зберігаються, коли редагування продуктів увімкнено для організації."
+      "stickyHint": "Зміни зберігаються, коли редагування продуктів увімкнено для організації.",
+      "createCta": "Створити продукт"
     },
     "ops": {
       "dashboardTitle": "Робоча область Sales Partner",
@@ -224,7 +225,10 @@
         "academy": "Навчання та допомога для програми продавців.",
         "email_templates": "Продуктові системні повідомлення — Stripe обробляє квитанції про оплату.",
         "customers": "Ліди та клієнти програми продавців — ніколи вигадані числа."
-      }
+      },
+      "nextActionsTitle": "Рекомендовані наступні кроки",
+      "salesUnavailable": "Продажі за період з’являться тут, коли Core підтвердить атрибутовані продажі — відсутні дані недоступні, а не нуль.",
+      "commissionUnavailable": "Суми комісій з’являться, коли Core має кваліфікуючі розрахунки — ніколи вигадані."
     },
     "commission": {
       "policyTitle": "Правила комісій з Core",
@@ -251,7 +255,15 @@
       "emptyBody": "Запрошуйте продавців, коли доставка запрошень буде доступна для організації. Місткість береться з підтвердженої ліцензії Sales Partner.",
       "listTitle": "Список продавців",
       "inviteCta": "Запросити продавця",
-      "inviteBlocked": "Запрошення продавців відкриваються, коли доставка запрошень Core авторизована для організації. Місткість і лічильники вище — живі дані з Core."
+      "inviteBlocked": "Запрошення продавців відкриваються, коли доставка запрошень Core авторизована для організації. Місткість і лічильники вище — живі дані з Core.",
+      "pendingLabel": "Очікувальні запрошення",
+      "inviteEmailLabel": "Електронна пошта продавця",
+      "inviteEmailPlaceholder": "name@company.example",
+      "inviteInvalidEmail": "Введіть дійсну адресу електронної пошти.",
+      "inviteAtCapacity": "Усі місця продавців зайняті для цього плану.",
+      "inviteSent": "Запрошення доставлено.",
+      "inviteRecordedNotSent": "Запрошення збережено. Доставка електронної пошти відкриється після схвалення для організації.",
+      "ownerNotSeatNote": "Власники програми не зараховуються як місця продавців. Активні продавці — лише учасники з роллю продавця."
     }
   }
 }

@@ -540,7 +540,7 @@
       "faq3q": "Hva hvis prisen mangler?",
       "faq3a": "Manglende katalogpris vises som utilgjengelig — aldri som null — og checkout forblir stengt.",
       "ctaContact": "Kontakt salg",
-      "ctaViewBranding": "Programmerkevare",
+      "ctaViewBranding": "Programinnstillinger",
       "ctaViewEmails": "E-postmaler",
       "seatsLabel": "aktive selgere",
       "emptyCatalog": "Publiserte planpriser er ikke tilgjengelige ennå. Kravene vises kun for planlegging.",
@@ -663,9 +663,9 @@
       "listTitle": "Katalog",
       "sidebarTitle": "Status og kanaler",
       "sidebarBody": "Velg hvordan hvert produkt vises for selgere. Lagring åpner når produktredigering er tilgjengelig for organisasjonen.",
-      "emptyTitle": "Ingen produkter å vise ennå",
-      "emptyBody": "Publiserte katalogprodukter vises her når Sales Partner-lisensen er aktiv og produkter er publisert for organisasjonen.",
-      "emptyAction": "Åpne programoppsett for å se gjenstående steg.",
+      "emptyTitle": "Ingen produkter for selgere ennå",
+      "emptyBody": "Bedriften har ikke publisert tilbud til selgere ennå. Opprett et produkt for programmet — dette er ikke Aipify-abonnementet organisasjonen har kjøpt.",
+      "emptyAction": "Opprett produkt",
       "emptyCatalog": "Produktkatalogen er ikke publisert for dette arbeidsområdet ennå.",
       "licenseInactive": "Aktiver en Sales Partner-lisens før du administrerer produkter.",
       "saveBlocked": "Lagring av produktendringer er ikke tilgjengelig for dette arbeidsområdet ennå.",
@@ -688,7 +688,8 @@
       "offerLabel": "Synlig for selgere",
       "mediaHint": "Legg til produktbilder når medieopplasting er tilgjengelig for arbeidsområdet.",
       "searchPlaceholder": "Søk i produkter",
-      "stickyHint": "Endringer lagres når produktredigering er aktivert for organisasjonen."
+      "stickyHint": "Endringer lagres når produktredigering er aktivert for organisasjonen.",
+      "createCta": "Opprett produkt"
     },
     "ops": {
       "dashboardTitle": "Sales Partner-arbeidsområde",
@@ -728,7 +729,10 @@
         "academy": "Opplæring og hjelp for selgerprogrammet.",
         "email_templates": "Produktsystemmeldinger — Stripe eier betalingskvitteringer.",
         "customers": "Leads og kunder for selgerprogrammet — aldri oppdiktede tall."
-      }
+      },
+      "nextActionsTitle": "Anbefalte neste steg",
+      "salesUnavailable": "Salg i perioden vises her når Core har bekreftede attribuerte salg for programmet — manglende data er utilgjengelig, ikke null.",
+      "commissionUnavailable": "Provisjonssummer vises når Core har kvalifiserende oppgjørsgrunnlag — aldri oppdiktet."
     },
     "commission": {
       "policyTitle": "Provisjonsregler fra Core",
@@ -755,7 +759,15 @@
       "emptyBody": "Inviter selgere når invitasjonslevering er tilgjengelig for organisasjonen. Kapasitet kommer fra bekreftet Sales Partner-lisens.",
       "listTitle": "Selgerliste",
       "inviteCta": "Inviter selger",
-      "inviteBlocked": "Selgerinvitasjoner åpner når Core-invitasjonslevering er autorisert for organisasjonen. Kapasitet og tellere ovenfor er live fra Core."
+      "inviteBlocked": "Selgerinvitasjoner åpner når Core-invitasjonslevering er autorisert for organisasjonen. Kapasitet og tellere ovenfor er live fra Core.",
+      "pendingLabel": "Ventende invitasjoner",
+      "inviteEmailLabel": "Selger-e-post",
+      "inviteEmailPlaceholder": "navn@firma.example",
+      "inviteInvalidEmail": "Skriv inn en gyldig e-postadresse.",
+      "inviteAtCapacity": "Alle selgerplasser er i bruk for denne planen.",
+      "inviteSent": "Invitasjon levert.",
+      "inviteRecordedNotSent": "Invitasjon lagret. E-postlevering åpner når det er godkjent for organisasjonen.",
+      "ownerNotSeatNote": "Programeiere telles ikke som selgerplasser. Aktive selgere er kun medlemmer med selgerrolle."
     }
   }
 }

@@ -539,7 +539,7 @@
       "faq3q": "What if a price is missing?",
       "faq3a": "Missing catalog prices are shown as unavailable — never as zero — and checkout stays closed.",
       "ctaContact": "Contact sales",
-      "ctaViewBranding": "Program branding",
+      "ctaViewBranding": "Program settings",
       "ctaViewEmails": "Email templates",
       "ctaOnboarding": "Program setup",
       "termsTitle": "Terms and purchase conditions",
@@ -662,9 +662,9 @@
       "listTitle": "Catalog",
       "sidebarTitle": "Status and channels",
       "sidebarBody": "Choose how each product appears for sellers. Saving opens when product editing is available for your organization.",
-      "emptyTitle": "No products to show yet",
-      "emptyBody": "Published catalog products appear here after your Sales Partner license is active and products are published for your organization.",
-      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyTitle": "No products for sellers yet",
+      "emptyBody": "Your company has not published offerings for sellers yet. Create a product for your program — this is not the Aipify subscription your organization purchased.",
+      "emptyAction": "Create product",
       "emptyCatalog": "The product catalog is not published for this workspace yet.",
       "licenseInactive": "Activate a Sales Partner license before managing products.",
       "saveBlocked": "Saving product changes is not available yet for this workspace.",
@@ -687,7 +687,8 @@
       "offerLabel": "Visible to sellers",
       "mediaHint": "Add product images when media upload is available for your workspace.",
       "searchPlaceholder": "Search products",
-      "stickyHint": "Changes are saved when product editing is enabled for your organization."
+      "stickyHint": "Changes are saved when product editing is enabled for your organization.",
+      "createCta": "Create product"
     },
     "ops": {
       "dashboardTitle": "Sales Partner workspace",
@@ -727,7 +728,10 @@
         "academy": "Training and help for your seller program.",
         "email_templates": "Product system messages — Stripe owns payment receipts.",
         "customers": "Leads and customers for your seller program — never invented counts."
-      }
+      },
+      "nextActionsTitle": "Recommended next steps",
+      "salesUnavailable": "Current-period sales appear here when Core has confirmed attributed sales for your program — missing is unavailable, not zero.",
+      "commissionUnavailable": "Commission totals appear when Core has qualifying settlement evidence — never invented."
     },
     "commission": {
       "policyTitle": "Commission rules from Core",
@@ -754,7 +758,15 @@
       "emptyBody": "Invite sellers when invitation delivery is available for your organization. Capacity comes from your confirmed Sales Partner license.",
       "listTitle": "Seller roster",
       "inviteCta": "Invite seller",
-      "inviteBlocked": "Seller invitations open when Core invitation delivery is authorized for your organization. Capacity and counts above are live from Core."
+      "inviteBlocked": "Seller invitations open when Core invitation delivery is authorized for your organization. Capacity and counts above are live from Core.",
+      "pendingLabel": "Pending invitations",
+      "inviteEmailLabel": "Seller email",
+      "inviteEmailPlaceholder": "name@company.example",
+      "inviteInvalidEmail": "Enter a valid email address.",
+      "inviteAtCapacity": "All seller seats are in use for this plan.",
+      "inviteSent": "Invitation delivered.",
+      "inviteRecordedNotSent": "Invitation saved. Email delivery opens when approved for your organization.",
+      "ownerNotSeatNote": "Program owners are not counted as seller seats. Active sellers are members with the seller role only."
     }
   }
 }
