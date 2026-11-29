@@ -1343,6 +1343,13 @@
     "invitePrepared": "Zaproszenie przygotowane.",
     "inviteEmailNotSent": "Nie wysłano e-maila z zaproszeniem.",
     "inviteSetupLink": "Link konfiguracyjny",
-    "inviteSeatBlocked": "Brak dostępnych miejsc dla pracowników. Sprawdź pojemność subskrypcji przed zaproszeniem."
+    "inviteSeatBlocked": "Brak dostępnych miejsc dla pracowników. Sprawdź pojemność subskrypcji przed zaproszeniem.",
+    "inviteAlreadyPending": "Zaproszenie na ten adres e-mail już oczekuje.",
+    "cancelInvite": "Anuluj zaproszenie",
+    "cancelInviteConfirm": "Anulować to oczekujące zaproszenie? Link konfiguracyjny przestanie działać.",
+    "restore": "Przywróć dostęp",
+    "restoreConfirm": "Przywrócić dostęp tej osoby w organizacji?",
+    "restoreBlocked": "Przywracanie jest niedostępne, dopóki Core nie zostanie zastosowany. Dostęp pozostaje zawieszony.",
+    "inviteExpires": "Wygasa"
   }
 }

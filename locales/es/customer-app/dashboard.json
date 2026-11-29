@@ -489,6 +489,13 @@
     "invitePrepared": "Invitación preparada.",
     "inviteEmailNotSent": "No se envió ningún correo de invitación.",
     "inviteSetupLink": "Enlace de configuración",
-    "inviteSeatBlocked": "No hay plazas de empleado disponibles. Revise la capacidad de la suscripción antes de invitar."
+    "inviteSeatBlocked": "No hay plazas de empleado disponibles. Revise la capacidad de la suscripción antes de invitar.",
+    "inviteAlreadyPending": "Ya hay una invitación pendiente para este correo.",
+    "cancelInvite": "Cancelar invitación",
+    "cancelInviteConfirm": "¿Cancelar esta invitación pendiente? El enlace de configuración dejará de funcionar.",
+    "restore": "Restaurar acceso",
+    "restoreConfirm": "¿Restaurar el acceso de esta persona en la organización?",
+    "restoreBlocked": "La restauración no está disponible hasta que se aplique Core. El acceso permanece suspendido.",
+    "inviteExpires": "Caduca"
   }
 }
