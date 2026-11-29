@@ -81,7 +81,7 @@ export function productHeroAccentClass(accent: WorkspaceProductHero["accent"]): 
 /**
  * Build product cards from authoritative access reads.
  * Never invent Active for products without known entitlement.
- * Sales Partner has no APP entitlement read yet → under_review + contact.
+ * Sales Partner Mine produkter = tenant_commercial mayOperateProgram only (not CSP).
  */
 export function buildWorkspaceProductCards(
   access: KompisProductAccessRead
@@ -102,6 +102,11 @@ export function buildWorkspaceProductCards(
   let bedriftStatus: ProductCardStatus = "unknown";
   if (bedriftActive) bedriftStatus = "active";
   else if (access.bedrift === "not_licensed") bedriftStatus = "not_licensed";
+
+  const salesPartnerOwned = access.salesPartnerCommercial === "licensed";
+  let salesPartnerStatus: ProductCardStatus = "unknown";
+  if (salesPartnerOwned) salesPartnerStatus = "active";
+  else if (access.salesPartnerCommercial === "not_licensed") salesPartnerStatus = "available";
 
   /** Mine produkter = verified module entitlement — never require a known plan chip. */
   const web: WorkspaceProductCardModel = {
@@ -131,10 +136,16 @@ export function buildWorkspaceProductCards(
   const salesPartner: WorkspaceProductCardModel = {
     id: "sales_partner",
     hero: WORKSPACE_PRODUCT_HEROES.sales_partner,
-    status: "available",
-    inMyProducts: false,
-    openHref: "/app/store/sales-partner",
-    primaryAction: "view",
+    status: salesPartnerStatus,
+    inMyProducts: salesPartnerOwned,
+    openHref: salesPartnerOwned
+      ? FOUNDATION_NAV_BINDINGS.salesPartnerOverview
+      : "/app/store/sales-partner",
+    primaryAction: salesPartnerOwned
+      ? "open"
+      : salesPartnerStatus === "available"
+        ? "view"
+        : "view",
     planChip: null,
   };
 

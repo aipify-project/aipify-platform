@@ -198,6 +198,7 @@
     "acknowledgementBody": "Hvert forslag hjælper os med at bygge en bedre oplevelse.",
     "historyTitle": "Din feedbackhistorik",
     "historyEmpty": "Du har endnu ikke sendt feedback.",
+    "historyReplyLabel": "Svar fra Aipify",
     "close": "Luk",
     "feedbackTypes": {
       "bug_report": "Fejlrapport",

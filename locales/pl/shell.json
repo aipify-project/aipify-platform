@@ -185,6 +185,7 @@
     "acknowledgementBody": "Every suggestion helps us build a better experience.",
     "historyTitle": "Your feedback history",
     "historyEmpty": "You have not submitted feedback yet.",
+    "historyReplyLabel": "Odpowiedź od Aipify",
     "close": "Close",
     "feedbackTypes": {
       "bug_report": "Bug report",

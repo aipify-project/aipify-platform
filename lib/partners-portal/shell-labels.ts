@@ -64,6 +64,7 @@ export function buildPartnersPortalTopbarLabels(t: Translator): PartnersPortalTo
       acknowledgementBody: t(`${f}.acknowledgementBody`),
       historyTitle: t(`${f}.historyTitle`),
       historyEmpty: t(`${f}.historyEmpty`),
+      historyReplyLabel: t(`${f}.historyReplyLabel`),
       feedbackTypes: Object.fromEntries(
         FEEDBACK_TYPES.map((key) => [key, t(`${f}.feedbackTypes.${key}`)]),
       ) as VocWidgetLabels["feedbackTypes"],

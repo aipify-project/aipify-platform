@@ -13,6 +13,7 @@ const access: KompisProductAccessRead = {
   webKind: "known_plan",
   webPlan: "free",
   bedrift: "not_licensed",
+  salesPartnerCommercial: "not_licensed",
 };
 
 const catalog = buildCustomerCatalog({

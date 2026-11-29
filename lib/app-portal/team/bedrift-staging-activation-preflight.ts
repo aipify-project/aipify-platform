@@ -178,7 +178,8 @@ export const BEDRIFT_PRODUCTION_INSPECT_V16 = {
   project: BEDRIFT_PRODUCTION_PROJECT_REF,
   present: {
     get_customer_team_center: true,
-    member_status_ou_status: false,
+    /** Column exists on Production (2026-11-29 re-inspect); last-owner + restore RPCs still missing. */
+    member_status_ou_status: true,
     suspend_organization_user: true,
     suspend_last_owner: false,
     restore_organization_user: false,

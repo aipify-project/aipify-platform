@@ -35,6 +35,7 @@ export function buildVocWidgetLabels(t: Translator): VocWidgetLabels {
     acknowledgementBody: t(`${p}.acknowledgementBody`),
     historyTitle: t(`${p}.historyTitle`),
     historyEmpty: t(`${p}.historyEmpty`),
+    historyReplyLabel: t(`${p}.historyReplyLabel`),
     feedbackTypes: Object.fromEntries(
       FEEDBACK_TYPES.map((key) => [key, t(`${p}.feedbackTypes.${key}`)])
     ) as VocWidgetLabels["feedbackTypes"],

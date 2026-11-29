@@ -30,7 +30,7 @@ export default async function AppDeveloperSettingsPage() {
       redirect("/login?next=/app/settings/developer");
     }
     return (
-      <div className={`${AppLayoutClasses.page} max-w-3xl`}>
+      <div className={AppLayoutClasses.page}>
         <PlatformEmptyState
           title={t(`${p}.organizationSettingsAccess.deniedTitle`)}
           message={t(`${p}.organizationSettingsAccess.deniedBody`)}

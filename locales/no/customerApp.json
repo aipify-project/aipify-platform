@@ -23894,7 +23894,8 @@
       "unavailable": "Tilbakemeldingen kunne ikke lagres nå. Prøv igjen om litt.",
       "rateLimited": "For mange forsøk. Vent litt og prøv igjen."
     },
-    "trustStatementLinkAria": "Retningslinjer for kundetilbakemelding og produktforbedring"
+    "trustStatementLinkAria": "Retningslinjer for kundetilbakemelding og produktforbedring",
+    "historyReplyLabel": "Svar fra Aipify"
   },
   "aipifyHosts": {
     "title": "Aipify Hosts",

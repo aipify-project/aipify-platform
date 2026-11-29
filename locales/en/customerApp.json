@@ -32392,7 +32392,8 @@
       "unavailable": "Feedback could not be saved right now. Try again in a moment.",
       "rateLimited": "Too many attempts. Wait a moment and try again."
     },
-    "trustStatementLinkAria": "Customer Feedback & Product Improvement Policy"
+    "trustStatementLinkAria": "Customer Feedback & Product Improvement Policy",
+    "historyReplyLabel": "Reply from Aipify"
   },
   "companionContextEngine": {
     "title": "Companion Context Engine",

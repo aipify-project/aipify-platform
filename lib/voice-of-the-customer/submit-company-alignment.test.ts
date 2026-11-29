@@ -23,26 +23,43 @@ const sqlBody = read(VOC_SQL).split("create or replace function")[1] ?? "";
 assert.doesNotMatch(sqlBody, /_presence_tenant_for_auth\(\)/);
 
 const submitRoute = read("app/api/voice-of-the-customer/submit/route.ts");
-assert.match(submitRoute, /persist_unconfirmed|ok: true/);
-assert.match(submitRoute, /sanitizePagePath|split\("\?"\)/);
-assert.match(submitRoute, /description_required/);
+assert.match(submitRoute, /parseVocSubmitBody/);
+assert.match(submitRoute, /mapVocSubmitError/);
+assert.match(submitRoute, /idempotency_key/);
+assert.match(submitRoute, /result\.ok !== true \|\| !result\.id/);
 assert.doesNotMatch(submitRoute, /attachment_url/);
+
+const contract = read("lib/voice-of-the-customer/submit-contract.ts");
+assert.match(contract, /sanitizeFeedbackPageUrl/);
+assert.match(contract, /split\("\?"\)/);
+assert.match(contract, /empty_description/);
+assert.match(contract, /SECRETISH/);
 
 const dialog = read("components/app/voice-of-the-customer/ShareFeedbackDialog.tsx");
 assert.match(dialog, /payload\?\.ok === true/);
+assert.match(dialog, /payload\.id/);
 assert.match(dialog, /submitLockRef/);
 assert.match(dialog, /labels\.submitError/);
-assert.match(dialog, /sanitizePath/);
+assert.match(dialog, /sanitizePath|errorDetail|idempotency_key/);
+assert.match(dialog, /setErrorDetail/);
+assert.match(dialog, /admin_reply_text/);
+assert.match(dialog, /historyReplyLabel/);
 
 for (const loc of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.match(read(`locales/${loc}/shell.json`), /"submitError"/);
   assert.match(read(`locales/${loc}/shell.json`), /"trustStatementLinkAria"/);
+  assert.match(read(`locales/${loc}/shell.json`), /"historyReplyLabel"/);
 }
 
 // V16 YES pack SHAs still pin (not reapplied)
 assert.equal(
   sha256("docs/platform/sql-candidates/get_customer_team_center_member_status_v1.sql"),
   "0cd4902b5a7684913aca7c7445518800c1c2c152dbfffeebf29554e24a1d7857",
+);
+
+assert.equal(
+  sha256("docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql"),
+  "3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2",
 );
 
 console.log("submit-company-alignment.test.ts: ok");
