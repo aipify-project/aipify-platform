@@ -41,7 +41,7 @@ export function parseTenantSellerMessageFolder(raw: unknown): TenantSellerMessag
 }
 
 export function isTenantSellerMessagesCoreApplied(): boolean {
-  return TENANT_SELLER_MESSAGES_CORE_APPLIED === true;
+  return Boolean(TENANT_SELLER_MESSAGES_CORE_APPLIED);
 }
 
 /** Delivery lifecycle: recorded is not delivered. */

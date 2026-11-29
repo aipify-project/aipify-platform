@@ -17,10 +17,7 @@ export type TenantSellerMessagesCoreDenial =
   | "rpc_error";
 
 type RpcClient = {
-  rpc: (
-    fn: string,
-    args?: Record<string, unknown>,
-  ) => Promise<{ data: unknown; error: { message?: string } | null }>;
+  rpc: (fn: string, args?: Record<string, unknown>) => any;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
