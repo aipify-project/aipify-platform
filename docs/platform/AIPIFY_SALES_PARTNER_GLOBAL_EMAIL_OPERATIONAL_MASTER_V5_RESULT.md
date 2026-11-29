@@ -4,7 +4,8 @@ Date: 2026-11-29
 Brief: /Users/veltrix/Downloads/AGENT_4_SALES_PARTNER_GLOBAL_EMAIL_OPERATIONAL_MASTER_V5.text
 Worktree: /Users/veltrix/Development/wt-agent4-sp-global-email-v5-20261129
 Branch: feat/sales-partner-global-email-operational-master-v5
-PR: (pending push)
+PR: https://github.com/aipify-project/aipify-platform/pull/597 (MERGED)
+Merge SHA: 890ef3a963e85161e3fcd881d9c128355f87d396
 #584: NOT MERGED
 
 ============================================================
@@ -20,10 +21,18 @@ GATES
 ============================================================
 CODE_READY: PASS
 INTEGRATION_READY: PARTIAL — writers/send/attribution SQL need separate YES + Agent 1 SoR
-LIVE: PENDING — PR + Production READY both projects
+LIVE: PASS — Production READY both projects for #597
 OPERATIONAL: PARTIAL — preview/renderer/dispatch contract ready; send/persist fail-closed
 E2E_VERIFIED: BLOCKED — no Staging send YES / no licensed tenant purchase / no transport accept
 COMPLETE: NO
+
+============================================================
+PRODUCTION
+============================================================
+aipify-platform (app.aipify.ai):
+  dpl_2ACyA7wzEE8QFRnEdsZzLtHGqNGs  READY  sha=890ef3a96 (#597)
+aipify-platform-iz5z (aipify.ai):
+  dpl_5CM5MNjwRqZQza9XDb6fMBqS7aWM  READY  sha=890ef3a96 (#597)
 
 ============================================================
 DELIVERED (V5 delta)
@@ -66,10 +75,10 @@ E. Sales Partner journey
 ============================================================
 PER FEATURE MATRIX
 ============================================================
-Email engine/renderer     CODE_READY | send FAIL_CLOSED | OPERATIONAL_PARTIAL
-Email preview API         CODE_READY | LIVE code pending deploy
-Email staging send        CODE_READY | 423 FAIL_CLOSED
-Invoice/receipt templates CODE_READY | Agent1 SoR evidence required
+Email engine/renderer     CODE_READY | send FAIL_CLOSED | OPERATIONAL_PARTIAL | LIVE code
+Email preview API         CODE_READY | LIVE
+Email staging send        CODE_READY | 423 FAIL_CLOSED | LIVE guard
+Invoice/receipt templates CODE_READY | Agent1 SoR evidence required | LIVE templates
 White-label persist       YES candidate only | writers FAIL_CLOSED
 PoA attribution SQL       YES candidate only | persist FAIL_CLOSED
 PoA analytics             honest unavailable | LIVE panel (prior)
@@ -94,6 +103,7 @@ npx tsx lib/sales-partner-commercial-product/email-engine.test.ts — ok
 npx tsx lib/sales-partner-commercial-product/commercial-product.test.ts — ok
 npx tsx lib/sales-partner-commercial-product/commercial-product.contract.test.ts — ok
 Locales updated: en/no/sv/da/pl/uk/es (emailAdmin delivery/category/audience keys)
+Preview Vercel checks: both projects PASS before merge
 
 ============================================================
 YES PACK
