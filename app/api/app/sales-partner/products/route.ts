@@ -11,8 +11,7 @@ import {
   buildSalesPartnerProductAdminModel,
   isSalesPartnerTenantProductWritesActivated,
 } from "@/lib/sales-partner-commercial-product/product-admin";
-import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
-import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
+import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
 import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
 import { SALES_PARTNER_COMMERCIAL_PRODUCT_KEY } from "@/lib/sales-partner-commercial-product/constants";
 
@@ -46,17 +45,11 @@ export async function GET() {
     let maxActiveSellers: number | null = null;
 
     if (organizationId) {
-      const license = await readSalesPartnerLicenseSnapshots(supabase, {
-        organizationId,
-      });
-      if (license.ready) {
-        const commercial = license.snapshots.find((s) => s.program.kind === "tenant_commercial");
-        if (commercial) {
-          const ops = resolveCommercialLicenseOperationalAccess(commercial);
-          licenseActive = ops.mayOperateProgram;
-          licenseLevelKey = commercial.licenseLevelKey;
-          maxActiveSellers = commercial.maxActiveSellers;
-        }
+      const commercial = await readTenantCommercialLicenseForOwner(organizationId);
+      if (commercial.ready && commercial.mayOperate) {
+        licenseActive = true;
+        licenseLevelKey = commercial.snapshot.licenseLevelKey;
+        maxActiveSellers = commercial.snapshot.maxActiveSellers;
       }
     }
 

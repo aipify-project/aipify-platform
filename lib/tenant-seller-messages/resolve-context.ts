@@ -1,10 +1,14 @@
 /**
  * Resolve tenant-commercial messaging context from Core license snapshot.
  * Never invent program IDs. Fail closed when license/program missing.
+ *
+ * Snapshot EXECUTE is service_role-only — uses commercial-license-read.
  */
 
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
+import {
+  readTenantCommercialLicenseForOwner,
+  type TenantCommercialLicenseRead,
+} from "@/lib/sales-partner-commercial-product/commercial-license-read";
 
 export type TenantSellerMessagesContext =
   | {
@@ -22,30 +26,30 @@ export type TenantSellerMessagesContext =
         | "license_inactive";
     };
 
+type CommercialReader = (
+  ownerTenantId: string | null | undefined,
+) => Promise<TenantCommercialLicenseRead>;
+
 export async function resolveTenantSellerMessagesContext(
-  supabase: SupabaseClient,
+  _supabase: unknown,
   organizationId: string | null | undefined,
+  readLicense: CommercialReader = readTenantCommercialLicenseForOwner,
 ): Promise<TenantSellerMessagesContext> {
   const org = typeof organizationId === "string" ? organizationId.trim() : "";
   if (!org) return { ok: false, reason: "tenant_required" };
 
-  const license = await readSalesPartnerLicenseSnapshots(supabase, {
-    organizationId: org,
-  });
-  if (!license.ready || license.snapshots.length === 0) {
+  const commercial = await readLicense(org);
+  if (!commercial.ready) {
     return { ok: false, reason: "license_unavailable" };
   }
-
-  const commercial = license.snapshots.find((s) => s.program.kind === "tenant_commercial");
-  if (!commercial) return { ok: false, reason: "program_missing" };
-  if (commercial.status !== "active" && commercial.status !== "grace_period") {
+  if (!commercial.mayOperate) {
     return { ok: false, reason: "license_inactive" };
   }
 
   return {
     ok: true,
-    programId: commercial.program.programId,
-    ownerTenantId: commercial.program.ownerTenantId,
+    programId: commercial.snapshot.program.programId,
+    ownerTenantId: commercial.snapshot.program.ownerTenantId,
     licenseActive: true,
   };
 }
