@@ -53,10 +53,17 @@ assert.match(chromeSrc, /KompisWebSalesLocaleSwitcher/);
 
 const salesPage = read("components/marketing/kompis-web-sales/KompisWebSalesPage.tsx");
 assert.match(salesPage, /growthPartners\.learnMore/);
+assert.match(salesPage, /growthPartners\.certifiedPartnerCta/);
+assert.match(salesPage, /hrefs\.certifiedSalesPartner/);
 assert.doesNotMatch(
   salesPage,
   /href=\{labels\.hrefs\.growthPartners\}[\s\S]{0,120}footer\.becomeSeller/,
   "secondary Growth Partners CTA must not reuse Become a seller label",
+);
+assert.doesNotMatch(
+  salesPage,
+  /href=\{labels\.hrefs\.certifiedSalesPartner\}[\s\S]{0,120}growthPartners\.cta/,
+  "Certified Sales Partner link must not reuse Growth Partners Become a seller label",
 );
 
 console.log("kompis-web-sales sales-chrome-routes: PASS");

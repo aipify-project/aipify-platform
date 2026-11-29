@@ -25,9 +25,23 @@ export const AIPIFY_SOFTWARE_APPLICATION_JSON_LD = {
   },
 } as const;
 
+/** Apex marketing host — cookie locales are not separate indexable URLs. */
+export const AIPIFY_WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Aipify",
+  url: "https://aipify.ai/",
+  publisher: {
+    "@type": "Organization",
+    name: "Aipify Group AS",
+  },
+  inLanguage: ["en", "no", "sv", "da", "pl", "uk", "es"],
+} as const;
+
 export function buildKompisWebSalesJsonLdScripts(): string[] {
   return [
     JSON.stringify(AIPIFY_ORGANIZATION_JSON_LD),
     JSON.stringify(AIPIFY_SOFTWARE_APPLICATION_JSON_LD),
+    JSON.stringify(AIPIFY_WEBSITE_JSON_LD),
   ];
 }
