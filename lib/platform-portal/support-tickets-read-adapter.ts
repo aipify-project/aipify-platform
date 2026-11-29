@@ -492,6 +492,36 @@ export async function getPlatformSupportTicket(
     };
   }
 
+  const baseItem =
+    row.item && typeof row.item === "object"
+      ? (row.item as Record<string, unknown>)
+      : {};
+
+  // Optional identity enrichment — never invent fields when RPC missing/fails.
+  let identity: Record<string, unknown> = {};
+  try {
+    const identityRes = await supabase.rpc("get_platform_support_ticket_identity", {
+      p_id: id,
+    });
+    const identityRow =
+      !identityRes.error &&
+      identityRes.data &&
+      typeof identityRes.data === "object" &&
+      !Array.isArray(identityRes.data)
+        ? (identityRes.data as Record<string, unknown>)
+        : null;
+    if (identityRow?.ok === true && identityRow.found === true) {
+      identity = {
+        customer_id: nonEmptyStringOrNull(identityRow.customer_id),
+        product_label: nonEmptyStringOrNull(identityRow.product_label),
+        avatar_url: nonEmptyStringOrNull(identityRow.avatar_url),
+        organization_name: nonEmptyStringOrNull(identityRow.organization_name),
+      };
+    }
+  } catch {
+    identity = {};
+  }
+
   return {
     ok: true,
     live: true,
@@ -501,10 +531,7 @@ export async function getPlatformSupportTicket(
       typeof row.privacy_note === "string"
         ? row.privacy_note
         : "Platform Support detail read of APP ticket SoT.",
-    item:
-      row.item && typeof row.item === "object"
-        ? (row.item as Record<string, unknown>)
-        : {},
+    item: { ...baseItem, ...identity },
     timeline: Array.isArray(row.timeline) ? row.timeline : [],
   };
 }
