@@ -48,6 +48,8 @@
     "continueToPayment": "Continuar al pago seguro",
     "closePurchase": "Cerrar",
     "purchaseDialogTitle": "Completar compra",
-    "noCommitment": "Sin permanencia. Cancela cuando quieras."
+    "noCommitment": "Sin permanencia. Cancela cuando quieras.",
+    "salesPartnerTitle": "Sales Partner",
+    "salesPartnerDescription": "Venda productos Aipify con el programa comercial de su empresa."
   }
 }

@@ -53,12 +53,14 @@ function categoryLabel(category: CatalogCategory, labels: CustomerCatalogLabels)
 function productTitle(product: CatalogProduct, labels: CustomerCatalogLabels): string {
   if (product.titleKey === "kompisWeb") return labels.kompisWebTitle;
   if (product.titleKey === "kompisBedrift") return labels.kompisBedriftTitle;
+  if (product.titleKey === "salesPartner") return labels.salesPartnerTitle;
   return product.title ?? labels.otherCategory;
 }
 
 function productDescription(product: CatalogProduct, labels: CustomerCatalogLabels): string | null {
   if (product.descriptionKey === "kompisWeb") return labels.kompisWebDescription;
   if (product.descriptionKey === "kompisBedrift") return labels.kompisBedriftDescription;
+  if (product.descriptionKey === "salesPartner") return labels.salesPartnerDescription;
   return product.description;
 }
 

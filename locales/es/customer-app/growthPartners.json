@@ -185,7 +185,7 @@
       "emptyTitle": "Aún no hay nada que mostrar",
       "emptyBody": "Cuando Core tenga registros confirmados para esta área, aparecerán aquí. Complete la configuración o espere a que termine el cumplimiento.",
       "emptyAction": "Abrir configuración del programa",
-      "emptyWaitingCore": "Esperando datos de Core",
+      "emptyWaitingCore": "Los datos del programa no están disponibles. Inténtelo de nuevo.",
       "itemsReady": "{count} elementos listos en Core",
       "surfaces": {
         "onboarding": "Configuración del programa",

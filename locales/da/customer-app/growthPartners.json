@@ -702,7 +702,7 @@
       "emptyTitle": "Intet at vise endnu",
       "emptyBody": "Når Core har bekræftede poster for området, vises de her. Fuldfør opsætning eller vent på opfyldelse.",
       "emptyAction": "Åbn programopsætning",
-      "emptyWaitingCore": "Venter på Core-data",
+      "emptyWaitingCore": "Programdata er utilgængelige. Prøv igen.",
       "itemsReady": "{count} elementer klar i Core",
       "surfaces": {
         "onboarding": "Programopsætning",

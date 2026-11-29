@@ -702,7 +702,7 @@
       "emptyTitle": "Inget att visa ännu",
       "emptyBody": "När Core har bekräftade poster för området visas de här. Slutför installationen eller vänta på uppfyllelse.",
       "emptyAction": "Öppna programinstallation",
-      "emptyWaitingCore": "Väntar på Core-data",
+      "emptyWaitingCore": "Programdata är inte tillgängliga. Försök igen.",
       "itemsReady": "{count} objekt redo i Core",
       "surfaces": {
         "onboarding": "Programinstallation",

@@ -48,6 +48,8 @@
     "continueToPayment": "Fortsæt til sikker betaling",
     "closePurchase": "Luk",
     "purchaseDialogTitle": "Fuldfør køb",
-    "noCommitment": "Ingen bindingstid. Opsig når som helst."
+    "noCommitment": "Ingen bindingstid. Opsig når som helst.",
+    "salesPartnerTitle": "Sales Partner",
+    "salesPartnerDescription": "Sælg Aipify-produkter med virksomhedens salgsprogram."
   }
 }

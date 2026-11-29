@@ -315,3 +315,36 @@ export function assertNoFullLicenseCodeLeak(payload: unknown): boolean {
   const text = JSON.stringify(payload ?? null);
   return !/AIP-SUB-[0-9A-F]{32}/i.test(text);
 }
+
+/** How an existing customer license should be labeled in the admin grant dialog. */
+export type PlatformLicenseGrantKind = "lifetime" | "paid" | "admin" | "other";
+
+export function classifyPlatformLicenseGrantKind(input: {
+  productCode: string | null | undefined;
+  status: string | null | undefined;
+  commercialLifetime: boolean;
+}): PlatformLicenseGrantKind {
+  const status = (input.status ?? "").toLowerCase();
+  const code = (input.productCode ?? "").toLowerCase();
+  if (status !== "active" && status !== "pending") return "other";
+  if (input.commercialLifetime && (code === "app_subscription" || code.includes("lifetime"))) {
+    return "lifetime";
+  }
+  if (code === "app_subscription") return "paid";
+  if (status === "active" || status === "pending") return "admin";
+  return "other";
+}
+
+/** True when an assignable catalog product already has an active/pending license. */
+export function productHasActiveLicenseConflict(
+  productCode: string | null | undefined,
+  licenses: Array<{ productCode: string | null; status: string | null }>,
+): boolean {
+  const code = (productCode ?? "").toLowerCase();
+  if (!code) return false;
+  return licenses.some((license) => {
+    const licenseCode = (license.productCode ?? "").toLowerCase();
+    const status = (license.status ?? "").toLowerCase();
+    return licenseCode === code && (status === "active" || status === "pending");
+  });
+}

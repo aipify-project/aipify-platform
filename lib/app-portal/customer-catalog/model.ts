@@ -28,6 +28,7 @@ const KNOWN_IMAGES: Record<string, string> = {
 const FAMILY_IDS = {
   website_kompis: ["website_kompis", "kompis_web", "kompis-web"],
   kompis_bedrift: ["kompis_bedrift", "kompis-bedrift"],
+  sales_partner: ["sales_partner", "sales-partner", "aipify_sales_partner"],
 } as const;
 
 export type CatalogInterval = "month" | "year";
@@ -50,9 +51,9 @@ export type CatalogProduct = {
   id: string;
   categoryId: string;
   /** Locale title key. Null when the title comes from Platform text. */
-  titleKey: "kompisWeb" | "kompisBedrift" | null;
+  titleKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | null;
   title: string | null;
-  descriptionKey: "kompisWeb" | "kompisBedrift" | null;
+  descriptionKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | null;
   description: string | null;
   imagePath: string | null;
   state: CatalogProductState;
@@ -204,7 +205,8 @@ function matchesFamily(id: string, family: keyof typeof FAMILY_IDS): boolean {
 }
 
 function webState(access: KompisProductAccessRead): CatalogProductState {
-  if (access.webKind === "known_plan" && access.webPlan) return "active";
+  // Match Mine produkter: module ownership (known or unknown plan) is active.
+  if (access.webKind === "known_plan" || access.webKind === "unknown_plan") return "active";
   if (access.webKind === "no_module") return "not_licensed";
   return "unknown";
 }
@@ -212,6 +214,12 @@ function webState(access: KompisProductAccessRead): CatalogProductState {
 function bedriftState(access: KompisProductAccessRead): CatalogProductState {
   if (access.bedrift === "licensed") return "active";
   if (access.bedrift === "not_licensed") return "not_licensed";
+  return "unknown";
+}
+
+function salesPartnerState(access: KompisProductAccessRead): CatalogProductState {
+  if (access.salesPartnerCommercial === "licensed") return "active";
+  if (access.salesPartnerCommercial === "not_licensed") return "not_licensed";
   return "unknown";
 }
 
@@ -340,11 +348,52 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
   };
   if (bedriftOffer) bedrift = mergeOffer(bedrift, bedriftOffer, commerceCheckoutEnabled);
 
+  const salesPartnerStateValue = salesPartnerState(input.access);
+  const salesPartnerOffer = offers.find((row) => {
+    const id = rowId(row);
+    return id ? matchesFamily(id, "sales_partner") : false;
+  });
+  let salesPartner: CatalogProduct = {
+    id: "sales_partner",
+    categoryId: resolveStoreCategoryId({
+      productKey: "sales_partner",
+      category: salesPartnerOffer?.category ?? "sales_growth",
+    }),
+    titleKey: "salesPartner",
+    title: null,
+    descriptionKey: "salesPartner",
+    description: null,
+    imagePath: KNOWN_IMAGES.sales_partner ?? null,
+    state: salesPartnerStateValue,
+    lifetime: false,
+    prices: [],
+    features: [],
+    dependsOnProductKeys: [],
+    openHref:
+      salesPartnerStateValue === "active" ? FOUNDATION_NAV_BINDINGS.salesPartnerOverview : null,
+    checkoutEnabled: false,
+  };
+  if (salesPartnerOffer) {
+    salesPartner = mergeOffer(salesPartner, salesPartnerOffer, commerceCheckoutEnabled);
+    // Entitlement wins over catalog defaults (never show purchase CTA when licensed).
+    if (salesPartnerStateValue === "active") {
+      salesPartner = {
+        ...salesPartner,
+        state: "active",
+        checkoutEnabled: false,
+        openHref: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
+      };
+    } else if (salesPartnerStateValue === "not_licensed") {
+      salesPartner = { ...salesPartner, state: "not_licensed" };
+    }
+  }
+
   const dynamic = offers
     .map((row) => dynamicProduct(row, commerceCheckoutEnabled))
-    .filter((product): product is CatalogProduct => Boolean(product));
+    .filter((product): product is CatalogProduct => Boolean(product))
+    .filter((product) => !matchesFamily(product.id, "sales_partner"));
 
-  const products = [web, bedrift, ...dynamic];
+  const products = [web, bedrift, salesPartner, ...dynamic];
   const categoryIds = sortStoreCategoryIds(["all", ...products.map((product) => product.categoryId)]);
   const categories: CatalogCategory[] = categoryIds.map((id) => {
     const sample = products.find((product) => product.categoryId === id);

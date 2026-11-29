@@ -198,7 +198,7 @@
       "emptyTitle": "Nic jeszcze do wyświetlenia",
       "emptyBody": "Gdy Core ma potwierdzone rekordy dla tego obszaru, pojawią się tutaj. Dokończ konfigurację lub poczekaj na fulfillment.",
       "emptyAction": "Otwórz konfigurację programu",
-      "emptyWaitingCore": "Oczekiwanie na dane Core",
+      "emptyWaitingCore": "Dane programu są niedostępne. Spróbuj ponownie.",
       "itemsReady": "{count} elementów gotowych w Core",
       "surfaces": {
         "onboarding": "Konfiguracja programu",

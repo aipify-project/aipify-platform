@@ -175,6 +175,40 @@ const lifetimeCatalog = buildCustomerCatalog({
 assert.equal(lifetimeCatalog.products.find((product) => product.id === "website_kompis")?.lifetime, true);
 assert.equal(lifetimeCatalog.products.find((product) => product.id === "website_kompis")?.state, "active");
 
+const unknownPlanOwned = buildCustomerCatalog({
+  billing: null,
+  access: {
+    webKind: "unknown_plan",
+    webPlan: null,
+    bedrift: "not_licensed",
+    salesPartnerCommercial: "not_licensed",
+  },
+  license: { planName: "Lifetime", licenseStatus: "lifetime" },
+  billingUnavailable: false,
+});
+assert.equal(unknownPlanOwned.products.find((product) => product.id === "website_kompis")?.state, "active");
+assert.equal(unknownPlanOwned.products.find((product) => product.id === "website_kompis")?.lifetime, true);
+assert.equal(
+  unknownPlanOwned.products.find((product) => product.id === "website_kompis")?.openHref,
+  "/app/website-kompis",
+);
+
+const salesPartnerLicensed = buildCustomerCatalog({
+  billing: null,
+  access: {
+    webKind: "no_module",
+    webPlan: null,
+    bedrift: "not_licensed",
+    salesPartnerCommercial: "licensed",
+  },
+  billingUnavailable: false,
+});
+const spCard = salesPartnerLicensed.products.find((product) => product.id === "sales_partner");
+assert.equal(spCard?.state, "active");
+assert.equal(spCard?.checkoutEnabled, false);
+assert.equal(spCard?.openHref, "/app/sales-partner");
+assert.equal(spCard?.titleKey, "salesPartner");
+
 const installPanel = readFileSync(
   join(process.cwd(), "components/app/platform-install/PlatformInstallDashboardPanel.tsx"),
   "utf8",
