@@ -801,6 +801,7 @@
         "product": "Product / module",
         "productNone": "Not specified",
         "productUnavailable": "No licensed products are listed yet — you can still send the enquiry.",
+        "productReadUnavailable": "Licensed products could not be loaded right now — you can still send the enquiry.",
         "senderTitle": "Sender",
         "senderWorkspace": "Workspace",
         "senderCompany": "Company",

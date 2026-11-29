@@ -108,6 +108,8 @@ export type VocFeedbackCenterLabels = {
   back: string;
   principle: string;
   emptyState: string;
+  /** Customer asked for a response on this submission. */
+  wantsResponse: string;
   sections: {
     overview: string;
     feedback: string;

@@ -4620,6 +4620,7 @@
     "back": "Back to platform",
     "principle": "The people using Aipify every day are one of our greatest sources of innovation.",
     "emptyState": "No feedback available.",
+    "wantsResponse": "Requested a response",
     "sections": {
       "overview": "Overview",
       "feedback": "Feedback table",

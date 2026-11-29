@@ -3,3 +3,4 @@ export * from "./parse";
 export * from "./labels";
 export * from "./presentation";
 export * from "./profile-change-intent";
+export * from "./context-dto";

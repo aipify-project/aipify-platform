@@ -73,6 +73,7 @@ export function buildVocFeedbackCenterLabels(t: Translator): VocFeedbackCenterLa
     back: t(`${p}.back`),
     principle: t(`${p}.principle`),
     emptyState: t(`${p}.emptyState`),
+    wantsResponse: t(`${p}.wantsResponse`),
     sections: {
       overview: t(`${p}.sections.overview`),
       feedback: t(`${p}.sections.feedback`),

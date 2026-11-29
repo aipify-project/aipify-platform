@@ -1932,6 +1932,7 @@
         "product": "Produkt / modul",
         "productNone": "Ikke spesifisert",
         "productUnavailable": "Ingen licenserede produkter er listet endnu — du kan stadig sende henvendelsen.",
+        "productReadUnavailable": "Licenserede produkter kunne ikke hentes lige nu — du kan stadig sende henvendelsen.",
         "senderTitle": "Afsender",
         "senderWorkspace": "Arbejdsområde",
         "senderCompany": "Virksomhed",

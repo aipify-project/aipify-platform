@@ -676,6 +676,7 @@
         "product": "Produkt / moduł",
         "productNone": "Nie określono",
         "productUnavailable": "Brak listy licencjonowanych produktów — możesz nadal wysłać zgłoszenie.",
+        "productReadUnavailable": "Nie udało się wczytać licencjonowanych produktów — możesz nadal wysłać zgłoszenie.",
         "senderTitle": "Nadawca",
         "senderWorkspace": "Przestrzeń robocza",
         "senderCompany": "Firma",

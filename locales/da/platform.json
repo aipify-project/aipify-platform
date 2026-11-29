@@ -5942,6 +5942,7 @@
     "back": "Tilbage til platformen",
     "principle": "Menneskerne, der bruger Aipify hver dag, er en af vores største innovationskilder.",
     "emptyState": "Ingen feedback tilgængelig.",
+    "wantsResponse": "Bad om svar",
     "sections": {
       "overview": "Oversigt",
       "feedback": "Feedbacktabel",

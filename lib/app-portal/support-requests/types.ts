@@ -199,6 +199,8 @@ export type SupportRequestsLabels = {
     product: string;
     productNone: string;
     productUnavailable: string;
+    /** Entitlement read failed — distinct from an empty licensed set. */
+    productReadUnavailable: string;
     senderTitle: string;
     senderWorkspace: string;
     senderCompany: string;
