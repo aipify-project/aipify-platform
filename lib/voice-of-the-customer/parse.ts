@@ -99,6 +99,8 @@ function parseFeedbackRow(raw: unknown): FeedbackRow | null {
     customer: asString(row.customer, "Customer"),
     submitted_at: asString(row.submitted_at ?? row.created_at),
     created_at: asString(row.created_at),
+    admin_reply_text: asString(row.admin_reply_text),
+    admin_replied_at: asString(row.admin_replied_at),
   };
 }
 

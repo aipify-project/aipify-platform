@@ -39,6 +39,9 @@ export type FeedbackRow = {
   customer: string;
   submitted_at: string;
   created_at: string;
+  /** Present only after Agent 3 reply-text Core lands — empty until then. */
+  admin_reply_text: string;
+  admin_replied_at: string;
 };
 
 export type TrendItem = {
@@ -177,6 +180,7 @@ export type VocWidgetLabels = {
   acknowledgementBody: string;
   historyTitle: string;
   historyEmpty: string;
+  historyReplyLabel: string;
   feedbackTypes: Record<FeedbackType, string>;
   priorities: Record<FeedbackPriority, string>;
   customerStatuses: Record<CustomerStatus, string>;

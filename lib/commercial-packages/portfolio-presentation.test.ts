@@ -60,19 +60,19 @@ assert.equal(
 );
 
 assert.equal(
-  productAccessReadsUnavailable({ webKind: "unavailable", webPlan: null, bedrift: "unknown" }),
+  productAccessReadsUnavailable({ webKind: "unavailable", webPlan: null, bedrift: "unknown", salesPartnerCommercial: "unknown" }),
   true,
 );
 assert.equal(
-  productAccessReadsUnavailable({ webKind: "known_plan", webPlan: "pro", bedrift: "licensed" }),
+  productAccessReadsUnavailable({ webKind: "known_plan", webPlan: "pro", bedrift: "licensed" , salesPartnerCommercial: "not_licensed" }),
   false,
 );
 
-assert.equal(webProductTone({ webKind: "unknown_plan", webPlan: null, bedrift: "unknown" }), "unassigned");
-assert.equal(assignedWebPlan({ webKind: "unknown_plan", webPlan: null, bedrift: "not_licensed" }), null);
-assert.equal(bedriftProductTone({ webKind: "unknown_plan", webPlan: null, bedrift: "not_licensed" }), "not_licensed");
+assert.equal(webProductTone({ webKind: "unknown_plan", webPlan: null, bedrift: "unknown" , salesPartnerCommercial: "not_licensed" }), "unassigned");
+assert.equal(assignedWebPlan({ webKind: "unknown_plan", webPlan: null, bedrift: "not_licensed" , salesPartnerCommercial: "not_licensed" }), null);
+assert.equal(bedriftProductTone({ webKind: "unknown_plan", webPlan: null, bedrift: "not_licensed" , salesPartnerCommercial: "not_licensed" }), "not_licensed");
 assert.notEqual(
-  bedriftProductTone({ webKind: "no_module", webPlan: null, bedrift: "not_licensed" }),
+  bedriftProductTone({ webKind: "no_module", webPlan: null, bedrift: "not_licensed" , salesPartnerCommercial: "not_licensed" }),
   "licensed",
 );
 

@@ -198,6 +198,7 @@
     "acknowledgementBody": "Hvert forslag hjelper oss å bygge en bedre opplevelse.",
     "historyTitle": "Din tilbakemeldingshistorikk",
     "historyEmpty": "Du har ikke sendt inn tilbakemeldinger ennå.",
+    "historyReplyLabel": "Svar fra Aipify",
     "close": "Lukk",
     "feedbackTypes": {
       "bug_report": "Feilrapport",

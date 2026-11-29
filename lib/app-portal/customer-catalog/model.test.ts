@@ -13,6 +13,7 @@ const access: KompisProductAccessRead = {
   webKind: "known_plan",
   webPlan: "free",
   bedrift: "not_licensed",
+  salesPartnerCommercial: "not_licensed",
 };
 
 const catalog = buildCustomerCatalog({
@@ -124,7 +125,7 @@ const purchasable = buildCustomerCatalog({
       },
     ],
   },
-  access: { webKind: "no_module", webPlan: null, bedrift: "not_licensed" },
+  access: { webKind: "no_module", webPlan: null, bedrift: "not_licensed" , salesPartnerCommercial: "not_licensed" },
   billingUnavailable: false,
   commerceCheckoutEnabled: true,
 });
@@ -136,7 +137,7 @@ assert.equal(
 
 const unknown = buildCustomerCatalog({
   billing: null,
-  access: { webKind: "unavailable", webPlan: null, bedrift: "unknown" },
+  access: { webKind: "unavailable", webPlan: null, bedrift: "unknown" , salesPartnerCommercial: "not_licensed" },
   billingUnavailable: true,
 });
 assert.equal(unknown.billingUnavailable, true);

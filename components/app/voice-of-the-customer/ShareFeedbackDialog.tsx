@@ -74,6 +74,7 @@ export function ShareFeedbackDialog({
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [history, setHistory] = useState<FeedbackRow[]>([]);
   const [historyError, setHistoryError] = useState(false);
   const [form, setForm] = useState({
@@ -85,7 +86,35 @@ export function ShareFeedbackDialog({
     include_context: true,
   });
 
-  const errorCopy = failureMessage || labels.submitError;
+  const errorCopy =
+    errorDetail ||
+    failureMessage ||
+    labels.submitFailed ||
+    labels.submitError;
+
+  function resolveErrorCopy(code: string | undefined): string {
+    switch (code) {
+      case "empty_title":
+      case "emptyTitle":
+        return labels.errors.emptyTitle;
+      case "empty_description":
+      case "emptyDescription":
+        return labels.errors.emptyDescription;
+      case "invalid_type":
+      case "invalid_priority":
+      case "invalid":
+        return labels.errors.invalid;
+      case "unauthorized":
+        return labels.errors.unauthorized;
+      case "forbidden":
+        return labels.errors.forbidden;
+      case "rate_limited":
+      case "rateLimited":
+        return labels.errors.rateLimited;
+      default:
+        return labels.errors.unavailable || labels.submitFailed || labels.submitError;
+    }
+  }
 
   const loadHistory = useCallback(async () => {
     setHistoryError(false);
@@ -117,6 +146,7 @@ export function ShareFeedbackDialog({
       setSubmitted(false);
       setShowHistory(false);
       setFailed(false);
+      setErrorDetail(null);
       setHistoryError(false);
       submitLockRef.current = false;
     }
@@ -184,6 +214,7 @@ export function ShareFeedbackDialog({
     submitLockRef.current = true;
     setBusy(true);
     setFailed(false);
+    setErrorDetail(null);
     try {
       const path =
         form.include_context && typeof window !== "undefined"
@@ -193,10 +224,15 @@ export function ShareFeedbackDialog({
       const context = form.include_context
         ? {
             page_url: path,
-            browser_info: navigator.userAgent.slice(0, 200),
+            browser_info: navigator.userAgent.slice(0, 120),
             device_type: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
           }
         : {};
+
+      const idempotencyKey =
+        typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? crypto.randomUUID()
+          : `voc-${Date.now()}`;
 
       const res = await fetch("/api/voice-of-the-customer/submit", {
         method: "POST",
@@ -208,19 +244,20 @@ export function ShareFeedbackDialog({
           priority: form.priority,
           wants_response: form.wants_response,
           include_context: form.include_context,
+          idempotency_key: idempotencyKey,
           ...context,
         }),
       });
 
-      let payload: { ok?: boolean } | null = null;
+      let payload: { ok?: boolean; id?: string; error?: string } | null = null;
       try {
-        payload = (await res.json()) as { ok?: boolean };
+        payload = (await res.json()) as { ok?: boolean; id?: string; error?: string };
       } catch {
         payload = null;
       }
 
-      // Success only after confirmed Core persistence.
-      if (res.ok && payload?.ok === true) {
+      // Success only after confirmed Core persistence (ok + id).
+      if (res.ok && payload?.ok === true && typeof payload.id === "string" && payload.id.length > 0) {
         setSubmitted(true);
         setForm({
           feedback_type: "bug_report",
@@ -230,11 +267,14 @@ export function ShareFeedbackDialog({
           wants_response: false,
           include_context: true,
         });
+        void loadHistory();
       } else {
         setFailed(true);
+        setErrorDetail(resolveErrorCopy(payload?.error));
       }
     } catch {
       setFailed(true);
+      setErrorDetail(labels.errors.unavailable);
     } finally {
       setBusy(false);
       submitLockRef.current = false;
@@ -348,10 +388,25 @@ export function ShareFeedbackDialog({
                   </div>
                   <p className="mt-1 text-xs text-gray-500">
                     {labels.feedbackTypes[item.feedback_type]}
+                    {` · ${labels.priorities[item.priority]}`}
                     {item.submitted_at
                       ? ` · ${formatSubmittedAt(item.submitted_at, localeHint)}`
                       : null}
                   </p>
+                  {item.description ? (
+                    <p className="mt-2 line-clamp-3 text-xs text-gray-600">{item.description}</p>
+                  ) : null}
+                  {item.admin_reply_text ? (
+                    <div className="mt-2 rounded-md border border-indigo-100 bg-indigo-50/70 px-3 py-2 text-xs text-indigo-950">
+                      <p className="font-medium">{labels.historyReplyLabel}</p>
+                      <p className="mt-1 whitespace-pre-wrap">{item.admin_reply_text}</p>
+                      {item.admin_replied_at ? (
+                        <p className="mt-1 text-[11px] text-indigo-800/80">
+                          {formatSubmittedAt(item.admin_replied_at, localeHint)}
+                        </p>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </li>
               ))
             )}

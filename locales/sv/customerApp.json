@@ -23622,6 +23622,7 @@
     "acknowledgementBody": "Varje förslag hjälper oss bygga en bättre upplevelse.",
     "historyTitle": "Din feedbackhistorik",
     "historyEmpty": "Du har inte skickat in feedback ännu.",
+    "historyReplyLabel": "Svar från Aipify",
     "close": "Stäng",
     "feedbackTypes": {
       "bug_report": "Buggrapport",

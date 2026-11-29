@@ -19,6 +19,11 @@ export type KompisProductAccessRead = {
   webKind: "unauthenticated" | "no_module" | "unknown_plan" | "unavailable" | "known_plan";
   webPlan: "free" | "standard" | "pro" | null;
   bedrift: "licensed" | "not_licensed" | "unknown";
+  /**
+   * Paid Sales Partner commercial entitlement only (tenant_commercial + mayOperateProgram).
+   * CSP Growth Partner identity alone must not mark Mine produkter as licensed.
+   */
+  salesPartnerCommercial: "licensed" | "not_licensed" | "unknown";
 };
 
 export type RenewalPresentation = "date" | "lifetime" | "unknown";
@@ -58,7 +63,11 @@ export function renewalPresentation(input: {
 
 /** True when product entitlement reads failed soft — never display as zero products. */
 export function productAccessReadsUnavailable(access: KompisProductAccessRead): boolean {
-  return access.webKind === "unavailable" && access.bedrift === "unknown";
+  return (
+    access.webKind === "unavailable" &&
+    access.bedrift === "unknown" &&
+    access.salesPartnerCommercial === "unknown"
+  );
 }
 
 export function subscriptionShowsDistinctLicense(

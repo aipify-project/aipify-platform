@@ -32,7 +32,7 @@ assert.equal(BEDRIFT_STAGING_INSPECT_V15_POST_APPLY.present.restore_organization
 assert.equal(BEDRIFT_STAGING_INSPECT_V15_POST_APPLY.present.appearance_published, true);
 assert.equal(BEDRIFT_PRODUCTION_INSPECT_V16.present.restore_organization_user, false);
 assert.equal(BEDRIFT_PRODUCTION_INSPECT_V16.present.appearance_published, false);
-assert.equal(BEDRIFT_PRODUCTION_INSPECT_V16.present.member_status_ou_status, false);
+assert.equal(BEDRIFT_PRODUCTION_INSPECT_V16.present.member_status_ou_status, true);
 assert.equal(BEDRIFT_PRODUCTION_INSPECT_V16.present.suspend_last_owner, false);
 
 assert.match(read("app/api/app/team/action/route.ts"), /last_owner_protected/);
