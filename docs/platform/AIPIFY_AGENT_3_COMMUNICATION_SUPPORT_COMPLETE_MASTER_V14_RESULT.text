@@ -130,17 +130,26 @@ OPERATIONAL messaging UI: pending Production deploy of this PR + active licence 
 ══════════════════════════════════════════════════════════════════
 PR / MERGE / DEPLOY
 ══════════════════════════════════════════════════════════════════
-PR: (filled after create)
-MERGE_SHA: (filled after merge)
-PRODUCTION_DEPLOY_IDS: (filled when READY)
-ALIASES: aipify.ai / dashboard.aipify.ai expected
+PR: https://github.com/aipify-project/aipify-platform/pull/645 MERGED
+MERGE_SHA: aa487a28c5341780ac932983e139a34f5732ee52
+HEAD_DIFF: TCM UI + i18n + YES/decision packs (no SQL apply, no grants, no Kompis)
+PRODUCTION_DEPLOY_IDS:
+  - aipify-platform (app.aipify.ai): dpl_BL1Ria2rHfyv9kJarNH4oCuaCSYi READY
+  - aipify-platform-iz5z (aipify.ai / www / super): dpl_C6dZHToegSxEqCGyZscihN9nUTTj READY
+ALIASES_VERIFIED: app.aipify.ai + aipify.ai both READY on merge SHA
+#584: not merged
+
+TCM APP commercial UI wiring | LIVE (code on Production aliases) | OPERATIONAL pending licence data | E2E_VERIFIED=false
 
 ══════════════════════════════════════════════════════════════════
 REMAINING CONCRETE BLOCKS
 ══════════════════════════════════════════════════════════════════
 1) E2E_BLOCKED — Agent 1 must document active tenant_commercial licence/program; then
-   owner YES for one recorded message (no new payment request).
-2) service_role table DML revoke waiting exact YES (SHA above).
-3) Attachments architecture ack / install not approved.
+   owner YES for one recorded message (no new payment request). Production still
+   tcm_programs=0 / active_licenses=0 / messages=0 at pre-merge audit.
+2) service_role table DML revoke waiting exact YES (SHA 21b58837…).
+3) Attachments architecture ack / install not approved (SHA 2f1de897…).
 4) Email transport remains OFF until separate YES with recipient+env.
 5) No Production test writes performed this round.
+6) Agent 2 SalesPartnerCommercialMessagesPanel left intact; page hosts complete
+   TenantCommercialMessagesPanel (folders/reply/unread) using loader programId.
