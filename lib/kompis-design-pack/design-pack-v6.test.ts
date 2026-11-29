@@ -77,8 +77,19 @@ const studioPage = readFileSync(
   "utf8",
 );
 assert.match(studioPage, /resolveDesignPackEntitlement/);
-assert.match(studioPage, /activeProductKeys: \[\]/);
+assert.match(studioPage, /loadAppSoftwareCatalog/);
+assert.match(studioPage, /activeProductKeys/);
 assert.doesNotMatch(studioPage, /249 NOK/);
+assert.doesNotMatch(studioPage, /activeProductKeys: \[\]/);
+
+const agent1 = readFileSync(
+  join(process.cwd(), "lib/kompis-design-pack/agent1-contract.ts"),
+  "utf8",
+);
+assert.match(agent1, /DESIGN_PACK_AGENT1_CONTRACT/);
+assert.match(agent1, /proposedPriceNote/);
+assert.match(agent1, /forbiddenFromAgent2/);
+assert.match(DESIGN_PACK_PRODUCT.proposedPriceNote, /NOT_APPROVED/);
 
 const manifest = JSON.parse(
   readFileSync(
