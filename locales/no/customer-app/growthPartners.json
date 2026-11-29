@@ -573,15 +573,15 @@
     "branding": {
       "title": "Sales Partner-merkevare",
       "subtitle": "Konfigurer firmanavn, programnavn, farger og support. Product of Aipify-attribusjon kan ikke fjernes.",
-      "saveBlocked": "Lagring av merkevare forblir stengt til Core-persistens er aktivert.",
+      "saveBlocked": "Lagring av merkevare er ikke tilgjengelig for dette arbeidsområdet ennå.",
       "persisted": "Lagret i Core",
       "notPersisted": "Ikke lagret i Core ennå"
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmaler",
-      "subtitle": "Standardmaler for selgere og bedriftsadmin. Forhåndsvisning er tilgjengelig; live utsending forblir stengt til transport er godkjent.",
+      "subtitle": "Standardmaler for selgere og bedriftsadmin. Forhåndsvisning er tilgjengelig; utsending åpner når levering er godkjent for organisasjonen.",
       "preview": "Forhåndsvisning",
-      "sendBlocked": "Testsending er blokkert til godkjent mottaker og transportgate er aktivert.",
+      "sendBlocked": "Testsending er ikke tilgjengelig for dette arbeidsområdet ennå.",
       "required": "Obligatorisk",
       "optional": "Valgfri",
       "event": "Hendelse",
@@ -621,6 +621,39 @@
         "marketing_materials": "Markedsmateriell",
         "email_templates": "E-postmaler"
       }
+    },
+    "products": {
+      "title": "Produkter",
+      "subtitle": "Velg hvilke tilbud selgere kan promotere. Produktdetaljer og priser til venstre; status og synlighet til høyre.",
+      "listTitle": "Katalog",
+      "sidebarTitle": "Status og kanaler",
+      "sidebarBody": "Velg hvordan hvert produkt vises for selgere. Lagring åpner når produktredigering er tilgjengelig for organisasjonen.",
+      "emptyTitle": "Ingen produkter å vise ennå",
+      "emptyBody": "Publiserte katalogprodukter vises her når Sales Partner-lisensen er aktiv og produkter er publisert for organisasjonen.",
+      "emptyAction": "Åpne programoppsett for å se gjenstående steg.",
+      "emptyCatalog": "Produktkatalogen er ikke publisert for dette arbeidsområdet ennå.",
+      "licenseInactive": "Aktiver en Sales Partner-lisens før du administrerer produkter.",
+      "saveBlocked": "Lagring av produktendringer er ikke tilgjengelig for dette arbeidsområdet ennå.",
+      "statusActive": "Aktiv",
+      "statusDraft": "Utkast",
+      "statusUnlisted": "Ikke listet",
+      "statusUnavailable": "Utilgjengelig",
+      "channelSellers": "Selgerkanal",
+      "channelSellersHint": "Når aktiv, vises publiserte produkter i selgerportalen.",
+      "ctaMaterials": "Markedsmateriell",
+      "search": "Søk produkter",
+      "filterAll": "Alle",
+      "detailTitle": "Produktdetaljer",
+      "mediaTitle": "Media",
+      "mediaEmpty": "Legg til bilder når medieopplasting er tilgjengelig for arbeidsområdet.",
+      "pricingTitle": "Priser",
+      "organizationTitle": "Organisasjon",
+      "organizationBody": "Produkter tilhører bedriftens program — selgere ser bare det dere gjør tilgjengelig.",
+      "stickySave": "Lagre",
+      "offerLabel": "Synlig for selgere",
+      "mediaHint": "Legg til produktbilder når medieopplasting er tilgjengelig for arbeidsområdet.",
+      "searchPlaceholder": "Søk i produkter",
+      "stickyHint": "Endringer lagres når produktredigering er aktivert for organisasjonen."
     }
   }
 }

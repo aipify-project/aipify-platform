@@ -326,7 +326,8 @@
     "sellersAudit": "Avvik og audit",
     "sellersSettings": "Selgerinnstillinger",
     "analyticsOverview": "Analyse",
-    "publishAndVerify": "Publisering og verifisering"
+    "publishAndVerify": "Publisering og verifisering",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -4913,7 +4914,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Kundereiser",
-      "overview": "Oversikt"
+      "overview": "Oversikt",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Plattformanalyse",
@@ -9295,5 +9297,19 @@
       "on": "På",
       "off": "Av"
     }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribusjonsklikk og dekning på godkjente flater. Målinger er utilgjengelige til persistens er aktivert — aldri falske nuller.",
+    "unavailableTitle": "Målinger utilgjengelige",
+    "unavailableBody": "Klikkanalytikk er ikke aktivert ennå. Product of Aipify-lenken fungerer fortsatt; aggregert rapportering venter på godkjent persistens.",
+    "scannersNote": "Omdirigeringstreff kan inkludere skannere og forhåndshenting. De telles ikke som bekreftede menneskelige besøk.",
+    "coverageTitle": "Flatedekning",
+    "wired": "Koblet",
+    "partial": "Delvis",
+    "notVerified": "Ikke verifisert",
+    "frozen": "Frosset / utenfor scope",
+    "retry": "Prøv igjen",
+    "nav": "Product of Aipify"
   }
 }

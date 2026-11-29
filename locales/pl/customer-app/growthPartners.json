@@ -69,15 +69,15 @@
     "branding": {
       "title": "Marka Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Zapisywanie marki pozostaje zamknięte do aktywacji trwałego zapisu Core.",
+      "saveBlocked": "Zapisywanie marki nie jest jeszcze dostępne w tej przestrzeni roboczej.",
       "persisted": "Zapisano w Core",
       "notPersisted": "Jeszcze nie zapisano w Core"
     },
     "emailAdmin": {
       "title": "Szablony e-mail Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
       "preview": "Podgląd",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Test send is not available yet for this workspace.",
       "required": "Wymagane",
       "optional": "Opcjonalne",
       "event": "Zdarzenie",
@@ -117,6 +117,39 @@
         "marketing_materials": "Materiały marketingowe",
         "email_templates": "Szablony e-mail"
       }
+    },
+    "products": {
+      "title": "Produkty",
+      "subtitle": "Wybierz oferty, które sprzedawcy mogą promować. Szczegóły i ceny po lewej; status i widoczność po prawej.",
+      "listTitle": "Katalog",
+      "sidebarTitle": "Status i kanały",
+      "sidebarBody": "Wybierz, jak każdy produkt pojawia się dla sprzedawców. Zapisywanie otwiera się, gdy edycja produktów jest dostępna.",
+      "emptyTitle": "No products to show yet",
+      "emptyBody": "Opublikowane produkty katalogu pojawią się tutaj, gdy licencja Sales Partner jest aktywna, a produkty są opublikowane dla organizacji.",
+      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyCatalog": "The product catalog is not published for this workspace yet.",
+      "licenseInactive": "Activate a Sales Partner license before managing products.",
+      "saveBlocked": "Zapisywanie zmian produktów nie jest jeszcze dostępne w tej przestrzeni roboczej.",
+      "statusActive": "Aktywny",
+      "statusDraft": "Szkic",
+      "statusUnlisted": "Unlisted",
+      "statusUnavailable": "Unavailable",
+      "channelSellers": "Seller channel",
+      "channelSellersHint": "When active, published products appear in the seller portal.",
+      "ctaMaterials": "Materiały marketingowe",
+      "search": "Szukaj produktów",
+      "filterAll": "Wszystkie",
+      "detailTitle": "Szczegóły produktu",
+      "mediaTitle": "Multimedia",
+      "mediaEmpty": "Dodaj obrazy, gdy przesyłanie multimediów będzie dostępne w przestrzeni roboczej.",
+      "pricingTitle": "Cennik",
+      "organizationTitle": "Organizacja",
+      "organizationBody": "Produkty należą do programu firmy — sprzedawcy widzą tylko to, co udostępnicie.",
+      "stickySave": "Zapisz",
+      "offerLabel": "Widoczne dla sprzedawców",
+      "mediaHint": "Dodaj zdjęcia produktów, gdy przesyłanie multimediów będzie dostępne.",
+      "searchPlaceholder": "Szukaj produktów",
+      "stickyHint": "Zmiany są zapisywane, gdy edycja produktów jest włączona dla organizacji."
     }
   }
 }

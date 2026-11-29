@@ -73,6 +73,33 @@ export type SalesPartnerCommercialLabels = {
   licenseActive: string;
   licenseUnavailable: string;
   featureLabels: Record<string, string>;
+  productsTitle: string;
+  productsSubtitle: string;
+  productsListTitle: string;
+  productsSidebarTitle: string;
+  productsSidebarBody: string;
+  productsEmptyTitle: string;
+  productsEmptyBody: string;
+  productsEmptyAction: string;
+  productsEmptyCatalog: string;
+  productsLicenseInactive: string;
+  productsSaveBlocked: string;
+  productsStatusActive: string;
+  productsStatusDraft: string;
+  productsStatusUnlisted: string;
+  productsStatusUnavailable: string;
+  productsChannelSellers: string;
+  productsChannelSellersHint: string;
+  productsSearch: string;
+  productsFilterAll: string;
+  productsDetailTitle: string;
+  productsMediaTitle: string;
+  productsMediaEmpty: string;
+  productsPricingTitle: string;
+  productsOrganizationTitle: string;
+  productsOrganizationBody: string;
+  productsStickySave: string;
+  ctaViewMaterials: string;
   retry: string;
 };
 
@@ -168,6 +195,33 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       live_email_send: t(`${NS}.sales.features.live_email_send`),
       seller_broadcast: t(`${NS}.sales.features.seller_broadcast`),
     },
+    productsTitle: t(`${NS}.products.title`),
+    productsSubtitle: t(`${NS}.products.subtitle`),
+    productsListTitle: t(`${NS}.products.listTitle`),
+    productsSidebarTitle: t(`${NS}.products.sidebarTitle`),
+    productsSidebarBody: t(`${NS}.products.sidebarBody`),
+    productsEmptyTitle: t(`${NS}.products.emptyTitle`),
+    productsEmptyBody: t(`${NS}.products.emptyBody`),
+    productsEmptyAction: t(`${NS}.products.emptyAction`),
+    productsEmptyCatalog: t(`${NS}.products.emptyCatalog`),
+    productsLicenseInactive: t(`${NS}.products.licenseInactive`),
+    productsSaveBlocked: t(`${NS}.products.saveBlocked`),
+    productsStatusActive: t(`${NS}.products.statusActive`),
+    productsStatusDraft: t(`${NS}.products.statusDraft`),
+    productsStatusUnlisted: t(`${NS}.products.statusUnlisted`),
+    productsStatusUnavailable: t(`${NS}.products.statusUnavailable`),
+    productsChannelSellers: t(`${NS}.products.channelSellers`),
+    productsChannelSellersHint: t(`${NS}.products.channelSellersHint`),
+    productsSearch: t(`${NS}.products.search`),
+    productsFilterAll: t(`${NS}.products.filterAll`),
+    productsDetailTitle: t(`${NS}.products.detailTitle`),
+    productsMediaTitle: t(`${NS}.products.mediaTitle`),
+    productsMediaEmpty: t(`${NS}.products.mediaEmpty`),
+    productsPricingTitle: t(`${NS}.products.pricingTitle`),
+    productsOrganizationTitle: t(`${NS}.products.organizationTitle`),
+    productsOrganizationBody: t(`${NS}.products.organizationBody`),
+    productsStickySave: t(`${NS}.products.stickySave`),
+    ctaViewMaterials: t(`${NS}.products.ctaMaterials`),
     retry: t(`${NS}.retry`),
   };
 }

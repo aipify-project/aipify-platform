@@ -573,15 +573,15 @@
     "branding": {
       "title": "Sales Partner-varumärke",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Sparande av varumärke förblir stängt tills Core-persistens är aktiverad.",
+      "saveBlocked": "Att spara varumärke är inte tillgängligt för den här arbetsytan ännu.",
       "persisted": "Sparad i Core",
       "notPersisted": "Inte sparad i Core ännu"
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmallar",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standardmallar för säljare och företagsadmin. Förhandsgranskning är tillgänglig; utskick öppnas när leverans är godkänd för organisationen.",
       "preview": "Förhandsgranska",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Testsändning är inte tillgänglig för den här arbetsytan ännu.",
       "required": "Obligatorisk",
       "optional": "Valfri",
       "event": "Händelse",
@@ -621,6 +621,39 @@
         "marketing_materials": "Marknadsmaterial",
         "email_templates": "E-postmallar"
       }
+    },
+    "products": {
+      "title": "Produkter",
+      "subtitle": "Välj vilka erbjudanden säljare kan marknadsföra. Produktdetaljer och priser till vänster; status och synlighet till höger.",
+      "listTitle": "Katalog",
+      "sidebarTitle": "Status och kanaler",
+      "sidebarBody": "Välj hur varje produkt visas för säljare. Sparande öppnas när produktredigering är tillgänglig för organisationen.",
+      "emptyTitle": "No products to show yet",
+      "emptyBody": "Publicerade katalogprodukter visas här när Sales Partner-licensen är aktiv och produkter är publicerade för organisationen.",
+      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyCatalog": "The product catalog is not published for this workspace yet.",
+      "licenseInactive": "Activate a Sales Partner license before managing products.",
+      "saveBlocked": "Att spara produktändringar är ännu inte tillgängligt för den här arbetsytan.",
+      "statusActive": "Aktiv",
+      "statusDraft": "Utkast",
+      "statusUnlisted": "Unlisted",
+      "statusUnavailable": "Unavailable",
+      "channelSellers": "Seller channel",
+      "channelSellersHint": "When active, published products appear in the seller portal.",
+      "ctaMaterials": "Marknadsmaterial",
+      "search": "Sök produkter",
+      "filterAll": "Alla",
+      "detailTitle": "Produktdetaljer",
+      "mediaTitle": "Media",
+      "mediaEmpty": "Lägg till bilder när mediauppladdning är tillgänglig för arbetsytan.",
+      "pricingTitle": "Prissättning",
+      "organizationTitle": "Organisation",
+      "organizationBody": "Produkter tillhör företagets program — säljare ser bara det ni gör tillgängligt.",
+      "stickySave": "Spara",
+      "offerLabel": "Synlig för säljare",
+      "mediaHint": "Lägg till produktbilder när medieuppladdning är tillgänglig för arbetsytan.",
+      "searchPlaceholder": "Sök produkter",
+      "stickyHint": "Ändringar sparas när produktredigering är aktiverad för organisationen."
     }
   }
 }

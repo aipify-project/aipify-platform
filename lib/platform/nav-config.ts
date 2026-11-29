@@ -92,6 +92,7 @@ export type PlatformNavId =
   | "websiteReleaseVerification"
   | "analyticsOverview"
   | "analyticsCustomerJourneys"
+  | "analyticsProductOfAipify"
   | "stats"
   | "support"
   | "automations"
@@ -176,7 +177,7 @@ export const INTELLIGENCE_NAV: IntelligenceNavItem[] = [
   },
 ];
 
-export type AnalyticsNavId = "overview" | "customerJourneys";
+export type AnalyticsNavId = "overview" | "customerJourneys" | "productOfAipify";
 
 export type AnalyticsNavItem = {
   id: AnalyticsNavId;
@@ -194,6 +195,11 @@ export const ANALYTICS_NAV: AnalyticsNavItem[] = [
     id: "customerJourneys",
     href: "/platform/analytics/customer-journeys",
     labelKey: "platform.analytics.nav.customerJourneys",
+  },
+  {
+    id: "productOfAipify",
+    href: "/platform/analytics/product-of-aipify",
+    labelKey: "platform.analytics.nav.productOfAipify",
   },
 ];
 
@@ -646,6 +652,11 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
     labelKey: "platform.nav.analyticsCustomerJourneys",
   },
   {
+    id: "analyticsProductOfAipify",
+    href: "/platform/analytics/product-of-aipify",
+    labelKey: "platform.nav.analyticsProductOfAipify",
+  },
+  {
     id: "support",
     href: "/platform/support",
     labelKey: "platform.nav.support",
@@ -789,8 +800,10 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   if (pathname.startsWith("/platform/presence-pilot")) return "presencePilot";
   if (pathname.startsWith("/platform/pilot-operations")) return "pilotOperations";
   if (pathname.startsWith("/platform/install/unonight")) return "pilotInstall";
+  if (pathname.startsWith("/platform/analytics/product-of-aipify")) return "analyticsProductOfAipify";
   if (pathname.startsWith("/platform/analytics/customer-journeys")) return "analyticsCustomerJourneys";
   if (pathname === "/platform/analytics" || pathname.startsWith("/platform/analytics/")) {
+    if (pathname.includes("product-of-aipify")) return "analyticsProductOfAipify";
     return pathname.includes("customer-journeys") ? "analyticsCustomerJourneys" : "analyticsOverview";
   }
   if (pathname.startsWith("/platform/website-intelligence")) return "websiteIntelligence";
@@ -830,6 +843,7 @@ export function getProductActiveNavId(pathname: string): ProductNavId {
 }
 
 export function getAnalyticsActiveNavId(pathname: string): AnalyticsNavId {
+  if (pathname.startsWith("/platform/analytics/product-of-aipify")) return "productOfAipify";
   if (pathname.startsWith("/platform/analytics/customer-journeys")) return "customerJourneys";
   if (pathname === "/platform/analytics" || pathname.startsWith("/platform/analytics/")) return "overview";
   return "customerJourneys";

@@ -319,7 +319,8 @@
     "sellersAudit": "Afvigelser og audit",
     "sellersSettings": "Sælgerindstillinger",
     "analyticsOverview": "Analyse",
-    "publishAndVerify": "Publicering og verificering"
+    "publishAndVerify": "Publicering og verificering",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -4636,7 +4637,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Kunderejser",
-      "overview": "Oversigt"
+      "overview": "Oversigt",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Platformanalyse",
@@ -9034,5 +9036,19 @@
       "on": "Til",
       "off": "Fra"
     }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
   }
 }

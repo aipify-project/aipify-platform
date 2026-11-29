@@ -51,7 +51,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                         : "border-[color:var(--aipify-border)]"
                     }`}
                   >
-                    <span className="font-medium">{template.key}</span>
+                    <span className="font-medium">
+                      {template.defaultSubject[locale] ??
+                        template.defaultSubject.en ??
+                        labels.emailPreview}
+                    </span>
                     <span className="text-xs text-[color:var(--aipify-text-muted)]">
                       {template.required ? labels.emailRequired : labels.emailOptional}
                     </span>

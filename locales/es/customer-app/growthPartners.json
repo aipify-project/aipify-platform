@@ -56,15 +56,15 @@
     "branding": {
       "title": "Marca de Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "El guardado de marca permanece cerrado hasta activar la persistencia de Core.",
+      "saveBlocked": "Guardar la marca aún no está disponible para este espacio de trabajo.",
       "persisted": "Guardado en Core",
       "notPersisted": "Aún no guardado en Core"
     },
     "emailAdmin": {
       "title": "Plantillas de correo de Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
       "preview": "Vista previa",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Test send is not available yet for this workspace.",
       "required": "Obligatorio",
       "optional": "Opcional",
       "event": "Evento",
@@ -104,6 +104,39 @@
         "marketing_materials": "Materiales de marketing",
         "email_templates": "Plantillas de correo"
       }
+    },
+    "products": {
+      "title": "Productos",
+      "subtitle": "Elija qué ofertas pueden promocionar los vendedores. Detalles y precios a la izquierda; estado y visibilidad a la derecha.",
+      "listTitle": "Catálogo",
+      "sidebarTitle": "Estado y canales",
+      "sidebarBody": "Elija cómo aparece cada producto para los vendedores. Guardar se abre cuando la edición de productos esté disponible.",
+      "emptyTitle": "No products to show yet",
+      "emptyBody": "Los productos publicados del catálogo aparecen aquí cuando la licencia de Sales Partner está activa y los productos están publicados para su organización.",
+      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyCatalog": "The product catalog is not published for this workspace yet.",
+      "licenseInactive": "Activate a Sales Partner license before managing products.",
+      "saveBlocked": "Guardar cambios de producto aún no está disponible para este espacio de trabajo.",
+      "statusActive": "Activo",
+      "statusDraft": "Borrador",
+      "statusUnlisted": "Unlisted",
+      "statusUnavailable": "Unavailable",
+      "channelSellers": "Seller channel",
+      "channelSellersHint": "When active, published products appear in the seller portal.",
+      "ctaMaterials": "Materiales de marketing",
+      "search": "Buscar productos",
+      "filterAll": "Todos",
+      "detailTitle": "Detalles del producto",
+      "mediaTitle": "Medios",
+      "mediaEmpty": "Añada imágenes cuando la carga de medios esté disponible para su espacio de trabajo.",
+      "pricingTitle": "Precios",
+      "organizationTitle": "Organización",
+      "organizationBody": "Los productos pertenecen al programa de su empresa: los vendedores solo ven lo que ustedes hacen disponible.",
+      "stickySave": "Guardar",
+      "offerLabel": "Visible para vendedores",
+      "mediaHint": "Añada imágenes de producto cuando la carga de medios esté disponible.",
+      "searchPlaceholder": "Buscar productos",
+      "stickyHint": "Los cambios se guardan cuando la edición de productos esté habilitada para su organización."
     }
   }
 }

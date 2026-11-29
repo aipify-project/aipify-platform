@@ -660,7 +660,8 @@
     "sellersMessages": "Comunicación",
     "sellersAudit": "Exceptions & audit",
     "sellersSettings": "Seller settings",
-    "publishAndVerify": "Publicación y verificación"
+    "publishAndVerify": "Publicación y verificación",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "kompisAi": {
     "title": "Buddy AI",
@@ -2967,6 +2968,25 @@
       "both": "Ambos",
       "bothUnavailable": "Ambos usan una sola audiencia Core con deduplicación. El correo permanece desactivado.",
       "mappedAudience": "Audiencia guardada"
+    }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
+  },
+  "analytics": {
+    "nav": {
+      "productOfAipify": "Product of Aipify"
     }
   }
 }

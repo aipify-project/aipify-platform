@@ -7,8 +7,8 @@ import {
   SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE,
   SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
-  SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
 } from "./constants";
+import { SALES_PARTNER_PRODUCT_ADMIN_ROUTE } from "./product-admin";
 
 export type SalesPartnerOnboardingStepId =
   | "company_profile"
@@ -82,7 +82,7 @@ export function buildSalesPartnerOnboardingModel(input?: {
       {
         id: "products",
         status: gate("available"),
-        href: SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
+        href: SALES_PARTNER_PRODUCT_ADMIN_ROUTE,
       },
       {
         id: "commission",

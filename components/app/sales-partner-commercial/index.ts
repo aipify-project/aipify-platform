@@ -2,3 +2,4 @@ export { SalesPartnerCommercialSalesPage } from "./SalesPartnerCommercialSalesPa
 export { SalesPartnerBrandingSettingsPanel } from "./SalesPartnerBrandingSettingsPanel";
 export { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
 export { SalesPartnerOnboardingPanel } from "./SalesPartnerOnboardingPanel";
+export { SalesPartnerProductAdminPanel } from "./SalesPartnerProductAdminPanel";

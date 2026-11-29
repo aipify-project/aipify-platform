@@ -573,15 +573,15 @@
     "branding": {
       "title": "Sales Partner-branding",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Gem branding forbliver lukket, indtil Core-persistens er aktiveret.",
+      "saveBlocked": "Lagring af brand er endnu ikke tilgængelig for dette arbejdsområde.",
       "persisted": "Gemt i Core",
       "notPersisted": "Ikke gemt i Core endnu"
     },
     "emailAdmin": {
       "title": "Sales Partner e-mailskabeloner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standardskabeloner til sælgere og virksomhedsadmin. Forhåndsvisning er tilgængelig; afsendelse åbner, når levering er godkendt for organisationen.",
       "preview": "Forhåndsvisning",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Testsending er endnu ikke tilgængelig for dette arbejdsområde.",
       "required": "Obligatorisk",
       "optional": "Valgfri",
       "event": "Hændelse",
@@ -621,6 +621,39 @@
         "marketing_materials": "Markedsføringsmateriale",
         "email_templates": "E-mailskabeloner"
       }
+    },
+    "products": {
+      "title": "Produkter",
+      "subtitle": "Vælg hvilke tilbud sælgere kan promovere. Produktdetaljer og priser til venstre; status og synlighed til højre.",
+      "listTitle": "Katalog",
+      "sidebarTitle": "Status og kanaler",
+      "sidebarBody": "Vælg, hvordan hvert produkt vises for sælgere. Gem åbner, når produktredigering er tilgængelig for organisationen.",
+      "emptyTitle": "No products to show yet",
+      "emptyBody": "Publicerede katalogprodukter vises her, når Sales Partner-licensen er aktiv, og produkter er publiceret for organisationen.",
+      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyCatalog": "The product catalog is not published for this workspace yet.",
+      "licenseInactive": "Activate a Sales Partner license before managing products.",
+      "saveBlocked": "Lagring af produktændringer er endnu ikke tilgængelig for dette arbejdsområde.",
+      "statusActive": "Aktiv",
+      "statusDraft": "Kladde",
+      "statusUnlisted": "Unlisted",
+      "statusUnavailable": "Unavailable",
+      "channelSellers": "Seller channel",
+      "channelSellersHint": "When active, published products appear in the seller portal.",
+      "ctaMaterials": "Markedsføringsmateriale",
+      "search": "Søg produkter",
+      "filterAll": "Alle",
+      "detailTitle": "Produktdetaljer",
+      "mediaTitle": "Medier",
+      "mediaEmpty": "Tilføj billeder, når medieupload er tilgængelig for arbejdsområdet.",
+      "pricingTitle": "Priser",
+      "organizationTitle": "Organisation",
+      "organizationBody": "Produkter tilhører virksomhedens program — sælgere ser kun det, I gør tilgængeligt.",
+      "stickySave": "Gem",
+      "offerLabel": "Synlig for sælgere",
+      "mediaHint": "Tilføj produktbilleder, når medieupload er tilgængelig for arbejdsområdet.",
+      "searchPlaceholder": "Søg i produkter",
+      "stickyHint": "Ændringer gemmes, når produktredigering er aktiveret for organisationen."
     }
   }
 }
