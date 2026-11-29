@@ -15,6 +15,15 @@ export type WorkspaceLicenseRead = {
   licenseStatus: string | null;
 };
 
+export type SalesPartnerCapacityRead = {
+  /** Null when unknown — never display as zero. */
+  used: number | null;
+  max: number | null;
+  state: "meter" | "unknown";
+  status: string | null;
+  licenseLevelKey: string | null;
+};
+
 export type KompisProductAccessRead = {
   webKind: "unauthenticated" | "no_module" | "unknown_plan" | "unavailable" | "known_plan";
   webPlan: "free" | "standard" | "pro" | null;
@@ -24,6 +33,8 @@ export type KompisProductAccessRead = {
    * CSP Growth Partner identity alone must not mark Mine produkter as licensed.
    */
   salesPartnerCommercial: "licensed" | "not_licensed" | "unknown";
+  /** Capacity from commercial license snapshot — unknown stays unknown. */
+  salesPartnerCapacity?: SalesPartnerCapacityRead;
 };
 
 export type RenewalPresentation = "date" | "lifetime" | "unknown";

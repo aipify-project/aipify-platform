@@ -436,7 +436,10 @@ export function SubscriptionWorkspace({
               />
               <section className={AppLayoutClasses.card}>
                 <h3 className={AppPremiumShell.sectionTitle}>{labels.sections.limits}</h3>
-                {knownLimits.length > 0 ? (
+                {knownLimits.length > 0 ||
+                access.salesPartnerCapacity?.state === "meter" ||
+                access.salesPartnerCommercial === "licensed" ||
+                access.salesPartnerCommercial === "unknown" ? (
                   <div className={`mt-5 ${AppLayoutClasses.metricGrid}`}>
                     {knownLimits.map((limit) => (
                       <UsageMeter
@@ -452,6 +455,46 @@ export function SubscriptionWorkspace({
                         icon={limitIcon(limit.key)}
                       />
                     ))}
+                    {access.salesPartnerCapacity?.state === "meter" &&
+                    access.salesPartnerCapacity.max != null &&
+                    access.salesPartnerCapacity.max > 0 ? (
+                      <UsageMeter
+                        key="sales-partner-sellers"
+                        label={portfolio.salesPartnerSellers}
+                        used={access.salesPartnerCapacity.used}
+                        max={access.salesPartnerCapacity.max}
+                        percent={
+                          access.salesPartnerCapacity.used == null
+                            ? null
+                            : Math.min(
+                                100,
+                                Math.round(
+                                  (access.salesPartnerCapacity.used / access.salesPartnerCapacity.max) *
+                                    100,
+                                ),
+                              )
+                        }
+                        state="meter"
+                        unlimitedLabel={labels.unlimited}
+                        unknownLabel={portfolio.limitUnavailable}
+                        usedOfMax={labels.usedOfMax}
+                        icon={Package}
+                      />
+                    ) : access.salesPartnerCommercial === "licensed" ||
+                      access.salesPartnerCommercial === "unknown" ? (
+                      <UsageMeter
+                        key="sales-partner-sellers-unknown"
+                        label={portfolio.salesPartnerSellers}
+                        used={null}
+                        max={null}
+                        percent={null}
+                        state="unknown"
+                        unlimitedLabel={labels.unlimited}
+                        unknownLabel={portfolio.limitUnavailable}
+                        usedOfMax={labels.usedOfMax}
+                        icon={Package}
+                      />
+                    ) : null}
                   </div>
                 ) : (
                   <p className="mt-4 text-sm text-[var(--app-text-muted)]">{portfolio.capacityEmpty}</p>

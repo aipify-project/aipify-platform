@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { KOMPIS_BEDRIFT_MODULE_KEY } from "@/lib/core/access-control-plane/tenant-module-lookup";
-import { resolveSalesPartnerCommercialProductAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
+import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
+import { presentCommercialEntitlement } from "@/lib/sales-partner-commercial-product/commercial-entitlement-presentation";
 import { loadWebsiteKompisLicenseQuotaRead } from "@/lib/website-kompis-plans/load-license-quota-read";
 import type { KompisProductAccessRead, WorkspaceLicenseRead } from "./portfolio-presentation";
 
@@ -20,6 +21,13 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
     webPlan: null,
     bedrift: "unknown",
     salesPartnerCommercial: "unknown",
+    salesPartnerCapacity: {
+      used: null,
+      max: null,
+      state: "unknown",
+      status: null,
+      licenseLevelKey: null,
+    },
   };
 
   try {
@@ -51,10 +59,12 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
       access.bedrift = moduleResult.data ? "licensed" : "not_licensed";
     }
 
-    // Paid Sales Partner Starter only — never mark Mine produkter from CSP identity alone.
-    // Snapshot RPC is service_role EXECUTE-only; commercial-license-read uses that path.
+    // One commercial snapshot read → ownership + capacity (service-role EXECUTE path).
     if (user?.id) {
-      access.salesPartnerCommercial = await resolveSalesPartnerCommercialProductAccess(tenantId);
+      const commercial = await readTenantCommercialLicenseForOwner(tenantId);
+      const presented = presentCommercialEntitlement(commercial);
+      access.salesPartnerCommercial = presented.ownership;
+      access.salesPartnerCapacity = presented.capacity;
     } else {
       access.salesPartnerCommercial = "not_licensed";
     }
