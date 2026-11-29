@@ -4593,7 +4593,10 @@
     },
     "publishConfirmDetail": "Publicera det här meddelandet till: {audience}?\n\nDetta är ett massmeddelande i portalen. E-postutskick är AV — ingen e-post skickas.",
     "deliveryRateUnavailable": "Inte uppmätt",
-    "actionError": "Åtgärden kunde inte slutföras. Inget har ändrats. Försök igen."
+    "actionError": "Åtgärden kunde inte slutföras. Inget har ändrats. Försök igen.",
+    "recipientPreviewLabel": "Mottagarförhandsgranskning",
+    "recipientPreviewUnavailable": "Mottagarantalet är inte bevisat ännu. Inget hittas på.",
+    "recipientPreviewCount": "{count} unika mottagare (endast portal, e-post av)"
   },
   "voiceOfCustomer": {
     "title": "Kundfeedbackcenter",
@@ -8750,7 +8753,8 @@
       "folderActionOk": "Mapp uppdaterad.",
       "folderActionError": "Kunde inte uppdatera mapp. Försök igen.",
       "archiveEmpty": "Inga arkiverade meddelanden.",
-      "trashEmpty": "Inga borttagna meddelanden."
+      "trashEmpty": "Inga borttagna meddelanden.",
+      "searchLoadedOnly": "Sökningen gäller inlästa konversationer i den här mappen, inte hela arkivet."
     },
     "messages": {
       "title": "Kommunikation",
@@ -9184,7 +9188,9 @@
       "signatureAttached": "Signaturen har bifogats utkastet.",
       "sendReply": "Skicka svar",
       "sendReplySaved": "Svaret har publicerats i kundens inkorg. E-post skickades inte.",
-      "sendReplyCorePending": "Skicka svar kräver plattformsaktivering innan det syns i kundens inkorg. Tills dess meddelar Aipify ärligt att steget inte är klart ännu."
+      "sendReplyCorePending": "Skicka svar kräver plattformsaktivering innan det syns i kundens inkorg. Tills dess meddelar Aipify ärligt att steget inte är klart ännu.",
+      "closedCaseRule": "Ärendet är stängt. Återöppna det innan du skickar ett nytt kundersvar. Interna anteckningar finns kvar och meddelar aldrig kunden.",
+      "closedCaseNoReply": "Kundersvar är pausade medan ärendet är stängt."
     },
     "detail": {
       "title": "Välj ett ärende för att se detaljer",

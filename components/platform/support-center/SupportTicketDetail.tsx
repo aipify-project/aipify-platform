@@ -117,6 +117,7 @@ export default function SupportTicketDetail(props: Props) {
   } = props;
 
   const currentStatus = detail.status_code ?? ticket.status;
+  const isClosed = currentStatus.toLowerCase() === "closed" || currentStatus.toLowerCase() === "archived";
   const statusOptions = nextStatusOptions(currentStatus, SUPPORT_STATUS_TRANSITIONS);
   const assignedToMe = Boolean(
     viewerUserId && ticket.assigned_support_owner_id === viewerUserId,
@@ -190,11 +191,6 @@ export default function SupportTicketDetail(props: Props) {
             <span className="break-all font-mono text-xs">{ticket.customer_id}</span>
           </Meta>
         ) : null}
-        {typeof ticket.attachment_count === "number" &&
-        Number.isFinite(ticket.attachment_count) &&
-        ticket.attachment_count > 0 ? (
-          <Meta label={labels.attachments}>{ticket.attachment_count}</Meta>
-        ) : null}
       </dl>
 
       <Section title={labels.detail.description}>
@@ -211,6 +207,10 @@ export default function SupportTicketDetail(props: Props) {
           </>
         )}
       </Section>
+
+      {isClosed ? (
+        <FlashMessage flash={{ tone: "info", text: labels.reply.closedCaseRule }} />
+      ) : null}
 
       <Section title={labels.status}>
         <div className="flex flex-wrap items-end gap-3">
@@ -252,6 +252,11 @@ export default function SupportTicketDetail(props: Props) {
       </Section>
 
       <div className="grid gap-4 2xl:grid-cols-2">
+        {isClosed ? (
+        <Section title={labels.reply.draft} tone="reply">
+          <FlashMessage flash={{ tone: "info", text: labels.reply.closedCaseNoReply }} />
+        </Section>
+        ) : (
         <Section title={labels.reply.draft} tone="reply">
           <p className="text-xs text-[color:var(--aipify-text-secondary)]">
             {labels.reply.customerReplyHint}
@@ -318,6 +323,7 @@ export default function SupportTicketDetail(props: Props) {
             </button>
           </div>
         </Section>
+        )}
 
         <Section title={labels.reply.internalNote} tone="note">
           <p className="text-xs text-[color:var(--aipify-text-secondary)]">

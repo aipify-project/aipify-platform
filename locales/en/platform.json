@@ -4593,7 +4593,10 @@
     },
     "publishConfirmDetail": "Publish this announcement to: {audience}?\n\nThis is a mass portal announcement. Email delivery is OFF — no email will be sent.",
     "deliveryRateUnavailable": "Not measured",
-    "actionError": "The action could not be completed. Nothing was changed. Please try again."
+    "actionError": "The action could not be completed. Nothing was changed. Please try again.",
+    "recipientPreviewLabel": "Recipient preview",
+    "recipientPreviewUnavailable": "Recipient count is not proven yet. Nothing is invented.",
+    "recipientPreviewCount": "{count} unique recipients (portal only, email off)"
   },
   "voiceOfCustomer": {
     "title": "Customer Feedback Center",
@@ -8750,7 +8753,8 @@
       "folderActionOk": "Folder updated.",
       "folderActionError": "Could not update folder. Try again.",
       "archiveEmpty": "No archived messages.",
-      "trashEmpty": "No deleted messages."
+      "trashEmpty": "No deleted messages.",
+      "searchLoadedOnly": "Search applies to loaded conversations in this folder, not the full archive."
     },
     "messages": {
       "title": "Communication",
@@ -9184,7 +9188,9 @@
       "signatureAttached": "Signature attached to the draft.",
       "sendReply": "Send reply",
       "sendReplySaved": "Reply posted to the customer inbox. Email was not sent.",
-      "sendReplyCorePending": "Send reply needs platform activation before it appears in the customer inbox. Until then Aipify reports that this step is not ready yet."
+      "sendReplyCorePending": "Send reply needs platform activation before it appears in the customer inbox. Until then Aipify reports that this step is not ready yet.",
+      "closedCaseRule": "This case is closed. Reopen it before sending another customer reply. Internal notes stay available and never notify the customer.",
+      "closedCaseNoReply": "Customer replies are paused while the case is closed."
     },
     "detail": {
       "title": "Select a ticket to see details",

@@ -108,6 +108,9 @@ export type GlobalAnnouncementLabels = {
   publishConfirmDetail: string;
   deliveryRateUnavailable: string;
   actionError: string;
+  recipientPreviewLabel: string;
+  recipientPreviewUnavailable: string;
+  recipientPreviewCount: string;
   sections: {
     overview: string;
     announcements: string;

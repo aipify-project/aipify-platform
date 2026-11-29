@@ -832,7 +832,7 @@ export default function PlatformSupportCenterPanel({
   }
 
   return (
-    <div className="w-full max-w-none">
+    <div className="mx-auto w-full max-w-[1560px]">
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight text-[color:var(--aipify-text)] sm:text-3xl">
           {labels.title}

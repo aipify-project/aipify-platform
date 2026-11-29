@@ -1,0 +1,78 @@
+AIPIFY_GLOBAL_COMMUNICATION_SUPPORT_FINALIZATION_MASTER_V6 — RESULT
+Agent 3 | 2026-11-29
+
+BASELINE
+Isolated origin/main worktree. Branch agent/global-communication-support-finalization-master-v6-20261129
+HEAD at start: 97ce36db67642bb771d4054d624f17621d3761d3
+#584 NOT merged. No SQL reapply. Email/mass-send OFF.
+V5 LIVE retained: #598 1d0aea5e · deploys dpl_FEEiFNTDLEHyoAZnWEyFctnZTXs4 / dpl_6Jz1ZHfNLZXLaQgEpVHPVsmYG1m7
+Notify V3 LIVE. Seller folders B–F LIVE. Staging login not repeated.
+
+DELIVERY
+PR: pending (this file ships with the V6 code PR)
+Production deploys: pending after merge — do not reuse V5 IDs as V6 proof
+SQL: none applied (YES pack SKIP)
+Mass-send: OFF
+Email send: OFF
+Authenticated E2E: E2E_BLOCKED (no owner sessions; no new users)
+
+A — SUPPORT (Platform Core + Platform UI)
+Create / reply / status / priority / history / internal note / close … LIVE (existing Core)
+Closed-ticket action rule ………………… CODE_READY (reopen before customer reply; internal notes remain)
+Status badges icon + text ………………… CODE_READY (closed rose, waiting amber, no color-only dots)
+Identity fields null-safe ……………… CODE_READY (still no enrichment RPC)
+Attachments ……………………………… BLOCKED (hidden; no secure upload/download)
+APP support UI ………………………… Agent 2 — not edited
+Support 1560 px content width ………… CODE_READY
+
+B — MESSAGES
+Folders inbox/sent/archive/trash …… LIVE (V4 Core + UI)
+Folder counts honesty ………………… CODE_READY (inactive folders show — not invented 0)
+Search copy (loaded folder only) …… CODE_READY
+CSP vs tenant_commercial …………… CODE_READY (existing plane guard + IDOR contracts)
+Bidirectional E2E …………………… E2E_BLOCKED
+Agent 4 Sales Partner panel design … not taken
+
+C — ANNOUNCEMENTS
+Begge = sellers_and_app_customers …… LIVE mapping (V5)
+Recipient preview …………………… CODE_READY / INTEGRATION_READY
+  sellers: count from CSP overview partner ids when RPC ready
+  app_customers / both: uniqueCount null (unproven; never invent 0)
+Tenant-admin own sellers …………… CODE_READY (contract: own_authorized_sellers, tenant_commercial only)
+Delivery states recorded/delivered/read/unknown … CODE_READY (unknown if not measured)
+No fictional delivery % …………… CODE_READY (V5 retained)
+Mass-send / email …………………… CLOSED
+
+D — NOTIFICATIONS / EMAIL
+Unread bells fail-closed ………… LIVE (V5)
+Shared system email events ……… CODE_READY (transport false)
+Email transport …………………… CLOSED
+Agent 4 templates/transport …… not taken
+
+E — DESIGN / I18N
+en/no/sv/da/pl/uk/es keys for closed-case, recipient preview, searchLoadedOnly
+No Kompis public-chain edits
+No customer names in Core
+
+LOCAL TESTS (npx tsx, not authenticated E2E)
+recipient-preview.test.ts: ok
+tenant-seller-broadcast.test.ts: ok
+delivery-lifecycle.test.ts: ok
+broadcast-recipient-groups.test.ts: ok
+ticket-identity-enrichment.test.ts: ok
+
+SQL YES PACK
+docs/platform/AIPIFY_GLOBAL_COMMUNICATION_SUPPORT_FINALIZATION_MASTER_V6_SQL_YES_PACK.md
+SKIP — existing B–F / Notify V3 / GACC CHECK remain; no new SQL proposed.
+
+STATUS SUMMARY
+COMPLETE …………………… NOT claimed
+OPERATIONAL ……………… NOT claimed (E2E_BLOCKED)
+E2E_VERIFIED ……………… NOT claimed
+Highest LIVE ……………… Support Core path, Notify V3, seller folders/unread, GACC mapping
+Highest CODE_READY …… Closed-case rule, honest folder counts, recipient preview, tenant-seller isolation, delivery states
+
+NEXT EXACT YES
+1. Authorized customer E2E after Agent 1 controlled launch (no credential creation by Agent 3)
+2. Email transport / mass-send only with separate exact YES
+3. Optional V5 identity enrichment / mark-read only with named OWNER YES

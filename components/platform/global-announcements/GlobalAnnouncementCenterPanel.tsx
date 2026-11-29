@@ -79,6 +79,8 @@ export function GlobalAnnouncementCenterPanel({
   const [selected, setSelected] = useState<AnnouncementRow | null>(null);
   const [broadcastGroup, setBroadcastGroup] = useState<BroadcastRecipientGroup>("sellers");
   const [actionError, setActionError] = useState<string | null>(null);
+  const [recipientPreview, setRecipientPreview] = useState<number | null>(null);
+  const [recipientPreviewReady, setRecipientPreviewReady] = useState(false);
 
   const load = useCallback(async (activeFilters: AnnouncementFilters) => {
     setLoading(true);
@@ -125,6 +127,33 @@ export function GlobalAnnouncementCenterPanel({
   useEffect(() => {
     void load(filters);
   }, [filters, load]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setRecipientPreviewReady(false);
+    setRecipientPreview(null);
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/global-announcements/recipient-preview?group=${encodeURIComponent(broadcastGroup)}`,
+          { cache: "no-store" },
+        );
+        const body = (await res.json().catch(() => null)) as { uniqueCount?: unknown } | null;
+        if (cancelled) return;
+        const count = typeof body?.uniqueCount === "number" && Number.isFinite(body.uniqueCount)
+          ? Math.floor(body.uniqueCount)
+          : null;
+        setRecipientPreview(count);
+      } catch {
+        if (!cancelled) setRecipientPreview(null);
+      } finally {
+        if (!cancelled) setRecipientPreviewReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [broadcastGroup]);
 
   const handleAction = useCallback(
     async (payload: Record<string, unknown>) => {
@@ -378,6 +407,14 @@ export function GlobalAnnouncementCenterPanel({
               {broadcastGroup === "both" ? (
                 <span className="mt-1 block text-xs text-gray-500">
                   {labels.broadcastGroups.bothSingleAudience}
+                </span>
+              ) : null}
+              {recipientPreviewReady ? (
+                <span className="mt-1 block text-xs text-gray-500">
+                  {labels.recipientPreviewLabel}:{" "}
+                  {recipientPreview === null
+                    ? labels.recipientPreviewUnavailable
+                    : labels.recipientPreviewCount.replace("{count}", String(recipientPreview))}
                 </span>
               ) : null}
             </p>
