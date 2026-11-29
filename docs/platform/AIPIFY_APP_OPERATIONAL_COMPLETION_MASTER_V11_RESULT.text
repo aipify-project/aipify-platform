@@ -1,0 +1,25 @@
+AIPIFY_APP_OPERATIONAL_COMPLETION_MASTER_V11 — RESULT
+
+Status: LIVE (ordinary APP). Not COMPLETE (no authenticated E2E; Core YES unapplied).
+
+PR: https://github.com/aipify-project/aipify-platform/pull/611 MERGED
+Merge SHA: 6d985525175112ffde456293f0a210903699f9d0
+Feature HEAD: b16aa2af95030fdadf5c4bf8ea226861609aaa32
+
+Production READY
+- aipify-platform: dpl_HzkZNuVsCNEE42BmFMs5WS3TfML6 → app.aipify.ai
+- aipify-platform-iz5z: dpl_GQHzD8gLN3hnRZtZS1JFv58CbGxp → aipify.ai / www.aipify.ai
+
+Shipped
+- Multi-site scope nav on dashboard + appearance; knowledge respects ?site=
+- Support reopen-before-reply; reopened active; attachments hidden
+- Consolidated YES pack (Bedrift SQL SHAs, Appearance snapshot, invite email OFF, visitor FAQ Core)
+- Appearance WRITER/PUBLISH remain false; Stripe/Canva hidden; no public-chain edits
+
+Tests: reply-gate · support-history · operational-completion-v11 · catalog-visibility · handoff-v4 · site-context · Vercel READY
+
+Skill: CODE_READY yes · INTEGRATION_READY APP yes · LIVE yes · OPERATIONAL partial · E2E_VERIFIED no · COMPLETE no
+
+Owner next: Staging Bedrift SQL YES §1–2 · Agent 4 invite email · Agent 1 checkout · Appearance/bind YES · visitor FAQ Core SQL · authorized E2E session
+
+STOP after RESULT.
