@@ -21,6 +21,13 @@ assert.equal(
   parseSupportNeedsAttentionCount(true, { ok: true, counts: { waiting: 9, waiting_for_aipify: 2 } }),
   2,
 );
+assert.equal(
+  parseSupportNeedsAttentionCount(true, {
+    ok: true,
+    counts: { waiting: 9, waiting_for_aipify: 2, needs_attention: 5 },
+  }),
+  5,
+);
 
 // Badge visibility: only proven positive.
 assert.equal(supportNeedsAttentionBadgeText(null), null);

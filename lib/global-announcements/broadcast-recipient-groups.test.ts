@@ -83,6 +83,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
       actionError?: string;
       recipientPreviewLabel?: string;
       recipientPreviewUnavailable?: string;
+      deliveryStateLabel?: string;
     };
   };
   assert.ok(marketing.globalAnnouncements?.retry, `${locale} retry`);
@@ -94,6 +95,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
   assert.ok(marketing.globalAnnouncements?.actionError, `${locale} actionError`);
   assert.ok(marketing.globalAnnouncements?.recipientPreviewLabel, `${locale} recipientPreviewLabel`);
   assert.ok(marketing.globalAnnouncements?.recipientPreviewUnavailable, `${locale} recipientPreviewUnavailable`);
+  assert.ok(marketing.globalAnnouncements?.deliveryStateLabel, `${locale} deliveryStateLabel`);
   assert.ok(
     marketing.globalAnnouncements?.audiences?.sellers_and_app_customers,
     `${locale} sellers_and_app_customers audience label`,

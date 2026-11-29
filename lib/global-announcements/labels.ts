@@ -43,6 +43,13 @@ export function buildGlobalAnnouncementLabels(t: Translator): GlobalAnnouncement
     recipientPreviewLabel: t(`${p}.recipientPreviewLabel`),
     recipientPreviewUnavailable: t(`${p}.recipientPreviewUnavailable`),
     recipientPreviewCount: t(`${p}.recipientPreviewCount`),
+    deliveryStateLabel: t(`${p}.deliveryStateLabel`),
+    deliveryStates: {
+      recorded: t(`${p}.deliveryStates.recorded`),
+      delivered: t(`${p}.deliveryStates.delivered`),
+      read: t(`${p}.deliveryStates.read`),
+      unknown: t(`${p}.deliveryStates.unknown`),
+    },
     sections: {
       overview: t(`${p}.sections.overview`),
       announcements: t(`${p}.sections.announcements`),

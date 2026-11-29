@@ -39,6 +39,8 @@ export type AnnouncementRow = {
   audience_filters: Record<string, string>;
   created_at: string;
   analytics: AnnouncementAnalytics | null;
+  /** Authoritative lifecycle. `recorded` is not delivered. */
+  delivery_state: "recorded" | "delivered" | "read" | "unknown";
 };
 
 export type AnalyticsSummaryRow = {
@@ -111,6 +113,13 @@ export type GlobalAnnouncementLabels = {
   recipientPreviewLabel: string;
   recipientPreviewUnavailable: string;
   recipientPreviewCount: string;
+  deliveryStateLabel: string;
+  deliveryStates: {
+    recorded: string;
+    delivered: string;
+    read: string;
+    unknown: string;
+  };
   sections: {
     overview: string;
     announcements: string;

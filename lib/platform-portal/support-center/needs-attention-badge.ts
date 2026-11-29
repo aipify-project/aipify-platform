@@ -24,8 +24,8 @@ export function parseSupportNeedsAttentionCount(
   const counts = payload.counts;
   if (!counts || typeof counts !== "object") return null;
   const record = counts as Record<string, unknown>;
-  // Prefer an explicit waiting_for_aipify count when Core provides one.
-  const raw = record.waiting_for_aipify ?? record.waiting;
+  // Prefer dedicated Core fields; never invent 0 from a missing key.
+  const raw = record.needs_attention ?? record.waiting_for_aipify ?? record.waiting;
   if (typeof raw !== "number" || !Number.isFinite(raw) || raw < 0) return null;
   return Math.floor(raw);
 }

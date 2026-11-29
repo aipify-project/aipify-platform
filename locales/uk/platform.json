@@ -4596,7 +4596,14 @@
     "actionError": "Не вдалося виконати дію. Нічого не змінено. Спробуйте ще раз.",
     "recipientPreviewLabel": "Перегляд одержувачів",
     "recipientPreviewUnavailable": "Кількість одержувачів ще не підтверджена. Нічого не вигадано.",
-    "recipientPreviewCount": "{count} унікальних одержувачів (лише портал, ел. пошта вимкнена)"
+    "recipientPreviewCount": "{count} унікальних одержувачів (лише портал, ел. пошта вимкнена)",
+    "deliveryStateLabel": "Статус доставки",
+    "deliveryStates": {
+      "recorded": "Зареєстровано",
+      "delivered": "Доставлено",
+      "read": "Прочитано",
+      "unknown": "Невідомо"
+    }
   },
   "voiceOfCustomer": {
     "title": "Центр зворотного зв'язку з клієнтами",

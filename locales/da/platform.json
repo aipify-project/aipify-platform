@@ -6101,7 +6101,14 @@
     "actionError": "Handlingen kunne ikke gennemføres. Intet er ændret. Prøv igen.",
     "recipientPreviewLabel": "Modtagerforhåndsvisning",
     "recipientPreviewUnavailable": "Modtagerantal er ikke bekræftet endnu. Intet er opdigtet.",
-    "recipientPreviewCount": "{count} unikke modtagere (kun portal, e-mail slået fra)"
+    "recipientPreviewCount": "{count} unikke modtagere (kun portal, e-mail slået fra)",
+    "deliveryStateLabel": "Leveringsstatus",
+    "deliveryStates": {
+      "recorded": "Registreret",
+      "delivered": "Leveret",
+      "read": "Læst",
+      "unknown": "Ukendt"
+    }
   },
   "revenueOperations": {
     "title": "Revenue Operations",

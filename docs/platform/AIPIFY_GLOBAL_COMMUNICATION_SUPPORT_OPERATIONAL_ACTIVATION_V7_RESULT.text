@@ -1,0 +1,72 @@
+AIPIFY_GLOBAL_COMMUNICATION_SUPPORT_OPERATIONAL_ACTIVATION_V7 — RESULT
+Agent 3 | 2026-11-29
+
+BASELINE
+Isolated origin/main worktree. Branch agent/global-communication-support-operational-activation-v7-20261129
+HEAD at start: 10d87ddf56d32f33649f9c044ad30c69b5f23d91 (V6 #602)
+#584 NOT merged. No SQL apply. Email/mass-send OFF. No Staging login. No Agent 2 layout / Agent 4 templates.
+
+DELIVERY
+PR #608 https://github.com/aipify-project/aipify-platform/pull/608
+Code SHA: 4bcc1fd97 (not merged at first RESULT write)
+SQL: none applied
+Mass-send: OFF
+Email send: OFF
+Authenticated E2E: E2E_BLOCKED (no owner sessions; no new users)
+
+A — MESSAGES
+CSP Platform <-> Growth Partners folders/send/read/restore … LIVE (existing B–F + mark-read RPCs)
+Plane guard CSP vs tenant_commercial ……………… CODE_READY (V5, retained)
+IDOR partner_id from session …………………… CODE_READY
+Direct-message plane parser …………………… CODE_READY
+Tenant-admin own-seller DM …………………… CODE_READY / INTEGRATION_READY
+  API POST /api/app-portal/tenant-seller-messages asserts tenant scope then 503
+  (no Core send RPC — not a fake send)
+APP support is the Platform <-> APP thread ………… LIVE (tickets, not CSP ledger)
+Bidirectional CSP E2E ………………………… E2E_BLOCKED
+
+B — SUPPORT
+Create / public reply Notify V3 / status / notes …… LIVE
+Closed customer reply blocked in API ……………… CODE_READY (409 case_closed)
+Core closed-reply (no silent reopen) ……………… CODE_READY SQL candidate (not applied)
+  Production today still auto-moves closed → waiting_for_aipify on reply
+Inbound admin signal ………………………… INTEGRATION_READY (status waiting_for_aipify + counts candidate)
+Internal notes never in APP parse / never email …… LIVE (existing)
+Counts fail-closed (no invented 0) ……………… CODE_READY
+needs_attention / waiting_for_aipify ……………… CODE_READY (parser) + SQL candidate
+APP layout …………………………………… Agent 2 — not edited
+Attachments hidden in APP parse ………………… CODE_READY
+
+C — IDENTITY / PRODUCTS
+Null-safe customer_id / product_label / avatar_url … CODE_READY (parse)
+Core identity RPC ……………………………… CODE_READY SQL candidate (customer_id unique only; product_label null)
+No hardcoded product names
+
+D — ATTACHMENTS
+Upload ………………………………………… BLOCKED (contract + UI hidden)
+Storage YES …………………………………… candidate file only (no bucket)
+
+E — ANNOUNCEMENTS / UNREAD
+GACC Begge single audience …………………… LIVE (V5)
+Recipient preview fail-closed ………………… CODE_READY (V6)
+Delivery recorded ≠ delivered ………………… CODE_READY (parse + UI)
+Unread bells fail-closed …………………… LIVE (V5)
+Mass-send …………………………………… CLOSED
+
+F — EMAIL
+Shared events + outbox suppressed ……………… CODE_READY (transport false)
+Retry/backoff helper ………………………… CODE_READY
+Agent 4 templates/send ……………………… not taken
+
+LOCAL TESTS
+closed-ticket-customer-reply, inbound-admin-notify, direct-message-planes,
+secure-attachments, system-email-outbox, delivery-lifecycle, parse, needs-attention,
+broadcast-recipient-groups, shared-system-email-events (run at ship)
+
+SQL YES PACK
+docs/platform/AIPIFY_GLOBAL_COMMUNICATION_SUPPORT_OPERATIONAL_ACTIVATION_V7_SQL_YES_PACK.md
+
+STATUS
+COMPLETE / OPERATIONAL / E2E_VERIFIED …… NOT claimed
+Highest LIVE ………………………… CSP folders+unread, support Core+Notify V3, GACC mapping
+Highest CODE_READY ………………… closed-reply API, honest counts, delivery states, tenant DM fail-closed, attachments contract

@@ -2983,7 +2983,14 @@
     "actionError": "No se pudo completar la acción. No se cambió nada. Inténtalo de nuevo.",
     "recipientPreviewLabel": "Vista previa de destinatarios",
     "recipientPreviewUnavailable": "El recuento de destinatarios aún no está comprobado. No se inventa nada.",
-    "recipientPreviewCount": "{count} destinatarios únicos (solo portal, correo desactivado)"
+    "recipientPreviewCount": "{count} destinatarios únicos (solo portal, correo desactivado)",
+    "deliveryStateLabel": "Estado de entrega",
+    "deliveryStates": {
+      "recorded": "Registrado",
+      "delivered": "Entregado",
+      "read": "Leído",
+      "unknown": "Desconocido"
+    }
   },
   "productOfAipifyAnalytics": {
     "title": "Product of Aipify",

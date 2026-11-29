@@ -653,6 +653,9 @@ export function GlobalAnnouncementCenterPanel({
           <p className="mt-3 text-xs text-gray-500">
             {selected.delivery_channels.map((c) => labels.channels[c]).join(" · ")}
           </p>
+          <p className="mt-2 text-xs text-gray-500">
+            {labels.deliveryStateLabel}: {labels.deliveryStates[selected.delivery_state]}
+          </p>
         </section>
       )}
 

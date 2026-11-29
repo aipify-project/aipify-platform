@@ -18,6 +18,7 @@ import {
   DELIVERY_CHANNELS,
   TARGET_AUDIENCES,
 } from "./constants";
+import { parseAnnouncementDeliveryState } from "./delivery-lifecycle";
 
 function asRecord(raw: unknown): Record<string, unknown> | null {
   return raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
@@ -109,6 +110,9 @@ function parseAnnouncement(raw: unknown): AnnouncementRow | null {
     ),
     created_at: asString(row.created_at),
     analytics,
+    delivery_state: parseAnnouncementDeliveryState(
+      row.delivery_state ?? row.delivery_status ?? analyticsRaw?.delivery_state,
+    ),
   };
 }
 

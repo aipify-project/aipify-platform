@@ -4596,7 +4596,14 @@
     "actionError": "The action could not be completed. Nothing was changed. Please try again.",
     "recipientPreviewLabel": "Recipient preview",
     "recipientPreviewUnavailable": "Recipient count is not proven yet. Nothing is invented.",
-    "recipientPreviewCount": "{count} unique recipients (portal only, email off)"
+    "recipientPreviewCount": "{count} unique recipients (portal only, email off)",
+    "deliveryStateLabel": "Delivery status",
+    "deliveryStates": {
+      "recorded": "Recorded",
+      "delivered": "Delivered",
+      "read": "Read",
+      "unknown": "Unknown"
+    }
   },
   "voiceOfCustomer": {
     "title": "Customer Feedback Center",
