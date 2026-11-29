@@ -20,6 +20,10 @@ import {
 } from "./support-tickets-cross-tenant-read-contract";
 
 import { resolveSupportCenterStagingLiveGates } from "@/lib/platform-portal/support-center/staging-core-activation";
+import {
+  isInventedSupportProductLabel,
+  parseProvenSupportIdentity,
+} from "@/lib/platform-portal/support-identity-proof";
 
 /**
  * Compile-time Production default remains closed.
@@ -511,11 +515,14 @@ export async function getPlatformSupportTicket(
         ? (identityRes.data as Record<string, unknown>)
         : null;
     if (identityRow?.ok === true && identityRow.found === true) {
+      const proven = parseProvenSupportIdentity(identityRow);
       identity = {
-        customer_id: nonEmptyStringOrNull(identityRow.customer_id),
-        product_label: nonEmptyStringOrNull(identityRow.product_label),
-        avatar_url: nonEmptyStringOrNull(identityRow.avatar_url),
-        organization_name: nonEmptyStringOrNull(identityRow.organization_name),
+        customer_id: proven.customer_id,
+        product_label: isInventedSupportProductLabel(proven.product_label)
+          ? null
+          : proven.product_label,
+        avatar_url: proven.avatar_url,
+        organization_name: proven.organization_name,
       };
     }
   } catch {

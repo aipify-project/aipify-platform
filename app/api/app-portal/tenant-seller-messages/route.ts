@@ -4,9 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertTenantAdminMayMessageSellers } from "@/lib/tenant-seller-messages/access";
 import { isTenantSellerMessagesCoreApplied } from "@/lib/tenant-seller-messages/contract";
+import { tenantSellerMessageErrorKey } from "@/lib/tenant-seller-messages/errors";
 import {
   listTenantSellerMessages,
+  markTenantSellerMessageRead,
   sendTenantSellerMessage,
+  setTenantSellerMessageFolder,
+  unreadTenantSellerMessageCount,
 } from "@/lib/tenant-seller-messages/core-client";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -39,15 +43,44 @@ export async function GET(request: Request) {
 
     if (!isTenantSellerMessagesCoreApplied()) {
       return NextResponse.json(
-        { ok: false, error: "tenant_seller_messages_core_not_applied", messages: null },
+        {
+          ok: false,
+          error: "tenant_seller_messages_core_not_applied",
+          error_key: tenantSellerMessageErrorKey("core_not_applied"),
+          messages: null,
+        },
         { status: 503, headers: NO_STORE },
+      );
+    }
+
+    if (url.searchParams.get("unread") === "1") {
+      const unread = await unreadTenantSellerMessageCount(supabase, programId);
+      if (!unread.ok) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: unread.error,
+            error_key: tenantSellerMessageErrorKey(unread.error),
+            unread_count: null,
+          },
+          { status: unread.error === "unauthorized" ? 401 : 403, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        { ok: true, unread_count: unread.unread_count },
+        { status: 200, headers: NO_STORE },
       );
     }
 
     const listed = await listTenantSellerMessages(supabase, { programId, folder });
     if (!listed.ok) {
       return NextResponse.json(
-        { ok: false, error: listed.error, messages: null },
+        {
+          ok: false,
+          error: listed.error,
+          error_key: tenantSellerMessageErrorKey(listed.error),
+          messages: null,
+        },
         { status: listed.error === "unauthorized" ? 401 : 403, headers: NO_STORE },
       );
     }
@@ -193,5 +226,83 @@ export async function POST(request: Request) {
     );
   } catch {
     return NextResponse.json({ error: "messages_send_failed" }, { status: 500, headers: NO_STORE });
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    }
+
+    const access = await requireReadyAppPortalContext(supabase);
+    if (!access.ok) return access.response;
+
+    if (!isTenantSellerMessagesCoreApplied()) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "tenant_seller_messages_core_not_applied",
+          error_key: tenantSellerMessageErrorKey("core_not_applied"),
+        },
+        { status: 503, headers: NO_STORE },
+      );
+    }
+
+    const body = (await request.json().catch(() => null)) as {
+      action?: string;
+      message_id?: string;
+      message_ids?: unknown;
+      folder?: string;
+    } | null;
+
+    if (body?.action === "mark_read") {
+      const id = body.message_id?.trim() ?? "";
+      if (!id) {
+        return NextResponse.json(
+          { ok: false, error: "invalid_argument", error_key: tenantSellerMessageErrorKey("invalid_argument") },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const marked = await markTenantSellerMessageRead(supabase, id);
+      if (!marked.ok) {
+        return NextResponse.json(
+          { ok: false, error: marked.error, error_key: tenantSellerMessageErrorKey(marked.error) },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        { ok: true, delivery_status: marked.delivery_status },
+        { status: 200, headers: NO_STORE },
+      );
+    }
+
+    if (body?.action === "set_folder") {
+      const ids = Array.isArray(body.message_ids)
+        ? body.message_ids.filter((id): id is string => typeof id === "string")
+        : [];
+      const moved = await setTenantSellerMessageFolder(supabase, {
+        messageIds: ids,
+        folder: body.folder ?? "",
+      });
+      if (!moved.ok) {
+        return NextResponse.json(
+          { ok: false, error: moved.error, error_key: tenantSellerMessageErrorKey(moved.error) },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json({ ok: true, updated: moved.updated }, { status: 200, headers: NO_STORE });
+    }
+
+    return NextResponse.json(
+      { ok: false, error: "invalid_argument", error_key: tenantSellerMessageErrorKey("invalid_argument") },
+      { status: 400, headers: NO_STORE },
+    );
+  } catch {
+    return NextResponse.json({ error: "messages_update_failed" }, { status: 500, headers: NO_STORE });
   }
 }

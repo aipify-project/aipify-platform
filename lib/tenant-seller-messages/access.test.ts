@@ -57,4 +57,38 @@ assert.equal(
   false,
 );
 
+assert.equal(
+  assertTenantAdminMayMessageSellers({
+    operatorTenantId: "t1",
+    programOwnerTenantId: "t1",
+    programId: "p1",
+    programKind: "tenant_commercial",
+    sellerUserIds: ["s1", "s-other"],
+    activeMembershipSellerIds: ["s1"],
+  }).ok,
+  false,
+);
+assert.equal(
+  assertTenantAdminMayMessageSellers({
+    operatorTenantId: "t1",
+    programOwnerTenantId: "t1",
+    programId: "p1",
+    programKind: "tenant_commercial",
+    sellerUserIds: ["s1"],
+    activeMembershipSellerIds: ["s1"],
+    massSend: true,
+  }).ok,
+  false,
+);
+assert.equal(
+  assertSellerMayAccessProgramThread({
+    sellerUserId: "s1",
+    programId: "p1",
+    membershipProgramId: "p1",
+    membershipStatus: "inactive",
+    membershipSellerUserId: "s1",
+  }).ok,
+  false,
+);
+
 console.log("tenant-seller-messages/access.test.ts: ok");

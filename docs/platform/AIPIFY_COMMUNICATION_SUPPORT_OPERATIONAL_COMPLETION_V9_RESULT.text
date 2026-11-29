@@ -1,0 +1,74 @@
+AIPIFY_COMMUNICATION_SUPPORT_OPERATIONAL_COMPLETION_V9 — RESULT
+Agent 3 | 2026-11-29 | ONE AGENT · ONE WORKTREE · NO SUBAGENTS
+
+BASELINE
+Repo: aipify-project/aipify-platform
+Worktree: aipify-agent3-communication-support-operational-completion-v9
+Branch: agent/communication-support-operational-completion-v9-20261129
+origin/main at start: 29464bc43 (#621 V8 RESULT pin; #616 16d605cae)
+#584 NOT merged. Kompis public chain NOT touched. Agent 1/2/4 surfaces not overwritten.
+V8 SQL YES pack UNCHANGED (same files/SHAs). No replay of V7 1–3 / B–F / Notify V3 / GACC.
+
+PREFLIGHT (read-only)
+Production qbcqoixhrvhnuwphefvw:
+  programs/memberships/org_users/licenses/_mta_app_user_id: present
+  tcm_* tables/functions: 0 (not applied)
+  tenant_commercial programs: 0
+  V7 1–3: case_closed LIVE · needs_attention LIVE · identity_complete LIVE
+Staging auedugihkduoaikfusqe:
+  same deps present · tcm_* = 0 · tenant_commercial programs: 0
+  closed-reply case_closed: NOT present (V7 1–3 were Production-only)
+V8 TCM file SHA still 875e35a41a9cf85d98e5ba804beb6d3135a6fa9685d7c7c599c1b29290c83dd3
+Attachment V8 SHA still 65bacde976f28869231760a63c189dc48751a665b6cbbd67b52a260b818acb58
+No SQL applied this task. No Production testwrites. Email/mass-send OFF.
+
+A — TENANT COMMERCIAL DMS
+CORE_APPLIED remains false until Production postflight + writer YES
+API: GET/POST/PATCH /api/app-portal/tenant-seller-messages (admin)
+     GET/POST /api/app/sales-partner/messages (seller; actor-bound; no client seller id)
+Fail-closed 503 until Core. recorded ≠ delivered. No fake counters.
+V9 additive SQL (NOT applied; after V8):
+  docs/sql-candidates/20261129_tenant_commercial_direct_messages_v9_license_actor_bind.sql
+  SHA256=8f10ea0a7edd875b237332bb7b3f96110486f7be25b510b83545d8d5ad292747
+  license active+scope + seller_to_admin binds _mta_app_user_id()
+
+B — SUPPORT
+V7 1–3 Production LIVE verified. Staging missing closed-reply (do not replay unless owner YES names Staging).
+Identity parser rejects invented plan_key products; product_label/avatar stay null without proof.
+Internal notes still stripped in APP parse. Closed/archived require reopen (existing reply-gate).
+
+C — ATTACHMENTS
+Upload false. No scanner wired in repo.
+Options: aws_guardduty_malware · cloudflare_r2_scan · clamav_private_worker
+Do not apply YES_COMMUNICATION_ATTACHMENTS_STORAGE_SCAN_V8 until a provider is named + private bucket plan.
+
+D — ANNOUNCEMENTS
+GACC Begge + plane isolation retained. No mass-send. No design round.
+
+E — EMAIL
+Shared outbox suppressed. Transport OFF. No recipient guessed. Agent 4 templates not taken.
+
+OWNER MUST APPROVE NEXT (exact)
+1) Staging first (preferred):
+   Token YES_TENANT_COMMERCIAL_DIRECT_MESSAGES_V8
+   ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+   File docs/sql-candidates/20261129_tenant_commercial_direct_messages_v8.sql
+   SHA256=875e35a41a9cf85d98e5ba804beb6d3135a6fa9685d7c7c599c1b29290c83dd3
+   Then V9 SHA 8f10ea0a… token YES_TENANT_COMMERCIAL_DIRECT_MESSAGES_V9_LICENSE_ACTOR
+   Preflight: deps exist, tcm_* empty. Postflight: RPCs, grants auth+service_role, anon denied, FORCE RLS, delivery_status=recorded.
+   Rollback: drop tcm RPCs; retain tables.
+2) Production: same tokens with ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw (separate YES).
+   After Production postflight: separate writer YES to flip TENANT_SELLER_MESSAGES_CORE_APPLIED.
+3) Attachments: YES_COMMUNICATION_ATTACHMENTS_STORAGE_SCAN_V8 only with named scanner + bucket plan.
+   SHA 65bacde976f28869231760a63c189dc48751a665b6cbbd67b52a260b818acb58
+4) Email single-recipient test: separate YES with exact address + env. Do not guess.
+
+STATUS
+CODE_READY ………… TCM APIs/errors/i18n · identity proof · scan inventory
+INTEGRATION_READY … V8+V9 SQL candidates (not applied)
+LIVE ……………… V7 1–3 Production Core only; V8 code already on Production from #616
+OPERATIONAL ……… no (TCM Core not applied; 0 tenant_commercial programs; attachments off)
+E2E_VERIFIED ……… E2E_BLOCKED
+COMPLETE ………… no
+
+STOP — no new master task.

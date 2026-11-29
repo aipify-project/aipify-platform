@@ -8060,5 +8060,30 @@
       "unassignedCatalogNote": "The packages below are planned offers. They are not activated for this workspace.",
       "notAPurchase": "This page does not change the plan, the quota, or a payment."
     }
+  },
+  "tenantSellerMessages": {
+    "errors": {
+      "unavailable": "Messaging is not available yet. Nothing was sent.",
+      "unauthorized": "Sign in to continue.",
+      "forbidden": "You do not have access to this conversation.",
+      "invalid": "That request could not be completed.",
+      "emptyBody": "Write a message before sending.",
+      "singleSeller": "Send to one authorised seller at a time.",
+      "programRequired": "Select a programme first.",
+      "massSend": "Bulk sending is not available.",
+      "notFound": "That message could not be found."
+    },
+    "delivery": {
+      "recorded": "Recorded",
+      "delivered": "Delivered",
+      "read": "Read",
+      "unknown": "Status unknown"
+    },
+    "folders": {
+      "inbox": "Inbox",
+      "sent": "Sent",
+      "archive": "Archive",
+      "trash": "Removed"
+    }
   }
 }
