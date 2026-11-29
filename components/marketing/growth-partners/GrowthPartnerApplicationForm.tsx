@@ -124,8 +124,11 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
         }
         for (const name of DRAFT_FIELDS) {
           const el = form.elements.namedItem(name);
-          if (el && "value" in el && typeof draft[name] === "string") {
-            (el as HTMLInputElement).value = draft[name] as string;
+          if (
+            (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) &&
+            typeof draft[name] === "string"
+          ) {
+            el.value = draft[name];
           }
         }
         setDraftReady(true);

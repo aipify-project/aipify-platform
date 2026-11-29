@@ -73,3 +73,12 @@ export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_SQL_CANDIDATE_PATH =
 
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_SQL_CANDIDATE_SHA256 =
   "006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc" as const;
+
+/** Existing APP tenant isolation for GP signup — fail-closed until separate YES. */
+export const GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SQL_PATH =
+  "supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql" as const;
+
+export const GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_LEDGER = "20261129191000" as const;
+
+export const GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SHA256 =
+  "b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37" as const;

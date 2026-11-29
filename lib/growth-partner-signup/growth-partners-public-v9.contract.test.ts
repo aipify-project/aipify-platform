@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_LEDGER,
+  GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SHA256,
+} from "../sales-partner-commercial-product/constants";
+import {
   GROWTH_PARTNER_APP_ROUTE,
   GROWTH_PARTNERS_ROUTE,
 } from "./constants";
@@ -91,7 +95,22 @@ const formSource = readFileSync(
 assert.match(formSource, /signInWithPassword/);
 assert.match(formSource, /signedInEmail/);
 assert.match(formSource, /DRAFT_KEY/);
+assert.match(formSource, /el instanceof HTMLInputElement/);
 assert.doesNotMatch(formSource, /sessionStorage\.setItem\([^\)]*password/i);
+
+const isolationSql = readFileSync(
+  join(ROOT, "supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql"),
+  "utf8",
+);
+assert.equal(GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_LEDGER, "20261129191000");
+assert.equal(
+  GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SHA256,
+  "b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37",
+);
+assert.match(isolationSql, /LEDGER_VERSION=20261129191000/);
+assert.match(isolationSql, /existing_app_tenant/);
+assert.doesNotMatch(isolationSql, /\bDROP TABLE\b/i);
+assert.doesNotMatch(isolationSql, /insert into\s+.*tenant_commercial/i);
 
 const routeSource = readFileSync(
   join(ROOT, "app/(kompis-sales)/growth-partners/page.tsx"),
