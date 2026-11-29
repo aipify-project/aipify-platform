@@ -18,6 +18,8 @@ export type CustomerCatalogLabels = {
   kompisWebDescription: string;
   kompisBedriftTitle: string;
   kompisBedriftDescription: string;
+  salesPartnerTitle: string;
+  salesPartnerDescription: string;
   stateActive: string;
   stateLifetime: string;
   stateNotLicensed: string;
@@ -72,6 +74,8 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     kompisWebDescription: pick("kompisWebDescription"),
     kompisBedriftTitle: pick("kompisBedriftTitle"),
     kompisBedriftDescription: pick("kompisBedriftDescription"),
+    salesPartnerTitle: pick("salesPartnerTitle"),
+    salesPartnerDescription: pick("salesPartnerDescription"),
     stateActive: pick("stateActive"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),

@@ -48,6 +48,8 @@
     "continueToPayment": "Продовжити до безпечної оплати",
     "closePurchase": "Закрити",
     "purchaseDialogTitle": "Завершити покупку",
-    "noCommitment": "Без зобов’язання. Скасуйте будь-коли."
+    "noCommitment": "Без зобов’язання. Скасуйте будь-коли.",
+    "salesPartnerTitle": "Sales Partner",
+    "salesPartnerDescription": "Продавайте продукти Aipify у корпоративній програмі продажів."
   }
 }

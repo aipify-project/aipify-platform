@@ -48,6 +48,8 @@
     "continueToPayment": "Fortsätt till säker betalning",
     "closePurchase": "Stäng",
     "purchaseDialogTitle": "Slutför köp",
-    "noCommitment": "Ingen bindningstid. Avsluta när du vill."
+    "noCommitment": "Ingen bindningstid. Avsluta när du vill.",
+    "salesPartnerTitle": "Sales Partner",
+    "salesPartnerDescription": "Sälj Aipify-produkter med företagets säljprogram."
   }
 }

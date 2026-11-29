@@ -48,6 +48,8 @@
     "continueToPayment": "Przejdź do bezpiecznej płatności",
     "closePurchase": "Zamknij",
     "purchaseDialogTitle": "Dokończ zakup",
-    "noCommitment": "Bez okresu zobowiązania. Anuluj w dowolnym momencie."
+    "noCommitment": "Bez okresu zobowiązania. Anuluj w dowolnym momencie.",
+    "salesPartnerTitle": "Sales Partner",
+    "salesPartnerDescription": "Sprzedawaj produkty Aipify w firmowym programie sprzedaży."
   }
 }

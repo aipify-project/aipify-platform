@@ -701,7 +701,7 @@
       "emptyTitle": "Nothing to show yet",
       "emptyBody": "When Core has confirmed records for this area, they appear here. Complete setup steps or wait for fulfillment to finish.",
       "emptyAction": "Open program setup",
-      "emptyWaitingCore": "Waiting for Core data",
+      "emptyWaitingCore": "Program data is unavailable. Try again.",
       "itemsReady": "{count} items ready in Core",
       "surfaces": {
         "onboarding": "Program setup",

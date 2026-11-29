@@ -1,0 +1,45 @@
+import { NextResponse } from "next/server";
+import { buildSupportEligibleProducts } from "@/lib/app-portal/support-requests/eligible-products";
+import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
+
+const NO_STORE = { "Cache-Control": "no-store" } as const;
+
+/**
+ * Eligible support products from the shared entitlement contract (Mine produkter).
+ * Never returns the global catalog.
+ */
+export async function GET() {
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    }
+
+    const locale = await getLocale();
+    const dict = await getCustomerAppDictionaryForSplits(locale, [
+      "portalStructure",
+      "customerCatalog",
+    ]);
+    const t = createTranslator(dict);
+    const reads = await loadSubscriptionProductReads();
+    const products = buildSupportEligibleProducts(reads.access, {
+      kompisWeb: t("customerApp.customerCatalog.kompisWebTitle"),
+      kompisBedrift: t("customerApp.customerCatalog.kompisBedriftTitle"),
+      salesPartner: t("customerApp.portalStructure.navGroups.salesPartner"),
+    });
+
+    return NextResponse.json({ products }, { headers: NO_STORE });
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to load eligible products" },
+      { status: 500, headers: NO_STORE },
+    );
+  }
+}

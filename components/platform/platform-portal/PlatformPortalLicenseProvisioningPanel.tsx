@@ -12,9 +12,11 @@ import {
   mapLicenseProductName,
 } from "@/lib/platform-portal/business-language";
 import {
+  classifyPlatformLicenseGrantKind,
   createLicenseIdempotencyKey,
   licenseStatusVariant,
   parsePlatformPortalLicenseProductsPayload,
+  productHasActiveLicenseConflict,
   provisioningStatusVariant,
   type PlatformPortalLicenseProvisioningErrorCode,
 } from "@/lib/platform-portal/license-provisioning";
@@ -131,6 +133,7 @@ export function PlatformPortalLicenseProvisioningPanel({
   const readOnlyConflict = conflict;
   const blocked = !commercialOk || conflict;
   const products = productMaps(labels);
+  const lifetimeProtected = commercial.lifetime === true;
 
   useEffect(() => {
     if (!open || readOnlyConflict) return;
@@ -178,8 +181,13 @@ export function PlatformPortalLicenseProvisioningPanel({
     return productsState.products.find((product) => product.id === selectedProductId) ?? null;
   }, [productsState, selectedProductId]);
 
+  const selectedAlreadyLicensed =
+    selectedProduct != null &&
+    productHasActiveLicenseConflict(selectedProduct.code, existingLicenses);
+
   const canSubmit =
     !blocked &&
+    !selectedAlreadyLicensed &&
     productsState.kind === "ready" &&
     selectedProduct != null &&
     reason.trim().length >= 3 &&
@@ -269,7 +277,21 @@ export function PlatformPortalLicenseProvisioningPanel({
               <p className="text-sm text-slate-500 dark:text-slate-400">{labels.emptyLicenses}</p>
             ) : (
               <ul className="space-y-2">
-                {existingLicenses.map((license) => (
+                {existingLicenses.map((license) => {
+                  const grantKind = classifyPlatformLicenseGrantKind({
+                    productCode: license.productCode,
+                    status: license.status,
+                    commercialLifetime: lifetimeProtected,
+                  });
+                  const grantLabel =
+                    grantKind === "lifetime"
+                      ? labels.grantKindLifetime
+                      : grantKind === "paid"
+                        ? labels.grantKindPaid
+                        : grantKind === "admin"
+                          ? labels.grantKindAdmin
+                          : null;
+                  return (
                   <li
                     key={license.id}
                     className="rounded-xl border border-slate-200 px-3 py-2.5 text-sm dark:border-slate-700"
@@ -283,6 +305,19 @@ export function PlatformPortalLicenseProvisioningPanel({
                           labels.licenseProduct,
                         )}
                       </span>
+                      {grantLabel ? (
+                        <span
+                          className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
+                            grantKind === "lifetime"
+                              ? BADGE.success
+                              : grantKind === "paid"
+                                ? BADGE.info
+                                : BADGE.muted
+                          }`}
+                        >
+                          {grantLabel}
+                        </span>
+                      ) : null}
                       <span
                         className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${BADGE[licenseStatusVariant(license.status)]}`}
                       >
@@ -306,10 +341,21 @@ export function PlatformPortalLicenseProvisioningPanel({
                       </p>
                     ) : null}
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             )}
           </section>
+
+          {lifetimeProtected ? (
+            <div className="rounded-xl border border-violet-200 bg-violet-50/80 px-4 py-3 text-sm text-violet-950 dark:border-violet-800 dark:bg-violet-950/40 dark:text-violet-100">
+              {labels.lifetimeProtected}
+            </div>
+          ) : null}
+
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-900/50 dark:text-slate-200">
+            {labels.adminGrantNonFinancial}
+          </div>
 
           {readOnlyConflict ? (
             <div className="rounded-xl border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm text-rose-950 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-100">
@@ -341,6 +387,11 @@ export function PlatformPortalLicenseProvisioningPanel({
                 {productsState.kind === "ready"
                   ? productsState.products.map((product) => {
                       const selected = selectedProductId === product.id;
+                      const alreadyLicensed = productHasActiveLicenseConflict(
+                        product.code,
+                        existingLicenses,
+                      );
+                      const productBlocked = blocked || alreadyLicensed;
                       const displayName = mapLicenseProductName(
                         product.code,
                         product.name,
@@ -356,18 +407,25 @@ export function PlatformPortalLicenseProvisioningPanel({
                         <button
                           key={product.id}
                           type="button"
-                          disabled={blocked}
-                          onClick={() => setSelectedProductId(product.id)}
+                          disabled={productBlocked}
+                          onClick={() => {
+                            if (!productBlocked) setSelectedProductId(product.id);
+                          }}
                           className={`w-full rounded-xl border px-4 py-3 text-left transition ${
-                            selected
+                            selected && !alreadyLicensed
                               ? "border-violet-400 bg-violet-50/80 ring-2 ring-violet-300 dark:border-violet-500 dark:bg-violet-950/40 dark:ring-violet-700"
                               : "border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600"
-                          } ${blocked ? "cursor-not-allowed opacity-60" : ""}`}
+                          } ${productBlocked ? "cursor-not-allowed opacity-60" : ""}`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <p className="font-medium text-slate-900 dark:text-slate-50">
                               {displayName}
                             </p>
+                            {alreadyLicensed ? (
+                              <span className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${BADGE.muted}`}>
+                                {labels.productAlreadyLicensed}
+                              </span>
+                            ) : null}
                           </div>
                           {displayDescription ? (
                             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">

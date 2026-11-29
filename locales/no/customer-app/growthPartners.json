@@ -702,7 +702,7 @@
       "emptyTitle": "Ingenting å vise ennå",
       "emptyBody": "Når Core har bekreftede oppføringer for dette området, vises de her. Fullfør oppsett eller vent på at oppfyllelse blir ferdig.",
       "emptyAction": "Åpne programoppsett",
-      "emptyWaitingCore": "Venter på Core-data",
+      "emptyWaitingCore": "Programdata er utilgjengelig. Prøv igjen.",
       "itemsReady": "{count} elementer klare i Core",
       "surfaces": {
         "onboarding": "Programoppsett",

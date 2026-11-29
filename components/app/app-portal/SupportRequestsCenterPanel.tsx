@@ -170,12 +170,15 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
           return;
         }
         const fullName = (body.sender.fullName ?? "").trim();
+        const companyName = (body.sender.companyName ?? "").trim();
+        const workspaceName = (body.sender.workspaceName ?? "").trim();
         if (!cancelled) {
           setSender({
-            fullName: fullName || labels.customerSender,
+            // Never substitute the generic customerSender label ("Deg") as a person name.
+            fullName,
             initials: body.sender.initials,
-            workspaceName: body.sender.workspaceName ?? "",
-            companyName: body.sender.companyName ?? "",
+            workspaceName,
+            companyName,
             customerNumber: body.sender.customerNumber ?? "",
             avatarUrl: body.sender.avatarUrl,
           });
@@ -194,7 +197,7 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [labels.customerSender, locale]);
+  }, [locale]);
 
   const items = useMemo(() => {
     const sorted = sortItemsByActivityDesc(data?.items ?? []);
@@ -292,7 +295,12 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
           <div className="mt-4 flex items-center gap-3">
             <SenderAvatar sender={sender} />
             <div className="min-w-0 text-sm">
-              <p className="font-medium text-slate-900">{sender?.fullName ?? labels.customerSender}</p>
+              <p className="font-medium text-slate-900">
+                {sender?.fullName?.trim() ||
+                  sender?.companyName?.trim() ||
+                  sender?.workspaceName?.trim() ||
+                  labels.customerSender}
+              </p>
               {sender?.companyName && sender.companyName !== "—" ? (
                 <p className="text-slate-600">
                   {labels.form.senderCompany}: {sender.companyName}

@@ -817,6 +817,12 @@ export type PlatformPortalLicenseProvisioningLabels = {
   title: string;
   currentLicenses: string;
   availableProducts: string;
+  grantKindLifetime: string;
+  grantKindPaid: string;
+  grantKindAdmin: string;
+  adminGrantNonFinancial: string;
+  productAlreadyLicensed: string;
+  lifetimeProtected: string;
   licenseProduct: string;
   productCode: string;
   productName: string;

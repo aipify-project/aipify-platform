@@ -48,6 +48,8 @@
     "continueToPayment": "Continue to secure payment",
     "closePurchase": "Close",
     "purchaseDialogTitle": "Complete purchase",
-    "noCommitment": "No fixed-term commitment. Cancel anytime."
+    "noCommitment": "No fixed-term commitment. Cancel anytime.",
+    "salesPartnerTitle": "Sales Partner",
+    "salesPartnerDescription": "Sell Aipify products with your company sales program."
   }
 }

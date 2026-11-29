@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import {
   assertNoFullLicenseCodeLeak,
+  classifyPlatformLicenseGrantKind,
   createLicenseIdempotencyKey,
   licenseStatusVariant,
   mapLicenseProvisioningRpcError,
@@ -12,6 +13,7 @@ import {
   parsePlatformPortalCustomerLicensesPayload,
   parsePlatformPortalLicenseProduct,
   parsePlatformPortalLicenseProductsPayload,
+  productHasActiveLicenseConflict,
   provisioningStatusVariant,
 } from "./license-provisioning";
 import { buildPlatformPortalLicenseProvisioningLabels } from "./labels";
@@ -232,6 +234,47 @@ describe("license provisioning migration guards", () => {
     assert.match(sql, /masked_license_code',\s*public\._ube586_mask_license_key/);
     assert.doesNotMatch(sql, /'license_code',\s*v_new_key/);
     assert.doesNotMatch(sql, /'license_key',\s*v_license\.license_key/);
+  });
+});
+
+describe("grant classification helpers", () => {
+  it("labels lifetime, paid, and admin grants distinctly", () => {
+    assert.equal(
+      classifyPlatformLicenseGrantKind({
+        productCode: "app_subscription",
+        status: "active",
+        commercialLifetime: true,
+      }),
+      "lifetime",
+    );
+    assert.equal(
+      classifyPlatformLicenseGrantKind({
+        productCode: "app_subscription",
+        status: "active",
+        commercialLifetime: false,
+      }),
+      "paid",
+    );
+    assert.equal(
+      classifyPlatformLicenseGrantKind({
+        productCode: "kompis_bedrift",
+        status: "active",
+        commercialLifetime: false,
+      }),
+      "admin",
+    );
+    assert.equal(
+      productHasActiveLicenseConflict("kompis_bedrift", [
+        { productCode: "kompis_bedrift", status: "active" },
+      ]),
+      true,
+    );
+    assert.equal(
+      productHasActiveLicenseConflict("kompis_bedrift", [
+        { productCode: "app_subscription", status: "active" },
+      ]),
+      false,
+    );
   });
 });
 
