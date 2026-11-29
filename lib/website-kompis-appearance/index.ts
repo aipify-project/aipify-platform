@@ -47,3 +47,10 @@ export {
   projectPublishedAppearanceFromRpc,
 } from "./published-snapshot";
 export type { PublishedAppearanceRead } from "./published-snapshot";
+export {
+  WEBSITE_KOMPIS_APPEARANCE_ACCENT_SWATCH,
+  WEBSITE_KOMPIS_APPEARANCE_ACCENT_LABEL_KEYS,
+  isAppearanceAccentToken,
+  appearanceAccentSwatch,
+  appearanceAccentLabelKey,
+} from "./accent-labels";

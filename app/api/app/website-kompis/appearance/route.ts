@@ -82,12 +82,13 @@ export async function PATCH(request: Request) {
   }
 
   const supabase = await createClient();
+  // Product of Aipify attribution is fixed — never accept a client off-switch.
   const result = await writeWebsiteKompisAppearanceSettings(
     {
       accentToken: typeof record.accentToken === "string" ? record.accentToken : "",
       welcomeMessage:
         typeof record.welcomeMessage === "string" ? record.welcomeMessage : null,
-      showBranding: record.showBranding === true,
+      showBranding: true,
       idempotencyKey:
         typeof record.idempotencyKey === "string" ? record.idempotencyKey : "",
     },

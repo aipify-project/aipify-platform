@@ -10,23 +10,30 @@ import {
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getCustomerAppPageDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import {
+  WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE,
+  appearanceAccentLabelKey,
+  appearanceAccentSwatch,
   projectAppearanceForAppPreview,
   readWebsiteKompisAppearanceSettings,
   resolveWebsiteKompisAppearanceWriterGate,
+  type WebsiteKompisAppearanceAccentToken,
 } from "@/lib/website-kompis-appearance";
 
 /**
- * Kompis Web appearance — Core writer only when Staging activation env is set.
- * Production stays fail-closed. Public-chain runtime is not mutated.
+ * Kompis Web appearance — Core writer only when activation env is set.
+ * Public-chain visitor bind stays blocked until separate freeze YES.
  */
 export default async function WebsiteKompisAppearancePage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const dict = await getCustomerAppPageDictionary(locale, {
+    splits: ["portalStructure"],
+    namespaces: ["branding"],
+  });
   const t = createTranslator(dict);
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
@@ -43,6 +50,9 @@ export default async function WebsiteKompisAppearancePage() {
   const preview = projectAppearanceForAppPreview(
     appearanceRead.kind === "available" ? appearanceRead.settings : null,
   );
+  const bindBlocked = preview.bindStatus !== "visitor_bound";
+  const accentLabel = (token: WebsiteKompisAppearanceAccentToken) =>
+    hubT(t, `web.${appearanceAccentLabelKey(token)}`);
 
   const cards: Array<{
     href: string;
@@ -52,38 +62,31 @@ export default async function WebsiteKompisAppearancePage() {
     icon: HubFeatureIconKind;
   }> = [
     {
+      href: FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio,
+      title: hubT(t, "web.designStudioCardTitle"),
+      description: hubT(t, "web.designStudioCardBody"),
+      tone: "purple",
+      icon: "modules",
+    },
+    {
       href: `${FOUNDATION_NAV_BINDINGS.kompisWebConnection}?section=domains`,
       title: t("customerApp.portalStructure.nav.kompisWebConnection"),
       description: hubT(t, "web.appearanceInstallChromeCard"),
-      tone: "purple",
+      tone: "lavender",
       icon: "connection",
     },
     {
       href: FOUNDATION_NAV_BINDINGS.kompisWebFaq,
       title: t("customerApp.portalStructure.nav.kompisWebFaq"),
       description: hubT(t, "web.appearanceFaqCard"),
-      tone: "lavender",
-      icon: "faq",
-    },
-    {
-      href: FOUNDATION_NAV_BINDINGS.kompisOperatorPreserved,
-      title: t("customerApp.portalStructure.webHub.operatorLink"),
-      description: hubT(t, "web.appearanceOperatorCard"),
       tone: "blue",
-      icon: "modules",
-    },
-    {
-      href: FOUNDATION_NAV_BINDINGS.accountProfile,
-      title: t("customerApp.portalStructure.nav.accountProfile"),
-      description: hubT(t, "web.appearanceProfileCard"),
-      tone: "slate",
-      icon: "users",
+      icon: "faq",
     },
     {
       href: FOUNDATION_NAV_BINDINGS.supportTickets,
       title: t("customerApp.portalStructure.nav.supportTickets"),
       description: hubT(t, "web.appearanceSupportCard"),
-      tone: "blue",
+      tone: "slate",
       icon: "messages",
     },
   ];
@@ -109,10 +112,30 @@ export default async function WebsiteKompisAppearancePage() {
       status={
         writerUnavailable
           ? { label: hubT(t, "web.appearanceWriterUnavailable"), tone: "amber" }
-          : { label: common.statusReady, tone: "emerald" }
+          : bindBlocked
+            ? { label: hubT(t, "web.appearanceVisitorBindBlocked"), tone: "amber" }
+            : { label: common.statusReady, tone: "emerald" }
       }
     >
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
+        {bindBlocked ? (
+          <section
+            className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-4 text-sm leading-relaxed text-[var(--app-text)]"
+            role="status"
+            aria-live="polite"
+          >
+            <p className="text-xs font-medium uppercase tracking-wide text-amber-900/70">
+              {hubT(t, "web.appearanceConfigStatusLabel")}
+            </p>
+            <h2 className="mt-1 text-base font-semibold text-[var(--app-text)]">
+              {hubT(t, "web.appearanceVisitorBindBlockedTitle")}
+            </h2>
+            <p className="mt-2 text-[var(--app-text-muted)]">
+              {hubT(t, "web.appearanceVisitorBindBlockedBody")}
+            </p>
+          </section>
+        ) : null}
+
         {writerUnavailable ? (
           <section
             className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-4 text-sm leading-relaxed text-[var(--app-text)]"
@@ -145,29 +168,42 @@ export default async function WebsiteKompisAppearancePage() {
             defaults={{
               accentToken: preview.accentToken,
               welcomeMessage: preview.welcomeMessage,
-              showBranding: preview.showBranding,
             }}
+            writerLive={writerLive}
+            publishLive={WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE}
             labels={{
               accentLabel: hubT(t, "web.appearancePreviewAccentLabel"),
               welcomeLabel: hubT(t, "web.appearancePreviewWelcomeLabel"),
-              brandingLabel: hubT(t, "web.appearancePreviewBrandingLabel"),
-              brandingOn: hubT(t, "web.appearancePreviewOn"),
-              brandingOff: hubT(t, "web.appearancePreviewOff"),
+              brandingFixedLabel: hubT(t, "web.appearanceBrandingFixedLabel"),
+              productOfAipify: t("branding.productOfAipify"),
               save: hubT(t, "web.appearanceEditorSave"),
+              publish: hubT(t, "web.appearanceEditorPublish"),
               reload: hubT(t, "web.appearanceEditorReload"),
               saving: hubT(t, "web.appearanceEditorSaving"),
+              publishing: hubT(t, "web.appearanceEditorPublishing"),
               saved: hubT(t, "web.appearanceEditorSaved"),
+              publishBlocked: hubT(t, "web.appearancePublishBlocked"),
               errorGeneric: hubT(t, "web.appearanceEditorError"),
               welcomePlaceholder: hubT(t, "web.appearanceEditorWelcomePlaceholder"),
+              previewTitle: hubT(t, "web.appearanceLivePreviewTitle"),
+              previewDesktop: hubT(t, "web.appearancePreviewDesktop"),
+              previewMobile: hubT(t, "web.appearancePreviewMobile"),
+              accentLabels: {
+                companion_purple: accentLabel("companion_purple"),
+                soft_indigo: accentLabel("soft_indigo"),
+                slate: accentLabel("slate"),
+              },
             }}
           />
         )}
+
         <p
           className="rounded-xl border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--app-text-muted)]"
           role="note"
         >
           {hubT(t, "web.appearanceHonestNote")}
         </p>
+
         <section
           className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-4 text-sm"
           aria-label={hubT(t, "web.appearancePreviewLocalTitle")}
@@ -178,12 +214,21 @@ export default async function WebsiteKompisAppearancePage() {
           <p className="mt-2 text-[var(--app-text-muted)]">
             {hubT(t, "web.appearancePreviewLocalBody")}
           </p>
-          <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
-                {hubT(t, "web.appearancePreviewAccentLabel")}
-              </dt>
-              <dd className="font-medium text-[var(--app-text)]">{preview.accentToken}</dd>
+          <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="flex items-center gap-3">
+              <span
+                className="h-8 w-8 rounded-full ring-1 ring-black/5"
+                style={{ backgroundColor: appearanceAccentSwatch(preview.accentToken) }}
+                aria-hidden
+              />
+              <div>
+                <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
+                  {hubT(t, "web.appearancePreviewAccentLabel")}
+                </dt>
+                <dd className="font-medium text-[var(--app-text)]">
+                  {accentLabel(preview.accentToken)}
+                </dd>
+              </div>
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
@@ -195,16 +240,15 @@ export default async function WebsiteKompisAppearancePage() {
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
-                {hubT(t, "web.appearancePreviewBrandingLabel")}
+                {hubT(t, "web.appearanceBrandingFixedLabel")}
               </dt>
               <dd className="font-medium text-[var(--app-text)]">
-                {preview.showBranding
-                  ? hubT(t, "web.appearancePreviewOn")
-                  : hubT(t, "web.appearancePreviewOff")}
+                {t("branding.productOfAipify")}
               </dd>
             </div>
           </dl>
         </section>
+
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {cards.map((card) => (
             <AppIconActionCard
