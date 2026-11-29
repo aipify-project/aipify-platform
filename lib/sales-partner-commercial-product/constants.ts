@@ -59,8 +59,12 @@ export const SALES_PARTNER_WHITE_LABEL_LOGO = {
 export const SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE =
   "/app/settings/sales-partner/onboarding" as const;
 
-/** Branding Core writers stay fail-closed until separate YES apply. */
-export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED: boolean = false;
+/**
+ * Production APP branding writer — activated under YES_AGENT4_V17_PRODUCTION_BRANDING_APP_WRITER
+ * after YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON (writes_enabled=true on Production).
+ * Staging app writer remains a separate token; do not use this flag as Staging approval.
+ */
+export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED: boolean = true;
 
 export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql" as const;
@@ -80,6 +84,15 @@ export const SALES_PARTNER_BRANDING_PRODUCTION_FOUNDATION_SQL_PATH =
 
 export const SALES_PARTNER_BRANDING_PRODUCTION_FOUNDATION_SHA256 =
   "f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624" as const;
+
+export const SALES_PARTNER_BRANDING_PRODUCTION_DB_GATE_ON_SQL_PATH =
+  "docs/platform/sql-candidates/sales_partner_branding_production_db_gate_on_v1.sql" as const;
+
+export const SALES_PARTNER_BRANDING_PRODUCTION_DB_GATE_ON_SHA256 =
+  "a4033854d6ceb99640ae9f56f65437b20f8e58b2d174a4adb40e879336c3cfd8" as const;
+
+/** MCP ledger from YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON apply. */
+export const SALES_PARTNER_BRANDING_PRODUCTION_DB_GATE_ON_LEDGER = "20261129182203" as const;
 
 export const STAGING_CUSTOMER_NUMBER_MIN_SQL_PATH =
   "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql" as const;

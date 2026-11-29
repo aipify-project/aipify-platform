@@ -1,0 +1,88 @@
+AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_MASTER_V18_RESULT
+Agent 4 | 2026-11-29 | Repo aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/wt-agent4-sp-operational-v18-20261129
+Baseline origin/main at start: 2b64fe1b5f3f26a36af6e22be969d9734fcdd614
+
+================================================================
+STATUS BY CAPABILITY
+================================================================
+Production branding foundation: LIVE (do not reapply)
+Production branding DB gate: LIVE (writes_enabled=true) — YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON
+Production branding APP writer: LIVE after this PR merge — YES_AGENT4_V17_PRODUCTION_BRANDING_APP_WRITER
+Branding UI save/reload honesty: CODE_READY → LIVE with writer
+Branding E2E (paid license + authorized write/restore): BLOCKED — need license proof + YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE
+Commercial nav / mayOperateProgram: INTEGRATION_READY (code); OPERATIONAL pending Agent 1 entitlement
+Marketing materials catalog read: LIVE; writes/storage/embed: fail-closed
+TCM: uses Agent 3 APIs (prior) — not rebuilt
+Email Core templates: CODE_READY; invoice_receipt blocked; send fail-closed
+Legal drafts: CODE_READY draft-marked; not published
+COMPLETE: no
+
+Overall:
+CODE_READY: yes
+INTEGRATION_READY: yes for branding gate+writer path (security structural)
+LIVE: branding foundation + DB gate + (after merge) APP writer
+OPERATIONAL: partial — UI/write path open; no authenticated E2E proof yet
+E2E_VERIFIED: no
+COMPLETE: no
+
+================================================================
+DEPLOY SHA CLARITY (V17 note)
+================================================================
+9dc058053 = squash merge commit of PR #649 (V17 code)
+86069b18e = later main HEAD that contained #649 plus #650 (not the same commit)
+Current baseline at V18 start: 2b64fe1b5 (includes #649/#654 and later commerce/VOC merges)
+Production READY at V18 start: aipify-platform dpl_DQ9EsHsj8BbdiyFAgzcNvrBvPLoU on 2b64fe1b5
+
+================================================================
+P0 BRANDING — PREFLIGHT (read-only) THEN APPLY
+================================================================
+Staging auedugihkduoaikfusqe:
+- writes_enabled=false (gate-off proof retained)
+- get/upsert: anon false, authenticated true; assert helper not granted to authenticated
+
+Production qbcqoixhrvhnuwphefvw before gate ON:
+- foundation ledgers 20261129174154 / 20261129190000
+- writes_enabled=false; branding_rows=0; audit_rows=0
+- no client gate setter
+- gate/audit RLS on; authenticated no table select/update/insert
+- service_role has table update (privileged) — documented; upsert still needs auth.uid()
+
+DB GATE ON applied:
+FILE docs/platform/sql-candidates/sales_partner_branding_production_db_gate_on_v1.sql
+SHA256 a4033854d6ceb99640ae9f56f65437b20f8e58b2d174a4adb40e879336c3cfd8
+MCP ledger 20261129182203
+After: writes_enabled=true @ 2026-11-29 18:22:03+00
+Staging unchanged (still false)
+APP writer flipped only after this proof.
+
+APP WRITER:
+SALES_PARTNER_BRANDING_WRITES_ACTIVATED true in constants.ts
+Branding panel: Core snapshot reload after save; live color preview; Product of Aipify locked
+No technical gate names as primary customer copy (business saveBlocked/persisted labels)
+
+================================================================
+ORDINARY V18 CODE
+================================================================
+- Gate-on SQL candidate pinned + contract tests
+- Branding panel save → Core reload honesty + preview
+- Platform materials GET exposes writes_activated honesty (still false)
+- Legal unresolved facts V18
+- YES pack V18
+
+Not done without further YES: MM writes/upload/publish, email send, legal publish, E2E branding write, Agent 1 license fulfillment.
+
+================================================================
+GUARDS
+================================================================
+NO SUBAGENTS · No #584 · Kompis untouched · No Staging reapply · No foundation reapply
+No synthetic Production branding row writes · No email send · No MM write activation
+
+================================================================
+PR / DEPLOY (filled after merge)
+================================================================
+PR:
+Merge SHA:
+Production aipify-platform:
+Production aipify-platform-iz5z:
+Note if deploy SHA differs from merge SHA due to concurrent main merges.

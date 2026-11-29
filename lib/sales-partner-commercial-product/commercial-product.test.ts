@@ -32,9 +32,9 @@ import {
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
 assert.equal(SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED, false);
 assert.equal(SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED, false);
-assert.equal(SALES_PARTNER_BRANDING_WRITES_ACTIVATED, false);
+assert.equal(SALES_PARTNER_BRANDING_WRITES_ACTIVATED, true);
 assert.match(GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SHA256, /^[a-f0-9]{64}$/);
-assert.equal(isSalesPartnerBrandingWritesActivated(), false);
+assert.equal(isSalesPartnerBrandingWritesActivated(), true);
 assert.equal(SALES_PARTNER_COMMERCIAL_SALES_ROUTE, "/app/store/sales-partner");
 assert.equal(SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE, "/app/settings/sales-partner/onboarding");
 assert.ok(!SALES_PARTNER_WHITE_LABEL_LOGO.allowedMime.includes("image/svg+xml" as never));
