@@ -128,6 +128,18 @@ export type MarketingMaterialsLabels = {
     content: string;
     materialKey: string;
   };
+  settings: {
+    publishing: string;
+    fileUpload: string;
+    publicEmbed: string;
+    enterprisePrograms: string;
+    signedUrlLifetime: string;
+    maxUploadSize: string;
+    materialLanguages: string;
+    privateStorage: string;
+    on: string;
+    off: string;
+  };
 };
 
 const NS = "platform.marketingMaterials";
@@ -274,6 +286,18 @@ export function buildMarketingMaterialsLabels(t: Translator): MarketingMaterials
       subject: t(`${NS}.fields.subject`),
       content: t(`${NS}.fields.content`),
       materialKey: t(`${NS}.fields.materialKey`),
+    },
+    settings: {
+      publishing: t(`${NS}.settings.publishing`),
+      fileUpload: t(`${NS}.settings.fileUpload`),
+      publicEmbed: t(`${NS}.settings.publicEmbed`),
+      enterprisePrograms: t(`${NS}.settings.enterprisePrograms`),
+      signedUrlLifetime: t(`${NS}.settings.signedUrlLifetime`),
+      maxUploadSize: t(`${NS}.settings.maxUploadSize`),
+      materialLanguages: t(`${NS}.settings.materialLanguages`),
+      privateStorage: t(`${NS}.settings.privateStorage`),
+      on: t(`${NS}.settings.on`),
+      off: t(`${NS}.settings.off`),
     },
   };
 }

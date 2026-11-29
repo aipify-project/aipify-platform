@@ -9493,6 +9493,18 @@
       "subject": "Temat",
       "content": "Treść",
       "materialKey": "Klucz materiału"
+    },
+    "settings": {
+      "publishing": "Publikowanie",
+      "fileUpload": "Przesyłanie plików",
+      "publicEmbed": "Osadzanie obrazu na stronie",
+      "enterprisePrograms": "Programy sprzedaży dla firm",
+      "signedUrlLifetime": "Czas życia podpisanego pobierania",
+      "maxUploadSize": "Maksymalny rozmiar przesyłania",
+      "materialLanguages": "Dostępne języki materiałów",
+      "privateStorage": "Prywatne przechowywanie",
+      "on": "Włączone",
+      "off": "Wyłączone"
     }
   }
 }

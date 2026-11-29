@@ -2814,6 +2814,18 @@
       "subject": "Asunto",
       "content": "Contenido",
       "materialKey": "Clave de material"
+    },
+    "settings": {
+      "publishing": "Publicación",
+      "fileUpload": "Carga de archivos",
+      "publicEmbed": "Inserción de imagen en el sitio",
+      "enterprisePrograms": "Programas de ventas empresariales",
+      "signedUrlLifetime": "Vida útil de descarga firmada",
+      "maxUploadSize": "Tamaño máximo de carga",
+      "materialLanguages": "Idiomas de material disponibles",
+      "privateStorage": "Almacenamiento privado",
+      "on": "Activado",
+      "off": "Desactivado"
     }
   }
 }

@@ -129,9 +129,10 @@ export function buildMarketingReferralHtml(
     imageIncluded = true;
   }
 
+  const rel = 'rel="sponsored noopener noreferrer"';
   const html = imageIncluded
-    ? `<a href="${escapeHtmlAttr(href)}" target="_blank" rel="noopener noreferrer">\n  ${imgBlock}\n</a>`
-    : `<a href="${escapeHtmlAttr(href)}" target="_blank" rel="noopener noreferrer">${escapeHtmlAttr(input.alt || "Aipify")}</a>`;
+    ? `<a href="${escapeHtmlAttr(href)}" target="_blank" ${rel}>\n  ${imgBlock}\n</a>`
+    : `<a href="${escapeHtmlAttr(href)}" target="_blank" ${rel}>${escapeHtmlAttr(input.alt || "Aipify")}</a>`;
 
   return { ok: true, html, embedStatus, imageIncluded };
 }
