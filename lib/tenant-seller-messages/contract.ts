@@ -12,6 +12,12 @@ export const TENANT_SELLER_MESSAGES_SQL_PATH =
 export const TENANT_SELLER_MESSAGES_SQL_SHA256 =
   "875e35a41a9cf85d98e5ba804beb6d3135a6fa9685d7c7c599c1b29290c83dd3" as const;
 
+export const TENANT_SELLER_MESSAGES_V9_SQL_PATH =
+  "docs/sql-candidates/20261129_tenant_commercial_direct_messages_v9_license_actor_bind.sql" as const;
+
+export const TENANT_SELLER_MESSAGES_V9_SQL_SHA256 =
+  "8f10ea0a7edd875b237332bb7b3f96110486f7be25b510b83545d8d5ad292747" as const;
+
 /** Flip only after Production apply + postflight of the V8 SQL candidate. */
 export const TENANT_SELLER_MESSAGES_CORE_APPLIED = false as const;
 

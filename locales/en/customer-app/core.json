@@ -8084,6 +8084,12 @@
       "sent": "Sent",
       "archive": "Archive",
       "trash": "Removed"
+    },
+    "actions": {
+      "restore": "Restore",
+      "archive": "Archive",
+      "remove": "Remove",
+      "markRead": "Mark as read"
     }
   }
 }
