@@ -2,6 +2,7 @@
 
 **Agent 3** · worktree `/Users/veltrix/Development/aipify-agent3-public-commercial-conversion-v12`  
 Branch: `feat/public-commercial-conversion-global-seo-v12`  
+HEAD: `bb6932a3c` · PR [#565](https://github.com/aipify-project/aipify-platform/pull/565) (**do not merge** until Agent 1 Production Core env)  
 Base: `origin/main` `c06ca55a6` (includes #563 V11 · #564 · #559)
 
 ## Phase status
