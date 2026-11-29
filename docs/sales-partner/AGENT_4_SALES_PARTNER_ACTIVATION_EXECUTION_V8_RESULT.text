@@ -99,7 +99,7 @@ ORDINARY CODE DELIVERED THIS JOB (pending PR)
 - This RESULT
 
 PR: https://github.com/aipify-project/aipify-platform/pull/614
-SHA: 5e1c8f4fcb44f4a962e3ae6845d5b26c946bbb67
+SHA: 6e0bbc7ecd (tip) · code 5e1c8f4fcb44f4a962e3ae6845d5b26c946bbb67
 Branch: feat/sales-partner-activation-execution-v8
 Deploy: pending CI/merge — ordinary code only; no gate flips in merge
 Baseline main: 219a5a112 (includes V7 #607 dfb36567)
