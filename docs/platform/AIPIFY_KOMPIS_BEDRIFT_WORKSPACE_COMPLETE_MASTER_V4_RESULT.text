@@ -11,10 +11,11 @@ aipify-project/aipify-platform
 Worktree: /Users/veltrix/Development/aipify-kompis-bedrift-workspace-complete-v4-20261129
 Branch: agent/kompis-bedrift-workspace-complete-master-v4-20261129
 Baseline: origin/main @ efdce232b (#569 154c9e497 · #570 seller comms)
-PR: (filled after open)
-HEAD: (filled after push)
-Deploy aipify-platform: (filled after CI)
-Deploy aipify-platform-iz5z: (filled after CI)
+PR: https://github.com/aipify-project/aipify-platform/pull/572 MERGED
+Merge SHA: 23aab8ab544f5da21ed418bb2eb01b29927b8155
+HEAD (pre-merge): 994079003336853ba968a7bf3e1b030ea3c0b217
+Deploy aipify-platform: READY dpl_7njWjf4CVdngUKVMJMuDdADqAb1n · alias app.aipify.ai
+Deploy aipify-platform-iz5z: READY dpl_EuazFKcUjhWDcxpbJ3rHBDpcbvJh · alias aipify.ai / www / super
 
 ---
 PHASE A — Matrix: CODE_READY
@@ -55,6 +56,7 @@ TESTS
 Fixture: contract-only (no Staging session)
 RPC/browser E2E: not run (sessions missing)
 Local PG (team status candidate): PASS
+PR #572 Vercel both projects SUCCESS · Production both READY
 
 OWNER ACTIONS
 1. Staging fixture YES → Bedrift E2E (roles, invite prepare, meetings action, docs load)
