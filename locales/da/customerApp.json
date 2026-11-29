@@ -235,7 +235,14 @@
     "invitePrepared": "Invitation forberedt.",
     "inviteEmailNotSent": "Der blev ikke sendt nogen invitations-e-mail.",
     "inviteSetupLink": "Opsætningslink",
-    "inviteSeatBlocked": "Ingen ledige medarbejderpladser. Tjek abonnementskapacitet før du inviterer."
+    "inviteSeatBlocked": "Ingen ledige medarbejderpladser. Tjek abonnementskapacitet før du inviterer.",
+    "inviteAlreadyPending": "En invitation for denne e-mail venter allerede.",
+    "cancelInvite": "Annuller invitation",
+    "cancelInviteConfirm": "Annullere denne ventende invitation? Opsætningslinket virker ikke længere.",
+    "restore": "Gendan adgang",
+    "restoreConfirm": "Gendanne denne persons adgang for organisationen?",
+    "restoreBlocked": "Gendannelse er ikke tilgængelig, før Core-gendannelse er anvendt. Adgangen forbliver suspenderet.",
+    "inviteExpires": "Udløber"
   },
   "settings": {
     "title": "Settings",

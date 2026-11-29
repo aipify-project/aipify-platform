@@ -235,7 +235,14 @@
     "invitePrepared": "Invitasjon forberedt.",
     "inviteEmailNotSent": "Ingen invitasjons-e-post ble sendt.",
     "inviteSetupLink": "Oppsettslenke",
-    "inviteSeatBlocked": "Ingen ledige medarbeiderplasser. Sjekk abonnementskapasitet før du inviterer."
+    "inviteSeatBlocked": "Ingen ledige medarbeiderplasser. Sjekk abonnementskapasitet før du inviterer.",
+    "inviteAlreadyPending": "En invitasjon for denne e-postadressen venter allerede.",
+    "cancelInvite": "Avbryt invitasjon",
+    "cancelInviteConfirm": "Avbryte denne ventende invitasjonen? Oppsettslenken vil ikke lenger fungere.",
+    "restore": "Gjenopprett tilgang",
+    "restoreConfirm": "Gjenopprette tilgangen for denne personen i organisasjonen?",
+    "restoreBlocked": "Gjenoppretting er ikke tilgjengelig før Core-gjenoppretting er lagt inn. Tilgangen forblir suspendert.",
+    "inviteExpires": "Utløper"
   },
   "settings": {
     "title": "Settings",

@@ -368,7 +368,14 @@
     "invitePrepared": "Inbjudan förberedd.",
     "inviteEmailNotSent": "Ingen inbjudnings-e-post skickades.",
     "inviteSetupLink": "Installationslänk",
-    "inviteSeatBlocked": "Inga tillgängliga medarbetarplatser. Kontrollera prenumerationskapacitet innan du bjuder in."
+    "inviteSeatBlocked": "Inga tillgängliga medarbetarplatser. Kontrollera prenumerationskapacitet innan du bjuder in.",
+    "inviteAlreadyPending": "En inbjudan för den här e-postadressen väntar redan.",
+    "cancelInvite": "Avbryt inbjudan",
+    "cancelInviteConfirm": "Avbryta den här väntande inbjudan? Installationslänken fungerar inte längre.",
+    "restore": "Återställ åtkomst",
+    "restoreConfirm": "Återställa den här personens åtkomst för organisationen?",
+    "restoreBlocked": "Återställning är inte tillgänglig förrän Core-återställning har tillämpats. Åtkomsten förblir avstängd.",
+    "inviteExpires": "Upphör"
   },
   "learning": {
     "title": "Inlärningscenter",

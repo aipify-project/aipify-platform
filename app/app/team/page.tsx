@@ -68,6 +68,13 @@ export default async function TeamPage() {
         inviteEmailNotSent: t("customerApp.team.inviteEmailNotSent"),
         inviteSetupLink: t("customerApp.team.inviteSetupLink"),
         inviteSeatBlocked: t("customerApp.team.inviteSeatBlocked"),
+        inviteAlreadyPending: t("customerApp.team.inviteAlreadyPending"),
+        cancelInvite: t("customerApp.team.cancelInvite"),
+        cancelInviteConfirm: t("customerApp.team.cancelInviteConfirm"),
+        restore: t("customerApp.team.restore"),
+        restoreConfirm: t("customerApp.team.restoreConfirm"),
+        restoreBlocked: t("customerApp.team.restoreBlocked"),
+        inviteExpires: t("customerApp.team.inviteExpires"),
       }}
     />
   );

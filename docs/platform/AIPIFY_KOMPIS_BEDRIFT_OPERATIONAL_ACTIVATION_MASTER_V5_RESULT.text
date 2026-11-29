@@ -1,0 +1,61 @@
+AIPIFY_KOMPIS_BEDRIFT_OPERATIONAL_ACTIVATION_MASTER_V5 — RESULT
+Agent 2 | Aipify Group AS
+Generated: 2026-11-29
+PRODUCTION_CORE_RELEASE_GATE=PASS (no Core SQL applied this job)
+
+OVERALL
+Invite cancel + duplicate guard + meeting cancel + restore API wiring LIVE (restore Core APPLY_BLOCKED) · unified YES pack CODE_READY · email OFF · E2E no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/aipify-kompis-bedrift-operational-activation-v5-20261129
+Branch: agent/kompis-bedrift-operational-activation-master-v5-20261129
+Baseline: origin/main @ 0ccf55e6f (#572 23aab8ab5 · #574 RESULT)
+PR: (filled after open)
+Merge SHA: (filled after merge)
+HEAD: (filled after push)
+Deploy aipify-platform: (filled after Production READY)
+Deploy aipify-platform-iz5z: (filled after Production READY)
+
+---
+PHASE A — YES pack: CODE_READY
+docs/platform/AIPIFY_KOMPIS_BEDRIFT_OPERATIONAL_ACTIVATION_MASTER_V5_YES_PACK.md
+Team status SHA256 0cd4902b5a7684913aca7c7445518800c1c2c152dbfffeebf29554e24a1d7857
+Restore SHA256 ee604acce91873e44fbcb39ce3731f1a6bb69e1ae7dc736e73026e3212017a91
+Appearance schema 9c9f2baf… · grants 2ddc6f47… · fixtures V3 pack
+
+PHASE B — Employees: INTEGRATION_READY / LIVE (partial)
+cancel_invitation + pending duplicate guard + expiry display LIVE
+restore API/UI INTEGRATION_READY · Core restore APPLY_BLOCKED
+invite email OFF · accept beyond setup_link incomplete
+
+PHASE C — Documents/knowledge: LIVE (V4 retained)
+
+PHASE D — Meetings: LIVE
+cancel via PATCH status=cancelled · actions route prior LIVE · no Agent 3 edits
+
+PHASE E — Appearance: CODE_READY APPLY_BLOCKED · PUBLISH_LIVE=false
+
+PHASE F — System email: CODE_READY OFF
+bedrift-system-email.ts · Agent 4 white-label owner · Product of Aipify footer contract documented
+
+PHASE G — Dashboard/commercial: LIVE activity prior · checkout BLOCKED
+
+PHASE H — QA: contract PASS · local PG restore PASS · Staging E2E BLOCKED
+
+GATES CLOSED
+invite email · system email · appearance SQL · team status SQL · restore SQL · checkout/provision/presence · no secrets · no Production testwrites
+
+OWNER ACTIONS
+1. Apply YES pack items Staging→Production in order (status → restore → appearance schema→grants)
+2. Staging fixture YES → E2E
+3. Agent 4 white-label email YES for Bedrift invitation event
+4. Separate public-chain Appearance bind YES after grants
+5. Agent 1: owner purchases Sales Partner from APP
+
+STATUS LABELS
+CODE_READY: YES pack · email OFF · appearance SQL
+INTEGRATION_READY: restore API (awaits SQL) · invite prepare/cancel
+LIVE: cancel invite · meeting cancel · docs loadError · meetings actions · dashboard activity
+E2E_VERIFIED: no
+COMPLETE: no

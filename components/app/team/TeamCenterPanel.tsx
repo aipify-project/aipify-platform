@@ -60,7 +60,24 @@ type TeamCenterPanelProps = {
     inviteEmailNotSent: string;
     inviteSetupLink: string;
     inviteSeatBlocked: string;
+    inviteAlreadyPending: string;
+    cancelInvite: string;
+    cancelInviteConfirm: string;
+    restore: string;
+    restoreConfirm: string;
+    restoreBlocked: string;
+    inviteExpires: string;
   };
+};
+
+type EmployeeInviteRow = {
+  id: string;
+  email: string;
+  full_name?: string;
+  org_role?: string;
+  status: string;
+  expires_at?: string;
+  created_at?: string;
 };
 
 function localizeStatus(
@@ -74,6 +91,7 @@ function localizeStatus(
 export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenterPanelProps) {
   const [members, setMembers] = useState<CustomerTeamMember[]>([]);
   const [invitations, setInvitations] = useState<CustomerTeamInvitation[]>([]);
+  const [employeeInvites, setEmployeeInvites] = useState<EmployeeInviteRow[]>([]);
   const [profileBadges, setProfileBadges] = useState<ProfileBadge[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -93,9 +111,10 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
     setUnavailable(false);
     const supabase = createClient();
     try {
-      const [teamRes, badgesRes] = await Promise.all([
+      const [teamRes, badgesRes, empInvitesRes] = await Promise.all([
         supabase.rpc("get_customer_team_center"),
         fetch("/api/certifications/badges"),
+        fetch("/api/app/employees/section?section=invitations"),
       ]);
 
       const { data, error } = teamRes;
@@ -120,6 +139,13 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
         setRoleDrafts(drafts);
       }
 
+      if (empInvitesRes.ok) {
+        const body = (await empInvitesRes.json()) as { invitations?: EmployeeInviteRow[] };
+        setEmployeeInvites(Array.isArray(body.invitations) ? body.invitations : []);
+      } else {
+        setEmployeeInvites([]);
+      }
+
       if (badgesRes.ok) {
         const badges = (await badgesRes.json()) as ProfileBadge[];
         setProfileBadges(Array.isArray(badges) ? badges : []);
@@ -127,6 +153,7 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
     } catch {
       setMembers([]);
       setInvitations([]);
+      setEmployeeInvites([]);
       setLoadError(true);
     }
     setLoading(false);
@@ -148,14 +175,18 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
       });
       if (!res.ok) {
         setActionFailed(true);
-        setActionMessage(labels.actionError);
+        setActionMessage(
+          body.action === "restore" ? labels.restoreBlocked : labels.actionError,
+        );
       } else {
         setActionMessage(labels.actionSaved);
         await refresh();
       }
     } catch {
       setActionFailed(true);
-      setActionMessage(labels.actionError);
+      setActionMessage(
+        body.action === "restore" ? labels.restoreBlocked : labels.actionError,
+      );
     }
     setActionBusy(null);
   }
@@ -168,6 +199,14 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
     if (!prepared.ok) {
       setActionFailed(true);
       setActionMessage(labels.actionError);
+      return;
+    }
+    const alreadyPending = employeeInvites.some(
+      (inv) => inv.email.trim().toLowerCase() === prepared.email && inv.status === "pending",
+    );
+    if (alreadyPending) {
+      setActionFailed(true);
+      setActionMessage(labels.inviteAlreadyPending);
       return;
     }
     setActionBusy("invite");
@@ -203,6 +242,34 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
         }
         setInviteEmail("");
         setInviteName("");
+        await refresh();
+      }
+    } catch {
+      setActionFailed(true);
+      setActionMessage(labels.actionError);
+    }
+    setActionBusy(null);
+  }
+
+  async function cancelInvite(invitationId: string) {
+    if (!window.confirm(labels.cancelInviteConfirm)) return;
+    setActionBusy(invitationId);
+    setActionFailed(false);
+    setActionMessage(null);
+    try {
+      const res = await fetch("/api/app/employees/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action_type: "cancel_invitation",
+          payload: { invitation_id: invitationId },
+        }),
+      });
+      if (!res.ok) {
+        setActionFailed(true);
+        setActionMessage(labels.actionError);
+      } else {
+        setActionMessage(labels.actionSaved);
         await refresh();
       }
     } catch {
@@ -400,17 +467,31 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
                         >
                           {labels.saveRole}
                         </button>
-                        <button
-                          type="button"
-                          disabled={actionBusy === member.id}
-                          onClick={() => {
-                            if (!window.confirm(labels.suspendConfirm)) return;
-                            void runAction({ action: "suspend", userId: member.id });
-                          }}
-                          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-900 hover:bg-rose-100 disabled:opacity-50"
-                        >
-                          {labels.suspend}
-                        </button>
+                        {member.status.trim().toLowerCase() === "suspended" ? (
+                          <button
+                            type="button"
+                            disabled={actionBusy === member.id}
+                            onClick={() => {
+                              if (!window.confirm(labels.restoreConfirm)) return;
+                              void runAction({ action: "restore", userId: member.id });
+                            }}
+                            className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-900 hover:bg-emerald-100 disabled:opacity-50"
+                          >
+                            {labels.restore}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={actionBusy === member.id}
+                            onClick={() => {
+                              if (!window.confirm(labels.suspendConfirm)) return;
+                              void runAction({ action: "suspend", userId: member.id });
+                            }}
+                            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-900 hover:bg-rose-100 disabled:opacity-50"
+                          >
+                            {labels.suspend}
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -421,17 +502,52 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
         )}
       </section>
 
-      {invitations.length > 0 ? (
+      {employeeInvites.length > 0 || invitations.length > 0 ? (
         <section className="rounded-2xl border border-[var(--app-border,#e5e7eb)] bg-[var(--app-card,#fff)] p-5 shadow-sm sm:p-6">
           <h2 className="text-base font-semibold text-[var(--app-text,#111827)] sm:text-lg">{labels.invitations}</h2>
-          <ul className="mt-3 space-y-2">
-            {invitations.map((invite) => (
-              <li key={invite.id} className="text-sm text-[var(--app-text,#374151)]">
-                {invite.email} — {labels.roleLabels[invite.role] ?? invite.role} (
-                {localizeStatus(invite.status, labels.statusLabels)})
-                <span className="ml-2 text-[var(--app-text-muted,#9ca3af)]">{formatDate(invite.created_at, locale)}</span>
+          <ul className="mt-3 space-y-3">
+            {employeeInvites.map((invite) => (
+              <li
+                key={`emp-${invite.id}`}
+                className="flex flex-wrap items-center justify-between gap-2 text-sm text-[var(--app-text,#374151)]"
+              >
+                <span>
+                  {invite.email} — {labels.roleLabels[invite.org_role ?? ""] ?? invite.org_role} (
+                  {localizeStatus(invite.status, labels.statusLabels)})
+                  {invite.expires_at ? (
+                    <span className="ml-2 text-[var(--app-text-muted,#9ca3af)]">
+                      {labels.inviteExpires}: {formatDate(invite.expires_at, locale)}
+                    </span>
+                  ) : null}
+                </span>
+                {invite.status === "pending" ? (
+                  <button
+                    type="button"
+                    disabled={actionBusy === invite.id}
+                    onClick={() => void cancelInvite(invite.id)}
+                    className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-900 hover:bg-rose-100 disabled:opacity-50"
+                  >
+                    {labels.cancelInvite}
+                  </button>
+                ) : null}
               </li>
             ))}
+            {invitations
+              .filter(
+                (invite) =>
+                  !employeeInvites.some(
+                    (e) => e.email.trim().toLowerCase() === invite.email.trim().toLowerCase(),
+                  ),
+              )
+              .map((invite) => (
+                <li key={`team-${invite.id}`} className="text-sm text-[var(--app-text,#374151)]">
+                  {invite.email} — {labels.roleLabels[invite.role] ?? invite.role} (
+                  {localizeStatus(invite.status, labels.statusLabels)})
+                  <span className="ml-2 text-[var(--app-text-muted,#9ca3af)]">
+                    {formatDate(invite.created_at, locale)}
+                  </span>
+                </li>
+              ))}
           </ul>
         </section>
       ) : (
