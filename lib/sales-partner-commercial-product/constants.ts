@@ -63,13 +63,13 @@ export const SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE =
 export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED: boolean = false;
 
 export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_PATH =
-  "docs/platform/sql-candidates/sales_partner_program_branding_v1.sql" as const;
+  "docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql" as const;
 
 /** Product of Aipify attribution persistence — fail-closed until separate YES. */
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED: boolean = false;
 
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_SQL_CANDIDATE_PATH =
-  "supabase/migrations/candidates/20261129000000_sales_partner_product_of_aipify_attribution_persistence_v1.sql" as const;
+  "supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql" as const;
 
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_SQL_CANDIDATE_SHA256 =
   "006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc" as const;

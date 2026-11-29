@@ -1,0 +1,143 @@
+AGENT_4_SALES_PARTNER_ACTIVATION_EXECUTION_V8_RESULT
+====================================================
+Date: 2026-11-29
+Agent: 4 (Sales Partner) — single worktree, no subagents
+Baseline: origin/main @ 219a5a112 (V7 #607 ancestor dfb36567 included via main)
+Branch: feat/sales-partner-activation-execution-v8
+Worktree: /Users/veltrix/Development/wt-agent4-sp-activation-execution-v8-20261129
+#584: NOT merged (OPEN — out of scope)
+
+STATUS KEY
+  CODE_READY       = code/contracts present, fail-closed or wired for post-YES
+  LIVE             = shipped on Production app/Core as claimed with evidence
+  INTEGRATION_READY= mapped to owning agent boundary without parallel systems
+  OPERATIONAL      = Core apply + writer/send/embed active with proof
+  E2E_VERIFIED     = authenticated end-to-end proof on target env
+  COMPLETE         = OPERATIONAL + E2E_VERIFIED (or explicitly N/A with owner legal)
+
+--------------------------------------------------------------------------------
+FUNCTION MATRIX
+--------------------------------------------------------------------------------
+A. Branding (white-label)
+  CODE_READY: YES — executable SQL + APP route RPC wiring (fail-closed until YES)
+  LIVE (Core table/RPC): NO — table absent Staging+Production
+  OPERATIONAL: NO — SALES_PARTNER_BRANDING_WRITES_ACTIVATED=false
+  E2E_VERIFIED: NO — authenticated APP login not attempted (per brief)
+  COMPLETE: NO
+  Evidence:
+    Stub SHA verified b86bfcee2c4441cb38fb8aff488ef753ccf61e57137939f8c43a09f7915d32fe
+    Executable FILE docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+    Executable SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+    Membership helpers: _presence_tenant_for_auth + organization_users + is_platform_admin
+    Staging gap: _mta_require_organization / _app_has_canonical_admin_capability absent — executable avoids them
+    Route: app/api/app/sales-partner/branding/route.ts calls get/upsert RPC when activated; no fake success
+  Owner action: Gate 1 YES pack
+
+B. Product of Aipify attribution persistence
+  CODE_READY: YES — retimed candidate + constants
+  LIVE: NO — not applied
+  OPERATIONAL: NO — SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED=false
+  E2E_VERIFIED: NO
+  COMPLETE: NO
+  Evidence:
+    Content SHA256 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc (unchanged)
+    New path: supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+    Ledger version 20261129180000 unused on Staging and Production
+    20261129000000 already used — not overwritten
+    Shared AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED=false (Agent 3 co-owner — separate YES)
+  Owner action: Gate 2 YES pack (+ shared Gate with Agent 3)
+
+C. Commercial email (Agent 3 outbox only)
+  CODE_READY: YES — templates/i18n/outbox map/preview; transport fail-closed
+  INTEGRATION_READY: YES — existing_core_outbox; no parallel mailer
+  LIVE send: NO
+  OPERATIONAL: NO — SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED=false; SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED=false
+  E2E_VERIFIED: NO — recipient not owner-approved; no Staging login
+  COMPLETE: NO
+  Evidence:
+    commission_paid blocked without settlement evidence
+    invoice_receipt depends Agent 1 SoR
+    SELLER_COMM_EMAIL_TRANSPORT_ALLOWED=false; SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED=false
+  Owner action: Gate 3 with EXACT RECIPIENT; Gate 4 after transport-accept evidence
+
+D. Marketing materials
+  Schema LIVE: YES — Production ledger 20261129002137 + 20261129002438 (do not reapply)
+  CODE_READY: YES — admin/seller flows, private bucket contracts, embed gate
+  OPERATIONAL Production writers/storage/embed: NO — all three constants false
+  E2E_VERIFIED Production: NO — no unauthorized Production testwrites
+  COMPLETE: NO
+  Owner action: Gate 5 three separate Production YES strings
+
+E. Legal public pages
+  LIVE as drafts: YES — /privacy /terms /cookies /subscription-refund /dpa
+  COMPLETE as binding legal: NO — draft notices remain
+  Unresolved for owner (only):
+    1) Named subprocessors
+    2) Exact retention / backup cycles
+    3) Certifications claims
+    4) Exact refund / cooling-off / B2B vs consumer matrix
+    5) Stripe (or PSP) acceptance — do not claim
+    6) Signed DPA workflow / annexes
+    7) Phone; MVA currently false in Brønnøysund
+  Non-blocking for other phases.
+
+F. Delivery / coordination
+  Agent 1 checkout/Stripe: untouched
+  Agent 2 APP ownership: respected (SP settings under /app)
+  Agent 3 Core outbox/transport: mapped, not opened
+  Kompis public chain: not touched
+  #584: not merged
+
+--------------------------------------------------------------------------------
+ORDINARY CODE DELIVERED THIS JOB (pending PR)
+--------------------------------------------------------------------------------
+- Executable branding SQL candidate + SHA
+- Retimed attribution candidate 20261129180000 (content SHA unchanged)
+- Constants paths updated; writer/send flags remain false
+- Branding API wired to Core RPC when activated (still 423/defaults when closed)
+- docs/sales-partner/AGENT_4_V8_YES_PACK.md
+- This RESULT
+
+PR: https://github.com/aipify-project/aipify-platform/pull/614
+SHA: 6e0bbc7ecd (tip) · code 5e1c8f4fcb44f4a962e3ae6845d5b26c946bbb67
+Branch: feat/sales-partner-activation-execution-v8
+Deploy: pending CI/merge — ordinary code only; no gate flips in merge
+Baseline main: 219a5a112 (includes V7 #607 dfb36567)
+
+--------------------------------------------------------------------------------
+GATE STATUS SUMMARY
+--------------------------------------------------------------------------------
+APPROVED / APPLIED THIS JOB: none
+NOT APPROVED (awaiting exact owner YES):
+  1. AIPIFY.SALES_PARTNER.COMMERCIAL.BRANDING.SQL.APPLY.YES (Staging then Production)
+  2. SALES_PARTNER_BRANDING_WRITES_ACTIVATED (after Staging RPC read-back)
+  3. AIPIFY.SALES_PARTNER.PRODUCT_OF_AIPIFY.ATTRIBUTION.PERSISTENCE.YES (per env; ledger 20261129180000)
+  4. SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED
+  5. AIPIFY.PRODUCT_ATTRIBUTION.CLICK.PERSISTENCE.YES / AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED (Agent 3)
+  6. AIPIFY.SALES_PARTNER.COMMERCIAL.EMAIL.STAGING.SEND.YES + exact RECIPIENT
+  7. SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED
+  8. AIPIFY.SALES_PARTNER.COMMERCIAL.EMAIL.SEND.YES (Production)
+  9. SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED
+  10. MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES
+  11. MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES
+  12. MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+  13. Legal draft removal YES (owner legal)
+
+--------------------------------------------------------------------------------
+ONE YES PACKAGE POINTER
+--------------------------------------------------------------------------------
+See docs/sales-partner/AGENT_4_V8_YES_PACK.md for exact ENV, FILE, SHA256, preflight, postflight, rollback.
+
+STOP. No new agent jobs. No SQL/send/flag applied without the exact YES strings above.
+
+--------------------------------------------------------------------------------
+V8 COMPLETION NOTE (2026-11-29T13:20Z)
+--------------------------------------------------------------------------------
+Ordinary-code deliverables: DONE (executable branding SQL, retimed PoA candidate,
+branding RPC route wiring, V8 YES pack, RESULT).
+PR #614 OPEN — both Vercel Production project previews still PENDING at note time.
+Merge to main deferred until both deploys + mergeability green (no force-push; no
+gate flips). Protected SQL/send/writer YES items remain owner-blocked.
+V9 Growth Partners master begins after this note in a separate worktree from
+updated origin/main; V8 gates stay fail-closed.
+

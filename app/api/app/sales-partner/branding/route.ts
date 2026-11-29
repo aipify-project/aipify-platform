@@ -14,11 +14,63 @@ import {
 import {
   defaultSalesPartnerWhiteLabel,
   validateSalesPartnerWhiteLabel,
+  type SalesPartnerWhiteLabelBranding,
 } from "@/lib/sales-partner-commercial-product/white-label";
+
+type CoreBrandingRow = {
+  company_name?: string;
+  program_name?: string;
+  logo_path?: string | null;
+  logo_content_type?: string | null;
+  primary_color?: string;
+  secondary_color?: string;
+  website_url?: string | null;
+  support_contact?: string | null;
+  sender_display_name?: string | null;
+  reply_to_email?: string | null;
+  custom_from_allowed?: boolean;
+  terms_url?: string | null;
+  privacy_url?: string | null;
+  social_links?: Array<{ network?: string; url?: string }> | null;
+  program_locales?: string[] | null;
+  default_locale?: string | null;
+};
+
+function mapCoreBranding(row: CoreBrandingRow | null | undefined): SalesPartnerWhiteLabelBranding {
+  if (!row) return defaultSalesPartnerWhiteLabel();
+  return {
+    companyName: String(row.company_name ?? "").trim() || "Your company",
+    programName: String(row.program_name ?? "").trim() || "Sales Partner",
+    logoPath: row.logo_path ?? null,
+    primaryColor: row.primary_color ?? "#7C3AED",
+    secondaryColor: row.secondary_color ?? "#6366F1",
+    websiteUrl: row.website_url ?? null,
+    supportContact: row.support_contact ?? null,
+    senderDisplayName: row.sender_display_name ?? null,
+    replyToEmail: row.reply_to_email ?? null,
+    customFromAllowed: Boolean(row.custom_from_allowed),
+    termsUrl: row.terms_url ?? null,
+    privacyUrl: row.privacy_url ?? null,
+    socialLinks: Array.isArray(row.social_links)
+      ? row.social_links
+          .filter(
+            (x): x is { network: string; url: string } =>
+              !!x && typeof x.network === "string" && typeof x.url === "string",
+          )
+          .map((x) => ({ network: x.network, url: x.url }))
+      : [],
+    programLocales: Array.isArray(row.program_locales) && row.program_locales.length
+      ? row.program_locales.filter((x): x is string => typeof x === "string")
+      : defaultSalesPartnerWhiteLabel().programLocales,
+    defaultLocale: row.default_locale ?? "en",
+    allowRemoveVendorAttribution: false,
+  };
+}
 
 /**
  * Branding read/write for tenant Sales Partner programs.
  * Writers stay fail-closed until owner YES + Core apply.
+ * When activated, GET/PATCH call Core RPCs (no fake success).
  */
 export async function GET() {
   try {
@@ -39,12 +91,60 @@ export async function GET() {
     if (!permission.ok) return permission.response;
 
     const core = salesPartnerBrandingCoreStatus();
+    if (!core.writesActivated) {
+      return NextResponse.json({
+        found: false,
+        persisted: false,
+        writesActivated: false,
+        branding: defaultSalesPartnerWhiteLabel(),
+        notice: "branding_writer_not_activated",
+      });
+    }
+
+    const { data, error } = await supabase.rpc("get_sales_partner_program_branding", {
+      p_program_key: "tenant_commercial",
+    });
+    if (error) {
+      console.error("[sales-partner/branding GET rpc]", error.message);
+      return NextResponse.json(
+        {
+          error: error.message,
+          access_state: "database_execution_error",
+          found: false,
+          persisted: false,
+          writesActivated: true,
+        },
+        { status: 503 },
+      );
+    }
+
+    const payload = (data ?? {}) as {
+      ok?: boolean;
+      found?: boolean;
+      persisted?: boolean;
+      branding?: CoreBrandingRow | null;
+      reason?: string;
+    };
+
+    if (payload.ok === false) {
+      return NextResponse.json(
+        {
+          found: false,
+          persisted: false,
+          writesActivated: true,
+          error: payload.reason ?? "branding_read_failed",
+        },
+        { status: 400 },
+      );
+    }
+
+    const found = Boolean(payload.found);
     return NextResponse.json({
-      found: false,
-      persisted: false,
-      writesActivated: core.writesActivated,
-      branding: defaultSalesPartnerWhiteLabel(),
-      notice: "branding_writer_not_activated",
+      found,
+      persisted: Boolean(payload.persisted && found),
+      writesActivated: true,
+      branding: mapCoreBranding(payload.branding),
+      notice: found ? "branding_loaded" : "branding_defaults",
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load branding";
@@ -123,6 +223,7 @@ export async function PATCH(request: Request) {
             )
             .map((x) => ({ network: x.network, url: x.url }))
         : [],
+      logoPath: typeof body.logoPath === "string" ? body.logoPath : null,
       logoMime: typeof body.logoMime === "string" ? body.logoMime : null,
       logoByteLength:
         typeof body.logoByteLength === "number" ? body.logoByteLength : undefined,
@@ -136,16 +237,85 @@ export async function PATCH(request: Request) {
       );
     }
 
-    return NextResponse.json(
-      {
-        saved: false,
-        persisted: false,
-        branding: validated.value,
-        error: "branding_writer_not_activated",
-        writesActivated: false,
-      },
-      { status: 423 },
-    );
+    const value = validated.value;
+    const idempotencyKey =
+      typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
+        ? body.idempotencyKey.trim()
+        : `branding-${Date.now()}`;
+
+    const { data, error } = await supabase.rpc("upsert_sales_partner_program_branding", {
+      p_program_key: "tenant_commercial",
+      p_company_name: value.companyName,
+      p_program_name: value.programName,
+      p_logo_path: value.logoPath,
+      p_logo_content_type: typeof body.logoMime === "string" ? body.logoMime : null,
+      p_primary_color: value.primaryColor,
+      p_secondary_color: value.secondaryColor,
+      p_website_url: value.websiteUrl,
+      p_support_contact: value.supportContact,
+      p_contact_email: null,
+      p_sender_display_name: value.senderDisplayName,
+      p_reply_to_email: value.replyToEmail,
+      p_custom_from_allowed: value.customFromAllowed,
+      p_terms_url: value.termsUrl,
+      p_privacy_url: value.privacyUrl,
+      p_social_links: value.socialLinks,
+      p_program_locales: value.programLocales,
+      p_default_locale: value.defaultLocale,
+      p_idempotency_key: idempotencyKey,
+    });
+
+    if (error) {
+      console.error("[sales-partner/branding PATCH rpc]", error.message);
+      return NextResponse.json(
+        {
+          saved: false,
+          persisted: false,
+          writesActivated: true,
+          error: error.message,
+          access_state: "database_execution_error",
+        },
+        { status: 503 },
+      );
+    }
+
+    const payload = (data ?? {}) as {
+      ok?: boolean;
+      persisted?: boolean;
+      branding?: CoreBrandingRow | null;
+      reason?: string;
+    };
+
+    if (payload.ok === false) {
+      return NextResponse.json(
+        {
+          saved: false,
+          persisted: false,
+          writesActivated: true,
+          error: payload.reason ?? "branding_write_failed",
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!payload.persisted) {
+      return NextResponse.json(
+        {
+          saved: false,
+          persisted: false,
+          writesActivated: true,
+          error: "branding_not_persisted",
+        },
+        { status: 503 },
+      );
+    }
+
+    return NextResponse.json({
+      saved: true,
+      persisted: true,
+      writesActivated: true,
+      branding: mapCoreBranding(payload.branding) ?? value,
+    });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to save branding";
     const access_state = isDatabaseExecutionError(message)
