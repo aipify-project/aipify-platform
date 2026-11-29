@@ -19,6 +19,7 @@ export type CustomerCatalogLabels = {
   kompisBedriftTitle: string;
   kompisBedriftDescription: string;
   stateActive: string;
+  stateLifetime: string;
   stateNotLicensed: string;
   stateUnknown: string;
   stateComingLater: string;
@@ -28,6 +29,7 @@ export type CustomerCatalogLabels = {
   purchasePending: string;
   purchaseError: string;
   openProduct: string;
+  manageProduct: string;
   monthly: string;
   yearly: string;
   perMonth: string;
@@ -41,6 +43,15 @@ export type CustomerCatalogLabels = {
   exploreLink: string;
   emptyTitle: string;
   emptyDescription: string;
+  taxExclusive: string;
+  selectPlan: string;
+  orderSummary: string;
+  acceptTerms: string;
+  termsLinkLabel: string;
+  continueToPayment: string;
+  closePurchase: string;
+  purchaseDialogTitle: string;
+  noCommitment: string;
 };
 
 export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels {
@@ -62,6 +73,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     kompisBedriftTitle: pick("kompisBedriftTitle"),
     kompisBedriftDescription: pick("kompisBedriftDescription"),
     stateActive: pick("stateActive"),
+    stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),
     stateUnknown: pick("stateUnknown"),
     stateComingLater: pick("stateComingLater"),
@@ -71,6 +83,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     purchasePending: pick("purchasePending"),
     purchaseError: pick("purchaseError"),
     openProduct: pick("openProduct"),
+    manageProduct: pick("manageProduct"),
     monthly: pick("monthly"),
     yearly: pick("yearly"),
     perMonth: pick("perMonth"),
@@ -84,5 +97,14 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     exploreLink: pick("exploreLink"),
     emptyTitle: pick("emptyTitle"),
     emptyDescription: pick("emptyDescription"),
+    taxExclusive: pick("taxExclusive"),
+    selectPlan: pick("selectPlan"),
+    orderSummary: pick("orderSummary"),
+    acceptTerms: pick("acceptTerms"),
+    termsLinkLabel: pick("termsLinkLabel"),
+    continueToPayment: pick("continueToPayment"),
+    closePurchase: pick("closePurchase"),
+    purchaseDialogTitle: pick("purchaseDialogTitle"),
+    noCommitment: pick("noCommitment"),
   };
 }

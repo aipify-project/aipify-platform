@@ -37,6 +37,17 @@
     "emptyDescription": "Prøv en anden kategori, eller åbn Abonnement for at se aktive tjenester.",
     "salesGrowth": "Salg og vækst",
     "addons": "Tillægspakker",
-    "requiresProduct": "Kræver"
+    "requiresProduct": "Kræver",
+    "stateLifetime": "Livstid",
+    "manageProduct": "Administrer",
+    "taxExclusive": "Ekskl. moms",
+    "selectPlan": "Vælg plan",
+    "orderSummary": "Ordreoversigt",
+    "acceptTerms": "Jeg accepterer købsvilkårene",
+    "termsLinkLabel": "Vilkår",
+    "continueToPayment": "Fortsæt til sikker betaling",
+    "closePurchase": "Luk",
+    "purchaseDialogTitle": "Fuldfør køb",
+    "noCommitment": "Ingen bindingstid. Opsig når som helst."
   }
 }
