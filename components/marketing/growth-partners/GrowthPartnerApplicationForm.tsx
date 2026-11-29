@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { PasswordMatchHint } from "@/components/auth/PasswordMatchHint";
 import { AipifyHumanVerification, PublicFormHoneypot } from "@/components/ui/aipify-human-verification";
 import {
   GROWTH_PARTNER_COUNTRY_OPTIONS,
@@ -13,11 +14,26 @@ import {
   AUTH_REDIRECT_PATHS,
   buildClientAuthCallbackRedirectUrl,
 } from "@/lib/auth/auth-redirect-urls";
+import { getPasswordStrength } from "@/lib/auth/registration/validation";
 import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/marketing/analytics";
 import { usePublicFormGuard } from "@/lib/public-forms/use-public-form-guard";
 import type { GrowthPartnerFormLabels } from "./types";
 import type { HumanVerificationLabels } from "@/lib/system-notice/types";
+
+const DRAFT_KEY = "aipify.growth_partner_application_draft.v1";
+const DRAFT_FIELDS = [
+  "full_name",
+  "email",
+  "phone_number",
+  "professional_role",
+  "company_name",
+  "business_registration_number",
+  "address",
+  "website",
+  "market",
+  "experience",
+] as const;
 
 const INPUT_CLASS =
   "mt-2 w-full min-h-[48px] rounded-xl border border-aipify-border bg-aipify-surface px-4 py-3 text-sm text-aipify-text placeholder:text-aipify-text-muted focus:border-aipify-companion focus:outline-none focus:ring-2 focus:ring-aipify-focus";
@@ -46,6 +62,10 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [referenceId, setReferenceId] = useState<string | null>(null);
   const [redirectPath, setRedirectPath] = useState("/app/growth-partner");
+  const [passwordValue, setPasswordValue] = useState("");
+  const [passwordConfirmValue, setPasswordConfirmValue] = useState("");
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [draftReady, setDraftReady] = useState(false);
 
   const {
     requireVerification,
@@ -57,6 +77,92 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
 
   const regHelper = labels.businessRegistrationHelpers[country] ?? labels.businessRegistrationHelper;
   const progressPct = step === 1 ? 33 : step === 2 ? 66 : 100;
+  const passwordStrength = getPasswordStrength(passwordValue);
+  const strengthLabel =
+    labels.passwordStrength?.[passwordStrength] ??
+    ({ weak: "Weak", fair: "Fair", good: "Good", strong: "Strong" } as const)[passwordStrength];
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const supabase = createClient();
+        const { data } = await supabase.auth.getUser();
+        if (!cancelled && data.user?.email) {
+          setSignedInEmail(data.user.email.toLowerCase());
+        }
+      } catch {
+        /* anonymous visitor */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) {
+        setDraftReady(true);
+        return;
+      }
+      const draft = JSON.parse(raw) as Record<string, unknown>;
+      if (typeof draft.step === "number" && draft.step >= 1 && draft.step <= 3) {
+        setStep(draft.step as Step);
+      }
+      if (typeof draft.country === "string" && draft.country) {
+        setCountry(draft.country);
+        setPhoneDial(typeof draft.phoneDial === "string" ? draft.phoneDial : dialForCountry(draft.country));
+      }
+      // Restore field values after paint
+      requestAnimationFrame(() => {
+        const form = document.getElementById("apply") as HTMLFormElement | null;
+        if (!form) {
+          setDraftReady(true);
+          return;
+        }
+        for (const name of DRAFT_FIELDS) {
+          const el = form.elements.namedItem(name);
+          if (
+            (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) &&
+            typeof draft[name] === "string"
+          ) {
+            el.value = draft[name];
+          }
+        }
+        setDraftReady(true);
+      });
+    } catch {
+      setDraftReady(true);
+    }
+  }, []);
+
+  function persistDraft(form: HTMLFormElement, nextStep: Step) {
+    try {
+      const data = new FormData(form);
+      const payload: Record<string, string | number> = {
+        step: nextStep,
+        country,
+        phoneDial,
+      };
+      for (const name of DRAFT_FIELDS) {
+        payload[name] = String(data.get(name) ?? "");
+      }
+      // Never persist passwords
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+    } catch {
+      /* ignore quota / private mode */
+    }
+  }
+
+  function clearDraft() {
+    try {
+      sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
 
   function onCountryChange(next: string) {
     setCountry(next);
@@ -90,10 +196,12 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
     }
 
     if (currentStep === 3) {
-      const password = String(data.get("password") ?? "");
-      const passwordConfirm = String(data.get("password_confirm") ?? "");
-      if (password.length < 8 || password !== passwordConfirm) {
-        errors.password = labels.errorPasswordMismatch;
+      if (!signedInEmail) {
+        const password = String(data.get("password") ?? "");
+        const passwordConfirm = String(data.get("password_confirm") ?? "");
+        if (password.length < 8 || password !== passwordConfirm) {
+          errors.password = labels.errorPasswordMismatch;
+        }
       }
       if (data.get("registered_business") !== "on") errors.registered_business = labels.errorRequired;
       if (data.get("certification_understood") !== "on") errors.certification_understood = labels.errorRequired;
@@ -108,7 +216,9 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
     const errors = validateStep(form, step);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
-    setStep((s) => (s < 3 ? ((s + 1) as Step) : s));
+    const next = (step < 3 ? ((step + 1) as Step) : step);
+    persistDraft(form, next);
+    setStep(next);
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -127,7 +237,7 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
     const passwordConfirm = String(data.get("password_confirm") ?? "");
     const email = String(data.get("email") ?? "").trim().toLowerCase();
 
-    if (password.length < 8 || password !== passwordConfirm) {
+    if (!signedInEmail && (password.length < 8 || password !== passwordConfirm)) {
       setStatus("error");
       setError(labels.errorPasswordMismatch);
       return;
@@ -150,15 +260,58 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
 
     try {
       const supabase = createClient();
-      const { error: signUpError } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login),
-          data: { full_name: payload.full_name },
-        },
-      });
-      if (signUpError) throw signUpError;
+      const { data: existing } = await supabase.auth.getUser();
+      const existingEmail = existing.user?.email?.toLowerCase() ?? null;
+
+      if (existing.user) {
+        if (existingEmail && existingEmail !== email) {
+          throw new Error(labels.errorSignInRequired);
+        }
+      } else {
+        const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (signInError) {
+          const msg = (signInError.message || "").toLowerCase();
+          const looksMissing =
+            msg.includes("invalid login") ||
+            msg.includes("invalid credentials") ||
+            msg.includes("email not confirmed") ||
+            signInError.status === 400;
+          if (msg.includes("email not confirmed")) {
+            throw new Error(labels.errorEmailConfirmRequired);
+          }
+          if (looksMissing) {
+            const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
+              email,
+              password,
+              options: {
+                emailRedirectTo: buildClientAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login),
+                data: { full_name: payload.full_name },
+              },
+            });
+            if (signUpError) {
+              const up = (signUpError.message || "").toLowerCase();
+              if (up.includes("already") || up.includes("registered") || up.includes("exists")) {
+                throw new Error(labels.errorExistingAccount);
+              }
+              throw signUpError;
+            }
+            if (!signUpData.session) {
+              // Email confirmation required — do not claim signup complete
+              clearDraft();
+              setStatus("error");
+              setError(labels.errorEmailConfirmRequired);
+              return;
+            }
+          } else {
+            throw new Error(labels.errorExistingAccount);
+          }
+        } else if (!signInData.session) {
+          throw new Error(labels.errorSignInRequired);
+        }
+      }
 
       const res = await fetch("/api/marketing/growth-partner-signup", {
         method: "POST",
@@ -178,6 +331,7 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
       const profileId = typeof raw.profile_id === "string" ? raw.profile_id : null;
       setReferenceId(profileId);
       setRedirectPath(result.redirectPath ?? "/app/growth-partner");
+      clearDraft();
       setStatus("success");
       trackEvent("growth_partner_signup", { country });
     } catch (err) {
@@ -238,6 +392,7 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
       onSubmit={step === 3 ? handleSubmit : (e) => { e.preventDefault(); handleContinue(e.currentTarget); }}
       className="rounded-[20px] border border-aipify-border bg-aipify-surface p-6 shadow-lg sm:rounded-3xl sm:p-8"
       noValidate
+      data-draft-ready={draftReady ? "true" : "false"}
     >
       <PublicFormHoneypot />
       <div className="flex items-center justify-between gap-4">
@@ -260,6 +415,12 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
           <span>{labels.stepAccount}</span>
         </div>
       </div>
+
+      {signedInEmail ? (
+        <p className="mt-4 rounded-xl border border-aipify-border bg-aipify-surface-muted/60 px-4 py-3 text-sm text-aipify-text-secondary" role="status">
+          {labels.signedInHint}
+        </p>
+      ) : null}
 
       <div className={step === 1 ? "mt-6 space-y-5" : "hidden"} aria-hidden={step !== 1}>
           <div>
@@ -286,6 +447,8 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
               type="email"
               className={INPUT_CLASS}
               autoComplete="email"
+              defaultValue={signedInEmail ?? undefined}
+              readOnly={Boolean(signedInEmail)}
               aria-describedby={fieldErrors.email ? "gp-email-error" : undefined}
               onChange={() => clearFieldError("email")}
             />
@@ -411,37 +574,63 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
       </div>
 
       <div className={step === 3 ? "mt-6 space-y-5" : "hidden"} aria-hidden={step !== 3}>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="gp-password" className={LABEL_CLASS}>{labels.password}</label>
-              <input
-                id="gp-password"
-                name="password"
-                required
-                type="password"
-                minLength={8}
-                className={INPUT_CLASS}
-                autoComplete="new-password"
-                aria-describedby={fieldErrors.password ? "gp-password-error" : undefined}
-                onChange={() => clearFieldError("password")}
-              />
+          {!signedInEmail ? (
+            <div className="space-y-3">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="gp-password" className={LABEL_CLASS}>{labels.password}</label>
+                  <input
+                    id="gp-password"
+                    name="password"
+                    required
+                    type="password"
+                    minLength={8}
+                    className={INPUT_CLASS}
+                    autoComplete="new-password"
+                    value={passwordValue}
+                    aria-describedby={fieldErrors.password ? "gp-password-error" : "gp-password-strength"}
+                    onChange={(e) => {
+                      setPasswordValue(e.target.value);
+                      clearFieldError("password");
+                    }}
+                  />
+                  {passwordValue ? (
+                    <p id="gp-password-strength" className="mt-1.5 text-xs text-aipify-text-muted" role="status">
+                      {strengthLabel}
+                    </p>
+                  ) : null}
+                </div>
+                <div>
+                  <label htmlFor="gp-password-confirm" className={LABEL_CLASS}>{labels.passwordConfirm}</label>
+                  <input
+                    id="gp-password-confirm"
+                    name="password_confirm"
+                    required
+                    type="password"
+                    minLength={8}
+                    className={INPUT_CLASS}
+                    autoComplete="new-password"
+                    value={passwordConfirmValue}
+                    onChange={(e) => setPasswordConfirmValue(e.target.value)}
+                  />
+                  <PasswordMatchHint
+                    password={passwordValue}
+                    confirmPassword={passwordConfirmValue}
+                    matchLabel={labels.passwordStrength?.match ?? "Passwords match"}
+                    mismatchLabel={labels.passwordStrength?.mismatch ?? labels.errorPasswordMismatch}
+                  />
+                </div>
+              </div>
+              {fieldErrors.password ? (
+                <p id="gp-password-error" className="text-xs text-amber-800" role="alert">{fieldErrors.password}</p>
+              ) : null}
             </div>
-            <div>
-              <label htmlFor="gp-password-confirm" className={LABEL_CLASS}>{labels.passwordConfirm}</label>
-              <input
-                id="gp-password-confirm"
-                name="password_confirm"
-                required
-                type="password"
-                minLength={8}
-                className={INPUT_CLASS}
-                autoComplete="new-password"
-              />
-            </div>
-          </div>
-          {fieldErrors.password ? (
-            <p id="gp-password-error" className="text-xs text-amber-800" role="alert">{fieldErrors.password}</p>
-          ) : null}
+          ) : (
+            <>
+              <input type="hidden" name="password" value="signed-in-reuse" />
+              <input type="hidden" name="password_confirm" value="signed-in-reuse" />
+            </>
+          )}
 
           <div className="space-y-3 border-t border-aipify-border pt-5">
             <label className="flex gap-3 text-sm text-aipify-text-secondary">

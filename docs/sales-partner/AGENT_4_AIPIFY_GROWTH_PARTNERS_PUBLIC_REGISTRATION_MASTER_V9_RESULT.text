@@ -1,0 +1,96 @@
+AGENT_4_AIPIFY_GROWTH_PARTNERS_PUBLIC_REGISTRATION_MASTER_V9_RESULT
+====================================================================
+Date: 2026-11-29T13:36Z
+Agent: 4 — Growth Partners public registration V9
+Worktree: /Users/veltrix/Development/wt-agent4-gp-public-registration-v9-20261129
+Branch: feat/growth-partners-public-registration-v9
+Baseline main (at start): 6d9855251 → synced to origin/main including V8 #614 merge 2b289b5a5
+
+V8 COMPLETION
+  PR #614 MERGED @ 2b289b5a5d1cd29f93e7ddd7253c6a1f240f001b (2026-11-29T13:35:24Z)
+  Both Vercel Production project checks: pass before merge
+  Gates (branding SQL / PoA / email / MM writers): still NOT approved — fail-closed
+
+--------------------------------------------------------------------------------
+ROUTE / API / CORE MAPPING
+--------------------------------------------------------------------------------
+Public page: https://aipify.ai/growth-partners  (+ #apply)
+  Route: app/(kompis-sales)/growth-partners/page.tsx
+  Chrome: components/marketing/kompis-web-sales/KompisWebSalesChrome.tsx
+  Content: components/marketing/growth-partners/* (+ re-export GrowthPartnersPageContent)
+  Locale: loadKompisWebSalesRouteContext → cookie LOCALE_COOKIE via /api/locale
+           resolveKompisWebSalesLocale (cookie wins; anonymous default en)
+  Labels: locales/{en,no,sv,da,pl,uk,es}/marketing.json → growthPartnersPageRedesign
+  Form: GrowthPartnerApplicationForm.tsx (3 steps: About / Business / Account)
+  API: POST /api/marketing/growth-partner-signup
+  Core RPC: complete_growth_partner_public_signup(p_payload jsonb)
+  Post-login / success redirect: /app/growth-partner (canonical APP)
+  Partner Success contact: /contact/support (real route)
+  Legacy redirects: /become-a-partner, /sell-aipify, /start-selling → /growth-partners
+  Admin review: Platform Admin growth partner surfaces (existing) — not rewritten this job
+
+--------------------------------------------------------------------------------
+FUNCTION STATUS
+--------------------------------------------------------------------------------
+A. Public page content / commercial copy
+  CODE_READY: YES
+  LIVE: pending merge/deploy of this PR
+  OPERATIONAL: N/A (marketing page)
+  E2E_VERIFIED: partial — contract tests + locale leaf verify; no new Staging login
+  Notes: Removed Web/Business-only limitation; Core-catalog approved products;
+         one-time commission rules; illustration labels; no income guarantee;
+         Partner Success → /contact/support (no invented person)
+
+B. Commission / agreement copy
+  CODE_READY: YES (page copy aligned to stated rules)
+  LIVE: pending deploy
+  Core commission engine (Agent 1): NOT modified
+  Deviation report: page describes one-time / monthly-2nd-period / annual-first /
+    one-time purchase / no renewal / refund history / manual payout. Exact rates
+    remain in Core product config + signed agreement — not published as fixed rates.
+
+C. Registration end-to-end
+  CODE_READY: YES — reuse signed-in APP identity; signIn then signUp; no duplicate
+    when already authenticated; email-confirm path does not fake success;
+    draft persistence across locale refresh (no passwords in storage)
+  OPERATIONAL signup: requires live auth — E2E_BLOCKED without authorized session
+  No paid tenant_commercial license created by this application (RPC sets internal /
+    certification_required — verified against Production function body earlier)
+  Selling rights: certification_required until review/cert — unchanged Core behavior
+  No Production testwrites / no new users this job
+
+D. i18n 7/7
+  CODE_READY: YES — en/no/sv/da/pl/uk/es growthPartnersPageRedesign complete
+  Root cause of NO+English: many redesign strings were English in NO file (not cookie)
+  After fix: NO identical-to-EN long strings = 1 (hero.eyebrow brand)
+  Kompis Web/Bedrift in no/sv/da; Buddy Web/Business in en/pl/uk/es
+  Locale switch: existing /api/locale + router.refresh; form draft in sessionStorage
+
+E. QA / release
+  Contract test: lib/growth-partner-signup/growth-partners-public-v9.contract.test.ts PASS
+  Signup guards test: PASS
+  Authenticated E2E: E2E_BLOCKED (no new Staging login / no Production testwrites)
+  #584: not merged
+  Kompis public chain: not touched
+
+--------------------------------------------------------------------------------
+PR / SHA / DEPLOYS
+--------------------------------------------------------------------------------
+PR: https://github.com/aipify-project/aipify-platform/pull/619
+SHA: 4216e8fa41630419e758480b7e374a6b90716570
+Deploys: pending CI on both Production Vercel projects
+
+--------------------------------------------------------------------------------
+YES PACK (only if owner wants Core/SQL changes)
+--------------------------------------------------------------------------------
+Not required for this ordinary-code marketing/i18n/form ship.
+Optional later:
+  AIPIFY.GROWTH_PARTNER.SIGNUP.EXISTING_APP_TENANT.ISOLATION.SQL.YES
+  — if owner wants Production RPC to stop renaming existing APP company rows when a
+    user who already has a customer tenant applies as Growth Partner (risk noted;
+    not applied).
+
+APPROVED this job: ordinary code only (pending PR merge)
+NOT APPROVED: SQL apply, send flags, Production testwrites, new users
+
+STOP.

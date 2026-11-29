@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_LEDGER,
+  GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SHA256,
+} from "../sales-partner-commercial-product/constants";
+import {
+  GROWTH_PARTNER_APP_ROUTE,
+  GROWTH_PARTNERS_ROUTE,
+} from "./constants";
+import { parseGrowthPartnerSignupResult } from "./index";
+
+const LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
+const ROOT = process.cwd();
+
+assert.equal(GROWTH_PARTNERS_ROUTE, "/growth-partners");
+assert.equal(GROWTH_PARTNER_APP_ROUTE, "/app/growth-partner");
+
+function loadSection(locale: string): Record<string, unknown> {
+  const raw = JSON.parse(
+    readFileSync(join(ROOT, "locales", locale, "marketing.json"), "utf8"),
+  ) as { growthPartnersPageRedesign?: Record<string, unknown> };
+  const section = raw.growthPartnersPageRedesign;
+  assert.ok(section, `missing growthPartnersPageRedesign in ${locale}`);
+  return section;
+}
+
+function leaves(value: unknown, path = ""): Array<[string, string]> {
+  if (typeof value === "string") return [[path, value]];
+  if (Array.isArray(value)) {
+    return value.flatMap((item, index) => leaves(item, `${path}[${index}]`));
+  }
+  if (value && typeof value === "object") {
+    return Object.entries(value as Record<string, unknown>).flatMap(([key, child]) =>
+      leaves(child, path ? `${path}.${key}` : key),
+    );
+  }
+  return [];
+}
+
+for (const locale of LOCALES) {
+  const section = loadSection(locale);
+  const form = section.form as Record<string, unknown>;
+  const commission = section.commission as Record<string, unknown>;
+  const portal = section.portalPreview as Record<string, unknown>;
+  const meta = section.meta as Record<string, unknown>;
+
+  assert.equal(typeof meta.title, "string");
+  assert.equal(typeof meta.description, "string");
+  assert.ok(Array.isArray(commission.rules) && (commission.rules as unknown[]).length >= 8);
+  assert.equal(typeof commission.rulesTitle, "string");
+  assert.equal(typeof portal.chromeLabel, "string");
+  assert.equal(typeof form.signedInHint, "string");
+  assert.equal(typeof form.errorExistingAccount, "string");
+  assert.equal(typeof form.errorEmailConfirmRequired, "string");
+  assert.equal(typeof form.passwordStrength, "object");
+
+  const advisor = section.partnerAdvisor as Record<string, unknown>;
+  assert.equal(advisor.contactPath, "/contact/support");
+
+  const blob = JSON.stringify(section);
+  assert.match(blob, /not guaranteed|ikke garantert|inte garanteras|ikke garanteret|nie jest gwarantowany|не гарантується|no están garantizados|Ingen inntektsgaranti|ingen inkomstgaranti|ingen indkomstgaranti/i);
+  assert.doesNotMatch(blob, /\bincome is guaranteed\b/i);
+
+  if (locale === "no" || locale === "sv" || locale === "da") {
+    assert.match(blob, /Kompis Web/);
+    assert.match(blob, /Kompis Bedrift/);
+    assert.doesNotMatch(blob, /Buddy Web/);
+  } else if (locale !== "en") {
+    // Western locales may mention Buddy when describing catalog examples
+    assert.ok(blob.includes("Buddy") || blob.includes("Growth Partner"));
+  }
+}
+
+const enLeaves = Object.fromEntries(leaves(loadSection("en")));
+const noLeaves = Object.fromEntries(leaves(loadSection("no")));
+const identicalLong = Object.entries(enLeaves).filter(
+  ([key, value]) => noLeaves[key] === value && value.length > 20,
+);
+assert.deepEqual(
+  identicalLong.map(([key]) => key),
+  ["hero.eyebrow"],
+  "Norwegian page must not fall back to English copy except brand eyebrow",
+);
+
+assert.equal(parseGrowthPartnerSignupResult({ ok: true, redirect_path: "/app/growth-partner" }).ok, true);
+assert.equal(parseGrowthPartnerSignupResult({ ok: true, redirect_path: "/app/growth-partner" }).redirectPath, "/app/growth-partner");
+assert.equal(parseGrowthPartnerSignupResult({ ok: false, error: "x" }).ok, false);
+
+const formSource = readFileSync(
+  join(ROOT, "components/marketing/growth-partners/GrowthPartnerApplicationForm.tsx"),
+  "utf8",
+);
+assert.match(formSource, /signInWithPassword/);
+assert.match(formSource, /signedInEmail/);
+assert.match(formSource, /DRAFT_KEY/);
+assert.match(formSource, /el instanceof HTMLInputElement/);
+assert.doesNotMatch(formSource, /sessionStorage\.setItem\([^\)]*password/i);
+
+const isolationSql = readFileSync(
+  join(ROOT, "supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql"),
+  "utf8",
+);
+assert.equal(GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_LEDGER, "20261129191000");
+assert.equal(
+  GROWTH_PARTNER_EXISTING_APP_TENANT_ISOLATION_SHA256,
+  "b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37",
+);
+assert.match(isolationSql, /LEDGER_VERSION=20261129191000/);
+assert.match(isolationSql, /existing_app_tenant/);
+assert.doesNotMatch(isolationSql, /\bDROP TABLE\b/i);
+assert.doesNotMatch(isolationSql, /insert into\s+.*tenant_commercial/i);
+
+const routeSource = readFileSync(
+  join(ROOT, "app/(kompis-sales)/growth-partners/page.tsx"),
+  "utf8",
+);
+assert.match(routeSource, /growthPartnersPageRedesign/);
+assert.match(routeSource, /https:\/\/aipify\.ai\/growth-partners/);
+
+console.log("growth-partner-signup/growth-partners-public-v9.contract.test.ts: ok");

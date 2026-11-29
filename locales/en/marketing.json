@@ -6931,8 +6931,8 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Sell Buddy Web and Buddy Business with Aipify",
-      "description": "Companies and sole proprietorships can apply to become an Aipify Growth Partner and present Buddy Web and Buddy Business under the partner agreement."
+      "title": "Growth Partners — Represent approved Aipify products",
+      "description": "Apply to become an Aipify Growth Partner. Present products published and approved for Growth Partners in the central Core catalog, under the partner agreement."
     },
     "breadcrumbs": {
       "home": "Home",
@@ -6941,16 +6941,16 @@
     "hero": {
       "eyebrow": "AIPIFY GROWTH PARTNER",
       "headline": "Become an Aipify partner. Help businesses with smarter customer service and internal knowledge.",
-      "copy": "Do you run a company or a sole proprietorship? Apply to become a Growth Partner, present Buddy Web and Buddy Business to your customers, and earn commission on sales covered by the partner agreement.",
+      "copy": "Do you run a company or a sole proprietorship? Apply to become a Growth Partner, present products published and approved for Aipify Growth Partners in the central Core catalog, and earn one-time commission on qualified sales under the partner agreement.",
       "keyPoints": [
         {
-          "text": "Present Buddy Web for public website help and Buddy Business for internal company knowledge."
+          "text": "Represent only products published and approved for Aipify Growth Partners in the central Core catalog — not every catalog item or unreleased capability."
         },
         {
-          "text": "Operate as a registered company or sole proprietorship (ENK) — complete review before selling rights."
+          "text": "Operate as a registered company or sole proprietorship — complete review and any required certification before selling rights."
         },
         {
-          "text": "Commission, earning, and payout follow the current partner agreement and approved registrations."
+          "text": "One-time commission on qualified sales. Income is not guaranteed. Payout follows the current partner agreement."
         }
       ],
       "trustStatus": [
@@ -6964,8 +6964,8 @@
         "steps": [
           "Submit your application with registered business details.",
           "Aipify reviews your application and confirms next steps.",
-          "Complete any required partner onboarding for the products you will represent.",
-          "After approval, present Buddy Web and Buddy Business under the partner agreement."
+          "Complete Academy modules, exam, and certification when required for the products you will represent.",
+          "After approval and certification, use personal sales links and partner tools for approved products."
         ]
       }
     },
@@ -7038,69 +7038,81 @@
       "errorRequired": "This field is required.",
       "legalNote": "By registering, you confirm that you operate independently, handle your own tax and reporting obligations, and represent Aipify Group AS professionally.",
       "successTitle": "Application received",
-      "successBody": "Thank you for applying. Aipify will review your application and confirm the next steps.",
+      "successBody": "Thank you for applying. Selling rights are not granted until review and any required certification are complete. A paid customer license is not created by this application.",
       "successReferenceLabel": "Reference",
       "successNextStepsTitle": "Your next steps",
       "successNextSteps": [
         "Check your email to confirm your account if required.",
-        "Sign in to your Growth Partner workspace when invited.",
-        "Complete any required onboarding for the products you will represent.",
+        "Sign in at app.aipify.ai with the same Aipify account.",
+        "Complete Academy and certification before selling rights are granted.",
         "Use Contact support if you have questions during onboarding."
       ],
       "successContact": "Questions? Use Contact support — Aipify responds with clear next steps.",
-      "successPortalCta": "Continue to Growth Partner workspace"
+      "successPortalCta": "Continue to Growth Partner workspace",
+      "errorExistingAccount": "An account with this email already exists. Sign in with your password to continue this application.",
+      "errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your Growth Partner application.",
+      "errorSignInRequired": "Sign in with your Aipify account to submit this application.",
+      "signedInHint": "You are signed in. We will attach this Growth Partner application to your existing Aipify account — no duplicate account will be created.",
+      "passwordStrength": {
+        "weak": "Weak password",
+        "fair": "Fair password",
+        "good": "Good password",
+        "strong": "Strong password",
+        "match": "Passwords match",
+        "mismatch": "Passwords do not match"
+      }
     },
     "split": {
       "youBuild": {
         "title": "What you do as a partner",
         "items": [
-          "Introduce Buddy Web and Buddy Business to businesses in your market.",
+          "Introduce approved Growth Partner catalog products to businesses in your market.",
           "Build trusted customer relationships around real needs.",
           "Guide customers through onboarding when that is part of your service.",
-          "Follow partner terms for accurate representation of what is available today.",
+          "Use personal sales links and follow partner terms for accurate representation.",
           "Grow a long-term portfolio of attributed customers."
         ]
       },
       "aipifyProvides": {
         "title": "What Aipify delivers",
         "items": [
-          "Buddy Web — public answers from approved website content and published FAQ, with relevant sources.",
-          "Buddy Business — a closed workspace direction for employees and internal knowledge (communicate only shipped capabilities).",
+          "Products published and approved for Growth Partners in the central Core catalog (for example Buddy Web for public website help and Buddy Business for internal knowledge when those SKUs are approved).",
           "Aipify Core as the shared engine for knowledge, language, and governance.",
-          "Partner application, review, and agreement process.",
-          "Commission terms for eligible sales covered by the partner agreement.",
-          "Ongoing product development for Web and Bedrift."
+          "Partner application, Platform review, Academy, exam, and certification when required.",
+          "Personal sales links, lead tracking, commission overview, and marketing materials when enabled after approval.",
+          "One-time commission terms for qualified sales under the partner agreement.",
+          "Ongoing product development — communicate only shipped, approved capabilities."
         ]
       }
     },
     "portalPreview": {
-      "title": "Partner workspace (illustrative)",
-      "subtitle": "Illustrative preview of a partner workspace — not a live data view. Actual tools appear after approval and access.",
+      "title": "Partner workspace (illustration)",
+      "subtitle": "Illustration only — not live partner data. Actual Academy, sales links, leads, commissions, and materials appear after approval and access.",
       "tabs": {
         "leads": "Leads",
         "commissions": "Commissions",
         "certification": "Certification",
         "resources": "Resources"
       },
-      "previewNote": "Illustrative demo only — sample values are not live metrics.",
+      "previewNote": "Illustration — sample labels only. Not live metrics, not customer data.",
       "leads": {
         "heading": "Lead pipeline",
         "rows": [
           {
             "label": "New inquiries",
-            "value": "Sample view"
+            "value": "Illustration"
           },
           {
             "label": "In review",
-            "value": "Sample view"
+            "value": "Illustration"
           },
           {
             "label": "Qualified",
-            "value": "Sample view"
+            "value": "Illustration"
           },
           {
             "label": "Attributed customers",
-            "value": "Sample view"
+            "value": "Illustration"
           }
         ]
       },
@@ -7108,20 +7120,20 @@
         "heading": "Commission overview",
         "rows": [
           {
-            "label": "Active customers",
-            "value": "Tracked in portal"
+            "label": "Qualified sales",
+            "value": "Tracked after approval"
           },
           {
-            "label": "Pending commissions",
-            "value": "Tracked in portal"
+            "label": "Earned commissions",
+            "value": "After qualification rules"
           },
           {
             "label": "Payout status",
-            "value": "Visible after certification"
+            "value": "Manual per agreement"
           },
           {
-            "label": "Attribution rules",
-            "value": "Rules shown in Growth Partner portal"
+            "label": "Corrections",
+            "value": "Refunds / chargebacks with history"
           }
         ]
       },
@@ -7129,34 +7141,35 @@
         "heading": "Certification progress",
         "modules": [
           {
-            "name": "Buddy Web fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Approved product fundamentals",
+            "status": "Required when offered"
           },
           {
-            "name": "Buddy Business fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Academy modules & exam",
+            "status": "Required when offered"
           },
           {
             "name": "Responsible selling & security basics",
             "status": "Required when offered"
           },
           {
-            "name": "Customer positioning",
-            "status": "Required when offered"
+            "name": "Sales links & materials",
+            "status": "After certification"
           }
         ]
       },
       "resources": {
         "heading": "Partner resources",
         "items": [
-          "Product overview for Buddy Web",
-          "Product overview for Buddy Business",
-          "Partner onboarding materials (when available)",
-          "Knowledge Center",
-          "Brand guidelines",
+          "Approved product overviews from the Growth Partner catalog",
+          "Academy modules and exam (when offered)",
+          "Personal sales links after certification",
+          "Marketing materials (when published for partners)",
+          "Commission overview in the partner workspace",
           "Partner agreement overview"
         ]
-      }
+      },
+      "chromeLabel": "Growth Partner workspace (illustration)"
     },
     "journey": {
       "title": "How partnership works",
@@ -7167,71 +7180,84 @@
         },
         {
           "title": "Review",
-          "description": "Aipify reviews your application against current partner requirements."
+          "description": "Aipify reviews your application in Platform Admin against current partner requirements."
         },
         {
-          "title": "Onboarding",
-          "description": "Complete required onboarding for Buddy Web, Buddy Business, security basics, and responsible selling when those modules are offered."
+          "title": "Academy",
+          "description": "Complete required Academy modules, exam, and certification for the approved products you will represent."
         },
         {
           "title": "Approval",
-          "description": "Selling rights follow successful review and any required onboarding — not before."
+          "description": "Selling rights follow successful review and certification — not before. This application does not create a paid customer license."
         },
         {
           "title": "Represent",
-          "description": "Present approved Aipify products under the partner agreement."
+          "description": "Present only Core-catalog products approved for Growth Partners, using personal sales links and approved materials."
         },
         {
           "title": "Earn",
-          "description": "Commission on eligible sales follows the current partner agreement. Income is not guaranteed."
+          "description": "One-time commission on qualified sales. No renewal commission. Income is not guaranteed. Payout is manual per the partner agreement."
         }
       ]
     },
     "certification": {
       "title": "Training and onboarding",
-      "intro": "Partners should understand Buddy Web, Buddy Business, basic security, and responsible selling before representing Aipify. Exact modules follow what Aipify currently offers in partner onboarding.",
+      "intro": "Partners complete Academy modules, exam, and certification when required before representing approved Growth Partner products. Exact modules follow what Aipify currently offers.",
       "topics": [
-        "Buddy Web",
-        "Buddy Business",
+        "Approved catalog products",
+        "Academy modules & exam",
+        "Certificate before selling rights",
+        "Personal sales links",
+        "Leads and commission overview",
+        "Marketing materials",
         "Security basics",
-        "Responsible selling",
-        "Source-based answers",
-        "Customer positioning"
+        "Responsible selling"
       ],
-      "note": "Onboarding covers Aipify product positioning. It does not imply public, government, or independent professional authorization. Planned add-ons such as Design Studio or AI Translator are not available to sell as live products until released."
+      "note": "Onboarding covers positioning for approved, shipped products only. Planned or non-operative features must not be sold as available. Certification does not imply public, government, or independent professional authorization."
     },
     "commission": {
       "title": "Commission and attribution",
-      "intro": "Commission, earning, and payout follow the current partner agreement and approved registrations — without promised fixed rates on this page.",
-      "lifecycleTitle": "Commission lifecycle",
+      "intro": "Commission is one-time per qualified sale. Rates may be a fixed amount or a percentage when the product is configured that way in Core. Percentages apply to actual net paid excluding VAT after discounts. This page does not publish specific rates.",
+      "rulesTitle": "How commission works",
+      "rules": [
+        "One-time commission per qualified sale — no ongoing renewal commission.",
+        "Fixed amount or percentage when the product is configured that way in Core.",
+        "Percentage of actual net paid excluding VAT, after discounts.",
+        "Monthly plans: registered at sale; earned after the second successful paid period.",
+        "Annual plans: earned after the first confirmed annual payment.",
+        "One-time purchases: earned after confirmed payment when the sale qualifies.",
+        "Refunds and chargebacks correct commission status; history is retained.",
+        "Payout is manual under the current partner agreement — not automatic."
+      ],
+      "lifecycleTitle": "From sale to payout",
       "lifecycleStages": [
-        "Customer attribution to your partner account",
-        "Qualification against rules shown in the Growth Partner portal",
-        "Active subscription and customer status",
-        "Commission accrual per terms shown in the Growth Partner portal",
-        "Payout review and approval",
+        "Customer attributed to your partner account",
+        "Sale registered against qualification rules",
+        "Commission earned when payment rules are met",
+        "Status corrected if refund or chargeback occurs",
+        "Manual payout review per the partner agreement",
         "Payout to your registered business"
       ],
-      "exampleTitle": "Example commission view",
+      "exampleTitle": "What you see in the partner workspace",
       "exampleRows": [
         {
           "label": "Attribution status",
-          "value": "Visible in portal"
+          "value": "Visible after approval"
         },
         {
           "label": "Commission basis",
-          "value": "Rules shown in Growth Partner portal"
+          "value": "Per product configuration in Core"
         },
         {
-          "label": "Payout period",
-          "value": "Per partner terms"
+          "label": "Earning rules",
+          "value": "Monthly / annual / one-time as above"
         },
         {
-          "label": "History & audit",
-          "value": "Full trail in portal"
+          "label": "Payout",
+          "value": "Manual — not automatic"
         }
       ],
-      "disclaimer": "No guaranteed income or fixed commission rates on this page. Earnings depend on your activity, eligible sales, and the current partner agreement."
+      "disclaimer": "No guaranteed income. Exact amounts follow product configuration and the current partner agreement. Unverified legal or payout claims are not published as final here."
     },
     "requirements": {
       "title": "Requirements",
@@ -7264,7 +7290,7 @@
     },
     "businessModel": {
       "title": "Independent business model",
-      "intro": "Growth Partners are independent registered businesses that apply for partnership and may sell approved Aipify products against agreed commission.",
+      "intro": "Growth Partners are independent registered businesses that apply for partnership and may present products published and approved for Growth Partners in the central Core catalog against agreed one-time commission.",
       "columns": [
         {
           "title": "Partner responsibilities",
@@ -7278,10 +7304,10 @@
         {
           "title": "Aipify responsibilities",
           "items": [
-            "Buddy Web and Buddy Business product delivery",
+            "Delivery of approved catalog products",
             "Core platform development and governance",
-            "Partner application and agreement process",
-            "Commission terms under the partner agreement"
+            "Partner application, Academy, and agreement process",
+            "One-time commission terms under the partner agreement"
           ]
         },
         {
@@ -7300,27 +7326,27 @@
       "items": [
         {
           "question": "What is an Aipify Growth Partner?",
-          "answer": "A registered company or sole proprietorship that applies to present Buddy Web and Buddy Business and earn commission on eligible sales under the partner agreement — not a simple affiliate link program."
+          "answer": "A registered company or sole proprietorship that applies to present products approved for Growth Partners in the Core catalog and earn one-time commission on qualified sales under the partner agreement — not a simple affiliate link program."
         },
         {
           "question": "Is this an affiliate or referral program?",
-          "answer": "No. Growth Partners operate registered businesses, complete required review/onboarding, and build longer-term customer relationships under partner terms."
+          "answer": "No. Growth Partners operate registered businesses, complete required review and certification, and build longer-term customer relationships under partner terms."
         },
         {
           "question": "What are the requirements to apply?",
-          "answer": "Provide accurate registration details for a company or sole proprietorship, accept the Growth Partner Terms, and complete review before any selling rights."
+          "answer": "Provide accurate registration details for a company or sole proprietorship, accept the Growth Partner Terms, and complete review and any required Academy certification before selling rights."
         },
         {
           "question": "Which products can I present?",
-          "answer": "Primary products are Buddy Web and Buddy Business, with Aipify Core as the shared engine. Do not present planned add-ons as available unless released."
+          "answer": "Only products published and approved for Aipify Growth Partners in the central Core catalog. Do not present unreleased or non-operative features as available."
         },
         {
           "question": "When can I start selling?",
-          "answer": "Selling rights follow application review and any required onboarding. Until then, you should not represent Aipify as an approved active seller."
+          "answer": "Selling rights follow application review and any required certification. Until then, you should not represent Aipify as an approved active seller. This application does not create a paid customer license."
         },
         {
           "question": "How are commissions handled?",
-          "answer": "Commission, earning, and payout follow the current partner agreement and approved registrations. This page does not publish rates or payout schedules."
+          "answer": "One-time commission per qualified sale. Fixed or percentage per product configuration; percentages on net paid excluding VAT after discounts. Monthly, annual, and one-time earning rules are described above. No renewal commission. Payout is manual. Refunds and chargebacks correct status with history."
         },
         {
           "question": "Do I own the customers I bring?",
@@ -7328,7 +7354,7 @@
         },
         {
           "question": "What support does Aipify provide?",
-          "answer": "Aipify provides product guidance and partner process support through Contact support. Specific portal tools depend on what is enabled after approval."
+          "answer": "Partner Success Team guidance via Contact support. Academy, sales links, leads, commission overview, and materials depend on what is enabled after approval."
         },
         {
           "question": "Can sole proprietorships (ENK) apply?",
@@ -7336,13 +7362,13 @@
         },
         {
           "question": "How do I get started?",
-          "answer": "Complete the application on this page. Aipify reviews your submission and confirms next steps."
+          "answer": "Complete the application on this page using your Aipify account identity. Aipify reviews your submission and confirms next steps."
         }
       ]
     },
     "finalCta": {
       "title": "Ready to partner with Aipify?",
-      "subtitle": "Apply as a Growth Partner for Buddy Web and Buddy Business. Commission follows the partner agreement — income is not guaranteed.",
+      "subtitle": "Apply as a Growth Partner for approved Core-catalog products. One-time commission follows the partner agreement — income is not guaranteed.",
       "primary": "Apply to become a Growth Partner",
       "secondary": "Contact support"
     },
@@ -7358,8 +7384,8 @@
       "services": [
         "Growth Partner onboarding questions",
         "Application guidance",
-        "Partner process assistance",
-        "Product orientation for Web and Bedrift"
+        "Academy and certification process",
+        "Orientation for approved catalog products"
       ]
     },
     "footerNote": "Aipify Group AS · Bergen, Norway"

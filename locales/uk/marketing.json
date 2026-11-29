@@ -242,435 +242,461 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Sell Buddy Web and Buddy Business with Aipify",
-      "description": "Companies and sole proprietorships can apply to become an Aipify Growth Partner and present Buddy Web and Buddy Business under the partner agreement."
+      "title": "Growth Partners — Представляйте затверджені продукти Aipify",
+      "description": "Подайте заявку, щоб стати Aipify Growth Partner. Представляйте продукти, опубліковані й затверджені для Growth Partners у центральному каталозі Core, згідно з партнерською угодою."
     },
     "breadcrumbs": {
-      "home": "Home",
+      "home": "Головна",
       "current": "Growth Partners"
     },
     "hero": {
       "eyebrow": "AIPIFY GROWTH PARTNER",
       "headline": "Станьте партнером Aipify. Допомагайте бізнесу з розумнішою підтримкою клієнтів і внутрішніми знаннями.",
-      "copy": "Маєте компанію чи ФОП? Подайте заявку на Growth Partner, презентуйте Buddy Web і Buddy Business клієнтам і отримуйте комісію з продажів за партнерською угодою.",
+      "copy": "Ви керуєте компанією або є ФОП? Подайте заявку на статус Growth Partner, представляйте продукти, опубліковані й затверджені для Aipify Growth Partners у центральному каталозі Core, і отримуйте одноразову комісію за кваліфіковані продажі згідно з партнерською угодою.",
       "keyPoints": [
         {
-          "text": "Present Buddy Web for public website help and Buddy Business for internal company knowledge."
+          "text": "Представляйте лише продукти, опубліковані й затверджені для Aipify Growth Partners у центральному каталозі Core — не весь каталог і не нереалізовані функції."
         },
         {
-          "text": "Operate as a registered company or sole proprietorship (ENK) — complete review before selling rights."
+          "text": "Працюйте як зареєстрована компанія або ФОП — пройдіть перевірку та, за потреби, сертифікацію до отримання прав на продаж."
         },
         {
-          "text": "Commission, earning, and payout follow the current partner agreement and approved registrations."
+          "text": "Одноразова комісія за кваліфіковані продажі. Дохід не гарантується. Виплата здійснюється згідно з чинною партнерською угодою."
         }
       ],
       "trustStatus": [
-        "Company or sole proprietorship",
-        "Application review",
-        "Partner agreement",
-        "Commission on eligible sales"
+        "Компанія або ФОП",
+        "Перевірка заявки",
+        "Партнерська угода",
+        "Комісія за кваліфіковані продажі"
       ],
       "whatHappensNext": {
-        "title": "What happens next",
+        "title": "Що далі",
         "steps": [
-          "Submit your application with registered business details.",
-          "Aipify reviews your application and confirms next steps.",
-          "Complete any required partner onboarding for the products you will represent.",
-          "After approval, present Buddy Web and Buddy Business under the partner agreement."
+          "Надішліть заявку із зареєстрованими даними вашого бізнесу.",
+          "Aipify перевіряє вашу заявку та підтверджує наступні кроки.",
+          "Пройдіть модулі Academy, іспит і сертифікацію, коли це потрібно для продуктів, які ви представлятимете.",
+          "Після схвалення та сертифікації використовуйте персональні посилання для продажу та партнерські інструменти для затверджених продуктів."
         ]
       }
     },
     "form": {
-      "title": "Подати заявку на Growth Partner",
-      "stepAbout": "About you",
-      "stepBusiness": "Business",
-      "stepAccount": "Account",
-      "stepCounter": "Step {current} of {total}",
-      "continue": "Continue",
-      "back": "Back",
-      "password": "Password",
-      "passwordConfirm": "Confirm password",
-      "fullName": "Full name",
-      "professionalRole": "Professional role",
-      "professionalRoleOptional": "optional",
-      "companyName": "Company name",
-      "businessRegistrationNumber": "Business registration number",
-      "businessRegistrationHelper": "Enter your official business registration identifier.",
+      "title": "Подайте заявку, щоб стати Growth Partner",
+      "stepAbout": "Про вас",
+      "stepBusiness": "Бізнес",
+      "stepAccount": "Обліковий запис",
+      "stepCounter": "Крок {current} із {total}",
+      "continue": "Продовжити",
+      "back": "Назад",
+      "password": "Пароль",
+      "passwordConfirm": "Підтвердьте пароль",
+      "fullName": "Повне ім'я",
+      "professionalRole": "Професійна роль",
+      "professionalRoleOptional": "необов'язково",
+      "companyName": "Назва компанії",
+      "businessRegistrationNumber": "Реєстраційний номер бізнесу",
+      "businessRegistrationHelper": "Введіть офіційний реєстраційний ідентифікатор вашого бізнесу.",
       "businessRegistrationHelpers": {
-        "NO": "Organization Number / Org.nr",
-        "SE": "Organisationsnummer",
-        "DK": "CVR Number",
-        "FI": "Business ID / Y-tunnus",
-        "GB": "Company Number",
-        "US": "EIN or business registration number",
-        "DE": "Handelsregisternummer or Steuernummer",
+        "NO": "Організаційний номер (Organisasjonsnummer / Org.nr)",
+        "SE": "Організаційний номер (Organisationsnummer)",
+        "DK": "Номер CVR",
+        "FI": "Ідентифікатор бізнесу / Y-tunnus",
+        "GB": "Номер компанії (Company Number)",
+        "US": "EIN або реєстраційний номер бізнесу",
+        "DE": "Handelsregisternummer або Steuernummer",
         "FR": "SIREN / SIRET",
-        "NL": "KvK Number",
+        "NL": "Номер KvK",
         "ES": "CIF / NIF",
         "IT": "Partita IVA",
-        "EU": "VAT number or company registration number",
-        "OTHER": "Business registration number, tax ID, company number, or local equivalent."
+        "EU": "Номер ПДВ або реєстраційний номер компанії",
+        "OTHER": "Реєстраційний номер бізнесу, податковий номер, номер компанії або місцевий еквівалент."
       },
-      "country": "Country",
+      "country": "Країна",
       "countryOptions": {
-        "NO": "Norway",
-        "SE": "Sweden",
-        "DK": "Denmark",
-        "FI": "Finland",
-        "GB": "United Kingdom",
-        "US": "United States",
-        "DE": "Germany",
-        "FR": "France",
-        "NL": "Netherlands",
-        "ES": "Spain",
-        "IT": "Italy",
-        "EU": "Other EU",
-        "OTHER": "Other"
+        "NO": "Норвегія",
+        "SE": "Швеція",
+        "DK": "Данія",
+        "FI": "Фінляндія",
+        "GB": "Велика Британія",
+        "US": "Сполучені Штати",
+        "DE": "Німеччина",
+        "FR": "Франція",
+        "NL": "Нідерланди",
+        "ES": "Іспанія",
+        "IT": "Італія",
+        "EU": "Інша країна ЄС",
+        "OTHER": "Інша"
       },
-      "address": "Address",
-      "website": "Website",
-      "websiteOptional": "optional",
-      "market": "Primary market",
-      "marketOptional": "optional",
-      "experience": "Relevant experience",
-      "experienceOptional": "optional",
-      "phoneCountryCode": "Phone country code",
-      "phoneNumber": "Phone number",
-      "email": "Email",
-      "checkboxRegisteredBusiness": "I confirm that I operate through a registered business.",
-      "checkboxCertification": "I understand that I must complete Aipify training and certification before becoming an active seller.",
-      "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
-      "checkboxTerms": "I agree to the",
-      "termsLinkLabel": "Growth Partner Terms & Conditions",
+      "address": "Адреса",
+      "website": "Вебсайт",
+      "websiteOptional": "необов'язково",
+      "market": "Основний ринок",
+      "marketOptional": "необов'язково",
+      "experience": "Відповідний досвід",
+      "experienceOptional": "необов'язково",
+      "phoneCountryCode": "Телефонний код країни",
+      "phoneNumber": "Номер телефону",
+      "email": "Електронна пошта",
+      "checkboxRegisteredBusiness": "Підтверджую, що я працюю через зареєстрований бізнес.",
+      "checkboxCertification": "Розумію, що маю пройти навчання й сертифікацію Aipify, перш ніж стати активним продавцем.",
+      "checkboxInfoAccurate": "Підтверджую, що надана мною інформація є правильною.",
+      "checkboxTerms": "Я погоджуюся з",
+      "termsLinkLabel": "Умовами Growth Partner",
       "submit": "Подати заявку на Growth Partner",
-      "submitting": "Submitting your application…",
-      "errorGeneric": "Something went wrong. Please try again.",
-      "errorPasswordMismatch": "Passwords must match and be at least 8 characters.",
-      "errorRequired": "This field is required.",
-      "legalNote": "By registering, you confirm that you operate independently, handle your own tax and reporting obligations, and represent Aipify Group AS professionally.",
-      "successTitle": "Application received",
-      "successBody": "Thank you for applying. Aipify will review your application and confirm the next steps.",
-      "successReferenceLabel": "Reference",
-      "successNextStepsTitle": "Your next steps",
+      "submitting": "Надсилаємо вашу заявку…",
+      "errorGeneric": "Щось пішло не так. Спробуйте ще раз.",
+      "errorPasswordMismatch": "Паролі мають збігатися й містити щонайменше 8 символів.",
+      "errorRequired": "Це поле обов'язкове.",
+      "legalNote": "Реєструючись, ви підтверджуєте, що працюєте самостійно, самі відповідаєте за свої податкові та звітні зобов'язання й професійно представляєте Aipify Group AS.",
+      "successTitle": "Заявку отримано",
+      "successBody": "Дякуємо за заявку. Права на продаж надаються лише після завершення перевірки та, за потреби, сертифікації. Ця заявка не створює платної клієнтської ліцензії.",
+      "successReferenceLabel": "Референс",
+      "successNextStepsTitle": "Ваші наступні кроки",
       "successNextSteps": [
-        "Check your email to confirm your account if required.",
-        "Sign in to your Growth Partner workspace when invited.",
-        "Complete any required onboarding for the products you will represent.",
-        "Використовуйте Contact support, якщо маєте запитання під час онбордингу."
+        "Перевірте електронну пошту, щоб за потреби підтвердити обліковий запис.",
+        "Увійдіть на app.aipify.ai з тим самим обліковим записом Aipify.",
+        "Пройдіть Academy та сертифікацію до надання прав на продаж.",
+        "Звертайтеся до підтримки, якщо виникнуть запитання під час онбордингу."
       ],
-      "successContact": "Питання? Скористайтеся Contact support — Aipify відповість чіткими наступними кроками.",
-      "successPortalCta": "Continue to Growth Partner workspace"
+      "successContact": "Є запитання? Зверніться до підтримки — Aipify відповість із чіткими наступними кроками.",
+      "successPortalCta": "Перейти до робочого простору Growth Partner",
+      "errorExistingAccount": "Обліковий запис із цією адресою електронної пошти вже існує. Увійдіть зі своїм паролем, щоб продовжити заявку.",
+      "errorEmailConfirmRequired": "Підтвердьте електронну адресу за листом, який ми надіслали, а потім увійдіть, щоб завершити заявку Growth Partner.",
+      "errorSignInRequired": "Увійдіть до свого облікового запису Aipify, щоб надіслати цю заявку.",
+      "signedInHint": "Ви ввійшли в систему. Ми прив'яжемо цю заявку Growth Partner до вашого наявного облікового запису Aipify — дублікат облікового запису не створюватиметься.",
+      "passwordStrength": {
+        "weak": "Слабкий пароль",
+        "fair": "Посередній пароль",
+        "good": "Хороший пароль",
+        "strong": "Надійний пароль",
+        "match": "Паролі збігаються",
+        "mismatch": "Паролі не збігаються"
+      }
     },
     "split": {
       "youBuild": {
-        "title": "What you do as a partner",
+        "title": "Що ви робите як партнер",
         "items": [
-          "Introduce Buddy Web and Buddy Business to businesses in your market.",
-          "Build trusted customer relationships around real needs.",
-          "Guide customers through onboarding when that is part of your service.",
-          "Follow partner terms for accurate representation of what is available today.",
-          "Grow a long-term portfolio of attributed customers."
+          "Представляйте затверджені продукти каталогу Growth Partner бізнесам на своєму ринку.",
+          "Будуйте довірливі стосунки з клієнтами, спираючись на реальні потреби.",
+          "Супроводжуйте клієнтів під час онбордингу, якщо це частина вашої послуги.",
+          "Користуйтеся персональними посиланнями для продажу та дотримуйтеся партнерських умов для коректного представлення.",
+          "Формуйте довгостроковий портфель закріплених клієнтів."
         ]
       },
       "aipifyProvides": {
-        "title": "What Aipify delivers",
+        "title": "Що надає Aipify",
         "items": [
-          "Buddy Web — public answers from approved website content and published FAQ, with relevant sources.",
-          "Buddy Business — a closed workspace direction for employees and internal knowledge (communicate only shipped capabilities).",
-          "Aipify Core as the shared engine for knowledge, language, and governance.",
-          "Partner application, review, and agreement process.",
-          "Commission terms for eligible sales covered by the partner agreement.",
-          "Ongoing product development for Web and Bedrift."
+          "Продукти, опубліковані й затверджені для Growth Partners у центральному каталозі Core (наприклад, Buddy Web для допомоги на публічних вебсайтах і Buddy Business для внутрішніх знань, коли ці продукти затверджено).",
+          "Aipify Core як спільний рушій знань, мови та управління.",
+          "Партнерська заявка, перевірка в Platform, Academy, іспит і сертифікація, коли це потрібно.",
+          "Персональні посилання для продажу, відстеження лідів, огляд комісій і маркетингові матеріали, коли їх активовано після схвалення.",
+          "Умови одноразової комісії за кваліфіковані продажі згідно з партнерською угодою.",
+          "Постійний розвиток продуктів — повідомляйте лише про реалізовані й затверджені можливості."
         ]
       }
     },
     "portalPreview": {
-      "title": "Partner workspace (illustrative)",
-      "subtitle": "Illustrative preview of a partner workspace — not a live data view. Actual tools appear after approval and access.",
+      "title": "Партнерський робочий простір (ілюстрація)",
+      "subtitle": "Лише ілюстрація — не реальні дані партнера. Фактичні Academy, посилання для продажу, ліди, комісії та матеріали з'являться після схвалення й надання доступу.",
       "tabs": {
-        "leads": "Leads",
-        "commissions": "Commissions",
-        "certification": "Certification",
-        "resources": "Resources"
+        "leads": "Ліди",
+        "commissions": "Комісії",
+        "certification": "Сертифікація",
+        "resources": "Ресурси"
       },
-      "previewNote": "Illustrative demo only — sample values are not live metrics.",
+      "previewNote": "Ілюстрація — лише приклади підписів. Не реальні показники й не дані клієнтів.",
       "leads": {
-        "heading": "Lead pipeline",
+        "heading": "Воронка лідів",
         "rows": [
           {
-            "label": "New inquiries",
-            "value": "Sample view"
+            "label": "Нові запити",
+            "value": "Ілюстрація"
           },
           {
-            "label": "In review",
-            "value": "Sample view"
+            "label": "На розгляді",
+            "value": "Ілюстрація"
           },
           {
-            "label": "Qualified",
-            "value": "Sample view"
+            "label": "Кваліфіковані",
+            "value": "Ілюстрація"
           },
           {
-            "label": "Attributed customers",
-            "value": "Sample view"
+            "label": "Закріплені клієнти",
+            "value": "Ілюстрація"
           }
         ]
       },
       "commissions": {
-        "heading": "Commission overview",
+        "heading": "Огляд комісій",
         "rows": [
           {
-            "label": "Active customers",
-            "value": "Tracked in portal"
+            "label": "Кваліфіковані продажі",
+            "value": "Відстежуються після схвалення"
           },
           {
-            "label": "Pending commissions",
-            "value": "Tracked in portal"
+            "label": "Зароблені комісії",
+            "value": "Після виконання правил кваліфікації"
           },
           {
-            "label": "Payout status",
-            "value": "Visible after certification"
+            "label": "Статус виплати",
+            "value": "Вручну згідно з угодою"
           },
           {
-            "label": "Attribution rules",
-            "value": "Rules shown in Growth Partner portal"
+            "label": "Коригування",
+            "value": "Повернення коштів / chargeback з історією"
           }
         ]
       },
       "certification": {
-        "heading": "Certification progress",
+        "heading": "Прогрес сертифікації",
         "modules": [
           {
-            "name": "Buddy Web fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Основи затверджених продуктів",
+            "status": "Обов'язково, коли пропонується"
           },
           {
-            "name": "Buddy Business fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Модулі Academy та іспит",
+            "status": "Обов'язково, коли пропонується"
           },
           {
-            "name": "Responsible selling & security basics",
-            "status": "Required when offered"
+            "name": "Відповідальні продажі та основи безпеки",
+            "status": "Обов'язково, коли пропонується"
           },
           {
-            "name": "Customer positioning",
-            "status": "Required when offered"
+            "name": "Посилання для продажу та матеріали",
+            "status": "Після сертифікації"
           }
         ]
       },
       "resources": {
-        "heading": "Partner resources",
+        "heading": "Ресурси партнера",
         "items": [
-          "Product overview for Buddy Web",
-          "Product overview for Buddy Business",
-          "Partner onboarding materials (when available)",
-          "Knowledge Center",
-          "Brand guidelines",
-          "Partner agreement overview"
+          "Огляди затверджених продуктів із каталогу Growth Partner",
+          "Модулі Academy та іспит (коли пропонується)",
+          "Персональні посилання для продажу після сертифікації",
+          "Маркетингові матеріали (коли опубліковано для партнерів)",
+          "Огляд комісій у партнерському робочому просторі",
+          "Огляд партнерської угоди"
         ]
-      }
+      },
+      "chromeLabel": "Робочий простір Growth Partner (ілюстрація)"
     },
     "journey": {
-      "title": "How partnership works",
+      "title": "Як працює партнерство",
       "steps": [
         {
-          "title": "Apply",
-          "description": "Submit company or sole proprietorship details in the guided application on this page."
+          "title": "Заявка",
+          "description": "Надішліть дані компанії або ФОП у покроковій заявці на цій сторінці."
         },
         {
-          "title": "Review",
-          "description": "Aipify reviews your application against current partner requirements."
+          "title": "Перевірка",
+          "description": "Aipify перевіряє вашу заявку в Platform Admin відповідно до чинних партнерських вимог."
         },
         {
-          "title": "Onboarding",
-          "description": "Complete required onboarding for Buddy Web, Buddy Business, security basics, and responsible selling when those modules are offered."
+          "title": "Academy",
+          "description": "Пройдіть обов'язкові модулі Academy, іспит і сертифікацію для затверджених продуктів, які ви представлятимете."
         },
         {
-          "title": "Approval",
-          "description": "Selling rights follow successful review and any required onboarding — not before."
+          "title": "Схвалення",
+          "description": "Права на продаж надаються після успішної перевірки та сертифікації — не раніше. Ця заявка не створює платної клієнтської ліцензії."
         },
         {
-          "title": "Represent",
-          "description": "Present approved Aipify products under the partner agreement."
+          "title": "Представлення",
+          "description": "Представляйте лише продукти з каталогу Core, затверджені для Growth Partners, використовуючи персональні посилання для продажу та затверджені матеріали."
         },
         {
-          "title": "Earn",
-          "description": "Commission on eligible sales follows the current partner agreement. Income is not guaranteed."
+          "title": "Заробіток",
+          "description": "Одноразова комісія за кваліфіковані продажі. Без комісії за поновлення. Дохід не гарантується. Виплата здійснюється вручну згідно з партнерською угодою."
         }
       ]
     },
     "certification": {
-      "title": "Training and onboarding",
-      "intro": "Partners should understand Buddy Web, Buddy Business, basic security, and responsible selling before representing Aipify. Exact modules follow what Aipify currently offers in partner onboarding.",
+      "title": "Навчання та онбординг",
+      "intro": "Партнери проходять модулі Academy, іспит і сертифікацію, коли це потрібно, перш ніж представляти затверджені продукти Growth Partner. Точний перелік модулів залежить від того, що Aipify пропонує на цей момент.",
       "topics": [
-        "Buddy Web",
-        "Buddy Business",
-        "Security basics",
-        "Responsible selling",
-        "Source-based answers",
-        "Customer positioning"
+        "Затверджені продукти каталогу",
+        "Модулі Academy та іспит",
+        "Сертифікат до отримання прав на продаж",
+        "Персональні посилання для продажу",
+        "Ліди та огляд комісій",
+        "Маркетингові матеріали",
+        "Основи безпеки",
+        "Відповідальні продажі"
       ],
-      "note": "Onboarding covers Aipify product positioning. It does not imply public, government, or independent professional authorization. Planned add-ons such as Design Studio or AI Translator are not available to sell as live products until released."
+      "note": "Онбординг охоплює позиціонування лише затверджених, реалізованих продуктів. Заплановані або неоперативні функції не можна продавати як доступні. Сертифікація не означає публічної, державної чи незалежної професійної авторизації."
     },
     "commission": {
-      "title": "Commission and attribution",
-      "intro": "Commission, earning, and payout follow the current partner agreement and approved registrations — without promised fixed rates on this page.",
-      "lifecycleTitle": "Commission lifecycle",
-      "lifecycleStages": [
-        "Customer attribution to your partner account",
-        "Qualification against rules shown in the Growth Partner portal",
-        "Active subscription and customer status",
-        "Commission accrual per terms shown in the Growth Partner portal",
-        "Payout review and approval",
-        "Payout to your registered business"
+      "title": "Комісія та атрибуція",
+      "intro": "Комісія є одноразовою за кваліфікований продаж. Ставки можуть бути фіксованою сумою або відсотком, коли продукт так налаштовано в Core. Відсоток застосовується до фактично сплаченої суми нетто без ПДВ після знижок. На цій сторінці не публікуються конкретні ставки.",
+      "rulesTitle": "Як працює комісія",
+      "rules": [
+        "Одноразова комісія за кваліфікований продаж — без комісії за поновлення.",
+        "Фіксована сума або відсоток, коли продукт так налаштовано в Core.",
+        "Відсоток від фактично сплаченої суми нетто без ПДВ після знижок.",
+        "Місячні плани: реєструються під час продажу; нараховуються після другого успішно оплаченого періоду.",
+        "Річні плани: нараховуються після першого підтвердженого річного платежу.",
+        "Разові покупки: нараховуються після підтвердженої оплати, якщо продаж кваліфікується.",
+        "Повернення коштів і chargeback коригують статус комісії; історія зберігається.",
+        "Виплата здійснюється вручну згідно з чинною партнерською угодою — не автоматично."
       ],
-      "exampleTitle": "Example commission view",
+      "lifecycleTitle": "Від продажу до виплати",
+      "lifecycleStages": [
+        "Клієнта закріплено за вашим партнерським обліковим записом",
+        "Продаж зареєстровано за правилами кваліфікації",
+        "Комісію нараховано, коли виконано правила оплати",
+        "Статус скориговано у разі повернення коштів або chargeback",
+        "Ручний перегляд виплати згідно з партнерською угодою",
+        "Виплата на ваш зареєстрований бізнес"
+      ],
+      "exampleTitle": "Що ви бачите в партнерському робочому просторі",
       "exampleRows": [
         {
-          "label": "Attribution status",
-          "value": "Visible in portal"
+          "label": "Статус атрибуції",
+          "value": "Видно після схвалення"
         },
         {
-          "label": "Commission basis",
-          "value": "Rules shown in Growth Partner portal"
+          "label": "Основа комісії",
+          "value": "За конфігурацією продукту в Core"
         },
         {
-          "label": "Payout period",
-          "value": "Per partner terms"
+          "label": "Правила нарахування",
+          "value": "Місячні / річні / разові, як описано вище"
         },
         {
-          "label": "History & audit",
-          "value": "Full trail in portal"
+          "label": "Виплата",
+          "value": "Вручну — не автоматично"
         }
       ],
-      "disclaimer": "No guaranteed income or fixed commission rates on this page. Earnings depend on your activity, eligible sales, and the current partner agreement."
+      "disclaimer": "Дохід не гарантується. Точні суми залежать від конфігурації продукту та чинної партнерської угоди. Неперевірені юридичні твердження чи твердження про виплати тут не публікуються як остаточні."
     },
     "requirements": {
-      "title": "Requirements",
+      "title": "Вимоги",
       "cards": [
         {
-          "title": "Registered company or sole proprietorship",
-          "body": "Apply as a company or sole proprietorship (ENK) with valid business registration details for your jurisdiction."
+          "title": "Зареєстрована компанія або ФОП",
+          "body": "Подавайте заявку як компанія або ФОП із чинними реєстраційними даними для вашої юрисдикції."
         },
         {
-          "title": "Certification required",
-          "body": "Complete Aipify training and certification before active selling rights are granted."
+          "title": "Потрібна сертифікація",
+          "body": "Пройдіть навчання й сертифікацію Aipify до надання активних прав на продаж."
         },
         {
-          "title": "Professional conduct",
-          "body": "Represent Aipify Group AS professionally and follow brand and governance guidelines."
+          "title": "Професійна поведінка",
+          "body": "Професійно представляйте Aipify Group AS і дотримуйтеся настанов щодо бренду та управління."
         },
         {
-          "title": "Transparent reporting",
-          "body": "Maintain accurate records for your independent business tax and reporting obligations."
+          "title": "Прозора звітність",
+          "body": "Ведіть точні записи для виконання податкових і звітних зобов'язань вашого незалежного бізнесу."
         }
       ],
-      "checklistTitle": "Before you apply",
+      "checklistTitle": "Перед поданням заявки",
       "checklistItems": [
-        "Company or sole proprietorship with valid registration details",
-        "Understanding that approval is required before selling",
-        "Commitment to accurate information and professional representation",
-        "Acceptance of Growth Partner Terms & Conditions"
+        "Компанія або ФОП із чинними реєстраційними даними",
+        "Розуміння того, що перед продажем потрібне схвалення",
+        "Зобов'язання надавати точну інформацію та професійно представляти",
+        "Згода з Умовами Growth Partner"
       ],
-      "copy": "Valid registration and approval are required before selling rights. Aipify does not guarantee income — earnings depend on your activity and the partner agreement."
+      "copy": "Чинна реєстрація та схвалення потрібні до надання прав на продаж. Aipify не гарантує доходу — заробіток залежить від вашої активності та партнерської угоди."
     },
     "businessModel": {
-      "title": "Independent business model",
-      "intro": "Growth Partners are independent registered businesses that apply for partnership and may sell approved Aipify products against agreed commission.",
+      "title": "Незалежна бізнес-модель",
+      "intro": "Growth Partners — це незалежні зареєстровані підприємства, які подають заявку на партнерство й можуть представляти продукти, опубліковані й затверджені для Growth Partners у центральному каталозі Core, за погоджену одноразову комісію.",
       "columns": [
         {
-          "title": "Partner responsibilities",
+          "title": "Відповідальність партнера",
           "items": [
-            "Lead generation and customer relationships",
-            "Onboarding and implementation services",
-            "Local business operations and compliance",
-            "Tax and reporting for your company"
+            "Генерація лідів і стосунки з клієнтами",
+            "Послуги з онбордингу та впровадження",
+            "Локальна операційна діяльність і дотримання вимог",
+            "Податки та звітність вашого бізнесу"
           ]
         },
         {
-          "title": "Aipify responsibilities",
+          "title": "Відповідальність Aipify",
           "items": [
-            "Buddy Web and Buddy Business product delivery",
-            "Core platform development and governance",
-            "Partner application and agreement process",
-            "Commission terms under the partner agreement"
+            "Постачання затверджених продуктів каталогу",
+            "Розвиток платформи Core та управління нею",
+            "Процес партнерської заявки, Academy та угоди",
+            "Умови одноразової комісії згідно з партнерською угодою"
           ]
         },
         {
-          "title": "Customer ownership",
+          "title": "Власність на клієнтів",
           "items": [
-            "Customer accounts are administered on the Aipify Platform under platform terms",
-            "Partners receive attribution and commission per the partner agreement",
-            "Partners do not independently own customer platform accounts",
-            "Commercial details follow the signed partner agreement"
+            "Облікові записи клієнтів адмініструються на Aipify Platform згідно з умовами платформи",
+            "Партнери отримують атрибуцію та комісію згідно з партнерською угодою",
+            "Партнери не володіють самостійно клієнтськими обліковими записами на платформі",
+            "Комерційні деталі визначає підписана партнерська угода"
           ]
         }
       ]
     },
     "faq": {
-      "title": "Frequently asked questions",
+      "title": "Часті запитання",
       "items": [
         {
-          "question": "What is an Aipify Growth Partner?",
-          "answer": "A registered company or sole proprietorship that applies to present Buddy Web and Buddy Business and earn commission on eligible sales under the partner agreement — not a simple affiliate link program."
+          "question": "Хто такий Aipify Growth Partner?",
+          "answer": "Зареєстрована компанія або ФОП, яка подає заявку на представлення продуктів, затверджених для Growth Partners у каталозі Core, та отримання одноразової комісії за кваліфіковані продажі згідно з партнерською угодою — це не проста програма афілійованих посилань."
         },
         {
-          "question": "Is this an affiliate or referral program?",
-          "answer": "No. Growth Partners operate registered businesses, complete required review/onboarding, and build longer-term customer relationships under partner terms."
+          "question": "Це партнерська програма з посиланнями чи програма рекомендацій?",
+          "answer": "Ні. Growth Partners ведуть зареєстровані підприємства, проходять обов'язкову перевірку та сертифікацію й будують довгострокові стосунки з клієнтами на партнерських умовах."
         },
         {
-          "question": "What are the requirements to apply?",
-          "answer": "Provide accurate registration details for a company or sole proprietorship, accept the Growth Partner Terms, and complete review before any selling rights."
+          "question": "Які вимоги для подання заявки?",
+          "answer": "Надайте точні реєстраційні дані компанії або ФОП, погодьтеся з Умовами Growth Partner і пройдіть перевірку та, за потреби, сертифікацію Academy до надання прав на продаж."
         },
         {
-          "question": "Which products can I present?",
-          "answer": "Primary products are Buddy Web and Buddy Business, with Aipify Core as the shared engine. Do not present planned add-ons as available unless released."
+          "question": "Які продукти я можу представляти?",
+          "answer": "Лише продукти, опубліковані й затверджені для Aipify Growth Partners у центральному каталозі Core. Не представляйте нереалізовані чи неоперативні функції як доступні."
         },
         {
-          "question": "When can I start selling?",
-          "answer": "Selling rights follow application review and any required onboarding. Until then, you should not represent Aipify as an approved active seller."
+          "question": "Коли я можу почати продавати?",
+          "answer": "Права на продаж надаються після перевірки заявки та, за потреби, сертифікації. До цього моменту не слід виступати як затверджений активний продавець Aipify. Ця заявка не створює платної клієнтської ліцензії."
         },
         {
-          "question": "How are commissions handled?",
-          "answer": "Commission, earning, and payout follow the current partner agreement and approved registrations. This page does not publish rates or payout schedules."
+          "question": "Як нараховується комісія?",
+          "answer": "Одноразова комісія за кваліфікований продаж. Фіксована сума або відсоток залежно від конфігурації продукту; відсотки застосовуються до суми нетто без ПДВ після знижок. Правила нарахування для місячних, річних і разових покупок описано вище. Без комісії за поновлення. Виплата вручну. Повернення коштів і chargeback коригують статус із збереженням історії."
         },
         {
-          "question": "Do I own the customers I bring?",
-          "answer": "Customer accounts are administered on the Aipify Platform. Partners receive attribution and commission according to the partner agreement."
+          "question": "Чи належать мені клієнти, яких я приводжу?",
+          "answer": "Облікові записи клієнтів адмініструються на Aipify Platform. Партнери отримують атрибуцію та комісію згідно з партнерською угодою."
         },
         {
-          "question": "What support does Aipify provide?",
-          "answer": "Aipify надає продуктову підтримку та супровід партнерського процесу через Contact support. Конкретні інструменти порталу залежать від того, що увімкнено після схвалення."
+          "question": "Яку підтримку надає Aipify?",
+          "answer": "Поради від Partner Success Team через звернення до підтримки. Academy, посилання для продажу, ліди, огляд комісій і матеріали залежать від того, що активовано після схвалення."
         },
         {
-          "question": "Can sole proprietorships (ENK) apply?",
-          "answer": "Yes. Companies and sole proprietorships may apply when they meet registration and partner requirements."
+          "question": "Чи можуть подавати заявку ФОП?",
+          "answer": "Так. Компанії та ФОП можуть подавати заявку, якщо відповідають реєстраційним і партнерським вимогам."
         },
         {
-          "question": "How do I get started?",
-          "answer": "Complete the application on this page. Aipify reviews your submission and confirms next steps."
+          "question": "Як почати?",
+          "answer": "Заповніть заявку на цій сторінці, використовуючи ідентичність свого облікового запису Aipify. Aipify перевіряє вашу заявку та підтверджує наступні кроки."
         }
       ]
     },
     "finalCta": {
-      "title": "Ready to partner with Aipify?",
-      "subtitle": "Apply as a Growth Partner for Buddy Web and Buddy Business. Commission follows the partner agreement — income is not guaranteed.",
+      "title": "Готові стати партнером Aipify?",
+      "subtitle": "Подайте заявку як Growth Partner для затверджених продуктів каталогу Core. Одноразова комісія визначається партнерською угодою — дохід не гарантується.",
       "primary": "Подати заявку на Growth Partner",
-      "secondary": "Contact support"
+      "secondary": "Звернутися до підтримки"
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
       "teamName": "Partner Success Team",
-      "location": "Bergen, Norway",
+      "location": "Берген, Норвегія",
       "photoPlaceholder": "Partner Success Team",
-      "role": "Growth Partner onboarding",
-      "availability": "Contact for onboarding questions",
-      "contactLabel": "Contact",
+      "role": "Онбординг Growth Partners",
+      "availability": "Звертайтеся з питань онбордингу",
+      "contactLabel": "Контакт",
       "contactPath": "/contact/support",
       "services": [
-        "Growth Partner onboarding questions",
-        "Application guidance",
-        "Partner process assistance",
-        "Product orientation for Web and Bedrift"
+        "Запитання щодо онбордингу Growth Partners",
+        "Допомога із заявкою",
+        "Процес Academy та сертифікації",
+        "Орієнтація щодо затверджених продуктів каталогу"
       ]
     },
     "footerNote": "Aipify Group AS · Берген, Норвегія"

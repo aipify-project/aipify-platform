@@ -1,0 +1,182 @@
+AGENT 4 — AIPIFY_GROWTH_PARTNERS_SALES_PARTNER_FINAL_ACTIVATION_V10
+RESULT (evidence, not COMPLETE)
+
+Worktree: /Users/veltrix/Development/wt-agent4-gp-public-registration-v9-20261129
+Branch: feat/growth-partners-public-registration-v9
+Repo: aipify-project/aipify-platform
+#584: not merged (untouched)
+This file is not SQL/send/flag YES. No protected apply in this job.
+
+-------------------------------------------------------------------------------
+A. PR #619
+-------------------------------------------------------------------------------
+Observed at start: OPEN, MERGEABLE, UNSTABLE. GitHub HEAD 337f90ae5 (later than
+the 4b3c55ec7 named in the V10 brief).
+
+Vercel preview ERROR on both projects (typecheck):
+  TS2352 GrowthPartnerApplicationForm.tsx namedItem RadioNodeList vs HTMLInputElement
+  aipify-platform     dpl_CdLZ7gps2tJoRo5HE8yH2LzX8hPK ERROR  sha 337f90ae5
+  aipify-platform-iz5z dpl_DH79UPAoActHXggGnf9d37pXkDJL ERROR  sha 337f90ae5
+Kompis public-chain freeze: PASS on that failed preview.
+
+Fix in this job: restore draft fields only on HTMLInputElement | HTMLTextAreaElement.
+Isolation SQL candidate prepared (not applied). Contract tests PASS locally.
+
+Merge/LIVE of #619: blocked until new preview READY after this push. Do not claim LIVE.
+
+-------------------------------------------------------------------------------
+B. Growth Partners public page
+-------------------------------------------------------------------------------
+CODE_READY: 7 locales (en/no/sv/da/pl/uk/es) in growthPartnersPageRedesign.
+Kompis Web/Bedrift required in no/sv/da (contract). Contact path /contact/support.
+Commission rules array >= 8 (one-time, net ex VAT, refund/chargeback, manual payout).
+Passwords never written to sessionStorage draft.
+LIVE aipify.ai/growth-partners (pre-#619): title still “Sell Buddy Web and Buddy Business”.
+Empty Continue shows field alerts “This field is required.” Contact support link present.
+V9 catalog/Kompis copy is not LIVE until #619 merges.
+
+-------------------------------------------------------------------------------
+C. Registration chain
+-------------------------------------------------------------------------------
+Route: POST /api/marketing/growth-partner-signup
+  requires supabase.auth.getUser(); 401 without session
+  rpc complete_growth_partner_public_signup(p_payload)
+  redirect_path /app/growth-partner
+  CSP dual-registration 409 -> /partners
+  no tenant_commercial license insert in current RPC (verified pg_get_functiondef)
+
+Production + Staging RPC still UPDATE companies.name/slug when users.company_id
+already exists, and ON CONFLICT can overwrite organization_users.role. That is
+the existing-APP-tenant isolation gap.
+
+Authenticated apply E2E: E2E_BLOCKED (no new Staging users / no Staging login).
+Persistence is not proven by route mapping.
+
+Isolation candidate (NOT APPLIED):
+  FILE=supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql
+  LEDGER_VERSION=20261129191000
+  SHA256=b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37
+  unused on Staging and Production (verified schema_migrations).
+
+-------------------------------------------------------------------------------
+D. V8 branding
+-------------------------------------------------------------------------------
+#614 MERGED 2026-11-29T13:35:24Z merge SHA 2b289b5a5d1cd29f93e7ddd7253c6a1f240f001b
+
+Production deploys for 2b289b5a5 (both READY):
+  aipify-platform      dpl_2nAz2gM6L4S4bY6ouTnXtyMAwN75 READY
+  aipify-platform-iz5z  dpl_Hk4zD4D57NNw41diRbpCRsHDuRGK READY
+Later main SHAs (#616/#617/#618) were BUILDING/QUEUED at check; alias may move.
+
+Staging branding SQL (prior bounded YES, still installed, not reapplied):
+  PROJECT_REF=auedugihkduoaikfusqe
+  FILE SHA 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+  ledger 20261129133754 sales_partner_program_branding_v1_executable_staging
+  table exists, RLS true, row_count 0
+  get_sales_partner_program_branding / upsert_sales_partner_program_branding exist
+  Authenticated get/upsert + IDOR: E2E_BLOCKED (no Staging login)
+  Writer SALES_PARTNER_BRANDING_WRITES_ACTIVATED = false (code)
+
+Production branding:
+  sales_partner_program_branding = null
+  get/upsert = false
+  NOT APPLIED (no Production YES in this file)
+
+-------------------------------------------------------------------------------
+E. Attribution
+-------------------------------------------------------------------------------
+FILE=supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+CONTENT_SHA256=006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc
+LEDGER 20261129180000 unused Staging + Production.
+20261129000000 used on Production by implementation_blueprint_phase108 — do not use.
+SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED = false
+AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED = false
+NOT APPLIED.
+
+-------------------------------------------------------------------------------
+F. Marketing materials
+-------------------------------------------------------------------------------
+Production ledger LIVE (SKIP reapply):
+  20261129002137 marketing_materials_complete_master_v2
+  20261129002438 marketing_materials_storage_executable_v1
+Staging installed under 20261128224121 / 20261128224304 — do not reapply.
+Gates false:
+  MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES
+  MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+No unauthorized Production testwrites.
+
+-------------------------------------------------------------------------------
+G. Email / legal
+-------------------------------------------------------------------------------
+Core outbox mappings exist in lib/sales-partner-commercial-product/email-engine.ts
+commission_paid requires settlement evidence in code.
+SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED = false
+SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED = false
+Exact owner recipient still missing. No send.
+Legal pages remain drafts (no legal YES).
+
+-------------------------------------------------------------------------------
+Status per function
+-------------------------------------------------------------------------------
+#619 public GP page + i18n          CODE_READY; preview was ERROR; fix pushed; not LIVE
+GP signup API                       INTEGRATION_READY (auth RPC); E2E_BLOCKED
+Existing APP isolation SQL          CODE_READY candidate; not LIVE
+Staging branding schema             INTEGRATION_READY (objects exist); writers closed
+Staging branding authenticated RPC  E2E_BLOCKED
+Production branding SQL             not installed
+Branding writers                    fail-closed
+Attribution persistence             candidate only
+MM schema Production                LIVE schema; writers/embed closed
+Email send                          fail-closed
+Legal                               draft
+
+NOT claimed: OPERATIONAL, E2E_VERIFIED, COMPLETE.
+
+-------------------------------------------------------------------------------
+Exact next YES (copy verbatim; this V10 file is not YES)
+-------------------------------------------------------------------------------
+
+1) Production branding SQL (after this Staging proof; same file/SHA)
+AIPIFY.SALES_PARTNER.COMMERCIAL.BRANDING.SQL.APPLY.YES
+ENV=production
+PROJECT_REF=qbcqoixhrvhnuwphefvw
+FILE=docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+SHA256=87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+
+2) Branding writer (per env, after authenticated get/upsert + IDOR proof)
+AIPIFY.SALES_PARTNER.COMMERCIAL.BRANDING.WRITES.YES
+ENV=staging
+then separate ENV=production
+SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true
+Do not flip a global flag that also opens Production.
+
+3) Existing APP tenant isolation (optional, recommended before public apply E2E)
+AIPIFY.GROWTH_PARTNER.EXISTING_APP_TENANT.ISOLATION.SQL.APPLY.YES
+ENV=staging
+PROJECT_REF=auedugihkduoaikfusqe
+FILE=supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql
+LEDGER_VERSION=20261129191000
+SHA256=b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37
+Then Production same file/SHA after Staging proof.
+
+4) Attribution Staging then Production
+AIPIFY.SALES_PARTNER.PRODUCT_OF_AIPIFY.ATTRIBUTION.PERSISTENCE.YES
+ENV=staging
+PROJECT_REF=auedugihkduoaikfusqe
+FILE=supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+LEDGER_VERSION=20261129180000
+CONTENT_SHA256=006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc
+Then separate Production YES. Separate:
+AIPIFY.PRODUCT_ATTRIBUTION.CLICK.PERSISTENCE.YES
+→ AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED
+
+5) Email: exact recipient still required, then
+AIPIFY.SALES_PARTNER.EMAIL.STAGING.SEND.YES (named address + transport-accept)
+then Production send YES after proof. No mass-send.
+
+6) MM Production writers / storage / public embed — separate YES each.
+7) Legal draft removal — owner legal YES.
+
+Owner actions still required for 1–7. Ordinary #619 merge proceeds when previews READY.
+
+END OF RESULT.
