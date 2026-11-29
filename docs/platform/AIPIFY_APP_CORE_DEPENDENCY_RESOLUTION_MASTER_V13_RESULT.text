@@ -1,0 +1,23 @@
+AIPIFY_APP_CORE_DEPENDENCY_RESOLUTION_MASTER_V13 — RESULT
+
+Status: CODE_READY prerequisite + ordered YES. Not OPERATIONAL/E2E/COMPLETE. No SQL applied.
+
+Baseline origin/main: 29464bc43. V11 6d9855251 · V12 c9afcf1bb preserved.
+
+Phase A: Staging missing audit logs, team_invitations, MTA/IRP require helpers, team RPCs.
+Candidate: staging_bedrift_identity_team_prerequisite_v13.sql
+SHA256 b5e9637dc2caeaec6f6a1f0992dc7562e9a31e5f28492f2bf8f49c2689a37999
+Decisions: AIPIFY_APP_CORE_DEPENDENCY_RESOLUTION_MASTER_V13_YES_DECISIONS.md
+
+Phase B: blocked until Decision 1. Member-status/restore SHAs unchanged.
+Phase C: Appearance snapshot/grants prepared, not applied. WRITER/PUBLISH false.
+Phase D: Design Studio 10 themes, entitlement-gated, no price invent.
+Phase E: Integrations handoff/test/remove; Stripe/Canva hidden.
+Phase F: Purchase fail-closed. Visitor FAQ search already exact-one on Staging+Production.
+Phase G: No E2E (no Staging login).
+
+Skill: CODE_READY yes · INTEGRATION_READY no · LIVE after PR · OPERATIONAL no · E2E no · COMPLETE no
+
+Owner: Decision 1 Staging YES → 2 → 3 → Appearance → Production after proof.
+
+STOP.
