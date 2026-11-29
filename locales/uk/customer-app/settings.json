@@ -127,8 +127,8 @@
         }
       },
       "billingSubscription": {
-        "title": "Оплата",
-        "description": "Переглядайте підписку та комерційний статус.",
+        "title": "Підписка та рахунки",
+        "description": "Переглядайте підписку, рахунки та комерційний статус.",
         "links": {
           "billing": {
             "href": "/app/settings/billing",
@@ -141,18 +141,28 @@
         "description": "Підключені системи, які використовує організація.",
         "links": {
           "connectedApps": {
-            "href": "/app/platform/integrations/connected",
+            "href": "/app/platform/integrations",
             "label": "Підключені додатки"
           }
         }
       },
       "developerAccess": {
-        "title": "Розробник",
-        "description": "Токени встановлення та діагностика розробника для робочого простору.",
+        "title": "Розширені налаштування",
+        "description": "Ключі встановлення, статус домену та діагностика для авторизованих ролей.",
         "links": {
           "developer": {
             "href": "/app/settings/developer",
             "label": "Налаштування розробника"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Конфіденційність",
+        "description": "Як Aipify обробляє дані організації та довіру до ліцензії.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Довіра та ліцензія"
           }
         }
       }
@@ -205,7 +215,28 @@
         "trialing": "Пробний період",
         "cancelled": "Скасовано"
       }
-    }
+    },
+    "saveError": "Не вдалося зберегти налаштування. Спробуйте ще раз.",
+    "loadFailed": "Не вдалося завантажити налаштування. Спробуйте ще раз.",
+    "timezone": "Часовий пояс",
+    "timezoneHint": "Привітання та брифінги використовують ваш місцевий часовий пояс.",
+    "sections": {
+      "notifications": "Рівні сповіщень",
+      "presence": "Присутність Companion",
+      "quietHours": "Тихі періоди",
+      "executiveBriefing": "Виконавчий брифінг",
+      "desktop": "Desktop Companion",
+      "developer": "Розробник",
+      "updates": "Оновлення",
+      "learning": "Навчання"
+    },
+    "accountPreferences": {
+      "languageSection": "Мова",
+      "languageHint": "Мова клієнтської панелі. Зміна синхронізується з верхньою панеллю."
+    },
+    "save": "Зберегти",
+    "saved": "Збережено",
+    "homeBreadcrumb": "Робочий простір"
   },
   "expertiseOperations": {
     "title": "Expertise Center",
@@ -1378,5 +1409,106 @@
     "searchResults": "Результати пошуку",
     "loadError": "Не вдалося завантажити Центр документів. Спробуйте ще раз.",
     "retry": "Спробувати знову"
+  },
+  "securityCompliance": {
+    "title": "Безпека та відповідність",
+    "subtitle": "Політики, керування даними, запити про конфіденційність і інциденти безпеки.",
+    "principle": "Before Aipify acts, it asks: Am I allowed to do this?",
+    "privacyNote": "Raw secrets are never stored in normal database tables. Audit logs are retained per policy.",
+    "loading": "Verifying security posture…",
+    "open": "Open Security",
+    "openIncidents": "open incidents",
+    "criticalIncidents": "critical",
+    "emergencyStopActive": "Emergency Stop is active — new actions are blocked",
+    "incidents": "Incidents",
+    "secrets": "Secrets",
+    "policies": "Access policies",
+    "compliance": "Compliance",
+    "dataGovernance": "Data governance",
+    "recentDecisions": "Recent policy decisions",
+    "noDecisions": "No policy decisions yet.",
+    "back": "Back to Security",
+    "backCompliance": "Back to Compliance",
+    "incidentsTitle": "Security incidents",
+    "incidentsSubtitle": "Track and resolve security events across your tenant.",
+    "noIncidents": "No security incidents recorded.",
+    "resolve": "Resolve",
+    "secretsTitle": "Secrets & credentials",
+    "secretsSubtitle": "Secret references only — raw values are stored in approved vault.",
+    "noSecrets": "No secret references registered.",
+    "noRawSecrets": "Raw secret values are never shown after creation. Only references are stored.",
+    "rotate": "Rotate",
+    "revoke": "Revoke",
+    "policiesTitle": "Access policies",
+    "policiesSubtitle": "Role-based access rules evaluated by the Policy Engine.",
+    "testPolicy": "Test policy evaluation",
+    "requiresApproval": "Requires approval",
+    "complianceTitle": "Compliance",
+    "complianceSubtitle": "GDPR toolkit, retention policies, and compliance reports.",
+    "privacyRequests": "Privacy requests",
+    "reports": "Reports",
+    "securityLink": "Security",
+    "privacyPending": "Pending privacy requests",
+    "retentionPolicies": "Retention policies",
+    "deploymentMode": "Deployment mode",
+    "generateReport": "Generate security posture report",
+    "applyRetention": "Apply retention policies",
+    "privacyTitle": "Privacy requests",
+    "privacySubtitle": "Export, deletion, and anonymization requests (GDPR-style).",
+    "createRequest": "Create privacy request",
+    "export": "Export data",
+    "delete": "Delete data",
+    "anonymize": "Anonymize data",
+    "emailPlaceholder": "Subject email",
+    "submit": "Submit request",
+    "noRequests": "No privacy requests yet.",
+    "governanceTitle": "Data governance",
+    "governanceSubtitle": "Data classifications, residency, and retention overview.",
+    "classifications": "Data classifications",
+    "retention": "Retention policies",
+    "cloudSync": "Cloud sync",
+    "redaction": "Redaction",
+    "yes": "Yes",
+    "no": "No",
+    "days": "days",
+    "reportsTitle": "Compliance reports",
+    "reportsSubtitle": "Generate structured compliance and security reports.",
+    "generate": "Generate",
+    "noReports": "No reports generated yet.",
+    "emptyTitle": "Огляд безпеки недоступний",
+    "emptyBody": "Aipify не зміг завантажити стан безпеки для цього робочого простору. Перевірте доступ або перейдіть до підтвердження входу.",
+    "loadError": "Під час завантаження статусу безпеки сталася неочікувана помилка. Спробуйте ще раз.",
+    "retry": "Спробувати ще раз",
+    "backToSettings": "Назад до Налаштувань",
+    "secretsExpiring": "облікові дані, що потребують уваги",
+    "accessDeniedTitle": "Доступ обмежено",
+    "accessDeniedBody": "У вас немає дозволу переглядати безпеку та відповідність для цього робочого простору. Попросіть власника або адміністратора надати доступ.",
+    "loadErrorTitle": "Не вдалося завантажити огляд безпеки",
+    "loadErrorBody": "Під час завантаження стану безпеки сталася неочікувана помилка. Спробуйте ще раз.",
+    "openSecurityOverview": "Відкрити огляд безпеки"
+  },
+  "securityHub": {
+    "title": "Безпека",
+    "subtitle": "Керуйте підтвердженням входу, відновленням і захистом облікового запису для робочого простору.",
+    "comingSoon": "Незабаром",
+    "planned": "Заплановано",
+    "breadcrumbSettings": "Налаштування",
+    "items": {
+      "signInVerification": {
+        "title": "Підтвердження входу",
+        "description": "Захистіть доступ підтвердженням у застосунку автентифікації.",
+        "status": "Доступно"
+      },
+      "recoveryMethods": {
+        "title": "Методи відновлення",
+        "description": "Керуйте кодами відновлення та запасними варіантами входу.",
+        "status": "Доступно"
+      },
+      "loginActivity": {
+        "title": "Активність входу",
+        "description": "Переглядайте події безпеки та активність входу в центрі безпеки.",
+        "status": "Доступно"
+      }
+    }
   }
 }

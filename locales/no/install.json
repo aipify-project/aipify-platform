@@ -121,7 +121,8 @@
       "securityRules": "Tokensikkerhet",
       "installations": "Installasjoner",
       "noInstallations": "Ingen installasjoner ennå. Start fra Koble til Aipify.",
-      "tokenMasked": "Token skjult · roter for å vise ny token"
+      "tokenMasked": "Token skjult · roter for å vise ny token",
+      "rotateConfirm": "Rotering erstatter den nåværende installasjonsnøkkelen. Eksisterende installasjoner som bruker den gamle nøkkelen slutter å virke til de oppdateres. Fortsette?"
     }
   }
 }

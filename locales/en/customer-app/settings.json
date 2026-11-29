@@ -5,7 +5,7 @@
     "sections": {
       "notifications": "Notification levels",
       "presence": "Companion presence",
-      "quietHours": "Quiet hours",
+      "quietHours": "Quiet periods",
       "executiveBriefing": "Executive briefing",
       "desktop": "Desktop Companion",
       "developer": "Developer",
@@ -167,11 +167,11 @@
       "companionRepliesHint": "Receive alerts when Aipify has a Companion reply ready for you.",
       "approvalsCritical": "Approvals and critical events",
       "approvalsCriticalHint": "Include approval requests and critical operational alerts in your feed.",
-      "quietHoursEnabled": "Quiet hours",
+      "quietHoursEnabled": "Quiet periods",
       "quietHoursEnabledHint": "Suppress notification sound outside the hours you choose.",
       "quietHoursActiveRange": "Active quiet hours: {range}",
-      "quietHoursStart": "Quiet hours start",
-      "quietHoursEnd": "Quiet hours end",
+      "quietHoursStart": "Quiet periods start",
+      "quietHoursEnd": "Quiet periods end",
       "testSound": "Test sound",
       "testSoundHint": "Uses the same chime as live notifications. Does not create a notification.",
       "activeOrganization": "Active organization: {name}",
@@ -195,7 +195,7 @@
       "status": {
         "active": "Sound active",
         "disabled": "Sound disabled",
-        "quietHours": "Quiet hours active",
+        "quietHours": "Quiet periods active",
         "browserBlocked": "Browser blocked sound",
         "needsInteraction": "Sound ready after you interact with the page"
       },
@@ -205,7 +205,7 @@
         "fileError": "❌ Sound file could not be loaded.",
         "incomplete": "❌ Playback started but did not finish.",
         "disabled": "🔒 Notification sound is turned off.",
-        "quietHours": "⏳ Quiet hours are active."
+        "quietHours": "Quiet periods are active."
       },
       "manageFromDrawer": "Manage notification settings"
     },
@@ -462,8 +462,8 @@
         }
       },
       "billingSubscription": {
-        "title": "Billing",
-        "description": "Review your subscription and commercial status.",
+        "title": "Subscription and billing",
+        "description": "Review your subscription, invoices, and commercial status.",
         "links": {
           "billing": {
             "href": "/app/settings/billing",
@@ -476,18 +476,28 @@
         "description": "Connected systems used by your organization.",
         "links": {
           "connectedApps": {
-            "href": "/app/platform/integrations/connected",
+            "href": "/app/platform/integrations",
             "label": "Connected apps"
           }
         }
       },
       "developerAccess": {
-        "title": "Developer",
-        "description": "Installation tokens and developer diagnostics for your workspace.",
+        "title": "Advanced settings",
+        "description": "Installation keys, domain status, and diagnostics for authorized roles.",
         "links": {
           "developer": {
             "href": "/app/settings/developer",
             "label": "Developer settings"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "How Aipify handles your organization’s data and license trust.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Trust and license"
           }
         }
       }
@@ -540,7 +550,10 @@
         "trialing": "Trial",
         "cancelled": "Cancelled"
       }
-    }
+    },
+    "saveError": "Could not save preferences. Please try again.",
+    "loadFailed": "Could not load preferences. Please try again.",
+    "homeBreadcrumb": "Workspace"
   },
   "paymentProviders": {
     "title": "Payment Infrastructure",
@@ -1207,7 +1220,18 @@
     "reportsTitle": "Compliance reports",
     "reportsSubtitle": "Generate structured compliance and security reports.",
     "generate": "Generate",
-    "noReports": "No reports generated yet."
+    "noReports": "No reports generated yet.",
+    "emptyTitle": "Security overview unavailable",
+    "emptyBody": "Aipify could not load security status for this workspace. Check your access or try Sign-in verification instead.",
+    "loadError": "Something unexpected happened while loading security status. Please try again.",
+    "retry": "Try again",
+    "backToSettings": "Back to Settings",
+    "secretsExpiring": "credentials needing attention",
+    "accessDeniedTitle": "Access restricted",
+    "accessDeniedBody": "You do not have permission to view security and compliance for this workspace. Ask an owner or administrator for access.",
+    "loadErrorTitle": "Could not load security overview",
+    "loadErrorBody": "Something unexpected happened while loading security status. Please try again.",
+    "openSecurityOverview": "Open security overview"
   },
   "enterpriseDeployment": {
     "title": "Enterprise Deployment",
@@ -1721,31 +1745,20 @@
   },
   "securityHub": {
     "title": "Security",
-    "subtitle": "Manage sign-in verification, sessions, devices, and account protection for your workspace.",
+    "subtitle": "Manage sign-in verification, recovery methods, and account protection for your workspace.",
     "comingSoon": "Coming soon",
     "planned": "Planned",
+    "breadcrumbSettings": "Settings",
     "items": {
       "signInVerification": {
         "title": "Sign-in verification",
-        "description": "Protect administrative access with authenticator-based verification.",
+        "description": "Protect access with authenticator-based verification.",
         "status": "Available"
-      },
-      "sessionManagement": {
-        "title": "Session management",
-        "description": "Review active sessions and sign out remotely when needed."
-      },
-      "deviceHistory": {
-        "title": "Device history",
-        "description": "See trusted devices that have accessed this workspace."
       },
       "recoveryMethods": {
         "title": "Recovery methods",
         "description": "Manage recovery codes and backup sign-in options.",
         "status": "Available"
-      },
-      "passkeys": {
-        "title": "Passkeys",
-        "description": "Future support for passwordless enterprise sign-in."
       },
       "loginActivity": {
         "title": "Login activity",
@@ -4252,7 +4265,7 @@
     "noChannels": "No external channels yet",
     "emptyHint": "Connect a mobile API or webhook to deliver notifications through your existing systems.",
     "rateLimits": "Rate limits",
-    "quietHours": "Quiet hours",
+    "quietHours": "Quiet periods",
     "priorityFiltering": "Priority filtering",
     "fallbackRules": "Fallback rules",
     "saveSettings": "Save settings",
