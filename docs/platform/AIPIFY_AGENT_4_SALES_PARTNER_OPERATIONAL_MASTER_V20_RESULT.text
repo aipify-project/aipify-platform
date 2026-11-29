@@ -72,10 +72,10 @@ No docs-only pin PR for this RESULT (included with ordinary code)
 ================================================================
 PR / DEPLOY (fill after merge)
 ================================================================
-PR:
-Merge SHA:
-Production aipify-platform:
-Production aipify-platform-iz5z:
+PR: https://github.com/aipify-project/aipify-platform/pull/669
+Merge SHA: (pending)
+Production aipify-platform: (pending READY)
+Production aipify-platform-iz5z: (pending READY)
 
 ================================================================
 NEXT / OWNERS
