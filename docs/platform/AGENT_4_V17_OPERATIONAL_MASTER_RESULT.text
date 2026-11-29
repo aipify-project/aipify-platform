@@ -69,7 +69,9 @@ GUARDS OBSERVED
 ================================================================
 PR / DEPLOY
 ================================================================
-(filled after PR merge)
-PR:
-Merge SHA:
-Production aliases verified:
+PR: https://github.com/aipify-project/aipify-platform/pull/649
+Merge SHA (squash): 9dc05805371861eca7ceaec90e4a17d8b68069bf
+Current main HEAD (includes #649): 86069b18e41255c7e9c4d758e3ec2bad1036eba5
+Production READY both projects on 86069b18:
+- aipify-platform dpl_DLRNa5KPVKskQ1sr42JyjCKoUJmc aliases include app.aipify.ai
+- aipify-platform-iz5z dpl_6xqaScBnyXbeyz6wgzDJEiHGLEpY aliases include aipify.ai / www.aipify.ai
