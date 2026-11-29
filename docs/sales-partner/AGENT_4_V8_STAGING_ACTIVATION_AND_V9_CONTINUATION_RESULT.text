@@ -1,0 +1,170 @@
+AGENT_4_V8_STAGING_ACTIVATION_AND_V9_CONTINUATION_RESULT
+========================================================
+Date: 2026-11-29T13:40Z
+Worktree: /Users/veltrix/Development/wt-agent4-gp-public-registration-v9-20261129
+Operator (APPLIED_BY): Unonight <admin@unonight.com> / GitHub login Unonight
+YES_REF: owner forward of AGENT 4 — V8 STAGING ACTIVATION AND V9 CONTINUATION
+         exact named gate AIPIFY.SALES_PARTNER.COMMERCIAL.BRANDING.SQL.APPLY.YES
+         ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+         FILE=docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+         SHA256=87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+Source pack: docs/sales-partner/AGENT_4_V8_YES_PACK.md @ 3139c9bf3 (ancestor of merge #614)
+
+#584: NOT merged. Kompis public chain: not touched. Writer/send flags: not flipped.
+
+--------------------------------------------------------------------------------
+1) V8 CODE (#614)
+--------------------------------------------------------------------------------
+PR #614 MERGED 2026-11-29T13:35:24Z
+merge SHA: 2b289b5a5d1cd29f93e7ddd7253c6a1f240f001b
+in origin/main: YES (ancestor of current main)
+
+Production deploys for that SHA (observed 2026-11-29T13:40Z):
+  aipify-platform       dpl_2nAz2gM6L4S4bY6ouTnXtyMAwN75  state=BUILDING  target=production
+  aipify-platform-iz5z  dpl_Hk4zD4D57NNw41diRbpCRsHDuRGK  state=BUILDING  target=production
+  Inspectors:
+    https://vercel.com/unonight-platform-s-projects/aipify-platform/2nAz2gM6L4S4bY6ouTnXtyMAwN75
+    https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/Hk4zD4D57NNw41diRbpCRsHDuRGK
+LIVE Production READY: NOT YET (BUILDING — do not claim LIVE/READY)
+
+SALES_PARTNER_BRANDING_WRITES_ACTIVATED remains false in app (global flag not opened).
+
+--------------------------------------------------------------------------------
+2) STAGING BRANDING SQL APPLY (this YES only)
+--------------------------------------------------------------------------------
+Preflight PASS:
+  File SHA verified 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+  Project auedugihkduoaikfusqe
+  Table/RPC absent before apply
+  Helpers present: _presence_tenant_for_auth, is_platform_admin, organization_users, organizations
+  Stub SHA b86bfcee… NOT used
+  SQL reviewed: security definer + search_path=public; table revoke public/anon/authenticated;
+    execute grant only get/upsert to authenticated; helpers not granted; membership/admin checks;
+    no DROP/seed/delete in candidate
+
+Apply: PASS via apply_migration name=sales_partner_program_branding_v1_executable_staging
+Ledger: supabase_migrations.schema_migrations version=20261129133754
+        name=sales_partner_program_branding_v1_executable_staging
+APPLIED_AT: 2026-11-29T13:40Z (operator clock UTC at RESULT)
+APPLIED_BY: Unonight <admin@unonight.com>
+
+Postflight:
+  table sales_partner_program_branding EXISTS
+  get_sales_partner_program_branding(text) EXISTS
+  upsert_sales_partner_program_branding(...) EXISTS
+  _sp_branding_resolve_organization() EXISTS
+  RLS enabled=true, policy_count=0 (table not granted to anon/authenticated)
+  row_count=0 (no seed)
+  table grants: postgres + limited service_role (REFERENCES/TRIGGER/TRUNCATE) — no SELECT/INSERT
+                for anon/authenticated
+  EXECUTE:
+    get/upsert: anon=false authenticated=true
+    helper RPCs: anon=false authenticated=false
+  Unauthenticated get: DENIED ERROR 42501 Unauthorized (_sp_branding_resolve_organization)
+  Unauthenticated upsert: DENIED ERROR 42501 Unauthorized
+  Authenticated get/upsert + cross-tenant/role: E2E_BLOCKED
+    (no new users; no Staging login project this job; MCP SQL has no auth.uid())
+
+Writer flag: NOT flipped (requires separate YES after authenticated RPC read-back).
+Production branding: table still ABSENT (qbcqoixhrvhnuwphefvw) — not applied.
+
+CODE_READY: YES (app route already wired, fail-closed)
+LIVE (Staging Core objects): YES for table/RPC
+OPERATIONAL (APP writes): NO — writer false
+E2E_VERIFIED: NO — authenticated session blocked
+COMPLETE: NO
+
+--------------------------------------------------------------------------------
+3) NEXT EXACT YES PACK (not applied)
+--------------------------------------------------------------------------------
+
+A. Production branding SQL (only after Staging authenticated RPC proof preferred;
+   this pack is ready because Staging objects exist + SHA match)
+
+AIPIFY.SALES_PARTNER.COMMERCIAL.BRANDING.SQL.APPLY.YES
+ENV=production
+PROJECT_REF=qbcqoixhrvhnuwphefvw
+FILE=docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+SHA256=87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+YES_REF=
+APPLIED_BY=
+
+Then SEPARATE writer YES per environment (do not use one global true that opens Production):
+  Staging writer:  SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true ONLY in Staging app env
+                   after authenticated get/upsert + IDOR proof
+  Production writer: same constant, Production env only, after Production SQL + proof
+Rollback: set writer false; keep table/audit. No DROP.
+
+B. Attribution persistence — NOT applied under this YES
+Ledger 20261129180000 UNUSED Staging (no 20261129 180000) and UNUSED Production
+(Production has 20261129000000 for another migration — do not reuse)
+FILE=supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+CONTENT_SHA256=006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc
+
+AIPIFY.SALES_PARTNER.PRODUCT_OF_AIPIFY.ATTRIBUTION.PERSISTENCE.YES
+ENV=staging
+PROJECT_REF=auedugihkduoaikfusqe
+LEDGER_VERSION=20261129180000
+Then Production with ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+Then flags:
+  SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED
+  AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED (shared, Agent 3 co-owner — separate YES)
+
+C. Email — recipient still missing; no send
+AIPIFY.SALES_PARTNER.COMMERCIAL.EMAIL.STAGING.SEND.YES
+ENV=staging RECIPIENT=<owner fills exact address>
+TRANSPORT=existing_core_outbox MASS_SEND=false
+Then SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED Staging-only
+Production AIPIFY.SALES_PARTNER.COMMERCIAL.EMAIL.SEND.YES after transport-accept proof
+
+D. Marketing materials — do not reapply schema
+Production ledger 20261129002137 + 20261129002438 present
+Staging: csp_sales_materials present; those exact ledger versions NOT on Staging 20261129 list
+  (Staging 20261129 versions currently: 080235–080256, 112118, 112123, plus branding 133754)
+Gates still false:
+  MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES
+  MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES
+  MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+
+--------------------------------------------------------------------------------
+4) V9 GROWTH PARTNERS
+--------------------------------------------------------------------------------
+PR https://github.com/aipify-project/aipify-platform/pull/619 OPEN MERGEABLE
+SHA 4b3c55ec7505f1ae4098f94a095da785758eab1b
+Preview deploys (observed 2026-11-29T13:40Z): both BUILDING/queued — not Production LIVE
+  dpl_BBrmwYZFSmVDDPAe6YQccCMrFY6G aipify-platform
+  dpl_3iUrteLn7oGhduvfkKbtp4gCohN8 aipify-platform-iz5z
+
+Route: /growth-partners #apply
+  app/(kompis-sales)/growth-partners/page.tsx
+  POST /api/marketing/growth-partner-signup
+  RPC complete_growth_partner_public_signup
+  destination /app/growth-partner
+  terms /growth-partner-terms (draft legal pages unchanged)
+  contact /contact/support
+
+i18n 7/7 growthPartnersPageRedesign: CODE_READY
+Kompis Web/Bedrift no/sv/da; Buddy elsewhere
+Identity reuse + draft persistence: CODE_READY (contract tests PASS)
+Authenticated public apply E2E: E2E_BLOCKED (no new registration / no email send)
+Paid tenant_commercial license: not created by this application (Core unchanged this job)
+Agent 1 checkout / Agent 2 APP layout / Agent 3 Core: not modified this continuation
+
+CODE_READY: YES
+LIVE: NO (PR not merged; previews not READY at note time)
+OPERATIONAL signup: NO without authorized E2E
+COMPLETE: NO
+
+--------------------------------------------------------------------------------
+STATUS MATRIX
+--------------------------------------------------------------------------------
+V8 ordinary code merge: MERGED / Production READY not yet
+Staging branding SQL: APPLIED / objects LIVE / APP writes NOT OPERATIONAL
+Staging branding authenticated RPC: E2E_BLOCKED
+Production branding SQL: NOT APPLIED
+Attribution SQL: NOT APPLIED
+Email send: NOT APPLIED (no recipient)
+MM Production writers/storage/embed: NOT APPLIED
+V9 page: CODE_READY / PR OPEN
+
+STOP. No further master tasks.
