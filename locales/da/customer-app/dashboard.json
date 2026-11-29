@@ -342,18 +342,25 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Handlinger"
     },
     "inviteSoon": "Self-service team invites will be available in a future release.",
     "statusLabels": {
       "active": "Aktiv",
       "pending": "Afventer",
       "invited": "Inviteret",
-      "inactive": "Inaktiv"
+      "inactive": "Inaktiv",
+      "suspended": "Deaktiveret"
     },
     "loadError": "Teamdetaljer kunne ikke indlæses. Prøv igen.",
     "retry": "Prøv igen",
-    "unavailable": "Teamdetaljer er ikke tilgængelige for dette arbejdsområde."
+    "unavailable": "Teamdetaljer er ikke tilgængelige for dette arbejdsområde.",
+    "suspend": "Deaktiver adgang",
+    "suspendConfirm": "Deaktivere personens adgang for denne organisation? En administrator kan gendanne senere.",
+    "saveRole": "Gem rolle",
+    "actionError": "Ændringen kunne ikke gemmes. Tjek tilladelsen og prøv igen.",
+    "actionSaved": "Adgang opdateret."
   },
   "learning": {
     "title": "Læringscenter",

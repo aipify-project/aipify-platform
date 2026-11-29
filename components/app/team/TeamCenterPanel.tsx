@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { AipifyEmptyState } from "@/components/branding";
 import type { CustomerTeamInvitation, CustomerTeamMember } from "@/lib/app/customer-app";
 import { filterProductionPresentableIdentities } from "@/lib/app-production-experience";
+import { TEAM_INVITE_ROLES } from "@/lib/app-portal/team/invite-transport";
 import { formatDate } from "@/lib/i18n/format-date";
 import { createClient } from "@/lib/supabase/client";
 
@@ -35,6 +36,7 @@ type TeamCenterPanelProps = {
       email: string;
       role: string;
       status: string;
+      actions: string;
     };
     roleLabels: Record<string, string>;
     statusLabels?: Record<string, string>;
@@ -42,6 +44,11 @@ type TeamCenterPanelProps = {
     loadError: string;
     retry: string;
     unavailable: string;
+    suspend: string;
+    suspendConfirm: string;
+    saveRole: string;
+    actionError: string;
+    actionSaved: string;
   };
 };
 
@@ -60,6 +67,10 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+  const [roleDrafts, setRoleDrafts] = useState<Record<string, string>>({});
+  const [actionBusy, setActionBusy] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState<string | null>(null);
+  const [actionFailed, setActionFailed] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -84,8 +95,14 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
       } else {
         const rawMembers = (data.members as CustomerTeamMember[]) ?? [];
         const rawInvites = (data.invitations as CustomerTeamInvitation[]) ?? [];
-        setMembers(filterProductionPresentableIdentities(rawMembers));
+        const nextMembers = filterProductionPresentableIdentities(rawMembers);
+        setMembers(nextMembers);
         setInvitations(filterProductionPresentableIdentities(rawInvites));
+        const drafts: Record<string, string> = {};
+        for (const m of nextMembers) {
+          drafts[m.id] = m.role;
+        }
+        setRoleDrafts(drafts);
       }
 
       if (badgesRes.ok) {
@@ -103,6 +120,30 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  async function runAction(body: Record<string, string>) {
+    setActionBusy(body.userId);
+    setActionFailed(false);
+    setActionMessage(null);
+    try {
+      const res = await fetch("/api/app/team/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        setActionFailed(true);
+        setActionMessage(labels.actionError);
+      } else {
+        setActionMessage(labels.actionSaved);
+        await refresh();
+      }
+    } catch {
+      setActionFailed(true);
+      setActionMessage(labels.actionError);
+    }
+    setActionBusy(null);
+  }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
 
@@ -134,6 +175,19 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
         </div>
       ) : null}
 
+      <p className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-[var(--app-text,#202336)]">
+        {labels.inviteSoon}
+      </p>
+
+      {actionMessage ? (
+        <p
+          className={`text-sm ${actionFailed ? "text-rose-700" : "text-emerald-800"}`}
+          role="status"
+        >
+          {actionMessage}
+        </p>
+      ) : null}
+
       <section className="rounded-2xl border border-amber-100 bg-amber-50/40 p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-[var(--app-text,#111827)] sm:text-lg">{labels.achievementBadges}</h2>
@@ -163,28 +217,86 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
         {members.length === 0 ? (
           <AipifyEmptyState message={labels.empty} pulseLabel={labels.pulseLabel} />
         ) : (
-          <table className="mt-4 min-w-full text-sm">
-            <thead className="text-left text-[var(--app-text-muted,#6b7280)]">
-              <tr>
-                <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.name}</th>
-                <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.email}</th>
-                <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.role}</th>
-                <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.status}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {members.map((member) => (
-                <tr key={member.id} className="border-t border-[var(--app-border,#f3f4f6)]">
-                  <td className="py-2.5 font-medium text-[var(--app-text,#111827)]">{member.name}</td>
-                  <td className="py-2.5 text-[var(--app-text-muted,#4b5563)]">{member.email}</td>
-                  <td className="py-2">{labels.roleLabels[member.role] ?? member.role}</td>
-                  <td className="py-2">
-                    {localizeStatus(member.status, labels.statusLabels)}
-                  </td>
+          <div className="mt-4 overflow-x-auto">
+            <table className="min-w-full text-sm">
+              <thead className="text-left text-[var(--app-text-muted,#6b7280)]">
+                <tr>
+                  <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.name}</th>
+                  <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.email}</th>
+                  <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.role}</th>
+                  <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.status}</th>
+                  <th className="pb-2 text-[0.8125rem] font-semibold uppercase tracking-wide">{labels.columns.actions}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {members.map((member) => (
+                  <tr key={member.id} className="border-t border-[var(--app-border,#f3f4f6)]">
+                    <td className="py-2.5 font-medium text-[var(--app-text,#111827)]">{member.name}</td>
+                    <td className="py-2.5 text-[var(--app-text-muted,#4b5563)]">{member.email}</td>
+                    <td className="py-2">
+                      <select
+                        className="rounded-lg border border-[var(--app-border,#e5e7eb)] bg-white px-2 py-1 text-sm"
+                        value={roleDrafts[member.id] ?? member.role}
+                        disabled={actionBusy === member.id}
+                        onChange={(e) =>
+                          setRoleDrafts((prev) => ({ ...prev, [member.id]: e.target.value }))
+                        }
+                        aria-label={labels.columns.role}
+                      >
+                        {TEAM_INVITE_ROLES.map((role) => (
+                          <option key={role} value={role}>
+                            {labels.roleLabels[role] ?? role}
+                          </option>
+                        ))}
+                        {!TEAM_INVITE_ROLES.includes(
+                          (roleDrafts[member.id] ?? member.role) as (typeof TEAM_INVITE_ROLES)[number],
+                        ) ? (
+                          <option value={member.role}>
+                            {labels.roleLabels[member.role] ?? member.role}
+                          </option>
+                        ) : null}
+                      </select>
+                    </td>
+                    <td className="py-2">
+                      {localizeStatus(member.status, labels.statusLabels)}
+                    </td>
+                    <td className="py-2">
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={
+                            actionBusy === member.id ||
+                            (roleDrafts[member.id] ?? member.role) === member.role
+                          }
+                          onClick={() =>
+                            void runAction({
+                              action: "update_role",
+                              userId: member.id,
+                              role: roleDrafts[member.id] ?? member.role,
+                            })
+                          }
+                          className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                        >
+                          {labels.saveRole}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={actionBusy === member.id}
+                          onClick={() => {
+                            if (!window.confirm(labels.suspendConfirm)) return;
+                            void runAction({ action: "suspend", userId: member.id });
+                          }}
+                          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-900 hover:bg-rose-100 disabled:opacity-50"
+                        >
+                          {labels.suspend}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
@@ -201,7 +313,9 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
             ))}
           </ul>
         </section>
-      ) : null}
+      ) : (
+        <p className="text-sm text-[var(--app-text-muted,#4b5563)]">{labels.noInvitations}</p>
+      )}
     </div>
   );
 }
