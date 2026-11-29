@@ -53,7 +53,7 @@ export type SalesPartnerProductAdminModel = {
 };
 
 export function isSalesPartnerTenantProductWritesActivated(): boolean {
-  return SALES_PARTNER_TENANT_PRODUCT_WRITES_ACTIVATED === true;
+  return Boolean(SALES_PARTNER_TENANT_PRODUCT_WRITES_ACTIVATED);
 }
 
 /**

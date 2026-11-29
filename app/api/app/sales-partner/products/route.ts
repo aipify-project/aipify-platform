@@ -43,11 +43,16 @@ export async function GET() {
     const { layout: _layout, ...model } = built;
     void _layout;
 
+    // Client maps emptyReason internally; never expose activation flag names as UI copy.
     return NextResponse.json({
       found: model.catalogFound,
-      writesActivated: isSalesPartnerTenantProductWritesActivated(),
-      model,
-      notice: model.emptyReason === "license_inactive" ? "license_inactive" : "product_catalog_not_published",
+      model: {
+        route: model.route,
+        catalogFound: model.catalogFound,
+        rows: model.rows,
+        emptyReason: model.emptyReason,
+      },
+      canPersist: isSalesPartnerTenantProductWritesActivated(),
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load products";

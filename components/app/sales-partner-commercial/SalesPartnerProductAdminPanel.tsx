@@ -162,7 +162,7 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
                       ) : null}
                     </div>
                     <AipifyStatusBadge
-                      status={statusKind(row.status)}
+                      kind={statusKind(row.status)}
                       label={
                         row.status === "active"
                           ? labels.productsStatusActive

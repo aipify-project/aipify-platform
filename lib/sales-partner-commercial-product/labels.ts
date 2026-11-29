@@ -90,6 +90,15 @@ export type SalesPartnerCommercialLabels = {
   productsStatusUnavailable: string;
   productsChannelSellers: string;
   productsChannelSellersHint: string;
+  productsSearch: string;
+  productsFilterAll: string;
+  productsDetailTitle: string;
+  productsMediaTitle: string;
+  productsMediaEmpty: string;
+  productsPricingTitle: string;
+  productsOrganizationTitle: string;
+  productsOrganizationBody: string;
+  productsStickySave: string;
   ctaViewMaterials: string;
   retry: string;
 };
@@ -203,6 +212,15 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productsStatusUnavailable: t(`${NS}.products.statusUnavailable`),
     productsChannelSellers: t(`${NS}.products.channelSellers`),
     productsChannelSellersHint: t(`${NS}.products.channelSellersHint`),
+    productsSearch: t(`${NS}.products.search`),
+    productsFilterAll: t(`${NS}.products.filterAll`),
+    productsDetailTitle: t(`${NS}.products.detailTitle`),
+    productsMediaTitle: t(`${NS}.products.mediaTitle`),
+    productsMediaEmpty: t(`${NS}.products.mediaEmpty`),
+    productsPricingTitle: t(`${NS}.products.pricingTitle`),
+    productsOrganizationTitle: t(`${NS}.products.organizationTitle`),
+    productsOrganizationBody: t(`${NS}.products.organizationBody`),
+    productsStickySave: t(`${NS}.products.stickySave`),
     ctaViewMaterials: t(`${NS}.products.ctaMaterials`),
     retry: t(`${NS}.retry`),
   };
