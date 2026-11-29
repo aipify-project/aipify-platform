@@ -2290,7 +2290,9 @@
     "statusRestricted": "Begränsad",
     "statusArchived": "Arkiverad",
     "searchPlaceholder": "Sök dokument, policyer, mallar…",
-    "searchResults": "Sökresultat"
+    "searchResults": "Sökresultat",
+    "loadError": "Dokumentcentret kunde inte läsas in. Försök igen.",
+    "retry": "Försök igen"
   },
   "knowledgeManagement": {
     "title": "Kunskapscenter",

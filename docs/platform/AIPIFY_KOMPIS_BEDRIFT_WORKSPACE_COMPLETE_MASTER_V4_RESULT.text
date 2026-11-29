@@ -1,0 +1,71 @@
+AIPIFY_KOMPIS_BEDRIFT_WORKSPACE_COMPLETE_MASTER_V4 — RESULT
+Agent 2 | Aipify Group AS
+Generated: 2026-11-29
+PRODUCTION_CORE_RELEASE_GATE=PASS (verified Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw unchanged; no Core SQL applied this job)
+
+OVERALL
+Meetings follow-up actions route + Team invite prepare (no email) + document loadError + dashboard pending/gaps LIVE · team member status SQL + appearance snapshot APPLY_BLOCKED · invite email OFF · E2E_VERIFIED no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/aipify-kompis-bedrift-workspace-complete-v4-20261129
+Branch: agent/kompis-bedrift-workspace-complete-master-v4-20261129
+Baseline: origin/main @ efdce232b (#569 154c9e497 · #570 seller comms)
+PR: (filled after open)
+HEAD: (filled after push)
+Deploy aipify-platform: (filled after CI)
+Deploy aipify-platform-iz5z: (filled after CI)
+
+---
+PHASE A — Matrix: CODE_READY
+docs/platform/AIPIFY_KOMPIS_BEDRIFT_WORKSPACE_COMPLETE_MASTER_V4_REPORT.md
+
+PHASE B — Employees: LIVE (role/suspend prior) · invite prepare INTEGRATION_READY · member status APPLY_BLOCKED
+POST /api/app/employees/action invite_employee → setup_link · honest no-email copy
+SQL candidate: docs/platform/sql-candidates/get_customer_team_center_member_status_v1.sql
+SHA256 0cd4902b5a7684913aca7c7445518800c1c2c152dbfffeebf29554e24a1d7857
+Local disposable PG: PASS (suspended visible) · Staging/Production apply: NOT DONE
+Email delivery: BLOCKED (TEAM_INVITE_DELIVERY_CONNECTED=false)
+
+PHASE C — Documents/knowledge: LIVE
+DocumentManagementPanel loadError ≠ accessDenied · i18n loadError/retry en/no/sv/da/pl/uk/es
+
+PHASE D — Comms/meetings: LIVE
+POST /api/aipify/meetings/[id]/actions → create_app_portal_meeting_action
+MeetingDetailPanel loadError + retry · no Agent 3 seller edits
+
+PHASE E — Dashboard: LIVE
+documentsPending + knowledge pending/gaps in activity note · seven locales
+
+PHASE F — Appearance: CODE_READY APPLY_BLOCKED
+Schema SHA256 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+Grants SHA256 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+Writer LIVE prior · PUBLISH_LIVE=false · no SQL apply · no public-chain mutation
+
+PHASE G — Commercial: BLOCKED checkout (purchaseCtaAllowed=false · provision/presence false)
+
+PHASE H — Staging QA: BLOCKED sessions
+Fixture YES pack V3 still authoritative (auedugihkduoaikfusqe)
+Local contracts: kompis-bedrift-workspace-complete-v4.test.ts PASS · V3 PASS
+
+GATES CLOSED
+purchaseCtaAllowed=false · provision=false · presence=false · PUBLISH_LIVE=false · invite delivery=false · no new SQL install · no secrets · no Production testwrites
+
+TESTS
+Fixture: contract-only (no Staging session)
+RPC/browser E2E: not run (sessions missing)
+Local PG (team status candidate): PASS
+
+OWNER ACTIONS
+1. Staging fixture YES → Bedrift E2E (roles, invite prepare, meetings action, docs load)
+2. Apply team status SQL Staging→Production YES (exact file + SHA above)
+3. Appearance published snapshot Staging→Production YES (schema+grants SHAs)
+4. Invite email transport YES (separate) — do not claim send until then
+5. Agent 1: owner purchases Sales Partner from APP (no manual license)
+
+STATUS LABELS
+CODE_READY: appearance SQL · invite email · staging fixture
+INTEGRATION_READY: invite prepare (setup_link, no email) · meetings actions API
+LIVE / FUNCTIONAL_VERIFIED (code path): meetings actions · docs loadError · dashboard activity · invite UI prepare
+E2E_VERIFIED: no
+COMPLETE: no

@@ -53,6 +53,21 @@ export default async function TeamPage() {
         saveRole: t("customerApp.team.saveRole"),
         actionError: t("customerApp.team.actionError"),
         actionSaved: t("customerApp.team.actionSaved"),
+        statusLabels: {
+          active: t("customerApp.team.statusLabels.active"),
+          pending: t("customerApp.team.statusLabels.pending"),
+          invited: t("customerApp.team.statusLabels.invited"),
+          inactive: t("customerApp.team.statusLabels.inactive"),
+          suspended: t("customerApp.team.statusLabels.suspended"),
+        },
+        invitePrepareTitle: t("customerApp.team.invitePrepareTitle"),
+        inviteEmail: t("customerApp.team.inviteEmail"),
+        inviteName: t("customerApp.team.inviteName"),
+        invitePrepare: t("customerApp.team.invitePrepare"),
+        invitePrepared: t("customerApp.team.invitePrepared"),
+        inviteEmailNotSent: t("customerApp.team.inviteEmailNotSent"),
+        inviteSetupLink: t("customerApp.team.inviteSetupLink"),
+        inviteSeatBlocked: t("customerApp.team.inviteSeatBlocked"),
       }}
     />
   );

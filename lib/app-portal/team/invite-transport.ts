@@ -1,7 +1,11 @@
 /**
  * Bedrift / APP team invite transport contract — CODE_READY, delivery OFF.
  * Feature owner: CUSTOMER APP. Email send requires separate owner YES.
- * Core invite_organization_user is a non-operational stub (logs only).
+ *
+ * Persistence path (no email): POST /api/app/employees/action
+ *   action_type=invite_employee → perform_employee_management_action
+ *   (seat-gated; returns setup_link; does not send mail).
+ * Core invite_organization_user remains a non-operational stub (logs only).
  */
 
 export const TEAM_INVITE_DELIVERY_CONNECTED = false as const;
@@ -19,26 +23,30 @@ export type TeamInviteRole = (typeof TEAM_INVITE_ROLES)[number];
 
 export type TeamInviteTransportPacket = {
   deliveryConnected: false;
-  coreRpc: "invite_organization_user";
+  coreRpc: "perform_employee_management_action";
+  persistenceAction: "invite_employee";
+  stubRpc: "invite_organization_user";
   permissionRequired: "users.create";
   acceptRpc: null;
   emailTemplate: null;
-  persistence: "none_stub_returns_invited_status_only";
+  persistence: "employee_profile_and_invitation_rows_setup_link_no_email";
   blockedReasons: readonly string[];
 };
 
 export const TEAM_INVITE_TRANSPORT_PACKET: TeamInviteTransportPacket = {
   deliveryConnected: false,
-  coreRpc: "invite_organization_user",
+  coreRpc: "perform_employee_management_action",
+  persistenceAction: "invite_employee",
+  stubRpc: "invite_organization_user",
   permissionRequired: "users.create",
   acceptRpc: null,
   emailTemplate: null,
-  persistence: "none_stub_returns_invited_status_only",
+  persistence: "employee_profile_and_invitation_rows_setup_link_no_email",
   blockedReasons: [
-    "invite_organization_user does not insert membership or invitation rows",
+    "TEAM_INVITE_DELIVERY_CONNECTED=false — no outbound invite email",
     "ADMIN_PROVISION_INVITE_DELIVERY_CONNECTED=false",
-    "TEAM_INVITE_DELIVERY_CONNECTED=false",
-    "no accept_* Core contract",
+    "invite_organization_user is stub-only; UI uses invite_employee for rows",
+    "no accept_* Core contract for public invite tokens beyond setup_link",
     "no team invite email template under locales/*/emails/",
   ],
 };

@@ -216,7 +216,7 @@
       "status": "Status",
       "actions": "Handlinger"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "E-postutsending for invitasjoner er ikke koblet til. Du kan forberede en setebasert invitasjon og dele oppsettslenken manuelt.",
     "loadError": "Teamdetaljer kunne ikke lastes. Prøv igjen.",
     "retry": "Prøv igjen",
     "unavailable": "Teamdetaljer er ikke tilgjengelige for dette arbeidsområdet.",
@@ -227,7 +227,15 @@
     "actionSaved": "Tilgang oppdatert.",
     "statusLabels": {
       "suspended": "Deaktivert"
-    }
+    },
+    "invitePrepareTitle": "Forbered invitasjon",
+    "inviteEmail": "E-post",
+    "inviteName": "Fullt navn",
+    "invitePrepare": "Forbered invitasjon",
+    "invitePrepared": "Invitasjon forberedt.",
+    "inviteEmailNotSent": "Ingen invitasjons-e-post ble sendt.",
+    "inviteSetupLink": "Oppsettslenke",
+    "inviteSeatBlocked": "Ingen ledige medarbeiderplasser. Sjekk abonnementskapasitet før du inviterer."
   },
   "settings": {
     "title": "Settings",

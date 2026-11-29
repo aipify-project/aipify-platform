@@ -7452,7 +7452,8 @@
         "nextComms": "Revisar comunicaciones",
         "nextCommsBody": "Lea o redacte anuncios internos de la organización.",
         "nextMeetings": "Revisar reuniones",
-        "nextMeetingsBody": "Abra reuniones internas registradas para la organización."
+        "nextMeetingsBody": "Abra reuniones internas registradas para la organización.",
+        "activityDocumentsPending": "{count} documentos pendientes de revisión"
       },
       "account": {
         "overviewTitle": "Centro de cuenta",

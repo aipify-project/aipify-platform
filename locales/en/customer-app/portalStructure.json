@@ -8728,7 +8728,8 @@
         "nextComms": "Review communications",
         "nextCommsBody": "Read or draft internal announcements for your organization.",
         "nextMeetings": "Review meetings",
-        "nextMeetingsBody": "Open internal meetings recorded for this organization."
+        "nextMeetingsBody": "Open internal meetings recorded for this organization.",
+        "activityDocumentsPending": "{count} documents pending review"
       },
       "account": {
         "overviewTitle": "Account center",

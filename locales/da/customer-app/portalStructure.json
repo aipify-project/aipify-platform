@@ -8804,7 +8804,8 @@
         "nextComms": "Gennemgå kommunikation",
         "nextCommsBody": "Læs eller opret interne meddelelser for organisationen.",
         "nextMeetings": "Gennemgå møder",
-        "nextMeetingsBody": "Åbn interne møder registreret for organisationen."
+        "nextMeetingsBody": "Åbn interne møder registreret for organisationen.",
+        "activityDocumentsPending": "{count} dokumenter afventer gennemgang"
       },
       "account": {
         "overviewTitle": "Kontocenter",

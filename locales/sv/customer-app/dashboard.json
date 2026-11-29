@@ -345,7 +345,7 @@
       "status": "Status",
       "actions": "Åtgärder"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "E-postleverans för inbjudningar är inte ansluten. Du kan förbereda en platsstyrd inbjudan och dela installationslänken manuellt.",
     "statusLabels": {
       "active": "Aktiv",
       "pending": "Väntande",
@@ -360,7 +360,15 @@
     "suspendConfirm": "Inaktivera personens åtkomst för den här organisationen? En administratör kan återställa senare.",
     "saveRole": "Spara roll",
     "actionError": "Ändringen kunde inte sparas. Kontrollera behörigheten och försök igen.",
-    "actionSaved": "Åtkomst uppdaterad."
+    "actionSaved": "Åtkomst uppdaterad.",
+    "invitePrepareTitle": "Förbered inbjudan",
+    "inviteEmail": "E-post",
+    "inviteName": "Fullständigt namn",
+    "invitePrepare": "Förbered inbjudan",
+    "invitePrepared": "Inbjudan förberedd.",
+    "inviteEmailNotSent": "Ingen inbjudnings-e-post skickades.",
+    "inviteSetupLink": "Installationslänk",
+    "inviteSeatBlocked": "Inga tillgängliga medarbetarplatser. Kontrollera prenumerationskapacitet innan du bjuder in."
   },
   "learning": {
     "title": "Inlärningscenter",

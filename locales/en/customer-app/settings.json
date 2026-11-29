@@ -2454,7 +2454,9 @@
     "statusRestricted": "Restricted",
     "statusArchived": "Archived",
     "searchPlaceholder": "Search documents, policies, templates…",
-    "searchResults": "Search results"
+    "searchResults": "Search results",
+    "loadError": "Document Center could not be loaded. Please try again.",
+    "retry": "Try again"
   },
   "knowledgeManagement": {
     "title": "Knowledge Center",

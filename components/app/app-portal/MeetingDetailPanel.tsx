@@ -13,6 +13,7 @@ type Props = { meetingId: string; labels: MeetingsLabels };
 export function MeetingDetailPanel({ meetingId, labels }: Props) {
   const [detail, setDetail] = useState<MeetingDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [notes, setNotes] = useState("");
   const [objectives, setObjectives] = useState("");
   const [saved, setSaved] = useState(false);
@@ -23,12 +24,21 @@ export function MeetingDetailPanel({ meetingId, labels }: Props) {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch(`/api/aipify/meetings/${meetingId}`);
-    if (res.ok) {
-      const parsed = parseMeetingDetail(await res.json());
-      setDetail(parsed);
-      if (parsed.meeting?.notes) setNotes(parsed.meeting.notes);
-      if (parsed.meeting?.objectives) setObjectives(parsed.meeting.objectives);
+    setLoadError(false);
+    try {
+      const res = await fetch(`/api/aipify/meetings/${meetingId}`);
+      if (res.ok) {
+        const parsed = parseMeetingDetail(await res.json());
+        setDetail(parsed);
+        if (parsed.meeting?.notes) setNotes(parsed.meeting.notes);
+        if (parsed.meeting?.objectives) setObjectives(parsed.meeting.objectives);
+      } else {
+        setDetail(null);
+        setLoadError(true);
+      }
+    } catch {
+      setDetail(null);
+      setLoadError(true);
     }
     setLoading(false);
   }, [meetingId]);
@@ -78,6 +88,21 @@ export function MeetingDetailPanel({ meetingId, labels }: Props) {
       <div className="flex min-h-[30vh] flex-col items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-600" aria-hidden />
         <p className="mt-4 text-sm text-slate-600">{labels.loading}</p>
+      </div>
+    );
+  }
+
+  if (loadError && !detail) {
+    return (
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+        <p>{labels.notFound}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          {labels.back}
+        </button>
       </div>
     );
   }

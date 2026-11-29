@@ -1320,7 +1320,7 @@
       "status": "Status",
       "actions": "Дії"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "Доставку електронних запрошень не підключено. Ви можете підготувати запрошення з урахуванням місць і поділитися посиланням налаштування вручну.",
     "statusLabels": {
       "active": "Active",
       "pending": "Pending",
@@ -1335,6 +1335,14 @@
     "suspendConfirm": "Призупинити доступ цієї особи до організації? Адміністратор може відновити пізніше.",
     "saveRole": "Зберегти роль",
     "actionError": "Не вдалося зберегти зміну. Перевірте дозвіл і спробуйте знову.",
-    "actionSaved": "Доступ оновлено."
+    "actionSaved": "Доступ оновлено.",
+    "invitePrepareTitle": "Підготувати запрошення",
+    "inviteEmail": "Електронна пошта",
+    "inviteName": "Повне ім’я",
+    "invitePrepare": "Підготувати запрошення",
+    "invitePrepared": "Запрошення підготовлено.",
+    "inviteEmailNotSent": "Електронний лист із запрошенням не надіслано.",
+    "inviteSetupLink": "Посилання налаштування",
+    "inviteSeatBlocked": "Немає вільних місць для співробітників. Перевірте місткість підписки перед запрошенням."
   }
 }

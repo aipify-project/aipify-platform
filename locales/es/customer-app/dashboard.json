@@ -466,7 +466,7 @@
       "status": "Status",
       "actions": "Acciones"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "El envío de correos de invitación no está conectado. Puede preparar una invitación con límite de plazas y compartir el enlace de configuración manualmente.",
     "statusLabels": {
       "active": "Active",
       "pending": "Pending",
@@ -481,6 +481,14 @@
     "suspendConfirm": "¿Suspender el acceso de esta persona a la organización? Un administrador puede restaurarlo más adelante.",
     "saveRole": "Guardar rol",
     "actionError": "No se pudo guardar el cambio. Compruebe el permiso e inténtelo de nuevo.",
-    "actionSaved": "Acceso actualizado."
+    "actionSaved": "Acceso actualizado.",
+    "invitePrepareTitle": "Preparar invitación",
+    "inviteEmail": "Correo electrónico",
+    "inviteName": "Nombre completo",
+    "invitePrepare": "Preparar invitación",
+    "invitePrepared": "Invitación preparada.",
+    "inviteEmailNotSent": "No se envió ningún correo de invitación.",
+    "inviteSetupLink": "Enlace de configuración",
+    "inviteSeatBlocked": "No hay plazas de empleado disponibles. Revise la capacidad de la suscripción antes de invitar."
   }
 }

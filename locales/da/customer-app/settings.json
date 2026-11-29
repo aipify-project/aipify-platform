@@ -2290,7 +2290,9 @@
     "statusRestricted": "Begrænset",
     "statusArchived": "Arkiveret",
     "searchPlaceholder": "Søg dokumenter, politikker, skabeloner…",
-    "searchResults": "Søgeresultater"
+    "searchResults": "Søgeresultater",
+    "loadError": "Dokumentcenteret kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen"
   },
   "knowledgeManagement": {
     "title": "Videnscenter",
