@@ -1,13 +1,22 @@
 # AGENT 2 — APP CORE DEPENDENCY RESOLUTION MASTER V13 — RESULT
 
-Status: **CODE_READY** for Staging Bedrift prerequisite + ordered YES decisions. **Not OPERATIONAL / E2E / COMPLETE.** No SQL applied (work order forbids deriving apply approval). Ordinary verification code + docs LIVE after merge.
+Status: **CODE_READY** / ordinary docs+pin tests **LIVE**. **Not OPERATIONAL / E2E / COMPLETE.** No SQL applied (work order forbids deriving apply approval).
 
 Baseline `origin/main` at start: `29464bc43cee0f69b609b8f9a5423798a8b766eb`  
-V11 `#611` `6d9855251` · V12 `#618` `c9afcf1bb` preserved (tip advanced with Agent 3 docs; not rolled back).
+V11 `#611` `6d9855251` · V12 `#618` `c9afcf1bb` preserved (tip advanced with later independent PRs; not rolled back).
 
-## Production at job start
+## Delivery (ordinary code)
 
-Tip was advancing through docs deploys (`332b32959` / `29464bc43`). Prior V12 code READY tip remained `16d605cae` until later docs builds finished. Exact READY IDs for this merge reported in delivery section after CI.
+| | |
+| --- | --- |
+| PR | [#623](https://github.com/aipify-project/aipify-platform/pull/623) MERGED |
+| Merge SHA | `252b129ab0e4581af50579d48b15474ea0fa773b` |
+| Branch tip commits | `6ab09963b` (docs) · `1ae291a37` (typecheck fix) |
+| Production READY `aipify-platform` | `dpl_Dmk55dycyhcp5uC7GBq3GcLBacTG` (commit `252b129ab`) |
+| Production READY `aipify-platform-iz5z` | `dpl_2dYSEYrWmD6xQDSEUyWQAtnEQC2y` (commit `252b129ab`) |
+| CI | Vercel both projects pass on PR + Production success on merge SHA |
+
+Main tip may advance after this merge; do not roll back later work.
 
 ## Phase A — Staging identity/team baseline
 

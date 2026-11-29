@@ -1,13 +1,19 @@
 AIPIFY_APP_CORE_DEPENDENCY_RESOLUTION_MASTER_V13 — RESULT
 
-Status: CODE_READY prerequisite + ordered YES. Not OPERATIONAL/E2E/COMPLETE. No SQL applied.
+Status: CODE_READY + ordinary LIVE. Not OPERATIONAL/E2E/COMPLETE. No SQL applied.
 
-Baseline origin/main: 29464bc43. V11 6d9855251 · V12 c9afcf1bb preserved.
+PR #623 MERGED · merge SHA 252b129ab0e4581af50579d48b15474ea0fa773b
+Production READY:
+  aipify-platform     dpl_Dmk55dycyhcp5uC7GBq3GcLBacTG
+  aipify-platform-iz5z dpl_2dYSEYrWmD6xQDSEUyWQAtnEQC2y
+
+Baseline origin/main start: 29464bc43. V11 6d9855251 · V12 c9afcf1bb preserved.
 
 Phase A: Staging missing audit logs, team_invitations, MTA/IRP require helpers, team RPCs.
 Candidate: staging_bedrift_identity_team_prerequisite_v13.sql
 SHA256 b5e9637dc2caeaec6f6a1f0992dc7562e9a31e5f28492f2bf8f49c2689a37999
 Decisions: AIPIFY_APP_CORE_DEPENDENCY_RESOLUTION_MASTER_V13_YES_DECISIONS.md
+Historical migration SHAs verified (not replayed): a1defbe2… be4b2a9d… 5ec0137c… 42151d54… 6b288aa1…
 
 Phase B: blocked until Decision 1. Member-status/restore SHAs unchanged.
 Phase C: Appearance snapshot/grants prepared, not applied. WRITER/PUBLISH false.
@@ -16,7 +22,7 @@ Phase E: Integrations handoff/test/remove; Stripe/Canva hidden.
 Phase F: Purchase fail-closed. Visitor FAQ search already exact-one on Staging+Production.
 Phase G: No E2E (no Staging login).
 
-Skill: CODE_READY yes · INTEGRATION_READY no · LIVE after PR · OPERATIONAL no · E2E no · COMPLETE no
+Skill: CODE_READY yes · INTEGRATION_READY no · LIVE yes (ordinary) · OPERATIONAL no · E2E no · COMPLETE no
 
 Owner: Decision 1 Staging YES → 2 → 3 → Appearance → Production after proof.
 
