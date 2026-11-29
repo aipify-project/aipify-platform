@@ -121,7 +121,9 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
       if (error) {
         setMembers([]);
         setInvitations([]);
-        setLoadError(true);
+        const missingRpc = /does not exist|could not find the function/i.test(error.message ?? "");
+        setUnavailable(missingRpc);
+        setLoadError(!missingRpc);
       } else if (!data?.has_customer) {
         setMembers([]);
         setInvitations([]);
