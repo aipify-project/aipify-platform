@@ -6,17 +6,23 @@
 import {
   decideSalesPartnerSubscriptionChange,
   type SalesPartnerSubscriptionChangeRequest,
-  type SalesPartnerSubscriptionChangeResult,
 } from "./subscription-change-policy";
-import { buildCapacityUpgradeNotice } from "./subscription-lifecycle";
-import type { SalesPartnerLicenseLevelKey } from "./subscription-lifecycle";
+import {
+  buildCapacityUpgradeNotice,
+  SUBSCRIPTION_OPEN_YES_ITEMS,
+  type CancelDecision,
+  type DowngradeDecision,
+  type SalesPartnerLicenseLevelKey,
+  type UpgradeDecision,
+} from "./subscription-lifecycle";
 
-export const SUBSCRIPTION_MUTATIONS_ACTIVATED = false as const;
+/** Compile-time gate — flip only with YES_SUBSCRIPTION_MUTATIONS. */
+export const SUBSCRIPTION_MUTATIONS_ACTIVATED = false;
 
 export type SubscriptionOpsResult =
   | {
       ok: true;
-      decision: Extract<SalesPartnerSubscriptionChangeResult, { ok: true }>["decision"];
+      decision: UpgradeDecision | DowngradeDecision | CancelDecision;
       mutated: false;
       notice: ReturnType<typeof buildCapacityUpgradeNotice> | null;
       message: string;
@@ -25,9 +31,7 @@ export type SubscriptionOpsResult =
       ok: false;
       mutated: false;
       reason: string;
-      openYesItems?: SalesPartnerSubscriptionChangeResult extends { openYesItems?: infer O }
-        ? O
-        : never;
+      openYesItems?: typeof SUBSCRIPTION_OPEN_YES_ITEMS;
       message: string;
     };
 
@@ -51,9 +55,8 @@ export function executeSalesPartnerSubscriptionOps(
     };
   }
 
-  const mutationsOn =
-    input.mutationsActivated === true && SUBSCRIPTION_MUTATIONS_ACTIVATED === true;
-  if (!mutationsOn) {
+  // Mutations stay off until owner YES flips the module constant.
+  if (!SUBSCRIPTION_MUTATIONS_ACTIVATED || input.mutationsActivated !== true) {
     const notice =
       input.action === "upgrade" && input.to
         ? buildCapacityUpgradeNotice({
@@ -70,7 +73,6 @@ export function executeSalesPartnerSubscriptionOps(
     };
   }
 
-  // Mutation path reserved for future YES — unreachable while flag is false.
   return {
     ok: false,
     mutated: false,
