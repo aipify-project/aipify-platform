@@ -371,6 +371,14 @@ export async function renderAppPortalTeamPage() {
         saveRole: t("customerApp.team.saveRole"),
         actionError: t("customerApp.team.actionError"),
         actionSaved: t("customerApp.team.actionSaved"),
+        invitePrepareTitle: t("customerApp.team.invitePrepareTitle"),
+        inviteEmail: t("customerApp.team.inviteEmail"),
+        inviteName: t("customerApp.team.inviteName"),
+        invitePrepare: t("customerApp.team.invitePrepare"),
+        invitePrepared: t("customerApp.team.invitePrepared"),
+        inviteEmailNotSent: t("customerApp.team.inviteEmailNotSent"),
+        inviteSetupLink: t("customerApp.team.inviteSetupLink"),
+        inviteSeatBlocked: t("customerApp.team.inviteSeatBlocked"),
       }}
     />
   );

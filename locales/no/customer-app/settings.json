@@ -2431,7 +2431,9 @@
     "statusRestricted": "Begrenset",
     "statusArchived": "Arkivert",
     "searchPlaceholder": "Søk dokumenter, retningslinjer, maler…",
-    "searchResults": "Søkeresultater"
+    "searchResults": "Søkeresultater",
+    "loadError": "Dokumentsenteret kunne ikke lastes. Prøv igjen.",
+    "retry": "Prøv igjen"
   },
   "knowledgeManagement": {
     "title": "Kunnskapssenter",

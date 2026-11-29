@@ -230,7 +230,7 @@
       "status": "Status",
       "actions": "Actions"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "Email delivery for invites is not connected. You can prepare a seat-gated invitation and share the setup link manually.",
     "loadError": "Team details could not be loaded. Please try again.",
     "retry": "Try again",
     "unavailable": "Team details are not available for this workspace.",
@@ -241,7 +241,15 @@
     "actionSaved": "Access updated.",
     "statusLabels": {
       "suspended": "Suspended"
-    }
+    },
+    "invitePrepareTitle": "Prepare invitation",
+    "inviteEmail": "Email",
+    "inviteName": "Full name",
+    "invitePrepare": "Prepare invitation",
+    "invitePrepared": "Invitation prepared.",
+    "inviteEmailNotSent": "No invitation email was sent.",
+    "inviteSetupLink": "Setup link",
+    "inviteSeatBlocked": "No available employee seats. Review subscription capacity before inviting."
   },
   "settings": {
     "title": "Settings",

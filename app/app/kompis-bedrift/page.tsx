@@ -50,7 +50,10 @@ function formatActivityNote(
   const unavailable = hubT(t, "bedrift.activityUnavailable");
   return [
     formatCountRead(summary.documents, hubT(t, "bedrift.activityDocuments"), unavailable),
+    formatCountRead(summary.documentsPending, hubT(t, "bedrift.activityDocumentsPending"), unavailable),
     formatCountRead(summary.knowledgeItems, hubT(t, "bedrift.activityKnowledge"), unavailable),
+    formatCountRead(summary.knowledgePending, hubT(t, "bedrift.activityPending"), unavailable),
+    formatCountRead(summary.knowledgeGaps, hubT(t, "bedrift.activityGaps"), unavailable),
     formatCountRead(summary.communications, hubT(t, "bedrift.activityComms"), unavailable),
     formatCountRead(summary.meetings, hubT(t, "bedrift.activityMeetings"), unavailable),
   ].join(" · ");

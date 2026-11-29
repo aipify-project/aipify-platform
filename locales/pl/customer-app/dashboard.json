@@ -1320,7 +1320,7 @@
       "status": "Status",
       "actions": "Działania"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "Dostarczanie e-maili z zaproszeniami nie jest podłączone. Możesz przygotować zaproszenie z limitem miejsc i udostępnić link konfiguracyjny ręcznie.",
     "statusLabels": {
       "active": "Active",
       "pending": "Pending",
@@ -1335,6 +1335,14 @@
     "suspendConfirm": "Zawiesić dostęp tej osoby do organizacji? Administrator może później przywrócić dostęp.",
     "saveRole": "Zapisz rolę",
     "actionError": "Nie udało się zapisać zmiany. Sprawdź uprawnienia i spróbuj ponownie.",
-    "actionSaved": "Dostęp zaktualizowany."
+    "actionSaved": "Dostęp zaktualizowany.",
+    "invitePrepareTitle": "Przygotuj zaproszenie",
+    "inviteEmail": "E-mail",
+    "inviteName": "Imię i nazwisko",
+    "invitePrepare": "Przygotuj zaproszenie",
+    "invitePrepared": "Zaproszenie przygotowane.",
+    "inviteEmailNotSent": "Nie wysłano e-maila z zaproszeniem.",
+    "inviteSetupLink": "Link konfiguracyjny",
+    "inviteSeatBlocked": "Brak dostępnych miejsc dla pracowników. Sprawdź pojemność subskrypcji przed zaproszeniem."
   }
 }

@@ -6,7 +6,10 @@ import { useCallback, useEffect, useState } from "react";
 import { AipifyEmptyState } from "@/components/branding";
 import type { CustomerTeamInvitation, CustomerTeamMember } from "@/lib/app/customer-app";
 import { filterProductionPresentableIdentities } from "@/lib/app-production-experience";
-import { TEAM_INVITE_ROLES } from "@/lib/app-portal/team/invite-transport";
+import {
+  prepareTeamInviteTransport,
+  TEAM_INVITE_ROLES,
+} from "@/lib/app-portal/team/invite-transport";
 import { formatDate } from "@/lib/i18n/format-date";
 import { createClient } from "@/lib/supabase/client";
 
@@ -49,6 +52,14 @@ type TeamCenterPanelProps = {
     saveRole: string;
     actionError: string;
     actionSaved: string;
+    invitePrepareTitle: string;
+    inviteEmail: string;
+    inviteName: string;
+    invitePrepare: string;
+    invitePrepared: string;
+    inviteEmailNotSent: string;
+    inviteSetupLink: string;
+    inviteSeatBlocked: string;
   };
 };
 
@@ -71,6 +82,10 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
   const [actionBusy, setActionBusy] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState<string | null>(null);
   const [actionFailed, setActionFailed] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteName, setInviteName] = useState("");
+  const [inviteRole, setInviteRole] = useState<string>("viewer");
+  const [setupLink, setSetupLink] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -145,6 +160,58 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
     setActionBusy(null);
   }
 
+  async function prepareInvite() {
+    setActionFailed(false);
+    setActionMessage(null);
+    setSetupLink(null);
+    const prepared = prepareTeamInviteTransport({ email: inviteEmail, role: inviteRole });
+    if (!prepared.ok) {
+      setActionFailed(true);
+      setActionMessage(labels.actionError);
+      return;
+    }
+    setActionBusy("invite");
+    try {
+      const res = await fetch("/api/app/employees/action", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action_type: "invite_employee",
+          payload: {
+            full_name: inviteName.trim() || inviteEmail.trim(),
+            email: prepared.email,
+            org_role: prepared.role === "viewer" ? "employee" : prepared.role,
+          },
+        }),
+      });
+      const body = (await res.json()) as {
+        ok?: boolean;
+        setup_link?: string;
+        error?: string;
+        message?: string;
+      };
+      if (!res.ok || body.ok === false) {
+        setActionFailed(true);
+        const errText = body.error ?? body.message ?? "";
+        setActionMessage(
+          /seat/i.test(errText) ? labels.inviteSeatBlocked : labels.actionError,
+        );
+      } else {
+        setActionMessage(`${labels.invitePrepared} ${labels.inviteEmailNotSent}`);
+        if (typeof body.setup_link === "string" && body.setup_link) {
+          setSetupLink(body.setup_link);
+        }
+        setInviteEmail("");
+        setInviteName("");
+        await refresh();
+      }
+    } catch {
+      setActionFailed(true);
+      setActionMessage(labels.actionError);
+    }
+    setActionBusy(null);
+  }
+
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
 
   if (loadError || unavailable) {
@@ -178,6 +245,60 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
       <p className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-sm text-[var(--app-text,#202336)]">
         {labels.inviteSoon}
       </p>
+
+      <section className="rounded-2xl border border-[var(--app-border,#e5e7eb)] bg-[var(--app-card,#fff)] p-5 shadow-sm sm:p-6">
+        <h2 className="text-base font-semibold text-[var(--app-text,#111827)] sm:text-lg">
+          {labels.invitePrepareTitle}
+        </h2>
+        <p className="mt-2 text-sm text-[var(--app-text-muted,#4b5563)]">{labels.inviteEmailNotSent}</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <label className="text-sm text-[var(--app-text,#111827)]">
+            {labels.inviteName}
+            <input
+              type="text"
+              value={inviteName}
+              onChange={(e) => setInviteName(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-[var(--app-border,#e5e7eb)] px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="text-sm text-[var(--app-text,#111827)]">
+            {labels.inviteEmail}
+            <input
+              type="email"
+              value={inviteEmail}
+              onChange={(e) => setInviteEmail(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-[var(--app-border,#e5e7eb)] px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="text-sm text-[var(--app-text,#111827)]">
+            {labels.columns.role}
+            <select
+              value={inviteRole}
+              onChange={(e) => setInviteRole(e.target.value)}
+              className="mt-1 w-full rounded-lg border border-[var(--app-border,#e5e7eb)] px-3 py-2 text-sm"
+            >
+              {TEAM_INVITE_ROLES.map((role) => (
+                <option key={role} value={role}>
+                  {labels.roleLabels[role] ?? role}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <button
+          type="button"
+          disabled={actionBusy === "invite" || !inviteEmail.trim()}
+          onClick={() => void prepareInvite()}
+          className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+        >
+          {labels.invitePrepare}
+        </button>
+        {setupLink ? (
+          <p className="mt-3 break-all text-sm text-[var(--app-text,#111827)]">
+            {labels.inviteSetupLink}: {setupLink}
+          </p>
+        ) : null}
+      </section>
 
       {actionMessage ? (
         <p

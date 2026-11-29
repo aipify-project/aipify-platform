@@ -42,6 +42,8 @@ export type DocumentManagementLabels = {
   statusArchived: string;
   searchPlaceholder: string;
   searchResults: string;
+  loadError: string;
+  retry: string;
 };
 
 export type KnowledgeManagementLabels = {
@@ -106,6 +108,8 @@ export function buildDocumentManagementLabels(t: Translator): DocumentManagement
     statusArchived: t(`${p}.statusArchived`),
     searchPlaceholder: t(`${p}.searchPlaceholder`),
     searchResults: t(`${p}.searchResults`),
+    loadError: t(`${p}.loadError`),
+    retry: t(`${p}.retry`),
   };
 }
 

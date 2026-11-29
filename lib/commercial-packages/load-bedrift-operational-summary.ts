@@ -18,6 +18,7 @@ export type CountRead =
 
 export type BedriftOperationalSummary = {
   documents: CountRead;
+  documentsPending: CountRead;
   knowledgeItems: CountRead;
   knowledgePending: CountRead;
   knowledgeGaps: CountRead;
@@ -34,6 +35,7 @@ const UNAVAILABLE: CountRead = { kind: "unavailable" };
 export async function loadBedriftOperationalSummary(): Promise<BedriftOperationalSummary> {
   const empty: BedriftOperationalSummary = {
     documents: UNAVAILABLE,
+    documentsPending: UNAVAILABLE,
     knowledgeItems: UNAVAILABLE,
     knowledgePending: UNAVAILABLE,
     knowledgeGaps: UNAVAILABLE,
@@ -77,8 +79,10 @@ export async function loadBedriftOperationalSummary(): Promise<BedriftOperationa
       const parsed = parseDocumentManagementCenter(docsRes.raw);
       if (parsed?.found && parsed.overview) {
         summary.documents = countAvailable(parsed.overview.total);
+        summary.documentsPending = countAvailable(parsed.overview.pending_review);
       } else if (parsed?.found) {
         summary.documents = countAvailable(0);
+        summary.documentsPending = countAvailable(0);
       }
     }
 

@@ -8804,7 +8804,8 @@
         "nextComms": "Granska kommunikation",
         "nextCommsBody": "Läs eller skapa interna meddelanden för organisationen.",
         "nextMeetings": "Granska möten",
-        "nextMeetingsBody": "Öppna interna möten registrerade för organisationen."
+        "nextMeetingsBody": "Öppna interna möten registrerade för organisationen.",
+        "activityDocumentsPending": "{count} dokument väntar på granskning"
       },
       "account": {
         "overviewTitle": "Kontocenter",
