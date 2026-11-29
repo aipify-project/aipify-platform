@@ -9,8 +9,12 @@ export const AIPIFY_BILLING_EMAIL = COMPANY_CONFIG.billingContactEmail;
 export const AIPIFY_CONTACT_EMAIL = COMPANY_CONFIG.contactEmail;
 export const AIPIFY_PLATFORM_VERSION = "1.0.0";
 
-/** Payment grace period before services pause (Phase 20). */
-export const PAYMENT_GRACE_PERIOD_DAYS = 3;
+/**
+ * Payment grace period before services pause.
+ * Owner-approved renewal policy: 5 calendar days (Agent 1 Core is authoritative;
+ * this constant must not reintroduce the superseded 3-day customer copy).
+ */
+export const PAYMENT_GRACE_PERIOD_DAYS = 5;
 
 export const LICENSE_CENTER_SECTIONS: readonly LicenseCenterSectionId[] = [
   "license_information",

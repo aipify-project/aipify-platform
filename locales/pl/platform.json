@@ -5796,7 +5796,12 @@
       "disable": "Wstrzymaj",
       "noPermissions": "Nie są wymagane żadne specjalne uprawnienia.",
       "noAudit": "Nie zarejestrowano jeszcze zdarzeń audytowych."
-    }
+    },
+    "legacyNavHiddenTitle": "Skills Marketplace jest ukryty w głównej nawigacji",
+    "legacyNavHiddenBody": "Ta bezpośrednia trasa pozostaje dostępna dla uprawnionych operatorów platformy. Na co dzień używaj Centrum produktów, Zatwierdzeń i Statusu systemu. Żadne skills nie zostały usunięte.",
+    "legacyLinkProduct": "Centrum produktów",
+    "legacyLinkApprovals": "Zatwierdzenia",
+    "legacyLinkSystem": "Status systemu"
   },
   "moduleRegistry": {
     "title": "Rejestr modułów",

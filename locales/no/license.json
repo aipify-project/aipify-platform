@@ -20,7 +20,7 @@
     "subtitle": "Transparens om eierskap, lisens, data og abonnementet ditt.",
     "loading": "Går gjennom kontostatus…",
     "backToApp": "Tilbake til kontrollsenteret",
-    "graceBanner": "Betalingen er forfalt. Du er innenfor den 3-dagers utsettelsesperioden med full tilgang. Oppdater fakturering for å unngå pause i tjenesten.",
+    "graceBanner": "Betalingen er forfalt. Du er innenfor den 5-dagers utsettelsesperioden med full tilgang. Oppdater fakturering for å unngå pause i tjenesten.",
     "pausedBanner": "Tjenestene er pauset på grunn av et forfalt abonnement.",
     "billingCta": "Gå til fakturering",
     "subscription": {

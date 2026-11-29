@@ -20,7 +20,7 @@
     "subtitle": "Transparens om ägarskap, licens, data och din prenumeration.",
     "loading": "Granskar kontostatus…",
     "backToApp": "Tillbaka till kontrollcentret",
-    "graceBanner": "Betalningen är förfallen. Du är inom den 3-dagars anståndsperioden med full åtkomst. Uppdatera fakturering för att undvika tjänstepaus.",
+    "graceBanner": "Betalningen är förfallen. Du är inom den 5-dagars anståndsperioden med full åtkomst. Uppdatera fakturering för att undvika tjänstepaus.",
     "pausedBanner": "Tjänsterna är pausade på grund av en förfallen prenumeration.",
     "billingCta": "Gå till fakturering",
     "subscription": {

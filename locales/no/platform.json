@@ -4156,7 +4156,12 @@
       "disable": "Pause",
       "noPermissions": "No special permissions required.",
       "noAudit": "No audit events recorded yet."
-    }
+    },
+    "legacyNavHiddenTitle": "Skills Marketplace er skjult fra hovednavigasjonen",
+    "legacyNavHiddenBody": "Denne direkte ruten er fortsatt tilgjengelig for autoriserte plattformoperatorer. Bruk Produktsenter, Godkjenninger og Systemstatus for daglig styring. Ingen skills er slettet.",
+    "legacyLinkProduct": "Produktsenter",
+    "legacyLinkApprovals": "Godkjenninger",
+    "legacyLinkSystem": "Systemstatus"
   },
   "billingExperience": {
     "principle": "Aipify støtter både umiddelbar aktivering og bedriftsfakturering. Dette er en visning, ikke en aktiv betaling.",

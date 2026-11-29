@@ -163,4 +163,4 @@ export const COMMERCIAL_OPEN_OWNER_APPROVALS = [
 ] as const;
 
 /** Mirrors lib/license PAYMENT_GRACE_PERIOD_DAYS without importing server modules. */
-export const COMMERCIAL_PAYMENT_GRACE_DAYS = 3 as const;
+export const COMMERCIAL_PAYMENT_GRACE_DAYS = 5 as const;

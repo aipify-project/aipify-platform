@@ -34,8 +34,8 @@ export type PaymentRecoveryDecision =
       reason: string;
     };
 
-/** Default grace for past_due before suspend (owner-approved commercial baseline). */
-export const DEFAULT_PAST_DUE_GRACE_DAYS = 3;
+/** Default grace for past_due before suspend (owner-approved commercial baseline: 5 days). */
+export const DEFAULT_PAST_DUE_GRACE_DAYS = 5;
 
 export function decidePaymentRecovery(input: {
   stripeSubscriptionStatus: PaymentFailureState | "active" | "trialing" | string;
