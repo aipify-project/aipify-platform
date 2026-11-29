@@ -39,6 +39,9 @@ export default function MarketingFooter({ appName, marketing, locale }: Marketin
   const legalLinks = [
     { label: labels.privacy, href: "/privacy" },
     { label: labels.terms, href: "/terms" },
+    { label: labels.cookies, href: "/cookies" },
+    { label: labels.subscriptionPolicy, href: "/subscription-refund" },
+    { label: labels.dpa, href: "/dpa" },
     { label: labels.growthPartnerTerms, href: "/growth-partner-terms" },
   ];
 

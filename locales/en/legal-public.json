@@ -1,0 +1,207 @@
+{
+  "privacyPage": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: November 2026",
+    "draftNotice": "This policy describes how Aipify Group AS handles personal data in the Aipify Business Operating System. It is a professional working draft pending legal owner review. It does not invent certifications, retention calendars, or unnamed subprocessors.",
+    "metaDescription": "How Aipify Group AS processes personal data for Aipify — customer ownership, metadata-first intelligence, and how to contact us.",
+    "sections": {
+      "controller": {
+        "title": "Who is responsible",
+        "body": "The controller for the Aipify platform service is Aipify Group AS, a company registered in Norway (organization number 937 978 960), with headquarters in Bergen, Norway. Product name: Aipify. Website: https://aipify.ai."
+      },
+      "ownership": {
+        "title": "You own your data",
+        "body": "Customer operational data belongs to the customer. Aipify owns the intelligence layer — metadata, patterns, and approved learning summaries only. We do not claim ownership of your emails, chats, orders, or files."
+      },
+      "roles": {
+        "title": "Roles",
+        "body": "For account, billing identity, and platform operation, Aipify Group AS is the controller. For content and records you place in your tenant (support cases, knowledge, customer communications), your organization is the controller and Aipify processes that data on your instructions as a processor."
+      },
+      "collection": {
+        "title": "Categories of data",
+        "body": "We process: account and contact details you provide; authentication and security events; installation and domain metadata; configuration; license and agreement status; anonymised operational metrics. We do not store raw email content, chat transcripts, or payment card data in learning memory."
+      },
+      "purposes": {
+        "title": "Purposes",
+        "body": "We process data to provide and secure the service, authenticate users, operate licensed modules, send necessary service notices, improve reliability using approved metadata, and meet legal obligations. We do not sell personal data."
+      },
+      "legalBasis": {
+        "title": "Legal bases",
+        "body": "Depending on the activity we rely on: performance of a contract (providing the licensed service); legitimate interests (security, service integrity, product improvement using metadata); consent where a cookie or optional notification requires it; and legal obligation where the law requires records."
+      },
+      "noSurveillance": {
+        "title": "No employee surveillance",
+        "body": "Aipify does not monitor employees, keystrokes, screens, private files, or browsing history. Presence indicators reflect system state — not individual surveillance."
+      },
+      "processors": {
+        "title": "Processors and transfers",
+        "body": "Hosting, authentication, and related infrastructure providers process data on our instructions. A current named subprocessor list is maintained internally and will be published after legal review. Until then, contact contact@aipify.ai. Transfers outside your country, if any, use appropriate safeguards required by applicable law."
+      },
+      "retention": {
+        "title": "Storage",
+        "body": "Account and configuration data are kept while the customer agreement is active and for a limited period afterwards where law requires. Exact day-count schedules are not published until legal review completes. You may request deletion of tenant operational data subject to legal holds and backup cycles."
+      },
+      "security": {
+        "title": "Security",
+        "body": "Access is role-based. Tenant data is isolated. Sensitive actions require human approval. We log security-relevant events. We do not claim named certifications on this page unless independently verified in the legal review pack."
+      },
+      "rights": {
+        "title": "Your rights",
+        "body": "Depending on applicable law you may request access, correction, deletion, restriction, portability, or objection. Use contact@aipify.ai. You may also contact your local data protection authority. These rights may be limited where we must keep records for law or security."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "See the Cookie Policy for first-party language preference and essential session cookies. We do not add extra advertising trackers without a separate approval."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Privacy questions: contact@aipify.ai"
+      },
+      "changes": {
+        "title": "Changes",
+        "body": "We will update this page when the policy changes. The date above shows the latest published draft."
+      }
+    }
+  },
+  "termsPage": {
+    "title": "Terms of Service",
+    "updated": "Last updated: November 2026",
+    "draftNotice": "These terms describe the license to use Aipify. They are a professional working draft pending legal owner review. Payment, refund, and cooling-off details follow the Subscription & refunds page and Agent 1 billing when checkout is activated. Aipify Group AS does not guarantee approval by any payment provider.",
+    "metaDescription": "License terms for Aipify, proprietary software owned by Aipify Group AS.",
+    "sections": {
+      "parties": {
+        "title": "Agreement",
+        "body": "These terms are between the customer organization and Aipify Group AS (Norway, org. no. 937 978 960). Aipify is the product. The customer receives a license, not ownership of the software."
+      },
+      "license": {
+        "title": "Software license",
+        "body": "Aipify is proprietary software owned by Aipify Group AS. Customers receive a license to use the service — not ownership of the software."
+      },
+      "use": {
+        "title": "Acceptable use",
+        "body": "Use Aipify in compliance with applicable law and your organization's policies. Do not attempt to bypass tenant isolation, approval controls, or security measures. Do not use the service to harm people or to claim that Aipify replaces human accountability."
+      },
+      "accounts": {
+        "title": "Accounts and control",
+        "body": "The customer organization owns the workspace. Administrators invite users within licensed capacity. Humans approve sensitive actions. Aipify prepares and informs; it does not take hidden actions."
+      },
+      "fees": {
+        "title": "Fees and billing",
+        "body": "Paid plans, invoices, taxes, and recurring billing are issued by Aipify Group AS when commercial checkout is activated. Until checkout is live, listed prices are informational. See Subscription & refunds. Payment provider rules may also apply and are not restated here."
+      },
+      "availability": {
+        "title": "Service",
+        "body": "We work to keep Aipify available and secure. We do not promise uninterrupted service or specific uptime percentages on this page. Maintenance and updates change software, not customer data ownership."
+      },
+      "liability": {
+        "title": "Limitation",
+        "body": "To the extent permitted by law, Aipify Group AS is not liable for indirect or consequential loss. Mandatory consumer or local law rights are not excluded. Nothing in this draft is a warranty of fitness for a particular procurement outcome."
+      },
+      "termination": {
+        "title": "End of agreement",
+        "body": "Either party may end the agreement according to the billing terms then in force. After access ends, we retain only what law requires. Customer operational data remains the customer's; export and deletion follow the privacy policy."
+      },
+      "law": {
+        "title": "Governing law",
+        "body": "These terms are governed by the laws of Norway, without limiting mandatory rights that apply in the customer's country."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Legal inquiries: contact@aipify.ai"
+      }
+    }
+  },
+  "cookiesPage": {
+    "title": "Cookie Policy",
+    "updated": "Last updated: November 2026",
+    "draftNotice": "Working draft pending legal owner review. No additional advertising trackers are introduced by this page.",
+    "metaDescription": "Cookies used by Aipify — essential session and language preference.",
+    "sections": {
+      "what": {
+        "title": "What we use",
+        "body": "Aipify uses first-party cookies needed to run the site: session and authentication cookies, and a language-preference cookie so the interface stays in the language you choose."
+      },
+      "consent": {
+        "title": "Consent",
+        "body": "Essential cookies are required for the service. Optional analytics, if enabled later, will only run after a documented consent mechanism. This page does not activate new trackers."
+      },
+      "control": {
+        "title": "Your controls",
+        "body": "You can delete cookies in your browser. Blocking essential cookies may prevent sign-in. Language preference can be changed in the footer language selector."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Questions: contact@aipify.ai"
+      }
+    }
+  },
+  "subscriptionPolicyPage": {
+    "title": "Subscription and refunds",
+    "updated": "Last updated: November 2026",
+    "draftNotice": "Working draft pending legal owner review and alignment with live billing terms. Checkout is not claimed live on this page. Aipify Group AS does not guarantee that any payment provider will approve an application.",
+    "metaDescription": "How Aipify subscriptions, invoices, cancellation, and refunds work when billing is activated.",
+    "sections": {
+      "issuer": {
+        "title": "Who bills",
+        "body": "Paid Aipify licenses are billed by Aipify Group AS when commercial checkout is activated. Invoices and receipts come from that billing record — not from a seller program or a Growth Partner."
+      },
+      "plans": {
+        "title": "Plans",
+        "body": "Published catalog prices exclude VAT unless stated otherwise. Missing catalog prices are shown as unavailable — never as zero. Custom enterprise agreements are quoted separately and are not auto-checked out."
+      },
+      "recurring": {
+        "title": "Recurring billing",
+        "body": "When checkout is active, subscriptions renew according to the plan interval shown at purchase. Failed payments may pause service after any grace period stated in the live billing terms. We do not invent a grace period length on this page."
+      },
+      "cancel": {
+        "title": "Cancellation",
+        "body": "Administrators cancel or change plans in billing settings when those controls are activated. Cancellation stops future charges according to the then-current agreement. It does not delete your configuration."
+      },
+      "refunds": {
+        "title": "Refunds",
+        "body": "Refund eligibility follows the signed agreement and mandatory law (including consumer rights where they apply). B2B customers may have different rights than consumers. Exact refund windows will be published after legal review and must match the payment provider and Agent 1 billing source of record. This page does not promise a specific refund amount or cooling-off period."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Billing questions: contact@aipify.ai"
+      }
+    }
+  },
+  "dpaPage": {
+    "title": "Data processing",
+    "updated": "Last updated: November 2026",
+    "draftNotice": "Working draft of processing terms pending legal owner review. It is not a signed DPA. Enterprise customers may request a signed agreement via contact@aipify.ai.",
+    "metaDescription": "How Aipify Group AS processes tenant data as a processor.",
+    "sections": {
+      "scope": {
+        "title": "Scope",
+        "body": "Where Aipify processes personal data on behalf of a customer organization, Aipify Group AS acts as processor and the customer acts as controller for that tenant content."
+      },
+      "instructions": {
+        "title": "Instructions",
+        "body": "We process tenant operational data only to provide the licensed service, follow documented customer instructions, and meet legal obligations. We do not use tenant communications as advertising data."
+      },
+      "security": {
+        "title": "Security measures",
+        "body": "Measures include tenant isolation, role-based access, authentication, audit of sensitive actions, and encryption in transit on public HTTPS endpoints. Named certification claims are withheld until verified."
+      },
+      "subprocessors": {
+        "title": "Subprocessors",
+        "body": "Infrastructure and authentication providers may process data on our behalf. A public named list will follow legal review. Contact contact@aipify.ai for the current internal list."
+      },
+      "assistance": {
+        "title": "Assistance",
+        "body": "We assist with reasonably scoped data-subject requests and security notices related to the service. Contact contact@aipify.ai."
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Data processing inquiries: contact@aipify.ai"
+      }
+    }
+  },
+  "footer": {
+    "cookies": "Cookie Policy",
+    "subscriptionPolicy": "Subscription & refunds",
+    "dpa": "Data processing"
+  }
+}

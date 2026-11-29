@@ -12,6 +12,9 @@ const salesSupport = "app/(kompis-sales)/contact/support/page.tsx";
 const salesCsp = "app/(kompis-sales)/certified-sales-partner/page.tsx";
 const salesPrivacy = "app/(kompis-sales)/privacy/page.tsx";
 const salesTerms = "app/(kompis-sales)/terms/page.tsx";
+const salesCookies = "app/(kompis-sales)/cookies/page.tsx";
+const salesSubscription = "app/(kompis-sales)/subscription-refund/page.tsx";
+const salesDpa = "app/(kompis-sales)/dpa/page.tsx";
 const chrome = "components/marketing/kompis-web-sales/KompisWebSalesChrome.tsx";
 
 assert.ok(existsSync(join(root, salesSupport)), "contact/support must live under (kompis-sales)");
@@ -27,12 +30,21 @@ assert.equal(
   "marketing certified-sales-partner must not remount mega-nav",
 );
 
-for (const rel of [salesSupport, salesCsp, salesPrivacy, salesTerms]) {
+for (const rel of [salesSupport, salesCsp, salesPrivacy, salesTerms, salesCookies, salesSubscription, salesDpa]) {
   const src = read(rel);
-  assert.match(src, /KompisWebSalesChrome|KompisWebLegalShell/, `${rel} must use sales chrome`);
+  assert.match(
+    src,
+    /KompisWebSalesChrome|KompisWebLegalShell|PublicLegalRoutePage/,
+    `${rel} must use sales chrome`,
+  );
   assert.doesNotMatch(src, /MarketingNavbar/, `${rel} must not import MarketingNavbar`);
   assert.doesNotMatch(src, /MarketingFooter/, `${rel} must not import MarketingFooter`);
 }
+
+const legalHelper = read("lib/marketing/public-legal-page.tsx");
+assert.match(legalHelper, /KompisWebLegalShell/);
+assert.doesNotMatch(legalHelper, /MarketingNavbar/);
+assert.doesNotMatch(legalHelper, /MarketingFooter/);
 
 const supportSrc = read(salesSupport);
 assert.match(supportSrc, /PublicSafeBackLink/, "contact/support uses safe back");

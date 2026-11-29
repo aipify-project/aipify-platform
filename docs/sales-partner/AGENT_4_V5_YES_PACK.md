@@ -1,5 +1,7 @@
 # Agent 4 — V5 YES pack (fail-closed until owner activates)
 
+Superseded for sequencing by `docs/sales-partner/AGENT_4_V6_YES_PACK.md` — SHA values unchanged. No gates flipped in V5 or V6.
+
 Consolidated activation checklist for Sales Partner white-label, email, attribution, and marketing materials.
 **No gate in this pack is LIVE.** Production writers/send/analytics remain closed until each separate YES.
 

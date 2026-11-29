@@ -1,0 +1,207 @@
+{
+  "privacyPage": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: noviembre de 2026",
+    "draftNotice": "Esta política describe cómo Aipify Group AS trata datos personales en Aipify. Es un borrador profesional pendiente de revisión jurídica del propietario. No inventa certificaciones, calendarios de conservación ni subencargados con nombre.",
+    "metaDescription": "Cómo Aipify Group AS trata datos personales de Aipify — titularidad del cliente, metadatos primero y contacto.",
+    "sections": {
+      "controller": {
+        "title": "Quién es responsable",
+        "body": "El responsable del servicio de la plataforma Aipify es Aipify Group AS, registrada en Noruega (número 937 978 960), con sede en Bergen. Nombre del producto: Aipify. Sitio: https://aipify.ai."
+      },
+      "ownership": {
+        "title": "Tú eres dueño de tus datos",
+        "body": "Los datos operativos del cliente pertenecen al cliente. Aipify posee la capa de inteligencia: metadatos, patrones y resúmenes de aprendizaje aprobados. No reclamamos correos, chats, pedidos ni archivos."
+      },
+      "roles": {
+        "title": "Roles",
+        "body": "Para la cuenta, la identidad de facturación y el funcionamiento de la plataforma, Aipify Group AS es el responsable. Para el contenido de su espacio de inquilino, su organización es el responsable y Aipify trata esos datos como encargado según sus instrucciones."
+      },
+      "collection": {
+        "title": "Categorías de datos",
+        "body": "Tratamos: datos de cuenta y contacto que usted facilita; eventos de autenticación y seguridad; metadatos de instalación y dominio; configuración; estado de licencia y acuerdo; métricas operativas anonimizadas. No almacenamos correo, chat ni datos de tarjeta en bruto en la memoria de aprendizaje."
+      },
+      "purposes": {
+        "title": "Finalidades",
+        "body": "Tratamos datos para prestar y proteger el servicio, autenticar usuarios, operar módulos licenciados, enviar avisos de servicio necesarios, mejorar la fiabilidad con metadatos aprobados y cumplir obligaciones legales. No vendemos datos personales."
+      },
+      "legalBasis": {
+        "title": "Bases jurídicas",
+        "body": "Según la actividad: ejecución de un contrato; interés legítimo (seguridad, integridad, mejora con metadatos); consentimiento cuando una cookie o un aviso opcional lo exige; y obligación legal."
+      },
+      "noSurveillance": {
+        "title": "Sin vigilancia de empleados",
+        "body": "Aipify no vigila empleados, pulsaciones, pantallas, archivos privados ni historial de navegación. Los indicadores de presencia reflejan el estado del sistema, no la vigilancia."
+      },
+      "processors": {
+        "title": "Encargados y transferencias",
+        "body": "El alojamiento, la autenticación y la infraestructura relacionada tratan datos según nuestras instrucciones. Una lista nominada de subencargados se mantiene internamente y se publicará tras la revisión jurídica. Hasta entonces: contact@aipify.ai."
+      },
+      "retention": {
+        "title": "Conservación",
+        "body": "Los datos de cuenta y configuración se conservan mientras el acuerdo está activo y durante un periodo limitado después cuando la ley lo exige. Los plazos exactos en días se publicarán tras la revisión jurídica."
+      },
+      "security": {
+        "title": "Seguridad",
+        "body": "El acceso es por roles. Los datos del inquilino están aislados. Las acciones sensibles requieren aprobación humana. Registramos eventos de seguridad. No afirmamos certificaciones nominadas aquí sin verificación."
+      },
+      "rights": {
+        "title": "Sus derechos",
+        "body": "Según la ley aplicable puede solicitar acceso, rectificación, supresión, limitación, portabilidad u oposición. Use contact@aipify.ai. También puede contactar a su autoridad de protección de datos."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "Consulte la política de cookies para el idioma y las cookies de sesión esenciales. No añadimos rastreadores publicitarios extra sin una aprobación aparte."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Preguntas de privacidad: contact@aipify.ai"
+      },
+      "changes": {
+        "title": "Cambios",
+        "body": "Actualizaremos esta página cuando cambie la política. La fecha anterior muestra el último borrador publicado."
+      }
+    }
+  },
+  "termsPage": {
+    "title": "Términos de servicio",
+    "updated": "Última actualización: noviembre de 2026",
+    "draftNotice": "Estos términos describen la licencia para usar Aipify. Son un borrador profesional pendiente de revisión jurídica. El pago y los reembolsos siguen la página de suscripción y el facturado real cuando el checkout esté activado. Aipify Group AS no garantiza la aprobación de ningún proveedor de pagos.",
+    "metaDescription": "Términos de licencia de Aipify, software propietario de Aipify Group AS.",
+    "sections": {
+      "parties": {
+        "title": "Acuerdo",
+        "body": "Estos términos son entre la organización cliente y Aipify Group AS (Noruega, n.º 937 978 960). Aipify es el producto. El cliente recibe una licencia, no la propiedad del software."
+      },
+      "license": {
+        "title": "Licencia de software",
+        "body": "Aipify es software propietario de Aipify Group AS. Los clientes reciben una licencia para usar el servicio, no la propiedad del software."
+      },
+      "use": {
+        "title": "Uso aceptable",
+        "body": "Use Aipify conforme a la ley aplicable y las políticas de su organización. No intente eludir el aislamiento del inquilino, los controles de aprobación ni la seguridad. No use el servicio para dañar a las personas ni para afirmar que Aipify sustituye la responsabilidad humana."
+      },
+      "accounts": {
+        "title": "Cuentas y control",
+        "body": "La organización cliente es dueña del espacio de trabajo. Los administradores invitan usuarios dentro de la capacidad licenciada. Las personas aprueban las acciones sensibles."
+      },
+      "fees": {
+        "title": "Tarifas y facturación",
+        "body": "Los planes de pago, facturas, impuestos y facturación recurrente los emite Aipify Group AS cuando el checkout comercial está activado. Hasta que el checkout esté en vivo, los precios listados son informativos."
+      },
+      "availability": {
+        "title": "Servicio",
+        "body": "Trabajamos para que Aipify esté disponible y sea seguro. No prometemos servicio ininterrumpido ni porcentajes concretos de disponibilidad en esta página."
+      },
+      "liability": {
+        "title": "Limitación",
+        "body": "En la medida permitida por la ley, Aipify Group AS no responde de pérdidas indirectas. No se excluyen derechos imperativos de consumidores o locales."
+      },
+      "termination": {
+        "title": "Fin del acuerdo",
+        "body": "Cualquiera de las partes puede terminar según los términos de facturación entonces vigentes. Tras el fin del acceso conservamos solo lo que exige la ley."
+      },
+      "law": {
+        "title": "Ley aplicable",
+        "body": "Estos términos se rigen por la ley de Noruega, sin limitar derechos imperativos del país del cliente."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Consultas jurídicas: contact@aipify.ai"
+      }
+    }
+  },
+  "cookiesPage": {
+    "title": "Política de cookies",
+    "updated": "Última actualización: noviembre de 2026",
+    "draftNotice": "Borrador pendiente de revisión jurídica. Esta página no introduce rastreadores publicitarios nuevos.",
+    "metaDescription": "Cookies de Aipify: sesión esencial y preferencia de idioma.",
+    "sections": {
+      "what": {
+        "title": "Qué usamos",
+        "body": "Aipify usa cookies propias necesarias para el sitio: sesión y autenticación, y una cookie de idioma."
+      },
+      "consent": {
+        "title": "Consentimiento",
+        "body": "Las cookies esenciales son necesarias para el servicio. La analítica opcional, si se activa más adelante, solo se ejecutará tras un mecanismo de consentimiento documentado."
+      },
+      "control": {
+        "title": "Sus controles",
+        "body": "Puede borrar cookies en el navegador. Bloquear las esenciales puede impedir el inicio de sesión."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Preguntas: contact@aipify.ai"
+      }
+    }
+  },
+  "subscriptionPolicyPage": {
+    "title": "Suscripción y reembolsos",
+    "updated": "Última actualización: noviembre de 2026",
+    "draftNotice": "Borrador pendiente de revisión jurídica y alineación con los términos de facturación en vivo. No se afirma que el checkout esté en vivo. Aipify Group AS no garantiza que un proveedor de pagos apruebe una solicitud.",
+    "metaDescription": "Cómo funcionan las suscripciones, facturas, cancelación y reembolsos de Aipify cuando la facturación está activada.",
+    "sections": {
+      "issuer": {
+        "title": "Quién factura",
+        "body": "Las licencias de pago de Aipify las factura Aipify Group AS cuando el checkout comercial está activado. Facturas y recibos salen de ese registro, no de un programa de vendedores."
+      },
+      "plans": {
+        "title": "Planes",
+        "body": "Los precios de catálogo publicados excluyen el IVA salvo que se indique lo contrario. Los precios ausentes se muestran como no disponibles, nunca como cero."
+      },
+      "recurring": {
+        "title": "Facturación recurrente",
+        "body": "Cuando el checkout está activo, las suscripciones se renuevan según el intervalo mostrado en la compra. Un pago fallido puede pausar el servicio tras cualquier periodo de gracia de los términos en vivo. No inventamos aquí la duración de la gracia."
+      },
+      "cancel": {
+        "title": "Cancelación",
+        "body": "Los administradores cancelan o cambian el plan en la facturación cuando esos controles están activados. La cancelación detiene cargos futuros según el acuerdo. No elimina la configuración."
+      },
+      "refunds": {
+        "title": "Reembolsos",
+        "body": "Los reembolsos siguen el acuerdo firmado y la ley imperativa (incluidos derechos de consumidores cuando apliquen). B2B puede tener derechos distintos a los consumidores. Las ventanas exactas se publicarán tras la revisión jurídica."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Preguntas de facturación: contact@aipify.ai"
+      }
+    }
+  },
+  "dpaPage": {
+    "title": "Tratamiento de datos",
+    "updated": "Última actualización: noviembre de 2026",
+    "draftNotice": "Borrador de términos de tratamiento pendiente de revisión jurídica. No es un DPA firmado. Los clientes Enterprise pueden solicitar un acuerdo firmado en contact@aipify.ai.",
+    "metaDescription": "Cómo Aipify Group AS trata datos del inquilino como encargado.",
+    "sections": {
+      "scope": {
+        "title": "Ámbito",
+        "body": "Cuando Aipify trata datos personales por cuenta de una organización cliente, Aipify Group AS actúa como encargado y el cliente como responsable de ese contenido."
+      },
+      "instructions": {
+        "title": "Instrucciones",
+        "body": "Tratamos datos operativos del inquilino solo para prestar el servicio licenciado, seguir instrucciones documentadas y cumplir la ley. No usamos las comunicaciones del cliente como datos publicitarios."
+      },
+      "security": {
+        "title": "Medidas de seguridad",
+        "body": "Incluyen aislamiento del inquilino, acceso por roles, autenticación, auditoría de acciones sensibles y cifrado en tránsito en puntos HTTPS públicos."
+      },
+      "subprocessors": {
+        "title": "Subencargados",
+        "body": "Proveedores de infraestructura y autenticación pueden tratar datos por nuestra cuenta. Una lista pública nominada seguirá a la revisión jurídica."
+      },
+      "assistance": {
+        "title": "Asistencia",
+        "body": "Ayudamos con solicitudes de interesados de alcance razonable y avisos de seguridad relacionados con el servicio."
+      },
+      "contact": {
+        "title": "Contacto",
+        "body": "Tratamiento de datos: contact@aipify.ai"
+      }
+    }
+  },
+  "footer": {
+    "cookies": "Cookies",
+    "subscriptionPolicy": "Suscripción y reembolsos",
+    "dpa": "Tratamiento de datos"
+  }
+}

@@ -3,6 +3,7 @@ export * from "./catalog-pricing";
 export * from "./white-label";
 export * from "./email-templates";
 export * from "./email-engine";
+export * from "./email-outbox-contract";
 export * from "./sales-page";
 export * from "./onboarding";
 export * from "./branding-core";

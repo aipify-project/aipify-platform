@@ -99,7 +99,7 @@ for (const rel of [
   "app/(kompis-sales)/contact/support/page.tsx",
 ]) {
   const src = read(rel);
-  assert.match(src, /KompisWebSalesChrome|KompisWebLegalShell/, `${rel} keeps sales chrome`);
+  assert.match(src, /KompisWebSalesChrome|KompisWebLegalShell|PublicLegalRoutePage/, `${rel} keeps sales chrome`);
   assert.doesNotMatch(src, /Back to Kompis Web|Tilbake til Kompis Web/);
 }
 
