@@ -9013,6 +9013,18 @@
       "subject": "Emne",
       "content": "Indhold",
       "materialKey": "Materialenøgle"
+    },
+    "settings": {
+      "publishing": "Publicering",
+      "fileUpload": "Filupload",
+      "publicEmbed": "Indlejring af webstedsbillede",
+      "enterprisePrograms": "Virksomhedssalgsprogrammer",
+      "signedUrlLifetime": "Levetid for signeret download",
+      "maxUploadSize": "Maksimal uploadstørrelse",
+      "materialLanguages": "Tilgængelige materialesprog",
+      "privateStorage": "Privat lagring",
+      "on": "Til",
+      "off": "Fra"
     }
   }
 }

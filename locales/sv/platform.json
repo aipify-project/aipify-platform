@@ -9513,6 +9513,18 @@
       "subject": "Ämne",
       "content": "Innehåll",
       "materialKey": "Materialnyckel"
+    },
+    "settings": {
+      "publishing": "Publicering",
+      "fileUpload": "Filuppladdning",
+      "publicEmbed": "Inbäddning av webbplatsbild",
+      "enterprisePrograms": "Företagsförsäljningsprogram",
+      "signedUrlLifetime": "Livstid för signerad nedladdning",
+      "maxUploadSize": "Maximal uppladdningsstorlek",
+      "materialLanguages": "Tillgängliga materialspråk",
+      "privateStorage": "Privat lagring",
+      "on": "På",
+      "off": "Av"
     }
   }
 }

@@ -9513,6 +9513,18 @@
       "subject": "Тема",
       "content": "Вміст",
       "materialKey": "Ключ матеріалу"
+    },
+    "settings": {
+      "publishing": "Публікація",
+      "fileUpload": "Завантаження файлів",
+      "publicEmbed": "Вбудовування зображення на сайт",
+      "enterprisePrograms": "Корпоративні програми продажів",
+      "signedUrlLifetime": "Час життя підписаного завантаження",
+      "maxUploadSize": "Максимальний розмір завантаження",
+      "materialLanguages": "Доступні мови матеріалів",
+      "privateStorage": "Приватне сховище",
+      "on": "Увімкнено",
+      "off": "Вимкнено"
     }
   }
 }

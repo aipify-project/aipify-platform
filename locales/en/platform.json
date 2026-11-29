@@ -9519,6 +9519,18 @@
       "subject": "Subject",
       "content": "Content",
       "materialKey": "Material key"
+    },
+    "settings": {
+      "publishing": "Publishing",
+      "fileUpload": "File upload",
+      "publicEmbed": "Website image embed",
+      "enterprisePrograms": "Enterprise sales programs",
+      "signedUrlLifetime": "Signed download lifetime",
+      "maxUploadSize": "Maximum upload size",
+      "materialLanguages": "Material languages available",
+      "privateStorage": "Private storage",
+      "on": "On",
+      "off": "Off"
     }
   }
 }

@@ -9274,6 +9274,18 @@
       "subject": "Emne",
       "content": "Innhold",
       "materialKey": "Materiellnøkkel"
+    },
+    "settings": {
+      "publishing": "Publisering",
+      "fileUpload": "Filopplasting",
+      "publicEmbed": "Nettsted-bildeinnbygging",
+      "enterprisePrograms": "Bedriftssalgsprogrammer",
+      "signedUrlLifetime": "Levetid for signert nedlasting",
+      "maxUploadSize": "Maksimal opplastingsstørrelse",
+      "materialLanguages": "Tilgjengelige materiellspråk",
+      "privateStorage": "Privat lagring",
+      "on": "På",
+      "off": "Av"
     }
   }
 }

@@ -78,7 +78,7 @@ const linkOnly = buildMarketingReferralHtml({
 });
 assert.equal(linkOnly.ok, true);
 if (linkOnly.ok) {
-  assert.match(linkOnly.html, /rel="noopener noreferrer"/);
+  assert.match(linkOnly.html, /rel="sponsored noopener noreferrer"/);
   assert.doesNotMatch(linkOnly.html, /<img /);
 }
 
@@ -92,6 +92,19 @@ assert.match(seller, /isMarketingMaterialsPublicEmbedActivated/);
 assert.match(seller, /preferMaterialLocaleForUi/);
 assert.doesNotMatch(seller, /cdn\.aipify\.ai\/banners\/kompis-bedrift_no_1200x628/);
 assert.doesNotMatch(seller, /SP-8F3K2M/);
+
+const platform = readFileSync(
+  join(root, "components/platform/marketing-materials/PlatformMarketingMaterialsCenter.tsx"),
+  "utf8",
+);
+assert.match(platform, /onDrop/);
+assert.match(platform, /materials\/storage/);
+assert.match(platform, /materials\/categories/);
+assert.match(platform, /buildMarketingBannerPacks/);
+assert.match(platform, /readImageDimensionsFromFile/);
+assert.match(platform, /labels\.settings\./);
+assert.doesNotMatch(platform, /\bStorage YES\b/);
+assert.doesNotMatch(platform, /\bYES\b/);
 
 const en = JSON.parse(readFileSync(join(root, "locales/en/platform.json"), "utf8")) as {
   marketingMaterials: { gates: Record<string, string>; premium: Record<string, string> };
