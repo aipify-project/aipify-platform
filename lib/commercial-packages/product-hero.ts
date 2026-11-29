@@ -131,10 +131,10 @@ export function buildWorkspaceProductCards(
   const salesPartner: WorkspaceProductCardModel = {
     id: "sales_partner",
     hero: WORKSPACE_PRODUCT_HEROES.sales_partner,
-    status: "under_review",
+    status: "available",
     inMyProducts: false,
-    openHref: null,
-    primaryAction: "contact",
+    openHref: "/app/store/sales-partner",
+    primaryAction: "view",
     planChip: null,
   };
 

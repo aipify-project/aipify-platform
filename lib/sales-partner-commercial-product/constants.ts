@@ -1,0 +1,53 @@
+/**
+ * Sales Partner commercial product (tenant white-label SKU) — Agent 4 presentation layer.
+ * Free CSP remains separate (aipify_certified_free). Checkout owned by Agent 1.
+ */
+
+import { SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION } from "@/lib/sales-partner-commercial-license";
+
+export const SALES_PARTNER_COMMERCIAL_PRODUCT_KEY = "sales_partner_commercial" as const;
+
+export const SALES_PARTNER_COMMERCIAL_PROGRAM_ID =
+  SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION.tenantCommercialProgram.id;
+
+/** Product-requirement license keys — display only when Core catalog publishes them. */
+export const SALES_PARTNER_COMMERCIAL_LEVEL_KEYS = [
+  "starter",
+  "business",
+  "professional",
+  "enterprise",
+  "custom",
+] as const;
+
+export type SalesPartnerCommercialLevelKey =
+  (typeof SALES_PARTNER_COMMERCIAL_LEVEL_KEYS)[number];
+
+/**
+ * Expected capacity matrix for Platform seed (Agent 1 owns binding).
+ * Never used as live price/seat truth in APP — catalog/Core wins.
+ */
+export const SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS: Record<
+  Exclude<SalesPartnerCommercialLevelKey, "custom">,
+  { maxActiveSellers: number; priceAmountMajorNokExVat: number }
+> = {
+  starter: { maxActiveSellers: 10, priceAmountMajorNokExVat: 499 },
+  business: { maxActiveSellers: 50, priceAmountMajorNokExVat: 1499 },
+  professional: { maxActiveSellers: 100, priceAmountMajorNokExVat: 2499 },
+  enterprise: { maxActiveSellers: 250, priceAmountMajorNokExVat: 4999 },
+};
+
+export const SALES_PARTNER_COMMERCIAL_SALES_ROUTE = "/app/store/sales-partner" as const;
+export const SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE =
+  "/app/settings/sales-partner/branding" as const;
+export const SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE =
+  "/app/settings/sales-partner/email-templates" as const;
+
+/** Email transport for tenant seller mail remains fail-closed (shared with CSP gate). */
+export const SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED = false;
+
+export const SALES_PARTNER_WHITE_LABEL_LOGO = {
+  maxBytes: 2 * 1024 * 1024,
+  allowedMime: ["image/png", "image/jpeg", "image/webp", "image/svg+xml"] as const,
+  maxWidthPx: 1200,
+  maxHeightPx: 400,
+} as const;

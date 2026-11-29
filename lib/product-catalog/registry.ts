@@ -116,6 +116,56 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     },
   },
   {
+    productKey: "sales_partner_commercial",
+    sku: "AIP-SALES-PARTNER",
+    category: "platform",
+    defaultAppPublished: true,
+    defaultSaleEligible: false,
+    moduleKey: "sales_partner_commercial",
+    openHref: "/app/store/sales-partner",
+    logoSrc: "/website-kompis/design-v1/brand/aipify-mark.svg",
+    heroImagePath: null,
+    accent: "emerald",
+    letter: "P",
+    copy: {
+      en: copy(
+        "Sales Partner",
+        "White-label seller program for your company",
+        "Aipify Sales Partner lets your company run its own seller program with capacity packages, branding, materials, and commissions. Purchase stays closed until payment gates are confirmed."
+      ),
+      no: copy(
+        "Sales Partner",
+        "White-label-selgerprogram for bedriften",
+        "Aipify Sales Partner lar bedriften din drive eget selgerprogram med kapasitetspakker, merkevare, materiell og provisjon. Kjøp forblir stengt til betalingsgater er bekreftet."
+      ),
+      sv: copy(
+        "Sales Partner",
+        "White-label-säljarprogram för ditt företag",
+        "Aipify Sales Partner låter ditt företag driva ett eget säljarprogram med kapacitetspaket, varumärke, material och provision. Köp förblir stängt tills betalningsgrindar bekräftas."
+      ),
+      da: copy(
+        "Sales Partner",
+        "White-label-sælgerprogram til din virksomhed",
+        "Aipify Sales Partner lader din virksomhed drive sit eget sælgerprogram med kapacitetspakker, branding, materialer og provision. Køb forbliver lukket, indtil betalingsgates er bekræftet."
+      ),
+      pl: copy(
+        "Sales Partner",
+        "Program sprzedawców white-label dla firmy",
+        "Aipify Sales Partner pozwala firmie prowadzić własny program sprzedawców z pakietami pojemności, brandingiem, materiałami i prowizjami. Zakup pozostaje zamknięty do potwierdzenia bramek płatności."
+      ),
+      uk: copy(
+        "Sales Partner",
+        "White-label програма продавців для компанії",
+        "Aipify Sales Partner дає змогу компанії вести власну програму продавців із пакетами місткості, брендингом, матеріалами та комісіями. Купівля залишається закритою до підтвердження платіжних шлюзів."
+      ),
+      es: copy(
+        "Sales Partner",
+        "Programa de vendedores white-label para tu empresa",
+        "Aipify Sales Partner permite a tu empresa operar su propio programa de vendedores con paquetes de capacidad, marca, materiales y comisiones. La compra permanece cerrada hasta confirmar las puertas de pago."
+      ),
+    },
+  },
+  {
     productKey: "aipify_voice",
     sku: "AIP-VOICE",
     category: "voice",
