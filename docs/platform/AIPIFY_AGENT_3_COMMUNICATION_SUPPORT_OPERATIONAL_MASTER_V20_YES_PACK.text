@@ -1,0 +1,32 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V20_YES_PACK
+STATUS: A+B APPLIED on Production qbcqoixhrvhnuwphefvw (2026-11-29). Remaining items WAITING_OWNER.
+
+Applied under exact owner YES (this session)
+──────────────────────────────────────────────────────────────────
+A) YES_V18_F2_VOC_ADMIN_REPLY_TEXT
+FILE: docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
+SHA256: 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2
+POSTFLIGHT: admin_reply_text / admin_replied_at / admin_replied_by present
+APPLIED: migration name voc_feedback_admin_reply_text_v1
+
+B) YES_AGENT3_V17_VOC_REPLY_CUSTOMER_RPC
+FILE: docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
+SHA256: b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
+POSTFLIGHT: has_reply_customer_action=true; _voc273_build_feedback_row includes admin_reply_*;
+            authenticated EXECUTE=true; anon EXECUTE=false; F1 still LIVE
+APPLIED: migration name voc_feedback_reply_customer_rpc_v17
+App flag: VOC_CORE_REPLY_READY=true (code)
+
+Do not reapply
+──────────────────────────────────────────────────────────────────
+F1 submit_voc_feedback_company_id_alignment_v1.sql
+V16 YES_REQUIRED_voc_feedback_admin_reply_v16.sql (superseded)
+A and B above (already LIVE)
+
+Remaining owner YES (optional / separate)
+──────────────────────────────────────────────────────────────────
+C) YES_AGENT3_V20_VOC_E2E_ONE_FEEDBACK env=production actors=<authorized APP owner + Platform admin>
+   one_feedback=true no_helper_user=true no_external_email=true
+D) YES TCM one authorized thread (existing paid program; no new purchase)
+E) Email transport OFF until exact recipient+env+event YES
+F) Attachments / service_role revoke — prior packs only after dependency review

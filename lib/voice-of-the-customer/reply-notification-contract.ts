@@ -30,6 +30,12 @@ export const VOC_REPLY_RPC_CANDIDATE = {
   sha256: "b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765"
 } as const;
 
+/**
+ * Production Core postflight (2026-11-29): admin_reply_* columns + reply_customer LIVE.
+ * Flip only after verified Production apply — never from local fixtures alone.
+ */
+export const VOC_CORE_REPLY_READY = true as const;
+
 export type VocAdminReplyDraft = {
   feedbackId: string;
   /** Opaque actor — never email. */
@@ -41,7 +47,7 @@ export type VocAdminReplyDraft = {
   wantsResponse: boolean;
   replyText: string;
   idempotencyKey?: string;
-  /** Set true only when Core columns + reply_customer action are LIVE. */
+  /** Override Core readiness; defaults to VOC_CORE_REPLY_READY. */
   coreReplyReady?: boolean;
 };
 
@@ -87,7 +93,7 @@ export function prepareVocAdminReply(input: VocAdminReplyDraft): VocAdminReplyPr
   const feedbackId = input.feedbackId.trim();
   const recipientRef = input.recipientRef.trim();
   const replyText = sanitizeVocAdminReplyText(input.replyText);
-  const coreReplyReady = input.coreReplyReady === true;
+  const coreReplyReady = input.coreReplyReady ?? VOC_CORE_REPLY_READY;
 
   if (!feedbackId || !recipientRef || !input.adminActorRef.trim()) {
     return { ok: false, error: "missing_ids" };

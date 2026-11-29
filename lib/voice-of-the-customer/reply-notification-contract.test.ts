@@ -3,12 +3,14 @@ import {
   assertVocReplyEmailNotSent,
   prepareVocAdminReply,
   sanitizeVocAdminReplyText,
+  VOC_CORE_REPLY_READY,
   VOC_REPLY_ACTION,
   VOC_REPLY_SCHEMA_CANDIDATE,
 } from "./reply-notification-contract";
 
 assert.equal(sanitizeVocAdminReplyText("  hello  "), "hello");
 assert.equal(VOC_REPLY_ACTION, "reply_customer");
+assert.equal(VOC_CORE_REPLY_READY, true);
 assert.equal(
   VOC_REPLY_SCHEMA_CANDIDATE.sha256,
   "3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2",
@@ -36,7 +38,6 @@ const ready = prepareVocAdminReply({
   locale: "no",
   wantsResponse: true,
   replyText: "We reviewed your feedback.",
-  coreReplyReady: true,
 });
 assert.equal(ready.ok, true);
 if (ready.ok) {
