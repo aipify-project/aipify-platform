@@ -21,6 +21,7 @@ function asUuid(value: unknown): string | null {
  * Resolve tenant + customer from authenticated session only.
  * Never accept organization/customer IDs from the client body.
  * Uses the same Core RPC as the rest of APP (`get_app_organization_context`).
+ * No platform/membership fallback that bypasses Core tenant eligibility.
  */
 export async function resolveCommerceTenantContext(
   supabase: SupabaseClient
@@ -40,31 +41,7 @@ export async function resolveCommerceTenantContext(
       asUuid(root?.organization_id) || asUuid(root?.organizationId) || null;
     customerId = asUuid(root?.customer_id) || asUuid(root?.customerId) || null;
   } catch {
-    organizationId = null;
-    customerId = null;
-  }
-
-  // Fallback when Core org context omits organization_id (e.g. platform company).
-  if (!organizationId) {
-    const { data: appUser } = await supabase
-      .from("users")
-      .select("id")
-      .eq("auth_user_id", user.id)
-      .limit(1)
-      .maybeSingle();
-    const appUserId = appUser && typeof appUser.id === "string" ? appUser.id : null;
-    if (appUserId) {
-      const { data: membership } = await supabase
-        .from("organization_users")
-        .select("organization_id")
-        .eq("user_id", appUserId)
-        .eq("status", "active")
-        .limit(1)
-        .maybeSingle();
-      if (membership && typeof membership.organization_id === "string") {
-        organizationId = membership.organization_id;
-      }
-    }
+    return null;
   }
 
   if (!organizationId) return null;
