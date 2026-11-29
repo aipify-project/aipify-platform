@@ -1049,6 +1049,21 @@
       "archive": "Archivar",
       "remove": "Quitar",
       "markRead": "Marcar como leído"
+    },
+    "panel": {
+      "title": "Mensajes",
+      "subtitle": "Mensajes con vendedores autorizados de su programa.",
+      "emptyTitle": "Aún no hay mensajes",
+      "emptyBody": "Los mensajes enviados o recibidos aparecerán aquí.",
+      "loadError": "No se pudieron cargar los mensajes. Inténtelo de nuevo.",
+      "retry": "Intentar de nuevo",
+      "unreadBadge": "No leídos",
+      "composePlaceholder": "Escriba un mensaje",
+      "send": "Enviar",
+      "sending": "Enviando",
+      "recordedHint": "Guardado en Aipify. Registrado no es lo mismo que entregado o leído.",
+      "noProgram": "No hay un programa activo disponible para mensajes.",
+      "licensePending": "Los mensajes se abrirán cuando la licencia comercial esté activa para esta organización."
     }
   }
 }

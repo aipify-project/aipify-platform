@@ -1,0 +1,53 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_COMPLETE_MASTER_V14_YES_PACK
+STATUS: WAITING_OWNER — do not apply until exact YES names file + SHA256 + environment.
+
+══════════════════════════════════════════════════════════════════
+1) TCM service_role table privilege revoke (least privilege)
+══════════════════════════════════════════════════════════════════
+FILE: docs/sql-candidates/YES_REQUIRED_tcm_service_role_table_revoke_v1.sql
+SHA256: 21b58837c11d8dbd51a0bdebef6b4830463f0dc61801c7b2a8d0b39aadf09a7d
+ENV: Production qbcqoixhrvhnuwphefvw AND/OR Staging auedugihkduoaikfusqe (name which)
+WHAT: REVOKE ALL ON TABLE public.tcm_program_messages / tcm_program_message_user_state FROM service_role
+WHY: Observed full DML grants on service_role; authenticated EXECUTE on tcm_* RPCs already present.
+PREFLIGHT:
+  - Confirm TENANT_SELLER_MESSAGES_CORE_APPLIED=true writer remains true
+  - Confirm no production code path uses service_role direct table access for TCM
+  - Snapshot current grants (information_schema.role_table_grants)
+POSTFLIGHT:
+  - service_role has no table privileges on tcm_* tables
+  - authenticated EXECUTE on tcm_* RPCs unchanged
+  - Smoke: list/send/mark_read/folder RPCs via authenticated session still succeed for authorised actor
+ROLLBACK:
+  - Re-GRANT only the minimum previously documented privileges (prefer none on tables)
+OWNER YES LINE (copy exact):
+  YES_AGENT3_V14_TCM_SERVICE_ROLE_TABLE_REVOKE sha256=21b58837c11d8dbd51a0bdebef6b4830463f0dc61801c7b2a8d0b39aadf09a7d env=<prod|staging|both>
+
+══════════════════════════════════════════════════════════════════
+2) Attachments architecture (NOT install / NOT paid service)
+══════════════════════════════════════════════════════════════════
+FILE: docs/sql-candidates/NOT_APPROVED_tcm_message_attachments_bucket_proposal_v1.sql
+SHA256: 2f1de8977f0efa38d76e0c2664837afdc6e48876e58cbebc60441ab4d0e10ddb
+STATUS: DECISION ONLY — no bucket, no ClamAV, no upload activation
+PROPOSAL SUMMARY:
+  - Private bucket name: tcm-message-attachments (do not reuse other buckets)
+  - Max 10 MiB; MIME + magic bytes; quarantine until CLEAN-only
+  - Separate ClamAV worker; scan timeout; zip-bomb / malware reject
+  - 60s signed GET; 90d retention; tenant/program scoped audit
+  - Cost: new private storage + worker compute; requires separate commercial approval
+OWNER YES LINE (only if approving architecture, still no install):
+  YES_AGENT3_V14_ATTACHMENTS_ARCHITECTURE_ACK sha256=2f1de8977f0efa38d76e0c2664837afdc6e48876e58cbebc60441ab4d0e10ddb
+INSTALL YES would require a separate later packet with bucket SQL + worker config + cost approval.
+
+══════════════════════════════════════════════════════════════════
+3) Email transport / live send
+══════════════════════════════════════════════════════════════════
+STATUS: OFF — no YES requested in this pack. Keep transport OFF.
+Stripe receipts remain Stripe-owned; Aipify product notifications stay separate (no duplicate Stripe receipts).
+
+══════════════════════════════════════════════════════════════════
+4) E2E live messaging write
+══════════════════════════════════════════════════════════════════
+BLOCKED: Production tcm_programs=0, active_licenses=0, messages=0 (read-only verified 2026-11-29).
+Requires Agent 1 documented active tenant_commercial licence/program + owner approval for one recorded message.
+OWNER YES LINE (when ready):
+  YES_AGENT3_V14_E2E_ONE_MESSAGE env=production actor=<authorised account> program_id=<uuid> one_message=true

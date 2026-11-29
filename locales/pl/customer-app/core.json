@@ -1805,6 +1805,21 @@
       "archive": "Archiwizuj",
       "remove": "Usuń",
       "markRead": "Oznacz jako przeczytane"
+    },
+    "panel": {
+      "title": "Wiadomości",
+      "subtitle": "Wiadomości z autoryzowanymi sprzedawcami w Twoim programie.",
+      "emptyTitle": "Brak wiadomości",
+      "emptyBody": "Wysłane i odebrane wiadomości pojawią się tutaj.",
+      "loadError": "Nie udało się wczytać wiadomości. Spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "unreadBadge": "Nieprzeczytane",
+      "composePlaceholder": "Napisz wiadomość",
+      "send": "Wyślij",
+      "sending": "Wysyłanie",
+      "recordedHint": "Zapisano w Aipify. Zarejestrowane nie oznacza dostarczone ani przeczytane.",
+      "noProgram": "Brak aktywnego programu do wiadomości.",
+      "licensePending": "Wiadomości będą dostępne, gdy licencja handlowa będzie aktywna dla tej organizacji."
     }
   }
 }

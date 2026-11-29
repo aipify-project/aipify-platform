@@ -8101,6 +8101,21 @@
       "archive": "Arkiver",
       "remove": "Fjern",
       "markRead": "Merk som lest"
+    },
+    "panel": {
+      "title": "Meldinger",
+      "subtitle": "Meldinger med autoriserte selgere i programmet ditt.",
+      "emptyTitle": "Ingen meldinger ennå",
+      "emptyBody": "Når du sender eller mottar en melding, vises den her.",
+      "loadError": "Meldingene kunne ikke lastes. Prøv igjen.",
+      "retry": "Prøv igjen",
+      "unreadBadge": "Ulest",
+      "composePlaceholder": "Skriv en melding",
+      "send": "Send",
+      "sending": "Sender",
+      "recordedHint": "Lagret i Aipify. Registrert er ikke det samme som levert eller lest.",
+      "noProgram": "Ingen aktivt program er tilgjengelig for meldinger.",
+      "licensePending": "Meldinger åpnes når den kommersielle lisensen er aktiv for denne organisasjonen."
     }
   }
 }

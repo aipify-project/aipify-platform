@@ -8101,6 +8101,21 @@
       "archive": "Arkivera",
       "remove": "Ta bort",
       "markRead": "Markera som läst"
+    },
+    "panel": {
+      "title": "Meddelanden",
+      "subtitle": "Meddelanden med behöriga säljare i ditt program.",
+      "emptyTitle": "Inga meddelanden ännu",
+      "emptyBody": "När du skickar eller tar emot ett meddelande visas det här.",
+      "loadError": "Meddelandena kunde inte laddas. Försök igen.",
+      "retry": "Försök igen",
+      "unreadBadge": "Oläst",
+      "composePlaceholder": "Skriv ett meddelande",
+      "send": "Skicka",
+      "sending": "Skickar",
+      "recordedHint": "Sparat i Aipify. Registrerat är inte samma sak som levererat eller läst.",
+      "noProgram": "Inget aktivt program finns för meddelanden.",
+      "licensePending": "Meddelanden öppnas när den kommersiella licensen är aktiv för organisationen."
     }
   }
 }

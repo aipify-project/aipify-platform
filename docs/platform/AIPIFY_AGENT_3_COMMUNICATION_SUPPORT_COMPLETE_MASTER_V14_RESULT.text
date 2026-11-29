@@ -1,0 +1,146 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_COMPLETE_MASTER_V14_RESULT
+DATE: 2026-11-29
+REPO: aipify-project/aipify-platform
+WORKTREE: aipify-agent3-communication-support-complete-v14
+BRANCH: agent/communication-support-complete-master-v14-20261129
+BASELINE_HEAD: 528ece06a2281edc0ab31dc9a489310433df8d39 (origin/main at start)
+#584: NOT MERGED (untouched)
+NO SUBAGENTS / NO HELPER AGENTS
+
+══════════════════════════════════════════════════════════════════
+ROOT CAUSE (messaging UX gap)
+══════════════════════════════════════════════════════════════════
+Core TCM V8/V9 + writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true were already LIVE
+(#634 ed72ec8b). APIs /api/app-portal/tenant-seller-messages and
+/api/app/sales-partner/messages were active, but APP commercial messages page still
+rendered SalesPartnerCommercialSurfacePanel surfaceId=messages (empty placeholder).
+CSP plane correctly re-exported Partners messages — that path was left intact.
+
+══════════════════════════════════════════════════════════════════
+REPAIRS SHIPPED THIS ROUND
+══════════════════════════════════════════════════════════════════
+1) Wired TenantCommercialMessagesPanel to TCM contracts (not CSP).
+   FILES:
+   - components/app/tenant-seller-messages/TenantCommercialMessagesPanel.tsx
+   - components/app/tenant-seller-messages/index.ts
+   - app/app/sales-partner/messages/page.tsx
+   - lib/tenant-seller-messages/resolve-context.ts
+   - lib/tenant-seller-messages/panel-labels.ts
+   - lib/tenant-seller-messages/resolve-context.test.ts
+2) Server-resolved programId via license snapshot (no client-invented seller/program auth).
+3) Inbox / sent / archive / trash / restore / mark_read / reply / unread badge /
+   empty / load error / retry. No hard delete. Delivery label uses Core evidence only
+   (recorded ≠ delivered ≠ read).
+4) i18n panel keys for en/no/sv/da/pl/uk/es under customer-app/core.json tenantSellerMessages.panel.
+5) CSP path unchanged (mode===csp still loads partners messages).
+6) Docs: grants YES pack + attachments decision (no install) + this RESULT.
+
+══════════════════════════════════════════════════════════════════
+PLANE MAP (isolated)
+══════════════════════════════════════════════════════════════════
+A) Platform Admin ↔ APP customer: support tickets (platform-portal support-requests +
+   APP support requests / workspace ticket summary). Not TCM.
+B) Platform Admin ↔ Growth Partner (CSP): certified-sales-partner messages + partners
+   account messages. Ledger plane CSP — not replaced by TCM.
+C) Tenant commercial administrator ↔ own seller: TCM
+   /api/app-portal/tenant-seller-messages (admin) and
+   /api/app/sales-partner/messages (seller membership). UI host:
+   /app/sales-partner/messages when mode=tenant_commercial.
+
+══════════════════════════════════════════════════════════════════
+SUPPORT CHAIN (verified in code; no Production writes)
+══════════════════════════════════════════════════════════════════
+- Public intake: app/api/support-intake/web (rate-limit, honeypot, no client tenant IDs).
+- Public form does not show support@aipify.ai (public-support-contact-form.test.ts PASS).
+- Counts: asProvenCount → null when unknown (no fake 0).
+- Workspace dashboard ticket summary fail-closed (null counts when unavailable).
+- Closed/archived customer reply blocked (closed-ticket-customer-reply.test.ts PASS).
+- Internal notes mapped as internal_note timeline kind; not customer-visible path.
+- Identity enrichment: null when Core omits fields (parsePlatformSupportTicketListItem).
+
+══════════════════════════════════════════════════════════════════
+GLOBAL COMMUNICATION CENTER
+══════════════════════════════════════════════════════════════════
+- Audience sellers / app_customers / sellers_and_app_customers with dedupe helpers
+  (recipient-preview.test.ts PASS).
+- Tenant broadcast scope locked to own_authorized_sellers
+  (tenant-seller-broadcast.test.ts PASS).
+- No mass send / transport activation in this round.
+
+══════════════════════════════════════════════════════════════════
+NOTIFICATIONS / EMAIL
+══════════════════════════════════════════════════════════════════
+- Transport remains OFF. No sends. No Stripe/DNS/secrets changes.
+- Coordination note: Agent 4 owns outbox engine; Agent 3 did not enable transport.
+
+══════════════════════════════════════════════════════════════════
+ATTACHMENTS
+══════════════════════════════════════════════════════════════════
+- Upload NOT activated.
+- Decision pack only:
+  docs/sql-candidates/NOT_APPROVED_tcm_message_attachments_bucket_proposal_v1.sql
+  SHA256 2f1de8977f0efa38d76e0c2664837afdc6e48876e58cbebc60441ab4d0e10ddb
+
+══════════════════════════════════════════════════════════════════
+SECURITY / GRANTS (observe only — no change applied)
+══════════════════════════════════════════════════════════════════
+Production read-only audit (qbcqoixhrvhnuwphefvw):
+- tcm_program_messages + tcm_program_message_user_state: service_role has full table DML
+- tcm_* RPCs: EXECUTE for authenticated + service_role + postgres
+Proposed least privilege (NOT APPLIED):
+  docs/sql-candidates/YES_REQUIRED_tcm_service_role_table_revoke_v1.sql
+  SHA256 21b58837c11d8dbd51a0bdebef6b4830463f0dc61801c7b2a8d0b39aadf09a7d
+YES pack: docs/platform/AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_COMPLETE_MASTER_V14_YES_PACK.text
+
+══════════════════════════════════════════════════════════════════
+READ-ONLY PRODUCTION DRIFT (no reapply)
+══════════════════════════════════════════════════════════════════
+tcm_programs=0 | active_licenses=0 | messages=0
+TCM SQL already applied (do not reapply): ledger 20261129143844 / 20261129143903
+Writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true (from #634)
+
+══════════════════════════════════════════════════════════════════
+TESTS RUN
+══════════════════════════════════════════════════════════════════
+PASS npx tsx lib/tenant-seller-messages/resolve-context.test.ts
+PASS npx tsx lib/tenant-seller-messages/core-client.test.ts
+PASS npx tsx lib/platform-portal/support-center/closed-ticket-customer-reply.test.ts
+PASS npx tsx lib/global-announcements/recipient-preview.test.ts
+PASS npx tsx lib/global-announcements/tenant-seller-broadcast.test.ts
+PASS npx tsx lib/marketing/public-support-contact-form.test.ts
+(typecheck/lint/CI: see PR checks after push)
+
+══════════════════════════════════════════════════════════════════
+FUNCTION STATUS MATRIX
+══════════════════════════════════════════════════════════════════
+TCM Core RPCs + writer          | LIVE | OPERATIONAL (empty data) | E2E_VERIFIED=false
+TCM APP commercial UI wiring    | CODE_READY → INTEGRATION_READY (after merge/deploy)
+TCM CSP plane                   | LIVE (unchanged; not replaced)
+Support public→ticket→platform  | CODE_READY | INTEGRATION_READY (prior) | E2E_VERIFIED=false
+Support counts null-safe        | CODE_READY | INTEGRATION_READY
+Closed reply non-reopen         | CODE_READY | INTEGRATION_READY
+GCC audience/dedupe             | CODE_READY | INTEGRATION_READY | no live blast
+Email transport                 | OFF
+Attachments upload              | NOT_APPROVED (decision only)
+E2E owner messaging             | E2E_BLOCKED (0 programs/licenses/messages; wait Agent 1)
+
+COMPLETE: false (E2E_BLOCKED + grants YES pending + attachments not approved)
+OPERATIONAL messaging UI: pending Production deploy of this PR + active licence from Agent 1
+
+══════════════════════════════════════════════════════════════════
+PR / MERGE / DEPLOY
+══════════════════════════════════════════════════════════════════
+PR: (filled after create)
+MERGE_SHA: (filled after merge)
+PRODUCTION_DEPLOY_IDS: (filled when READY)
+ALIASES: aipify.ai / dashboard.aipify.ai expected
+
+══════════════════════════════════════════════════════════════════
+REMAINING CONCRETE BLOCKS
+══════════════════════════════════════════════════════════════════
+1) E2E_BLOCKED — Agent 1 must document active tenant_commercial licence/program; then
+   owner YES for one recorded message (no new payment request).
+2) service_role table DML revoke waiting exact YES (SHA above).
+3) Attachments architecture ack / install not approved.
+4) Email transport remains OFF until separate YES with recipient+env.
+5) No Production test writes performed this round.
