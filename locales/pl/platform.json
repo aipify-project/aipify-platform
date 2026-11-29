@@ -4571,6 +4571,21 @@
       "allAudiences": "Wszyscy odbiorcy",
       "allStatuses": "Wszystkie statusy",
       "apply": "Zastosuj filtry"
+    },
+    "accessDeniedTitle": "Brak dostępu",
+    "accessDeniedMessage": "Do otwarcia centrum ogłoszeń wymagany jest dostęp administratora platformy.",
+    "notProvisionedTitle": "Centrum ogłoszeń jest niedostępne w tym środowisku",
+    "notProvisionedMessage": "Brakuje tu tabel lub RPC Core dla ogłoszeń. Zastosuj zatwierdzoną migrację Phase 272 z osobnym YES przed użyciem centrum.",
+    "retry": "Spróbuj ponownie",
+    "emailChannelUnavailable": "Dostarczanie e-maili pozostaje wyłączone. Ogłoszenia w portalu można tylko przygotować i śledzić status.",
+    "confirmPublish": "Opublikować to ogłoszenie w portalu? To nie wysyła e-maila.",
+    "broadcastGroups": {
+      "label": "Grupa odbiorców",
+      "sellers": "Sprzedawcy",
+      "appCustomers": "Klienci APP",
+      "both": "Obie",
+      "bothUnavailable": "Wysyłka do obu grup w jednej akcji nie jest jeszcze dostępna. Utwórz osobne szkice albo poczekaj na zatwierdzoną aktualizację Core.",
+      "mappedAudience": "Zapisana grupa odbiorców"
     }
   },
   "voiceOfCustomer": {
@@ -8716,7 +8731,12 @@
       "ratesFixedZero": "{amount} (skonfigurowane)",
       "ratesPercentOfNet": "{rate}% netto po rabacie (bez VAT)",
       "ratesEstimatedAmount": "szacunek {amount}",
-      "ratesExVatNote": "Ceny klienta i prowizje są bez VAT. Starsze stawki produktowe pozostają osobno i nigdy nie są automatyczną prowizją wariantu."
+      "ratesExVatNote": "Ceny klienta i prowizje są bez VAT. Starsze stawki produktowe pozostają osobno i nigdy nie są automatyczną prowizją wariantu.",
+      "folderTrash": "Usunięte",
+      "trashBlocked": "Przechowywanie soft-delete nie jest jeszcze aktywne. Wiadomości nie są usuwane dla drugiej strony.",
+      "backToList": "Wróć do listy",
+      "foldersNav": "Foldery",
+      "bulkUnavailable": "Masowe archiwizowanie i usuwanie wymaga stanu folderów Core. Zaznaczenie służy tylko do przeglądu."
     },
     "messages": {
       "title": "Komunikacja",

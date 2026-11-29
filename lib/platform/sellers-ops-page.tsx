@@ -119,7 +119,12 @@ function buildOpsLabels(t: (key: string) => string): SellersOpsLabels {
     folderInbox: ops("folderInbox"),
     folderSent: ops("folderSent"),
     folderArchive: ops("folderArchive"),
+    folderTrash: ops("folderTrash"),
     archiveBlocked: ops("archiveBlocked"),
+    trashBlocked: ops("trashBlocked"),
+    foldersNav: ops("foldersNav"),
+    backToList: ops("backToList"),
+    bulkUnavailable: ops("bulkUnavailable"),
     directionAdminToPartner: ops("directionAdminToPartner"),
     directionPartnerToAdmin: ops("directionPartnerToAdmin"),
     deliveryStatus: {

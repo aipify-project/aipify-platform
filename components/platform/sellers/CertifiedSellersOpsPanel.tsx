@@ -108,7 +108,12 @@ export type SellersOpsLabels = {
   folderInbox: string;
   folderSent: string;
   folderArchive: string;
+  folderTrash: string;
   archiveBlocked: string;
+  trashBlocked: string;
+  foldersNav: string;
+  backToList: string;
+  bulkUnavailable: string;
   directionAdminToPartner: string;
   directionPartnerToAdmin: string;
   deliveryStatus: Record<string, string>;

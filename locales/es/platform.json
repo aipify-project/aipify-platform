@@ -1956,7 +1956,12 @@
       "ratesFixedZero": "{amount} (configurado)",
       "ratesPercentOfNet": "{rate}% neto tras descuento (sin IVA)",
       "ratesEstimatedAmount": "estimación {amount}",
-      "ratesExVatNote": "Los precios de cliente y las comisiones son sin IVA. Las tarifas de producto antiguas se mantienen aparte y nunca se usan como comisión automática de variante."
+      "ratesExVatNote": "Los precios de cliente y las comisiones son sin IVA. Las tarifas de producto antiguas se mantienen aparte y nunca se usan como comisión automática de variante.",
+      "folderTrash": "Eliminados",
+      "trashBlocked": "El almacenamiento soft-delete aún no está activo. Los mensajes no se eliminan para la otra parte.",
+      "backToList": "Volver a la lista",
+      "foldersNav": "Carpetas",
+      "bulkUnavailable": "El archivado y borrado masivo requieren estado de carpetas en Core. La selección es solo para revisión."
     },
     "messages": {
       "title": "Comunicación",
@@ -2814,6 +2819,134 @@
       "subject": "Asunto",
       "content": "Contenido",
       "materialKey": "Clave de material"
+    }
+  },
+  "globalAnnouncements": {
+    "title": "Centro global de anuncios y comunicación",
+    "subtitle": "Comunicación centralizada para clientes, Growth Partners, administradores de plataforma y equipos internos.",
+    "loading": "Preparando el centro de anuncios…",
+    "back": "Volver a la plataforma",
+    "principle": "Una comunicación clara y oportuna genera confianza entre clientes, partners y equipos internos.",
+    "emptyState": "No hay anuncios disponibles.",
+    "preparingTitle": "El centro de anuncios se está preparando",
+    "preparingMessage": "Esta área permitirá a Aipify Group AS publicar actualizaciones de plataforma, mensajes a clientes, anuncios de versiones y comunicaciones a Growth Partners.",
+    "errorTitle": "El centro de anuncios no está disponible temporalmente",
+    "errorMessage": "Aipify no pudo completar esta operación ahora. El problema se ha registrado para revisión.",
+    "sections": {
+      "overview": "Overview",
+      "announcements": "Announcement table",
+      "create": "Create announcement",
+      "analytics": "Announcement analytics",
+      "audit": "Audit log",
+      "filters": "Filters"
+    },
+    "overview": {
+      "active": "Active announcements",
+      "scheduled": "Scheduled messages",
+      "drafts": "Draft messages",
+      "campaigns": "Targeted campaigns",
+      "deliveryRate": "Delivery success rate",
+      "requiringReview": "Messages requiring review"
+    },
+    "table": {
+      "title": "Title",
+      "category": "Category",
+      "audience": "Audience",
+      "status": "Status",
+      "scheduledDate": "Scheduled date",
+      "createdBy": "Created by",
+      "actions": "Actions",
+      "views": "Views",
+      "emailOpens": "Email opens",
+      "clickRate": "Click rate",
+      "deliverySuccess": "Delivery success rate",
+      "event": "Event"
+    },
+    "categories": {
+      "system_update": "System updates",
+      "maintenance_notice": "Maintenance notices",
+      "feature_release": "New feature releases",
+      "security_notification": "Security notifications",
+      "billing_communication": "Billing communications",
+      "growth_partner_update": "Growth Partner updates",
+      "internal_communication": "Internal communications"
+    },
+    "audiences": {
+      "all_customers": "All customers",
+      "trial_customers": "Trial customers",
+      "enterprise_customers": "Enterprise customers",
+      "growth_partners": "Growth Partners",
+      "super_admins": "Super Admins",
+      "platform_admins": "Platform Admins",
+      "internal_teams": "Internal teams"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "archived": "Archived"
+    },
+    "channels": {
+      "in_app": "In-app notifications",
+      "email": "Email",
+      "dashboard_banner": "Dashboard banners",
+      "notification_center": "Notification center"
+    },
+    "form": {
+      "title": "Title",
+      "summary": "Summary",
+      "fullContent": "Full content",
+      "category": "Category",
+      "audience": "Audience",
+      "channels": "Delivery channels",
+      "publishDate": "Publish date",
+      "expirationDate": "Expiration date",
+      "scheduledDate": "Scheduled date",
+      "requiresApproval": "Requires approval before publishing",
+      "create": "Create announcement",
+      "country": "Country filter",
+      "language": "Language filter",
+      "plan": "Subscription plan filter"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "duplicate": "Duplicate",
+      "publish": "Publish",
+      "schedule": "Schedule",
+      "archive": "Archive",
+      "approve": "Approve",
+      "cancel": "Cancel",
+      "applying": "Applying…"
+    },
+    "filters": {
+      "category": "Category",
+      "audience": "Audience",
+      "status": "Status",
+      "country": "Country",
+      "language": "Language",
+      "plan": "Subscription plan",
+      "allCategories": "All categories",
+      "allAudiences": "All audiences",
+      "allStatuses": "All statuses",
+      "apply": "Apply filters"
+    },
+    "accessDeniedTitle": "Acceso denegado",
+    "accessDeniedMessage": "Se requiere acceso de administrador de plataforma para abrir el centro de anuncios.",
+    "notProvisionedTitle": "El centro de anuncios no está disponible en este entorno",
+    "notProvisionedMessage": "Faltan tablas o RPC de Core para anuncios. Aplique la migración Phase 272 aprobada con un YES aparte antes de usar este centro.",
+    "retry": "Intentar de nuevo",
+    "emailChannelUnavailable": "El envío por correo permanece desactivado. Los anuncios del portal solo se pueden preparar y seguir por estado.",
+    "confirmPublish": "¿Publicar este anuncio en el portal? Esto no envía correo.",
+    "broadcastGroups": {
+      "label": "Grupo de destinatarios",
+      "sellers": "Vendedores",
+      "appCustomers": "Clientes APP",
+      "both": "Ambos",
+      "bothUnavailable": "El envío a ambos grupos en una sola acción aún no está disponible. Cree borradores separados o espere la actualización de Core aprobada.",
+      "mappedAudience": "Audiencia guardada"
     }
   }
 }
