@@ -8658,7 +8658,7 @@
       "folderInbox": "Inbox",
       "folderSent": "Sent",
       "folderArchive": "Archive",
-      "archiveBlocked": "Archive is not a separate stored state. Messages stay in the history.",
+      "archiveBlocked": "Archived seller threads appear here after you move them.",
       "directionAdminToPartner": "From Aipify to seller",
       "directionPartnerToAdmin": "From seller to Aipify",
       "deliveryStatus": {
@@ -8734,10 +8734,17 @@
       "ratesEstimatedAmount": "estimate {amount}",
       "ratesExVatNote": "Customer prices and commissions are exclusive of VAT. Legacy product-level rates stay separate and are never used as automatic variant commission.",
       "folderTrash": "Deleted",
-      "trashBlocked": "Soft-delete storage is not active yet. Messages are not removed for the other party.",
+      "trashBlocked": "Deleted seller threads appear here. Restore anytime — counterpart history is never hard-deleted.",
       "backToList": "Back to list",
       "foldersNav": "Folders",
-      "bulkUnavailable": "Bulk archive and delete need Core folder state. Selection is available for review only."
+      "bulkUnavailable": "Select conversations to review. Use archive or deleted actions on an open thread.",
+      "moveToArchive": "Move to archive",
+      "moveToTrash": "Move to deleted",
+      "restoreToInbox": "Restore to inbox",
+      "folderActionOk": "Folder updated.",
+      "folderActionError": "Could not update folder. Try again.",
+      "archiveEmpty": "No archived messages.",
+      "trashEmpty": "No deleted messages."
     },
     "messages": {
       "title": "Communication",

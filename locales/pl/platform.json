@@ -8658,7 +8658,7 @@
       "folderInbox": "Odebrane",
       "folderSent": "Wysłane",
       "folderArchive": "Archiwum",
-      "archiveBlocked": "Archiwum nie jest osobnym zapisanym stanem. Wiadomości pozostają w historii.",
+      "archiveBlocked": "Zarchiwizowane wątki sprzedawców pojawią się tutaj po przeniesieniu.",
       "auditFallback": "Zarejestrowane zdarzenie",
       "materialFilterAll": "Wszystkie",
       "materialFilterDraft": "Wersja robocza",
@@ -8734,10 +8734,17 @@
       "ratesEstimatedAmount": "szacunek {amount}",
       "ratesExVatNote": "Ceny klienta i prowizje są bez VAT. Starsze stawki produktowe pozostają osobno i nigdy nie są automatyczną prowizją wariantu.",
       "folderTrash": "Usunięte",
-      "trashBlocked": "Przechowywanie soft-delete nie jest jeszcze aktywne. Wiadomości nie są usuwane dla drugiej strony.",
+      "trashBlocked": "Usunięte wątki sprzedawców pojawią się tutaj. Przywróć w dowolnym momencie — historia drugiej strony nigdy nie jest trwale usuwana.",
       "backToList": "Wróć do listy",
       "foldersNav": "Foldery",
-      "bulkUnavailable": "Masowe archiwizowanie i usuwanie wymaga stanu folderów Core. Zaznaczenie służy tylko do przeglądu."
+      "bulkUnavailable": "Wybierz rozmowy do przeglądu. Użyj archiwum lub usuniętych na otwartym wątku.",
+      "moveToArchive": "Przenieś do archiwum",
+      "moveToTrash": "Przenieś do usuniętych",
+      "restoreToInbox": "Przywróć do skrzynki",
+      "folderActionOk": "Folder zaktualizowany.",
+      "folderActionError": "Nie udało się zaktualizować folderu. Spróbuj ponownie.",
+      "archiveEmpty": "Brak zarchiwizowanych wiadomości.",
+      "trashEmpty": "Brak usuniętych wiadomości."
     },
     "messages": {
       "title": "Komunikacja",

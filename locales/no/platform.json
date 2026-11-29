@@ -8391,7 +8391,7 @@
       "folderInbox": "Innboks",
       "folderSent": "Sendt",
       "folderArchive": "Arkiv",
-      "archiveBlocked": "Arkiv er ikke en egen lagret tilstand. Meldingene blir i historikken.",
+      "archiveBlocked": "Arkiverte selgertråder vises her når du flytter dem.",
       "auditFallback": "Registrert hendelse",
       "materialFilterAll": "Alle",
       "materialFilterDraft": "Utkast",
@@ -8467,10 +8467,17 @@
       "ratesEstimatedAmount": "estimat {amount}",
       "ratesExVatNote": "Kundepriser og provisjoner er ekskl. MVA. Eldre produktsatser holdes adskilt og brukes aldri som automatisk variantprovisjon.",
       "folderTrash": "Slettet",
-      "trashBlocked": "Soft-delete-lagring er ikke aktiv ennå. Meldinger fjernes ikke for motparten.",
+      "trashBlocked": "Slettede selgertråder vises her. Gjenopprett når som helst — motpartens historikk slettes aldri permanent.",
       "backToList": "Tilbake til listen",
       "foldersNav": "Mapper",
-      "bulkUnavailable": "Massearkivering og sletting krever Core-mappestatus. Valg er kun til gjennomgang."
+      "bulkUnavailable": "Velg samtaler for gjennomgang. Bruk arkiv eller slett på en åpen tråd.",
+      "moveToArchive": "Flytt til arkiv",
+      "moveToTrash": "Flytt til slettet",
+      "restoreToInbox": "Gjenopprett til innboks",
+      "folderActionOk": "Mappe oppdatert.",
+      "folderActionError": "Kunne ikke oppdatere mappe. Prøv igjen.",
+      "archiveEmpty": "Ingen arkiverte meldinger.",
+      "trashEmpty": "Ingen slettede meldinger."
     },
     "messages": {
       "title": "Kommunikasjon",

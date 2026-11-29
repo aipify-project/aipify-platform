@@ -794,8 +794,15 @@
       "openRelated": "Abrir página relacionada",
       "tabArchive": "Archivo",
       "tabTrash": "Papelera",
-      "archiveBlocked": "El archivo aún no se guarda para tu bandeja. Los mensajes permanecen en Entrada y Enviados hasta que el estado de carpetas de Core esté activo.",
-      "trashBlocked": "La eliminación suave aún no está activa. Los mensajes no se eliminan para Aipify ni para ti."
+      "archiveBlocked": "Los mensajes archivados aparecen aquí cuando los mueves desde Entrada o Enviados.",
+      "trashBlocked": "Los mensajes eliminados aparecen aquí cuando los mueves. Restáuralos cuando quieras: no se borran de forma permanente.",
+      "moveToArchive": "Mover al archivo",
+      "moveToTrash": "Mover a eliminados",
+      "restoreToInbox": "Restaurar a la bandeja",
+      "folderActionOk": "Carpeta actualizada.",
+      "folderActionError": "No se pudo actualizar la carpeta. Inténtalo de nuevo.",
+      "archiveEmpty": "No hay mensajes archivados.",
+      "trashEmpty": "No hay mensajes eliminados."
     },
     "avatar": {
       "title": "Foto de perfil",

@@ -1888,7 +1888,7 @@
       "folderInbox": "Bandeja",
       "folderSent": "Enviados",
       "folderArchive": "Archivo",
-      "archiveBlocked": "El archivo no es un estado guardado aparte. Los mensajes permanecen en el historial.",
+      "archiveBlocked": "Los hilos de vendedores archivados aparecen aquí cuando los mueves.",
       "auditFallback": "Evento registrado",
       "materialFilterAll": "Todos",
       "materialFilterDraft": "Borrador",
@@ -1958,10 +1958,17 @@
       "ratesEstimatedAmount": "estimación {amount}",
       "ratesExVatNote": "Los precios de cliente y las comisiones son sin IVA. Las tarifas de producto antiguas se mantienen aparte y nunca se usan como comisión automática de variante.",
       "folderTrash": "Eliminados",
-      "trashBlocked": "El almacenamiento soft-delete aún no está activo. Los mensajes no se eliminan para la otra parte.",
+      "trashBlocked": "Los hilos eliminados aparecen aquí. Restáuralos cuando quieras: el historial de la otra parte nunca se borra de forma permanente.",
       "backToList": "Volver a la lista",
       "foldersNav": "Carpetas",
-      "bulkUnavailable": "El archivado y borrado masivo requieren estado de carpetas en Core. La selección es solo para revisión."
+      "bulkUnavailable": "Selecciona conversaciones para revisar. Usa archivo o eliminados en un hilo abierto.",
+      "moveToArchive": "Mover al archivo",
+      "moveToTrash": "Mover a eliminados",
+      "restoreToInbox": "Restaurar a la bandeja",
+      "folderActionOk": "Carpeta actualizada.",
+      "folderActionError": "No se pudo actualizar la carpeta. Inténtalo de nuevo.",
+      "archiveEmpty": "No hay mensajes archivados.",
+      "trashEmpty": "No hay mensajes eliminados."
     },
     "messages": {
       "title": "Comunicación",
