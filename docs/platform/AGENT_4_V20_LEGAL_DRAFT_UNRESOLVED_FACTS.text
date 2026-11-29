@@ -1,0 +1,18 @@
+AGENT 4 V20 — LEGAL DRAFT UNRESOLVED FACTS (NOT PUBLISHED)
+Token required to publish: YES_AGENT4_V19_LEGAL_PUBLISH or YES_AGENT4_V20_LEGAL_PUBLISH
+Company draft baseline (reverify before publication):
+  Aipify Group AS · org 937978960 · Daniel Hansens gate 7, Bergen
+
+Must verify before LEGAL_PUBLISH (do not invent):
+- Controllers vs processors for each product surface (APP, Install, Partners, email)
+- Actual subprocessors / Stripe role / Supabase hosting region disclosures
+- MVA / VAT status for SaaS and commission flows
+- Retention periods per data category (support, audit, branding, marketing materials)
+- Refund / chargeback language aligned with Stripe + Agent 1 subscription rules
+- Cookie categories actually used (analytics, attribution PoA gated)
+- DPA annex schedules and transfer mechanisms
+- Public support intake address vs private support address policy
+- Cancellation: cancel at paid period end (approved) — no invented SLA
+
+Drafts remain draft-marked. No public legal page publish in this assignment.
+Coordinate Agent 1 (billing) and Agent 3 (email/privacy notices).

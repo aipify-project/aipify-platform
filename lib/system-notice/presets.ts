@@ -57,6 +57,17 @@ export const SYSTEM_NOTICE_PRESETS: Record<SystemNoticeStatus, SystemNoticePrese
     secondaryHref: APP_OVERVIEW,
     layout: { hideSecondary: true, ghostDashboard: true, dashboardHref: APP_OVERVIEW },
   },
+  commercial_license_required: {
+    status: "commercial_license_required",
+    icon: "🔒",
+    titleKey: "commercialLicense.title",
+    messageKey: "commercialLicense.message",
+    primaryLabelKey: "upgradePlan",
+    primaryHref: "/app/store/sales-partner",
+    secondaryLabelKey: "returnToDashboard",
+    secondaryHref: APP_OVERVIEW,
+    layout: { hideSecondary: true, ghostDashboard: true, dashboardHref: APP_OVERVIEW },
+  },
   business_pack_required: {
     status: "business_pack_required",
     icon: "🔒",

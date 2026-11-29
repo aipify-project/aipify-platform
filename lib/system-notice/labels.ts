@@ -33,6 +33,7 @@ export function buildSystemNoticeLabels(t: Translator): SystemNoticeLabels {
       unauthorized_panel: preset("unauthorized_panel"),
       growth_partner_required: preset("growth_partner_required"),
       csp_partner_required: preset("csp_partner_required"),
+      commercial_license_required: preset("commercial_license_required"),
       business_pack_required: preset("business_pack_required"),
       professional_plan_required: preset("professional_plan_required"),
       enterprise_access_required: preset("enterprise_access_required"),

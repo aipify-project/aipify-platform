@@ -15,7 +15,16 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     redirect("/login?next=/app/sales-partner");
   }
   if (access.kind === "denied") {
-    return <AipifySystemNotice status="csp_partner_required" />;
+    // Commercial unpaid/suspended is not the same as missing CSP partner identity.
+    const commercialDenied =
+      access.reason.includes("commercial") ||
+      access.reason.includes("license") ||
+      access.reason === "csp_partner_or_commercial_license_required";
+    return (
+      <AipifySystemNotice
+        status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
+      />
+    );
   }
 
   return (

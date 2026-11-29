@@ -52,6 +52,13 @@ export const SYSTEM_NOTICE_LABELS_EN: SystemNoticeLabels = {
       primaryLabel: "Apply as Certified Sales Partner",
       secondaryLabel: "Return to Dashboard",
     },
+    commercial_license_required: {
+      title: "Sales Partner license required",
+      message:
+        "This area is for organizations with an active Sales Partner commercial license. Open the Sales Partner store to review plans, or return to your workspace if your license is still activating.",
+      primaryLabel: "View Sales Partner plans",
+      secondaryLabel: "Return to Dashboard",
+    },
     business_pack_required: {
       title: "Business Pack Required",
       message:

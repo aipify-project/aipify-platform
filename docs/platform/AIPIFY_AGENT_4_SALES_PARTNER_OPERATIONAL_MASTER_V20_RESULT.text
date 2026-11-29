@@ -1,0 +1,85 @@
+AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_MASTER_V20_RESULT
+Agent 4 | 2026-11-29 | aipify-project/aipify-platform
+Worktree: wt-agent4-sp-operational-v20b-20261129
+Branch: feat/sales-partner-operational-v20b
+Baseline tip at start: 8b1c60528 (includes #661 V19 + #664 commerce)
+
+================================================================
+STATUS BY CAPABILITY
+================================================================
+Entitlement invariant (license SoR vs module): CODE_READY → INTEGRATION_READY
+Branding assert license SoR SQL candidate: CODE_READY (PREPARED_ONLY — needs YES)
+Branding foundation/DB gate/APP writer: LIVE (V18 — not reapplied)
+Branding E2E testwrite: E2E_BLOCKED
+  - paid license+program present
+  - Production assert still module-gated
+  - no authorized owner session to Agent 4
+Commercial panel/nav (license snapshot): LIVE code path
+Journey inventory + capacity display + seller Info/Share: CODE_READY
+Denied notice commercial_license_required (7 locales): CODE_READY → LIVE with PR
+MM catalog read: LIVE · writes/storage/embed: fail-closed (V19 pack reused)
+Product-agnostic templates: LIVE code (transport false)
+Legal drafts: draft unresolved facts V20 · not published
+COMPLETE: no
+
+Overall: CODE_READY yes · INTEGRATION_READY partial · LIVE branding infra · OPERATIONAL no · E2E_VERIFIED no · COMPLETE no
+
+================================================================
+P0 ENTITLEMENT FINDING (architectural)
+================================================================
+Authoritative SoR: sales_partner_program_licenses + sales_partner_programs
+Activation RPC activate_sales_partner_commercial_license_from_payment does NOT project tenant_modules.
+Branding _sp_branding_assert_write_actor currently requires is_tenant_module_enabled alone → false deny for paid tenant.
+tenant_modules is OPTIONAL menu projection; module alone must never grant (acceptance matrix enforced in tests).
+APP nav/panel already use license SoR (resolveSalesPartnerNavAccess / resolveCommercialPanelAccess).
+
+Agent 4 fix (YES required to apply):
+  docs/platform/sql-candidates/sales_partner_branding_assert_license_sor_v1.sql
+  SHA256 042c2cbbde4e9250adee2f938839854e8671118da8fc89be30f51e47534bac69
+  Token YES_AGENT4_V20_BRANDING_ASSERT_LICENSE_SOR
+
+Agent 1 dependency (separate):
+  docs/platform/AGENT_4_V20_AGENT1_FULFILLMENT_DEPENDENCY.text
+  Optional idempotent tenant_modules projection on future activations + reconcile existing paid TENANT.
+  No free license / payment replay by Agent 4.
+
+================================================================
+E2E PLAN (after assert YES + owner session)
+================================================================
+Token YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE still valid for one primaryColor.
+Owner steps: lib branding-e2e-contract BRANDING_E2E_OWNER_CLICK_STEPS
+No Production write this turn.
+
+================================================================
+TESTS RUN
+================================================================
+npx tsx entitlement-contract.test.ts — pass
+npx tsx branding-e2e-contract.test.ts — pass
+npx tsx branding-assert-license-sor.contract.test.ts — pass
+npx tsx journey-inventory.test.ts — pass
+npx tsx capacity-display.test.ts — pass
+npx tsx seller-card-actions.test.ts — pass
+npx tsx agnostic-template-model.test.ts — pass
+Production Core read-only inventory (prior): programs=1 licenses=1 modules_on=0 — no writes
+
+================================================================
+GUARDS
+================================================================
+NO SUBAGENTS · No #584 · Kompis public chain untouched · No V18 reapply
+No Production branding write · No MM/email/legal activation · No payment replay
+No docs-only pin PR for this RESULT (included with ordinary code)
+
+================================================================
+PR / DEPLOY (fill after merge)
+================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/669
+Merge SHA: (pending)
+Production aipify-platform: (pending READY)
+Production aipify-platform-iz5z: (pending READY)
+
+================================================================
+NEXT / OWNERS
+================================================================
+Owner: YES_AGENT4_V20_BRANDING_ASSERT_LICENSE_SOR → apply SQL → then owner session E2E
+Agent 1: fulfillment projection / reconcile (optional if assert YES lands)
+Agent 4: E2E after session; MM/email/legal remain gated

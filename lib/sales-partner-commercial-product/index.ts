@@ -13,4 +13,9 @@ export * from "./product-admin";
 export * from "./commercial-surfaces";
 export * from "./license-nav-access";
 export * from "./commission-policy";
+export * from "./entitlement-contract";
+export * from "./journey-inventory";
+export * from "./branding-e2e-contract";
+export * from "./capacity-display";
+export * from "./seller-card-actions";
 /** labels.ts stays a separate import — pulls Translator without bundling into node tests. */
