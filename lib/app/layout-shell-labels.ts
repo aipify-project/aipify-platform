@@ -151,6 +151,8 @@ export function buildLayoutVocWidgetLabels(t: Translator): VocWidgetLabels {
     includeContext: t(`${p}.includeContext`),
     submit: t(`${p}.submit`),
     submitting: t(`${p}.submitting`),
+    submitError: t(`${p}.submitError`),
+    submitRetryHint: t(`${p}.submitRetryHint`),
     acknowledgementTitle: t(`${p}.acknowledgementTitle`),
     acknowledgementBody: t(`${p}.acknowledgementBody`),
     historyTitle: t(`${p}.historyTitle`),
