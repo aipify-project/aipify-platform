@@ -76,8 +76,8 @@ E. QA / release
 --------------------------------------------------------------------------------
 PR / SHA / DEPLOYS
 --------------------------------------------------------------------------------
-PR: (fill after create)
-SHA: (fill after push)
+PR: https://github.com/aipify-project/aipify-platform/pull/619
+SHA: 4216e8fa41630419e758480b7e374a6b90716570
 Deploys: pending CI on both Production Vercel projects
 
 --------------------------------------------------------------------------------
