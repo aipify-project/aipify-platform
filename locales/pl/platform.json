@@ -4517,7 +4517,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Superadministratorzy",
       "platform_admins": "Administratorzy platformy",
-      "internal_teams": "Zespoły wewnętrzne"
+      "internal_teams": "Zespoły wewnętrzne",
+      "sellers_and_app_customers": "Sprzedawcy i klienci APP"
     },
     "statuses": {
       "draft": "Wersja robocza",
@@ -4584,7 +4585,7 @@
       "sellers": "Sprzedawcy",
       "appCustomers": "Klienci APP",
       "both": "Obie",
-      "bothUnavailable": "Wysyłka do obu grup w jednej akcji nie jest jeszcze dostępna. Utwórz osobne szkice albo poczekaj na zatwierdzoną aktualizację Core.",
+      "bothUnavailable": "Obie grupy używają jednej audience Core z deduplikacją. E-mail pozostaje wyłączony.",
       "mappedAudience": "Zapisana grupa odbiorców"
     }
   },

@@ -4517,7 +4517,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Platform Admins",
-      "internal_teams": "Внутрішні команди"
+      "internal_teams": "Внутрішні команди",
+      "sellers_and_app_customers": "Продавці та клієнти APP"
     },
     "statuses": {
       "draft": "Чернетка",
@@ -4584,7 +4585,7 @@
       "sellers": "Продавці",
       "appCustomers": "Клієнти APP",
       "both": "Обидві",
-      "bothUnavailable": "Надсилання до обох груп однією дією ще недоступне. Створіть окремі чернетки або зачекайте на схвалене оновлення Core.",
+      "bothUnavailable": "Обидві групи використовують одну Core-аудиторію з дедуплікацією. Ел. пошта вимкнена.",
       "mappedAudience": "Збережена аудиторія"
     }
   },

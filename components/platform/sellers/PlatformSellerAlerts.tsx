@@ -81,6 +81,8 @@ export function PlatformSellerAlertsMenu({
   const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [items, setItems] = useState<Item[]>([]);
+  /** null = count RPC unavailable (never invent 0); number includes proven 0. */
+  const [messageUnreadCount, setMessageUnreadCount] = useState<number | null>(null);
   const phaseRef = useRef(phase);
   const loadSeqRef = useRef(0);
   phaseRef.current = phase;
@@ -90,15 +92,49 @@ export function PlatformSellerAlertsMenu({
     invalidFallback: labels.dateInvalid,
   };
 
+  const refreshMessageUnreadCount = useCallback(async () => {
+    try {
+      const res = await fetch("/api/platform/sellers/messages/unread-count", { cache: "no-store" });
+      const body = (await res.json().catch(() => null)) as {
+        found?: boolean;
+        backend_ready?: boolean;
+        unread_count?: unknown;
+      } | null;
+      if (!res.ok || !body || body.found !== true || body.backend_ready !== true) {
+        setMessageUnreadCount(null);
+        return;
+      }
+      const count = Number(body.unread_count);
+      if (!Number.isFinite(count) || count < 0) {
+        setMessageUnreadCount(null);
+        return;
+      }
+      setMessageUnreadCount(Math.floor(count));
+    } catch {
+      setMessageUnreadCount(null);
+    }
+  }, []);
+
   const load = useCallback(async (opts?: { silent?: boolean }) => {
     const silent = opts?.silent === true;
     if (!silent) setPhase("loading");
     const seq = ++loadSeqRef.current;
     try {
-      // On non-sellers Platform pages, only poll unread partner→admin messages.
-      // Applications/settlements are fetched when the operator opens the menu or
-      // is already on /platform/sellers/* — avoids a 3-RPC tax every 20s globally.
-      const messagesPromise = fetch("/api/platform/sellers/messages", { cache: "no-store" });
+      // Badge uses lightweight unread-count only — never full message list for counting.
+      await refreshMessageUnreadCount();
+
+      // Full message rows + applications/settlements only when menu open or on sellers surface.
+      const loadDetails = open || onSellersSurface;
+      if (!loadDetails) {
+        if (seq !== loadSeqRef.current) return false;
+        setItems((prev) => prev.filter((item) => item.kind !== "message"));
+        setPhase("ready");
+        return true;
+      }
+
+      const messagesPromise = open
+        ? fetch("/api/platform/sellers/messages", { cache: "no-store" })
+        : null;
       const partnersPromise = onSellersSurface || open
         ? fetch("/api/platform/sellers/partners", { cache: "no-store" })
         : null;
@@ -113,7 +149,7 @@ export function PlatformSellerAlertsMenu({
       ]);
       if (seq !== loadSeqRef.current) return false;
 
-      if (messagesRes.status === 401 || messagesRes.status === 403) {
+      if (messagesRes && (messagesRes.status === 401 || messagesRes.status === 403)) {
         setItems([]);
         setPhase("error");
         return false;
@@ -124,7 +160,7 @@ export function PlatformSellerAlertsMenu({
         return false;
       }
 
-      const messagesBody = await messagesRes.json().catch(() => null);
+      const messagesBody = messagesRes ? await messagesRes.json().catch(() => null) : null;
       const partnersBody = partnersRes ? await partnersRes.json().catch(() => null) : null;
       const settlementsBody = settlementsRes
         ? await settlementsRes.json().catch(() => null)
@@ -202,7 +238,14 @@ export function PlatformSellerAlertsMenu({
       if (!silent) setPhase("error");
       return false;
     }
-  }, [labels.applications, labels.messages, labels.settlements, onSellersSurface, open]);
+  }, [
+    labels.applications,
+    labels.messages,
+    labels.settlements,
+    onSellersSurface,
+    open,
+    refreshMessageUnreadCount,
+  ]);
 
   const pollAlerts = useCallback(async () => {
     const current = phaseRef.current;
@@ -247,8 +290,12 @@ export function PlatformSellerAlertsMenu({
     }
   }
 
-  const unreadCount = items.filter((item) => item.kind === "message").length;
-  const badgeCount = items.length;
+  const provenMessageUnread =
+    typeof messageUnreadCount === "number" ? messageUnreadCount : null;
+  const otherAlertCount = items.filter((item) => item.kind !== "message").length;
+  const showMessageBadge = typeof provenMessageUnread === "number" && provenMessageUnread > 0;
+  const badgeCount =
+    (showMessageBadge ? provenMessageUnread : 0) + (open || onSellersSurface ? otherAlertCount : 0);
   const ariaLabel =
     badgeCount > 0
       ? `${triggerLabel} (${badgeCount > 9 ? "9+" : badgeCount})`
@@ -259,7 +306,7 @@ export function PlatformSellerAlertsMenu({
       <button
         type="button"
         className={`relative inline-flex items-center justify-center rounded-xl border bg-white p-2.5 transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 ${
-          unreadCount > 0
+          showMessageBadge
             ? "border-rose-300 text-rose-600"
             : "border-gray-200 text-gray-600 hover:border-gray-300"
         }`}
@@ -269,7 +316,7 @@ export function PlatformSellerAlertsMenu({
         onClick={() => setOpen((value) => !value)}
       >
         <svg
-          className={`h-5 w-5 ${unreadCount > 0 ? "text-rose-600" : ""}`}
+          className={`h-5 w-5 ${showMessageBadge ? "text-rose-600" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           strokeWidth={1.5}

@@ -1,0 +1,67 @@
+AIPIFY_SELLER_COMMUNICATION_FINAL_ACTIVATION_MASTER_V3 — RESULT
+Agent 3 | 2026-11-29
+
+OVERALL: CODE_READY / INTEGRATION_READY — NOT COMPLETE
+COMPLETE requires verified bidirectional message delivery, red badge, folder flow, and audience/tenant isolation with authorized sessions.
+
+A. WORKFLOW
+- Fresh worktree: aipify-agent3-seller-communication-final-activation-v3
+- Branch: feat/seller-communication-final-activation-v3 from origin/main
+- PR #575 MERGED (docs Staging SQL RESULT + Production YES) → 6693db4ca
+- No Agent 1/2/4 surface edits (commerce/Stripe, Bedrift internal, brand/email runtime)
+
+B. CORE + UI (this PR)
+- Begge → single Core audience sellers_and_app_customers (not dual publish) + dedupe helpers
+- Folder set/restore APIs (partner + platform) fail-closed to csp_set/restore_partner_message_folder
+- Archive/trash list view still gated until list-folder SQL (E) YES
+- Partner topbar unread count probe (existing V2) retained
+- Platform seller alerts: badge uses unread-count API only — no full list for counting; unavailable ≠ 0
+- Shared email event prep module — deliveryAllowed=false, no send
+
+C. ANNOUNCEMENTS
+- Mapping: sellers→growth_partners, app_customers→all_customers, both→sellers_and_app_customers
+- Email fan-out remains disabled (activation_gate)
+- No mass-send performed
+
+D. SHARED EMAIL
+- lib/seller-communication/shared-email-events.ts prepared for Agent 4 reuse
+- Product of Aipify footer path; no PII UTM; transport closed
+
+E. SQL / GATES (no Production apply)
+Staging auedugihkduoaikfusqe (read-only verify):
+  GACC=yes folder=yes partner_unread=yes both_audience=yes
+  platform_unread=no list_folder_filter=no
+Production qbcqoixhrvhnuwphefvw (read-only verify):
+  GACC=yes folder=no partner_unread=no both_audience=no platform_unread=no
+Production YES pack:
+  docs/platform/AIPIFY_SELLER_COMMUNICATION_FINAL_ACTIVATION_V3_PRODUCTION_YES_PACK.md
+  Order B→C→E→F; D separate; A SKIP
+
+SHA-256:
+  B a6862ce92425a8e7d2822b788b12941d172fe97647d1360df669e49e30803cea
+  C 7d596d72bcb82d0932ab89e9d198e04a83257e8d6b22351e58047227aadfbd0e
+  D 9a33ee148d9f642af86f640ee1912482eeaee1ea36d1064ccfaf7fc5c8bbc606
+  E 514193646330c800693813743881b1fecf5eef094d4492eadbcdf2df85b34d4e
+  F 189598f97db10b917beac94915a65bdcd87d04bfd0d90b1ce912f057f23d81c7
+
+F. QA
+- Unit: broadcast mapping/dedupe PASS; shared-email transport closed PASS
+- Authenticated E2E: BLOCKED (no authorized sessions; no new users/activation)
+- No Docker/PG hang retries
+- No Production test writes / mass-send / email
+
+G. STATUS MATRIX
+- Message desk inbox/sent UI ................ LIVE (prior #570/#573)
+- Begge audience mapping (UI/code) .......... CODE_READY (Prod Core D pending)
+- Folder set/restore API .................... INTEGRATION_READY (Staging Core B; Prod YES)
+- Folder list archive/trash ................. INTEGRATION_READY (needs E YES)
+- Partner red badge count ................... INTEGRATION_READY (Staging C; Prod YES)
+- Platform admin red badge count ............ INTEGRATION_READY (needs F YES)
+- Shared email events ....................... CODE_READY (transport closed)
+- Bidirectional E2E + folders + badge ....... BLOCKED
+- COMPLETE .................................. NO
+
+NEXT EXACT YES
+1) Production B→C→E→F (and Staging E→F additive)
+2) Optional Production D (Begge CHECK) if not deferred
+3) Owner E2E after UnoNight seller purchase / authorized Staging sessions

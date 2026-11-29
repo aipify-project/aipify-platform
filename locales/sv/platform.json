@@ -4517,7 +4517,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Plattformsadministratörer",
-      "internal_teams": "Interna team"
+      "internal_teams": "Interna team",
+      "sellers_and_app_customers": "Säljare och APP-kunder"
     },
     "statuses": {
       "draft": "Utkast",
@@ -4584,7 +4585,7 @@
       "sellers": "Säljare",
       "appCustomers": "APP-kunder",
       "both": "Båda",
-      "bothUnavailable": "Utskick till båda grupperna i en åtgärd är inte tillgängligt ännu. Skapa separata utkast eller vänta på godkänd Core-uppdatering.",
+      "bothUnavailable": "Båda använder en Core-målgrupp med deduplicering. E-post förblir av.",
       "mappedAudience": "Lagrad mottagargrupp"
     }
   },

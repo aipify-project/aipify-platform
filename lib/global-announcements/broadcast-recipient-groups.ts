@@ -1,7 +1,7 @@
 /**
- * Platform broadcast recipient groups for Announcement Center V1.
- * Maps operator-facing groups onto existing Core `audience` values.
- * Dual fan-out ("both") stays unavailable until additive Core YES.
+ * Platform broadcast recipient groups for Announcement Center.
+ * Maps operator-facing groups onto Core `audience` values.
+ * Both → single audience `sellers_and_app_customers` (never two publishes).
  */
 
 import type { TargetAudience } from "./constants";
@@ -11,14 +11,14 @@ export type BroadcastRecipientGroup = (typeof BROADCAST_RECIPIENT_GROUPS)[number
 
 export type BroadcastRecipientGroupResolution =
   | {
-      group: "sellers" | "app_customers";
+      group: BroadcastRecipientGroup;
       available: true;
       audience: TargetAudience;
       emailDeliveryAllowed: false;
       notes: string;
     }
   | {
-      group: "both";
+      group: BroadcastRecipientGroup;
       available: false;
       audience: null;
       emailDeliveryAllowed: false;
@@ -26,9 +26,9 @@ export type BroadcastRecipientGroupResolution =
     };
 
 /**
- * Sellers → existing Core `growth_partners` (closest authoritative audience).
+ * Sellers → `growth_partners`.
  * APP customers → `all_customers`.
- * Both → blocked until additive audience / dual-draft YES.
+ * Both → `sellers_and_app_customers` (one Core write; dedupe at fan-out).
  */
 export function resolveBroadcastRecipientGroup(
   group: BroadcastRecipientGroup,
@@ -53,11 +53,11 @@ export function resolveBroadcastRecipientGroup(
   }
   return {
     group: "both",
-    available: false,
-    audience: null,
+    available: true,
+    audience: "sellers_and_app_customers",
     emailDeliveryAllowed: false,
     notes:
-      "Dual fan-out blocked until YES on docs/platform/sql-candidates/global_announcement_audience_both_v1.sql (sellers_and_app_customers + dedupe). Do not bypass with two unattended publishes.",
+      "Single Core audience sellers_and_app_customers. Fan-out must dedupe by recipient identity. Never two publishes. Email stays off.",
   };
 }
 
@@ -66,4 +66,38 @@ export function audienceForBroadcastGroup(
 ): TargetAudience | null {
   const resolved = resolveBroadcastRecipientGroup(group);
   return resolved.available ? resolved.audience : null;
+}
+
+/**
+ * Dedupe recipient identities before preview/fan-out.
+ * Prefer auth user id; fall back to normalized email; never store PII in logs.
+ */
+export function dedupeBroadcastRecipientIdentities(
+  rows: Array<{ id?: string | null; email?: string | null }>,
+): { uniqueCount: number; droppedDuplicates: number; keys: string[] } {
+  const seen = new Set<string>();
+  const keys: string[] = [];
+  let dropped = 0;
+  for (const row of rows) {
+    const id = typeof row.id === "string" ? row.id.trim() : "";
+    const email = typeof row.email === "string" ? row.email.trim().toLowerCase() : "";
+    const key = id ? `id:${id}` : email ? `email:${email}` : "";
+    if (!key) continue;
+    if (seen.has(key)) {
+      dropped += 1;
+      continue;
+    }
+    seen.add(key);
+    keys.push(key);
+  }
+  return { uniqueCount: keys.length, droppedDuplicates: dropped, keys };
+}
+
+/** Idempotent delivery key for announcement + recipient (no PII). */
+export function announcementDeliveryIdempotencyKey(
+  announcementId: string,
+  recipientKey: string,
+  channel: "portal" | "email" = "portal",
+): string {
+  return `gacc:${announcementId}:${channel}:${recipientKey}`;
 }

@@ -358,7 +358,14 @@ export function GlobalAnnouncementCenterPanel({
           ) : (
             <p className="text-sm text-gray-600 sm:col-span-2">
               {labels.broadcastGroups.mappedAudience}:{" "}
-              {mappedAudience ? labels.audiences[mappedAudience] : "—"}
+              {mappedAudience
+                ? labels.audiences[mappedAudience] || mappedAudience
+                : "—"}
+              {broadcastGroup === "both" ? (
+                <span className="mt-1 block text-xs text-gray-500">
+                  {labels.broadcastGroups.bothUnavailable}
+                </span>
+              ) : null}
             </p>
           )}
           <label className="text-sm sm:col-span-2">

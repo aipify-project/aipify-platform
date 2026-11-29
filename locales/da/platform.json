@@ -6022,7 +6022,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Platformadministratorer",
-      "internal_teams": "Interne teams"
+      "internal_teams": "Interne teams",
+      "sellers_and_app_customers": "Sælgere og APP-kunder"
     },
     "statuses": {
       "draft": "Kladde",
@@ -6089,7 +6090,7 @@
       "sellers": "Sælgere",
       "appCustomers": "APP-kunder",
       "both": "Begge",
-      "bothUnavailable": "Afsendelse til begge grupper i én handling er endnu ikke tilgængelig. Opret separate kladder, eller vent på godkendt Core-opdatering.",
+      "bothUnavailable": "Begge bruger én Core-målgruppe med deduplicering. E-mail forbliver fra.",
       "mappedAudience": "Gemt modtagergruppe"
     }
   },
