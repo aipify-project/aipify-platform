@@ -9352,7 +9352,7 @@
     },
     "seller": {
       "title": "Materiały marketingowe",
-      "subtitle": "Zatwierdzone banery, linki, pliki i szablony e-mail do pracy sprzedażowej."
+      "subtitle": "Gotowe materiały, których możesz użyć do promocji Aipify i naszych produktów."
     },
     "platformTabs": {
       "overview": "Przegląd",
@@ -9423,11 +9423,11 @@
     },
     "gates": {
       "writesOffTitle": "Publikowanie nieaktywne",
-      "writesOffBody": "Zapisywanie i publikowanie jest zamknięte do aktywacji writerów Marketing Materials.",
+      "writesOffBody": "Zapisywanie i publikowanie pozostają zamknięte, dopóki publikowanie materiałów marketingowych nie zostanie aktywowane w tym środowisku.",
       "storageOffTitle": "Przesyłanie plików nieaktywne",
-      "storageOffBody": "Prywatne przechowywanie jest zamknięte do osobnego Storage YES.",
+      "storageOffBody": "Prywatne przesyłanie plików pozostaje zamknięte, dopóki pamięć nie zostanie aktywowana w tym środowisku.",
       "backendOffTitle": "Usługa materiałów niegotowa",
-      "backendOffBody": "Materiały Core są niedostępne. Liczniki pozostają niedostępne."
+      "backendOffBody": "Materiały Core nie są jeszcze dostępne. Liczniki pozostają niedostępne."
     },
     "help": {
       "approvedTitle": "Zatwierdzone materiały od Aipify",
@@ -9449,6 +9449,50 @@
       "withdrawn": "Wycofany"
     },
     "featured": "Wyróżniony",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marketing",
+      "selectProduct": "Wybierz produkt",
+      "moreLanguages": "Więcej języków",
+      "availableFormats": "Dostępne formaty",
+      "shareBannerTitle": "Udostępnij baner na swojej stronie",
+      "personalSalesLink": "Twój osobisty link sprzedażowy",
+      "htmlCodeReady": "Kod HTML (gotowy do użycia)",
+      "referralInserted": "Twój osobisty link sprzedażowy jest wstawiany automatycznie",
+      "copyHtml": "Kopiuj kod HTML",
+      "downloadBanner": "Pobierz baner",
+      "embedDisabledTitle": "Osadzanie obrazu na stronie nieaktywne",
+      "embedDisabledBody": "Skopiuj osobisty link sprzedażowy i pobierz baner. Trwałe osadzanie obrazu pozostaje zamknięte do zatwierdzenia publicznej dostawy.",
+      "copied": "Skopiowano",
+      "dimensionMismatch": "Wymiary obrazu nie pasują do wybranego formatu. Oryginał jest zachowany — bez automatycznego kadrowania.",
+      "languageNeutral": "Neutralny językowo",
+      "preferredLanguageMissing": "Brak opublikowanego materiału w języku interfejsu — wybierz inny język poniżej.",
+      "designSuggestions": "Propozycje designu",
+      "linkOnlyHtmlHint": "HTML zawiera Twój osobisty link sprzedażowy. Osadzanie obrazu aktywuje się po zatwierdzeniu publicznej dostawy."
+    },
+    "formats": {
+      "webRecommended": "Zalecane do sieci",
+      "squareSocial": "Kwadrat (media społecznościowe)",
+      "portraitFeed": "Portret (feed)",
+      "storiesReels": "Stories / Reels (mobil)",
+      "widescreenPresentation": "Widescreen (prezentacja)",
+      "wideHeader": "Szeroki nagłówek",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Średni prostokąt",
+      "halfPage": "Pół strony",
+      "custom": "Rozmiar niestandardowy"
+    },
+    "fields": {
+      "title": "Tytuł",
+      "description": "Opis",
+      "product": "Produkt",
+      "category": "Kategoria",
+      "audience": "Grupa docelowa",
+      "language": "Język",
+      "url": "URL",
+      "subject": "Temat",
+      "content": "Treść",
+      "materialKey": "Klucz materiału"
+    }
   }
 }

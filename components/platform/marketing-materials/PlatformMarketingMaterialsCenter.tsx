@@ -305,26 +305,20 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
         ))}
       </nav>
 
-      {!writersOn ? (
-        <div className={AppLayoutClasses.cardMuted} role="status">
-          <p className="font-semibold text-[color:var(--aipify-text-primary)]">
-            {labels.gates.writesOffTitle}
-          </p>
-          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.gates.writesOffBody}
-          </p>
-        </div>
-      ) : null}
-
-      {!storageOn ? (
-        <div className={AppLayoutClasses.cardMuted} role="status">
-          <p className="font-semibold text-[color:var(--aipify-text-primary)]">
-            {labels.gates.storageOffTitle}
-          </p>
-          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.gates.storageOffBody}
-          </p>
-        </div>
+      {!writersOn || !storageOn ? (
+        <p
+          className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas,#F7F6F3)] px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
+          role="status"
+        >
+          <span className="font-semibold text-[color:var(--aipify-text-primary)]">
+            {[!writersOn ? labels.gates.writesOffTitle : null, !storageOn ? labels.gates.storageOffTitle : null]
+              .filter(Boolean)
+              .join(" · ")}
+          </span>
+          <span className="mt-0.5 block">
+            {!writersOn ? labels.gates.writesOffBody : labels.gates.storageOffBody}
+          </span>
+        </p>
       ) : null}
 
       {phase === "loading" ? (
@@ -463,6 +457,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                       setDraftType(next);
                       setDraftCategory(next === "link" ? "links" : next === "email" ? "email_templates" : "files");
                     }}
+                    aria-label={labels.types[draftType]}
                   >
                     <option value="link">{labels.types.link}</option>
                     <option value="file">{labels.types.file}</option>
@@ -471,7 +466,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                   </select>
                 </label>
                 <label className="text-sm">
-                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.filters.category}</span>
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.fields.category}</span>
                   <input
                     className="mt-1 w-full rounded-xl border px-3 py-2"
                     value={draftCategory}
@@ -480,28 +475,28 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                   />
                 </label>
                 <label className="text-sm">
-                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.filters.search}</span>
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.fields.materialKey}</span>
                   <input
                     className="mt-1 w-full rounded-xl border px-3 py-2"
                     value={draftKey}
                     disabled={!writersOn}
                     onChange={(e) => setDraftKey(e.target.value)}
-                    aria-label={labels.filters.search}
+                    aria-label={labels.fields.materialKey}
                   />
                 </label>
                 <label className="text-sm">
-                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.types[draftType]}</span>
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.fields.title}</span>
                   <input
                     className="mt-1 w-full rounded-xl border px-3 py-2"
                     value={draftTitle}
                     disabled={!writersOn}
                     onChange={(e) => setDraftTitle(e.target.value)}
-                    aria-label={labels.types[draftType]}
+                    aria-label={labels.fields.title}
                   />
                 </label>
                 <label className="text-sm md:col-span-2">
                   <span className="text-[color:var(--aipify-text-secondary)]">
-                    {draftType === "link" ? labels.actions.copyLink : labels.actions.upload}
+                    {draftType === "link" ? labels.fields.url : labels.fields.content}
                   </span>
                   <input
                     className="mt-1 w-full rounded-xl border px-3 py-2"

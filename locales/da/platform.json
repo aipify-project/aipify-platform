@@ -8852,7 +8852,7 @@
     },
     "seller": {
       "title": "Markedsføringsmateriale",
-      "subtitle": "Godkendte bannere, links, filer og e-mailskabeloner til salgsarbejde."
+      "subtitle": "Færdigt materiale, du kan bruge til at markedsføre Aipify og vores produkter."
     },
     "platformTabs": {
       "overview": "Oversigt",
@@ -8923,11 +8923,11 @@
     },
     "gates": {
       "writesOffTitle": "Publicering er ikke aktiveret",
-      "writesOffBody": "Kladder og publicering er lukket, indtil ejeren aktiverer marketingsmateriale-skrivere.",
+      "writesOffBody": "Kladde og publicering forbliver lukket, indtil publicering af markedsmateriale er aktiveret for dette miljø.",
       "storageOffTitle": "Filupload er ikke aktiveret",
-      "storageOffBody": "Privat lagring er lukket, indtil separat Storage-YES er godkendt.",
+      "storageOffBody": "Privat filupload forbliver lukket, indtil lagring er aktiveret for dette miljø.",
       "backendOffTitle": "Materialetjenesten er ikke klar",
-      "backendOffBody": "Core-materiale er ikke tilgængeligt endnu. Antal forbliver utilgængelige."
+      "backendOffBody": "Core-materiale er endnu ikke tilgængeligt. Antal forbliver utilgængelige."
     },
     "help": {
       "approvedTitle": "Godkendt materiale fra Aipify",
@@ -8949,6 +8949,50 @@
       "withdrawn": "Tilbagetrukket"
     },
     "featured": "Fremhævet",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Markedsføring",
+      "selectProduct": "Vælg produkt",
+      "moreLanguages": "Flere sprog",
+      "availableFormats": "Tilgængelige formater",
+      "shareBannerTitle": "Del banner på din hjemmeside",
+      "personalSalesLink": "Dit personlige salgslink",
+      "htmlCodeReady": "HTML-kode (klar til brug)",
+      "referralInserted": "Dit personlige salgslink indsættes automatisk",
+      "copyHtml": "Kopiér HTML-kode",
+      "downloadBanner": "Download banner",
+      "embedDisabledTitle": "Billed-embed på websted er ikke aktiveret",
+      "embedDisabledBody": "Kopiér dit personlige salgslink, og download banneret. Permanent billed-embed forbliver lukket, indtil offentlig levering er godkendt.",
+      "copied": "Kopieret",
+      "dimensionMismatch": "Billeddimensionerne matcher ikke det valgte format. Originalen bevares — ingen automatisk beskæring.",
+      "languageNeutral": "Sprogneutral",
+      "preferredLanguageMissing": "Intet publiceret materiale på dit grænsefladesprog — vælg et andet sprog nedenfor.",
+      "designSuggestions": "Designforslag",
+      "linkOnlyHtmlHint": "HTML indeholder dit personlige salgslink. Billed-embed aktiveres, når offentlig levering er godkendt."
+    },
+    "formats": {
+      "webRecommended": "Anbefalet til web",
+      "squareSocial": "Kvadratisk (sociale medier)",
+      "portraitFeed": "Portræt (feed)",
+      "storiesReels": "Stories / Reels (mobil)",
+      "widescreenPresentation": "Widescreen (præsentation)",
+      "wideHeader": "Bred header",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Mellemstort rektangel",
+      "halfPage": "Halvside",
+      "custom": "Brugerdefineret størrelse"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beskrivelse",
+      "product": "Produkt",
+      "category": "Kategori",
+      "audience": "Målgruppe",
+      "language": "Sprog",
+      "url": "URL",
+      "subject": "Emne",
+      "content": "Indhold",
+      "materialKey": "Materialenøgle"
+    }
   }
 }

@@ -9352,7 +9352,7 @@
     },
     "seller": {
       "title": "Marknadsmaterial",
-      "subtitle": "Godkända banners, länkar, filer och e-postmallar för säljarbete."
+      "subtitle": "Färdigt material du kan använda för att marknadsföra Aipify och våra produkter."
     },
     "platformTabs": {
       "overview": "Översikt",
@@ -9423,9 +9423,9 @@
     },
     "gates": {
       "writesOffTitle": "Publicering är inte aktiverad",
-      "writesOffBody": "Utkast och publicering är stängda tills ägaren aktiverar skrivare för marknadsmaterial.",
+      "writesOffBody": "Utkast och publicering förblir stängda tills marknadsföringsmaterial-publicering är aktiverad för denna miljö.",
       "storageOffTitle": "Filuppladdning är inte aktiverad",
-      "storageOffBody": "Privat lagring är stängd tills separat Storage-YES godkänns.",
+      "storageOffBody": "Privat filuppladdning förblir stängd tills lagring är aktiverad för denna miljö.",
       "backendOffTitle": "Materialtjänsten är inte redo",
       "backendOffBody": "Core-material är inte tillgängligt ännu. Antal förblir otillgängliga."
     },
@@ -9449,6 +9449,50 @@
       "withdrawn": "Tillbakadragen"
     },
     "featured": "Utvald",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marknadsföring",
+      "selectProduct": "Välj produkt",
+      "moreLanguages": "Fler språk",
+      "availableFormats": "Tillgängliga format",
+      "shareBannerTitle": "Dela banner på din webbplats",
+      "personalSalesLink": "Din personliga säljlänk",
+      "htmlCodeReady": "HTML-kod (klar att använda)",
+      "referralInserted": "Din personliga säljlänk infogas automatiskt",
+      "copyHtml": "Kopiera HTML-kod",
+      "downloadBanner": "Ladda ner banner",
+      "embedDisabledTitle": "Bildinbäddning på webbplats är inte aktiverad",
+      "embedDisabledBody": "Kopiera din personliga säljlänk och ladda ner bannern. Permanent bildinbäddning förblir stängd tills offentlig leverans är godkänd.",
+      "copied": "Kopierat",
+      "dimensionMismatch": "Bildmåtten matchar inte valt format. Originalet bevaras — ingen automatisk beskärning.",
+      "languageNeutral": "Språkneutral",
+      "preferredLanguageMissing": "Inget publicerat material på ditt gränssnittsspråk — välj ett annat språk nedan.",
+      "designSuggestions": "Designförslag",
+      "linkOnlyHtmlHint": "HTML innehåller din personliga säljlänk. Bildinbäddning aktiveras när offentlig leverans är godkänd."
+    },
+    "formats": {
+      "webRecommended": "Rekommenderas för webben",
+      "squareSocial": "Kvadratisk (sociala medier)",
+      "portraitFeed": "Porträtt (feed)",
+      "storiesReels": "Stories / Reels (mobil)",
+      "widescreenPresentation": "Widescreen (presentation)",
+      "wideHeader": "Bred sidhuvudsbanner",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Medelstor rektangel",
+      "halfPage": "Halvsida",
+      "custom": "Anpassad storlek"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beskrivning",
+      "product": "Produkt",
+      "category": "Kategori",
+      "audience": "Målgrupp",
+      "language": "Språk",
+      "url": "URL",
+      "subject": "Ämne",
+      "content": "Innehåll",
+      "materialKey": "Materialnyckel"
+    }
   }
 }

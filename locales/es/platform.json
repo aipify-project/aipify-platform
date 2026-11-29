@@ -2673,7 +2673,7 @@
     },
     "seller": {
       "title": "Materiales de marketing",
-      "subtitle": "Banners, enlaces, archivos y plantillas de correo aprobados para el trabajo comercial."
+      "subtitle": "Materiales listos para promocionar Aipify y nuestros productos."
     },
     "platformTabs": {
       "overview": "Resumen",
@@ -2744,9 +2744,9 @@
     },
     "gates": {
       "writesOffTitle": "Publicación no activada",
-      "writesOffBody": "Guardar y publicar permanecen cerrados hasta que el propietario active los writers.",
+      "writesOffBody": "Guardar y publicar permanecen cerrados hasta que la publicación de materiales de marketing esté activada en este entorno.",
       "storageOffTitle": "Carga de archivos no activada",
-      "storageOffBody": "El almacenamiento privado permanece cerrado hasta un YES de Storage separado.",
+      "storageOffBody": "La carga privada de archivos permanece cerrada hasta que el almacenamiento esté activado en este entorno.",
       "backendOffTitle": "Servicio de materiales no listo",
       "backendOffBody": "Los materiales de Core aún no están disponibles. Los conteos permanecen no disponibles."
     },
@@ -2770,6 +2770,50 @@
       "withdrawn": "Retirado"
     },
     "featured": "Destacado",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marketing",
+      "selectProduct": "Seleccionar producto",
+      "moreLanguages": "Más idiomas",
+      "availableFormats": "Formatos disponibles",
+      "shareBannerTitle": "Comparte el banner en tu sitio web",
+      "personalSalesLink": "Tu enlace de ventas personal",
+      "htmlCodeReady": "Código HTML (listo para usar)",
+      "referralInserted": "Tu enlace de ventas personal se inserta automáticamente",
+      "copyHtml": "Copiar código HTML",
+      "downloadBanner": "Descargar banner",
+      "embedDisabledTitle": "Incrustación de imagen en el sitio no activada",
+      "embedDisabledBody": "Copia tu enlace de ventas personal y descarga el banner. La incrustación permanente de imagen permanece cerrada hasta aprobar la entrega pública.",
+      "copied": "Copiado",
+      "dimensionMismatch": "Las dimensiones de la imagen no coinciden con el formato seleccionado. Se conserva el original — sin recorte automático.",
+      "languageNeutral": "Neutro de idioma",
+      "preferredLanguageMissing": "No hay material publicado en el idioma de la interfaz — elige otro idioma abajo.",
+      "designSuggestions": "Sugerencias de diseño",
+      "linkOnlyHtmlHint": "El HTML incluye tu enlace de ventas personal. La incrustación de imagen se activa cuando se apruebe la entrega pública."
+    },
+    "formats": {
+      "webRecommended": "Recomendado para web",
+      "squareSocial": "Cuadrado (redes sociales)",
+      "portraitFeed": "Retrato (feed)",
+      "storiesReels": "Stories / Reels (móvil)",
+      "widescreenPresentation": "Widescreen (presentación)",
+      "wideHeader": "Encabezado ancho",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Rectángulo mediano",
+      "halfPage": "Media página",
+      "custom": "Tamaño personalizado"
+    },
+    "fields": {
+      "title": "Título",
+      "description": "Descripción",
+      "product": "Producto",
+      "category": "Categoría",
+      "audience": "Audiencia",
+      "language": "Idioma",
+      "url": "URL",
+      "subject": "Asunto",
+      "content": "Contenido",
+      "materialKey": "Clave de material"
+    }
   }
 }

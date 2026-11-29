@@ -1,19 +1,43 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import {
+  Copy,
+  Download,
+  FileText,
+  Globe,
+  Heart,
+  Image as ImageIcon,
+  LayoutDashboard,
+  Link2,
+  Mail,
+  Check,
+} from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import {
+  MARKETING_BANNER_RECOMMENDED_PRESETS,
+  matchBannerFormat,
+  parseBannerDimensions,
+} from "@/lib/marketing-materials/banner-formats";
 import {
   MARKETING_MATERIALS_SELLER_TABS,
   type MarketingMaterialsSellerTab,
 } from "@/lib/marketing-materials/constants";
+import { isMarketingMaterialsPublicEmbedActivated } from "@/lib/marketing-materials/embed-delivery";
 import type { MarketingMaterialsLabels } from "@/lib/marketing-materials/labels";
+import {
+  getMarketingMaterialLocaleDefinitions,
+  preferMaterialLocaleForUi,
+  resolveMarketingMaterialLocaleDefinition,
+} from "@/lib/marketing-materials/material-locales";
 import {
   buildOverviewFromMaterials,
   filterPublishedForSeller,
   parseMarketingMaterialList,
 } from "@/lib/marketing-materials/parse";
-import type { MarketingMaterialRecord } from "@/lib/marketing-materials/types";
 import { marketingMaterialsProductDisplayName } from "@/lib/marketing-materials/product-names";
+import { buildMarketingReferralHtml } from "@/lib/marketing-materials/referral-html";
+import type { MarketingMaterialRecord } from "@/lib/marketing-materials/types";
 
 type Props = {
   labels: MarketingMaterialsLabels;
@@ -21,23 +45,34 @@ type Props = {
   personalSalesLink?: string | null;
 };
 
+const TAB_ICONS: Record<MarketingMaterialsSellerTab, typeof LayoutDashboard> = {
+  overview: LayoutDashboard,
+  banners: ImageIcon,
+  links: Link2,
+  files: FileText,
+  emails: Mail,
+  favorites: Heart,
+};
+
 export function SellerMarketingMaterialsCenter({
   labels,
   locale,
   personalSalesLink = null,
 }: Props) {
-  const [tab, setTab] = useState<MarketingMaterialsSellerTab>("overview");
+  const [tab, setTab] = useState<MarketingMaterialsSellerTab>("banners");
   const [phase, setPhase] = useState<"loading" | "ready" | "error" | "forbidden">("loading");
   const [materials, setMaterials] = useState<MarketingMaterialRecord[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [search, setSearch] = useState("");
-  const [productFilter, setProductFilter] = useState("all");
-  const [languageFilter, setLanguageFilter] = useState("all");
-  const [formatFilter, setFormatFilter] = useState("all");
+  const [productFilter, setProductFilter] = useState<string>("");
+  const [languageFilter, setLanguageFilter] = useState<string>("");
+  const [formatFilter, setFormatFilter] = useState<string>("");
+  const [selectedBannerId, setSelectedBannerId] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const [resolvedPersonalLink, setResolvedPersonalLink] = useState<string | null>(
     personalSalesLink,
   );
+  const [showAllLocales, setShowAllLocales] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -109,17 +144,93 @@ export function SellerMarketingMaterialsCenter({
     return [...keys].sort();
   }, [materials]);
 
-  const languageOptions = useMemo(() => {
-    const keys = new Set<string>();
-    for (const item of materials) for (const localeKey of item.locales) keys.add(localeKey);
-    return [...keys].sort();
-  }, [materials]);
+  useEffect(() => {
+    if (!productFilter && productOptions.length === 1) {
+      setProductFilter(productOptions[0]!);
+    }
+  }, [productFilter, productOptions]);
 
-  const formatOptions = useMemo(() => {
+  const bannersForProduct = useMemo(() => {
+    let list = materials.filter((m) => m.type === "banner");
+    if (productFilter) {
+      list = list.filter(
+        (m) => m.productKeys.length === 0 || m.productKeys.includes(productFilter),
+      );
+    }
+    return list;
+  }, [materials, productFilter]);
+
+  const publishedLocalesForProduct = useMemo(() => {
     const keys = new Set<string>();
-    for (const item of materials) if (item.formatLabel) keys.add(item.formatLabel);
-    return [...keys].sort();
-  }, [materials]);
+    for (const item of bannersForProduct) {
+      for (const localeKey of item.locales) keys.add(localeKey);
+    }
+    return [...keys];
+  }, [bannersForProduct]);
+
+  const localePreference = useMemo(
+    () =>
+      preferMaterialLocaleForUi({
+        uiLocale: locale,
+        publishedLocales: publishedLocalesForProduct,
+      }),
+    [locale, publishedLocalesForProduct],
+  );
+
+  useEffect(() => {
+    if (languageFilter) return;
+    if (localePreference.preferred) {
+      setLanguageFilter(localePreference.preferred);
+    } else if (localePreference.alternatives[0]) {
+      setLanguageFilter(localePreference.alternatives[0]);
+    }
+  }, [languageFilter, localePreference]);
+
+  const localeCatalog = useMemo(() => getMarketingMaterialLocaleDefinitions(), []);
+
+  const visibleLocaleOptions = useMemo(() => {
+    const published = new Set(publishedLocalesForProduct.map((l) => l.toLowerCase()));
+    const fromCatalog = localeCatalog.filter(
+      (row) => row.active && (published.has(String(row.id).toLowerCase()) || showAllLocales),
+    );
+    if (fromCatalog.length > 0) return fromCatalog;
+    return publishedLocalesForProduct.map((id, index) => ({
+      id,
+      bcp47: id,
+      displayName: resolveMarketingMaterialLocaleDefinition(id)?.displayName ?? id,
+      flagSrc: resolveMarketingMaterialLocaleDefinition(id)?.flagSrc ?? null,
+      flagEmoji: resolveMarketingMaterialLocaleDefinition(id)?.flagEmoji ?? null,
+      active: true,
+      sortOrder: index,
+    }));
+  }, [localeCatalog, publishedLocalesForProduct, showAllLocales]);
+
+  const selectedBanner = useMemo(() => {
+    let list = bannersForProduct;
+    if (languageFilter) {
+      list = list.filter(
+        (m) => m.locales.length === 0 || m.locales.includes(languageFilter),
+      );
+    }
+    if (selectedBannerId) {
+      const found = list.find((m) => m.id === selectedBannerId);
+      if (found) return found;
+    }
+    return list[0] ?? null;
+  }, [bannersForProduct, languageFilter, selectedBannerId]);
+
+  const selectedFormatMatch = useMemo(() => {
+    if (!selectedBanner) return null;
+    const parsed = parseBannerDimensions(selectedBanner.dimensions);
+    if (!parsed) return null;
+    return matchBannerFormat(parsed.width, parsed.height);
+  }, [selectedBanner]);
+
+  useEffect(() => {
+    if (selectedFormatMatch?.presetId) {
+      setFormatFilter(selectedFormatMatch.presetId);
+    }
+  }, [selectedFormatMatch?.presetId]);
 
   const filtered = useMemo(() => {
     let list = materials;
@@ -129,18 +240,15 @@ export function SellerMarketingMaterialsCenter({
     if (tab === "emails") list = list.filter((m) => m.type === "email");
     if (tab === "favorites") list = list.filter((m) => m.favorite);
     if (favoritesOnly) list = list.filter((m) => m.favorite);
-    if (productFilter !== "all") {
+    if (productFilter) {
       list = list.filter(
         (m) => m.productKeys.length === 0 || m.productKeys.includes(productFilter),
       );
     }
-    if (languageFilter !== "all") {
+    if (languageFilter) {
       list = list.filter(
         (m) => m.locales.length === 0 || m.locales.includes(languageFilter),
       );
-    }
-    if (formatFilter !== "all") {
-      list = list.filter((m) => (m.formatLabel ?? "") === formatFilter);
     }
     const q = search.trim().toLowerCase();
     if (q) {
@@ -152,7 +260,7 @@ export function SellerMarketingMaterialsCenter({
       );
     }
     return list;
-  }, [materials, tab, favoritesOnly, productFilter, languageFilter, formatFilter, search]);
+  }, [materials, tab, favoritesOnly, productFilter, languageFilter, search]);
 
   async function copyText(value: string, id: string) {
     try {
@@ -190,31 +298,80 @@ export function SellerMarketingMaterialsCenter({
     return value == null ? labels.unavailable : String(value);
   }
 
+  const absolutePersonalLink = useMemo(() => {
+    if (!resolvedPersonalLink) return null;
+    if (resolvedPersonalLink.startsWith("http")) return resolvedPersonalLink;
+    if (typeof window !== "undefined") {
+      return `${window.location.origin}${resolvedPersonalLink.startsWith("/") ? "" : "/"}${resolvedPersonalLink}`;
+    }
+    return resolvedPersonalLink;
+  }, [resolvedPersonalLink]);
+
+  const referralHtml = useMemo(() => {
+    if (!absolutePersonalLink) return null;
+    return buildMarketingReferralHtml({
+      personalSalesHref: absolutePersonalLink,
+      imageSrc: null,
+      alt: selectedBanner?.title || "Aipify",
+      width: selectedFormatMatch?.width ?? null,
+      height: selectedFormatMatch?.height ?? null,
+    });
+  }, [absolutePersonalLink, selectedBanner?.title, selectedFormatMatch]);
+
+  const embedOn = isMarketingMaterialsPublicEmbedActivated();
+
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
-          {labels.sellerTitle}
-        </h1>
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.sellerSubtitle}</p>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--aipify-text-muted)]">
+            {labels.premium.eyebrow}
+            <span className="mx-2 text-[color:var(--aipify-border)]">/</span>
+            <span className="normal-case tracking-normal text-[color:var(--aipify-companion-purple)]">
+              {labels.sellerTitle}
+            </span>
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)] sm:text-4xl">
+            {labels.sellerTitle}
+          </h1>
+          <p className="max-w-3xl text-base text-[color:var(--aipify-text-secondary)]">
+            {labels.sellerSubtitle}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-2 text-sm font-semibold text-[color:var(--aipify-text-primary)]"
+          disabled
+          title={labels.premium.designSuggestions}
+        >
+          {labels.premium.designSuggestions}
+        </button>
       </header>
 
-      <nav className="flex flex-wrap gap-2" aria-label={labels.sellerTitle}>
-        {MARKETING_MATERIALS_SELLER_TABS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            aria-current={tab === id ? "page" : undefined}
-            className={`rounded-xl px-3 py-1.5 text-sm font-semibold ${
-              tab === id
-                ? "bg-[color:var(--aipify-companion-purple)] text-white"
-                : "border border-[color:var(--aipify-border)] text-[color:var(--aipify-text-secondary)]"
-            }`}
-          >
-            {labels.sellerTabs[id]}
-          </button>
-        ))}
+      <nav
+        className="flex flex-wrap gap-2 border-b border-[color:var(--aipify-border)] pb-3"
+        aria-label={labels.sellerTitle}
+      >
+        {MARKETING_MATERIALS_SELLER_TABS.map((id) => {
+          const Icon = TAB_ICONS[id];
+          const active = tab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTab(id)}
+              aria-current={active ? "page" : undefined}
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${
+                active
+                  ? "bg-[color:var(--aipify-companion-purple)] text-white shadow-sm"
+                  : "border border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-secondary)] hover:border-[color:var(--aipify-companion-purple)]/40"
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              {labels.sellerTabs[id]}
+            </button>
+          );
+        })}
       </nav>
 
       {phase === "loading" ? (
@@ -232,7 +389,292 @@ export function SellerMarketingMaterialsCenter({
         </div>
       ) : null}
 
-      {phase === "ready" ? (
+      {phase === "ready" && tab === "banners" ? (
+        <div className="space-y-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-[color:var(--aipify-text-secondary)]">
+                {labels.premium.selectProduct}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {productOptions.length === 0 ? (
+                  <span className="rounded-xl border border-dashed border-[color:var(--aipify-border)] px-3 py-2 text-sm text-[color:var(--aipify-text-muted)]">
+                    {labels.filters.allProducts}
+                  </span>
+                ) : (
+                  productOptions.map((key) => {
+                    const active = productFilter === key;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => setProductFilter(key)}
+                        className={`rounded-xl border px-3 py-2 text-sm font-semibold ${
+                          active
+                            ? "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500/40"
+                            : "border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-primary)]"
+                        }`}
+                      >
+                        {marketingMaterialsProductDisplayName(key, locale)}
+                      </button>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-sm font-semibold text-[color:var(--aipify-text-secondary)]">
+                {labels.filters.language}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {visibleLocaleOptions.slice(0, showAllLocales ? undefined : 4).map((row) => {
+                  const active = languageFilter === row.id;
+                  return (
+                    <button
+                      key={String(row.id)}
+                      type="button"
+                      onClick={() => setLanguageFilter(String(row.id))}
+                      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium ${
+                        active
+                          ? "border-emerald-500 bg-white text-[color:var(--aipify-text-primary)] ring-1 ring-emerald-500/50"
+                          : "border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-secondary)]"
+                      }`}
+                    >
+                      {row.flagSrc ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={row.flagSrc} alt="" className="h-4 w-5 rounded-[2px] object-cover" />
+                      ) : (
+                        <Globe className="h-4 w-4 text-[color:var(--aipify-text-muted)]" aria-hidden />
+                      )}
+                      {row.id === "und" ? labels.premium.languageNeutral : row.displayName}
+                    </button>
+                  );
+                })}
+                {localeCatalog.length > 4 ? (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllLocales((v) => !v)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[color:var(--aipify-border)] bg-white px-3 py-1.5 text-sm font-medium text-[color:var(--aipify-text-secondary)]"
+                  >
+                    <Globe className="h-4 w-4" aria-hidden />
+                    {labels.premium.moreLanguages}
+                  </button>
+                ) : null}
+              </div>
+              {localePreference.missingPreferred ? (
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {labels.premium.preferredLanguageMissing}
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          {!selectedBanner ? (
+            <div className={AppLayoutClasses.card} role="status">
+              <p className="font-semibold">{labels.empty.title}</p>
+              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.empty.sellerBody}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:gap-8">
+              <div className="min-w-0 space-y-5 xl:col-span-7">
+                <article className="overflow-hidden rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-[0_1px_2px_rgba(32,35,54,0.04),0_8px_24px_rgba(32,35,54,0.05)]">
+                  <BannerPreview item={selectedBanner} />
+                  <div className="space-y-1 border-t border-[color:var(--aipify-border)] px-5 py-4">
+                    <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+                      {selectedBanner.title}
+                    </h2>
+                    {selectedBanner.description ? (
+                      <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                        {selectedBanner.description}
+                      </p>
+                    ) : null}
+                  </div>
+                </article>
+
+                <section className="space-y-3">
+                  <h3 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                    {labels.premium.availableFormats}
+                  </h3>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                    {MARKETING_BANNER_RECOMMENDED_PRESETS.map((preset) => {
+                      const active =
+                        formatFilter === preset.id ||
+                        selectedFormatMatch?.presetId === preset.id;
+                      const usage =
+                        labels.formats[preset.usageKey as keyof typeof labels.formats] ??
+                        preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => {
+                            setFormatFilter(preset.id);
+                            const match = bannersForProduct.find((item) => {
+                              const dims = parseBannerDimensions(item.dimensions);
+                              return dims?.width === preset.width && dims?.height === preset.height;
+                            });
+                            if (match) setSelectedBannerId(match.id);
+                          }}
+                          className={`rounded-2xl border bg-white p-3 text-left ${
+                            active
+                              ? "border-emerald-500 ring-1 ring-emerald-500/40"
+                              : "border-[color:var(--aipify-border)]"
+                          }`}
+                        >
+                          <div className="mb-2 flex h-14 items-center justify-center rounded-xl bg-[color:var(--aipify-canvas,#F7F6F3)]">
+                            <span
+                              className="rounded-sm border border-[color:var(--aipify-border)] bg-white"
+                              style={{
+                                width: `${Math.min(48, (preset.width / preset.height) * 28)}px`,
+                                height: `${Math.min(40, (preset.height / preset.width) * 36)}px`,
+                              }}
+                              aria-hidden
+                            />
+                          </div>
+                          <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                            {preset.width} × {preset.height} px
+                            {active ? (
+                              <Check className="ml-1 inline h-4 w-4 text-emerald-600" aria-hidden />
+                            ) : null}
+                          </p>
+                          <p className="mt-0.5 text-xs text-[color:var(--aipify-text-muted)]">{usage}</p>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {selectedFormatMatch &&
+                  formatFilter &&
+                  selectedFormatMatch.presetId &&
+                  formatFilter !== selectedFormatMatch.presetId ? (
+                    <p className="text-sm text-amber-800" role="status">
+                      {labels.premium.dimensionMismatch}
+                    </p>
+                  ) : null}
+                </section>
+              </div>
+
+              <aside className="min-w-0 xl:col-span-5">
+                <article className={`${AppLayoutClasses.card} space-y-4`}>
+                  <h3 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+                    {labels.premium.shareBannerTitle}
+                  </h3>
+
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-[color:var(--aipify-text-secondary)]">
+                      {labels.premium.personalSalesLink}
+                    </p>
+                    <div className="flex items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas,#F7F6F3)] px-3 py-2">
+                      <code className="min-w-0 flex-1 truncate font-mono text-xs text-[color:var(--aipify-text-primary)]">
+                        {absolutePersonalLink || labels.unavailable}
+                      </code>
+                      <button
+                        type="button"
+                        className="shrink-0 rounded-lg p-1.5 text-[color:var(--aipify-text-secondary)] hover:bg-white"
+                        disabled={!absolutePersonalLink}
+                        aria-label={labels.actions.copyLink}
+                        onClick={() =>
+                          absolutePersonalLink &&
+                          void copyText(absolutePersonalLink, "personal-link")
+                        }
+                      >
+                        {copied === "personal-link" ? (
+                          <Check className="h-4 w-4 text-emerald-600" />
+                        ) : (
+                          <Copy className="h-4 w-4" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium text-[color:var(--aipify-text-secondary)]">
+                      {labels.premium.htmlCodeReady}
+                    </p>
+                    <div className="relative rounded-xl border border-[color:var(--aipify-border)] bg-[#0f172a] p-3">
+                      <pre className="max-h-40 overflow-auto whitespace-pre-wrap break-all font-mono text-[11px] leading-relaxed text-slate-100">
+                        {referralHtml?.ok
+                          ? referralHtml.html
+                          : labels.premium.linkOnlyHtmlHint}
+                      </pre>
+                      {referralHtml?.ok ? (
+                        <button
+                          type="button"
+                          className="absolute right-2 top-2 rounded-lg bg-white/10 p-1.5 text-white hover:bg-white/20"
+                          aria-label={labels.premium.copyHtml}
+                          onClick={() => void copyText(referralHtml.html, "html")}
+                        >
+                          {copied === "html" ? (
+                            <Check className="h-4 w-4 text-emerald-300" />
+                          ) : (
+                            <Copy className="h-4 w-4" />
+                          )}
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  {absolutePersonalLink ? (
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+                      {labels.premium.referralInserted}
+                    </div>
+                  ) : null}
+
+                  {!embedOn ? (
+                    <div
+                      className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas,#F7F6F3)] px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
+                      role="status"
+                    >
+                      <p className="font-semibold text-[color:var(--aipify-text-primary)]">
+                        {labels.premium.embedDisabledTitle}
+                      </p>
+                      <p className="mt-1">{labels.premium.embedDisabledBody}</p>
+                    </div>
+                  ) : null}
+
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <button
+                      type="button"
+                      disabled={!referralHtml?.ok}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                      onClick={() =>
+                        referralHtml?.ok && void copyText(referralHtml.html, "html-primary")
+                      }
+                    >
+                      <Copy className="h-4 w-4" aria-hidden />
+                      {copied === "html-primary" || copied === "html"
+                        ? labels.premium.copied
+                        : labels.premium.copyHtml}
+                    </button>
+                    <button
+                      type="button"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-2.5 text-sm font-semibold text-[color:var(--aipify-text-primary)]"
+                      onClick={() => void downloadPrivate(selectedBanner)}
+                    >
+                      <Download className="h-4 w-4" aria-hidden />
+                      {labels.premium.downloadBanner}
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+                    onClick={() => void toggleFavorite(selectedBanner.id, !selectedBanner.favorite)}
+                  >
+                    {selectedBanner.favorite
+                      ? labels.actions.unfavorite
+                      : labels.actions.favorite}
+                  </button>
+                </article>
+              </aside>
+            </div>
+          )}
+        </div>
+      ) : null}
+
+      {phase === "ready" && tab !== "banners" ? (
         <div className={AppLayoutClasses.contentGrid}>
           <div className={`${AppLayoutClasses.mainColumn} space-y-6`}>
             {tab === "overview" ? (
@@ -269,45 +711,6 @@ export function SellerMarketingMaterialsCenter({
                 placeholder={labels.filters.search}
                 className="min-w-[12rem] flex-1 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
               />
-              <select
-                value={productFilter}
-                onChange={(e) => setProductFilter(e.target.value)}
-                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-                aria-label={labels.filters.product}
-              >
-                <option value="all">{labels.filters.allProducts}</option>
-                {productOptions.map((key) => (
-                  <option key={key} value={key}>
-                    {marketingMaterialsProductDisplayName(key, locale)}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={languageFilter}
-                onChange={(e) => setLanguageFilter(e.target.value)}
-                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-                aria-label={labels.filters.language}
-              >
-                <option value="all">{labels.filters.allLanguages}</option>
-                {languageOptions.map((key) => (
-                  <option key={key} value={key}>
-                    {key}
-                  </option>
-                ))}
-              </select>
-              <select
-                value={formatFilter}
-                onChange={(e) => setFormatFilter(e.target.value)}
-                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-                aria-label={labels.filters.format}
-              >
-                <option value="all">{labels.filters.allFormats}</option>
-                {formatOptions.map((key) => (
-                  <option key={key} value={key}>
-                    {key}
-                  </option>
-                ))}
-              </select>
               <label className="inline-flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
@@ -317,26 +720,6 @@ export function SellerMarketingMaterialsCenter({
                 {labels.filters.favoritesOnly}
               </label>
             </div>
-
-            {tab === "overview" && overview.featuredBanners.length > 0 ? (
-              <section className="space-y-3">
-                <h2 className="text-lg font-semibold">{labels.featured}</h2>
-                <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {overview.featuredBanners.map((item) => (
-                    <MaterialCard
-                      key={item.id}
-                      item={item}
-                      labels={labels}
-                      locale={locale}
-                      personalSalesLink={resolvedPersonalLink}
-                      copied={copied}
-                      onCopy={copyText}
-                      onToggleFavorite={toggleFavorite}
-                    />
-                  ))}
-                </div>
-              </section>
-            ) : null}
 
             {filtered.length === 0 ? (
               <div className={AppLayoutClasses.card} role="status">
@@ -378,32 +761,6 @@ export function SellerMarketingMaterialsCenter({
                 ))}
               </ol>
             </article>
-            <article className={AppLayoutClasses.card}>
-              <h2 className="font-semibold">{labels.help.tipsTitle}</h2>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.help.tips.map((tip) => (
-                  <li key={tip}>{tip}</li>
-                ))}
-              </ul>
-            </article>
-            <article className={AppLayoutClasses.card}>
-              <h2 className="font-semibold">{labels.help.recentTitle}</h2>
-              {overview.recent.length === 0 ? (
-                <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-                  {labels.empty.sellerBody}
-                </p>
-              ) : (
-                <ul className="mt-3 space-y-2 text-sm">
-                  {overview.recent.slice(0, 5).map((item) => (
-                    <li key={item.id} className="text-[color:var(--aipify-text-secondary)]">
-                      <span className="font-medium text-[color:var(--aipify-text-primary)]">
-                        {item.title}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
           </aside>
         </div>
       ) : null}
@@ -434,6 +791,48 @@ async function requestSignedDownload(materialId: string, assetPath: string): Pro
   }
 }
 
+async function downloadPrivate(item: MarketingMaterialRecord) {
+  if (isPrivateStoragePath(item.assetPath)) {
+    const url = await requestSignedDownload(item.id, item.assetPath);
+    if (url) window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  }
+  if (isSafePublicHref(item.assetPath)) {
+    window.open(item.assetPath, "_blank", "noopener,noreferrer");
+  }
+}
+
+function BannerPreview({ item }: { item: MarketingMaterialRecord }) {
+  const privateAsset = isPrivateStoragePath(item.assetPath);
+  const showPublicPreview =
+    item.mimeHint?.startsWith("image/") &&
+    item.assetPath.startsWith("/") &&
+    !privateAsset;
+
+  if (showPublicPreview) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={item.assetPath}
+        alt=""
+        className="max-h-[28rem] w-full object-contain bg-[color:var(--aipify-canvas,#F7F6F3)]"
+      />
+    );
+  }
+
+  return (
+    <div className="flex min-h-[16rem] items-center justify-center bg-[color:var(--aipify-canvas,#F7F6F3)] px-6 py-10 text-center">
+      <div>
+        <ImageIcon className="mx-auto h-10 w-10 text-[color:var(--aipify-companion-purple)]" aria-hidden />
+        <p className="mt-3 text-sm font-semibold text-[color:var(--aipify-text-primary)]">{item.title}</p>
+        <p className="mt-1 text-xs text-[color:var(--aipify-text-muted)]">
+          {[item.formatLabel, item.dimensions].filter(Boolean).join(" · ")}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function MaterialCard({
   item,
   labels,
@@ -453,17 +852,6 @@ function MaterialCard({
 }) {
   const shareTarget = personalSalesLink || (item.type === "link" ? item.assetPath : "");
   const privateAsset = isPrivateStoragePath(item.assetPath);
-  // Never use private bucket paths as raw <img src>.
-  const showPublicPreview =
-    item.type === "banner" &&
-    item.mimeHint?.startsWith("image/") &&
-    item.assetPath.startsWith("/") &&
-    !privateAsset;
-
-  async function downloadPrivate() {
-    const url = await requestSignedDownload(item.id, item.assetPath);
-    if (url) window.open(url, "_blank", "noopener,noreferrer");
-  }
 
   return (
     <article className={AppLayoutClasses.card}>
@@ -485,93 +873,38 @@ function MaterialCard({
           {item.productKeys.map((key) => marketingMaterialsProductDisplayName(key, locale)).join(", ")}
         </p>
       ) : null}
-      {showPublicPreview ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={item.assetPath}
-          alt=""
-          className="mt-3 max-h-36 w-full rounded-lg border border-[color:var(--aipify-border)] object-contain"
-        />
-      ) : null}
       <div className="mt-4 flex flex-wrap gap-2">
-        {item.type === "link" || item.type === "banner" ? (
-          <>
-            {shareTarget ? (
-              <button
-                type="button"
-                className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-                onClick={() => onCopy(shareTarget, `${item.id}-link`)}
-              >
-                {labels.actions.copyLink}
-              </button>
-            ) : null}
-            {privateAsset ? (
-              <button
-                type="button"
-                className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-                onClick={() => void downloadPrivate()}
-              >
-                {labels.actions.download}
-              </button>
-            ) : isSafePublicHref(item.assetPath) ? (
-              <a
-                href={item.assetPath}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-              >
-                {item.type === "link" ? labels.actions.open : labels.actions.download}
-              </a>
-            ) : null}
-          </>
-        ) : null}
-        {item.type === "file" ? (
-          privateAsset ? (
-            <button
-              type="button"
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-              onClick={() => void downloadPrivate()}
-            >
-              {labels.actions.download}
-            </button>
-          ) : isSafePublicHref(item.assetPath) ? (
-            <a
-              href={item.assetPath}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-            >
-              {labels.actions.download}
-            </a>
-          ) : null
+        {shareTarget ? (
+          <button
+            type="button"
+            className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+            onClick={() => onCopy(shareTarget, `${item.id}-link`)}
+          >
+            {copied === `${item.id}-link` ? labels.premium.copied : labels.actions.copyLink}
+          </button>
         ) : null}
         {item.type === "email" ? (
-          <>
-            <button
-              type="button"
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-              onClick={() =>
-                onCopy(
-                  [item.emailSubject, item.emailBody || item.description || ""].filter(Boolean).join("\n\n"),
-                  `${item.id}-email`,
-                )
-              }
-            >
-              {labels.actions.copyText}
-            </button>
-            <button
-              type="button"
-              className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
-              onClick={() =>
-                onCopy(
-                  [item.emailSubject, item.emailBody || item.description || ""].filter(Boolean).join("\n\n"),
-                  `${item.id}-template`,
-                )
-              }
-            >
-              {labels.actions.useTemplate}
-            </button>
-          </>
+          <button
+            type="button"
+            className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+            onClick={() =>
+              onCopy(
+                [item.emailSubject, item.emailBody || item.description || ""].filter(Boolean).join("\n\n"),
+                `${item.id}-email`,
+              )
+            }
+          >
+            {labels.actions.copyText}
+          </button>
+        ) : null}
+        {privateAsset || isSafePublicHref(item.assetPath) ? (
+          <button
+            type="button"
+            className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+            onClick={() => void downloadPrivate(item)}
+          >
+            {labels.actions.download}
+          </button>
         ) : null}
         <button
           type="button"
