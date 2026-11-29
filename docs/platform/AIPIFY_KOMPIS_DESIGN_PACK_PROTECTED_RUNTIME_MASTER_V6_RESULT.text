@@ -1,0 +1,53 @@
+AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6 — RESULT
+
+Status: CODE_READY (APP) · PR OPEN · not COMPLETE · not E2E_VERIFIED
+Feature owner: CUSTOMER APP
+PR: https://github.com/aipify-project/aipify-platform/pull/586
+Branch: agent/kompis-design-pack-protected-runtime-master-v6-20261129
+HEAD: d745fd9ea
+Baseline: origin/main @ d05cca431
+
+## Delivered (this PR)
+
+A Appearance UI
+- Visual accent tiles with localized names (no raw companion_purple/soft_indigo/slate in UI)
+- Welcome + live desktop/mobile preview
+- Product of Aipify fixed (no hide switch); PATCH forces showBranding=true
+- Honest save (saved only when API saved:true) · publish fail-closed (PUBLISH_LIVE=false)
+- Visitor bind shown as blocked when runtime bind missing
+
+B Design Pack
+- lib/kompis-design-pack product + entitlement (priceHardcoded=false, purchaseCtaAllowed=false)
+- 249 NOK/mnd noted as NOT_APPROVED only — never seeded/Stripe-created
+- Learn more href to central catalog; Agent 1 owns checkout
+
+C Design Studio
+- /app/website-kompis/design-studio + KompisDesignStudioPanel
+- 10 themes (Aipify Classic … Celebration); premium gated; seasonal never auto-publish
+- Applies only allowlisted accent tokens via Appearance writer (no parallel SoR)
+
+D Runtime fail-safe
+- Publish API POST /api/app/website-kompis/appearance/publish → publish_unavailable / saved:false
+- Public-chain protected files NOT modified
+- Known freeze manifest drift = 3 files on main (documented; no rebaseline)
+
+E QA
+- design-pack-v6.test.ts PASS
+- activation-v6 / published-snapshot / runtime-consumption / appearance-fail-closed / public-appearance-dto PASS
+- i18n keys en/no/sv/da/pl/uk/es for Appearance + Design Studio
+- E2E visitor widget: NOT run (blocked without Staging session + publish YES)
+
+F Remaining gates (YES pack)
+docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6_YES_PACK.md
+- Snapshot schema+grants Staging then Production (SHA 9c9f2baf… / 2ddc6f47…)
+- Publish-live flip + Public Chain visitor bind (named freeze YES)
+- Design Pack Stripe price / purchase CTA (Agent 1)
+- V5 Bedrift team/restore/invite email gates retained
+
+## Explicitly not done
+- SQL apply · Stripe price · invite email · protected-chain edits · fake E2E COMPLETE
+
+## Coordination
+- Agent 1: catalog/checkout for design_pack
+- Agent 3: notifications untouched
+- Agent 4: white-label email OFF; Product of Aipify attribution reused from branding
