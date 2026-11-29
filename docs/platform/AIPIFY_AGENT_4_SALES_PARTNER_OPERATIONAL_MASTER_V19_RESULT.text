@@ -76,17 +76,19 @@ No Production branding write · No MM/email/legal activation · No payment repla
 ================================================================
 PR / DEPLOY
 ================================================================
-PR: https://github.com/aipify-project/aipify-platform/pull/661
-Merge SHA: d5418c5d88d9702f4b3e0de7e3b0fa9fd5a24cea
-Production tip containing V19 (aliases READY at pin):
-  aipify-platform READY dpl_5Yso7PvM8dbf2qVmZDt9natz2NX1
-    SHA 2e1309d0d1c4cc7fe3bb085d7ab6c2f48b55c905 (ancestor includes d5418c5d8)
+Code PR: https://github.com/aipify-project/aipify-platform/pull/661
+Code merge SHA: d5418c5d88d9702f4b3e0de7e3b0fa9fd5a24cea
+RESULT pin PR: https://github.com/aipify-project/aipify-platform/pull/665
+RESULT pin merge SHA: 3320faee15bd7662c8e5ea4ebf588ad5dc2a1ece
+Production aliases READY (contain V19 / d5418c5d8):
+  aipify-platform READY dpl_JDt9wVYoqoJhaEfdWEF71TCQrdke
+    SHA 50beb836a297b6791d0d3e5800d696c62ad0ba45
     aliases include app.aipify.ai
-  aipify-platform-iz5z READY dpl_43gdzAShPusnqFJ6Qctzg31bCYof
-    SHA 2e1309d0d1c4cc7fe3bb085d7ab6c2f48b55c905 (ancestor includes d5418c5d8)
+  aipify-platform-iz5z READY dpl_EtRdXmEkoWf9iWaNyLBvijJqN65Q
+    SHA 50beb836a297b6791d0d3e5800d696c62ad0ba45
     aliases include aipify.ai / www.aipify.ai
-Note: later main tips (e.g. #662/#663) were BUILDING/QUEUED at pin time; V19 already LIVE via tip above.
-Direct d5418c5d8 deploys were CANCELED as superseded by tip containing the same commit.
+Prior READY tip that first carried V19: 2e1309d0d / dpl_5Yso7Pv… / dpl_43gdzA…
+Direct d5418c5d8 deploys were CANCELED as superseded by tips containing the same commit.
 
 ================================================================
 NEXT ACTIONS / OWNERS
