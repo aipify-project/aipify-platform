@@ -9,6 +9,7 @@ import {
   listTenantSellerMessages,
   markTenantSellerMessageRead,
   sendTenantSellerMessage,
+  restoreTenantSellerMessageFolder,
   setTenantSellerMessageFolder,
   unreadTenantSellerMessageCount,
 } from "@/lib/tenant-seller-messages/core-client";
@@ -281,14 +282,20 @@ export async function PATCH(request: Request) {
       );
     }
 
-    if (body?.action === "set_folder") {
+    if (body?.action === "set_folder" || body?.action === "restore") {
       const ids = Array.isArray(body.message_ids)
         ? body.message_ids.filter((id): id is string => typeof id === "string")
         : [];
-      const moved = await setTenantSellerMessageFolder(supabase, {
-        messageIds: ids,
-        folder: body.folder ?? "",
-      });
+      const moved =
+        body.action === "restore"
+          ? await restoreTenantSellerMessageFolder(supabase, {
+              messageIds: ids,
+              folder: body.folder ?? "inbox",
+            })
+          : await setTenantSellerMessageFolder(supabase, {
+              messageIds: ids,
+              folder: body.folder ?? "",
+            });
       if (!moved.ok) {
         return NextResponse.json(
           { ok: false, error: moved.error, error_key: tenantSellerMessageErrorKey(moved.error) },

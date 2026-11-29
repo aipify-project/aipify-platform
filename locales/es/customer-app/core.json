@@ -1043,6 +1043,12 @@
       "sent": "Enviados",
       "archive": "Archivo",
       "trash": "Eliminados"
+    },
+    "actions": {
+      "restore": "Restaurar",
+      "archive": "Archivar",
+      "remove": "Quitar",
+      "markRead": "Marcar como leído"
     }
   }
 }

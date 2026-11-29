@@ -21,9 +21,15 @@ const locales = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
 for (const locale of locales) {
   const json = JSON.parse(
     readFileSync(join("locales", locale, "customer-app", "core.json"), "utf8"),
-  ) as { tenantSellerMessages?: { errors?: Record<string, string> } };
+  ) as {
+    tenantSellerMessages?: {
+      errors?: Record<string, string>;
+      actions?: Record<string, string>;
+    };
+  };
   assert.ok(json.tenantSellerMessages?.errors?.unavailable, `${locale} unavailable`);
   assert.ok(json.tenantSellerMessages?.errors?.forbidden, `${locale} forbidden`);
+  assert.ok(json.tenantSellerMessages?.actions?.restore, `${locale} restore`);
   assert.equal(
     isTechnicalTenantSellerErrorLeak(json.tenantSellerMessages!.errors!.unavailable),
     false,

@@ -8095,6 +8095,12 @@
       "sent": "Skickat",
       "archive": "Arkiv",
       "trash": "Borttaget"
+    },
+    "actions": {
+      "restore": "Återställ",
+      "archive": "Arkivera",
+      "remove": "Ta bort",
+      "markRead": "Markera som läst"
     }
   }
 }

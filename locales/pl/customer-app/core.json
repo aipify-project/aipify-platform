@@ -1799,6 +1799,12 @@
       "sent": "Wysłane",
       "archive": "Archiwum",
       "trash": "Usunięte"
+    },
+    "actions": {
+      "restore": "Przywróć",
+      "archive": "Archiwizuj",
+      "remove": "Usuń",
+      "markRead": "Oznacz jako przeczytane"
     }
   }
 }

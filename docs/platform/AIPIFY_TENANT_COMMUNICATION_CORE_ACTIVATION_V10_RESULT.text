@@ -1,0 +1,17 @@
+AGENT 3 V10 RESULT — TENANT COMMUNICATION CORE ACTIVATION
+
+Staging TCM V8+V9 APPLIED on auedugihkduoaikfusqe.
+Ledger: 20261129143104 tcm_direct_messages_v8_staging; 20261129143219 tcm_direct_messages_v9_license_actor_staging.
+SHA V8 875e35a41a9cf85d98e5ba804beb6d3135a6fa9685d7c7c599c1b29290c83dd3
+SHA V9 8f10ea0a7edd875b237332bb7b3f96110486f7be25b510b83545d8d5ad292747
+FORCE RLS on; anon denied; helpers no EXECUTE; RPCs authenticated+service_role; actor-bound send; recorded≠delivered.
+Production TCM tables=0 fns=0. CORE_APPLIED=false. No writer flip.
+Programs=0. E2E_BLOCKED. Attachments NOT applied. Email OFF.
+Production code READY 7d2fccab7 dpl_9kmJRGUuVHGZ1TS68pY7txyPBJQ6 + dpl_Gw4BDpxzYtjyPLp3EtvRtqNT6GaJ.
+
+CODE_READY=YES INTEGRATION_READY=STAGING_ONLY LIVE=STAGING_SQL OPERATIONAL=NO E2E_VERIFIED=E2E_BLOCKED COMPLETE=NO
+
+NEXT YES: Production V8 then V9 on qbcqoixhrvhnuwphefvw, then separate YES_TENANT_SELLER_MESSAGES_CORE_APPLIED.
+See docs/platform/AIPIFY_TENANT_COMMUNICATION_CORE_ACTIVATION_V10_PRODUCTION_YES_PACK.md
+
+STOP.
