@@ -118,7 +118,8 @@ const invoice = prepareSalesPartnerEmailDispatch({
   entityId: "ent2",
   evidence: { kind: "billing", invoiceId: "inv_1", source: "agent1_sor" },
 });
-assert.equal(invoice.ok, true);
+assert.equal(invoice.ok, false);
+if (!invoice.ok) assert.equal(invoice.reason, "stripe_owned_template");
 
 const keyA = buildSalesPartnerEmailIdempotencyKey({
   organizationIdHash: "orghash",

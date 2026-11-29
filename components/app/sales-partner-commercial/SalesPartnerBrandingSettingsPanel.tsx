@@ -30,50 +30,60 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   const [notice, setNotice] = useState<string | null>(null);
   const [persisted, setPersisted] = useState(false);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/app/sales-partner/branding", { credentials: "same-origin" });
-        const data = (await res.json().catch(() => null)) as {
-          branding?: {
-            companyName?: string;
-            programName?: string;
-            primaryColor?: string;
-            secondaryColor?: string;
-            websiteUrl?: string | null;
-            supportContact?: string | null;
-            replyToEmail?: string | null;
-            termsUrl?: string | null;
-            privacyUrl?: string | null;
-          };
-          persisted?: boolean;
-          notice?: string;
-        } | null;
-        if (cancelled || !data?.branding) return;
-        setCompanyName(data.branding.companyName ?? defaults.companyName);
-        setProgramName(data.branding.programName ?? defaults.programName);
-        setPrimaryColor(data.branding.primaryColor ?? defaults.primaryColor);
-        setSecondaryColor(data.branding.secondaryColor ?? defaults.secondaryColor);
-        setWebsiteUrl(data.branding.websiteUrl ?? "");
-        setSupportContact(data.branding.supportContact ?? "");
-        setReplyToEmail(data.branding.replyToEmail ?? "");
-        setTermsUrl(data.branding.termsUrl ?? "");
-        setPrivacyUrl(data.branding.privacyUrl ?? "");
-        setPersisted(data.persisted === true);
-        if (data.notice === "branding_writer_not_activated") {
-          setNotice(labels.brandingSaveBlocked);
-        }
-      } catch {
-        if (!cancelled) setNotice(labels.retry);
-      } finally {
-        if (!cancelled) setLoading(false);
+  async function loadBranding() {
+    setLoading(true);
+    try {
+      const res = await fetch("/api/app/sales-partner/branding", {
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      const data = (await res.json().catch(() => null)) as {
+        branding?: {
+          companyName?: string;
+          programName?: string;
+          primaryColor?: string;
+          secondaryColor?: string;
+          websiteUrl?: string | null;
+          supportContact?: string | null;
+          replyToEmail?: string | null;
+          termsUrl?: string | null;
+          privacyUrl?: string | null;
+        };
+        persisted?: boolean;
+        writesActivated?: boolean;
+        notice?: string;
+      } | null;
+      if (!data?.branding) {
+        setNotice(labels.retry);
+        return;
       }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [defaults, labels.brandingSaveBlocked, labels.retry]);
+      setCompanyName(data.branding.companyName ?? defaults.companyName);
+      setProgramName(data.branding.programName ?? defaults.programName);
+      setPrimaryColor(data.branding.primaryColor ?? defaults.primaryColor);
+      setSecondaryColor(data.branding.secondaryColor ?? defaults.secondaryColor);
+      setWebsiteUrl(data.branding.websiteUrl ?? "");
+      setSupportContact(data.branding.supportContact ?? "");
+      setReplyToEmail(data.branding.replyToEmail ?? "");
+      setTermsUrl(data.branding.termsUrl ?? "");
+      setPrivacyUrl(data.branding.privacyUrl ?? "");
+      setPersisted(data.persisted === true);
+      if (data.writesActivated === false || data.notice === "branding_writer_not_activated") {
+        setNotice(labels.brandingSaveBlocked);
+      } else {
+        setNotice(null);
+      }
+    } catch {
+      setNotice(labels.retry);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    void loadBranding();
+    // Initial load only — reload is explicit via button.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function onSave() {
     const result = validateSalesPartnerWhiteLabel({
@@ -229,13 +239,22 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
         <ProductOfAipifyFooter module="sales_partner" contentKey="branding_preview" className="mt-4" />
       </div>
 
-      <button
-        type="button"
-        onClick={() => void onSave()}
-        className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
-      >
-        {labels.save}
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => void onSave()}
+          className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
+        >
+          {labels.save}
+        </button>
+        <button
+          type="button"
+          onClick={() => void loadBranding()}
+          className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 text-sm font-semibold"
+        >
+          {labels.retry}
+        </button>
+      </div>
       {notice ? (
         <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
           {notice}

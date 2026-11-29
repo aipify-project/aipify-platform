@@ -8,6 +8,7 @@ import {
   SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED,
   SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED,
 } from "./constants";
+import { resolveSalesPartnerEmailChannelOwner } from "./email-channel-ownership";
 import {
   SALES_PARTNER_EMAIL_TEMPLATES,
   getSalesPartnerEmailTemplate,
@@ -71,7 +72,8 @@ export type SalesPartnerEmailDispatchResult =
         | "missing_settlement_evidence"
         | "missing_billing_evidence"
         | "missing_license_evidence"
-        | "recipient_missing";
+        | "recipient_missing"
+        | "stripe_owned_template";
     };
 
 export function buildSalesPartnerEmailIdempotencyKey(input: {
@@ -136,6 +138,11 @@ export function prepareSalesPartnerEmailDispatch(
 
   const template = getSalesPartnerEmailTemplate(input.templateKey);
   if (!template) return { ok: false, reason: "unknown_template" };
+
+  // Stripe owns payment receipts/refunds — Core must never dispatch duplicates.
+  if (resolveSalesPartnerEmailChannelOwner(input.templateKey) === "stripe") {
+    return { ok: false, reason: "stripe_owned_template" };
+  }
 
   if (!template.required && input.optionalEnabled === false) {
     return { ok: false, reason: "optional_disabled" };

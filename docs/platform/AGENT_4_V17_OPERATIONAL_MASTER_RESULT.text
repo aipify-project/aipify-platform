@@ -1,0 +1,75 @@
+AGENT 4 — V17 OPERATIONAL MASTER RESULT
+Master: AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_COMPLETION_V17
+Repo: aipify-project/aipify-platform
+Worktree: wt-agent4-sp-operational-v17-20261129
+Date: 2026-11-29
+
+================================================================
+STATUS SUMMARY
+================================================================
+CODE_READY: yes (this PR)
+INTEGRATION_READY: partial — Production branding foundation LIVE (gate false); app writer false; MM writes/storage/embed false; email send false
+LIVE: Production branding schema/RPCs installed; APP UX code pending merge of this PR
+OPERATIONAL: white-label save still fail-closed (honest); materials catalog read path wired for commercial APP; TCM uses programId (prior); nav CSP|mayOperateProgram only
+E2E_VERIFIED: no — no authorized session YES; structural postflight only
+COMPLETE: no — awaiting DB gate / app writer / MM / email / legal / Agent 1 license fulfillment proof
+
+================================================================
+P0 PRODUCTION BRANDING FOUNDATION (YES_AGENT4_V16_PRODUCTION_BRANDING_FOUNDATION)
+================================================================
+ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+FILE=docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+SHA256=f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+MCP ledger: 20261129174154
+Canonical: 20261129190000 sales_partner_program_branding_v2_production_foundation_canonical
+
+Postflight (re-verified this turn):
+- writes_enabled=false (updated_at 2026-11-29 17:41:54+00)
+- branding_rows=0 · audit_rows=0
+- RPCs present: get_sales_partner_program_branding, upsert_sales_partner_program_branding
+- gate + audit RLS enabled; branding table revoke-all + security definer RPCs
+- No client setter for gate
+- App flag SALES_PARTNER_BRANDING_WRITES_ACTIVATED=false (unchanged)
+- NOT applied: DB gate ON, app writer, Staging reapply
+
+================================================================
+ORDINARY CODE DELIVERED (V17)
+================================================================
+1. Branding GET: always attempts Core read RPC; defaults only when RPC missing; never fakes persisted when gate/writer off
+2. Branding panel: explicit reload; honest branding_writer_not_activated notice; save still 423 when writer off
+3. branding-core: pins Production foundation path/SHA; readPath=core_rpc; writePath blocked until flag
+4. Commercial materials API: GET /api/app/sales-partner/materials via resolveCommercialPanelAccess + published CSP catalog; writes_activated=false
+5. SellerMarketingMaterialsCenter: commercial APP endpoint first, CSP partners portal fallback
+6. Email: prepareSalesPartnerEmailDispatch rejects invoice_receipt as stripe_owned_template (Stripe owns receipts)
+7. Legal: docs/legal/AGENT_4_V17_LEGAL_DRAFT_UNRESOLVED_FACTS.text (still draft-gated)
+8. YES pack: docs/platform/AGENT_4_V17_CONSOLIDATED_YES_PACK.text
+
+================================================================
+NOT DONE / BLOCKERS (need separate exact YES)
+================================================================
+- YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON
+- YES_AGENT4_V17_PRODUCTION_BRANDING_APP_WRITER (and Staging twin)
+- YES_AGENT4_V17_MM_WRITES_ON / STORAGE / PUBLIC_EMBED / POA persistence
+- YES_AGENT4_V17_EMAIL_*_SEND with named recipient
+- YES_AGENT4_V17_LEGAL_PUBLISH
+- Agent 1: Stripe LIVE fulfillment → tenant_commercial license operational for owner E2E
+- Authenticated E2E session for branding upsert / materials / TCM send
+
+================================================================
+GUARDS OBSERVED
+================================================================
+- No #584 merge
+- Kompis public chain untouched
+- No Staging reapply
+- No Production synthetic writes
+- No DB gate / app writer flip
+- No email transport send
+- NO SUBAGENTS
+
+================================================================
+PR / DEPLOY
+================================================================
+(filled after PR merge)
+PR:
+Merge SHA:
+Production aliases verified:

@@ -1,0 +1,68 @@
+import { NextResponse } from "next/server";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
+import { createClient } from "@/lib/supabase/server";
+
+const NO_STORE = { "Cache-Control": "no-store" } as const;
+
+/**
+ * Commercial / APP seller materials catalog (published only).
+ * Uses the same Core CSP materials spine as Growth Partners, gated by
+ * resolveCommercialPanelAccess (CSP OR operational tenant_commercial).
+ * Upload/publish remain fail-closed until separate MM YES tokens.
+ */
+export async function GET(request: Request) {
+  try {
+    const access = await resolveCommercialPanelAccess();
+    if (access.kind === "unauthorized") {
+      return NextResponse.json({ error: "Unauthorized", found: false }, { status: 401, headers: NO_STORE });
+    }
+    if (access.kind === "denied") {
+      return NextResponse.json(
+        { error: access.reason, found: false, access_state: "forbidden" },
+        { status: 403, headers: NO_STORE },
+      );
+    }
+
+    const supabase = await createClient();
+    const productKey = new URL(request.url).searchParams.get("product_key");
+    const result = await callCspRpc(supabase, "csp_list_sales_materials", {
+      p_include_unpublished: false,
+      p_product_key: productKey && productKey.trim() ? productKey.trim() : null,
+    });
+    if (!result.ready) {
+      const closed = failClosedJson(result);
+      return NextResponse.json(closed.body, { status: closed.status, headers: NO_STORE });
+    }
+
+    const payload = (result.data ?? { found: true, materials: [] }) as {
+      found?: boolean;
+      materials?: unknown[];
+    };
+
+    let favoriteIds: string[] = [];
+    const favorites = await callCspRpc(supabase, "mm_list_favorites");
+    if (favorites.ready) {
+      const ids = (favorites.data as { material_ids?: unknown } | null)?.material_ids;
+      if (Array.isArray(ids)) {
+        favoriteIds = ids.map((id) => String(id)).filter(Boolean);
+      }
+    }
+
+    return NextResponse.json(
+      {
+        ...payload,
+        found: true,
+        favorite_ids: favoriteIds,
+        personal_sales_link: null,
+        access_source: access.source,
+        program_id: access.programId,
+        writes_activated: false,
+        notice: "published_catalog_read_only",
+      },
+      { headers: NO_STORE },
+    );
+  } catch {
+    return NextResponse.json({ error: "materials_load_failed", found: false }, { status: 500, headers: NO_STORE });
+  }
+}

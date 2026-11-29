@@ -43,6 +43,8 @@ type Props = {
   labels: MarketingMaterialsLabels;
   locale: string;
   personalSalesLink?: string | null;
+  /** Prefer commercial APP catalog; CSP partners portal remains fallback. */
+  materialsEndpoint?: string;
 };
 
 const TAB_ICONS: Record<MarketingMaterialsSellerTab, typeof LayoutDashboard> = {
@@ -58,6 +60,7 @@ export function SellerMarketingMaterialsCenter({
   labels,
   locale,
   personalSalesLink = null,
+  materialsEndpoint = "/api/app/sales-partner/materials",
 }: Props) {
   const [tab, setTab] = useState<MarketingMaterialsSellerTab>("overview");
   const [phase, setPhase] = useState<"loading" | "ready" | "error" | "forbidden">("loading");
@@ -76,10 +79,36 @@ export function SellerMarketingMaterialsCenter({
 
   useEffect(() => {
     let cancelled = false;
+    async function fetchMaterials(url: string) {
+      const res = await fetch(url, { cache: "no-store", credentials: "same-origin" });
+      const body = (await res.json().catch(() => null)) as {
+        found?: boolean;
+        materials?: unknown[];
+        favorite_ids?: unknown[];
+        personal_sales_link?: string | null;
+      } | null;
+      return { res, body };
+    }
+
     async function load() {
       setPhase("loading");
       try {
-        const res = await fetch("/api/certified-sales-partner/materials", { cache: "no-store" });
+        const primary = await fetchMaterials(materialsEndpoint);
+        let res = primary.res;
+        let body = primary.body;
+
+        // Commercial APP path first; CSP partners portal as fallback for Growth Partners.
+        if (
+          (res.status === 401 || res.status === 403 || !res.ok || !body?.found) &&
+          materialsEndpoint !== "/api/certified-sales-partner/materials"
+        ) {
+          const fallback = await fetchMaterials("/api/certified-sales-partner/materials");
+          if (fallback.res.ok && fallback.body?.found) {
+            res = fallback.res;
+            body = fallback.body;
+          }
+        }
+
         if (res.status === 401 || res.status === 403) {
           if (!cancelled) {
             setPhase("forbidden");
@@ -87,12 +116,6 @@ export function SellerMarketingMaterialsCenter({
           }
           return;
         }
-        const body = (await res.json().catch(() => null)) as {
-          found?: boolean;
-          materials?: unknown[];
-          favorite_ids?: unknown[];
-          personal_sales_link?: string | null;
-        } | null;
         if (!res.ok || !body?.found) {
           if (!cancelled) {
             setPhase("error");
@@ -131,7 +154,7 @@ export function SellerMarketingMaterialsCenter({
     return () => {
       cancelled = true;
     };
-  }, [personalSalesLink]);
+  }, [personalSalesLink, materialsEndpoint]);
 
   const overview = useMemo(
     () => buildOverviewFromMaterials({ materials, backendReady: phase === "ready" }),

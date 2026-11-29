@@ -91,31 +91,21 @@ export async function GET() {
     if (!permission.ok) return permission.response;
 
     const core = salesPartnerBrandingCoreStatus();
-    if (!core.writesActivated) {
-      return NextResponse.json({
-        found: false,
-        persisted: false,
-        writesActivated: false,
-        branding: defaultSalesPartnerWhiteLabel(),
-        notice: "branding_writer_not_activated",
-      });
-    }
-
     const { data, error } = await supabase.rpc("get_sales_partner_program_branding", {
       p_program_key: "tenant_commercial",
     });
     if (error) {
+      // Foundation missing or RPC unavailable — honest defaults, never fake persisted.
       console.error("[sales-partner/branding GET rpc]", error.message);
-      return NextResponse.json(
-        {
-          error: error.message,
-          access_state: "database_execution_error",
-          found: false,
-          persisted: false,
-          writesActivated: true,
-        },
-        { status: 503 },
-      );
+      return NextResponse.json({
+        found: false,
+        persisted: false,
+        writesActivated: core.writesActivated,
+        branding: defaultSalesPartnerWhiteLabel(),
+        notice: core.writesActivated
+          ? "branding_read_unavailable"
+          : "branding_writer_not_activated",
+      });
     }
 
     const payload = (data ?? {}) as {
@@ -131,8 +121,11 @@ export async function GET() {
         {
           found: false,
           persisted: false,
-          writesActivated: true,
+          writesActivated: core.writesActivated,
           error: payload.reason ?? "branding_read_failed",
+          notice: core.writesActivated
+            ? "branding_read_failed"
+            : "branding_writer_not_activated",
         },
         { status: 400 },
       );
@@ -142,9 +135,13 @@ export async function GET() {
     return NextResponse.json({
       found,
       persisted: Boolean(payload.persisted && found),
-      writesActivated: true,
+      writesActivated: core.writesActivated,
       branding: mapCoreBranding(payload.branding),
-      notice: found ? "branding_loaded" : "branding_defaults",
+      notice: found
+        ? "branding_loaded"
+        : core.writesActivated
+          ? "branding_defaults"
+          : "branding_writer_not_activated",
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load branding";
