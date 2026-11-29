@@ -545,7 +545,16 @@
       "seatsLabel": "aktive selgere",
       "emptyCatalog": "Publiserte planpriser er ikke tilgjengelige ennå. Kravene vises kun for planlegging.",
       "adminTitle": "Bedriftsadministrasjon",
-      "sellerTitle": "Selgerportal"
+      "sellerTitle": "Selgerportal",
+      "valueTitle": "Hvorfor organisasjoner velger dette",
+      "valueBody": "Drift et selgerprogram under eget merke med tydelig kapasitet, invitasjoner, materiell og provisjon — uten å bygge en parallell salgsstack.",
+      "pricingCapacityNote": "Alle planer har samme funksjoner. Kapasitet (aktive selgere) er det som skiller. Custom prises individuelt.",
+      "termsTitle": "Vilkår",
+      "termsBody": "Aipify Group AS lisensierer programvaren. Organisasjonen eier programkonfigurasjon og selgerrelasjoner under avtalen. Product of Aipify-attribusjon forblir synlig.",
+      "ctaOnboarding": "Oppsettsjekkliste",
+      "ctaMarketplace": "Tilbake til markedsplassen",
+      "faq4q": "Når åpner onboarding?",
+      "faq4a": "Etter autorisert lisensaktivering fullfører bedriftsadministratorer merkevare, invitasjoner og materiell. Sjekklisten forblir ærlig til Core bekrefter lisensen."
     },
     "status": {
       "available": "Tilgjengelig",
@@ -578,6 +587,36 @@
       "support": "Supportkontakt",
       "replyTo": "Svar-til e-post"
     },
-    "save": "Lagre"
+    "save": "Lagre",
+    "features": {
+      "seller_portal": "Selgerportal",
+      "admin_capacity": "Admin kapasitetsstyring",
+      "white_label_branding": "Programmerkevare",
+      "standard_email_library": "Standard e-postbibliotek",
+      "marketing_materials": "Markedsmateriell",
+      "checkout_purchase": "Kjøp i appen",
+      "live_email_send": "Live e-postutsending",
+      "seller_broadcast": "Selgerkunngjøringer"
+    },
+    "onboarding": {
+      "title": "Sales Partner-oppsett",
+      "subtitle": "Fullfør stegene etter at organisasjonslisensen er aktiv. Ingenting markeres ferdig uten Core-bekreftelse.",
+      "licensePending": "Aipify har ikke verifisert en aktiv Sales Partner-lisens for denne organisasjonen ennå. Steg forblir ventende eller blokkert — ikke fullført.",
+      "open": "Åpne",
+      "statusPending": "Venter",
+      "statusBlocked": "Blokkert til Core åpner",
+      "statusUnavailable": "Utilgjengelig uten lisens",
+      "steps": {
+        "company_profile": "Bedriftsprofil",
+        "logo": "Programlogo",
+        "program_name": "Programnavn",
+        "support_contact": "Supportkontakt",
+        "program_language": "Programspråk",
+        "products": "Produkter for selgere",
+        "commission_rules": "Provisjonsregler",
+        "seller_invitation": "Inviter selgere",
+        "marketing_materials": "Markedsmateriell"
+      }
+    }
   }
 }
