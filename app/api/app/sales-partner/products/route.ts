@@ -11,7 +11,7 @@ import {
   buildSalesPartnerProductAdminModel,
   isSalesPartnerTenantProductWritesActivated,
 } from "@/lib/sales-partner-commercial-product/product-admin";
-import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
+import { readSalesPartnerLicenseSnapshotsForOrganization } from "@/lib/commercial-billing-sales/read-license-snapshot-server";
 import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
 import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
 import { SALES_PARTNER_COMMERCIAL_PRODUCT_KEY } from "@/lib/sales-partner-commercial-product/constants";
@@ -46,9 +46,7 @@ export async function GET() {
     let maxActiveSellers: number | null = null;
 
     if (organizationId) {
-      const license = await readSalesPartnerLicenseSnapshots(supabase, {
-        organizationId,
-      });
+      const license = await readSalesPartnerLicenseSnapshotsForOrganization(organizationId);
       if (license.ready) {
         const commercial = license.snapshots.find((s) => s.program.kind === "tenant_commercial");
         if (commercial) {

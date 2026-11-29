@@ -7,7 +7,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
-import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
+import { readSalesPartnerLicenseSnapshotsForOrganization } from "@/lib/commercial-billing-sales/read-license-snapshot-server";
 import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
 
 export type SalesPartnerNavAccessSource = "csp" | "tenant_commercial" | "none";
@@ -36,9 +36,8 @@ export async function resolveSalesPartnerNavAccess(
   }
 
   try {
-    const license = await readSalesPartnerLicenseSnapshots(supabase, {
-      organizationId: tenantId,
-    });
+    // Snapshot RPC is service_role-only; tenantId must already be session-resolved.
+    const license = await readSalesPartnerLicenseSnapshotsForOrganization(tenantId);
     if (license.ready) {
       const commercial = license.snapshots.find((s) => s.program.kind === "tenant_commercial");
       if (commercial) {

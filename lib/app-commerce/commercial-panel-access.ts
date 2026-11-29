@@ -4,11 +4,10 @@
  */
 
 import { cache } from "react";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-access";
-import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
+import { readSalesPartnerLicenseSnapshotsForOrganization } from "@/lib/commercial-billing-sales/read-license-snapshot-server";
 import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
 import { resolveCommerceTenantContext } from "./resolve-tenant";
 
@@ -54,9 +53,8 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
       return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
     }
 
-    const license = await readSalesPartnerLicenseSnapshots(supabase as SupabaseClient, {
-      organizationId: tenant.organizationId,
-    });
+    // Snapshot RPC is service_role-only; organizationId from session tenant context only.
+    const license = await readSalesPartnerLicenseSnapshotsForOrganization(tenant.organizationId);
     if (!license.ready || license.snapshots.length === 0) {
       return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
     }

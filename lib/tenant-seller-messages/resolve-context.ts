@@ -1,10 +1,10 @@
 /**
  * Resolve tenant-commercial messaging context from Core license snapshot.
  * Never invent program IDs. Fail closed when license/program missing.
+ * Snapshot RPC is service_role-only — organizationId must be session-resolved.
  */
 
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
+import type { SalesPartnerLicenseReadResult } from "@/lib/commercial-billing-sales/license-snapshot";
 
 export type TenantSellerMessagesContext =
   | {
@@ -23,15 +23,22 @@ export type TenantSellerMessagesContext =
     };
 
 export async function resolveTenantSellerMessagesContext(
-  supabase: SupabaseClient,
   organizationId: string | null | undefined,
+  options?: {
+    /** Test inject only — production uses service-role snapshot read. */
+    readLicense?: (
+      organizationId: string,
+    ) => Promise<SalesPartnerLicenseReadResult>;
+  },
 ): Promise<TenantSellerMessagesContext> {
   const org = typeof organizationId === "string" ? organizationId.trim() : "";
   if (!org) return { ok: false, reason: "tenant_required" };
 
-  const license = await readSalesPartnerLicenseSnapshots(supabase, {
-    organizationId: org,
-  });
+  const reader =
+    options?.readLicense ??
+    (await import("@/lib/commercial-billing-sales/read-license-snapshot-server"))
+      .readSalesPartnerLicenseSnapshotsForOrganization;
+  const license = await reader(org);
   if (!license.ready || license.snapshots.length === 0) {
     return { ok: false, reason: "license_unavailable" };
   }

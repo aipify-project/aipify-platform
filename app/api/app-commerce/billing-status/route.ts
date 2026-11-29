@@ -25,8 +25,7 @@ export async function GET() {
   }
 
   const commercialActive = await tenantHasActiveCommercialSalesPartnerLicense(
-    supabase,
-    tenant.organizationId
+    tenant.organizationId,
   );
 
   let stripeCustomerId: string | null = null;

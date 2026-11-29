@@ -484,7 +484,7 @@ async function main() {
     "utf8"
   );
   assert.match(navAccess, /tenant_commercial/);
-  assert.match(navAccess, /readSalesPartnerLicenseSnapshots/);
+  assert.match(navAccess, /readSalesPartnerLicenseSnapshotsForOrganization/);
 
   const yesPack = readFileSync(
     join(

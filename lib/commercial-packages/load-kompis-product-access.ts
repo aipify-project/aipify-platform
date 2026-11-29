@@ -1,7 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { KOMPIS_BEDRIFT_MODULE_KEY } from "@/lib/core/access-control-plane/tenant-module-lookup";
-import { resolveSalesPartnerNavAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
+import { readSalesPartnerLicenseSnapshotsForOrganization } from "@/lib/commercial-billing-sales/read-license-snapshot-server";
+import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
 import { loadWebsiteKompisLicenseQuotaRead } from "@/lib/website-kompis-plans/load-license-quota-read";
 import type { KompisProductAccessRead, WorkspaceLicenseRead } from "./portfolio-presentation";
 
@@ -12,6 +13,9 @@ export type SubscriptionProductReads = {
 
 /**
  * Existing customer reads only. Organization id comes from Core, never from the client.
+ * Sales Partner commercial for Mine produkter uses license SoR via service-role snapshot
+ * (EXECUTE is intentionally not granted to authenticated). CSP identity alone never marks
+ * the paid product as licensed.
  */
 export async function loadSubscriptionProductReads(): Promise<SubscriptionProductReads> {
   const license: WorkspaceLicenseRead = { planName: null, licenseStatus: null };
@@ -24,9 +28,6 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
 
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
     const [orgResult, web] = await Promise.all([
       supabase.rpc("get_app_organization_context"),
       loadWebsiteKompisLicenseQuotaRead(),
@@ -51,19 +52,23 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
       access.bedrift = moduleResult.data ? "licensed" : "not_licensed";
     }
 
-    // Paid Sales Partner Starter only — never mark Mine produkter from CSP identity alone.
-    if (user?.id) {
-      try {
-        const partnerNav = await resolveSalesPartnerNavAccess(supabase, user.id, tenantId);
-        access.salesPartnerCommercial =
-          partnerNav.source === "tenant_commercial" && partnerNav.authorized
+    try {
+      const snap = await readSalesPartnerLicenseSnapshotsForOrganization(tenantId);
+      if (!snap.ready) {
+        access.salesPartnerCommercial = "unknown";
+      } else {
+        const commercial = snap.snapshots.find((s) => s.program.kind === "tenant_commercial");
+        if (!commercial) {
+          access.salesPartnerCommercial = "not_licensed";
+        } else {
+          const operational = resolveCommercialLicenseOperationalAccess(commercial);
+          access.salesPartnerCommercial = operational.mayOperateProgram
             ? "licensed"
             : "not_licensed";
-      } catch {
-        access.salesPartnerCommercial = "unknown";
+        }
       }
-    } else {
-      access.salesPartnerCommercial = "not_licensed";
+    } catch {
+      access.salesPartnerCommercial = "unknown";
     }
   } catch {
     return { license, access };
