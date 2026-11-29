@@ -58,6 +58,10 @@ export const MARKETING_MATERIALS_SQL_CANDIDATE_V2_SHA256 =
 export const MARKETING_MATERIALS_STAGING_CORE_V2_LEDGER_VERSION = "20261128224121" as const;
 export const MARKETING_MATERIALS_STAGING_STORAGE_LEDGER_VERSION = "20261128224304" as const;
 
+/** Production Core apply V5 — schema LIVE; app Production flags remain fail-closed until E2E. */
+export const MARKETING_MATERIALS_PRODUCTION_CORE_V2_LEDGER_VERSION = "20261129002137" as const;
+export const MARKETING_MATERIALS_PRODUCTION_STORAGE_LEDGER_VERSION = "20261129002438" as const;
+
 /** Documentation-only storage note (not executable DDL). */
 export const MARKETING_MATERIALS_STORAGE_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/marketing_materials_storage_v1.sql" as const;

@@ -36,13 +36,13 @@ function MetricChip({
   const title = `${fullLabel}: ${value}. ${hint}`;
   return (
     <div
-      className="inline-flex min-w-0 max-w-[9.5rem] items-baseline gap-1 rounded-md px-1.5 py-0.5"
+      className="inline-flex min-w-0 max-w-[11rem] items-baseline gap-1.5 rounded-md px-1.5 py-0.5"
       title={title}
     >
-      <span className="truncate text-[10px] font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
+      <span className="truncate text-[11px] font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)] sm:text-[12px]">
         {shortLabel}
       </span>
-      <span className="shrink-0 text-xs font-semibold tabular-nums text-[color:var(--aipify-text)]">
+      <span className="shrink-0 text-base font-semibold tabular-nums leading-none text-[color:var(--aipify-text)] sm:text-[17px]">
         {value}
       </span>
       <span className="sr-only">{title}</span>
