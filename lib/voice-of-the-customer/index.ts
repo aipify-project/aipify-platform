@@ -3,3 +3,4 @@ export * from "./types";
 export * from "./parse";
 export * from "./labels";
 export * from "./submit-contract";
+export * from "./reply-notification-contract";

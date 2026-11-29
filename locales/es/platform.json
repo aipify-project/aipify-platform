@@ -1219,7 +1219,12 @@
       "pro": {
         "name": "Pro"
       }
-    }
+    },
+    "catalogNotProductCenterTruth": "Los precios y cuotas mostrados son solo un catálogo planificado. Product Center (Agent 1) es la autoridad de precio y capacidad en vivo: estos valores no se usan para pago ni derechos.",
+    "mapsToGlobalEvent": "Se asigna al evento global",
+    "legacyMapSection": "Conservado para mapa de migración — no son borradores activos",
+    "stripeOwnedTemplate": "Aviso de Stripe — Core no enviará un duplicado",
+    "legacySupersededTemplate": "Sustituido por el estándar de facturación aprobado (no el plazo antiguo de 3 días)"
   },
   "portalStructure": {
     "superRevision": {

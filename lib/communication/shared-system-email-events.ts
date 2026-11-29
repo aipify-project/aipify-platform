@@ -25,6 +25,8 @@ export const SHARED_SYSTEM_EMAIL_EVENTS = [
   "support_new_request",
   "seller_message_received",
   "seller_announcement_published",
+  /** VoC admin reply — separate from support tickets; transport still OFF. */
+  "feedback_admin_reply",
 ] as const;
 
 export type SharedSystemEmailEvent = (typeof SHARED_SYSTEM_EMAIL_EVENTS)[number];

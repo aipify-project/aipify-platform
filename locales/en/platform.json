@@ -8096,7 +8096,12 @@
       "pro": {
         "name": "Pro"
       }
-    }
+    },
+    "catalogNotProductCenterTruth": "Listed prices and answer quotas are a planned catalog only. Product Center (Agent 1) is the authority for live price and capacity — these values are not used for checkout or entitlement.",
+    "mapsToGlobalEvent": "Maps to global event",
+    "legacyMapSection": "Retained for migration map — not active drafts",
+    "stripeOwnedTemplate": "Stripe-owned notice — Core will not send a duplicate",
+    "legacySupersededTemplate": "Superseded by approved billing standard (not the old 3-day grace)"
   },
   "communications": {
     "title": "Communication",

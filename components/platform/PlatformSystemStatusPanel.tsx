@@ -130,7 +130,14 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
   }, []);
 
   const snapshot = useMemo(
-    () => buildSystemHealthSnapshot({ metrics, providers }),
+    () =>
+      buildSystemHealthSnapshot({
+        metrics,
+        providers,
+        // Canonical destination documented by Agent 1 — fulfillment still unknown without signal.
+        stripeWebhookUrl: "https://app.aipify.ai/api/webhooks/stripe",
+        stripeFulfillment: null,
+      }),
     [metrics, providers],
   );
 

@@ -8096,7 +8096,12 @@
       "pro": {
         "name": "Pro"
       }
-    }
+    },
+    "catalogNotProductCenterTruth": "Listade priser och svarskvoter är endast en planerad katalog. Product Center (Agent 1) är auktoriteten för livepris och kapacitet — värdena används inte för kassa eller behörighet.",
+    "mapsToGlobalEvent": "Kopplas till global händelse",
+    "legacyMapSection": "Behålls för migrationskarta — inte aktiva utkast",
+    "stripeOwnedTemplate": "Stripe-ägt meddelande — Core skickar ingen dubblett",
+    "legacySupersededTemplate": "Ersatt av godkänd faktureringsstandard (inte den gamla 3-dagarsperioden)"
   },
   "communications": {
     "title": "Kommunikation",

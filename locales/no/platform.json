@@ -7829,7 +7829,12 @@
       "pro": {
         "name": "Pro"
       }
-    }
+    },
+    "catalogNotProductCenterTruth": "Oppførte priser og svargrenser er kun et planlagt katalogutkast. Product Center (Agent 1) er autoriteten for live pris og kapasitet — verdiene brukes ikke til betaling eller rettigheter.",
+    "mapsToGlobalEvent": "Kobles til global hendelse",
+    "legacyMapSection": "Bevart for migrasjonskart — ikke aktive utkast",
+    "stripeOwnedTemplate": "Stripe-eid varsel — Core sender ikke duplikat",
+    "legacySupersededTemplate": "Erstattet av godkjent faktureringsstandard (ikke gammel 3-dagers frist)"
   },
   "communications": {
     "title": "Kommunikasjon",

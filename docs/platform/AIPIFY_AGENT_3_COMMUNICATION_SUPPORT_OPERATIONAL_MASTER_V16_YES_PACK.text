@@ -1,0 +1,32 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V16_YES_PACK
+STATUS: WAITING_OWNER — this work order is NOT approval to apply.
+
+Already decided / not owned by Agent 3 apply:
+──────────────────────────────────────────────────────────────────
+A) VoC company_id alignment (Agent 2 · V17-F1) — PREFERRED, do not double-apply
+FILE: docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+SHA256: 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+ENV: Production qbcqoixhrvhnuwphefvw
+EXECUTOR: Agent 2 after exact owner YES
+SKIP: Agent 3 alternate f5a68ff8… — do not apply
+
+New Agent 3 decision (reply text — after A, or sequenced by owner):
+──────────────────────────────────────────────────────────────────
+B) VoC admin reply persistence
+FILE: docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql
+SHA256: 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a
+ENV: Production qbcqoixhrvhnuwphefvw (name Staging if desired)
+WHY: No reply_text column; Platform can only change workflow_status today
+WHAT: additive admin_reply_* + customer_status; action admin_reply; no email send
+PREFLIGHT: columns absent; platform admin RPC path intact
+POSTFLIGHT: admin_reply stores text; APP history can surface reply after thin API follow-up
+ROLLBACK: restore prior record_voc_feedback_action; columns may remain
+OWNER YES LINE:
+  YES_AGENT3_V16_VOC_ADMIN_REPLY sha256=8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a env=<prod|staging|both>
+
+Carried (not applied):
+──────────────────────────────────────────────────────────────────
+C) TCM service_role revoke (V14) SHA 21b58837…
+D) Attachments NOT_APPROVED SHA 2f1de897…
+E) Email transport OFF — YES only with exact recipient + env + template + idempotency
+F) TCM E2E write — after Agent 1 paid licence proof + exact tenant/seller YES

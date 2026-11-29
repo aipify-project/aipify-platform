@@ -7552,7 +7552,12 @@
       "pro": {
         "name": "Pro"
       }
-    }
+    },
+    "catalogNotProductCenterTruth": "Angivne priser og svargrænser er kun et planlagt katalog. Product Center (Agent 1) er autoriteten for live-pris og kapacitet — værdierne bruges ikke til betaling eller rettigheder.",
+    "mapsToGlobalEvent": "Knyttes til global begivenhed",
+    "legacyMapSection": "Bevaret til migrationskort — ikke aktive kladder",
+    "stripeOwnedTemplate": "Stripe-ejet besked — Core sender ikke duplikat",
+    "legacySupersededTemplate": "Erstattet af godkendt faktureringsstandard (ikke den gamle 3-dages frist)"
   },
   "unifiedBillingAdmin": {
     "licenses": {
