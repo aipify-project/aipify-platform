@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
@@ -18,6 +18,11 @@ type Props = {
   labels: SalesPartnerCommercialLabels;
 };
 
+type ClientModel = Pick<
+  SalesPartnerProductAdminModel,
+  "route" | "catalogFound" | "rows" | "emptyReason"
+>;
+
 function statusKind(
   status: SalesPartnerProductAdminModel["rows"][number]["status"],
 ): "completed" | "waiting" | "needs_attention" {
@@ -28,8 +33,11 @@ function statusKind(
 
 export function SalesPartnerProductAdminPanel({ labels }: Props) {
   const [phase, setPhase] = useState<"loading" | "ready" | "error">("loading");
-  const [model, setModel] = useState<SalesPartnerProductAdminModel | null>(null);
+  const [model, setModel] = useState<ClientModel | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -37,8 +45,8 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
       try {
         const res = await fetch("/api/app/sales-partner/products", { credentials: "same-origin" });
         const data = (await res.json().catch(() => null)) as {
-          model?: SalesPartnerProductAdminModel;
-          notice?: string;
+          model?: ClientModel;
+          canPersist?: boolean;
         } | null;
         if (cancelled) return;
         if (!res.ok || !data?.model) {
@@ -47,15 +55,13 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
           return;
         }
         setModel(data.model);
-        if (
-          data.notice === "license_inactive" ||
-          data.model.emptyReason === "license_inactive"
-        ) {
+        setSelectedKey(data.model.rows[0]?.productKey ?? null);
+        if (data.model.emptyReason === "license_inactive") {
           setNotice(labels.productsLicenseInactive);
-        } else if (data.notice === "product_catalog_not_published") {
+        } else if (data.model.emptyReason === "catalog_not_published" || !data.model.catalogFound) {
           setNotice(labels.productsEmptyCatalog);
         } else {
-          setNotice(labels.productsSaveBlocked);
+          setNotice(null);
         }
         setPhase("ready");
       } catch {
@@ -70,6 +76,36 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
     };
   }, [labels]);
 
+  const filtered = useMemo(() => {
+    const rows = model?.rows ?? [];
+    const q = query.trim().toLowerCase();
+    if (!q) return rows;
+    return rows.filter(
+      (row) =>
+        row.title.toLowerCase().includes(q) ||
+        row.subtitle.toLowerCase().includes(q) ||
+        row.productKey.toLowerCase().includes(q),
+    );
+  }, [model?.rows, query]);
+
+  const selected = filtered.find((row) => row.productKey === selectedKey) ?? filtered[0] ?? null;
+
+  async function onSaveAttempt() {
+    setSaveNotice(null);
+    const res = await fetch("/api/app/sales-partner/products", {
+      method: "PATCH",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productKey: selected?.productKey ?? null }),
+    });
+    const data = (await res.json().catch(() => null)) as { persisted?: boolean } | null;
+    if (data?.persisted === true) {
+      setSaveNotice(null);
+      return;
+    }
+    setSaveNotice(labels.productsSaveBlocked);
+  }
+
   if (phase === "loading") {
     return (
       <div className="flex min-h-[320px] items-center justify-center">
@@ -79,7 +115,7 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
   }
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} pb-24`}>
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
           {labels.productsTitle}
@@ -124,8 +160,21 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
 
       <div className="grid gap-4 xl:grid-cols-12">
         <section className={`${AppLayoutClasses.card} xl:col-span-8 space-y-4`}>
-          <h2 className="font-semibold">{labels.productsListTitle}</h2>
-          {!model?.rows.length ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-semibold">{labels.productsListTitle}</h2>
+            <label className="sr-only" htmlFor="sp-product-search">
+              {labels.productsSearch}
+            </label>
+            <input
+              id="sp-product-search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={labels.productsSearch}
+              className="w-full max-w-xs rounded-xl border px-3 py-2 text-sm"
+            />
+          </div>
+
+          {!filtered.length ? (
             <div className="space-y-2">
               <p className="text-sm font-semibold">{labels.productsEmptyTitle}</p>
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
@@ -134,50 +183,87 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.productsEmptyAction}
               </p>
+              <Link
+                href={SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE}
+                className="inline-flex text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+              >
+                {labels.ctaOnboarding}
+              </Link>
             </div>
           ) : (
             <ul className="space-y-3">
-              {model.rows.map((row) => (
-                <li
-                  key={row.productKey}
-                  className="rounded-xl border border-[color:var(--aipify-border)] p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-semibold">{row.title}</h3>
-                      {row.subtitle ? (
-                        <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                          {row.subtitle}
-                        </p>
-                      ) : null}
-                      <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-                        {row.priceAvailable && row.priceLabel
-                          ? row.priceLabel
-                          : labels.pricingUnavailable}
-                      </p>
-                      {row.capacityHint != null ? (
-                        <p className="mt-1 text-xs text-[color:var(--aipify-text-muted)]">
-                          {row.capacityHint} {labels.seatsLabel}
-                        </p>
-                      ) : null}
-                    </div>
-                    <AipifyStatusBadge
-                      kind={statusKind(row.status)}
-                      label={
-                        row.status === "active"
-                          ? labels.productsStatusActive
-                          : row.status === "draft"
-                            ? labels.productsStatusDraft
-                            : row.status === "unlisted"
-                              ? labels.productsStatusUnlisted
-                              : labels.productsStatusUnavailable
-                      }
-                    />
-                  </div>
-                </li>
-              ))}
+              {filtered.map((row) => {
+                const active = selected?.productKey === row.productKey;
+                return (
+                  <li key={row.productKey}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedKey(row.productKey)}
+                      className={`w-full rounded-xl border p-4 text-left transition ${
+                        active
+                          ? "border-emerald-500 ring-1 ring-emerald-500/40"
+                          : "border-[color:var(--aipify-border)]"
+                      }`}
+                    >
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <h3 className="font-semibold">{row.title}</h3>
+                          {row.subtitle ? (
+                            <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                              {row.subtitle}
+                            </p>
+                          ) : null}
+                          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+                            {row.priceAvailable && row.priceLabel
+                              ? row.priceLabel
+                              : labels.pricingUnavailable}
+                          </p>
+                          {row.capacityHint != null ? (
+                            <p className="mt-1 text-xs text-[color:var(--aipify-text-muted)]">
+                              {row.capacityHint} {labels.seatsLabel}
+                            </p>
+                          ) : null}
+                        </div>
+                        <AipifyStatusBadge
+                          kind={statusKind(row.status)}
+                          label={
+                            row.status === "active"
+                              ? labels.productsStatusActive
+                              : row.status === "draft"
+                                ? labels.productsStatusDraft
+                                : row.status === "unlisted"
+                                  ? labels.productsStatusUnlisted
+                                  : labels.productsStatusUnavailable
+                          }
+                        />
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
+
+          <div className="space-y-3 border-t border-[color:var(--aipify-border)] pt-4">
+            <h3 className="font-semibold">{labels.productsDetailTitle}</h3>
+            <div className="space-y-2">
+              <h4 className="text-sm font-semibold">{labels.productsMediaTitle}</h4>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.productsMediaEmpty}
+              </p>
+              <div className="flex h-36 items-center justify-center rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-white text-sm text-[color:var(--aipify-text-muted)]">
+                {labels.productsMediaTitle}
+              </div>
+            </div>
+            <div className="space-y-1">
+              <h4 className="text-sm font-semibold">{labels.productsPricingTitle}</h4>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {selected?.priceAvailable && selected.priceLabel
+                  ? selected.priceLabel
+                  : labels.pricingUnavailable}
+              </p>
+            </div>
+          </div>
         </section>
 
         <aside className={`${AppLayoutClasses.card} xl:col-span-4 space-y-4`}>
@@ -191,15 +277,30 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
               {labels.productsChannelSellersHint}
             </p>
           </div>
+          <div className="space-y-2 border-t border-[color:var(--aipify-border)] pt-4 text-sm">
+            <p className="font-medium">{labels.productsOrganizationTitle}</p>
+            <p className="text-[color:var(--aipify-text-secondary)]">
+              {labels.productsOrganizationBody}
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[color:var(--aipify-border)] bg-white/95 backdrop-blur">
+        <div
+          className={`${AppLayoutClasses.pageWidth} flex flex-wrap items-center justify-between gap-3 py-3`}
+        >
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {saveNotice ?? labels.productsStickySave}
+          </p>
           <button
             type="button"
-            disabled
-            className="w-full rounded-xl border px-3 py-2 text-sm font-semibold opacity-50"
+            onClick={() => void onSaveAttempt()}
+            className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white"
           >
             {labels.save}
           </button>
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.productsSaveBlocked}</p>
-        </aside>
+        </div>
       </div>
 
       <ProductOfAipifyFooter module="sales_partner" contentKey="product_admin" />

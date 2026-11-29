@@ -13,7 +13,7 @@ import {
 export const SALES_PARTNER_PRODUCT_ADMIN_ROUTE = "/app/sales-partner/products" as const;
 
 /** Compile-time gate — never flip without Agent 1 coordination + YES. */
-export const SALES_PARTNER_TENANT_PRODUCT_WRITES_ACTIVATED = false;
+export const SALES_PARTNER_TENANT_PRODUCT_WRITES_ACTIVATED: boolean = false;
 
 export type SalesPartnerProductAdminStatus =
   | "draft"
