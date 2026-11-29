@@ -112,9 +112,15 @@ Agent 4: product templates / Product of Aipify; transport remains OFF until name
 ══════════════════════════════════════════════════════════════════
 PR / MERGE / DEPLOY
 ══════════════════════════════════════════════════════════════════
-PR: (fill)
-MERGE_SHA: (fill)
-PRODUCTION_READY: (fill both)
+PR: https://github.com/aipify-project/aipify-platform/pull/662 MERGED
+BRANCH_HEAD: 81a1794b067bda14afa960243e2698e10ebda29f
+MERGE_SHA: 2c3e15473c3c893c6907b6c3df3ce70a9ad77d1d
+NOTE: Direct Production checks for MERGE_SHA superseded/failed; code is ancestor of tip.
+LIVE_TIP_AT_PIN: 8b1c60528aee0d483517c198031560a252d9837a (includes #662)
+PRODUCTION_READY (include V16 ancestry):
+  aipify-platform      dpl_JDt9wVYoqoJhaEfdWEF71TCQrdke READY
+  aipify-platform-iz5z dpl_2GTXWPSdsCtXCz8NHzcQM1GPfM6W READY
+CORE: feedback_rows=0; V17-F1 not applied; no Agent 3 SQL applied
 
 ══════════════════════════════════════════════════════════════════
 REMAINING DECISIONS
