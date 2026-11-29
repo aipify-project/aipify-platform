@@ -1317,17 +1317,24 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Дії"
     },
     "inviteSoon": "Self-service team invites will be available in a future release.",
     "statusLabels": {
       "active": "Active",
       "pending": "Pending",
       "invited": "Invited",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "suspended": "Призупинено"
     },
     "loadError": "Не вдалося завантажити дані команди. Спробуйте ще раз.",
     "retry": "Спробувати знову",
-    "unavailable": "Дані команди недоступні для цієї робочої області."
+    "unavailable": "Дані команди недоступні для цієї робочої області.",
+    "suspend": "Призупинити доступ",
+    "suspendConfirm": "Призупинити доступ цієї особи до організації? Адміністратор може відновити пізніше.",
+    "saveRole": "Зберегти роль",
+    "actionError": "Не вдалося зберегти зміну. Перевірте дозвіл і спробуйте знову.",
+    "actionSaved": "Доступ оновлено."
   }
 }

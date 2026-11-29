@@ -463,17 +463,24 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Acciones"
     },
     "inviteSoon": "Self-service team invites will be available in a future release.",
     "statusLabels": {
       "active": "Active",
       "pending": "Pending",
       "invited": "Invited",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "suspended": "Suspendido"
     },
     "loadError": "No se pudieron cargar los detalles del equipo. Inténtelo de nuevo.",
     "retry": "Intentar de nuevo",
-    "unavailable": "Los detalles del equipo no están disponibles para este espacio de trabajo."
+    "unavailable": "Los detalles del equipo no están disponibles para este espacio de trabajo.",
+    "suspend": "Suspender acceso",
+    "suspendConfirm": "¿Suspender el acceso de esta persona a la organización? Un administrador puede restaurarlo más adelante.",
+    "saveRole": "Guardar rol",
+    "actionError": "No se pudo guardar el cambio. Compruebe el permiso e inténtelo de nuevo.",
+    "actionSaved": "Acceso actualizado."
   }
 }

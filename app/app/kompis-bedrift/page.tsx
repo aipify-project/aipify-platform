@@ -8,6 +8,7 @@ import {
   formatHubContextLine,
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
+import { resolveBedriftNextActions } from "@/lib/commercial-packages/bedrift-role-next-actions";
 import { loadBedriftCapacityRead } from "@/lib/commercial-packages/load-bedrift-capacity-read";
 import {
   formatCountRead,
@@ -77,6 +78,10 @@ export default async function KompisBedriftDashboardPage() {
         : { label: hubT(t, "bedrift.licenseUnknown"), tone: "slate" as const };
   const capacityNote = formatCapacityNote(t, capacity);
   const activityNote = formatActivityNote(t, ops);
+  const nextActions = resolveBedriftNextActions({
+    userRole: ctx.userRole,
+    bedriftAccess,
+  });
 
   const cards: Array<{
     href: string;
@@ -152,6 +157,23 @@ export default async function KompisBedriftDashboardPage() {
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
         <p className="text-sm text-[var(--app-text-muted)]">{capacityNote}</p>
         <p className="text-sm text-[var(--app-text-muted)]">{activityNote}</p>
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold text-[var(--app-text)]">
+            {hubT(t, "bedrift.nextActionsTitle")}
+          </h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {nextActions.map((action) => (
+              <AppIconActionCard
+                key={action.href + action.titleKey}
+                href={action.href}
+                title={hubT(t, action.titleKey)}
+                description={hubT(t, action.descriptionKey)}
+                tone="purple"
+                icon={<HubFeatureIcon kind="qa" />}
+              />
+            ))}
+          </div>
+        </section>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
           {cards.map((card) => (
             <AppIconActionCard

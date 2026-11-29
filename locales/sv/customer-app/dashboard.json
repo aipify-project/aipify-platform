@@ -342,18 +342,25 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Åtgärder"
     },
     "inviteSoon": "Self-service team invites will be available in a future release.",
     "statusLabels": {
       "active": "Aktiv",
       "pending": "Väntande",
       "invited": "Inbjuden",
-      "inactive": "Inaktiv"
+      "inactive": "Inaktiv",
+      "suspended": "Inaktiverad"
     },
     "loadError": "Teamdetaljer kunde inte läsas in. Försök igen.",
     "retry": "Försök igen",
-    "unavailable": "Teamdetaljer är inte tillgängliga för den här arbetsytan."
+    "unavailable": "Teamdetaljer är inte tillgängliga för den här arbetsytan.",
+    "suspend": "Inaktivera åtkomst",
+    "suspendConfirm": "Inaktivera personens åtkomst för den här organisationen? En administratör kan återställa senare.",
+    "saveRole": "Spara roll",
+    "actionError": "Ändringen kunde inte sparas. Kontrollera behörigheten och försök igen.",
+    "actionSaved": "Åtkomst uppdaterad."
   },
   "learning": {
     "title": "Inlärningscenter",

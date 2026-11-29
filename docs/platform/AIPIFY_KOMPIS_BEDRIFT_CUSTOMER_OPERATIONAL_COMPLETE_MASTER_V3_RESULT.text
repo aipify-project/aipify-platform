@@ -1,0 +1,70 @@
+AIPIFY_KOMPIS_BEDRIFT_CUSTOMER_OPERATIONAL_COMPLETE_MASTER_V3 — RESULT
+Agent 2 | Aipify Group AS
+Generated: 2026-11-29
+PRODUCTION_CORE_RELEASE_GATE=PASS (baseline)
+
+OVERALL
+Customer Bedrift workflows hardened CODE_READY→merge · invite email BLOCKED · published snapshot APPLY_BLOCKED · E2E_VERIFIED no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/aipify-kompis-bedrift-customer-operational-v3-20261129
+Branch: agent/kompis-bedrift-customer-operational-master-v3-20261129
+Baseline: origin/main @ 77d525651 (#564 18e894d1 · #566 dc291928 ancestors)
+
+---
+PHASE A — Workflow map: CODE_READY
+Report: docs/platform/AIPIFY_KOMPIS_BEDRIFT_CUSTOMER_OPERATIONAL_COMPLETE_MASTER_V3_REPORT.md
+
+PHASE B — Employees: FUNCTIONAL_PASS (role/suspend) · invite BLOCKED
+- POST /api/app/team/action → update_organization_user_role / suspend_organization_user
+- TeamCenterPanel fail-closed + inviteSoon banner + actions
+- Invite transport: lib/app-portal/team/invite-transport.ts delivery=false
+- YES: AIPIFY_KOMPIS_BEDRIFT_TEAM_INVITE_TRANSPORT_YES_PACKET_V3.md
+- Gap: list RPC hardcodes status active (suspend may not show until Core list YES)
+
+PHASE C — Documents/knowledge: LIVE (existing)
+- DocumentManagementPanel metadata Core · EKE embedded · no new storage writers
+- Cross-tenant: relies on Core RPC tenant scope (browser E2E needs fixture YES)
+
+PHASE D — Comms/meetings: LIVE (existing + #566 parity)
+- No Agent 3 CSP/broadcast files touched
+
+PHASE E — Dashboard: FUNCTIONAL_PASS
+- Capacity/activity Core counts · role next-actions · honest employeesCard
+
+PHASE F — Appearance: CODE_READY (unchanged apply block)
+- Schema SHA256 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+- Grants SHA256 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+- Writer LIVE prior · kill-switch false · no SQL apply · no Production testwrites
+- Legacy brief SHA 7c849aca superseded by V2 candidate above
+
+PHASE G — Commercial: BLOCKED checkout
+purchaseCtaAllowed=false · provision=false · presence=false · Agent 1/4 handoff documented
+
+PHASE H — Staging QA: BLOCKED sessions
+Fixture YES: AIPIFY_KOMPIS_BEDRIFT_STAGING_SESSION_FIXTURE_YES_PACK_V3.md (auedugihkduoaikfusqe only)
+
+PHASE I — Design/i18n: CODE_READY
+en/no/sv/da/pl/uk/es team actions + bedrift next-action keys · Kompis NO/SV/DA
+
+PHASE J — Delivery: pending PR merge after CI
+
+GATES CLOSED
+purchaseCtaAllowed=false · provision=false · presence=false · PUBLISH_LIVE=false · invite delivery=false
+
+TESTS
+kompis-bedrift-customer-operational-v3.test.ts PASS
+
+OWNER ACTIONS
+1. Staging fixture YES → authorized Bedrift E2E
+2. Appearance published snapshot Staging→Production YES
+3. Invite transport Core+email YES
+4. Optional get_customer_team_center status from organization_users YES
+
+STATUS
+CODE_READY: invite packet · appearance packet · fixtures · i18n
+FUNCTIONAL_PASS: team role/suspend · dashboard next-actions
+LIVE: prior V2 hubs on Production tip (pre-merge of this PR)
+E2E_VERIFIED: no
+COMPLETE: no (invite + snapshot + Staging session still blocked)

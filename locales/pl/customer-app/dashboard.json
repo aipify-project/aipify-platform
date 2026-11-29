@@ -1317,17 +1317,24 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Działania"
     },
     "inviteSoon": "Self-service team invites will be available in a future release.",
     "statusLabels": {
       "active": "Active",
       "pending": "Pending",
       "invited": "Invited",
-      "inactive": "Inactive"
+      "inactive": "Inactive",
+      "suspended": "Zawieszony"
     },
     "loadError": "Nie udało się wczytać danych zespołu. Spróbuj ponownie.",
     "retry": "Spróbuj ponownie",
-    "unavailable": "Dane zespołu nie są dostępne dla tej przestrzeni roboczej."
+    "unavailable": "Dane zespołu nie są dostępne dla tej przestrzeni roboczej.",
+    "suspend": "Zawieś dostęp",
+    "suspendConfirm": "Zawiesić dostęp tej osoby do organizacji? Administrator może później przywrócić dostęp.",
+    "saveRole": "Zapisz rolę",
+    "actionError": "Nie udało się zapisać zmiany. Sprawdź uprawnienia i spróbuj ponownie.",
+    "actionSaved": "Dostęp zaktualizowany."
   }
 }

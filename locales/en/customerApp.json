@@ -227,12 +227,21 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Actions"
     },
     "inviteSoon": "Self-service team invites will be available in a future release.",
     "loadError": "Team details could not be loaded. Please try again.",
     "retry": "Try again",
-    "unavailable": "Team details are not available for this workspace."
+    "unavailable": "Team details are not available for this workspace.",
+    "suspend": "Suspend access",
+    "suspendConfirm": "Suspend this person’s access for this organization? They can be restored later by an administrator.",
+    "saveRole": "Save role",
+    "actionError": "The change could not be saved. Check your permission and try again.",
+    "actionSaved": "Access updated.",
+    "statusLabels": {
+      "suspended": "Suspended"
+    }
   },
   "settings": {
     "title": "Settings",

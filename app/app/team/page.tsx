@@ -28,11 +28,14 @@ export default async function TeamPage() {
           email: t("customerApp.team.columns.email"),
           role: t("customerApp.team.columns.role"),
           status: t("customerApp.team.columns.status"),
+          actions: t("customerApp.team.columns.actions"),
         },
         roleLabels: {
           owner: t("dashboard.roles.owner"),
           admin: t("dashboard.roles.admin"),
+          administrator: t("dashboard.roles.admin"),
           support: t("dashboard.roles.support"),
+          support_agent: t("dashboard.roles.support"),
           staff: t("dashboard.roles.staff"),
           read_only: t("dashboard.roles.read_only"),
           manager: t("dashboard.roles.admin"),
@@ -45,6 +48,11 @@ export default async function TeamPage() {
         loadError: t("customerApp.team.loadError"),
         retry: t("customerApp.team.retry"),
         unavailable: t("customerApp.team.unavailable"),
+        suspend: t("customerApp.team.suspend"),
+        suspendConfirm: t("customerApp.team.suspendConfirm"),
+        saveRole: t("customerApp.team.saveRole"),
+        actionError: t("customerApp.team.actionError"),
+        actionSaved: t("customerApp.team.actionSaved"),
       }}
     />
   );
