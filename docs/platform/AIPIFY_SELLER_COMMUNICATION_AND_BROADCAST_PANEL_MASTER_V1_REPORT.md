@@ -2,6 +2,7 @@
 
 **Agent 3** · worktree `/Users/veltrix/Development/aipify-agent3-seller-communication-broadcast-v1`  
 Branch: `feat/seller-communication-broadcast-panel-v1`  
+HEAD: `9ce2cf84c` · PR [#570](https://github.com/aipify-project/aipify-platform/pull/570)  
 Base: `origin/main` `77d525651`
 
 ## Phase status
