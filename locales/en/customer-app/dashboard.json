@@ -350,7 +350,10 @@
       "pending": "Pending",
       "invited": "Invited",
       "inactive": "Inactive"
-    }
+    },
+    "loadError": "Team details could not be loaded. Please try again.",
+    "retry": "Try again",
+    "unavailable": "Team details are not available for this workspace."
   },
   "learning": {
     "title": "Learning review center",

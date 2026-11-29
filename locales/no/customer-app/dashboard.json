@@ -350,7 +350,10 @@
       "pending": "Venter",
       "invited": "Invitert",
       "inactive": "Inaktiv"
-    }
+    },
+    "loadError": "Teamdetaljer kunne ikke lastes. Prøv igjen.",
+    "retry": "Prøv igjen",
+    "unavailable": "Teamdetaljer er ikke tilgjengelige for dette arbeidsområdet."
   },
   "learning": {
     "title": "Læringssenter",

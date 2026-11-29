@@ -229,7 +229,10 @@
       "role": "Role",
       "status": "Status"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release."
+    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "loadError": "Team details could not be loaded. Please try again.",
+    "retry": "Try again",
+    "unavailable": "Team details are not available for this workspace."
   },
   "settings": {
     "title": "Settings",
