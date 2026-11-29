@@ -40,3 +40,10 @@ export {
   toPublicAppearanceDto,
 } from "./public-appearance-dto";
 export type { PublicAppearanceDtoV1 } from "./public-appearance-dto";
+export {
+  WEBSITE_KOMPIS_APPEARANCE_PUBLISHED_SQL,
+  WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE,
+  publishAppearanceFailClosed,
+  projectPublishedAppearanceFromRpc,
+} from "./published-snapshot";
+export type { PublishedAppearanceRead } from "./published-snapshot";

@@ -49,9 +49,11 @@ const snap = read(
   "docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql",
 );
 assert.match(snap, /APPLY_BLOCKED_UNTIL_OWNER_YES/);
+assert.match(snap, /publish_website_kompis_appearance_settings/);
+assert.match(snap, /get_public_website_kompis_appearance_published/);
 assert.equal(
   createHash("sha256").update(snap).digest("hex"),
-  "7c849aca324e9db9982548e1a2810e79bfeb5cdd2fe031c2230f209c789c8add",
+  "9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a",
 );
 
 for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {

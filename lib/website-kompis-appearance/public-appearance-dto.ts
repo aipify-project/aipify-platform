@@ -69,12 +69,13 @@ export const APPEARANCE_WIDGET_RUNTIME_CHAIN = {
   steps: [
     "APP/Core settings row (website_kompis_appearance_settings)",
     "Allowlisted PublicAppearanceDtoV1 (this module)",
-    "Published snapshot pipeline (not authored)",
+    "Published snapshot SQL candidate (APPLY_BLOCKED_UNTIL_OWNER_YES)",
     "Visitor widget bind (requires Website Kompis Public Chain YES)",
   ],
   publicVisitorWidgetReadsCoreSettings:
     WEBSITE_KOMPIS_APPEARANCE_RUNTIME_CONSUMPTION.publicVisitorWidgetReadsCoreSettings,
   adapterReady: true,
+  publishedSnapshotCandidateReady: true,
   widgetOperative: false,
   cacheInvalidation: "none_until_published_snapshot",
   privateFieldsForbidden: ["organization_id", "updated_by", "updated_at", "idempotency_key"],
