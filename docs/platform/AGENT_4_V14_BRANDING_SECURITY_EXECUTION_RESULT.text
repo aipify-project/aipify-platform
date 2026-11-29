@@ -1,0 +1,144 @@
+AGENT 4 — AIPIFY BRANDING SECURITY EXECUTION V14 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/wt-agent4-sp-branding-security-v14-20261129
+Branch: feat/sales-partner-branding-security-v14
+Base: origin/main 6546eae995986088e7acd2ddf39299631b0c3c7a (#631 included)
+Cherry-pick of V13 candidates: 26667c2a92f84e095221ec797bef315ea218c500
+#584: OPEN, not merged
+#633: OPEN — head updated onto main with #631 preserved (see delivery)
+Kompis public chain: not edited
+SQL applied this job: NONE
+Writer flags: unchanged false
+Email: not sent
+New users: none
+Authenticated RPC E2E: not claimed
+
+STATUS
+CODE_READY: branding write-gate candidates and contract test present on branch based on current main
+INTEGRATION_READY: NO — Staging repair not applied
+LIVE: Growth Partners public page remains LIVE (#619). No new deploy from this SQL-stop job
+OPERATIONAL: NO
+E2E_VERIFIED: NO
+COMPLETE: NO
+
+AUTHORIZATION
+Work order says this file alone is NOT approval.
+Owner must explicitly send: YES_AGENT4_V14_STAGING_REPAIR_AND_CUSTOMER_NUMBER
+That token was named in the work order and was not treated as granted.
+No Staging SQL was applied.
+If individual tokens are required instead, send both together:
+YES_AGENT4_V13_STAGING_BRANDING_WRITE_GATE_REPAIR
+YES_AGENT4_V13_STAGING_CUSTOMER_NUMBER_MIN
+Do not send them one at a time.
+
+================================================================
+A — STAGING PREFLIGHT (read-only)
+================================================================
+PROJECT_REF=auedugihkduoaikfusqe
+
+1) Branding repair candidate
+Path: supabase/migrations/candidates/20261129153000_sales_partner_branding_write_gate_staging_repair_v1.sql
+SHA256 MATCH: 1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866
+Current state:
+- sales_partner_program_branding table: present
+- ledger 20261129133754: present (SKIP replay of V1 install)
+- sales_partner_branding_write_gate: ABSENT
+- upsert present, authenticated EXECUTE true, body has NO branding_writer_not_activated gate
+- repair ledgers 20261129153000 / 20261129155000: ABSENT
+Preflight for apply when YES arrives: PASS for this candidate alone.
+is_tenant_module_enabled(uuid,text): ABSENT on Staging
+tenant_modules: ABSENT
+_core_tenant_module_row_enabled: ABSENT
+_app_resolve_customer_tenant_for_auth: present
+Repair fail-closes while module helper is missing. That is correct containment.
+Gate stays false after apply. No gate toggle performed. No authenticated 42501 call observed this job.
+
+2) Customer-number min candidate — STOPPED ON MISMATCH
+Path: supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql
+SHA256 MATCH: fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+format_customer_number: ABSENT
+customer_number_seq: ABSENT
+But Staging public.customers columns are only:
+id, company_id, full_name, phone, updated_at
+No customer_number and no columns required by complete_growth_partner_public_signup inserts.
+Production customers has customer_number and the full billing identity set; Production customer_number_seq last_value=7.
+Applying seq+format alone would not make signup safe and would leave a false dependency green.
+Decision: STOP this candidate. Do not apply under the combined YES until a separate Staging customers schema alignment candidate exists.
+No setval. No counter reset. No seed.
+
+================================================================
+B — PRODUCTION (no SQL)
+================================================================
+PROJECT_REF=qbcqoixhrvhnuwphefvw
+branding table: absent
+write_gate: absent
+Old V1 executable SHA 87ab00da… : NOT applied (must never be applied)
+V2 foundation candidate path/hash unchanged:
+docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+SHA256 f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+YES_AGENT4_V13_PRODUCTION_BRANDING_FOUNDATION remains separate after Staging gate-off proof.
+SKIP ledgers verified:
+- isolation 20261129144928 present
+- attribution 20261129144743 present
+- MM 20261129002137 and 20261129002438 present
+20261129000000 not used.
+
+================================================================
+C — is_tenant_module_enabled DEPENDENCY MAP
+================================================================
+Production definition depends on:
+- public._core_tenant_module_row_enabled(uuid, text) reading public.tenant_modules
+- public._app_resolve_customer_tenant_for_auth() for non-service callers
+Staging has the APP resolver only. Missing tenant_modules and _core_tenant_module_row_enabled.
+Do not invent a partial entitlement. Exact next YES (prepare only, not applied):
+YES_AGENT4_V14_STAGING_TENANT_MODULES_MIN
+Must bring tenant_modules + _core_tenant_module_row_enabled + is_tenant_module_enabled with Production-compatible semantics, no broad grants, no fake sales_partner_commercial licenses.
+Until that exists, branding writes remain fail-closed even if the write gate is later enabled.
+Candidate file not authored this turn beyond the map (avoid inventing commercial entitlement schema).
+
+================================================================
+D — GROWTH PARTNERS / MM / ATTRIBUTION / EMAIL
+================================================================
+LIVE https://aipify.ai/growth-partners verified NO locale with Kompis Web/Bedrift, Academy before selling, one-time commission, no paid license claim in approval copy.
+Language selector still offers 7 locales. No signup testwrites.
+Marketing materials UI already contains upload/publish/withdraw paths behind fail-closed writers.
+Flags remain false. No writer/storage/embed YES.
+Attribution flags remain false. No click testwrites.
+Email: no recipient. Legal drafts unchanged.
+
+Local test:
+node --experimental-strip-types lib/sales-partner-commercial-product/branding-write-gate.contract.test.ts PASS
+
+================================================================
+E — #633
+================================================================
+Resolved onto current main by cherry-picking V13 candidates onto 6546eae99 (#631).
+#584 not merged.
+Ordinary code merge/LIVE not claimed until CI green and owner accepts merge of the docs/candidate PR.
+
+================================================================
+CONSOLIDATED YES PACK
+================================================================
+1. YES_AGENT4_V14_STAGING_REPAIR_AND_CUSTOMER_NUMBER
+   Scope after this RESULT:
+   - Apply branding repair only (candidate 1).
+   - Do NOT apply customer-number min until Staging customers schema is aligned.
+2. After repair apply: existing authorized Staging session must prove authenticated upsert returns 42501 while gate false. Not done here.
+3. YES_AGENT4_V13_PRODUCTION_BRANDING_FOUNDATION
+   File: docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+   SHA256 f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+   After Staging proof only.
+4. Separate writer YES per env after DB+server proof. No flag flips now.
+5. YES_AGENT4_V14_STAGING_CUSTOMERS_SCHEMA_ALIGN (needed before customer-number/signup proof)
+   Staging customers must gain the Production identity columns used by signup, without copying Production data.
+6. YES_AGENT4_V14_STAGING_TENANT_MODULES_MIN (needed before any gate-on write path)
+7. MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES
+8. MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES
+9. MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+10. Attribution flag YES with Agent 3 for AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED
+11. Exact Staging email recipient + send YES
+
+END
+Not E2E_VERIFIED. Not COMPLETE.
+Awaiting explicit YES_AGENT4_V14_STAGING_REPAIR_AND_CUSTOMER_NUMBER for branding repair only.

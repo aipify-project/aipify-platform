@@ -1,0 +1,89 @@
+AGENT 4 — SALES PARTNER BRANDING SECURITY AND ACTIVATION V13 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/wt-agent4-sp-branding-security-v13-20261129
+HEAD base: a8b393f8d548c6426bbf6b3612f96812a5d2b77f
+#584 OPEN, not merged. #628 OPEN. #630 OPEN. Neither docs PR was copied.
+Kompis public chain: not edited.
+SQL applied this job: none. Writer flags: unchanged false. Email: not sent. New users: none.
+
+STATUS
+CODE_READY: three unapplied SQL candidates plus a static contract test.
+INTEGRATION_READY: NO
+LIVE: unchanged public Growth Partners surface from #619
+OPERATIONAL: NO
+E2E_VERIFIED: NO. No authenticated RPC call was made.
+COMPLETE: NO
+
+A — BRANDING READ-ONLY
+Staging auedugihkduoaikfusqe ledger 20261129133754 present. Table exists, RLS on, policies 0.
+upsert_sales_partner_program_branding: security definer, anon execute false, authenticated execute true, body has no write gate.
+get_sales_partner_program_branding: authenticated execute true, anon false.
+Production qbcqoixhrvhnuwphefvw: branding table and upsert absent. Old candidate was not installed.
+Blocked file remains docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+
+NEW CANDIDATES (not applied)
+1. Staging repair
+   supabase/migrations/candidates/20261129153000_sales_partner_branding_write_gate_staging_repair_v1.sql
+   SHA256 1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866
+   Env: auedugihkduoaikfusqe
+   YES: YES_AGENT4_V13_STAGING_BRANDING_WRITE_GATE_REPAIR
+   Refuses to run if the branding table or upsert is missing.
+   Adds sales_partner_branding_write_gate default false. No client setter.
+   Replaces upsert so authenticated callers raise 42501 branding_writer_not_activated while the gate is false.
+   Write actor must be an active organization owner/admin on the server-resolved org.
+   CSP profile, missing is_tenant_module_enabled, or inactive sales_partner_commercial module raises 42501.
+   Staging does not currently have is_tenant_module_enabled(uuid, text), so writes stay denied even if the gate is later turned on until that license function exists and returns true.
+   Audit rows are inserted only after a successful upsert. Rollback is writes_enabled=false. No DROP.
+
+2. Production foundation, only after the Staging repair and a direct authenticated denial proof
+   docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+   SHA256 f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+   Env: qbcqoixhrvhnuwphefvw
+   YES: YES_AGENT4_V13_PRODUCTION_BRANDING_FOUNDATION
+   Same gate. Does not apply the V1 executable.
+
+Apply order: Staging repair, then prove direct RPC denial with an existing session, then Production foundation. Writer activation is a third YES after both the database gate and the server flag are proven. SALES_PARTNER_BRANDING_WRITES_ACTIVATED stays false.
+Static contract test passed locally: node --experimental-strip-types lib/sales-partner-commercial-product/branding-write-gate.contract.test.ts
+Direct RPC, gate on, concurrency, and reload were not executed.
+
+B — ALREADY APPLIED, SKIP
+Production isolation ledger 20261129144928, body contains existing_app_tenant. Canonical file SHA b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37. Version 20261129191000 is not a second Production row.
+Production attribution ledger 20261129144743. Canonical file SHA 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc. Version 20261129180000 is not a second Production row.
+Production MM ledgers 20261129002137 and 20261129002438 present.
+Staging isolation ledgers 20261129143659 and 20261129191000 present, body contains existing_app_tenant.
+Staging attribution ledgers 20261129143748 and 20261129180000 present.
+20261129000000 was not used. No Production data was copied to Staging.
+
+C — CUSTOMER NUMBER
+Staging format_customer_number and customer_number_seq are absent. Production has both, and anon/authenticated can execute the formatter there.
+Candidate, not applied:
+supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql
+SHA256 fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+YES: YES_AGENT4_V13_STAGING_CUSTOMER_NUMBER_MIN
+No setval, no DROP, no billing replay. No signup was executed.
+
+D — PRODUCT OF AIPIFY
+Production table exists. Both persistence flags remain false. No click rows were written.
+Remaining YES, separate and not granted here:
+YES_AGENT4_V13_STAGING_POA_PERSISTENCE for SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED
+YES_AGENT3_AND_AGENT4_ATTRIBUTION_CLICK_PERSISTENCE for AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED
+
+E — MARKETING MATERIALS
+No schema replay. Production writes, storage, and public embed stay closed.
+Remaining YES: MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES, MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES, MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+
+F — EMAIL AND LEGAL
+No recipient was provided. No send. Draft legal pages stay drafts.
+Remaining YES: one exact Staging recipient address, then a separate Production send YES. Legal text YES before draft removal.
+
+OWNER ACTIONS
+1. YES_AGENT4_V13_STAGING_BRANDING_WRITE_GATE_REPAIR with the repair path and SHA above.
+2. After that, an existing Staging session must show authenticated upsert raises 42501 while the gate is false. This job did not do that call.
+3. YES_AGENT4_V13_PRODUCTION_BRANDING_FOUNDATION only after that proof.
+4. Do not send a writer-flag YES until both the database gate and the server check are proven.
+5. Optional and separate: YES_AGENT4_V13_STAGING_CUSTOMER_NUMBER_MIN.
+
+END
+Not E2E_VERIFIED. Not COMPLETE.

@@ -65,6 +65,46 @@ export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED: boolean = false;
 export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql" as const;
 
+/** Vulnerable V1 executable. Do not apply. Kept so the blocked SHA stays pinned. */
+export const SALES_PARTNER_BRANDING_V1_EXECUTABLE_SHA256 =
+  "87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc" as const;
+
+export const SALES_PARTNER_BRANDING_STAGING_REPAIR_SQL_PATH =
+  "supabase/migrations/candidates/20261129153000_sales_partner_branding_write_gate_staging_repair_v1.sql" as const;
+
+export const SALES_PARTNER_BRANDING_STAGING_REPAIR_SHA256 =
+  "1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866" as const;
+
+export const SALES_PARTNER_BRANDING_PRODUCTION_FOUNDATION_SQL_PATH =
+  "docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql" as const;
+
+export const SALES_PARTNER_BRANDING_PRODUCTION_FOUNDATION_SHA256 =
+  "f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624" as const;
+
+export const STAGING_CUSTOMER_NUMBER_MIN_SQL_PATH =
+  "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql" as const;
+
+export const STAGING_CUSTOMER_NUMBER_MIN_SHA256 =
+  "fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c" as const;
+
+/** Apply after customers identity columns. Not authorized by the branding repair YES. */
+export const STAGING_CUSTOMERS_IDENTITY_MIN_SQL_PATH =
+  "supabase/migrations/candidates/20261129156000_staging_customers_identity_columns_min_v1.sql" as const;
+
+export const STAGING_CUSTOMERS_IDENTITY_MIN_SHA256 =
+  "e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973" as const;
+
+/** Apply after customers identity. Creates helpers only — no commercial license seed. */
+export const STAGING_TENANT_MODULES_MIN_SQL_PATH =
+  "supabase/migrations/candidates/20261129157000_staging_tenant_modules_license_helpers_min_v1.sql" as const;
+
+export const STAGING_TENANT_MODULES_MIN_SHA256 =
+  "8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603" as const;
+
+/** Staging branding repair applied ledger (MCP) under YES_AGENT4_V14_STAGING_REPAIR_AND_CUSTOMER_NUMBER. */
+export const SALES_PARTNER_BRANDING_STAGING_REPAIR_APPLIED_MCP_LEDGER = "20261129150918" as const;
+export const SALES_PARTNER_BRANDING_STAGING_REPAIR_CANONICAL_LEDGER = "20261129153000" as const;
+
 /** Product of Aipify attribution persistence — fail-closed until separate YES. */
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED: boolean = false;
 
