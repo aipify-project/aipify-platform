@@ -39,6 +39,9 @@ type TeamCenterPanelProps = {
     roleLabels: Record<string, string>;
     statusLabels?: Record<string, string>;
     inviteSoon: string;
+    loadError: string;
+    retry: string;
+    unavailable: string;
   };
 };
 
@@ -55,27 +58,45 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
   const [invitations, setInvitations] = useState<CustomerTeamInvitation[]>([]);
   const [profileBadges, setProfileBadges] = useState<ProfileBadge[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
+    setLoadError(false);
+    setUnavailable(false);
     const supabase = createClient();
-    const [teamRes, badgesRes] = await Promise.all([
-      supabase.rpc("get_customer_team_center"),
-      fetch("/api/certifications/badges"),
-    ]);
+    try {
+      const [teamRes, badgesRes] = await Promise.all([
+        supabase.rpc("get_customer_team_center"),
+        fetch("/api/certifications/badges"),
+      ]);
 
-    const { data, error } = teamRes;
-    if (!error && data?.has_customer) {
-      const rawMembers = (data.members as CustomerTeamMember[]) ?? [];
-      const rawInvites = (data.invitations as CustomerTeamInvitation[]) ?? [];
-      setMembers(filterProductionPresentableIdentities(rawMembers));
-      setInvitations(filterProductionPresentableIdentities(rawInvites));
+      const { data, error } = teamRes;
+      if (error) {
+        setMembers([]);
+        setInvitations([]);
+        setLoadError(true);
+      } else if (!data?.has_customer) {
+        setMembers([]);
+        setInvitations([]);
+        setUnavailable(true);
+      } else {
+        const rawMembers = (data.members as CustomerTeamMember[]) ?? [];
+        const rawInvites = (data.invitations as CustomerTeamInvitation[]) ?? [];
+        setMembers(filterProductionPresentableIdentities(rawMembers));
+        setInvitations(filterProductionPresentableIdentities(rawInvites));
+      }
+
+      if (badgesRes.ok) {
+        const badges = (await badgesRes.json()) as ProfileBadge[];
+        setProfileBadges(Array.isArray(badges) ? badges : []);
+      }
+    } catch {
+      setMembers([]);
+      setInvitations([]);
+      setLoadError(true);
     }
-
-    if (badgesRes.ok) {
-      const badges = (await badgesRes.json()) as ProfileBadge[];
-      setProfileBadges(Array.isArray(badges) ? badges : []);
-    }
-
     setLoading(false);
   }, []);
 
@@ -84,6 +105,25 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
   }, [refresh]);
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
+
+  if (loadError || unavailable) {
+    return (
+      <div className={embedded ? "w-full space-y-4" : "mx-auto max-w-5xl space-y-4 p-6"}>
+        <div className="rounded-2xl border border-[var(--app-border,#e5e7eb)] bg-[var(--app-card,#fff)] p-6 text-sm text-[var(--app-text-muted,#4b5563)]">
+          <p>{loadError ? labels.loadError : labels.unavailable}</p>
+          {loadError ? (
+            <button
+              type="button"
+              onClick={() => void refresh()}
+              className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            >
+              {labels.retry}
+            </button>
+          ) : null}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={embedded ? "w-full space-y-6" : "mx-auto max-w-5xl space-y-6 p-6"}>

@@ -359,6 +359,9 @@ export async function renderAppPortalTeamPage() {
         achievementBadges: t("customerApp.team.achievementBadges"),
         noAchievementBadges: t("customerApp.team.noAchievementBadges"),
         viewCertifications: t("customerApp.team.viewCertifications"),
+        loadError: t("customerApp.team.loadError"),
+        retry: t("customerApp.team.retry"),
+        unavailable: t("customerApp.team.unavailable"),
       }}
     />
   );

@@ -350,7 +350,10 @@
       "pending": "Afventer",
       "invited": "Inviteret",
       "inactive": "Inaktiv"
-    }
+    },
+    "loadError": "Teamdetaljer kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "unavailable": "Teamdetaljer er ikke tilgængelige for dette arbejdsområde."
   },
   "learning": {
     "title": "Læringscenter",

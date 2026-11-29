@@ -350,7 +350,10 @@
       "pending": "Väntande",
       "invited": "Inbjuden",
       "inactive": "Inaktiv"
-    }
+    },
+    "loadError": "Teamdetaljer kunde inte läsas in. Försök igen.",
+    "retry": "Försök igen",
+    "unavailable": "Teamdetaljer är inte tillgängliga för den här arbetsytan."
   },
   "learning": {
     "title": "Inlärningscenter",
