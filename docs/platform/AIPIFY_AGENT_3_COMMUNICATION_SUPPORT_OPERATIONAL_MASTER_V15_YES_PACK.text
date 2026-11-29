@@ -1,0 +1,55 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V15_YES_PACK
+STATUS: WAITING_OWNER — this work order is NOT approval to apply.
+
+══════════════════════════════════════════════════════════════════
+1) P0 VoC feedback persistence bind (REQUIRED for APP send to succeed)
+══════════════════════════════════════════════════════════════════
+FILE: docs/sql-candidates/YES_REQUIRED_voc_feedback_org_company_bind_v15.sql
+SHA256: f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5
+ENV: Production qbcqoixhrvhnuwphefvw (and Staging auedugihkduoaikfusqe if desired — name which)
+WHY: submit_voc_feedback stored _presence_tenant_for_auth() (organizations/customers.id)
+     into company_id FK → companies(id). IDs never overlap → every APP submit fails (0 rows).
+WHAT:
+  - Map org/customer tenant → customers.company_id (fallback users.company_id)
+  - Add organization_id column (additive)
+  - Validate type/priority/title/description
+  - Sanitize page_url (pathname only)
+  - Soft idempotency window
+  - REVOKE EXECUTE from PUBLIC/anon; GRANT authenticated only
+PREFLIGHT:
+  - select count(*) from voc_feedback_submissions; (expect 0 or baseline)
+  - confirm companies ∩ organizations = 0 still holds
+  - snapshot grants on submit_voc_feedback
+POSTFLIGHT:
+  - Authorised APP user can submit; row has company_id in companies AND organization_id = tenant
+  - anon cannot EXECUTE submit_voc_feedback
+  - Platform VoC center lists the new row
+ROLLBACK:
+  - Restore prior submit_voc_feedback body from migration 20261460000000 (not recommended without downtime plan)
+OWNER YES LINE:
+  YES_AGENT3_V15_VOC_FEEDBACK_ORG_COMPANY_BIND sha256=f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5 env=<prod|staging|both>
+
+══════════════════════════════════════════════════════════════════
+2) TCM service_role table revoke (from V14 — still not applied)
+══════════════════════════════════════════════════════════════════
+FILE: docs/sql-candidates/YES_REQUIRED_tcm_service_role_table_revoke_v1.sql
+SHA256: 21b58837c11d8dbd51a0bdebef6b4830463f0dc61801c7b2a8d0b39aadf09a7d
+NOTE: Consumers of service_role direct table DML on tcm_* must be reviewed first.
+OWNER YES LINE:
+  YES_AGENT3_V14_TCM_SERVICE_ROLE_TABLE_REVOKE sha256=21b58837c11d8dbd51a0bdebef6b4830463f0dc61801c7b2a8d0b39aadf09a7d env=<prod|staging|both>
+
+══════════════════════════════════════════════════════════════════
+3) Attachments architecture (NOT install)
+══════════════════════════════════════════════════════════════════
+FILE: docs/sql-candidates/NOT_APPROVED_tcm_message_attachments_bucket_proposal_v1.sql
+SHA256: 2f1de8977f0efa38d76e0c2664837afdc6e48876e58cbebc60441ab4d0e10ddb
+STATUS: decision only — upload remains hidden
+
+══════════════════════════════════════════════════════════════════
+4) Email transport / Production VoC E2E write / TCM E2E write
+══════════════════════════════════════════════════════════════════
+Transport OFF. No live email.
+TCM E2E still blocked (0 programmes/licences) — wait Agent 1 paid licence proof.
+VoC E2E after SQL YES: one authorised APP user + one Platform Admin read; no new users.
+OWNER YES LINE (after SQL applied):
+  YES_AGENT3_V15_VOC_E2E_ONE_FEEDBACK env=production actor=<authorised> one_feedback=true

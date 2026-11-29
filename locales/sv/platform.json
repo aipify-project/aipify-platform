@@ -5951,15 +5951,32 @@
       "klarna": "Klarna",
       "stripe": "Stripe",
       "aipifyApi": "Aipify API",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "installWebhooks": "Installationswebhooks",
+      "stripeWebhooks": "Stripe-händelseleverans"
     },
     "details": {
       "supabase": "Database, auth, and storage are responding normally.",
-      "resend": "Transactional email delivery is healthy.",
+      "resend": "Resend API-anslutning är inte leveransbevis. Transport förblir av tills separat godkännande.",
       "klarna": "Payment provider connection status across tenants.",
-      "stripe": "Card payment provider connection status across tenants.",
+      "stripe": "Kortbetalningar — konfiguration och uppfyllelse är åtskilda. Väntar tills Core bekräftar uppfyllelse.",
       "aipifyApi": "Core API availability derived from platform health signals.",
-      "webhooks": "Installation webhook delivery and sync health."
+      "webhooks": "Installation webhook delivery and sync health.",
+      "installWebhooks": "Installationswebhooks är skilda från Stripe-betalningshändelser.",
+      "stripeWebhooks": "Stripe-händelseleverans och Core-uppfyllelse härleds inte från installationswebhooks eller miljönycklar."
+    },
+    "lastChecked": "Senast kontrollerad",
+    "summaries": {
+      "attentionRequired": "Åtgärd krävs. Stripe-uppfyllelse är inte bekräftad som operativ. Granska betalningsleverantörer innan fakturering behandlas som frisk.",
+      "unknown": "Vissa tjänster kunde inte verifieras. Status förblir okänd tills Core-signaler bekräftas.",
+      "allClear": "Inga kritiska avvikelser i verifierade Core-signaler."
+    },
+    "nextActions": {
+      "confirmStripeFulfillment": "Bekräfta Stripe-uppfyllelse under Betalleverantörer",
+      "reviewPaymentProviders": "Öppna Betalleverantörer",
+      "reviewInstallations": "Granska installationer",
+      "emailTransportOff": "E-posttransport är fortfarande av",
+      "retryHealth": "Försök hälsokontroll igen"
     }
   },
   "automations": {

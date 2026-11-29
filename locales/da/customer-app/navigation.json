@@ -633,7 +633,17 @@
     "trustNote": "Deltagelse er altid frivillig. Vi bruger feedback kun til at forbedre Aipify — aldrig til reklame eller videresalg.",
     "transparencyNote": "Oplysninger, du deler her, indsamles for at forbedre Aipify-produkter og -tjenester.",
     "trustStatementLink": "Retningslinjer for kundefeedback og produktforbedring",
-    "trustStatementLinkAria": "Åbn retningslinjer for kundefeedback og produktforbedring"
+    "trustStatementLinkAria": "Åbn retningslinjer for kundefeedback og produktforbedring",
+    "submitFailed": "Din feedback kunne ikke gemmes. Teksten er stadig her — prøv igen.",
+    "errors": {
+      "emptyTitle": "Tilføj en titel, før du sender.",
+      "emptyDescription": "Tilføj en beskrivelse, før du sender.",
+      "invalid": "Feedbacken kunne ikke accepteres.",
+      "unauthorized": "Log ind for at sende feedback.",
+      "forbidden": "Du har ikke adgang til at sende feedback for denne organisation.",
+      "unavailable": "Feedback kunne ikke gemmes lige nu. Prøv igen om lidt.",
+      "rateLimited": "For mange forsøg. Vent et øjeblik, og prøv igen."
+    }
   },
   "navGroups": {
     "home": "Home",

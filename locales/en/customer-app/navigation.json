@@ -688,6 +688,16 @@
     "trustNote": "Participation is always voluntary. We use feedback only to improve Aipify — never for advertising or resale.",
     "transparencyNote": "Information you share here is collected to improve Aipify products and services.",
     "trustStatementLink": "Customer Feedback and Product Improvement Guidelines",
-    "trustStatementLinkAria": "Open Customer Feedback and Product Improvement Guidelines"
+    "trustStatementLinkAria": "Open Customer Feedback and Product Improvement Guidelines",
+    "submitFailed": "Your feedback could not be saved. Your text is still here — try again.",
+    "errors": {
+      "emptyTitle": "Add a title before submitting.",
+      "emptyDescription": "Add a description before submitting.",
+      "invalid": "That feedback could not be accepted.",
+      "unauthorized": "Sign in to submit feedback.",
+      "forbidden": "You do not have access to submit feedback for this organisation.",
+      "unavailable": "Feedback could not be saved right now. Try again in a moment.",
+      "rateLimited": "Too many attempts. Wait a moment and try again."
+    }
   }
 }

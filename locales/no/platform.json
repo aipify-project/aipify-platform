@@ -3018,15 +3018,32 @@
       "klarna": "Klarna",
       "stripe": "Stripe",
       "aipifyApi": "Aipify API",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "installWebhooks": "Installasjonswebhooks",
+      "stripeWebhooks": "Stripe-hendelseslevering"
     },
     "details": {
       "supabase": "Database, auth og lagring svarer normalt.",
-      "resend": "E-postlevering fungerer som forventet.",
+      "resend": "Resend API-tilkobling er ikke bevis på levering. Transport forblir av til separat godkjenning.",
       "klarna": "Betalingsleverandør-status på tvers av kunder.",
-      "stripe": "Kortbetaling-status på tvers av kunder.",
+      "stripe": "Kortbetaling — konfigurasjon og oppfyllelse er atskilt. Venter til Core bekrefter oppfyllelse.",
       "aipifyApi": "API-tilgjengelighet basert på plattformhelse.",
-      "webhooks": "Webhook-levering og synk-helse for installasjoner."
+      "webhooks": "Webhook-levering og synk-helse for installasjoner.",
+      "installWebhooks": "Installasjonswebhooks er atskilt fra Stripe-betalings­hendelser.",
+      "stripeWebhooks": "Stripe-hendelseslevering og Core-oppfyllelse utledes ikke fra installasjonswebhooks eller miljønøkler."
+    },
+    "lastChecked": "Sist kontrollert",
+    "summaries": {
+      "attentionRequired": "Krever oppmerksomhet. Stripe-oppfyllelse er ikke bekreftet som operativ. Kontroller betalingsleverandører før fakturering behandles som sunn.",
+      "unknown": "Noen tjenester kunne ikke verifiseres. Status forblir ukjent til Core-signaler er bekreftet.",
+      "allClear": "Ingen kritiske avvik i verifiserte Core-signaler."
+    },
+    "nextActions": {
+      "confirmStripeFulfillment": "Bekreft Stripe-oppfyllelse under Betalingsleverandører",
+      "reviewPaymentProviders": "Åpne Betalingsleverandører",
+      "reviewInstallations": "Gå gjennom installasjoner",
+      "emailTransportOff": "E-posttransport er fortsatt av",
+      "retryHealth": "Prøv helsesjekk på nytt"
     }
   },
   "automations": {

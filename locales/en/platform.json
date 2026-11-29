@@ -5951,15 +5951,32 @@
       "klarna": "Klarna",
       "stripe": "Stripe",
       "aipifyApi": "Aipify API",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "installWebhooks": "Install webhooks",
+      "stripeWebhooks": "Stripe event delivery"
     },
     "details": {
       "supabase": "Database, auth, and storage are responding normally.",
-      "resend": "Transactional email delivery is healthy.",
+      "resend": "Resend API connection is not proof of delivery. Transport remains off until separately approved.",
       "klarna": "Payment provider connection status across tenants.",
-      "stripe": "Card payment provider connection status across tenants.",
+      "stripe": "Card payments — configuration and fulfilment are separate. Pending until Core confirms fulfilment.",
       "aipifyApi": "Core API availability derived from platform health signals.",
-      "webhooks": "Installation webhook delivery and sync health."
+      "webhooks": "Installation webhook delivery and sync health.",
+      "installWebhooks": "Installation webhook delivery is separate from Stripe payment events.",
+      "stripeWebhooks": "Stripe event delivery and Core fulfilment are not inferred from install webhooks or env keys."
+    },
+    "lastChecked": "Last checked",
+    "summaries": {
+      "attentionRequired": "Attention required. Stripe fulfilment is not confirmed as operational. Review payment providers before treating billing as healthy.",
+      "unknown": "Some services could not be verified. Status remains unknown until Core signals are confirmed.",
+      "allClear": "No critical deviations detected from verified Core signals."
+    },
+    "nextActions": {
+      "confirmStripeFulfillment": "Confirm Stripe fulfilment in Payment providers",
+      "reviewPaymentProviders": "Open Payment providers",
+      "reviewInstallations": "Review installations",
+      "emailTransportOff": "Email transport remains off",
+      "retryHealth": "Retry health check"
     }
   },
   "automations": {

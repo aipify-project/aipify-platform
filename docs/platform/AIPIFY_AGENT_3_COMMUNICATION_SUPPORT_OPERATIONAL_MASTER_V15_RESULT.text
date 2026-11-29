@@ -1,0 +1,118 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V15_RESULT
+DATE: 2026-11-29
+REPO: aipify-project/aipify-platform
+WORKTREE: aipify-agent3-communication-support-operational-v15
+BRANCH: agent/communication-support-operational-master-v15-20261129
+BASELINE: origin/main 86069b18e41255c7e9c4d758e3ec2bad1036eba5 (#650 V14 RESULT pin)
+#645 TCM UI LIVE assumed; writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true unchanged
+#584: NOT MERGED
+NO SUBAGENTS
+
+══════════════════════════════════════════════════════════════════
+A — P0 APP FEEDBACK ROOT CAUSE
+══════════════════════════════════════════════════════════════════
+Owner report 29.11 18:49: Del tilbakemelding modal fills but does not send.
+
+ROOT CAUSE (proven read-only on Production qbcqoixhrvhnuwphefvw):
+1) submit_voc_feedback inserts _presence_tenant_for_auth() into
+   voc_feedback_submissions.company_id.
+2) _presence_tenant_for_auth() returns organizations/customers.id
+   (customers ∩ organizations = 4; companies ∩ organizations = 0).
+3) company_id FK → companies(id) → every APP submit fails with FK / auth error.
+4) Production feedback_rows = 0 despite RPC+table present.
+5) UI only set failed when failureMessage was passed — DashboardShell never
+   passed it → silent failure (looks like “does not send”).
+
+CODE REPAIRS (this PR — no SQL applied yet):
+- Hardened POST /api/voice-of-the-customer/submit: validate payload, require
+  ok+id, map errors to customer keys, sanitize context, idempotency key.
+- ShareFeedbackDialog: always show error, preserve form on failure, require
+  description, pathname-only context, no silent success.
+- Labels/i18n en/no/sv/da/pl/uk/es (shell.voiceOfCustomer + customerApp where present).
+- SQL candidate YES_REQUIRED_voc_feedback_org_company_bind_v15.sql
+  SHA256 f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5
+
+STATUS:
+  VoC UI/API contract     | CODE_READY → LIVE after merge
+  VoC Core persistence    | BLOCKED on SQL YES (INTEGRATION_READY after apply)
+  VoC E2E                 | E2E_BLOCKED until SQL YES + authorised write approval
+  COMPLETE                | false
+
+FILES:
+  app/api/voice-of-the-customer/submit/route.ts
+  components/app/voice-of-the-customer/ShareFeedbackDialog.tsx
+  lib/voice-of-the-customer/submit-contract.ts (+test)
+  lib/voice-of-the-customer/labels.ts / types.ts / index.ts
+  lib/app/layout-shell-labels.ts
+  locales/*/shell.json (+ customerApp/navigation where applicable)
+  docs/sql-candidates/YES_REQUIRED_voc_feedback_org_company_bind_v15.sql
+
+══════════════════════════════════════════════════════════════════
+B — P0 PLATFORM SYSTEMSTATUS
+══════════════════════════════════════════════════════════════════
+ROOT CAUSE: PlatformSystemStatusPanel + buildSystemAiSummary claimed
+“All systems operational” / install webhooks “Operativ” while Stripe
+fulfilment unconfirmed; supabase/resend hard-coded operational; color dots only;
+English hardcoded summary.
+
+REPAIRS:
+- lib/platform/system-health-contract.ts — shared read-only contract for Agent 1
+  coordination; Stripe active_count → configured/pending NOT operational;
+  installWebhooks ≠ stripeWebhooks; Resend = transport off; unknown ≠ green.
+- PlatformSystemStatusPanel rewritten: icon+text via AipifyStatusBadge,
+  last checked, deep links to /platform/billing/payment-providers,
+  i18n summaries (7 locales).
+- Does not mutate Stripe/secrets; no unsigned Stripe probe; no test payment.
+
+STATUS: CODE_READY → LIVE after merge | OPERATIONAL honesty improved | E2E N/A
+
+══════════════════════════════════════════════════════════════════
+C — TCM / SUPPORT / GCC
+══════════════════════════════════════════════════════════════════
+Preserved #645 server-resolved programId path. Production still
+tcm_programs=0 / active_licenses=0 / messages=0 → E2E_BLOCKED (Agent 1).
+Public form still forbids support@aipify.ai (prior test). Kompis chain untouched.
+No mass send. No new parallel inboxes.
+
+══════════════════════════════════════════════════════════════════
+D — SECURITY / ATTACHMENTS / EMAIL
+══════════════════════════════════════════════════════════════════
+Attachments + TCM service_role revoke remain YES packs only (not applied).
+Email transport OFF. Stripe owns receipts; Aipify owns product notifications.
+
+══════════════════════════════════════════════════════════════════
+E — SEO / ANALYTICS / QUALITY
+══════════════════════════════════════════════════════════════════
+No Kompis runtime changes. No GA credential creation. APP width tokens unchanged.
+
+══════════════════════════════════════════════════════════════════
+TESTS
+══════════════════════════════════════════════════════════════════
+PASS npx tsx lib/voice-of-the-customer/submit-contract.test.ts
+PASS npx tsx lib/platform/system-health-contract.test.ts
+PASS npx tsx lib/voice-of-the-customer/feedback-policy-link.test.ts
+
+══════════════════════════════════════════════════════════════════
+COORDINATION
+══════════════════════════════════════════════════════════════════
+Agent 1: Stripe fulfilment health signal for system-health-contract stripeWebhooks;
+         paid licence before TCM E2E.
+Agent 2: APP UX chrome for VoC left intact; Core/API/error contract owned by Agent 3.
+Agent 4: email transport remains OFF.
+
+══════════════════════════════════════════════════════════════════
+PR / MERGE / DEPLOY
+══════════════════════════════════════════════════════════════════
+PR: (fill)
+MERGE_SHA: (fill)
+PRODUCTION_DEPLOY_IDS: (fill when READY)
+#584 not merged
+
+══════════════════════════════════════════════════════════════════
+REMAINING DECISIONS
+══════════════════════════════════════════════════════════════════
+1) YES_AGENT3_V15_VOC_FEEDBACK_ORG_COMPANY_BIND (SHA above) — unblocks real APP feedback.
+2) TCM E2E after Agent 1 licence evidence + separate YES.
+3) TCM service_role revoke YES (V14 SHA).
+4) Attachments install not approved.
+5) Email send YES with exact recipient+env.

@@ -23883,7 +23883,18 @@
     },
     "trustNote": "Deltakelse er alltid frivillig. Vi bruker tilbakemeldinger kun for å forbedre Aipify — aldri til reklame eller videresalg.",
     "transparencyNote": "Informasjon du deler her samles inn for å forbedre Aipify-produkter og -tjenester.",
-    "trustStatementLink": "Retningslinjer for kundetilbakemelding og produktforbedring"
+    "trustStatementLink": "Retningslinjer for kundetilbakemelding og produktforbedring",
+    "submitFailed": "Tilbakemeldingen kunne ikke lagres. Teksten din er fortsatt her — prøv igjen.",
+    "errors": {
+      "emptyTitle": "Legg til en tittel før du sender.",
+      "emptyDescription": "Legg til en beskrivelse før du sender.",
+      "invalid": "Tilbakemeldingen kunne ikke godtas.",
+      "unauthorized": "Logg inn for å sende tilbakemelding.",
+      "forbidden": "Du har ikke tilgang til å sende tilbakemelding for denne organisasjonen.",
+      "unavailable": "Tilbakemeldingen kunne ikke lagres nå. Prøv igjen om litt.",
+      "rateLimited": "For mange forsøk. Vent litt og prøv igjen."
+    },
+    "trustStatementLinkAria": "Retningslinjer for kundetilbakemelding og produktforbedring"
   },
   "aipifyHosts": {
     "title": "Aipify Hosts",
