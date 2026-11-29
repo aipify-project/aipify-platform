@@ -129,3 +129,15 @@ ONE YES PACKAGE POINTER
 See docs/sales-partner/AGENT_4_V8_YES_PACK.md for exact ENV, FILE, SHA256, preflight, postflight, rollback.
 
 STOP. No new agent jobs. No SQL/send/flag applied without the exact YES strings above.
+
+--------------------------------------------------------------------------------
+V8 COMPLETION NOTE (2026-11-29T13:20Z)
+--------------------------------------------------------------------------------
+Ordinary-code deliverables: DONE (executable branding SQL, retimed PoA candidate,
+branding RPC route wiring, V8 YES pack, RESULT).
+PR #614 OPEN — both Vercel Production project previews still PENDING at note time.
+Merge to main deferred until both deploys + mergeability green (no force-push; no
+gate flips). Protected SQL/send/writer YES items remain owner-blocked.
+V9 Growth Partners master begins after this note in a separate worktree from
+updated origin/main; V8 gates stay fail-closed.
+
