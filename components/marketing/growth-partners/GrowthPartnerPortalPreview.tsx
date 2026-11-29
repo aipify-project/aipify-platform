@@ -47,7 +47,9 @@ export default function GrowthPartnerPortalPreview({ portal }: Props) {
               <span className="h-2.5 w-2.5 rounded-full bg-red-300" aria-hidden="true" />
               <span className="h-2.5 w-2.5 rounded-full bg-amber-300" aria-hidden="true" />
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" aria-hidden="true" />
-              <span className="ml-2 text-xs font-medium text-aipify-text-muted">Growth Partner Portal</span>
+              <span className="ml-2 text-xs font-medium text-aipify-text-muted">
+                {portal.chromeLabel || portal.title}
+              </span>
             </div>
 
             <div className="p-6 sm:p-8">

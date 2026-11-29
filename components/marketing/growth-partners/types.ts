@@ -42,6 +42,18 @@ export type GrowthPartnerFormLabels = {
   errorGeneric: string;
   errorPasswordMismatch: string;
   errorRequired: string;
+  errorExistingAccount: string;
+  errorEmailConfirmRequired: string;
+  errorSignInRequired: string;
+  signedInHint: string;
+  passwordStrength: {
+    weak: string;
+    fair: string;
+    good: string;
+    strong: string;
+    match: string;
+    mismatch: string;
+  };
   legalNote: string;
   successTitle: string;
   successBody: string;
@@ -70,6 +82,7 @@ export type GrowthPartnersPageRedesignLabels = {
   portalPreview: {
     title: string;
     subtitle: string;
+    chromeLabel: string;
     tabs: { leads: string; commissions: string; certification: string; resources: string };
     previewNote: string;
     leads: { heading: string; rows: Array<{ label: string; value: string }> };
@@ -90,6 +103,8 @@ export type GrowthPartnersPageRedesignLabels = {
   commission: {
     title: string;
     intro: string;
+    rulesTitle: string;
+    rules: string[];
     lifecycleTitle: string;
     lifecycleStages: string[];
     exampleTitle: string;

@@ -510,435 +510,461 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Sell Buddy Web and Buddy Business with Aipify",
-      "description": "Companies and sole proprietorships can apply to become an Aipify Growth Partner and present Buddy Web and Buddy Business under the partner agreement."
+      "title": "Growth Partners — Represente productos aprobados de Aipify",
+      "description": "Solicite ser Aipify Growth Partner. Presente productos publicados y aprobados para Growth Partners en el catálogo central de Core, según el acuerdo de partner."
     },
     "breadcrumbs": {
-      "home": "Home",
+      "home": "Inicio",
       "current": "Growth Partners"
     },
     "hero": {
       "eyebrow": "AIPIFY GROWTH PARTNER",
-      "headline": "Become an Aipify partner. Help businesses with smarter customer service and internal knowledge.",
-      "copy": "Do you run a company or a sole proprietorship? Apply to become a Growth Partner, present Buddy Web and Buddy Business to your customers, and earn commission on sales covered by the partner agreement.",
+      "headline": "Conviértase en partner de Aipify. Ayude a las empresas con un servicio al cliente más inteligente y conocimiento interno.",
+      "copy": "¿Dirige una empresa o es autónomo? Solicite ser Growth Partner, presente productos publicados y aprobados para Aipify Growth Partners en el catálogo central de Core y obtenga una comisión única por ventas cualificadas según el acuerdo de partner.",
       "keyPoints": [
         {
-          "text": "Present Buddy Web for public website help and Buddy Business for internal company knowledge."
+          "text": "Represente solo productos publicados y aprobados para Aipify Growth Partners en el catálogo central de Core — no todos los elementos del catálogo ni funciones aún no disponibles."
         },
         {
-          "text": "Operate as a registered company or sole proprietorship (ENK) — complete review before selling rights."
+          "text": "Opere como empresa registrada o autónomo — complete la revisión y la certificación que se requiera antes de obtener derechos de venta."
         },
         {
-          "text": "Commission, earning, and payout follow the current partner agreement and approved registrations."
+          "text": "Comisión única por ventas cualificadas. Los ingresos no están garantizados. El pago se rige por el acuerdo de partner vigente."
         }
       ],
       "trustStatus": [
-        "Company or sole proprietorship",
-        "Application review",
-        "Partner agreement",
-        "Commission on eligible sales"
+        "Empresa o autónomo",
+        "Revisión de la solicitud",
+        "Acuerdo de partner",
+        "Comisión por ventas cualificadas"
       ],
       "whatHappensNext": {
-        "title": "What happens next",
+        "title": "Qué ocurre a continuación",
         "steps": [
-          "Submit your application with registered business details.",
-          "Aipify reviews your application and confirms next steps.",
-          "Complete any required partner onboarding for the products you will represent.",
-          "After approval, present Buddy Web and Buddy Business under the partner agreement."
+          "Envíe su solicitud con los datos de su negocio registrado.",
+          "Aipify revisa su solicitud y confirma los siguientes pasos.",
+          "Complete los módulos de Academy, el examen y la certificación cuando se requieran para los productos que representará.",
+          "Tras la aprobación y la certificación, use enlaces de venta personales y herramientas de partner para los productos aprobados."
         ]
       }
     },
     "form": {
-      "title": "Apply to become a Growth Partner",
-      "stepAbout": "About you",
-      "stepBusiness": "Business",
-      "stepAccount": "Account",
-      "stepCounter": "Step {current} of {total}",
-      "continue": "Continue",
-      "back": "Back",
-      "password": "Password",
-      "passwordConfirm": "Confirm password",
-      "fullName": "Full name",
-      "professionalRole": "Professional role",
-      "professionalRoleOptional": "optional",
-      "companyName": "Company name",
-      "businessRegistrationNumber": "Business registration number",
-      "businessRegistrationHelper": "Enter your official business registration identifier.",
+      "title": "Solicite ser Growth Partner",
+      "stepAbout": "Sobre usted",
+      "stepBusiness": "Negocio",
+      "stepAccount": "Cuenta",
+      "stepCounter": "Paso {current} de {total}",
+      "continue": "Continuar",
+      "back": "Atrás",
+      "password": "Contraseña",
+      "passwordConfirm": "Confirmar contraseña",
+      "fullName": "Nombre completo",
+      "professionalRole": "Cargo profesional",
+      "professionalRoleOptional": "opcional",
+      "companyName": "Nombre de la empresa",
+      "businessRegistrationNumber": "Número de registro mercantil",
+      "businessRegistrationHelper": "Introduzca el identificador oficial de registro de su negocio.",
       "businessRegistrationHelpers": {
-        "NO": "Organization Number / Org.nr",
-        "SE": "Organisationsnummer",
-        "DK": "CVR Number",
-        "FI": "Business ID / Y-tunnus",
-        "GB": "Company Number",
-        "US": "EIN or business registration number",
-        "DE": "Handelsregisternummer or Steuernummer",
+        "NO": "Número de organización (Organisasjonsnummer / Org.nr)",
+        "SE": "Número de organización (Organisationsnummer)",
+        "DK": "Número CVR",
+        "FI": "Identificador de empresa / Y-tunnus",
+        "GB": "Número de empresa (Company Number)",
+        "US": "EIN o número de registro mercantil",
+        "DE": "Handelsregisternummer o Steuernummer",
         "FR": "SIREN / SIRET",
-        "NL": "KvK Number",
+        "NL": "Número KvK",
         "ES": "CIF / NIF",
         "IT": "Partita IVA",
-        "EU": "VAT number or company registration number",
-        "OTHER": "Business registration number, tax ID, company number, or local equivalent."
+        "EU": "Número de IVA o número de registro de la empresa",
+        "OTHER": "Número de registro mercantil, identificación fiscal, número de empresa o equivalente local."
       },
-      "country": "Country",
+      "country": "País",
       "countryOptions": {
-        "NO": "Norway",
-        "SE": "Sweden",
-        "DK": "Denmark",
-        "FI": "Finland",
-        "GB": "United Kingdom",
-        "US": "United States",
-        "DE": "Germany",
-        "FR": "France",
-        "NL": "Netherlands",
-        "ES": "Spain",
-        "IT": "Italy",
-        "EU": "Other EU",
-        "OTHER": "Other"
+        "NO": "Noruega",
+        "SE": "Suecia",
+        "DK": "Dinamarca",
+        "FI": "Finlandia",
+        "GB": "Reino Unido",
+        "US": "Estados Unidos",
+        "DE": "Alemania",
+        "FR": "Francia",
+        "NL": "Países Bajos",
+        "ES": "España",
+        "IT": "Italia",
+        "EU": "Otro país de la UE",
+        "OTHER": "Otro"
       },
-      "address": "Address",
-      "website": "Website",
-      "websiteOptional": "optional",
-      "market": "Primary market",
-      "marketOptional": "optional",
-      "experience": "Relevant experience",
-      "experienceOptional": "optional",
-      "phoneCountryCode": "Phone country code",
-      "phoneNumber": "Phone number",
-      "email": "Email",
-      "checkboxRegisteredBusiness": "I confirm that I operate through a registered business.",
-      "checkboxCertification": "I understand that I must complete Aipify training and certification before becoming an active seller.",
-      "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
-      "checkboxTerms": "I agree to the",
-      "termsLinkLabel": "Growth Partner Terms & Conditions",
-      "submit": "Apply to become a Growth Partner",
-      "submitting": "Submitting your application…",
-      "errorGeneric": "Something went wrong. Please try again.",
-      "errorPasswordMismatch": "Passwords must match and be at least 8 characters.",
-      "errorRequired": "This field is required.",
-      "legalNote": "By registering, you confirm that you operate independently, handle your own tax and reporting obligations, and represent Aipify Group AS professionally.",
-      "successTitle": "Application received",
-      "successBody": "Thank you for applying. Aipify will review your application and confirm the next steps.",
-      "successReferenceLabel": "Reference",
-      "successNextStepsTitle": "Your next steps",
+      "address": "Dirección",
+      "website": "Sitio web",
+      "websiteOptional": "opcional",
+      "market": "Mercado principal",
+      "marketOptional": "opcional",
+      "experience": "Experiencia relevante",
+      "experienceOptional": "opcional",
+      "phoneCountryCode": "Prefijo telefónico del país",
+      "phoneNumber": "Número de teléfono",
+      "email": "Correo electrónico",
+      "checkboxRegisteredBusiness": "Confirmo que opero a través de un negocio registrado.",
+      "checkboxCertification": "Entiendo que debo completar la formación y la certificación de Aipify antes de convertirme en vendedor activo.",
+      "checkboxInfoAccurate": "Confirmo que la información que proporciono es correcta.",
+      "checkboxTerms": "Acepto los",
+      "termsLinkLabel": "Términos y condiciones de Growth Partner",
+      "submit": "Solicitar ser Growth Partner",
+      "submitting": "Enviando su solicitud…",
+      "errorGeneric": "Algo salió mal. Inténtelo de nuevo.",
+      "errorPasswordMismatch": "Las contraseñas deben coincidir y tener al menos 8 caracteres.",
+      "errorRequired": "Este campo es obligatorio.",
+      "legalNote": "Al registrarse, confirma que opera de forma independiente, gestiona sus propias obligaciones fiscales y de declaración, y representa a Aipify Group AS de manera profesional.",
+      "successTitle": "Solicitud recibida",
+      "successBody": "Gracias por su solicitud. Los derechos de venta no se conceden hasta que finalicen la revisión y la certificación que se requiera. Esta solicitud no crea una licencia de cliente de pago.",
+      "successReferenceLabel": "Referencia",
+      "successNextStepsTitle": "Sus próximos pasos",
       "successNextSteps": [
-        "Check your email to confirm your account if required.",
-        "Sign in to your Growth Partner workspace when invited.",
-        "Complete any required onboarding for the products you will represent.",
-        "Use Contact support if you have questions during onboarding."
+        "Revise su correo electrónico para confirmar su cuenta si es necesario.",
+        "Inicie sesión en app.aipify.ai con la misma cuenta de Aipify.",
+        "Complete Academy y la certificación antes de que se concedan los derechos de venta.",
+        "Use Contactar con soporte si tiene preguntas durante la incorporación."
       ],
-      "successContact": "¿Preguntas? Usa Contact support — Aipify responde con pasos claros.",
-      "successPortalCta": "Continue to Growth Partner workspace"
+      "successContact": "¿Preguntas? Use Contactar con soporte — Aipify responde con pasos claros.",
+      "successPortalCta": "Continuar al espacio de trabajo de Growth Partner",
+      "errorExistingAccount": "Ya existe una cuenta con este correo electrónico. Inicie sesión con su contraseña para continuar con esta solicitud.",
+      "errorEmailConfirmRequired": "Confirme su correo electrónico desde el mensaje que enviamos y luego inicie sesión para finalizar su solicitud de Growth Partner.",
+      "errorSignInRequired": "Inicie sesión con su cuenta de Aipify para enviar esta solicitud.",
+      "signedInHint": "Ha iniciado sesión. Asociaremos esta solicitud de Growth Partner a su cuenta de Aipify existente — no se creará ninguna cuenta duplicada.",
+      "passwordStrength": {
+        "weak": "Contraseña débil",
+        "fair": "Contraseña aceptable",
+        "good": "Contraseña buena",
+        "strong": "Contraseña segura",
+        "match": "Las contraseñas coinciden",
+        "mismatch": "Las contraseñas no coinciden"
+      }
     },
     "split": {
       "youBuild": {
-        "title": "What you do as a partner",
+        "title": "Lo que hace como partner",
         "items": [
-          "Introduce Buddy Web and Buddy Business to businesses in your market.",
-          "Build trusted customer relationships around real needs.",
-          "Guide customers through onboarding when that is part of your service.",
-          "Follow partner terms for accurate representation of what is available today.",
-          "Grow a long-term portfolio of attributed customers."
+          "Presente productos aprobados del catálogo de Growth Partner a empresas de su mercado.",
+          "Construya relaciones de confianza con los clientes en torno a necesidades reales.",
+          "Guíe a los clientes durante la incorporación cuando forme parte de su servicio.",
+          "Use enlaces de venta personales y siga los términos de partner para una representación precisa.",
+          "Desarrolle una cartera a largo plazo de clientes atribuidos."
         ]
       },
       "aipifyProvides": {
-        "title": "What Aipify delivers",
+        "title": "Lo que ofrece Aipify",
         "items": [
-          "Buddy Web — public answers from approved website content and published FAQ, with relevant sources.",
-          "Buddy Business — a closed workspace direction for employees and internal knowledge (communicate only shipped capabilities).",
-          "Aipify Core as the shared engine for knowledge, language, and governance.",
-          "Partner application, review, and agreement process.",
-          "Commission terms for eligible sales covered by the partner agreement.",
-          "Ongoing product development for Web and Bedrift."
+          "Productos publicados y aprobados para Growth Partners en el catálogo central de Core (por ejemplo, Buddy Web para ayuda en sitios web públicos y Buddy Business para conocimiento interno cuando esos productos estén aprobados).",
+          "Aipify Core como motor compartido de conocimiento, idioma y gobernanza.",
+          "Solicitud de partner, revisión en Platform, Academy, examen y certificación cuando se requieran.",
+          "Enlaces de venta personales, seguimiento de leads, resumen de comisiones y materiales de marketing cuando se activen tras la aprobación.",
+          "Términos de comisión única por ventas cualificadas según el acuerdo de partner.",
+          "Desarrollo continuo del producto — comunique solo funciones ya disponibles y aprobadas."
         ]
       }
     },
     "portalPreview": {
-      "title": "Partner workspace (illustrative)",
-      "subtitle": "Illustrative preview of a partner workspace — not a live data view. Actual tools appear after approval and access.",
+      "title": "Espacio de trabajo del partner (ilustración)",
+      "subtitle": "Solo ilustración — no son datos reales del partner. Academy, enlaces de venta, leads, comisiones y materiales reales aparecen tras la aprobación y la concesión de acceso.",
       "tabs": {
         "leads": "Leads",
-        "commissions": "Commissions",
-        "certification": "Certification",
-        "resources": "Resources"
+        "commissions": "Comisiones",
+        "certification": "Certificación",
+        "resources": "Recursos"
       },
-      "previewNote": "Illustrative demo only — sample values are not live metrics.",
+      "previewNote": "Ilustración — solo etiquetas de ejemplo. No son métricas reales ni datos de clientes.",
       "leads": {
-        "heading": "Lead pipeline",
+        "heading": "Embudo de leads",
         "rows": [
           {
-            "label": "New inquiries",
-            "value": "Sample view"
+            "label": "Nuevas consultas",
+            "value": "Ilustración"
           },
           {
-            "label": "In review",
-            "value": "Sample view"
+            "label": "En revisión",
+            "value": "Ilustración"
           },
           {
-            "label": "Qualified",
-            "value": "Sample view"
+            "label": "Cualificados",
+            "value": "Ilustración"
           },
           {
-            "label": "Attributed customers",
-            "value": "Sample view"
+            "label": "Clientes atribuidos",
+            "value": "Ilustración"
           }
         ]
       },
       "commissions": {
-        "heading": "Commission overview",
+        "heading": "Resumen de comisiones",
         "rows": [
           {
-            "label": "Active customers",
-            "value": "Tracked in portal"
+            "label": "Ventas cualificadas",
+            "value": "Seguimiento tras la aprobación"
           },
           {
-            "label": "Pending commissions",
-            "value": "Tracked in portal"
+            "label": "Comisiones devengadas",
+            "value": "Tras cumplir las reglas de cualificación"
           },
           {
-            "label": "Payout status",
-            "value": "Visible after certification"
+            "label": "Estado del pago",
+            "value": "Manual según el acuerdo"
           },
           {
-            "label": "Attribution rules",
-            "value": "Rules shown in Growth Partner portal"
+            "label": "Correcciones",
+            "value": "Reembolsos / contracargos con historial"
           }
         ]
       },
       "certification": {
-        "heading": "Certification progress",
+        "heading": "Progreso de certificación",
         "modules": [
           {
-            "name": "Buddy Web fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Fundamentos de los productos aprobados",
+            "status": "Obligatorio cuando se ofrezca"
           },
           {
-            "name": "Buddy Business fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Módulos de Academy y examen",
+            "status": "Obligatorio cuando se ofrezca"
           },
           {
-            "name": "Responsible selling & security basics",
-            "status": "Required when offered"
+            "name": "Venta responsable y conceptos básicos de seguridad",
+            "status": "Obligatorio cuando se ofrezca"
           },
           {
-            "name": "Customer positioning",
-            "status": "Required when offered"
+            "name": "Enlaces de venta y materiales",
+            "status": "Tras la certificación"
           }
         ]
       },
       "resources": {
-        "heading": "Partner resources",
+        "heading": "Recursos del partner",
         "items": [
-          "Product overview for Buddy Web",
-          "Product overview for Buddy Business",
-          "Partner onboarding materials (when available)",
-          "Knowledge Center",
-          "Brand guidelines",
-          "Partner agreement overview"
+          "Resúmenes de productos aprobados del catálogo de Growth Partner",
+          "Módulos de Academy y examen (cuando se ofrezcan)",
+          "Enlaces de venta personales tras la certificación",
+          "Materiales de marketing (cuando se publiquen para partners)",
+          "Resumen de comisiones en el espacio de trabajo del partner",
+          "Resumen del acuerdo de partner"
         ]
-      }
+      },
+      "chromeLabel": "Espacio de trabajo de Growth Partner (ilustración)"
     },
     "journey": {
-      "title": "How partnership works",
+      "title": "Cómo funciona la colaboración",
       "steps": [
         {
-          "title": "Apply",
-          "description": "Submit company or sole proprietorship details in the guided application on this page."
+          "title": "Solicitar",
+          "description": "Envíe los datos de su empresa o de su actividad como autónomo en la solicitud guiada de esta página."
         },
         {
-          "title": "Review",
-          "description": "Aipify reviews your application against current partner requirements."
+          "title": "Revisión",
+          "description": "Aipify revisa su solicitud en Platform Admin conforme a los requisitos vigentes para partners."
         },
         {
-          "title": "Onboarding",
-          "description": "Complete required onboarding for Buddy Web, Buddy Business, security basics, and responsible selling when those modules are offered."
+          "title": "Academy",
+          "description": "Complete los módulos de Academy, el examen y la certificación requeridos para los productos aprobados que representará."
         },
         {
-          "title": "Approval",
-          "description": "Selling rights follow successful review and any required onboarding — not before."
+          "title": "Aprobación",
+          "description": "Los derechos de venta se conceden tras una revisión y certificación satisfactorias — no antes. Esta solicitud no crea una licencia de cliente de pago."
         },
         {
-          "title": "Represent",
-          "description": "Present approved Aipify products under the partner agreement."
+          "title": "Representar",
+          "description": "Presente únicamente productos del catálogo de Core aprobados para Growth Partners, con enlaces de venta personales y materiales aprobados."
         },
         {
-          "title": "Earn",
-          "description": "Commission on eligible sales follows the current partner agreement. Income is not guaranteed."
+          "title": "Ganar",
+          "description": "Comisión única por ventas cualificadas. Sin comisión por renovación. Los ingresos no están garantizados. El pago es manual según el acuerdo de partner."
         }
       ]
     },
     "certification": {
-      "title": "Training and onboarding",
-      "intro": "Partners should understand Buddy Web, Buddy Business, basic security, and responsible selling before representing Aipify. Exact modules follow what Aipify currently offers in partner onboarding.",
+      "title": "Formación e incorporación",
+      "intro": "Los partners completan los módulos de Academy, el examen y la certificación cuando se requieran antes de representar productos aprobados de Growth Partner. Los módulos exactos dependen de lo que Aipify ofrezca en cada momento.",
       "topics": [
-        "Buddy Web",
-        "Buddy Business",
-        "Security basics",
-        "Responsible selling",
-        "Source-based answers",
-        "Customer positioning"
+        "Productos aprobados del catálogo",
+        "Módulos de Academy y examen",
+        "Certificado antes de los derechos de venta",
+        "Enlaces de venta personales",
+        "Leads y resumen de comisiones",
+        "Materiales de marketing",
+        "Conceptos básicos de seguridad",
+        "Venta responsable"
       ],
-      "note": "Onboarding covers Aipify product positioning. It does not imply public, government, or independent professional authorization. Planned add-ons such as Design Studio or AI Translator are not available to sell as live products until released."
+      "note": "La incorporación cubre el posicionamiento de productos aprobados y ya disponibles. Las funciones planificadas o no operativas no deben venderse como disponibles. La certificación no implica autorización pública, gubernamental ni profesional independiente."
     },
     "commission": {
-      "title": "Commission and attribution",
-      "intro": "Commission, earning, and payout follow the current partner agreement and approved registrations — without promised fixed rates on this page.",
-      "lifecycleTitle": "Commission lifecycle",
-      "lifecycleStages": [
-        "Customer attribution to your partner account",
-        "Qualification against rules shown in the Growth Partner portal",
-        "Active subscription and customer status",
-        "Commission accrual per terms shown in the Growth Partner portal",
-        "Payout review and approval",
-        "Payout to your registered business"
+      "title": "Comisión y atribución",
+      "intro": "La comisión es única por venta cualificada. Las tarifas pueden ser un importe fijo o un porcentaje cuando el producto está configurado así en Core. Los porcentajes se aplican al importe neto realmente pagado, sin IVA y tras descuentos. Esta página no publica tarifas concretas.",
+      "rulesTitle": "Cómo funciona la comisión",
+      "rules": [
+        "Comisión única por venta cualificada — sin comisión recurrente por renovación.",
+        "Importe fijo o porcentaje cuando el producto está configurado así en Core.",
+        "Porcentaje del importe neto realmente pagado, sin IVA y tras descuentos.",
+        "Planes mensuales: se registran en la venta; se devengan tras el segundo periodo pagado correctamente.",
+        "Planes anuales: se devengan tras el primer pago anual confirmado.",
+        "Compras únicas: se devengan tras el pago confirmado cuando la venta cualifica.",
+        "Los reembolsos y contracargos corrigen el estado de la comisión; se conserva el historial.",
+        "El pago es manual según el acuerdo de partner vigente — no es automático."
       ],
-      "exampleTitle": "Example commission view",
+      "lifecycleTitle": "De la venta al pago",
+      "lifecycleStages": [
+        "Cliente atribuido a su cuenta de partner",
+        "Venta registrada conforme a las reglas de cualificación",
+        "Comisión devengada cuando se cumplen las reglas de pago",
+        "Estado corregido si se produce un reembolso o contracargo",
+        "Revisión manual del pago según el acuerdo de partner",
+        "Pago a su negocio registrado"
+      ],
+      "exampleTitle": "Lo que ve en el espacio de trabajo del partner",
       "exampleRows": [
         {
-          "label": "Attribution status",
-          "value": "Visible in portal"
+          "label": "Estado de atribución",
+          "value": "Visible tras la aprobación"
         },
         {
-          "label": "Commission basis",
-          "value": "Rules shown in Growth Partner portal"
+          "label": "Base de la comisión",
+          "value": "Según la configuración del producto en Core"
         },
         {
-          "label": "Payout period",
-          "value": "Per partner terms"
+          "label": "Reglas de devengo",
+          "value": "Mensual / anual / única, como se indica arriba"
         },
         {
-          "label": "History & audit",
-          "value": "Full trail in portal"
+          "label": "Pago",
+          "value": "Manual — no automático"
         }
       ],
-      "disclaimer": "No guaranteed income or fixed commission rates on this page. Earnings depend on your activity, eligible sales, and the current partner agreement."
+      "disclaimer": "Sin ingresos garantizados. Los importes exactos dependen de la configuración del producto y del acuerdo de partner vigente. Las afirmaciones legales o de pago no verificadas no se publican aquí como definitivas."
     },
     "requirements": {
-      "title": "Requirements",
+      "title": "Requisitos",
       "cards": [
         {
-          "title": "Registered company or sole proprietorship",
-          "body": "Apply as a company or sole proprietorship (ENK) with valid business registration details for your jurisdiction."
+          "title": "Empresa registrada o autónomo",
+          "body": "Solicite como empresa o como autónomo con datos de registro válidos para su jurisdicción."
         },
         {
-          "title": "Certification required",
-          "body": "Complete Aipify training and certification before active selling rights are granted."
+          "title": "Certificación obligatoria",
+          "body": "Complete la formación y la certificación de Aipify antes de que se concedan derechos de venta activos."
         },
         {
-          "title": "Professional conduct",
-          "body": "Represent Aipify Group AS professionally and follow brand and governance guidelines."
+          "title": "Conducta profesional",
+          "body": "Represente a Aipify Group AS de forma profesional y siga las directrices de marca y gobernanza."
         },
         {
-          "title": "Transparent reporting",
-          "body": "Maintain accurate records for your independent business tax and reporting obligations."
+          "title": "Informes transparentes",
+          "body": "Mantenga registros precisos para las obligaciones fiscales y de declaración de su negocio independiente."
         }
       ],
-      "checklistTitle": "Before you apply",
+      "checklistTitle": "Antes de solicitar",
       "checklistItems": [
-        "Company or sole proprietorship with valid registration details",
-        "Understanding that approval is required before selling",
-        "Commitment to accurate information and professional representation",
-        "Acceptance of Growth Partner Terms & Conditions"
+        "Empresa o autónomo con datos de registro válidos",
+        "Comprensión de que se requiere aprobación antes de vender",
+        "Compromiso con información precisa y representación profesional",
+        "Aceptación de los Términos y condiciones de Growth Partner"
       ],
-      "copy": "Valid registration and approval are required before selling rights. Aipify does not guarantee income — earnings depend on your activity and the partner agreement."
+      "copy": "Se requieren un registro válido y la aprobación antes de obtener derechos de venta. Aipify no garantiza ingresos — las ganancias dependen de su actividad y del acuerdo de partner."
     },
     "businessModel": {
-      "title": "Independent business model",
-      "intro": "Growth Partners are independent registered businesses that apply for partnership and may sell approved Aipify products against agreed commission.",
+      "title": "Modelo de negocio independiente",
+      "intro": "Los Growth Partners son negocios independientes y registrados que solicitan la colaboración y pueden presentar productos publicados y aprobados para Growth Partners en el catálogo central de Core a cambio de una comisión única acordada.",
       "columns": [
         {
-          "title": "Partner responsibilities",
+          "title": "Responsabilidades del partner",
           "items": [
-            "Lead generation and customer relationships",
-            "Onboarding and implementation services",
-            "Local business operations and compliance",
-            "Tax and reporting for your company"
+            "Generación de leads y relaciones con los clientes",
+            "Servicios de incorporación e implementación",
+            "Operaciones locales y cumplimiento normativo",
+            "Impuestos y declaraciones de su empresa"
           ]
         },
         {
-          "title": "Aipify responsibilities",
+          "title": "Responsabilidades de Aipify",
           "items": [
-            "Buddy Web and Buddy Business product delivery",
-            "Core platform development and governance",
-            "Partner application and agreement process",
-            "Commission terms under the partner agreement"
+            "Entrega de los productos aprobados del catálogo",
+            "Desarrollo y gobernanza de la plataforma Core",
+            "Solicitud de partner, Academy y proceso del acuerdo",
+            "Términos de la comisión única según el acuerdo de partner"
           ]
         },
         {
-          "title": "Customer ownership",
+          "title": "Titularidad de los clientes",
           "items": [
-            "Customer accounts are administered on the Aipify Platform under platform terms",
-            "Partners receive attribution and commission per the partner agreement",
-            "Partners do not independently own customer platform accounts",
-            "Commercial details follow the signed partner agreement"
+            "Las cuentas de clientes se administran en Aipify Platform según las condiciones de la plataforma",
+            "Los partners reciben atribución y comisión según el acuerdo de partner",
+            "Los partners no son propietarios independientes de las cuentas de plataforma de los clientes",
+            "Los detalles comerciales se rigen por el acuerdo de partner firmado"
           ]
         }
       ]
     },
     "faq": {
-      "title": "Frequently asked questions",
+      "title": "Preguntas frecuentes",
       "items": [
         {
-          "question": "What is an Aipify Growth Partner?",
-          "answer": "A registered company or sole proprietorship that applies to present Buddy Web and Buddy Business and earn commission on eligible sales under the partner agreement — not a simple affiliate link program."
+          "question": "¿Qué es un Aipify Growth Partner?",
+          "answer": "Una empresa registrada o un autónomo que solicita presentar productos aprobados para Growth Partners en el catálogo de Core y obtener una comisión única por ventas cualificadas según el acuerdo de partner — no es un simple programa de enlaces de afiliados."
         },
         {
-          "question": "Is this an affiliate or referral program?",
-          "answer": "No. Growth Partners operate registered businesses, complete required review/onboarding, and build longer-term customer relationships under partner terms."
+          "question": "¿Es un programa de afiliados o de referidos?",
+          "answer": "No. Los Growth Partners operan negocios registrados, completan la revisión y la certificación requeridas y construyen relaciones a largo plazo con los clientes bajo los términos de partner."
         },
         {
-          "question": "What are the requirements to apply?",
-          "answer": "Provide accurate registration details for a company or sole proprietorship, accept the Growth Partner Terms, and complete review before any selling rights."
+          "question": "¿Cuáles son los requisitos para solicitar?",
+          "answer": "Proporcione datos de registro precisos de una empresa o de un autónomo, acepte los Términos de Growth Partner y complete la revisión y la certificación de Academy que se requiera antes de obtener derechos de venta."
         },
         {
-          "question": "Which products can I present?",
-          "answer": "Primary products are Buddy Web and Buddy Business, with Aipify Core as the shared engine. Do not present planned add-ons as available unless released."
+          "question": "¿Qué productos puedo presentar?",
+          "answer": "Solo productos publicados y aprobados para Aipify Growth Partners en el catálogo central de Core. No presente como disponibles funciones aún no lanzadas o no operativas."
         },
         {
-          "question": "When can I start selling?",
-          "answer": "Selling rights follow application review and any required onboarding. Until then, you should not represent Aipify as an approved active seller."
+          "question": "¿Cuándo puedo empezar a vender?",
+          "answer": "Los derechos de venta se conceden tras la revisión de la solicitud y la certificación que se requiera. Hasta entonces, no debe presentarse como vendedor activo aprobado de Aipify. Esta solicitud no crea una licencia de cliente de pago."
         },
         {
-          "question": "How are commissions handled?",
-          "answer": "Commission, earning, and payout follow the current partner agreement and approved registrations. This page does not publish rates or payout schedules."
+          "question": "¿Cómo se gestionan las comisiones?",
+          "answer": "Comisión única por venta cualificada. Importe fijo o porcentaje según la configuración del producto; los porcentajes se calculan sobre el neto pagado, sin IVA y tras descuentos. Las reglas de devengo mensuales, anuales y de compra única se describen arriba. Sin comisión por renovación. El pago es manual. Los reembolsos y contracargos corrigen el estado conservando el historial."
         },
         {
-          "question": "Do I own the customers I bring?",
-          "answer": "Customer accounts are administered on the Aipify Platform. Partners receive attribution and commission according to the partner agreement."
+          "question": "¿Soy propietario de los clientes que aporto?",
+          "answer": "Las cuentas de clientes se administran en Aipify Platform. Los partners reciben atribución y comisión según el acuerdo de partner."
         },
         {
-          "question": "What support does Aipify provide?",
-          "answer": "Aipify provides product guidance and partner process support through Contact support. Specific portal tools depend on what is enabled after approval."
+          "question": "¿Qué soporte ofrece Aipify?",
+          "answer": "Orientación del Partner Success Team a través de Contactar con soporte. Academy, enlaces de venta, leads, resumen de comisiones y materiales dependen de lo que se active tras la aprobación."
         },
         {
-          "question": "Can sole proprietorships (ENK) apply?",
-          "answer": "Yes. Companies and sole proprietorships may apply when they meet registration and partner requirements."
+          "question": "¿Pueden solicitar los autónomos?",
+          "answer": "Sí. Las empresas y los autónomos pueden solicitar cuando cumplan los requisitos de registro y de partner."
         },
         {
-          "question": "How do I get started?",
-          "answer": "Complete the application on this page. Aipify reviews your submission and confirms next steps."
+          "question": "¿Cómo empiezo?",
+          "answer": "Complete la solicitud en esta página con la identidad de su cuenta de Aipify. Aipify revisa su envío y confirma los siguientes pasos."
         }
       ]
     },
     "finalCta": {
-      "title": "Ready to partner with Aipify?",
-      "subtitle": "Apply as a Growth Partner for Buddy Web and Buddy Business. Commission follows the partner agreement — income is not guaranteed.",
-      "primary": "Apply to become a Growth Partner",
-      "secondary": "Contact support"
+      "title": "¿Listo para ser partner de Aipify?",
+      "subtitle": "Solicite ser Growth Partner para productos aprobados del catálogo de Core. La comisión única se rige por el acuerdo de partner — los ingresos no están garantizados.",
+      "primary": "Solicitar ser Growth Partner",
+      "secondary": "Contactar con soporte"
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
       "teamName": "Partner Success Team",
-      "location": "Bergen, Norway",
+      "location": "Bergen, Noruega",
       "photoPlaceholder": "Partner Success Team",
-      "role": "Growth Partner onboarding",
-      "availability": "Contact for onboarding questions",
-      "contactLabel": "Contact",
+      "role": "Incorporación de Growth Partners",
+      "availability": "Contacte con nosotros para dudas sobre la incorporación",
+      "contactLabel": "Contacto",
       "contactPath": "/contact/support",
       "services": [
-        "Growth Partner onboarding questions",
-        "Application guidance",
-        "Partner process assistance",
-        "Product orientation for Web and Bedrift"
+        "Preguntas sobre la incorporación de Growth Partners",
+        "Orientación sobre la solicitud",
+        "Proceso de Academy y certificación",
+        "Orientación sobre los productos aprobados del catálogo"
       ]
     },
     "footerNote": "Aipify Group AS · Bergen, Noruega"

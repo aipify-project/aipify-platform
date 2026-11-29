@@ -7183,435 +7183,461 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Selg Kompis Web og Kompis Bedrift med Aipify",
-      "description": "Selskaper og enkeltpersonforetak kan søke om å bli Aipify Growth Partner og presentere Kompis Web og Kompis Bedrift etter partneravtalen."
+      "title": "Growth Partners — Representer godkjente Aipify-produkter",
+      "description": "Søk om å bli Aipify Growth Partner. Presenter produkter som er publisert og godkjent for Growth Partners i den sentrale Core-katalogen, under partneravtalen."
     },
     "breadcrumbs": {
-      "home": "Home",
+      "home": "Hjem",
       "current": "Growth Partners"
     },
     "hero": {
       "eyebrow": "AIPIFY GROWTH PARTNER",
       "headline": "Bli Aipify-partner. Hjelp bedrifter med smartere kundeservice og intern kunnskap.",
-      "copy": "Driver du et selskap eller enkeltpersonforetak? Søk om å bli Growth Partner, presentér Kompis Web og Kompis Bedrift for kundene dine og tjen provisjon på salg som omfattes av partneravtalen.",
+      "copy": "Driver du et selskap eller et enkeltpersonforetak? Søk om å bli Growth Partner, presenter produkter som er publisert og godkjent for Aipify Growth Partners i den sentrale Core-katalogen, og tjen engangsprovisjon på kvalifiserte salg under partneravtalen.",
       "keyPoints": [
         {
-          "text": "Presentér Kompis Web for offentlig nettsteds­hjelp og Kompis Bedrift for intern bedriftskunnskap."
+          "text": "Representer kun produkter som er publisert og godkjent for Aipify Growth Partners i den sentrale Core-katalogen — ikke alle katalogvarer eller ikke-lanserte funksjoner."
         },
         {
-          "text": "Drift som registrert selskap eller enkeltpersonforetak (ENK) — gjennomgå vurdering før salgsrettigheter."
+          "text": "Drift som registrert virksomhet eller enkeltpersonforetak (ENK) — gjennomfør vurdering og eventuell påkrevd sertifisering før salgsrettigheter."
         },
         {
-          "text": "Provisjon, opptjening og utbetaling følger gjeldende partneravtale og godkjente registreringer."
+          "text": "Engangsprovisjon på kvalifiserte salg. Inntekt er ikke garantert. Utbetaling følger gjeldende partneravtale."
         }
       ],
       "trustStatus": [
-        "Selskap eller ENK",
+        "Selskap eller enkeltpersonforetak",
         "Søknadsvurdering",
         "Partneravtale",
         "Provisjon på kvalifiserte salg"
       ],
       "whatHappensNext": {
-        "title": "Dette skjer videre",
+        "title": "Hva skjer videre",
         "steps": [
-          "Send inn søknaden med registrerte foretaksopplysninger.",
-          "Aipify vurderer søknaden og bekrefter neste steg.",
-          "Fullfør nødvendig partner-onboarding for produktene du skal representere.",
-          "Etter godkjenning kan du presentere Kompis Web og Kompis Bedrift etter partneravtalen."
+          "Send inn søknaden med registrerte virksomhetsopplysninger.",
+          "Aipify vurderer søknaden din og bekrefter neste steg.",
+          "Fullfør Academy-moduler, eksamen og sertifisering når det kreves for produktene du skal representere.",
+          "Etter godkjenning og sertifisering bruker du personlige salgslenker og partnerverktøy for godkjente produkter."
         ]
       }
     },
     "form": {
       "title": "Søk om å bli Growth Partner",
-      "stepAbout": "About you",
-      "stepBusiness": "Business",
-      "stepAccount": "Account",
-      "stepCounter": "Step {current} of {total}",
-      "continue": "Continue",
-      "back": "Back",
-      "password": "Password",
-      "passwordConfirm": "Confirm password",
-      "fullName": "Full name",
-      "professionalRole": "Professional role",
-      "professionalRoleOptional": "optional",
-      "companyName": "Company name",
-      "businessRegistrationNumber": "Business registration number",
-      "businessRegistrationHelper": "Enter your official business registration identifier.",
+      "stepAbout": "Om deg",
+      "stepBusiness": "Virksomhet",
+      "stepAccount": "Konto",
+      "stepCounter": "Steg {current} av {total}",
+      "continue": "Fortsett",
+      "back": "Tilbake",
+      "password": "Passord",
+      "passwordConfirm": "Bekreft passord",
+      "fullName": "Fullt navn",
+      "professionalRole": "Yrkesrolle",
+      "professionalRoleOptional": "valgfritt",
+      "companyName": "Firmanavn",
+      "businessRegistrationNumber": "Registreringsnummer for virksomhet",
+      "businessRegistrationHelper": "Oppgi virksomhetens offisielle registreringsnummer.",
       "businessRegistrationHelpers": {
-        "NO": "Organization Number / Org.nr",
-        "SE": "Organisationsnummer",
-        "DK": "CVR Number",
-        "FI": "Business ID / Y-tunnus",
-        "GB": "Company Number",
-        "US": "EIN or business registration number",
-        "DE": "Handelsregisternummer or Steuernummer",
+        "NO": "Organisasjonsnummer / Org.nr",
+        "SE": "Organisasjonsnummer (Organisationsnummer)",
+        "DK": "CVR-nummer",
+        "FI": "Forretningsidentifikator / Y-tunnus",
+        "GB": "Selskapsnummer (Company Number)",
+        "US": "EIN eller registreringsnummer for virksomhet",
+        "DE": "Handelsregisternummer eller Steuernummer",
         "FR": "SIREN / SIRET",
-        "NL": "KvK Number",
+        "NL": "KvK-nummer",
         "ES": "CIF / NIF",
         "IT": "Partita IVA",
-        "EU": "VAT number or company registration number",
-        "OTHER": "Business registration number, tax ID, company number, or local equivalent."
+        "EU": "MVA-nummer eller selskapets registreringsnummer",
+        "OTHER": "Registreringsnummer for virksomhet, skatte-ID, selskapsnummer eller lokal tilsvarende."
       },
-      "country": "Country",
+      "country": "Land",
       "countryOptions": {
-        "NO": "Norway",
-        "SE": "Sweden",
-        "DK": "Denmark",
+        "NO": "Norge",
+        "SE": "Sverige",
+        "DK": "Danmark",
         "FI": "Finland",
-        "GB": "United Kingdom",
-        "US": "United States",
-        "DE": "Germany",
-        "FR": "France",
-        "NL": "Netherlands",
-        "ES": "Spain",
-        "IT": "Italy",
-        "EU": "Other EU",
-        "OTHER": "Other"
+        "GB": "Storbritannia",
+        "US": "USA",
+        "DE": "Tyskland",
+        "FR": "Frankrike",
+        "NL": "Nederland",
+        "ES": "Spania",
+        "IT": "Italia",
+        "EU": "Annet EU-land",
+        "OTHER": "Annet"
       },
-      "address": "Address",
-      "website": "Website",
-      "websiteOptional": "optional",
-      "market": "Primary market",
-      "marketOptional": "optional",
-      "experience": "Relevant experience",
-      "experienceOptional": "optional",
-      "phoneCountryCode": "Phone country code",
-      "phoneNumber": "Phone number",
-      "email": "Email",
-      "checkboxRegisteredBusiness": "I confirm that I operate through a registered business.",
-      "checkboxCertification": "I understand that I must complete Aipify training and certification before becoming an active seller.",
-      "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
-      "checkboxTerms": "I agree to the",
-      "termsLinkLabel": "Growth Partner Terms & Conditions",
+      "address": "Adresse",
+      "website": "Nettsted",
+      "websiteOptional": "valgfritt",
+      "market": "Primærmarked",
+      "marketOptional": "valgfritt",
+      "experience": "Relevant erfaring",
+      "experienceOptional": "valgfritt",
+      "phoneCountryCode": "Landskode",
+      "phoneNumber": "Telefonnummer",
+      "email": "E-post",
+      "checkboxRegisteredBusiness": "Jeg bekrefter at jeg driver gjennom en registrert virksomhet.",
+      "checkboxCertification": "Jeg forstår at jeg må fullføre Aipify-opplæring og sertifisering før jeg kan bli aktiv selger.",
+      "checkboxInfoAccurate": "Jeg bekrefter at opplysningene jeg oppgir er korrekte.",
+      "checkboxTerms": "Jeg godtar",
+      "termsLinkLabel": "vilkårene for Growth Partner",
       "submit": "Søk om å bli Growth Partner",
-      "submitting": "Submitting your application…",
-      "errorGeneric": "Something went wrong. Please try again.",
-      "errorPasswordMismatch": "Passwords must match and be at least 8 characters.",
-      "errorRequired": "This field is required.",
-      "legalNote": "By registering, you confirm that you operate independently, handle your own tax and reporting obligations, and represent Aipify Group AS professionally.",
-      "successTitle": "Application received",
-      "successBody": "Takk for søknaden. Aipify vurderer den og bekrefter neste steg.",
-      "successReferenceLabel": "Reference",
-      "successNextStepsTitle": "Your next steps",
+      "submitting": "Sender søknaden din…",
+      "errorGeneric": "Noe gikk galt. Prøv igjen.",
+      "errorPasswordMismatch": "Passordene må være like og minst 8 tegn.",
+      "errorRequired": "Dette feltet er påkrevd.",
+      "legalNote": "Ved å registrere deg bekrefter du at du driver selvstendig, selv ansvarer for egne skatte- og rapporteringsplikter, og representerer Aipify Group AS profesjonelt.",
+      "successTitle": "Søknad mottatt",
+      "successBody": "Takk for søknaden. Salgsrettigheter gis først etter vurdering og eventuell påkrevd sertifisering. Denne søknaden oppretter ikke en betalt kundelisens.",
+      "successReferenceLabel": "Referanse",
+      "successNextStepsTitle": "Dine neste steg",
       "successNextSteps": [
-        "Check your email to confirm your account if required.",
-        "Sign in to your Growth Partner workspace when invited.",
-        "Complete any required onboarding for the products you will represent.",
+        "Sjekk e-posten din for å bekrefte kontoen hvis det kreves.",
+        "Logg inn på app.aipify.ai med samme Aipify-konto.",
+        "Fullfør Academy og sertifisering før salgsrettigheter gis.",
         "Bruk Kontakt support hvis du har spørsmål under onboarding."
       ],
       "successContact": "Spørsmål? Bruk Kontakt support — Aipify svarer med tydelige neste steg.",
-      "successPortalCta": "Continue to Growth Partner workspace"
+      "successPortalCta": "Fortsett til Growth Partner-arbeidsområdet",
+      "errorExistingAccount": "Det finnes allerede en konto med denne e-postadressen. Logg inn med passordet ditt for å fortsette denne søknaden.",
+      "errorEmailConfirmRequired": "Bekreft e-postadressen din fra meldingen vi sendte, og logg deretter inn for å fullføre Growth Partner-søknaden.",
+      "errorSignInRequired": "Logg inn med Aipify-kontoen din for å sende inn denne søknaden.",
+      "signedInHint": "Du er innlogget. Vi knytter denne Growth Partner-søknaden til din eksisterende Aipify-konto — ingen duplikatkonto opprettes.",
+      "passwordStrength": {
+        "weak": "Svakt passord",
+        "fair": "Middels passord",
+        "good": "Godt passord",
+        "strong": "Sterkt passord",
+        "match": "Passordene er like",
+        "mismatch": "Passordene er ikke like"
+      }
     },
     "split": {
       "youBuild": {
-        "title": "Dette gjør du som partner",
+        "title": "Hva du gjør som partner",
         "items": [
-          "Introduser Kompis Web og Kompis Bedrift for bedrifter i markedet ditt.",
+          "Introduser godkjente produkter fra Growth Partner-katalogen for bedrifter i markedet ditt.",
           "Bygg tillitsfulle kunderelasjoner rundt reelle behov.",
-          "Veiled kunder i onboarding når det inngår i tjenesten din.",
-          "Følg partneravtalen for korrekt beskrivelse av det som er tilgjengelig i dag.",
+          "Veiled kunder gjennom onboarding når det er en del av tjenesten din.",
+          "Bruk personlige salgslenker og følg partnervilkårene for korrekt representasjon.",
           "Bygg en langsiktig portefølje av attribuerte kunder."
         ]
       },
       "aipifyProvides": {
-        "title": "Dette leverer Aipify",
+        "title": "Hva Aipify leverer",
         "items": [
-          "Kompis Web — offentlige svar fra godkjent nettsteds­innhold og publisert FAQ, med relevante kilder.",
-          "Kompis Bedrift — lukket arbeidsroms­retning for ansatte og intern kunnskap (kommuniser kun leverte funksjoner).",
+          "Produkter som er publisert og godkjent for Growth Partners i den sentrale Core-katalogen (for eksempel Kompis Web for hjelp på offentlige nettsteder og Kompis Bedrift for intern kunnskap når disse produktene er godkjent).",
           "Aipify Core som felles motor for kunnskap, språk og styring.",
-          "Partnersøknad, vurdering og avtaleprosess.",
-          "Provisjonsvilkår for kvalifiserte salg etter partneravtalen.",
-          "Videre produktutvikling for Web og Bedrift."
+          "Partnersøknad, vurdering i Platform, Academy, eksamen og sertifisering når det kreves.",
+          "Personlige salgslenker, lead-sporing, provisjonsoversikt og markedsmateriell når det er aktivert etter godkjenning.",
+          "Vilkår for engangsprovisjon på kvalifiserte salg under partneravtalen.",
+          "Løpende produktutvikling — kommuniser kun funksjoner som er levert og godkjent."
         ]
       }
     },
     "portalPreview": {
-      "title": "Partner workspace (illustrative)",
-      "subtitle": "Illustrative preview of a partner workspace — not a live data view. Actual tools appear after approval and access.",
+      "title": "Partnerarbeidsområde (illustrasjon)",
+      "subtitle": "Kun illustrasjon — ikke ekte partnerdata. Faktisk Academy, salgslenker, leads, provisjoner og materiell vises etter godkjenning og tilgang.",
       "tabs": {
         "leads": "Leads",
-        "commissions": "Commissions",
-        "certification": "Certification",
-        "resources": "Resources"
+        "commissions": "Provisjoner",
+        "certification": "Sertifisering",
+        "resources": "Ressurser"
       },
-      "previewNote": "Illustrative demo only — sample values are not live metrics.",
+      "previewNote": "Illustrasjon — kun eksempeltekster. Ikke ekte tall og ikke kundedata.",
       "leads": {
-        "heading": "Lead pipeline",
+        "heading": "Lead-pipeline",
         "rows": [
           {
-            "label": "New inquiries",
-            "value": "Sample view"
+            "label": "Nye henvendelser",
+            "value": "Illustrasjon"
           },
           {
-            "label": "In review",
-            "value": "Sample view"
+            "label": "Under vurdering",
+            "value": "Illustrasjon"
           },
           {
-            "label": "Qualified",
-            "value": "Sample view"
+            "label": "Kvalifisert",
+            "value": "Illustrasjon"
           },
           {
-            "label": "Attributed customers",
-            "value": "Sample view"
+            "label": "Attribuerte kunder",
+            "value": "Illustrasjon"
           }
         ]
       },
       "commissions": {
-        "heading": "Commission overview",
+        "heading": "Provisjonsoversikt",
         "rows": [
           {
-            "label": "Active customers",
-            "value": "Tracked in portal"
+            "label": "Kvalifiserte salg",
+            "value": "Spores etter godkjenning"
           },
           {
-            "label": "Pending commissions",
-            "value": "Tracked in portal"
+            "label": "Opptjent provisjon",
+            "value": "Etter kvalifiseringsregler"
           },
           {
-            "label": "Payout status",
-            "value": "Visible after certification"
+            "label": "Utbetalingsstatus",
+            "value": "Manuelt etter avtale"
           },
           {
-            "label": "Attribution rules",
-            "value": "Rules shown in Growth Partner portal"
+            "label": "Korreksjoner",
+            "value": "Refusjoner / tilbakeføringer med historikk"
           }
         ]
       },
       "certification": {
-        "heading": "Certification progress",
+        "heading": "Sertifiseringsfremdrift",
         "modules": [
           {
-            "name": "Kompis Web fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Grunnleggende om godkjente produkter",
+            "status": "Påkrevd når tilbudt"
           },
           {
-            "name": "Kompis Bedrift fundamentals",
-            "status": "Planned / required when offered"
+            "name": "Academy-moduler og eksamen",
+            "status": "Påkrevd når tilbudt"
           },
           {
-            "name": "Responsible selling & security basics",
-            "status": "Required when offered"
+            "name": "Ansvarlig salg og grunnleggende sikkerhet",
+            "status": "Påkrevd når tilbudt"
           },
           {
-            "name": "Customer positioning",
-            "status": "Required when offered"
+            "name": "Salgslenker og materiell",
+            "status": "Etter sertifisering"
           }
         ]
       },
       "resources": {
-        "heading": "Partner resources",
+        "heading": "Partnerressurser",
         "items": [
-          "Product overview for Kompis Web",
-          "Product overview for Kompis Bedrift",
-          "Partner onboarding materials (when available)",
-          "Knowledge Center",
-          "Brand guidelines",
-          "Partner agreement overview"
+          "Oversikter over godkjente produkter fra Growth Partner-katalogen",
+          "Academy-moduler og eksamen (når tilbudt)",
+          "Personlige salgslenker etter sertifisering",
+          "Markedsmateriell (når publisert for partnere)",
+          "Provisjonsoversikt i partnerarbeidsområdet",
+          "Oversikt over partneravtalen"
         ]
-      }
+      },
+      "chromeLabel": "Growth Partner-arbeidsområde (illustrasjon)"
     },
     "journey": {
-      "title": "How partnership works",
+      "title": "Slik fungerer partnerskapet",
       "steps": [
         {
-          "title": "Apply",
-          "description": "Submit company or sole proprietorship details in the guided application on this page."
+          "title": "Søk",
+          "description": "Send inn opplysninger om selskapet eller enkeltpersonforetaket i den veiledede søknaden på denne siden."
         },
         {
-          "title": "Review",
-          "description": "Aipify reviews your application against current partner requirements."
+          "title": "Vurdering",
+          "description": "Aipify vurderer søknaden din i Platform Admin mot gjeldende partnerkrav."
         },
         {
-          "title": "Onboarding",
-          "description": "Complete required onboarding for Kompis Web, Kompis Bedrift, security basics, and responsible selling when those modules are offered."
+          "title": "Academy",
+          "description": "Fullfør påkrevde Academy-moduler, eksamen og sertifisering for de godkjente produktene du skal representere."
         },
         {
-          "title": "Approval",
-          "description": "Selling rights follow successful review and any required onboarding — not before."
+          "title": "Godkjenning",
+          "description": "Salgsrettigheter følger etter vellykket vurdering og sertifisering — ikke før. Denne søknaden oppretter ikke en betalt kundelisens."
         },
         {
-          "title": "Represent",
-          "description": "Present approved Aipify products under the partner agreement."
+          "title": "Representer",
+          "description": "Presenter kun produkter fra Core-katalogen som er godkjent for Growth Partners, med personlige salgslenker og godkjent materiell."
         },
         {
-          "title": "Earn",
-          "description": "Commission on eligible sales follows the current partner agreement. Income is not guaranteed."
+          "title": "Tjen",
+          "description": "Engangsprovisjon på kvalifiserte salg. Ingen fornyelsesprovisjon. Inntekt er ikke garantert. Utbetaling er manuell i henhold til partneravtalen."
         }
       ]
     },
     "certification": {
-      "title": "Training and onboarding",
-      "intro": "Partners should understand Kompis Web, Kompis Bedrift, basic security, and responsible selling before representing Aipify. Exact modules follow what Aipify currently offers in partner onboarding.",
+      "title": "Opplæring og onboarding",
+      "intro": "Partnere fullfører Academy-moduler, eksamen og sertifisering når det kreves, før de representerer godkjente Growth Partner-produkter. Hvilke moduler som gjelder følger det Aipify til enhver tid tilbyr.",
       "topics": [
-        "Kompis Web",
-        "Kompis Bedrift",
-        "Security basics",
-        "Responsible selling",
-        "Source-based answers",
-        "Customer positioning"
+        "Godkjente katalogprodukter",
+        "Academy-moduler og eksamen",
+        "Sertifikat før salgsrettigheter",
+        "Personlige salgslenker",
+        "Leads og provisjonsoversikt",
+        "Markedsmateriell",
+        "Grunnleggende sikkerhet",
+        "Ansvarlig salg"
       ],
-      "note": "Onboarding covers Aipify product positioning. It does not imply public, government, or independent professional authorization. Planned add-ons such as Design Studio or AI Translator are not available to sell as live products until released."
+      "note": "Onboarding dekker posisjonering av godkjente, leverte produkter. Planlagte eller ikke-operative funksjoner må ikke selges som tilgjengelige. Sertifisering innebærer ikke offentlig, statlig eller uavhengig profesjonell autorisasjon."
     },
     "commission": {
-      "title": "Commission and attribution",
-      "intro": "Commission, earning, and payout follow the current partner agreement and approved registrations — without promised fixed rates on this page.",
-      "lifecycleTitle": "Commission lifecycle",
-      "lifecycleStages": [
-        "Customer attribution to your partner account",
-        "Qualification against rules shown in the Growth Partner portal",
-        "Active subscription and customer status",
-        "Commission accrual per terms shown in the Growth Partner portal",
-        "Payout review and approval",
-        "Payout to your registered business"
+      "title": "Provisjon og attribusjon",
+      "intro": "Provisjon er et engangsbeløp per kvalifisert salg. Satsen kan være et fast beløp eller en prosentandel når produktet er konfigurert slik i Core. Prosentandeler gjelder faktisk netto betalt ekskl. MVA etter rabatter. Denne siden publiserer ikke konkrete satser.",
+      "rulesTitle": "Slik fungerer provisjon",
+      "rules": [
+        "Engangsprovisjon per kvalifisert salg — ingen løpende fornyelsesprovisjon.",
+        "Fast beløp eller prosentandel når produktet er konfigurert slik i Core.",
+        "Prosentandel av faktisk netto betalt ekskl. MVA, etter rabatter.",
+        "Månedlige abonnement: registreres ved salg; opptjenes etter den andre vellykkede betalte perioden.",
+        "Årlige abonnement: opptjenes etter den første bekreftede årsbetalingen.",
+        "Engangskjøp: opptjenes etter bekreftet betaling når salget kvalifiserer.",
+        "Refusjoner og tilbakeføringer (chargebacks) korrigerer provisjonsstatus; historikk beholdes.",
+        "Utbetaling er manuell etter gjeldende partneravtale — ikke automatisk."
       ],
-      "exampleTitle": "Example commission view",
+      "lifecycleTitle": "Fra salg til utbetaling",
+      "lifecycleStages": [
+        "Kunden attribueres til partnerkontoen din",
+        "Salget registreres mot kvalifiseringsreglene",
+        "Provisjon opptjenes når betalingsreglene er oppfylt",
+        "Status korrigeres ved refusjon eller tilbakeføring",
+        "Manuell gjennomgang av utbetaling etter partneravtalen",
+        "Utbetaling til din registrerte virksomhet"
+      ],
+      "exampleTitle": "Hva du ser i partnerarbeidsområdet",
       "exampleRows": [
         {
-          "label": "Attribution status",
-          "value": "Visible in portal"
+          "label": "Attribusjonsstatus",
+          "value": "Synlig etter godkjenning"
         },
         {
-          "label": "Commission basis",
-          "value": "Rules shown in Growth Partner portal"
+          "label": "Provisjonsgrunnlag",
+          "value": "Per produktkonfigurasjon i Core"
         },
         {
-          "label": "Payout period",
-          "value": "Per partner terms"
+          "label": "Opptjeningsregler",
+          "value": "Månedlig / årlig / engangs som beskrevet over"
         },
         {
-          "label": "History & audit",
-          "value": "Full trail in portal"
+          "label": "Utbetaling",
+          "value": "Manuell — ikke automatisk"
         }
       ],
-      "disclaimer": "No guaranteed income or fixed commission rates on this page. Earnings depend on your activity, eligible sales, and the current partner agreement."
+      "disclaimer": "Ingen inntektsgaranti. Eksakte beløp følger produktkonfigurasjon og gjeldende partneravtale. Uverifiserte juridiske påstander eller påstander om utbetaling publiseres ikke som endelige her."
     },
     "requirements": {
-      "title": "Requirements",
+      "title": "Krav",
       "cards": [
         {
-          "title": "Registered company or sole proprietorship",
-          "body": "Apply as a company or sole proprietorship (ENK) with valid business registration details for your jurisdiction."
+          "title": "Registrert selskap eller enkeltpersonforetak",
+          "body": "Søk som selskap eller enkeltpersonforetak (ENK) med gyldige registreringsopplysninger for ditt land."
         },
         {
-          "title": "Certification required",
-          "body": "Complete Aipify training and certification before active selling rights are granted."
+          "title": "Sertifisering påkrevd",
+          "body": "Fullfør Aipify-opplæring og sertifisering før aktive salgsrettigheter gis."
         },
         {
-          "title": "Professional conduct",
-          "body": "Represent Aipify Group AS professionally and follow brand and governance guidelines."
+          "title": "Profesjonell opptreden",
+          "body": "Representer Aipify Group AS profesjonelt og følg retningslinjene for merkevare og styring."
         },
         {
-          "title": "Transparent reporting",
-          "body": "Maintain accurate records for your independent business tax and reporting obligations."
+          "title": "Transparent rapportering",
+          "body": "Før nøyaktige oversikter over din selvstendige virksomhets skatte- og rapporteringsplikter."
         }
       ],
-      "checklistTitle": "Before you apply",
+      "checklistTitle": "Før du søker",
       "checklistItems": [
-        "Company or sole proprietorship with valid registration details",
-        "Understanding that approval is required before selling",
-        "Commitment to accurate information and professional representation",
-        "Acceptance of Growth Partner Terms & Conditions"
+        "Selskap eller enkeltpersonforetak med gyldige registreringsopplysninger",
+        "Forståelse av at godkjenning kreves før du kan selge",
+        "Forpliktelse til korrekte opplysninger og profesjonell representasjon",
+        "Aksept av vilkårene for Growth Partner"
       ],
-      "copy": "Valid registration and approval are required before selling rights. Aipify does not guarantee income — earnings depend on your activity and the partner agreement."
+      "copy": "Gyldig registrering og godkjenning kreves før salgsrettigheter gis. Aipify garanterer ikke inntekt — inntjening avhenger av din aktivitet og partneravtalen."
     },
     "businessModel": {
-      "title": "Independent business model",
-      "intro": "Growth Partners are independent registered businesses that apply for partnership and may sell approved Aipify products against agreed commission.",
+      "title": "Selvstendig forretningsmodell",
+      "intro": "Growth Partners er selvstendige, registrerte virksomheter som søker partnerskap og kan presentere produkter som er publisert og godkjent for Growth Partners i den sentrale Core-katalogen mot avtalt engangsprovisjon.",
       "columns": [
         {
-          "title": "Partner responsibilities",
+          "title": "Partnerens ansvar",
           "items": [
-            "Lead generation and customer relationships",
-            "Onboarding and implementation services",
-            "Local business operations and compliance",
-            "Tax and reporting for your company"
+            "Leadgenerering og kunderelasjoner",
+            "Onboarding- og implementeringstjenester",
+            "Lokal drift og regelverksetterlevelse",
+            "Skatt og rapportering for ditt selskap"
           ]
         },
         {
-          "title": "Aipify responsibilities",
+          "title": "Aipifys ansvar",
           "items": [
-            "Kompis Web and Kompis Bedrift product delivery",
-            "Core platform development and governance",
-            "Partner application and agreement process",
-            "Commission terms under the partner agreement"
+            "Levering av godkjente katalogprodukter",
+            "Utvikling og styring av Core-plattformen",
+            "Partnersøknad, Academy og avtaleprosess",
+            "Vilkår for engangsprovisjon under partneravtalen"
           ]
         },
         {
-          "title": "Customer ownership",
+          "title": "Kundeeierskap",
           "items": [
-            "Customer accounts are administered on the Aipify Platform under platform terms",
-            "Partners receive attribution and commission per the partner agreement",
-            "Partners do not independently own customer platform accounts",
-            "Commercial details follow the signed partner agreement"
+            "Kundekontoer administreres på Aipify Platform under plattformvilkårene",
+            "Partnere får attribusjon og provisjon i henhold til partneravtalen",
+            "Partnere eier ikke kunders plattformkontoer selvstendig",
+            "Kommersielle detaljer følger den signerte partneravtalen"
           ]
         }
       ]
     },
     "faq": {
-      "title": "Frequently asked questions",
+      "title": "Ofte stilte spørsmål",
       "items": [
         {
-          "question": "What is an Aipify Growth Partner?",
-          "answer": "A registered company or sole proprietorship that applies to present Kompis Web and Kompis Bedrift and earn commission on eligible sales under the partner agreement — not a simple affiliate link program."
+          "question": "Hva er en Aipify Growth Partner?",
+          "answer": "Et registrert selskap eller enkeltpersonforetak som søker om å presentere produkter godkjent for Growth Partners i Core-katalogen og tjene engangsprovisjon på kvalifiserte salg under partneravtalen — ikke et enkelt affiliate-lenkeprogram."
         },
         {
-          "question": "Is this an affiliate or referral program?",
-          "answer": "No. Growth Partners operate registered businesses, complete required review/onboarding, and build longer-term customer relationships under partner terms."
+          "question": "Er dette et affiliate- eller henvisningsprogram?",
+          "answer": "Nei. Growth Partners driver registrerte virksomheter, gjennomfører påkrevd vurdering og sertifisering, og bygger langsiktige kunderelasjoner under partnervilkår."
         },
         {
-          "question": "What are the requirements to apply?",
-          "answer": "Provide accurate registration details for a company or sole proprietorship, accept the Growth Partner Terms, and complete review before any selling rights."
+          "question": "Hva kreves for å søke?",
+          "answer": "Oppgi korrekte registreringsopplysninger for selskap eller enkeltpersonforetak, godta vilkårene for Growth Partner, og gjennomfør vurdering og eventuell påkrevd Academy-sertifisering før salgsrettigheter."
         },
         {
-          "question": "Which products can I present?",
-          "answer": "Primary products are Kompis Web and Kompis Bedrift, with Aipify Core as the shared engine. Do not present planned add-ons as available unless released."
+          "question": "Hvilke produkter kan jeg presentere?",
+          "answer": "Kun produkter som er publisert og godkjent for Aipify Growth Partners i den sentrale Core-katalogen. Ikke presenter ikke-lanserte eller ikke-operative funksjoner som tilgjengelige."
         },
         {
-          "question": "When can I start selling?",
-          "answer": "Selling rights follow application review and any required onboarding. Until then, you should not represent Aipify as an approved active seller."
+          "question": "Når kan jeg begynne å selge?",
+          "answer": "Salgsrettigheter følger søknadsvurdering og eventuell påkrevd sertifisering. Inntil da skal du ikke presentere deg som godkjent, aktiv selger for Aipify. Denne søknaden oppretter ikke en betalt kundelisens."
         },
         {
-          "question": "How are commissions handled?",
-          "answer": "Commission, earning, and payout follow the current partner agreement and approved registrations. This page does not publish rates or payout schedules."
+          "question": "Hvordan håndteres provisjon?",
+          "answer": "Engangsprovisjon per kvalifisert salg. Fast beløp eller prosentandel per produktkonfigurasjon; prosentandeler av netto betalt ekskl. MVA etter rabatter. Regler for månedlig, årlig og engangsopptjening er beskrevet over. Ingen fornyelsesprovisjon. Utbetaling er manuell. Refusjoner og tilbakeføringer korrigerer status med historikk."
         },
         {
-          "question": "Do I own the customers I bring?",
-          "answer": "Customer accounts are administered on the Aipify Platform. Partners receive attribution and commission according to the partner agreement."
+          "question": "Eier jeg kundene jeg tar med?",
+          "answer": "Kundekontoer administreres på Aipify Platform. Partnere får attribusjon og provisjon i henhold til partneravtalen."
         },
         {
-          "question": "What support does Aipify provide?",
-          "answer": "Aipify gir produktveiledning og partnerprosess-støtte via Kontakt support. Spesifikke portalverktøy avhenger av hva som er aktivert etter godkjenning."
+          "question": "Hvilken støtte gir Aipify?",
+          "answer": "Veiledning fra Partner Success Team via Kontakt support. Academy, salgslenker, leads, provisjonsoversikt og materiell avhenger av hva som er aktivert etter godkjenning."
         },
         {
-          "question": "Can sole proprietorships (ENK) apply?",
-          "answer": "Yes. Companies and sole proprietorships may apply when they meet registration and partner requirements."
+          "question": "Kan enkeltpersonforetak (ENK) søke?",
+          "answer": "Ja. Selskaper og enkeltpersonforetak kan søke når de oppfyller registrerings- og partnerkravene."
         },
         {
-          "question": "How do I get started?",
-          "answer": "Complete the application on this page. Aipify reviews your submission and confirms next steps."
+          "question": "Hvordan kommer jeg i gang?",
+          "answer": "Fullfør søknaden på denne siden med identiteten fra Aipify-kontoen din. Aipify vurderer innsendingen og bekrefter neste steg."
         }
       ]
     },
     "finalCta": {
       "title": "Klar for å bli partner med Aipify?",
-      "subtitle": "Søk som Growth Partner for Kompis Web og Kompis Bedrift. Provisjon følger partneravtalen — inntekt er ikke garantert.",
+      "subtitle": "Søk som Growth Partner for godkjente produkter i Core-katalogen. Engangsprovisjon følger partneravtalen — inntekt er ikke garantert.",
       "primary": "Søk om å bli Growth Partner",
       "secondary": "Kontakt support"
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
       "teamName": "Partner Success Team",
-      "location": "Bergen, Norway",
+      "location": "Bergen, Norge",
       "photoPlaceholder": "Partner Success Team",
-      "role": "Growth Partner onboarding",
-      "availability": "Contact for onboarding questions",
-      "contactLabel": "Contact",
+      "role": "Onboarding av Growth Partners",
+      "availability": "Ta kontakt med spørsmål om onboarding",
+      "contactLabel": "Kontakt",
       "contactPath": "/contact/support",
       "services": [
-        "Growth Partner onboarding questions",
-        "Application guidance",
-        "Partner process assistance",
-        "Product orientation for Web and Bedrift"
+        "Spørsmål om onboarding av Growth Partners",
+        "Veiledning om søknaden",
+        "Academy- og sertifiseringsprosess",
+        "Orientering om godkjente katalogprodukter"
       ]
     },
     "footerNote": "Aipify Group AS · Bergen, Norge"
