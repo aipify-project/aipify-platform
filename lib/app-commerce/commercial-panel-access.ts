@@ -22,6 +22,8 @@ export type CommercialPanelAccess =
       organizationId: string | null;
       maxActiveSellers: number | null;
       licenseLevelKey: string | null;
+      /** Commercial program id from Core license snapshot — never invent. */
+      programId: string | null;
     };
 
 /**
@@ -38,6 +40,7 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
       organizationId: null,
       maxActiveSellers: null,
       licenseLevelKey: null,
+      programId: null,
     };
   }
 
@@ -78,6 +81,7 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
       organizationId: tenant.organizationId,
       maxActiveSellers: commercial.maxActiveSellers,
       licenseLevelKey: commercial.licenseLevelKey,
+      programId: commercial.program.programId,
     };
   } catch {
     return { kind: "denied", reason: "panel_access_error" };

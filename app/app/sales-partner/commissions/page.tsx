@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { SalesPartnerCommercialSurfacePanel } from "@/components/app/sales-partner-commercial";
+import { SalesPartnerCommercialCommissionPanel } from "@/components/app/sales-partner-commercial";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 
 export default async function SalesPartnerCommissionsPage() {
@@ -13,11 +13,9 @@ export default async function SalesPartnerCommissionsPage() {
   }
 
   return (
-    <SalesPartnerCommercialSurfacePanel
+    <SalesPartnerCommercialCommissionPanel
       labels={ctx.labels}
-      surfaceId="commissions"
       licenseActive={ctx.licenseActive}
-      emptyActionHref="/app/sales-partner/products"
     />
   );
 }

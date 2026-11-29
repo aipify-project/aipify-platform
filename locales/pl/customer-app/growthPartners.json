@@ -223,6 +223,20 @@
         "academy": "Szkolenie i pomoc dla programu sprzedawców.",
         "email_templates": "Komunikaty produktowe — Stripe obsługuje potwierdzenia płatności."
       }
+    },
+    "commission": {
+      "policyTitle": "Zasady prowizji z Core",
+      "noHardcodedRates": "Kwoty pochodzą z rejestrów rozliczeń Core — ten ekran nie wymyśla cen ani procentów.",
+      "ledgerWaiting": "Wpisy prowizji pojawią się tutaj, gdy Core potwierdzi sprzedaże dla Twojego programu.",
+      "rules": {
+        "monthly_first": "Plany miesięczne: pierwsza potwierdzona płatność rejestruje oczekującą prowizję do drugiego opłaconego okresu.",
+        "monthly_second": "Plany miesięczne: prowizja narasta po drugim potwierdzonym opłaconym okresie.",
+        "annual_first": "Plany roczne i jednorazowe: prowizja narasta przy pierwszym potwierdzonym opłaconym okresie.",
+        "no_renewal": "Odnowienia nigdy nie dają dodatkowej prowizji.",
+        "refund_reversal": "Zwroty i chargebacki odwracają prowizję, zachowując historię.",
+        "percent_blocked": "Rozliczenie procentowe pozostaje zablokowane, dopóki Core go nie aktywuje.",
+        "payout_manual": "Wypłaty są ręczne — nigdy automatyczny przelew z tego ekranu."
+      }
     }
   }
 }

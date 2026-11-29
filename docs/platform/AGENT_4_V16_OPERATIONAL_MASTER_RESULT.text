@@ -1,0 +1,79 @@
+AGENT 4 — AIPIFY SALES PARTNER OPERATIONAL MASTER V16 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Branch: feat/sales-partner-operational-v16
+Base: origin/main @ 528ece06a (V15 #641)
+Worktree: /Users/veltrix/Development/wt-agent4-sp-operational-v16-20261129
+YES_RECEIVED: YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK
+
+STATUS
+CODE_READY: YES (this PR when merged)
+INTEGRATION_READY: YES for Staging foundation pack; Production branding NOT applied
+LIVE: V15 HEAD READY on both Production projects (below); V16 awaiting green merge
+OPERATIONAL: PARTIAL — Staging foundation + commercial TCM/commission UI; writers/email fail-closed
+E2E_VERIFIED: NO (E2E_BLOCKED — no authorized session YES)
+COMPLETE: NO
+
+CONSTRAINTS
+No V14 branding repair reapply. No Production SQL. No writer/email activation.
+No Kompis public chain. No #584. No manual license. No subagents.
+
+================================================================
+A — STAGING FOUNDATION (APPLIED)
+================================================================
+ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+Preflight: customers cols id,company_id,full_name,phone,updated_at only; no tenant_modules;
+writes_enabled=false; V14 repair ledgers present.
+
+Applied in order (SHA MATCH):
+1) customers identity — MCP 20261129171619 + canonical 20261129156000
+   SHA e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973
+   Postflight: customer_number/email/created_at present; unique OK; RLS on; 9 rows; 0 numbered; no collisions
+2) customer number — MCP 20261129171636 + canonical 20261129155000
+   SHA fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+   Postflight: seq present; format AIP-000001; anon+auth execute; no setval abuse
+3) tenant_modules — MCP 20261129171650 + canonical 20261129157000
+   SHA 8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603
+   Postflight: table+helpers; RLS; 0 seed rows; auth execute is_tenant_module_enabled; core helper revoked; anon no table select
+4) branding verify-only — MCP 20261129171708 + canonical 20261129158000
+   SHA 7c2168bae14b0ef96d826d4bffa56f2a9c7f1f6f38b24cb96f7913ff04e7df3a
+   Postflight: writes_enabled=false; upsert has gate; assert has module check; no client gate setter; no DDL mutation beyond verify
+
+================================================================
+B — PRODUCTION BRANDING (NOT APPLIED)
+================================================================
+Candidate revalidated SHA f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+Token required: YES_AGENT4_V16_PRODUCTION_BRANDING_FOUNDATION (+ separate DB gate / app writer YES)
+UI: branding panel maps writer-not-activated to honest save-blocked copy (no technical gate dump).
+
+================================================================
+C — SALES DELIVERY (CODE)
+================================================================
+- Removed module-flag-only nav grant (license snapshot mayOperateProgram required for commercial).
+- programId threaded from Core license into commercial panel access.
+- Messages UI uses /api/app/sales-partner/messages (TCM), never CSP API.
+- Commission UI presents Core qualification rules (no hardcoded rates; manual payout; no renewal).
+- Agent 1 owns fulfillment/license; no manual license creation.
+
+================================================================
+D — MM / PoA
+================================================================
+No reapply of installed Production MM/attribution schema.
+YES pack lists separate writer/storage/embed/attribution tokens.
+
+================================================================
+E — EMAIL / LEGAL
+================================================================
+Stripe vs Core ownership retained; invoice_receipt stripe-owned.
+Legal unresolved facts documented; drafts not published.
+
+================================================================
+F — PRODUCTION READY CHECK (V15 HEAD)
+================================================================
+aipify-platform Production READY dpl_8gojym6M44biZGxVMve2C7hKKcHL sha 528ece06a
+aipify-platform-iz5z Production READY dpl_2fPmsE8UnFjGorVmus6LztevUtid sha 528ece06a
+
+YES PACK: docs/platform/AGENT_4_V16_CONSOLIDATED_YES_PACK.text
+
+END
+Not E2E_VERIFIED. Not COMPLETE.

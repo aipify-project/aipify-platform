@@ -122,6 +122,10 @@ export type SalesPartnerCommercialLabels = {
   opsItemsReady: string;
   opsSurfaces: Record<string, string>;
   opsSurfaceBodies: Record<string, string>;
+  commissionPolicyTitle: string;
+  commissionNoHardcodedRates: string;
+  commissionLedgerWaiting: string;
+  commissionPolicyRules: Record<string, string>;
 };
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
@@ -316,6 +320,18 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       messages: t(`${NS}.ops.surfaceBodies.messages`),
       academy: t(`${NS}.ops.surfaceBodies.academy`),
       email_templates: t(`${NS}.ops.surfaceBodies.email_templates`),
+    },
+    commissionPolicyTitle: t(`${NS}.commission.policyTitle`),
+    commissionNoHardcodedRates: t(`${NS}.commission.noHardcodedRates`),
+    commissionLedgerWaiting: t(`${NS}.commission.ledgerWaiting`),
+    commissionPolicyRules: {
+      monthly_first: t(`${NS}.commission.rules.monthly_first`),
+      monthly_second: t(`${NS}.commission.rules.monthly_second`),
+      annual_first: t(`${NS}.commission.rules.annual_first`),
+      no_renewal: t(`${NS}.commission.rules.no_renewal`),
+      refund_reversal: t(`${NS}.commission.rules.refund_reversal`),
+      percent_blocked: t(`${NS}.commission.rules.percent_blocked`),
+      payout_manual: t(`${NS}.commission.rules.payout_manual`),
     },
   };
 }

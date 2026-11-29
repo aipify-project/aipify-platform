@@ -5,3 +5,6 @@ export { SalesPartnerOnboardingPanel } from "./SalesPartnerOnboardingPanel";
 export { SalesPartnerProductAdminPanel } from "./SalesPartnerProductAdminPanel";
 export { SalesPartnerCommercialDashboard } from "./SalesPartnerCommercialDashboard";
 export { SalesPartnerCommercialSurfacePanel } from "./SalesPartnerCommercialSurfacePanel";
+export { SalesPartnerCommercialMessagesPanel } from "./SalesPartnerCommercialMessagesPanel";
+export { SalesPartnerCommercialCommissionPanel } from "./SalesPartnerCommercialCommissionPanel";
+

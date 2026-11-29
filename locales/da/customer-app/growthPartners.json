@@ -727,6 +727,20 @@
         "academy": "Træning og hjælp til sælgerprogrammet.",
         "email_templates": "Produktsystembeskeder — Stripe ejer betalingskvitteringer."
       }
+    },
+    "commission": {
+      "policyTitle": "Provisionsregler fra Core",
+      "noHardcodedRates": "Beløb kommer fra Core-afregningsregistre — denne skærm opfinder ikke priser eller procenter.",
+      "ledgerWaiting": "Provisionsposter vises her, når Core har bekræftede salg for dit program.",
+      "rules": {
+        "monthly_first": "Månedsplaner: første bekræftede betaling registrerer afventende provision indtil anden betalte periode.",
+        "monthly_second": "Månedsplaner: provision optjenes efter anden bekræftede betalte periode.",
+        "annual_first": "Årlige og engangsplaner: provision optjenes ved første bekræftede betalte periode.",
+        "no_renewal": "Fornyelser giver aldrig ekstra provision.",
+        "refund_reversal": "Refusioner og chargebacks reverserer provision, mens historikken bevares.",
+        "percent_blocked": "Procentafregning forbliver blokeret, indtil Core aktiverer den.",
+        "payout_manual": "Udbetalinger er manuelle — aldrig automatisk bankoverførsel fra denne skærm."
+      }
     }
   }
 }

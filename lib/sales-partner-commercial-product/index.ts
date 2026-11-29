@@ -12,4 +12,5 @@ export * from "./attribution-persistence";
 export * from "./product-admin";
 export * from "./commercial-surfaces";
 export * from "./license-nav-access";
+export * from "./commission-policy";
 /** labels.ts stays a separate import — pulls Translator without bundling into node tests. */
