@@ -13,6 +13,17 @@ until owner YES for Stripe webhook_read + matching whsec_ destination secret
 and proven signed POST → HTTP 2xx → Core idempotent handling.
 
 ================================================================================
+MERGE / PRODUCTION LIVE (post-merge pin)
+================================================================================
+- PR: https://github.com/aipify-project/aipify-platform/pull/664 MERGED
+- merge SHA: 8b1c60528aee0d483517c198031560a252d9837a
+- head before merge: cd4acfa00fd8ab2595d6fea6066e15150630cfcb
+- Production aipify-platform: dpl_BhMXaKPftZssjnYrwf9ZpCN4k5Ho READY (app.aipify.ai)
+- Production aipify-platform-iz5z: dpl_AaGs1qsQRNAS1ZxjFJbkJtN1nu5u READY (aipify.ai)
+- Unsigned webhook probe POST app.aipify.ai/api/webhooks/stripe → HTTP fail-closed (not E2E proof)
+- Skill remains: CODE_READY/INTEGRATION_READY/LIVE(code) — NOT E2E_VERIFIED automatic payment
+
+================================================================================
 REPO / BRANCH
 ================================================================================
 - origin: https://github.com/aipify-project/aipify-platform.git
