@@ -37,6 +37,17 @@
     "emptyDescription": "Prueba otra categoría o abre Suscripción para ver tus servicios activos.",
     "salesGrowth": "Ventas y crecimiento",
     "addons": "Complementos",
-    "requiresProduct": "Requiere"
+    "requiresProduct": "Requiere",
+    "stateLifetime": "De por vida",
+    "manageProduct": "Administrar",
+    "taxExclusive": "Sin IVA",
+    "selectPlan": "Elegir plan",
+    "orderSummary": "Resumen del pedido",
+    "acceptTerms": "Acepto las condiciones de compra",
+    "termsLinkLabel": "Condiciones",
+    "continueToPayment": "Continuar al pago seguro",
+    "closePurchase": "Cerrar",
+    "purchaseDialogTitle": "Completar compra",
+    "noCommitment": "Sin permanencia. Cancela cuando quieras."
   }
 }

@@ -90,6 +90,12 @@ export type PlatformPortalLabels = {
     paymentActive: string;
     paymentPastDue: string;
     paymentTrialing: string;
+    todaysSales: string;
+    todaysNewCustomers: string;
+    defTodaysSales: string;
+    defTodaysNewCustomers: string;
+    openTodaysSales: string;
+    openTodaysNewCustomers: string;
     invoices: string;
     paymentProviders: string;
     accountingIntegration: string;

@@ -45,7 +45,11 @@ export {
   SALES_PARTNER_STARTER_STRIPE_BINDING,
   SALES_PARTNER_STARTER_LIVE_BINDING,
 } from "./stripe-retrieve";
-export { decidePaymentRecovery } from "./payment-recovery";
+export {
+  EMBEDDED_CHECKOUT_ACTIVATION,
+  isEmbeddedCheckoutLiveEnabled,
+} from "./embedded-checkout-contract";
+export { decidePaymentRecovery, DEFAULT_PAST_DUE_GRACE_DAYS } from "./payment-recovery";
 export {
   validatePlatformProductDraft,
   planPlatformStripeProductBind,

@@ -37,6 +37,17 @@
     "emptyDescription": "Try another category, or open Abonnement to review your active services.",
     "salesGrowth": "Sales & Growth",
     "addons": "Add-ons",
-    "requiresProduct": "Requires"
+    "requiresProduct": "Requires",
+    "stateLifetime": "Lifetime",
+    "manageProduct": "Manage",
+    "taxExclusive": "Excl. VAT",
+    "selectPlan": "Choose plan",
+    "orderSummary": "Order summary",
+    "acceptTerms": "I accept the terms of purchase",
+    "termsLinkLabel": "Terms",
+    "continueToPayment": "Continue to secure payment",
+    "closePurchase": "Close",
+    "purchaseDialogTitle": "Complete purchase",
+    "noCommitment": "No fixed-term commitment. Cancel anytime."
   }
 }

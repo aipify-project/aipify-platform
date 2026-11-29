@@ -96,7 +96,13 @@
       "openSupport": "Öppna support",
       "openCustomers": "Öppna kunder",
       "openAgreements": "Öppna avtal",
-      "openSkills": "Öppna färdigheter"
+      "openSkills": "Öppna färdigheter",
+      "todaysSales": "Dagens försäljning",
+      "todaysNewCustomers": "Nya kunder idag",
+      "defTodaysSales": "Bekräftade lyckade betalningar idag (brutto)",
+      "defTodaysNewCustomers": "Nya unika kundorganisationer idag",
+      "openTodaysSales": "Öppna ekonomiöversikt",
+      "openTodaysNewCustomers": "Öppna kundlista"
     },
     "foundation": {
       "loading": "Laddar…",
@@ -2205,7 +2211,9 @@
       "apiStatus": "API-status",
       "settlementStatus": "Avräkningsstatus",
       "currencies": "Valutor",
-      "countries": "Länder"
+      "countries": "Länder",
+      "saasCommercialWebhook": "SaaS kommersiell webhook",
+      "saasCommercialWebhookNote": "APP-fulfillment använder app.aipify.ai. Payment Providers kan fortfarande visa api.aipify.ai tills Core är samordnad — registrera inte dubbelt utan YES."
     },
     "statuses": {
       "operational": "I drift",

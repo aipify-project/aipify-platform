@@ -22,6 +22,10 @@ import {
   type PaymentProviderKey,
 } from "@/lib/payment-providers";
 import type { PaymentProviderCard as ProviderCardData, PaymentProviderLabels } from "@/lib/payment-providers";
+import {
+  AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_URL,
+  getSaasStripeWebhookAlignment,
+} from "@/lib/app-commerce/saas-stripe-webhook";
 
 type PaymentProviderCardProps = {
   card: ProviderCardData;
@@ -188,6 +192,19 @@ export function PaymentProviderCard({
               {copied ? labels.copied : labels.copyUrl}
             </button>
           </div>
+          {card.provider_key === "stripe" ? (
+            <div className="mt-3 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                {labels.fields.saasCommercialWebhook}
+              </p>
+              <code className="mt-1 block truncate text-xs text-neutral-800">
+                {AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_URL}
+              </code>
+              <p className="mt-1 text-xs leading-snug text-neutral-600">
+                {labels.fields.saasCommercialWebhookNote || getSaasStripeWebhookAlignment().note}
+              </p>
+            </div>
+          ) : null}
         </ProviderCardIntegration>
 
         <ProviderCardActions>

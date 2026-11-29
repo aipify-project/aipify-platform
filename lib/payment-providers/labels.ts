@@ -28,6 +28,8 @@ export function buildPaymentProviderLabels(t: Translator, namespace: "customerAp
       lastHealthCheck: t(`${p}.fields.lastHealthCheck`),
       setupStatus: t(`${p}.fields.setupStatus`),
       webhookUrl: t(`${p}.fields.webhookUrl`),
+      saasCommercialWebhook: t(`${p}.fields.saasCommercialWebhook`),
+      saasCommercialWebhookNote: t(`${p}.fields.saasCommercialWebhookNote`),
       webhookStatus: t(`${p}.fields.webhookStatus`),
       lastWebhook: t(`${p}.fields.lastWebhook`),
       enabled: t(`${p}.fields.enabled`),

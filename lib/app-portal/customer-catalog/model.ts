@@ -1,4 +1,8 @@
-import type { KompisProductAccessRead } from "@/lib/commercial-packages/portfolio-presentation";
+import type {
+  KompisProductAccessRead,
+  WorkspaceLicenseRead,
+} from "@/lib/commercial-packages/portfolio-presentation";
+import { renewalPresentation } from "@/lib/commercial-packages/portfolio-presentation";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import {
   parseDeclaredDependencies,
@@ -52,6 +56,8 @@ export type CatalogProduct = {
   description: string | null;
   imagePath: string | null;
   state: CatalogProductState;
+  /** True when authoritative workspace license is Lifetime for this product family. */
+  lifetime: boolean;
   /** Published prices only. Empty means the price is not published. */
   prices: CatalogPrice[];
   features: string[];
@@ -85,6 +91,8 @@ export type CustomerCatalogInput = {
   billingUnavailable: boolean;
   /** When false (default), purchase CTAs stay closed even if published prices exist. */
   commerceCheckoutEnabled?: boolean;
+  /** Authoritative workspace license for Lifetime presentation. */
+  license?: WorkspaceLicenseRead | null;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -227,11 +235,12 @@ function mergeOffer(
     ...product,
     categoryId: resolveStoreCategoryId({ productKey: product.id, category: row.category }),
     description: description ?? product.description,
-    imagePath: safeImage(row.image_path ?? row.imagePath, product.id),
+    imagePath: safeImage(row.image_path ?? row.imagePath, product.id) ?? product.imagePath,
     features: features.length > 0 ? features : product.features,
     prices: mergedPrices,
     dependsOnProductKeys: dependsOn.length > 0 ? dependsOn : product.dependsOnProductKeys,
     state: comingLater && product.state !== "active" ? "coming_later" : product.state,
+    lifetime: product.lifetime,
     checkoutEnabled: canPurchase,
   };
 }
@@ -256,6 +265,7 @@ function dynamicProduct(
     description: humanText(row.description),
     imagePath: safeImage(row.image_path ?? row.imagePath, id),
     state: comingLater ? "coming_later" : "not_licensed",
+    lifetime: false,
     prices,
     features: featuresFromRow(row),
     dependsOnProductKeys: parseDeclaredDependencies(row),
@@ -278,6 +288,13 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     const id = rowId(row);
     return id ? matchesFamily(id, "kompis_bedrift") : false;
   });
+  const workspaceLifetime =
+    renewalPresentation({
+      statusKey: input.license?.licenseStatus ?? null,
+      licenseStatus: input.license?.licenseStatus ?? null,
+      renewalDate: null,
+      planName: input.license?.planName ?? null,
+    }) === "lifetime";
 
   const webStateValue = webState(input.access);
   let web: CatalogProduct = {
@@ -292,6 +309,7 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     description: null,
     imagePath: KNOWN_IMAGES.website_kompis,
     state: webStateValue,
+    lifetime: webStateValue === "active" && workspaceLifetime,
     prices: [],
     features: [],
     dependsOnProductKeys: [],
@@ -313,6 +331,7 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     description: null,
     imagePath: KNOWN_IMAGES.kompis_bedrift,
     state: bedriftStateValue,
+    lifetime: false,
     prices: [],
     features: [],
     dependsOnProductKeys: [],
