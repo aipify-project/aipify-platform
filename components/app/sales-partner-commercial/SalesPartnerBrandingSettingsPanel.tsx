@@ -185,19 +185,41 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
         </label>
         <label className="text-sm">
           <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldPrimary}</span>
-          <input
-            className="mt-1 w-full rounded-xl border px-3 py-2"
-            value={primaryColor}
-            onChange={(e) => setPrimaryColor(e.target.value)}
-          />
+          <div className="mt-1 flex gap-2">
+            <input
+              type="color"
+              aria-label={labels.fieldPrimary}
+              className="h-10 w-12 cursor-pointer rounded-lg border bg-white p-1"
+              value={/^#[0-9A-Fa-f]{6}$/.test(primaryColor) ? primaryColor : "#7C3AED"}
+              onChange={(e) => setPrimaryColor(e.target.value.toUpperCase())}
+            />
+            <input
+              className="w-full rounded-xl border px-3 py-2 font-mono text-sm"
+              value={primaryColor}
+              onChange={(e) => setPrimaryColor(e.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
         </label>
         <label className="text-sm">
           <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldSecondary}</span>
-          <input
-            className="mt-1 w-full rounded-xl border px-3 py-2"
-            value={secondaryColor}
-            onChange={(e) => setSecondaryColor(e.target.value)}
-          />
+          <div className="mt-1 flex gap-2">
+            <input
+              type="color"
+              aria-label={labels.fieldSecondary}
+              className="h-10 w-12 cursor-pointer rounded-lg border bg-white p-1"
+              value={/^#[0-9A-Fa-f]{6}$/.test(secondaryColor) ? secondaryColor : "#6366F1"}
+              onChange={(e) => setSecondaryColor(e.target.value.toUpperCase())}
+            />
+            <input
+              className="w-full rounded-xl border px-3 py-2 font-mono text-sm"
+              value={secondaryColor}
+              onChange={(e) => setSecondaryColor(e.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </div>
         </label>
         <label className="text-sm md:col-span-2">
           <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldWebsite}</span>
@@ -281,7 +303,11 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
         </button>
       </div>
       {notice ? (
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+        <p
+          className="text-sm text-[color:var(--aipify-text-secondary)]"
+          role="status"
+          aria-live="polite"
+        >
           {notice}
         </p>
       ) : null}

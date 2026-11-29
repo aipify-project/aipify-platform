@@ -1,0 +1,61 @@
+AGENT 4 V19 — MARKETING MATERIALS ACTIVATION DECISION PACK
+Do not apply until each named token is received. Production schema already LIVE.
+
+================================================================
+ALREADY INSTALLED (do not reapply)
+================================================================
+ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+MM Core ledger: 20261129002137
+MM Storage ledger: 20261129002438
+Commercial GET: /api/app/sales-partner/materials (#649)
+Platform admin: /api/platform/sellers/materials (writes fail-closed)
+Seller UI: /app/sales-partner/materials
+Formats: 1080x1080, 1080x1350, 1080x1920, 1200x628, 1920x1080, 1500x500, 728x90, 300x250, 300x600 + custom
+Bucket: private marketing-materials · 25MiB · PNG/JPG/JPEG/WebP/GIF/PDF/PPT/PPTX
+Forbidden: SVG/HTML/executables · private objects as permanent embed · short-lived signed URL as embed
+
+================================================================
+ACTIVATION ORDER (exact tokens from V18 pack)
+================================================================
+1) YES_AGENT4_V18_MM_WRITES_ON
+   Scope: admin upsert/publish/withdraw flags only (Staging or Production named in YES)
+   Before: MARKETING_MATERIALS_WRITES_ACTIVATED / isMarketingMaterialsWritesActivated() = false
+   After: writers open for authorized admin; still no public bucket
+   Rollback: flag false + redeploy
+   Deps: schema/storage ledgers above
+
+2) YES_AGENT4_V18_MM_STORAGE_ON
+   Scope: private signed download/upload TTL path
+   Before: storage activation false
+   After: authorized short-lived download URLs only
+   Rollback: flag false; revoke policies if any were added
+   Deps: (1)
+
+3) YES_AGENT4_V18_MM_PUBLIC_EMBED_ON
+   Scope: stable public embed delivery for published banners only
+   Before: isMarketingMaterialsPublicEmbedActivated() = false
+   After: public embed for published materials; never private bucket listing
+   Rollback: flag false; revoke public policies
+   Risk: public object exposure if misconfigured
+   Deps: (1)+(2) recommended
+
+4) YES_AGENT4_V18_POA_ATTRIBUTION_PERSISTENCE_ON
+   Scope: aggregate Product of Aipify click persistence (no person/tenant IDs in URL)
+   Before: SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED = false
+   After: aggregate stats only
+   Rollback: flag false
+   Deps: none for link itself; persistence separate
+
+================================================================
+SECURITY PROOF REQUIRED BEFORE EACH YES
+================================================================
+- Tenant isolation: CSP materials ≠ tenant commercial materials
+- Authz: platform admin vs seller vs anon denial
+- MIME/signature validation · revocation · cache policy
+- Embed uses stable public URL only after (3); private downloads TTL only
+- No cross-tenant leakage in favorites/list/download
+
+================================================================
+NOT AUTHORIZED BY THIS PACK ALONE
+================================================================
+Upload/publish in Production · public bucket · email send · branding E2E writes
