@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { StatusGlyph } from "@/components/app/design/StatusGlyph";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
 
 export type AppIconActionCardTone = "purple" | "blue" | "lavender" | "slate" | "emerald" | "amber";
@@ -48,7 +49,7 @@ function IconCardBody({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium ring-1 ${TONE_CLASSES[statusTone]}`}
           >
-            <StatusDot tone={statusTone} />
+            <StatusGlyph tone={statusTone} />
             {statusLabel}
           </span>
         ) : null}
@@ -116,19 +117,3 @@ export function AppIconStatusCard(props: AppIconCardProps) {
   );
 }
 
-function StatusDot({ tone }: { tone: AppIconActionCardTone }) {
-  return (
-    <span
-      className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
-        tone === "emerald"
-          ? "bg-[var(--app-positive)]"
-          : tone === "amber"
-            ? "bg-[var(--app-pending)]"
-            : tone === "slate"
-              ? "bg-[var(--app-neutral)]"
-              : "bg-[var(--app-primary)]"
-      }`}
-      aria-hidden="true"
-    />
-  );
-}

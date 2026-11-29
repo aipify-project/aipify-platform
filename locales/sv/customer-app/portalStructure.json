@@ -1472,6 +1472,13 @@
             "customerItManaged": "Inbjudan registrerad för {email}. Referens {reference}.",
             "duplicate": "Denna installationsbegäran är redan registrerad. Referens {reference}."
           }
+        },
+        "supportModeDescriptions": {
+          "selfService": "Du slutför stegen, testar och aktiverar.",
+          "guided": "Aipify vägleder dig steg för steg.",
+          "aipifyManaged": "Aipify sätter upp anslutningen åt dig.",
+          "partnerManaged": "Din tillväxtpartner sköter installationen.",
+          "customerItManaged": "Skicka en tidsbegränsad inbjudan till din IT-leverantör."
         }
       }
     },

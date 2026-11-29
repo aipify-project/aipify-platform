@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { KompisWorkspaceMascot } from "@/components/app/design/KompisWorkspaceMascot";
 import type { AppIconActionCardTone } from "@/components/app/design/AppIconActionCard";
+import { StatusGlyph } from "@/components/app/design/StatusGlyph";
 
 const STATUS_TONE: Record<AppIconActionCardTone, string> = {
   purple: "bg-[#F3EDFF] text-[#5538D3] ring-[#D3C7FF]",
@@ -56,7 +57,7 @@ export function AppWorkspaceHero({
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ring-1 ${STATUS_TONE[status.tone ?? "slate"]}`}
                 >
-                  <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+                  <StatusGlyph tone={status.tone ?? "slate"} />
                   {status.label}
                 </span>
               ) : null}

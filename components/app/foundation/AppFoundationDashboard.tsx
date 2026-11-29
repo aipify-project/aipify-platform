@@ -87,6 +87,7 @@ export type AppFoundationDashboardProps = {
   kompisBedriftAvailable: boolean | null;
   planLabel: string | null;
   licenseStatusLabel: string | null;
+  licenseStatusTone?: "emerald" | "amber" | "slate";
   attentionItems: FoundationAttentionItem[];
   helpHref: string;
 };
@@ -117,6 +118,7 @@ export function AppFoundationDashboard({
   kompisBedriftAvailable,
   planLabel,
   licenseStatusLabel,
+  licenseStatusTone = "slate",
   attentionItems,
   helpHref,
 }: AppFoundationDashboardProps) {
@@ -166,7 +168,7 @@ export function AppFoundationDashboard({
           contextLabel={contextBits.join(" · ")}
           status={
             licenseStatusLabel
-              ? { label: licenseStatusLabel, tone: "slate" }
+              ? { label: licenseStatusLabel, tone: licenseStatusTone }
               : { label: labels.statusReady, tone: "emerald" }
           }
         />

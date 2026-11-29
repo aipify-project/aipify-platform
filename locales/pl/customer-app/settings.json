@@ -1249,7 +1249,10 @@
       "extraWebsitesDiscount": "50% zniżki",
       "extraWebsitesManage": "Zarządzaj stronami",
       "extraWebsitesCheckoutUnavailable": "Zamawianie dodatkowych stron będzie dostępne, gdy płatność organizacji będzie gotowa.",
-      "extraWebsitesOrder": "Zamów konfigurację"
+      "extraWebsitesOrder": "Zamów konfigurację",
+      "extraWebsitesAddLine": "Dodaj kolejną stronę",
+      "extraWebsitesRemoveLine": "Usuń tę stronę",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

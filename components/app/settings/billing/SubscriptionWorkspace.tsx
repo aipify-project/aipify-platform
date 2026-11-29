@@ -423,6 +423,9 @@ export function SubscriptionWorkspace({
                   manageSitesHref: "/app/website-kompis",
                   checkoutUnavailable: portfolio.extraWebsitesCheckoutUnavailable,
                   orderSetup: portfolio.extraWebsitesOrder,
+                  addLine: portfolio.extraWebsitesAddLine,
+                  removeLine: portfolio.extraWebsitesRemoveLine,
+                  urlPlaceholder: portfolio.extraWebsitesUrlPlaceholder,
                 }}
               />
               <section className={AppLayoutClasses.card}>

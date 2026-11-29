@@ -279,7 +279,10 @@
       "extraWebsitesDiscount": "50% de descuento",
       "extraWebsitesManage": "Administrar sitios web",
       "extraWebsitesCheckoutUnavailable": "El pedido de sitios adicionales se abrirá cuando el pago de la organización esté listo.",
-      "extraWebsitesOrder": "Solicitar configuración"
+      "extraWebsitesOrder": "Solicitar configuración",
+      "extraWebsitesAddLine": "Añadir otro sitio web",
+      "extraWebsitesRemoveLine": "Quitar este sitio web",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com"
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",

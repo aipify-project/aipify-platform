@@ -893,7 +893,10 @@
       "extraWebsitesDiscount": "50% discount",
       "extraWebsitesManage": "Manage websites",
       "extraWebsitesCheckoutUnavailable": "Ordering extra websites opens when your organization’s checkout is ready.",
-      "extraWebsitesOrder": "Order setup"
+      "extraWebsitesOrder": "Order setup",
+      "extraWebsitesAddLine": "Add another website",
+      "extraWebsitesRemoveLine": "Remove this website",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

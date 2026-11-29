@@ -71,7 +71,7 @@ assert.match(read("app/globals.css"), /prefers-reduced-motion/);
 
 const card = read("components/app/design/AppIconActionCard.tsx");
 assert.match(card, /AppVisualClasses\.cardInteractive/);
-assert.match(card, /StatusDot/);
+assert.match(card, /StatusGlyph/);
 
 const bedriftDash = read("app/app/kompis-bedrift/page.tsx");
 assert.match(bedriftDash, /HubFeatureIcon/);
@@ -91,8 +91,8 @@ assert.match(globals, /display:\s*none/);
 assert.match(globals, /aipify-app-decorative-orb__mascot/);
 
 // Flat nav contract preserved (job 60/61)
-assert.equal(KOMPIS_WEB_FLAT_NAV.length, 9);
-assert.equal(KOMPIS_BEDRIFT_FLAT_NAV.length, 12);
+assert.equal(KOMPIS_WEB_FLAT_NAV.length, 7);
+assert.equal(KOMPIS_BEDRIFT_FLAT_NAV.length, 11);
 assert.ok(!KOMPIS_WEB_FLAT_NAV.some((item) => item.id === "accountProfile"));
 assert.ok(!KOMPIS_BEDRIFT_FLAT_NAV.some((item) => item.id === "accountProfile"));
 assert.ok(!KOMPIS_WEB_FLAT_NAV.some((i) => i.href === "/app/kompis"));

@@ -119,6 +119,13 @@ export function installationWizardMessageKeys() {
       partner_managed: `${BASE}.supportModes.partnerManaged`,
       customer_it_managed: `${BASE}.supportModes.customerItManaged`,
     } satisfies Record<InstallationSupportMode, string>,
+    supportModeDescriptions: {
+      self_service: `${BASE}.supportModeDescriptions.selfService`,
+      guided: `${BASE}.supportModeDescriptions.guided`,
+      aipify_managed: `${BASE}.supportModeDescriptions.aipifyManaged`,
+      partner_managed: `${BASE}.supportModeDescriptions.partnerManaged`,
+      customer_it_managed: `${BASE}.supportModeDescriptions.customerItManaged`,
+    } satisfies Record<InstallationSupportMode, string>,
     states: {
       not_started: `${BASE}.states.notStarted`,
       support_selection: `${BASE}.states.supportSelection`,
@@ -152,6 +159,7 @@ export type InstallationWizardLabels = {
   estimatedTime: (minutes: number) => string;
   responsibleParty: (party: string) => string;
   supportModeLabel: (mode: InstallationSupportMode) => string;
+  supportModeDescription: (mode: InstallationSupportMode) => string;
   stateLabel: (state: InstallationWizardState) => string;
   continueLater: string;
   primaryContinue: string;
@@ -252,6 +260,7 @@ export function buildInstallationWizardLabels(
   Object.values(keys.installPrimaryActions).forEach(put);
   Object.values(keys.waitingByParty).forEach(put);
   Object.values(keys.supportModes).forEach(put);
+  Object.values(keys.supportModeDescriptions).forEach(put);
   Object.values(keys.states).forEach(put);
 
   return {
@@ -262,6 +271,7 @@ export function buildInstallationWizardLabels(
       t(keys.estimatedTime).replace("{minutes}", String(minutes)),
     responsibleParty: (party) => t(`${BASE}.responsibleParties.${party}`) || party,
     supportModeLabel: (mode) => t(keys.supportModes[mode]),
+    supportModeDescription: (mode) => t(keys.supportModeDescriptions[mode]),
     stateLabel: (state) => t(keys.states[state]),
     continueLater: t(keys.continueLater),
     primaryContinue: t(keys.primaryContinue),

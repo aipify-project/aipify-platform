@@ -106,6 +106,8 @@ export default async function RegisterPage() {
             fair: t("auth.wizard.passwordStrength.fair"),
             good: t("auth.wizard.passwordStrength.good"),
             strong: t("auth.wizard.passwordStrength.strong"),
+            match: t("auth.wizard.passwordStrength.match"),
+            mismatch: t("auth.wizard.passwordStrength.mismatch"),
           },
           packages,
           languages,

@@ -28,6 +28,8 @@ import {
   buildClientAuthCallbackRedirectUrl,
 } from "@/lib/auth/auth-redirect-urls";
 import { createClient } from "@/lib/supabase/client";
+import { PasswordMatchHint } from "@/components/auth/PasswordMatchHint";
+import { passwordsConfirmReady } from "@/lib/auth/password-confirm";
 
 const TOTAL_STEPS = 5;
 
@@ -481,7 +483,19 @@ export default function RegistrationWizard({ labels }: RegistrationWizardProps) 
           <div>
             <label htmlFor="confirmPassword" className={labelClass}>{labels.fields.confirmPassword}</label>
             <input id="confirmPassword" type="password" autoComplete="new-password" value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)} className={inputClass} required />
+              onChange={(e) => setConfirmPassword(e.target.value)} className={`${inputClass} ${
+                confirmPassword && password !== confirmPassword
+                  ? "border-rose-300 focus:border-rose-400 focus:ring-rose-100"
+                  : confirmPassword && password === confirmPassword
+                    ? "border-emerald-300 focus:border-emerald-400 focus:ring-emerald-100"
+                    : ""
+              }`} required />
+            <PasswordMatchHint
+              password={password}
+              confirmPassword={confirmPassword}
+              matchLabel={labels.passwordStrength.match}
+              mismatchLabel={labels.passwordStrength.mismatch}
+            />
           </div>
         </div>
       )}
@@ -712,7 +726,13 @@ export default function RegistrationWizard({ labels }: RegistrationWizardProps) 
         ) : (
           <div />
         )}
-        <button type="submit" disabled={loading || Boolean(success)}
+        <button
+          type="submit"
+          disabled={
+            loading ||
+            Boolean(success) ||
+            (draft.step === 1 && !passwordsConfirmReady(password, confirmPassword))
+          }
           className="rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:from-blue-700 hover:to-violet-700 disabled:cursor-not-allowed disabled:opacity-60">
           {draft.step === TOTAL_STEPS ? labels.createWorkspace : labels.continue}
         </button>

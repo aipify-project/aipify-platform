@@ -7476,6 +7476,13 @@
             "customerItManaged": "Запрошення зареєстровано для {email}. Номер {reference}.",
             "duplicate": "Цей запит на налаштування вже зареєстровано. Номер {reference}."
           }
+        },
+        "supportModeDescriptions": {
+          "selfService": "Ви виконуєте кроки, перевірку та активацію.",
+          "guided": "Aipify веде вас крок за кроком.",
+          "aipifyManaged": "Aipify налаштовує з’єднання для вас.",
+          "partnerManaged": "Ваш партнер із зростання виконує налаштування.",
+          "customerItManaged": "Надішліть обмежене за часом запрошення ІТ-постачальнику."
         }
       }
     },

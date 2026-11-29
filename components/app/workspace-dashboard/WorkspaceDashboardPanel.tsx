@@ -14,7 +14,11 @@ import {
   ticketCountsArePartial,
   workspaceModulesAreEmpty,
 } from "@/lib/app-workspace-dashboard/presentation";
-import { mapTicketStatusLabelKey } from "@/lib/app-workspace-dashboard/ticket-summary";
+import {
+  mapTicketStatusLabelKey,
+  ticketStatusVisual,
+} from "@/lib/app-workspace-dashboard/ticket-summary";
+import { StatusGlyph } from "@/components/app/design/StatusGlyph";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
 import { formatPlatformDateTimeClock } from "@/lib/platform-presentation-quality";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
@@ -36,13 +40,32 @@ function MetricIcon({ path }: { path: string }) {
 function KpiTile({
   label,
   value,
+  iconPath,
+  tone = "slate",
 }: {
   label: string;
   value: string;
+  iconPath: string;
+  tone?: "emerald" | "amber" | "sky" | "purple" | "slate";
 }) {
+  const toneClass =
+    tone === "emerald"
+      ? "text-emerald-700 bg-emerald-50 ring-emerald-200"
+      : tone === "amber"
+        ? "text-amber-800 bg-amber-50 ring-amber-200"
+        : tone === "sky"
+          ? "text-sky-800 bg-sky-50 ring-sky-200"
+          : tone === "purple"
+            ? "text-[#5538D3] bg-[#F3EDFF] ring-[#D3C7FF]"
+            : "text-slate-600 bg-slate-50 ring-slate-200";
   return (
     <div className={AppVisualClasses.card}>
-      <p className="text-sm text-[var(--app-text-muted)]">{label}</p>
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-sm text-[var(--app-text-muted)]">{label}</p>
+        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ring-1 ${toneClass}`}>
+          <MetricIcon path={iconPath} />
+        </span>
+      </div>
       <p className="mt-2 text-3xl font-semibold tracking-tight text-[var(--app-text)]">{value}</p>
     </div>
   );
@@ -135,7 +158,7 @@ export function WorkspaceDashboardPanel({
           contextLabel={contextBits.join(" · ")}
           status={
             bundle.licenseStatusLabel
-              ? { label: bundle.licenseStatusLabel, tone: "slate" }
+              ? { label: bundle.licenseStatusLabel, tone: bundle.licenseStatusTone }
               : undefined
           }
         />
@@ -149,15 +172,29 @@ export function WorkspaceDashboardPanel({
             {labels.summaryTitle}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <KpiTile label={labels.activeModules} value={String(bundle.activeModuleCount)} />
-            <KpiTile label={labels.setupModules} value={String(bundle.setupModuleCount)} />
+            <KpiTile
+              label={labels.activeModules}
+              value={String(bundle.activeModuleCount)}
+              tone="emerald"
+              iconPath="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+            <KpiTile
+              label={labels.setupModules}
+              value={String(bundle.setupModuleCount)}
+              tone="amber"
+              iconPath="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"
+            />
             <KpiTile
               label={labels.openTickets}
               value={displayCount(bundle.tickets.counts.open, labels.notAvailable)}
+              tone="sky"
+              iconPath="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 011.037-.443 48.282 48.282 0 005.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"
             />
             <KpiTile
               label={labels.subscriptionStatus}
               value={bundle.licenseStatusLabel || labels.notAvailable}
+              tone={bundle.licenseStatusTone === "emerald" ? "emerald" : bundle.licenseStatusTone === "amber" ? "amber" : "purple"}
+              iconPath="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
             />
           </div>
           {ticketsPartial ? (
@@ -286,18 +323,26 @@ export function WorkspaceDashboardPanel({
                 <KpiTile
                   label={labels.ticketOpen}
                   value={displayCount(bundle.tickets.counts.open, labels.notAvailable)}
+                  tone="sky"
+                  iconPath="M2.25 12.76c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 011.037-.443 48.282 48.282 0 005.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"
                 />
                 <KpiTile
                   label={labels.ticketWaitingAipify}
                   value={displayCount(bundle.tickets.counts.waitingAipify, labels.notAvailable)}
+                  tone="amber"
+                  iconPath="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
                 <KpiTile
                   label={labels.ticketWaitingCustomer}
                   value={displayCount(bundle.tickets.counts.waitingCustomer, labels.notAvailable)}
+                  tone="amber"
+                  iconPath="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
                 <KpiTile
                   label={labels.ticketResolved}
                   value={displayCount(bundle.tickets.counts.resolved, labels.notAvailable)}
+                  tone="emerald"
+                  iconPath="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                 />
               </div>
               {ticketsPartial ? (
@@ -321,7 +366,21 @@ export function WorkspaceDashboardPanel({
                   <p className="text-sm text-[var(--app-text-muted)]">{labels.noRecentTickets}</p>
                 ) : (
                   <ul className="space-y-2">
-                    {bundle.tickets.recent.map((ticket) => (
+                    {bundle.tickets.recent.map((ticket) => {
+                      const visual = ticketStatusVisual(ticket.status);
+                      const statusToneClass =
+                        visual.tone === "emerald"
+                          ? "text-emerald-800 bg-emerald-50 ring-emerald-200"
+                          : visual.tone === "amber"
+                            ? "text-amber-900 bg-amber-50 ring-amber-200"
+                            : visual.tone === "sky"
+                              ? "text-sky-900 bg-sky-50 ring-sky-200"
+                              : visual.tone === "rose"
+                                ? "text-rose-800 bg-rose-50 ring-rose-200"
+                                : "text-slate-700 bg-slate-50 ring-slate-200";
+                      const glyphTone =
+                        visual.tone === "sky" || visual.tone === "rose" ? "slate" : visual.tone;
+                      return (
                       <li key={ticket.id}>
                         <Link
                           href={ticket.href}
@@ -331,7 +390,10 @@ export function WorkspaceDashboardPanel({
                             <span className="block truncate text-sm font-medium text-[var(--app-text)]">
                               {ticket.reference} · {ticket.title}
                             </span>
-                            <span className="text-xs text-[var(--app-text-muted)]">
+                            <span
+                              className={`mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium ring-1 ${statusToneClass}`}
+                            >
+                              <StatusGlyph tone={glyphTone} className="h-3 w-3" />
                               {ticketStatusLabel(labels, ticket.status)}
                             </span>
                           </span>
@@ -344,7 +406,8 @@ export function WorkspaceDashboardPanel({
                           </span>
                         </Link>
                       </li>
-                    ))}
+                    );
+                    })}
                   </ul>
                 )}
               </div>
@@ -366,18 +429,26 @@ export function WorkspaceDashboardPanel({
               <KpiTile
                 label={labels.partnerSales}
                 value={displayCount(bundle.partner.kpis.registeredSales, labels.notAvailable)}
+                tone="purple"
+                iconPath="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"
               />
               <KpiTile
                 label={labels.partnerPending}
                 value={displayCount(bundle.partner.kpis.pendingCommission, labels.notAvailable)}
+                tone="amber"
+                iconPath="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
               />
               <KpiTile
                 label={labels.partnerEarned}
                 value={displayCount(bundle.partner.kpis.earnedCommission, labels.notAvailable)}
+                tone="emerald"
+                iconPath="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
               />
               <KpiTile
                 label={labels.partnerPayable}
                 value={displayCount(bundle.partner.kpis.payableCommission, labels.notAvailable)}
+                tone="sky"
+                iconPath="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
               />
             </div>
             {bundle.partner.partnerHref ? (

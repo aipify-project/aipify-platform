@@ -4,6 +4,7 @@ import {
   buildWorkspaceDashboardLabels,
   loadWorkspaceDashboardBundle,
   presentWorkspaceLicenseStatusLabel,
+  workspaceLicenseStatusTone,
   type WorkspaceDashboardBundle,
 } from "@/lib/app-workspace-dashboard";
 import { loadAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability";
@@ -21,6 +22,7 @@ function emptyForbiddenBundle(): WorkspaceDashboardBundle {
     organizationName: null,
     planLabel: null,
     licenseStatusLabel: null,
+    licenseStatusTone: "slate",
     generatedAt: new Date().toISOString(),
     modules: [],
     activeModuleCount: 0,
@@ -92,12 +94,14 @@ export default async function AppWorkspaceDashboardPage() {
         let organizationName: string | null = null;
         let planLabel: string | null = null;
         let licenseStatusLabel: string | null = null;
+        let licenseStatusTone: WorkspaceDashboardBundle["licenseStatusTone"] = "slate";
         let webNeedsSetup = false;
 
         if (context.state === "ready") {
           organizationName = context.workspace_name ?? context.licensed_to ?? null;
           planLabel = context.plan_name ?? null;
           licenseStatusLabel = presentWorkspaceLicenseStatusLabel(context.license_status, t);
+          licenseStatusTone = workspaceLicenseStatusTone(context.license_status);
           try {
             const webAvailable = await loadWebsiteKompisEntitlementForAppTenant(
               supabase,
@@ -125,6 +129,7 @@ export default async function AppWorkspaceDashboardPage() {
           organizationName,
           planLabel,
           licenseStatusLabel,
+          licenseStatusTone,
           webNeedsSetup,
         });
       }

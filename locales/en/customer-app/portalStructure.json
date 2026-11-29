@@ -7281,6 +7281,13 @@
             "customerItManaged": "Invitation registered for {email}. Reference {reference}.",
             "duplicate": "This setup request is already registered. Reference {reference}."
           }
+        },
+        "supportModeDescriptions": {
+          "selfService": "You complete the steps, test, and activate.",
+          "guided": "Aipify guides you step by step.",
+          "aipifyManaged": "Aipify sets up the connection for you.",
+          "partnerManaged": "Your Growth Partner handles setup.",
+          "customerItManaged": "Send a time-limited invitation to your IT provider."
         }
       }
     },

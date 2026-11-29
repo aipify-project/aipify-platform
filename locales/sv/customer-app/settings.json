@@ -1357,7 +1357,10 @@
       "extraWebsitesDiscount": "50 % rabatt",
       "extraWebsitesManage": "Hantera webbplatser",
       "extraWebsitesCheckoutUnavailable": "Beställning av extra webbplatser öppnas när organisationens kassa är klar.",
-      "extraWebsitesOrder": "Beställ installation"
+      "extraWebsitesOrder": "Beställ installation",
+      "extraWebsitesAddLine": "Lägg till en webbplats till",
+      "extraWebsitesRemoveLine": "Ta bort den här webbplatsen",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com"
     },
     "pricingPhilosophy": {
       "title": "Prissättningsfilosofi",

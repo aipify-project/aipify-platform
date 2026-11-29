@@ -15,6 +15,7 @@ export function getResetPasswordFormLabels(t: AuthTranslator) {
     linkExpired: t("auth.resetPassword.errors.linkExpired"),
     linkInvalid: t("auth.resetPassword.errors.linkInvalid"),
     callbackFailed: t("auth.resetPassword.errors.callbackFailed"),
+    passwordMatch: t("auth.wizard.passwordStrength.match"),
     passwordMismatch: t("auth.errors.passwordMismatch"),
     passwordTooShort: t("auth.errors.passwordTooShort"),
     requiredFields: t("auth.errors.requiredFields"),

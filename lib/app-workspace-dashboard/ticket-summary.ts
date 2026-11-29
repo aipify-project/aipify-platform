@@ -136,6 +136,27 @@ export function buildWorkspaceTicketSummary(input: {
   };
 }
 
+export function ticketStatusVisual(
+  status: SupportRequestStatus | "unknown"
+): { tone: "emerald" | "amber" | "sky" | "rose" | "slate" } {
+  switch (status) {
+    case "resolved":
+      return { tone: "emerald" };
+    case "waiting_for_aipify":
+    case "waiting_for_customer":
+      return { tone: "amber" };
+    case "open":
+    case "in_review":
+    case "reopened":
+      return { tone: "sky" };
+    case "closed":
+    case "archived":
+      return { tone: "rose" };
+    default:
+      return { tone: "slate" };
+  }
+}
+
 export function mapTicketStatusLabelKey(
   status: SupportRequestStatus | "unknown"
 ): string {
