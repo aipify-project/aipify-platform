@@ -8090,6 +8090,21 @@
       "archive": "Archive",
       "remove": "Remove",
       "markRead": "Mark as read"
+    },
+    "panel": {
+      "title": "Messages",
+      "subtitle": "Messages with authorised sellers in your programme.",
+      "emptyTitle": "No messages yet",
+      "emptyBody": "When you send or receive a message, it appears here.",
+      "loadError": "Messages could not be loaded. Try again.",
+      "retry": "Try again",
+      "unreadBadge": "Unread",
+      "composePlaceholder": "Write a message",
+      "send": "Send",
+      "sending": "Sending",
+      "recordedHint": "Saved in Aipify. Recorded is not the same as delivered or read.",
+      "noProgram": "No active programme is available for messaging.",
+      "licensePending": "Messaging opens after the commercial licence is active for this organisation."
     }
   }
 }

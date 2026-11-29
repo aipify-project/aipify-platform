@@ -8101,6 +8101,21 @@
       "archive": "Arkiver",
       "remove": "Fjern",
       "markRead": "Marker som læst"
+    },
+    "panel": {
+      "title": "Beskeder",
+      "subtitle": "Beskeder med autoriserede sælgere i dit program.",
+      "emptyTitle": "Ingen beskeder endnu",
+      "emptyBody": "Når du sender eller modtager en besked, vises den her.",
+      "loadError": "Beskederne kunne ikke indlæses. Prøv igen.",
+      "retry": "Prøv igen",
+      "unreadBadge": "Ulæst",
+      "composePlaceholder": "Skriv en besked",
+      "send": "Send",
+      "sending": "Sender",
+      "recordedHint": "Gemt i Aipify. Registreret er ikke det samme som leveret eller læst.",
+      "noProgram": "Intet aktivt program er tilgængeligt til beskeder.",
+      "licensePending": "Beskeder åbnes, når den kommercielle licens er aktiv for organisationen."
     }
   }
 }
