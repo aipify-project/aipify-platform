@@ -90,3 +90,66 @@ export async function listTenantSellerMessages(
     messages: Array.isArray(row.messages) ? row.messages : [],
   };
 }
+
+export async function markTenantSellerMessageRead(
+  supabase: RpcClient,
+  messageId: string,
+): Promise<{ ok: true; delivery_status: string } | { ok: false; error: TenantSellerMessagesCoreDenial | string }> {
+  if (!isTenantSellerMessagesCoreApplied()) {
+    return { ok: false, error: "core_not_applied" };
+  }
+  const { data, error } = await supabase.rpc("tcm_mark_program_message_read", {
+    p_message_id: messageId,
+  });
+  if (error) return { ok: false, error: "rpc_error" };
+  const row = asRecord(data);
+  if (!row || row.found !== true) {
+    return { ok: false, error: typeof row?.error === "string" ? row.error : "forbidden" };
+  }
+  return {
+    ok: true,
+    delivery_status: typeof row.delivery_status === "string" ? row.delivery_status : "unknown",
+  };
+}
+
+export async function setTenantSellerMessageFolder(
+  supabase: RpcClient,
+  input: { messageIds: string[]; folder: string },
+): Promise<{ ok: true; updated: number } | { ok: false; error: TenantSellerMessagesCoreDenial | string }> {
+  if (!isTenantSellerMessagesCoreApplied()) {
+    return { ok: false, error: "core_not_applied" };
+  }
+  const folder = parseTenantSellerMessageFolder(input.folder);
+  if (!folder) return { ok: false, error: "invalid_folder" };
+  const { data, error } = await supabase.rpc("tcm_set_program_message_folder", {
+    p_message_ids: input.messageIds,
+    p_folder: folder,
+  });
+  if (error) return { ok: false, error: "rpc_error" };
+  const row = asRecord(data);
+  if (!row || row.found !== true) {
+    return { ok: false, error: typeof row?.error === "string" ? row.error : "forbidden" };
+  }
+  return { ok: true, updated: typeof row.updated === "number" ? row.updated : 0 };
+}
+
+export async function unreadTenantSellerMessageCount(
+  supabase: RpcClient,
+  programId: string,
+): Promise<{ ok: true; unread_count: number } | { ok: false; error: TenantSellerMessagesCoreDenial | string }> {
+  if (!isTenantSellerMessagesCoreApplied()) {
+    return { ok: false, error: "core_not_applied" };
+  }
+  const { data, error } = await supabase.rpc("tcm_program_message_unread_count", {
+    p_program_id: programId,
+  });
+  if (error) return { ok: false, error: "rpc_error" };
+  const row = asRecord(data);
+  if (!row || row.found !== true) {
+    return { ok: false, error: typeof row?.error === "string" ? row.error : "forbidden" };
+  }
+  if (typeof row.unread_count !== "number") {
+    return { ok: false, error: "rpc_error" };
+  }
+  return { ok: true, unread_count: row.unread_count };
+}

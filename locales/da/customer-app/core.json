@@ -8071,5 +8071,30 @@
       "unassignedCatalogNote": "Pakkerne nedenfor er planlagte tilbud. De er ikke aktiveret for dette arbejdsområde.",
       "notAPurchase": "Denne side ændrer ikke planen, kvoten eller en betaling."
     }
+  },
+  "tenantSellerMessages": {
+    "errors": {
+      "unavailable": "Beskeder er ikke tilgængelige endnu. Intet blev sendt.",
+      "unauthorized": "Log ind for at fortsætte.",
+      "forbidden": "Du har ikke adgang til denne samtale.",
+      "invalid": "Anmodningen kunne ikke gennemføres.",
+      "emptyBody": "Skriv en besked, før du sender.",
+      "singleSeller": "Send til én autoriseret sælger ad gangen.",
+      "programRequired": "Vælg et program først.",
+      "massSend": "Masseudsendelse er ikke tilgængelig.",
+      "notFound": "Beskeden blev ikke fundet."
+    },
+    "delivery": {
+      "recorded": "Registreret",
+      "delivered": "Leveret",
+      "read": "Læst",
+      "unknown": "Ukendt status"
+    },
+    "folders": {
+      "inbox": "Indbakke",
+      "sent": "Sendt",
+      "archive": "Arkiv",
+      "trash": "Fjernet"
+    }
   }
 }

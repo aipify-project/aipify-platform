@@ -1775,5 +1775,30 @@
       "unassignedCatalogNote": "Pakiety poniżej to planowane oferty. Nie są aktywowane dla tego obszaru roboczego.",
       "notAPurchase": "Ta strona nie zmienia planu, limitu ani płatności."
     }
+  },
+  "tenantSellerMessages": {
+    "errors": {
+      "unavailable": "Wiadomości nie są jeszcze dostępne. Nic nie zostało wysłane.",
+      "unauthorized": "Zaloguj się, aby kontynuować.",
+      "forbidden": "Nie masz dostępu do tej rozmowy.",
+      "invalid": "Nie można ukończyć tego żądania.",
+      "emptyBody": "Napisz wiadomość przed wysłaniem.",
+      "singleSeller": "Wysyłaj do jednego uprawnionego sprzedawcy na raz.",
+      "programRequired": "Najpierw wybierz program.",
+      "massSend": "Masowa wysyłka nie jest dostępna.",
+      "notFound": "Nie znaleziono tej wiadomości."
+    },
+    "delivery": {
+      "recorded": "Zarejestrowano",
+      "delivered": "Dostarczono",
+      "read": "Przeczytano",
+      "unknown": "Status nieznany"
+    },
+    "folders": {
+      "inbox": "Odebrane",
+      "sent": "Wysłane",
+      "archive": "Archiwum",
+      "trash": "Usunięte"
+    }
   }
 }

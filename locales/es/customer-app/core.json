@@ -1019,5 +1019,30 @@
         "es": "Español"
       }
     }
+  },
+  "tenantSellerMessages": {
+    "errors": {
+      "unavailable": "Los mensajes aún no están disponibles. No se envió nada.",
+      "unauthorized": "Inicie sesión para continuar.",
+      "forbidden": "No tiene acceso a esta conversación.",
+      "invalid": "No se pudo completar la solicitud.",
+      "emptyBody": "Escriba un mensaje antes de enviar.",
+      "singleSeller": "Envíe a un vendedor autorizado a la vez.",
+      "programRequired": "Seleccione un programa primero.",
+      "massSend": "El envío masivo no está disponible.",
+      "notFound": "No se encontró ese mensaje."
+    },
+    "delivery": {
+      "recorded": "Registrado",
+      "delivered": "Entregado",
+      "read": "Leído",
+      "unknown": "Estado desconocido"
+    },
+    "folders": {
+      "inbox": "Bandeja de entrada",
+      "sent": "Enviados",
+      "archive": "Archivo",
+      "trash": "Eliminados"
+    }
   }
 }

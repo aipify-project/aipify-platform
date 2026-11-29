@@ -8071,5 +8071,30 @@
       "unassignedCatalogNote": "Paketen nedan är planerade erbjudanden. De är inte aktiverade för den här arbetsytan.",
       "notAPurchase": "Den här sidan ändrar inte planen, kvoten eller en betalning."
     }
+  },
+  "tenantSellerMessages": {
+    "errors": {
+      "unavailable": "Meddelanden är inte tillgängliga ännu. Inget skickades.",
+      "unauthorized": "Logga in för att fortsätta.",
+      "forbidden": "Du har inte åtkomst till den här konversationen.",
+      "invalid": "Begäran kunde inte slutföras.",
+      "emptyBody": "Skriv ett meddelande innan du skickar.",
+      "singleSeller": "Skicka till en behörig säljare i taget.",
+      "programRequired": "Välj ett program först.",
+      "massSend": "Massutskick är inte tillgängligt.",
+      "notFound": "Meddelandet hittades inte."
+    },
+    "delivery": {
+      "recorded": "Registrerat",
+      "delivered": "Levererat",
+      "read": "Läst",
+      "unknown": "Okänd status"
+    },
+    "folders": {
+      "inbox": "Inkorg",
+      "sent": "Skickat",
+      "archive": "Arkiv",
+      "trash": "Borttaget"
+    }
   }
 }
