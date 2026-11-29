@@ -52,6 +52,7 @@ export type PortfolioLabels = {
   noChange: string;
   limitUnavailable: string;
   capacityEmpty: string;
+  salesPartnerSellers: string;
   usageEmpty: string;
   addonsEmpty: string;
   addonsSection: string;
@@ -144,6 +145,7 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     noChange: t(`${NS}.noChange`),
     limitUnavailable: t(`${NS}.limitUnavailable`),
     capacityEmpty: t(`${NS}.capacityEmpty`),
+    salesPartnerSellers: t(`${NS}.salesPartnerSellers`),
     usageEmpty: t(`${NS}.usageEmpty`),
     addonsEmpty: t(`${NS}.addonsEmpty`),
     addonsSection: t(`${NS}.addonsSection`),

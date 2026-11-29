@@ -27,7 +27,8 @@ assert.match(commercialRead, /createServiceRoleClient/);
 assert.match(commercialRead, /get_sales_partner_program_license_snapshot|readSalesPartnerLicenseSnapshots/);
 assert.match(commercialRead, /Never treat CSP identity as paid product ownership/);
 
-assert.match(productAccess, /resolveSalesPartnerCommercialProductAccess/);
+assert.match(productAccess, /readTenantCommercialLicenseForOwner/);
+assert.match(productAccess, /presentCommercialEntitlement/);
 assert.doesNotMatch(productAccess, /resolveSalesPartnerNavAccess/);
 
 console.log("license-nav-access.test.ts: ok");
