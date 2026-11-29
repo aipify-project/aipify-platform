@@ -43,8 +43,15 @@ export async function POST(request: Request) {
 
     const { data, error } = await supabase.rpc("record_voc_feedback_action", { p_payload: body });
     if (error) {
+      const message = error.message || "action_failed";
+      const replyUnavailable =
+        body.action === VOC_REPLY_ACTION &&
+        /reply_text|column|unknown action|does not exist|reply_customer/i.test(message);
       return NextResponse.json(
-        { ok: false, error: error.message || "action_failed" },
+        {
+          ok: false,
+          error: replyUnavailable ? "reply_persistence_unavailable" : message,
+        },
         { status: 400, headers: NO_STORE },
       );
     }

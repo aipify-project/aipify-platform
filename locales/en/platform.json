@@ -5996,6 +5996,15 @@
       "reviewInstallations": "Review installations",
       "emailTransportOff": "Email transport remains off",
       "retryHealth": "Retry health check"
+    },
+    "stripeWebhookDetails": {
+      "legacyEndpoint": "Legacy api.aipify.ai webhook address is configured. Canonical destination is https://app.aipify.ai/api/webhooks/stripe. Do not treat legacy as healthy.",
+      "canonicalPendingFulfillment": "Canonical Stripe webhook is known, but Core fulfilment is not yet verified by Payment providers.",
+      "configuredNoSignedEvidence": "Stripe destination may be configured, but signed delivery has not been verified. Owner configuration alone is not operational proof.",
+      "fulfillmentVerified": "Signed Stripe delivery and Core fulfilment are verified from Payment providers.",
+      "fulfillmentStale": "Last verified Stripe fulfilment is stale. Re-check Payment providers before treating billing as healthy.",
+      "fulfillmentUnknown": "Stripe event delivery status is unknown until Payment providers publishes a health signal.",
+      "emailTransportSeparate": "Email transport is separate from Stripe webhooks and remains off until approved."
     }
   },
   "automations": {

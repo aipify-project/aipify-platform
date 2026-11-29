@@ -1,0 +1,53 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V18_YES_PACK
+STATUS: WAITING_OWNER — this assignment is NOT approval to apply.
+NO DOCS-ONLY PIN PR.
+
+Already LIVE / do not reapply
+──────────────────────────────────────────────────────────────────
+F1 company_id alignment (Agent 2)
+FILE: docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+SHA256: 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+EVIDENCE: Production submit_voc_feedback uses _app_resolve_customer_tenant_for_auth = true
+
+Canonical reply path (apply in order; never both V16 + F2)
+──────────────────────────────────────────────────────────────────
+A) Schema — Agent 2 V18-F2
+FILE: docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
+SHA256: 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2
+ENV: Production qbcqoixhrvhnuwphefvw
+PREFLIGHT: select count(*) from information_schema.columns where table_name='voc_feedback_submissions' and column_name like 'admin_reply%';
+SKIP IF: count > 0
+EFFECT: admin_reply_text / admin_replied_at / admin_replied_by
+ROLLBACK: leave columns (non-destructive); do not drop if APP/Platform already depend
+OWNER YES LINE:
+  YES_V18_F2_VOC_ADMIN_REPLY_TEXT sha256=3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2 env=prod
+
+B) RPC — Agent 3 V17 reply_customer (still canonical for V18)
+FILE: docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
+SHA256: b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
+ENV: Production qbcqoixhrvhnuwphefvw
+PREREQ: F1 LIVE; prefer A first (B column-idempotent)
+EFFECT: _voc273_build_feedback_row returns admin_reply_*; action reply_customer; email OFF
+POST: Platform Save reply persists; APP history DTO shows reply; outbox suppressed
+VERIFY: has_reply_customer_action=true; admin_reply_cols>=1
+ROLLBACK: restore prior record_voc_feedback_action / _voc273_build_feedback_row bodies
+OWNER YES LINE:
+  YES_AGENT3_V17_VOC_REPLY_CUSTOMER_RPC sha256=b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765 env=prod
+
+SUPERSEDED — do not apply
+──────────────────────────────────────────────────────────────────
+docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql
+Current marked-superseded SHA256: 1f15ec90198534a17a4e3bf83db34e46c83a5c1b2d28e258c6b4131508ab9d79
+Original pre-header SHA256: 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a
+
+Optional E2E / transport (separate exact scope)
+──────────────────────────────────────────────────────────────────
+C) YES_AGENT3_V18_VOC_E2E_ONE_FEEDBACK env=production actors=<authorized APP owner + Platform admin> one_feedback=true no_helper_user=true
+D) YES TCM one authorized thread (existing paid program; no new purchase; Agent 1 module reconciliation first if required)
+E) Email transport OFF until exact recipient+env+event YES
+F) Attachments / service_role revoke — prior packs only after dependency review (not this order)
+
+Agent 1 coordinate (not Agent 3 apply)
+──────────────────────────────────────────────────────────────────
+- sales_partner_commercial tenant_modules rows still 0 — Agent 1 owns module projection
+- Stripe signed delivery evidence for Systemstatus — Agent 1 owns validation/replay

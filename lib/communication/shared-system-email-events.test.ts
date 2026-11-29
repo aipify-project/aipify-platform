@@ -14,6 +14,7 @@ assert.deepEqual([...SHARED_SYSTEM_EMAIL_EVENTS], [
   "support_new_request",
   "seller_message_received",
   "seller_announcement_published",
+  "feedback_admin_reply",
 ]);
 // Seller keys must agree with the existing seller module.
 for (const key of SELLER_COMM_EMAIL_EVENTS) {
@@ -36,13 +37,19 @@ for (const event of SHARED_SYSTEM_EMAIL_EVENTS) {
   assert.equal(draft.recipientRef, "ref-1");
   assert.equal(draft.tracking.footerPath, "/product-of-aipify");
   assert.deepEqual(draft.tracking.utm, {
-    utm_source: "aipify",
+    utm_source: "aipify_product",
     utm_medium: "email",
-    utm_campaign: event,
+    utm_campaign: "product_of_aipify",
+    utm_content: event,
   });
   assert.equal(draft.idempotencyKey, `shared-system-email:${event}:corr-1:ref-1`);
-  // No PII in UTM: only the three fixed keys, none containing "@" or the recipient ref.
-  assert.deepEqual(Object.keys(draft.tracking.utm), ["utm_source", "utm_medium", "utm_campaign"]);
+  // No PII in UTM: fixed attribution + event key only.
+  assert.deepEqual(Object.keys(draft.tracking.utm), [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content",
+  ]);
   assert.doesNotMatch(JSON.stringify(draft.tracking), /@|ref-1|corr-1/);
 }
 

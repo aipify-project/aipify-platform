@@ -45,7 +45,17 @@ assert.equal(
 const signal = mapStripeCardToFulfillmentSignal(card);
 assert.ok(signal);
 assert.equal(signal!.apiConnected, true);
+assert.equal(signal!.destinationConfigured, true);
+assert.equal(signal!.signedDeliveryVerifiedAt, null);
 assert.equal(signal!.fulfillmentOkAt, null);
 assert.equal(signal!.emailTransportEnabled, false);
+
+const signed = mapStripeCardToFulfillmentSignal({
+  ...card!,
+  webhook_status: "verified",
+  last_successful_transaction_at: "2026-11-29T18:00:00.000Z",
+});
+assert.ok(signed?.signedDeliveryVerifiedAt);
+assert.equal(signed!.fulfillmentOkAt, "2026-11-29T18:00:00.000Z");
 
 console.log("payment-health-to-system-status.test.ts: ok");

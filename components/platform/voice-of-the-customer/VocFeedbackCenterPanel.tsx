@@ -82,7 +82,10 @@ export function VocFeedbackCenterPanel({ labels, backHref }: VocFeedbackCenterPa
         if (!res.ok) {
           if (payload.action === "reply_customer") {
             const unavailable =
-              /reply_text|column|unknown action|does not exist/i.test(json.error ?? "");
+              json.error === "reply_persistence_unavailable" ||
+              /reply_text|column|unknown action|does not exist|reply_persistence/i.test(
+                json.error ?? "",
+              );
             setReplyMessage(
               unavailable ? labels.actions.replyUnavailable : labels.actions.replyFailed,
             );

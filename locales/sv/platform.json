@@ -5996,6 +5996,15 @@
       "reviewInstallations": "Granska installationer",
       "emailTransportOff": "E-posttransport är fortfarande av",
       "retryHealth": "Försök hälsokontroll igen"
+    },
+    "stripeWebhookDetails": {
+      "legacyEndpoint": "Äldre webhook-adress api.aipify.ai är konfigurerad. Kanonisk destination är https://app.aipify.ai/api/webhooks/stripe. Behandla inte den äldre adressen som frisk.",
+      "canonicalPendingFulfillment": "Kanonisk Stripe-webhook är känd, men Core-uppfyllelse är ännu inte verifierad i Betalleverantörer.",
+      "configuredNoSignedEvidence": "Stripe-destination kan vara konfigurerad, men signerad leverans är inte verifierad. Ägarkonfiguration ensam är inte driftsbevis.",
+      "fulfillmentVerified": "Signerad Stripe-leverans och Core-uppfyllelse är verifierade från Betalleverantörer.",
+      "fulfillmentStale": "Senast verifierade Stripe-uppfyllelse är inaktuell. Kontrollera Betalleverantörer innan fakturering behandlas som frisk.",
+      "fulfillmentUnknown": "Status för Stripe-händelseleverans är okänd tills Betalleverantörer publicerar en hälsosignal.",
+      "emailTransportSeparate": "E-posttransport är separat från Stripe-webhooks och förblir av tills den godkänns."
     }
   },
   "automations": {

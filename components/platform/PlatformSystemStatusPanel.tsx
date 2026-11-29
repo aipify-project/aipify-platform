@@ -58,6 +58,15 @@ type PlatformSystemStatusPanelProps = {
       installWebhooks: string;
       stripeWebhooks: string;
     };
+    stripeWebhookDetails: {
+      legacyEndpoint: string;
+      canonicalPendingFulfillment: string;
+      configuredNoSignedEvidence: string;
+      fulfillmentVerified: string;
+      fulfillmentStale: string;
+      fulfillmentUnknown: string;
+      emailTransportSeparate: string;
+    };
   };
 };
 
@@ -94,7 +103,12 @@ function serviceName(
 function serviceDetail(
   id: string,
   labels: PlatformSystemStatusPanelProps["labels"],
+  detailKey?: string | null,
 ): string {
+  if (id === "stripeWebhooks" && detailKey) {
+    const stripeDetails = labels.stripeWebhookDetails as Record<string, string>;
+    if (stripeDetails[detailKey]) return stripeDetails[detailKey];
+  }
   const map = labels.details as Record<string, string>;
   return map[id] ?? "";
 }
@@ -221,7 +235,7 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
                 </div>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-gray-500">
-                {serviceDetail(service.id, labels)}
+                {serviceDetail(service.id, labels, service.detailKey)}
               </p>
               {service.nextActionHref && actionLabel ? (
                 <p className="mt-3">
