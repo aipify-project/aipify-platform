@@ -1,8 +1,10 @@
 AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6 — RESULT
 
-Status: CODE_READY (APP) · not COMPLETE · not E2E_VERIFIED
+Status: CODE_READY (APP) · PR OPEN · not COMPLETE · not E2E_VERIFIED
 Feature owner: CUSTOMER APP
+PR: https://github.com/aipify-project/aipify-platform/pull/586
 Branch: agent/kompis-design-pack-protected-runtime-master-v6-20261129
+HEAD: ec8de119b
 Baseline: origin/main @ d05cca431
 
 ## Delivered (this PR)
