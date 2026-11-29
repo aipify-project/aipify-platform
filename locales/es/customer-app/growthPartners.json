@@ -229,16 +229,16 @@
     },
     "sellers": {
       "title": "Vendedores",
-      "subtitle": "Administra vendedores del programa de tu empresa dentro de la capacidad licenciada. Cero vendedores es un estado inicial válido.",
+      "subtitle": "Gestiona vendedores del programa de tu empresa dentro de la capacidad licenciada. Cero vendedores es un estado inicial válido.",
       "activeLabel": "Vendedores activos",
       "availableLabel": "Plazas disponibles",
-      "statusEmpty": "Sin vendedores aún",
+      "statusEmpty": "Aún no hay vendedores",
       "statusActive": "Vendedores activos",
-      "emptyTitle": "Sin vendedores aún",
-      "emptyBody": "Invita vendedores cuando la entrega de invitaciones esté disponible para tu organización. La capacidad proviene de tu licencia Sales Partner confirmada.",
-      "listTitle": "Lista de vendedores",
-      "inviteCta": "Invitar vendedor",
-      "inviteBlocked": "Las invitaciones de vendedores se abren cuando la entrega de invitaciones de Core está autorizada para tu organización. La capacidad y los recuentos de arriba son datos en vivo de Core."
+      "emptyTitle": "Aún no hay vendedores",
+      "emptyBody": "Cero vendedores es un estado inicial válido. Invita vendedores cuando la invitación de Core esté disponible.",
+      "listTitle": "Vendedores activos",
+      "inviteCta": "Invitar vendedores",
+      "inviteBlocked": "Las invitaciones de vendedores se abren cuando Core autoriza el envío. Capacidad y conteos arriba son en vivo desde Core."
     }
   }
 }

@@ -751,9 +751,9 @@
       "statusEmpty": "No sellers yet",
       "statusActive": "Sellers active",
       "emptyTitle": "No sellers yet",
-      "emptyBody": "Invite sellers when invitation delivery is available for your organization. Capacity comes from your confirmed Sales Partner license.",
-      "listTitle": "Seller roster",
-      "inviteCta": "Invite seller",
+      "emptyBody": "Zero sellers is a valid starting state. Invite sellers when Core invitation is available for your plan.",
+      "listTitle": "Active sellers",
+      "inviteCta": "Invite sellers",
       "inviteBlocked": "Seller invitations open when Core invitation delivery is authorized for your organization. Capacity and counts above are live from Core."
     }
   }

@@ -750,12 +750,12 @@
       "activeLabel": "Aktive sælgere",
       "availableLabel": "Ledige pladser",
       "statusEmpty": "Ingen sælgere endnu",
-      "statusActive": "Sælgere aktive",
+      "statusActive": "Aktive sælgere",
       "emptyTitle": "Ingen sælgere endnu",
-      "emptyBody": "Inviter sælgere, når invitationslevering er tilgængelig for organisationen. Kapacitet kommer fra din bekræftede Sales Partner-licens.",
-      "listTitle": "Sælgerliste",
-      "inviteCta": "Inviter sælger",
-      "inviteBlocked": "Sælgerinvitationer åbner, når Core-invitationslevering er autoriseret for organisationen. Kapacitet og tal ovenfor er live fra Core."
+      "emptyBody": "Nul sælgere er en gyldig starttilstand. Inviter sælgere, når Core-invitation er tilgængelig for din plan.",
+      "listTitle": "Aktive sælgere",
+      "inviteCta": "Inviter sælgere",
+      "inviteBlocked": "Sælgerinvitationer åbner, når Core tillader invitationsafsendelse for din organisation. Kapacitet og antal ovenfor er live fra Core."
     }
   }
 }

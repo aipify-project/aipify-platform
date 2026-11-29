@@ -246,12 +246,12 @@
       "activeLabel": "Aktywni sprzedawcy",
       "availableLabel": "Dostępne miejsca",
       "statusEmpty": "Brak sprzedawców",
-      "statusActive": "Sprzedawcy aktywni",
+      "statusActive": "Aktywni sprzedawcy",
       "emptyTitle": "Brak sprzedawców",
-      "emptyBody": "Zaproś sprzedawców, gdy dostarczanie zaproszeń będzie dostępne dla organizacji. Pojemność pochodzi z potwierdzonej licencji Sales Partner.",
-      "listTitle": "Lista sprzedawców",
-      "inviteCta": "Zaproś sprzedawcę",
-      "inviteBlocked": "Zaproszenia sprzedawców otwierają się, gdy dostarczanie zaproszeń Core jest autoryzowane dla organizacji. Pojemność i liczby powyżej są na żywo z Core."
+      "emptyBody": "Zero sprzedawców to prawidłowy stan początkowy. Zaproś sprzedawców, gdy zaproszenie Core będzie dostępne.",
+      "listTitle": "Aktywni sprzedawcy",
+      "inviteCta": "Zaproś sprzedawców",
+      "inviteBlocked": "Zaproszenia sprzedawców otwierają się, gdy Core autoryzuje wysyłkę zaproszeń. Pojemność i liczby powyżej są na żywo z Core."
     }
   }
 }
