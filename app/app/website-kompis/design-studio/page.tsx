@@ -17,6 +17,7 @@ import {
   resolveDesignPackEntitlement,
   type DesignStudioThemeId,
 } from "@/lib/kompis-design-pack";
+import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { createClient } from "@/lib/supabase/server";
 import {
   projectAppearanceForAppPreview,
@@ -48,8 +49,20 @@ export default async function KompisDesignStudioPage() {
     appearanceRead.kind === "available" ? appearanceRead.settings : null,
   );
 
-  // Entitlement from confirmed product keys only — never invent active license.
-  const entitlement = resolveDesignPackEntitlement({ activeProductKeys: [] });
+  // Entitlement from confirmed catalog keys only — never invent active license.
+  // Agent 1 must surface design_pack in entitlement reads before premium unlocks.
+  const catalogLocale =
+    locale === "no" || locale === "sv" || locale === "da" || locale === "pl" || locale === "uk" || locale === "es"
+      ? locale
+      : "en";
+  let activeProductKeys: string[] | null = null;
+  try {
+    const catalog = await loadAppSoftwareCatalog(catalogLocale);
+    activeProductKeys = [...catalog.activeProductKeys];
+  } catch {
+    activeProductKeys = null;
+  }
+  const entitlement = resolveDesignPackEntitlement({ activeProductKeys });
   const entitled = entitlement.active === true;
 
   const themeLabelKey: Record<DesignStudioThemeId, string> = {
