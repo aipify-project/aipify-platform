@@ -1,0 +1,12 @@
+AGENT 3 — FINAL WRITER ACTIVATION
+
+YES_TENANT_SELLER_MESSAGES_CORE_APPLIED
+TENANT_SELLER_MESSAGES_CORE_APPLIED=true
+
+Production Core qbcqoixhrvhnuwphefvw — V8/V9 already installed, not reapplied.
+Ledger 20261129143844 / 20261129143903. Actor-bound. License gate. FORCE RLS.
+APIs: /api/app-portal/tenant-seller-messages (admin) · /api/app/sales-partner/messages (TCM seller).
+Growth Partners CSP unchanged: /api/certified-sales-partner/messages.
+No SQL. No users. No licenses. No attachments. No email. No Kompis. No #584.
+
+Rollback: set TENANT_SELLER_MESSAGES_CORE_APPLIED=false; keep history.

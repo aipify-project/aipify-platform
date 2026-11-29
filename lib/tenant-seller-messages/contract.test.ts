@@ -9,8 +9,8 @@ import {
 } from "./contract";
 
 assert.equal(TENANT_SELLER_MESSAGES_PLANE, "tenant_commercial");
-assert.equal(TENANT_SELLER_MESSAGES_CORE_APPLIED, false);
-assert.equal(isTenantSellerMessagesCoreApplied(), false);
+assert.equal(TENANT_SELLER_MESSAGES_CORE_APPLIED, true);
+assert.equal(isTenantSellerMessagesCoreApplied(), true);
 assert.equal(parseTenantSellerMessageFolder("inbox"), "inbox");
 assert.equal(parseTenantSellerMessageFolder("nope"), null);
 assert.equal(parseTenantSellerDeliveryState("recorded"), "recorded");
