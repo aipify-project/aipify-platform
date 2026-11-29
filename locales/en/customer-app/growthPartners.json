@@ -514,5 +514,66 @@
         "body": "Every Growth Partner contributes to the trust and reputation of Aipify Group AS."
       }
     }
+  },
+  "salesPartnerCommercial": {
+    "sales": {
+      "title": "Sales Partner for your business",
+      "subtitle": "A white-label seller program your organization owns — invite sellers, share materials, and track capacity under your brand.",
+      "howTitle": "How it works",
+      "howBody": "Purchase a plan for your organization, configure branding and emails, invite sellers, and let them use the seller portal with your program rules.",
+      "adminVsSellerTitle": "Company admin vs seller portal",
+      "adminRole": "Company administrators manage capacity, branding, invitations, and program settings.",
+      "sellerRole": "Sellers use the seller portal for products, materials, links, and commissions — without company billing controls.",
+      "pricingTitle": "Plans and capacity",
+      "pricingUnavailable": "Price not published yet",
+      "pricingExVat": "Excl. VAT",
+      "pricingMonthly": "per month · no binding period",
+      "pricingContact": "Contact for pricing",
+      "pricingCheckoutClosed": "Purchase opens when billing is activated for this environment.",
+      "featuresTitle": "What you get",
+      "faqTitle": "FAQ",
+      "faq1q": "Is this the same as free Aipify Growth Partners?",
+      "faq1a": "No. Free Certified Sales Partners remain a separate Aipify program. This product is a paid tenant-owned seller program.",
+      "faq2q": "Can sellers buy the plan?",
+      "faq2a": "No. The company purchases and owns the license. Sellers are invited inside the licensed capacity.",
+      "faq3q": "What if a price is missing?",
+      "faq3a": "Missing catalog prices are shown as unavailable — never as zero — and checkout stays closed.",
+      "ctaContact": "Contact sales",
+      "ctaViewBranding": "Program branding",
+      "ctaViewEmails": "Email templates",
+      "seatsLabel": "active sellers",
+      "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
+      "adminTitle": "Company administration",
+      "sellerTitle": "Seller portal"
+    },
+    "status": {
+      "available": "Available",
+      "comingSoon": "In progress",
+      "depends": "Depends on billing activation"
+    },
+    "branding": {
+      "title": "Sales Partner branding",
+      "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
+      "saveBlocked": "Saving branding stays closed until Core branding persistence is activated."
+    },
+    "emailAdmin": {
+      "title": "Sales Partner email templates",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "preview": "Preview",
+      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "required": "Required",
+      "optional": "Optional"
+    },
+    "retry": "Try again",
+    "fields": {
+      "company": "Company name",
+      "program": "Program name",
+      "primary": "Primary color",
+      "secondary": "Secondary color",
+      "website": "Website",
+      "support": "Support contact",
+      "replyTo": "Reply-to email"
+    },
+    "save": "Save"
   }
 }

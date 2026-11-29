@@ -11,8 +11,10 @@ assert.equal(webOnly.find((c) => c.id === "kompis_web")?.inMyProducts, true);
 assert.equal(webOnly.find((c) => c.id === "kompis_web")?.primaryAction, "open");
 assert.equal(webOnly.find((c) => c.id === "kompis_bedrift")?.status, "not_licensed");
 assert.equal(webOnly.find((c) => c.id === "kompis_bedrift")?.inMyProducts, false);
-assert.equal(webOnly.find((c) => c.id === "sales_partner")?.status, "under_review");
+assert.equal(webOnly.find((c) => c.id === "sales_partner")?.status, "available");
 assert.equal(webOnly.find((c) => c.id === "sales_partner")?.inMyProducts, false);
+assert.equal(webOnly.find((c) => c.id === "sales_partner")?.openHref, "/app/store/sales-partner");
+assert.equal(webOnly.find((c) => c.id === "sales_partner")?.primaryAction, "view");
 assert.notEqual(webOnly.find((c) => c.id === "sales_partner")?.status, "active");
 
 const bedriftOnly = buildWorkspaceProductCards({

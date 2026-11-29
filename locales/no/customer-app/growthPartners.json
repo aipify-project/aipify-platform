@@ -515,5 +515,66 @@
         "body": "Every Growth Partner contributes to the trust and reputation of Aipify Group AS."
       }
     }
+  },
+  "salesPartnerCommercial": {
+    "sales": {
+      "title": "Sales Partner for virksomheten",
+      "subtitle": "Et white-label selgerprogram virksomheten eier — inviter selgere, del materiell og følg kapasitet under eget merke.",
+      "howTitle": "Slik fungerer det",
+      "howBody": "Kjøp en plan for organisasjonen, konfigurer merkevare og e-post, inviter selgere, og la dem bruke selgerportalen med programmets regler.",
+      "adminVsSellerTitle": "Bedriftsadmin vs selgerportal",
+      "adminRole": "Administratorer styrer kapasitet, merkevare, invitasjoner og programinnstillinger.",
+      "sellerRole": "Selgere bruker selgerportalen for produkter, materiell, lenker og provisjon — uten bedriftens faktureringskontroller.",
+      "pricingTitle": "Planer og kapasitet",
+      "pricingUnavailable": "Pris er ikke publisert ennå",
+      "pricingExVat": "Eks. MVA",
+      "pricingMonthly": "per måned · uten bindingstid",
+      "pricingContact": "Kontakt for pris",
+      "pricingCheckoutClosed": "Kjøp åpner når fakturering er aktivert for dette miljøet.",
+      "featuresTitle": "Dette får dere",
+      "faqTitle": "Ofte stilte spørsmål",
+      "faq1q": "Er dette det samme som gratis Aipify Growth Partners?",
+      "faq1a": "Nei. Gratis Certified Sales Partners er et eget Aipify-program. Dette produktet er et betalt tenant-eid selgerprogram.",
+      "faq2q": "Kan selgere kjøpe planen?",
+      "faq2a": "Nei. Virksomheten kjøper og eier lisensen. Selgere inviteres innen lisensiert kapasitet.",
+      "faq3q": "Hva hvis prisen mangler?",
+      "faq3a": "Manglende katalogpris vises som utilgjengelig — aldri som null — og checkout forblir stengt.",
+      "ctaContact": "Kontakt salg",
+      "ctaViewBranding": "Programmerkevare",
+      "ctaViewEmails": "E-postmaler",
+      "seatsLabel": "aktive selgere",
+      "emptyCatalog": "Publiserte planpriser er ikke tilgjengelige ennå. Kravene vises kun for planlegging.",
+      "adminTitle": "Bedriftsadministrasjon",
+      "sellerTitle": "Selgerportal"
+    },
+    "status": {
+      "available": "Tilgjengelig",
+      "comingSoon": "Under arbeid",
+      "depends": "Avhenger av faktureringsaktivering"
+    },
+    "branding": {
+      "title": "Sales Partner-merkevare",
+      "subtitle": "Konfigurer firmanavn, programnavn, farger og support. Product of Aipify-attribusjon kan ikke fjernes.",
+      "saveBlocked": "Lagring av merkevare forblir stengt til Core-persistens er aktivert."
+    },
+    "emailAdmin": {
+      "title": "Sales Partner e-postmaler",
+      "subtitle": "Standardmaler for selgere og bedriftsadmin. Forhåndsvisning er tilgjengelig; live utsending forblir stengt til transport er godkjent.",
+      "preview": "Forhåndsvisning",
+      "sendBlocked": "Testsending er blokkert til godkjent mottaker og transportgate er aktivert.",
+      "required": "Obligatorisk",
+      "optional": "Valgfri"
+    },
+    "retry": "Prøv igjen",
+    "fields": {
+      "company": "Firmanavn",
+      "program": "Programnavn",
+      "primary": "Primærfarge",
+      "secondary": "Sekundærfarge",
+      "website": "Nettside",
+      "support": "Supportkontakt",
+      "replyTo": "Svar-til e-post"
+    },
+    "save": "Lagre"
   }
 }
