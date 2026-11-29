@@ -1,0 +1,84 @@
+AIPIFY_KOMPIS_BEDRIFT_ENTERPRISE_OPERATIONAL_MASTER_V2 — RESULT
+Agent 2 | Aipify Group AS
+Generated: 2026-11-29
+
+OVERALL
+Appearance published-snapshot SQL CODE_READY (local PG FUNCTIONAL_PASS · APPLY_BLOCKED) · visitor bind BLOCKED · Bedrift operational hubs FUNCTIONAL_PASS (Core-backed) · E2E_VERIFIED no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Branch: agent/kompis-bedrift-enterprise-operational-master-v2-20261129
+Baseline: origin/main @ 80827d250 (#563) · #561 MERGED b5d05ee07
+Worktree: /Users/veltrix/Development/aipify-product-operational-runtime-master-v7-20261128
+
+LEDGERS (read-only verified · no reapply)
+Production qbcqoixhrvhnuwphefvw: 20261128230151 schema · 20261128230204 grants
+Staging auedugihkduoaikfusqe: 20261128222557 · 20261128222606 unchanged
+No new SQL applied
+
+---
+PHASE A — Appearance
+Writer STATUS: LIVE (prior V1 Production env) · kill-switch WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE=false
+Signed-in save/reload E2E: BLOCKED (no authorized session this run)
+Published snapshot STATUS: CODE_READY + local disposable PG FUNCTIONAL_PASS · not applied
+- Schema: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql
+  SHA256 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+- Grants: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_grants_v1.sql
+  SHA256 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+- Adapter: lib/website-kompis-appearance/published-snapshot.ts (PUBLISH_LIVE=false fail-closed)
+- YES packet: docs/platform/AIPIFY_APPEARANCE_PUBLISHED_SNAPSHOT_YES_PACKET_V2.md
+Visitor bind STATUS: BLOCKED until SQL+grants apply + Public Chain bind YES
+Freeze files NOT edited · pre-existing Widget hash drift documented (Agent 3)
+
+PHASE B — Dashboard: FUNCTIONAL_PASS
+- License + capacity (null≠0) + Core activity counts (documents/knowledge/comms/meetings)
+- loadBedriftOperationalSummary fail-closed per source
+
+PHASE C — Employees: INTEGRATION_READY
+- Team Center reuse (list/roles/capacity) · invite create UI gated (inviteSoon) · email send requires separate YES
+
+PHASE D — Knowledge: FUNCTIONAL_PASS
+- EmployeeKnowledgeAdminPanel embedded · Core EKE RPC · public FAQ separation preserved
+
+PHASE E — Documents: FUNCTIONAL_PASS
+- DocumentManagementPanel → get_document_management_center / action RPCs
+
+PHASE F — Communications: FUNCTIONAL_PASS
+- list+create via /api/aipify/communications · embedded stay-in-list · loadError retry · no external email
+
+PHASE G — Meetings: FUNCTIONAL_PASS
+- list+create via /api/aipify/meetings · embedded stay-in-list · loadError retry · no calendar sync claim
+
+PHASE H — Integrations/connection: INTEGRATION_READY (nav + license context · provision LIVE=false)
+
+PHASE I — Stats/admin: FUNCTIONAL_PASS (capacity + activity counts · modules read)
+
+PHASE J — Commercial: BLOCKED checkout
+- purchaseCtaAllowed=false · provision=false · presence=false · media closed · Agent 1 Stripe ownership
+
+PHASE K — Design/i18n: CODE_READY (1560 · subnav · en/no/sv/da/pl/uk/es activity keys)
+
+PHASE L — QA: local contract PASS · browser E2E_VERIFIED no (no authorized session)
+
+PHASE M — Delivery: PR pending green CI · no SQL apply · no Production testwrites
+
+TESTS
+- published-snapshot.test.ts PASS
+- kompis-bedrift-enterprise-operational-v2.test.ts PASS
+- kompis-bedrift-enterprise-complete-v1.test.ts PASS (SHA updated)
+- activation-v7.test.ts PASS
+
+OWNER ACTIONS
+1. Staging YES published snapshot schema then grants (exact packet)
+2. Production YES after Staging PASS
+3. Public Chain bind YES (published DTO read only)
+4. Authorized signed-in appearance save/reload + Bedrift E2E
+5. Invite email / destructive writes / Stripe / provision remain separate YES
+
+STATUS LABELS
+CODE_READY: published SQL candidate · YES packets · i18n · adapter
+INTEGRATION_READY: employees invite create · connection hub
+FUNCTIONAL_PASS: dashboard activity · knowledge embed · docs · comms · meetings · local PG publish
+LIVE: Production appearance schema/grants (prior) · writer gate (prior)
+E2E_VERIFIED: no
+COMPLETE: no (visitor bind + invite email + checkout still blocked)

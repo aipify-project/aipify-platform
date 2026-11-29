@@ -21,6 +21,7 @@ const STATUSES: MeetingStatus[] = ["scheduled", "in_progress", "completed", "can
 export function MeetingsPanel({ labels, embedded = false }: Props) {
   const [data, setData] = useState<MeetingListResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [meetingType, setMeetingType] = useState("");
   const [status, setStatus] = useState("");
   const [dateFrom, setDateFrom] = useState("");
@@ -35,6 +36,7 @@ export function MeetingsPanel({ labels, embedded = false }: Props) {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
     const params = new URLSearchParams();
     if (meetingType) params.set("meeting_type", meetingType);
     if (status) params.set("status", status);
@@ -42,8 +44,18 @@ export function MeetingsPanel({ labels, embedded = false }: Props) {
     if (dateTo) params.set("date_to", dateTo);
     if (outstandingActions === "yes") params.set("outstanding_actions", "true");
     if (search.trim()) params.set("search", search.trim());
-    const res = await fetch(`/api/aipify/meetings?${params}`);
-    if (res.ok) setData(parseMeetingList(await res.json()));
+    try {
+      const res = await fetch(`/api/aipify/meetings?${params}`);
+      if (res.ok) {
+        setData(parseMeetingList(await res.json()));
+      } else {
+        setData(null);
+        setLoadError(true);
+      }
+    } catch {
+      setData(null);
+      setLoadError(true);
+    }
     setLoading(false);
   }, [meetingType, status, dateFrom, dateTo, outstandingActions, search]);
 
@@ -66,7 +78,7 @@ export function MeetingsPanel({ labels, embedded = false }: Props) {
     });
     if (res.ok) {
       const body = (await res.json()) as { meeting?: { id?: string } };
-      if (body.meeting?.id) {
+      if (body.meeting?.id && !embedded) {
         window.location.href = `/app/operations/meetings/${body.meeting.id}`;
         return;
       }
@@ -80,6 +92,21 @@ export function MeetingsPanel({ labels, embedded = false }: Props) {
       <div className="flex min-h-[40vh] flex-col items-center justify-center text-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-600" aria-hidden />
         <p className="mt-4 text-sm text-slate-600">{labels.loading}</p>
+      </div>
+    );
+  }
+
+  if (loadError && !data) {
+    return (
+      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6 text-sm text-[var(--app-text-muted)]">
+        <p>{labels.notFound}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          {labels.emptyCta}
+        </button>
       </div>
     );
   }
