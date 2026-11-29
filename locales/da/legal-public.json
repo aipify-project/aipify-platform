@@ -7,7 +7,7 @@
     "sections": {
       "controller": {
         "title": "Hvem der er ansvarlig",
-        "body": "Den dataansvarlige for Aipify-platformen er Aipify Group AS, registreret i Norge (organisationsnummer 937 978 960), med hovedsæde i Bergen, Norge. Produktnavn: Aipify. Websted: https://aipify.ai."
+        "body": "Dataansvarlig for Aipify-platformen er Aipify Group AS, et selskab registreret i Norge (organisationsnummer 937 978 960), med adresse Daniel Hansens gate 7, 5008 Bergen, Norge. Produktnavn: Aipify. Websted: https://aipify.ai."
       },
       "ownership": {
         "title": "Du ejer dine data",
@@ -71,7 +71,7 @@
     "sections": {
       "parties": {
         "title": "Aftale",
-        "body": "Vilkårene er mellem kundeorganisationen og Aipify Group AS (Norge, org.nr. 937 978 960). Aipify er produktet. Kunden får en licens, ikke ejerskab af softwaren."
+        "body": "Vilkårene er mellem kundeorganisationen og Aipify Group AS (Norge, org.nr. 937 978 960, Daniel Hansens gate 7, 5008 Bergen). Aipify er produktet. Kunden får en licens, ikke ejerskab af softwaren."
       },
       "license": {
         "title": "Softwarelicens",

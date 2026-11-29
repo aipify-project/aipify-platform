@@ -42,7 +42,7 @@ export async function GET() {
     return NextResponse.json({
       found: false,
       persisted: false,
-      core,
+      writesActivated: core.writesActivated,
       branding: defaultSalesPartnerWhiteLabel(),
       notice: "branding_writer_not_activated",
     });
@@ -82,7 +82,7 @@ export async function PATCH(request: Request) {
         {
           saved: false,
           persisted: false,
-          core: salesPartnerBrandingCoreStatus(),
+          writesActivated: false,
           error: "branding_writer_not_activated",
         },
         { status: 423 },
@@ -142,7 +142,7 @@ export async function PATCH(request: Request) {
         persisted: false,
         branding: validated.value,
         error: "branding_writer_not_activated",
-        core: salesPartnerBrandingCoreStatus(),
+        writesActivated: false,
       },
       { status: 423 },
     );

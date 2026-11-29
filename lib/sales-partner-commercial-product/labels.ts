@@ -47,6 +47,7 @@ export type SalesPartnerCommercialLabels = {
   brandingSaveBlocked: string;
   brandingPersisted: string;
   brandingNotPersisted: string;
+  brandingIssues: Record<string, string>;
   fieldTerms: string;
   fieldPrivacy: string;
   onboardingTitle: string;
@@ -155,6 +156,23 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     brandingSaveBlocked: t(`${NS}.branding.saveBlocked`),
     brandingPersisted: t(`${NS}.branding.persisted`),
     brandingNotPersisted: t(`${NS}.branding.notPersisted`),
+    brandingIssues: {
+      company_name_required: t(`${NS}.branding.issues.company_name_required`),
+      program_name_required: t(`${NS}.branding.issues.program_name_required`),
+      invalid_primary_color: t(`${NS}.branding.issues.invalid_primary_color`),
+      invalid_secondary_color: t(`${NS}.branding.issues.invalid_secondary_color`),
+      invalid_https_url: t(`${NS}.branding.issues.invalid_https_url`),
+      invalid_reply_to: t(`${NS}.branding.issues.invalid_reply_to`),
+      custom_from_without_verified_domain: t(
+        `${NS}.branding.issues.custom_from_without_verified_domain`,
+      ),
+      logo_too_large: t(`${NS}.branding.issues.logo_too_large`),
+      logo_mime_rejected: t(`${NS}.branding.issues.logo_mime_rejected`),
+      logo_svg_rejected: t(`${NS}.branding.issues.logo_svg_rejected`),
+      logo_magic_mismatch: t(`${NS}.branding.issues.logo_magic_mismatch`),
+      default_locale_not_in_program: t(`${NS}.branding.issues.default_locale_not_in_program`),
+      vendor_attribution_locked: t(`${NS}.branding.issues.vendor_attribution_locked`),
+    },
     fieldTerms: t(`${NS}.fields.terms`),
     fieldPrivacy: t(`${NS}.fields.privacy`),
     onboardingTitle: t(`${NS}.onboarding.title`),

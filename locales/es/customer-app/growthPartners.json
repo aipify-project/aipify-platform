@@ -57,8 +57,23 @@
       "title": "Marca de Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
       "saveBlocked": "Guardar la marca aún no está disponible para este espacio de trabajo.",
-      "persisted": "Guardado en Core",
-      "notPersisted": "Aún no guardado en Core"
+      "persisted": "Guardado",
+      "notPersisted": "Aún no se ha guardado",
+      "issues": {
+        "company_name_required": "Introduce el nombre de la empresa.",
+        "program_name_required": "Introduce el nombre del programa.",
+        "invalid_primary_color": "Elige un color principal válido.",
+        "invalid_secondary_color": "Elige un color secundario válido.",
+        "invalid_https_url": "Usa un enlace https seguro.",
+        "invalid_reply_to": "Introduce un correo de respuesta válido.",
+        "custom_from_without_verified_domain": "Un remitente personalizado requiere un dominio verificado.",
+        "logo_too_large": "El archivo del logotipo es demasiado grande.",
+        "logo_mime_rejected": "Usa un logotipo PNG, JPEG o WebP.",
+        "logo_svg_rejected": "No se permiten logotipos SVG ni HTML.",
+        "logo_magic_mismatch": "El tipo de archivo del logotipo no coincide con el contenido.",
+        "default_locale_not_in_program": "El idioma predeterminado debe estar entre los idiomas del programa.",
+        "vendor_attribution_locked": "La atribución Product of Aipify no se puede quitar."
+      }
     },
     "emailAdmin": {
       "title": "Plantillas de correo de Sales Partner",

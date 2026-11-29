@@ -3,6 +3,7 @@
  * Server must resolve tenant/program — never trust client IDs alone.
  */
 
+import { LOCALES } from "@/lib/i18n/config";
 import { SALES_PARTNER_WHITE_LABEL_LOGO } from "./constants";
 
 export type SalesPartnerWhiteLabelBranding = {
@@ -128,7 +129,7 @@ export function defaultSalesPartnerWhiteLabel(
     termsUrl: null,
     privacyUrl: null,
     socialLinks: [],
-    programLocales: ["en", "no"],
+    programLocales: [...LOCALES],
     defaultLocale: "en",
     allowRemoveVendorAttribution: false,
   };

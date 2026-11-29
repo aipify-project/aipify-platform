@@ -573,8 +573,23 @@
       "title": "Sales Partner branding",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
       "saveBlocked": "Saving branding is not available yet for this workspace.",
-      "persisted": "Saved in Core",
-      "notPersisted": "Not saved in Core yet"
+      "persisted": "Saved",
+      "notPersisted": "Not stored yet",
+      "issues": {
+        "company_name_required": "Enter the company name.",
+        "program_name_required": "Enter the program name.",
+        "invalid_primary_color": "Choose a valid primary colour.",
+        "invalid_secondary_color": "Choose a valid secondary colour.",
+        "invalid_https_url": "Use a secure https link.",
+        "invalid_reply_to": "Enter a valid reply-to email.",
+        "custom_from_without_verified_domain": "A custom sender address needs a verified domain.",
+        "logo_too_large": "The logo file is too large.",
+        "logo_mime_rejected": "Use a PNG, JPEG, or WebP logo.",
+        "logo_svg_rejected": "SVG and HTML logos are not allowed.",
+        "logo_magic_mismatch": "The logo file type does not match the file contents.",
+        "default_locale_not_in_program": "The default language must be one of the program languages.",
+        "vendor_attribution_locked": "Product of Aipify attribution cannot be removed."
+      }
     },
     "onboarding": {
       "title": "Sales Partner setup",

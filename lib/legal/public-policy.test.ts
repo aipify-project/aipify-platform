@@ -21,7 +21,10 @@ for (const locale of locales) {
 
 const facts = publicLegalControllerFacts();
 assert.equal(facts.legalCompanyName, "Aipify Group AS");
-assert.match(facts.organizationNumberDisplay, /937/);
+assert.equal(facts.organizationNumber, "937978960");
+assert.equal(facts.organizationNumberDisplay, "937 978 960");
+assert.equal(facts.registeredOfficeStreet, "Daniel Hansens gate 7");
+assert.match(facts.headquartersAddress, /Daniel Hansens gate 7/);
 assert.equal(facts.website, "https://aipify.ai");
 
 console.log("lib/legal/public-policy.test.ts: ok");
