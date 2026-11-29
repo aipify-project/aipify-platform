@@ -1,16 +1,47 @@
 import { DeveloperSettingsPanel } from "@/components/app/install-engine";
+import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { SettingsSubnav } from "@/components/app/settings/SettingsSubnav";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { requireAppSettingsOwnerAdminAccess } from "@/lib/app/settings/require-settings-owner-admin";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export default async function AppDeveloperSettingsPage() {
   const locale = await getLocale();
-  const dict = await getDictionary(locale, ["install", "settings", "branding"]);
+  const dict = {
+    ...(await getCustomerAppDictionaryForSplits(locale, ["settings"])),
+    ...(await getDictionary(locale, ["install", "settings", "branding"])),
+  };
   const t = createTranslator(dict);
+  const p = "customerApp.settings";
+
+  const supabase = await createClient();
+  const access = await requireAppSettingsOwnerAdminAccess(supabase);
+  if (!access.ok) {
+    if (access.reason === "unauthenticated") {
+      redirect("/login?next=/app/settings/developer");
+    }
+    return (
+      <div className={`${AppLayoutClasses.page} max-w-3xl`}>
+        <PlatformEmptyState
+          title={t(`${p}.organizationSettingsAccess.deniedTitle`)}
+          message={t(`${p}.organizationSettingsAccess.deniedBody`)}
+          primaryAction={{
+            label: t(`${p}.organizationSettingsAccess.backToApp`),
+            href: "/app",
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className={`${AppLayoutClasses.page} space-y-6`}>
       <SettingsSubnav
         active="developer"
         labels={{
@@ -34,10 +65,7 @@ export default async function AppDeveloperSettingsPage() {
           rotating: t("install.modern.developer.rotating"),
           rotated: t("install.modern.developer.rotated"),
           rotateError: t("install.modern.developer.rotateError"),
-          apiKeys: t("install.modern.developer.apiKeys"),
-          apiKeysHint: t("install.modern.developer.apiKeysHint"),
-          sdk: t("install.modern.developer.sdk"),
-          sdkHint: t("install.modern.developer.sdkHint"),
+          rotateConfirm: t("install.modern.developer.rotateConfirm"),
           diagnostics: t("install.modern.developer.diagnostics"),
           diagnosticsHint: t("install.modern.developer.diagnosticsHint"),
           securityRules: t("install.modern.developer.securityRules"),

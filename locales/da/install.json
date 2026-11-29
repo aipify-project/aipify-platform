@@ -121,7 +121,8 @@
       "securityRules": "Tokensikkerhed",
       "installations": "Installationer",
       "noInstallations": "Ingen installationer endnu. Start fra Forbind Aipify.",
-      "tokenMasked": "Token skjult · roter for at vise ny token"
+      "tokenMasked": "Token skjult · roter for at vise ny token",
+      "rotateConfirm": "Rotering erstatter den aktuelle installationsnøgle. Eksisterende installationer, der bruger den gamle nøgle, holder op med at virke, indtil de opdateres. Fortsætte?"
     }
   }
 }

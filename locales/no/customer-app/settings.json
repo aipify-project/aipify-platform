@@ -5,7 +5,7 @@
     "sections": {
       "notifications": "Notification levels",
       "presence": "Presence & desktop",
-      "quietHours": "Quiet hours",
+      "quietHours": "Stilleperioder",
       "executiveBriefing": "Presence & executive feed",
       "desktop": "Desktop presence",
       "developer": "Developer",
@@ -458,8 +458,8 @@
         }
       },
       "billingSubscription": {
-        "title": "Fakturering",
-        "description": "Se abonnement og kommersiell status.",
+        "title": "Abonnement og fakturering",
+        "description": "Se abonnement, fakturaer og kommersiell status.",
         "links": {
           "billing": {
             "href": "/app/settings/billing",
@@ -472,18 +472,28 @@
         "description": "Tilkoblede systemer som organisasjonen bruker.",
         "links": {
           "connectedApps": {
-            "href": "/app/platform/integrations/connected",
+            "href": "/app/platform/integrations",
             "label": "Tilkoblede apper"
           }
         }
       },
       "developerAccess": {
-        "title": "Utvikler",
-        "description": "Installasjonstokener og utviklerdiagnostikk for arbeidsområdet.",
+        "title": "Avanserte innstillinger",
+        "description": "Installasjonsnøkler, domenestatus og diagnostikk for autoriserte roller.",
         "links": {
           "developer": {
             "href": "/app/settings/developer",
             "label": "Utviklerinnstillinger"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Personvern",
+        "description": "Hvordan Aipify håndterer organisasjonens data og lisens tillit.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Tillit og lisens"
           }
         }
       }
@@ -536,7 +546,10 @@
         "trialing": "Prøveperiode",
         "cancelled": "Avsluttet"
       }
-    }
+    },
+    "saveError": "Kunne ikke lagre preferanser. Prøv igjen.",
+    "loadFailed": "Kunne ikke laste preferanser. Prøv igjen.",
+    "homeBreadcrumb": "Arbeidsområde"
   },
   "governance": {
     "center": {
@@ -687,7 +700,18 @@
     "reportsTitle": "Compliance-rapporter",
     "reportsSubtitle": "Generer strukturerte compliance- og sikkerhetsrapporter.",
     "generate": "Generer",
-    "noReports": "Ingen rapporter generert ennå."
+    "noReports": "Ingen rapporter generert ennå.",
+    "emptyTitle": "Sikkerhetsoversikt utilgjengelig",
+    "emptyBody": "Aipify kunne ikke laste sikkerhetsstatus for dette arbeidsområdet. Sjekk tilgangen din, eller gå til påloggingsbekreftelse.",
+    "loadError": "Noe uventet skjedde under lasting av sikkerhetsstatus. Prøv igjen.",
+    "retry": "Prøv igjen",
+    "backToSettings": "Tilbake til Innstillinger",
+    "secretsExpiring": "legitimasjon som trenger oppmerksomhet",
+    "accessDeniedTitle": "Tilgang begrenset",
+    "accessDeniedBody": "Du har ikke tillatelse til å se sikkerhet og samsvar for dette arbeidsområdet. Be en eier eller administrator om tilgang.",
+    "loadErrorTitle": "Kunne ikke laste sikkerhetsoversikt",
+    "loadErrorBody": "Noe uventet skjedde under lasting av sikkerhetsstatus. Prøv igjen.",
+    "openSecurityOverview": "Åpne sikkerhetsoversikt"
   },
   "enterpriseDeployment": {
     "title": "Enterprise-utrulling",
@@ -6406,37 +6430,21 @@
     }
   },
   "securityHub": {
-    "title": "Security",
-    "subtitle": "Manage sign-in verification, sessions, devices, and account protection for your workspace.",
-    "comingSoon": "Coming soon",
-    "planned": "Planned",
+    "title": "Sikkerhet",
+    "subtitle": "Administrer påloggingsbekreftelse, gjenoppretting og kontosikkerhet for arbeidsområdet.",
+    "comingSoon": "Kommer snart",
+    "planned": "Planlagt",
+    "breadcrumbSettings": "Innstillinger",
     "items": {
       "signInVerification": {
-        "title": "Sign-in verification",
-        "description": "Protect administrative access with authenticator-based verification.",
-        "status": "Available"
-      },
-      "sessionManagement": {
-        "title": "Session management",
-        "description": "Review active sessions and sign out remotely when needed."
-      },
-      "deviceHistory": {
-        "title": "Device history",
-        "description": "See trusted devices that have accessed this workspace."
+        "title": "Påloggingsbekreftelse",
+        "description": "Beskytt tilgang med bekreftelse fra en autentiseringsapp.",
+        "status": "Tilgjengelig"
       },
       "recoveryMethods": {
-        "title": "Recovery methods",
-        "description": "Manage recovery codes and backup sign-in options.",
-        "status": "Available"
-      },
-      "passkeys": {
-        "title": "Passkeys",
-        "description": "Future support for passwordless enterprise sign-in."
-      },
-      "loginActivity": {
-        "title": "Login activity",
-        "description": "Review security events and sign-in activity in the Security Center.",
-        "status": "Available"
+        "title": "Gjenopprettingsmetoder",
+        "description": "Administrer gjenopprettingskoder og reservedeler for pålogging.",
+        "status": "Tilgjengelig"
       }
     }
   }

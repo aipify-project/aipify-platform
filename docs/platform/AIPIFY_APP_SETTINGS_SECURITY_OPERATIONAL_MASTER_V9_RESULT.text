@@ -1,0 +1,100 @@
+AIPIFY_APP_SETTINGS_SECURITY_OPERATIONAL_MASTER_V9 — RESULT
+Agent 2 | 2026-11-29
+Repo: aipify-project/aipify-platform
+Branch: agent/app-settings-security-operational-master-v9-20261129
+Worktree: aipify-app-settings-security-operational-v9-20261129
+
+================================================================
+A. PREREQUISITE — #595 LIVE
+================================================================
+PR #595 MERGED · merge SHA a739f2c3e4f149d7c6df77994b373f7b6895fe1e
+Vercel Production (both):
+  - aipify-platform · dpl_8KdrAT74… · success
+  - aipify-platform-iz5z · dpl_Jo23Z81W… · success
+Status: LIVE
+
+#584: do not merge (unchanged).
+
+================================================================
+B. SETTINGS HUB / FIVE SCREENS
+================================================================
+/app/settings
+  CODE_READY → INTEGRATION_READY (preferences save via /api/presence/preferences + update_user_timezone)
+  - AppLayoutClasses.page (max-w 1560)
+  - Icon + title + description + chevron category cards
+  - Operative categories: company profile, security, subscription/billing, integrations, privacy, advanced
+  - Language (AppLanguageSelector + flags), timezone (human-friendly Intl labels), Stilleperioder / Quiet periods (not “Quiet hours”)
+  - Real save/reload + load/save error states
+  Locales: en/no/sv/da/pl/uk/es
+
+/app/settings/security
+  CODE_READY
+  - Same width/layout; only operative destinations (2FA + recovery)
+  - Passkeys / device history / planned session cards HIDDEN
+
+/app/settings/two-factor
+  CODE_READY (existing Core 2FA contracts unchanged; layout width aligned)
+
+/app/settings/developer
+  CODE_READY
+  - Owner/admin gate; empty/error states; AipifyLoader
+  - API keys / SDK sections removed from customer view (not operative)
+  - Rotate requires localized confirm; no silent rotation in this job
+
+================================================================
+C–D. ACCOUNT SECURITY + /app/security EMPTY FIX
+================================================================
+Root cause of empty /app/security: missing GET /api/aipify/security/dashboard
+  → added route (auth + requireReadyAppPortalContext + security.view|manage + rpc get_security_dashboard)
+SecurityComplianceDashboardPanel
+  → loading / ready / empty / denied / error + retry (no silent blank)
+Status: CODE_READY · INTEGRATION_READY (RPC already on Core; APP route now present)
+E2E_VERIFIED: not claimed (authorized tenant smoke pending after deploy)
+
+================================================================
+E. STAGING YES PACK
+================================================================
+docs/platform/AIPIFY_APP_SETTINGS_SECURITY_OPERATIONAL_MASTER_V9_YES_PACK.md
+All listed SHA256 re-verified 2026-11-29 · ALL_OK
+NO SQL apply in this job · NO Production SQL · NO publish-live · NO freeze edit
+Owner action: copy-paste YES sections 1→3 (then 4/5/6 separately)
+
+================================================================
+F. V8 REST (from #595 + this job)
+================================================================
+Nav duplicates (Kundeforhold footer / Kundeservice under Administrasjon): LIVE via #595
+Integrations catalog hide stripe/canva: LIVE via #595 (APP filter)
+Support UX chips/Products/system events: LIVE via #595
+Attachments: still blocked (no Core contract / Agent 3)
+Wizard four methods: CODE_READY (no unauthorized external access)
+
+================================================================
+G. MULTI-WEBSITE
+================================================================
+Agent 1 contract lib/kompis-multi-website/agent1-contract.ts · purchaseCtaAllowed=false
+50% model documented · no price hardcode · no checkout bypass
+Status: CODE_READY · blocked on Agent 1 quote/checkout LIVE
+
+================================================================
+H. BEDRIFT / APPEARANCE / DESIGN PACK
+================================================================
+Bedrift invite transport: blocked on Agent 4 (TEAM_INVITE_DELIVERY_CONNECTED=false)
+Appearance publish-live: false · writer kill-switch false · Staging writer env YES pending
+Design Pack CTA: false · 249 NOK not approved
+Public chain freeze drift=3: document only · no rebaseline
+Protected runtime: untouched
+
+================================================================
+I. DELIVERY
+================================================================
+Ordinary APP code: this PR (settings/security operational V9)
+COMPLETE: DENIED — Staging Core baseline YES not applied; Agent 1 checkout; Agent 4 email; Appearance publish/bind; authorized E2E screenshots pending
+One YES pack: V9_YES_PACK.md (above)
+One RESULT: this file (+ Downloads copy)
+
+Next owner actions:
+1) Staging YES §1 baseline → §2 writer env → §3 V5 candidates (exact SHAs)
+2) Agent 1: Design Pack + extra-website commerce LIVE
+3) Agent 4: invite/welcome transport YES
+4) Named YES for Appearance publish-live + freeze bind (separate)
+5) Authorized E2E smoke on settings / security / developer after this PR is LIVE

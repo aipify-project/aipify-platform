@@ -1,17 +1,38 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { TwoFactorSetupPanel } from "@/components/app/two-factor";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { lookupDictionaryString } from "@/lib/i18n/lookup-dictionary-string";
 import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function TwoFactorSettingsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "twoFactor");
   const t = createTranslator(dict);
   const p = "customerApp.twoFactor";
+  const settingsLabel =
+    lookupDictionaryString(dict, "customerApp.securityHub.breadcrumbSettings") ??
+    t(`${p}.backToSettings`);
+  const securityLabel =
+    lookupDictionaryString(dict, "customerApp.securityHub.title") ?? settingsLabel;
 
   return (
-    <div className="mx-auto max-w-3xl p-6">
+    <div className={`${AppLayoutClasses.page} space-y-6`}>
+      <div>
+        <p className="text-sm font-medium text-aipify-text-secondary">
+          <Link href="/app/settings" className="hover:text-violet-700">
+            {settingsLabel}
+          </Link>
+          <span className="mx-1.5">/</span>
+          <Link href="/app/settings/security" className="hover:text-violet-700">
+            {securityLabel}
+          </Link>
+          <span className="mx-1.5">/</span>
+          <span>{t(`${p}.title`)}</span>
+        </p>
+      </div>
       <Suspense
         fallback={
           <AipifyLoadingState message={t(`${p}.loading`)} centered showStatusIndicator={false} />

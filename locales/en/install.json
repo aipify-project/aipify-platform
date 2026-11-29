@@ -274,7 +274,8 @@
       "securityRules": "Token security",
       "installations": "Installations",
       "noInstallations": "No installations yet. Start from Connect Aipify.",
-      "tokenMasked": "Token hidden · rotate to reveal a new token"
+      "tokenMasked": "Token hidden · rotate to reveal a new token",
+      "rotateConfirm": "Rotating replaces the current install token. Existing installs using the old token will stop working until updated. Continue?"
     }
   }
 }

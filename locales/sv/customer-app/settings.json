@@ -5,7 +5,7 @@
     "sections": {
       "notifications": "Notification levels",
       "presence": "Presence & desktop",
-      "quietHours": "Quiet hours",
+      "quietHours": "Tysta perioder",
       "executiveBriefing": "Presence & executive feed",
       "desktop": "Desktop presence",
       "developer": "Developer",
@@ -428,8 +428,8 @@
         }
       },
       "billingSubscription": {
-        "title": "Fakturering",
-        "description": "Granska prenumeration och kommersiell status.",
+        "title": "Prenumeration och fakturering",
+        "description": "Granska prenumeration, fakturor och kommersiell status.",
         "links": {
           "billing": {
             "href": "/app/settings/billing",
@@ -442,18 +442,28 @@
         "description": "Anslutna system som organisationen använder.",
         "links": {
           "connectedApps": {
-            "href": "/app/platform/integrations/connected",
+            "href": "/app/platform/integrations",
             "label": "Anslutna appar"
           }
         }
       },
       "developerAccess": {
-        "title": "Utvecklare",
-        "description": "Installationstokens och utvecklar diagnostik för arbetsytan.",
+        "title": "Avancerade inställningar",
+        "description": "Installationsnycklar, domänstatus och diagnostik för behöriga roller.",
         "links": {
           "developer": {
             "href": "/app/settings/developer",
             "label": "Utvecklarinställningar"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Integritet",
+        "description": "Hur Aipify hanterar organisationens data och licenstillit.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Tillit och licens"
           }
         }
       }
@@ -506,7 +516,10 @@
         "trialing": "Provperiod",
         "cancelled": "Avslutad"
       }
-    }
+    },
+    "saveError": "Kunde inte spara preferenser. Försök igen.",
+    "loadFailed": "Kunde inte läsa in preferenser. Försök igen.",
+    "homeBreadcrumb": "Arbetsyta"
   },
   "governance": {
     "center": {
@@ -657,7 +670,18 @@
     "reportsTitle": "Compliance-rapporter",
     "reportsSubtitle": "Generera rapporter.",
     "generate": "Generera",
-    "noReports": "Inga rapporter ännu."
+    "noReports": "Inga rapporter ännu.",
+    "emptyTitle": "Säkerhetsöversikt otillgänglig",
+    "emptyBody": "Aipify kunde inte läsa in säkerhetsstatus för den här arbetsytan. Kontrollera din åtkomst eller gå till inloggningsverifiering.",
+    "loadError": "Något oväntat hände när säkerhetsstatusen skulle läsas in. Försök igen.",
+    "retry": "Försök igen",
+    "backToSettings": "Tillbaka till Inställningar",
+    "secretsExpiring": "uppgifter som behöver uppmärksamhet",
+    "accessDeniedTitle": "Åtkomst begränsad",
+    "accessDeniedBody": "Du har inte behörighet att visa säkerhet och efterlevnad för den här arbetsytan. Be en ägare eller administratör om åtkomst.",
+    "loadErrorTitle": "Kunde inte läsa in säkerhetsöversikt",
+    "loadErrorBody": "Något oväntat hände när säkerhetsstatusen skulle läsas in. Försök igen.",
+    "openSecurityOverview": "Öppna säkerhetsöversikt"
   },
   "enterpriseDeployment": {
     "title": "Enterprise-utrullning",
@@ -6088,37 +6112,21 @@
     "completed": "Slutförda"
   },
   "securityHub": {
-    "title": "Security",
-    "subtitle": "Manage sign-in verification, sessions, devices, and account protection for your workspace.",
-    "comingSoon": "Coming soon",
-    "planned": "Planned",
+    "title": "Säkerhet",
+    "subtitle": "Hantera inloggningsverifiering, återställning och kontoskydd för arbetsytan.",
+    "comingSoon": "Kommer snart",
+    "planned": "Planerad",
+    "breadcrumbSettings": "Inställningar",
     "items": {
       "signInVerification": {
-        "title": "Sign-in verification",
-        "description": "Protect administrative access with authenticator-based verification.",
-        "status": "Available"
-      },
-      "sessionManagement": {
-        "title": "Session management",
-        "description": "Review active sessions and sign out remotely when needed."
-      },
-      "deviceHistory": {
-        "title": "Device history",
-        "description": "See trusted devices that have accessed this workspace."
+        "title": "Inloggningsverifiering",
+        "description": "Skydda åtkomst med verifiering via autentiseringsapp.",
+        "status": "Tillgänglig"
       },
       "recoveryMethods": {
-        "title": "Recovery methods",
-        "description": "Manage recovery codes and backup sign-in options.",
-        "status": "Available"
-      },
-      "passkeys": {
-        "title": "Passkeys",
-        "description": "Future support for passwordless enterprise sign-in."
-      },
-      "loginActivity": {
-        "title": "Login activity",
-        "description": "Review security events and sign-in activity in the Security Center.",
-        "status": "Available"
+        "title": "Återställningsmetoder",
+        "description": "Hantera återställningskoder och reservalternativ för inloggning.",
+        "status": "Tillgänglig"
       }
     }
   },

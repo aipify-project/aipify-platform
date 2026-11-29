@@ -127,8 +127,8 @@
         }
       },
       "billingSubscription": {
-        "title": "Rozliczenia",
-        "description": "Przeglądaj subskrypcję i status handlowy.",
+        "title": "Subskrypcja i rozliczenia",
+        "description": "Przeglądaj subskrypcję, faktury i status handlowy.",
         "links": {
           "billing": {
             "href": "/app/settings/billing",
@@ -141,18 +141,28 @@
         "description": "Połączone systemy używane przez organizację.",
         "links": {
           "connectedApps": {
-            "href": "/app/platform/integrations/connected",
+            "href": "/app/platform/integrations",
             "label": "Połączone aplikacje"
           }
         }
       },
       "developerAccess": {
-        "title": "Deweloper",
-        "description": "Tokeny instalacji i diagnostyka deweloperska obszaru roboczego.",
+        "title": "Ustawienia zaawansowane",
+        "description": "Klucze instalacji, status domeny i diagnostyka dla uprawnionych ról.",
         "links": {
           "developer": {
             "href": "/app/settings/developer",
             "label": "Ustawienia deweloperskie"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Prywatność",
+        "description": "Jak Aipify obsługuje dane organizacji i zaufanie licencyjne.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Zaufanie i licencja"
           }
         }
       }
@@ -205,7 +215,28 @@
         "trialing": "Okres próbny",
         "cancelled": "Anulowany"
       }
-    }
+    },
+    "saveError": "Nie udało się zapisać preferencji. Spróbuj ponownie.",
+    "loadFailed": "Nie udało się wczytać preferencji. Spróbuj ponownie.",
+    "timezone": "Strefa czasowa",
+    "timezoneHint": "Powitania i briefingi używają Twojej lokalnej strefy czasowej.",
+    "sections": {
+      "notifications": "Poziomy powiadomień",
+      "presence": "Obecność Companion",
+      "quietHours": "Okresy ciszy",
+      "executiveBriefing": "Briefing wykonawczy",
+      "desktop": "Desktop Companion",
+      "developer": "Deweloper",
+      "updates": "Aktualizacje",
+      "learning": "Uczenie"
+    },
+    "accountPreferences": {
+      "languageSection": "Język",
+      "languageHint": "Język panelu klienta. Zmiana synchronizuje się z górnym paskiem."
+    },
+    "save": "Zapisz",
+    "saved": "Zapisano",
+    "homeBreadcrumb": "Przestrzeń robocza"
   },
   "expertiseOperations": {
     "title": "Centrum Ekspertyz",
@@ -1378,5 +1409,101 @@
     "searchResults": "Wyniki wyszukiwania",
     "loadError": "Nie udało się wczytać Centrum dokumentów. Spróbuj ponownie.",
     "retry": "Spróbuj ponownie"
+  },
+  "securityCompliance": {
+    "title": "Bezpieczeństwo i zgodność",
+    "subtitle": "Silnik polityk, zarządzanie danymi, wnioski o prywatność i incydenty bezpieczeństwa.",
+    "principle": "Before Aipify acts, it asks: Am I allowed to do this?",
+    "privacyNote": "Raw secrets are never stored in normal database tables. Audit logs are retained per policy.",
+    "loading": "Verifying security posture…",
+    "open": "Open Security",
+    "openIncidents": "open incidents",
+    "criticalIncidents": "critical",
+    "emergencyStopActive": "Emergency Stop is active — new actions are blocked",
+    "incidents": "Incidents",
+    "secrets": "Secrets",
+    "policies": "Access policies",
+    "compliance": "Compliance",
+    "dataGovernance": "Data governance",
+    "recentDecisions": "Recent policy decisions",
+    "noDecisions": "No policy decisions yet.",
+    "back": "Back to Security",
+    "backCompliance": "Back to Compliance",
+    "incidentsTitle": "Security incidents",
+    "incidentsSubtitle": "Track and resolve security events across your tenant.",
+    "noIncidents": "No security incidents recorded.",
+    "resolve": "Resolve",
+    "secretsTitle": "Secrets & credentials",
+    "secretsSubtitle": "Secret references only — raw values are stored in approved vault.",
+    "noSecrets": "No secret references registered.",
+    "noRawSecrets": "Raw secret values are never shown after creation. Only references are stored.",
+    "rotate": "Rotate",
+    "revoke": "Revoke",
+    "policiesTitle": "Access policies",
+    "policiesSubtitle": "Role-based access rules evaluated by the Policy Engine.",
+    "testPolicy": "Test policy evaluation",
+    "requiresApproval": "Requires approval",
+    "complianceTitle": "Compliance",
+    "complianceSubtitle": "GDPR toolkit, retention policies, and compliance reports.",
+    "privacyRequests": "Privacy requests",
+    "reports": "Reports",
+    "securityLink": "Security",
+    "privacyPending": "Pending privacy requests",
+    "retentionPolicies": "Retention policies",
+    "deploymentMode": "Deployment mode",
+    "generateReport": "Generate security posture report",
+    "applyRetention": "Apply retention policies",
+    "privacyTitle": "Privacy requests",
+    "privacySubtitle": "Export, deletion, and anonymization requests (GDPR-style).",
+    "createRequest": "Create privacy request",
+    "export": "Export data",
+    "delete": "Delete data",
+    "anonymize": "Anonymize data",
+    "emailPlaceholder": "Subject email",
+    "submit": "Submit request",
+    "noRequests": "No privacy requests yet.",
+    "governanceTitle": "Data governance",
+    "governanceSubtitle": "Data classifications, residency, and retention overview.",
+    "classifications": "Data classifications",
+    "retention": "Retention policies",
+    "cloudSync": "Cloud sync",
+    "redaction": "Redaction",
+    "yes": "Yes",
+    "no": "No",
+    "days": "days",
+    "reportsTitle": "Compliance reports",
+    "reportsSubtitle": "Generate structured compliance and security reports.",
+    "generate": "Generate",
+    "noReports": "No reports generated yet.",
+    "emptyTitle": "Przegląd bezpieczeństwa niedostępny",
+    "emptyBody": "Aipify nie mógł wczytać statusu bezpieczeństwa dla tej przestrzeni roboczej. Sprawdź dostęp lub przejdź do weryfikacji logowania.",
+    "loadError": "Wystąpił nieoczekiwany błąd podczas wczytywania statusu bezpieczeństwa. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "backToSettings": "Powrót do Ustawień",
+    "secretsExpiring": "poświadczenia wymagające uwagi",
+    "accessDeniedTitle": "Dostęp ograniczony",
+    "accessDeniedBody": "Nie masz uprawnień do przeglądania bezpieczeństwa i zgodności w tej przestrzeni roboczej. Poproś właściciela lub administratora o dostęp.",
+    "loadErrorTitle": "Nie udało się wczytać przeglądu bezpieczeństwa",
+    "loadErrorBody": "Podczas wczytywania statusu bezpieczeństwa wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
+    "openSecurityOverview": "Otwórz przegląd bezpieczeństwa"
+  },
+  "securityHub": {
+    "title": "Bezpieczeństwo",
+    "subtitle": "Zarządzaj weryfikacją logowania, odzyskiwaniem i ochroną konta w przestrzeni roboczej.",
+    "comingSoon": "Wkrótce",
+    "planned": "Planowane",
+    "breadcrumbSettings": "Ustawienia",
+    "items": {
+      "signInVerification": {
+        "title": "Weryfikacja logowania",
+        "description": "Chroń dostęp weryfikacją w aplikacji uwierzytelniającej.",
+        "status": "Dostępne"
+      },
+      "recoveryMethods": {
+        "title": "Metody odzyskiwania",
+        "description": "Zarządzaj kodami odzyskiwania i zapasowymi opcjami logowania.",
+        "status": "Dostępne"
+      }
+    }
   }
 }

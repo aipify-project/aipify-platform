@@ -121,7 +121,8 @@
       "securityRules": "Tokensäkerhet",
       "installations": "Installationer",
       "noInstallations": "Inga installationer ännu. Börja från Anslut Aipify.",
-      "tokenMasked": "Token dold · rotera för att visa ny token"
+      "tokenMasked": "Token dold · rotera för att visa ny token",
+      "rotateConfirm": "Rotering ersätter den aktuella installationsnyckeln. Befintliga installationer som använder den gamla nyckeln slutar fungera tills de uppdateras. Fortsätta?"
     }
   }
 }

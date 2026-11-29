@@ -49,8 +49,18 @@ describe("operative settings presentation", () => {
               description: "Tilkoblede systemer",
               links: {
                 connectedApps: {
-                  href: "/app/platform/integrations/connected",
+                  href: "/app/platform/integrations",
                   label: "Tilkoblede apper",
+                },
+              },
+            },
+            privacy: {
+              title: "Personvern",
+              description: "Tillit og lisens",
+              links: {
+                trustLicense: {
+                  href: "/app/license",
+                  label: "Tillit og lisens",
                 },
               },
             },
@@ -69,7 +79,7 @@ describe("operative settings presentation", () => {
       },
     });
 
-    assert.equal(categories.length, 4);
+    assert.equal(categories.length, 5);
     const hrefs = categories.flatMap((c) => c.links.map((l) => l.href));
     assert.ok(hrefs.every((href) => isOperativeSettingsHref(href)));
     assert.ok(!hrefs.some((href) => href.includes("presence")));

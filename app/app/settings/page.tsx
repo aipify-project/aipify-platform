@@ -75,6 +75,8 @@ export default async function SettingsPage() {
       labels={{
         title,
         subtitle,
+        homeBreadcrumb:
+          lookupDictionaryString(dict, `${p}.homeBreadcrumb`) ?? t(`${p}.title`),
         sections: {
           notifications: t(`${p}.sections.notifications`),
           quietHours: t(`${p}.sections.quietHours`),
@@ -87,6 +89,8 @@ export default async function SettingsPage() {
         levels: levelLabels,
         save: t(`${p}.save`),
         saved: t(`${p}.saved`),
+        saveError: t(`${p}.saveError`),
+        loadFailed: t(`${p}.loadFailed`),
         categories: buildOperativeSettingsCategories(dict),
       }}
       currentLocale={coerceToAppLocale(locale)}
