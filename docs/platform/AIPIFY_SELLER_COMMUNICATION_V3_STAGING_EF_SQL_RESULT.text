@@ -1,0 +1,25 @@
+AIPIFY_SELLER_COMMUNICATION_V3_STAGING_FINAL_SQL_OWNER_YES — RESULT
+Agent 3 | 2026-11-29
+
+STAGING ONLY: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw: UNCHANGED
+
+APPLIED
+E csp_partner_message_list_folder_filter_v1.sql
+  SHA256 514193646330c800693813743881b1fecf5eef094d4492eadbcdf2df85b34d4e
+F csp_platform_partner_message_unread_count_v1.sql
+  SHA256 189598f97db10b917beac94915a65bdcd87d04bfd0d90b1ce912f057f23d81c7
+Order E → F. A–D not reapplied. Ledger 20261990000004 / 20261990000005.
+
+VERIFY
+- Objects present: list(uuid,int,text), list(uuid,int), platform unread, set/restore folder
+- Unauth list/set/restore/platform-unread → unauthorized
+- RLS+FORCE on messages + user_state; no direct anon/auth select/delete
+- EXECUTE auth only; anon/public false; no hard delete
+- Email transport closed
+- Authenticated folder/unread E2E: BLOCKED (no sessions; no new users)
+
+PRODUCTION READINESS
+Pack: docs/platform/AIPIFY_SELLER_COMMUNICATION_V3_PRODUCTION_ACTIVATION_YES_PACK.md
+Order B → C → D → E → F | A SKIP
+No Production SQL this run. COMPLETE still requires authorized E2E after Production YES.
