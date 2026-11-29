@@ -1,5 +1,6 @@
 import { SettingsSubnav } from "@/components/app/settings/SettingsSubnav";
 import { CustomerUpdatesPanel } from "@/components/app/update-engine";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -10,7 +11,7 @@ export default async function AppSettingsUpdatesPage() {
   const t = createTranslator(dict);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-6">
+    <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
       <SettingsSubnav
         active="updates"
         labels={{

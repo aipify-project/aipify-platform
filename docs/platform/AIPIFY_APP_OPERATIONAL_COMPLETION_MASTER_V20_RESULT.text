@@ -1,0 +1,136 @@
+AIPIFY_AGENT_2_APP_OPERATIONAL_COMPLETION_MASTER_V20 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Branch: agent/app-operational-completion-v20
+Base: origin/main 7ad5c01750b5ecb96fd0beee609d1ed35f16aec6 (#671)
+Worktree: /Users/veltrix/Development/aipify-app-operational-completion-v20-20261129
+
+================================================================
+PER-TRACK STATUS
+================================================================
+3 Feedback journey .............. CODE_READY · E2E_BLOCKED (owner submit required; rows=0)
+4 Bedrift / Team Center ......... CODE_READY · SQL APPLY_BLOCKED (YES pack 0–2)
+5 Appearance / website scope .... CODE_READY · SQL APPLY_BLOCKED (YES pack 3–4)
+6 Paid products / APP access .... CODE_READY (root cause fixed in APP; browser proof pending deploy+owner reload)
+7 Dashboard / shell / settings .. CODE_READY (partial: Settings→Updates width; Skills hide preserved)
+8 Integrations / multi-site ..... CODE_READY (Stripe/Canva catalog hide verified; no new purchase path)
+9 Legacy / Platform nav ......... CODE_READY (Skills nav remain hidden; no destructive cleanup)
+
+COMPLETE: NO (no fabricated E2E; SQL YES pending; owner browser proof pending)
+OPERATIONAL: NO until paid-product reload proof after LIVE deploy
+E2E_VERIFIED: NO
+
+================================================================
+P0 PAID PRODUCT — ROOT CAUSE (verified Production evidence)
+================================================================
+Paid org TENANT 32d748eb-9a66-4174-a416-18a813610d3e (organizations.name Unonight;
+customers.id same UUID; company 7126b75f-…):
+- Program dd03a1cc-… kind=tenant_commercial active
+- Snapshot RPC get_sales_partner_program_license_snapshot returns:
+  ok=true status=active source=paid_subscription license_level_key=starter
+  max_active_sellers=10 active_seller_count=1
+- EXECUTE matrix Production: authenticated=false · service_role=true · anon=false
+  (same intentional matrix as Staging; V4 grants package service_role-only)
+
+BUG: APP read paths called the snapshot RPC with the authenticated user client
+(createClient). PostgREST denied EXECUTE → fail-closed → Mine produkter
+salesPartnerCommercial=not_licensed / unknown even though Core license is active.
+
+SECONDARY: load-kompis-product-access used resolveSalesPartnerNavAccess which
+returns source=csp first; Mine produkter incorrectly depended on that OR-path.
+
+FIX (this PR — no SQL, no grant change, no license insert):
+- lib/sales-partner-commercial-product/commercial-license-read.ts
+  server-resolved tenant id → createServiceRoleClient → readSalesPartnerLicenseSnapshots
+- resolveSalesPartnerCommercialProductAccess — paid product ownership only
+- Wired into Mine produkter, nav commercial branch, panel access, products API,
+  tenant seller messages, commercial entitlement helper
+
+UUID domain: for this tenant customer_id == organization_id == owner_tenant_id
+(32d748eb). Mismatch was EXECUTE role, not UUID.
+
+Agent 4 note: branding assert still documents module-gate risk
+(brandingAssertUsesModuleGate). APP does not use tenant_modules for Sales Partner
+product ownership. Agent 4 owns SoR assert SQL.
+
+================================================================
+P0 FEEDBACK
+================================================================
+F1 submit_voc_feedback company_id alignment: PRESENT on Production (do not replay
+SHA 7e789faa…). voc_feedback_submissions rows=0. No admin_reply_* columns yet.
+Agent 3 reply candidate CURRENT repo SHA-256:
+  docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
+  b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
+Master text cited 8878a263… — FILE DRIFT; use current bytes. Do NOT apply thin
+voc_feedback_admin_reply_text_v1.sql SHA 3107403072….
+ShareFeedbackDialog: lock, localized errors, history refresh, admin_reply UI parse
+already LIVE from V19. E2E_BLOCKED until owner submits one real item.
+
+OWNER TEST (authorized APP session only):
+1. Open any /app page → Share feedback (header).
+2. Type meaningful title+body; choose type/priority; optional wants response.
+3. Submit once; note returned id from success/history.
+4. Open history — same id, timestamp, status, response preference.
+5. Report id to Platform Feedback Center correlation.
+6. Do not create synthetic rows; agent will not impersonate.
+
+================================================================
+P0 BEDRIFT / APPEARANCE — Production missing (SHAs unchanged)
+================================================================
+0 suspend_organization_user_last_owner_containment_v1.sql
+   SHA256 8bce00597357160694937c005177b1f54ce3fd0c1c2faf66b8acaaf5ab559e57
+1 get_customer_team_center_member_status_v1.sql
+   SHA256 0cd4902b5a7684913aca7c7445518800c1c2c152dbfffeebf29554e24a1d7857
+2 restore_organization_user_v1.sql
+   SHA256 ee604acce91873e44fbcb39ce3731f1a6bb69e1ae7dc736e73026e3212017a91
+3 website_kompis_appearance_published_snapshot_v1.sql
+   SHA256 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+4 website_kompis_appearance_published_snapshot_grants_v1.sql
+   SHA256 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+Target: qbcqoixhrvhnuwphefvw ONLY. Invite email remains OFF. WRITER/PUBLISH/visitor
+binding remain false pending separate YES.
+
+================================================================
+P1 VERIFIED / SMALL FIXES
+================================================================
+- LEGACY_SKILLS_MARKETPLACE_NAV_VISIBLE=false (inventory 58) preserved
+- PAYMENT_GRACE_PERIOD_DAYS=5 preserved
+- Customer integrations catalog hides stripe+canva (customer-catalog-visibility)
+- Settings → Updates uses AppLayoutClasses.page (1560) instead of max-w-4xl
+- Production aliases at start: main READY dpl_9Fc3J6KS… @ 7ad5c0175
+
+================================================================
+CHANGED FILES (this PR)
+================================================================
+lib/sales-partner-commercial-product/commercial-license-read.ts (new)
+lib/sales-partner-commercial-product/commercial-license-read.test.ts (new)
+lib/sales-partner-commercial-product/license-nav-access.ts
+lib/sales-partner-commercial-product/license-nav-access.test.ts
+lib/commercial-packages/load-kompis-product-access.ts
+lib/app-commerce/commercial-panel-access.ts
+lib/app-commerce/commercial-license-entitlement.ts
+lib/app-commerce/app-commerce-v1.test.ts
+lib/tenant-seller-messages/resolve-context.ts
+lib/tenant-seller-messages/resolve-context.test.ts
+app/api/app/sales-partner/products/route.ts
+app/app/settings/updates/page.tsx
+docs/platform/AIPIFY_APP_OPERATIONAL_COMPLETION_MASTER_V20_RESULT.text
+docs/platform/AIPIFY_APP_OPERATIONAL_COMPLETION_MASTER_V20_YES_PACK.text
+
+TESTS RUN
+npx tsx lib/sales-partner-commercial-product/license-nav-access.test.ts
+npx tsx lib/sales-partner-commercial-product/commercial-license-read.test.ts
+npx tsx lib/tenant-seller-messages/resolve-context.test.ts
+npx tsx lib/app-commerce/app-commerce-v1.test.ts
+npx tsx lib/app-portal/integrations/customer-catalog-visibility.test.ts
+npx tsx lib/platform/legacy-skills-marketplace.test.ts
+
+================================================================
+CROSS-AGENT
+================================================================
+Agent 1: Stripe webhook fulfillment verification; financial SoR; store/checkout
+Agent 3: Apply VOC reply SQL (current SHA above); notification proof after owner submit
+Agent 4: Branding assert SoR (replace tenant_modules gate); Sales Partner UI content
+
+NO SQL applied. NO secrets changed. NO Stripe replay. NO #584.
+END OF RESULT.

@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { KOMPIS_BEDRIFT_MODULE_KEY } from "@/lib/core/access-control-plane/tenant-module-lookup";
-import { resolveSalesPartnerNavAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
+import { resolveSalesPartnerCommercialProductAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
 import { loadWebsiteKompisLicenseQuotaRead } from "@/lib/website-kompis-plans/load-license-quota-read";
 import type { KompisProductAccessRead, WorkspaceLicenseRead } from "./portfolio-presentation";
 
@@ -52,16 +52,9 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
     }
 
     // Paid Sales Partner Starter only — never mark Mine produkter from CSP identity alone.
+    // Snapshot RPC is service_role EXECUTE-only; commercial-license-read uses that path.
     if (user?.id) {
-      try {
-        const partnerNav = await resolveSalesPartnerNavAccess(supabase, user.id, tenantId);
-        access.salesPartnerCommercial =
-          partnerNav.source === "tenant_commercial" && partnerNav.authorized
-            ? "licensed"
-            : "not_licensed";
-      } catch {
-        access.salesPartnerCommercial = "unknown";
-      }
+      access.salesPartnerCommercial = await resolveSalesPartnerCommercialProductAccess(tenantId);
     } else {
       access.salesPartnerCommercial = "not_licensed";
     }
