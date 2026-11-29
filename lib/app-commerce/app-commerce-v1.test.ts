@@ -7,7 +7,16 @@ import {
   isStripeSecretTestMode,
   isStripeSecretLiveMode,
   isCommercePurchaseOrganizationAllowed,
+  classifyStripeSecret,
+  classifyStripeApiFailure,
+  isProductionStripeLiveSecret,
+  redactStripeSecrets,
 } from "./checkout-policy";
+import {
+  evaluateProductionStarterLiveBindingProof,
+  retrieveStripePriceProof,
+  SALES_PARTNER_STARTER_LIVE_BINDING,
+} from "./stripe-retrieve";
 import { createAppCommerceCheckout } from "./create-commerce-checkout";
 import { buildCommerceInvoiceReadModel } from "./invoices-read";
 import { buildAppCommerceCatalog, findPublishedOffer } from "./published-catalog";
@@ -65,10 +74,42 @@ const testGate = resolveAppCommerceCheckoutGate({
 });
 assert.equal(testGate.checkoutEnabled, true);
 
+assert.equal(classifyStripeSecret("sk_live_123"), "sk_live");
+assert.equal(classifyStripeSecret("rk_live_123"), "rk_live");
+assert.equal(classifyStripeSecret("sk_test_123"), "sk_test");
+assert.equal(classifyStripeSecret("rk_test_123"), "rk_test");
+assert.equal(classifyStripeSecret("pk_live_123"), "pk");
+assert.equal(classifyStripeSecret("pk_test_123"), "pk");
+assert.equal(classifyStripeSecret("whsec_123"), "unknown");
+assert.equal(classifyStripeSecret(undefined), "missing");
 assert.equal(isStripeSecretTestMode("sk_test_123"), true);
+assert.equal(isStripeSecretTestMode("rk_test_123"), true);
 assert.equal(isStripeSecretTestMode("sk_live_123"), false);
+assert.equal(isStripeSecretTestMode("rk_live_123"), false);
 assert.equal(isStripeSecretLiveMode("sk_live_123"), true);
+assert.equal(isStripeSecretLiveMode("rk_live_123"), true);
 assert.equal(isStripeSecretLiveMode("sk_test_123"), false);
+assert.equal(isStripeSecretLiveMode("rk_test_123"), false);
+assert.equal(isStripeSecretLiveMode("pk_live_123"), false);
+assert.equal(isProductionStripeLiveSecret("sk_live_123"), true);
+assert.equal(isProductionStripeLiveSecret("rk_live_123"), true);
+assert.equal(isProductionStripeLiveSecret("sk_test_123"), false);
+assert.equal(isProductionStripeLiveSecret("rk_test_123"), false);
+assert.equal(isProductionStripeLiveSecret("pk_live_123"), false);
+assert.equal(isProductionStripeLiveSecret("not-a-key"), false);
+assert.equal(redactStripeSecrets("key rk_live_abc123 failed"), "key [redacted] failed");
+{
+  const denied = classifyStripeApiFailure({
+    status: 403,
+    message:
+      "The provided key 'rk_live_abc123' does not have the required permissions for this endpoint on account 'acct_x'. Having the permission 'rak_price_read' would allow this request to continue.",
+  });
+  assert.equal(denied.kind, "permission_denied");
+  if (denied.kind === "permission_denied") {
+    assert.equal(denied.missingPermission, "rak_price_read");
+    assert.doesNotMatch(denied.message, /rk_live_/);
+  }
+}
 assert.equal(
   isCommercePurchaseOrganizationAllowed("org-a", {
     AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID: "org-a",
@@ -88,6 +129,30 @@ const productionOwnerGate = resolveAppCommerceCheckoutGate({
   AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1",
 });
 assert.equal(productionOwnerGate.checkoutEnabled, true);
+
+const starterLiveBilling = {
+  catalog_products: [
+    {
+      id: "sales_partner_commercial",
+      product_key: "sales_partner_commercial",
+      category: "sales_partner",
+      name: "Sales Partner",
+      published: true,
+      publication_status: "published",
+      purchasable: true,
+      monthly: {
+        offer_id: SALES_PARTNER_STARTER_LIVE_BINDING.offerId,
+        price_status: "published",
+        amount: 49900,
+        currency: "NOK",
+        interval: "month",
+        market: "NO",
+        stripe_price_id: SALES_PARTNER_STARTER_LIVE_BINDING.stripePriceId,
+        trial_days: 0,
+      },
+    },
+  ],
+};
 
 const closedCatalog = buildAppCommerceCatalog({
   billing: publishedBilling,
@@ -160,6 +225,183 @@ async function main() {
   });
   assert.equal(unauthorizedProd.ok, false);
   if (!unauthorizedProd.ok) assert.equal(unauthorizedProd.error, "purchase_not_authorized");
+
+  const orgId = "00000000-0000-4000-8000-000000000099";
+  const starterCatalog = buildAppCommerceCatalog({
+    billing: starterLiveBilling,
+    env: { VERCEL_ENV: "production", AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED: "1" },
+  });
+  const liveCheckoutEnv = {
+    VERCEL_ENV: "production",
+    AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED: "1",
+    STRIPE_SECRET_KEY: "rk_live_x",
+    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID: orgId,
+  };
+  const liveCheckoutInput = {
+    catalog: starterCatalog,
+    offerId: SALES_PARTNER_STARTER_LIVE_BINDING.offerId,
+    customerId: "00000000-0000-4000-8000-000000000001",
+    organizationId: orgId,
+    successUrl: "https://example.com/ok",
+    cancelUrl: "https://example.com/cancel",
+  };
+
+  const closedWithoutFlag = await createAppCommerceCheckout({
+    ...liveCheckoutInput,
+    env: { VERCEL_ENV: "production", STRIPE_SECRET_KEY: "rk_live_x" },
+  });
+  assert.equal(closedWithoutFlag.ok, false);
+  if (!closedWithoutFlag.ok) assert.equal(closedWithoutFlag.error, "checkout_closed");
+
+  const restrictedTestRejected = await createAppCommerceCheckout({
+    ...liveCheckoutInput,
+    env: { ...liveCheckoutEnv, STRIPE_SECRET_KEY: "rk_test_x" },
+  });
+  assert.equal(restrictedTestRejected.ok, false);
+  if (!restrictedTestRejected.ok) assert.equal(restrictedTestRejected.error, "stripe_live_required");
+
+  const publishableRejected = await createAppCommerceCheckout({
+    ...liveCheckoutInput,
+    env: { ...liveCheckoutEnv, STRIPE_SECRET_KEY: "pk_live_x" },
+  });
+  assert.equal(publishableRejected.ok, false);
+  if (!publishableRejected.ok) assert.equal(publishableRejected.error, "stripe_live_required");
+
+  const unknownRejected = await createAppCommerceCheckout({
+    ...liveCheckoutInput,
+    env: { ...liveCheckoutEnv, STRIPE_SECRET_KEY: "not_a_stripe_key" },
+  });
+  assert.equal(unknownRejected.ok, false);
+  if (!unknownRejected.ok) assert.equal(unknownRejected.error, "stripe_live_required");
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url.includes("/v1/prices/")) {
+      return new Response(
+        JSON.stringify({
+          error: {
+            message:
+              "The provided key 'rk_live_x' does not have the required permissions for this endpoint on account 'acct_x'. Having the permission 'rak_price_read' would allow this request to continue.",
+          },
+        }),
+        { status: 403, headers: { "content-type": "application/json" } }
+      );
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  }) as typeof fetch;
+
+  const permissionDenied = await createAppCommerceCheckout({
+    ...liveCheckoutInput,
+    env: liveCheckoutEnv,
+  });
+  assert.equal(permissionDenied.ok, false);
+  if (!permissionDenied.ok) {
+    assert.equal(permissionDenied.error, "stripe_permission_denied");
+    assert.match(permissionDenied.message, /rak_price_read/);
+    assert.match(permissionDenied.message, /GET \/v1\/prices\/:id/);
+    assert.doesNotMatch(permissionDenied.message, /rk_live_/);
+  }
+
+  globalThis.fetch = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    if (url.includes("/v1/prices/")) {
+      return new Response(
+        JSON.stringify({
+          id: SALES_PARTNER_STARTER_LIVE_BINDING.stripePriceId,
+          livemode: true,
+          active: true,
+          currency: "nok",
+          unit_amount: 49900,
+          type: "recurring",
+          tax_behavior: "exclusive",
+          product: SALES_PARTNER_STARTER_LIVE_BINDING.stripeProductId,
+          recurring: { interval: "month", interval_count: 1 },
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      );
+    }
+    if (url.includes("/v1/products/")) {
+      return new Response(
+        JSON.stringify({
+          id: SALES_PARTNER_STARTER_LIVE_BINDING.stripeProductId,
+          livemode: true,
+          active: true,
+          name: "Sales Partner Starter",
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      );
+    }
+    if (url.includes("/v1/checkout/sessions")) {
+      return new Response(
+        JSON.stringify({
+          error: {
+            message:
+              "The provided key 'rk_live_x' does not have the required permissions for this endpoint on account 'acct_x'. Having the permission 'rak_checkout_session_write' would allow this request to continue.",
+          },
+        }),
+        { status: 403, headers: { "content-type": "application/json" } }
+      );
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  }) as typeof fetch;
+
+  const previousSecret = process.env.STRIPE_SECRET_KEY;
+  process.env.STRIPE_SECRET_KEY = "rk_live_x";
+  const checkoutPermissionDenied = await createAppCommerceCheckout({
+    ...liveCheckoutInput,
+    env: liveCheckoutEnv,
+  });
+  assert.equal(checkoutPermissionDenied.ok, false);
+  if (!checkoutPermissionDenied.ok) {
+    assert.equal(checkoutPermissionDenied.error, "stripe_permission_denied");
+    assert.match(checkoutPermissionDenied.message, /POST \/v1\/checkout\/sessions/);
+    assert.doesNotMatch(checkoutPermissionDenied.message, /rk_live_/);
+  }
+  if (previousSecret === undefined) delete process.env.STRIPE_SECRET_KEY;
+  else process.env.STRIPE_SECRET_KEY = previousSecret;
+
+  const testRetrieveRejected = await retrieveStripePriceProof({
+    priceId: SALES_PARTNER_STARTER_LIVE_BINDING.stripePriceId,
+    secret: "rk_live_x",
+    mode: "test",
+  });
+  assert.equal(testRetrieveRejected.ok, false);
+  if (!testRetrieveRejected.ok) assert.equal(testRetrieveRejected.reason, "secret_not_test_mode");
+
+  const liveRetrieveRejected = await retrieveStripePriceProof({
+    priceId: SALES_PARTNER_STARTER_LIVE_BINDING.stripePriceId,
+    secret: "sk_test_x",
+    mode: "live",
+  });
+  assert.equal(liveRetrieveRejected.ok, false);
+  if (!liveRetrieveRejected.ok) assert.equal(liveRetrieveRejected.reason, "secret_not_live_mode");
+
+  globalThis.fetch = originalFetch;
+
+  const liveProof = evaluateProductionStarterLiveBindingProof({
+    price: {
+      id: SALES_PARTNER_STARTER_LIVE_BINDING.stripePriceId,
+      livemode: true,
+      active: true,
+      currency: "NOK",
+      unitAmount: 49900,
+      type: "recurring",
+      recurringInterval: "month",
+      recurringIntervalCount: 1,
+      taxBehavior: "exclusive",
+      productId: SALES_PARTNER_STARTER_LIVE_BINDING.stripeProductId,
+    },
+    product: {
+      id: SALES_PARTNER_STARTER_LIVE_BINDING.stripeProductId,
+      livemode: true,
+      active: true,
+      name: "Sales Partner Starter",
+    },
+    livePriceId: SALES_PARTNER_STARTER_LIVE_BINDING.stripePriceId,
+    liveProductId: SALES_PARTNER_STARTER_LIVE_BINDING.stripeProductId,
+  });
+  assert.equal(liveProof.ok, true);
 
   const liveKeyRequired = await createAppCommerceCheckout({
     catalog: openCatalog,

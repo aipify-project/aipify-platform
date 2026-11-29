@@ -1,12 +1,20 @@
 import {
+  classifyStripeApiFailure,
   isAppCommerceCheckoutEnabled,
   isCommercePurchaseOrganizationAllowed,
-  isStripeSecretLiveMode,
+  isProductionStripeLiveSecret,
   isStripeSecretTestMode,
+  redactStripeSecrets,
   resolveAppCommerceCheckoutGate,
 } from "./checkout-policy";
 import { findPublishedOffer } from "./published-catalog";
 import { createCommerceStripeCheckoutSession } from "./stripe-commerce-session";
+import {
+  evaluateProductionStarterLiveBindingProof,
+  retrieveStripePriceProof,
+  retrieveStripeProductProof,
+  SALES_PARTNER_STARTER_LIVE_BINDING,
+} from "./stripe-retrieve";
 import type { AppCommerceCatalog, CommerceCheckoutResult } from "./types";
 
 export type CommerceCheckoutContext = {
@@ -101,11 +109,75 @@ export async function createAppCommerceCheckout(
 
   const secret = env.STRIPE_SECRET_KEY;
   if (gate.environment === "production") {
-    if (!isStripeSecretLiveMode(secret) || isStripeSecretTestMode(secret)) {
+    if (!isProductionStripeLiveSecret(secret)) {
       return {
         ok: false,
         error: "stripe_live_required",
         message: "Production purchase requires Stripe LIVE credentials.",
+      };
+    }
+    const live = SALES_PARTNER_STARTER_LIVE_BINDING;
+    if (matched.price.stripePriceId !== live.stripePriceId) {
+      return {
+        ok: false,
+        error: "stripe_live_proof_failed",
+        message: "Published offer is not the authorized LIVE Starter price.",
+      };
+    }
+    const priceProof = await retrieveStripePriceProof({
+      priceId: matched.price.stripePriceId,
+      secret,
+      mode: "live",
+    });
+    if (!priceProof.ok) {
+      if (priceProof.reason === "permission_denied") {
+        return {
+          ok: false,
+          error: "stripe_permission_denied",
+          message: priceProof.missingPermission
+            ? `Stripe restricted key is missing permission ${priceProof.missingPermission} for GET /v1/prices/:id.`
+            : "Stripe restricted key is missing permission for GET /v1/prices/:id.",
+        };
+      }
+      return {
+        ok: false,
+        error: "stripe_live_proof_failed",
+        message: "Production Stripe price retrieve failed.",
+      };
+    }
+    const productId = priceProof.price.productId ?? live.stripeProductId;
+    const productProof = await retrieveStripeProductProof({
+      productId,
+      secret,
+      mode: "live",
+    });
+    if (!productProof.ok) {
+      if (productProof.reason === "permission_denied") {
+        return {
+          ok: false,
+          error: "stripe_permission_denied",
+          message: productProof.missingPermission
+            ? `Stripe restricted key is missing permission ${productProof.missingPermission} for GET /v1/products/:id.`
+            : "Stripe restricted key is missing permission for GET /v1/products/:id.",
+        };
+      }
+      return {
+        ok: false,
+        error: "stripe_live_proof_failed",
+        message: "Production Stripe product retrieve failed.",
+      };
+    }
+    const evaluation = evaluateProductionStarterLiveBindingProof({
+      price: priceProof.price,
+      product: productProof.product,
+      livePriceId: live.stripePriceId,
+      liveProductId: live.stripeProductId,
+    });
+    if (!evaluation.ok) {
+      return {
+        ok: false,
+        error: "stripe_live_proof_failed",
+        message: "Production Stripe catalog proof failed.",
       };
     }
   } else if (!secret || !isStripeSecretTestMode(secret)) {
@@ -165,10 +237,24 @@ export async function createAppCommerceCheckout(
       amount: matched.price.amount,
     };
   } catch (error) {
+    const raw = error instanceof Error ? error.message : "Stripe checkout failed.";
+    const classified = classifyStripeApiFailure({
+      status: /permission|403/i.test(raw) ? 403 : 500,
+      message: raw,
+    });
+    if (classified.kind === "permission_denied") {
+      return {
+        ok: false,
+        error: "stripe_permission_denied",
+        message: classified.missingPermission
+          ? `Stripe restricted key is missing permission ${classified.missingPermission} for POST /v1/checkout/sessions.`
+          : "Stripe restricted key is missing permission for POST /v1/checkout/sessions.",
+      };
+    }
     return {
       ok: false,
       error: "stripe_error",
-      message: error instanceof Error ? error.message : "Stripe checkout failed.",
+      message: redactStripeSecrets(raw),
     };
   }
 }
