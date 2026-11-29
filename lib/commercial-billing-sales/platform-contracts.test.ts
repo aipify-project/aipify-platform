@@ -115,7 +115,7 @@ test("master switches are all off and live adapters are disabled", () => {
   assert.equal(COMMERCIAL_BILLING_SALES_MASTER.commission.recurringRenewalCommission, false);
   assert.equal(COMMERCIAL_BILLING_SALES_MASTER.commission.legacyRatesAutoIntroduced, false);
   assert.equal(COMMERCIAL_BILLING_SALES_MASTER.freeAipifyPartner.purchaseRequired, false);
-  assert.equal(COMMERCIAL_PAYMENT_GRACE_DAYS, 3);
+  assert.equal(COMMERCIAL_PAYMENT_GRACE_DAYS, 5);
   assert.equal(percentCommissionIsActivatable(), false);
   assert.equal(isLiveStripeMappingEnabled(), false);
   assert.ok(LIVE_PRICE_ADAPTER_DISABLED);

@@ -5804,7 +5804,12 @@
       "disable": "Pause",
       "noPermissions": "No special permissions required.",
       "noAudit": "No audit events recorded yet."
-    }
+    },
+    "legacyNavHiddenTitle": "Skills Marketplace is hidden from primary navigation",
+    "legacyNavHiddenBody": "This direct route remains available for authorized platform operators. Prefer Product Center, Approvals, and System status for day-to-day governance. No skills were deleted.",
+    "legacyLinkProduct": "Product Center",
+    "legacyLinkApprovals": "Approvals",
+    "legacyLinkSystem": "System status"
   },
   "moduleRegistry": {
     "title": "Module Registry",

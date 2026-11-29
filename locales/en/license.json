@@ -20,7 +20,7 @@
     "subtitle": "Transparency about ownership, licensing, data, and your subscription.",
     "loading": "Reviewing account status…",
     "backToApp": "Back to Command Center",
-    "graceBanner": "Payment is overdue. You are within the 3-day grace period with full access. Please update billing to avoid service pause.",
+    "graceBanner": "Payment is overdue. You are within the 5-day grace period with full access. Please update billing to avoid service pause.",
     "pausedBanner": "Services are paused due to an overdue subscription.",
     "billingCta": "Go to billing",
     "subscription": {
@@ -141,7 +141,7 @@
       "payment_policy": {
         "title": "Payment Policy",
         "body": [
-          "Grace period: 3 calendar days after payment becomes overdue.",
+          "Grace period: 5 calendar days after payment becomes overdue.",
           "During grace period: warning notifications are shown and full access remains available.",
           "After grace period: Aipify services pause, configuration and metadata are preserved.",
           "Upon successful payment: services reactivate automatically with previous configuration restored."

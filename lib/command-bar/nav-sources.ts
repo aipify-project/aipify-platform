@@ -1,4 +1,8 @@
 import type { CommandBarNavSource } from "@/lib/command-bar/types";
+import {
+  isLegacySkillsMarketplaceNavId,
+  shouldShowLegacySkillsMarketplaceNav,
+} from "@/lib/platform/legacy-skills-marketplace";
 import { ACTION_NAV, PLATFORM_ADMIN_NAV } from "@/lib/platform/nav-config";
 import { SUPER_ADMIN_SECTIONS } from "@/lib/super-admin/nav-config";
 import type { AppNavSearchEntry } from "@/lib/app/nav-search";
@@ -27,7 +31,10 @@ export function customerNavSourcesFromFlatNav(
 }
 
 export function platformNavSources(t: (key: string) => string): CommandBarNavSource[] {
-  const nav = PLATFORM_ADMIN_NAV.map((item) => ({
+  const nav = PLATFORM_ADMIN_NAV.filter((item) => {
+    if (shouldShowLegacySkillsMarketplaceNav()) return true;
+    return !isLegacySkillsMarketplaceNavId(item.id);
+  }).map((item) => ({
     id: item.id,
     label: t(item.labelKey),
     href: item.href,

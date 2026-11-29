@@ -3735,7 +3735,12 @@
       "disable": "Pause",
       "noPermissions": "No special permissions required.",
       "noAudit": "No audit events recorded yet."
-    }
+    },
+    "legacyNavHiddenTitle": "Skills Marketplace er skjult fra primær navigation",
+    "legacyNavHiddenBody": "Denne direkte rute er stadig tilgængelig for autoriserede platformoperatører. Brug Produktcenter, Godkendelser og Systemstatus til daglig styring. Ingen skills er slettet.",
+    "legacyLinkProduct": "Produktcenter",
+    "legacyLinkApprovals": "Godkendelser",
+    "legacyLinkSystem": "Systemstatus"
   },
   "enterpriseInvoicing": {
     "title": "Enterprise invoices",

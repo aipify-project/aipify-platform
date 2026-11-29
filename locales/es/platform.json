@@ -3050,5 +3050,16 @@
       "resend": "La conexión a la API de Resend no prueba la entrega. El transporte permanece desactivado hasta aprobación aparte.",
       "webhooks": "Los webhooks de instalación son distintos de los eventos de pago de Stripe."
     }
+  },
+  "skillsMarketplace": {
+    "title": "Skills Marketplace",
+    "subtitle": "Gobierne capacidades empresariales en la plataforma.",
+    "loading": "Preparando Skills Marketplace…",
+    "empty": "Skills Marketplace aún no está disponible.",
+    "legacyNavHiddenTitle": "Skills Marketplace está oculto en la navegación principal",
+    "legacyNavHiddenBody": "Esta ruta directa sigue disponible para operadores de plataforma autorizados. Prefiera Centro de productos, Aprobaciones y Estado del sistema para la gobernanza diaria. No se eliminó ninguna skill.",
+    "legacyLinkProduct": "Centro de productos",
+    "legacyLinkApprovals": "Aprobaciones",
+    "legacyLinkSystem": "Estado del sistema"
   }
 }

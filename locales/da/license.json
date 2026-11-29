@@ -20,7 +20,7 @@
     "subtitle": "Gennemsigtighed om ejerskab, licens, data og dit abonnement.",
     "loading": "Gennemgår kontostatus…",
     "backToApp": "Tilbage til kontrolcentret",
-    "graceBanner": "Betalingen er forfalden. Du er inden for den 3-dages henstandsperiode med fuld adgang. Opdater fakturering for at undgå servicepause.",
+    "graceBanner": "Betalingen er forfalden. Du er inden for den 5-dages henstandsperiode med fuld adgang. Opdater fakturering for at undgå servicepause.",
     "pausedBanner": "Tjenesterne er pauset på grund af et forfaldent abonnement.",
     "billingCta": "Gå til fakturering",
     "subscription": {

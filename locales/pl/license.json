@@ -20,7 +20,7 @@
     "subtitle": "Przejrzystość w zakresie własności, licencji, danych i subskrypcji.",
     "loading": "Sprawdzanie statusu konta…",
     "backToApp": "Powrót do centrum sterowania",
-    "graceBanner": "Płatność jest zaległa. Jesteś w 3-dniowym okresie karencji z pełnym dostępem. Zaktualizuj rozliczenia, aby uniknąć wstrzymania usługi.",
+    "graceBanner": "Płatność jest zaległa. Jesteś w 5-dniowym okresie karencji z pełnym dostępem. Zaktualizuj rozliczenia, aby uniknąć wstrzymania usługi.",
     "pausedBanner": "Usługi są wstrzymane z powodu zaległej subskrypcji.",
     "billingCta": "Przejdź do rozliczeń",
     "subscription": {
@@ -141,7 +141,7 @@
       "payment_policy": {
         "title": "Polityka płatności",
         "body": [
-          "Okres karencji: 3 dni kalendarzowe po terminie płatności.",
+          "Okres karencji: 5 dni kalendarzowe po terminie płatności.",
           "W okresie karencji: wyświetlane są ostrzeżenia, a pełny dostęp pozostaje dostępny.",
           "Po okresie karencji: usługi Aipify są wstrzymywane, konfiguracja i metadane są zachowywane.",
           "Po udanej płatności: usługi są automatycznie reaktywowane z przywróconą poprzednią konfiguracją."

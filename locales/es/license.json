@@ -20,7 +20,7 @@
     "subtitle": "Transparencia sobre propiedad, licencia, datos y su suscripción.",
     "loading": "Revisando el estado de la cuenta…",
     "backToApp": "Volver al centro de control",
-    "graceBanner": "El pago está vencido. Está dentro del periodo de gracia de 3 días con acceso completo. Actualice la facturación para evitar la pausa del servicio.",
+    "graceBanner": "El pago está vencido. Está dentro del periodo de gracia de 5 días con acceso completo. Actualice la facturación para evitar la pausa del servicio.",
     "pausedBanner": "Los servicios están en pausa debido a una suscripción vencida.",
     "billingCta": "Ir a facturación",
     "subscription": {
@@ -141,7 +141,7 @@
       "payment_policy": {
         "title": "Política de pago",
         "body": [
-          "Periodo de gracia: 3 días calendario después de que el pago se atrase.",
+          "Periodo de gracia: 5 días calendario después de que el pago se atrase.",
           "Durante el periodo de gracia: se muestran avisos y el acceso completo permanece disponible.",
           "Después del periodo de gracia: los servicios de Aipify se pausan; la configuración y los metadatos se conservan.",
           "Tras un pago correcto: los servicios se reactivan automáticamente con la configuración anterior restaurada."
