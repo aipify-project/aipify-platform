@@ -917,7 +917,11 @@
       "noSelectionTitle": "Velg en melding",
       "noSelectionBody": "Velg en samtale fra listen for å lese den her.",
       "unread": "Ulest",
-      "openRelated": "Åpne relatert side"
+      "openRelated": "Åpne relatert side",
+      "tabArchive": "Arkiv",
+      "tabTrash": "Papirkurv",
+      "archiveBlocked": "Arkiv er ikke lagret ennå for innboksen din. Meldinger blir i Innboks og Sendt til Core-mappestatus er aktivert.",
+      "trashBlocked": "Myk sletting er ikke aktiv ennå. Meldinger fjernes ikke for Aipify eller for deg."
     },
     "avatar": {
       "title": "Profilbilde",

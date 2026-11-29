@@ -917,7 +917,11 @@
       "noSelectionTitle": "Select a message",
       "noSelectionBody": "Choose a conversation from the list to read it here.",
       "unread": "Unread",
-      "openRelated": "Open related page"
+      "openRelated": "Open related page",
+      "tabArchive": "Archive",
+      "tabTrash": "Deleted",
+      "archiveBlocked": "Archive is not stored yet for your inbox. Messages stay in Inbox and Sent until Core folder state is enabled.",
+      "trashBlocked": "Soft-delete is not active yet. Messages are not removed for Aipify or for you."
     },
     "avatar": {
       "title": "Profile photo",

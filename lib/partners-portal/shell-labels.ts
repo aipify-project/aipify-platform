@@ -169,6 +169,10 @@ export type PartnersPortalMessagesLabels = {
   sendError: string;
   tabInbox: string;
   tabSent: string;
+  tabArchive: string;
+  tabTrash: string;
+  archiveBlocked: string;
+  trashBlocked: string;
   searchPlaceholder: string;
   backToList: string;
   noSelectionTitle: string;
@@ -204,6 +208,10 @@ export function buildPartnersPortalMessagesLabels(t: Translator): PartnersPortal
     sendError: t(`${m}.sendError`),
     tabInbox: t(`${m}.tabInbox`),
     tabSent: t(`${m}.tabSent`),
+    tabArchive: t(`${m}.tabArchive`),
+    tabTrash: t(`${m}.tabTrash`),
+    archiveBlocked: t(`${m}.archiveBlocked`),
+    trashBlocked: t(`${m}.trashBlocked`),
     searchPlaceholder: t(`${m}.searchPlaceholder`),
     backToList: t(`${m}.backToList`),
     noSelectionTitle: t(`${m}.noSelectionTitle`),

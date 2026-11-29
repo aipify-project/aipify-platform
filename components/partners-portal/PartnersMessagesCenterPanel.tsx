@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Inbox, MessageSquare, PauseCircle, Send } from "lucide-react";
+import { Archive, ArrowLeft, Inbox, MessageSquare, PauseCircle, Send, Trash2 } from "lucide-react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyShellClasses } from "@/lib/design/light-enterprise-theme";
 import type { PartnersPortalMessagesLabels } from "@/lib/partners-portal/shell-labels";
@@ -33,7 +33,7 @@ type MessageRow = {
 };
 
 type Phase = "loading" | "ready" | "empty" | "gated" | "error";
-type Folder = "inbox" | "sent";
+type Folder = "inbox" | "sent" | "archive" | "trash";
 
 type Conversation = {
   threadId: string;
@@ -159,7 +159,10 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
     };
   }, []);
 
+  const folderBlocked = folder === "archive" || folder === "trash";
+
   const conversations = useMemo(() => {
+    if (folderBlocked) return [];
     const grouped = new Map<string, Conversation>();
     for (const row of messages) {
       const threadId = row.thread_id || row.id;
@@ -193,7 +196,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
         );
       })
       .sort((a, b) => compareTimestampsDesc(a.latest.created_at, b.latest.created_at));
-  }, [messages, folder, query]);
+  }, [messages, folder, query, folderBlocked]);
 
   useEffect(() => {
     if (conversations.length === 0) {
@@ -360,14 +363,32 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
             activeId={folder}
             onChange={(id) => {
               setFolder(id as Folder);
+              setSelectedThreadId(null);
               setMobileThread(false);
             }}
             items={[
               { id: "inbox", label: labels.tabInbox, icon: <Inbox className="h-4 w-4" aria-hidden /> },
               { id: "sent", label: labels.tabSent, icon: <Send className="h-4 w-4" aria-hidden /> },
+              {
+                id: "archive",
+                label: labels.tabArchive,
+                icon: <Archive className="h-4 w-4" aria-hidden />,
+              },
+              {
+                id: "trash",
+                label: labels.tabTrash,
+                icon: <Trash2 className="h-4 w-4" aria-hidden />,
+              },
             ]}
           />
 
+          {folderBlocked ? (
+            <AipifyAlert tone="info" title={folder === "archive" ? labels.tabArchive : labels.tabTrash}>
+              {folder === "archive" ? labels.archiveBlocked : labels.trashBlocked}
+            </AipifyAlert>
+          ) : null}
+
+          {!folderBlocked ? (
           <label className="block max-w-md text-sm">
             <span className="sr-only">{labels.searchPlaceholder}</span>
             <input
@@ -378,7 +399,9 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
               className="w-full rounded-xl border border-[#E8E4F2] bg-white px-3 py-2.5 text-sm text-[#1E293B]"
             />
           </label>
+          ) : null}
 
+          {!folderBlocked ? (
           <div className="grid gap-4 lg:grid-cols-[minmax(240px,340px)_minmax(0,1fr)]">
             <AipifyCard
               padding="sm"
@@ -533,10 +556,11 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
               )}
             </AipifyCard>
           </div>
+          ) : null}
         </div>
       ) : null}
 
-      {showComposer && (phase === "empty" || !selected) ? (
+      {showComposer && !folderBlocked && (phase === "empty" || !selected) ? (
         <section className={`${AipifyShellClasses.surfaceCard} space-y-3 p-5`}>
           <h2 className="text-base font-semibold text-aipify-text">{labels.replyTitle}</h2>
           <label className="block text-sm">

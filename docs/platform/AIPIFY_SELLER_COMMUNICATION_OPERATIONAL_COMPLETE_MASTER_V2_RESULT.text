@@ -1,0 +1,72 @@
+AIPIFY_SELLER_COMMUNICATION_OPERATIONAL_COMPLETE_MASTER_V2 — RESULT
+Agent 3 | 2026-11-29
+
+OVERALL: CODE_READY / INTEGRATION_READY (Core YES pending) — NOT COMPLETE
+COMPLETE requires verified bidirectional message delivery + red unread badge both ways after Core YES and authorized seller sessions.
+
+A. BASELINE
+- PR #570 MERGED → main efdce232b (PRODUCTION_CORE_RELEASE_GATE=PASS path).
+- Fresh worktree aipify-agent3-seller-communication-operational-v2 on feat/seller-communication-operational-complete-v2.
+- Staging auedugihkduoaikfusqe: GACC Phase 272 MISSING.
+- Production qbcqoixhrvhnuwphefvw: GACC PRESENT — do not reapply.
+- Disposable Postgres proof: BLOCKED (Docker hung / no PG 16 on agent host).
+
+B. CORE YES PACK (single package)
+File: docs/platform/AIPIFY_SELLER_COMMUNICATION_OPERATIONAL_COMPLETE_MASTER_V2_YES_PACK.md
+
+SHA256 FULL:
+- csp_partner_message_folder_state_v1.sql
+  a6862ce92425a8e7d2822b788b12941d172fe97647d1360df669e49e30803cea
+- csp_partner_message_unread_count_rpc_v1.sql
+  7d596d72bcb82d0932ab89e9d198e04a83257e8d6b22351e58047227aadfbd0e
+- global_announcement_audience_both_v1.sql
+  9a33ee148d9f642af86f640ee1912482eeaee1ea36d1064ccfaf7fc5c8bbc606
+- 20261459000000_global_announcements_communication_center_phase272.sql
+  360adfabb9028078cc9744828437042c4a1914198a95f5c5e14a6d85e54d793c
+
+Apply order after disposable PG proof: (1) Staging Phase 272 only (2) folder_state (3) unread_count (4) optional both audience — separate YES.
+No SQL applied this run.
+
+C. MESSAGE PANELS
+- Platform CertifiedSellersMessageDesk: 3-col + archive/trash honest blocked (V1+V2).
+- Partner PartnersMessagesCenterPanel: Inbox/Sent live; Archive/Deleted tabs with i18n blocked copy until Core folder YES.
+- No hard delete; no fictional delivery/read states.
+
+D. BROADCAST
+- Sellers → growth_partners; APP customers → all_customers; Both → unavailable.
+- Begge analysis: existing Core CHECK has no dual value → candidate sellers_and_app_customers; no unauthorized dual publish.
+
+E. RED BELL
+- Client status live_count_rpc; GET /api/certified-sales-partner/messages/unread-count.
+- Topbar probes count API only; unavailable → no badge (not invented 0); proven >0 → red count; mark-read invalidates.
+- LIVE badge awaits Core unread RPC YES.
+
+F. QA / E2E
+- Owner waits for UnoNight Sales Partner purchase — no new/reactivated seller accounts.
+- Authenticated Staging E2E: BLOCKED (no sessions).
+- Local fixtures ≠ browser E2E.
+- Unit/contract tests: PASS (unread parse, SQL candidates SHA, messaging performance, broadcast groups).
+
+G. DESIGN / I18N / DELIVERY
+- Locale keys tabArchive/tabTrash/archiveBlocked/trashBlocked: en/no/sv/da/pl/uk/es.
+- Website Kompis freeze untouched. Support Notify V3 not reapplied.
+- Report: docs/platform/AIPIFY_SELLER_COMMUNICATION_OPERATIONAL_COMPLETE_MASTER_V2_REPORT.md
+- YES pack: docs/platform/AIPIFY_SELLER_COMMUNICATION_OPERATIONAL_COMPLETE_MASTER_V2_YES_PACK.md
+
+STATUS MATRIX
+- Message desk inbox/sent UI .............. CODE_READY
+- Archive/trash Core + UI ................. INTEGRATION_READY (YES)
+- Unread count RPC + red badge ............ INTEGRATION_READY (YES)
+- Announcement Center (Prod) .............. LIVE code path — Vercel READY both hosts on efdce232b
+    aipify-platform dpl_3oTzXbKuYjGNobEwkuejKF9iyLcW
+    aipify-platform-iz5z dpl_DhLDzhcPvZWKRaWjhBgSVvaaJjod
+- Announcement Center (Staging GACC) ...... YES pack §1
+- Begge audience .......................... INTEGRATION_READY candidate (separate YES)
+- Bidirectional E2E + badge ............... BLOCKED
+- COMPLETE ................................ NO
+
+NEXT OWNER ACTIONS
+1) Disposable PG proof of YES pack SQL
+2) Exact YES for Staging Phase 272 + folder + unread (then Production folder+unread)
+3) Optional YES for Begge audience
+4) After UnoNight seller purchase: E2E message + red bell both ways

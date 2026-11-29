@@ -32,3 +32,5 @@ export * from "./portal-view";
 export * from "./registration-outcome";
 export * from "./portal-gate";
 export * from "./phone";
+export * from "./partner-message-unread";
+export * from "./unread-invalidate";

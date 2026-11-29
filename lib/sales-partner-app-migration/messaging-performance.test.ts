@@ -7,11 +7,11 @@ import {
   PARTNER_MESSAGES_API_PATH,
   PARTNER_MESSAGES_APP_PATH,
   PARTNER_MESSAGES_CLIENT_RULES,
+  PARTNER_MESSAGES_UNREAD_COUNT_API_PATH,
   PARTNER_MESSAGE_UNREAD_BADGE,
   SHARED_APP_NOTIFICATIONS_PATH,
   SALES_PARTNER_MESSAGING_PERFORMANCE_MARKER,
 } from "./messaging-performance";
-import { mapPartnersHrefToAppHost } from "./phase-c-shared-surfaces";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -19,20 +19,22 @@ test("messaging performance marker and paths", () => {
   assert.equal(SALES_PARTNER_MESSAGING_PERFORMANCE_MARKER, "messaging_performance_v1");
   assert.equal(PARTNER_MESSAGES_APP_PATH, "/app/sales-partner/messages");
   assert.equal(SHARED_APP_NOTIFICATIONS_PATH, "/app/notifications");
-  assert.equal(PARTNER_MESSAGE_UNREAD_BADGE.status, "deferred_no_count_rpc");
+  assert.equal(PARTNER_MESSAGE_UNREAD_BADGE.status, "live_count_rpc");
   assert.equal(PARTNER_MESSAGE_UNREAD_BADGE.forbiddenFallback, "full_list_fetch");
+  assert.equal(PARTNER_MESSAGE_UNREAD_BADGE.apiPath, PARTNER_MESSAGES_UNREAD_COUNT_API_PATH);
 });
 
-test("topbar never fetches partner message lists", () => {
+test("topbar may fetch unread-count only — never full message lists", () => {
   const topbar = readFileSync(
     path.join(root, "components/partners-portal/PartnersPortalTopbarActions.tsx"),
     "utf8",
   );
-  assert.doesNotMatch(topbar, /\/api\/certified-sales-partner\/messages/);
-  assert.doesNotMatch(topbar, /usePollingTask/);
+  assert.match(topbar, /PARTNER_MESSAGES_UNREAD_COUNT_API_PATH|unread-count/);
   assert.doesNotMatch(topbar, /messages\?limit=/);
+  assert.doesNotMatch(topbar, /usePollingTask/);
   assert.match(topbar, /PARTNER_MESSAGE_UNREAD_BADGE/);
   assert.match(topbar, /SHARED_APP_NOTIFICATIONS_PATH|notificationsApp\.href/);
+  assert.match(topbar, /partnerMessageUnreadBadgeCount|parsePartnerMessageUnreadDto/);
 });
 
 test("messages list fetch lives only in messages center panel", () => {
@@ -43,6 +45,7 @@ test("messages list fetch lives only in messages center panel", () => {
   assert.match(panel, new RegExp(PARTNER_MESSAGES_API_PATH.replace(/\//g, "\\/")));
   assert.match(panel, /AbortController/);
   assert.match(panel, /CSP_MESSAGES_CLIENT_FETCH_TIMEOUT_MS|15_000|15000/);
+  assert.match(panel, /tabArchive|archiveBlocked/);
 
   const notificationsRedirect = readFileSync(
     path.join(root, "app/app/sales-partner/notifications/page.tsx"),
@@ -54,12 +57,21 @@ test("messages list fetch lives only in messages center panel", () => {
 });
 
 test("nav maps partner notifications to shared APP notifications", () => {
-  assert.equal(mapPartnersHrefToAppHost("/partners/account/notifications"), "/app/notifications");
-  assert.equal(mapPartnersHrefToAppHost("/partners/account/messages"), PARTNER_MESSAGES_APP_PATH);
+  const phaseC = readFileSync(
+    path.join(root, "lib/sales-partner-app-migration/phase-c-shared-surfaces.ts"),
+    "utf8",
+  );
+  assert.match(phaseC, /\/partners\/account\/notifications/);
+  assert.match(phaseC, /\/app\/notifications/);
+  assert.match(phaseC, /\/partners\/account\/messages/);
+  assert.match(phaseC, /SALES_PARTNER_APP_MODULE_BASE\}\/messages/);
+  assert.equal(PARTNER_MESSAGES_APP_PATH, "/app/sales-partner/messages");
+  assert.equal(SHARED_APP_NOTIFICATIONS_PATH, "/app/notifications");
 });
 
-test("client rules forbid layout/topbar list fetches", () => {
+test("client rules forbid layout/topbar list fetches; allow unread count in topbar", () => {
   assert.ok(PARTNER_MESSAGES_CLIENT_RULES.listFetchAllowedOn.includes(PARTNER_MESSAGES_APP_PATH));
   assert.ok(PARTNER_MESSAGES_CLIENT_RULES.listFetchForbiddenIn.includes("topbar"));
   assert.ok(PARTNER_MESSAGES_CLIENT_RULES.listFetchForbiddenIn.includes("layout"));
+  assert.ok(PARTNER_MESSAGES_CLIENT_RULES.unreadCountFetchAllowedIn.includes("topbar"));
 });

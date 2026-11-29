@@ -793,7 +793,11 @@
       "noSelectionTitle": "Wybierz wiadomość",
       "noSelectionBody": "Wybierz rozmowę z listy, aby przeczytać ją tutaj.",
       "unread": "Nieprzeczytane",
-      "openRelated": "Otwórz powiązaną stronę"
+      "openRelated": "Otwórz powiązaną stronę",
+      "tabArchive": "Archiwum",
+      "tabTrash": "Kosz",
+      "archiveBlocked": "Archiwum nie jest jeszcze przechowywane dla Twojej skrzynki. Wiadomości pozostają w Odebranych i Wysłanych, dopóki stan folderów Core nie zostanie włączony.",
+      "trashBlocked": "Miękkie usuwanie nie jest jeszcze aktywne. Wiadomości nie są usuwane dla Aipify ani dla Ciebie."
     },
     "avatar": {
       "title": "Zdjęcie profilowe",
