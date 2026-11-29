@@ -279,7 +279,7 @@ export function WebsiteKompisAppearanceEditor({
         <button
           type="button"
           className="rounded-lg border border-[var(--app-border)] px-4 py-2 text-sm font-medium text-[var(--app-text)] disabled:opacity-60"
-          disabled={pending || !writerLive}
+          disabled={pending || !writerLive || !publishLive}
           onClick={publish}
         >
           {pending ? labels.publishing : labels.publish}
@@ -287,7 +287,7 @@ export function WebsiteKompisAppearanceEditor({
         <button
           type="button"
           className="rounded-lg border border-[var(--app-border)] px-4 py-2 text-sm font-medium text-[var(--app-text)] disabled:opacity-60"
-          disabled={pending || !writerLive}
+          disabled={pending}
           onClick={reload}
         >
           {labels.reload}

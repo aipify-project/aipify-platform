@@ -178,7 +178,9 @@ export function TeamCenterPanel({ locale, labels, embedded = false }: TeamCenter
       if (!res.ok) {
         setActionFailed(true);
         setActionMessage(
-          body.action === "restore" ? labels.restoreBlocked : labels.actionError,
+          body.action === "restore" && res.status === 503
+            ? labels.restoreBlocked
+            : labels.actionError,
         );
       } else {
         setActionMessage(labels.actionSaved);

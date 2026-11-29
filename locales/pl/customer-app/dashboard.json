@@ -1349,7 +1349,7 @@
     "cancelInviteConfirm": "Anulować to oczekujące zaproszenie? Link konfiguracyjny przestanie działać.",
     "restore": "Przywróć dostęp",
     "restoreConfirm": "Przywrócić dostęp tej osoby w organizacji?",
-    "restoreBlocked": "Przywracanie jest niedostępne, dopóki Core nie zostanie zastosowany. Dostęp pozostaje zawieszony.",
+    "restoreBlocked": "Nie udało się teraz przywrócić dostępu. Dostęp pozostaje zawieszony.",
     "inviteExpires": "Wygasa"
   }
 }
