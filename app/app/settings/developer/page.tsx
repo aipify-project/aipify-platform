@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { DeveloperSettingsPanel } from "@/components/app/install-engine";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
-import { SettingsSubnav } from "@/components/app/settings/SettingsSubnav";
 import { requireAppSettingsOwnerAdminAccess } from "@/lib/app/settings/require-settings-owner-admin";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { lookupDictionaryString } from "@/lib/i18n/lookup-dictionary-string";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -19,6 +20,8 @@ export default async function AppDeveloperSettingsPage() {
   };
   const t = createTranslator(dict);
   const p = "customerApp.settings";
+  const settingsLabel =
+    lookupDictionaryString(dict, `${p}.title`) ?? t("install.modern.developer.nav");
 
   const supabase = await createClient();
   const access = await requireAppSettingsOwnerAdminAccess(supabase);
@@ -42,15 +45,15 @@ export default async function AppDeveloperSettingsPage() {
 
   return (
     <div className={`${AppLayoutClasses.page} space-y-6`}>
-      <SettingsSubnav
-        active="developer"
-        labels={{
-          domains: t("settings.domains.title"),
-          updates: t("settings.updates.nav"),
-          security: t("settings.security.nav"),
-          developer: t("install.modern.developer.nav"),
-        }}
-      />
+      <div>
+        <p className="text-sm font-medium text-aipify-text-secondary">
+          <Link href="/app/settings" className="hover:text-violet-700">
+            {settingsLabel}
+          </Link>
+          <span className="mx-1.5">/</span>
+          <span>{t("install.modern.developer.title")}</span>
+        </p>
+      </div>
       <DeveloperSettingsPanel
         labels={{
           title: t("install.modern.developer.title"),
