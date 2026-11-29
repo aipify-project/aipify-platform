@@ -368,7 +368,14 @@
     "invitePrepared": "Invitation prepared.",
     "inviteEmailNotSent": "No invitation email was sent.",
     "inviteSetupLink": "Setup link",
-    "inviteSeatBlocked": "No available employee seats. Review subscription capacity before inviting."
+    "inviteSeatBlocked": "No available employee seats. Review subscription capacity before inviting.",
+    "inviteAlreadyPending": "An invitation for this email is already pending.",
+    "cancelInvite": "Cancel invitation",
+    "cancelInviteConfirm": "Cancel this pending invitation? The setup link will no longer work.",
+    "restore": "Restore access",
+    "restoreConfirm": "Restore this person’s access for this organization?",
+    "restoreBlocked": "Restore is not available until Core restore is applied. Access remains suspended.",
+    "inviteExpires": "Expires"
   },
   "learning": {
     "title": "Learning review center",
