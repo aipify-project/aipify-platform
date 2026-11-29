@@ -8,7 +8,10 @@ import { timingSafeEqual } from "crypto";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const YES_TOKEN = "YES_STRIPE_LIVE_EVENT_RESEND_EXISTING_PAYMENT";
+/** Legacy token (V18) — still accepted. */
+const YES_TOKEN_LEGACY = "YES_STRIPE_LIVE_EVENT_RESEND_EXISTING_PAYMENT";
+/** V19 signed delivery — preferDirectFulfillment=false. */
+const YES_TOKEN_V19 = "YES_STRIPE_LIVE_SIGNED_EVENT_RESEND_V19";
 
 const DEFAULT_ORG = "32d748eb-9a66-4174-a416-18a813610d3e";
 const DEFAULT_PRICE = "price_1Uh7ejJYPkrdM68VJQBydK4H";
@@ -24,6 +27,7 @@ function safeEqual(a: string, b: string): boolean {
 /**
  * Owner YES: resend existing LIVE paid Stripe events into APP webhook (signed).
  * No new Checkout / charge / refund / manual license.
+ * V19 token forces signed delivery (preferDirectFulfillment=false).
  */
 export async function POST(request: Request) {
   try {
@@ -52,10 +56,15 @@ export async function POST(request: Request) {
       stripePriceId?: unknown;
       stripeProductId?: unknown;
       ensureWebhookDestination?: unknown;
+      preferDirectFulfillment?: unknown;
     };
     const yes = typeof body.yes === "string" ? body.yes.trim() : "";
-    if (yes !== YES_TOKEN) {
-      return NextResponse.json({ error: "yes_required", expected: YES_TOKEN }, { status: 400 });
+    const yesOk = yes === YES_TOKEN_V19 || yes === YES_TOKEN_LEGACY;
+    if (!yesOk) {
+      return NextResponse.json(
+        { error: "yes_required", expected: [YES_TOKEN_V19, YES_TOKEN_LEGACY] },
+        { status: 400 },
+      );
     }
 
     const organizationId =
@@ -71,8 +80,12 @@ export async function POST(request: Request) {
         ? body.stripeProductId.trim()
         : DEFAULT_PRODUCT;
 
-    // Destination ensure is best-effort: rk_live_ often lacks webhook_read.
-    // Fulfillment proceeds via direct Core activate when whsec/webhook perms are unavailable.
+    // V19 signed YES: never create destination / never force direct fulfill.
+    const signedOnly = yes === YES_TOKEN_V19;
+    const preferDirectFulfillment = signedOnly
+      ? false
+      : body.preferDirectFulfillment === true;
+
     let destination: Awaited<ReturnType<typeof ensureAipifyStripeLiveWebhookDestination>> | null =
       null;
     let destinationError: {
@@ -80,7 +93,10 @@ export async function POST(request: Request) {
       message: string;
       missingPermission: string | null;
     } | null = null;
-    if (body.ensureWebhookDestination !== false) {
+
+    const ensureDestination =
+      !signedOnly && body.ensureWebhookDestination !== false;
+    if (ensureDestination) {
       destination = await ensureAipifyStripeLiveWebhookDestination();
       if (!destination.ok) {
         destinationError = {
@@ -97,11 +113,10 @@ export async function POST(request: Request) {
             reason: "signing_secret_rotation_required",
             action: destination.action,
             endpoint: destination.endpoint,
-            signingSecret: destination.signingSecret,
             message:
-              "New LIVE webhook endpoint created. Set Production STRIPE_WEBHOOK_SECRET to returned signingSecret, redeploy, then re-run this YES.",
+              "New LIVE webhook endpoint created. Set Production STRIPE_WEBHOOK_SECRET then redeploy before event resend.",
           },
-          { status: 409 }
+          { status: 409 },
         );
       }
     }
@@ -112,7 +127,7 @@ export async function POST(request: Request) {
         stripePriceId,
         stripeProductId,
       },
-      { preferDirectFulfillment: true }
+      { preferDirectFulfillment },
     );
 
     if (!resend.ok) {
@@ -126,6 +141,7 @@ export async function POST(request: Request) {
           scanned: resend.scanned,
           webhookSecretPresent: resend.webhookSecretPresent ?? null,
           webhookSecretLooksValid: resend.webhookSecretLooksValid ?? null,
+          preferDirectFulfillment,
           destination: destination && destination.ok
             ? { action: destination.action, endpoint: destination.endpoint }
             : null,
@@ -138,18 +154,19 @@ export async function POST(request: Request) {
               : resend.reason === "no_matching_events"
                 ? 404
                 : 500,
-        }
+        },
       );
     }
 
     return NextResponse.json({
       ok: true,
-      yes: YES_TOKEN,
+      yes,
       stage: "event_resend",
       mode: resend.mode,
+      preferDirectFulfillment,
       destination: destination && destination.ok
         ? { action: destination.action, endpoint: destination.endpoint }
-        : null,
+        : { configured: "we_1UhE4dJYPkrdM68VwTYx8GIB" },
       destinationError,
       matchedEventCount: resend.matchedEventCount,
       results: resend.results,
