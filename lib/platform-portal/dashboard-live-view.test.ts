@@ -48,6 +48,29 @@ assert.equal(live.supportCritical.state, "unavailable");
 assert.equal(live.healthyRatioPct.state === "value" && live.healthyRatioPct.value, 50);
 assert.equal(live.pastDue.state === "value" && live.pastDue.value, 0);
 assert.equal(live.checkedAt, "2026-11-27T12:00:00.000Z");
+assert.equal(live.todaysSalesCount.state, "unavailable");
+assert.equal(live.todaysNewCustomers.state, "unavailable");
+
+const withDaily = toPlatformDashboardLiveView({
+  ...{
+    organizations_requiring_attention: 0,
+    active_subscriptions: 1,
+    payment_status_summary: { past_due: 0 },
+    customer_success_indicators: { organizations_total: 1 },
+    marketplace_moderation: {},
+    support_inbox: { state: "unavailable" },
+  },
+  daily_commerce: {
+    todays_sales_count: { state: "value", value: 2 },
+    todays_sales_gross: { state: "value", value: 998 },
+    todays_sales_currency: "NOK",
+    todays_new_customers: { state: "value", value: 1 },
+  },
+});
+assert.equal(withDaily.todaysSalesCount.state === "value" && withDaily.todaysSalesCount.value, 2);
+assert.equal(withDaily.todaysSalesGross.state === "value" && withDaily.todaysSalesGross.value, 998);
+assert.equal(withDaily.todaysSalesCurrency, "NOK");
+assert.equal(withDaily.todaysNewCustomers.state === "value" && withDaily.todaysNewCustomers.value, 1);
 
 const missingInbox = toPlatformDashboardLiveView({
   organizations_requiring_attention: 0,

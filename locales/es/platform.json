@@ -1309,7 +1309,13 @@
       "openSupport": "Abrir soporte",
       "openCustomers": "Abrir clientes",
       "openAgreements": "Abrir acuerdos",
-      "openSkills": "Abrir habilidades"
+      "openSkills": "Abrir habilidades",
+      "todaysSales": "Ventas de hoy",
+      "todaysNewCustomers": "Nuevos clientes hoy",
+      "defTodaysSales": "Pagos correctos confirmados hoy (bruto)",
+      "defTodaysNewCustomers": "Nuevas organizaciones de clientes únicas hoy",
+      "openTodaysSales": "Abrir resumen financiero",
+      "openTodaysNewCustomers": "Abrir lista de clientes"
     },
     "superRoleAccess": {
       "title": "Roles y accesos",
@@ -2639,7 +2645,9 @@
       "apiStatus": "Estado de la API",
       "settlementStatus": "Estado de liquidación",
       "currencies": "Monedas",
-      "countries": "Países"
+      "countries": "Países",
+      "saasCommercialWebhook": "Webhook comercial SaaS",
+      "saasCommercialWebhookNote": "El fulfillment de APP usa app.aipify.ai. Payment Providers puede seguir mostrando api.aipify.ai hasta alinear Core — no registre doble sin YES."
     },
     "apiStatuses": {
       "connected": "Conectado",

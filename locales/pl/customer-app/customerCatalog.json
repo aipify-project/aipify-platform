@@ -37,6 +37,17 @@
     "emptyDescription": "Wybierz inną kategorię albo otwórz Abonament, aby zobaczyć aktywne usługi.",
     "salesGrowth": "Sprzedaż i wzrost",
     "addons": "Dodatki",
-    "requiresProduct": "Wymaga"
+    "requiresProduct": "Wymaga",
+    "stateLifetime": "Dożywotnia",
+    "manageProduct": "Zarządzaj",
+    "taxExclusive": "Bez VAT",
+    "selectPlan": "Wybierz plan",
+    "orderSummary": "Podsumowanie zamówienia",
+    "acceptTerms": "Akceptuję warunki zakupu",
+    "termsLinkLabel": "Warunki",
+    "continueToPayment": "Przejdź do bezpiecznej płatności",
+    "closePurchase": "Zamknij",
+    "purchaseDialogTitle": "Dokończ zakup",
+    "noCommitment": "Bez okresu zobowiązania. Anuluj w dowolnym momencie."
   }
 }

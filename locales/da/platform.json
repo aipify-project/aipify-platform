@@ -96,7 +96,13 @@
       "openSupport": "Åbn support",
       "openCustomers": "Åbn kunder",
       "openAgreements": "Åbn aftaler",
-      "openSkills": "Åbn færdigheder"
+      "openSkills": "Åbn færdigheder",
+      "todaysSales": "Dagens salg",
+      "todaysNewCustomers": "Nye kunder i dag",
+      "defTodaysSales": "Bekræftede vellykkede betalinger i dag (brutto)",
+      "defTodaysNewCustomers": "Nye unikke kundeorganisationer i dag",
+      "openTodaysSales": "Åbn økonomioversigt",
+      "openTodaysNewCustomers": "Åbn kundeliste"
     },
     "foundation": {
       "loading": "Indlæser…",
@@ -1968,7 +1974,9 @@
       "apiStatus": "API-status",
       "settlementStatus": "Afregningsstatus",
       "currencies": "Valutaer",
-      "countries": "Lande"
+      "countries": "Lande",
+      "saasCommercialWebhook": "SaaS kommerciel webhook",
+      "saasCommercialWebhookNote": "APP-fulfillment bruger app.aipify.ai. Payment Providers kan stadig vise api.aipify.ai indtil Core er samordnet — dobbeltregistrér ikke uden YES."
     },
     "statuses": {
       "operational": "I drift",

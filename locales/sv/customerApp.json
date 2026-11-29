@@ -23345,7 +23345,9 @@
       "apiStatus": "API status",
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
-      "countries": "Supported countries"
+      "countries": "Supported countries",
+      "saasCommercialWebhook": "SaaS kommersiell webhook",
+      "saasCommercialWebhookNote": "APP-fulfillment använder app.aipify.ai. Payment Providers kan fortfarande visa api.aipify.ai tills Core är samordnad — registrera inte dubbelt utan YES."
     },
     "statuses": {
       "operational": "Operational",
