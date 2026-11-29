@@ -61,7 +61,8 @@ export async function POST(request: Request) {
       const status =
         result.error === "unauthorized"
           ? 401
-          : result.error === "checkout_closed"
+          : result.error === "checkout_closed" ||
+              result.error === "purchase_not_authorized"
             ? 403
             : result.error === "active_subscription_exists"
               ? 409
