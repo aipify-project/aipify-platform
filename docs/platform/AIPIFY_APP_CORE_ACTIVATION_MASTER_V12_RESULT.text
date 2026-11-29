@@ -1,0 +1,23 @@
+AIPIFY_APP_CORE_ACTIVATION_MASTER_V12 — RESULT
+
+Status: LIVE ordinary APP fail-closed. Not COMPLETE. Staging Bedrift SQL NOT applied.
+
+Baseline origin/main: 64c20a437 (#615). V11 merge 6d9855251 (#611).
+Production app.aipify.ai READY dpl_HzkZNuVsCNEE42BmFMs5WS3TfML6 @ 6d9855251.
+
+A Bedrift: SHA PASS. Staging auedugihkduoaikfusqe missing get_customer_team_center, _app_is_non_production_identity, team_invitations, IRP/MTA restore helpers. No SQL. Production restore absent; team center still hardcodes status active.
+Restore APP: 503 restore_unavailable when RPC missing. 401/403 without session/permission.
+
+B Appearance: draft LIVE Staging; published table null. Snapshot/grants not applied. WRITER/PUBLISH false. Next YES: snapshot SHA 9c9f2baf… Staging only.
+
+C Integrations: four methods + test/remove Core. Stripe/Canva hidden.
+
+D Multi-site: purchase fail-closed. Visitor FAQ isolation tests fail-closed. No public-chain edit.
+
+E No email send. Attachments hidden. No E2E.
+
+Skill: CODE_READY yes · INTEGRATION_READY partial · LIVE after PR · OPERATIONAL no Staging Bedrift · E2E no · COMPLETE no
+
+Owner: sync Staging identity baseline, then same two SQL YES lines; Production after proof; Appearance snapshot YES; Agent 1/3/4.
+
+STOP.
