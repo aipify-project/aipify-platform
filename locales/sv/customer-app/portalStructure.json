@@ -1933,6 +1933,7 @@
         "product": "Produkt / modul",
         "productNone": "Ej angivet",
         "productUnavailable": "Inga licensierade produkter listas ännu — du kan ändå skicka förfrågan.",
+        "productReadUnavailable": "Licensierade produkter kunde inte hämtas just nu — du kan ändå skicka förfrågan.",
         "senderTitle": "Avsändare",
         "senderWorkspace": "Arbetsyta",
         "senderCompany": "Företag",

@@ -567,6 +567,7 @@
         "product": "Producto / módulo",
         "productNone": "No especificado",
         "productUnavailable": "Aún no hay productos licenciados listados — puedes enviar la consulta igualmente.",
+        "productReadUnavailable": "No se pudieron cargar los productos licenciados ahora — puedes enviar la consulta igualmente.",
         "senderTitle": "Remitente",
         "senderWorkspace": "Espacio de trabajo",
         "senderCompany": "Empresa",

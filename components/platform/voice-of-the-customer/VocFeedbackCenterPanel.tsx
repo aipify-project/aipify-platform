@@ -290,6 +290,15 @@ export function VocFeedbackCenterPanel({ labels, backHref }: VocFeedbackCenterPa
         <section className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-6 space-y-4">
           <div>
             <h3 className="font-semibold text-gray-900">{selected.title}</h3>
+            <p className="mt-1 text-sm text-gray-600">
+              {labels.table.customer}: {selected.customer || "—"}
+              {selected.wants_response ? (
+                <>
+                  {" · "}
+                  <span className="font-medium text-indigo-800">{labels.wantsResponse}</span>
+                </>
+              ) : null}
+            </p>
             <p className="mt-2 text-sm text-gray-700">{selected.description}</p>
             {selected.admin_reply_text ? (
               <p className="mt-3 rounded-xl border border-indigo-100 bg-white px-4 py-3 text-sm text-gray-800">

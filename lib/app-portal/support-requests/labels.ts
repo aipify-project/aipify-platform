@@ -112,6 +112,7 @@ export function buildSupportRequestsLabels(t: Translator): SupportRequestsLabels
       product: t(`${p}.form.product`),
       productNone: t(`${p}.form.productNone`),
       productUnavailable: t(`${p}.form.productUnavailable`),
+      productReadUnavailable: t(`${p}.form.productReadUnavailable`),
       senderTitle: t(`${p}.form.senderTitle`),
       senderWorkspace: t(`${p}.form.senderWorkspace`),
       senderCompany: t(`${p}.form.senderCompany`),

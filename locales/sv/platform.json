@@ -4620,6 +4620,7 @@
     "back": "Tillbaka till plattformen",
     "principle": "Människorna som använder Aipify varje dag är en av våra största innovationskällor.",
     "emptyState": "Ingen feedback tillgänglig.",
+    "wantsResponse": "Begärde svar",
     "sections": {
       "overview": "Översikt",
       "feedback": "Feedbacktabell",

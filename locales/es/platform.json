@@ -3078,6 +3078,7 @@
     "back": "Volver",
     "principle": "The people using Aipify every day are one of our greatest sources of innovation.",
     "emptyState": "No feedback available.",
+    "wantsResponse": "Solicitó una respuesta",
     "sections": {
       "overview": "Overview",
       "feedback": "Feedback table",

@@ -3,12 +3,10 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { CUSTOMER_AVATAR_API_PATH } from "@/lib/app/account-profile/avatar";
 import { SUPPORT_ASSISTANT_CONTEXT_STORAGE_KEY } from "@/lib/app-portal/support-assistant";
 import {
   filterItemsByInboxView,
   formatSupportActivityAt,
-  initialsFromName,
   lastVisiblePreview,
   parseSupportRequestList,
   sortItemsByActivityDesc,
@@ -28,7 +26,7 @@ import {
   CUSTOMER_PROFILE_CHANGE_CATEGORY,
   isCustomerProfileChangeIntent,
 } from "@/lib/app-portal/support-requests/profile-change-intent";
-import { useOptionalDashboardProfile } from "@/components/dashboard/DashboardProfileProvider";
+import type { SupportRequestContextDto } from "@/lib/app-portal/support-requests/context-dto";
 
 type Props = {
   labels: SupportRequestsLabels;
@@ -43,6 +41,7 @@ const VIEWS: SupportInboxView[] = ["all", "open", "waiting", "closed"];
 
 type SenderContext = {
   fullName: string;
+  initials: string | null;
   workspaceName: string;
   companyName: string;
   customerNumber: string;
@@ -50,7 +49,6 @@ type SenderContext = {
 };
 
 export function SupportRequestsCenterPanel({ labels, locale }: Props) {
-  const dashboardProfile = useOptionalDashboardProfile();
   const [data, setData] = useState<SupportRequestListResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<SupportInboxView>("all");
@@ -65,6 +63,7 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
   const [formPriority, setFormPriority] = useState<SupportRequestPriority>("medium");
   const [formProduct, setFormProduct] = useState("");
   const [products, setProducts] = useState<SupportProductOption[]>([]);
+  const [productsReadUnavailable, setProductsReadUnavailable] = useState(false);
   const [sender, setSender] = useState<SenderContext | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -148,89 +147,54 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
 
   useEffect(() => {
     let cancelled = false;
-    async function loadSender() {
-      const [orgRes, avatarRes] = await Promise.all([
-        fetch("/api/app/organization-context"),
-        fetch(CUSTOMER_AVATAR_API_PATH),
-      ]);
-      let workspaceName = "";
-      let companyName = "";
-      let customerNumber = "";
-      let fullName = (dashboardProfile?.profile?.user?.full_name ?? "").trim();
-      const companyFromProfile = (dashboardProfile?.profile?.company?.name ?? "").trim();
-      if (orgRes.ok) {
-        const org = (await orgRes.json()) as Record<string, unknown>;
-        // Organization context exposes workspace_name / licensed_to — not invented company fields.
-        workspaceName = String(org.workspace_name ?? "").trim();
-        companyName = String(
-          org.licensed_to ?? org.workspace_name ?? companyFromProfile ?? "",
-        ).trim();
-        customerNumber = String(
-          org.customer_number ?? org.customerNumber ?? org.customer_id ?? "",
-        ).trim();
-        if (!fullName) {
-          fullName = String(org.user_full_name ?? org.full_name ?? "").trim();
-        }
-      } else if (companyFromProfile) {
-        companyName = companyFromProfile;
-      }
-      let avatarUrl: string | null = null;
-      if (avatarRes.ok) {
-        const avatar = (await avatarRes.json()) as { avatarUrl?: string | null; hasAvatar?: boolean };
-        avatarUrl = avatar.hasAvatar && avatar.avatarUrl ? avatar.avatarUrl : null;
-      }
-      if (!cancelled) {
-        setSender({
-          fullName: fullName || labels.customerSender,
-          workspaceName,
-          companyName,
-          customerNumber,
-          avatarUrl,
-        });
-      }
-    }
-    void loadSender();
-    return () => {
-      cancelled = true;
-    };
-  }, [
-    labels.customerSender,
-    dashboardProfile?.profile?.user?.full_name,
-    dashboardProfile?.profile?.company?.name,
-  ]);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function loadProducts() {
+    async function loadCreateContext() {
       try {
-        const res = await fetch("/api/commercial-packages/billing");
-        if (!res.ok) return;
-        const body = (await res.json()) as {
-          products?: Array<Record<string, unknown>>;
-          portfolio?: { products?: Array<Record<string, unknown>> };
-        };
-        const raw =
-          body.products ??
-          body.portfolio?.products ??
-          [];
-        const options: SupportProductOption[] = raw
-          .map((row) => {
-            const id = String(row.id ?? row.product_key ?? row.key ?? "").trim();
-            const label = String(row.label ?? row.name ?? "").trim();
-            if (!id || !label) return null;
-            return { id, label };
-          })
-          .filter((row): row is SupportProductOption => Boolean(row));
-        if (!cancelled) setProducts(options);
+        const res = await fetch(
+          `/api/aipify/support-requests/context?locale=${encodeURIComponent(locale)}`,
+        );
+        if (!res.ok) {
+          if (!cancelled) {
+            setSender(null);
+            setProducts([]);
+            setProductsReadUnavailable(true);
+          }
+          return;
+        }
+        const body = (await res.json()) as SupportRequestContextDto | { ok?: false };
+        if (!body || body.ok !== true) {
+          if (!cancelled) {
+            setSender(null);
+            setProducts([]);
+            setProductsReadUnavailable(true);
+          }
+          return;
+        }
+        const fullName = (body.sender.fullName ?? "").trim();
+        if (!cancelled) {
+          setSender({
+            fullName: fullName || labels.customerSender,
+            initials: body.sender.initials,
+            workspaceName: body.sender.workspaceName ?? "",
+            companyName: body.sender.companyName ?? "",
+            customerNumber: body.sender.customerNumber ?? "",
+            avatarUrl: body.sender.avatarUrl,
+          });
+          setProducts(body.products.items);
+          setProductsReadUnavailable(body.products.readUnavailable);
+        }
       } catch {
-        /* optional products */
+        if (!cancelled) {
+          setSender(null);
+          setProducts([]);
+          setProductsReadUnavailable(true);
+        }
       }
     }
-    void loadProducts();
+    void loadCreateContext();
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [labels.customerSender, locale]);
 
   const items = useMemo(() => {
     const sorted = sortItemsByActivityDesc(data?.items ?? []);
@@ -435,7 +399,9 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
               </select>
             ) : (
               <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-500">
-                {labels.form.productUnavailable}
+                {productsReadUnavailable
+                  ? labels.form.productReadUnavailable
+                  : labels.form.productUnavailable}
               </p>
             )}
           </Field>
@@ -767,7 +733,6 @@ function Field({
 }
 
 function SenderAvatar({ sender }: { sender: SenderContext | null }) {
-  const initials = initialsFromName(sender?.fullName ?? "?");
   if (sender?.avatarUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- same-origin avatar pointer
@@ -778,9 +743,13 @@ function SenderAvatar({ sender }: { sender: SenderContext | null }) {
       />
     );
   }
+  const initials = sender?.initials?.trim() || null;
   return (
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-100 text-sm font-semibold text-violet-800">
-      {initials}
+    <div
+      className="flex h-12 w-12 items-center justify-center rounded-full bg-violet-100 text-sm font-semibold text-violet-800"
+      aria-hidden={!initials}
+    >
+      {initials ?? "·"}
     </div>
   );
 }
