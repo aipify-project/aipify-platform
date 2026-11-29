@@ -1,0 +1,90 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V21_RESULT
+Agent 1 – Commercial & Payments | 29.11.2026
+
+================================================================================
+VERDICT
+================================================================================
+Ordinary code fixes for paid-customer visibility (store ownership, Fakturaer
+Stripe hosted invoices + known-invoice fallback, next renewal, duplicate
+purchase guard, dashboard synthetic exclusion, Payment Providers honesty) are
+CODE_READY on feat/commercial-payment-operational-master-v21 from origin/main
+cb58ad33b (#681 ancestry).
+
+Native Stripe→destination delivery: NOT VERIFIED (pending owner Dashboard
+resend of invoice events for in_1UhA4YJYPkrdM68V13P7M7DG).
+Operator-signed V20 checkout proof remains distinct and must not be relabeled.
+Overall commercial lifecycle: NOT COMPLETE.
+
+================================================================================
+CANONICAL STRIPE IDS (from Core payment_events payloads — read-only)
+================================================================================
+session      cs_live_agsJd1rRXVBChGVnjMfeWNf2hJxFI2IVdFL4MRkzitRAyyCLUgwc3J0YDz
+subscription sub_1UhA4wJYPkrdM68Vkqk3ncS5
+invoice      in_1UhA4YJYPkrdM68V13P7M7DG (49900 NOK paid)
+customer     cus_VibHwV33kHddv3
+org          32d748eb-9a66-4174-a416-18a813610d3e
+license      cbc48f50-7acf-45ef-af83-68907a194284 starter / 10 seats
+Lifetime     bf8a5bcc-92b6-4f1e-bc65-de8c1bafb26f manual active + AIP-INV-000001 EUR 299
+
+================================================================================
+CODE CHANGES (functional)
+================================================================================
+- lib/app-portal/customer-catalog/model.ts — Sales Partner family uses
+  access.salesPartnerCommercial; active → no purchase CTA; open /app/sales-partner
+- lib/commercial-packages/load-kompis-product-access.ts — commercial snapshot
+  prefers organization_id (owner_tenant_id)
+- lib/app-commerce/stripe-hosted-invoices.ts — retrieve-by-id + known id merge
+- lib/app-commerce/known-stripe-billing-refs.ts — Core payment_events → in_/sub_
+- app/api/app-commerce/invoices/route.ts — org+customer profile lookup + known ids
+  + nextBillingDate
+- app/api/app-commerce/billing-status/route.ts — same lookup + known subscriptions
+- components/app/settings/billing/CommerceInvoicesPanel.tsx — Fakturaer Stripe list
+- components/app/settings/billing/SubscriptionWorkspace.tsx — commerce invoices +
+  Stripe next renewal on overview
+- lib/app-commerce/create-commerce-checkout.ts + checkout route — block duplicate
+  sales_partner_commercial when commercial license active
+- lib/platform-portal/load-daily-commerce-metrics.ts — exclude non-evt_ and
+  superseded synthetic rows; payment_succeeded only
+- lib/app-commerce/saas-stripe-webhook.ts + PaymentProviderCard — native pending /
+  operator verified / invoice sync pending (not All systems operational)
+- lib/app-commerce/admin-commercial-license-contract.ts — Agent 2 contract
+- SQL candidates (PREPARED_ONLY):
+  payment_events_synthetic_supersede_v21.sql sha256=251c94727…
+  admin_assign_commercial_license_v21.sql sha256=81dcc59eb…
+
+================================================================================
+TESTS
+================================================================================
+npx tsx lib/app-portal/customer-catalog/model.test.ts → EXIT 0
+npx tsx lib/app-commerce/app-commerce-v1.test.ts → ok
+npx tsx lib/app-commerce/webhook-event-mapping.test.ts → ok
+tsc filter on changed paths → no matches (clean for those files)
+
+================================================================================
+TRACK STATUS
+================================================================================
+Module projection A+B: LIVE / OPERATIONAL (unchanged)
+Operator-signed checkout webhook: LIVE / E2E_VERIFIED (V20; not native)
+Native Stripe delivery: NOT VERIFIED
+Invoice.paid native path: NOT VERIFIED
+APP Fakturaer Stripe path: CODE_READY → INTEGRATION_READY after deploy
+Store paid ownership: CODE_READY → INTEGRATION_READY after deploy
+Synthetic ledger supersession: PREPARED_ONLY (YES required)
+Admin grant FN: PREPARED_ONLY (YES required); tenant grant: BLOCKED blanks
+Embedded Checkout: CODE_PREPARED_NOT_LIVE
+Owner browser E2E: E2E_BLOCKED (login wall — no impersonation)
+Overall: NOT COMPLETE
+
+================================================================================
+OWNER CLICK STEPS (after Production READY on this PR)
+================================================================================
+1. Sign in as paid org owner on app.aipify.ai
+2. Abonnement → Fakturaer: expect Stripe invoice in_1UhA4Y… / NOK 499 + PDF/hosted link
+3. Abonnement overview: expect next renewal from Stripe subscription period
+4. Mine produkter / Explore: Sales Partner shows active (not unlicensed); no Start purchase
+5. Platform → Payment Providers → Stripe: see native delivery pending honesty text
+
+================================================================================
+CONSOLIDATED YES
+================================================================================
+See AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V21_YES_PACK.text

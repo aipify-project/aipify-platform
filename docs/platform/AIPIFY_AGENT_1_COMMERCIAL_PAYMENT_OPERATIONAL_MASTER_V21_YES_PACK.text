@@ -1,0 +1,94 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V21_YES_PACK
+Agent 1 – Commercial & Payments | 29.11.2026
+PREPARED_ONLY — copy exact token lines to authorize. No secrets.
+
+================================================================================
+ALREADY LIVE (do not re-approve / do not re-apply)
+================================================================================
+A YES_AGENT1_V19_ACTIVATE_MODULE_PROJECTION
+  sha256=dd7d91776c11cc035ac052b8f6db12006cfb8430748f7cff298fdd86fedea3bf
+B YES_AGENT1_V19_RECONCILE_MODULE_PROJECTION_EXISTING_PAID
+  sha256=93b41110b1b4d0f295a079cc36b45396d5fa2a219712482b6cee23a9a3d36cd3
+C YES_STRIPE_LIVE_SIGNED_EVENT_RESEND_V19 — operator-signed delivery of
+  evt_1UhA4zJYPkrdM68VOOjFcV3j COMPLETED (NOT native Stripe→destination).
+  Do not rerun checkout resend for progress.
+
+Canonical Stripe economic identities (read-only verified from Core payloads):
+  session     cs_live_agsJd1rRXVBChGVnjMfeWNf2hJxFI2IVdFL4MRkzitRAyyCLUgwc3J0YDz
+  subscription sub_1UhA4wJYPkrdM68Vkqk3ncS5
+  invoice     in_1UhA4YJYPkrdM68V13P7M7DG
+  customer    cus_VibHwV33kHddv3
+  amount      49900 NOK paid
+Destination we_1UhE4dJYPkrdM68VwTYx8GIB → https://app.aipify.ai/api/webhooks/stripe
+
+================================================================================
+1) NATIVE STRIPE DELIVERY (Dashboard / Workbench) — NOT operator-signed
+================================================================================
+Token: YES_STRIPE_NATIVE_DASHBOARD_RESEND_INVOICE_EVENTS_V21
+
+Owner action (Stripe LIVE Workbench / Events):
+  1. Open invoice in_1UhA4YJYPkrdM68V13P7M7DG (or subscription sub_1UhA4w…).
+  2. Locate related events invoice.paid and/or invoice.payment_succeeded
+     (do not invent ids — paste exact evt_… found).
+  3. If Workbench supports “Resend” to destination we_1UhE4dJYPkrdM68VwTYx8GIB,
+     resend those event(s) only. Prefer invoice events; do NOT resend checkout
+     solely for progress.
+  4. Confirm Stripe delivery record HTTP 2xx to app.aipify.ai/api/webhooks/stripe
+     AND Core payment_events row with that evt_ id AND no duplicate license.
+
+If Workbench cannot resend old events to a new destination: stop; native delivery
+remains UNVERIFIED. Do not authorize operator-signed substitute as native proof.
+
+Expected: one entitlement (cbc48f50…), Lifetime unchanged, invoice visible via
+APP Fakturaer Stripe hosted PDF after code LIVE.
+
+================================================================================
+2) SYNTHETIC PAYMENT_EVENTS SUPERSESSION (Production Core write)
+================================================================================
+Token: YES_AGENT1_V21_SUPERSEDE_SYNTHETIC_PAYMENT_EVENT
+File: docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+sha256=251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+Env: Production Core qbcqoixhrvhnuwphefvw
+
+Exact row: id=3400bc48-bc97-4ce3-9740-f32a6ae3eab7
+  provider_event_id=71e683ce-e794-490b-baf4-0d8e9fcc83f9 → status superseded_by_canonical_evt
+Canonical preserved: 3e9eeb1b… / evt_1UhA4z… payment_succeeded
+Lifetime AIP-INV-000001 / bf8a5bcc… untouched
+No deletion. Rollback included in SQL comments.
+Dashboard code already excludes non-evt_ and superseded statuses after this PR.
+
+================================================================================
+3) ADMIN COMMERCIAL LICENSE FUNCTION (no tenant grant)
+================================================================================
+Token: YES_AGENT1_V21_ADMIN_ASSIGN_COMMERCIAL_LICENSE_FN
+File: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+sha256=81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Env: Production Core qbcqoixhrvhnuwphefvw
+Effect: CREATE OR REPLACE function only + service_role EXECUTE
+Does NOT grant any org. Does NOT create Stripe/revenue/commission.
+Contract: lib/app-commerce/admin-commercial-license-contract.ts (Agent 2 UI)
+
+================================================================================
+4) ADMIN GRANT TO NAMED TEST ORG (blocked until owner fills blanks)
+================================================================================
+Token: YES_AGENT1_V21_ADMIN_GRANT_COMMERCIAL_LICENSE_TO_ORG
+Requires (3) applied first.
+Fill before signing:
+  owner_tenant_id = ______________________________
+  license_level_key = ______________________________
+  max_active_sellers = ______________________________
+  expires_at (or PERPETUAL_APPROVED) = ______________________________
+  reason = ______________________________
+Refuse if target has active paid_subscription commercial license.
+No grant until this token is returned with blanks filled.
+
+================================================================================
+5) OUT OF SCOPE / FORBIDDEN WITHOUT SEPARATE YES
+================================================================================
+- New charge / purchase / refund
+- Delete synthetic payment_events row
+- Disable/delete legacy aipify.tech / api.aipify.ai webhook destinations
+- Embedded Checkout LIVE
+- RUN_TOKEN recreation
+- Merge #584
+- Agent 4 branding SQL / CSP grants

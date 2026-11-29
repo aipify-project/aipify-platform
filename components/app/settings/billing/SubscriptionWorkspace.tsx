@@ -7,6 +7,7 @@ import {
   type SubscriptionTabLabels,
 } from "@/components/app/settings/billing/SubscriptionTabNav";
 import { TrustLicenseCenterPanel } from "@/components/app/license";
+import { CommerceInvoicesPanel } from "@/components/app/settings/billing/CommerceInvoicesPanel";
 import { EnterpriseInvoiceDetailsPanel } from "@/components/shared/enterprise-invoicing";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
@@ -198,6 +199,7 @@ export function SubscriptionWorkspace({
   );
 
   const [vm, setVm] = useState<BillingViewModel | null>(null);
+  const [stripeNextBillingDate, setStripeNextBillingDate] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const presentationOptions = useMemo(
@@ -209,13 +211,24 @@ export function SubscriptionWorkspace({
     setLoading(true);
     setLoadError(false);
     try {
-      const res = await fetch("/api/commercial-packages/billing");
-      if (!res.ok) {
+      const [billingRes, statusRes] = await Promise.all([
+        fetch("/api/commercial-packages/billing"),
+        fetch("/api/app-commerce/billing-status"),
+      ]);
+      if (!billingRes.ok) {
         setVm(null);
         setLoadError(true);
         return;
       }
-      setVm(buildBillingViewModel(await res.json(), presentationOptions));
+      setVm(buildBillingViewModel(await billingRes.json(), presentationOptions));
+      if (statusRes.ok) {
+        const status = (await statusRes.json()) as { nextBillingDate?: string | null };
+        setStripeNextBillingDate(
+          typeof status.nextBillingDate === "string" ? status.nextBillingDate : null
+        );
+      } else {
+        setStripeNextBillingDate(null);
+      }
     } catch {
       setVm(null);
       setLoadError(true);
@@ -240,10 +253,11 @@ export function SubscriptionWorkspace({
   const subscriptionTitle = distinctLicense
     ? license.planName
     : license.planName || (legacyPackage ? null : vm?.packageName) || vm?.packageName;
+  const effectiveRenewalDate = stripeNextBillingDate ?? vm?.renewalDate ?? null;
   const renewal = renewalPresentation({
     statusKey: vm?.statusKey ?? null,
     licenseStatus: license.licenseStatus,
-    renewalDate: vm?.renewalDate ?? null,
+    renewalDate: effectiveRenewalDate,
     planName: subscriptionTitle ?? license.planName ?? vm?.packageName ?? null,
   });
   const knownLimits = (vm?.limits ?? []).filter((limit) => limit.state !== "unknown");
@@ -295,8 +309,8 @@ export function SubscriptionWorkspace({
                 </p>
                 <p className="mt-2 text-sm text-[var(--app-text-muted)]">
                   {labels.renewalDate}:{" "}
-                  {renewal === "date" && vm?.renewalDate
-                    ? formatDate(vm.renewalDate, locale)
+                  {renewal === "date" && effectiveRenewalDate
+                    ? formatDate(effectiveRenewalDate, locale)
                     : renewal === "lifetime"
                       ? portfolio.noRenewal
                       : "—"}
@@ -533,13 +547,37 @@ export function SubscriptionWorkspace({
         ) : null}
 
         {activeTab === "invoices" ? (
-          <div className={AppLayoutClasses.card}>
-            <EnterpriseInvoiceDetailsPanel
-              backHref={subscriptionTabHref("overview")}
-              labels={invoiceLabels}
-              locale={locale}
-              embedded
-            />
+          <div className="space-y-6">
+            <div className={AppLayoutClasses.card}>
+              <CommerceInvoicesPanel
+                locale={locale}
+                labels={{
+                  title: invoiceLabels.title,
+                  subtitle: invoiceLabels.subtitle,
+                  loading: invoiceLabels.loading,
+                  loadError: invoiceLabels.customerWorkspace.loadError,
+                  retry: invoiceLabels.customerWorkspace.retry,
+                  empty: invoiceLabels.customerWorkspace.historyEmptyBody,
+                  nextRenewal: labels.renewalDate,
+                  noRenewal: portfolio.noRenewal,
+                  issued: invoiceLabels.customerWorkspace.issuedLabel,
+                  amount: invoiceLabels.customerWorkspace.amountLabel,
+                  status: invoiceLabels.customerWorkspace.statusLabel,
+                  openInvoice: invoiceLabels.customerWorkspace.showDetails,
+                  downloadPdf: invoiceLabels.actions.downloadPdf,
+                  stripeBound: portfolio.mySubscription,
+                  stripeUnbound: portfolio.detailsUnavailable,
+                }}
+              />
+            </div>
+            <div className={AppLayoutClasses.card}>
+              <EnterpriseInvoiceDetailsPanel
+                backHref={subscriptionTabHref("overview")}
+                labels={invoiceLabels}
+                locale={locale}
+                embedded
+              />
+            </div>
           </div>
         ) : null}
       </div>

@@ -46,26 +46,30 @@ export async function loadSubscriptionProductReads(): Promise<SubscriptionProduc
     license.planName = context.plan_name;
     license.licenseStatus = context.license_status;
 
-    const tenantId = context.customer_id ?? context.organization_id;
-    if (!tenantId) return { license, access };
+    const moduleTenantId = context.customer_id ?? context.organization_id;
+    if (!moduleTenantId && !context.organization_id) return { license, access };
 
-    const moduleResult = await supabase.rpc("is_tenant_module_enabled", {
-      p_tenant_id: tenantId,
-      p_module_key: KOMPIS_BEDRIFT_MODULE_KEY,
-    });
-    if (moduleResult.error || typeof moduleResult.data !== "boolean") {
-      access.bedrift = "unknown";
-    } else {
-      access.bedrift = moduleResult.data ? "licensed" : "not_licensed";
+    if (moduleTenantId) {
+      const moduleResult = await supabase.rpc("is_tenant_module_enabled", {
+        p_tenant_id: moduleTenantId,
+        p_module_key: KOMPIS_BEDRIFT_MODULE_KEY,
+      });
+      if (moduleResult.error || typeof moduleResult.data !== "boolean") {
+        access.bedrift = "unknown";
+      } else {
+        access.bedrift = moduleResult.data ? "licensed" : "not_licensed";
+      }
     }
 
-    // One commercial snapshot read → ownership + capacity (service-role EXECUTE path).
-    if (user?.id) {
-      const commercial = await readTenantCommercialLicenseForOwner(tenantId);
+    // Paid Sales Partner license is keyed by owner_tenant_id = organization_id.
+    // Prefer organization_id; fall back to customer_id only when org is absent.
+    const commercialOwnerId = context.organization_id ?? context.customer_id;
+    if (user?.id && commercialOwnerId) {
+      const commercial = await readTenantCommercialLicenseForOwner(commercialOwnerId);
       const presented = presentCommercialEntitlement(commercial);
       access.salesPartnerCommercial = presented.ownership;
       access.salesPartnerCapacity = presented.capacity;
-    } else {
+    } else if (!user?.id) {
       access.salesPartnerCommercial = "not_licensed";
     }
   } catch {

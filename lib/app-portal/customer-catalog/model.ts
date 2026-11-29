@@ -28,7 +28,12 @@ const KNOWN_IMAGES: Record<string, string> = {
 const FAMILY_IDS = {
   website_kompis: ["website_kompis", "kompis_web", "kompis-web"],
   kompis_bedrift: ["kompis_bedrift", "kompis-bedrift"],
-  sales_partner: ["sales_partner", "sales-partner", "aipify_sales_partner"],
+  sales_partner: [
+    "sales_partner",
+    "sales-partner",
+    "aipify_sales_partner",
+    "sales_partner_commercial",
+  ],
 } as const;
 
 export type CatalogInterval = "month" | "year";
@@ -259,7 +264,13 @@ function dynamicProduct(
 ): CatalogProduct | null {
   const id = rowId(row);
   if (!id) return null;
-  if (matchesFamily(id, "website_kompis") || matchesFamily(id, "kompis_bedrift")) return null;
+  if (
+    matchesFamily(id, "website_kompis") ||
+    matchesFamily(id, "kompis_bedrift") ||
+    matchesFamily(id, "sales_partner")
+  ) {
+    return null;
+  }
   const title = humanText(row.name ?? row.title);
   if (!title) return null;
   const comingLater = row.availability === "coming_later" || row.purchasable === false;
@@ -363,7 +374,10 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     title: null,
     descriptionKey: "salesPartner",
     description: null,
-    imagePath: KNOWN_IMAGES.sales_partner ?? null,
+    imagePath:
+      safeImage(salesPartnerOffer?.image_path ?? salesPartnerOffer?.imagePath, "sales_partner") ??
+      KNOWN_IMAGES.sales_partner ??
+      null,
     state: salesPartnerStateValue,
     lifetime: false,
     prices: [],
@@ -383,6 +397,8 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
         checkoutEnabled: false,
         openHref: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
       };
+    } else if (salesPartnerStateValue === "unknown") {
+      salesPartner = { ...salesPartner, state: "unknown", checkoutEnabled: false };
     } else if (salesPartnerStateValue === "not_licensed") {
       salesPartner = { ...salesPartner, state: "not_licensed" };
     }

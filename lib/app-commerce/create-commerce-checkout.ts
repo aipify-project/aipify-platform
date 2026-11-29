@@ -33,6 +33,8 @@ export type CommerceCheckoutContext = {
   } | null;
   env?: Record<string, string | undefined>;
   hasActivePaidSubscription?: boolean;
+  /** Server-resolved paid Sales Partner commercial license — blocks duplicate purchase. */
+  hasActiveCommercialSalesPartnerLicense?: boolean;
 };
 
 export async function createAppCommerceCheckout(
@@ -77,6 +79,16 @@ export async function createAppCommerceCheckout(
       ok: false,
       error: "offer_not_purchasable",
       message: "This offer is not available for purchase.",
+    };
+  }
+  if (
+    matched.product.productKey === "sales_partner_commercial" &&
+    input.hasActiveCommercialSalesPartnerLicense === true
+  ) {
+    return {
+      ok: false,
+      error: "active_commercial_license_exists",
+      message: "This organization already has an active Sales Partner commercial license.",
     };
   }
   if (!matched.price.stripePriceId || !matched.price.stripePriceId.startsWith("price_")) {

@@ -204,6 +204,10 @@ export function PaymentProviderCard({
               <p className="mt-1 truncate text-xs text-neutral-600">
                 {AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_DESTINATION_ID}
               </p>
+              <p className="mt-2 text-xs font-medium text-amber-800">
+                Native Stripe delivery: pending · Operator-signed processing: verified · Invoice
+                sync: pending
+              </p>
               <p className="mt-1 text-xs leading-snug text-neutral-600">
                 {labels.fields.saasCommercialWebhookNote || getSaasStripeWebhookAlignment().note}
               </p>

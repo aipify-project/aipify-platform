@@ -1,5 +1,6 @@
 import { resolveCommerceTenantContext } from "@/lib/app-commerce/resolve-tenant";
 import { tenantHasActiveCommercialSalesPartnerLicense } from "@/lib/app-commerce/commercial-license-entitlement";
+import { readKnownStripeBillingRefsForOrganization } from "@/lib/app-commerce/known-stripe-billing-refs";
 import { listStripeSubscriptionBillingForCustomer } from "@/lib/app-commerce/stripe-hosted-invoices";
 import { readStripeCustomerIdForAipifyCustomer } from "@/lib/app-commerce/stripe-payment-profile";
 import { createClient } from "@/lib/supabase/server";
@@ -31,19 +32,30 @@ export async function GET() {
 
   let stripeCustomerId: string | null = null;
   let subscriptions: Awaited<ReturnType<typeof listStripeSubscriptionBillingForCustomer>> = [];
-  if (tenant.customerId) {
-    try {
-      const admin = createServiceRoleClient();
+  try {
+    const admin = createServiceRoleClient();
+    const lookupIds = [tenant.organizationId, tenant.customerId].filter(
+      (id, index, all): id is string => Boolean(id) && all.indexOf(id) === index,
+    );
+    for (const aipifyCustomerId of lookupIds) {
       stripeCustomerId = await readStripeCustomerIdForAipifyCustomer({
         supabase: admin,
-        aipifyCustomerId: tenant.customerId,
+        aipifyCustomerId,
       });
-      if (stripeCustomerId) {
-        subscriptions = await listStripeSubscriptionBillingForCustomer({ stripeCustomerId });
-      }
-    } catch {
-      subscriptions = [];
+      if (stripeCustomerId) break;
     }
+    if (stripeCustomerId) {
+      const known = await readKnownStripeBillingRefsForOrganization({
+        supabase: admin,
+        organizationId: tenant.organizationId,
+      });
+      subscriptions = await listStripeSubscriptionBillingForCustomer({
+        stripeCustomerId,
+        knownSubscriptionIds: known.subscriptionIds,
+      });
+    }
+  } catch {
+    subscriptions = [];
   }
 
   const activeStripe = subscriptions.find((s) => s.status === "active" || s.status === "trialing");

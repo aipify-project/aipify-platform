@@ -1,4 +1,5 @@
 import { createAppCommerceCheckout } from "@/lib/app-commerce/create-commerce-checkout";
+import { tenantHasActiveCommercialSalesPartnerLicense } from "@/lib/app-commerce/commercial-license-entitlement";
 import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
 import { resolveCommerceTenantContext } from "@/lib/app-commerce/resolve-tenant";
 import { getCustomerBillingCenter } from "@/lib/commercial-packages/client";
@@ -45,6 +46,8 @@ export async function POST(request: Request) {
 
     const catalog = await loadAppCommerceCatalog({ supabase, billing });
     const origin = request.headers.get("origin") ?? process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const hasActiveCommercialSalesPartnerLicense =
+      await tenantHasActiveCommercialSalesPartnerLicense(supabase, tenant.organizationId);
 
     const result = await createAppCommerceCheckout({
       catalog,
@@ -55,6 +58,7 @@ export async function POST(request: Request) {
       successUrl: `${origin}/app/settings/billing?checkout=success`,
       cancelUrl: `${origin}/app/explore?checkout=cancelled`,
       hasActivePaidSubscription: tenant.hasActivePaidSubscription,
+      hasActiveCommercialSalesPartnerLicense,
     });
 
     if (!result.ok) {
@@ -67,7 +71,8 @@ export async function POST(request: Request) {
               result.error === "stripe_permission_denied" ||
               result.error === "stripe_live_proof_failed"
             ? 403
-            : result.error === "active_subscription_exists"
+            : result.error === "active_subscription_exists" ||
+                result.error === "active_commercial_license_exists"
               ? 409
               : result.error === "offer_not_found" || result.error === "offer_not_purchasable"
                 ? 404

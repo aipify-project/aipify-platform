@@ -32,6 +32,15 @@ export async function loadDailyCommerceMetricsForDashboard(
     for (const row of events ?? []) {
       const createdAtIso = typeof row.created_at === "string" ? row.created_at : "";
       if (!createdAtIso) continue;
+      const status = typeof row.status === "string" ? row.status.trim() : "";
+      // Soft-superseded synthetic rows and non-settled statuses are never sales.
+      if (status === "superseded_by_canonical_evt") continue;
+      const providerEventId =
+        typeof row.provider_event_id === "string" ? row.provider_event_id.trim() : "";
+      // Canonical Stripe receipts only — exclude synthetic UUID provider_event_id rows.
+      if (!providerEventId.startsWith("evt_")) continue;
+      const eventType = typeof row.event_type === "string" ? row.event_type.trim() : "";
+      if (eventType && eventType !== "payment_succeeded") continue;
       const extracted = extractCheckoutAmountMajor(row.raw_payload);
       const organizationId =
         extracted.organizationId ||
@@ -41,7 +50,7 @@ export async function loadDailyCommerceMetricsForDashboard(
         amountMajor: extracted.amountMajor,
         currency: extracted.currency,
         createdAtIso,
-        providerEventId: typeof row.provider_event_id === "string" ? row.provider_event_id : null,
+        providerEventId,
       });
     }
 
