@@ -882,7 +882,17 @@
         "trustStatementLink": "Politik for kundefeedback og produktforbedring",
         "trustStatementLinkAria": "Åbn politikken for kundefeedback og produktforbedring i en ny fane",
         "submitError": "Din feedback kunne ikke gemmes lige nu. Din tekst er stadig her — prøv igen om lidt.",
-        "submitRetryHint": "Hvis det fortsætter, kontakt Aipify Support fra arbejdsområdet."
+        "submitRetryHint": "Hvis det fortsætter, skal du kontakte Aipify Support fra dit arbejdsområde.",
+        "submitFailed": "Din feedback kunne ikke gemmes. Din tekst er stadig her — prøv igen.",
+        "errors": {
+          "emptyTitle": "Tilføj en titel, før du sender.",
+          "emptyDescription": "Tilføj en beskrivelse, før du sender.",
+          "invalid": "Feedbacken kunne ikke accepteres.",
+          "unauthorized": "Log ind for at sende feedback.",
+          "forbidden": "Du har ikke adgang til at sende feedback for denne organisation.",
+          "unavailable": "Feedback kunne ikke gemmes lige nu. Prøv igen om lidt.",
+          "rateLimited": "For mange forsøg. Vent lidt, og prøv igen."
+        }
       },
       "settingsMenu": "Hjælp og indstillinger",
       "unread": "Ulæst",

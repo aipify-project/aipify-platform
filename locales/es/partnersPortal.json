@@ -757,8 +757,18 @@
         "transparencyNote": "La información que compartes aquí se recopila para mejorar los productos y servicios de Aipify.",
         "trustStatementLink": "Política de comentarios de clientes y mejora del producto",
         "trustStatementLinkAria": "Abrir la política de comentarios de clientes y mejora del producto en una pestaña nueva",
-        "submitError": "No se pudo guardar tu comentario ahora. El texto sigue aquí: inténtalo de nuevo en un momento.",
-        "submitRetryHint": "Si continúa, contacta con el soporte de Aipify desde el espacio de trabajo."
+        "submitError": "No se pudo guardar tu comentario ahora. Tu texto sigue aquí: inténtalo de nuevo en un momento.",
+        "submitRetryHint": "Si continúa, contacta con el soporte de Aipify desde tu espacio de trabajo.",
+        "submitFailed": "No se pudo guardar tu comentario. Tu texto sigue aquí: inténtalo de nuevo.",
+        "errors": {
+          "emptyTitle": "Añade un título antes de enviar.",
+          "emptyDescription": "Añade una descripción antes de enviar.",
+          "invalid": "No se pudo aceptar ese comentario.",
+          "unauthorized": "Inicia sesión para enviar comentarios.",
+          "forbidden": "No tienes acceso para enviar comentarios de esta organización.",
+          "unavailable": "No se pudo guardar el comentario ahora. Inténtalo de nuevo en un momento.",
+          "rateLimited": "Demasiados intentos. Espera un momento e inténtalo de nuevo."
+        }
       },
       "settingsMenu": "Ayuda y ajustes",
       "unread": "No leído"

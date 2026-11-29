@@ -758,7 +758,17 @@
         "trustStatementLink": "Zasady opinii klientów i ulepszania produktu",
         "trustStatementLinkAria": "Otwórz zasady opinii klientów i ulepszania produktu w nowej karcie",
         "submitError": "Nie udało się teraz zapisać opinii. Twój tekst nadal tu jest — spróbuj ponownie za chwilę.",
-        "submitRetryHint": "Jeśli problem się utrzymuje, skontaktuj się z pomocą Aipify z obszaru roboczego."
+        "submitRetryHint": "Jeśli to się powtarza, skontaktuj się z pomocą Aipify z obszaru roboczego.",
+        "submitFailed": "Nie udało się zapisać opinii. Twój tekst nadal tu jest — spróbuj ponownie.",
+        "errors": {
+          "emptyTitle": "Dodaj tytuł przed wysłaniem.",
+          "emptyDescription": "Dodaj opis przed wysłaniem.",
+          "invalid": "Tej opinii nie można było przyjąć.",
+          "unauthorized": "Zaloguj się, aby wysłać opinię.",
+          "forbidden": "Nie masz dostępu do wysyłania opinii dla tej organizacji.",
+          "unavailable": "Nie udało się teraz zapisać opinii. Spróbuj ponownie za chwilę.",
+          "rateLimited": "Zbyt wiele prób. Poczekaj chwilę i spróbuj ponownie."
+        }
       },
       "settingsMenu": "Pomoc i ustawienia",
       "unread": "Nieprzeczytane",

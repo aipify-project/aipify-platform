@@ -882,7 +882,17 @@
         "trustStatementLink": "Customer Feedback & Product Improvement Policy",
         "trustStatementLinkAria": "Open the Customer Feedback & Product Improvement Policy in a new tab",
         "submitError": "Your feedback could not be saved right now. Your text is still here — please try again in a moment.",
-        "submitRetryHint": "If this continues, contact Aipify Support from your workspace."
+        "submitRetryHint": "If this continues, contact Aipify Support from your workspace.",
+        "submitFailed": "Your feedback could not be saved. Your text is still here — try again.",
+        "errors": {
+          "emptyTitle": "Add a title before submitting.",
+          "emptyDescription": "Add a description before submitting.",
+          "invalid": "That feedback could not be accepted.",
+          "unauthorized": "Sign in to submit feedback.",
+          "forbidden": "You do not have access to submit feedback for this organisation.",
+          "unavailable": "Feedback could not be saved right now. Try again in a moment.",
+          "rateLimited": "Too many attempts. Wait a moment and try again."
+        }
       },
       "settingsMenu": "Help & settings",
       "unread": "Unread",
