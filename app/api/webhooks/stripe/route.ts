@@ -4,6 +4,8 @@ import {
   resolveAipifyCustomerIdFromStripeObject,
 } from "@/lib/app-commerce/webhook-customer";
 import { maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe } from "@/lib/app-commerce/stripe-sp-license-webhook";
+import { upsertStripePaymentProfileForCustomer } from "@/lib/app-commerce/stripe-payment-profile";
+import { prepareCommercialEmailEvent } from "@/lib/app-commerce/commercial-email-events";
 import {
   authorizeStripeWebhook,
   mapStripeEventToPaymentEvent,
@@ -18,6 +20,9 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
  *
  * Staging may lack handle_payment_webhook_event / register_trial_payment_method —
  * those calls are best-effort so SP license + CSP TEST bridges still run after signature.
+ *
+ * Lifetime Unonight subscription rows are never rewritten here — SP fulfillment uses
+ * activate_sales_partner_commercial_license_from_payment + payment_profiles only.
  */
 export async function POST(request: Request) {
   try {
@@ -47,6 +52,7 @@ export async function POST(request: Request) {
       const customerId = resolveAipifyCustomerIdFromStripeObject(object);
       const paymentPayload = buildPaymentWebhookPayload(object);
       // Staging Core may lack payment SoR — ignore RPC errors so SP/CSP bridges still run.
+      // Do not force plan_key=starter into subscriptions — Lifetime must stay intact.
       await supabase.rpc("handle_payment_webhook_event", {
         p_provider: "stripe",
         p_event_type: mappedEvent,
@@ -67,12 +73,53 @@ export async function POST(request: Request) {
     const eventId = typeof event.id === "string" ? event.id : "";
 
     // Sales Partner commercial license — verified payment only, after signature gate.
-    let spLicense: { attempted: boolean; applied: boolean; reason?: string } | null = null;
+    let spLicense: {
+      attempted: boolean;
+      applied: boolean;
+      reason?: string;
+      licenseId?: string;
+    } | null = null;
     if (eventId) {
       spLicense = await maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe({
         eventId,
         eventType: event.type,
         object,
+      });
+    }
+
+    // Bind Stripe cus_* for invoice PDF / next-period reads — never touch Lifetime rows.
+    let paymentProfile: { ok: boolean; reason?: string } | null = null;
+    if (event.type === "checkout.session.completed") {
+      const aipifyCustomerId = resolveAipifyCustomerIdFromStripeObject(object);
+      const stripeCustomerId =
+        typeof object.customer === "string" && object.customer.startsWith("cus_")
+          ? object.customer
+          : "";
+      if (aipifyCustomerId && stripeCustomerId) {
+        paymentProfile = await upsertStripePaymentProfileForCustomer({
+          supabase,
+          aipifyCustomerId,
+          stripeCustomerId,
+        });
+      }
+    }
+
+    if (spLicense?.applied && eventId) {
+      const meta =
+        object.metadata && typeof object.metadata === "object" && !Array.isArray(object.metadata)
+          ? (object.metadata as Record<string, unknown>)
+          : {};
+      const orgRef =
+        typeof meta.aipify_org_id === "string" ? meta.aipify_org_id : "tenant";
+      const recipientRef =
+        typeof meta.aipify_customer_id === "string" ? meta.aipify_customer_id : "recipient";
+      // Core product-delivery signal draft — transport remains closed until Agent 4 YES.
+      prepareCommercialEmailEvent({
+        event: "commerce_purchase_confirmed",
+        locale: "no",
+        tenantRef: orgRef,
+        recipientRef,
+        correlationId: eventId,
       });
     }
 
@@ -89,10 +136,22 @@ export async function POST(request: Request) {
       });
     }
 
+    console.info(
+      JSON.stringify({
+        scope: "stripe_webhook",
+        event_id: eventId || null,
+        event_type: event.type,
+        mapped_event: mappedEvent,
+        sp_license: spLicense,
+        payment_profile: paymentProfile,
+      })
+    );
+
     return NextResponse.json({
       received: true,
       event_type: event.type,
       ...(spLicense ? { sp_license: spLicense } : {}),
+      ...(paymentProfile ? { payment_profile: paymentProfile } : {}),
     });
   } catch {
     return NextResponse.json({ error: "Failed to process Stripe webhook" }, { status: 500 });

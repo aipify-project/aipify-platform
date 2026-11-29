@@ -463,6 +463,39 @@ async function main() {
   const stripeRoute = readFileSync(join(process.cwd(), "app/api/webhooks/stripe/route.ts"), "utf8");
   assert.match(stripeRoute, /resolveAipifyCustomerIdFromStripeObject/);
   assert.match(stripeRoute, /createServiceRoleClient/);
+  assert.match(stripeRoute, /upsertStripePaymentProfileForCustomer/);
+  assert.match(stripeRoute, /prepareCommercialEmailEvent/);
+  assert.match(stripeRoute, /Lifetime Unonight subscription rows are never rewritten here/);
+
+  const invoicesRoute = readFileSync(
+    join(process.cwd(), "app/api/app-commerce/invoices/route.ts"),
+    "utf8"
+  );
+  assert.match(invoicesRoute, /listStripeHostedInvoicesForCustomer/);
+  assert.match(invoicesRoute, /readStripeCustomerIdForAipifyCustomer/);
+
+  const loadBundle = readFileSync(
+    join(process.cwd(), "lib/core/app-menu-capability/load-bundle.ts"),
+    "utf8"
+  );
+  assert.match(loadBundle, /resolveSalesPartnerNavAccess/);
+  const navAccess = readFileSync(
+    join(process.cwd(), "lib/sales-partner-commercial-product/license-nav-access.ts"),
+    "utf8"
+  );
+  assert.match(navAccess, /tenant_commercial/);
+  assert.match(navAccess, /readSalesPartnerLicenseSnapshots/);
+
+  const yesPack = readFileSync(
+    join(
+      process.cwd(),
+      "docs/platform/AIPIFY_P0_FIRST_PAYMENT_FULFILLMENT_WEBHOOK_REPLAY_YES_PACKAGE.md"
+    ),
+    "utf8"
+  );
+  assert.match(yesPack, /YES_STRIPE_LIVE_WEBHOOK_DESTINATION/);
+  assert.match(yesPack, /YES_STRIPE_LIVE_EVENT_RESEND_EXISTING_PAYMENT/);
+  assert.match(yesPack, /YES_PROD_SQL_ACTIVATE_REPLAY\nNOT_REQUIRED/);
 
   console.log("app-commerce-v1.test.ts: ok", { sqlSha256: sha });
 }

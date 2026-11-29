@@ -10,6 +10,15 @@ export {
 } from "./checkout-policy";
 export { createAppCommerceCheckout } from "./create-commerce-checkout";
 export { buildCommerceInvoiceReadModel } from "./invoices-read";
+export { tenantHasActiveCommercialSalesPartnerLicense } from "./commercial-license-entitlement";
+export {
+  listStripeHostedInvoicesForCustomer,
+  listStripeSubscriptionBillingForCustomer,
+} from "./stripe-hosted-invoices";
+export {
+  readStripeCustomerIdForAipifyCustomer,
+  upsertStripePaymentProfileForCustomer,
+} from "./stripe-payment-profile";
 export { loadAppCommerceCatalog } from "./load-catalog";
 export {
   buildAppCommerceCatalog,
