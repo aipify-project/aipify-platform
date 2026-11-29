@@ -2,7 +2,7 @@ AIPIFY_APP_CORE_ACTIVATION_EXECUTION_V14 — RESULT
 
 Status: CODE_READY ordinary. SQL SKIP — token YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4 not present. Not OPERATIONAL/E2E/COMPLETE.
 
-origin/main start: 7d2fccab7. Isolated worktree agent/app-core-activation-execution-v14-20261129.
+PR #625 MERGED 7da251052. Production READY dpl_6RrvCEbS6eMebE95niYtXmwNbegj / dpl_4juJm6tX2q4maF5HYXDyLkPQ9K73.
 
 Staging files 1-5 SHA verified; none applied.
 Bedrift objects still missing on Staging. Appearance draft LIVE; published missing. WRITER/PUBLISH false.

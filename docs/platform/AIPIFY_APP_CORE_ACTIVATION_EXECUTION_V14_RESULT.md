@@ -2,7 +2,17 @@
 
 Status: **CODE_READY** (ordinary APP honesty + Production pack). Staging SQL **SKIP** — work order is not `YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4`. **Not OPERATIONAL / E2E / COMPLETE.**
 
-Repo `aipify-project/aipify-platform`. origin/main at start of V14 worktree: `7d2fccab71c64d545ad3bf3fcf57614945363c31` (#624 RESULT pin). Isolated worktree `agent/app-core-activation-execution-v14-20261129`. #584 not merged.
+Repo `aipify-project/aipify-platform`. origin/main at start: `7d2fccab7`. Isolated worktree. #584 not merged.
+
+## Delivery (ordinary)
+
+| | |
+| --- | --- |
+| PR | [#625](https://github.com/aipify-project/aipify-platform/pull/625) MERGED |
+| Merge SHA | `7da25105255aea31b3ebb1cfdfe83b9ad21caf8e` |
+| Production READY `aipify-platform` | `dpl_6RrvCEbS6eMebE95niYtXmwNbegj` |
+| Production READY `aipify-platform-iz5z` | `dpl_4juJm6tX2q4maF5HYXDyLkPQ9K73` |
+
 
 ## SQL — SKIP (token absent)
 
