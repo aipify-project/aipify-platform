@@ -3051,7 +3051,6 @@
       "webhooks": "Los webhooks de instalación son distintos de los eventos de pago de Stripe."
     }
   },
-<<<<<<< HEAD
   "skillsMarketplace": {
     "title": "Skills Marketplace",
     "subtitle": "Gobierne capacidades empresariales en la plataforma.",
@@ -3062,12 +3061,12 @@
     "legacyLinkProduct": "Centro de productos",
     "legacyLinkApprovals": "Aprobaciones",
     "legacyLinkSystem": "Estado del sistema"
-=======
+  },
   "voiceOfCustomer": {
-    "title": "Customer Feedback Center",
-    "subtitle": "Voice of the Customer — ideas, bugs, frustrations, and opportunities from Aipify users.",
-    "loading": "Preparing feedback center…",
-    "back": "Back to platform",
+    "title": "Centro de comentarios de clientes",
+    "subtitle": "Voz del cliente: ideas, errores, frustraciones y oportunidades de usuarios de Aipify.",
+    "loading": "Preparando el centro de comentarios…",
+    "back": "Volver",
     "principle": "The people using Aipify every day are one of our greatest sources of innovation.",
     "emptyState": "No feedback available.",
     "sections": {
@@ -3143,6 +3142,5 @@
       "allPriorities": "All priorities",
       "apply": "Apply filters"
     }
->>>>>>> 0433a1e0a (fix(communication): V17 VoC reply_customer contract, payment-health Systemstatus bridge)
   }
 }
