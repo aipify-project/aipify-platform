@@ -88,11 +88,11 @@ export async function maybeActivateSalesPartnerCommercialLicenseFromAuthorizedSt
     return { attempted: true, applied: false, reason: "payment_ref_required" };
   }
 
-  // Prefer explicit bound Starter TEST price when offer is starter; else null (RPC skips bind check).
-  const offer = metaString(meta, ["commerce_offer_id", "offer_id"]);
+  const stripePriceIdRaw = metaString(meta, ["stripe_price_id", "stripePriceId"]);
   const stripePriceId =
-    offer === "sales_partner_commercial_starter_month_nok"
-      ? "price_1Uh2xcJYPkrdM68VKKc4Y2hJ"
+    stripePriceIdRaw.startsWith("price_") &&
+    stripePriceIdRaw !== "price_1Uh2xcJYPkrdM68VKKc4Y2hJ"
+      ? stripePriceIdRaw
       : null;
 
   try {

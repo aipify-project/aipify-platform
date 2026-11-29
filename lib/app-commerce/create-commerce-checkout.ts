@@ -131,6 +131,7 @@ export async function createAppCommerceCheckout(
         aipify_org_id: input.organizationId,
         csp_customer_org_id: input.organizationId,
         commerce_offer_id: matched.price.offerId,
+        stripe_price_id: matched.price.stripePriceId,
         product_key: matched.product.productKey,
         csp_product_key: input.csp?.productKey ?? matched.product.productKey,
         plan_key: matched.product.productKey,
