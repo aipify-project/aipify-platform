@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { resolveAppCommerceCheckoutGate, isStripeSecretTestMode } from "./checkout-policy";
+import {
+  resolveAppCommerceCheckoutGate,
+  isStripeSecretTestMode,
+  isStripeSecretLiveMode,
+  isCommercePurchaseOrganizationAllowed,
+} from "./checkout-policy";
 import { createAppCommerceCheckout } from "./create-commerce-checkout";
 import { buildCommerceInvoiceReadModel } from "./invoices-read";
 import { buildAppCommerceCatalog, findPublishedOffer } from "./published-catalog";
@@ -62,6 +67,27 @@ assert.equal(testGate.checkoutEnabled, true);
 
 assert.equal(isStripeSecretTestMode("sk_test_123"), true);
 assert.equal(isStripeSecretTestMode("sk_live_123"), false);
+assert.equal(isStripeSecretLiveMode("sk_live_123"), true);
+assert.equal(isStripeSecretLiveMode("sk_test_123"), false);
+assert.equal(
+  isCommercePurchaseOrganizationAllowed("org-a", {
+    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID: "org-a",
+  }),
+  true,
+);
+assert.equal(
+  isCommercePurchaseOrganizationAllowed("org-b", {
+    AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID: "org-a",
+  }),
+  false,
+);
+
+const productionOwnerGate = resolveAppCommerceCheckoutGate({
+  VERCEL_ENV: "production",
+  AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED: "1",
+  AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1",
+});
+assert.equal(productionOwnerGate.checkoutEnabled, true);
 
 const closedCatalog = buildAppCommerceCatalog({
   billing: publishedBilling,
@@ -117,6 +143,40 @@ async function main() {
   });
   assert.equal(activeBlock.ok, false);
   if (!activeBlock.ok) assert.equal(activeBlock.error, "active_subscription_exists");
+
+  const unauthorizedProd = await createAppCommerceCheckout({
+    catalog: openCatalog,
+    offerId: "offer_wk_month_nok",
+    customerId: "00000000-0000-4000-8000-000000000001",
+    organizationId: "00000000-0000-4000-8000-000000000099",
+    successUrl: "https://example.com/ok",
+    cancelUrl: "https://example.com/cancel",
+    env: {
+      VERCEL_ENV: "production",
+      AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED: "1",
+      STRIPE_SECRET_KEY: "sk_live_x",
+      AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID: "00000000-0000-4000-8000-000000000aaa",
+    },
+  });
+  assert.equal(unauthorizedProd.ok, false);
+  if (!unauthorizedProd.ok) assert.equal(unauthorizedProd.error, "purchase_not_authorized");
+
+  const liveKeyRequired = await createAppCommerceCheckout({
+    catalog: openCatalog,
+    offerId: "offer_wk_month_nok",
+    customerId: "00000000-0000-4000-8000-000000000001",
+    organizationId: "00000000-0000-4000-8000-000000000099",
+    successUrl: "https://example.com/ok",
+    cancelUrl: "https://example.com/cancel",
+    env: {
+      VERCEL_ENV: "production",
+      AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED: "1",
+      STRIPE_SECRET_KEY: "sk_test_x",
+      AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID: "00000000-0000-4000-8000-000000000099",
+    },
+  });
+  assert.equal(liveKeyRequired.ok, false);
+  if (!liveKeyRequired.ok) assert.equal(liveKeyRequired.error, "offer_not_purchasable");
 
   assert.equal(
     resolveAipifyCustomerIdFromStripeObject({

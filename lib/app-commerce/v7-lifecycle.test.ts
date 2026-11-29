@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  evaluateProductionStarterLiveBindingProof,
   evaluateStarterStripeBindingProof,
   SALES_PARTNER_STARTER_STRIPE_BINDING,
   type StripePriceProof,
@@ -50,6 +51,37 @@ assert.equal(
     product: productOk,
   }).ok,
   false,
+);
+
+assert.equal(
+  evaluateProductionStarterLiveBindingProof({
+    price: priceOk,
+    product: productOk,
+    livePriceId: priceOk.id,
+    liveProductId: productOk.id,
+  }).ok,
+  false,
+);
+
+const livePrice: StripePriceProof = {
+  ...priceOk,
+  id: "price_live_starter_placeholder",
+  livemode: true,
+  productId: "prod_live_starter_placeholder",
+};
+const liveProduct: StripeProductProof = {
+  ...productOk,
+  id: "prod_live_starter_placeholder",
+  livemode: true,
+};
+assert.deepEqual(
+  evaluateProductionStarterLiveBindingProof({
+    price: livePrice,
+    product: liveProduct,
+    livePriceId: "price_live_starter_placeholder",
+    liveProductId: "prod_live_starter_placeholder",
+  }),
+  { ok: true },
 );
 
 assert.equal(SALES_PARTNER_LEVEL_CAPACITY.starter.maxActiveSellers, 10);

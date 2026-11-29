@@ -160,3 +160,43 @@ export function evaluateStarterStripeBindingProof(input: {
   }
   return failures.length === 0 ? { ok: true } : { ok: false, failures };
 }
+
+/** LIVE Starter catalog (IDs filled only after owner YES + Stripe retrieve livemode=true). */
+export const SALES_PARTNER_STARTER_LIVE_BINDING_SPEC = {
+  productKey: "sales_partner_commercial",
+  licenseLevelKey: "starter",
+  offerId: "sales_partner_commercial_starter_month_nok",
+  currency: "NOK",
+  unitAmountMinor: 49900,
+  interval: "month",
+  taxBehaviorExclusive: true,
+  maxActiveSellers: 10,
+  forbiddenTestPriceId: SALES_PARTNER_STARTER_STRIPE_BINDING.stripePriceId,
+  forbiddenTestProductId: SALES_PARTNER_STARTER_STRIPE_BINDING.stripeProductId,
+} as const;
+
+export function evaluateProductionStarterLiveBindingProof(input: {
+  price: StripePriceProof;
+  product: StripeProductProof;
+  livePriceId: string;
+  liveProductId: string;
+}): { ok: true } | { ok: false; failures: string[] } {
+  const failures: string[] = [];
+  const exp = SALES_PARTNER_STARTER_LIVE_BINDING_SPEC;
+  if (!input.price.livemode) failures.push("price_livemode_false");
+  if (!input.product.livemode) failures.push("product_livemode_false");
+  if (input.price.id === exp.forbiddenTestPriceId) failures.push("test_price_id_forbidden");
+  if (input.product.id === exp.forbiddenTestProductId) failures.push("test_product_id_forbidden");
+  if (!input.price.active) failures.push("price_inactive");
+  if (!input.product.active) failures.push("product_inactive");
+  if (input.price.id !== input.livePriceId) failures.push("price_id_mismatch");
+  if (input.product.id !== input.liveProductId) failures.push("product_id_mismatch");
+  if (input.price.productId !== input.liveProductId) failures.push("price_product_link_mismatch");
+  if (input.price.currency !== exp.currency) failures.push("currency_mismatch");
+  if (input.price.unitAmount !== exp.unitAmountMinor) failures.push("unit_amount_mismatch");
+  if (input.price.recurringInterval !== exp.interval) failures.push("interval_mismatch");
+  if (input.price.taxBehavior && input.price.taxBehavior !== "exclusive") {
+    failures.push("tax_behavior_not_exclusive");
+  }
+  return failures.length === 0 ? { ok: true } : { ok: false, failures };
+}

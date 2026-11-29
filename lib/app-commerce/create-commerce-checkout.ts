@@ -1,5 +1,7 @@
 import {
   isAppCommerceCheckoutEnabled,
+  isCommercePurchaseOrganizationAllowed,
+  isStripeSecretLiveMode,
   isStripeSecretTestMode,
   resolveAppCommerceCheckoutGate,
 } from "./checkout-policy";
@@ -77,8 +79,36 @@ export async function createAppCommerceCheckout(
     };
   }
 
+  if (gate.environment === "production") {
+    if (!isCommercePurchaseOrganizationAllowed(input.organizationId, env)) {
+      return {
+        ok: false,
+        error: "purchase_not_authorized",
+        message: "Purchase is limited to one owner-authorized customer organization.",
+      };
+    }
+    if (
+      matched.product.productKey !== "sales_partner_commercial" ||
+      matched.price.offerId !== "sales_partner_commercial_starter_month_nok"
+    ) {
+      return {
+        ok: false,
+        error: "offer_not_purchasable",
+        message: "Only Sales Partner Starter is authorized for the first Production purchase.",
+      };
+    }
+  }
+
   const secret = env.STRIPE_SECRET_KEY;
-  if (!secret || !isStripeSecretTestMode(secret)) {
+  if (gate.environment === "production") {
+    if (!isStripeSecretLiveMode(secret) || isStripeSecretTestMode(secret)) {
+      return {
+        ok: false,
+        error: "stripe_live_required",
+        message: "Production purchase requires Stripe LIVE credentials.",
+      };
+    }
+  } else if (!secret || !isStripeSecretTestMode(secret)) {
     return {
       ok: true,
       demoMode: true,
