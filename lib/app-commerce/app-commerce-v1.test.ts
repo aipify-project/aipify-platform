@@ -506,7 +506,7 @@ async function main() {
   assert.match(destinationLib, /invoice\.payment_succeeded/);
 
   const destinationRoute = readFileSync(
-    join(process.cwd(), "app/api/platform/stripe-live-webhook-destination/route.ts"),
+    join(process.cwd(), "app/api/commerce-ops/stripe-live-webhook-destination/route.ts"),
     "utf8"
   );
   assert.match(destinationRoute, /YES_STRIPE_LIVE_WEBHOOK_DESTINATION/);
@@ -521,7 +521,7 @@ async function main() {
   assert.match(resendLib, /32d748eb-9a66-4174-a416-18a813610d3e|aipify_org_id/);
 
   const resendRoute = readFileSync(
-    join(process.cwd(), "app/api/platform/stripe-live-event-resend/route.ts"),
+    join(process.cwd(), "app/api/commerce-ops/stripe-live-event-resend/route.ts"),
     "utf8"
   );
   assert.match(resendRoute, /YES_STRIPE_LIVE_EVENT_RESEND_EXISTING_PAYMENT/);
