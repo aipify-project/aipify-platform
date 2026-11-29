@@ -2,8 +2,9 @@ AIPIFY_APP_CORE_ACTIVATION_MASTER_V12 — RESULT
 
 Status: LIVE ordinary APP fail-closed. Not COMPLETE. Staging Bedrift SQL NOT applied.
 
-Baseline origin/main: 64c20a437 (#615). V11 merge 6d9855251 (#611).
-Production app.aipify.ai READY dpl_HzkZNuVsCNEE42BmFMs5WS3TfML6 @ 6d9855251.
+PR #618 MERGED c9afcf1bb. Production tip 16d605cae (includes #618 and Agent 3 #616).
+app.aipify.ai READY dpl_Bw8AVX84RDu8bSKBjtw9LSeLxJXb
+aipify.ai READY dpl_59G3anJrnU9B4ZSPeeC4NXMqp3Se
 
 A Bedrift: SHA PASS. Staging auedugihkduoaikfusqe missing get_customer_team_center, _app_is_non_production_identity, team_invitations, IRP/MTA restore helpers. No SQL. Production restore absent; team center still hardcodes status active.
 Restore APP: 503 restore_unavailable when RPC missing. 401/403 without session/permission.

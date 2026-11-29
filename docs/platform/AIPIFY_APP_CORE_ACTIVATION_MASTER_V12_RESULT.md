@@ -2,16 +2,17 @@
 
 Status: **LIVE** for ordinary APP fail-closed wiring. **Not COMPLETE.** Staging Bedrift SQL **not applied** (prerequisite mismatch). Authenticated E2E **blocked**.
 
-Code PR: (this delivery)  
+Code PR: https://github.com/aipify-project/aipify-platform/pull/618 **MERGED** `c9afcf1bb0156700eb5a3fee51a9d38998ade0fc`  
 Baseline `origin/main` at start: `64c20a4378452c3b9377677c9df1d02af7fcb6d6` (#615 V11 RESULT)  
-V11 code merge: `6d985525175112ffde456293f0a210903699f9d0` (#611)
+V11 code merge: `6d985525175112ffde456293f0a210903699f9d0` (#611)  
+Production tip (includes #618 + Agent 3 #616): `16d605cae5c494a96603f10cf9eea7bfb5ab74c2`
 
-## Production at job start
+## Production READY (tip includes V12)
 
-| Project | Deploy | SHA | State |
+| Project | Deploy ID | Alias | SHA |
 | --- | --- | --- | --- |
-| aipify-platform (app.aipify.ai) | `dpl_HzkZNuVsCNEE42BmFMs5WS3TfML6` READY | `6d9855251` (#611) | V11 code |
-| aipify-platform | `dpl_G15nGMLQQZ47U1uLdKhfDq9eyHYh` BUILDING | `64c20a437` (#615 docs) | docs only |
+| aipify-platform | `dpl_Bw8AVX84RDu8bSKBjtw9LSeLxJXb` | app.aipify.ai | `16d605cae` |
+| aipify-platform-iz5z | `dpl_59G3anJrnU9B4ZSPeeC4NXMqp3Se` | aipify.ai / www.aipify.ai | `16d605cae` |
 
 Repo: `aipify-project/aipify-platform` verified.
 
