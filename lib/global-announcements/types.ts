@@ -81,9 +81,28 @@ export type GlobalAnnouncementLabels = {
   title: string;
   subtitle: string;
   loading: string;
+  preparingTitle: string;
+  preparingMessage: string;
+  errorTitle: string;
+  errorMessage: string;
+  accessDeniedTitle: string;
+  accessDeniedMessage: string;
+  notProvisionedTitle: string;
+  notProvisionedMessage: string;
+  retry: string;
   back: string;
   principle: string;
   emptyState: string;
+  broadcastGroups: {
+    label: string;
+    sellers: string;
+    appCustomers: string;
+    both: string;
+    bothUnavailable: string;
+    mappedAudience: string;
+  };
+  emailChannelUnavailable: string;
+  confirmPublish: string;
   sections: {
     overview: string;
     announcements: string;

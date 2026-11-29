@@ -4571,6 +4571,21 @@
       "allAudiences": "All audiences",
       "allStatuses": "All statuses",
       "apply": "Apply filters"
+    },
+    "accessDeniedTitle": "Access denied",
+    "accessDeniedMessage": "Platform administrator access is required to open the announcement center.",
+    "notProvisionedTitle": "Announcement Center is not available in this environment",
+    "notProvisionedMessage": "Core announcement tables or RPCs are missing here. Apply the approved Phase 272 migration with a separate YES before using this center.",
+    "retry": "Try again",
+    "emailChannelUnavailable": "Email delivery stays off. Portal announcements can be drafted and status-tracked only.",
+    "confirmPublish": "Publish this announcement in the portal? This does not send email.",
+    "broadcastGroups": {
+      "label": "Recipient group",
+      "sellers": "Sellers",
+      "appCustomers": "APP customers",
+      "both": "Both",
+      "bothUnavailable": "Sending to both groups in one action is not available yet. Create separate drafts, or wait for the approved Core update.",
+      "mappedAudience": "Stored audience"
     }
   },
   "voiceOfCustomer": {
@@ -8716,7 +8731,12 @@
       "ratesFixedZero": "{amount} (configured)",
       "ratesPercentOfNet": "{rate}% of net after discount (ex VAT)",
       "ratesEstimatedAmount": "estimate {amount}",
-      "ratesExVatNote": "Customer prices and commissions are exclusive of VAT. Legacy product-level rates stay separate and are never used as automatic variant commission."
+      "ratesExVatNote": "Customer prices and commissions are exclusive of VAT. Legacy product-level rates stay separate and are never used as automatic variant commission.",
+      "folderTrash": "Deleted",
+      "trashBlocked": "Soft-delete storage is not active yet. Messages are not removed for the other party.",
+      "backToList": "Back to list",
+      "foldersNav": "Folders",
+      "bulkUnavailable": "Bulk archive and delete need Core folder state. Selection is available for review only."
     },
     "messages": {
       "title": "Communication",

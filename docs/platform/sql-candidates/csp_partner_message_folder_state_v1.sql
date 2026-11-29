@@ -1,0 +1,30 @@
+-- SQL CANDIDATE ONLY — NOT APPLIED.
+-- AIPIFY_SELLER_COMMUNICATION_AND_BROADCAST_PANEL_MASTER_V1
+--
+-- Purpose: per-user folder state for seller↔ platform messages
+-- (archive / soft-delete / restore) without removing rows for the counterpart
+-- and without hard delete.
+--
+-- Requires separate owner YES + local disposable PG proof + Staging apply first.
+-- Do NOT apply from this Agent 3 job.
+--
+-- Proposed tables (sketch):
+--   public.csp_partner_message_user_state (
+--     message_id uuid not null references public.csp_partner_messages(id),
+--     user_id uuid not null,
+--     folder text not null check (folder in ('inbox','sent','archive','trash')),
+--     updated_at timestamptz not null default now(),
+--     primary key (message_id, user_id)
+--   );
+--
+-- Proposed RPCs:
+--   csp_set_partner_message_folder(p_message_ids uuid[], p_folder text)
+--   csp_restore_partner_message_folder(p_message_ids uuid[], p_folder text default 'inbox')
+--
+-- Rules:
+-- - security definer + is_platform_admin() OR partner scope helper
+-- - never delete csp_partner_messages rows
+-- - never change counterpart folder/read state
+-- - idempotent; audit via existing CSP audit path if present
+--
+-- Until applied: Platform UI shows Archive/Deleted as unavailable (honest gate).

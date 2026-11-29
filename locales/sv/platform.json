@@ -4571,6 +4571,21 @@
       "allAudiences": "Alla målgrupper",
       "allStatuses": "Alla statusar",
       "apply": "Tillämpa filter"
+    },
+    "accessDeniedTitle": "Åtkomst nekad",
+    "accessDeniedMessage": "Plattformsadministratörsåtkomst krävs för att öppna meddelandecentret.",
+    "notProvisionedTitle": "Meddelandecentret är inte tillgängligt i den här miljön",
+    "notProvisionedMessage": "Core-tabeller eller RPC:er för meddelanden saknas här. Använd godkänd Phase 272-migration med separat YES innan centret kan användas.",
+    "retry": "Försök igen",
+    "emailChannelUnavailable": "E-postleverans är avstängd. Portalmeddelanden kan bara utarbetas och följas med status.",
+    "confirmPublish": "Publicera det här meddelandet i portalen? Detta skickar ingen e-post.",
+    "broadcastGroups": {
+      "label": "Mottagargrupp",
+      "sellers": "Säljare",
+      "appCustomers": "APP-kunder",
+      "both": "Båda",
+      "bothUnavailable": "Utskick till båda grupperna i en åtgärd är inte tillgängligt ännu. Skapa separata utkast eller vänta på godkänd Core-uppdatering.",
+      "mappedAudience": "Lagrad mottagargrupp"
     }
   },
   "voiceOfCustomer": {
@@ -8716,7 +8731,12 @@
       "ratesFixedZero": "{amount} (konfigurerad)",
       "ratesPercentOfNet": "{rate} % av netto efter rabatt (exkl. moms)",
       "ratesEstimatedAmount": "uppskattning {amount}",
-      "ratesExVatNote": "Kundpriser och provisioner är exkl. moms. Äldre produktsatser hålls åtskilda och används aldrig som automatisk variantsprovision."
+      "ratesExVatNote": "Kundpriser och provisioner är exkl. moms. Äldre produktsatser hålls åtskilda och används aldrig som automatisk variantsprovision.",
+      "folderTrash": "Borttaget",
+      "trashBlocked": "Soft-delete-lagring är inte aktiv ännu. Meddelanden tas inte bort för motparten.",
+      "backToList": "Tillbaka till listan",
+      "foldersNav": "Mappar",
+      "bulkUnavailable": "Massarkivering och radering kräver Core-mappstatus. Markering är endast för granskning."
     },
     "messages": {
       "title": "Kommunikation",

@@ -6076,6 +6076,21 @@
       "allAudiences": "Alle målgrupper",
       "allStatuses": "Alle statuser",
       "apply": "Anvend filtre"
+    },
+    "accessDeniedTitle": "Adgang nægtet",
+    "accessDeniedMessage": "Platformadministratoradgang er påkrævet for at åbne meddelelsescentret.",
+    "notProvisionedTitle": "Meddelelsescentret er ikke tilgængeligt i dette miljø",
+    "notProvisionedMessage": "Core-tabeller eller RPC'er for meddelelser mangler her. Anvend godkendt Phase 272-migration med separat YES, før centret kan bruges.",
+    "retry": "Prøv igen",
+    "emailChannelUnavailable": "E-maillevering er slået fra. Portalmeddelelser kan kun udarbejdes og følges med status.",
+    "confirmPublish": "Publicér denne meddelelse i portalen? Dette sender ikke e-mail.",
+    "broadcastGroups": {
+      "label": "Modtagergruppe",
+      "sellers": "Sælgere",
+      "appCustomers": "APP-kunder",
+      "both": "Begge",
+      "bothUnavailable": "Afsendelse til begge grupper i én handling er endnu ikke tilgængelig. Opret separate kladder, eller vent på godkendt Core-opdatering.",
+      "mappedAudience": "Gemt modtagergruppe"
     }
   },
   "revenueOperations": {
@@ -8194,7 +8209,12 @@
       "ratesFixedZero": "{amount} (konfigureret)",
       "ratesPercentOfNet": "{rate} % af netto efter rabat (ekskl. moms)",
       "ratesEstimatedAmount": "estimat {amount}",
-      "ratesExVatNote": "Kundepriser og provisioner er ekskl. moms. Ældre produktsatser holdes adskilt og bruges aldrig som automatisk variantprovision."
+      "ratesExVatNote": "Kundepriser og provisioner er ekskl. moms. Ældre produktsatser holdes adskilt og bruges aldrig som automatisk variantprovision.",
+      "folderTrash": "Slettet",
+      "trashBlocked": "Soft-delete-lagring er endnu ikke aktiv. Beskeder fjernes ikke for den anden part.",
+      "backToList": "Tilbage til listen",
+      "foldersNav": "Mapper",
+      "bulkUnavailable": "Massearkivering og sletning kræver Core-mappestatus. Markering er kun til gennemgang."
     },
     "messages": {
       "title": "Kommunikation",

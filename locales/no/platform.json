@@ -6353,6 +6353,21 @@
       "allAudiences": "Alle målgrupper",
       "allStatuses": "Alle statuser",
       "apply": "Bruk filtre"
+    },
+    "accessDeniedTitle": "Tilgang nektet",
+    "accessDeniedMessage": "Plattformadministrator-tilgang kreves for å åpne kunngjøringssenteret.",
+    "notProvisionedTitle": "Kunngjøringssenteret er ikke tilgjengelig i dette miljøet",
+    "notProvisionedMessage": "Core-tabeller eller RPC-er for kunngjøringer mangler her. Bruk godkjent Phase 272-migrasjon med separat YES før dette senteret kan brukes.",
+    "retry": "Prøv igjen",
+    "emailChannelUnavailable": "E-postutsending er av. Kunngjøringer i portalen kan bare utarbeides og følges med status.",
+    "confirmPublish": "Publisere denne kunngjøringen i portalen? Dette sender ikke e-post.",
+    "broadcastGroups": {
+      "label": "Mottakergruppe",
+      "sellers": "Selgere",
+      "appCustomers": "APP-kunder",
+      "both": "Begge",
+      "bothUnavailable": "Utsending til begge grupper i én handling er ikke tilgjengelig ennå. Opprett separate utkast, eller vent på godkjent Core-oppdatering.",
+      "mappedAudience": "Lagret mottakergruppe"
     }
   },
   "revenueOperations": {
@@ -8449,7 +8464,12 @@
       "ratesFixedZero": "{amount} (konfigurert)",
       "ratesPercentOfNet": "{rate} % av netto etter rabatt (eks. MVA)",
       "ratesEstimatedAmount": "estimat {amount}",
-      "ratesExVatNote": "Kundepriser og provisjoner er ekskl. MVA. Eldre produktsatser holdes adskilt og brukes aldri som automatisk variantprovisjon."
+      "ratesExVatNote": "Kundepriser og provisjoner er ekskl. MVA. Eldre produktsatser holdes adskilt og brukes aldri som automatisk variantprovisjon.",
+      "folderTrash": "Slettet",
+      "trashBlocked": "Soft-delete-lagring er ikke aktiv ennå. Meldinger fjernes ikke for motparten.",
+      "backToList": "Tilbake til listen",
+      "foldersNav": "Mapper",
+      "bulkUnavailable": "Massearkivering og sletting krever Core-mappestatus. Valg er kun til gjennomgang."
     },
     "messages": {
       "title": "Kommunikasjon",
