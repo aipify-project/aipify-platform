@@ -30,6 +30,7 @@ const priceOk: StripePriceProof = {
   unitAmount: 49900,
   type: "recurring",
   recurringInterval: "month",
+  recurringIntervalCount: 1,
   taxBehavior: "exclusive",
   productId: SALES_PARTNER_STARTER_STRIPE_BINDING.stripeProductId,
 };

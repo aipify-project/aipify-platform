@@ -62,7 +62,10 @@ export async function POST(request: Request) {
         result.error === "unauthorized"
           ? 401
           : result.error === "checkout_closed" ||
-              result.error === "purchase_not_authorized"
+              result.error === "purchase_not_authorized" ||
+              result.error === "stripe_live_required" ||
+              result.error === "stripe_permission_denied" ||
+              result.error === "stripe_live_proof_failed"
             ? 403
             : result.error === "active_subscription_exists"
               ? 409

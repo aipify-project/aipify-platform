@@ -1,5 +1,7 @@
 const STRIPE_API = "https://api.stripe.com/v1";
 
+import { classifyStripeApiFailure } from "./checkout-policy";
+
 async function stripeRequest<T>(
   path: string,
   body: Record<string, string>,
@@ -21,9 +23,17 @@ async function stripeRequest<T>(
     body: params.toString(),
   });
 
-  const data = (await res.json()) as T & { error?: { message?: string } };
+  const data = (await res.json()) as T & {
+    error?: { message?: string; code?: string; type?: string };
+  };
   if (!res.ok) {
-    throw new Error(data.error?.message ?? "Stripe request failed");
+    const classified = classifyStripeApiFailure({
+      status: res.status,
+      code: data.error?.code,
+      type: data.error?.type,
+      message: data.error?.message,
+    });
+    throw new Error(classified.message);
   }
   return data;
 }

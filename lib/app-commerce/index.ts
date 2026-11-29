@@ -1,6 +1,11 @@
 export {
+  classifyStripeApiFailure,
+  classifyStripeSecret,
   isAppCommerceCheckoutEnabled,
+  isProductionStripeLiveSecret,
+  isStripeSecretLiveMode,
   isStripeSecretTestMode,
+  redactStripeSecrets,
   resolveAppCommerceCheckoutGate,
 } from "./checkout-policy";
 export { createAppCommerceCheckout } from "./create-commerce-checkout";
@@ -27,7 +32,9 @@ export {
   retrieveStripePriceProof,
   retrieveStripeProductProof,
   evaluateStarterStripeBindingProof,
+  evaluateProductionStarterLiveBindingProof,
   SALES_PARTNER_STARTER_STRIPE_BINDING,
+  SALES_PARTNER_STARTER_LIVE_BINDING,
 } from "./stripe-retrieve";
 export { decidePaymentRecovery } from "./payment-recovery";
 export {

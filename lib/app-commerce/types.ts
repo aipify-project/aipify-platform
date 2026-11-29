@@ -79,6 +79,8 @@ export type CommerceCheckoutResult =
         | "tenant_unresolved"
         | "purchase_not_authorized"
         | "stripe_live_required"
+        | "stripe_permission_denied"
+        | "stripe_live_proof_failed"
         | "stripe_error";
       message: string;
     };
