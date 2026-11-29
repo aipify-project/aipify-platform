@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {
   SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED,
+  SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED,
+  SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED,
   SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS,
   SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
   SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
@@ -12,10 +14,15 @@ import {
   renderSalesPartnerSystemEmail,
   defaultSalesPartnerWhiteLabel,
   validateSalesPartnerWhiteLabel,
+  salesPartnerEmailSendGates,
 } from "./index";
 import { SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION } from "@/lib/sales-partner-commercial-license";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
+assert.equal(SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED, false);
+assert.equal(SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED, false);
+assert.equal(salesPartnerEmailSendGates().productionSend, false);
+assert.equal(salesPartnerEmailSendGates().stagingSend, false);
 assert.equal(
   SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION.purchaseUi.mayClaimPurchasableBeforePaymentIntegration,
   false,
@@ -40,7 +47,9 @@ assert.equal(model.checkout.productionClosed, true);
 assert.equal(model.checkout.enabled, false);
 assert.equal(model.freeCspSeparate, true);
 
-assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.length >= 10);
+assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.length >= 25);
+assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.some((t) => t.key === "invoice_receipt"));
+assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.some((t) => t.key === "payment_recovery"));
 const branding = defaultSalesPartnerWhiteLabel("Example Co", "Partners");
 assert.equal(branding.allowRemoveVendorAttribution, false);
 const invalid = validateSalesPartnerWhiteLabel({

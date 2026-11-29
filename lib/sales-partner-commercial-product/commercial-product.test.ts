@@ -4,6 +4,8 @@ import {
   SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED,
   SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
+  SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED,
+  SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED,
   SALES_PARTNER_WHITE_LABEL_LOGO,
 } from "./constants";
 import {
@@ -27,6 +29,8 @@ import {
 } from "@/lib/aipify-product-attribution/coverage-map";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
+assert.equal(SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED, false);
+assert.equal(SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED, false);
 assert.equal(SALES_PARTNER_BRANDING_WRITES_ACTIVATED, false);
 assert.equal(isSalesPartnerBrandingWritesActivated(), false);
 assert.equal(SALES_PARTNER_COMMERCIAL_SALES_ROUTE, "/app/store/sales-partner");
@@ -73,7 +77,9 @@ assert.equal(inspectSalesPartnerLogoBytes(svgBytes).ok, false);
 const pngMagic = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]);
 assert.equal(inspectSalesPartnerLogoBytes(pngMagic, "image/png").ok, true);
 
-assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.length >= 10);
+assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.length >= 25);
+assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.some((t) => t.key === "invoice_receipt"));
+assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.some((t) => t.key === "employee_invitation"));
 const key = SALES_PARTNER_EMAIL_TEMPLATES.find((t) => t.key === "partner_welcome")?.key
   ?? SALES_PARTNER_EMAIL_TEMPLATES[0]!.key;
 const rendered = renderSalesPartnerSystemEmail({

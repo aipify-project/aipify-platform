@@ -7,6 +7,7 @@ import {
   SALES_PARTNER_EMAIL_TEMPLATES,
   defaultSalesPartnerWhiteLabel,
   renderSalesPartnerSystemEmail,
+  salesPartnerEmailSendGates,
 } from "@/lib/sales-partner-commercial-product";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
@@ -18,6 +19,10 @@ type Props = {
 export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) {
   const [selected, setSelected] = useState(SALES_PARTNER_EMAIL_TEMPLATES[0]?.key ?? "");
   const branding = useMemo(() => defaultSalesPartnerWhiteLabel("Example Company", "Partner Program"), []);
+  const template = useMemo(
+    () => SALES_PARTNER_EMAIL_TEMPLATES.find((row) => row.key === selected) ?? null,
+    [selected],
+  );
   const preview = useMemo(() => {
     return renderSalesPartnerSystemEmail({
       templateKey: selected,
@@ -27,6 +32,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       ctaHref: "/app/sales-partner",
     });
   }, [selected, locale, branding]);
+  const gates = salesPartnerEmailSendGates();
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
@@ -38,13 +44,13 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       <div className="grid gap-4 xl:grid-cols-12">
         <div className={`${AppLayoutClasses.card} xl:col-span-5`}>
           <ul className="space-y-2 text-sm">
-            {SALES_PARTNER_EMAIL_TEMPLATES.map((template) => {
-              const active = template.key === selected;
+            {SALES_PARTNER_EMAIL_TEMPLATES.map((row) => {
+              const active = row.key === selected;
               return (
-                <li key={template.key}>
+                <li key={row.key}>
                   <button
                     type="button"
-                    onClick={() => setSelected(template.key)}
+                    onClick={() => setSelected(row.key)}
                     className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left ${
                       active
                         ? "border-emerald-500 ring-1 ring-emerald-500/40"
@@ -52,12 +58,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                     }`}
                   >
                     <span className="font-medium">
-                      {template.defaultSubject[locale] ??
-                        template.defaultSubject.en ??
+                      {row.defaultSubject[locale] ??
+                        row.defaultSubject.en ??
                         labels.emailPreview}
                     </span>
                     <span className="text-xs text-[color:var(--aipify-text-muted)]">
-                      {template.required ? labels.emailRequired : labels.emailOptional}
+                      {row.required ? labels.emailRequired : labels.emailOptional}
                     </span>
                   </button>
                 </li>
@@ -68,6 +74,24 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
 
         <div className={`${AppLayoutClasses.card} xl:col-span-7`}>
           <h2 className="font-semibold">{labels.emailPreview}</h2>
+          {template ? (
+            <dl className="mt-2 grid gap-1 text-sm text-[color:var(--aipify-text-secondary)] sm:grid-cols-2">
+              <div>
+                <dt className="text-xs uppercase tracking-wide">{labels.emailCategory}</dt>
+                <dd>
+                  {labels.emailCategoryLabels[template.category] ?? template.category}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-wide">{labels.emailStatus}</dt>
+                <dd>
+                  {labels.emailAudienceLabels[template.audience] ?? template.audience}
+                  {" · "}
+                  {template.required ? labels.emailRequired : labels.emailOptional}
+                </dd>
+              </div>
+            </dl>
+          ) : null}
           {preview.ok ? (
             <>
               <p className="mt-2 text-sm font-semibold">{preview.subject}</p>
@@ -84,8 +108,22 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
             <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
           )}
           <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]" role="status">
-            {labels.emailSendBlocked}
+            {labels.emailDeliveryPreviewOnly}
           </p>
+          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">{labels.emailSendBlocked}</p>
+          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+            {gates.stagingSend ? labels.emailSendBlocked : labels.emailStagingSendBlocked}
+          </p>
+          {selected === "commission_paid" ? (
+            <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.emailCommissionPaidRule}
+            </p>
+          ) : null}
+          {selected === "invoice_receipt" ? (
+            <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.emailInvoiceRule}
+            </p>
+          ) : null}
           <button
             type="button"
             disabled

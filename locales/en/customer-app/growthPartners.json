@@ -606,7 +606,27 @@
       "optional": "Optional",
       "event": "Event",
       "category": "Category",
-      "status": "Status"
+      "status": "Status",
+      "deliveryPreviewOnly": "Delivery status: preview only — no message was sent.",
+      "stagingSendBlocked": "Staging send stays closed until delivery is approved for this environment.",
+      "commissionPaidRule": "Commission paid notices require confirmed settlement evidence — earned alone is not enough.",
+      "invoiceRule": "Invoice notices use billing records from the commercial source of record.",
+      "categories": {
+        "lifecycle": "Lifecycle",
+        "academy": "Academy",
+        "commission": "Commission",
+        "payment": "Payment",
+        "capacity": "Capacity",
+        "communication": "Communication",
+        "subscription": "Subscription",
+        "optional": "Optional"
+      },
+      "audiences": {
+        "seller": "Seller",
+        "tenant_admin": "Company admin",
+        "buyer": "Buyer",
+        "employee": "Employee"
+      }
     },
     "retry": "Try again",
     "fields": {

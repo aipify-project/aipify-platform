@@ -7,7 +7,7 @@
 import { renderProductOfAipifyFooter } from "@/lib/aipify-product-attribution";
 import type { SalesPartnerWhiteLabelBranding } from "./white-label";
 
-export type SalesPartnerEmailAudience = "seller" | "tenant_admin";
+export type SalesPartnerEmailAudience = "seller" | "tenant_admin" | "buyer" | "employee";
 
 export type SalesPartnerEmailCategory =
   | "lifecycle"
@@ -415,7 +415,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     audience: "tenant_admin",
     category: "capacity",
     status: "capacity_contract_only",
-    coreEventHint: "sales_partner_seller_capacity_reached",
+    coreEventHint: "sales_partner.seller_capacity_limit_reached",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
     defaultSubject: i18n("Seller capacity reached", "Selgerkapasitet nådd"),
@@ -451,6 +451,81 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
       "Et utbetalingssteg krever handling fra administrator.",
     ),
     defaultCtaLabel: i18n("Open payouts", "Åpne utbetalinger"),
+  },
+  {
+    key: "invoice_receipt",
+    audience: "buyer",
+    category: "payment",
+    status: "depends_agent1_billing",
+    coreEventHint: "agent1.billing.invoice_issued",
+    required: true,
+    editableFields: ["subject", "intro", "cta_label"],
+    defaultSubject: i18n("Your invoice from {{brand}}", "Faktura fra {{brand}}"),
+    defaultIntro: i18n(
+      "Your invoice is ready. Billing amounts come from the commercial source of record — Aipify prepares the notice; payment status follows confirmed billing.",
+      "Fakturaen din er klar. Beløp kommer fra kommersiell kilde — Aipify forbereder varselet; betalingsstatus følger bekreftet fakturering.",
+    ),
+    defaultCtaLabel: i18n("View invoice", "Se faktura"),
+  },
+  {
+    key: "payment_recovery",
+    audience: "buyer",
+    category: "payment",
+    status: "depends_agent1_billing",
+    coreEventHint: "agent1.billing.payment_recovery",
+    required: true,
+    editableFields: ["subject", "intro", "cta_label"],
+    defaultSubject: i18n("Payment needs attention — {{brand}}", "Betaling trenger oppmerksomhet — {{brand}}"),
+    defaultIntro: i18n(
+      "A payment step needs attention. Access follows your agreement terms after confirmed recovery — no pressure language.",
+      "Et betalingssteg trenger oppmerksomhet. Tilgang følger avtalen etter bekreftet gjenoppretting — uten press.",
+    ),
+    defaultCtaLabel: i18n("Update payment", "Oppdater betaling"),
+  },
+  {
+    key: "employee_invitation",
+    audience: "employee",
+    category: "lifecycle",
+    status: "render_ready",
+    coreEventHint: "sales_partner.employee_invitation",
+    required: true,
+    editableFields: ["subject", "intro", "cta_label"],
+    defaultSubject: i18n("You are invited to {{brand}}", "Du er invitert til {{brand}}"),
+    defaultIntro: i18n(
+      "You have been invited to join the workspace. Accept when ready — Aipify will guide the next step.",
+      "Du er invitert til arbeidsområdet. Godta når du er klar — Aipify veileder neste steg.",
+    ),
+    defaultCtaLabel: i18n("Accept invitation", "Godta invitasjon"),
+  },
+  {
+    key: "employee_invitation_accepted",
+    audience: "tenant_admin",
+    category: "lifecycle",
+    status: "optional_when_flow_exists",
+    coreEventHint: "sales_partner.employee_invitation_accepted",
+    required: false,
+    editableFields: ["subject", "intro"],
+    defaultSubject: i18n("Invitation accepted", "Invitasjon godtatt"),
+    defaultIntro: i18n(
+      "An invited teammate accepted and can now use licensed access.",
+      "En invitert kollega har godtatt og kan nå bruke lisensiert tilgang.",
+    ),
+    defaultCtaLabel: i18n("Open team", "Åpne team"),
+  },
+  {
+    key: "seller_capacity_reminder",
+    audience: "tenant_admin",
+    category: "capacity",
+    status: "optional_when_flow_exists",
+    coreEventHint: "sales_partner.seller_capacity_approaching",
+    required: false,
+    editableFields: ["subject", "intro", "cta_label"],
+    defaultSubject: i18n("Seller capacity is nearly full", "Selgerkapasitet er nesten full"),
+    defaultIntro: i18n(
+      "Your active seller seats are approaching the package limit. Review capacity before onboarding more sellers.",
+      "Aktive selgerplasser nærmer seg pakkegrensen. Se over kapasitet før flere selgere onboarde.",
+    ),
+    defaultCtaLabel: i18n("Review capacity", "Se kapasitet"),
   },
 ];
 

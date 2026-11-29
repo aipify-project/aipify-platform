@@ -75,14 +75,34 @@
     },
     "emailAdmin": {
       "title": "Шаблони листів Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
+      "subtitle": "Стандартні шаблони для продавців і адміністраторів компанії. Перегляд доступний; надсилання відкривається після схвалення доставки для організації.",
       "preview": "Перегляд",
-      "sendBlocked": "Test send is not available yet for this workspace.",
+      "sendBlocked": "Тестове надсилання ще недоступне для цієї робочої області.",
       "required": "Обов’язково",
       "optional": "За бажанням",
       "event": "Подія",
       "category": "Категорія",
-      "status": "Статус"
+      "status": "Статус",
+      "deliveryPreviewOnly": "Статус доставки: лише перегляд — повідомлення не надіслано.",
+      "stagingSendBlocked": "Staging-надсилання залишається закритим, доки доставку не схвалено для цього середовища.",
+      "commissionPaidRule": "Сповіщення про виплачену комісію потребують підтвердженого розрахунку — лише нарахування недостатньо.",
+      "invoiceRule": "Сповіщення про рахунки використовують записи білінгу з комерційного джерела.",
+      "categories": {
+        "lifecycle": "Життєвий цикл",
+        "academy": "Академія",
+        "commission": "Комісія",
+        "payment": "Оплата",
+        "capacity": "Місткість",
+        "communication": "Комунікація",
+        "subscription": "Підписка",
+        "optional": "За бажанням"
+      },
+      "audiences": {
+        "seller": "Продавець",
+        "tenant_admin": "Адмін компанії",
+        "buyer": "Покупець",
+        "employee": "Співробітник"
+      }
     },
     "retry": "Спробувати знову",
     "fields": {

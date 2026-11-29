@@ -586,7 +586,27 @@
       "optional": "Valgfri",
       "event": "Hendelse",
       "category": "Kategori",
-      "status": "Status"
+      "status": "Status",
+      "deliveryPreviewOnly": "Leveringsstatus: kun forhåndsvisning — ingen melding ble sendt.",
+      "stagingSendBlocked": "Staging-utsending forblir stengt til levering er godkjent for dette miljøet.",
+      "commissionPaidRule": "Varsler om utbetalt provisjon krever bekreftet oppgjørsbevis — opptjent alene er ikke nok.",
+      "invoiceRule": "Fakturavarsler bruker faktureringsposter fra den kommersielle kilden.",
+      "categories": {
+        "lifecycle": "Livssyklus",
+        "academy": "Academy",
+        "commission": "Provisjon",
+        "payment": "Betaling",
+        "capacity": "Kapasitet",
+        "communication": "Kommunikasjon",
+        "subscription": "Abonnement",
+        "optional": "Valgfri"
+      },
+      "audiences": {
+        "seller": "Selger",
+        "tenant_admin": "Bedriftsadmin",
+        "buyer": "Kjøper",
+        "employee": "Medarbeider"
+      }
     },
     "retry": "Prøv igjen",
     "fields": {
