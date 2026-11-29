@@ -70,8 +70,23 @@
       "title": "Брендинг Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
       "saveBlocked": "Збереження брендингу ще недоступне для цієї робочої області.",
-      "persisted": "Збережено в Core",
-      "notPersisted": "Ще не збережено в Core"
+      "persisted": "Збережено",
+      "notPersisted": "Ще не збережено",
+      "issues": {
+        "company_name_required": "Введіть назву компанії.",
+        "program_name_required": "Введіть назву програми.",
+        "invalid_primary_color": "Оберіть правильний основний колір.",
+        "invalid_secondary_color": "Оберіть правильний додатковий колір.",
+        "invalid_https_url": "Використовуйте захищене посилання https.",
+        "invalid_reply_to": "Введіть дійсну адресу для відповіді.",
+        "custom_from_without_verified_domain": "Власний відправник потребує підтвердженого домену.",
+        "logo_too_large": "Файл логотипа завеликий.",
+        "logo_mime_rejected": "Використовуйте логотип PNG, JPEG або WebP.",
+        "logo_svg_rejected": "Логотипи SVG і HTML не дозволені.",
+        "logo_magic_mismatch": "Тип файлу логотипа не відповідає вмісту.",
+        "default_locale_not_in_program": "Мова за замовчуванням має бути серед мов програми.",
+        "vendor_attribution_locked": "Атрибуцію Product of Aipify не можна прибрати."
+      }
     },
     "emailAdmin": {
       "title": "Шаблони листів Sales Partner",

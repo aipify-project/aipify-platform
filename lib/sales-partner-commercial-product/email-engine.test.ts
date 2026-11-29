@@ -16,10 +16,12 @@ import {
 import { defaultSalesPartnerWhiteLabel } from "./white-label";
 import { salesPartnerAttributionPersistenceStatus } from "./attribution-persistence";
 import {
+  assertAgent3SellerEventsCovered,
   assertSalesPartnerEmailTransportClosed,
   listSalesPartnerOutboxHandoffs,
   SALES_PARTNER_EMAIL_STAGING_TEST_PLAN,
 } from "./email-outbox-contract";
+import { SALES_PARTNER_EMAIL_COPY } from "./email-i18n";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
 assert.equal(SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED, false);
@@ -137,9 +139,29 @@ const keyB = buildSalesPartnerEmailIdempotencyKey({
 assert.equal(keyA, keyB);
 
 assertSalesPartnerEmailTransportClosed();
+assertAgent3SellerEventsCovered();
 const handoffs = listSalesPartnerOutboxHandoffs();
 assert.ok(handoffs.length >= 25);
 assert.ok(handoffs.every((row) => row.transportAllowed === false));
+assert.equal(
+  handoffs.find((row) => row.templateKey === "message_received")?.agent3Event,
+  "seller_message_received",
+);
 assert.equal(SALES_PARTNER_EMAIL_STAGING_TEST_PLAN.massSendForbidden, true);
+assert.equal(SALES_PARTNER_EMAIL_STAGING_TEST_PLAN.noNewLoginAttempts, true);
+
+for (const [key, copy] of Object.entries(SALES_PARTNER_EMAIL_COPY)) {
+  for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
+    assert.ok(copy.subject[locale]?.trim(), `${key} ${locale} subject`);
+    assert.ok(copy.intro[locale]?.trim(), `${key} ${locale} intro`);
+  }
+  assert.notEqual(copy.subject.pl, copy.subject.en, `${key} pl subject`);
+}
+
+if (okPaid.ok) {
+  assert.match(okPaid.rendered.html, /utm_source=aipify_product/);
+  assert.match(okPaid.rendered.html, /utm_medium=email/);
+  assert.match(okPaid.rendered.html, /utm_campaign=product_of_aipify/);
+}
 
 console.log("sales-partner-commercial-product/email-engine.test.ts: ok");

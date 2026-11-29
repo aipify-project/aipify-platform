@@ -61,6 +61,7 @@ assert.ok(onboardingActive.steps.some((s) => s.status === "blocked_until_brandin
 
 const branding = defaultSalesPartnerWhiteLabel("Example Co", "Partners");
 assert.equal(branding.allowRemoveVendorAttribution, false);
+assert.deepEqual(branding.programLocales, ["en", "no", "sv", "da", "pl", "uk", "es"]);
 const valid = validateSalesPartnerWhiteLabel(branding);
 assert.equal(valid.ok, true);
 const invalid = validateSalesPartnerWhiteLabel({ ...branding, primaryColor: "bad" });

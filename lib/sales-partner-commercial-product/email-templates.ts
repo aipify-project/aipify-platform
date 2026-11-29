@@ -6,6 +6,7 @@
 
 import { renderProductOfAipifyFooter } from "@/lib/aipify-product-attribution";
 import type { SalesPartnerWhiteLabelBranding } from "./white-label";
+import { SALES_PARTNER_EMAIL_COPY } from "./email-i18n";
 
 export type SalesPartnerEmailAudience = "seller" | "tenant_admin" | "buyer" | "employee";
 
@@ -42,11 +43,19 @@ export type SalesPartnerEmailTemplateDefinition = {
   defaultCtaLabel: Record<string, string>;
 };
 
-const EN = "en";
-const NO = "no";
-
-function i18n(en: string, no: string): Record<string, string> {
-  return { [EN]: en, [NO]: no, sv: en, da: en, pl: en, uk: en, es: en };
+function emailFields(key: string): Pick<
+  SalesPartnerEmailTemplateDefinition,
+  "defaultSubject" | "defaultIntro" | "defaultCtaLabel"
+> {
+  const copy = SALES_PARTNER_EMAIL_COPY[key];
+  if (!copy) {
+    throw new Error(`missing_email_copy:${key}`);
+  }
+  return {
+    defaultSubject: copy.subject,
+    defaultIntro: copy.intro,
+    defaultCtaLabel: copy.cta,
+  };
 }
 
 export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[] = [
@@ -58,12 +67,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_application_received",
     required: false,
     editableFields: ["subject", "intro", "signature", "cta_label"],
-    defaultSubject: i18n("We received your partner application", "Vi har mottatt partnersøknaden din"),
-    defaultIntro: i18n(
-      "Thank you for applying. We will review your application and follow up soon.",
-      "Takk for søknaden. Vi vurderer den og følger opp snart.",
-    ),
-    defaultCtaLabel: i18n("View status", "Se status"),
+    ...emailFields("partner_application_received"),
   },
   {
     key: "partner_application_approved",
@@ -73,12 +77,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_application_approved",
     required: false,
     editableFields: ["subject", "intro", "signature", "cta_label"],
-    defaultSubject: i18n("Your partner application was approved", "Partnersøknaden din er godkjent"),
-    defaultIntro: i18n(
-      "Welcome aboard. Your seller access is ready when activation completes.",
-      "Velkommen. Selgertilgang er klar når aktiveringen er fullført.",
-    ),
-    defaultCtaLabel: i18n("Open seller portal", "Åpne selgerportalen"),
+    ...emailFields("partner_application_approved"),
   },
   {
     key: "partner_application_rejected",
@@ -88,12 +87,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_application_rejected",
     required: false,
     editableFields: ["subject", "intro", "signature"],
-    defaultSubject: i18n("Update on your partner application", "Oppdatering om partnersøknaden din"),
-    defaultIntro: i18n(
-      "We cannot approve your application at this time. Contact support if you need clarification.",
-      "Vi kan ikke godkjenne søknaden nå. Kontakt support hvis du trenger avklaring.",
-    ),
-    defaultCtaLabel: i18n("Contact support", "Kontakt support"),
+    ...emailFields("partner_application_rejected"),
   },
   {
     key: "partner_invited",
@@ -103,12 +97,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_invited",
     required: true,
     editableFields: ["subject", "intro", "signature", "cta_label"],
-    defaultSubject: i18n("You are invited to join as a sales partner", "Du er invitert som salgspartner"),
-    defaultIntro: i18n(
-      "Use the secure one-time link to accept your invitation. The link expires for your security.",
-      "Bruk den sikre engangslenken for å akseptere invitasjonen. Lenken utløper av sikkerhetshensyn.",
-    ),
-    defaultCtaLabel: i18n("Accept invitation", "Aksepter invitasjon"),
+    ...emailFields("partner_invited"),
   },
   {
     key: "partner_welcome",
@@ -118,12 +107,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_welcome",
     required: true,
     editableFields: ["subject", "intro", "signature", "cta_label"],
-    defaultSubject: i18n("Welcome — your seller account is active", "Velkommen — selgerkontoen din er aktiv"),
-    defaultIntro: i18n(
-      "Your seller account is active. Open the portal to start with products, materials, and links.",
-      "Selgerkontoen din er aktiv. Åpne portalen for produkter, materiell og lenker.",
-    ),
-    defaultCtaLabel: i18n("Open portal", "Åpne portal"),
+    ...emailFields("partner_welcome"),
   },
   {
     key: "academy_completed",
@@ -133,9 +117,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.academy_completed",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Academy completed", "Academy fullført"),
-    defaultIntro: i18n("You completed the required academy training.", "Du har fullført nødvendig Academy-opplæring."),
-    defaultCtaLabel: i18n("View certificate", "Se sertifikat"),
+    ...emailFields("academy_completed"),
   },
   {
     key: "sale_registered",
@@ -145,12 +127,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.sale_registered",
     required: false,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Sale registered", "Salg registrert"),
-    defaultIntro: i18n(
-      "A sale was registered on your attribution. Commission follows the program lifecycle when earned.",
-      "Et salg er registrert på din attribusjon. Provisjon følger programmets livssyklus når den er opptjent.",
-    ),
-    defaultCtaLabel: i18n("View sales", "Se salg"),
+    ...emailFields("sale_registered"),
   },
   {
     key: "first_qualifying_sale",
@@ -160,12 +137,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.first_qualifying_sale",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("First qualifying sale", "Første kvalifiserende salg"),
-    defaultIntro: i18n(
-      "Your first qualifying sale is recorded. Keep using your personal sales link.",
-      "Ditt første kvalifiserende salg er registrert. Fortsett å bruke din personlige salgslenke.",
-    ),
-    defaultCtaLabel: i18n("View details", "Se detaljer"),
+    ...emailFields("first_qualifying_sale"),
   },
   {
     key: "commission_earned",
@@ -175,12 +147,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.commission_earned",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Commission earned", "Provisjon opptjent"),
-    defaultIntro: i18n(
-      "Commission was earned on a qualifying paid period. Registered or pending sales are not listed here.",
-      "Provisjon er opptjent for en kvalifiserende betalt periode. Registrerte eller ventende salg vises ikke her.",
-    ),
-    defaultCtaLabel: i18n("View commissions", "Se provisjoner"),
+    ...emailFields("commission_earned"),
   },
   {
     key: "commission_adjusted",
@@ -190,12 +157,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.commission_adjusted",
     required: true,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Commission adjusted", "Provisjon justert"),
-    defaultIntro: i18n(
-      "A commission entry was adjusted (refund, chargeback, or correction). History is retained.",
-      "En provisjonspost er justert (refusjon, chargeback eller korreksjon). Historikk beholdes.",
-    ),
-    defaultCtaLabel: i18n("View history", "Se historikk"),
+    ...emailFields("commission_adjusted"),
   },
   {
     key: "commission_paid",
@@ -205,12 +167,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.commission_paid",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Commission paid", "Provisjon utbetalt"),
-    defaultIntro: i18n(
-      "A confirmed payout was completed. Planned or earned-only amounts are not paid notices.",
-      "En bekreftet utbetaling er gjennomført. Planlagte eller kun opptjente beløp er ikke utbetalingsvarsler.",
-    ),
-    defaultCtaLabel: i18n("Open payouts", "Åpne utbetalinger"),
+    ...emailFields("commission_paid"),
   },
   {
     key: "payment_details_required",
@@ -220,12 +177,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.payment_details_required",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Payment details required", "Utbetalingsdetaljer kreves"),
-    defaultIntro: i18n(
-      "Add payout details in the secure panel. Bank details are never included in this email.",
-      "Legg inn utbetalingsdetaljer i det sikre panelet. Bankdetaljer sendes aldri i denne e-posten.",
-    ),
-    defaultCtaLabel: i18n("Update payment details", "Oppdater utbetalingsdetaljer"),
+    ...emailFields("payment_details_required"),
   },
   {
     key: "marketing_material_published",
@@ -235,12 +187,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.marketing_material_published",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("New marketing material available", "Nytt markedsmateriell tilgjengelig"),
-    defaultIntro: i18n(
-      "New approved marketing material is published for your program.",
-      "Nytt godkjent markedsmateriell er publisert for programmet ditt.",
-    ),
-    defaultCtaLabel: i18n("Open materials", "Åpne materiell"),
+    ...emailFields("marketing_material_published"),
   },
   {
     key: "announcement_published",
@@ -250,9 +197,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.announcement_published",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("New announcement", "Ny kunngjøring"),
-    defaultIntro: i18n("A program announcement was published.", "En programkunngjøring er publisert."),
-    defaultCtaLabel: i18n("Read announcement", "Les kunngjøring"),
+    ...emailFields("announcement_published"),
   },
   {
     key: "message_received",
@@ -262,9 +207,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.message_received",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("New message", "Ny melding"),
-    defaultIntro: i18n("You have a new message in the seller portal.", "Du har en ny melding i selgerportalen."),
-    defaultCtaLabel: i18n("Open messages", "Åpne meldinger"),
+    ...emailFields("message_received"),
   },
   {
     key: "partner_suspended",
@@ -274,12 +217,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_suspended",
     required: true,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Seller access suspended", "Selgertilgang suspendert"),
-    defaultIntro: i18n(
-      "Your seller access was suspended. Contact your program administrator for next steps.",
-      "Selgertilgangen din er suspendert. Kontakt programadministrator for videre steg.",
-    ),
-    defaultCtaLabel: i18n("Contact admin", "Kontakt admin"),
+    ...emailFields("partner_suspended"),
   },
   {
     key: "partner_reactivated",
@@ -289,9 +227,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.partner_reactivated",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Seller access restored", "Selgertilgang gjenopprettet"),
-    defaultIntro: i18n("Your seller access is active again.", "Selgertilgangen din er aktiv igjen."),
-    defaultCtaLabel: i18n("Open portal", "Åpne portal"),
+    ...emailFields("partner_reactivated"),
   },
   {
     key: "sales_partner_subscription_welcome",
@@ -301,12 +237,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.subscription_welcome",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Sales Partner is ready for your organization", "Sales Partner er klar for organisasjonen"),
-    defaultIntro: i18n(
-      "Payment and entitlement are confirmed. Open admin to invite sellers and configure branding.",
-      "Betaling og rettigheter er bekreftet. Åpne admin for å invitere selgere og sette merkevare.",
-    ),
-    defaultCtaLabel: i18n("Open admin", "Åpne admin"),
+    ...emailFields("sales_partner_subscription_welcome"),
   },
   {
     key: "subscription_payment_failed",
@@ -316,12 +247,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.subscription_payment_failed",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Payment failed for Sales Partner", "Betaling feilet for Sales Partner"),
-    defaultIntro: i18n(
-      "We could not process the latest payment. Update billing to keep access.",
-      "Vi kunne ikke behandle siste betaling. Oppdater fakturering for å beholde tilgang.",
-    ),
-    defaultCtaLabel: i18n("Update billing", "Oppdater fakturering"),
+    ...emailFields("subscription_payment_failed"),
   },
   {
     key: "subscription_renewed",
@@ -331,9 +257,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.subscription_renewed",
     required: false,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Sales Partner renewed", "Sales Partner fornyet"),
-    defaultIntro: i18n("Your Sales Partner subscription renewed successfully.", "Sales Partner-abonnementet er fornyet."),
-    defaultCtaLabel: i18n("View subscription", "Se abonnement"),
+    ...emailFields("subscription_renewed"),
   },
   {
     key: "subscription_upgraded",
@@ -343,12 +267,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.subscription_upgraded",
     required: false,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Sales Partner upgraded", "Sales Partner oppgradert"),
-    defaultIntro: i18n(
-      "Your plan capacity change is now effective.",
-      "Endringen i plankapasitet er nå aktiv.",
-    ),
-    defaultCtaLabel: i18n("View plan", "Se plan"),
+    ...emailFields("subscription_upgraded"),
   },
   {
     key: "subscription_downgraded",
@@ -358,12 +277,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.subscription_downgraded",
     required: false,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Sales Partner plan changed", "Sales Partner-plan endret"),
-    defaultIntro: i18n(
-      "Your plan capacity change is now effective.",
-      "Endringen i plankapasitet er nå aktiv.",
-    ),
-    defaultCtaLabel: i18n("View plan", "Se plan"),
+    ...emailFields("subscription_downgraded"),
   },
   {
     key: "cancellation_confirmed",
@@ -373,12 +287,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.cancellation_confirmed",
     required: true,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Cancellation confirmed", "Kansellering bekreftet"),
-    defaultIntro: i18n(
-      "Cancellation is confirmed. Access ends according to your agreement status.",
-      "Kansellering er bekreftet. Tilgang avsluttes i henhold til avtalestatus.",
-    ),
-    defaultCtaLabel: i18n("View billing", "Se fakturering"),
+    ...emailFields("cancellation_confirmed"),
   },
   {
     key: "access_ended",
@@ -388,12 +297,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.access_ended",
     required: true,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Sales Partner access ended", "Sales Partner-tilgang avsluttet"),
-    defaultIntro: i18n(
-      "Access to Sales Partner has ended for this organization.",
-      "Tilgang til Sales Partner er avsluttet for denne organisasjonen.",
-    ),
-    defaultCtaLabel: i18n("View options", "Se alternativer"),
+    ...emailFields("access_ended"),
   },
   {
     key: "seller_capacity_warning",
@@ -403,12 +307,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.seller_capacity_warning",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Seller capacity almost full", "Selgerkapasitet nesten full"),
-    defaultIntro: i18n(
-      "Active sellers are near your plan limit. Review capacity before inviting more.",
-      "Aktive selgere nærmer seg planens grense. Vurder kapasitet før du inviterer flere.",
-    ),
-    defaultCtaLabel: i18n("Review capacity", "Se kapasitet"),
+    ...emailFields("seller_capacity_warning"),
   },
   {
     key: "seller_capacity_limit_reached",
@@ -418,12 +317,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.seller_capacity_limit_reached",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Seller capacity reached", "Selgerkapasitet nådd"),
-    defaultIntro: i18n(
-      "No additional sellers can be activated until capacity changes.",
-      "Ingen flere selgere kan aktiveres før kapasiteten endres.",
-    ),
-    defaultCtaLabel: i18n("Manage plan", "Administrer plan"),
+    ...emailFields("seller_capacity_limit_reached"),
   },
   {
     key: "new_partner_application",
@@ -433,9 +327,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.new_partner_application",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("New partner application", "Ny partnersøknad"),
-    defaultIntro: i18n("A new seller application is waiting for review.", "En ny selgersøknad venter på vurdering."),
-    defaultCtaLabel: i18n("Review application", "Vurder søknad"),
+    ...emailFields("new_partner_application"),
   },
   {
     key: "payout_action_required",
@@ -445,12 +337,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.payout_action_required",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Payout action required", "Utbetaling krever handling"),
-    defaultIntro: i18n(
-      "A payout step needs administrator attention.",
-      "Et utbetalingssteg krever handling fra administrator.",
-    ),
-    defaultCtaLabel: i18n("Open payouts", "Åpne utbetalinger"),
+    ...emailFields("payout_action_required"),
   },
   {
     key: "invoice_receipt",
@@ -460,12 +347,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "agent1.billing.invoice_issued",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Your invoice from {{brand}}", "Faktura fra {{brand}}"),
-    defaultIntro: i18n(
-      "Your invoice is ready. Billing amounts come from the commercial source of record — Aipify prepares the notice; payment status follows confirmed billing.",
-      "Fakturaen din er klar. Beløp kommer fra kommersiell kilde — Aipify forbereder varselet; betalingsstatus følger bekreftet fakturering.",
-    ),
-    defaultCtaLabel: i18n("View invoice", "Se faktura"),
+    ...emailFields("invoice_receipt"),
   },
   {
     key: "payment_recovery",
@@ -475,12 +357,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "agent1.billing.payment_recovery",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Payment needs attention — {{brand}}", "Betaling trenger oppmerksomhet — {{brand}}"),
-    defaultIntro: i18n(
-      "A payment step needs attention. Access follows your agreement terms after confirmed recovery — no pressure language.",
-      "Et betalingssteg trenger oppmerksomhet. Tilgang følger avtalen etter bekreftet gjenoppretting — uten press.",
-    ),
-    defaultCtaLabel: i18n("Update payment", "Oppdater betaling"),
+    ...emailFields("payment_recovery"),
   },
   {
     key: "employee_invitation",
@@ -490,12 +367,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.employee_invitation",
     required: true,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("You are invited to {{brand}}", "Du er invitert til {{brand}}"),
-    defaultIntro: i18n(
-      "You have been invited to join the workspace. Accept when ready — Aipify will guide the next step.",
-      "Du er invitert til arbeidsområdet. Godta når du er klar — Aipify veileder neste steg.",
-    ),
-    defaultCtaLabel: i18n("Accept invitation", "Godta invitasjon"),
+    ...emailFields("employee_invitation"),
   },
   {
     key: "employee_invitation_accepted",
@@ -505,12 +377,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.employee_invitation_accepted",
     required: false,
     editableFields: ["subject", "intro"],
-    defaultSubject: i18n("Invitation accepted", "Invitasjon godtatt"),
-    defaultIntro: i18n(
-      "An invited teammate accepted and can now use licensed access.",
-      "En invitert kollega har godtatt og kan nå bruke lisensiert tilgang.",
-    ),
-    defaultCtaLabel: i18n("Open team", "Åpne team"),
+    ...emailFields("employee_invitation_accepted"),
   },
   {
     key: "seller_capacity_reminder",
@@ -520,12 +387,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     coreEventHint: "sales_partner.seller_capacity_approaching",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
-    defaultSubject: i18n("Seller capacity is nearly full", "Selgerkapasitet er nesten full"),
-    defaultIntro: i18n(
-      "Your active seller seats are approaching the package limit. Review capacity before onboarding more sellers.",
-      "Aktive selgerplasser nærmer seg pakkegrensen. Se over kapasitet før flere selgere onboarde.",
-    ),
-    defaultCtaLabel: i18n("Review capacity", "Se kapasitet"),
+    ...emailFields("seller_capacity_reminder"),
   },
 ];
 

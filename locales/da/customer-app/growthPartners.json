@@ -574,8 +574,23 @@
       "title": "Sales Partner-branding",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
       "saveBlocked": "Lagring af brand er endnu ikke tilgængelig for dette arbejdsområde.",
-      "persisted": "Gemt i Core",
-      "notPersisted": "Ikke gemt i Core endnu"
+      "persisted": "Gemt",
+      "notPersisted": "Ikke gemt endnu",
+      "issues": {
+        "company_name_required": "Angiv firmanavnet.",
+        "program_name_required": "Angiv programnavnet.",
+        "invalid_primary_color": "Vælg en gyldig primærfarve.",
+        "invalid_secondary_color": "Vælg en gyldig sekundærfarve.",
+        "invalid_https_url": "Brug et sikkert https-link.",
+        "invalid_reply_to": "Angiv en gyldig svar-e-mail.",
+        "custom_from_without_verified_domain": "En tilpasset afsender kræver et verificeret domæne.",
+        "logo_too_large": "Logofilen er for stor.",
+        "logo_mime_rejected": "Brug PNG, JPEG eller WebP som logo.",
+        "logo_svg_rejected": "SVG- og HTML-logoer er ikke tilladt.",
+        "logo_magic_mismatch": "Logofilens type matcher ikke indholdet.",
+        "default_locale_not_in_program": "Standardsproget skal være et af programsprogene.",
+        "vendor_attribution_locked": "Product of Aipify-attribuering kan ikke fjernes."
+      }
     },
     "emailAdmin": {
       "title": "Sales Partner e-mailskabeloner",

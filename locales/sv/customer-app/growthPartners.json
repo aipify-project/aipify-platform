@@ -574,8 +574,23 @@
       "title": "Sales Partner-varumärke",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
       "saveBlocked": "Att spara varumärke är inte tillgängligt för den här arbetsytan ännu.",
-      "persisted": "Sparad i Core",
-      "notPersisted": "Inte sparad i Core ännu"
+      "persisted": "Sparad",
+      "notPersisted": "Inte sparad ännu",
+      "issues": {
+        "company_name_required": "Ange företagsnamnet.",
+        "program_name_required": "Ange programnamnet.",
+        "invalid_primary_color": "Välj en giltig primärfärg.",
+        "invalid_secondary_color": "Välj en giltig sekundärfärg.",
+        "invalid_https_url": "Använd en säker https-länk.",
+        "invalid_reply_to": "Ange en giltig svarsadress.",
+        "custom_from_without_verified_domain": "En anpassad avsändare kräver en verifierad domän.",
+        "logo_too_large": "Logotypfilen är för stor.",
+        "logo_mime_rejected": "Använd PNG, JPEG eller WebP som logotyp.",
+        "logo_svg_rejected": "SVG- och HTML-logotyper är inte tillåtna.",
+        "logo_magic_mismatch": "Logotypfilens typ matchar inte innehållet.",
+        "default_locale_not_in_program": "Standardspråket måste vara ett av programspråken.",
+        "vendor_attribution_locked": "Product of Aipify-attribution kan inte tas bort."
+      }
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmallar",

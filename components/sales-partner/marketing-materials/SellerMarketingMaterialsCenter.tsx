@@ -59,7 +59,7 @@ export function SellerMarketingMaterialsCenter({
   locale,
   personalSalesLink = null,
 }: Props) {
-  const [tab, setTab] = useState<MarketingMaterialsSellerTab>("banners");
+  const [tab, setTab] = useState<MarketingMaterialsSellerTab>("overview");
   const [phase, setPhase] = useState<"loading" | "ready" | "error" | "forbidden">("loading");
   const [materials, setMaterials] = useState<MarketingMaterialRecord[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);

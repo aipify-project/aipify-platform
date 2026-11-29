@@ -22,10 +22,12 @@ export const COMPANY_CONFIG = {
   brandName: "Aipify",
   organizationNumber: "937978960",
   organizationNumberDisplay: "937 978 960",
+  /** Brønnøysund Register Centre (enhetsregisteret) 2026-11-29. */
+  registeredOfficeStreet: "Daniel Hansens gate 7",
   postalCode: "5008",
   city: "Bergen",
   countryCode: "NO",
-  headquartersAddress: "5008 Bergen",
+  headquartersAddress: "Daniel Hansens gate 7, 5008 Bergen",
   country: "Norway",
   contactEmail: "contact@aipify.ai",
   supportEmail: "support@aipify.ai",

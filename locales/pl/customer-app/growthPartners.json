@@ -70,8 +70,23 @@
       "title": "Marka Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
       "saveBlocked": "Zapisywanie marki nie jest jeszcze dostępne w tej przestrzeni roboczej.",
-      "persisted": "Zapisano w Core",
-      "notPersisted": "Jeszcze nie zapisano w Core"
+      "persisted": "Zapisano",
+      "notPersisted": "Jeszcze nie zapisano",
+      "issues": {
+        "company_name_required": "Podaj nazwę firmy.",
+        "program_name_required": "Podaj nazwę programu.",
+        "invalid_primary_color": "Wybierz prawidłowy kolor główny.",
+        "invalid_secondary_color": "Wybierz prawidłowy kolor dodatkowy.",
+        "invalid_https_url": "Użyj bezpiecznego linku https.",
+        "invalid_reply_to": "Podaj prawidłowy adres zwrotny.",
+        "custom_from_without_verified_domain": "Własny nadawca wymaga zweryfikowanej domeny.",
+        "logo_too_large": "Plik logo jest za duży.",
+        "logo_mime_rejected": "Użyj logo PNG, JPEG lub WebP.",
+        "logo_svg_rejected": "Logo SVG i HTML nie są dozwolone.",
+        "logo_magic_mismatch": "Typ pliku logo nie zgadza się z zawartością.",
+        "default_locale_not_in_program": "Domyślny język musi należeć do języków programu.",
+        "vendor_attribution_locked": "Atrybucji Product of Aipify nie można usunąć."
+      }
     },
     "emailAdmin": {
       "title": "Szablony e-mail Sales Partner",

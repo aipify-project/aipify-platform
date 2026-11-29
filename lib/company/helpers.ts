@@ -65,7 +65,7 @@ export function toLegacyBrandGroup() {
     brandName: COMPANY_CONFIG.brandName,
     organizationNumber: COMPANY_CONFIG.organizationNumber,
     headquarters: formatHeadquartersLine(),
-    headquartersCity: COMPANY_CONFIG.headquartersAddress.replace(/^\d+\s*/, "") || "Bergen",
+    headquartersCity: COMPANY_CONFIG.city,
     headquartersCountry: COMPANY_CONFIG.country,
     website: COMPANY_CONFIG.website,
     contactEmail: COMPANY_CONFIG.contactEmail,

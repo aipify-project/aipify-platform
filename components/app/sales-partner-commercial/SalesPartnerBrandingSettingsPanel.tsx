@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { LOCALES } from "@/lib/i18n/config";
 import {
   defaultSalesPartnerWhiteLabel,
   validateSalesPartnerWhiteLabel,
@@ -87,12 +88,16 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       privacyUrl: privacyUrl || null,
       customFromAllowed: false,
       domainVerified: false,
-      programLocales: ["en", "no"],
+      programLocales: [...LOCALES],
       defaultLocale: "en",
       allowRemoveVendorAttribution: false,
     });
     if (!result.ok) {
-      setNotice(result.issues.join(", "));
+      setNotice(
+        result.issues
+          .map((issue) => labels.brandingIssues[issue] ?? labels.brandingSaveBlocked)
+          .join(" "),
+      );
       return;
     }
 

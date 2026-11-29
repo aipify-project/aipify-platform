@@ -7,7 +7,7 @@
     "sections": {
       "controller": {
         "title": "Who is responsible",
-        "body": "The controller for the Aipify platform service is Aipify Group AS, a company registered in Norway (organization number 937 978 960), with headquarters in Bergen, Norway. Product name: Aipify. Website: https://aipify.ai."
+        "body": "The controller for the Aipify platform service is Aipify Group AS, a company registered in Norway (organization number 937 978 960), with registered office at Daniel Hansens gate 7, 5008 Bergen, Norway. Product name: Aipify. Website: https://aipify.ai."
       },
       "ownership": {
         "title": "You own your data",
@@ -71,7 +71,7 @@
     "sections": {
       "parties": {
         "title": "Agreement",
-        "body": "These terms are between the customer organization and Aipify Group AS (Norway, org. no. 937 978 960). Aipify is the product. The customer receives a license, not ownership of the software."
+        "body": "These terms are between the customer organization and Aipify Group AS (Norway, org. no. 937 978 960, Daniel Hansens gate 7, 5008 Bergen). Aipify is the product. The customer receives a license, not ownership of the software."
       },
       "license": {
         "title": "Software license",

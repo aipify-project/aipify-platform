@@ -75,21 +75,29 @@ export function publicLegalControllerFacts(): {
   brandName: string;
   country: string;
   city: string;
+  registeredOfficeStreet: string;
+  headquartersAddress: string;
+  organizationNumber: string;
   organizationNumberDisplay: string;
   contactEmail: string;
   supportEmail: string;
   privacyEmail: string;
   website: string;
+  brregVerifiedAt: string;
 } {
   return {
     legalCompanyName: COMPANY_CONFIG.legalCompanyName,
     brandName: COMPANY_CONFIG.brandName,
     country: COMPANY_CONFIG.country,
     city: COMPANY_CONFIG.city,
+    registeredOfficeStreet: COMPANY_CONFIG.registeredOfficeStreet,
+    headquartersAddress: COMPANY_CONFIG.headquartersAddress,
+    organizationNumber: COMPANY_CONFIG.organizationNumber,
     organizationNumberDisplay: COMPANY_CONFIG.organizationNumberDisplay,
     contactEmail: COMPANY_CONFIG.contactEmail,
     supportEmail: COMPANY_CONFIG.supportEmail,
     privacyEmail: COMPANY_CONFIG.privacyContactEmail,
     website: COMPANY_CONFIG.website,
+    brregVerifiedAt: "2026-11-29",
   };
 }

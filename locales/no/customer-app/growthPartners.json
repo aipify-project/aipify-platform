@@ -574,8 +574,23 @@
       "title": "Sales Partner-merkevare",
       "subtitle": "Konfigurer firmanavn, programnavn, farger og support. Product of Aipify-attribusjon kan ikke fjernes.",
       "saveBlocked": "Lagring av merkevare er ikke tilgjengelig for dette arbeidsområdet ennå.",
-      "persisted": "Lagret i Core",
-      "notPersisted": "Ikke lagret i Core ennå"
+      "persisted": "Lagret",
+      "notPersisted": "Ikke lagret ennå",
+      "issues": {
+        "company_name_required": "Skriv inn firmanavnet.",
+        "program_name_required": "Skriv inn programnavnet.",
+        "invalid_primary_color": "Velg en gyldig primærfarge.",
+        "invalid_secondary_color": "Velg en gyldig sekundærfarge.",
+        "invalid_https_url": "Bruk en sikker https-lenke.",
+        "invalid_reply_to": "Skriv inn en gyldig svar-e-post.",
+        "custom_from_without_verified_domain": "Egendefinert avsender krever et verifisert domene.",
+        "logo_too_large": "Logofilen er for stor.",
+        "logo_mime_rejected": "Bruk PNG, JPEG eller WebP som logo.",
+        "logo_svg_rejected": "SVG- og HTML-logoer er ikke tillatt.",
+        "logo_magic_mismatch": "Logofilens type samsvarer ikke med innholdet.",
+        "default_locale_not_in_program": "Standardspråket må være et av programspråkene.",
+        "vendor_attribution_locked": "Product of Aipify-attribusjon kan ikke fjernes."
+      }
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmaler",
