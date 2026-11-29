@@ -54,10 +54,23 @@ export const SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION = {
   purchaseUi: {
     mayClaimPurchasableBeforePaymentIntegration: false,
   },
+  /** Owner-approved level keys (2026-11-29). Amounts/seats live in Core only — never hardcode prices in UI. */
+  licenseLevelKeys: ["starter", "business", "professional", "enterprise", "custom"] as const,
+  billing: {
+    interval: "month" as const,
+    vat: "exclusive" as const,
+    bindingPeriod: false as const,
+    customAutoCheckout: false as const,
+  },
   sqlCandidate: {
     path: "docs/platform/sql-candidates/sales_partner_commercial_license_foundation_v1.sql",
     applyStatus: "PREPARED_ONLY",
     runtimeDependencyForFoundationTs: false,
+  },
+  pricingCatalogSql: {
+    path: "docs/platform/sql-candidates/staging_sales_partner_license_levels_catalog_v1.sql",
+    applyStatus: "PREPARED_ONLY",
+    coreAuthoritative: true,
   },
 } as const;
 
