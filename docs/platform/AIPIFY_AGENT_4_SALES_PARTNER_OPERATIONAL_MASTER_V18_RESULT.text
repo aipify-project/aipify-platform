@@ -79,10 +79,10 @@ NO SUBAGENTS · No #584 · Kompis untouched · No Staging reapply · No foundati
 No synthetic Production branding row writes · No email send · No MM write activation
 
 ================================================================
-PR / DEPLOY (filled after merge)
+PR / DEPLOY
 ================================================================
-PR:
-Merge SHA:
-Production aipify-platform:
-Production aipify-platform-iz5z:
-Note if deploy SHA differs from merge SHA due to concurrent main merges.
+PR: https://github.com/aipify-project/aipify-platform/pull/656
+Merge SHA: 9a99578a5363bce6039a8b9dc4b6ec74b1faa974
+Production aipify-platform READY dpl_HZH43bbcqRRSV21qrxTEXPRrjfT2 (aliases include app.aipify.ai) on 9a99578a5
+Production aipify-platform-iz5z READY dpl_9SVD8Bs1cDgLMGTgFyGQNDsvHEuE (aliases include aipify.ai / www.aipify.ai) on 9a99578a5
+Deploy SHA equals merge SHA (no concurrent tip drift for this release).
