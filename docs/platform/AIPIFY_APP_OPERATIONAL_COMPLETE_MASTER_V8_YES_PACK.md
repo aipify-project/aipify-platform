@@ -91,6 +91,23 @@ Freeze packet: `docs/platform/AIPIFY_APPEARANCE_VISITOR_BIND_FREEZE_YES_PACKET_V
 
 ---
 
+## 9) Optional Core catalog hide (Stripe / Canva) — after APP filter
+
+APP already hides `stripe` and `canva` from the customer-available catalog in code
+(`lib/app-portal/integrations/customer-catalog-visibility.ts`). Optional Core flag
+(does **not** touch billing `payment_provider_credentials`):
+
+```sql
+update public.app_portal_integration_providers
+set is_available = false
+where provider_key in ('stripe', 'canva');
+```
+
+**Copy-paste YES:**  
+> Staging YES: set `app_portal_integration_providers.is_available = false` for `stripe` and `canva` on `auedugihkduoaikfusqe` only. Do not delete rows. Do not touch payment_provider_credentials. No Production until Staging verified.
+
+---
+
 ## Explicitly OFF
 
 Checkout live · provision · presence producers · new test users · Production testwrites · protected runtime edits · rebaseline freeze · merge #584 · SQL apply without named YES

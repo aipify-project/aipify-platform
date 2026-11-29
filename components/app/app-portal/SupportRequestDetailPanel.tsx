@@ -188,7 +188,7 @@ export function SupportRequestDetailPanel({
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-2xl font-semibold text-slate-900">{req.title}</h1>
             <ToneChip tone={statusTone} label={labels.statuses[req.status]} />
-            <ToneChip tone={priorityTone === "urgent" || priorityTone === "high" ? "waiting" : "open"} label={labels.priorities[req.priority]} />
+            <PriorityToneChip tone={priorityTone} label={labels.priorities[req.priority]} />
           </div>
           <p className="mt-2 text-sm text-slate-500">
             {labels.reference} {supportTicketReference(req.id)}
@@ -403,13 +403,43 @@ function ToneChip({
       : tone === "resolved"
         ? "bg-emerald-50 text-emerald-900 ring-emerald-200"
         : tone === "closed"
-          ? "bg-slate-100 text-slate-700 ring-slate-300"
+          ? "bg-rose-50 text-rose-900 ring-rose-200"
           : tone === "open"
             ? "bg-sky-50 text-sky-900 ring-sky-200"
             : "bg-slate-100 text-slate-700 ring-slate-200";
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${cls}`}>
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current" />
+      {tone === "closed" ? (
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden className="text-rose-700">
+          <path d="M3.5 3.5l5 5M8.5 3.5l-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      ) : (
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+          <circle cx="6" cy="6" r="4.25" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      )}
+      {label}
+    </span>
+  );
+}
+
+function PriorityToneChip({
+  tone,
+  label,
+}: {
+  tone: "low" | "medium" | "high" | "urgent";
+  label: string;
+}) {
+  const cls =
+    tone === "urgent"
+      ? "bg-rose-50 text-rose-900 ring-rose-200"
+      : tone === "high"
+        ? "bg-amber-50 text-amber-900 ring-amber-200"
+        : tone === "medium"
+          ? "bg-sky-50 text-sky-900 ring-sky-200"
+          : "bg-slate-100 text-slate-700 ring-slate-200";
+  return (
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${cls}`}>
       {label}
     </span>
   );

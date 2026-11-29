@@ -28,6 +28,7 @@ import {
   CUSTOMER_PROFILE_CHANGE_CATEGORY,
   isCustomerProfileChangeIntent,
 } from "@/lib/app-portal/support-requests/profile-change-intent";
+import { useOptionalDashboardProfile } from "@/components/dashboard/DashboardProfileProvider";
 
 type Props = {
   labels: SupportRequestsLabels;
@@ -49,6 +50,7 @@ type SenderContext = {
 };
 
 export function SupportRequestsCenterPanel({ labels, locale }: Props) {
+  const dashboardProfile = useOptionalDashboardProfile();
   const [data, setData] = useState<SupportRequestListResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<SupportInboxView>("all");
@@ -154,13 +156,23 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       let workspaceName = "";
       let companyName = "";
       let customerNumber = "";
-      let fullName = "";
+      let fullName = (dashboardProfile?.profile?.user?.full_name ?? "").trim();
+      const companyFromProfile = (dashboardProfile?.profile?.company?.name ?? "").trim();
       if (orgRes.ok) {
         const org = (await orgRes.json()) as Record<string, unknown>;
-        workspaceName = String(org.workspace_name ?? org.licensed_to ?? "").trim();
-        companyName = String(org.company_name ?? org.organization_name ?? org.licensed_to ?? "").trim();
-        customerNumber = String(org.customer_number ?? org.customerNumber ?? "").trim();
-        fullName = String(org.user_full_name ?? org.full_name ?? "").trim();
+        // Organization context exposes workspace_name / licensed_to — not invented company fields.
+        workspaceName = String(org.workspace_name ?? "").trim();
+        companyName = String(
+          org.licensed_to ?? org.workspace_name ?? companyFromProfile ?? "",
+        ).trim();
+        customerNumber = String(
+          org.customer_number ?? org.customerNumber ?? org.customer_id ?? "",
+        ).trim();
+        if (!fullName) {
+          fullName = String(org.user_full_name ?? org.full_name ?? "").trim();
+        }
+      } else if (companyFromProfile) {
+        companyName = companyFromProfile;
       }
       let avatarUrl: string | null = null;
       if (avatarRes.ok) {
@@ -170,8 +182,8 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       if (!cancelled) {
         setSender({
           fullName: fullName || labels.customerSender,
-          workspaceName: workspaceName || companyName || "—",
-          companyName: companyName || workspaceName || "—",
+          workspaceName,
+          companyName,
           customerNumber,
           avatarUrl,
         });
@@ -181,7 +193,11 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [labels.customerSender]);
+  }, [
+    labels.customerSender,
+    dashboardProfile?.profile?.user?.full_name,
+    dashboardProfile?.profile?.company?.name,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
