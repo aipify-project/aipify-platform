@@ -1,45 +1,61 @@
 # AGENT 2 — APP OPERATIONAL FINALIZATION MASTER V10 — RESULT
 
-Status: **CODE_READY** (unit verified; authenticated APP E2E blocked without Staging login)
+Status: **LIVE** (ordinary APP code). Not **COMPLETE** (authenticated E2E still blocked).
 
-Worktree: `/Users/veltrix/Development/aipify-app-operational-finalization-v10-20261129`  
-Branch: `agent/app-operational-finalization-master-v10-20261129`
+PR: https://github.com/aipify-project/aipify-platform/pull/604 **MERGED**  
+Merge SHA: `5cfa65624aa8a8d1704a9fab5d6c3cc791000f52`  
+HEAD on merge: `0ca5fd8174c758e7717a9386b8fb1c6591385032`
 
-## Scope
+## Production READY
 
-Ordinary Customer APP only. Did not merge #584. Did not overwrite Agent 1 commerce, Agent 3 support Core, or Agent 4 email. No SQL, grants, secrets, payment, or Website Kompis public-chain edits.
+| Project | Deploy ID | Alias |
+| --- | --- | --- |
+| aipify-platform | `dpl_CcnfDFw6ERQ79kSctm65VN7J9oYW` | app.aipify.ai |
+| aipify-platform-iz5z | `dpl_54SuT3QwGbjn4YBcmpE9wYxKQxDr` | aipify.ai / www.aipify.ai |
 
-## Phases
+## What shipped
 
-| Phase | Result |
-| --- | --- |
-| A Baseline | V8 #595 and V9 #596 already LIVE. Not repeated. |
-| B Dashboard | Active license uses emerald icon+text (no color-only dots). KPI tiles have icons and tones. Up to 3 recent support cases with status colors. Se alle saker unchanged. |
-| C Registration | Confirm-password match/mismatch (green check / red mismatch). Continue disabled until password ≥8 and fields match. Purple strength bar unchanged. Reset-password form same contract. |
-| D Settings/security | V9 hub and security dashboard left in place. Code/unit only; no fake E2E. |
-| E Integrations | Four setup methods remain. Selected method uses green frame plus descriptions. Stripe/Canva stay hidden. No fake connections. Public Kompis chain untouched. |
-| F Extra websites | URL lines + add/remove. 50% extra-site contract. Purchase CTA fail-closed (`purchaseCtaAllowed=false`). No payment. |
-| G Site picker | Existing install/site selection on FAQ/connection remains the isolation key. No new picker model. |
-| H Bedrift | Still Core-gated via existing entitlement reads. No new Core SQL. |
-| I Appearance | No rebaseline. Status glyphs only. |
-| J Support | V8 eight-finding nav left in place. |
-| K RESULT | This file. |
+- Dashboard: emerald license badge with icon+text; KPI icons/tones; up to 3 recent support cases with status colors.
+- Register / reset password: confirm-password match UI; Continue disabled until valid matching passwords.
+- Extra websites: URL lines, current-site list, hostname/duplicate validation, 50% badge. Purchase CTA fail-closed (Agent 1 checkout).
+- FAQ: owned-site cards (green selected frame). Knowledge summary respects `?site=` / `installId`.
+- Install methods: four choices with descriptions and green selected frame. Stripe/Canva remain hidden.
+- Merged `origin/main` including Agent 4 #603 legal/email work without overwrite.
+
+## Per-function status
+
+| Area | Skill | Notes |
+| --- | --- | --- |
+| Dashboard polish | LIVE | Unit + preview typecheck. Authenticated UI not E2E’d. |
+| Password match | LIVE | Unit. Public `/register` not driven in this pass. |
+| Settings/security (V9) | LIVE (prior #596) | Not re-E2E’d. No Staging login. |
+| Integrations four methods | LIVE presentation | Real OAuth/connect still needs owner YES for secrets. |
+| Extra-site form | LIVE fail-closed | No payment. Quote/provision remains Agent 1. |
+| Site isolation | LIVE APP picker + FAQ scope | Visitor retrieval still `partial_null_legacy_shared` until Core SQL. |
+| Bedrift | unchanged | V5 SQL gated; no apply. |
+| Appearance | freeze held | No writer/publish/bind. |
+| Support nav (V8) | unchanged | Agent 3 owns Core notify. |
 
 ## Tests
 
 - `lib/auth/password-match-hint.test.ts`
+- `lib/kompis-multi-website/extra-site-url.test.ts`
 - `lib/app-workspace-dashboard/operational-finalization-v10.test.ts`
-- `lib/app-workspace-dashboard/license-status-label.test.ts`
-- `lib/app-workspace-dashboard/workspace-dashboard-completion.test.ts`
-- `lib/app-portal/foundation-nav/premium-visual-system-63.test.ts`
-- `lib/kompis-multi-website/multi-website-v8.test.ts`
+- Preview typecheck failed once on union `.reason`; fixed in `0ca5fd817` then both previews READY.
 
-Local `tsc --noEmit` hung in this worktree (linked node_modules). CI typecheck is the gate.
+## Remaining blockers (exact)
 
-## COMPLETE blocker
+1. Authenticated ordinary APP E2E — owner stopped Staging login; no new test users.
+2. Extra-site checkout / license issuance — Agent 1 quote + `purchaseCtaAllowed` YES.
+3. Appearance publish/bind + visitor snapshot — separate freeze YES.
+4. Bedrift V5 SQL / invite email — Core YES + Agent 4 transport YES.
+5. Cross-install FAQ visitor isolation — Core SQL (not this job).
+6. Shopify / WordPress / M365 live connect — no new OAuth secrets in this job.
 
-Authenticated `/app` dashboard, settings, integrations, and extra-site capacity still require a real logged-in ordinary APP session. V10 does not create Staging users or change auth contracts.
+## Forbidden list honored
 
-## Forbidden list
+No SQL apply · no grants · no secrets · no payment · no public Kompis chain edits · no #584 · no Agent 1/3/4 overwrite · no Staging login.
 
-No SQL · no grants · no secrets · no payment · no public Kompis chain · no #584 · no Agent 1/3/4 overwrite.
+## Coordination
+
+Agent 1: extra-site quote/checkout. Agent 3: support Core. Agent 4: invitation email. Agent 2: ordinary APP presentation only.
