@@ -5,4 +5,5 @@ export * from "./email-templates";
 export * from "./sales-page";
 export * from "./onboarding";
 export * from "./branding-core";
+export * from "./product-admin";
 /** labels.ts stays a separate import — pulls Translator without bundling into node tests. */

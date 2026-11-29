@@ -621,6 +621,26 @@
         "marketing_materials": "Marknadsmaterial",
         "email_templates": "E-postmallar"
       }
+    },
+    "products": {
+      "title": "Produkter",
+      "subtitle": "Manage which offerings sellers can promote. Layout mirrors a clear product workspace — details and pricing on the left, status and channels on the right.",
+      "listTitle": "Katalog",
+      "sidebarTitle": "Status och kanaler",
+      "sidebarBody": "Choose how each product appears for sellers. Saves stay closed until product catalog writers are activated.",
+      "emptyTitle": "No products to show yet",
+      "emptyBody": "Published catalog products appear here after your Sales Partner license is active and Agent 1 publishes the catalog.",
+      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyCatalog": "The product catalog is not published for this workspace yet.",
+      "licenseInactive": "Activate a Sales Partner license before managing products.",
+      "saveBlocked": "Saving product changes stays closed until catalog writers are activated.",
+      "statusActive": "Aktiv",
+      "statusDraft": "Utkast",
+      "statusUnlisted": "Unlisted",
+      "statusUnavailable": "Unavailable",
+      "channelSellers": "Seller channel",
+      "channelSellersHint": "When active, published products appear in the seller portal.",
+      "ctaMaterials": "Marknadsmaterial"
     }
   }
 }

@@ -345,7 +345,8 @@
     "sellersAudit": "Odchylenia i audyt",
     "sellersSettings": "Ustawienia sprzedawców",
     "analyticsOverview": "Analityka",
-    "publishAndVerify": "Publikacja i weryfikacja"
+    "publishAndVerify": "Publikacja i weryfikacja",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -3196,7 +3197,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Ścieżki klientów",
-      "overview": "Przegląd"
+      "overview": "Przegląd",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Analityka platformy",
@@ -9534,5 +9536,19 @@
       "on": "Włączone",
       "off": "Wyłączone"
     }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
   }
 }

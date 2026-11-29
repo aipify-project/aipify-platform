@@ -117,6 +117,26 @@
         "marketing_materials": "Маркетингові матеріали",
         "email_templates": "Шаблони листів"
       }
+    },
+    "products": {
+      "title": "Продукти",
+      "subtitle": "Manage which offerings sellers can promote. Layout mirrors a clear product workspace — details and pricing on the left, status and channels on the right.",
+      "listTitle": "Каталог",
+      "sidebarTitle": "Статус і канали",
+      "sidebarBody": "Choose how each product appears for sellers. Saves stay closed until product catalog writers are activated.",
+      "emptyTitle": "No products to show yet",
+      "emptyBody": "Published catalog products appear here after your Sales Partner license is active and Agent 1 publishes the catalog.",
+      "emptyAction": "Open program setup to review remaining steps.",
+      "emptyCatalog": "The product catalog is not published for this workspace yet.",
+      "licenseInactive": "Activate a Sales Partner license before managing products.",
+      "saveBlocked": "Saving product changes stays closed until catalog writers are activated.",
+      "statusActive": "Активний",
+      "statusDraft": "Чернетка",
+      "statusUnlisted": "Unlisted",
+      "statusUnavailable": "Unavailable",
+      "channelSellers": "Seller channel",
+      "channelSellersHint": "When active, published products appear in the seller portal.",
+      "ctaMaterials": "Маркетингові матеріали"
     }
   }
 }

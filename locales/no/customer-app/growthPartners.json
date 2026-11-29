@@ -621,6 +621,26 @@
         "marketing_materials": "Markedsmateriell",
         "email_templates": "E-postmaler"
       }
+    },
+    "products": {
+      "title": "Produkter",
+      "subtitle": "Administrer hvilke tilbud selgerne kan fremme. Tydelig arbeidsflate — detaljer og pris til venstre, status og kanaler til høyre.",
+      "listTitle": "Katalog",
+      "sidebarTitle": "Status og kanaler",
+      "sidebarBody": "Velg hvordan hvert produkt vises for selgere. Lagring er stengt til katalogskrivere er aktivert.",
+      "emptyTitle": "Ingen produkter å vise ennå",
+      "emptyBody": "Publiserte katalogprodukter vises her når Sales Partner-lisensen er aktiv og katalogen er publisert.",
+      "emptyAction": "Åpne programoppsett for å se gjenstående steg.",
+      "emptyCatalog": "Produktkatalogen er ikke publisert for dette arbeidsområdet ennå.",
+      "licenseInactive": "Aktiver en Sales Partner-lisens før du administrerer produkter.",
+      "saveBlocked": "Lagring av produktendringer er stengt til katalogskrivere er aktivert.",
+      "statusActive": "Aktiv",
+      "statusDraft": "Utkast",
+      "statusUnlisted": "Ikke listet",
+      "statusUnavailable": "Utilgjengelig",
+      "channelSellers": "Selgerkanal",
+      "channelSellersHint": "Når aktiv, vises publiserte produkter i selgerportalen.",
+      "ctaMaterials": "Markedsmateriell"
     }
   }
 }

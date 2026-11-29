@@ -71,8 +71,22 @@ export const PRODUCT_OF_AIPIFY_COVERAGE_MAP: AttributionCoverageRow[] = [
     surface: "Platform Analytics aggregates",
     module: "platform_analytics",
     status: "partial",
-    evidence: "lib/aipify-product-attribution/click-contract.ts",
+    evidence: "app/platform/analytics/product-of-aipify/page.tsx",
     note: "Analytics overview returns unavailable until persistence YES.",
+  },
+  {
+    surface: "Sales Partner product admin",
+    module: "sales_partner",
+    status: "wired",
+    evidence: "components/app/sales-partner-commercial/SalesPartnerProductAdminPanel.tsx",
+    note: "ProductOfAipifyFooter; catalog writes fail-closed.",
+  },
+  {
+    surface: "Sales Partner onboarding",
+    module: "sales_partner",
+    status: "wired",
+    evidence: "components/app/sales-partner-commercial/SalesPartnerOnboardingPanel.tsx",
+    note: "Footer + checklist; never claims complete without Core license.",
   },
 ];
 
