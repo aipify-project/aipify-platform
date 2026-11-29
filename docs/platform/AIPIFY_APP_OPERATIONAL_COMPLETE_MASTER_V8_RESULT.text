@@ -72,7 +72,8 @@ K Kompis Bedrift
 DELIVERY
 ────────────────────────────────────────
 
-PR: (created after push — see agent output)
+PR: https://github.com/aipify-project/aipify-platform/pull/595
+COMMIT: a8339bd1b
 MERGE/LIVE: pending green CI on ordinary APP code
 SQL APPLY: none
 PROTECTED CHAIN DIFF: none
