@@ -1,0 +1,9 @@
+AIPIFY_APP_COMPLETE_FUNCTIONAL_QUALITY_MASTER_V15
+
+origin/main start a8b393f8d. SQL SKIP — token YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4 absent.
+
+FIXED: removed Integration FAQ link from setup footer. Setup guide remains private knowledge.
+ALREADY: hub FAQ gone; Kundeforhold footer only; Kundeservice in Admin; dashboard 3 recent cases to /app/support/requests.
+NOT COMPLETE / not E2E.
+
+STOP after ordinary merge.

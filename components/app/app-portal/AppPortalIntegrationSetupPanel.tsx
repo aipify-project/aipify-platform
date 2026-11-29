@@ -1192,12 +1192,6 @@ export function AppPortalIntegrationSetupPanel({
           >
             {labels.setup.kcLinks.setupGuide}
           </Link>
-          <Link
-            href={labels.setup.kcLinks.faqHref}
-            className={`font-medium text-aipify-companion hover:underline ${AppPremiumShell.focusRing}`}
-          >
-            {labels.setup.kcLinks.faq}
-          </Link>
         </footer>
 
         <ManageIntegrationSection
