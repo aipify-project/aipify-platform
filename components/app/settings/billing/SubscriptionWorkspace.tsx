@@ -55,6 +55,7 @@ type SubscriptionWorkspaceProps = {
   modulesLabels?: unknown;
   licenseLabels: React.ComponentProps<typeof TrustLicenseCenterPanel>["labels"];
   invoiceLabels: React.ComponentProps<typeof EnterpriseInvoiceDetailsPanel>["labels"];
+  existingWebsiteHostnames?: string[];
 };
 
 function statusKind(statusKey: string | null): AipifyStatusKind {
@@ -158,6 +159,7 @@ export function SubscriptionWorkspace({
   modulesLabels: _modulesLabels,
   licenseLabels,
   invoiceLabels,
+  existingWebsiteHostnames = [],
 }: SubscriptionWorkspaceProps) {
   void _modulesLabels;
   const router = useRouter();
@@ -423,7 +425,14 @@ export function SubscriptionWorkspace({
                   manageSitesHref: "/app/website-kompis",
                   checkoutUnavailable: portfolio.extraWebsitesCheckoutUnavailable,
                   orderSetup: portfolio.extraWebsitesOrder,
+                  addLine: portfolio.extraWebsitesAddLine,
+                  removeLine: portfolio.extraWebsitesRemoveLine,
+                  urlPlaceholder: portfolio.extraWebsitesUrlPlaceholder,
+                  invalidUrl: portfolio.extraWebsitesInvalidUrl,
+                  duplicateUrl: portfolio.extraWebsitesDuplicateUrl,
+                  currentSite: portfolio.extraWebsitesCurrentSite,
                 }}
+                existingHostnames={existingWebsiteHostnames}
               />
               <section className={AppLayoutClasses.card}>
                 <h3 className={AppPremiumShell.sectionTitle}>{labels.sections.limits}</h3>

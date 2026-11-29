@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import type { AuthRecoveryErrorCode } from "@/lib/auth/auth-recovery-log";
 import { createClient } from "@/lib/supabase/client";
+import { PasswordMatchHint } from "@/components/auth/PasswordMatchHint";
+import { passwordsConfirmReady } from "@/lib/auth/password-confirm";
 
 type ResetPasswordFormProps = {
   labels: {
@@ -19,6 +21,7 @@ type ResetPasswordFormProps = {
     linkExpired: string;
     linkInvalid: string;
     callbackFailed: string;
+    passwordMatch: string;
     passwordMismatch: string;
     passwordTooShort: string;
     requiredFields: string;
@@ -306,14 +309,26 @@ export default function ResetPasswordForm({
           autoComplete="new-password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
-          className="mt-2 w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:border-violet-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-100"
+          className={`mt-2 w-full rounded-xl border bg-gray-50 px-4 py-3 text-sm text-gray-900 focus:bg-white focus:outline-none focus:ring-2 ${
+            confirmPassword && password !== confirmPassword
+              ? "border-rose-300 focus:border-rose-400 focus:ring-rose-100"
+              : confirmPassword && password === confirmPassword
+                ? "border-emerald-300 focus:border-emerald-400 focus:ring-emerald-100"
+                : "border-gray-200 focus:border-violet-300 focus:ring-violet-100"
+          }`}
           required
+        />
+        <PasswordMatchHint
+          password={password}
+          confirmPassword={confirmPassword}
+          matchLabel={labels.passwordMatch}
+          mismatchLabel={labels.passwordMismatch}
         />
       </div>
 
       <button
         type="submit"
-        disabled={loading || !!success}
+        disabled={loading || !!success || !passwordsConfirmReady(password, confirmPassword)}
         className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:from-blue-700 hover:to-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {labels.submit}

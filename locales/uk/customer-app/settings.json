@@ -1249,7 +1249,13 @@
       "extraWebsitesDiscount": "Знижка 50%",
       "extraWebsitesManage": "Керувати сайтами",
       "extraWebsitesCheckoutUnavailable": "Замовлення додаткових сайтів відкриється, коли оплата організації буде готова.",
-      "extraWebsitesOrder": "Замовити налаштування"
+      "extraWebsitesOrder": "Замовити налаштування",
+      "extraWebsitesAddLine": "Додати ще один сайт",
+      "extraWebsitesRemoveLine": "Видалити цей сайт",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Введіть дійсну адресу сайту.",
+      "extraWebsitesDuplicateUrl": "Цей сайт уже в списку.",
+      "extraWebsitesCurrentSite": "Поточний сайт"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

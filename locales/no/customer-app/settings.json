@@ -1387,7 +1387,13 @@
       "extraWebsitesDiscount": "50 % rabatt",
       "extraWebsitesManage": "Administrer nettsider",
       "extraWebsitesCheckoutUnavailable": "Bestilling av ekstra nettsider åpnes når organisasjonens betaling er klar.",
-      "extraWebsitesOrder": "Bestill oppsett"
+      "extraWebsitesOrder": "Bestill oppsett",
+      "extraWebsitesAddLine": "Legg til en nettside til",
+      "extraWebsitesRemoveLine": "Fjern denne nettsiden",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Skriv inn en gyldig nettsideadresse.",
+      "extraWebsitesDuplicateUrl": "Denne nettsiden er allerede lagt til.",
+      "extraWebsitesCurrentSite": "Nåværende nettside"
     },
     "pricingPhilosophy": {
       "title": "Prisingsfilosofi",

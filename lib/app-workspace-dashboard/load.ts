@@ -15,6 +15,7 @@ export async function loadWorkspaceDashboardBundle(input: {
   organizationName: string | null;
   planLabel: string | null;
   licenseStatusLabel: string | null;
+  licenseStatusTone?: "emerald" | "amber" | "slate";
   webNeedsSetup?: boolean;
 }): Promise<WorkspaceDashboardBundle> {
   const partnerAuthorized = await userHasCspPartnerAccess(
@@ -103,6 +104,7 @@ export async function loadWorkspaceDashboardBundle(input: {
     organizationName: input.organizationName,
     planLabel: input.planLabel,
     licenseStatusLabel: input.licenseStatusLabel,
+    licenseStatusTone: input.licenseStatusTone ?? "slate",
     generatedAt: new Date().toISOString(),
     modules,
     activeModuleCount: modules.filter((m) => m.state === "active").length,

@@ -1473,6 +1473,13 @@
             "customerItManaged": "Invitasjon registrert for {email}. Referanse {reference}.",
             "duplicate": "Denne oppsettsforespørselen er allerede registrert. Referanse {reference}."
           }
+        },
+        "supportModeDescriptions": {
+          "selfService": "Du gjennomfører steg, test og aktivering.",
+          "guided": "Aipify veileder deg steg for steg.",
+          "aipifyManaged": "Aipify setter opp tilkoblingen for deg.",
+          "partnerManaged": "Din vekstpartner tar oppsettet.",
+          "customerItManaged": "Send en tidsbegrenset invitasjon til IT-leverandøren."
         }
       }
     },

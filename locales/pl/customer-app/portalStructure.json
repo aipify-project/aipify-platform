@@ -7476,6 +7476,13 @@
             "customerItManaged": "Zaproszenie zarejestrowane dla {email}. Numer {reference}.",
             "duplicate": "Ta prośba o konfigurację jest już zarejestrowana. Numer {reference}."
           }
+        },
+        "supportModeDescriptions": {
+          "selfService": "Wykonujesz kroki, test i aktywację.",
+          "guided": "Aipify prowadzi Cię krok po kroku.",
+          "aipifyManaged": "Aipify konfiguruje połączenie za Ciebie.",
+          "partnerManaged": "Twój partner wzrostu zajmuje się konfiguracją.",
+          "customerItManaged": "Wyślij ograniczone czasowo zaproszenie do dostawcy IT."
         }
       }
     },

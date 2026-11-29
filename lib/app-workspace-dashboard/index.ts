@@ -13,6 +13,7 @@ export {
   buildWorkspaceTicketSummary,
   detectTicketListCountsPartial,
   mapTicketStatusLabelKey,
+  ticketStatusVisual,
 } from "./ticket-summary";
 export { buildWorkspacePartnerSummary } from "./partner-summary";
 export {
@@ -25,4 +26,7 @@ export {
   buildWorkspaceDashboardLabels,
   type WorkspaceDashboardLabels,
 } from "./labels";
-export { presentWorkspaceLicenseStatusLabel } from "./license-status-label";
+export {
+  presentWorkspaceLicenseStatusLabel,
+  workspaceLicenseStatusTone,
+} from "./license-status-label";

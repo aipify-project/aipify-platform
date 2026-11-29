@@ -1375,29 +1375,30 @@ export function WebsiteKompisFaqAdminPanel({
           <p className="text-sm text-amber-900">{labels.siteContext.noSites}</p>
         ) : null}
         {siteState === "multi_site" || siteState === "single_site" ? (
-          <label className="block text-sm">
-            <span className="mb-1 block text-xs font-medium text-slate-600">
-              {labels.siteContext.label}
-            </span>
-            <select
-              value={selectedInstallId}
-              onChange={(event) => {
-                resetListScope();
-                setSelectedInstallId(event.target.value);
-              }}
-              disabled={siteState === "single_site"}
-              className="w-full max-w-md rounded-md border border-slate-300 px-3 py-2 text-sm"
-            >
-              {siteState === "multi_site" ? (
-                <option value="">{labels.siteContext.selectRequired}</option>
-              ) : null}
-              {sites.map((site) => (
-                <option key={site.installId} value={site.installId}>
-                  {site.domain}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="grid gap-3 sm:grid-cols-2" data-kompis-site-picker="true">
+            {sites.map((site) => {
+              const selected = selectedInstallId === site.installId;
+              return (
+                <button
+                  key={site.installId}
+                  type="button"
+                  aria-pressed={selected}
+                  disabled={siteState === "single_site"}
+                  onClick={() => {
+                    resetListScope();
+                    setSelectedInstallId(site.installId);
+                  }}
+                  className={`rounded-2xl border p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 ${
+                    selected
+                      ? "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-500/30"
+                      : "border-slate-200 bg-white"
+                  }`}
+                >
+                  <p className="break-all font-semibold text-slate-900">{site.domain}</p>
+                </button>
+              );
+            })}
+          </div>
         ) : null}
         {requiresSiteSelection ? (
           <p className="text-sm font-medium text-amber-900">{labels.siteContext.selectRequired}</p>

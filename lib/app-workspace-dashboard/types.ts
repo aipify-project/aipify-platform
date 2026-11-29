@@ -76,6 +76,7 @@ export type WorkspaceDashboardBundle = {
   organizationName: string | null;
   planLabel: string | null;
   licenseStatusLabel: string | null;
+  licenseStatusTone: "emerald" | "amber" | "slate";
   generatedAt: string;
   modules: WorkspaceModuleCard[];
   activeModuleCount: number;

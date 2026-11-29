@@ -1357,7 +1357,13 @@
       "extraWebsitesDiscount": "50 % rabat",
       "extraWebsitesManage": "Administrer websteder",
       "extraWebsitesCheckoutUnavailable": "Bestilling af ekstra websteder åbnes, når organisationens betaling er klar.",
-      "extraWebsitesOrder": "Bestil opsætning"
+      "extraWebsitesOrder": "Bestil opsætning",
+      "extraWebsitesAddLine": "Tilføj et websted mere",
+      "extraWebsitesRemoveLine": "Fjern dette websted",
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Angiv en gyldig webstedsadresse.",
+      "extraWebsitesDuplicateUrl": "Webstedet er allerede tilføjet.",
+      "extraWebsitesCurrentSite": "Nuværende websted"
     },
     "pricingPhilosophy": {
       "title": "Prissætningsfilosofi",

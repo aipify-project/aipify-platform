@@ -21,6 +21,8 @@ import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { Suspense } from "react";
+import { createClient } from "@/lib/supabase/server";
+import { loadWebsiteKompisOwnedSites } from "@/lib/website-kompis-site-context";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -48,6 +50,11 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
   const productReads = await loadSubscriptionProductReads();
+  const supabase = await createClient();
+  const ownedSites = await loadWebsiteKompisOwnedSites(supabase).catch(() => ({
+    sites: [] as Array<{ domain: string }>,
+  }));
+  const existingWebsiteHostnames = ownedSites.sites.map((site) => site.domain).filter(Boolean);
   const portfolio = buildPortfolioLabels(t);
 
   const tabLabels = {
@@ -85,6 +92,7 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
           modulesLabels={buildModulesAdminPanelLabels(t)}
           licenseLabels={buildLicenseCenterLabels(licenseDict)}
           invoiceLabels={buildEnterpriseInvoicingLabels(t, "customerApp")}
+          existingWebsiteHostnames={existingWebsiteHostnames}
         />
       </Suspense>
     </AppHubShell>

@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { presentWorkspaceLicenseStatusLabel } from "./license-status-label";
+import {
+  presentWorkspaceLicenseStatusLabel,
+  workspaceLicenseStatusTone,
+} from "./license-status-label";
 
 const labels: Record<string, string> = {
   "license.center.subscription.licenseActive": "Aktiv",
@@ -20,5 +23,9 @@ assert.equal(presentWorkspaceLicenseStatusLabel("pending_setup", t), "Ikke tilgj
 assert.equal(presentWorkspaceLicenseStatusLabel(null, t), null);
 assert.equal(presentWorkspaceLicenseStatusLabel("  ", t), null);
 assert.notEqual(presentWorkspaceLicenseStatusLabel("active", t), "active");
+assert.equal(workspaceLicenseStatusTone("active"), "emerald");
+assert.equal(workspaceLicenseStatusTone("lifetime"), "emerald");
+assert.equal(workspaceLicenseStatusTone("paused"), "amber");
+assert.equal(workspaceLicenseStatusTone(null), "slate");
 
 console.log("license-status-label.test.ts: OK");

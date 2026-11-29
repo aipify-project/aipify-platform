@@ -7247,6 +7247,13 @@
           "readOnlyAction": "Esta acción no está disponible en la vista previa. No se guardan cambios.",
           "close": "Cerrar vista previa",
           "sampleCredential": "Solo ejemplo — no se guarda"
+        },
+        "supportModeDescriptions": {
+          "selfService": "Tú completas los pasos, la prueba y la activación.",
+          "guided": "Aipify te guía paso a paso.",
+          "aipifyManaged": "Aipify configura la conexión por ti.",
+          "partnerManaged": "Tu socio de crecimiento gestiona la configuración.",
+          "customerItManaged": "Envía una invitación con límite de tiempo a tu proveedor de TI."
         }
       }
     },

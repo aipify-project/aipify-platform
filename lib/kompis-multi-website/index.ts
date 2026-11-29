@@ -3,3 +3,4 @@ export {
   KOMPIS_MULTI_WEBSITE_PRODUCT_KEY,
   canShowExtraWebsitePurchaseCta,
 } from "./agent1-contract";
+export { validateExtraWebsiteUrl } from "./extra-site-url";

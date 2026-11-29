@@ -1066,13 +1066,16 @@ export function InstallationWizard({
                         aria-pressed={selected}
                         onClick={() => void onSelectSupport(supportChoice)}
                         className={[
-                          "flex min-h-12 w-full items-center justify-center rounded-xl border px-4 py-3 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
+                          "flex min-h-12 w-full flex-col items-start justify-center gap-1 rounded-xl border px-4 py-3 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                           selected
-                            ? "border-violet-500 bg-violet-50 text-violet-950 dark:border-violet-400 dark:bg-violet-950/50 dark:text-violet-50"
+                            ? "border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/30 dark:border-emerald-400 dark:bg-emerald-950/50 dark:text-emerald-50"
                             : "border-slate-200 bg-slate-50 text-slate-800 hover:border-violet-400 hover:bg-violet-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-violet-400 dark:hover:bg-violet-950/40",
                         ].join(" ")}
                       >
-                        {wizLabels.supportModeLabel(supportChoice)}
+                        <span>{wizLabels.supportModeLabel(supportChoice)}</span>
+                        <span className="text-xs font-normal text-slate-600 dark:text-slate-300">
+                          {wizLabels.supportModeDescription(supportChoice)}
+                        </span>
                       </button>
                     </li>
                   );
