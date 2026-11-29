@@ -57,7 +57,7 @@ export function resolveBroadcastRecipientGroup(
     audience: null,
     emailDeliveryAllowed: false,
     notes:
-      "Dual fan-out to sellers and APP customers requires additive Core audience support and explicit YES — not available in this panel.",
+      "Dual fan-out blocked until YES on docs/platform/sql-candidates/global_announcement_audience_both_v1.sql (sellers_and_app_customers + dedupe). Do not bypass with two unattended publishes.",
   };
 }
 

@@ -791,7 +791,11 @@
       "noSelectionTitle": "Selecciona un mensaje",
       "noSelectionBody": "Elige una conversación de la lista para leerla aquí.",
       "unread": "No leído",
-      "openRelated": "Abrir página relacionada"
+      "openRelated": "Abrir página relacionada",
+      "tabArchive": "Archivo",
+      "tabTrash": "Papelera",
+      "archiveBlocked": "El archivo aún no se guarda para tu bandeja. Los mensajes permanecen en Entrada y Enviados hasta que el estado de carpetas de Core esté activo.",
+      "trashBlocked": "La eliminación suave aún no está activa. Los mensajes no se eliminan para Aipify ni para ti."
     },
     "avatar": {
       "title": "Foto de perfil",

@@ -917,7 +917,11 @@
       "noSelectionTitle": "Välj ett meddelande",
       "noSelectionBody": "Välj en konversation i listan för att läsa den här.",
       "unread": "Oläst",
-      "openRelated": "Öppna relaterad sida"
+      "openRelated": "Öppna relaterad sida",
+      "tabArchive": "Arkiv",
+      "tabTrash": "Papperskorg",
+      "archiveBlocked": "Arkiv lagras inte ännu för din inkorg. Meddelanden stannar i Inkorg och Skickat tills Core-mappstatus är aktiverad.",
+      "trashBlocked": "Mjuk radering är inte aktiv ännu. Meddelanden tas inte bort för Aipify eller för dig."
     },
     "avatar": {
       "title": "Profilbild",

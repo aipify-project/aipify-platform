@@ -917,7 +917,11 @@
       "noSelectionTitle": "Vælg en besked",
       "noSelectionBody": "Vælg en samtale fra listen for at læse den her.",
       "unread": "Ulæst",
-      "openRelated": "Åbn relateret side"
+      "openRelated": "Åbn relateret side",
+      "tabArchive": "Arkiv",
+      "tabTrash": "Papirkurv",
+      "archiveBlocked": "Arkiv er ikke gemt endnu for din indbakke. Beskeder bliver i Indbakke og Sendt, indtil Core-mappestatus er aktiveret.",
+      "trashBlocked": "Blød sletning er ikke aktiv endnu. Beskeder fjernes ikke for Aipify eller for dig."
     },
     "avatar": {
       "title": "Profilbillede",
