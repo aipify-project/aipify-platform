@@ -1,0 +1,21 @@
+AGENT 3 V11 RESULT — TENANT COMMUNICATION PRODUCTION ACTIVATION
+
+#626 MERGED 45075ea8bdae7b5d0a099d846ed5f98eaf0d430f.
+Production READY: dpl_5kk87Kzj7ntJT7Et1U7J2kwVb8Aj (app.aipify.ai) + dpl_FLcvZuit6kJa7fDatrzYxCwQpo7Z (aipify.ai).
+
+Production SQL APPLIED qbcqoixhrvhnuwphefvw (not Staging reapply).
+Ledger: 20261129143844 tcm_direct_messages_v8_production
+        20261129143903 tcm_direct_messages_v9_license_actor_production
+SHA V8 875e35a41a9cf85d98e5ba804beb6d3135a6fa9685d7c7c599c1b29290c83dd3
+SHA V9 8f10ea0a7edd875b237332bb7b3f96110486f7be25b510b83545d8d5ad292747
+FORCE RLS; anon denied; helpers no EXECUTE for anon/authenticated; RPCs authenticated+service_role; actor-bound; recorded≠delivered.
+Rows 0. No testwrites. CORE_APPLIED=false. Writer not flipped.
+E2E_BLOCKED (0 programs/licenses; no owner APP session after real purchase).
+Attachments NOT applied. Email OFF.
+
+CODE_READY=YES INTEGRATION_READY=YES LIVE=PRODUCTION_SQL OPERATIONAL=NO E2E_VERIFIED=E2E_BLOCKED COMPLETE=NO
+
+NEXT YES: YES_TENANT_SELLER_MESSAGES_CORE_APPLIED (aliases already READY on 45075ea8).
+Then Agent 1 real tenant_commercial license/program. Then owner APP E2E.
+
+STOP.
