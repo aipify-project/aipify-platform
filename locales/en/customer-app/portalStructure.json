@@ -751,7 +751,8 @@
         "metaUpdated": "Updated",
         "metaProduct": "Product",
         "metaAssignee": "Handled by",
-        "unassigned": "Aipify support"
+        "unassigned": "Aipify support",
+        "reopenBeforeReply": "This case is closed. Reopen it before you send a new reply."
       },
       "categories": {
         "technical": "Technical",
@@ -8553,7 +8554,10 @@
       "knowledgeWindowNote": "The figures cover the newest {minimum} FAQs, not the whole library.",
       "shortcutCreate": "Start an FAQ draft that you publish yourself.",
       "domainCount": "{count} domains",
-      "usageDescription": "See the assigned Buddy Web plan and answer usage from Core. This page does not start a purchase."
+      "usageDescription": "See the assigned Buddy Web plan and answer usage from Core. This page does not start a purchase.",
+      "siteScopeLabel": "Website",
+      "siteScopeHint": "Figures and shortcuts follow the website you select. Each website keeps its own FAQ and connection.",
+      "appearanceSiteWorkspaceNote": "Appearance settings apply to your Buddy Web workspace. Per-website visitor themes stay gated until Design Pack publish is authorized."
     },
     "foundationDashboard": {
       "eyebrow": "Overview",

@@ -626,7 +626,8 @@
         "metaUpdated": "Zaktualizowano",
         "metaProduct": "Produkt",
         "metaAssignee": "Obsługuje",
-        "unassigned": "Wsparcie Aipify"
+        "unassigned": "Wsparcie Aipify",
+        "reopenBeforeReply": "Ta sprawa jest zamknięta. Otwórz ją ponownie, zanim wyślesz nową odpowiedź."
       },
       "categories": {
         "technical": "Techniczne",
@@ -7568,7 +7569,10 @@
       "knowledgeWindowNote": "Liczby obejmują najnowsze {minimum} FAQ, nie całą bibliotekę.",
       "shortcutCreate": "Zacznij szkic FAQ, który publikujesz samodzielnie.",
       "domainCount": "{count} domen",
-      "usageDescription": "Zobacz przypisany plan Buddy Web i użycie odpowiedzi z Core. Ta strona nie rozpoczyna zakupu."
+      "usageDescription": "Zobacz przypisany plan Buddy Web i użycie odpowiedzi z Core. Ta strona nie rozpoczyna zakupu.",
+      "siteScopeLabel": "Witryna",
+      "siteScopeHint": "Liczby i skróty dotyczą wybranej witryny. Każda witryna ma własne FAQ i połączenie.",
+      "appearanceSiteWorkspaceNote": "Wygląd dotyczy obszaru Buddy Web. Motywy per witryna pozostają zablokowane do autoryzacji publikacji Design Pack."
     },
     "foundationDashboard": {
       "eyebrow": "Przegląd",

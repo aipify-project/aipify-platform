@@ -19,6 +19,7 @@ import {
   type SupportRequestDetail,
   type SupportRequestsLabels,
 } from "@/lib/app-portal/support-requests";
+import { canCustomerReplyOnSupportCase } from "@/lib/app-portal/support-requests/reply-gate";
 
 type Props = {
   requestId: string;
@@ -163,12 +164,22 @@ export function SupportRequestDetailPanel({
   }
 
   const req = detail.request;
-  const isHistorical = detail.is_historical === true;
+  const isHistorical =
+    detail.is_historical === true &&
+    !canCustomerReplyOnSupportCase({
+      status: req?.status,
+      isHistorical: detail.is_historical,
+    });
+  const canReply = canCustomerReplyOnSupportCase({
+    status: req?.status,
+    isHistorical: detail.is_historical,
+  });
   const backHref = isHistorical ? SUPPORT_HISTORY_LANDING_HREF : "/app/support/requests";
   const backLabel = isHistorical && historyLabels ? historyLabels.detail.backToHistory : labels.backToInbox;
   const statusTone = supportStatusTone(req.status);
   const priorityTone = supportPriorityTone(req.priority);
-  const attachments = Array.isArray(req.attachments) ? req.attachments : [];
+  // Attachments stay hidden until a secure end-to-end download contract exists.
+  const attachments: unknown[] = [];
   const productLabel =
     req.related_module_label ||
     (req.related_module ? labels.categories[req.category] : null);
@@ -215,7 +226,7 @@ export function SupportRequestDetailPanel({
           </dl>
         </div>
         <div className="flex flex-wrap gap-2">
-          {detail.can_manage && !isHistorical && req.status !== "closed" && req.status !== "resolved" ? (
+          {detail.can_manage && canReply && req.status !== "closed" && req.status !== "resolved" ? (
             <button
               type="button"
               onClick={() => void closeCase()}
@@ -256,7 +267,7 @@ export function SupportRequestDetailPanel({
           )}
         </div>
 
-        {!isHistorical ? (
+        {canReply ? (
           <div className="border-t border-slate-100 bg-slate-50/70 px-4 py-4 sm:px-5">
             <label className="block text-sm font-medium text-slate-800" htmlFor="support-reply">
               {labels.detail.sendReply}
@@ -283,7 +294,20 @@ export function SupportRequestDetailPanel({
               {replyError ? <p className="text-sm text-rose-700" role="alert">{replyError}</p> : null}
             </div>
           </div>
-        ) : null}
+        ) : (
+          <div className="border-t border-slate-100 bg-amber-50/60 px-4 py-4 sm:px-5">
+            <p className="text-sm text-amber-950">{labels.detail.reopenBeforeReply}</p>
+            {detail.can_reopen && historyLabels ? (
+              <button
+                type="button"
+                onClick={() => setShowReopen(true)}
+                className="mt-3 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-sm font-medium text-violet-800 hover:bg-violet-100"
+              >
+                {historyLabels.detail.reopen}
+              </button>
+            ) : null}
+          </div>
+        )}
       </section>
 
       {attachments.length > 0 ? (

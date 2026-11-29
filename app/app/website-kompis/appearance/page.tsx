@@ -3,6 +3,7 @@ import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon, type HubFeatureIconKind } from "@/components/app/hubs/HubFeatureIcon";
 import { WebsiteKompisAppearanceEditor } from "@/components/app/website-kompis/WebsiteKompisAppearanceEditor";
+import { WebsiteKompisSiteScopeNav } from "@/components/app/website-kompis/WebsiteKompisSiteScopeNav";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { hubCommon, hubT } from "@/lib/app-portal/hubs/hub-copy";
 import {
@@ -23,12 +24,17 @@ import {
   resolveWebsiteKompisAppearanceWriterGate,
   type WebsiteKompisAppearanceAccentToken,
 } from "@/lib/website-kompis-appearance";
+import { resolveWebsiteKompisSiteContextForRequest } from "@/lib/website-kompis-site-context";
+
+type PageProps = {
+  searchParams?: Promise<{ site?: string; installId?: string }>;
+};
 
 /**
  * Kompis Web appearance — Core writer only when activation env is set.
  * Public-chain visitor bind stays blocked until separate freeze YES.
  */
-export default async function WebsiteKompisAppearancePage() {
+export default async function WebsiteKompisAppearancePage({ searchParams }: PageProps) {
   const locale = await getLocale();
   const dict = await getCustomerAppPageDictionary(locale, {
     splits: ["portalStructure"],
@@ -38,10 +44,17 @@ export default async function WebsiteKompisAppearancePage() {
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
   const gate = resolveWebsiteKompisAppearanceWriterGate();
+  const params = (await searchParams) ?? {};
+  const requestedSite = typeof params.site === "string" ? params.site : params.installId;
+
+  const supabase = await createClient();
+  const siteContext = await resolveWebsiteKompisSiteContextForRequest(
+    supabase,
+    requestedSite ?? null,
+  );
 
   let appearanceRead = await readWebsiteKompisAppearanceSettings();
   if (gate.writerLive) {
-    const supabase = await createClient();
     appearanceRead = await readWebsiteKompisAppearanceSettings(supabase);
   }
 
@@ -118,6 +131,23 @@ export default async function WebsiteKompisAppearancePage() {
       }
     >
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
+        {siteContext.sites.length > 0 ? (
+          <WebsiteKompisSiteScopeNav
+            label={t("customerApp.portalStructure.webHub.siteScopeLabel")}
+            hint={t("customerApp.portalStructure.webHub.siteScopeHint")}
+            basePath={FOUNDATION_NAV_BINDINGS.kompisWebAppearance}
+            sites={siteContext.sites.map((site) => ({
+              installId: site.installId,
+              domain: site.domain,
+            }))}
+            selectedInstallId={siteContext.selectedInstallId}
+            workspaceNote={
+              siteContext.sites.length > 1
+                ? t("customerApp.portalStructure.webHub.appearanceSiteWorkspaceNote")
+                : null
+            }
+          />
+        ) : null}
         {bindBlocked ? (
           <section
             className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-4 text-sm leading-relaxed text-[var(--app-text)]"

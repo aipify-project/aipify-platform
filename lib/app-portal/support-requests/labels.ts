@@ -60,6 +60,7 @@ export function buildSupportRequestsLabels(t: Translator): SupportRequestsLabels
       replyHint: t(`${p}.detail.replyHint`),
       closeCase: t(`${p}.detail.closeCase`),
       reopenCase: t(`${p}.detail.reopenCase`),
+      reopenBeforeReply: t(`${p}.detail.reopenBeforeReply`),
       attachments: t(`${p}.detail.attachments`),
       noAttachments: t(`${p}.detail.noAttachments`),
       metaCreated: t(`${p}.detail.metaCreated`),

@@ -626,7 +626,8 @@
         "metaUpdated": "Оновлено",
         "metaProduct": "Продукт",
         "metaAssignee": "Опрацьовує",
-        "unassigned": "Підтримка Aipify"
+        "unassigned": "Підтримка Aipify",
+        "reopenBeforeReply": "Цю справу закрито. Відкрийте її знову, перш ніж надсилати нову відповідь."
       },
       "categories": {
         "technical": "Технічне",
@@ -7568,7 +7569,10 @@
       "knowledgeWindowNote": "Числа стосуються найновіших {minimum} FAQ, не всієї бібліотеки.",
       "shortcutCreate": "Почніть чернетку FAQ, яку ви публікуєте самі.",
       "domainCount": "{count} доменів",
-      "usageDescription": "Перегляньте призначений план Buddy Web і використання відповідей із Core. Ця сторінка не починає покупку."
+      "usageDescription": "Перегляньте призначений план Buddy Web і використання відповідей із Core. Ця сторінка не починає покупку.",
+      "siteScopeLabel": "Вебсайт",
+      "siteScopeHint": "Показники та ярлики стосуються вибраного вебсайту. Кожен вебсайт має власні FAQ і підключення.",
+      "appearanceSiteWorkspaceNote": "Оформлення стосується робочої області Buddy Web. Теми для кожного сайту лишаються заблокованими до дозволу публікації Design Pack."
     },
     "foundationDashboard": {
       "eyebrow": "Огляд",

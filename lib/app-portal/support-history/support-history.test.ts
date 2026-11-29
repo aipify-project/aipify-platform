@@ -82,12 +82,13 @@ assert.equal(parsed.pagination?.total_pages, 2);
 // 3. Historical status guard.
 assert.equal(isHistoricalStatus("resolved"), true);
 assert.equal(isHistoricalStatus("closed"), true);
-assert.equal(isHistoricalStatus("reopened"), true);
+assert.equal(isHistoricalStatus("reopened"), false);
 assert.equal(isHistoricalStatus("archived"), true);
 assert.equal(isHistoricalStatus("open"), false);
 
 // 4. Active status inverse.
 assert.equal(isActiveStatus("open"), true);
+assert.equal(isActiveStatus("reopened"), true);
 assert.equal(isActiveStatus("resolved"), false);
 
 // 5. Client-side filter excludes active cases.
@@ -131,7 +132,7 @@ assert.equal(resolveCaseDetailHref("abc-123"), "/app/support/requests/abc-123");
 assert.equal(SUPPORT_HISTORY_LANDING_HREF, "/app/support/history");
 
 // 17. Historical statuses constant covers spec set.
-assert.deepEqual([...HISTORICAL_STATUSES], ["resolved", "closed", "reopened", "archived"]);
+assert.deepEqual([...HISTORICAL_STATUSES], ["resolved", "closed", "archived"]);
 
 // 18. URL params parse status filter.
 const params = new URLSearchParams("status=resolved&page=2&sort=priority_desc&search=billing");

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { WebsiteKompisDashboardPremium } from "@/components/app/website-kompis/WebsiteKompisDashboardPremium";
+import { WebsiteKompisSiteScopeNav } from "@/components/app/website-kompis/WebsiteKompisSiteScopeNav";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { hubCommon, hubT } from "@/lib/app-portal/hubs/hub-copy";
 import {
@@ -36,9 +37,14 @@ import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { buildWebsiteKompisPlanLabels } from "@/lib/website-kompis-plans/labels";
 import { loadWebsiteKompisLicenseQuotaRead } from "@/lib/website-kompis-plans/load-license-quota-read";
+import { resolveWebsiteKompisSiteContextForRequest } from "@/lib/website-kompis-site-context";
+
+type PageProps = {
+  searchParams?: Promise<{ site?: string; installId?: string }>;
+};
 
 /** Kompis Web product hub. Feature owner: CUSTOMER APP. */
-export default async function WebsiteKompisHubPage() {
+export default async function WebsiteKompisHubPage({ searchParams }: PageProps) {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
   const t = createTranslator(dict);
@@ -49,10 +55,17 @@ export default async function WebsiteKompisHubPage() {
   const connectionLabels = buildWebsiteKompisConnectionLabels(t);
   const planLabels = buildWebsiteKompisPlanLabels(t);
 
+  const params = (await searchParams) ?? {};
+  const requestedSite = typeof params.site === "string" ? params.site : params.installId;
+
   const supabase = await createClient();
+  const siteContext = await resolveWebsiteKompisSiteContextForRequest(
+    supabase,
+    requestedSite ?? null,
+  );
   const [overview, knowledge, connection, quotaRead] = await Promise.all([
     getWebsiteKompisAnswerFeedbackOverview(supabase, { limit: 1 }),
-    loadWebsiteKompisKnowledgeSummary(supabase),
+    loadWebsiteKompisKnowledgeSummary(supabase, siteContext.selectedInstallId),
     loadWebsiteKompisConnectionSummary(supabase),
     loadWebsiteKompisLicenseQuotaRead(),
   ]);
@@ -152,6 +165,19 @@ export default async function WebsiteKompisHubPage() {
         href: FOUNDATION_NAV_BINDINGS.kompisWebConnection,
       }}
     >
+      <div className="space-y-6">
+      {siteContext.sites.length > 0 ? (
+        <WebsiteKompisSiteScopeNav
+          label={t("customerApp.portalStructure.webHub.siteScopeLabel")}
+          hint={t("customerApp.portalStructure.webHub.siteScopeHint")}
+          basePath={FOUNDATION_NAV_BINDINGS.kompisWebDashboard}
+          sites={siteContext.sites.map((site) => ({
+            installId: site.installId,
+            domain: site.domain,
+          }))}
+          selectedInstallId={siteContext.selectedInstallId}
+        />
+      ) : null}
       <WebsiteKompisDashboardPremium
         knowledgeTitle={knowledgeLabels.dashboardTitle}
         knowledgeDescription={knowledgeLabels.dashboardDescription}
@@ -266,6 +292,7 @@ export default async function WebsiteKompisHubPage() {
         operatorHref={FOUNDATION_NAV_BINDINGS.kompisOperatorPreserved}
         operatorLabel={t("customerApp.portalStructure.webHub.operatorLink")}
       />
+      </div>
     </AppHubShell>
   );
 }
