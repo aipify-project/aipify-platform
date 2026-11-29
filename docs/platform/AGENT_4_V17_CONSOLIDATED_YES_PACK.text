@@ -1,0 +1,82 @@
+AGENT 4 — V17 CONSOLIDATED YES PACK
+Do not apply until the named token is received.
+Production branding foundation already applied under YES_AGENT4_V16_PRODUCTION_BRANDING_FOUNDATION.
+
+================================================================
+ALREADY APPLIED (do not reapply)
+================================================================
+ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK — applied 2026-11-29
+MCP ledgers: 20261129171619, 20261129171636, 20261129171650, 20261129171708
+Canonical: 20261129156000, 20261129155000, 20261129157000, 20261129158000
+V14 branding repair NOT reapplied.
+
+ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+YES_AGENT4_V16_PRODUCTION_BRANDING_FOUNDATION — applied 2026-11-29
+FILE=docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+SHA256=f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+MCP ledger: 20261129174154
+Canonical ledger: 20261129190000 (sales_partner_program_branding_v2_production_foundation_canonical)
+Postflight: writes_enabled=false; branding_rows=0; audit_rows=0; get/upsert RPCs present; no client gate setter.
+Do NOT reapply. Do NOT flip DB gate or app writer with this pack item.
+
+MM Production schema already installed: 20261129002137 / 20261129002438 — do not reapply.
+Attribution 20261129144743 · isolation 20261129144928 — do not reapply.
+
+================================================================
+1) PRODUCTION BRANDING DATABASE GATE ON (separate)
+================================================================
+ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+Action: privileged set writes_enabled=true on sales_partner_branding_write_gate ONLY after authenticated Staging gate-off proof + Production foundation verified.
+Token: YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON
+  (alias accepted: YES_AGENT4_V16_PRODUCTION_BRANDING_DB_GATE_ON)
+Rollback: writes_enabled=false
+Risk: enables Core upsert path for owner/admin + active commercial license only (CSP still denied).
+
+================================================================
+2) APP BRANDING WRITER FLAG (per environment)
+================================================================
+ENV=staging|production — flip SALES_PARTNER_BRANDING_WRITES_ACTIVATED in
+lib/sales-partner-commercial-product/constants.ts only after DB gate proof for that env.
+Token: YES_AGENT4_V17_STAGING_BRANDING_APP_WRITER | YES_AGENT4_V17_PRODUCTION_BRANDING_APP_WRITER
+  (aliases: YES_AGENT4_V16_STAGING_BRANDING_APP_WRITER | YES_AGENT4_V16_PRODUCTION_BRANDING_APP_WRITER)
+Rollback: set constant false + redeploy
+
+================================================================
+3) MARKETING MATERIALS (Production schema already installed — do not reapply)
+================================================================
+Separate tokens — verify ledger first:
+YES_AGENT4_V17_MM_WRITES_ON
+YES_AGENT4_V17_MM_STORAGE_ON
+YES_AGENT4_V17_MM_PUBLIC_EMBED_ON
+YES_AGENT4_V17_POA_ATTRIBUTION_PERSISTENCE_ON
+Risk: public object exposure if embed/storage misconfigured
+Rollback: flags false; revoke public policies
+
+================================================================
+4) EMAIL TRANSPORT
+================================================================
+Stripe owns payment receipts/refunds. Core owns product messages.
+invoice_receipt blocked in Core dispatch (stripe_owned_template).
+Tokens require exact recipient + env:
+YES_AGENT4_V17_EMAIL_STAGING_SEND recipient=<owner_approved>
+YES_AGENT4_V17_EMAIL_PRODUCTION_SEND recipient=<owner_approved>
+Never duplicate invoice_receipt from Core.
+
+================================================================
+5) LEGAL PUBLICATION
+================================================================
+Drafts only until owner/legal approval.
+See docs/legal/AGENT_4_V17_LEGAL_DRAFT_UNRESOLVED_FACTS.text
+Token: YES_AGENT4_V17_LEGAL_PUBLISH (names policies + locales)
+Do not claim Stripe approval. Do not invent VAT/processor/retention/SLA facts.
+
+================================================================
+NOT IN SCOPE / NEVER WITH THIS PACK
+================================================================
+- Staging foundation reapply
+- Production branding foundation reapply
+- #584 merge
+- Kompis public chain edits
+- Synthetic Production writes / auth bypass for E2E
+- Agent 1 Stripe fulfillment / refund / license seed
