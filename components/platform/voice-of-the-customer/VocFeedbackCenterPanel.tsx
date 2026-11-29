@@ -48,6 +48,8 @@ export function VocFeedbackCenterPanel({ labels, backHref }: VocFeedbackCenterPa
   const [filters, setFilters] = useState<FeedbackFilters>({});
   const [draftFilters, setDraftFilters] = useState<FeedbackFilters>({});
   const [selected, setSelected] = useState<FeedbackRow | null>(null);
+  const [replyText, setReplyText] = useState("");
+  const [replyMessage, setReplyMessage] = useState<string | null>(null);
 
   const load = useCallback(async (activeFilters: FeedbackFilters) => {
     setLoading(true);
@@ -64,18 +66,39 @@ export function VocFeedbackCenterPanel({ labels, backHref }: VocFeedbackCenterPa
   const handleAction = useCallback(
     async (payload: Record<string, string>) => {
       setBusyId(payload.feedback_id ?? "busy");
+      setReplyMessage(null);
       try {
         const res = await fetch("/api/voice-of-the-customer/feedback-actions", {
           method: "POST",
+          credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        if (res.ok) await load(filters);
+        const json = (await res.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+          admin_reply_text?: string;
+        };
+        if (!res.ok) {
+          if (payload.action === "reply_customer") {
+            const unavailable =
+              /reply_text|column|unknown action|does not exist/i.test(json.error ?? "");
+            setReplyMessage(
+              unavailable ? labels.actions.replyUnavailable : labels.actions.replyFailed,
+            );
+          }
+          return;
+        }
+        if (payload.action === "reply_customer") {
+          setReplyMessage(labels.actions.replySaved);
+          setReplyText("");
+        }
+        await load(filters);
       } finally {
         setBusyId(null);
       }
     },
-    [filters, load]
+    [filters, load, labels.actions.replyFailed, labels.actions.replySaved, labels.actions.replyUnavailable],
   );
 
   if (loading && !center) {
@@ -261,9 +284,53 @@ export function VocFeedbackCenterPanel({ labels, backHref }: VocFeedbackCenterPa
       </section>
 
       {selected && (
-        <section className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-6">
-          <h3 className="font-semibold text-gray-900">{selected.title}</h3>
-          <p className="mt-2 text-sm text-gray-700">{selected.description}</p>
+        <section className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-6 space-y-4">
+          <div>
+            <h3 className="font-semibold text-gray-900">{selected.title}</h3>
+            <p className="mt-2 text-sm text-gray-700">{selected.description}</p>
+            {selected.admin_reply_text ? (
+              <p className="mt-3 rounded-xl border border-indigo-100 bg-white px-4 py-3 text-sm text-gray-800">
+                <span className="font-medium text-gray-900">{labels.actions.reply}: </span>
+                {selected.admin_reply_text}
+              </p>
+            ) : null}
+          </div>
+          {selected.wants_response ? (
+            <div className="space-y-3">
+              <label className="block text-sm font-medium text-gray-800" htmlFor="voc-admin-reply">
+                {labels.actions.reply}
+              </label>
+              <textarea
+                id="voc-admin-reply"
+                value={replyText}
+                onChange={(e) => setReplyText(e.target.value)}
+                placeholder={labels.actions.replyPlaceholder}
+                rows={4}
+                className="w-full rounded-xl border border-indigo-100 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={busyId === selected.id || replyText.trim().length === 0}
+                  onClick={() =>
+                    void handleAction({
+                      action: "reply_customer",
+                      feedback_id: selected.id,
+                      reply_text: replyText.trim(),
+                    })
+                  }
+                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                >
+                  {busyId === selected.id ? labels.actions.applying : labels.actions.replySend}
+                </button>
+                {replyMessage ? (
+                  <p className="text-sm text-gray-700" role="status">
+                    {replyMessage}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
         </section>
       )}
 

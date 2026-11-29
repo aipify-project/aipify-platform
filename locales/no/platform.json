@@ -6266,7 +6266,13 @@
       "updateStatus": "Oppdater status",
       "linkPhase": "Koble til fase",
       "notify": "Varsle kunde",
-      "applying": "Utfører…"
+      "applying": "Utfører…",
+      "reply": "Svar til kunde",
+      "replyPlaceholder": "Skriv et svar kunden kan se i tilbakemeldingshistorikken…",
+      "replySend": "Lagre svar",
+      "replyUnavailable": "Kundesynlige svar er ikke tilgjengelige i Core ennå. Utkastet ble ikke lagret.",
+      "replyFailed": "Svaret kunne ikke lagres. Prøv igjen.",
+      "replySaved": "Svaret er lagret i kundens historikk."
     },
     "filters": {
       "type": "Tilbakemeldingstype",

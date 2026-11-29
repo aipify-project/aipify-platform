@@ -4676,7 +4676,13 @@
       "updateStatus": "Uppdatera status",
       "linkPhase": "Länka till fas",
       "notify": "Meddela kund",
-      "applying": "Tillämpar…"
+      "applying": "Tillämpar…",
+      "reply": "Svara till kund",
+      "replyPlaceholder": "Skriv ett svar som kunden kan se i feedbackhistoriken…",
+      "replySend": "Spara svar",
+      "replyUnavailable": "Kundsynliga svar är inte tillgängliga i Core ännu. Utkastet sparades inte.",
+      "replyFailed": "Svaret kunde inte sparas. Försök igen.",
+      "replySaved": "Svaret sparades i kundens historik."
     },
     "filters": {
       "type": "Feedbacktyp",

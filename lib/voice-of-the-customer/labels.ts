@@ -117,6 +117,12 @@ export function buildVocFeedbackCenterLabels(t: Translator): VocFeedbackCenterLa
       updateStatus: t(`${p}.actions.updateStatus`),
       linkPhase: t(`${p}.actions.linkPhase`),
       notify: t(`${p}.actions.notify`),
+      reply: t(`${p}.actions.reply`),
+      replyPlaceholder: t(`${p}.actions.replyPlaceholder`),
+      replySend: t(`${p}.actions.replySend`),
+      replyUnavailable: t(`${p}.actions.replyUnavailable`),
+      replyFailed: t(`${p}.actions.replyFailed`),
+      replySaved: t(`${p}.actions.replySaved`),
       applying: t(`${p}.actions.applying`),
     },
     filters: {

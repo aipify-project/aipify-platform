@@ -1,0 +1,40 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V17_YES_PACK
+STATUS: WAITING_OWNER — this assignment is NOT approval to apply.
+
+Already LIVE / do not reapply
+──────────────────────────────────────────────────────────────────
+F1 company_id alignment (Agent 2) SHA256 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+  Production submit_voc_feedback uses _app_resolve_customer_tenant_for_auth — CONFIRMED
+
+Canonical reply path (apply in order; never both V16 + F2)
+──────────────────────────────────────────────────────────────────
+A) Schema — Agent 2 V18-F2
+FILE: docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
+SHA256: 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2
+ENV: Production qbcqoixhrvhnuwphefvw
+SKIP IF: admin_reply_text column already exists
+OWNER YES LINE:
+  YES_V18_F2_VOC_ADMIN_REPLY_TEXT sha256=3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2 env=prod
+
+B) RPC — Agent 3 V17 (reply_customer)
+FILE: docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
+SHA256: b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
+ENV: Production qbcqoixhrvhnuwphefvw
+PREREQ: F1 LIVE; prefer A first (B is column-idempotent)
+EFFECT: _voc273_build_feedback_row returns admin_reply_*; action reply_customer; email OFF
+POST: Platform Save reply persists; APP history shows reply; outbox still suppressed
+ROLLBACK: restore prior record_voc_feedback_action / _voc273_build_feedback_row
+OWNER YES LINE:
+  YES_AGENT3_V17_VOC_REPLY_CUSTOMER_RPC sha256=b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765 env=prod
+
+SUPERSEDED — do not apply
+──────────────────────────────────────────────────────────────────
+docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql
+SHA256 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a
+
+Optional E2E / transport (separate)
+──────────────────────────────────────────────────────────────────
+C) YES_AGENT3_V17_VOC_E2E_ONE_FEEDBACK env=production actors=<authorized APP+Platform> one_feedback=true
+D) YES TCM one authorized thread (existing paid program/membership; no new purchase)
+E) Email transport OFF until exact recipient+env YES
+F) Attachments / service_role revoke — prior packs only after dependency review
