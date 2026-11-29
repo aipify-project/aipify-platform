@@ -2,15 +2,15 @@
 
 Not E2E_VERIFIED · Not COMPLETE · No Production SQL applied · This RESULT is not SQL approval.
 
-## Delivery pin (fill after merge)
+## Delivery pin
 
 | Item | Value |
 | --- | --- |
 | Branch | `agent/app-operational-completion-v16` |
-| PR | _(after open)_ |
-| Merge SHA | _(after merge)_ |
-| Production aipify-platform | _(after READY)_ |
-| Production aipify-platform-iz5z | _(after READY)_ |
+| PR | [#644](https://github.com/aipify-project/aipify-platform/pull/644) MERGED |
+| Merge SHA | `b3647d1aa21d7365059e8c48b55590b6c361f76b` |
+| Production aipify-platform | `dpl_EFKjMnwqXvcSn9Zcgma3Gn8E1tSd` READY · alias `app.aipify.ai` |
+| Production aipify-platform-iz5z | `dpl_JEFHBxJ4cZJzMkkMu6L9tGymmYYz` READY · alias `aipify.ai` |
 
 ## A — Core readiness (read-only)
 
