@@ -47,7 +47,11 @@ const onboarding = buildSalesPartnerOnboardingModel();
 assert.equal(onboarding.licenseActive, false);
 assert.equal(onboarding.emptyReason, "license_not_verified");
 assert.ok(onboarding.steps.length >= 8);
-assert.ok(onboarding.steps.every((s) => s.status !== "completed"));
+assert.ok(
+  onboarding.steps.every((s) =>
+    s.status === "pending" || s.status === "blocked" || s.status === "unavailable",
+  ),
+);
 
 const branding = defaultSalesPartnerWhiteLabel("Example Co", "Partners");
 assert.equal(branding.allowRemoveVendorAttribution, false);

@@ -46,7 +46,8 @@ export function buildSalesPartnerOnboardingModel(): SalesPartnerOnboardingModel 
     if (id === "company_profile" || id === "logo" || id === "program_name" || id === "support_contact") {
       return {
         id,
-        status: branding.writesActivated ? "pending" : "blocked",
+        // Writers remain closed — never invent "completed" without Core truth.
+        status: "blocked" satisfies SalesPartnerOnboardingStepStatus,
         href: SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
       };
     }
