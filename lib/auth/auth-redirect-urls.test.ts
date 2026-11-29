@@ -71,6 +71,20 @@ test("deployed runtime never emits localhost for password reset", () => {
   }
 });
 
+test("preview request host keeps Staging Preview origin", () => {
+  const previewHost =
+    "aipify-platform-git-feat-co-43c45b-unonight-platform-s-projects.vercel.app";
+  assert.equal(
+    resolveAuthAppOrigin({ requestHost: previewHost }),
+    `https://${previewHost}`,
+  );
+  assert.ok(
+    buildAuthCallbackRedirectUrl(AUTH_REDIRECT_PATHS.login, {
+      requestHost: previewHost,
+    }).startsWith(`https://${previewHost}${AUTH_REDIRECT_PATHS.callback}`),
+  );
+});
+
 test("development auth origin prefers NEXT_PUBLIC_APP_URL on localhost", () => {
   if (process.env.NODE_ENV !== "development") return;
 

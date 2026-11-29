@@ -12,7 +12,38 @@ export {
   toBillingCatalogPayload,
 } from "./published-catalog";
 export { resolveCommerceTenantContext } from "./resolve-tenant";
-export { getCommerceSubscriptionChangePolicy } from "./subscription-change-policy";
+export {
+  getCommerceSubscriptionChangePolicy,
+  decideSalesPartnerSubscriptionChange,
+} from "./subscription-change-policy";
+export {
+  decideUpgrade,
+  decideDowngrade,
+  decideCancel,
+  SALES_PARTNER_LEVEL_CAPACITY,
+  SUBSCRIPTION_OPEN_YES_ITEMS,
+} from "./subscription-lifecycle";
+export {
+  retrieveStripePriceProof,
+  retrieveStripeProductProof,
+  evaluateStarterStripeBindingProof,
+  SALES_PARTNER_STARTER_STRIPE_BINDING,
+} from "./stripe-retrieve";
+export { decidePaymentRecovery } from "./payment-recovery";
+export {
+  validatePlatformProductDraft,
+  planPlatformStripeProductBind,
+  resolveCatalogSurfaceActions,
+} from "./platform-product-admin-contract";
+export {
+  DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT,
+  decideDesignPackAddonPublish,
+} from "./design-pack-addon-contract";
+export {
+  prepareCommercialEmailEvent,
+  assertCommercialEmailNotSent,
+} from "./commercial-email-events";
+export { executeSalesPartnerSubscriptionOps } from "./subscription-ops";
 export {
   buildPaymentWebhookPayload,
   extractPlanKeyFromStripeObject,

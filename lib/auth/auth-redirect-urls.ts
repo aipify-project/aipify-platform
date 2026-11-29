@@ -47,6 +47,8 @@ export type ResolveAuthAppOriginOptions = {
 /**
  * Resolve the absolute app origin for auth emails and redirects.
  * Production and deployed runtimes never emit localhost — even if NEXT_PUBLIC_APP_URL is local.
+ * Preview / Staging hosts (e.g. *.vercel.app) keep the live request origin so confirmation
+ * emails land on the same deployment that started signup.
  */
 export function resolveAuthAppOrigin(options: ResolveAuthAppOriginOptions = {}): string {
   const requestHost = options.requestHost ?? null;
@@ -58,6 +60,10 @@ export function resolveAuthAppOrigin(options: ResolveAuthAppOriginOptions = {}):
     }
     if (isMarketingApexHost(requestHost) && !isLocalDevHost(requestHost)) {
       return PRODUCTION_APP_ORIGIN;
+    }
+    if (!isLocalDevHost(requestHost)) {
+      const protocol = normalizedRequestHost.endsWith(".localhost") ? "http" : "https";
+      return normalizeOrigin(`${protocol}://${requestHost}`);
     }
   }
 
@@ -71,14 +77,6 @@ export function resolveAuthAppOrigin(options: ResolveAuthAppOriginOptions = {}):
   }
 
   if (isDeployedRuntime()) {
-    return PRODUCTION_APP_ORIGIN;
-  }
-
-  if (!isLocalDevHost(requestHost)) {
-    if (requestHost) {
-      const protocol = normalizedRequestHost.endsWith(".localhost") ? "http" : "https";
-      return normalizeOrigin(`${protocol}://${requestHost}`);
-    }
     return PRODUCTION_APP_ORIGIN;
   }
 
@@ -129,12 +127,27 @@ export function readRequestHostFromHeaders(headerStore: Headers): string | null 
 }
 
 /**
- * Client-side auth origin — mirrors server rules at build time.
- * Production bundles always emit https://app.aipify.ai (not window.location.origin).
+ * Client-side auth origin for signup / magic-link emailRedirectTo.
+ * - Local development: window origin
+ * - Preview / Staging hosts: window origin (must match Supabase allow list)
+ * - Customer portal / marketing apex: canonical app.aipify.ai
  */
 export function getClientAuthAppOrigin(): string {
-  if (process.env.NODE_ENV === "development" && typeof window !== "undefined") {
-    return normalizeOrigin(window.location.origin);
+  if (typeof window !== "undefined") {
+    const host = window.location.host;
+    const origin = normalizeOrigin(window.location.origin);
+
+    if (process.env.NODE_ENV === "development" && isLocalDevHost(host)) {
+      return origin;
+    }
+
+    if (isCustomerPortalHost(host) || isMarketingApexHost(host)) {
+      return PRODUCTION_APP_ORIGIN;
+    }
+
+    if (!isLocalDevHost(host)) {
+      return origin;
+    }
   }
 
   return PRODUCTION_APP_ORIGIN;

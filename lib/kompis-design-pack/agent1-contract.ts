@@ -22,11 +22,16 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
     "Entitlement DTO includes design_pack when paid",
     "loadSubscriptionProductReads / APP catalog marks entitlementActive",
     "purchaseCtaAllowed remains false until live checkout YES",
+    "Variant/interval/commission contracts via Agent 1 Core (not Agent 2 UI)",
   ],
   forbiddenFromAgent2: [
     "Stripe price create",
     "Hardcoded 249 NOK in UI",
     "Manual license activation",
     "Checkout CTA while purchaseCtaAllowed=false",
+    "Seed design_pack Stripe price/product before YES_DESIGN_PACK_OWNER_PRICE",
   ],
+  openYesId: "YES_DESIGN_PACK_OWNER_PRICE",
+  /** See lib/app-commerce/design-pack-addon-contract.ts */
+  addonContractPath: "lib/app-commerce/design-pack-addon-contract.ts",
 } as const;
