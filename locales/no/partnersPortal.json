@@ -880,7 +880,9 @@
         "trustNote": "Deltakelse er alltid frivillig. Vi bruker tilbakemeldinger kun for å forbedre Aipify — aldri til reklame eller videresalg.",
         "transparencyNote": "Informasjon du deler her samles inn for å forbedre Aipify-produkter og -tjenester.",
         "trustStatementLink": "Retningslinjer for kundetilbakemelding og produktforbedring",
-        "trustStatementLinkAria": "Åpne retningslinjer for kundetilbakemelding og produktforbedring i ny fane"
+        "trustStatementLinkAria": "Åpne retningslinjer for kundetilbakemelding og produktforbedring i ny fane",
+        "submitError": "Tilbakemeldingen kunne ikke lagres akkurat nå. Teksten din er fortsatt her — prøv igjen om litt.",
+        "submitRetryHint": "Hvis dette fortsetter, kontakt Aipify Support fra arbeidsområdet."
       },
       "settingsMenu": "Hjelp og innstillinger",
       "unread": "Ulest",

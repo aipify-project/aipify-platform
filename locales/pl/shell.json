@@ -207,7 +207,10 @@
     },
     "trustNote": "Participation is always voluntary. We use feedback only to improve Aipify — never for advertising or resale.",
     "transparencyNote": "Information you share here is collected to improve Aipify products and services.",
-    "trustStatementLink": "Customer Feedback & Product Improvement Policy"
+    "trustStatementLink": "Customer Feedback & Product Improvement Policy",
+    "submitError": "Nie udało się teraz zapisać opinii. Twój tekst nadal tu jest — spróbuj ponownie za chwilę.",
+    "submitRetryHint": "Jeśli problem się utrzymuje, skontaktuj się z pomocą Aipify z obszaru roboczego.",
+    "trustStatementLinkAria": "Otwórz zasady opinii klientów i ulepszania produktu w nowej karcie"
   },
   "notificationCenter": {
     "title": "Powiadomienia",

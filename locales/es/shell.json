@@ -220,7 +220,10 @@
     },
     "trustNote": "Participation is always voluntary. We use feedback only to improve Aipify — never for advertising or resale.",
     "transparencyNote": "Information you share here is collected to improve Aipify products and services.",
-    "trustStatementLink": "Customer Feedback & Product Improvement Policy"
+    "trustStatementLink": "Customer Feedback & Product Improvement Policy",
+    "submitError": "No se pudo guardar tu comentario ahora. El texto sigue aquí: inténtalo de nuevo en un momento.",
+    "submitRetryHint": "Si continúa, contacta con el soporte de Aipify desde el espacio de trabajo.",
+    "trustStatementLinkAria": "Abrir la política de comentarios de clientes y mejora del producto en una pestaña nueva"
   },
   "notificationCenter": {
     "title": "Notificaciones",

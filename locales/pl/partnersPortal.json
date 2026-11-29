@@ -756,7 +756,9 @@
         "trustNote": "Udział jest zawsze dobrowolny. Wykorzystujemy opinie wyłącznie do ulepszania Aipify — nigdy do celów reklamowych ani odsprzedaży.",
         "transparencyNote": "Informacje przekazane tutaj są zbierane w celu ulepszania produktów i usług Aipify.",
         "trustStatementLink": "Zasady opinii klientów i ulepszania produktu",
-        "trustStatementLinkAria": "Otwórz zasady opinii klientów i ulepszania produktu w nowej karcie"
+        "trustStatementLinkAria": "Otwórz zasady opinii klientów i ulepszania produktu w nowej karcie",
+        "submitError": "Nie udało się teraz zapisać opinii. Twój tekst nadal tu jest — spróbuj ponownie za chwilę.",
+        "submitRetryHint": "Jeśli problem się utrzymuje, skontaktuj się z pomocą Aipify z obszaru roboczego."
       },
       "settingsMenu": "Pomoc i ustawienia",
       "unread": "Nieprzeczytane",

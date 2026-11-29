@@ -58,6 +58,8 @@ export function buildPartnersPortalTopbarLabels(t: Translator): PartnersPortalTo
       includeContext: t(`${f}.includeContext`),
       submit: t(`${f}.submit`),
       submitting: t(`${f}.submitting`),
+      submitError: t(`${f}.submitError`),
+      submitRetryHint: t(`${f}.submitRetryHint`),
       acknowledgementTitle: t(`${f}.acknowledgementTitle`),
       acknowledgementBody: t(`${f}.acknowledgementBody`),
       historyTitle: t(`${f}.historyTitle`),

@@ -171,6 +171,8 @@ export type VocWidgetLabels = {
   includeContext: string;
   submit: string;
   submitting: string;
+  submitError: string;
+  submitRetryHint: string;
   acknowledgementTitle: string;
   acknowledgementBody: string;
   historyTitle: string;

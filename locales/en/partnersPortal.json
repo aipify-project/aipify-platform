@@ -880,7 +880,9 @@
         "trustNote": "Participation is always voluntary. We use feedback only to improve Aipify — never for advertising or resale.",
         "transparencyNote": "Information you share here is collected to improve Aipify products and services.",
         "trustStatementLink": "Customer Feedback & Product Improvement Policy",
-        "trustStatementLinkAria": "Open the Customer Feedback & Product Improvement Policy in a new tab"
+        "trustStatementLinkAria": "Open the Customer Feedback & Product Improvement Policy in a new tab",
+        "submitError": "Your feedback could not be saved right now. Your text is still here — please try again in a moment.",
+        "submitRetryHint": "If this continues, contact Aipify Support from your workspace."
       },
       "settingsMenu": "Help & settings",
       "unread": "Unread",

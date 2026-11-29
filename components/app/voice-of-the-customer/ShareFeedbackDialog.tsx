@@ -37,6 +37,25 @@ function StatusPill({ label, className }: { label: string; className: string }) 
   );
 }
 
+function sanitizePath(pathname: string): string {
+  const pathOnly = pathname.split("?")[0]?.split("#")[0] ?? "";
+  return pathOnly.startsWith("/") ? pathOnly.slice(0, 500) : "";
+}
+
+function formatSubmittedAt(iso: string, localeHint: string): string {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat(localeHint || undefined, {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(date);
+  } catch {
+    return date.toISOString();
+  }
+}
+
 export function ShareFeedbackDialog({
   labels,
   open,
@@ -49,14 +68,16 @@ export function ShareFeedbackDialog({
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const submitLockRef = useRef(false);
   const [mounted, setMounted] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [history, setHistory] = useState<FeedbackRow[]>([]);
+  const [historyError, setHistoryError] = useState(false);
   const [form, setForm] = useState({
-    feedback_type: "general_feedback",
+    feedback_type: "bug_report",
     title: "",
     description: "",
     priority: "medium",
@@ -64,11 +85,22 @@ export function ShareFeedbackDialog({
     include_context: true,
   });
 
+  const errorCopy = failureMessage || labels.submitError;
+
   const loadHistory = useCallback(async () => {
-    const res = await fetch("/api/voice-of-the-customer/history");
-    if (res.ok) {
+    setHistoryError(false);
+    try {
+      const res = await fetch("/api/voice-of-the-customer/history");
+      if (!res.ok) {
+        setHistoryError(true);
+        setHistory([]);
+        return;
+      }
       const parsed = parseCustomerFeedbackHistory(await res.json());
       setHistory(parsed.items);
+    } catch {
+      setHistoryError(true);
+      setHistory([]);
     }
   }, []);
 
@@ -85,6 +117,8 @@ export function ShareFeedbackDialog({
       setSubmitted(false);
       setShowHistory(false);
       setFailed(false);
+      setHistoryError(false);
+      submitLockRef.current = false;
     }
   }, [open]);
 
@@ -94,7 +128,6 @@ export function ShareFeedbackDialog({
     const previouslyFocused =
       returnFocusRef?.current ?? (document.activeElement as HTMLElement | null);
 
-    // Defer focus so portal content is painted (Safari).
     const focusTimer = window.setTimeout(() => {
       closeRef.current?.focus();
     }, 0);
@@ -143,29 +176,54 @@ export function ShareFeedbackDialog({
     };
   }, [open, onClose, returnFocusRef]);
 
+  const canSubmit =
+    form.title.trim().length > 0 && form.description.trim().length > 0 && !busy;
+
   const handleSubmit = async () => {
-    if (!form.title.trim()) return;
+    if (!canSubmit || submitLockRef.current) return;
+    submitLockRef.current = true;
     setBusy(true);
     setFailed(false);
     try {
-      const context =
+      const path =
         form.include_context && typeof window !== "undefined"
-          ? {
-              page_url: pageContext ?? window.location.pathname,
-              browser_info: navigator.userAgent.slice(0, 200),
-              device_type: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
-            }
-          : {};
+          ? sanitizePath(pageContext ?? window.location.pathname)
+          : "";
+
+      const context = form.include_context
+        ? {
+            page_url: path,
+            browser_info: navigator.userAgent.slice(0, 200),
+            device_type: /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop",
+          }
+        : {};
 
       const res = await fetch("/api/voice-of-the-customer/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, ...context }),
+        body: JSON.stringify({
+          feedback_type: form.feedback_type,
+          title: form.title.trim(),
+          description: form.description.trim(),
+          priority: form.priority,
+          wants_response: form.wants_response,
+          include_context: form.include_context,
+          ...context,
+        }),
       });
-      if (res.ok) {
+
+      let payload: { ok?: boolean } | null = null;
+      try {
+        payload = (await res.json()) as { ok?: boolean };
+      } catch {
+        payload = null;
+      }
+
+      // Success only after confirmed Core persistence.
+      if (res.ok && payload?.ok === true) {
         setSubmitted(true);
         setForm({
-          feedback_type: "general_feedback",
+          feedback_type: "bug_report",
           title: "",
           description: "",
           priority: "medium",
@@ -179,10 +237,14 @@ export function ShareFeedbackDialog({
       setFailed(true);
     } finally {
       setBusy(false);
+      submitLockRef.current = false;
     }
   };
 
   if (!open || !mounted) return null;
+
+  const localeHint =
+    typeof document !== "undefined" ? document.documentElement.lang || "en" : "en";
 
   return createPortal(
     <div
@@ -238,7 +300,9 @@ export function ShareFeedbackDialog({
               setSubmitted(false);
             }}
             className={`rounded-full px-3 py-1 text-xs font-medium ${
-              !showHistory ? "bg-indigo-100 text-indigo-800" : "bg-gray-100 text-gray-700"
+              !showHistory
+                ? "bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500"
+                : "bg-gray-100 text-gray-700"
             }`}
           >
             {labels.submit}
@@ -250,7 +314,9 @@ export function ShareFeedbackDialog({
               setSubmitted(false);
             }}
             className={`rounded-full px-3 py-1 text-xs font-medium ${
-              showHistory ? "bg-indigo-100 text-indigo-800" : "bg-gray-100 text-gray-700"
+              showHistory
+                ? "bg-emerald-50 text-emerald-900 ring-2 ring-emerald-500"
+                : "bg-gray-100 text-gray-700"
             }`}
           >
             {labels.historyTitle}
@@ -264,7 +330,11 @@ export function ShareFeedbackDialog({
           </div>
         ) : showHistory ? (
           <ul className="mt-4 space-y-3">
-            {history.length === 0 ? (
+            {historyError ? (
+              <li role="alert" className="text-sm text-amber-900">
+                {errorCopy}
+              </li>
+            ) : history.length === 0 ? (
               <li className="text-sm text-gray-500">{labels.historyEmpty}</li>
             ) : (
               history.map((item) => (
@@ -278,6 +348,9 @@ export function ShareFeedbackDialog({
                   </div>
                   <p className="mt-1 text-xs text-gray-500">
                     {labels.feedbackTypes[item.feedback_type]}
+                    {item.submitted_at
+                      ? ` · ${formatSubmittedAt(item.submitted_at, localeHint)}`
+                      : null}
                   </p>
                 </li>
               ))
@@ -305,6 +378,7 @@ export function ShareFeedbackDialog({
                 className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
                 value={form.title}
                 onChange={(e) => setForm((prev) => ({ ...prev, title: e.target.value }))}
+                required
               />
             </label>
             <label className="block text-sm">
@@ -313,6 +387,7 @@ export function ShareFeedbackDialog({
                 className="mt-1 min-h-24 w-full rounded-lg border border-gray-200 px-3 py-2"
                 value={form.description}
                 onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
+                required
               />
             </label>
             <label className="block text-sm">
@@ -358,17 +433,18 @@ export function ShareFeedbackDialog({
               />
               {labels.includeContext}
             </label>
-            {failed && failureMessage ? (
+            {failed ? (
               <p
                 role="alert"
                 className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"
               >
-                {failureMessage}
+                {errorCopy}
+                {labels.submitRetryHint ? ` ${labels.submitRetryHint}` : null}
               </p>
             ) : null}
             <button
               type="button"
-              disabled={busy || !form.title.trim()}
+              disabled={!canSubmit}
               onClick={() => void handleSubmit()}
               className="sticky bottom-0 w-full rounded-lg bg-[image:var(--app-primary-gradient,linear-gradient(135deg,#7357e8,#5577f2))] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] disabled:opacity-50"
             >
