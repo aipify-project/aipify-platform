@@ -5,7 +5,7 @@
  */
 
 import { NextResponse } from "next/server";
-import { isAppCommerceTestCheckoutEnabled } from "@/lib/app-commerce/checkout-policy";
+import { isAppCommerceCheckoutEnabled } from "@/lib/app-commerce/checkout-policy";
 import {
   evaluateStarterStripeBindingProof,
   retrieveStripePriceProof,
@@ -30,7 +30,7 @@ export async function GET() {
       { status: 403 },
     );
   }
-  if (!isAppCommerceTestCheckoutEnabled()) {
+  if (!isAppCommerceCheckoutEnabled()) {
     return NextResponse.json(
       {
         ok: false,
