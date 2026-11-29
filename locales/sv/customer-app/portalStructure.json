@@ -692,11 +692,11 @@
       },
       "kcLinks": {
         "setupGuide": "Integrationsguide",
-        "setupGuideHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq",
+        "setupGuideHref": "/app/support/knowledge",
         "faq": "Integrations-FAQ",
-        "faqHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq",
+        "faqHref": "/app/support/knowledge",
         "findApiKey": "Var hittar jag anslutningsnyckeln",
-        "findApiKeyHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq#where-do-i-find-my-api-key"
+        "findApiKeyHref": "/app/support/knowledge"
       },
       "companionPrompts": {
         "whereFindKey": "Var hittar jag anslutningsnyckeln för denna integration?",
@@ -912,7 +912,7 @@
           "findKey": "Help finding my key",
           "contactSupport": "Contact support"
         },
-        "findKeyHref": "/app/support/knowledge/aipify/integration-setup/faq/integration-setup-faq#where-do-i-find-my-api-key",
+        "findKeyHref": "/app/support/knowledge",
         "contactSupportHref": "/app/support/contact",
         "unauthorized": {
           "title": "The connection key was not accepted",

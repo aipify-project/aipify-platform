@@ -374,7 +374,7 @@
     "cancelInviteConfirm": "Avbryta den här väntande inbjudan? Installationslänken fungerar inte längre.",
     "restore": "Återställ åtkomst",
     "restoreConfirm": "Återställa den här personens åtkomst för organisationen?",
-    "restoreBlocked": "Återställning är inte tillgänglig förrän Core-återställning har tillämpats. Åtkomsten förblir avstängd.",
+    "restoreBlocked": "Återställning kunde inte slutföras just nu. Åtkomsten förblir avstängd.",
     "inviteExpires": "Upphör"
   },
   "learning": {

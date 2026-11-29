@@ -495,7 +495,7 @@
     "cancelInviteConfirm": "¿Cancelar esta invitación pendiente? El enlace de configuración dejará de funcionar.",
     "restore": "Restaurar acceso",
     "restoreConfirm": "¿Restaurar el acceso de esta persona en la organización?",
-    "restoreBlocked": "La restauración no está disponible hasta que se aplique Core. El acceso permanece suspendido.",
+    "restoreBlocked": "No se pudo completar la restauración ahora. El acceso permanece suspendido.",
     "inviteExpires": "Caduca"
   }
 }

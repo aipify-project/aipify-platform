@@ -374,7 +374,7 @@
     "cancelInviteConfirm": "Annullere denne ventende invitation? Opsætningslinket virker ikke længere.",
     "restore": "Gendan adgang",
     "restoreConfirm": "Gendanne denne persons adgang for organisationen?",
-    "restoreBlocked": "Gendannelse er ikke tilgængelig, før Core-gendannelse er anvendt. Adgangen forbliver suspenderet.",
+    "restoreBlocked": "Gendannelse kunne ikke fuldføres lige nu. Adgangen forbliver suspenderet.",
     "inviteExpires": "Udløber"
   },
   "learning": {

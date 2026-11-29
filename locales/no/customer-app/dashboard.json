@@ -374,7 +374,7 @@
     "cancelInviteConfirm": "Avbryte denne ventende invitasjonen? Oppsettslenken vil ikke lenger fungere.",
     "restore": "Gjenopprett tilgang",
     "restoreConfirm": "Gjenopprette tilgangen for denne personen i organisasjonen?",
-    "restoreBlocked": "Gjenoppretting er ikke tilgjengelig før Core-gjenoppretting er lagt inn. Tilgangen forblir suspendert.",
+    "restoreBlocked": "Gjenoppretting kunne ikke fullføres akkurat nå. Tilgangen forblir suspendert.",
     "inviteExpires": "Utløper"
   },
   "learning": {

@@ -374,7 +374,7 @@
     "cancelInviteConfirm": "Cancel this pending invitation? The setup link will no longer work.",
     "restore": "Restore access",
     "restoreConfirm": "Restore this person’s access for this organization?",
-    "restoreBlocked": "Restore is not available until Core restore is applied. Access remains suspended.",
+    "restoreBlocked": "Restore could not be completed right now. Access remains suspended.",
     "inviteExpires": "Expires"
   },
   "learning": {

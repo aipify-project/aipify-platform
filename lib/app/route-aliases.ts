@@ -5,7 +5,7 @@
 export const APP_ROUTE_ALIASES: Record<string, string> = {
   "/app/pause-reflection-protocol": "/app/wisdom-intervention-protocol",
   "/app/settings/security": "/app/security",
-  "/app/support": "/app/support/history",
+  "/app/support": "/app/support/requests",
 };
 
 export function resolveAppHref(canonicalHref: string): string {

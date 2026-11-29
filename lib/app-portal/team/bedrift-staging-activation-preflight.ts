@@ -108,7 +108,7 @@ export function decideBedriftStagingApply(present: {
   };
 }
 
-/** Ledger snapshot from V14 read-only inspect (auedugihkduoaikfusqe). */
+/** Ledger snapshot from V14 read-only inspect (auedugihkduoaikfusqe) — pre-apply. */
 export const BEDRIFT_STAGING_INSPECT_V14 = {
   project: BEDRIFT_STAGING_PROJECT_REF,
   yes_token_present: false,
@@ -135,6 +135,36 @@ export const BEDRIFT_STAGING_INSPECT_V14 = {
     customer_domains: true,
     appearance_settings: true,
     appearance_published: false,
+    visitor_faq_exact_one: true,
+  },
+} as const;
+
+/**
+ * Post-apply ledger after YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4 on Staging
+ * (files 1–5 + PUBLIC/anon revoke postflight). Production unchanged.
+ */
+export const BEDRIFT_STAGING_INSPECT_V15_POST_APPLY = {
+  project: BEDRIFT_STAGING_PROJECT_REF,
+  yes_ref: V14_STAGING_SQL_TOKEN,
+  present: {
+    get_customer_team_center: true,
+    has_organization_permission: true,
+    _app_is_non_production_identity: true,
+    _presence_tenant_for_auth: true,
+    team_invitations: true,
+    organization_audit_logs: true,
+    organization_users: true,
+    users: true,
+    customers: true,
+    _irp_require_permission: true,
+    _mta_require_organization: true,
+    _irp_log_identity_event: true,
+    suspend_organization_user: true,
+    update_organization_user_role: true,
+    restore_organization_user: true,
+    appearance_settings: true,
+    appearance_published: true,
+    anon_execute_team_rpcs: false,
     visitor_faq_exact_one: true,
   },
 } as const;
