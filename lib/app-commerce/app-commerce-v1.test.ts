@@ -497,6 +497,21 @@ async function main() {
   assert.match(yesPack, /YES_STRIPE_LIVE_EVENT_RESEND_EXISTING_PAYMENT/);
   assert.match(yesPack, /YES_PROD_SQL_ACTIVATE_REPLAY\nNOT_REQUIRED/);
 
+  const destinationLib = readFileSync(
+    join(process.cwd(), "lib/app-commerce/stripe-live-webhook-destination.ts"),
+    "utf8"
+  );
+  assert.match(destinationLib, /https:\/\/app\.aipify\.ai\/api\/webhooks\/stripe/);
+  assert.match(destinationLib, /checkout\.session\.completed/);
+  assert.match(destinationLib, /invoice\.payment_succeeded/);
+
+  const destinationRoute = readFileSync(
+    join(process.cwd(), "app/api/platform/stripe-live-webhook-destination/route.ts"),
+    "utf8"
+  );
+  assert.match(destinationRoute, /YES_STRIPE_LIVE_WEBHOOK_DESTINATION/);
+  assert.match(destinationRoute, /ensureAipifyStripeLiveWebhookDestination/);
+
   console.log("app-commerce-v1.test.ts: ok", { sqlSha256: sha });
 }
 
