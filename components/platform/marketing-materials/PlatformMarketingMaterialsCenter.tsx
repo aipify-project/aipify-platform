@@ -40,6 +40,22 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [coreCounts, setCoreCounts] = useState<{
+    banners: number;
+    links: number;
+    files: number;
+    emails: number;
+  } | null>(null);
+  const [categories, setCategories] = useState<Array<{ key: string; title: string; active: boolean }>>(
+    [],
+  );
+  const [draftTitle, setDraftTitle] = useState("");
+  const [draftKey, setDraftKey] = useState("");
+  const [draftCategory, setDraftCategory] = useState("links");
+  const [draftAsset, setDraftAsset] = useState("https://");
+  const [draftType, setDraftType] = useState<MarketingMaterialType>("link");
+  const [categoryKey, setCategoryKey] = useState("");
+  const [categoryTitle, setCategoryTitle] = useState("");
   const writersOn = isMarketingMaterialsWritesActivated();
   const storageOn = isMarketingMaterialsStorageActivated();
 
@@ -58,6 +74,10 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
         backend_ready?: boolean;
         materials?: unknown[];
         rows?: unknown[];
+        overview?: {
+          found?: boolean;
+          counts?: { banners?: number; links?: number; files?: number; emails?: number };
+        };
       } | null;
       if (!res.ok || !body?.found) {
         setPhase("error");
@@ -65,6 +85,17 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
         return;
       }
       setMaterials(parseMarketingMaterialList(body.materials ?? body.rows ?? []));
+      const c = body.overview?.counts;
+      if (body.overview?.found && c) {
+        setCoreCounts({
+          banners: Number(c.banners) || 0,
+          links: Number(c.links) || 0,
+          files: Number(c.files) || 0,
+          emails: Number(c.emails) || 0,
+        });
+      } else {
+        setCoreCounts(null);
+      }
       setPhase("ready");
     } catch {
       setPhase("error");
@@ -72,18 +103,55 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
     }
   }
 
+  async function loadCategories() {
+    try {
+      const res = await fetch("/api/platform/sellers/materials/categories", { cache: "no-store" });
+      const body = (await res.json().catch(() => null)) as {
+        found?: boolean;
+        categories?: Array<{ key?: string; title?: string; active?: boolean }>;
+      } | null;
+      if (!res.ok || !body?.found || !Array.isArray(body.categories)) {
+        setCategories([]);
+        return;
+      }
+      setCategories(
+        body.categories
+          .map((row) => ({
+            key: String(row.key ?? ""),
+            title: String(row.title ?? ""),
+            active: row.active !== false,
+          }))
+          .filter((row) => row.key && row.title),
+      );
+    } catch {
+      setCategories([]);
+    }
+  }
+
   useEffect(() => {
     void load();
+    void loadCategories();
   }, []);
 
-  const overview = useMemo(
-    () =>
-      buildOverviewFromMaterials({
-        materials,
-        backendReady: phase === "ready",
-      }),
-    [materials, phase],
-  );
+  const overview = useMemo(() => {
+    const built = buildOverviewFromMaterials({
+      materials,
+      backendReady: phase === "ready",
+    });
+    if (coreCounts) {
+      return {
+        ...built,
+        counts: {
+          banners: coreCounts.banners,
+          links: coreCounts.links,
+          files: coreCounts.files,
+          emails: coreCounts.emails,
+          measured: true,
+        },
+      };
+    }
+    return built;
+  }, [materials, phase, coreCounts]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -118,6 +186,86 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
         setNotice(labels.gates.writesOffBody);
       } else {
         await load();
+      }
+    } catch {
+      setNotice(labels.gates.writesOffBody);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveDraft() {
+    if (!writersOn) {
+      setNotice(labels.gates.writesOffBody);
+      return;
+    }
+    const materialKey = draftKey.trim();
+    const title = draftTitle.trim();
+    const category = draftCategory.trim() || draftType;
+    const assetPath = draftAsset.trim();
+    if (!materialKey || !title || !assetPath) {
+      setNotice(labels.gates.writesOffBody);
+      return;
+    }
+    setBusy(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/platform/sellers/materials", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "upsert",
+          material_key: materialKey,
+          category,
+          title,
+          asset_path: assetPath,
+          product_keys: [],
+          locales: [locale],
+          mime_hint:
+            draftType === "banner"
+              ? "image/png"
+              : draftType === "file"
+                ? "application/pdf"
+                : draftType === "email"
+                  ? "text/plain"
+                  : "text/uri-list",
+        }),
+      });
+      if (!res.ok) {
+        setNotice(labels.gates.writesOffBody);
+      } else {
+        setDraftTitle("");
+        setDraftKey("");
+        await load();
+      }
+    } catch {
+      setNotice(labels.gates.writesOffBody);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveCategory() {
+    if (!writersOn) {
+      setNotice(labels.gates.writesOffBody);
+      return;
+    }
+    const key = categoryKey.trim();
+    const title = categoryTitle.trim();
+    if (!key || !title) return;
+    setBusy(true);
+    try {
+      const res = await fetch("/api/platform/sellers/materials/categories", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category_key: key, title, active: true }),
+      });
+      if (res.ok) {
+        setCategoryKey("");
+        setCategoryTitle("");
+        await loadCategories();
+      } else {
+        setNotice(labels.gates.writesOffBody);
       }
     } catch {
       setNotice(labels.gates.writesOffBody);
@@ -294,14 +442,144 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
             </div>
           ) : null}
 
-          {tab === "categories" || tab === "settings" ? (
+          {tab === "links" || tab === "emails" || tab === "files" ? (
             <article className={AppLayoutClasses.card}>
               <h2 className="font-semibold">
-                {tab === "categories" ? labels.platformTabs.categories : labels.platformTabs.settings}
+                {draftType === "email"
+                  ? labels.actions.createEmail
+                  : draftType === "file"
+                    ? labels.actions.upload
+                    : labels.actions.createLink}
               </h2>
-              <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-                {writersOn ? labels.platformSubtitle : labels.gates.writesOffBody}
-              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-2">
+                <label className="text-sm">
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.types[draftType]}</span>
+                  <select
+                    className="mt-1 w-full rounded-xl border px-3 py-2"
+                    value={draftType}
+                    disabled={!writersOn}
+                    onChange={(e) => {
+                      const next = e.target.value as MarketingMaterialType;
+                      setDraftType(next);
+                      setDraftCategory(next === "link" ? "links" : next === "email" ? "email_templates" : "files");
+                    }}
+                  >
+                    <option value="link">{labels.types.link}</option>
+                    <option value="file">{labels.types.file}</option>
+                    <option value="email">{labels.types.email}</option>
+                    <option value="banner">{labels.types.banner}</option>
+                  </select>
+                </label>
+                <label className="text-sm">
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.filters.category}</span>
+                  <input
+                    className="mt-1 w-full rounded-xl border px-3 py-2"
+                    value={draftCategory}
+                    disabled={!writersOn}
+                    onChange={(e) => setDraftCategory(e.target.value)}
+                  />
+                </label>
+                <label className="text-sm">
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.filters.search}</span>
+                  <input
+                    className="mt-1 w-full rounded-xl border px-3 py-2"
+                    value={draftKey}
+                    disabled={!writersOn}
+                    onChange={(e) => setDraftKey(e.target.value)}
+                    aria-label={labels.filters.search}
+                  />
+                </label>
+                <label className="text-sm">
+                  <span className="text-[color:var(--aipify-text-secondary)]">{labels.types[draftType]}</span>
+                  <input
+                    className="mt-1 w-full rounded-xl border px-3 py-2"
+                    value={draftTitle}
+                    disabled={!writersOn}
+                    onChange={(e) => setDraftTitle(e.target.value)}
+                    aria-label={labels.types[draftType]}
+                  />
+                </label>
+                <label className="text-sm md:col-span-2">
+                  <span className="text-[color:var(--aipify-text-secondary)]">
+                    {draftType === "link" ? labels.actions.copyLink : labels.actions.upload}
+                  </span>
+                  <input
+                    className="mt-1 w-full rounded-xl border px-3 py-2"
+                    value={draftAsset}
+                    disabled={!writersOn}
+                    onChange={(e) => setDraftAsset(e.target.value)}
+                    placeholder={draftType === "link" ? "https://" : "marketing/..."}
+                  />
+                </label>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={!writersOn || busy}
+                  onClick={() => void saveDraft()}
+                  className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                >
+                  {labels.actions.saveDraft}
+                </button>
+              </div>
+            </article>
+          ) : null}
+
+          {tab === "categories" ? (
+            <article className={AppLayoutClasses.card}>
+              <h2 className="font-semibold">{labels.platformTabs.categories}</h2>
+              {!writersOn ? (
+                <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+                  {labels.gates.writesOffBody}
+                </p>
+              ) : (
+                <div className="mt-3 grid gap-3 md:grid-cols-3">
+                  <input
+                    className="rounded-xl border px-3 py-2 text-sm"
+                    placeholder="key"
+                    value={categoryKey}
+                    onChange={(e) => setCategoryKey(e.target.value)}
+                  />
+                  <input
+                    className="rounded-xl border px-3 py-2 text-sm"
+                    placeholder="title"
+                    value={categoryTitle}
+                    onChange={(e) => setCategoryTitle(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => void saveCategory()}
+                    className="rounded-xl border px-3 py-2 text-sm font-semibold disabled:opacity-50"
+                  >
+                    {labels.actions.saveDraft}
+                  </button>
+                </div>
+              )}
+              <ul className="mt-4 space-y-2 text-sm">
+                {categories.length === 0 ? (
+                  <li className="text-[color:var(--aipify-text-secondary)]">{labels.empty.body}</li>
+                ) : (
+                  categories.map((cat) => (
+                    <li key={cat.key} className="flex justify-between border-b border-[color:var(--aipify-border)] py-2">
+                      <span className="font-medium">{cat.title}</span>
+                      <span className="text-[color:var(--aipify-text-muted)]">{cat.key}</span>
+                    </li>
+                  ))
+                )}
+              </ul>
+            </article>
+          ) : null}
+
+          {tab === "settings" ? (
+            <article className={AppLayoutClasses.card}>
+              <h2 className="font-semibold">{labels.platformTabs.settings}</h2>
+              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
+                <li>{writersOn ? labels.actions.publish : labels.gates.writesOffTitle}</li>
+                <li>{storageOn ? labels.actions.upload : labels.gates.storageOffTitle}</li>
+                <li>{labels.gates.storageOffBody}</li>
+                <li>{labels.empty.body}</li>
+              </ul>
             </article>
           ) : null}
 

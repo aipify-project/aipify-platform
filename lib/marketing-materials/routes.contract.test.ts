@@ -31,6 +31,18 @@ assert.match(
   /createSignedUrl/,
 );
 assert.match(
+  read("app/api/platform/sellers/materials/categories/route.ts"),
+  /mm_upsert_category/,
+);
+assert.match(
+  read("app/api/certified-sales-partner/materials/favorites/route.ts"),
+  /mm_toggle_favorite/,
+);
+assert.match(
+  read("app/api/certified-sales-partner/materials/route.ts"),
+  /personal_sales_link/,
+);
+assert.match(
   read("components/sales-partner/marketing-materials/SellerMarketingMaterialsCenter.tsx"),
   /\/api\/certified-sales-partner\/materials/,
 );

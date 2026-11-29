@@ -1,6 +1,6 @@
 /**
- * Marketing Materials activation gates — Staging-only owner YES (V3).
- * Production Core remains fail-closed until separate Production YES.
+ * Marketing Materials activation gates — Staging owner YES (V3/V4).
+ * Production Core remains fail-closed until separate Production YES pack.
  */
 
 import {

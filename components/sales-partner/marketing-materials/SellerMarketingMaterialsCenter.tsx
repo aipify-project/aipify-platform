@@ -32,7 +32,12 @@ export function SellerMarketingMaterialsCenter({
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [productFilter, setProductFilter] = useState("all");
+  const [languageFilter, setLanguageFilter] = useState("all");
+  const [formatFilter, setFormatFilter] = useState("all");
   const [copied, setCopied] = useState<string | null>(null);
+  const [resolvedPersonalLink, setResolvedPersonalLink] = useState<string | null>(
+    personalSalesLink,
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -50,6 +55,8 @@ export function SellerMarketingMaterialsCenter({
         const body = (await res.json().catch(() => null)) as {
           found?: boolean;
           materials?: unknown[];
+          favorite_ids?: unknown[];
+          personal_sales_link?: string | null;
         } | null;
         if (!res.ok || !body?.found) {
           if (!cancelled) {
@@ -59,7 +66,23 @@ export function SellerMarketingMaterialsCenter({
           return;
         }
         if (!cancelled) {
-          setMaterials(filterPublishedForSeller(parseMarketingMaterialList(body.materials ?? [])));
+          const favoriteIds = new Set(
+            Array.isArray(body.favorite_ids)
+              ? body.favorite_ids.map((id) => String(id))
+              : [],
+          );
+          const parsed = filterPublishedForSeller(
+            parseMarketingMaterialList(body.materials ?? []).map((item) => ({
+              ...item,
+              favorite: favoriteIds.has(item.id) || item.favorite,
+            })),
+          );
+          setMaterials(parsed);
+          if (typeof body.personal_sales_link === "string" && body.personal_sales_link) {
+            setResolvedPersonalLink(body.personal_sales_link);
+          } else if (personalSalesLink) {
+            setResolvedPersonalLink(personalSalesLink);
+          }
           setPhase("ready");
         }
       } catch {
@@ -73,7 +96,7 @@ export function SellerMarketingMaterialsCenter({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [personalSalesLink]);
 
   const overview = useMemo(
     () => buildOverviewFromMaterials({ materials, backendReady: phase === "ready" }),
@@ -83,6 +106,18 @@ export function SellerMarketingMaterialsCenter({
   const productOptions = useMemo(() => {
     const keys = new Set<string>();
     for (const item of materials) for (const key of item.productKeys) keys.add(key);
+    return [...keys].sort();
+  }, [materials]);
+
+  const languageOptions = useMemo(() => {
+    const keys = new Set<string>();
+    for (const item of materials) for (const localeKey of item.locales) keys.add(localeKey);
+    return [...keys].sort();
+  }, [materials]);
+
+  const formatOptions = useMemo(() => {
+    const keys = new Set<string>();
+    for (const item of materials) if (item.formatLabel) keys.add(item.formatLabel);
     return [...keys].sort();
   }, [materials]);
 
@@ -99,6 +134,14 @@ export function SellerMarketingMaterialsCenter({
         (m) => m.productKeys.length === 0 || m.productKeys.includes(productFilter),
       );
     }
+    if (languageFilter !== "all") {
+      list = list.filter(
+        (m) => m.locales.length === 0 || m.locales.includes(languageFilter),
+      );
+    }
+    if (formatFilter !== "all") {
+      list = list.filter((m) => (m.formatLabel ?? "") === formatFilter);
+    }
     const q = search.trim().toLowerCase();
     if (q) {
       list = list.filter(
@@ -109,7 +152,7 @@ export function SellerMarketingMaterialsCenter({
       );
     }
     return list;
-  }, [materials, tab, favoritesOnly, productFilter, search]);
+  }, [materials, tab, favoritesOnly, productFilter, languageFilter, formatFilter, search]);
 
   async function copyText(value: string, id: string) {
     try {
@@ -118,6 +161,28 @@ export function SellerMarketingMaterialsCenter({
       window.setTimeout(() => setCopied(null), 1500);
     } catch {
       setCopied(null);
+    }
+  }
+
+  async function toggleFavorite(materialId: string, next: boolean) {
+    setMaterials((prev) =>
+      prev.map((item) => (item.id === materialId ? { ...item, favorite: next } : item)),
+    );
+    try {
+      const res = await fetch("/api/certified-sales-partner/materials/favorites", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ material_id: materialId, favorite: next }),
+      });
+      if (!res.ok) {
+        setMaterials((prev) =>
+          prev.map((item) => (item.id === materialId ? { ...item, favorite: !next } : item)),
+        );
+      }
+    } catch {
+      setMaterials((prev) =>
+        prev.map((item) => (item.id === materialId ? { ...item, favorite: !next } : item)),
+      );
     }
   }
 
@@ -217,6 +282,32 @@ export function SellerMarketingMaterialsCenter({
                   </option>
                 ))}
               </select>
+              <select
+                value={languageFilter}
+                onChange={(e) => setLanguageFilter(e.target.value)}
+                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                aria-label={labels.filters.language}
+              >
+                <option value="all">{labels.filters.allLanguages}</option>
+                {languageOptions.map((key) => (
+                  <option key={key} value={key}>
+                    {key}
+                  </option>
+                ))}
+              </select>
+              <select
+                value={formatFilter}
+                onChange={(e) => setFormatFilter(e.target.value)}
+                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                aria-label={labels.filters.format}
+              >
+                <option value="all">{labels.filters.allFormats}</option>
+                {formatOptions.map((key) => (
+                  <option key={key} value={key}>
+                    {key}
+                  </option>
+                ))}
+              </select>
               <label className="inline-flex items-center gap-2 text-sm">
                 <input
                   type="checkbox"
@@ -237,9 +328,10 @@ export function SellerMarketingMaterialsCenter({
                       item={item}
                       labels={labels}
                       locale={locale}
-                      personalSalesLink={personalSalesLink}
+                      personalSalesLink={resolvedPersonalLink}
                       copied={copied}
                       onCopy={copyText}
+                      onToggleFavorite={toggleFavorite}
                     />
                   ))}
                 </div>
@@ -261,9 +353,10 @@ export function SellerMarketingMaterialsCenter({
                     item={item}
                     labels={labels}
                     locale={locale}
-                    personalSalesLink={personalSalesLink}
+                    personalSalesLink={resolvedPersonalLink}
                     copied={copied}
                     onCopy={copyText}
+                    onToggleFavorite={toggleFavorite}
                   />
                 ))}
               </div>
@@ -348,6 +441,7 @@ function MaterialCard({
   personalSalesLink,
   copied,
   onCopy,
+  onToggleFavorite,
 }: {
   item: MarketingMaterialRecord;
   labels: MarketingMaterialsLabels;
@@ -355,6 +449,7 @@ function MaterialCard({
   personalSalesLink: string | null;
   copied: string | null;
   onCopy: (value: string, id: string) => void;
+  onToggleFavorite: (materialId: string, next: boolean) => void;
 }) {
   const shareTarget = personalSalesLink || (item.type === "link" ? item.assetPath : "");
   const privateAsset = isPrivateStoragePath(item.assetPath);
@@ -464,11 +559,27 @@ function MaterialCard({
             >
               {labels.actions.copyText}
             </button>
-            <button type="button" className="rounded-lg border px-3 py-1.5 text-xs font-semibold" disabled>
+            <button
+              type="button"
+              className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+              onClick={() =>
+                onCopy(
+                  [item.emailSubject, item.emailBody || item.description || ""].filter(Boolean).join("\n\n"),
+                  `${item.id}-template`,
+                )
+              }
+            >
               {labels.actions.useTemplate}
             </button>
           </>
         ) : null}
+        <button
+          type="button"
+          className="rounded-lg border px-3 py-1.5 text-xs font-semibold"
+          onClick={() => onToggleFavorite(item.id, !item.favorite)}
+        >
+          {item.favorite ? labels.actions.unfavorite : labels.actions.favorite}
+        </button>
       </div>
     </article>
   );
