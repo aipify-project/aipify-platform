@@ -586,7 +586,27 @@
       "optional": "Valfri",
       "event": "Händelse",
       "category": "Kategori",
-      "status": "Status"
+      "status": "Status",
+      "deliveryPreviewOnly": "Leveransstatus: endast förhandsgranskning — inget meddelande skickades.",
+      "stagingSendBlocked": "Staging-utskick förblir stängt tills leverans är godkänd för den här miljön.",
+      "commissionPaidRule": "Meddelanden om utbetald provision kräver bekräftat avräkningsbevis — intjänat ensamt räcker inte.",
+      "invoiceRule": "Fakturameddelanden använder faktureringsposter från den kommersiella källan.",
+      "categories": {
+        "lifecycle": "Livscykel",
+        "academy": "Academy",
+        "commission": "Provision",
+        "payment": "Betalning",
+        "capacity": "Kapacitet",
+        "communication": "Kommunikation",
+        "subscription": "Prenumeration",
+        "optional": "Valfri"
+      },
+      "audiences": {
+        "seller": "Säljare",
+        "tenant_admin": "Företagsadmin",
+        "buyer": "Köpare",
+        "employee": "Medarbetare"
+      }
     },
     "retry": "Försök igen",
     "fields": {

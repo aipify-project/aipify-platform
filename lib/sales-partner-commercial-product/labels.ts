@@ -66,6 +66,12 @@ export type SalesPartnerCommercialLabels = {
   emailEvent: string;
   emailCategory: string;
   emailStatus: string;
+  emailDeliveryPreviewOnly: string;
+  emailStagingSendBlocked: string;
+  emailCommissionPaidRule: string;
+  emailInvoiceRule: string;
+  emailCategoryLabels: Record<string, string>;
+  emailAudienceLabels: Record<string, string>;
   emptyCatalog: string;
   capacityDiffersNote: string;
   marketplaceLink: string;
@@ -179,6 +185,26 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     emailEvent: t(`${NS}.emailAdmin.event`),
     emailCategory: t(`${NS}.emailAdmin.category`),
     emailStatus: t(`${NS}.emailAdmin.status`),
+    emailDeliveryPreviewOnly: t(`${NS}.emailAdmin.deliveryPreviewOnly`),
+    emailStagingSendBlocked: t(`${NS}.emailAdmin.stagingSendBlocked`),
+    emailCommissionPaidRule: t(`${NS}.emailAdmin.commissionPaidRule`),
+    emailInvoiceRule: t(`${NS}.emailAdmin.invoiceRule`),
+    emailCategoryLabels: {
+      lifecycle: t(`${NS}.emailAdmin.categories.lifecycle`),
+      academy: t(`${NS}.emailAdmin.categories.academy`),
+      commission: t(`${NS}.emailAdmin.categories.commission`),
+      payment: t(`${NS}.emailAdmin.categories.payment`),
+      capacity: t(`${NS}.emailAdmin.categories.capacity`),
+      communication: t(`${NS}.emailAdmin.categories.communication`),
+      subscription: t(`${NS}.emailAdmin.categories.subscription`),
+      optional: t(`${NS}.emailAdmin.categories.optional`),
+    },
+    emailAudienceLabels: {
+      seller: t(`${NS}.emailAdmin.audiences.seller`),
+      tenant_admin: t(`${NS}.emailAdmin.audiences.tenant_admin`),
+      buyer: t(`${NS}.emailAdmin.audiences.buyer`),
+      employee: t(`${NS}.emailAdmin.audiences.employee`),
+    },
     emptyCatalog: t(`${NS}.sales.emptyCatalog`),
     capacityDiffersNote: t(`${NS}.sales.capacityDiffersNote`),
     marketplaceLink: t(`${NS}.sales.marketplaceLink`),

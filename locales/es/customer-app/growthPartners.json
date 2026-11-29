@@ -62,14 +62,34 @@
     },
     "emailAdmin": {
       "title": "Plantillas de correo de Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
+      "subtitle": "Plantillas estándar para vendedores y administradores de la empresa. La vista previa está disponible; el envío se abre cuando la entrega esté aprobada para la organización.",
       "preview": "Vista previa",
-      "sendBlocked": "Test send is not available yet for this workspace.",
+      "sendBlocked": "El envío de prueba aún no está disponible para este espacio de trabajo.",
       "required": "Obligatorio",
       "optional": "Opcional",
       "event": "Evento",
       "category": "Categoría",
-      "status": "Estado"
+      "status": "Estado",
+      "deliveryPreviewOnly": "Estado de entrega: solo vista previa — no se envió ningún mensaje.",
+      "stagingSendBlocked": "El envío de staging permanece cerrado hasta que la entrega esté aprobada para este entorno.",
+      "commissionPaidRule": "Los avisos de comisión pagada requieren evidencia de liquidación confirmada — lo ganado solo no basta.",
+      "invoiceRule": "Los avisos de factura usan registros de facturación de la fuente comercial.",
+      "categories": {
+        "lifecycle": "Ciclo de vida",
+        "academy": "Academia",
+        "commission": "Comisión",
+        "payment": "Pago",
+        "capacity": "Capacidad",
+        "communication": "Comunicación",
+        "subscription": "Suscripción",
+        "optional": "Opcional"
+      },
+      "audiences": {
+        "seller": "Vendedor",
+        "tenant_admin": "Admin de empresa",
+        "buyer": "Comprador",
+        "employee": "Empleado"
+      }
     },
     "retry": "Intentar de nuevo",
     "fields": {
