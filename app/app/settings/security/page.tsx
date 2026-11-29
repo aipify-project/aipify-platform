@@ -20,21 +20,18 @@ export default async function SecuritySettingsPage() {
       href: resolveAppHref("/app/settings/two-factor"),
       title: t(`${p}.items.signInVerification.title`),
       description: t(`${p}.items.signInVerification.description`),
-      status: t(`${p}.items.signInVerification.status`),
       icon: <ShieldCheck className="h-5 w-5" aria-hidden />,
     },
     {
       href: resolveAppHref("/app/settings/two-factor"),
       title: t(`${p}.items.recoveryMethods.title`),
       description: t(`${p}.items.recoveryMethods.description`),
-      status: t(`${p}.items.recoveryMethods.status`),
       icon: <KeyRound className="h-5 w-5" aria-hidden />,
     },
     {
       href: resolveAppHref("/app/security"),
       title: t(`${p}.items.loginActivity.title`),
       description: t(`${p}.items.loginActivity.description`),
-      status: t(`${p}.items.loginActivity.status`),
       icon: <Activity className="h-5 w-5" aria-hidden />,
     },
   ];
