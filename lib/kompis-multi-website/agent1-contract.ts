@@ -43,8 +43,13 @@ export function canShowExtraWebsitePurchaseCta(opts: {
   agent1PurchaseAllowed: boolean;
   quoteReady: boolean;
 }): boolean {
+  // purchaseCtaAllowed is intentionally const-false until Agent 1 checkout YES.
+  // Read through a boolean so typecheck does not treat the comparison as unreachable.
+  const contractAllowsPurchase = Boolean(
+    KOMPIS_MULTI_WEBSITE_AGENT1_CONTRACT.purchaseCtaAllowed,
+  );
   return (
-    KOMPIS_MULTI_WEBSITE_AGENT1_CONTRACT.purchaseCtaAllowed === true &&
+    contractAllowsPurchase &&
     opts.agent1PurchaseAllowed === true &&
     opts.quoteReady === true
   );
