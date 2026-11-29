@@ -15,6 +15,11 @@ import {
 } from "./email-engine";
 import { defaultSalesPartnerWhiteLabel } from "./white-label";
 import { salesPartnerAttributionPersistenceStatus } from "./attribution-persistence";
+import {
+  assertSalesPartnerEmailTransportClosed,
+  listSalesPartnerOutboxHandoffs,
+  SALES_PARTNER_EMAIL_STAGING_TEST_PLAN,
+} from "./email-outbox-contract";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
 assert.equal(SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED, false);
@@ -130,5 +135,11 @@ const keyB = buildSalesPartnerEmailIdempotencyKey({
   templateKey: "commission_paid",
 });
 assert.equal(keyA, keyB);
+
+assertSalesPartnerEmailTransportClosed();
+const handoffs = listSalesPartnerOutboxHandoffs();
+assert.ok(handoffs.length >= 25);
+assert.ok(handoffs.every((row) => row.transportAllowed === false));
+assert.equal(SALES_PARTNER_EMAIL_STAGING_TEST_PLAN.massSendForbidden, true);
 
 console.log("sales-partner-commercial-product/email-engine.test.ts: ok");

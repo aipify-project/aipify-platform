@@ -40,6 +40,9 @@ const NAV_ROUTE_PREFIXES: Record<MarketingNavKey, string[]> = {
     "/pilot",
     "/terms",
     "/privacy",
+    "/cookies",
+    "/subscription-refund",
+    "/dpa",
   ],
 };
 

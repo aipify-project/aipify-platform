@@ -1,0 +1,207 @@
+{
+  "privacyPage": {
+    "title": "Polityka prywatności",
+    "updated": "Ostatnia aktualizacja: listopad 2026",
+    "draftNotice": "Niniejsza polityka opisuje, jak Aipify Group AS przetwarza dane osobowe w Aipify. To profesjonalny projekt oczekujący na przegląd prawny właściciela. Nie wymyśla certyfikatów, kalendarzy retencji ani nazwanych podmiotów przetwarzających.",
+    "metaDescription": "Jak Aipify Group AS przetwarza dane osobowe dla Aipify — własność klienta, najpierw metadane, kontakt.",
+    "sections": {
+      "controller": {
+        "title": "Kto odpowiada",
+        "body": "Administratorem platformy Aipify jest Aipify Group AS, zarejestrowana w Norwegii (numer 937 978 960), z siedzibą w Bergen. Nazwa produktu: Aipify. Witryna: https://aipify.ai."
+      },
+      "ownership": {
+        "title": "Twoje dane należą do Ciebie",
+        "body": "Operacyjne dane klienta należą do klienta. Aipify posiada warstwę inteligencji — metadane, wzorce i zatwierdzone podsumowania uczenia. Nie rościmy sobie e-maili, czatów, zamówień ani plików."
+      },
+      "roles": {
+        "title": "Role",
+        "body": "Dla konta, tożsamości rozliczeniowej i działania platformy Aipify Group AS jest administratorem. Dla treści w przestrzeni najemcy organizacja jest administratorem, a Aipify przetwarza dane jako podmiot przetwarzający według instrukcji."
+      },
+      "collection": {
+        "title": "Kategorie danych",
+        "body": "Przetwarzamy: dane konta i kontaktu; zdarzenia uwierzytelniania i bezpieczeństwa; metadane instalacji i domeny; konfigurację; status licencji i umowy; zanonimizowane wskaźniki operacyjne. Nie przechowujemy surowej treści e-mail, czatu ani danych kart w pamięci uczenia."
+      },
+      "purposes": {
+        "title": "Cele",
+        "body": "Przetwarzamy dane, aby świadczyć i zabezpieczać usługę, uwierzytelniać użytkowników, obsługiwać licencjonowane moduły, wysyłać niezbędne zawiadomienia, poprawiać niezawodność na zatwierdzonych metadanych i spełniać obowiązki prawne. Nie sprzedajemy danych osobowych."
+      },
+      "legalBasis": {
+        "title": "Podstawy prawne",
+        "body": "W zależności od czynności: wykonanie umowy; prawnie uzasadniony interes (bezpieczeństwo, integralność, ulepszanie na metadanych); zgoda, gdy wymaga tego plik cookie lub opcjonalne powiadomienie; obowiązek prawny."
+      },
+      "noSurveillance": {
+        "title": "Brak inwigilacji pracowników",
+        "body": "Aipify nie monitoruje pracowników, naciśnięć klawiszy, ekranów, plików prywatnych ani historii przeglądania. Wskaźniki obecności odzwierciedlają stan systemu — nie inwigilację."
+      },
+      "processors": {
+        "title": "Podmioty przetwarzające i transfery",
+        "body": "Hosting, uwierzytelnianie i powiązana infrastruktura przetwarzają dane według naszych instrukcji. Aktualna nazwana lista podprocesorów jest prowadzona wewnętrznie i zostanie opublikowana po przeglądzie prawnym. Do tego czasu: contact@aipify.ai."
+      },
+      "retention": {
+        "title": "Przechowywanie",
+        "body": "Dane konta i konfiguracji są przechowywane, gdy umowa jest aktywna, oraz przez ograniczony czas później, gdy wymaga tego prawo. Dokładna liczba dni zostanie opublikowana po przeglądzie prawnym."
+      },
+      "security": {
+        "title": "Bezpieczeństwo",
+        "body": "Dostęp jest oparty na rolach. Dane najemcy są izolowane. Wrażliwe działania wymagają ludzkiej zgody. Rejestrujemy zdarzenia istotne dla bezpieczeństwa. Nie twierdzimy tu o nazwanych certyfikatach bez weryfikacji."
+      },
+      "rights": {
+        "title": "Twoje prawa",
+        "body": "Zgodnie z prawem możesz żądać dostępu, sprostowania, usunięcia, ograniczenia, przenoszenia lub sprzeciwu. Użyj contact@aipify.ai. Możesz też skontaktować się z organem nadzorczym."
+      },
+      "cookies": {
+        "title": "Pliki cookie",
+        "body": "Zobacz politykę plików cookie dla preferencji języka i niezbędnych sesji. Nie dodajemy dodatkowych trackerów reklamowych bez odrębnej zgody."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Pytania o prywatność: contact@aipify.ai"
+      },
+      "changes": {
+        "title": "Zmiany",
+        "body": "Zaktualizujemy tę stronę, gdy polityka się zmieni. Data powyżej pokazuje ostatni opublikowany projekt."
+      }
+    }
+  },
+  "termsPage": {
+    "title": "Warunki korzystania",
+    "updated": "Ostatnia aktualizacja: listopad 2026",
+    "draftNotice": "Warunki opisują licencję na korzystanie z Aipify. To profesjonalny projekt oczekujący na przegląd prawny. Płatności i zwroty wynikają ze strony Subskrypcja i zwroty oraz rzeczywistego rozliczenia, gdy kasa jest aktywna. Aipify Group AS nie gwarantuje akceptacji przez dostawcę płatności.",
+    "metaDescription": "Warunki licencji Aipify, oprogramowania własnościowego Aipify Group AS.",
+    "sections": {
+      "parties": {
+        "title": "Umowa",
+        "body": "Stronami są organizacja klienta i Aipify Group AS (Norwegia, nr 937 978 960). Aipify jest produktem. Klient otrzymuje licencję, nie własność oprogramowania."
+      },
+      "license": {
+        "title": "Licencja na oprogramowanie",
+        "body": "Aipify jest oprogramowaniem własnościowym Aipify Group AS. Klienci otrzymują licencję na korzystanie z usługi — nie własność oprogramowania."
+      },
+      "use": {
+        "title": "Dopuszczalne użytkowanie",
+        "body": "Korzystaj z Aipify zgodnie z prawem i politykami organizacji. Nie omijaj izolacji najemcy, kontroli zatwierdzeń ani zabezpieczeń. Nie używaj usługi, by szkodzić ludziom lub twierdzić, że Aipify zastępuje odpowiedzialność człowieka."
+      },
+      "accounts": {
+        "title": "Konta i kontrola",
+        "body": "Organizacja klienta jest właścicielem przestrzeni. Administratorzy zapraszają użytkowników w ramach licencjonowanej pojemności. Ludzie zatwierdzają wrażliwe działania."
+      },
+      "fees": {
+        "title": "Opłaty i rozliczenia",
+        "body": "Płatne plany, faktury, podatki i rozliczenia cykliczne wystawia Aipify Group AS, gdy komercyjna kasa jest aktywna. Dopóki kasa nie jest aktywna, ceny katalogowe mają charakter informacyjny."
+      },
+      "availability": {
+        "title": "Usługa",
+        "body": "Pracujemy, aby Aipify było dostępne i bezpieczne. Na tej stronie nie obiecujemy nieprzerwanej usługi ani konkretnych procentów dostępności."
+      },
+      "liability": {
+        "title": "Ograniczenie odpowiedzialności",
+        "body": "W zakresie dozwolonym przez prawo Aipify Group AS nie odpowiada za straty pośrednie. Bezwzględnie obowiązujące prawa konsumenckie lub krajowe nie są wyłączone."
+      },
+      "termination": {
+        "title": "Koniec umowy",
+        "body": "Strony mogą zakończyć umowę zgodnie z ówczesnymi warunkami rozliczeń. Po zakończeniu dostępu zachowujemy tylko to, czego wymaga prawo."
+      },
+      "law": {
+        "title": "Prawo właściwe",
+        "body": "Warunki podlegają prawu Norwegii, bez ograniczania bezwzględnych praw w kraju klienta."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Zapytania prawne: contact@aipify.ai"
+      }
+    }
+  },
+  "cookiesPage": {
+    "title": "Polityka plików cookie",
+    "updated": "Ostatnia aktualizacja: listopad 2026",
+    "draftNotice": "Projekt oczekujący na przegląd prawny. Strona nie wprowadza nowych trackerów reklamowych.",
+    "metaDescription": "Pliki cookie Aipify — niezbędna sesja i preferencja języka.",
+    "sections": {
+      "what": {
+        "title": "Czego używamy",
+        "body": "Aipify używa własnych plików cookie potrzebnych do działania witryny: sesji i logowania oraz preferencji języka."
+      },
+      "consent": {
+        "title": "Zgoda",
+        "body": "Niezbędne pliki cookie są wymagane. Opcjonalna analityka, jeśli zostanie włączona później, zadziała tylko po udokumentowanej zgodzie."
+      },
+      "control": {
+        "title": "Twoje ustawienia",
+        "body": "Możesz usunąć pliki cookie w przeglądarce. Blokada niezbędnych może uniemożliwić logowanie."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Pytania: contact@aipify.ai"
+      }
+    }
+  },
+  "subscriptionPolicyPage": {
+    "title": "Subskrypcja i zwroty",
+    "updated": "Ostatnia aktualizacja: listopad 2026",
+    "draftNotice": "Projekt oczekujący na przegląd prawny i uzgodnienie z żywymi warunkami rozliczeń. Nie twierdzimy tu, że kasa jest aktywna. Aipify Group AS nie gwarantuje akceptacji wniosku przez dostawcę płatności.",
+    "metaDescription": "Jak działają subskrypcje, faktury, rezygnacja i zwroty Aipify, gdy rozliczenia są aktywne.",
+    "sections": {
+      "issuer": {
+        "title": "Kto wystawia faktury",
+        "body": "Płatne licencje Aipify rozlicza Aipify Group AS, gdy komercyjna kasa jest aktywna. Faktura i potwierdzenie pochodzą z tego rejestru — nie z programu sprzedawców."
+      },
+      "plans": {
+        "title": "Plany",
+        "body": "Opublikowane ceny katalogowe są bez VAT, chyba że podano inaczej. Brakujące ceny są niedostępne — nigdy jako zero."
+      },
+      "recurring": {
+        "title": "Rozliczenia cykliczne",
+        "body": "Gdy kasa jest aktywna, subskrypcje odnawiają się według interwału pokazanego przy zakupie. Nieudana płatność może wstrzymać usługę po ewentualnym okresie karencji w żywych warunkach. Nie wymyślamy tu długości karencji."
+      },
+      "cancel": {
+        "title": "Rezygnacja",
+        "body": "Administratorzy rezygnują lub zmieniają plan w ustawieniach rozliczeń, gdy te elementy są aktywne. Rezygnacja zatrzymuje przyszłe obciążenia zgodnie z umową. Nie usuwa konfiguracji."
+      },
+      "refunds": {
+        "title": "Zwroty",
+        "body": "Zwroty wynikają z podpisanej umowy i bezwzględnego prawa (w tym praw konsumenta, gdy przysługują). B2B może mieć inne prawa niż konsumenci. Dokładne okna zostaną opublikowane po przeglądzie prawnym."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Pytania rozliczeniowe: contact@aipify.ai"
+      }
+    }
+  },
+  "dpaPage": {
+    "title": "Przetwarzanie danych",
+    "updated": "Ostatnia aktualizacja: listopad 2026",
+    "draftNotice": "Projekt warunków przetwarzania oczekujący na przegląd prawny. To nie jest podpisana umowa powierzenia. Klienci Enterprise mogą poprosić o podpisaną umowę: contact@aipify.ai.",
+    "metaDescription": "Jak Aipify Group AS przetwarza dane najemcy jako podmiot przetwarzający.",
+    "sections": {
+      "scope": {
+        "title": "Zakres",
+        "body": "Gdy Aipify przetwarza dane osobowe w imieniu organizacji klienta, Aipify Group AS działa jako podmiot przetwarzający, a klient jako administrator tej treści."
+      },
+      "instructions": {
+        "title": "Instrukcje",
+        "body": "Przetwarzamy dane operacyjne najemcy tylko, aby świadczyć licencjonowaną usługę, wykonywać udokumentowane instrukcje i spełniać obowiązki prawne. Nie używamy komunikacji klienta jako danych reklamowych."
+      },
+      "security": {
+        "title": "Środki bezpieczeństwa",
+        "body": "Obejmują izolację najemcy, dostęp oparty na rolach, uwierzytelnianie, audyt wrażliwych działań i szyfrowanie w transporcie na publicznych punktach HTTPS."
+      },
+      "subprocessors": {
+        "title": "Podprocesorzy",
+        "body": "Dostawcy infrastruktury i uwierzytelniania mogą przetwarzać dane w naszym imieniu. Publiczna nazwana lista nastąpi po przeglądzie prawnym."
+      },
+      "assistance": {
+        "title": "Wsparcie",
+        "body": "Pomagamy w rozsądnie ograniczonych żądaniach osób, których dane dotyczą, oraz w zawiadomieniach bezpieczeństwa związanych z usługą."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Przetwarzanie danych: contact@aipify.ai"
+      }
+    }
+  },
+  "footer": {
+    "cookies": "Pliki cookie",
+    "subscriptionPolicy": "Subskrypcja i zwroty",
+    "dpa": "Przetwarzanie danych"
+  }
+}

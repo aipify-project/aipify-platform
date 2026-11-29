@@ -126,6 +126,9 @@ export default function KompisWebSalesChrome({
             </Link>
             <Link href={labels.hrefs.privacy}>{labels.footer.privacy}</Link>
             <Link href={labels.hrefs.terms}>{labels.footer.terms}</Link>
+            <Link href={labels.hrefs.cookies}>{labels.footer.cookies}</Link>
+            <Link href={labels.hrefs.subscription}>{labels.footer.subscriptionPolicy}</Link>
+            <Link href={labels.hrefs.dpa}>{labels.footer.dpa}</Link>
             <Link href={labels.hrefs.home}>{labels.footer.home}</Link>
           </nav>
         </div>
