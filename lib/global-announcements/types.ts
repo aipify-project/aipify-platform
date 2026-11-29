@@ -18,7 +18,7 @@ export type AnnouncementAnalytics = {
   views: number;
   email_opens: number;
   click_rate: number;
-  delivery_success_rate: number;
+  delivery_success_rate: number | null;
 };
 
 export type AnnouncementRow = {
@@ -47,7 +47,7 @@ export type AnalyticsSummaryRow = {
   views: number;
   email_opens: number;
   click_rate: number;
-  delivery_success_rate: number;
+  delivery_success_rate: number | null;
 };
 
 export type AnnouncementAuditEntry = {
@@ -63,7 +63,7 @@ export type AnnouncementOverview = {
   scheduled_messages: number;
   draft_messages: number;
   targeted_campaigns: number;
-  delivery_success_rate: number;
+  delivery_success_rate: number | null;
   messages_requiring_review: number;
 };
 
@@ -99,10 +99,15 @@ export type GlobalAnnouncementLabels = {
     appCustomers: string;
     both: string;
     bothUnavailable: string;
+    bothSingleAudience: string;
     mappedAudience: string;
   };
   emailChannelUnavailable: string;
   confirmPublish: string;
+  /** Contains `{audience}` placeholder. */
+  publishConfirmDetail: string;
+  deliveryRateUnavailable: string;
+  actionError: string;
   sections: {
     overview: string;
     announcements: string;

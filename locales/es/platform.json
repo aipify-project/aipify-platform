@@ -2374,7 +2374,12 @@
       }
     },
     "_fallbackFrom": "en",
-    "_fallbackNote": "Admin Norwegian is authoritative; this locale falls back structurally to English until human translation."
+    "_fallbackNote": "Admin Norwegian is authoritative; this locale falls back structurally to English until human translation.",
+    "customerId": "ID de cliente",
+    "attachments": "Adjuntos",
+    "navBadge": {
+      "needsAttention": "Tickets de soporte que requieren atención"
+    }
   },
   "customersHub": {
     "tabsAria": "Pestañas de la sección Clientes",
@@ -2967,8 +2972,12 @@
       "appCustomers": "Clientes APP",
       "both": "Ambos",
       "bothUnavailable": "Ambos usan una sola audiencia Core con deduplicación. El correo permanece desactivado.",
-      "mappedAudience": "Audiencia guardada"
-    }
+      "mappedAudience": "Audiencia guardada",
+      "bothSingleAudience": "Ambos crea un solo anuncio para una audiencia combinada. Los destinatarios se deduplican y nunca se publica dos veces."
+    },
+    "publishConfirmDetail": "¿Publicar este anuncio para: {audience}?\n\nEs un anuncio masivo en el portal. El envío de correo está DESACTIVADO — no se enviará ningún correo.",
+    "deliveryRateUnavailable": "Sin medir",
+    "actionError": "No se pudo completar la acción. No se cambió nada. Inténtalo de nuevo."
   },
   "productOfAipifyAnalytics": {
     "title": "Product of Aipify",

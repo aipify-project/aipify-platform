@@ -8,6 +8,7 @@ export type OperativeSettingsCategoryId =
   | "accountSecurity"
   | "billingSubscription"
   | "integrations"
+  | "privacy"
   | "developerAccess";
 
 export type OperativeSettingsLinkDef = {
@@ -40,7 +41,11 @@ export const OPERATIVE_SETTINGS_CATEGORIES: readonly OperativeSettingsCategoryDe
   },
   {
     id: "integrations",
-    links: [{ id: "connectedApps", href: "/app/platform/integrations/connected" }],
+    links: [{ id: "connectedApps", href: "/app/platform/integrations" }],
+  },
+  {
+    id: "privacy",
+    links: [{ id: "trustLicense", href: "/app/license" }],
   },
   {
     id: "developerAccess",

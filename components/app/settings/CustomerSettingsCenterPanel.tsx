@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
   AppLanguageSelector,
   coerceClientAppLocale,
@@ -11,8 +11,22 @@ import type { AppLocale } from "@/lib/i18n/app-locales";
 import { COMMON_TIMEZONES, getBrowserTimezone } from "@/lib/core/greeting";
 import { QUIET_HOURS_MODES, type QuietHoursMode } from "@/lib/presence/quiet-hours";
 import type { PresenceNotificationLevel } from "@/lib/presence/notifications";
-import { PRESENCE_NOTIFICATION_LEVELS } from "@/lib/presence/notifications";
 import { createClient } from "@/lib/supabase/client";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import {
+  SETTINGS_CATEGORY_ICONS,
+  type SettingsCategoryIconId,
+} from "@/lib/app/settings/settings-category-icons";
+import type { OperativeSettingsCategoryId } from "@/lib/app/settings/operative-settings";
+import {
+  Building2,
+  ChevronRight,
+  CreditCard,
+  Lock,
+  Plug,
+  Shield,
+  Sparkles,
+} from "lucide-react";
 
 type SettingsCategory = {
   id: string;
@@ -25,6 +39,7 @@ type CustomerSettingsCenterPanelProps = {
   labels: {
     title: string;
     subtitle: string;
+    homeBreadcrumb: string;
     sections: {
       notifications: string;
       quietHours: string;
@@ -38,10 +53,40 @@ type CustomerSettingsCenterPanelProps = {
     save: string;
     saved: string;
     categories: SettingsCategory[];
+    loadFailed: string;
+    saveError: string;
   };
   currentLocale: AppLocale;
   languageSelectorLabels: AppLanguageSelectorLabels;
 };
+
+const ICON_MAP: Record<SettingsCategoryIconId, ReactNode> = {
+  profile: <Building2 className="h-5 w-5" aria-hidden />,
+  security: <Shield className="h-5 w-5" aria-hidden />,
+  billing: <CreditCard className="h-5 w-5" aria-hidden />,
+  integrations: <Plug className="h-5 w-5" aria-hidden />,
+  privacy: <Lock className="h-5 w-5" aria-hidden />,
+  developer: <Sparkles className="h-5 w-5" aria-hidden />,
+};
+
+function categoryIcon(id: string): ReactNode {
+  const key = SETTINGS_CATEGORY_ICONS[id as OperativeSettingsCategoryId];
+  return ICON_MAP[key ?? "profile"];
+}
+
+/** Prefer IANA zone for storage; show a short human-friendly label. */
+function timezoneDisplayName(tz: string, locale: string): string {
+  try {
+    const parts = new Intl.DateTimeFormat(locale, {
+      timeZone: tz,
+      timeZoneName: "longGeneric",
+    }).formatToParts(new Date());
+    const name = parts.find((p) => p.type === "timeZoneName")?.value;
+    return name ? `${name} (${tz.replace(/_/g, " ")})` : tz.replace(/_/g, " ");
+  } catch {
+    return tz.replace(/_/g, " ");
+  }
+}
 
 export function CustomerSettingsCenterPanel({
   labels,
@@ -51,6 +96,7 @@ export function CustomerSettingsCenterPanel({
   const [quietMode, setQuietMode] = useState<QuietHoursMode>("standard");
   const [timezone, setTimezone] = useState("UTC");
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -62,8 +108,7 @@ export function CustomerSettingsCenterPanel({
       setQuietMode((prefs?.quiet_hours_mode as QuietHoursMode) ?? "standard");
       setTimezone(String(prefs?.timezone ?? getBrowserTimezone()));
     } else {
-      const payload = (await res.json()) as { error?: string };
-      setLoadError(typeof payload.error === "string" ? payload.error : "Failed to load settings");
+      setLoadError("load_failed");
     }
   }, []);
 
@@ -72,11 +117,16 @@ export function CustomerSettingsCenterPanel({
   }, [load]);
 
   async function savePreferences() {
-    await fetch("/api/presence/preferences", {
+    setSaveError(null);
+    const res = await fetch("/api/presence/preferences", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quiet_hours_mode: quietMode, timezone }),
     });
+    if (!res.ok) {
+      setSaveError("save_failed");
+      return;
+    }
 
     const supabase = createClient();
     await supabase.rpc("update_user_timezone", { p_timezone: timezone });
@@ -86,44 +136,59 @@ export function CustomerSettingsCenterPanel({
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-6 py-10">
+    <div className={`${AppLayoutClasses.page} space-y-10`}>
       <header className="max-w-3xl">
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
-        <p className="mt-3 text-lg leading-relaxed text-gray-600">{labels.subtitle}</p>
+        <p className="text-sm font-medium text-aipify-text-secondary">
+          <Link href="/app" className="hover:text-violet-700">
+            {labels.homeBreadcrumb}
+          </Link>
+          <span className="mx-1.5 text-aipify-border">/</span>
+          <span>{labels.title}</span>
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-aipify-text">{labels.title}</h1>
+        <p className="mt-2 text-base leading-relaxed text-aipify-text-secondary">{labels.subtitle}</p>
         {loadError ? (
-          <p className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
-            {loadError}
+          <p className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800" role="alert">
+            {labels.loadFailed}
           </p>
         ) : null}
       </header>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-        {labels.categories.map((category) => (
-          <article
-            key={category.id}
-            className="flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
-          >
-            <h2 className="text-xl font-semibold tracking-tight text-gray-900">{category.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-gray-600">{category.description}</p>
-            <ul className="mt-6 space-y-2">
-              {category.links.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm font-medium text-violet-700 transition hover:text-violet-900"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        {labels.categories.map((category) => {
+          const primary = category.links[0];
+          if (!primary) return null;
+          return (
+            <Link
+              key={category.id}
+              href={primary.href}
+              className="group flex items-start gap-4 rounded-2xl border border-aipify-border bg-white p-5 shadow-sm transition hover:border-violet-200 hover:shadow-md"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-inset ring-violet-100">
+                {categoryIcon(category.id)}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-start justify-between gap-2">
+                  <span className="text-base font-semibold text-aipify-text group-hover:text-violet-800">
+                    {category.title}
+                  </span>
+                  <ChevronRight
+                    className="mt-0.5 h-5 w-5 shrink-0 text-slate-300 transition group-hover:text-violet-600"
+                    aria-hidden
+                  />
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-aipify-text-secondary">
+                  {category.description}
+                </span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">{labels.sections.language}</h2>
-        <p className="mt-1 text-sm text-gray-500">{labels.languageHint}</p>
+      <section className="rounded-2xl border border-aipify-border bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-aipify-text">{labels.sections.language}</h2>
+        <p className="mt-1 text-sm text-aipify-text-secondary">{labels.languageHint}</p>
         <div className="mt-4">
           <AppLanguageSelector
             currentLocale={coerceClientAppLocale(currentLocale)}
@@ -133,28 +198,28 @@ export function CustomerSettingsCenterPanel({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">{labels.sections.timezone}</h2>
-        <p className="mt-1 text-sm text-gray-500">{labels.timezoneHint}</p>
+      <section className="rounded-2xl border border-aipify-border bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-aipify-text">{labels.sections.timezone}</h2>
+        <p className="mt-1 text-sm text-aipify-text-secondary">{labels.timezoneHint}</p>
         <select
           value={timezone}
           onChange={(e) => setTimezone(e.target.value)}
-          className="mt-4 w-full max-w-md rounded-xl border border-gray-200 px-4 py-3 text-sm"
+          className="mt-4 w-full max-w-md rounded-xl border border-aipify-border bg-white px-4 py-3 text-sm"
         >
           {COMMON_TIMEZONES.map((tz) => (
             <option key={tz} value={tz}>
-              {tz}
+              {timezoneDisplayName(tz, currentLocale)}
             </option>
           ))}
         </select>
       </section>
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">{labels.sections.quietHours}</h2>
+      <section className="rounded-2xl border border-aipify-border bg-white p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-aipify-text">{labels.sections.quietHours}</h2>
         <select
           value={quietMode}
           onChange={(e) => setQuietMode(e.target.value as QuietHoursMode)}
-          className="mt-4 w-full max-w-md rounded-xl border border-gray-200 px-4 py-3 text-sm"
+          className="mt-4 w-full max-w-md rounded-xl border border-aipify-border bg-white px-4 py-3 text-sm"
         >
           {QUIET_HOURS_MODES.map((mode) => (
             <option key={mode} value={mode}>
@@ -162,6 +227,11 @@ export function CustomerSettingsCenterPanel({
             </option>
           ))}
         </select>
+        {saveError ? (
+          <p className="mt-3 text-sm text-rose-700" role="alert">
+            {labels.saveError}
+          </p>
+        ) : null}
         <button
           type="button"
           onClick={() => void savePreferences()}
@@ -169,15 +239,6 @@ export function CustomerSettingsCenterPanel({
         >
           {saved ? labels.saved : labels.save}
         </button>
-      </section>
-
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">{labels.sections.notifications}</h2>
-        <ul className="mt-4 space-y-2 text-sm text-gray-700">
-          {PRESENCE_NOTIFICATION_LEVELS.map((level) => (
-            <li key={level}>{labels.levels[level]}</li>
-          ))}
-        </ul>
       </section>
     </div>
   );

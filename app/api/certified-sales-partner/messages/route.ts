@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
 import { resolveCspPartnerScope } from "@/lib/certified-sales-partner/partner-scoped-read";
+import { guardCspMessagesLedgerPlane } from "@/lib/certified-sales-partner/messages-plane-guard";
 import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -12,6 +13,14 @@ export async function GET(request: Request) {
     if (!gate.ok) return gate.response;
 
     const url = new URL(request.url);
+    const plane = guardCspMessagesLedgerPlane(url.searchParams.get("ledger_plane"));
+    if (!plane.ok) {
+      return NextResponse.json(
+        { found: false, backend_ready: true, error: plane.error },
+        { status: plane.status, headers: NO_STORE },
+      );
+    }
+
     const rawLimit = Number(url.searchParams.get("limit") ?? "50");
     const limit = Number.isFinite(rawLimit) ? Math.min(100, Math.max(1, Math.floor(rawLimit))) : 50;
     const rawFolder = (url.searchParams.get("folder") ?? "").trim();
@@ -64,7 +73,16 @@ export async function POST(request: Request) {
       thread_id?: string;
       idempotency_key?: string;
       partner_id?: string;
+      ledger_plane?: string;
     } | null;
+
+    const plane = guardCspMessagesLedgerPlane(body?.ledger_plane);
+    if (!plane.ok) {
+      return NextResponse.json(
+        { found: false, backend_ready: true, error: plane.error },
+        { status: plane.status, headers: NO_STORE },
+      );
+    }
 
     // Reject client attempts to spoof another partner id.
     if (typeof body?.partner_id === "string" && body.partner_id.trim() && body.partner_id.trim() !== scope.partnerId) {

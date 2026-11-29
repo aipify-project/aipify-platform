@@ -106,7 +106,96 @@
         "trialing": "Prueba",
         "cancelled": "Cancelado"
       }
-    }
+    },
+    "operativeCategories": {
+      "companyProfile": {
+        "title": "Profile",
+        "description": "Company information shown for this workspace.",
+        "links": {
+          "profile": {
+            "href": "/app/settings/company-profile",
+            "label": "Profile and company information"
+          }
+        }
+      },
+      "accountSecurity": {
+        "title": "Security",
+        "description": "Sign-in verification and organization security controls.",
+        "links": {
+          "signInVerification": {
+            "href": "/app/settings/two-factor",
+            "label": "Sign-in verification"
+          },
+          "security": {
+            "href": "/app/settings/security",
+            "label": "Security overview"
+          }
+        }
+      },
+      "billingSubscription": {
+        "title": "Suscripción y facturación",
+        "description": "Revise su suscripción, facturas y estado comercial.",
+        "links": {
+          "billing": {
+            "href": "/app/settings/billing",
+            "label": "Subscription and billing"
+          }
+        }
+      },
+      "integrations": {
+        "title": "Integrations",
+        "description": "Connected systems used by your organization.",
+        "links": {
+          "connectedApps": {
+            "href": "/app/platform/integrations",
+            "label": "Aplicaciones conectadas"
+          }
+        }
+      },
+      "developerAccess": {
+        "title": "Ajustes avanzados",
+        "description": "Claves de instalación, estado del dominio y diagnóstico para roles autorizados.",
+        "links": {
+          "developer": {
+            "href": "/app/settings/developer",
+            "label": "Developer settings"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "description": "Cómo Aipify trata los datos de su organización y la confianza de la licencia.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Confianza y licencia"
+          }
+        }
+      }
+    },
+    "sections": {
+      "quietHours": "Periodos de silencio"
+    },
+    "operativeTitle": "Settings",
+    "operativeSubtitle": "Manage security, billing, integrations, and developer access for your organization.",
+    "timezone": "Timezone",
+    "timezoneHint": "Greetings and briefings use your local timezone.",
+    "save": "Save preferences",
+    "saved": "Saved",
+    "title": "Settings",
+    "subtitle": "Enterprise settings organized for governance, companion presence, and organizational intelligence.",
+    "accountPreferences": {
+      "back": "Back to Settings",
+      "languageSection": "Language",
+      "languageHint": "Choose how Aipify appears across your workspace. Your selection stays synchronized with the header selector.",
+      "timezoneSection": "Timezone & quiet hours",
+      "timezoneHint": "Timezone and quiet-hour preferences are managed in Settings.",
+      "notificationsSection": "Notification preferences",
+      "notificationsLink": "Open notification preferences"
+    },
+    "saveError": "No se pudieron guardar las preferencias. Inténtalo de nuevo.",
+    "loadFailed": "No se pudieron cargar las preferencias. Inténtalo de nuevo.",
+    "homeBreadcrumb": "Espacio de trabajo"
   },
   "commercialPackages": {
     "portfolio": {
@@ -184,7 +273,13 @@
       "tabAddons": "Módulos adicionales",
       "tabCapacity": "Capacidad y uso",
       "tabLicense": "Centro de licencias",
-      "tabInvoices": "Facturas"
+      "tabInvoices": "Facturas",
+      "extraWebsitesTitle": "Añadir más sitios web",
+      "extraWebsitesSubtitle": "La suscripción de Kompis Web incluye un sitio. Los sitios adicionales tienen su propia licencia y cuota de respuestas.",
+      "extraWebsitesDiscount": "50% de descuento",
+      "extraWebsitesManage": "Administrar sitios web",
+      "extraWebsitesCheckoutUnavailable": "El pedido de sitios adicionales se abrirá cuando el pago de la organización esté listo.",
+      "extraWebsitesOrder": "Solicitar configuración"
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",
@@ -331,5 +426,106 @@
     "searchResults": "Resultados de búsqueda",
     "loadError": "No se pudo cargar el Centro de documentos. Inténtelo de nuevo.",
     "retry": "Intentar de nuevo"
+  },
+  "securityCompliance": {
+    "title": "Seguridad y cumplimiento",
+    "subtitle": "Motor de políticas, gobernanza de datos, solicitudes de privacidad e incidentes de seguridad.",
+    "principle": "Before Aipify acts, it asks: Am I allowed to do this?",
+    "privacyNote": "Raw secrets are never stored in normal database tables. Audit logs are retained per policy.",
+    "loading": "Verifying security posture…",
+    "open": "Open Security",
+    "openIncidents": "open incidents",
+    "criticalIncidents": "critical",
+    "emergencyStopActive": "Emergency Stop is active — new actions are blocked",
+    "incidents": "Incidents",
+    "secrets": "Secrets",
+    "policies": "Access policies",
+    "compliance": "Compliance",
+    "dataGovernance": "Data governance",
+    "recentDecisions": "Recent policy decisions",
+    "noDecisions": "No policy decisions yet.",
+    "back": "Back to Security",
+    "backCompliance": "Back to Compliance",
+    "incidentsTitle": "Security incidents",
+    "incidentsSubtitle": "Track and resolve security events across your tenant.",
+    "noIncidents": "No security incidents recorded.",
+    "resolve": "Resolve",
+    "secretsTitle": "Secrets & credentials",
+    "secretsSubtitle": "Secret references only — raw values are stored in approved vault.",
+    "noSecrets": "No secret references registered.",
+    "noRawSecrets": "Raw secret values are never shown after creation. Only references are stored.",
+    "rotate": "Rotate",
+    "revoke": "Revoke",
+    "policiesTitle": "Access policies",
+    "policiesSubtitle": "Role-based access rules evaluated by the Policy Engine.",
+    "testPolicy": "Test policy evaluation",
+    "requiresApproval": "Requires approval",
+    "complianceTitle": "Compliance",
+    "complianceSubtitle": "GDPR toolkit, retention policies, and compliance reports.",
+    "privacyRequests": "Privacy requests",
+    "reports": "Reports",
+    "securityLink": "Security",
+    "privacyPending": "Pending privacy requests",
+    "retentionPolicies": "Retention policies",
+    "deploymentMode": "Deployment mode",
+    "generateReport": "Generate security posture report",
+    "applyRetention": "Apply retention policies",
+    "privacyTitle": "Privacy requests",
+    "privacySubtitle": "Export, deletion, and anonymization requests (GDPR-style).",
+    "createRequest": "Create privacy request",
+    "export": "Export data",
+    "delete": "Delete data",
+    "anonymize": "Anonymize data",
+    "emailPlaceholder": "Subject email",
+    "submit": "Submit request",
+    "noRequests": "No privacy requests yet.",
+    "governanceTitle": "Data governance",
+    "governanceSubtitle": "Data classifications, residency, and retention overview.",
+    "classifications": "Data classifications",
+    "retention": "Retention policies",
+    "cloudSync": "Cloud sync",
+    "redaction": "Redaction",
+    "yes": "Yes",
+    "no": "No",
+    "days": "days",
+    "reportsTitle": "Compliance reports",
+    "reportsSubtitle": "Generate structured compliance and security reports.",
+    "generate": "Generate",
+    "noReports": "No reports generated yet.",
+    "emptyTitle": "Resumen de seguridad no disponible",
+    "emptyBody": "Aipify no pudo cargar el estado de seguridad de este espacio de trabajo. Compruebe su acceso o vaya a la verificación de inicio de sesión.",
+    "loadError": "Ocurrió algo inesperado al cargar el estado de seguridad. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "backToSettings": "Volver a Ajustes",
+    "secretsExpiring": "credenciales que requieren atención",
+    "accessDeniedTitle": "Acceso restringido",
+    "accessDeniedBody": "No tiene permiso para ver la seguridad y el cumplimiento de este espacio de trabajo. Pida acceso a un propietario o administrador.",
+    "loadErrorTitle": "No se pudo cargar el resumen de seguridad",
+    "loadErrorBody": "Ocurrió algo inesperado al cargar el estado de seguridad. Inténtelo de nuevo.",
+    "openSecurityOverview": "Abrir resumen de seguridad"
+  },
+  "securityHub": {
+    "title": "Seguridad",
+    "subtitle": "Gestione la verificación de inicio de sesión, la recuperación y la protección de la cuenta del espacio de trabajo.",
+    "comingSoon": "Próximamente",
+    "planned": "Planificado",
+    "breadcrumbSettings": "Ajustes",
+    "items": {
+      "signInVerification": {
+        "title": "Verificación de inicio de sesión",
+        "description": "Proteja el acceso con verificación mediante una aplicación de autenticación.",
+        "status": "Disponible"
+      },
+      "recoveryMethods": {
+        "title": "Métodos de recuperación",
+        "description": "Gestione códigos de recuperación y opciones de respaldo para el inicio de sesión.",
+        "status": "Disponible"
+      },
+      "loginActivity": {
+        "title": "Actividad de inicio de sesión",
+        "description": "Revise eventos de seguridad y actividad de inicio de sesión en el Centro de seguridad.",
+        "status": "Disponible"
+      }
+    }
   }
 }

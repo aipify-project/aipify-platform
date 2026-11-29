@@ -79,6 +79,12 @@ export type PortfolioLabels = {
   answersPerMonth: string;
   noCard: string;
   invoiceDetails: string;
+  extraWebsitesTitle: string;
+  extraWebsitesSubtitle: string;
+  extraWebsitesDiscount: string;
+  extraWebsitesManage: string;
+  extraWebsitesCheckoutUnavailable: string;
+  extraWebsitesOrder: string;
 };
 
 export function buildPortfolioLabels(t: Translator): PortfolioLabels {
@@ -159,5 +165,11 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     answersPerMonth: t(`${NS}.answersPerMonth`),
     noCard: t(`${NS}.noCard`),
     invoiceDetails: t(`${NS}.invoiceDetails`),
+    extraWebsitesTitle: t(`${NS}.extraWebsitesTitle`),
+    extraWebsitesSubtitle: t(`${NS}.extraWebsitesSubtitle`),
+    extraWebsitesDiscount: t(`${NS}.extraWebsitesDiscount`),
+    extraWebsitesManage: t(`${NS}.extraWebsitesManage`),
+    extraWebsitesCheckoutUnavailable: t(`${NS}.extraWebsitesCheckoutUnavailable`),
+    extraWebsitesOrder: t(`${NS}.extraWebsitesOrder`),
   };
 }

@@ -182,6 +182,19 @@ export default function SupportTicketDetail(props: Props) {
           {labelFor(labels.categoryLabels, ticket.category)}
         </Meta>
         <Meta label={labels.lastUpdated}>{formatDate(ticket.updated_at)}</Meta>
+        {ticket.product_label ? (
+          <Meta label={labels.product}>{ticket.product_label}</Meta>
+        ) : null}
+        {ticket.customer_id ? (
+          <Meta label={labels.customerId}>
+            <span className="break-all font-mono text-xs">{ticket.customer_id}</span>
+          </Meta>
+        ) : null}
+        {typeof ticket.attachment_count === "number" &&
+        Number.isFinite(ticket.attachment_count) &&
+        ticket.attachment_count > 0 ? (
+          <Meta label={labels.attachments}>{ticket.attachment_count}</Meta>
+        ) : null}
       </dl>
 
       <Section title={labels.detail.description}>

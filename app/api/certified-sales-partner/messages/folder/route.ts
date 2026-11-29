@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
+import { guardCspMessagesLedgerPlane } from "@/lib/certified-sales-partner/messages-plane-guard";
 import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -18,7 +19,16 @@ export async function POST(request: Request) {
       message_ids?: unknown;
       folder?: unknown;
       restore?: unknown;
+      ledger_plane?: unknown;
     } | null;
+
+    const plane = guardCspMessagesLedgerPlane(body?.ledger_plane);
+    if (!plane.ok) {
+      return NextResponse.json(
+        { found: false, backend_ready: true, error: plane.error },
+        { status: plane.status, headers: NO_STORE },
+      );
+    }
 
     const folder = typeof body?.folder === "string" ? body.folder.trim() : "";
     if (!FOLDERS.has(folder)) {

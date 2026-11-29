@@ -2,6 +2,7 @@ import DashboardShell from "@/components/dashboard/DashboardShell";
 import PlatformAuthGuard from "@/components/platform/PlatformAuthGuard";
 import PlatformAccessGate from "@/components/platform/PlatformAccessGate";
 import { PlatformProfileProvider } from "@/components/platform/PlatformProfileProvider";
+import { PlatformSupportNavBadgeProvider } from "@/components/platform/support-center/PlatformSupportNavBadge";
 import { PlatformSellerAlertsProvider } from "@/components/platform/sellers/PlatformSellerAlerts";
 import { requirePlatformServerAccess } from "@/lib/auth/platform-server-access";
 import {
@@ -58,6 +59,9 @@ export default async function PlatformLayout({
             unread: t("platform.sellers.alerts.unread"),
           }}
         >
+        <PlatformSupportNavBadgeProvider
+          labels={{ needsAttention: t("platform.supportCenter.navBadge.needsAttention") }}
+        >
         <DashboardShell
           appName={t("common.appName")}
           planName={t("platform.sidebar.plan")}
@@ -101,6 +105,7 @@ export default async function PlatformLayout({
         >
           {children}
         </DashboardShell>
+        </PlatformSupportNavBadgeProvider>
         </PlatformSellerAlertsProvider>
       </PlatformProfileProvider>
       </PlatformAccessGate>

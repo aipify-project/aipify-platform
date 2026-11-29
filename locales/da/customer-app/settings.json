@@ -5,7 +5,7 @@
     "sections": {
       "notifications": "Notification levels",
       "presence": "Presence & desktop",
-      "quietHours": "Quiet hours",
+      "quietHours": "Stilleperioder",
       "executiveBriefing": "Presence & executive feed",
       "desktop": "Desktop presence",
       "developer": "Developer",
@@ -428,8 +428,8 @@
         }
       },
       "billingSubscription": {
-        "title": "Fakturering",
-        "description": "Se abonnement og kommerciel status.",
+        "title": "Abonnement og fakturering",
+        "description": "Se abonnement, fakturaer og kommerciel status.",
         "links": {
           "billing": {
             "href": "/app/settings/billing",
@@ -442,18 +442,28 @@
         "description": "Tilsluttede systemer, som organisationen bruger.",
         "links": {
           "connectedApps": {
-            "href": "/app/platform/integrations/connected",
+            "href": "/app/platform/integrations",
             "label": "Tilsluttede apps"
           }
         }
       },
       "developerAccess": {
-        "title": "Udvikler",
-        "description": "Installationstokens og udviklerdiagnostik for arbejdsområdet.",
+        "title": "Avancerede indstillinger",
+        "description": "Installationsnøgler, domænestatus og diagnostik for autoriserede roller.",
         "links": {
           "developer": {
             "href": "/app/settings/developer",
             "label": "Udviklerindstillinger"
+          }
+        }
+      },
+      "privacy": {
+        "title": "Privatliv",
+        "description": "Hvordan Aipify håndterer organisationens data og licenstillid.",
+        "links": {
+          "trustLicense": {
+            "href": "/app/license",
+            "label": "Tillid og licens"
           }
         }
       }
@@ -506,7 +516,10 @@
         "trialing": "Prøveperiode",
         "cancelled": "Afsluttet"
       }
-    }
+    },
+    "saveError": "Kunne ikke gemme præferencer. Prøv igen.",
+    "loadFailed": "Kunne ikke indlæse præferencer. Prøv igen.",
+    "homeBreadcrumb": "Arbejdsområde"
   },
   "governance": {
     "center": {
@@ -657,7 +670,18 @@
     "reportsTitle": "Compliance-rapporter",
     "reportsSubtitle": "Generer rapporter.",
     "generate": "Generer",
-    "noReports": "Ingen rapporter endnu."
+    "noReports": "Ingen rapporter endnu.",
+    "emptyTitle": "Sikkerhedsoversigt utilgængelig",
+    "emptyBody": "Aipify kunne ikke indlæse sikkerhedsstatus for dette arbejdsområde. Tjek din adgang, eller gå til loginbekræftelse.",
+    "loadError": "Noget uventet skete under indlæsning af sikkerhedsstatus. Prøv igen.",
+    "retry": "Prøv igen",
+    "backToSettings": "Tilbage til Indstillinger",
+    "secretsExpiring": "legitimationsoplysninger der kræver opmærksomhed",
+    "accessDeniedTitle": "Adgang begrænset",
+    "accessDeniedBody": "Du har ikke tilladelse til at se sikkerhed og overholdelse for dette arbejdsområde. Bed en ejer eller administrator om adgang.",
+    "loadErrorTitle": "Kunne ikke indlæse sikkerhedsoversigt",
+    "loadErrorBody": "Noget uventet skete under indlæsning af sikkerhedsstatus. Prøv igen.",
+    "openSecurityOverview": "Åbn sikkerhedsoversigt"
   },
   "enterpriseDeployment": {
     "title": "Enterprise-udrulning",
@@ -1327,7 +1351,13 @@
       "tabCapacity": "Kapacitet og brug",
       "tabLicense": "Licenscenter",
       "tabInvoices": "Fakturaer",
-      "productsUnavailable": "Produkttilgang er midlertidigt utilgængelig. Det er ikke det samme som nul produkter."
+      "productsUnavailable": "Produkttilgang er midlertidigt utilgængelig. Det er ikke det samme som nul produkter.",
+      "extraWebsitesTitle": "Tilføj flere websteder",
+      "extraWebsitesSubtitle": "Kompis Web-abonnementet inkluderer ét websted. Ekstra websteder får egen licens og svarskvote.",
+      "extraWebsitesDiscount": "50 % rabat",
+      "extraWebsitesManage": "Administrer websteder",
+      "extraWebsitesCheckoutUnavailable": "Bestilling af ekstra websteder åbnes, når organisationens betaling er klar.",
+      "extraWebsitesOrder": "Bestil opsætning"
     },
     "pricingPhilosophy": {
       "title": "Prissætningsfilosofi",
@@ -6082,37 +6112,26 @@
     "completed": "Fuldført"
   },
   "securityHub": {
-    "title": "Security",
-    "subtitle": "Manage sign-in verification, sessions, devices, and account protection for your workspace.",
-    "comingSoon": "Coming soon",
-    "planned": "Planned",
+    "title": "Sikkerhed",
+    "subtitle": "Administrer loginbekræftelse, gendannelse og kontosikkerhed for arbejdsområdet.",
+    "comingSoon": "Kommer snart",
+    "planned": "Planlagt",
+    "breadcrumbSettings": "Indstillinger",
     "items": {
       "signInVerification": {
-        "title": "Sign-in verification",
-        "description": "Protect administrative access with authenticator-based verification.",
-        "status": "Available"
-      },
-      "sessionManagement": {
-        "title": "Session management",
-        "description": "Review active sessions and sign out remotely when needed."
-      },
-      "deviceHistory": {
-        "title": "Device history",
-        "description": "See trusted devices that have accessed this workspace."
+        "title": "Loginbekræftelse",
+        "description": "Beskyt adgang med bekræftelse fra en godkendelsesapp.",
+        "status": "Tilgængelig"
       },
       "recoveryMethods": {
-        "title": "Recovery methods",
-        "description": "Manage recovery codes and backup sign-in options.",
-        "status": "Available"
-      },
-      "passkeys": {
-        "title": "Passkeys",
-        "description": "Future support for passwordless enterprise sign-in."
+        "title": "Gendannelsesmetoder",
+        "description": "Administrer gendannelseskoder og reservemuligheder for login.",
+        "status": "Tilgængelig"
       },
       "loginActivity": {
-        "title": "Login activity",
-        "description": "Review security events and sign-in activity in the Security Center.",
-        "status": "Available"
+        "title": "Loginaktivitet",
+        "description": "Se sikkerhedsbegivenheder og loginaktivitet i sikkerhedscentret.",
+        "status": "Tilgængelig"
       }
     }
   },

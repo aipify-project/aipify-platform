@@ -102,6 +102,8 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
     coreBlockedTitle: s("coreBlockedTitle"),
     coreBlockedBody: s("coreBlockedBody"),
     customer: s("customer"),
+    customerId: s("customerId"),
+    attachments: s("attachments"),
     category: s("category"),
     priority: s("priority"),
     assignee: s("assignee"),

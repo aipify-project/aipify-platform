@@ -4588,8 +4588,12 @@
       "appCustomers": "APP-kunder",
       "both": "Båda",
       "bothUnavailable": "Båda använder en Core-målgrupp med deduplicering. E-post förblir av.",
-      "mappedAudience": "Lagrad mottagargrupp"
-    }
+      "mappedAudience": "Lagrad mottagargrupp",
+      "bothSingleAudience": "Båda skapar ett meddelande för en gemensam målgrupp. Mottagare dedupliceras och det publiceras aldrig två gånger."
+    },
+    "publishConfirmDetail": "Publicera det här meddelandet till: {audience}?\n\nDetta är ett massmeddelande i portalen. E-postutskick är AV — ingen e-post skickas.",
+    "deliveryRateUnavailable": "Inte uppmätt",
+    "actionError": "Åtgärden kunde inte slutföras. Inget har ändrats. Försök igen."
   },
   "voiceOfCustomer": {
     "title": "Kundfeedbackcenter",
@@ -9219,6 +9223,11 @@
         "unknown": "Ändringen kunde inte sparas. Din text finns kvar här — försök igen.",
         "invalid_transition": "Den statusändringen är inte tillåten för detta ärende."
       }
+    },
+    "customerId": "Kund-ID",
+    "attachments": "Bilagor",
+    "navBadge": {
+      "needsAttention": "Supportärenden som behöver uppmärksamhet"
     }
   },
   "customersHub": {

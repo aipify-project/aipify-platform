@@ -45,6 +45,10 @@ function StatusPill({ label, className }: { label: string; className: string }) 
   );
 }
 
+function formatRate(value: number | null, unavailable: string): string {
+  return value === null ? unavailable : `${value}%`;
+}
+
 function formatDate(value: string | null): string {
   if (!value) return "—";
   return new Date(value).toLocaleDateString();
@@ -55,7 +59,6 @@ const EMPTY_FORM = {
   summary: "",
   full_content: "",
   category: "system_update",
-  audience: "growth_partners",
   requires_approval: false,
   country: "",
   language: "",
@@ -75,6 +78,7 @@ export function GlobalAnnouncementCenterPanel({
   const [form, setForm] = useState(EMPTY_FORM);
   const [selected, setSelected] = useState<AnnouncementRow | null>(null);
   const [broadcastGroup, setBroadcastGroup] = useState<BroadcastRecipientGroup>("sellers");
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const load = useCallback(async (activeFilters: AnnouncementFilters) => {
     setLoading(true);
@@ -126,6 +130,7 @@ export function GlobalAnnouncementCenterPanel({
     async (payload: Record<string, unknown>) => {
       const id = String(payload.announcement_id ?? "create");
       setBusyId(id);
+      setActionError(null);
       try {
         const res = await fetch("/api/global-announcements/actions", {
           method: "POST",
@@ -135,12 +140,16 @@ export function GlobalAnnouncementCenterPanel({
         if (res.ok) {
           setForm(EMPTY_FORM);
           await load(filters);
+          return;
         }
+        setActionError(labels.actionError);
+      } catch {
+        setActionError(labels.actionError);
       } finally {
         setBusyId(null);
       }
     },
-    [filters, load]
+    [filters, load, labels.actionError]
   );
 
   if (loading && !center) {
@@ -321,7 +330,7 @@ export function GlobalAnnouncementCenterPanel({
           <OverviewCard label={labels.overview.campaigns} value={overview.targeted_campaigns} />
           <OverviewCard
             label={labels.overview.deliveryRate}
-            value={`${overview.delivery_success_rate}%`}
+            value={formatRate(overview.delivery_success_rate, labels.deliveryRateUnavailable)}
           />
           <OverviewCard
             label={labels.overview.requiringReview}
@@ -333,6 +342,14 @@ export function GlobalAnnouncementCenterPanel({
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-gray-900">{labels.sections.create}</h2>
         <p className="mt-2 text-sm text-gray-600">{labels.emailChannelUnavailable}</p>
+        {actionError ? (
+          <p
+            className="mt-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+            role="alert"
+          >
+            {actionError}
+          </p>
+        ) : null}
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="text-sm sm:col-span-2">
             <span className="text-xs text-gray-500">{labels.broadcastGroups.label}</span>
@@ -340,10 +357,7 @@ export function GlobalAnnouncementCenterPanel({
               className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
               value={broadcastGroup}
               onChange={(e) => {
-                const next = e.target.value as BroadcastRecipientGroup;
-                setBroadcastGroup(next);
-                const audience = audienceForBroadcastGroup(next);
-                if (audience) setForm((prev) => ({ ...prev, audience }));
+                setBroadcastGroup(e.target.value as BroadcastRecipientGroup);
               }}
             >
               <option value="sellers">{labels.broadcastGroups.sellers}</option>
@@ -363,7 +377,7 @@ export function GlobalAnnouncementCenterPanel({
                 : "—"}
               {broadcastGroup === "both" ? (
                 <span className="mt-1 block text-xs text-gray-500">
-                  {labels.broadcastGroups.bothUnavailable}
+                  {labels.broadcastGroups.bothSingleAudience}
                 </span>
               ) : null}
             </p>
@@ -402,20 +416,6 @@ export function GlobalAnnouncementCenterPanel({
               {ANNOUNCEMENT_CATEGORIES.map((key) => (
                 <option key={key} value={key}>
                   {labels.categories[key]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="text-sm">
-            <span className="text-xs text-gray-500">{labels.form.audience}</span>
-            <select
-              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
-              value={form.audience}
-              onChange={(e) => setForm((prev) => ({ ...prev, audience: e.target.value }))}
-            >
-              {TARGET_AUDIENCES.map((key) => (
-                <option key={key} value={key}>
-                  {labels.audiences[key]}
                 </option>
               ))}
             </select>
@@ -462,7 +462,7 @@ export function GlobalAnnouncementCenterPanel({
               summary: form.summary,
               full_content: form.full_content,
               category: form.category,
-              audience: mappedAudience ?? form.audience,
+              audience: mappedAudience,
               requires_approval: form.requires_approval,
               delivery_channels: ["in_app", "notification_center"],
               audience_filters: {
@@ -552,7 +552,12 @@ export function GlobalAnnouncementCenterPanel({
                             type="button"
                             disabled={busyId === row.id}
                             onClick={() => {
-                              if (typeof window !== "undefined" && !window.confirm(labels.confirmPublish)) {
+                              const audienceLabel = labels.audiences[row.audience] || row.audience;
+                              const confirmText = `${labels.publishConfirmDetail.replace(
+                                "{audience}",
+                                audienceLabel,
+                              )}\n\n${labels.confirmPublish}`;
+                              if (typeof window !== "undefined" && !window.confirm(confirmText)) {
                                 return;
                               }
                               void handleAction({ action: "publish", announcement_id: row.id });
@@ -641,7 +646,9 @@ export function GlobalAnnouncementCenterPanel({
                     <td className="px-3 py-3">{row.views}</td>
                     <td className="px-3 py-3">{row.email_opens}</td>
                     <td className="px-3 py-3">{row.click_rate}%</td>
-                    <td className="px-3 py-3">{row.delivery_success_rate}%</td>
+                    <td className="px-3 py-3">
+                      {formatRate(row.delivery_success_rate, labels.deliveryRateUnavailable)}
+                    </td>
                   </tr>
                 ))
               )}

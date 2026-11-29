@@ -6093,8 +6093,12 @@
       "appCustomers": "APP-kunder",
       "both": "Begge",
       "bothUnavailable": "Begge bruger én Core-målgruppe med deduplicering. E-mail forbliver fra.",
-      "mappedAudience": "Gemt modtagergruppe"
-    }
+      "mappedAudience": "Gemt modtagergruppe",
+      "bothSingleAudience": "Begge opretter én meddelelse til én samlet målgruppe. Modtagere dedupliceres, og den publiceres aldrig to gange."
+    },
+    "publishConfirmDetail": "Publicér denne meddelelse til: {audience}?\n\nDette er en masse-meddelelse i portalen. E-mailudsendelse er FRA — ingen e-mail sendes.",
+    "deliveryRateUnavailable": "Ikke målt",
+    "actionError": "Handlingen kunne ikke gennemføres. Intet er ændret. Prøv igen."
   },
   "revenueOperations": {
     "title": "Revenue Operations",
@@ -8697,6 +8701,11 @@
         "unknown": "Ændringen kunne ikke gemmes. Din tekst er stadig her — prøv igen.",
         "invalid_transition": "Denne statusændring er ikke tilladt for denne sag."
       }
+    },
+    "customerId": "Kunde-ID",
+    "attachments": "Bilag",
+    "navBadge": {
+      "needsAttention": "Supportsager der kræver opmærksomhed"
     }
   },
   "customersHub": {

@@ -1,5 +1,6 @@
 "use client";
 
+import { AddExtraWebsitesCard } from "@/components/app/settings/billing/AddExtraWebsitesCard";
 import { KompisProductPortfolio } from "@/components/app/settings/billing/KompisProductPortfolio";
 import {
   SubscriptionTabNav,
@@ -413,6 +414,17 @@ export function SubscriptionWorkspace({
             <AipifyLoader centered />
           ) : (
             <div className="space-y-6">
+              <AddExtraWebsitesCard
+                labels={{
+                  title: portfolio.extraWebsitesTitle,
+                  subtitle: portfolio.extraWebsitesSubtitle,
+                  discountBadge: portfolio.extraWebsitesDiscount,
+                  manageSites: portfolio.extraWebsitesManage,
+                  manageSitesHref: "/app/website-kompis",
+                  checkoutUnavailable: portfolio.extraWebsitesCheckoutUnavailable,
+                  orderSetup: portfolio.extraWebsitesOrder,
+                }}
+              />
               <section className={AppLayoutClasses.card}>
                 <h3 className={AppPremiumShell.sectionTitle}>{labels.sections.limits}</h3>
                 {knownLimits.length > 0 ? (

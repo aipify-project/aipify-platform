@@ -80,6 +80,11 @@ function TicketTable({ items, selectedId, viewerUserId, locale, labels, onOpen }
                   </td>
                   <td className="px-3 py-3 text-sm text-[color:var(--aipify-text)]">
                     {row.company_name || "—"}
+                    {row.product_label ? (
+                      <span className="block text-xs text-[color:var(--aipify-text-secondary)]">
+                        {row.product_label}
+                      </span>
+                    ) : null}
                   </td>
                   <td className="px-3 py-3 text-sm text-[color:var(--aipify-text)]">
                     {labelFor(labels.channelLabels, row.channel)}
@@ -168,6 +173,7 @@ function TicketCards({
               </span>
               <span className="mt-1 block text-xs text-[color:var(--aipify-text-secondary)]">
                 {row.company_name || "—"} · {labelFor(labels.channelLabels, row.channel)}
+                {row.product_label ? ` · ${row.product_label}` : ""}
               </span>
               <span className="mt-2 flex flex-wrap items-center gap-2">
                 <StatusChip
