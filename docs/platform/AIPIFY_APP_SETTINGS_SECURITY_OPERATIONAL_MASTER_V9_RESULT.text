@@ -23,10 +23,10 @@
 
 | Project | Deploy | State | SHA |
 | --- | --- | --- | --- |
-| aipify-platform | `dpl_8YS4icsw8Cim6NyvncS3wBDGMEmQ` | BUILDING | `37227cba7` |
-| aipify-platform-iz5z | `dpl_6gXqXjB9DuArABwcC6JVkE2p9nhG` | BUILDING | `37227cba7` |
+| aipify-platform | `dpl_8YS4icsw8Cim6NyvncS3wBDGMEmQ` | READY | `37227cba7` |
+| aipify-platform-iz5z | `dpl_6gXqXjB9DuArABwcC6JVkE2p9nhG` | READY | `37227cba7` |
 
-**Status:** MERGED · Production deploy in progress (not COMPLETE without READY + E2E)
+**Status:** LIVE (ordinary APP code)
 
 ---
 
