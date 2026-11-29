@@ -29,8 +29,10 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   const [privacyUrl, setPrivacyUrl] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [persisted, setPersisted] = useState(false);
+  const [writesActivated, setWritesActivated] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
 
-  async function loadBranding() {
+  async function loadBranding(opts?: { keepSavedNotice?: boolean }) {
     setLoading(true);
     try {
       const res = await fetch("/api/app/sales-partner/branding", {
@@ -67,10 +69,16 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       setTermsUrl(data.branding.termsUrl ?? "");
       setPrivacyUrl(data.branding.privacyUrl ?? "");
       setPersisted(data.persisted === true);
+      setWritesActivated(data.writesActivated === true);
       if (data.writesActivated === false || data.notice === "branding_writer_not_activated") {
         setNotice(labels.brandingSaveBlocked);
+        setSavedFlash(false);
+      } else if (opts?.keepSavedNotice) {
+        setNotice(labels.brandingPersisted);
+        setSavedFlash(true);
       } else {
         setNotice(null);
+        setSavedFlash(false);
       }
     } catch {
       setNotice(labels.retry);
@@ -125,11 +133,19 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
 
     if (data?.saved === true && data?.persisted === true) {
       setPersisted(true);
-      setNotice(null);
+      // Re-read authoritative Core snapshot after save.
+      await loadBranding({ keepSavedNotice: true });
       return;
     }
     setPersisted(false);
-    setNotice(labels.brandingSaveBlocked);
+    setSavedFlash(false);
+    const reason = data?.error?.trim();
+    setNotice(
+      reason === "branding_writer_not_activated" || !writesActivated
+        ? labels.brandingSaveBlocked
+        : labels.brandingIssues[reason as keyof typeof labels.brandingIssues] ??
+            labels.brandingSaveBlocked,
+    );
   }
 
   if (loading) {
@@ -230,12 +246,21 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
 
       <div
         className="rounded-2xl border border-[color:var(--aipify-border)] p-5"
-        style={{ background: "#fff", borderTop: `4px solid ${primaryColor}` }}
+        style={{
+          background: "#fff",
+          borderTop: `4px solid ${primaryColor}`,
+          boxShadow: `inset 0 -3px 0 0 ${secondaryColor}`,
+        }}
       >
-        <p className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+        <p className="text-xs uppercase tracking-wide" style={{ color: secondaryColor }}>
           {programName}
         </p>
-        <p className="mt-1 text-lg font-semibold">{companyName}</p>
+        <p className="mt-1 text-lg font-semibold" style={{ color: primaryColor }}>
+          {companyName}
+        </p>
+        {websiteUrl ? (
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{websiteUrl}</p>
+        ) : null}
         <ProductOfAipifyFooter module="sales_partner" contentKey="branding_preview" className="mt-4" />
       </div>
 

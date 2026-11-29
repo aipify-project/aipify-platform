@@ -1,0 +1,73 @@
+AGENT 4 — V18 CONSOLIDATED YES PACK
+Do not apply until the named token is received.
+
+================================================================
+ALREADY APPLIED (do not reapply)
+================================================================
+ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK — applied (gate remains writes_enabled=false)
+V14 branding repair NOT reapplied.
+
+ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+YES_AGENT4_V16_PRODUCTION_BRANDING_FOUNDATION — applied
+FILE=docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+SHA256=f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+MCP/canonical: 20261129174154 / 20261129190000
+
+YES_AGENT4_V17_PRODUCTION_BRANDING_DB_GATE_ON — applied 2026-11-29
+FILE=docs/platform/sql-candidates/sales_partner_branding_production_db_gate_on_v1.sql
+SHA256=a4033854d6ceb99640ae9f56f65437b20f8e58b2d174a4adb40e879336c3cfd8
+MCP ledger: 20261129182203 (sales_partner_branding_production_db_gate_on_v1)
+Before: writes_enabled=false · After: writes_enabled=true (updated_at 2026-11-29 18:22:03+00)
+Rollback: UPDATE public.sales_partner_branding_write_gate SET writes_enabled=false WHERE gate_key='tenant_commercial';
+Security preflight before apply:
+- Staging gate-off proven (writes_enabled=false)
+- No set_sales_partner_branding_write_gate client setter (0)
+- authenticated: no SELECT/UPDATE on gate/branding/audit tables
+- anon: no execute on get/upsert
+- authenticated: execute on get/upsert only; upsert still requires auth.uid + gate + owner/admin + commercial license + CSP deny
+- service_role can UPDATE gate table (privileged path only) and EXECUTE upsert (auth.uid null → Unauthorized)
+Do NOT reapply.
+
+YES_AGENT4_V17_PRODUCTION_BRANDING_APP_WRITER — applied in APP code this V18 release
+FLAG: lib/sales-partner-commercial-product/constants.ts
+SALES_PARTNER_BRANDING_WRITES_ACTIVATED: false → true
+Rollback: set constant false + redeploy
+Depends on: Production DB gate ON (verified)
+Does NOT activate Staging app writer (separate token YES_AGENT4_V17_STAGING_BRANDING_APP_WRITER)
+
+MM Production schema already installed: 20261129002137 / 20261129002438 — do not reapply.
+
+================================================================
+STILL GATED (need exact token)
+================================================================
+1) STAGING BRANDING APP WRITER
+Token: YES_AGENT4_V17_STAGING_BRANDING_APP_WRITER
+Note: Staging DB gate is still false — Staging writer alone cannot persist until Staging gate YES (not requested).
+
+2) MARKETING MATERIALS
+YES_AGENT4_V18_MM_WRITES_ON
+YES_AGENT4_V18_MM_STORAGE_ON
+YES_AGENT4_V18_MM_PUBLIC_EMBED_ON
+YES_AGENT4_V18_POA_ATTRIBUTION_PERSISTENCE_ON
+(aliases YES_AGENT4_V17_MM_* accepted)
+
+3) EMAIL TRANSPORT (named recipient required)
+YES_AGENT4_V18_EMAIL_STAGING_SEND recipient=<owner_approved>
+YES_AGENT4_V18_EMAIL_PRODUCTION_SEND recipient=<owner_approved>
+
+4) LEGAL PUBLICATION
+YES_AGENT4_V18_LEGAL_PUBLISH (names policies + locales)
+See docs/legal/AGENT_4_V18_LEGAL_DRAFT_UNRESOLVED_FACTS.text
+
+5) BRANDING E2E TESTWRITE (authorized session + paid license)
+YES_AGENT4_V18_PRODUCTION_BRANDING_E2E_TESTWRITE
+Scope: one harmless color/name change + reload proof + restore original
+Do not invent Production tenant writes without this token.
+
+================================================================
+NOT IN SCOPE
+================================================================
+- Foundation reapply · Staging foundation reapply · #584 · Kompis public chain
+- Stripe fulfillment / refund / license seed (Agent 1)
+- New users · bulk email · private bucket public

@@ -32,7 +32,17 @@ export async function GET() {
     if (counts.ready) overview = counts.data;
 
     return NextResponse.json(
-      { found: true, backend_ready: true, rows: materials, materials, overview },
+      {
+        found: true,
+        backend_ready: true,
+        rows: materials,
+        materials,
+        overview,
+        writes_activated: isMarketingMaterialsWritesActivated(),
+        notice: isMarketingMaterialsWritesActivated()
+          ? "materials_catalog_ready"
+          : "materials_writes_fail_closed",
+      },
       { headers: NO_STORE },
     );
   } catch {
