@@ -59,7 +59,10 @@
       "preview": "Перегляд",
       "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
       "required": "Обов’язково",
-      "optional": "За бажанням"
+      "optional": "За бажанням",
+      "event": "Подія",
+      "category": "Категорія",
+      "status": "Статус"
     },
     "retry": "Спробувати знову",
     "fields": {

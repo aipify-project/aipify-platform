@@ -15,7 +15,7 @@ import {
 } from "./email-templates";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
-assert.equal(SALES_PARTNER_COMMERCIAL_SALES_ROUTE, "/app/products/sales-partner");
+assert.equal(SALES_PARTNER_COMMERCIAL_SALES_ROUTE, "/app/store/sales-partner");
 
 const empty = presentSalesPartnerCatalogLevels([]);
 assert.ok(empty.every((row) => row.priceAvailable === false));
@@ -28,7 +28,11 @@ assert.equal(page.freeCspSeparate, true);
 
 const branding = defaultSalesPartnerWhiteLabel("Example Co", "Partners");
 assert.equal(branding.allowRemoveVendorAttribution, false);
-assert.ok(Array.isArray(validateSalesPartnerWhiteLabel(branding)));
+const valid = validateSalesPartnerWhiteLabel(branding);
+assert.equal(valid.ok, true);
+const invalid = validateSalesPartnerWhiteLabel({ ...branding, primaryColor: "bad" });
+assert.equal(invalid.ok, false);
+if (!invalid.ok) assert.ok(invalid.issues.includes("invalid_primary_color"));
 
 assert.ok(SALES_PARTNER_EMAIL_TEMPLATES.length >= 10);
 const key = SALES_PARTNER_EMAIL_TEMPLATES.find((t) => t.key === "partner_welcome")?.key

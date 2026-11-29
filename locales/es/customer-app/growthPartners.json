@@ -46,7 +46,10 @@
       "preview": "Vista previa",
       "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
       "required": "Obligatorio",
-      "optional": "Opcional"
+      "optional": "Opcional",
+      "event": "Evento",
+      "category": "Categoría",
+      "status": "Estado"
     },
     "retry": "Intentar de nuevo",
     "fields": {

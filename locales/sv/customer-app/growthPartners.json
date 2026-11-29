@@ -563,7 +563,10 @@
       "preview": "Förhandsgranska",
       "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
       "required": "Obligatorisk",
-      "optional": "Valfri"
+      "optional": "Valfri",
+      "event": "Händelse",
+      "category": "Kategori",
+      "status": "Status"
     },
     "retry": "Försök igen",
     "fields": {

@@ -563,7 +563,10 @@
       "preview": "Forhåndsvisning",
       "sendBlocked": "Testsending er blokkert til godkjent mottaker og transportgate er aktivert.",
       "required": "Obligatorisk",
-      "optional": "Valgfri"
+      "optional": "Valgfri",
+      "event": "Hendelse",
+      "category": "Kategori",
+      "status": "Status"
     },
     "retry": "Prøv igjen",
     "fields": {

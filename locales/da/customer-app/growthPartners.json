@@ -563,7 +563,10 @@
       "preview": "Forhåndsvisning",
       "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
       "required": "Obligatorisk",
-      "optional": "Valgfri"
+      "optional": "Valgfri",
+      "event": "Hændelse",
+      "category": "Kategori",
+      "status": "Status"
     },
     "retry": "Prøv igen",
     "fields": {
