@@ -545,7 +545,15 @@
       "seatsLabel": "aktive sælgere",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
       "adminTitle": "Virksomhedsadministration",
-      "sellerTitle": "Sælgerportal"
+      "sellerTitle": "Sælgerportal",
+      "ctaOnboarding": "Programopsætning",
+      "termsTitle": "Vilkår og købsbetingelser",
+      "termsBody": "Planer faktureres månedligt ekskl. moms, når de er offentliggjort i kataloget. Køb forbliver lukket, indtil fakturering er aktiveret. Gratis Aipify Growth Partners er et separat program. Product of Aipify-attribution er påkrævet på alle systemflader.",
+      "capacityDiffersNote": "Alle planer inkluderer de samme Sales Partner-funktioner — kapacitet (aktive sælgere) er det, der adskiller dem.",
+      "marketplaceLink": "Tilbage til markedspladsen",
+      "licenseTitle": "Din licens",
+      "licenseActive": "En aktiv Sales Partner-licens er bekræftet for dette arbejdsområde.",
+      "licenseUnavailable": "Licensstatus er utilgængelig, indtil Core-rettigheder er forbundet."
     },
     "status": {
       "available": "Available",
@@ -555,7 +563,9 @@
     "branding": {
       "title": "Sales Partner-branding",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Gem branding forbliver lukket, indtil Core-persistens er aktiveret."
+      "saveBlocked": "Gem branding forbliver lukket, indtil Core-persistens er aktiveret.",
+      "persisted": "Gemt i Core",
+      "notPersisted": "Ikke gemt i Core endnu"
     },
     "emailAdmin": {
       "title": "Sales Partner e-mailskabeloner",
@@ -576,8 +586,31 @@
       "secondary": "Sekundærfarve",
       "website": "Websted",
       "support": "Supportkontakt",
-      "replyTo": "Svar-til"
+      "replyTo": "Svar-til",
+      "terms": "Vilkårs-URL",
+      "privacy": "Privatlivs-URL"
     },
-    "save": "Gem"
+    "save": "Gem",
+    "onboarding": {
+      "title": "Sales Partner-opsætning",
+      "subtitle": "Fuldfør disse trin, efter at organisationslicensen er aktiv. Trin forbliver blokerede, indtil Core bekræfter rettigheder.",
+      "licenseActive": "Licensen ser ud til at være aktiv for dette arbejdsområde.",
+      "licenseInactive": "Ingen aktiv Sales Partner-licens bekræftet endnu — opsætning forbliver blokeret.",
+      "blocked": "Blokeret",
+      "open": "Åbn",
+      "noFalseComplete": "Opsætning markeres aldrig som fuldført uden Core-bekræftelse.",
+      "steps": {
+        "company_profile": "Virksomhedsprofil",
+        "logo": "Programlogo",
+        "program_name": "Programnavn",
+        "support": "Supportkontakt",
+        "locales": "Programsprog",
+        "products": "Produkter og kapacitet",
+        "commission": "Provisionsregler",
+        "invite_sellers": "Inviter sælgere",
+        "marketing_materials": "Markedsføringsmateriale",
+        "email_templates": "E-mailskabeloner"
+      }
+    }
   }
 }

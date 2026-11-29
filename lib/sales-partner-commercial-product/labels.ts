@@ -35,6 +35,9 @@ export type SalesPartnerCommercialLabels = {
   ctaContact: string;
   ctaViewBranding: string;
   ctaViewEmails: string;
+  ctaOnboarding: string;
+  termsTitle: string;
+  termsBody: string;
   statusAvailable: string;
   statusComingSoon: string;
   statusDepends: string;
@@ -42,6 +45,18 @@ export type SalesPartnerCommercialLabels = {
   brandingTitle: string;
   brandingSubtitle: string;
   brandingSaveBlocked: string;
+  brandingPersisted: string;
+  brandingNotPersisted: string;
+  fieldTerms: string;
+  fieldPrivacy: string;
+  onboardingTitle: string;
+  onboardingSubtitle: string;
+  onboardingLicenseActive: string;
+  onboardingLicenseInactive: string;
+  onboardingBlocked: string;
+  onboardingOpen: string;
+  onboardingNoFalseComplete: string;
+  onboardingSteps: Record<string, string>;
   emailAdminTitle: string;
   emailAdminSubtitle: string;
   emailPreview: string;
@@ -52,6 +67,11 @@ export type SalesPartnerCommercialLabels = {
   emailCategory: string;
   emailStatus: string;
   emptyCatalog: string;
+  capacityDiffersNote: string;
+  marketplaceLink: string;
+  licenseTitle: string;
+  licenseActive: string;
+  licenseUnavailable: string;
   retry: string;
 };
 
@@ -89,6 +109,9 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     ctaContact: t(`${NS}.sales.ctaContact`),
     ctaViewBranding: t(`${NS}.sales.ctaViewBranding`),
     ctaViewEmails: t(`${NS}.sales.ctaViewEmails`),
+    ctaOnboarding: t(`${NS}.sales.ctaOnboarding`),
+    termsTitle: t(`${NS}.sales.termsTitle`),
+    termsBody: t(`${NS}.sales.termsBody`),
     statusAvailable: t(`${NS}.status.available`),
     statusComingSoon: t(`${NS}.status.comingSoon`),
     statusDepends: t(`${NS}.status.depends`),
@@ -96,6 +119,29 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     brandingTitle: t(`${NS}.branding.title`),
     brandingSubtitle: t(`${NS}.branding.subtitle`),
     brandingSaveBlocked: t(`${NS}.branding.saveBlocked`),
+    brandingPersisted: t(`${NS}.branding.persisted`),
+    brandingNotPersisted: t(`${NS}.branding.notPersisted`),
+    fieldTerms: t(`${NS}.fields.terms`),
+    fieldPrivacy: t(`${NS}.fields.privacy`),
+    onboardingTitle: t(`${NS}.onboarding.title`),
+    onboardingSubtitle: t(`${NS}.onboarding.subtitle`),
+    onboardingLicenseActive: t(`${NS}.onboarding.licenseActive`),
+    onboardingLicenseInactive: t(`${NS}.onboarding.licenseInactive`),
+    onboardingBlocked: t(`${NS}.onboarding.blocked`),
+    onboardingOpen: t(`${NS}.onboarding.open`),
+    onboardingNoFalseComplete: t(`${NS}.onboarding.noFalseComplete`),
+    onboardingSteps: {
+      company_profile: t(`${NS}.onboarding.steps.company_profile`),
+      logo: t(`${NS}.onboarding.steps.logo`),
+      program_name: t(`${NS}.onboarding.steps.program_name`),
+      support: t(`${NS}.onboarding.steps.support`),
+      locales: t(`${NS}.onboarding.steps.locales`),
+      products: t(`${NS}.onboarding.steps.products`),
+      commission: t(`${NS}.onboarding.steps.commission`),
+      invite_sellers: t(`${NS}.onboarding.steps.invite_sellers`),
+      marketing_materials: t(`${NS}.onboarding.steps.marketing_materials`),
+      email_templates: t(`${NS}.onboarding.steps.email_templates`),
+    },
     emailAdminTitle: t(`${NS}.emailAdmin.title`),
     emailAdminSubtitle: t(`${NS}.emailAdmin.subtitle`),
     emailPreview: t(`${NS}.emailAdmin.preview`),
@@ -106,6 +152,11 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     emailCategory: t(`${NS}.emailAdmin.category`),
     emailStatus: t(`${NS}.emailAdmin.status`),
     emptyCatalog: t(`${NS}.sales.emptyCatalog`),
+    capacityDiffersNote: t(`${NS}.sales.capacityDiffersNote`),
+    marketplaceLink: t(`${NS}.sales.marketplaceLink`),
+    licenseTitle: t(`${NS}.sales.licenseTitle`),
+    licenseActive: t(`${NS}.sales.licenseActive`),
+    licenseUnavailable: t(`${NS}.sales.licenseUnavailable`),
     retry: t(`${NS}.retry`),
   };
 }

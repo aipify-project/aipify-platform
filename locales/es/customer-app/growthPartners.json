@@ -28,7 +28,15 @@
       "seatsLabel": "vendedores activos",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
       "adminTitle": "Administración de la empresa",
-      "sellerTitle": "Portal del vendedor"
+      "sellerTitle": "Portal del vendedor",
+      "ctaOnboarding": "Configuración del programa",
+      "termsTitle": "Términos y condiciones de compra",
+      "termsBody": "Los planes se facturan mensualmente sin IVA cuando están publicados en el catálogo. La compra permanece cerrada hasta que se active la facturación. Los Growth Partners gratuitos de Aipify son un programa aparte. La atribución Product of Aipify es obligatoria en todas las superficies del sistema.",
+      "capacityDiffersNote": "Todos los planes incluyen las mismas capacidades de Sales Partner: lo que cambia es la capacidad (vendedores activos).",
+      "marketplaceLink": "Volver al marketplace",
+      "licenseTitle": "Tu licencia",
+      "licenseActive": "Se confirma una licencia activa de Sales Partner para este espacio de trabajo.",
+      "licenseUnavailable": "El estado de la licencia no está disponible hasta conectar los derechos de Core."
     },
     "status": {
       "available": "Available",
@@ -38,7 +46,9 @@
     "branding": {
       "title": "Marca de Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "El guardado de marca permanece cerrado hasta activar la persistencia de Core."
+      "saveBlocked": "El guardado de marca permanece cerrado hasta activar la persistencia de Core.",
+      "persisted": "Guardado en Core",
+      "notPersisted": "Aún no guardado en Core"
     },
     "emailAdmin": {
       "title": "Plantillas de correo de Sales Partner",
@@ -59,8 +69,31 @@
       "secondary": "Color secundario",
       "website": "Sitio web",
       "support": "Contacto de soporte",
-      "replyTo": "Responder a"
+      "replyTo": "Responder a",
+      "terms": "URL de términos",
+      "privacy": "URL de privacidad"
     },
-    "save": "Guardar"
+    "save": "Guardar",
+    "onboarding": {
+      "title": "Configuración de Sales Partner",
+      "subtitle": "Completa estos pasos después de que la licencia de la organización esté activa. Los pasos permanecen bloqueados hasta que Core confirme los derechos.",
+      "licenseActive": "La licencia parece activa para este espacio de trabajo.",
+      "licenseInactive": "Aún no hay una licencia activa de Sales Partner confirmada: la configuración permanece bloqueada.",
+      "blocked": "Bloqueado",
+      "open": "Abrir",
+      "noFalseComplete": "La configuración nunca se marca como completa sin confirmación de Core.",
+      "steps": {
+        "company_profile": "Perfil de la empresa",
+        "logo": "Logotipo del programa",
+        "program_name": "Nombre del programa",
+        "support": "Contacto de soporte",
+        "locales": "Idiomas del programa",
+        "products": "Productos y capacidad",
+        "commission": "Reglas de comisión",
+        "invite_sellers": "Invitar vendedores",
+        "marketing_materials": "Materiales de marketing",
+        "email_templates": "Plantillas de correo"
+      }
+    }
   }
 }

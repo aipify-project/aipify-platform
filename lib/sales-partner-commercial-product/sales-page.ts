@@ -10,9 +10,11 @@ import {
   type PublishedSalesPartnerLevelRow,
   type SalesPartnerLevelPresentation,
 } from "./catalog-pricing";
+import { WORKSPACE_PRODUCT_HEROES } from "@/lib/commercial-packages/product-hero";
 import {
   SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE,
+  SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_PRODUCT_KEY,
   SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
 } from "./constants";
@@ -36,9 +38,19 @@ export const SALES_PARTNER_COMMERCIAL_FEATURES: SalesPartnerFeatureRow[] = [
   { id: "seller_broadcast", availability: "depends_agent", agentDependency: "agent3" },
 ];
 
+export type SalesPartnerLicensePresentation = {
+  active: boolean;
+  levelKey: string | null;
+  maxActiveSellers: number | null;
+  activeSellers: number | null;
+  upgradeAvailable: boolean;
+  source: "core" | "unavailable";
+};
+
 export type SalesPartnerSalesPageModel = {
   productKey: typeof SALES_PARTNER_COMMERCIAL_PRODUCT_KEY;
   route: typeof SALES_PARTNER_COMMERCIAL_SALES_ROUTE;
+  marketplaceHref: "/app/store";
   freeCspSeparate: true;
   tenantProgramId: string;
   levels: SalesPartnerLevelPresentation[];
@@ -51,20 +63,52 @@ export type SalesPartnerSalesPageModel = {
   purchaseUiAllowed: false;
   brandingRoute: typeof SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE;
   emailTemplatesRoute: typeof SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE;
+  onboardingRoute: typeof SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE;
+  /** Approved existing public brand asset — not a synthetic product scene. */
+  heroLogoSrc: string | null;
+  license: SalesPartnerLicensePresentation;
+  sameFeaturesCapacityDiffers: true;
   vatNoteKey: "ex_vat_monthly";
 };
 
 export function buildSalesPartnerSalesPageModel(input?: {
   catalogLevels?: PublishedSalesPartnerLevelRow[] | null;
   env?: Record<string, string | undefined>;
+  license?: Partial<SalesPartnerLicensePresentation> | null;
 }): SalesPartnerSalesPageModel {
   const gate = resolveAppCommerceCheckoutGate(input?.env);
   const purchaseAllowed =
     SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION.purchaseUi.mayClaimPurchasableBeforePaymentIntegration;
 
+  const licenseFromCore = input?.license?.source === "core";
+  const license: SalesPartnerLicensePresentation = licenseFromCore
+    ? {
+        active: Boolean(input?.license?.active),
+        levelKey: input?.license?.levelKey ?? null,
+        maxActiveSellers:
+          typeof input?.license?.maxActiveSellers === "number"
+            ? input.license.maxActiveSellers
+            : null,
+        activeSellers:
+          typeof input?.license?.activeSellers === "number"
+            ? input.license.activeSellers
+            : null,
+        upgradeAvailable: Boolean(input?.license?.upgradeAvailable),
+        source: "core",
+      }
+    : {
+        active: false,
+        levelKey: null,
+        maxActiveSellers: null,
+        activeSellers: null,
+        upgradeAvailable: false,
+        source: "unavailable",
+      };
+
   return {
     productKey: SALES_PARTNER_COMMERCIAL_PRODUCT_KEY,
     route: SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
+    marketplaceHref: "/app/store",
     freeCspSeparate: true,
     tenantProgramId: SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION.tenantCommercialProgram.id,
     levels: presentSalesPartnerCatalogLevels(input?.catalogLevels),
@@ -88,6 +132,10 @@ export function buildSalesPartnerSalesPageModel(input?: {
     purchaseUiAllowed: false,
     brandingRoute: SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
     emailTemplatesRoute: SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE,
+    onboardingRoute: SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
+    heroLogoSrc: WORKSPACE_PRODUCT_HEROES.sales_partner.logoSrc,
+    license,
+    sameFeaturesCapacityDiffers: true,
     vatNoteKey: "ex_vat_monthly",
   };
 }

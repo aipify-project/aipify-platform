@@ -41,7 +41,15 @@
       "seatsLabel": "aktywni sprzedawcy",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
       "adminTitle": "Administracja firmy",
-      "sellerTitle": "Portal sprzedawcy"
+      "sellerTitle": "Portal sprzedawcy",
+      "ctaOnboarding": "Konfiguracja programu",
+      "termsTitle": "Warunki i zasady zakupu",
+      "termsBody": "Plany są rozliczane miesięcznie bez VAT, gdy są opublikowane w katalogu. Zakup pozostaje zamknięty do aktywacji rozliczeń. Bezpłatni Aipify Growth Partners to osobny program. Atrybucja Product of Aipify jest wymagana na wszystkich powierzchniach systemowych.",
+      "capacityDiffersNote": "Wszystkie plany obejmują te same możliwości Sales Partner — różni je pojemność (aktywni sprzedawcy).",
+      "marketplaceLink": "Powrót do marketplace",
+      "licenseTitle": "Twoja licencja",
+      "licenseActive": "Aktywna licencja Sales Partner jest potwierdzona dla tej przestrzeni roboczej.",
+      "licenseUnavailable": "Status licencji jest niedostępny, dopóki uprawnienia Core nie są połączone."
     },
     "status": {
       "available": "Available",
@@ -51,7 +59,9 @@
     "branding": {
       "title": "Marka Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Zapisywanie marki pozostaje zamknięte do aktywacji trwałego zapisu Core."
+      "saveBlocked": "Zapisywanie marki pozostaje zamknięte do aktywacji trwałego zapisu Core.",
+      "persisted": "Zapisano w Core",
+      "notPersisted": "Jeszcze nie zapisano w Core"
     },
     "emailAdmin": {
       "title": "Szablony e-mail Sales Partner",
@@ -72,8 +82,31 @@
       "secondary": "Kolor dodatkowy",
       "website": "Strona",
       "support": "Kontakt wsparcia",
-      "replyTo": "Odpowiedź do"
+      "replyTo": "Odpowiedź do",
+      "terms": "URL warunków",
+      "privacy": "URL prywatności"
     },
-    "save": "Zapisz"
+    "save": "Zapisz",
+    "onboarding": {
+      "title": "Konfiguracja Sales Partner",
+      "subtitle": "Ukończ te kroki po aktywacji licencji organizacji. Kroki pozostają zablokowane do potwierdzenia uprawnień w Core.",
+      "licenseActive": "Licencja wydaje się aktywna dla tej przestrzeni roboczej.",
+      "licenseInactive": "Brak potwierdzonej aktywnej licencji Sales Partner — konfiguracja pozostaje zablokowana.",
+      "blocked": "Zablokowane",
+      "open": "Otwórz",
+      "noFalseComplete": "Konfiguracja nigdy nie jest oznaczana jako ukończona bez potwierdzenia Core.",
+      "steps": {
+        "company_profile": "Profil firmy",
+        "logo": "Logo programu",
+        "program_name": "Nazwa programu",
+        "support": "Kontakt wsparcia",
+        "locales": "Języki programu",
+        "products": "Produkty i pojemność",
+        "commission": "Zasady prowizji",
+        "invite_sellers": "Zaproś sprzedawców",
+        "marketing_materials": "Materiały marketingowe",
+        "email_templates": "Szablony e-mail"
+      }
+    }
   }
 }

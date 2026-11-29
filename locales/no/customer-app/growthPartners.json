@@ -545,7 +545,15 @@
       "seatsLabel": "aktive selgere",
       "emptyCatalog": "Publiserte planpriser er ikke tilgjengelige ennå. Kravene vises kun for planlegging.",
       "adminTitle": "Bedriftsadministrasjon",
-      "sellerTitle": "Selgerportal"
+      "sellerTitle": "Selgerportal",
+      "ctaOnboarding": "Programoppsett",
+      "termsTitle": "Vilkår og kjøpsbetingelser",
+      "termsBody": "Planer faktureres månedlig ekskl. MVA når de er publisert i katalogen. Kjøp forblir stengt til fakturering er aktivert. Gratis Aipify Growth Partners er et separat program. Product of Aipify-attribusjon er påkrevd på alle systemflater.",
+      "capacityDiffersNote": "Alle planer inkluderer samme Sales Partner-funksjoner — kapasitet (aktive selgere) er det som skiller.",
+      "marketplaceLink": "Tilbake til markedsplassen",
+      "licenseTitle": "Din lisens",
+      "licenseActive": "En aktiv Sales Partner-lisens er bekreftet for dette arbeidsområdet.",
+      "licenseUnavailable": "Lisensstatus er utilgjengelig til Core-rettigheter er koblet."
     },
     "status": {
       "available": "Tilgjengelig",
@@ -555,7 +563,9 @@
     "branding": {
       "title": "Sales Partner-merkevare",
       "subtitle": "Konfigurer firmanavn, programnavn, farger og support. Product of Aipify-attribusjon kan ikke fjernes.",
-      "saveBlocked": "Lagring av merkevare forblir stengt til Core-persistens er aktivert."
+      "saveBlocked": "Lagring av merkevare forblir stengt til Core-persistens er aktivert.",
+      "persisted": "Lagret i Core",
+      "notPersisted": "Ikke lagret i Core ennå"
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmaler",
@@ -576,8 +586,31 @@
       "secondary": "Sekundærfarge",
       "website": "Nettside",
       "support": "Supportkontakt",
-      "replyTo": "Svar-til e-post"
+      "replyTo": "Svar-til e-post",
+      "terms": "Vilkårs-URL",
+      "privacy": "Personvern-URL"
     },
-    "save": "Lagre"
+    "save": "Lagre",
+    "onboarding": {
+      "title": "Sales Partner-oppsett",
+      "subtitle": "Fullfør disse stegene etter at organisasjonslisensen er aktiv. Stegene forblir blokkert til Core bekrefter rettigheter.",
+      "licenseActive": "Lisensen ser ut til å være aktiv for dette arbeidsområdet.",
+      "licenseInactive": "Ingen aktiv Sales Partner-lisens er bekreftet ennå — oppsett forblir blokkert.",
+      "blocked": "Blokkert",
+      "open": "Åpne",
+      "noFalseComplete": "Oppsett markeres aldri som fullført uten Core-bekreftelse.",
+      "steps": {
+        "company_profile": "Bedriftsprofil",
+        "logo": "Programlogo",
+        "program_name": "Programnavn",
+        "support": "Supportkontakt",
+        "locales": "Programspråk",
+        "products": "Produkter og kapasitet",
+        "commission": "Provisjonsregler",
+        "invite_sellers": "Inviter selgere",
+        "marketing_materials": "Markedsmateriell",
+        "email_templates": "E-postmaler"
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
@@ -24,18 +25,50 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
-          {labels.salesTitle}
-        </h1>
-        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.salesSubtitle}
-        </p>
+      <header className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+        <div className="space-y-2">
+          <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.salesTitle}
+          </h1>
+          <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.salesSubtitle}
+          </p>
+        </div>
+        {model.heroLogoSrc ? (
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-[color:var(--aipify-border)] bg-white p-3">
+            <Image
+              src={model.heroLogoSrc}
+              alt=""
+              width={56}
+              height={56}
+              className="h-14 w-14 object-contain"
+              unoptimized
+            />
+          </div>
+        ) : null}
       </header>
 
       <section className={AppLayoutClasses.card}>
         <h2 className="font-semibold">{labels.howTitle}</h2>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.howBody}</p>
+        <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.capacityDiffersNote}
+        </p>
+        <Link
+          href={model.marketplaceHref}
+          className="mt-4 inline-flex text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+        >
+          {labels.marketplaceLink}
+        </Link>
+      </section>
+
+      <section className={AppLayoutClasses.card} aria-live="polite">
+        <h2 className="font-semibold">{labels.licenseTitle}</h2>
+        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+          {model.license.source === "core" && model.license.active
+            ? labels.licenseActive
+            : labels.licenseUnavailable}
+        </p>
       </section>
 
       <section className="space-y-3">
@@ -131,6 +164,11 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
         </dl>
       </section>
 
+      <section className={AppLayoutClasses.card}>
+        <h2 className="font-semibold">{labels.termsTitle}</h2>
+        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.termsBody}</p>
+      </section>
+
       <div className="flex flex-wrap gap-3">
         <Link
           href={model.brandingRoute}
@@ -143,6 +181,12 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
           className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-semibold"
         >
           {labels.ctaViewEmails}
+        </Link>
+        <Link
+          href={model.onboardingRoute}
+          className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-semibold"
+        >
+          {labels.ctaOnboarding}
         </Link>
         <span className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-70">
           {labels.ctaContact}

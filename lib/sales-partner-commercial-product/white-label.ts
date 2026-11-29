@@ -36,8 +36,50 @@ export type WhiteLabelValidationIssue =
   | "custom_from_without_verified_domain"
   | "logo_too_large"
   | "logo_mime_rejected"
+  | "logo_svg_rejected"
+  | "logo_magic_mismatch"
   | "default_locale_not_in_program"
   | "vendor_attribution_locked";
+
+/** Reject SVG/HTML and verify PNG/JPEG/WebP magic bytes when provided. */
+export function inspectSalesPartnerLogoBytes(
+  bytes: Uint8Array | null | undefined,
+  declaredMime?: string | null,
+): { ok: true; mime: "image/png" | "image/jpeg" | "image/webp" } | { ok: false; issue: WhiteLabelValidationIssue } {
+  if (!bytes || bytes.length === 0) {
+    return { ok: false, issue: "logo_mime_rejected" };
+  }
+  if (bytes.length > SALES_PARTNER_WHITE_LABEL_LOGO.maxBytes) {
+    return { ok: false, issue: "logo_too_large" };
+  }
+  const head = Array.from(bytes.slice(0, 16));
+  const asText = new TextDecoder("utf-8", { fatal: false }).decode(bytes.slice(0, 256)).toLowerCase();
+  if (asText.includes("<svg") || asText.includes("<!doctype") || asText.includes("<html")) {
+    return { ok: false, issue: "logo_svg_rejected" };
+  }
+  let mime: "image/png" | "image/jpeg" | "image/webp" | null = null;
+  if (head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47) {
+    mime = "image/png";
+  } else if (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) {
+    mime = "image/jpeg";
+  } else if (
+    head[0] === 0x52 &&
+    head[1] === 0x49 &&
+    head[2] === 0x46 &&
+    head[3] === 0x46 &&
+    head[8] === 0x57 &&
+    head[9] === 0x45 &&
+    head[10] === 0x42 &&
+    head[11] === 0x50
+  ) {
+    mime = "image/webp";
+  }
+  if (!mime) return { ok: false, issue: "logo_mime_rejected" };
+  if (declaredMime && declaredMime !== mime) {
+    return { ok: false, issue: "logo_magic_mismatch" };
+  }
+  return { ok: true, mime };
+}
 
 const HEX_COLOR = /^#([0-9a-fA-F]{6})$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
