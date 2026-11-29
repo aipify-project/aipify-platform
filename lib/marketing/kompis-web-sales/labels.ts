@@ -135,6 +135,9 @@ export type KompisWebSalesLabels = {
     faq: string;
     privacy: string;
     terms: string;
+    cookies: string;
+    subscriptionPolicy: string;
+    dpa: string;
     contact: string;
     becomeSeller: string;
     home: string;
@@ -175,6 +178,9 @@ export type KompisWebSalesLabels = {
     login: "/login";
     privacy: "/privacy";
     terms: "/terms";
+    cookies: "/cookies";
+    subscription: "/subscription-refund";
+    dpa: "/dpa";
     contact: "/contact/support";
     contactMailto: "mailto:hello@aipify.ai";
     growthPartners: "/growth-partners";
@@ -484,6 +490,9 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       faq: asString(footer.faq, "FAQ"),
       privacy: asString(footer.privacy, "Privacy"),
       terms: asString(footer.terms, "Terms"),
+      cookies: asString(footer.cookies, "Cookies"),
+      subscriptionPolicy: asString(footer.subscriptionPolicy, "Subscription"),
+      dpa: asString(footer.dpa, "DPA"),
       contact: asString(footer.contact, "Contact"),
       becomeSeller: asString(footer.becomeSeller, "Become a seller"),
       home: asString(footer.home, "Aipify home"),
@@ -536,6 +545,9 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       login: "/login",
       privacy: "/privacy",
       terms: "/terms",
+      cookies: "/cookies",
+      subscription: "/subscription-refund",
+      dpa: "/dpa",
       contact: "/contact/support",
       contactMailto: "mailto:hello@aipify.ai",
       growthPartners: "/growth-partners",

@@ -170,6 +170,9 @@ export function parseFooterGovernanceLabels(marketing: MarketingDictionary) {
     companyPage: footer.companyPage ?? "About Aipify",
     legal: footer.legal ?? "Legal",
     growthPartnerTerms: footer.growthPartnerTerms ?? "Growth Partner Terms",
+    cookies: footer.cookies ?? footer.privacy ?? "Cookies",
+    subscriptionPolicy: footer.subscriptionPolicy ?? "Subscription",
+    dpa: footer.dpa ?? "DPA",
     companyName: footer.companyName ?? "Aipify Group AS",
     organizationNumberLabel: footer.organizationNumberLabel ?? "Org. no.",
     organizationNumberDisplay:

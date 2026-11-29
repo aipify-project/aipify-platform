@@ -1,0 +1,207 @@
+{
+  "privacyPage": {
+    "title": "Personvernerklæring",
+    "updated": "Sist oppdatert: november 2026",
+    "draftNotice": "Denne erklæringen beskriver hvordan Aipify Group AS behandler personopplysninger i Aipify. Den er et profesjonelt utkast i påvente av juridisk eiergjennomgang. Den finner ikke på sertifiseringer, lagringstidskalendere eller navngitte underleverandører.",
+    "metaDescription": "Hvordan Aipify Group AS behandler personopplysninger for Aipify — kundeeierskap, metadata først, og hvordan du kontakter oss.",
+    "sections": {
+      "controller": {
+        "title": "Hvem som er behandlingsansvarlig",
+        "body": "Behandlingsansvarlig for Aipify-plattformen er Aipify Group AS, registrert i Norge (organisasjonsnummer 937 978 960), med hovedkontor i Bergen. Produktnavn: Aipify. Nettsted: https://aipify.ai."
+      },
+      "ownership": {
+        "title": "Du eier dataene dine",
+        "body": "Kundens driftsdata tilhører kunden. Aipify eier intelligenslaget — metadata, mønstre og godkjente læringssammendrag. Vi gjør ikke krav på eierskap til e-post, chat, ordre eller filer."
+      },
+      "roles": {
+        "title": "Roller",
+        "body": "For konto, faktureringsidentitet og plattformdrift er Aipify Group AS behandlingsansvarlig. For innhold i leietakerområdet er organisasjonen din behandlingsansvarlig, og Aipify er databehandler etter instruks."
+      },
+      "collection": {
+        "title": "Kategorier av opplysninger",
+        "body": "Vi behandler: konto- og kontaktopplysninger du oppgir; autentisering og sikkerhetshendelser; installasjons- og domenemetadata; konfigurasjon; lisens- og avtalestatus; anonymiserte driftsmål. Vi lagrer ikke rå e-post, chat eller betalingskortdata i læringsminne."
+      },
+      "purposes": {
+        "title": "Formål",
+        "body": "Vi behandler opplysninger for å levere og sikre tjenesten, autentisere brukere, drive lisensierte moduler, sende nødvendige tjenestevarsler, forbedre pålitelighet med godkjent metadata, og oppfylle lovkrav. Vi selger ikke personopplysninger."
+      },
+      "legalBasis": {
+        "title": "Behandlingsgrunnlag",
+        "body": "Avhengig av aktiviteten: avtaleoppfyllelse; berettiget interesse (sikkerhet, integritet, forbedring med metadata); samtykke der informasjonskapsel eller valgfritt varsel krever det; og rettslig plikt."
+      },
+      "noSurveillance": {
+        "title": "Ingen medarbeiderovervåking",
+        "body": "Aipify overvåker ikke ansatte, tastetrykk, skjermer, private filer eller nettleserhistorikk. Tilstedeværelsesindikatorer viser systemtilstand — ikke overvåking."
+      },
+      "processors": {
+        "title": "Databehandlere og overføring",
+        "body": "Drift, autentisering og relatert infrastruktur behandler data etter våre instruksjoner. En navngitt underleverandørliste vedlikeholdes internt og publiseres etter juridisk gjennomgang. Inntil da: contact@aipify.ai."
+      },
+      "retention": {
+        "title": "Lagring",
+        "body": "Konto- og konfigurasjonsdata beholdes mens avtalen er aktiv og i en begrenset periode etterpå der loven krever det. Eksakte dagsantall publiseres etter juridisk gjennomgang."
+      },
+      "security": {
+        "title": "Sikkerhet",
+        "body": "Tilgang er rollebasert. Leietakerdata er isolert. Sensitive handlinger krever menneskelig godkjenning. Vi logger sikkerhetsrelevante hendelser. Vi påstår ikke navngitte sertifiseringer her uten verifisering."
+      },
+      "rights": {
+        "title": "Dine rettigheter",
+        "body": "Etter gjeldende rett kan du be om innsyn, retting, sletting, begrensning, portabilitet eller innsigelse. Bruk contact@aipify.ai. Du kan også kontakte datatilsynet."
+      },
+      "cookies": {
+        "title": "Informasjonskapsler",
+        "body": "Se retningslinjene for informasjonskapsler for språkvalg og nødvendige øktkapsler. Vi legger ikke til nye reklametrackere uten særskilt godkjenning."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Personvernspørsmål: contact@aipify.ai"
+      },
+      "changes": {
+        "title": "Endringer",
+        "body": "Vi oppdaterer denne siden når erklæringen endres. Datoen over viser siste publiserte utkast."
+      }
+    }
+  },
+  "termsPage": {
+    "title": "Vilkår for bruk",
+    "updated": "Sist oppdatert: november 2026",
+    "draftNotice": "Disse vilkårene beskriver lisensen til å bruke Aipify. De er et profesjonelt utkast i påvente av juridisk eiergjennomgang. Betaling og refusjon følger siden Abonnement og refusjon og faktisk fakturering når kassen er aktivert. Aipify Group AS garanterer ikke godkjenning hos betalingsleverandør.",
+    "metaDescription": "Lisensvilkår for Aipify, proprietær programvare eid av Aipify Group AS.",
+    "sections": {
+      "parties": {
+        "title": "Avtale",
+        "body": "Vilkårene er mellom kundeorganisasjonen og Aipify Group AS (Norge, org.nr. 937 978 960). Aipify er produktet. Kunden får lisens, ikke eierskap til programvaren."
+      },
+      "license": {
+        "title": "Programvarelisens",
+        "body": "Aipify er proprietær programvare eid av Aipify Group AS. Kunder får lisens til å bruke tjenesten — ikke eierskap til programvaren."
+      },
+      "use": {
+        "title": "Akseptabel bruk",
+        "body": "Bruk Aipify i tråd med gjeldende rett og organisasjonens retningslinjer. Ikke forsøk å omgå leietakerisolasjon, godkjenningskontroller eller sikkerhet. Ikke bruk tjenesten til å skade mennesker eller hevde at Aipify erstatter menneskelig ansvar."
+      },
+      "accounts": {
+        "title": "Kontoer og kontroll",
+        "body": "Kundeorganisasjonen eier arbeidsområdet. Administratorer inviterer brukere innen lisensiert kapasitet. Mennesker godkjenner sensitive handlinger."
+      },
+      "fees": {
+        "title": "Priser og fakturering",
+        "body": "Betalte planer, fakturaer, merverdiavgift og gjentakende betaling utstedes av Aipify Group AS når kommersiell kasse er aktivert. Inntil kassen er live er listede priser til informasjon."
+      },
+      "availability": {
+        "title": "Tjeneste",
+        "body": "Vi arbeider for at Aipify skal være tilgjengelig og sikker. Vi lover ikke uavbrutt tjeneste eller konkrete oppetidsprosent på denne siden."
+      },
+      "liability": {
+        "title": "Ansvarsbegrensning",
+        "body": "Så langt loven tillater er Aipify Group AS ikke ansvarlig for indirekte tap. Ufravikelige forbruker- eller nasjonale rettigheter begrenses ikke."
+      },
+      "termination": {
+        "title": "Avslutning",
+        "body": "Partene kan avslutte i tråd med gjeldende betalingsvilkår. Etter at tilgang opphører beholder vi bare det loven krever."
+      },
+      "law": {
+        "title": "Lovvalg",
+        "body": "Vilkårene er underlagt norsk rett, uten å innskrenke ufravikelige rettigheter i kundens land."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Juridiske henvendelser: contact@aipify.ai"
+      }
+    }
+  },
+  "cookiesPage": {
+    "title": "Retningslinjer for informasjonskapsler",
+    "updated": "Sist oppdatert: november 2026",
+    "draftNotice": "Utkast i påvente av juridisk eiergjennomgang. Denne siden innfører ingen nye reklametrackere.",
+    "metaDescription": "Informasjonskapsler hos Aipify — nødvendig økt og språkvalg.",
+    "sections": {
+      "what": {
+        "title": "Hva vi bruker",
+        "body": "Aipify bruker førsteparts informasjonskapsler som trengs for å kjøre nettstedet: økt- og innloggingskapsler, og en språkvalgkapsel."
+      },
+      "consent": {
+        "title": "Samtykke",
+        "body": "Nødvendige kapsler kreves for tjenesten. Valgfri analyse, om den aktiveres senere, kjører bare etter dokumentert samtykke."
+      },
+      "control": {
+        "title": "Dine valg",
+        "body": "Du kan slette kapsler i nettleseren. Blokkering av nødvendige kapsler kan hindre innlogging."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Spørsmål: contact@aipify.ai"
+      }
+    }
+  },
+  "subscriptionPolicyPage": {
+    "title": "Abonnement og refusjon",
+    "updated": "Sist oppdatert: november 2026",
+    "draftNotice": "Utkast i påvente av juridisk eiergjennomgang og samordning med live betalingsvilkår. Kassen hevdes ikke live her. Aipify Group AS garanterer ikke at en betalingsleverandør godkjenner en søknad.",
+    "metaDescription": "Hvordan Aipify-abonnement, faktura, oppsigelse og refusjon virker når fakturering er aktivert.",
+    "sections": {
+      "issuer": {
+        "title": "Hvem fakturerer",
+        "body": "Betalte Aipify-lisenser faktureres av Aipify Group AS når kommersiell kasse er aktivert. Faktura og kvittering kommer fra den posten — ikke fra et selgerprogram."
+      },
+      "plans": {
+        "title": "Planer",
+        "body": "Publiserte katalogpriser er uten MVA med mindre annet er sagt. Manglende priser vises som utilgjengelige — aldri som null."
+      },
+      "recurring": {
+        "title": "Gjentakende betaling",
+        "body": "Når kassen er aktiv fornyes abonnement etter intervallet vist ved kjøp. Mislykket betaling kan pause tjenesten etter eventuell karens i de live vilkårene. Vi finner ikke på karenslengde her."
+      },
+      "cancel": {
+        "title": "Oppsigelse",
+        "body": "Administratorer sier opp eller endrer plan i faktureringsinnstillinger når kontrollene er aktivert. Oppsigelse stopper fremtidige trekk i tråd med avtalen. Den sletter ikke konfigurasjonen."
+      },
+      "refunds": {
+        "title": "Refusjon",
+        "body": "Refusjon følger signert avtale og ufravikelig lov (inkludert forbrukerrett der den gjelder). B2B kan ha andre rettigheter enn forbrukere. Eksakte vinduer publiseres etter juridisk gjennomgang."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Fakturaspørsmål: contact@aipify.ai"
+      }
+    }
+  },
+  "dpaPage": {
+    "title": "Databehandling",
+    "updated": "Sist oppdatert: november 2026",
+    "draftNotice": "Utkast til behandlingsvilkår i påvente av juridisk eiergjennomgang. Dette er ikke en signert databehandleravtale. Enterprise-kunder kan be om signert avtale via contact@aipify.ai.",
+    "metaDescription": "Hvordan Aipify Group AS behandler leietakerdata som databehandler.",
+    "sections": {
+      "scope": {
+        "title": "Omfang",
+        "body": "Når Aipify behandler personopplysninger på vegne av en kundeorganisasjon, er Aipify Group AS databehandler og kunden behandlingsansvarlig for det innholdet."
+      },
+      "instructions": {
+        "title": "Instrukser",
+        "body": "Vi behandler driftsdata i leietakerområdet bare for å levere lisensiert tjeneste, følge dokumenterte instrukser og oppfylle lovkrav. Vi bruker ikke kundekommunikasjon som reklamedata."
+      },
+      "security": {
+        "title": "Sikkerhetstiltak",
+        "body": "Tiltak omfatter leietakerisolasjon, rollebasert tilgang, autentisering, revisjon av sensitive handlinger og kryptering i transitt på offentlige HTTPS-endepunkter."
+      },
+      "subprocessors": {
+        "title": "Underleverandører",
+        "body": "Infrastruktur- og autentiseringsleverandører kan behandle data på våre vegne. En offentlig navngitt liste følger juridisk gjennomgang."
+      },
+      "assistance": {
+        "title": "Bistand",
+        "body": "Vi bistår med rimelig avgrensede innsynskrav og sikkerhetsvarsler knyttet til tjenesten."
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Databehandling: contact@aipify.ai"
+      }
+    }
+  },
+  "footer": {
+    "cookies": "Informasjonskapsler",
+    "subscriptionPolicy": "Abonnement og refusjon",
+    "dpa": "Databehandling"
+  }
+}
