@@ -11,11 +11,11 @@ aipify-project/aipify-platform
 Worktree: /Users/veltrix/Development/aipify-kompis-bedrift-operational-activation-v5-20261129
 Branch: agent/kompis-bedrift-operational-activation-master-v5-20261129
 Baseline: origin/main @ 0ccf55e6f (#572 23aab8ab5 · #574 RESULT)
-PR: (filled after open)
-Merge SHA: (filled after merge)
-HEAD: (filled after push)
-Deploy aipify-platform: (filled after Production READY)
-Deploy aipify-platform-iz5z: (filled after Production READY)
+PR: https://github.com/aipify-project/aipify-platform/pull/577 MERGED
+Merge SHA: 8c87d1c8fcc943ec9fd409ce9bbd7f673e8aba38
+HEAD (pre-merge): 0b9a7627698847518fcda5163b28aeb7a5eea9c3
+Deploy aipify-platform: READY dpl_2KhihxEFC87doAdDTV6tQJJDEkMc · alias app.aipify.ai
+Deploy aipify-platform-iz5z: READY dpl_4sGt1kPVwcD7xoSmhCbPE44Akiv9 · alias aipify.ai / www / super
 
 ---
 PHASE A — YES pack: CODE_READY
@@ -42,6 +42,7 @@ bedrift-system-email.ts · Agent 4 white-label owner · Product of Aipify footer
 PHASE G — Dashboard/commercial: LIVE activity prior · checkout BLOCKED
 
 PHASE H — QA: contract PASS · local PG restore PASS · Staging E2E BLOCKED
+PR #577 Vercel both SUCCESS · Production both READY
 
 GATES CLOSED
 invite email · system email · appearance SQL · team status SQL · restore SQL · checkout/provision/presence · no secrets · no Production testwrites
