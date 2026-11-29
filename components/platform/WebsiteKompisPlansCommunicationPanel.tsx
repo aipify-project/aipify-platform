@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import {
-  WEBSITE_KOMPIS_COMMUNICATION_TEMPLATES,
   WEBSITE_KOMPIS_PLAN_CATALOG,
   WEBSITE_KOMPIS_FUTURE_APPROVAL_GATES,
   WEBSITE_KOMPIS_STRIPE_TRIAL_NOTE,
@@ -10,6 +9,12 @@ import {
   type WebsiteKompisEmailPreviewCopy,
   type WebsiteKompisPlanPlatformLabels,
 } from "@/lib/website-kompis-plans";
+import {
+  KOMPIS_PLAN_CATALOG_IS_PLANNED_ONLY,
+  listActiveDraftLegacyTemplates,
+  listLegacyMapOnlyTemplates,
+  mapLegacyKompisTemplate,
+} from "@/lib/product-communication/global-center-contract";
 import { PlatformLayoutClasses, PlatformStatusToneClasses } from "@/lib/design";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import Link from "next/link";
@@ -26,6 +31,7 @@ type Props = {
 /**
  * Platform communication readiness — catalog + draft template preview.
  * Does not send email, mutate Stripe, or claim delivery is live.
+ * Active drafts exclude Stripe-owned and forbidden 3-day grace templates.
  */
 export function WebsiteKompisPlansCommunicationPanel({
   labels,
@@ -34,8 +40,15 @@ export function WebsiteKompisPlansCommunicationPanel({
   backHref,
   backLabel,
 }: Props) {
-  const [selected, setSelected] = useState(WEBSITE_KOMPIS_COMMUNICATION_TEMPLATES[0]!.id);
+  const activeTemplates = useMemo(() => listActiveDraftLegacyTemplates(), []);
+  const legacyTemplates = useMemo(() => listLegacyMapOnlyTemplates(), []);
+  const [selected, setSelected] = useState(activeTemplates[0]!.id);
   const preview = useMemo(() => previews[selected], [previews, selected]);
+  const selectedTemplate = useMemo(
+    () => activeTemplates.find((t) => t.id === selected) ?? activeTemplates[0]!,
+    [activeTemplates, selected],
+  );
+  const selectedMap = useMemo(() => mapLegacyKompisTemplate(selectedTemplate), [selectedTemplate]);
 
   const readinessRows = [
     { label: labels.readinessLedger, gate: WEBSITE_KOMPIS_FUTURE_APPROVAL_GATES.A_ledger_sql_and_frozen_ask_reopen },
@@ -57,6 +70,11 @@ export function WebsiteKompisPlansCommunicationPanel({
           <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
             {labels.noCustomerSend}
           </p>
+          {KOMPIS_PLAN_CATALOG_IS_PLANNED_ONLY ? (
+            <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800">
+              {labels.catalogNotProductCenterTruth}
+            </p>
+          ) : null}
         </div>
 
         <section className="space-y-4">
@@ -103,7 +121,7 @@ export function WebsiteKompisPlansCommunicationPanel({
           <h2 className="text-lg font-semibold text-slate-900">{labels.templatesSection}</h2>
           <p className="text-sm text-slate-600">{labels.deliveryDraftOnly}</p>
           <div className="flex flex-wrap gap-2">
-            {WEBSITE_KOMPIS_COMMUNICATION_TEMPLATES.map((tpl) => (
+            {activeTemplates.map((tpl) => (
               <button
                 key={tpl.id}
                 type="button"
@@ -122,6 +140,11 @@ export function WebsiteKompisPlansCommunicationPanel({
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               {labels.previewSubject}
             </p>
+            {selectedMap.globalEventKey ? (
+              <p className="mt-1 text-xs text-slate-500">
+                {labels.mapsToGlobalEvent}: {selectedMap.globalEventKey}
+              </p>
+            ) : null}
             <h3 className="mt-2 text-base font-semibold text-slate-900">{preview.subject}</h3>
             <p className="mt-1 text-sm font-medium text-slate-800">{preview.title}</p>
             <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
@@ -129,6 +152,25 @@ export function WebsiteKompisPlansCommunicationPanel({
             </p>
             <p className="mt-4 text-sm font-semibold text-sky-800">{preview.ctaLabel}</p>
           </div>
+          {legacyTemplates.length > 0 ? (
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+              <p className="font-semibold text-slate-900">{labels.legacyMapSection}</p>
+              <ul className="mt-2 space-y-1">
+                {legacyTemplates.map((tpl) => {
+                  const map = mapLegacyKompisTemplate(tpl);
+                  return (
+                    <li key={tpl.id}>
+                      {labels.templates[tpl.id]}
+                      {" — "}
+                      {map.visibility === "stripe_owned"
+                        ? labels.stripeOwnedTemplate
+                        : labels.legacySupersededTemplate}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ) : null}
         </section>
 
         <section className={PlatformLayoutClasses.card}>

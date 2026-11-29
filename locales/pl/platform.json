@@ -8096,7 +8096,12 @@
       "pro": {
         "name": "Pro"
       }
-    }
+    },
+    "catalogNotProductCenterTruth": "Wyświetlone ceny i limity odpowiedzi to tylko planowany katalog. Product Center (Agent 1) jest źródłem prawdy dla ceny i pojemności — wartości nie służą do płatności ani uprawnień.",
+    "mapsToGlobalEvent": "Mapuje na zdarzenie globalne",
+    "legacyMapSection": "Zachowane na mapę migracji — nie aktywne szkice",
+    "stripeOwnedTemplate": "Powiadomienie Stripe — Core nie wyśle duplikatu",
+    "legacySupersededTemplate": "Zastąpione zatwierdzonym standardem rozliczeń (nie starym 3-dniowym okresem)"
   },
   "communications": {
     "title": "Komunikacja",

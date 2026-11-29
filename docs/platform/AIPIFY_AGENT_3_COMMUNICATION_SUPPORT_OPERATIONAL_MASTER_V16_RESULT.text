@@ -1,0 +1,126 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V16_RESULT
+DATE: 2026-11-29
+REPO: aipify-project/aipify-platform
+WORKTREE: aipify-agent3-communication-support-operational-v16
+BRANCH: agent/communication-support-operational-master-v16-20261129
+BASELINE: origin/main d5418c5d88d9702f4b3e0de7e3b0fa9fd5a24cea (#661 product comms model)
+NO SUBAGENTS · #584 NOT MERGED · No SQL applied this order
+
+══════════════════════════════════════════════════════════════════
+1 — P0 FEEDBACK (ONE Core fix ownership)
+══════════════════════════════════════════════════════════════════
+Production still broken for persistence:
+  feedback_rows=0
+  submit_voc_feedback still uses _presence_tenant_for_auth (verified V15; not re-applied)
+Agent 2 owns preferred SQL ONLY:
+  docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+  SHA256 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+  YES token: V17-F1 (Agent 2 YES pack) — Agent 3 will NOT apply / NOT duplicate f5a68ff8
+Apply executor: Agent 2 (owner of candidate) after exact owner YES — Agent 3 coordinates only.
+
+Reply text schema gap (Agent 3):
+  Production columns: no admin_reply_text (status workflow only)
+  New YES candidate (NOT applied):
+    docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql
+    SHA256 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a
+  Code contract LIVE after merge:
+    lib/voice-of-the-customer/reply-notification-contract.ts
+    shared event feedback_admin_reply (transport OFF / suppressed)
+  prepareVocAdminReply → persistenceReady=false until SQL YES; no fake success
+
+STATUS:
+  VoC UI/API honesty     | LIVE (#652/#651)
+  VoC Core company_id    | BLOCKED — Agent 2 V17-F1 YES
+  VoC admin reply text   | CODE_READY + YES pack (INTEGRATION after YES)
+  VoC E2E                | E2E_BLOCKED
+  COMPLETE               | false
+
+══════════════════════════════════════════════════════════════════
+2 — P0 GLOBAL COMMUNICATION CENTER
+══════════════════════════════════════════════════════════════════
+Mapped legacy /platform/communications/website-kompis-plans (hardcoded planned NOK catalog +
+quota_remaining_30/10/0 + payment_grace_3_days).
+Agent 4 #661 shipped agnostic-template-model — Agent 3 bridges without new outbox engine.
+
+CODE:
+  lib/product-communication/global-center-contract.ts (+test)
+  WebsiteKompisPlansCommunicationPanel: active drafts exclude Stripe-owned + forbidden 3-day grace;
+  shows Product Center authority banner; maps drafts → global event keys; legacy map section.
+  i18n en/no/sv/da/pl/uk/es for new labels.
+  Transport remains OFF (PRODUCT_COMMUNICATION_TRANSPORT_ALLOWED=false).
+
+STATUS: CODE_READY → LIVE after merge | OPERATIONAL send=false | E2E send=N/A | COMPLETE=false
+
+══════════════════════════════════════════════════════════════════
+3 — P0 SYSTEMSTATUS
+══════════════════════════════════════════════════════════════════
+Kept system-health-contract. Added:
+  lib/platform/stripe-webhook-health.ts
+  Canonical https://app.aipify.ai/api/webhooks/stripe
+  Legacy https://api.aipify.ai/webhooks/stripe → degraded (do not treat as verified)
+  Optional Agent 1 fulfillment signal (apiConnected / received / verified / fulfillmentOk)
+  Never infers operational from env secret alone; installWebhooks ≠ stripeWebhooks
+No endpoint/credential/replay changes.
+
+STATUS: LIVE after merge (honesty) | OPERATIONAL Stripe fulfillment still Agent 1 signal
+
+══════════════════════════════════════════════════════════════════
+4 — P1 TCM / SUPPORT
+══════════════════════════════════════════════════════════════════
+#645 preserved. TCM writer true — not reapplied. E2E_BLOCKED (Agent 1 paid licence/program).
+Support/GCC contracts preserved; feedback remains separate channel sharing notification outbox keys.
+
+══════════════════════════════════════════════════════════════════
+5 — P1 ATTACHMENTS / GRANTS / EMAIL
+══════════════════════════════════════════════════════════════════
+Prior YES packs unchanged / not applied. Email transport OFF.
+VoC reply uses shared outbox suppressed state only.
+
+══════════════════════════════════════════════════════════════════
+6 — P1 SKILLS MARKETPLACE INVENTORY
+══════════════════════════════════════════════════════════════════
+lib/platform/skills-runtime-inventory.ts (+test)
+  Support Specialist / Customer Support Assistant / Self-Healing / Health Monitoring classified
+  Quality/Performance/Image Guardian → hide_from_marketplace (missing registry / orphan UI)
+  Duplicates helper for Agent 2 nav cleanup
+No marketplace rewrite; no code deletion.
+
+STATUS: CODE_READY inventory | Agent 2 owns UI cleanup YES
+
+══════════════════════════════════════════════════════════════════
+7 — SEO / KOMPIS
+══════════════════════════════════════════════════════════════════
+No public chain changes. GA Data API / GSC credentials still blocker if not provisioned by owner.
+
+══════════════════════════════════════════════════════════════════
+TESTS
+══════════════════════════════════════════════════════════════════
+PASS tsx lib/product-communication/global-center-contract.test.ts
+PASS tsx lib/voice-of-the-customer/reply-notification-contract.test.ts
+PASS tsx lib/platform/stripe-webhook-health.test.ts
+PASS tsx lib/platform/system-health-contract.test.ts
+PASS tsx lib/platform/skills-runtime-inventory.test.ts
+
+══════════════════════════════════════════════════════════════════
+COORDINATION
+══════════════════════════════════════════════════════════════════
+Agent 1: publish StripeFulfillmentHealthSignal into System Status; paid licence for TCM E2E;
+         Product Center price/capacity authority for plan catalog.
+Agent 2: apply V17-F1 when owner YES; APP VoC UX; skills marketplace hide/archive.
+Agent 4: product templates / Product of Aipify; transport remains OFF until named YES.
+
+══════════════════════════════════════════════════════════════════
+PR / MERGE / DEPLOY
+══════════════════════════════════════════════════════════════════
+PR: (fill)
+MERGE_SHA: (fill)
+PRODUCTION_READY: (fill both)
+
+══════════════════════════════════════════════════════════════════
+REMAINING DECISIONS
+══════════════════════════════════════════════════════════════════
+1) Agent 2 V17-F1 company_id alignment SHA 7e789faa… (unblocks APP submit)
+2) Agent 3 VoC admin reply SQL SHA 8878a263… (after or with history RPC returning reply fields)
+3) TCM E2E after Agent 1 licence evidence + YES
+4) Email transport YES with exact recipient/env
+5) Attachments / service_role revoke (prior packs)

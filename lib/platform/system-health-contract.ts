@@ -5,6 +5,10 @@
  */
 
 import type { PaymentProviderSummary, PlatformMetrics, PlatformServiceStatus } from "./types";
+import {
+  buildStripeWebhookHealthView,
+  type StripeFulfillmentHealthSignal,
+} from "./stripe-webhook-health";
 
 export type SystemHealthPhase =
   | "not_configured"
@@ -76,6 +80,10 @@ function providerPhase(summary: PaymentProviderSummary | undefined): {
 export function buildSystemHealthSnapshot(input: {
   metrics: PlatformMetrics | null;
   providers: PaymentProviderSummary[];
+  /** Optional Agent 1 fulfillment ledger signal — never invent from env keys. */
+  stripeFulfillment?: StripeFulfillmentHealthSignal | null;
+  /** Configured Stripe webhook URL from Payment Providers (read-only). */
+  stripeWebhookUrl?: string | null;
   now?: Date;
 }): SystemHealthSnapshot {
   const checkedAt = (input.now ?? new Date()).toISOString();
@@ -83,6 +91,11 @@ export function buildSystemHealthSnapshot(input: {
   const klarna = input.providers.find((p) => p.provider === "klarna");
   const stripeView = providerPhase(stripe);
   const klarnaView = providerPhase(klarna);
+  const stripeWebhook = buildStripeWebhookHealthView({
+    configuredUrl: input.stripeWebhookUrl,
+    fulfillment: input.stripeFulfillment,
+    now: input.now,
+  });
 
   const metricsMissing = !input.metrics;
   const installFailed = (input.metrics?.installations.failed ?? 0) > 0;
@@ -140,12 +153,17 @@ export function buildSystemHealthSnapshot(input: {
     },
     {
       id: "stripeWebhooks",
-      // Distinct from install webhooks. Without Agent 1 fulfillment ledger signal → unknown.
-      status: "pending",
-      phase: "unknown",
+      // Distinct from install webhooks. Canonical URL ≠ operational without fulfillment proof.
+      status: stripeWebhook.status,
+      phase: stripeWebhook.phase,
       checkedAt,
       nextActionHref: "/platform/billing/payment-providers",
-      nextActionKey: "confirmStripeFulfillment",
+      nextActionKey:
+        stripeWebhook.detailKey === "legacyEndpoint"
+          ? "confirmStripeFulfillment"
+          : stripeWebhook.status === "operational"
+            ? null
+            : "confirmStripeFulfillment",
     },
   ];
 

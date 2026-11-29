@@ -107,6 +107,11 @@ export function buildWebsiteKompisPlanPlatformLabels(t: TranslateFn) {
     freePrice: t(`${p}.freePrice`),
     checkoutNotEnabled: t(`${p}.checkoutNotEnabled`),
     stripeTrialNote: t(`${p}.stripeTrialNote`),
+    catalogNotProductCenterTruth: t(`${p}.catalogNotProductCenterTruth`),
+    mapsToGlobalEvent: t(`${p}.mapsToGlobalEvent`),
+    legacyMapSection: t(`${p}.legacyMapSection`),
+    stripeOwnedTemplate: t(`${p}.stripeOwnedTemplate`),
+    legacySupersededTemplate: t(`${p}.legacySupersededTemplate`),
     templates: {
       welcome_free: t(`${p}.templates.welcome_free`),
       quota_remaining_30: t(`${p}.templates.quota_remaining_30`),
