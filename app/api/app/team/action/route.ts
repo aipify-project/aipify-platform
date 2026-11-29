@@ -76,8 +76,14 @@ export async function POST(request: Request) {
         p_user_id: userId,
       });
       if (error) {
-        // RPC missing until owner YES applies restore_organization_user_v1.sql
-        return appPortalRpcErrorResponse("[app/team/action]", error.message);
+        const message = error.message ?? "";
+        if (/function .* does not exist|could not find the function/i.test(message)) {
+          return NextResponse.json(
+            { error: "restore_unavailable", ok: false, found: false },
+            { status: 503 },
+          );
+        }
+        return appPortalRpcErrorResponse("[app/team/action]", message);
       }
       return NextResponse.json({ ok: true, action: "restore", result: data });
     }
