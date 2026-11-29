@@ -3,7 +3,7 @@ DATE: 2026-11-29
 REPO: aipify-project/aipify-platform
 WORKTREE: aipify-agent3-communication-support-operational-v15
 BRANCH: agent/communication-support-operational-master-v15-20261129
-HEAD: 45ffce92b (pre-merge; fill MERGE_SHA after merge)
+HEAD_AT_MERGE: 11516c6b6
 BASELINE_MAIN_AT_REBASE: 2b64fe1b5 (includes #652 VoC honesty + #653 Stripe YES invoke + #650 V14 pin)
 #645 TCM UI LIVE; writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true unchanged
 #584: NOT MERGED
@@ -39,7 +39,7 @@ AGENT 3 V15 ADDITIONS (this PR, rebased onto #652):
   SHA256 f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5
 
 STATUS:
-  VoC UI/API honesty     | LIVE on main via #652 (CODE_READY for V15 label keys)
+  VoC UI/API honesty     | LIVE (#652 + #651 label keys on tip)
   VoC Core persistence   | BLOCKED on SQL YES (prefer #652 alignment SQL)
   VoC E2E                | E2E_BLOCKED until SQL YES + authorised write approval
   COMPLETE               | false
@@ -59,7 +59,7 @@ REPAIRS (Agent 3 unique delta in this PR):
   last checked, deep link /platform/billing/payment-providers, 7-locale summaries.
 - No Stripe SDK/secret/webhook endpoint changes; no mutative health probe.
 
-STATUS: CODE_READY → LIVE after this PR merge | OPERATIONAL honesty improved | E2E N/A
+STATUS: LIVE on Production tip (system health honesty) | OPERATIONAL honesty improved | E2E N/A
 
 ══════════════════════════════════════════════════════════════════
 C — TCM / SUPPORT / GCC
@@ -92,10 +92,15 @@ Agent 4: email transport remains OFF; branding/legal untouched.
 ══════════════════════════════════════════════════════════════════
 PR / MERGE / DEPLOY
 ══════════════════════════════════════════════════════════════════
-PR: https://github.com/aipify-project/aipify-platform/pull/651
-BRANCH_HEAD: 45ffce92b
-MERGE_SHA: (fill after merge)
-PRODUCTION_DEPLOY_IDS: (fill when both READY)
+PR: https://github.com/aipify-project/aipify-platform/pull/651 MERGED
+BRANCH_HEAD: 11516c6b603dcc4747d4f75f2e2a90c5b701c9e0
+MERGE_SHA: 4d5b9a2d354bb7ea8a1381754c3e583c6baf0fd9
+NOTE: Direct Production deploys for MERGE_SHA were superseded/canceled by later main.
+LIVE_ON_TIP: 9a99578a5 (includes #651)
+PRODUCTION_READY:
+  aipify-platform     dpl_HZH43bbcqRRSV21qrxTEXPRrjfT2 READY (tip 9a99578a5)
+  aipify-platform-iz5z dpl_9SVD8Bs1cDgLMGTgFyGQNDsvHEuE READY (tip 9a99578a5)
+CORE_PERSISTENCE: Production still uses_presence_tenant=true, uses_app_resolve=false, feedback_rows=0
 #584 not merged
 
 ══════════════════════════════════════════════════════════════════
