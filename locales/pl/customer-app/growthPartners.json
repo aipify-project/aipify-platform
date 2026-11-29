@@ -209,7 +209,8 @@
         "materials": "Materiały marketingowe",
         "messages": "Wiadomości sprzedawców",
         "academy": "Academy",
-        "email_templates": "Szablony e-mail"
+        "email_templates": "Szablony e-mail",
+        "customers": "Moi klienci"
       },
       "surfaceBodies": {
         "onboarding": "Lista po potwierdzeniu licencji — nigdy nie oznaczana jako ukończona bez Core.",
@@ -221,7 +222,8 @@
         "materials": "Zatwierdzone materiały marketingowe dla sprzedawców.",
         "messages": "Komunikacja sprzedawców przez Aipify Core (Agent 3).",
         "academy": "Szkolenie i pomoc dla programu sprzedawców.",
-        "email_templates": "Komunikaty produktowe — Stripe obsługuje potwierdzenia płatności."
+        "email_templates": "Komunikaty produktowe — Stripe obsługuje potwierdzenia płatności.",
+        "customers": "Leady i klienci programu sprzedażowego — nigdy wymyślane liczby."
       }
     },
     "commission": {
@@ -237,6 +239,19 @@
         "percent_blocked": "Rozliczenie procentowe pozostaje zablokowane, dopóki Core go nie aktywuje.",
         "payout_manual": "Wypłaty są ręczne — nigdy automatyczny przelew z tego ekranu."
       }
+    },
+    "sellers": {
+      "title": "Sprzedawcy",
+      "subtitle": "Zarządzaj sprzedawcami w programie firmy w ramach licencjonowanej pojemności. Zero sprzedawców to prawidłowy stan początkowy.",
+      "activeLabel": "Aktywni sprzedawcy",
+      "availableLabel": "Dostępne miejsca",
+      "statusEmpty": "Brak sprzedawców",
+      "statusActive": "Sprzedawcy aktywni",
+      "emptyTitle": "Brak sprzedawców",
+      "emptyBody": "Zaproś sprzedawców, gdy dostarczanie zaproszeń będzie dostępne dla organizacji. Pojemność pochodzi z potwierdzonej licencji Sales Partner.",
+      "listTitle": "Lista sprzedawców",
+      "inviteCta": "Zaproś sprzedawcę",
+      "inviteBlocked": "Zaproszenia sprzedawców otwierają się, gdy dostarczanie zaproszeń Core jest autoryzowane dla organizacji. Pojemność i liczby powyżej są na żywo z Core."
     }
   }
 }

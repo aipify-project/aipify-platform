@@ -18,6 +18,7 @@ export type SalesPartnerCommercialSurfaceId =
   | "branding"
   | "products"
   | "sellers"
+  | "customers"
   | "links"
   | "commissions"
   | "materials"
@@ -65,10 +66,17 @@ export const SALES_PARTNER_COMMERCIAL_SURFACES: readonly SalesPartnerCommercialS
   },
   {
     id: "sellers",
-    href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/customers`,
+    href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers`,
     coreOwned: true,
     adminFacing: true,
     sellerFacing: false,
+  },
+  {
+    id: "customers",
+    href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/customers`,
+    coreOwned: true,
+    adminFacing: true,
+    sellerFacing: true,
   },
   {
     id: "links",

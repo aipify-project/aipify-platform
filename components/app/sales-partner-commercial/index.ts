@@ -7,4 +7,5 @@ export { SalesPartnerCommercialDashboard } from "./SalesPartnerCommercialDashboa
 export { SalesPartnerCommercialSurfacePanel } from "./SalesPartnerCommercialSurfacePanel";
 export { SalesPartnerCommercialMessagesPanel } from "./SalesPartnerCommercialMessagesPanel";
 export { SalesPartnerCommercialCommissionPanel } from "./SalesPartnerCommercialCommissionPanel";
+export { SalesPartnerSellersAdminPanel } from "./SalesPartnerSellersAdminPanel";
 

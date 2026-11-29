@@ -12,6 +12,7 @@ export const FOUNDATION_NAV_BINDINGS = {
   /** Phase B thin hosts under APP — /partners remains available (no retirement). */
   salesPartnerOverview: "/app/sales-partner",
   salesPartnerProducts: "/app/sales-partner/products",
+  salesPartnerSellers: "/app/sales-partner/sellers",
   salesPartnerCustomers: "/app/sales-partner/customers",
   salesPartnerCommissions: "/app/sales-partner/commissions",
   salesPartnerAcademy: "/app/sales-partner/academy",

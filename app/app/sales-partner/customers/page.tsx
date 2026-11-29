@@ -1,9 +1,12 @@
 import { redirect } from "next/navigation";
 import { SalesPartnerCommercialSurfacePanel } from "@/components/app/sales-partner-commercial";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
-import { SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE } from "@/lib/sales-partner-commercial-product/constants";
+import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 
-export default async function SalesPartnerSellersPage() {
+/**
+ * Mine kunder — commercial leads/customers (distinct from Sellers administration).
+ */
+export default async function SalesPartnerCustomersPage() {
   const ctx = await loadCommercialSalesPartnerPage();
   if (ctx.mode === "unauthorized") {
     redirect("/login?next=/app/sales-partner/customers");
@@ -16,9 +19,9 @@ export default async function SalesPartnerSellersPage() {
   return (
     <SalesPartnerCommercialSurfacePanel
       labels={ctx.labels}
-      surfaceId="sellers"
+      surfaceId="customers"
       licenseActive={ctx.licenseActive}
-      emptyActionHref={SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE}
+      emptyActionHref={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers`}
     />
   );
 }

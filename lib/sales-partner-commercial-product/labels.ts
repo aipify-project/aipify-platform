@@ -122,6 +122,17 @@ export type SalesPartnerCommercialLabels = {
   opsItemsReady: string;
   opsSurfaces: Record<string, string>;
   opsSurfaceBodies: Record<string, string>;
+  sellersTitle: string;
+  sellersSubtitle: string;
+  sellersActiveLabel: string;
+  sellersAvailableLabel: string;
+  sellersStatusEmpty: string;
+  sellersStatusActive: string;
+  sellersEmptyTitle: string;
+  sellersEmptyBody: string;
+  sellersListTitle: string;
+  sellersInviteCta: string;
+  sellersInviteBlocked: string;
   commissionPolicyTitle: string;
   commissionNoHardcodedRates: string;
   commissionLedgerWaiting: string;
@@ -302,6 +313,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       branding: t(`${NS}.ops.surfaces.branding`),
       products: t(`${NS}.ops.surfaces.products`),
       sellers: t(`${NS}.ops.surfaces.sellers`),
+      customers: t(`${NS}.ops.surfaces.customers`),
       links: t(`${NS}.ops.surfaces.links`),
       commissions: t(`${NS}.ops.surfaces.commissions`),
       materials: t(`${NS}.ops.surfaces.materials`),
@@ -314,6 +326,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       branding: t(`${NS}.ops.surfaceBodies.branding`),
       products: t(`${NS}.ops.surfaceBodies.products`),
       sellers: t(`${NS}.ops.surfaceBodies.sellers`),
+      customers: t(`${NS}.ops.surfaceBodies.customers`),
       links: t(`${NS}.ops.surfaceBodies.links`),
       commissions: t(`${NS}.ops.surfaceBodies.commissions`),
       materials: t(`${NS}.ops.surfaceBodies.materials`),
@@ -321,6 +334,17 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       academy: t(`${NS}.ops.surfaceBodies.academy`),
       email_templates: t(`${NS}.ops.surfaceBodies.email_templates`),
     },
+    sellersTitle: t(`${NS}.sellers.title`),
+    sellersSubtitle: t(`${NS}.sellers.subtitle`),
+    sellersActiveLabel: t(`${NS}.sellers.activeLabel`),
+    sellersAvailableLabel: t(`${NS}.sellers.availableLabel`),
+    sellersStatusEmpty: t(`${NS}.sellers.statusEmpty`),
+    sellersStatusActive: t(`${NS}.sellers.statusActive`),
+    sellersEmptyTitle: t(`${NS}.sellers.emptyTitle`),
+    sellersEmptyBody: t(`${NS}.sellers.emptyBody`),
+    sellersListTitle: t(`${NS}.sellers.listTitle`),
+    sellersInviteCta: t(`${NS}.sellers.inviteCta`),
+    sellersInviteBlocked: t(`${NS}.sellers.inviteBlocked`),
     commissionPolicyTitle: t(`${NS}.commission.policyTitle`),
     commissionNoHardcodedRates: t(`${NS}.commission.noHardcodedRates`),
     commissionLedgerWaiting: t(`${NS}.commission.ledgerWaiting`),
