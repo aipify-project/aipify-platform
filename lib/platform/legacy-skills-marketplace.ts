@@ -8,7 +8,7 @@ import { SKILL_REGISTRY } from "@/lib/core/skills/registry";
 import type { SkillDefinition } from "@/lib/core/skills/types";
 
 /** Reversible: set true only with explicit owner YES to restore marketplace nav. */
-export const LEGACY_SKILLS_MARKETPLACE_NAV_VISIBLE = false as const;
+export const LEGACY_SKILLS_MARKETPLACE_NAV_VISIBLE: boolean = false;
 
 /** Platform nav ids that open the legacy marketplace UI. */
 export const LEGACY_SKILLS_MARKETPLACE_NAV_IDS = [
