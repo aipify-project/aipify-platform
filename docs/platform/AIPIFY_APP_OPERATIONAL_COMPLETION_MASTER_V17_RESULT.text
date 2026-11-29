@@ -2,16 +2,18 @@
 
 Not E2E_VERIFIED · Not COMPLETE · No Production SQL applied · This RESULT is not SQL approval.
 
-## Delivery pin (fill after merge)
+## Delivery pin
 
 | Item | Value |
 | --- | --- |
 | Branch | `agent/app-operational-completion-v17` |
 | Base main | `86069b18e` |
-| PR | _(after open)_ |
-| Merge SHA | _(after merge)_ |
-| Production aipify-platform | _(after READY)_ |
-| Production aipify-platform-iz5z | _(after READY)_ |
+| PR | [#652](https://github.com/aipify-project/aipify-platform/pull/652) MERGED |
+| Merge SHA | `5e0c6d340099c14636cb08f2e8c54cb9e78ac9b7` |
+| Tip main (includes #652) | `2b64fe1b5f3f26a36af6e22be969d9734fcdd614` |
+| Production aipify-platform | `dpl_DQ9EsHsj8BbdiyFAgzcNvrBvPLoU` READY · alias `app.aipify.ai` (tip includes V17) |
+| Production aipify-platform-iz5z | `dpl_DiEy9gbAtTvQMLi9czj9D76T1aFw` READY · alias `aipify.ai` (tip includes V17) |
+| Note | Direct #652 Production deploys were superseded/canceled by later #653 tip; tip READY contains #652 |
 
 ## P0 — Feedback submit (owner observation 29.11 18:49)
 
