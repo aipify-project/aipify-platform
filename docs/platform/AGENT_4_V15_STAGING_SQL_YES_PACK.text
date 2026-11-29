@@ -1,0 +1,37 @@
+AGENT 4 — V15 CONSOLIDATED STAGING SQL YES PACK
+ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+Do NOT reapply V14 branding repair (already applied: MCP 20261129150918 / canonical 20261129153000).
+Do NOT apply to Production. Do NOT enable writers. Do NOT send email.
+
+Apply in exact order after owner replies with the single token below.
+
+1) Customers identity
+FILE=supabase/migrations/candidates/20261129156000_staging_customers_identity_columns_min_v1.sql
+SHA256=e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973
+
+2) Customer number
+FILE=supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql
+SHA256=fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+
+3) Tenant modules + license helpers (no license seed)
+FILE=supabase/migrations/candidates/20261129157000_staging_tenant_modules_license_helpers_min_v1.sql
+SHA256=8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603
+
+4) Branding RPC security verify (no reapply of V14 repair; verify-only)
+FILE=supabase/migrations/candidates/20261129158000_sales_partner_branding_rpc_security_verify_v1.sql
+SHA256=7c2168bae14b0ef96d826d4bffa56f2a9c7f1f6f38b24cb96f7913ff04e7df3a
+
+SINGLE OWNER TOKEN (all four, Staging only, order above):
+YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK
+
+Optional one-file tokens (same SHAs):
+YES_AGENT4_V14_STAGING_CUSTOMERS_IDENTITY_MIN
+YES_AGENT4_V13_STAGING_CUSTOMER_NUMBER_MIN
+YES_AGENT4_V14_STAGING_TENANT_MODULES_MIN
+YES_AGENT4_V15_STAGING_BRANDING_RPC_SECURITY
+
+NOT included:
+- Production branding foundation
+- Writer activation (writes_enabled remains false)
+- Email send
+- Manual commercial license seed

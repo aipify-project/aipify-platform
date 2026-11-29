@@ -22,6 +22,10 @@ export type AppPortalNavId =
   | "salesPartnerCustomers"
   | "salesPartnerCommissions"
   | "salesPartnerAcademy"
+  | "salesPartnerMaterials"
+  | "salesPartnerLinks"
+  | "salesPartnerMessages"
+  | "salesPartnerBranding"
   | "kompisWebDashboard"
   | "kompisWebQa"
   | "kompisWebFaq"
@@ -300,8 +304,8 @@ export const KOMPIS_BEDRIFT_MODULE_NAV: AppPortalNavItem[] = [
 ];
 
 /**
- * Sales Partner module children — only when partner identity is authorized.
- * Routes point at APP thin hosts under /app/sales-partner/* (Phase B/C).
+ * Sales Partner module children — when CSP identity OR commercial license is authorized.
+ * Routes point at APP thin hosts under /app/sales-partner/* (Phase B/C + V15 commercial).
  */
 export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
   {
@@ -320,14 +324,34 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
     labelKey: "customerApp.portalStructure.nav.salesPartnerCustomers",
   },
   {
+    id: "salesPartnerLinks",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerLinks,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerLinks",
+  },
+  {
     id: "salesPartnerCommissions",
     href: FOUNDATION_NAV_BINDINGS.salesPartnerCommissions,
     labelKey: "customerApp.portalStructure.nav.salesPartnerCommissions",
   },
   {
+    id: "salesPartnerMaterials",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerMaterials,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerMaterials",
+  },
+  {
+    id: "salesPartnerMessages",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerMessages,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerMessages",
+  },
+  {
     id: "salesPartnerAcademy",
     href: FOUNDATION_NAV_BINDINGS.salesPartnerAcademy,
     labelKey: "customerApp.portalStructure.nav.salesPartnerAcademy",
+  },
+  {
+    id: "salesPartnerBranding",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerBranding,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerBranding",
   },
 ];
 
@@ -493,6 +517,30 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
     pathname.startsWith("/partners/business-continuity/commission")
   ) {
     return "salesPartnerCommissions";
+  }
+  if (
+    pathname.startsWith("/app/sales-partner/materials") ||
+    pathname.startsWith("/partners/marketing/materials")
+  ) {
+    return "salesPartnerMaterials";
+  }
+  if (
+    pathname.startsWith("/app/sales-partner/links") ||
+    pathname.startsWith("/partners/referrals/links")
+  ) {
+    return "salesPartnerLinks";
+  }
+  if (
+    pathname.startsWith("/app/sales-partner/messages") ||
+    pathname.startsWith("/partners/account/messages")
+  ) {
+    return "salesPartnerMessages";
+  }
+  if (
+    pathname.startsWith("/app/settings/sales-partner/branding") ||
+    pathname.startsWith("/app/settings/sales-partner-branding")
+  ) {
+    return "salesPartnerBranding";
   }
   if (
     pathname.startsWith("/app/sales-partner/customers") ||

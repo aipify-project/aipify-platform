@@ -105,6 +105,13 @@ export const STAGING_TENANT_MODULES_MIN_SHA256 =
 export const SALES_PARTNER_BRANDING_STAGING_REPAIR_APPLIED_MCP_LEDGER = "20261129150918" as const;
 export const SALES_PARTNER_BRANDING_STAGING_REPAIR_CANONICAL_LEDGER = "20261129153000" as const;
 
+/** Verify-only after identity + customer_number + tenant_modules. Does not reapply V14 repair. */
+export const STAGING_BRANDING_RPC_SECURITY_VERIFY_SQL_PATH =
+  "supabase/migrations/candidates/20261129158000_sales_partner_branding_rpc_security_verify_v1.sql" as const;
+
+export const STAGING_BRANDING_RPC_SECURITY_VERIFY_SHA256 =
+  "7c2168bae14b0ef96d826d4bffa56f2a9c7f1f6f38b24cb96f7913ff04e7df3a" as const;
+
 /** Product of Aipify attribution persistence — fail-closed until separate YES. */
 export const SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED: boolean = false;
 

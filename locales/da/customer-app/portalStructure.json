@@ -144,7 +144,11 @@
       "salesPartnerCustomers": "Mine kunder",
       "salesPartnerCommissions": "Salg og provision",
       "salesPartnerAcademy": "Akademi og hjælp",
-      "kompisWebUsage": "Brug og plan"
+      "kompisWebUsage": "Brug og plan",
+      "salesPartnerMaterials": "Markedsføringsmateriale",
+      "salesPartnerLinks": "Salgslinks",
+      "salesPartnerMessages": "Beskeder",
+      "salesPartnerBranding": "Programbranding"
     },
     "dashboard": {
       "title": "APP-dashboard",

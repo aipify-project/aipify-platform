@@ -40,6 +40,6 @@ export type AppMenuCapabilityLoadContext = {
   pendingPackKeys: Set<string>;
   revokedPackKeys: Set<string>;
   activeModuleKeys: Set<string>;
-  /** Server-verified CSP partner portal access — never client-supplied. */
+  /** Server-verified CSP partner identity OR commercial license/module — never client-supplied. */
   salesPartnerAuthorized?: boolean;
 };

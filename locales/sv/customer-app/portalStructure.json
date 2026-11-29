@@ -144,7 +144,11 @@
       "salesPartnerCustomers": "Mina kunder",
       "salesPartnerCommissions": "Försäljning och provision",
       "salesPartnerAcademy": "Akademi och hjälp",
-      "kompisWebUsage": "Användning och plan"
+      "kompisWebUsage": "Användning och plan",
+      "salesPartnerMaterials": "Marknadsföringsmaterial",
+      "salesPartnerLinks": "Säljlänkar",
+      "salesPartnerMessages": "Meddelanden",
+      "salesPartnerBranding": "Programvarumärke"
     },
     "dashboard": {
       "title": "APP-instrumentpanel",

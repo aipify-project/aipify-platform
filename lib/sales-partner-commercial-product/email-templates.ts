@@ -343,9 +343,10 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     key: "invoice_receipt",
     audience: "buyer",
     category: "payment",
+    /** Stripe owns payment receipts / refunds — Core must not duplicate. */
     status: "depends_agent1_billing",
-    coreEventHint: "agent1.billing.invoice_issued",
-    required: true,
+    coreEventHint: "stripe.payment_receipt_owned_externally",
+    required: false,
     editableFields: ["subject", "intro", "cta_label"],
     ...emailFields("invoice_receipt"),
   },

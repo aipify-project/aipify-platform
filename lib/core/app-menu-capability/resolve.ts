@@ -149,7 +149,7 @@ function resolveOne(
     }
   }
 
-  // Sales Partner nav — partner identity only (approved/active/certified/in_academy).
+  // Sales Partner nav — CSP partner identity OR confirmed commercial license/module.
   if (capabilityId.startsWith("salesPartner")) {
     if (ctx.salesPartnerAuthorized !== true) {
       return {

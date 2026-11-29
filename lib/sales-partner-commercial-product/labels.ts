@@ -108,6 +108,20 @@ export type SalesPartnerCommercialLabels = {
   productsStickySave: string;
   ctaViewMaterials: string;
   retry: string;
+  opsDashboardTitle: string;
+  opsDashboardSubtitle: string;
+  opsPlanLabel: string;
+  opsCapacityLabel: string;
+  opsAwaitingFulfillment: string;
+  opsOpen: string;
+  opsCoreSourceNote: string;
+  opsEmptyTitle: string;
+  opsEmptyBody: string;
+  opsEmptyAction: string;
+  opsEmptyWaitingCore: string;
+  opsItemsReady: string;
+  opsSurfaces: Record<string, string>;
+  opsSurfaceBodies: Record<string, string>;
 };
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
@@ -267,6 +281,42 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productsStickySave: t(`${NS}.products.stickySave`),
     ctaViewMaterials: t(`${NS}.products.ctaMaterials`),
     retry: t(`${NS}.retry`),
+    opsDashboardTitle: t(`${NS}.ops.dashboardTitle`),
+    opsDashboardSubtitle: t(`${NS}.ops.dashboardSubtitle`),
+    opsPlanLabel: t(`${NS}.ops.planLabel`),
+    opsCapacityLabel: t(`${NS}.ops.capacityLabel`),
+    opsAwaitingFulfillment: t(`${NS}.ops.awaitingFulfillment`),
+    opsOpen: t(`${NS}.ops.open`),
+    opsCoreSourceNote: t(`${NS}.ops.coreSourceNote`),
+    opsEmptyTitle: t(`${NS}.ops.emptyTitle`),
+    opsEmptyBody: t(`${NS}.ops.emptyBody`),
+    opsEmptyAction: t(`${NS}.ops.emptyAction`),
+    opsEmptyWaitingCore: t(`${NS}.ops.emptyWaitingCore`),
+    opsItemsReady: t(`${NS}.ops.itemsReady`),
+    opsSurfaces: {
+      onboarding: t(`${NS}.ops.surfaces.onboarding`),
+      branding: t(`${NS}.ops.surfaces.branding`),
+      products: t(`${NS}.ops.surfaces.products`),
+      sellers: t(`${NS}.ops.surfaces.sellers`),
+      links: t(`${NS}.ops.surfaces.links`),
+      commissions: t(`${NS}.ops.surfaces.commissions`),
+      materials: t(`${NS}.ops.surfaces.materials`),
+      messages: t(`${NS}.ops.surfaces.messages`),
+      academy: t(`${NS}.ops.surfaces.academy`),
+      email_templates: t(`${NS}.ops.surfaces.email_templates`),
+    },
+    opsSurfaceBodies: {
+      onboarding: t(`${NS}.ops.surfaceBodies.onboarding`),
+      branding: t(`${NS}.ops.surfaceBodies.branding`),
+      products: t(`${NS}.ops.surfaceBodies.products`),
+      sellers: t(`${NS}.ops.surfaceBodies.sellers`),
+      links: t(`${NS}.ops.surfaceBodies.links`),
+      commissions: t(`${NS}.ops.surfaceBodies.commissions`),
+      materials: t(`${NS}.ops.surfaceBodies.materials`),
+      messages: t(`${NS}.ops.surfaceBodies.messages`),
+      academy: t(`${NS}.ops.surfaceBodies.academy`),
+      email_templates: t(`${NS}.ops.surfaceBodies.email_templates`),
+    },
   };
 }
 

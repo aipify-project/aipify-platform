@@ -287,7 +287,11 @@
       "salesPartnerCustomers": "Мої клієнти",
       "salesPartnerCommissions": "Продажі та комісія",
       "salesPartnerAcademy": "Академія та допомога",
-      "kompisWebUsage": "Використання та план"
+      "kompisWebUsage": "Використання та план",
+      "salesPartnerMaterials": "Маркетингові матеріали",
+      "salesPartnerLinks": "Посилання для продажів",
+      "salesPartnerMessages": "Повідомлення",
+      "salesPartnerBranding": "Брендинг програми"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",

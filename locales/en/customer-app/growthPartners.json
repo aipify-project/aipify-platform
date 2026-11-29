@@ -688,6 +688,44 @@
       "mediaHint": "Add product images when media upload is available for your workspace.",
       "searchPlaceholder": "Search products",
       "stickyHint": "Changes are saved when product editing is enabled for your organization."
+    },
+    "ops": {
+      "dashboardTitle": "Sales Partner workspace",
+      "dashboardSubtitle": "Your company seller program — branding, products, sellers, links, commissions, materials, and messages after license confirmation.",
+      "planLabel": "Plan",
+      "capacityLabel": "Capacity",
+      "awaitingFulfillment": "Access opens automatically when Core confirms your Sales Partner license. No manual license setup is required.",
+      "open": "Open",
+      "coreSourceNote": "Live counts and invitations come from Aipify Core — this workspace never invents seller data.",
+      "emptyTitle": "Nothing to show yet",
+      "emptyBody": "When Core has confirmed records for this area, they appear here. Complete setup steps or wait for fulfillment to finish.",
+      "emptyAction": "Open program setup",
+      "emptyWaitingCore": "Waiting for Core data",
+      "itemsReady": "{count} items ready in Core",
+      "surfaces": {
+        "onboarding": "Program setup",
+        "branding": "White-label branding",
+        "products": "Product administration",
+        "sellers": "Sellers and invitations",
+        "links": "Sales links",
+        "commissions": "Commission",
+        "materials": "Marketing materials",
+        "messages": "Seller messages",
+        "academy": "Academy",
+        "email_templates": "Email templates"
+      },
+      "surfaceBodies": {
+        "onboarding": "Checklist after license confirmation — never marked complete without Core.",
+        "branding": "Company program name, colours, and support details under your brand.",
+        "products": "Choose which offerings sellers can promote.",
+        "sellers": "Invite and manage sellers within licensed capacity.",
+        "links": "Shareable sales links for your seller program.",
+        "commissions": "Commission visibility from Core settlement evidence.",
+        "materials": "Approved marketing materials for sellers.",
+        "messages": "Seller communication via Aipify Core (Agent 3).",
+        "academy": "Training and help for your seller program.",
+        "email_templates": "Product system messages — Stripe owns payment receipts."
+      }
     }
   }
 }

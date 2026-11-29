@@ -1,0 +1,76 @@
+AGENT 4 — AIPIFY_SALES_PARTNER_OPERATIONAL_COMPLETION_MASTER_V15 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Branch: feat/sales-partner-operational-completion-v15
+Base: origin/main @ 731975416
+Worktree: /Users/veltrix/Development/wt-agent4-sp-operational-completion-v15-20261129
+
+STATUS
+CODE_READY: YES (this PR)
+INTEGRATION_READY: PARTIAL — Staging SQL pack prepared, not applied (awaiting YES)
+LIVE: pending green checks + auto-merge of this PR
+OPERATIONAL: PARTIAL — commercial surfaces + nav auto-access after Core license; writers/email still fail-closed
+E2E_VERIFIED: NO
+COMPLETE: NO — Staging Core foundation pack not applied; Agent 1 fulfillment ownership; email send closed
+
+CONSTRAINTS HONORED
+- No reapply of V14 branding repair
+- No Production SQL
+- No writer activation
+- No email send
+- No Kompis changes
+- No #584 merge
+- No manual license creation
+- No subagents
+
+================================================================
+PRIORITY A — STAGING CORE (prepared, not applied)
+================================================================
+Verified Staging gaps remain: customers identity columns, format_customer_number,
+tenant_modules / is_tenant_module_enabled absent; writes_enabled=false.
+
+Consolidated YES pack:
+docs/platform/AGENT_4_V15_STAGING_SQL_YES_PACK.text
+Token: YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK
+
+Order + SHA256:
+1) 20261129156000_staging_customers_identity_columns_min_v1.sql
+   e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973
+2) 20261129155000_staging_customer_number_format_min_v1.sql
+   fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c
+3) 20261129157000_staging_tenant_modules_license_helpers_min_v1.sql
+   8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603
+4) 20261129158000_sales_partner_branding_rpc_security_verify_v1.sql (verify-only; no V14 reapply)
+   7c2168bae14b0ef96d826d4bffa56f2a9c7f1f6f38b24cb96f7913ff04e7df3a
+
+================================================================
+PRIORITY B — FIRST REAL PURCHASE / AUTO ACCESS
+================================================================
+- loadAppMenuCapabilityBundle: Sales Partner nav authorizes on CSP OR
+  operational commercial license snapshot OR tenant module sales_partner_commercial
+  (resolveSalesPartnerNavAccess) — no manual license invent.
+- Commercial APP surfaces for tenant_commercial (CSP re-exports preserved):
+  overview dashboard, sellers/invitations, links, commissions, messages, academy.
+- Products, materials, branding, onboarding, email templates remain dedicated commercial panels.
+- Expanded APP nav: materials, links, messages, branding (+ existing overview/products/customers/commissions/academy).
+- Agent 1 owns Stripe fulfillment; Agent 4 opens experience after Core confirms entitlement.
+
+================================================================
+PRIORITY C — GLOBAL EMAIL OWNERSHIP
+================================================================
+- Stripe owns payment receipts / refunds (owner-configured brand #7355E7 / #6D4CDD).
+- Aipify Core owns product activation, welcome, seller, Academy, commission, capacity, messaging.
+- invoice_receipt mapped stripe-owned; assertNoDuplicatePaymentReceiptSend blocks Core duplicate.
+- Product of Aipify required on Core system messages.
+- Transport remains false — no send without separate YES.
+
+================================================================
+PRIORITY D — OPERATIONAL QUALITY
+================================================================
+- 7 locales patched for ops + nav (en, no, sv, da, pl, uk, es).
+- Core-as-source empty states — no invented seller/commission rows.
+- Contract tests: branding SHA pack + email channel ownership PASS locally.
+- Writers remain false. Marketing materials storage remain fail-closed.
+
+END
+Not E2E_VERIFIED. Not COMPLETE until Staging YES pack applied and Agent 1 fulfillment green.

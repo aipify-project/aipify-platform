@@ -15,6 +15,7 @@ const foundation = "docs/platform/sql-candidates/sales_partner_program_branding_
 const customerNumber = "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql";
 const customersIdentity = "supabase/migrations/candidates/20261129156000_staging_customers_identity_columns_min_v1.sql";
 const tenantModules = "supabase/migrations/candidates/20261129157000_staging_tenant_modules_license_helpers_min_v1.sql";
+const brandingVerify = "supabase/migrations/candidates/20261129158000_sales_partner_branding_rpc_security_verify_v1.sql";
 
 assert.equal(sha(blocked), "87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc");
 assert.equal(sha(repair), "1d61fa49f5c7ff8b296f34382fb4859e430d384d76f5492e64345cb68932a866");
@@ -22,6 +23,7 @@ assert.equal(sha(foundation), "f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cb
 assert.equal(sha(customerNumber), "fd98ec841b2b55bace034fdd00817834f2e866ee143522bd9ecde45d523f0d7c");
 assert.equal(sha(customersIdentity), "e91daef849378ac5014a786ab547f4d1f11b0e0aac8340b8426d20c08ec2c973");
 assert.equal(sha(tenantModules), "8012f3bd1ad7b472e008347f681ebb0dcd13dcc5e928a6adbf142d1245d02603");
+assert.equal(sha(brandingVerify), "7c2168bae14b0ef96d826d4bffa56f2a9c7f1f6f38b24cb96f7913ff04e7df3a");
 
 const customersSql = readFileSync(join(root, customersIdentity), "utf8");
 assert.match(customersSql, /add column if not exists customer_number/);
@@ -58,6 +60,12 @@ assert.match(numberSql, /create sequence if not exists public\.customer_number_s
 assert.match(numberSql, /format_customer_number/);
 assert.doesNotMatch(numberSql, /setval\(/);
 assert.doesNotMatch(numberSql, /drop /i);
+
+const verifySql = readFileSync(join(root, brandingVerify), "utf8");
+assert.match(verifySql, /is_tenant_module_enabled_missing_apply_tenant_modules_first/);
+assert.match(verifySql, /branding_writer_not_activated/);
+assert.doesNotMatch(verifySql, /create or replace function public\.upsert_sales_partner_program_branding/);
+assert.doesNotMatch(verifySql, /writes_enabled\s*=\s*true/);
 
 const route = readFileSync(join(root, "app/api/app/sales-partner/branding/route.ts"), "utf8");
 const patch = route.split("export async function PATCH")[1] ?? "";
