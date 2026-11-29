@@ -1327,7 +1327,13 @@
       "tabCapacity": "Kapacitet og brug",
       "tabLicense": "Licenscenter",
       "tabInvoices": "Fakturaer",
-      "productsUnavailable": "Produkttilgang er midlertidigt utilgængelig. Det er ikke det samme som nul produkter."
+      "productsUnavailable": "Produkttilgang er midlertidigt utilgængelig. Det er ikke det samme som nul produkter.",
+      "extraWebsitesTitle": "Tilføj flere websteder",
+      "extraWebsitesSubtitle": "Kompis Web-abonnementet inkluderer ét websted. Ekstra websteder får egen licens og svarskvote.",
+      "extraWebsitesDiscount": "50 % rabat",
+      "extraWebsitesManage": "Administrer websteder",
+      "extraWebsitesCheckoutUnavailable": "Bestilling af ekstra websteder åbnes, når organisationens betaling er klar.",
+      "extraWebsitesOrder": "Bestil opsætning"
     },
     "pricingPhilosophy": {
       "title": "Prissætningsfilosofi",

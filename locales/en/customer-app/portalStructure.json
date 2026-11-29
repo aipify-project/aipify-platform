@@ -742,7 +742,7 @@
         "replySending": "Sending…",
         "replySent": "Reply saved in the portal.",
         "replyError": "The reply could not be saved. Your text is still here — try again.",
-        "replyHint": "Replies are saved in your Aipify case. Email delivery stays off.",
+        "replyHint": "Your reply is saved in this Aipify case.",
         "closeCase": "Close case",
         "reopenCase": "Reopen case",
         "attachments": "Attachments",
@@ -757,7 +757,7 @@
         "technical": "Technical",
         "billing": "Billing",
         "integrations": "Integrations",
-        "businessPacks": "Business packs",
+        "businessPacks": "Products",
         "account": "Account",
         "security": "Security",
         "general": "General"
@@ -811,7 +811,8 @@
         "validationDescription": "Add a description before sending.",
         "profileChangeTitle": "Change to customer or company details",
         "profileChangeDescription": "Describe which customer or company fields need updating (name, phone, address). Do not include passwords or payment details."
-      }
+      },
+      "requestCreated": "Support request created"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",

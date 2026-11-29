@@ -135,6 +135,7 @@ export type SupportRequestsLabels = {
   customerSender: string;
   openingMessage: string;
   statusChanged: string;
+  requestCreated: string;
   unreadUnavailableNote: string;
   views: {
     all: string;

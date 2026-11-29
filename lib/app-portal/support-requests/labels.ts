@@ -21,6 +21,7 @@ export function buildSupportRequestsLabels(t: Translator): SupportRequestsLabels
     customerSender: t(`${p}.customerSender`),
     openingMessage: t(`${p}.openingMessage`),
     statusChanged: t(`${p}.statusChanged`),
+    requestCreated: t(`${p}.requestCreated`),
     unreadUnavailableNote: t(`${p}.unreadUnavailableNote`),
     views: {
       all: t(`${p}.views.all`),

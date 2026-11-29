@@ -617,7 +617,7 @@
         "replySending": "Надсилання…",
         "replySent": "Відповідь збережено в порталі.",
         "replyError": "Не вдалося зберегти відповідь. Текст залишився — спробуйте знову.",
-        "replyHint": "Відповіді зберігаються у зверненні Aipify. Електронну пошту вимкнено.",
+        "replyHint": "Вашу відповідь збережено в цьому зверненні Aipify.",
         "closeCase": "Закрити звернення",
         "reopenCase": "Reopen case",
         "attachments": "Вкладення",
@@ -632,7 +632,7 @@
         "technical": "Технічне",
         "billing": "Оплата",
         "integrations": "Інтеграції",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Продукти",
         "account": "Обліковий запис",
         "security": "Безпека",
         "general": "Загальне"
@@ -686,7 +686,8 @@
         "validationDescription": "Додайте опис перед надсиланням.",
         "profileChangeTitle": "Зміна даних клієнта або компанії",
         "profileChangeDescription": "Опишіть, які поля клієнта чи компанії потрібно оновити (ім’я, телефон, адреса). Не додавайте паролі чи платіжні дані."
-      }
+      },
+      "requestCreated": "Звернення до підтримки створено"
     },
     "supportAssistant": {
       "title": "Support Assistant",

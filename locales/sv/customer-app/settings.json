@@ -1327,7 +1327,13 @@
       "tabCapacity": "Kapacitet och användning",
       "tabLicense": "Licenscenter",
       "tabInvoices": "Fakturor",
-      "productsUnavailable": "Produktåtkomst är tillfälligt otillgänglig. Det är inte detsamma som noll produkter."
+      "productsUnavailable": "Produktåtkomst är tillfälligt otillgänglig. Det är inte detsamma som noll produkter.",
+      "extraWebsitesTitle": "Lägg till fler webbplatser",
+      "extraWebsitesSubtitle": "Kompis Web-prenumerationen inkluderar en webbplats. Extra webbplatser får egen licens och svarskvot.",
+      "extraWebsitesDiscount": "50 % rabatt",
+      "extraWebsitesManage": "Hantera webbplatser",
+      "extraWebsitesCheckoutUnavailable": "Beställning av extra webbplatser öppnas när organisationens kassa är klar.",
+      "extraWebsitesOrder": "Beställ installation"
     },
     "pricingPhilosophy": {
       "title": "Prissättningsfilosofi",

@@ -95,6 +95,8 @@ export function buildSupportConversation(
     systemName: string;
     openingMessage: string;
     statusChanged: string;
+    requestCreated?: string;
+    statusLabels?: Partial<Record<SupportRequestStatus, string>>;
   },
 ): SupportConversationEntry[] {
   const req = detail.request;
@@ -126,7 +128,7 @@ export function buildSupportConversation(
       kind: "status",
       side: "system",
       author_name: labels.systemName,
-      body: event.description?.trim() || `${labels.statusChanged}: ${event.status}`,
+      body: localizeSupportSystemEvent(event.description, event.status, labels),
       created_at: event.at,
       status: event.status,
     });
@@ -169,4 +171,51 @@ export function lastVisiblePreview(item: SupportRequestItem): string {
   const excerpt = item.last_message_excerpt?.trim();
   if (excerpt) return excerpt;
   return item.description?.trim() || "";
+}
+
+/**
+ * Never surface raw English Core event text to customers.
+ * Prefer localized templates; keep unknown non-English/non-technical descriptions.
+ */
+export function localizeSupportSystemEvent(
+  description: string | null | undefined,
+  status: SupportRequestStatus | string | null | undefined,
+  labels: {
+    openingMessage: string;
+    statusChanged: string;
+    requestCreated?: string;
+    statusLabels?: Partial<Record<SupportRequestStatus, string>>;
+  },
+): string {
+  const raw = (description ?? "").trim();
+  const statusKey = (status ?? "") as SupportRequestStatus;
+  const statusLabel =
+    (labels.statusLabels && statusKey in labels.statusLabels
+      ? labels.statusLabels[statusKey]
+      : null) || String(status ?? "").replace(/_/g, " ");
+
+  const normalized = raw.toLowerCase();
+  if (
+    !raw ||
+    normalized === "support request created" ||
+    normalized.startsWith("support request created")
+  ) {
+    return labels.requestCreated ?? labels.openingMessage;
+  }
+  if (
+    normalized.startsWith("status updated") ||
+    normalized.startsWith("status changed") ||
+    /^status\s+updated\s+to\b/i.test(raw)
+  ) {
+    return statusLabel
+      ? `${labels.statusChanged}: ${statusLabel}`
+      : labels.statusChanged;
+  }
+  // Drop technical English Core leftovers; keep customer-authored or already-localized lines.
+  if (/^[A-Za-z][A-Za-z0-9 _:-]+$/.test(raw) && /\b(status|request|created|updated|closed)\b/i.test(raw)) {
+    return statusLabel
+      ? `${labels.statusChanged}: ${statusLabel}`
+      : labels.statusChanged;
+  }
+  return raw;
 }

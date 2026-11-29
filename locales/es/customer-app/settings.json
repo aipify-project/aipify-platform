@@ -184,7 +184,13 @@
       "tabAddons": "Módulos adicionales",
       "tabCapacity": "Capacidad y uso",
       "tabLicense": "Centro de licencias",
-      "tabInvoices": "Facturas"
+      "tabInvoices": "Facturas",
+      "extraWebsitesTitle": "Añadir más sitios web",
+      "extraWebsitesSubtitle": "La suscripción de Kompis Web incluye un sitio. Los sitios adicionales tienen su propia licencia y cuota de respuestas.",
+      "extraWebsitesDiscount": "50% de descuento",
+      "extraWebsitesManage": "Administrar sitios web",
+      "extraWebsitesCheckoutUnavailable": "El pedido de sitios adicionales se abrirá cuando el pago de la organización esté listo.",
+      "extraWebsitesOrder": "Solicitar configuración"
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",

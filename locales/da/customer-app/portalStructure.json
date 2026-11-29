@@ -1866,7 +1866,7 @@
         "replySending": "Sender…",
         "replySent": "Svaret er gemt i portalen.",
         "replyError": "Svaret kunne ikke gemmes. Teksten er her stadig — prøv igen.",
-        "replyHint": "Svar gemmes i din Aipify-sag. E-mailforsendelse er slået fra.",
+        "replyHint": "Dit svar gemmes i denne Aipify-sag.",
         "closeCase": "Luk sag",
         "reopenCase": "Gjenåpne sak",
         "attachments": "Vedlegg",
@@ -1881,7 +1881,7 @@
         "technical": "Teknisk",
         "billing": "Fakturering",
         "integrations": "Integrasjoner",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Produkter",
         "account": "Konto",
         "security": "Sikkerhet",
         "general": "Generelt"
@@ -1935,7 +1935,8 @@
         "validationDescription": "Tilføj en beskrivelse, før du sender.",
         "profileChangeTitle": "Ændring af kunde- eller firmaoplysninger",
         "profileChangeDescription": "Beskriv hvilke kunde- eller firmafelter der skal opdateres (navn, telefon, adresse). Medtag ikke adgangskoder eller betalingsoplysninger."
-      }
+      },
+      "requestCreated": "Kundeservicehenvendelse oprettet"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",

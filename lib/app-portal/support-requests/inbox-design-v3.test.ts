@@ -212,7 +212,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.doesNotMatch(detail, /internalNotes|auditHistory|commentsPlaceholder/);
   assert.match(detail, /sendReply/);
   assert.match(panel, /get\("new"\)/);
-  assert.match(panel, /unreadUnavailableNote/);
+  // V8: unread Core-field note must not appear in customer inbox chrome.
+  assert.doesNotMatch(panel, /unreadUnavailableNote/);
 }
 
 console.log("inbox-design-v3.test.ts: ok");

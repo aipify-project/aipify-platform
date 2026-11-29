@@ -68,6 +68,8 @@ export function SupportRequestDetailPanel({
       systemName: labels.systemSender,
       openingMessage: labels.openingMessage,
       statusChanged: labels.statusChanged,
+      requestCreated: labels.requestCreated,
+      statusLabels: labels.statuses,
     });
     if (localEntries.length === 0) return base;
     const ids = new Set(base.map((e) => e.id));
@@ -259,7 +261,6 @@ export function SupportRequestDetailPanel({
             <label className="block text-sm font-medium text-slate-800" htmlFor="support-reply">
               {labels.detail.sendReply}
             </label>
-            <p className="mt-1 text-xs text-slate-500">{labels.detail.replyHint}</p>
             <textarea
               id="support-reply"
               value={replyBody}

@@ -507,7 +507,7 @@
         "replySending": "Enviando…",
         "replySent": "Respuesta guardada en el portal.",
         "replyError": "No se pudo guardar la respuesta. El texto sigue aquí — inténtalo de nuevo.",
-        "replyHint": "Las respuestas se guardan en tu caso de Aipify. El correo permanece desactivado.",
+        "replyHint": "Tu respuesta se guarda en este caso de Aipify.",
         "closeCase": "Cerrar caso",
         "reopenCase": "Reopen case",
         "attachments": "Adjuntos",
@@ -522,7 +522,7 @@
         "technical": "Técnico",
         "billing": "Facturación",
         "integrations": "Integraciones",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Productos",
         "account": "Cuenta",
         "security": "Seguridad",
         "general": "General"
@@ -576,7 +576,8 @@
         "validationDescription": "Añade una descripción antes de enviar.",
         "profileChangeTitle": "Cambio de datos de cliente o empresa",
         "profileChangeDescription": "Describa qué campos de cliente o empresa deben actualizarse (nombre, teléfono, dirección). No incluya contraseñas ni datos de pago."
-      }
+      },
+      "requestCreated": "Solicitud de atención al cliente creada"
     },
     "supportAssistant": {
       "title": "Support Assistant",

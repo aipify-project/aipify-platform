@@ -331,7 +331,11 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
   },
 ];
 
-/** Shared administration — subscription, invoices, tickets, account. */
+/**
+ * Shared administration — subscription, invoices, and customer service.
+ * Kundeforhold (accountProfile) lives only in the sidebar footer — not here —
+ * so the customer menu shows one profile entry (owner choice, V8).
+ */
 export const ADMINISTRATION_NAV: AppPortalNavItem[] = [
   SHARED_ACCOUNT_SUBSCRIPTION,
   SHARED_ACCOUNT_INVOICES,
@@ -340,12 +344,14 @@ export const ADMINISTRATION_NAV: AppPortalNavItem[] = [
     href: FOUNDATION_NAV_BINDINGS.supportTickets,
     labelKey: "customerApp.portalStructure.nav.supportTickets",
   },
-  {
-    id: "accountProfile",
-    href: FOUNDATION_NAV_BINDINGS.accountProfile,
-    labelKey: "customerApp.portalStructure.nav.accountProfile",
-  },
 ];
+
+/** Account profile — capability + active-nav only; rendered in sidebar footer. */
+export const ACCOUNT_PROFILE_NAV_ITEM: AppPortalNavItem = {
+  id: "accountProfile",
+  href: FOUNDATION_NAV_BINDINGS.accountProfile,
+  labelKey: "customerApp.portalStructure.nav.accountProfile",
+};
 
 /**
  * Legacy flat product menus (Job 60 order) — retained for capability contracts /
@@ -457,6 +463,7 @@ export const APP_PORTAL_NAV: AppPortalNavItem[] = (() => {
     ...KOMPIS_BEDRIFT_MODULE_NAV,
     ...SALES_PARTNER_MODULE_NAV,
     ...ADMINISTRATION_NAV,
+    ACCOUNT_PROFILE_NAV_ITEM,
     ...APP_SETTINGS_SURFACE_ITEMS,
   ]) {
     if (seen.has(item.id)) continue;
