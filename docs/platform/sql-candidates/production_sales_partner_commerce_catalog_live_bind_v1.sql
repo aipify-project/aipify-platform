@@ -3,9 +3,9 @@
 --
 -- PREREQS (YES_PROD_SQL_A_SCHEMA_CHAIN 1–8 applied first)
 --
--- REPLACE before apply (owner YES_PROD_SQL_B names exact IDs):
---   REPLACE_WITH_STRIPE_LIVE_PRODUCT_ID
---   REPLACE_WITH_STRIPE_LIVE_PRICE_ID
+-- FILLED LIVE IDs (owner-provided; apply blocked until YES_PROD_SQL_B):
+--   product: prod_ViYmbLiCW9Ziyi
+--   price:   price_1Uh7ejJYPkrdM68VJQBydK4H
 -- Server retrieve MUST prove livemode=true, NOK 49900, month, exclusive.
 --
 -- FORBIDDEN: Staging TEST ids prod_ViTvt43tRKdImX / price_1Uh2xcJYPkrdM68VKKc4Y2hJ
@@ -17,8 +17,8 @@
 
 do $$
 declare
-  v_starter_price_id text := trim('REPLACE_WITH_STRIPE_LIVE_PRICE_ID');
-  v_starter_product_id text := trim('REPLACE_WITH_STRIPE_LIVE_PRODUCT_ID');
+  v_starter_price_id text := trim('price_1Uh7ejJYPkrdM68VJQBydK4H');
+  v_starter_product_id text := trim('prod_ViYmbLiCW9Ziyi');
   r record;
 begin
   if v_starter_price_id in (
