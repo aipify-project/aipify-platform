@@ -17,7 +17,14 @@ export type StripeWebhookEndpointClass = "canonical" | "legacy" | "unknown" | "m
 export type StripeFulfillmentHealthSignal = {
   /** Agent 1 publishes this when Core has verified processing evidence. */
   apiConnected: boolean | null;
+  /**
+   * Owner/dashboard may report destination configured — NOT signed delivery proof.
+   * Agent 1 must publish signedDeliveryVerifiedAt after a verified signature accept.
+   */
+  destinationConfigured?: boolean | null;
   webhookReceivedAt: string | null;
+  /** Set only after Agent 1 confirms a signed Stripe delivery was accepted. */
+  signedDeliveryVerifiedAt?: string | null;
   verifiedProcessingAt: string | null;
   fulfillmentOkAt: string | null;
   emailTransportEnabled: boolean;
@@ -40,6 +47,7 @@ export type StripeWebhookHealthView = {
   detailKey:
     | "legacyEndpoint"
     | "canonicalPendingFulfillment"
+    | "configuredNoSignedEvidence"
     | "fulfillmentVerified"
     | "fulfillmentStale"
     | "fulfillmentUnknown"
@@ -87,7 +95,10 @@ export function buildStripeWebhookHealthView(input: {
     };
   }
 
-  if (signal.fulfillmentOkAt) {
+  const signedAt = signal.signedDeliveryVerifiedAt || signal.verifiedProcessingAt;
+  const hasSignedEvidence = Boolean(signedAt);
+
+  if (signal.fulfillmentOkAt && hasSignedEvidence) {
     const okAt = Date.parse(signal.fulfillmentOkAt);
     const staleHours = signal.staleAfterHours ?? 48;
     const ageHours = Number.isFinite(okAt) ? (now.getTime() - okAt) / 3_600_000 : Infinity;
@@ -109,11 +120,28 @@ export function buildStripeWebhookHealthView(input: {
     };
   }
 
-  if (signal.webhookReceivedAt || signal.verifiedProcessingAt || signal.apiConnected) {
+  // Owner-reported destination / secret / API connected ≠ signed delivery proof.
+  if (
+    signal.destinationConfigured ||
+    signal.apiConnected ||
+    (signal.webhookReceivedAt && !hasSignedEvidence)
+  ) {
     return {
       endpointClass: "canonical",
       configuredUrlLabel: CANONICAL_STRIPE_WEBHOOK_URL,
       phase: "configured",
+      status: "pending",
+      detailKey: hasSignedEvidence
+        ? "canonicalPendingFulfillment"
+        : "configuredNoSignedEvidence",
+    };
+  }
+
+  if (hasSignedEvidence && !signal.fulfillmentOkAt) {
+    return {
+      endpointClass: "canonical",
+      configuredUrlLabel: CANONICAL_STRIPE_WEBHOOK_URL,
+      phase: "receiving",
       status: "pending",
       detailKey: "canonicalPendingFulfillment",
     };

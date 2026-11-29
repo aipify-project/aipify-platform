@@ -29,17 +29,28 @@ export function mapStripeCardToFulfillmentSignal(
     card.api_connection_status === "operational" ||
     card.api_connection_status === "ok";
 
-  const webhookOk =
-    card.webhook_status === "operational" ||
-    card.webhook_status === "healthy" ||
-    card.webhook_status === "verified";
+  const webhookStatus = (card.webhook_status ?? "").toLowerCase();
+  const signedVerified =
+    webhookStatus === "verified" ||
+    webhookStatus === "signed" ||
+    webhookStatus === "signature_verified";
+  // Destination/API connected alone is configuration — not signed delivery evidence.
+  const destinationConfigured =
+    apiConnected ||
+    webhookStatus.includes("configured") ||
+    webhookStatus === "operational" ||
+    webhookStatus === "healthy" ||
+    webhookStatus === "not_configured" ||
+    Boolean(card.last_synchronization_at);
 
   return {
     apiConnected,
+    destinationConfigured,
     webhookReceivedAt: card.last_synchronization_at,
-    verifiedProcessingAt: webhookOk ? card.last_health_check_at : null,
+    signedDeliveryVerifiedAt: signedVerified ? card.last_health_check_at : null,
+    verifiedProcessingAt: signedVerified ? card.last_health_check_at : null,
     fulfillmentOkAt:
-      webhookOk && card.last_successful_transaction_at
+      signedVerified && card.last_successful_transaction_at
         ? card.last_successful_transaction_at
         : null,
     emailTransportEnabled: false,

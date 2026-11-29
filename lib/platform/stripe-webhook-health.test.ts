@@ -18,10 +18,27 @@ const unknown = buildStripeWebhookHealthView({});
 assert.equal(unknown.status, "pending");
 assert.equal(unknown.detailKey, "fulfillmentUnknown");
 
+const configuredOnly = buildStripeWebhookHealthView({
+  fulfillment: {
+    apiConnected: true,
+    destinationConfigured: true,
+    webhookReceivedAt: null,
+    signedDeliveryVerifiedAt: null,
+    verifiedProcessingAt: null,
+    fulfillmentOkAt: null,
+    emailTransportEnabled: false,
+  },
+});
+assert.equal(configuredOnly.status, "pending");
+assert.equal(configuredOnly.detailKey, "configuredNoSignedEvidence");
+assert.notEqual(configuredOnly.status, "operational");
+
 const verified = buildStripeWebhookHealthView({
   fulfillment: {
     apiConnected: true,
+    destinationConfigured: true,
     webhookReceivedAt: "2026-11-29T10:00:00.000Z",
+    signedDeliveryVerifiedAt: "2026-11-29T10:01:00.000Z",
     verifiedProcessingAt: "2026-11-29T10:01:00.000Z",
     fulfillmentOkAt: "2026-11-29T18:00:00.000Z",
     emailTransportEnabled: false,

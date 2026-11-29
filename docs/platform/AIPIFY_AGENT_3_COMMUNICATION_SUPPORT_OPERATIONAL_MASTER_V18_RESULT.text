@@ -1,0 +1,96 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V18_RESULT
+DATE: 2026-11-29
+REPO: aipify-project/aipify-platform
+WORKTREE: aipify-agent3-communication-support-operational-v18
+BRANCH: agent/communication-support-operational-master-v18-20261129
+BASELINE: origin/main 3e6245e1296504e2cb35da3ae43c4143ee510527 (#672)
+NO SUBAGENTS · #584 NOT MERGED · No SQL applied · No docs-only pin PR · COMPLETE=false
+
+══════════════════════════════════════════════════════════════════
+0 — LIVE RECONCILE (Production qbcqoixhrvhnuwphefvw read-only)
+══════════════════════════════════════════════════════════════════
+F1 LIVE: uses_app_resolve=true — DO NOT REAPPLY 7e789faa…
+admin_reply_cols=0 · has_reply_customer=false · feedback_rows=0
+active SP license=1 starter paid capacity=10 · program tenant_commercial active=1
+tcm_messages=0 · sales_partner_commercial tenant_modules=0 (Agent 1)
+
+══════════════════════════════════════════════════════════════════
+TRACK MATRIX
+══════════════════════════════════════════════════════════════════
+1 VoC two-way
+  Delivered: history DTO + escape/idempotency helpers; feedback-actions maps reply_persistence_unavailable;
+             Platform panel honesty; reply prepare contract unchanged (coreReplyReady gate)
+  Paths: lib/voice-of-the-customer/history-dto.ts · reply-notification-contract.ts ·
+         app/api/voice-of-the-customer/feedback-actions/route.ts · VocFeedbackCenterPanel.tsx
+  Tests: history-dto · reply-notification-contract PASS
+  State: CODE_READY UI | Reply Core BLOCKED on YES V18-F2 then V17 RPC | E2E_BLOCKED
+  Next: Owner YES A+B; authorized APP submit + Platform reply (no helper user)
+
+2 Global Communication Center
+  Delivered: Product of Aipify UTM aligned on shared system + seller email prep
+             (utm_source=aipify_product, utm_campaign=product_of_aipify, utm_content=event);
+             3-day grace remains legacy_map_only (global-center-contract PASS); transport OFF
+  Paths: lib/communication/shared-system-email-events.ts · lib/seller-communication/shared-email-events.ts
+  State: LIVE prep | OPERATIONAL send=false | COMPLETE=false
+  Next: Transport YES with named recipient; Agent 4 templates
+
+3 Systemstatus / Stripe
+  Delivered: configuredNoSignedEvidence distinct from fulfillmentVerified;
+             owner destination config ≠ signed delivery; localized detail keys (en/no/sv/da/pl/uk/es)
+  Paths: lib/platform/stripe-webhook-health.ts · payment-health-to-system-status.ts ·
+         system-health-contract.ts · PlatformSystemStatusPanel · locales/*/platform.json
+  Tests: stripe-webhook-health · payment-health · system-health-contract PASS
+  State: LIVE honesty | Signed delivery OPERATIONAL only after Agent 1 evidence
+  Next: Agent 1 publish signedDeliveryVerifiedAt / fulfillmentOkAt
+
+4 TCM / Support
+  Verified fixtures: access + resolve-context PASS (cross-tenant / CSP kind / expired deny)
+  Writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true preserved — not replayed
+  State: INTEGRATION_READY for license/program | MODULE_GAP Agent 1 | E2E_VERIFIED=false
+  Next: Agent 1 module; TCM E2E YES with existing paid membership
+
+5 Attachments
+  Untouched — YES-only candidates remain; journeys stay attachment-free
+
+6 Skills
+  No re-inventory; skills-runtime-inventory.test PASS; Agent 2 owns marketplace hide
+
+7 SEO / analytics
+  Delivered: public sitemap/robots guard test (no /app /platform /dashboard indexing)
+  Paths: lib/seo/public-sitemap-guard.test.ts · app/sitemap.ts · app/robots.ts
+  State: CODE_READY local | GA4 Data API / GSC not claimed (access may remain blocked)
+  Kompis public chain: untouched
+
+══════════════════════════════════════════════════════════════════
+TESTS (exact)
+══════════════════════════════════════════════════════════════════
+PASS npx tsx lib/platform/stripe-webhook-health.test.ts
+PASS npx tsx lib/platform/payment-health-to-system-status.test.ts
+PASS npx tsx lib/platform/system-health-contract.test.ts
+PASS npx tsx lib/communication/shared-system-email-events.test.ts
+PASS npx tsx lib/voice-of-the-customer/history-dto.test.ts
+PASS npx tsx lib/voice-of-the-customer/reply-notification-contract.test.ts
+PASS npx tsx lib/seo/public-sitemap-guard.test.ts
+PASS npx tsx lib/product-communication/global-center-contract.test.ts
+PASS npx tsx lib/tenant-seller-messages/access.test.ts
+PASS npx tsx lib/tenant-seller-messages/resolve-context.test.ts
+PASS npx tsx lib/platform/skills-runtime-inventory.test.ts
+PASS tsc --noEmit (no error TS in filter)
+
+══════════════════════════════════════════════════════════════════
+PR / MERGE / DEPLOY
+══════════════════════════════════════════════════════════════════
+PR: (fill after open)
+MERGE_SHA: (fill)
+PRODUCTION aipify-platform: (fill)
+PRODUCTION aipify-platform-iz5z: (fill)
+
+══════════════════════════════════════════════════════════════════
+OWNER MANUAL VoC E2E (after YES A+B; no new accounts)
+══════════════════════════════════════════════════════════════════
+1) APP owner Share feedback once (wants_response=true) → ok+id, reload history
+2) Platform VoC lists same id
+3) Admin reply → APP history shows adminReplyText/time; notification deep link /app?feedback=<id>
+4) Retry same reply idempotent; second tenant denied
+
+COMPLETE: false until reply Core YES + owner E2E evidence

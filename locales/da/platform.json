@@ -2858,6 +2858,15 @@
       "reviewInstallations": "Gennemgå installationer",
       "emailTransportOff": "E-mailtransport er stadig slået fra",
       "retryHealth": "Prøv sundhedstjek igen"
+    },
+    "stripeWebhookDetails": {
+      "legacyEndpoint": "Ældre webhook-adresse api.aipify.ai er konfigureret. Kanonisk destination er https://app.aipify.ai/api/webhooks/stripe. Behandl ikke den ældre adresse som sund.",
+      "canonicalPendingFulfillment": "Kanonisk Stripe-webhook er kendt, men Core-opfyldelse er endnu ikke verificeret i Betalingsudbydere.",
+      "configuredNoSignedEvidence": "Stripe-destination kan være konfigureret, men signeret levering er ikke verificeret. Ejerkonfiguration alene er ikke driftsbevis.",
+      "fulfillmentVerified": "Signeret Stripe-levering og Core-opfyldelse er verificeret fra Betalingsudbydere.",
+      "fulfillmentStale": "Senest verificerede Stripe-opfyldelse er forældet. Tjek Betalingsudbydere, før fakturering behandles som sund.",
+      "fulfillmentUnknown": "Status for Stripe-hændelseslevering er ukendt, indtil Betalingsudbydere publicerer et sundhedssignal.",
+      "emailTransportSeparate": "E-mailtransport er adskilt fra Stripe-webhooks og forbliver slået fra, indtil den er godkendt."
     }
   },
   "masterDetail": {

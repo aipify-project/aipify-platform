@@ -42,6 +42,8 @@ export type SystemHealthServiceView = {
   checkedAt: string;
   nextActionHref: string | null;
   nextActionKey: string | null;
+  /** Stripe webhook honesty key — localized in Platform Systemstatus UI. */
+  detailKey?: string | null;
 };
 
 export type SystemHealthSnapshot = {
@@ -164,6 +166,7 @@ export function buildSystemHealthSnapshot(input: {
           : stripeWebhook.status === "operational"
             ? null
             : "confirmStripeFulfillment",
+      detailKey: stripeWebhook.detailKey,
     },
   ];
 

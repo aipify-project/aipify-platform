@@ -3049,6 +3049,15 @@
       "stripe": "Pagos con tarjeta: configuración y cumplimiento son distintos. Pendiente hasta que Core confirme el cumplimiento.",
       "resend": "La conexión a la API de Resend no prueba la entrega. El transporte permanece desactivado hasta aprobación aparte.",
       "webhooks": "Los webhooks de instalación son distintos de los eventos de pago de Stripe."
+    },
+    "stripeWebhookDetails": {
+      "legacyEndpoint": "La dirección de webhook heredada api.aipify.ai está configurada. El destino canónico es https://app.aipify.ai/api/webhooks/stripe. No trate la dirección heredada como operativa.",
+      "canonicalPendingFulfillment": "El webhook canónico de Stripe es conocido, pero el cumplimiento de Core aún no está verificado en Proveedores de pago.",
+      "configuredNoSignedEvidence": "El destino de Stripe puede estar configurado, pero la entrega firmada no está verificada. La configuración del propietario por sí sola no es prueba operativa.",
+      "fulfillmentVerified": "La entrega firmada de Stripe y el cumplimiento de Core están verificados desde Proveedores de pago.",
+      "fulfillmentStale": "El último cumplimiento verificado de Stripe está desactualizado. Revise Proveedores de pago antes de tratar la facturación como operativa.",
+      "fulfillmentUnknown": "El estado de entrega de eventos de Stripe es desconocido hasta que Proveedores de pago publique una señal de salud.",
+      "emailTransportSeparate": "El transporte de correo es independiente de los webhooks de Stripe y permanece desactivado hasta su aprobación."
     }
   },
   "skillsMarketplace": {

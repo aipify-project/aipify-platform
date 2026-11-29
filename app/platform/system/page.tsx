@@ -52,6 +52,21 @@ export default async function PlatformSystemPage() {
           installWebhooks: t("platform.system.details.installWebhooks"),
           stripeWebhooks: t("platform.system.details.stripeWebhooks"),
         },
+        stripeWebhookDetails: {
+          legacyEndpoint: t("platform.system.stripeWebhookDetails.legacyEndpoint"),
+          canonicalPendingFulfillment: t(
+            "platform.system.stripeWebhookDetails.canonicalPendingFulfillment",
+          ),
+          configuredNoSignedEvidence: t(
+            "platform.system.stripeWebhookDetails.configuredNoSignedEvidence",
+          ),
+          fulfillmentVerified: t("platform.system.stripeWebhookDetails.fulfillmentVerified"),
+          fulfillmentStale: t("platform.system.stripeWebhookDetails.fulfillmentStale"),
+          fulfillmentUnknown: t("platform.system.stripeWebhookDetails.fulfillmentUnknown"),
+          emailTransportSeparate: t(
+            "platform.system.stripeWebhookDetails.emailTransportSeparate",
+          ),
+        },
       }}
     />
   );

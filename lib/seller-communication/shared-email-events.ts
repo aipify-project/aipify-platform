@@ -7,6 +7,8 @@
  * `lib/communication/shared-system-email-events.ts` (keep seller keys identical).
  */
 
+import { AIPIFY_PRODUCT_ATTRIBUTION_UTM } from "@/lib/aipify-product-attribution/constants";
+
 export const SELLER_COMM_EMAIL_TRANSPORT_ALLOWED = false as const;
 
 export const SELLER_COMM_EMAIL_EVENTS = [
@@ -30,9 +32,10 @@ export type SellerCommEmailEventDraft = {
     footerPath: "/product-of-aipify";
     /** Allowed UTM keys — no email, name, or tenant slug with PII. */
     utm: {
-      utm_source: "aipify";
-      utm_medium: "email";
-      utm_campaign: SellerCommEmailEvent;
+      utm_source: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.source;
+      utm_medium: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.medium;
+      utm_campaign: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.campaign;
+      utm_content: SellerCommEmailEvent;
     };
   };
   deliveryAllowed: false;
@@ -56,9 +59,10 @@ export function prepareSellerCommEmailEvent(input: {
     tracking: {
       footerPath: "/product-of-aipify",
       utm: {
-        utm_source: "aipify",
-        utm_medium: "email",
-        utm_campaign: input.event,
+        utm_source: AIPIFY_PRODUCT_ATTRIBUTION_UTM.source,
+        utm_medium: AIPIFY_PRODUCT_ATTRIBUTION_UTM.medium,
+        utm_campaign: AIPIFY_PRODUCT_ATTRIBUTION_UTM.campaign,
+        utm_content: input.event,
       },
     },
     deliveryAllowed: false,

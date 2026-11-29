@@ -5996,6 +5996,15 @@
       "reviewInstallations": "Przejrzyj instalacje",
       "emailTransportOff": "Transport e-mail pozostaje wyłączony",
       "retryHealth": "Ponów kontrolę stanu"
+    },
+    "stripeWebhookDetails": {
+      "legacyEndpoint": "Skonfigurowano starszy adres webhooka api.aipify.ai. Kanoniczny cel to https://app.aipify.ai/api/webhooks/stripe. Nie traktuj starszego adresu jako sprawnego.",
+      "canonicalPendingFulfillment": "Kanoniczny webhook Stripe jest znany, ale realizacja Core nie została jeszcze potwierdzona w Dostawcach płatności.",
+      "configuredNoSignedEvidence": "Cel Stripe może być skonfigurowany, ale podpisana dostawa nie została zweryfikowana. Sama konfiguracja właściciela nie jest dowodem działania.",
+      "fulfillmentVerified": "Podpisana dostawa Stripe i realizacja Core są potwierdzone w Dostawcach płatności.",
+      "fulfillmentStale": "Ostatnia zweryfikowana realizacja Stripe jest nieaktualna. Sprawdź Dostawców płatności przed uznaniem rozliczeń za sprawne.",
+      "fulfillmentUnknown": "Status dostawy zdarzeń Stripe jest nieznany, dopóki Dostawcy płatności nie opublikują sygnału stanu.",
+      "emailTransportSeparate": "Transport e-mail jest oddzielony od webhooków Stripe i pozostaje wyłączony do czasu zatwierdzenia."
     }
   },
   "automations": {

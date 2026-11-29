@@ -9,13 +9,16 @@
  * Rules:
  * - Transport is OFF (`SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = false`).
  * - Footer tracking goes through the central Product of Aipify path only.
- * - UTM carries fixed values + the event key only — no email, name, ticket id, tenant slug, or any PII.
+ * - UTM: utm_source=aipify_product, utm_medium=email, utm_campaign=product_of_aipify,
+ *   utm_content=<event key>. No email, name, ticket id, tenant slug, or any PII.
  * - Recipient is an opaque reference, not an address.
  * - No customer names in Core.
  *
  * Seller-only events remain in `lib/seller-communication/shared-email-events.ts`; the keys
  * here for seller events are identical so both modules agree.
  */
+
+import { AIPIFY_PRODUCT_ATTRIBUTION_UTM } from "@/lib/aipify-product-attribution/constants";
 
 export const SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = false as const;
 
@@ -46,9 +49,11 @@ export type SharedSystemEmailEventDraft = {
   tracking: {
     footerPath: "/product-of-aipify";
     utm: {
-      utm_source: "aipify";
-      utm_medium: "email";
-      utm_campaign: SharedSystemEmailEvent;
+      utm_source: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.source;
+      utm_medium: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.medium;
+      utm_campaign: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.campaign;
+      /** Event / template key only — never a personal identifier. */
+      utm_content: SharedSystemEmailEvent;
     };
   };
   deliveryAllowed: false;
@@ -80,9 +85,10 @@ export function prepareSharedSystemEmailEvent(input: {
     tracking: {
       footerPath: "/product-of-aipify",
       utm: {
-        utm_source: "aipify",
-        utm_medium: "email",
-        utm_campaign: input.event,
+        utm_source: AIPIFY_PRODUCT_ATTRIBUTION_UTM.source,
+        utm_medium: AIPIFY_PRODUCT_ATTRIBUTION_UTM.medium,
+        utm_campaign: AIPIFY_PRODUCT_ATTRIBUTION_UTM.campaign,
+        utm_content: input.event,
       },
     },
     deliveryAllowed: false,
