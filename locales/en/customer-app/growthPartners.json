@@ -572,7 +572,7 @@
     "branding": {
       "title": "Sales Partner branding",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Saving branding stays closed until Core branding persistence is activated.",
+      "saveBlocked": "Saving branding is not available yet for this workspace.",
       "persisted": "Saved in Core",
       "notPersisted": "Not saved in Core yet"
     },
@@ -599,9 +599,9 @@
     },
     "emailAdmin": {
       "title": "Sales Partner email templates",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
       "preview": "Preview",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Test send is not available yet for this workspace.",
       "required": "Required",
       "optional": "Optional",
       "event": "Event",

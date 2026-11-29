@@ -69,15 +69,15 @@
     "branding": {
       "title": "Marka Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Zapisywanie marki pozostaje zamknięte do aktywacji trwałego zapisu Core.",
+      "saveBlocked": "Zapisywanie marki nie jest jeszcze dostępne w tej przestrzeni roboczej.",
       "persisted": "Zapisano w Core",
       "notPersisted": "Jeszcze nie zapisano w Core"
     },
     "emailAdmin": {
       "title": "Szablony e-mail Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
       "preview": "Podgląd",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Test send is not available yet for this workspace.",
       "required": "Wymagane",
       "optional": "Opcjonalne",
       "event": "Zdarzenie",

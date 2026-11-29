@@ -573,15 +573,15 @@
     "branding": {
       "title": "Sales Partner-merkevare",
       "subtitle": "Konfigurer firmanavn, programnavn, farger og support. Product of Aipify-attribusjon kan ikke fjernes.",
-      "saveBlocked": "Lagring av merkevare forblir stengt til Core-persistens er aktivert.",
+      "saveBlocked": "Lagring av merkevare er ikke tilgjengelig for dette arbeidsområdet ennå.",
       "persisted": "Lagret i Core",
       "notPersisted": "Ikke lagret i Core ennå"
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmaler",
-      "subtitle": "Standardmaler for selgere og bedriftsadmin. Forhåndsvisning er tilgjengelig; live utsending forblir stengt til transport er godkjent.",
+      "subtitle": "Standardmaler for selgere og bedriftsadmin. Forhåndsvisning er tilgjengelig; utsending åpner når levering er godkjent for organisasjonen.",
       "preview": "Forhåndsvisning",
-      "sendBlocked": "Testsending er blokkert til godkjent mottaker og transportgate er aktivert.",
+      "sendBlocked": "Testsending er ikke tilgjengelig for dette arbeidsområdet ennå.",
       "required": "Obligatorisk",
       "optional": "Valgfri",
       "event": "Hendelse",

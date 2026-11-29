@@ -56,15 +56,15 @@
     "branding": {
       "title": "Marca de Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "El guardado de marca permanece cerrado hasta activar la persistencia de Core.",
+      "saveBlocked": "Guardar la marca aún no está disponible para este espacio de trabajo.",
       "persisted": "Guardado en Core",
       "notPersisted": "Aún no guardado en Core"
     },
     "emailAdmin": {
       "title": "Plantillas de correo de Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
       "preview": "Vista previa",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Test send is not available yet for this workspace.",
       "required": "Obligatorio",
       "optional": "Opcional",
       "event": "Evento",

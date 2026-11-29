@@ -69,15 +69,15 @@
     "branding": {
       "title": "Брендинг Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Збереження брендингу залишається закритим, доки не активовано збереження Core.",
+      "saveBlocked": "Збереження брендингу ще недоступне для цієї робочої області.",
       "persisted": "Збережено в Core",
       "notPersisted": "Ще не збережено в Core"
     },
     "emailAdmin": {
       "title": "Шаблони листів Sales Partner",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standard templates for sellers and company admins. Preview is available; sending opens when delivery is approved for your organization.",
       "preview": "Перегляд",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Test send is not available yet for this workspace.",
       "required": "Обов’язково",
       "optional": "За бажанням",
       "event": "Подія",

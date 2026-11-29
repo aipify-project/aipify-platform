@@ -573,15 +573,15 @@
     "branding": {
       "title": "Sales Partner-varumärke",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Sparande av varumärke förblir stängt tills Core-persistens är aktiverad.",
+      "saveBlocked": "Att spara varumärke är inte tillgängligt för den här arbetsytan ännu.",
       "persisted": "Sparad i Core",
       "notPersisted": "Inte sparad i Core ännu"
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmallar",
-      "subtitle": "Standard templates for sellers and company admins. Preview is available; live send stays closed until transport is approved.",
+      "subtitle": "Standardmallar för säljare och företagsadmin. Förhandsgranskning är tillgänglig; utskick öppnas när leverans är godkänd för organisationen.",
       "preview": "Förhandsgranska",
-      "sendBlocked": "Test send is blocked until an approved recipient and transport gate are enabled.",
+      "sendBlocked": "Testsändning är inte tillgänglig för den här arbetsytan ännu.",
       "required": "Obligatorisk",
       "optional": "Valfri",
       "event": "Händelse",
