@@ -1,0 +1,154 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V19_RESULT
+Agent 1 – Commercial & Payments | 29.11.2026
+Skill: CODE_READY / INTEGRATION_READY — NOT E2E_VERIFIED — NOT OPERATIONAL — NOT COMPLETE
+
+================================================================================
+VERDICT
+================================================================================
+Owner LIVE webhook destination we_1UhE4dJYPkrdM68VwTYx8GIB is acknowledged and
+aligned in code. Unsigned probe still 401 (fail-closed negative only).
+No signed Stripe delivery → Core outcome observed yet (0 Production stripe
+function logs in window). Module projection still missing (count=0).
+Ordinary code for event mapping, provider_event_id integrity, invoice lookup,
+module SQL candidates, and Payment Providers destination display is CODE_READY
+on branch feat/commercial-payment-operational-master-v19.
+
+Do not declare commercial lifecycle COMPLETE until signed resend YES proves
+2xx + Core + invoice + module projection.
+
+================================================================================
+REPO / BRANCH
+================================================================================
+- origin: https://github.com/aipify-project/aipify-platform.git
+- branch: feat/commercial-payment-operational-master-v19 (from origin/main)
+- base tip at work: 7ad5c01750b5ecb96fd0beee609d1ed35f16aec6
+- #584 not merged
+
+================================================================================
+1) WEBHOOK DESTINATION / API VERSION
+================================================================================
+Owner config (accepted):
+  destination_id = we_1UhE4dJYPkrdM68VwTYx8GIB
+  url = https://app.aipify.ai/api/webhooks/stripe
+  api_version = 2026-06-24.dahlia (Snapshot)
+  events = five requested (checkout + invoice.paid/payment_succeeded + sub updated/deleted)
+Code alignment: lib/app-commerce/saas-stripe-webhook.ts
+Compatibility: handler verifies HMAC on raw body then JSON.parse — Snapshot event
+  type strings for configured events are compatible (isSaasStripeApiVersionCompatible).
+Legacy aipify.tech / api.aipify.ai: untouched; dual SaaS destination forbidden without YES.
+Unsigned POST app.aipify.ai/api/webhooks/stripe → 401 {"error":"Webhook signature required"}
+  = negative-test only. NOT operational proof.
+Signed delivery: NOT YET OBSERVED (runtime logs query empty for stripe in window).
+
+================================================================================
+2) FIRST PURCHASE CORE (READ-ONLY)
+================================================================================
+Org: 32d748eb-9a66-4174-a416-18a813610d3e
+License cbc48f50-7acf-45ef-af83-68907a194284: starter active, max_active_sellers=10
+Activation payment_ref: evt_1UhA4zJYPkrdM68VOOjFcV3j (idempotent key intact)
+Program: tenant_sales_partner_program / tenant_commercial active
+tenant_modules sales_partner_commercial: count=0 ← FULFILLMENT DEFECT
+Lifetime: subscriptions id=bf8a5bcc… plan_key=lifetime provider=manual ACTIVE (preserved)
+Lifetime invoice: AIP-INV-000001 EUR 299 paid (manual source) — MUST NOT be overwritten
+Stripe cus: cus_VibHwV33kHddv3 bound on payment_profiles
+
+================================================================================
+3) INCORRECTLY RELABELED HISTORICAL PAYMENT (INVESTIGATION)
+================================================================================
+payment_events row provider_event_id=71e683ce-e794-490b-baf4-0d8e9fcc83f9
+  event_type was subscription_created (from old map checkout→subscription_created)
+  payload is checkout.session cs_live_agsJd1r… (499 NOK SaaS purchase)
+  provider_event_id is gen_random_uuid fallback because payload lacked provider_event_id
+Root cause: buildPaymentWebhookPayload did not pass Stripe evt_ id → Core
+  handle_payment_webhook_event coalesces to random UUID.
+Fix (this PR): buildPaymentWebhookPayload(..., { stripeEventId }) from webhook route
+  + resend path; map checkout.session.completed → payment_succeeded; map invoice.paid.
+Historical synthetic row NOT deleted (no unauthorized Production write).
+Original Stripe source remains evt_1UhA4zJYPkrdM68VOOjFcV3j / cs_live_…;
+Lifetime AIP-INV-000001 / manual provider preserved.
+
+================================================================================
+4) MODULE / ENTITLEMENT CONTRACT (HANDOFF AGENTS 2/3/4)
+================================================================================
+SoR: sales_partner_program_licenses + sales_partner_programs (tenant_commercial)
+Nav (Agent 2): resolveSalesPartnerNavAccess uses license SoR — licensed owner should
+  see Sales Partner / Mine produkter from license even without module.
+Branding (Agent 4): Production assert still requires is_tenant_module_enabled —
+  module count 0 blocks branding upsert until projection OR Agent 4 license-SoR YES.
+Agent 1 prepared:
+  YES_AGENT1_V19_ACTIVATE_MODULE_PROJECTION
+    sha256=dd7d91776c11cc035ac052b8f6db12006cfb8430748f7cff298fdd86fedea3bf
+  YES_AGENT1_V19_RECONCILE_MODULE_PROJECTION_EXISTING_PAID
+    sha256=93b41110b1b4d0f295a079cc36b45396d5fa2a219712482b6cee23a9a3d36cd3
+  dry-run missing_module_tenants=1
+Do not seed free licenses. Do not remove branding security check.
+
+================================================================================
+5) INVOICE / ECONOMY
+================================================================================
+Core invoices table: only Lifetime EUR 299 — no 499 NOK Stripe invoice snapshot yet.
+APP Fakturaer: lists Stripe hosted invoices via payment_profiles cus_* (lookup now tries
+  customerId and organizationId). PDF requires Stripe invoice objects + invoice-read.
+Signed invoice.paid / invoice.payment_succeeded resend is the preferred path (YES C).
+Dashboard Dagens salg / Nye kunder: V18 LIVE code retained; platform-own org excluded
+  from SaaS customer KPIs by design.
+No new economic write.
+
+================================================================================
+6) PAYMENT PROVIDERS / SYSTEM HEALTH
+================================================================================
+Payment Providers Stripe card shows canonical URL + destination id we_1UhE4d…
+Agent 3 payment-health-to-system-status + stripe-webhook-health already point at
+  canonical app.aipify.ai — coordinated, no second health store.
+Do not mark Operational until signed processing evidence exists.
+
+================================================================================
+7) STORE / EMBEDDED
+================================================================================
+#639 store modal remains on main from V18. Embedded still CODE_PREPARED_NOT_LIVE.
+No new purchase. Browser QA with owner session not claimed here.
+
+================================================================================
+CODE CHANGES (THIS ROUND)
+================================================================================
+- lib/app-commerce/webhook-customer.ts — pass Stripe evt_ as provider_event_id
+- lib/billing/stripe-client.ts — invoice.paid; checkout→payment_succeeded
+- app/api/webhooks/stripe/route.ts — event id into payload
+- lib/app-commerce/stripe-live-event-resend.ts — same + prefer invoice events first
+- app/api/app-commerce/invoices/route.ts — org/customer payment_profile lookup
+- lib/app-commerce/saas-stripe-webhook.ts — destination id + API version
+- docs/platform/sql-candidates/sales_partner_*module_projection*.sql (+ sha256)
+- PaymentProviders destination id display
+- Tests: webhook-event-mapping.test.ts
+
+================================================================================
+TESTS
+================================================================================
+npx tsx lib/app-commerce/webhook-event-mapping.test.ts → ok
+npx tsx lib/billing/stripe-webhook-gate.test.ts → ok
+npx tsx lib/app-commerce/payment-recovery.test.ts → ok
+npx tsx lib/sales-partner-commercial-product/entitlement-contract.test.ts → ok
+
+================================================================================
+TRACK STATUS
+================================================================================
+LIVE webhook destination configured ........ OWNER DONE (config)
+Signed delivery + Core proof ............... BLOCKED (needs YES C)
+Module projection ......................... CODE_READY SQL (needs YES A+B)
+Invoice PDF for 499 NOK ................... BLOCKED (needs YES C / Stripe invoice)
+License starter active .................... LIVE (direct fulfill; idempotent)
+Lifetime / Kompis preserved ................ LIVE
+Payment Providers SaaS destination UI ..... CODE_READY
+Dashboard daily KPIs ...................... LIVE (V18)
+Store same-page modal ..................... LIVE (V18)
+Embedded Checkout ......................... CODE_PREPARED_NOT_LIVE
+Automatic payment E2E ..................... NOT E2E_VERIFIED
+
+================================================================================
+NEXT EXACT ACTIONS
+================================================================================
+1) Owner: paste YES A then YES B (module projection) — exact tokens in YES_PACK
+2) Owner: paste YES C after confirming Production loads matching whsec_
+3) Agent 1 on YES C: run signed resend (prefer invoice), capture HTTP + Core outcome
+4) Re-verify module count≥1, Fakturaer PDF, Dashboard, no Lifetime change
+5) Only then consider OPERATIONAL / E2E_VERIFIED for automatic lifecycle

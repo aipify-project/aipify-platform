@@ -104,6 +104,27 @@ export const SALES_PARTNER_BRANDING_ASSERT_LICENSE_SOR_SQL_PATH =
 export const SALES_PARTNER_BRANDING_ASSERT_LICENSE_SOR_SHA256 =
   "042c2cbbde4e9250adee2f938839854e8671118da8fc89be30f51e47534bac69" as const;
 
+/**
+ * Agent 1 V19 — materialize sales_partner_commercial tenant_modules from activation RPC.
+ * Token: YES_AGENT1_V19_ACTIVATE_MODULE_PROJECTION
+ */
+export const SALES_PARTNER_ACTIVATE_MODULE_PROJECTION_SQL_PATH =
+  "docs/platform/sql-candidates/sales_partner_activate_module_projection_v1.sql" as const;
+
+export const SALES_PARTNER_ACTIVATE_MODULE_PROJECTION_SHA256 =
+  "dd7d91776c11cc035ac052b8f6db12006cfb8430748f7cff298fdd86fedea3bf" as const;
+
+/**
+ * One-shot reconcile for existing paid tenants missing module projection.
+ * Token: YES_AGENT1_V19_RECONCILE_MODULE_PROJECTION_EXISTING_PAID
+ * Prerequisite: activate module projection helper applied.
+ */
+export const SALES_PARTNER_RECONCILE_MODULE_PROJECTION_SQL_PATH =
+  "docs/platform/sql-candidates/sales_partner_reconcile_module_projection_existing_paid_v1.sql" as const;
+
+export const SALES_PARTNER_RECONCILE_MODULE_PROJECTION_SHA256 =
+  "93b41110b1b4d0f295a079cc36b45396d5fa2a219712482b6cee23a9a3d36cd3" as const;
+
 export const STAGING_CUSTOMER_NUMBER_MIN_SQL_PATH =
   "supabase/migrations/candidates/20261129155000_staging_customer_number_format_min_v1.sql" as const;
 

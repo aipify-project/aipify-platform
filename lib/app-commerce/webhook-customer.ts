@@ -40,10 +40,20 @@ export function extractPlanKeyFromStripeObject(object: Record<string, unknown>):
   return plan;
 }
 
-export function buildPaymentWebhookPayload(object: Record<string, unknown>): Record<string, unknown> {
+export function buildPaymentWebhookPayload(
+  object: Record<string, unknown>,
+  options?: { stripeEventId?: string | null }
+): Record<string, unknown> {
   const planKey = extractPlanKeyFromStripeObject(object);
+  const stripeEventId =
+    typeof options?.stripeEventId === "string" && options.stripeEventId.startsWith("evt_")
+      ? options.stripeEventId
+      : null;
   return {
     ...object,
     ...(planKey ? { plan_key: planKey } : {}),
+    // Core handle_payment_webhook_event coalesces provider_event_id or gen_random_uuid().
+    // Always pass the Stripe event id so ledger rows never invent a fake source id.
+    ...(stripeEventId ? { provider_event_id: stripeEventId } : {}),
   };
 }

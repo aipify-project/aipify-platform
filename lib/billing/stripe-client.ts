@@ -132,13 +132,17 @@ export function authorizeStripeWebhook(input: {
 export function mapStripeEventToPaymentEvent(eventType: string): string | null {
   switch (eventType) {
     case "checkout.session.completed":
-      return "subscription_created";
+      // Checkout completion is payment/commerce evidence — not a Core subscription invent.
+      // Keep subscription.updated/deleted for lifecycle; invoice.* for paid invoice ledger.
+      return "payment_succeeded";
     case "customer.subscription.created":
     case "customer.subscription.updated":
       return "subscription_updated";
     case "customer.subscription.deleted":
       return "subscription_cancelled";
     case "invoice.payment_succeeded":
+    case "invoice.paid":
+      // Same economic outcome — Core dedupe must key on invoice/payment ids, not event type alone.
       return "payment_succeeded";
     case "invoice.payment_failed":
       return "payment_failed";

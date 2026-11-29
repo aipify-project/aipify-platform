@@ -5,9 +5,12 @@
  *   sales_partner_program_licenses + sales_partner_programs (kind=tenant_commercial)
  * Activated by: activate_sales_partner_commercial_license_from_payment (Agent 1 / Stripe path)
  *
- * tenant_modules.sales_partner_commercial is an OPTIONAL menu/projection adapter only.
+ * tenant_modules.sales_partner_commercial is a projection adapter materialised by
+ * activate_sales_partner_commercial_license_from_payment (Agent 1 fulfillment).
  * Module row alone must NEVER grant commercial access or branding write.
- * Branding write assert must require license SoR (not is_tenant_module_enabled alone).
+ * Branding write assert must require license SoR (Agent 4 YES_AGENT4_V20…);
+ * until that gate lands, Production branding still checks is_tenant_module_enabled,
+ * so missing projection is a fulfillment defect — not a reason to remove the check.
  *
  * CSP Growth Partners remain on partner_identity — separate plane.
  */
@@ -23,9 +26,14 @@ export const SALES_PARTNER_COMMERCIAL_ENTITLEMENT_SOR = {
   brandingProgramKey: "tenant_commercial" as const,
   kind: "tenant_commercial" as const,
   moduleProjectionKey: "sales_partner_commercial" as const,
-  moduleProjectionRole: "optional_menu_adapter" as const,
+  moduleProjectionRole: "fulfillment_projection_required_for_legacy_branding_gate" as const,
   brandingAssertMustUse: "license_sor" as const,
   moduleAloneGrantsAccess: false,
+  activationMustProjectModule: true,
+  activateModuleProjectionSqlPath:
+    "docs/platform/sql-candidates/sales_partner_activate_module_projection_v1.sql" as const,
+  reconcileModuleProjectionSqlPath:
+    "docs/platform/sql-candidates/sales_partner_reconcile_module_projection_existing_paid_v1.sql" as const,
 } as const;
 
 export type CommercialEntitlementEvidence = {

@@ -1,0 +1,97 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V19_YES_PACK
+Agent 1 – Commercial & Payments | 29.11.2026
+V19 task itself is NOT authorization. Each token is a separate owner YES.
+No secrets in chat. No new charge. No manual free license. No Lifetime mutation.
+
+================================================================================
+OWNER COMPLETED (ack — not a YES for further writes)
+================================================================================
+- LIVE destination: we_1UhE4dJYPkrdM68VwTYx8GIB
+- URL: https://app.aipify.ai/api/webhooks/stripe
+- Payload: Snapshot | API version: 2026-06-24.dahlia
+- Events: checkout.session.completed, invoice.payment_succeeded, invoice.paid,
+  customer.subscription.updated, customer.subscription.deleted
+- STRIPE_WEBHOOK_SECRET updated in Vercel aipify-platform Production only
+- Preview unchanged; legacy aipify.tech untouched
+
+================================================================================
+A) YES_AGENT1_V19_ACTIVATE_MODULE_PROJECTION
+================================================================================
+Env: Production Core qbcqoixhrvhnuwphefvw
+File: docs/platform/sql-candidates/sales_partner_activate_module_projection_v1.sql
+SHA256: dd7d91776c11cc035ac052b8f6db12006cfb8430748f7cff298fdd86fedea3bf
+Effect: Replace activate_sales_partner_commercial_license_from_payment + add
+  ensure_sales_partner_commercial_module_projection so paid activation always
+  upserts tenant_modules.sales_partner_commercial (projection only; license SoR remains authority).
+Dry-run: missing_module_tenants = 1 (read-only 29.11.2026)
+Rollback: re-apply prior activate body without module upsert (emergency YES).
+
+Exact YES:
+  YES_AGENT1_V19_ACTIVATE_MODULE_PROJECTION
+  env=production_core_qbcqoixhrvhnuwphefvw
+  file=docs/platform/sql-candidates/sales_partner_activate_module_projection_v1.sql
+  sha256=dd7d91776c11cc035ac052b8f6db12006cfb8430748f7cff298fdd86fedea3bf
+
+================================================================================
+B) YES_AGENT1_V19_RECONCILE_MODULE_PROJECTION_EXISTING_PAID
+================================================================================
+Prerequisite: A applied
+Env: Production Core qbcqoixhrvhnuwphefvw
+File: docs/platform/sql-candidates/sales_partner_reconcile_module_projection_existing_paid_v1.sql
+SHA256: 93b41110b1b4d0f295a079cc36b45396d5fa2a219712482b6cee23a9a3d36cd3
+Effect: One-shot project module for all operational tenant_commercial tenants missing row
+  (includes org 32d748eb-9a66-4174-a416-18a813610d3e). No new licenses.
+Expected rows: 1
+
+Exact YES:
+  YES_AGENT1_V19_RECONCILE_MODULE_PROJECTION_EXISTING_PAID
+  env=production_core_qbcqoixhrvhnuwphefvw
+  file=docs/platform/sql-candidates/sales_partner_reconcile_module_projection_existing_paid_v1.sql
+  sha256=93b41110b1b4d0f295a079cc36b45396d5fa2a219712482b6cee23a9a3d36cd3
+  expect_tenants=1
+
+================================================================================
+C) YES_STRIPE_LIVE_SIGNED_EVENT_RESEND_V19 (NO NEW CHARGE)
+================================================================================
+Prerequisite: Production aipify-platform redeployed with matching whsec_ for we_1UhE4d…
+  (owner reports done — verify signed 2xx after this YES)
+Mode: SIGNED webhook delivery to https://app.aipify.ai/api/webhooks/stripe
+  preferDirectFulfillment=false (whsec_ now usable)
+Destination: we_1UhE4dJYPkrdM68VwTYx8GIB
+Tenant: 32d748eb-9a66-4174-a416-18a813610d3e
+Customer: cus_VibHwV33kHddv3
+Price: price_1Uh7ejJYPkrdM68VJQBydK4H
+Product: prod_ViYmbLiCW9Ziyi
+Known checkout event (license already fulfilled — must stay idempotent):
+  evt_1UhA4zJYPkrdM68VOOjFcV3j
+Priority order:
+  1) invoice.paid / invoice.payment_succeeded for same subscription/invoice (PDF + ledger)
+  2) checkout.session.completed evt_1UhA4z… only if needed for signed delivery proof
+Expected:
+  - HTTP 2xx on signed POST
+  - Core payment_events row with provider_event_id = Stripe evt_* (not random UUID)
+  - No second sales_partner_program_licenses / paid activation
+  - Lifetime subscription bf8a5bcc… plan_key=lifetime provider=manual UNCHANGED
+  - Invoice AIP-INV-000001 EUR 299 UNCHANGED (manual Lifetime source preserved)
+  - Stripe hosted invoice/PDF appears in APP Fakturaer when invoice event/list succeeds
+
+Exact YES:
+  YES_STRIPE_LIVE_SIGNED_EVENT_RESEND_V19
+  destination=we_1UhE4dJYPkrdM68VwTYx8GIB
+  url=https://app.aipify.ai/api/webhooks/stripe
+  env=stripe_live+vercel_production_aipify-platform
+  tenant=32d748eb-9a66-4174-a416-18a813610d3e
+  prefer_direct_fulfillment=false
+  events=invoice.paid,invoice.payment_succeeded,checkout.session.completed:evt_1UhA4zJYPkrdM68VOOjFcV3j
+  expect=signed_2xx+idempotent_license+invoice_attach+lifetime_preserved
+
+================================================================================
+D) NOT AUTHORIZED BY THIS PACK
+================================================================================
+- New LIVE purchase / refund / cancel / dispute
+- Dual SaaS destinations
+- Deleting synthetic payment_events row 71e683ce-… (document only; optional later YES)
+- Embedded Checkout LIVE
+- Stripe Tax / legal publish
+- Agent 4 branding assert SQL (separate Agent 4 token)
+- #584 merge
