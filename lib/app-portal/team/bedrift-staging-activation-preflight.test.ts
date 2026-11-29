@@ -3,11 +3,17 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  APPEARANCE_SNAPSHOT_GRANTS_SQL,
+  APPEARANCE_SNAPSHOT_SQL,
   BEDRIFT_MEMBER_STATUS_SQL,
+  BEDRIFT_PREREQUISITE_SQL,
   BEDRIFT_RESTORE_SQL,
   BEDRIFT_STAGING_INSPECT_V12,
+  BEDRIFT_STAGING_INSPECT_V14,
   BEDRIFT_STAGING_PROJECT_REF,
+  canApplyV14StagingSql,
   decideBedriftStagingApply,
+  V14_STAGING_SQL_TOKEN,
 } from "./bedrift-staging-activation-preflight";
 
 const ROOT = process.cwd();
@@ -18,7 +24,17 @@ function sha256(rel: string): string {
 
 assert.equal(sha256(BEDRIFT_MEMBER_STATUS_SQL.file), BEDRIFT_MEMBER_STATUS_SQL.sha256);
 assert.equal(sha256(BEDRIFT_RESTORE_SQL.file), BEDRIFT_RESTORE_SQL.sha256);
+assert.equal(sha256(BEDRIFT_PREREQUISITE_SQL.file), BEDRIFT_PREREQUISITE_SQL.sha256);
+assert.equal(sha256(APPEARANCE_SNAPSHOT_SQL.file), APPEARANCE_SNAPSHOT_SQL.sha256);
+assert.equal(sha256(APPEARANCE_SNAPSHOT_GRANTS_SQL.file), APPEARANCE_SNAPSHOT_GRANTS_SQL.sha256);
 assert.equal(BEDRIFT_STAGING_PROJECT_REF, "auedugihkduoaikfusqe");
+assert.equal(canApplyV14StagingSql(null), false);
+assert.equal(canApplyV14StagingSql("YES"), false);
+assert.equal(canApplyV14StagingSql(V14_STAGING_SQL_TOKEN), true);
+
+const v14 = decideBedriftStagingApply(BEDRIFT_STAGING_INSPECT_V14.present);
+assert.equal(v14.memberStatus.apply, false);
+assert.equal(v14.restore.apply, false);
 
 const decision = decideBedriftStagingApply(BEDRIFT_STAGING_INSPECT_V12.present);
 assert.equal(decision.memberStatus.apply, false);

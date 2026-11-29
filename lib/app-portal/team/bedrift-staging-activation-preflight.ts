@@ -19,6 +19,28 @@ export const BEDRIFT_RESTORE_SQL = {
   sha256: "ee604acce91873e44fbcb39ce3731f1a6bb69e1ae7dc736e73026e3212017a91",
 } as const;
 
+export const BEDRIFT_PREREQUISITE_SQL = {
+  file: "docs/platform/sql-candidates/staging_bedrift_identity_team_prerequisite_v13.sql",
+  sha256: "b5e9637dc2caeaec6f6a1f0992dc7562e9a31e5f28492f2bf8f49c2689a37999",
+} as const;
+
+export const APPEARANCE_SNAPSHOT_SQL = {
+  file: "docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql",
+  sha256: "9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a",
+} as const;
+
+export const APPEARANCE_SNAPSHOT_GRANTS_SQL = {
+  file: "docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_grants_v1.sql",
+  sha256: "2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0",
+} as const;
+
+/** Exact owner token required before any of the five Staging files may be applied. */
+export const V14_STAGING_SQL_TOKEN = "YES_AGENT2_V14_STAGING_DECISIONS_1_TO_4" as const;
+
+export function canApplyV14StagingSql(token: string | null | undefined): boolean {
+  return token === V14_STAGING_SQL_TOKEN;
+}
+
 /** Objects required before member-status REPLACE can run on Staging. */
 export const BEDRIFT_MEMBER_STATUS_REQUIRED_OBJECTS = [
   "public.get_customer_team_center()",
@@ -85,6 +107,37 @@ export function decideBedriftStagingApply(present: {
         : { apply: true },
   };
 }
+
+/** Ledger snapshot from V14 read-only inspect (auedugihkduoaikfusqe). */
+export const BEDRIFT_STAGING_INSPECT_V14 = {
+  project: BEDRIFT_STAGING_PROJECT_REF,
+  yes_token_present: false,
+  present: {
+    get_customer_team_center: false,
+    has_organization_permission: true,
+    _app_is_non_production_identity: false,
+    _presence_tenant_for_auth: true,
+    team_invitations: false,
+    organization_audit_logs: false,
+    organization_users: true,
+    users: true,
+    customers: true,
+    _irp_require_permission: false,
+    _mta_require_organization: false,
+    _irp_log_identity_event: false,
+    _irp_has_permission: true,
+    _mta_app_user_id: true,
+    suspend_organization_user: false,
+    update_organization_user_role: false,
+    restore_organization_user: false,
+    get_app_organization_context: true,
+    installations: true,
+    customer_domains: true,
+    appearance_settings: true,
+    appearance_published: false,
+    visitor_faq_exact_one: true,
+  },
+} as const;
 
 /** Ledger snapshot from V12 inspect (auedugihkduoaikfusqe). */
 export const BEDRIFT_STAGING_INSPECT_V12 = {
