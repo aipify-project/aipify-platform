@@ -36,7 +36,17 @@
       "marketplaceLink": "Volver al marketplace",
       "licenseTitle": "Tu licencia",
       "licenseActive": "Se confirma una licencia activa de Sales Partner para este espacio de trabajo.",
-      "licenseUnavailable": "El estado de la licencia no está disponible hasta conectar los derechos de Core."
+      "licenseUnavailable": "El estado de la licencia no está disponible hasta conectar los derechos de Core.",
+      "features": {
+        "seller_portal": "Portal de vendedores",
+        "admin_capacity": "Control de capacidad de administración",
+        "white_label_branding": "Marca white-label",
+        "standard_email_library": "Biblioteca de correos estándar",
+        "marketing_materials": "Materiales de marketing",
+        "checkout_purchase": "Compra en la aplicación",
+        "live_email_send": "Envío de correo en vivo",
+        "seller_broadcast": "Anuncios a vendedores"
+      }
     },
     "status": {
       "available": "Available",

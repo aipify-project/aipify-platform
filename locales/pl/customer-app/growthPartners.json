@@ -49,7 +49,17 @@
       "marketplaceLink": "Powrót do marketplace",
       "licenseTitle": "Twoja licencja",
       "licenseActive": "Aktywna licencja Sales Partner jest potwierdzona dla tej przestrzeni roboczej.",
-      "licenseUnavailable": "Status licencji jest niedostępny, dopóki uprawnienia Core nie są połączone."
+      "licenseUnavailable": "Status licencji jest niedostępny, dopóki uprawnienia Core nie są połączone.",
+      "features": {
+        "seller_portal": "Portal sprzedawcy",
+        "admin_capacity": "Kontrola pojemności administratora",
+        "white_label_branding": "White-label branding",
+        "standard_email_library": "Biblioteka e-maili systemowych",
+        "marketing_materials": "Materiały marketingowe",
+        "checkout_purchase": "Zakup w aplikacji",
+        "live_email_send": "Wysyłka e-maili na żywo",
+        "seller_broadcast": "Komunikaty dla sprzedawców"
+      }
     },
     "status": {
       "available": "Available",

@@ -49,7 +49,17 @@
       "marketplaceLink": "Назад до маркетплейсу",
       "licenseTitle": "Ваша ліцензія",
       "licenseActive": "Активну ліцензію Sales Partner підтверджено для цього робочого простору.",
-      "licenseUnavailable": "Статус ліцензії недоступний, доки не підключено права Core."
+      "licenseUnavailable": "Статус ліцензії недоступний, доки не підключено права Core.",
+      "features": {
+        "seller_portal": "Портал продавця",
+        "admin_capacity": "Керування місткістю адміністратора",
+        "white_label_branding": "White-label брендинг",
+        "standard_email_library": "Бібліотека системних листів",
+        "marketing_materials": "Маркетингові матеріали",
+        "checkout_purchase": "Покупка в додатку",
+        "live_email_send": "Жива доставка листів",
+        "seller_broadcast": "Оголошення для продавців"
+      }
     },
     "status": {
       "available": "Available",

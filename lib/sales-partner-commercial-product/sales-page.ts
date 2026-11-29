@@ -30,7 +30,7 @@ export type SalesPartnerFeatureRow = {
 export const SALES_PARTNER_COMMERCIAL_FEATURES: SalesPartnerFeatureRow[] = [
   { id: "seller_portal", availability: "available", agentDependency: "none" },
   { id: "admin_capacity", availability: "available", agentDependency: "agent4_partial" },
-  { id: "white_label_branding", availability: "coming_soon", agentDependency: "agent4_partial" },
+  { id: "white_label_branding", availability: "available", agentDependency: "agent4_partial" },
   { id: "standard_email_library", availability: "available", agentDependency: "agent4_partial" },
   { id: "marketing_materials", availability: "available", agentDependency: "none" },
   { id: "checkout_purchase", availability: "depends_agent", agentDependency: "agent1" },
@@ -115,9 +115,6 @@ export function buildSalesPartnerSalesPageModel(input?: {
     features: SALES_PARTNER_COMMERCIAL_FEATURES.map((f) => {
       if (f.id === "checkout_purchase" && !gate.checkoutEnabled) {
         return { ...f, availability: "depends_agent" as const };
-      }
-      if (f.id === "white_label_branding") {
-        return { ...f, availability: "available" as const };
       }
       return f;
     }),

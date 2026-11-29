@@ -553,7 +553,17 @@
       "marketplaceLink": "Tilbage til markedspladsen",
       "licenseTitle": "Din licens",
       "licenseActive": "En aktiv Sales Partner-licens er bekræftet for dette arbejdsområde.",
-      "licenseUnavailable": "Licensstatus er utilgængelig, indtil Core-rettigheder er forbundet."
+      "licenseUnavailable": "Licensstatus er utilgængelig, indtil Core-rettigheder er forbundet.",
+      "features": {
+        "seller_portal": "Sælgerportal",
+        "admin_capacity": "Administratorkapacitet",
+        "white_label_branding": "White-label branding",
+        "standard_email_library": "Standard e-mailbibliotek",
+        "marketing_materials": "Markedsføringsmateriale",
+        "checkout_purchase": "Køb i appen",
+        "live_email_send": "Live e-maillevering",
+        "seller_broadcast": "Meddelelser til sælgere"
+      }
     },
     "status": {
       "available": "Available",

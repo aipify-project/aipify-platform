@@ -72,6 +72,7 @@ export type SalesPartnerCommercialLabels = {
   licenseTitle: string;
   licenseActive: string;
   licenseUnavailable: string;
+  featureLabels: Record<string, string>;
   retry: string;
 };
 
@@ -157,6 +158,16 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     licenseTitle: t(`${NS}.sales.licenseTitle`),
     licenseActive: t(`${NS}.sales.licenseActive`),
     licenseUnavailable: t(`${NS}.sales.licenseUnavailable`),
+    featureLabels: {
+      seller_portal: t(`${NS}.sales.features.seller_portal`),
+      admin_capacity: t(`${NS}.sales.features.admin_capacity`),
+      white_label_branding: t(`${NS}.sales.features.white_label_branding`),
+      standard_email_library: t(`${NS}.sales.features.standard_email_library`),
+      marketing_materials: t(`${NS}.sales.features.marketing_materials`),
+      checkout_purchase: t(`${NS}.sales.features.checkout_purchase`),
+      live_email_send: t(`${NS}.sales.features.live_email_send`),
+      seller_broadcast: t(`${NS}.sales.features.seller_broadcast`),
+    },
     retry: t(`${NS}.retry`),
   };
 }
