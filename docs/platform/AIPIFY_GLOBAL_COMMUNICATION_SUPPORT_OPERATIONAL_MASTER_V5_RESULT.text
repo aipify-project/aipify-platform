@@ -1,0 +1,64 @@
+AIPIFY_GLOBAL_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V5 — RESULT
+Agent 3 | 2026-11-29
+
+BASELINE
+origin/main worktree isolated. #584 NOT merged. V4 B–F Production LIVE (verified read-only, no reapply).
+Staging A–F present. Notify V3 present (no reapply). Email transport OFF.
+#585/#589 V4 evidence retained.
+
+DELIVERY
+PR: (this run)
+SQL: none applied
+Mass-send: OFF
+Email send: OFF
+Authenticated E2E: E2E_BLOCKED (no owner sessions; no new users)
+
+A — SUPPORT CORE / PLATFORM
+Support two-way Core path …………… LIVE (existing; verified contracts only)
+Notify V3 ……………………………… LIVE (no reapply)
+Customer identity enrichment ……… CODE_READY (optional customer_id/product_label/avatar_url null-safe; Core enrichment SQL in YES pack)
+Platform needs-attention badge …… CODE_READY / INTEGRATION_READY (fail-closed; null on failure; never invent 0)
+Attachments ………………………… BLOCKED (no secure upload — count text only; no dead CTA)
+APP support UI ……………………… Agent 2 ownership — not edited
+Mark-read RPC ………………………… DEFERRED (YES pack)
+
+B — SELLER COMMUNICATION
+Folders inbox/sent/archive/trash … LIVE (V4 Core + UI)
+Restore / no hard delete …………… LIVE
+Unread bells fail-closed ………… LIVE + contract tests locked
+CSP vs tenant_commercial guard … CODE_READY (messages plane guard)
+IDOR/session partner_id contracts CODE_READY (messages-idor.contract.test.ts)
+Bidirectional E2E ………………… E2E_BLOCKED
+
+C — ANNOUNCEMENTS
+Begge single audience …………… LIVE mapping + UI single-audience note (no bothUnavailable when available)
+No free audience bypass on create … CODE_READY
+No fictional 98.5/100 delivery …… CODE_READY (null → not measured)
+Publish confirm + action errors … CODE_READY
+Mass-send / dual-publish ………… CLOSED
+Tenant-admin own-sellers announce DEFERRED (scaffold not claimed OPERATIONAL)
+
+D — SHARED NOTIFY / EMAIL
+Presence SoT reused ……………… LIVE (no parallel stack)
+Shared system email event keys … CODE_READY (transport false; Product of Aipify footer path; Agent 4 owns templates/transport)
+Email transport …………………… CLOSED
+
+E — QA / LOCALES
+platform.json keys en/no/sv/da/pl/uk/es for GACC + support badge labels
+No Kompis freeze edits
+No Production testwrites
+
+SQL YES PACK (not applied)
+docs/platform/AIPIFY_GLOBAL_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V5_SQL_YES_PACK.md
+Remaining candidates: support identity enrichment, waiting_for_aipify count split, null delivery-rate Core override, mark-read — require separate OWNER YES.
+
+STATUS SUMMARY
+COMPLETE …………………… NOT claimed
+OPERATIONAL ……………… NOT claimed (E2E_BLOCKED)
+Highest LIVE claims …… Support Core path, Notify V3, Seller folders/unread, GACC mapping/CHECK
+Highest CODE_READY …… Announcement truth UI, support badge, plane guards, shared email events
+
+NEXT EXACT YES
+1. Authorized Staging E2E sessions (owner-coordinated; no credential creation)
+2. SQL pack items only with named OWNER YES
+3. Email transport / mass-send only with separate exact YES

@@ -2,6 +2,9 @@
  * Shared Aipify Core email event prep for seller communication (Agent 3 ↔ Agent 4).
  * No send. No parallel templates. No customer-specific names. No PII in UTM.
  * Transport remains gated until verified + explicit owner YES.
+ *
+ * Agent 4 owns email templates/transport. Support + seller event keys are also listed in
+ * `lib/communication/shared-system-email-events.ts` (keep seller keys identical).
  */
 
 export const SELLER_COMM_EMAIL_TRANSPORT_ALLOWED = false as const;

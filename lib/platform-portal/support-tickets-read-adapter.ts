@@ -75,10 +75,36 @@ export type PlatformSupportTicketsListItem = {
   related_module: string | null;
   assigned_support_owner_id: string | null;
   attachment_count: number;
+  /** Optional identity enrichment — parsed from Core when present, otherwise null (never invented). */
+  customer_id?: string | null;
+  product_label?: string | null;
+  avatar_url?: string | null;
   created_at: string;
   updated_at: string;
   resolved_at: string | null;
 };
+
+function nonEmptyStringOrNull(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : null;
+}
+
+/**
+ * Normalises one raw RPC list row. Identity enrichment fields are copied only when Core
+ * returns a non-empty string; otherwise they are null — nothing is derived or invented.
+ */
+export function parsePlatformSupportTicketListItem(
+  raw: unknown,
+): PlatformSupportTicketsListItem {
+  const row = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  return {
+    ...(row as unknown as PlatformSupportTicketsListItem),
+    customer_id: nonEmptyStringOrNull(row.customer_id),
+    product_label: nonEmptyStringOrNull(row.product_label),
+    avatar_url: nonEmptyStringOrNull(row.avatar_url),
+  };
+}
 
 export type PlatformSupportTicketsReadDenied = {
   ok: false;
@@ -370,8 +396,8 @@ export async function listPlatformSupportTickets(
     return deny("unknown", "Unable to list support tickets.");
   }
 
-  let items = Array.isArray(row.items)
-    ? (row.items as PlatformSupportTicketsListItem[])
+  let items: PlatformSupportTicketsListItem[] = Array.isArray(row.items)
+    ? row.items.map(parsePlatformSupportTicketListItem)
     : [];
   // Fallback client Mine filter only when Core lacks assignee param.
   if (assignedOwner && !mineFilterServerApplied) {

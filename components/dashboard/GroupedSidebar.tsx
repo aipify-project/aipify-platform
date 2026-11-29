@@ -27,6 +27,7 @@ import {
   getPlatformGroupIdForNavItem,
   filterPlatformNavSearchEntries,
 } from "@/lib/platform/nav-search";
+import PlatformSupportNavBadge from "@/components/platform/support-center/PlatformSupportNavBadge";
 import { getNavIcon } from "./nav-icons";
 
 export type NavItem = {
@@ -148,12 +149,14 @@ function NavLinkRow({
   activeAccent,
   onNavigate,
   prefetch,
+  trailing,
 }: {
   item: NavItem;
   isActive: boolean;
   activeAccent: "default" | "soft" | "light";
   onNavigate?: () => void;
   prefetch?: boolean;
+  trailing?: ReactNode;
 }) {
   return (
     <Link
@@ -186,6 +189,7 @@ function NavLinkRow({
           </span>
         ) : null}
       </span>
+      {trailing}
     </Link>
   );
 }
@@ -611,6 +615,9 @@ export default function GroupedSidebar({
                       isActive={item.id === activeId}
                       activeAccent={activeAccent}
                       prefetch={group.id !== "support"}
+                      trailing={
+                        isPlatform && item.id === "support" ? <PlatformSupportNavBadge /> : undefined
+                      }
                       onNavigate={() => handleNavigate(item.id)}
                     />
                   ))}
