@@ -6299,7 +6299,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Plattformadministratorer",
-      "internal_teams": "Interne team"
+      "internal_teams": "Interne team",
+      "sellers_and_app_customers": "Selgere og APP-kunder"
     },
     "statuses": {
       "draft": "Utkast",
@@ -6366,7 +6367,7 @@
       "sellers": "Selgere",
       "appCustomers": "APP-kunder",
       "both": "Begge",
-      "bothUnavailable": "Utsending til begge grupper i én handling er ikke tilgjengelig ennå. Opprett separate utkast, eller vent på godkjent Core-oppdatering.",
+      "bothUnavailable": "Begge bruker én Core-målgruppe med deduplisering. E-post forblir av.",
       "mappedAudience": "Lagret mottakergruppe"
     }
   },

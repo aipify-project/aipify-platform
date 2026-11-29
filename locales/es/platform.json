@@ -2890,7 +2890,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Platform Admins",
-      "internal_teams": "Internal teams"
+      "internal_teams": "Internal teams",
+      "sellers_and_app_customers": "Vendedores y clientes APP"
     },
     "statuses": {
       "draft": "Draft",
@@ -2957,7 +2958,7 @@
       "sellers": "Vendedores",
       "appCustomers": "Clientes APP",
       "both": "Ambos",
-      "bothUnavailable": "El envío a ambos grupos en una sola acción aún no está disponible. Cree borradores separados o espere la actualización de Core aprobada.",
+      "bothUnavailable": "Ambos usan una sola audiencia Core con deduplicación. El correo permanece desactivado.",
       "mappedAudience": "Audiencia guardada"
     }
   }

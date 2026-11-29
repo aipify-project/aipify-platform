@@ -4517,7 +4517,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Platform Admins",
-      "internal_teams": "Internal teams"
+      "internal_teams": "Internal teams",
+      "sellers_and_app_customers": "Sellers and APP customers"
     },
     "statuses": {
       "draft": "Draft",
@@ -4584,7 +4585,7 @@
       "sellers": "Sellers",
       "appCustomers": "APP customers",
       "both": "Both",
-      "bothUnavailable": "Sending to both groups in one action is not available yet. Create separate drafts, or wait for the approved Core update.",
+      "bothUnavailable": "Both uses one Core audience with recipient dedupe. Email delivery stays off.",
       "mappedAudience": "Stored audience"
     }
   },
