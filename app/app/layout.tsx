@@ -336,7 +336,7 @@ export default async function AppLayout({
             href: CUSTOMER_PROFILE_ROUTE,
             label: t("shell.sidebar.customerProfile"),
           }}
-          {/* Kundeservice stays under Administrasjon only — no footer duplicate (V8). */}
+          // Kundeservice stays under Administrasjon only — no footer duplicate (V8).
           supportContactLink={{
             href: "/app/support/requests?new=1",
             label: t("shell.topbar.contactSupport"),
