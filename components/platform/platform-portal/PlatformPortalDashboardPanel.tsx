@@ -309,6 +309,28 @@ function countText(count: LiveCount, unavailable: string): string {
   return count.state === "value" ? String(count.value) : unavailable;
 }
 
+function formatTodaysSalesValue(
+  live: PlatformDashboardLiveView,
+  unavailable: string,
+): string {
+  if (live.todaysSalesGross.state !== "value") return unavailable;
+  const amount = live.todaysSalesGross.value;
+  const currency = live.todaysSalesCurrency?.trim().toUpperCase();
+  if (currency) return `${amount} ${currency}`;
+  return String(amount);
+}
+
+function formatTodaysSalesHint(
+  live: PlatformDashboardLiveView,
+  labels: PlatformPortalDashboardPanelProps["labels"],
+): string {
+  const countPart =
+    live.todaysSalesCount.state === "value"
+      ? `${live.todaysSalesCount.value}`
+      : labels.unavailable;
+  return `${labels.defTodaysSales}: ${countPart}`;
+}
+
 function countCardVariant(
   count: LiveCount,
   elevated: "warning" | "danger" = "warning",
@@ -503,6 +525,24 @@ export function PlatformPortalDashboardPanel({
             variant={countCardVariant(live.pastDue, "danger")}
             href="/platform/subscriptions"
             actionLabel={labels.openAgreements}
+          />
+          <MetricCard
+            label={labels.todaysSales}
+            value={formatTodaysSalesValue(live, labels.unavailable)}
+            hint={formatTodaysSalesHint(live, labels)}
+            scope={labels.scopeCustomerAgreements}
+            variant="neutral"
+            href="/platform/billing/invoices"
+            actionLabel={labels.openTodaysSales}
+          />
+          <MetricCard
+            label={labels.todaysNewCustomers}
+            value={countText(live.todaysNewCustomers, labels.unavailable)}
+            hint={labels.defTodaysNewCustomers}
+            scope={labels.scopeCustomerOrganizations}
+            variant="neutral"
+            href="/platform/customers"
+            actionLabel={labels.openTodaysNewCustomers}
           />
         </dl>
       </section>

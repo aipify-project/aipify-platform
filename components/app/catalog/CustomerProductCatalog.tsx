@@ -1,5 +1,6 @@
-import { CatalogPurchaseButton } from "@/components/app/catalog/CatalogPurchaseButton";
-import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+"use client";
+
+import { CatalogPurchaseModal } from "@/components/app/catalog/CatalogPurchaseModal";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import type {
@@ -9,15 +10,11 @@ import type {
   CatalogProduct,
   CatalogProductState,
 } from "@/lib/app-portal/customer-catalog/model";
-import {
-  appSoftwareDetailHref,
-  exploreProductIdToSoftwareKey,
-} from "@/lib/product-catalog/app-customer-journey";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
-import type { AipifyStatusKind } from "@/lib/design/status-system";
-import { Check } from "lucide-react";
+import { Check, CircleHelp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { useMemo, useState } from "react";
 
 type CustomerProductCatalogProps = {
   labels: CustomerCatalogLabels;
@@ -65,18 +62,12 @@ function productDescription(product: CatalogProduct, labels: CustomerCatalogLabe
   return product.description;
 }
 
-function stateLabel(state: CatalogProductState, labels: CustomerCatalogLabels): string {
+function stateLabel(state: CatalogProductState, lifetime: boolean, labels: CustomerCatalogLabels): string {
+  if (state === "active" && lifetime) return labels.stateLifetime;
   if (state === "active") return labels.stateActive;
   if (state === "not_licensed") return labels.stateNotLicensed;
   if (state === "coming_later") return labels.stateComingLater;
   return labels.stateUnknown;
-}
-
-function stateKind(state: CatalogProductState): AipifyStatusKind {
-  if (state === "active") return "verified";
-  if (state === "coming_later") return "waiting";
-  if (state === "not_licensed") return "restricted";
-  return "information";
 }
 
 function formatPrice(price: CatalogPrice, locale: string): string | null {
@@ -95,36 +86,33 @@ function priceForInterval(product: CatalogProduct, interval: CatalogInterval): C
   return product.prices.find((price) => price.interval === interval) ?? null;
 }
 
-function PriceCell({
-  label,
-  amount,
-  period,
-  emphasized,
+function LicenseStatus({
+  state,
+  lifetime,
+  labels,
 }: {
-  label: string;
-  amount: string | null;
-  period: string;
-  emphasized: boolean;
+  state: CatalogProductState;
+  lifetime: boolean;
+  labels: CustomerCatalogLabels;
 }) {
-  return (
-    <div
-      className={`flex flex-1 flex-col rounded-[var(--app-radius-md)] border px-3 py-3 ${
-        emphasized
-          ? "border-[var(--app-primary)] bg-[var(--app-soft-surface)]"
-          : "border-[var(--app-border)] bg-[var(--app-card)]"
-      }`}
-    >
-      <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">{label}</p>
-      {amount ? (
-        <>
-          <p className="mt-1 text-xl font-semibold tracking-tight text-[var(--app-text)]">{amount}</p>
-          <p className="mt-0.5 text-xs text-[var(--app-text-muted)]">{period}</p>
-        </>
-      ) : (
-        <p className="mt-2 text-sm text-[var(--app-text-muted)]">—</p>
-      )}
-    </div>
-  );
+  const label = stateLabel(state, lifetime, labels);
+  if (state === "active") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700">
+        <Check className="size-4 shrink-0" aria-hidden strokeWidth={2.5} />
+        {label}
+      </span>
+    );
+  }
+  if (state === "unknown") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--app-text-muted)]">
+        <CircleHelp className="size-4 shrink-0" aria-hidden />
+        {label}
+      </span>
+    );
+  }
+  return <span className="text-sm font-medium text-[var(--app-text-muted)]">{label}</span>;
 }
 
 export function CustomerProductCatalog({
@@ -138,6 +126,12 @@ export function CustomerProductCatalog({
   expandedProductId,
   billingUnavailable,
 }: CustomerProductCatalogProps) {
+  const [purchaseProductId, setPurchaseProductId] = useState<string | null>(null);
+  const purchaseProduct = useMemo(
+    () => products.find((product) => product.id === purchaseProductId) ?? null,
+    [products, purchaseProductId]
+  );
+
   return (
     <div className="space-y-5">
       {billingUnavailable ? (
@@ -156,7 +150,7 @@ export function CustomerProductCatalog({
                   <Link
                     href={catalogHref({ category: category.id, interval, expanded: null })}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-sm font-medium ${AppPremiumShell.focusRing} ${
+                    className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium ${AppPremiumShell.focusRing} ${
                       active
                         ? "bg-[var(--app-primary)] text-white shadow-sm"
                         : "bg-[var(--app-soft-surface)] text-[var(--app-text-muted)] hover:bg-[var(--app-primary-soft)] hover:text-[var(--app-primary)]"
@@ -209,141 +203,127 @@ export function CustomerProductCatalog({
             const yearPrice = priceForInterval(product, "year");
             const monthFormatted = monthPrice ? formatPrice(monthPrice, locale) : null;
             const yearFormatted = yearPrice ? formatPrice(yearPrice, locale) : null;
-            const hasAnyPrice = Boolean(monthFormatted || yearFormatted);
-            const expanded = expandedProductId === product.id && product.features.length > 0;
+            const visiblePrices = [
+              monthFormatted && monthPrice
+                ? { label: labels.monthly, amount: monthFormatted, period: labels.perMonth }
+                : null,
+              yearFormatted && yearPrice
+                ? { label: labels.yearly, amount: yearFormatted, period: labels.perYear }
+                : null,
+            ].filter(Boolean) as Array<{ label: string; amount: string; period: string }>;
             const description = productDescription(product, labels);
-            const emphasizeMonth = !interval || interval === "month";
-            const emphasizeYear = interval === "year";
-            const purchasePrice =
-              (interval === "year" ? yearPrice : monthPrice) ?? monthPrice ?? yearPrice ?? null;
+            const title = productTitle(product, labels);
+            const previewFeatures = product.features.slice(0, 3);
+            const canPurchase = product.checkoutEnabled && product.prices.some((price) => Boolean(price.offerId));
 
             return (
               <article
                 key={product.id}
                 className="flex h-full flex-col overflow-hidden rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] shadow-[var(--app-shadow-card)]"
               >
+                <div className="relative aspect-video w-full overflow-hidden bg-[var(--app-soft-surface)]">
+                  {product.imagePath ? (
+                    <Image
+                      src={product.imagePath}
+                      alt={title}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <div
+                      className="absolute inset-0 bg-[linear-gradient(145deg,var(--app-soft-surface)_0%,var(--app-card)_55%,var(--app-border)_100%)]"
+                      aria-hidden
+                    />
+                  )}
+                </div>
+
                 <div className="flex flex-1 flex-col p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
-                    {product.imagePath ? (
-                      <Image
-                        src={product.imagePath}
-                        alt={productTitle(product, labels)}
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 shrink-0 object-contain"
-                      />
-                    ) : (
-                      <div
-                        className="h-12 w-12 shrink-0 rounded-[var(--app-radius-md)] bg-[var(--app-soft-surface)]"
-                        aria-hidden
-                      />
-                    )}
-                    <AipifyStatusBadge
-                      kind={stateKind(product.state)}
-                      label={stateLabel(product.state, labels)}
-                    />
+                    <h2 className="text-base font-semibold tracking-tight text-[var(--app-text)]">{title}</h2>
+                    <LicenseStatus state={product.state} lifetime={product.lifetime} labels={labels} />
                   </div>
 
-                  <h2 className="mt-3 text-base font-semibold tracking-tight text-[var(--app-text)]">
-                    {productTitle(product, labels)}
-                  </h2>
                   {description ? (
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--app-text-muted)]">
+                    <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--app-text-muted)]">
                       {description}
                     </p>
                   ) : null}
+
                   {product.dependsOnProductKeys.length > 0 ? (
                     <p className="mt-2 text-xs leading-relaxed text-[var(--app-text-muted)]">
                       {labels.requiresProduct}: {product.dependsOnProductKeys.join(", ")}
                     </p>
                   ) : null}
 
+                  {previewFeatures.length > 0 ? (
+                    <ul className="mt-3 space-y-1.5 text-sm text-[var(--app-text-muted)]">
+                      {previewFeatures.map((feature) => (
+                        <li key={feature} className="flex gap-2">
+                          <Check
+                            aria-hidden
+                            className="mt-0.5 size-3.5 shrink-0 text-[var(--app-primary)]"
+                            strokeWidth={2.5}
+                          />
+                          <span className="line-clamp-1">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
+                  {product.features.length > 3 && canPurchase ? (
+                    <button
+                      type="button"
+                      onClick={() => setPurchaseProductId(product.id)}
+                      className={`mt-2 inline-flex min-h-9 items-center text-sm font-medium text-[var(--app-primary)] ${AppPremiumShell.focusRing}`}
+                    >
+                      {labels.seeAllFeatures}
+                    </button>
+                  ) : null}
+
                   <div className="mt-4 space-y-2" aria-label={labels.intervalLabel}>
-                    <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-                      {labels.pricingHeading}
-                    </p>
-                    {hasAnyPrice ? (
-                      <div className="flex gap-2">
-                        <PriceCell
-                          label={labels.monthly}
-                          amount={monthFormatted}
-                          period={labels.perMonth}
-                          emphasized={emphasizeMonth && Boolean(monthFormatted)}
-                        />
-                        <PriceCell
-                          label={labels.yearly}
-                          amount={yearFormatted}
-                          period={labels.perYear}
-                          emphasized={emphasizeYear && Boolean(yearFormatted)}
-                        />
+                    {visiblePrices.length > 0 ? (
+                      <div className={`grid gap-2 ${visiblePrices.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
+                        {visiblePrices.map((price) => (
+                          <div
+                            key={price.label}
+                            className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-3 py-2.5"
+                          >
+                            <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
+                              {price.label}
+                            </p>
+                            <p className="mt-0.5 text-lg font-semibold tracking-tight text-[var(--app-text)]">
+                              {price.amount}
+                            </p>
+                            <p className="text-xs text-[var(--app-text-muted)]">
+                              {price.period} · {labels.taxExclusive}
+                            </p>
+                          </div>
+                        ))}
                       </div>
-                    ) : (
+                    ) : product.state === "active" ? null : (
                       <p className="rounded-[var(--app-radius-md)] border border-dashed border-[var(--app-border)] bg-[var(--app-soft-surface)] px-3 py-3 text-sm text-[var(--app-text-muted)]">
                         {labels.priceUnavailable}
                       </p>
                     )}
                   </div>
 
-                  {product.features.length > 0 ? (
-                    <div className="mt-4 border-t border-[var(--app-border)] pt-4">
-                      <Link
-                        href={catalogHref({
-                          category: activeCategory,
-                          interval,
-                          expanded: expanded ? null : product.id,
-                        })}
-                        className={`inline-flex min-h-10 items-center text-sm font-medium text-[var(--app-primary)] ${AppPremiumShell.focusRing}`}
-                      >
-                        {expanded ? labels.hideFeatures : labels.seeAllFeatures}
-                      </Link>
-                      {expanded ? (
-                        <div className="mt-3">
-                          <p className="text-sm font-medium text-[var(--app-text)]">
-                            {labels.includedHeading}
-                          </p>
-                          <ul className="mt-2 space-y-1.5 text-sm text-[var(--app-text-muted)]">
-                            {product.features.map((feature) => (
-                              <li key={feature} className="flex gap-2">
-                                <Check
-                                  aria-hidden
-                                  className="mt-0.5 size-3.5 shrink-0 text-[var(--app-primary)]"
-                                  strokeWidth={2.5}
-                                />
-                                <span>{feature}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : null}
-                    </div>
-                  ) : null}
-
-                  <div className="mt-auto space-y-2 pt-5">
-                    {(() => {
-                      const softwareKey = exploreProductIdToSoftwareKey(product.id);
-                      return softwareKey ? (
-                        <Link
-                          href={appSoftwareDetailHref(softwareKey)}
-                          className={`inline-flex min-h-11 w-full items-center justify-center rounded-[var(--app-radius-md)] border border-[var(--app-border)] px-4 text-sm font-medium text-[var(--app-text)] ${AppPremiumShell.focusRing}`}
-                        >
-                          {labels.seeAllFeatures}
-                        </Link>
-                      ) : null;
-                    })()}
+                  <div className="mt-auto pt-5">
                     {product.openHref ? (
                       <Link
                         href={product.openHref}
                         className={`inline-flex min-h-11 w-full items-center justify-center rounded-[var(--app-radius-md)] bg-[var(--app-primary)] px-4 text-sm font-medium text-white ${AppPremiumShell.focusRing}`}
                       >
-                        {labels.openProduct}
+                        {product.state === "active" ? labels.manageProduct : labels.openProduct}
                       </Link>
-                    ) : product.checkoutEnabled && purchasePrice?.offerId ? (
-                      <CatalogPurchaseButton
-                        offerId={purchasePrice.offerId}
-                        label={labels.startPurchase}
-                        pendingLabel={labels.purchasePending}
-                        errorLabel={labels.purchaseError}
-                      />
+                    ) : canPurchase ? (
+                      <button
+                        type="button"
+                        onClick={() => setPurchaseProductId(product.id)}
+                        className={`inline-flex min-h-11 w-full items-center justify-center rounded-[var(--app-radius-md)] bg-[var(--app-primary)] px-4 text-sm font-medium text-white ${AppPremiumShell.focusRing}`}
+                      >
+                        {labels.startPurchase}
+                      </button>
                     ) : (
                       <p className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-4 py-3 text-center text-sm text-[var(--app-text-muted)]">
                         {labels.purchaseClosed}
@@ -356,6 +336,19 @@ export function CustomerProductCatalog({
           })}
         </div>
       )}
+
+      {purchaseProduct ? (
+        <CatalogPurchaseModal
+          open
+          onClose={() => setPurchaseProductId(null)}
+          product={purchaseProduct}
+          title={productTitle(purchaseProduct, labels)}
+          description={productDescription(purchaseProduct, labels)}
+          labels={labels}
+          locale={locale}
+          initialInterval={interval}
+        />
+      ) : null}
     </div>
   );
 }

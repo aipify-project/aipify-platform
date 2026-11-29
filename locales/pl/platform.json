@@ -96,7 +96,13 @@
       "openSupport": "Otwórz wsparcie",
       "openCustomers": "Otwórz klientów",
       "openAgreements": "Otwórz umowy",
-      "openSkills": "Otwórz umiejętności"
+      "openSkills": "Otwórz umiejętności",
+      "todaysSales": "Dzisiejsza sprzedaż",
+      "todaysNewCustomers": "Nowi klienci dziś",
+      "defTodaysSales": "Potwierdzone udane płatności dziś (brutto)",
+      "defTodaysNewCustomers": "Nowe unikalne organizacje klientów dziś",
+      "openTodaysSales": "Otwórz przegląd finansów",
+      "openTodaysNewCustomers": "Otwórz listę klientów"
     },
     "foundation": {
       "loading": "Ładowanie…",
@@ -2205,7 +2211,9 @@
       "apiStatus": "Status API",
       "settlementStatus": "Status rozliczenia",
       "currencies": "Waluty",
-      "countries": "Kraje"
+      "countries": "Kraje",
+      "saasCommercialWebhook": "Webhook komercyjny SaaS",
+      "saasCommercialWebhookNote": "Fulfillment APP używa app.aipify.ai. Payment Providers może nadal pokazywać api.aipify.ai do czasu uzgodnienia Core — nie rejestruj podwójnie bez YES."
     },
     "statuses": {
       "operational": "Działa",

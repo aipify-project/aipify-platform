@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getPlatformSupportTicketCounts } from "@/lib/platform-portal/support-tickets-read-adapter";
+import { loadDailyCommerceMetricsForDashboard } from "@/lib/platform-portal/load-daily-commerce-metrics";
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -52,11 +53,22 @@ export async function GET() {
         ? (data as Record<string, unknown>)
         : {};
 
+    const daily = await loadDailyCommerceMetricsForDashboard();
+
     return NextResponse.json(
       {
         ...payload,
         checked_at: new Date().toISOString(),
         support_inbox: supportInbox,
+        daily_commerce: {
+          timezone: daily.timezone,
+          day_start: daily.dayStartIso,
+          day_end: daily.dayEndIso,
+          todays_sales_count: daily.todaysSalesCount,
+          todays_sales_gross: daily.todaysSalesGrossDisplay,
+          todays_sales_currency: daily.todaysSalesCurrency,
+          todays_new_customers: daily.todaysNewCustomers,
+        },
       },
       { headers: NO_STORE },
     );

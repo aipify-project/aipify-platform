@@ -93,6 +93,8 @@ export type PaymentProviderLabels = {
     lastHealthCheck: string;
     setupStatus: string;
     webhookUrl: string;
+    saasCommercialWebhook: string;
+    saasCommercialWebhookNote: string;
     webhookStatus: string;
     lastWebhook: string;
     enabled: string;

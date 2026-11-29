@@ -96,7 +96,13 @@
       "openSupport": "Відкрити підтримку",
       "openCustomers": "Відкрити клієнтів",
       "openAgreements": "Відкрити угоди",
-      "openSkills": "Відкрити навички"
+      "openSkills": "Відкрити навички",
+      "todaysSales": "Продажі за сьогодні",
+      "todaysNewCustomers": "Нові клієнти сьогодні",
+      "defTodaysSales": "Підтверджені успішні платежі сьогодні (валові)",
+      "defTodaysNewCustomers": "Нові унікальні організації клієнтів сьогодні",
+      "openTodaysSales": "Відкрити фінансовий огляд",
+      "openTodaysNewCustomers": "Відкрити список клієнтів"
     },
     "foundation": {
       "loading": "Завантаження…",
@@ -2205,7 +2211,9 @@
       "apiStatus": "Статус API",
       "settlementStatus": "Статус розрахунку",
       "currencies": "Валюти",
-      "countries": "Країни"
+      "countries": "Країни",
+      "saasCommercialWebhook": "Комерційний webhook SaaS",
+      "saasCommercialWebhookNote": "APP fulfillment використовує app.aipify.ai. Payment Providers може ще показувати api.aipify.ai до узгодження Core — не реєструйте двічі без YES."
     },
     "statuses": {
       "operational": "Працює",

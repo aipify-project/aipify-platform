@@ -1,0 +1,124 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V18_YES_PACK
+Agent 1 – Commercial & Sales | 29.11.2026
+NOTE: V18 task itself is NOT authorization. Each token below is a separate owner YES.
+Do not paste secrets into chat. Do not copy live secrets into Preview/Development/iz5z.
+
+================================================================================
+A) YES_STRIPE_LIVE_WEBHOOK_DESTINATION_DASHBOARD_V18
+================================================================================
+Purpose: Create/confirm ONE Live destination for SaaS APP fulfillment and bind
+matching signing secret in Vercel Production (aipify-platform only).
+
+Environment: Stripe LIVE (livemode=true), Aipify SaaS Stripe account
+Destination URL (exact):
+  https://app.aipify.ai/api/webhooks/stripe
+Do NOT register:
+  https://api.aipify.ai/webhooks/stripe
+  for the same SaaS fulfillment path without separate documented YES.
+
+Events (minimum, match handler contract):
+  - checkout.session.completed
+  - invoice.payment_succeeded
+  - invoice.paid
+  - customer.subscription.updated
+  - customer.subscription.deleted
+
+API version: leave Stripe default for new endpoint unless Core already pins one;
+report actual destination API version after create.
+
+Steps (Dashboard — no chat secrets):
+  1. Stripe Dashboard → Developers → Webhooks → Add endpoint (Live mode)
+  2. Endpoint URL = https://app.aipify.ai/api/webhooks/stripe
+  3. Select events listed above
+  4. Reveal Signing secret (whsec_…) — copy only into Vercel UI
+  5. Vercel → project aipify-platform → Settings → Environment Variables
+     → Production only → set/update STRIPE_WEBHOOK_SECRET = that whsec_
+     → Sensitive / encrypted; do NOT pull to local; do NOT set on Preview
+  6. Redeploy Production aipify-platform (or wait for next deploy that loads env)
+  7. Stripe → Send test event OR wait for real retry — expect HTTP 2xx on
+     signed delivery (unsigned probe may still 401 — that is fail-closed OK)
+
+Permissions:
+  - Dashboard owner/admin is enough for Option A (recommended).
+  - API webhook_read / webhook_write on rk_live_ is NOT required for Option A.
+  - Do NOT widen rk_live_ unless choosing Option B (commerce-ops ensure).
+
+Exact YES reply:
+  YES_STRIPE_LIVE_WEBHOOK_DESTINATION_DASHBOARD_V18
+  url=https://app.aipify.ai/api/webhooks/stripe
+  env=stripe_live+vercel_production_aipify-platform
+  action=create_or_confirm_destination+set_matching_whsec_STRIPE_WEBHOOK_SECRET
+
+================================================================================
+B) YES_STRIPE_LIVE_RESTRICTED_KEY_WEBHOOK_READ_V18 (OPTIONAL — Option B only)
+================================================================================
+Only if owner wants commerce-ops API destination ensure instead of Dashboard.
+Least privilege: add webhook_read (and webhook_write only if create via API).
+Do not grant unrelated permissions. Rotate/display only in Stripe Dashboard.
+
+Exact YES reply:
+  YES_STRIPE_LIVE_RESTRICTED_KEY_WEBHOOK_READ_V18
+  key_hint=rk_live_ (mk_1Uh8w9… prior)
+  permissions=webhook_read[+webhook_write_if_create]
+  env=stripe_live
+
+================================================================================
+C) YES_STRIPE_LIVE_INVOICE_EVENT_SYNC_V18 (NO NEW CHARGE)
+================================================================================
+Purpose: After destination+whsec live, sync missing invoice/PDF for existing
+499 NOK purchase without resending checkout if unnecessary.
+
+Tenant: 32d748eb-9a66-4174-a416-18a813610d3e
+Known checkout event (already fulfilled — do NOT create second license):
+  evt_1UhA4zJYPkrdM68VOOjFcV3j
+Prefer: invoice.paid / invoice.payment_succeeded for same subscription/invoice
+  OR Stripe invoice list sync via invoice-read permission — report event IDs
+  before resend.
+
+Expected effect:
+  - Idempotent: no new sales_partner_program_licenses row
+  - payment_ref evt_… remains unique
+  - APP/Platform invoice view gains hosted Stripe invoice/PDF when available
+  - One economic record per invoice/payment
+
+Exact YES reply (fill event IDs after read-only reconcile):
+  YES_STRIPE_LIVE_INVOICE_EVENT_SYNC_V18
+  tenant=32d748eb-9a66-4174-a416-18a813610d3e
+  destination=https://app.aipify.ai/api/webhooks/stripe
+  events=<invoice_event_ids_or_sync_method>
+  expect=idempotent_invoice_attach_no_new_license_no_new_charge
+
+================================================================================
+D) YES_EMBEDDED_CHECKOUT_LIVE_V18 (AFTER A PROVEN)
+================================================================================
+Prerequisite: signed webhook POST → HTTP 2xx → Core result documented.
+Code already prepared: lib/app-commerce/embedded-checkout-contract.ts
+Do not enable until A is proven.
+
+Exact YES reply:
+  YES_EMBEDDED_CHECKOUT_LIVE_V18
+  env=production_aipify-platform
+  prereq=signed_webhook_e2e_proven
+  action=enable_embedded_checkout_flag_path_only
+
+================================================================================
+E) NOT REQUESTED / DO NOT APPROVE VIA THIS PACK
+================================================================================
+- New LIVE purchases / load tests / helper users
+- Refunds / chargebacks / manual free licenses
+- Dual webhook destination for same fulfillment
+- Copying live whsec_/rk_/sk_ to Preview or iz5z
+- Stripe Tax / MVA rate activation
+- Commission payouts
+- SQL activation packs / #584 merge
+- Disabling api.aipify.ai destination before dependency audit YES
+
+================================================================================
+SHARE WITH AGENTS 2/3/4 (NO PII / NO SECRETS)
+================================================================================
+Tenant program: tenant_sales_partner_program / tenant_commercial ACTIVE
+License: starter ACTIVE, max_active_sellers=10
+License id: cbc48f50-7acf-45ef-af83-68907a194284
+Org id: 32d748eb-9a66-4174-a416-18a813610d3e
+Do not create parallel program/license. Kompis/Lifetime unchanged.
+0-program blocker is cleared for this tenant — remeasure seller UX on that basis.

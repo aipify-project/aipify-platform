@@ -64,6 +64,7 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
   const catalog = buildCustomerCatalog({
     billing,
     access: productReads.access,
+    license: productReads.license,
     billingUnavailable,
     commerceCheckoutEnabled,
   });

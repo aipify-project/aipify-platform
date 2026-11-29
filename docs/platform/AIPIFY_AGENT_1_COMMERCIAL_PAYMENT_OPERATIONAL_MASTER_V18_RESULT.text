@@ -1,0 +1,183 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_OPERATIONAL_MASTER_V18_RESULT
+Agent 1 – Commercial & Sales | 29.11.2026
+Skill: CODE_READY / INTEGRATION_READY — NOT E2E_VERIFIED — NOT OPERATIONAL (automatic signed webhook) — NOT COMPLETE
+
+================================================================================
+VERDICT
+================================================================================
+Ordinary code for V18 commercial chain is CODE_READY on branch
+feat/commercial-payment-operational-master-v18 (base origin/main @ 2c3e15473c3c893c6907b6c3df3ce70a9ad77d1d).
+First LIVE Starter purchase remains fulfilled in Core via authorized direct
+fulfillment (not automatic signed webhook). Automatic purchase E2E is BLOCKED
+until owner YES for Stripe webhook_read + matching whsec_ destination secret
+and proven signed POST → HTTP 2xx → Core idempotent handling.
+
+================================================================================
+REPO / BRANCH
+================================================================================
+- origin: https://github.com/aipify-project/aipify-platform.git
+- worktree: .../.worktrees/commercial-revenue-operational-activation-v5
+- branch: feat/commercial-payment-operational-master-v18
+- base HEAD at start: 2c3e15473c3c893c6907b6c3df3ce70a9ad77d1d (= origin/main)
+- #584 not merged
+- No other agent worktrees touched
+
+================================================================================
+P0 – FIRST PAYMENT (READ-ONLY REVERIFY 29.11.2026)
+================================================================================
+Org: 32d748eb-9a66-4174-a416-18a813610d3e
+License: cbc48f50-7acf-45ef-af83-68907a194284
+  - license_level_key=starter, status=active, source=paid_subscription
+  - max_active_sellers=10
+Activation: payment_ref=evt_1UhA4zJYPkrdM68VOOjFcV3j → same license_id
+Program: id=dd03a1cc-6a5f-43ed-8095-290892e42f35
+  - program_key=tenant_sales_partner_program, kind=tenant_commercial, active=true
+Stripe (prior reports, unchanged): cus_VibHwV33kHddv3,
+  price_1Uh7ejJYPkrdM68VJQBydK4H, prod_ViYmbLiCW9Ziyi, 499 NOK
+payment_events: no row with provider_event_id=evt_1UhA4zJYPkrdM68VOOjFcV3j
+  (direct fulfill path; automatic webhook ledger still incomplete)
+Idempotency: payment_ref unique on sales_partner_paid_license_activations —
+  replaying same event must not create a second license (Core contract).
+
+Direct fulfillment ≠ automatic signed webhook E2E. Do NOT claim OPERATIONAL.
+
+================================================================================
+P0 – WEBHOOK BLOCKER (NO SECRET CHANGES IN THIS TASK)
+================================================================================
+Canonical SaaS route (deployed APP):
+  https://app.aipify.ai/api/webhooks/stripe
+  Source: app/api/webhooks/stripe/route.ts
+  Alignment helper: lib/app-commerce/saas-stripe-webhook.ts
+
+Legacy Payment Providers UI URL (Core RPC display):
+  https://api.aipify.ai/webhooks/stripe
+  Do NOT dual-register without documented need + YES.
+
+Runtime blockers (prior commerce-ops probe; unchanged without YES):
+  1) Production Stripe restricted key (rk_live_) lacks webhook_read
+     → destination ensure/list via API fails
+  2) STRIPE_WEBHOOK_SECRET in Vercel Production is not a usable whsec_
+     → signature verification fail-closed (unsigned probe → 401 expected)
+  3) First purchase had zero signed POSTs to APP; recovery used preferDirectFulfillment
+
+Dashboard admin alone can create endpoint + copy whsec_; API webhook_read is
+needed only if using commerce-ops destination ensure. Prefer least privilege:
+  - Option A (recommended): Stripe Dashboard create destination to
+    https://app.aipify.ai/api/webhooks/stripe, set matching whsec_ in Vercel
+    Production Sensitive for aipify-platform only (NOT Preview/iz5z/test).
+  - Option B: add webhook_read (+ webhook_write if create via API) to rk_live_
+    then use existing commerce-ops YES operators.
+
+Exact YES tokens: see YES_PACK companion file.
+No secrets printed. No Production env writes in V18 without separate YES.
+
+================================================================================
+P0 – PAYMENT PROVIDERS / ONE CORE INTEGRATION
+================================================================================
+UI: /platform/billing/payment-providers
+  components/shared/payment-providers/PaymentProvidersExperiencePanel.tsx
+  components/shared/payment-providers/PaymentProviderCard.tsx
+Stripe card now surfaces canonical SaaS webhook URL + locale note alongside
+Core-stored webhook_url (often api.aipify.ai). No secret copy into UI/DB.
+Test connection remains read-only provider test route.
+Klarna/DNB untouched.
+Agent 3 owns system-health-contract #651 — no parallel health probe invented.
+
+================================================================================
+P0 – FAKTURAER / DASHBOARD
+================================================================================
+Invoices (prior #642 path retained):
+  app/api/app-commerce/invoices/route.ts
+  lib/app-commerce/stripe-hosted-invoices.ts
+  Stripe hosted invoice/PDF when invoice-read + customer mapping available;
+  unknown shown as unavailable (not zero). Invoice PDF for 499 NOK may still
+  need invoice.paid delivery or invoice list permission — separate YES if
+  API permission expansion required.
+
+Platform dashboard daily KPIs (Europe/Oslo):
+  lib/platform-portal/daily-commerce-metrics.ts
+  lib/platform-portal/load-daily-commerce-metrics.ts
+  app/api/platform-portal/dashboard/route.ts (enriches daily_commerce)
+  components/platform/platform-portal/PlatformPortalDashboardPanel.tsx
+  Cards beside Aktive/Forfalte: Dagens salg, Nye kunder i dag
+  Platform-own org 32d748eb-… excluded from customer sales/new-customer counts
+  (so the platform-own 499 NOK purchase does not inflate SaaS customer KPIs)
+  Mixed currencies → gross unavailable (no silent FX)
+  Locales: NO/EN/SV/DA/PL/UK/ES
+
+================================================================================
+P0 – SALGSKORT / SAME-PAGE PURCHASE (#639 REBASE)
+================================================================================
+Checked out / adapted onto this branch (not blind merge of stale PR):
+  components/app/catalog/CatalogPurchaseModal.tsx
+  components/app/catalog/CustomerProductCatalog.tsx
+  lib/app-commerce/embedded-checkout-contract.ts
+  locales/*/customer-app/customerCatalog.json
+  app/app/explore/page.tsx
+CTA opens same-page modal (no duplicate “Se alle funksjoner” expand dump).
+Embedded Checkout: CODE_PREPARED_NOT_LIVE — separate YES after signed webhook
+  proof (lib/app-commerce/embedded-checkout-contract.ts + index export).
+Hosted checkout remains controlled path. No new charges in QA.
+
+================================================================================
+P1 – RENEWAL GRACE / COMMUNICATION
+================================================================================
+DEFAULT_PAST_DUE_GRACE_DAYS = 5 (lib/app-commerce/payment-recovery.ts)
+Tests: lib/app-commerce/payment-recovery.test.ts
+Stripe Smart Retries (8 / 2 weeks) remain Stripe-side config (owner-approved);
+  Core grace is 5 days from verified past_due — not 14 days access.
+Mail/templates: Agent 3/4 — no mail sent this round.
+Stripe Tax / billing.aipify.ai / pay.aipify.ai: not assumed complete; no tax
+  activation without YES.
+Commission / multisite / Skills Marketplace: mapped as Agent 2/4 ownership;
+  no payout writes; commercial dependency note only.
+
+================================================================================
+TESTS (LOCAL)
+================================================================================
+npx tsx lib/platform-portal/daily-commerce-metrics.test.ts → ok
+npx tsx lib/platform-portal/dashboard-live-view.test.ts → ok
+npx tsx lib/app-commerce/payment-recovery.test.ts → ok
+No new payments, refunds, helper users, or Production load tests.
+
+================================================================================
+SOURCE PATHS (DATAFLOW)
+================================================================================
+Product Center offers → APP catalog model → checkout session (server) →
+Stripe → (BLOCKED) signed webhook POST
+  → app/api/webhooks/stripe/route.ts
+  → handle_payment_webhook_event + SP license activation
+  → sales_partner_program_licenses / sales_partner_programs /
+     sales_partner_paid_license_activations
+  → APP entitlement + invoices read model + Platform economy views
+
+Recovery path used for first purchase (authorized YES earlier):
+  /api/commerce-ops/stripe-live-event-resend (preferDirectFulfillment)
+
+================================================================================
+TRACK STATUS
+================================================================================
+First purchase Core license .............. LIVE (direct fulfill)
+Automatic signed webhook E2E ............. BLOCKED (whsec_ + destination)
+Payment Providers SaaS URL alignment ..... CODE_READY
+Dashboard Dagens salg / Nye kunder ...... CODE_READY
+Store cards + same-page modal (#639) ..... CODE_READY (Embedded not LIVE)
+Invoices hosted PDF ...................... INTEGRATION_READY (perm-dependent)
+5-day grace contract ..................... CODE_READY
+Commission / multisite checkout .......... OPEN (Agent 2/4; no unauthorized write)
+Stripe Tax / custom domains .............. OPEN (owner)
+Embedded Checkout ........................ CODE_PREPARED_NOT_LIVE (needs YES)
+
+================================================================================
+ROLLBACK
+================================================================================
+Revert this PR / branch merge. No SQL applied in V18. No Stripe destination
+changed in V18. First-purchase license rows left untouched.
+
+================================================================================
+NEXT OWNER ACTION
+================================================================================
+1) Execute YES_PACK Stripe Dashboard + Vercel whsec_ steps (exact tokens).
+2) Optional: YES for invoice.paid resend / invoice-read if PDF missing.
+3) After signed 2xx + Core proof: separate YES for Embedded Checkout LIVE.
+4) Do not repurchase Starter; do not merge #584.

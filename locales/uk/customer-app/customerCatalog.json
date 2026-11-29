@@ -37,6 +37,17 @@
     "emptyDescription": "Спробуйте іншу категорію або відкрийте Підписку, щоб переглянути активні послуги.",
     "salesGrowth": "Продажі та зростання",
     "addons": "Додатки",
-    "requiresProduct": "Потребує"
+    "requiresProduct": "Потребує",
+    "stateLifetime": "Довічна",
+    "manageProduct": "Керувати",
+    "taxExclusive": "Без ПДВ",
+    "selectPlan": "Оберіть план",
+    "orderSummary": "Підсумок замовлення",
+    "acceptTerms": "Я приймаю умови покупки",
+    "termsLinkLabel": "Умови",
+    "continueToPayment": "Продовжити до безпечної оплати",
+    "closePurchase": "Закрити",
+    "purchaseDialogTitle": "Завершити покупку",
+    "noCommitment": "Без зобов’язання. Скасуйте будь-коли."
   }
 }

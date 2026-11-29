@@ -23,6 +23,10 @@ export type PlatformDashboardLiveView = {
   supportResolved: LiveCount;
   /** Inbox counts RPC has no critical total. */
   supportCritical: LiveCount;
+  todaysSalesCount: LiveCount;
+  todaysSalesGross: LiveCount;
+  todaysSalesCurrency: string | null;
+  todaysNewCustomers: LiveCount;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -88,6 +92,7 @@ export function toPlatformDashboardLiveView(raw: unknown): PlatformDashboardLive
   const organizationsTotal = readNonNegativeCount(success.organizations_total);
   const organizationsAttention = readNonNegativeCount(row.organizations_requiring_attention);
   const support = readSupportInbox(row);
+  const daily = asRecord(row.daily_commerce) ?? {};
 
   return {
     checkedAt: readCheckedAt(row.checked_at),
@@ -103,5 +108,18 @@ export function toPlatformDashboardLiveView(raw: unknown): PlatformDashboardLive
     supportWaiting: support.waiting,
     supportResolved: support.resolved,
     supportCritical: { state: "unavailable" },
+    todaysSalesCount: readLiveCountObject(daily.todays_sales_count),
+    todaysSalesGross: readLiveCountObject(daily.todays_sales_gross),
+    todaysSalesCurrency:
+      typeof daily.todays_sales_currency === "string" ? daily.todays_sales_currency : null,
+    todaysNewCustomers: readLiveCountObject(daily.todays_new_customers),
   };
+}
+
+function readLiveCountObject(value: unknown): LiveCount {
+  const row = asRecord(value);
+  if (!row) return { state: "unavailable" };
+  if (row.state === "unavailable") return { state: "unavailable" };
+  if (row.state === "value") return readNonNegativeCount(row.value);
+  return readNonNegativeCount(value);
 }

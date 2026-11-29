@@ -1397,7 +1397,9 @@
       "apiStatus": "API status",
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
-      "countries": "Supported countries"
+      "countries": "Supported countries",
+      "saasCommercialWebhook": "SaaS commercial webhook",
+      "saasCommercialWebhookNote": "APP fulfillment uses app.aipify.ai. Payment Providers may still show api.aipify.ai until Core is aligned — do not dual-register without YES."
     },
     "statuses": {
       "operational": "Operational",

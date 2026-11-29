@@ -96,7 +96,13 @@
       "openSupport": "Open support",
       "openCustomers": "Open customers",
       "openAgreements": "Open agreements",
-      "openSkills": "Open skills"
+      "openSkills": "Open skills",
+      "todaysSales": "Today's sales",
+      "todaysNewCustomers": "New customers today",
+      "defTodaysSales": "Confirmed successful payments today (gross)",
+      "defTodaysNewCustomers": "New unique customer organizations today",
+      "openTodaysSales": "Open finance overview",
+      "openTodaysNewCustomers": "Open customer list"
     },
     "foundation": {
       "loading": "Loading…",
@@ -2205,7 +2211,9 @@
       "apiStatus": "API status",
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
-      "countries": "Supported countries"
+      "countries": "Supported countries",
+      "saasCommercialWebhook": "SaaS commercial webhook",
+      "saasCommercialWebhookNote": "APP fulfillment uses app.aipify.ai. Payment Providers may still show api.aipify.ai until Core is aligned — do not dual-register without YES."
     },
     "statuses": {
       "operational": "Operational",
