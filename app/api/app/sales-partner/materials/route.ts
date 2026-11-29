@@ -6,9 +6,11 @@ import { createClient } from "@/lib/supabase/server";
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 /**
- * Commercial / APP seller materials catalog (published only).
- * Uses the same Core CSP materials spine as Growth Partners, gated by
- * resolveCommercialPanelAccess (CSP OR operational tenant_commercial).
+ * Materials catalog for APP Sales Partner.
+ *
+ * tenant_commercial → empty tenant materials until program materials Core is LIVE
+ *   (never CSP/Aipify Growth Partner design proposals).
+ * csp/growth → existing CSP materials spine (published only).
  * Upload/publish remain fail-closed until separate MM YES tokens.
  */
 export async function GET(request: Request) {
@@ -21,6 +23,23 @@ export async function GET(request: Request) {
       return NextResponse.json(
         { error: access.reason, found: false, access_state: "forbidden" },
         { status: 403, headers: NO_STORE },
+      );
+    }
+
+    if (access.source === "tenant_commercial") {
+      return NextResponse.json(
+        {
+          found: true,
+          materials: [],
+          favorite_ids: [],
+          personal_sales_link: null,
+          access_source: access.source,
+          program_id: access.programId,
+          writes_activated: false,
+          notice: "tenant_materials_unconfigured",
+          empty_reason: "no_tenant_materials_yet",
+        },
+        { headers: NO_STORE },
       );
     }
 

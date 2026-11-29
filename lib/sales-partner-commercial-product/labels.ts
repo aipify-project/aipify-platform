@@ -126,6 +126,7 @@ export type SalesPartnerCommercialLabels = {
   sellersSubtitle: string;
   sellersActiveLabel: string;
   sellersAvailableLabel: string;
+  sellersPendingLabel: string;
   sellersStatusEmpty: string;
   sellersStatusActive: string;
   sellersEmptyTitle: string;
@@ -133,6 +134,17 @@ export type SalesPartnerCommercialLabels = {
   sellersListTitle: string;
   sellersInviteCta: string;
   sellersInviteBlocked: string;
+  sellersInviteEmailLabel: string;
+  sellersInviteEmailPlaceholder: string;
+  sellersInviteInvalidEmail: string;
+  sellersInviteAtCapacity: string;
+  sellersInviteSent: string;
+  sellersInviteRecordedNotSent: string;
+  sellersOwnerNotSeatNote: string;
+  productsCreateCta: string;
+  opsNextActionsTitle: string;
+  opsSalesUnavailable: string;
+  opsCommissionUnavailable: string;
   commissionPolicyTitle: string;
   commissionNoHardcodedRates: string;
   commissionLedgerWaiting: string;
@@ -338,6 +350,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersSubtitle: t(`${NS}.sellers.subtitle`),
     sellersActiveLabel: t(`${NS}.sellers.activeLabel`),
     sellersAvailableLabel: t(`${NS}.sellers.availableLabel`),
+    sellersPendingLabel: t(`${NS}.sellers.pendingLabel`),
     sellersStatusEmpty: t(`${NS}.sellers.statusEmpty`),
     sellersStatusActive: t(`${NS}.sellers.statusActive`),
     sellersEmptyTitle: t(`${NS}.sellers.emptyTitle`),
@@ -345,6 +358,17 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersListTitle: t(`${NS}.sellers.listTitle`),
     sellersInviteCta: t(`${NS}.sellers.inviteCta`),
     sellersInviteBlocked: t(`${NS}.sellers.inviteBlocked`),
+    sellersInviteEmailLabel: t(`${NS}.sellers.inviteEmailLabel`),
+    sellersInviteEmailPlaceholder: t(`${NS}.sellers.inviteEmailPlaceholder`),
+    sellersInviteInvalidEmail: t(`${NS}.sellers.inviteInvalidEmail`),
+    sellersInviteAtCapacity: t(`${NS}.sellers.inviteAtCapacity`),
+    sellersInviteSent: t(`${NS}.sellers.inviteSent`),
+    sellersInviteRecordedNotSent: t(`${NS}.sellers.inviteRecordedNotSent`),
+    sellersOwnerNotSeatNote: t(`${NS}.sellers.ownerNotSeatNote`),
+    productsCreateCta: t(`${NS}.products.createCta`),
+    opsNextActionsTitle: t(`${NS}.ops.nextActionsTitle`),
+    opsSalesUnavailable: t(`${NS}.ops.salesUnavailable`),
+    opsCommissionUnavailable: t(`${NS}.ops.commissionUnavailable`),
     commissionPolicyTitle: t(`${NS}.commission.policyTitle`),
     commissionNoHardcodedRates: t(`${NS}.commission.noHardcodedRates`),
     commissionLedgerWaiting: t(`${NS}.commission.ledgerWaiting`),

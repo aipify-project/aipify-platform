@@ -1,0 +1,39 @@
+-- CANDIDATE ONLY — do not apply without exact owner YES.
+-- AIPIFY Agent 4 V24 — tenant_commercial product catalog (business offerings).
+-- Distinct from Aipify Product Center SKUs and CSP csp_sales_products.
+--
+-- Preflight:
+--   - Paid Starter license + tenant_commercial program exist
+--   - No existing sales_partner_tenant_products table
+-- Postflight:
+--   - Table + list/upsert RPCs; EXECUTE authenticated only via security definer with membership checks
+-- Rollback:
+--   DROP FUNCTION …; DROP TABLE sales_partner_tenant_products;
+--
+-- Security:
+--   - Never trust client program_id without owner_tenant_id match
+--   - Reject product_key matching Aipify commercial SKUs (sales_partner*)
+--   - No service_role exposure to browser; APP uses session + RPC only
+
+-- begin candidate
+-- create table if not exists public.sales_partner_tenant_products (
+--   id uuid primary key default gen_random_uuid(),
+--   program_id uuid not null references public.sales_partner_programs(id),
+--   owner_tenant_id uuid not null,
+--   product_key text not null,
+--   title text not null,
+--   description text,
+--   status text not null default 'draft' check (status in ('draft','active','unlisted','unavailable')),
+--   offered_to_sellers boolean not null default false,
+--   price_amount_minor bigint,
+--   currency text,
+--   billing_interval text,
+--   destination_url text,
+--   created_at timestamptz not null default now(),
+--   updated_at timestamptz not null default now(),
+--   unique (program_id, product_key)
+-- );
+-- revoke all on table public.sales_partner_tenant_products from public, anon, authenticated;
+-- … list_sales_partner_tenant_products / upsert_sales_partner_tenant_product …
+-- end candidate
+select 'sales_partner_tenant_product_catalog_v1_candidate_only' as notice;

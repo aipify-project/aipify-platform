@@ -2822,7 +2822,7 @@
       "dimensionMismatch": "Las dimensiones de la imagen no coinciden con el formato seleccionado. Se conserva el original — sin recorte automático.",
       "languageNeutral": "Neutro de idioma",
       "preferredLanguageMissing": "No hay material publicado en el idioma de la interfaz — elige otro idioma abajo.",
-      "designSuggestions": "Sugerencias de diseño",
+      "designSuggestions": "Biblioteca de materiales",
       "linkOnlyHtmlHint": "El HTML incluye tu enlace de ventas personal. La incrustación de imagen se activa cuando se apruebe la entrega pública."
     },
     "formats": {

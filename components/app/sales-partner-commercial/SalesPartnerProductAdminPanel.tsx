@@ -225,20 +225,40 @@ export function SalesPartnerProductAdminPanel({ labels }: Props) {
           </div>
 
           {!filtered.length ? (
-            <div className="space-y-2">
+            <div className="space-y-3">
               <p className="text-sm font-semibold">{labels.productsEmptyTitle}</p>
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.productsEmptyBody}
               </p>
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.productsEmptyAction}
-              </p>
-              <Link
-                href={SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE}
-                className="inline-flex text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+              <button
+                type="button"
+                className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white"
+                onClick={() => {
+                  void (async () => {
+                    setSaveNotice(null);
+                    const res = await fetch("/api/app/sales-partner/products", {
+                      method: "POST",
+                      credentials: "same-origin",
+                    });
+                    const data = (await res.json().catch(() => null)) as {
+                      persisted?: boolean;
+                      notice?: string;
+                    } | null;
+                    if (data?.persisted === true) {
+                      setSaveNotice(null);
+                      return;
+                    }
+                    setSaveNotice(labels.productsSaveBlocked);
+                  })();
+                }}
               >
-                {labels.ctaOnboarding}
-              </Link>
+                {labels.productsCreateCta}
+              </button>
+              {saveNotice ? (
+                <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+                  {saveNotice}
+                </p>
+              ) : null}
             </div>
           ) : (
             <ul className="space-y-3">

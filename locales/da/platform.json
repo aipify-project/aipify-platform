@@ -9069,7 +9069,7 @@
       "dimensionMismatch": "Billeddimensionerne matcher ikke det valgte format. Originalen bevares — ingen automatisk beskæring.",
       "languageNeutral": "Sprogneutral",
       "preferredLanguageMissing": "Intet publiceret materiale på dit grænsefladesprog — vælg et andet sprog nedenfor.",
-      "designSuggestions": "Designforslag",
+      "designSuggestions": "Materialebibliotek",
       "linkOnlyHtmlHint": "HTML indeholder dit personlige salgslink. Billed-embed aktiveres, når offentlig levering er godkendt."
     },
     "formats": {

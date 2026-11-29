@@ -9569,7 +9569,7 @@
       "dimensionMismatch": "Bildmåtten matchar inte valt format. Originalet bevaras — ingen automatisk beskärning.",
       "languageNeutral": "Språkneutral",
       "preferredLanguageMissing": "Inget publicerat material på ditt gränssnittsspråk — välj ett annat språk nedan.",
-      "designSuggestions": "Designförslag",
+      "designSuggestions": "Materialbibliotek",
       "linkOnlyHtmlHint": "HTML innehåller din personliga säljlänk. Bildinbäddning aktiveras när offentlig leverans är godkänd."
     },
     "formats": {

@@ -9330,7 +9330,7 @@
       "dimensionMismatch": "Bildedimensjonene samsvarer ikke med valgt format. Originalen beholdes — ingen automatisk beskjæring.",
       "languageNeutral": "Språknøytral",
       "preferredLanguageMissing": "Ingen publisert materiell på grensesnittspråket ditt — velg et annet språk nedenfor.",
-      "designSuggestions": "Designforslag",
+      "designSuggestions": "Materiellbibliotek",
       "linkOnlyHtmlHint": "HTML inneholder din personlige salgslenke. Bilde-embed aktiveres når offentlig levering er godkjent."
     },
     "formats": {
