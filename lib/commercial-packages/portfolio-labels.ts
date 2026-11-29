@@ -88,6 +88,9 @@ export type PortfolioLabels = {
   extraWebsitesAddLine: string;
   extraWebsitesRemoveLine: string;
   extraWebsitesUrlPlaceholder: string;
+  extraWebsitesInvalidUrl: string;
+  extraWebsitesDuplicateUrl: string;
+  extraWebsitesCurrentSite: string;
 };
 
 export function buildPortfolioLabels(t: Translator): PortfolioLabels {
@@ -177,5 +180,8 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     extraWebsitesAddLine: t(`${NS}.extraWebsitesAddLine`),
     extraWebsitesRemoveLine: t(`${NS}.extraWebsitesRemoveLine`),
     extraWebsitesUrlPlaceholder: t(`${NS}.extraWebsitesUrlPlaceholder`),
+    extraWebsitesInvalidUrl: t(`${NS}.extraWebsitesInvalidUrl`),
+    extraWebsitesDuplicateUrl: t(`${NS}.extraWebsitesDuplicateUrl`),
+    extraWebsitesCurrentSite: t(`${NS}.extraWebsitesCurrentSite`),
   };
 }

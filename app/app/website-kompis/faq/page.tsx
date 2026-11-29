@@ -16,8 +16,12 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 
+type PageProps = {
+  searchParams?: Promise<{ site?: string; installId?: string }>;
+};
+
 /** Kompis Web Knowledge Center — FAQ menu entry; pages/documents honest when unsupported. */
-export default async function WebsiteKompisFaqPage() {
+export default async function WebsiteKompisFaqPage({ searchParams }: PageProps) {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
   const t = createTranslator(dict);
@@ -27,7 +31,9 @@ export default async function WebsiteKompisFaqPage() {
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
   const supabase = await createClient();
-  const summary = await loadWebsiteKompisKnowledgeSummary(supabase);
+  const params = (await searchParams) ?? {};
+  const requestedSite = typeof params.site === "string" ? params.site : params.installId;
+  const summary = await loadWebsiteKompisKnowledgeSummary(supabase, requestedSite ?? null);
 
   return (
     <Suspense fallback={<AipifyLoadingState />}>

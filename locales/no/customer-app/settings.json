@@ -1390,7 +1390,10 @@
       "extraWebsitesOrder": "Bestill oppsett",
       "extraWebsitesAddLine": "Legg til en nettside til",
       "extraWebsitesRemoveLine": "Fjern denne nettsiden",
-      "extraWebsitesUrlPlaceholder": "https://www.example.com"
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Skriv inn en gyldig nettsideadresse.",
+      "extraWebsitesDuplicateUrl": "Denne nettsiden er allerede lagt til.",
+      "extraWebsitesCurrentSite": "Nåværende nettside"
     },
     "pricingPhilosophy": {
       "title": "Prisingsfilosofi",

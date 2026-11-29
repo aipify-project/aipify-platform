@@ -1360,7 +1360,10 @@
       "extraWebsitesOrder": "Beställ installation",
       "extraWebsitesAddLine": "Lägg till en webbplats till",
       "extraWebsitesRemoveLine": "Ta bort den här webbplatsen",
-      "extraWebsitesUrlPlaceholder": "https://www.example.com"
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Ange en giltig webbplatsadress.",
+      "extraWebsitesDuplicateUrl": "Webbplatsen finns redan.",
+      "extraWebsitesCurrentSite": "Nuvarande webbplats"
     },
     "pricingPhilosophy": {
       "title": "Prissättningsfilosofi",

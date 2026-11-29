@@ -282,7 +282,10 @@
       "extraWebsitesOrder": "Solicitar configuración",
       "extraWebsitesAddLine": "Añadir otro sitio web",
       "extraWebsitesRemoveLine": "Quitar este sitio web",
-      "extraWebsitesUrlPlaceholder": "https://www.example.com"
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Introduce una dirección web válida.",
+      "extraWebsitesDuplicateUrl": "Este sitio ya está en la lista.",
+      "extraWebsitesCurrentSite": "Sitio actual"
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",

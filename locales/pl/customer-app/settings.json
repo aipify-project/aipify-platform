@@ -1252,7 +1252,10 @@
       "extraWebsitesOrder": "Zamów konfigurację",
       "extraWebsitesAddLine": "Dodaj kolejną stronę",
       "extraWebsitesRemoveLine": "Usuń tę stronę",
-      "extraWebsitesUrlPlaceholder": "https://www.example.com"
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Podaj prawidłowy adres strony.",
+      "extraWebsitesDuplicateUrl": "Ta strona jest już na liście.",
+      "extraWebsitesCurrentSite": "Bieżąca strona"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

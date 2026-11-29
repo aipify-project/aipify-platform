@@ -1360,7 +1360,10 @@
       "extraWebsitesOrder": "Bestil opsætning",
       "extraWebsitesAddLine": "Tilføj et websted mere",
       "extraWebsitesRemoveLine": "Fjern dette websted",
-      "extraWebsitesUrlPlaceholder": "https://www.example.com"
+      "extraWebsitesUrlPlaceholder": "https://www.example.com",
+      "extraWebsitesInvalidUrl": "Angiv en gyldig webstedsadresse.",
+      "extraWebsitesDuplicateUrl": "Webstedet er allerede tilføjet.",
+      "extraWebsitesCurrentSite": "Nuværende websted"
     },
     "pricingPhilosophy": {
       "title": "Prissætningsfilosofi",

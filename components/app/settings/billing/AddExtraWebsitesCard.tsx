@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { canShowExtraWebsitePurchaseCta } from "@/lib/kompis-multi-website";
+import {
+  canShowExtraWebsitePurchaseCta,
+  validateExtraWebsiteUrl,
+} from "@/lib/kompis-multi-website";
 import { Globe, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 
@@ -16,12 +19,21 @@ export type AddExtraWebsitesCardLabels = {
   addLine: string;
   removeLine: string;
   urlPlaceholder: string;
+  invalidUrl: string;
+  duplicateUrl: string;
+  currentSite: string;
 };
 
 /**
  * Multi-website order form. Purchase stays gated until Agent 1 quote + checkout YES.
  */
-export function AddExtraWebsitesCard({ labels }: { labels: AddExtraWebsitesCardLabels }) {
+export function AddExtraWebsitesCard({
+  labels,
+  existingHostnames = [],
+}: {
+  labels: AddExtraWebsitesCardLabels;
+  existingHostnames?: string[];
+}) {
   const purchaseReady = canShowExtraWebsitePurchaseCta({
     agent1PurchaseAllowed: false,
     quoteReady: false,
@@ -45,8 +57,25 @@ export function AddExtraWebsitesCard({ labels }: { labels: AddExtraWebsitesCardL
         </div>
       </div>
       <div className="space-y-3 px-5 py-4">
-        {urls.map((url, index) => (
-          <div key={`extra-site-${index}`} className="flex gap-2">
+        {existingHostnames.length > 0 ? (
+          <ul className="space-y-2">
+            {existingHostnames.map((host) => (
+              <li
+                key={host}
+                className="flex items-center gap-2 rounded-xl border border-aipify-border bg-[var(--app-canvas,#F7F6F3)] px-3 py-2 text-sm text-aipify-text"
+              >
+                <Globe className="h-4 w-4 shrink-0 text-[#7C3AED]" aria-hidden />
+                <span className="min-w-0 truncate">{host}</span>
+                <span className="ml-auto text-xs text-aipify-text-secondary">{labels.currentSite}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {urls.map((url, index) => {
+          const check = validateExtraWebsiteUrl(url, existingHostnames, urls);
+          return (
+          <div key={`extra-site-${index}`} className="space-y-1">
+          <div className="flex gap-2">
             <label className="sr-only" htmlFor={`extra-site-url-${index}`}>
               {labels.urlPlaceholder}
             </label>
@@ -60,7 +89,10 @@ export function AddExtraWebsitesCard({ labels }: { labels: AddExtraWebsitesCardL
                 next[index] = event.target.value;
                 setUrls(next);
               }}
-              className="min-h-11 w-full rounded-xl border border-aipify-border bg-white px-3 text-sm text-aipify-text"
+              className={`min-h-11 w-full rounded-xl border bg-white px-3 text-sm text-aipify-text ${
+                url.trim() && !check.ok ? "border-rose-300" : "border-aipify-border"
+              }`}
+              aria-invalid={Boolean(url.trim() && !check.ok)}
             />
             {urls.length > 1 ? (
               <button
@@ -73,7 +105,15 @@ export function AddExtraWebsitesCard({ labels }: { labels: AddExtraWebsitesCardL
               </button>
             ) : null}
           </div>
-        ))}
+          {url.trim() && !check.ok && check.reason === "invalid" ? (
+            <p className="text-xs text-rose-700">{labels.invalidUrl}</p>
+          ) : null}
+          {url.trim() && !check.ok && check.reason === "duplicate" ? (
+            <p className="text-xs text-rose-700">{labels.duplicateUrl}</p>
+          ) : null}
+          </div>
+        );
+        })}
         <button
           type="button"
           className="inline-flex items-center gap-2 text-sm font-medium text-[#7C3AED]"

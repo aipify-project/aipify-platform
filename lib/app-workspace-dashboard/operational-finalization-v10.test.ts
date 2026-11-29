@@ -20,6 +20,8 @@ assert.match(read("components/auth/RegistrationWizard.tsx"), /PasswordMatchHint/
 assert.match(read("components/auth/RegistrationWizard.tsx"), /passwordsConfirmReady/);
 assert.match(read("components/auth/ResetPasswordForm.tsx"), /PasswordMatchHint/);
 assert.match(read("components/app/settings/billing/AddExtraWebsitesCard.tsx"), /type="url"/);
+assert.match(read("components/app/settings/billing/AddExtraWebsitesCard.tsx"), /validateExtraWebsiteUrl/);
+assert.match(read("components/app/website-kompis/WebsiteKompisFaqAdminPanel.tsx"), /data-kompis-site-picker/);
 assert.equal(
   canShowExtraWebsitePurchaseCta({ agent1PurchaseAllowed: false, quoteReady: false }),
   false
