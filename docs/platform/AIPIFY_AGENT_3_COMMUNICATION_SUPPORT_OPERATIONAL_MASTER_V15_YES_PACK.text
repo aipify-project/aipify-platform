@@ -2,30 +2,24 @@ AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V15_YES_PACK
 STATUS: WAITING_OWNER — this work order is NOT approval to apply.
 
 ══════════════════════════════════════════════════════════════════
-1) P0 VoC feedback persistence bind (REQUIRED for APP send to succeed)
+1) P0 VoC feedback persistence (REQUIRED for APP send to succeed)
 ══════════════════════════════════════════════════════════════════
+PREFERRED (landed with #652; use this unless owner chooses alternate):
+FILE: docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+SHA256: 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+ENV: Production qbcqoixhrvhnuwphefvw (name Staging separately if desired)
+WHY: submit_voc_feedback stored _presence_tenant_for_auth() (org/customer id)
+     into company_id FK → companies(id). IDs never overlap → every APP submit fails.
+WHAT: resolve via _app_resolve_customer_tenant_for_auth() → company_id; history filter aligned.
+PREFLIGHT: voc_feedback_submissions exists; helper returns company_id; skip if already bound.
+POSTFLIGHT: authorised APP submit creates row with company_id ∈ companies; Platform VoC lists it.
+ROLLBACK: restore prior submit_voc_feedback / get_customer_voc_feedback_history bodies.
+OWNER YES LINE:
+  YES_VOC_FEEDBACK_COMPANY_ID_ALIGNMENT_V1 sha256=7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171 env=<prod|staging|both>
+
+ALTERNATE (Agent 3 V15 — do NOT apply both):
 FILE: docs/sql-candidates/YES_REQUIRED_voc_feedback_org_company_bind_v15.sql
 SHA256: f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5
-ENV: Production qbcqoixhrvhnuwphefvw (and Staging auedugihkduoaikfusqe if desired — name which)
-WHY: submit_voc_feedback stored _presence_tenant_for_auth() (organizations/customers.id)
-     into company_id FK → companies(id). IDs never overlap → every APP submit fails (0 rows).
-WHAT:
-  - Map org/customer tenant → customers.company_id (fallback users.company_id)
-  - Add organization_id column (additive)
-  - Validate type/priority/title/description
-  - Sanitize page_url (pathname only)
-  - Soft idempotency window
-  - REVOKE EXECUTE from PUBLIC/anon; GRANT authenticated only
-PREFLIGHT:
-  - select count(*) from voc_feedback_submissions; (expect 0 or baseline)
-  - confirm companies ∩ organizations = 0 still holds
-  - snapshot grants on submit_voc_feedback
-POSTFLIGHT:
-  - Authorised APP user can submit; row has company_id in companies AND organization_id = tenant
-  - anon cannot EXECUTE submit_voc_feedback
-  - Platform VoC center lists the new row
-ROLLBACK:
-  - Restore prior submit_voc_feedback body from migration 20261460000000 (not recommended without downtime plan)
 OWNER YES LINE:
   YES_AGENT3_V15_VOC_FEEDBACK_ORG_COMPANY_BIND sha256=f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5 env=<prod|staging|both>
 
