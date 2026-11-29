@@ -28,7 +28,16 @@
       "seatsLabel": "vendedores activos",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
       "adminTitle": "Administración de la empresa",
-      "sellerTitle": "Portal del vendedor"
+      "sellerTitle": "Portal del vendedor",
+      "valueTitle": "Why organizations choose this",
+      "valueBody": "Run a seller program under your brand with clear capacity, invitations, materials, and commissions — without building a parallel sales stack.",
+      "pricingCapacityNote": "All plans share the same capabilities. Capacity (active sellers) is what differs. Custom is priced individually.",
+      "termsTitle": "Terms",
+      "termsBody": "Aipify Group AS licenses the software. Your organization owns program configuration and seller relationships under your agreement. Product of Aipify attribution remains visible.",
+      "ctaOnboarding": "Setup checklist",
+      "ctaMarketplace": "Back to marketplace",
+      "faq4q": "When does onboarding open?",
+      "faq4a": "After an authorized license activation, company admins complete branding, invitations, and materials. This checklist stays honest until Core confirms the license."
     },
     "status": {
       "available": "Available",
@@ -61,6 +70,36 @@
       "support": "Contacto de soporte",
       "replyTo": "Responder a"
     },
-    "save": "Guardar"
+    "save": "Guardar",
+    "features": {
+      "seller_portal": "Seller portal",
+      "admin_capacity": "Admin capacity controls",
+      "white_label_branding": "Program branding",
+      "standard_email_library": "Standard email library",
+      "marketing_materials": "Marketing materials",
+      "checkout_purchase": "In-app purchase",
+      "live_email_send": "Live email delivery",
+      "seller_broadcast": "Seller announcements"
+    },
+    "onboarding": {
+      "title": "Sales Partner setup",
+      "subtitle": "Complete these steps after your organization license is active. Nothing is marked done without Core confirmation.",
+      "licensePending": "Aipify has not verified an active Sales Partner license for this organization yet. Steps stay pending or blocked — not complete.",
+      "open": "Open",
+      "statusPending": "Pending",
+      "statusBlocked": "Blocked until Core opens",
+      "statusUnavailable": "Unavailable until license",
+      "steps": {
+        "company_profile": "Company profile",
+        "logo": "Program logo",
+        "program_name": "Program name",
+        "support_contact": "Support contact",
+        "program_language": "Program language",
+        "products": "Products for sellers",
+        "commission_rules": "Commission rules",
+        "seller_invitation": "Invite sellers",
+        "marketing_materials": "Marketing materials"
+      }
+    }
   }
 }

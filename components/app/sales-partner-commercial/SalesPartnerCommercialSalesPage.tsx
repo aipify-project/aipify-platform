@@ -34,6 +34,11 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
       </header>
 
       <section className={AppLayoutClasses.card}>
+        <h2 className="font-semibold">{labels.valueTitle}</h2>
+        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.valueBody}</p>
+      </section>
+
+      <section className={AppLayoutClasses.card}>
         <h2 className="font-semibold">{labels.howTitle}</h2>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.howBody}</p>
       </section>
@@ -57,6 +62,7 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
         <p className="text-sm text-[color:var(--aipify-text-secondary)]">
           {labels.pricingCheckoutClosed}
         </p>
+        <p className="text-sm text-[color:var(--aipify-text-muted)]">{labels.pricingCapacityNote}</p>
         {!model.levels.some((l) => l.priceAvailable) ? (
           <p className="text-sm text-[color:var(--aipify-text-muted)]" role="status">
             {labels.emptyCatalog}
@@ -103,7 +109,9 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
               key={feature.id}
               className="flex items-center justify-between gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 text-sm"
             >
-              <span className="font-medium capitalize">{feature.id.replaceAll("_", " ")}</span>
+              <span className="font-medium">
+                {labels.featureLabels[feature.id] ?? feature.id.replaceAll("_", " ")}
+              </span>
               <AipifyStatusBadge
                 kind={featureStatusKind(feature.availability)}
                 label={
@@ -131,7 +139,24 @@ export function SalesPartnerCommercialSalesPage({ labels }: Props) {
         </dl>
       </section>
 
+      <section className={AppLayoutClasses.card}>
+        <h2 className="font-semibold">{labels.termsTitle}</h2>
+        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.termsBody}</p>
+      </section>
+
       <div className="flex flex-wrap gap-3">
+        <Link
+          href={model.marketplaceRoute}
+          className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-semibold"
+        >
+          {labels.ctaMarketplace}
+        </Link>
+        <Link
+          href={model.onboardingRoute}
+          className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-semibold"
+        >
+          {labels.ctaOnboarding}
+        </Link>
         <Link
           href={model.brandingRoute}
           className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-semibold"

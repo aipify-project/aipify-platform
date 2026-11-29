@@ -1,9 +1,17 @@
 import assert from "node:assert/strict";
 import {
+  SALES_PARTNER_BRANDING_WRITES_ACTIVATED,
   SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED,
+  SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
 } from "./constants";
+import {
+  SALES_PARTNER_BRANDING_SQL_CANDIDATE_SHA256,
+  isSalesPartnerBrandingWritesActivated,
+  salesPartnerBrandingCoreStatus,
+} from "./branding-core";
 import { presentSalesPartnerCatalogLevels } from "./catalog-pricing";
+import { buildSalesPartnerOnboardingModel } from "./onboarding";
 import { buildSalesPartnerSalesPageModel } from "./sales-page";
 import {
   defaultSalesPartnerWhiteLabel,
@@ -15,7 +23,13 @@ import {
 } from "./email-templates";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
+assert.equal(SALES_PARTNER_BRANDING_WRITES_ACTIVATED, false);
+assert.equal(isSalesPartnerBrandingWritesActivated(), false);
 assert.equal(SALES_PARTNER_COMMERCIAL_SALES_ROUTE, "/app/store/sales-partner");
+assert.equal(SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE, "/app/settings/sales-partner/onboarding");
+assert.match(SALES_PARTNER_BRANDING_SQL_CANDIDATE_SHA256, /^[a-f0-9]{64}$/);
+assert.equal(salesPartnerBrandingCoreStatus().writesActivated, false);
+assert.equal(salesPartnerBrandingCoreStatus().environment, "fail_closed");
 
 const empty = presentSalesPartnerCatalogLevels([]);
 assert.ok(empty.every((row) => row.priceAvailable === false));
@@ -25,6 +39,15 @@ const page = buildSalesPartnerSalesPageModel();
 assert.equal(page.checkout.productionClosed, true);
 assert.equal(page.purchaseUiAllowed, false);
 assert.equal(page.freeCspSeparate, true);
+assert.equal(page.sameFeaturesCapacityDiffers, true);
+assert.equal(page.onboardingRoute, SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE);
+assert.equal(page.marketplaceRoute, "/app/store");
+
+const onboarding = buildSalesPartnerOnboardingModel();
+assert.equal(onboarding.licenseActive, false);
+assert.equal(onboarding.emptyReason, "license_not_verified");
+assert.ok(onboarding.steps.length >= 8);
+assert.ok(onboarding.steps.every((s) => s.status !== "completed"));
 
 const branding = defaultSalesPartnerWhiteLabel("Example Co", "Partners");
 assert.equal(branding.allowRemoveVendorAttribution, false);

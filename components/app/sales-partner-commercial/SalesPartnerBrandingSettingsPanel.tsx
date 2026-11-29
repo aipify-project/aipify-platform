@@ -24,7 +24,7 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   const [replyToEmail, setReplyToEmail] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
 
-  function onSave() {
+  async function onSave() {
     const result = validateSalesPartnerWhiteLabel({
       companyName,
       programName,
@@ -43,7 +43,24 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       setNotice(result.issues.join(", "));
       return;
     }
-    setNotice(labels.brandingSaveBlocked);
+    try {
+      const response = await fetch("/api/app/sales-partner/branding", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(result.value),
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        saved?: boolean;
+        error?: string;
+      } | null;
+      if (payload?.saved === true) {
+        setNotice(labels.save);
+        return;
+      }
+      setNotice(labels.brandingSaveBlocked);
+    } catch {
+      setNotice(labels.brandingSaveBlocked);
+    }
   }
 
   return (

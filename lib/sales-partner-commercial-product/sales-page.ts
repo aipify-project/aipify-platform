@@ -13,9 +13,12 @@ import {
 import {
   SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE,
+  SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
   SALES_PARTNER_COMMERCIAL_PRODUCT_KEY,
   SALES_PARTNER_COMMERCIAL_SALES_ROUTE,
 } from "./constants";
+
+export const SALES_PARTNER_COMMERCIAL_MARKETPLACE_ROUTE = "/app/store" as const;
 
 export type SalesPartnerFeatureAvailability = "available" | "coming_soon" | "depends_agent";
 
@@ -51,7 +54,10 @@ export type SalesPartnerSalesPageModel = {
   purchaseUiAllowed: false;
   brandingRoute: typeof SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE;
   emailTemplatesRoute: typeof SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE;
+  onboardingRoute: typeof SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE;
+  marketplaceRoute: typeof SALES_PARTNER_COMMERCIAL_MARKETPLACE_ROUTE;
   vatNoteKey: "ex_vat_monthly";
+  sameFeaturesCapacityDiffers: true;
 };
 
 export function buildSalesPartnerSalesPageModel(input?: {
@@ -88,6 +94,9 @@ export function buildSalesPartnerSalesPageModel(input?: {
     purchaseUiAllowed: false,
     brandingRoute: SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
     emailTemplatesRoute: SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE,
+    onboardingRoute: SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE,
+    marketplaceRoute: SALES_PARTNER_COMMERCIAL_MARKETPLACE_ROUTE,
     vatNoteKey: "ex_vat_monthly",
+    sameFeaturesCapacityDiffers: true,
   };
 }
