@@ -87,7 +87,7 @@ Protected runtime: untouched
 ================================================================
 I. DELIVERY
 ================================================================
-Ordinary APP code: this PR (settings/security operational V9)
+Ordinary APP code: PR #596 · https://github.com/aipify-project/aipify-platform/pull/596 · HEAD 77ffe5b35
 COMPLETE: DENIED — Staging Core baseline YES not applied; Agent 1 checkout; Agent 4 email; Appearance publish/bind; authorized E2E screenshots pending
 One YES pack: V9_YES_PACK.md (above)
 One RESULT: this file (+ Downloads copy)
