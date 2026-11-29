@@ -1,11 +1,13 @@
 AIPIFY_KOMPIS_DESIGN_PACK_OPERATIONAL_CONTINUATION — RESULT
 
-Status: CODE_READY + #586 LIVE · Staging Core parity MAPPED · not COMPLETE · not E2E_VERIFIED
+Status: CODE_READY + #586 LIVE · continuation PR OPEN · not COMPLETE · not E2E_VERIFIED
+PR: https://github.com/aipify-project/aipify-platform/pull/592
+HEAD: b94fe8e31
 Agent 2 | 2026-11-29
 Branch: agent/kompis-design-pack-operational-continuation-v7
-Baseline main: 9fbb0d96e (+ #586 merge 4e9623d16)
+Baseline main tip at PR: includes #586 merge 4e9623d16
 
-## 1) #586 finish — DONE
+## 1) #586 finish — DONE / LIVE
 
 - CI: Vercel Preview Comments + aipify-platform + aipify-platform-iz5z SUCCESS
 - Merged: 2026-11-29T08:54:03Z · mergeCommit 4e9623d16
@@ -31,7 +33,7 @@ No SQL applied this job.
 | Draft save/reload (authenticated) | INTEGRATION_READY / LIVE path open — E2E session not run this job |
 | Publish | BLOCKED PUBLISH_LIVE=false + snapshot SQL not applied |
 | Visitor widget color proof | BLOCKED — needs publish + Public Chain bind YES; APP preview ≠ live widget |
-| Staging draft writer env | BLOCKED — needs §2 Staging env YES |
+| Staging draft writer env | BLOCKED — needs Staging env YES |
 
 ## 4) Design Studio / Design Pack
 
@@ -42,7 +44,7 @@ No SQL applied this job.
 
 ## 5) Bedrift remainder
 
-Team UI CODE_READY; Staging Core deps BLOCKED (§1 YES). Invite email OFF (Agent 4). Restore SQL candidate unchanged SHA ee604acc…
+Team UI CODE_READY; Staging Core deps BLOCKED (YES §1). Invite email OFF (Agent 4). Restore SQL candidate unchanged SHA ee604acc…
 
 ## 6) Unified YES pack
 
@@ -66,5 +68,5 @@ Order: Staging Identity/Team baseline → Staging writer env → V5 four SQL →
 | Staging Team/Identity | PARITY_GAP · YES §1 |
 | Design Studio UI | LIVE · premium NOT_ENTITLED until Agent 1 |
 | Invite email | OFF |
+| Continuation #592 | OPEN |
 | COMPLETE | no |
-
