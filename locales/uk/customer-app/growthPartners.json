@@ -41,7 +41,15 @@
       "seatsLabel": "активні продавці",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
       "adminTitle": "Адміністрування компанії",
-      "sellerTitle": "Портал продавця"
+      "sellerTitle": "Портал продавця",
+      "ctaOnboarding": "Налаштування програми",
+      "termsTitle": "Умови та правила покупки",
+      "termsBody": "Плани тарифікуються щомісяця без ПДВ, коли опубліковані в каталозі. Покупка залишається закритою до активації білінгу. Безкоштовні Aipify Growth Partners — окрема програма. Атрибуція Product of Aipify обов’язкова на всіх системних поверхнях.",
+      "capacityDiffersNote": "Усі плани мають однакові можливості Sales Partner — відрізняється лише місткість (активні продавці).",
+      "marketplaceLink": "Назад до маркетплейсу",
+      "licenseTitle": "Ваша ліцензія",
+      "licenseActive": "Активну ліцензію Sales Partner підтверджено для цього робочого простору.",
+      "licenseUnavailable": "Статус ліцензії недоступний, доки не підключено права Core."
     },
     "status": {
       "available": "Available",
@@ -51,7 +59,9 @@
     "branding": {
       "title": "Брендинг Sales Partner",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Збереження брендингу залишається закритим, доки не активовано збереження Core."
+      "saveBlocked": "Збереження брендингу залишається закритим, доки не активовано збереження Core.",
+      "persisted": "Збережено в Core",
+      "notPersisted": "Ще не збережено в Core"
     },
     "emailAdmin": {
       "title": "Шаблони листів Sales Partner",
@@ -72,8 +82,31 @@
       "secondary": "Додатковий колір",
       "website": "Вебсайт",
       "support": "Контакт підтримки",
-      "replyTo": "Відповідь на"
+      "replyTo": "Відповідь на",
+      "terms": "URL умов",
+      "privacy": "URL конфіденційності"
     },
-    "save": "Зберегти"
+    "save": "Зберегти",
+    "onboarding": {
+      "title": "Налаштування Sales Partner",
+      "subtitle": "Завершіть ці кроки після активації ліцензії організації. Кроки залишаються заблокованими, доки Core не підтвердить права.",
+      "licenseActive": "Ліцензія виглядає активною для цього робочого простору.",
+      "licenseInactive": "Активну ліцензію Sales Partner ще не підтверджено — налаштування залишається заблокованим.",
+      "blocked": "Заблоковано",
+      "open": "Відкрити",
+      "noFalseComplete": "Налаштування ніколи не позначається завершеним без підтвердження Core.",
+      "steps": {
+        "company_profile": "Профіль компанії",
+        "logo": "Логотип програми",
+        "program_name": "Назва програми",
+        "support": "Контакт підтримки",
+        "locales": "Мови програми",
+        "products": "Продукти та місткість",
+        "commission": "Правила комісії",
+        "invite_sellers": "Запросити продавців",
+        "marketing_materials": "Маркетингові матеріали",
+        "email_templates": "Шаблони листів"
+      }
+    }
   }
 }

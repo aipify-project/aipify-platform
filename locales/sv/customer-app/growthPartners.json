@@ -545,7 +545,15 @@
       "seatsLabel": "aktiva säljare",
       "emptyCatalog": "Published plan prices are not available yet. Requirements are listed for planning only.",
       "adminTitle": "Företagsadministration",
-      "sellerTitle": "Säljarportal"
+      "sellerTitle": "Säljarportal",
+      "ctaOnboarding": "Programkonfiguration",
+      "termsTitle": "Villkor och köpvillkor",
+      "termsBody": "Planer faktureras månadsvis exkl. moms när de publiceras i katalogen. Köp förblir stängt tills fakturering aktiveras. Gratis Aipify Growth Partners är ett separat program. Product of Aipify-attribution krävs på alla systemytor.",
+      "capacityDiffersNote": "Alla planer inkluderar samma Sales Partner-funktioner — kapacitet (aktiva säljare) är det som skiljer.",
+      "marketplaceLink": "Tillbaka till marknadsplatsen",
+      "licenseTitle": "Din licens",
+      "licenseActive": "En aktiv Sales Partner-licens är bekräftad för den här arbetsytan.",
+      "licenseUnavailable": "Licensstatus är otillgänglig tills Core-rättigheter är kopplade."
     },
     "status": {
       "available": "Available",
@@ -555,7 +563,9 @@
     "branding": {
       "title": "Sales Partner-varumärke",
       "subtitle": "Configure your company program name, colors, and support details. Product of Aipify attribution cannot be removed.",
-      "saveBlocked": "Sparande av varumärke förblir stängt tills Core-persistens är aktiverad."
+      "saveBlocked": "Sparande av varumärke förblir stängt tills Core-persistens är aktiverad.",
+      "persisted": "Sparad i Core",
+      "notPersisted": "Inte sparad i Core ännu"
     },
     "emailAdmin": {
       "title": "Sales Partner e-postmallar",
@@ -576,8 +586,31 @@
       "secondary": "Sekundärfärg",
       "website": "Webbplats",
       "support": "Supportkontakt",
-      "replyTo": "Svara till"
+      "replyTo": "Svara till",
+      "terms": "Villkors-URL",
+      "privacy": "Integritets-URL"
     },
-    "save": "Spara"
+    "save": "Spara",
+    "onboarding": {
+      "title": "Sales Partner-konfiguration",
+      "subtitle": "Slutför dessa steg efter att organisationslicensen är aktiv. Stegen förblir blockerade tills Core bekräftar rättigheter.",
+      "licenseActive": "Licensen verkar vara aktiv för den här arbetsytan.",
+      "licenseInactive": "Ingen aktiv Sales Partner-licens bekräftad ännu — konfigurationen förblir blockerad.",
+      "blocked": "Blockerad",
+      "open": "Öppna",
+      "noFalseComplete": "Konfiguration markeras aldrig som klar utan Core-bekräftelse.",
+      "steps": {
+        "company_profile": "Företagsprofil",
+        "logo": "Programlogotyp",
+        "program_name": "Programnamn",
+        "support": "Supportkontakt",
+        "locales": "Programspråk",
+        "products": "Produkter och kapacitet",
+        "commission": "Provisionsregler",
+        "invite_sellers": "Bjud in säljare",
+        "marketing_materials": "Marknadsmaterial",
+        "email_templates": "E-postmallar"
+      }
+    }
   }
 }

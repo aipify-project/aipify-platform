@@ -47,7 +47,17 @@ export const SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED = false;
 
 export const SALES_PARTNER_WHITE_LABEL_LOGO = {
   maxBytes: 2 * 1024 * 1024,
-  allowedMime: ["image/png", "image/jpeg", "image/webp", "image/svg+xml"] as const,
+  /** No SVG/HTML — raster only for safe email/portal delivery. */
+  allowedMime: ["image/png", "image/jpeg", "image/webp"] as const,
   maxWidthPx: 1200,
   maxHeightPx: 400,
 } as const;
+
+export const SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE =
+  "/app/settings/sales-partner/onboarding" as const;
+
+/** Branding Core writers stay fail-closed until separate YES apply. */
+export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED = false;
+
+export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_PATH =
+  "docs/platform/sql-candidates/sales_partner_program_branding_v1.sql" as const;

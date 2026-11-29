@@ -3,4 +3,6 @@ export * from "./catalog-pricing";
 export * from "./white-label";
 export * from "./email-templates";
 export * from "./sales-page";
+export * from "./onboarding";
+export * from "./branding-core";
 /** labels.ts stays a separate import — pulls Translator without bundling into node tests. */
