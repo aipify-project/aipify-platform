@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertCircle, Circle, Clock } from "lucide-react";
 import type { PlatformSupportTicketsListItem } from "@/lib/platform-portal/support-tickets-read-adapter";
 
 export type SupportFlash = { tone: "success" | "error" | "info"; text: string };
@@ -10,7 +11,7 @@ export function statusTone(status: string): string {
     return "bg-emerald-50 text-emerald-800 border-emerald-200";
   }
   if (s === "closed" || s === "archived") {
-    return "bg-slate-100 text-slate-700 border-slate-300";
+    return "bg-rose-50 text-rose-900 border-rose-300";
   }
   if (s === "waiting_for_customer" || s === "waiting_internal" || s === "waiting_for_aipify") {
     return "bg-amber-50 text-amber-900 border-amber-200";
@@ -45,11 +46,18 @@ export function StatusChip({
   tone: string;
 }) {
   const label = map[code] ?? map[code.toLowerCase()] ?? "—";
+  const key = code.toLowerCase();
+  const Icon =
+    key === "closed" || key === "archived" || key === "critical" || key === "urgent"
+      ? AlertCircle
+      : key.startsWith("waiting")
+        ? Clock
+        : Circle;
   return (
     <span
       className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium ${tone}`}
     >
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
+      <Icon className="h-3 w-3 shrink-0" aria-hidden />
       {label}
     </span>
   );

@@ -79,6 +79,7 @@ export type SellersOpsLabels = {
   sendMessageTitle: string;
   sendMessagePartnerId: string;
   recipientSearchPlaceholder: string;
+  searchLoadedOnly: string;
   recipientEmpty: string;
   recipientNotEligible: string;
   selectedRecipient: string;

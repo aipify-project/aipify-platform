@@ -53,6 +53,7 @@ function buildOpsLabels(t: (key: string) => string): SellersOpsLabels {
     sendMessageTitle: ops("sendMessageTitle"),
     sendMessagePartnerId: ops("sendMessagePartnerId"),
     recipientSearchPlaceholder: ops("recipientSearchPlaceholder"),
+    searchLoadedOnly: ops("searchLoadedOnly"),
     recipientEmpty: ops("recipientEmpty"),
     recipientNotEligible: ops("recipientNotEligible"),
     selectedRecipient: ops("selectedRecipient"),

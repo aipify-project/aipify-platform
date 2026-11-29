@@ -1969,7 +1969,8 @@
       "folderActionOk": "Carpeta actualizada.",
       "folderActionError": "No se pudo actualizar la carpeta. Inténtalo de nuevo.",
       "archiveEmpty": "No hay mensajes archivados.",
-      "trashEmpty": "No hay mensajes eliminados."
+      "trashEmpty": "No hay mensajes eliminados.",
+      "searchLoadedOnly": "La búsqueda se aplica a las conversaciones cargadas en esta carpeta, no a todo el archivo."
     },
     "messages": {
       "title": "Comunicación",
@@ -2357,7 +2358,9 @@
       "notePlaceholder": "Nota interna…",
       "saveNote": "Guardar nota",
       "noteSaved": "Nota guardada.",
-      "signatureAttached": "Firma añadida."
+      "signatureAttached": "Firma añadida.",
+      "closedCaseRule": "El caso está cerrado. Vuelve a abrirlo antes de enviar otra respuesta al cliente. Las notas internas siguen disponibles y nunca notifican al cliente.",
+      "closedCaseNoReply": "Las respuestas al cliente están en pausa mientras el caso está cerrado."
     },
     "detail": {
       "title": "Select a ticket to see details",
@@ -2977,7 +2980,10 @@
     },
     "publishConfirmDetail": "¿Publicar este anuncio para: {audience}?\n\nEs un anuncio masivo en el portal. El envío de correo está DESACTIVADO — no se enviará ningún correo.",
     "deliveryRateUnavailable": "Sin medir",
-    "actionError": "No se pudo completar la acción. No se cambió nada. Inténtalo de nuevo."
+    "actionError": "No se pudo completar la acción. No se cambió nada. Inténtalo de nuevo.",
+    "recipientPreviewLabel": "Vista previa de destinatarios",
+    "recipientPreviewUnavailable": "El recuento de destinatarios aún no está comprobado. No se inventa nada.",
+    "recipientPreviewCount": "{count} destinatarios únicos (solo portal, correo desactivado)"
   },
   "productOfAipifyAnalytics": {
     "title": "Product of Aipify",

@@ -40,6 +40,9 @@ export function buildGlobalAnnouncementLabels(t: Translator): GlobalAnnouncement
     publishConfirmDetail: t(`${p}.publishConfirmDetail`),
     deliveryRateUnavailable: t(`${p}.deliveryRateUnavailable`),
     actionError: t(`${p}.actionError`),
+    recipientPreviewLabel: t(`${p}.recipientPreviewLabel`),
+    recipientPreviewUnavailable: t(`${p}.recipientPreviewUnavailable`),
+    recipientPreviewCount: t(`${p}.recipientPreviewCount`),
     sections: {
       overview: t(`${p}.sections.overview`),
       announcements: t(`${p}.sections.announcements`),

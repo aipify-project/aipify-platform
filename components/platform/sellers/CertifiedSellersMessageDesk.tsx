@@ -40,6 +40,7 @@ type Labels = {
   deliveryStatus: Record<string, string>;
   unnamedRecipient: string;
   recipientSearchPlaceholder: string;
+  searchLoadedOnly: string;
   recipientEmpty: string;
   recipientNotEligible: string;
   sendMessageSubject: string;
@@ -159,10 +160,10 @@ export function CertifiedSellersMessageDesk({
   const folderCounts = useMemo(() => {
     const count = conversations.length;
     return {
-      inbox: folder === "inbox" ? count : 0,
-      sent: folder === "sent" ? count : 0,
-      archive: folder === "archive" ? count : 0,
-      trash: folder === "trash" ? count : 0,
+      inbox: folder === "inbox" ? count : null,
+      sent: folder === "sent" ? count : null,
+      archive: folder === "archive" ? count : null,
+      trash: folder === "trash" ? count : null,
     };
   }, [conversations, folder]);
 
@@ -214,7 +215,7 @@ export function CertifiedSellersMessageDesk({
     setMobileThread(true);
   }
 
-  const folders: { id: FolderId; label: string; count: number }[] = [
+  const folders: { id: FolderId; label: string; count: number | null }[] = [
     { id: "inbox", label: l.folderInbox, count: folderCounts.inbox },
     { id: "sent", label: l.folderSent || l.sentByAdmin, count: folderCounts.sent },
     { id: "archive", label: l.folderArchive, count: folderCounts.archive },
@@ -261,7 +262,7 @@ export function CertifiedSellersMessageDesk({
                 >
                   <span>{item.label}</span>
                   <span className={`text-xs font-medium ${folder === item.id ? "text-white/90" : "text-[color:var(--aipify-text-secondary)]"}`}>
-                    {item.count}
+                    {item.count === null ? "—" : item.count}
                   </span>
                 </button>
               </li>
@@ -282,6 +283,11 @@ export function CertifiedSellersMessageDesk({
               placeholder={l.recipientSearchPlaceholder}
               className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
             />
+            {l.searchLoadedOnly ? (
+              <span className="mt-1 block text-xs font-normal text-[color:var(--aipify-text-secondary)]">
+                {l.searchLoadedOnly}
+              </span>
+            ) : null}
           </label>
           {selectedIds.size > 0 ? (
             <p className="px-3 pb-2 text-xs text-[color:var(--aipify-text-secondary)]" role="status">

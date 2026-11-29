@@ -43,6 +43,8 @@ assert.match(panel, /bothSingleAudience/);
 assert.match(panel, /publishConfirmDetail/);
 assert.match(panel, /actionError/);
 assert.match(panel, /deliveryRateUnavailable/);
+assert.match(panel, /recipientPreviewLabel/);
+assert.match(panel, /recipient-preview/);
 assert.match(panel, /audience: mappedAudience,/);
 assert.doesNotMatch(panel, /labels\.form\.audience/, "free audience select removed from create form");
 assert.doesNotMatch(panel, /mappedAudience \?\? form\.audience/);
@@ -79,6 +81,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
       publishConfirmDetail?: string;
       deliveryRateUnavailable?: string;
       actionError?: string;
+      recipientPreviewLabel?: string;
+      recipientPreviewUnavailable?: string;
     };
   };
   assert.ok(marketing.globalAnnouncements?.retry, `${locale} retry`);
@@ -88,6 +92,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
   assert.ok(marketing.globalAnnouncements?.publishConfirmDetail?.includes("{audience}"), `${locale} publishConfirmDetail`);
   assert.ok(marketing.globalAnnouncements?.deliveryRateUnavailable, `${locale} deliveryRateUnavailable`);
   assert.ok(marketing.globalAnnouncements?.actionError, `${locale} actionError`);
+  assert.ok(marketing.globalAnnouncements?.recipientPreviewLabel, `${locale} recipientPreviewLabel`);
+  assert.ok(marketing.globalAnnouncements?.recipientPreviewUnavailable, `${locale} recipientPreviewUnavailable`);
   assert.ok(
     marketing.globalAnnouncements?.audiences?.sellers_and_app_customers,
     `${locale} sellers_and_app_customers audience label`,

@@ -6098,7 +6098,10 @@
     },
     "publishConfirmDetail": "Publicér denne meddelelse til: {audience}?\n\nDette er en masse-meddelelse i portalen. E-mailudsendelse er FRA — ingen e-mail sendes.",
     "deliveryRateUnavailable": "Ikke målt",
-    "actionError": "Handlingen kunne ikke gennemføres. Intet er ændret. Prøv igen."
+    "actionError": "Handlingen kunne ikke gennemføres. Intet er ændret. Prøv igen.",
+    "recipientPreviewLabel": "Modtagerforhåndsvisning",
+    "recipientPreviewUnavailable": "Modtagerantal er ikke bekræftet endnu. Intet er opdigtet.",
+    "recipientPreviewCount": "{count} unikke modtagere (kun portal, e-mail slået fra)"
   },
   "revenueOperations": {
     "title": "Revenue Operations",
@@ -8228,7 +8231,8 @@
       "folderActionOk": "Mappe opdateret.",
       "folderActionError": "Kunne ikke opdatere mappe. Prøv igen.",
       "archiveEmpty": "Ingen arkiverede beskeder.",
-      "trashEmpty": "Ingen slettede beskeder."
+      "trashEmpty": "Ingen slettede beskeder.",
+      "searchLoadedOnly": "Søgning gælder indlæste samtaler i denne mappe, ikke hele arkivet."
     },
     "messages": {
       "title": "Kommunikation",
@@ -8662,7 +8666,9 @@
       "signatureAttached": "Signaturen er vedhæftet udkastet.",
       "sendReply": "Send svar",
       "sendReplySaved": "Svaret er offentliggjort i kundens indbakke. E-mail blev ikke sendt.",
-      "sendReplyCorePending": "Send svar kræver platformaktivering, før det vises i kundens indbakke. Indtil da melder Aipify ærligt, at trinnet endnu ikke er klar."
+      "sendReplyCorePending": "Send svar kræver platformaktivering, før det vises i kundens indbakke. Indtil da melder Aipify ærligt, at trinnet endnu ikke er klar.",
+      "closedCaseRule": "Sagen er lukket. Genåbn den, før du sender et nyt kundesvar. Interne noter er tilgængelige og underretter aldrig kunden.",
+      "closedCaseNoReply": "Kundesvar er sat på pause, mens sagen er lukket."
     },
     "detail": {
       "title": "Vælg en sag for at se detaljer",

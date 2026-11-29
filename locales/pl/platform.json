@@ -4593,7 +4593,10 @@
     },
     "publishConfirmDetail": "Opublikować to ogłoszenie dla: {audience}?\n\nTo masowe ogłoszenie w portalu. Wysyłka e-mail jest WYŁĄCZONA — żadna wiadomość e-mail nie zostanie wysłana.",
     "deliveryRateUnavailable": "Nie zmierzono",
-    "actionError": "Nie udało się wykonać działania. Nic nie zostało zmienione. Spróbuj ponownie."
+    "actionError": "Nie udało się wykonać działania. Nic nie zostało zmienione. Spróbuj ponownie.",
+    "recipientPreviewLabel": "Podgląd odbiorców",
+    "recipientPreviewUnavailable": "Liczba odbiorców nie jest jeszcze potwierdzona. Nic nie jest wymyślane.",
+    "recipientPreviewCount": "{count} unikalnych odbiorców (tylko portal, e-mail wyłączony)"
   },
   "voiceOfCustomer": {
     "title": "Centrum Opinii Klientów",
@@ -8750,7 +8753,8 @@
       "folderActionOk": "Folder zaktualizowany.",
       "folderActionError": "Nie udało się zaktualizować folderu. Spróbuj ponownie.",
       "archiveEmpty": "Brak zarchiwizowanych wiadomości.",
-      "trashEmpty": "Brak usuniętych wiadomości."
+      "trashEmpty": "Brak usuniętych wiadomości.",
+      "searchLoadedOnly": "Wyszukiwanie dotyczy załadowanych rozmów w tym folderze, nie całego archiwum."
     },
     "messages": {
       "title": "Komunikacja",
@@ -9184,7 +9188,9 @@
       "signatureAttached": "Podpis dołączono do wersji roboczej.",
       "sendReply": "Wyślij odpowiedź",
       "sendReplySaved": "Odpowiedź opublikowana w skrzynce klienta. E-mail nie został wysłany.",
-      "sendReplyCorePending": "Wyślij odpowiedź wymaga aktywacji platformy, zanim pojawi się w skrzynce klienta. Do tego czasu Aipify uczciwie informuje, że ten krok nie jest jeszcze gotowy."
+      "sendReplyCorePending": "Wyślij odpowiedź wymaga aktywacji platformy, zanim pojawi się w skrzynce klienta. Do tego czasu Aipify uczciwie informuje, że ten krok nie jest jeszcze gotowy.",
+      "closedCaseRule": "Sprawa jest zamknięta. Otwórz ją ponownie przed kolejną odpowiedzią do klienta. Notatki wewnętrzne pozostają dostępne i nigdy nie powiadamiają klienta.",
+      "closedCaseNoReply": "Odpowiedzi do klienta są wstrzymane, gdy sprawa jest zamknięta."
     },
     "detail": {
       "title": "Wybierz zgłoszenie, aby zobaczyć szczegóły",

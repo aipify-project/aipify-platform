@@ -197,6 +197,8 @@ export type SupportCenterLabels = {
     sendReplySaved: string;
     sendReplyCorePending: string;
     emailOff: string;
+    closedCaseRule: string;
+    closedCaseNoReply: string;
     internalNote: string;
     internalNoteHint: string;
     notePlaceholder: string;

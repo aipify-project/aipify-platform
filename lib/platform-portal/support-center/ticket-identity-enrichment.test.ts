@@ -30,11 +30,11 @@ assert.equal(bad.product_label, null);
 assert.equal(bad.avatar_url, null);
 assert.equal(parsePlatformSupportTicketListItem(null).customer_id, null);
 
-// UI: shown only when present; attachment count is text only (no upload CTA).
+// UI: identity shown only when present. Attachments hidden until secure upload/download exists.
 const detail = readFileSync("components/platform/support-center/SupportTicketDetail.tsx", "utf8");
 assert.match(detail, /ticket\.product_label \?/);
 assert.match(detail, /ticket\.customer_id \?/);
-assert.match(detail, /labels\.attachments/);
+assert.doesNotMatch(detail, /labels\.attachments/);
 assert.doesNotMatch(detail, /type="file"|upload/i);
 const list = readFileSync("components/platform/support-center/SupportTicketList.tsx", "utf8");
 assert.match(list, /row\.product_label \?/);
