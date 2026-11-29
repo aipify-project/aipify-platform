@@ -1883,7 +1883,8 @@
         "metaUpdated": "Oppdatert",
         "metaProduct": "Produkt",
         "metaAssignee": "Behandles av",
-        "unassigned": "Aipify support"
+        "unassigned": "Aipify support",
+        "reopenBeforeReply": "Denne saken er lukket. Åpne den på nytt før du sender et nytt svar."
       },
       "categories": {
         "technical": "Teknisk",
@@ -8630,7 +8631,10 @@
       "knowledgeWindowNote": "Tallene gjelder de nyeste {minimum} FAQ-ene, ikke hele biblioteket.",
       "shortcutCreate": "Start et FAQ-utkast du publiserer selv.",
       "domainCount": "{count} domener",
-      "usageDescription": "Se tildelt Kompis Web-plan og svarbruk fra Core. Denne siden starter ikke et kjøp."
+      "usageDescription": "Se tildelt Kompis Web-plan og svarbruk fra Core. Denne siden starter ikke et kjøp.",
+      "siteScopeLabel": "Nettsted",
+      "siteScopeHint": "Tall og snarveier følger nettstedet du velger. Hvert nettsted har egen FAQ og tilkobling.",
+      "appearanceSiteWorkspaceNote": "Utseende gjelder Kompis Web-arbeidsområdet. Temaer per nettsted forblir sperret til Design Pack-publisering er godkjent."
     },
     "foundationDashboard": {
       "eyebrow": "Oversikt",

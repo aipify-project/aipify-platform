@@ -174,6 +174,7 @@ export type SupportRequestsLabels = {
     replyHint: string;
     closeCase: string;
     reopenCase: string;
+    reopenBeforeReply: string;
     attachments: string;
     noAttachments: string;
     metaCreated: string;

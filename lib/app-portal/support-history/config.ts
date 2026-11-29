@@ -7,13 +7,15 @@ export const SUPPORT_REQUESTS_HREF = "/app/support/requests";
 /** Create support request entry. */
 export const SUPPORT_CREATE_HREF = "/app/support/requests?new=1";
 
-export const HISTORICAL_STATUSES = ["resolved", "closed", "reopened", "archived"] as const;
+/** Closed lifecycle only — `reopened` is active so customers can reply after reopen. */
+export const HISTORICAL_STATUSES = ["resolved", "closed", "archived"] as const;
 
 export const ACTIVE_STATUSES = [
   "open",
   "in_review",
   "waiting_for_customer",
   "waiting_for_aipify",
+  "reopened",
 ] as const;
 
 export const SUPPORT_HISTORY_CHANNELS = [
