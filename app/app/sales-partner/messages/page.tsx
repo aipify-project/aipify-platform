@@ -3,6 +3,7 @@ import { TenantCommercialMessagesPanel } from "@/components/app/tenant-seller-me
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
+import { createClient } from "@/lib/supabase/server";
 import { getTenantSellerMessagesPanelLabels } from "@/lib/tenant-seller-messages/panel-labels";
 import { resolveTenantSellerMessagesContext } from "@/lib/tenant-seller-messages/resolve-context";
 
@@ -25,7 +26,8 @@ export default async function SalesPartnerMessagesPage() {
 
   const locale = await getLocale();
   const panelLabels = await getTenantSellerMessagesPanelLabels(locale);
-  const messaging = await resolveTenantSellerMessagesContext(ctx.organizationId);
+  const supabase = await createClient();
+  const messaging = await resolveTenantSellerMessagesContext(supabase, ctx.organizationId);
 
   let contextReason: "ok" | "license_pending" | "no_program" | "unavailable" = "unavailable";
   let programId: string | null = typeof ctx.programId === "string" ? ctx.programId : null;

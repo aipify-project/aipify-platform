@@ -7,8 +7,7 @@ import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-access";
-import { readSalesPartnerLicenseSnapshotsForOrganization } from "@/lib/commercial-billing-sales/read-license-snapshot-server";
-import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
+import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
 import { resolveCommerceTenantContext } from "./resolve-tenant";
 
 export type CommercialPanelAccess =
@@ -53,22 +52,14 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
       return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
     }
 
-    // Snapshot RPC is service_role-only; organizationId from session tenant context only.
-    const license = await readSalesPartnerLicenseSnapshotsForOrganization(tenant.organizationId);
-    if (!license.ready || license.snapshots.length === 0) {
+    const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
+    if (!commercial.ready) {
       return { kind: "denied", reason: "csp_partner_or_commercial_license_required" };
     }
-
-    const commercial = license.snapshots.find((s) => s.program.kind === "tenant_commercial");
-    if (!commercial) {
-      return { kind: "denied", reason: "commercial_license_missing" };
-    }
-
-    const access = resolveCommercialLicenseOperationalAccess(commercial);
-    if (!access.mayOperateProgram) {
+    if (!commercial.mayOperate) {
       return {
         kind: "denied",
-        reason: access.failClosedReason ?? "commercial_license_not_operational",
+        reason: "commercial_license_not_operational",
       };
     }
 
@@ -77,9 +68,9 @@ export const resolveCommercialPanelAccess = cache(async (): Promise<CommercialPa
       source: "tenant_commercial",
       userId: user.id,
       organizationId: tenant.organizationId,
-      maxActiveSellers: commercial.maxActiveSellers,
-      licenseLevelKey: commercial.licenseLevelKey,
-      programId: commercial.program.programId,
+      maxActiveSellers: commercial.snapshot.maxActiveSellers,
+      licenseLevelKey: commercial.snapshot.licenseLevelKey,
+      programId: commercial.snapshot.program.programId,
     };
   } catch {
     return { kind: "denied", reason: "panel_access_error" };

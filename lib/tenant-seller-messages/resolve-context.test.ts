@@ -1,88 +1,73 @@
 import assert from "node:assert/strict";
 import { resolveTenantSellerMessagesContext } from "./resolve-context";
-import type { SalesPartnerLicenseReadResult } from "@/lib/commercial-billing-sales/license-snapshot";
-import { buildSnapshotsForOwnerTenant } from "@/lib/commercial-billing-sales/license-snapshot";
+import type { TenantCommercialLicenseRead } from "@/lib/sales-partner-commercial-product/commercial-license-read";
+import type { SalesPartnerLicenseSnapshot } from "@/lib/sales-partner-commercial-license";
 
-function snapFromPayload(payload: Record<string, unknown>): SalesPartnerLicenseReadResult {
-  const org = String(payload.owner_tenant_id ?? "");
-  const built = buildSnapshotsForOwnerTenant(
-    [{ ...payload, kind: payload.kind ?? payload.program_kind }],
-    org,
-    new Date("2026-11-29T12:00:00.000Z"),
-  );
-  if (built.snapshots.length === 0) {
-    return { ready: false, failClosed: true, reason: "payload_invalid", purchaseCtaAllowed: false };
-  }
+function snap(partial: Partial<SalesPartnerLicenseSnapshot> & { programId: string; ownerTenantId: string }): SalesPartnerLicenseSnapshot {
   return {
-    ready: true,
-    ownerTenantId: org,
-    snapshots: built.snapshots,
-    rejected: built.rejected,
-    purchaseCtaAllowed: false,
+    program: {
+      programId: partial.programId,
+      ownerTenantId: partial.ownerTenantId,
+      kind: "tenant_commercial",
+    },
+    status: partial.status ?? "active",
+    source: partial.source ?? "paid_subscription",
+    licenseLevelKey: partial.licenseLevelKey ?? "starter",
+    maxActiveSellers: partial.maxActiveSellers ?? 10,
+    activeSellerCount: partial.activeSellerCount ?? 0,
+    expiresAt: partial.expiresAt ?? null,
   };
 }
 
 async function run(): Promise<void> {
   {
-    const r = await resolveTenantSellerMessagesContext("   ");
+    const r = await resolveTenantSellerMessagesContext(null, "   ", async () => ({
+      ready: false,
+      mayOperate: false,
+      reason: "tenant_required",
+    }));
     assert.equal(r.ok, false);
     if (!r.ok) assert.equal(r.reason, "tenant_required");
   }
 
   {
-    const r = await resolveTenantSellerMessagesContext("org-a", {
-      readLicense: async () => ({
-        ready: false,
-        failClosed: true,
-        reason: "rpc_error",
-        purchaseCtaAllowed: false,
-      }),
-    });
+    const r = await resolveTenantSellerMessagesContext(null, "org-a", async () => ({
+      ready: false,
+      mayOperate: false,
+      reason: "rpc_error",
+    }));
     assert.equal(r.ok, false);
     if (!r.ok) assert.equal(r.reason, "license_unavailable");
   }
 
   {
     const org = "11111111-1111-1111-1111-111111111111";
-    const r = await resolveTenantSellerMessagesContext(org, {
-      readLicense: async () =>
-        snapFromPayload({
-          ok: true,
-          owner_tenant_id: org,
-          program_id: "22222222-2222-2222-2222-222222222222",
-          kind: "tenant_commercial",
-          status: "active",
-          source: "paid_subscription",
-          license_level_key: "growth",
-          max_active_sellers: 5,
-          active_seller_count: 0,
-          expires_at: null,
-        }),
+    const programId = "22222222-2222-2222-2222-222222222222";
+    const reader = async (): Promise<TenantCommercialLicenseRead> => ({
+      ready: true,
+      mayOperate: true,
+      snapshot: snap({ programId, ownerTenantId: org }),
     });
+    const r = await resolveTenantSellerMessagesContext(null, org, reader);
     assert.equal(r.ok, true);
     if (r.ok) {
-      assert.equal(r.programId, "22222222-2222-2222-2222-222222222222");
+      assert.equal(r.programId, programId);
       assert.equal(r.ownerTenantId, org);
     }
   }
 
   {
     const org = "11111111-1111-1111-1111-111111111111";
-    const r = await resolveTenantSellerMessagesContext(org, {
-      readLicense: async () =>
-        snapFromPayload({
-          ok: true,
-          owner_tenant_id: org,
-          program_id: "22222222-2222-2222-2222-222222222222",
-          kind: "tenant_commercial",
-          status: "expired",
-          source: "paid_subscription",
-          license_level_key: "growth",
-          max_active_sellers: 5,
-          active_seller_count: 0,
-          expires_at: "2026-02-01T00:00:00.000Z",
-        }),
+    const reader = async (): Promise<TenantCommercialLicenseRead> => ({
+      ready: true,
+      mayOperate: false,
+      snapshot: snap({
+        programId: "22222222-2222-2222-2222-222222222222",
+        ownerTenantId: org,
+        status: "expired",
+      }),
     });
+    const r = await resolveTenantSellerMessagesContext(null, org, reader);
     assert.equal(r.ok, false);
     if (!r.ok) assert.equal(r.reason, "license_inactive");
   }

@@ -6,9 +6,28 @@ const src = readFileSync(
   join(process.cwd(), "lib/sales-partner-commercial-product/license-nav-access.ts"),
   "utf8",
 );
+const commercialRead = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/commercial-license-read.ts"),
+  "utf8",
+);
+const productAccess = readFileSync(
+  join(process.cwd(), "lib/commercial-packages/load-kompis-product-access.ts"),
+  "utf8",
+);
 
 assert.match(src, /tenant_commercial/);
-assert.match(src, /mayOperateProgram/);
+assert.match(src, /mayOperate/);
+assert.match(src, /resolveSalesPartnerCommercialProductAccess/);
+assert.match(src, /readTenantCommercialLicenseForOwner/);
 assert.doesNotMatch(src, /source: "module"/);
 assert.doesNotMatch(src, /is_tenant_module_enabled/);
 assert.match(src, /Module flag alone must NEVER grant access/);
+
+assert.match(commercialRead, /createServiceRoleClient/);
+assert.match(commercialRead, /get_sales_partner_program_license_snapshot|readSalesPartnerLicenseSnapshots/);
+assert.match(commercialRead, /Never treat CSP identity as paid product ownership/);
+
+assert.match(productAccess, /resolveSalesPartnerCommercialProductAccess/);
+assert.doesNotMatch(productAccess, /resolveSalesPartnerNavAccess/);
+
+console.log("license-nav-access.test.ts: ok");
