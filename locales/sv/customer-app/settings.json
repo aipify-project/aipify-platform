@@ -6127,6 +6127,11 @@
         "title": "Återställningsmetoder",
         "description": "Hantera återställningskoder och reservalternativ för inloggning.",
         "status": "Tillgänglig"
+      },
+      "loginActivity": {
+        "title": "Inloggningsaktivitet",
+        "description": "Granska säkerhetshändelser och inloggningsaktivitet i säkerhetscentret.",
+        "status": "Tillgänglig"
       }
     }
   },

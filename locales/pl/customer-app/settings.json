@@ -1503,6 +1503,11 @@
         "title": "Metody odzyskiwania",
         "description": "Zarządzaj kodami odzyskiwania i zapasowymi opcjami logowania.",
         "status": "Dostępne"
+      },
+      "loginActivity": {
+        "title": "Aktywność logowania",
+        "description": "Przeglądaj zdarzenia bezpieczeństwa i aktywność logowania w centrum bezpieczeństwa.",
+        "status": "Dostępne"
       }
     }
   }

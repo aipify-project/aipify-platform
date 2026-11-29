@@ -6445,6 +6445,11 @@
         "title": "Gjenopprettingsmetoder",
         "description": "Administrer gjenopprettingskoder og reservedeler for pålogging.",
         "status": "Tilgjengelig"
+      },
+      "loginActivity": {
+        "title": "Innloggingsaktivitet",
+        "description": "Se sikkerhetshendelser og innloggingsaktivitet i sikkerhetssenteret.",
+        "status": "Tilgjengelig"
       }
     }
   }

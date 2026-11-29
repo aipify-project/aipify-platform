@@ -6127,6 +6127,11 @@
         "title": "Gendannelsesmetoder",
         "description": "Administrer gendannelseskoder og reservemuligheder for login.",
         "status": "Tilgængelig"
+      },
+      "loginActivity": {
+        "title": "Loginaktivitet",
+        "description": "Se sikkerhedsbegivenheder og loginaktivitet i sikkerhedscentret.",
+        "status": "Tilgængelig"
       }
     }
   },

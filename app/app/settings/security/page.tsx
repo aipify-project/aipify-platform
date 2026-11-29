@@ -20,18 +20,21 @@ export default async function SecuritySettingsPage() {
       href: resolveAppHref("/app/settings/two-factor"),
       title: t(`${p}.items.signInVerification.title`),
       description: t(`${p}.items.signInVerification.description`),
+      status: t(`${p}.items.signInVerification.status`),
       icon: <ShieldCheck className="h-5 w-5" aria-hidden />,
     },
     {
       href: resolveAppHref("/app/settings/two-factor"),
       title: t(`${p}.items.recoveryMethods.title`),
       description: t(`${p}.items.recoveryMethods.description`),
+      status: t(`${p}.items.recoveryMethods.status`),
       icon: <KeyRound className="h-5 w-5" aria-hidden />,
     },
     {
       href: resolveAppHref("/app/security"),
       title: t(`${p}.items.loginActivity.title`),
       description: t(`${p}.items.loginActivity.description`),
+      status: t(`${p}.items.loginActivity.status`),
       icon: <Activity className="h-5 w-5" aria-hidden />,
     },
   ];
@@ -65,10 +68,17 @@ export default async function SecuritySettingsPage() {
                 <span className="text-sm font-semibold text-aipify-text group-hover:text-violet-800">
                   {item.title}
                 </span>
-                <ChevronRight className="mt-0.5 h-5 w-5 shrink-0 text-slate-300 group-hover:text-violet-600" aria-hidden />
+                <ChevronRight
+                  className="mt-0.5 h-5 w-5 shrink-0 text-slate-300 group-hover:text-violet-600"
+                  aria-hidden
+                />
               </span>
               <span className="mt-1 block text-sm leading-relaxed text-aipify-text-secondary">
                 {item.description}
+              </span>
+              <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-900 ring-1 ring-inset ring-emerald-200">
+                <ShieldCheck className="h-3 w-3" aria-hidden />
+                {item.status}
               </span>
             </span>
           </Link>

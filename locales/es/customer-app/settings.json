@@ -520,6 +520,11 @@
         "title": "Métodos de recuperación",
         "description": "Gestione códigos de recuperación y opciones de respaldo para el inicio de sesión.",
         "status": "Disponible"
+      },
+      "loginActivity": {
+        "title": "Actividad de inicio de sesión",
+        "description": "Revise eventos de seguridad y actividad de inicio de sesión en el Centro de seguridad.",
+        "status": "Disponible"
       }
     }
   }

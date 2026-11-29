@@ -1759,6 +1759,11 @@
         "title": "Recovery methods",
         "description": "Manage recovery codes and backup sign-in options.",
         "status": "Available"
+      },
+      "loginActivity": {
+        "title": "Login activity",
+        "description": "Review security events and sign-in activity in the Security Center.",
+        "status": "Available"
       }
     }
   },
