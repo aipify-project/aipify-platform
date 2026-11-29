@@ -12,7 +12,7 @@ export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_SHA256 =
   "b86bfcee2c4441cb38fb8aff488ef753ccf61e57137939f8c43a09f7915d32fe";
 
 export function isSalesPartnerBrandingWritesActivated(): boolean {
-  return SALES_PARTNER_BRANDING_WRITES_ACTIVATED === true;
+  return Boolean(SALES_PARTNER_BRANDING_WRITES_ACTIVATED);
 }
 
 export type SalesPartnerBrandingCoreStatus = {

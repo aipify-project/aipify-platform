@@ -57,7 +57,7 @@ export const SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE =
   "/app/settings/sales-partner/onboarding" as const;
 
 /** Branding Core writers stay fail-closed until separate YES apply. */
-export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED = false;
+export const SALES_PARTNER_BRANDING_WRITES_ACTIVATED: boolean = false;
 
 export const SALES_PARTNER_BRANDING_SQL_CANDIDATE_PATH =
   "docs/platform/sql-candidates/sales_partner_program_branding_v1.sql" as const;
