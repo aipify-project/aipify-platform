@@ -12,6 +12,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { coerceToAppLocale } from "@/lib/i18n/app-locales";
 import { lookupDictionaryString } from "@/lib/i18n/lookup-dictionary-string";
 import { createTranslator } from "@/lib/i18n/translate";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
@@ -34,7 +35,7 @@ export default async function SettingsPage() {
     }
     // Deny before panel render — no protected content flash.
     return (
-      <div className="mx-auto max-w-3xl p-6">
+      <div className={AppLayoutClasses.page}>
         <PlatformEmptyState
           title={t(`${p}.organizationSettingsAccess.deniedTitle`)}
           message={t(`${p}.organizationSettingsAccess.deniedBody`)}

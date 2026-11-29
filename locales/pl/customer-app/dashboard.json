@@ -1350,6 +1350,7 @@
     "restore": "Przywróć dostęp",
     "restoreConfirm": "Przywrócić dostęp tej osoby w organizacji?",
     "restoreBlocked": "Nie udało się teraz przywrócić dostępu. Dostęp pozostaje zawieszony.",
+    "lastOwnerProtected": "Nie można zawiesić ostatniego aktywnego właściciela. Najpierw przypisz innego właściciela.",
     "inviteExpires": "Wygasa"
   }
 }

@@ -34,18 +34,20 @@ export default async function CustomerProfilePage({
   return (
     // Match Kundeservice (`/app/support/requests`): pagePaddingX around pageWidth content.
     <div className={`${AppLayoutClasses.pagePaddingX} pb-10 pt-0`}>
-      <AppHubShell
-        breadcrumbLabel={common.breadcrumb}
-        breadcrumb={[
-          { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
-          { label: labels.title },
-        ]}
-        eyebrow=""
-        title={labels.title}
-        description={labels.description}
-      >
-        <AppCustomerProfilePanel view={view} labels={labels} locale={locale} activeTab={activeTab} />
-      </AppHubShell>
+      <div className={AppLayoutClasses.pageWidth}>
+        <AppHubShell
+          breadcrumbLabel={common.breadcrumb}
+          breadcrumb={[
+            { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
+            { label: labels.title },
+          ]}
+          eyebrow=""
+          title={labels.title}
+          description={labels.description}
+        >
+          <AppCustomerProfilePanel view={view} labels={labels} locale={locale} activeTab={activeTab} />
+        </AppHubShell>
+      </div>
     </div>
   );
 }

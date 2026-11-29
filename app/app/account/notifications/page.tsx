@@ -10,6 +10,7 @@ import {
 import { buildNotificationSettingsPageLabels } from "@/lib/app/notifications/labels";
 import { accountSettingsParent } from "@/lib/app-portal/product-context/account-settings-parent";
 import { APP_PRODUCT_CONTEXT_COOKIE } from "@/lib/app-portal/product-context/constants";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -41,21 +42,25 @@ export default async function AccountNotificationsPage() {
           };
 
   return (
-    <AppHubShell
-      breadcrumbLabel={common.breadcrumb}
-      breadcrumb={[
-        { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
-        parentCrumb,
-        { label: t("customerApp.portalStructure.nav.accountNotifications") },
-      ]}
-      eyebrow={parentCrumb.label}
-      title={t("customerApp.portalStructure.nav.accountNotifications")}
-      description={hubT(t, "account.notificationsDescription")}
-      contextLabel={formatHubContextLine(common, ctx)}
-    >
-      <div className="space-y-6">
-        <NotificationSettingsPanel labels={buildNotificationSettingsPageLabels(t)} />
+    <div className={`${AppLayoutClasses.pagePaddingX} pb-10 pt-0`}>
+      <div className={AppLayoutClasses.pageWidth}>
+        <AppHubShell
+          breadcrumbLabel={common.breadcrumb}
+          breadcrumb={[
+            { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
+            parentCrumb,
+            { label: t("customerApp.portalStructure.nav.accountNotifications") },
+          ]}
+          eyebrow={parentCrumb.label}
+          title={t("customerApp.portalStructure.nav.accountNotifications")}
+          description={hubT(t, "account.notificationsDescription")}
+          contextLabel={formatHubContextLine(common, ctx)}
+        >
+          <div className="space-y-6">
+            <NotificationSettingsPanel labels={buildNotificationSettingsPageLabels(t)} />
+          </div>
+        </AppHubShell>
       </div>
-    </AppHubShell>
+    </div>
   );
 }

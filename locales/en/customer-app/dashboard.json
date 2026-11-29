@@ -375,6 +375,7 @@
     "restore": "Restore access",
     "restoreConfirm": "Restore this person’s access for this organization?",
     "restoreBlocked": "Restore could not be completed right now. Access remains suspended.",
+    "lastOwnerProtected": "The last active owner cannot be suspended. Assign another owner first.",
     "inviteExpires": "Expires"
   },
   "learning": {

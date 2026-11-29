@@ -375,6 +375,7 @@
     "restore": "Återställ åtkomst",
     "restoreConfirm": "Återställa den här personens åtkomst för organisationen?",
     "restoreBlocked": "Återställning kunde inte slutföras just nu. Åtkomsten förblir avstängd.",
+    "lastOwnerProtected": "Den sista aktiva ägaren kan inte stängas av. Tilldela en annan ägare först.",
     "inviteExpires": "Upphör"
   },
   "learning": {
