@@ -881,8 +881,18 @@
         "transparencyNote": "Information du delar här samlas in för att förbättra Aipifys produkter och tjänster.",
         "trustStatementLink": "Policy för kundfeedback och produktförbättring",
         "trustStatementLinkAria": "Öppna policyn för kundåterkoppling och produktförbättring i en ny flik",
-        "submitError": "Din feedback kunde inte sparas just nu. Din text finns kvar — försök igen om en stund.",
-        "submitRetryHint": "Om problemet kvarstår, kontakta Aipify Support från arbetsytan."
+        "submitError": "Din feedback kunde inte sparas just nu. Din text finns kvar här — försök igen om en stund.",
+        "submitRetryHint": "Om det fortsätter, kontakta Aipify Support från din arbetsyta.",
+        "submitFailed": "Din feedback kunde inte sparas. Din text finns kvar här — försök igen.",
+        "errors": {
+          "emptyTitle": "Lägg till en titel innan du skickar.",
+          "emptyDescription": "Lägg till en beskrivning innan du skickar.",
+          "invalid": "Feedbacken kunde inte tas emot.",
+          "unauthorized": "Logga in för att skicka feedback.",
+          "forbidden": "Du har inte behörighet att skicka feedback för den här organisationen.",
+          "unavailable": "Feedback kunde inte sparas just nu. Försök igen om en stund.",
+          "rateLimited": "För många försök. Vänta en stund och försök igen."
+        }
       },
       "settingsMenu": "Hjälp och inställningar",
       "unread": "Oläst",

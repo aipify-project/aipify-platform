@@ -21,13 +21,27 @@ export default async function PlatformSystemPage() {
         pending: t("platform.system.pending"),
         aiSummaryTitle: t("platform.system.aiSummaryTitle"),
         pulseLabel: t("branding.pulseLabel"),
+        lastChecked: t("platform.system.lastChecked"),
+        summaries: {
+          attentionRequired: t("platform.system.summaries.attentionRequired"),
+          unknown: t("platform.system.summaries.unknown"),
+          allClear: t("platform.system.summaries.allClear"),
+        },
+        nextActions: {
+          confirmStripeFulfillment: t("platform.system.nextActions.confirmStripeFulfillment"),
+          reviewPaymentProviders: t("platform.system.nextActions.reviewPaymentProviders"),
+          reviewInstallations: t("platform.system.nextActions.reviewInstallations"),
+          emailTransportOff: t("platform.system.nextActions.emailTransportOff"),
+          retryHealth: t("platform.system.nextActions.retryHealth"),
+        },
         services: {
           supabase: t("platform.system.services.supabase"),
           resend: t("platform.system.services.resend"),
           klarna: t("platform.system.services.klarna"),
           stripe: t("platform.system.services.stripe"),
           aipifyApi: t("platform.system.services.aipifyApi"),
-          webhooks: t("platform.system.services.webhooks"),
+          installWebhooks: t("platform.system.services.installWebhooks"),
+          stripeWebhooks: t("platform.system.services.stripeWebhooks"),
         },
         details: {
           supabase: t("platform.system.details.supabase"),
@@ -35,7 +49,8 @@ export default async function PlatformSystemPage() {
           klarna: t("platform.system.details.klarna"),
           stripe: t("platform.system.details.stripe"),
           aipifyApi: t("platform.system.details.aipifyApi"),
-          webhooks: t("platform.system.details.webhooks"),
+          installWebhooks: t("platform.system.details.installWebhooks"),
+          stripeWebhooks: t("platform.system.details.stripeWebhooks"),
         },
       }}
     />

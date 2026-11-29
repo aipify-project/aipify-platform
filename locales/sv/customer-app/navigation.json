@@ -633,7 +633,17 @@
     "trustNote": "Deltagande är alltid frivilligt. Vi använder feedback endast för att förbättra Aipify — aldrig för reklam eller försäljning.",
     "transparencyNote": "Information du delar här samlas in för att förbättra Aipifys produkter och tjänster.",
     "trustStatementLink": "Riktlinjer för kundfeedback och produktförbättring",
-    "trustStatementLinkAria": "Öppna riktlinjer för kundfeedback och produktförbättring"
+    "trustStatementLinkAria": "Öppna riktlinjer för kundfeedback och produktförbättring",
+    "submitFailed": "Din feedback kunde inte sparas. Texten finns kvar — försök igen.",
+    "errors": {
+      "emptyTitle": "Lägg till en titel innan du skickar.",
+      "emptyDescription": "Lägg till en beskrivning innan du skickar.",
+      "invalid": "Feedbacken kunde inte tas emot.",
+      "unauthorized": "Logga in för att skicka feedback.",
+      "forbidden": "Du har inte behörighet att skicka feedback för den här organisationen.",
+      "unavailable": "Feedback kunde inte sparas just nu. Försök igen strax.",
+      "rateLimited": "För många försök. Vänta en stund och försök igen."
+    }
   },
   "navGroups": {
     "home": "Home",

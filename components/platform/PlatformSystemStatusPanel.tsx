@@ -1,18 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AipifyEmptyState } from "@/components/branding";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { createClient } from "@/lib/supabase/client";
-import { buildSystemAiSummary } from "@/lib/platform/ai-dashboard";
-import { getSystemHealth } from "@/lib/platform/metrics-dashboard";
+import { buildSystemHealthSnapshot } from "@/lib/platform/system-health-contract";
 import type { PaymentProviderSummary, PlatformMetrics, PlatformServiceStatus } from "@/lib/platform/types";
-
-type ServiceCard = {
-  id: string;
-  name: string;
-  status: PlatformServiceStatus;
-  detail: string;
-};
 
 type PlatformSystemStatusPanelProps = {
   labels: {
@@ -26,13 +20,27 @@ type PlatformSystemStatusPanelProps = {
     pending: string;
     aiSummaryTitle: string;
     pulseLabel: string;
+    lastChecked: string;
+    summaries: {
+      attentionRequired: string;
+      unknown: string;
+      allClear: string;
+    };
+    nextActions: {
+      confirmStripeFulfillment: string;
+      reviewPaymentProviders: string;
+      reviewInstallations: string;
+      emailTransportOff: string;
+      retryHealth: string;
+    };
     services: {
       supabase: string;
       resend: string;
       klarna: string;
       stripe: string;
       aipifyApi: string;
-      webhooks: string;
+      installWebhooks: string;
+      stripeWebhooks: string;
     };
     details: {
       supabase: string;
@@ -40,23 +48,11 @@ type PlatformSystemStatusPanelProps = {
       klarna: string;
       stripe: string;
       aipifyApi: string;
-      webhooks: string;
+      installWebhooks: string;
+      stripeWebhooks: string;
     };
   };
 };
-
-function statusTone(status: PlatformServiceStatus) {
-  switch (status) {
-    case "operational":
-      return "bg-emerald-500";
-    case "degraded":
-      return "bg-amber-500";
-    case "outage":
-      return "bg-rose-500";
-    case "pending":
-      return "bg-gray-400";
-  }
-}
 
 function statusLabel(status: PlatformServiceStatus, labels: PlatformSystemStatusPanelProps["labels"]) {
   switch (status) {
@@ -71,12 +67,29 @@ function statusLabel(status: PlatformServiceStatus, labels: PlatformSystemStatus
   }
 }
 
-function providerStatus(summary: PaymentProviderSummary | undefined): PlatformServiceStatus {
-  if (!summary) return "pending";
-  if (summary.failed_count > 0) return "degraded";
-  if (summary.active_count > 0) return "operational";
-  if (summary.trialing_count > 0) return "pending";
-  return "pending";
+function statusKind(
+  status: PlatformServiceStatus,
+): "completed" | "needs_attention" | "waiting" | "restricted" {
+  if (status === "operational") return "completed";
+  if (status === "degraded" || status === "outage") return "needs_attention";
+  if (status === "pending") return "waiting";
+  return "restricted";
+}
+
+function serviceName(
+  id: string,
+  labels: PlatformSystemStatusPanelProps["labels"],
+): string {
+  const map = labels.services as Record<string, string>;
+  return map[id] ?? id;
+}
+
+function serviceDetail(
+  id: string,
+  labels: PlatformSystemStatusPanelProps["labels"],
+): string {
+  const map = labels.details as Record<string, string>;
+  return map[id] ?? "";
 }
 
 export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStatusPanelProps) {
@@ -98,12 +111,12 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
         setMetrics(
           metricsResult.error || !metricsResult.data
             ? null
-            : (metricsResult.data as PlatformMetrics)
+            : (metricsResult.data as PlatformMetrics),
         );
         setProviders(
           providersResult.error || !providersResult.data
             ? []
-            : (providersResult.data as PaymentProviderSummary[])
+            : (providersResult.data as PaymentProviderSummary[]),
         );
         setLoading(false);
       }
@@ -116,70 +129,20 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
     };
   }, []);
 
-  const services = useMemo<ServiceCard[]>(() => {
-    const klarna = providers.find((row) => row.provider === "klarna");
-    const stripe = providers.find((row) => row.provider === "stripe");
-    const health = metrics ? getSystemHealth(metrics) : null;
-    const apiStatus: PlatformServiceStatus =
-      health?.label === "healthy"
-        ? "operational"
-        : health?.label === "stable"
-          ? "degraded"
-          : health
-            ? "outage"
-            : "pending";
-    const webhookStatus: PlatformServiceStatus =
-      metrics && metrics.installations.failed > 0 ? "degraded" : "operational";
-
-    return [
-      {
-        id: "supabase",
-        name: labels.services.supabase,
-        status: "operational",
-        detail: labels.details.supabase,
-      },
-      {
-        id: "resend",
-        name: labels.services.resend,
-        status: "operational",
-        detail: labels.details.resend,
-      },
-      {
-        id: "klarna",
-        name: labels.services.klarna,
-        status: providerStatus(klarna),
-        detail: labels.details.klarna,
-      },
-      {
-        id: "stripe",
-        name: labels.services.stripe,
-        status: providerStatus(stripe),
-        detail: labels.details.stripe,
-      },
-      {
-        id: "aipify-api",
-        name: labels.services.aipifyApi,
-        status: apiStatus,
-        detail: labels.details.aipifyApi,
-      },
-      {
-        id: "webhooks",
-        name: labels.services.webhooks,
-        status: webhookStatus,
-        detail: labels.details.webhooks,
-      },
-    ];
-  }, [labels, metrics, providers]);
+  const snapshot = useMemo(
+    () => buildSystemHealthSnapshot({ metrics, providers }),
+    [metrics, providers],
+  );
 
   if (loading) {
     return <p className="text-sm text-gray-500">{labels.loading}</p>;
   }
 
-  if (!metrics) {
+  if (!metrics && snapshot.services.every((s) => s.phase === "unknown")) {
     return <AipifyEmptyState message={labels.empty} pulseLabel={labels.pulseLabel} />;
   }
 
-  const aiSummary = buildSystemAiSummary(metrics, providers);
+  const summaryText = labels.summaries[snapshot.summaryKey];
 
   return (
     <div className="w-full">
@@ -188,34 +151,55 @@ export default function PlatformSystemStatusPanel({ labels }: PlatformSystemStat
           {labels.title}
         </h1>
         <p className="mt-2 text-base text-gray-500">{labels.subtitle}</p>
+        <p className="mt-2 text-xs text-gray-500">
+          {labels.lastChecked}: {new Date(snapshot.checkedAt).toLocaleString()}
+        </p>
       </div>
 
       <section className="mb-6 rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50/60 via-white to-indigo-50/30 p-6 shadow-sm">
         <h2 className="text-lg font-semibold text-gray-900">{labels.aiSummaryTitle}</h2>
-        <p className="mt-3 text-sm leading-relaxed text-gray-700">{aiSummary}</p>
+        <p className="mt-3 text-sm leading-relaxed text-gray-700">{summaryText}</p>
       </section>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((service) => (
-          <article
-            key={service.id}
-            className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-gray-900">{service.name}</h2>
-                <p className="mt-2 flex items-center gap-2 text-sm font-medium text-gray-700">
-                  <span
-                    className={`h-2.5 w-2.5 rounded-full ${statusTone(service.status)}`}
-                    aria-hidden="true"
-                  />
-                  {statusLabel(service.status, labels)}
-                </p>
+        {snapshot.services.map((service) => {
+          const actionLabel =
+            service.nextActionKey &&
+            (labels.nextActions as Record<string, string>)[service.nextActionKey];
+          return (
+            <article
+              key={service.id}
+              className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="text-base font-semibold text-gray-900">
+                    {serviceName(service.id, labels)}
+                  </h2>
+                  <div className="mt-2">
+                    <AipifyStatusBadge
+                      kind={statusKind(service.status)}
+                      label={statusLabel(service.status, labels)}
+                    />
+                  </div>
+                </div>
               </div>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-gray-500">{service.detail}</p>
-          </article>
-        ))}
+              <p className="mt-3 text-sm leading-relaxed text-gray-500">
+                {serviceDetail(service.id, labels)}
+              </p>
+              {service.nextActionHref && actionLabel ? (
+                <p className="mt-3">
+                  <Link
+                    href={service.nextActionHref}
+                    className="text-sm font-medium text-indigo-700 underline hover:text-indigo-900"
+                  >
+                    {actionLabel}
+                  </Link>
+                </p>
+              ) : null}
+            </article>
+          );
+        })}
       </div>
     </div>
   );

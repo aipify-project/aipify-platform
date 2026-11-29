@@ -185,6 +185,17 @@ export type VocWidgetLabels = {
   transparencyNote: string;
   trustStatementLink: string;
   trustStatementLinkAria: string;
+  /** Always shown on failed submit — never silent. */
+  submitFailed: string;
+  errors: {
+    emptyTitle: string;
+    emptyDescription: string;
+    invalid: string;
+    unauthorized: string;
+    forbidden: string;
+    unavailable: string;
+    rateLimited: string;
+  };
 };
 
 export type VocGlobalInsightsLabels = {

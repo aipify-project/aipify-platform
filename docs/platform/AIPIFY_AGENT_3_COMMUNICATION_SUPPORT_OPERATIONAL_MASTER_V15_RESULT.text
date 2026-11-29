@@ -1,0 +1,111 @@
+AIPIFY_AGENT_3_COMMUNICATION_SUPPORT_OPERATIONAL_MASTER_V15_RESULT
+DATE: 2026-11-29
+REPO: aipify-project/aipify-platform
+WORKTREE: aipify-agent3-communication-support-operational-v15
+BRANCH: agent/communication-support-operational-master-v15-20261129
+HEAD: 45ffce92b (pre-merge; fill MERGE_SHA after merge)
+BASELINE_MAIN_AT_REBASE: 2b64fe1b5 (includes #652 VoC honesty + #653 Stripe YES invoke + #650 V14 pin)
+#645 TCM UI LIVE; writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true unchanged
+#584: NOT MERGED
+NO SUBAGENTS
+
+══════════════════════════════════════════════════════════════════
+A — P0 APP FEEDBACK ROOT CAUSE
+══════════════════════════════════════════════════════════════════
+Owner report 29.11 18:49: Del tilbakemelding modal fills but does not send.
+
+ROOT CAUSE (proven read-only on Production qbcqoixhrvhnuwphefvw):
+1) submit_voc_feedback inserts _presence_tenant_for_auth() into
+   voc_feedback_submissions.company_id.
+2) _presence_tenant_for_auth() returns organizations/customers.id
+   (companies ∩ organizations = 0 on Production).
+3) company_id FK → companies(id) → every APP submit fails with FK error.
+4) Production feedback_rows = 0 despite RPC+table present.
+5) UI previously could fail silently without failureMessage.
+
+CODE ON MAIN (#652 5e0c6d340 — Agent 2 / overlapping honesty):
+- submit route validates payload, maps FK → persist_failed, requires ok+id.
+- ShareFeedbackDialog shows submitError, preserves form, sanitizePath context.
+- SQL candidate (canonical for apply):
+  docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+  SHA256 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+  Uses _app_resolve_customer_tenant_for_auth() → company_id.
+
+AGENT 3 V15 ADDITIONS (this PR, rebased onto #652):
+- lib/voice-of-the-customer/submit-contract.ts (+test) — shared parse/error map.
+- VocWidgetLabels submitFailed/errors for APP shell + partnersPortal (7 locales).
+- Alternate SQL candidate (do not double-apply if #652 SQL applied):
+  docs/sql-candidates/YES_REQUIRED_voc_feedback_org_company_bind_v15.sql
+  SHA256 f5a68ff81d1de5490c3158ec8c00e02689fe3c035509515a08ef5028e75440a5
+
+STATUS:
+  VoC UI/API honesty     | LIVE on main via #652 (CODE_READY for V15 label keys)
+  VoC Core persistence   | BLOCKED on SQL YES (prefer #652 alignment SQL)
+  VoC E2E                | E2E_BLOCKED until SQL YES + authorised write approval
+  COMPLETE               | false
+
+══════════════════════════════════════════════════════════════════
+B — P0 PLATFORM SYSTEMSTATUS
+══════════════════════════════════════════════════════════════════
+ROOT CAUSE: PlatformSystemStatusPanel claimed “All systems operational” /
+install webhooks Operativ while Stripe fulfilment unconfirmed; Resend/Supabase
+hard-coded green; English summary; colour-only status.
+
+REPAIRS (Agent 3 unique delta in this PR):
+- lib/platform/system-health-contract.ts (+test) — shared read-only contract
+  for Agent 1; Stripe active_count → configured/pending NOT operational;
+  installWebhooks ≠ stripeWebhooks; Resend = transport off; unknown ≠ green.
+- PlatformSystemStatusPanel + system/page: icon+text AipifyStatusBadge,
+  last checked, deep link /platform/billing/payment-providers, 7-locale summaries.
+- No Stripe SDK/secret/webhook endpoint changes; no mutative health probe.
+
+STATUS: CODE_READY → LIVE after this PR merge | OPERATIONAL honesty improved | E2E N/A
+
+══════════════════════════════════════════════════════════════════
+C — TCM / SUPPORT / GCC
+══════════════════════════════════════════════════════════════════
+Preserved #645 server-resolved programId. Production still
+tcm_programs=0 / active_licenses=0 → E2E_BLOCKED (Agent 1 paid licence).
+No mass send. No #584. Kompis public chain untouched.
+Public intake still forbids support@aipify.ai exposure pattern (prior).
+
+══════════════════════════════════════════════════════════════════
+D — SECURITY / ATTACHMENTS / EMAIL
+══════════════════════════════════════════════════════════════════
+Attachments + TCM service_role revoke remain YES packs only (not applied).
+Email transport OFF. Stripe owns receipts; Core owns product notifications.
+
+══════════════════════════════════════════════════════════════════
+E — SEO / ANALYTICS / QUALITY
+══════════════════════════════════════════════════════════════════
+No Kompis runtime changes. No GA credential creation. APP width tokens unchanged.
+
+══════════════════════════════════════════════════════════════════
+COORDINATION
+══════════════════════════════════════════════════════════════════
+Agent 1: Stripe fulfilment signal into system-health-contract stripeWebhooks;
+         paid licence before TCM E2E; Payment providers page ownership.
+Agent 2: #652 VoC UI/API honesty on main — Agent 3 did not replace; added
+         submitFailed/errors labels + system health + YES packs.
+Agent 4: email transport remains OFF; branding/legal untouched.
+
+══════════════════════════════════════════════════════════════════
+PR / MERGE / DEPLOY
+══════════════════════════════════════════════════════════════════
+PR: https://github.com/aipify-project/aipify-platform/pull/651
+BRANCH_HEAD: 45ffce92b
+MERGE_SHA: (fill after merge)
+PRODUCTION_DEPLOY_IDS: (fill when both READY)
+#584 not merged
+
+══════════════════════════════════════════════════════════════════
+REMAINING DECISIONS (exact YES required)
+══════════════════════════════════════════════════════════════════
+1) Prefer YES on submit_voc_feedback_company_id_alignment_v1.sql
+   SHA256 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+   (unblocks real APP feedback persistence). Do not also apply Agent 3 alternate
+   unless owner explicitly chooses that SHA instead.
+2) TCM E2E after Agent 1 licence evidence + separate YES (recipient/tenant/cleanup).
+3) TCM service_role revoke YES (V14 pack; not this order).
+4) Attachments install not approved.
+5) Email send YES with exact recipient+env.

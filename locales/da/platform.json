@@ -2824,15 +2824,32 @@
       "klarna": "Klarna",
       "stripe": "Stripe",
       "aipifyApi": "Aipify API",
-      "webhooks": "Webhooks"
+      "webhooks": "Webhooks",
+      "installWebhooks": "Installationswebhooks",
+      "stripeWebhooks": "Stripe-hændelseslevering"
     },
     "details": {
       "supabase": "Database, auth, and storage are responding normally.",
-      "resend": "Transactional email delivery is healthy.",
+      "resend": "Resend API-forbindelse er ikke bevis for levering. Transport forbliver fra, indtil separat godkendelse.",
       "klarna": "Payment provider connection status across tenants.",
-      "stripe": "Card payment provider connection status across tenants.",
+      "stripe": "Kortbetalinger — konfiguration og opfyldelse er adskilt. Afventer indtil Core bekræfter opfyldelse.",
       "aipifyApi": "Core API availability derived from platform health signals.",
-      "webhooks": "Installation webhook delivery and sync health."
+      "webhooks": "Installation webhook delivery and sync health.",
+      "installWebhooks": "Installationswebhooks er adskilt fra Stripe-betalingsbegivenheder.",
+      "stripeWebhooks": "Stripe-hændelseslevering og Core-opfyldelse udledes ikke fra installationswebhooks eller miljønøgler."
+    },
+    "lastChecked": "Sidst kontrolleret",
+    "summaries": {
+      "attentionRequired": "Kræver opmærksomhed. Stripe-opfyldelse er ikke bekræftet som operativ. Gennemgå betalingsudbydere, før fakturering behandles som sund.",
+      "unknown": "Nogle tjenester kunne ikke verificeres. Status forbliver ukendt, indtil Core-signaler bekræftes.",
+      "allClear": "Ingen kritiske afvigelser i verificerede Core-signaler."
+    },
+    "nextActions": {
+      "confirmStripeFulfillment": "Bekræft Stripe-opfyldelse under Betalingsudbydere",
+      "reviewPaymentProviders": "Åbn Betalingsudbydere",
+      "reviewInstallations": "Gennemgå installationer",
+      "emailTransportOff": "E-mailtransport er stadig slået fra",
+      "retryHealth": "Prøv sundhedstjek igen"
     }
   },
   "masterDetail": {

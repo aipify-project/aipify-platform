@@ -171,6 +171,16 @@ export function buildLayoutVocWidgetLabels(t: Translator): VocWidgetLabels {
     transparencyNote: t(`${p}.transparencyNote`),
     trustStatementLink: t(`${p}.trustStatementLink`),
     trustStatementLinkAria: t(`${p}.trustStatementLinkAria`),
+    submitFailed: t(`${p}.submitFailed`),
+    errors: {
+      emptyTitle: t(`${p}.errors.emptyTitle`),
+      emptyDescription: t(`${p}.errors.emptyDescription`),
+      invalid: t(`${p}.errors.invalid`),
+      unauthorized: t(`${p}.errors.unauthorized`),
+      forbidden: t(`${p}.errors.forbidden`),
+      unavailable: t(`${p}.errors.unavailable`),
+      rateLimited: t(`${p}.errors.rateLimited`),
+    },
   };
 }
 

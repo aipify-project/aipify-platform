@@ -3010,5 +3010,32 @@
     "nav": {
       "productOfAipify": "Product of Aipify"
     }
+  },
+  "system": {
+    "lastChecked": "Última comprobación",
+    "summaries": {
+      "attentionRequired": "Requiere atención. El cumplimiento de Stripe no está confirmado como operativo. Revise los proveedores de pago antes de tratar la facturación como saludable.",
+      "unknown": "Algunos servicios no se pudieron verificar. El estado permanece desconocido hasta confirmar las señales de Core.",
+      "allClear": "No hay desviaciones críticas en las señales de Core verificadas."
+    },
+    "nextActions": {
+      "confirmStripeFulfillment": "Confirmar cumplimiento de Stripe en Proveedores de pago",
+      "reviewPaymentProviders": "Abrir Proveedores de pago",
+      "reviewInstallations": "Revisar instalaciones",
+      "emailTransportOff": "El transporte de correo permanece desactivado",
+      "retryHealth": "Reintentar comprobación de estado"
+    },
+    "services": {
+      "installWebhooks": "Webhooks de instalación",
+      "stripeWebhooks": "Entrega de eventos de Stripe",
+      "webhooks": "Webhooks de instalación"
+    },
+    "details": {
+      "installWebhooks": "Los webhooks de instalación son distintos de los eventos de pago de Stripe.",
+      "stripeWebhooks": "La entrega de eventos de Stripe y el cumplimiento de Core no se infieren de webhooks de instalación ni de claves de entorno.",
+      "stripe": "Pagos con tarjeta: configuración y cumplimiento son distintos. Pendiente hasta que Core confirme el cumplimiento.",
+      "resend": "La conexión a la API de Resend no prueba la entrega. El transporte permanece desactivado hasta aprobación aparte.",
+      "webhooks": "Los webhooks de instalación son distintos de los eventos de pago de Stripe."
+    }
   }
 }

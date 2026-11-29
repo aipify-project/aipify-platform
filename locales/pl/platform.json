@@ -5951,15 +5951,32 @@
       "klarna": "Klarna",
       "stripe": "Stripe",
       "aipifyApi": "Aipify API",
-      "webhooks": "Webhooki"
+      "webhooks": "Webhooki",
+      "installWebhooks": "Webhooki instalacji",
+      "stripeWebhooks": "Dostarczanie zdarzeń Stripe"
     },
     "details": {
       "supabase": "Baza danych, uwierzytelnianie i pamięć masowa odpowiadają prawidłowo.",
-      "resend": "Dostarczanie e-maili transakcyjnych działa prawidłowo.",
+      "resend": "Połączenie API Resend nie jest dowodem dostawy. Transport pozostaje wyłączony do osobnej zgody.",
       "klarna": "Stan połączenia z dostawcą płatności we wszystkich tenantach.",
-      "stripe": "Stan połączenia z dostawcą płatności kartą we wszystkich tenantach.",
+      "stripe": "Płatności kartą — konfiguracja i realizacja są oddzielne. Oczekuje na potwierdzenie realizacji w Core.",
       "aipifyApi": "Dostępność głównego API wyprowadzona z sygnałów stanu platformy.",
-      "webhooks": "Stan dostarczania webhooków instalacyjnych i synchronizacji."
+      "webhooks": "Stan dostarczania webhooków instalacyjnych i synchronizacji.",
+      "installWebhooks": "Webhooki instalacji są oddzielone od zdarzeń płatności Stripe.",
+      "stripeWebhooks": "Dostarczanie zdarzeń Stripe i realizacja Core nie wynikają z webhooków instalacji ani kluczy środowiskowych."
+    },
+    "lastChecked": "Ostatnio sprawdzono",
+    "summaries": {
+      "attentionRequired": "Wymagana uwaga. Realizacja Stripe nie jest potwierdzona jako operacyjna. Sprawdź dostawców płatności, zanim uznasz rozliczenia za sprawne.",
+      "unknown": "Niektórych usług nie udało się zweryfikować. Status pozostaje nieznany do potwierdzenia sygnałów Core.",
+      "allClear": "Brak krytycznych odchyleń w zweryfikowanych sygnałach Core."
+    },
+    "nextActions": {
+      "confirmStripeFulfillment": "Potwierdź realizację Stripe w Dostawcach płatności",
+      "reviewPaymentProviders": "Otwórz Dostawców płatności",
+      "reviewInstallations": "Przejrzyj instalacje",
+      "emailTransportOff": "Transport e-mail pozostaje wyłączony",
+      "retryHealth": "Ponów kontrolę stanu"
     }
   },
   "automations": {

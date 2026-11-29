@@ -223,7 +223,17 @@
     "trustStatementLink": "Retningslinjer for kundetilbakemelding og produktforbedring",
     "submitError": "Tilbakemeldingen kunne ikke lagres akkurat nå. Teksten din er fortsatt her — prøv igjen om litt.",
     "submitRetryHint": "Hvis dette fortsetter, kontakt Aipify Support fra arbeidsområdet.",
-    "trustStatementLinkAria": "Åpne retningslinjer for kundetilbakemelding og produktforbedring i ny fane"
+    "trustStatementLinkAria": "Åpne retningslinjer for kundetilbakemelding og produktforbedring i ny fane",
+    "submitFailed": "Tilbakemeldingen kunne ikke lagres. Teksten din er fortsatt her — prøv igjen.",
+    "errors": {
+      "emptyTitle": "Legg til en tittel før du sender.",
+      "emptyDescription": "Legg til en beskrivelse før du sender.",
+      "invalid": "Tilbakemeldingen kunne ikke godtas.",
+      "unauthorized": "Logg inn for å sende tilbakemelding.",
+      "forbidden": "Du har ikke tilgang til å sende tilbakemelding for denne organisasjonen.",
+      "unavailable": "Tilbakemeldingen kunne ikke lagres akkurat nå. Prøv igjen om litt.",
+      "rateLimited": "For mange forsøk. Vent litt og prøv igjen."
+    }
   },
   "notificationCenter": {
     "title": "Varsler",
