@@ -4,8 +4,14 @@ Agent 3 | 2026-11-29
 TARGET: Production qbcqoixhrvhnuwphefvw ONLY
 Staging auedugihkduoaikfusqe: NOT reapplied (A–F already present)
 
+DELIVERY
+#581 docs MERGED d05cca431
+#585 code MERGED 2e49bdbac2e3563cc56703ceda40e378acdc9703
+Production LIVE deploys (both READY):
+  aipify-platform …… dpl_HM3CHnX29uGwq9bquTsviDLtMFqG
+  aipify-platform-iz5z … dpl_8Eyjc9eDUnWPr9mm1DNZrkji7Rpn
+
 FASE A — PRODUCTION SQL
-#581 docs PR MERGED (d05cca431)
 A SKIP (Phase 272 GACC already on Production)
 Order applied: B → C → D → E → F
 
@@ -58,8 +64,8 @@ STATUS BY CAPABILITY
 Production SQL B–F ………… LIVE
 Folder Core (set/list/restore) … INTEGRATION_READY / LIVE (Core)
 Unread count RPCs …………… LIVE (Core)
-UI archive/trash/restore …… CODE_READY (pending LIVE deploy of this PR)
-Red bell both ways ………… CODE_READY / INTEGRATION_READY (needs auth E2E)
+UI archive/trash/restore …… LIVE (deploy READY; auth E2E still blocked)
+Red bell both ways ………… LIVE / INTEGRATION_READY (needs auth E2E for count reset)
 Broadcast Selgere/APP/Begge … INTEGRATION_READY (Core CHECK + mapping)
 Email transport …………… CLOSED
 Authenticated E2E ………… E2E_BLOCKED (no authorized sessions; no new users)
@@ -69,6 +75,5 @@ OUT OF SCOPE / CLOSED
 No further SQL · no new test users · no manual license activation · no Production testwrites · no mass-send · no email send · no hard delete
 
 NEXT
-1. Merge folder UI PR after green CI → dual Production LIVE deploys
-2. Authorized E2E with existing sessions: folder move, unread reset, Begge draft (no mass-send)
-3. Separate YES for email transport / mass-send only
+1. Authorized E2E with existing sessions: folder move, unread reset, Begge draft (no mass-send)
+2. Separate YES for email transport / mass-send only
