@@ -6370,8 +6370,12 @@
       "appCustomers": "APP-kunder",
       "both": "Begge",
       "bothUnavailable": "Begge bruker én Core-målgruppe med deduplisering. E-post forblir av.",
-      "mappedAudience": "Lagret mottakergruppe"
-    }
+      "mappedAudience": "Lagret mottakergruppe",
+      "bothSingleAudience": "Begge oppretter én kunngjøring for én samlet målgruppe. Mottakere dedupliseres, og den publiseres aldri to ganger."
+    },
+    "publishConfirmDetail": "Publisere denne kunngjøringen til: {audience}?\n\nDette er en masse-kunngjøring i portalen. E-postutsending er AV — ingen e-post blir sendt.",
+    "deliveryRateUnavailable": "Ikke målt",
+    "actionError": "Handlingen kunne ikke fullføres. Ingenting er endret. Prøv igjen."
   },
   "revenueOperations": {
     "title": "Revenue Operations",
@@ -8952,6 +8956,11 @@
         "unknown": "Endringen kunne ikke lagres. Teksten din ligger fortsatt her — prøv igjen.",
         "invalid_transition": "Denne statusendringen er ikke tillatt for denne saken."
       }
+    },
+    "customerId": "Kunde-ID",
+    "attachments": "Vedlegg",
+    "navBadge": {
+      "needsAttention": "Støttesaker som trenger oppmerksomhet"
     }
   },
   "customersHub": {

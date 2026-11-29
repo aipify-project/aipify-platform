@@ -39,6 +39,18 @@ assert.match(panel, /loadError/);
 assert.match(panel, /accessDeniedTitle/);
 assert.match(panel, /notProvisionedTitle/);
 assert.match(panel, /broadcastGroups/);
+assert.match(panel, /bothSingleAudience/);
+assert.match(panel, /publishConfirmDetail/);
+assert.match(panel, /actionError/);
+assert.match(panel, /deliveryRateUnavailable/);
+assert.match(panel, /audience: mappedAudience,/);
+assert.doesNotMatch(panel, /labels\.form\.audience/, "free audience select removed from create form");
+assert.doesNotMatch(panel, /mappedAudience \?\? form\.audience/);
+assert.doesNotMatch(panel, /window\.confirm\(labels\.confirmPublish\)/);
+assert.doesNotMatch(panel, /\$\{overview\.delivery_success_rate\}%/);
+// `both` shows single-audience note, not the unavailable copy under the mapped line
+assert.match(panel, /broadcastGroup === "both"[\s\S]{0,200}bothSingleAudience/);
+assert.doesNotMatch(panel, /broadcastGroup === "both"[\s\S]{0,200}bothUnavailable/);
 assert.doesNotMatch(panel, /if \(!center\) \{\s*return <p[^>]*>\{labels\.loading\}/);
 
 const overview = readFileSync(
@@ -63,12 +75,19 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
       retry?: string;
       accessDeniedTitle?: string;
       audiences?: Record<string, string>;
-      broadcastGroups?: { sellers?: string; bothUnavailable?: string };
+      broadcastGroups?: { sellers?: string; bothUnavailable?: string; bothSingleAudience?: string };
+      publishConfirmDetail?: string;
+      deliveryRateUnavailable?: string;
+      actionError?: string;
     };
   };
   assert.ok(marketing.globalAnnouncements?.retry, `${locale} retry`);
   assert.ok(marketing.globalAnnouncements?.accessDeniedTitle, `${locale} accessDeniedTitle`);
   assert.ok(marketing.globalAnnouncements?.broadcastGroups?.sellers, `${locale} sellers`);
+  assert.ok(marketing.globalAnnouncements?.broadcastGroups?.bothSingleAudience, `${locale} bothSingleAudience`);
+  assert.ok(marketing.globalAnnouncements?.publishConfirmDetail?.includes("{audience}"), `${locale} publishConfirmDetail`);
+  assert.ok(marketing.globalAnnouncements?.deliveryRateUnavailable, `${locale} deliveryRateUnavailable`);
+  assert.ok(marketing.globalAnnouncements?.actionError, `${locale} actionError`);
   assert.ok(
     marketing.globalAnnouncements?.audiences?.sellers_and_app_customers,
     `${locale} sellers_and_app_customers audience label`,

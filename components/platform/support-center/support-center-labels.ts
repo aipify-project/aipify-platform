@@ -20,6 +20,8 @@ export type SupportCenterLabels = {
   coreBlockedTitle: string;
   coreBlockedBody: string;
   customer: string;
+  customerId: string;
+  attachments: string;
   category: string;
   priority: string;
   assignee: string;

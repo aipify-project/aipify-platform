@@ -4588,8 +4588,12 @@
       "appCustomers": "Klienci APP",
       "both": "Obie",
       "bothUnavailable": "Obie grupy używają jednej audience Core z deduplikacją. E-mail pozostaje wyłączony.",
-      "mappedAudience": "Zapisana grupa odbiorców"
-    }
+      "mappedAudience": "Zapisana grupa odbiorców",
+      "bothSingleAudience": "Obie grupy tworzą jedno ogłoszenie dla jednej wspólnej grupy odbiorców. Odbiorcy są deduplikowani, a ogłoszenie nigdy nie jest publikowane dwa razy."
+    },
+    "publishConfirmDetail": "Opublikować to ogłoszenie dla: {audience}?\n\nTo masowe ogłoszenie w portalu. Wysyłka e-mail jest WYŁĄCZONA — żadna wiadomość e-mail nie zostanie wysłana.",
+    "deliveryRateUnavailable": "Nie zmierzono",
+    "actionError": "Nie udało się wykonać działania. Nic nie zostało zmienione. Spróbuj ponownie."
   },
   "voiceOfCustomer": {
     "title": "Centrum Opinii Klientów",
@@ -9219,6 +9223,11 @@
         "unknown": "Nie udało się zapisać zmiany. Twój tekst nadal tu jest — spróbuj ponownie.",
         "invalid_transition": "Ta zmiana statusu nie jest dozwolona dla tego zgłoszenia."
       }
+    },
+    "customerId": "Identyfikator klienta",
+    "attachments": "Załączniki",
+    "navBadge": {
+      "needsAttention": "Zgłoszenia wsparcia wymagające uwagi"
     }
   },
   "customersHub": {

@@ -32,6 +32,15 @@ function asNumber(value: unknown, fallback = 0): number {
   return Number.isFinite(n) ? n : fallback;
 }
 
+/** Returns null when missing, blank, non-numeric, or outside 0–100 — never invents a rate. */
+export function asRate(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  if (typeof value === "boolean") return null;
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0 || n > 100) return null;
+  return n;
+}
+
 function asBool(value: unknown, fallback = false): boolean {
   return typeof value === "boolean" ? value : fallback;
 }
@@ -43,7 +52,7 @@ function parseOverview(raw: unknown): AnnouncementOverview {
     scheduled_messages: asNumber(row.scheduled_messages),
     draft_messages: asNumber(row.draft_messages),
     targeted_campaigns: asNumber(row.targeted_campaigns),
-    delivery_success_rate: asNumber(row.delivery_success_rate, 98.5),
+    delivery_success_rate: asRate(row.delivery_success_rate),
     messages_requiring_review: asNumber(row.messages_requiring_review),
   };
 }
@@ -68,7 +77,7 @@ function parseAnnouncement(raw: unknown): AnnouncementRow | null {
         views: asNumber(analyticsRaw.views),
         email_opens: asNumber(analyticsRaw.email_opens),
         click_rate: asNumber(analyticsRaw.click_rate),
-        delivery_success_rate: asNumber(analyticsRaw.delivery_success_rate, 100),
+        delivery_success_rate: asRate(analyticsRaw.delivery_success_rate),
       }
     : null;
 
@@ -112,7 +121,7 @@ function parseAnalyticsSummary(raw: unknown): AnalyticsSummaryRow | null {
     views: asNumber(row.views),
     email_opens: asNumber(row.email_opens),
     click_rate: asNumber(row.click_rate),
-    delivery_success_rate: asNumber(row.delivery_success_rate, 100),
+    delivery_success_rate: asRate(row.delivery_success_rate),
   };
 }
 

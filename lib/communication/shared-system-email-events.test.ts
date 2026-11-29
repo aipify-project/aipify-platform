@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { SELLER_COMM_EMAIL_EVENTS } from "../seller-communication/shared-email-events";
+import {
+  SHARED_SYSTEM_EMAIL_EVENTS,
+  SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
+  assertSharedSystemEmailNotSent,
+  isSharedSystemEmailEvent,
+  prepareSharedSystemEmailEvent,
+} from "./shared-system-email-events";
+
+assert.deepEqual([...SHARED_SYSTEM_EMAIL_EVENTS], [
+  "support_public_reply",
+  "seller_message_received",
+  "seller_announcement_published",
+]);
+// Seller keys must agree with the existing seller module.
+for (const key of SELLER_COMM_EMAIL_EVENTS) {
+  assert.ok(isSharedSystemEmailEvent(key), `seller key ${key} present in shared set`);
+}
+assert.equal(isSharedSystemEmailEvent("nope"), false);
+assert.equal(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED, false);
+assertSharedSystemEmailNotSent();
+
+for (const event of SHARED_SYSTEM_EMAIL_EVENTS) {
+  const draft = prepareSharedSystemEmailEvent({
+    event,
+    locale: "pl",
+    tenantBrandKey: "  ",
+    recipientRef: " ref-1 ",
+    correlationId: "corr-1",
+  });
+  assert.equal(draft.deliveryAllowed, false);
+  assert.equal(draft.tenantBrandKey, "tenant");
+  assert.equal(draft.recipientRef, "ref-1");
+  assert.equal(draft.tracking.footerPath, "/product-of-aipify");
+  assert.deepEqual(draft.tracking.utm, {
+    utm_source: "aipify",
+    utm_medium: "email",
+    utm_campaign: event,
+  });
+  assert.equal(draft.idempotencyKey, `shared-system-email:${event}:corr-1:ref-1`);
+  // No PII in UTM: only the three fixed keys, none containing "@" or the recipient ref.
+  assert.deepEqual(Object.keys(draft.tracking.utm), ["utm_source", "utm_medium", "utm_campaign"]);
+  assert.doesNotMatch(JSON.stringify(draft.tracking), /@|ref-1|corr-1/);
+}
+
+console.log("shared-system-email-events.test.ts: ok");
