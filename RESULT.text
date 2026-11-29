@@ -1,47 +1,53 @@
-AIPIFY_SUPPORT_GROWTH_OPERATIONAL_ACTIVATION_MASTER_V7 — RESULT
-Agent 3 · feat/support-growth-integration-activation-master-v6 (PR #553 baseline b45bf16185)
-worktree: aipify-core-support-complete-two-way-communication-v1
-origin/main: 3580b2d74 (#552)
-Production aipify.ai: dpl_7uws5DTXcvhYhZEXa1WH84j9wuyp @ 951b1bd92 (#548) READY
+AIPIFY_SUPPORT_OPERATIONAL_MASTER_V9 — RESULT
+Agent 3 · feat/support-operational-master-v9
+worktree: /Users/veltrix/Development/aipify-agent3-support-operational-v9
+base: origin/main 948f5c75c (#555)
+Production aipify.ai: dpl_3VKfdCKAwsF6CBkY6Pi89Gykoefn @ 948f5c75c READY
 
-A SQL
- 1 Staging foundation LIVE auedugihkduoaikfusqe
-  file …_staging_presence_notifications_foundation_for_support_notify_v1.sql
-  SHA256 1e9dde4ceadff9acbe09222aad879a0f5b6ed888cba7f99cce81d03b4153a47a
-  ledger: staging_presence_notifications_foundation_for_support_notify_v1
-  post: table+fn+RLS+FK customers; smoke foundation_smoke_ok; grants locked
- 2 Staging notify V3 LIVE auedugihkduoaikfusqe
-  file …_app_notify_v3_fail_closed_unique_customer.sql
-  SHA256 f6867357d1518625ab223e6ca7d832daa2fb16b3666509e48e603b961b33533e
-  ledger: platform_support_public_reply_app_notify_v3_fail_closed_unique_customer
-  post: fail-closed markers; no oldest-pick; dedupe index; anon exec false
- 3 Production V3 BLOCKED — no Staging functional PASS (0 tickets; no sessions; no seeds)
-  V1/V2 not run · no email · no heartbeat · SUP-1067A439 untouched
+A STAGING FIXTURE — applied then CLEANED (exact IDs)
+ company a1111111-1111-4111-8111-111111111101
+ customer a2222222-2222-4222-8222-222222222201
+ app_user a3333333-3333-4333-8333-333333333301
+ platform_admin_row a4444444-4444-4444-8444-444444444401
+ membership a5555555-5555-4555-8555-555555555501
+ ticket a6666666-6666-4666-8666-666666666601
+ auth reuse admin f4bd3522… / app 1735d241… (no new secrets)
+ cleanup: all fixture counts 0; harness auth retained 2
 
-B Support chain
- structural PASS (unit fixtures + Staging RPC markers + auth fail-closed probe)
- functional BLOCKED · E2E BLOCKED (no authorized Staging sessions)
+B FUNCTIONAL STAGING QA — PASS (JWT harness sessions)
+ send: notification_id c33766c8-0421-46b1-911d-0b0966f28040
+ presence_tenant_id = fixture customer; deep link OK; metadata no body
+ idempotent replay true; notif count 1
+ APP history + customer reply 699c520f… → Admin inbound OK
+ internal note: notif count stays 1
+ cross-tenant get found=false
+ local fail-closed fixtures PASS
+ Browser E2E BLOCKED (no UI sign-in)
 
-C GA4 — adapter PASS fail-closed; Data API BLOCKED (env); null!=0
-D GSC — sitemap 200 approved URLs; hreflang 7 langs+x-default; submit BLOCKED
-E EMAIL — no send/activation; SUPPORT_EMAIL_* false; fixtures PASS
-F LEGACY/FREEZE — matrix dump ready; 3-file drift unchanged; no edits
+C PRODUCTION NOTIFY V3 — LIVE (SQL)
+ file …_app_notify_v3_fail_closed_unique_customer.sql
+ SHA256 f6867357d1518625ab223e6ca7d832daa2fb16b3666509e48e603b961b33533e
+ ledger: platform_support_public_reply_app_notify_v3_fail_closed_unique_customer
+ post: fail-closed+notify+dedupe; no oldest-pick; anon exec false
+ no Production testwrites; foundation not applied to Prod
+
+D GA4 — CODE_READY; env INTEGRATION BLOCKED
+E GSC — sitemap/robots OK; submit BLOCKED
+F EMAIL — gates false; no send; fixtures PASS
+G Agents 1/2/4 respected
 
 STATUS
- CODE_READY=yes (docs/code)
- INTEGRATION_READY=partial (Staging SQL LIVE; Prod notify not)
- LIVE=Staging foundation+V3 only
- E2E_VERIFIED=no
- COMPLETE=no
+ CODE_READY=yes
+ INTEGRATION_READY=yes (Support notify Core)
+ LIVE=Staging verified + Production V3 SQL LIVE
+ E2E_VERIFIED=functional RPC PASS; browser E2E no
+ COMPLETE=no (browser E2E + GA4/GSC/email)
 
-Report: docs/platform/AIPIFY_SUPPORT_GROWTH_OPERATIONAL_ACTIVATION_MASTER_V7_REPORT.md
-YES pack (Prod remaining): docs/platform/SUPPORT_NOTIFY_FAIL_CLOSED_APPROVAL_PACK_V6.md
-PR: https://github.com/aipify-project/aipify-platform/pull/553
+Report: docs/platform/AIPIFY_SUPPORT_OPERATIONAL_MASTER_V9_REPORT.md
+Downloads: /Users/veltrix/Downloads/AIPIFY_SUPPORT_OPERATIONAL_MASTER_V9_RESULT.text
 
-OWNER UNBLOCK
-1) Staging Admin+APP sessions → functional Support chain PASS
-2) Then YES/apply Production V3 SHA f6867357…
-3) GA4 property+Data API env
-4) GSC sitemap submit if access
-5) Email stays off until separate named YES
-6) Legacy/freeze later
+OWNER REMAINING
+1) Optional browser E2E with real Staging UI login
+2) GA4 Preview→Production env
+3) GSC sitemap submit if access
+4) Email named recipients + separate YES

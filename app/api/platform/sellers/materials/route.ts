@@ -23,8 +23,16 @@ export async function GET() {
 
     const data = (result.data ?? {}) as { materials?: unknown[] };
     const materials = Array.isArray(data.materials) ? data.materials : [];
+
+    // Additive overview — fail soft if mm_* RPC missing (non-Staging / pre-apply).
+    let overview: unknown = null;
+    const counts = await callCspRpc(supabase, "mm_admin_overview_counts", {
+      p_program_key: "aipify_partner_internal",
+    });
+    if (counts.ready) overview = counts.data;
+
     return NextResponse.json(
-      { found: true, backend_ready: true, rows: materials, materials },
+      { found: true, backend_ready: true, rows: materials, materials, overview },
       { headers: NO_STORE },
     );
   } catch {

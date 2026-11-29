@@ -345,7 +345,8 @@
     "sellersAudit": "Odchylenia i audyt",
     "sellersSettings": "Ustawienia sprzedawców",
     "analyticsOverview": "Analityka",
-    "publishAndVerify": "Publikacja i weryfikacja"
+    "publishAndVerify": "Publikacja i weryfikacja",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -3196,7 +3197,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Ścieżki klientów",
-      "overview": "Przegląd"
+      "overview": "Przegląd",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Analityka platformy",
@@ -4517,7 +4519,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Superadministratorzy",
       "platform_admins": "Administratorzy platformy",
-      "internal_teams": "Zespoły wewnętrzne"
+      "internal_teams": "Zespoły wewnętrzne",
+      "sellers_and_app_customers": "Sprzedawcy i klienci APP"
     },
     "statuses": {
       "draft": "Wersja robocza",
@@ -4571,6 +4574,21 @@
       "allAudiences": "Wszyscy odbiorcy",
       "allStatuses": "Wszystkie statusy",
       "apply": "Zastosuj filtry"
+    },
+    "accessDeniedTitle": "Brak dostępu",
+    "accessDeniedMessage": "Do otwarcia centrum ogłoszeń wymagany jest dostęp administratora platformy.",
+    "notProvisionedTitle": "Centrum ogłoszeń jest niedostępne w tym środowisku",
+    "notProvisionedMessage": "Brakuje tu tabel lub RPC Core dla ogłoszeń. Zastosuj zatwierdzoną migrację Phase 272 z osobnym YES przed użyciem centrum.",
+    "retry": "Spróbuj ponownie",
+    "emailChannelUnavailable": "Dostarczanie e-maili pozostaje wyłączone. Ogłoszenia w portalu można tylko przygotować i śledzić status.",
+    "confirmPublish": "Opublikować to ogłoszenie w portalu? To nie wysyła e-maila.",
+    "broadcastGroups": {
+      "label": "Grupa odbiorców",
+      "sellers": "Sprzedawcy",
+      "appCustomers": "Klienci APP",
+      "both": "Obie",
+      "bothUnavailable": "Obie grupy używają jednej audience Core z deduplikacją. E-mail pozostaje wyłączony.",
+      "mappedAudience": "Zapisana grupa odbiorców"
     }
   },
   "voiceOfCustomer": {
@@ -8642,7 +8660,7 @@
       "folderInbox": "Odebrane",
       "folderSent": "Wysłane",
       "folderArchive": "Archiwum",
-      "archiveBlocked": "Archiwum nie jest osobnym zapisanym stanem. Wiadomości pozostają w historii.",
+      "archiveBlocked": "Zarchiwizowane wątki sprzedawców pojawią się tutaj po przeniesieniu.",
       "auditFallback": "Zarejestrowane zdarzenie",
       "materialFilterAll": "Wszystkie",
       "materialFilterDraft": "Wersja robocza",
@@ -8716,7 +8734,19 @@
       "ratesFixedZero": "{amount} (skonfigurowane)",
       "ratesPercentOfNet": "{rate}% netto po rabacie (bez VAT)",
       "ratesEstimatedAmount": "szacunek {amount}",
-      "ratesExVatNote": "Ceny klienta i prowizje są bez VAT. Starsze stawki produktowe pozostają osobno i nigdy nie są automatyczną prowizją wariantu."
+      "ratesExVatNote": "Ceny klienta i prowizje są bez VAT. Starsze stawki produktowe pozostają osobno i nigdy nie są automatyczną prowizją wariantu.",
+      "folderTrash": "Usunięte",
+      "trashBlocked": "Usunięte wątki sprzedawców pojawią się tutaj. Przywróć w dowolnym momencie — historia drugiej strony nigdy nie jest trwale usuwana.",
+      "backToList": "Wróć do listy",
+      "foldersNav": "Foldery",
+      "bulkUnavailable": "Wybierz rozmowy do przeglądu. Użyj archiwum lub usuniętych na otwartym wątku.",
+      "moveToArchive": "Przenieś do archiwum",
+      "moveToTrash": "Przenieś do usuniętych",
+      "restoreToInbox": "Przywróć do skrzynki",
+      "folderActionOk": "Folder zaktualizowany.",
+      "folderActionError": "Nie udało się zaktualizować folderu. Spróbuj ponownie.",
+      "archiveEmpty": "Brak zarchiwizowanych wiadomości.",
+      "trashEmpty": "Brak usuniętych wiadomości."
     },
     "messages": {
       "title": "Komunikacja",
@@ -9352,7 +9382,7 @@
     },
     "seller": {
       "title": "Materiały marketingowe",
-      "subtitle": "Zatwierdzone banery, linki, pliki i szablony e-mail do pracy sprzedażowej."
+      "subtitle": "Gotowe materiały, których możesz użyć do promocji Aipify i naszych produktów."
     },
     "platformTabs": {
       "overview": "Przegląd",
@@ -9423,11 +9453,11 @@
     },
     "gates": {
       "writesOffTitle": "Publikowanie nieaktywne",
-      "writesOffBody": "Zapisywanie i publikowanie jest zamknięte do aktywacji writerów Marketing Materials.",
+      "writesOffBody": "Zapisywanie i publikowanie pozostają zamknięte, dopóki publikowanie materiałów marketingowych nie zostanie aktywowane w tym środowisku.",
       "storageOffTitle": "Przesyłanie plików nieaktywne",
-      "storageOffBody": "Prywatne przechowywanie jest zamknięte do osobnego Storage YES.",
+      "storageOffBody": "Prywatne przesyłanie plików pozostaje zamknięte, dopóki pamięć nie zostanie aktywowana w tym środowisku.",
       "backendOffTitle": "Usługa materiałów niegotowa",
-      "backendOffBody": "Materiały Core są niedostępne. Liczniki pozostają niedostępne."
+      "backendOffBody": "Materiały Core nie są jeszcze dostępne. Liczniki pozostają niedostępne."
     },
     "help": {
       "approvedTitle": "Zatwierdzone materiały od Aipify",
@@ -9449,6 +9479,76 @@
       "withdrawn": "Wycofany"
     },
     "featured": "Wyróżniony",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marketing",
+      "selectProduct": "Wybierz produkt",
+      "moreLanguages": "Więcej języków",
+      "availableFormats": "Dostępne formaty",
+      "shareBannerTitle": "Udostępnij baner na swojej stronie",
+      "personalSalesLink": "Twój osobisty link sprzedażowy",
+      "htmlCodeReady": "Kod HTML (gotowy do użycia)",
+      "referralInserted": "Twój osobisty link sprzedażowy jest wstawiany automatycznie",
+      "copyHtml": "Kopiuj kod HTML",
+      "downloadBanner": "Pobierz baner",
+      "embedDisabledTitle": "Osadzanie obrazu na stronie nieaktywne",
+      "embedDisabledBody": "Skopiuj osobisty link sprzedażowy i pobierz baner. Trwałe osadzanie obrazu pozostaje zamknięte do zatwierdzenia publicznej dostawy.",
+      "copied": "Skopiowano",
+      "dimensionMismatch": "Wymiary obrazu nie pasują do wybranego formatu. Oryginał jest zachowany — bez automatycznego kadrowania.",
+      "languageNeutral": "Neutralny językowo",
+      "preferredLanguageMissing": "Brak opublikowanego materiału w języku interfejsu — wybierz inny język poniżej.",
+      "designSuggestions": "Propozycje designu",
+      "linkOnlyHtmlHint": "HTML zawiera Twój osobisty link sprzedażowy. Osadzanie obrazu aktywuje się po zatwierdzeniu publicznej dostawy."
+    },
+    "formats": {
+      "webRecommended": "Zalecane do sieci",
+      "squareSocial": "Kwadrat (media społecznościowe)",
+      "portraitFeed": "Portret (feed)",
+      "storiesReels": "Stories / Reels (mobil)",
+      "widescreenPresentation": "Widescreen (prezentacja)",
+      "wideHeader": "Szeroki nagłówek",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Średni prostokąt",
+      "halfPage": "Pół strony",
+      "custom": "Rozmiar niestandardowy"
+    },
+    "fields": {
+      "title": "Tytuł",
+      "description": "Opis",
+      "product": "Produkt",
+      "category": "Kategoria",
+      "audience": "Grupa docelowa",
+      "language": "Język",
+      "url": "URL",
+      "subject": "Temat",
+      "content": "Treść",
+      "materialKey": "Klucz materiału"
+    },
+    "settings": {
+      "publishing": "Publikowanie",
+      "fileUpload": "Przesyłanie plików",
+      "publicEmbed": "Osadzanie obrazu na stronie",
+      "enterprisePrograms": "Programy sprzedaży dla firm",
+      "signedUrlLifetime": "Czas życia podpisanego pobierania",
+      "maxUploadSize": "Maksymalny rozmiar przesyłania",
+      "materialLanguages": "Dostępne języki materiałów",
+      "privateStorage": "Prywatne przechowywanie",
+      "on": "Włączone",
+      "off": "Wyłączone"
+    }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
   }
 }

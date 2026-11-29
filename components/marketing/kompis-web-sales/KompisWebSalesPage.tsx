@@ -627,7 +627,7 @@ export default function KompisWebSalesPage({
                 <Link
                   href={labels.hrefs.becomeSeller}
                   className="kompis-web-sales-primary"
-                  {...marketingDataAttr("cta_click", "kompis_web_sales_become_seller")}
+                  {...marketingDataAttr("cta_click", "kompis_web_sales_growth_partners_apply")}
                 >
                   {labels.growthPartners.cta}
                 </Link>
@@ -637,6 +637,18 @@ export default function KompisWebSalesPage({
                   {...marketingDataAttr("cta_click", "kompis_web_sales_growth_partners_info")}
                 >
                   {labels.growthPartners.learnMore}
+                </Link>
+              </div>
+              <p className="kompis-web-sales-note" style={{ marginTop: 16 }}>
+                {labels.growthPartners.certifiedPartnerNote}
+              </p>
+              <div className="kompis-web-sales-cta-row" style={{ marginTop: 12 }}>
+                <Link
+                  href={labels.hrefs.certifiedSalesPartner}
+                  className="kompis-web-sales-cta-quiet"
+                  {...marketingDataAttr("cta_click", "kompis_web_sales_certified_sales_partner")}
+                >
+                  {labels.growthPartners.certifiedPartnerCta}
                 </Link>
               </div>
             </div>

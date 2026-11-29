@@ -4,6 +4,8 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSection, recordValues } from "@/lib/marketing/parse-marketing";
 
+const TERMS_CANONICAL = "https://aipify.ai/terms";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await loadKompisWebSalesRouteContext();
   const dict = await getDictionary(locale, ["marketing"]);
@@ -14,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta.termsTitle ?? termsPage.title,
     description: termsPage.updated ?? meta.termsTitle ?? termsPage.title,
     robots: { index: true, follow: true },
-    alternates: { canonical: "https://aipify.ai/terms" },
+    alternates: { canonical: TERMS_CANONICAL },
   };
 }
 

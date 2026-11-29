@@ -4,6 +4,8 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSection, recordValues } from "@/lib/marketing/parse-marketing";
 
+const PRIVACY_CANONICAL = "https://aipify.ai/privacy";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await loadKompisWebSalesRouteContext();
   const dict = await getDictionary(locale, ["marketing"]);
@@ -13,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta.privacyTitle,
     description: meta.privacyDescription,
     robots: { index: true, follow: true },
-    alternates: { canonical: "https://aipify.ai/privacy" },
+    alternates: { canonical: PRIVACY_CANONICAL },
   };
 }
 

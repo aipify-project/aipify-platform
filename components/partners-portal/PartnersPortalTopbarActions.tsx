@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Bell, Headset, MessageSquare, Settings2, UserRound } from "lucide-react";
 import { AppLanguageSelector } from "@/components/app/AppLanguageSelector";
 import { TopbarShareFeedbackButton } from "@/components/app/voice-of-the-customer/TopbarShareFeedbackButton";
@@ -13,8 +13,16 @@ import {
   mapPartnersHrefToAppHost,
   SALES_PARTNER_PHASE_C_SHARED_SURFACES,
 } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
-import { PARTNER_MESSAGE_UNREAD_BADGE } from "@/lib/sales-partner-app-migration/messaging-performance";
+import {
+  PARTNER_MESSAGE_UNREAD_BADGE,
+  PARTNER_MESSAGES_UNREAD_COUNT_API_PATH,
+} from "@/lib/sales-partner-app-migration/messaging-performance";
 import { SALES_PARTNER_SHARED_APP_SURFACES } from "@/lib/sales-partner-app-migration/shared-surfaces-complete";
+import {
+  parsePartnerMessageUnreadDto,
+  partnerMessageUnreadBadgeCount,
+} from "@/lib/certified-sales-partner/partner-message-unread";
+import { subscribeCspUnreadInvalidate } from "@/lib/certified-sales-partner/unread-invalidate";
 import { PARTNER_FEEDBACK_POLICY_ARTICLE_PATH } from "@/lib/voice-of-the-customer/constants";
 
 const ICON_LINK =
@@ -31,13 +39,55 @@ type Props = {
  * Seller-portal topbar — language, feedback, messages link, shared APP notifications, profile.
  *
  * Partner message lists are NEVER fetched here (Messaging Performance V1).
- * Unread badge deferred until a lightweight count RPC ships — never invent 0.
+ * Unread badge uses lightweight count API only — never invent 0 on unavailable.
  */
 export function PartnersPortalTopbarActions({ locale, labels, avatarUrl = null }: Props) {
   const pathname = usePathname() || "/partners";
   const [menuOpen, setMenuOpen] = useState(false);
+  /** null = unavailable / not yet proven; number includes 0 when Core answered. */
+  const [unreadCount, setUnreadCount] = useState<number | null>(null);
   const menuId = useId();
   const menuRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const refreshUnread = useCallback(async () => {
+    if (PARTNER_MESSAGE_UNREAD_BADGE.status !== "live_count_rpc") {
+      setUnreadCount(null);
+      return;
+    }
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      const res = await fetch(PARTNER_MESSAGES_UNREAD_COUNT_API_PATH, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      const raw = await res.json().catch(() => null);
+      const dto = parsePartnerMessageUnreadDto(raw);
+      const badge = partnerMessageUnreadBadgeCount(dto);
+      // Unavailable → no badge (null). Proven 0 → no red badge. Proven >0 → red count.
+      setUnreadCount(badge);
+    } catch {
+      if (!controller.signal.aborted) setUnreadCount(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshUnread();
+    const unsub = subscribeCspUnreadInvalidate((detail) => {
+      if (detail.partner !== false) void refreshUnread();
+    });
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void refreshUnread();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      abortRef.current?.abort();
+      unsub();
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [refreshUnread]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -67,6 +117,7 @@ export function PartnersPortalTopbarActions({ locale, labels, avatarUrl = null }
     pathname.includes("/account/messages") || pathname.includes("/sales-partner/messages");
   const notificationsActive =
     pathname === "/app/notifications" || pathname.startsWith("/app/notifications/");
+  const showUnreadBadge = typeof unreadCount === "number" && unreadCount > 0;
 
   return (
     <>
@@ -85,7 +136,9 @@ export function PartnersPortalTopbarActions({ locale, labels, avatarUrl = null }
 
       <Link
         href={messagesHref}
-        aria-label={labels.messages}
+        aria-label={
+          showUnreadBadge ? `${labels.messages} (${unreadCount})` : labels.messages
+        }
         aria-current={messagesActive ? "page" : undefined}
         title={labels.messages}
         className={`${ICON_LINK} ${
@@ -93,9 +146,13 @@ export function PartnersPortalTopbarActions({ locale, labels, avatarUrl = null }
         }`}
       >
         <MessageSquare className="h-[22px] w-[22px]" aria-hidden />
-        {PARTNER_MESSAGE_UNREAD_BADGE.status === "live_count_rpc" ? (
-          // Count RPC not shipped — reserved for future badge render.
-          null
+        {showUnreadBadge ? (
+          <span
+            className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[0.65rem] font-bold leading-none text-white"
+            aria-hidden
+          >
+            {unreadCount > 99 ? "99+" : unreadCount}
+          </span>
         ) : null}
       </Link>
 

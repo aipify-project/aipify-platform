@@ -1,9 +1,12 @@
 /**
- * Appearance Core writer activation — Staging-isolated only.
+ * Appearance Core writer activation — Staging + Production-scoped paths.
  * Feature owner: CUSTOMER APP.
  *
- * Never enable a global true that can hit Production. Production stays fail-closed
- * until a separate exact Production YES flips a Production-scoped env (not done in V7).
+ * WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE remains false forever as a hard global kill-switch.
+ * Production YES (Bedrift Enterprise Complete V1): require BOTH
+ *   AIPIFY_CORE_ENV=production AND WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=production
+ *   on a verified Production target (VERCEL_ENV=production).
+ * Staging never uses production activation; Production never uses staging activation.
  */
 
 export const WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE = false;
@@ -22,12 +25,25 @@ export const WEBSITE_KOMPIS_APPEARANCE_SQL_CANDIDATE = {
   productionProjectRef: "qbcqoixhrvhnuwphefvw",
   stagingLedgerSchema: "20261128222557_website_kompis_appearance_settings_v1",
   stagingLedgerGrants: "20261128222606_website_kompis_appearance_settings_grants_v1",
-  applyBlockedUntilOwnerYes: true,
+  productionLedgerSchema: "20261128230151_website_kompis_appearance_settings_v1",
+  productionLedgerGrants: "20261128230204_website_kompis_appearance_settings_grants_v1",
+  productionSchemaApplied: true,
+  productionGrantsApplied: true,
+  applyBlockedUntilOwnerYes: false,
+  /** Code path ready; runtime still requires Production env pair (not Staging reuse). */
+  productionWriterBlockedUntilOwnerYes: false,
+  productionWriterRequiresEnv: {
+    AIPIFY_CORE_ENV: "production",
+    WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION: "production",
+    VERCEL_ENV: "production",
+  },
 } as const;
 
 export type AppearanceWriterGateReason =
   | "not_activated"
   | "production_closed"
+  | "production_activation_required"
+  | "production_live"
   | "staging_live"
   | "staging_activation_required";
 
@@ -39,12 +55,13 @@ function readEnv(
 }
 
 /**
- * Writer is live only when ALL hold:
- * - Not Production (VERCEL_ENV / AIPIFY_CORE_ENV / NODE_ENV production)
- * - AIPIFY_CORE_ENV=staging (explicit)
- * - WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=staging
+ * Writer is live only when an env-scoped path matches:
+ * - Staging: AIPIFY_CORE_ENV=staging AND WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=staging
+ *   (never when VERCEL_ENV/core is production)
+ * - Production: AIPIFY_CORE_ENV=production AND WEBSITE_KOMPIS_APPEARANCE_WRITER_ACTIVATION=production
+ *   AND VERCEL_ENV=production
  *
- * WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE remains false forever as a hard global kill-switch.
+ * Global WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE=true is forbidden (always not_activated).
  */
 export function resolveWebsiteKompisAppearanceWriterGate(
   env: Record<string, string | undefined> = process.env,
@@ -59,11 +76,22 @@ export function resolveWebsiteKompisAppearanceWriterGate(
   const environment = coreEnv || vercelEnv;
 
   if (WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE) {
-    // Hard deny: global true is forbidden; treat as not activated.
     return { writerLive: false, reason: "not_activated", environment };
   }
 
+  // Production-scoped activation (owner YES) — cannot reuse Staging activation value.
+  if (
+    coreEnv === "production" &&
+    activation === "production" &&
+    vercelEnv === "production"
+  ) {
+    return { writerLive: true, reason: "production_live", environment };
+  }
+
   if (vercelEnv === "production" || coreEnv === "production") {
+    if (coreEnv === "production" && activation !== "production") {
+      return { writerLive: false, reason: "production_activation_required", environment };
+    }
     return { writerLive: false, reason: "production_closed", environment };
   }
 

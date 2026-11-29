@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Inbox, MessageSquare, PauseCircle, Send } from "lucide-react";
+import { Archive, ArrowLeft, Inbox, MessageSquare, PauseCircle, Send, Trash2 } from "lucide-react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyShellClasses } from "@/lib/design/light-enterprise-theme";
 import type { PartnersPortalMessagesLabels } from "@/lib/partners-portal/shell-labels";
@@ -33,7 +33,7 @@ type MessageRow = {
 };
 
 type Phase = "loading" | "ready" | "empty" | "gated" | "error";
-type Folder = "inbox" | "sent";
+type Folder = "inbox" | "sent" | "archive" | "trash";
 
 type Conversation = {
   threadId: string;
@@ -75,7 +75,8 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
   const pollPrimedRef = useRef(false);
   const dateOptions = { locale, emptyFallback: "—", invalidFallback: "—" };
 
-  const load = useCallback(async (opts?: { silent?: boolean }) => {
+  const load = useCallback(async (opts?: { silent?: boolean; folderOverride?: Folder }) => {
+    const activeFolder = opts?.folderOverride ?? folder;
     if (!opts?.silent) setPhase("loading");
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -83,7 +84,8 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
     const seq = ++loadSeqRef.current;
     const timeout = window.setTimeout(() => controller.abort(), CSP_MESSAGES_CLIENT_FETCH_TIMEOUT_MS);
     try {
-      const res = await fetch("/api/certified-sales-partner/messages?limit=50", {
+      const qs = new URLSearchParams({ limit: "50", folder: activeFolder });
+      const res = await fetch(`/api/certified-sales-partner/messages?${qs.toString()}`, {
         cache: "no-store",
         signal: controller.signal,
       });
@@ -134,7 +136,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
     } finally {
       window.clearTimeout(timeout);
     }
-  }, []);
+  }, [folder]);
 
   const pollMessages = useCallback(async () => {
     const silent = pollPrimedRef.current;
@@ -151,6 +153,10 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
     runImmediately: true,
     execute: pollMessages,
   });
+
+  useEffect(() => {
+    void load();
+  }, [folder, load]);
 
   useEffect(() => {
     return () => {
@@ -180,11 +186,15 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
       }
     }
     return [...grouped.values()]
-      .filter((conversation) =>
-        folder === "inbox"
-          ? conversation.rows.some((row) => row.direction === "admin_to_partner")
-          : conversation.rows.some((row) => row.direction === "partner_to_admin"),
-      )
+      .filter((conversation) => {
+        if (folder === "inbox") {
+          return conversation.rows.some((row) => row.direction === "admin_to_partner");
+        }
+        if (folder === "sent") {
+          return conversation.rows.some((row) => row.direction === "partner_to_admin");
+        }
+        return true;
+      })
       .filter((conversation) => {
         const q = query.trim().toLowerCase();
         if (!q) return true;
@@ -258,6 +268,36 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
     setMobileThread(true);
   }
 
+  const [folderBusy, setFolderBusy] = useState(false);
+
+  async function moveFolder(messageIds: string[], nextFolder: Folder, restore = false) {
+    const ids = messageIds.filter(Boolean).slice(0, 100);
+    if (ids.length === 0 || folderBusy) return;
+    setFolderBusy(true);
+    setSendNotice(null);
+    try {
+      const res = await fetch("/api/certified-sales-partner/messages/folder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message_ids: ids, folder: nextFolder, restore }),
+      });
+      const body = (await res.json().catch(() => null)) as { found?: boolean } | null;
+      if (!res.ok || body?.found === false) {
+        setSendNotice(labels.folderActionError);
+        return;
+      }
+      setSendNotice(labels.folderActionOk);
+      invalidateCspUnreadBadges({ partner: true, platform: false });
+      setSelectedThreadId(null);
+      setMobileThread(false);
+      await load({ silent: true });
+    } catch {
+      setSendNotice(labels.folderActionError);
+    } finally {
+      setFolderBusy(false);
+    }
+  }
+
   async function sendReply() {
     const text = reply.trim();
     if (!text || sending) return;
@@ -285,7 +325,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
       setSendNotice(labels.sendOk);
       // Prefer Sent so the seller sees their own reply immediately without manual reload.
       setFolder("sent");
-      await load({ silent: true });
+      await load({ silent: true, folderOverride: "sent" });
       if (selected?.threadId) setSelectedThreadId(selected.threadId);
     } catch {
       setSendNotice(labels.sendError);
@@ -360,11 +400,22 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
             activeId={folder}
             onChange={(id) => {
               setFolder(id as Folder);
+              setSelectedThreadId(null);
               setMobileThread(false);
             }}
             items={[
               { id: "inbox", label: labels.tabInbox, icon: <Inbox className="h-4 w-4" aria-hidden /> },
               { id: "sent", label: labels.tabSent, icon: <Send className="h-4 w-4" aria-hidden /> },
+              {
+                id: "archive",
+                label: labels.tabArchive,
+                icon: <Archive className="h-4 w-4" aria-hidden />,
+              },
+              {
+                id: "trash",
+                label: labels.tabTrash,
+                icon: <Trash2 className="h-4 w-4" aria-hidden />,
+              },
             ]}
           />
 
@@ -386,7 +437,13 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
             >
               <ul className="divide-y divide-[#E8E4F2]" role="listbox" aria-label={labels.tabInbox}>
                 {conversations.length === 0 ? (
-                  <li className="p-5 text-sm text-[#64748B]">{labels.emptyBody}</li>
+                  <li className="p-5 text-sm text-[#64748B]">
+                    {folder === "archive"
+                      ? labels.archiveEmpty || labels.archiveBlocked
+                      : folder === "trash"
+                        ? labels.trashEmpty || labels.trashBlocked
+                        : labels.emptyBody}
+                  </li>
                 ) : (
                   conversations.map((conversation) => {
                     const m = conversation.latest;
@@ -455,6 +512,53 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
                     <h2 className="text-lg font-semibold text-[#1E293B]">
                       {selected.latest.subject || labels.fromAdmin}
                     </h2>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {folder === "archive" || folder === "trash" ? (
+                        <button
+                          type="button"
+                          disabled={folderBusy}
+                          onClick={() =>
+                            void moveFolder(
+                              selected.rows.map((row) => row.id),
+                              "inbox",
+                              true,
+                            )
+                          }
+                          className="rounded-lg border border-[#E8E4F2] px-3 py-1.5 text-xs font-semibold text-[#1E293B] disabled:opacity-50"
+                        >
+                          {labels.restoreToInbox}
+                        </button>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            disabled={folderBusy}
+                            onClick={() =>
+                              void moveFolder(
+                                selected.rows.map((row) => row.id),
+                                "archive",
+                              )
+                            }
+                            className="rounded-lg border border-[#E8E4F2] px-3 py-1.5 text-xs font-semibold text-[#1E293B] disabled:opacity-50"
+                          >
+                            {labels.moveToArchive}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={folderBusy}
+                            onClick={() =>
+                              void moveFolder(
+                                selected.rows.map((row) => row.id),
+                                "trash",
+                              )
+                            }
+                            className="rounded-lg border border-[#E8E4F2] px-3 py-1.5 text-xs font-semibold text-[#1E293B] disabled:opacity-50"
+                          >
+                            {labels.moveToTrash}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
                   <ul className="flex-1 space-y-3 overflow-y-auto">
                     {threadMessages.map((m) => {
@@ -494,7 +598,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
                     })}
                   </ul>
 
-                  {showComposer ? (
+                  {showComposer && folder !== "archive" && folder !== "trash" ? (
                     <div className="space-y-3 border-t border-[#E8E4F2] pt-4">
                       <h3 className="text-sm font-semibold text-aipify-text">{labels.replyTitle}</h3>
                       <label className="block text-sm">
@@ -536,7 +640,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
         </div>
       ) : null}
 
-      {showComposer && (phase === "empty" || !selected) ? (
+      {showComposer && folder !== "archive" && folder !== "trash" && (phase === "empty" || !selected) ? (
         <section className={`${AipifyShellClasses.surfaceCard} space-y-3 p-5`}>
           <h2 className="text-base font-semibold text-aipify-text">{labels.replyTitle}</h2>
           <label className="block text-sm">

@@ -1,12 +1,15 @@
+import { EmployeeKnowledgeAdminPanel } from "@/components/app/settings/EmployeeKnowledgeAdminPanel";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
-import { AppIconActionCard } from "@/components/app/design";
-import { HubFeatureIcon } from "@/components/app/hubs/HubFeatureIcon";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { hubCommon, hubT } from "@/lib/app-portal/hubs/hub-copy";
 import {
   formatHubContextLine,
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
+import {
+  formatCountRead,
+  loadBedriftOperationalSummary,
+} from "@/lib/commercial-packages/load-bedrift-operational-summary";
 import { buildEmployeeKnowledgeLabels } from "@/lib/employee-knowledge-engine";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -14,7 +17,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 /**
  * Internal Bedrift knowledge hub.
- * Distinct from Website Kompis public FAQ — deep-links to employee knowledge admin.
+ * Embeds Employee Knowledge Engine — distinct from Website Kompis public FAQ.
  */
 export default async function KompisBedriftKnowledgePage() {
   const locale = await getLocale();
@@ -24,9 +27,17 @@ export default async function KompisBedriftKnowledgePage() {
   ]);
   const t = createTranslator(dict);
   const common = hubCommon(t);
-  const ctx = await resolveHubWorkspaceContext();
+  const [ctx, summary] = await Promise.all([
+    resolveHubWorkspaceContext(),
+    loadBedriftOperationalSummary(),
+  ]);
   const eke = buildEmployeeKnowledgeLabels(t);
-  const workspaceHref = "/app/settings/employee-knowledge";
+  const unavailable = hubT(t, "bedrift.activityUnavailable");
+  const countLine = [
+    formatCountRead(summary.knowledgeItems, hubT(t, "bedrift.activityKnowledge"), unavailable),
+    formatCountRead(summary.knowledgePending, hubT(t, "bedrift.activityPending"), unavailable),
+    formatCountRead(summary.knowledgeGaps, hubT(t, "bedrift.activityGaps"), unavailable),
+  ].join(" · ");
 
   return (
     <AppHubShell
@@ -47,46 +58,12 @@ export default async function KompisBedriftKnowledgePage() {
         label: hubT(t, "bedrift.knowledgeBoundaryStatus"),
         tone: "slate",
       }}
-      primaryAction={{
-        label: hubT(t, "bedrift.openInternalKnowledge"),
-        href: workspaceHref,
-      }}
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <AppIconActionCard
-          href={workspaceHref}
-          title={eke.workspace.createFaq}
-          description={hubT(t, "bedrift.knowledgeWorkspaceHint")}
-          tone="purple"
-          icon={<HubFeatureIcon kind="faq" />}
-        />
-        <AppIconActionCard
-          href={workspaceHref}
-          title={eke.workspace.articles}
-          description={eke.workspace.emptyArticlesBody}
-          tone="blue"
-          icon={<HubFeatureIcon kind="document" />}
-        />
-        <AppIconActionCard
-          href={workspaceHref}
-          title={eke.workspace.pendingReview}
-          description={eke.youControl}
-          tone="amber"
-          icon={<HubFeatureIcon kind="qa" />}
-        />
-        <AppIconActionCard
-          href={workspaceHref}
-          title={eke.workspace.gaps}
-          description={eke.sections.gaps}
-          tone="slate"
-          icon={<HubFeatureIcon kind="messages" />}
-        />
-      </div>
-      <p className="text-sm text-aipify-text-secondary">{hubT(t, "bedrift.knowledgePublicSeparation")}</p>
-      <p className="rounded-2xl border border-amber-200 bg-amber-50/60 px-5 py-4 text-sm text-[var(--app-text,#202336)]">
-        <span className="font-semibold">{eke.workspace.multilingualGapTitle}. </span>
-        {eke.workspace.multilingualGapBody}
+      <p className="mb-4 text-sm text-[var(--app-text-muted)]">{countLine}</p>
+      <p className="mb-6 text-sm text-aipify-text-secondary">
+        {hubT(t, "bedrift.knowledgePublicSeparation")}
       </p>
+      <EmployeeKnowledgeAdminPanel labels={eke} embedded />
     </AppHubShell>
   );
 }

@@ -345,7 +345,8 @@
     "sellersAudit": "Exceptions & audit",
     "sellersSettings": "Seller settings",
     "analyticsOverview": "Analytics",
-    "publishAndVerify": "Publishing & verification"
+    "publishAndVerify": "Publishing & verification",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "executive": {
     "title": "Executive Center",
@@ -3196,7 +3197,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Customer Journeys",
-      "overview": "Overview"
+      "overview": "Overview",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Platform analytics",
@@ -4517,7 +4519,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Platform Admins",
-      "internal_teams": "Internal teams"
+      "internal_teams": "Internal teams",
+      "sellers_and_app_customers": "Sellers and APP customers"
     },
     "statuses": {
       "draft": "Draft",
@@ -4571,6 +4574,21 @@
       "allAudiences": "All audiences",
       "allStatuses": "All statuses",
       "apply": "Apply filters"
+    },
+    "accessDeniedTitle": "Access denied",
+    "accessDeniedMessage": "Platform administrator access is required to open the announcement center.",
+    "notProvisionedTitle": "Announcement Center is not available in this environment",
+    "notProvisionedMessage": "Core announcement tables or RPCs are missing here. Apply the approved Phase 272 migration with a separate YES before using this center.",
+    "retry": "Try again",
+    "emailChannelUnavailable": "Email delivery stays off. Portal announcements can be drafted and status-tracked only.",
+    "confirmPublish": "Publish this announcement in the portal? This does not send email.",
+    "broadcastGroups": {
+      "label": "Recipient group",
+      "sellers": "Sellers",
+      "appCustomers": "APP customers",
+      "both": "Both",
+      "bothUnavailable": "Both uses one Core audience with recipient dedupe. Email delivery stays off.",
+      "mappedAudience": "Stored audience"
     }
   },
   "voiceOfCustomer": {
@@ -8642,7 +8660,7 @@
       "folderInbox": "Inbox",
       "folderSent": "Sent",
       "folderArchive": "Archive",
-      "archiveBlocked": "Archive is not a separate stored state. Messages stay in the history.",
+      "archiveBlocked": "Archived seller threads appear here after you move them.",
       "directionAdminToPartner": "From Aipify to seller",
       "directionPartnerToAdmin": "From seller to Aipify",
       "deliveryStatus": {
@@ -8716,7 +8734,19 @@
       "ratesFixedZero": "{amount} (configured)",
       "ratesPercentOfNet": "{rate}% of net after discount (ex VAT)",
       "ratesEstimatedAmount": "estimate {amount}",
-      "ratesExVatNote": "Customer prices and commissions are exclusive of VAT. Legacy product-level rates stay separate and are never used as automatic variant commission."
+      "ratesExVatNote": "Customer prices and commissions are exclusive of VAT. Legacy product-level rates stay separate and are never used as automatic variant commission.",
+      "folderTrash": "Deleted",
+      "trashBlocked": "Deleted seller threads appear here. Restore anytime — counterpart history is never hard-deleted.",
+      "backToList": "Back to list",
+      "foldersNav": "Folders",
+      "bulkUnavailable": "Select conversations to review. Use archive or deleted actions on an open thread.",
+      "moveToArchive": "Move to archive",
+      "moveToTrash": "Move to deleted",
+      "restoreToInbox": "Restore to inbox",
+      "folderActionOk": "Folder updated.",
+      "folderActionError": "Could not update folder. Try again.",
+      "archiveEmpty": "No archived messages.",
+      "trashEmpty": "No deleted messages."
     },
     "messages": {
       "title": "Communication",
@@ -9358,7 +9388,7 @@
     },
     "seller": {
       "title": "Marketing materials",
-      "subtitle": "Approved banners, links, files, and email templates for sales work."
+      "subtitle": "Ready-made materials you can use to market Aipify and our products."
     },
     "platformTabs": {
       "overview": "Overview",
@@ -9429,9 +9459,9 @@
     },
     "gates": {
       "writesOffTitle": "Publishing not activated",
-      "writesOffBody": "Draft save and publish stay closed until the owner activates Marketing Materials writers.",
+      "writesOffBody": "Draft save and publish stay closed until Marketing Materials publishing is activated for this environment.",
       "storageOffTitle": "File upload not activated",
-      "storageOffBody": "Private storage upload stays closed until a separate Storage YES is approved.",
+      "storageOffBody": "Private file upload stays closed until storage is activated for this environment.",
       "backendOffTitle": "Materials service not ready",
       "backendOffBody": "Core materials are not available yet. Counts stay unavailable."
     },
@@ -9455,6 +9485,76 @@
       "withdrawn": "Withdrawn"
     },
     "featured": "Featured",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marketing",
+      "selectProduct": "Select product",
+      "moreLanguages": "More languages",
+      "availableFormats": "Available formats",
+      "shareBannerTitle": "Share this banner on your website",
+      "personalSalesLink": "Your personal sales link",
+      "htmlCodeReady": "HTML code (ready to use)",
+      "referralInserted": "Your personal sales link is inserted automatically",
+      "copyHtml": "Copy HTML code",
+      "downloadBanner": "Download banner",
+      "embedDisabledTitle": "Website image embed not activated",
+      "embedDisabledBody": "Copy your personal sales link and download the banner. Permanent website image embed stays closed until a public delivery path is approved.",
+      "copied": "Copied",
+      "dimensionMismatch": "Image dimensions do not match the selected format. The original is preserved — no automatic crop.",
+      "languageNeutral": "Language neutral",
+      "preferredLanguageMissing": "No published material in your interface language — choose another language below.",
+      "designSuggestions": "Design suggestions",
+      "linkOnlyHtmlHint": "HTML includes your personal sales link. Image embed activates after public delivery is approved."
+    },
+    "formats": {
+      "webRecommended": "Recommended for web",
+      "squareSocial": "Square (social media)",
+      "portraitFeed": "Portrait (feed)",
+      "storiesReels": "Stories / Reels (mobile)",
+      "widescreenPresentation": "Widescreen (presentation)",
+      "wideHeader": "Wide header",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Medium rectangle",
+      "halfPage": "Half page",
+      "custom": "Custom size"
+    },
+    "fields": {
+      "title": "Title",
+      "description": "Description",
+      "product": "Product",
+      "category": "Category",
+      "audience": "Audience",
+      "language": "Language",
+      "url": "URL",
+      "subject": "Subject",
+      "content": "Content",
+      "materialKey": "Material key"
+    },
+    "settings": {
+      "publishing": "Publishing",
+      "fileUpload": "File upload",
+      "publicEmbed": "Website image embed",
+      "enterprisePrograms": "Enterprise sales programs",
+      "signedUrlLifetime": "Signed download lifetime",
+      "maxUploadSize": "Maximum upload size",
+      "materialLanguages": "Material languages available",
+      "privateStorage": "Private storage",
+      "on": "On",
+      "off": "Off"
+    }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
   }
 }

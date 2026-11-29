@@ -1,0 +1,32 @@
+/**
+ * Agent 1 coordination — Design Pack commerce / license (Agent 2 does not own checkout).
+ * Feature owner: CUSTOMER APP presentation · Agent 1: catalog price, Stripe, entitlement DTO.
+ */
+
+import { DESIGN_PACK_PRODUCT, DESIGN_PACK_PRODUCT_KEY } from "./product";
+import { KOMPIS_DESIGN_STUDIO_CAPABILITY_KEY } from "./themes";
+
+/** Exact handoff for Agent 1 — no price seed from Agent 2. */
+export const DESIGN_PACK_AGENT1_CONTRACT = {
+  productKey: DESIGN_PACK_PRODUCT_KEY,
+  capabilityKey: KOMPIS_DESIGN_STUDIO_CAPABILITY_KEY,
+  surfaces: DESIGN_PACK_PRODUCT.products,
+  catalogCategory: DESIGN_PACK_PRODUCT.catalogCategory,
+  learnMoreHref: DESIGN_PACK_PRODUCT.learnMoreHref,
+  purchaseCtaAllowed: DESIGN_PACK_PRODUCT.purchaseCtaAllowed,
+  priceHardcoded: false,
+  proposedPriceNote: DESIGN_PACK_PRODUCT.proposedPriceNote,
+  requiredFromAgent1: [
+    "Catalog product row for design_pack (no invented price)",
+    "Stripe price binding only after owner-approved amount",
+    "Entitlement DTO includes design_pack when paid",
+    "loadSubscriptionProductReads / APP catalog marks entitlementActive",
+    "purchaseCtaAllowed remains false until live checkout YES",
+  ],
+  forbiddenFromAgent2: [
+    "Stripe price create",
+    "Hardcoded 249 NOK in UI",
+    "Manual license activation",
+    "Checkout CTA while purchaseCtaAllowed=false",
+  ],
+} as const;

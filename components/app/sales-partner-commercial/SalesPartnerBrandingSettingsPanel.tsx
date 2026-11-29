@@ -1,0 +1,241 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import {
+  defaultSalesPartnerWhiteLabel,
+  validateSalesPartnerWhiteLabel,
+} from "@/lib/sales-partner-commercial-product";
+import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+
+type Props = {
+  labels: SalesPartnerCommercialLabels;
+};
+
+export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
+  const defaults = useMemo(() => defaultSalesPartnerWhiteLabel(), []);
+  const [loading, setLoading] = useState(true);
+  const [companyName, setCompanyName] = useState(defaults.companyName);
+  const [programName, setProgramName] = useState(defaults.programName);
+  const [primaryColor, setPrimaryColor] = useState(defaults.primaryColor);
+  const [secondaryColor, setSecondaryColor] = useState(defaults.secondaryColor);
+  const [websiteUrl, setWebsiteUrl] = useState("");
+  const [supportContact, setSupportContact] = useState("");
+  const [replyToEmail, setReplyToEmail] = useState("");
+  const [termsUrl, setTermsUrl] = useState("");
+  const [privacyUrl, setPrivacyUrl] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
+  const [persisted, setPersisted] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/app/sales-partner/branding", { credentials: "same-origin" });
+        const data = (await res.json().catch(() => null)) as {
+          branding?: {
+            companyName?: string;
+            programName?: string;
+            primaryColor?: string;
+            secondaryColor?: string;
+            websiteUrl?: string | null;
+            supportContact?: string | null;
+            replyToEmail?: string | null;
+            termsUrl?: string | null;
+            privacyUrl?: string | null;
+          };
+          persisted?: boolean;
+          notice?: string;
+        } | null;
+        if (cancelled || !data?.branding) return;
+        setCompanyName(data.branding.companyName ?? defaults.companyName);
+        setProgramName(data.branding.programName ?? defaults.programName);
+        setPrimaryColor(data.branding.primaryColor ?? defaults.primaryColor);
+        setSecondaryColor(data.branding.secondaryColor ?? defaults.secondaryColor);
+        setWebsiteUrl(data.branding.websiteUrl ?? "");
+        setSupportContact(data.branding.supportContact ?? "");
+        setReplyToEmail(data.branding.replyToEmail ?? "");
+        setTermsUrl(data.branding.termsUrl ?? "");
+        setPrivacyUrl(data.branding.privacyUrl ?? "");
+        setPersisted(data.persisted === true);
+        if (data.notice === "branding_writer_not_activated") {
+          setNotice(labels.brandingSaveBlocked);
+        }
+      } catch {
+        if (!cancelled) setNotice(labels.retry);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [defaults, labels.brandingSaveBlocked, labels.retry]);
+
+  async function onSave() {
+    const result = validateSalesPartnerWhiteLabel({
+      companyName,
+      programName,
+      primaryColor,
+      secondaryColor,
+      websiteUrl: websiteUrl || null,
+      supportContact: supportContact || null,
+      replyToEmail: replyToEmail || null,
+      termsUrl: termsUrl || null,
+      privacyUrl: privacyUrl || null,
+      customFromAllowed: false,
+      domainVerified: false,
+      programLocales: ["en", "no"],
+      defaultLocale: "en",
+      allowRemoveVendorAttribution: false,
+    });
+    if (!result.ok) {
+      setNotice(result.issues.join(", "));
+      return;
+    }
+
+    const res = await fetch("/api/app/sales-partner/branding", {
+      method: "PATCH",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(result.value),
+    });
+    const data = (await res.json().catch(() => null)) as {
+      saved?: boolean;
+      persisted?: boolean;
+      error?: string;
+    } | null;
+
+    if (data?.saved === true && data?.persisted === true) {
+      setPersisted(true);
+      setNotice(null);
+      return;
+    }
+    setPersisted(false);
+    setNotice(labels.brandingSaveBlocked);
+  }
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[240px] items-center justify-center">
+        <AipifyLoader centered />
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+      <header className="space-y-1">
+        <h1 className="text-2xl font-semibold">{labels.brandingTitle}</h1>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.brandingSubtitle}</p>
+        <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
+          {persisted ? labels.brandingPersisted : labels.brandingNotPersisted}
+        </p>
+      </header>
+
+      <div className={`${AppLayoutClasses.card} grid gap-3 md:grid-cols-2`}>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldCompany}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={companyName}
+            onChange={(e) => setCompanyName(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldProgram}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={programName}
+            onChange={(e) => setProgramName(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldPrimary}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={primaryColor}
+            onChange={(e) => setPrimaryColor(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldSecondary}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={secondaryColor}
+            onChange={(e) => setSecondaryColor(e.target.value)}
+          />
+        </label>
+        <label className="text-sm md:col-span-2">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldWebsite}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={websiteUrl}
+            placeholder="https://"
+            onChange={(e) => setWebsiteUrl(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldSupport}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={supportContact}
+            onChange={(e) => setSupportContact(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldReplyTo}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={replyToEmail}
+            onChange={(e) => setReplyToEmail(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldTerms}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={termsUrl}
+            placeholder="https://"
+            onChange={(e) => setTermsUrl(e.target.value)}
+          />
+        </label>
+        <label className="text-sm">
+          <span className="text-[color:var(--aipify-text-secondary)]">{labels.fieldPrivacy}</span>
+          <input
+            className="mt-1 w-full rounded-xl border px-3 py-2"
+            value={privacyUrl}
+            placeholder="https://"
+            onChange={(e) => setPrivacyUrl(e.target.value)}
+          />
+        </label>
+      </div>
+
+      <div
+        className="rounded-2xl border border-[color:var(--aipify-border)] p-5"
+        style={{ background: "#fff", borderTop: `4px solid ${primaryColor}` }}
+      >
+        <p className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+          {programName}
+        </p>
+        <p className="mt-1 text-lg font-semibold">{companyName}</p>
+        <ProductOfAipifyFooter module="sales_partner" contentKey="branding_preview" className="mt-4" />
+      </div>
+
+      <button
+        type="button"
+        onClick={() => void onSave()}
+        className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
+      >
+        {labels.save}
+      </button>
+      {notice ? (
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+          {notice}
+        </p>
+      ) : null}
+    </div>
+  );
+}

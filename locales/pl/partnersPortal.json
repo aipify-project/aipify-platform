@@ -793,7 +793,18 @@
       "noSelectionTitle": "Wybierz wiadomość",
       "noSelectionBody": "Wybierz rozmowę z listy, aby przeczytać ją tutaj.",
       "unread": "Nieprzeczytane",
-      "openRelated": "Otwórz powiązaną stronę"
+      "openRelated": "Otwórz powiązaną stronę",
+      "tabArchive": "Archiwum",
+      "tabTrash": "Kosz",
+      "archiveBlocked": "Zarchiwizowane wiadomości pojawią się tutaj po przeniesieniu z Odebranych lub Wysłanych.",
+      "trashBlocked": "Usunięte wiadomości pojawią się tutaj po przeniesieniu. Przywróć w dowolnym momencie — nic nie jest trwale usuwane.",
+      "moveToArchive": "Przenieś do archiwum",
+      "moveToTrash": "Przenieś do usuniętych",
+      "restoreToInbox": "Przywróć do skrzynki",
+      "folderActionOk": "Folder zaktualizowany.",
+      "folderActionError": "Nie udało się zaktualizować folderu. Spróbuj ponownie.",
+      "archiveEmpty": "Brak zarchiwizowanych wiadomości.",
+      "trashEmpty": "Brak usuniętych wiadomości."
     },
     "avatar": {
       "title": "Zdjęcie profilowe",

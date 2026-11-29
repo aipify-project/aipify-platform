@@ -49,6 +49,9 @@ export type KompisWebSalesLabels = {
     cta: string;
     /** Distinct secondary action — never duplicate the primary “Become a seller” label. */
     learnMore: string;
+    /** Separate Aipify Group AS Certified Sales Partner recruitment — not Growth Partners. */
+    certifiedPartnerCta: string;
+    certifiedPartnerNote: string;
   };
   benefits: {
     title: string;
@@ -176,6 +179,7 @@ export type KompisWebSalesLabels = {
     contactMailto: "mailto:hello@aipify.ai";
     growthPartners: "/growth-partners";
     becomeSeller: "/growth-partners#apply";
+    certifiedSalesPartner: "/certified-sales-partner";
     faq: "/#faq";
     home: "/";
     aipify: "https://aipify.ai";
@@ -325,6 +329,14 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       ),
       cta: asString(growthPartners.cta, "Become a seller"),
       learnMore: asString(growthPartners.learnMore, "Learn about Growth Partners"),
+      certifiedPartnerCta: asString(
+        growthPartners.certifiedPartnerCta,
+        "Certified Sales Partner",
+      ),
+      certifiedPartnerNote: asString(
+        growthPartners.certifiedPartnerNote,
+        "Looking for Aipify Group AS’s Certified Aipify Sales Partner program? That is a separate recruitment path — not the Growth Partners apply flow.",
+      ),
     },
     benefits: {
       title: asString(benefits.title, "Why website owners choose Buddy Web"),
@@ -528,6 +540,7 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       contactMailto: "mailto:hello@aipify.ai",
       growthPartners: "/growth-partners",
       becomeSeller: "/growth-partners#apply",
+      certifiedSalesPartner: "/certified-sales-partner",
       faq: "/#faq",
       home: "/",
       aipify: "https://aipify.ai",

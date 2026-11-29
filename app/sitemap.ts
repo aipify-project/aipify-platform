@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 const BASE = "https://aipify.ai";
 
 /**
- * Public sitemap after Growth Partners / signup cleanup.
- * Only real public surfaces — no APP, Platform, auth internals, or redirected hubs.
+ * Public sitemap — Public Customer Journey V10 indexable set.
+ * Aligns with PUBLIC_SITEMAP_PATHS_V10. No APP, Platform, auth, or intentional noindex hubs.
  * lastModified omitted so crawlers are not told content changes daily.
  */
 export default function sitemap(): MetadataRoute.Sitemap {

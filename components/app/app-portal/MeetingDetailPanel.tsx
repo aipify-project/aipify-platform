@@ -13,6 +13,7 @@ type Props = { meetingId: string; labels: MeetingsLabels };
 export function MeetingDetailPanel({ meetingId, labels }: Props) {
   const [detail, setDetail] = useState<MeetingDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [notes, setNotes] = useState("");
   const [objectives, setObjectives] = useState("");
   const [saved, setSaved] = useState(false);
@@ -23,12 +24,21 @@ export function MeetingDetailPanel({ meetingId, labels }: Props) {
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch(`/api/aipify/meetings/${meetingId}`);
-    if (res.ok) {
-      const parsed = parseMeetingDetail(await res.json());
-      setDetail(parsed);
-      if (parsed.meeting?.notes) setNotes(parsed.meeting.notes);
-      if (parsed.meeting?.objectives) setObjectives(parsed.meeting.objectives);
+    setLoadError(false);
+    try {
+      const res = await fetch(`/api/aipify/meetings/${meetingId}`);
+      if (res.ok) {
+        const parsed = parseMeetingDetail(await res.json());
+        setDetail(parsed);
+        if (parsed.meeting?.notes) setNotes(parsed.meeting.notes);
+        if (parsed.meeting?.objectives) setObjectives(parsed.meeting.objectives);
+      } else {
+        setDetail(null);
+        setLoadError(true);
+      }
+    } catch {
+      setDetail(null);
+      setLoadError(true);
     }
     setLoading(false);
   }, [meetingId]);
@@ -46,6 +56,15 @@ export function MeetingDetailPanel({ meetingId, labels }: Props) {
     });
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
+    void load();
+  }
+
+  async function cancelMeeting() {
+    await fetch(`/api/aipify/meetings/${meetingId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "cancelled" }),
+    });
     void load();
   }
 
@@ -82,6 +101,21 @@ export function MeetingDetailPanel({ meetingId, labels }: Props) {
     );
   }
 
+  if (loadError && !detail) {
+    return (
+      <div className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-600">
+        <p>{labels.notFound}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          {labels.back}
+        </button>
+      </div>
+    );
+  }
+
   if (!detail?.found || !detail.meeting) {
     return (
       <div className="space-y-4">
@@ -96,11 +130,22 @@ export function MeetingDetailPanel({ meetingId, labels }: Props) {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href="/app/operations/meetings" className="text-sm font-medium text-indigo-700 hover:underline">← {labels.back}</Link>
-      <div>
-        <h1 className="text-2xl font-semibold text-slate-900">{m.title}</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          {labels.types[m.meeting_type]} · {labels.statuses[m.status]} · {new Date(m.meeting_at).toLocaleString()}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">{m.title}</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {labels.types[m.meeting_type]} · {labels.statuses[m.status]} · {new Date(m.meeting_at).toLocaleString()}
+          </p>
+        </div>
+        {detail.can_manage && m.status !== "cancelled" && m.status !== "completed" ? (
+          <button
+            type="button"
+            onClick={() => void cancelMeeting()}
+            className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-900 hover:bg-rose-100"
+          >
+            {labels.form.cancel}
+          </button>
+        ) : null}
       </div>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

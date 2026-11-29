@@ -319,7 +319,8 @@
     "sellersAudit": "Afvigelser og audit",
     "sellersSettings": "Sælgerindstillinger",
     "analyticsOverview": "Analyse",
-    "publishAndVerify": "Publicering og verificering"
+    "publishAndVerify": "Publicering og verificering",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -4636,7 +4637,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Kunderejser",
-      "overview": "Oversigt"
+      "overview": "Oversigt",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Platformanalyse",
@@ -6022,7 +6024,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Platformadministratorer",
-      "internal_teams": "Interne teams"
+      "internal_teams": "Interne teams",
+      "sellers_and_app_customers": "Sælgere og APP-kunder"
     },
     "statuses": {
       "draft": "Kladde",
@@ -6076,6 +6079,21 @@
       "allAudiences": "Alle målgrupper",
       "allStatuses": "Alle statuser",
       "apply": "Anvend filtre"
+    },
+    "accessDeniedTitle": "Adgang nægtet",
+    "accessDeniedMessage": "Platformadministratoradgang er påkrævet for at åbne meddelelsescentret.",
+    "notProvisionedTitle": "Meddelelsescentret er ikke tilgængeligt i dette miljø",
+    "notProvisionedMessage": "Core-tabeller eller RPC'er for meddelelser mangler her. Anvend godkendt Phase 272-migration med separat YES, før centret kan bruges.",
+    "retry": "Prøv igen",
+    "emailChannelUnavailable": "E-maillevering er slået fra. Portalmeddelelser kan kun udarbejdes og følges med status.",
+    "confirmPublish": "Publicér denne meddelelse i portalen? Dette sender ikke e-mail.",
+    "broadcastGroups": {
+      "label": "Modtagergruppe",
+      "sellers": "Sælgere",
+      "appCustomers": "APP-kunder",
+      "both": "Begge",
+      "bothUnavailable": "Begge bruger én Core-målgruppe med deduplicering. E-mail forbliver fra.",
+      "mappedAudience": "Gemt modtagergruppe"
     }
   },
   "revenueOperations": {
@@ -8120,7 +8138,7 @@
       "folderInbox": "Indbakke",
       "folderSent": "Sendt",
       "folderArchive": "Arkiv",
-      "archiveBlocked": "Arkiv er ikke en separat gemt tilstand. Beskederne bliver i historikken.",
+      "archiveBlocked": "Arkiverede sælgertråde vises her, når du flytter dem.",
       "auditFallback": "Registreret hændelse",
       "materialFilterAll": "Alle",
       "materialFilterDraft": "Udkast",
@@ -8194,7 +8212,19 @@
       "ratesFixedZero": "{amount} (konfigureret)",
       "ratesPercentOfNet": "{rate} % af netto efter rabat (ekskl. moms)",
       "ratesEstimatedAmount": "estimat {amount}",
-      "ratesExVatNote": "Kundepriser og provisioner er ekskl. moms. Ældre produktsatser holdes adskilt og bruges aldrig som automatisk variantprovision."
+      "ratesExVatNote": "Kundepriser og provisioner er ekskl. moms. Ældre produktsatser holdes adskilt og bruges aldrig som automatisk variantprovision.",
+      "folderTrash": "Slettet",
+      "trashBlocked": "Slettede sælgertråde vises her. Gendan når som helst — modpartens historik slettes aldrig permanent.",
+      "backToList": "Tilbage til listen",
+      "foldersNav": "Mapper",
+      "bulkUnavailable": "Vælg samtaler til gennemgang. Brug arkiv eller slettet på en åben tråd.",
+      "moveToArchive": "Flyt til arkiv",
+      "moveToTrash": "Flyt til slettet",
+      "restoreToInbox": "Gendan til indbakke",
+      "folderActionOk": "Mappe opdateret.",
+      "folderActionError": "Kunne ikke opdatere mappe. Prøv igen.",
+      "archiveEmpty": "Ingen arkiverede beskeder.",
+      "trashEmpty": "Ingen slettede beskeder."
     },
     "messages": {
       "title": "Kommunikation",
@@ -8852,7 +8882,7 @@
     },
     "seller": {
       "title": "Markedsføringsmateriale",
-      "subtitle": "Godkendte bannere, links, filer og e-mailskabeloner til salgsarbejde."
+      "subtitle": "Færdigt materiale, du kan bruge til at markedsføre Aipify og vores produkter."
     },
     "platformTabs": {
       "overview": "Oversigt",
@@ -8923,11 +8953,11 @@
     },
     "gates": {
       "writesOffTitle": "Publicering er ikke aktiveret",
-      "writesOffBody": "Kladder og publicering er lukket, indtil ejeren aktiverer marketingsmateriale-skrivere.",
+      "writesOffBody": "Kladde og publicering forbliver lukket, indtil publicering af markedsmateriale er aktiveret for dette miljø.",
       "storageOffTitle": "Filupload er ikke aktiveret",
-      "storageOffBody": "Privat lagring er lukket, indtil separat Storage-YES er godkendt.",
+      "storageOffBody": "Privat filupload forbliver lukket, indtil lagring er aktiveret for dette miljø.",
       "backendOffTitle": "Materialetjenesten er ikke klar",
-      "backendOffBody": "Core-materiale er ikke tilgængeligt endnu. Antal forbliver utilgængelige."
+      "backendOffBody": "Core-materiale er endnu ikke tilgængeligt. Antal forbliver utilgængelige."
     },
     "help": {
       "approvedTitle": "Godkendt materiale fra Aipify",
@@ -8949,6 +8979,76 @@
       "withdrawn": "Tilbagetrukket"
     },
     "featured": "Fremhævet",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Markedsføring",
+      "selectProduct": "Vælg produkt",
+      "moreLanguages": "Flere sprog",
+      "availableFormats": "Tilgængelige formater",
+      "shareBannerTitle": "Del banner på din hjemmeside",
+      "personalSalesLink": "Dit personlige salgslink",
+      "htmlCodeReady": "HTML-kode (klar til brug)",
+      "referralInserted": "Dit personlige salgslink indsættes automatisk",
+      "copyHtml": "Kopiér HTML-kode",
+      "downloadBanner": "Download banner",
+      "embedDisabledTitle": "Billed-embed på websted er ikke aktiveret",
+      "embedDisabledBody": "Kopiér dit personlige salgslink, og download banneret. Permanent billed-embed forbliver lukket, indtil offentlig levering er godkendt.",
+      "copied": "Kopieret",
+      "dimensionMismatch": "Billeddimensionerne matcher ikke det valgte format. Originalen bevares — ingen automatisk beskæring.",
+      "languageNeutral": "Sprogneutral",
+      "preferredLanguageMissing": "Intet publiceret materiale på dit grænsefladesprog — vælg et andet sprog nedenfor.",
+      "designSuggestions": "Designforslag",
+      "linkOnlyHtmlHint": "HTML indeholder dit personlige salgslink. Billed-embed aktiveres, når offentlig levering er godkendt."
+    },
+    "formats": {
+      "webRecommended": "Anbefalet til web",
+      "squareSocial": "Kvadratisk (sociale medier)",
+      "portraitFeed": "Portræt (feed)",
+      "storiesReels": "Stories / Reels (mobil)",
+      "widescreenPresentation": "Widescreen (præsentation)",
+      "wideHeader": "Bred header",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Mellemstort rektangel",
+      "halfPage": "Halvside",
+      "custom": "Brugerdefineret størrelse"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beskrivelse",
+      "product": "Produkt",
+      "category": "Kategori",
+      "audience": "Målgruppe",
+      "language": "Sprog",
+      "url": "URL",
+      "subject": "Emne",
+      "content": "Indhold",
+      "materialKey": "Materialenøgle"
+    },
+    "settings": {
+      "publishing": "Publicering",
+      "fileUpload": "Filupload",
+      "publicEmbed": "Indlejring af webstedsbillede",
+      "enterprisePrograms": "Virksomhedssalgsprogrammer",
+      "signedUrlLifetime": "Levetid for signeret download",
+      "maxUploadSize": "Maksimal uploadstørrelse",
+      "materialLanguages": "Tilgængelige materialesprog",
+      "privateStorage": "Privat lagring",
+      "on": "Til",
+      "off": "Fra"
+    }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
   }
 }

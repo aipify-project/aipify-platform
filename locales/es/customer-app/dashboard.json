@@ -447,5 +447,55 @@
       "step": "Step",
       "tool": "Tool"
     }
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "People who access your Aipify workspace.",
+    "loading": "Preparing team overview…",
+    "empty": "No team members found.",
+    "members": "Team members",
+    "invitations": "Invitations",
+    "noInvitations": "No pending invitations.",
+    "achievementBadges": "Your achievement badges",
+    "noAchievementBadges": "Complete training certifications to earn profile badges.",
+    "viewCertifications": "View certifications",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Acciones"
+    },
+    "inviteSoon": "El envío de correos de invitación no está conectado. Puede preparar una invitación con límite de plazas y compartir el enlace de configuración manualmente.",
+    "statusLabels": {
+      "active": "Active",
+      "pending": "Pending",
+      "invited": "Invited",
+      "inactive": "Inactive",
+      "suspended": "Suspendido"
+    },
+    "loadError": "No se pudieron cargar los detalles del equipo. Inténtelo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "unavailable": "Los detalles del equipo no están disponibles para este espacio de trabajo.",
+    "suspend": "Suspender acceso",
+    "suspendConfirm": "¿Suspender el acceso de esta persona a la organización? Un administrador puede restaurarlo más adelante.",
+    "saveRole": "Guardar rol",
+    "actionError": "No se pudo guardar el cambio. Compruebe el permiso e inténtelo de nuevo.",
+    "actionSaved": "Acceso actualizado.",
+    "invitePrepareTitle": "Preparar invitación",
+    "inviteEmail": "Correo electrónico",
+    "inviteName": "Nombre completo",
+    "invitePrepare": "Preparar invitación",
+    "invitePrepared": "Invitación preparada.",
+    "inviteEmailNotSent": "No se envió ningún correo de invitación.",
+    "inviteSetupLink": "Enlace de configuración",
+    "inviteSeatBlocked": "No hay plazas de empleado disponibles. Revise la capacidad de la suscripción antes de invitar.",
+    "inviteAlreadyPending": "Ya hay una invitación pendiente para este correo.",
+    "cancelInvite": "Cancelar invitación",
+    "cancelInviteConfirm": "¿Cancelar esta invitación pendiente? El enlace de configuración dejará de funcionar.",
+    "restore": "Restaurar acceso",
+    "restoreConfirm": "¿Restaurar el acceso de esta persona en la organización?",
+    "restoreBlocked": "La restauración no está disponible hasta que se aplique Core. El acceso permanece suspendido.",
+    "inviteExpires": "Caduca"
   }
 }

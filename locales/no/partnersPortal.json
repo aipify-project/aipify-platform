@@ -917,7 +917,18 @@
       "noSelectionTitle": "Velg en melding",
       "noSelectionBody": "Velg en samtale fra listen for å lese den her.",
       "unread": "Ulest",
-      "openRelated": "Åpne relatert side"
+      "openRelated": "Åpne relatert side",
+      "tabArchive": "Arkiv",
+      "tabTrash": "Papirkurv",
+      "archiveBlocked": "Arkiverte meldinger vises her når du flytter dem fra Innboks eller Sendt.",
+      "trashBlocked": "Slettede meldinger vises her når du flytter dem. Gjenopprett når som helst — ingenting slettes permanent.",
+      "moveToArchive": "Flytt til arkiv",
+      "moveToTrash": "Flytt til slettet",
+      "restoreToInbox": "Gjenopprett til innboks",
+      "folderActionOk": "Mappe oppdatert.",
+      "folderActionError": "Kunne ikke oppdatere mappe. Prøv igjen.",
+      "archiveEmpty": "Ingen arkiverte meldinger.",
+      "trashEmpty": "Ingen slettede meldinger."
     },
     "avatar": {
       "title": "Profilbilde",

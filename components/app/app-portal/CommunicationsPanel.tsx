@@ -36,6 +36,7 @@ const PRIORITY_STYLE: Record<CommunicationPriority, string> = {
 export function CommunicationsPanel({ labels, embedded = false }: Props) {
   const [data, setData] = useState<CommunicationListResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [commType, setCommType] = useState("");
   const [status, setStatus] = useState("");
   const [priority, setPriority] = useState("");
@@ -52,14 +53,25 @@ export function CommunicationsPanel({ labels, embedded = false }: Props) {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(false);
     const params = new URLSearchParams();
     if (commType) params.set("communication_type", commType);
     if (status) params.set("status", status);
     if (priority) params.set("priority", priority);
     if (audience) params.set("audience_type", audience);
     if (search.trim()) params.set("search", search.trim());
-    const res = await fetch(`/api/aipify/communications?${params}`);
-    if (res.ok) setData(parseCommunicationList(await res.json()));
+    try {
+      const res = await fetch(`/api/aipify/communications?${params}`);
+      if (res.ok) {
+        setData(parseCommunicationList(await res.json()));
+      } else {
+        setData(null);
+        setLoadError(true);
+      }
+    } catch {
+      setData(null);
+      setLoadError(true);
+    }
     setLoading(false);
   }, [commType, status, priority, audience, search]);
 
@@ -93,7 +105,7 @@ export function CommunicationsPanel({ labels, embedded = false }: Props) {
           body: JSON.stringify({ status: "published", publish_date: new Date().toISOString() }),
         });
       }
-      if (body.communication?.id) {
+      if (body.communication?.id && !embedded) {
         window.location.href = `/app/organization/communications/${body.communication.id}`;
         return;
       }
@@ -107,6 +119,21 @@ export function CommunicationsPanel({ labels, embedded = false }: Props) {
       <div className="flex min-h-[40vh] flex-col items-center justify-center text-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-600" aria-hidden />
         <p className="mt-4 text-sm text-slate-600">{labels.loading}</p>
+      </div>
+    );
+  }
+
+  if (loadError && !data) {
+    return (
+      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6 text-sm text-[var(--app-text-muted)]">
+        <p>{labels.notFound}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          {labels.emptyCta}
+        </button>
       </div>
     );
   }

@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   ANNOUNCEMENT_CATEGORIES,
   ANNOUNCEMENT_STATUSES,
   buildAnnouncementFilterQuery,
-  DELIVERY_CHANNELS,
   parseGlobalAnnouncementCenter,
   STATUS_BADGES,
   TARGET_AUDIENCES,
@@ -15,11 +15,18 @@ import {
   type GlobalAnnouncementCenter,
   type GlobalAnnouncementLabels,
 } from "@/lib/global-announcements";
+import {
+  audienceForBroadcastGroup,
+  resolveBroadcastRecipientGroup,
+  type BroadcastRecipientGroup,
+} from "@/lib/global-announcements/broadcast-recipient-groups";
 
 type GlobalAnnouncementCenterPanelProps = {
   labels: GlobalAnnouncementLabels;
   backHref: string;
 };
+
+type LoadErrorKind = "forbidden" | "not_provisioned" | "error";
 
 function OverviewCard({ label, value }: { label: string; value: string | number }) {
   return (
@@ -48,7 +55,7 @@ const EMPTY_FORM = {
   summary: "",
   full_content: "",
   category: "system_update",
-  audience: "all_customers",
+  audience: "growth_partners",
   requires_approval: false,
   country: "",
   language: "",
@@ -61,18 +68,54 @@ export function GlobalAnnouncementCenterPanel({
 }: GlobalAnnouncementCenterPanelProps) {
   const [center, setCenter] = useState<GlobalAnnouncementCenter | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<LoadErrorKind | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [filters, setFilters] = useState<AnnouncementFilters>({});
   const [draftFilters, setDraftFilters] = useState<AnnouncementFilters>({});
   const [form, setForm] = useState(EMPTY_FORM);
   const [selected, setSelected] = useState<AnnouncementRow | null>(null);
+  const [broadcastGroup, setBroadcastGroup] = useState<BroadcastRecipientGroup>("sellers");
 
   const load = useCallback(async (activeFilters: AnnouncementFilters) => {
     setLoading(true);
-    const query = buildAnnouncementFilterQuery(activeFilters);
-    const res = await fetch(`/api/global-announcements/overview${query}`);
-    if (res.ok) setCenter(parseGlobalAnnouncementCenter(await res.json()));
-    setLoading(false);
+    setLoadError(null);
+    try {
+      const query = buildAnnouncementFilterQuery(activeFilters);
+      const res = await fetch(`/api/global-announcements/overview${query}`, {
+        cache: "no-store",
+      });
+      if (res.status === 401 || res.status === 403) {
+        setCenter(null);
+        setLoadError("forbidden");
+        return;
+      }
+      const payload = (await res.json().catch(() => null)) as {
+        error?: string;
+        code?: string;
+      } | null;
+      if (!res.ok) {
+        setCenter(null);
+        setLoadError(
+          payload?.code === "not_provisioned" ||
+            payload?.error === "announcement_center_not_provisioned"
+            ? "not_provisioned"
+            : "error",
+        );
+        return;
+      }
+      const parsed = parseGlobalAnnouncementCenter(payload);
+      if (!parsed) {
+        setCenter(null);
+        setLoadError("error");
+        return;
+      }
+      setCenter(parsed);
+    } catch {
+      setCenter(null);
+      setLoadError("error");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -101,12 +144,49 @@ export function GlobalAnnouncementCenterPanel({
   );
 
   if (loading && !center) {
-    return <p className="p-6 text-sm text-gray-500">{labels.loading}</p>;
+    return (
+      <div className="p-6" role="status" aria-live="polite">
+        <AipifyLoader centered size="md" label={labels.loading} />
+        <p className="sr-only">{labels.loading}</p>
+      </div>
+    );
   }
 
   if (!center) {
-    return <p className="p-6 text-sm text-red-600">{labels.loading}</p>;
+    const title =
+      loadError === "forbidden"
+        ? labels.accessDeniedTitle
+        : loadError === "not_provisioned"
+          ? labels.notProvisionedTitle
+          : labels.errorTitle;
+    const message =
+      loadError === "forbidden"
+        ? labels.accessDeniedMessage
+        : loadError === "not_provisioned"
+          ? labels.notProvisionedMessage
+          : labels.errorMessage;
+    return (
+      <div className="mx-auto max-w-3xl space-y-4 p-6" role="alert">
+        <Link href={backHref} className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+          ← {labels.back}
+        </Link>
+        <h1 className="text-xl font-semibold text-gray-900">{title}</h1>
+        <p className="text-sm text-gray-600">{message}</p>
+        {loadError !== "forbidden" ? (
+          <button
+            type="button"
+            onClick={() => void load(filters)}
+            className="rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-900"
+          >
+            {labels.retry}
+          </button>
+        ) : null}
+      </div>
+    );
   }
+
+  const broadcastResolution = resolveBroadcastRecipientGroup(broadcastGroup);
+  const mappedAudience = audienceForBroadcastGroup(broadcastGroup);
 
   const { overview } = center;
 
@@ -252,7 +332,42 @@ export function GlobalAnnouncementCenterPanel({
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-gray-900">{labels.sections.create}</h2>
+        <p className="mt-2 text-sm text-gray-600">{labels.emailChannelUnavailable}</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="text-sm sm:col-span-2">
+            <span className="text-xs text-gray-500">{labels.broadcastGroups.label}</span>
+            <select
+              className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2"
+              value={broadcastGroup}
+              onChange={(e) => {
+                const next = e.target.value as BroadcastRecipientGroup;
+                setBroadcastGroup(next);
+                const audience = audienceForBroadcastGroup(next);
+                if (audience) setForm((prev) => ({ ...prev, audience }));
+              }}
+            >
+              <option value="sellers">{labels.broadcastGroups.sellers}</option>
+              <option value="app_customers">{labels.broadcastGroups.appCustomers}</option>
+              <option value="both">{labels.broadcastGroups.both}</option>
+            </select>
+          </label>
+          {!broadcastResolution.available ? (
+            <p className="text-sm text-amber-800 sm:col-span-2" role="status">
+              {labels.broadcastGroups.bothUnavailable}
+            </p>
+          ) : (
+            <p className="text-sm text-gray-600 sm:col-span-2">
+              {labels.broadcastGroups.mappedAudience}:{" "}
+              {mappedAudience
+                ? labels.audiences[mappedAudience] || mappedAudience
+                : "—"}
+              {broadcastGroup === "both" ? (
+                <span className="mt-1 block text-xs text-gray-500">
+                  {labels.broadcastGroups.bothUnavailable}
+                </span>
+              ) : null}
+            </p>
+          )}
           <label className="text-sm sm:col-span-2">
             <span className="text-xs text-gray-500">{labels.form.title}</span>
             <input
@@ -334,7 +449,12 @@ export function GlobalAnnouncementCenterPanel({
         </div>
         <button
           type="button"
-          disabled={busyId === "create" || !form.title.trim()}
+          disabled={
+            busyId === "create" ||
+            !form.title.trim() ||
+            !broadcastResolution.available ||
+            !mappedAudience
+          }
           onClick={() =>
             void handleAction({
               action: "create",
@@ -342,9 +462,9 @@ export function GlobalAnnouncementCenterPanel({
               summary: form.summary,
               full_content: form.full_content,
               category: form.category,
-              audience: form.audience,
+              audience: mappedAudience ?? form.audience,
               requires_approval: form.requires_approval,
-              delivery_channels: DELIVERY_CHANNELS.slice(0, 2),
+              delivery_channels: ["in_app", "notification_center"],
               audience_filters: {
                 country: form.country || undefined,
                 language: form.language || undefined,
@@ -431,9 +551,12 @@ export function GlobalAnnouncementCenterPanel({
                           <button
                             type="button"
                             disabled={busyId === row.id}
-                            onClick={() =>
-                              void handleAction({ action: "publish", announcement_id: row.id })
-                            }
+                            onClick={() => {
+                              if (typeof window !== "undefined" && !window.confirm(labels.confirmPublish)) {
+                                return;
+                              }
+                              void handleAction({ action: "publish", announcement_id: row.id });
+                            }}
                             className="text-xs font-medium text-gray-700 hover:text-gray-900 disabled:opacity-50"
                           >
                             {labels.actions.publish}

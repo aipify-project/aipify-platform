@@ -93,10 +93,10 @@ const EN: Block = {
   gates: {
     writesOffTitle: "Publishing not activated",
     writesOffBody:
-      "Draft save and publish stay closed until the owner activates Marketing Materials writers.",
+      "Draft save and publish stay closed until Marketing Materials publishing is activated for this environment.",
     storageOffTitle: "File upload not activated",
     storageOffBody:
-      "Private storage upload stays closed until a separate Storage YES is approved.",
+      "Private file upload stays closed until storage is activated for this environment.",
     backendOffTitle: "Materials service not ready",
     backendOffBody: "Core materials are not available yet. Counts stay unavailable.",
   },

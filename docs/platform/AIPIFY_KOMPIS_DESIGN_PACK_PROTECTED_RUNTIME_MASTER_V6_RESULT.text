@@ -1,0 +1,61 @@
+AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6 — RESULT
+Agent 2 | Aipify Group AS
+Generated: 2026-11-29
+PRODUCTION_CORE_RELEASE_GATE=PASS (no Core SQL applied · no protected-chain edits)
+
+OVERALL
+Appearance UI + Design Studio APP LIVE (merged) · Design Pack commercial CODE_READY (no price) · publish/visitor bind APPLY_BLOCKED · E2E no · COMPLETE no
+
+REPO
+aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/aipify-kompis-design-pack-protected-runtime-v6-20261129
+Branch: agent/kompis-design-pack-protected-runtime-master-v6-20261129
+Baseline: origin/main @ d05cca431
+PR: https://github.com/aipify-project/aipify-platform/pull/586 MERGED
+Merge SHA: 4e9623d16cc025f43d060c905f8ac3724ad9490e
+Tip before merge: e792d8d53478093aec49db228a32b59f859a8f4b
+Deploy aipify-platform: READY 64SRCXZd3RGNz1u7q4u5RFqBXLKW · alias app.aipify.ai
+Deploy aipify-platform-iz5z: READY Bfjc9UMN43kWuuiyyh6tFb2dWN4e · alias aipify.ai / www / super
+
+P0 — FREEZE
+Manifest drift documented = 3 (not edited, not rebaselined)
+  components/embed/WebsiteKompisEmbedWidget.tsx
+  lib/marketing/website-kompis-public-answer-policy.ts
+  lib/marketing/website-kompis-answer-feedback-server.ts
+
+PHASE A — Appearance: LIVE (APP)
+Localized accent tiles · live preview · Product of Aipify fixed · honest save · publish fail-closed
+Visitor bind shown as blocked
+
+PHASE B — Design Pack: CODE_READY
+design_pack · kompis_design_studio · purchaseCtaAllowed=false · 249 NOK NOT approved · Agent 1 catalog
+
+PHASE C — Design Studio: LIVE (APP) / INTEGRATION_READY (premium)
+/app/website-kompis/design-studio · 10 themes · maps to allowlisted accents · no parallel SoR
+
+PHASE D — Runtime: CODE_READY APPLY_BLOCKED
+PUBLISH_LIVE=false · YES pack docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6_YES_PACK.md
+Snapshot 9c9f2baf… · grants 2ddc6f47… · Public Chain bind separate YES
+
+PHASE E — QA
+design-pack-v6 + appearance suite PASS · i18n en/no/sv/da/pl/uk/es · E2E_VERIFIED no
+
+PHASE F — V5 remainder retained (team/invite/restore/email gates)
+
+GATES CLOSED
+appearance publish SQL · visitor bind · Design Pack Stripe · checkout · email · Production testwrites · protected edits
+
+OWNER ACTIONS
+1. Staging YES snapshot schema→grants
+2. Env writer activation per environment
+3. PUBLISH_LIVE flip YES
+4. Named Website Kompis Public Chain visitor-bind YES
+5. Agent 1 Design Pack price approval
+6. Staging fixture → E2E
+
+STATUS LABELS
+CODE_READY: YES pack · Design Pack commercial · publish SQL
+INTEGRATION_READY: Design Studio premium (awaits entitlement + writer)
+LIVE: Appearance UI · Design Studio surface · fail-closed publish API · PR #586 merged · both Production deploys READY
+E2E_VERIFIED: no
+COMPLETE: no

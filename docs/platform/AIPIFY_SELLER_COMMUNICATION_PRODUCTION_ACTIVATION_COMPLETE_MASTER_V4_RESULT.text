@@ -1,0 +1,79 @@
+AIPIFY_SELLER_COMMUNICATION_PRODUCTION_ACTIVATION_COMPLETE_MASTER_V4 — RESULT
+Agent 3 | 2026-11-29
+
+TARGET: Production qbcqoixhrvhnuwphefvw ONLY
+Staging auedugihkduoaikfusqe: NOT reapplied (A–F already present)
+
+DELIVERY
+#581 docs MERGED d05cca431
+#585 code MERGED 2e49bdbac2e3563cc56703ceda40e378acdc9703
+Production LIVE deploys (both READY):
+  aipify-platform …… dpl_HM3CHnX29uGwq9bquTsviDLtMFqG
+  aipify-platform-iz5z … dpl_8Eyjc9eDUnWPr9mm1DNZrkji7Rpn
+
+FASE A — PRODUCTION SQL
+A SKIP (Phase 272 GACC already on Production)
+Order applied: B → C → D → E → F
+
+B csp_partner_message_folder_state_v1.sql
+  SHA256 a6862ce92425a8e7d2822b788b12941d172fe97647d1360df669e49e30803cea
+  APPLIED
+
+C csp_partner_message_unread_count_rpc_v1.sql
+  SHA256 7d596d72bcb82d0932ab89e9d198e04a83257e8d6b22351e58047227aadfbd0e
+  APPLIED
+
+D global_announcement_audience_both_v1.sql
+  SHA256 9a33ee148d9f642af86f640ee1912482eeaee1ea36d1064ccfaf7fc5c8bbc606
+  APPLIED (explicit Production YES for D honored)
+
+E csp_partner_message_list_folder_filter_v1.sql
+  SHA256 514193646330c800693813743881b1fecf5eef094d4492eadbcdf2df85b34d4e
+  APPLIED
+
+F csp_platform_partner_message_unread_count_v1.sql
+  SHA256 189598f97db10b917beac94915a65bdcd87d04bfd0d90b1ce912f057f23d81c7
+  APPLIED
+
+PREFLIGHT (before apply)
+- global_announcements + csp_partner_messages present
+- folder_state / unread / list(folder) / platform unread ABSENT
+- audience CHECK without sellers_and_app_customers
+- helpers is_platform_admin + _csp_messages_partner_for_auth present
+- messages RLS+FORCE true
+
+POST-APPLY VERIFY (Production)
+- csp_partner_message_user_state present; RLS+FORCE; no anon/auth table SELECT
+- set/restore folder RPCs present; EXECUTE auth only; anon false
+- partner + platform unread RPCs present; EXECUTE auth only; anon false
+- csp_list_partner_messages overloads: (uuid,int) | (uuid,int,text)
+- audience CHECK includes sellers_and_app_customers
+- Unauth RPC calls → { error: unauthorized, found: false, backend_ready: true }
+- No hard delete of csp_partner_messages
+- Email transport remains closed (SELLER_COMM_EMAIL_TRANSPORT_ALLOWED=false)
+
+FASE B — COMMUNICATION FLOW (code)
+- List APIs accept folder= inbox|sent|archive|trash → p_folder
+- Partner + Platform UI: archive/trash/restore actions (no hard delete)
+- Red bell unread-count endpoints remain fail-closed (partner + platform)
+- Begge = sellers_and_app_customers (single audience; no dual publish)
+- Shared email event prep only; no send; Product of Aipify footer path reserved
+- i18n en/no/sv/da/pl/uk/es for folder actions
+
+STATUS BY CAPABILITY
+Production SQL B–F ………… LIVE
+Folder Core (set/list/restore) … INTEGRATION_READY / LIVE (Core)
+Unread count RPCs …………… LIVE (Core)
+UI archive/trash/restore …… LIVE (deploy READY; auth E2E still blocked)
+Red bell both ways ………… LIVE / INTEGRATION_READY (needs auth E2E for count reset)
+Broadcast Selgere/APP/Begge … INTEGRATION_READY (Core CHECK + mapping)
+Email transport …………… CLOSED
+Authenticated E2E ………… E2E_BLOCKED (no authorized sessions; no new users)
+COMPLETE …………………… NOT claimed
+
+OUT OF SCOPE / CLOSED
+No further SQL · no new test users · no manual license activation · no Production testwrites · no mass-send · no email send · no hard delete
+
+NEXT
+1. Authorized E2E with existing sessions: folder move, unread reset, Begge draft (no mass-send)
+2. Separate YES for email transport / mass-send only

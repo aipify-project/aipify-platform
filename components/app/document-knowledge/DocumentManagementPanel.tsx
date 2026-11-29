@@ -97,6 +97,7 @@ export function DocumentManagementPanel({
 }) {
   const [center, setCenter] = useState<DocumentManagementCenter | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [tab, setTab] = useState<Tab>("recent");
   const [busy, setBusy] = useState(false);
   const [title, setTitle] = useState("");
@@ -108,9 +109,19 @@ export function DocumentManagementPanel({
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch("/api/app/documents");
-    if (res.ok) setCenter(parseDocumentManagementCenter(await res.json()));
-    else setCenter(null);
+    setLoadError(false);
+    try {
+      const res = await fetch("/api/app/documents");
+      if (res.ok) {
+        setCenter(parseDocumentManagementCenter(await res.json()));
+      } else {
+        setCenter(null);
+        setLoadError(true);
+      }
+    } catch {
+      setCenter(null);
+      setLoadError(true);
+    }
     setLoading(false);
   }, []);
 
@@ -138,6 +149,21 @@ export function DocumentManagementPanel({
 
   if (loading && !center) {
     return <div className="flex min-h-[320px] items-center justify-center"><AipifyLoader centered /></div>;
+  }
+
+  if (loadError && !center) {
+    return (
+      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6 text-sm text-[var(--app-text-muted)]">
+        <p>{labels.loadError}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
   }
 
   if (!center?.found) {

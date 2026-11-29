@@ -8,21 +8,20 @@ export type KompisWebSalesRoutePath = "/" | "/kompis-web";
 export const KOMPIS_WEB_SALES_CANONICAL_URL = "https://aipify.ai/";
 
 /**
- * Cookie/UI locale sites share one indexable URL.
- * Reciprocal hreflang points each language tag + x-default at the same canonical.
+ * V11 — cookie UI locales are not unique indexable URLs.
+ * Do not emit reciprocal hreflang at the same canonical (false alternates).
+ * Returns empty; prefer canonical-only `alternates`.
  */
-export const KOMPIS_WEB_SALES_HREFLANG: NonNullable<
-  NonNullable<Metadata["alternates"]>["languages"]
-> = {
-  en: KOMPIS_WEB_SALES_CANONICAL_URL,
-  no: KOMPIS_WEB_SALES_CANONICAL_URL,
-  sv: KOMPIS_WEB_SALES_CANONICAL_URL,
-  da: KOMPIS_WEB_SALES_CANONICAL_URL,
-  pl: KOMPIS_WEB_SALES_CANONICAL_URL,
-  uk: KOMPIS_WEB_SALES_CANONICAL_URL,
-  es: KOMPIS_WEB_SALES_CANONICAL_URL,
-  "x-default": KOMPIS_WEB_SALES_CANONICAL_URL,
-};
+export function buildPublicCookieLocaleLanguages(
+  _canonicalUrl: string,
+): NonNullable<NonNullable<Metadata["alternates"]>["languages"]> {
+  return {};
+}
+
+/** @deprecated V11 — empty; same-URL hreflang removed. */
+export const KOMPIS_WEB_SALES_HREFLANG = buildPublicCookieLocaleLanguages(
+  KOMPIS_WEB_SALES_CANONICAL_URL,
+);
 
 /**
  * @deprecated Prefer `kompisWebSalesBrowserTitle(locale)`.
@@ -47,7 +46,6 @@ export function buildKompisWebSalesMetadata(
     robots: { index: true, follow: true },
     alternates: {
       canonical: KOMPIS_WEB_SALES_CANONICAL_URL,
-      languages: KOMPIS_WEB_SALES_HREFLANG,
     },
     openGraph: {
       title,

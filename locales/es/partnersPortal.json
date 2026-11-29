@@ -791,7 +791,18 @@
       "noSelectionTitle": "Selecciona un mensaje",
       "noSelectionBody": "Elige una conversación de la lista para leerla aquí.",
       "unread": "No leído",
-      "openRelated": "Abrir página relacionada"
+      "openRelated": "Abrir página relacionada",
+      "tabArchive": "Archivo",
+      "tabTrash": "Papelera",
+      "archiveBlocked": "Los mensajes archivados aparecen aquí cuando los mueves desde Entrada o Enviados.",
+      "trashBlocked": "Los mensajes eliminados aparecen aquí cuando los mueves. Restáuralos cuando quieras: no se borran de forma permanente.",
+      "moveToArchive": "Mover al archivo",
+      "moveToTrash": "Mover a eliminados",
+      "restoreToInbox": "Restaurar a la bandeja",
+      "folderActionOk": "Carpeta actualizada.",
+      "folderActionError": "No se pudo actualizar la carpeta. Inténtalo de nuevo.",
+      "archiveEmpty": "No hay mensajes archivados.",
+      "trashEmpty": "No hay mensajes eliminados."
     },
     "avatar": {
       "title": "Foto de perfil",

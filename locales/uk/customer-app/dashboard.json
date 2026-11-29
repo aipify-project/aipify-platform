@@ -1301,5 +1301,55 @@
       "deliverySuccessRate": "Delivery success",
       "rebookingRate": "Rebooking rate"
     }
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "People who access your Aipify workspace.",
+    "loading": "Preparing team overview…",
+    "empty": "No team members found.",
+    "members": "Team members",
+    "invitations": "Invitations",
+    "noInvitations": "No pending invitations.",
+    "achievementBadges": "Your achievement badges",
+    "noAchievementBadges": "Complete training certifications to earn profile badges.",
+    "viewCertifications": "View certifications",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Дії"
+    },
+    "inviteSoon": "Доставку електронних запрошень не підключено. Ви можете підготувати запрошення з урахуванням місць і поділитися посиланням налаштування вручну.",
+    "statusLabels": {
+      "active": "Active",
+      "pending": "Pending",
+      "invited": "Invited",
+      "inactive": "Inactive",
+      "suspended": "Призупинено"
+    },
+    "loadError": "Не вдалося завантажити дані команди. Спробуйте ще раз.",
+    "retry": "Спробувати знову",
+    "unavailable": "Дані команди недоступні для цієї робочої області.",
+    "suspend": "Призупинити доступ",
+    "suspendConfirm": "Призупинити доступ цієї особи до організації? Адміністратор може відновити пізніше.",
+    "saveRole": "Зберегти роль",
+    "actionError": "Не вдалося зберегти зміну. Перевірте дозвіл і спробуйте знову.",
+    "actionSaved": "Доступ оновлено.",
+    "invitePrepareTitle": "Підготувати запрошення",
+    "inviteEmail": "Електронна пошта",
+    "inviteName": "Повне ім’я",
+    "invitePrepare": "Підготувати запрошення",
+    "invitePrepared": "Запрошення підготовлено.",
+    "inviteEmailNotSent": "Електронний лист із запрошенням не надіслано.",
+    "inviteSetupLink": "Посилання налаштування",
+    "inviteSeatBlocked": "Немає вільних місць для співробітників. Перевірте місткість підписки перед запрошенням.",
+    "inviteAlreadyPending": "Запрошення на цю електронну адресу вже очікує.",
+    "cancelInvite": "Скасувати запрошення",
+    "cancelInviteConfirm": "Скасувати це очікуване запрошення? Посилання налаштування більше не працюватиме.",
+    "restore": "Відновити доступ",
+    "restoreConfirm": "Відновити доступ цієї особи для організації?",
+    "restoreBlocked": "Відновлення недоступне, доки не застосовано Core. Доступ залишається призупиненим.",
+    "inviteExpires": "Закінчується"
   }
 }

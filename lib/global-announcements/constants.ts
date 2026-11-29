@@ -18,6 +18,7 @@ export const TARGET_AUDIENCES = [
   "super_admins",
   "platform_admins",
   "internal_teams",
+  "sellers_and_app_customers",
 ] as const;
 
 export type TargetAudience = (typeof TARGET_AUDIENCES)[number];

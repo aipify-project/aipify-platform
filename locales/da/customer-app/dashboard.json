@@ -342,15 +342,40 @@
       "name": "Name",
       "email": "Email",
       "role": "Role",
-      "status": "Status"
+      "status": "Status",
+      "actions": "Handlinger"
     },
-    "inviteSoon": "Self-service team invites will be available in a future release.",
+    "inviteSoon": "E-maillevering for invitationer er ikke tilsluttet. Du kan forberede en pladsstyret invitation og dele opsætningslinket manuelt.",
     "statusLabels": {
       "active": "Aktiv",
       "pending": "Afventer",
       "invited": "Inviteret",
-      "inactive": "Inaktiv"
-    }
+      "inactive": "Inaktiv",
+      "suspended": "Deaktiveret"
+    },
+    "loadError": "Teamdetaljer kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "unavailable": "Teamdetaljer er ikke tilgængelige for dette arbejdsområde.",
+    "suspend": "Deaktiver adgang",
+    "suspendConfirm": "Deaktivere personens adgang for denne organisation? En administrator kan gendanne senere.",
+    "saveRole": "Gem rolle",
+    "actionError": "Ændringen kunne ikke gemmes. Tjek tilladelsen og prøv igen.",
+    "actionSaved": "Adgang opdateret.",
+    "invitePrepareTitle": "Forbered invitation",
+    "inviteEmail": "E-mail",
+    "inviteName": "Fulde navn",
+    "invitePrepare": "Forbered invitation",
+    "invitePrepared": "Invitation forberedt.",
+    "inviteEmailNotSent": "Der blev ikke sendt nogen invitations-e-mail.",
+    "inviteSetupLink": "Opsætningslink",
+    "inviteSeatBlocked": "Ingen ledige medarbejderpladser. Tjek abonnementskapacitet før du inviterer.",
+    "inviteAlreadyPending": "En invitation for denne e-mail venter allerede.",
+    "cancelInvite": "Annuller invitation",
+    "cancelInviteConfirm": "Annullere denne ventende invitation? Opsætningslinket virker ikke længere.",
+    "restore": "Gendan adgang",
+    "restoreConfirm": "Gendanne denne persons adgang for organisationen?",
+    "restoreBlocked": "Gendannelse er ikke tilgængelig, før Core-gendannelse er anvendt. Adgangen forbliver suspenderet.",
+    "inviteExpires": "Udløber"
   },
   "learning": {
     "title": "Læringscenter",

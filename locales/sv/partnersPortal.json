@@ -917,7 +917,18 @@
       "noSelectionTitle": "Välj ett meddelande",
       "noSelectionBody": "Välj en konversation i listan för att läsa den här.",
       "unread": "Oläst",
-      "openRelated": "Öppna relaterad sida"
+      "openRelated": "Öppna relaterad sida",
+      "tabArchive": "Arkiv",
+      "tabTrash": "Papperskorg",
+      "archiveBlocked": "Arkiverade meddelanden visas här när du flyttar dem från Inkorg eller Skickat.",
+      "trashBlocked": "Borttagna meddelanden visas här när du flyttar dem. Återställ när som helst — inget raderas permanent.",
+      "moveToArchive": "Flytta till arkiv",
+      "moveToTrash": "Flytta till borttaget",
+      "restoreToInbox": "Återställ till inkorg",
+      "folderActionOk": "Mapp uppdaterad.",
+      "folderActionError": "Kunde inte uppdatera mapp. Försök igen.",
+      "archiveEmpty": "Inga arkiverade meddelanden.",
+      "trashEmpty": "Inga borttagna meddelanden."
     },
     "avatar": {
       "title": "Profilbild",

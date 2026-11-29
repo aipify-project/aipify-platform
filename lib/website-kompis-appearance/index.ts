@@ -34,3 +34,23 @@ export {
   projectAppearanceForAppPreview,
   resolveAppearanceRuntimeBindStatus,
 } from "./runtime-consumption";
+export {
+  APPEARANCE_WIDGET_RUNTIME_CHAIN,
+  PUBLIC_APPEARANCE_DTO_DEFAULTS,
+  toPublicAppearanceDto,
+} from "./public-appearance-dto";
+export type { PublicAppearanceDtoV1 } from "./public-appearance-dto";
+export {
+  WEBSITE_KOMPIS_APPEARANCE_PUBLISHED_SQL,
+  WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE,
+  publishAppearanceFailClosed,
+  projectPublishedAppearanceFromRpc,
+} from "./published-snapshot";
+export type { PublishedAppearanceRead } from "./published-snapshot";
+export {
+  WEBSITE_KOMPIS_APPEARANCE_ACCENT_SWATCH,
+  WEBSITE_KOMPIS_APPEARANCE_ACCENT_LABEL_KEYS,
+  isAppearanceAccentToken,
+  appearanceAccentSwatch,
+  appearanceAccentLabelKey,
+} from "./accent-labels";

@@ -660,7 +660,8 @@
     "sellersMessages": "Comunicación",
     "sellersAudit": "Exceptions & audit",
     "sellersSettings": "Seller settings",
-    "publishAndVerify": "Publicación y verificación"
+    "publishAndVerify": "Publicación y verificación",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "kompisAi": {
     "title": "Buddy AI",
@@ -1888,7 +1889,7 @@
       "folderInbox": "Bandeja",
       "folderSent": "Enviados",
       "folderArchive": "Archivo",
-      "archiveBlocked": "El archivo no es un estado guardado aparte. Los mensajes permanecen en el historial.",
+      "archiveBlocked": "Los hilos de vendedores archivados aparecen aquí cuando los mueves.",
       "auditFallback": "Evento registrado",
       "materialFilterAll": "Todos",
       "materialFilterDraft": "Borrador",
@@ -1956,7 +1957,19 @@
       "ratesFixedZero": "{amount} (configurado)",
       "ratesPercentOfNet": "{rate}% neto tras descuento (sin IVA)",
       "ratesEstimatedAmount": "estimación {amount}",
-      "ratesExVatNote": "Los precios de cliente y las comisiones son sin IVA. Las tarifas de producto antiguas se mantienen aparte y nunca se usan como comisión automática de variante."
+      "ratesExVatNote": "Los precios de cliente y las comisiones son sin IVA. Las tarifas de producto antiguas se mantienen aparte y nunca se usan como comisión automática de variante.",
+      "folderTrash": "Eliminados",
+      "trashBlocked": "Los hilos eliminados aparecen aquí. Restáuralos cuando quieras: el historial de la otra parte nunca se borra de forma permanente.",
+      "backToList": "Volver a la lista",
+      "foldersNav": "Carpetas",
+      "bulkUnavailable": "Selecciona conversaciones para revisar. Usa archivo o eliminados en un hilo abierto.",
+      "moveToArchive": "Mover al archivo",
+      "moveToTrash": "Mover a eliminados",
+      "restoreToInbox": "Restaurar a la bandeja",
+      "folderActionOk": "Carpeta actualizada.",
+      "folderActionError": "No se pudo actualizar la carpeta. Inténtalo de nuevo.",
+      "archiveEmpty": "No hay mensajes archivados.",
+      "trashEmpty": "No hay mensajes eliminados."
     },
     "messages": {
       "title": "Comunicación",
@@ -2673,7 +2686,7 @@
     },
     "seller": {
       "title": "Materiales de marketing",
-      "subtitle": "Banners, enlaces, archivos y plantillas de correo aprobados para el trabajo comercial."
+      "subtitle": "Materiales listos para promocionar Aipify y nuestros productos."
     },
     "platformTabs": {
       "overview": "Resumen",
@@ -2744,9 +2757,9 @@
     },
     "gates": {
       "writesOffTitle": "Publicación no activada",
-      "writesOffBody": "Guardar y publicar permanecen cerrados hasta que el propietario active los writers.",
+      "writesOffBody": "Guardar y publicar permanecen cerrados hasta que la publicación de materiales de marketing esté activada en este entorno.",
       "storageOffTitle": "Carga de archivos no activada",
-      "storageOffBody": "El almacenamiento privado permanece cerrado hasta un YES de Storage separado.",
+      "storageOffBody": "La carga privada de archivos permanece cerrada hasta que el almacenamiento esté activado en este entorno.",
       "backendOffTitle": "Servicio de materiales no listo",
       "backendOffBody": "Los materiales de Core aún no están disponibles. Los conteos permanecen no disponibles."
     },
@@ -2770,6 +2783,210 @@
       "withdrawn": "Retirado"
     },
     "featured": "Destacado",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marketing",
+      "selectProduct": "Seleccionar producto",
+      "moreLanguages": "Más idiomas",
+      "availableFormats": "Formatos disponibles",
+      "shareBannerTitle": "Comparte el banner en tu sitio web",
+      "personalSalesLink": "Tu enlace de ventas personal",
+      "htmlCodeReady": "Código HTML (listo para usar)",
+      "referralInserted": "Tu enlace de ventas personal se inserta automáticamente",
+      "copyHtml": "Copiar código HTML",
+      "downloadBanner": "Descargar banner",
+      "embedDisabledTitle": "Incrustación de imagen en el sitio no activada",
+      "embedDisabledBody": "Copia tu enlace de ventas personal y descarga el banner. La incrustación permanente de imagen permanece cerrada hasta aprobar la entrega pública.",
+      "copied": "Copiado",
+      "dimensionMismatch": "Las dimensiones de la imagen no coinciden con el formato seleccionado. Se conserva el original — sin recorte automático.",
+      "languageNeutral": "Neutro de idioma",
+      "preferredLanguageMissing": "No hay material publicado en el idioma de la interfaz — elige otro idioma abajo.",
+      "designSuggestions": "Sugerencias de diseño",
+      "linkOnlyHtmlHint": "El HTML incluye tu enlace de ventas personal. La incrustación de imagen se activa cuando se apruebe la entrega pública."
+    },
+    "formats": {
+      "webRecommended": "Recomendado para web",
+      "squareSocial": "Cuadrado (redes sociales)",
+      "portraitFeed": "Retrato (feed)",
+      "storiesReels": "Stories / Reels (móvil)",
+      "widescreenPresentation": "Widescreen (presentación)",
+      "wideHeader": "Encabezado ancho",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Rectángulo mediano",
+      "halfPage": "Media página",
+      "custom": "Tamaño personalizado"
+    },
+    "fields": {
+      "title": "Título",
+      "description": "Descripción",
+      "product": "Producto",
+      "category": "Categoría",
+      "audience": "Audiencia",
+      "language": "Idioma",
+      "url": "URL",
+      "subject": "Asunto",
+      "content": "Contenido",
+      "materialKey": "Clave de material"
+    },
+    "settings": {
+      "publishing": "Publicación",
+      "fileUpload": "Carga de archivos",
+      "publicEmbed": "Inserción de imagen en el sitio",
+      "enterprisePrograms": "Programas de ventas empresariales",
+      "signedUrlLifetime": "Vida útil de descarga firmada",
+      "maxUploadSize": "Tamaño máximo de carga",
+      "materialLanguages": "Idiomas de material disponibles",
+      "privateStorage": "Almacenamiento privado",
+      "on": "Activado",
+      "off": "Desactivado"
+    }
+  },
+  "globalAnnouncements": {
+    "title": "Centro global de anuncios y comunicación",
+    "subtitle": "Comunicación centralizada para clientes, Growth Partners, administradores de plataforma y equipos internos.",
+    "loading": "Preparando el centro de anuncios…",
+    "back": "Volver a la plataforma",
+    "principle": "Una comunicación clara y oportuna genera confianza entre clientes, partners y equipos internos.",
+    "emptyState": "No hay anuncios disponibles.",
+    "preparingTitle": "El centro de anuncios se está preparando",
+    "preparingMessage": "Esta área permitirá a Aipify Group AS publicar actualizaciones de plataforma, mensajes a clientes, anuncios de versiones y comunicaciones a Growth Partners.",
+    "errorTitle": "El centro de anuncios no está disponible temporalmente",
+    "errorMessage": "Aipify no pudo completar esta operación ahora. El problema se ha registrado para revisión.",
+    "sections": {
+      "overview": "Overview",
+      "announcements": "Announcement table",
+      "create": "Create announcement",
+      "analytics": "Announcement analytics",
+      "audit": "Audit log",
+      "filters": "Filters"
+    },
+    "overview": {
+      "active": "Active announcements",
+      "scheduled": "Scheduled messages",
+      "drafts": "Draft messages",
+      "campaigns": "Targeted campaigns",
+      "deliveryRate": "Delivery success rate",
+      "requiringReview": "Messages requiring review"
+    },
+    "table": {
+      "title": "Title",
+      "category": "Category",
+      "audience": "Audience",
+      "status": "Status",
+      "scheduledDate": "Scheduled date",
+      "createdBy": "Created by",
+      "actions": "Actions",
+      "views": "Views",
+      "emailOpens": "Email opens",
+      "clickRate": "Click rate",
+      "deliverySuccess": "Delivery success rate",
+      "event": "Event"
+    },
+    "categories": {
+      "system_update": "System updates",
+      "maintenance_notice": "Maintenance notices",
+      "feature_release": "New feature releases",
+      "security_notification": "Security notifications",
+      "billing_communication": "Billing communications",
+      "growth_partner_update": "Growth Partner updates",
+      "internal_communication": "Internal communications"
+    },
+    "audiences": {
+      "all_customers": "All customers",
+      "trial_customers": "Trial customers",
+      "enterprise_customers": "Enterprise customers",
+      "growth_partners": "Growth Partners",
+      "super_admins": "Super Admins",
+      "platform_admins": "Platform Admins",
+      "internal_teams": "Internal teams",
+      "sellers_and_app_customers": "Vendedores y clientes APP"
+    },
+    "statuses": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "published": "Published",
+      "expired": "Expired",
+      "cancelled": "Cancelled",
+      "archived": "Archived"
+    },
+    "channels": {
+      "in_app": "In-app notifications",
+      "email": "Email",
+      "dashboard_banner": "Dashboard banners",
+      "notification_center": "Notification center"
+    },
+    "form": {
+      "title": "Title",
+      "summary": "Summary",
+      "fullContent": "Full content",
+      "category": "Category",
+      "audience": "Audience",
+      "channels": "Delivery channels",
+      "publishDate": "Publish date",
+      "expirationDate": "Expiration date",
+      "scheduledDate": "Scheduled date",
+      "requiresApproval": "Requires approval before publishing",
+      "create": "Create announcement",
+      "country": "Country filter",
+      "language": "Language filter",
+      "plan": "Subscription plan filter"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "duplicate": "Duplicate",
+      "publish": "Publish",
+      "schedule": "Schedule",
+      "archive": "Archive",
+      "approve": "Approve",
+      "cancel": "Cancel",
+      "applying": "Applying…"
+    },
+    "filters": {
+      "category": "Category",
+      "audience": "Audience",
+      "status": "Status",
+      "country": "Country",
+      "language": "Language",
+      "plan": "Subscription plan",
+      "allCategories": "All categories",
+      "allAudiences": "All audiences",
+      "allStatuses": "All statuses",
+      "apply": "Apply filters"
+    },
+    "accessDeniedTitle": "Acceso denegado",
+    "accessDeniedMessage": "Se requiere acceso de administrador de plataforma para abrir el centro de anuncios.",
+    "notProvisionedTitle": "El centro de anuncios no está disponible en este entorno",
+    "notProvisionedMessage": "Faltan tablas o RPC de Core para anuncios. Aplique la migración Phase 272 aprobada con un YES aparte antes de usar este centro.",
+    "retry": "Intentar de nuevo",
+    "emailChannelUnavailable": "El envío por correo permanece desactivado. Los anuncios del portal solo se pueden preparar y seguir por estado.",
+    "confirmPublish": "¿Publicar este anuncio en el portal? Esto no envía correo.",
+    "broadcastGroups": {
+      "label": "Grupo de destinatarios",
+      "sellers": "Vendedores",
+      "appCustomers": "Clientes APP",
+      "both": "Ambos",
+      "bothUnavailable": "Ambos usan una sola audiencia Core con deduplicación. El correo permanece desactivado.",
+      "mappedAudience": "Audiencia guardada"
+    }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
+  },
+  "analytics": {
+    "nav": {
+      "productOfAipify": "Product of Aipify"
+    }
   }
 }

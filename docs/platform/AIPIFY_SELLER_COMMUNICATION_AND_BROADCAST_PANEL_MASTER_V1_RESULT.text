@@ -1,0 +1,65 @@
+AIPIFY_SELLER_COMMUNICATION_AND_BROADCAST_PANEL_MASTER_V1 — RESULT
+Agent 3 · feat/seller-communication-broadcast-panel-v1
+worktree: /Users/veltrix/Development/aipify-agent3-seller-communication-broadcast-v1
+base: origin/main 77d525651
+HEAD: 9ce2cf84c
+PR: https://github.com/aipify-project/aipify-platform/pull/570
+
+PRODUCTION_CORE_RELEASE_GATE=PASS (unchanged). Prior activation gates still closed
+(purchaseCtaAllowed=false, email off, Support Notify V3 no reapply, no freeze/DNS/Stripe).
+
+A BASELINE — mapped
+ Platform sellers messages: /platform/sellers/messages + csp_* RPCs (Staging+Prod present)
+ Announcement center: /platform/communications/announcement-center + Phase 272
+   Production: global_announcements LIVE
+   Staging: MISSING table/RPCs (blocks Staging GACC QA)
+ Partner messages: /app/sales-partner/messages · /partners/account/messages
+ Unread bell: presence SoT; CSP count RPC still deferred
+
+B SELLER MESSAGE DESK — CODE_READY
+ 3-column: folders | conversation list | thread+composer
+ Folders: Inbox, Sent, Archive, Deleted
+ Archive/Deleted honest unavailable until folder-state YES
+ Modal composer; mobile list→thread→back; multi-select review-only
+ No hard delete; counterpart history preserved
+
+C ANNOUNCEMENT / BROADCAST — CODE_READY
+ Root cause stuck "Forbereder kunngjøringssenter…": error path reused loading string
+ Fixed: forbidden / not_provisioned / error + retry; AipifyLoader
+ API: guardPrivilegedPlatformApi; external fan-out actions blocked
+ Recipient groups: Sellers→growth_partners, APP→all_customers, Both unavailable
+ Email channel unavailable copy; publish confirm; portal channels only
+
+D SALES PARTNER SCOPE — fail-closed unchanged; no UnoNight specialty; no license activation
+
+E NOTIFICATION BELL — BLOCKED on unread count RPC YES
+ (docs/platform/sql-candidates/csp_partner_message_unread_count_rpc_v1.sql)
+
+F DESIGN/i18n — en/no/sv/da/pl/uk/es keys added (incl. ES globalAnnouncements gap fill)
+
+G QA
+ Unit: broadcast-recipient-groups + seller-message-desk PASS
+ Staging browser/RPC E2E: BLOCKED (no authorized sessions this job; Staging GACC missing)
+ Production mass-broadcast QA: forbidden by master (not performed)
+
+H DELIVERY
+ Ordinary UI/API code → PR (merge after CI)
+ SQL/apply: YES pack only — not applied
+
+STATUS BY FUNCTION
+ Announcement UX/API: CODE_READY=yes INTEGRATION_READY=partial LIVE=pending_merge E2E=no COMPLETE=no
+ Seller message desk UX: CODE_READY=yes INTEGRATION_READY=partial LIVE=pending_merge E2E=no COMPLETE=no
+ Archive/trash Core: CODE_READY=no (candidate) INTEGRATION=no LIVE=no E2E=no COMPLETE=no
+ Partner red bell unread: CODE_READY=no INTEGRATION=no LIVE=no E2E=no COMPLETE=no
+ Overall COMPLETE=no
+
+YES REMAINING (priority)
+1) Staging apply Phase 272 migration 20261459000000_global_announcements_communication_center_phase272.sql
+2) Authorized Staging sessions (admin + seller) for message E2E + red bell
+3) Apply csp_partner_message_folder_state_v1.sql (after local PG proof)
+4) Apply csp_partner_message_unread_count_rpc_v1.sql
+5) Optional dual "both" audience Core design
+
+Report: docs/platform/AIPIFY_SELLER_COMMUNICATION_AND_BROADCAST_PANEL_MASTER_V1_REPORT.md
+YES pack: docs/platform/AIPIFY_SELLER_COMMUNICATION_AND_BROADCAST_PANEL_MASTER_V1_YES_PACK.md
+Downloads: /Users/veltrix/Downloads/AIPIFY_SELLER_COMMUNICATION_AND_BROADCAST_PANEL_MASTER_V1_RESULT.text

@@ -345,7 +345,8 @@
     "sellersAudit": "Avvikelser och revision",
     "sellersSettings": "Säljarinställningar",
     "analyticsOverview": "Analys",
-    "publishAndVerify": "Publicering och verifiering"
+    "publishAndVerify": "Publicering och verifiering",
+    "analyticsProductOfAipify": "Product of Aipify"
   },
   "executive": {
     "title": "Executive Center",
@@ -3196,7 +3197,8 @@
   "analytics": {
     "nav": {
       "customerJourneys": "Kundresor",
-      "overview": "Översikt"
+      "overview": "Översikt",
+      "productOfAipify": "Product of Aipify"
     },
     "overview": {
       "title": "Plattformsanalys",
@@ -4517,7 +4519,8 @@
       "growth_partners": "Growth Partners",
       "super_admins": "Super Admins",
       "platform_admins": "Plattformsadministratörer",
-      "internal_teams": "Interna team"
+      "internal_teams": "Interna team",
+      "sellers_and_app_customers": "Säljare och APP-kunder"
     },
     "statuses": {
       "draft": "Utkast",
@@ -4571,6 +4574,21 @@
       "allAudiences": "Alla målgrupper",
       "allStatuses": "Alla statusar",
       "apply": "Tillämpa filter"
+    },
+    "accessDeniedTitle": "Åtkomst nekad",
+    "accessDeniedMessage": "Plattformsadministratörsåtkomst krävs för att öppna meddelandecentret.",
+    "notProvisionedTitle": "Meddelandecentret är inte tillgängligt i den här miljön",
+    "notProvisionedMessage": "Core-tabeller eller RPC:er för meddelanden saknas här. Använd godkänd Phase 272-migration med separat YES innan centret kan användas.",
+    "retry": "Försök igen",
+    "emailChannelUnavailable": "E-postleverans är avstängd. Portalmeddelanden kan bara utarbetas och följas med status.",
+    "confirmPublish": "Publicera det här meddelandet i portalen? Detta skickar ingen e-post.",
+    "broadcastGroups": {
+      "label": "Mottagargrupp",
+      "sellers": "Säljare",
+      "appCustomers": "APP-kunder",
+      "both": "Båda",
+      "bothUnavailable": "Båda använder en Core-målgrupp med deduplicering. E-post förblir av.",
+      "mappedAudience": "Lagrad mottagargrupp"
     }
   },
   "voiceOfCustomer": {
@@ -8642,7 +8660,7 @@
       "folderInbox": "Inkorg",
       "folderSent": "Skickat",
       "folderArchive": "Arkiv",
-      "archiveBlocked": "Arkiv är inte ett separat lagrat läge. Meddelandena stannar i historiken.",
+      "archiveBlocked": "Arkiverade säljartrådar visas här när du flyttar dem.",
       "auditFallback": "Registrerad händelse",
       "materialFilterAll": "Alla",
       "materialFilterDraft": "Utkast",
@@ -8716,7 +8734,19 @@
       "ratesFixedZero": "{amount} (konfigurerad)",
       "ratesPercentOfNet": "{rate} % av netto efter rabatt (exkl. moms)",
       "ratesEstimatedAmount": "uppskattning {amount}",
-      "ratesExVatNote": "Kundpriser och provisioner är exkl. moms. Äldre produktsatser hålls åtskilda och används aldrig som automatisk variantsprovision."
+      "ratesExVatNote": "Kundpriser och provisioner är exkl. moms. Äldre produktsatser hålls åtskilda och används aldrig som automatisk variantsprovision.",
+      "folderTrash": "Borttaget",
+      "trashBlocked": "Borttagna säljartrådar visas här. Återställ när som helst — motpartens historik raderas aldrig permanent.",
+      "backToList": "Tillbaka till listan",
+      "foldersNav": "Mappar",
+      "bulkUnavailable": "Välj konversationer för granskning. Använd arkiv eller borttaget på en öppen tråd.",
+      "moveToArchive": "Flytta till arkiv",
+      "moveToTrash": "Flytta till borttaget",
+      "restoreToInbox": "Återställ till inkorg",
+      "folderActionOk": "Mapp uppdaterad.",
+      "folderActionError": "Kunde inte uppdatera mapp. Försök igen.",
+      "archiveEmpty": "Inga arkiverade meddelanden.",
+      "trashEmpty": "Inga borttagna meddelanden."
     },
     "messages": {
       "title": "Kommunikation",
@@ -9352,7 +9382,7 @@
     },
     "seller": {
       "title": "Marknadsmaterial",
-      "subtitle": "Godkända banners, länkar, filer och e-postmallar för säljarbete."
+      "subtitle": "Färdigt material du kan använda för att marknadsföra Aipify och våra produkter."
     },
     "platformTabs": {
       "overview": "Översikt",
@@ -9423,9 +9453,9 @@
     },
     "gates": {
       "writesOffTitle": "Publicering är inte aktiverad",
-      "writesOffBody": "Utkast och publicering är stängda tills ägaren aktiverar skrivare för marknadsmaterial.",
+      "writesOffBody": "Utkast och publicering förblir stängda tills marknadsföringsmaterial-publicering är aktiverad för denna miljö.",
       "storageOffTitle": "Filuppladdning är inte aktiverad",
-      "storageOffBody": "Privat lagring är stängd tills separat Storage-YES godkänns.",
+      "storageOffBody": "Privat filuppladdning förblir stängd tills lagring är aktiverad för denna miljö.",
       "backendOffTitle": "Materialtjänsten är inte redo",
       "backendOffBody": "Core-material är inte tillgängligt ännu. Antal förblir otillgängliga."
     },
@@ -9449,6 +9479,76 @@
       "withdrawn": "Tillbakadragen"
     },
     "featured": "Utvald",
-    "unavailable": "—"
+    "unavailable": "—",
+    "premium": {
+      "eyebrow": "Marknadsföring",
+      "selectProduct": "Välj produkt",
+      "moreLanguages": "Fler språk",
+      "availableFormats": "Tillgängliga format",
+      "shareBannerTitle": "Dela banner på din webbplats",
+      "personalSalesLink": "Din personliga säljlänk",
+      "htmlCodeReady": "HTML-kod (klar att använda)",
+      "referralInserted": "Din personliga säljlänk infogas automatiskt",
+      "copyHtml": "Kopiera HTML-kod",
+      "downloadBanner": "Ladda ner banner",
+      "embedDisabledTitle": "Bildinbäddning på webbplats är inte aktiverad",
+      "embedDisabledBody": "Kopiera din personliga säljlänk och ladda ner bannern. Permanent bildinbäddning förblir stängd tills offentlig leverans är godkänd.",
+      "copied": "Kopierat",
+      "dimensionMismatch": "Bildmåtten matchar inte valt format. Originalet bevaras — ingen automatisk beskärning.",
+      "languageNeutral": "Språkneutral",
+      "preferredLanguageMissing": "Inget publicerat material på ditt gränssnittsspråk — välj ett annat språk nedan.",
+      "designSuggestions": "Designförslag",
+      "linkOnlyHtmlHint": "HTML innehåller din personliga säljlänk. Bildinbäddning aktiveras när offentlig leverans är godkänd."
+    },
+    "formats": {
+      "webRecommended": "Rekommenderas för webben",
+      "squareSocial": "Kvadratisk (sociala medier)",
+      "portraitFeed": "Porträtt (feed)",
+      "storiesReels": "Stories / Reels (mobil)",
+      "widescreenPresentation": "Widescreen (presentation)",
+      "wideHeader": "Bred sidhuvudsbanner",
+      "leaderboard": "Leaderboard",
+      "mediumRectangle": "Medelstor rektangel",
+      "halfPage": "Halvsida",
+      "custom": "Anpassad storlek"
+    },
+    "fields": {
+      "title": "Titel",
+      "description": "Beskrivning",
+      "product": "Produkt",
+      "category": "Kategori",
+      "audience": "Målgrupp",
+      "language": "Språk",
+      "url": "URL",
+      "subject": "Ämne",
+      "content": "Innehåll",
+      "materialKey": "Materialnyckel"
+    },
+    "settings": {
+      "publishing": "Publicering",
+      "fileUpload": "Filuppladdning",
+      "publicEmbed": "Inbäddning av webbplatsbild",
+      "enterprisePrograms": "Företagsförsäljningsprogram",
+      "signedUrlLifetime": "Livstid för signerad nedladdning",
+      "maxUploadSize": "Maximal uppladdningsstorlek",
+      "materialLanguages": "Tillgängliga materialspråk",
+      "privateStorage": "Privat lagring",
+      "on": "På",
+      "off": "Av"
+    }
+  },
+  "productOfAipifyAnalytics": {
+    "title": "Product of Aipify",
+    "subtitle": "Attribution clicks and coverage across approved surfaces. Metrics stay unavailable until persistence is activated — never shown as false zeros.",
+    "unavailableTitle": "Metrics unavailable",
+    "unavailableBody": "Click analytics are not activated yet. The Product of Aipify link still works; aggregate reporting waits for an approved persistence gate.",
+    "scannersNote": "Redirect hits can include scanners and prefetch. They are not counted as confirmed human visits.",
+    "coverageTitle": "Surface coverage",
+    "wired": "Wired",
+    "partial": "Partial",
+    "notVerified": "Not verified",
+    "frozen": "Frozen / out of scope",
+    "retry": "Try again",
+    "nav": "Product of Aipify"
   }
 }

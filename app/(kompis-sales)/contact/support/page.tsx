@@ -8,6 +8,8 @@ import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales
 import { getSupportIntakeGateState } from "@/lib/support-intake";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
 
+const SUPPORT_CANONICAL = "https://aipify.ai/contact/support";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await loadKompisWebSalesRouteContext();
   const dict = await getDictionary(locale, ["marketing"]);
@@ -21,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
         : "marketing.supportIntake.subtitleInactive",
     ),
     robots: { index: true, follow: true },
-    alternates: { canonical: "https://aipify.ai/contact/support" },
+    alternates: { canonical: SUPPORT_CANONICAL },
   };
 }
 

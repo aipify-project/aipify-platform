@@ -41,7 +41,7 @@ const WAREHOUSE_PATTERN =
   /^(logistics|dropshipping|supplier|multiStore|warehouse|inventory|commercePerformance|globalCommerce)/i;
 
 const GROWTH_PARTNERS_PATTERN =
-  /^(growthPartner|partnerSuccess|partnerCertification|partnerAdvisor|growthPortal|growthEvolution)/;
+  /^(growthPartner|partnerSuccess|partnerCertification|partnerAdvisor|growthPortal|growthEvolution|salesPartnerCommercial)/;
 
 const MARKETPLACE_PATTERN =
   /^(marketplace|skillStore|skillsMarketplace|moduleMarketplace|appEcosystem|businessPackMarketplace|companionMarketplace|globalEcosystemMarketplace|commerceCompanion|appStore|licenseDashboard)/;

@@ -8,6 +8,8 @@ import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales
 import { getSection } from "@/lib/marketing/parse-marketing";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
 
+const GROWTH_PARTNERS_CANONICAL = "https://aipify.ai/growth-partners";
+
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await loadKompisWebSalesRouteContext();
   const dict = await getDictionary(locale, ["marketing"]);
@@ -25,19 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: meta?.title,
     description: meta?.description,
     robots: { index: true, follow: true },
-    alternates: {
-      canonical: "https://aipify.ai/growth-partners",
-      languages: {
-        en: "https://aipify.ai/growth-partners",
-        no: "https://aipify.ai/growth-partners",
-        sv: "https://aipify.ai/growth-partners",
-        da: "https://aipify.ai/growth-partners",
-        pl: "https://aipify.ai/growth-partners",
-        uk: "https://aipify.ai/growth-partners",
-        es: "https://aipify.ai/growth-partners",
-        "x-default": "https://aipify.ai/growth-partners",
-      },
-    },
+    alternates: { canonical: GROWTH_PARTNERS_CANONICAL },
   };
 }
 

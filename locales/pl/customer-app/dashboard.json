@@ -1301,5 +1301,55 @@
       "deliverySuccessRate": "Delivery success",
       "rebookingRate": "Rebooking rate"
     }
+  },
+  "team": {
+    "title": "Team",
+    "subtitle": "People who access your Aipify workspace.",
+    "loading": "Preparing team overview…",
+    "empty": "No team members found.",
+    "members": "Team members",
+    "invitations": "Invitations",
+    "noInvitations": "No pending invitations.",
+    "achievementBadges": "Your achievement badges",
+    "noAchievementBadges": "Complete training certifications to earn profile badges.",
+    "viewCertifications": "View certifications",
+    "columns": {
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Działania"
+    },
+    "inviteSoon": "Dostarczanie e-maili z zaproszeniami nie jest podłączone. Możesz przygotować zaproszenie z limitem miejsc i udostępnić link konfiguracyjny ręcznie.",
+    "statusLabels": {
+      "active": "Active",
+      "pending": "Pending",
+      "invited": "Invited",
+      "inactive": "Inactive",
+      "suspended": "Zawieszony"
+    },
+    "loadError": "Nie udało się wczytać danych zespołu. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "unavailable": "Dane zespołu nie są dostępne dla tej przestrzeni roboczej.",
+    "suspend": "Zawieś dostęp",
+    "suspendConfirm": "Zawiesić dostęp tej osoby do organizacji? Administrator może później przywrócić dostęp.",
+    "saveRole": "Zapisz rolę",
+    "actionError": "Nie udało się zapisać zmiany. Sprawdź uprawnienia i spróbuj ponownie.",
+    "actionSaved": "Dostęp zaktualizowany.",
+    "invitePrepareTitle": "Przygotuj zaproszenie",
+    "inviteEmail": "E-mail",
+    "inviteName": "Imię i nazwisko",
+    "invitePrepare": "Przygotuj zaproszenie",
+    "invitePrepared": "Zaproszenie przygotowane.",
+    "inviteEmailNotSent": "Nie wysłano e-maila z zaproszeniem.",
+    "inviteSetupLink": "Link konfiguracyjny",
+    "inviteSeatBlocked": "Brak dostępnych miejsc dla pracowników. Sprawdź pojemność subskrypcji przed zaproszeniem.",
+    "inviteAlreadyPending": "Zaproszenie na ten adres e-mail już oczekuje.",
+    "cancelInvite": "Anuluj zaproszenie",
+    "cancelInviteConfirm": "Anulować to oczekujące zaproszenie? Link konfiguracyjny przestanie działać.",
+    "restore": "Przywróć dostęp",
+    "restoreConfirm": "Przywrócić dostęp tej osoby w organizacji?",
+    "restoreBlocked": "Przywracanie jest niedostępne, dopóki Core nie zostanie zastosowany. Dostęp pozostaje zawieszony.",
+    "inviteExpires": "Wygasa"
   }
 }

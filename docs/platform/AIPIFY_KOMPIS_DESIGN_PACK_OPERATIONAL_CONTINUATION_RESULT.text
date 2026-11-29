@@ -1,0 +1,72 @@
+AIPIFY_KOMPIS_DESIGN_PACK_OPERATIONAL_CONTINUATION — RESULT
+
+Status: CODE_READY + #586 LIVE · continuation PR OPEN · not COMPLETE · not E2E_VERIFIED
+PR: https://github.com/aipify-project/aipify-platform/pull/592
+HEAD: b94fe8e31
+Agent 2 | 2026-11-29
+Branch: agent/kompis-design-pack-operational-continuation-v7
+Baseline main tip at PR: includes #586 merge 4e9623d16
+
+## 1) #586 finish — DONE / LIVE
+
+- CI: Vercel Preview Comments + aipify-platform + aipify-platform-iz5z SUCCESS
+- Merged: 2026-11-29T08:54:03Z · mergeCommit 4e9623d16
+- Production LIVE: deployment 8142754108 (aipify-platform) + 8142754417 (aipify-platform-iz5z) state=success
+
+## 2) Staging Core parity (read-only)
+
+Staging auedugihkduoaikfusqe vs Production qbcqoixhrvhnuwphefvw:
+
+PRESENT both: website_kompis_appearance_settings · get/upsert appearance · get_app_organization_context · organization_users(status,role)
+
+Staging MISSING (block Bedrift V5): get_customer_team_center · has_organization_permission · _app_is_non_production_identity · team_invitations · suspend/update role · meetings · create_app_portal_meeting_action · appearance published snapshot
+
+Production MISSING (additive candidates): restore_organization_user · publish/public appearance snapshot · invite_employee (uses invite_organization_user / invite_workspace_member instead)
+
+No SQL applied this job.
+
+## 3) Appearance save / publish / widget
+
+| Path | Status |
+| --- | --- |
+| Production draft writer env | LIVE (AIPIFY_CORE_ENV=production + WRITER_ACTIVATION=production on aipify-platform) |
+| Draft save/reload (authenticated) | INTEGRATION_READY / LIVE path open — E2E session not run this job |
+| Publish | BLOCKED PUBLISH_LIVE=false + snapshot SQL not applied |
+| Visitor widget color proof | BLOCKED — needs publish + Public Chain bind YES; APP preview ≠ live widget |
+| Staging draft writer env | BLOCKED — needs Staging env YES |
+
+## 4) Design Studio / Design Pack
+
+- LIVE APP: /app/website-kompis/design-studio · 10 themes · premium gated
+- Entitlement now reads loadAppSoftwareCatalog activeProductKeys (fail-closed until Agent 1 marks design_pack)
+- Agent 1 contract: lib/kompis-design-pack/agent1-contract.ts (no price hardcode)
+- purchaseCtaAllowed=false
+
+## 5) Bedrift remainder
+
+Team UI CODE_READY; Staging Core deps BLOCKED (YES §1). Invite email OFF (Agent 4). Restore SQL candidate unchanged SHA ee604acc…
+
+## 6) Unified YES pack
+
+docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_OPERATIONAL_CONTINUATION_YES_PACK.md
+Order: Staging Identity/Team baseline → Staging writer env → V5 four SQL → publish-live → Public Chain bind → Production follow-on → Agent 1 Design Pack price → Agent 4 email
+
+## 7) Protected Kompis string
+
+- No protectedRuntimeFiles edited
+- Known freeze drift=3 on main documented; no rebaseline
+- Design fail-safe: draft fail-closed / publish fail-closed / premium fail-closed
+
+## Status labels
+
+| Function | Status |
+| --- | --- |
+| #586 Design Pack APP | LIVE |
+| Appearance draft (Production env) | LIVE (gate) · E2E_VERIFIED no |
+| Appearance publish | CODE_READY · APPLY_BLOCKED |
+| Visitor bind | BLOCKED (freeze YES) |
+| Staging Team/Identity | PARITY_GAP · YES §1 |
+| Design Studio UI | LIVE · premium NOT_ENTITLED until Agent 1 |
+| Invite email | OFF |
+| Continuation #592 | OPEN |
+| COMPLETE | no |

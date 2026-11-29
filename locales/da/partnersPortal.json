@@ -917,7 +917,18 @@
       "noSelectionTitle": "Vælg en besked",
       "noSelectionBody": "Vælg en samtale fra listen for at læse den her.",
       "unread": "Ulæst",
-      "openRelated": "Åbn relateret side"
+      "openRelated": "Åbn relateret side",
+      "tabArchive": "Arkiv",
+      "tabTrash": "Papirkurv",
+      "archiveBlocked": "Arkiverede beskeder vises her, når du flytter dem fra Indbakke eller Sendt.",
+      "trashBlocked": "Slettede beskeder vises her, når du flytter dem. Gendan når som helst — intet slettes permanent.",
+      "moveToArchive": "Flyt til arkiv",
+      "moveToTrash": "Flyt til slettet",
+      "restoreToInbox": "Gendan til indbakke",
+      "folderActionOk": "Mappe opdateret.",
+      "folderActionError": "Kunne ikke opdatere mappe. Prøv igen.",
+      "archiveEmpty": "Ingen arkiverede beskeder.",
+      "trashEmpty": "Ingen slettede beskeder."
     },
     "avatar": {
       "title": "Profilbillede",
