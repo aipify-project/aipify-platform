@@ -18,8 +18,8 @@ export const TENANT_SELLER_MESSAGES_V9_SQL_PATH =
 export const TENANT_SELLER_MESSAGES_V9_SQL_SHA256 =
   "8f10ea0a7edd875b237332bb7b3f96110486f7be25b510b83545d8d5ad292747" as const;
 
-/** Flip only after Production apply + postflight of the V8 SQL candidate. */
-export const TENANT_SELLER_MESSAGES_CORE_APPLIED = false as const;
+/** Production writer — YES_TENANT_SELLER_MESSAGES_CORE_APPLIED after V8+V9 postflight. */
+export const TENANT_SELLER_MESSAGES_CORE_APPLIED = true as const;
 
 export const TENANT_SELLER_MESSAGE_RPCS = [
   "tcm_send_program_message",

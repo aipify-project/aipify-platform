@@ -6,9 +6,7 @@ import {
 } from "./core-client";
 
 const rpc = {
-  rpc: async () => {
-    throw new Error("rpc_must_not_run_when_core_not_applied");
-  },
+  rpc: async () => ({ data: null, error: { message: "fixture_rpc_denied" } }),
 };
 
 async function run(): Promise<void> {
@@ -19,21 +17,21 @@ async function run(): Promise<void> {
     body: "hello",
   });
   assert.equal(send.ok, false);
-  if (!send.ok) assert.equal(send.error, "core_not_applied");
+  if (!send.ok) assert.equal(send.error, "rpc_error");
 
   const folder = await setTenantSellerMessageFolder(rpc, {
     messageIds: ["m1"],
     folder: "archive",
   });
   assert.equal(folder.ok, false);
-  if (!folder.ok) assert.equal(folder.error, "core_not_applied");
+  if (!folder.ok) assert.equal(folder.error, "rpc_error");
 
   const restored = await restoreTenantSellerMessageFolder(rpc, {
     messageIds: ["m1"],
     folder: "inbox",
   });
   assert.equal(restored.ok, false);
-  if (!restored.ok) assert.equal(restored.error, "core_not_applied");
+  if (!restored.ok) assert.equal(restored.error, "rpc_error");
 }
 
 run()
