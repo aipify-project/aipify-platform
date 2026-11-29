@@ -727,6 +727,20 @@
         "academy": "Opplæring og hjelp for selgerprogrammet.",
         "email_templates": "Produktsystemmeldinger — Stripe eier betalingskvitteringer."
       }
+    },
+    "commission": {
+      "policyTitle": "Provisjonsregler fra Core",
+      "noHardcodedRates": "Beløp kommer fra Core-oppgjørsregistre — denne skjermen finner ikke på priser eller prosenter.",
+      "ledgerWaiting": "Provisjonsposter vises her når Core har bekreftede salg for programmet ditt.",
+      "rules": {
+        "monthly_first": "Månedlige planer: første bekreftede betaling registrerer ventende provisjon til andre betalte periode.",
+        "monthly_second": "Månedlige planer: provisjon opptjenes etter andre bekreftede betalte periode.",
+        "annual_first": "Årlige og engangsplaner: provisjon opptjenes ved første bekreftede betalte periode.",
+        "no_renewal": "Fornyelser gir aldri ekstra provisjon.",
+        "refund_reversal": "Refusjoner og chargebacks reverserer provisjon, mens historikk beholdes.",
+        "percent_blocked": "Prosentoppgjør forblir stengt til Core aktiverer det.",
+        "payout_manual": "Utbetalinger er manuelle — aldri automatisk bankoverføring fra denne skjermen."
+      }
     }
   }
 }

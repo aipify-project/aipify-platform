@@ -210,6 +210,20 @@
         "academy": "Formación y ayuda para el programa de vendedores.",
         "email_templates": "Mensajes del producto: Stripe gestiona los recibos de pago."
       }
+    },
+    "commission": {
+      "policyTitle": "Reglas de comisión desde Core",
+      "noHardcodedRates": "Los importes provienen de los registros de liquidación de Core: esta pantalla no inventa precios ni porcentajes.",
+      "ledgerWaiting": "Los asientos de comisión aparecen aquí cuando Core confirma ventas para su programa.",
+      "rules": {
+        "monthly_first": "Planes mensuales: el primer pago confirmado registra comisión pendiente hasta el segundo periodo pagado.",
+        "monthly_second": "Planes mensuales: la comisión se acumula tras el segundo periodo pagado confirmado.",
+        "annual_first": "Planes anuales y de pago único: la comisión se acumula en el primer periodo pagado confirmado.",
+        "no_renewal": "Las renovaciones nunca generan comisión adicional.",
+        "refund_reversal": "Los reembolsos y contracargos revierten la comisión y conservan el historial.",
+        "percent_blocked": "La liquidación porcentual permanece bloqueada hasta que Core la active.",
+        "payout_manual": "Los pagos son manuales: nunca una transferencia bancaria automática desde esta pantalla."
+      }
     }
   }
 }

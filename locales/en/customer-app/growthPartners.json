@@ -726,6 +726,20 @@
         "academy": "Training and help for your seller program.",
         "email_templates": "Product system messages — Stripe owns payment receipts."
       }
+    },
+    "commission": {
+      "policyTitle": "Commission rules from Core",
+      "noHardcodedRates": "Amounts come from Core product settlement records — this screen never invents prices or percentages.",
+      "ledgerWaiting": "Commission ledger entries appear here when Core has confirmed sales for your program.",
+      "rules": {
+        "monthly_first": "Monthly plans: first confirmed payment registers pending commission until the second paid period.",
+        "monthly_second": "Monthly plans: commission accrues after the second confirmed paid period.",
+        "annual_first": "Annual and one-time plans: commission accrues on the first confirmed paid period.",
+        "no_renewal": "Renewals never earn additional commission.",
+        "refund_reversal": "Refunds and chargebacks reverse commission while keeping history.",
+        "percent_blocked": "Percent settlement stays blocked until Core activates it.",
+        "payout_manual": "Payouts are manual — never automatic bank transfer from this screen."
+      }
     }
   }
 }

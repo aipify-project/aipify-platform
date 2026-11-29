@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { SalesPartnerCommercialSurfacePanel } from "@/components/app/sales-partner-commercial";
+import { SalesPartnerCommercialMessagesPanel } from "@/components/app/sales-partner-commercial";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 
-/** Tenant seller messages — Agent 3 Core ownership; thin APP host. */
+/** Tenant seller messages — Agent 3 TCM Core ownership; thin APP host. */
 export default async function SalesPartnerMessagesPage() {
   const ctx = await loadCommercialSalesPartnerPage();
   if (ctx.mode === "unauthorized") {
@@ -14,11 +14,10 @@ export default async function SalesPartnerMessagesPage() {
   }
 
   return (
-    <SalesPartnerCommercialSurfacePanel
+    <SalesPartnerCommercialMessagesPanel
       labels={ctx.labels}
-      surfaceId="messages"
+      programId={ctx.programId}
       licenseActive={ctx.licenseActive}
-      emptyActionHref="/app/sales-partner"
     />
   );
 }

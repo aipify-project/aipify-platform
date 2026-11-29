@@ -16,14 +16,7 @@ export type CommercialPageContext =
       licenseLevelKey: string | null;
       maxActiveSellers: number | null;
       organizationId: string | null;
-      labels: Awaited<ReturnType<typeof getSalesPartnerCommercialLabels>>;
-    }
-  | {
-      mode: "tenant_commercial_pending";
-      licenseActive: false;
-      licenseLevelKey: null;
-      maxActiveSellers: null;
-      organizationId: string | null;
+      programId: string | null;
       labels: Awaited<ReturnType<typeof getSalesPartnerCommercialLabels>>;
     };
 
@@ -44,6 +37,7 @@ export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageCo
     licenseLevelKey: access.licenseLevelKey,
     maxActiveSellers: access.maxActiveSellers,
     organizationId: access.organizationId,
+    programId: access.programId,
     labels,
   };
 }

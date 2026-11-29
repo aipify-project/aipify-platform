@@ -1,0 +1,32 @@
+AGENT 4 V16 — Legal drafts status (NOT published)
+Related: lib/legal/public-policy.ts · docs/legal/AIPIFY_LEGAL_PUBLIC_PAGES_REVIEW_PACK_V7.md
+
+DRAFT MARKING REQUIRED until YES_AGENT4_V16_LEGAL_PUBLISH.
+
+Policies in scope (all seven languages en/no/sv/da/pl/uk/es):
+- Privacy Policy
+- Terms of Service
+- Subscription & Refund Policy
+- Cookie Policy
+- Data Processing Agreement (DPA)
+
+Documented facts that may be used (do not invent beyond these):
+- Company: Aipify Group AS, Norway
+- Product: Aipify Business Operating System (ABOS)
+- Stripe handles payment receipts and refund confirmations (owner-configured brand colors)
+- billing.aipify.ai and pay.aipify.ai are under activation — do not claim active DNS
+- Core owns product activation / seller / Academy / commission system messages
+- Product of Aipify attribution required on product system surfaces
+- Customer owns operational data; Aipify owns intelligence layer (Trust Architecture)
+
+UNRESOLVED FACTS — must not invent in published legal copy:
+1. Exact VAT registration status and invoice tax treatment by country
+2. Named sub-processors / databehandlere list with retention periods
+3. Concrete SLA uptime commitments
+4. Exact refund window beyond Stripe + owner commercial policy confirmation
+5. Cookie vendor inventory for every surface
+6. Whether pay.aipify.ai / billing.aipify.ai are live and verified
+7. DPA signature workflow and governing law annex details beyond Norway parent company identity
+8. Any claim that Stripe has approved Aipify legal text
+
+STATUS: drafts remain draft-marked. No publication without owner/legal YES.

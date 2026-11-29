@@ -727,6 +727,20 @@
         "academy": "Utbildning och hjälp för säljarprogrammet.",
         "email_templates": "Produktsystemmeddelanden — Stripe äger betalningskvitton."
       }
+    },
+    "commission": {
+      "policyTitle": "Provisionsregler från Core",
+      "noHardcodedRates": "Belopp kommer från Core-avräkningsregister — den här skärmen hittar inte på priser eller procent.",
+      "ledgerWaiting": "Provisionsposter visas här när Core har bekräftade försäljningar för ditt program.",
+      "rules": {
+        "monthly_first": "Månadsplaner: första bekräftade betalningen registrerar väntande provision till den andra betalda perioden.",
+        "monthly_second": "Månadsplaner: provision intjänas efter den andra bekräftade betalda perioden.",
+        "annual_first": "Års- och engångsplaner: provision intjänas vid den första bekräftade betalda perioden.",
+        "no_renewal": "Förnyelser ger aldrig extra provision.",
+        "refund_reversal": "Återbetalningar och chargebacks vänder provision medan historiken behålls.",
+        "percent_blocked": "Procentavräkning förblir blockerad tills Core aktiverar den.",
+        "payout_manual": "Utbetalningar är manuella — aldrig automatisk banköverföring från den här skärmen."
+      }
     }
   }
 }

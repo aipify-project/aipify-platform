@@ -1,6 +1,7 @@
 /**
- * Nav/module authorization for Sales Partner.
+ * Nav authorization for Sales Partner.
  * CSP partner identity OR operational tenant_commercial license (Agent 1 fulfillment).
+ * Module flag alone must NEVER grant access without a valid commercial license.
  * Never invent licenses. Never trust client claims.
  */
 
@@ -8,9 +9,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
 import { readSalesPartnerLicenseSnapshots } from "@/lib/commercial-billing-sales/license-snapshot";
 import { resolveCommercialLicenseOperationalAccess } from "@/lib/sales-partner-commercial-license";
-import { SALES_PARTNER_COMMERCIAL_PRODUCT_KEY } from "./constants";
 
-export type SalesPartnerNavAccessSource = "csp" | "tenant_commercial" | "module" | "none";
+export type SalesPartnerNavAccessSource = "csp" | "tenant_commercial" | "none";
 
 export type SalesPartnerNavAccess = {
   authorized: boolean;
@@ -18,8 +18,8 @@ export type SalesPartnerNavAccess = {
 };
 
 /**
- * Server-side: authorize Sales Partner APP nav after confirmed entitlement.
- * Order: CSP identity → commercial license snapshot → tenant module flag.
+ * Server-side: authorize Sales Partner APP nav from authoritative entitlement.
+ * Order: CSP identity → commercial license snapshot (mayOperateProgram).
  */
 export async function resolveSalesPartnerNavAccess(
   supabase: SupabaseClient,
@@ -47,18 +47,6 @@ export async function resolveSalesPartnerNavAccess(
           return { authorized: true, source: "tenant_commercial" };
         }
       }
-    }
-  } catch {
-    // fall through to module probe
-  }
-
-  try {
-    const { data, error } = await supabase.rpc("is_tenant_module_enabled", {
-      p_tenant_id: tenantId,
-      p_module_key: SALES_PARTNER_COMMERCIAL_PRODUCT_KEY,
-    });
-    if (!error && data === true) {
-      return { authorized: true, source: "module" };
     }
   } catch {
     // fail closed

@@ -1,0 +1,63 @@
+AGENT 4 — V16 CONSOLIDATED YES PACK
+Do not apply until the named token is received. Staging foundation pack already applied under YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK.
+
+================================================================
+ALREADY APPLIED (do not reapply)
+================================================================
+ENV=staging PROJECT_REF=auedugihkduoaikfusqe
+YES_AGENT4_V15_STAGING_CORE_FOUNDATION_PACK — applied 2026-11-29
+MCP ledgers: 20261129171619, 20261129171636, 20261129171650, 20261129171708
+Canonical: 20261129156000, 20261129155000, 20261129157000, 20261129158000
+V14 branding repair NOT reapplied (20261129150918 / 20261129153000 remain).
+
+================================================================
+1) PRODUCTION BRANDING FOUNDATION (schema only)
+================================================================
+ENV=production PROJECT_REF=qbcqoixhrvhnuwphefvw
+FILE=docs/platform/sql-candidates/sales_partner_program_branding_v2_production_foundation.sql
+SHA256=f0f802f2354603cfb319f5b055b07c8bf754d937c909de5cbbc6a29681331624
+Deps: none (creates gate default false). Do not use V1 executable 87ab00da…
+Risk: creates branding tables/functions with writes_enabled=false
+Rollback: set writes_enabled=false; do not DROP history
+Token: YES_AGENT4_V16_PRODUCTION_BRANDING_FOUNDATION
+
+================================================================
+2) PRODUCTION BRANDING DATABASE GATE ON (separate)
+================================================================
+ENV=production — exact privileged migration only after authenticated Staging gate-off proof + Production foundation applied
+Token: YES_AGENT4_V16_PRODUCTION_BRANDING_DB_GATE_ON
+Rollback: writes_enabled=false
+
+================================================================
+3) APP BRANDING WRITER FLAG (per environment)
+================================================================
+ENV=staging|production — flip SALES_PARTNER_BRANDING_WRITES_ACTIVATED only after DB gate proof
+Token: YES_AGENT4_V16_STAGING_BRANDING_APP_WRITER | YES_AGENT4_V16_PRODUCTION_BRANDING_APP_WRITER
+Rollback: set constant false + redeploy
+
+================================================================
+4) MARKETING MATERIALS (Production schema already installed — do not reapply)
+================================================================
+Verify ledger first. Separate tokens:
+YES_AGENT4_V16_MM_WRITES_ON
+YES_AGENT4_V16_MM_STORAGE_ON
+YES_AGENT4_V16_MM_PUBLIC_EMBED_ON
+YES_AGENT4_V16_POA_ATTRIBUTION_PERSISTENCE_ON
+Risk: public object exposure if embed/storage misconfigured
+Rollback: flags false; revoke public policies
+
+================================================================
+5) EMAIL TRANSPORT
+================================================================
+Stripe owns payment receipts/refunds. Core owns product messages.
+Tokens require exact recipient + env:
+YES_AGENT4_V16_EMAIL_STAGING_SEND recipient=<owner_approved>
+YES_AGENT4_V16_EMAIL_PRODUCTION_SEND recipient=<owner_approved>
+Never duplicate invoice_receipt from Core.
+
+================================================================
+6) LEGAL PUBLICATION
+================================================================
+Drafts only until owner/legal approval.
+Token: YES_AGENT4_V16_LEGAL_PUBLISH (names policies + locales)
+Do not claim Stripe approval. Do not invent VAT/processor/retention/SLA facts.
