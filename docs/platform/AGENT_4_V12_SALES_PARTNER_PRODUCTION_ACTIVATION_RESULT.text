@@ -8,16 +8,63 @@ HEAD / origin/main at start: 7da25105255aea31b3ebb1cfdfe83b9ad21caf8e
 #628: OPEN, head cd318335617805a98fd4a98bf335b96ac4474bdc — docs only, not duplicated
 #619: already LIVE (prior). Kompis public chain: untouched
 Subagents: none
-Production SQL applied this job: NONE
+Production SQL applied this job: isolation ledger 20261129144928 and attribution ledger 20261129144743. Branding not applied.
 Writer flags flipped: NONE
 
-STATUS
-CODE_READY: public Growth Partners routing and 7 locales already on main (#619). This job adds no product code.
-INTEGRATION_READY: NO for Production schema. Staging objects from V11 remain installed.
-LIVE: public GP page remains the #619 deployment surface. This RESULT is not a product release.
-OPERATIONAL: NO
-E2E_VERIFIED: NO — structural ledger/hash checks are not E2E
+STATUS AFTER OWNER YES YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY
+CODE_READY: public Growth Partners routing already on main (#619). No app flag change in this execution.
+INTEGRATION_READY: PARTIAL on Production qbcqoixhrvhnuwphefvw. Isolation and attribution schema applied. Branding schema not applied.
+LIVE: public pages unchanged. This SQL does not deploy the web apps.
+OPERATIONAL: NO. Writer flags stay false. No authenticated save, signup, or click was executed.
+E2E_VERIFIED: NO
 COMPLETE: NO
+
+EXECUTION 2026-11-29
+YES_REF: YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY
+Env written: Production qbcqoixhrvhnuwphefvw only
+Staging: not replayed
+
+1. Branding STOPPED
+File SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc matches.
+upsert_sales_partner_program_branding is security definer and GRANT EXECUTE to authenticated.
+The function body checks auth.uid(), admin membership, and tenant logo path.
+It does not check SALES_PARTNER_BRANDING_WRITES_ACTIVATED.
+Applying it would let an authenticated admin write branding while the app writer gate stays false.
+Production branding table and upsert remain absent.
+Ledger 20261129133754 remains absent.
+
+2. Isolation APPLIED
+File SHA256 b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37 matches.
+Canonical candidate version 20261129191000.
+Actual ledger version 20261129144928 name growth_partner_existing_app_tenant_isolation_v1.
+No second row was inserted for 20261129191000, so the DDL was not recorded twice.
+Dependencies present before apply: format_customer_number, customer_number_seq, CSP profile, customers, organization_users unique (organization_id, user_id), registration profiles unique (customer_id), helper signatures match.
+Prior function MD5 4d8e4ea0eaaf8cd80ba294c6e1f691f4 saved at docs/platform/rollback/20261129_production_complete_growth_partner_public_signup_before_isolation_v12.sql
+Postflight: existing_app_tenant present; update companies set name absent; tenant_commercial absent; anon execute false; authenticated execute true; security definer true.
+Role overwrite remains only on the new-organization branch. Existing membership conflict updates status, not role.
+No signup was executed. This is not E2E.
+
+3. Attribution APPLIED
+File SHA256 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc matches.
+Canonical candidate version 20261129180000.
+Actual ledger version 20261129144743 name sales_partner_product_of_aipify_attribution_persistence_v1.
+20261129000000 was not used. That version remains implementation_blueprint_phase108_customer_journey_intelligence.
+No second row was inserted for 20261129180000.
+Postflight: RLS true, policies 0, rows 0, anon select false, authenticated insert false, anon and authenticated execute false, security definer true.
+The applied batch filled the YES_REF comment. Table, conflict key, revoke list, and function body match the candidate.
+No click was written. Rows 0 is not E2E.
+App flags remain false, so the RPC stays unused by the app and is revoked from anon and authenticated.
+
+Writer activation: not done.
+Email: not sent.
+New users: none.
+Kompis: untouched.
+DROP: none.
+
+ROLLBACK
+Isolation: restore the saved function with a separate owner YES. Do not DROP.
+Attribution: keep the table. EXECUTE stays revoked. Flag stays false.
+Branding: nothing to roll back.
 
 ================================================================
 A-C STOP — PRODUCTION SCHEMA NOT APPLIED
@@ -25,7 +72,7 @@ A-C STOP — PRODUCTION SCHEMA NOT APPLIED
 Proposed token in the task file: YES_AGENT4_V12_PRODUCTION_SCHEMA_ONLY
 Explicit owner message: "File delivery alone is NOT authorization. Token must be explicitly provided by owner."
 The forwarded task proposes the token. It does not supply it as an owner grant.
-Apply decision: STOP all three Production candidates. No substitute SQL. No DROP. No seed. No fixture writes.
+Initial apply decision before the owner token: STOP. After the explicit token, branding stayed stopped and the other two candidates were applied. No substitute SQL. No DROP. No seed. No fixture writes.
 
 Env targeted and not written: Production qbcqoixhrvhnuwphefvw (Aipify Core, ACTIVE_HEALTHY)
 Staging auedugihkduoaikfusqe: SKIP already applied objects (no replay)
