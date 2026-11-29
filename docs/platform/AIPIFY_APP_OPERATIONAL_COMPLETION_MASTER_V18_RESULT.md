@@ -10,9 +10,11 @@ Not E2E_VERIFIED · Not COMPLETE · No new Production SQL applied in this round 
 | Worktree | `/Users/veltrix/Development/aipify-app-operational-completion-v18-20261129` |
 | Branch | `agent/app-operational-completion-v18` |
 | Base main at start | `9a99578a5` |
-| PR | (set on open) |
-| Merge SHA | (set on merge) |
-| Production targets | `aipify-platform` + `aipify-platform-iz5z` — verify READY after merge |
+| PR | [#658](https://github.com/aipify-project/aipify-platform/pull/658) MERGED |
+| Merge SHA | `2e1309d0d1c4cc7fe3bb085d7ab6c2f48b55c905` |
+| Tip HEAD | `9284003cf5e4e9ee90c4c44ead795a6dd68c2327` (PR head) |
+| Production aipify-platform | `dpl_5Yso7PvM8dbf2qVmZDt9natz2NX1` READY · alias `app.aipify.ai` |
+| Production aipify-platform-iz5z | `dpl_43gdzAShPusnqFJ6Qctzg31bCYof` READY · alias `aipify.ai` |
 
 ## P0 — Feedback chain
 
