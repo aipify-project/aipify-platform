@@ -1,0 +1,44 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_COMMERCIAL_OPERATIONAL_CLOSURE_AFTER_G1_V2_REMAINING_YES_PACK
+Agent 1 | 2026-11-30 | PREPARED_ONLY
+
+Companion to Staging pack. Prefer Staging approvals first.
+Never infer authorization from publication alone.
+
+========================================================================
+G2 — DEFERRED PRODUCTION COMPANY ADDRESS SMOKE
+========================================================================
+Token: YES_PRODUCTION_COMPANY_ADDRESS_SMOKE_V1
+Bind UUID: <Production synthetic ≠ 063c4962-5c3e-4137-88c4-cc304004a436>
+
+========================================================================
+PRODUCTION FOLLOW-ON (after Staging Design Pack E2E green)
+========================================================================
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  Same files/SHAs as Staging appearance step → qbcqoixhrvhnuwphefvw
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  Same site writer/grants SHAs → Production
+  Note: Production has customer_websites; website_id metadata may be populated later
+
+========================================================================
+STRIPE / CHECKOUT (Agent 1)
+========================================================================
+YES_DESIGN_PACK_STRIPE_BIND
+  Owner Stripe (live): Product + one_time Price 249.00 NOK · tax exclusive
+  Metadata product_key=design_pack · installation_id required at checkout
+  Agent 1 binds published Core price IDs; Agent 2 never creates Price
+YES_DESIGN_PACK_CHECKOUT_LIVE
+  Requires Stripe bind PASS + site entitlement writer LIVE
+  purchaseCtaAllowed path · entitledInstallIds only · invoice/receipt in APP billing
+YES_DESIGN_PACK_FINANCIAL_TEST
+  One bounded test-mode purchase for named org/install
+YES_DESIGN_PACK_ADMIN_TEST_GRANT
+  organization_id=<UUID> installation_id=<UUID> · no Stripe · revocable
+
+========================================================================
+APPEARANCE PUBLISH / PUBLIC CHAIN
+========================================================================
+YES_APPEARANCE_PUBLISH_LIVE
+Website Kompis Public Chain presentation bind — separately named freeze YES only
+
+END.

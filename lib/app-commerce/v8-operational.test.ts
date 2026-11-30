@@ -26,7 +26,14 @@ assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.approvedAmountMinorNokExVat, 
 assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.stripeBindAllowed, false);
 assert.equal(isDesignPackForbiddenHardcodedPrice(24900), true);
 assert.equal(decideDesignPackAddonPublish().allowed, false);
-assert.equal(DESIGN_PACK_AGENT1_CONTRACT.openYesId, "YES_DESIGN_PACK_STRIPE_BIND");
+assert.equal(
+  DESIGN_PACK_AGENT1_CONTRACT.openYesId,
+  "YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1",
+);
+assert.equal(
+  DESIGN_PACK_AGENT1_CONTRACT.openYesIds.stripeBind,
+  "YES_DESIGN_PACK_STRIPE_BIND",
+);
 
 const draftOk = validatePlatformProductDraft({
   productKey: "sales_partner_commercial",
