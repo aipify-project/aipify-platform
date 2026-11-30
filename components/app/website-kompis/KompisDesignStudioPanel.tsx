@@ -13,6 +13,7 @@ import {
   type DesignStudioThemeId,
   type DesignStudioThemePreset,
 } from "@/lib/kompis-design-pack";
+import { appearanceAccentSwatch } from "@/lib/website-kompis-appearance/accent-labels";
 export type DesignStudioPanelLabels = {
   standardSection: string;
   premiumSection: string;
@@ -37,7 +38,17 @@ type Props = {
   purchaseCtaAllowed: boolean;
   writerLive: boolean;
   initialWelcome: string | null;
+  /** Sync tile selection to the accent currently saved in Appearance. */
+  initialAccentToken?: string | null;
 };
+
+function themeIdForAccent(accentToken: string | null | undefined): DesignStudioThemeId {
+  if (!accentToken) return "aipify_classic";
+  const match = DESIGN_STUDIO_THEMES.find(
+    (theme) => theme.tier === "standard" && theme.accentToken === accentToken,
+  );
+  return match?.id ?? "aipify_classic";
+}
 
 export function KompisDesignStudioPanel({
   labels,
@@ -45,8 +56,11 @@ export function KompisDesignStudioPanel({
   purchaseCtaAllowed,
   writerLive,
   initialWelcome,
+  initialAccentToken = null,
 }: Props) {
-  const [selectedId, setSelectedId] = useState<DesignStudioThemeId>("aipify_classic");
+  const [selectedId, setSelectedId] = useState<DesignStudioThemeId>(() =>
+    themeIdForAccent(initialAccentToken),
+  );
   const [status, setStatus] = useState<"idle" | "applied" | "error">("idle");
   const [pending, startTransition] = useTransition();
 
@@ -178,14 +192,25 @@ export function KompisDesignStudioPanel({
         <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-4">
           <h3 className="text-sm font-semibold text-[var(--app-text)]">{labels.previewTitle}</h3>
           <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[#F7F6F3]">
-            <div
-              className="h-12 w-full"
-              style={{
-                background: `linear-gradient(135deg, ${selected.tileFrom}, ${selected.tileTo})`,
-              }}
-            />
-            <div className="px-3 py-3 text-sm text-[var(--app-text)]">
-              {labels.themeLabels[selected.id]}
+            <div className="flex items-center gap-2 border-b border-[var(--app-border)] bg-white px-3 py-2">
+              <span
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold text-white"
+                style={{ backgroundColor: appearanceAccentSwatch(selected.accentToken) }}
+                aria-hidden
+              >
+                A
+              </span>
+              <span className="truncate text-sm font-medium text-[var(--app-text)]">
+                {(initialWelcome ?? "").trim() || labels.themeLabels[selected.id]}
+              </span>
+            </div>
+            <div className="space-y-2 px-3 py-4">
+              <div
+                className="max-w-[85%] rounded-2xl rounded-bl-md px-3 py-2 text-xs text-white"
+                style={{ backgroundColor: appearanceAccentSwatch(selected.accentToken) }}
+              >
+                {(initialWelcome ?? "").trim() || labels.themeLabels[selected.id]}
+              </div>
             </div>
             <p className="border-t border-[var(--app-border)] bg-white px-3 py-2 text-center text-[10px] text-[var(--app-text-muted)]">
               {labels.productOfAipify}

@@ -79,8 +79,28 @@ const studioPage = readFileSync(
 assert.match(studioPage, /resolveDesignPackEntitlement/);
 assert.match(studioPage, /loadAppSoftwareCatalog/);
 assert.match(studioPage, /activeProductKeys/);
+assert.match(studioPage, /WebsiteKompisAppearanceDesignSubnav/);
+assert.match(studioPage, /WebsiteKompisSiteScopeNav/);
+assert.match(studioPage, /initialAccentToken/);
 assert.doesNotMatch(studioPage, /249 NOK/);
 assert.doesNotMatch(studioPage, /activeProductKeys: \[\]/);
+
+const appearancePage = readFileSync(
+  join(process.cwd(), "app/app/website-kompis/appearance/page.tsx"),
+  "utf8",
+);
+assert.match(appearancePage, /WebsiteKompisAppearanceDesignSubnav/);
+assert.doesNotMatch(appearancePage, /appearancePreviewLocalTitle/);
+assert.doesNotMatch(appearancePage, /appearanceAccentSwatch/);
+
+const subnav = readFileSync(
+  join(process.cwd(), "components/app/website-kompis/WebsiteKompisAppearanceDesignSubnav.tsx"),
+  "utf8",
+);
+assert.match(subnav, /kompisWebAppearance/);
+assert.match(subnav, /kompisWebDesignStudio/);
+
+assert.equal(DESIGN_PACK_PRODUCT.siteScope, "OWNER_DECISION_REQUIRED");
 
 const agent1 = readFileSync(
   join(process.cwd(), "lib/kompis-design-pack/agent1-contract.ts"),
@@ -89,6 +109,7 @@ const agent1 = readFileSync(
 assert.match(agent1, /DESIGN_PACK_AGENT1_CONTRACT/);
 assert.match(agent1, /proposedPriceNote/);
 assert.match(agent1, /forbiddenFromAgent2/);
+assert.match(agent1, /YES_DESIGN_PACK_SITE_SCOPE/);
 assert.match(DESIGN_PACK_PRODUCT.proposedPriceNote, /NOT_APPROVED/);
 
 const manifest = JSON.parse(

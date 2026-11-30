@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon, type HubFeatureIconKind } from "@/components/app/hubs/HubFeatureIcon";
+import { WebsiteKompisAppearanceDesignSubnav } from "@/components/app/website-kompis/WebsiteKompisAppearanceDesignSubnav";
 import { WebsiteKompisAppearanceEditor } from "@/components/app/website-kompis/WebsiteKompisAppearanceEditor";
 import { WebsiteKompisSiteScopeNav } from "@/components/app/website-kompis/WebsiteKompisSiteScopeNav";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
@@ -18,7 +19,6 @@ import { createClient } from "@/lib/supabase/server";
 import {
   WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE,
   appearanceAccentLabelKey,
-  appearanceAccentSwatch,
   projectAppearanceForAppPreview,
   readWebsiteKompisAppearanceSettings,
   resolveWebsiteKompisAppearanceWriterGate,
@@ -75,13 +75,6 @@ export default async function WebsiteKompisAppearancePage({ searchParams }: Page
     icon: HubFeatureIconKind;
   }> = [
     {
-      href: FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio,
-      title: hubT(t, "web.designStudioCardTitle"),
-      description: hubT(t, "web.designStudioCardBody"),
-      tone: "purple",
-      icon: "modules",
-    },
-    {
       href: `${FOUNDATION_NAV_BINDINGS.kompisWebConnection}?section=domains`,
       title: t("customerApp.portalStructure.nav.kompisWebConnection"),
       description: hubT(t, "web.appearanceInstallChromeCard"),
@@ -131,6 +124,15 @@ export default async function WebsiteKompisAppearancePage({ searchParams }: Page
       }
     >
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
+        <WebsiteKompisAppearanceDesignSubnav
+          active="appearance"
+          siteQuery={siteContext.selectedInstallId}
+          labels={{
+            appearance: t("customerApp.portalStructure.nav.kompisWebAppearance"),
+            designStudio: hubT(t, "web.designStudioTitle"),
+            ariaLabel: t("customerApp.portalStructure.nav.kompisWebSettings"),
+          }}
+        />
         {siteContext.sites.length > 0 ? (
           <WebsiteKompisSiteScopeNav
             label={t("customerApp.portalStructure.webHub.siteScopeLabel")}
@@ -233,51 +235,6 @@ export default async function WebsiteKompisAppearancePage({ searchParams }: Page
         >
           {hubT(t, "web.appearanceHonestNote")}
         </p>
-
-        <section
-          className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-4 text-sm"
-          aria-label={hubT(t, "web.appearancePreviewLocalTitle")}
-        >
-          <h2 className="text-base font-semibold text-[var(--app-text)]">
-            {hubT(t, "web.appearancePreviewLocalTitle")}
-          </h2>
-          <p className="mt-2 text-[var(--app-text-muted)]">
-            {hubT(t, "web.appearancePreviewLocalBody")}
-          </p>
-          <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="flex items-center gap-3">
-              <span
-                className="h-8 w-8 rounded-full ring-1 ring-black/5"
-                style={{ backgroundColor: appearanceAccentSwatch(preview.accentToken) }}
-                aria-hidden
-              />
-              <div>
-                <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
-                  {hubT(t, "web.appearancePreviewAccentLabel")}
-                </dt>
-                <dd className="font-medium text-[var(--app-text)]">
-                  {accentLabel(preview.accentToken)}
-                </dd>
-              </div>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
-                {hubT(t, "web.appearancePreviewWelcomeLabel")}
-              </dt>
-              <dd className="font-medium text-[var(--app-text)]">
-                {preview.welcomeMessage ?? hubT(t, "web.appearancePreviewEmpty")}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wide text-[var(--app-text-muted)]">
-                {hubT(t, "web.appearanceBrandingFixedLabel")}
-              </dt>
-              <dd className="font-medium text-[var(--app-text)]">
-                {t("branding.productOfAipify")}
-              </dd>
-            </div>
-          </dl>
-        </section>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {cards.map((card) => (

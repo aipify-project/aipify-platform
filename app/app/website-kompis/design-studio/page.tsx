@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
+import { WebsiteKompisAppearanceDesignSubnav } from "@/components/app/website-kompis/WebsiteKompisAppearanceDesignSubnav";
 import { KompisDesignStudioPanel } from "@/components/app/website-kompis/KompisDesignStudioPanel";
+import { WebsiteKompisSiteScopeNav } from "@/components/app/website-kompis/WebsiteKompisSiteScopeNav";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { hubCommon, hubT } from "@/lib/app-portal/hubs/hub-copy";
 import {
@@ -24,12 +25,17 @@ import {
   readWebsiteKompisAppearanceSettings,
   resolveWebsiteKompisAppearanceWriterGate,
 } from "@/lib/website-kompis-appearance";
+import { resolveWebsiteKompisSiteContextForRequest } from "@/lib/website-kompis-site-context";
+
+type PageProps = {
+  searchParams?: Promise<{ site?: string; installId?: string }>;
+};
 
 /**
  * Design Studio — premium themes for Kompis Web (+ Bedrift via same Design Pack).
  * Feature owner: CUSTOMER APP. Reuses Appearance writer. No parallel SoR. No price hardcode.
  */
-export default async function KompisDesignStudioPage() {
+export default async function KompisDesignStudioPage({ searchParams }: PageProps) {
   const locale = await getLocale();
   const dict = await getCustomerAppPageDictionary(locale, {
     splits: ["portalStructure"],
@@ -39,10 +45,17 @@ export default async function KompisDesignStudioPage() {
   const common = hubCommon(t);
   const ctx = await resolveHubWorkspaceContext();
   const gate = resolveWebsiteKompisAppearanceWriterGate();
+  const params = (await searchParams) ?? {};
+  const requestedSite = typeof params.site === "string" ? params.site : params.installId;
+
+  const supabase = await createClient();
+  const siteContext = await resolveWebsiteKompisSiteContextForRequest(
+    supabase,
+    requestedSite ?? null,
+  );
 
   let appearanceRead = await readWebsiteKompisAppearanceSettings();
   if (gate.writerLive) {
-    const supabase = await createClient();
     appearanceRead = await readWebsiteKompisAppearanceSettings(supabase);
   }
   const preview = projectAppearanceForAppPreview(
@@ -106,6 +119,33 @@ export default async function KompisDesignStudioPage() {
       }
     >
       <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
+        <WebsiteKompisAppearanceDesignSubnav
+          active="designStudio"
+          siteQuery={siteContext.selectedInstallId}
+          labels={{
+            appearance: t("customerApp.portalStructure.nav.kompisWebAppearance"),
+            designStudio: hubT(t, "web.designStudioTitle"),
+            ariaLabel: t("customerApp.portalStructure.nav.kompisWebSettings"),
+          }}
+        />
+        {siteContext.sites.length > 0 ? (
+          <WebsiteKompisSiteScopeNav
+            label={t("customerApp.portalStructure.webHub.siteScopeLabel")}
+            hint={t("customerApp.portalStructure.webHub.siteScopeHint")}
+            basePath={FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio}
+            sites={siteContext.sites.map((site) => ({
+              installId: site.installId,
+              domain: site.domain,
+            }))}
+            selectedInstallId={siteContext.selectedInstallId}
+            workspaceNote={
+              siteContext.sites.length > 1
+                ? t("customerApp.portalStructure.webHub.appearanceSiteWorkspaceNote")
+                : null
+            }
+          />
+        ) : null}
+
         <p
           className="rounded-xl border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-4 py-3 text-sm text-[var(--app-text-muted)]"
           role="note"
@@ -118,6 +158,7 @@ export default async function KompisDesignStudioPage() {
           purchaseCtaAllowed={DESIGN_PACK_PRODUCT.purchaseCtaAllowed}
           writerLive={gate.writerLive && appearanceRead.kind === "available"}
           initialWelcome={preview.welcomeMessage}
+          initialAccentToken={preview.accentToken}
           labels={{
             standardSection: hubT(t, "web.designStudioStandardSection"),
             premiumSection: hubT(t, "web.designStudioPremiumSection"),
@@ -136,15 +177,6 @@ export default async function KompisDesignStudioPage() {
             themeLabels,
           }}
         />
-
-        <p className="text-sm text-[var(--app-text-muted)]">
-          <Link
-            href={FOUNDATION_NAV_BINDINGS.kompisWebAppearance}
-            className="rounded font-medium text-[var(--app-primary)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-          >
-            {t("customerApp.portalStructure.nav.kompisWebAppearance")}
-          </Link>
-        </p>
       </div>
     </AppHubShell>
   );
