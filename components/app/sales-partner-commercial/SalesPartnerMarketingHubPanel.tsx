@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type MarketingSubTab = "links" | "materials" | "learning";
@@ -24,6 +25,46 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
     if (raw === "materials" || raw === "learning") return raw;
     return "links";
   }, [params]);
+
+  const [loading, setLoading] = useState(false);
+  const [linkCount, setLinkCount] = useState<number | null>(null);
+  const [materialCount, setMaterialCount] = useState<number | null>(null);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    if (!licenseActive) return;
+    let cancelled = false;
+    setLoading(true);
+    setLoadError(false);
+    (async () => {
+      try {
+        if (tab === "links") {
+          const res = await fetch("/api/app/sales-partner/sales-links", {
+            credentials: "same-origin",
+            cache: "no-store",
+          });
+          const data = (await res.json().catch(() => null)) as { links?: unknown[] } | null;
+          if (!cancelled) setLinkCount(Array.isArray(data?.links) ? data.links.length : 0);
+        } else if (tab === "materials") {
+          const res = await fetch("/api/app/sales-partner/materials", {
+            credentials: "same-origin",
+            cache: "no-store",
+          });
+          const data = (await res.json().catch(() => null)) as { materials?: unknown[] } | null;
+          if (!cancelled) {
+            setMaterialCount(Array.isArray(data?.materials) ? data.materials.length : 0);
+          }
+        }
+      } catch {
+        if (!cancelled) setLoadError(true);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [licenseActive, tab]);
 
   const tiles: Array<{ id: MarketingSubTab; label: string; href: string }> = [
     { id: "links", label: labels.marketingTabLinks, href: "/app/sales-partner/marketing?tab=links" },
@@ -74,15 +115,25 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
         </p>
       ) : (
         <section className={`${AppLayoutClasses.card} space-y-3`}>
+          {loading ? (
+            <div className="flex min-h-[80px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          ) : null}
+          {loadError ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
+          ) : null}
           {tab === "links" ? (
             <>
               <h2 className="font-semibold">{labels.marketingLinksTitle}</h2>
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.marketingLinksBody}
               </p>
-              <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                {labels.marketingLinksEmpty}
-              </p>
+              {!loading && linkCount === 0 ? (
+                <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                  {labels.marketingLinksEmpty}
+                </p>
+              ) : null}
             </>
           ) : null}
           {tab === "materials" ? (
@@ -91,9 +142,11 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.marketingMaterialsBody}
               </p>
-              <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                {labels.marketingMaterialsEmpty}
-              </p>
+              {!loading && materialCount === 0 ? (
+                <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                  {labels.marketingMaterialsEmpty}
+                </p>
+              ) : null}
               <p className="text-xs text-[color:var(--aipify-text-muted)]">
                 {labels.marketingMaterialsIsolated}
               </p>

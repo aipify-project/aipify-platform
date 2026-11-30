@@ -1,0 +1,67 @@
+/**
+ * Merchant sales links — destination is the merchant store/website, not Aipify catalog.
+ * Persist/issue stay fail-closed until Core YES.
+ */
+
+export type MerchantSalesLinkDraft = {
+  label: string;
+  destinationUrl: string;
+  /** Optional path/query appended for a specific external product — not a catalog import. */
+  destinationPath: string;
+};
+
+export type MerchantSalesLinkValidation =
+  | { ok: true; value: MerchantSalesLinkDraft }
+  | { ok: false; issues: string[] };
+
+export const MERCHANT_SALES_LINK_WRITES_ACTIVATED = false;
+
+function isHttpsUrl(value: string): boolean {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+export function validateMerchantSalesLinkDraft(
+  input: Partial<MerchantSalesLinkDraft>,
+): MerchantSalesLinkValidation {
+  const issues: string[] = [];
+  const label = (input.label ?? "").trim();
+  const destinationUrl = (input.destinationUrl ?? "").trim();
+  const destinationPath = (input.destinationPath ?? "").trim();
+
+  if (!label || label.length > 120) issues.push("label_invalid");
+  if (!destinationUrl || !isHttpsUrl(destinationUrl)) issues.push("destination_https_required");
+  if (destinationPath.startsWith("http")) issues.push("path_must_be_relative");
+  if (destinationPath.includes("://")) issues.push("path_must_be_relative");
+
+  if (issues.length) return { ok: false, issues };
+  return {
+    ok: true,
+    value: { label, destinationUrl, destinationPath },
+  };
+}
+
+export function buildMerchantTrackingHref(input: {
+  destinationUrl: string;
+  destinationPath: string;
+  token: string;
+}): string {
+  const base = new URL(input.destinationUrl);
+  if (input.destinationPath) {
+    const path = input.destinationPath.startsWith("/")
+      ? input.destinationPath
+      : `/${input.destinationPath}`;
+    base.pathname = path.split("?")[0] || base.pathname;
+    const q = path.includes("?") ? path.slice(path.indexOf("?") + 1) : "";
+    if (q) {
+      const params = new URLSearchParams(q);
+      params.forEach((v, k) => base.searchParams.set(k, v));
+    }
+  }
+  base.searchParams.set("aipify_sp", input.token);
+  return base.toString();
+}

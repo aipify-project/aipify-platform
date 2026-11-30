@@ -1,14 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type SellerSubTab = "active" | "applications" | "invitations" | "suspended";
+
+type SellerRow = {
+  membershipId: string;
+  sellerUserId: string | null;
+  role: string;
+  status: string;
+  updatedAt: string | null;
+};
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -47,6 +56,43 @@ export function SalesPartnerSellersAdminPanel({
   const [email, setEmail] = useState("");
   const [inviteNotice, setInviteNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [rows, setRows] = useState<SellerRow[]>([]);
+  const [listLoading, setListLoading] = useState(false);
+  const [listNotice, setListNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!licenseActive) return;
+    let cancelled = false;
+    setListLoading(true);
+    (async () => {
+      try {
+        const res = await fetch(`/api/app/sales-partner/sellers?tab=${tab}`, {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          rows?: SellerRow[];
+          empty_verified?: boolean;
+          notice?: string;
+        } | null;
+        if (cancelled) return;
+        setRows(Array.isArray(data?.rows) ? data.rows : []);
+        setListNotice(
+          data?.empty_verified === false ? labels.retry : data?.notice === "empty" ? null : null,
+        );
+      } catch {
+        if (!cancelled) {
+          setRows([]);
+          setListNotice(labels.retry);
+        }
+      } finally {
+        if (!cancelled) setListLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [licenseActive, tab, labels.retry]);
 
   const tiles: Array<{ id: SellerSubTab; label: string; href: string }> = [
     { id: "active", label: labels.sellersTabActive, href: "/app/sales-partner/sellers?tab=active" },
@@ -182,18 +228,42 @@ export function SalesPartnerSellersAdminPanel({
         </p>
       ) : (
         <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-5 space-y-4">
+          {listLoading ? (
+            <div className="flex min-h-[80px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          ) : null}
+          {listNotice ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{listNotice}</p>
+          ) : null}
+
           {tab === "active" ? (
             <>
-              {active === 0 ? (
+              {rows.length === 0 && !listLoading ? (
                 <>
                   <p className="text-sm font-semibold">{labels.sellersEmptyTitle}</p>
                   <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                     {labels.sellersEmptyBody}
                   </p>
                 </>
-              ) : (
-                <p className="text-sm font-semibold">{labels.sellersListTitle}</p>
-              )}
+              ) : rows.length > 0 ? (
+                <>
+                  <p className="text-sm font-semibold">{labels.sellersListTitle}</p>
+                  <ul className="space-y-2">
+                    {rows.map((row) => (
+                      <li
+                        key={row.membershipId}
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                      >
+                        <span className="font-medium tabular-nums">
+                          {row.sellerUserId ?? row.membershipId}
+                        </span>
+                        <AipifyStatusBadge kind="completed" label={labels.sellersStatusActive} />
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                 {labels.sellersOwnerNotSeatNote}
               </p>
@@ -203,9 +273,22 @@ export function SalesPartnerSellersAdminPanel({
           {tab === "applications" ? (
             <>
               <p className="text-sm font-semibold">{labels.sellersTabApplications}</p>
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.sellersApplicationsEmpty}
-              </p>
+              {rows.length === 0 && !listLoading ? (
+                <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                  {labels.sellersApplicationsEmpty}
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {rows.map((row) => (
+                    <li
+                      key={row.membershipId}
+                      className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                    >
+                      {row.sellerUserId ?? row.membershipId}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </>
           ) : null}
 
@@ -248,9 +331,22 @@ export function SalesPartnerSellersAdminPanel({
           {tab === "suspended" ? (
             <>
               <p className="text-sm font-semibold">{labels.sellersTabSuspended}</p>
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.sellersSuspendedEmpty}
-              </p>
+              {rows.length === 0 && !listLoading ? (
+                <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                  {labels.sellersSuspendedEmpty}
+                </p>
+              ) : (
+                <ul className="space-y-2">
+                  {rows.map((row) => (
+                    <li
+                      key={row.membershipId}
+                      className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                    >
+                      {row.sellerUserId ?? row.membershipId}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </>
           ) : null}
         </div>
