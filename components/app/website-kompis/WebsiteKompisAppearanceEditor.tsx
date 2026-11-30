@@ -8,6 +8,10 @@
 
 import { useState, useTransition } from "react";
 import {
+  KompisVisitorWidgetAppPreview,
+  type KompisVisitorWidgetAppPreviewLabels,
+} from "@/components/app/website-kompis/KompisVisitorWidgetAppPreview";
+import {
   WEBSITE_KOMPIS_APPEARANCE_ACCENT_TOKENS,
   appearanceAccentSwatch,
   type WebsiteKompisAppearanceAccentToken,
@@ -31,6 +35,7 @@ export type AppearanceEditorLabels = {
   previewTitle: string;
   previewDesktop: string;
   previewMobile: string;
+  widgetPreview: KompisVisitorWidgetAppPreviewLabels;
   accentLabels: Record<WebsiteKompisAppearanceAccentToken, string>;
 };
 
@@ -233,36 +238,13 @@ export function WebsiteKompisAppearanceEditor({
               </button>
             </div>
           </div>
-          <div
-            className={`mx-auto overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[#F7F6F3] shadow-sm ${
-              previewMode === "mobile" ? "max-w-[280px]" : "w-full"
-            }`}
-            aria-live="polite"
-          >
-            <div className="flex items-center gap-2 border-b border-[var(--app-border)] bg-white px-3 py-2">
-              <span
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold text-white"
-                style={{ backgroundColor: swatch }}
-              >
-                A
-              </span>
-              <span className="text-sm font-medium text-[var(--app-text)] truncate">
-                {welcomeMessage.trim() || labels.welcomePlaceholder}
-              </span>
-            </div>
-            <div className="space-y-2 px-3 py-4">
-              <div className="h-2 w-3/4 rounded bg-slate-200/80" />
-              <div className="h-2 w-1/2 rounded bg-slate-200/60" />
-              <div
-                className="mt-3 max-w-[85%] rounded-2xl rounded-bl-md px-3 py-2 text-xs text-white"
-                style={{ backgroundColor: swatch }}
-              >
-                {welcomeMessage.trim() || "…"}
-              </div>
-            </div>
-            <p className="border-t border-[var(--app-border)] bg-white px-3 py-2 text-center text-[10px] text-[var(--app-text-muted)]">
-              {labels.productOfAipify}
-            </p>
+          <div aria-live="polite">
+            <KompisVisitorWidgetAppPreview
+              accentHex={swatch}
+              welcomeMessage={welcomeMessage}
+              mode={previewMode}
+              labels={labels.widgetPreview}
+            />
           </div>
         </div>
       </div>

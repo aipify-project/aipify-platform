@@ -2,10 +2,13 @@ AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2 — REQUIREMENT MATRIX
 Agent 2 | Worktree agent/app-design-functional-closure-v2 @ c1089d8ae (origin/main + #717/#721)
 Written BEFORE code edits. Rows stay OPEN until evidenced or owner-deferred.
 helpers=0
+UPDATED 2026-11-30 continuation: see AIPIFY_AGENT_2_APP_CLOSURE_V2_CONTINUATION_REQUIREMENT_MATRIX.text
+#722 LIVE c1eb0e5a5 · COMPLETE still NO
 
 BASELINE
 - #717 LIVE merge c1089d8ae (Global Design System + Visual Verification)
 - #721 LIVE merge 63a3efb46 (Kompis Web Dashboard & Integrations polish) — ancestry on main
+- #722 LIVE merge c1eb0e5a5 (product-card i18n + Design Studio nav + hub status)
 - Owner approved product-card visual family at 17:50 (4-col) — PRESERVE, do not redesign
 - Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
 

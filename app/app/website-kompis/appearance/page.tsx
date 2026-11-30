@@ -220,6 +220,13 @@ export default async function WebsiteKompisAppearancePage({ searchParams }: Page
               previewTitle: hubT(t, "web.appearanceLivePreviewTitle"),
               previewDesktop: hubT(t, "web.appearancePreviewDesktop"),
               previewMobile: hubT(t, "web.appearancePreviewMobile"),
+              widgetPreview: {
+                productOfAipify: t("branding.productOfAipify"),
+                welcomeFallback: hubT(t, "web.appearanceEditorWelcomePlaceholder"),
+                sampleVisitorQuestion: hubT(t, "web.appearancePreviewSampleQuestion"),
+                sampleReply: hubT(t, "web.appearancePreviewSampleReply"),
+                previewNote: hubT(t, "web.appearancePreviewAppOnlyNote"),
+              },
               accentLabels: {
                 companion_purple: accentLabel("companion_purple"),
                 soft_indigo: accentLabel("soft_indigo"),

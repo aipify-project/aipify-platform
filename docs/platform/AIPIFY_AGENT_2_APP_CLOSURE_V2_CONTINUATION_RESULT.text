@@ -1,0 +1,54 @@
+AIPIFY_AGENT_2_APP_CLOSURE_V2_CONTINUATION_RESULT
+Agent 2 | 2026-11-30 | helpers=0
+
+PREFLIGHT
+- Repo: aipify-project/aipify-platform
+- Worktree: /Users/veltrix/Development/aipify-app-closure-v2-continuation-20261130
+- Branch: agent/app-closure-v2-continuation
+- Base: origin/main 08464eaec · #722 ancestor c1eb0e5a5 YES
+- Prior COMPLETE=NO retained; #722 finished items not re-done
+
+STATUS
+- CODE_READY: YES (this continuation delta)
+- LIVE: pending PR merge
+- OPERATIONAL: NO — Design Pack entitlement / SP writers / public bind still gated
+- VISUAL_PASS: NO — VISUAL_QA_BLOCKED (auth)
+- E2E_VERIFIED: NO — E2E_BLOCKED
+- COMPLETE: NO
+
+SHIPPED THIS CONTINUATION
+B01 Appearance: KompisVisitorWidgetAppPreview — launcher + open panel facsimile; Product of Aipify; APP-only note; no embed/public-chain import
+B02 Design Studio: same preview; theme tiles show accent launcher facsimile; Apply CTA retained
+A03 contract: channel-card-family.contract.test.ts (global-v1 + Growth/shared logo; SP register distinct)
+SP-B08: New message CTA uses --app-primary; disabled when unlicensed/no program
+Locales: en/no/sv/da/pl/uk/es preview sample + APP-only note
+Matrix: AIPIFY_AGENT_2_APP_CLOSURE_V2_CONTINUATION_REQUIREMENT_MATRIX.text
+YES_PACK: AIPIFY_AGENT_2_APP_CLOSURE_V2_CONTINUATION_YES_PACK.text (PREPARED_ONLY per-site SQL SHAs)
+
+TESTS
+- npx tsx lib/website-kompis-appearance/widget-app-preview.contract.test.ts → ok
+- npx tsx lib/app-portal/customer-catalog/channel-card-family.contract.test.ts → ok
+- npx tsx lib/app-portal/customer-catalog/resolve-product-copy.test.ts → ok
+- npx tsx lib/website-kompis-connection/dashboard-status-presentation.test.ts → ok
+- npx tsx lib/app-portal/foundation-nav/visible-routes-consolidation-61.test.ts → ok
+- npx tsx lib/kompis-design-pack/design-pack-v6.test.ts → ok
+
+OWNER BROWSER STEPS (auth-blocked)
+1. Open Preview as licensed customer NO locale
+2. /app/website-kompis/appearance — confirm widget preview (not skeleton lines); desktop/mobile toggle
+3. /app/website-kompis/design-studio — Settings highlighted; theme tile launcher; Apply compact
+4. /app/explore — 4-col cards unchanged; Design Pack requires localized Kompis Web
+5. /app/sales-partner/messages — New message disabled without license/program
+
+VISUAL CHANGE SUMMARY
+- Appearance/Design Studio: skeleton lines → representative widget chrome
+- Design Studio tiles: gradient + accent launcher disc
+- SP messages CTA: accessible primary + license gate
+
+DEPENDENCIES REMAINING
+- Agent 1: entitledInstallIds · Stripe bind · per-site SQL apply (YES pack CONT_B)
+- Agent 4: SP-B02–B07, B09–B17 writers
+- Agent 3: email/message transport live send YES
+- Public chain bind: separate freeze YES
+
+PROTECTED: no SQL apply, no Stripe, no grants, no live email, no public bind in this PR
