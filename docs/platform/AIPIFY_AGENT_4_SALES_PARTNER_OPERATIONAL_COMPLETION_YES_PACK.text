@@ -1,0 +1,86 @@
+AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_COMPLETION_YES_PACK
+Exact YES required per item. This file grants none.
+Date: 2026-11-30
+Environments: Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
+Baseline APP LIVE: 7c05f8052 (#689)
+
+────────────────────────────────────────
+ITEM 1 — Merchant operational Core schema shell
+File: supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+SHA256: 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+Order: Staging → Production
+Effects: Creates recruitment_landings, seller_applications, merchant_sales_links,
+merchant_materials, merchant_learning_items, merchant_commission_rules,
+merchant_conversion_events, merchant_settlements; revoke all from public/anon/authenticated.
+Does NOT create RPCs; does NOT flip APP flags; does NOT email; does NOT credit live orders.
+Supersedes need for separate 20261130120000 schema-only apply if this is applied first
+(CREATE IF NOT EXISTS — safe if 30120000 already applied).
+Preflight: to_regclass of those tables null (or empty if partial).
+Postflight: tables exist; privileges revoked; row counts 0.
+Rollback: DROP TABLE those eight (only if empty / owner-approved).
+Ask: YES apply_merchant_operational_core_schema_staging_then_production
+
+────────────────────────────────────────
+ITEM 2 — Branding dual-membership assert fix
+File: supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+SHA256: 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+Order: Staging → Production
+Effects: CSP profile alone no longer denies commercial branding when tenant_commercial
+license is active for the org. Gate already writes_enabled=true Production.
+Preflight: branding_rows=0; license+program active.
+Postflight: dual-membership owner can upsert; CSP-only still denied.
+Rollback: restore prior _sp_branding_assert_write_actor body.
+Ask: YES branding_assert_dual_membership_fix_staging_then_production
+
+────────────────────────────────────────
+ITEM 3 — Recruitment draft/publish Core RPCs + APP flags
+Depends: Item 1.
+Need: security-definer RPCs + flip RECRUITMENT_LANDING_WRITES_ACTIVATED +
+RECRUITMENT_LANDING_PUBLISH_ACTIVATED + PUBLIC_RECRUITMENT_APPLY_ACTIVATED.
+Ask: YES recruitment_landing_core_rpc_and_app_flags_production
+
+────────────────────────────────────────
+ITEM 4 — Seller application + seat activation APP flags
+Depends: Item 1 + existing LIVE activate_sales_partner_seller_seat.
+Flip: SELLER_APPLICATION_WRITES_ACTIVATED · SELLER_SEAT_ACTIVATION_ACTIVATED
+Effects: Approve path may call assert_capacity + activate_sales_partner_seller_seat.
+Ask: YES seller_application_and_seat_activation_app_flags_production
+
+────────────────────────────────────────
+ITEM 5 — Merchant sales links Core RPCs + APP flag
+Depends: Item 1.
+Flip: MERCHANT_SALES_LINK_WRITES_ACTIVATED
+Ask: YES merchant_sales_link_core_rpc_and_app_flag_production
+
+────────────────────────────────────────
+ITEM 6 — Merchant commission rules Core RPC + APP flag
+Depends: Item 1.
+Flip: MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+Ask: YES merchant_commission_rule_writer_production
+
+────────────────────────────────────────
+ITEM 7 — Conversion ingest local_fixture credit
+Depends: Item 1 + Item 6.
+Flip: MERCHANT_CONVERSION_INGEST_ACTIVATED (local_fixture only) + MERCHANT_LEDGER_CORE_READY
+Ask: YES merchant_conversion_ingest_local_fixture_production
+
+────────────────────────────────────────
+ITEM 8 — Merchant materials/learning Core RPCs + APP writes
+Depends: Item 1.
+Ask: YES merchant_materials_learning_writer_production
+
+────────────────────────────────────────
+ITEM 9 — Seller invitation email transport
+Agent 3 coordination. Recorded≠delivered already honest.
+Ask: YES sales_partner_seller_invite_email_transport
+
+────────────────────────────────────────
+NOT REQUESTED
+────────────────────────────────────────
+- Live Shopify/Woo OAuth / store credentials
+- Automatic payouts / bank transfer / Stripe Connect
+- Re-YES branding gate ON (already LIVE)
+- Re-YES TCM messages Core (already LIVE / CORE_APPLIED=true)
+- Kompis public chain
+- Destructive ops / seed users / auth bypass
+- Delivery of this file is NOT approval

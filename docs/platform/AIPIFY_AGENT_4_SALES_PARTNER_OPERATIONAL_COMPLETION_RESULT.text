@@ -1,0 +1,72 @@
+AIPIFY_AGENT_4_SALES_PARTNER_OPERATIONAL_COMPLETION_RESULT
+Date: 2026-11-30
+Agent: 4 · aipify-project/aipify-platform
+Baseline: PR #689 LIVE · SHA 7c05f8052 · both Production aliases READY (prior V25)
+Continuation branch tip: (this PR) — ordinary APP operational wiring + Core candidates
+
+────────────────────────────────────────
+CLASSIFICATION
+────────────────────────────────────────
+COMPLETE: NO
+E2E: NO (no owner-session chain; no Core merchant tables LIVE)
+OPERATIONAL (partial): YES for reads where Core already exists
+LIVE: #689 six-tab IA + messages TCM host + membership capacity reads
+CODE_READY: sales links, seat activation wrapper, applications empty path, operational SQL candidate
+
+────────────────────────────────────────
+1. CORE AUDIT (Production qbcqoixhrvhnuwphefvw)
+────────────────────────────────────────
+LIVE tables: programs, licenses, memberships, branding, branding gate/audit,
+  license_levels, paid_license_activations, product_of_aipify_attribution_events
+LIVE RPCs: get/upsert branding, get_sales_partner_program_license_snapshot,
+  activate_sales_partner_seller_seat, assert_sales_partner_seller_capacity,
+  activate_sales_partner_commercial_license_from_payment,
+  ensure_sales_partner_commercial_module_projection
+TCM (Agent 3) LIVE: tcm_send/list/mark/folder/restore/unread — APP flag CORE_APPLIED=true
+ABSENT: recruitment_landings, seller_applications, merchant_sales_links,
+  merchant_materials/learning, merchant_commission_rules, merchant_conversion_events,
+  merchant_settlements
+Growth Partners CSP plane: untouched (separate csp_* RPCs)
+
+────────────────────────────────────────
+2–12 FEATURE STATUS
+────────────────────────────────────────
+Recruitment config/preview/publish: UI LIVE; persist/publish CODE_READY fail-closed
+Seller registration/application/approval: list memberships LIVE read;
+  invite/activate/application writers FAIL-CLOSED (flags false)
+Seller access / isolation / capacity: capacity = role=seller only LIVE read;
+  assert+activate RPCs LIVE in Core but APP SELLER_SEAT_ACTIVATION_ACTIVATED=false
+Tracking links + conversion: sales-links API CODE_READY empty verified;
+  conversion ingest fail-closed local_fixture only
+Commission fixed/% + settlement: math/validation CODE_READY; Core persist ABSENT;
+  ledger API returns core_writer_pending (not fake zero)
+Marketing materials/learning: tenant materials empty verified (no CSP leak);
+  writes not activated
+Messages/notifications/email: Messages page uses TCM panel OPERATIONAL when programId;
+  commercial email send flags false; invite email NOT activated
+Licensing vs Agent 1: starter license + program LIVE (capacity 10); snapshot RPC LIVE
+Six nav + i18n: LIVE from #689; isolation contract tests added this round
+Positive/negative/cross-tenant: contract tests for https destinations, commission math,
+  materials/sales-links isolation; live cross-tenant E2E needs owner session
+Growth Partners: preserved; commercial materials/links never call CSP list RPCs
+
+────────────────────────────────────────
+THIS ROUND CODE (ordinary)
+────────────────────────────────────────
+- GET /api/app/sales-partner/sellers — membership directory
+- POST /api/app/sales-partner/sellers/activate — capacity-aware, fail-closed flag
+- GET/POST /api/app/sales-partner/sales-links — merchant destinations
+- Sellers + Marketing hubs fetch real empty/error states
+- seller-membership-list.ts · merchant-sales-links.ts
+- operational-isolation.contract.test.ts
+- Candidate SQL 20261130150000_sales_partner_merchant_operational_core_v1.sql
+  SHA256 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+
+Tests: operational-isolation + owner-module-tabs ok; tsc --noEmit exit 0
+
+────────────────────────────────────────
+BLOCKERS (YES pack)
+────────────────────────────────────────
+Merchant operational schema + RPCs; APP writer flags; branding dual-membership assert;
+seat activation flag; invite email transport; local_fixture conversion credit.
+No COMPLETE until recruit→approve→link→verified sale→commission→settlement proven.
