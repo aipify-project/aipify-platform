@@ -23,6 +23,7 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
     "loadSubscriptionProductReads / APP catalog marks entitlementActive",
     "purchaseCtaAllowed remains false until live checkout YES",
     "Variant/interval/commission contracts via Agent 1 Core (not Agent 2 UI)",
+    "Confirm Design Pack site scope: workspace_all_sites vs per_site_license (owner decision required before purchase activation)",
   ],
   forbiddenFromAgent2: [
     "Stripe price create",
@@ -30,7 +31,15 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
     "Manual license activation",
     "Checkout CTA while purchaseCtaAllowed=false",
     "Seed design_pack Stripe price/product before YES_DESIGN_PACK_OWNER_PRICE",
+    "Invent site-scope policy without owner decision",
   ],
+  /** Core policy not yet confirmed — do not activate purchase until decided. */
+  siteScopeDecisionRequired: {
+    openYesId: "YES_DESIGN_PACK_SITE_SCOPE",
+    options: ["workspace_all_sites", "per_site_license"] as const,
+    currentAppearanceDraftScope: "organization_workspace_settings_not_per_install",
+    note: "Appearance draft table is organization-scoped today; site selector is UX context only until per-site storage ships.",
+  },
   openYesId: "YES_DESIGN_PACK_OWNER_PRICE",
   /** See lib/app-commerce/design-pack-addon-contract.ts */
   addonContractPath: "lib/app-commerce/design-pack-addon-contract.ts",

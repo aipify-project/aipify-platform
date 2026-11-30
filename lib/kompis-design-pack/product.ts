@@ -22,6 +22,12 @@ export const DESIGN_PACK_PRODUCT = {
   proposedPriceNote: "249_NOK_monthly_ex_vat_NOT_APPROVED",
   priceHardcoded: false,
   purchaseCtaAllowed: COMMERCIAL_RUNTIME_MASTER.purchaseCtaAllowed,
+  /**
+   * Owner must choose before purchase activation.
+   * Current Appearance draft storage is organization workspace (not per-install).
+   */
+  siteScope: "OWNER_DECISION_REQUIRED" as const,
+  siteScopeOptions: ["workspace_all_sites", "per_site_license"] as const,
 } as const;
 
 export type DesignPackEntitlement =

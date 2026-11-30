@@ -1,0 +1,94 @@
+AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION — RESULT
+
+Status: CODE_READY · INTEGRATION_READY partial · PR OPEN #711 · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
+Agent 2 | 2026-11-30
+PR: https://github.com/aipify-project/aipify-platform/pull/711
+HEAD: 968d452e4
+Branch: agent/design-pack-operational-completion
+Worktree: aipify-app-design-pack-operational-20261130
+Baseline origin/main tip: 2f70054b2 (includes #707 ef675a6d6 + #702)
+Helpers created=0 · delegated agents active=0
+
+## 1) Product / purchase (Agent 1 contract)
+
+| Item | Evidence |
+| --- | --- |
+| Canonical product key | design_pack (DESIGN_PACK_PRODUCT_KEY) |
+| Purchase CTA | purchaseCtaAllowed=false (COMMERCIAL_RUNTIME_MASTER) |
+| Price 249 NOK | NOT_APPROVED — never hardcoded in UI |
+| Entitlement | resolveDesignPackEntitlement(activeProductKeys) fail-closed |
+| Site scope | OWNER_DECISION_REQUIRED — workspace_all_sites vs per_site_license |
+| Appearance draft storage today | organization workspace settings (not per-install) |
+| Admin test grant | Agent 1 owns — not built here |
+
+## 2) Appearance / Design UX (this PR)
+
+| Change | Detail |
+| --- | --- |
+| Unified journey | WebsiteKompisAppearanceDesignSubnav on Appearance + Design Studio |
+| Accent summary desync | Removed stale SSR “local preview summary”; live preview owns draft |
+| Design Studio preview | Faithful accent + welcome + Product of Aipify (shared swatch contract) |
+| Theme selection sync | initialAccentToken maps standard theme to saved accent |
+| Site selector | SiteScopeNav on Design Studio (same pattern as Appearance) |
+| Customer copy | Softened Core/writer/frozen-widget jargon in en/no/sv/da/pl/uk/es |
+| Attribution | Product of Aipify fixed; showBranding forced true |
+
+## 3) Themes / controls inventory
+
+Standard (free under Web policy): aipify_classic · nordic_light · ocean_blue
+Premium (Design Pack): midnight_glass · executive · emerald · warm_sunset · christmas · winter_frost · celebration
+Controls supported: accentToken (3 allowlisted) · welcomeMessage · desktop/mobile preview · save · reload · publish (blocked)
+Not invented: arbitrary CSS · logo upload · background · frame · launch icon beyond existing contracts
+
+## 4) Core / SQL / flags (verified read-only)
+
+| Item | Staging auedugihkduoaikfusqe | Production qbcqoixhrvhnuwphefvw |
+| --- | --- | --- |
+| website_kompis_appearance_settings | present | present |
+| get/upsert appearance settings | present | present |
+| website_kompis_appearance_published_snapshots | ABSENT | ABSENT |
+| publish_website_kompis_appearance_snapshot | ABSENT | ABSENT |
+| WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE | false (hard) | false (hard) |
+| WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE | false | false |
+
+SQL candidates (unchanged SHA256 — do not reapply settings; snapshot pending YES):
+- website_kompis_appearance_published_snapshot_v1.sql → 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+- website_kompis_appearance_published_snapshot_grants_v1.sql → 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+- website_kompis_appearance_settings_v1.sql → 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696 (already applied)
+- website_kompis_appearance_settings_grants_v1.sql → e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934
+
+No SQL applied this job. No secrets revealed. No public-chain files edited.
+Freeze drift documented=3 (do not rebaseline).
+
+## 5) Public widget / E2E
+
+| Path | Status |
+| --- | --- |
+| Draft save/reload (authenticated owner) | E2E_BLOCKED — no owner session |
+| Publish → snapshot | BLOCKED — PUBLISH_LIVE=false + snapshot SQL absent |
+| Visitor presentation bind | BLOCKED — separate Website Kompis Public Chain YES |
+| Purchase / grant → premium unlock | BLOCKED — Agent 1 price + site-scope YES |
+| Bind blocked ≠ broken install | Confirmed: appearance extension unbound ≠ website install failure |
+
+## 6) Tests run
+
+- lib/kompis-design-pack/design-pack-v6.test.ts: ok
+- lib/website-kompis-appearance/activation-v7.test.ts: ok
+- lib/website-kompis-appearance/published-snapshot.test.ts: ok
+- lib/website-kompis-appearance/public-appearance-dto.test.ts: ok
+
+## 7) Status labels
+
+| Function | Status |
+| --- | --- |
+| CODE_READY | yes (this PR) |
+| INTEGRATION_READY | partial (draft schema live; publish/bind not) |
+| LIVE | pending merge/deploy of this PR |
+| OPERATIONAL | no |
+| E2E | E2E_BLOCKED |
+| COMPLETE | no |
+
+## 8) YES pack
+
+docs/platform/AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION_YES_PACK.md
+Also: ~/Downloads/AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION_YES_PACK.md
