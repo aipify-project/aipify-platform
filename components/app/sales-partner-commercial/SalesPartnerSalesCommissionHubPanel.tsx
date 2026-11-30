@@ -1,12 +1,15 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import type { MerchantLedgerStatusKind } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
 
 type SalesSubTab = "sales" | "commissions" | "settlements" | "rules";
 
@@ -23,6 +26,38 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
     return "sales";
   }, [params]);
 
+  const [ledgerKind, setLedgerKind] = useState<MerchantLedgerStatusKind | null>(null);
+  const [ledgerLoading, setLedgerLoading] = useState(false);
+
+  useEffect(() => {
+    if (!licenseActive || tab === "rules") {
+      setLedgerKind(null);
+      return;
+    }
+    let cancelled = false;
+    setLedgerLoading(true);
+    (async () => {
+      try {
+        const res = await fetch(`/api/app/sales-partner/ledger?surface=${tab}`, {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          status?: { kind?: MerchantLedgerStatusKind };
+        } | null;
+        if (cancelled) return;
+        setLedgerKind(data?.status?.kind ?? "error");
+      } catch {
+        if (!cancelled) setLedgerKind("error");
+      } finally {
+        if (!cancelled) setLedgerLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [licenseActive, tab]);
+
   const tiles: Array<{ id: SalesSubTab; label: string; href: string }> = [
     { id: "sales", label: labels.salesHubTabSales, href: "/app/sales-partner/sales?tab=sales" },
     {
@@ -37,6 +72,47 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
     },
     { id: "rules", label: labels.salesHubTabRules, href: "/app/sales-partner/sales?tab=rules" },
   ];
+
+  function ledgerBody() {
+    if (ledgerLoading || ledgerKind == null) {
+      return (
+        <div className="flex min-h-[120px] items-center justify-center">
+          <AipifyLoader centered />
+        </div>
+      );
+    }
+    if (ledgerKind === "error") {
+      return <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>;
+    }
+    if (ledgerKind === "core_writer_pending") {
+      return (
+        <>
+          <AipifyStatusBadge kind="needs_attention" label={labels.opsSalesUnavailable} />
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.salesHubEmptyBody}
+          </p>
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">
+            {labels.salesHubMerchantOnly}
+          </p>
+        </>
+      );
+    }
+    if (ledgerKind === "empty") {
+      return (
+        <>
+          <AipifyStatusBadge kind="completed" label={labels.commissionLedgerWaiting} />
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">
+            {labels.salesHubMerchantOnly}
+          </p>
+        </>
+      );
+    }
+    return (
+      <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+        {labels.commissionLedgerWaiting}
+      </p>
+    );
+  }
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
@@ -82,13 +158,7 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
                 ? labels.salesHubTabSettlements
                 : labels.salesHubTabCommissions}
           </h2>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.salesHubEmptyBody}
-          </p>
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.salesHubMerchantOnly}
-          </p>
-          <p className="text-sm text-[color:var(--aipify-text-muted)]">{labels.opsSalesUnavailable}</p>
+          {ledgerBody()}
         </section>
       )}
 

@@ -17,6 +17,7 @@ import {
   normalizeRecruitmentSlug,
   resolvePublicRecruitmentPage,
 } from "./public-recruitment-page";
+import { resolveMerchantLedgerStatus } from "./merchant-ledger-status";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -100,5 +101,8 @@ assert.doesNotMatch(moduleNavBlock, /id: "salesPartnerProducts"/);
 assert.match(moduleNavBlock, /id: "salesPartnerSales"/);
 assert.match(moduleNavBlock, /id: "salesPartnerMarketing"/);
 assert.match(moduleNavBlock, /id: "salesPartnerSettings"/);
+
+assert.equal(resolveMerchantLedgerStatus("sales").kind, "core_writer_pending");
+assert.equal(resolveMerchantLedgerStatus("commissions", { rowCount: 0 }).kind, "core_writer_pending");
 
 console.log("sales-partner-commercial-product/owner-module-tabs.test.ts: ok");

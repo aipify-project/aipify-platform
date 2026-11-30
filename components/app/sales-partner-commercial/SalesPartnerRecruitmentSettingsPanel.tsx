@@ -86,12 +86,23 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
         saved?: boolean;
         persisted?: boolean;
         notice?: string;
+        error?: string;
+        writesActivated?: boolean;
       } | null;
       if (data?.saved === true && data?.persisted === true) {
         setNotice(labels.recruitmentSaved);
         return;
       }
-      setNotice(labels.recruitmentSaveBlocked);
+      if (
+        data?.writesActivated === false ||
+        data?.notice === "recruitment_writer_not_activated" ||
+        data?.notice === "recruitment_core_writer_pending"
+      ) {
+        setNotice(labels.recruitmentSaveBlocked);
+        return;
+      }
+      const reason = (data?.error ?? data?.notice ?? "").trim();
+      setNotice(reason ? `${labels.retry} (${reason})` : labels.retry);
     } finally {
       setSaving(false);
     }
