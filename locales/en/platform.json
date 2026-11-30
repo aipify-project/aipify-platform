@@ -9686,5 +9686,17 @@
     "openDocument": "Open receipt",
     "downloadPdf": "Download PDF",
     "unavailable": "Unavailable"
+  },
+  "commercialEntitlementProvision": {
+    "title": "Commercial entitlement provisioning",
+    "subtitle": "Prepare product licenses without creating Stripe payments or revenue. Execute stays locked until Core RPCs and owner approval.",
+    "product": "Product",
+    "licenseType": "License type",
+    "capacity": "Capacity",
+    "lifetime": "Lifetime (no expiry)",
+    "reason": "Internal reason",
+    "prepare": "Prepare plan",
+    "preparing": "Preparing…",
+    "executeLocked": "Execute is locked until owner approval."
   }
 }

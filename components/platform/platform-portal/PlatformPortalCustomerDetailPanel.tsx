@@ -41,6 +41,10 @@ import { PlatformPortalLicenseProvisioningPanel } from "@/components/platform/pl
 import { PlatformPortalWebsiteKompisActivationPanel } from "@/components/platform/platform-portal/PlatformPortalWebsiteKompisActivationPanel";
 import { PlatformPortalKompisBedriftStatusPanel } from "@/components/platform/platform-portal/PlatformPortalKompisBedriftStatusPanel";
 import { PlatformPortalAdminProvisioningPanel } from "@/components/platform/platform-portal/PlatformPortalAdminProvisioningPanel";
+import {
+  PlatformCommercialEntitlementProvisionPanel,
+  type CommercialEntitlementProvisionLabels,
+} from "@/components/platform/platform-portal/PlatformCommercialEntitlementProvisionPanel";
 import { PlatformPortalCustomerIdentityPanel } from "@/components/platform/platform-portal/PlatformPortalCustomerIdentityPanel";
 import { PrimaryContactEditCard } from "@/components/platform/platform-portal/PrimaryContactEditCard";
 import { CompanyAddressEditCard } from "@/components/platform/platform-portal/CompanyAddressEditCard";
@@ -66,6 +70,7 @@ type Props = {
   websiteKompisLabels: PlatformPortalWebsiteKompisLabels;
   kompisBedriftLabels: PlatformPortalKompisBedriftLabels;
   adminProvisionLabels: PlatformAdminProvisionLabels;
+  commercialEntitlementLabels: CommercialEntitlementProvisionLabels;
   appKompisDeliveryLabels: PlatformPortalAppKompisDeliveryLabels;
   websiteRuntimeLabels: CustomerWebsiteRuntimeLabels;
   customerIdentityLabels: PlatformCustomerIdentityLabels;
@@ -1009,6 +1014,7 @@ export function PlatformPortalCustomerDetailPanel({
   websiteKompisLabels,
   kompisBedriftLabels,
   adminProvisionLabels,
+  commercialEntitlementLabels,
   appKompisDeliveryLabels,
   websiteRuntimeLabels,
   customerIdentityLabels,
@@ -2143,6 +2149,12 @@ export function PlatformPortalCustomerDetailPanel({
                 labels={kompisBedriftLabels}
               />
             </>
+          ) : null}
+          {activeTab === "technical" || activeTab === "subscription" || activeTab === "products" ? (
+            <PlatformCommercialEntitlementProvisionPanel
+              customerId={customerId}
+              labels={commercialEntitlementLabels}
+            />
           ) : null}
           {activeTab === "technical" ? (
             <PlatformPortalAdminProvisioningPanel

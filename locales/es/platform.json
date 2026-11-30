@@ -3203,5 +3203,17 @@
     "openDocument": "Abrir recibo",
     "downloadPdf": "Descargar PDF",
     "unavailable": "No disponible"
+  },
+  "commercialEntitlementProvision": {
+    "title": "Aprovisionamiento de derechos comerciales",
+    "subtitle": "Prepare licencias de producto sin pagos Stripe ni ingresos. La ejecución permanece bloqueada hasta RPC de Core y aprobación del propietario.",
+    "product": "Producto",
+    "licenseType": "Tipo de licencia",
+    "capacity": "Capacidad",
+    "lifetime": "Vitalicia (sin vencimiento)",
+    "reason": "Motivo interno",
+    "prepare": "Preparar plan",
+    "preparing": "Preparando…",
+    "executeLocked": "La ejecución está bloqueada hasta la aprobación del propietario."
   }
 }

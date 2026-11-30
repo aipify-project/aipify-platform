@@ -9680,5 +9680,17 @@
     "openDocument": "Otwórz potwierdzenie",
     "downloadPdf": "Pobierz PDF",
     "unavailable": "Niedostępne"
+  },
+  "commercialEntitlementProvision": {
+    "title": "Przygotowanie uprawnień komercyjnych",
+    "subtitle": "Przygotuj licencje produktowe bez płatności Stripe i przychodów. Wykonanie zablokowane do RPC Core i zatwierdzenia właściciela.",
+    "product": "Produkt",
+    "licenseType": "Typ licencji",
+    "capacity": "Pojemność",
+    "lifetime": "Dożywotnia (bez wygaśnięcia)",
+    "reason": "Wewnętrzne uzasadnienie",
+    "prepare": "Przygotuj plan",
+    "preparing": "Przygotowywanie…",
+    "executeLocked": "Wykonanie zablokowane do zatwierdzenia właściciela."
   }
 }
