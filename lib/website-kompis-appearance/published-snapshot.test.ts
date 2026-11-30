@@ -7,6 +7,7 @@ import {
   WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE,
   publishAppearanceFailClosed,
   projectPublishedAppearanceFromRpc,
+  projectPublishedAppearanceThemeFromRpc,
 } from "./published-snapshot";
 
 assert.equal(WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE, false);
@@ -55,6 +56,23 @@ const denied = projectPublishedAppearanceFromRpc({
 assert.equal(denied.kind, "unavailable");
 if (denied.kind === "unavailable") {
   assert.equal(denied.reason, "domain_not_bound");
+}
+
+const themePublished = projectPublishedAppearanceThemeFromRpc({
+  ok: true,
+  exists: true,
+  theme_id: "midnight_glass",
+  accent_token: "companion_purple",
+  welcome_message: "Hei",
+  show_branding: true,
+  organization_id: "should-not-leak",
+});
+assert.equal(themePublished.kind, "published");
+if (themePublished.kind === "published") {
+  assert.equal(themePublished.dto.themeId, "midnight_glass");
+  assert.equal(themePublished.dto.themeTokens.surface, "canvas_dark");
+  assert.equal("organization_id" in themePublished.dto, false);
+  assert.equal(themePublished.dto.visitorBound, false);
 }
 
 console.log("published-snapshot.test.ts: ok");

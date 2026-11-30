@@ -200,6 +200,8 @@ export function KompisDesignStudioPanel({
           <h3 className="text-sm font-semibold text-[var(--app-text)]">{labels.previewTitle}</h3>
           <div className="mt-3">
             <KompisVisitorWidgetAppPreview
+              themeId={selected.id}
+              accentToken={selected.accentToken}
               accentHex={appearanceAccentSwatch(selected.accentToken)}
               welcomeMessage={initialWelcome}
               mode="desktop"
