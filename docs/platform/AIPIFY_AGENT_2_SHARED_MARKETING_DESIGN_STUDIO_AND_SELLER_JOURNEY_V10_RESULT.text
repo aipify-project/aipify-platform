@@ -54,9 +54,21 @@ npx --yes tsx lib/shared-marketing/shared-marketing-ui.contract.test.ts
 npx --yes tsx lib/shared-marketing/channel-formats.test.ts
 
 ────────────────────────────────────────
+RELEASE
+────────────────────────────────────────
+PR: https://github.com/aipify-project/aipify-platform/pull/750
+Merge: 0c0a2c33530a2fb001a992f0f19d1f8916457c7f
+Preview HEAD (both READY): 47ede74010320a44e4417bb42b0e71a469c02a54
+  aipify-platform:     dpl_CJnNaynvXfv59cD9iPYXNvLetAZu
+  aipify-platform-iz5z: dpl_6MUwMUqPvizyAnJPNAwDmosWgyuw
+Production (both READY, merge ancestry):
+  aipify-platform:     dpl_FifMVA3xWxb3dLy5b54kzgDemppC
+  aipify-platform-iz5z: dpl_4xoLShA8sYYzJfJQSLeXqXFWzuzE
+
+────────────────────────────────────────
 STATUS
 ────────────────────────────────────────
-CODE_LIVE: pending this PR
+CODE_LIVE: YES (#750 / 0c0a2c335)
 VISUAL_QA: BLOCKED
 AUTH_UI_E2E: BLOCKED
 WRITER_E2E: BLOCKED (SHARED_MARKETING_* + merchant writers)
