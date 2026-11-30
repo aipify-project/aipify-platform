@@ -66,6 +66,45 @@ assert.equal(isExcludedCommerceOrg("aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"), fals
   );
   assert.equal(metrics.todaysNewCustomers.state, "value");
   assert.equal(metrics.todaysNewCustomers.state === "value" ? metrics.todaysNewCustomers.value : -1, 1);
+  assert.equal(metrics.rolling24h.salesCount.state, "value");
+  assert.equal(
+    metrics.rolling24h.salesCount.state === "value" ? metrics.rolling24h.salesCount.value : -1,
+    1,
+  );
+  assert.equal(metrics.recentSales.length, 1);
+  assert.equal(metrics.recentSales[0]?.providerEventId, "evt_a");
+}
+
+{
+  // Yesterday payment appears in rolling 24h after Oslo midnight, not in "today".
+  const afterMidnight = new Date("2026-11-30T00:30:00+01:00");
+  const metrics = buildDailyCommerceMetrics({
+    now: afterMidnight,
+    sales: [
+      {
+        organizationId: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        amountMajor: 499,
+        currency: "NOK",
+        createdAtIso: "2026-11-29T23:45:00+01:00",
+        providerEventId: "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      },
+    ],
+    newOrgs: [],
+  });
+  assert.equal(
+    metrics.todaysSalesCount.state === "value" ? metrics.todaysSalesCount.value : -1,
+    0,
+  );
+  assert.equal(
+    metrics.rolling24h.salesCount.state === "value" ? metrics.rolling24h.salesCount.value : -1,
+    1,
+  );
+  assert.equal(
+    metrics.rolling24h.salesGrossDisplay.state === "value"
+      ? metrics.rolling24h.salesGrossDisplay.value
+      : -1,
+    499,
+  );
 }
 
 console.log("daily-commerce-metrics.test.ts: ok");

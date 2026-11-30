@@ -27,7 +27,12 @@ test("sellers collapses to one sidebar entry; hub keeps all existing routes", ()
   assert.deepEqual(sellers!.items.map((i) => i.id), ["sellersOverview"]);
   assert.equal(SELLERS_ADMIN_NAV.length, 13);
   assert.equal(PLATFORM_ADMIN_NAV.find((i) => i.id === "commissions")?.href, "/platform/sellers/commissions");
-  assert.deepEqual(commercial!.items.map((i) => i.id), ["payments", "invoices", "subscriptions"]);
+  assert.deepEqual(commercial!.items.map((i) => i.id), [
+    "payments",
+    "sales",
+    "invoices",
+    "subscriptions",
+  ]);
   assert.equal(commercial!.labelKey, "platform.navGroups.billing");
   assert.ok(modules!.items.some((i) => i.id === "licenses"));
   assert.ok(modules!.items.some((i) => i.id === "marketplace"));
@@ -78,7 +83,7 @@ test("locale parity for sellers group and billing labels", () => {
     nav: { invoices: string; payments: string };
   };
   assert.equal(no.navGroups.sellers, "Selgere");
-  assert.equal(no.navGroups.billing, "Betaling");
+  assert.equal(no.navGroups.billing, "Salg og økonomi");
   assert.equal(no.nav.invoices, "Kundefakturaer");
   assert.equal(no.nav.payments, "Økonomioversikt");
 });

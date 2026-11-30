@@ -101,8 +101,21 @@
       "todaysNewCustomers": "Nye kunder i dag",
       "defTodaysSales": "Bekræftede vellykkede betalinger i dag (brutto)",
       "defTodaysNewCustomers": "Nye unikke kundeorganisationer i dag",
-      "openTodaysSales": "Åbn økonomioversigt",
-      "openTodaysNewCustomers": "Åbn kundeliste"
+      "openTodaysSales": "Åbn salg",
+      "openTodaysNewCustomers": "Åbn kundeliste",
+      "salesRevenueTitle": "Salg og indtægter",
+      "salesRevenueSubtitle": "Bekræftede betalte køb. I dag følger Europe/Oslo midnat; sidste 24 timer er rullende.",
+      "rolling24hSales": "Seneste 24 timer",
+      "defRolling24hSales": "Unikke bekræftede betalinger seneste 24 timer (brutto)",
+      "rolling24hNewCustomers": "Nye kunder (24 t)",
+      "defRolling24hNewCustomers": "Nye kundeorganisationer seneste 24 timer",
+      "scopeTodayOslo": "Kalenderdag Europe/Oslo",
+      "scopeRolling24h": "Rullende 24 timer",
+      "lastSuccessfulRefresh": "Sidst opdateret",
+      "latestSalesTitle": "Seneste salg",
+      "latestSalesEmpty": "Ingen bekræftede salg for nylig.",
+      "openAllSales": "Se alle salg",
+      "unknownProduct": "Ukendt produkt"
     },
     "foundation": {
       "loading": "Indlæser…",
@@ -202,7 +215,7 @@
     "dashboard": "Dashboard",
     "support": "Support",
     "modules": "Moduler",
-    "billing": "Betaling",
+    "billing": "Salg og økonomi",
     "settings": "Indstillinger"
   },
   "search": "Søg efter kunder…",
@@ -326,7 +339,8 @@
     "sellersSettings": "Sælgerindstillinger",
     "analyticsOverview": "Analyse",
     "publishAndVerify": "Publicering og verificering",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Salg"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -1863,7 +1877,7 @@
       "paymentProviders": "Betalingsudbydere",
       "taxRules": "Skatteregler (visning)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "Licenskøb",
+      "licensePurchases": "Salg",
       "domainLicenses": "Domænelicenser",
       "growthPartnerAttribution": "Salgslinks og attribuering",
       "accountingIntegration": "Regnskabsintegrationer",
@@ -9129,5 +9143,42 @@
     "frozen": "Frozen / out of scope",
     "retry": "Try again",
     "nav": "Product of Aipify"
+  },
+  "billingSales": {
+    "title": "Salg",
+    "subtitle": "Bekræftede betalte Aipify SaaS-køb. Administrative tildelinger tælles ikke som salg.",
+    "loading": "Indlæser salg…",
+    "loadError": "Kunne ikke indlæse salg.",
+    "retry": "Prøv igen",
+    "empty": "Ingen bekræftede salg matcher filtrene.",
+    "searchPlaceholder": "Søg org, produkt, faktura eller hændelse",
+    "exportCsv": "Eksporter CSV",
+    "paidAt": "Betalt",
+    "customer": "Kunde",
+    "product": "Produkt",
+    "reference": "Reference",
+    "amount": "Beløb",
+    "status": "Status",
+    "provider": "Udbyder",
+    "detail": "Detalje",
+    "totalMatching": "Match",
+    "lastRefreshed": "Sidst opdateret",
+    "unavailable": "Ikke tilgængelig"
+  },
+  "billingSaasInvoices": {
+    "title": "Stripe SaaS-fakturaer",
+    "subtitle": "Bekræftede betalte Stripe-fakturaer fra Core. Manuelle Lifetime-fakturaer ligger i listen nedenfor.",
+    "loading": "Indlæser Stripe-fakturaer…",
+    "loadError": "Kunne ikke indlæse Stripe-fakturaer.",
+    "retry": "Prøv igen",
+    "empty": "Ingen Stripe SaaS-fakturaer fundet i Core.",
+    "invoiceNumber": "Fakturanummer",
+    "customer": "Kunde",
+    "amount": "Beløb",
+    "status": "Status",
+    "issued": "Udstedt",
+    "openDocument": "Åbn kvittering",
+    "downloadPdf": "Download PDF",
+    "unavailable": "Ikke tilgængelig"
   }
 }

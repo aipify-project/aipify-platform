@@ -19,6 +19,7 @@ export type PlatformNavId =
   | "customerSuccess"
   | "commercialIntelligence"
   | "payments"
+  | "sales"
   | "marketplace"
   | "growthPartners"
   | "knowledgeCenter"
@@ -346,6 +347,11 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
   { id: "customerSuccess", href: "/platform/customer-success", labelKey: "platform.nav.customerSuccess" },
   { id: "commercialIntelligence", href: "/platform/revenue", labelKey: "platform.nav.commercialIntelligence" },
   { id: "payments", href: "/platform/billing", labelKey: "platform.nav.payments" },
+  {
+    id: "sales",
+    href: "/platform/billing/sales",
+    labelKey: "platform.nav.sales",
+  },
   { id: "marketplace", href: "/platform/skills", labelKey: "platform.nav.marketplace" },
   { id: "growthPartners", href: "/platform/pilot-operations", labelKey: "platform.nav.growthPartners" },
   { id: "knowledgeCenter", href: "/platform/knowledge/evolution-center", labelKey: "platform.nav.knowledgeCenter" },
@@ -759,6 +765,12 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
     pathname.startsWith("/platform/invoices")
   ) {
     return "invoices";
+  }
+  if (
+    pathname.startsWith("/platform/billing/sales") ||
+    pathname.startsWith("/platform/billing/license-purchases")
+  ) {
+    return "sales";
   }
   if (pathname.startsWith("/platform/billing/licenses")) return "licenses";
   if (pathname.startsWith("/platform/billing/business-packs")) return "businessPacks";

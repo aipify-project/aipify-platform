@@ -101,8 +101,21 @@
       "todaysNewCustomers": "Нові клієнти сьогодні",
       "defTodaysSales": "Підтверджені успішні платежі сьогодні (валові)",
       "defTodaysNewCustomers": "Нові унікальні організації клієнтів сьогодні",
-      "openTodaysSales": "Відкрити фінансовий огляд",
-      "openTodaysNewCustomers": "Відкрити список клієнтів"
+      "openTodaysSales": "Відкрити продажі",
+      "openTodaysNewCustomers": "Відкрити список клієнтів",
+      "salesRevenueTitle": "Продажі та дохід",
+      "salesRevenueSubtitle": "Підтверджені оплачені покупки. Сьогодні — від півночі Europe/Oslo; останні 24 години — ковзне вікно.",
+      "rolling24hSales": "Останні 24 години",
+      "defRolling24hSales": "Унікальні підтверджені платежі за останні 24 години (брутто)",
+      "rolling24hNewCustomers": "Нові клієнти (24 год)",
+      "defRolling24hNewCustomers": "Нові організації клієнтів за останні 24 години",
+      "scopeTodayOslo": "Календарний день Europe/Oslo",
+      "scopeRolling24h": "Ковзні 24 години",
+      "lastSuccessfulRefresh": "Останнє оновлення",
+      "latestSalesTitle": "Останні продажі",
+      "latestSalesEmpty": "Немає підтверджених продажів останнім часом.",
+      "openAllSales": "Переглянути всі продажі",
+      "unknownProduct": "Невідомий продукт"
     },
     "foundation": {
       "loading": "Завантаження…",
@@ -226,7 +239,7 @@
     "dashboard": "Dashboard",
     "support": "Підтримка",
     "modules": "Модулі",
-    "billing": "Оплата",
+    "billing": "Продажі та фінанси",
     "settings": "Налаштування"
   },
   "sidebar": {
@@ -352,7 +365,8 @@
     "sellersSettings": "Налаштування продавців",
     "analyticsOverview": "Аналітика",
     "publishAndVerify": "Публікація та перевірка",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Продажі"
   },
   "executive": {
     "title": "Виконавчий центр",
@@ -2078,7 +2092,7 @@
       "paymentProviders": "Платіжні провайдери",
       "taxRules": "Податкові правила (відображення)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "Купівля ліцензій",
+      "licensePurchases": "Продажі",
       "domainLicenses": "Доменні ліцензії",
       "growthPartnerAttribution": "Посилання на продаж і атрибуція",
       "licenses": "Реєстр ліцензій",
@@ -9629,5 +9643,42 @@
     "frozen": "Frozen / out of scope",
     "retry": "Try again",
     "nav": "Product of Aipify"
+  },
+  "billingSales": {
+    "title": "Продажі",
+    "subtitle": "Підтверджені оплачені покупки Aipify SaaS. Адміністративні надання не є продажами.",
+    "loading": "Завантаження продажів…",
+    "loadError": "Не вдалося завантажити продажі.",
+    "retry": "Спробувати знову",
+    "empty": "Немає підтверджених продажів за фільтрами.",
+    "searchPlaceholder": "Пошук org, продукт, рахунок або подія",
+    "exportCsv": "Експорт CSV",
+    "paidAt": "Оплачено",
+    "customer": "Клієнт",
+    "product": "Продукт",
+    "reference": "Посилання",
+    "amount": "Сума",
+    "status": "Статус",
+    "provider": "Провайдер",
+    "detail": "Деталі",
+    "totalMatching": "Збіги",
+    "lastRefreshed": "Останнє оновлення",
+    "unavailable": "Недоступно"
+  },
+  "billingSaasInvoices": {
+    "title": "Рахунки SaaS Stripe",
+    "subtitle": "Підтверджені оплачені рахунки Stripe з Core. Ручні Lifetime-рахунки залишаються в списку нижче.",
+    "loading": "Завантаження рахунків Stripe…",
+    "loadError": "Не вдалося завантажити рахунки Stripe.",
+    "retry": "Спробувати знову",
+    "empty": "У Core немає рахунків SaaS Stripe.",
+    "invoiceNumber": "Номер рахунку",
+    "customer": "Клієнт",
+    "amount": "Сума",
+    "status": "Статус",
+    "issued": "Виставлено",
+    "openDocument": "Відкрити квитанцію",
+    "downloadPdf": "Завантажити PDF",
+    "unavailable": "Недоступно"
   }
 }

@@ -309,14 +309,15 @@ function countText(count: LiveCount, unavailable: string): string {
   return count.state === "value" ? String(count.value) : unavailable;
 }
 
-function formatTodaysSalesValue(
-  live: PlatformDashboardLiveView,
+function formatSalesGross(
+  gross: LiveCount,
+  currency: string | null,
   unavailable: string,
 ): string {
-  if (live.todaysSalesGross.state !== "value") return unavailable;
-  const amount = live.todaysSalesGross.value;
-  const currency = live.todaysSalesCurrency?.trim().toUpperCase();
-  if (currency) return `${amount} ${currency}`;
+  if (gross.state !== "value") return unavailable;
+  const amount = gross.value;
+  const code = currency?.trim().toUpperCase();
+  if (code) return `${amount} ${code}`;
   return String(amount);
 }
 
@@ -329,6 +330,17 @@ function formatTodaysSalesHint(
       ? `${live.todaysSalesCount.value}`
       : labels.unavailable;
   return `${labels.defTodaysSales}: ${countPart}`;
+}
+
+function formatRollingSalesHint(
+  live: PlatformDashboardLiveView,
+  labels: PlatformPortalDashboardPanelProps["labels"],
+): string {
+  const countPart =
+    live.rolling24hSalesCount.state === "value"
+      ? `${live.rolling24hSalesCount.value}`
+      : labels.unavailable;
+  return `${labels.defRolling24hSales}: ${countPart}`;
 }
 
 function countCardVariant(
@@ -456,6 +468,12 @@ export function PlatformPortalDashboardPanel({
     invalidFallback: labels.unavailable,
   });
 
+  const salesRefreshedLabel = formatPlatformDateTimeShort(live.salesRefreshedAt, {
+    locale,
+    emptyFallback: labels.unavailable,
+    invalidFallback: labels.unavailable,
+  });
+
   return (
     <PlatformPageFrame>
       <header className={PlatformLayoutClasses.pageHeader}>
@@ -469,6 +487,120 @@ export function PlatformPortalDashboardPanel({
       {superAdminInsightLabels ? (
         <PlatformSuperAdminInsightPanel labels={superAdminInsightLabels} />
       ) : null}
+
+      <section
+        className={PlatformLayoutClasses.card}
+        data-area="sales-revenue"
+        aria-label={labels.salesRevenueTitle}
+      >
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {labels.salesRevenueTitle}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              {labels.salesRevenueSubtitle}
+            </p>
+          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {labels.lastSuccessfulRefresh}: {salesRefreshedLabel}
+          </p>
+        </div>
+        <dl className={PlatformLayoutClasses.metricGrid}>
+          <MetricCard
+            label={labels.rolling24hSales}
+            value={formatSalesGross(
+              live.rolling24hSalesGross,
+              live.rolling24hSalesCurrency,
+              labels.unavailable,
+            )}
+            hint={formatRollingSalesHint(live, labels)}
+            scope={labels.scopeRolling24h}
+            variant="neutral"
+            href="/platform/billing/sales"
+            actionLabel={labels.openAllSales}
+          />
+          <MetricCard
+            label={labels.todaysSales}
+            value={formatSalesGross(
+              live.todaysSalesGross,
+              live.todaysSalesCurrency,
+              labels.unavailable,
+            )}
+            hint={formatTodaysSalesHint(live, labels)}
+            scope={labels.scopeTodayOslo}
+            variant="neutral"
+            href="/platform/billing/sales"
+            actionLabel={labels.openTodaysSales}
+          />
+          <MetricCard
+            label={labels.todaysNewCustomers}
+            value={countText(live.todaysNewCustomers, labels.unavailable)}
+            hint={labels.defTodaysNewCustomers}
+            scope={labels.scopeCustomerOrganizations}
+            variant="neutral"
+            href="/platform/customers"
+            actionLabel={labels.openTodaysNewCustomers}
+          />
+          <MetricCard
+            label={labels.rolling24hNewCustomers}
+            value={countText(live.rolling24hNewCustomers, labels.unavailable)}
+            hint={labels.defRolling24hNewCustomers}
+            scope={labels.scopeRolling24h}
+            variant="neutral"
+            href="/platform/customers"
+            actionLabel={labels.openTodaysNewCustomers}
+          />
+        </dl>
+
+        <div className="mt-5">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+              {labels.latestSalesTitle}
+            </h3>
+            <Link
+              href="/platform/billing/sales"
+              className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"
+            >
+              {labels.openAllSales}
+            </Link>
+          </div>
+          {live.recentSales.length === 0 ? (
+            <p className="text-sm text-slate-500 dark:text-slate-400">{labels.latestSalesEmpty}</p>
+          ) : (
+            <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+              {live.recentSales.slice(0, 8).map((sale) => (
+                <li
+                  key={sale.providerEventId}
+                  className="flex flex-wrap items-start justify-between gap-2 px-3 py-2.5 text-sm"
+                >
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="font-medium text-slate-900 dark:text-slate-100">
+                      {sale.productKey?.trim() || labels.unknownProduct}
+                    </p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      {formatPlatformDateTimeShort(sale.paidAt, {
+                        locale,
+                        emptyFallback: labels.unavailable,
+                        invalidFallback: labels.unavailable,
+                      })}
+                      {" · "}
+                      {sale.provider}
+                      {" · "}
+                      {sale.paymentStatus}
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                    {sale.amountMajor != null && sale.currency
+                      ? `${sale.amountMajor} ${sale.currency}`
+                      : labels.unavailable}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
 
       <section className={PlatformLayoutClasses.card} data-area="top-kpis" aria-label={labels.title}>
         <dl className={PlatformLayoutClasses.metricGrid}>
@@ -525,24 +657,6 @@ export function PlatformPortalDashboardPanel({
             variant={countCardVariant(live.pastDue, "danger")}
             href="/platform/subscriptions"
             actionLabel={labels.openAgreements}
-          />
-          <MetricCard
-            label={labels.todaysSales}
-            value={formatTodaysSalesValue(live, labels.unavailable)}
-            hint={formatTodaysSalesHint(live, labels)}
-            scope={labels.scopeCustomerAgreements}
-            variant="neutral"
-            href="/platform/billing/invoices"
-            actionLabel={labels.openTodaysSales}
-          />
-          <MetricCard
-            label={labels.todaysNewCustomers}
-            value={countText(live.todaysNewCustomers, labels.unavailable)}
-            hint={labels.defTodaysNewCustomers}
-            scope={labels.scopeCustomerOrganizations}
-            variant="neutral"
-            href="/platform/customers"
-            actionLabel={labels.openTodaysNewCustomers}
           />
         </dl>
       </section>
