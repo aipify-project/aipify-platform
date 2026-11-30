@@ -1,0 +1,106 @@
+AIPIFY_AGENT_1_V25_SQL_SECURITY_AND_ACTIVATION_FINALIZATION_RESULT
+Agent 1 | SQL security + activation finalization
+Date: 2026-11-30
+COMPLETE=false
+
+================================================================================
+SINGLE-AGENT · SCOPE
+================================================================================
+helpers=0 subagents=0 task_tool=false
+continued_from=V25 PR #703
+prior_incomplete_SQL_tokens=REVOKED (do not apply)
+
+================================================================================
+1. ORDINARY CODE MERGE
+================================================================================
+PR_#703=MERGED merge_commit=b14f377ede501cd12721c5196d6345b3a8979a34
+merged_at=2026-11-30T04:38:22Z
+CI_at_merge=Vercel both projects SUCCESS
+Production_post_merge=follow Vercel statuses for b14f377 (not claimed LIVE without READY proof)
+
+================================================================================
+2. DOMAIN PAYMENT GATE — SECURE CANDIDATE
+================================================================================
+Path: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25_secure.sql
+SHA256: b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+Token: YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE
+Supersedes: domain_license_purchase_payment_gate_v25.sql SHA 30f6a0c0… (REVOKED)
+
+Corrections included:
+1) Executable CREATE OR REPLACE perform_domain_license_action — purchase branch returns
+   payment_not_confirmed (not a comment-only patch note)
+2) SECURITY DEFINER auth via auth.role() + is_platform_admin() — never current_user
+3) Fulfill binds payment_events evidence: organization, product_key, quantity, currency, amount_minor
+4) domain_license_fulfillment_ledger unique (org,idempotency) + unique stripe_event_id +
+   unique (org,invoice,product); insert-first concurrency
+5) EXECUTE: fulfill → service_role only; admin_provision_domain → authenticated;
+   revoke from public/anon; perform remains authenticated
+6) Preserve pool + audit: apply alone does not change purchased_licenses
+
+Production preflight (read-only):
+  has_perform=true has_pool=true has_dl_log=true
+  org 32d748eb… purchased_licenses=2 audit_count=7 (unchanged this task)
+
+Staging preflight (auedugih…):
+  has_perform=false has_pool=false has_dl_log=false has_payment_events=false
+  has_tenant_modules=true has_is_platform_admin=true
+  → Domain gate Staging apply BLOCKED until domain-license foundation present.
+  Post-apply harness: docs/platform/sql-candidates/v25_secure_post_apply_verification.sql
+
+================================================================================
+3. ADMIN COMMERCIAL PROVISIONING — SECURE CANDIDATE
+================================================================================
+Path: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql
+SHA256: 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc
+Token: YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+Supersedes: admin_provision_commercial_entitlement_v25.sql SHA 3091d0c9… (REVOKED)
+
+Design plane (Agent 2):
+  product_key=design_pack · capability=kompis_design_studio
+  plane=commercial_addon_entitlements
+  Code matrix updated; UI product list uses design_pack
+
+Web / Business:
+  admin_commercial_product_entitlements ledger + tenant_modules projection
+  licensed=true enabled=true expires_at/lifetime/capacity in ledger + metadata
+  Not module-flag-only
+
+Idempotency:
+  Dispatcher owns admin_commercial_provision_audit (org,key)
+  Writers use suffix keys (:ent / :domain / :sp) on product ledgers — no double collision
+
+Paid preservation:
+  Refuse tenant_modules source in (paid_subscription,stripe,checkout)
+  SP path still uses paid_subscription_exists (V21 candidate)
+  Active admin entitlement must be revoked before re-grant
+
+Auth/grants:
+  auth.role()=authenticated AND is_platform_admin(); revoke public/anon; grant authenticated
+  Revocation RPC included
+
+Dependency order:
+  1) YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA (SP) SHA 81dcc59eb6… — optional until SP grant
+  2) YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE — before extra_site_capacity route
+  3) YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+
+================================================================================
+4. VERIFICATION STATUS
+================================================================================
+Unauthorized / duplicate / wrong tenant / wrong payment / expiry / paid preserve:
+  Specified in v25_secure_post_apply_verification.sql
+  Executable mutation tests REQUIRE Staging sandbox apply (domain foundation missing on Staging)
+  TypeScript: admin-commercial-provisioning.test.ts OK · design_plane_contract OK
+  No SQL applied. No Production entitlement writes. No financial mutations.
+
+================================================================================
+TRACK STATUS
+================================================================================
+#703_merge                         MERGED
+Incomplete_SQL_v25                 REVOKED
+Secure_domain_gate_SQL             ACTIVATION_READY (Production only)
+Secure_admin_provision_SQL         ACTIVATION_READY
+Staging_domain_foundation          BLOCKED (missing)
+Post_apply_mutation_tests          BLOCKED (await YES + suitable env)
+COMPLETE                           false
+
+END OF RESULT.

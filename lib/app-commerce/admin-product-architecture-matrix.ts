@@ -66,13 +66,25 @@ export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectur
     notes: "Admin grant requires a future product-scoped candidate — not Sales Partner seats.",
   },
   {
-    productKey: "kompis_design",
-    displayFamily: "Kompis Design",
-    entitlementPlane: "unspecified_requires_new_candidate",
-    existingAdminRpc: null,
-    sqlCandidatePath: null,
+    productKey: "design_pack",
+    displayFamily: "Kompis Design (Design Pack add-on)",
+    entitlementPlane: "commercial_addon_entitlements",
+    existingAdminRpc: "admin_provision_product_entitlement",
+    sqlCandidatePath:
+      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql",
     schemaSupportsAdminGrantToday: false,
-    notes: "No admin assign RPC in existing candidate. Resolve Core product_key with Agent 2 before any YES.",
+    notes:
+      "Agent 2 canonical product_key=design_pack · capability=kompis_design_studio. Admin grant via secure V25 candidate (licensed tenant_modules projection). Do not use kompis_design alias for Core writes.",
+  },
+  {
+    productKey: "kompis_design",
+    displayFamily: "Kompis Design (alias — map to design_pack)",
+    entitlementPlane: "commercial_addon_entitlements",
+    existingAdminRpc: "admin_provision_product_entitlement",
+    sqlCandidatePath:
+      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql",
+    schemaSupportsAdminGrantToday: false,
+    notes: "UI alias only — dispatcher/Core must normalize to design_pack.",
   },
   {
     productKey: "future_catalog_product",

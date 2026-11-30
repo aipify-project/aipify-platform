@@ -1,5 +1,11 @@
+-- SUPERSEDED — DO NOT APPLY
+-- Replaced by: domain_license_purchase_payment_gate_v25_secure.sql
+-- Token: YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE
+-- Reason: purchase branch was comment-only; SECURITY DEFINER used current_user;
+--   payment evidence not bound; grants incomplete.
+--
 -- PREPARED_ONLY — APPLY_BLOCKED_UNTIL_OWNER_YES
--- Token: YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE
+-- Token: YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE (REVOKED)
 -- Environment: Production Core qbcqoixhrvhnuwphefvw
 --
 -- PURPOSE
