@@ -115,7 +115,24 @@
       "latestSalesTitle": "Najnowsza sprzedaż",
       "latestSalesEmpty": "Brak potwierdzonej sprzedaży ostatnio.",
       "openAllSales": "Zobacz całą sprzedaż",
-      "unknownProduct": "Nieznany produkt"
+      "unknownProduct": "Nieznany produkt",
+      "saleProducts": {
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Buddy Web",
+        "kompis_bedrift": "Buddy Business",
+        "design_pack": "Pakiet Design",
+        "app_subscription": "Subskrypcja APP"
+      },
+      "salePaymentStatuses": {
+        "paid": "Opłacono",
+        "pending": "Oczekujące",
+        "failed": "Nieudane",
+        "refunded": "Zwrócono",
+        "cancelled": "Anulowano"
+      },
+      "saleProviders": {
+        "stripe": "Płatność kartą"
+      }
     },
     "foundation": {
       "loading": "Ładowanie…",
@@ -998,7 +1015,7 @@
         "country": "Kraj",
         "website": "Strona internetowa",
         "sameAsCompany": "Taki sam jak adres firmy",
-        "readOnlyNote": "Zwykłe zmiany adresu wymagają aktywacji Core. Tożsamość prawna pozostaje w ścieżce wysokiego ryzyka.",
+        "readOnlyNote": "Adres firmy i faktury może zaktualizować administrator platformy, gdy zapis adresu zostanie włączony dla tej przestrzeni. Prawna nazwa firmy i numer organizacji pozostają na osobnej ścieżce wysokiego ryzyka.",
         "unavailable": "Niedostępne",
         "companyPhone": "Telefon firmowy",
         "legalLockedNote": "Prawna nazwa firmy i numer organizacji wymagają osobnej zgody wysokiego ryzyka i pozostają zablokowane tutaj.",
@@ -1047,13 +1064,37 @@
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Potwierdzam, że ta zwykła aktualizacja firmy jest poprawna i będzie audytowana.",
         "confirmInvoiceLabel": "Potwierdzam, że zmiana adresu do faktury jest zamierzona i poprawna.",
-        "coreGateLocked": "Wymaga aktywacji Core — zapis adresu firmy i faktury jest przygotowany, ale nieaktywny do czasu zastosowania zatwierdzonego kandydata SQL.",
+        "coreGateLocked": "Edycja adresu firmy i faktury nie jest jeszcze dostępna dla tej przestrzeni. Poproś administratora platformy o włączenie aktualizacji adresu, a następnie użyj Edytuj dane firmy. Nazwa prawna i numer organizacji pozostają zablokowane tutaj.",
         "success": "Dane firmy zostały zaktualizowane.",
         "errorGeneric": "Nie udało się zaktualizować danych firmy. Spróbuj ponownie.",
         "errorForbidden": "Nie masz uprawnień do aktualizacji tej firmy.",
         "errorValidation": "Sprawdź pola i potwierdzenie, a następnie spróbuj ponownie.",
-        "errorCoreGatePending": "Aktualizacje adresu są przygotowane, ale oczekują na aktywację Core przed zapisaniem."
-      }
+        "errorCoreGatePending": "Aktualizacje adresu nie są jeszcze włączone dla tej przestrzeni. Skontaktuj się z administratorem platformy, aby je włączyć."
+      },
+      "productTruthLayersTitle": "Warstwy produktu",
+      "productTruthLayersNote": "Umowa, licencja, uprawnienie, witryna i runtime są osobne. Jedna zielona warstwa nie aktywuje pozostałych.",
+      "truthProductApp": "Licencja APP",
+      "truthProductWebsiteKompis": "Website Buddy",
+      "truthProductBedrift": "Buddy Business",
+      "truthProductSalesPartner": "Sales Partner",
+      "truthLayerAgreement": "Umowa",
+      "truthLayerEntitlement": "Uprawnienie",
+      "truthLayerSetup": "Konfiguracja",
+      "truthLayerInstallation": "Instalacja",
+      "truthLayerRuntime": "Runtime",
+      "truthStatuses": {
+        "active": "Aktywny",
+        "entitled": "Uprawniony",
+        "ready_for_activation": "Gotowy do aktywacji",
+        "needs_setup": "Wymaga konfiguracji",
+        "not_entitled": "Bez licencji",
+        "suspended": "Zawieszony",
+        "unavailable": "Niedostępny",
+        "unknown": "Nieznany"
+      },
+      "activatedServicesVerified": "Zweryfikowane aktywacje",
+      "activatedServicesUnavailable": "Liczba aktywacji niedostępna",
+      "useGrantWorkflow": "Użyj Przypisz licencję produktu, aby nadać dostęp przed aktywacją."
     },
     "createCustomer": "Utwórz klienta",
     "creation": {
@@ -1706,7 +1747,26 @@
         "not_ready": "Niegotowa",
         "suspended": "Zawieszona"
       },
-      "wkSetupSignalNote": "Sygnał konfiguracji z przygotowania licencji — otwórz kartę klienta dla prawdy aktywacji Website Buddy."
+      "wkSetupSignalNote": "Sygnał konfiguracji z przygotowania licencji — otwórz kartę klienta dla prawdy aktywacji Website Buddy.",
+      "filterSuspension": "Zawieszenie klienta",
+      "filterSuspensionAll": "Wszystkie stany zawieszenia",
+      "filterSuspensionCustomer": "Zawieszeni klienci",
+      "filterSuspensionNot": "Niezawieszeni",
+      "filterSuspensionUnknown": "Zawieszenie nieznane",
+      "filterRecordClass": "Klasa rekordu",
+      "filterRecordClassAll": "Wszystkie klasy",
+      "filterRecordClassReal": "Rzeczywiści klienci",
+      "filterRecordClassTest": "Rekordy testowe",
+      "filterRecordClassInternal": "Rekordy wewnętrzne",
+      "filterRecordClassUnclassified": "Niesklasyfikowane",
+      "servicesUnavailable": "Niedostępne",
+      "servicesMetricNote": "Liczy tylko zweryfikowane aktywacje produktów — nie wiersze uprawnień.",
+      "recordClassLabels": {
+        "real": "Rzeczywisty",
+        "test": "Test",
+        "internal": "Wewnętrzny",
+        "unclassified": "Niesklasyfikowany"
+      }
     },
     "agreementsOverview": {
       "title": "Umowy klienta",
@@ -8150,7 +8210,8 @@
     "mapsToGlobalEvent": "Mapuje na zdarzenie globalne",
     "legacyMapSection": "Zachowane na mapę migracji — nie aktywne szkice",
     "stripeOwnedTemplate": "Powiadomienie Stripe — Core nie wyśle duplikatu",
-    "legacySupersededTemplate": "Zastąpione zatwierdzonym standardem rozliczeń (nie starym 3-dniowym okresem)"
+    "legacySupersededTemplate": "Zastąpione zatwierdzonym standardem rozliczeń (nie starym 3-dniowym okresem)",
+    "openProductCenter": "Otwórz Centrum produktów (autorytatywne plany)"
   },
   "communications": {
     "title": "Komunikacja",
@@ -9695,8 +9756,8 @@
     "assignTitle": "Przydziel licencję produktu",
     "productsHeading": "Produkt",
     "durationHeading": "Czas trwania",
-    "productKompisWeb": "Kompis / Buddy Web",
-    "productKompisBedrift": "Kompis / Buddy Business",
+    "productKompisWeb": "Buddy Web",
+    "productKompisBedrift": "Buddy Business",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack",
     "duration14": "14 dni",
@@ -9705,6 +9766,21 @@
     "duration365": "12 miesięcy",
     "durationLifetime": "Dożywotnio",
     "freeGrantNote": "Grant administracyjny wynosi 0 NOK — to nie jest płatna subskrypcja, zdarzenie Stripe, sprzedaż ani prowizja.",
-    "previewHeading": "Podgląd"
+    "previewHeading": "Podgląd",
+    "designPackBlocked": "Design Pack wymaga aktywnej witryny i nadania na poziomie witryny. Przypisanie na poziomie organizacji jest niedostępne.",
+    "confirmationHeading": "Podsumowanie potwierdzenia",
+    "confirmationProduct": "Produkt",
+    "confirmationDuration": "Czas trwania",
+    "confirmationCapacity": "Pojemność",
+    "confirmationExpiry": "Wygasa",
+    "confirmationAmount": "Kwota",
+    "confirmationAmountZero": "0 NOK (przydział administracyjny)",
+    "confirmationReason": "Powód",
+    "capacityUnitSites": "Witryny",
+    "capacityUnitSeats": "Miejsca",
+    "capacityUnitGeneric": "Jednostki",
+    "planHeading": "Plan",
+    "planStandard": "Standard",
+    "planNotApplicable": "Nie dotyczy"
   }
 }

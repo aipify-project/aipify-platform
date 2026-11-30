@@ -1,0 +1,12 @@
+SUPERSEDED — DO NOT APPLY
+Candidate: docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.sql
+Historical SHA256 (byte-identical at supersession): 4937fda41d6c9216d35d2cab12e0e76a82aaf10701e3cecca850b9cea067b768
+Tokens revoked / do not re-issue:
+  YES_STAGING_COMPANY_ADDRESS_WRITE_SQL_V1
+  YES_STAGING_COMPANY_ADDRESS_WRITE_SQL (any V1 alias)
+Reason: references public.customers.name which does not exist on Staging or Production.
+Successor: docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql
+  Token: YES_STAGING_COMPANY_ADDRESS_WRITE_SQL_V2
+Also revoked as obsolete (do not apply):
+  docs/sql-candidates/20261130_staging_customers_display_name_column_v1.sql
+  (ADD COLUMN customers.name — forbidden duplicate data source under V2 contract)

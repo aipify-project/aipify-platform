@@ -12,6 +12,9 @@ type Props = {
   labels: CommercialEntitlementProvisionLabels;
 };
 
+/** Design Pack remains Agent 2 site-scoped — not selectable for org-level grant. */
+const BLOCKED_PRODUCT_KEYS = new Set<AdminCommercialProvisionProductKey>(["design_pack"]);
+
 type DurationKey = "14" | "30" | "90" | "365" | "lifetime";
 
 const PRODUCT_TILES: {
@@ -32,12 +35,53 @@ function expiresAtForDuration(duration: DurationKey): string | null {
   return end.toISOString();
 }
 
-const tileClass = (selected: boolean) =>
-  `rounded-xl border px-3 py-3 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED] ${
-    selected
-      ? "border-[#7C3AED] bg-violet-50 text-slate-900"
-      : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+const tileClass = (selected: boolean, disabled = false) =>
+  `rounded-xl border px-3 py-3 text-left text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+    disabled
+      ? "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400"
+      : selected
+        ? "border-emerald-600 bg-emerald-50/80 text-slate-900 ring-1 ring-emerald-600"
+        : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
   }`;
+
+function capacityUnitForProduct(
+  productKey: AdminCommercialProvisionProductKey,
+  labels: CommercialEntitlementProvisionLabels,
+): string {
+  if (productKey === "kompis_web" || productKey === "design_pack") {
+    return labels.capacityUnitSites;
+  }
+  if (productKey === "sales_partner_commercial") {
+    return labels.capacityUnitSeats;
+  }
+  return labels.capacityUnitGeneric;
+}
+
+function durationLabel(
+  duration: DurationKey,
+  labels: CommercialEntitlementProvisionLabels,
+): string {
+  switch (duration) {
+    case "14":
+      return labels.duration14;
+    case "30":
+      return labels.duration30;
+    case "90":
+      return labels.duration90;
+    case "365":
+      return labels.duration365;
+    case "lifetime":
+      return labels.durationLifetime;
+  }
+}
+
+function productLabel(
+  productKey: AdminCommercialProvisionProductKey,
+  labels: CommercialEntitlementProvisionLabels,
+): string {
+  const tile = PRODUCT_TILES.find((t) => t.key === productKey);
+  return tile ? String(labels[tile.labelKey]) : productKey;
+}
 
 /**
  * Shared Platform Admin commercial entitlement prepare UI ("Tildel produktlisens").
@@ -59,6 +103,11 @@ export function PlatformCommercialEntitlementProvisionPanel({
 
   const lifetime = duration === "lifetime";
   const expiresAtIso = useMemo(() => expiresAtForDuration(duration), [duration]);
+  const capacityUnit = capacityUnitForProduct(productKey, labels);
+  const planLabel =
+    productKey === "sales_partner_commercial"
+      ? labels.planNotApplicable
+      : labels.planStandard;
 
   async function onPrepare() {
     setRunning(true);
@@ -112,20 +161,39 @@ export function PlatformCommercialEntitlementProvisionPanel({
       <div>
         <p className="text-sm font-medium text-slate-800">{labels.productsHeading}</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {PRODUCT_TILES.map((tile) => (
-            <button
-              key={tile.key}
-              type="button"
-              className={tileClass(productKey === tile.key)}
-              aria-pressed={productKey === tile.key}
-              onClick={() => setProductKey(tile.key)}
-            >
-              <span className="mr-2 inline-flex h-4 w-4 items-center justify-center rounded border border-slate-300 text-[10px] text-[#7C3AED]" aria-hidden>
-                {productKey === tile.key ? "✓" : ""}
-              </span>
-              {labels[tile.labelKey]}
-            </button>
-          ))}
+          {PRODUCT_TILES.map((tile) => {
+            const blocked = BLOCKED_PRODUCT_KEYS.has(tile.key);
+            const selected = !blocked && productKey === tile.key;
+            return (
+              <button
+                key={tile.key}
+                type="button"
+                className={tileClass(selected, blocked)}
+                aria-pressed={selected}
+                aria-disabled={blocked}
+                disabled={blocked}
+                title={blocked ? labels.designPackBlocked : undefined}
+                onClick={() => {
+                  if (blocked) return;
+                  setProductKey(tile.key);
+                  setPlan(null);
+                }}
+              >
+                <span
+                  className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#7C3AED]/10 text-[11px] font-semibold text-[#7C3AED]"
+                  aria-hidden
+                >
+                  {selected ? "✓" : "◆"}
+                </span>
+                <span className="align-middle">{labels[tile.labelKey]}</span>
+                {blocked ? (
+                  <span className="mt-1 block text-xs font-normal text-slate-500">
+                    {labels.designPackBlocked}
+                  </span>
+                ) : null}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -146,7 +214,10 @@ export function PlatformCommercialEntitlementProvisionPanel({
               type="button"
               className={tileClass(duration === key)}
               aria-pressed={duration === key}
-              onClick={() => setDuration(key)}
+              onClick={() => {
+                setDuration(key);
+                setPlan(null);
+              }}
             >
               {label}
             </button>
@@ -156,11 +227,23 @@ export function PlatformCommercialEntitlementProvisionPanel({
 
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="text-sm text-slate-700">
-          {labels.capacity}
+          {labels.planHeading}
+          <input
+            className="mt-1 w-full rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-slate-700"
+            value={planLabel}
+            readOnly
+            aria-readonly="true"
+          />
+        </label>
+        <label className="text-sm text-slate-700">
+          {labels.capacity} ({capacityUnit})
           <input
             className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
             value={capacity}
-            onChange={(e) => setCapacity(e.target.value)}
+            onChange={(e) => {
+              setCapacity(e.target.value);
+              setPlan(null);
+            }}
             inputMode="numeric"
           />
         </label>
@@ -170,7 +253,10 @@ export function PlatformCommercialEntitlementProvisionPanel({
             className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
             rows={3}
             value={reason}
-            onChange={(e) => setReason(e.target.value)}
+            onChange={(e) => {
+              setReason(e.target.value);
+              setPlan(null);
+            }}
           />
         </label>
       </div>
@@ -190,9 +276,61 @@ export function PlatformCommercialEntitlementProvisionPanel({
       {error ? <p className="text-sm text-rose-700">{error}</p> : null}
 
       {plan ? (
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
-          <p className="font-semibold text-slate-900">{labels.previewHeading}</p>
-          <pre className="mt-2 overflow-x-auto whitespace-pre-wrap">{JSON.stringify(plan, null, 2)}</pre>
+        <div className="rounded-lg border border-emerald-200 bg-emerald-50/60 p-3 text-sm text-slate-800">
+          <p className="font-semibold text-slate-900">{labels.confirmationHeading}</p>
+          <dl className="mt-2 grid gap-1.5 sm:grid-cols-2">
+            <div>
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.confirmationProduct}
+              </dt>
+              <dd>{productLabel(productKey, labels)}</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.planHeading}
+              </dt>
+              <dd>{planLabel}</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.confirmationDuration}
+              </dt>
+              <dd>{durationLabel(duration, labels)}</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.confirmationCapacity}
+              </dt>
+              <dd>
+                {capacity.trim() || "—"} {capacityUnit}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.confirmationExpiry}
+              </dt>
+              <dd>
+                {lifetime
+                  ? labels.durationLifetime
+                  : expiresAtIso
+                    ? new Date(expiresAtIso).toISOString().slice(0, 10)
+                    : "—"}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.confirmationAmount}
+              </dt>
+              <dd>{labels.confirmationAmountZero}</dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="text-[11px] uppercase tracking-wide text-slate-500">
+                {labels.confirmationReason}
+              </dt>
+              <dd className="whitespace-pre-wrap">{reason.trim()}</dd>
+            </div>
+          </dl>
+          <p className="mt-2 text-xs text-slate-500">{labels.previewHeading}</p>
         </div>
       ) : null}
     </section>

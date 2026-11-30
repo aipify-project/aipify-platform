@@ -115,7 +115,24 @@
       "latestSalesTitle": "Latest sales",
       "latestSalesEmpty": "No confirmed sales recently.",
       "openAllSales": "View all sales",
-      "unknownProduct": "Unknown product"
+      "unknownProduct": "Unknown product",
+      "saleProducts": {
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Buddy Web",
+        "kompis_bedrift": "Buddy Business",
+        "design_pack": "Design Pack",
+        "app_subscription": "APP subscription"
+      },
+      "salePaymentStatuses": {
+        "paid": "Paid",
+        "pending": "Pending",
+        "failed": "Failed",
+        "refunded": "Refunded",
+        "cancelled": "Cancelled"
+      },
+      "saleProviders": {
+        "stripe": "Card payment"
+      }
     },
     "foundation": {
       "loading": "Loading…",
@@ -998,7 +1015,7 @@
         "country": "Country",
         "website": "Website",
         "sameAsCompany": "Same as company address",
-        "readOnlyNote": "Ordinary address edits require Core activation. Legal identity stays on the high-risk path.",
+        "readOnlyNote": "Company and invoice addresses can be updated by Platform Admin once address writing is enabled for this workspace. Legal company name and organization number stay on a separate high-risk path.",
         "unavailable": "Not available",
         "companyPhone": "Company phone",
         "legalLockedNote": "Legal company name and organization number require separate high-risk approval and stay locked here.",
@@ -1047,13 +1064,37 @@
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "I confirm this ordinary company update is correct and will be audited.",
         "confirmInvoiceLabel": "I confirm the invoice address change is intentional and correct.",
-        "coreGateLocked": "Requires Core activation — company and invoice address writes are prepared but not enabled until the owner-approved SQL candidate is applied.",
+        "coreGateLocked": "Editing company and invoice address is not available yet for this workspace. Ask a Platform Admin to enable address updates, then use Edit company details. Legal name and organization number stay locked here.",
         "success": "Company details were updated.",
         "errorGeneric": "Company details could not be updated. Try again.",
         "errorForbidden": "You do not have permission to update this company.",
         "errorValidation": "Check the fields and confirmation, then try again.",
-        "errorCoreGatePending": "Company address updates are prepared but waiting for Core activation before they can be saved."
-      }
+        "errorCoreGatePending": "Address updates are not enabled for this workspace yet. Contact a Platform Admin to enable them."
+      },
+      "productTruthLayersTitle": "Product layers",
+      "productTruthLayersNote": "Agreement, license, entitlement, site and runtime are separate. One green layer does not activate the others.",
+      "truthProductApp": "APP license",
+      "truthProductWebsiteKompis": "Website Buddy",
+      "truthProductBedrift": "Buddy Business",
+      "truthProductSalesPartner": "Sales Partner",
+      "truthLayerAgreement": "Agreement",
+      "truthLayerEntitlement": "Entitlement",
+      "truthLayerSetup": "Setup",
+      "truthLayerInstallation": "Installation",
+      "truthLayerRuntime": "Runtime",
+      "truthStatuses": {
+        "active": "Active",
+        "entitled": "Entitled",
+        "ready_for_activation": "Ready to activate",
+        "needs_setup": "Needs setup",
+        "not_entitled": "Not licensed",
+        "suspended": "Suspended",
+        "unavailable": "Unavailable",
+        "unknown": "Unknown"
+      },
+      "activatedServicesVerified": "Verified activations",
+      "activatedServicesUnavailable": "Activation count unavailable",
+      "useGrantWorkflow": "Use Assign product license to grant access before activation."
     },
     "createCustomer": "Create customer",
     "creation": {
@@ -1706,7 +1747,26 @@
         "not_ready": "Not ready",
         "suspended": "Suspended"
       },
-      "wkSetupSignalNote": "Setup signal from license provisioning — open the customer card for Website Buddy activation truth."
+      "wkSetupSignalNote": "Setup signal from license provisioning — open the customer card for Website Buddy activation truth.",
+      "filterSuspension": "Customer suspension",
+      "filterSuspensionAll": "All suspension states",
+      "filterSuspensionCustomer": "Suspended customers",
+      "filterSuspensionNot": "Not suspended",
+      "filterSuspensionUnknown": "Suspension unknown",
+      "filterRecordClass": "Record class",
+      "filterRecordClassAll": "All record classes",
+      "filterRecordClassReal": "Real customers",
+      "filterRecordClassTest": "Test records",
+      "filterRecordClassInternal": "Internal records",
+      "filterRecordClassUnclassified": "Unclassified",
+      "servicesUnavailable": "Not available",
+      "servicesMetricNote": "Counts verified product activations only — not entitlement rows.",
+      "recordClassLabels": {
+        "real": "Real",
+        "test": "Test",
+        "internal": "Internal",
+        "unclassified": "Unclassified"
+      }
     },
     "agreementsOverview": {
       "title": "Customer agreements",
@@ -8150,7 +8210,8 @@
     "mapsToGlobalEvent": "Maps to global event",
     "legacyMapSection": "Retained for migration map — not active drafts",
     "stripeOwnedTemplate": "Stripe-owned notice — Core will not send a duplicate",
-    "legacySupersededTemplate": "Superseded by approved billing standard (not the old 3-day grace)"
+    "legacySupersededTemplate": "Superseded by approved billing standard (not the old 3-day grace)",
+    "openProductCenter": "Open Product Center (authoritative plans)"
   },
   "communications": {
     "title": "Communication",
@@ -9701,8 +9762,8 @@
     "assignTitle": "Assign product license",
     "productsHeading": "Product",
     "durationHeading": "Duration",
-    "productKompisWeb": "Kompis / Buddy Web",
-    "productKompisBedrift": "Kompis / Buddy Business",
+    "productKompisWeb": "Buddy Web",
+    "productKompisBedrift": "Buddy Business",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack",
     "duration14": "14 days",
@@ -9711,6 +9772,21 @@
     "duration365": "12 months",
     "durationLifetime": "Lifetime",
     "freeGrantNote": "Administrative grant is 0 NOK — not a paid subscription, Stripe event, sale, or commission.",
-    "previewHeading": "Preview"
+    "previewHeading": "Preview",
+    "designPackBlocked": "Design Pack requires an active website and site-scoped grant. Org-level assignment is not available here.",
+    "confirmationHeading": "Confirmation summary",
+    "confirmationProduct": "Product",
+    "confirmationDuration": "Duration",
+    "confirmationCapacity": "Capacity",
+    "confirmationExpiry": "Expires",
+    "confirmationAmount": "Amount",
+    "confirmationAmountZero": "0 NOK (administrative grant)",
+    "confirmationReason": "Reason",
+    "capacityUnitSites": "Sites",
+    "capacityUnitSeats": "Seats",
+    "capacityUnitGeneric": "Units",
+    "planHeading": "Plan",
+    "planStandard": "Standard",
+    "planNotApplicable": "Not applicable"
   }
 }

@@ -28,7 +28,7 @@ export type ProductTruthStatus =
   | "unknown";
 
 export type CustomerProductTruthRow = {
-  productKey: "app_license" | "website_kompis" | "kompis_bedrift";
+  productKey: "app_license" | "website_kompis" | "kompis_bedrift" | "sales_partner";
   /** Human-facing layer labels stay in i18n — this is the machine status. */
   status: ProductTruthStatus;
   layers: Partial<Record<ProductDeliveryLayer, ProductTruthStatus>>;
@@ -40,6 +40,19 @@ export type CustomerProductTruthRow = {
     | "commercial"
     | "unavailable";
   lastCheckedAt: string | null;
+};
+
+/**
+ * Activated-services counts must never be conflated with entitlement rows.
+ * Customer Success `services.activeCount` is verified activations only when
+ * the Core payload marks a product active; empty entitlements ≠ zero services.
+ */
+export type ActivatedServicesMetric = {
+  /** When false, UI must show unavailable — never invent a count. */
+  available: boolean;
+  verifiedActiveCount: number | null;
+  semantics: "verified_product_activations" | "unavailable";
+  noteCode: "entitlement_rows_are_not_activated_services";
 };
 
 export type ModulesTruth = {
@@ -68,6 +81,14 @@ function hasKompisBedriftEntitlement(detail: PlatformPortalCustomerDetail): bool
   const needle = /kompis[_-]?bedrift|bedrift/i;
   return detail.entitlements.some(
     (e) => needle.test(e.code ?? "") || needle.test(e.name ?? ""),
+  );
+}
+
+function hasSalesPartnerEntitlement(detail: PlatformPortalCustomerDetail): boolean {
+  const needle = /sales[_-]?partner/i;
+  return (
+    detail.licenses.some((l) => needle.test(l.productCode ?? "") || needle.test(l.productName ?? "")) ||
+    detail.entitlements.some((e) => needle.test(e.code ?? "") || needle.test(e.name ?? ""))
   );
 }
 
@@ -173,19 +194,93 @@ export function buildAppLicenseTruth(
 ): CustomerProductTruthRow {
   const active = licenseActive(detail);
   const anyLicense = detail.licenses.length > 0;
+  const agreementStatus = (detail.commercial.subscriptionStatus ?? "").toLowerCase();
+  const agreementLayer: ProductTruthStatus = detail.commercial.lifetime
+    ? "active"
+    : agreementStatus === "active" || agreementStatus === "trialing"
+      ? "active"
+      : agreementStatus === "suspended" || agreementStatus === "past_due"
+        ? "suspended"
+        : agreementStatus
+          ? "unknown"
+          : "not_entitled";
   return {
     productKey: "app_license",
     status: active ? "active" : anyLicense ? "needs_setup" : "not_entitled",
     layers: {
       entitlement: active || anyLicense ? "entitled" : "not_entitled",
-      subscription: detail.commercial.lifetime
-        ? "active"
-        : detail.commercial.subscriptionStatus
-          ? "active"
-          : "unknown",
+      subscription: agreementLayer,
     },
     source: anyLicense ? "licenses" : "commercial",
     lastCheckedAt: detail.metadata.generatedAt,
+  };
+}
+
+/**
+ * Sales Partner is a separate commercial product — never inferred from APP lifetime.
+ */
+export function buildSalesPartnerTruthFromDetail(
+  detail: PlatformPortalCustomerDetail,
+): CustomerProductTruthRow {
+  const entitled = hasSalesPartnerEntitlement(detail);
+  const activeEntitlement = detail.entitlements.some(
+    (e) =>
+      /sales[_-]?partner/i.test(e.code ?? "") &&
+      (e.status ?? "").toLowerCase() === "active",
+  );
+  const activeLicense = detail.licenses.some(
+    (l) =>
+      /sales[_-]?partner/i.test(l.productCode ?? "") &&
+      (l.status ?? "").toLowerCase() === "active",
+  );
+  return {
+    productKey: "sales_partner",
+    status: activeEntitlement || activeLicense ? "active" : entitled ? "entitled" : "not_entitled",
+    layers: {
+      entitlement: entitled ? (activeEntitlement || activeLicense ? "active" : "entitled") : "not_entitled",
+    },
+    source: entitled ? "entitlements" : "unavailable",
+    lastCheckedAt: detail.metadata.generatedAt,
+  };
+}
+
+/**
+ * Website Kompis activation shortcut is only honest when entitled and ready.
+ * Not entitled → use canonical grant workflow (no misleading Activate).
+ */
+export function shouldShowWebsiteKompisActivationShortcut(
+  status: PlatformPortalWebsiteKompisStatus | null,
+): boolean {
+  if (!status) return false;
+  return Boolean(status.eligible && !status.active && status.activationStatus === "ready_for_activation");
+}
+
+/**
+ * Verified activated-services metric for Customer Success / detail reconciliation.
+ * Does not treat entitlement row counts as activated services.
+ */
+export function buildActivatedServicesMetric(input: {
+  websiteKompis: PlatformPortalWebsiteKompisStatus | null;
+  salesPartnerActive: boolean;
+  bedriftEntitled: boolean;
+}): ActivatedServicesMetric {
+  if (!input.websiteKompis && !input.salesPartnerActive && !input.bedriftEntitled) {
+    return {
+      available: false,
+      verifiedActiveCount: null,
+      semantics: "unavailable",
+      noteCode: "entitlement_rows_are_not_activated_services",
+    };
+  }
+  let count = 0;
+  if (input.websiteKompis?.active) count += 1;
+  if (input.salesPartnerActive) count += 1;
+  if (input.bedriftEntitled) count += 1;
+  return {
+    available: true,
+    verifiedActiveCount: count,
+    semantics: "verified_product_activations",
+    noteCode: "entitlement_rows_are_not_activated_services",
   };
 }
 
@@ -196,13 +291,24 @@ export function buildCustomerProductTruthBundle(input: {
   appLicense: CustomerProductTruthRow;
   websiteKompis: CustomerProductTruthRow;
   kompisBedrift: CustomerProductTruthRow;
+  salesPartner: CustomerProductTruthRow;
   modules: ModulesTruth;
+  activatedServices: ActivatedServicesMetric;
 } {
+  const kompisBedrift = buildKompisBedriftTruthFromDetail(input.detail);
+  const salesPartner = buildSalesPartnerTruthFromDetail(input.detail);
   return {
     appLicense: buildAppLicenseTruth(input.detail),
     websiteKompis: mapWebsiteKompisStatusToTruth(input.websiteKompis, input.detail),
-    kompisBedrift: buildKompisBedriftTruthFromDetail(input.detail),
+    kompisBedrift,
+    salesPartner,
     modules: buildModulesTruth(input.detail),
+    activatedServices: buildActivatedServicesMetric({
+      websiteKompis: input.websiteKompis,
+      salesPartnerActive: salesPartner.status === "active",
+      bedriftEntitled:
+        kompisBedrift.status === "active" || kompisBedrift.status === "entitled",
+    }),
   };
 }
 

@@ -115,7 +115,24 @@
       "latestSalesTitle": "Seneste salg",
       "latestSalesEmpty": "Ingen bekræftede salg for nylig.",
       "openAllSales": "Se alle salg",
-      "unknownProduct": "Ukendt produkt"
+      "unknownProduct": "Ukendt produkt",
+      "saleProducts": {
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Erhverv",
+        "design_pack": "Designpakke",
+        "app_subscription": "APP-abonnement"
+      },
+      "salePaymentStatuses": {
+        "paid": "Betalt",
+        "pending": "Afventer",
+        "failed": "Mislykkedes",
+        "refunded": "Refunderet",
+        "cancelled": "Annulleret"
+      },
+      "saleProviders": {
+        "stripe": "Kortbetaling"
+      }
     },
     "foundation": {
       "loading": "Indlæser…",
@@ -805,7 +822,7 @@
         "country": "Land",
         "website": "Websted",
         "sameAsCompany": "Samme som firmaadresse",
-        "readOnlyNote": "Almindelige adresseændringer kræver Core-aktivering. Juridisk identitet følger højrisikoforløbet.",
+        "readOnlyNote": "Firma- og faktureringsadresse kan opdateres af platformadministrator, når adresseopdatering er aktiveret for dette arbejdsområde. Juridisk firmanavn og organisationsnummer følger en separat højrisikoproces.",
         "unavailable": "Ikke tilgængelig",
         "companyPhone": "Firmatelefon",
         "legalLockedNote": "Juridisk firmanavn og organisationsnummer kræver særlig godkendelse og forbliver låst her.",
@@ -854,13 +871,37 @@
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Jeg bekræfter, at denne almindelige firmaopdatering er korrekt og revideres.",
         "confirmInvoiceLabel": "Jeg bekræfter, at ændringen af faktureringsadresse er tilsigtet og korrekt.",
-        "coreGateLocked": "Kræver Core-aktivering — skrivning af firma- og faktureringsadresse er forberedt, men ikke aktiveret, før den ejergodkendte SQL-kandidat er installeret.",
+        "coreGateLocked": "Redigering af firma- og faktureringsadresse er ikke tilgængelig for dette arbejdsområde endnu. Bed en platformadministrator om at aktivere adresseopdateringer, og brug derefter Rediger firmadetaljer. Juridisk navn og organisationsnummer forbliver låst her.",
         "success": "Firmaoplysninger blev opdateret.",
         "errorGeneric": "Firmaoplysninger kunne ikke opdateres. Prøv igen.",
         "errorForbidden": "Du har ikke tilladelse til at opdatere dette firma.",
         "errorValidation": "Kontroller felterne og bekræftelsen, og prøv igen.",
-        "errorCoreGatePending": "Adresseopdateringer er forberedt, men venter på Core-aktivering, før de kan gemmes."
-      }
+        "errorCoreGatePending": "Adresseopdateringer er ikke aktiveret for dette arbejdsområde endnu. Kontakt en platformadministrator for at aktivere dem."
+      },
+      "productTruthLayersTitle": "Produktlag",
+      "productTruthLayersNote": "Aftale, licens, rettighed, website og runtime er adskilt. Ét grønt lag aktiverer ikke de andre.",
+      "truthProductApp": "APP-licens",
+      "truthProductWebsiteKompis": "Website Kompis",
+      "truthProductBedrift": "Kompis Erhverv",
+      "truthProductSalesPartner": "Sales Partner",
+      "truthLayerAgreement": "Aftale",
+      "truthLayerEntitlement": "Rettighed",
+      "truthLayerSetup": "Opsætning",
+      "truthLayerInstallation": "Installation",
+      "truthLayerRuntime": "Runtime",
+      "truthStatuses": {
+        "active": "Aktiv",
+        "entitled": "Har rettighed",
+        "ready_for_activation": "Klar til aktivering",
+        "needs_setup": "Kræver opsætning",
+        "not_entitled": "Ikke licenseret",
+        "suspended": "Suspenderet",
+        "unavailable": "Utilgængelig",
+        "unknown": "Ukendt"
+      },
+      "activatedServicesVerified": "Verificerede aktiveringer",
+      "activatedServicesUnavailable": "Aktiveringsantal utilgængeligt",
+      "useGrantWorkflow": "Brug Tildel produktlicens for at give adgang før aktivering."
     },
     "createCustomer": "Opret kunde",
     "creation": {
@@ -1513,7 +1554,26 @@
         "not_ready": "Ikke klar",
         "suspended": "Suspenderet"
       },
-      "wkSetupSignalNote": "Opsætningssignal fra licensklargøring — åbn kundekortet for Website Kompis-aktiveringssandhed."
+      "wkSetupSignalNote": "Opsætningssignal fra licensklargøring — åbn kundekortet for Website Kompis-aktiveringssandhed.",
+      "filterSuspension": "Kundesuspension",
+      "filterSuspensionAll": "Alle suspensionsstatusser",
+      "filterSuspensionCustomer": "Suspenderede kunder",
+      "filterSuspensionNot": "Ikke suspenderet",
+      "filterSuspensionUnknown": "Suspension ukendt",
+      "filterRecordClass": "Postklasse",
+      "filterRecordClassAll": "Alle postklasser",
+      "filterRecordClassReal": "Reelle kunder",
+      "filterRecordClassTest": "Testposter",
+      "filterRecordClassInternal": "Interne poster",
+      "filterRecordClassUnclassified": "Ukategoriseret",
+      "servicesUnavailable": "Ikke tilgængelig",
+      "servicesMetricNote": "Tæller kun verificerede produktaktiveringer — ikke rettighedsrækker.",
+      "recordClassLabels": {
+        "real": "Reel",
+        "test": "Test",
+        "internal": "Intern",
+        "unclassified": "Ukategoriseret"
+      }
     },
     "agreementsOverview": {
       "title": "Kundaftaler",
@@ -7606,7 +7666,8 @@
     "mapsToGlobalEvent": "Knyttes til global begivenhed",
     "legacyMapSection": "Bevaret til migrationskort — ikke aktive kladder",
     "stripeOwnedTemplate": "Stripe-ejet besked — Core sender ikke duplikat",
-    "legacySupersededTemplate": "Erstattet af godkendt faktureringsstandard (ikke den gamle 3-dages frist)"
+    "legacySupersededTemplate": "Erstattet af godkendt faktureringsstandard (ikke den gamle 3-dages frist)",
+    "openProductCenter": "Åbn Produktcenter (autoritative planer)"
   },
   "unifiedBillingAdmin": {
     "licenses": {
@@ -9195,8 +9256,8 @@
     "assignTitle": "Tildel produktlicens",
     "productsHeading": "Produkt",
     "durationHeading": "Varighed",
-    "productKompisWeb": "Kompis / Buddy Web",
-    "productKompisBedrift": "Kompis / Buddy Business",
+    "productKompisWeb": "Kompis Web",
+    "productKompisBedrift": "Kompis Bedrift",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack",
     "duration14": "14 dage",
@@ -9205,6 +9266,21 @@
     "duration365": "12 måneder",
     "durationLifetime": "Livstid",
     "freeGrantNote": "Administrativ tildeling er 0 NOK — ikke betalt abonnement, Stripe-begivenhed, salg eller provision.",
-    "previewHeading": "Forhåndsvisning"
+    "previewHeading": "Forhåndsvisning",
+    "designPackBlocked": "Design Pack kræver et aktivt website og tildeling pr. website. Organisationsniveau er ikke tilgængeligt her.",
+    "confirmationHeading": "Bekræftelsesoversigt",
+    "confirmationProduct": "Produkt",
+    "confirmationDuration": "Varighed",
+    "confirmationCapacity": "Kapacitet",
+    "confirmationExpiry": "Udløber",
+    "confirmationAmount": "Beløb",
+    "confirmationAmountZero": "0 NOK (administrativ tildeling)",
+    "confirmationReason": "Årsag",
+    "capacityUnitSites": "Websites",
+    "capacityUnitSeats": "Pladser",
+    "capacityUnitGeneric": "Enheder",
+    "planHeading": "Plan",
+    "planStandard": "Standard",
+    "planNotApplicable": "Ikke relevant"
   }
 }

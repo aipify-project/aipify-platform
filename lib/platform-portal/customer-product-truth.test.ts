@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import {
+  buildActivatedServicesMetric,
   buildCustomerProductTruthBundle,
   buildModulesTruth,
   formatModulesMetric,
+  shouldShowWebsiteKompisActivationShortcut,
 } from "./customer-product-truth";
 import type { PlatformPortalCustomerDetail } from "./types";
 
@@ -97,7 +99,22 @@ const emptyDetail: PlatformPortalCustomerDetail = {
   assert.equal(bundle.appLicense.status, "active");
   assert.equal(bundle.websiteKompis.status, "not_entitled");
   assert.equal(bundle.kompisBedrift.status, "not_entitled");
+  assert.equal(bundle.salesPartner.status, "not_entitled");
   assert.equal(bundle.modules.available, false);
+  assert.equal(bundle.activatedServices.available, false);
+  assert.equal(bundle.activatedServices.verifiedActiveCount, null);
+}
+
+{
+  assert.equal(shouldShowWebsiteKompisActivationShortcut(null), false);
+  const activated = buildActivatedServicesMetric({
+    websiteKompis: null,
+    salesPartnerActive: true,
+    bedriftEntitled: false,
+  });
+  assert.equal(activated.available, true);
+  assert.equal(activated.verifiedActiveCount, 1);
+  assert.equal(activated.semantics, "verified_product_activations");
 }
 
 console.log("customer-product-truth.test.ts: ok");

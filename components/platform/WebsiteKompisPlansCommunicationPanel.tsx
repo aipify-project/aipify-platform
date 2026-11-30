@@ -71,9 +71,17 @@ export function WebsiteKompisPlansCommunicationPanel({
             {labels.noCustomerSend}
           </p>
           {KOMPIS_PLAN_CATALOG_IS_PLANNED_ONLY ? (
-            <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800">
-              {labels.catalogNotProductCenterTruth}
-            </p>
+            <div className="mt-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800">
+              <p>{labels.catalogNotProductCenterTruth}</p>
+              <p>
+                <Link
+                  href="/platform/sellers/products"
+                  className="font-medium text-violet-700 underline-offset-2 hover:underline"
+                >
+                  {labels.openProductCenter}
+                </Link>
+              </p>
+            </div>
           ) : null}
         </div>
 

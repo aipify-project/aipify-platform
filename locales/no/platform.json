@@ -115,7 +115,24 @@
       "latestSalesTitle": "Siste salg",
       "latestSalesEmpty": "Ingen bekreftede salg i det siste.",
       "openAllSales": "Se alle salg",
-      "unknownProduct": "Ukjent produkt"
+      "unknownProduct": "Ukjent produkt",
+      "saleProducts": {
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "design_pack": "Designpakke",
+        "app_subscription": "APP-abonnement"
+      },
+      "salePaymentStatuses": {
+        "paid": "Betalt",
+        "pending": "Under behandling",
+        "failed": "Mislykket",
+        "refunded": "Refundert",
+        "cancelled": "Kansellert"
+      },
+      "saleProviders": {
+        "stripe": "Kortbetaling"
+      }
     },
     "foundation": {
       "loading": "Laster…",
@@ -847,7 +864,7 @@
         "country": "Land",
         "website": "Nettside",
         "sameAsCompany": "Samme som firmaadresse",
-        "readOnlyNote": "Ordinære adresseendringer krever Core-aktivering. Juridisk identitet følger høyrisikoflyten.",
+        "readOnlyNote": "Firma- og fakturaadresse kan oppdateres av plattformadministrator når adresseoppdatering er aktivert for dette arbeidsområdet. Juridisk firmanavn og organisasjonsnummer følger en egen høyrisikoprosess.",
         "unavailable": "Ikke tilgjengelig",
         "companyPhone": "Firmatelefon",
         "legalLockedNote": "Juridisk firmanavn og organisasjonsnummer krever særskilt godkjenning og forblir låst her.",
@@ -896,13 +913,37 @@
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Jeg bekrefter at denne ordinære firmaoppdateringen er korrekt og revideres.",
         "confirmInvoiceLabel": "Jeg bekrefter at endringen av fakturaadresse er tilsiktet og korrekt.",
-        "coreGateLocked": "Krever Core-aktivering — skriving av firma- og fakturaadresse er forberedt, men ikke aktivert før eiergodkjent SQL-kandidat er installert.",
+        "coreGateLocked": "Redigering av firma- og fakturaadresse er ikke tilgjengelig for dette arbeidsområdet ennå. Be en plattformadministrator om å aktivere adresseoppdatering, og bruk deretter Rediger firmadetaljer. Juridisk navn og organisasjonsnummer forblir låst her.",
         "success": "Firmaopplysninger ble oppdatert.",
         "errorGeneric": "Firmaopplysningene kunne ikke oppdateres. Prøv igjen.",
         "errorForbidden": "Du har ikke tillatelse til å oppdatere dette firmaet.",
         "errorValidation": "Kontroller feltene og bekreftelsen, og prøv igjen.",
-        "errorCoreGatePending": "Firmaadresse-oppdateringer er forberedt, men venter på Core-aktivering før de kan lagres."
-      }
+        "errorCoreGatePending": "Adresseoppdateringer er ikke aktivert for dette arbeidsområdet ennå. Kontakt en plattformadministrator for å aktivere dem."
+      },
+      "productTruthLayersTitle": "Produktlag",
+      "productTruthLayersNote": "Avtale, lisens, rettighet, nettsted og runtime er adskilt. Ett grønt lag aktiverer ikke de andre.",
+      "truthProductApp": "APP-lisens",
+      "truthProductWebsiteKompis": "Website Kompis",
+      "truthProductBedrift": "Kompis Bedrift",
+      "truthProductSalesPartner": "Sales Partner",
+      "truthLayerAgreement": "Avtale",
+      "truthLayerEntitlement": "Rettighet",
+      "truthLayerSetup": "Oppsett",
+      "truthLayerInstallation": "Installasjon",
+      "truthLayerRuntime": "Runtime",
+      "truthStatuses": {
+        "active": "Aktiv",
+        "entitled": "Har rettighet",
+        "ready_for_activation": "Klar for aktivering",
+        "needs_setup": "Trenger oppsett",
+        "not_entitled": "Ikke lisensiert",
+        "suspended": "Suspendert",
+        "unavailable": "Utilgjengelig",
+        "unknown": "Ukjent"
+      },
+      "activatedServicesVerified": "Verifiserte aktiveringer",
+      "activatedServicesUnavailable": "Aktiveringsantall utilgjengelig",
+      "useGrantWorkflow": "Bruk Tildel produktlisens for å gi tilgang før aktivering."
     },
     "createCustomer": "Opprett kunde",
     "creation": {
@@ -1555,7 +1596,26 @@
         "not_ready": "Ikke klar",
         "suspended": "Suspendert"
       },
-      "wkSetupSignalNote": "Oppsett-signal fra lisensklargjøring — åpne kundekortet for Website Kompis-aktiveringssannhet."
+      "wkSetupSignalNote": "Oppsett-signal fra lisensklargjøring — åpne kundekortet for Website Kompis-aktiveringssannhet.",
+      "filterSuspension": "Kundesuspensjon",
+      "filterSuspensionAll": "Alle suspensjonsstatuser",
+      "filterSuspensionCustomer": "Suspenderte kunder",
+      "filterSuspensionNot": "Ikke suspendert",
+      "filterSuspensionUnknown": "Suspensjon ukjent",
+      "filterRecordClass": "Postklasse",
+      "filterRecordClassAll": "Alle postklasser",
+      "filterRecordClassReal": "Reelle kunder",
+      "filterRecordClassTest": "Testposter",
+      "filterRecordClassInternal": "Interne poster",
+      "filterRecordClassUnclassified": "Ukategorisert",
+      "servicesUnavailable": "Ikke tilgjengelig",
+      "servicesMetricNote": "Teller kun verifiserte produktaktiveringer — ikke rettighetsrader.",
+      "recordClassLabels": {
+        "real": "Reell",
+        "test": "Test",
+        "internal": "Intern",
+        "unclassified": "Ukategorisert"
+      }
     },
     "agreementsOverview": {
       "title": "Kundeavtaler",
@@ -7883,7 +7943,8 @@
     "mapsToGlobalEvent": "Kobles til global hendelse",
     "legacyMapSection": "Bevart for migrasjonskart — ikke aktive utkast",
     "stripeOwnedTemplate": "Stripe-eid varsel — Core sender ikke duplikat",
-    "legacySupersededTemplate": "Erstattet av godkjent faktureringsstandard (ikke gammel 3-dagers frist)"
+    "legacySupersededTemplate": "Erstattet av godkjent faktureringsstandard (ikke gammel 3-dagers frist)",
+    "openProductCenter": "Åpne Produktsenter (autoritative planer)"
   },
   "communications": {
     "title": "Kommunikasjon",
@@ -9456,8 +9517,8 @@
     "assignTitle": "Tildel produktlisens",
     "productsHeading": "Produkt",
     "durationHeading": "Varighet",
-    "productKompisWeb": "Kompis / Buddy Web",
-    "productKompisBedrift": "Kompis / Buddy Bedrift",
+    "productKompisWeb": "Kompis Web",
+    "productKompisBedrift": "Kompis Bedrift",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack",
     "duration14": "14 dager",
@@ -9466,6 +9527,21 @@
     "duration365": "12 måneder",
     "durationLifetime": "Livstid",
     "freeGrantNote": "Administrativ tildeling er 0 NOK — ikke betalt abonnement, Stripe-hendelse, salg eller provisjon.",
-    "previewHeading": "Forhåndsvisning"
+    "previewHeading": "Forhåndsvisning",
+    "designPackBlocked": "Design Pack krever aktivt nettsted og tilordning per nettsted. Organisasjonsnivå er ikke tilgjengelig her.",
+    "confirmationHeading": "Bekreftelsessammendrag",
+    "confirmationProduct": "Produkt",
+    "confirmationDuration": "Varighet",
+    "confirmationCapacity": "Kapasitet",
+    "confirmationExpiry": "Utløper",
+    "confirmationAmount": "Beløp",
+    "confirmationAmountZero": "0 NOK (administrativ tildeling)",
+    "confirmationReason": "Årsak",
+    "capacityUnitSites": "Nettsteder",
+    "capacityUnitSeats": "Plasser",
+    "capacityUnitGeneric": "Enheter",
+    "planHeading": "Plan",
+    "planStandard": "Standard",
+    "planNotApplicable": "Ikke aktuelt"
   }
 }

@@ -1,0 +1,52 @@
+AIPIFY_AGENT_1_PLATFORM_CUSTOMER_COMMERCIAL_CLOSURE_V3_YES_PACK
+Agent 1 | 2026-11-30 | helpers=0
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-customer-commercial-closure-v3-20261130
+Environment: Staging auedugihkduoaikfusqe ONLY unless separately named
+COMPANY_ADDRESS_WRITE_CORE_LIVE=false (unchanged until E2E YES)
+
+========================================================================
+OWNER ACTION REQUIRED — exact Staging Group D/E approval file missing
+========================================================================
+This continuation does NOT authorize SQL.
+
+Please convey the exact file for execution:
+  AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text
+
+Do not substitute a generic YES pack. Until that exact file is received and
+scope reconfirmed, Agent 1 will not apply Group D/E SQL.
+
+========================================================================
+ALREADY APPLIED (do not replay)
+========================================================================
+A1 ensure projection — Staging applied (prior batch)
+A2 company-address RPC V2 — Staging applied
+  docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql
+  SHA256 57789046ac19bed6e9cf464c554d4056da69fdb44c6cece42be2b508ff49dcfd
+A5 template fixture — Staging applied
+
+========================================================================
+PENDING STAGING CANDIDATES (require Group D/E exact YES)
+========================================================================
+D1 YES_STAGING_DOMAIN_LICENSE_FOUNDATION_FAILCLOSED_V2
+  docs/sql-candidates/20261130_staging_domain_license_foundation_failclosed_v2.sql
+  SHA256 7c857d0153a518736123f08162f0c04dfab825caccec109918d00c9b89bc6d85
+
+D2 YES_STAGING_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_V25_SECURE_DESIGN_FAILCLOSED_V2
+  docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+  SHA256 c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+
+After D1+D2 gates: E1/E2/E3 per the Group D/E batch file (when provided).
+
+B3 fixture bind (separate bounded approval — no mutation without YES):
+  docs/sql-candidates/20261130_staging_company_address_e2e_fixture_parameterized_v2.sql
+  SHA256 e9566288f0c807b769ea0841a2f0c09f0c2bbde14001ab8bb7b89101b771e4c6
+  Requires exact synthetic customer UUID + immutable parameter binding.
+
+========================================================================
+NOT AUTHORIZED
+========================================================================
+Production SQL · real entitlement grants · Stripe · email · secrets ·
+destructive changes · LIVE company-address flip · Design Pack unlock
+
+END OF YES PACK.
