@@ -7661,7 +7661,16 @@
         "backToBedrift": "Назад до Buddy Business",
         "backToAccount": "Назад до облікового запису",
         "statusReady": "Готово",
-        "openWorkspace": "Відкрити робочий простір"
+        "openWorkspace": "Відкрити робочий простір",
+        "licenseStatus": {
+          "active": "Активна",
+          "lifetime": "Довічна",
+          "paused": "Призупинена",
+          "suspended": "Призупинено",
+          "cancelled": "Скасована",
+          "expired": "Прострочена",
+          "unknown": "Статус невідомий"
+        }
       },
       "web": {
         "modulesCard": "Перегляньте програмне забезпечення та модулі для супутника сайту.",

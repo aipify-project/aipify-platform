@@ -83,6 +83,8 @@ assert.equal(getAppPortalActiveNavId("/app/website-kompis/feedback"), "kompisWeb
 assert.equal(getAppPortalActiveNavId("/app/website-kompis/faq"), "kompisWebFaq");
 assert.equal(getAppPortalActiveNavId("/app/software"), "kompisWebModules");
 assert.equal(getAppPortalActiveNavId("/app/website-kompis/connection"), "kompisWebConnection");
+assert.equal(getAppPortalActiveNavId("/app/website-kompis/appearance"), "kompisWebAppearance");
+assert.equal(getAppPortalActiveNavId("/app/website-kompis/design-studio"), "kompisWebAppearance");
 assert.equal(getAppPortalActiveNavId("/app/domains"), "kompisWebConnection");
 assert.equal(getAppPortalActiveNavId("/app/account/invoices"), "accountSubscription");
 assert.equal(getAppPortalActiveNavId("/app/account/subscription"), "accountSubscription");

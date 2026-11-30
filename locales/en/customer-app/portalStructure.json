@@ -8646,7 +8646,16 @@
         "backToBedrift": "Back to Buddy Business",
         "backToAccount": "Back to Account",
         "statusReady": "Ready",
-        "openWorkspace": "Open workspace"
+        "openWorkspace": "Open workspace",
+        "licenseStatus": {
+          "active": "Active",
+          "lifetime": "Lifetime",
+          "paused": "Paused",
+          "suspended": "Suspended",
+          "cancelled": "Cancelled",
+          "expired": "Expired",
+          "unknown": "Status unknown"
+        }
       },
       "web": {
         "modulesCard": "See software and modules available for your website companion.",

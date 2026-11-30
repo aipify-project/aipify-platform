@@ -1,0 +1,54 @@
+AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2 — REQUIREMENT MATRIX
+Agent 2 | Worktree agent/app-design-functional-closure-v2 @ c1089d8ae (origin/main + #717/#721)
+Written BEFORE code edits. Rows stay OPEN until evidenced or owner-deferred.
+helpers=0
+
+BASELINE
+- #717 LIVE merge c1089d8ae (Global Design System + Visual Verification)
+- #721 LIVE merge 63a3efb46 (Kompis Web Dashboard & Integrations polish) — ancestry on main
+- Owner approved product-card visual family at 17:50 (4-col) — PRESERVE, do not redesign
+- Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
+
+---
+ID | ROUTE | SOURCE | EXPECTED | OWNER | STATUS | EVIDENCE
+---
+A01 | /app/explore | V2 §A + 17:50 | Preserve 4-col global-v1 card family (lavender header, wordmark, purple icons, green benefits) | A2 | OPEN | before: owner utforsk_aipify_produkter.png
+A02 | /app/explore | V2 §A | NO: no English “Sales Partner Starter”; prefer locale labels when Core ships EN family/plan titles | A2 | OPEN |
+A03 | /app/explore | V2 §A | dependsOn shows localized product names (never raw kompis_web) | A2 | OPEN |
+A04 | /app/explore | V2 §A | Unlicensed/unavailable CTA honest (not Manage); Lifetime localized | A2 | OPEN |
+A05 | /app/explore + Product Center | V2 §A | Design Pack price from published Core only; Web prerequisite; no invented checkout | A2+A1 | OPEN |
+A06 | /app/account/subscription Mine produkter | V2 §A | Same card family; active green; plan/term/price when known | A2 | OPEN |
+A07 | Product Center → APP store | V2 §A | Publish/readback/locale/role; Growth Partners seller CTA distinct | A2+A4+A1 | OPEN | E2E needs auth
+
+B01 | /app/sales-partner | V2 B01 17:56 | Header/KPI/icons; real capacity; setup routes; no fake totals | A2 present / A4 writers | OPEN | handoff
+B02 | …/recruitment | V2 B02 17:57 | Fixed Aipify recruitment design; draft/publish; preview | A4 + A2 chrome | OPEN | handoff
+B03 | …/program | V2 B03 | Real program details/capacity; link canonical controls | A4 | OPEN | handoff
+B04 | …/commission-rules | V2 B04 | Rules model; validation; save/readback | A4 | OPEN | YES-gated writes
+B05 | …/tracking | V2 B05 | Provider logos; truthful readiness; no fake connect | A4+A2 icons | OPEN | handoff
+B06 | …/settlement-settings | V2 B06 | Policy accessible; manual payout; ledger link | A4 | OPEN | handoff
+B07 | …/emails | V2 B07 | Compact templates; preview; Agent 3 render | A3+A4+A2 layout | OPEN | handoff
+B08 | …/messages | V2 B08 | Composer; New message; empty/blocked honest | A3+A4 | OPEN | handoff
+B09 | …/links | V2 B09 | Seller links; logos; empty next action | A4 | OPEN | handoff
+B10 | …/materials | V2 B10 | Upload/publish flow if authorized | A4 | OPEN | YES-gated
+B11 | …/learning | V2 B11 | Merchant articles; no mandatory exam | A4 | OPEN | handoff
+B12 | …/sales | V2 B12 | Verified orders; honest empty/blocked | A4 | OPEN | handoff
+B13 | …/commissions | V2 B13 | Distinct ledger | A4 | OPEN | handoff
+B14 | …/products | V2 B14 | Accessible Add product; mapping | A4+A2 contrast | OPEN | handoff
+B15 | …/settlements | V2 B15 | Distinct settlement history | A4 | OPEN | handoff
+B16 | …/sellers | V2 B16 | KPI icons; capacity; empty states | A2 icons / A4 | OPEN |
+B17 | …/invitations | V2 B17 | Secure invite; status/history | A4+A3 | OPEN | handoff
+
+C01 | /app/website-kompis/appearance | V2 C01 18:01 | Localized status (no raw active/dots); writer/bind honest; Product of Aipify | A2 | OPEN |
+C02 | /app/website-kompis/design-studio | V2 C02 | Sidebar Settings not Dashboard; Buddy→Kompis NO/SV/DA; theme grid; apply aligned | A2 | OPEN |
+
+D01 | /app/website-kompis | #721 / V2 D01 | Connection summary plan truth; no false no-plan | A2 verify | OPEN |
+D02 | Integrations wizard | #721 / V2 D02 | Seven stages; logos; help; overflow | A2 verify | OPEN |
+D03 | /app/kompis-bedrift | V2 D03 | Licensed access; team; knowledge separation | A2 verify + A1 | OPEN |
+D04 | Shared APP | V2 D04 | Hjem/store/support/nav/locale/mobile regression | A2 | OPEN |
+
+E01 | Matrix + E2E | V2 §E | Auth fixtures; merchant/seller/tenant roles | A2 | OPEN | may E2E_BLOCKED
+F01 | Merge LIVE | V2 §F | CI green; both Previews READY; aliases | A2 | OPEN |
+G01 | RESULT + YES_PACK | V2 §G | Complete matrix evidence; helpers=0 | A2 | OPEN |
+
+PROTECTED (no ordinary YES from this file)
+- SQL/migrations, grants, Stripe, publish/bind public runtime, live email, Production writes

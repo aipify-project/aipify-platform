@@ -217,10 +217,10 @@ export function KompisDesignStudioPanel({
             </p>
           </div>
         </div>
-        <div className="flex flex-col justify-end gap-3">
+        <div className="flex flex-col items-stretch justify-end gap-3 sm:items-end">
           <button
             type="button"
-            className="rounded-lg bg-[var(--app-primary)] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+            className="inline-flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white disabled:opacity-60 sm:w-auto sm:min-w-[12rem]"
             disabled={pending || !canApply(selected)}
             onClick={applyTheme}
           >

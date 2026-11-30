@@ -10,9 +10,15 @@ import type {
   CatalogInterval,
   CatalogProduct,
 } from "@/lib/app-portal/customer-catalog/model";
+import {
+  resolveCatalogProductTitle,
+  resolveDependencyProductLabel,
+} from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+
+export { resolveCatalogProductTitle, resolveDependencyProductLabel };
 
 type CustomerProductCatalogProps = {
   labels: CustomerCatalogLabels;
@@ -46,19 +52,6 @@ function categoryLabel(category: CatalogCategory, labels: CustomerCatalogLabels)
   if (category.labelKey === "voice") return labels.voice;
   if (category.labelKey === "addons") return labels.addons;
   return category.label ?? labels.otherCategory;
-}
-
-/** Prefer Core-published title; fall back to approved locale labels by product family. */
-export function resolveCatalogProductTitle(
-  product: CatalogProduct,
-  labels: CustomerCatalogLabels,
-): string {
-  if (product.title && product.title.trim().length > 0) return product.title.trim();
-  if (product.titleKey === "kompisWeb") return labels.kompisWebTitle;
-  if (product.titleKey === "kompisBedrift") return labels.kompisBedriftTitle;
-  if (product.titleKey === "salesPartner") return labels.salesPartnerTitle;
-  if (product.titleKey === "designPack") return labels.designPackTitle;
-  return labels.otherCategory;
 }
 
 export function resolveCatalogProductDescription(

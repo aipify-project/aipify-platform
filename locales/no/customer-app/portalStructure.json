@@ -8723,7 +8723,16 @@
         "backToBedrift": "Tilbake til Kompis Bedrift",
         "backToAccount": "Tilbake til Konto",
         "statusReady": "Klar",
-        "openWorkspace": "Åpne arbeidsområde"
+        "openWorkspace": "Åpne arbeidsområde",
+        "licenseStatus": {
+          "active": "Aktiv",
+          "lifetime": "Livstid",
+          "paused": "Pause",
+          "suspended": "Suspendert",
+          "cancelled": "Kansellert",
+          "expired": "Utløpt",
+          "unknown": "Status ukjent"
+        }
       },
       "web": {
         "modulesCard": "Se programvare og moduler for nettstedskompanjongen.",
@@ -8778,7 +8787,7 @@
         "designStudioCardTitle": "Design Studio",
         "designStudioCardBody": "Utforsk standard- og premiumtemaer. Premium krever Design Pack etter bekreftet betaling.",
         "designStudioTitle": "Design Studio",
-        "designStudioDescription": "Velg et visuelt tema for Buddy Web. Premium låses opp med Design Pack — ingen oppdiktede lisenser.",
+        "designStudioDescription": "Velg et visuelt tema for Kompis Web. Premium låses opp med Design Pack — ingen oppdiktede lisenser.",
         "designStudioHonestNote": "Temaer bruker tillatte aksentfarger som deles med Utseende. Sesongtemaer publiseres aldri automatisk. Kjøp og pris eies av sentral katalog — ingen pris vises her.",
         "designStudioEntitled": "Design Pack aktiv",
         "designStudioLearnMoreStatus": "Les mer tilgjengelig",

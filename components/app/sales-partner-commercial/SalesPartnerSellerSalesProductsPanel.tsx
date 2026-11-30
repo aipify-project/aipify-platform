@@ -59,7 +59,7 @@ export function SalesPartnerSellerSalesProductsPanel({
         </button>
         <button
           type="button"
-          className="rounded-xl bg-[color:var(--aipify-purple)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+          className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
           disabled={!row.canPromote}
         >
           {labels.sellerProductsPromote}

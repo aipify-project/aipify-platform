@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AlertCircle, CheckCircle2, CircleHelp, Info } from "lucide-react";
 import { AppContentWidth, AppPageHeader } from "@/components/app/design";
 import type { AppIconActionCardTone } from "@/components/app/design";
 
@@ -36,6 +37,14 @@ const STATUS_TONE: Record<AppIconActionCardTone, string> = {
   emerald: "bg-[#E9F8F0] text-[#146C43] ring-[#B7E4CF]",
   amber: "bg-[#FFF4E5] text-[#945A15] ring-[#EEC58C]",
 };
+
+function StatusToneIcon({ tone }: { tone: AppIconActionCardTone }) {
+  const className = "size-3.5 shrink-0";
+  if (tone === "emerald") return <CheckCircle2 className={className} aria-hidden="true" />;
+  if (tone === "amber") return <AlertCircle className={className} aria-hidden="true" />;
+  if (tone === "slate") return <CircleHelp className={className} aria-hidden="true" />;
+  return <Info className={className} aria-hidden="true" />;
+}
 
 /**
  * Shared Customer APP page shell.
@@ -108,7 +117,7 @@ export function AppHubShell({
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-medium ring-1 ${STATUS_TONE[status.tone ?? "slate"]}`}
                     >
-                      <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
+                      <StatusToneIcon tone={status.tone ?? "slate"} />
                       {status.label}
                     </span>
                   ) : null}

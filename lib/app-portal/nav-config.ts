@@ -616,7 +616,10 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
     return "accountSubscription";
   }
   // Settings surfaces — shell remaps to the active product's Settings row.
-  if (pathname.startsWith("/app/website-kompis/appearance")) {
+  if (
+    pathname.startsWith("/app/website-kompis/appearance") ||
+    pathname.startsWith("/app/website-kompis/design-studio")
+  ) {
     return "kompisWebAppearance";
   }
   if (

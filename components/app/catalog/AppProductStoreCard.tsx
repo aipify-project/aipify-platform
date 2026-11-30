@@ -17,6 +17,7 @@ import {
   type AppStoreProductIconKind,
 } from "@/lib/app-portal/customer-catalog/product-card-icons";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
+import { resolveDependencyProductLabel } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import {
   Building2,
@@ -241,7 +242,10 @@ export function AppProductStoreCard({
 
         {product.dependsOnProductKeys.length > 0 ? (
           <p className="mt-2 text-xs text-[var(--app-text-muted)]">
-            {labels.requiresProduct}: {product.dependsOnProductKeys.join(", ")}
+            {labels.requiresProduct}:{" "}
+            {product.dependsOnProductKeys
+              .map((key) => resolveDependencyProductLabel(key, labels))
+              .join(", ")}
           </p>
         ) : null}
 
@@ -296,11 +300,18 @@ export function AppProductStoreCard({
               disabled
               className="inline-flex min-h-10 w-full cursor-not-allowed items-center justify-center gap-2 rounded-[10px] bg-[var(--app-soft-surface)] px-4 text-sm font-medium text-[var(--app-text-muted)] opacity-80"
               title={
-                product.state === "unknown" ? labels.stateUnknown : labels.purchaseClosed
+                product.state === "unknown"
+                  ? labels.stateUnknown
+                  : product.state === "not_licensed"
+                    ? labels.stateNotLicensed
+                    : labels.purchaseClosed
               }
             >
-              <Settings2 className="size-4 shrink-0" aria-hidden />
-              {product.state === "active" ? labels.manageProduct : labels.manageProduct}
+              {product.state === "unknown"
+                ? labels.stateUnknown
+                : product.state === "coming_later"
+                  ? labels.stateComingLater
+                  : labels.purchaseClosed}
             </button>
           )}
           {!primaryActionable && product.state !== "active" ? (

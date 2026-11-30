@@ -8722,7 +8722,16 @@
         "backToBedrift": "Tillbaka till Kompis Bedrift",
         "backToAccount": "Tillbaka till Konto",
         "statusReady": "Redo",
-        "openWorkspace": "Öppna arbetsyta"
+        "openWorkspace": "Öppna arbetsyta",
+        "licenseStatus": {
+          "active": "Aktiv",
+          "lifetime": "Livstid",
+          "paused": "Pausad",
+          "suspended": "Avstängd",
+          "cancelled": "Avslutad",
+          "expired": "Utgången",
+          "unknown": "Status okänd"
+        }
       },
       "web": {
         "modulesCard": "Se programvara och moduler för webbkompanjonen.",
@@ -8777,7 +8786,7 @@
         "designStudioCardTitle": "Design Studio",
         "designStudioCardBody": "Utforska standard- och premiumteman. Premium kräver Design Pack efter bekräftad betalning.",
         "designStudioTitle": "Design Studio",
-        "designStudioDescription": "Välj ett visuellt tema för Buddy Web. Premium låses upp med Design Pack — inga påhittade licenser.",
+        "designStudioDescription": "Välj ett visuellt tema för Kompis Web. Premium låses upp med Design Pack — inga påhittade licenser.",
         "designStudioHonestNote": "Teman använder tillåtna accentfärger som delas med Utseende. Säsongsteman publiceras aldrig automatiskt. Köp och pris ägs av den centrala katalogen — inget pris visas här.",
         "designStudioEntitled": "Design Pack aktiv",
         "designStudioLearnMoreStatus": "Läs mer tillgängligt",
