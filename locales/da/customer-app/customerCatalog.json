@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Aipify-produkter",
     "title": "Udforsk Aipify-produkter",
-    "description": "Publicerede produkter og den adgang virksomheden har nu. Priser vises kun, når Platform har publiceret dem.",
+    "description": "Opdag og administrer Aipify-produkter for din organisation. Åbn det, du allerede bruger, eller se publicerede muligheder, når du er klar.",
     "categoriesLabel": "Produktkategorier",
     "all": "Alle produkter",
     "kompis": "Kompis",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Svar til besøgende, baseret på virksomhedens godkendte webstedsindhold.",
     "kompisBedriftTitle": "Kompis Bedrift",
     "kompisBedriftDescription": "Intern viden og arbejdsgange for teamet i virksomheden.",
-    "stateActive": "Licenseret",
+    "stateActive": "Licenseret · Aktiv",
     "stateNotLicensed": "Ikke licenseret",
     "stateUnknown": "Status er ikke tilgængelig",
     "stateComingLater": "Tilgængelig til vurdering",
@@ -30,7 +30,7 @@
     "hideFeatures": "Skjul funktioner",
     "billingUnavailable": "Fakturadetaljer kunne ikke læses. Produktadgangen ovenfor er adskilt fra pris.",
     "exploreLink": "Udforsk Aipify-produkter",
-    "startPurchase": "Start køb",
+    "startPurchase": "Køb",
     "purchasePending": "Åbner sikker betaling…",
     "purchaseError": "Købet kunne ikke startes. Prøv igen.",
     "emptyTitle": "Ingen produkter i denne visning",
@@ -38,7 +38,7 @@
     "salesGrowth": "Salg og vækst",
     "addons": "Tillægspakker",
     "requiresProduct": "Kræver",
-    "stateLifetime": "Livstid",
+    "stateLifetime": "Livstidslicens",
     "manageProduct": "Administrer",
     "taxExclusive": "Ekskl. moms",
     "selectPlan": "Vælg plan",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Fuldfør køb",
     "noCommitment": "Ingen bindingstid. Opsig når som helst.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Sælg Aipify-produkter med virksomhedens salgsprogram."
+    "salesPartnerDescription": "Byg dit eget sælgernetværk til dit website og din butik.",
+    "productInfo": "Produktinfo",
+    "salesPartnerBenefit1": "Egen registreringsside",
+    "salesPartnerBenefit2": "Salgslinks og statistik",
+    "salesPartnerBenefit3": "Provision og afregning"
   }
 }

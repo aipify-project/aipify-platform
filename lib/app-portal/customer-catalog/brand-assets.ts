@@ -1,0 +1,26 @@
+/**
+ * Verified brand / product hero assets for the APP product store.
+ * Prefer Core-published product images; fall back to approved local brand files.
+ */
+
+/** Contained Aipify wordmark on soft branded card hero when product media is missing. */
+export const APP_STORE_BRAND_LOGO_SRC =
+  "/website-kompis/design-v1/brand/aipify-logo-dark.svg" as const;
+
+export const APP_STORE_KNOWN_PRODUCT_HEROES: Record<string, string> = {
+  website_kompis: "/brand/kompis-web-product-visual.png",
+  kompis_web: "/brand/kompis-web-product-visual.png",
+  "kompis-web": "/brand/kompis-web-product-visual.png",
+  kompis_bedrift: "/brand/kompis-bedrift-product-visual.png",
+  "kompis-bedrift": "/brand/kompis-bedrift-product-visual.png",
+};
+
+export function resolveAppStoreHeroSrc(input: {
+  productId: string;
+  imagePath: string | null | undefined;
+}): string | null {
+  const path = typeof input.imagePath === "string" ? input.imagePath.trim() : "";
+  if (path.startsWith("/brand/") && !path.includes("..")) return path;
+  if (path.startsWith("/website-kompis/") && !path.includes("..")) return path;
+  return APP_STORE_KNOWN_PRODUCT_HEROES[input.productId] ?? null;
+}

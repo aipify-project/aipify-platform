@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Aipify-produkter",
     "title": "Utforsk Aipify-produkter",
-    "description": "Publiserte produkter og tilgangen selskapet har nå. Priser vises bare når Plattform har publisert dem.",
+    "description": "Oppdag og administrer Aipify-produkter for organisasjonen din. Åpne det du allerede bruker, eller se publiserte alternativer når du er klar.",
     "categoriesLabel": "Produktkategorier",
     "all": "Alle produkter",
     "kompis": "Kompis",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Svar til besøkende, basert på bedriftens godkjente nettstedsinnhold.",
     "kompisBedriftTitle": "Kompis Bedrift",
     "kompisBedriftDescription": "Intern kunnskap og arbeidsflyt for teamet i bedriften.",
-    "stateActive": "Lisensiert",
+    "stateActive": "Lisensiert · Aktiv",
     "stateNotLicensed": "Ikke lisensiert",
     "stateUnknown": "Status er ikke tilgjengelig",
     "stateComingLater": "Tilgjengelig for vurdering",
@@ -30,7 +30,7 @@
     "hideFeatures": "Skjul funksjoner",
     "billingUnavailable": "Fakturadetaljer kunne ikke leses. Produkttilgang over er atskilt fra pris.",
     "exploreLink": "Utforsk Aipify-produkter",
-    "startPurchase": "Start kjøp",
+    "startPurchase": "Kjøp",
     "purchasePending": "Åpner sikker betaling…",
     "purchaseError": "Kjøpet kunne ikke startes. Prøv igjen.",
     "emptyTitle": "Ingen produkter i denne visningen",
@@ -38,7 +38,7 @@
     "salesGrowth": "Salg og vekst",
     "addons": "Tilleggspakker",
     "requiresProduct": "Krever",
-    "stateLifetime": "Livstid",
+    "stateLifetime": "Livstids lisens",
     "manageProduct": "Administrer",
     "taxExclusive": "Eks. MVA",
     "selectPlan": "Velg plan",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Fullfør kjøp",
     "noCommitment": "Ingen bindingstid. Avslutt når du vil.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Selg Aipify-produkter med bedriftens salgsprogram."
+    "salesPartnerDescription": "Bygg ditt eget selgernettverk.",
+    "productInfo": "Produktinfo",
+    "salesPartnerBenefit1": "Egen registreringsside",
+    "salesPartnerBenefit2": "Salgslenker og statistikk",
+    "salesPartnerBenefit3": "Provisjon og oppgjør"
   }
 }

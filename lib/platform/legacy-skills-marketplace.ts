@@ -82,7 +82,7 @@ export function buildLegacySkillRegistryInventory(): LegacySkillInventoryRow[] {
 }
 
 export const LEGACY_SKILLS_MARKETPLACE_CANONICAL_LINKS = {
-  productCenter: "/platform/product/management",
+  productCenter: "/platform/sellers/products",
   approvals: "/platform/actions",
   systemStatus: "/platform/system",
   knowledge: "/platform/knowledge/evolution-center",

@@ -9,6 +9,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Check, Info, Share2, X } from "lucide-react";
 import Link from "next/link";
+import { APP_STORE_BRAND_LOGO_SRC } from "@/lib/app-portal/customer-catalog/brand-assets";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
 import {
   formatVariantQuotaLabel,
@@ -112,6 +113,7 @@ export function PremiumProductCatalogCard({
   const [variantKey, setVariantKey] = useState<string | null>(recommended?.variantKey ?? null);
   const [interval, setInterval] = useState<"month" | "year">("month");
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [heroFailed, setHeroFailed] = useState(false);
 
   const variant = variants.find((v) => v.variantKey === variantKey) ?? recommended;
   const price = variant ? priceForInterval(variant, interval) : null;
@@ -135,6 +137,7 @@ export function PremiumProductCatalogCard({
             : labels.commissionPending;
 
   const image = heroSrc ?? product.heroImagePath ?? product.logoSrc;
+  const showHero = Boolean(image) && !heroFailed;
 
   return (
     <article
@@ -145,14 +148,23 @@ export function PremiumProductCatalogCard({
       data-billing-interval={interval}
     >
       <div className="relative aspect-[16/9] w-full bg-[color:var(--aipify-accent-soft)]">
-        {image ? (
+        {showHero && image ? (
           // eslint-disable-next-line @next/next/no-img-element -- approved brand/product asset
-          <img src={image} alt="" className="h-full w-full object-cover object-center" />
+          <img
+            src={image}
+            alt=""
+            className="h-full w-full object-cover object-center"
+            onError={() => setHeroFailed(true)}
+          />
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <span className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-2xl font-semibold text-[color:var(--aipify-companion-purple)]">
-              {product.letter}
-            </span>
+          <div className="flex h-full w-full items-center justify-center p-8">
+            {/* eslint-disable-next-line @next/next/no-img-element -- verified Aipify brand logo fallback */}
+            <img
+              src={APP_STORE_BRAND_LOGO_SRC}
+              alt=""
+              className="h-12 w-auto max-w-[70%] object-contain"
+              aria-hidden
+            />
           </div>
         )}
         {variant?.recommended ? (

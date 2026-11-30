@@ -10,6 +10,7 @@ import {
   sortStoreCategoryIds,
   storeCategoryLabelKey,
 } from "@/lib/app-portal/customer-catalog/categories";
+import { APP_STORE_KNOWN_PRODUCT_HEROES } from "@/lib/app-portal/customer-catalog/brand-assets";
 
 /**
  * Customer storefront read model.
@@ -21,8 +22,7 @@ import {
 export const CUSTOMER_CATALOG_ROUTE = "/app/explore";
 
 const KNOWN_IMAGES: Record<string, string> = {
-  website_kompis: "/brand/kompis-web-product-visual.png",
-  kompis_bedrift: "/brand/kompis-bedrift-product-visual.png",
+  ...APP_STORE_KNOWN_PRODUCT_HEROES,
 };
 
 const FAMILY_IDS = {
@@ -244,9 +244,12 @@ function mergeOffer(
     !comingLater &&
     product.state !== "active" &&
     mergedPrices.some((price) => Boolean(price.offerId));
+  const publishedTitle = humanText(row.name ?? row.title, 120);
   return {
     ...product,
     categoryId: resolveStoreCategoryId({ productKey: product.id, category: row.category }),
+    /** Prefer Core-published locale title when present — never invent. */
+    title: publishedTitle ?? product.title,
     description: description ?? product.description,
     imagePath: safeImage(row.image_path ?? row.imagePath, product.id) ?? product.imagePath,
     features: features.length > 0 ? features : product.features,

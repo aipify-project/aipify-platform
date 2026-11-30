@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Produkty Aipify",
     "title": "Poznaj produkty Aipify",
-    "description": "Opublikowane produkty i obecny dostęp firmy. Ceny pojawiają się tylko wtedy, gdy Platform je opublikuje.",
+    "description": "Odkrywaj i zarządzaj produktami Aipify w swojej organizacji. Otwórz to, z czego już korzystasz, albo przejrzyj opublikowane opcje, gdy będziesz gotowy.",
     "categoriesLabel": "Kategorie produktów",
     "all": "Wszystkie produkty",
     "kompis": "Buddy",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Pomaga odwiedzającym uzyskać jasne odpowiedzi na podstawie zatwierdzonych treści witryny.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Wewnętrzna wiedza i procesy dla zespołu firmy.",
-    "stateActive": "Licencjonowany",
+    "stateActive": "Licencjonowany · Aktywny",
     "stateNotLicensed": "Bez licencji",
     "stateUnknown": "Status jest niedostępny",
     "stateComingLater": "Dostępny do przeglądu",
@@ -30,7 +30,7 @@
     "hideFeatures": "Ukryj funkcje",
     "billingUnavailable": "Nie udało się odczytać danych rozliczeniowych. Dostęp do produktu powyżej jest oddzielony od ceny.",
     "exploreLink": "Poznaj produkty Aipify",
-    "startPurchase": "Rozpocznij zakup",
+    "startPurchase": "Kup",
     "purchasePending": "Otwieranie bezpiecznej płatności…",
     "purchaseError": "Nie udało się rozpocząć zakupu. Spróbuj ponownie.",
     "emptyTitle": "Brak produktów w tym widoku",
@@ -38,7 +38,7 @@
     "salesGrowth": "Sprzedaż i wzrost",
     "addons": "Dodatki",
     "requiresProduct": "Wymaga",
-    "stateLifetime": "Dożywotnia",
+    "stateLifetime": "Licencja dożywotnia",
     "manageProduct": "Zarządzaj",
     "taxExclusive": "Bez VAT",
     "selectPlan": "Wybierz plan",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Dokończ zakup",
     "noCommitment": "Bez okresu zobowiązania. Anuluj w dowolnym momencie.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Sprzedawaj produkty Aipify w firmowym programie sprzedaży."
+    "salesPartnerDescription": "Zbuduj własną sieć sprzedawców dla swojej witryny i sklepu.",
+    "productInfo": "Informacje o produkcie",
+    "salesPartnerBenefit1": "Własna strona rejestracji",
+    "salesPartnerBenefit2": "Linki sprzedażowe i statystyki",
+    "salesPartnerBenefit3": "Prowizja i rozliczenia"
   }
 }

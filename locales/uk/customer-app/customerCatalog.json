@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Продукти Aipify",
     "title": "Огляд продуктів Aipify",
-    "description": "Опубліковані продукти та поточний доступ компанії. Ціни з’являються лише тоді, коли Platform їх опублікує.",
+    "description": "Відкривайте та керуйте продуктами Aipify для вашої організації. Відкрийте те, чим уже користуєтесь, або перегляньте опубліковані варіанти, коли будете готові.",
     "categoriesLabel": "Категорії продуктів",
     "all": "Усі продукти",
     "kompis": "Buddy",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Допомагає відвідувачам отримувати зрозумілі відповіді з затвердженого вмісту сайту.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Внутрішні знання та робочі процеси для команди компанії.",
-    "stateActive": "Ліцензовано",
+    "stateActive": "Ліцензовано · Активно",
     "stateNotLicensed": "Без ліцензії",
     "stateUnknown": "Статус недоступний",
     "stateComingLater": "Доступно для перегляду",
@@ -30,7 +30,7 @@
     "hideFeatures": "Сховати функції",
     "billingUnavailable": "Не вдалося прочитати платіжні дані. Доступ до продукту вище відокремлений від ціни.",
     "exploreLink": "Огляд продуктів Aipify",
-    "startPurchase": "Почати покупку",
+    "startPurchase": "Купити",
     "purchasePending": "Відкриваємо безпечну оплату…",
     "purchaseError": "Не вдалося розпочати покупку. Спробуйте ще раз.",
     "emptyTitle": "Немає продуктів у цьому перегляді",
@@ -38,7 +38,7 @@
     "salesGrowth": "Продажі та зростання",
     "addons": "Додатки",
     "requiresProduct": "Потребує",
-    "stateLifetime": "Довічна",
+    "stateLifetime": "Довічна ліцензія",
     "manageProduct": "Керувати",
     "taxExclusive": "Без ПДВ",
     "selectPlan": "Оберіть план",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Завершити покупку",
     "noCommitment": "Без зобов’язання. Скасуйте будь-коли.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Продавайте продукти Aipify у корпоративній програмі продажів."
+    "salesPartnerDescription": "Побудуйте власну мережу продавців для свого сайту та магазину.",
+    "productInfo": "Про продукт",
+    "salesPartnerBenefit1": "Власна сторінка реєстрації",
+    "salesPartnerBenefit2": "Посилання на продаж і статистика",
+    "salesPartnerBenefit3": "Комісія та розрахунки"
   }
 }

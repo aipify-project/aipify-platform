@@ -34,8 +34,12 @@ const showcase = read("components/app/software/SoftwareProductShowcase.tsx");
 assert.match(showcase, /detailsHref=\{appSoftwareDetailHref/);
 
 const explore = read("components/app/catalog/CustomerProductCatalog.tsx");
-assert.match(explore, /appSoftwareDetailHref/);
-assert.match(explore, /exploreProductIdToSoftwareKey/);
+/** V24 store uses same-page Product info modal — not software detail navigation. */
+assert.doesNotMatch(explore, /appSoftwareDetailHref/);
+assert.doesNotMatch(explore, /exploreProductIdToSoftwareKey/);
+assert.match(explore, /AppProductStoreCard/);
+assert.match(explore, /AppProductInfoModal/);
+assert.match(explore, /resolveCatalogProductTitle/);
 
 const appearance = read("app/app/website-kompis/appearance/page.tsx");
 assert.doesNotMatch(appearance, /DomainLicenseCenterPanel/);
