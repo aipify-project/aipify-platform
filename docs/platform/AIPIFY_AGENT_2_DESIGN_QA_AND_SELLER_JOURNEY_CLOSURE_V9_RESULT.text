@@ -77,7 +77,7 @@ npx --yes tsx lib/sales-partner-commercial-product/sp-writer-gate-matrix.contrac
 ────────────────────────────────────────
 STATUS FLAGS
 ────────────────────────────────────────
-CODE_LIVE: pending this PR merge
+CODE_LIVE: pending merge of https://github.com/aipify-project/aipify-platform/pull/744 (HEAD 82e2359b0)
 VISUAL_QA: BLOCKED
 AUTH_UI_E2E: BLOCKED
 WRITER_E2E: BLOCKED
