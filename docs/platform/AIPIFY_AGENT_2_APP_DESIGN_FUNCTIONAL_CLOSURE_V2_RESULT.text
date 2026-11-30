@@ -6,17 +6,22 @@ BASE
 - Base HEAD at start: c1089d8ae (#717 LIVE; includes #721 63a3efb46 ancestry)
 - Matrix: docs/platform/AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2_REQUIREMENT_MATRIX.text (written BEFORE edits)
 
-PR
-- https://github.com/aipify-project/aipify-platform/pull/722
-- HEAD: 2bb9509ab (includes c14fac4cf presentation fix + CTA follow-up)
+PR / LIVE
+- PR: https://github.com/aipify-project/aipify-platform/pull/722 MERGED
+- Merge commit: c1eb0e5a5809d04a8e1dc39a889883d16d8adba3
+- Feature HEAD before merge: f2c818aaf
+- Preview READY: dpl_FKggZa46vFY9ZTFhWdEYDG5iprM1 (aipify-platform) · dpl_GwrDKQLRJ8eUeEf9pkUN4LaGxsps (aipify-platform-iz5z)
+- Production READY on merge SHA:
+  - aipify-platform dpl_H1yttm5yP2QMVWvi2uq6C4cDXTTG → alias app.aipify.ai
+  - aipify-platform-iz5z dpl_6tKwrwkpnYttxGHkuLFeWMNhJEDs → aliases aipify.ai · www.aipify.ai
 
 STATUS SUMMARY
-- CODE_READY: partial (A + C presentation shipped; B writers mostly Agent 4 handoffs)
-- LIVE: pending PR merge (auto when gates green)
-- OPERATIONAL: not claimed
-- VISUAL_PASS: not claimed — VISUAL_QA_BLOCKED until authenticated Preview browser proof
-- E2E_VERIFIED: not claimed — E2E_BLOCKED (auth/fixtures)
-- COMPLETE: NO — matrix rows remain open without browser/E2E evidence
+- CODE_READY: YES for A+C presentation + B14 CTA contrast
+- LIVE: YES (both Production projects READY on c1eb0e5a5; aliases verified)
+- OPERATIONAL: partial — UI live; SP writers / E2E not claimed
+- VISUAL_PASS: NO — VISUAL_QA_BLOCKED (Deployment Protection; no authenticated browser session this run)
+- E2E_VERIFIED: NO — E2E_BLOCKED (auth/fixtures)
+- COMPLETE: NO — matrix B01–B17 writers + D browser proof + A publish-to-seller E2E remain open or Agent 4/1/3 handoffs
 
 ---
 SHIPPED THIS ROUND (Agent 2-safe)
@@ -36,40 +41,22 @@ C — Appearance / Design Studio
 - Tests: hub-context-line.test.ts, visible-routes-consolidation-61.test.ts
 
 B — Presentation only
-- Sales Partner product commission “Add product” CTA: use --app-primary with accessible min-height (was low-contrast purple token)
+- Sales Partner product commission / seller products CTAs: --app-primary accessible contrast
 
 TEST COMMANDS RUN
 - npx --yes tsx lib/app-portal/customer-catalog/resolve-product-copy.test.ts → ok
 - npx --yes tsx lib/app-portal/customer-catalog/store-card-v24.test.ts → ok
 - npx --yes tsx lib/app-portal/foundation-nav/visible-routes-consolidation-61.test.ts → ok
 - npx --yes tsx lib/app-portal/hubs/hub-context-line.test.ts → ok
+- npx tsc --noEmit → ok (post import fix)
 
 ---
 AGENT 4 HANDOFFS (do not duplicate writers)
-B01 Overview — capacity already reads Core; remaining sales/commission activity writers
-B02 Recruitment — public template preview + publish lifecycle
-B03 Program — editable program settings surface
-B04 Commission rules — rule writer + save/readback (YES-gated)
-B05 Tracking — provider adapters / connect (no fake connect)
-B06 Settlement settings — policy persistence
-B07 Sales emails — Agent 3 shared render + Agent 4 template contracts
-B08 Messages — Agent 3 transport + Agent 4 recipient contracts
-B09–B11 Links / Materials / Learning — Agent 4 persistence
-B12–B15 Sales / Commissions / Settlements — Agent 4 ledger
-B16–B17 Sellers / Invitations — Agent 4 capacity + invite flow; Agent 3 email transport
-
+B01–B17 remaining functional writers/persistence/connect/invite/ledger — see matrix
 AGENT 1 HANDOFFS
-- Design Pack published price / entitlement install IDs projection
-- Domain capacity reconciliation (3/2/1 vs owner 2/2/0) if economic correction needed
-- Any Core catalog locale media still publishing EN “Sales Partner Starter” for NO
-
+- Design Pack entitledInstallIds · Core catalog locale media · domain capacity economic reconciliation
 AGENT 3 HANDOFFS
-- Sales Partner email/message transport; no live send from this PR
-
----
-D01–D04 / E
-- #721/#717 code on main verified by ancestry; browser verification still required on Preview
-- VISUAL_QA_BLOCKED / E2E_BLOCKED without authenticated session
+- Sales Partner email/message transport
 
 PROTECTED
 - No SQL, grants, Stripe, publish/bind, live email in this PR
