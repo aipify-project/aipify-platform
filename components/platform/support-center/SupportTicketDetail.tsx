@@ -33,6 +33,8 @@ export type SupportDetailState = {
   description: string;
   status_code: string | null;
   timeline: SupportTimelineEntry[];
+  timelineHasMore?: boolean;
+  loadingOlder?: boolean;
 };
 
 type Props = {
@@ -69,6 +71,7 @@ type Props = {
   onClose: () => void;
   /** Returns false when the user cancelled leaving a dirty draft. */
   onLeaveForCustomer: () => boolean;
+  onLoadOlder?: () => void;
 };
 
 function Section({
@@ -359,6 +362,20 @@ export default function SupportTicketDetail(props: Props) {
           </p>
         ) : (
           <ol className="space-y-3">
+            {detail.timelineHasMore && props.onLoadOlder ? (
+              <li className="list-none">
+                <button
+                  type="button"
+                  className={secondaryButtonClass}
+                  disabled={busy !== null || detail.loadingOlder === true}
+                  onClick={props.onLoadOlder}
+                >
+                  {detail.loadingOlder === true
+                    ? labels.detail.loadingOlder
+                    : labels.detail.loadOlder}
+                </button>
+              </li>
+            ) : null}
             {detail.timeline.map((entry) => {
               const delivery =
                 entry.deliveryStatus && labels.detail.deliveryLabels[entry.deliveryStatus]

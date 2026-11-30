@@ -61,8 +61,13 @@ export function NotificationCenterList({
           typeof document !== "undefined"
             ? document.documentElement.lang || "en"
             : "en";
+        const eventKey =
+          notification.metadata && typeof notification.metadata.event_key === "string"
+            ? notification.metadata.event_key
+            : null;
         const copy = presentSupportNotificationCopy({
           eventType: notification.event_type,
+          eventKey,
           locale,
           fallbackTitle: notification.title,
           fallbackBody: notification.body,

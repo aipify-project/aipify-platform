@@ -277,6 +277,14 @@ export type SalesPartnerCommercialLabels = {
   messagesRecorded: string;
   messagesNoRecipients: string;
   messagesSelectRecipient: string;
+  messagesInboxLabel: string;
+  messagesSentLabel: string;
+  messagesArchiveLabel: string;
+  messagesMarkReadLabel: string;
+  messagesRestoreLabel: string;
+  messagesDeliveryRecorded: string;
+  messagesDeliveryDelivered: string;
+  messagesDeliveryRead: string;
   emailPreviewSyntheticNote: string;
   emailShowPlainText: string;
   emailHidePlainText: string;
@@ -705,6 +713,14 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     messagesRecorded: t(`${NS}.messages.recorded`),
     messagesNoRecipients: t(`${NS}.messages.noRecipients`),
     messagesSelectRecipient: t(`${NS}.messages.selectRecipient`),
+    messagesInboxLabel: t(`${NS}.messages.inboxLabel`),
+    messagesSentLabel: t(`${NS}.messages.sentLabel`),
+    messagesArchiveLabel: t(`${NS}.messages.archiveLabel`),
+    messagesMarkReadLabel: t(`${NS}.messages.markReadLabel`),
+    messagesRestoreLabel: t(`${NS}.messages.restoreLabel`),
+    messagesDeliveryRecorded: t(`${NS}.messages.deliveryRecorded`),
+    messagesDeliveryDelivered: t(`${NS}.messages.deliveryDelivered`),
+    messagesDeliveryRead: t(`${NS}.messages.deliveryRead`),
     emailPreviewSyntheticNote: t(`${NS}.emailAdmin.previewSyntheticNote`),
     emailShowPlainText: t(`${NS}.emailAdmin.showPlainText`),
     emailHidePlainText: t(`${NS}.emailAdmin.hidePlainText`),

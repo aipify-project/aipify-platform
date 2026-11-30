@@ -1,0 +1,66 @@
+AIPIFY_AGENT_3_SUPPORT_V6_VERIFICATION_AND_OPERATIONAL_CONTINUATION_V7 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO / BRANCH / PR
+- aipify-project/aipify-platform
+- branch agent/support-core-security-final-closure-v6-20261130
+- PR #733 OPEN — both Preview projects READY on HEAD d6860d640… (pre-V7 commit); V7 changes pending push
+- PR #725 MERGED (LIVE ordinary UI preserved)
+
+1) V6 PREFLIGHT → V7 CORRECTION
+V6 SHA verified 7eb2c209…46aea0 HOLD copy sealed.
+Defects found vs pack (not silently patched into V6):
+  - missing archive RPC
+  - missing new-ticket operator notify + create hook
+  - missing durable reconcile/retry for notify diagnostics
+V7 candidate supersedes residuals:
+  path docs/platform/sql-candidates/platform_support_core_security_final_closure_v7.sql
+  SHA256 3317f80d2dc05777d4b037e503c500147ed1f5fc687ec2fecc4f571bed46aea0
+  Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v7.sql
+  YES: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V7_STAGING_INSTALL_AND_E2E_S1_S7
+SQL APPLY: NOT DONE
+
+Retained V6 contracts in V7: revoke authenticated on _psv5_*; pa.status='active' NULL deny;
+SHA-256 idempotency; timeline has_more/next_cursor; event_key metadata; critical≠high.
+
+2) OPERATIONAL CONTINUATION (no SQL wait)
+Support:
+  - Operator notifications API /api/platform-portal/support-operator-notifications (list/mark_read/archive)
+  - Locale registry: support_new_ticket + event_key on APP/Platform copy helper
+  - #725 UI retained; load-older already on #733
+Sales Partner merchant messaging:
+  - Messages panel: inbox/sent/archive tabs, mark-read, archive/restore via TCM Core API
+  - Academy/exam template excluded from merchant program list (unsupported_without_academy_contract)
+  - Email transport test phrase prepared separately; no real send
+
+3) RELEASE / GATES
+Preview aipify-platform + aipify-platform-iz5z READY on prior HEAD d6860d640 (Vercel).
+Authenticated visual/E2E: BLOCKED — requires owner session actors for /platform/support and
+  /app/sales-partner/messages (exact dependency: logged-in platform_admin + merchant admin).
+Production merge/deploy: not claimed until green gates on post-V7 HEAD + merge ancestry READY.
+No SQL apply, no Stripe, no email, no MFA, no Production writes.
+
+REQUIREMENT → EVIDENCE (prior + V7)
+P0 helper ACL ........................ V6/V7 SQL + contract tests
+P0 active admin NULL deny ............ V6/V7 SQL
+P1 timeline cursor/has_more .......... V6/V7 + UI load-older (#733)
+P1 SHA-256 idempotency ............... V6/V7 SQL
+P2 event_key locale .................. support-notification-copy (+ support_new_ticket)
+P2 mark-read/archive/unread .......... V7 SQL + operator notifications API
+P2 notify retry/reconcile ............ V7 reconcile_platform_support_notify_diagnostics
+P2 new ticket notify ................. V7 create_app_portal_support_request hook
+S1–S7 Staging E2E .................... NOT RUN — awaiting YES + fixtures
+#725 LIVE UI ......................... MERGED
+Merchant SP composer/folders ......... ordinary code this task
+Academy misleading events ............ excluded from merchant template list
+Email send ........................... forbidden; YES phrase prepared only
+
+OUTSTANDING OWNERS
+1. Owner: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V7_STAGING_INSTALL_AND_E2E_S1_S7
+2. Owner: supply Staging synthetic actor IDs / confirm auth fixtures
+3. Owner: YES_BOUNDED_* email transport when ready (recipients named)
+4. Agent 2: any merchant messages layout polish beyond folder/compose contract
+5. Agent 4: merchant Core writer gaps if TCM folder/read RPCs regress
+
+COMPLETE=false
+END.

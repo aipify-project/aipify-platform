@@ -9340,6 +9340,8 @@
       "noDescription": "Ingen beskrivning har angetts.",
       "activity": "Aktivitet",
       "noHistory": "Ingen aktivitet har registrerats på det här ärendet ännu.",
+      "loadOlder": "Visa äldre aktivitet",
+      "loadingOlder": "Läser in äldre aktivitet…",
       "messagesBlocked": "En fullständig konversationstråd är inte tillgänglig ännu. Anteckningar och utkast som du sparar registreras på ärendet.",
       "statusLabel": "Ändra status",
       "updateStatus": "Uppdatera status",

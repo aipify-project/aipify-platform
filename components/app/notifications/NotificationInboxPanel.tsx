@@ -335,8 +335,13 @@ export function NotificationInboxPanel({ labels, locale }: NotificationInboxPane
               ? notification.action_href
               : null;
             const isPending = pendingIds.has(notification.id);
+            const eventKey =
+              notification.metadata && typeof notification.metadata.event_key === "string"
+                ? notification.metadata.event_key
+                : null;
             const copy = presentSupportNotificationCopy({
               eventType: notification.event_type,
+              eventKey,
               locale,
               fallbackTitle: notification.title,
               fallbackBody: notification.body,

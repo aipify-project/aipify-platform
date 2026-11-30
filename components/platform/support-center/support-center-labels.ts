@@ -216,6 +216,8 @@ export type SupportCenterLabels = {
     noDescription: string;
     activity: string;
     noHistory: string;
+    loadOlder: string;
+    loadingOlder: string;
     messagesBlocked: string;
     statusLabel: string;
     updateStatus: string;

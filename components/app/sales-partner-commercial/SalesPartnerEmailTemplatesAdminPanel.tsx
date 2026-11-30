@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import {
+  listMerchantProgramEmailTemplates,
   SALES_PARTNER_EMAIL_TEMPLATES,
   defaultSalesPartnerWhiteLabel,
   renderSalesPartnerSystemEmail,
@@ -17,7 +18,8 @@ type Props = {
 };
 
 export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) {
-  const [selected, setSelected] = useState(SALES_PARTNER_EMAIL_TEMPLATES[0]?.key ?? "");
+  const merchantTemplates = useMemo(() => listMerchantProgramEmailTemplates(), []);
+  const [selected, setSelected] = useState(merchantTemplates[0]?.key ?? "");
   const [showPlainText, setShowPlainText] = useState(false);
   // Clearly labelled synthetic preview branding — never "Example Company" in customer UI.
   const branding = useMemo(
@@ -57,7 +59,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       <div className="grid gap-4 xl:grid-cols-12">
         <div className={`${AppLayoutClasses.card} xl:col-span-5`}>
           <ul className="space-y-2 text-sm">
-            {SALES_PARTNER_EMAIL_TEMPLATES.map((row) => {
+            {merchantTemplates.map((row) => {
               const active = row.key === selected;
               return (
                 <li key={row.key}>

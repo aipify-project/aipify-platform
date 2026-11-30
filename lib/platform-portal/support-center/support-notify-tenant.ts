@@ -55,6 +55,7 @@ export function buildSupportPublicReplyNotifyMetadata(input: {
   platformMessageId: string;
 }): Record<string, string> {
   return {
+    event_key: "support_public_reply",
     ticket_id: input.ticketId,
     company_id: input.companyId,
     app_message_id: input.appMessageId,

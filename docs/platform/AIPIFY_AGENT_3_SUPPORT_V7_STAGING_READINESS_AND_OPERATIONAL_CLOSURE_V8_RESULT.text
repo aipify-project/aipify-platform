@@ -1,0 +1,131 @@
+AIPIFY_AGENT_3_SUPPORT_V7_STAGING_READINESS_AND_OPERATIONAL_CLOSURE_V8 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO / BRANCH / PR
+- aipify-project/aipify-platform
+- worktree: aipify-agent3-support-core-security-final-closure-v6
+- branch agent/support-core-security-final-closure-v6-20261130
+- PR #733 OPEN — HEAD 2dd63a0ff (V8 prepared; SQL not applied)
+- PR #725 MERGED (LIVE ordinary UI preserved)
+
+STATUS KEYS (separate)
+- SQL_PREPARED = true (V8 candidate sealed)
+- SQL_APPLIED = false
+- CODE_LIVE = pending merge/deploy after Preview READY on 2dd63a0ff
+- VISUAL_QA = BLOCKED (no authenticated owner session in agent)
+- E2E = NOT RUN (awaiting owner YES + synthetic fixtures)
+
+================================================================================
+1) V7 FINAL PREFLIGHT → V8 CORRECTION
+================================================================================
+
+V7 SHA verified 3317f80d2dc05777d4b037e503c500147ed1f5fc687ec2fecc4f571bed46aea0
+HOLD copy sealed: platform_support_core_security_final_closure_v7.HOLD.sql (byte-identical)
+
+Defects found vs V8 pack (not silently patched into V7):
+  - new-ticket operator notify wired only inside create_app_portal_support_request
+    → missed web/partner/other authorized insert paths
+  - reconcile RPC existed without authorized HTTP invocation path
+  - local disposable Postgres: NOT RUN (Docker daemon unavailable on agent host)
+
+V8 candidate supersedes residuals:
+  path docs/platform/sql-candidates/platform_support_core_security_final_closure_v8.sql
+  SHA256 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v8.sql
+  YES: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V8_STAGING_INSTALL_AND_E2E_S1_S7
+  env: staging:auedugihkduoaikfusqe ONLY
+  Production qbcqoixhrvhnuwphefvw: forbidden
+SQL APPLY: NOT DONE
+READY_FOR_OWNER_YES: V8 token above (V7 token superseded — do not apply V7)
+
+V8 deltas:
+  - AFTER INSERT trigger trg_psv8_notify_new_support_ticket / _psv8_trg_notify_new_support_ticket
+  - create_app_portal_support_request returns operator_notify_deferred_to_trigger (no double notify)
+  - retain V6/V7 P0 ACL (revoke authenticated on _psv5_*), pa.status='active' NULL deny,
+    SHA-256 idempotency, timeline has_more/next_cursor, archive + reconcile RPCs
+
+Ordinary code companion:
+  - POST /api/platform-portal/support-operator-notifications action=reconcile →
+    reconcile_platform_support_notify_diagnostics (503 fail-closed when RPC missing)
+  - contract test: lib/platform-portal/support-center/core-sql-security-final-closure-v8.contract.test.ts PASS
+
+================================================================================
+2) STAGING E2E PLAN
+================================================================================
+
+Plan retained in YES pack §§B (S1–S7 + S3b + S7b–S7f).
+Not executed. This work order is not owner YES for SQL or synthetic mutations.
+
+================================================================================
+3) PR #733 / ORDINARY CODE
+================================================================================
+
+Post-V8 HEAD 2dd63a0ff6f7f130c04dc10247e71e17e0ee3828 (pushed to PR #733).
+Pre-push HEAD 91ffed757 had both Vercel Previews SUCCESS; re-verify both READY on 2dd63a0ff before merge.
+Fail-closed while Core SQL uninstalled: operator notification + reconcile routes return
+  rpc_unavailable 503; no fake success; no customer-facing hard dependency on V8 RPCs.
+#725 success dialogs/translations preserved (no rewrite this task).
+Production merge/deploy: only after Preview READY on exact HEAD 2dd63a0ff for both projects +
+  mandatory gates green; no SQL via deploy.
+
+================================================================================
+4) SUPPORT + MERCHANT COMMUNICATION (independent of SQL)
+================================================================================
+
+Support (prior + this task):
+  - Operator notifications list/mark_read/archive + reconcile API
+  - Locale event_key registry includes support_new_ticket
+  - Timeline load-older / critical≠high retained on #733
+
+Sales Partner merchant messaging (prior V7 ordinary code):
+  - inbox/sent/archive tabs, mark-read, archive/restore via TCM Core API
+  - Academy/exam templates excluded (unsupported_without_academy_contract)
+  - White-label: custom From gated on domainVerified; Reply-To validated
+  - Email transport: send flags remain off; bounded YES phrase prepared only
+  - Marketing locales still list support@aipify.ai as public contact (pre-existing;
+    not expanded by Agent 3 Support surfaces this task — flag for marketing cleanup owner)
+
+================================================================================
+5) DESIGN / AUTHENTICATED QA
+================================================================================
+
+VISUAL_QA = BLOCKED
+Exact owner test paths (no credential bypass):
+  1) Platform admin (status=active) → https://app.aipify.ai/platform/support
+     expect: ticket list, chronological thread, composer, needs-attention badge (icon+text),
+     operator inbox unread/archive when V8 applied
+  2) Merchant admin → https://app.aipify.ai/app/sales-partner/messages
+     expect: New message + recipient selector, inbox/sent/archive, empty state once,
+     no Academy templates in paid merchant program pickers
+Shell: AppLayoutClasses.pageWidth 1560px. Screenshots/E2E not claimed without session.
+
+================================================================================
+REQUIREMENT → EVIDENCE MATRIX
+================================================================================
+
+P0 helper ACL ........................ V6/V7/V8 SQL + V8 contract test
+P0 active admin NULL deny ............ V6/V7/V8 SQL
+P1 timeline cursor/has_more .......... V6/V7/V8 + UI load-older (#733)
+P1 SHA-256 idempotency ............... V6/V7/V8 SQL
+P2 event_key locale .................. support-notification-copy (+ support_new_ticket)
+P2 mark-read/archive/unread .......... V7/V8 SQL + operator notifications API
+P2 notify retry/reconcile ............ V7/V8 reconcile RPC + API action=reconcile
+P2 new ticket notify all intake ...... V8 AFTER INSERT trigger (not create-RPC-only)
+S1–S7 Staging E2E .................... NOT RUN — awaiting V8 YES + fixtures
+#725 LIVE UI ......................... MERGED
+Merchant SP composer/folders ......... ordinary code (V7 commit + retained)
+Academy misleading events ............ excluded from merchant template list
+Email send ........................... forbidden; YES phrase prepared only
+Local disposable DB .................. NOT RUN — Docker unavailable
+support@ public marketing ............ OUTSTANDING (marketing locales; not Agent 3 Support UI)
+
+OUTSTANDING OWNERS
+1. Owner: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V8_STAGING_INSTALL_AND_E2E_S1_S7
+2. Owner: supply Staging synthetic actor IDs / confirm auth fixtures
+3. Owner: YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING (named recipients)
+4. Owner: authenticated visual QA session (or deferral)
+5. Marketing owner: remove/relocate public support@aipify.ai if policy requires
+6. Agent 2/4: merchant UI polish / TCM writer regressions if any
+
+COMPLETE=false
+END.

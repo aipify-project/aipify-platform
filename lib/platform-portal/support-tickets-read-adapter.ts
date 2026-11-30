@@ -150,6 +150,7 @@ export type PlatformSupportTicketsGetOk = {
   privacy_note: string;
   item: Record<string, unknown>;
   timeline: unknown[];
+  timeline_page: Record<string, unknown> | null;
 };
 
 export type PlatformSupportTicketsCountsOk = {
@@ -542,6 +543,84 @@ export async function getPlatformSupportTicket(
         : "Platform Support detail read of APP ticket SoT.",
     item: { ...baseItem, ...identity },
     timeline: Array.isArray(row.timeline) ? row.timeline : [],
+    timeline_page:
+      row.timeline_page && typeof row.timeline_page === "object" && !Array.isArray(row.timeline_page)
+        ? (row.timeline_page as Record<string, unknown>)
+        : null,
+  };
+}
+
+export async function getPlatformSupportTicketTimelinePage(
+  supabase: RpcClient,
+  input: {
+    id: string;
+    before?: string | null;
+    beforeId?: string | null;
+    limit?: number;
+  },
+): Promise<
+  | {
+      ok: true;
+      live: true;
+      found: true;
+      timeline: unknown[];
+      page: Record<string, unknown> | null;
+    }
+  | PlatformSupportTicketsReadDenied
+  | (PlatformSupportTicketsReadDenied & { found: false })
+> {
+  if (!canInvokePlatformSupportTicketsReadRpc()) {
+    return denyInactivePlatformSupportTicketsRead();
+  }
+  if (!input.id || !/^[0-9a-f-]{36}$/i.test(input.id)) {
+    return {
+      ...deny("not_found", "Support ticket not found."),
+      found: false as const,
+    };
+  }
+
+  const { data, error } = await supabase.rpc(
+    "get_platform_app_portal_support_request_timeline",
+    {
+      p_id: input.id,
+      p_before: input.before ?? null,
+      p_before_id: input.beforeId ?? null,
+      p_limit: input.limit ?? 100,
+    },
+  );
+
+  if (error) {
+    const message = error.message ?? "";
+    if (isAccessDeniedMessage(message)) {
+      return deny("forbidden", "Forbidden");
+    }
+    if (isMissingRpcMessage(message)) {
+      return deny("rpc_unavailable", "Support ticket timeline RPC is unavailable.");
+    }
+    return deny("unknown", "Unable to load support ticket timeline.");
+  }
+
+  const row =
+    data && typeof data === "object" && !Array.isArray(data)
+      ? (data as Record<string, unknown>)
+      : null;
+
+  if (!row || row.found === false || row.ok === false) {
+    return {
+      ...deny("not_found", "Support ticket not found."),
+      found: false as const,
+    };
+  }
+
+  return {
+    ok: true,
+    live: true,
+    found: true,
+    timeline: Array.isArray(row.timeline) ? row.timeline : [],
+    page:
+      row.page && typeof row.page === "object" && !Array.isArray(row.page)
+        ? (row.page as Record<string, unknown>)
+        : null,
   };
 }
 

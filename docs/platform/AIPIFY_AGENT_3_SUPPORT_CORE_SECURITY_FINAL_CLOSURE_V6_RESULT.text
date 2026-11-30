@@ -1,0 +1,52 @@
+AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6 — CONSOLIDATED RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+OBJECTIVE STATUS
+Prepared immutable V6 Core SQL security final closure + Staging YES pack (install + expanded S1–S7).
+Ordinary code: critical≠high, timeline pagination/load-older, event_key locale presentation.
+No SQL applied. No remote fixtures. No Production. No email. #725 LIVE UI preserved (additive only).
+
+ARTIFACTS
+V6 SQL:
+  docs/platform/sql-candidates/platform_support_core_security_final_closure_v6.sql
+  SHA256 7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b
+  Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v6.sql
+
+YES PACK:
+  docs/platform/AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6_YES_PACK.text
+  Downloads: /Users/veltrix/Downloads/AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6_YES_PACK.text
+
+Evidence:
+  docs/platform/evidence/AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6_DIFF_PREFLIGHT.text
+
+HOLD (verified, not applied)
+  V4 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+  V5 b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+
+REQUIREMENT → EVIDENCE MATRIX
+P0 helper EXECUTE revoke .............. V6 SQL revoke authenticated on all _psv5_*; contract test
+P0 active admin NULL deny ............. pa.status='active'; _ppsf258 reconciled; contract test
+P0 can_reply fail-closed .............. _apsr271_can_reply_request IS TRUE / NULL deny
+P0 timeline trust ticket id ........... _psv5_support_timeline_page(uuid…) after auth wrappers
+P1 mirror/idempotency SHA-256 ......... source_app_message_id + digest sha256 + admin payload_hash
+P1 timeline has_more/next_cursor ...... limit+1; UI Load older + timeline API route
+P1 critical≠high ...................... SQL counts + isCriticalPriority('high')===false
+P2 notify event_key + mark-read ....... metadata.event_key; mark-read/unread RPCs; diagnostics
+P2 locale registry .................... support-notification-copy + preferred_locale nb/nn→no
+P3 YES pack S1–S7 expanded ............ YES_PACK.text; Staging only phrase
+SQL apply ............................. NOT DONE — awaiting owner YES phrase
+S1–S7 remote E2E ...................... NOT RUN — awaiting YES + fixtures
+Production ............................ forbidden
+
+BLOCKERS / OWNERS
+1. Owner: exact YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6_STAGING_INSTALL_AND_E2E_S1_S7
+2. Staging auth fixtures for A_APP/A_ADMIN/A_SUSP/A_OTHER — confirm or report blocker before claiming E2E
+3. Production apply — separate YES after Staging proof
+4. Preview/Production READY gates for ordinary PR — verify after push
+
+LOCAL PROOF
+- Contract test prepared (core-sql-security-final-closure-v6.contract.test.ts)
+- No SQL apply performed in this task
+
+COMPLETE=false
+END.

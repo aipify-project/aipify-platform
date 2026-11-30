@@ -1,0 +1,130 @@
+AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6 — CONSOLIDATED STAGING YES PACK
+PREPARED — DO NOT APPLY / DO NOT RUN S1–S7 WITHOUT EXACT OWNER YES
+Single pack covers: (A) SQL installation on Staging + (B) bounded synthetic E2E S1–S7 expanded on Staging.
+helpers=0 · No Production · No email · No Stripe · No auth/MFA · No C28E10B3
+V4 HOLD · V5 HOLD (not approved) · V6 is the apply candidate
+
+================================================================================
+A) SQL INSTALLATION (Staging only)
+================================================================================
+
+HOLD V4 (do not apply):
+  path: docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+  SHA256: 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+
+HOLD V5 (do not apply):
+  path: docs/platform/sql-candidates/platform_support_core_sql_correction_v5.sql
+  SHA256: b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+
+APPLY CANDIDATE (dependency order = one file, one transaction):
+  1) docs/platform/sql-candidates/platform_support_core_security_final_closure_v6.sql
+     SHA256: 7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b
+     env: staging:auedugihkduoaikfusqe ONLY
+     Downloads copy: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v6.sql
+     method: approved Core SQL apply path (Management API / supabase:sql:apply equivalent)
+     recommended session: SET LOCAL statement_timeout = '120s';
+     postflight: draft_marker PREPARED_ONLY_platform_support_core_security_final_closure_v6;
+                 assigned_rows; ACL revoke public/anon/authenticated on all _psv5_* helpers;
+                 wrappers remain executable by authenticated after _ppsf258 gate
+
+Production qbcqoixhrvhnuwphefvw: NOT authorized by this pack.
+
+ROLLBACK (if Staging apply must reverse):
+  - Restore prior function bodies from pre-apply Staging definitions
+  - Reverse assigned_support_owner_id FK to users(id) only after clearing auth.users-only assignees
+  - DROP additive only when separately authorized: source_app_message_id (+FK/index),
+    app_portal_support_reply_idempotency, platform_support_operator_notifications,
+    platform_support_notify_delivery_diagnostics,
+    helpers _psv5_* / _apsr271_can_reply_request, timeline/mark-read RPCs
+  - Non-destructive: do not delete historical messages/audit/tickets; do not DROP populated
+    mapping/idempotency/notification rows automatically
+
+================================================================================
+B) BOUNDED SYNTHETIC E2E — S1–S7 EXPANDED (Staging only, after SQL install)
+================================================================================
+
+FIXTURE RULES
+- Synthetic only: isolated Staging company (is_platform=false), organization/customer membership,
+  APP user (creator), active platform_admin (super_admin or platform_support), suspended/revoked admin actor
+- Unrelated tenant for negative cross-company checks
+- No Production data · no real customer tickets · no C28E10B3 · no real email sends
+- Prefer disposable synthetic IDs; clean up or leave clearly labeled synthetic rows only when owner allows
+- If auth fixtures unavailable: report exact blocker; do not claim E2E pass
+
+ACTORS
+- A_APP: active APP organization_owner/admin (or creator) on synthetic company
+- A_ADMIN: active platform_admins.auth_user_id (role super_admin|platform_support, status=active)
+- A_SUSP: platform_admins row status≠active OR status IS NULL for denial
+- A_OTHER: APP user on unrelated company (cross-tenant deny)
+- A_VIEWER: organization_member/viewer on synthetic company (reply deny)
+- A_ANON: unauthenticated / anon key (direct RPC deny)
+
+S1 — Assignment FK + assign-to-me / unassign
+  Pre: synthetic ticket in platform scope; A_ADMIN session
+  Do: platform_support_assign_ticket(ticket, A_ADMIN.auth_user_id); reload; Mine saker; unassign (null)
+  Neg: A_SUSP / non-admin / NULL-status assignee → assignee_not_platform_admin; out-of-scope → not found
+  Pass: assigned_support_owner_id persists as auth.users id; no FK error; audit assignment row
+
+S2 — Customer reply idempotency + authorization + SHA-256
+  Pre: open/waiting ticket; A_APP session
+  Do: reply_app_portal_support_request with key K1 body B1; retry same K1/B1; key K2 same body; concurrent replay
+  Neg: A_OTHER; A_VIEWER; closed/archived → case_closed; K1 different body → idempotency_payload_conflict;
+       key length <8 or >128 → invalid_idempotency_key
+  Pass: stable ids on retry; no duplicate audit/operator notify; status → waiting_for_aipify;
+        payload_hash is 64-hex SHA-256
+
+S3 — One logical conversation / explicit mirror
+  Pre: after S2; Platform detail for same ticket id
+  Do: get_platform_app_portal_support_request; confirm source_app_message_id mirror; opening once
+  Neg: internal_note / draft never customer_visible APP path; direct helper RPC as A_APP/A_OTHER/A_ANON
+       on _psv5_* → permission denied / no disclosure
+  Pass: chronological opening + inbound/outbound; same Core ticket id both surfaces
+
+S4 — Timeline latest page + cursor has_more (>100/>200)
+  Pre: synthetic ticket with >100 (prefer ≥201) timeline events
+  Do: detail timeline; get_platform_app_portal_support_request_timeline; UI Load older
+  Pass: has_more true then false; next_cursor uses sort_key (not bare id for prefixed keys);
+        no omission/duplicate; newest visible; opening accessible; drafts/notes/audit distinguishable
+
+S5 — Status transitions + admin public reply idempotency
+  Pre: cycle via customer reply / admin public reply
+  Do: customer → waiting_for_aipify; admin → waiting_for_customer; admin key replay same/conflict;
+      closed/archived denied; retry after notify soft-fail does not duplicate messages
+  Pass: honest transition errors; APP+Platform same status; admin payload_hash conflict works
+
+S6 — KPI / counts critical vs high + scope
+  Pre: priorities urgent|critical|high; mixed statuses
+  Do: get_platform_app_portal_support_request_counts; dashboard/menu/queue
+  Pass: critical = urgent|critical only (high separate); UI isCriticalPriority('high')=false;
+        zero≠unavailable; web/partner/platform company scope rules
+
+S7 — Notifications + locale event_key + mark-read + failure/retry
+  Pre: S2 customer reply; admin public reply with preferred_locale (incl nb/nn→no); A_SUSP excluded
+  Do: list_platform_support_operator_notifications; mark_platform_support_operator_notification_read;
+      unread count; APP presence support_public_reply; inject notify failure → diagnostic row → retry
+  Neg: A_ANON / A_OTHER cannot mark-read or list other recipients; ambiguous creator membership
+       → notify_skip_reason; direct _psv5_notify_* as authenticated fails; email_status not_sent
+  Pass: event_key in metadata; recipient locale not sender; deep links; no duplicate events on idempotent retry;
+        inbox_persisted vs email not_sent distinguished; no fabricated delivery
+
+DIRECT RPC NEGATIVE MATRIX (run with S3/S7)
+  Target: every _psv5_* helper + wrappers with A_APP, A_OTHER, A_SUSP, A_ANON
+  Expect: no EXECUTE on helpers; wrappers raise Platform portal access denied / Support access denied /
+          not found without existence oracle for out-of-scope UUIDs where policy requires
+
+================================================================================
+OWNER APPROVAL PHRASE (copy exact — authorizes A + B together)
+================================================================================
+
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6_STAGING_INSTALL_AND_E2E_S1_S7
+  file=docs/platform/sql-candidates/platform_support_core_security_final_closure_v6.sql
+  sha256=7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b
+  env=staging:auedugihkduoaikfusqe
+  e2e=S1,S2,S3,S4,S5,S6,S7
+  email=forbidden
+  production=forbidden
+  hold_v4=7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+  hold_v5=b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+
+Evidence companion (not required to re-approve separately):
+  docs/platform/evidence/AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6_DIFF_PREFLIGHT.text

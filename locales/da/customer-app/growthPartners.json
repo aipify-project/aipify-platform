@@ -984,7 +984,15 @@
       "sendBlocked": "Afsendelse åbner, når sælgerbeskeder er autoriseret for din organisation.",
       "recorded": "Beskeden er registreret. Leveringsstatus forbliver ærlig, indtil e-mail eller push er autoriseret.",
       "noRecipients": "Inviter og aktiver en sælger, før du sender en programbesked.",
-      "selectRecipient": "Vælg en sælger"
+      "selectRecipient": "Vælg en sælger",
+      "inboxLabel": "Indbakke",
+      "sentLabel": "Sendt",
+      "archiveLabel": "Arkiv",
+      "markReadLabel": "Markér som læst",
+      "restoreLabel": "Gendan",
+      "deliveryRecorded": "Registreret",
+      "deliveryDelivered": "Leveret",
+      "deliveryRead": "Læst"
     }
   }
 }

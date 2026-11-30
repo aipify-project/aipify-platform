@@ -1,0 +1,102 @@
+AIPIFY_AGENT_3_SUPPORT_V7_STAGING_READINESS_AND_OPERATIONAL_CLOSURE_V8 — CONSOLIDATED STAGING YES PACK
+PREPARED — DO NOT APPLY / DO NOT RUN S1–S7 WITHOUT EXACT OWNER YES
+helpers=0 · No Production · No email · No Stripe · No auth/MFA · No C28E10B3
+V4 HOLD · V5 HOLD · V6 HOLD · V7 HOLD (immutable) · V8 is the apply candidate
+
+================================================================================
+A) SQL INSTALLATION (Staging only)
+================================================================================
+
+HOLD V4: SHA256 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+HOLD V5: SHA256 b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+HOLD V6: docs/platform/sql-candidates/platform_support_core_security_final_closure_v6.sql
+         SHA256 7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b
+HOLD V7: docs/platform/sql-candidates/platform_support_core_security_final_closure_v7.sql
+         SHA256 3317f80d2dc05777d4b037e503c500147ed1f5fc687ec2fecc4f571bed46aea0
+         HOLD copy: platform_support_core_security_final_closure_v7.HOLD.sql
+         (do not apply V7; V8 supersedes residual defects)
+
+APPLY CANDIDATE:
+  1) docs/platform/sql-candidates/platform_support_core_security_final_closure_v8.sql
+     SHA256: 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+     env: staging:auedugihkduoaikfusqe ONLY
+     Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v8.sql
+     session: SET LOCAL statement_timeout = '120s';
+     postflight: draft_marker PREPARED_ONLY_platform_support_core_security_final_closure_v8;
+                 ACL revoke authenticated on all _psv5_* / _psv8_*;
+                 AFTER INSERT trg_psv8_notify_new_support_ticket present;
+                 create_app_portal_support_request defers notify to trigger;
+                 archive/reconcile/list operator notification RPCs present
+
+Production qbcqoixhrvhnuwphefvw: NOT authorized.
+
+ROLLBACK: restore prior function/trigger bodies; do not DROP populated mapping/idempotency/notification rows;
+          additive diagnostics/operator notification tables retain history unless separate destructive YES.
+
+================================================================================
+B) BOUNDED SYNTHETIC E2E — S1–S7 EXPANDED + V7/V8 DELTAS (Staging only)
+================================================================================
+
+FIXTURE SCOPE (synthetic only — propose exact IDs at apply time; do not create under this pack)
+- Company C_SYN (is_platform=false)
+- Organization/customer membership for A_APP on C_SYN
+- A_ADMIN: platform_admins status=active (super_admin|platform_support)
+- A_SUSP: status≠active OR NULL
+- A_OTHER: unrelated company user
+- A_ANON: anon key
+- Unrelated tenant ticket UUID for not-found (no existence oracle)
+
+Permitted mutations after YES: synthetic ticket create/reply/assign/status/notify/mark-read/archive/reconcile only.
+Forbidden: Production, C28E10B3, real email, Stripe, auth/MFA, destructive cleanup without separate YES.
+
+S1–S7: retain V6/V7 YES matrix (assignment, SHA-256 idempotency, mirror, timeline has_more, status, critical≠high,
+       notifications+locale event_key+mark-read+failure/retry).
+
+V7 ADDITIONS (retained)
+S7b — New ticket notify (now via AFTER INSERT trigger — not create-RPC-only)
+S7c — Archive: archive_platform_support_operator_notification recipient-scoped
+S7d — Reconcile: reconcile_platform_support_notify_diagnostics (+ API POST action=reconcile)
+S3b — Direct RPC negatives on _psv5_*/_psv8_* as A_APP/A_OTHER/A_ANON → no EXECUTE / no disclosure
+
+V8 ADDITIONS
+S7e — Multi-intake notify: insert ticket via APP create AND via channel=web / channel=partner
+      (or equivalent authorized inserters) → exactly one support_new_ticket operator event per insert;
+      create_app_portal_support_request alone must NOT double-fire (trigger owns notify)
+S7f — Reconcile invocation path: authenticated Platform admin POST
+      /api/platform-portal/support-operator-notifications { action: "reconcile", limit }
+      → bounded retry; no duplicate operator events; soft-fail diagnostics retained
+
+================================================================================
+C) SEPARATE EMAIL TRANSPORT TEST (NOT part of SQL apply)
+================================================================================
+
+Prepared only — no provider writes:
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST
+  recipients=<owner-named>
+  event=<support_public_reply|sales_partner.message_received>
+  from=<verified aipify.ai sender — never invent>
+  reply_to=<verified Reply-To or branded verified domain>
+  env=staging
+  production=forbidden
+  real_send=forbidden until exact YES below
+
+Owner phrase for bounded send (separate from SQL):
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named exact addresses>
+  event=<named template/event>
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+
+================================================================================
+OWNER APPROVAL PHRASE (A+B together)
+================================================================================
+
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V8_STAGING_INSTALL_AND_E2E_S1_S7
+  file=docs/platform/sql-candidates/platform_support_core_security_final_closure_v8.sql
+  sha256=31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  env=staging:auedugihkduoaikfusqe
+  e2e=S1,S2,S3,S3b,S4,S5,S6,S7,S7b,S7c,S7d,S7e,S7f
+  email=forbidden
+  production=forbidden
+  hold_v7=3317f80d2dc05777d4b037e503c500147ed1f5fc687ec2fecc4f571bed46aea0
+  superseded_token=YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V7_STAGING_INSTALL_AND_E2E_S1_S7

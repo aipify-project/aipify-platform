@@ -1,0 +1,80 @@
+AIPIFY_AGENT_3_SUPPORT_V6_VERIFICATION_AND_OPERATIONAL_CONTINUATION_V7 — CONSOLIDATED STAGING YES PACK
+PREPARED — DO NOT APPLY / DO NOT RUN S1–S7 WITHOUT EXACT OWNER YES
+helpers=0 · No Production · No email · No Stripe · No auth/MFA · No C28E10B3
+V4 HOLD · V5 HOLD · V6 HOLD (immutable) · V7 is the apply candidate
+
+================================================================================
+A) SQL INSTALLATION (Staging only)
+================================================================================
+
+HOLD V4: SHA256 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+HOLD V5: SHA256 b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+HOLD V6: docs/platform/sql-candidates/platform_support_core_security_final_closure_v6.sql
+         SHA256 7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b
+         (do not apply V6; V7 supersedes residual defects)
+
+APPLY CANDIDATE:
+  1) docs/platform/sql-candidates/platform_support_core_security_final_closure_v7.sql
+     SHA256: 3317f80d2dc05777d4b037e503c500147ed1f5fc687ec2fecc4f571bed46aea0
+     env: staging:auedugihkduoaikfusqe ONLY
+     Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v7.sql
+     session: SET LOCAL statement_timeout = '120s';
+     postflight: draft_marker PREPARED_ONLY_platform_support_core_security_final_closure_v7;
+                 ACL revoke authenticated on all _psv5_*; archive/reconcile/new-ticket present
+
+Production qbcqoixhrvhnuwphefvw: NOT authorized.
+
+ROLLBACK: restore prior function bodies; do not DROP populated mapping/idempotency/notification rows;
+          additive diagnostics/operator notification tables retain history unless separate destructive YES.
+
+================================================================================
+B) BOUNDED SYNTHETIC E2E — S1–S7 EXPANDED + V7 DELTAS (Staging only)
+================================================================================
+
+FIXTURE SCOPE (synthetic only — propose exact IDs at apply time; do not create under this pack)
+- Company C_SYN (is_platform=false)
+- Organization/customer membership for A_APP on C_SYN
+- A_ADMIN: platform_admins status=active (super_admin|platform_support)
+- A_SUSP: status≠active OR NULL
+- A_OTHER: unrelated company user
+- A_ANON: anon key
+- Unrelated tenant ticket UUID for not-found (no existence oracle)
+
+Permitted mutations after YES: synthetic ticket create/reply/assign/status/notify/mark-read/archive/reconcile only.
+Forbidden: Production, C28E10B3, real email, Stripe, auth/MFA, destructive cleanup without separate YES.
+
+S1–S7: retain V6 YES matrix (assignment, SHA-256 idempotency, mirror, timeline has_more, status, critical≠high,
+       notifications+locale event_key+mark-read+failure/retry).
+
+V7 ADDITIONS
+S7b — New ticket notify: create_app_portal_support_request → support_new_ticket operator events;
+      A_SUSP excluded; deep link /platform/support?ticket=…
+S7c — Archive: archive_platform_support_operator_notification recipient-scoped; unread drops;
+      cross-recipient archive → not_found
+S7d — Reconcile: inject notify soft-fail diagnostic → reconcile_platform_support_notify_diagnostics;
+      no duplicate operator events on retry; presence channel skipped with evidence (not silent loss)
+S3b — Direct RPC negatives on _psv5_* as A_APP/A_OTHER/A_ANON → no EXECUTE / no disclosure
+
+================================================================================
+C) SEPARATE EMAIL TRANSPORT TEST (NOT part of SQL apply)
+================================================================================
+
+Prepared only — no provider writes:
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST
+  recipients=<owner-named>
+  event=<support_public_reply|sales_partner.message_received>
+  env=staging
+  production=forbidden
+
+================================================================================
+OWNER APPROVAL PHRASE (A+B together)
+================================================================================
+
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V7_STAGING_INSTALL_AND_E2E_S1_S7
+  file=docs/platform/sql-candidates/platform_support_core_security_final_closure_v7.sql
+  sha256=3317f80d2dc05777d4b037e503c500147ed1f5fc687ec2fecc4f571bed46aea0
+  env=staging:auedugihkduoaikfusqe
+  e2e=S1,S2,S3,S3b,S4,S5,S6,S7,S7b,S7c,S7d
+  email=forbidden
+  production=forbidden
+  hold_v6=7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b

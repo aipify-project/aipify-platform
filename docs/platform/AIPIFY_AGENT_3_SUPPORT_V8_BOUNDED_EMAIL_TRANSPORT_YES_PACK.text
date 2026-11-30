@@ -1,0 +1,39 @@
+AIPIFY_AGENT_3_SUPPORT_V8 — BOUNDED EMAIL TRANSPORT TEST YES PACK
+PREPARED ONLY — NO PROVIDER WRITES / NO REAL SEND WITHOUT EXACT OWNER YES
+helpers=0 · Staging only · Production forbidden · No Stripe · No auth/MFA
+
+PURPOSE
+Prove verified From + Reply-To + one bounded delivery for Support public reply OR
+Sales Partner merchant message notification — separately from Core SQL apply.
+
+PRECONDITIONS (must be true before YES)
+- Verified sending domain on owned Aipify identity (primary aipify.ai) — never aipify.com
+- Reply-To is either same verified domain or owner-approved branded verified domain
+- Recipients are owner-named exact addresses (no customer production mailboxes)
+- Template/event exists and is merchant-safe (no Academy/exam in paid merchant path)
+- Preview uses labeled sample values — no raw {{variables}} / no English-leak in no/sv/da/pl/uk
+- SALES_PARTNER_EMAIL_STAGING_SEND_ACTIVATED / equivalent remains false until this YES
+
+SCOPE AFTER YES
+- env=staging:auedugihkduoaikfusqe
+- one event: support_public_reply OR sales_partner.message_received (owner picks one)
+- recipients=<owner-named>
+- max 1 accepted transport attempt; record provider message id / acceptance evidence
+- no Production, no C28E10B3, no bulk, no marketing blast
+
+FORBIDDEN WITHOUT SEPARATE YES
+- Production send
+- Changing DNS / provider domain records beyond already-verified path
+- Enabling global send flags permanently
+- Using support@aipify.ai as From if not the verified operator-approved sender for that test
+
+OWNER APPROVAL PHRASE
+
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named exact addresses>
+  event=<support_public_reply|sales_partner.message_received>
+  from=<verified sender>
+  reply_to=<verified reply-to>
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  max_attempts=1

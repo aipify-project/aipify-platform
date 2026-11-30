@@ -1,0 +1,50 @@
+AIPIFY_AGENT_3_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V6 — DIFF / PREFLIGHT / ACL EVIDENCE
+Read-only Core inspection. No SQL applied.
+
+HOLD V4
+path: docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+SHA256: 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad (verified)
+
+HOLD V5 (not approved)
+path: docs/platform/sql-candidates/platform_support_core_sql_correction_v5.sql
+HOLD copy: docs/platform/sql-candidates/platform_support_core_sql_correction_v5.HOLD.sql
+SHA256: b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c (verified)
+
+V6 CANDIDATE
+path: docs/platform/sql-candidates/platform_support_core_security_final_closure_v6.sql
+SHA256: 7eb2c2097a764000b987517891744868f8fe8768ea113cd818b58cc5f14a900b
+
+ENVIRONMENTS (read-only)
+Staging: auedugihkduoaikfusqe
+Production: qbcqoixhrvhnuwphefvw
+
+PREFLIGHT NOTES (carry forward from V5 read-only; re-verify before apply)
+assigned_support_owner_id FK today: REFERENCES users(id) ON DELETE SET NULL (until V6 apply)
+orphan_vs_auth expected 0 / 0 — refuse apply if orphans appear
+platform_admins key column: auth_user_id; status present Staging+Production
+V5 ACL defect: granted authenticated EXECUTE on _psv5_* helpers — V6 revokes
+
+V5 → V6 CORRECTION DIFF (functional)
+1. ACL: revoke public/anon/authenticated EXECUTE on all _psv5_* internals; wrappers only
+2. Active admin: pa.status = 'active' (NULL denies); reconcile _ppsf258_require_platform_access
+3. can_reply: fail-closed IS TRUE semantics; NULL context never authorizes
+4. Timeline: _psv5_support_timeline_page(p_ticket_id uuid…) loads authoritative row after auth;
+   returns entries + has_more + next_cursor from limit+1; prefixed sort_key
+5. Idempotency: SHA-256 payload_hash (customer + admin); key length 8..128; admin conflict
+6. Notify: validate message↔ticket; event_key metadata; soft-fail diagnostics table;
+   mark-read + unread count RPCs; suspended admins excluded
+7. Locale: preferred_locale with nb/nn→no; UI registry via event_key (support-notification-copy)
+8. Retain V5: mirror column, critical≠high, status transitions, creator membership fail-closed
+
+ORDINARY CODE (LIVE UI #725 preserved; additive only)
+- isCriticalPriority: critical|urgent only (high excluded)
+- timeline_page passthrough + /timeline API + Load older UI
+- presentSupportNotificationCopy prefers metadata.event_key; ES locale copy added
+- i18n loadOlder/loadingOlder: en/no/sv/da/pl/uk
+
+LOCAL TESTS
+npx tsx lib/platform-portal/support-center/core-sql-security-final-closure-v6.contract.test.ts
+npx tsx lib/platform-portal/support-center/support-center.test.ts
+
+SQL APPLY STATUS: NOT APPLIED (HOLD pending Staging YES)
+COMPLETE: false until Staging install + S1–S7 proof

@@ -53,8 +53,9 @@ const UNAVAILABLE: SupportKpiState = { state: "unavailable" };
 
 export function isCriticalPriority(priority: string): boolean {
   const p = priority.toLowerCase();
-  // Core check allows low|medium|high|urgent — treat high as critical attention.
-  return p === "critical" || p === "urgent" || p === "high";
+  // Agreed Core/UI policy: critical KPI = critical|urgent only.
+  // High is a separate attention class — never silently counted as critical.
+  return p === "critical" || p === "urgent";
 }
 
 /**
@@ -176,10 +177,16 @@ export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
       kind = "internal_note";
     } else if (direction === "inbound" || eventType === "inbound_message") {
       kind = "customer_message";
-    } else if (direction === "outbound" || eventType === "external_reply_draft" || eventType === "public_reply_sent") {
-      // inbox_persisted is a successful customer-visible reply (email may still be off).
+    } else if (
+      direction === "outbound" ||
+      eventType === "external_reply_draft" ||
+      eventType === "public_reply_sent"
+    ) {
+      // Draft/blocked stay drafts; delivered inbox replies are customer-visible replies.
       kind =
-        delivery === "blocked_unconfigured" || delivery === "draft"
+        eventType === "external_reply_draft" ||
+        delivery === "blocked_unconfigured" ||
+        delivery === "draft"
           ? "reply_draft"
           : "reply";
     }
@@ -192,6 +199,46 @@ export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
     });
   });
   return entries;
+}
+
+export type SupportTimelinePageMeta = {
+  hasMore: boolean;
+  nextBefore: string | null;
+  nextBeforeId: string | null;
+  limit: number;
+};
+
+/** Parse Core `timeline_page` / timeline RPC `page` cursor metadata. */
+export function parseSupportTimelinePage(raw: unknown): SupportTimelinePageMeta {
+  const empty: SupportTimelinePageMeta = {
+    hasMore: false,
+    nextBefore: null,
+    nextBeforeId: null,
+    limit: 100,
+  };
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return empty;
+  const page = raw as Record<string, unknown>;
+  const cursor =
+    page.next_cursor && typeof page.next_cursor === "object" && !Array.isArray(page.next_cursor)
+      ? (page.next_cursor as Record<string, unknown>)
+      : null;
+  const limit = typeof page.limit === "number" && page.limit > 0 ? page.limit : 100;
+  return {
+    hasMore: page.has_more === true,
+    nextBefore:
+      typeof cursor?.before === "string"
+        ? cursor.before
+        : typeof page.before === "string"
+          ? page.before
+          : null,
+    nextBeforeId:
+      typeof cursor?.before_id === "string"
+        ? cursor.before_id
+        : typeof page.before_id === "string"
+          ? page.before_id
+          : null,
+    limit,
+  };
 }
 
 /** Full ticket text from a detail payload (falls back to the list preview). */
