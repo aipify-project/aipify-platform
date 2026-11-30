@@ -126,6 +126,24 @@ assert.equal(
   true,
 );
 
+const executionError = readyContext({
+  state: "database_execution_error",
+  workspace_name: null,
+  licensed_to: null,
+  plan_name: null,
+  has_customer: false,
+  has_organization_membership: false,
+});
+assert.equal(isTransientOrganizationContext(executionError), true);
+assert.equal(
+  resolveSidebarPhaseAfterFetch({
+    fetchResult: { ok: true, context: executionError },
+    context: executionError,
+    profileFallback: null,
+  }),
+  "transient_error",
+);
+
 const profileOnlyDisplay = resolveSidebarOrganizationDisplay({
   phase: "ready",
   context: null,

@@ -32,7 +32,7 @@ import { getPlatformAccessProfile } from "@/lib/portals/separation";
 import { buildPwaInstallLabels } from "@/lib/pwa/labels";
 import { createClient } from "@/lib/supabase/server";
 import { resolveAppLayoutBranch } from "@/lib/tenant/resolve-app-layout-branch";
-import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import AnalyticsConsentProvider from "@/components/analytics/AnalyticsConsentProvider";
 import { AppLivePresenceProducer } from "@/components/app/live-presence/AppLivePresenceProducer";
 import { buildAnalyticsConsentLabels } from "@/lib/product-analytics/consent";
@@ -115,15 +115,18 @@ export default async function AppLayout({
   }
 
   const supabase = await createClient();
-  const [{ data: orgContextRaw }, platformAccess] = await Promise.all([
-    supabase.rpc("get_app_organization_context"),
+  const [{ context: orgContext }, platformAccess] = await Promise.all([
+    getRequestAppOrganizationContext(),
     getPlatformAccessProfile(supabase),
   ]);
-  const orgContext = parseAppOrganizationContext(orgContextRaw);
   const layoutBranch = resolveAppLayoutBranch({
     state: orgContext.state,
     hasPlatformAccess: platformAccess.isPlatformAdmin,
   });
+  const serverWorkspaceName =
+    orgContext.state === "ready"
+      ? orgContext.workspace_name?.trim() || orgContext.licensed_to?.trim() || null
+      : null;
 
   if (layoutBranch === "platform") {
     redirect("/platform");
@@ -143,20 +146,37 @@ export default async function AppLayout({
   };
 
   if (layoutBranch === "shell") {
-    try {
-      // Core is the sole authority for which capability ids may appear in Customer APP nav.
-      // Dynamic navigation may only contribute suspension notices — never menu items.
-      const [capabilityBundle, accessSnapshot, activationGates, featureAccessRaw, dynamicRaw] =
-        await Promise.all([
-          loadAppMenuCapabilityBundle(supabase),
-          loadRequestAccessControlPlaneSnapshot(),
-          getOrganizationBusinessPackActivationGates(supabase).catch(() => ({ found: false as const })),
-          supabase.rpc("get_app_portal_feature_access", { p_feature: "business_packs" }),
-          getDynamicAppNavigation(supabase).catch(() => null),
-        ]);
+    // Isolate secondary reads: one failed helper must not wipe an already-resolved capability nav.
+    const [capabilityResult, accessResult, activationResult, featureAccessResult, dynamicResult] =
+      await Promise.allSettled([
+        loadAppMenuCapabilityBundle(supabase),
+        loadRequestAccessControlPlaneSnapshot(),
+        getOrganizationBusinessPackActivationGates(supabase),
+        supabase.rpc("get_app_portal_feature_access", { p_feature: "business_packs" }),
+        getDynamicAppNavigation(supabase),
+      ]);
 
-      // Cookie is preference only — server control plane authorizes product contexts.
+    const capabilityBundle =
+      capabilityResult.status === "fulfilled"
+        ? capabilityResult.value
+        : buildFailClosedAppMenuCapabilityBundle({
+            organizationId: orgContext.organization_id,
+            userId: null,
+            role: orgContext.organization_role ?? orgContext.user_role,
+          });
+    const accessSnapshot =
+      accessResult.status === "fulfilled" ? accessResult.value : null;
+    const activationGates =
+      activationResult.status === "fulfilled"
+        ? activationResult.value
+        : ({ found: false as const });
+    const featureAccessRaw =
+      featureAccessResult.status === "fulfilled" ? featureAccessResult.value : null;
+    const dynamicRaw = dynamicResult.status === "fulfilled" ? dynamicResult.value : null;
+
+    try {
       if (
+        accessSnapshot &&
         (isKompisBedriftProductPath(requestPathname) ||
           isKompisBedriftInternalKnowledgePath(requestPathname)) &&
         !isModuleUsableInSnapshot(accessSnapshot, "kompis_bedrift")
@@ -165,20 +185,25 @@ export default async function AppLayout({
       }
 
       const fromCapabilities = availableProductsFromBundle(capabilityBundle);
-      const authz = authorizeProductContext({
-        snapshot: accessSnapshot,
-        pathname: requestPathname,
-        cookieValue: productCookie,
-      });
-      if (authz.pathDenied && isKompisWebOperationalPath(requestPathname)) {
-        redirect("/app");
+      if (accessSnapshot) {
+        const authz = authorizeProductContext({
+          snapshot: accessSnapshot,
+          pathname: requestPathname,
+          cookieValue: productCookie,
+        });
+        if (authz.pathDenied && isKompisWebOperationalPath(requestPathname)) {
+          redirect("/app");
+        }
+        availableProducts = authz.availableProducts.filter((id) => fromCapabilities.includes(id));
+        activeProduct =
+          authz.activeProduct && availableProducts.includes(authz.activeProduct)
+            ? authz.activeProduct
+            : availableProducts[0] ?? null;
+      } else {
+        availableProducts = fromCapabilities;
+        activeProduct = availableProducts[0] ?? null;
       }
-      // Intersect control-plane authorization with capability-visible products (fail closed).
-      availableProducts = authz.availableProducts.filter((id) => fromCapabilities.includes(id));
-      activeProduct =
-        authz.activeProduct && availableProducts.includes(authz.activeProduct)
-          ? authz.activeProduct
-          : availableProducts[0] ?? null;
+
       const presented = presentAppNavFromCapabilities(capabilityBundle, t, {
         activeProduct,
       });
@@ -191,12 +216,13 @@ export default async function AppLayout({
       showActivationBanner =
         activationGates.found === true &&
         (activationGates.items?.some((item) =>
-          ["pending_activation", "validating"].includes(item.activation_status)
+          ["pending_activation", "validating"].includes(item.activation_status),
         ) ?? false);
 
-      const featureAccess = featureAccessRaw.error
-        ? null
-        : parseAppPortalFeatureAccess(featureAccessRaw.data);
+      const featureAccess =
+        featureAccessRaw && !featureAccessRaw.error
+          ? parseAppPortalFeatureAccess(featureAccessRaw.data)
+          : null;
       if (featureAccess?.upgrade_required) {
         navGroups = applyBusinessPackSettingsNavLock(navGroups);
         navConfig = navConfig.map((item) =>
@@ -206,7 +232,7 @@ export default async function AppLayout({
                 locked: true,
                 accessHint: t("customerApp.portalStructure.businessPackSettings.navRequiresUpgrade"),
               }
-            : item
+            : item,
         );
       }
 
@@ -224,11 +250,10 @@ export default async function AppLayout({
       ) {
         redirect("/app");
       }
-      // Fail closed — never restore mega-nav or unfiltered dynamic payloads.
       const closedBundle = buildFailClosedAppMenuCapabilityBundle({
-        organizationId: null,
+        organizationId: orgContext.organization_id,
         userId: null,
-        role: null,
+        role: orgContext.organization_role ?? orgContext.user_role,
       });
       availableProducts = availableProductsFromBundle(closedBundle);
       activeProduct = availableProducts[0] ?? null;
@@ -262,6 +287,7 @@ export default async function AppLayout({
           notificationsLabel={t("shell.topbar.notifications")}
           profileFallbackName={t("shell.topbar.profileFallback")}
           companyFallbackName={t("shell.topbar.companyFallback")}
+          companyNameOverride={serverWorkspaceName ?? undefined}
           signOutLabel={t("shell.signOut")}
           roleLabels={{
             owner: t("shell.roles.owner"),

@@ -76,7 +76,14 @@ export function hasStableCustomerOrganizationContext(context: AppOrganizationCon
   if (context.state === "ready") {
     return context.has_customer === true || context.has_organization_membership === true;
   }
-  return isTransientOrganizationContext(context);
+  // Transient Core failures are not stable identity/license truth.
+  if (context.state === "database_execution_error") {
+    return false;
+  }
+  return (
+    isTransientOrganizationContext(context) &&
+    (context.has_customer === true || context.has_organization_membership === true)
+  );
 }
 
 export function resolveProfileOrganizationFallback(

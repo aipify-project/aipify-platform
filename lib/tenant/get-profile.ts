@@ -53,16 +53,16 @@ export async function getDashboardProfile(
     return null;
   }
 
-  const { data: orgContextRaw, error: orgContextError } = await supabase.rpc(
-    "get_app_organization_context"
-  );
+  const [{ data: orgContextRaw, error: orgContextError }, companyResult] = await Promise.all([
+    supabase.rpc("get_app_organization_context"),
+    supabase
+      .from("companies")
+      .select("id, name, slug, is_platform, created_at")
+      .eq("id", appUser.company_id)
+      .maybeSingle(),
+  ]);
 
-  const { data: company, error: companyError } = await supabase
-    .from("companies")
-    .select("id, name, slug, is_platform, created_at")
-    .eq("id", appUser.company_id)
-    .maybeSingle();
-
+  const { data: company, error: companyError } = companyResult;
   if (companyError || !company) {
     return null;
   }
