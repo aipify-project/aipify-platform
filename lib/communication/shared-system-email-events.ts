@@ -19,6 +19,11 @@
  */
 
 import { AIPIFY_PRODUCT_ATTRIBUTION_UTM } from "@/lib/aipify-product-attribution/constants";
+import {
+  marketingEmailFooterEligibility,
+  transactionalEmailFooterEligibility,
+  type EmailFooterEligibility,
+} from "@/lib/aipify-product-attribution/email-system-footer";
 
 export const SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = false as const;
 
@@ -48,6 +53,8 @@ export type SharedSystemEmailEventDraft = {
   idempotencyKey: string;
   tracking: {
     footerPath: "/product-of-aipify";
+    /** Canonical recruitment track when marketing CTA is eligible. */
+    recruitTrackPath: "/r/email-salepartner";
     utm: {
       utm_source: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.source;
       utm_medium: typeof AIPIFY_PRODUCT_ATTRIBUTION_UTM.medium;
@@ -56,8 +63,28 @@ export type SharedSystemEmailEventDraft = {
       utm_content: SharedSystemEmailEvent;
     };
   };
+  /** Promotional CTA gate — support/VoC default neutral. */
+  footerEligibility: EmailFooterEligibility;
   deliveryAllowed: false;
 };
+
+/** Support + VoC replies are mandatory correspondence — neutral attribution only. */
+const NEUTRAL_FOOTER_EVENTS: ReadonlySet<SharedSystemEmailEvent> = new Set([
+  "support_public_reply",
+  "support_customer_reply",
+  "support_new_request",
+  "feedback_admin_reply",
+]);
+
+export function footerEligibilityForSharedEvent(
+  event: SharedSystemEmailEvent,
+  marketingPermission = false,
+): EmailFooterEligibility {
+  if (NEUTRAL_FOOTER_EVENTS.has(event)) {
+    return transactionalEmailFooterEligibility();
+  }
+  return marketingEmailFooterEligibility(marketingPermission);
+}
 
 export function isSharedSystemEmailEvent(value: unknown): value is SharedSystemEmailEvent {
   return (
@@ -73,6 +100,8 @@ export function prepareSharedSystemEmailEvent(input: {
   recipientRef: string;
   /** Opaque correlation id (e.g. message/announcement id). Never an email or name. */
   correlationId: string;
+  /** Lawful marketing permission for promotional footer CTA — never invent consent. */
+  marketingPermission?: boolean;
 }): SharedSystemEmailEventDraft {
   const tenantBrandKey = input.tenantBrandKey.trim() || "tenant";
   const recipientRef = input.recipientRef.trim();
@@ -84,6 +113,7 @@ export function prepareSharedSystemEmailEvent(input: {
     idempotencyKey: `shared-system-email:${input.event}:${input.correlationId}:${recipientRef}`,
     tracking: {
       footerPath: "/product-of-aipify",
+      recruitTrackPath: "/r/email-salepartner",
       utm: {
         utm_source: AIPIFY_PRODUCT_ATTRIBUTION_UTM.source,
         utm_medium: AIPIFY_PRODUCT_ATTRIBUTION_UTM.medium,
@@ -91,6 +121,10 @@ export function prepareSharedSystemEmailEvent(input: {
         utm_content: input.event,
       },
     },
+    footerEligibility: footerEligibilityForSharedEvent(
+      input.event,
+      input.marketingPermission === true,
+    ),
     deliveryAllowed: false,
   };
 }

@@ -36,6 +36,7 @@ for (const event of SHARED_SYSTEM_EMAIL_EVENTS) {
   assert.equal(draft.tenantBrandKey, "tenant");
   assert.equal(draft.recipientRef, "ref-1");
   assert.equal(draft.tracking.footerPath, "/product-of-aipify");
+  assert.equal(draft.tracking.recruitTrackPath, "/r/email-salepartner");
   assert.deepEqual(draft.tracking.utm, {
     utm_source: "aipify_product",
     utm_medium: "email",
@@ -43,6 +44,7 @@ for (const event of SHARED_SYSTEM_EMAIL_EVENTS) {
     utm_content: event,
   });
   assert.equal(draft.idempotencyKey, `shared-system-email:${event}:corr-1:ref-1`);
+  assert.equal(draft.footerEligibility.marketingEligible, false);
   // No PII in UTM: fixed attribution + event key only.
   assert.deepEqual(Object.keys(draft.tracking.utm), [
     "utm_source",
@@ -52,5 +54,26 @@ for (const event of SHARED_SYSTEM_EMAIL_EVENTS) {
   ]);
   assert.doesNotMatch(JSON.stringify(draft.tracking), /@|ref-1|corr-1/);
 }
+
+const sellerMarketing = prepareSharedSystemEmailEvent({
+  event: "seller_message_received",
+  locale: "en",
+  tenantBrandKey: "tenant",
+  recipientRef: "opaque",
+  correlationId: "c2",
+  marketingPermission: true,
+});
+assert.equal(sellerMarketing.footerEligibility.marketingEligible, true);
+
+const supportNeutral = prepareSharedSystemEmailEvent({
+  event: "support_public_reply",
+  locale: "en",
+  tenantBrandKey: "tenant",
+  recipientRef: "opaque",
+  correlationId: "c3",
+  marketingPermission: true,
+});
+assert.equal(supportNeutral.footerEligibility.marketingEligible, false);
+assert.equal(supportNeutral.footerEligibility.exclusionReason, "transactional_required");
 
 console.log("shared-system-email-events.test.ts: ok");

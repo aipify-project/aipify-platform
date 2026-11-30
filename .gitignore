@@ -51,3 +51,4 @@ apps/command-center/node_modules
 apps/command-center/dist
 apps/command-center/src-tauri/target
 .tmp/
+.tmp-tsx/

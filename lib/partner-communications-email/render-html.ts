@@ -1,3 +1,9 @@
+import {
+  marketingEmailFooterEligibility,
+  renderAipifySystemEmailFooter,
+  transactionalEmailFooterEligibility,
+} from "@/lib/aipify-product-attribution/email-system-footer";
+
 export type PartnerEmailRenderInput = {
   subject: string;
   title: string;
@@ -9,6 +15,13 @@ export type PartnerEmailRenderInput = {
   senderName?: string;
   preferencesUrl?: string;
   logoUrl?: string;
+  /** Recipient communication locale for shared footer copy. */
+  locale?: string;
+  /**
+   * Growth Partner recruitment CTA — only when marketing eligibility is confirmed.
+   * Default false (neutral attribution).
+   */
+  marketingEligible?: boolean;
 };
 
 const DEFAULT_LOGO = "https://aipify.ai/brand/aipify-symbol.png";
@@ -19,6 +32,14 @@ export function renderPartnerEmailHtml(input: PartnerEmailRenderInput): string {
   const ctaHref = input.ctaUrl.startsWith("http") ? input.ctaUrl : `${appOrigin}${input.ctaUrl}`;
   const prefsHref = input.preferencesUrl ?? `${appOrigin}/partner/communications`;
   const sender = input.senderName ?? "Aipify Group AS";
+  const systemFooter = renderAipifySystemEmailFooter({
+    locale: input.locale ?? "en",
+    eligibility: input.marketingEligible
+      ? marketingEmailFooterEligibility(true)
+      : transactionalEmailFooterEligibility(),
+    module: "partners",
+    contentKey: "partner_communications",
+  });
 
   const detailsBlock = input.details?.trim()
     ? `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:24px 0;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
@@ -27,7 +48,7 @@ export function renderPartnerEmailHtml(input: PartnerEmailRenderInput): string {
     : "";
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${escapeHtml(input.locale ?? "en")}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -61,9 +82,8 @@ export function renderPartnerEmailHtml(input: PartnerEmailRenderInput): string {
           </tr>
           <tr>
             <td align="center" style="padding:28px 12px 8px;font-size:13px;line-height:1.6;color:#64748b;">
-              <p style="margin:0 0 4px;font-weight:600;color:#475569;">Aipify Group AS</p>
-              <p style="margin:0 0 12px;">Bergen. Norway. For the world.</p>
               <p style="margin:0;"><a href="${prefsHref}" style="color:#4338ca;text-decoration:none;">Partner communication preferences</a></p>
+              ${systemFooter.html}
             </td>
           </tr>
         </table>
@@ -129,6 +149,14 @@ function formatBody(body: string): string {
 }
 
 export function renderPartnerEmailPlainText(input: PartnerEmailRenderInput): string {
+  const systemFooter = renderAipifySystemEmailFooter({
+    locale: input.locale ?? "en",
+    eligibility: input.marketingEligible
+      ? marketingEmailFooterEligibility(true)
+      : transactionalEmailFooterEligibility(),
+    module: "partners",
+    contentKey: "partner_communications",
+  });
   const lines = [
     input.title,
     "",
@@ -139,8 +167,7 @@ export function renderPartnerEmailPlainText(input: PartnerEmailRenderInput): str
     "",
     `${input.ctaLabel}: ${input.ctaUrl}`,
     "",
-    "Aipify Group AS",
-    "Bergen. Norway. For the world.",
+    systemFooter.plainText.trim(),
   ];
   return lines.filter((line, index, arr) => !(line === "" && arr[index - 1] === "")).join("\n");
 }
