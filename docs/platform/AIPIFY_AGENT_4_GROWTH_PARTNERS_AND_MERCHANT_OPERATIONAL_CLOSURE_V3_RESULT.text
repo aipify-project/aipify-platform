@@ -1,0 +1,90 @@
+AIPIFY_AGENT_4_GROWTH_PARTNERS_AND_MERCHANT_OPERATIONAL_CLOSURE_V3_RESULT
+Agent 4 | 2026-11-30 | helpers=0 | COMPLETE=false
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- Repo: aipify-project/aipify-platform
+- Worktree: /Users/veltrix/Development/wt-agent4-gp-merchant-closure-v3-20261130
+- Branch: agent4/gp-merchant-closure-v3-20261130
+- Base: origin/main (includes #713 fix 9af063492)
+- Production aliases (pre-flight):
+  - app.aipify.ai → dpl_GF1UsefGH1U8CmgbRkaspo1ki1Gt READY · SHA 23b4a8b59… (#738)
+  - aipify.ai → dpl_FhFEW6qrxd8Fi6bcmc3LfhgEbPkW READY · same SHA
+  - 9af063492 (#713) in Production ancestry: YES (no old-deploy ownership required)
+- Master AIPIFY_PLATFORM_GROWTH_PARTNERS_OPERATIONAL_COMPLETION_MASTER_V1:
+  MISSING from repo docs/platform and Downloads — reported explicitly; V3 + V2 appendix used as scope.
+- Agent 2 V8 RESULT (Downloads): CODE design LIVE pending; merchant writers still gated; VISUAL_QA_BLOCKED.
+- Authenticated owner speed / browser: E2E_BLOCKED / VISUAL_QA_BLOCKED (no owner session; no Production load test).
+
+────────────────────────────────────────
+REQUIREMENT MATRIX (summary)
+────────────────────────────────────────
+PL-SP01 Top 5 active sellers
+  Route: /platform/sellers
+  Source: seller-ranking.ts topActiveSellers; OverviewRanking; locales
+  Before: title “Top 5 sellers”; default metric clicks; suspended could rank (#1 with historical clicks)
+  After: “Topp 5 aktive selgere” (all core locales); default qualifiedSales; only approved/active/certified/in_academy with metric>0; country flag emoji; no zero-padding
+  Test: seller-ranking.test.ts topActiveSellers
+  Status: CODE_READY (pending merge/LIVE)
+  Dep: owner visual confirm on Platform
+
+PL-SP02 Remove duplicate Finn selger
+  Before: standalone Card searchSellers + ranking search
+  After: duplicate overview search removed; ranking search titled “Søk etter selgere”; partners tab keeps status+search
+  Status: CODE_READY
+
+PL-SP03 Krever oppfølging tiles
+  Before: three text links
+  After: three whole-card tiles (amber applications / green settlements / purple messages) with icon+text+arrow; counts from Core; messages via unread-count RPC (— when unavailable, never fake 0)
+  Status: CODE_READY
+  Dep: unread RPC readiness in env
+
+PL-SP04 Historikk localization
+  Root cause: drawer.activityLabels.* keys missing → humanizeTranslationKey → English Title Case / “Activity Unknown”
+  After: activityLabels sourced from platform.sellers.live.auditActions.* (NO already: Partnerstatus endret / Partnersøknad registrert); activityUnknown localized; OPS audit keys included
+  Status: CODE_READY
+  Remaining: any Core action keys outside OPS_AUDIT_ACTION_KEYS still use honest unknown fallback
+
+PL-SP05 Design family
+  Applied purple/amber/green accents on follow-up tiles; compact icon+text; Platform shell unchanged
+  Status: CODE_READY · VISUAL_QA_BLOCKED
+
+G1 Suspended category
+  Partners default filter “all” excludes suspended; explicit Suspended option retained
+  Status: CODE_READY
+
+G2–G4 / M01–M07 merchant writers
+  Status: OPEN / BLOCKED on Core YES
+  Evidence: RECRUITMENT_LANDING_WRITES_ACTIVATED false; recruitment POST returns notice recruitment_writer_not_activated / recruitment_core_writer_pending
+  Agent 2 V8: commission/store UI present; writers not activated
+  Separate YES PACK prepared — no SQL executed under this order
+
+#713 render fix
+  Status: LIVE in ancestry — not re-done
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+npx tsx lib/certified-sales-partner/seller-ranking.test.ts → 8 pass
+
+────────────────────────────────────────
+DEPLOY / PR
+────────────────────────────────────────
+(filled after merge)
+
+────────────────────────────────────────
+STATUS FLAGS
+────────────────────────────────────────
+CODE_READY: yes (P1 + G1 subset)
+INTEGRATION_READY: no (merchant writers)
+LIVE: pending this PR
+OPERATIONAL: no
+E2E_VERIFIED: no
+COMPLETE: false
+
+NEXT EXECUTABLE STEP
+1) Merge ordinary P1 code when gates green → verify Production aliases include merge ancestry
+2) Owner Platform QA: /platform/sellers overview Top 5 + follow-up + partner Historikk locale
+3) Owner review Staging YES PACK → exact YES before Core writer SQL
+4) Continue M01–M07 / G2–G4 after writers activated

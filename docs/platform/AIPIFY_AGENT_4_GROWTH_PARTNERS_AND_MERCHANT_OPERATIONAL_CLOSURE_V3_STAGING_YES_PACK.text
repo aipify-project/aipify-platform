@@ -1,0 +1,70 @@
+AIPIFY_AGENT_4_GROWTH_PARTNERS_AND_MERCHANT_OPERATIONAL_CLOSURE_V3_STAGING_YES_PACK
+Agent 4 | 2026-11-30 | helpers=0
+Target: Staging ONLY (auedugihkduoaikfusqe) until exact owner YES.
+Production: FORBIDDEN under this pack.
+No emails · no Stripe · no secrets · no Production writes · no load test.
+
+────────────────────────────────────────
+PURPOSE
+────────────────────────────────────────
+Activate merchant Sales Partner operational writers (M01–M07 / G2–G4)
+that currently fail-closed behind RECRUITMENT_LANDING_WRITES_ACTIVATED and
+Core recruitment_core_writer_pending / recruitment_writer_not_activated.
+
+This pack does NOT include Growth Partners master completion SQL
+(AIPIFY_PLATFORM_GROWTH_PARTNERS_OPERATIONAL_COMPLETION_MASTER_V1 missing).
+
+────────────────────────────────────────
+WHY WRITERS ARE BLOCKED TODAY
+────────────────────────────────────────
+Code path (APP):
+- app/api/app-portal/sales-partner/recruitment/* returns notice when
+  RECRUITMENT_LANDING_WRITES_ACTIVATED !== true
+- Agent 2 V8: Core writer RPCs not activated for merchant journey
+
+Observed fail-closed notices:
+- recruitment_writer_not_activated
+- recruitment_core_writer_pending
+
+────────────────────────────────────────
+CANDIDATE ACTIONS (owner must YES each)
+────────────────────────────────────────
+Y1. Confirm Staging project auedugihkduoaikfusqe is the only apply target.
+Y2. Confirm merchant Sales Partner ≠ Growth Partners (Platform sellers).
+Y3. Enable RECRUITMENT_LANDING_WRITES_ACTIVATED=true on Staging APP env only
+    (Vercel Staging / preview for app.aipify.ai Staging host — not Production).
+Y4. Apply Staging-only Core SQL that activates recruitment / CSP merchant writers
+    (exact migration filenames to be attached by Core owner from pending queue —
+     Agent 4 did NOT invent or apply SQL under this order).
+Y5. Smoke M01–M07 on Staging with owner session:
+    M01 open Sales Partner from licensed APP
+    M02 open recruitment landing settings
+    M03 save branding (writer)
+    M04 save rules (writer)
+    M05 save commission (writer)
+    M06 save tracking (writer)
+    M07 open seller ledger / conversion path
+Y6. Only after Staging green: separate Production YES pack (not this document).
+
+────────────────────────────────────────
+EXPLICIT NON-ACTIONS
+────────────────────────────────────────
+- Do not run SQL without exact owner YES naming this pack + Staging.
+- Do not set Production env RECRUITMENT_LANDING_WRITES_ACTIVATED.
+- Do not send partner emails or touch Stripe.
+- Do not invent Core RPC bodies in this pack.
+- Do not treat P1 Platform UI PR as writer activation.
+
+────────────────────────────────────────
+OWNER REPLY TEMPLATE
+────────────────────────────────────────
+YES Staging merchant writers:
+  pack = AIPIFY_AGENT_4_GROWTH_PARTNERS_AND_MERCHANT_OPERATIONAL_CLOSURE_V3_STAGING_YES_PACK
+  target = auedugihkduoaikfusqe
+  allow = Y3 env + Y4 Core SQL (list filenames) + Y5 smoke
+  production = NO
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+Prepared only. EXECUTED=false. COMPLETE=false.

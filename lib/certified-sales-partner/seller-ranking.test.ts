@@ -3,9 +3,12 @@ import test from "node:test";
 import {
   availableSellerCountries,
   availableSellerStatuses,
+  countryFlagEmoji,
   filterSellerRanking,
+  isActiveLeaderboardStatus,
   parseSellerRanking,
   sortSellerRanking,
+  topActiveSellers,
   topSellers,
   type SellerRankRow,
 } from "./seller-ranking";
@@ -22,11 +25,18 @@ const row = (over: Partial<SellerRankRow> & { partnerId: string }): SellerRankRo
 });
 
 const ROWS: SellerRankRow[] = [
-  row({ partnerId: "aaaa1111-0000-0000-0000-000000000001", displayName: "Beta", country: "NO", clicks: 10 }),
-  row({ partnerId: "bbbb2222-0000-0000-0000-000000000002", displayName: "Alfa", country: "SE", clicks: 10, registrations: 3 }),
-  row({ partnerId: "cccc3333-0000-0000-0000-000000000003", displayName: "Gamma", country: "NO", clicks: 40, status: "suspended" }),
+  row({ partnerId: "aaaa1111-0000-0000-0000-000000000001", displayName: "Beta", country: "NO", clicks: 10, qualifiedSales: 2 }),
+  row({ partnerId: "bbbb2222-0000-0000-0000-000000000002", displayName: "Alfa", country: "SE", clicks: 10, registrations: 3, qualifiedSales: 5 }),
+  row({
+    partnerId: "cccc3333-0000-0000-0000-000000000003",
+    displayName: "Gamma",
+    country: "NO",
+    clicks: 40,
+    qualifiedSales: 99,
+    status: "suspended",
+  }),
   row({ partnerId: "dddd4444-0000-0000-0000-000000000004", displayName: "Delta", country: "DK", clicks: 0 }),
-  row({ partnerId: "eeee5555-0000-0000-0000-000000000005", displayName: "Epsilon", clicks: 5 }),
+  row({ partnerId: "eeee5555-0000-0000-0000-000000000005", displayName: "Epsilon", clicks: 5, qualifiedSales: 1 }),
   row({ partnerId: "ffff6666-0000-0000-0000-000000000006", displayName: "Zeta", clicks: 1 }),
 ];
 
@@ -48,6 +58,21 @@ test("topSellers returns at most five by clicks", () => {
   assert.equal(top[0].displayName, "Gamma");
   assert.equal(topSellers(ROWS, 0).length, 0);
   assert.equal(topSellers(ROWS.slice(0, 2)).length, 2);
+});
+
+test("topActiveSellers excludes suspended and zero metric; defaults to qualified sales", () => {
+  assert.equal(isActiveLeaderboardStatus("suspended"), false);
+  assert.equal(isActiveLeaderboardStatus("approved"), true);
+  const top = topActiveSellers(ROWS);
+  assert.deepEqual(
+    top.map((r) => r.displayName),
+    ["Alfa", "Beta", "Epsilon"],
+  );
+  assert.equal(top.every((r) => r.qualifiedSales > 0), true);
+  assert.equal(top.some((r) => r.status === "suspended"), false);
+  assert.equal(countryFlagEmoji("NO"), "🇳🇴");
+  assert.equal(countryFlagEmoji("N"), null);
+  assert.equal(countryFlagEmoji("12"), null);
 });
 
 test("parseSellerRanking returns null for non-ranking payloads and drops invalid rows", () => {

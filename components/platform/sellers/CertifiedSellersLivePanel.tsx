@@ -178,6 +178,7 @@ export function CertifiedSellersLivePanel({
   const [state, setState] = useState<LoadState>(EMPTY_STATE);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [partnerQuery, setPartnerQuery] = useState("");
+  const [unreadMessagesCount, setUnreadMessagesCount] = useState<number | null>(null);
   const [page, setPage] = useState(0);
   const [pageSize, setPageSize] = useState(25);
   const [selection, setSelection] = useState<{
@@ -237,8 +238,24 @@ export function CertifiedSellersLivePanel({
         return;
       }
       const url = section === "products" ? "/api/platform/sellers/products" : "/api/platform/sellers/partners";
-      const { status, body } = await fetchJson(url);
+      const [{ status, body }, unreadRes] = await Promise.all([
+        fetchJson(url),
+        section === "overview"
+          ? fetch("/api/platform/sellers/messages/unread-count", { cache: "no-store" })
+              .then(async (res) => {
+                const payload = (await res.json().catch(() => null)) as {
+                  found?: unknown;
+                  unread_count?: unknown;
+                } | null;
+                if (!res.ok || !payload || payload.found !== true) return null;
+                const n = Number(payload.unread_count);
+                return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+              })
+              .catch(() => null)
+          : Promise.resolve(null),
+      ]);
       const phase = phaseFor(status, body);
+      if (section === "overview") setUnreadMessagesCount(unreadRes);
       setState({
         phase,
         overview: phase === "ready" ? parseSellersOverview(body) : null,
@@ -360,58 +377,92 @@ export function CertifiedSellersLivePanel({
 
         {ready && section === "overview" && overview ? (
           <>
-            <Card title={l.followUpTitle}>
-              <ul className="grid gap-3 md:grid-cols-3">
+            <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
+              <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{l.followUpTitle}</h2>
+              <ul className="mt-4 grid gap-3 md:grid-cols-3">
                 <li>
-                  <Link href="/platform/sellers/partners?status=under_review" className={LINK_BUTTON}>
-                    {l.followUpApplications}: {nf.format(countPendingApplications(overview.partnersByStatus))}
+                  <Link
+                    href="/platform/sellers/partners?status=under_review"
+                    className="group flex h-full items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-left transition hover:border-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)]"
+                  >
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-[color:var(--aipify-companion-purple)]"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0115 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 8v4m2-2h-4" />
+                      </svg>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                        {l.followUpApplications}
+                      </span>
+                      <span className="mt-0.5 block text-lg font-semibold tabular-nums text-amber-800">
+                        {nf.format(countPendingApplications(overview.partnersByStatus))}
+                      </span>
+                    </span>
+                    <span className="text-[color:var(--aipify-companion-purple)] group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/platform/sellers/settlements" className={LINK_BUTTON}>
-                    {l.followUpSettlements}: {overview.openSettlementsCount === null ? l.notReported : nf.format(overview.openSettlementsCount)}
+                  <Link
+                    href="/platform/sellers/settlements"
+                    className="group flex h-full items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-left transition hover:border-emerald-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)]"
+                  >
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9.75v7.5A2.25 2.25 0 005.25 19.5h13.5A2.25 2.25 0 0021 17.25V12z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 12.75h18" />
+                      </svg>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                        {l.followUpSettlements}
+                      </span>
+                      <span className="mt-0.5 block text-lg font-semibold tabular-nums text-emerald-800">
+                        {overview.openSettlementsCount === null ? "—" : nf.format(overview.openSettlementsCount)}
+                      </span>
+                    </span>
+                    <span className="text-emerald-700 group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </li>
                 <li>
-                  <Link href="/platform/sellers/messages" className={LINK_BUTTON}>
-                    {l.followUpMessages}
+                  <Link
+                    href="/platform/sellers/messages"
+                    className="group flex h-full items-center gap-3 rounded-2xl border border-violet-200 bg-violet-50/70 px-4 py-3 text-left transition hover:border-violet-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)]"
+                  >
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-[color:var(--aipify-companion-purple)]"
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.75">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 12c0 4.556-4.03 8.25-9 8.25a9.76 9.76 0 01-2.555-.337L3 21l1.395-3.72C3.512 16.042 3 14.574 3 13.05 3 8.494 7.03 4.8 12 4.8s9 3.694 9 8.25z" />
+                      </svg>
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                        {l.followUpMessages}
+                      </span>
+                      <span className="mt-0.5 block text-lg font-semibold tabular-nums text-violet-800">
+                        {unreadMessagesCount == null ? "—" : nf.format(unreadMessagesCount)}
+                      </span>
+                    </span>
+                    <span className="text-[color:var(--aipify-companion-purple)] group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
                   </Link>
                 </li>
               </ul>
-            </Card>
-            <Card title={l.searchSellers}>
-              <label className="block text-sm">
-                <span className="sr-only">{l.searchSellers}</span>
-                <input
-                  value={partnerQuery}
-                  onChange={(event) => {
-                    setPartnerQuery(event.target.value);
-                    setPage(0);
-                  }}
-                  className="w-full max-w-xl rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
-                />
-              </label>
-              <ul className="mt-3 space-y-2">
-                {(overview.partners ?? [])
-                  .filter((partner) => {
-                    const q = partnerQuery.trim().toLowerCase();
-                    if (!q) return false;
-                    return [partner.name, partner.legalBusinessName, partner.country, partner.email, partner.id]
-                      .filter(Boolean)
-                      .join(" ")
-                      .toLowerCase()
-                      .includes(q);
-                  })
-                  .slice(0, 8)
-                  .map((partner) => (
-                    <li key={partner.id}>
-                      <Link href={`/platform/sellers/partners/${partner.id}`} className={LINK_BUTTON}>
-                        {partner.name || partner.legalBusinessName || l.partnerUnnamed}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </Card>
+            </section>
             <CertifiedSellersOverviewRanking
               locale={locale}
               labels={labels}
@@ -441,24 +492,48 @@ export function CertifiedSellersLivePanel({
               <EmptyCard title={l.partnersEmptyTitle} body={l.partnersEmptyBody} />
             ) : (
               <Card title={labels.sectionTitles.partners}>
-                <label className="mb-4 block max-w-xs text-sm">
-                  <span className="font-medium">{l.filterLabel}</span>
-                  <select
-                    value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
-                    className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
-                  >
-                    <option value="all">{l.filterAll}</option>
-                    {PARTNER_STATUS_ORDER.map((s) => (
-                      <option key={s} value={s}>
-                        {labels.partnerStatus[s]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+                  <label className="block max-w-xs flex-1 text-sm">
+                    <span className="font-medium">{l.filterLabel}</span>
+                    <select
+                      value={statusFilter}
+                      onChange={(e) => {
+                        setStatusFilter(e.target.value);
+                        setPage(0);
+                      }}
+                      className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    >
+                      <option value="all">{l.filterAll}</option>
+                      {PARTNER_STATUS_ORDER.map((s) => (
+                        <option key={s} value={s}>
+                          {labels.partnerStatus[s]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="block max-w-md flex-1 text-sm">
+                    <span className="font-medium">{l.searchLabel}</span>
+                    <input
+                      type="search"
+                      value={partnerQuery}
+                      onChange={(e) => {
+                        setPartnerQuery(e.target.value);
+                        setPage(0);
+                      }}
+                      placeholder={l.searchPlaceholder}
+                      autoComplete="off"
+                      className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    />
+                  </label>
+                </div>
                 {(() => {
                   const matched = overview.partners!.filter((p) => {
-                    if (statusFilter !== "all" && p.status !== statusFilter) return false;
+                    // Default operational list excludes suspended; use explicit Suspended filter for history.
+                    if (statusFilter === "all") {
+                      if (p.status === "suspended") return false;
+                    } else if (p.status !== statusFilter) {
+                      return false;
+                    }
                     const q = partnerQuery.trim().toLowerCase();
                     if (!q) return true;
                     return [p.name, p.legalBusinessName, p.country, p.email, p.id].filter(Boolean).join(" ").toLowerCase().includes(q);

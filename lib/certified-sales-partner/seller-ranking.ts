@@ -16,6 +16,21 @@ export type SellerRankRow = {
   avatarUrl: string | null;
 };
 
+/**
+ * Active Top-5 eligibility — approved / operating portal statuses only.
+ * Suspended, rejected, under_review, needs_information, registered are excluded.
+ */
+export const ACTIVE_LEADERBOARD_STATUSES = [
+  "approved",
+  "active",
+  "certified",
+  "in_academy",
+] as const;
+
+export function isActiveLeaderboardStatus(status: string): boolean {
+  return (ACTIVE_LEADERBOARD_STATUSES as readonly string[]).includes(status);
+}
+
 function count(v: unknown): number {
   return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : 0;
 }
@@ -76,6 +91,32 @@ export function topSellers(
   metric: SellerRankMetric = "clicks",
 ): SellerRankRow[] {
   return sortSellerRanking(rows, metric).slice(0, Math.max(0, limit));
+}
+
+/**
+ * Active Top-5: eligible statuses only, positive metric only (no zero-padding / invented ranks).
+ * Default metric for Platform overview is verified qualifying sales.
+ */
+export function topActiveSellers(
+  rows: readonly SellerRankRow[],
+  limit = 5,
+  metric: SellerRankMetric = "qualifiedSales",
+): SellerRankRow[] {
+  const eligible = rows.filter(
+    (row) => isActiveLeaderboardStatus(row.status) && row[metric] > 0,
+  );
+  return sortSellerRanking(eligible, metric).slice(0, Math.max(0, limit));
+}
+
+/** Regional indicator flag from ISO 3166-1 alpha-2 (display aid; name remains primary). */
+export function countryFlagEmoji(code: string | null | undefined): string | null {
+  if (!code) return null;
+  const upper = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(upper)) return null;
+  const a = upper.codePointAt(0);
+  const b = upper.codePointAt(1);
+  if (a == null || b == null) return null;
+  return String.fromCodePoint(0x1f1e6 + (a - 65), 0x1f1e6 + (b - 65));
 }
 
 export type SellerFilter = {

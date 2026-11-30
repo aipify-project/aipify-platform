@@ -8066,8 +8066,8 @@
       "sectionMessagesBody": "Autoriseret kommunikation med certificerede sælgere.",
       "sectionAuditBody": "Undtagelser og revisionsspor for beslutninger om sælgere.",
       "sectionSettingsBody": "Programregler for sælgere, afregninger og udbetalinger.",
-      "top5Title": "Top 5 sælgere",
-      "top5Subtitle": "Rangeret efter det tal, du vælger – klik som standard. Vælg en sælger for at åbne profilen.",
+      "top5Title": "Top 5 aktive sælgere",
+      "top5Subtitle": "Rangeret efter verificerede kvalificerende salg som standard. Kun aktive godkendte sælgere vises — suspenderede og ansøgere er udeladt. Vælg en sælger for at åbne profilen.",
       "top5Empty": "Ingen sælgere passer til disse filtre.",
       "top5Unavailable": "Sælgerrangeringen kunne ikke indlæses.",
       "colRank": "Placering",
@@ -8075,10 +8075,10 @@
       "colRegistrations": "Registreringer",
       "colSales": "Kvalificerede salg",
       "openProfile": "Åbn sælgerprofil",
-      "searchTitle": "Find en vilkårlig sælger",
+      "searchTitle": "Søg efter sælgere",
       "searchLabel": "Søg efter sælgere",
       "searchPlaceholder": "Navn, e-mail, land eller reference",
-      "searchHint": "Søger blandt alle sælgere, ikke kun top 5. Vælg et resultat for at åbne profilen.",
+      "searchHint": "Søger blandt sælgere i rangeringen. Vælg et resultat for at åbne profilen.",
       "searchEmpty": "Ingen sælgere passer til denne søgning.",
       "searchResultsTitle": "Matchende sælgere",
       "searchEmailMatch": "E-mail",
@@ -8101,7 +8101,7 @@
       "followUpApplications": "Ansøgninger til vurdering",
       "followUpSettlements": "Åbne afregninger",
       "followUpMessages": "Åbn beskeder",
-      "searchSellers": "Find sælger",
+      "searchSellers": "Søg efter sælgere",
       "pageRows": "Rækker",
       "previousPage": "Forrige",
       "nextPage": "Næste",
@@ -8217,7 +8217,8 @@
         "revoked": "Tilbagekaldt"
       },
       "approveActiveAppCustomerWarning": "Denne konto er allerede en aktiv APP-kunde. Bekræft eksplicit før sælgeradgang gives — APP-medlemskab alene må aldrig blive partnerrettigheder.",
-      "confirmActiveAppCustomer": "Jeg bekræfter, at denne APP-kunde også skal blive godkendt Growth Partner-sælger."
+      "confirmActiveAppCustomer": "Jeg bekræfter, at denne APP-kunde også skal blive godkendt Growth Partner-sælger.",
+      "activityUnknown": "Registreret aktivitet (detaljer ikke kortlagt)"
     },
     "commissions": {
       "title": "Provisioner",

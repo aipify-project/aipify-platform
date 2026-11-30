@@ -8588,8 +8588,8 @@
       "sectionMessagesBody": "Auktoriserad kommunikation med certifierade säljare.",
       "sectionAuditBody": "Undantag och granskningsspår för beslut om säljare.",
       "sectionSettingsBody": "Programregler för säljare, avräkningar och utbetalningar.",
-      "top5Title": "Topp 5 säljare",
-      "top5Subtitle": "Rangordnade efter den siffra du väljer – klick som standard. Välj en säljare för att öppna profilen.",
+      "top5Title": "Topp 5 aktiva säljare",
+      "top5Subtitle": "Rangeras efter verifierade kvalificerande försäljningar som standard. Endast aktiva godkända säljare visas — avstängda och sökande undantas. Välj en säljare för att öppna profilen.",
       "top5Empty": "Inga säljare matchar dessa filter.",
       "top5Unavailable": "Säljarrankningen kunde inte läsas in.",
       "colRank": "Placering",
@@ -8597,10 +8597,10 @@
       "colRegistrations": "Registreringar",
       "colSales": "Kvalificerade försäljningar",
       "openProfile": "Öppna säljarprofil",
-      "searchTitle": "Hitta valfri säljare",
+      "searchTitle": "Sök efter säljare",
       "searchLabel": "Sök säljare",
       "searchPlaceholder": "Namn, e-post, land eller referens",
-      "searchHint": "Söker bland alla säljare, inte bara topp 5. Välj ett resultat för att öppna profilen.",
+      "searchHint": "Söker bland säljare i rangeringen. Välj ett träff för att öppna profilen.",
       "searchEmpty": "Ingen säljare matchar sökningen.",
       "searchResultsTitle": "Matchande säljare",
       "searchEmailMatch": "E-post",
@@ -8623,7 +8623,7 @@
       "followUpApplications": "Ansökningar under granskning",
       "followUpSettlements": "Öppna avräkningar",
       "followUpMessages": "Öppna meddelanden",
-      "searchSellers": "Hitta säljare",
+      "searchSellers": "Sök efter säljare",
       "pageRows": "Rader",
       "previousPage": "Föregående",
       "nextPage": "Nästa",
@@ -8739,7 +8739,8 @@
         "revoked": "Återkallad"
       },
       "approveActiveAppCustomerWarning": "Detta konto är redan en aktiv APP-kund. Bekräfta uttryckligen innan säljarbehörighet ges — APP-medlemskap ensamt får aldrig bli partnerbehörighet.",
-      "confirmActiveAppCustomer": "Jag bekräftar att denna APP-kund också ska bli godkänd Growth Partner-säljare."
+      "confirmActiveAppCustomer": "Jag bekräftar att denna APP-kund också ska bli godkänd Growth Partner-säljare.",
+      "activityUnknown": "Registrerad aktivitet (detaljer saknar mappning)"
     },
     "commissions": {
       "title": "Provisioner",
