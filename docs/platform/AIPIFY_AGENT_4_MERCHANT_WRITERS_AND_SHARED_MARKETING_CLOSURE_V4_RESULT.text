@@ -1,0 +1,101 @@
+AIPIFY_AGENT_4_MERCHANT_WRITERS_AND_SHARED_MARKETING_CLOSURE_V4_RESULT
+Agent 4 | 2026-11-30 | helpers=0 | COMPLETE=false
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- #740 squash 445e994b4 in origin/main ancestry: YES
+- Production aliases (verified this turn):
+  - app.aipify.ai → dpl_4NZBmzowHMFgNG8CyFYtV6Ftz9eg READY · SHA f98415b44 (descendant of #740)
+  - aipify.ai → dpl_Eqt6825hzMfY4yDADh5ahkDhMaKw READY · SHA f98415b44
+- Aborted V3 CI poll: not treated as failure; deploy proof above
+- Source gap: AIPIFY_SHARED_MARKETING_CHANNELS_AND_SELLER_EXPERIENCE_ADDENDUM_V1.text
+  ABSENT from Downloads and repo — V4 order §2–5 used as requirements
+- Prior retained: V3 RESULT/YES PACK; Agent 2 commission/recruitment addendum YES phrases;
+  operational YES pack schema SHA 430b942f…; branding dual-membership SHA 1f2681f4…
+
+────────────────────────────────────────
+REQUIREMENT → EVIDENCE MATRIX
+────────────────────────────────────────
+P0 #740 Platform sellers (Top 5 active, search, follow-up, Historikk, suspended)
+  Status: LIVE on Production aliases (not re-done)
+  Owner visual/speed: OPEN / VISUAL_QA_BLOCKED
+
+M-W01 Recruitment multilingual draft/save
+  Code: app/api/app/sales-partner/recruitment/route.ts → upsert RPC when flag true
+  SQL: 20261130200000 … writer_rpcs (SHA a43c69db…)
+  Gate: RECRUITMENT_LANDING_WRITES_ACTIVATED=false
+  Status: CODE_READY + SQL_CANDIDATE · INTEGRATION_READY=no
+
+M-W02 Publish/unpublish + public path
+  SQL: publish_/unpublish_sales_partner_recruitment_landing
+  Gate: RECRUITMENT_LANDING_PUBLISH_ACTIVATED=false
+  Status: SQL_CANDIDATE · APP publish path follow-up route not activated
+
+M-W03 Commission policy versioning
+  Code: commission-rules PATCH → upsert_sales_partner_merchant_commission_rule
+  Gate: MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=false
+  Status: CODE_READY + SQL_CANDIDATE
+
+M-W04 Applications / capacity / sales links / materials / learning / settlements
+  Schema: 20261130150000 (SHA 430b942f…) — tables only; RPCs deferred prior packs
+  Status: SCHEMA_CANDIDATE retained · writers OPEN
+
+M-W05 Program isolation (merchant ≠ Growth Partners; seller ≠ merchant admin)
+  Evidence: operational-isolation.contract.test.ts; program_kind checks in shared marketing
+  Status: CONTRACT_PASS (flags remain false)
+
+SM01 Shared marketing Core schema
+  SQL: 20261130210000 (SHA edd25e30…)
+  Status: SQL_CANDIDATE · RPCs follow-up after schema YES
+
+SM02 Channel/format registry + verification
+  Code: lib/shared-marketing/channel-formats.ts + GET /api/shared-marketing/registry
+  Formats: 1200x628,1080x1080,1080x1350,1080x1920,1920x1080,1500x500,728x90,300x250,300x600
+  Channels: facebook,instagram,tiktok,x,linkedin,pinterest,snapchat,youtube,website
+  Official docs check: Meta/LinkedIn/TikTok/X/Pinterest/Snapchat/YouTube recommendations
+    aligned; format-ready ≠ external approval (notes + verifiedAgainst fields)
+  Status: CODE_READY
+
+SM03 Referral links + attribution shape
+  buildChannelReferralHref; attribution table in schema candidate
+  Status: CODE_READY (link) · SQL_CANDIDATE (events) · no live attribution
+
+SM04 Agent 2 UI handoff
+  docs/platform/AIPIFY_AGENT_4_TO_AGENT_2_SHARED_MARKETING_UI_HANDOFF_V4.text
+  Status: DOCUMENTED · Agent 4 did not edit Agent 2 components
+
+SM05 Agent 3 publish event shape
+  buildSharedMarketingPublishEvent · dedupeKey · sellerDeepLinkPath · no email
+  Status: CONTRACT_READY
+
+E2E both programs
+  Status: BLOCKED — requires Staging YES + owner session · VISUAL_QA_BLOCKED
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+npx tsx lib/shared-marketing/channel-formats.test.ts → ok
+npx tsx lib/sales-partner-commercial-product/operational-isolation.contract.test.ts → ok
+
+────────────────────────────────────────
+DEPLOY / PR
+────────────────────────────────────────
+(filled after merge)
+
+────────────────────────────────────────
+STATUS FLAGS
+────────────────────────────────────────
+CODE_READY: yes (APP wiring + shared marketing registry; flags false)
+INTEGRATION_READY: no
+LIVE: P1 sellers yes · merchant writers no · shared marketing schema no
+OPERATIONAL: no
+E2E_VERIFIED: no
+COMPLETE: false
+
+NEXT EXECUTABLE STEP
+1) Merge ordinary V4 code when Preview green
+2) Owner exact YES on V4 YES PACK steps 1–7 Staging
+3) Agent 2 builds UI on registry contract
+4) Agent 3 wires publish event consumer (no email from Agent 4)
+5) Follow-up shared marketing publish RPCs + storage after schema YES

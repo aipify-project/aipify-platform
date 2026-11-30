@@ -1,0 +1,52 @@
+AIPIFY_AGENT_4_TO_AGENT_2_SHARED_MARKETING_UI_HANDOFF_V4
+Agent 4 Core contracts for Agent 2 UI — no overlapping component edits by Agent 4.
+
+────────────────────────────────────────
+READ CONTRACTS (LIVE in APP code after V4 merge)
+────────────────────────────────────────
+GET /api/shared-marketing/registry
+  → channels[], formats[], writesActivated, publishActivated, storageActivated, notes
+
+lib/shared-marketing/channel-formats.ts
+  → SHARED_MARKETING_CHANNELS (9)
+  → SHARED_MARKETING_FORMATS (9 px pairs from V4 order)
+  → validateSharedMarketingAssetUpload
+  → buildChannelReferralHref (https only; aipify_sp + aipify_ch; no PII/secrets)
+  → buildSharedMarketingPublishEvent (Agent 3 payload; Agent 4 emits shape only)
+
+Flags (all false until YES):
+  SHARED_MARKETING_WRITES_ACTIVATED
+  SHARED_MARKETING_PUBLISH_ACTIVATED
+  SHARED_MARKETING_STORAGE_ACTIVATED
+
+────────────────────────────────────────
+UI REQUIREMENTS (Agent 2 owns)
+────────────────────────────────────────
+- Surfaces: Platform Growth Partners admin · APP merchant admin · personal seller APP
+- Official brand logos for channels; purple functional icons; green selection outlines
+- Equal cards; APP width 1560px (AppLayoutClasses)
+- Channel tiles; banner format buttons; drag/drop + preview
+- Publication status (draft/published/withdrawn) — never fake published
+- Seller cards: channel-ready label; download / copy text / share personal link
+- No claim of automatic posting (supportsDirectPublish always false)
+- Format-ready ≠ external ad approval (surface notes.formatReadyIsNotExternalApproval)
+
+────────────────────────────────────────
+PROGRAM ISOLATION
+────────────────────────────────────────
+program_kind: tenant_commercial | growth_partners_csp | aipify_owned
+Never mix rows across program_kind or owner_tenant_id in UI filters or API params.
+Seller cannot enter merchant admin; roles independently scoped.
+
+────────────────────────────────────────
+CORE SQL (not applied)
+────────────────────────────────────────
+20261130210000_shared_marketing_channels_core_v1.sql
+SHA256 edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+Publish/withdraw RPCs = follow-up after schema YES.
+
+────────────────────────────────────────
+AGENT 3
+────────────────────────────────────────
+Consume SharedMarketingPublishEvent.dedupeKey; deliver notification with sellerDeepLinkPath.
+No email send from Agent 4.

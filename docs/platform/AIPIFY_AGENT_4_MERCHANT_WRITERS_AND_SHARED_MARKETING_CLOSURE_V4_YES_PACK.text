@@ -1,0 +1,79 @@
+AIPIFY_AGENT_4_MERCHANT_WRITERS_AND_SHARED_MARKETING_CLOSURE_V4_YES_PACK
+Agent 4 | 2026-11-30 | helpers=0 | EXECUTED=false
+Target default: Staging auedugihkduoaikfusqe first.
+Production qbcqoixhrvhnuwphefvw only after Staging proof + separate YES.
+No emails · no Stripe · no secrets · no destructive ops · no Production writes under Staging YES.
+
+────────────────────────────────────────
+EXECUTION ORDER (Staging)
+────────────────────────────────────────
+1) YES apply_branding_assert_dual_membership_fix_staging
+   File: supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+   SHA256: 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+   Deps: LIVE branding foundation RPCs
+   Rollback: restore prior _sp_branding_assert_write_actor body
+
+2) YES apply_merchant_operational_core_schema_staging
+   File: supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+   SHA256: 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+   Effects: recruitment_landings, seller_applications, merchant_sales_links,
+            materials, learning, commission_rules, conversion_events, settlements
+   ACL: revoke all from public/anon/authenticated
+   Preflight: to_regclass null or CREATE IF NOT EXISTS safe
+   Rollback: DROP TABLE eight tables only if empty + owner-approved
+
+3) YES apply_merchant_writer_rpcs_staging
+   File: supabase/migrations/candidates/20261130200000_sales_partner_merchant_writer_rpcs_v1.sql
+   SHA256: a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+   Deps: steps 1–2 + _sp_branding_resolve_organization
+   Effects: get/upsert/publish/unpublish recruitment; upsert commission rule version
+   ACL: revoke all; grant execute to authenticated on public RPCs only
+   Tests after apply: owner/admin upsert draft → GET persisted; publish → public_path;
+                      unpublish → public_path null; CSP-only actor denied; cross-tenant denied
+
+4) YES activate_recruitment_landing_draft_writes_staging_app_flag
+   Flip: RECRUITMENT_LANDING_WRITES_ACTIVATED=true (Staging APP env / code gate after Core proof)
+   Phrase: YES activate recruitment landing draft writes for Sales Partner commercial Staging
+
+5) YES activate_recruitment_landing_publish_staging_app_flag
+   Flip: RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+   Phrase: YES activate recruitment landing publish for Sales Partner commercial Staging
+
+6) YES activate_merchant_commission_rule_writes_staging_app_flag
+   Flip: MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+   Phrase: YES activate merchant commission rule writes for Sales Partner commercial Staging
+
+7) YES apply_shared_marketing_channels_schema_staging
+   File: supabase/migrations/candidates/20261130210000_shared_marketing_channels_core_v1.sql
+   SHA256: edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+   Effects: channel/format registries + banner packages/locale/assets/history/attribution
+   Does NOT create storage bucket; Does NOT add publish RPCs (follow-up after schema YES)
+   Rollback: DROP TABLE shared_marketing_* only if empty + owner-approved
+
+8) FOLLOW-UP (not in this pack bodies): shared marketing upsert/publish/withdraw RPCs +
+   private storage bucket + SHARED_MARKETING_* APP flags + Agent 3 publish event consumer.
+
+────────────────────────────────────────
+FIXTURES / E2E (Staging only after YES)
+────────────────────────────────────────
+- Merchant owner session TENANT_A: draft → save → reload → publish → public join URL
+- Seller application → approve → seat (separate flags from prior YES packs)
+- Marketing: create package (after RPC follow-up) → publish → seller sees locale →
+  download/copy → personal channel link → synthetic attribution → withdraw → denied
+- Negatives: TENANT_B cross-read; suspended seller; unpublished package; duplicate
+  attribution idempotency_key; invalid format dimensions
+- Growth Partners CSP plane remains separate; no merchant admin for seller-only role
+
+────────────────────────────────────────
+OWNER REPLY TEMPLATE
+────────────────────────────────────────
+YES Staging merchant writers V4:
+  pack = AIPIFY_AGENT_4_MERCHANT_WRITERS_AND_SHARED_MARKETING_CLOSURE_V4_YES_PACK
+  target = auedugihkduoaikfusqe
+  allow = steps 1-7 (list numbers)
+  production = NO
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+Prepared only. EXECUTED=false. COMPLETE=false.
