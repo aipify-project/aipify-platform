@@ -823,7 +823,14 @@
       "tabRecruitment": "Rekrutteringsside",
       "tabCommunication": "Kommunikasjon",
       "tabProgram": "Program",
-      "programBody": "Programkapasitet og lisensdetaljer ligger under organisasjonsabonnementet. Bruk rekrutteringssiden for å invitere selgere."
+      "programBody": "Programkapasitet og lisensdetaljer ligger under organisasjonsabonnementet. Bruk rekrutteringssiden for å invitere selgere.",
+      "tabTracking": "Sporing og butikk",
+      "tabSettlement": "Oppgjørsinnstillinger",
+      "trackingBody": "Sporing av handelsordrer er forberedt per leverandør. Bare verifiserte signerte hendelser kan skape provisjon — klikk alene gir aldri provisjon.",
+      "trackingOperational": "I drift",
+      "trackingPrepared": "Forberedt — ikke live",
+      "trackingUnavailable": "Utilgjengelig",
+      "settlementBody": "Registrer ekstern oppgjørsdokumentasjon manuelt. Aipify overfører ikke midler fra denne skjermen."
     },
     "recruitment": {
       "title": "Rekrutteringsside",

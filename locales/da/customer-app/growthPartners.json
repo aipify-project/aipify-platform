@@ -823,7 +823,14 @@
       "tabRecruitment": "Rekrutteringsside",
       "tabCommunication": "Kommunikation",
       "tabProgram": "Program",
-      "programBody": "Programkapacitet og licensdetaljer ligger under organisationsabonnementet. Brug rekrutteringssiden til at invitere sælgere."
+      "programBody": "Programkapacitet og licensdetaljer ligger under organisationsabonnementet. Brug rekrutteringssiden til at invitere sælgere.",
+      "tabTracking": "Sporing og butik",
+      "tabSettlement": "Afregningsindstillinger",
+      "trackingBody": "Sporing af handelsordrer er forberedt pr. udbyder. Kun verificerede signerede hændelser kan skabe provision — klik alene giver aldrig provision.",
+      "trackingOperational": "I drift",
+      "trackingPrepared": "Forberedt — ikke live",
+      "trackingUnavailable": "Utilgængelig",
+      "settlementBody": "Registrer ekstern afregningsdokumentation manuelt. Aipify overfører ikke midler fra denne skærm."
     },
     "recruitment": {
       "title": "Rekrutteringsside",

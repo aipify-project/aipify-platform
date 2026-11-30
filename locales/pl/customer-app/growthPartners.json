@@ -319,7 +319,14 @@
       "tabRecruitment": "Strona rekrutacji",
       "tabCommunication": "Komunikacja",
       "tabProgram": "Program",
-      "programBody": "Pojemność programu i szczegóły licencji są w subskrypcji organizacji. Użyj strony rekrutacji, aby zapraszać sprzedawców."
+      "programBody": "Pojemność programu i szczegóły licencji są w subskrypcji organizacji. Użyj strony rekrutacji, aby zapraszać sprzedawców.",
+      "tabTracking": "Śledzenie i sklep",
+      "tabSettlement": "Ustawienia rozliczeń",
+      "trackingBody": "Śledzenie zamówień handlowych jest przygotowane dla każdego dostawcy. Tylko zweryfikowane podpisane zdarzenia mogą tworzyć prowizję — same kliknięcia nigdy nie dają prowizji.",
+      "trackingOperational": "Działa",
+      "trackingPrepared": "Przygotowane — nie na żywo",
+      "trackingUnavailable": "Niedostępne",
+      "settlementBody": "Rejestruj zewnętrzne dowody rozliczenia ręcznie. Aipify nie przelewa środków z tego ekranu."
     },
     "recruitment": {
       "title": "Strona rekrutacji",

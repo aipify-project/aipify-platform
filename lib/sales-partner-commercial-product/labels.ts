@@ -196,7 +196,14 @@ export type SalesPartnerCommercialLabels = {
   settingsTabRecruitment: string;
   settingsTabCommunication: string;
   settingsTabProgram: string;
+  settingsTabTracking: string;
+  settingsTabSettlement: string;
   settingsProgramBody: string;
+  settingsTrackingBody: string;
+  settingsTrackingOperational: string;
+  settingsTrackingPrepared: string;
+  settingsTrackingUnavailable: string;
+  settingsSettlementBody: string;
   recruitmentTitle: string;
   recruitmentSubtitle: string;
   recruitmentEditorTitle: string;
@@ -500,7 +507,14 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     settingsTabRecruitment: t(`${NS}.settings.tabRecruitment`),
     settingsTabCommunication: t(`${NS}.settings.tabCommunication`),
     settingsTabProgram: t(`${NS}.settings.tabProgram`),
+    settingsTabTracking: t(`${NS}.settings.tabTracking`),
+    settingsTabSettlement: t(`${NS}.settings.tabSettlement`),
     settingsProgramBody: t(`${NS}.settings.programBody`),
+    settingsTrackingBody: t(`${NS}.settings.trackingBody`),
+    settingsTrackingOperational: t(`${NS}.settings.trackingOperational`),
+    settingsTrackingPrepared: t(`${NS}.settings.trackingPrepared`),
+    settingsTrackingUnavailable: t(`${NS}.settings.trackingUnavailable`),
+    settingsSettlementBody: t(`${NS}.settings.settlementBody`),
     recruitmentTitle: t(`${NS}.recruitment.title`),
     recruitmentSubtitle: t(`${NS}.recruitment.subtitle`),
     recruitmentEditorTitle: t(`${NS}.recruitment.editorTitle`),

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
-import { LOCALES } from "@/lib/i18n/config";
+import { CORE_LOCALES } from "@/lib/i18n/config";
 import {
   defaultSalesPartnerWhiteLabel,
   validateSalesPartnerWhiteLabel,
@@ -108,7 +108,7 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       privacyUrl: privacyUrl || null,
       customFromAllowed: false,
       domainVerified: false,
-      programLocales: [...LOCALES],
+      programLocales: [...CORE_LOCALES],
       defaultLocale: "en",
       allowRemoveVendorAttribution: false,
     });
@@ -144,13 +144,14 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       }
       setPersisted(false);
       setSavedFlash(false);
-      const reason = data?.error?.trim();
-      setNotice(
-        reason === "branding_writer_not_activated" || !writesActivated
-          ? labels.brandingSaveBlocked
-          : labels.brandingIssues[reason as keyof typeof labels.brandingIssues] ??
-              labels.brandingSaveBlocked,
-      );
+      const reason = data?.error?.trim() ?? "";
+      if (!writesActivated || reason === "branding_writer_not_activated") {
+        setNotice(labels.brandingSaveBlocked);
+        return;
+      }
+      const mapped = labels.brandingIssues[reason as keyof typeof labels.brandingIssues];
+      // Never collapse unknown Core reasons into "not available" — that hid live RPC failures.
+      setNotice(mapped ?? (reason ? `${labels.retry} (${reason})` : labels.retry));
     } finally {
       setSaving(false);
     }

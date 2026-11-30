@@ -822,7 +822,14 @@
       "tabRecruitment": "Recruitment page",
       "tabCommunication": "Communication",
       "tabProgram": "Program",
-      "programBody": "Program capacity and license details stay under your organization subscription. Use the recruitment page to invite sellers."
+      "tabTracking": "Tracking and store",
+      "tabSettlement": "Settlement settings",
+      "programBody": "Program capacity and license details stay under your organization subscription. Use the recruitment page to invite sellers.",
+      "trackingBody": "Merchant order tracking is prepared per provider. Only verified signed events can create commission — clicks alone never earn commission.",
+      "trackingOperational": "Operational",
+      "trackingPrepared": "Prepared — not live",
+      "trackingUnavailable": "Unavailable",
+      "settlementBody": "Record external settlement evidence manually. Aipify does not transfer funds from this screen."
     },
     "recruitment": {
       "title": "Recruitment landing page",

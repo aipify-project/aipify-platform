@@ -306,7 +306,14 @@
       "tabRecruitment": "Página de captación",
       "tabCommunication": "Comunicación",
       "tabProgram": "Programa",
-      "programBody": "La capacidad del programa y los detalles de la licencia están en la suscripción de la organización. Usa la página de captación para invitar vendedores."
+      "programBody": "La capacidad del programa y los detalles de la licencia están en la suscripción de la organización. Usa la página de captación para invitar vendedores.",
+      "tabTracking": "Seguimiento y tienda",
+      "tabSettlement": "Ajustes de liquidación",
+      "trackingBody": "El seguimiento de pedidos comerciales está preparado por proveedor. Solo los eventos firmados verificados pueden crear comisión — los clics solos nunca generan comisión.",
+      "trackingOperational": "Operativo",
+      "trackingPrepared": "Preparado — no en vivo",
+      "trackingUnavailable": "No disponible",
+      "settlementBody": "Registra evidencia de liquidación externa manualmente. Aipify no transfiere fondos desde esta pantalla."
     },
     "recruitment": {
       "title": "Página de captación",

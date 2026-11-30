@@ -823,7 +823,14 @@
       "tabRecruitment": "Rekryteringssida",
       "tabCommunication": "Kommunikation",
       "tabProgram": "Program",
-      "programBody": "Programkapacitet och licensdetaljer finns under organisationens prenumeration. Använd rekryteringssidan för att bjuda in säljare."
+      "programBody": "Programkapacitet och licensdetaljer finns under organisationens prenumeration. Använd rekryteringssidan för att bjuda in säljare.",
+      "tabTracking": "Spårning och butik",
+      "tabSettlement": "Avräkningsinställningar",
+      "trackingBody": "Spårning av handelsorder är förberedd per leverantör. Endast verifierade signerade händelser kan skapa provision — klick ensamma ger aldrig provision.",
+      "trackingOperational": "I drift",
+      "trackingPrepared": "Förberedd — inte live",
+      "trackingUnavailable": "Otillgänglig",
+      "settlementBody": "Registrera extern avräkningsdokumentation manuellt. Aipify överför inte medel från den här skärmen."
     },
     "recruitment": {
       "title": "Rekryteringssida",
