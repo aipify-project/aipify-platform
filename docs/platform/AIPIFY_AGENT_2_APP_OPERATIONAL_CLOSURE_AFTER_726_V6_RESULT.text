@@ -1,0 +1,85 @@
+AIPIFY_AGENT_2_APP_OPERATIONAL_CLOSURE_AFTER_726_V6 — RESULT
+2026-11-30 | Agent 2 | helpers=0
+Feature owner: CUSTOMER APP (presentation) · Agent 1 billing/SQL · Agent 4 merchant writers · Agent 3 transport
+
+PREFLIGHT
+- Repo: aipify-project/aipify-platform
+- Branch: agent/app-operational-closure-after-726-v6
+- Base: origin/main includes #726 a18ea5526 + #728 SP addendum + #731 RESULT docs
+- PR: https://github.com/aipify-project/aipify-platform/pull/732 MERGED
+- MERGE: ee823b73c66cfb9fe514b820d8c3bd042c70b079
+- FEATURE HEAD: 988c01feed719c9f8203d16595f77c10bca7443a
+- LIVE: YES both Production READY + aliases
+  - aipify-platform: dpl_CNEW9Nt5KJtnwZqVVY4aLTuSumte → app.aipify.ai
+  - aipify-platform-iz5z: dpl_DPkRcoauUPV7dX5T97qXDBkuKUV3 → aipify.ai / www.aipify.ai
+- COMPLETE: NO (VISUAL_QA_BLOCKED / E2E_BLOCKED; writers + Design Pack SQL PREPARED_ONLY)
+
+CODE vs OPERATIONAL
+- CODE_LIVE items below merge when Preview/Production gates green.
+- OPERATIONAL / E2E remain BLOCKED without auth browser + Agent 4 writers + Agent 1 Design Pack apply.
+
+────────────────────────────────────────────────────────────────────────
+MATRIX (carry-forward + V6 deltas)
+────────────────────────────────────────────────────────────────────────
+A01–A03 Product cards / catalog channels …… CODE_LIVE prior (#722/#726) · OPERATIONAL_BLOCKED (auth E2E)
+B01 Kompis widget APP preview ……………… CODE_LIVE (#726) · OPERATIONAL_BLOCKED vs public runtime bind
+B02 Design Studio themes …………………… CODE_LIVE + V6 CTA fix · OPERATIONAL_BLOCKED entitlement DTO
+B03 Design Pack SQL ………………………… PREPARED_ONLY (full SHA below) · Agent 1 apply
+B04 Kompis Web regress ……………………… PARTIAL · VISUAL_QA_BLOCKED
+B05 Kompis Bedrift …………………………… CARRY · Core contract Agent 1
+SP B01–B17 ……………………………………… CARRY · UI present / writers A4
+SP-C01/C02 …………………………………… CODE_LIVE (#728) · OPERATIONAL_BLOCKED writers
+SP-R01 Overview card ………………………… CODE_LIVE (#728) · OPERATIONAL when published
+SP-R02 Full-page preview …………………… CODE_READY this PR · same landing renderer + disabled apply
+SP-R03 Multilingual ………………………… CODE_LIVE (#728) · translate gate closed
+SP-N01 Shell scroll ………………………… CODE_LIVE (#728) · VISUAL_QA_BLOCKED confirm
+KOMPIS-DP01 Appearance CTA ………………… CODE_READY → Explore icon+text Buy Design Pack
+KOMPIS-DP02 Design Studio CTA …………… CODE_READY → same CTA; replaced Les mer text-link
+KOMPIS-DP03 Dead /app/store?product=… …… FIXED learnMoreHref=/app/explore
+KOMPIS-DP04 Button icons …………………… CODE_READY on DesignPackExploreCta
+KOMPIS-DP05 Explore continuity …………… Routes to /app/explore (working catalog surface)
+
+────────────────────────────────────────────────────────────────────────
+SAVE/PUBLISH DIAGNOSIS (recruitment)
+────────────────────────────────────────────────────────────────────────
+Gates (fail-closed by design):
+  RECRUITMENT_LANDING_WRITES_ACTIVATED = false
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED = false
+  RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED = false
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED = false
+Owner: Agent 4 Core writers + public-chain bind. YES_PACK tokens retained from V4.
+UI now states gate diagnosis on recruitment editor. Full-page preview does not require publish.
+
+────────────────────────────────────────────────────────────────────────
+DESIGN PACK SQL YES (Agent 1) — PREPARED_ONLY
+────────────────────────────────────────────────────────────────────────
+Staging auedugihkduoaikfusqe FIRST · Production qbcqoixhrvhnuwphefvw after Staging PASS + separate YES
+1) docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+   SHA256 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+2) docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+   SHA256 d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+Open YES: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+Also Agent 1: entitledInstallIds projection · YES_DESIGN_PACK_STRIPE_BIND · checkout live
+Agent 2: NO APPLY
+
+────────────────────────────────────────────────────────────────────────
+AUTH / VISUAL
+────────────────────────────────────────────────────────────────────────
+VISUAL_QA_BLOCKED / E2E_BLOCKED — no authenticated Preview session in this agent turn.
+Owner steps (after LIVE):
+  Role: customer owner · Tenant: licensed org with Kompis Web
+  1) /app/website-kompis/appearance — blocked CTA → /app/explore
+  2) /app/website-kompis/design-studio — Buy Design Pack → /app/explore; back works
+  3) /app/sales-partner/settings?tab=recruitment — Full-page preview new tab; Save still disabled
+  4) /app/sales-partner — recruitment card draft vs published
+  Viewports: 1440×900 · 768×1024 · 390×844 · record SHA
+
+────────────────────────────────────────────────────────────────────────
+EVIDENCE
+────────────────────────────────────────────────────────────────────────
+- Unit: recruitment-benefits.test.ts · design-pack-v6 learnMoreHref=/app/explore
+- typecheck: (run on PR HEAD)
+- Original V2 master: docs/platform/AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2_* available
+- helpers=0
+
+END RESULT.

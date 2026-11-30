@@ -1,0 +1,202 @@
+"use client";
+
+import { parseRecruitmentBenefitsText } from "@/lib/sales-partner-commercial-product/recruitment-benefits";
+
+export type RecruitmentLandingViewLabels = {
+  formPreview: string;
+  formSubmit: string;
+  formSubmitDisabled: string;
+  noIncomePromise: string;
+  benefitsTitle: string;
+  criteriaTitle: string;
+  terms: string;
+  privacy: string;
+  previewModeBanner?: string;
+  applyName: string;
+  applyEmail: string;
+};
+
+export type RecruitmentLandingViewModel = {
+  companyDisplayName: string;
+  programDisplayName: string;
+  headline: string;
+  intro: string;
+  benefitsText: string;
+  supportContact?: string;
+  termsUrl?: string | null;
+  privacyUrl?: string | null;
+  logoPath?: string | null;
+  destinationWebsiteUrl?: string | null;
+};
+
+type Props = {
+  model: RecruitmentLandingViewModel;
+  labels: RecruitmentLandingViewLabels;
+  /** Preview mode disables submit and shows banner. */
+  preview?: boolean;
+  compact?: boolean;
+};
+
+function GreenCheck() {
+  return (
+    <span
+      className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] bg-[#16954B] text-white"
+      aria-hidden
+    >
+      <svg viewBox="0 0 16 16" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2.5">
+        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * Shared fixed Aipify recruitment landing presentation — public + operator full preview.
+ */
+export function SalesPartnerRecruitmentLandingView({
+  model,
+  labels,
+  preview = false,
+  compact = false,
+}: Props) {
+  const sections = parseRecruitmentBenefitsText(model.benefitsText);
+  const initials = (model.companyDisplayName || "SP").trim().slice(0, 2).toUpperCase();
+
+  return (
+    <div className={compact ? "space-y-4" : "space-y-6"}>
+      {preview && labels.previewModeBanner ? (
+        <p
+          className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
+          role="status"
+        >
+          {labels.previewModeBanner}
+        </p>
+      ) : null}
+
+      <div className="overflow-hidden rounded-2xl border border-[color:var(--aipify-border)] bg-white shadow-sm">
+        <div className="relative bg-[color:var(--aipify-companion-purple)] px-6 pb-12 pt-8 text-center text-white">
+          <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
+          <div className="mx-auto mt-5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-white/70 bg-white/15 text-sm font-semibold">
+            {model.logoPath ? (
+              // eslint-disable-next-line @next/next/no-img-element -- merchant logo path from Core; not a static import
+              <img src={model.logoPath} alt="" className="h-full w-full object-cover" />
+            ) : (
+              initials
+            )}
+          </div>
+          <h1 className="mt-4 text-2xl font-semibold sm:text-3xl">{model.headline}</h1>
+          <p className="mt-2 text-sm opacity-90 sm:text-base">{model.programDisplayName}</p>
+        </div>
+
+        <div className="space-y-5 px-6 py-6">
+          <div>
+            <p className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+              {model.companyDisplayName}
+            </p>
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
+              {model.intro}
+            </p>
+          </div>
+
+          {sections.benefits.length > 0 ? (
+            <section className="space-y-2">
+              <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                {labels.benefitsTitle}
+              </h2>
+              <ul className="space-y-2">
+                {sections.benefits.map((item) => (
+                  <li key={item} className="flex gap-2 text-sm text-[color:var(--aipify-text-secondary)]">
+                    <GreenCheck />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {sections.criteria.length > 0 ? (
+            <section className="space-y-2">
+              <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                {labels.criteriaTitle}
+              </h2>
+              <ul className="list-disc space-y-1 pl-5 text-sm text-[color:var(--aipify-text-secondary)]">
+                {sections.criteria.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.noIncomePromise}</p>
+
+          <div className="flex flex-wrap gap-3 text-sm">
+            {model.termsUrl ? (
+              <a
+                href={model.termsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--aipify-companion-purple)] underline"
+              >
+                {labels.terms}
+              </a>
+            ) : null}
+            {model.privacyUrl ? (
+              <a
+                href={model.privacyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--aipify-companion-purple)] underline"
+              >
+                {labels.privacy}
+              </a>
+            ) : null}
+          </div>
+
+          {/* Registration form — same structure as public; submit disabled in preview */}
+          <form
+            className="space-y-3 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+            }}
+            aria-label={labels.formPreview}
+          >
+            <p className="text-sm font-medium">{labels.formPreview}</p>
+            <label className="block space-y-1 text-sm">
+              <span>{labels.applyName}</span>
+              <input
+                type="text"
+                name="name"
+                disabled={preview}
+                className="w-full rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 disabled:opacity-70"
+                autoComplete="name"
+              />
+            </label>
+            <label className="block space-y-1 text-sm">
+              <span>{labels.applyEmail}</span>
+              <input
+                type="email"
+                name="email"
+                disabled={preview}
+                className="w-full rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2 disabled:opacity-70"
+                autoComplete="email"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled
+              className="inline-flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white opacity-50 sm:w-auto"
+              title={labels.formSubmitDisabled}
+            >
+              {labels.formSubmit}
+            </button>
+            {preview ? (
+              <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                {labels.formSubmitDisabled}
+              </p>
+            ) : null}
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}

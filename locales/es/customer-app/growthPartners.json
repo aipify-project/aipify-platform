@@ -379,7 +379,18 @@
       "openPage": "Abrir página",
       "share": "Compartir",
       "edit": "Editar",
-      "linkCopied": "Enlace copiado."
+      "linkCopied": "Enlace copiado.",
+      "formSubmit": "Solicitar",
+      "formSubmitDisabled": "El envío está desactivado en la vista previa. Se requiere publicar antes de solicitudes en vivo.",
+      "benefitsSectionTitle": "Beneficios",
+      "criteriaSectionTitle": "Criterios",
+      "applyName": "Nombre completo",
+      "applyEmail": "Correo electrónico",
+      "fullPreview": "Vista previa a página completa",
+      "fullPreviewBanner": "Vista previa del operador — misma plantilla pública. No publicada. El envío permanece desactivado.",
+      "fullPreviewUnavailable": "La vista previa no está disponible. Abra el editor de reclutamiento y elija de nuevo la vista previa a página completa.",
+      "fullPreviewBack": "Volver al editor",
+      "gateDiagnosis": "Guardar y Publicar permanecen cerrados hasta que el Agente 4 active el guardado de borradores y la publicación para su organización."
     },
     "overview": {
       "setupRecruitment": "Configurar página de captación",

@@ -896,7 +896,18 @@
       "openPage": "Öppna sida",
       "share": "Dela",
       "edit": "Redigera",
-      "linkCopied": "Länk kopierad."
+      "linkCopied": "Länk kopierad.",
+      "formSubmit": "Ansök",
+      "formSubmitDisabled": "Skicka är inaktiverat i förhandsvisning. Publicering krävs före liveansökningar.",
+      "benefitsSectionTitle": "Fördelar",
+      "criteriaSectionTitle": "Kriterier",
+      "applyName": "Fullständigt namn",
+      "applyEmail": "E-post",
+      "fullPreview": "Helsidesförhandsvisning",
+      "fullPreviewBanner": "Operatörsförhandsvisning — samma offentliga mall. Inte publicerad. Skicka förblir inaktiverat.",
+      "fullPreviewUnavailable": "Förhandsvisning är otillgänglig. Öppna rekryteringsredigeraren och välj helsidesförhandsvisning igen.",
+      "fullPreviewBack": "Tillbaka till redigeraren",
+      "gateDiagnosis": "Spara och Publicera förblir stängda tills Agent 4 aktiverar utkastlagring och publicering för din organisation."
     },
     "overview": {
       "setupRecruitment": "Konfigurera rekryteringssida",

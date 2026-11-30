@@ -50,7 +50,7 @@ export function KompisVisitorWidgetAppPreview({
     <div className={`mx-auto ${frameClass}`} data-kompis-widget-app-preview="v1">
       <div
         className={`relative overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[#F7F6F3] shadow-sm ${
-          compact ? "min-h-[220px]" : "min-h-[320px]"
+          compact ? "min-h-[260px]" : "min-h-[380px]"
         }`}
       >
         {/* Simulated page surface */}

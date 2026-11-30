@@ -8817,7 +8817,8 @@
         "designThemeWarmSunset": "Warm Sunset",
         "designThemeChristmas": "Jul",
         "designThemeWinterFrost": "Winter Frost",
-        "designThemeCelebration": "Celebration"
+        "designThemeCelebration": "Celebration",
+        "designStudioBuyDesignPack": "Kjøp Design Pack"
       },
       "bedrift": {
         "dashboardTitle": "Oversikt for Kompis Bedrift",

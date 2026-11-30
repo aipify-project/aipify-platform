@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon, type HubFeatureIconKind } from "@/components/app/hubs/HubFeatureIcon";
+import { DesignPackExploreCta } from "@/components/app/website-kompis/DesignPackExploreCta";
 import { WebsiteKompisAppearanceDesignSubnav } from "@/components/app/website-kompis/WebsiteKompisAppearanceDesignSubnav";
 import { WebsiteKompisAppearanceEditor } from "@/components/app/website-kompis/WebsiteKompisAppearanceEditor";
 import { WebsiteKompisSiteScopeNav } from "@/components/app/website-kompis/WebsiteKompisSiteScopeNav";
@@ -165,6 +166,9 @@ export default async function WebsiteKompisAppearancePage({ searchParams }: Page
             <p className="mt-2 text-[var(--app-text-muted)]">
               {hubT(t, "web.appearanceVisitorBindBlockedBody")}
             </p>
+            <div className="mt-3">
+              <DesignPackExploreCta label={hubT(t, "web.designStudioBuyDesignPack")} />
+            </div>
           </section>
         ) : null}
 
@@ -193,6 +197,9 @@ export default async function WebsiteKompisAppearancePage({ searchParams }: Page
               {" — "}
               {hubT(t, "web.appearanceCandidateReadyNote")}
             </p>
+            <div className="mt-3">
+              <DesignPackExploreCta label={hubT(t, "web.designStudioBuyDesignPack")} />
+            </div>
           </section>
         ) : (
           <WebsiteKompisAppearanceEditor
