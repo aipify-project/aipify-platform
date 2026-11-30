@@ -1,0 +1,184 @@
+AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_AND_DOMAIN_RECONCILIATION_V24_RESULT
+Agent 1 | Commercial activation + domain pool reconciliation
+Date: 2026-11-30
+COMPLETE=false
+
+================================================================================
+SINGLE-AGENT COMPLIANCE
+================================================================================
+helpers_created=0
+active_delegated_agents=0
+task_tool_used=false
+subagents_used=false
+repository=aipify-project/aipify-platform
+branch_v24=feat/commercial-activation-domain-reconciliation-v24
+continued_from=V23 PR #698
+
+================================================================================
+1. V23 MERGE / DEPLOY
+================================================================================
+PR_#698=MERGED
+merge_commit=0c5e9c925a78e1beb8488c0fe9d3a9ff8e111d82
+merged_at=2026-11-30T04:14:07Z
+head_feature=46d22a89934a5f78f696079a6967fa4455e5383d
+CI_at_merge=Vercel aipify-platform SUCCESS + aipify-platform-iz5z SUCCESS (preview)
+Production_deploy_at_report_time=PENDING
+  APP target_url=https://vercel.com/unonight-platform-s-projects/aipify-platform/E3MncZYApozu3jbpqgEEReqoKB61
+  apex target_url=https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/BAfb48dPhehpuE1bmZJL48fp7XaA
+Status: LIVE=false until both Production deployments READY (not re-polled in a loop).
+SQL/financial actions: none applied.
+
+================================================================================
+2. DOMAIN LICENSE POOL INVESTIGATION (READ-ONLY — NO CAPACITY CHANGE)
+================================================================================
+Organization (historical reference): 32d748eb-9a66-4174-a416-18a813610d3e
+Pool row:
+  included_licenses=1
+  purchased_licenses=2
+  total=3
+  created_at=2026-06-20T02:18:13Z
+  updated_at=2026-10-12T16:33:45Z (matches purchase #2)
+
+Usage (active+pending consume seats; removed does not):
+  active=2  pending=0  removed=1  used=2  available=1
+  Display triple=3/2/1 (capacity-snapshot)
+
+Domains (placeholders — no customer hostnames in Core narrative):
+  DOMENE_PRIMARY_INCLUDED  active  license=included  primary
+  DOMENE_REMOVED_TYPO      removed license=licensed   (created after purchase #1; removed same day)
+  DOMENE_ACTIVE_LICENSED   active  license=licensed
+
+Origin of purchased_licenses=2 (exact audit):
+  Purchase #1 audit_id=4d6b54fb-9b57-48ee-bb73-b14519188fc5
+    at=2026-07-06T20:46:45Z actor=0f1ea9dd-09c4-48af-b890-834fa87c6e06 quantity=1
+    payload={quantity:1} — NO payment_ref / Stripe evt_ / invoice
+  Purchase #2 audit_id=34fa7f7a-fc95-44a8-bcd4-949b0203195e
+    at=2026-10-12T16:33:45Z same actor quantity=1
+    payload={quantity:1} — NO payment_ref / Stripe evt_ / invoice
+
+Mechanism: public.perform_domain_license_action action=purchase_domain_license
+  (migration phase505a) increments purchased_licenses with NO Stripe verification.
+APP guard today: domainActionRefusal(purchase_domain_license)=payment_not_confirmed
+
+payment_events near those dates / domain keywords: NONE linked
+499 NOK Starter Stripe purchase is Sales Partner commercial license — NOT domain pool increments.
+
+Conclusion: both purchased seats are historical RPC increments (manual/test-style capacity),
+not Stripe-backed domain add-on payments. Capacity NOT changed by V24.
+
+Code: lib/domain-license/pool-investigation.ts (+ DOMAIN_POOL_INVESTIGATION_V24_FACTS)
+
+================================================================================
+3. AGENT 2 CAPACITY + EXTRA-SITE CONTRACT
+================================================================================
+Shared snapshot: lib/domain-license/capacity-snapshot.ts (from V23; still authoritative)
+Agent 2 binding: lib/app-commerce/agent2-agent3-activation-contracts.ts
+  purchaseCtaAllowed=false
+  oneSnapshotEverywhere=true
+Extra-site preview (catalog ordinary monthly standard=599 → unit 299.5 NOK at 50%):
+  resolveExtraSiteQuotePreviewFromCatalog() — previewOnly; purchaseEnabled=false
+Core csp_product_variant_prices: zero rows for kompis_web / extra_site (Stripe bind missing)
+Checkout activation: OFF
+
+================================================================================
+4. ADMIN LICENSE SCHEMA vs PRODUCT ARCHITECTURE
+================================================================================
+Existing candidate admin_assign_sales_partner_commercial_license:
+  Supports: Sales Partner commercial ONLY
+  Does NOT grant Kompis Web / Bedrift / Design / extra-site
+  SHA256=81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+  Core installed?=false (preflight still absent)
+Matrix: lib/app-commerce/admin-product-architecture-matrix.ts
+No second licensing system introduced.
+Bedrift/Design/Web admin grants require future product-scoped candidates after Agent 2 product IDs.
+
+================================================================================
+5. SQL CANDIDATES — ACTIVATION-READY (NOT APPLIED)
+================================================================================
+B synthetic supersede:
+  path=docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+  SHA256=251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+  token=YES_V24_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+  Preflight: synthetic 71e683ce-… status=received; evt_1UhA4z… present
+C admin schema:
+  path=docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+  SHA256=81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+  token=YES_V24_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+  Bounded: function+grants only; zero licenses
+Bodies unchanged from V23 (SHA identical). New V24 tokens for this activation pack.
+
+================================================================================
+6. NATIVE STRIPE DELIVERY — OWNER DASHBOARD STEPS
+================================================================================
+Known invoice=in_1UhA4YJYPkrdM68V13P7M7DG subscription=sub_1UhA4w… customer=cus_VibHwV…
+Core still has checkout evt_1UhA4z… only — no invoice.paid evt_ row.
+Agent env: no sk_live — cannot list Events API.
+
+Precise owner steps:
+  1. Stripe Dashboard → Developers → Events
+  2. Filter Customer = cus_VibHwV33kHddv3 OR search in_1UhA4YJYPkrdM68V13P7M7DG
+  3. Open type invoice.paid (preferred) or invoice.payment_succeeded for that invoice
+  4. Copy exact evt_ id (this is the native delivery target)
+  5. Developers → Webhooks → endpoint we_1UhE4dJYPkrdM68VwTYx8GIB
+     Confirm URL https://app.aipify.ai/api/webhooks/stripe
+     Confirm signing secret present (do not paste)
+     Confirm enabled events include invoice.paid / invoice.payment_succeeded
+  6. On the event page → Resend to endpoint we_1UhE4d… (existing event only)
+  7. Verify APP webhook 2xx + Core payment_events gains that evt_ once
+  8. Confirm Platform Salg still shows 499 NOK once (economic dedup)
+Do NOT use operator-signed substitute. Token: YES_V24_STRIPE_NATIVE_RESEND_EXISTING
+
+================================================================================
+7. EXTRA-SITE PURCHASE INTEGRATION
+================================================================================
+Model: 50% of ordinary monthly catalog standard (599 → 299.5) — preview wired
+Stripe price / Core CSP row: MISSING → purchase blocked
+Fulfillment: verified payment only; pending orders do not expand pool
+Activation token: YES_V24_EXTRA_SITE_CHECKOUT (requires price bind + policy for Lifetime/annual)
+
+================================================================================
+8. INVOICES / SALES / ROLLING 24h
+================================================================================
+Code path LIVE only after Production READY for merge 0c5e9c925:
+  Economic dedup + platform-own evt_ sales counting (V23)
+E2E APP Fakturaer / Platform Kundefakturaer / Salg: E2E_BLOCKED (owner session)
+Expected once LIVE: 499 NOK once for checkout/invoice economic cluster
+
+================================================================================
+9. AGENT 3 COMMUNICATION
+================================================================================
+lib/app-commerce/commercial-email-events.ts + agent2-agent3-activation-contracts.ts
+Agent 1 drafts only; Agent 3 owns transport; Stripe owns payment receipts
+agent1MaySend=false
+
+================================================================================
+TRACK STATUS
+================================================================================
+V23_merge                 LIVE_pending_deploy (merged; Production PENDING at report)
+Domain_pool_investigation OPERATIONAL (read-only facts recorded; capacity unchanged)
+Agent2_capacity_contract  INTEGRATION_READY
+Admin_architecture_matrix CODE_READY (SP schema only; others blocked)
+SQL_B_C_activation        BLOCKED (await YES_V24_*)
+Native_stripe_delivery    BLOCKED (owner Dashboard + YES resend)
+Extra_site_checkout       BLOCKED (preview only; purchase OFF)
+Invoices_sales_E2E        E2E_BLOCKED
+Agent3_notifications      INTEGRATION_READY (no send)
+COMPLETE                  false
+
+================================================================================
+TESTS
+================================================================================
+npx tsx lib/domain-license/pool-investigation.test.ts OK
+npx tsx lib/domain-license/capacity-snapshot.test.ts OK
+npx tsx lib/platform-portal/commerce-sale-economic-key.test.ts OK
+
+================================================================================
+REMAINING FOR COMPLETE=true
+================================================================================
+1. Both Production deployments READY for 0c5e9c925 + owner E2E sales/docs
+2. Native invoice evt_ delivery evidence (and optional YES resend)
+3. Optional YES apply B (synthetic supersede) / C (admin schema only)
+4. Stripe extra-site price publish + YES_V24_EXTRA_SITE_CHECKOUT
+5. Product-scoped admin candidates for Bedrift/Design/Web if owner requires admin grants
+
+END OF RESULT.
