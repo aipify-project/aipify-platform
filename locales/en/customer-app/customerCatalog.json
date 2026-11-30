@@ -54,6 +54,13 @@
     "productInfo": "Product info",
     "salesPartnerBenefit1": "Own registration page",
     "salesPartnerBenefit2": "Sales links and statistics",
-    "salesPartnerBenefit3": "Commission and settlement"
+    "salesPartnerBenefit3": "Commission and settlement",
+    "designPackTitle": "Aipify Design Pack",
+    "designPackDescription": "Unlock premium themes for one website. One-time purchase. Requires active Buddy Web.",
+    "designPackBenefit1": "All current and future premium themes for the licensed website",
+    "designPackBenefit2": "One-time payment — no recurring subscription",
+    "designPackBenefit3": "Standard themes stay included with Buddy Web at no extra cost",
+    "oneTime": "One-time",
+    "perWebsite": "Per website"
   }
 }

@@ -112,14 +112,30 @@ export function AppProductStoreCard({
   });
   const showProductHero = Boolean(heroSrc) && !heroFailed;
   const visibleBenefits = benefits.slice(0, 5);
-  const preferredInterval: CatalogInterval = interval ?? "month";
+  const oneTimePrice = priceForInterval(product, "one_time");
   const monthPrice = priceForInterval(product, "month");
   const yearPrice = priceForInterval(product, "year");
+  const preferredInterval: CatalogInterval =
+    oneTimePrice && !monthPrice && !yearPrice
+      ? "one_time"
+      : interval === "year"
+        ? "year"
+        : interval === "one_time"
+          ? "one_time"
+          : "month";
   const selectedPrice =
-    preferredInterval === "year"
-      ? yearPrice ?? monthPrice
-      : monthPrice ?? yearPrice;
+    preferredInterval === "one_time"
+      ? oneTimePrice ?? monthPrice ?? yearPrice
+      : preferredInterval === "year"
+        ? yearPrice ?? monthPrice ?? oneTimePrice
+        : monthPrice ?? yearPrice ?? oneTimePrice;
   const selectedFormatted = selectedPrice ? formatPrice(selectedPrice, locale) : null;
+  const intervalCaption =
+    selectedPrice?.interval === "one_time"
+      ? `${labels.oneTime} · ${labels.perWebsite}`
+      : selectedPrice?.interval === "year"
+        ? labels.perYear
+        : labels.perMonth;
   const canPurchase =
     product.checkoutEnabled && product.prices.some((price) => Boolean(price.offerId));
   const showLifetimeNoRenewal = product.state === "active" && product.lifetime;
@@ -203,8 +219,7 @@ export function AppProductStoreCard({
                 {selectedFormatted}
               </p>
               <p className="text-xs text-[var(--app-text-muted)]">
-                {selectedPrice.interval === "year" ? labels.perYear : labels.perMonth} ·{" "}
-                {labels.taxExclusive}
+                {intervalCaption} · {labels.taxExclusive}
               </p>
             </div>
           ) : product.state === "active" ? null : (

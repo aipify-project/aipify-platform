@@ -54,6 +54,13 @@
     "productInfo": "Informacje o produkcie",
     "salesPartnerBenefit1": "Własna strona rejestracji",
     "salesPartnerBenefit2": "Linki sprzedażowe i statystyki",
-    "salesPartnerBenefit3": "Prowizja i rozliczenia"
+    "salesPartnerBenefit3": "Prowizja i rozliczenia",
+    "designPackTitle": "Aipify Design Pack",
+    "designPackDescription": "Odblokuj motywy premium dla jednej witryny. Zakup jednorazowy. Wymaga aktywnego Buddy Web.",
+    "designPackBenefit1": "Wszystkie obecne i przyszłe motywy premium dla licencjonowanej witryny",
+    "designPackBenefit2": "Płatność jednorazowa — bez subskrypcji cyklicznej",
+    "designPackBenefit3": "Motywy standardowe pozostają w Buddy Web bez dodatkowych kosztów",
+    "oneTime": "Jednorazowo",
+    "perWebsite": "Na witrynę"
   }
 }

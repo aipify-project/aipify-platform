@@ -8643,7 +8643,7 @@
       "usageDescription": "Se tilldelad Kompis Web-plan och svarsanvändning från Core. Den här sidan startar inget köp.",
       "siteScopeLabel": "Webbplats",
       "siteScopeHint": "Siffror och genvägar följer webbplatsen du väljer. Varje webbplats har egen FAQ och anslutning.",
-      "appearanceSiteWorkspaceNote": "Utseende gäller Kompis Web-arbetsytan. Teman per webbplats förblir spärrade tills Design Pack-publicering är godkänd."
+      "appearanceSiteWorkspaceNote": "Utseendeutkast följer den valda webbplatsen. Premiumtemer för besökare låses upp med Design Pack för den webbplatsen efter bekräftad betalning."
     },
     "foundationDashboard": {
       "eyebrow": "Översikt",

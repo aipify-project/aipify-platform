@@ -22,6 +22,11 @@ export type CustomerCatalogLabels = {
   salesPartnerDescription: string;
   /** Published Sales Partner benefits when Core locale media has none yet. */
   salesPartnerBenefits: string[];
+  designPackTitle: string;
+  designPackDescription: string;
+  designPackBenefits: string[];
+  oneTime: string;
+  perWebsite: string;
   productInfo: string;
   stateActive: string;
   stateLifetime: string;
@@ -84,6 +89,15 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
       pick("salesPartnerBenefit2"),
       pick("salesPartnerBenefit3"),
     ].filter((item) => item && !item.startsWith("customerApp.")),
+    designPackTitle: pick("designPackTitle"),
+    designPackDescription: pick("designPackDescription"),
+    designPackBenefits: [
+      pick("designPackBenefit1"),
+      pick("designPackBenefit2"),
+      pick("designPackBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    oneTime: pick("oneTime"),
+    perWebsite: pick("perWebsite"),
     productInfo: pick("productInfo"),
     stateActive: pick("stateActive"),
     stateLifetime: pick("stateLifetime"),

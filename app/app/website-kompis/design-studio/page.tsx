@@ -62,20 +62,30 @@ export default async function KompisDesignStudioPage({ searchParams }: PageProps
     appearanceRead.kind === "available" ? appearanceRead.settings : null,
   );
 
-  // Entitlement from confirmed catalog keys only — never invent active license.
-  // Agent 1 must surface design_pack in entitlement reads before premium unlocks.
+  // Per-site Design Pack only — org product key alone never unlocks premium.
+  // Agent 1 must project entitledInstallIds after verified payment.
   const catalogLocale =
     locale === "no" || locale === "sv" || locale === "da" || locale === "pl" || locale === "uk" || locale === "es"
       ? locale
       : "en";
   let activeProductKeys: string[] | null = null;
+  let hasActiveKompisWeb: boolean | null = null;
   try {
     const catalog = await loadAppSoftwareCatalog(catalogLocale);
     activeProductKeys = [...catalog.activeProductKeys];
+    hasActiveKompisWeb =
+      activeProductKeys.includes("kompis_web") || activeProductKeys.includes("website_kompis");
   } catch {
     activeProductKeys = null;
+    hasActiveKompisWeb = null;
   }
-  const entitlement = resolveDesignPackEntitlement({ activeProductKeys });
+  const entitlement = resolveDesignPackEntitlement({
+    activeProductKeys,
+    // Until Agent 1 projects install-scoped DTO, premium stays locked (fail-closed).
+    entitledInstallIds: null,
+    selectedInstallId: siteContext.selectedInstallId,
+    hasActiveKompisWeb,
+  });
   const entitled = entitlement.active === true;
 
   const themeLabelKey: Record<DesignStudioThemeId, string> = {
