@@ -1,0 +1,84 @@
+AIPIFY_AGENT_4_SALES_PARTNER_INTEGRATION_COMPLETION_MASTER_V25_YES_PACK
+One consolidated pack — exact YES required per item. This file grants none.
+Date: 2026-11-30
+Merge SHA (APP already merged): 7c05f80528e35452abb39fd9d3f7b370c4e37d65
+PR: https://github.com/aipify-project/aipify-platform/pull/689 (MERGED)
+Environments: Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
+
+────────────────────────────────────────
+ITEM A — Ordinary code merge/deploy (APP)
+Status: DONE for PR #689 merge. Confirm both Production aliases READY on 7c05f8052
+  (or descendant). No further YES required for that merge.
+Ask: (informational) confirm_prod_aliases_ready_7c05f8052
+
+────────────────────────────────────────
+ITEM B — Merchant Core schema shell (tables only)
+File: supabase/migrations/candidates/20261130120000_sales_partner_merchant_recruitment_commission_conversion_v1.sql
+SHA256: 1476e64ad506213f9af65d84d4c5a2d3f72b5af923a0e4ee6b52591cbad17eff
+Target order: Staging first → Production
+Effects: Creates sales_partner_recruitment_landings, sales_partner_merchant_commission_rules,
+sales_partner_merchant_conversion_events; revoke all from public/anon/authenticated.
+Does NOT create RPCs; does NOT flip APP flags; does NOT credit orders; does NOT email.
+Preflight: to_regclass of three tables is null (verified Production).
+Postflight: three tables exist; revoke all; row counts 0.
+Rollback: DROP TABLE those three (only if empty / owner-approved).
+Ask: YES apply_merchant_recruitment_commission_conversion_schema_shell_staging_then_production
+
+────────────────────────────────────────
+ITEM C — Recruitment draft/publish Core RPCs + APP flags
+Depends: Item B applied.
+Need: security-definer RPCs for draft save + publish snapshot + public slug read;
+then flip RECRUITMENT_LANDING_WRITES_ACTIVATED + RECRUITMENT_LANDING_PUBLISH_ACTIVATED.
+APP files (current fail-closed hashes):
+  recruitment-landing.ts 584dc6aa3687424bde3fc0de236af3e72fe3e74e9333031db9a54d3e7975f694
+  recruitment/route.ts 81ab4d7be1fed8bda8669fbb8e1f8b02858ac54d0c3681e5b234627c4cd18f11
+Ask: YES recruitment_landing_core_rpc_and_app_flags_production
+(Do not reuse old branding write YES.)
+
+────────────────────────────────────────
+ITEM D — Merchant commission rule Core persist + APP flag
+Depends: Item B.
+Need: RPC effective-dated rules + order snapshot; flip MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED.
+  commission-rules.ts 7187f834fa4758e9348aa6ffa82ce5c2386b7e3d70e4d2c15fe37b4050e33b98
+  commission-rules/route.ts 30f1db1278c2adc7adbdcd29a044d1d3b581d9e4682da16d195e3a823c787ecd
+Ask: YES merchant_commission_rule_writer_production
+
+────────────────────────────────────────
+ITEM E — Conversion ingest Core credit (local_fixture first)
+Depends: Item B + D.
+Need: Idempotent ledger bound to tenant/program/seller/link; flip
+MERCHANT_CONVERSION_INGEST_ACTIVATED for local_fixture only.
+  merchant-conversion.ts ba84aca131db8f928904e096d2d97abacc2bedd095af176d03338e0b2e1e6205
+  conversions/ingest/route.ts f2f7f5e3d6ce0db6dbd7175723e7847b46adcf931cf6ae1d443d3ab179726f3b
+Ask: YES merchant_conversion_ingest_local_fixture_production
+(No Shopify/Woo live credentials in this YES.)
+
+────────────────────────────────────────
+ITEM F — Branding dual-membership assert fix (Production root cause)
+File: supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+SHA256: 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+Target: Staging then Production
+Effects: Replace _sp_branding_assert_write_actor so CSP profile alone does not deny when
+active tenant_commercial license exists for the resolved organization.
+Does NOT flip branding gate (already writes_enabled=true Production).
+Does NOT delete branding rows. Does NOT enable recruitment writers.
+Preflight: branding_rows=0; gate writes_enabled=true; license+program active for tenant.
+Postflight: owner/admin with dual membership can upsert; branding_rows>=1 after owner save;
+CSP-only without commercial license still denied.
+Rollback: restore prior function body from Production definition backup.
+Ask: YES branding_assert_dual_membership_fix_staging_then_production
+
+────────────────────────────────────────
+ITEM G — Seller invitation email transport
+Separate Agent 3 coordination. Recorded≠delivered already honest.
+Ask: YES sales_partner_seller_invite_email_transport
+
+────────────────────────────────────────
+NOT REQUESTED
+────────────────────────────────────────
+- Live Shopify/Woo OAuth / plugins / merchant store credentials
+- Automatic payouts / bank / Stripe Connect
+- Re-YES branding gate ON (already LIVE Production)
+- Kompis public chain changes
+- Destructive data ops / seed users / auth bypass
+- Delivery of this file is NOT approval
