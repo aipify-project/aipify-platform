@@ -8,7 +8,17 @@ import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-comme
 import type { RecruitmentLandingDraft } from "@/lib/sales-partner-commercial-product/recruitment-landing";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
+/** Shared APP seller workspace — never a parallel legacy portal. */
+export const SALES_PARTNER_SELLER_SIGN_IN_PATH =
+  `/login?next=${encodeURIComponent(SALES_PARTNER_COMMERCIAL_SURFACE_BASE)}` as const;
+
 type Props = { labels: SalesPartnerCommercialLabels };
+
+function absoluteFromPath(path: string): string {
+  if (path.startsWith("http")) return path;
+  if (typeof window !== "undefined") return `${window.location.origin}${path}`;
+  return path;
+}
 
 export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
   const [landing, setLanding] = useState<RecruitmentLandingDraft | null>(null);
@@ -39,22 +49,21 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
   const isPublished = landing?.status === "published";
   const publicUrl =
     isPublished && landing?.publicPath
-      ? landing.publicPath.startsWith("http")
-        ? landing.publicPath
-        : typeof window !== "undefined"
-          ? `${window.location.origin}${landing.publicPath}`
-          : landing.publicPath
+      ? absoluteFromPath(landing.publicPath)
       : null;
+  const sellerSignInUrl = absoluteFromPath(SALES_PARTNER_SELLER_SIGN_IN_PATH);
 
-  const copyLink = useCallback(async () => {
-    if (!publicUrl) return;
-    try {
-      await navigator.clipboard.writeText(publicUrl);
-      setCopyNotice(labels.recruitmentLinkCopied);
-    } catch {
-      setCopyNotice(labels.retry);
-    }
-  }, [publicUrl, labels.recruitmentLinkCopied, labels.retry]);
+  const copyText = useCallback(
+    async (value: string) => {
+      try {
+        await navigator.clipboard.writeText(value);
+        setCopyNotice(labels.recruitmentLinkCopied);
+      } catch {
+        setCopyNotice(labels.retry);
+      }
+    },
+    [labels.recruitmentLinkCopied, labels.retry],
+  );
 
   const shareLink = useCallback(async () => {
     if (!publicUrl) return;
@@ -69,11 +78,11 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
         /* fall through to copy */
       }
     }
-    await copyLink();
-  }, [publicUrl, landing?.programDisplayName, labels.recruitmentTitle, copyLink]);
+    await copyText(publicUrl);
+  }, [publicUrl, landing?.programDisplayName, labels.recruitmentTitle, copyText]);
 
   return (
-    <section className={`${AppLayoutClasses.card} space-y-3`}>
+    <section className={`${AppLayoutClasses.card} space-y-4`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <h2 className="font-semibold">{labels.recruitmentCardTitle}</h2>
@@ -93,58 +102,94 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
         />
       </div>
 
-      {isPublished && publicUrl ? (
-        <>
-          <p className="break-all rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-3 py-2 text-sm">
-            {publicUrl}
-          </p>
+      {/* SP-JOURNEY01 — public recruitment link */}
+      <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] p-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+          {labels.recruitmentLinkTitle}
+        </p>
+        {isPublished && publicUrl ? (
+          <>
+            <p className="break-all rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-3 py-2 text-sm">
+              {publicUrl}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void copyText(publicUrl)}
+                className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              >
+                {labels.recruitmentCopyLink}
+              </button>
+              <a
+                href={publicUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              >
+                {labels.recruitmentOpenPage}
+              </a>
+              <button
+                type="button"
+                onClick={() => void shareLink()}
+                className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              >
+                {labels.recruitmentShare}
+              </button>
+              <Link
+                href={editorHref}
+                className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              >
+                {labels.recruitmentEdit}
+              </Link>
+            </div>
+          </>
+        ) : (
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => void copyLink()}
-              className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-            >
-              {labels.recruitmentCopyLink}
-            </button>
-            <a
-              href={publicUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-            >
-              {labels.recruitmentOpenPage}
-            </a>
-            <button
-              type="button"
-              onClick={() => void shareLink()}
-              className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-            >
-              {labels.recruitmentShare}
-            </button>
             <Link
               href={editorHref}
               className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
+              {labels.overviewSetupRecruitment}
+            </Link>
+            <Link
+              href={editorHref}
+              className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+            >
               {labels.recruitmentEdit}
             </Link>
           </div>
-        </>
-      ) : (
+        )}
+      </div>
+
+      {/* SP-JOURNEY01 — seller sign-in (shared APP shell) */}
+      <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] p-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+          {labels.recruitmentSellerPortalTitle}
+        </p>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.recruitmentSellerPortalBody}
+        </p>
+        <p className="break-all rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-3 py-2 text-sm">
+          {sellerSignInUrl}
+        </p>
         <div className="flex flex-wrap gap-2">
-          <Link
-            href={editorHref}
-            className="inline-flex min-h-10 items-center rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-          >
-            {labels.overviewSetupRecruitment}
-          </Link>
-          <Link
-            href={editorHref}
+          <button
+            type="button"
+            onClick={() => void copyText(sellerSignInUrl)}
             className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
           >
-            {labels.recruitmentEdit}
-          </Link>
+            {labels.recruitmentSellerPortalCopy}
+          </button>
+          <a
+            href={SALES_PARTNER_SELLER_SIGN_IN_PATH}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-3 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+          >
+            {labels.recruitmentSellerPortalOpen}
+          </a>
         </div>
-      )}
+      </div>
 
       {copyNotice ? (
         <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">

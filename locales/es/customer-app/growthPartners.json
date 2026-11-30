@@ -282,7 +282,9 @@
       "learningEmpty": "Aún no hay elementos de aprendizaje publicados.",
       "learningNoExam": "Los exámenes y certificados pertenecen a Growth Partners gratuito — no a este programa de vendedores de pago.",
       "materialsUploadCta": "Subir material",
-      "materialsUploadBlocked": "La carga y publicación se abren cuando el almacenamiento esté autorizado para su organización."
+      "materialsUploadBlocked": "La carga y publicación se abren cuando el almacenamiento esté autorizado para su organización.",
+      "inviteSellersCta": "Invitar o aprobar vendedores",
+      "learningCreateBlocked": "Crear artículos de aprendizaje se abre cuando los escritores de aprendizaje del comercio estén autorizados para tu organización."
     },
     "salesHub": {
       "title": "Ventas y comisión",
@@ -390,7 +392,12 @@
       "fullPreviewBanner": "Vista previa del operador — misma plantilla pública. No publicada. El envío permanece desactivado.",
       "fullPreviewUnavailable": "La vista previa no está disponible. Abra el editor de reclutamiento y elija de nuevo la vista previa a página completa.",
       "fullPreviewBack": "Volver al editor",
-      "gateDiagnosis": "Guardar y Publicar permanecen cerrados hasta que el Agente 4 active el guardado de borradores y la publicación para su organización."
+      "gateDiagnosis": "Guardar y Publicar permanecen cerrados hasta que el Agente 4 active el guardado de borradores y la publicación para su organización.",
+      "sellerPortalTitle": "Inicio de sesión del vendedor",
+      "sellerPortalBody": "Los vendedores aprobados inician sesión en el espacio compartido de Aipify — no en un portal separado.",
+      "sellerPortalCopy": "Copiar enlace de acceso",
+      "sellerPortalOpen": "Abrir acceso de vendedor",
+      "recruitmentLinkTitle": "Página pública de reclutamiento"
     },
     "overview": {
       "setupRecruitment": "Configurar página de captación",

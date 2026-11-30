@@ -799,7 +799,9 @@
       "learningEmpty": "Ingen publiserte læringselementer ennå.",
       "learningNoExam": "Eksamener og sertifikater hører til gratis Growth Partners — ikke dette betalte selgerprogrammet.",
       "materialsUploadCta": "Last opp materiale",
-      "materialsUploadBlocked": "Opplasting og publisering åpner når lagring er autorisert for organisasjonen din."
+      "materialsUploadBlocked": "Opplasting og publisering åpner når lagring er autorisert for organisasjonen din.",
+      "inviteSellersCta": "Inviter eller godkjenn selgere",
+      "learningCreateBlocked": "Oppretting av læringsartikler åpnes når forfattere for merchant-læring er autorisert for organisasjonen din."
     },
     "salesHub": {
       "title": "Salg og provisjon",
@@ -907,7 +909,12 @@
       "fullPreviewBanner": "Operatørforhåndsvisning — samme offentlige mal. Ikke publisert. Innsending forblir deaktivert.",
       "fullPreviewUnavailable": "Forhåndsvisning er utilgjengelig. Åpne rekrutteringseditoren og velg full sideforhåndsvisning på nytt.",
       "fullPreviewBack": "Tilbake til editor",
-      "gateDiagnosis": "Lagre og Publiser forblir stengt til Agent 4 aktiverer utkastlagring og publisering for organisasjonen din."
+      "gateDiagnosis": "Lagre og Publiser forblir stengt til Agent 4 aktiverer utkastlagring og publisering for organisasjonen din.",
+      "sellerPortalTitle": "Selgerinnlogging",
+      "sellerPortalBody": "Godkjente selgere logger inn via det delte Aipify-arbeidsområdet — ikke en separat portal.",
+      "sellerPortalCopy": "Kopier innloggingslenke",
+      "sellerPortalOpen": "Åpne selgerinnlogging",
+      "recruitmentLinkTitle": "Offentlig rekrutteringsside"
     },
     "overview": {
       "setupRecruitment": "Sett opp rekrutteringsside",

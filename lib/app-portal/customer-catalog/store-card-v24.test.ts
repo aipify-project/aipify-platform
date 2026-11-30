@@ -33,10 +33,11 @@ assert.doesNotMatch(cardSrc, /Sell Aipify/);
 assert.match(catalogSrc, /AppProductStoreCard/);
 assert.match(catalogSrc, /min-\[1200px\]:grid-cols-4/);
 assert.match(catalogSrc, /resolveCatalogProductTitle/);
-assert.match(catalogSrc, /salesPartnerBenefits/);
-assert.match(catalogSrc, /kompisWebBenefits/);
+assert.match(catalogSrc, /resolveCatalogProductDescription\(product, labels, locale\)/);
+assert.match(catalogSrc, /kompisWebBenefits|resolveCatalogProductBenefits/);
 assert.match(modalSrc, /showModal/);
 assert.match(modalSrc, /APP_STORE_BRAND_LOGO_SRC/);
+assert.match(modalSrc, /pricingHeading/);
 assert.ok(APP_STORE_BRAND_LOGO_SRC.startsWith("/website-kompis/"));
 
 assert.equal(
@@ -75,6 +76,18 @@ for (const locale of locales) {
   assert.ok(String(catalog.designPackBenefit1).length > 2);
 }
 
+assert.match(
+  JSON.parse(
+    readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
+  ).customerCatalog.salesPartnerDescription,
+  /selgernettverk/i,
+);
+assert.equal(
+  JSON.parse(
+    readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
+  ).customerCatalog.stateLifetime,
+  "Livstidslisens",
+);
 assert.equal(
   JSON.parse(
     readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),

@@ -11,6 +11,8 @@ import type {
   CatalogProduct,
 } from "@/lib/app-portal/customer-catalog/model";
 import {
+  resolveCatalogProductBenefits,
+  resolveCatalogProductDescription,
   resolveCatalogProductTitle,
   resolveDependencyProductLabel,
 } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
@@ -18,7 +20,12 @@ import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
-export { resolveCatalogProductTitle, resolveDependencyProductLabel };
+export {
+  resolveCatalogProductBenefits,
+  resolveCatalogProductDescription,
+  resolveCatalogProductTitle,
+  resolveDependencyProductLabel,
+};
 
 type CustomerProductCatalogProps = {
   labels: CustomerCatalogLabels;
@@ -52,32 +59,6 @@ function categoryLabel(category: CatalogCategory, labels: CustomerCatalogLabels)
   if (category.labelKey === "voice") return labels.voice;
   if (category.labelKey === "addons") return labels.addons;
   return category.label ?? labels.otherCategory;
-}
-
-export function resolveCatalogProductDescription(
-  product: CatalogProduct,
-  labels: CustomerCatalogLabels,
-): string | null {
-  if (product.description && product.description.trim().length > 0) {
-    return product.description.trim();
-  }
-  if (product.descriptionKey === "kompisWeb") return labels.kompisWebDescription;
-  if (product.descriptionKey === "kompisBedrift") return labels.kompisBedriftDescription;
-  if (product.descriptionKey === "salesPartner") return labels.salesPartnerDescription;
-  if (product.descriptionKey === "designPack") return labels.designPackDescription;
-  return null;
-}
-
-function resolveCatalogProductBenefits(
-  product: CatalogProduct,
-  labels: CustomerCatalogLabels,
-): string[] {
-  if (product.features.length > 0) return product.features;
-  if (product.titleKey === "kompisWeb") return labels.kompisWebBenefits;
-  if (product.titleKey === "kompisBedrift") return labels.kompisBedriftBenefits;
-  if (product.titleKey === "salesPartner") return labels.salesPartnerBenefits;
-  if (product.titleKey === "designPack") return labels.designPackBenefits;
-  return [];
 }
 
 export function CustomerProductCatalog({
@@ -182,8 +163,8 @@ export function CustomerProductCatalog({
         >
           {products.map((product) => {
             const title = resolveCatalogProductTitle(product, labels);
-            const description = resolveCatalogProductDescription(product, labels);
-            const benefits = resolveCatalogProductBenefits(product, labels);
+            const description = resolveCatalogProductDescription(product, labels, locale);
+            const benefits = resolveCatalogProductBenefits(product, labels, locale);
             return (
               <AppProductStoreCard
                 key={product.id}
@@ -208,8 +189,8 @@ export function CustomerProductCatalog({
           onClose={() => setInfoProductId(null)}
           product={infoProduct}
           title={resolveCatalogProductTitle(infoProduct, labels)}
-          description={resolveCatalogProductDescription(infoProduct, labels)}
-          benefits={resolveCatalogProductBenefits(infoProduct, labels)}
+          description={resolveCatalogProductDescription(infoProduct, labels, locale)}
+          benefits={resolveCatalogProductBenefits(infoProduct, labels, locale)}
           labels={{
             productInfo: labels.productInfo,
             closePurchase: labels.closePurchase,
@@ -218,7 +199,17 @@ export function CustomerProductCatalog({
             openProduct: labels.openProduct,
             startPurchase: labels.startPurchase,
             purchaseClosed: labels.purchaseClosed,
+            pricingHeading: labels.pricingHeading,
+            selectPlan: labels.selectPlan,
+            taxExclusive: labels.taxExclusive,
+            requiresProduct: labels.requiresProduct,
+            stateLifetime: labels.stateLifetime,
+            perMonth: labels.perMonth,
+            perYear: labels.perYear,
+            oneTime: labels.oneTime,
           }}
+          locale={locale}
+          dependencyLabel={(key) => resolveDependencyProductLabel(key, labels)}
           onBuy={() => setPurchaseProductId(infoProduct.id)}
         />
       ) : null}
@@ -229,7 +220,7 @@ export function CustomerProductCatalog({
           onClose={() => setPurchaseProductId(null)}
           product={purchaseProduct}
           title={resolveCatalogProductTitle(purchaseProduct, labels)}
-          description={resolveCatalogProductDescription(purchaseProduct, labels)}
+          description={resolveCatalogProductDescription(purchaseProduct, labels, locale)}
           labels={labels}
           locale={locale}
           initialInterval={interval}

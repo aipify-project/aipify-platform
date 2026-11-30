@@ -1,0 +1,44 @@
+AIPIFY_AGENT_2_PRODUCT_AND_SALES_PARTNER_END_TO_END_CLOSURE_V7_RESULT
+2026-11-30 | Agent 2 | helpers=0 | COMPLETE=NO
+
+BASE
+- Repo: aipify-project/aipify-platform
+- Worktree: aipify-app-product-sp-e2e-closure-v7-20261130
+- Branch: agent/app-product-sp-e2e-closure-v7-20261130
+- Parent main: ee823b73c (#732 / V6 LIVE ancestry)
+
+CODE_READY (this delivery)
+PINFO01 — Product info modal enriched (pricing packages, prerequisites, lifetime, select-plan CTA, green selected package outline). Four-column Explore cards preserved. Design Pack / Sales Partner heroes do not reuse Kompis Web art (logo fallback until verified media).
+PINFO02 — Package/price list from published Core offers only; green outline + icon for selected/single plan; Manage vs select-plan CTAs; NO Livstidslisens retained. No invented tiers/prices/checkout.
+PINFO03 — Locale-aware description/benefits precedence: when UI ≠ en and Core packaging looks English, prefer localized dictionary; genuine non-EN Core still wins. Enriched SP descriptions in no/da/sv/es/pl; capacity-tier benefits restored (10 aktive selgere / equivalents).
+SP-JOURNEY01 — Overview dual durable links: public recruitment (open/copy/share/edit) + seller sign-in `/login?next=/app/sales-partner` (open/copy). No invented public path; no private invitation tokens.
+SP-JOURNEY02 — Add language uses flag+name tiles (no native dropdown). Translate/Save/Publish remain honestly gated (Agent 4 writers).
+SP-JOURNEY06 — Messages New CTA keeps icon+text (MessageSquarePlus), approved compact button shape.
+SP-JOURNEY07 — Marketing links empty → actionable invite/approve sellers CTA; materials/learning empty states with named blocked upload/create reasons.
+
+TESTS (local)
+- lib/app-portal/customer-catalog/resolve-product-copy.test.ts: ok
+- lib/app-portal/customer-catalog/store-card-v24.test.ts: ok
+- lib/sales-partner-commercial-product/sp-journey-v7.contract.test.ts: ok
+- lib/sales-partner-commercial-product/owner-module-tabs.test.ts: ok
+
+BLOCKED / NOT OPERATIONAL
+SP-JOURNEY03–05,08 — Commission/tracking/email E2E + full owner journey: E2E_BLOCKED (auth/browser session). Writers/public publish/email send/Stripe remain Agent 4/3/1 with separate YES.
+Recruitment Save/Publish — RECRUITMENT_*_ACTIVATED gates (Agent 4).
+Materials upload / learning create — writer not activated (Agent 4).
+Kompis translate — RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED false.
+Design Pack SQL YES pack — PREPARED_ONLY (unchanged; Agent 1 approval).
+VISUAL_QA_BLOCKED / E2E_BLOCKED — no authenticated Preview session for owner screenshot rematch.
+
+OWNER ASSISTED VERIFY (after LIVE)
+1. https://app.aipify.ai/app/explore — NO locale: Sales Partner description/benefits not English packaging; Productinfo shows packages + Livstidslisens when applicable.
+2. /app/sales-partner — dual recruitment + seller sign-in links.
+3. /app/sales-partner/settings?tab=recruitment — language tiles; Save/Publish show honest blocked title if gated.
+4. /app/sales-partner/marketing?tab=links|materials|learning — empty CTAs / blocked reasons.
+5. Seller test (NO Production account without YES): open copied `/login?next=/app/sales-partner` as approved seller role after owner-approved Staging fixture.
+
+YES_PACK
+- Ordinary code only (this PR). No SQL/apply, no Stripe, no email send, no public publish, no Production user create.
+- SQL Design Pack / recruitment writers: still PREPARED_ONLY — not requested here.
+
+COMPLETE=NO — CODE_LIVE pending merge; OPERATIONAL incomplete until auth E2E or owner deferral.

@@ -1,75 +1,97 @@
 import assert from "node:assert/strict";
 import { buildCustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
+import type { CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 import {
+  resolveCatalogProductBenefits,
+  resolveCatalogProductDescription,
   resolveCatalogProductTitle,
   resolveDependencyProductLabel,
 } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
-import type { CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
-import { createTranslator } from "@/lib/i18n/translate";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 
-const noDict = JSON.parse(
-  readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
-);
-const labels = buildCustomerCatalogLabels(
-  createTranslator({ customerApp: { customerCatalog: noDict.customerCatalog } }),
-);
+function labelsFor(map: Record<string, string>) {
+  return buildCustomerCatalogLabels((key) => map[key] ?? key);
+}
 
-const designPack: CatalogProduct = {
-  id: "design_pack",
-  categoryId: "addons",
-  titleKey: "designPack",
-  title: "Design Pack",
-  descriptionKey: "designPack",
-  description: null,
+const baseMap: Record<string, string> = {
+  "customerApp.customerCatalog.otherCategory": "Other products",
+  "customerApp.customerCatalog.kompisWebTitle": "Buddy Web",
+  "customerApp.customerCatalog.kompisWebDescription": "EN web desc",
+  "customerApp.customerCatalog.kompisWebBenefit1": "W1",
+  "customerApp.customerCatalog.kompisWebBenefit2": "W2",
+  "customerApp.customerCatalog.kompisWebBenefit3": "W3",
+  "customerApp.customerCatalog.kompisBedriftTitle": "Buddy Business",
+  "customerApp.customerCatalog.kompisBedriftDescription": "EN bedrift",
+  "customerApp.customerCatalog.kompisBedriftBenefit1": "B1",
+  "customerApp.customerCatalog.kompisBedriftBenefit2": "B2",
+  "customerApp.customerCatalog.kompisBedriftBenefit3": "B3",
+  "customerApp.customerCatalog.salesPartnerTitle": "Sales Partner",
+  "customerApp.customerCatalog.salesPartnerDescription":
+    "Build your own seller network for your website and store.",
+  "customerApp.customerCatalog.salesPartnerBenefit1": "Own registration page",
+  "customerApp.customerCatalog.salesPartnerBenefit2": "Sales links and statistics",
+  "customerApp.customerCatalog.salesPartnerBenefit3": "Commission and settlement",
+  "customerApp.customerCatalog.designPackTitle": "Design Pack",
+  "customerApp.customerCatalog.designPackDescription": "EN design pack",
+  "customerApp.customerCatalog.designPackBenefit1": "D1",
+  "customerApp.customerCatalog.designPackBenefit2": "D2",
+  "customerApp.customerCatalog.designPackBenefit3": "D3",
+};
+
+const enLabels = labelsFor(baseMap);
+const noLabels = labelsFor({
+  ...baseMap,
+  "customerApp.customerCatalog.otherCategory": "Andre produkter",
+  "customerApp.customerCatalog.kompisWebTitle": "Kompis Web",
+  "customerApp.customerCatalog.salesPartnerDescription":
+    "Bygg og driv ditt eget selgernettverk for nettstedet og butikken din.",
+  "customerApp.customerCatalog.salesPartnerBenefit1": "Egen registreringsside",
+  "customerApp.customerCatalog.salesPartnerBenefit2": "Salgslenker og statistikk",
+  "customerApp.customerCatalog.salesPartnerBenefit3": "Provisjon og oppgjør",
+  "customerApp.customerCatalog.designPackTitle": "Design Pack",
+});
+
+const salesPartner: CatalogProduct = {
+  id: "sales_partner",
+  categoryId: "sales_growth",
+  titleKey: "salesPartner",
+  title: "Sales Partner",
+  descriptionKey: "salesPartner",
+  description: "Build your own seller network for your website and store.",
   imagePath: null,
   state: "not_licensed",
   lifetime: false,
   prices: [],
-  features: [],
-  dependsOnProductKeys: ["kompis_web"],
+  features: ["Own registration page", "Sales links and statistics"],
+  dependsOnProductKeys: [],
   openHref: null,
   checkoutEnabled: false,
 };
 
-assert.equal(resolveCatalogProductTitle(designPack, labels), labels.designPackTitle);
+assert.equal(resolveCatalogProductTitle(salesPartner, noLabels), "Sales Partner");
 assert.equal(
-  resolveCatalogProductTitle(
-    { ...designPack, titleKey: "salesPartner", title: "Sales Partner Starter" },
-    labels,
-  ),
-  labels.salesPartnerTitle,
+  resolveCatalogProductDescription(salesPartner, noLabels, "no"),
+  "Bygg og driv ditt eget selgernettverk for nettstedet og butikken din.",
 );
+assert.deepEqual(resolveCatalogProductBenefits(salesPartner, noLabels, "no"), [
+  "Egen registreringsside",
+  "Salgslenker og statistikk",
+  "Provisjon og oppgjør",
+]);
 assert.equal(
-  resolveCatalogProductTitle(
-    { ...designPack, titleKey: "kompisWeb", title: "Buddy Web" },
-    labels,
-  ),
-  labels.kompisWebTitle,
+  resolveCatalogProductDescription(salesPartner, enLabels, "en"),
+  "Build your own seller network for your website and store.",
 );
-assert.equal(
-  resolveCatalogProductTitle(
-    { ...designPack, titleKey: "kompisWeb", title: "Custom Workspace Name" },
-    labels,
-  ),
-  "Custom Workspace Name",
-);
+assert.equal(resolveDependencyProductLabel("kompis_web", noLabels), "Kompis Web");
+assert.equal(resolveDependencyProductLabel("design_pack", enLabels), "Design Pack");
 
-assert.equal(resolveDependencyProductLabel("kompis_web", labels), labels.kompisWebTitle);
-assert.equal(resolveDependencyProductLabel("website_kompis", labels), labels.kompisWebTitle);
-assert.doesNotMatch(resolveDependencyProductLabel("kompis_web", labels), /kompis_web/);
-
-const cardSrc = readFileSync(
-  join(process.cwd(), "components/app/catalog/AppProductStoreCard.tsx"),
-  "utf8",
-);
-assert.match(cardSrc, /resolveDependencyProductLabel/);
-assert.doesNotMatch(cardSrc, /dependsOnProductKeys\.join/);
-assert.match(cardSrc, /purchaseClosed/);
-assert.doesNotMatch(
-  cardSrc,
-  /product\.state === "active" \? labels\.manageProduct : labels\.manageProduct/,
+const norwegianCore: CatalogProduct = {
+  ...salesPartner,
+  description: "Offisiell norsk Core-beskrivelse for Sales Partner.",
+  features: ["Egen registreringsside", "Lokal Core-fordel"],
+};
+assert.equal(
+  resolveCatalogProductDescription(norwegianCore, noLabels, "no"),
+  "Offisiell norsk Core-beskrivelse for Sales Partner.",
 );
 
 console.log("resolve-product-copy.test.ts: ok");

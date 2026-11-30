@@ -8,6 +8,25 @@ import type { CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
 const ENGLISH_FAMILY_TITLE_LEAK =
   /^(Buddy Web|Buddy Business|Kompis Web|Kompis Bedrift|Sales Partner|Design Pack)(\s+(Starter|Growth|Professional|Business|Enterprise))?$/i;
 
+/**
+ * Heuristic for Core packaging that is clearly English while the UI locale is not.
+ * Avoid single shared tokens like "for" (also Norwegian) — require stronger EN signal.
+ */
+function looksLikeEnglish(text: string): boolean {
+  const value = text.trim();
+  if (!value) return false;
+  if (!/[A-Za-z]/.test(value)) return false;
+  const strong =
+    /\b(the|your|with|from|build|own|seller|sellers|network|website|store|helps|visitors|clear|answers|monthly|subscription|functionality|registration|statistics|commission|settlement|sales links)\b/i;
+  if (strong.test(value)) return true;
+  // Shared tokens like "for"/"and" alone are not enough (also NO/DA/SV).
+  const weakHits = value.match(/\b(and|for)\b/gi) ?? [];
+  return (
+    weakHits.length >= 2 &&
+    /\b(build|seller|website|store|network|registration|statistics)\b/i.test(value)
+  );
+}
+
 function localizedTitleForKey(
   titleKey: CatalogProduct["titleKey"],
   labels: CustomerCatalogLabels,
@@ -17,6 +36,28 @@ function localizedTitleForKey(
   if (titleKey === "salesPartner") return labels.salesPartnerTitle;
   if (titleKey === "designPack") return labels.designPackTitle;
   return null;
+}
+
+function localizedFamilyDescription(
+  product: CatalogProduct,
+  labels: CustomerCatalogLabels,
+): string | null {
+  if (product.descriptionKey === "kompisWeb") return labels.kompisWebDescription;
+  if (product.descriptionKey === "kompisBedrift") return labels.kompisBedriftDescription;
+  if (product.descriptionKey === "salesPartner") return labels.salesPartnerDescription;
+  if (product.descriptionKey === "designPack") return labels.designPackDescription;
+  return null;
+}
+
+function localizedFamilyBenefits(
+  product: CatalogProduct,
+  labels: CustomerCatalogLabels,
+): string[] {
+  if (product.titleKey === "kompisWeb") return labels.kompisWebBenefits;
+  if (product.titleKey === "kompisBedrift") return labels.kompisBedriftBenefits;
+  if (product.titleKey === "salesPartner") return labels.salesPartnerBenefits;
+  if (product.titleKey === "designPack") return labels.designPackBenefits;
+  return [];
 }
 
 /** Prefer locale labels for known families when Core ships English packaging titles. */
@@ -45,4 +86,50 @@ export function resolveDependencyProductLabel(
   if (key === "sales_partner") return labels.salesPartnerTitle;
   if (key === "design_pack") return labels.designPackTitle;
   return productKey;
+}
+
+/**
+ * Description for card/modal. Prefer locale dictionary when UI locale is not English
+ * and Core only supplied English packaging (PINFO03).
+ */
+export function resolveCatalogProductDescription(
+  product: CatalogProduct,
+  labels: CustomerCatalogLabels,
+  locale: string = "en",
+): string | null {
+  const localized = localizedFamilyDescription(product, labels);
+  const core = product.description?.trim() || null;
+  const uiLocale = (locale || "en").toLowerCase().split("-")[0] ?? "en";
+
+  if (uiLocale !== "en" && localized) {
+    if (!core || looksLikeEnglish(core)) return localized;
+    return core;
+  }
+
+  if (core) return core;
+  return localized;
+}
+
+/**
+ * Benefits for card/modal. Prefer locale benefits when Core features are missing
+ * or English packaging while UI locale is not English.
+ */
+export function resolveCatalogProductBenefits(
+  product: CatalogProduct,
+  labels: CustomerCatalogLabels,
+  locale: string = "en",
+): string[] {
+  const uiLocale = (locale || "en").toLowerCase().split("-")[0] ?? "en";
+  const familyBenefits = localizedFamilyBenefits(product, labels);
+  const coreFeatures = product.features.filter((item) => item.trim().length > 0);
+
+  if (uiLocale !== "en" && familyBenefits.length > 0) {
+    const coreLooksEnglish =
+      coreFeatures.length === 0 ||
+      coreFeatures.some((item) => looksLikeEnglish(item));
+    if (coreLooksEnglish) return familyBenefits;
+  }
+
+  if (coreFeatures.length > 0) return coreFeatures;
+  return familyBenefits;
 }

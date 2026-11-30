@@ -810,7 +810,9 @@
       "learningTitle": "Learning",
       "learningBody": "Simple learning articles for your sellers. No exams or certificates in this program.",
       "learningEmpty": "No published learning items yet.",
-      "learningNoExam": "Exams and certificates belong to free Growth Partners — not this paid seller program."
+      "learningNoExam": "Exams and certificates belong to free Growth Partners — not this paid seller program.",
+      "inviteSellersCta": "Invite or approve sellers",
+      "learningCreateBlocked": "Creating learning articles opens when merchant learning writers are authorized for your organization."
     },
     "salesHub": {
       "title": "Sales and commission",
@@ -918,7 +920,12 @@
       "fullPreviewBanner": "Operator preview — same public template. Not published. Registration submit stays disabled.",
       "fullPreviewUnavailable": "Preview content is unavailable. Open the recruitment editor and choose full-page preview again.",
       "fullPreviewBack": "Back to editor",
-      "gateDiagnosis": "Save and Publish stay closed until Agent 4 activates recruitment draft writes and publish for your organization (RECRUITMENT_LANDING_WRITES_ACTIVATED / PUBLISH_ACTIVATED)."
+      "gateDiagnosis": "Save and Publish stay closed until Agent 4 activates recruitment draft writes and publish for your organization (RECRUITMENT_LANDING_WRITES_ACTIVATED / PUBLISH_ACTIVATED).",
+      "sellerPortalTitle": "Seller sign-in",
+      "sellerPortalBody": "Approved sellers sign in through the shared Aipify workspace — not a separate portal.",
+      "sellerPortalCopy": "Copy sign-in link",
+      "sellerPortalOpen": "Open seller sign-in",
+      "recruitmentLinkTitle": "Public recruitment page"
     },
     "overview": {
       "setupRecruitment": "Set up recruitment page",
