@@ -94,8 +94,15 @@ assert.ok(
   ),
 );
 const customerFacing = listCustomerFacingMerchantIntegrations();
-assert.ok(customerFacing.every((r) => r.provider !== "local_fixture"));
+assert.equal(
+  customerFacing.length,
+  listMerchantIntegrationReadiness().filter((r) => r.provider !== "local_fixture").length,
+);
 assert.ok(customerFacing.some((r) => r.provider === "shopify"));
+assert.deepEqual(
+  customerFacing.map((r) => r.provider).sort(),
+  ["generic_webhook", "shopify", "woocommerce"],
+);
 assert.equal(normalizeRecruitmentSlug("My Program!"), null);
 assert.equal(normalizeRecruitmentSlug("acme-sellers"), "acme-sellers");
 assert.equal(
