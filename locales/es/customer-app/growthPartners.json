@@ -327,20 +327,24 @@
       "tabSettlement": "Ajustes de liquidación",
       "trackingBody": "Conecte su tienda en línea para registrar ventas cualificadas y comisiones de los enlaces de vendedores.",
       "trackingOperational": "Conectado",
-      "trackingPrepared": "Listo para conectar",
+      "trackingPrepared": "Preparada — no en vivo",
       "trackingUnavailable": "No disponible",
       "settlementBody": "Registra evidencia de liquidación externa manualmente. Aipify no transfiere fondos desde esta pantalla.",
       "trackingShopifyTitle": "Shopify",
-      "trackingShopifyBody": "Conecte las ventas de Shopify a los enlaces personales de los vendedores.",
+      "trackingShopifyBody": "Productos, pedidos y pagos confirmados.",
       "trackingWooTitle": "WooCommerce",
-      "trackingWooBody": "Registre ventas cualificadas de su tienda WooCommerce.",
-      "trackingGenericTitle": "Otra tienda en línea",
-      "trackingGenericBody": "Conecte una integración comercial compatible cuando esté disponible para su organización.",
+      "trackingWooBody": "Tienda online en WordPress.",
+      "trackingGenericTitle": "Otra tienda online",
+      "trackingGenericBody": "Conexión compatible mediante API o webhooks.",
       "trackingConnectCta": "Conectar",
       "trackingSetupCta": "Ver configuración",
       "trackingGuideCta": "Guía",
       "trackingConnectUnavailable": "La conexión se abre cuando la integración de tienda esté autorizada para su organización.",
-      "trackingCommissionNote": "La comisión se calcula solo a partir de ventas cualificadas confirmadas; los clics solos nunca generan comisión."
+      "trackingCommissionNote": "La comisión se calcula solo a partir de ventas cualificadas confirmadas; los clics solos nunca generan comisión.",
+      "trackingNotConnected": "No conectado",
+      "trackingWordPressTitle": "WordPress",
+      "trackingWordPressBody": "Seguimiento del sitio. El registro de ventas requiere una integración de pago compatible.",
+      "trackingConnectStoreCta": "Conectar tienda"
     },
     "recruitment": {
       "title": "Página de captación",
@@ -468,6 +472,23 @@
       "recorded": "Mensaje registrado. El estado de entrega permanece honesto hasta que el correo o push estén autorizados.",
       "noRecipients": "Invite y active a un vendedor antes de enviar un mensaje del programa.",
       "selectRecipient": "Seleccione un vendedor"
+    },
+    "commissionSplit": {
+      "exampleTitle": "Ejemplo de comisión",
+      "sellerEarns": "El vendedor gana",
+      "companyKeeps": "La empresa conserva",
+      "companyKeepsNamed": "{company} conserva",
+      "orderValue": "Valor del pedido",
+      "sellerCommission": "Comisión del vendedor",
+      "beforeCosts": "Antes de otros costes e impuestos.",
+      "sellerLegend": "Vendedor",
+      "companyLegend": "Empresa",
+      "productPrice": "Precio del producto",
+      "billingOneTime": "Venta única",
+      "billingSubscription": "Suscripción",
+      "fixedExceedsOrder": "La comisión fija no puede superar el pedido de ejemplo neto.",
+      "percentInvalid": "El porcentaje debe estar entre 0 y 100.",
+      "empty": "Introduce valores de comisión para ver el ejemplo."
     }
   }
 }

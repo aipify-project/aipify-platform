@@ -27,6 +27,7 @@ export type CommercialPageContext =
       organizationId: string | null;
       programId: string | null;
       labels: Awaited<ReturnType<typeof getSalesPartnerCommercialLabels>>;
+      locale: string;
       entitlementState: CommercialEntitlementState;
     };
 
@@ -73,6 +74,7 @@ export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageCo
     organizationId: access.organizationId,
     programId: access.programId,
     labels,
+    locale,
     entitlementState: access.entitlementState,
   };
 }

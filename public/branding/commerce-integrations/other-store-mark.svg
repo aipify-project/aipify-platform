@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" role="img" aria-label="Other online store">
+  <title>Other online store</title>
+  <rect x="0" y="0" width="280" height="80" fill="none"/>
+  <g transform="translate(118,12)" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="18" cy="48" r="3.5"/>
+    <circle cx="38" cy="48" r="3.5"/>
+    <path d="M4 8h8l6 28h28l6-18H16"/>
+  </g>
+</svg>

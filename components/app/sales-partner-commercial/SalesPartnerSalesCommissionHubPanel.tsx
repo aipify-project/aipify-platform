@@ -17,9 +17,14 @@ type SalesSubTab = "sales" | "commissions" | "settlements" | "rules" | "products
 type Props = {
   labels: SalesPartnerCommercialLabels;
   licenseActive: boolean;
+  locale?: string;
 };
 
-export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: Props) {
+export function SalesPartnerSalesCommissionHubPanel({
+  labels,
+  licenseActive,
+  locale = "en",
+}: Props) {
   const params = useSearchParams();
   const tab = useMemo((): SalesSubTab => {
     const raw = params.get("tab");
@@ -160,9 +165,9 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
           {labels.licenseUnavailable}
         </p>
       ) : tab === "products" ? (
-        <SalesPartnerProductCommissionPanel labels={labels} />
+        <SalesPartnerProductCommissionPanel labels={labels} locale={locale} />
       ) : tab === "rules" ? (
-        <SalesPartnerCommissionRulesPanel labels={labels} />
+        <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
       ) : (
         <section className={`${AppLayoutClasses.card} space-y-3`}>
           <h2 className="font-semibold">

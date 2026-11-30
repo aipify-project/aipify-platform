@@ -27,6 +27,7 @@ export default async function SalesPartnerSalesPage() {
       <SalesPartnerSalesCommissionHubPanel
         labels={ctx.labels}
         licenseActive={ctx.licenseActive}
+        locale={ctx.locale}
       />
     </Suspense>
   );

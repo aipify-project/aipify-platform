@@ -243,6 +243,21 @@ export type SalesPartnerCommercialLabels = {
   commissionRuleInvalid: string;
   commissionRuleSaved: string;
   commissionRuleSaveBlocked: string;
+  commissionSplitExampleTitle: string;
+  commissionSplitSellerEarns: string;
+  commissionSplitCompanyKeeps: string;
+  commissionSplitCompanyKeepsNamed: string;
+  commissionSplitOrderValue: string;
+  commissionSplitSellerCommission: string;
+  commissionSplitBeforeCosts: string;
+  commissionSplitSellerLegend: string;
+  commissionSplitCompanyLegend: string;
+  commissionSplitProductPrice: string;
+  commissionSplitBillingOneTime: string;
+  commissionSplitBillingSubscription: string;
+  commissionSplitFixedExceedsOrder: string;
+  commissionSplitPercentInvalid: string;
+  commissionSplitEmpty: string;
   settingsTitle: string;
   settingsSubtitle: string;
   settingsTabRecruitment: string;
@@ -254,14 +269,18 @@ export type SalesPartnerCommercialLabels = {
   settingsTrackingBody: string;
   settingsTrackingOperational: string;
   settingsTrackingPrepared: string;
+  settingsTrackingNotConnected: string;
   settingsTrackingUnavailable: string;
   settingsTrackingShopifyTitle: string;
   settingsTrackingShopifyBody: string;
   settingsTrackingWooTitle: string;
   settingsTrackingWooBody: string;
+  settingsTrackingWordPressTitle: string;
+  settingsTrackingWordPressBody: string;
   settingsTrackingGenericTitle: string;
   settingsTrackingGenericBody: string;
   settingsTrackingConnectCta: string;
+  settingsTrackingConnectStoreCta: string;
   settingsTrackingSetupCta: string;
   settingsTrackingGuideCta: string;
   settingsTrackingConnectUnavailable: string;
@@ -679,6 +698,21 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     commissionRuleInvalid: t(`${NS}.commissionRule.invalid`),
     commissionRuleSaved: t(`${NS}.commissionRule.saved`),
     commissionRuleSaveBlocked: t(`${NS}.commissionRule.saveBlocked`),
+    commissionSplitExampleTitle: t(`${NS}.commissionSplit.exampleTitle`),
+    commissionSplitSellerEarns: t(`${NS}.commissionSplit.sellerEarns`),
+    commissionSplitCompanyKeeps: t(`${NS}.commissionSplit.companyKeeps`),
+    commissionSplitCompanyKeepsNamed: t(`${NS}.commissionSplit.companyKeepsNamed`),
+    commissionSplitOrderValue: t(`${NS}.commissionSplit.orderValue`),
+    commissionSplitSellerCommission: t(`${NS}.commissionSplit.sellerCommission`),
+    commissionSplitBeforeCosts: t(`${NS}.commissionSplit.beforeCosts`),
+    commissionSplitSellerLegend: t(`${NS}.commissionSplit.sellerLegend`),
+    commissionSplitCompanyLegend: t(`${NS}.commissionSplit.companyLegend`),
+    commissionSplitProductPrice: t(`${NS}.commissionSplit.productPrice`),
+    commissionSplitBillingOneTime: t(`${NS}.commissionSplit.billingOneTime`),
+    commissionSplitBillingSubscription: t(`${NS}.commissionSplit.billingSubscription`),
+    commissionSplitFixedExceedsOrder: t(`${NS}.commissionSplit.fixedExceedsOrder`),
+    commissionSplitPercentInvalid: t(`${NS}.commissionSplit.percentInvalid`),
+    commissionSplitEmpty: t(`${NS}.commissionSplit.empty`),
     settingsTitle: t(`${NS}.settings.title`),
     settingsSubtitle: t(`${NS}.settings.subtitle`),
     settingsTabRecruitment: t(`${NS}.settings.tabRecruitment`),
@@ -690,14 +724,18 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     settingsTrackingBody: t(`${NS}.settings.trackingBody`),
     settingsTrackingOperational: t(`${NS}.settings.trackingOperational`),
     settingsTrackingPrepared: t(`${NS}.settings.trackingPrepared`),
+    settingsTrackingNotConnected: t(`${NS}.settings.trackingNotConnected`),
     settingsTrackingUnavailable: t(`${NS}.settings.trackingUnavailable`),
     settingsTrackingShopifyTitle: t(`${NS}.settings.trackingShopifyTitle`),
     settingsTrackingShopifyBody: t(`${NS}.settings.trackingShopifyBody`),
     settingsTrackingWooTitle: t(`${NS}.settings.trackingWooTitle`),
     settingsTrackingWooBody: t(`${NS}.settings.trackingWooBody`),
+    settingsTrackingWordPressTitle: t(`${NS}.settings.trackingWordPressTitle`),
+    settingsTrackingWordPressBody: t(`${NS}.settings.trackingWordPressBody`),
     settingsTrackingGenericTitle: t(`${NS}.settings.trackingGenericTitle`),
     settingsTrackingGenericBody: t(`${NS}.settings.trackingGenericBody`),
     settingsTrackingConnectCta: t(`${NS}.settings.trackingConnectCta`),
+    settingsTrackingConnectStoreCta: t(`${NS}.settings.trackingConnectStoreCta`),
     settingsTrackingSetupCta: t(`${NS}.settings.trackingSetupCta`),
     settingsTrackingGuideCta: t(`${NS}.settings.trackingGuideCta`),
     settingsTrackingConnectUnavailable: t(`${NS}.settings.trackingConnectUnavailable`),

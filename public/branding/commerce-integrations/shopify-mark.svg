@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" role="img" aria-label="Shopify">
+  <title>Shopify</title>
+  <!-- Simplified presentation mark for local UI; replace with official brand-kit asset when provided. -->
+  <g fill="#95BF47">
+    <path d="M52.2 18.4c-.4-.2-.8-.2-1.2 0L30.4 25.2c-.3.1-.5.4-.5.7v32.6c0 .4.3.7.7.7h.2l21.4-6.2c.4-.1.7-.5.7-.9V19.1c0-.3-.2-.6-.7-.7z"/>
+    <path d="M58.8 22.1l-5.4-1.6v34.2l14.8-4.3c.4-.1.7-.5.7-.9V28.4c0-.3-.2-.6-.5-.7l-9.6-5.6z"/>
+  </g>
+  <text x="88" y="50" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#212B36">shopify</text>
+</svg>

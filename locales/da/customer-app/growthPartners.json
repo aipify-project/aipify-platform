@@ -844,20 +844,24 @@
       "tabSettlement": "Afregningsindstillinger",
       "trackingBody": "Tilslut din webshop for at registrere kvalificerende salg og provision for sælgerlinks.",
       "trackingOperational": "Tilsluttet",
-      "trackingPrepared": "Klar til at tilslutte",
+      "trackingPrepared": "Forberedt — ikke live",
       "trackingUnavailable": "Utilgængelig",
       "settlementBody": "Registrer ekstern afregningsdokumentation manuelt. Aipify overfører ikke midler fra denne skærm.",
       "trackingShopifyTitle": "Shopify",
-      "trackingShopifyBody": "Forbind salg fra Shopify til sælgernes personlige salgslinks.",
+      "trackingShopifyBody": "Produkter, ordrer og bekræftede betalinger.",
       "trackingWooTitle": "WooCommerce",
-      "trackingWooBody": "Registrer kvalificerende salg fra din WooCommerce-butik.",
+      "trackingWooBody": "Webshop på WordPress.",
       "trackingGenericTitle": "Anden webshop",
-      "trackingGenericBody": "Tilslut en kompatibel handelsintegration, når den er tilgængelig for din organisation.",
+      "trackingGenericBody": "Kompatibel forbindelse via API eller webhooks.",
       "trackingConnectCta": "Tilslut",
       "trackingSetupCta": "Se opsætning",
       "trackingGuideCta": "Vejledning",
       "trackingConnectUnavailable": "Tilslutning åbner, når butiksintegration er autoriseret for din organisation.",
-      "trackingCommissionNote": "Provision beregnes kun fra bekræftede kvalificerende salg — klik alene giver aldrig provision."
+      "trackingCommissionNote": "Provision beregnes kun fra bekræftede kvalificerende salg — klik alene giver aldrig provision.",
+      "trackingNotConnected": "Ikke forbundet",
+      "trackingWordPressTitle": "WordPress",
+      "trackingWordPressBody": "Webstedssporing. Salgsregistrering kræver en kompatibel betalingsintegration.",
+      "trackingConnectStoreCta": "Forbind butik"
     },
     "recruitment": {
       "title": "Rekrutteringsside",
@@ -993,6 +997,23 @@
       "deliveryRecorded": "Registreret",
       "deliveryDelivered": "Leveret",
       "deliveryRead": "Læst"
+    },
+    "commissionSplit": {
+      "exampleTitle": "Provisionseksempel",
+      "sellerEarns": "Sælgeren tjener",
+      "companyKeeps": "Virksomheden beholder",
+      "companyKeepsNamed": "{company} beholder",
+      "orderValue": "Ordreværdi",
+      "sellerCommission": "Sælgerprovision",
+      "beforeCosts": "Før øvrige omkostninger og skat.",
+      "sellerLegend": "Sælger",
+      "companyLegend": "Virksomhed",
+      "productPrice": "Produktpris",
+      "billingOneTime": "Engangssalg",
+      "billingSubscription": "Abonnement",
+      "fixedExceedsOrder": "Fast provision kan ikke overstige eksempelordren netto.",
+      "percentInvalid": "Procent skal være mellem 0 og 100.",
+      "empty": "Angiv provisionsværdier for at se eksemplet."
     }
   }
 }

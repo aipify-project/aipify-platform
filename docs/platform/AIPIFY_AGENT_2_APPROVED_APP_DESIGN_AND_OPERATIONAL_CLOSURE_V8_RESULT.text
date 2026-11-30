@@ -1,0 +1,29 @@
+AIPIFY_AGENT_2_APPROVED_APP_DESIGN_AND_OPERATIONAL_CLOSURE_V8_RESULT
+2026-11-30 | Agent 2 | helpers=0 | COMPLETE=NO
+
+BASE
+- Repo: aipify-project/aipify-platform
+- Worktree: aipify-app-approved-design-operational-closure-v8-20261130
+- Branch: agent/app-approved-design-operational-closure-v8-20261130
+- Parent main: 1578fc79e (includes V7 #735 ancestry)
+
+D01 — Shared grammar: AppLayout 1560, green selection, purple icons, equal cards — applied to Tracking + commission surfaces.
+D02 — Tracking/store: four equal MerchantIntegrationCard (Shopify, WooCommerce, WordPress, Other). Local brand SVGs under public/branding/commerce-integrations/ with README (ASSET_GAP: replace with official brand-kit when supplied). Honest Not connected status; Connect store / View setup gated.
+D03 — Commission rules: desktop two-column form + live CommissionSplitPreview (fixed 200/1000 → 20/80; percent 20% same). Validation for empty, >100%, fixed>order.
+D04 — Product commission: same CommissionSplitPreview with product header, KPI row, green/purple bar, trigger line; reference-price illustration only.
+D05 — Shared components: CommissionSplitPreview.tsx, MerchantIntegrationCard.tsx, commission-split-preview.ts, commerce-brand-assets.ts.
+D06 — VISUAL_QA_BLOCKED (no authenticated browser session). Contract tests green. Owner compare Preview against docs/platform/v8-design-refs/*.png.
+
+TESTS
+- commission-split-preview.test.ts: ok
+- owner-module-tabs.test.ts: ok
+
+BLOCKED
+- Live store connect / secrets / webhooks — Agent 4 + YES
+- Commission rule / product writers — MERCHANT_*_WRITES_ACTIVATED false
+- Auth E2E / VISUAL_PASS
+- Official brand-kit SVG swap if owner rejects presentation marks
+
+V7 carry-forward unchanged: recruitment writers, materials/learning, email send, Stripe, full SP-JOURNEY08.
+
+COMPLETE=NO — CODE_LIVE pending merge; OPERATIONAL incomplete.

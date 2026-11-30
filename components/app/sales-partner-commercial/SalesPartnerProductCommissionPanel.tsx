@@ -1,20 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
+import { CommissionSplitPreview } from "@/components/app/sales-partner-commercial/CommissionSplitPreview";
 import {
   PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
   defaultProductCommissionDraft,
-  previewProductCommission,
   validateProductCommissionDraft,
   type ProductCommissionMode,
   type ProductCommissionRegisterDraft,
   type ProductEarningTrigger,
 } from "@/lib/sales-partner-commercial-product/product-commission-register";
+import { computeCommissionSplitPreview } from "@/lib/sales-partner-commercial-product/commission-split-preview";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type ListRow = {
@@ -23,7 +24,7 @@ type ListRow = {
   mappingStatus: string;
 };
 
-type Props = { labels: SalesPartnerCommercialLabels };
+type Props = { labels: SalesPartnerCommercialLabels; locale?: string };
 
 const TRIGGERS: ProductEarningTrigger[] = [
   "first_confirmed_payment",
@@ -31,7 +32,7 @@ const TRIGGERS: ProductEarningTrigger[] = [
   "every_qualifying_payment",
 ];
 
-export function SalesPartnerProductCommissionPanel({ labels }: Props) {
+export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Props) {
   const [rows, setRows] = useState<ListRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
@@ -39,7 +40,16 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
   const [draft, setDraft] = useState<ProductCommissionRegisterDraft>(defaultProductCommissionDraft());
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const preview = previewProductCommission(draft);
+  const split = useMemo(
+    () =>
+      computeCommissionSplitPreview({
+        orderNetMajor: draft.referencePriceMajor ?? 0,
+        mode: draft.mode,
+        fixedAmountMajor: draft.fixedAmountMajor,
+        percentOfEligible: draft.percentRate,
+      }),
+    [draft],
+  );
 
   async function reload() {
     setLoading(true);
@@ -331,25 +341,45 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
             </div>
           </div>
 
-          {/* Illustrative calculation */}
-          <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-4 py-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
-              {labels.productCommissionSectionExample}
-            </p>
-            <p className="text-xs text-[color:var(--aipify-text-muted)]">
-              {labels.productCommissionPreviewHint}
-            </p>
-            {preview.sellerCommissionMajor != null ? (
-              <p className="text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                {labels.productCommissionPreview
-                  .replace("{commission}", String(preview.sellerCommissionMajor))
-                  .replace("{remaining}", String(preview.remainingAfterCommissionMajor ?? "—"))
-                  .replace("{currency}", draft.currency)}
-              </p>
-            ) : (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">—</p>
-            )}
-          </div>
+          {/* Illustrative product economy (D04) — reference price, not paid net */}
+          <CommissionSplitPreview
+            locale={locale}
+            currency={draft.currency || "NOK"}
+            split={split.ok ? split : null}
+            invalidMessage={
+              split.ok
+                ? null
+                : split.reason === "fixed_exceeds_order"
+                  ? labels.commissionSplitFixedExceedsOrder
+                  : split.reason === "percent_out_of_bounds"
+                    ? labels.commissionSplitPercentInvalid
+                    : labels.productCommissionPreviewHint
+            }
+            product={{
+              name: draft.productName.trim() || labels.productCommissionColName,
+              billingKind: draft.isSubscriptionProduct ? "subscription" : "one_time",
+              companyKeepLabel: labels.commissionSplitCompanyKeepsNamed.replace(
+                "{company}",
+                draft.productName.trim().split(/\s+[–-]/)[0]?.trim() ||
+                  labels.commissionSplitCompanyLegend,
+              ),
+            }}
+            triggerText={labels.productCommissionTriggers[draft.earningTrigger]}
+            labels={{
+              exampleTitle: labels.productCommissionSectionExample,
+              sellerEarns: labels.commissionSplitSellerEarns,
+              companyKeeps: labels.commissionSplitCompanyKeeps,
+              orderValue: labels.commissionSplitOrderValue,
+              sellerCommission: labels.commissionSplitSellerCommission,
+              beforeCosts: labels.commissionSplitBeforeCosts,
+              sellerLegend: labels.commissionSplitSellerLegend,
+              companyLegend: labels.commissionSplitCompanyLegend,
+              productPrice: labels.commissionSplitProductPrice,
+              billingKindOneTime: labels.commissionSplitBillingOneTime,
+              billingKindSubscription: labels.commissionSplitBillingSubscription,
+              referenceBasisNote: labels.productCommissionPreviewHint,
+            }}
+          />
 
           {/* Advanced mapping */}
           <div className="space-y-3">

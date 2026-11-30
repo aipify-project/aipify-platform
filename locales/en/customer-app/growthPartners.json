@@ -863,20 +863,24 @@
       "programBody": "Program capacity and license details stay under your organization subscription. Use the recruitment page to invite sellers.",
       "trackingBody": "Connect your online store to register qualifying sales and commissions for seller links.",
       "trackingOperational": "Connected",
-      "trackingPrepared": "Ready to connect",
+      "trackingPrepared": "Prepared — not live",
       "trackingUnavailable": "Unavailable",
       "trackingShopifyTitle": "Shopify",
-      "trackingShopifyBody": "Connect sales from Shopify to sellers’ personal sales links.",
+      "trackingShopifyBody": "Products, orders and confirmed payments.",
       "trackingWooTitle": "WooCommerce",
-      "trackingWooBody": "Register qualifying sales from your WooCommerce store.",
+      "trackingWooBody": "Online store on WordPress.",
       "trackingGenericTitle": "Other online store",
-      "trackingGenericBody": "Connect a compatible commerce integration when available for your organization.",
+      "trackingGenericBody": "Compatible connection through API or webhooks.",
       "trackingConnectCta": "Connect",
       "trackingSetupCta": "View setup",
       "trackingGuideCta": "Guide",
       "trackingConnectUnavailable": "Connection opens when store integration is authorized for your organization.",
       "trackingCommissionNote": "Commission is calculated only from confirmed qualifying sales — clicks alone never earn commission.",
-      "settlementBody": "Record external settlement evidence manually. Aipify does not transfer funds from this screen."
+      "settlementBody": "Record external settlement evidence manually. Aipify does not transfer funds from this screen.",
+      "trackingNotConnected": "Not connected",
+      "trackingWordPressTitle": "WordPress",
+      "trackingWordPressBody": "Website tracking. Sales registration requires a compatible payment integration.",
+      "trackingConnectStoreCta": "Connect store"
     },
     "recruitment": {
       "title": "Recruitment landing page",
@@ -992,6 +996,23 @@
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
       "activationPendingTitle": "Sales Partner access is activating",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
+    },
+    "commissionSplit": {
+      "exampleTitle": "Commission example",
+      "sellerEarns": "Seller earns",
+      "companyKeeps": "Company keeps",
+      "companyKeepsNamed": "{company} keeps",
+      "orderValue": "Order value",
+      "sellerCommission": "Seller commission",
+      "beforeCosts": "Before other costs and tax.",
+      "sellerLegend": "Seller",
+      "companyLegend": "Company",
+      "productPrice": "Product price",
+      "billingOneTime": "One-time sale",
+      "billingSubscription": "Subscription",
+      "fixedExceedsOrder": "Fixed commission cannot exceed the sample order net.",
+      "percentInvalid": "Percentage must be between 0 and 100.",
+      "empty": "Enter commission values to see the example."
     }
   }
 }
