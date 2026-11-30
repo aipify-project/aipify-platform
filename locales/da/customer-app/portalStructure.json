@@ -1884,7 +1884,7 @@
         "sendReply": "Send svar",
         "replyPlaceholder": "Skriv dit svar…",
         "replySending": "Sender…",
-        "replySent": "Svaret er gemt i portalen.",
+        "replySent": "Dit svar er sendt til Kundeservice.",
         "replyError": "Svaret kunne ikke gemmes. Teksten er her stadig — prøv igen.",
         "replyHint": "Dit svar gemmes i denne Aipify-sag.",
         "closeCase": "Luk sag",
@@ -1950,13 +1950,14 @@
         "submit": "Send henvendelse",
         "cancel": "Annuller",
         "submitError": "Henvendelsen kunne ikke gemmes. Beskrivelsen er her stadig — prøv igen.",
-        "successTitle": "Henvendelsen er gemt.",
-        "successBody": "Saken er tilgjengelig i innboksen.",
-        "openCase": "Åbn sagen",
+        "successTitle": "Din henvendelse er sendt",
+        "successBody": "Kundeservice har modtaget din sag og følger op. Du kan følge sagen under Kundeservice.",
+        "openCase": "Se sagen",
         "validationTitle": "Tilføj et emne, før du sender.",
         "validationDescription": "Tilføj en beskrivelse, før du sender.",
         "profileChangeTitle": "Ændring af kunde- eller firmaoplysninger",
-        "profileChangeDescription": "Beskriv hvilke kunde- eller firmafelter der skal opdateres (navn, telefon, adresse). Medtag ikke adgangskoder eller betalingsoplysninger."
+        "profileChangeDescription": "Beskriv hvilke kunde- eller firmafelter der skal opdateres (navn, telefon, adresse). Medtag ikke adgangskoder eller betalingsoplysninger.",
+        "dismissSuccess": "Luk"
       },
       "requestCreated": "Kundeservicehenvendelse oprettet"
     },

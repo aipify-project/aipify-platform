@@ -124,6 +124,7 @@ export function buildSupportRequestsLabels(t: Translator): SupportRequestsLabels
       successTitle: t(`${p}.form.successTitle`),
       successBody: t(`${p}.form.successBody`),
       openCase: t(`${p}.form.openCase`),
+      dismissSuccess: t(`${p}.form.dismissSuccess`),
       validationTitle: t(`${p}.form.validationTitle`),
       validationDescription: t(`${p}.form.validationDescription`),
       profileChangeTitle: t(`${p}.form.profileChangeTitle`),

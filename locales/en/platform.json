@@ -9349,6 +9349,7 @@
         "internal_note": "Internal note",
         "reply_draft": "Reply draft",
         "reply": "Reply sent",
+        "customer_message": "Customer message",
         "event": "Update"
       },
       "deliveryLabels": {

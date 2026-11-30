@@ -61,7 +61,13 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
     "feedback",
   ] as const;
   const localeKeys = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
-  const entryKindKeys = ["internal_note", "reply_draft", "reply", "event"] as const;
+  const entryKindKeys = [
+    "internal_note",
+    "reply_draft",
+    "reply",
+    "customer_message",
+    "event",
+  ] as const;
   const deliveryKeys = [
     "blocked_unconfigured",
     "draft",

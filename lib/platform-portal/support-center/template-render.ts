@@ -59,11 +59,16 @@ export function renderSupportTemplateBody(
       return "";
     }
     const raw = fields[name as SupportTemplateVariable];
-    const value = typeof raw === "string" ? raw : "";
+    const value = typeof raw === "string" ? raw.trim() : "";
     return shouldEscape ? escapeTemplateText(value) : value;
   });
 
-  return failure ?? { ok: true, text };
+  if (failure) return failure;
+  // Collapse empty greetings like "Hei ," / "Hi ," when recipient name is missing.
+  const cleaned = text
+    .replace(/\b(Hei|Hi|Hallo|Hej)\s+,/gi, "$1,")
+    .replace(/\b(Hei|Hi|Hallo|Hej),\s*\n/gi, "$1,\n");
+  return { ok: true, text: cleaned };
 }
 
 /** Detect whether body already ends with a signature-like block to avoid doubles. */

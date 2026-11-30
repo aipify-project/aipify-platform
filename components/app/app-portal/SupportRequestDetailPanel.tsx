@@ -108,7 +108,6 @@ export function SupportRequestDetailPanel({
         ...prev,
       ]);
       void load();
-      setTimeout(() => setReplyOk(false), 3000);
       return;
     }
     const payload = (await res.json().catch(() => ({}))) as { message?: string; error?: string };
@@ -290,7 +289,6 @@ export function SupportRequestDetailPanel({
               >
                 {replyBusy ? labels.detail.replySending : labels.detail.sendReply}
               </button>
-              {replyOk ? <p className="text-sm text-emerald-700">{labels.detail.replySent}</p> : null}
               {replyError ? <p className="text-sm text-rose-700" role="alert">{replyError}</p> : null}
             </div>
           </div>
@@ -321,6 +319,34 @@ export function SupportRequestDetailPanel({
             })}
           </ul>
         </section>
+      ) : null}
+
+      {replyOk ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="support-reply-success-title"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-4 sm:items-center"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+            <h2
+              id="support-reply-success-title"
+              className="text-lg font-semibold text-slate-900"
+            >
+              {labels.detail.replySent}
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">{labels.detail.replyHint}</p>
+            <div className="mt-5 flex justify-end">
+              <button
+                type="button"
+                className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-700"
+                onClick={() => setReplyOk(false)}
+              >
+                {labels.form.dismissSuccess}
+              </button>
+            </div>
+          </div>
+        </div>
       ) : null}
 
       {reopenSuccess && historyLabels ? (

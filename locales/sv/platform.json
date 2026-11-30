@@ -9349,6 +9349,7 @@
         "internal_note": "Intern anteckning",
         "reply_draft": "Svarsutkast",
         "reply": "Svar skickat",
+        "customer_message": "Kundmeddelande",
         "event": "Uppdatering"
       },
       "deliveryLabels": {

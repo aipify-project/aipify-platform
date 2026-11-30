@@ -9349,6 +9349,7 @@
         "internal_note": "Notatka wewnętrzna",
         "reply_draft": "Wersja robocza odpowiedzi",
         "reply": "Odpowiedź wysłana",
+        "customer_message": "Wiadomość klienta",
         "event": "Aktualizacja"
       },
       "deliveryLabels": {

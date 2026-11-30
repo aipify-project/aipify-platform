@@ -9082,6 +9082,7 @@
         "internal_note": "Internt notat",
         "reply_draft": "Svarutkast",
         "reply": "Svar sendt",
+        "customer_message": "Kundemelding",
         "event": "Oppdatering"
       },
       "deliveryLabels": {

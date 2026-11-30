@@ -11,6 +11,9 @@ export type SupportTicketCounts = {
   open: number;
   waiting: number;
   resolved_or_closed: number;
+  /** Present when Core counts RPC includes priority aggregation. */
+  critical?: number | null;
+  in_progress?: number | null;
 };
 
 /** Filter the loaded list for the active tab (Mine = assigned to the viewer). */
@@ -50,13 +53,13 @@ const UNAVAILABLE: SupportKpiState = { state: "unavailable" };
 
 export function isCriticalPriority(priority: string): boolean {
   const p = priority.toLowerCase();
-  return p === "critical" || p === "urgent";
+  // Core check allows low|medium|high|urgent — treat high as critical attention.
+  return p === "critical" || p === "urgent" || p === "high";
 }
 
 /**
- * Open / waiting / resolved come from the counts API. In progress and critical
- * are derived from the loaded page. Loading, zero and unavailable are always
- * distinguishable — a zero is only reported when the data is actually ready.
+ * Prefer Core counts aggregation when present. Page-local values are last resort
+ * and must be labeled as page-scoped — never presented as global truth.
  */
 export function computeSupportKpis(input: SupportKpiInput): SupportKpiSet {
   if (input.status === "loading") {
@@ -80,26 +83,33 @@ export function computeSupportKpis(input: SupportKpiInput): SupportKpiSet {
     };
   }
 
-  const fromCounts = (value: number | undefined): SupportKpiState =>
+  const fromCounts = (value: number | null | undefined): SupportKpiState =>
     input.counts && typeof value === "number"
       ? { state: "value", value, source: "counts" }
       : UNAVAILABLE;
 
+  const pageCritical = input.items.filter((i) => isCriticalPriority(i.priority)).length;
+  const pageInProgress = input.items.filter((i) => i.status === "in_progress").length;
+  const criticalFromCounts = fromCounts(input.counts?.critical ?? null);
+  const inProgressFromCounts = fromCounts(input.counts?.in_progress ?? null);
+
+  const critical: SupportKpiState =
+    criticalFromCounts.state === "value"
+      ? criticalFromCounts
+      : { state: "value", value: pageCritical, source: "page" };
+  const inProgress: SupportKpiState =
+    inProgressFromCounts.state === "value"
+      ? inProgressFromCounts
+      : { state: "value", value: pageInProgress, source: "page" };
+
   return {
     open: fromCounts(input.counts?.open),
-    inProgress: {
-      state: "value",
-      value: input.items.filter((i) => i.status === "in_progress").length,
-      source: "page",
-    },
+    inProgress,
     waiting: fromCounts(input.counts?.waiting),
-    critical: {
-      state: "value",
-      value: input.items.filter((i) => isCriticalPriority(i.priority)).length,
-      source: "page",
-    },
+    critical,
     resolved: fromCounts(input.counts?.resolved_or_closed),
-    usesLoadedPage: true,
+    usesLoadedPage:
+      critical.source === "page" || inProgress.source === "page",
   };
 }
 
@@ -111,7 +121,12 @@ export function nextStatusOptions(
   return [current, ...(transitions[current] ?? [])];
 }
 
-export type SupportTimelineEntryKind = "internal_note" | "reply_draft" | "reply" | "event";
+export type SupportTimelineEntryKind =
+  | "internal_note"
+  | "reply_draft"
+  | "reply"
+  | "customer_message"
+  | "event";
 
 export type SupportTimelineEntry = {
   id: string;
@@ -126,10 +141,16 @@ function asString(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value : null;
 }
 
+function metadataRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
 /**
  * Normalise the unknown `timeline` payload from the detail RPC into display
- * entries. Handles both audit-event rows (`description`) and message-thread
- * rows (`body_text` + `direction`). Unknown rows are dropped, never invented.
+ * entries. Handles audit rows (`description`) and message-thread rows
+ * (`body_text` / nested `metadata.direction`). Unknown rows are dropped.
  */
 export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
   if (!Array.isArray(raw)) return [];
@@ -137,20 +158,36 @@ export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
   raw.forEach((row, index) => {
     if (!row || typeof row !== "object" || Array.isArray(row)) return;
     const r = row as Record<string, unknown>;
+    const meta = metadataRecord(r.metadata);
     const text = asString(r.body_text) ?? asString(r.body) ?? asString(r.description);
     if (!text) return;
-    const direction = asString(r.direction);
-    const delivery = asString(r.delivery_status);
+    const direction =
+      asString(r.direction) ??
+      asString(meta?.direction) ??
+      (asString(r.event_type) === "inbound_message" ||
+      asString(r.event_type) === "customer_portal_reply"
+        ? "inbound"
+        : null);
+    const delivery =
+      asString(r.delivery_status) ?? asString(meta?.delivery_status);
+    const eventType = asString(r.event_type);
     let kind: SupportTimelineEntryKind = "event";
-    if (direction === "internal_note") kind = "internal_note";
-    else if (direction === "outbound") {
-      kind = delivery === "sent" ? "reply" : "reply_draft";
+    if (direction === "internal_note" || eventType === "internal_note") {
+      kind = "internal_note";
+    } else if (direction === "inbound" || eventType === "inbound_message") {
+      kind = "customer_message";
+    } else if (direction === "outbound" || eventType === "external_reply_draft" || eventType === "public_reply_sent") {
+      // inbox_persisted is a successful customer-visible reply (email may still be off).
+      kind =
+        delivery === "blocked_unconfigured" || delivery === "draft"
+          ? "reply_draft"
+          : "reply";
     }
     entries.push({
       id: asString(r.id) ?? `row-${index}`,
       kind,
       text,
-      at: asString(r.created_at),
+      at: asString(r.created_at) ?? asString(r.at),
       deliveryStatus: delivery,
     });
   });

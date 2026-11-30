@@ -623,7 +623,7 @@
         "sendReply": "Wyślij odpowiedź",
         "replyPlaceholder": "Napisz odpowiedź…",
         "replySending": "Wysyłanie…",
-        "replySent": "Odpowiedź zapisana w portalu.",
+        "replySent": "Twoja odpowiedź została wysłana do Obsługi klienta.",
         "replyError": "Nie udało się zapisać odpowiedzi. Tekst nadal tu jest — spróbuj ponownie.",
         "replyHint": "Twoja odpowiedź jest zapisywana w tej sprawie Aipify.",
         "closeCase": "Zamknij sprawę",
@@ -689,13 +689,14 @@
         "submit": "Wyślij zgłoszenie",
         "cancel": "Anuluj",
         "submitError": "Nie udało się zapisać zgłoszenia. Opis nadal tu jest — spróbuj ponownie.",
-        "successTitle": "Zgłoszenie zapisane.",
-        "successBody": "Your case is available in the inbox.",
-        "openCase": "Otwórz sprawę",
+        "successTitle": "Twoje zapytanie zostało wysłane",
+        "successBody": "Obsługa klienta otrzymała sprawę i będzie ją prowadzić. Możesz śledzić sprawę w Obsłudze klienta.",
+        "openCase": "Zobacz sprawę",
         "validationTitle": "Dodaj temat przed wysłaniem.",
         "validationDescription": "Dodaj opis przed wysłaniem.",
         "profileChangeTitle": "Zmiana danych klienta lub firmy",
-        "profileChangeDescription": "Opisz, które pola klienta lub firmy wymagają aktualizacji (imię, telefon, adres). Nie podawaj haseł ani danych płatniczych."
+        "profileChangeDescription": "Opisz, które pola klienta lub firmy wymagają aktualizacji (imię, telefon, adres). Nie podawaj haseł ani danych płatniczych.",
+        "dismissSuccess": "Zamknij"
       },
       "requestCreated": "Zgłoszenie do obsługi utworzone"
     },

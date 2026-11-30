@@ -1,0 +1,112 @@
+AIPIFY_AGENT_3_SUPPORT_LIVE_E2E_CLOSURE_V4 — RESULT
+Generated: 2026-11-30 (agent continuation)
+Repository: aipify-project/aipify-platform
+Branch: agent/support-live-e2e-closure-v4-20261130
+Base: origin/main @ 08464eaec
+Helpers: 0
+Worktree: /Users/veltrix/Development/aipify-agent3-support-live-e2e-closure-v4
+
+STATUS FLAGS
+CODE_READY: true (ordinary code changes prepared; PR pending)
+INTEGRATION_READY: false (Core SQL not applied — YES PACK required)
+LIVE: false
+OPERATIONAL: false
+E2E_VERIFIED: false
+COMPLETE: false
+VISUAL_QA: VISUAL_QA_BLOCKED (browser/auth for Platform+APP support surfaces not completed this turn; Preview links after deploy)
+
+OWNER LIVE TICKET
+C28E10B3 — read-only evidence only; never mutated; no messages to real customers.
+
+YES PACK
+docs/platform/AIPIFY_AGENT_3_SUPPORT_LIVE_E2E_CLOSURE_V4_YES_PACK.text
+SQL: docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+SHA256: 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+Env order: Staging auedugihkduoaikfusqe → Production qbcqoixhrvhnuwphefvw
+
+REQUIREMENT MATRIX
+
+P01 Assign-to-me
+route: /platform/support
+source: components/platform/support-center/PlatformSupportCenterPanel.tsx · lib/platform-portal/support-center/write-ops.ts
+Core: platform_support_assign_ticket + FK assigned_support_owner_id → users(id) (Production confirmed)
+before: FK to users(id) rejects platform_admins auth.uid(); generic save error
+after(code): mapped FK/assignee errors surfaced honestly; no fake success
+after(SQL YES): FK → auth.users(id); assign validates platform_admins
+test: unit support-center.test.ts ok; LIVE assign blocked until SQL
+status: CODE_PARTIAL + SQL_REQUIRED
+remaining: apply YES PACK Staging then Production
+
+P02 Templates name/locale/signature
+route: /platform/support (templates tab)
+source: template-render.ts · PlatformSupportCenterPanel insertTemplate
+before: customer_name hardcoded "" → "Hei ,"
+after: uses company_name; collapses empty greetings to "Hei,"; ticket_number filled; signature attach unchanged
+status: CODE_READY
+remaining: Agent 1 locale SQL coordination if template archive locale still wrong in Core (not duplicated here)
+
+P03–P05 Shared conversation + status
+route: Platform detail + APP /app/support/requests/[id]
+source: ticket-view normalizeSupportTimeline; Core get_platform_app_portal_support_request / reply_app_portal_support_request
+before: APP messages not in Platform timeline; Platform stuck waiting_for_customer after APP reply when status not in (waiting_for_customer, resolved) narrow case; dual ledgers
+after(code): timeline normalizer treats inbound + inbox_persisted as customer/reply kinds
+after(SQL YES): mirror APP reply → platform_support_ticket_messages; broaden waiting_for_aipify; UNION APP customer_visible + opening description into Platform timeline
+status: CODE_PARTIAL + SQL_REQUIRED
+
+P06–P08 Platform notifications
+before: menu badge observed; no Platform bell/sound observed; email not configured
+after: inbound-admin-notify contract remains presence-only email=false; APP-side sound policy unchanged for support events
+status: PARTIAL — Platform recipient Presence feed for support_customer_reply not fully wired in Core this pack; email gated (no real send)
+remaining: document Platform Presence tenant mapping gap if still missing after SQL; bounded email YES separate
+
+P09–P12 Dashboard counters / activity / notes / layout
+source: ticket-view computeSupportKpis · support-tickets-read-adapter counts · PlatformSupportCenterPanel KPI cards
+before: critical unavailable despite inbox critical; counts RPC lacked critical/in_progress
+after(code): prefer Core counts; page-local fallback labeled; customer_message kind i18n
+after(SQL YES): counts.critical + counts.in_progress
+status: CODE_READY + SQL_REQUIRED for authoritative critical
+
+A01 APP confirmation dialogs
+route: /app/support/requests
+source: SupportRequestsCenterPanel · SupportRequestDetailPanel · locales en/no/sv/da/pl/uk(+es)
+before: small green success text / silent redirect
+after: modal dialog with reference + Se saken/Lukk; reply success dialog
+status: CODE_READY
+remaining: VISUAL_QA on Preview
+
+A02–A06 APP notifications locale/sound
+source: lib/app/notifications/support-notification-copy.ts · NotificationCenterDrawer · NotificationInboxPanel
+before: Core title EN + body mixed NO ("Open Kundeservice…")
+after(code): UI overlays locale registry copy (NO: Nytt svar fra Aipify Support / Åpne Kundeservice…)
+after(SQL YES): Core writes locale from users.preferred_locale
+status: CODE_READY + SQL_REQUIRED for stored strings
+remaining: E2E sound/mark-read on synthetic ticket after deploy
+
+A07–A10 APP conversation UX
+status: PARTIAL — composer/dialogs improved; chronological behavior depends on existing APP message RPC (already showed save); close≠closed preserved
+remaining: synthetic E2E + VISUAL_QA
+
+A11–A12 Email + closure
+status: NOT_PASSED — email both directions require separate bounded YES; close/reopen policy left safe existing semantics
+remaining: bounded email E2E after transport approval
+
+E1–E7 (V3 carry-forward)
+status: remain mandatory; not re-opened; transport path previously closed separately; no real support email in this job
+
+TESTS RUN
+npx tsx lib/platform-portal/support-center/support-center.test.ts → ok
+smoke: empty greeting → "Hei,"; NO notify copy; timeline inbound; KPI critical from counts
+
+PR / DEPLOY
+(filled after push)
+
+ALIAS CHECKS
+pending deploy READY
+
+REMAINING OWNER ACTIONS
+1) Exact YES for Staging SQL (file+SHA+env)
+2) Staging synthetic E2E proof
+3) Exact YES for Production SQL
+4) Bounded email YES only when intended (not part of this pack)
+EOF
+cp docs/platform/AIPIFY_AGENT_3_SUPPORT_LIVE_E2E_CLOSURE_V4_RESULT.text /Users/veltrix/Downloads/
