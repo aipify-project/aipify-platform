@@ -10,9 +10,15 @@ import type {
   CatalogInterval,
   CatalogProduct,
 } from "@/lib/app-portal/customer-catalog/model";
+import {
+  resolveCatalogProductTitle,
+  resolveDependencyProductLabel,
+} from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+
+export { resolveCatalogProductTitle, resolveDependencyProductLabel };
 
 type CustomerProductCatalogProps = {
   labels: CustomerCatalogLabels;
@@ -47,11 +53,6 @@ function categoryLabel(category: CatalogCategory, labels: CustomerCatalogLabels)
   if (category.labelKey === "addons") return labels.addons;
   return category.label ?? labels.otherCategory;
 }
-
-export {
-  resolveCatalogProductTitle,
-  resolveDependencyProductLabel,
-} from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 
 export function resolveCatalogProductDescription(
   product: CatalogProduct,

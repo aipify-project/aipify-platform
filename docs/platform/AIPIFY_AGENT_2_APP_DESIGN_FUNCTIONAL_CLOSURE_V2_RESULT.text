@@ -6,9 +6,13 @@ BASE
 - Base HEAD at start: c1089d8ae (#717 LIVE; includes #721 63a3efb46 ancestry)
 - Matrix: docs/platform/AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2_REQUIREMENT_MATRIX.text (written BEFORE edits)
 
+PR
+- https://github.com/aipify-project/aipify-platform/pull/722
+- HEAD: 2bb9509ab (includes c14fac4cf presentation fix + CTA follow-up)
+
 STATUS SUMMARY
 - CODE_READY: partial (A + C presentation shipped; B writers mostly Agent 4 handoffs)
-- LIVE: pending PR merge
+- LIVE: pending PR merge (auto when gates green)
 - OPERATIONAL: not claimed
 - VISUAL_PASS: not claimed — VISUAL_QA_BLOCKED until authenticated Preview browser proof
 - E2E_VERIFIED: not claimed — E2E_BLOCKED (auth/fixtures)
