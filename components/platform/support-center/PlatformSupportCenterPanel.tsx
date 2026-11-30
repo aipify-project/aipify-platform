@@ -15,6 +15,7 @@ import {
   listSupportReplyStarterTemplates,
   normalizeSupportTimeline,
   parseSupportCenterTab,
+  parseSupportTimelinePage,
   renderSupportSignatureText,
   renderSupportTemplateBody,
   resolveTicketDescription,
@@ -26,6 +27,7 @@ import {
   type SupportSignatureDraft,
   type SupportTicketCounts,
   type SupportTimelineEntry,
+  type SupportTimelinePageMeta,
 } from "@/lib/platform-portal/support-center";
 import type { PlatformSupportTicketsListItem } from "@/lib/platform-portal/support-tickets-read-adapter";
 import type { SupportCenterLabels } from "./support-center-labels";
@@ -65,6 +67,7 @@ type DetailLoad = {
   status: "ready" | "error";
   item: Record<string, unknown> | null;
   timeline: SupportTimelineEntry[];
+  timelinePage: SupportTimelinePageMeta;
 };
 
 type Drafts = {
@@ -435,13 +438,20 @@ export default function PlatformSupportCenterPanel({
         );
         if (!res.ok) {
           if (!cancelled) {
-            setDetail({ id: selectedId, status: "error", item: null, timeline: [] });
+            setDetail({
+              id: selectedId,
+              status: "error",
+              item: null,
+              timeline: [],
+              timelinePage: parseSupportTimelinePage(null),
+            });
           }
           return;
         }
         const json = (await res.json()) as {
           item?: Record<string, unknown>;
           timeline?: unknown;
+          timeline_page?: unknown;
         };
         if (cancelled) return;
         setDetail({
@@ -449,10 +459,17 @@ export default function PlatformSupportCenterPanel({
           status: "ready",
           item: json.item ?? null,
           timeline: normalizeSupportTimeline(json.timeline),
+          timelinePage: parseSupportTimelinePage(json.timeline_page),
         });
       } catch {
         if (!cancelled) {
-          setDetail({ id: selectedId, status: "error", item: null, timeline: [] });
+          setDetail({
+            id: selectedId,
+            status: "error",
+            item: null,
+            timeline: [],
+            timelinePage: parseSupportTimelinePage(null),
+          });
         }
       }
     })();
@@ -498,7 +515,45 @@ export default function PlatformSupportCenterPanel({
         ? (detailForSelected.item.status as string)
         : null,
     timeline: detailForSelected?.timeline ?? [],
+    timelineHasMore: detailForSelected?.timelinePage.hasMore === true,
+    loadingOlder: false,
   };
+
+  async function loadOlderTimeline() {
+    if (!selectedId || !detailForSelected || !detailForSelected.timelinePage.hasMore) return;
+    const cursor = detailForSelected.timelinePage;
+    if (!cursor.nextBefore || !cursor.nextBeforeId) return;
+    setDetail({
+      ...detailForSelected,
+      status: "ready",
+    });
+    try {
+      const params = new URLSearchParams({
+        before: cursor.nextBefore,
+        before_id: cursor.nextBeforeId,
+        limit: String(cursor.limit || 100),
+      });
+      const res = await fetch(
+        `/api/platform-portal/support-requests/${encodeURIComponent(selectedId)}/timeline?${params}`,
+        { cache: "no-store" },
+      );
+      if (!res.ok) return;
+      const json = (await res.json()) as { timeline?: unknown; page?: unknown };
+      const older = normalizeSupportTimeline(json.timeline);
+      const seen = new Set(detailForSelected.timeline.map((e) => e.id));
+      const merged = [
+        ...older.filter((e) => !seen.has(e.id)),
+        ...detailForSelected.timeline,
+      ];
+      setDetail({
+        ...detailForSelected,
+        timeline: merged,
+        timelinePage: parseSupportTimelinePage(json.page),
+      });
+    } catch {
+      /* keep current page; load-older is best-effort */
+    }
+  }
   const currentStatus = detailView.status_code ?? selectedTicket?.status ?? "";
   const statusChoiceValue =
     statusChoice && statusChoice.ticketId === selectedId
@@ -843,6 +898,9 @@ export default function PlatformSupportCenterPanel({
               onAttachSignature={attachSignature}
               onClose={clearTicket}
               onLeaveForCustomer={confirmLeave}
+              onLoadOlder={() => {
+                void loadOlderTimeline();
+              }}
             />
           ) : detailView.status === "loading" ? (
             <AipifyLoader label={labels.detail.loadingDetail} />

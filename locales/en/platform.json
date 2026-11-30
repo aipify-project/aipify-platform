@@ -9340,6 +9340,8 @@
       "noDescription": "No description was provided.",
       "activity": "Activity",
       "noHistory": "No activity has been recorded for this ticket yet.",
+      "loadOlder": "Load older activity",
+      "loadingOlder": "Loading older activity…",
       "messagesBlocked": "A full conversation thread is not available yet. Notes and drafts you save are recorded on the ticket.",
       "statusLabel": "Change status",
       "updateStatus": "Update status",

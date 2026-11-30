@@ -72,6 +72,16 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
       body: "Відкрийте Platform Support, щоб прочитати останнє повідомлення.",
     },
   },
+  es: {
+    [SUPPORT_PUBLIC_REPLY]: {
+      title: "Nueva respuesta de Aipify Support",
+      body: "Abre Atención al cliente para leer la respuesta.",
+    },
+    [SUPPORT_CUSTOMER_REPLY]: {
+      title: "Nueva respuesta del cliente",
+      body: "Abre Platform Support para leer el mensaje más reciente.",
+    },
+  },
 };
 
 export function presentSupportNotificationCopy(input: {
@@ -79,10 +89,13 @@ export function presentSupportNotificationCopy(input: {
   locale: string;
   fallbackTitle: string;
   fallbackBody: string | null;
+  /** Prefer Core metadata.event_key when present (semantic registry key). */
+  eventKey?: string | null;
 }): { title: string; body: string | null } {
   const locale = (input.locale || "en").slice(0, 2).toLowerCase();
   const table = COPY[locale] ?? COPY.en;
-  const localized = table?.[input.eventType] ?? COPY.en?.[input.eventType];
+  const key = (input.eventKey || input.eventType || "").trim();
+  const localized = table?.[key] ?? COPY.en?.[key];
   if (!localized) {
     return { title: input.fallbackTitle, body: input.fallbackBody };
   }

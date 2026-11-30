@@ -306,6 +306,8 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
         "noDescription",
         "activity",
         "noHistory",
+        "loadOlder",
+        "loadingOlder",
         "messagesBlocked",
         "statusLabel",
         "updateStatus",

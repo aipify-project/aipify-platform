@@ -8818,6 +8818,8 @@
       "noDescription": "Der er ikke angivet nogen beskrivelse.",
       "activity": "Aktivitet",
       "noHistory": "Der er endnu ikke registreret aktivitet på denne sag.",
+      "loadOlder": "Indlæs ældre aktivitet",
+      "loadingOlder": "Indlæser ældre aktivitet…",
       "messagesBlocked": "En fuld samtaletråd er ikke tilgængelig endnu. Noter og udkast, du gemmer, registreres på sagen.",
       "statusLabel": "Skift status",
       "updateStatus": "Opdater status",

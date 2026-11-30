@@ -9340,6 +9340,8 @@
       "noDescription": "Nie podano opisu.",
       "activity": "Aktywność",
       "noHistory": "Dla tego zgłoszenia nie zapisano jeszcze żadnej aktywności.",
+      "loadOlder": "Wczytaj starszą aktywność",
+      "loadingOlder": "Wczytywanie starszej aktywności…",
       "messagesBlocked": "Pełny wątek rozmowy nie jest jeszcze dostępny. Zapisane notatki i wersje robocze są rejestrowane przy zgłoszeniu.",
       "statusLabel": "Zmień status",
       "updateStatus": "Zaktualizuj status",

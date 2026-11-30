@@ -9073,6 +9073,8 @@
       "noDescription": "Ingen beskrivelse er oppgitt.",
       "activity": "Aktivitet",
       "noHistory": "Ingen aktivitet er registrert på denne saken ennå.",
+      "loadOlder": "Last inn eldre aktivitet",
+      "loadingOlder": "Laster eldre aktivitet…",
       "messagesBlocked": "En full samtaletråd er ikke tilgjengelig ennå. Notater og utkast du lagrer, registreres på saken.",
       "statusLabel": "Endre status",
       "updateStatus": "Oppdater status",
