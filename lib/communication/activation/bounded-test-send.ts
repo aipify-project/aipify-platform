@@ -131,10 +131,9 @@ export function isBoundedTestRuntimeArmed(recipient: string): boolean {
 }
 
 export function isBoundedProviderSendRuntimeArmed(): boolean {
-  return (
-    SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED === true ||
-    process.env.AIPIFY_BOUNDED_TEST_PROVIDER_ARM === "1"
-  );
+  if (process.env.AIPIFY_BOUNDED_TEST_PROVIDER_ARM === "1") return true;
+  // Compile-time flag is `as const`; cast for the rare window when it is flipped true.
+  return Boolean(SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED as boolean);
 }
 
 /**
