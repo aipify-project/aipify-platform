@@ -30,6 +30,15 @@ const hub = readFileSync(
 );
 assert.match(hub, /SharedMarketingBannerLibraryPanel/);
 assert.match(hub, /tab=banners/);
+assert.match(hub, /noticeCorePending/);
+
+const bannerPanel = readFileSync(
+  join(root, "components/shared-marketing/SharedMarketingBannerLibraryPanel.tsx"),
+  "utf8",
+);
+assert.match(bannerPanel, /\/api\/shared-marketing\/packages/);
+assert.match(bannerPanel, /resolveSharedMarketingCustomerNotice/);
+assert.match(bannerPanel, /readImageDimensions/);
 
 const overview = readFileSync(
   join(root, "components/app/sales-partner-commercial/SalesPartnerRecruitmentOverviewCard.tsx"),
