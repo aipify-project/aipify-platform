@@ -171,6 +171,8 @@ export type SalesPartnerCommercialLabels = {
   marketingMaterialsBody: string;
   marketingMaterialsEmpty: string;
   marketingMaterialsIsolated: string;
+  marketingMaterialsUploadCta: string;
+  marketingMaterialsUploadBlocked: string;
   marketingLearningTitle: string;
   marketingLearningBody: string;
   marketingLearningEmpty: string;
@@ -240,7 +242,34 @@ export type SalesPartnerCommercialLabels = {
   settingsTrackingOperational: string;
   settingsTrackingPrepared: string;
   settingsTrackingUnavailable: string;
+  settingsTrackingShopifyTitle: string;
+  settingsTrackingShopifyBody: string;
+  settingsTrackingWooTitle: string;
+  settingsTrackingWooBody: string;
+  settingsTrackingGenericTitle: string;
+  settingsTrackingGenericBody: string;
+  settingsTrackingConnectCta: string;
+  settingsTrackingSetupCta: string;
+  settingsTrackingGuideCta: string;
+  settingsTrackingConnectUnavailable: string;
+  settingsTrackingCommissionNote: string;
   settingsSettlementBody: string;
+  messagesNewCta: string;
+  messagesComposeTitle: string;
+  messagesRecipientLabel: string;
+  messagesSubjectLabel: string;
+  messagesBodyLabel: string;
+  messagesSendCta: string;
+  messagesSendBlocked: string;
+  messagesRecorded: string;
+  messagesNoRecipients: string;
+  messagesSelectRecipient: string;
+  emailPreviewSyntheticNote: string;
+  emailShowPlainText: string;
+  emailHidePlainText: string;
+  sellersInvitePreviewTitle: string;
+  sellersInvitePreviewBody: string;
+  sellersInviteWriterBlocked: string;
   recruitmentTitle: string;
   recruitmentSubtitle: string;
   recruitmentEditorTitle: string;
@@ -519,6 +548,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingMaterialsBody: t(`${NS}.marketing.materialsBody`),
     marketingMaterialsEmpty: t(`${NS}.marketing.materialsEmpty`),
     marketingMaterialsIsolated: t(`${NS}.marketing.materialsIsolated`),
+    marketingMaterialsUploadCta: t(`${NS}.marketing.materialsUploadCta`),
+    marketingMaterialsUploadBlocked: t(`${NS}.marketing.materialsUploadBlocked`),
     marketingLearningTitle: t(`${NS}.marketing.learningTitle`),
     marketingLearningBody: t(`${NS}.marketing.learningBody`),
     marketingLearningEmpty: t(`${NS}.marketing.learningEmpty`),
@@ -594,7 +625,34 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     settingsTrackingOperational: t(`${NS}.settings.trackingOperational`),
     settingsTrackingPrepared: t(`${NS}.settings.trackingPrepared`),
     settingsTrackingUnavailable: t(`${NS}.settings.trackingUnavailable`),
+    settingsTrackingShopifyTitle: t(`${NS}.settings.trackingShopifyTitle`),
+    settingsTrackingShopifyBody: t(`${NS}.settings.trackingShopifyBody`),
+    settingsTrackingWooTitle: t(`${NS}.settings.trackingWooTitle`),
+    settingsTrackingWooBody: t(`${NS}.settings.trackingWooBody`),
+    settingsTrackingGenericTitle: t(`${NS}.settings.trackingGenericTitle`),
+    settingsTrackingGenericBody: t(`${NS}.settings.trackingGenericBody`),
+    settingsTrackingConnectCta: t(`${NS}.settings.trackingConnectCta`),
+    settingsTrackingSetupCta: t(`${NS}.settings.trackingSetupCta`),
+    settingsTrackingGuideCta: t(`${NS}.settings.trackingGuideCta`),
+    settingsTrackingConnectUnavailable: t(`${NS}.settings.trackingConnectUnavailable`),
+    settingsTrackingCommissionNote: t(`${NS}.settings.trackingCommissionNote`),
     settingsSettlementBody: t(`${NS}.settings.settlementBody`),
+    messagesNewCta: t(`${NS}.messages.newCta`),
+    messagesComposeTitle: t(`${NS}.messages.composeTitle`),
+    messagesRecipientLabel: t(`${NS}.messages.recipientLabel`),
+    messagesSubjectLabel: t(`${NS}.messages.subjectLabel`),
+    messagesBodyLabel: t(`${NS}.messages.bodyLabel`),
+    messagesSendCta: t(`${NS}.messages.sendCta`),
+    messagesSendBlocked: t(`${NS}.messages.sendBlocked`),
+    messagesRecorded: t(`${NS}.messages.recorded`),
+    messagesNoRecipients: t(`${NS}.messages.noRecipients`),
+    messagesSelectRecipient: t(`${NS}.messages.selectRecipient`),
+    emailPreviewSyntheticNote: t(`${NS}.emailAdmin.previewSyntheticNote`),
+    emailShowPlainText: t(`${NS}.emailAdmin.showPlainText`),
+    emailHidePlainText: t(`${NS}.emailAdmin.hidePlainText`),
+    sellersInvitePreviewTitle: t(`${NS}.sellers.invitePreviewTitle`),
+    sellersInvitePreviewBody: t(`${NS}.sellers.invitePreviewBody`),
+    sellersInviteWriterBlocked: t(`${NS}.sellers.inviteWriterBlocked`),
     recruitmentTitle: t(`${NS}.recruitment.title`),
     recruitmentSubtitle: t(`${NS}.recruitment.subtitle`),
     recruitmentEditorTitle: t(`${NS}.recruitment.editorTitle`),

@@ -48,9 +48,15 @@ export function SalesPartnerSellersAdminPanel({
     return "active";
   }, [params]);
 
-  const active = typeof activeSellerCount === "number" ? activeSellerCount : 0;
-  const pending = typeof pendingInvitationCount === "number" ? pendingInvitationCount : 0;
-  const max = typeof maxActiveSellers === "number" ? maxActiveSellers : null;
+  const [active, setActive] = useState(
+    typeof activeSellerCount === "number" ? activeSellerCount : 0,
+  );
+  const [pending, setPending] = useState(
+    typeof pendingInvitationCount === "number" ? pendingInvitationCount : 0,
+  );
+  const [max, setMax] = useState<number | null>(
+    typeof maxActiveSellers === "number" ? maxActiveSellers : null,
+  );
   const available = max == null ? null : Math.max(0, max - active);
   const atCapacity = max != null && available === 0;
   const [email, setEmail] = useState("");
@@ -74,9 +80,16 @@ export function SalesPartnerSellersAdminPanel({
           rows?: SellerRow[];
           empty_verified?: boolean;
           notice?: string;
+          counts?: { active?: number; invited?: number };
+          max_active_sellers?: number | null;
         } | null;
         if (cancelled) return;
         setRows(Array.isArray(data?.rows) ? data.rows : []);
+        if (data?.empty_verified !== false) {
+          if (typeof data?.counts?.active === "number") setActive(data.counts.active);
+          if (typeof data?.counts?.invited === "number") setPending(data.counts.invited);
+          if (typeof data?.max_active_sellers === "number") setMax(data.max_active_sellers);
+        }
         setListNotice(
           data?.empty_verified === false ? labels.retry : data?.notice === "empty" ? null : null,
         );
@@ -136,6 +149,8 @@ export function SalesPartnerSellersAdminPanel({
       const data = (await res.json().catch(() => null)) as {
         persisted?: boolean;
         delivered?: boolean;
+        notice?: string;
+        error?: string;
       } | null;
       if (data?.persisted === true && data?.delivered === true) {
         setInviteNotice(labels.sellersInviteSent);
@@ -143,6 +158,12 @@ export function SalesPartnerSellersAdminPanel({
       } else if (data?.persisted === true) {
         setInviteNotice(labels.sellersInviteRecordedNotSent);
         setEmail("");
+      } else if (
+        res.status === 423 ||
+        data?.notice === "seller_invite_writer_not_activated" ||
+        data?.error === "seller_invite_writer_not_activated"
+      ) {
+        setInviteNotice(labels.sellersInviteWriterBlocked);
       } else {
         setInviteNotice(labels.sellersInviteBlocked);
       }
@@ -295,6 +316,12 @@ export function SalesPartnerSellersAdminPanel({
           {tab === "invitations" ? (
             <>
               <p className="text-sm font-semibold">{labels.sellersTabInvitations}</p>
+              <div className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-canvas,#F7F6F3)] px-3 py-3 space-y-1 max-w-xl">
+                <p className="text-sm font-semibold">{labels.sellersInvitePreviewTitle}</p>
+                <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                  {labels.sellersInvitePreviewBody}
+                </p>
+              </div>
               <form onSubmit={(e) => void onInviteSubmit(e)} className="space-y-3 max-w-md">
                 <label className="block space-y-1">
                   <span className="text-sm font-medium">{labels.sellersInviteEmailLabel}</span>

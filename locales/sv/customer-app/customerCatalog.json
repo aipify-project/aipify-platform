@@ -50,17 +50,23 @@
     "purchaseDialogTitle": "Slutför köp",
     "noCommitment": "Ingen bindningstid. Avsluta när du vill.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Bygg ditt eget säljarnätverk för din webbplats och butik.",
+    "salesPartnerDescription": "Bygg ditt eget säljarnätverk för webbplatsen och butiken — separat från Aipify Growth Partners.",
     "productInfo": "Produktinfo",
-    "salesPartnerBenefit1": "Egen registreringssida",
-    "salesPartnerBenefit2": "Försäljningslänkar och statistik",
-    "salesPartnerBenefit3": "Provision och avräkning",
+    "salesPartnerBenefit1": "10 aktiva säljare",
+    "salesPartnerBenefit2": "Samma funktionalitet på alla nivåer",
+    "salesPartnerBenefit3": "Månadsabonnemang — ingen bindningstid",
     "designPackTitle": "Aipify Design Pack",
     "designPackDescription": "Lås upp premiumteman för en webbplats. Engångsköp. Kräver aktiv Kompis Web.",
     "designPackBenefit1": "Alla nuvarande och framtida premiumteman för den licensierade webbplatsen",
     "designPackBenefit2": "Engångsbetalning — inget återkommande abonnemang",
     "designPackBenefit3": "Standardteman ingår fortfarande med Kompis Web utan extra kostnad",
     "oneTime": "Engångsköp",
-    "perWebsite": "Per webbplats"
+    "perWebsite": "Per webbplats",
+    "kompisWebBenefit1": "Svarar besökare utifrån godkänt webbplatsinnehåll",
+    "kompisWebBenefit2": "Fungerar där kunderna redan är på webbplatsen",
+    "kompisWebBenefit3": "Standardteman ingår med Kompis Web",
+    "kompisBedriftBenefit1": "Intern kunskap för företagets team",
+    "kompisBedriftBenefit2": "Guidade arbetsflöden för vardagsfrågor",
+    "kompisBedriftBenefit3": "Gör företagets procedurer lätta att hitta"
   }
 }

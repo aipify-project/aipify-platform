@@ -104,7 +104,10 @@
         "tenant_admin": "Admin de empresa",
         "buyer": "Comprador",
         "employee": "Empleado"
-      }
+      },
+      "previewSyntheticNote": "La vista previa usa datos de muestra claramente etiquetados. No cambia la preferencia de idioma del destinatario ni envía correo.",
+      "showPlainText": "Mostrar vista previa en texto sin formato",
+      "hidePlainText": "Ocultar vista previa en texto sin formato"
     },
     "retry": "Intentar de nuevo",
     "fields": {
@@ -256,7 +259,10 @@
       "tabInvitations": "Invitaciones",
       "tabSuspended": "Suspendidos",
       "applicationsEmpty": "No hay solicitudes que requieran atención. Las páginas de captación publicadas envían candidatos aquí.",
-      "suspendedEmpty": "No hay vendedores suspendidos. Los registros históricos de comisión siguen disponibles tras la suspensión."
+      "suspendedEmpty": "No hay vendedores suspendidos. Los registros históricos de comisión siguen disponibles tras la suspensión.",
+      "invitePreviewTitle": "Qué ocurre a continuación",
+      "invitePreviewBody": "El vendedor recibe un enlace de invitación seguro de un solo uso por correo. Las cuentas Aipify existentes reutilizan el inicio de sesión; las nuevas completan el registro y se unen a este programa dentro de la capacidad licenciada.",
+      "inviteWriterBlocked": "El registro de invitaciones aún no está activado para esta organización. Los controles de capacidad siguen usando datos vivos del programa."
     },
     "marketing": {
       "title": "Marketing",
@@ -274,7 +280,9 @@
       "learningTitle": "Aprendizaje",
       "learningBody": "Artículos de aprendizaje sencillos para tus vendedores. Sin exámenes ni certificados en este programa.",
       "learningEmpty": "Aún no hay elementos de aprendizaje publicados.",
-      "learningNoExam": "Los exámenes y certificados pertenecen a Growth Partners gratuito — no a este programa de vendedores de pago."
+      "learningNoExam": "Los exámenes y certificados pertenecen a Growth Partners gratuito — no a este programa de vendedores de pago.",
+      "materialsUploadCta": "Subir material",
+      "materialsUploadBlocked": "La carga y publicación se abren cuando el almacenamiento esté autorizado para su organización."
     },
     "salesHub": {
       "title": "Ventas y comisión",
@@ -305,16 +313,27 @@
       "title": "Configuración",
       "subtitle": "Página de captación, plantillas de comunicación y detalles del programa de vendedores de tu empresa.",
       "tabRecruitment": "Página de captación",
-      "tabCommunication": "Comunicación",
+      "tabCommunication": "Correos de ventas",
       "tabProgram": "Programa",
       "programBody": "La capacidad del programa y los detalles de la licencia están en la suscripción de la organización. Usa la página de captación para invitar vendedores.",
       "tabTracking": "Seguimiento y tienda",
       "tabSettlement": "Ajustes de liquidación",
-      "trackingBody": "El seguimiento de pedidos comerciales está preparado por proveedor. Solo los eventos firmados verificados pueden crear comisión — los clics solos nunca generan comisión.",
-      "trackingOperational": "Operativo",
-      "trackingPrepared": "Preparado — no en vivo",
+      "trackingBody": "Conecte su tienda en línea para registrar ventas cualificadas y comisiones de los enlaces de vendedores.",
+      "trackingOperational": "Conectado",
+      "trackingPrepared": "Listo para conectar",
       "trackingUnavailable": "No disponible",
-      "settlementBody": "Registra evidencia de liquidación externa manualmente. Aipify no transfiere fondos desde esta pantalla."
+      "settlementBody": "Registra evidencia de liquidación externa manualmente. Aipify no transfiere fondos desde esta pantalla.",
+      "trackingShopifyTitle": "Shopify",
+      "trackingShopifyBody": "Conecte las ventas de Shopify a los enlaces personales de los vendedores.",
+      "trackingWooTitle": "WooCommerce",
+      "trackingWooBody": "Registre ventas cualificadas de su tienda WooCommerce.",
+      "trackingGenericTitle": "Otra tienda en línea",
+      "trackingGenericBody": "Conecte una integración comercial compatible cuando esté disponible para su organización.",
+      "trackingConnectCta": "Conectar",
+      "trackingSetupCta": "Ver configuración",
+      "trackingGuideCta": "Guía",
+      "trackingConnectUnavailable": "La conexión se abre cuando la integración de tienda esté autorizada para su organización.",
+      "trackingCommissionNote": "La comisión se calcula solo a partir de ventas cualificadas confirmadas; los clics solos nunca generan comisión."
     },
     "recruitment": {
       "title": "Página de captación",
@@ -389,6 +408,18 @@
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
       "activationPendingTitle": "El acceso a Sales Partner se está activando",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
+    },
+    "messages": {
+      "newCta": "Nuevo mensaje",
+      "composeTitle": "Mensaje a un vendedor",
+      "recipientLabel": "Destinatario",
+      "subjectLabel": "Asunto",
+      "bodyLabel": "Mensaje",
+      "sendCta": "Enviar",
+      "sendBlocked": "El envío se abre cuando los mensajes a vendedores estén autorizados para su organización.",
+      "recorded": "Mensaje registrado. El estado de entrega permanece honesto hasta que el correo o push estén autorizados.",
+      "noRecipients": "Invite y active a un vendedor antes de enviar un mensaje del programa.",
+      "selectRecipient": "Seleccione un vendedor"
     }
   }
 }

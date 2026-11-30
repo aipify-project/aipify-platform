@@ -138,15 +138,33 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
           ) : null}
           {tab === "materials" ? (
             <>
-              <h2 className="font-semibold">{labels.marketingMaterialsTitle}</h2>
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.marketingMaterialsBody}
-              </p>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-2">
+                  <h2 className="font-semibold">{labels.marketingMaterialsTitle}</h2>
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.marketingMaterialsBody}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-50"
+                  title={labels.marketingMaterialsUploadBlocked}
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  {labels.marketingMaterialsUploadCta}
+                </button>
+              </div>
               {!loading && materialCount === 0 ? (
                 <p className="text-sm text-[color:var(--aipify-text-muted)]">
                   {labels.marketingMaterialsEmpty}
                 </p>
               ) : null}
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.marketingMaterialsUploadBlocked}
+              </p>
               <p className="text-xs text-[color:var(--aipify-text-muted)]">
                 {labels.marketingMaterialsIsolated}
               </p>

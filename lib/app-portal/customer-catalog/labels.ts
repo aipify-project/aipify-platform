@@ -16,8 +16,10 @@ export type CustomerCatalogLabels = {
   requiresProduct: string;
   kompisWebTitle: string;
   kompisWebDescription: string;
+  kompisWebBenefits: string[];
   kompisBedriftTitle: string;
   kompisBedriftDescription: string;
+  kompisBedriftBenefits: string[];
   salesPartnerTitle: string;
   salesPartnerDescription: string;
   /** Published Sales Partner benefits when Core locale media has none yet. */
@@ -80,8 +82,18 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     requiresProduct: pick("requiresProduct"),
     kompisWebTitle: pick("kompisWebTitle"),
     kompisWebDescription: pick("kompisWebDescription"),
+    kompisWebBenefits: [
+      pick("kompisWebBenefit1"),
+      pick("kompisWebBenefit2"),
+      pick("kompisWebBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
     kompisBedriftTitle: pick("kompisBedriftTitle"),
     kompisBedriftDescription: pick("kompisBedriftDescription"),
+    kompisBedriftBenefits: [
+      pick("kompisBedriftBenefit1"),
+      pick("kompisBedriftBenefit2"),
+      pick("kompisBedriftBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
     salesPartnerTitle: pick("salesPartnerTitle"),
     salesPartnerDescription: pick("salesPartnerDescription"),
     salesPartnerBenefits: [

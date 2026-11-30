@@ -4,10 +4,11 @@ import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
-import { listMerchantIntegrationReadiness } from "@/lib/sales-partner-commercial-product/merchant-conversion";
+import { listCustomerFacingMerchantIntegrations } from "@/lib/sales-partner-commercial-product/merchant-conversion";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type SettingsSubTab =
@@ -23,6 +24,17 @@ type Props = {
   locale: string;
   organizationName?: string | null;
 };
+
+function PurpleIcon({ children }: { children: React.ReactNode }) {
+  return (
+    <span
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color:var(--aipify-companion-purple)]/10 text-[color:var(--aipify-companion-purple)]"
+      aria-hidden
+    >
+      {children}
+    </span>
+  );
+}
 
 /**
  * Settings hub — horizontal subtabs only (no left-nav proliferation).
@@ -77,7 +89,31 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
     },
   ];
 
-  const readiness = listMerchantIntegrationReadiness();
+  const integrations = listCustomerFacingMerchantIntegrations();
+
+  const providerCopy: Record<
+    string,
+    { title: string; body: string; primaryCta: string; guide: string }
+  > = {
+    shopify: {
+      title: labels.settingsTrackingShopifyTitle,
+      body: labels.settingsTrackingShopifyBody,
+      primaryCta: labels.settingsTrackingConnectCta,
+      guide: labels.settingsTrackingGuideCta,
+    },
+    woocommerce: {
+      title: labels.settingsTrackingWooTitle,
+      body: labels.settingsTrackingWooBody,
+      primaryCta: labels.settingsTrackingConnectCta,
+      guide: labels.settingsTrackingGuideCta,
+    },
+    generic_webhook: {
+      title: labels.settingsTrackingGenericTitle,
+      body: labels.settingsTrackingGenericBody,
+      primaryCta: labels.settingsTrackingSetupCta,
+      guide: labels.settingsTrackingGuideCta,
+    },
+  };
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
@@ -133,28 +169,86 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         </section>
       ) : null}
       {tab === "tracking" ? (
-        <section className={`${AppLayoutClasses.card} space-y-3`}>
-          <h2 className="font-semibold">{labels.settingsTabTracking}</h2>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.settingsTrackingBody}
-          </p>
-          <ul className="space-y-2">
-            {readiness.map((row) => (
-              <li
-                key={row.provider}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-              >
-                <span className="font-medium">{row.provider}</span>
-                <span className="text-[color:var(--aipify-text-secondary)]">
-                  {row.operational
-                    ? labels.settingsTrackingOperational
-                    : row.prepared
-                      ? labels.settingsTrackingPrepared
-                      : labels.settingsTrackingUnavailable}
-                </span>
-              </li>
-            ))}
-          </ul>
+        <section className="space-y-4">
+          <div className="flex gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
+            <PurpleIcon>
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07L10.5 6.5" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07L13.5 17.5" />
+              </svg>
+            </PurpleIcon>
+            <div>
+              <h2 className="font-semibold">{labels.settingsTabTracking}</h2>
+              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.settingsTrackingBody}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-3 lg:grid-cols-3">
+            {integrations.map((row) => {
+              const copy = providerCopy[row.provider];
+              const statusLabel = row.operational
+                ? labels.settingsTrackingOperational
+                : row.prepared
+                  ? labels.settingsTrackingPrepared
+                  : labels.settingsTrackingUnavailable;
+              return (
+                <article
+                  key={row.provider}
+                  className="flex h-full flex-col rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <PurpleIcon>
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-4 w-4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                        >
+                          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                        </svg>
+                      </PurpleIcon>
+                      <h3 className="font-semibold">{copy?.title ?? row.provider}</h3>
+                    </div>
+                    <AipifyStatusBadge
+                      kind={row.operational ? "completed" : "waiting"}
+                      label={statusLabel}
+                    />
+                  </div>
+                  <p className="mt-3 flex-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                    {copy?.body ?? labels.settingsTrackingBody}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      disabled
+                      className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium opacity-50"
+                      title={labels.settingsTrackingConnectUnavailable}
+                    >
+                      {copy?.primaryCta ?? labels.settingsTrackingConnectCta}
+                    </button>
+                    <span className="inline-flex items-center px-1 text-sm text-[color:var(--aipify-text-muted)]">
+                      {labels.settingsTrackingConnectUnavailable}
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="flex gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
+            <PurpleIcon>
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </PurpleIcon>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.settingsTrackingCommissionNote}
+            </p>
+          </div>
         </section>
       ) : null}
       {tab === "settlement" ? (

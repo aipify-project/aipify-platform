@@ -1,0 +1,117 @@
+AIPIFY_GLOBAL_DESIGN_SYSTEM_AND_VISUAL_VERIFICATION_MASTER_V1_RESULT
+Agent 2 | Products & Customer Experience
+Date: 2026-11-30
+
+STATUS SUMMARY
+- CODE_READY: permanent design contract + Sales Partner A/B/C/D/G UX deltas
+- INTEGRATION_READY: Overview KPI reconcile via sellers Core counts API; messages admin_to_seller path wired
+- VISUAL_QA_BLOCKED: no authenticated browser session available in this agent run — screenshots not captured; never claim VISUAL_PASS from CI alone
+- E2E_BLOCKED: seller invite writer + email transport; tenant materials upload/publish; store Connect OAuth/credentials; live message/email delivery
+- COMPLETE: NO — requires owner visual acceptance + gated functional chains
+
+REPOSITORY
+- aipify-project/aipify-platform
+- Branch: agent/global-design-system-visual-verification-v1
+- Base: origin/main @ 6165dd3b1 (Design Pack final activation pin)
+
+1. PERMANENT GLOBAL DESIGN SYSTEM
+Shipped:
+- .cursor/rules/aipify-global-design-system.mdc (alwaysApply, valid frontmatter)
+- docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md
+- docs/design/COMPONENT_INVENTORY_V1.md
+- docs/design/APPROVED_REFERENCES_V1.md
+- docs/design/VISUAL_ACCEPTANCE_PROCEDURE_V1.md
+Reuses Light Enterprise tokens (Companion Purple #7C3AED, AppLayoutClasses 1560, AipifyStatusBadge). Does not invent a parallel palette.
+
+2. SALES PARTNER — FUNCTIONAL / UX
+A. Overview
+- Client loads same /api/app/sales-partner/sellers counts as Sellers
+- Verified empty → 0 / capacity from Core max / available / pending 0
+- Unavailable → "—" + retry (not invented zeros)
+- Four KPI cards with purple icons; technical opsCoreSourceNote removed
+- Setup checklist links: recruitment, rules, tracking/store, materials, invite
+
+B. Settings → Tracking and store
+- DESIGN BLOCK: header + 3 provider cards + commission shield note
+- listCustomerFacingMerchantIntegrations() hides local_fixture
+- local_fixture operational forced false (Production commission forbidden)
+- Connect CTAs disabled with honest availability copy (no fake success)
+
+C. Settings → Sales emails
+- Tab renamed Sales emails / Salgs-e-poster (all core+es locales)
+- Locale chip; synthetic preview branding labelled "(preview)"
+- HTML preview primary; plain-text hidden by default (toggle)
+- Send remains blocked without separate YES
+
+D. Sellers / Invite
+- Capacity tiles reconcile from sellers API counts
+- Invite preview explains one-time link / login reuse / capacity
+- 423 seller_invite_writer_not_activated → honest inviteWriterBlocked
+- Writer + outbox + signed link + delivery: E2E_BLOCKED (YES required)
+
+E. Sales and commission
+- Existing product/general commission UI retained (preview + gated save)
+- Ledger surfaces remain merchant-only; no invented payouts
+- Owner financial policy unresolved items unchanged — no invented rules
+
+F. Marketing
+- Purple Upload material CTA present; disabled until materials storage YES
+- Links/materials lists remain Core-backed empty_verified reads
+- writes_activated=false on tenant materials API — reported, not faked
+
+G. Messages
+- New message compose: recipient (active sellers), subject, body
+- POST supports admin_to_seller with seller_user_id
+- recorded vs sent distinguished; Core-not-applied → blocked honestly
+
+3. EMAIL EVENT MATRIX (retain / verify with Agent 3)
+Supported templates remain those in SALES_PARTNER_EMAIL_TEMPLATES registry.
+Unimplemented events must not be shown as operational.
+Invoice/receipt stays billing-owned; commission_paid requires settlement evidence.
+No new send approval in this master.
+
+4. VISUAL VERIFICATION
+Status: VISUAL_QA_BLOCKED
+Reason: authenticated APP Sales Partner session + browser capture unavailable in agent environment.
+Proposed viewports: 1440×900, 768×1024, 390×844.
+Procedure: docs/design/VISUAL_ACCEPTANCE_PROCEDURE_V1.md
+Owner must run before/after screenshots before COMPLETE.
+
+5. TESTS
+- npx tsx lib/sales-partner-commercial-product/owner-module-tabs.test.ts — pass
+- capacity-display + customer-facing integrations assert — pass
+
+6. GATES / YES PACK (exact — do not treat this RESULT as approval)
+YES_SP_SELLER_INVITE_WRITER_AND_TRANSPORT
+- Activate Core invite writer + email outbox template + signed expiring invite link
+- Env: Staging first (auedugihkduoaikfusqe), then Production only after Staging proof
+- Impact: pending invitations persist; optional delivery; capacity atomic
+- Rollback: feature flag / writer off; no destructive deletes
+- Tests: invite persist, capacity 409, no owner-as-seat, link expiry/revoke
+
+YES_SP_TENANT_MATERIALS_UPLOAD_PUBLISH
+- Enable tenant materials storage + publish/withdraw + signed download URLs
+- Impact: Marketing upload becomes live
+- Rollback: writes_activated=false
+
+YES_SP_STORE_INTEGRATION_CONNECT
+- Shopify/Woo/generic credential connect + verified sync
+- Impact: Tracking Connect buttons become live
+- No fake connection without credentials
+
+YES_SP_MESSAGE_OR_EMAIL_LIVE_DELIVERY
+- Separate from preview/recorded; only after Agent 3 transport YES
+
+7. NOT DONE / DEPENDENCIES
+- Owner visual acceptance
+- Agent 1 Core invite writer SQL if not applied
+- Agent 3 email transport / TCM applied flag confirmation
+- Store OAuth credential stream (Platform→Core→APP) for Connect
+
+8. DEPLOY
+- PR: https://github.com/aipify-project/aipify-platform/pull/717
+- Head commit: ae5668f6318feba8208e51ea106b50b253237fad
+- CI: Vercel aipify-platform + aipify-platform-iz5z PASS (preview)
+- mergeStateStatus: CLEAN
+- Merge held: VISUAL_QA_BLOCKED (no owner session screenshots) — do not claim COMPLETE or VISUAL_PASS
+- Production aliases: not promoted until owner visual acceptance + merge

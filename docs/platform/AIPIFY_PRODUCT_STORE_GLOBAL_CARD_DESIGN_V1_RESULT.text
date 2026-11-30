@@ -1,0 +1,52 @@
+AIPIFY_PRODUCT_STORE_GLOBAL_CARD_DESIGN_V1_RESULT
+Agent 2 | Addendum to global design system master
+Date: 2026-11-30
+
+STATUS
+- CODE_READY: yes (reusable branded card + 4-column grid + locale benefits)
+- VISUAL_QA_BLOCKED: authenticated /app/explore session not available in agent; reference stored
+- OWNER_VISUAL_ACCEPTED: no
+- LIVE: pending merge after visual gate
+- COMPLETE: no
+
+BRANCH / PR
+- Continues agent/global-design-system-visual-verification-v1 (#717)
+- Reference image: docs/design/visual-qa/utforsk_aipify_produkter_reference.jpg
+
+CHANGED PATHS
+- components/app/catalog/AppProductStoreCard.tsx — global branded card (no photo heroes)
+- components/app/catalog/CustomerProductCatalog.tsx — 1/2/3/4-col responsive grid; benefit fallbacks
+- lib/app-portal/customer-catalog/product-card-icons.ts — icon registry + future fallback
+- lib/app-portal/customer-catalog/labels.ts — kompisWeb/Bedrift benefits
+- locales/{en,no,sv,da,pl,uk,es}/customer-app/customerCatalog.json
+- lib/app-portal/customer-catalog/store-card-v24.test.ts
+- lib/app-portal/customer-catalog/model.test.ts
+
+REUSED TOKENS / ASSETS
+- APP_STORE_BRAND_LOGO_SRC = /website-kompis/design-v1/brand/aipify-logo-dark.svg
+- --app-primary / --app-border / --app-soft-surface / AppPremiumShell.focusRing
+- Canonical catalog prices/entitlements unchanged (no checkout/SQL)
+
+DESIGN CONTRACT APPLIED
+- Header: pale lavender, fixed 112px, centered logo max 190px (~55% width)
+- Body: 36px lavender icon tile; green #16954B filled square benefits (not dots)
+- Status: icon+text for licensed; text-only for unlicensed (no status dots)
+- Price panel: soft lavender pill; lifetime / price / unavailable preserved
+- CTAs: primary purple when actionable; secondary outlined Product info + icons
+- Grid: min-[1200px]:grid-cols-4; 900→3; 600→2; else 1; gap-4; AppLayoutClasses.pageWidth 1560
+
+LOCALES
+- Sales Partner benefits aligned to owner contract (10 sellers / same functionality / monthly no binding)
+- Kompis Web / Bedrift / Design Pack benefits localized en/no/sv/da/pl/uk/es
+- Kompis naming in no/sv/da; Buddy elsewhere (existing title keys)
+
+TESTS
+- npx tsx lib/app-portal/customer-catalog/store-card-v24.test.ts — pass
+- model.test.ts assertions updated for global card
+
+VISUAL
+- BEFORE/AFTER screenshots: not captured (VISUAL_QA_BLOCKED)
+- Owner should verify /app/explore at 1920/1440/1024/390 with four cards in one row on desktop
+
+GATES
+- No SQL / Stripe / entitlement writes / checkout activation in this addendum

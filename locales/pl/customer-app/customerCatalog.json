@@ -50,17 +50,23 @@
     "purchaseDialogTitle": "Dokończ zakup",
     "noCommitment": "Bez okresu zobowiązania. Anuluj w dowolnym momencie.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Zbuduj własną sieć sprzedawców dla swojej witryny i sklepu.",
+    "salesPartnerDescription": "Zbuduj własną sieć sprzedawców dla witryny i sklepu — osobno od Aipify Growth Partners.",
     "productInfo": "Informacje o produkcie",
-    "salesPartnerBenefit1": "Własna strona rejestracji",
-    "salesPartnerBenefit2": "Linki sprzedażowe i statystyki",
-    "salesPartnerBenefit3": "Prowizja i rozliczenia",
+    "salesPartnerBenefit1": "10 aktywnych sprzedawców",
+    "salesPartnerBenefit2": "Te same funkcje na każdym poziomie",
+    "salesPartnerBenefit3": "Subskrypcja miesięczna — bez okresu zobowiązania",
     "designPackTitle": "Aipify Design Pack",
     "designPackDescription": "Odblokuj motywy premium dla jednej witryny. Zakup jednorazowy. Wymaga aktywnego Buddy Web.",
     "designPackBenefit1": "Wszystkie obecne i przyszłe motywy premium dla licencjonowanej witryny",
     "designPackBenefit2": "Płatność jednorazowa — bez subskrypcji cyklicznej",
     "designPackBenefit3": "Motywy standardowe pozostają w Buddy Web bez dodatkowych kosztów",
     "oneTime": "Jednorazowo",
-    "perWebsite": "Na witrynę"
+    "perWebsite": "Na witrynę",
+    "kompisWebBenefit1": "Odpowiada gościom na podstawie zatwierdzonych treści witryny",
+    "kompisWebBenefit2": "Działa tam, gdzie klienci już przeglądają witrynę",
+    "kompisWebBenefit3": "Standardowe motywy wliczone w Buddy Web",
+    "kompisBedriftBenefit1": "Wiedza wewnętrzna dla zespołu firmy",
+    "kompisBedriftBenefit2": "Prowadzone procesy dla codziennych pytań",
+    "kompisBedriftBenefit3": "Ułatwia znajdowanie procedur firmowych"
   }
 }
