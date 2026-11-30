@@ -1,0 +1,108 @@
+AIPIFY_AGENT_3_SUPPORT_V8_STAGING_INSTALL_AND_OPERATIONAL_E2E_V9 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO / BRANCH
+- aipify-project/aipify-platform
+- worktree aipify-agent3-support-core-security-final-closure-v6
+- branch agent/support-v8-staging-install-e2e-v9 (from main)
+- Prior #733 MERGED 1578fc79 · #738 evidence MERGED (not repeated)
+
+STATUS KEYS
+- SQL_PREPARED (V8) = true
+- SQL_APPLIED (V8 Staging) = true · env auedugihkduoaikfusqe · migration platform_support_core_security_final_closure_v8
+- SQL_PREPARED (V9 residual) = true · NOT APPLIED
+- SQL_APPLIED Production = false · qbcqoixhrvhnuwphefvw forbidden
+- CODE_LIVE = true (ordinary code from #733; fail-closed until RPCs present — Staging now has RPCs)
+- VISUAL_QA = BLOCKED (no authenticated browser session)
+- E2E = PARTIAL PASS (API/DB) · SUMMARY ok=false until public-reply + partner intake closed
+
+================================================================================
+1) AUTHORIZATION + INSTALL
+================================================================================
+
+Owner file AIPIFY_AGENT_3_SUPPORT_V8_STAGING_INSTALL_AND_OPERATIONAL_E2E_V9.text treated as formal YES for:
+  YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V8_STAGING_INSTALL_AND_E2E_S1_S7
+
+Preflight Staging:
+  support_requests=0 orphans=0 · required tables present · platform_admins empty before fixtures
+  V8 SHA verified 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  Apply path: Supabase MCP apply_migration on auedugihkduoaikfusqe ONLY
+  (local npm supabase:sql:* hardcodes Production — NOT used)
+
+Postflight:
+  tables operator_notifications / diagnostics / reply_idempotency present
+  trigger trg_psv8_notify_new_support_ticket enabled
+  create_app_portal_support_request defers notify (operator_notify_deferred_to_trigger)
+  helper EXECUTE denied to anon/authenticated; public RPCs granted to authenticated
+
+Fixtures (existing @example.com auth.users only — no new identities):
+  C_SYN company a69a32dc-012d-40c4-a7b3-c9d42e890f1f
+  ORG/CUSTOMER 063c4962-5c3e-4137-88c4-cc304004a436
+  A_ADMIN 1735d241… · A_ADMIN2 23d6ff89… · A_SUSP 453c883f… · A_APP 16649acd… · A_OTHER 629343fb…
+  users.id aligned to auth.users.id where assign/reply FKs required
+
+================================================================================
+2) S1–S7 E2E EVIDENCE (Staging API/DB)
+================================================================================
+
+Results table: public.v9_support_e2e_results
+Primary ticket: d1bccaa2-faa2-47ab-96d9-95787b4cd258
+Web ticket: 99a8c942-8afb-4ecb-84ea-168f49aa7665
+
+PASS (20):
+  S1_assign_active · S1_unassign · S1_suspended_actor_deny · S1_assign_suspended_assignee_deny · S1_anon_deny
+  S2_same_key_same_payload · S2_same_key_diff_payload · S2_diff_key_same_text · S2_cross_tenant_deny
+  S3_internal_note · S3b_helper_acl_deny (retested under SET ROLE authenticated → permission denied)
+  S4_timeline_seed (110 messages)
+  S5_resolve · S5_reopen
+  S6_critical_vs_high (counts RPC: critical=urgent mapped separately from high)
+  S7e_app_create_notify · S7e_web_intake_notify
+  S7c_mark_read_archive · S7c_cross_recipient_archive · S7d_reconcile
+
+FAIL (2):
+  S7_public_reply — column platform_support_public_reply_idempotency.payload_hash does not exist
+  S7e_partner_intake_notify — forbidden (partner session/membership not in fixture scope)
+
+Known V8 residual defects proven in Staging (require V9 candidate — not auto-applied):
+  A) unique index platform_support_operator_notifications_dedupe_uidx omits ticket_id
+     → only one support_new_ticket per admin when source_app_message_id is null (23505)
+  B) public reply idempotency missing payload_hash / platform_message_id
+  C) assigned_support_owner_id FK was users(id) while RPC checks auth.users via platform_admins
+     (E2E worked after users.id=auth.uid alignment; Production parity still needs FK swap)
+
+VISUAL_QA_BLOCKED — owner paths unchanged:
+  /platform/support · /app/sales-partner/messages
+
+================================================================================
+3) V9 CORRECTIVE CANDIDATE (PREPARED — NOT APPLIED)
+================================================================================
+
+path: docs/platform/sql-candidates/platform_support_core_security_final_closure_v9.sql
+SHA256: 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v9.sql
+YES token: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V9_STAGING_RESIDUAL_AND_RETEST
+Production: separate YES pack below — do not treat preparation as permission
+
+================================================================================
+4) OPERATIONAL / RELEASE
+================================================================================
+
+#733/#738 not repeated. Production aliases already on merged ordinary code (prior RESULT).
+Fail-closed 503 preserved when RPCs missing; Staging now has V8 RPCs.
+C28E10B3 untouched.
+Merchant SP messaging: ordinary code LIVE; Academy excluded; email send still forbidden.
+Bounded email YES remains separate (YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING).
+support@aipify.ai not added to Support surfaces; marketing locales pre-existing outstanding.
+
+================================================================================
+OUTSTANDING OWNERS
+================================================================================
+
+1. Owner: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V9_STAGING_RESIDUAL_AND_RETEST
+2. Owner: partner intake fixture / partner session for S7e partner path (or defer)
+3. Owner: YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V8_PLUS_V9_PRODUCTION_INSTALL (after Staging green)
+4. Owner: YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING (named recipients)
+5. Owner: authenticated visual QA session (or deferral)
+
+COMPLETE=false
+END.

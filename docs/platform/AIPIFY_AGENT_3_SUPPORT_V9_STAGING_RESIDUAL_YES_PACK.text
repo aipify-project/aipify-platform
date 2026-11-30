@@ -1,0 +1,27 @@
+AIPIFY_AGENT_3_SUPPORT — V9 STAGING RESIDUAL YES PACK
+PREPARED — DO NOT APPLY WITHOUT EXACT OWNER YES
+helpers=0 · No Production · No email · No Stripe · No auth/MFA · No C28E10B3
+
+HOLD V8 (already applied Staging): SHA256 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+
+APPLY CANDIDATE:
+  docs/platform/sql-candidates/platform_support_core_security_final_closure_v9.sql
+  SHA256: 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+  env: staging:auedugihkduoaikfusqe ONLY
+  Downloads: /Users/veltrix/Downloads/platform_support_core_security_final_closure_v9.sql
+
+SCOPE AFTER YES:
+  - Fix operator notification unique index to include ticket_id
+  - Add payload_hash + platform_message_id to platform_support_public_reply_idempotency
+  - Swap assigned_support_owner_id FK to auth.users (orphan preflight refuse)
+  - Retest: S7_public_reply · multi-ticket new_ticket notify without deleting prior rows · assign without users.id=auth.uid workaround
+  - Optional: partner intake only if owner also supplies partner fixture YES
+
+OWNER APPROVAL PHRASE
+
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V9_STAGING_RESIDUAL_AND_RETEST
+  file=docs/platform/sql-candidates/platform_support_core_security_final_closure_v9.sql
+  sha256=651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  email=forbidden
