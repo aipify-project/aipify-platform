@@ -5,9 +5,12 @@ import {
   evaluateMarketingFooterPolicy,
 } from "./marketing-footer-policy";
 import {
+  AIPIFY_RESEND_SEND_MX_OBSERVED,
+  AIPIFY_RESEND_SEND_SPF_EXPECTED,
   buildResendDnsPreflight,
   isResendApiKeyConfigured,
   parseDmarcPolicy,
+  parseMxExchange,
   spfIncludesResendPath,
 } from "./resend-preflight";
 import {
@@ -51,22 +54,27 @@ assert.equal(
 
 assert.equal(parseDmarcPolicy("v=DMARC1; p=none"), "none");
 assert.equal(spfIncludesResendPath("v=spf1 include:_spf.domeneshop.no ~all"), false);
+assert.equal(spfIncludesResendPath(AIPIFY_RESEND_SEND_SPF_EXPECTED), true);
 assert.equal(
-  spfIncludesResendPath("v=spf1 include:amazonses.com include:_spf.domeneshop.no ~all"),
-  true,
+  parseMxExchange(`10 ${AIPIFY_RESEND_SEND_MX_OBSERVED}.`)?.exchange,
+  AIPIFY_RESEND_SEND_MX_OBSERVED,
 );
 
 const preflight = buildResendDnsPreflight({
-  spfTxt: "v=spf1 include:_spf.domeneshop.no ~all",
+  apexSpfTxt: "v=spf1 include:_spf.domeneshop.no ~all",
+  sendSpfTxt: AIPIFY_RESEND_SEND_SPF_EXPECTED,
+  sendMxData: `10 ${AIPIFY_RESEND_SEND_MX_OBSERVED}.`,
   dmarcTxt: "v=DMARC1; p=none",
   resendDkimTxt: "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDCtest",
-  sendSubdomainCname: null,
   resendApiKeyConfiguredOnProcess: isResendApiKeyConfigured(),
 });
 assert.equal(preflight.resendDkimPublicKeyPresent, true);
-assert.equal(preflight.spfIncludesResendPath, false);
-assert.ok(preflight.blockers.includes("spf_missing_resend_include"));
-assert.equal(preflight.readyForTransportActivation, false);
+assert.equal(preflight.sendSpfOk, true);
+assert.equal(preflight.sendMxOk, true);
+assert.equal(preflight.apexSpfPreservesExistingProvider, true);
+assert.equal(preflight.dnsRecordsReady, true);
+assert.ok(preflight.notes.includes("apex_spf_ok_leave_domeneshop_unchanged"));
+assert.equal(preflight.readyForTransportActivation, isResendApiKeyConfigured());
 
 assert.equal(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED, false);
 assert.ok(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWLIST.length >= 6);

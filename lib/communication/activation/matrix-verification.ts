@@ -120,8 +120,8 @@ export function buildMatrixVerificationSnapshot(input?: {
       check: "SPF/DKIM/DMARC preflight ready for transport",
       status: resendReady ? "pass" : "fail",
       evidence: resendReady
-        ? "preflight ready"
-        : "Public DNS: DKIM TXT present; SPF lacks Resend include; DMARC p=none",
+        ? "preflight ready (send SPF+MX+DKIM; apex SPF preserved)"
+        : "See AIPIFY_AGENT_3_EMAIL_TRANSPORT_DNS_COMPLETION — DNS likely OK; confirm Resend Verified + API key on both Vercel aliases",
     },
   ];
 

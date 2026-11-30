@@ -1,0 +1,105 @@
+AIPIFY_AGENT_3_EMAIL_TRANSPORT_DNS_COMPLETION
+Date: 2026-11-30
+Single agent · no DNS changes applied · no secrets · no live sends
+
+════════════════════════════════════════
+1. EXACT RESEND SENDING DOMAIN
+════════════════════════════════════════
+Code FROM address:  Aipify Group AS <partners@aipify.ai>
+Sending domain:     aipify.ai
+Return-Path host:   send.aipify.ai   (Resend bounce / feedback subdomain)
+DKIM host:          resend._domainkey.aipify.ai
+Observed SES region (from public MX): eu-west-1
+  MX target: feedback-smtp.eu-west-1.amazonses.com
+
+Do NOT treat root SPF as the Resend SPF. Resend documents SPF+MX on `send`, and leaves apex SPF alone.
+
+════════════════════════════════════════
+2. SPF — WHAT WAS WRONG IN PRIOR ANALYSIS
+════════════════════════════════════════
+Prior V22 note “apex SPF missing Resend include” was incorrect for Resend’s model.
+
+- Apex aipify.ai SPF = Domeneshop mail → KEEP. Do not add include:amazonses.com here.
+- Resend SPF belongs on send.aipify.ai → already present.
+
+════════════════════════════════════════
+3. DNS CONFIGURATION TABLE (owner / Domeneshop)
+════════════════════════════════════════
+DNS checked via Google DNS JSON (not local dig). Confirm in Resend → Domains → aipify.ai that status is Verified.
+
+| Type | Host / name (short form at Domeneshop) | Exact value | Priority | Existing public value | Required action |
+|------|------------------------------------------|-------------|----------|------------------------|-----------------|
+| TXT | `@` (aipify.ai) | `v=spf1 include:_spf.domeneshop.no ~all` | — | Same | **KEEP — do not change** (preserves existing mail) |
+| TXT | `@` | `google-site-verification=…` | — | Present | **KEEP** |
+| TXT | `send` | `v=spf1 include:amazonses.com ~all` | — | Same | **KEEP — already correct** |
+| MX | `send` | `feedback-smtp.eu-west-1.amazonses.com` | **10** | Same (eu-west-1) | **KEEP** — if Resend UI shows a different region, match Resend UI (do not invent) |
+| TXT | `resend._domainkey` | `p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDC6SM0XVTIohzi7fZu6x/cSG5uLNwAdQVg68hJSTu4K38T2lp17CMYzH02RkyWhs3NatZCj6AQXK7D+0D7OJzXk1OiNUmdYxwaS9OUpNAA/u4J3C9CUs2kP8DviVN54Ss6Pdhlq1TgCiMl5nUqq06LmfiFj9pTP+Y557XC8j289QIDAQAB` | — | Same public key present | **KEEP** — if Resend UI shows a different key, replace with Resend’s exact value only |
+| TXT | `_dmarc` | `v=DMARC1; p=none` | — | Same | **KEEP** for now. Optional later: add `rua=mailto:dmarc@aipify.ai` (owner chooses mailbox). Do not jump to p=reject without reports. |
+
+Optional (not required for Resend verify): BIMI, custom tracking CNAMEs — only if Resend Domains UI lists them.
+
+════════════════════════════════════════
+4. OWNER ACTIONS — RESEND + VERCEL (NOT DNS)
+════════════════════════════════════════
+A. Resend dashboard
+   1. Domains → open **aipify.ai**
+   2. Confirm every listed record matches the table above
+   3. Click **Verify** if not already green / Verified
+   4. Confirm region matches **eu-west-1** (or update MX to whatever Resend shows)
+
+B. Vercel env (do not paste secrets into chat)
+   | Project | Host | Action |
+   |---------|------|--------|
+   | aipify-platform | app.aipify.ai | Confirm `RESEND_API_KEY` Production present |
+   | aipify-platform-iz5z | aipify.ai | Confirm `RESEND_API_KEY` Production present (historically missing 2026-11-25) |
+   After adding a missing key: redeploy that project’s Production.
+
+C. Reply token when A+B done: **YES_V22_RESEND_SENDER_DNS_CONFIRM**
+
+════════════════════════════════════════
+5. HTTP 403 ON /r/email-salepartner
+════════════════════════════════════════
+Code path: `app/r/email-salepartner/route.ts` → 302 to https://aipify.ai/growth-partners#apply
+App proxy (`proxy.ts`): `/r/*` is **not** in the session-required list. Anonymous access is intended.
+
+Therefore 403 from agent/automation hosts is **not** an auth bug in the route — it is almost certainly **Vercel Deployment Protection / Firewall** on project **aipify-platform-iz5z** (apex), not Next.js middleware.
+
+Owner checks (do **not** disable global security):
+1. Vercel → team unonight-platform-s-projects → **aipify-platform-iz5z**
+2. Settings → Deployment Protection
+   - Production should allow **public** access for marketing/redirect URLs
+   - Keep protection on **Preview** deployments
+   - Do not turn off SSO/2FA for the team
+3. Settings → Firewall / Attack Mode: ensure Attack Mode is not blocking anonymous GET to `/r/*`
+4. Verify in a normal browser (incognito, logged out):
+   open https://aipify.ai/r/email-salepartner
+   Expect: **302/redirect** to /growth-partners#apply (URL bar ends with #apply)
+5. Also try https://aipify.ai/email-salepartner → should hop to /r/email-salepartner then destination
+
+If browser also gets Vercel auth wall: set Production protection so public Production traffic is not challenged; leave Preview protected.
+
+Optional narrow allow (only if UI supports path exceptions): allowlist `/r/email-salepartner` and `/email-salepartner` for anonymous — do not open `/platform` or `/app`.
+
+════════════════════════════════════════
+6. BOUNDED REAL EMAIL TEST (after A+B + browser 302)
+════════════════════════════════════════
+Still requires exact owner YES — not authorized by this file.
+
+Sequence:
+1. YES_V22_RESEND_SENDER_DNS_CONFIRM
+2. YES_V22_SHARED_SYSTEM_EMAIL_TRANSPORT
+3. YES_V22_BOUNDED_TEST_SEND:<exact-recipient>
+4. One message only · FROM partners@aipify.ai · footer + locale · optional CTA per policy
+5. Owner confirms inbox + headers (spf=pass / dkim=pass / dmarc=pass) · provider id redacted in reports
+
+════════════════════════════════════════
+7. WHAT NOT TO DO
+════════════════════════════════════════
+- Do not replace apex SPF with amazonses-only
+- Do not add a second conflicting SPF TXT on the same name
+- Do not put Resend MX on apex `@` (breaks inbound Domeneshop mail)
+- Do not paste RESEND_API_KEY into chat/git
+- Do not bulk send / newsletter activate yet
+- Do not disable all Vercel protection globally
+
+END
