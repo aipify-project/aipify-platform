@@ -53,8 +53,9 @@ const UNAVAILABLE: SupportKpiState = { state: "unavailable" };
 
 export function isCriticalPriority(priority: string): boolean {
   const p = priority.toLowerCase();
-  // Core check allows low|medium|high|urgent — treat high as critical attention.
-  return p === "critical" || p === "urgent" || p === "high";
+  // Agreed Core/UI policy (V5): critical KPI = critical|urgent only.
+  // High is a separate attention class — never silently counted as critical.
+  return p === "critical" || p === "urgent";
 }
 
 /**
@@ -176,10 +177,16 @@ export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
       kind = "internal_note";
     } else if (direction === "inbound" || eventType === "inbound_message") {
       kind = "customer_message";
-    } else if (direction === "outbound" || eventType === "external_reply_draft" || eventType === "public_reply_sent") {
-      // inbox_persisted is a successful customer-visible reply (email may still be off).
+    } else if (
+      direction === "outbound" ||
+      eventType === "external_reply_draft" ||
+      eventType === "public_reply_sent"
+    ) {
+      // Draft/blocked stay drafts; delivered inbox replies are customer-visible replies.
       kind =
-        delivery === "blocked_unconfigured" || delivery === "draft"
+        eventType === "external_reply_draft" ||
+        delivery === "blocked_unconfigured" ||
+        delivery === "draft"
           ? "reply_draft"
           : "reply";
     }
