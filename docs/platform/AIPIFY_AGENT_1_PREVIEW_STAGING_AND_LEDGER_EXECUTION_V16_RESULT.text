@@ -1,0 +1,208 @@
+# AIPIFY_AGENT_1_PREVIEW_STAGING_AND_LEDGER_EXECUTION_V16_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false
+Authorization: owner-sent V16 WORK ORDER — conditional YES for TWO named actions only
+SINGLE AGENT. No Production release · No merge main · No Production SQL · No Stripe writes · No new fixtures
+purchaseCtaAllowed=false
+
+========================================================================
+0) PREFLIGHT — DONE
+========================================================================
+Repo: aipify-project/aipify-platform
+Branch: agent/design-pack-theme-runtime-preview-v14
+Draft PR #752: https://github.com/aipify-project/aipify-platform/pull/752 (draft)
+
+V15 docs ↔ Downloads MATCH (full SHA256):
+  RESULT d66ee52ef4e8262a852bd2f7d179b994e916222213b764b4235305bf227a7a67
+  YES    e31af9a50083e7b27e35932add79266c1649ec68bbae27d7bee407086fecc04c
+Prefixes match reported d66ee52e / e31af9a5. Sealed YES pack read in full.
+
+V9 RPC PASS retained · V12 cross-tenant PASS + cleanup 0 retained (not re-run)
+Loader website-kompis.js UNCHANGED:
+  6222ac692ebb36b31ee11a540b2a8bf04b72667486180631e26cec32ad5e7d20
+theme-token-css-v1.ts actual SHA256:
+  3e778a5676b33fc849c6ab5500c91861d4d7df35c4f302a9c9939ce5bab48756
+  (V12 seal cited 7bb20029… — bytes evolved on branch; shared projectThemeTokensToCss still used)
+
+Prior HEAD at V16 start (ledger commit): 9642d10c6dded661bd665d0737f26d301140bba6
+Tip HEAD after typecheck fix: ade540c75c424d5fb16958f91a7c0389aff0cbc8
+main tip (unrelated): cb43e69a5d4782bf272cd7b873e8ced7fe7f8000
+main ledger EmbedWidget observedSha256 UNCHANGED:
+  4aa343c10595a8d39eb06a3badd77ddf1001792cd9dae598dc11fb6806201f4e
+
+========================================================================
+1) YES_VERCEL_PREVIEW_STAGING_CORE_ENV_DESIGN_PACK_V15 — EXECUTED
+========================================================================
+Scope: branch-scoped Preview ONLY · gitBranch agent/design-pack-theme-runtime-preview-v14
+Team: team_JX0k4xOSmGQlKDxDaka9U6PL · slug unonight-platform-s-projects
+Staging Core host: https://auedugihkduoaikfusqe.supabase.co
+Forbidden: qbcqoixhrvhnuwphefvw (Production) — not written
+
+aipify-platform prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+  NEXT_PUBLIC_SUPABASE_URL       id UqlOBzKluSUJI1Jv  → decrypted VERIFY: https://auedugihkduoaikfusqe.supabase.co
+  NEXT_PUBLIC_SUPABASE_ANON_KEY  id dTaWMpXtGMlExNG6  (encrypted; Staging anon — value not printed)
+  SUPABASE_SERVICE_ROLE_KEY      id 1Lvt5sxRQaJIZefe  (sensitive; Staging — value not printed)
+  AIPIFY_CORE_ENV                id e7fnv6SsxXHF3Enc  = staging (plain)
+
+aipify-platform-iz5z prj_rekqU1SLEr3v2ifYuUkQ5d4fKR7j
+  NEXT_PUBLIC_SUPABASE_URL       id 30igHGO5Lbuddck3  → decrypted VERIFY: https://auedugihkduoaikfusqe.supabase.co
+  NEXT_PUBLIC_SUPABASE_ANON_KEY  id uCE3EMVVU3C9M7tt  (encrypted; Staging anon — value not printed)
+  SUPABASE_SERVICE_ROLE_KEY      id Al4BiWzkdXHc3Q0t  (sensitive; Staging — value not printed)
+  AIPIFY_CORE_ENV                id nZ5WYHOFTOO3GJ9M  = staging (plain)
+
+No global Preview/Production env rows edited. No auth/SSO/deployment-protection changes.
+Rollback: delete ONLY the eight branch-scoped env ids above for this gitBranch.
+
+Runtime fail-closed rule: host must contain auedugihkduoaikfusqe; if qbcqoixhrvhnuwphefvw → STOP.
+Proof applied: decrypted NEXT_PUBLIC_SUPABASE_URL on both projects = Staging; AIPIFY_CORE_ENV=staging.
+Client JS chunk scrape via MCP did not surface inlined host string in sampled chunks; build env + decrypt remain authoritative for this gate.
+
+========================================================================
+2) YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_PREVIEW_BRANCH_OBSERVED_DRIFT_LEDGER_V15 — EXECUTED
+========================================================================
+After step 1 verified. Branch-only observed-drift update (policy has no Preview-only ledger).
+
+File: docs/integrations/website-kompis-public-chain-observed-drift.json
+Commit: 9642d10c6dded661bd665d0737f26d301140bba6
+Diff ONE row only:
+  path: components/embed/WebsiteKompisEmbedWidget.tsx
+  manifestSha256 UNCHANGED:
+    73585a579de9ee5127cb4b4c0cc258202eb7c37ddff243e8ae283325c1134863
+  observedSha256 BEFORE:
+    4aa343c10595a8d39eb06a3badd77ddf1001792cd9dae598dc11fb6806201f4e
+  observedSha256 AFTER / actual file:
+    4362d44794bc02788049221d079d8713b94551589cd69f3c38e63dc7f3a7205e
+Ledger file SHA256 @ tip:
+  cedcde7dc6e321d25e89597d4e01407e1cc557ec4f6ce7adf87969cb47bc1cc5
+Frozen manifest SHA256 unchanged:
+  1d66579b6245ff7c32b541c9853c6ee1975e008d98fdb5f1b6dee2d8b38be754
+
+Forbidden not touched: freeze-manifest · website-kompis.js · chat/retrieval/auth/security · gate disable · merge main · Production deploy
+main ledger still 4aa343c1… (verified)
+Rollback: restore observedSha256 to 4aa343c10595a8d39eb06a3badd77ddf1001792cd9dae598dc11fb6806201f4e on this branch only
+
+validate:deployment @ tip HEAD: PASS (freeze + typecheck)
+
+========================================================================
+3) PREVIEW BUILD / READY — DONE (after typecheck fix)
+========================================================================
+9642d10 Preview ERROR (historical typecheck):
+  dpl_D3uAWyQk2huUPvC9BHZ7yhaWtgmL · dpl_E9yxF6uBafBaKYioPhaLBMCuSDTT
+
+Typecheck fix commit ade540c75c424d5fb16958f91a7c0389aff0cbc8:
+  - WebsiteKompisAppearancePreview.bindsPublicWidgetRuntime: boolean
+  - PublicAppearanceFetchResult reason includes not_activated
+  - SP admin grant e2e prepare plan narrowed before asserts
+
+Both Preview targets READY @ ade540c75:
+  aipify-platform:
+    dpl_3XDAGBYTscXMZCA5MpVeZ3uDHfHx READY
+    url: https://aipify-platform-99rsreh2l-unonight-platform-s-projects.vercel.app
+    alias: https://aipify-platform-git-agent-d-b91d53-unonight-platform-s-projects.vercel.app
+    inspector: https://vercel.com/unonight-platform-s-projects/aipify-platform/3XDAGBYTscXMZCA5MpVeZ3uDHfHx
+  aipify-platform-iz5z:
+    dpl_CQ1pX1D5bf8yJJ8vuPH3mWqwp2eU READY
+    url: https://aipify-platform-iz5z-qdtp0p4ry-unonight-platform-s-projects.vercel.app
+    alias: https://aipify-platform-iz5z-git-ag-54f102-unonight-platform-s-projects.vercel.app
+    inspector: https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/CQ1pX1D5bf8yJJ8vuPH3mWqwp2eU
+
+Deployment protection: Vercel Authentication intact (unauthenticated /api/* → 302 SSO).
+Agent MCP web_fetch of Preview / and /login → 200 (authenticated agent access). x-robots-tag: noindex.
+No SSO bypass created for owner.
+
+========================================================================
+4) QA STATUS (honest lanes)
+========================================================================
+LOCAL_MOCK (prior V14 matrix screenshots retained — NOT AUTH_UI):
+  docs/platform/local-mocks/v14-screenshots/theme_matrix_desktop_file_v14.png
+  docs/platform/local-mocks/v14-screenshots/theme_matrix_mobile_file_v14.png
+Unit:
+  runtime-consumption.test.ts: ok
+  sales-partner-admin-grant-e2e-v13.test.ts: ok
+  theme-token-css-v1.test.ts: ok
+  activation-v6.test.ts: FAIL (pre-existing copy-key assertion appearancePreviewLocalTitle — out of V16 scope; not claimed PASS)
+
+AUTH_UI / 10-theme APP+public visual E2E: BLOCKED — owner SSO required. No visual PASS claimed.
+purchaseCtaAllowed=false retained.
+
+OWNER CLICK PATH (one concrete action — Preview READY):
+  1) Open https://aipify-platform-git-agent-d-b91d53-unonight-platform-s-projects.vercel.app
+  2) Complete Vercel Authentication SSO (no bypass)
+  3) Sign in to APP → /app/website-kompis/appearance
+  4) Verify Design Pack / theme preview vs public widget using shared projectThemeTokensToCss
+  5) Confirm browser network Core host contains auedugihkduoaikfusqe (fail closed if Production)
+
+========================================================================
+5) COMMERCIAL / INDEPENDENT LANES
+========================================================================
+SP admin grant prepare seal unchanged:
+  lib/app-commerce/sales-partner-admin-grant-e2e-v13.ts
+  SHA256 7539f2f2e1f697dd322d521b6aba1bc21686adbc347cae70680b4152d7f94cb4
+  org aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101 · sales_partner_commercial · capacity 10 · admin_manual
+  execute NOT run (needs YES_STAGING_ADMIN_COMMERCIAL_*)
+Stripe test plan seal unchanged:
+  lib/kompis-design-pack/design-pack-stripe-test-plan-v13.ts
+  SHA256 1ea729d41ef8c0a02627c86d6efccfe5d649672cdd7018a48d0ca8f1ac0a5996
+  24900 NOK ex VAT one_time · purchaseCtaAllowed=false · no Stripe writes
+Price: 249 NOK eks mva per installation · 3 standard free · premium themes included · Core authoritative
+No Production SQL · No public publish · No financial actions
+
+========================================================================
+6) CODE_LIVE / COMPLETE
+========================================================================
+CODE_LIVE (Preview branch only): theme runtime + Staging Preview env + observed-drift ledger
+COMPLETE=false — awaiting owner AUTH_UI visual evidence + APP/public/purchase E2E
+No Production merge of protected EmbedWidget diff.
+
+========================================================================
+7) NEXT EXACT OWNER APPROVAL BLOCKS (copyable)
+========================================================================
+
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_PRODUCTION_RELEASE_V1
+  After AUTH_UI visual evidence on Staging READY Preview
+  Commit tip: ade540c75c424d5fb16958f91a7c0389aff0cbc8
+  Plan SHA256: 635b8f093e162f69e1fd07f14ae5667211d61b204757cf760c51cafad7bee41f
+  Loader must remain: 6222ac692ebb36b31ee11a540b2a8bf04b72667486180631e26cec32ad5e7d20
+  Scope: protected runtime Production release / merge — NOT auto from Preview
+
+YES_APPEARANCE_PUBLISH_LIVE
+
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_GRANTS
+  docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+  d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_SQL
+  docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1.sql
+  54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_RPCS
+  docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1_rpcs.sql
+  d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_GRANTS
+  docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+Environment: Production qbcqoixhrvhnuwphefvw ONLY
+Order: appearance → grants → theme schema → theme RPCs → site writer → grants
+Never: Staging org-context twin on Production
+
+YES_DESIGN_PACK_STRIPE_TEST_BIND
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+  Plan SHA256: 1ea729d41ef8c0a02627c86d6efccfe5d649672cdd7018a48d0ca8f1ac0a5996
+  Params: 24900 NOK ex VAT one_time · org+install · signed webhook · refund→revoke
+
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  product: sales_partner_commercial
+  capacity: 10
+  license_type: admin_manual
+  reason: staging sales partner admin grant e2e v6
+  idempotency_key: sp-admin-grant-e2e-v6-0101
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+  Seal SHA256: 7539f2f2e1f697dd322d521b6aba1bc21686adbc347cae70680b4152d7f94cb4
+
+END OF V16 RESULT.

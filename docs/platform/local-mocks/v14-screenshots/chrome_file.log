@@ -1,0 +1,10 @@
+Trying to load the allocator multiple times. This is *not* supported.
+[40282:2176353:1130/230535.115354:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.127611:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.127788:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.127935:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.128351:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.128505:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.128667:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[40282:2176353:1130/230535.337194:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+108336 bytes written to file /Users/veltrix/Development/aipify-unified-support-app-growth-partners-complete-v1-20261127/.worktrees/platform-customer-commercial-closure-v3-20261130/docs/platform/local-mocks/v14-screenshots/theme_matrix_desktop_file_v14.png

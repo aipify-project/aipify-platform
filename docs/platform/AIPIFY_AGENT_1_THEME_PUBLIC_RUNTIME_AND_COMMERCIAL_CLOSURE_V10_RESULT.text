@@ -1,0 +1,137 @@
+# AIPIFY_AGENT_1_THEME_PUBLIC_RUNTIME_AND_COMMERCIAL_CLOSURE_V10_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false | CODE_LIVE=false
+Authorization: owner-sent V10 WORK ORDER (not approval for protected writes)
+SINGLE AGENT. No SQL apply · No Stripe · No public chain edits · No auth.users · No Production writes.
+
+========================================================================
+PREFLIGHT
+========================================================================
+Repo: aipify-project/aipify-platform (origin github.com/aipify-project/aipify-platform)
+Branch/worktree: agent/platform-customer-commercial-closure-v3-20261130
+HEAD: ea631943f2b31bda90011e105e865af4b837894f
+origin/main tip (RO): 9b41e7708 · merge-base da02cfd42e9595102717f65cf5dbe0c634d5cd71
+
+V9 MATCH:
+  RESULT 314eb416467f0c2a033d5597fd4a81afbf6c184d5b6286b09d3c410c8f56138c
+  YES    f053d9e40a399f4692abf7b4de26f6aa505f73edd6a2752e9b3c80c07cc63a18
+
+Staging (auedugihkduoaikfusqe) — already installed (NOT reapplied):
+  appearance_per_site 20261130201342
+  design_pack site writer 20261130201412
+  theme_core schema 20261130211934 (54efc532…)
+  org-context safe 20261130212745 (58ae0aee…)
+  theme_core RPCs 20261130212846 (d0baade3…)
+  fixture_residue=0 · upsert_sig includes p_theme_id
+
+Production (qbcqoixhrvhnuwphefvw) RO:
+  subscriptions=PRESENT · organization_subscriptions present
+  appearance_by_install=ABSENT · theme_id=ABSENT · site_entitlements=ABSENT
+  Only org-level website_kompis_appearance_settings + get/upsert org RPCs
+  → Full Production apply order required (see YES pack); NO Staging subscriptions-safe twin
+
+========================================================================
+PRIOR PASS vs NEW PROOF
+========================================================================
+PRIOR (V9) PASS retained:
+  RPC standard/premium · save/reload · publish · revoke/fallback ·
+  suspended/anon · invalid theme · missing install · fixture cleaned
+
+NEW (V10) — prepare only:
+  Cross-tenant foreign-install fixture SEALED (not applied)
+  PublicAppearanceThemeDtoV1 + projector OUTSIDE freeze (unit PASS)
+  Public chain theme runtime CHANGE PLAN (no edits)
+  Production dependency catalog sealed with full SHA256
+  Commercial lanes prepared (Stripe/SP/G1) — no writes
+
+========================================================================
+A — CROSS-TENANT FIXTURE (SEALED · NOT APPLIED)
+========================================================================
+Token: YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+File: docs/sql-candidates/20261130_staging_design_pack_cross_tenant_install_fixture_v1.sql
+SHA256: 950fa38dce34d5eaf22885f35a3326f6dea02531856758310228ff7517944ba4
+
+Actor: 629343fb… / a2222222… · membership …0101 only · no auth.users
+NEW: install_f aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0104 owned by foreign org …0199
+Postflight: get/upsert/publish install_f must deny · zero appearance rows on F · cleanup incl 0104
+Gap closed vs V9: unknown UUID ≠ foreign install proof
+
+AUTH_UI: BLOCKED (Vercel SSO) — owner login required · no bypass · no visual PASS
+
+========================================================================
+B — PUBLIC CHAIN THEME RUNTIME (PREPARE ONLY)
+========================================================================
+Token: YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1
+Change plan: docs/platform/AIPIFY_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1_CHANGE_PLAN.text
+SHA256: 635b8f093e162f69e1fd07f14ae5667211d61b204757cf760c51cafad7bee41f
+
+Scoped touch AFTER YES only:
+  components/embed/WebsiteKompisEmbedWidget.tsx
+  public/embed/website-kompis.js (only if fetch/pass-through required)
+Keep: loader · ask · retrieval · answer policy · embed sizing 72/450×800
+
+Outside freeze shipped today (safe):
+  PublicAppearanceThemeDtoV1 · projectPublishedAppearanceThemeFromRpc
+  Unit: public-appearance-dto.test.ts PASS · published-snapshot.test.ts PASS
+  Contract: theme-core-contract-v1.ts fe46dd03… · Agent 2 handoff unchanged
+  visitorBound remains false · widgetOperative=false · publicVisitorWidgetReadsCoreSettings=false
+
+Public E2E: NOT claimed (no renderer evidence)
+
+========================================================================
+C — PRODUCTION PREPARE (NO APPLY)
+========================================================================
+Verified candidate bytes MATCH V9 YES:
+  appearance_per_site     2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  appearance_per_site grants d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+  theme_core_v1           54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+  theme_core_v1_rpcs      d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+  site entitlement writer de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+  site entitlement grants 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+Order (all missing on Production today):
+  1 appearance_per_site → 2 grants → 3 theme_core schema → 4 theme RPCs → 5 site writer → 6 grants
+Skip only on verified presence (currently none of by_install/theme/site_ent present)
+Rollback: reverse DROP FUNCTION/TABLE per candidate headers · no destructive customer data
+org-context subscriptions-safe: NOT for Production (canonical subscriptions exist)
+
+========================================================================
+D — COMMERCIAL LANES (PREPARE)
+========================================================================
+Price: 24900 NOK minor ex VAT one_time · per installation · Kompis Web required · all premium themes
+purchaseCtaAllowed=false until theme persist + APP/public render + purchase journey
+Product Center authoritative · no hardcoded checkout prices
+Agent 2: Explore highlight · contrasting CTA · theme_core token render
+Stripe: test bind → financial → live bind → checkout — separate YES · no writes
+SP grant: org …0101 cleaned — reseed needs fixture YES first · capacity 10 · sp-admin-grant-e2e-v6-0101
+G1 visual: VISUAL_QA_BLOCKED · no G2/save
+
+========================================================================
+REQUIREMENT MATRIX
+========================================================================
+| ID | Status |
+|----|--------|
+| V9 Staging theme RPC E2E | PASS retained |
+| Cross-tenant foreign install | SEALED fixture · NOT_APPLIED |
+| AUTH_UI_E2E | BLOCKED (SSO) |
+| Public theme DTO (outside freeze) | PASS unit |
+| Public chain theme runtime | CHANGE PLAN · NOT_EDITED |
+| Public renderer E2E | NOT_RUN |
+| Production SQL | PREPARED · NOT_RUN |
+| Stripe/checkout | NOT_RUN · gates closed |
+| CODE_LIVE | false |
+| COMPLETE | false |
+
+========================================================================
+NEXT OWNER TOKENS
+========================================================================
+1. YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1 (950fa38d…)
+2. YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1 (named freeze + change plan)
+3. Production pack (hashes above) after Staging/runtime evidence
+4. Stripe / SP / AUTH_UI session
+
+YES PACK:
+  docs/platform/AIPIFY_AGENT_1_THEME_PUBLIC_RUNTIME_AND_COMMERCIAL_CLOSURE_V10_YES_PACK.text
+  (+ copy under Downloads)
+
+COMPLETE=false
+END.

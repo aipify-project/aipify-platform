@@ -1,0 +1,107 @@
+# AIPIFY_AGENT_1_THEME_RUNTIME_CROSS_TENANT_AND_COMMERCIAL_CLOSURE_V11_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false | CODE_LIVE=false
+Authorization: owner-sent V11 WORK ORDER (NOT SQL / public-chain / Stripe / Production approval)
+SINGLE AGENT. No fixture apply · No public chain edits · No Stripe · No Production writes.
+
+========================================================================
+1) V10 VERIFICATION
+========================================================================
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-customer-commercial-closure-v3-20261130
+HEAD: ea631943f2b31bda90011e105e865af4b837894f
+
+V10 docs/platform ↔ Downloads MATCH (full):
+  RESULT a4249005a5deb5869c89b4e75531ce67813d1fc0f7a8a474140f753539f51832
+  YES    bf7409cf3c242d8b7598f6ff94bf8f912accdfdef22eaf7c099d92878ed04864
+
+V9 Staging RPC PASS retained (not re-run / not reapplied).
+
+========================================================================
+2) CROSS-TENANT FIXTURE — DOCUMENTED · NOT APPLIED (no YES in V11)
+========================================================================
+Token: YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+File: docs/sql-candidates/20261130_staging_design_pack_cross_tenant_install_fixture_v1.sql
+SHA256: 950fa38dce34d5eaf22885f35a3326f6dea02531856758310228ff7517944ba4
+
+Actor: auth 629343fb-8774-4b81-a7f2-f61d97a82a8b · users a2222222-2222-4222-8222-222222222222
+  Membership: …0101 owner/active ONLY · is_platform_admin=false · no auth.users create
+
+UUIDs:
+  company …0100 · orgA …0101 · installA …0102 (licensed) · installB …0103 (unlicensed)
+  orgF …0199 · installF …0104 (NEW foreign) · ou …0110 · site_ent …0120
+
+Allowed rows: companies/customers/orgs/installs/OU/web prereq/design_pack on A only
+Test plan after YES: deny get/upsert/publish/entitlement/revoke on F · positive A/B controls ·
+  before/after state · cleanup exact UUIDs incl …0104
+Do not reapply V9 migrations.
+
+========================================================================
+3) NON-FROZEN RENDERER / TOKEN MAPPING — SHIPPED THIS ROUND
+========================================================================
+NEW: lib/kompis-design-pack/theme-token-css-v1.ts
+  SHA256: 7bb20029bd6366d10c4ff593c60a77b55b356820b1dd15070f46d1095e5417be
+  projectThemeTokensToCss / projectThemeIdToCss / projectAppearancePreviewToCss
+  All 10 themes differentiated · reducedMotionSafe · KOMPIS_THEME_TOKEN_CSS_AGENT2_HANDOFF
+  Unit: theme-token-css-v1.test.ts PASS
+
+APP preview wired (outside freeze):
+  components/app/website-kompis/KompisVisitorWidgetAppPreview.tsx — themeId + CSS projection
+  components/app/website-kompis/KompisDesignStudioPanel.tsx — passes selected themeId
+
+Retained from V10:
+  PublicAppearanceThemeDtoV1 · 3f3d84c1… · HEAD ea631943…
+  theme-core-contract-v1.ts fe46dd03…
+  Change plan 635b8f09… — NO public chain edits
+
+Public chain: NOT edited · visitorBound=false · AUTH_UI BLOCKED (SSO) · no visual PASS claimed
+
+========================================================================
+4) PRODUCTION / COMMERCIAL (PREPARE)
+========================================================================
+Production RO (V10 retained): by_install/theme/site_ent ABSENT · subscriptions PRESENT
+Sealed order + hashes unchanged (see YES pack). No apply.
+
+Price 24900 NOK one_time · Kompis Web required · purchaseCtaAllowed=false
+SP grant target …0101 cleaned — needs fixture reseed YES first
+Stripe/checkout/G1: prepare only · no writes
+
+========================================================================
+REQUIREMENT MATRIX
+========================================================================
+| ID | Status |
+|----|--------|
+| V9 Staging theme RPC E2E | PASS retained |
+| V10 hashes docs↔Downloads | MATCH |
+| Cross-tenant fixture | SEALED 950fa38d… · NOT_APPLIED |
+| APP theme CSS mapping | PASS unit + wired preview |
+| Public chain theme runtime | PLAN ONLY · NOT_EDITED |
+| AUTH_UI | BLOCKED (SSO) |
+| Production SQL | PREPARED · NOT_RUN |
+| Stripe/SP | PREPARED · NOT_RUN |
+| CODE_LIVE | false |
+| COMPLETE | false |
+
+========================================================================
+SHORT OWNER YES BLOCK (copy into next send)
+========================================================================
+YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File: docs/sql-candidates/20261130_staging_design_pack_cross_tenant_install_fixture_v1.sql
+  SHA256: 950fa38dce34d5eaf22885f35a3326f6dea02531856758310228ff7517944ba4
+  Actor: 629343fb-8774-4b81-a7f2-f61d97a82a8b
+  Includes: foreign install …0104 deny E2E + A/B controls + cleanup
+
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1
+  Names: Website Kompis Public Chain
+  Goal: consume public_appearance_theme_v1 in visitor widget per installation
+  Plan: docs/platform/AIPIFY_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1_CHANGE_PLAN.text
+  Plan SHA256: 635b8f093e162f69e1fd07f14ae5667211d61b204757cf760c51cafad7bee41f
+  Scope: WebsiteKompisEmbedWidget.tsx · website-kompis.js only if required
+
+(Production / Stripe / SP remain separate — see YES pack)
+
+YES PACK:
+  docs/platform/AIPIFY_AGENT_1_THEME_RUNTIME_CROSS_TENANT_AND_COMMERCIAL_CLOSURE_V11_YES_PACK.text
+
+COMPLETE=false
+END.

@@ -1,0 +1,128 @@
+# AIPIFY_AGENT_1_DESIGN_PACK_STAGING_APPROVAL_AND_E2E_V3_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false
+SINGLE AGENT. Authorization source: AIPIFY_AGENT_1_DESIGN_PACK_STAGING_APPROVAL_AND_E2E_V3
+(owner-sent Downloads file).
+
+========================================================================
+PREFLIGHT
+========================================================================
+Repo: aipify-project/aipify-platform
+Branch/worktree: agent/platform-customer-commercial-closure-v3-20261130
+HEAD at report: ea631943f2b31bda90011e105e865af4b837894f
+#736 merge 46359957c — not reapplied (G1 LIVE + commercial honesty already done)
+
+Sealed pack SHA256 MATCH:
+  RESULT 7f3b1e943083912c38489a182c6db4d45b2df7f0d9501fea803b19862fb96f6a
+  Staging YES PACK badd38e5831bd27834e10ea022910cf0301e135244753232ae8abeffa78c6e8b
+  Remaining YES PACK 950bff6d3a71bd076a24484f611ed3b2239eeb2e19d6a34eafafeac7bd474759
+
+Candidate SHA256 MATCH (bytes verified before apply):
+  appearance    2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  appearance_g  d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+  writer        de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+  writer_g      86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+  harness       fce0bed2ae678adcb22e45104c9e1eb1042f69bd7816875f95bcb0f2f9ed3f03
+
+Environment:
+  Staging auedugihkduoaikfusqe — authorized writes
+  Production qbcqoixhrvhnuwphefvw — READ ONLY (no SQL/Stripe/G2)
+
+========================================================================
+BASELINE → DELTA (Staging)
+========================================================================
+BEFORE (from sealed YES pack):
+  appearance_by_install=false · site_entitlements=false · customer_websites=false
+  product_chk excludes design_pack · org dispatcher design_pack_site_scope_required
+
+AFTER S1+S2 (verified):
+  website_kompis_appearance_settings_by_install = true
+  website_kompis_appearance_published_by_install = true
+  admin_commercial_site_entitlements = true (0 rows)
+  admin_commercial_product_entitlements = 0 rows (no false grants)
+  admin_provision_design_pack_site_entitlement present
+  ACL: anon EXECUTE=false · authenticated=true · service_role=true
+  fixture_org_0101=false · fixture_cust_0101=false (harness not applied)
+
+schema_migrations recorded:
+  20261130201342 website_kompis_appearance_per_site_v1
+  20261130201400 website_kompis_appearance_per_site_grants_v1
+  20261130201412 admin_provision_design_pack_site_entitlement_v1
+  20261130201424 admin_provision_design_pack_site_entitlement_grants_v1
+  (no harness version — apply failed before record)
+
+========================================================================
+REQUIREMENT → EVIDENCE MATRIX
+========================================================================
+| Req | Status | Evidence |
+|-----|--------|----------|
+| S1 appearance SQL + grants | APPLIED_VERIFIED | migrations 201342/201400; tables present; ACL revoke anon |
+| S2 site entitlement writer + grants | APPLIED_VERIFIED | migrations 201412/201424; site table + RPCs; 0 entitlement rows |
+| S3 E2E harness | BLOCKED | 23503 organizations_id_fkey → customers(id); sealed harness lacks customers insert |
+| Multi-site / cross-tenant / revoke / idempotency E2E | NOT_RUN | blocked on S3 fixtures |
+| Org-level design_pack fail-closed | CODE_VERIFIED | dispatcher prosrc has design_pack branch + design_pack_site_scope_required |
+| No org-wide Design Pack unlock | PASS | product_chk unchanged; site table product_key=design_pack only |
+| Production installation mapping RO | PASS | customer_websites=true · cw.installation_id=true · site_entitlements=false · appearance_by_install=false |
+| Stripe / checkout LIVE / G2 / Production SQL | NOT_EXECUTED | prepare-only only |
+| Edit company visual | VISUAL_QA_BLOCKED | owner visual still required |
+| COMPLETE | false | no full functional E2E evidence |
+
+HARNESS ERROR (exact):
+  ERROR 23503: insert or update on table "organizations" violates foreign key
+  constraint "organizations_id_fkey"
+  DETAIL: Key (id)=(aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101) is not present in table "customers".
+
+ACTION TAKEN: stopped. Did not invent unapproved inserts outside sealed pack.
+Prepared additional Staging YES candidate (customers prerequisite) — see YES PACK.
+
+========================================================================
+STRIPE / COMMERCIAL (PREPARE ONLY — no writes)
+========================================================================
+Design Pack contract (policy already approved — NOT Stripe authorization):
+  product: design_pack · one-time 24900 NOK minor ex VAT · per installation_id
+  prerequisite: active Kompis Web / website_kompis
+  themes: all current/future premium for licensed install; standard always free
+  no recurring · no org-wide unlock · no hardcoded UI price
+
+SP Starter mapping (read-only): 49900 NOK/month · 10 sellers — unchanged
+
+Owner Stripe checklist (manual Dashboard — Agent does NOT execute):
+  1. Login Stripe test mode
+  2. Create/bind Product + Price one_time 24900 NOK for Design Pack
+  3. Bind Product Center canonical product/variant/price/locale/tax/entitlement
+  4. Webhook signature verification for verified_payment fulfillment
+  5. Validate amount · currency · product · tenant · installation_id
+  6. Idempotency key + refund/chargeback policy
+  7. Receipt/invoice + UI activation path
+  8. Keep purchase CTA disabled until YES_DESIGN_PACK_CHECKOUT_LIVE
+Coordinate Agent 2 Explore/My Products CTAs — no duplicate commercial writers.
+
+========================================================================
+FORBIDDEN / NOT DONE
+========================================================================
+No Production SQL · No Stripe create/update/charge · No checkout LIVE
+No G2 · No real customer mutations · No email · No auth.users create
+No Website Kompis Public Chain edits · No P1–P4/B3/G1 reapply
+No permanent Design Pack unlock · No helpers/subagents
+
+========================================================================
+BLOCKERS → OWNER
+========================================================================
+1. YES_STAGING_DESIGN_PACK_SITE_E2E_CUSTOMERS_PREREQUISITE_V1
+   File: docs/sql-candidates/20261130_staging_design_pack_site_e2e_customers_prerequisite_v1.sql
+   SHA256: e93759ed245e00b80fd43c4b088f3da748fa64721723b835917ca0cddfbc2221
+   Effect: insert customers id=…0101 and …0199 only (on conflict do nothing)
+   Then re-apply sealed harness fce0bed2… and run full postflight E2E
+
+2. Owner visual Edit company (G1 LIVE already) — VISUAL_QA_BLOCKED until owner PASS
+
+3. Later: Stripe bind / checkout LIVE / Production appearance+writer — separate YES
+
+========================================================================
+NEXT ARTIFACT
+========================================================================
+YES PACK:
+  docs/platform/AIPIFY_AGENT_1_DESIGN_PACK_STAGING_APPROVAL_AND_E2E_V3_YES_PACK.text
+  (+ Downloads copy)
+
+COMPLETE=false
+END.

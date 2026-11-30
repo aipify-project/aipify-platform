@@ -1,0 +1,149 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_THEME_STAGING_AND_COMMERCIAL_CLOSURE_V8_YES_PACK
+Agent 1 | 2026-11-30 | PREPARED_ONLY
+This pack alone does NOT authorize execution.
+Owner approval = explicitly send named tokens with this file.
+SINGLE AGENT. No checkout activation until theme value verified end-to-end.
+
+========================================================================
+0) ALREADY APPLIED ON STAGING (do not re-approve schema)
+========================================================================
+YES_STAGING_DESIGN_PACK_THEME_CORE_V1_SQL — APPLIED
+  File: docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1.sql
+  SHA256: 54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+  Migration: website_kompis_appearance_theme_core_v1 / 20261130211934
+  theme_id + theme_tokens + allowlist chk verified · empty backfill
+
+Fixture YES was applied then cleaned (E2E blocked). Re-approve to re-seed.
+
+========================================================================
+1) STAGING BLOCKER — ORG CONTEXT SUBSCRIPTIONS-SAFE (apply first)
+========================================================================
+YES_STAGING_GET_APP_ORGANIZATION_CONTEXT_SUBSCRIPTIONS_SAFE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File: docs/platform/sql-candidates/get_app_organization_context_subscriptions_safe_staging_v1.sql
+  SHA256: 58ae0aeefd769b4d8e3ac2a7ee8196d95cbdb8e2c0c5d1dd13c49451430b01d4
+  Why: get_app_organization_context hard-fails 42P01 without public.subscriptions
+  Effects: to_regclass-guarded plan/license reads · context_version=3 preserved
+  No auth.users · No Stripe · No Production · No fixture writes
+
+========================================================================
+2) STAGING FIXTURE + APPEARANCE E2E (after #1)
+========================================================================
+YES_STAGING_DESIGN_PACK_APPEARANCE_ORG_CONTEXT_FIXTURE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File: docs/sql-candidates/20261130_staging_design_pack_appearance_org_context_fixture_v1.sql
+  SHA256: b268a164dba34cc1d5a53caed3aa3a6d4ffe4e9f192523b254031f6ec1398cd8
+  Actor auth_user_id: 629343fb-8774-4b81-a7f2-f61d97a82a8b
+  Includes: save/reload isolation · A licensed / B locked · cross-tenant ·
+            revoke/fallback · standard free · AUTH_UI when session · cleanup
+  No auth.users create · No Production · No Stripe · No public chain
+
+========================================================================
+3) STAGING THEME CORE RPCS (after schema applied; after #1 green)
+========================================================================
+YES_STAGING_DESIGN_PACK_THEME_CORE_V1_RPCS
+  Environment: Staging auedugihkduoaikfusqe
+  File: docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1_rpcs.sql
+  SHA256: d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+  Depends: theme_core schema already on Staging · subscriptions-safe org context
+  Effects: upsert p_theme_id · server theme_tokens · Design Pack gate ·
+           publish/public get schema public_appearance_theme_v1 · grants
+  Includes: bounded Staging roundtrip with fixture re-seed if needed
+
+========================================================================
+4) PUBLIC CHAIN (named freeze unlock — prepare only)
+========================================================================
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1
+  Requires naming Website Kompis Public Chain + concrete goal
+  Consume theme_core_v1 tokens in visitor renderer
+  No edits without this token
+
+========================================================================
+5) PRODUCTION (after Staging appearance isolation + theme RPCs green)
+========================================================================
+Order if Production missing base appearance:
+  appearance_per_site → grants → theme_core_v1 → theme RPCs → site writer → grants
+If appearance already present: theme_core_v1 → RPCs → site writer → grants
+Also verify Production get_app_organization_context does not need subscriptions-safe twin.
+
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  Grants: d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_SQL
+  Same file/SHA as Staging theme_core: 54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_RPCS
+  Same file/SHA as Staging RPCs: d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  SHA256: de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+  Grants: 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+========================================================================
+6) STRIPE / CHECKOUT (closed until theme value verified)
+========================================================================
+YES_DESIGN_PACK_STRIPE_TEST_BIND
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_APPEARANCE_PUBLISH_LIVE
+Terms: one_time 24900 NOK ex VAT · per installation · Kompis Web required
+service_role simulation ≠ verified payment
+
+========================================================================
+7) SALES PARTNER (re-seed fixture first if grant target needed)
+========================================================================
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  product: sales_partner_commercial
+  capacity: 10
+  license_type: admin_manual
+  reason: staging sales partner admin grant e2e v6
+  idempotency_key: sp-admin-grant-e2e-v6-0101
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+========================================================================
+AGENT 2 INTERFACE (documented — no delegation)
+========================================================================
+Contract: lib/kompis-design-pack/theme-core-contract-v1.ts
+  SHA256: fe46dd03b85bdb7680e425976840ac5e9fb57ce85fdc4ccda3855d419c627e11
+  KOMPIS_THEME_CORE_AGENT2_HANDOFF
+Render allowlisted tokens · Explore product highlight · contrasting CTA
+Do not claim premium product ready on accent tiles alone
+
+========================================================================
+OWNER APPROVAL LINES
+========================================================================
+YES_STAGING_GET_APP_ORGANIZATION_CONTEXT_SUBSCRIPTIONS_SAFE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File SHA256: 58ae0aeefd769b4d8e3ac2a7ee8196d95cbdb8e2c0c5d1dd13c49451430b01d4
+YES_STAGING_DESIGN_PACK_APPEARANCE_ORG_CONTEXT_FIXTURE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File SHA256: b268a164dba34cc1d5a53caed3aa3a6d4ffe4e9f192523b254031f6ec1398cd8
+YES_STAGING_DESIGN_PACK_THEME_CORE_V1_RPCS
+  Environment: Staging auedugihkduoaikfusqe
+  File SHA256: d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_SQL
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_RPCS
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+YES_DESIGN_PACK_STRIPE_TEST_BIND
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_APPEARANCE_PUBLISH_LIVE
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  product: sales_partner_commercial
+  capacity: 10
+  license_type: admin_manual
+  reason: staging sales partner admin grant e2e v6
+  idempotency_key: sp-admin-grant-e2e-v6-0101
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+END.

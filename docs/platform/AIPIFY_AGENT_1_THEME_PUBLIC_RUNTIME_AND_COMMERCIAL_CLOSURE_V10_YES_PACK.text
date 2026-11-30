@@ -1,0 +1,125 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_THEME_PUBLIC_RUNTIME_AND_COMMERCIAL_CLOSURE_V10_YES_PACK
+Agent 1 | 2026-11-30 | PREPARED_ONLY
+This pack alone does NOT authorize execution unless owner sends named tokens.
+SINGLE AGENT. Checkout closed until theme value + APP/public render + purchase journey.
+
+========================================================================
+MINIMAL NEXT STAGING / PUBLIC RUNTIME
+========================================================================
+YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File: docs/sql-candidates/20261130_staging_design_pack_cross_tenant_install_fixture_v1.sql
+  SHA256: 950fa38dce34d5eaf22885f35a3326f6dea02531856758310228ff7517944ba4
+  Actor: 629343fb-8774-4b81-a7f2-f61d97a82a8b
+  NEW: install_f …0104 on foreign org …0199
+  Includes: deny get/upsert/publish on F · no data exposure · cleanup incl 0104
+  No auth.users · No Production · No Stripe · No public chain
+
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1
+  Requires naming: Website Kompis Public Chain + concrete goal
+  Change plan: docs/platform/AIPIFY_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1_CHANGE_PLAN.text
+  Plan SHA256: 635b8f093e162f69e1fd07f14ae5667211d61b204757cf760c51cafad7bee41f
+  Scoped files ONLY:
+    components/embed/WebsiteKompisEmbedWidget.tsx
+    public/embed/website-kompis.js (if required for DTO fetch)
+  Consume: public_appearance_theme_v1 / theme_core_v1 allowlisted tokens
+  Outside freeze already ready: PublicAppearanceThemeDtoV1 (visitorBound=false)
+
+========================================================================
+ALREADY ON STAGING (do not re-approve)
+========================================================================
+YES_STAGING_GET_APP_ORGANIZATION_CONTEXT_SUBSCRIPTIONS_SAFE_V1 — APPLIED 58ae0aee… / 20261130212745
+YES_STAGING_DESIGN_PACK_THEME_CORE_V1_SQL — APPLIED 54efc532… / 20261130211934
+YES_STAGING_DESIGN_PACK_THEME_CORE_V1_RPCS — APPLIED d0baade3… / 20261130212846
+Prior appearance fixture — CLEANED (reseed via cross-tenant fixture above)
+
+========================================================================
+PRODUCTION CONSOLIDATED (apply only after Staging/runtime evidence)
+========================================================================
+Environment: Production qbcqoixhrvhnuwphefvw
+RO proof: by_install/theme/site_ent ABSENT · subscriptions PRESENT
+Do NOT apply Staging subscriptions-safe twin.
+
+Order:
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_GRANTS
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+  SHA256: d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_SQL
+  File: docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1.sql
+  SHA256: 54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_RPCS
+  File: docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1_rpcs.sql
+  SHA256: d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  SHA256: de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_GRANTS
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  SHA256: 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+========================================================================
+STRIPE / CHECKOUT / PUBLISH
+========================================================================
+YES_DESIGN_PACK_STRIPE_TEST_BIND
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_APPEARANCE_PUBLISH_LIVE
+Terms: 24900 NOK one_time ex VAT · per installation · Kompis Web required
+purchaseCtaAllowed=false until theme persist + real APP/public render + journey
+service_role simulation ≠ verified payment
+
+========================================================================
+SALES PARTNER (after fixture reseed)
+========================================================================
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  product: sales_partner_commercial
+  capacity: 10
+  license_type: admin_manual
+  reason: staging sales partner admin grant e2e v6
+  idempotency_key: sp-admin-grant-e2e-v6-0101
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+========================================================================
+AGENT 2 INTERFACE (documented — no delegation / no Agent 2 file edits)
+========================================================================
+Contract: lib/kompis-design-pack/theme-core-contract-v1.ts
+  SHA256: fe46dd03b85bdb7680e425976840ac5e9fb57ce85fdc4ccda3855d419c627e11
+DTO: PublicAppearanceThemeDtoV1 · schema public_appearance_theme_v1
+Explore product highlight · contrasting CTA · accurate product description
+Do not claim premium ready on accent-only tiles
+
+========================================================================
+OWNER APPROVAL LINES
+========================================================================
+YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+  Environment: Staging auedugihkduoaikfusqe
+  File SHA256: 950fa38dce34d5eaf22885f35a3326f6dea02531856758310228ff7517944ba4
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1
+  Change plan SHA256: 635b8f093e162f69e1fd07f14ae5667211d61b204757cf760c51cafad7bee41f
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_GRANTS
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_SQL
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_RPCS
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_GRANTS
+YES_DESIGN_PACK_STRIPE_TEST_BIND
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_APPEARANCE_PUBLISH_LIVE
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  product: sales_partner_commercial
+  capacity: 10
+  license_type: admin_manual
+  reason: staging sales partner admin grant e2e v6
+  idempotency_key: sp-admin-grant-e2e-v6-0101
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+END.
