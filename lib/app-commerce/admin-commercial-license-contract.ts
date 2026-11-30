@@ -51,12 +51,19 @@ export const ADMIN_COMMERCIAL_LICENSE_SQL_CANDIDATE =
 /**
  * Products eligible for admin preview — Core catalog remains authoritative.
  * Never treat this list as a grant authorization.
+ * Full plane mapping: lib/app-commerce/admin-product-architecture-matrix.ts
+ * Only sales_partner_commercial is covered by the existing admin SQL candidate.
  */
 export const ADMIN_COMMERCIAL_PREVIEW_PRODUCT_KEYS = [
   "sales_partner_commercial",
   "website_kompis",
   "kompis_bedrift",
 ] as const;
+
+export {
+  ADMIN_PRODUCT_ARCHITECTURE_MATRIX,
+  adminSchemaSupportsProduct,
+} from "./admin-product-architecture-matrix";
 
 export function adminGrantCreatesRevenue(): false {
   return false;

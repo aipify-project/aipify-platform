@@ -1,0 +1,92 @@
+AIPIFY_AGENT_1_COMMERCIAL_ACTIVATION_AND_DOMAIN_RECONCILIATION_V24_YES_PACK
+Agent 1 | Activation-ready exact tokens
+Date: 2026-11-30
+Production Core: qbcqoixhrvhnuwphefvw
+This task grants NONE. Reply with one exact token to authorize that item only.
+SQL candidate bodies unchanged — SHA verified identical to V23.
+
+--------------------------------------------------------------------------------
+YES_V24_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+SHA256: 251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+Dependency: none
+Preflight:
+  id=3400bc48-bc97-4ce3-9740-f32a6ae3eab7
+  provider_event_id=71e683ce-e794-490b-baf4-0d8e9fcc83f9
+  status=received
+  canonical evt_1UhA4zJYPkrdM68VOOjFcV3j remains
+Bounded effect: status → superseded_by_canonical_evt only; no delete; Lifetime untouched
+Security: audit-preserving soft supersede
+Verification: Platform sales still 499 NOK once; synthetic UUID absent from evt_ sales
+Rollback: separate compensating YES only
+
+--------------------------------------------------------------------------------
+YES_V24_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Dependency: none
+Preflight: function absent (verified)
+Bounded effect: CREATE OR REPLACE FUNCTION + grants; ZERO tenant licenses
+Security: security definer; search_path=public; is_platform_admin() gate
+Product scope: Sales Partner commercial ONLY (see admin-product-architecture-matrix.ts)
+Verification: to_regprocedure present; license row counts unchanged
+Rollback: DROP FUNCTION via separate YES
+
+--------------------------------------------------------------------------------
+YES_V24_ADMIN_GRANT_NAMED_ORG
+--------------------------------------------------------------------------------
+Dependency: YES_V24_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA applied
+Requires in YES reply: organization_id, license_level_key, capacity, expires_at|policy, reason, idempotency_key
+Forbidden: Kompis Web/Bedrift/Design via this RPC; regrant paid cbc48f50-…; fake Stripe revenue
+Bounded: one admin_manual Sales Partner license
+
+--------------------------------------------------------------------------------
+YES_V24_STRIPE_NATIVE_RESEND_EXISTING
+--------------------------------------------------------------------------------
+Environment: Stripe LIVE → we_1UhE4dJYPkrdM68VwTYx8GIB → https://app.aipify.ai/api/webhooks/stripe
+Preflight: owner locates exact invoice.paid (or payment_succeeded) evt_ for in_1UhA4YJYPkrdM68V13P7M7DG
+Bounded: resend existing event only; no new charge/refund/payout; no operator-signed substitute
+Verification: Core stores invoice evt_; economic dedup keeps one 499; license capacity unchanged
+
+Owner steps (copy into runbook):
+  Stripe → Developers → Events → find invoice event for in_1UhA4YJ… / cus_VibHwV…
+  Copy evt_ id → Webhooks we_1UhE4d… confirm URL + secret present + events → Resend
+
+--------------------------------------------------------------------------------
+YES_V24_EXTRA_SITE_CHECKOUT
+--------------------------------------------------------------------------------
+Environment: Production APP + Stripe LIVE price for extra site
+Dependency: published Stripe immutable price for 50% of ordinary monthly (catalog preview 599→299.5 NOK);
+  commercial policy confirmed for Lifetime/annual; Agent 2 UI uses capacity-snapshot
+Bounded: flip purchaseEnabled after bind; fulfillment only after verified payment; no URL-only expansion
+Forbidden: invent annual price; expand pool without payment; silent site data deletion
+Verification: authorized test plan only (no real purchase in this pack)
+Rollback: purchaseEnabled=false
+
+--------------------------------------------------------------------------------
+YES_V24_DOMAIN_CAPACITY_POOL_CORRECTION (optional — NOT recommended without new evidence)
+--------------------------------------------------------------------------------
+Current Core 3/2/1 is explained by two historical purchase_domain_license RPC increments without Stripe.
+Only use if owner asserts commercial capacity must differ; supply exact included + purchased + reason.
+Do not change based on hostname count alone. V24 investigation does NOT authorize correction.
+
+--------------------------------------------------------------------------------
+YES_V24_ADMIN_PRODUCT_SCOPED_CANDIDATE (future — not the V21 SP file)
+--------------------------------------------------------------------------------
+For Kompis Web / Bedrift / Design admin grants: require NEW additive SQL candidate per entitlement plane.
+Do not overload admin_assign_sales_partner_commercial_license.
+
+--------------------------------------------------------------------------------
+ALREADY DONE — DO NOT RE-APPROVE
+--------------------------------------------------------------------------------
+V23 code merge #698 → 0c5e9c925 (Production deploy may still be finishing)
+Paid Starter license cbc48f50-… preserved
+Lifetime AIP-INV-000001 preserved
+Domain pool capacity NOT modified
+No secret rotation / DNS / provider permission writes
+
+END OF YES PACK.

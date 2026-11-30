@@ -5,6 +5,7 @@
  * published Stripe price binding + owner YES.
  */
 
+import { variantsForProduct } from "@/lib/product-catalog";
 import {
   KOMPIS_MULTI_WEBSITE_AGENT1_CONTRACT,
   KOMPIS_MULTI_WEBSITE_PRODUCT_KEY,
@@ -53,14 +54,87 @@ export const EXTRA_SITE_PURCHASE_STATUS = {
     KOMPIS_MULTI_WEBSITE_AGENT1_CONTRACT.includedSitesPerOrdinarySubscription,
   extraSiteDiscountPercentOfOrdinary:
     KOMPIS_MULTI_WEBSITE_AGENT1_CONTRACT.extraSiteDiscountPercentOfOrdinary,
-  /** Until Stripe price + YES_V23_EXTRA_SITE_CHECKOUT — honest unavailable. */
+  /** Checkout stays OFF until YES_V24_EXTRA_SITE_CHECKOUT (+ Stripe price bind). */
   purchaseEnabled: false as const,
+  /** Catalog arithmetic preview is ready; live quote RPC / Stripe bind is not. */
+  quotePreviewReady: true as const,
   quoteRpcReady: false as const,
   fulfillmentAfterVerifiedPaymentOnly: true as const,
   pendingOrderExpandsEntitlement: false as const,
   agent2OwnsUi: true as const,
   agent1OwnsQuoteBillingEntitlement: true as const,
+  capacitySnapshotPath: "lib/domain-license/capacity-snapshot.ts" as const,
 } as const;
+
+export type ExtraSiteQuotePreview =
+  | {
+      ok: true;
+      previewOnly: true;
+      purchaseEnabled: false;
+      ordinaryProductKey: "kompis_web";
+      ordinaryVariantKey: string;
+      ordinaryMonthlyMajor: number;
+      currency: string;
+      extraSiteUnitMajor: number;
+      discountPercentOfOrdinary: 50;
+      stripePriceId: null;
+      coreCspPriceRowPresent: false;
+      reasonCheckoutBlocked: "purchase_path_blocked" | "stripe_price_unmapped";
+    }
+  | {
+      ok: false;
+      previewOnly: true;
+      purchaseEnabled: false;
+      reason: "variant_unresolved" | "ordinary_price_missing";
+    };
+
+/**
+ * Server-owned preview from published catalog ordinary monthly (standard).
+ * Never enables checkout. Core csp_product_variant_prices had zero kompis_web rows
+ * at V24 investigation — Stripe mapping remains required before purchase YES.
+ */
+export function resolveExtraSiteQuotePreviewFromCatalog(input?: {
+  ordinaryVariantAdminName?: string;
+}): ExtraSiteQuotePreview {
+  const adminName = input?.ordinaryVariantAdminName ?? "standard";
+  const variant = variantsForProduct("kompis_web").find((v) => v.adminName === adminName);
+  if (!variant) {
+    return { ok: false, previewOnly: true, purchaseEnabled: false, reason: "variant_unresolved" };
+  }
+  const monthly = variant.monthlyPrice?.amountMajor;
+  const currency = variant.monthlyPrice?.currency?.toUpperCase() ?? "NOK";
+  if (monthly == null || !Number.isFinite(monthly) || monthly <= 0) {
+    return {
+      ok: false,
+      previewOnly: true,
+      purchaseEnabled: false,
+      reason: "ordinary_price_missing",
+    };
+  }
+  const unit = computeExtraSiteUnitMajorFromOrdinaryMonthly(monthly);
+  if (unit == null) {
+    return {
+      ok: false,
+      previewOnly: true,
+      purchaseEnabled: false,
+      reason: "ordinary_price_missing",
+    };
+  }
+  return {
+    ok: true,
+    previewOnly: true,
+    purchaseEnabled: false,
+    ordinaryProductKey: "kompis_web",
+    ordinaryVariantKey: variant.variantKey ?? adminName,
+    ordinaryMonthlyMajor: monthly,
+    currency,
+    extraSiteUnitMajor: unit,
+    discountPercentOfOrdinary: 50,
+    stripePriceId: null,
+    coreCspPriceRowPresent: false,
+    reasonCheckoutBlocked: "stripe_price_unmapped",
+  };
+}
 
 /**
  * Pure quote gate — never returns a purchasable quote while purchaseEnabled is false.
