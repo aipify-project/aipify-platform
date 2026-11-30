@@ -1,0 +1,115 @@
+AIPIFY_AGENT_1_COMMERCIAL_OPERATIONAL_INTEGRATION_MASTER_V23_YES_PACK
+Agent 1 | Exact owner approval tokens only
+Date: 2026-11-30
+Environment Production Core: qbcqoixhrvhnuwphefvw
+Rule: This task grants NONE of these approvals. Reply with the exact token to authorize one item.
+Do not reuse stale YES_V22_* / YES_AGENT1_V21_* tokens for apply — use V23 tokens below (candidate file bodies unchanged; SHA verified).
+
+--------------------------------------------------------------------------------
+YES_V23_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+SHA256: 251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+Dependency: none (read-only preflight first)
+Preflight (must match):
+  row id=3400bc48-bc97-4ce3-9740-f32a6ae3eab7
+  provider_event_id=71e683ce-e794-490b-baf4-0d8e9fcc83f9
+  status=received
+  canonical evt_1UhA4zJYPkrdM68VOOjFcV3j still received
+Bounded effect: UPDATE status → superseded_by_canonical_evt for that row only; no DELETE; Lifetime untouched
+Security: least change; audit-preserving soft supersede
+Verification: sales/economic metrics still show 499 NOK once; synthetic UUID absent from evt_ sales
+Rollback: separate compensating YES only (set status back to received if required)
+
+--------------------------------------------------------------------------------
+YES_V23_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Dependency: none
+Preflight: to_regprocedure(...admin_assign_sales_partner_commercial_license...) IS NULL (verified false/absent 2026-11-30)
+Bounded effect: CREATE OR REPLACE FUNCTION + grants only; ZERO tenant licenses written
+Security: security definer; search_path=public; platform admin authorization inside function
+Verification: function exists; select count of licenses unchanged
+Rollback: DROP FUNCTION (separate YES) — do not leave orphan grants
+
+--------------------------------------------------------------------------------
+YES_V23_ADMIN_GRANT_NAMED_ORG
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Dependency: YES_V23_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA applied + verified
+Requires in the YES reply (all mandatory):
+  organization_id=
+  product_keys=
+  capacity=
+  term_expires_at= (or lifetime policy text)
+  reason=
+  idempotency_key=
+Forbidden: wildcard entitlement; fake Stripe invoice/revenue; regrant of existing paid license cbc48f50-7acf-45ef-af83-68907a194284
+Bounded effect: one named admin/manual commercial license only; audit source/actor/term/revocation
+Bedrift/Design: only after Agent 2 product IDs resolved — not authorized by this pack alone
+
+--------------------------------------------------------------------------------
+YES_V23_STRIPE_NATIVE_RESEND_EXISTING
+--------------------------------------------------------------------------------
+Environment: Stripe LIVE + APP webhook https://app.aipify.ai/api/webhooks/stripe
+Destination: we_1UhE4dJYPkrdM68VwTYx8GIB (preserve legacy destinations until separate retirement YES)
+Preflight (owner Dashboard / API with live secret — agent env had no sk_live this run):
+  1) Find exact event id for invoice in_1UhA4YJYPkrdM68V13P7M7DG (invoice.paid or invoice.payment_succeeded)
+  2) Confirm destination enabled events include that type
+  3) Confirm signing secret configured (presence only; never paste)
+  4) Confirm delivery history / pending retries
+Bounded effect: resend EXISTING event(s) only to native destination; no new charge/customer/refund/payout; no operator-signed substitute
+Security: native Stripe signature only
+Verification: Core receives invoice evt_; economic dedup keeps single 499; license capacity unchanged
+Rollback: N/A (idempotent ingest); do not delete payment_events
+
+Owner Dashboard steps (concise):
+  Stripe → Developers → Events → filter invoice / customer cus_VibHwV33kHddv3
+  Open matching invoice.paid (or payment_succeeded) → copy evt_ id
+  Webhooks → we_1UhE4d… → confirm URL + events → Resend to endpoint
+  Or Events → event → Resend
+
+--------------------------------------------------------------------------------
+YES_V23_EMBEDDED_CHECKOUT_ACTIVATE
+--------------------------------------------------------------------------------
+Environment: Production APP
+Dependency: hosted checkout remains green; lifecycle evidence for return/retry/amount verification
+Bounded effect: enable same-page embedded checkout dialog only; no price mutation; no subscription mutation
+Security: server-owned metadata + tenant binding; redirect alone ≠ paid
+Verification: test mode or authorized plan only; Production charge needs separate YES
+Rollback: feature flag / code revert
+
+--------------------------------------------------------------------------------
+YES_V23_EXTRA_SITE_CHECKOUT
+--------------------------------------------------------------------------------
+Environment: Production Core + Stripe LIVE price binding + APP
+Dependency: published Core variant; Stripe immutable price id for 50% ordinary monthly; commercial policy confirmed for Lifetime/annual
+Preflight: EXTRA_SITE_PURCHASE_STATUS.purchaseEnabled remains false until this YES + code flip
+Bounded effect: enable quote RPC + checkout for extra sites; fulfillment only after verified payment; idempotent capacity expand
+Forbidden: invent annual price/proration/discount; expand on URL entry alone; silent site data removal on refund without policy YES
+Verification: authorized test plan only (no real purchase in this pack)
+Rollback: purchaseEnabled=false; no capacity clawback without separate YES
+
+--------------------------------------------------------------------------------
+YES_V23_DOMAIN_CAPACITY_POOL_CORRECTION (optional)
+--------------------------------------------------------------------------------
+Environment: Production Core
+Only if owner confirms commercial capacity is 2 total (not Core’s current 3=1+2) for org 32d748eb-9a66-4174-a416-18a813610d3e
+Requires exact target included_licenses + purchased_licenses + reason
+Bounded effect: UPDATE organization_domain_license_pool for that org only
+Verification: all surfaces show 2/2/0 via capacity-snapshot
+Do not infer from hostname count
+
+--------------------------------------------------------------------------------
+NOT REQUESTED / ALREADY DONE — DO NOT RE-APPROVE
+--------------------------------------------------------------------------------
+V22 Platform sales UI / PDF proxies / nav (#693)
+V22 RESULT pin (#696)
+Paid Starter license cbc48f50-… (preserve)
+Lifetime AIP-INV-000001 (preserve)
+No secret rotation, DNS, provider permission writes without separate named YES
+
+END OF YES PACK.

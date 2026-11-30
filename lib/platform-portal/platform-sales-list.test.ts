@@ -33,9 +33,11 @@ import {
       },
     ],
   });
-  assert.equal(list.total, 1);
-  assert.equal(list.rows[0]?.providerEventId, "evt_1UhA4zJYPkrdM68VOOjFcV3j");
-  assert.equal(list.grossByCurrency.NOK, 499);
+  // Platform-own org Stripe evt_* is included; synthetic UUID rows stay out.
+  assert.equal(list.total, 2);
+  assert.equal(list.grossByCurrency.NOK, 998);
+  assert.ok(list.rows.some((r) => r.providerEventId === "evt_1UhA4zJYPkrdM68VOOjFcV3j"));
+  assert.ok(list.rows.some((r) => r.providerEventId === "evt_platform_own"));
 }
 
 assert.equal(escapeCsvCell("=CMD()"), "'=CMD()");

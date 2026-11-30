@@ -8,6 +8,13 @@
 
 import type { LiveCount } from "./dashboard-live-view";
 import { readNonNegativeCount } from "./dashboard-live-view";
+import {
+  bindCommerceSaleAliases,
+  commerceSaleEconomicKey,
+  commerceSaleEconomicRank,
+  extractCommerceEconomicRefs,
+  findCommerceSaleClusterId,
+} from "./commerce-sale-economic-key";
 
 export const PLATFORM_DAILY_METRICS_TIMEZONE = "Europe/Oslo" as const;
 
@@ -26,6 +33,11 @@ export type DailyCommerceSaleRow = {
   productKey?: string | null;
   paymentStatus?: string | null;
   provider?: string | null;
+  /** Stripe invoice id when known — preferred economic identity over evt_. */
+  invoiceRef?: string | null;
+  checkoutSessionId?: string | null;
+  paymentIntentId?: string | null;
+  subscriptionId?: string | null;
 };
 
 export type DailyCommerceOrgRow = {
@@ -118,6 +130,21 @@ export function isExcludedCommerceOrg(organizationId: string | null | undefined)
   return PLATFORM_EXCLUDED_COMMERCE_ORG_IDS.has(organizationId);
 }
 
+/**
+ * New-customer metrics still exclude platform-own orgs.
+ * Confirmed Stripe evt_* collections on those orgs DO count as SaaS sales
+ * (otherwise the only LIVE paid purchase is invisible on Platform Salg).
+ * Manual Lifetime / admin grants never produce evt_ and stay out.
+ */
+export function isExcludedCommerceSale(row: {
+  organizationId: string | null | undefined;
+  providerEventId?: string | null;
+}): boolean {
+  const evt = row.providerEventId?.trim() ?? "";
+  if (evt.startsWith("evt_")) return false;
+  return isExcludedCommerceOrg(row.organizationId);
+}
+
 /** Rolling elapsed window ending at `now` (not calendar-day aligned). */
 export function rollingElapsedWindowBounds(
   now: Date = new Date(),
@@ -143,24 +170,48 @@ function aggregateSalesWindow(input: {
     const t = Date.parse(row.createdAtIso);
     if (Number.isNaN(t)) return false;
     if (t < input.startMs || t >= input.endMs) return false;
-    if (isExcludedCommerceOrg(row.organizationId)) return false;
+    if (isExcludedCommerceSale(row)) return false;
     return true;
   });
 
   const byCurrency: Record<string, number> = {};
-  const seenEvents = new Set<string>();
+  const aliasToCluster = new Map<string, string>();
+  const clusters = new Map<
+    string,
+    { rank: number; amountMajor: number | null; currency: string | null }
+  >();
   for (const row of salesInWindow) {
-    const key =
-      row.providerEventId?.trim() || `${row.organizationId}:${row.createdAtIso}:${row.amountMajor}`;
-    if (seenEvents.has(key)) continue;
-    seenEvents.add(key);
-    const currency = (row.currency ?? "").trim().toUpperCase();
-    if (!currency || row.amountMajor == null || !Number.isFinite(row.amountMajor)) continue;
-    byCurrency[currency] = (byCurrency[currency] ?? 0) + row.amountMajor;
+    const refs = {
+      providerEventId: row.providerEventId,
+      invoiceRef: row.invoiceRef,
+      checkoutSessionId: row.checkoutSessionId,
+      paymentIntentId: row.paymentIntentId,
+      subscriptionId: row.subscriptionId,
+      organizationId: row.organizationId,
+      amountMajor: row.amountMajor,
+      currency: row.currency,
+    };
+    const rank = commerceSaleEconomicRank(refs);
+    const existingId = findCommerceSaleClusterId(aliasToCluster, refs);
+    const clusterId = existingId ?? commerceSaleEconomicKey(refs);
+    const existing = clusters.get(clusterId);
+    if (!existing || rank < existing.rank) {
+      clusters.set(clusterId, {
+        rank,
+        amountMajor: row.amountMajor,
+        currency: row.currency,
+      });
+    }
+    bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
+  }
+  for (const entry of clusters.values()) {
+    const currency = (entry.currency ?? "").trim().toUpperCase();
+    if (!currency || entry.amountMajor == null || !Number.isFinite(entry.amountMajor)) continue;
+    byCurrency[currency] = (byCurrency[currency] ?? 0) + entry.amountMajor;
   }
 
   const currencies = Object.keys(byCurrency);
-  const salesCount = readNonNegativeCount(seenEvents.size);
+  const salesCount = readNonNegativeCount(clusters.size);
   let salesGrossDisplay: LiveCount = { state: "unavailable" };
   let salesCurrency: string | null = null;
   if (currencies.length === 1) {
@@ -193,16 +244,39 @@ export function buildRecentCommerceSales(
   sales: DailyCommerceSaleRow[],
   limit = 8,
 ): RecentCommerceSale[] {
-  const deduped = new Map<string, RecentCommerceSale>();
+  const aliasToCluster = new Map<string, string>();
+  const deduped = new Map<string, RecentCommerceSale & { rank: number }>();
   for (const row of sales) {
-    if (isExcludedCommerceOrg(row.organizationId)) continue;
+    if (isExcludedCommerceSale(row)) continue;
     const providerEventId = row.providerEventId?.trim() ?? "";
     if (!providerEventId.startsWith("evt_")) continue;
     const paidAt = Date.parse(row.createdAtIso);
     if (Number.isNaN(paidAt)) continue;
-    const existing = deduped.get(providerEventId);
-    if (existing && Date.parse(existing.paidAtIso) >= paidAt) continue;
-    deduped.set(providerEventId, {
+    const refs = {
+      providerEventId,
+      invoiceRef: row.invoiceRef,
+      checkoutSessionId: row.checkoutSessionId,
+      paymentIntentId: row.paymentIntentId,
+      subscriptionId: row.subscriptionId,
+      organizationId: row.organizationId,
+      amountMajor: row.amountMajor,
+      currency: row.currency,
+    };
+    const rank = commerceSaleEconomicRank(refs);
+    const existingId = findCommerceSaleClusterId(aliasToCluster, refs);
+    const clusterId = existingId ?? commerceSaleEconomicKey(refs);
+    const existing = deduped.get(clusterId);
+    if (existing) {
+      if (existing.rank < rank) {
+        bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
+        continue;
+      }
+      if (existing.rank === rank && Date.parse(existing.paidAtIso) >= paidAt) {
+        bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
+        continue;
+      }
+    }
+    deduped.set(clusterId, {
       providerEventId,
       organizationId: row.organizationId,
       amountMajor: row.amountMajor,
@@ -211,9 +285,12 @@ export function buildRecentCommerceSales(
       productKey: row.productKey?.trim() || null,
       paymentStatus: row.paymentStatus?.trim() || "paid",
       provider: row.provider?.trim() || "stripe",
+      rank,
     });
+    bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
   }
   return Array.from(deduped.values())
+    .map(({ rank: _rank, ...sale }) => sale)
     .sort((a, b) => Date.parse(b.paidAtIso) - Date.parse(a.paidAtIso))
     .slice(0, Math.max(1, Math.min(limit, 25)));
 }
@@ -309,4 +386,20 @@ export function extractCheckoutAmountMajor(rawPayload: unknown): {
     return { amountMajor: null, currency, organizationId, productKey, paidAtIso };
   }
   return { amountMajor: amountTotal / 100, currency, organizationId, productKey, paidAtIso };
+}
+
+/** Pull checkout / payment intent / subscription ids for economic dedup. */
+export function extractCommerceIdentityFromPayload(rawPayload: unknown): {
+  checkoutSessionId: string | null;
+  paymentIntentId: string | null;
+  subscriptionId: string | null;
+  invoiceRef: string | null;
+} {
+  const refs = extractCommerceEconomicRefs(rawPayload);
+  return {
+    checkoutSessionId: refs.checkoutSessionId ?? null,
+    paymentIntentId: refs.paymentIntentId ?? null,
+    subscriptionId: refs.subscriptionId ?? null,
+    invoiceRef: refs.invoiceRef ?? null,
+  };
 }
