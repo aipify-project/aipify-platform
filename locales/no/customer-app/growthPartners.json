@@ -896,7 +896,18 @@
       "openPage": "Åpne side",
       "share": "Del",
       "edit": "Rediger",
-      "linkCopied": "Lenke kopiert."
+      "linkCopied": "Lenke kopiert.",
+      "formSubmit": "Søk",
+      "formSubmitDisabled": "Innsending er deaktivert i forhåndsvisning. Publisering kreves før live søknader.",
+      "benefitsSectionTitle": "Fordeler",
+      "criteriaSectionTitle": "Kriterier",
+      "applyName": "Fullt navn",
+      "applyEmail": "E-post",
+      "fullPreview": "Full sideforhåndsvisning",
+      "fullPreviewBanner": "Operatørforhåndsvisning — samme offentlige mal. Ikke publisert. Innsending forblir deaktivert.",
+      "fullPreviewUnavailable": "Forhåndsvisning er utilgjengelig. Åpne rekrutteringseditoren og velg full sideforhåndsvisning på nytt.",
+      "fullPreviewBack": "Tilbake til editor",
+      "gateDiagnosis": "Lagre og Publiser forblir stengt til Agent 4 aktiverer utkastlagring og publisering for organisasjonen din."
     },
     "overview": {
       "setupRecruitment": "Sett opp rekrutteringsside",

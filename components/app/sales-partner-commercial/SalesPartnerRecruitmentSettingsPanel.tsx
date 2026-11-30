@@ -6,6 +6,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
+import { SalesPartnerRecruitmentLandingView } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentLandingView";
 import {
   defaultRecruitmentLandingDraft,
   RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
@@ -21,6 +22,7 @@ import {
   extractLocaleContentFromDraft,
   type RecruitmentLocaleVersionMap,
 } from "@/lib/sales-partner-commercial-product/recruitment-locale-versions";
+import { RECRUITMENT_PREVIEW_STORAGE_KEY } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
 import { LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
@@ -155,6 +157,28 @@ export function SalesPartnerRecruitmentSettingsPanel({
       return;
     }
     setNotice(labels.recruitmentTranslateBlocked);
+  }
+
+  function openFullPagePreview() {
+    const model = {
+      companyDisplayName: draft.companyDisplayName,
+      programDisplayName: draft.programDisplayName,
+      headline: draft.headline || labels.recruitmentPreviewHeadlineFallback,
+      intro: draft.intro || labels.recruitmentPreviewIntroFallback,
+      benefitsText: draft.benefitsText,
+      supportContact: draft.supportContact,
+      termsUrl: draft.termsUrl,
+      privacyUrl: draft.privacyUrl,
+      logoPath: draft.logoPath,
+      destinationWebsiteUrl: draft.destinationWebsiteUrl,
+    };
+    try {
+      sessionStorage.setItem(RECRUITMENT_PREVIEW_STORAGE_KEY, JSON.stringify(model));
+    } catch {
+      setNotice(labels.retry);
+      return;
+    }
+    window.open("/app/sales-partner/recruitment/preview", "_blank", "noopener,noreferrer");
   }
 
   async function onSave() {
@@ -420,7 +444,17 @@ export function SalesPartnerRecruitmentSettingsPanel({
             >
               {labels.recruitmentPublish}
             </button>
+            <button
+              type="button"
+              onClick={openFullPagePreview}
+              className="inline-flex min-h-10 items-center justify-center rounded-[10px] border-2 border-[#16954B] bg-white px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+            >
+              {labels.recruitmentFullPreview}
+            </button>
           </div>
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">
+            {labels.recruitmentGateDiagnosis}
+          </p>
           {notice ? (
             <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
               {notice}
@@ -452,42 +486,37 @@ export function SalesPartnerRecruitmentSettingsPanel({
             {labels.recruitmentFixedHeroNote}
           </p>
           <div
-            className={`mx-auto overflow-hidden rounded-xl border border-[color:var(--aipify-border)] ${
-              previewMode === "mobile" ? "max-w-[320px]" : "w-full"
-            }`}
+            className={`mx-auto ${previewMode === "mobile" ? "max-w-[320px]" : "w-full"}`}
           >
-            <div className="relative bg-[color:var(--aipify-companion-purple)] px-4 pb-10 pt-6 text-center text-white">
-              <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
-              <div className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/70 bg-white/15 text-xs font-semibold">
-                {(draft.companyDisplayName || "SP").trim().slice(0, 2).toUpperCase()}
-              </div>
-              <p className="mt-3 text-lg font-semibold">
-                {draft.headline || labels.recruitmentPreviewHeadlineFallback}
-              </p>
-              <p className="mt-1 text-sm opacity-90">
-                {draft.programDisplayName || labels.fieldProgram}
-              </p>
-            </div>
-            <div className="space-y-2 bg-white px-4 py-4 text-sm">
-              <p className="font-semibold">
-                {draft.companyDisplayName || labels.fieldCompany}
-              </p>
-              <p className="text-[color:var(--aipify-text-secondary)]">
-                {draft.intro || labels.recruitmentPreviewIntroFallback}
-              </p>
-              {draft.benefitsText ? (
-                <p className="whitespace-pre-wrap text-[color:var(--aipify-text-secondary)]">
-                  {draft.benefitsText}
-                </p>
-              ) : null}
-              <div className="rounded-xl border border-dashed border-[color:var(--aipify-border)] px-3 py-6 text-center text-[color:var(--aipify-text-muted)]">
-                {labels.recruitmentFormPreview}
-              </div>
-            </div>
+            <SalesPartnerRecruitmentLandingView
+              compact
+              preview
+              model={{
+                companyDisplayName: draft.companyDisplayName || labels.fieldCompany,
+                programDisplayName: draft.programDisplayName || labels.fieldProgram,
+                headline: draft.headline || labels.recruitmentPreviewHeadlineFallback,
+                intro: draft.intro || labels.recruitmentPreviewIntroFallback,
+                benefitsText: draft.benefitsText,
+                supportContact: draft.supportContact,
+                termsUrl: draft.termsUrl,
+                privacyUrl: draft.privacyUrl,
+                logoPath: draft.logoPath,
+                destinationWebsiteUrl: draft.destinationWebsiteUrl,
+              }}
+              labels={{
+                formPreview: labels.recruitmentFormPreview,
+                formSubmit: labels.recruitmentFormSubmit,
+                formSubmitDisabled: labels.recruitmentFormSubmitDisabled,
+                noIncomePromise: labels.recruitmentNoIncomePromise,
+                benefitsTitle: labels.recruitmentBenefitsSectionTitle,
+                criteriaTitle: labels.recruitmentCriteriaSectionTitle,
+                terms: labels.fieldTerms,
+                privacy: labels.fieldPrivacy,
+                applyName: labels.recruitmentApplyName,
+                applyEmail: labels.recruitmentApplyEmail,
+              }}
+            />
           </div>
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.recruitmentNoIncomePromise}
-          </p>
         </aside>
       </div>
 

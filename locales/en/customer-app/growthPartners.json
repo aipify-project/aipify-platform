@@ -907,7 +907,18 @@
       "openPage": "Open page",
       "share": "Share",
       "edit": "Edit",
-      "linkCopied": "Link copied."
+      "linkCopied": "Link copied.",
+      "formSubmit": "Apply",
+      "formSubmitDisabled": "Submit is disabled in preview. Publishing is required before live applications.",
+      "benefitsSectionTitle": "Benefits",
+      "criteriaSectionTitle": "Criteria",
+      "applyName": "Full name",
+      "applyEmail": "Email",
+      "fullPreview": "Full-page preview",
+      "fullPreviewBanner": "Operator preview — same public template. Not published. Registration submit stays disabled.",
+      "fullPreviewUnavailable": "Preview content is unavailable. Open the recruitment editor and choose full-page preview again.",
+      "fullPreviewBack": "Back to editor",
+      "gateDiagnosis": "Save and Publish stay closed until Agent 4 activates recruitment draft writes and publish for your organization (RECRUITMENT_LANDING_WRITES_ACTIVATED / PUBLISH_ACTIVATED)."
     },
     "overview": {
       "setupRecruitment": "Set up recruitment page",

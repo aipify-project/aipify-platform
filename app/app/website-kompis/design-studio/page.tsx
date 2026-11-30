@@ -179,7 +179,7 @@ export default async function KompisDesignStudioPage({ searchParams }: PageProps
             applying: hubT(t, "web.designStudioApplying"),
             applied: hubT(t, "web.designStudioApplied"),
             applyError: hubT(t, "web.designStudioApplyError"),
-            learnMore: hubT(t, "web.designStudioLearnMore"),
+            learnMore: hubT(t, "web.designStudioBuyDesignPack"),
             purchaseBlocked: hubT(t, "web.designStudioPurchaseBlocked"),
             entitlementRequired: hubT(t, "web.designStudioEntitlementRequired"),
             previewTitle: hubT(t, "web.designStudioPreviewTitle"),

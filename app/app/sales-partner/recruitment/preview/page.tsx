@@ -1,0 +1,35 @@
+import { SalesPartnerRecruitmentPreviewClient } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentPreviewClient";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
+
+/**
+ * Full-page operator preview — same public recruitment template; submit disabled.
+ * Feature owner: CUSTOMER APP.
+ */
+export default async function SalesPartnerRecruitmentPreviewPage() {
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+  const t = createTranslator(dict);
+  const NS = "customerApp.salesPartnerCommercial.recruitment";
+
+  return (
+    <SalesPartnerRecruitmentPreviewClient
+      labels={{
+        formPreview: t(`${NS}.formPreview`),
+        formSubmit: t(`${NS}.formSubmit`),
+        formSubmitDisabled: t(`${NS}.formSubmitDisabled`),
+        noIncomePromise: t(`${NS}.noIncomePromise`),
+        benefitsTitle: t(`${NS}.benefitsSectionTitle`),
+        criteriaTitle: t(`${NS}.criteriaSectionTitle`),
+        terms: t(`customerApp.salesPartnerCommercial.fields.terms`),
+        privacy: t(`customerApp.salesPartnerCommercial.fields.privacy`),
+        previewModeBanner: t(`${NS}.fullPreviewBanner`),
+        applyName: t(`${NS}.applyName`),
+        applyEmail: t(`${NS}.applyEmail`),
+        unavailable: t(`${NS}.fullPreviewUnavailable`),
+        backToEditor: t(`${NS}.fullPreviewBack`),
+      }}
+    />
+  );
+}

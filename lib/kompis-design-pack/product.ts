@@ -34,7 +34,11 @@ export const DESIGN_PACK_PRODUCT = {
   capabilityKey: DESIGN_PACK_CAPABILITY_KEY,
   products: ["kompisWeb", "kompisBedrift"] as const,
   catalogCategory: "addons" as const,
-  learnMoreHref: "/app/store?product=design_pack",
+  /**
+   * Canonical discovery surface — APP Explore.
+   * Do not use /app/store?product=design_pack (dead / non-working deep link).
+   */
+  learnMoreHref: "/app/explore",
   manageHref: "/app/website-kompis/design-studio",
   purchaseOwner: "agent_1_central_catalog" as const,
   /** Policy note — never render this string as a customer price without Core variants. */
