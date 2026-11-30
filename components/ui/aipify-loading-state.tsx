@@ -47,8 +47,11 @@ export function AipifyLoadingState({
   const resolvedMessage = resolveAipifyLoadingMessage(message, preset);
   const statusVisual = getAipifyVisualStatus(status);
 
+  const hasVisibleMessage = Boolean(message?.trim());
+  const a11yMessage = resolvedMessage;
+
   const containerClasses = [
-    "w-full bg-aipify-surface/90",
+    "w-full bg-transparent",
     fullPage ? "min-h-[calc(100vh-10rem)]" : "min-h-[240px]",
     centered ? "flex flex-col items-center justify-center text-center" : "",
     "py-12",
@@ -82,8 +85,8 @@ export function AipifyLoadingState({
           size={dimension}
           variant="gradient"
           opacity={0.96}
-          title={resolvedMessage}
-          aria-label={resolvedMessage}
+          title={a11yMessage}
+          aria-label={a11yMessage}
           className="relative z-10 text-violet-600 motion-safe:animate-[aipify-loader-pulse_2.4s_ease-in-out_infinite]"
         />
       </div>
@@ -95,9 +98,13 @@ export function AipifyLoadingState({
         </p>
       ) : null}
 
-      <p className="mt-5 max-w-xs text-xs font-normal tracking-wide text-aipify-text-secondary">
-        {resolvedMessage}
-      </p>
+      {hasVisibleMessage ? (
+        <p className="mt-5 max-w-xs text-xs font-normal tracking-wide text-aipify-text-secondary">
+          {resolvedMessage}
+        </p>
+      ) : (
+        <span className="sr-only">{a11yMessage}</span>
+      )}
     </div>
   );
 }

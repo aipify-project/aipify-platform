@@ -18,7 +18,7 @@ export type AipifyLoaderProps = {
 };
 
 export function AipifyLoader({
-  label = AIPIFY_LOADER_DEFAULT_LABEL,
+  label,
   size = "md",
   centered = true,
   fullPage = false,
@@ -27,6 +27,9 @@ export function AipifyLoader({
   showStatusIndicator = false,
   preset = "workspace",
 }: AipifyLoaderProps) {
+  // Animation-first: omit visible copy unless callers pass an explicit label.
+  // Accessibility text falls back inside AipifyLoadingState via sr-only.
+  void AIPIFY_LOADER_DEFAULT_LABEL;
   return (
     <AipifyLoadingState
       message={label}

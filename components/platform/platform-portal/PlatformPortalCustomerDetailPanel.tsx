@@ -1142,7 +1142,8 @@ export function PlatformPortalCustomerDetailPanel({
         role="status"
         aria-live="polite"
       >
-        <AipifyLoader centered label={labels.loading} />
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
       </div>
     );
   }
@@ -2132,7 +2133,13 @@ export function PlatformPortalCustomerDetailPanel({
               labels={customerIdentityLabels}
             />
           ) : null}
-          {activeTab === "products" || activeTab === "technical" ? (
+          {activeTab === "products" ? (
+            <PlatformPortalKompisBedriftStatusPanel
+              customerId={customerId}
+              labels={kompisBedriftLabels}
+            />
+          ) : null}
+          {activeTab === "technical" ? (
             <>
               <PlatformPortalAppKompisDeliveryPanel
                 customerId={customerId}
@@ -2144,13 +2151,9 @@ export function PlatformPortalCustomerDetailPanel({
                 labels={websiteRuntimeLabels}
                 locale={locale}
               />
-              <PlatformPortalKompisBedriftStatusPanel
-                customerId={customerId}
-                labels={kompisBedriftLabels}
-              />
             </>
           ) : null}
-          {activeTab === "technical" || activeTab === "subscription" || activeTab === "products" ? (
+          {activeTab === "products" ? (
             <PlatformCommercialEntitlementProvisionPanel
               customerId={customerId}
               labels={commercialEntitlementLabels}

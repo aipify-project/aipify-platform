@@ -173,7 +173,7 @@ export function PlatformCustomersOverviewPanel({ labels }: PlatformCustomersOver
 
   if (anyLoading && customers.kind === "loading" && success.kind === "loading") {
     return (
-      <PlatformPageFrame className="flex min-h-[50vh] items-center justify-center">
+      <PlatformPageFrame className="flex min-h-[50vh] items-center justify-center bg-transparent">
         <AipifyLoader centered />
         <span className="sr-only">{labels.loading}</span>
       </PlatformPageFrame>

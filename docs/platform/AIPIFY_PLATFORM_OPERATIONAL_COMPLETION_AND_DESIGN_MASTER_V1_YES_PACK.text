@@ -1,0 +1,63 @@
+AIPIFY_PLATFORM_OPERATIONAL_COMPLETION_AND_DESIGN_MASTER_V1_YES_PACK
+Owner authorization required. This file is NOT authorization.
+Reply with exact YES token names below to authorize each item separately.
+
+------------------------------------------------------------------------
+1) YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V1
+------------------------------------------------------------------------
+File: docs/platform/sql-candidates/support_template_locale_correction_v1.sql
+SHA256: ff259a381454bb6d9726192288d19f0ee3c80b44cadb8a0d39042744e47d3a8f
+Environment: Production Core (qbcqoixhrvhnuwphefvw) after Staging dry-run preferred
+Order: after ordinary code merge that filters by persisted locale
+Expected: misclassified template locale keys corrected reversibly; archive versions preserved
+Rollback: restore prior locale values from audit/backup; re-run inverse UPDATE if provided in file comments
+Containment: no ticket sends; no public mailbox change
+
+------------------------------------------------------------------------
+2) YES_COMPANY_ADDRESS_WRITE_CORE_V1
+------------------------------------------------------------------------
+File: docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.sql
+SHA256: 4937fda41d6c9216d35d2cab12e0e76a82aaf10701e3cecca850b9cea067b768
+Environment: Production Core after Staging verify
+Order: apply SQL → verify RPC grants → flip COMPANY_ADDRESS_WRITE_CORE_LIVE=true in follow-up ordinary PR
+Expected: Platform Firma edit writes contact/address fields; legal name/org number stay locked
+Rollback: DROP FUNCTION update_platform_portal_customer_company_address(...); keep LIVE=false
+Containment: no Stripe sync; no auth user changes; no agent-performed customer edits
+
+------------------------------------------------------------------------
+3) YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+------------------------------------------------------------------------
+Primary candidate (this branch): docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql
+SHA256: 9f944e75178a482246ecad441a0987e6e9c497c4e6a5281c97b3d583dac420d0
+Note: Prefer secure rewrite lineage from PR #706 if SHAs differ — never apply superseded incomplete stubs.
+Also review: domain_license_purchase_payment_gate_v25.sql
+SHA256: 30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+Environment: Staging first (domain foundation required); Production only after Staging evidence
+Order: secure domain gate → secure admin provision → Platform UI execute unlock (separate ordinary PR)
+Expected: real entitlements for Web/Bedrift/Design/Sales Partner planes; paid protection; idempotency; auth.role()+is_platform_admin(); Design Pack = design_pack / kompis_design_studio with site scope + Web prerequisite
+Rollback: revoke EXECUTE; drop new functions; do not delete entitlement history
+Containment: free admin grant = 0 NOK; no Stripe events; no revenue/commission; no Cursor-executed grants
+
+------------------------------------------------------------------------
+4) YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION
+   YES_SUPPORT_MODULE_CHANNEL_E2E
+------------------------------------------------------------------------
+Depends: Agent 3 support contracts (do not duplicate)
+Expected: Sales Partner module merchant-customer support intake live with rate limits, tenant routing, permissions
+Containment: distinct from Growth Partners and merchant↔seller private messaging; no public mailbox exposure
+
+------------------------------------------------------------------------
+5) YES_SUPPORT_KOMPIS_HANDOFF_CHANNEL_ACTIVATION
+   YES_SUPPORT_KOMPIS_HANDOFF_E2E
+------------------------------------------------------------------------
+Expected: one idempotent Platform ticket with authorized context + consent; no secrets/unrelated conversation leak
+Containment: shared support transport only; no public chain / widget engine changes
+
+------------------------------------------------------------------------
+6) YES_SUPPORT_OUTBOUND_EMAIL_REPLY_TRANSPORT
+------------------------------------------------------------------------
+Expected: support reply email delivery configured (DNS/Resend secrets) with authenticated E2E
+Containment: bounded Resend transport test alone is NOT sufficient; no mass send
+
+END OF YES PACK.
+No item is authorized until owner replies with the exact YES token.
