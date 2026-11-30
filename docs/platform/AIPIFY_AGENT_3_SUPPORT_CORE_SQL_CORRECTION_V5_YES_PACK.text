@@ -1,0 +1,25 @@
+AIPIFY_AGENT_3_SUPPORT_CORE_SQL_CORRECTION_V5 — YES PACK (STAGING ONLY)
+PREPARED — DO NOT APPLY WITHOUT EXACT OWNER YES
+
+HOLD V4 (do not apply):
+  docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+  SHA256 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+
+APPLY CANDIDATE (dependency order = single file):
+  1) docs/platform/sql-candidates/platform_support_core_sql_correction_v5.sql
+     SHA256 b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+     env=staging:auedugihkduoaikfusqe ONLY
+
+Production qbcqoixhrvhnuwphefvw: NOT authorized in this pack. Separate YES after Staging runtime E2E.
+
+ACTIONS FORBIDDEN UNTIL YES
+- SQL apply Staging or Production
+- Email send, Stripe, auth/MFA, C28E10B3 mutation
+
+OWNER APPROVAL PHRASE (copy exact)
+YES_APPLY_SUPPORT_CORE_SQL_CORRECTION_V5
+  file=docs/platform/sql-candidates/platform_support_core_sql_correction_v5.sql
+  sha256=b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+  env=staging:auedugihkduoaikfusqe
+
+Evidence: docs/platform/evidence/AIPIFY_AGENT_3_SUPPORT_CORE_SQL_CORRECTION_V5_DIFF_PREFLIGHT.text
