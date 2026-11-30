@@ -4,6 +4,8 @@
  * Persist fail-closed until Core commission-rule writer is authorized.
  */
 
+import { resolveMerchantStagingGate } from "./staging-activation-gates";
+
 export type MerchantCommissionMode = "fixed" | "percent";
 
 export type MerchantCommissionRuleDraft = {
@@ -104,5 +106,10 @@ export function exampleCommissionMajor(rule: MerchantCommissionRuleDraft): numbe
   return null;
 }
 
-/** Compile-time gate — never flip without YES + Core RPC. */
-export const MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED = false;
+/** Compile-time fail-closed; Staging may enable only after Y6 + AIPIFY_CORE_ENV=staging. */
+const MERCHANT_COMMISSION_RULE_WRITES_COMPILE = false;
+
+export const MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED",
+  MERCHANT_COMMISSION_RULE_WRITES_COMPILE,
+);
