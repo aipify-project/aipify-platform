@@ -900,6 +900,12 @@
       "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
       "empty": "No published products are available to promote yet.",
       "inactive": "Seller access is not active for this program."
+    },
+    "entitlement": {
+      "temporarilyUnavailableTitle": "Sales Partner er midlertidigt utilgængelig",
+      "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "activationPendingTitle": "Sales Partner-adgang aktiveres",
+      "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     }
   }
 }

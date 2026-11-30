@@ -13,6 +13,9 @@ export default async function SalesPartnerSettingsPage() {
   if (ctx.mode === "csp") {
     redirect("/app/settings/sales-partner/branding");
   }
+  if (ctx.mode !== "tenant_commercial") {
+    return null;
+  }
 
   const locale = await getLocale();
 

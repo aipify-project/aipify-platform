@@ -1,0 +1,69 @@
+AIPIFY_SALES_PARTNER_P0_LICENSE_LATENCY_REGRESSION_V27
+Included in V27 master · Agent 4 · 2026-11-30
+helper agents created = 0 · delegated agents active = 0
+
+────────────────────────────────────────
+P0-A — Intermittent "Sales Partner license required"
+────────────────────────────────────────
+ROOT CAUSE (code evidence):
+1) resolveCommercialPanelAccess catch-all returned kind=denied (panel_access_error).
+2) readTenantCommercialLicenseForOwner ready:false on rpc_error/timeout was treated as
+   absent commercial authorization.
+3) Layout mapped csp_partner_or_commercial_license_required → commercial_license_required
+   whenever both CSP and commercial lanes failed — including transient failures —
+   producing false "Sales Partner license required" despite an active paid license.
+4) Dual membership: commercial lane waited behind Growth/CSP portal RPCs; a slow CSP
+   path could delay or fail the whole gate.
+
+FIX:
+- Canonical states: ACTIVE · UNLICENSED · LOADING · ACTIVATION_PENDING · EXPIRED ·
+  TEMPORARILY_UNAVAILABLE (commercial-entitlement-state.ts).
+- Transient reasons (rpc_error, timeout, service_role_unavailable, …) → unavailable,
+  never purchase/license-required CTA.
+- Parallel commercial + CSP lanes; commercial org resolve uses org-id-only RPC path.
+- Layout shows temporary/activation notices; true UNLICENSED only for confirmed absence.
+
+REGRESSION TESTS:
+npx tsx lib/sales-partner-commercial-product/commercial-entitlement-state.test.ts → ok
+
+────────────────────────────────────────
+P0-B — 120s+ navigation
+────────────────────────────────────────
+ROOT CAUSE (architecture evidence; no Production load test run):
+1) Sequential waterfall: auth → CSP portal (growth RPC + CSP status + optional overview)
+   → full commerce tenant (org + customers + subscriptions) → license snapshot →
+   membership summary on every navigation.
+2) React cache bust: object options `{ prefer, includeMembershipSummary }` created
+   distinct cache entries → layout + page re-ran the full gate twice.
+3) Duplicate horizontal primary nav (shell) + sidebar primary nav (Agent 2).
+
+FIX:
+- Promise.all commercial lane ∥ CSP portal.
+- resolveCommerceOrganizationId for gate (skip customer/subscription waterfall).
+- Membership summary deferred off layout gate; loaded only on commercial page data path.
+- Primitive cache key for shared layout/page gate.
+- Removed SalesPartnerOwnerTabNav from commercial shell (sidebar remains primary).
+- Distinct sidebar icons for Sellers / Sales / Marketing / Messages / Settings.
+
+MEASUREMENT STATUS:
+- Synthetic unit/regression: PASS (entitlement classification + source contracts).
+- Production browser route timings: E2E_BLOCKED (no owner session; no Production load test).
+- Target warm nav <1s / data <2s: NOT CLAIMED PASS without Production measurements.
+- Expected structural improvement: remove duplicate gate + sequential CSP wait + membership
+  from critical path (order-of-magnitude reduction vs prior waterfall when CSP is slow).
+
+────────────────────────────────────────
+DESIGN
+────────────────────────────────────────
+- Distinct semantic sidebar icons for six module items.
+- No duplicated horizontal primary tabs.
+- Hub horizontal submenus retained (Sales / Marketing / Settings).
+- Recruitment preview: public-like hero + merchant logo placeholder + program name.
+- Entitlement copy localized en/no/sv/da/pl/uk/es; no internal activation-job jargon.
+
+────────────────────────────────────────
+COORDINATION
+────────────────────────────────────────
+Agent 1: same license snapshot RPC + capacity/sellers-only policy (unchanged prices).
+Agent 2: sidebar remains primary nav; APP shell icons updated for Sales Partner ids.
+Agent 3: untouched email transport.

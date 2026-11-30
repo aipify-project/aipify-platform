@@ -900,6 +900,12 @@
       "trackingUnavailable": "Sporing er ikke verifisert ennå. Lenker kan forberedes, men salg krediteres ikke før tilkoblingen er verifisert.",
       "empty": "Ingen publiserte produkter er tilgjengelige ennå.",
       "inactive": "Selger­tilgang er ikke aktiv for dette programmet."
+    },
+    "entitlement": {
+      "temporarilyUnavailableTitle": "Sales Partner er midlertidig utilgjengelig",
+      "temporarilyUnavailableBody": "Aipify kunne ikke bekrefte programtilgangen din akkurat nå. Dette behandles ikke som manglende lisens. Prøv igjen snart — eksisterende betalt lisens fjernes ikke av denne sjekken.",
+      "activationPendingTitle": "Sales Partner-tilgang aktiveres",
+      "activationPendingBody": "Organisasjonslisensen er registrert, men er ikke klar til drift ennå. Du trenger ikke kjøpe på nytt — tilgangen åpnes når aktiveringen er ferdig."
     }
   }
 }

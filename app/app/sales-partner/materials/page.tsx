@@ -7,6 +7,10 @@ export default async function SalesPartnerMaterialsPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/materials");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/marketing?tab=materials");
   }

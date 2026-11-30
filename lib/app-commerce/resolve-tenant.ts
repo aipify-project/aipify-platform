@@ -18,6 +18,29 @@ function asUuid(value: unknown): string | null {
 }
 
 /**
+ * Fast org id for entitlement gates — one RPC, no customer/subscription waterfall.
+ * Never accept organization IDs from the client body.
+ */
+export async function resolveCommerceOrganizationId(
+  supabase: SupabaseClient,
+): Promise<{ userId: string; organizationId: string } | null> {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+  try {
+    const { data } = await supabase.rpc("get_app_organization_context");
+    const root = asRecord(data);
+    const organizationId =
+      asUuid(root?.organization_id) || asUuid(root?.organizationId) || null;
+    if (!organizationId) return null;
+    return { userId: user.id, organizationId };
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Resolve tenant + customer from authenticated session only.
  * Never accept organization/customer IDs from the client body.
  * Uses the same Core RPC as the rest of APP (`get_app_organization_context`).

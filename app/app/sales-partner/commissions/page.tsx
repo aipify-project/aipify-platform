@@ -7,6 +7,10 @@ export default async function SalesPartnerCommissionsPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/commissions");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/sales?tab=commissions");
   }

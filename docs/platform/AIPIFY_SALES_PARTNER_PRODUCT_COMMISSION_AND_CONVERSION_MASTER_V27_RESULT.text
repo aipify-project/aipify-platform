@@ -130,9 +130,28 @@ E2E_BLOCKED — OWNER STEPS (when authorized)
 6) Separately YES email transport (Agent 3)
 
 ────────────────────────────────────────
+P0 ADDENDUM — LICENSE FALSE-NEGATIVE + LATENCY (2026-11-30)
+────────────────────────────────────────
+See also: docs/platform/AIPIFY_SALES_PARTNER_P0_LICENSE_LATENCY_REGRESSION_V27.text
+
+Measured root cause (code):
+- Transient rpc_error/timeout classified as missing license → commercial_license_required
+- Sequential CSP portal + full tenant + membership waterfall; object-options cache bust
+  doubled entitlement work per navigation
+
+Fix shipped on this branch:
+- TEMPORARILY_UNAVAILABLE / ACTIVATION_PENDING / EXPIRED / UNLICENSED / ACTIVE states
+- Parallel commercial∥CSP gate; org-id-only resolve; membership deferred; stable cache key
+- Removed duplicate primary horizontal nav; distinct sidebar icons; recruitment logo preview
+
+Regression: commercial-entitlement-state.test.ts → ok
+Production route timings: E2E_BLOCKED — performance PASS not claimed
+
+────────────────────────────────────────
 NOT CLAIMED
 ────────────────────────────────────────
 Shopify/Woo/custom/Stripe merchant path OPERATIONAL
 COMPLETE product
 Any protected SQL apply or flag flip
 Growth Partners commission/academy changes
+Production warm-nav <1s / data <2s PASS (needs owner-session measurements)

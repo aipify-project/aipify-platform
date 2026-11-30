@@ -79,6 +79,10 @@ export type SalesPartnerCommercialLabels = {
   licenseTitle: string;
   licenseActive: string;
   licenseUnavailable: string;
+  entitlementTemporarilyUnavailableTitle: string;
+  entitlementTemporarilyUnavailableBody: string;
+  entitlementActivationPendingTitle: string;
+  entitlementActivationPendingBody: string;
   featureLabels: Record<string, string>;
   productsTitle: string;
   productsSubtitle: string;
@@ -382,6 +386,10 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     licenseTitle: t(`${NS}.sales.licenseTitle`),
     licenseActive: t(`${NS}.sales.licenseActive`),
     licenseUnavailable: t(`${NS}.sales.licenseUnavailable`),
+    entitlementTemporarilyUnavailableTitle: t(`${NS}.entitlement.temporarilyUnavailableTitle`),
+    entitlementTemporarilyUnavailableBody: t(`${NS}.entitlement.temporarilyUnavailableBody`),
+    entitlementActivationPendingTitle: t(`${NS}.entitlement.activationPendingTitle`),
+    entitlementActivationPendingBody: t(`${NS}.entitlement.activationPendingBody`),
     featureLabels: {
       seller_portal: t(`${NS}.sales.features.seller_portal`),
       admin_capacity: t(`${NS}.sales.features.admin_capacity`),

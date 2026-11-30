@@ -84,15 +84,15 @@ export async function resolveSalesPartnerCommercialProductAccess(
   try {
     const commercial = await readTenantCommercialLicenseForOwner(tenantId);
     if (!commercial.ready) {
-      if (
-        commercial.reason === "service_role_unavailable" ||
-        commercial.reason === "rpc_error" ||
-        commercial.reason === "rpc_missing" ||
-        commercial.reason === "csp_backend_not_applied"
-      ) {
-        return "unknown";
-      }
-      return "not_licensed";
+      const { classifyCommercialEntitlementState } = await import(
+        "./commercial-entitlement-state"
+      );
+      const state = classifyCommercialEntitlementState({
+        ready: false,
+        mayOperate: false,
+        reason: commercial.reason,
+      });
+      return state === "TEMPORARILY_UNAVAILABLE" ? "unknown" : "not_licensed";
     }
     return commercial.mayOperate ? "licensed" : "not_licensed";
   } catch {

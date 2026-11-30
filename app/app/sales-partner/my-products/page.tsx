@@ -18,6 +18,10 @@ export default async function SalesPartnerMyProductsPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/my-products");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
 
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
