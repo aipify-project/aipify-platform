@@ -19,7 +19,8 @@
       "shared": "Workspace",
       "myProducts": "My products",
       "salesPartner": "Sales Partner",
-      "administration": "Administration"
+      "administration": "Administration",
+      "growthPartners": "Growth Partners"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -149,7 +150,8 @@
       "salesPartnerMaterials": "Marketing materials",
       "salesPartnerLinks": "Sales links",
       "salesPartnerMessages": "Messages",
-      "salesPartnerBranding": "Program settings"
+      "salesPartnerBranding": "Program settings",
+      "growthPartnersHome": "Growth Partners"
     },
     "dashboard": {
       "title": "APP Dashboard",

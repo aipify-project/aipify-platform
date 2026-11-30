@@ -19,7 +19,8 @@
       "shared": "Arbeidsområde",
       "myProducts": "Mine produkter",
       "salesPartner": "Sales Partner",
-      "administration": "Administrasjon"
+      "administration": "Administrasjon",
+      "growthPartners": "Growth Partners"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -149,7 +150,8 @@
       "salesPartnerMaterials": "Markedsmateriell",
       "salesPartnerLinks": "Salgslenker",
       "salesPartnerMessages": "Meldinger",
-      "salesPartnerBranding": "Programinnstillinger"
+      "salesPartnerBranding": "Programinnstillinger",
+      "growthPartnersHome": "Growth Partners"
     },
     "dashboard": {
       "title": "APP-dashbord",

@@ -1,5 +1,5 @@
-import type { AppMenuCapabilityBundle } from "@/lib/core/app-menu-capability";
-import { getVisibleCapabilityIds } from "@/lib/core/app-menu-capability";
+import type { AppMenuCapabilityBundle } from "@/lib/core/app-menu-capability/types";
+import { getVisibleCapabilityIds } from "@/lib/core/app-menu-capability/resolve";
 import { APP_SOFTWARE_MODULE_MANIFESTS } from "./registry";
 import type {
   ModuleEntitlementState,
@@ -9,8 +9,15 @@ import type {
 
 export type ResolveModuleAccessInput = {
   bundle: AppMenuCapabilityBundle;
-  /** Server-verified partner identity (CSP approved/active/certified). */
+  /**
+   * @deprecated Prefer salesPartnerCommercialAuthorized — kept for older call sites.
+   * When commercial flag is omitted, this maps to commercial Sales Partner entitlement.
+   */
   salesPartnerAuthorized?: boolean;
+  /** Paid tenant commercial Sales Partner — Mine produkter / APP module card. */
+  salesPartnerCommercialAuthorized?: boolean;
+  /** Growth Partners (Aipify CSP) — independent of commercial license. */
+  growthPartnersAuthorized?: boolean;
   /** Optional setup signals — never invent; omit when unknown. */
   webNeedsSetup?: boolean;
 };
@@ -36,6 +43,11 @@ export function resolveSoftwareModuleAccess(
   input: ResolveModuleAccessInput
 ): ResolvedModuleAccess[] {
   const allowed = getVisibleCapabilityIds(input.bundle);
+  const commercialAuthorized =
+    input.salesPartnerCommercialAuthorized === true ||
+    (input.salesPartnerCommercialAuthorized === undefined &&
+      input.salesPartnerAuthorized === true);
+  const growthAuthorized = input.growthPartnersAuthorized === true;
 
   return APP_SOFTWARE_MODULE_MANIFESTS.map((manifest) => {
     if (readinessBlocksAccess(manifest)) {
@@ -48,13 +60,29 @@ export function resolveSoftwareModuleAccess(
     }
 
     if (manifest.accessPolicy === "partner_identity") {
-      const entitled = input.salesPartnerAuthorized === true;
+      const entitled = commercialAuthorized;
       return {
         moduleKey: manifest.moduleKey,
         entitled,
         state: entitled
           ? ("active" as const)
-          : input.salesPartnerAuthorized === false
+          : commercialAuthorized === false ||
+              input.salesPartnerCommercialAuthorized === false ||
+              input.salesPartnerAuthorized === false
+            ? ("not_entitled" as const)
+            : ("unknown" as const),
+        openHref: entitled ? manifest.canonicalRoute : null,
+      };
+    }
+
+    if (manifest.accessPolicy === "growth_partner_identity") {
+      const entitled = growthAuthorized;
+      return {
+        moduleKey: manifest.moduleKey,
+        entitled,
+        state: entitled
+          ? ("active" as const)
+          : input.growthPartnersAuthorized === false
             ? ("not_entitled" as const)
             : ("unknown" as const),
         openHref: entitled ? manifest.canonicalRoute : null,

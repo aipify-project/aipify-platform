@@ -149,9 +149,27 @@ function resolveOne(
     }
   }
 
-  // Sales Partner nav — CSP partner identity OR confirmed commercial license/module.
+  // Tenant commercial Sales Partner compact module — not Growth Partners.
   if (capabilityId.startsWith("salesPartner")) {
-    if (ctx.salesPartnerAuthorized !== true) {
+    const commercialOk =
+      ctx.salesPartnerCommercialAuthorized === true ||
+      // Backward-compatible: older callers only set the combined flag.
+      (ctx.salesPartnerCommercialAuthorized === undefined &&
+        ctx.salesPartnerAuthorized === true);
+    if (!commercialOk) {
+      return {
+        capabilityId,
+        state: "available",
+        visibleInNavigation: false,
+        usable: false,
+        reasonCode: "partner_not_authorized",
+      };
+    }
+  }
+
+  // Growth Partners (Aipify CSP) — independent program entry.
+  if (capabilityId === "growthPartnersHome") {
+    if (ctx.growthPartnersAuthorized !== true) {
       return {
         capabilityId,
         state: "available",

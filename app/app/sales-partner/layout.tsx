@@ -14,7 +14,7 @@ import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-pane
  * "Aipify is preparing your content".
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
-  const access = await resolveCommercialPanelAccess();
+  const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner");
   }

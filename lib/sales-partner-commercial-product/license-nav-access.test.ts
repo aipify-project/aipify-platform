@@ -21,7 +21,10 @@ assert.match(src, /resolveSalesPartnerCommercialProductAccess/);
 assert.match(src, /readTenantCommercialLicenseForOwner/);
 assert.doesNotMatch(src, /source: "module"/);
 assert.doesNotMatch(src, /is_tenant_module_enabled/);
-assert.match(src, /Module flag alone must NEVER grant access/);
+assert.match(src, /growthAuthorized/);
+assert.match(src, /commercialAuthorized/);
+assert.match(src, /Dual membership is allowed/);
+assert.match(src, /CSP Growth Partner identity must never mark the commercial product as licensed/);
 
 assert.match(commercialRead, /createServiceRoleClient/);
 assert.match(commercialRead, /get_sales_partner_program_license_snapshot|readSalesPartnerLicenseSnapshots/);

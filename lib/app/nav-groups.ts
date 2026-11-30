@@ -38,5 +38,6 @@ export const APP_COLLAPSIBLE_GROUPS: AppNavGroupId[] = [
   "kompisWeb",
   "kompisBedrift",
   "salesPartner",
+  "growthPartners",
   "administration",
 ];

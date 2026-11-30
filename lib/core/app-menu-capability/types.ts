@@ -42,4 +42,8 @@ export type AppMenuCapabilityLoadContext = {
   activeModuleKeys: Set<string>;
   /** Server-verified CSP partner identity OR commercial license/module — never client-supplied. */
   salesPartnerAuthorized?: boolean;
+  /** Growth Partners (Aipify CSP) — independent of tenant commercial Sales Partner. */
+  growthPartnersAuthorized?: boolean;
+  /** Paid tenant commercial Sales Partner program — independent of CSP identity. */
+  salesPartnerCommercialAuthorized?: boolean;
 };
