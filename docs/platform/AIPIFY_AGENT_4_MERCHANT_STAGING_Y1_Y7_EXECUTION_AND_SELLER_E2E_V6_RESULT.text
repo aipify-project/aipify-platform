@@ -119,7 +119,7 @@ Smoke order: lib/sales-partner-commercial-product/seller-journey-routes.ts SELLE
 STATUS
 ────────────────────────────────────────
 CODE_READY: yes (V6 delta)
-CODE_LIVE: prior #749 · this PR pending
+CODE_LIVE: prior #749 · PR https://github.com/aipify-project/aipify-platform/pull/754 pending merge
 INTEGRATION_READY: no (await Y1–Y7)
 OPERATIONAL: no
 E2E_VERIFIED: no
