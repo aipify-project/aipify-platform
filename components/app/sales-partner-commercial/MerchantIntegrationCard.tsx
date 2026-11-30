@@ -7,6 +7,7 @@
 import Image from "next/image";
 import { Link2, Settings2 } from "lucide-react";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import type { AipifyStatusKind } from "@/lib/design/status-system";
 import {
   COMMERCE_INTEGRATION_BRAND_SRC,
   type CommerceIntegrationBrandId,
@@ -17,7 +18,7 @@ export type MerchantIntegrationCardProps = {
   title: string;
   body: string;
   statusLabel: string;
-  statusKind: "completed" | "waiting" | "attention";
+  statusKind: AipifyStatusKind;
   ctaLabel: string;
   ctaKind: "connect" | "setup";
   disabledReason: string;
