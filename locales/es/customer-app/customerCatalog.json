@@ -54,6 +54,13 @@
     "productInfo": "Información del producto",
     "salesPartnerBenefit1": "Página de registro propia",
     "salesPartnerBenefit2": "Enlaces de venta y estadísticas",
-    "salesPartnerBenefit3": "Comisión y liquidación"
+    "salesPartnerBenefit3": "Comisión y liquidación",
+    "designPackTitle": "Aipify Design Pack",
+    "designPackDescription": "Desbloquea temas premium para un sitio web. Compra única. Requiere Buddy Web activo.",
+    "designPackBenefit1": "Todos los temas premium actuales y futuros para el sitio con licencia",
+    "designPackBenefit2": "Pago único — sin suscripción recurrente",
+    "designPackBenefit3": "Los temas estándar siguen incluidos con Buddy Web sin coste extra",
+    "oneTime": "Pago único",
+    "perWebsite": "Por sitio web"
   }
 }

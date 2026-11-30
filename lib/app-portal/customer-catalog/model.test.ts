@@ -68,6 +68,11 @@ const catalog = buildCustomerCatalog({
 assert.equal(catalog.products.find((product) => product.id === "website_kompis")?.state, "active");
 assert.equal(catalog.products.find((product) => product.id === "website_kompis")?.prices.length, 0);
 assert.equal(catalog.products.find((product) => product.id === "kompis_bedrift")?.openHref, null);
+const designPack = catalog.products.find((product) => product.id === "design_pack");
+assert.equal(designPack?.titleKey, "designPack");
+assert.equal(designPack?.state, "unknown");
+assert.equal(designPack?.checkoutEnabled, false);
+assert.deepEqual(designPack?.dependsOnProductKeys, ["kompis_web"]);
 assert.equal(catalog.products.some((product) => product.id === "professional"), false);
 assert.equal(catalog.products.some((product) => product.title === "Voice to Invoice"), true);
 const voice = catalog.products.find((product) => product.id === "aipify_voice");
@@ -86,7 +91,7 @@ assert.deepEqual(
   catalog.products.find((product) => product.id === "storage_plus")?.dependsOnProductKeys,
   ["website_kompis"]
 );
-assert.equal(selectCatalogProducts(catalog, "addons").length, 1);
+assert.equal(selectCatalogProducts(catalog, "addons").length, 2);
 assert.equal(catalogHasBothIntervals(selectCatalogProducts(catalog, "addons")), true);
 assert.equal(selectCatalogProducts(catalog, "missing").length, catalog.products.length);
 

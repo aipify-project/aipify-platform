@@ -7291,7 +7291,7 @@
       "usageDescription": "Consulta el plan Buddy Web asignado y el uso de respuestas desde Core. Esta página no inicia una compra.",
       "siteScopeLabel": "Sitio web",
       "siteScopeHint": "Las cifras y accesos siguen el sitio que eliges. Cada sitio conserva su propia FAQ y conexión.",
-      "appearanceSiteWorkspaceNote": "La apariencia aplica al espacio Buddy Web. Los temas por sitio siguen bloqueados hasta autorizar la publicación del Design Pack."
+      "appearanceSiteWorkspaceNote": "Los borradores de apariencia siguen el sitio seleccionado. Los temas premium para visitantes se desbloquean con Design Pack para ese sitio tras el pago confirmado."
     },
     "foundationDashboard": {
       "eyebrow": "Resumen",

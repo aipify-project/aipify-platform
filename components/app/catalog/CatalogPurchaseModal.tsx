@@ -51,6 +51,7 @@ export function CatalogPurchaseModal({
       (initialInterval
         ? purchasablePrices.find((price) => price.interval === initialInterval)
         : null) ??
+      purchasablePrices.find((price) => price.interval === "one_time") ??
       purchasablePrices.find((price) => price.interval === "month") ??
       purchasablePrices[0] ??
       null;
@@ -201,10 +202,17 @@ export function CatalogPurchaseModal({
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-[var(--app-text)]">
-                        {price.interval === "year" ? labels.yearly : labels.monthly}
+                        {price.interval === "one_time"
+                          ? labels.oneTime
+                          : price.interval === "year"
+                            ? labels.yearly
+                            : labels.monthly}
                       </p>
                       <p className="text-xs text-[var(--app-text-muted)]">
-                        {labels.taxExclusive} · {labels.noCommitment}
+                        {labels.taxExclusive}
+                        {price.interval === "one_time"
+                          ? ` · ${labels.perWebsite}`
+                          : ` · ${labels.noCommitment}`}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
@@ -228,7 +236,12 @@ export function CatalogPurchaseModal({
               <p className="text-sm font-semibold text-[var(--app-text)]">{selectedFormatted}</p>
             </div>
             <p className="mt-1 text-xs text-[var(--app-text-muted)]">
-              {selected?.interval === "year" ? labels.perYear : labels.perMonth} · {labels.taxExclusive}
+              {selected?.interval === "one_time"
+                ? `${labels.oneTime} · ${labels.perWebsite}`
+                : selected?.interval === "year"
+                  ? labels.perYear
+                  : labels.perMonth}{" "}
+              · {labels.taxExclusive}
             </p>
           </div>
 

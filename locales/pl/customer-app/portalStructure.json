@@ -7582,7 +7582,7 @@
       "usageDescription": "Zobacz przypisany plan Buddy Web i użycie odpowiedzi z Core. Ta strona nie rozpoczyna zakupu.",
       "siteScopeLabel": "Witryna",
       "siteScopeHint": "Liczby i skróty dotyczą wybranej witryny. Każda witryna ma własne FAQ i połączenie.",
-      "appearanceSiteWorkspaceNote": "Wygląd dotyczy obszaru Buddy Web. Motywy per witryna pozostają zablokowane do autoryzacji publikacji Design Pack."
+      "appearanceSiteWorkspaceNote": "Szkice wyglądu dotyczą wybranej witryny. Motywy premium dla odwiedzających odblokowuje Design Pack dla tej witryny po potwierdzonej płatności."
     },
     "foundationDashboard": {
       "eyebrow": "Przegląd",

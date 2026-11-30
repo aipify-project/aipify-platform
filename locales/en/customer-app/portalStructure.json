@@ -8567,7 +8567,7 @@
       "usageDescription": "See the assigned Buddy Web plan and answer usage from Core. This page does not start a purchase.",
       "siteScopeLabel": "Website",
       "siteScopeHint": "Figures and shortcuts follow the website you select. Each website keeps its own FAQ and connection.",
-      "appearanceSiteWorkspaceNote": "Appearance settings apply to your Buddy Web workspace. Per-website visitor themes stay gated until Design Pack publish is authorized."
+      "appearanceSiteWorkspaceNote": "Appearance drafts follow the selected website. Premium visitor themes unlock with Design Pack for that website after confirmed payment."
     },
     "foundationDashboard": {
       "eyebrow": "Overview",

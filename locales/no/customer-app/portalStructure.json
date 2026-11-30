@@ -8644,7 +8644,7 @@
       "usageDescription": "Se tildelt Kompis Web-plan og svarbruk fra Core. Denne siden starter ikke et kjøp.",
       "siteScopeLabel": "Nettsted",
       "siteScopeHint": "Tall og snarveier følger nettstedet du velger. Hvert nettsted har egen FAQ og tilkobling.",
-      "appearanceSiteWorkspaceNote": "Utseende gjelder Kompis Web-arbeidsområdet. Temaer per nettsted forblir sperret til Design Pack-publisering er godkjent."
+      "appearanceSiteWorkspaceNote": "Utseendeutkast følger valgt nettsted. Premium besøkstemaer låses opp med Design Pack for det nettstedet etter bekreftet betaling."
     },
     "foundationDashboard": {
       "eyebrow": "Oversikt",

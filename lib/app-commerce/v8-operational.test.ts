@@ -21,11 +21,12 @@ import { DESIGN_PACK_AGENT1_CONTRACT } from "@/lib/kompis-design-pack/agent1-con
 assert.equal(PLATFORM_PRODUCT_ADMIN_WRITES_ACTIVATED, false);
 assert.equal(SUBSCRIPTION_MUTATIONS_ACTIVATED, false);
 assert.equal(COMMERCIAL_EMAIL_TRANSPORT_ALLOWED, false);
-assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.priceApproved, false);
-assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.proposedAmountMinorNokExVat, null);
+assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.priceApproved, true);
+assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.approvedAmountMinorNokExVat, 24900);
+assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.stripeBindAllowed, false);
 assert.equal(isDesignPackForbiddenHardcodedPrice(24900), true);
 assert.equal(decideDesignPackAddonPublish().allowed, false);
-assert.equal(DESIGN_PACK_AGENT1_CONTRACT.openYesId, "YES_DESIGN_PACK_OWNER_PRICE");
+assert.equal(DESIGN_PACK_AGENT1_CONTRACT.openYesId, "YES_DESIGN_PACK_STRIPE_BIND");
 
 const draftOk = validatePlatformProductDraft({
   productKey: "sales_partner_commercial",

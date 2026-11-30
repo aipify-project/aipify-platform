@@ -54,6 +54,13 @@
     "productInfo": "Produktinfo",
     "salesPartnerBenefit1": "Egen registreringssida",
     "salesPartnerBenefit2": "Försäljningslänkar och statistik",
-    "salesPartnerBenefit3": "Provision och avräkning"
+    "salesPartnerBenefit3": "Provision och avräkning",
+    "designPackTitle": "Aipify Design Pack",
+    "designPackDescription": "Lås upp premiumteman för en webbplats. Engångsköp. Kräver aktiv Kompis Web.",
+    "designPackBenefit1": "Alla nuvarande och framtida premiumteman för den licensierade webbplatsen",
+    "designPackBenefit2": "Engångsbetalning — inget återkommande abonnemang",
+    "designPackBenefit3": "Standardteman ingår fortfarande med Kompis Web utan extra kostnad",
+    "oneTime": "Engångsköp",
+    "perWebsite": "Per webbplats"
   }
 }

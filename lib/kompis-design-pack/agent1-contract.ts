@@ -1,46 +1,64 @@
 /**
  * Agent 1 coordination — Design Pack commerce / license (Agent 2 does not own checkout).
- * Feature owner: CUSTOMER APP presentation · Agent 1: catalog price, Stripe, entitlement DTO.
+ * Owner policy YES fulfilled for price + per-site scope; Stripe create still gated.
  */
 
-import { DESIGN_PACK_PRODUCT, DESIGN_PACK_PRODUCT_KEY } from "./product";
+import {
+  DESIGN_PACK_OWNER_APPROVED_COMMERCIAL,
+  DESIGN_PACK_PRODUCT,
+  DESIGN_PACK_PRODUCT_KEY,
+} from "./product";
 import { KOMPIS_DESIGN_STUDIO_CAPABILITY_KEY } from "./themes";
 
-/** Exact handoff for Agent 1 — no price seed from Agent 2. */
+/** Exact handoff for Agent 1 after owner price + site-scope YES. */
 export const DESIGN_PACK_AGENT1_CONTRACT = {
   productKey: DESIGN_PACK_PRODUCT_KEY,
   capabilityKey: KOMPIS_DESIGN_STUDIO_CAPABILITY_KEY,
   surfaces: DESIGN_PACK_PRODUCT.products,
   catalogCategory: DESIGN_PACK_PRODUCT.catalogCategory,
   learnMoreHref: DESIGN_PACK_PRODUCT.learnMoreHref,
+  manageHref: DESIGN_PACK_PRODUCT.manageHref,
   purchaseCtaAllowed: DESIGN_PACK_PRODUCT.purchaseCtaAllowed,
   priceHardcoded: false,
-  proposedPriceNote: DESIGN_PACK_PRODUCT.proposedPriceNote,
+  ownerApproved: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL,
+  siteScope: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.siteScope,
   requiredFromAgent1: [
-    "Catalog product row for design_pack (no invented price)",
-    "Stripe price binding only after owner-approved amount",
-    "Entitlement DTO includes design_pack when paid",
-    "loadSubscriptionProductReads / APP catalog marks entitlementActive",
-    "purchaseCtaAllowed remains false until live checkout YES",
-    "Variant/interval/commission contracts via Agent 1 Core (not Agent 2 UI)",
-    "Confirm Design Pack site scope: workspace_all_sites vs per_site_license (owner decision required before purchase activation)",
+    "Catalog product row design_pack published in Product Center channel",
+    "One-time NOK variant 24900 minor ex VAT after YES_DESIGN_PACK_STRIPE_BIND",
+    "Stripe Price (one_time) bind — Agent 1 only; Agent 2 never creates",
+    "Checkout metadata includes installation_id / website scope",
+    "Verified payment → idempotent entitlement on that installation_id only",
+    "Entitlement DTO: entitledInstallIds[] for design_pack (not org-wide unlock)",
+    "loadSubscriptionProductReads / APP catalog marks per-site entitlementActive",
+    "Invoice + receipt visible in APP billing history for the paid event",
+    "purchaseCtaAllowed remains false until YES_DESIGN_PACK_CHECKOUT_LIVE",
+    "Depends on active kompis_web / website_kompis entitlement",
   ],
   forbiddenFromAgent2: [
     "Stripe price create",
-    "Hardcoded 249 NOK in UI",
-    "Manual license activation",
+    "Hardcoded 249 NOK / 24900 in customer UI price surfaces",
+    "Manual license activation / Production entitlement writes",
     "Checkout CTA while purchaseCtaAllowed=false",
-    "Seed design_pack Stripe price/product before YES_DESIGN_PACK_OWNER_PRICE",
-    "Invent site-scope policy without owner decision",
+    "Org-wide premium unlock from product key alone",
+    "Financial charge / test charge without YES_DESIGN_PACK_FINANCIAL_TEST",
   ],
-  /** Core policy not yet confirmed — do not activate purchase until decided. */
-  siteScopeDecisionRequired: {
-    openYesId: "YES_DESIGN_PACK_SITE_SCOPE",
-    options: ["workspace_all_sites", "per_site_license"] as const,
-    currentAppearanceDraftScope: "organization_workspace_settings_not_per_install",
-    note: "Appearance draft table is organization-scoped today; site selector is UX context only until per-site storage ships.",
+  openYesIds: {
+    stripeBind: "YES_DESIGN_PACK_STRIPE_BIND",
+    checkoutLive: "YES_DESIGN_PACK_CHECKOUT_LIVE",
+    adminTestGrant: "YES_DESIGN_PACK_ADMIN_TEST_GRANT",
+    financialTest: "YES_DESIGN_PACK_FINANCIAL_TEST",
   },
-  openYesId: "YES_DESIGN_PACK_OWNER_PRICE",
-  /** See lib/app-commerce/design-pack-addon-contract.ts */
+  /** Next gated YES after owner price/scope — Stripe bind. */
+  openYesId: "YES_DESIGN_PACK_STRIPE_BIND" as const,
+  fulfilledOwnerYesIds: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.openYesFulfilled,
+  /** Appearance draft/publish must become per-install before public bind. */
+  appearancePersistenceGap: {
+    currentDraftScope: "organization_workspace_settings",
+    requiredScope: "per_installation",
+    openYesId: "YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL",
+    candidatePath:
+      "docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql",
+  },
   addonContractPath: "lib/app-commerce/design-pack-addon-contract.ts",
+  agent3ContractPath: "lib/kompis-design-pack/agent3-email-contract.ts",
 } as const;

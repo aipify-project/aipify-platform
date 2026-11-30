@@ -2,11 +2,16 @@ export {
   DESIGN_PACK_PRODUCT_KEY,
   DESIGN_PACK_CAPABILITY_KEY,
   DESIGN_PACK_PRODUCT,
+  DESIGN_PACK_OWNER_APPROVED_COMMERCIAL,
   resolveDesignPackEntitlement,
   canUsePremiumDesignThemes,
   type DesignPackEntitlement,
 } from "./product";
 export { DESIGN_PACK_AGENT1_CONTRACT } from "./agent1-contract";
+export {
+  DESIGN_PACK_AGENT3_EMAIL_CONTRACT,
+  previewDesignPackAgent3Draft,
+} from "./agent3-email-contract";
 export {
   KOMPIS_DESIGN_PACK_PRODUCT_KEY,
   KOMPIS_DESIGN_STUDIO_CAPABILITY_KEY,

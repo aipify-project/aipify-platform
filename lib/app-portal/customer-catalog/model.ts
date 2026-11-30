@@ -34,9 +34,10 @@ const FAMILY_IDS = {
     "aipify_sales_partner",
     "sales_partner_commercial",
   ],
+  design_pack: ["design_pack", "design-pack", "aipify_design_pack"],
 } as const;
 
-export type CatalogInterval = "month" | "year";
+export type CatalogInterval = "month" | "year" | "one_time";
 
 export type CatalogProductState =
   | "active"
@@ -56,9 +57,9 @@ export type CatalogProduct = {
   id: string;
   categoryId: string;
   /** Locale title key. Null when the title comes from Platform text. */
-  titleKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | null;
+  titleKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | "designPack" | null;
   title: string | null;
-  descriptionKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | null;
+  descriptionKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | "designPack" | null;
   description: string | null;
   imagePath: string | null;
   state: CatalogProductState;
@@ -99,6 +100,11 @@ export type CustomerCatalogInput = {
   commerceCheckoutEnabled?: boolean;
   /** Authoritative workspace license for Lifetime presentation. */
   license?: WorkspaceLicenseRead | null;
+  /**
+   * Design Pack site licenses (Agent 1 DTO). Null/undefined = status unavailable.
+   * Empty array = known not entitled on any site.
+   */
+  designPackEntitledInstallIds?: readonly string[] | null;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -145,19 +151,32 @@ function publishedPrice(row: Record<string, unknown>, interval: CatalogInterval)
 
 function pricesFromRow(row: Record<string, unknown>): CatalogPrice[] {
   const prices: CatalogPrice[] = [];
-  const directInterval = row.interval === "year" || row.interval === "month" ? row.interval : null;
+  const directInterval =
+    row.interval === "year" || row.interval === "month" || row.interval === "one_time"
+      ? row.interval
+      : row.billing_kind === "one_time" || row.billingKind === "one_time"
+        ? "one_time"
+        : null;
   if (directInterval) {
     const price = publishedPrice(row, directInterval);
     if (price) prices.push(price);
   }
   const month = asRecord(row.monthly);
   const year = asRecord(row.annual);
+  const oneTime = asRecord(row.one_time) ?? asRecord(row.oneTime);
   if (month) {
     const price = publishedPrice({ ...month, price_status: month.price_status ?? row.price_status }, "month");
     if (price) prices.push(price);
   }
   if (year) {
     const price = publishedPrice({ ...year, price_status: year.price_status ?? row.price_status }, "year");
+    if (price) prices.push(price);
+  }
+  if (oneTime) {
+    const price = publishedPrice(
+      { ...oneTime, price_status: oneTime.price_status ?? row.price_status },
+      "one_time",
+    );
     if (price) prices.push(price);
   }
   const seen = new Set<string>();
@@ -228,6 +247,15 @@ function salesPartnerState(access: KompisProductAccessRead): CatalogProductState
   return "unknown";
 }
 
+function designPackState(input: CustomerCatalogInput): CatalogProductState {
+  const installs = input.designPackEntitledInstallIds;
+  if (installs === null || installs === undefined) return "unknown";
+  if (installs.length > 0) return "active";
+  // Known empty — not licensed yet (still requires active Web for purchase).
+  if (input.access.webKind === "no_module") return "not_licensed";
+  return "not_licensed";
+}
+
 function mergeOffer(
   product: CatalogProduct,
   row: Record<string, unknown>,
@@ -270,7 +298,8 @@ function dynamicProduct(
   if (
     matchesFamily(id, "website_kompis") ||
     matchesFamily(id, "kompis_bedrift") ||
-    matchesFamily(id, "sales_partner")
+    matchesFamily(id, "sales_partner") ||
+    matchesFamily(id, "design_pack")
   ) {
     return null;
   }
@@ -407,12 +436,59 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     }
   }
 
+  const designPackStateValue = designPackState(input);
+  const designPackOffer = offers.find((row) => {
+    const id = rowId(row);
+    return id ? matchesFamily(id, "design_pack") : false;
+  });
+  let designPack: CatalogProduct = {
+    id: "design_pack",
+    categoryId: resolveStoreCategoryId({
+      productKey: "design_pack",
+      category: designPackOffer?.category ?? "addons",
+    }),
+    titleKey: "designPack",
+    title: null,
+    descriptionKey: "designPack",
+    description: null,
+    imagePath:
+      safeImage(designPackOffer?.image_path ?? designPackOffer?.imagePath, "design_pack") ??
+      KNOWN_IMAGES.website_kompis ??
+      null,
+    state: designPackStateValue,
+    lifetime: false,
+    prices: [],
+    features: [],
+    dependsOnProductKeys: ["kompis_web"],
+    openHref:
+      designPackStateValue === "active" ? FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio : null,
+    checkoutEnabled: false,
+  };
+  if (designPackOffer) {
+    designPack = mergeOffer(designPack, designPackOffer, commerceCheckoutEnabled);
+    if (designPackStateValue === "active") {
+      designPack = {
+        ...designPack,
+        state: "active",
+        checkoutEnabled: false,
+        openHref: FOUNDATION_NAV_BINDINGS.kompisWebDesignStudio,
+      };
+    } else if (designPackStateValue === "unknown") {
+      designPack = { ...designPack, state: "unknown", checkoutEnabled: false };
+    } else {
+      designPack = { ...designPack, state: "not_licensed", checkoutEnabled: false };
+    }
+  }
+
   const dynamic = offers
     .map((row) => dynamicProduct(row, commerceCheckoutEnabled))
     .filter((product): product is CatalogProduct => Boolean(product))
-    .filter((product) => !matchesFamily(product.id, "sales_partner"));
+    .filter(
+      (product) =>
+        !matchesFamily(product.id, "sales_partner") && !matchesFamily(product.id, "design_pack"),
+    );
 
-  const products = [web, bedrift, salesPartner, ...dynamic];
+  const products = [web, bedrift, salesPartner, designPack, ...dynamic];
   const categoryIds = sortStoreCategoryIds(["all", ...products.map((product) => product.categoryId)]);
   const categories: CatalogCategory[] = categoryIds.map((id) => {
     const sample = products.find((product) => product.categoryId === id);

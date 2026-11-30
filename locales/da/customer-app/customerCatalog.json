@@ -54,6 +54,13 @@
     "productInfo": "Produktinfo",
     "salesPartnerBenefit1": "Egen registreringsside",
     "salesPartnerBenefit2": "Salgslinks og statistik",
-    "salesPartnerBenefit3": "Provision og afregning"
+    "salesPartnerBenefit3": "Provision og afregning",
+    "designPackTitle": "Aipify Design Pack",
+    "designPackDescription": "Lås premiumtemaer op for ét website. Engangskøb. Kræver aktiv Kompis Web.",
+    "designPackBenefit1": "Alle nuværende og fremtidige premiumtemaer til det licenserede website",
+    "designPackBenefit2": "Engangsbetaling — intet løbende abonnement",
+    "designPackBenefit3": "Standardtemaer forbliver inkluderet med Kompis Web uden ekstra omkostning",
+    "oneTime": "Engangskøb",
+    "perWebsite": "Pr. website"
   }
 }

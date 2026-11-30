@@ -57,6 +57,7 @@ export function resolveCatalogProductTitle(
   if (product.titleKey === "kompisWeb") return labels.kompisWebTitle;
   if (product.titleKey === "kompisBedrift") return labels.kompisBedriftTitle;
   if (product.titleKey === "salesPartner") return labels.salesPartnerTitle;
+  if (product.titleKey === "designPack") return labels.designPackTitle;
   return labels.otherCategory;
 }
 
@@ -70,7 +71,18 @@ export function resolveCatalogProductDescription(
   if (product.descriptionKey === "kompisWeb") return labels.kompisWebDescription;
   if (product.descriptionKey === "kompisBedrift") return labels.kompisBedriftDescription;
   if (product.descriptionKey === "salesPartner") return labels.salesPartnerDescription;
+  if (product.descriptionKey === "designPack") return labels.designPackDescription;
   return null;
+}
+
+function resolveCatalogProductBenefits(
+  product: CatalogProduct,
+  labels: CustomerCatalogLabels,
+): string[] {
+  if (product.features.length > 0) return product.features;
+  if (product.titleKey === "salesPartner") return labels.salesPartnerBenefits;
+  if (product.titleKey === "designPack") return labels.designPackBenefits;
+  return [];
 }
 
 export function CustomerProductCatalog({
@@ -173,12 +185,7 @@ export function CustomerProductCatalog({
           {products.map((product) => {
             const title = resolveCatalogProductTitle(product, labels);
             const description = resolveCatalogProductDescription(product, labels);
-            const benefits =
-              product.features.length > 0
-                ? product.features
-                : product.titleKey === "salesPartner"
-                  ? labels.salesPartnerBenefits
-                  : [];
+            const benefits = resolveCatalogProductBenefits(product, labels);
             return (
               <AppProductStoreCard
                 key={product.id}
@@ -204,13 +211,7 @@ export function CustomerProductCatalog({
           product={infoProduct}
           title={resolveCatalogProductTitle(infoProduct, labels)}
           description={resolveCatalogProductDescription(infoProduct, labels)}
-          benefits={
-            infoProduct.features.length > 0
-              ? infoProduct.features
-              : infoProduct.titleKey === "salesPartner"
-                ? labels.salesPartnerBenefits
-                : []
-          }
+          benefits={resolveCatalogProductBenefits(infoProduct, labels)}
           labels={{
             productInfo: labels.productInfo,
             closePurchase: labels.closePurchase,
