@@ -1,0 +1,40 @@
+AIPIFY_AGENT_3_SUPPORT_CORE_SQL_CORRECTION_V5 — RESULT
+2026-11-30 | helpers=0 | repo aipify-project/aipify-platform
+Branch: agent/support-core-sql-correction-v5-20261130
+Base: origin/main a4ce53358 (#725 LIVE preserved)
+
+STATUS
+CODE_READY: true (critical KPI policy + V5 docs/tests)
+INTEGRATION_READY: false (SQL not applied)
+LIVE: true for prior V4 UI (#725); V5 SQL not LIVE
+OPERATIONAL: false
+E2E_VERIFIED: false
+COMPLETE: false
+SQL_APPLY: NOT_APPLIED
+VISUAL_QA: VISUAL_QA_BLOCKED (auth)
+
+HOLD V4 SHA256: 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+V5 SQL SHA256: b620ffc271dd2c644ee851834e327bfb97e59b925e2581c2184c5c05dc9cff4c
+YES PACK: Staging-only — docs/platform/AIPIFY_AGENT_3_SUPPORT_CORE_SQL_CORRECTION_V5_YES_PACK.text
+
+MATRIX (V4 carry-forward + V5 SQL readiness)
+P01 Assign: CODE LIVE (error honesty) / SQL V5 corrects auth_user_id+FK — BLOCKED_ON_YES
+P02 Templates: CODE LIVE (greeting) — retain; locale SQL not in this pack
+P03-P05 Thread/status: CODE partial / SQL V5 mirror+transitions+timeline — BLOCKED_ON_YES
+P06-P08 Platform notify: SQL V5 operator notifications table+RPC — BLOCKED_ON_YES; email not_sent
+P09-P12 KPI: CODE V5 high≠critical / SQL V5 counts — BLOCKED_ON_YES for Core critical
+A01 Dialogs: CODE LIVE (#725)
+A02-A06 Notify locale overlay: CODE LIVE; Core locale SQL in V5 — BLOCKED_ON_YES
+A07-A12 Conversation/email/close: PARTIAL; email requires separate bounded YES
+V3 E1-E7 email: remain mandatory; no real sends this job
+
+LOCAL EVIDENCE
+- core-sql-correction-v5.contract.test.ts ok
+- support-center.test.ts ok
+- Preflight orphans=0 Staging+Production (read-only)
+
+OWNER NEXT
+1) Review V5 SQL + evidence
+2) Exact Staging YES phrase
+3) Staging synthetic E2E
+4) Separate Production YES later
