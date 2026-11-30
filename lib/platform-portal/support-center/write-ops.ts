@@ -143,6 +143,20 @@ function mapRpcError(message: string): SupportWriteResult {
   ) {
     return deny("invalid_transition", "Ugyldig status for denne saken.");
   }
+  // Platform admins are auth.users / platform_admins — not customer `users` rows.
+  if (
+    lower.includes("assigned_support_owner_id_fkey") ||
+    lower.includes("foreign key constraint") ||
+    lower.includes("violates foreign key")
+  ) {
+    return deny(
+      "validation",
+      "Tildeling feilet: plattformbruker kan ikke lagres som ansvarlig før Core-FK er oppdatert (auth.users).",
+    );
+  }
+  if (lower.includes("assignee_not_platform_admin") || lower.includes("assignee_not_allowed")) {
+    return deny("validation", "Kun plattformadministratorer kan tildeles denne saken.");
+  }
   if (lower.includes("invalid") || lower.includes("not found")) {
     return deny("validation", message);
   }

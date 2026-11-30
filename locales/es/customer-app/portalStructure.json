@@ -513,7 +513,7 @@
         "sendReply": "Enviar respuesta",
         "replyPlaceholder": "Escribe tu respuesta…",
         "replySending": "Enviando…",
-        "replySent": "Respuesta guardada en el portal.",
+        "replySent": "Tu respuesta se ha enviado a Atención al cliente.",
         "replyError": "No se pudo guardar la respuesta. El texto sigue aquí — inténtalo de nuevo.",
         "replyHint": "Tu respuesta se guarda en este caso de Aipify.",
         "closeCase": "Cerrar caso",
@@ -579,13 +579,14 @@
         "submit": "Enviar consulta",
         "cancel": "Cancelar",
         "submitError": "No se pudo guardar la consulta. La descripción sigue aquí — inténtalo de nuevo.",
-        "successTitle": "Consulta guardada.",
-        "successBody": "Your case is available in the inbox.",
-        "openCase": "Abrir el caso",
+        "successTitle": "Tu consulta ha sido enviada",
+        "successBody": "Atención al cliente ha recibido tu caso y hará seguimiento. Puedes seguir el caso en Atención al cliente.",
+        "openCase": "Ver caso",
         "validationTitle": "Añade un asunto antes de enviar.",
         "validationDescription": "Añade una descripción antes de enviar.",
         "profileChangeTitle": "Cambio de datos de cliente o empresa",
-        "profileChangeDescription": "Describa qué campos de cliente o empresa deben actualizarse (nombre, teléfono, dirección). No incluya contraseñas ni datos de pago."
+        "profileChangeDescription": "Describa qué campos de cliente o empresa deben actualizarse (nombre, teléfono, dirección). No incluya contraseñas ni datos de pago.",
+        "dismissSuccess": "Cerrar"
       },
       "requestCreated": "Solicitud de atención al cliente creada"
     },

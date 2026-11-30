@@ -1884,7 +1884,7 @@
         "sendReply": "Skicka svar",
         "replyPlaceholder": "Skriv ditt svar…",
         "replySending": "Skickar…",
-        "replySent": "Svaret sparades i portalen.",
+        "replySent": "Ditt svar har skickats till Kundservice.",
         "replyError": "Svaret kunde inte sparas. Texten finns kvar — försök igen.",
         "replyHint": "Ditt svar sparas i detta Aipify-ärende.",
         "closeCase": "Stäng ärende",
@@ -1950,13 +1950,14 @@
         "submit": "Skicka förfrågan",
         "cancel": "Avbryt",
         "submitError": "Förfrågan kunde inte sparas. Beskrivningen finns kvar — försök igen.",
-        "successTitle": "Förfrågan sparades.",
-        "successBody": "Ärendet finns i inkorgen.",
-        "openCase": "Öppna ärendet",
+        "successTitle": "Din förfrågan har skickats",
+        "successBody": "Kundservice har mottagit ditt ärende och följer upp det. Du kan följa ärendet under Kundservice.",
+        "openCase": "Visa ärendet",
         "validationTitle": "Lägg till ett ämne innan du skickar.",
         "validationDescription": "Lägg till en beskrivning innan du skickar.",
         "profileChangeTitle": "Ändring av kund- eller företagsuppgifter",
-        "profileChangeDescription": "Beskriv vilka kund- eller företagsfält som ska uppdateras (namn, telefon, adress). Inkludera inte lösenord eller betalningsuppgifter."
+        "profileChangeDescription": "Beskriv vilka kund- eller företagsfält som ska uppdateras (namn, telefon, adress). Inkludera inte lösenord eller betalningsuppgifter.",
+        "dismissSuccess": "Stäng"
       },
       "requestCreated": "Kundserviceärende skapat"
     },

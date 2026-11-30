@@ -9349,6 +9349,7 @@
         "internal_note": "Внутрішня нотатка",
         "reply_draft": "Чернетка відповіді",
         "reply": "Відповідь надіслано",
+        "customer_message": "Повідомлення клієнта",
         "event": "Оновлення"
       },
       "deliveryLabels": {

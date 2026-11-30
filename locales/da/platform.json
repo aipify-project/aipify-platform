@@ -8827,6 +8827,7 @@
         "internal_note": "Intern note",
         "reply_draft": "Svarudkast",
         "reply": "Svar sendt",
+        "customer_message": "Kundebesked",
         "event": "Opdatering"
       },
       "deliveryLabels": {

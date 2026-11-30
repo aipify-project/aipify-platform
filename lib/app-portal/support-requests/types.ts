@@ -212,6 +212,8 @@ export type SupportRequestsLabels = {
     successTitle: string;
     successBody: string;
     openCase: string;
+    /** Accessible dismiss for the success dialog. */
+    dismissSuccess: string;
     validationTitle: string;
     validationDescription: string;
     /** Prefill when opened from APP «Be om endring». */

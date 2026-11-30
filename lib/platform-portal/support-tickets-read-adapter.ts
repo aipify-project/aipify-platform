@@ -164,6 +164,8 @@ export type PlatformSupportTicketsCountsOk = {
     resolved_or_closed: number;
     waiting_for_aipify: number | null;
     needs_attention: number | null;
+    critical: number | null;
+    in_progress: number | null;
   };
 };
 
@@ -601,6 +603,8 @@ export async function getPlatformSupportTicketCounts(
       resolved_or_closed: resolved,
       waiting_for_aipify: asProvenCount(counts.waiting_for_aipify),
       needs_attention: asProvenCount(counts.needs_attention),
+      critical: asProvenCount(counts.critical),
+      in_progress: asProvenCount(counts.in_progress),
     },
   };
 }

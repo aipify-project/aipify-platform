@@ -1,0 +1,40 @@
+AIPIFY_AGENT_3_SUPPORT_LIVE_E2E_CLOSURE_V4 — YES PACK (PREPARED ONLY — DO NOT APPLY WITHOUT EXACT OWNER YES)
+
+Job: AIPIFY_AGENT_3_SUPPORT_LIVE_E2E_CLOSURE_V4
+Helpers: 0
+Ordinary code path: independent of this pack (merge when checks green).
+SQL / Core: blocked until exact YES naming file + full SHA256 + environment.
+
+ORDER (dependency)
+1) Staging auedugihkduoaikfusqe
+2) Production qbcqoixhrvhnuwphefvw (only after Staging proof)
+
+FILE
+path: docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+sha256: 7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+action: apply via approved Core SQL path (Management API / supabase:sql:apply)
+side_effects: DDL+RPC replace only; no email send; no Stripe; no auth/MFA; no seed of real tickets
+
+COVERS
+P01 Assign-to-me: FK assigned_support_owner_id users(id) → auth.users(id); assign RPC validates platform_admins
+P03–P05 Shared thread/status: reply_app_portal_support_request mirrors into platform_support_ticket_messages + broadens waiting_for_aipify; get_platform_app_portal_support_request unions APP customer_visible messages + opening description
+P09 Counts: critical + in_progress on get_platform_app_portal_support_request_counts
+A02 Core notify locale: platform_support_send_public_reply titles/bodies from users.preferred_locale (UI overlay also ships in ordinary code)
+
+NOT IN THIS PACK
+- Real email send either direction (requires separate bounded YES after transport)
+- Platform admin in-app bell/sound wiring for new tickets if Presence tenant for platform_admins is missing (code+contract continue; document if absent)
+- Mutation of LIVE owner ticket C28E10B3 (forbidden)
+
+OWNER APPROVAL PHRASE (copy exact)
+YES_APPLY_SUPPORT_LIVE_E2E_CLOSURE_V4_CORE_FIX
+  file=docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+  sha256=7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+  env=staging:auedugihkduoaikfusqe
+THEN after Staging proof:
+YES_APPLY_SUPPORT_LIVE_E2E_CLOSURE_V4_CORE_FIX
+  file=docs/platform/sql-candidates/platform_support_live_e2e_closure_v4_core_fix.sql
+  sha256=7d0804d4f81580c9c5a145bd17cb1ca3d284ad74da91cbbaae6167138742e6ad
+  env=production:qbcqoixhrvhnuwphefvw
+
+STATUS: PREPARED — awaiting owner YES

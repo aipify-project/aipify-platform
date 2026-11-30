@@ -28,6 +28,7 @@ import {
   removeNotificationFromActiveList,
   type NotificationInboxFilter,
 } from "@/lib/app/notifications/inbox";
+import { presentSupportNotificationCopy } from "@/lib/app/notifications/support-notification-copy";
 import type { PresenceNotification } from "@/lib/presence/notification-state";
 import type { PresenceNotificationLevel } from "@/lib/presence/notifications";
 import { useOptionalUnifiedNotificationFeed } from "@/components/presence/UnifiedNotificationFeedProvider";
@@ -334,6 +335,12 @@ export function NotificationInboxPanel({ labels, locale }: NotificationInboxPane
               ? notification.action_href
               : null;
             const isPending = pendingIds.has(notification.id);
+            const copy = presentSupportNotificationCopy({
+              eventType: notification.event_type,
+              locale,
+              fallbackTitle: notification.title,
+              fallbackBody: notification.body,
+            });
 
             return (
               <li key={notification.id} className="px-4 py-4 sm:px-5">
@@ -351,9 +358,9 @@ export function NotificationInboxPanel({ labels, locale }: NotificationInboxPane
                         {formatNotificationTimestamp(notification.created_at, locale)}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm font-semibold text-aipify-text">{notification.title}</p>
-                    {notification.body ? (
-                      <p className="mt-1 text-sm text-aipify-text-secondary">{notification.body}</p>
+                    <p className="mt-2 text-sm font-semibold text-aipify-text">{copy.title}</p>
+                    {copy.body ? (
+                      <p className="mt-1 text-sm text-aipify-text-secondary">{copy.body}</p>
                     ) : null}
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-aipify-text-muted">
                       <span>{labels.categoryLabel}</span>

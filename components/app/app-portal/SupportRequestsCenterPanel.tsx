@@ -239,11 +239,7 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       setFormTitle("");
       setFormDescription("");
       setFormProduct("");
-      if (id) {
-        window.location.href = `/app/support/requests/${id}`;
-        return;
-      }
-      setMode("inbox");
+      // Keep create mode so the success dialog can show reference + next actions.
       void load();
       return;
     }
@@ -448,12 +444,43 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
         </section>
 
         {createdId ? (
-          <p className="text-sm text-emerald-700">
-            {labels.form.successTitle}{" "}
-            <Link href={`/app/support/requests/${createdId}`} className="font-medium underline">
-              {labels.form.openCase}
-            </Link>
-          </p>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="support-create-success-title"
+            className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-4 sm:items-center"
+          >
+            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
+              <h2
+                id="support-create-success-title"
+                className="text-lg font-semibold text-slate-900"
+              >
+                {labels.form.successTitle}
+              </h2>
+              <p className="mt-2 text-sm text-slate-600">{labels.form.successBody}</p>
+              <p className="mt-3 text-sm font-medium text-slate-800">
+                {labels.reference}: {createdId.slice(0, 8).toUpperCase()}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <Link
+                  href={`/app/support/requests/${createdId}`}
+                  className="inline-flex items-center rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-700"
+                >
+                  {labels.form.openCase}
+                </Link>
+                <button
+                  type="button"
+                  className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  onClick={() => {
+                    setCreatedId(null);
+                    setMode("inbox");
+                  }}
+                >
+                  {labels.form.dismissSuccess}
+                </button>
+              </div>
+            </div>
+          </div>
         ) : null}
       </div>
     );

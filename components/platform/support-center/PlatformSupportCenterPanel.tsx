@@ -325,8 +325,23 @@ export default function PlatformSupportCenterPanel({
       };
       let counts: SupportTicketCounts | null = null;
       if (countsRes.ok) {
-        const countsJson = (await countsRes.json()) as { counts?: SupportTicketCounts };
-        counts = countsJson.counts ?? null;
+        const countsJson = (await countsRes.json()) as {
+          counts?: SupportTicketCounts & {
+            critical?: number | null;
+            in_progress?: number | null;
+          };
+        };
+        const raw = countsJson.counts ?? null;
+        counts = raw
+          ? {
+              total: raw.total,
+              open: raw.open,
+              waiting: raw.waiting,
+              resolved_or_closed: raw.resolved_or_closed,
+              critical: typeof raw.critical === "number" ? raw.critical : null,
+              in_progress: typeof raw.in_progress === "number" ? raw.in_progress : null,
+            }
+          : null;
       }
       if (requestId !== requestRef.current) return;
       setLoad({
@@ -638,7 +653,16 @@ export default function PlatformSupportCenterPanel({
   }
 
   function assignToMe() {
-    if (!viewerUserId) return;
+    if (!viewerUserId) {
+      setFeedback({
+        scope: "assign",
+        flash: {
+          tone: "error",
+          text: labels.detail.writeErrors.unauthorized,
+        },
+      });
+      return;
+    }
     void runWrite(
       "assign",
       { action: "assign", assigneeUserId: viewerUserId },
@@ -664,12 +688,15 @@ export default function PlatformSupportCenterPanel({
     if (replyDraft.trim() && !window.confirm(labels.templates.confirmOverwriteDraft)) {
       return;
     }
+    const customerName =
+      (selectedTicket?.company_name && selectedTicket.company_name.trim()) ||
+      "";
     const rendered = renderSupportTemplateBody(
       template.body,
       {
-        customer_name: "",
+        customer_name: customerName,
         ticket_number: ticketReference(selectedId),
-        product_name: "",
+        product_name: selectedTicket?.related_module?.trim() || "",
         agent_name:
           signatureStored.signature.agentName || signatureStored.signature.displayName,
       },

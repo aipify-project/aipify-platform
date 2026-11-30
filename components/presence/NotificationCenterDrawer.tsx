@@ -8,6 +8,7 @@ import { formatUnreadSummary, selectDrawerNotificationPreview, type UnifiedNotif
 import { isNotificationUnread } from "@/lib/presence/unified-notification-feed";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { NotificationCenterSoundToggle } from "@/components/presence/NotificationCenterSoundToggle";
+import { presentSupportNotificationCopy } from "@/lib/app/notifications/support-notification-copy";
 
 const LEVEL_STYLES: Record<PresenceNotificationLevel, string> = {
   informational: "bg-gray-100 text-gray-700",
@@ -56,6 +57,16 @@ export function NotificationCenterList({
     <ul className={compact ? "divide-y divide-gray-100" : "divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white shadow-sm"}>
       {notifications.map((notification) => {
         const unread = isNotificationUnread(notification);
+        const locale =
+          typeof document !== "undefined"
+            ? document.documentElement.lang || "en"
+            : "en";
+        const copy = presentSupportNotificationCopy({
+          eventType: notification.event_type,
+          locale,
+          fallbackTitle: notification.title,
+          fallbackBody: notification.body,
+        });
         return (
           <li key={notification.id} className={compact ? "px-5 py-4" : "px-6 py-4"}>
             <div className="flex items-start justify-between gap-3">
@@ -74,9 +85,9 @@ export function NotificationCenterList({
                     label={unread ? labels.readStatusUnread : labels.readStatusRead}
                   />
                 </div>
-                <p className="mt-2 text-base font-medium text-gray-900">{notification.title}</p>
-                {notification.body ? (
-                  <p className="mt-1 text-sm text-gray-600">{notification.body}</p>
+                <p className="mt-2 text-base font-medium text-gray-900">{copy.title}</p>
+                {copy.body ? (
+                  <p className="mt-1 text-sm text-gray-600">{copy.body}</p>
                 ) : null}
               </div>
             </div>
