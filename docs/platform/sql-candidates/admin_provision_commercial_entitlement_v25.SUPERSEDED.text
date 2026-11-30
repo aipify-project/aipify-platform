@@ -1,0 +1,9 @@
+SUPERSEDED — DO NOT APPLY — DO NOT APPROVE under any YES token
+File: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql
+SHA256: 9f944e75178a482246ecad441a0987e6e9c497c4e6a5281c97b3d583dac420d0
+Note: older pack also referenced pre-design_pack SHA 3091d0c9a6… (also revoked).
+Superseded by: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql
+Secure SHA256: 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc
+Source lineage: PR #706 feat/commercial-v25-sql-security-finalization
+REVOKED tokens: YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+               YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE (when bound to obsolete SHA)
