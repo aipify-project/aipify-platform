@@ -82,20 +82,23 @@ export const resolveCommercialPanelAccess = cache(
         commercialOrgId = tenant.organizationId;
         const commercial = await readTenantCommercialLicenseForOwner(tenant.organizationId);
         commercialReady = commercial.ready;
-        commercialMayOperate = commercial.ready && commercial.mayOperate;
-        commercialNotOperational = commercial.ready && !commercial.mayOperate;
-        if (commercialMayOperate) {
-          programId = commercial.snapshot.program.programId;
-          maxActiveSellers = commercial.snapshot.maxActiveSellers;
-          licenseLevelKey = commercial.snapshot.licenseLevelKey;
+        if (commercial.ready && commercial.mayOperate) {
+          commercialMayOperate = true;
+          const snapshot = commercial.snapshot;
+          const resolvedProgramId = snapshot.program.programId;
+          programId = resolvedProgramId;
+          maxActiveSellers = snapshot.maxActiveSellers;
+          licenseLevelKey = snapshot.licenseLevelKey;
           const membership = await readTenantCommercialMembershipSummary({
             organizationId: tenant.organizationId,
-            programId,
-            snapshotActiveMembershipCount: commercial.snapshot.activeSellerCount,
-            maxActiveSellers: commercial.snapshot.maxActiveSellers,
+            programId: resolvedProgramId,
+            snapshotActiveMembershipCount: snapshot.activeSellerCount,
+            maxActiveSellers: snapshot.maxActiveSellers,
           });
           activeSellerCount = membership?.activeSellerCount ?? 0;
           pendingInvitationCount = membership?.pendingInvitationCount ?? 0;
+        } else if (commercial.ready && !commercial.mayOperate) {
+          commercialNotOperational = true;
         }
       }
 
