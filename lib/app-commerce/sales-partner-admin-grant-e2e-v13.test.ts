@@ -12,7 +12,11 @@ assert.equal(SP_ADMIN_GRANT_E2E_V13.starterRequirement.maxActiveSellers, 10);
 assert.equal(SP_ADMIN_GRANT_E2E_V13.starterRequirement.priceAmountMajorNokExVat, 499);
 assert.equal(SP_ADMIN_GRANT_E2E_V13.idempotencyKey, "sp-admin-grant-e2e-v6-0101");
 
-const plan = prepareSalesPartnerAdminGrantE2eV13();
+const prepared = prepareSalesPartnerAdminGrantE2eV13();
+if ("ok" in prepared) {
+  throw new Error(prepared.error);
+}
+const plan = prepared;
 assert.equal(plan.mode, "prepare");
 assert.equal(plan.dryRun, true);
 assert.equal(plan.executeEnabled, false);

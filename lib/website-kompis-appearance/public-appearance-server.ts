@@ -19,7 +19,15 @@ import { toPublicAppearanceThemeDto, type PublicAppearanceThemeDtoV1 } from "./p
 
 export type PublicAppearanceFetchResult =
   | { ok: true; kind: PublishedAppearanceThemeRead["kind"]; dto: PublicAppearanceThemeDtoV1 }
-  | { ok: false; reason: "not_available" | "install_not_found" | "domain_not_bound" | "unavailable" };
+  | {
+      ok: false;
+      reason:
+        | "not_available"
+        | "not_activated"
+        | "install_not_found"
+        | "domain_not_bound"
+        | "unavailable";
+    };
 
 /**
  * Trust install+domain, then read allowlisted public theme DTO from Core.
