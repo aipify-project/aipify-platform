@@ -7,6 +7,7 @@ import { formatPlatformDateTimeFull } from "@/lib/platform-presentation-quality"
 import {
   nextStatusOptions,
   SUPPORT_STATUS_TRANSITIONS,
+  supportTemplateOptionValue,
   ticketReference,
   type SupportTimelineEntry,
 } from "@/lib/platform-portal/support-center";
@@ -43,7 +44,7 @@ type Props = {
   ticket: PlatformSupportTicketsListItem;
   detail: SupportDetailState;
   viewerUserId: string | null;
-  templates: Array<{ id: string; name: string }>;
+  templates: Array<{ id: string; name: string; locale: string }>;
   selectedTemplateId: string;
   replyDraft: string;
   noteDraft: string;
@@ -275,8 +276,11 @@ export default function SupportTicketDetail(props: Props) {
             >
               <option value="">—</option>
               {props.templates.map((tpl) => (
-                <option key={tpl.id} value={tpl.id}>
-                  {tpl.name}
+                <option
+                  key={supportTemplateOptionValue(tpl.id, tpl.locale)}
+                  value={supportTemplateOptionValue(tpl.id, tpl.locale)}
+                >
+                  {`${tpl.name} · ${props.labels.templates.localeLabels[tpl.locale] ?? tpl.locale}`}
                 </option>
               ))}
             </select>

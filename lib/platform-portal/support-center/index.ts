@@ -10,6 +10,7 @@ export * from "./template-store";
 export * from "./signature-store";
 export * from "./ticket-view";
 export * from "./normalize-template-key";
+export * from "./template-locale-selection";
 export * from "./persist-ops";
 export * from "./email-notify-contract";
 export * from "./guest-reply-token";

@@ -1,0 +1,53 @@
+AIPIFY_AGENT_3 — V11 REMAINING YES PACK
+PREPARED ONLY. None of these tokens are authorized by the V11 work order.
+No Production SQL. No email. No new auth users. No C28E10B3.
+
+1. PARTNER INTAKE FIXTURE
+  file=docs/platform/sql-candidates/support_partner_intake_fixture_v1.sql
+  SHA256: da2356bfa4a4c9d025caa9f2f7da18bab2c84571634674f8eb98b751935274c9
+  actor=16649acd-2e18-49b8-965d-1cb10c54f6a3
+  path=growth_partner
+  current status=terminated on the existing synthetic csp_partner_profiles row
+  effect=that one row terminated → active
+  cleanup=set the same row back to terminated; delete only later v11_e2e partner tickets
+  merchant Sales Partner is not this RPC
+
+YES_STAGING_PARTNER_SUPPORT_INTAKE_FIXTURE
+  file=docs/platform/sql-candidates/support_partner_intake_fixture_v1.sql
+  sha256=da2356bfa4a4c9d025caa9f2f7da18bab2c84571634674f8eb98b751935274c9
+  actor=16649acd-2e18-49b8-965d-1cb10c54f6a3
+  path=growth_partner
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+
+2. TEMPLATE LOCALE DATA
+  Do not apply support_template_locale_correction_v1.sql.
+  file=docs/platform/sql-candidates/support_template_locale_correction_v2.sql
+  SHA256: 990e9774f098c58dcb1cb4b138728d0f1f1b1a7b0f1737b1fc0ea54f33ad91bd
+  Production help_with_logging_in: en v1 active English; no v1 inactive English;
+  no v2 active English. Statement archives only that active no row. No delete.
+  No translation. Staging no row is already inactive, so the same statement matches 0 rows.
+  Name the environment in the YES. Recommended first environment is Production.
+
+YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V2
+  file=docs/platform/sql-candidates/support_template_locale_correction_v2.sql
+  sha256=990e9774f098c58dcb1cb4b138728d0f1f1b1a7b0f1737b1fc0ea54f33ad91bd
+  env=<staging:auedugihkduoaikfusqe|production:qbcqoixhrvhnuwphefvw>
+  production_sql=only when env names production
+
+3. BOUNDED EMAIL
+  Existing pack docs/platform/AIPIFY_AGENT_3_SUPPORT_V8_BOUNDED_EMAIL_TRANSPORT_YES_PACK.text
+  remains unapproved. Recipients, event, from, and reply-to are still owner-named.
+  No Academy or exam template. support@aipify.ai is not a public address.
+
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named exact addresses>
+  event=<support_public_reply|sales_partner.message_received>
+  from=<verified sender>
+  reply_to=<verified reply-to>
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  max_attempts=1
+
+4. PRODUCTION V8+V9+V11
+  Not prepared. Staging public reply is still unproven. V10 will not be applied.

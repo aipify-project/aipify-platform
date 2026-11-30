@@ -1,0 +1,58 @@
+AIPIFY_AGENT_3_SUPPORT_V10_FINAL_STAGING_AND_COMMUNICATION_CLOSURE_V11 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO
+- aipify-project/aipify-platform
+- origin/main 9b41e7708 includes #743 17c9166c98
+- branch agent/support-v10-final-closure-v11
+
+STATUS
+- SQL_APPLIED V8 Staging = true (prior)
+- SQL_APPLIED V9 Staging = true (prior) SHA 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+- SQL_APPLIED V10 = false. Exact SHA matched and was refused.
+- SQL_PREPARED V11 = true. NOT APPLIED.
+  SHA ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+- SQL_APPLIED Production = false
+- VISUAL_QA = BLOCKED
+- E2E = PARTIAL. Full S1-S7 retest waits for V11 apply.
+
+V10 REFUSAL
+- Signature table columns match on both environments. Staging has zero signature rows.
+- Production function returns source, id, logo_url, and is_active, and masks unexpected
+  errors as platform access denied. V10 does not.
+- Staging users has no locale column. organizations.default_language and
+  customers.language exist. Canonical app chain uses preferred_locale, then
+  organization default language, then en. V11 follows that chain and does not add a column.
+- Production users.preferred_locale exists, so the same function reads it there.
+
+TEMPLATES
+- Default template list on current main is active-only. Archived remains a separate filter.
+- Composer options were keyed only by template id, so two locales collapsed.
+  Ordinary code now selects key plus locale. Archived rows are not offered.
+  Missing recipient locale falls back to English, then any other active locale.
+- help_with_logging_in was not rewritten.
+  Production: en v1 active English; no v1 inactive English; no v2 active English.
+  Staging: en v2 active English; no v1 inactive English.
+- support_template_locale_correction_v1.sql was not applied.
+- Correction v2 is prepared: SHA 990e9774f098c58dcb1cb4b138728d0f1f1b1a7b0f1737b1fc0ea54f33ad91bd
+
+PARTNER
+- Intake calls _psacv3_require_partner_id().
+- Synthetic actor 16649acd-2e18-49b8-965d-1cb10c54f6a3 already has one csp_partner_profiles
+  row with status terminated. That status is outside approved/active/certified/in_academy.
+- Fixture candidate updates only that row to active. SHA da2356bfa4a4c9d025caa9f2f7da18bab2c84571634674f8eb98b751935274c9
+- Not applied. S7e_partner_intake stays FAIL.
+
+COMMUNICATION
+- AIPIFY_SHARED_MARKETING_CHANNELS_AND_SELLER_EXPERIENCE_ADDENDUM_V1.text was not in Downloads.
+- Campaign publish currently writes an audit event. No new publication notification
+  writer was added, and no email was sent.
+- Bounded email YES remains prepared and unapproved.
+- support@aipify.ai was not added to a public surface.
+
+NEXT
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V11_STAGING_AND_PUBLIC_REPLY_RETEST
+  sha256=ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+
+COMPLETE=false
+END.
