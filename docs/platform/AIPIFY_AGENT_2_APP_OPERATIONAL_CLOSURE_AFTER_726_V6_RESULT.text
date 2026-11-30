@@ -6,7 +6,13 @@ PREFLIGHT
 - Repo: aipify-project/aipify-platform
 - Branch: agent/app-operational-closure-after-726-v6
 - Base: origin/main includes #726 a18ea5526 + #728 SP addendum + #731 RESULT docs
-- COMPLETE: NO
+- PR: https://github.com/aipify-project/aipify-platform/pull/732 MERGED
+- MERGE: ee823b73c66cfb9fe514b820d8c3bd042c70b079
+- FEATURE HEAD: 988c01feed719c9f8203d16595f77c10bca7443a
+- LIVE: YES both Production READY + aliases
+  - aipify-platform: dpl_CNEW9Nt5KJtnwZqVVY4aLTuSumte → app.aipify.ai
+  - aipify-platform-iz5z: dpl_DPkRcoauUPV7dX5T97qXDBkuKUV3 → aipify.ai / www.aipify.ai
+- COMPLETE: NO (VISUAL_QA_BLOCKED / E2E_BLOCKED; writers + Design Pack SQL PREPARED_ONLY)
 
 CODE vs OPERATIONAL
 - CODE_LIVE items below merge when Preview/Production gates green.
