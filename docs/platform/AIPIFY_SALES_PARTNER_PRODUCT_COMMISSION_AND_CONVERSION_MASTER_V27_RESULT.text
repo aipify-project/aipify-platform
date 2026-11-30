@@ -6,10 +6,12 @@ delegated agents active = 0
 Repository: aipify-project/aipify-platform
 Branch: agent4/sp-product-commission-conversion-v27
 Worktree: wt-agent4-sp-rebuild-20261130
-Baseline origin/main at start: 0c5e9c925 (#698 commercial V23)
+HEAD: 6ed58bd2e
+PR: https://github.com/aipify-project/aipify-platform/pull/702
+Baseline origin/main at branch tip: rebased before push
 #689 7c05f8052 ancestor of main: yes
 #695 d1487d9b1 ancestor of main: yes
-V26 PR #700: still OPEN at RESULT time (not assumed applied)
+V26 PR #700: not assumed applied
 Instruction grants NO protected YES.
 
 ────────────────────────────────────────
@@ -17,12 +19,14 @@ STATUS LABELS
 ────────────────────────────────────────
 CODE_READY: YES (ordinary APP/lib/i18n/candidate SQL — fail-closed writers)
 INTEGRATION_READY: PARTIAL (contracts + adapters prepared; providers not live)
-MERGED: pending PR
+MERGED: pending PR #702
 LIVE: pending ordinary merge/deploy when green
 OPERATIONAL: NO (Core product register / conversion credit not applied)
 E2E_VERIFIED: NO
 E2E_BLOCKED: YES — no owner browser session; Core tables absent; flags OFF
 COMPLETE: NO
+helper agents created = 0
+delegated agents active = 0
 
 ────────────────────────────────────────
 WHAT CHANGED (independent implementation)
