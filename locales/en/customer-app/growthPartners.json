@@ -790,7 +790,15 @@
       "sendBlocked": "Sending opens when seller messaging is authorized for your organization.",
       "recorded": "Message recorded. Delivery status stays honest until email or push is authorized.",
       "noRecipients": "Invite and activate a seller before sending a program message.",
-      "selectRecipient": "Select a seller"
+      "selectRecipient": "Select a seller",
+      "inboxLabel": "Inbox",
+      "sentLabel": "Sent",
+      "archiveLabel": "Archive",
+      "markReadLabel": "Mark read",
+      "restoreLabel": "Restore",
+      "deliveryRecorded": "Recorded",
+      "deliveryDelivered": "Delivered",
+      "deliveryRead": "Read"
     },
     "marketing": {
       "title": "Marketing",

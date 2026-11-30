@@ -30,7 +30,9 @@ export type SalesPartnerEmailTemplateStatus =
   | "optional_when_flow_exists"
   | "depends_agent1_billing"
   | "depends_agent3_messaging"
-  | "capacity_contract_only";
+  | "capacity_contract_only"
+  /** Academy/exam events — not part of merchant Sales Partner program unless Academy contract exists. */
+  | "unsupported_without_academy_contract";
 
 export type SalesPartnerEmailTemplateDefinition = {
   key: string;
@@ -117,7 +119,7 @@ export const SALES_PARTNER_EMAIL_TEMPLATES: SalesPartnerEmailTemplateDefinition[
     key: "academy_completed",
     audience: "seller",
     category: "academy",
-    status: "optional_when_flow_exists",
+    status: "unsupported_without_academy_contract",
     coreEventHint: "sales_partner.academy_completed",
     required: false,
     editableFields: ["subject", "intro", "cta_label"],
@@ -400,6 +402,17 @@ export function getSalesPartnerEmailTemplate(
   key: string,
 ): SalesPartnerEmailTemplateDefinition | null {
   return SALES_PARTNER_EMAIL_TEMPLATES.find((t) => t.key === key) ?? null;
+}
+
+/** Merchant Sales Partner programs: exclude Academy/exam events without Academy contract. */
+export function isMerchantProgramEmailTemplate(
+  template: SalesPartnerEmailTemplateDefinition,
+): boolean {
+  return template.status !== "unsupported_without_academy_contract";
+}
+
+export function listMerchantProgramEmailTemplates(): SalesPartnerEmailTemplateDefinition[] {
+  return SALES_PARTNER_EMAIL_TEMPLATES.filter(isMerchantProgramEmailTemplate);
 }
 
 function escapeHtml(value: string): string {

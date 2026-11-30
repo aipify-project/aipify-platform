@@ -9,12 +9,17 @@ import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 
+type MessageFolder = "inbox" | "sent" | "archive";
+
 type MessageRow = {
   id?: string;
   subject?: string;
   preview?: string;
+  body?: string;
   created_at?: string;
   delivery_state?: string;
+  delivery_status?: string;
+  read_at?: string | null;
 };
 
 type SellerOption = {
@@ -47,6 +52,7 @@ export function SalesPartnerCommercialMessagesPanel({
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [folder, setFolder] = useState<MessageFolder>("inbox");
 
   useEffect(() => {
     let cancelled = false;
@@ -56,10 +62,11 @@ export function SalesPartnerCommercialMessagesPanel({
         setMessages([]);
         return;
       }
+      setLoading(true);
       try {
         const [msgRes, sellerRes] = await Promise.all([
           fetch(
-            `/api/app/sales-partner/messages?program_id=${encodeURIComponent(programId)}&folder=inbox`,
+            `/api/app/sales-partner/messages?program_id=${encodeURIComponent(programId)}&folder=${encodeURIComponent(folder)}`,
             { credentials: "same-origin" },
           ),
           fetch(`/api/app/sales-partner/sellers?tab=active`, {
@@ -81,6 +88,7 @@ export function SalesPartnerCommercialMessagesPanel({
           setError(labels.opsEmptyWaitingCore);
           setMessages([]);
         } else {
+          setError(null);
           setMessages(Array.isArray(data.messages) ? data.messages : []);
         }
         setSellers(
@@ -100,7 +108,44 @@ export function SalesPartnerCommercialMessagesPanel({
     return () => {
       cancelled = true;
     };
-  }, [licenseActive, programId, labels.opsEmptyWaitingCore, labels.retry]);
+  }, [licenseActive, programId, folder, labels.opsEmptyWaitingCore, labels.retry]);
+
+  async function markRead(messageId: string) {
+    if (!programId || !messageId) return;
+    await fetch(`/api/app/sales-partner/messages`, {
+      method: "PATCH",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "mark_read",
+        message_id: messageId,
+      }),
+    }).catch(() => null);
+    setMessages((prev) =>
+      prev
+        ? prev.map((m) =>
+            m.id === messageId
+              ? { ...m, read_at: m.read_at ?? new Date().toISOString(), delivery_status: "read" }
+              : m,
+          )
+        : prev,
+    );
+  }
+
+  async function moveFolder(messageId: string, next: "archive" | "inbox") {
+    if (!programId || !messageId) return;
+    await fetch(`/api/app/sales-partner/messages`, {
+      method: "PATCH",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: next === "inbox" ? "restore" : "set_folder",
+        message_ids: [messageId],
+        folder: next,
+      }),
+    }).catch(() => null);
+    setMessages((prev) => (prev ? prev.filter((m) => m.id !== messageId) : prev));
+  }
 
   async function onSend(e: React.FormEvent) {
     e.preventDefault();
@@ -253,6 +298,29 @@ export function SalesPartnerCommercialMessagesPanel({
         </form>
       ) : null}
 
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={labels.opsSurfaces.messages}>
+        {(["inbox", "sent", "archive"] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={folder === id}
+            onClick={() => setFolder(id)}
+            className={`rounded-[10px] border px-3 py-2 text-sm font-medium ${
+              folder === id
+                ? "border-[color:var(--aipify-companion-purple)] bg-[color:var(--aipify-companion-purple)] text-white"
+                : "border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text)]"
+            }`}
+          >
+            {id === "inbox"
+              ? labels.messagesInboxLabel
+              : id === "sent"
+                ? labels.messagesSentLabel
+                : labels.messagesArchiveLabel}
+          </button>
+        ))}
+      </div>
+
       {notice ? (
         <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm" role="status">
           {notice}
@@ -272,17 +340,57 @@ export function SalesPartnerCommercialMessagesPanel({
         </div>
       ) : (
         <ul className="space-y-2">
-          {rows.map((row, index) => (
-            <li
-              key={row.id ?? `msg-${index}`}
-              className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3"
-            >
-              <p className="text-sm font-semibold">{row.subject || labels.opsSurfaces.messages}</p>
-              {row.preview ? (
-                <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">{row.preview}</p>
-              ) : null}
-            </li>
-          ))}
+          {rows.map((row, index) => {
+            const raw = (row.delivery_status || row.delivery_state || "recorded").toLowerCase();
+            const deliveryLabel =
+              raw === "read" || row.read_at
+                ? labels.messagesDeliveryRead
+                : raw === "delivered"
+                  ? labels.messagesDeliveryDelivered
+                  : labels.messagesDeliveryRecorded;
+            return (
+              <li
+                key={row.id ?? `msg-${index}`}
+                className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">{row.subject || labels.opsSurfaces.messages}</p>
+                    {row.preview || row.body ? (
+                      <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                        {row.preview || row.body}
+                      </p>
+                    ) : null}
+                    <p className="mt-1 text-xs text-[color:var(--aipify-text-muted)]">{deliveryLabel}</p>
+                  </div>
+                  {row.id ? (
+                    <div className="flex flex-wrap gap-2">
+                      {!row.read_at ? (
+                        <button
+                          type="button"
+                          className="rounded-[10px] border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium"
+                          onClick={() => void markRead(row.id!)}
+                        >
+                          {labels.messagesMarkReadLabel}
+                        </button>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="rounded-[10px] border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium"
+                        onClick={() =>
+                          void moveFolder(row.id!, folder === "archive" ? "inbox" : "archive")
+                        }
+                      >
+                        {folder === "archive"
+                          ? labels.messagesRestoreLabel
+                          : labels.messagesArchiveLabel}
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
 

@@ -462,7 +462,15 @@
       "sendBlocked": "Wysyłanie otwiera się, gdy wiadomości sprzedawców są autoryzowane dla Twojej organizacji.",
       "recorded": "Wiadomość została zapisana. Status dostawy pozostaje uczciwy do czasu autoryzacji e-maila lub powiadomienia push.",
       "noRecipients": "Zaproś i aktywuj sprzedawcę przed wysłaniem wiadomości programu.",
-      "selectRecipient": "Wybierz sprzedawcę"
+      "selectRecipient": "Wybierz sprzedawcę",
+      "inboxLabel": "Odebrane",
+      "sentLabel": "Wysłane",
+      "archiveLabel": "Archiwum",
+      "markReadLabel": "Oznacz jako przeczytane",
+      "restoreLabel": "Przywróć",
+      "deliveryRecorded": "Zapisano",
+      "deliveryDelivered": "Dostarczono",
+      "deliveryRead": "Przeczytano"
     }
   }
 }

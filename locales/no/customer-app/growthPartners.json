@@ -966,7 +966,15 @@
       "sendBlocked": "Sending åpner når selgermeldinger er autorisert for organisasjonen din.",
       "recorded": "Meldingen er registrert. Leveringsstatus forblir ærlig til e-post eller push er autorisert.",
       "noRecipients": "Inviter og aktiver en selger før du sender en program-melding.",
-      "selectRecipient": "Velg en selger"
+      "selectRecipient": "Velg en selger",
+      "inboxLabel": "Innboks",
+      "sentLabel": "Sendt",
+      "archiveLabel": "Arkiv",
+      "markReadLabel": "Merk som lest",
+      "restoreLabel": "Gjenopprett",
+      "deliveryRecorded": "Registrert",
+      "deliveryDelivered": "Levert",
+      "deliveryRead": "Lest"
     }
   }
 }

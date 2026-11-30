@@ -966,7 +966,15 @@
       "sendBlocked": "Skickande öppnas när säljarmeddelanden är auktoriserade för din organisation.",
       "recorded": "Meddelandet är registrerat. Leveransstatus förblir ärlig tills e-post eller push är auktoriserad.",
       "noRecipients": "Bjud in och aktivera en säljare innan du skickar ett programmeddelande.",
-      "selectRecipient": "Välj en säljare"
+      "selectRecipient": "Välj en säljare",
+      "inboxLabel": "Inkorg",
+      "sentLabel": "Skickat",
+      "archiveLabel": "Arkiv",
+      "markReadLabel": "Markera som läst",
+      "restoreLabel": "Återställ",
+      "deliveryRecorded": "Registrerat",
+      "deliveryDelivered": "Levererat",
+      "deliveryRead": "Läst"
     }
   }
 }

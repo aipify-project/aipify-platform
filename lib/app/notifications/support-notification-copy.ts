@@ -10,6 +10,7 @@ export type SupportNotificationCopy = {
 
 const SUPPORT_PUBLIC_REPLY = "support_public_reply";
 const SUPPORT_CUSTOMER_REPLY = "support_customer_reply";
+const SUPPORT_NEW_TICKET = "support_new_ticket";
 
 const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
   en: {
@@ -21,6 +22,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
       title: "New customer reply",
       body: "Open Platform Support to read the latest message.",
     },
+    [SUPPORT_NEW_TICKET]: {
+      title: "New support ticket",
+      body: "Open Platform Support to review the new request.",
+    },
   },
   no: {
     [SUPPORT_PUBLIC_REPLY]: {
@@ -30,6 +35,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
     [SUPPORT_CUSTOMER_REPLY]: {
       title: "Nytt kundesvar",
       body: "Åpne Platform Support for å lese den siste meldingen.",
+    },
+    [SUPPORT_NEW_TICKET]: {
+      title: "Ny supportsak",
+      body: "Åpne Platform Support for å gjennomgå den nye forespørselen.",
     },
   },
   sv: {
@@ -41,6 +50,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
       title: "Nytt kundsvar",
       body: "Öppna Platform Support för att läsa det senaste meddelandet.",
     },
+    [SUPPORT_NEW_TICKET]: {
+      title: "Nytt supportärende",
+      body: "Öppna Platform Support för att granska den nya förfrågan.",
+    },
   },
   da: {
     [SUPPORT_PUBLIC_REPLY]: {
@@ -50,6 +63,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
     [SUPPORT_CUSTOMER_REPLY]: {
       title: "Nyt kundesvar",
       body: "Åbn Platform Support for at læse den seneste besked.",
+    },
+    [SUPPORT_NEW_TICKET]: {
+      title: "Ny supportsag",
+      body: "Åbn Platform Support for at gennemgå den nye anmodning.",
     },
   },
   pl: {
@@ -61,6 +78,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
       title: "Nowa odpowiedź klienta",
       body: "Otwórz Platform Support, aby przeczytać najnowszą wiadomość.",
     },
+    [SUPPORT_NEW_TICKET]: {
+      title: "Nowe zgłoszenie wsparcia",
+      body: "Otwórz Platform Support, aby przejrzeć nowe zgłoszenie.",
+    },
   },
   uk: {
     [SUPPORT_PUBLIC_REPLY]: {
@@ -71,6 +92,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
       title: "Нова відповідь клієнта",
       body: "Відкрийте Platform Support, щоб прочитати останнє повідомлення.",
     },
+    [SUPPORT_NEW_TICKET]: {
+      title: "Нове звернення підтримки",
+      body: "Відкрийте Platform Support, щоб переглянути новий запит.",
+    },
   },
   es: {
     [SUPPORT_PUBLIC_REPLY]: {
@@ -80,6 +105,10 @@ const COPY: Record<string, Record<string, SupportNotificationCopy>> = {
     [SUPPORT_CUSTOMER_REPLY]: {
       title: "Nueva respuesta del cliente",
       body: "Abre Platform Support para leer el mensaje más reciente.",
+    },
+    [SUPPORT_NEW_TICKET]: {
+      title: "Nuevo ticket de soporte",
+      body: "Abre Platform Support para revisar la nueva solicitud.",
     },
   },
 };
