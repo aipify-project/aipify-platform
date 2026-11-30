@@ -125,7 +125,7 @@ assert.match(
     join(process.cwd(), "components/shared/product-catalog/PremiumProductCatalogCard.tsx"),
     "utf8",
   ),
-  /aipify-logo-dark\.svg/,
+  /APP_STORE_BRAND_LOGO_SRC/,
 );
 
 console.log("store-card-v24.test.ts: ok");

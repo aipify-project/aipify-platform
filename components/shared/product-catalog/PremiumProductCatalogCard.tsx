@@ -9,6 +9,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Check, Info, Share2, X } from "lucide-react";
 import Link from "next/link";
+import { APP_STORE_BRAND_LOGO_SRC } from "@/lib/app-portal/customer-catalog/brand-assets";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
 import {
   formatVariantQuotaLabel,
@@ -159,7 +160,7 @@ export function PremiumProductCatalogCard({
           <div className="flex h-full w-full items-center justify-center p-8">
             {/* eslint-disable-next-line @next/next/no-img-element -- verified Aipify brand logo fallback */}
             <img
-              src="/website-kompis/design-v1/brand/aipify-logo-dark.svg"
+              src={APP_STORE_BRAND_LOGO_SRC}
               alt=""
               className="h-12 w-auto max-w-[70%] object-contain"
               aria-hidden
