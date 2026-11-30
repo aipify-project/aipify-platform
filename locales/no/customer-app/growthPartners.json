@@ -801,11 +801,12 @@
       "tabSettlements": "Oppgjør",
       "tabRules": "Provisjonsregler",
       "emptyBody": "Tilskrevne salg og provisjoner vises når verifiserte handelsordrer er koblet til programmet ditt. Tomme verifiserte data kan vise null; utilgjengelige integrasjoner oppgis tydelig.",
-      "merchantOnly": "Aipify-abonnementsbetalinger blandes aldri inn i denne oversikten."
+      "merchantOnly": "Aipify-abonnementsbetalinger blandes aldri inn i denne oversikten.",
+      "tabProducts": "Produkter og provisjon"
     },
     "commissionRule": {
       "title": "Provisjonsregler",
-      "subtitle": "Velg et fast beløp per kvalifiserende ordre eller en prosentandel av berettiget ordreverdi. Reglene gjelder for hele programmet uten å importere produkter.",
+      "subtitle": "Generell standardpolicy for programmet. Produktspesifikke regler under Salg → Produkter og provisjon.",
       "fixed": "Fast beløp",
       "percent": "Prosentandel",
       "amount": "Beløp per ordre",
@@ -859,6 +860,46 @@
       "setupCommission": "Sett provisjonsregler",
       "setupStore": "Koble til butikk",
       "setupMaterials": "Publiser materiell"
+    },
+    "cancel": "Avbryt",
+    "productCommission": {
+      "title": "Produkter og provisjon",
+      "subtitle": "Registrer produkter med produktspesifikke provisjonsregler. Referansepris er kun visning; provisjon bruker verifiserte betalte beløp.",
+      "generalLinkHint": "Programmets standardpolicy ligger under Innstillinger → Provisjonsregler.",
+      "empty": "Ingen produkter registrert",
+      "emptyBody": "Legg til et produkt for provisjon, opptjeningsutløser og butikk-kobling. Selgere ser kun publiserte produkter.",
+      "add": "Legg til produkt",
+      "formTitle": "Produktprovisjon",
+      "colName": "Produkt",
+      "colPrice": "Referansepris",
+      "colRule": "Provisjon",
+      "colTrigger": "Opptjeningsutløser",
+      "colMapping": "Kobling",
+      "colStatus": "Status",
+      "provider": "Leverandør / butikk-navneområde",
+      "externalProduct": "Eksternt produkt-ID",
+      "externalVariant": "Ekstern variant-ID",
+      "salesPage": "Salgside-URL (https)",
+      "previewHint": "Referanseforhåndsvisning før skatter og andre kostnader. Prosent bruker faktisk betalt netto — ikke referanseprisen.",
+      "preview": "Selgerprovisjon {commission} {currency}; gjenstående referanse {remaining} {currency}.",
+      "invalid": "Kontroller obligatoriske felt, valuta, provisjon og https-lenker.",
+      "saved": "Produktprovisjon lagret.",
+      "saveBlocked": "Lagring åpnes når produktprovisjon er autorisert for organisasjonen.",
+      "triggers": {
+        "first_confirmed_payment": "Første bekreftede betaling",
+        "second_distinct_paid_period": "Andre betalte abonnementsperiode",
+        "every_qualifying_payment": "Hver kvalifiserende betaling"
+      }
+    },
+    "sellerProducts": {
+      "title": "Mine salgsprodukter",
+      "subtitle": "Din personlige henvisningslenke og produkter du kan promotere i dette firmaprogrammet.",
+      "generalLink": "Personlig henvisningslenke",
+      "copy": "Kopier lenke",
+      "promote": "Promoter",
+      "trackingUnavailable": "Sporing er ikke verifisert ennå. Lenker kan forberedes, men salg krediteres ikke før tilkoblingen er verifisert.",
+      "empty": "Ingen publiserte produkter er tilgjengelige ennå.",
+      "inactive": "Selger­tilgang er ikke aktiv for dette programmet."
     }
   }
 }

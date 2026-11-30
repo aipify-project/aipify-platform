@@ -177,8 +177,41 @@ export type SalesPartnerCommercialLabels = {
   salesHubTabCommissions: string;
   salesHubTabSettlements: string;
   salesHubTabRules: string;
+  salesHubTabProducts: string;
   salesHubEmptyBody: string;
   salesHubMerchantOnly: string;
+  cancel: string;
+  productCommissionTitle: string;
+  productCommissionSubtitle: string;
+  productCommissionGeneralLinkHint: string;
+  productCommissionEmpty: string;
+  productCommissionEmptyBody: string;
+  productCommissionAdd: string;
+  productCommissionFormTitle: string;
+  productCommissionColName: string;
+  productCommissionColPrice: string;
+  productCommissionColRule: string;
+  productCommissionColTrigger: string;
+  productCommissionColMapping: string;
+  productCommissionColStatus: string;
+  productCommissionProvider: string;
+  productCommissionExternalProduct: string;
+  productCommissionExternalVariant: string;
+  productCommissionSalesPage: string;
+  productCommissionPreviewHint: string;
+  productCommissionPreview: string;
+  productCommissionInvalid: string;
+  productCommissionSaved: string;
+  productCommissionSaveBlocked: string;
+  productCommissionTriggers: Record<string, string>;
+  sellerProductsTitle: string;
+  sellerProductsSubtitle: string;
+  sellerProductsGeneralLink: string;
+  sellerProductsCopy: string;
+  sellerProductsPromote: string;
+  sellerProductsTrackingUnavailable: string;
+  sellerProductsEmpty: string;
+  sellerProductsInactive: string;
   commissionRuleTitle: string;
   commissionRuleSubtitle: string;
   commissionRuleFixed: string;
@@ -488,8 +521,47 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     salesHubTabCommissions: t(`${NS}.salesHub.tabCommissions`),
     salesHubTabSettlements: t(`${NS}.salesHub.tabSettlements`),
     salesHubTabRules: t(`${NS}.salesHub.tabRules`),
+    salesHubTabProducts: t(`${NS}.salesHub.tabProducts`),
     salesHubEmptyBody: t(`${NS}.salesHub.emptyBody`),
     salesHubMerchantOnly: t(`${NS}.salesHub.merchantOnly`),
+    cancel: t(`${NS}.cancel`),
+    productCommissionTitle: t(`${NS}.productCommission.title`),
+    productCommissionSubtitle: t(`${NS}.productCommission.subtitle`),
+    productCommissionGeneralLinkHint: t(`${NS}.productCommission.generalLinkHint`),
+    productCommissionEmpty: t(`${NS}.productCommission.empty`),
+    productCommissionEmptyBody: t(`${NS}.productCommission.emptyBody`),
+    productCommissionAdd: t(`${NS}.productCommission.add`),
+    productCommissionFormTitle: t(`${NS}.productCommission.formTitle`),
+    productCommissionColName: t(`${NS}.productCommission.colName`),
+    productCommissionColPrice: t(`${NS}.productCommission.colPrice`),
+    productCommissionColRule: t(`${NS}.productCommission.colRule`),
+    productCommissionColTrigger: t(`${NS}.productCommission.colTrigger`),
+    productCommissionColMapping: t(`${NS}.productCommission.colMapping`),
+    productCommissionColStatus: t(`${NS}.productCommission.colStatus`),
+    productCommissionProvider: t(`${NS}.productCommission.provider`),
+    productCommissionExternalProduct: t(`${NS}.productCommission.externalProduct`),
+    productCommissionExternalVariant: t(`${NS}.productCommission.externalVariant`),
+    productCommissionSalesPage: t(`${NS}.productCommission.salesPage`),
+    productCommissionPreviewHint: t(`${NS}.productCommission.previewHint`),
+    productCommissionPreview: t(`${NS}.productCommission.preview`),
+    productCommissionInvalid: t(`${NS}.productCommission.invalid`),
+    productCommissionSaved: t(`${NS}.productCommission.saved`),
+    productCommissionSaveBlocked: t(`${NS}.productCommission.saveBlocked`),
+    productCommissionTriggers: {
+      first_confirmed_payment: t(`${NS}.productCommission.triggers.first_confirmed_payment`),
+      second_distinct_paid_period: t(
+        `${NS}.productCommission.triggers.second_distinct_paid_period`,
+      ),
+      every_qualifying_payment: t(`${NS}.productCommission.triggers.every_qualifying_payment`),
+    },
+    sellerProductsTitle: t(`${NS}.sellerProducts.title`),
+    sellerProductsSubtitle: t(`${NS}.sellerProducts.subtitle`),
+    sellerProductsGeneralLink: t(`${NS}.sellerProducts.generalLink`),
+    sellerProductsCopy: t(`${NS}.sellerProducts.copy`),
+    sellerProductsPromote: t(`${NS}.sellerProducts.promote`),
+    sellerProductsTrackingUnavailable: t(`${NS}.sellerProducts.trackingUnavailable`),
+    sellerProductsEmpty: t(`${NS}.sellerProducts.empty`),
+    sellerProductsInactive: t(`${NS}.sellerProducts.inactive`),
     commissionRuleTitle: t(`${NS}.commissionRule.title`),
     commissionRuleSubtitle: t(`${NS}.commissionRule.subtitle`),
     commissionRuleFixed: t(`${NS}.commissionRule.fixed`),

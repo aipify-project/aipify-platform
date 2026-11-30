@@ -295,13 +295,14 @@
       "tabSales": "Sprzedaż",
       "tabCommissions": "Prowizje",
       "tabSettlements": "Rozliczenia",
-      "tabRules": "Zasady prowizji",
+      "tabRules": "Commission rules",
       "emptyBody": "Przypisana sprzedaż i prowizje pojawiają się, gdy zweryfikowane zamówienia handlowe są połączone z programem. Puste zweryfikowane dane mogą pokazywać zero; niedostępne integracje są jasno wskazane.",
-      "merchantOnly": "Płatności abonamentowe Aipify nigdy nie są mieszane z tą księgą."
+      "merchantOnly": "Płatności abonamentowe Aipify nigdy nie są mieszane z tą księgą.",
+      "tabProducts": "Produkty i prowizja"
     },
     "commissionRule": {
       "title": "Zasady prowizji",
-      "subtitle": "Wybierz stałą kwotę za kwalifikujące zamówienie lub procent uprawnionej wartości zamówienia. Zasady obowiązują w całym programie bez importu produktów.",
+      "subtitle": "General default policy for the program. Manage product-specific rules under Sales → Products & commission.",
       "fixed": "Stała kwota",
       "percent": "Procent",
       "amount": "Kwota za zamówienie",
@@ -355,6 +356,46 @@
       "setupCommission": "Ustaw zasady prowizji",
       "setupStore": "Połącz sklep",
       "setupMaterials": "Opublikuj materiały"
+    },
+    "cancel": "Anuluj",
+    "productCommission": {
+      "title": "Produkty i prowizja",
+      "subtitle": "Register merchant products with product-specific commission rules. Reference prices are display-only; commission uses verified paid amounts.",
+      "generalLinkHint": "Program-wide default policy lives under Settings → Commission rules.",
+      "empty": "No products registered",
+      "emptyBody": "Add a product to define commission, earning trigger, and shop mapping. Sellers only see published products.",
+      "add": "Add product",
+      "formTitle": "Product commission",
+      "colName": "Product",
+      "colPrice": "Reference price",
+      "colRule": "Commission",
+      "colTrigger": "Earning trigger",
+      "colMapping": "Mapping",
+      "colStatus": "Status",
+      "provider": "Provider / store namespace",
+      "externalProduct": "External product ID",
+      "externalVariant": "External variant ID",
+      "salesPage": "Sales page URL (https)",
+      "previewHint": "Reference preview before taxes and other costs. Percentage of actual paid net is used for live earnings — not this reference price.",
+      "preview": "Seller commission {commission} {currency}; remaining reference {remaining} {currency}.",
+      "invalid": "Check required fields, currency, commission values, and https links.",
+      "saved": "Product commission saved.",
+      "saveBlocked": "Saving opens when product commission storage is authorized for your organization.",
+      "triggers": {
+        "first_confirmed_payment": "First confirmed payment",
+        "second_distinct_paid_period": "Second paid subscription period",
+        "every_qualifying_payment": "Every qualifying payment"
+      }
+    },
+    "sellerProducts": {
+      "title": "Moje produkty sprzedażowe",
+      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "generalLink": "Personal referral link",
+      "copy": "Copy link",
+      "promote": "Promote",
+      "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
+      "empty": "No published products are available to promote yet.",
+      "inactive": "Seller access is not active for this program."
     }
   }
 }

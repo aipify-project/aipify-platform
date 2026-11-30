@@ -12,7 +12,9 @@ import {
 import { MERCHANT_SALES_LINK_WRITES_ACTIVATED } from "./merchant-sales-links";
 import { RECRUITMENT_LANDING_WRITES_ACTIVATED } from "./recruitment-landing";
 import { MERCHANT_CONVERSION_INGEST_ACTIVATED } from "./merchant-conversion";
+import { PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED } from "./conversion-contract-v27";
 import { MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED } from "./commission-rules";
+import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "./product-commission-register";
 import { PUBLIC_RECRUITMENT_APPLY_ACTIVATED } from "./public-recruitment-page";
 import { exampleCommissionMajor, validateMerchantCommissionRuleDraft } from "./commission-rules";
 
@@ -22,7 +24,9 @@ assert.equal(MERCHANT_SALES_LINK_WRITES_ACTIVATED, false);
 assert.equal(RECRUITMENT_LANDING_WRITES_ACTIVATED, false);
 assert.equal(PUBLIC_RECRUITMENT_APPLY_ACTIVATED, false);
 assert.equal(MERCHANT_CONVERSION_INGEST_ACTIVATED, false);
+assert.equal(PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED, false);
 assert.equal(MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED, false);
+assert.equal(PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED, false);
 
 const linkOk = validateMerchantSalesLinkDraft({
   label: "Homepage",

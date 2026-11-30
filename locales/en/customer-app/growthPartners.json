@@ -800,11 +800,12 @@
       "tabSettlements": "Settlements",
       "tabRules": "Commission rules",
       "emptyBody": "Attributed sales and commissions appear when verified merchant orders are connected for your program. Empty verified data can show zero; unavailable integrations are stated clearly.",
-      "merchantOnly": "Aipify subscription payments are never mixed into this ledger."
+      "merchantOnly": "Aipify subscription payments are never mixed into this ledger.",
+      "tabProducts": "Products & commission"
     },
     "commissionRule": {
       "title": "Commission rules",
-      "subtitle": "Choose a fixed amount per qualifying order or a percentage of eligible order value. Rules apply program-wide without importing products.",
+      "subtitle": "General default policy for the program. Manage product-specific rules under Sales → Products & commission.",
       "fixed": "Fixed amount",
       "percent": "Percentage",
       "amount": "Amount per order",
@@ -858,6 +859,46 @@
       "setupCommission": "Set commission rules",
       "setupStore": "Connect store",
       "setupMaterials": "Publish materials"
+    },
+    "cancel": "Cancel",
+    "productCommission": {
+      "title": "Products and commission",
+      "subtitle": "Register merchant products with product-specific commission rules. Reference prices are display-only; commission uses verified paid amounts.",
+      "generalLinkHint": "Program-wide default policy lives under Settings → Commission rules.",
+      "empty": "No products registered",
+      "emptyBody": "Add a product to define commission, earning trigger, and shop mapping. Sellers only see published products.",
+      "add": "Add product",
+      "formTitle": "Product commission",
+      "colName": "Product",
+      "colPrice": "Reference price",
+      "colRule": "Commission",
+      "colTrigger": "Earning trigger",
+      "colMapping": "Mapping",
+      "colStatus": "Status",
+      "provider": "Provider / store namespace",
+      "externalProduct": "External product ID",
+      "externalVariant": "External variant ID",
+      "salesPage": "Sales page URL (https)",
+      "previewHint": "Reference preview before taxes and other costs. Percentage of actual paid net is used for live earnings — not this reference price.",
+      "preview": "Seller commission {commission} {currency}; remaining reference {remaining} {currency}.",
+      "invalid": "Check required fields, currency, commission values, and https links.",
+      "saved": "Product commission saved.",
+      "saveBlocked": "Saving opens when product commission storage is authorized for your organization.",
+      "triggers": {
+        "first_confirmed_payment": "First confirmed payment",
+        "second_distinct_paid_period": "Second paid subscription period",
+        "every_qualifying_payment": "Every qualifying payment"
+      }
+    },
+    "sellerProducts": {
+      "title": "My sales products",
+      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "generalLink": "Personal referral link",
+      "copy": "Copy link",
+      "promote": "Promote",
+      "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
+      "empty": "No published products are available to promote yet.",
+      "inactive": "Seller access is not active for this program."
     }
   }
 }

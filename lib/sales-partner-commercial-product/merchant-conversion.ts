@@ -28,6 +28,10 @@ export type MerchantConversionValidation =
   | { ok: true; value: MerchantConversionIngestDraft; idempotencyKey: string }
   | { ok: false; issues: string[] };
 
+/**
+ * Legacy order-level gate. V27 Production must keep local_fixture credit OFF
+ * (see conversion-contract-v27 PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED).
+ */
 export const MERCHANT_CONVERSION_INGEST_ACTIVATED = false;
 
 export function validateMerchantConversionIngest(
