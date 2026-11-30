@@ -1,12 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import type { HubWorkspaceContext } from "@/lib/app-portal/hubs/hub-context-line";
 
-export type HubWorkspaceContext = {
-  organizationName: string | null;
-  planLabel: string | null;
-  licenseStatusLabel: string | null;
-  userRole: string | null;
-};
+export type { HubWorkspaceContext } from "@/lib/app-portal/hubs/hub-context-line";
+export {
+  formatHubContextLine,
+  localizeHubLicenseStatus,
+} from "@/lib/app-portal/hubs/hub-context-line";
 
 /** Read-only org context for hub chrome — never invents license truth. */
 export async function resolveHubWorkspaceContext(): Promise<HubWorkspaceContext> {
@@ -36,13 +36,4 @@ export async function resolveHubWorkspaceContext(): Promise<HubWorkspaceContext>
       userRole: null,
     };
   }
-}
-
-export function formatHubContextLine(
-  labels: { orgFallback: string },
-  ctx: HubWorkspaceContext
-): string {
-  const name = ctx.organizationName?.trim() || labels.orgFallback;
-  const parts = [name, ctx.planLabel, ctx.licenseStatusLabel].filter(Boolean);
-  return parts.join(" · ");
 }

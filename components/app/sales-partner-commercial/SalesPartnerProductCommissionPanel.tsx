@@ -165,7 +165,7 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="rounded-xl bg-[color:var(--aipify-purple)] px-4 py-2 text-sm font-medium text-white"
+          className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
         >
           {labels.productCommissionAdd}
         </button>
@@ -361,7 +361,7 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
               type="button"
               disabled={saving || !PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED}
               onClick={() => void onSave()}
-              className="rounded-xl bg-[color:var(--aipify-purple)] px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
               {labels.save}
             </button>

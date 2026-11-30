@@ -7366,7 +7366,16 @@
         "backToBedrift": "Volver a Buddy Business",
         "backToAccount": "Volver a Cuenta",
         "statusReady": "Listo",
-        "openWorkspace": "Abrir espacio de trabajo"
+        "openWorkspace": "Abrir espacio de trabajo",
+        "licenseStatus": {
+          "active": "Activa",
+          "lifetime": "De por vida",
+          "paused": "En pausa",
+          "suspended": "Suspendida",
+          "cancelled": "Cancelada",
+          "expired": "Caducada",
+          "unknown": "Estado desconocido"
+        }
       },
       "web": {
         "modulesCard": "Vea el software y los módulos disponibles para el compañero del sitio.",

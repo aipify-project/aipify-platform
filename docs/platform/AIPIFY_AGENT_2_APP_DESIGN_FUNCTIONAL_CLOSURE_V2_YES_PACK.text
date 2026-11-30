@@ -1,0 +1,40 @@
+AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2_YES_PACK
+Agent 2 | 2026-11-30 | helpers=0
+
+This pack does NOT grant ordinary-code YES (ordinary code auto-merges when gates green per brief).
+Protected actions remain separately authorized.
+
+---
+TOKEN A — Ordinary APP presentation PR (no protected side effects)
+Scope: product store copy resolution, hub license status localization, Design Studio nav, status icons, SP Add-product CTA contrast, locale strings
+Environments: Preview → Production via normal merge
+Preflight: unit tests listed in RESULT; CI typecheck/lint/build/validate:deployment green; both Vercel Previews READY on HEAD
+Expected: customer-facing A/C defects fixed; no DB/schema change
+Postflight: spot-check /app/explore, /app/website-kompis/design-studio, /app/website-kompis/appearance in NO locale
+Rollback: revert merge commit
+Containment: APP UI only
+
+---
+TOKEN B — Authenticated Preview visual QA (owner or authorized session)
+Scope: capture before/after on 1440/768/390 for explore, design-studio, appearance, sales-partner overview
+No Production writes
+Prerequisite: Preview Deployment Protection access
+
+---
+TOKEN C — Agent 4 Sales Partner writer completions (separate)
+B02–B17 persistence/publish/connect/invite — Agent 4 owns; list exact routes in Agent 4 YES packs
+No Agent 2 duplicate backends
+
+---
+TOKEN D — Agent 1 Design Pack entitlement + catalog locale media (separate)
+- Project entitledInstallIds for Design Pack per-site
+- Fix Core-published NO catalog title if still “Sales Partner Starter”
+- Domain capacity economic reconciliation if required
+Staging auedugihkduoaikfusqe first; Production qbcqoixhrvhnuwphefvw only with separate YES
+
+---
+TOKEN E — Public Kompis appearance bind / publish (FROZEN — exact named YES required)
+Not requested by this ordinary PR. Do not activate visitor bind from this pack.
+
+---
+NO SQL FILES IN THIS PR. No SHA256 migration candidates.

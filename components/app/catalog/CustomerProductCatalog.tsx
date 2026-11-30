@@ -48,18 +48,10 @@ function categoryLabel(category: CatalogCategory, labels: CustomerCatalogLabels)
   return category.label ?? labels.otherCategory;
 }
 
-/** Prefer Core-published title; fall back to approved locale labels by product family. */
-export function resolveCatalogProductTitle(
-  product: CatalogProduct,
-  labels: CustomerCatalogLabels,
-): string {
-  if (product.title && product.title.trim().length > 0) return product.title.trim();
-  if (product.titleKey === "kompisWeb") return labels.kompisWebTitle;
-  if (product.titleKey === "kompisBedrift") return labels.kompisBedriftTitle;
-  if (product.titleKey === "salesPartner") return labels.salesPartnerTitle;
-  if (product.titleKey === "designPack") return labels.designPackTitle;
-  return labels.otherCategory;
-}
+export {
+  resolveCatalogProductTitle,
+  resolveDependencyProductLabel,
+} from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 
 export function resolveCatalogProductDescription(
   product: CatalogProduct,
