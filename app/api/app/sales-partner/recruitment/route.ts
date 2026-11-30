@@ -9,13 +9,41 @@ import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-co
 import { createClient } from "@/lib/supabase/server";
 import {
   defaultRecruitmentLandingDraft,
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
   RECRUITMENT_LANDING_WRITES_ACTIVATED,
   validateRecruitmentLandingDraft,
+  type RecruitmentLandingDraft,
 } from "@/lib/sales-partner-commercial-product/recruitment-landing";
+import type { RecruitmentLandingCoreRow } from "@/lib/sales-partner-commercial-product/merchant-writer-core";
+
+function mapCoreLanding(row: RecruitmentLandingCoreRow | null | undefined): RecruitmentLandingDraft {
+  const draft = defaultRecruitmentLandingDraft(null);
+  if (!row) return draft;
+  return {
+    companyDisplayName: String(row.company_display_name ?? "").trim() || draft.companyDisplayName,
+    programDisplayName: String(row.program_display_name ?? "").trim() || draft.programDisplayName,
+    headline: String(row.headline ?? ""),
+    intro: String(row.intro ?? ""),
+    benefitsText: String(row.benefits_text ?? ""),
+    supportContact: String(row.support_contact ?? ""),
+    destinationWebsiteUrl: String(row.destination_website_url ?? ""),
+    termsUrl: String(row.terms_url ?? ""),
+    privacyUrl: String(row.privacy_url ?? ""),
+    logoPath: row.logo_path ?? null,
+    slugCandidate: String(row.slug ?? ""),
+    status:
+      row.status === "published"
+        ? "published"
+        : row.status === "unpublished"
+          ? "unpublished"
+          : "draft",
+    publicPath: typeof row.public_path === "string" ? row.public_path : null,
+  };
+}
 
 /**
  * Recruitment landing draft read/write — fail-closed persist until Core YES.
- * Prefers existing branding fields for compatibility; does not delete branding.
+ * Prefers recruitment Core RPC when present; branding fields as compatibility fallback.
  */
 export async function GET() {
   try {
@@ -34,6 +62,38 @@ export async function GET() {
       "settings.manage",
     );
     if (!permission.ok) return permission.response;
+
+    const { data: landingRpc, error: landingError } = await supabase.rpc(
+      "get_sales_partner_recruitment_landing",
+      { p_program_key: "tenant_commercial" },
+    );
+
+    if (!landingError && landingRpc && typeof landingRpc === "object") {
+      const payload = landingRpc as {
+        ok?: boolean;
+        found?: boolean;
+        persisted?: boolean;
+        landing?: RecruitmentLandingCoreRow | null;
+      };
+      if (payload.ok !== false && payload.landing) {
+        return NextResponse.json({
+          landing: mapCoreLanding(payload.landing),
+          writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
+          publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+          persisted: Boolean(payload.persisted ?? payload.found),
+          source: "recruitment_core",
+        });
+      }
+      if (payload.ok !== false) {
+        return NextResponse.json({
+          landing: defaultRecruitmentLandingDraft(null),
+          writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
+          publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
+          persisted: false,
+          source: "recruitment_core",
+        });
+      }
+    }
 
     const draft = defaultRecruitmentLandingDraft(null);
     const { data, error } = await supabase.rpc("get_sales_partner_program_branding", {
@@ -68,7 +128,9 @@ export async function GET() {
     return NextResponse.json({
       landing: draft,
       writesActivated: RECRUITMENT_LANDING_WRITES_ACTIVATED,
+      publishActivated: RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
       persisted: false,
+      source: "branding_fallback",
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load recruitment";
@@ -140,11 +202,62 @@ export async function PATCH(request: Request) {
       });
     }
 
+    const localeVersions =
+      body.localeVersions && typeof body.localeVersions === "object"
+        ? (body.localeVersions as Record<string, unknown>)
+        : {};
+
+    const { data, error } = await supabase.rpc("upsert_sales_partner_recruitment_landing", {
+      p_program_key: "tenant_commercial",
+      p_company_display_name: validated.value.companyDisplayName,
+      p_program_display_name: validated.value.programDisplayName,
+      p_headline: validated.value.headline,
+      p_intro: validated.value.intro,
+      p_benefits_text: validated.value.benefitsText,
+      p_support_contact: validated.value.supportContact,
+      p_destination_website_url: validated.value.destinationWebsiteUrl,
+      p_terms_url: validated.value.termsUrl,
+      p_privacy_url: validated.value.privacyUrl,
+      p_logo_path: validated.value.logoPath,
+      p_slug_candidate: validated.value.slugCandidate,
+      p_locale_versions: localeVersions,
+      p_idempotency_key:
+        typeof body.idempotencyKey === "string" ? body.idempotencyKey : crypto.randomUUID(),
+    });
+
+    if (error) {
+      console.error("[sales-partner/recruitment PATCH rpc]", error.message);
+      return NextResponse.json({
+        saved: false,
+        persisted: false,
+        writesActivated: true,
+        notice: "recruitment_core_writer_pending",
+        error: error.message,
+      });
+    }
+
+    const payload = data as {
+      ok?: boolean;
+      persisted?: boolean;
+      reason?: string;
+      landing?: RecruitmentLandingCoreRow;
+    } | null;
+
+    if (!payload?.ok || !payload.persisted) {
+      return NextResponse.json({
+        saved: false,
+        persisted: false,
+        writesActivated: true,
+        notice: payload?.reason ?? "recruitment_core_rejected",
+        draft: validated.value,
+      });
+    }
+
     return NextResponse.json({
-      saved: false,
-      persisted: false,
+      saved: true,
+      persisted: true,
       writesActivated: true,
-      notice: "recruitment_core_writer_pending",
+      landing: mapCoreLanding(payload.landing),
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to save recruitment";

@@ -12,6 +12,10 @@ import {
   MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED,
   validateMerchantCommissionRuleDraft,
 } from "@/lib/sales-partner-commercial-product/commission-rules";
+import {
+  majorToMinor,
+  percentToBasisPoints,
+} from "@/lib/sales-partner-commercial-product/merchant-writer-core";
 
 export async function GET() {
   try {
@@ -101,11 +105,57 @@ export async function PATCH(request: Request) {
       });
     }
 
+    const { data, error } = await supabase.rpc("upsert_sales_partner_merchant_commission_rule", {
+      p_program_key: "tenant_commercial",
+      p_mode: validated.value.mode,
+      p_fixed_amount_minor:
+        validated.value.mode === "fixed" && validated.value.fixedAmountMajor != null
+          ? majorToMinor(validated.value.fixedAmountMajor)
+          : null,
+      p_currency: validated.value.currency,
+      p_percent_basis_points:
+        validated.value.mode === "percent" && validated.value.percentOfEligible != null
+          ? percentToBasisPoints(validated.value.percentOfEligible)
+          : null,
+      p_approval_delay_days: validated.value.approvalDelayDays,
+      p_idempotency_key:
+        typeof body.idempotencyKey === "string" ? body.idempotencyKey : crypto.randomUUID(),
+    });
+
+    if (error) {
+      console.error("[sales-partner/commission-rules PATCH rpc]", error.message);
+      return NextResponse.json({
+        saved: false,
+        persisted: false,
+        writesActivated: true,
+        notice: "commission_rule_core_writer_pending",
+        error: error.message,
+      });
+    }
+
+    const payload = data as {
+      ok?: boolean;
+      persisted?: boolean;
+      reason?: string;
+      rule?: Record<string, unknown>;
+    } | null;
+
+    if (!payload?.ok || !payload.persisted) {
+      return NextResponse.json({
+        saved: false,
+        persisted: false,
+        writesActivated: true,
+        notice: payload?.reason ?? "commission_rule_core_rejected",
+        rule: validated.value,
+      });
+    }
+
     return NextResponse.json({
-      saved: false,
-      persisted: false,
+      saved: true,
+      persisted: true,
       writesActivated: true,
-      notice: "commission_rule_core_writer_pending",
+      rule: validated.value,
+      core: payload.rule,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to save commission rules";
