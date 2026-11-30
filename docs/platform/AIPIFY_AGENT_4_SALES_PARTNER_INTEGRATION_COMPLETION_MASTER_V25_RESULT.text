@@ -1,0 +1,102 @@
+AIPIFY_AGENT_4_SALES_PARTNER_INTEGRATION_COMPLETION_MASTER_V25_RESULT
+Date: 2026-11-30
+Agent: 4 · repo aipify-project/aipify-platform
+Status: CODE_READY + LIVE (ordinary APP code) · NOT COMPLETE · NOT E2E_VERIFIED
+
+────────────────────────────────────────
+BASELINE / SHIP
+────────────────────────────────────────
+PR #689 MERGED: https://github.com/aipify-project/aipify-platform/pull/689
+Merge SHA: 7c05f80528e35452abb39fd9d3f7b370c4e37d65
+Head before merge: ce3fc7a01acd103c633893cf9d26706c7aa89916
+Prior tip rebuild commits included: six-tab IA, typecheck unblock, branding error surfacing,
+Settings tracking/settlement, locale repair after #688 rebase, merchant ledger status API.
+Vercel preview both projects: SUCCESS before merge (CLEAN / MERGEABLE).
+Production deploys for merge SHA: BUILDING at report time
+  app project: dpl_5LVjyBki1mKMHkQKYHB4uXhuvRyr (SHA 7c05f8052)
+  aipify.ai:  dpl_6FyGyhwxZV6GabXyeUGn6VtHAhpj (SHA 7c05f8052)
+Verify aliases READY before treating Production LIVE for this SHA.
+
+Worktree note: fresh main worktree blocked by disk ENOSPC; continued on
+wt-agent4-sp-rebuild-20261130 branch agent4/sp-integration-v25-follow @ origin/main.
+
+────────────────────────────────────────
+FEATURE STATUS (honest)
+────────────────────────────────────────
+Owner IA (Overview/Sellers/Sales/Marketing/Communication/Settings): CODE LIVE via #689
+  · Compact MODULE_NAV = 6 destinations; secondary deep-links retained
+  · Settings subtabs: recruitment · program · commission · tracking · settlement · communication
+  · Sales hub fetches /api/app/sales-partner/ledger — kind=core_writer_pending (not fake zero)
+  · Recruitment/commission/conversion APP writers fail-closed (flags false)
+Growth Partners: preserved; dual nav groups; CSP hang fix (#681) not regress by design
+Tenant catalog ≠ Aipify SKUs / seats = role=seller: preserved from V24
+
+Recruitment landing: UI + preview + unpublished public join CODE_READY
+  · Persist/publish: BLOCKED — Core tables absent (to_regclass null); APP flag false
+Merchant commission rules: panel + validation + math tests CODE_READY; Core persist BLOCKED
+Conversion ingest: local_fixture validation CODE_READY; Core credit BLOCKED; no live store plugins
+Seller invite: recorded≠delivered honesty retained; email transport NOT activated
+Communication: templates panel only; no transport activation
+Seller E2E chain (recruit→approve→link→verified sale→commission→settlement): NOT PROVEN
+
+────────────────────────────────────────
+BRANDING ROOT CAUSE (Production read-only)
+────────────────────────────────────────
+License LIVE: id cbc48f50-… starter active max=10 · owner_tenant 32d748eb-…
+Program LIVE: dd03a1cc-… kind=tenant_commercial active
+Gate LIVE: sales_partner_branding_write_gate.writes_enabled=true (tenant_commercial)
+branding_rows=0 · branding_write_audit_rows=0 → no successful upsert ever landed
+APP SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true; UI previously collapsed all failures to
+“not available” — fixed in #689 to surface RPC reason.
+
+Likely Core deny on dual membership: _sp_branding_assert_write_actor raises csp_plane_denied
+whenever csp_partner_profiles exists for auth.uid(), even with active commercial license.
+That conflicts with approved dual-membership model. Candidate fix prepared (not applied):
+  supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+  SHA256 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+Other possible denies without owner session: org resolve mismatch, Owner/admin role missing.
+No owner browser session used this round (forbidden).
+
+────────────────────────────────────────
+TESTS RUN
+────────────────────────────────────────
+npx tsx lib/sales-partner-commercial-product/owner-module-tabs.test.ts → ok
+npx tsx lib/app-portal/modular-experience/route-matrix.test.ts → ok (six-tab rebuild IDs)
+npx tsc --noEmit → exit 0
+Locale JSON parse en/no/sv/da/pl/uk/es portalStructure → ok
+
+────────────────────────────────────────
+CORE SQL CANDIDATES (not applied)
+────────────────────────────────────────
+A) Merchant schema shell (tables only, no RPCs):
+  20261130120000_sales_partner_merchant_recruitment_commission_conversion_v1.sql
+  SHA256 1476e64ad506213f9af65d84d4c5a2d3f72b5af923a0e4ee6b52591cbad17eff
+  Production: recruitment/commission/conversions tables ABSENT
+B) Branding dual-membership assert fix (above)
+APP gate file hashes (unchanged fail-closed):
+  recruitment-landing.ts 584dc6aa3687424bde3fc0de236af3e72fe3e74e9333031db9a54d3e7975f694
+  recruitment/route.ts 81ab4d7be1fed8bda8669fbb8e1f8b02858ac54d0c3681e5b234627c4cd18f11
+  commission-rules.ts 7187f834fa4758e9348aa6ffa82ce5c2386b7e3d70e4d2c15fe37b4050e33b98
+  commission-rules/route.ts 30f1db1278c2adc7adbdcd29a044d1d3b581d9e4682da16d195e3a823c787ecd
+  merchant-conversion.ts ba84aca131db8f928904e096d2d97abacc2bedd095af176d03338e0b2e1e6205
+  conversions/ingest/route.ts f2f7f5e3d6ce0db6dbd7175723e7847b46adcf931cf6ae1d443d3ab179726f3b
+  merchant-ledger-status.ts 285cf735a7025c58d8313090f736cf37d2030930ca0145e8a45ab4907816d52e
+  ledger/route.ts 7c5a740f9bd4cc3890e7283677195ebf17c4484a170e314f006014d613eb6d39
+
+────────────────────────────────────────
+BLOCKERS / OWNERS
+────────────────────────────────────────
+1. Core recruitment/commission/conversion schema+RPCs — Agent 4 YES pack Item B–D
+2. Branding dual-membership assert — Agent 4 YES Item F (new)
+3. Owner one-pass click-through after Production READY — needs owner session
+4. Live Shopify/Woo — deferred; local_fixture only until separate YES
+5. Email invite transport — Agent 3 coordination + separate YES
+6. Disk ENOSPC on machine — blocked fresh worktree; ops cleanup needed
+
+────────────────────────────────────────
+CLASSIFICATION
+────────────────────────────────────────
+Ordinary APP code: LIVE (pending Production alias READY on 7c05f8052)
+Integration writers: CODE_READY fail-closed · not OPERATIONAL
+E2E chain: not verified → cannot declare COMPLETE
+See matching YES_PACK for exact authorization asks.
