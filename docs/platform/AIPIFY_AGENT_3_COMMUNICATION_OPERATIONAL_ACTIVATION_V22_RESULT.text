@@ -3,6 +3,8 @@ Date: 2026-11-30
 Agent: Agent 3 — single-agent execution (no helpers / subagents / Task)
 Repo: aipify-project/aipify-platform
 Branch: agent/communication-operational-activation-v22-20261130
+HEAD: 312c4375039d4dfab39fca8f5587e7dfb00afc77
+PR: https://github.com/aipify-project/aipify-platform/pull/697
 Base main: d1487d9b19381221a35462ebfb5d80ab89968f94 (includes #691 merge 862003971)
 
 STATUS FLAGS
@@ -103,5 +105,5 @@ This assignment file is not activation authorization. No flags opened. No bulk s
 END OF RESULT
 
 FILE_SHA256
-RESULT: 595e0b4063bf37ab52f30e3f3df47f0885dfafeba01f4809a4e6b88694233865
+RESULT: df78415658d5477a55c89018faa249e371d5ee5c6602776e10ee4ec76f4e99ff
 YES_PACK: 7340bcf65753e7b508bedda6293d59472939e7b586dcb82b55f6fcf384aa820e
