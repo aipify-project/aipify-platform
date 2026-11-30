@@ -36,17 +36,17 @@ function emptyCtx(overrides: Record<string, unknown> = {}) {
   };
 }
 
-// Compact Sales Partner primary = 6 destinations
+// Compact Sales Partner primary = 6 destinations (rebuild IA)
 assert.equal(SALES_PARTNER_MODULE_NAV.length, 6);
 assert.deepEqual(
   SALES_PARTNER_MODULE_NAV.map((i) => i.id),
   [
     "salesPartnerOverview",
     "salesPartnerSellers",
-    "salesPartnerCommissions",
-    "salesPartnerMaterials",
+    "salesPartnerSales",
+    "salesPartnerMarketing",
     "salesPartnerMessages",
-    "salesPartnerBranding",
+    "salesPartnerSettings",
   ],
 );
 assert.ok(SALES_PARTNER_SECONDARY_NAV.some((i) => i.id === "salesPartnerProducts"));

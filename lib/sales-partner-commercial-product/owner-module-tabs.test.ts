@@ -92,6 +92,13 @@ assert.equal(
 const nav = readFileSync(join(process.cwd(), "lib/app-portal/nav-config.ts"), "utf8");
 assert.match(nav, /salesPartnerMarketing/);
 assert.match(nav, /salesPartnerSettings/);
-assert.doesNotMatch(nav, /id: "salesPartnerProducts"/);
+const moduleNavBlock = nav.slice(
+  nav.indexOf("export const SALES_PARTNER_MODULE_NAV"),
+  nav.indexOf("export const SALES_PARTNER_SECONDARY_NAV"),
+);
+assert.doesNotMatch(moduleNavBlock, /id: "salesPartnerProducts"/);
+assert.match(moduleNavBlock, /id: "salesPartnerSales"/);
+assert.match(moduleNavBlock, /id: "salesPartnerMarketing"/);
+assert.match(moduleNavBlock, /id: "salesPartnerSettings"/);
 
 console.log("sales-partner-commercial-product/owner-module-tabs.test.ts: ok");
