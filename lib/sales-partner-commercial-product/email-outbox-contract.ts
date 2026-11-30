@@ -8,7 +8,7 @@ import {
   SELLER_COMM_EMAIL_TRANSPORT_ALLOWED,
   type SellerCommEmailEvent,
 } from "@/lib/seller-communication/shared-email-events";
-import { SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED } from "@/lib/communication/shared-system-email-events";
+import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/shared-system-email-events";
 
 export const SALES_PARTNER_EMAIL_OUTBOX_OWNER = "existing_core_outbox" as const;
 
@@ -44,8 +44,9 @@ export function assertSalesPartnerEmailTransportClosed(): void {
   if (SELLER_COMM_EMAIL_TRANSPORT_ALLOWED) {
     throw new Error("seller_comm_email_transport_unexpectedly_open");
   }
-  if (SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED) {
-    throw new Error("shared_system_email_transport_unexpectedly_open");
+  // Shared transport master may be open for held enqueue; provider send must stay disarmed.
+  if (SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED) {
+    throw new Error("shared_system_email_provider_send_unexpectedly_armed");
   }
 }
 

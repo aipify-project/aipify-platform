@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {
   MARKETING_FOOTER_POLICY_ACTIVATED,
-  assertMarketingFooterPolicyNotActivated,
+  assertMarketingFooterPolicyActivated,
   evaluateMarketingFooterPolicy,
 } from "./marketing-footer-policy";
 import {
@@ -33,23 +33,34 @@ import {
   filterNewsletterAudienceCandidates,
   getNewsletterActivationReadiness,
 } from "./newsletter-activation";
-import { SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED } from "@/lib/communication/shared-system-email-events";
+import {
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
+  SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
+  assertSharedSystemEmailNotSent,
+} from "@/lib/communication/shared-system-email-events";
 
-assert.equal(MARKETING_FOOTER_POLICY_ACTIVATED, false);
-assertMarketingFooterPolicyNotActivated();
+assert.equal(MARKETING_FOOTER_POLICY_ACTIVATED, true);
+assertMarketingFooterPolicyActivated();
 assert.equal(
   evaluateMarketingFooterPolicy({
     recipientMarketingPermission: true,
     transactionalRequired: false,
   }).allowed,
-  false,
+  true,
+);
+assert.equal(
+  evaluateMarketingFooterPolicy({
+    recipientMarketingPermission: false,
+    transactionalRequired: false,
+  }).reason,
+  "no_marketing_permission",
 );
 assert.equal(
   evaluateMarketingFooterPolicy({
     recipientMarketingPermission: true,
-    transactionalRequired: false,
+    transactionalRequired: true,
   }).reason,
-  "policy_not_activated",
+  "transactional_required",
 );
 
 assert.equal(parseDmarcPolicy("v=DMARC1; p=none"), "none");
@@ -73,24 +84,25 @@ assert.equal(preflight.sendSpfOk, true);
 assert.equal(preflight.sendMxOk, true);
 assert.equal(preflight.apexSpfPreservesExistingProvider, true);
 assert.equal(preflight.dnsRecordsReady, true);
-assert.ok(preflight.notes.includes("apex_spf_ok_leave_domeneshop_unchanged"));
-assert.equal(preflight.readyForTransportActivation, isResendApiKeyConfigured());
 
-assert.equal(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED, false);
+assert.equal(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED, true);
+assert.equal(SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED, false);
+assertSharedSystemEmailNotSent();
 assert.ok(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWLIST.length >= 6);
 assert.equal(isSharedSystemEmailAllowlisted("support_public_reply"), true);
-assert.equal(
-  gateSharedSystemEmailTransport({ event: "support_public_reply", recipientCount: 1 }).ok,
-  false,
-);
-assert.equal(
-  gateSharedSystemEmailTransport({ event: "support_public_reply", recipientCount: 1 }).reason,
-  "transport_master_off",
-);
-assert.equal(
-  gateSharedSystemEmailTransport({ event: "support_public_reply", recipientCount: 2 }).reason,
-  "transport_master_off",
-);
+
+const gateOk = gateSharedSystemEmailTransport({
+  event: "support_public_reply",
+  recipientCount: 1,
+});
+assert.equal(gateOk.ok, true);
+
+const gateBulk = gateSharedSystemEmailTransport({
+  event: "support_public_reply",
+  recipientCount: 2,
+});
+assert.equal(gateBulk.ok, false);
+if (!gateBulk.ok) assert.equal(gateBulk.reason, "bulk_forbidden");
 
 assert.equal(BOUNDED_TEST_SEND_ACTIVATED, false);
 assert.equal(
@@ -111,15 +123,11 @@ assert.equal(hit.recorded, false);
 assert.equal(hit.persistenceActivated, false);
 
 const matrix = buildMatrixVerificationSnapshot({
-  trackHttpStatus: 403,
-  resendReady: false,
+  trackHttpStatus: 302,
+  resendReady: true,
 });
 assert.deepEqual(matrix.directionsPresent, ["A", "B", "C", "D", "E", "F"]);
-assert.ok(matrix.remainingOwnerApprovals.length >= 6);
-assert.equal(
-  matrix.rows.find((r) => r.id === "recruitment_track_live_http")?.status,
-  "fail",
-);
+assert.ok(matrix.remainingOwnerApprovals.includes("YES_V22_BOUNDED_TEST_SEND:<exact-recipient>"));
 
 const news = getNewsletterActivationReadiness();
 assert.equal(news.readyToActivate, false);

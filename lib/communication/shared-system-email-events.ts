@@ -7,7 +7,9 @@
  * template, and never opens transport.
  *
  * Rules:
- * - Transport is OFF (`SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = false`).
+ * - Transport master may open for allowlisted enqueue (`SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED`).
+ * - Provider send stays disarmed (`SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false`) until
+ *   exact bounded-test YES — never auto-drain or release historical suppressed calls.
  * - Footer tracking goes through the central Product of Aipify path only.
  * - UTM: utm_source=aipify_product, utm_medium=email, utm_campaign=product_of_aipify,
  *   utm_content=<event key>. No email, name, ticket id, tenant slug, or any PII.
@@ -20,12 +22,19 @@
 
 import { AIPIFY_PRODUCT_ATTRIBUTION_UTM } from "@/lib/aipify-product-attribution/constants";
 import {
-  marketingEmailFooterEligibility,
   transactionalEmailFooterEligibility,
   type EmailFooterEligibility,
 } from "@/lib/aipify-product-attribution/email-system-footer";
+import { evaluateMarketingFooterPolicy } from "@/lib/communication/activation/marketing-footer-policy";
 
-export const SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = false as const;
+/** Owner YES_V22_SHARED_SYSTEM_EMAIL_TRANSPORT — allowlist enqueue only. */
+export const SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = true as const;
+
+/**
+ * Provider HTTP send remains disarmed until YES_V22_BOUNDED_TEST_SEND:<recipient>.
+ * Transport open ≠ send.
+ */
+export const SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false as const;
 
 export const SHARED_SYSTEM_EMAIL_EVENTS = [
   "support_public_reply",
@@ -83,7 +92,21 @@ export function footerEligibilityForSharedEvent(
   if (NEUTRAL_FOOTER_EVENTS.has(event)) {
     return transactionalEmailFooterEligibility();
   }
-  return marketingEmailFooterEligibility(marketingPermission);
+  const decision = evaluateMarketingFooterPolicy({
+    recipientMarketingPermission: marketingPermission,
+    transactionalRequired: false,
+  });
+  return decision.allowed
+    ? { marketingEligible: true }
+    : {
+        marketingEligible: false,
+        exclusionReason:
+          decision.reason === "no_marketing_permission"
+            ? "no_marketing_permission"
+            : decision.reason === "policy_not_activated"
+              ? "tenant_policy"
+              : "unknown",
+      };
 }
 
 export function isSharedSystemEmailEvent(value: unknown): value is SharedSystemEmailEvent {
@@ -129,8 +152,9 @@ export function prepareSharedSystemEmailEvent(input: {
   };
 }
 
+/** Throws if provider send is armed — transport master alone must not send. */
 export function assertSharedSystemEmailNotSent(): void {
-  if (SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED) {
-    throw new Error("shared_system_email_transport_unexpectedly_open");
+  if (SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED) {
+    throw new Error("shared_system_email_provider_send_unexpectedly_armed");
   }
 }

@@ -1,0 +1,36 @@
+TRANSPORT_READY_FOR_BOUNDED_TEST
+Date: 2026-11-30
+Owner tokens applied in code: YES_V22_MARKETING_FOOTER_POLICY · YES_V22_SHARED_SYSTEM_EMAIL_TRANSPORT
+Branch: agent/communication-operational-activation-v22-20261130
+PR: https://github.com/aipify-project/aipify-platform/pull/697
+
+RUNTIME FLAGS (code evidence)
+- MARKETING_FOOTER_POLICY_ACTIVATED = true
+  (CTA only when recipientMarketingPermission && !transactional)
+- SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = true
+  (allowlist enqueue only; recipientCount must be 1)
+- SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false
+  (NO Resend HTTP send)
+- BOUNDED_TEST_SEND_ACTIVATED = false
+- BOUNDED_TEST_APPROVED_RECIPIENT = null
+- AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED = false
+- AIPIFY_NEWSLETTER_TRANSPORT_ALLOWED = false
+
+OUTBOX BEHAVIOUR
+- Prior "suppressed" results were ephemeral per-call — nothing durable to release
+- New allowlisted enqueue → state=held · deliveryAllowed=false · holdReason=awaiting_bounded_test_recipient_yes
+- No auto-drain / no provider send
+
+SENDER
+- Aipify Group AS <partners@aipify.ai>
+- Domain VERIFIED (owner) · eu-west-1 · keys on both Vercel projects (owner)
+
+DEPLOYMENT GATE
+- PR #697 must be MERGED
+- Both Production aliases READY on activation HEAD
+- (Filled after merge/deploy verification)
+
+NEXT OWNER TOKEN (required before any email)
+YES_V22_BOUNDED_TEST_SEND:<exact-recipient>
+
+END

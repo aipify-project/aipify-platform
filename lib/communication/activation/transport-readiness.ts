@@ -87,16 +87,13 @@ export function getSharedEmailTransportReadiness(): TransportReadinessSnapshot {
     webhookNote:
       "CSP inbound uses RESEND_WEBHOOK_SECRET (Svix). Shared system outbound delivery webhooks are not a separate Agent 3 sink yet — use Resend dashboard + bounded inbox headers for first delivery proof.",
     remainingOwnerTokens: [
-      "YES_V22_MARKETING_FOOTER_POLICY",
-      "YES_V22_SHARED_SYSTEM_EMAIL_TRANSPORT",
       "YES_V22_BOUNDED_TEST_SEND:<exact-recipient>",
       "YES_V22_EMAIL_SALEPARTNER_TRACK_PERSISTENCE",
       "YES_V22_PRODUCTION_E2E_SESSION",
       "YES_V22_NEWSLETTER_AUDIENCE_TEMPLATE_ONLY",
-      // schedule stays OFF until separate token after successful testing
       "YES_V22_NEWSLETTER_SCHEDULE_ACTIVATION",
     ],
     nextAction:
-      "Owner replies YES_V22_SHARED_SYSTEM_EMAIL_TRANSPORT then YES_V22_BOUNDED_TEST_SEND:<email> (optional YES_V22_MARKETING_FOOTER_POLICY if CTA desired on test).",
+      "Await merge+#697 Production READY both aliases, then owner YES_V22_BOUNDED_TEST_SEND:<exact-email>. No send until then.",
   };
 }

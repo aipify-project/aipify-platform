@@ -9,14 +9,15 @@ import {
   type SystemEmailOutboxState,
 } from "@/lib/communication/system-email-outbox";
 import {
-  SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
   prepareSharedSystemEmailEvent,
   type SharedSystemEmailLocale,
 } from "@/lib/communication/shared-system-email-events";
 
 export const VOC_REPLY_CHANNEL = "voice_of_the_customer" as const;
 export const VOC_REPLY_ACTION = "reply_customer" as const;
-export const VOC_REPLY_TRANSPORT_ALLOWED = SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED;
+/** Provider send arm — transport master alone must not email VoC replies. */
+export const VOC_REPLY_TRANSPORT_ALLOWED = SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED;
 
 /** Agent 2 V18-F2 schema candidate — columns only. */
 export const VOC_REPLY_SCHEMA_CANDIDATE = {

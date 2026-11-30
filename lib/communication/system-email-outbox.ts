@@ -1,9 +1,12 @@
 /**
- * Shared outbox lifecycle for system email. Transport stays closed.
- * Agent 3 owns event/outbox contract; Agent 4 owns templates and send-gate.
+ * Shared outbox lifecycle for system email.
+ * Transport master may allow enqueue; provider send stays disarmed until bounded-test YES.
+ * There is no durable suppressed queue — each call is evaluated live; opening transport
+ * does not replay or release prior suppressed results.
  */
 
 import {
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
   SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
   type SharedSystemEmailEventDraft,
 } from "./shared-system-email-events";
@@ -15,6 +18,7 @@ export const SYSTEM_EMAIL_OUTBOX_STATES = [
   "failed",
   "suppressed",
   "sent",
+  "held",
 ] as const;
 
 export type SystemEmailOutboxState = (typeof SYSTEM_EMAIL_OUTBOX_STATES)[number];
@@ -34,6 +38,7 @@ export function enqueueSystemEmailOutbox(draft: SharedSystemEmailEventDraft): {
   deliveryAllowed: false;
   idempotencyKey: string;
   gateReason?: string;
+  holdReason?: string;
 } {
   const gate = gateSharedSystemEmailTransport({
     event: draft.event,
@@ -47,11 +52,21 @@ export function enqueueSystemEmailOutbox(draft: SharedSystemEmailEventDraft): {
       gateReason: gate.ok ? "transport_master_off" : gate.reason,
     };
   }
-  // Master + allowlist open would queue — still return deliveryAllowed false until
-  // a separate send executor YES wires Resend. Never claim sent here.
+
+  // Transport open: accept into held/queued contract — never send without provider arm.
+  if (!SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED) {
+    return {
+      state: "held",
+      deliveryAllowed: false,
+      idempotencyKey: draft.idempotencyKey,
+      holdReason: "awaiting_bounded_test_recipient_yes",
+    };
+  }
+
   return {
     state: "queued",
     deliveryAllowed: false,
     idempotencyKey: draft.idempotencyKey,
+    holdReason: "provider_armed_awaiting_executor",
   };
 }

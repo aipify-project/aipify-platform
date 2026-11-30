@@ -4,7 +4,8 @@
  * This module never invents consent.
  */
 
-export const MARKETING_FOOTER_POLICY_ACTIVATED = false as const;
+/** Owner YES_V22_MARKETING_FOOTER_POLICY — CTA still requires recipient permission. */
+export const MARKETING_FOOTER_POLICY_ACTIVATED = true as const;
 
 export type MarketingFooterPolicyDecision =
   | { allowed: true; reason: "policy_activated_and_recipient_eligible" }
@@ -53,8 +54,8 @@ export function evaluateMarketingFooterPolicy(
   return { allowed: true, reason: "policy_activated_and_recipient_eligible" };
 }
 
-export function assertMarketingFooterPolicyNotActivated(): void {
-  if (MARKETING_FOOTER_POLICY_ACTIVATED) {
-    throw new Error("marketing_footer_policy_unexpectedly_open");
+export function assertMarketingFooterPolicyActivated(): void {
+  if (!MARKETING_FOOTER_POLICY_ACTIVATED) {
+    throw new Error("marketing_footer_policy_expected_activated");
   }
 }
