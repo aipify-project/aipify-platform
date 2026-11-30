@@ -264,7 +264,7 @@ export const SALES_PARTNER_LIVE_BINDING_GAPS: readonly LiveBindingGap[] = [
     navId: "salesPartnerCommissions",
     liveHref: FOUNDATION_NAV_BINDINGS.salesPartnerCommissions,
     issue: "ok",
-    contractTarget: "/app/sales-partner/commissions",
+    contractTarget: "/app/sales-partner/sales",
   },
   {
     navId: "salesPartnerAcademy",

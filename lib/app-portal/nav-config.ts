@@ -22,10 +22,13 @@ export type AppPortalNavId =
   | "salesPartnerSellers"
   | "salesPartnerCustomers"
   | "salesPartnerCommissions"
+  | "salesPartnerSales"
   | "salesPartnerAcademy"
   | "salesPartnerMaterials"
   | "salesPartnerLinks"
+  | "salesPartnerMarketing"
   | "salesPartnerMessages"
+  | "salesPartnerSettings"
   | "salesPartnerBranding"
   | "growthPartnersHome"
   | "kompisWebDashboard"
@@ -307,10 +310,9 @@ export const KOMPIS_BEDRIFT_MODULE_NAV: AppPortalNavItem[] = [
 ];
 
 /**
- * Sales Partner compact module destinations (Agent 4 contract):
+ * Sales Partner compact module destinations (Agent 2 shell + Agent 4 routes):
  * Overview · Sellers · Sales & commission · Marketing · Communication · Settings.
  * Products, links, academy remain as deep-link / settings surfaces — not primary sidebar sprawl.
- * Routes stay under /app/sales-partner/*; legacy URLs preserved via getAppPortalActiveNavId.
  */
 export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
   {
@@ -324,14 +326,14 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
     labelKey: "customerApp.portalStructure.nav.salesPartnerSellers",
   },
   {
-    id: "salesPartnerCommissions",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerCommissions,
+    id: "salesPartnerSales",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerSales,
     labelKey: "customerApp.portalStructure.nav.salesPartnerCommissions",
   },
   {
-    id: "salesPartnerMaterials",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerMaterials,
-    labelKey: "customerApp.portalStructure.nav.salesPartnerMaterials",
+    id: "salesPartnerMarketing",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerMarketing,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerMarketing",
   },
   {
     id: "salesPartnerMessages",
@@ -339,13 +341,12 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
     labelKey: "customerApp.portalStructure.nav.salesPartnerMessages",
   },
   {
-    id: "salesPartnerBranding",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerBranding,
-    labelKey: "customerApp.portalStructure.nav.salesPartnerBranding",
+    id: "salesPartnerSettings",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerSettings,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerSettings",
   },
 ];
 
-/** Deep-link / module-tab destinations — not primary sidebar rows. */
 export const SALES_PARTNER_SECONDARY_NAV: AppPortalNavItem[] = [
   {
     id: "salesPartnerProducts",
@@ -536,27 +537,24 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
   if (pathname.startsWith("/app/support/requests") || pathname.startsWith("/app/support/history")) {
     return "supportTickets";
   }
-  if (pathname.startsWith("/app/sales-partner/academy") || pathname.startsWith("/partners/academy")) {
-    return "salesPartnerAcademy";
-  }
   if (
+    pathname.startsWith("/app/sales-partner/sales") ||
     pathname.startsWith("/app/sales-partner/commissions") ||
     pathname.startsWith("/partners/settlement") ||
     pathname.startsWith("/partners/business-continuity/commission")
   ) {
-    return "salesPartnerCommissions";
+    return "salesPartnerSales";
   }
   if (
+    pathname.startsWith("/app/sales-partner/marketing") ||
     pathname.startsWith("/app/sales-partner/materials") ||
-    pathname.startsWith("/partners/marketing/materials")
-  ) {
-    return "salesPartnerMaterials";
-  }
-  if (
     pathname.startsWith("/app/sales-partner/links") ||
+    pathname.startsWith("/app/sales-partner/academy") ||
+    pathname.startsWith("/partners/academy") ||
+    pathname.startsWith("/partners/marketing/materials") ||
     pathname.startsWith("/partners/referrals/links")
   ) {
-    return "salesPartnerLinks";
+    return "salesPartnerMarketing";
   }
   if (
     pathname.startsWith("/app/sales-partner/messages") ||
@@ -565,10 +563,12 @@ export function getAppPortalActiveNavId(pathname: string): AppPortalNavId {
     return "salesPartnerMessages";
   }
   if (
+    pathname.startsWith("/app/sales-partner/settings") ||
     pathname.startsWith("/app/settings/sales-partner/branding") ||
-    pathname.startsWith("/app/settings/sales-partner-branding")
+    pathname.startsWith("/app/settings/sales-partner-branding") ||
+    pathname.startsWith("/app/settings/sales-partner/email-templates")
   ) {
-    return "salesPartnerBranding";
+    return "salesPartnerSettings";
   }
   if (pathname.startsWith("/app/sales-partner/sellers")) {
     return "salesPartnerSellers";

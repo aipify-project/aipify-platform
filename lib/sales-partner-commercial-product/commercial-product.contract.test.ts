@@ -28,10 +28,13 @@ assert.equal(
   false,
 );
 assert.equal(SALES_PARTNER_COMMERCIAL_SALES_ROUTE, "/app/store/sales-partner");
-assert.equal(SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE, "/app/settings/sales-partner/branding");
+assert.equal(
+  SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE,
+  "/app/sales-partner/settings?tab=recruitment",
+);
 assert.equal(
   SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE,
-  "/app/settings/sales-partner/email-templates",
+  "/app/sales-partner/settings?tab=communication",
 );
 assert.equal(SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS.starter.maxActiveSellers, 10);
 assert.equal(SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS.starter.priceAmountMajorNokExVat, 499);

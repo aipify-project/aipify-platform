@@ -1,21 +1,15 @@
 import { redirect } from "next/navigation";
-import { SalesPartnerCommercialCommissionPanel } from "@/components/app/sales-partner-commercial";
-import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 
 export default async function SalesPartnerCommissionsPage() {
-  const ctx = await loadCommercialSalesPartnerPage();
-  if (ctx.mode === "unauthorized") {
+  const access = await resolveCommercialPanelAccess();
+  if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/commissions");
   }
-  if (ctx.mode === "csp") {
-    const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;
-    return <PartnersSettlement />;
+  if (access.source === "tenant_commercial") {
+    redirect("/app/sales-partner/sales?tab=commissions");
   }
 
-  return (
-    <SalesPartnerCommercialCommissionPanel
-      labels={ctx.labels}
-      licenseActive={ctx.licenseActive}
-    />
-  );
+  const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;
+  return <PartnersSettlement />;
 }

@@ -1,0 +1,122 @@
+"use client";
+
+import { useMemo } from "react";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+
+type MarketingSubTab = "links" | "materials" | "learning";
+
+type Props = {
+  labels: SalesPartnerCommercialLabels;
+  licenseActive: boolean;
+};
+
+/**
+ * Marketing tab — Sales links · Materials · Learning (no exams/certificates).
+ */
+export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) {
+  const params = useSearchParams();
+  const tab = useMemo((): MarketingSubTab => {
+    const raw = params.get("tab");
+    if (raw === "materials" || raw === "learning") return raw;
+    return "links";
+  }, [params]);
+
+  const tiles: Array<{ id: MarketingSubTab; label: string; href: string }> = [
+    { id: "links", label: labels.marketingTabLinks, href: "/app/sales-partner/marketing?tab=links" },
+    {
+      id: "materials",
+      label: labels.marketingTabMaterials,
+      href: "/app/sales-partner/marketing?tab=materials",
+    },
+    {
+      id: "learning",
+      label: labels.marketingTabLearning,
+      href: "/app/sales-partner/marketing?tab=learning",
+    },
+  ];
+
+  return (
+    <div className={`${AppLayoutClasses.sectionGap}`}>
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold">{labels.marketingTitle}</h1>
+        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.marketingSubtitle}
+        </p>
+      </header>
+
+      <nav className="flex flex-wrap gap-2" aria-label={labels.marketingTitle}>
+        {tiles.map((t) => {
+          const selected = t.id === tab;
+          return (
+            <Link
+              key={t.id}
+              href={t.href}
+              className={`rounded-xl px-3 py-2 text-sm font-medium ${
+                selected
+                  ? "border-2 border-emerald-500 bg-white"
+                  : "border border-[color:var(--aipify-border)] bg-white"
+              }`}
+              aria-current={selected ? "page" : undefined}
+            >
+              {t.label}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {!licenseActive ? (
+        <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm">
+          {labels.licenseUnavailable}
+        </p>
+      ) : (
+        <section className={`${AppLayoutClasses.card} space-y-3`}>
+          {tab === "links" ? (
+            <>
+              <h2 className="font-semibold">{labels.marketingLinksTitle}</h2>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.marketingLinksBody}
+              </p>
+              <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                {labels.marketingLinksEmpty}
+              </p>
+            </>
+          ) : null}
+          {tab === "materials" ? (
+            <>
+              <h2 className="font-semibold">{labels.marketingMaterialsTitle}</h2>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.marketingMaterialsBody}
+              </p>
+              <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                {labels.marketingMaterialsEmpty}
+              </p>
+              <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                {labels.marketingMaterialsIsolated}
+              </p>
+            </>
+          ) : null}
+          {tab === "learning" ? (
+            <>
+              <h2 className="font-semibold">{labels.marketingLearningTitle}</h2>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.marketingLearningBody}
+              </p>
+              <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                {labels.marketingLearningEmpty}
+              </p>
+              <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                {labels.marketingLearningNoExam}
+              </p>
+            </>
+          ) : null}
+        </section>
+      )}
+
+      <ProductOfAipifyFooter module="sales_partner" contentKey="marketing_hub" />
+    </div>
+  );
+}

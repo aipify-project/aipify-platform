@@ -149,9 +149,12 @@
       "kompisWebUsage": "Usage and plan",
       "salesPartnerMaterials": "Marketing materials",
       "salesPartnerLinks": "Sales links",
+      "salesPartnerMarketing": "Marketing",
       "salesPartnerMessages": "Messages",
+      "salesPartnerMarketing": "Marketing",
       "salesPartnerBranding": "Program settings",
       "growthPartnersHome": "Growth Partners"
+      "salesPartnerSettings": "Settings",
     },
     "dashboard": {
       "title": "APP Dashboard",

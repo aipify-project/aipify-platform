@@ -1,23 +1,14 @@
 import { redirect } from "next/navigation";
-import { SalesPartnerCommercialSurfacePanel } from "@/components/app/sales-partner-commercial";
-import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 
 export default async function SalesPartnerAcademyPage() {
-  const ctx = await loadCommercialSalesPartnerPage();
-  if (ctx.mode === "unauthorized") {
+  const access = await resolveCommercialPanelAccess();
+  if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/academy");
   }
-  if (ctx.mode === "csp") {
-    const PartnersAcademy = (await import("@/app/partners/academy/training/page")).default;
-    return <PartnersAcademy />;
+  if (access.source === "tenant_commercial") {
+    redirect("/app/sales-partner/marketing?tab=learning");
   }
-
-  return (
-    <SalesPartnerCommercialSurfacePanel
-      labels={ctx.labels}
-      surfaceId="academy"
-      licenseActive={ctx.licenseActive}
-      emptyActionHref="/app/sales-partner"
-    />
-  );
+  const PartnersAcademy = (await import("@/app/partners/academy/page")).default;
+  return <PartnersAcademy />;
 }

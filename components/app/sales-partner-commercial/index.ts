@@ -8,4 +8,11 @@ export { SalesPartnerCommercialSurfacePanel } from "./SalesPartnerCommercialSurf
 export { SalesPartnerCommercialMessagesPanel } from "./SalesPartnerCommercialMessagesPanel";
 export { SalesPartnerCommercialCommissionPanel } from "./SalesPartnerCommercialCommissionPanel";
 export { SalesPartnerSellersAdminPanel } from "./SalesPartnerSellersAdminPanel";
+export { SalesPartnerOwnerTabNav } from "./SalesPartnerOwnerTabNav";
+export { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
+export { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
+export { SalesPartnerMarketingHubPanel } from "./SalesPartnerMarketingHubPanel";
+export { SalesPartnerSalesCommissionHubPanel } from "./SalesPartnerSalesCommissionHubPanel";
+export { SalesPartnerSettingsHubPanel } from "./SalesPartnerSettingsHubPanel";
+export { SalesPartnerCommercialShell } from "./SalesPartnerCommercialShell";
 
