@@ -14,7 +14,8 @@ const queued = enqueueSystemEmailOutbox(
     correlationId: "corr-1",
   }),
 );
-assert.equal(queued.state, "suppressed");
+assert.equal(queued.state, "held");
 assert.equal(queued.deliveryAllowed, false);
+assert.equal(queued.holdReason, "awaiting_bounded_test_recipient_yes");
 
 console.log("system-email-outbox.test.ts: ok");

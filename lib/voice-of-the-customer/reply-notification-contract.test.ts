@@ -44,7 +44,7 @@ if (ready.ok) {
   assert.equal(ready.persistenceReady, true);
   assert.equal(ready.rpcPayload.action, "reply_customer");
   assert.equal(ready.notification.deliveryAllowed, false);
-  assert.equal(ready.notification.state, "suppressed");
+  assert.equal(ready.notification.state, "held");
 }
 
 assert.doesNotThrow(() => assertVocReplyEmailNotSent());

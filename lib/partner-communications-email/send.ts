@@ -13,9 +13,10 @@ export async function sendPartnerEmail(item: PartnerEmailOutboxItem): Promise<Se
   const senderName = String(context.sender_name ?? "Aipify Group AS");
   const html = wrapQueuedPartnerEmailHtml(item.html_body, context, item.subject);
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
-    return { id: item.id, status: "sent" };
+    // Fail closed — never claim provider acceptance without a configured key.
+    return { id: item.id, status: "failed", error: "resend_api_key_not_configured" };
   }
 
   try {

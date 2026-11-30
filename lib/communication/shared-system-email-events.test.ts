@@ -21,8 +21,8 @@ for (const key of SELLER_COMM_EMAIL_EVENTS) {
   assert.ok(isSharedSystemEmailEvent(key), `seller key ${key} present in shared set`);
 }
 assert.equal(isSharedSystemEmailEvent("nope"), false);
-assert.equal(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED, false);
-assertSharedSystemEmailNotSent();
+assert.equal(SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED, true);
+assertSharedSystemEmailNotSent(); // provider send still disarmed
 
 for (const event of SHARED_SYSTEM_EMAIL_EVENTS) {
   const draft = prepareSharedSystemEmailEvent({

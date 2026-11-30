@@ -1,12 +1,16 @@
 /**
- * Shared outbox lifecycle for system email. Transport stays closed.
- * Agent 3 owns event/outbox contract; Agent 4 owns templates and send-gate.
+ * Shared outbox lifecycle for system email.
+ * Transport master may allow enqueue; provider send stays disarmed until bounded-test YES.
+ * There is no durable suppressed queue — each call is evaluated live; opening transport
+ * does not replay or release prior suppressed results.
  */
 
 import {
+  SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,
   SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
   type SharedSystemEmailEventDraft,
 } from "./shared-system-email-events";
+import { gateSharedSystemEmailTransport } from "./activation/transport-allowlist";
 
 export const SYSTEM_EMAIL_OUTBOX_STATES = [
   "queued",
@@ -14,6 +18,7 @@ export const SYSTEM_EMAIL_OUTBOX_STATES = [
   "failed",
   "suppressed",
   "sent",
+  "held",
 ] as const;
 
 export type SystemEmailOutboxState = (typeof SYSTEM_EMAIL_OUTBOX_STATES)[number];
@@ -32,11 +37,36 @@ export function enqueueSystemEmailOutbox(draft: SharedSystemEmailEventDraft): {
   state: SystemEmailOutboxState;
   deliveryAllowed: false;
   idempotencyKey: string;
+  gateReason?: string;
+  holdReason?: string;
 } {
-  void SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED;
+  const gate = gateSharedSystemEmailTransport({
+    event: draft.event,
+    recipientCount: 1,
+  });
+  if (!gate.ok || !SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED) {
+    return {
+      state: "suppressed",
+      deliveryAllowed: false,
+      idempotencyKey: draft.idempotencyKey,
+      gateReason: gate.ok ? "transport_master_off" : gate.reason,
+    };
+  }
+
+  // Transport open: accept into held/queued contract — never send without provider arm.
+  if (!SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED) {
+    return {
+      state: "held",
+      deliveryAllowed: false,
+      idempotencyKey: draft.idempotencyKey,
+      holdReason: "awaiting_bounded_test_recipient_yes",
+    };
+  }
+
   return {
-    state: "suppressed",
+    state: "queued",
     deliveryAllowed: false,
     idempotencyKey: draft.idempotencyKey,
+    holdReason: "provider_armed_awaiting_executor",
   };
 }
