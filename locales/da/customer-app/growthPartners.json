@@ -824,7 +824,12 @@
       "example": "Eksempelprovision på en eksempelordre: {amount}",
       "invalid": "Kontrollér beløb, valuta eller procent før lagring.",
       "saved": "Provisionsregel gemt.",
-      "saveBlocked": "Lagring af provisionsregler åbner, når lagring af programregler er autoriseret for din organisation."
+      "saveBlocked": "Lagring af provisionsregler åbner, når lagring af programregler er autoriseret for din organisation.",
+      "exampleOrderNet": "Eksempelordre netto (ekskl. moms)",
+      "exampleBasis": "Kun illustration. Live-indtægter bruger verificeret betalt netto, ikke dette eksempel.",
+      "overrideHint": "Produktspecifikke regler tilsidesætter denne standard, når de er sat:",
+      "persistedHint": "Viser den gemte standardprovisionsregel for programmet.",
+      "unsetHint": "Ingen gemt standardregel endnu — værdierne nedenfor er kladde, indtil autoriseret gemning lykkes."
     },
     "settings": {
       "title": "Indstillinger",
@@ -872,7 +877,26 @@
       "publishBlocked": "Offentliggørelse åbner, når rekrutteringspublicering er autoriseret for din organisation.",
       "validationFailed": "Udfyld obligatoriske felter med gyldige https-links før lagring.",
       "saved": "Rekrutteringskladde gemt.",
-      "saveBlocked": "Lagring af rekrutteringssiden åbner, når kladdelagring er autoriseret for din organisation."
+      "saveBlocked": "Lagring af rekrutteringssiden åbner, når kladdelagring er autoriseret for din organisation.",
+      "languagesTitle": "Sidesprog",
+      "addLanguage": "Tilføj sprog",
+      "translateWithKompis": "Oversæt med Kompis",
+      "translateBlocked": "Oversæt med Kompis åbnes, når den delte Kompis-oversættelsesmotor er autoriseret for organisationen. Genereret tekst forbliver redigerbar kladde, indtil du gennemgår og offentliggør.",
+      "operatorLocaleHint": "Dit arbejdsområdesprog er {locale}. Indholdssprog nedenfor redigeres separat.",
+      "sharedIdentity": "Delt programidentitet",
+      "localizedContent": "Indhold på {locale}",
+      "advancedSlug": "Avanceret — offentlig sideadresse",
+      "slugHint": "Offentlig sideadresse (slug). Core tildeler den endelige unikke adresse ved offentliggørelse.",
+      "previewDesktop": "Skrivebord",
+      "previewMobile": "Mobil",
+      "cardTitle": "Rekrutteringsside",
+      "cardPublishedBody": "Din offentliggjorte rekrutteringsside er klar til deling. Ansøgere tilslutter sig dette handelsprogram.",
+      "cardDraftBody": "Opsæt og offentliggør rekrutteringssiden, før du deler et offentligt link.",
+      "copyLink": "Kopiér link",
+      "openPage": "Åbn side",
+      "share": "Del",
+      "edit": "Rediger",
+      "linkCopied": "Link kopieret."
     },
     "overview": {
       "setupRecruitment": "Konfigurer rekrutteringsside",
@@ -908,7 +932,13 @@
         "first_confirmed_payment": "First confirmed payment",
         "second_distinct_paid_period": "Second paid subscription period",
         "every_qualifying_payment": "Every qualifying payment"
-      }
+      },
+      "sectionProduct": "Produkt",
+      "sectionCommission": "Provision",
+      "sectionExample": "Illustrativ beregning",
+      "imagePlaceholder": "Billede",
+      "advancedMapping": "Avanceret — butiksmapping",
+      "advancedMappingHint": "Tekniske butiks-id'er ligger her. Mapping kræves stadig for verificeret attribution."
     },
     "sellerProducts": {
       "title": "Mine salgsprodukter",

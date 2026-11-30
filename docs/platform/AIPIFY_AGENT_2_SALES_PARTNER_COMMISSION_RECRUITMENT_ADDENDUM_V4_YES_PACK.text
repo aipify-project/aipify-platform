@@ -1,0 +1,34 @@
+AIPIFY_AGENT_2_SALES_PARTNER_COMMISSION_RECRUITMENT_ADDENDUM_V4 — YES_PACK
+2026-11-30 | Agent 2 | Prepared activations only — no silent enable
+
+YES items below require exact owner confirmation naming the gate. Do not flip flags without YES.
+
+1) MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+   File: lib/sales-partner-commercial-product/commission-rules.ts
+   Effect: PATCH /api/app/sales-partner/commission-rules may persist via Agent 4 Core writer.
+   Owner YES phrase: "YES activate merchant commission rule writes for Sales Partner commercial"
+
+2) PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED
+   File: lib/sales-partner-commercial-product/product-commission-register.ts
+   Effect: POST product commissions may persist via Agent 4 Core writer.
+   Owner YES phrase: "YES activate product commission register writes for Sales Partner commercial"
+
+3) RECRUITMENT_LANDING_WRITES_ACTIVATED
+   File: lib/sales-partner-commercial-product/recruitment-landing.ts
+   Effect: PATCH recruitment drafts (incl. localeVersions presentation contract) may persist.
+   Owner YES phrase: "YES activate recruitment landing draft writes for Sales Partner commercial"
+
+4) RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+   File: lib/sales-partner-commercial-product/recruitment-landing.ts
+   Effect: Publish makes publicPath live; draft languages stay invisible.
+   Owner YES phrase: "YES activate recruitment landing publish for Sales Partner commercial"
+
+5) RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED
+   File: lib/sales-partner-commercial-product/recruitment-locale-versions.ts
+   Effect: Translate with Kompis may call shared authorized Kompis Core runtime; drafts only.
+   Owner YES phrase: "YES activate Translate with Kompis for Sales Partner recruitment locales"
+   Depends: Agent 4 shared Kompis translate contract + entitlement.
+
+NOT in this pack: SQL grants, Stripe, email send, Growth Partners writers, Production data seeds, UnoNight publish of sample copy.
+
+END YES_PACK.

@@ -27,18 +27,22 @@ export const AppVisualColors = {
 } as const;
 
 export const AppVisualClasses = {
-  /** Outer viewport canvas (layer 1). */
-  shellRoot: "aipify-app-shell relative min-h-screen overflow-x-hidden bg-[var(--app-canvas)] text-[var(--app-text)]",
+  /**
+   * Outer viewport canvas (layer 1).
+   * Locked to the viewport so sidebar + topbar stay stable; only mainScroll / navScroll move.
+   */
+  shellRoot:
+    "aipify-app-shell relative h-dvh max-h-dvh overflow-hidden bg-[var(--app-canvas)] text-[var(--app-text)]",
   /** SaaS window over canvas (layer 2). */
   appFrame:
-    "relative z-[1] flex min-h-screen w-full flex-col lg:flex-row lg:rounded-none lg:shadow-[var(--app-shadow-frame)]",
+    "relative z-[1] flex h-full min-h-0 w-full flex-col overflow-hidden lg:flex-row lg:rounded-none lg:shadow-[var(--app-shadow-frame)]",
   sidebar:
     "border-r border-[var(--app-border)] bg-[var(--app-card)]/95 backdrop-blur-[2px]",
   /** Soft translucent surface so canvas waves remain faintly visible behind work content. */
   mainColumn:
-    "relative z-[1] flex min-w-0 flex-1 flex-col bg-[color-mix(in_srgb,var(--app-surface)_82%,transparent)]",
+    "relative z-[1] flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[color-mix(in_srgb,var(--app-surface)_82%,transparent)]",
   mainScroll:
-    "relative z-[1] flex-1 overflow-y-auto scroll-pb-[calc(6rem+env(safe-area-inset-bottom))] px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8 lg:scroll-pb-10 lg:px-10 lg:pb-10",
+    "relative z-[1] min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-pb-[calc(6rem+env(safe-area-inset-bottom))] px-4 py-6 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:py-8 lg:scroll-pb-10 lg:px-10 lg:pb-10",
   card:
     "rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] p-5 shadow-[var(--app-shadow-card)] sm:p-6",
   cardInteractive:

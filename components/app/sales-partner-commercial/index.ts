@@ -10,8 +10,10 @@ export { SalesPartnerCommercialCommissionPanel } from "./SalesPartnerCommercialC
 export { SalesPartnerSellersAdminPanel } from "./SalesPartnerSellersAdminPanel";
 export { SalesPartnerOwnerTabNav } from "./SalesPartnerOwnerTabNav";
 export { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
+export { SalesPartnerRecruitmentOverviewCard } from "./SalesPartnerRecruitmentOverviewCard";
 export { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 export { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
+export { CommissionChoiceTile } from "./CommissionChoiceTile";
 export { SalesPartnerSellerSalesProductsPanel } from "./SalesPartnerSellerSalesProductsPanel";
 export { SalesPartnerMarketingHubPanel } from "./SalesPartnerMarketingHubPanel";
 export { SalesPartnerSalesCommissionHubPanel } from "./SalesPartnerSalesCommissionHubPanel";

@@ -320,7 +320,12 @@
       "example": "Przykładowa prowizja od przykładowego zamówienia: {amount}",
       "invalid": "Sprawdź kwotę, walutę lub procent przed zapisaniem.",
       "saved": "Zasada prowizji zapisana.",
-      "saveBlocked": "Zapisywanie zasad prowizji otwiera się, gdy przechowywanie zasad programu jest autoryzowane dla Twojej organizacji."
+      "saveBlocked": "Zapisywanie zasad prowizji otwiera się, gdy przechowywanie zasad programu jest autoryzowane dla Twojej organizacji.",
+      "exampleOrderNet": "Przykładowe zamówienie netto (bez VAT)",
+      "exampleBasis": "Tylko ilustracja. Żywe zarobki używają zweryfikowanej zapłaconej kwoty netto, nie tego przykładu.",
+      "overrideHint": "Reguły produktowe zastępują tę domyślną, gdy są ustawione:",
+      "persistedHint": "Wyświetlana jest zapisana domyślna reguła prowizji dla programu.",
+      "unsetHint": "Brak zapisanej reguły domyślnej — wartości poniżej to szkic, dopóki autoryzowany zapis nie powiedzie się."
     },
     "settings": {
       "title": "Ustawienia",
@@ -368,7 +373,26 @@
       "publishBlocked": "Publikowanie otwiera się, gdy publikacja rekrutacji jest autoryzowana dla Twojej organizacji.",
       "validationFailed": "Uzupełnij wymagane pola poprawnymi linkami https przed zapisaniem.",
       "saved": "Szkic rekrutacji zapisany.",
-      "saveBlocked": "Zapisywanie strony rekrutacji otwiera się, gdy przechowywanie szkiców jest autoryzowane dla Twojej organizacji."
+      "saveBlocked": "Zapisywanie strony rekrutacji otwiera się, gdy przechowywanie szkiców jest autoryzowane dla Twojej organizacji.",
+      "languagesTitle": "Języki strony",
+      "addLanguage": "Dodaj język",
+      "translateWithKompis": "Przetłumacz z Buddy",
+      "translateBlocked": "Przetłumacz z Buddy otworzy się, gdy wspólny silnik tłumaczeń Buddy będzie autoryzowany dla organizacji. Wygenerowany tekst pozostaje edytowalnym szkicem do czasu przeglądu i publikacji.",
+      "operatorLocaleHint": "Język obszaru roboczego to {locale}. Język treści poniżej edytujesz osobno.",
+      "sharedIdentity": "Wspólna tożsamość programu",
+      "localizedContent": "Treść w {locale}",
+      "advancedSlug": "Zaawansowane — publiczny adres strony",
+      "slugHint": "Publiczny adres strony (slug). Core nadaje ostateczny unikalny adres przy publikacji.",
+      "previewDesktop": "Pulpit",
+      "previewMobile": "Mobilny",
+      "cardTitle": "Strona rekrutacyjna",
+      "cardPublishedBody": "Opublikowana strona rekrutacyjna jest gotowa do udostępnienia. Kandydaci dołączają do tego programu handlowego.",
+      "cardDraftBody": "Skonfiguruj i opublikuj stronę rekrutacyjną przed udostępnieniem publicznego linku.",
+      "copyLink": "Kopiuj link",
+      "openPage": "Otwórz stronę",
+      "share": "Udostępnij",
+      "edit": "Edytuj",
+      "linkCopied": "Link skopiowany."
     },
     "overview": {
       "setupRecruitment": "Skonfiguruj stronę rekrutacji",
@@ -404,7 +428,13 @@
         "first_confirmed_payment": "First confirmed payment",
         "second_distinct_paid_period": "Second paid subscription period",
         "every_qualifying_payment": "Every qualifying payment"
-      }
+      },
+      "sectionProduct": "Produkt",
+      "sectionCommission": "Prowizja",
+      "sectionExample": "Ilustracyjne wyliczenie",
+      "imagePlaceholder": "Obraz",
+      "advancedMapping": "Zaawansowane — mapowanie sklepu",
+      "advancedMappingHint": "Techniczne identyfikatory sklepu są tutaj. Mapowanie nadal jest wymagane do zweryfikowanej atrybucji."
     },
     "sellerProducts": {
       "title": "Moje produkty sprzedażowe",

@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import {
   defaultMerchantCommissionRuleDraft,
   exampleCommissionMajor,
@@ -16,9 +19,39 @@ type Props = { labels: SalesPartnerCommercialLabels };
 
 export function SalesPartnerCommissionRulesPanel({ labels }: Props) {
   const [rule, setRule] = useState<MerchantCommissionRuleDraft>(defaultMerchantCommissionRuleDraft());
+  const [loading, setLoading] = useState(true);
+  const [persisted, setPersisted] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const example = exampleCommissionMajor(rule);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/app/sales-partner/commission-rules", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          rule?: MerchantCommissionRuleDraft;
+          persisted?: boolean;
+        } | null;
+        if (cancelled) return;
+        if (data?.rule) {
+          setRule({ ...defaultMerchantCommissionRuleDraft(), ...data.rule });
+          setPersisted(data.persisted === true);
+        }
+      } catch {
+        if (!cancelled) setNotice(labels.retry);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [labels.retry]);
 
   function selectMode(mode: MerchantCommissionMode) {
     setRule((prev) => ({ ...prev, mode }));
@@ -39,47 +72,72 @@ export function SalesPartnerCommissionRulesPanel({ labels }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(validated.value),
       });
-      const data = (await res.json().catch(() => null)) as { persisted?: boolean } | null;
-      setNotice(
-        data?.persisted === true ? labels.commissionRuleSaved : labels.commissionRuleSaveBlocked,
-      );
+      const data = (await res.json().catch(() => null)) as {
+        persisted?: boolean;
+        rule?: MerchantCommissionRuleDraft;
+      } | null;
+      if (data?.persisted === true) {
+        setPersisted(true);
+        if (data.rule) setRule({ ...defaultMerchantCommissionRuleDraft(), ...data.rule });
+        setNotice(labels.commissionRuleSaved);
+      } else {
+        setNotice(labels.commissionRuleSaveBlocked);
+      }
     } finally {
       setSaving(false);
     }
   }
 
+  if (loading) {
+    return (
+      <div className="flex min-h-[160px] items-center justify-center">
+        <AipifyLoader centered />
+      </div>
+    );
+  }
+
   return (
-    <section className={`${AppLayoutClasses.card} space-y-4`}>
+    <section className={`${AppLayoutClasses.card} space-y-5`}>
       <header className="space-y-1">
         <h2 className="font-semibold">{labels.commissionRuleTitle}</h2>
         <p className="text-sm text-[color:var(--aipify-text-secondary)]">
           {labels.commissionRuleSubtitle}
         </p>
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+          {labels.commissionRuleOverrideHint}{" "}
+          <Link
+            href="/app/sales-partner/sales?tab=products"
+            className="underline text-[color:var(--aipify-link)]"
+          >
+            {labels.salesHubTabProducts}
+          </Link>
+        </p>
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+          {persisted
+            ? labels.commissionRulePersistedHint
+            : labels.commissionRuleUnsetHint}
+        </p>
       </header>
 
-      <div className="flex flex-wrap gap-2">
-        {(["fixed", "percent"] as const).map((mode) => {
-          const selected = rule.mode === mode;
-          return (
-            <button
+      <div className="space-y-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+          {labels.productCommissionSectionCommission}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {(["fixed", "percent"] as const).map((mode) => (
+            <CommissionChoiceTile
               key={mode}
-              type="button"
-              onClick={() => selectMode(mode)}
-              className={`rounded-xl px-4 py-3 text-sm font-medium ${
-                selected
-                  ? "border-2 border-emerald-500 bg-white"
-                  : "border border-[color:var(--aipify-border)] bg-white"
-              }`}
-            >
-              {mode === "fixed" ? labels.commissionRuleFixed : labels.commissionRulePercent}
-            </button>
-          );
-        })}
+              selected={rule.mode === mode}
+              label={mode === "fixed" ? labels.commissionRuleFixed : labels.commissionRulePercent}
+              onSelect={() => selectMode(mode)}
+            />
+          ))}
+        </div>
       </div>
 
       {rule.mode === "fixed" ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="text-sm space-y-1">
+          <label className="space-y-1 text-sm">
             <span>{labels.commissionRuleAmount}</span>
             <input
               type="number"
@@ -92,21 +150,21 @@ export function SalesPartnerCommissionRulesPanel({ labels }: Props) {
                   fixedAmountMajor: e.target.value === "" ? null : Number(e.target.value),
                 }))
               }
-              className="w-full rounded-xl border px-3 py-2"
+              className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
             />
           </label>
-          <label className="text-sm space-y-1">
+          <label className="space-y-1 text-sm">
             <span>{labels.commissionRuleCurrency}</span>
             <input
               value={rule.currency ?? ""}
               onChange={(e) => setRule((prev) => ({ ...prev, currency: e.target.value }))}
-              className="w-full rounded-xl border px-3 py-2"
+              className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
               maxLength={3}
             />
           </label>
         </div>
       ) : (
-        <label className="block text-sm space-y-1 max-w-xs">
+        <label className="block max-w-xs space-y-1 text-sm">
           <span>{labels.commissionRulePercent}</span>
           <input
             type="number"
@@ -120,12 +178,12 @@ export function SalesPartnerCommissionRulesPanel({ labels }: Props) {
                 percentOfEligible: e.target.value === "" ? null : Number(e.target.value),
               }))
             }
-            className="w-full rounded-xl border px-3 py-2"
+            className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
           />
         </label>
       )}
 
-      <label className="block text-sm space-y-1 max-w-xs">
+      <label className="block max-w-xs space-y-1 text-sm">
         <span>{labels.commissionRuleApprovalDelay}</span>
         <input
           type="number"
@@ -138,26 +196,55 @@ export function SalesPartnerCommissionRulesPanel({ labels }: Props) {
               approvalDelayDays: e.target.value === "" ? null : Number(e.target.value),
             }))
           }
-          className="w-full rounded-xl border px-3 py-2"
+          className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
           placeholder={labels.commissionRuleManualReview}
         />
       </label>
 
-      <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-        {labels.commissionRuleExample.replace(
-          "{amount}",
-          example == null ? "—" : String(example),
-        )}
-      </p>
+      <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+          {labels.productCommissionSectionExample}
+        </p>
+        <label className="block max-w-xs space-y-1 text-sm">
+          <span>{labels.commissionRuleExampleOrderNet}</span>
+          <input
+            type="number"
+            min={1}
+            step="0.01"
+            value={rule.exampleOrderNetMajor}
+            onChange={(e) =>
+              setRule((prev) => ({
+                ...prev,
+                exampleOrderNetMajor:
+                  e.target.value === "" ? 1000 : Number(e.target.value) || 1000,
+              }))
+            }
+            className="w-full rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 py-2"
+          />
+        </label>
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+          {labels.commissionRuleExampleBasis}
+        </p>
+        <p className="text-sm font-medium">
+          {labels.commissionRuleExample.replace(
+            "{amount}",
+            example == null
+              ? "—"
+              : `${example}${rule.mode === "fixed" && rule.currency ? ` ${rule.currency}` : ""}`,
+          )}
+        </p>
+      </div>
 
-      <button
-        type="button"
-        disabled={saving || !MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED}
-        onClick={() => void onSave()}
-        className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-      >
-        {labels.save}
-      </button>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          disabled={saving || !MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED}
+          onClick={() => void onSave()}
+          className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+        >
+          {labels.save}
+        </button>
+      </div>
       {notice ? (
         <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
           {notice}
