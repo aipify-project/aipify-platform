@@ -388,6 +388,7 @@ function DashboardShellFrame({
   const commandBarContext = useOptionalCommandBar();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [navSearchQuery, setNavSearchQuery] = useState("");
+  const isCustomerShell = shellVariant === "customer";
 
   const navItems = useMemo<NavItem[]>(
     () =>
@@ -403,33 +404,45 @@ function DashboardShellFrame({
    * Flat product sidebar is retained only when a single synthetic product group is presented.
    */
   const useFlatProductSidebar =
-    shellVariant === "customer" &&
+    isCustomerShell &&
     pathname.startsWith("/app") &&
     Boolean(productContext) &&
     (navGroups?.length ?? 0) <= 1;
 
-  const profileName =
-    customerContext?.profile?.user.full_name ??
-    platformContext?.displayName ??
-    profileFallbackName;
+  // Customer shell must never present Platform Admin identity as a verified customer context.
+  const profileName = isCustomerShell
+    ? customerContext?.profile?.user.full_name ?? profileFallbackName
+    : customerContext?.profile?.user.full_name ??
+      (platformContext.displayName.trim() || null) ??
+      profileFallbackName;
 
-  const companyName =
-    companyNameOverride ??
-    customerContext?.profile?.company.name ??
-    companyFallbackName;
+  const companyName = isCustomerShell
+    ? companyNameOverride ??
+      customerContext?.profile?.company.name ??
+      companyFallbackName
+    : companyNameOverride ??
+      customerContext?.profile?.company.name ??
+      companyFallbackName;
 
-  const profileRoleKey = customerContext?.profile?.user.role
-    ?? platformContext?.platformAdmin?.role
-    ?? "owner";
+  const profileRoleKey = isCustomerShell
+    ? customerContext?.profile?.user.role ?? "owner"
+    : customerContext?.profile?.user.role ??
+      platformContext.platformAdmin?.role ??
+      "owner";
 
-  const profileRole = customerContext?.profile
-    ? roleLabels[customerContext.profile.user.role] ?? customerContext.profile.user.role
-    : platformContext?.platformAdmin
-      ? roleLabels[platformContext.platformAdmin.role] ?? platformContext.platformAdmin.role
-      : roleLabels.owner;
+  const profileRole = isCustomerShell
+    ? customerContext?.profile
+      ? roleLabels[customerContext.profile.user.role] ?? customerContext.profile.user.role
+      : roleLabels.owner
+    : customerContext?.profile
+      ? roleLabels[customerContext.profile.user.role] ?? customerContext.profile.user.role
+      : platformContext.platformAdmin
+        ? roleLabels[platformContext.platformAdmin.role] ?? platformContext.platformAdmin.role
+        : roleLabels.owner;
 
-  const profileLoading =
-    customerContext?.loading ?? platformContext?.loading ?? false;
+  const profileLoading = isCustomerShell
+    ? customerContext?.loading ?? false
+    : customerContext?.loading ?? platformContext.loading ?? false;
 
   useEffect(() => {
     if (commandBarContext) return;
