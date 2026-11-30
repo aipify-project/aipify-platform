@@ -4,7 +4,11 @@
  * Event names are semantic; Core mapping documented per template.
  */
 
-import { renderProductOfAipifyFooter } from "@/lib/aipify-product-attribution";
+import {
+  marketingEmailFooterEligibility,
+  renderAipifySystemEmailFooter,
+  transactionalEmailFooterEligibility,
+} from "@/lib/aipify-product-attribution/email-system-footer";
 import type { SalesPartnerWhiteLabelBranding } from "./white-label";
 import { SALES_PARTNER_EMAIL_COPY } from "./email-i18n";
 
@@ -413,6 +417,12 @@ export type RenderSalesPartnerEmailInput = {
   branding: SalesPartnerWhiteLabelBranding;
   variables?: Record<string, string>;
   ctaHref?: string | null;
+  /**
+   * Promotional Growth Partner recruitment CTA in shared footer.
+   * Default false — contractual/lifecycle notices stay neutral until
+   * caller confirms marketing eligibility for the recipient.
+   */
+  marketingEligible?: boolean;
 };
 
 export type RenderSalesPartnerEmailResult =
@@ -465,10 +475,12 @@ export function renderSalesPartnerSystemEmail(
     }
   }
 
-  const attribution = renderProductOfAipifyFooter({
+  const systemFooter = renderAipifySystemEmailFooter({
+    locale: input.locale,
+    eligibility: input.marketingEligible
+      ? marketingEmailFooterEligibility(true)
+      : transactionalEmailFooterEligibility(),
     module: "sales_partner",
-    channel: "email",
-    placement: "email_footer",
     contentKey: template.key,
   });
 
@@ -501,7 +513,7 @@ export function renderSalesPartnerSystemEmail(
             ${terms && privacy ? " · " : ""}
             ${privacy ? `<a href="${privacy}" style="color:#94a3b8;">Privacy</a>` : ""}
           </p>
-          ${attribution?.html ?? ""}
+          ${systemFooter.html}
         </td></tr>
       </table>
     </td></tr>
@@ -516,7 +528,7 @@ export function renderSalesPartnerSystemEmail(
     "",
     company,
     support,
-    attribution?.plainText?.trim() ?? "Product of Aipify\nhttps://aipify.ai/",
+    systemFooter.plainText.trim(),
   ]
     .filter((line) => line !== "")
     .join("\n");
