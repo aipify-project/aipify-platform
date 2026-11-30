@@ -109,4 +109,6 @@ YES_SP_MESSAGE_OR_EMAIL_LIVE_DELIVERY
 - Store OAuth credential stream (Platform→Core→APP) for Connect
 
 8. DEPLOY
-- PR / merge / Production aliases: filled after merge gate in follow-up ship step of this branch
+- PR: https://github.com/aipify-project/aipify-platform/pull/717
+- Head commit: 3ec5e584d
+- Merge / Production aliases: pending CI + merge gate; VISUAL_QA_BLOCKED until owner session screenshots
