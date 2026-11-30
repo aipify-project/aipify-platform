@@ -4,11 +4,11 @@ import { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
-import { listCustomerFacingMerchantIntegrations } from "@/lib/sales-partner-commercial-product/merchant-conversion";
+import { MerchantIntegrationCard } from "./MerchantIntegrationCard";
+import { listStoreTrackingCards } from "@/lib/sales-partner-commercial-product/commerce-brand-assets";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 
@@ -90,29 +90,31 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
     },
   ];
 
-  const integrations = listCustomerFacingMerchantIntegrations();
+  const trackingCards = listStoreTrackingCards();
 
   const providerCopy: Record<
     string,
-    { title: string; body: string; primaryCta: string; guide: string }
+    { title: string; body: string; primaryCta: string }
   > = {
     shopify: {
       title: labels.settingsTrackingShopifyTitle,
       body: labels.settingsTrackingShopifyBody,
-      primaryCta: labels.settingsTrackingConnectCta,
-      guide: labels.settingsTrackingGuideCta,
+      primaryCta: labels.settingsTrackingConnectStoreCta,
     },
     woocommerce: {
       title: labels.settingsTrackingWooTitle,
       body: labels.settingsTrackingWooBody,
-      primaryCta: labels.settingsTrackingConnectCta,
-      guide: labels.settingsTrackingGuideCta,
+      primaryCta: labels.settingsTrackingConnectStoreCta,
     },
-    generic_webhook: {
+    wordpress: {
+      title: labels.settingsTrackingWordPressTitle,
+      body: labels.settingsTrackingWordPressBody,
+      primaryCta: labels.settingsTrackingSetupCta,
+    },
+    other_store: {
       title: labels.settingsTrackingGenericTitle,
       body: labels.settingsTrackingGenericBody,
       primaryCta: labels.settingsTrackingSetupCta,
-      guide: labels.settingsTrackingGuideCta,
     },
   };
 
@@ -155,7 +157,9 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
       {tab === "communication" ? (
         <SalesPartnerEmailTemplatesAdminPanel labels={labels} locale={locale} />
       ) : null}
-      {tab === "commission" ? <SalesPartnerCommissionRulesPanel labels={labels} /> : null}
+      {tab === "commission" ? (
+        <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
+      ) : null}
       {tab === "program" ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>
           <h2 className="font-semibold">{labels.settingsTabProgram}</h2>
@@ -187,56 +191,24 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
             </div>
           </div>
 
-          <div className="grid gap-3 lg:grid-cols-3">
-            {integrations.map((row) => {
-              const copy = providerCopy[row.provider];
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {trackingCards.map((row) => {
+              const copy = providerCopy[row.id];
               const statusLabel = row.operational
                 ? labels.settingsTrackingOperational
-                : row.prepared
-                  ? labels.settingsTrackingPrepared
-                  : labels.settingsTrackingUnavailable;
+                : labels.settingsTrackingNotConnected;
               return (
-                <article
-                  key={row.provider}
-                  className="flex h-full flex-col rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <PurpleIcon>
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-4 w-4"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-                        </svg>
-                      </PurpleIcon>
-                      <h3 className="font-semibold">{copy?.title ?? row.provider}</h3>
-                    </div>
-                    <AipifyStatusBadge
-                      kind={row.operational ? "completed" : "waiting"}
-                      label={statusLabel}
-                    />
-                  </div>
-                  <p className="mt-3 flex-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                    {copy?.body ?? labels.settingsTrackingBody}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      disabled
-                      className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium opacity-50"
-                      title={labels.settingsTrackingConnectUnavailable}
-                    >
-                      {copy?.primaryCta ?? labels.settingsTrackingConnectCta}
-                    </button>
-                    <span className="inline-flex items-center px-1 text-sm text-[color:var(--aipify-text-muted)]">
-                      {labels.settingsTrackingConnectUnavailable}
-                    </span>
-                  </div>
-                </article>
+                <MerchantIntegrationCard
+                  key={row.id}
+                  brandId={row.brandId}
+                  title={copy?.title ?? row.id}
+                  body={copy?.body ?? labels.settingsTrackingBody}
+                  statusLabel={statusLabel}
+                  statusKind={row.operational ? "completed" : "waiting"}
+                  ctaLabel={copy?.primaryCta ?? labels.settingsTrackingSetupCta}
+                  ctaKind={row.ctaKind}
+                  disabledReason={labels.settingsTrackingConnectUnavailable}
+                />
               );
             })}
           </div>

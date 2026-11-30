@@ -340,20 +340,24 @@
       "tabSettlement": "Ustawienia rozliczeń",
       "trackingBody": "Połącz sklep internetowy, aby rejestrować kwalifikujące sprzedaże i prowizje dla linków sprzedawców.",
       "trackingOperational": "Połączono",
-      "trackingPrepared": "Gotowe do połączenia",
+      "trackingPrepared": "Przygotowane — nieaktywne",
       "trackingUnavailable": "Niedostępne",
       "settlementBody": "Rejestruj zewnętrzne dowody rozliczenia ręcznie. Aipify nie przelewa środków z tego ekranu.",
       "trackingShopifyTitle": "Shopify",
-      "trackingShopifyBody": "Połącz sprzedaż z Shopify z osobistymi linkami sprzedażowymi sprzedawców.",
+      "trackingShopifyBody": "Produkty, zamówienia i potwierdzone płatności.",
       "trackingWooTitle": "WooCommerce",
-      "trackingWooBody": "Rejestruj kwalifikujące sprzedaże ze sklepu WooCommerce.",
+      "trackingWooBody": "Sklep internetowy na WordPress.",
       "trackingGenericTitle": "Inny sklep internetowy",
-      "trackingGenericBody": "Połącz kompatybilną integrację handlową, gdy będzie dostępna dla Twojej organizacji.",
+      "trackingGenericBody": "Kompatybilne połączenie przez API lub webhooki.",
       "trackingConnectCta": "Połącz",
       "trackingSetupCta": "Zobacz konfigurację",
       "trackingGuideCta": "Przewodnik",
       "trackingConnectUnavailable": "Połączenie otwiera się, gdy integracja sklepu jest autoryzowana dla Twojej organizacji.",
-      "trackingCommissionNote": "Prowizja jest liczona tylko z potwierdzonych kwalifikujących sprzedaży — same kliknięcia nigdy nie dają prowizji."
+      "trackingCommissionNote": "Prowizja jest liczona tylko z potwierdzonych kwalifikujących sprzedaży — same kliknięcia nigdy nie dają prowizji.",
+      "trackingNotConnected": "Niepołączone",
+      "trackingWordPressTitle": "WordPress",
+      "trackingWordPressBody": "Śledzenie witryny. Rejestracja sprzedaży wymaga kompatybilnej integracji płatności.",
+      "trackingConnectStoreCta": "Połącz sklep"
     },
     "recruitment": {
       "title": "Strona rekrutacji",
@@ -489,6 +493,23 @@
       "deliveryRecorded": "Zapisano",
       "deliveryDelivered": "Dostarczono",
       "deliveryRead": "Przeczytano"
+    },
+    "commissionSplit": {
+      "exampleTitle": "Przykład prowizji",
+      "sellerEarns": "Sprzedawca zarabia",
+      "companyKeeps": "Firma zatrzymuje",
+      "companyKeepsNamed": "{company} zatrzymuje",
+      "orderValue": "Wartość zamówienia",
+      "sellerCommission": "Prowizja sprzedawcy",
+      "beforeCosts": "Przed innymi kosztami i podatkami.",
+      "sellerLegend": "Sprzedawca",
+      "companyLegend": "Firma",
+      "productPrice": "Cena produktu",
+      "billingOneTime": "Sprzedaż jednorazowa",
+      "billingSubscription": "Subskrypcja",
+      "fixedExceedsOrder": "Stała prowizja nie może przekraczać przykładowego zamówienia netto.",
+      "percentInvalid": "Procent musi być między 0 a 100.",
+      "empty": "Podaj wartości prowizji, aby zobaczyć przykład."
     }
   }
 }

@@ -340,20 +340,24 @@
       "tabSettlement": "Налаштування розрахунків",
       "trackingBody": "Підключіть свій інтернет-магазин, щоб реєструвати кваліфіковані продажі та комісії для посилань продавців.",
       "trackingOperational": "Підключено",
-      "trackingPrepared": "Готово до підключення",
+      "trackingPrepared": "Підготовлено — не в мережі",
       "trackingUnavailable": "Недоступно",
       "settlementBody": "Записуйте зовнішні докази розрахунку вручну. Aipify не переказує кошти з цього екрана.",
       "trackingShopifyTitle": "Shopify",
-      "trackingShopifyBody": "Підключіть продажі з Shopify до особистих посилань продавців.",
+      "trackingShopifyBody": "Товари, замовлення та підтверджені платежі.",
       "trackingWooTitle": "WooCommerce",
-      "trackingWooBody": "Реєструйте кваліфіковані продажі з вашого магазину WooCommerce.",
+      "trackingWooBody": "Інтернет-магазин на WordPress.",
       "trackingGenericTitle": "Інший інтернет-магазин",
-      "trackingGenericBody": "Підключіть сумісну торгову інтеграцію, коли вона доступна для вашої організації.",
+      "trackingGenericBody": "Сумісне підключення через API або webhook.",
       "trackingConnectCta": "Підключити",
       "trackingSetupCta": "Переглянути налаштування",
       "trackingGuideCta": "Посібник",
       "trackingConnectUnavailable": "Підключення відкривається, коли інтеграція магазину авторизована для вашої організації.",
-      "trackingCommissionNote": "Комісія розраховується лише з підтверджених кваліфікованих продажів — самі кліки ніколи не дають комісії."
+      "trackingCommissionNote": "Комісія розраховується лише з підтверджених кваліфікованих продажів — самі кліки ніколи не дають комісії.",
+      "trackingNotConnected": "Не підключено",
+      "trackingWordPressTitle": "WordPress",
+      "trackingWordPressBody": "Відстеження сайту. Реєстрація продажів потребує сумісної платіжної інтеграції.",
+      "trackingConnectStoreCta": "Підключити магазин"
     },
     "recruitment": {
       "title": "Сторінка рекрутингу",
@@ -489,6 +493,23 @@
       "deliveryRecorded": "Записано",
       "deliveryDelivered": "Доставлено",
       "deliveryRead": "Прочитано"
+    },
+    "commissionSplit": {
+      "exampleTitle": "Приклад комісії",
+      "sellerEarns": "Продавець отримує",
+      "companyKeeps": "Компанія залишає",
+      "companyKeepsNamed": "{company} залишає",
+      "orderValue": "Сума замовлення",
+      "sellerCommission": "Комісія продавця",
+      "beforeCosts": "До інших витрат і податків.",
+      "sellerLegend": "Продавець",
+      "companyLegend": "Компанія",
+      "productPrice": "Ціна продукту",
+      "billingOneTime": "Разовий продаж",
+      "billingSubscription": "Підписка",
+      "fixedExceedsOrder": "Фіксована комісія не може перевищувати приклад замовлення нетто.",
+      "percentInvalid": "Відсоток має бути від 0 до 100.",
+      "empty": "Введіть значення комісії, щоб побачити приклад."
     }
   }
 }
