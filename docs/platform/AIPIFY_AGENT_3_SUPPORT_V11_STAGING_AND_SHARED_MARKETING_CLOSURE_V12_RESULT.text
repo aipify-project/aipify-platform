@@ -1,0 +1,55 @@
+AIPIFY_AGENT_3_SUPPORT_V11_STAGING_AND_SHARED_MARKETING_CLOSURE_V12 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO
+- aipify-project/aipify-platform
+- origin/main at start 93fd87666 includes #746 9a40c028f
+- Staging auedugihkduoaikfusqe. Production was read-only.
+
+SQL
+- V11 APPLIED on Staging. SHA ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+- V8 and V9 were not reapplied. V10 was not executed.
+- Postflight: locale function reads default_language and is not executable by authenticated.
+  Signature reader matches the Production contract (logo_url, source, access check) and is executable by authenticated.
+- Signature rows stayed 0. Template rows stayed 2. Ticket count changed only by the labeled retest.
+- Rollback marker for the previous locale function: md5 04644503d201c98a296ddcbf2baba439. No drop.
+
+PARTNER FIXTURE
+- Exact update matched 1 row, terminated -> active, actor 16649acd-2e18-49b8-965d-1cb10c54f6a3.
+- Denied before, allowed for one growth_partner ticket, cross-tenant denied, restored to terminated, denied after.
+- Restored row count 1. Status after the script: terminated.
+- Growth Partner PASS is not a merchant Sales Partner PASS.
+
+S1-S7 (public.v12_support_e2e_results)
+PASS: S1 assign/unassign/suspended/anon · S2 idempotency and cross-tenant · S3 internal note not customer-visible
+      S3b helper ACL permission denied under authenticated · S4 existing timeline 112
+      S5 resolve/reopen · S6 urgent 1 / high 1 / counts.critical 2 / counts.high 4
+      S7e APP two tickets notify 2 and 2, suspended 0 · web notify 2 · partner notify 2
+      S7c read/archive and cross-recipient not_found · S7d reconcile before=after=6
+      S7 public reply include_signature true: persisted, payload hash set, signature_version empty,
+      no signature marker, locale en, replay same ids, changed payload conflict, nosig also persisted
+      app_message_id e6bb9fa7-1507-4f4a-bcc4-ebbe877e3370
+      platform_message_id e2df7efc-ee32-40cd-ae26-8c866238cf58
+NOT RUN: S7_signed_version — zero signature rows, no insert under this order
+NOT RUN: merchant intake — no merchant fixture authorized
+Email was not sent.
+
+TEMPLATES
+- Correction v2 SHA 990e9774f098c58dcb1cb4b138728d0f1f1b1a7b0f1737b1fc0ea54f33ad91bd was not applied.
+- Production active English-under-Norwegian row: 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 (no v2).
+  Active English row: c61f3862-6664-4802-bd47-a29f11a6524a (en v1).
+  Inactive history: e68064f1-e2a4-47a1-9062-af66fd3c7f1f (no v1).
+- Staging active English: 936656cb-1292-4b98-883f-f56d06e0a487 (en v2).
+  Inactive English-under-Norwegian: cab6e62e-9145-4c5a-81f9-09464c82ed12 (no v1).
+- ID-pinned Production archive candidate is prepared and not applied.
+
+COMMUNICATION
+- Publication planner consumes SharedMarketingPublishEvent, fail-closed while publish is off,
+  skips drafts, suspended sellers, and the other program, dedupes per seller, locale user -> org -> en.
+  Withdraw stays out of the contract until a withdraw writer exists. No email.
+
+VISUAL_QA = BLOCKED
+- Owner session required for /platform/support and the APP/partner ticket screens.
+
+COMPLETE=false
+END.

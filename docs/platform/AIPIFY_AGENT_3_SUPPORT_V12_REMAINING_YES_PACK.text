@@ -1,0 +1,55 @@
+AIPIFY_AGENT_3 — REMAINING YES AFTER V12
+PREPARED ONLY. This file does not authorize apply.
+
+1. SIGNED REPLY FIXTURE
+  docs/platform/sql-candidates/support_signature_fixture_v1.sql
+  SHA256 882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
+  actor 1735d241-630f-4499-a89a-47e72852f766
+  env staging:auedugihkduoaikfusqe
+  effect one active signature version only when none is active
+  cleanup set that inserted row is_active false; do not delete
+YES_STAGING_SUPPORT_SIGNATURE_FIXTURE
+  sha256=882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+
+2. MERCHANT SALES PARTNER FIXTURE
+  Not prepared as SQL. There is no merchant intake RPC in the support contract.
+  A separate owner token must name the merchant actor, program, and RPC.
+  Growth Partner evidence does not cover it.
+
+3. TEMPLATE CORRECTION — PRODUCTION ONLY
+  docs/platform/sql-candidates/support_template_locale_correction_v2_production.sql
+  SHA256 29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
+  archives only 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5
+  no delete, no body rewrite
+  Older correction v1 and v2 SHA 990e9774f098c58dcb1cb4b138728d0f1f1b1a7b0f1737b1fc0ea54f33ad91bd stay unapplied.
+YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V2_PRODUCTION
+  sha256=29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
+  env=production:qbcqoixhrvhnuwphefvw
+
+4. BOUNDED EMAIL — still unapproved
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named>
+  event=<support_public_reply|sales_partner.message_received>
+  from=<verified sender>
+  reply_to=<verified reply-to>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+
+5. PRODUCTION SUPPORT SQL — prepared order, not authorized
+  Apply only after a new owner YES. No fixtures in this pack.
+  1 docs/platform/sql-candidates/platform_support_core_security_final_closure_v8.sql
+     SHA256 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  2 docs/platform/sql-candidates/platform_support_core_security_final_closure_v9.sql
+     SHA256 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+  3 docs/platform/sql-candidates/platform_support_core_security_final_closure_v10.sql
+     DO NOT APPLY. Superseded.
+  4 docs/platform/sql-candidates/platform_support_core_security_final_closure_v11.sql
+     SHA256 ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+YES_APPLY_SUPPORT_V8_V9_V11_PRODUCTION
+  env=production:qbcqoixhrvhnuwphefvw
+  order=v8,v9,v11
+  fixtures=forbidden
+  email=forbidden
