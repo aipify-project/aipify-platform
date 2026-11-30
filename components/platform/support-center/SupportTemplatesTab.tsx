@@ -40,7 +40,7 @@ export default function SupportTemplatesTab({
 }: Props) {
   const tl = labels.templates;
   const [query, setQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | Lifecycle>("all");
+  const [statusFilter, setStatusFilter] = useState<"all" | Lifecycle>("active");
   const [localeFilter, setLocaleFilter] = useState("all");
   const [confirm, setConfirm] = useState<
     null | { kind: "archive" | "activate" | "restore"; template: EditableSupportTemplate }

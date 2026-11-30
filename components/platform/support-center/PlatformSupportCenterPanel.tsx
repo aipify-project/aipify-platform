@@ -15,10 +15,13 @@ import {
   listSupportReplyStarterTemplates,
   normalizeSupportTimeline,
   parseSupportCenterTab,
+  parseSupportTemplateOptionValue,
   parseSupportTimelinePage,
   renderSupportSignatureText,
   renderSupportTemplateBody,
+  findActiveSupportTemplate,
   resolveTicketDescription,
+  supportTemplateOptionValue,
   ticketFromDetailItem,
   ticketReference,
   type EditableSupportTemplate,
@@ -77,6 +80,7 @@ type Drafts = {
   replyBaseline: string;
   note: string;
   templateId: string;
+  templateLocale: string;
   /**
    * Stable send idempotency key for this draft — reused until a successful send
    * clears the draft (avoids duplicate customer-visible messages on retry).
@@ -90,6 +94,7 @@ const EMPTY_DRAFTS: Drafts = {
   replyBaseline: "",
   note: "",
   templateId: "",
+  templateLocale: "",
   sendIdempotencyKey: null,
 };
 
@@ -678,6 +683,7 @@ export default function PlatformSupportCenterPanel({
           reply: "",
           replyBaseline: "",
           templateId: "",
+          templateLocale: "",
           sendIdempotencyKey: null,
         });
       },
@@ -760,6 +766,7 @@ export default function PlatformSupportCenterPanel({
     updateDrafts({
       reply: rendered.ok ? rendered.text : template.body,
       templateId: template.id,
+      templateLocale: template.locale,
     });
     setFlash(null);
     setFeedback({
@@ -871,8 +878,15 @@ export default function PlatformSupportCenterPanel({
               ticket={selectedTicket}
               detail={detailView}
               viewerUserId={viewerUserId}
-              templates={templates.map((t) => ({ id: t.id, name: t.name }))}
-              selectedTemplateId={draftsForSelected.templateId}
+              templates={templates.map((t) => ({ id: t.id, name: t.name, locale: t.locale }))}
+              selectedTemplateId={
+                draftsForSelected.templateId && draftsForSelected.templateLocale
+                  ? supportTemplateOptionValue(
+                      draftsForSelected.templateId,
+                      draftsForSelected.templateLocale,
+                    )
+                  : ""
+              }
               replyDraft={replyDraft}
               noteDraft={noteDraft}
               statusChoice={statusChoiceValue}
@@ -886,8 +900,11 @@ export default function PlatformSupportCenterPanel({
               onStatusChoice={(value) =>
                 setStatusChoice({ ticketId: selectedId as string, value })
               }
-              onTemplatePick={(id) => {
-                const tpl = templates.find((t) => t.id === id);
+              onTemplatePick={(value) => {
+                const parsed = parseSupportTemplateOptionValue(value);
+                const tpl = parsed
+                  ? findActiveSupportTemplate(templates, parsed.id, parsed.locale)
+                  : null;
                 if (tpl) insertTemplate(tpl);
               }}
               onSaveDraft={saveDraft}

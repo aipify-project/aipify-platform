@@ -1,0 +1,35 @@
+AIPIFY_AGENT_3 — V11 STAGING PUBLIC REPLY YES PACK
+PREPARED — DO NOT APPLY WITHOUT EXACT OWNER YES
+helpers=0 · No Production · No email · No template data rewrite · No C28E10B3 · No new columns
+
+WHY V10 WAS NOT APPLIED
+The owner YES named SHA 5a746c3e00e5bd6811c5c071a1b52d77929ce5d441c585e5975980c5e6625218.
+Those bytes were verified and then refused:
+- Production already has public.platform_support_get_active_signature().
+  V10 omits source, id, logo_url, is_active, and the access-denied exception contract.
+- Staging users has no preferred_locale. The canonical locale chain is
+  users.preferred_locale when the column exists, else organizations.default_language,
+  else en. V10 returns en and never reads the organization language.
+
+APPLY
+  docs/platform/sql-candidates/platform_support_core_security_final_closure_v11.sql
+  HOLD match SHA256: ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+  env: staging:auedugihkduoaikfusqe ONLY
+  depends on V8 and V9 already applied. Do not reapply V4-V10.
+
+SCOPE
+  - _psv5_support_locale_for_user uses preferred_locale only when the column exists,
+    then organizations.default_language, then en. nb/nn → no.
+  - platform_support_get_active_signature matches the Production reader.
+    Staging has zero signature rows, so found=false is honest. No signature insert.
+  - Retest all S1-S7, including S3b under SET ROLE authenticated, and both
+    include_signature true and false. Expect a persisted reply, payload hash,
+    idempotent replay, changed-payload conflict, and no second signature block.
+
+OWNER PHRASE
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V11_STAGING_AND_PUBLIC_REPLY_RETEST
+  file=docs/platform/sql-candidates/platform_support_core_security_final_closure_v11.sql
+  sha256=ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  email=forbidden
