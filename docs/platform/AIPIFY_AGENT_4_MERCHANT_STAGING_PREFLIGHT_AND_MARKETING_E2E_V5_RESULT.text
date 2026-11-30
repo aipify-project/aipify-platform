@@ -75,7 +75,9 @@ npx tsx lib/sales-partner-commercial-product/operational-isolation.contract.test
 ────────────────────────────────────────
 DEPLOY / PR
 ────────────────────────────────────────
-(filled after merge)
+- PR: https://github.com/aipify-project/aipify-platform/pull/749
+- Commit: 45cf2b300
+- Merge / Production: pending Preview green
 
 ────────────────────────────────────────
 STATUS
