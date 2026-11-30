@@ -1,0 +1,74 @@
+AIPIFY_AGENT_3_COMMUNICATION_EMAIL_INTEGRATION_MASTER_V21_YES_PACK
+Date: 2026-11-30
+Environment: Production (aipify.ai / app.aipify.ai) + Core qbcqoixhrvhnuwphefvw
+Code HEAD (candidate): 643f54dbdd65e1ccb5ee3161cf34d6156d2b6576
+PR: https://github.com/aipify-project/aipify-platform/pull/691
+This file is NOT authorization by itself. Each token below requires exact owner YES on that token.
+
+────────────────────────────────────────
+TOKEN A — MARKETING_FOOTER_POLICY
+4a57fb589592fc3600e0bc1c573140789683079983be6f2d570a2658a57f193c
+Current state: Recruitment CTA rendered only when marketingEligible=true; support/VoC/auth default neutral.
+Expected impact: Legal/policy confirmation that promotional CTA may appear on eligible marketing emails; merchant third-party email remains opt-in.
+Prerequisites: CODE merge + aliases READY
+Preflight: Confirm no fabricated consent; inventory exclusions documented
+Verification: Footer snapshots marketing vs neutral; merchant emails without permission stay neutral
+Rollback: Keep marketingEligible=false at all call sites (default)
+Owner token to reply: YES_V21_MARKETING_FOOTER_POLICY
+
+────────────────────────────────────────
+TOKEN B — SHARED_SYSTEM_EMAIL_TRANSPORT
+Current state: SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED=false
+Expected impact: Enable Resend/shared outbox for listed shared events only after sender/domain verified
+Prerequisites: TOKEN A if marketing CTA will ride with those sends; verified sender; webhook secrets already configured
+Preflight: SPF/DKIM/DMARC evidence; no DNS change in this pack
+Verification: Single approved test recipient; provider accepted + delivery status; no bulk
+Rollback: Set transport flag false; suppress outbox
+Owner token to reply: YES_V21_SHARED_SYSTEM_EMAIL_TRANSPORT
+
+────────────────────────────────────────
+TOKEN C — BOUNDED_TEST_SEND
+Current state: No live sends from V21
+Expected impact: One authorized test address receives footer+locale+track click
+Prerequisites: TOKEN B; owner supplies exact recipient address
+Preflight: Confirm address allowlist; cleanup plan
+Verification: Message ID / provider status; click /r/email-salepartner → growth-partners#apply; no PII in track URL
+Rollback: No further sends; revoke test message if possible
+Owner token to reply: YES_V21_BOUNDED_TEST_SEND:<exact-recipient-redacted-in-logs>
+
+────────────────────────────────────────
+TOKEN D — NEWSLETTER_AUDIENCE_TEMPLATE_SCHEDULE
+Current state: AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED=false; TRANSPORT=false; lifecycle draft only
+Expected impact: Approve audience rules (APP customers + Growth Partners; sellers excluded by default), template, proposed 1st/15th 10:00 Europe/Oslo
+Prerequisites: TOKEN A; TOKEN B optional for test-only preview send
+Preflight: Eligibility recheck at send time; unsubscribe path; emergency pause
+Verification: Dry-run counts; no mass send on deploy; pause prevents queue
+Rollback: scheduleActivated=false; cancel queued occurrence
+Owner token to reply: YES_V21_NEWSLETTER_AUDIENCE_TEMPLATE_SCHEDULE
+
+────────────────────────────────────────
+TOKEN E — EMAIL_SALEPARTNER_TRACK_PERSISTENCE (optional)
+Current state: Redirect only; no Production tracking write
+Expected impact: Aggregate raw request count separate from qualified human visits; fail-closed; no PII
+Prerequisites: Attribution analytics persistence policy
+Verification: Scanner hits not counted as conversions; no duplicate on refresh registration
+Rollback: Disable persistence flag
+Owner token to reply: YES_V21_EMAIL_SALEPARTNER_TRACK_PERSISTENCE
+
+────────────────────────────────────────
+TOKEN F — PRODUCTION_MESSAGE_OR_FEEDBACK_E2E (optional, bounded)
+Current state: VoC F1+A+B previously reported applied; do not replay SQL
+Expected impact: Owner-session support + VoC same-ID reply proof; no fabricated rows left behind
+Prerequisites: Owner browser session; cleanup YES if test rows created
+Verification: Persisted IDs readback both sides
+Rollback / cleanup: Delete or archive test submissions per owner
+Owner token to reply: YES_V21_PRODUCTION_E2E_SESSION
+
+────────────────────────────────────────
+SQL
+No SQL in this pack. Do not reapply V17/V18/V20 VoC migrations.
+
+SECRETS
+Do not print Resend keys or webhook secrets. Rotate only under separate YES.
+
+END OF YES PACK

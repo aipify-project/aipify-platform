@@ -1,0 +1,90 @@
+AIPIFY_AGENT_3_COMMUNICATION_EMAIL_INTEGRATION_MASTER_V21_RESULT
+Date: 2026-11-30
+Agent: Agent 3 — Communication / Support / Customer Engagement
+Repo: aipify-project/aipify-platform
+Branch: agent/communication-email-integration-master-v21-20261130
+HEAD: 643f54dbdd65e1ccb5ee3161cf34d6156d2b6576
+Base: origin/main @ 7c05f80528e35452abb39fd9d3f7b370c4e37d65
+
+STATUS FLAGS
+CODE_READY: true
+INTEGRATION_READY: true (footer + track + inventory + newsletter draft contracts)
+LIVE: false (await merge + both Production aliases READY)
+OPERATIONAL: false (email transport OFF; newsletter schedule OFF)
+E2E_VERIFIED: false (no owner browser session; no authorized live send)
+COMPLETE: false
+
+WHAT SHIPPED
+1. Shared system email footer
+   - lib/aipify-product-attribution/email-system-footer.ts
+   - Approved card: wordmark (aipify-logo-dark.png @ aipify.ai), tagline, optional recruitment CTA, Product of Aipify™, © Aipify Group AS · Norway
+   - Locales: en, no, sv, da, pl, uk, es (NO copy matches owner-approved text)
+   - marketingEligible gate — transactional/auth/support/VoC default neutral (no CTA)
+2. Tracked recruitment route
+   - GET /r/email-salepartner → https://aipify.ai/growth-partners#apply (302, fixed allowlist)
+   - Alias GET /email-salepartner → /r/email-salepartner (single count surface)
+   - No recipient/tenant/email query params; Product of Aipify UTM campaign unchanged
+3. Call-site wiring
+   - Sales Partner email templates use renderAipifySystemEmailFooter (marketingEligible opt-in)
+   - Growth Partner communications HTML/plain append shared footer
+   - shared-system-email-events drafts carry footerEligibility + recruitTrackPath
+4. Inventory + matrix
+   - lib/communication/email-event-inventory.ts
+   - lib/communication/communication-matrix.ts (directions A–F)
+5. Newsletter (gated)
+   - lib/communication/aipify-newsletter.ts
+   - Draft HTML/text with product cards + footer + unsubscribe links
+   - Proposed schedule 1st/15th 10:00 Europe/Oslo — AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED=false
+   - AIPIFY_NEWSLETTER_TRANSPORT_ALLOWED=false; merchant sellers excluded by default
+
+TESTS (esbuild-bundle + node; tsx IPC blocked in this environment)
+- email-system-footer.test.ts: ok
+- email-salepartner-track.test.ts: ok
+- aipify-newsletter.test.ts: ok
+- email-event-inventory.test.ts: ok
+- communication-matrix.test.ts: ok
+- shared-system-email-events.test.ts: ok
+- attribution.contract.test.ts: ok
+
+BASELINE RECHECK
+- Email transport: SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED=false (unchanged)
+- Wordmark asset HEAD https://aipify.ai/website-kompis/design-v1/brand/aipify-logo-dark.png → 200
+- Growth Partners page HEAD https://aipify.ai/growth-partners → 200
+- Production Core VoC SQL recheck: Supabase connection timeout/startup during this run — do not treat as schema drift; prior V20 report: F1+A+B applied. No SQL replay performed.
+
+NOT DONE / BLOCKED (owner action)
+- Merge PR + confirm both Production aliases READY
+- Exact YES: marketing footer policy / merchant permission
+- Exact YES: shared system email transport activation (Resend)
+- Exact YES: newsletter audience + template + schedule activation
+- Exact YES: production tracking persistence for /r/email-salepartner (optional)
+- Exact YES: bounded test recipient send + cleanup
+- Owner E2E checklist (support/VoC/partner/seller/newsletter preview) with real session evidence
+
+PROVIDER EXCEPTIONS (inventory)
+- Stripe receipts — Agent 1 / provider owned; do not duplicate
+- Supabase Auth templates — customize only where provider allows; neutral attribution
+
+CHANGED FILES (commit 643f54dbd)
+app/r/email-salepartner/route.ts
+app/email-salepartner/route.ts
+lib/aipify-product-attribution/email-system-footer.ts (+ tests)
+lib/aipify-product-attribution/coverage-map.ts
+lib/aipify-product-attribution/index.ts
+lib/communication/aipify-newsletter.ts (+ test)
+lib/communication/communication-matrix.ts (+ test)
+lib/communication/email-event-inventory.ts (+ test)
+lib/communication/shared-system-email-events.ts (+ test)
+lib/partner-communications-email/render-html.ts
+lib/sales-partner-commercial-product/email-templates.ts
+.gitignore (.tmp-tsx/)
+
+YES PACK
+docs/platform/AIPIFY_AGENT_3_COMMUNICATION_EMAIL_INTEGRATION_MASTER_V21_YES_PACK.text
+(and Downloads copy when writable)
+
+END OF RESULT
+
+FILE_SHA256
+RESULT: d472978b515b17695db77adc497dcd9a7bde93ea98fdb636a569e20ea106668b
+YES_PACK: 422f5c31d452b8564f2d599891d4256add7af940a0d610887bf526a1cb0d3917
