@@ -1,0 +1,118 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_COMMERCIAL_OPERATIONAL_CLOSURE_AFTER_G1_V2_STAGING_YES_PACK
+Agent 1 | 2026-11-30 | PREPARED_ONLY | Production EXCLUDED
+
+This pack publication alone does NOT authorize execution.
+Owner approval = explicitly send named tokens below with this file.
+SINGLE AGENT ONLY. Target: Staging Core auedugihkduoaikfusqe ONLY.
+No Production qbcqoixhrvhnuwphefvw. No Stripe charges. No email. No auth.users create.
+No Website Kompis Public Chain edits. No G2. No P1–P4/B3/G1 reapply.
+
+========================================================================
+BASELINE (read-only before apply)
+========================================================================
+Staging: installations=true · appearance_org=true · customer_websites=false
+  appearance_by_install=false · entitlements table present · product_chk excludes design_pack
+  admin_provision_commercial_entitlement present (design_pack_site_scope_required)
+Expected deltas after full sequence:
+  + website_kompis_appearance_settings_by_install / published_by_install + RPCs
+  + admin_commercial_site_entitlements + design pack site provision/revoke/list RPCs
+  + synthetic org/install fixtures (bounded UUIDs below)
+  entitlement_rows for website_kompis prerequisite on synthetic org only
+Rollback: drop new functions/tables per candidate headers; delete fixture UUIDs only
+
+Authoritative site key: installation_id
+  installations.customer_id = organization_id (APP pattern)
+  website_id optional when customer_websites exists (not on Staging today)
+
+Commercial contract (already owner-approved policy — not Stripe authorization):
+  design_pack · one-time 24900 NOK minor ex VAT · per installation
+  requires active kompis_web/website_kompis · all premium themes for licensed install
+  standard themes remain free · no org-wide unlock · no hardcoded UI price
+
+========================================================================
+EXECUTION ORDER (Staging only)
+========================================================================
+
+STEP S1 — Appearance per-site SQL
+Token: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+Then grants:
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+  SHA256: d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+Security: SECURITY DEFINER · revoke public/anon/authenticated · org+install match
+Does NOT flip PUBLISH_LIVE / WRITER_LIVE · does NOT touch public chain
+
+STEP S2 — Site-scoped Design Pack entitlement writer
+Token: YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  SHA256: de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+Then grants:
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  SHA256: 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+Effects:
+  + admin_commercial_site_entitlements (product_key=design_pack only)
+  + admin_provision_design_pack_site_entitlement (admin JWT or service_role payment)
+  + admin_revoke_design_pack_site_entitlement
+  + list_design_pack_site_entitlements → entitledInstallIds[]
+Does NOT add design_pack to org-level product_chk
+Org dispatcher remains design_pack_site_scope_required
+
+STEP S3 — Synthetic fixture + E2E harness seed
+Token: YES_STAGING_DESIGN_PACK_SITE_SCOPED_E2E_HARNESS_V1
+  File: docs/sql-candidates/20261130_staging_design_pack_site_entitlement_e2e_harness_v1.sql
+  SHA256: fce0bed2ae678adcb22e45104c9e1eb1042f69bd7816875f95bcb0f2f9ed3f03
+Fixture scope (ONLY these UUIDs):
+  org       aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  install_a aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0102
+  install_b aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0103
+  foreign   aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0199
+Actor: existing Staging platform administrator JWT (no new auth users)
+Postflight required (same session):
+  multi-site grants · idempotent replay · cross-tenant deny · anon deny
+  org-level design_pack still fail-closed · revoke · list entitledInstallIds
+  simulated verified_payment only via service_role source=verified_payment (no Stripe)
+  cleanup fixture UUIDs after PASS
+
+STEP S4 — Optional admin Sales Partner grant E2E (separate product plane)
+Token: YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+Requires owner bind:
+  owner_tenant_id / organization_id: <UUID — prefer synthetic, not real customer>
+  product: sales_partner_commercial
+  capacity: <N>
+  license_type: admin_manual
+  reason: <≥8 chars>
+  idempotency_key: <text>
+Also requires execute-flag YES if code path still disabled:
+  YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+P3 ACL: service_role only for assign RPC; Platform API must verify is_platform_admin first
+
+========================================================================
+NOT IN THIS STAGING PACK (separate later YES)
+========================================================================
+YES_DESIGN_PACK_STRIPE_BIND — owner Stripe Dashboard create/bind 24900 NOK one_time
+YES_DESIGN_PACK_CHECKOUT_LIVE — purchaseCtaAllowed path
+YES_DESIGN_PACK_FINANCIAL_TEST — bounded test charge
+YES_APPEARANCE_PUBLISH_LIVE — code constant
+YES_PRODUCTION_* for appearance/site writer after Staging green
+Website Kompis Public Chain named freeze YES
+G2 Production company-address smoke
+
+========================================================================
+OWNER APPROVAL LINES (include only what you authorize)
+========================================================================
+YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  Environment: Staging auedugihkduoaikfusqe
+YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+YES_STAGING_DESIGN_PACK_SITE_SCOPED_E2E_HARNESS_V1
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: <UUID>
+  product: sales_partner_commercial
+  capacity: <N>
+  license_type: admin_manual
+  reason: <text>
+  idempotency_key: <text>
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+END.

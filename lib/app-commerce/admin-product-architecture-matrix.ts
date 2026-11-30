@@ -73,12 +73,12 @@ export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectur
     productKey: "design_pack",
     displayFamily: "Design Pack",
     entitlementPlane: "tenant_modules_or_product_access",
-    existingAdminRpc: "admin_provision_commercial_entitlement",
+    existingAdminRpc: "admin_provision_design_pack_site_entitlement",
     sqlCandidatePath:
-      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql",
+      "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql",
     schemaSupportsAdminGrantToday: false,
     notes:
-      "Agent 2 key design_pack / capability kompis_design_studio. Free admin grant must keep website scope + active Web prerequisite. Paid catalog is 249 NOK ex VAT one-time — not created here.",
+      "Site-scoped only (installation_id). Org-level admin_provision_commercial_entitlement stays fail-closed. Paid catalog 24900 NOK minor ex VAT one-time after Stripe YES — never hardcoded in UI.",
   },
   {
     productKey: "future_catalog_product",

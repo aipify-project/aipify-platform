@@ -5,9 +5,10 @@ G2: DEFERRED (no Production synthetic write smoke)
 SQL re-apply / B3 / Design Pack unlock / Stripe writes / email / license grants: NOT executed
 
 COMPLETE=false
-  G1 LIVE code activated and unit-tested; Production READY deploy evidence required on merge SHA
+  G1 LIVE code activated, unit-tested, merged, and Production READY on both projects (merge SHA)
   Owner UI verify (Edit company open) remains VISUAL_QA_BLOCKED without platform-admin browser session
   Commercial Design Pack / Stripe / grant / Product Center items prepared only
+  G1 functional code path evidenced; owner visual acceptance still required for COMPLETE=true on Edit company
 
 ========================================================================
 1) G1 — COMPANY ADDRESS PERMANENT LIVE
@@ -172,10 +173,15 @@ No P1–P4 re-apply · No B3 re-apply · No G2 mutation · No new SQL apply
 No Design Pack unlock · No Stripe writes/charges · No email · No actual license grants
 Single agent only
 
-Deploy evidence (filled after merge):
-  MERGE_SHA: <pending>
-  aipify-platform Production: <pending>
-  aipify-platform-iz5z Production: <pending>
-  Preview both projects: <pending>
+Deploy evidence:
+  Feature HEAD (PR): ef0185b76d27bbaea1b20c768c3d9d080aa8c1ea
+  MERGE_SHA: e5a41b9e01964d72cbcad6e6432a7fada57cd0e0 (PR #727)
+  Preview READY (feature SHA ef0185b76):
+    aipify-platform: dpl_7bHj7hX5y1WsQerZPqXFEpZFFC26 READY
+    aipify-platform-iz5z: dpl_BZeGNiEe1Zrmcm66xxoQxiu455K8 READY
+  Production READY (merge SHA e5a41b9e0; LIVE=true in tree):
+    aipify-platform: dpl_BdrXom2KKjQQTYmGypKNP7Wf1ope READY · alias app.aipify.ai
+    aipify-platform-iz5z: dpl_Bekir295ZPoPUsnadoibiRzDePqY READY · alias aipify.ai / www / super
+  Note: later main SHA ee823b73c (#732) also contains G1 LIVE ancestry; may supersede aliases after READY.
 
 END OF RESULT.

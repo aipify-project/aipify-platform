@@ -43,13 +43,19 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
     "Financial charge / test charge without YES_DESIGN_PACK_FINANCIAL_TEST",
   ],
   openYesIds: {
+    appearancePerSiteSql: "YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL",
+    siteScopedEntitlementWriter: "YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1",
     stripeBind: "YES_DESIGN_PACK_STRIPE_BIND",
     checkoutLive: "YES_DESIGN_PACK_CHECKOUT_LIVE",
     adminTestGrant: "YES_DESIGN_PACK_ADMIN_TEST_GRANT",
     financialTest: "YES_DESIGN_PACK_FINANCIAL_TEST",
   },
-  /** Next gated YES after owner price/scope — Stripe bind. */
-  openYesId: "YES_DESIGN_PACK_STRIPE_BIND" as const,
+  siteEntitlementCandidatePath:
+    "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql" as const,
+  siteEntitlementGrantsPath:
+    "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql" as const,
+  /** Next gated Staging YES — appearance + site writer before Stripe. */
+  openYesId: "YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1" as const,
   fulfilledOwnerYesIds: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.openYesFulfilled,
   /** Appearance draft/publish must become per-install before public bind. */
   appearancePersistenceGap: {

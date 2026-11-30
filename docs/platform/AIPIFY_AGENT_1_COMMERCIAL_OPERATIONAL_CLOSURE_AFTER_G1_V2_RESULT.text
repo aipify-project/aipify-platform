@@ -1,0 +1,109 @@
+AIPIFY_AGENT_1_COMMERCIAL_OPERATIONAL_CLOSURE_AFTER_G1_V2_RESULT
+Agent 1 | 2026-11-30 | helpers=0 | subagents=0 | background=0
+Repo verified: aipify-project/aipify-platform · worktree isolated
+COMPLETE=false
+
+STATUS LAYERS
+  CODE_LIVE: G1 company-address LIVE=true on Production ancestry (ee823b73 contains e5a41b9e0)
+  STAGING_E2E: Design Pack site writer + appearance + harness PREPARED (not applied)
+  OPERATIONAL: Stripe/checkout/grants still gated · VISUAL_QA_BLOCKED for Edit company
+  BLOCKERS: owner Staging YES for Design Pack SQL batch; owner visual; Stripe bind YES
+
+========================================================================
+REQUIREMENT → EVIDENCE MATRIX
+========================================================================
+R1 Baseline / no reapply P1-P4 B3 D/E G1
+  EVIDENCE: G1_IN_MAIN=yes (e5a41b9e0 ⊂ origin/main). LIVE flag true on origin/main.
+  Production READY (G1 ancestry): aipify-platform dpl_CNEW9Nt5… READY alias app.aipify.ai
+    sha ee823b73c · aipify-platform-iz5z dpl_DPkRcoau… READY sha ee823b73c
+  Prior G1 RESULT SHA MATCH eebb0b7af7bc9260cfc82744bf109ceb462bd1f28d779ff617cfae851c328421
+  Prior YES PACK SHA MATCH 35805e6cb1c2ff6725cb9d93ed6b88f293a8256b911c506d3d07ffcb994dfe16
+  No SQL re-apply this assignment.
+
+R2 Owner Edit company visual
+  ROUTE: https://app.aipify.ai/platform/customers/<customerId>
+  Panel: CompanyAddressEditCard (COMPANY_ADDRESS_WRITE_CORE_LIVE=true)
+  OWNER TEST STEPS:
+    1. Sign in as platform administrator (is_platform_admin).
+    2. Open /platform/customers → select a customer → Company / invoice section.
+    3. Confirm Edit company is enabled (not amber coreGateLocked).
+    4. Open editor: company + invoice fields visible; Copy company→invoice checkbox present.
+    5. Confirm legal name / organization number NOT editable (legalLockedNote).
+    6. Leave confirmation unchecked or reason <3 chars → Save disabled / validation.
+    7. DO NOT save on real customers under this assignment (G2 deferred).
+  STATUS: VISUAL_QA_BLOCKED (no platform-admin browser session in agent).
+  Code contract: confirmation+reason mandatory; writes → Core RPC only; unauthorized→forbidden.
+
+R3 Design Pack joint contract / Staging plan
+  Appearance per-site SHA VERIFIED:
+    website_kompis_appearance_per_site_v1.sql
+    2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+    grants d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+  Schema (read-only):
+    Production: customer_websites=true · installations=true · appearance_org=true
+      appearance_by_install=false · product_chk excludes design_pack · site_scope_required=true
+    Staging: customer_websites=false · installations=true · appearance_org=true
+      appearance_by_install=false · product_chk excludes design_pack
+  Authoritative site FK: installation_id (installations.customer_id = organization_id)
+  website_id optional metadata when customer_websites present (Production only today)
+  NEW executable candidate prepared (was missing as single file):
+    admin_provision_design_pack_site_entitlement_v1.sql
+    SHA256 de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+    grants 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+    E2E harness fce0bed2ae678adcb22e45104c9e1eb1042f69bd7816875f95bcb0f2f9ed3f03
+  Transfer policy: no silent transfer on domain/install replace — revoke + new grant
+  Org-level design_pack remains fail-closed
+  Public chain: FROZEN (no edits)
+  SQL APPLY: NOT executed (await Staging YES pack)
+
+R4 Stripe / Product Center checklist (read-only; no writes)
+  Design Pack: 24900 minor NOK ex VAT one_time · purchaseCtaAllowed=false · stripeBindAllowed=false
+  Owner must do in Stripe (live) under YES_DESIGN_PACK_STRIPE_BIND:
+    Products → Add product “Aipify Design Pack” → one-time price 249.00 NOK
+    Tax behavior exclusive (ex VAT) · currency NOK · metadata product_key=design_pack
+    Copy price_… / prod_… IDs for Core catalog bind (Agent 1)
+  Owner must do for checkout live (separate YES):
+    Confirm webhook endpoint + signature secret already on APP; no secret in reports
+    Confirm invoice/receipt fields for APP billing history
+  Existing Sales Partner (authoritative code bindings — not invented):
+    TEST: prod_ViTvt43tRKdImX / price_1Uh2xcJYPkrdM68VKKc4Y2hJ · 49900 · month · max sellers 10
+    LIVE: prod_ViYmbLiCW9Ziyi / price_1Uh7ejJYPkrdM68VJQBydK4H · same commercial terms
+  Growth Partners catalog ≠ merchant Sales Partner (separate planes preserved)
+  Product journey contract: Product Center → /app/explore → info/package → checkout(gated)
+    → verified payment → entitledInstallIds → My Products → /app/website-kompis/design-studio
+  Agent 2 owns UI presentation; Agent 1 owns commercial truth
+  No fake purchasable CTA; no Design Pack Stripe create this assignment
+
+R5 Admin license grant / P3
+  admin_assign_sales_partner_commercial_license: service_role EXECUTE only; is_platform_admin in body
+  Platform prepare API: auth.getUser + is_platform_admin; dry-run only
+  ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED=false (unchanged)
+  Design Pack admin grants MUST use site RPC after Staging writer YES — not org dispatcher
+  No actual grants · no email
+
+R6 P1–P7 reconciliation (safe)
+  Company address CODE_LIVE · G2 deferred · Design Pack fail-closed until Staging YES
+  Zero entitlement_rows treated as verified zero (not unknown) on Production baseline
+  No fabricated paid/license status
+
+R7 Release constraints
+  No G2 · no new products · no P1-P4/B3/G1 reapply · no SQL apply · no Stripe · no email
+  Ordinary code contract updates + candidates prepared for merge this assignment
+
+========================================================================
+TESTS RUN (this assignment)
+========================================================================
+PASS customer-company-address-write.test.ts
+PASS admin-commercial-provisioning.test.ts
+PASS v8-operational.test.ts (openYesId → site writer Staging token)
+PASS design-pack-v6.test.ts
+
+========================================================================
+NEXT ACTIONS (priority)
+========================================================================
+1) Owner send Staging YES pack (appearance + site writer + harness) — see companion YES PACK
+2) Owner visual Edit company on app.aipify.ai (steps above)
+3) After Staging E2E green: Stripe bind YES then checkout YES
+4) Admin grant E2E YES only with exact synthetic org/product/capacity
+
+END OF RESULT.
