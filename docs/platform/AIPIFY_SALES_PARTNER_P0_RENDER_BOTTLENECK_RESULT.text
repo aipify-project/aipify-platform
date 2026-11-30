@@ -1,0 +1,63 @@
+AIPIFY_SALES_PARTNER_P0_RENDER_BOTTLENECK_RESULT
+Agent 4 · single agent · 2026-11-30
+helper agents created = 0 · delegated agents active = 0
+
+OWNER SIGNAL
+- PR #702 LIVE on both Production aliases.
+- Owner speed test FAILED — Sales Partner stays on "Aipify is preparing your content".
+- Sidebar icons / org identity / licensed module nav visible; other APP modules fast.
+
+VERIFIED ROOT CAUSE (new Production runtime evidence)
+1) Soft-nav placeholder:
+   app/app/loading.tsx → AipifyLoader → AIPIFY_LOADER_DEFAULT_LABEL
+   = "Aipify is preparing your content"
+   Shell (sidebar) already painted; nested Sales Partner RSC never finishes → content stuck.
+
+2) Production function log bursts (app.aipify.ai, ~06:00–06:06 UTC):
+   Simultaneous GET /app/sales-partner, /sellers, /sales, /marketing, /messages, /settings
+   within the same second — GroupedSidebar prefetch=true for salesPartner fan-out.
+   3h path counts: settings 93 · marketing 73 · sales 71 · overview 70 · messages 66 · sellers 55.
+
+3) Critical path still blocked after #702 parallelization:
+   resolveCommercialPanelAccess Promise.all waited on resolvePartnersPortalServerAccess
+   (growth RPC + CSP status + optional overview) even for paid tenant_commercial owners.
+   resolveCommerceOrganizationId still called supabase.auth.getUser() (Auth network)
+   and a second get_app_organization_context instead of #707 getRequestAppOrganizationContext.
+   loadCommercialSalesPartnerPage awaited readTenantCommercialMembershipSummary
+   (service-role program + memberships) before primary labels/dashboard could render.
+
+EXACT BOTTLENECK
+- Function: resolveCommercialPanelAccess (commercial-panel-access.ts)
+  Dependency: resolvePartnersPortalServerAccess on licensed commercial APP path
+- Function: resolveCommerceOrganizationId (resolve-tenant.ts)
+  Dependency: auth.getUser() + duplicate org RPC
+- Function: loadCommercialSalesPartnerPage
+  Dependency: readTenantCommercialMembershipSummary (optional seats)
+- Trigger amplifier: GroupedSidebar prefetch for group id "salesPartner"
+- UI surface: app/app/loading.tsx AipifyLoader default label
+
+COMPARE vs FAST APP MODULE
+- Fast modules reuse APP shell + #707 request-scoped org context; no Growth/CSP gate;
+  no membership service-role waterfall; sidebar prefetch does not multiply entitlement gates.
+- Sales Partner nested layout re-resolved entitlement with CSP + getUser + membership.
+
+FIX (ordinary code)
+1) Commercial-first short-circuit: when prefer=sales_partner_commercial|auto and
+   commercialLane.mayOperate → return allowed without awaiting Growth/CSP.
+2) resolveCommerceOrganizationId → getAuthenticatedUserFromSession +
+   getRequestAppOrganizationContext (#707 single-flight).
+3) loadCommercialSalesPartnerPage: includeMembershipSummary=false; no membership await;
+   overview shows "—" for seats until a dedicated surface loads them.
+4) GroupedSidebar: prefetch=false for group.id === "salesPartner".
+
+SECURITY
+- Still fail-closed; still requires operational commercial license or CSP/growth;
+- No license bypass; no new licenses; no Production load test.
+
+MEASUREMENT
+- Before (Production logs): multi-route simultaneous entitlement RSC + stuck preparing content.
+- After: structural request reduction on licensed path (no CSP wait, no getUser, no membership
+  on primary page, no N-way prefetch). Owner must re-run speed test — COMPLETE not claimed.
+
+REGRESSION
+npx tsx lib/sales-partner-commercial-product/commercial-entitlement-state.test.ts

@@ -614,7 +614,11 @@ export default function GroupedSidebar({
                       item={{ ...item, icon: getNavIcon(item.id) }}
                       isActive={item.id === activeId}
                       activeAccent={activeAccent}
-                      prefetch={group.id !== "support"}
+                      // Sales Partner RSC gates are heavier than ordinary APP modules —
+                      // disable Link prefetch so expanding the group does not fan out
+                      // N concurrent entitlement renders (Production evidence: simultaneous
+                      // /app/sales-partner/* bursts while soft-nav stays on preparing content).
+                      prefetch={group.id !== "support" && group.id !== "salesPartner"}
                       trailing={
                         isPlatform && item.id === "support" ? <PlatformSupportNavBadge /> : undefined
                       }

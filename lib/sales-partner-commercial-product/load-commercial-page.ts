@@ -2,11 +2,13 @@
  * Shared loader for commercial Sales Partner APP pages.
  * Branches CSP re-exports vs tenant_commercial surfaces.
  * Transient entitlement failures are not treated as unlicensed.
+ *
+ * Seat/membership counts are secondary — primary authorized chrome must render
+ * without waiting on service-role membership queries.
  */
 
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import type { CommercialEntitlementState } from "./commercial-entitlement-state";
-import { readTenantCommercialMembershipSummary } from "./tenant-membership-summary";
 import { getSalesPartnerCommercialLabels } from "./labels";
 import { getLocale } from "@/lib/i18n/get-locale";
 
@@ -30,7 +32,7 @@ export type CommercialPageContext =
 
 /**
  * APP /app/sales-partner/* loader.
- * Shares the layout entitlement gate cache (membership counts loaded separately).
+ * Shares the layout entitlement gate cache. Does not block on membership seats.
  */
 export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageContext> {
   const access = await resolveCommercialPanelAccess({
@@ -58,25 +60,16 @@ export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageCo
     return { mode: "csp" };
   }
 
-  const [locale, membership] = await Promise.all([
-    getLocale(),
-    access.organizationId && access.programId
-      ? readTenantCommercialMembershipSummary({
-          organizationId: access.organizationId,
-          programId: access.programId,
-          maxActiveSellers: access.maxActiveSellers,
-        })
-      : Promise.resolve(null),
-  ]);
+  const locale = await getLocale();
   const labels = await getSalesPartnerCommercialLabels(locale);
   return {
     mode: "tenant_commercial",
     licenseActive: true,
     licenseLevelKey: access.licenseLevelKey,
     maxActiveSellers: access.maxActiveSellers,
-    activeSellerCount: membership?.activeSellerCount ?? access.activeSellerCount,
-    pendingInvitationCount:
-      membership?.pendingInvitationCount ?? access.pendingInvitationCount,
+    // Secondary: overview shows "—" until a dedicated surface loads seats.
+    activeSellerCount: null,
+    pendingInvitationCount: null,
     organizationId: access.organizationId,
     programId: access.programId,
     labels,
