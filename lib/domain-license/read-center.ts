@@ -3,6 +3,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { organizationMembershipCanManageDomains } from "./membership-role";
 import type { DomainLicenseCenter, DomainRecord } from "./types";
+import { buildDomainCapacitySnapshot } from "./capacity-snapshot";
 
 /**
  * Page loads must not call get_domain_license_center or get_companion_domain_context.
@@ -156,17 +157,24 @@ export async function readOrganizationDomainCenter(
       .maybeSingle();
     if (!poolResult.error && poolResult.data && typeof poolResult.data === "object") {
       const pool = poolResult.data as Row;
-      const included = typeof pool.included_licenses === "number" ? pool.included_licenses : 0;
-      const purchasedAdditional = typeof pool.purchased_licenses === "number" ? pool.purchased_licenses : 0;
-      const used = active.length + pending.length;
-      const purchased = included + purchasedAdditional;
-      licenseSummary = {
-        purchased,
-        used,
-        available: Math.max(0, purchased - used),
-        included,
-        purchased_additional: purchasedAdditional,
-      };
+      const snapshot = buildDomainCapacitySnapshot(
+        {
+          includedLicenses:
+            typeof pool.included_licenses === "number" ? pool.included_licenses : null,
+          purchasedAdditionalLicenses:
+            typeof pool.purchased_licenses === "number" ? pool.purchased_licenses : null,
+        },
+        { usedCount: active.length + pending.length },
+      );
+      if (snapshot.state === "known") {
+        licenseSummary = {
+          purchased: snapshot.total,
+          used: snapshot.used,
+          available: snapshot.available,
+          included: snapshot.included,
+          purchased_additional: snapshot.purchasedAdditional,
+        };
+      }
     }
   } catch {
     licenseSummary = undefined;

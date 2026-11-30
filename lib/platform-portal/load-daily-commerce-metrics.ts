@@ -3,6 +3,7 @@ import {
   buildDailyCommerceMetrics,
   europeOsloDayBounds,
   extractCheckoutAmountMajor,
+  extractCommerceIdentityFromPayload,
   rollingElapsedWindowBounds,
   type DailyCommerceMetrics,
   type DailyCommerceOrgRow,
@@ -54,6 +55,7 @@ export async function loadDailyCommerceMetricsForDashboard(
       const eventType = typeof row.event_type === "string" ? row.event_type.trim() : "";
       if (eventType && eventType !== "payment_succeeded") continue;
       const extracted = extractCheckoutAmountMajor(row.raw_payload);
+      const identity = extractCommerceIdentityFromPayload(row.raw_payload);
       const organizationId =
         extracted.organizationId ||
         (typeof row.customer_id === "string" ? row.customer_id : null);
@@ -66,6 +68,10 @@ export async function loadDailyCommerceMetricsForDashboard(
         productKey: extracted.productKey,
         paymentStatus: "paid",
         provider: typeof row.provider === "string" ? row.provider : "stripe",
+        invoiceRef: identity.invoiceRef,
+        checkoutSessionId: identity.checkoutSessionId,
+        paymentIntentId: identity.paymentIntentId,
+        subscriptionId: identity.subscriptionId,
       });
     }
 

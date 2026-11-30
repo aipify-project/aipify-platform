@@ -1,0 +1,207 @@
+AIPIFY_AGENT_1_COMMERCIAL_OPERATIONAL_INTEGRATION_MASTER_V23_RESULT
+Agent 1 | Commercial, Payments, Licensing and Finance
+Date: 2026-11-30
+COMPLETE=false
+
+================================================================================
+SINGLE-AGENT COMPLIANCE
+================================================================================
+helpers_created=0
+active_delegated_agents=0
+task_tool_used=false
+subagents_used=false
+repository=aipify-project/aipify-platform
+worktree=commercial-revenue-operational-activation-v5
+branch=feat/commercial-operational-integration-master-v23
+baseline_origin_main=580936af3c902bedef8d5effb17e0a0bb4a441bd (#696 V22 RESULT pin)
+V22_code_merge=#693 merge 0abf5bef0fb67f6e0e4c0dd9ad7bc0820a3ee5a7
+V22_Production_APP=dpl_8bWa1WuNwKrTJLVBw4JShQYXjhXu (prior SUCCESS; not re-polled)
+V22_Production_apex=dpl_GEHYzCFj55KzER17Vy1VqoTHNBzx (prior SUCCESS; not re-polled)
+Product_Center_PR=#692 preserved
+Sales_Partner_separation_PR=#689 preserved
+
+================================================================================
+TRACK STATUS (CODE_READY / INTEGRATION_READY / LIVE / OPERATIONAL / E2E_VERIFIED / BLOCKED)
+================================================================================
+P0_A_native_stripe_delivery     BLOCKED (invoice evt_ not in Core; local sk_live absent; owner Dashboard resend)
+P0_A_economic_dedup             CODE_READY (alias cluster checkout+invoice; tests green)
+P0_B_sql_candidates             INTEGRATION_READY (SHA verified; NOT applied; admin RPC absent in Core)
+P0_C_documents_sales            CODE_READY (V22 proxies preserved; sales now count paid evt_ on platform-own org once)
+P0_C_finance_honesty            CODE_READY (VAT/fees/MRR unavailable states; no invented numbers)
+P0_D_extra_domain_licensing     INTEGRATION_READY (capacity snapshot + quote contract; purchase blocked)
+P0_E_product_portal_lifecycle   LIVE_partial (hosted checkout+portal route exist; embedded checkout BLOCKED; E2E_BLOCKED)
+P1_F_cross_agent                INTEGRATION_READY (contract paths; Agent 3 email drafts no send; Agent 4 commission rules untouched)
+E2E_VERIFIED                    false (owner browser session unavailable this run)
+OPERATIONAL                     false
+COMPLETE                        false
+
+================================================================================
+P0 A — NATIVE STRIPE DELIVERY AND RECONCILIATION
+================================================================================
+Known paid purchase (preserved):
+  amount=499 NOK
+  invoice=in_1UhA4YJYPkrdM68V13P7M7DG
+  subscription=sub_1UhA4wJYPkrdM68Vkqk3ncS5
+  customer=cus_VibHwV33kHddv3
+  checkout_event=evt_1UhA4zJYPkrdM68VOOjFcV3j (checkout.session.completed → payment_succeeded in Core)
+  checkout_session=cs_live_agsJd1rRXVBChGVnjMfeWNf2hJxFI2IVdFL4MRkzitRAyyCLUgwc3J0YDz
+  license=cbc48f50-7acf-45ef-af83-68907a194284 starter max_active_sellers=10 source=paid_subscription
+  owner_tenant=32d748eb-9a66-4174-a416-18a813610d3e
+  Lifetime_manual=AIP-INV-000001 EUR 299 preserved (not Stripe evt_)
+
+Core payment_events (Production qbcqoixhrvhnuwphefvw, read-only):
+  1) id=3400bc48-bc97-4ce3-9740-f32a6ae3eab7 provider_event_id=71e683ce-… event_type=subscription_created status=received (SYNTHETIC)
+  2) id=3e9eeb1b-4423-4380-8993-690d96ee4515 provider_event_id=evt_1UhA4z… event_type=payment_succeeded status=received (CANONICAL checkout)
+  NO invoice.paid / invoice.payment_succeeded evt_ row for in_1UhA4YJ… in Core yet.
+
+Native destination (from prior V22 / code):
+  we_1UhE4dJYPkrdM68VwTYx8GIB → https://app.aipify.ai/api/webhooks/stripe
+  Operator-signed V20 HTTP 200 ≠ native delivery.
+
+This run:
+  STRIPE_SECRET_KEY not present in agent env → cannot list Stripe Events API for matching invoice event ID.
+  webhook signing-secret: presence not verified this run (no secret disclosure attempted).
+  Matching invoice event ID: UNKNOWN — owner Dashboard required (YES_V23_STRIPE_NATIVE_RESEND_EXISTING).
+
+Economic dedup (shipped):
+  lib/platform-portal/commerce-sale-economic-key.ts
+  Alias cluster: invoice / checkout / payment_intent / subscription+amount / evt_
+  Platform sales + daily metrics collapse checkout+invoice for same payment to ONE sale.
+  Paid Stripe evt_* on platform-own org NOW COUNTS (was invisible under blanket org exclusion).
+  Synthetic UUID rows still excluded. Lifetime manual invoice still not evt_.
+
+Failure/renewal/cancel/refund/dispute:
+  Offline fixtures + payment-recovery (5-day grace) + webhook-event-mapping tests green.
+  No live financial mutations.
+
+================================================================================
+P0 B — APPROVAL CANDIDATES (NOT APPLIED)
+================================================================================
+Group B synthetic supersede:
+  path=docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+  SHA256=251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+  token=YES_V23_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+  Core preflight: target synthetic row still status=received; real evt_ present.
+  Effect: soft-supersede only; no delete; totals must remain single 499 NOK after.
+
+Group C admin assign schema:
+  path=docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+  SHA256=81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+  token=YES_V23_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+  Core: admin_assign_sales_partner_commercial_license NOT installed (to_regprocedure=false).
+  Schema apply alone writes zero licenses.
+
+Group D named org grant: BLOCKED until C + exact org/product/capacity/term/reason.
+  Historical org 32d748eb-… is reference only — already has paid starter license; do not regrant.
+  Bedrift/Design grant candidates: blocked pending Agent 2 product ID resolution.
+
+Group E native resend: YES_V23_STRIPE_NATIVE_RESEND_EXISTING — after invoice evt_ ID + destination preflight.
+Group F embedded checkout: YES_V23_EMBEDDED_CHECKOUT_ACTIVATE — separate after lifecycle evidence.
+
+No A/V19/V20 SQL replay. Stale YES_V22_* tokens must not be reused if candidate body changes (bodies unchanged → new V23 tokens issued for this task).
+
+================================================================================
+P0 C — CUSTOMER DOCUMENTS AND PLATFORM SALES
+================================================================================
+APP Fakturaer + Platform Kundefakturaer: V22 document proxies preserved (not rebuilt).
+  APP /api/app-commerce/invoices/[id]/document
+  Platform /api/platform/billing/saas-invoices (+ document)
+E2E PDF/receipt open: E2E_BLOCKED (owner session).
+
+Sales counting:
+  EXPECTED after this code LIVE: 499 NOK appears exactly once for evt_1UhA4z… (economic key checkout session).
+  If native invoice evt_ later arrives with same cs_/in_, still one sale.
+  ACTUAL Production UI not re-verified this run (E2E_BLOCKED).
+  Prior V22 exclusion hid this sale because org is in PLATFORM_EXCLUDED_COMMERCE_ORG_IDS for new-customers; sales path fixed.
+
+Finance honesty:
+  lib/platform-portal/commerce-finance-honesty.ts
+  Gross may be available from evt_ aggregates.
+  VAT / Stripe fees / net proceeds / MRR = unavailable until sourced feeds exist.
+  MRR definition labeled; cash ≠ accounting revenue.
+
+================================================================================
+P0 D — EXTRA WEBSITE / DOMAIN LICENSING (Agent 1 + Agent 2)
+================================================================================
+No second site system. Existing contracts:
+  lib/kompis-multi-website/agent1-contract.ts (1 included site; extras 50% ordinary; purchaseCtaAllowed=false)
+  lib/kompis-multi-website/extra-site-quote-contract.ts (NEW — purchase blocked; quote arithmetic helper)
+  lib/domain-license/capacity-snapshot.ts (NEW — shared total/used/available; unknown≠0/unlimited)
+  read-center uses capacity snapshot
+
+Authoritative Core pool for historical org 32d748eb-… (read-only):
+  included_licenses=1
+  purchased_licenses=2
+  → total capacity=3
+Domains (placeholder labels DOMENE_A/B/C):
+  active+included primary
+  active+licensed secondary
+  removed+licensed (does NOT consume used)
+  used = active+pending = 2
+  available = 1
+  APP display consistent with Core: 3/2/1
+Owner belief “2 licensed / 2 used → 2/2/0”: NOT matching Core pool.
+  Do NOT change rights without separate YES + commercial evidence.
+  Unknown must not become 0 or unlimited.
+
+Extra-site purchase path: BLOCKED until Stripe price binding + YES_V23_EXTRA_SITE_CHECKOUT.
+Fulfillment rule: verified payment only; pending/failed/expired never expand entitlement.
+
+Agent 2 owns UI/site selector/knowledge; Agent 1 owns quote/billing/entitlement.
+Contract paths registered on Agent2CommercialContracts.
+
+================================================================================
+P0 E — PRODUCT CENTER / SUBSCRIPTIONS / PORTAL
+================================================================================
+Product Center: Agent 2 /platform/sellers/products — not duplicated.
+Hosted checkout: preserved working path.
+Embedded checkout: not activated (YES_V23_EMBEDDED_CHECKOUT_ACTIVATE).
+Customer portal: app/api/billing/create-portal-session + createStripePortalSession (cus_ + returnUrl).
+Grace: lib/app-commerce/payment-recovery.ts DEFAULT 5 days (distinct from Stripe retries).
+Duplicate subscription guard: preserved (no mutation this task).
+Lifetime: preserved.
+E2E portal card update / cancel-at-period-end: E2E_BLOCKED.
+
+================================================================================
+P1 F — CROSS-AGENT INTEGRATION
+================================================================================
+Agent 3: lib/app-commerce/commercial-email-events.ts — drafts only; deliveryAllowed=false; Stripe owns receipts.
+Agent 4: paid Sales Partner vs free Growth Partners; commission null≠0; no payouts; merchant turnover ≠ Aipify revenue.
+Agent 2: capacity + extra-site contract paths; no overwrite of Product Center editor files.
+Locales: en/no/sv/da/pl/uk/es preserved for commercial surfaces; no new customer-facing hardcoded strings in this delta.
+
+================================================================================
+TESTS RUN (targeted; no Production load test)
+================================================================================
+npx tsx lib/platform-portal/commerce-sale-economic-key.test.ts OK
+npx tsx lib/platform-portal/daily-commerce-metrics.test.ts OK
+npx tsx lib/platform-portal/platform-sales-list.test.ts OK
+npx tsx lib/domain-license/capacity-snapshot.test.ts OK
+npx tsx lib/domain-license/read-center.test.ts OK
+npx tsx lib/kompis-multi-website/extra-site-url.test.ts OK
+npx tsx lib/commercial-billing-sales/platform-contracts.test.ts OK (15)
+npx tsx lib/app-commerce/payment-recovery.test.ts OK
+npx tsx lib/app-commerce/webhook-event-mapping.test.ts OK
+
+================================================================================
+OWNER BROWSER CHECKLIST (E2E_BLOCKED until session)
+================================================================================
+1. Platform Dashboard — Salg og inntekter: confirm 499 NOK once (today Oslo / rolling 24h only if in window)
+2. Platform Salg — search invoice in_1UhA4YJ… / evt_1UhA4z…; CSV export
+3. Platform Kundefakturaer — original PDF + receipt for correct tenant
+4. APP Fakturaer — same invoice; paid date/amount/currency/tax/status
+5. Mine produkter + Kompis Web capacity — expect Core-backed 3/2/1 unless pool corrected by YES
+6. Payment Providers — destination we_1UhE4d… URL; signing secret present (do not paste); delivery history for invoice events
+7. Stripe Dashboard — Events for in_1UhA4YJ…; note exact invoice.paid event id; resend only after YES_V23_STRIPE_NATIVE_RESEND_EXISTING
+
+================================================================================
+REMAINING WORK (COMPLETE=false)
+================================================================================
+1. Owner native Stripe invoice event ID + destination delivery proof + optional YES E resend
+2. Apply Group B supersede after YES (single 499; audit retained)
+3. Optional Group C schema install (zero grants) then separate Group D if needed
+4. Extra-site Stripe price publish + YES checkout activation + authorized E2E purchase plan
+5. Owner E2E documents/sales/capacity/portal
+6. Deploy this V23 branch when CI green (ordinary code only; no SQL/secrets/financial writes)
+
+END OF RESULT.
