@@ -75,15 +75,18 @@ npx tsx lib/sales-partner-commercial-product/operational-isolation.contract.test
 ────────────────────────────────────────
 DEPLOY / PR
 ────────────────────────────────────────
-- PR: https://github.com/aipify-project/aipify-platform/pull/749
-- Commit: 45cf2b300
-- Merge / Production: pending Preview green
+- PR: https://github.com/aipify-project/aipify-platform/pull/749 MERGED
+- Squash SHA: a289a7af4
+- Production READY aliases on merge SHA:
+  - app.aipify.ai → dpl_9meWJsbsDo2a468shibPcZf3d2WN · SHA a289a7af4
+  - aipify.ai → dpl_2SeWeTAwadaCHwXMpNLThDwnhCYi · SHA a289a7af4
+- #745 89f67adf1 still in ancestry: YES · #748 docs evidence MERGED
 
 ────────────────────────────────────────
 STATUS
 ────────────────────────────────────────
-CODE_READY: yes (V5 ordinary code)
-CODE_LIVE: #745 yes · V5 pending this PR
+CODE_READY: yes
+CODE_LIVE: yes (#745 + #749 ordinary code; flags false; SQL not applied)
 INTEGRATION_READY: no
 OPERATIONAL: no
 E2E_VERIFIED: no
@@ -91,7 +94,6 @@ VISUAL_QA_BLOCKED: yes
 COMPLETE: false
 
 NEXT EXECUTABLE STEP
-1) Merge V5 ordinary code when Preview green → verify Production ancestry
-2) Owner reply with exact Y1–Y7 tokens for Staging
-3) After YES: apply → postflight → then E03/E02 Staging smoke (still no Production)
-4) Agent 2 consumes V5 handoff; Agent 3 notification consumer
+1) Owner reply with exact Y1–Y7 tokens for Staging (YES_PACK)
+2) After YES: apply → postflight → E03/E02 Staging smoke (no Production)
+3) Agent 2 consumes V5 handoff; Agent 3 notification consumer
