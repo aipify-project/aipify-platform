@@ -801,7 +801,19 @@
       "materialsUploadCta": "Ladda upp material",
       "materialsUploadBlocked": "Uppladdning och publicering öppnas när lagring är auktoriserad för din organisation.",
       "inviteSellersCta": "Bjud in eller godkänn säljare",
-      "learningCreateBlocked": "Skapa lärandeartiklar öppnas när merchant-författare för lärande är auktoriserade för din organisation."
+      "learningCreateBlocked": "Skapa lärandeartiklar öppnas när merchant-författare för lärande är auktoriserade för din organisation.",
+      "tabBanners": "Bannrar",
+      "bannerLibraryTitle": "Bannernbibliotek",
+      "bannerLibrarySubtitle": "Välj kanaler och format, ladda sedan upp när publicering är upplåst för programmet.",
+      "bannerChannelsTitle": "Kanaler",
+      "bannerFormatsTitle": "Format",
+      "bannerUploadTitle": "Ladda upp bilder",
+      "bannerUploadHint": "Dra och släpp eller välj filer. Originalen behålls; format valideras före publicering.",
+      "bannerCreatePackage": "Skapa bannerpaket",
+      "bannerWritesBlocked": "Uppladdning och publicering av banners är stängd tills Core-writers är aktiverade.",
+      "bannerFormatReadyNote": "Formatredo betyder publicerad och storleksvaliderad för en placering — inte annonsgodkännande eller automatisk publicering.",
+      "bannerEmptyCampaigns": "Inga bannerpaket ännu.",
+      "bannerProgramKind": "Program"
     },
     "salesHub": {
       "title": "Försäljning och provision",

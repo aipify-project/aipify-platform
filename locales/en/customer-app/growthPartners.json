@@ -820,7 +820,19 @@
       "learningEmpty": "No published learning items yet.",
       "learningNoExam": "Exams and certificates belong to free Growth Partners — not this paid seller program.",
       "inviteSellersCta": "Invite or approve sellers",
-      "learningCreateBlocked": "Creating learning articles opens when merchant learning writers are authorized for your organization."
+      "learningCreateBlocked": "Creating learning articles opens when merchant learning writers are authorized for your organization.",
+      "tabBanners": "Banners",
+      "bannerLibraryTitle": "Banner library",
+      "bannerLibrarySubtitle": "Choose channels and formats, then upload when publishing is unlocked for your program.",
+      "bannerChannelsTitle": "Channels",
+      "bannerFormatsTitle": "Formats",
+      "bannerUploadTitle": "Upload images",
+      "bannerUploadHint": "Drag and drop or choose files. Originals are kept; format validation runs before publish.",
+      "bannerCreatePackage": "Create banner package",
+      "bannerWritesBlocked": "Banner upload and publish stay closed until Core writers are activated.",
+      "bannerFormatReadyNote": "Format-ready means published and size-validated for a placement — not ad-network approval or automatic posting.",
+      "bannerEmptyCampaigns": "No banner packages yet.",
+      "bannerProgramKind": "Program"
     },
     "salesHub": {
       "title": "Sales and commission",

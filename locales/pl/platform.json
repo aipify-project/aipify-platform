@@ -9787,5 +9787,22 @@
     "planHeading": "Plan",
     "planStandard": "Standard",
     "planNotApplicable": "Nie dotyczy"
+  },
+  "platform": {
+    "sellers": {
+      "materials": {
+        "bannerLibraryTitle": "Biblioteka bannerów",
+        "bannerLibrarySubtitle": "Shared channel and format registry for Growth Partners marketing materials.",
+        "bannerChannelsTitle": "Kanały",
+        "bannerFormatsTitle": "Formaty",
+        "bannerUploadTitle": "Prześlij obrazy",
+        "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
+        "bannerCreatePackage": "Utwórz pakiet bannerów",
+        "bannerWritesBlocked": "Przesyłanie i publikacja bannerów są zamknięte do aktywacji zapisów Core.",
+        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerEmptyCampaigns": "Brak pakietów bannerów.",
+        "bannerProgramKind": "Program"
+      }
+    }
   }
 }

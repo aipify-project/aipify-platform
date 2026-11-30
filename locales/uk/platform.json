@@ -9787,5 +9787,22 @@
     "planHeading": "План",
     "planStandard": "Стандарт",
     "planNotApplicable": "Не застосовується"
+  },
+  "platform": {
+    "sellers": {
+      "materials": {
+        "bannerLibraryTitle": "Бібліотека банерів",
+        "bannerLibrarySubtitle": "Shared channel and format registry for Growth Partners marketing materials.",
+        "bannerChannelsTitle": "Канали",
+        "bannerFormatsTitle": "Формати",
+        "bannerUploadTitle": "Завантажити зображення",
+        "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
+        "bannerCreatePackage": "Створити пакет банерів",
+        "bannerWritesBlocked": "Завантаження та публікація банерів закриті, доки не активовано Core writers.",
+        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerEmptyCampaigns": "Ще немає пакетів банерів.",
+        "bannerProgramKind": "Програма"
+      }
+    }
   }
 }

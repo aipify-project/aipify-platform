@@ -801,7 +801,19 @@
       "materialsUploadCta": "Last opp materiale",
       "materialsUploadBlocked": "Opplasting og publisering åpner når lagring er autorisert for organisasjonen din.",
       "inviteSellersCta": "Inviter eller godkjenn selgere",
-      "learningCreateBlocked": "Oppretting av læringsartikler åpnes når forfattere for merchant-læring er autorisert for organisasjonen din."
+      "learningCreateBlocked": "Oppretting av læringsartikler åpnes når forfattere for merchant-læring er autorisert for organisasjonen din.",
+      "tabBanners": "Bannere",
+      "bannerLibraryTitle": "Bannerbibliotek",
+      "bannerLibrarySubtitle": "Velg kanaler og formater, last deretter opp når publisering er åpnet for programmet.",
+      "bannerChannelsTitle": "Kanaler",
+      "bannerFormatsTitle": "Formater",
+      "bannerUploadTitle": "Last opp bilder",
+      "bannerUploadHint": "Dra og slipp eller velg filer. Originaler beholdes; format valideres før publisering.",
+      "bannerCreatePackage": "Opprett bannerpakke",
+      "bannerWritesBlocked": "Opplasting og publisering av bannere er stengt til Core-writers er aktivert.",
+      "bannerFormatReadyNote": "Formatklar betyr publisert og størrelsesvalidert for en plassering — ikke annonsegodkjenning eller automatisk posting.",
+      "bannerEmptyCampaigns": "Ingen bannerpakker ennå.",
+      "bannerProgramKind": "Program"
     },
     "salesHub": {
       "title": "Salg og provisjon",

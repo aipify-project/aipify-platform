@@ -1,0 +1,79 @@
+AIPIFY_AGENT_2_SHARED_MARKETING_DESIGN_STUDIO_AND_SELLER_JOURNEY_V10_RESULT
+Agent 2 | 2026-11-30 | helpers=0 | COMPLETE=NO
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- Repo: aipify-project/aipify-platform
+- Worktree: aipify-app-shared-marketing-design-studio-seller-v10-20261130
+- Branch: agent/app-shared-marketing-design-studio-seller-v10-20261130
+- Base: origin/main (includes #744 / 9b41e7708 ancestry YES)
+- Agent 4 handoff: docs/platform/AIPIFY_AGENT_4_TO_AGENT_2_SHARED_MARKETING_UI_HANDOFF_V4.text
+- Agent 1 theme-core-contract-v1.ts: NOT on main (INTERFACE_GAP — fe46dd03 cited in Agent 1 V10 RESULT; consume when merged)
+
+────────────────────────────────────────
+P0 SHARED MARKETING
+────────────────────────────────────────
+APP-B01–B20 (partial CODE_READY):
+- Reusable SharedMarketingChannelTiles + FormatTiles + BannerLibraryPanel
+- Merchant Marketing hub tabs: Links | Banners | Materials | Learning
+- Platform /platform/sellers/materials embeds same BannerLibraryPanel (growth_partners_csp)
+- Registry GET /api/shared-marketing/registry — writes/publish/storage remain false
+- Channel marks: public/branding/shared-marketing-channels/* TEMPORARY_FALLBACK (trademark clearance pending)
+- No parallel writers; no fake published campaigns
+
+Seller personal shelf: SharedMarketingSellerCampaignShelf wired into
+  SellerMarketingMaterialsCenter (channel tiles + Download/Copy/Share; empty when none published)
+E01–E10: E2E_BLOCKED / VISUAL_QA_BLOCKED (auth + writers)
+
+────────────────────────────────────────
+P0 DESIGN STUDIO (APP-DP)
+────────────────────────────────────────
+- Theme tiles now render compact KompisVisitorWidgetAppPreview (chat facsimile), not gradient-only
+- Premium selectable for preview; apply/save still entitlement-gated
+- Full-width desktop + mobile preview row
+- Explore deep-link retained from #744
+- theme_core token contract file: MISSING on main — report gap; no new unauthorized tokens
+- Public chain: untouched
+
+────────────────────────────────────────
+P0 OWNER FINDINGS (APP-D10–D14 / F15–F18)
+────────────────────────────────────────
+- Overview: two cards (recruitment | seller sign-in) side-by-side lg:grid-cols-2
+- Setup checklist replaces passive next-steps; green check only when Core confirms (recruitment published); unknown ≠ fake 0/5
+- Recruitment full-page preview: FIXED root cause (sessionStorage per-tab) → localStorage TTL + opener postMessage
+- Seller sign-in URL remains /login?next=/app/sales-partner — NOT proof of seller role (documented)
+- CommissionSplitPreview / MerchantIntegrationCard / WordPress PNG retained from V8/V9
+- D06: VISUAL_QA_BLOCKED
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+npx --yes tsx lib/sales-partner-commercial-product/recruitment-preview-storage.test.ts
+npx --yes tsx lib/shared-marketing/shared-marketing-ui.contract.test.ts
+npx --yes tsx lib/shared-marketing/channel-formats.test.ts
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+CODE_LIVE: pending this PR
+VISUAL_QA: BLOCKED
+AUTH_UI_E2E: BLOCKED
+WRITER_E2E: BLOCKED (SHARED_MARKETING_* + merchant writers)
+COMPLETE: NO
+
+OWNER CLICK PATH (authenticated Preview/LIVE)
+1) /app/sales-partner — dual cards + checklist
+2) Settings → Recruitment → Full preview (new tab must show landing, not unavailable)
+3) /app/sales-partner/marketing?tab=banners — channel 3×3 + formats + gated upload
+4) /platform/sellers/materials — same banner library (Growth Partners)
+5) /app/website-kompis/design-studio — chat miniature tiles + dual preview
+6) D06 vs docs/platform/v8-design-refs
+
+────────────────────────────────────────
+BLOCKERS / HANDOFFS
+────────────────────────────────────────
+- Agent 1: merge/publish theme-core-contract-v1.ts + KOMPIS_THEME_CORE_AGENT2_HANDOFF
+- Agent 4: YES pack for SHARED_MARKETING_WRITES/PUBLISH/STORAGE + merchant writers
+- Official social brand-kit assets (Meta/TikTok/X/…) — owner trademark clearance
+- Authenticated browser for VISUAL_QA / E2E

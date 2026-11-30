@@ -81,7 +81,7 @@ export function KompisDesignStudioPanel({
   };
 
   function selectTheme(theme: DesignStudioThemePreset) {
-    if (theme.tier === "premium" && !entitled) return;
+    // Premium themes are previewable before purchase; apply/save still gated.
     setSelectedId(theme.id);
     setStatus("idle");
   }
@@ -120,29 +120,25 @@ export function KompisDesignStudioPanel({
       <button
         key={theme.id}
         type="button"
-        disabled={locked}
+        disabled={false}
         onClick={() => selectTheme(theme)}
-        className={`relative flex flex-col overflow-hidden rounded-xl border-2 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] disabled:cursor-not-allowed ${
-          isSelected && !locked
+        className={`relative flex flex-col overflow-hidden rounded-xl border-2 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${
+          isSelected
             ? "border-emerald-500 ring-1 ring-emerald-500/30"
-            : "border-[var(--app-border)]"
-        } ${locked ? "opacity-70" : "hover:border-slate-300"}`}
+            : "border-[var(--app-border)] hover:border-slate-300"
+        } ${locked ? "opacity-90" : ""}`}
         aria-pressed={isSelected}
         aria-disabled={locked}
       >
-        <span
-          className="relative flex h-20 w-full items-end justify-end p-2"
-          style={{
-            background: `linear-gradient(135deg, ${theme.tileFrom}, ${theme.tileTo})`,
-          }}
-          aria-hidden
-        >
-          <span
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full shadow-md"
-            style={{ backgroundColor: appearanceAccentSwatch(theme.accentToken) }}
-          >
-            <span className="h-3 w-3 rounded-full bg-white/90" />
-          </span>
+        {/* APP-DP: miniature real chat rendering — not gradient-only tiles */}
+        <span className="block w-full bg-[#F7F6F3] p-2" aria-hidden>
+          <KompisVisitorWidgetAppPreview
+            accentHex={appearanceAccentSwatch(theme.accentToken)}
+            welcomeMessage={initialWelcome}
+            mode="desktop"
+            labels={labels.widgetPreview}
+            compact
+          />
         </span>
         <span className="flex items-center justify-between gap-2 px-3 py-2">
           <span className="text-sm font-medium text-[var(--app-text)]">
@@ -198,19 +194,25 @@ export function KompisDesignStudioPanel({
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <section className="space-y-4">
         <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-4">
           <h3 className="text-sm font-semibold text-[var(--app-text)]">{labels.previewTitle}</h3>
-          <div className="mt-3">
+          <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <KompisVisitorWidgetAppPreview
               accentHex={appearanceAccentSwatch(selected.accentToken)}
               welcomeMessage={initialWelcome}
               mode="desktop"
               labels={labels.widgetPreview}
             />
+            <KompisVisitorWidgetAppPreview
+              accentHex={appearanceAccentSwatch(selected.accentToken)}
+              welcomeMessage={initialWelcome}
+              mode="mobile"
+              labels={labels.widgetPreview}
+            />
           </div>
         </div>
-        <div className="flex flex-col items-stretch justify-end gap-3 sm:items-end">
+        <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-end">
           <button
             type="button"
             className="inline-flex min-h-10 w-full items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white disabled:opacity-60 sm:w-auto sm:min-w-[12rem]"

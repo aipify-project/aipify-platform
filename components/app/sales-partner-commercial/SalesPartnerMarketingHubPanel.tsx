@@ -7,8 +7,9 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { SharedMarketingBannerLibraryPanel } from "@/components/shared-marketing/SharedMarketingBannerLibraryPanel";
 
-type MarketingSubTab = "links" | "materials" | "learning";
+type MarketingSubTab = "links" | "banners" | "materials" | "learning";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -16,13 +17,13 @@ type Props = {
 };
 
 /**
- * Marketing tab — Sales links · Materials · Learning (no exams/certificates).
+ * Marketing tab — Sales links · Banners · Materials · Learning.
  */
 export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) {
   const params = useSearchParams();
   const tab = useMemo((): MarketingSubTab => {
     const raw = params.get("tab");
-    if (raw === "materials" || raw === "learning") return raw;
+    if (raw === "banners" || raw === "materials" || raw === "learning") return raw;
     return "links";
   }, [params]);
 
@@ -33,6 +34,7 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
 
   useEffect(() => {
     if (!licenseActive) return;
+    if (tab === "banners") return;
     let cancelled = false;
     setLoading(true);
     setLoadError(false);
@@ -68,6 +70,11 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
 
   const tiles: Array<{ id: MarketingSubTab; label: string; href: string }> = [
     { id: "links", label: labels.marketingTabLinks, href: "/app/sales-partner/marketing?tab=links" },
+    {
+      id: "banners",
+      label: labels.marketingTabBanners,
+      href: "/app/sales-partner/marketing?tab=banners",
+    },
     {
       id: "materials",
       label: labels.marketingTabMaterials,
@@ -113,6 +120,23 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
         <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm">
           {labels.licenseUnavailable}
         </p>
+      ) : tab === "banners" ? (
+        <SharedMarketingBannerLibraryPanel
+          programKind="tenant_commercial"
+          labels={{
+            title: labels.marketingBannerLibraryTitle,
+            subtitle: labels.marketingBannerLibrarySubtitle,
+            channelsTitle: labels.marketingBannerChannelsTitle,
+            formatsTitle: labels.marketingBannerFormatsTitle,
+            uploadTitle: labels.marketingBannerUploadTitle,
+            uploadHint: labels.marketingBannerUploadHint,
+            createPackage: labels.marketingBannerCreatePackage,
+            writesBlocked: labels.marketingBannerWritesBlocked,
+            formatReadyNote: labels.marketingBannerFormatReadyNote,
+            emptyCampaigns: labels.marketingBannerEmptyCampaigns,
+            programKindLabel: labels.marketingBannerProgramKind,
+          }}
+        />
       ) : (
         <section className={`${AppLayoutClasses.card} space-y-3`}>
           {loading ? (
@@ -138,11 +162,6 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                     href="/app/sales-partner/sellers?tab=applications"
                     className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
                   >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <path d="M19 8v6M22 11h-6" />
-                    </svg>
                     {labels.marketingInviteSellersCta}
                   </Link>
                 </div>
@@ -164,9 +183,6 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                   className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-50"
                   title={labels.marketingMaterialsUploadBlocked}
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
                   {labels.marketingMaterialsUploadCta}
                 </button>
               </div>
@@ -200,9 +216,6 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                   className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-50"
                   title={labels.marketingLearningCreateBlocked}
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
                   {labels.marketingLearningTitle}
                 </button>
               </div>

@@ -38,6 +38,10 @@ import {
 import { marketingMaterialsProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { buildMarketingReferralHtml } from "@/lib/marketing-materials/referral-html";
 import type { MarketingMaterialRecord } from "@/lib/marketing-materials/types";
+import {
+  SharedMarketingSellerCampaignShelf,
+  type SharedMarketingSellerCampaign,
+} from "@/components/shared-marketing/SharedMarketingSellerCampaignShelf";
 
 type Props = {
   labels: MarketingMaterialsLabels;
@@ -347,6 +351,38 @@ export function SellerMarketingMaterialsCenter({
 
   const embedOn = isMarketingMaterialsPublicEmbedActivated();
 
+  const sellerCampaigns = useMemo((): SharedMarketingSellerCampaign[] => {
+    return materials
+      .filter((m) => m.type === "banner" && m.status === "published")
+      .map((m) => {
+        const parsed = parseBannerDimensions(m.dimensions);
+        const formatOk = parsed
+          ? Boolean(matchBannerFormat(parsed.width, parsed.height))
+          : false;
+        return {
+          id: m.id,
+          title: m.title,
+          productName: m.productKeys[0]
+            ? marketingMaterialsProductDisplayName(m.productKeys[0], locale)
+            : m.title,
+          message: m.description ?? m.title,
+          salesCopy: m.description ?? m.title,
+          personalLink: absolutePersonalLink,
+          imageUrl: m.assetPath || null,
+          language: m.locales[0] ?? locale,
+          channels: ["website"] as SharedMarketingSellerCampaign["channels"],
+          channelReady: formatOk,
+        };
+      });
+  }, [materials, absolutePersonalLink, locale]);
+
+  const shelfLoadState =
+    phase === "loading"
+      ? "loading"
+      : phase === "ready"
+        ? "ready"
+        : "unavailable";
+
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -387,6 +423,26 @@ export function SellerMarketingMaterialsCenter({
           {labels.premium.designSuggestions}
         </button>
       </header>
+
+      <SharedMarketingSellerCampaignShelf
+        loadState={shelfLoadState}
+        campaigns={sellerCampaigns}
+        labels={{
+          title: labels.sellerTitle,
+          subtitle: labels.sellerSubtitle,
+          emptyTitle: labels.empty.title,
+          emptyBody: labels.empty.sellerBody,
+          download: labels.actions.download,
+          copyText: labels.actions.copyText,
+          copyLink: labels.actions.copyLink,
+          share: labels.premium.shareBannerTitle,
+          channelReady: labels.status.published,
+          channelPending: labels.status.draft,
+          personalLinkMissing: labels.gates.writesOffBody,
+          copied: labels.premium.copied,
+          shareUnavailable: labels.unavailable,
+        }}
+      />
 
       <nav
         className="flex flex-wrap gap-2 border-b border-[color:var(--aipify-border)] pb-3"
