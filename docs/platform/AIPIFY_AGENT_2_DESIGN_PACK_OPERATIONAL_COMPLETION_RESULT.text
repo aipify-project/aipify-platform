@@ -1,13 +1,20 @@
 AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION — RESULT
 
-Status: CODE_READY · INTEGRATION_READY partial · PR OPEN #711 · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
+Status: CODE_READY · LIVE (APP UX) · INTEGRATION_READY partial · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
 Agent 2 | 2026-11-30
-PR: https://github.com/aipify-project/aipify-platform/pull/711
-HEAD: 968d452e4
-Branch: agent/design-pack-operational-completion
+PR: https://github.com/aipify-project/aipify-platform/pull/711 · MERGED
+Merge HEAD: ba9ab0647
+Branch (merged): agent/design-pack-operational-completion
 Worktree: aipify-app-design-pack-operational-20261130
-Baseline origin/main tip: 2f70054b2 (includes #707 ef675a6d6 + #702)
+Baseline at PR open: 2f70054b2 (includes #707 ef675a6d6 + #702)
 Helpers created=0 · delegated agents active=0
+
+## Production LIVE
+
+| Project | Deployment | State | Aliases |
+| --- | --- | --- | --- |
+| aipify-platform | dpl_3vYeSRFPN4aWcqgoYy35WR3JzDmZ | READY | app.aipify.ai |
+| aipify-platform-iz5z | dpl_Busg1fhtu5rKcKyWqshu4B4gXYk6 | READY | aipify.ai / www |
 
 ## 1) Product / purchase (Agent 1 contract)
 
@@ -21,7 +28,7 @@ Helpers created=0 · delegated agents active=0
 | Appearance draft storage today | organization workspace settings (not per-install) |
 | Admin test grant | Agent 1 owns — not built here |
 
-## 2) Appearance / Design UX (this PR)
+## 2) Appearance / Design UX (shipped #711)
 
 | Change | Detail |
 | --- | --- |
@@ -35,55 +42,52 @@ Helpers created=0 · delegated agents active=0
 
 ## 3) Themes / controls inventory
 
-Standard (free under Web policy): aipify_classic · nordic_light · ocean_blue
-Premium (Design Pack): midnight_glass · executive · emerald · warm_sunset · christmas · winter_frost · celebration
-Controls supported: accentToken (3 allowlisted) · welcomeMessage · desktop/mobile preview · save · reload · publish (blocked)
-Not invented: arbitrary CSS · logo upload · background · frame · launch icon beyond existing contracts
+Standard: aipify_classic · nordic_light · ocean_blue
+Premium: midnight_glass · executive · emerald · warm_sunset · christmas · winter_frost · celebration
+Controls: accentToken · welcomeMessage · desktop/mobile preview · save · reload · publish (blocked)
+Not invented: arbitrary CSS · logo upload · background · frame · launch icon beyond contracts
 
 ## 4) Core / SQL / flags (verified read-only)
 
-| Item | Staging auedugihkduoaikfusqe | Production qbcqoixhrvhnuwphefvw |
+| Item | Staging | Production |
 | --- | --- | --- |
 | website_kompis_appearance_settings | present | present |
 | get/upsert appearance settings | present | present |
-| website_kompis_appearance_published_snapshots | ABSENT | ABSENT |
-| publish_website_kompis_appearance_snapshot | ABSENT | ABSENT |
-| WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE | false (hard) | false (hard) |
-| WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE | false | false |
+| published_snapshots table | ABSENT | ABSENT |
+| publish snapshot RPC | ABSENT | ABSENT |
+| WRITER_LIVE | false | false |
+| PUBLISH_LIVE | false | false |
 
-SQL candidates (unchanged SHA256 — do not reapply settings; snapshot pending YES):
-- website_kompis_appearance_published_snapshot_v1.sql → 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
-- website_kompis_appearance_published_snapshot_grants_v1.sql → 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
-- website_kompis_appearance_settings_v1.sql → 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696 (already applied)
-- website_kompis_appearance_settings_grants_v1.sql → e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934
+SQL candidates (unchanged SHA256):
+- published_snapshot_v1.sql → 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+- published_snapshot_grants_v1.sql → 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+- settings_v1.sql → 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696 (already applied)
+- settings_grants_v1.sql → e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934
 
-No SQL applied this job. No secrets revealed. No public-chain files edited.
-Freeze drift documented=3 (do not rebaseline).
+No SQL applied this job. No public-chain files edited. Freeze drift=3 documented.
 
 ## 5) Public widget / E2E
 
 | Path | Status |
 | --- | --- |
-| Draft save/reload (authenticated owner) | E2E_BLOCKED — no owner session |
-| Publish → snapshot | BLOCKED — PUBLISH_LIVE=false + snapshot SQL absent |
-| Visitor presentation bind | BLOCKED — separate Website Kompis Public Chain YES |
-| Purchase / grant → premium unlock | BLOCKED — Agent 1 price + site-scope YES |
-| Bind blocked ≠ broken install | Confirmed: appearance extension unbound ≠ website install failure |
+| Draft save/reload (owner session) | E2E_BLOCKED |
+| Publish → snapshot | BLOCKED (PUBLISH_LIVE=false + SQL absent) |
+| Visitor presentation bind | BLOCKED (Public Chain YES) |
+| Purchase / grant → premium | BLOCKED (Agent 1 price + site-scope YES) |
+| Bind blocked ≠ broken install | Confirmed |
 
 ## 6) Tests run
 
-- lib/kompis-design-pack/design-pack-v6.test.ts: ok
-- lib/website-kompis-appearance/activation-v7.test.ts: ok
-- lib/website-kompis-appearance/published-snapshot.test.ts: ok
-- lib/website-kompis-appearance/public-appearance-dto.test.ts: ok
+- design-pack-v6.test.ts: ok
+- activation-v7 / published-snapshot / public-dto: ok
 
 ## 7) Status labels
 
 | Function | Status |
 | --- | --- |
-| CODE_READY | yes (this PR) |
+| CODE_READY | yes |
+| LIVE (APP UX #711) | yes — both Production READY |
 | INTEGRATION_READY | partial (draft schema live; publish/bind not) |
-| LIVE | pending merge/deploy of this PR |
 | OPERATIONAL | no |
 | E2E | E2E_BLOCKED |
 | COMPLETE | no |
@@ -91,4 +95,6 @@ Freeze drift documented=3 (do not rebaseline).
 ## 8) YES pack
 
 docs/platform/AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION_YES_PACK.md
-Also: ~/Downloads/AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION_YES_PACK.md
+~/Downloads/AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION_YES_PACK.md
+
+Required owner YES before COMPLETE: site scope · price · snapshot SQL · publish-live · Public Chain bind · authenticated E2E
