@@ -1083,7 +1083,10 @@
       "supportContactMissing": "Nie ma jeszcze publicznej strony kontaktowej. Dodaj zapasowy adres URL powyżej albo poczekaj na automatyczne wykrycie.",
       "supportContactUrlInvalid": "Podaj prawidłowy adres HTTPS na tej zweryfikowanej domenie. Strony prywatne lub administracyjne nie są dozwolone.",
       "supportContactUrlClear": "Wyczyść zapasowy URL"
-    }
+    },
+    "capacityUnknown": "Nie udało się odczytać pojemności licencji domen. To nie to samo co zero wolnych miejsc.",
+    "capacityOver": "Zarejestrowano więcej domen niż licencjonowanych miejsc. Istniejące witryny pozostają dostępne — kup lub zwolnij miejsce przed dodaniem kolejnej.",
+    "capacityAtLimit": "Wszystkie licencjonowane miejsca domen są zajęte. Dodatkowe witryny wymagają potwierdzonego zakupu dodatkowej witryny."
   },
   "commercialPackages": {
     "billing": {

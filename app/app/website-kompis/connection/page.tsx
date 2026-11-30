@@ -18,7 +18,6 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
-import Link from "next/link";
 
 /**
  * Kompis Web — connection / license / domain visibility hub (job 66).
@@ -91,15 +90,6 @@ export default async function WebsiteKompisConnectionPage({ searchParams }: Conn
           domainPanel={<DomainLicenseCenterPanel labels={domainLabels} embedded />}
         />
       </Suspense>
-      <p className="text-sm leading-relaxed text-aipify-text-secondary">
-        {connectionLabels.subscriptionNote}{" "}
-        <Link
-          href={FOUNDATION_NAV_BINDINGS.accountSubscription}
-          className="rounded font-medium text-aipify-accent hover:text-aipify-companion focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
-        >
-          {connectionLabels.openSubscription}
-        </Link>
-      </p>
     </AppHubShell>
   );
 }

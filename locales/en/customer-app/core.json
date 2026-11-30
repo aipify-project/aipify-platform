@@ -7989,7 +7989,20 @@
       "subscription_inactive": "The subscription is not active.",
       "installation_limit_reached": "The installation limit for this plan is reached.",
       "domain_limit_reached": "The domain limit for this plan is reached."
-    }
+    },
+    "tabOverview": "Overview",
+    "tabDomains": "Domains",
+    "tabInstall": "Installation",
+    "tabVisibility": "Public visibility",
+    "tabLicense": "License & capacity",
+    "tabDiagnostics": "Diagnostics",
+    "capacityTotal": "Licensed slots",
+    "capacityUsed": "Occupied slots",
+    "capacityAvailable": "Available slots",
+    "capacityBreakdown": "{included} included + {additional} purchased",
+    "capacityUnknown": "Domain license capacity could not be read. This is not the same as zero free slots.",
+    "capacityOver": "More domains are registered than licensed slots. Existing sites stay available — purchase or reclaim a slot before adding another.",
+    "capacityAtLimit": "All licensed domain slots are in use. Additional sites require a confirmed extra-site purchase."
   },
   "websiteKompisPlans": {
     "title": "Buddy Web plans",

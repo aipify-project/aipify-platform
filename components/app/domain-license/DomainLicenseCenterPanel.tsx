@@ -16,6 +16,7 @@ import {
 import { AipifyModuleAccessDenied } from "@/components/ui/aipify-module-access-denied";
 import { WebsiteKompisDomainSettingsCard } from "@/components/app/domain-license/WebsiteKompisDomainSettingsCard";
 import { createSingleFlight } from "@/lib/domain-license/single-flight";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { classifyDomainActionResult } from "@/lib/website-kompis-connection/provision-state";
 
 type Tab = "overview" | "active" | "pending" | "licenses" | "packs";
@@ -123,36 +124,53 @@ export function DomainLicenseCenterPanel({
   ];
 
   return (
-    <div className={embedded ? "w-full space-y-6" : "mx-auto max-w-6xl space-y-6 p-6"}>
+    <div className={embedded ? "w-full space-y-6" : `${AppLayoutClasses.pageWidth} space-y-6`}>
       {!embedded ? (
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{labels.title}</h1>
           <p className="mt-2 text-gray-600">{labels.subtitle}</p>
-          {center.principle ? <p className="mt-2 text-sm font-medium text-violet-800">{center.principle}</p> : null}
           <Link href={center.store_route ?? "/app/store"} className="mt-3 inline-block text-sm text-indigo-700 hover:underline">
             {labels.storeLink}
           </Link>
         </div>
-      ) : center.principle ? (
-        <p className="text-sm font-medium text-violet-800">{center.principle}</p>
       ) : null}
 
       {summary ? (
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-xl border border-gray-200 bg-white p-4">
-            <p className="text-sm uppercase tracking-wide text-gray-500">{labels.purchased}</p>
-            <p className="mt-1 text-2xl font-semibold text-gray-900">{summary.purchased}</p>
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-gray-200 bg-white p-4">
+              <p className="text-sm uppercase tracking-wide text-gray-500">{labels.purchased}</p>
+              <p className="mt-1 text-2xl font-semibold text-gray-900">{summary.purchased}</p>
+            </div>
+            <div className="rounded-xl border border-gray-200 bg-white p-4">
+              <p className="text-sm uppercase tracking-wide text-gray-500">{labels.used}</p>
+              <p className="mt-1 text-2xl font-semibold text-gray-900">{summary.used}</p>
+            </div>
+            <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-4">
+              <p className="text-sm uppercase tracking-wide text-indigo-700">{labels.available}</p>
+              <p className="mt-1 text-2xl font-semibold text-indigo-950">{summary.available}</p>
+            </div>
           </div>
-          <div className="rounded-xl border border-gray-200 bg-white p-4">
-            <p className="text-sm uppercase tracking-wide text-gray-500">{labels.used}</p>
-            <p className="mt-1 text-2xl font-semibold text-gray-900">{summary.used}</p>
-          </div>
-          <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-4">
-            <p className="text-sm uppercase tracking-wide text-indigo-700">{labels.available}</p>
-            <p className="mt-1 text-2xl font-semibold text-indigo-950">{summary.available}</p>
-          </div>
+          <p className="text-sm text-gray-600">
+            {labels.licensesUsage
+              .replace("{{included}}", String(summary.included ?? 0))
+              .replace("{{additional}}", String(summary.purchased_additional ?? 0))}
+          </p>
+          {summary.used > summary.purchased ? (
+            <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950" role="status">
+              {labels.capacityOver}
+            </p>
+          ) : summary.available === 0 ? (
+            <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700" role="status">
+              {labels.capacityAtLimit}
+            </p>
+          ) : null}
         </div>
-      ) : null}
+      ) : (
+        <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700" role="status">
+          {labels.capacityUnknown}
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-2 border-b border-gray-200 pb-2">
         {tabs.map((t) => (

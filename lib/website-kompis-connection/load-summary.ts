@@ -3,6 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseDomainLicenseCenter } from "@/lib/domain-license";
 import { readOrganizationDomainCenter, type OrganizationDomainReadClient } from "@/lib/domain-license/read-center";
+import type { ConnectionCapacitySummary } from "@/lib/website-kompis-connection/status-model";
 import { resolveWebsiteKompisCustomerDomainBinding } from "@/lib/marketing/website-kompis-domain-settings-server";
 import { filterOccupyingInstallId } from "@/lib/website-kompis-connection/occupying-installation-server";
 import { loadWebsiteKompisEntitlementForAppTenant } from "@/lib/marketing/website-kompis-licensed-availability-server";
@@ -26,6 +27,49 @@ export type WebsiteKompisConnectionLoadResult = {
 async function loadOrgContext(supabase: SupabaseClient): Promise<AppOrganizationContext> {
   const { data } = await supabase.rpc("get_app_organization_context");
   return parseAppOrganizationContext(data);
+}
+
+function capacityFromCenter(
+  center: ReturnType<typeof parseDomainLicenseCenter>,
+): ConnectionCapacitySummary {
+  const cap = center?.license_capacity;
+  if (!cap) {
+    return {
+      kind: "unknown",
+      total: null,
+      used: 0,
+      available: null,
+      included: null,
+      purchasedAdditional: null,
+      status: "unknown",
+    };
+  }
+  if (cap.state === "unknown" || cap.total == null || cap.used == null) {
+    return {
+      kind: "unknown",
+      total: null,
+      used: cap.occupying_domain_count ?? 0,
+      available: null,
+      included: null,
+      purchasedAdditional: null,
+      status: "unknown",
+    };
+  }
+  const status =
+    cap.state === "over_capacity"
+      ? "over_capacity"
+      : (cap.available ?? 0) === 0
+        ? "at_capacity"
+        : "ok";
+  return {
+    kind: "known",
+    total: cap.total,
+    used: cap.used,
+    available: cap.available,
+    included: cap.included,
+    purchasedAdditional: cap.purchased_additional,
+    status,
+  };
 }
 
 export async function loadWebsiteKompisConnectionSummary(
@@ -62,15 +106,22 @@ export async function loadWebsiteKompisConnectionSummary(
   let accessDenied = false;
   let domains: ConnectionDomainRow[] = [];
   let pendingDomainCount = 0;
+  let capacity: ConnectionCapacitySummary = {
+    kind: "unknown",
+    total: null,
+    used: 0,
+    available: null,
+    included: null,
+    purchasedAdditional: null,
+    status: "unknown",
+  };
 
   try {
     const center = parseDomainLicenseCenter(await readOrganizationDomainCenter(supabase, options));
     domainCenterLoaded = true;
-    if (center?.found === false) {
-      domainCenterLoaded = true;
-    }
     const active = center?.active_domains ?? [];
     pendingDomainCount = center?.pending_domains?.length ?? 0;
+    capacity = capacityFromCenter(center);
 
     const tenantId = context.customer_id;
     domains = await Promise.all(
@@ -96,7 +147,6 @@ export async function loadWebsiteKompisConnectionSummary(
           }
         }
 
-        // Org-domain verified active is a weaker signal when customer_domains missing.
         if (!hasCustomerBinding) {
           bindingVerified =
             row.verification_status === "verified" && row.domain_status === "active";
@@ -134,6 +184,7 @@ export async function loadWebsiteKompisConnectionSummary(
     accessDenied,
     domains,
     pendingDomainCount,
+    capacity,
     correlationSeed: context.customer_id?.slice(0, 8) ?? context.company_id?.slice(0, 8) ?? null,
   });
 

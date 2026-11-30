@@ -2344,7 +2344,10 @@
       "supportContactMissing": "No public contact page is available yet. Add a reserve URL above, or wait until discovery finds one.",
       "supportContactUrlInvalid": "Enter a valid HTTPS URL on this verified domain. Private or admin pages are not allowed.",
       "supportContactUrlClear": "Clear reserve URL"
-    }
+    },
+    "capacityUnknown": "Domain license capacity could not be read. This is not the same as zero free slots.",
+    "capacityOver": "More domains are registered than licensed slots. Existing sites stay available — purchase or reclaim a slot before adding another.",
+    "capacityAtLimit": "All licensed domain slots are in use. Additional sites require a confirmed extra-site purchase."
   },
   "taskManagement": {
     "title": "Task Center",

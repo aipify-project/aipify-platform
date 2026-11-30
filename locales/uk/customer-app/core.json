@@ -1467,7 +1467,20 @@
       "subscription_inactive": "Угода неактивна.",
       "installation_limit_reached": "Досягнуто ліміту встановлень для цієї угоди.",
       "domain_limit_reached": "Досягнуто ліміту доменів для цієї угоди."
-    }
+    },
+    "tabOverview": "Огляд",
+    "tabDomains": "Домени",
+    "tabInstall": "Встановлення",
+    "tabVisibility": "Публічна видимість",
+    "tabLicense": "Ліцензія та ємність",
+    "tabDiagnostics": "Діагностика",
+    "capacityTotal": "Ліцензовані місця",
+    "capacityUsed": "Зайняті місця",
+    "capacityAvailable": "Вільні місця",
+    "capacityBreakdown": "{included} включено + {additional} придбано",
+    "capacityUnknown": "Не вдалося прочитати ємність ліцензій доменів. Це не те саме, що нуль вільних місць.",
+    "capacityOver": "Зареєстровано більше доменів, ніж ліцензованих місць. Існуючі сайти залишаються доступними — придбайте або звільніть місце перед додаванням іншого.",
+    "capacityAtLimit": "Усі ліцензовані місця доменів зайняті. Додаткові сайти потребують підтвердженої покупки додаткового сайту."
   },
   "enterpriseInvoicing": {
     "title": "Invoice details",

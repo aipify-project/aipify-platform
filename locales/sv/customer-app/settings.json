@@ -6235,7 +6235,10 @@
       "supportContactMissing": "Ingen offentlig kontaktsida är tillgänglig ännu. Lägg till en reserv-URL ovan, eller vänta tills upptäckten hittar en.",
       "supportContactUrlInvalid": "Ange en giltig HTTPS-URL på den här verifierade domänen. Privata eller adminsidor tillåts inte.",
       "supportContactUrlClear": "Rensa reserv-URL"
-    }
+    },
+    "capacityUnknown": "Domänlicenskapaciteten kunde inte läsas. Detta är inte samma sak som noll lediga platser.",
+    "capacityOver": "Fler domäner är registrerade än licensierade platser. Befintliga webbplatser förblir tillgängliga — köp eller frigör en plats innan du lägger till fler.",
+    "capacityAtLimit": "Alla licensierade domänplatser används. Ytterligare webbplatser kräver bekräftat köp av extra webbplats."
   },
   "checkoutVat": {
     "title": "Checkout",

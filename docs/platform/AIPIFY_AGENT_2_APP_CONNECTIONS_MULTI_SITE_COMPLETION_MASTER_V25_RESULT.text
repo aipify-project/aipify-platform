@@ -1,0 +1,141 @@
+AIPIFY_AGENT_2_APP_CONNECTIONS_MULTI_SITE_COMPLETION_MASTER_V25 — RESULT
+Agent 2 · Products & Customer Experience
+Date: 2026-11-30
+Single-agent compliance: YES (zero helpers / Task / subagents / background agents / delegated workers)
+
+BASELINE (verified source)
+- Repository: aipify-project/aipify-platform
+- Worktree: /Users/veltrix/Development/aipify-app-connections-multi-site-v25-20261130
+- Branch: agent/app-connections-multi-site-v25-20261130 (from origin/main)
+- origin/main at ship base: 580936af3c902bedef8d5effb17e0a0bb4a441bd (#696 docs pin)
+- #692 Product Center merge ancestry: 9a8ceb3b1cb286139af8eb54a1af1aa36f76b29d IS ancestor of main — OK
+- Production commit status on #692 / main tip path: success — Vercel contexts aipify-platform + aipify-platform-iz5z
+- Production aliases (V24 evidence, unchanged): app.aipify.ai (aipify-platform) · aipify.ai (aipify-platform-iz5z)
+- Preserved: #688 modular shell, #680/#684 entitlement, #685 billing integration, V24 store cards (#692)
+- Reconciled with Agent 1 #698: lib/domain-license/capacity-snapshot.ts shared pool contract — APP usedCount is synthetic/alias-aware via capacity.ts before snapshot
+- Agents: Agent 1 commerce/payments · Agent 3 communications · Agent 4 Sales/Growth Partners — no parallel ledgers
+
+P0 DOMAIN ENTITLEMENT — ROOT CAUSE (canonical evidence)
+Observed APP meter 3 / 2 / 1 came from Core pool + presentation gaps, not from UI invention:
+
+| Field | Source | Observed (anonymous Production read) |
+|-------|--------|--------------------------------------|
+| included | organization_domain_license_pool.included_licenses | 1 |
+| purchased_additional | organization_domain_license_pool.purchased_licenses | 2 |
+| total (before pool repair) | included + purchased | 3 |
+| used (APP before V25) | org_domains pending+active including synthetic / alias double-count risk | inflated / mismatched |
+| synthetic host | organization_domains *.aipify.app primary | present (bootstrap) |
+| real org host | organization_domains active customer_host | 1 active (+ 1 removed) |
+| registered sites | get_customer_license_limits.used_domains / customer_domains | 2 active |
+| plan ceiling | subscriptions.max_domains (lifetime) | 10 (ceiling ≠ purchased slots) |
+| audits | domain_license_purchased | two events (2026-07, 2026-10) |
+
+Owner expectation 2 / 2 / 0 is commercially plausible (included 1 + purchased 1) but is NOT what the live pool currently stores (purchased=2 → total 3).
+Code must not hardcode 2/2/0. Pool quantity repair requires owner YES (YES pack item B).
+
+CODE FIX (shared derivation — ordinary code)
+- New: lib/domain-license/capacity.ts — synthetic *.aipify.app excluded; www↔apex alias collapse; unknown ≠ zero; over_capacity honest
+- Occupying slots prefer alias-collapsed organization_domains rows; plan used_domains must NOT inflate after alias collapse
+- readOrganizationDomainCenter uses deriveDomainLicenseCapacity; hides synthetic actives when real hosts exist; license_summary omitted when unknown
+- Connection summary capacityFromCenter feeds Overview + License tabs
+- SQL candidate A: domain_license_capacity_slot_truth_v25.sql — NOT applied
+- SQL candidate B: domain_license_pool_purchased_reconcile_v25.sql — NOT applied
+
+After CODE only (pool still purchased=2): truthful APP presentation remains 3 / 2 / 1 until YES B.
+After CODE + YES A + YES B (and site sync): expected 2 / 2 / 0 for the observed pilot shape.
+
+CONNECTIONS & DOMAINS UX
+- Route: /app/website-kompis/connection (AppHubShell → AppLayoutClasses.pageWidth 1560)
+- Compact horizontal tabs immediately under content start: Overview · Domains · Installation · Public visibility · License & capacity · Diagnostics (7 locales)
+- Legacy ?section=help → Diagnostics
+- Overview: capacity meters + site list with verification / install states (icons + text); no diagnostics dump
+- Domains: DomainLicenseCenterPanel manage (embedded); capacity unknown messaging honest
+- Installation: site picker + site-scoped snippet + public install id only (no secrets)
+- Public visibility: observed ≠ verified; unknown is not failure
+- License & capacity: included/purchased breakdown; single Subscription link
+- Diagnostics: checkpoints + diagnosis + support reference (not duplicated on Overview)
+- Removed duplicate footer Subscription note from page.tsx
+
+MULTI-SITE IMPLEMENTATION INVENTORY (reuse — no competing registry)
+| Area | Location | Status |
+|------|----------|--------|
+| Domain License 505A pool | organization_domain_license_pool + organization_domains | LIVE Core; APP read truthful on synthetic/alias |
+| customer_domains / max_domains | get_customer_license_limits | LIVE; ceiling presented separately from pool |
+| Connection hub | app/app/website-kompis/connection | CODE_READY this PR |
+| Site context isolation | lib/website-kompis-site-context/* | LIVE prior; tests pass |
+| Extra-site commerce | lib/kompis-multi-website/agent1-contract.ts purchaseCtaAllowed=false | INTEGRATION_READY — no fake checkout |
+| Extra-site URL validation | lib/kompis-multi-website/extra-site-url.ts | OPERATIONAL |
+| WK plans page | websiteKompisPlans multi-site note | planned copy; checkout not active |
+| Public Kompis chain | frozen contract | NOT TOUCHED |
+
+GAP MATRIX
+| Gap | Severity | Owner | Status |
+|-----|----------|-------|--------|
+| Pool purchased=2 vs owner expect 1 additional | P0 commercial | Owner YES + Agent 1 if paid | APPROVAL_READY |
+| Core _dl505 summary still counts synthetic until YES A | P0 Core | Owner YES | APPROVAL_READY |
+| Extra-site Stripe checkout / fulfillment | P1 | Agent 1 | purchaseCtaAllowed=false |
+| Runtime last-seen public observation | P1 | existing safe mechanisms | unavailable honesty |
+| Product Center locale/media Core RPC persist | P1 | Platform Product Center | INTEGRATION_READY (no fake save) |
+| Bedrift/Appearance SQL 0–4 | P0 gate | Owner YES | APPROVAL_READY (hashes match) |
+| Authenticated owner E2E | P0 evidence | Owner session | E2E_BLOCKED |
+
+PRODUCT CENTER / STORE
+- V24 #692 LIVE preserved (16:9 cards, modal, logo fallback, single /platform/sellers/products)
+- Locale/media APIs remain csp_* RPC contracts — honesty when backend missing; no invented persist in this PR
+- Candidate SQL still APPROVAL_READY: csp_product_locale_media_foundation_v1.sql SHA256 e71b53efd593a047db9ac842997314071cf75a5d1d10ce196aafe78f9bf0b1a8
+- Seven locales en/no/sv/da/pl/uk/es retained for connection capacity strings
+
+TESTS (this worktree)
+- npx tsx lib/domain-license/capacity.test.ts → ok (2/2/0, 3/2/1, unknown, over, alias, registered-inflation guard)
+- npx tsx lib/domain-license/read-center.test.ts → all assertions passed
+- npx tsx lib/domain-license/domain-license-locale.test.ts → OK
+- npx tsx lib/domain-license/domain-action-guard.test.ts → OK
+- npx tsx lib/domain-license/single-flight.test.ts → OK
+- npx tsx lib/website-kompis-connection/connection-66.test.ts → OK
+- npx tsx lib/website-kompis-site-context/site-context.test.ts → all assertions passed
+- npx tsx lib/kompis-multi-website/multi-website-v8.test.ts → ok
+- npx tsx lib/kompis-multi-website/extra-site-url.test.ts → OK
+- npx tsx lib/product-catalog/locale-media-sql-contract.test.ts → ok
+- npx tsx lib/app-portal/customer-catalog/store-card-v24.test.ts → ok
+- npx tsx lib/platform/product-center-ui-contract.test.ts → 10 pass
+
+E2E
+- E2E_BLOCKED — no authenticated owner browser session in this agent run.
+- Owner click-through (required for COMPLETE):
+  1) Sign in as owner on app.aipify.ai
+  2) Open /app/website-kompis/connection — confirm tabs + capacity meters match Core (expect 3/2/1 until YES B)
+  3) Domains tab — manage add/remove gated; no secrets
+  4) Installation — select site; copy snippet; public install id only
+  5) License & capacity — included/purchased line; Subscription link once
+  6) Diagnostics — checks + diagnosis; support reference present
+  7) Locale switch NO — no English developer strings
+  8) /app/explore — V24 store cards + Product info modal still correct
+  9) /platform/sellers/products — save locale/media; reload readback (fixture product)
+
+PROTECTED / NOT DONE
+- No SQL apply, grants, Production data writes, pricing, checkout activation, publish flags, or Kompis public-chain edits
+- No customer-specific hardcoding; no silent truncate/revoke
+
+TRACK STATUS
+- Capacity derivation APP: CODE_READY → ship with this PR
+- Connection UX tabs: CODE_READY
+- Core synthetic/purchase mint SQL: APPROVAL_READY
+- Pool purchased reconcile → 2/2/0: APPROVAL_READY (commercial rights confirmation)
+- Extra-site purchase/onboarding: INTEGRATION_READY (Agent 1; CTA false)
+- Per-site isolation readers: OPERATIONAL (prior + regression tests)
+- Product Center persist: INTEGRATION_READY
+- Bedrift/Appearance 0–4: APPROVAL_READY
+- E2E: E2E_BLOCKED
+- LIVE: pending PR merge + both Production READY
+- COMPLETE: blocked on E2E + YES A/B for 2/2/0 commercial truth
+
+CROSS-AGENT
+- Agent 1: extra-site quote/checkout/fulfillment; any paid narrative for pool reconcile
+- Agent 3: support reference handoff preserved; no duplicate communications
+- Agent 4: Growth/Sales Partner untouched
+
+PR / MERGE / DEPLOY
+- PR: (filled after open)
+- Head SHA: (filled after push)
+- Merge SHA: pending
+- Production deploys: pending READY on aipify-platform + aipify-platform-iz5z

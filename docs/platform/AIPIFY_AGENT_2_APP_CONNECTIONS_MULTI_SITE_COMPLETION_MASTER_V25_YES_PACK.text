@@ -1,0 +1,129 @@
+AIPIFY_AGENT_2_APP_CONNECTIONS_MULTI_SITE_COMPLETION_MASTER_V25 — YES PACK
+Agent 2 · Products & Customer Experience · 2026-11-30
+This file is NOT approval. Each token below requires a separate exact owner YES.
+No SQL, grants, Production data writes, pricing, payments, checkout activation, publish flags, or secrets are authorized by the V25 master text alone.
+Do NOT replay migrations already applied. Verify target project before any operation.
+
+ENVIRONMENTS
+- Production Core: qbcqoixhrvhnuwphefvw
+- Staging Core: auedugihkduoaikfusqe
+- Production APP aliases: app.aipify.ai (aipify-platform) · aipify.ai (aipify-platform-iz5z)
+
+================================================================
+PACK ORDER (dependency)
+1) Items 0–4 Bedrift/Appearance (unchanged from V24) — if still unapplied on Production
+2) Item A — Domain License capacity Core truth (function replace)
+3) Item B — Pool purchased reconcile (data) — only after commercial confirmation
+4) Agent 1 fulfillment / checkout activation — separate Agent 1 token (not Agent 2)
+================================================================
+
+----------------------------------------------------------------
+ITEMS 0–4 — BEDRIFT / APPEARANCE (re-verified SHA256 on disk 2026-11-30)
+Historical Production 0–4 reported unapplied — VERIFY before apply. Do not replay if present.
+Prerequisite ou.status: reported present — do not replay that prerequisite.
+
+0) suspend_organization_user_last_owner_containment_v1.sql
+   Path: docs/platform/sql-candidates/suspend_organization_user_last_owner_containment_v1.sql
+   SHA256: 8bce00597357160694937c005177b1f54ce3fd0c1c2faf66b8acaaf5ab559e57
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: last-owner containment on suspend
+   Preflight: confirm migration not already in schema_migrations / function body match
+   Rollback: restore prior function definition from backup migration
+   Owner token: YES_V25_BEDRIFT_0_LAST_OWNER_CONTAINMENT
+
+1) get_customer_team_center_member_status_v1.sql
+   Path: docs/platform/sql-candidates/get_customer_team_center_member_status_v1.sql
+   SHA256: 0cd4902b5a7684913aca7c7445518800c1c2c152dbfffeebf29554e24a1d7857
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: Team Center member status honesty
+   Depends on: 0 if containment required first
+   Owner token: YES_V25_BEDRIFT_1_TEAM_MEMBER_STATUS
+
+2) restore_organization_user_v1.sql
+   Path: docs/platform/sql-candidates/restore_organization_user_v1.sql
+   SHA256: ee604acce91873e44fbcb39ce3731f1a6bb69e1ae7dc736e73026e3212017a91
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: secure restore path; preserves last-owner rules
+   Depends on: 0–1
+   Owner token: YES_V25_BEDRIFT_2_RESTORE_USER
+
+3) website_kompis_appearance_published_snapshot_v1.sql
+   Path: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql
+   SHA256: 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: Appearance published snapshot tables/RPCs
+   Depends on: secure roles intact
+   Owner token: YES_V25_BEDRIFT_3_APPEARANCE_SNAPSHOT
+
+4) website_kompis_appearance_published_snapshot_grants_v1.sql
+   Path: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_grants_v1.sql
+   SHA256: 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: grants only for snapshot RPCs
+   Depends on: 3 applied successfully
+   Owner token: YES_V25_BEDRIFT_4_APPEARANCE_GRANTS
+
+Verification after 0–4: Team Center suspend/restore honesty; Appearance editor publish/readback on Staging then Production; no last-owner bypass.
+WRITER/PUBLISH/visitor-bind remain false until separate owner YES.
+
+COPY-PASTE YES TOKENS (0–4)
+
+> Production YES V25-Bedrift-0-2: apply items 0–2 exact SHAs above to qbcqoixhrvhnuwphefvw only. Skip if identical. Stop on drift. Invite email OFF.
+
+> Production YES V25-Appearance-3-4: apply items 3–4 exact SHAs above to qbcqoixhrvhnuwphefvw only after 0–2 PASS. Skip if identical. Stop on drift. WRITER/PUBLISH/visitor-bind remain false.
+
+----------------------------------------------------------------
+ITEM A — DOMAIN LICENSE CAPACITY SLOT TRUTH (Core functions)
+Path: docs/platform/sql-candidates/domain_license_capacity_slot_truth_v25.sql
+SHA256: 228493a2bfbe0c8946a6da27b503a3ab42c0431c82bc25e54db9a575aa100e3e
+Target: Production Core qbcqoixhrvhnuwphefvw (Staging optional first: auedugihkduoaikfusqe with separate YES)
+Impact:
+  - Exclude synthetic *.aipify.app from used slot count in _dl505_license_summary
+  - Prefer real customer domain as primary; avoid inventing synthetic primary when real host exists
+  - Stop purchase_domain_license from silently minting paid slots (Agent 1 fulfillment only)
+Does NOT change purchased_licenses quantities.
+Preflight: backup current function definitions; confirm project id; dry-run summary on one org (read-only)
+Verification: _dl505_license_summary used excludes synthetic; APP Connection License tab matches
+Rollback: restore prior function bodies from Production backup
+Owner token: YES_V25_DOMAIN_CAPACITY_CORE_A
+
+COPY-PASTE
+
+> Production YES V25-Domain-Capacity-A: apply domain_license_capacity_slot_truth_v25.sql SHA256 228493a2bfbe0c8946a6da27b503a3ab42c0431c82bc25e54db9a575aa100e3e to qbcqoixhrvhnuwphefvw only. No pool quantity mutation. Stop on drift.
+
+----------------------------------------------------------------
+ITEM B — POOL PURCHASED RECONCILE (data — commercial rights)
+Path: docs/platform/sql-candidates/domain_license_pool_purchased_reconcile_v25.sql
+SHA256: db358051104a61dfbf5c72221fe0982ad00de10030b8ed68e4554bf2d725a68c
+Target: Production Core qbcqoixhrvhnuwphefvw ONLY after owner names organization_id
+Impact: purchased_licenses 2 → 1 for confirmed org where included=1 and purchased=2
+Expected APP meter after A+B + site sync: total 2 / used 2 / available 0
+Preflight (mandatory, paste to owner):
+  - select pool included/purchased/total
+  - list organization_domains statuses
+  - count non-synthetic occupying
+  - confirm commercial rights = two licensed domains (not lifetime max_domains=10)
+Does NOT invent charges or invoices. Agent 1 owns any paid fulfillment narrative.
+Rollback: set purchased_licenses = 2 for same organization_id
+Owner token: YES_V25_DOMAIN_POOL_RECONCILE_B + explicit organization_id
+
+COPY-PASTE
+
+> Production YES V25-Domain-Pool-B: apply domain_license_pool_purchased_reconcile_v25.sql SHA256 db358051104a61dfbf5c72221fe0982ad00de10030b8ed68e4554bf2d725a68c to qbcqoixhrvhnuwphefvw only for organization_id=<PASTE_UUID> after commercial rights confirm included=1 purchased=2 → purchased=1. No invoice. Stop if row counts differ.
+
+----------------------------------------------------------------
+OPTIONAL — PRODUCT CENTER LOCALE/MEDIA (unchanged candidate; not required for Connections P0)
+Path: docs/platform/sql-candidates/csp_product_locale_media_foundation_v1.sql
+SHA256: e71b53efd593a047db9ac842997314071cf75a5d1d10ce196aafe78f9bf0b1a8
+Storage companion (NOT_APPLIED): docs/platform/sql-candidates/NOT_APPLIED_csp_product_media_storage_v1.sql
+SHA256: ebbaa026094dfe8f3e48ede50df8a00afc1d6ddbce18944184a8134969eb673a
+Owner token: YES_V25_CSP_LOCALE_MEDIA (separate)
+
+----------------------------------------------------------------
+NOT IN THIS PACK (separate owners)
+- Agent 1: Stripe prices, checkout enable, paid fulfillment, admin grant apply
+- Agent 3: communications transport
+- Agent 4: Sales Partner / Growth Partners
+- Website Kompis Public Chain edits
+- WRITER/PUBLISH/visitor-bind appearance flags
+- Production test purchases / fabricated rows
