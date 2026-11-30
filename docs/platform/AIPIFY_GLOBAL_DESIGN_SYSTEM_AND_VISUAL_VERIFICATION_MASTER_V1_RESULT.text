@@ -110,5 +110,8 @@ YES_SP_MESSAGE_OR_EMAIL_LIVE_DELIVERY
 
 8. DEPLOY
 - PR: https://github.com/aipify-project/aipify-platform/pull/717
-- Head commit: 3ec5e584d
-- Merge / Production aliases: pending CI + merge gate; VISUAL_QA_BLOCKED until owner session screenshots
+- Head commit: ae5668f6318feba8208e51ea106b50b253237fad
+- CI: Vercel aipify-platform + aipify-platform-iz5z PASS (preview)
+- mergeStateStatus: CLEAN
+- Merge held: VISUAL_QA_BLOCKED (no owner session screenshots) — do not claim COMPLETE or VISUAL_PASS
+- Production aliases: not promoted until owner visual acceptance + merge
