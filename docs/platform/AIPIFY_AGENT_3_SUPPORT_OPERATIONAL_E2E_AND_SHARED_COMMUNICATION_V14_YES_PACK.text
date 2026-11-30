@@ -1,0 +1,83 @@
+AIPIFY_AGENT_3 — REMAINING YES AFTER V14
+PREPARED ONLY. This file does not authorize apply.
+V14 executed no protected actions. V13 signature fixture already consumed on Staging.
+Production lanes below need a NEW owner YES (V13 tokens are not renewed by V14).
+
+═══════════════════════════════════════════════════════════════
+APPROVAL BLOCK A — PRODUCTION SUPPORT V8 / V9 / V11
+═══════════════════════════════════════════════════════════════
+YES_APPLY_SUPPORT_V8_V9_V11_PRODUCTION
+Environment: Production qbcqoixhrvhnuwphefvw ONLY
+Order (immutable bytes; V10 must NOT execute):
+  1 docs/platform/sql-candidates/platform_support_core_security_final_closure_v8.sql
+     SHA256 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  2 docs/platform/sql-candidates/platform_support_core_security_final_closure_v9.sql
+     SHA256 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+  3 docs/platform/sql-candidates/platform_support_core_security_final_closure_v11.sql
+     SHA256 ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+Preconditions:
+  - Staging V13 signed+unsigned reply PASS already evidenced (v13_support_e2e_results)
+  - Preflight: missing Production helpers _psv8_trg_notify_new_support_ticket /
+    _psv5_localized_support_public_reply_copy must be introduced only by these candidates
+  - No fixtures, no email, no feature flags outside SQL scope
+  - Capture before-state + rollback definitions; no automatic destructive rollback
+  - Merchant intake must remain fail-closed if not verified
+  - Postflight each step before next; never blindly reapply if already present
+fixtures=forbidden
+email=forbidden
+production_ticket_mutations=forbidden
+
+═══════════════════════════════════════════════════════════════
+APPROVAL BLOCK B — PRODUCTION TEMPLATE CORRECTION V2
+═══════════════════════════════════════════════════════════════
+YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V2_PRODUCTION
+Environment: Production qbcqoixhrvhnuwphefvw ONLY
+File: docs/platform/sql-candidates/support_template_locale_correction_v2_production.sql
+SHA256: 29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
+Archive ONLY active Norwegian-tagged English row:
+  9de46ad0-d6ba-45b9-9f0e-c551ef0087c5
+Preserve active English:
+  c61f3862-6664-4802-bd47-a29f11a6524a
+Preserve history:
+  e68064f1-e2a4-47a1-9062-af66fd3c7f1f
+No delete, no body rewrite, no silent translation.
+Stop on any mismatch of id/locale/active/body equivalence gates.
+Independent of Block A (may proceed alone if its own gates pass).
+
+═══════════════════════════════════════════════════════════════
+APPROVAL BLOCK C — MERCHANT SALES PARTNER SUPPORT INTAKE FIXTURE
+═══════════════════════════════════════════════════════════════
+YES_STAGING_MERCHANT_SUPPORT_INTAKE_FIXTURE
+Environment: Staging auedugihkduoaikfusqe ONLY
+Status: NOT PREPARED AS SQL — owner must name exact:
+  - synthetic actor uuid
+  - merchant program id
+  - intake RPC name
+  - candidate path + full SHA256
+  - bounded activate/cleanup (no auth.users creation)
+Growth Partner PASS does NOT cover this lane.
+S7e_merchant_intake remains NOT RUN until this token exists and is executed.
+
+═══════════════════════════════════════════════════════════════
+APPROVAL BLOCK D — BOUNDED STAGING EMAIL TRANSPORT (ONE ATTEMPT)
+═══════════════════════════════════════════════════════════════
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+Environment: Staging auedugihkduoaikfusqe ONLY
+recipients=<owner-named — do not invent>
+event=<support_public_reply | sales_partner.message_received | sales_partner.announcement>
+from=<verified company sender — not support@aipify.ai>
+reply_to=<verified reply-to>
+max_attempts=1
+production=forbidden
+provider_activation=forbidden unless named in the YES
+
+═══════════════════════════════════════════════════════════════
+CONSUMED / DO NOT RE-ISSUE WITHOUT NEW SCOPE
+═══════════════════════════════════════════════════════════════
+YES_STAGING_SUPPORT_SIGNATURE_FIXTURE — consumed on Staging
+  residual inactive row 4fd17ea9-096b-4e47-96ff-1a847934b748
+YES_STAGING_PARTNER_SUPPORT_INTAKE_FIXTURE (V12) — consumed; partner terminated
+V8/V9/V11 Staging apply — already installed; do not reapply
+V10 — excluded forever
+
+END.
