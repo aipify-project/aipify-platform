@@ -23,3 +23,12 @@ export {
   type PublicationPlan,
   type PublicationSellerRecipient,
 } from "./publication-notification";
+export {
+  SHARED_MARKETING_E2E_CASES,
+  STAGING_E2E_FIXTURE_IDS,
+  evaluateChannelReady,
+  API_ERROR_CODES,
+  type E2ECase,
+  type E2ECaseStatus,
+  type ChannelReadyInput,
+} from "./e2e-matrix";
