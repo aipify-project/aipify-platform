@@ -1,0 +1,44 @@
+AIPIFY_AGENT_2_APP_OPERATIONAL_CLOSURE_AFTER_726_V6 — YES_PACK
+2026-11-30 | Agent 2 | PREPARED_ONLY ≠ operational · helpers=0
+
+Ordinary APP code in this PR merges when CI + both Preview READY.
+
+---
+TOKEN V6_A — Ordinary APP presentation (this PR)
+Scope: Design Pack Explore CTAs, learnMoreHref=/app/explore, recruitment full-page preview,
+shared landing view, benefits/criteria green checks, i18n, contract tests
+No SQL · no Stripe · no writer flips · no public-chain bind · no live email
+Rollback: revert merge
+
+---
+TOKEN V6_B — Design Pack Appearance PER-SITE SQL (Agent 1 apply)
+Environment: Staging auedugihkduoaikfusqe FIRST · Production qbcqoixhrvhnuwphefvw only after Staging PASS + separate YES
+
+| Order | File | SHA256 |
+| --- | --- | --- |
+| 1 | docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql | 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5 |
+| 2 | docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql | d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db |
+
+Open YES id: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+Preflight: installations + customer_domains present; org appearance tables exist
+Expected: per-install draft/publish RPCs; public read prefers install published row; no org-wide Design Pack unlock
+Non-effects: no WRITER_LIVE/PUBLISH_LIVE flip; no frozen public-chain edits; no entitlement grants
+Agent 1 also: entitledInstallIds · YES_DESIGN_PACK_STRIPE_BIND · checkout live
+
+---
+TOKEN V6_C — Recruitment writers / publish / Kompis translate / public apply (Agent 4)
+See AIPIFY_AGENT_2_SALES_PARTNER_COMMISSION_RECRUITMENT_ADDENDUM_V4_YES_PACK
+Exact owner YES phrases required before flipping:
+  RECRUITMENT_LANDING_WRITES_ACTIVATED
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+  RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED
+  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+
+---
+TOKEN V6_D — Authenticated Preview/LIVE visual QA (owner session)
+Routes listed in V6 RESULT. No Production writes.
+
+---
+NO APPLY by Agent 2. No Production data copy. No frozen Website Kompis Public Chain edits.

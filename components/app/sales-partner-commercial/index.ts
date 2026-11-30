@@ -11,6 +11,8 @@ export { SalesPartnerSellersAdminPanel } from "./SalesPartnerSellersAdminPanel";
 export { SalesPartnerOwnerTabNav } from "./SalesPartnerOwnerTabNav";
 export { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 export { SalesPartnerRecruitmentOverviewCard } from "./SalesPartnerRecruitmentOverviewCard";
+export { SalesPartnerRecruitmentLandingView } from "./SalesPartnerRecruitmentLandingView";
+export { SalesPartnerRecruitmentPreviewClient } from "./SalesPartnerRecruitmentPreviewClient";
 export { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 export { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
 export { CommissionChoiceTile } from "./CommissionChoiceTile";

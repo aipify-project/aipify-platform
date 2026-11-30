@@ -29,6 +29,8 @@ import { WEBSITE_KOMPIS_APPEARANCE_ACCENT_TOKENS } from "@/lib/website-kompis-ap
 
 assert.equal(DESIGN_PACK_PRODUCT.priceHardcoded, false);
 assert.equal(DESIGN_PACK_PRODUCT.purchaseCtaAllowed, false);
+assert.equal(DESIGN_PACK_PRODUCT.learnMoreHref, "/app/explore");
+assert.doesNotMatch(DESIGN_PACK_PRODUCT.learnMoreHref, /\/app\/store\?product=/);
 assert.equal(COMMERCIAL_RUNTIME_MASTER.purchaseCtaAllowed, false);
 assert.equal(DESIGN_PACK_PRODUCT.productKey, DESIGN_PACK_PRODUCT_KEY);
 assert.equal(DESIGN_PACK_PRODUCT.siteScope, "per_site_license");

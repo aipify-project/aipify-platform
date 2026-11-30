@@ -320,6 +320,14 @@ export type SalesPartnerCommercialLabels = {
   recruitmentShare: string;
   recruitmentEdit: string;
   recruitmentLinkCopied: string;
+  recruitmentFullPreview: string;
+  recruitmentGateDiagnosis: string;
+  recruitmentFormSubmit: string;
+  recruitmentFormSubmitDisabled: string;
+  recruitmentBenefitsSectionTitle: string;
+  recruitmentCriteriaSectionTitle: string;
+  recruitmentApplyName: string;
+  recruitmentApplyEmail: string;
   overviewSetupRecruitment: string;
   overviewSetupCommission: string;
   overviewSetupStore: string;
@@ -733,6 +741,14 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentShare: t(`${NS}.recruitment.share`),
     recruitmentEdit: t(`${NS}.recruitment.edit`),
     recruitmentLinkCopied: t(`${NS}.recruitment.linkCopied`),
+    recruitmentFullPreview: t(`${NS}.recruitment.fullPreview`),
+    recruitmentGateDiagnosis: t(`${NS}.recruitment.gateDiagnosis`),
+    recruitmentFormSubmit: t(`${NS}.recruitment.formSubmit`),
+    recruitmentFormSubmitDisabled: t(`${NS}.recruitment.formSubmitDisabled`),
+    recruitmentBenefitsSectionTitle: t(`${NS}.recruitment.benefitsSectionTitle`),
+    recruitmentCriteriaSectionTitle: t(`${NS}.recruitment.criteriaSectionTitle`),
+    recruitmentApplyName: t(`${NS}.recruitment.applyName`),
+    recruitmentApplyEmail: t(`${NS}.recruitment.applyEmail`),
     overviewSetupRecruitment: t(`${NS}.overview.setupRecruitment`),
     overviewSetupCommission: t(`${NS}.overview.setupCommission`),
     overviewSetupStore: t(`${NS}.overview.setupStore`),

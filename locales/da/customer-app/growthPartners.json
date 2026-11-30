@@ -896,7 +896,18 @@
       "openPage": "Åbn side",
       "share": "Del",
       "edit": "Rediger",
-      "linkCopied": "Link kopieret."
+      "linkCopied": "Link kopieret.",
+      "formSubmit": "Ansøg",
+      "formSubmitDisabled": "Indsendelse er deaktiveret i forhåndsvisning. Offentliggørelse kræves før live-ansøgninger.",
+      "benefitsSectionTitle": "Fordele",
+      "criteriaSectionTitle": "Kriterier",
+      "applyName": "Fulde navn",
+      "applyEmail": "E-mail",
+      "fullPreview": "Fuld sideforhåndsvisning",
+      "fullPreviewBanner": "Operatørforhåndsvisning — samme offentlige skabelon. Ikke offentliggjort. Indsendelse forbliver deaktiveret.",
+      "fullPreviewUnavailable": "Forhåndsvisning er utilgængelig. Åbn rekrutteringseditoren og vælg fuld sideforhåndsvisning igen.",
+      "fullPreviewBack": "Tilbage til editor",
+      "gateDiagnosis": "Gem og Offentliggør forbliver lukket, indtil Agent 4 aktiverer kladdelagring og offentliggørelse for din organisation."
     },
     "overview": {
       "setupRecruitment": "Konfigurer rekrutteringsside",

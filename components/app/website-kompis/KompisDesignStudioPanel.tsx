@@ -6,13 +6,12 @@
  */
 
 import { useMemo, useState, useTransition } from "react";
-import Link from "next/link";
 import {
   KompisVisitorWidgetAppPreview,
   type KompisVisitorWidgetAppPreviewLabels,
 } from "@/components/app/website-kompis/KompisVisitorWidgetAppPreview";
+import { DesignPackExploreCta } from "@/components/app/website-kompis/DesignPackExploreCta";
 import {
-  DESIGN_PACK_PRODUCT,
   DESIGN_STUDIO_THEMES,
   type DesignStudioThemeId,
   type DesignStudioThemePreset,
@@ -28,6 +27,7 @@ export type DesignStudioPanelLabels = {
   applying: string;
   applied: string;
   applyError: string;
+  /** Primary Explore CTA label (Buy / Upgrade Design Pack). */
   learnMore: string;
   purchaseBlocked: string;
   entitlementRequired: string;
@@ -182,15 +182,10 @@ export function KompisDesignStudioPanel({
         {!entitled ? (
           <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-sm text-[var(--app-text)]">
             <p>{labels.entitlementRequired}</p>
-            <div className="mt-2 flex flex-wrap gap-3">
-              <Link
-                href={DESIGN_PACK_PRODUCT.learnMoreHref}
-                className="font-medium text-[var(--app-primary)] hover:underline"
-              >
-                {labels.learnMore}
-              </Link>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <DesignPackExploreCta label={labels.learnMore} />
               {!purchaseCtaAllowed ? (
-                <span className="text-[var(--app-text-muted)]">{labels.purchaseBlocked}</span>
+                <span className="text-xs text-[var(--app-text-muted)]">{labels.purchaseBlocked}</span>
               ) : null}
             </div>
           </div>
