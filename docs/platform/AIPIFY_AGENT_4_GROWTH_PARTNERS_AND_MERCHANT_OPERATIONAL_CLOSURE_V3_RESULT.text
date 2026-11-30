@@ -71,7 +71,9 @@ npx tsx lib/certified-sales-partner/seller-ranking.test.ts → 8 pass
 ────────────────────────────────────────
 DEPLOY / PR
 ────────────────────────────────────────
-(filled after merge)
+- PR: https://github.com/aipify-project/aipify-platform/pull/740
+- Commit: cf5b70c02
+- Merge / Production aliases: pending CI green
 
 ────────────────────────────────────────
 STATUS FLAGS
