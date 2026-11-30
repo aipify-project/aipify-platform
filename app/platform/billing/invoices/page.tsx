@@ -1,3 +1,4 @@
+import { PlatformSaasInvoicesSection } from "@/components/platform/billing/PlatformSaasInvoicesSection";
 import InvoicesPanel from "@/components/platform/InvoicesPanel";
 import { invoiceStatusLabels } from "@/lib/platform/labels";
 import { resolveAuthoritativeTimeZone } from "@/lib/platform-presentation-quality/bcp47";
@@ -26,45 +27,67 @@ export default async function PlatformBillingInvoicesPage({ searchParams }: Page
   const rawReturn = typeof query.returnTo === "string" ? query.returnTo : undefined;
   const dict = await getDictionary(locale, ["platform", "branding"]);
   const t = createTranslator(dict);
+  const s = "platform.billingSaasInvoices";
 
   return (
-    <InvoicesPanel
-      locale={locale}
-      labels={{
-        title: t("platform.billingCommerceCenter.modules.invoices"),
-        subtitle: t("platform.billingCommerceCenter.moduleDescriptions.invoices"),
-        loading: t("platform.invoices.loading"),
-        empty: t("platform.invoices.empty"),
-        invoiceNumber: t("platform.invoices.invoiceNumber"),
-        customer: t("platform.invoices.customer"),
-        amount: t("platform.invoices.amount"),
-        status: t("platform.invoices.status"),
-        dueDate: t("platform.invoices.dueDate"),
-        kid: t("platform.invoices.kid"),
-        actions: t("platform.invoices.actions"),
-        send: t("platform.invoices.send"),
-        resend: t("platform.invoices.resend"),
-        markPaid: t("platform.invoices.markPaid"),
-        markOverdue: t("platform.invoices.markOverdue"),
-        markFailed: t("platform.invoices.markFailed"),
-        downloadPdf: t("platform.invoices.downloadPdf"),
-        actionPending: t("platform.invoices.actionPending"),
-        actionDone: t("platform.invoices.actionDone"),
-        statusLabels: invoiceStatusLabels(t),
-        pulseLabel: t("branding.pulseLabel"),
-        unavailable: t("platform.economyDisplay.unavailable"),
-        mustVerify: t("platform.economyDisplay.mustVerify"),
-        kidNotApplicable: t("platform.economyDisplay.kidNotApplicable"),
-        kidNotApplicablePaidOnline: t("platform.economyDisplay.kidNotApplicablePaidOnline"),
-        kidMissingReview: t("platform.economyDisplay.kidMissingReview"),
-        notRegistered: t("platform.economyDisplay.notRegistered"),
-        backToCustomer: t("platform.invoices.backToCustomer"),
-        filteredEmpty: t("platform.invoices.filteredEmpty"),
-      }}
-      timeZone={resolveAuthoritativeTimeZone()}
-      customerId={rawCustomer && UUID_REGEX.test(rawCustomer) ? rawCustomer : null}
-      bucket={rawBucket === "overdue" || rawBucket === "paid" ? rawBucket : null}
-      returnTo={safeCustomerReturn(rawReturn)}
-    />
+    <>
+      <PlatformSaasInvoicesSection
+        locale={locale}
+        labels={{
+          title: t(`${s}.title`),
+          subtitle: t(`${s}.subtitle`),
+          loading: t(`${s}.loading`),
+          loadError: t(`${s}.loadError`),
+          retry: t(`${s}.retry`),
+          empty: t(`${s}.empty`),
+          invoiceNumber: t(`${s}.invoiceNumber`),
+          customer: t(`${s}.customer`),
+          amount: t(`${s}.amount`),
+          status: t(`${s}.status`),
+          issued: t(`${s}.issued`),
+          openDocument: t(`${s}.openDocument`),
+          downloadPdf: t(`${s}.downloadPdf`),
+          unavailable: t(`${s}.unavailable`),
+        }}
+      />
+      <InvoicesPanel
+        locale={locale}
+        labels={{
+          title: t("platform.billingCommerceCenter.modules.invoices"),
+          subtitle: t("platform.billingCommerceCenter.moduleDescriptions.invoices"),
+          loading: t("platform.invoices.loading"),
+          empty: t("platform.invoices.empty"),
+          invoiceNumber: t("platform.invoices.invoiceNumber"),
+          customer: t("platform.invoices.customer"),
+          amount: t("platform.invoices.amount"),
+          status: t("platform.invoices.status"),
+          dueDate: t("platform.invoices.dueDate"),
+          kid: t("platform.invoices.kid"),
+          actions: t("platform.invoices.actions"),
+          send: t("platform.invoices.send"),
+          resend: t("platform.invoices.resend"),
+          markPaid: t("platform.invoices.markPaid"),
+          markOverdue: t("platform.invoices.markOverdue"),
+          markFailed: t("platform.invoices.markFailed"),
+          downloadPdf: t("platform.invoices.downloadPdf"),
+          actionPending: t("platform.invoices.actionPending"),
+          actionDone: t("platform.invoices.actionDone"),
+          statusLabels: invoiceStatusLabels(t),
+          pulseLabel: t("branding.pulseLabel"),
+          unavailable: t("platform.economyDisplay.unavailable"),
+          mustVerify: t("platform.economyDisplay.mustVerify"),
+          kidNotApplicable: t("platform.economyDisplay.kidNotApplicable"),
+          kidNotApplicablePaidOnline: t("platform.economyDisplay.kidNotApplicablePaidOnline"),
+          kidMissingReview: t("platform.economyDisplay.kidMissingReview"),
+          notRegistered: t("platform.economyDisplay.notRegistered"),
+          backToCustomer: t("platform.invoices.backToCustomer"),
+          filteredEmpty: t("platform.invoices.filteredEmpty"),
+        }}
+        timeZone={resolveAuthoritativeTimeZone()}
+        customerId={rawCustomer && UUID_REGEX.test(rawCustomer) ? rawCustomer : null}
+        bucket={rawBucket === "overdue" || rawBucket === "paid" ? rawBucket : null}
+        returnTo={safeCustomerReturn(rawReturn)}
+      />
+    </>
   );
 }

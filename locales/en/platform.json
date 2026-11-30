@@ -9670,5 +9670,21 @@
     "totalMatching": "Matching",
     "lastRefreshed": "Last refreshed",
     "unavailable": "Unavailable"
+  },
+  "billingSaasInvoices": {
+    "title": "Stripe SaaS invoices",
+    "subtitle": "Confirmed paid Stripe invoices from Core. Manual Lifetime invoices remain in the list below.",
+    "loading": "Loading Stripe invoices…",
+    "loadError": "Could not load Stripe invoices.",
+    "retry": "Try again",
+    "empty": "No Stripe SaaS invoices found in Core.",
+    "invoiceNumber": "Invoice number",
+    "customer": "Customer",
+    "amount": "Amount",
+    "status": "Status",
+    "issued": "Issued",
+    "openDocument": "Open receipt",
+    "downloadPdf": "Download PDF",
+    "unavailable": "Unavailable"
   }
 }

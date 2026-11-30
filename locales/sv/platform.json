@@ -9664,5 +9664,21 @@
     "totalMatching": "Träffar",
     "lastRefreshed": "Senast uppdaterad",
     "unavailable": "Otillgänglig"
+  },
+  "billingSaasInvoices": {
+    "title": "Stripe SaaS-fakturor",
+    "subtitle": "Bekräftade betalda Stripe-fakturor från Core. Manuella Lifetime-fakturor finns i listan nedan.",
+    "loading": "Laddar Stripe-fakturor…",
+    "loadError": "Kunde inte ladda Stripe-fakturor.",
+    "retry": "Försök igen",
+    "empty": "Inga Stripe SaaS-fakturor hittades i Core.",
+    "invoiceNumber": "Fakturanummer",
+    "customer": "Kund",
+    "amount": "Belopp",
+    "status": "Status",
+    "issued": "Utfärdad",
+    "openDocument": "Öppna kvitto",
+    "downloadPdf": "Ladda ner PDF",
+    "unavailable": "Otillgänglig"
   }
 }

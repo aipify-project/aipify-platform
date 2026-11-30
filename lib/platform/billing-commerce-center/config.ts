@@ -163,7 +163,7 @@ export const BILLING_COMMERCE_NAV: BillingCommerceNavItem[] = [
   },
   {
     id: "licensePurchases",
-    href: "/platform/billing/license-purchases",
+    href: "/platform/billing/sales",
     labelKey: "platform.billingCommerceCenter.nav.licensePurchases",
     section: "license_purchases",
     placement: "relatedProduct",
@@ -251,7 +251,12 @@ export function getBillingCommerceActiveNavId(pathname: string): BillingCommerce
   if (pathname.startsWith("/platform/billing/payment-providers")) return "paymentProviders";
   if (pathname.startsWith("/platform/billing/tax-rules")) return "taxRules";
   if (pathname.startsWith("/platform/billing/business-packs")) return "businessPacks";
-  if (pathname.startsWith("/platform/billing/license-purchases")) return "licensePurchases";
+  if (
+    pathname.startsWith("/platform/billing/license-purchases") ||
+    pathname.startsWith("/platform/billing/sales")
+  ) {
+    return "licensePurchases";
+  }
   if (pathname.startsWith("/platform/billing/domain-licenses")) return "domainLicenses";
   if (pathname.startsWith("/platform/billing/growth-partner-attribution")) {
     return "growthPartnerAttribution";

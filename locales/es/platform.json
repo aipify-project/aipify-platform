@@ -3187,5 +3187,21 @@
     "totalMatching": "Coincidencias",
     "lastRefreshed": "Última actualización",
     "unavailable": "No disponible"
+  },
+  "billingSaasInvoices": {
+    "title": "Facturas SaaS de Stripe",
+    "subtitle": "Facturas Stripe pagadas confirmadas desde Core. Las facturas Lifetime manuales permanecen en la lista inferior.",
+    "loading": "Cargando facturas de Stripe…",
+    "loadError": "No se pudieron cargar las facturas de Stripe.",
+    "retry": "Reintentar",
+    "empty": "No hay facturas SaaS de Stripe en Core.",
+    "invoiceNumber": "Número de factura",
+    "customer": "Cliente",
+    "amount": "Importe",
+    "status": "Estado",
+    "issued": "Emitida",
+    "openDocument": "Abrir recibo",
+    "downloadPdf": "Descargar PDF",
+    "unavailable": "No disponible"
   }
 }
