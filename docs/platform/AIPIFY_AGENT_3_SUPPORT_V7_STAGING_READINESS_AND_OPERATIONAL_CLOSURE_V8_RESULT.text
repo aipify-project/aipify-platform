@@ -5,13 +5,15 @@ REPO / BRANCH / PR
 - aipify-project/aipify-platform
 - worktree: aipify-agent3-support-core-security-final-closure-v6
 - branch agent/support-core-security-final-closure-v6-20261130
-- PR #733 OPEN — HEAD 2dd63a0ff (V8 prepared; SQL not applied)
+- PR #733 MERGED at 2026-11-30T20:08:12Z
+  mergeCommit 1578fc79e3b7f4b785bc929111f4a65282d2c973
+  pre-merge HEAD 951dabda946ebd7238acd3a65adf50a2859a52ec
 - PR #725 MERGED (LIVE ordinary UI preserved)
 
 STATUS KEYS (separate)
 - SQL_PREPARED = true (V8 candidate sealed)
 - SQL_APPLIED = false
-- CODE_LIVE = pending merge/deploy after Preview READY on 2dd63a0ff
+- CODE_LIVE = true (ordinary code on Production aliases; Core SQL still uninstalled)
 - VISUAL_QA = BLOCKED (no authenticated owner session in agent)
 - E2E = NOT RUN (awaiting owner YES + synthetic fixtures)
 
@@ -57,16 +59,23 @@ Plan retained in YES pack §§B (S1–S7 + S3b + S7b–S7f).
 Not executed. This work order is not owner YES for SQL or synthetic mutations.
 
 ================================================================================
-3) PR #733 / ORDINARY CODE
+3) PR #733 / ORDINARY CODE — MERGED + PRODUCTION READY
 ================================================================================
 
-Post-V8 HEAD 2dd63a0ff6f7f130c04dc10247e71e17e0ee3828 (pushed to PR #733).
-Pre-push HEAD 91ffed757 had both Vercel Previews SUCCESS; re-verify both READY on 2dd63a0ff before merge.
+Preview (exact pre-merge HEAD 951dabda9):
+  - aipify-platform READY dpl_DQaC7L4VoRXF65VttAH4Txp3i9Tf SUCCESS
+  - aipify-platform-iz5z READY dpl_2RpjNh4MTbjo1D2y2yauuXzkmMut SUCCESS
+
+Production (mergeCommit 1578fc79):
+  - aipify-platform READY dpl_49zfqHc3rDuBPyidPbeVYnJmJwMq
+    alias includes app.aipify.ai
+  - aipify-platform-iz5z READY dpl_FY7gSqMyrVhcbB3xvHEQbj6kR1Ju
+    alias includes aipify.ai · www.aipify.ai · super.aipify.ai
+
 Fail-closed while Core SQL uninstalled: operator notification + reconcile routes return
   rpc_unavailable 503; no fake success; no customer-facing hard dependency on V8 RPCs.
-#725 success dialogs/translations preserved (no rewrite this task).
-Production merge/deploy: only after Preview READY on exact HEAD 2dd63a0ff for both projects +
-  mandatory gates green; no SQL via deploy.
+#725 success dialogs/translations preserved.
+No SQL execution via deploy.
 
 ================================================================================
 4) SUPPORT + MERCHANT COMMUNICATION (independent of SQL)
@@ -105,7 +114,7 @@ REQUIREMENT → EVIDENCE MATRIX
 
 P0 helper ACL ........................ V6/V7/V8 SQL + V8 contract test
 P0 active admin NULL deny ............ V6/V7/V8 SQL
-P1 timeline cursor/has_more .......... V6/V7/V8 + UI load-older (#733)
+P1 timeline cursor/has_more .......... V6/V7/V8 + UI load-older (#733 MERGED)
 P1 SHA-256 idempotency ............... V6/V7/V8 SQL
 P2 event_key locale .................. support-notification-copy (+ support_new_ticket)
 P2 mark-read/archive/unread .......... V7/V8 SQL + operator notifications API
@@ -113,7 +122,8 @@ P2 notify retry/reconcile ............ V7/V8 reconcile RPC + API action=reconcil
 P2 new ticket notify all intake ...... V8 AFTER INSERT trigger (not create-RPC-only)
 S1–S7 Staging E2E .................... NOT RUN — awaiting V8 YES + fixtures
 #725 LIVE UI ......................... MERGED
-Merchant SP composer/folders ......... ordinary code (V7 commit + retained)
+#733 ordinary code ................... MERGED · Production READY on both projects
+Merchant SP composer/folders ......... ordinary code LIVE (fail-closed without TCM RPCs as before)
 Academy misleading events ............ excluded from merchant template list
 Email send ........................... forbidden; YES phrase prepared only
 Local disposable DB .................. NOT RUN — Docker unavailable
