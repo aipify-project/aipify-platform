@@ -13,6 +13,7 @@ export const APP_SOFTWARE_MODULE_KEYS = [
   "website_kompis",
   "kompis_bedrift",
   "sales_partner",
+  "growth_partners",
 ] as const;
 
 export type AppSoftwareModuleKey = (typeof APP_SOFTWARE_MODULE_KEYS)[number];
@@ -27,6 +28,7 @@ export type ModuleReadiness =
 export type ModuleAccessPolicy =
   | "tenant_module"
   | "partner_identity"
+  | "growth_partner_identity"
   | "always_shared";
 
 export type ModuleDashboardCapability =

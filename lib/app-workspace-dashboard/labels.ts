@@ -63,6 +63,7 @@ export function buildWorkspaceDashboardLabels(t: Translator) {
     moduleKompisWeb: t("customerApp.portalStructure.navGroups.kompisWeb"),
     moduleKompisBedrift: t("customerApp.portalStructure.navGroups.kompisBedrift"),
     moduleSalesPartner: t("customerApp.portalStructure.navGroups.salesPartner"),
+    moduleGrowthPartners: t("customerApp.portalStructure.navGroups.growthPartners"),
     statusNew: t(`${ROOT}.ticketStatuses.new`),
     statusInProgress: t(`${ROOT}.ticketStatuses.inProgress`),
     statusWaitingAipify: t(`${ROOT}.ticketStatuses.waitingAipify`),

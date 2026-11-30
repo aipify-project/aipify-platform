@@ -19,7 +19,8 @@
       "shared": "Arbetsyta",
       "myProducts": "Mina produkter",
       "salesPartner": "Sales Partner",
-      "administration": "Administration"
+      "administration": "Administration",
+      "growthPartners": "Growth Partners"
     },
     "nav": {
       "dashboard": "Dashboard",
@@ -149,7 +150,8 @@
       "salesPartnerMaterials": "Marknadsföringsmaterial",
       "salesPartnerLinks": "Säljlänkar",
       "salesPartnerMessages": "Meddelanden",
-      "salesPartnerBranding": "Programinställningar"
+      "salesPartnerBranding": "Programinställningar",
+      "growthPartnersHome": "Growth Partners"
     },
     "dashboard": {
       "title": "APP-instrumentpanel",

@@ -25,16 +25,24 @@ export async function loadWorkspaceDashboardBundle(input: {
     input.supabase,
     input.userId,
     input.tenantId ?? input.capabilityBundle.organizationId,
-  ).catch(() => ({ authorized: false as const, source: "none" as const }));
+  ).catch(() => ({
+    authorized: false as const,
+    growthAuthorized: false as const,
+    commercialAuthorized: false as const,
+    source: "none" as const,
+  }));
   const partnerAuthorized = navAccess.authorized === true;
-  const cspAuthorized = await userHasCspPartnerAccess(
-    input.supabase,
-    input.userId
-  ).catch(() => false);
+  const growthAuthorized = navAccess.growthAuthorized === true;
+  const commercialAuthorized = navAccess.commercialAuthorized === true;
+  const cspAuthorized =
+    growthAuthorized ||
+    (await userHasCspPartnerAccess(input.supabase, input.userId).catch(() => false));
 
   const modulesResolved = resolveSoftwareModuleAccess({
     bundle: input.capabilityBundle,
     salesPartnerAuthorized: partnerAuthorized,
+    salesPartnerCommercialAuthorized: commercialAuthorized,
+    growthPartnersAuthorized: growthAuthorized,
     webNeedsSetup: input.webNeedsSetup,
   });
 

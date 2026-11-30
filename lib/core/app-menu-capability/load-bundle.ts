@@ -117,29 +117,38 @@ export async function loadAppMenuCapabilityBundle(
 
     // Entitlement adapter: tenant_modules via is_tenant_module_enabled (no new schema).
     // Job 62: denied → sentinel; enabled → key; missing/error → empty (fail-closed for Web).
-    // Sales Partner: CSP identity OR operational commercial license / module (no manual license).
+    // Growth Partners (CSP) and commercial Sales Partner resolve independently.
     const activeModuleKeys = new Set<string>();
     const tenantId = context.customer_id ?? context.organization_id;
     let salesPartnerAuthorized = false;
-    if (tenantId) {
-      try {
-        const [websiteKompis, kompisBedrift, partnerNav] = await Promise.all([
-          supabase.rpc("is_tenant_module_enabled", {
-            p_tenant_id: tenantId,
-            p_module_key: WEBSITE_KOMPIS_MODULE_KEY,
-          }),
-          supabase.rpc("is_tenant_module_enabled", {
-            p_tenant_id: tenantId,
-            p_module_key: KOMPIS_BEDRIFT_MODULE_KEY,
-          }),
-          resolveSalesPartnerNavAccess(supabase, user.id, tenantId),
-        ]);
-        applyTenantModuleLookup(activeModuleKeys, WEBSITE_KOMPIS_MODULE_KEY, websiteKompis);
-        applyTenantModuleLookup(activeModuleKeys, KOMPIS_BEDRIFT_MODULE_KEY, kompisBedrift);
-        salesPartnerAuthorized = partnerNav.authorized === true;
-      } catch {
-        // Fail closed: leave empty so Web and Bedrift stay hidden; partner stays false.
+    let growthPartnersAuthorized = false;
+    let salesPartnerCommercialAuthorized = false;
+    try {
+      const moduleLookups = tenantId
+        ? Promise.all([
+            supabase.rpc("is_tenant_module_enabled", {
+              p_tenant_id: tenantId,
+              p_module_key: WEBSITE_KOMPIS_MODULE_KEY,
+            }),
+            supabase.rpc("is_tenant_module_enabled", {
+              p_tenant_id: tenantId,
+              p_module_key: KOMPIS_BEDRIFT_MODULE_KEY,
+            }),
+          ])
+        : Promise.resolve(null);
+      const [modules, partnerNav] = await Promise.all([
+        moduleLookups,
+        resolveSalesPartnerNavAccess(supabase, user.id, tenantId),
+      ]);
+      if (modules) {
+        applyTenantModuleLookup(activeModuleKeys, WEBSITE_KOMPIS_MODULE_KEY, modules[0]);
+        applyTenantModuleLookup(activeModuleKeys, KOMPIS_BEDRIFT_MODULE_KEY, modules[1]);
       }
+      salesPartnerAuthorized = partnerNav.authorized === true;
+      growthPartnersAuthorized = partnerNav.growthAuthorized === true;
+      salesPartnerCommercialAuthorized = partnerNav.commercialAuthorized === true;
+    } catch {
+      // Fail closed: leave empty so Web and Bedrift stay hidden; partner stays false.
     }
 
     return resolveAppMenuCapabilityBundle({
@@ -153,6 +162,8 @@ export async function loadAppMenuCapabilityBundle(
       revokedPackKeys,
       activeModuleKeys,
       salesPartnerAuthorized,
+      growthPartnersAuthorized,
+      salesPartnerCommercialAuthorized,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message.slice(0, 160) : "capability_load_failed";

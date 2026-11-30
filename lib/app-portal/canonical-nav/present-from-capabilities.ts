@@ -53,8 +53,10 @@ export type PresentAppNavOptions = {
    * product's flat menu. Unified mode ignores this for group composition.
    */
   activeProduct?: AppProductContextId | null;
-  /** Server-verified CSP partner access — never trust the client. */
+  /** Server-verified partner access — never trust the client. Prefer commercial/growth flags. */
   salesPartnerAuthorized?: boolean;
+  growthPartnersAuthorized?: boolean;
+  salesPartnerCommercialAuthorized?: boolean;
   /**
    * `unified` (default) — shared + Mine Produkter modules + administration.
    * `flat_product` — Job 60 single-product flat list (tests / deep product tools).
@@ -136,11 +138,20 @@ export function presentAppNavFromCapabilities(
   }
 
   const allowed = getVisibleCapabilityIds(bundle);
+  const commercialAuthorized =
+    options.salesPartnerCommercialAuthorized === true ||
+    (options.salesPartnerCommercialAuthorized === undefined &&
+      options.salesPartnerAuthorized === true);
+  const growthAuthorized =
+    options.growthPartnersAuthorized === true ||
+    (options.growthPartnersAuthorized === undefined &&
+      options.salesPartnerAuthorized === true &&
+      options.salesPartnerCommercialAuthorized !== true);
   // Partner force-allow is only for explicit test/options override when Core ids are not yet visible.
-  const partnerForce =
-    options.salesPartnerAuthorized === true
-      ? new Set(SALES_PARTNER_MODULE_NAV.map((i) => i.id))
-      : undefined;
+  const partnerForce = commercialAuthorized
+    ? new Set(SALES_PARTNER_MODULE_NAV.map((i) => i.id))
+    : undefined;
+  const growthForce = growthAuthorized ? new Set<string>(["growthPartnersHome"]) : undefined;
 
   const productNav: Record<AppProductContextId, AppNavLink[]> = {
     kompisWeb: linksForItems(KOMPIS_WEB_MODULE_NAV, allowed, t),
@@ -160,6 +171,18 @@ export function presentAppNavFromCapabilities(
   const salesPartner = linksForItems(SALES_PARTNER_MODULE_NAV, allowed, t, {
     forceAllowIds: partnerForce,
   });
+  const growthPartners = linksForItems(
+    [
+      {
+        id: "growthPartnersHome",
+        href: "/partners",
+        labelKey: "customerApp.portalStructure.nav.growthPartnersHome",
+      },
+    ],
+    allowed,
+    t,
+    { forceAllowIds: growthForce },
+  );
 
   const navGroups: AppNavGroupConfig[] = [];
   if (shared.length > 0) {
@@ -188,6 +211,13 @@ export function presentAppNavFromCapabilities(
       id: "salesPartner",
       label: t("customerApp.portalStructure.navGroups.salesPartner"),
       items: salesPartner,
+    });
+  }
+  if (growthPartners.length > 0) {
+    navGroups.push({
+      id: "growthPartners",
+      label: t("customerApp.portalStructure.navGroups.growthPartners"),
+      items: growthPartners,
     });
   }
   if (administration.length > 0) {

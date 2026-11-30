@@ -22,8 +22,14 @@ export type CommercialPageContext =
       labels: Awaited<ReturnType<typeof getSalesPartnerCommercialLabels>>;
     };
 
+/**
+ * APP /app/sales-partner/* loader.
+ * Prefers tenant commercial when the org has an operational license — even if the
+ * same user also holds Growth Partners (CSP). CSP re-export only when commercial
+ * is not available. Dual membership is preserved via program context.
+ */
 export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageContext> {
-  const access = await resolveCommercialPanelAccess();
+  const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
   if (access.kind === "unauthorized") return { mode: "unauthorized" };
   if (access.kind === "denied") return { mode: "unauthorized" };
 

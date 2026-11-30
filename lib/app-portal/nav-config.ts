@@ -27,6 +27,7 @@ export type AppPortalNavId =
   | "salesPartnerLinks"
   | "salesPartnerMessages"
   | "salesPartnerBranding"
+  | "growthPartnersHome"
   | "kompisWebDashboard"
   | "kompisWebQa"
   | "kompisWebFaq"
@@ -143,6 +144,7 @@ export type AppPortalNavGroupId =
   | "kompisWeb"
   | "kompisBedrift"
   | "salesPartner"
+  | "growthPartners"
   | "administration"
   | "account"
   | "home"
@@ -305,8 +307,10 @@ export const KOMPIS_BEDRIFT_MODULE_NAV: AppPortalNavItem[] = [
 ];
 
 /**
- * Sales Partner module children — when CSP identity OR commercial license is authorized.
- * Routes point at APP thin hosts under /app/sales-partner/* (Phase B/C + V15 commercial).
+ * Sales Partner compact module destinations (Agent 4 contract):
+ * Overview · Sellers · Sales & commission · Marketing · Communication · Settings.
+ * Products, links, academy remain as deep-link / settings surfaces — not primary sidebar sprawl.
+ * Routes stay under /app/sales-partner/*; legacy URLs preserved via getAppPortalActiveNavId.
  */
 export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
   {
@@ -315,24 +319,9 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
     labelKey: "customerApp.portalStructure.nav.salesPartnerOverview",
   },
   {
-    id: "salesPartnerProducts",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerProducts,
-    labelKey: "customerApp.portalStructure.nav.salesPartnerProducts",
-  },
-  {
     id: "salesPartnerSellers",
     href: FOUNDATION_NAV_BINDINGS.salesPartnerSellers,
     labelKey: "customerApp.portalStructure.nav.salesPartnerSellers",
-  },
-  {
-    id: "salesPartnerCustomers",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerCustomers,
-    labelKey: "customerApp.portalStructure.nav.salesPartnerCustomers",
-  },
-  {
-    id: "salesPartnerLinks",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerLinks,
-    labelKey: "customerApp.portalStructure.nav.salesPartnerLinks",
   },
   {
     id: "salesPartnerCommissions",
@@ -350,14 +339,33 @@ export const SALES_PARTNER_MODULE_NAV: AppPortalNavItem[] = [
     labelKey: "customerApp.portalStructure.nav.salesPartnerMessages",
   },
   {
-    id: "salesPartnerAcademy",
-    href: FOUNDATION_NAV_BINDINGS.salesPartnerAcademy,
-    labelKey: "customerApp.portalStructure.nav.salesPartnerAcademy",
-  },
-  {
     id: "salesPartnerBranding",
     href: FOUNDATION_NAV_BINDINGS.salesPartnerBranding,
     labelKey: "customerApp.portalStructure.nav.salesPartnerBranding",
+  },
+];
+
+/** Deep-link / module-tab destinations — not primary sidebar rows. */
+export const SALES_PARTNER_SECONDARY_NAV: AppPortalNavItem[] = [
+  {
+    id: "salesPartnerProducts",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerProducts,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerProducts",
+  },
+  {
+    id: "salesPartnerCustomers",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerCustomers,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerCustomers",
+  },
+  {
+    id: "salesPartnerLinks",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerLinks,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerLinks",
+  },
+  {
+    id: "salesPartnerAcademy",
+    href: FOUNDATION_NAV_BINDINGS.salesPartnerAcademy,
+    labelKey: "customerApp.portalStructure.nav.salesPartnerAcademy",
   },
 ];
 
@@ -440,6 +448,18 @@ export const APP_PORTAL_NAV_GROUPS: AppPortalNavGroup[] = [
     items: SALES_PARTNER_MODULE_NAV,
   },
   {
+    id: "growthPartners",
+    labelKey: "customerApp.portalStructure.navGroups.growthPartners",
+    defaultExpanded: false,
+    items: [
+      {
+        id: "growthPartnersHome",
+        href: "/partners",
+        labelKey: "customerApp.portalStructure.nav.growthPartnersHome",
+      },
+    ],
+  },
+  {
     id: "administration",
     labelKey: "customerApp.portalStructure.navGroups.administration",
     defaultExpanded: true,
@@ -449,6 +469,7 @@ export const APP_PORTAL_NAV_GROUPS: AppPortalNavGroup[] = [
 
 /** Settings-only destinations (not primary sidebar rows). */
 export const APP_SETTINGS_SURFACE_ITEMS: AppPortalNavItem[] = [
+  ...SALES_PARTNER_SECONDARY_NAV,
   {
     id: "accountIntegrations",
     href: FOUNDATION_NAV_BINDINGS.accountIntegrations,
@@ -492,6 +513,7 @@ export const APP_PORTAL_NAV: AppPortalNavItem[] = (() => {
     ...KOMPIS_WEB_MODULE_NAV,
     ...KOMPIS_BEDRIFT_MODULE_NAV,
     ...SALES_PARTNER_MODULE_NAV,
+    ...SALES_PARTNER_SECONDARY_NAV,
     ...ADMINISTRATION_NAV,
     ACCOUNT_PROFILE_NAV_ITEM,
     ...APP_SETTINGS_SURFACE_ITEMS,

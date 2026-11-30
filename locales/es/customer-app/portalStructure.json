@@ -182,7 +182,8 @@
       "salesPartnerMaterials": "Materiales de marketing",
       "salesPartnerLinks": "Enlaces de venta",
       "salesPartnerMessages": "Mensajes",
-      "salesPartnerBranding": "Configuración del programa"
+      "salesPartnerBranding": "Configuración del programa",
+      "growthPartnersHome": "Growth Partners"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",
@@ -3485,7 +3486,8 @@
       "shared": "Espacio de trabajo",
       "myProducts": "Mis productos",
       "salesPartner": "Sales Partner",
-      "administration": "Administración"
+      "administration": "Administración",
+      "growthPartners": "Growth Partners"
     },
     "executiveCompanion": {
       "title": "Executive Companion",

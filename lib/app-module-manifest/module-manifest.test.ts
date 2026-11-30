@@ -2,10 +2,8 @@ import assert from "node:assert/strict";
 import { resolveAppMenuCapabilityBundle } from "@/lib/core/app-menu-capability/resolve";
 import type { Translator } from "@/lib/i18n/translate";
 import { presentAppNavFromCapabilities } from "@/lib/app-portal/canonical-nav/present-from-capabilities";
-import {
-  APP_SOFTWARE_MODULE_MANIFESTS,
-  resolveSoftwareModuleAccess,
-} from "@/lib/app-module-manifest";
+import { APP_SOFTWARE_MODULE_MANIFESTS } from "@/lib/app-module-manifest/registry";
+import { resolveSoftwareModuleAccess } from "@/lib/app-module-manifest/resolve";
 import { buildWorkspaceTicketSummary } from "@/lib/app-workspace-dashboard/ticket-summary";
 import { buildWorkspacePartnerSummary } from "@/lib/app-workspace-dashboard/partner-summary";
 
@@ -33,6 +31,7 @@ function bundle(activeModuleKeys: Set<string>, salesPartnerAuthorized = false) {
   assert.ok(APP_SOFTWARE_MODULE_MANIFESTS.some((m) => m.moduleKey === "website_kompis"));
   assert.ok(APP_SOFTWARE_MODULE_MANIFESTS.some((m) => m.moduleKey === "kompis_bedrift"));
   assert.ok(APP_SOFTWARE_MODULE_MANIFESTS.some((m) => m.moduleKey === "sales_partner"));
+  assert.ok(APP_SOFTWARE_MODULE_MANIFESTS.some((m) => m.moduleKey === "growth_partners"));
 }
 
 {
@@ -59,6 +58,36 @@ function bundle(activeModuleKeys: Set<string>, salesPartnerAuthorized = false) {
   assert.ok(presented.navGroups.some((g) => g.id === "kompisBedrift"));
   assert.ok(presented.navGroups.some((g) => g.id === "salesPartner"));
   assert.ok(presented.navGroups.some((g) => g.id === "administration"));
+}
+
+{
+  const dual = resolveAppMenuCapabilityBundle({
+    organizationId: "org",
+    userId: "user",
+    role: "organization_owner",
+    featureEnabled: new Map([
+      ["billing", true],
+      ["integrations", true],
+    ]),
+    permissionGranted: new Map(),
+    activePackKeys: new Set(),
+    pendingPackKeys: new Set(),
+    revokedPackKeys: new Set(),
+    activeModuleKeys: new Set(["website_kompis"]),
+    salesPartnerAuthorized: true,
+    salesPartnerCommercialAuthorized: true,
+    growthPartnersAuthorized: true,
+  });
+  const presented = presentAppNavFromCapabilities(dual, t);
+  assert.ok(presented.navGroups.some((g) => g.id === "salesPartner"));
+  assert.ok(presented.navGroups.some((g) => g.id === "growthPartners"));
+  const access = resolveSoftwareModuleAccess({
+    bundle: dual,
+    salesPartnerCommercialAuthorized: true,
+    growthPartnersAuthorized: true,
+  });
+  assert.equal(access.find((a) => a.moduleKey === "sales_partner")?.entitled, true);
+  assert.equal(access.find((a) => a.moduleKey === "growth_partners")?.entitled, true);
 }
 
 {

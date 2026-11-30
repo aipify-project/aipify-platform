@@ -1,51 +1,76 @@
 /**
- * Nav authorization for Sales Partner.
- * CSP partner identity OR operational tenant_commercial license (Agent 1 fulfillment).
- * Module flag alone must NEVER grant access without a valid commercial license.
+ * Nav authorization for Sales Partner / Growth Partners.
+ * CSP partner identity AND/OR operational tenant_commercial license.
+ * Dual membership is allowed — programs stay independent.
  * Never invent licenses. Never trust client claims.
- *
- * Commercial snapshot EXECUTE is service_role-only — see commercial-license-read.ts.
  */
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-access";
 import { readTenantCommercialLicenseForOwner } from "./commercial-license-read";
 
-export type SalesPartnerNavAccessSource = "csp" | "tenant_commercial" | "none";
+export type SalesPartnerNavAccessSource = "csp" | "tenant_commercial" | "both" | "none";
 
 export type SalesPartnerNavAccess = {
+  /** True when either Growth Partners or commercial Sales Partner is authorized. */
   authorized: boolean;
+  growthAuthorized: boolean;
+  commercialAuthorized: boolean;
   source: SalesPartnerNavAccessSource;
 };
 
 /**
- * Server-side: authorize Sales Partner APP nav from authoritative entitlement.
- * Order: CSP identity → commercial license snapshot (mayOperateProgram).
+ * Server-side: authorize partner programs from authoritative entitlement.
+ * Evaluate CSP and commercial independently.
  */
 export async function resolveSalesPartnerNavAccess(
   supabase: SupabaseClient,
   authUserId: string,
   tenantId: string | null | undefined,
 ): Promise<SalesPartnerNavAccess> {
-  const csp = await userHasCspPartnerAccess(supabase, authUserId).catch(() => false);
-  if (csp === true) {
-    return { authorized: true, source: "csp" };
-  }
+  const growthAuthorized =
+    (await userHasCspPartnerAccess(supabase, authUserId).catch(() => false)) === true;
 
-  if (!tenantId) {
-    return { authorized: false, source: "none" };
-  }
-
-  try {
-    const commercial = await readTenantCommercialLicenseForOwner(tenantId);
-    if (commercial.ready && commercial.mayOperate) {
-      return { authorized: true, source: "tenant_commercial" };
+  let commercialAuthorized = false;
+  if (tenantId) {
+    try {
+      const read = await readTenantCommercialLicenseForOwner(tenantId);
+      commercialAuthorized = read.ready && read.mayOperate;
+    } catch {
+      // fail closed for commercial path only
     }
-  } catch {
-    // fail closed
   }
 
-  return { authorized: false, source: "none" };
+  if (growthAuthorized && commercialAuthorized) {
+    return {
+      authorized: true,
+      growthAuthorized: true,
+      commercialAuthorized: true,
+      source: "both",
+    };
+  }
+  if (commercialAuthorized) {
+    return {
+      authorized: true,
+      growthAuthorized: false,
+      commercialAuthorized: true,
+      source: "tenant_commercial",
+    };
+  }
+  if (growthAuthorized) {
+    return {
+      authorized: true,
+      growthAuthorized: true,
+      commercialAuthorized: false,
+      source: "csp",
+    };
+  }
+  return {
+    authorized: false,
+    growthAuthorized: false,
+    commercialAuthorized: false,
+    source: "none",
+  };
 }
 
 /**

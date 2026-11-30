@@ -75,6 +75,7 @@ function moduleTitle(labels: WorkspaceDashboardLabels, moduleKey: string): strin
   if (moduleKey === "website_kompis") return labels.moduleKompisWeb;
   if (moduleKey === "kompis_bedrift") return labels.moduleKompisBedrift;
   if (moduleKey === "sales_partner") return labels.moduleSalesPartner;
+  if (moduleKey === "growth_partners") return labels.moduleGrowthPartners;
   return moduleKey;
 }
 

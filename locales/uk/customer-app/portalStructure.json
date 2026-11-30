@@ -292,7 +292,8 @@
       "salesPartnerMaterials": "Маркетингові матеріали",
       "salesPartnerLinks": "Посилання для продажів",
       "salesPartnerMessages": "Повідомлення",
-      "salesPartnerBranding": "Налаштування програми"
+      "salesPartnerBranding": "Налаштування програми",
+      "growthPartnersHome": "Growth Partners"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",
@@ -3615,7 +3616,8 @@
       "shared": "Робочий простір",
       "myProducts": "Мої продукти",
       "salesPartner": "Sales Partner",
-      "administration": "Адміністрування"
+      "administration": "Адміністрування",
+      "growthPartners": "Growth Partners"
     },
     "executiveCompanion": {
       "title": "Executive Companion",
