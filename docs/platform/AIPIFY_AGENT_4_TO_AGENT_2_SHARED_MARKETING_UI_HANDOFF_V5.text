@@ -1,0 +1,116 @@
+AIPIFY_AGENT_4_TO_AGENT_2_SHARED_MARKETING_UI_HANDOFF_V5
+Agent 4 → Agent 2 (V10-compatible expansion of V4 handoff)
+No overlapping UI component edits by Agent 4. Flags remain false.
+
+────────────────────────────────────────
+ROUTES
+────────────────────────────────────────
+GET  /api/shared-marketing/registry
+GET  /api/shared-marketing/packages?programKind=tenant_commercial|growth_partners_csp|aipify_owned
+POST /api/shared-marketing/packages
+     → 403 { error: shared_marketing_writer_not_activated } until YES
+
+Merchant recruitment (related seller journey, not marketing UI):
+GET/PATCH /api/app/sales-partner/recruitment
+POST      /api/app/sales-partner/recruitment/publish  { action: publish|unpublish, confirmation: true }
+
+Seller sign-in destination (canonical):
+  /login?next=%2Fapp%2Fsales-partner
+  → personal seller workspace; never merchant admin
+
+APP marketing hub tabs (existing Agent 2 surface):
+  /app/sales-partner/marketing  (Salgslenker | Bannere | Materiell | Læring)
+
+Platform Growth Partners materials remain Platform-owned routes; share Core program_kind.
+
+────────────────────────────────────────
+DTO — registry GET
+────────────────────────────────────────
+{
+  channels: SharedMarketingChannelDefinition[],
+  formats: SharedMarketingFormatDefinition[],
+  writesActivated: boolean,
+  publishActivated: boolean,
+  storageActivated: boolean,
+  notes: {
+    formatReadyIsNotExternalApproval: true,
+    supportsDirectPublish: false,
+    stillImageDistinctFromVideo: true,
+    agent2OwnsUi: true,
+    agent3OwnsNotificationDelivery: true,
+    agent4OwnsCoreWriters: true
+  }
+}
+
+DTO — packages GET (fail-closed empty until Core)
+{
+  packages: [],
+  programKind: string,
+  persisted: false,
+  writesActivated, publishActivated, storageActivated,
+  notice: "shared_marketing_core_pending"
+}
+
+Package row (future Core; Agent 2 may type against this now):
+{
+  id, ownerTenantId, programKind, programId, productKey, campaignKey,
+  status: "draft"|"published"|"withdrawn",
+  defaultLocale, title, description, versionNo,
+  locales: [{ locale, approvedTitle, approvedBody, status }],
+  assets: [{ formatKey, mediaKind, mimeType, widthPx, heightPx, channels[], previewHint }],
+  channelReady: Record<channelKey, { ready: boolean, reason: string }>
+}
+
+────────────────────────────────────────
+CAPABILITIES (all false until YES)
+────────────────────────────────────────
+SHARED_MARKETING_WRITES_ACTIVATED
+SHARED_MARKETING_PUBLISH_ACTIVATED
+SHARED_MARKETING_STORAGE_ACTIVATED
+evaluateChannelReady() — ready ≠ external ad approval ≠ auto-post
+
+Share capabilities per channel: download + copy text + copy personal link always;
+native share only where browser Share API available; never claim Instagram/TikTok ingest.
+
+────────────────────────────────────────
+ERROR CODES
+────────────────────────────────────────
+unauthorized
+forbidden_cross_tenant
+forbidden_cross_program
+seller_suspended
+package_not_found
+package_not_published
+package_withdrawn
+invalid_format | invalid_mime | dimension_mismatch
+shared_marketing_writer_not_activated
+shared_marketing_storage_not_activated
+shared_marketing_publish_not_activated
+signed_url_expired
+duplicate_attribution
+
+────────────────────────────────────────
+LOCALES / PERMISSIONS / STORAGE
+────────────────────────────────────────
+Locales: CORE_LOCALES en/no/sv/da/pl/uk (+ es where APP already active)
+Permissions: settings.view for read; settings.manage for admin writes
+Seller role: published packages only for own program_kind + tenant; no admin writers
+Storage: private bucket only after YES; signed URLs with expiry; never public bucket
+MIME allow: image/png, image/jpeg, image/webp · max 20MB · exact format px required
+
+────────────────────────────────────────
+UI REQUIREMENTS (Agent 2 — APP-B01–B20)
+────────────────────────────────────────
+AppLayoutClasses.pageWidth 1560px; Light Enterprise; purple icons; green selection outline;
+green check + text only when evaluateChannelReady.ready===true.
+Channel tiles with official brand logos; format buttons; drag/drop; preview;
+Last ned / Kopier tekst / Del with icon+text; personal link copy.
+No demo data. Draft hidden from sellers. Withdraw removes access.
+
+────────────────────────────────────────
+AGENT 3 / AGENT 1
+────────────────────────────────────────
+Agent 3: SharedMarketingPublishEvent { dedupeKey, sellerDeepLinkPath, locale, programKind }
+         Notification bell only; no email from this contract.
+Agent 1: License/catalog ownership for aipify_owned products; tenant_commercial license gate
+         already enforced via _sp_branding_assert_write_actor / program license joins.

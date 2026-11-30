@@ -1,0 +1,117 @@
+AIPIFY_AGENT_4_MERCHANT_STAGING_PREFLIGHT_AND_MARKETING_E2E_V5_YES_PACK
+Agent 4 | 2026-11-30 | helpers=0 | EXECUTED=false | PREPARE ONLY
+THIS FILE IS NOT AUTHORIZATION. Receipt of V5 order is not SQL YES.
+Target: Staging auedugihkduoaikfusqe ONLY until named.
+Production qbcqoixhrvhnuwphefvw: forbidden under this pack.
+No Stripe · no email · no external publish · no Production mutations · no fixture writes until YES.
+
+────────────────────────────────────────
+CURRENT LEDGER (read-only 2026-11-30)
+────────────────────────────────────────
+Staging auedugihkduoaikfusqe + Production qbcqoixhrvhnuwphefvw BOTH have:
+  PRESENT: sales_partner_programs, sales_partner_program_branding,
+           sales_partner_branding_write_gate,
+           _sp_branding_resolve_organization, _sp_branding_assert_write_actor,
+           get/upsert_sales_partner_program_branding
+  ABSENT:  all sales_partner_recruitment_landings / applications / sales_links /
+           materials / learning / commission_rules / conversion_events / settlements
+  ABSENT:  all shared_marketing_* tables
+  ABSENT:  get/upsert/publish/unpublish recruitment RPCs + merchant commission RPC
+  Staging branding_writes_enabled=false · Production branding_writes_enabled=true
+  Dual-membership assert body (v_has_commercial): NOT installed Staging or Production
+ALREADY INSTALLED STEPS: none of Y1–Y7. Do not skip; do not reapply branding foundation tables.
+
+Byte reseal 2026-11-30 (unchanged vs V4 YES):
+  30133000 … dual_membership → 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+  30150000 … operational_core → 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+  30200000 … writer_rpcs     → a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+  30210000 … shared_marketing → edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+Candidate bytes UNCHANGED — no reseal required.
+
+────────────────────────────────────────
+COMPACT OWNER APPROVAL BLOCK (exact seven steps)
+────────────────────────────────────────
+
+Y1 TOKEN: YES_V5_STAGING_Y1_BRANDING_DUAL_MEMBERSHIP
+  Path: supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+  SHA256: 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+  Env: auedugihkduoaikfusqe
+  Scope: replace _sp_branding_assert_write_actor only
+  Deps: LIVE branding foundation (PRESENT)
+  Preflight: function exists; v_has_commercial absent
+  Postflight: v_has_commercial present; CSP-only still denied; dual-member commercial allowed
+  Rollback: restore prior function body from Production dump
+  Mutations: 0 rows · ACL unchanged on tables
+
+Y2 TOKEN: YES_V5_STAGING_Y2_MERCHANT_OPERATIONAL_SCHEMA
+  Path: supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+  SHA256: 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+  Env: auedugihkduoaikfusqe
+  Scope: CREATE IF NOT EXISTS eight merchant tables; revoke all public/anon/authenticated
+  Deps: Y1 recommended; sales_partner_programs PRESENT
+  Preflight: to_regclass of eight tables null
+  Postflight: eight tables exist; privileges revoked; rowcount 0
+  Rollback: DROP TABLE eight only if empty + owner-approved
+  Fixtures: none
+
+Y3 TOKEN: YES_V5_STAGING_Y3_MERCHANT_WRITER_RPCS
+  Path: supabase/migrations/candidates/20261130200000_sales_partner_merchant_writer_rpcs_v1.sql
+  SHA256: a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+  Env: auedugihkduoaikfusqe
+  Scope: recruitment get/upsert/publish/unpublish + commission rule upsert RPCs; grant execute authenticated
+  Deps: Y2 + _sp_branding_resolve_organization PRESENT
+  Preflight: tables from Y2 exist; writer RPCs absent
+  Postflight: RPCs exist; revoke all then grant execute authenticated only
+  Rollback: DROP FUNCTION listed RPCs
+  Bounded test after YES: TENANT_A owner upsert draft → GET persisted; publish → public_path;
+    unpublish → null; TENANT_B denied; CSP-only denied
+
+Y4 TOKEN: YES_V5_STAGING_Y4_RECRUITMENT_DRAFT_FLAG
+  Scope: flip RECRUITMENT_LANDING_WRITES_ACTIVATED=true on Staging APP only
+  Deps: Y3 applied + postflight green
+  Phrase: YES activate recruitment landing draft writes for Sales Partner commercial Staging
+  Rollback: set false
+  Cleanup: none
+
+Y5 TOKEN: YES_V5_STAGING_Y5_RECRUITMENT_PUBLISH_FLAG
+  Scope: flip RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true on Staging APP only
+  Deps: Y4
+  Phrase: YES activate recruitment landing publish for Sales Partner commercial Staging
+  Rollback: set false
+
+Y6 TOKEN: YES_V5_STAGING_Y6_COMMISSION_RULE_FLAG
+  Scope: flip MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true on Staging APP only
+  Deps: Y3
+  Phrase: YES activate merchant commission rule writes for Sales Partner commercial Staging
+  Rollback: set false
+
+Y7 TOKEN: YES_V5_STAGING_Y7_SHARED_MARKETING_SCHEMA
+  Path: supabase/migrations/candidates/20261130210000_shared_marketing_channels_core_v1.sql
+  SHA256: edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+  Env: auedugihkduoaikfusqe
+  Scope: channel/format registries + banner packages/locale/assets/history/attribution; revoke all
+  Deps: none on merchant writers (independent) but E2E journey needs Y3–Y6 for full admin→seller path
+  Preflight: shared_marketing_* absent
+  Postflight: tables exist; seed registry rows; privileges revoked; no storage bucket
+  Rollback: DROP TABLE shared_marketing_* if empty + owner-approved
+  Follow-up (NOT this pack): publish/withdraw RPCs + private storage + SHARED_MARKETING_* flags
+
+────────────────────────────────────────
+FIXTURE IDS (create only after separate fixture YES)
+────────────────────────────────────────
+See lib/shared-marketing/e2e-matrix.ts STAGING_E2E_FIXTURE_IDS
+tenantAOrg …a001 · tenantBOrg …b002 · seller …s001 · suspended …s099
+package draft/published/withdrawn · local_fixture payment/refund keys
+Bounded cleanup: delete rows WHERE id IN (fixture set) AND owner_tenant_id IN (A,B)
+No Production fixture IDs.
+
+────────────────────────────────────────
+OWNER REPLY TEMPLATE
+────────────────────────────────────────
+YES Staging V5 merchant preflight:
+  pack = AIPIFY_AGENT_4_MERCHANT_STAGING_PREFLIGHT_AND_MARKETING_E2E_V5_YES_PACK
+  target = auedugihkduoaikfusqe
+  allow = Y1,Y2,Y3,Y4,Y5,Y6,Y7   (list subset if partial)
+  production = NO
+
+STATUS: Prepared only. EXECUTED=false. COMPLETE=false.
