@@ -16,10 +16,33 @@ export const COMPANY_ADDRESS_WRITE_RPC =
   "update_platform_portal_customer_company_address" as const;
 
 /**
- * Flip to true only after the SQL candidate is applied and verified in Core.
- * Until then the Platform UI must stay locked with an honest Core-activation message.
+ * Permanent Core write gate. Flip to true only after Staging E2E evidence and
+ * a separate permanent LIVE YES. Never merge true to main casually.
+ *
+ * Activated 2026-11-30: YES_PRODUCTION_COMPANY_ADDRESS_WRITE_CORE_LIVE_PERMANENT_V1
+ * Production RPC update_platform_portal_customer_company_address applied (P1).
  */
-export const COMPANY_ADDRESS_WRITE_CORE_LIVE = false;
+export const COMPANY_ADDRESS_WRITE_CORE_LIVE = true;
+
+/**
+ * Staging E2E-only fixture customer. Temporary write open requires BOTH:
+ *   AIPIFY_STAGING_COMPANY_ADDRESS_E2E=1
+ *   AIPIFY_STAGING_COMPANY_ADDRESS_E2E_CUSTOMER_ID=<this exact UUID>
+ * No other customer IDs are accepted while the permanent LIVE flag is false.
+ */
+export const COMPANY_ADDRESS_WRITE_STAGING_E2E_FIXTURE_CUSTOMER_ID =
+  "063c4962-5c3e-4137-88c4-cc304004a436" as const;
+
+export function isCompanyAddressWriteGateOpen(customerId: string): boolean {
+  if (COMPANY_ADDRESS_WRITE_CORE_LIVE) return true;
+  const e2eOn = process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E === "1";
+  const e2eCustomer = process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E_CUSTOMER_ID?.trim();
+  return (
+    e2eOn &&
+    e2eCustomer === COMPANY_ADDRESS_WRITE_STAGING_E2E_FIXTURE_CUSTOMER_ID &&
+    customerId === COMPANY_ADDRESS_WRITE_STAGING_E2E_FIXTURE_CUSTOMER_ID
+  );
+}
 
 export type PlatformCompanyAddressWriteError =
   | "invalid_customer"
@@ -260,7 +283,7 @@ export async function writePlatformCustomerCompanyAddress(
   | PlatformCompanyAddressWriteResult
   | { ok: false; code: PlatformCompanyAddressWriteError }
 > {
-  if (!COMPANY_ADDRESS_WRITE_CORE_LIVE) {
+  if (!isCompanyAddressWriteGateOpen(input.customerId)) {
     return { ok: false, code: "core_gate_pending" };
   }
 

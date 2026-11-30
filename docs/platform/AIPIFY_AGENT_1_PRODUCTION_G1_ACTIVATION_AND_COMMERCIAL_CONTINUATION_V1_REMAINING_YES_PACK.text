@@ -1,0 +1,186 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_PRODUCTION_G1_ACTIVATION_AND_COMMERCIAL_CONTINUATION_V1_REMAINING_YES_PACK
+Agent 1 | 2026-11-30 | COMPLETE=false | PREPARED_ONLY
+
+This pack publication alone does NOT authorize execution.
+Owner approval is conveyed only when the owner explicitly sends named tokens below.
+SINGLE AGENT ONLY. NO HELPERS, SUBAGENTS, BACKGROUND AGENTS OR DELEGATION.
+
+Prerequisite evidence:
+  Production P1–P4 APPLIED_VERIFIED (qbcqoixhrvhnuwphefvw)
+  G1 COMPANY_ADDRESS_WRITE_CORE_LIVE permanent YES received and code activated
+  G2 deferred · Design Pack still fail-closed · Stripe bind closed · execute grants closed
+
+========================================================================
+G2 — OPTIONAL PRODUCTION COMPANY ADDRESS SMOKE (deferred)
+========================================================================
+Token: YES_PRODUCTION_COMPANY_ADDRESS_SMOKE_V1
+Requires owner-supplied Production-safe synthetic customer UUID
+  MUST NOT be Staging fixture 063c4962-5c3e-4137-88c4-cc304004a436
+Bounded company + invoice save/reload + negatives
+No legal identity mutation · no unrelated customer edits
+
+========================================================================
+A2-DP1 — APPEARANCE PER-SITE SQL
+========================================================================
+Token: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+Execution order (mandatory):
+  1) Staging auedugihkduoaikfusqe
+  2) Staging smoke (draft/upsert/publish for one install; no public-chain bind)
+  3) Production qbcqoixhrvhnuwphefvw only after Staging green
+
+Files + full SHA256 (re-verify at send time):
+  docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+  SHA256: d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+
+Dependencies:
+  website_kompis_appearance_settings (org draft present)
+  get_app_organization_context · installations · customer_domains
+
+Security:
+  SECURITY DEFINER · search_path=public
+  revoke all from public/anon/authenticated on new tables
+  writes require auth.uid + org match + installation.customer_id = org
+  public read: verified active domain · allowlisted presentation fields only
+
+Does NOT:
+  drop org-scoped appearance tables
+  flip WRITER_LIVE / PUBLISH_LIVE
+  mutate Website Kompis Public Chain
+  create Stripe artifacts
+  unlock design_pack entitlement
+
+Legacy org-only publish candidates (do NOT apply as Design Pack path):
+  website_kompis_appearance_published_snapshot_v1.sql
+  SHA256: 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+
+========================================================================
+A2-DP2 — SITE-SCOPED COMMERCIAL ENTITLEMENT WRITER
+========================================================================
+Token: YES_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+Owner: Agent 1 + Agent 2 joint
+Environment: Staging first, then Production
+
+Required commercial contract:
+  product_key=design_pack · capability=kompis_design_studio
+  license per website/installation (entitledInstallIds[] / installation_id)
+  active kompis_web / website_kompis prerequisite
+  raise design_pack_site_scope_required without website_id/installation_id
+  do NOT add org-level design_pack to product_chk without install scope columns
+  do NOT create a parallel entitlement source
+  all premium themes for licensed install · standard themes remain free
+  amount policy already approved: 24900 minor NOK ex VAT one-time
+
+Depends on: A2-DP1 applied+smoked · Production P2 fail-closed dispatcher retained until this writer replaces org-level attempt path
+
+SQL candidate: TO BE ATTACHED at send time (not present as a single apply file yet)
+  Interim Core: admin_provision_commercial_entitlement rejects design_pack via site_scope_required
+  + product_chk excludes design_pack
+
+========================================================================
+A2-DP3 — STRIPE BIND
+========================================================================
+Token: YES_DESIGN_PACK_STRIPE_BIND
+Agent 1 only · Agent 2 never creates Price
+Amount: 24900 minor NOK · currency NOK · tax behavior ex VAT · billing one_time
+Product key: design_pack
+Metadata MUST include installation_id (and website scope when available)
+Catalog: bind published Core price; APP reads Core — no hardcoded UI price
+No live customer charge under this token alone
+No purchase CTA until A2-DP4
+
+Owner steps requiring Stripe login / approval:
+  1. Approve create-or-bind of live Product + one_time Price 24900 NOK
+  2. Confirm VAT/tax settings match ex-VAT commercial policy
+  3. Confirm webhook endpoint still receives verified payment events
+  4. Confirm receipt/invoice fields expected by APP billing history
+
+========================================================================
+A2-DP4 — CHECKOUT LIVE
+========================================================================
+Token: YES_DESIGN_PACK_CHECKOUT_LIVE
+Requires: A2-DP1 Staging smoke · A2-DP2 writer · A2-DP3 Stripe bind PASS
+Effects:
+  allow purchaseCtaAllowed path for design_pack
+  checkout metadata carries installation_id
+  verified payment → idempotent entitlement on that installation only
+  APP Explore / My Products show per-site entitlementActive
+  invoice + receipt visible in APP billing history
+Forbidden:
+  org-wide premium unlock from product key alone
+  Public Chain edits
+  financial test charges without YES_DESIGN_PACK_FINANCIAL_TEST
+
+========================================================================
+ADMIN LICENSE GRANT E2E (NO GRANT UNTIL THIS YES)
+========================================================================
+Token: YES_PRODUCTION_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+Permission contract already verified:
+  admin_assign_sales_partner_commercial_license → service_role ONLY
+  Platform prepare API verifies is_platform_admin before any privileged path
+  ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED remains false until this YES also
+    flips execute (or a separate YES_PRODUCTION_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1)
+
+Owner MUST bind exact values (no first-org fallback):
+  Environment: Production qbcqoixhrvhnuwphefvw OR Staging auedugihkduoaikfusqe (name one)
+  Synthetic organization_id / owner_tenant_id: <OWNER_SUPPLIED_UUID>
+  Product: sales_partner_commercial | kompis_web | kompis_bedrift
+    (design_pack forbidden until A2-DP2)
+  Capacity: <OWNER_SUPPLIED_INTEGER>
+  license_type: admin_manual | lifetime | trial | subscription
+  reason: <OWNER_SUPPLIED ≥8 chars>
+  idempotency_key: <OWNER_SUPPLIED>
+  confirmation: true
+
+Postflight required:
+  entitlement/license row created once
+  replay same idempotency_key → idempotent
+  unauthorized caller denied
+  Growth Partners enrollment unchanged
+  no Stripe artifacts · no revenue · no email
+
+Optional companion execute-flag token (if grant path needs code flip):
+  YES_PRODUCTION_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+========================================================================
+OPTIONAL DESIGN PACK FOLLOW-ONS
+========================================================================
+YES_DESIGN_PACK_ADMIN_TEST_GRANT
+  Bind: organization_id=<UUID> installation_id=<UUID>
+  No Stripe · no invoice · revocable
+
+YES_DESIGN_PACK_FINANCIAL_TEST
+  One bounded test-mode purchase for named org/install only
+
+YES_APPEARANCE_PUBLISH_LIVE
+  After A2-DP1 grants + authenticated publish smoke
+  Must not include Website Kompis Public Chain bind
+
+Website Kompis Public Chain presentation bind requires a separately named freeze YES.
+
+========================================================================
+OWNER APPROVAL LINES (include only what you authorize)
+========================================================================
+YES_PRODUCTION_COMPANY_ADDRESS_SMOKE_V1
+  Bind UUID: <owner-supplied Production synthetic UUID>
+YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  Environment: Staging | Production
+YES_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_PRODUCTION_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  Environment: <Staging|Production>
+  organization_id / owner_tenant_id: <UUID>
+  product: <sales_partner_commercial|kompis_web|kompis_bedrift>
+  capacity: <N>
+  license_type: <admin_manual|…>
+  reason: <text>
+  idempotency_key: <text>
+YES_PRODUCTION_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+YES_DESIGN_PACK_ADMIN_TEST_GRANT
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_APPEARANCE_PUBLISH_LIVE
+
+END.

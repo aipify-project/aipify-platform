@@ -1,0 +1,95 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_PRODUCTION_ACTIVATION_REMAINING_YES_PACK
+Agent 1 | 2026-11-30 | COMPLETE=false | PREPARED_ONLY
+
+This pack publication alone does NOT authorize execution.
+Owner approval is conveyed only when the owner explicitly sends this file.
+SINGLE AGENT ONLY. NO HELPERS, SUBAGENTS, BACKGROUND AGENTS OR DELEGATION.
+
+Prerequisite evidence (Production P1–P4 APPLIED_VERIFIED on qbcqoixhrvhnuwphefvw):
+  company-address RPC · Design Pack fail-closed schema · assign schema · payment-gate fulfill
+  Baseline counts unchanged · COMPANY_ADDRESS_WRITE_CORE_LIVE still false
+  Result: docs/platform/AIPIFY_AGENT_1_PRODUCTION_P1_P4_APPLY_RESULT.text
+
+========================================================================
+G1 — PERMANENT COMPANY ADDRESS LIVE (code)
+========================================================================
+Token: YES_PRODUCTION_COMPANY_ADDRESS_WRITE_CORE_LIVE_PERMANENT_V1
+File: lib/platform-portal/customer-company-address-write.ts
+Change: COMPANY_ADDRESS_WRITE_CORE_LIVE false → true
+Keep UUID-scoped Staging E2E env path as optional fail-closed override only.
+Deploy both Production apps after merge (app.aipify.ai + aipify.ai).
+No Design Pack unlock. No Stripe. No email.
+
+Postflight:
+  UI edit unlocked for platform admins
+  confirmation + reason required
+  legal name / organization number remain locked
+  audit rows on successful writes
+
+========================================================================
+G2 — OPTIONAL PRODUCTION SMOKE (synthetic only)
+========================================================================
+Token: YES_PRODUCTION_COMPANY_ADDRESS_SMOKE_V1
+Requires owner-supplied Production-safe synthetic customer UUID
+  (MUST NOT be Staging fixture 063c4962-5c3e-4137-88c4-cc304004a436)
+Bounded company + invoice save/reload + negatives
+No legal identity mutation · no unrelated customer edits
+
+========================================================================
+AGENT 2 — DESIGN PACK SITE-SCOPED UNLOCK (preflight / coordination)
+========================================================================
+Commerce Core remains FAIL-CLOSED for org-level design_pack until Agent 2
+delivers site-scoped contract. Production already has customer_websites +
+installations tables present (read-only preflight).
+
+Agent 1 contract (lib/kompis-design-pack/agent1-contract.ts):
+  productKey=design_pack · capability=kompis_design_studio
+  Required: entitledInstallIds[] / installation_id scope · not org-wide
+  Depends on active kompis_web / website_kompis
+  Appearance persistence gap: org workspace → per_installation
+
+Open YES IDs (Agent 1/2 coordination — not authorized by sending this pack alone
+unless owner includes the named tokens below):
+
+A2-DP1 — Appearance per-site SQL
+  Token: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  Candidate: docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  (re-verify SHA256 at send time)
+
+A2-DP2 — Site-scoped commercial entitlement writer (Agent 1+2 joint)
+  Token: YES_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  Must raise design_pack_site_scope_required unless website_id/installation_id
+  + active Web proven. Must not revive org-level design_pack product_chk.
+
+A2-DP3 — Stripe bind (Agent 1)
+  Token: YES_DESIGN_PACK_STRIPE_BIND
+  One-time NOK 24900 minor ex VAT · no hardcoded UI price · Agent 2 never creates Price
+
+A2-DP4 — Checkout live
+  Token: YES_DESIGN_PACK_CHECKOUT_LIVE
+  purchaseCtaAllowed remains false until this YES
+
+Related Agent 2 operational pack (Appearance/Team — separate ownership):
+  docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_OPERATIONAL_CONTINUATION_YES_PACK.md
+  Appearance publish kill-switches stay false until named publish YES.
+  Website Kompis Public Chain remains FROZEN without named freeze YES.
+
+========================================================================
+OTHER REMAINING (not G1/G2/Design Pack)
+========================================================================
+- Production support-template locale correction: NOT prepared (Staging-only E3)
+- B3 company-address fixture: Staging only — never Production
+- Sales Partner actual tenant grant: separate YES with exact org/product/capacity
+
+OWNER APPROVAL LINES (include only what you authorize):
+YES_PRODUCTION_COMPANY_ADDRESS_WRITE_CORE_LIVE_PERMANENT_V1
+YES_PRODUCTION_COMPANY_ADDRESS_SMOKE_V1
+  Bind UUID: <owner-supplied Production synthetic UUID>
+YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+YES_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+
+END.

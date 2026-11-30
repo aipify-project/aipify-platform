@@ -1,0 +1,181 @@
+AIPIFY_AGENT_1_PRODUCTION_G1_ACTIVATION_AND_COMMERCIAL_CONTINUATION_V1_RESULT
+Agent 1 | 2026-11-30 | helpers=0 | subagents=0 | background=0
+Authorization received: YES_PRODUCTION_COMPANY_ADDRESS_WRITE_CORE_LIVE_PERMANENT_V1 (G1 ONLY)
+G2: DEFERRED (no Production synthetic write smoke)
+SQL re-apply / B3 / Design Pack unlock / Stripe writes / email / license grants: NOT executed
+
+COMPLETE=false
+  G1 LIVE code activated and unit-tested; Production READY deploy evidence required on merge SHA
+  Owner UI verify (Edit company open) remains VISUAL_QA_BLOCKED without platform-admin browser session
+  Commercial Design Pack / Stripe / grant / Product Center items prepared only
+
+========================================================================
+1) G1 — COMPANY ADDRESS PERMANENT LIVE
+========================================================================
+Prerequisite accepted: Staging company-address E2E save/reload + negatives (fixture
+  063c4962-5c3e-4137-88c4-cc304004a436) — owner accepted as functional prerequisite.
+
+Production P1 reconfirm (qbcqoixhrvhnuwphefvw) — READ ONLY:
+  RPC: update_platform_portal_customer_company_address
+  args: p_customer_id uuid … p_support_ticket_reference text (18 args match candidate)
+  SECURITY DEFINER · search_path=public
+  body_md5: 6a219c93d31b25588b4256f73e7b33f0
+  Gates: is_platform_admin=true · p_confirmation=true · p_internal_reason=true
+  Audit: record_platform_admin_audit_event=true
+  Legal lock: assigns_org_number=false
+  EXECUTE ACL: anon=false · authenticated=true · service_role=true
+
+Code change:
+  lib/platform-portal/customer-company-address-write.ts
+  COMPANY_ADDRESS_WRITE_CORE_LIVE: false → true
+  Staging UUID-scoped E2E env override retained as fail-closed path when LIVE ever re-gated
+  Unit test updated + PASS (npx tsx lib/platform-portal/customer-company-address-write.test.ts)
+
+UI contract (code path — CompanyAddressEditCard):
+  LIVE=true → Edit company button enabled
+  Company + invoice address fields present
+  Copy company address to invoice present
+  Legal company name / organization number NOT editable (legalLockedNote; RPC never assigns org number)
+  Confirmation + internal reason mandatory (UI disable + parsePlatformCompanyAddressWriteInput)
+  Writes call PATCH /api/platform-portal/customers/[id]/company-address → Core RPC only
+  Unauthorized → forbidden mapping
+  No Production customer mutations under this approval (G2 deferred)
+
+APP / Platform same Core source: single RPC COMPANY_ADDRESS_WRITE_RPC
+
+Baseline counts after G1 (unchanged; no mutations):
+  customers=4 · payment_events=3 · entitlement_rows=0 · provision_audit=0
+
+Deploy: ordinary code merge → both Preview + Production projects must be READY on merge SHA
+  Projects: aipify-platform (app.aipify.ai) · aipify-platform-iz5z (aipify.ai)
+  See deploy evidence section when merge completes.
+
+========================================================================
+2) DESIGN PACK — JOINT PREFLIGHT (PREPARED ONLY)
+========================================================================
+Commercial contract (owner policy already fulfilled):
+  One-time NOK 249 ex VAT (24900 minor) · per website/installation
+  Requires active kompis_web / website_kompis
+  All current + future premium themes included for licensed installation
+  Standard themes remain free
+  No organization-wide Design Pack entitlement
+  No duplicate product/entitlement sources
+  Customer price from published Core / Stripe — never hardcoded UI 249/24900
+  purchaseCtaAllowed=false until YES_DESIGN_PACK_CHECKOUT_LIVE
+  CTA route coordination: /app/store?product=design_pack · Agent 2 Explore
+
+Production Core still FAIL-CLOSED for org-level design_pack:
+  product_chk = kompis_web|website_kompis|kompis_bedrift (design_pack ABSENT)
+  admin_provision_commercial_entitlement body has design_pack_site_scope_required=true
+
+A2-DP1 Appearance per-site SQL (NOT applied):
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+  Grants: docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+  SHA256: d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+  Env order: Staging auedugihkduoaikfusqe FIRST → Production qbcqoixhrvhnuwphefvw after Staging smoke
+  Token: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+
+A2-DP2 Site-scoped entitlement writer (NOT built/applied):
+  Token: YES_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  Must raise design_pack_site_scope_required unless website_id/installation_id + active Web
+  Must not revive org-level design_pack in product_chk without install scope columns
+  Depends on A2-DP1 for appearance alignment; Agent 1+2 joint
+
+A2-DP3 Stripe bind (NOT executed):
+  Token: YES_DESIGN_PACK_STRIPE_BIND
+  One-time NOK 24900 minor ex VAT · metadata requires installation_id
+  Agent 1 only — Agent 2 never creates Price
+  planPlatformStripeProductBind.allowedNow=false today
+
+A2-DP4 Checkout live (NOT executed):
+  Token: YES_DESIGN_PACK_CHECKOUT_LIVE
+  Flip purchaseCtaAllowed path after Stripe bind + entitlement DTO entitledInstallIds[]
+
+Full consolidated pack:
+  docs/platform/AIPIFY_AGENT_1_PRODUCTION_G1_ACTIVATION_AND_COMMERCIAL_CONTINUATION_V1_REMAINING_YES_PACK.text
+
+========================================================================
+3) STRIPE AND PURCHASE FLOW — CHECKLIST (NO WRITES)
+========================================================================
+Verified in code (no Stripe Dashboard mutations this session):
+  DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.amountMinorNokExVat=24900 · vatExcluded=true · one_time
+  DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.stripeBindAllowed=false · purchaseCtaAllowed=false
+  planPlatformStripeProductBind → allowedNow=false
+  Sales Partner Starter has a separate proven test binding (must not be reused for Design Pack)
+  Fulfillment path pattern: verified payment → idempotent entitlement (payment_events)
+  Domain purchase gate already uses verified payment fulfill (P4) — Design Pack must mirror install scope
+
+Owner login / approval required for:
+  [OWNER] Stripe Dashboard login (live mode) to create Product + one_time Price 24900 NOK
+          OR approve Agent 1 API create under YES_DESIGN_PACK_STRIPE_BIND
+  [OWNER] Confirm tax/VAT treatment (ex VAT amount; Stripe Tax / invoice settings)
+  [OWNER] Confirm receipt/invoice visibility expectations in APP billing history
+  [OWNER] Separate YES_DESIGN_PACK_CHECKOUT_LIVE before any customer CTA
+  [OWNER] Optional YES_DESIGN_PACK_FINANCIAL_TEST for one bounded test charge
+
+Agent may prepare without owner login:
+  Catalog product row draft · metadata contract · webhook idempotency mapping · entitlement DTO shape
+
+========================================================================
+4) ADMINISTRATIVE LICENSE GRANT — P3 PERMISSION + PREPARE API
+========================================================================
+Production P3 ACL reconfirm (qbcqoixhrvhnuwphefvw):
+  admin_assign_sales_partner_commercial_license
+  args: p_owner_tenant_id uuid, p_license_level_key text, p_reason text,
+        p_max_active_sellers integer, p_expires_at timestamptz, p_idempotency_key text
+  anon_x=false · auth_x=false · service_x=true
+  body gates is_platform_admin=true
+  Contract: service_role EXECUTE only — Platform API must use service_role AFTER
+            authenticated platform administrator authorization is verified
+
+Platform API today:
+  POST /api/platform-portal/commercial-entitlement/prepare
+  Auth: supabase.auth.getUser + rpc is_platform_admin (authenticated)
+  Mode: dry-run prepare ONLY · never executes grants
+  ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED=false (unchanged)
+  adminCommercialProvisionExecute → execute_disabled
+
+Honesty update (ordinary code, no grants):
+  resolvePlaneAction ready=true for kompis_web / kompis_bedrift / extra_site_capacity
+    (Production P2/P4 applied) — still blocked by execute_flag_disabled
+  design_pack ready=false (product_chk excludes; site-scoped writer YES open)
+  sales_partner_commercial ready via adminSchemaSupportsProduct
+
+No execute route shipped. No actual license grants. No email.
+
+License grant E2E remains PREPARED in remaining YES pack — owner must bind exact
+  synthetic org/product/capacity (see pack). Suggested dry-run product:
+  sales_partner_commercial via admin_assign_sales_partner_commercial_license
+  OR kompis_web via admin_provision_commercial_entitlement
+  Never design_pack until A2-DP2.
+
+========================================================================
+5) PRODUCT CENTER / COMMERCIAL RECONCILIATION (SAFE CONTINUATION)
+========================================================================
+Continued without Agent 2 unlock:
+  Growth Partners ≠ merchant Sales Partner (separate planes preserved)
+  Product Center → APP Explore → My Products → Growth Partners catalog remain distinct surfaces
+  Design Pack catalog key design_pack present in contracts; purchasable=false / CTA closed
+  Customer detail / license / billing still Core-sourced; no fabricated status
+  P1–P7 UI honesty: company-address LIVE unlock is the authorized honesty delta this pack
+
+Still open for later YES:
+  Live Product Center ↔ Stripe price proof for design_pack
+  Site-scoped entitlement projection into APP Explore / My Products
+  Cross-tenant customer-success reads only via approved platform RPCs
+
+========================================================================
+6) RELEASE CONSTRAINTS HONORED
+========================================================================
+No P1–P4 re-apply · No B3 re-apply · No G2 mutation · No new SQL apply
+No Design Pack unlock · No Stripe writes/charges · No email · No actual license grants
+Single agent only
+
+Deploy evidence (filled after merge):
+  MERGE_SHA: <pending>
+  aipify-platform Production: <pending>
+  aipify-platform-iz5z Production: <pending>
+  Preview both projects: <pending>
+
+END OF RESULT.

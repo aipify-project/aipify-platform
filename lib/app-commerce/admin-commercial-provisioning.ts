@@ -106,18 +106,24 @@ export function resolvePlaneAction(
     return {
       plane: "organization_domain_license_pool",
       rpc: "admin_provision_domain_license_capacity",
-      ready: false, // until YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE applied
+      // Production P4 applied — prepare may mark Core ready; execute stays flag-gated.
+      ready: true,
     };
   }
-  if (
-    productKey === "kompis_web" ||
-    productKey === "kompis_bedrift" ||
-    productKey === "design_pack"
-  ) {
+  if (productKey === "design_pack") {
     return {
       plane: "tenant_modules_or_product_access",
       rpc: "admin_provision_commercial_entitlement",
-      ready: false, // until YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT applied
+      // Core product_chk excludes design_pack; site-scoped writer YES still open.
+      ready: false,
+    };
+  }
+  if (productKey === "kompis_web" || productKey === "kompis_bedrift") {
+    return {
+      plane: "tenant_modules_or_product_access",
+      rpc: "admin_provision_commercial_entitlement",
+      // Production P2 applied — prepare may mark Core ready; execute stays flag-gated.
+      ready: true,
     };
   }
   return {
