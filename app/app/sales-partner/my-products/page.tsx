@@ -1,0 +1,51 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-partner-commercial";
+import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+
+/**
+ * Seller "My sales products" — rows from authorized published register only.
+ * Empty until Core product commission register is YES-applied and published.
+ */
+export default async function SalesPartnerMyProductsPage() {
+  const access = await resolveCommercialPanelAccess();
+  if (access.kind === "unauthorized") {
+    redirect("/login?next=/app/sales-partner/my-products");
+  }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
+
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+  const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
+
+  return (
+    <div className={AppLayoutClasses.pageWidth}>
+      <div className="px-4 sm:px-6 lg:px-8 py-6">
+        <Suspense
+          fallback={
+            <div className="flex min-h-[320px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          }
+        >
+          <SalesPartnerSellerSalesProductsPanel
+            labels={labels}
+            sellerActive
+            trackingReady={false}
+            generalReferralToken={null}
+            products={[]}
+          />
+        </Suspense>
+      </div>
+    </div>
+  );
+}

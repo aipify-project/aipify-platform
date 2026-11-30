@@ -18,6 +18,10 @@ export default async function SalesPartnerBrandingSettingsPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/settings/sales-partner/branding");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/settings?tab=recruitment");
   }

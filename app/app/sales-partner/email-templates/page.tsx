@@ -7,6 +7,10 @@ export default async function SalesPartnerEmailTemplatesPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/settings?tab=communication");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/settings?tab=communication");
   }

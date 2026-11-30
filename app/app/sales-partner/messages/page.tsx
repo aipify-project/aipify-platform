@@ -23,6 +23,9 @@ export default async function SalesPartnerMessagesPage() {
     const PartnersMessages = (await import("@/app/partners/account/messages/page")).default;
     return <PartnersMessages />;
   }
+  if (ctx.mode !== "tenant_commercial") {
+    return null;
+  }
 
   const locale = await getLocale();
   const panelLabels = await getTenantSellerMessagesPanelLabels(locale);

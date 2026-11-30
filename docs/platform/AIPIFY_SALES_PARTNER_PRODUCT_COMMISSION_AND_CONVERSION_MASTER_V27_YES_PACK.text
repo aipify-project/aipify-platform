@@ -1,0 +1,85 @@
+AIPIFY_SALES_PARTNER_PRODUCT_COMMISSION_AND_CONVERSION_MASTER_V27_YES_PACK
+Exact YES required per item. This file grants none.
+Date: 2026-11-30
+Environments: Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
+Dependency order: schema → scope/RPCs → APP flags → verified conversion → ledger views → email.
+Staging first; Production only after Staging postflight green.
+
+────────────────────────────────────────
+ITEM V27-A — Product commission register schema
+File: supabase/migrations/candidates/20261130170000_sales_partner_product_commission_register_v27.sql
+SHA256: 953b5d738fca033b12018d6ae8ac39f3a840d14bd964d05a2f9ffb8c3210c436
+Order: Staging → Production
+Effects: Creates program commission scope, merchant products, mappings, rule versions;
+revoke all from public/anon/authenticated. Aborts if tables already exist.
+Does NOT create RPCs. Does NOT flip APP flags. Does NOT email. Does NOT credit sales.
+Does NOT authorize Production local_fixture.
+Preflight: listed tables absent; sales_partner_programs present.
+Postflight: tables exist; direct privs none; row counts 0.
+Rollback: DROP TABLE those four only if empty + exact owner YES.
+Ask: YES apply_product_commission_register_schema_v27_staging_then_production
+
+────────────────────────────────────────
+ITEM V27-B — Product commission secure RPCs (to be authored after A)
+Depends: V27-A
+Effects: security-definer upsert/list/archive product + mapping; immutable rule version on change;
+tenant/program/actor checks; fixed search_path; no anon table writes.
+Does NOT flip APP flags.
+Ask: YES apply_product_commission_register_rpcs_v27_staging_then_production
+
+────────────────────────────────────────
+ITEM V27-C — APP product register writes
+Depends: V27-B
+Flip: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+Ask: YES product_commission_register_app_writes_production
+
+────────────────────────────────────────
+ITEM V27-D — Conversion ingest (provider-bounded)
+Depends: V27-A/B + line ledger tables/RPCs as required
+Providers selectable only when credentials/signatures verified.
+FORBIDDEN: Production local_fixture credit.
+Ask: YES merchant_conversion_ingest_<provider>_staging_then_production
+  (replace <provider> with shopify | woocommerce | generic_webhook only)
+
+────────────────────────────────────────
+ITEM V27-E — Ledger credit + settlement record writers
+Depends: V27-D
+Flip: MERCHANT_LEDGER_CORE_READY + settlement record (no automatic payout)
+Ask: YES merchant_ledger_and_settlement_writers_production
+
+────────────────────────────────────────
+ITEM V27-F — Seller invitation / sale / commission email transport (Agent 3)
+Ask: YES sales_partner_product_commission_email_transport
+
+────────────────────────────────────────
+RELATED PRIOR ITEMS (revalidate; separate YES)
+────────────────────────────────────────
+Branding dual-membership assert:
+  20261130133000 … SHA 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+  Ask: YES branding_assert_dual_membership_fix_staging_then_production
+
+Merchant operational shell (recruitment/links/materials) if still needed:
+  Prefer greenfield successors over IF NOT EXISTS 20261130150000 for schema proof.
+  20261130150000 SHA 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+  — SUPERSEDED as product-commission complete design; may still apply for non-product tables
+    only if owner explicitly wants that shell without product register.
+
+Capacity sellers-only (Agent 1): separate YES if candidate merged.
+
+────────────────────────────────────────
+OWNER POLICY CONFIRMATIONS (non-SQL)
+────────────────────────────────────────
+Ask: YES confirm_fixed_quantity_times_line_and_general_fixed_once_per_order
+Ask: YES confirm_combined_general_fallback_default_off
+Ask: YES confirm_fixed_partial_refund_keep_until_full_cancel_or_alternate_<policy>
+
+────────────────────────────────────────
+NOT REQUESTED / FORBIDDEN WITHOUT SEPARATE YES
+────────────────────────────────────────
+- Production local_fixture conversion credit
+- Live Shopify/Woo/Stripe Connect credentials install
+- Automated payout / bank transfer / Aipify custody of merchant funds
+- Growth Partners commission or Academy changes
+- Backfill of historical commissions
+- Website Kompis Public Chain edits
+- Destructive rollback without empty-table confirmation

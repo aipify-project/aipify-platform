@@ -799,13 +799,14 @@
       "tabSales": "Salg",
       "tabCommissions": "Provisioner",
       "tabSettlements": "Afregninger",
-      "tabRules": "Provisionsregler",
+      "tabRules": "Commission rules",
       "emptyBody": "Tilskrevne salg og provisioner vises, når verificerede handelsordrer er forbundet til dit program. Tomme verificerede data kan vise nul; utilgængelige integrationer angives tydeligt.",
-      "merchantOnly": "Aipify-abonnementsbetalinger blandes aldrig ind i denne oversigt."
+      "merchantOnly": "Aipify-abonnementsbetalinger blandes aldrig ind i denne oversigt.",
+      "tabProducts": "Produkter og provision"
     },
     "commissionRule": {
       "title": "Provisionsregler",
-      "subtitle": "Vælg et fast beløb pr. kvalificerende ordre eller en procentdel af berettiget ordreværdi. Reglerne gælder for hele programmet uden at importere produkter.",
+      "subtitle": "Generel standardpolitik. Produktspecifikke regler under Salg → Produkter og provision.",
       "fixed": "Fast beløb",
       "percent": "Procentdel",
       "amount": "Beløb pr. ordre",
@@ -859,6 +860,52 @@
       "setupCommission": "Angiv provisionsregler",
       "setupStore": "Tilslut butik",
       "setupMaterials": "Offentliggør materialer"
+    },
+    "cancel": "Annuller",
+    "productCommission": {
+      "title": "Produkter og provision",
+      "subtitle": "Register merchant products with product-specific commission rules. Reference prices are display-only; commission uses verified paid amounts.",
+      "generalLinkHint": "Program-wide default policy lives under Settings → Commission rules.",
+      "empty": "No products registered",
+      "emptyBody": "Add a product to define commission, earning trigger, and shop mapping. Sellers only see published products.",
+      "add": "Add product",
+      "formTitle": "Product commission",
+      "colName": "Product",
+      "colPrice": "Reference price",
+      "colRule": "Commission",
+      "colTrigger": "Earning trigger",
+      "colMapping": "Mapping",
+      "colStatus": "Status",
+      "provider": "Provider / store namespace",
+      "externalProduct": "External product ID",
+      "externalVariant": "External variant ID",
+      "salesPage": "Sales page URL (https)",
+      "previewHint": "Reference preview before taxes and other costs. Percentage of actual paid net is used for live earnings — not this reference price.",
+      "preview": "Seller commission {commission} {currency}; remaining reference {remaining} {currency}.",
+      "invalid": "Check required fields, currency, commission values, and https links.",
+      "saved": "Product commission saved.",
+      "saveBlocked": "Saving opens when product commission storage is authorized for your organization.",
+      "triggers": {
+        "first_confirmed_payment": "First confirmed payment",
+        "second_distinct_paid_period": "Second paid subscription period",
+        "every_qualifying_payment": "Every qualifying payment"
+      }
+    },
+    "sellerProducts": {
+      "title": "Mine salgsprodukter",
+      "subtitle": "Your personal referral link and products you can promote for this company program.",
+      "generalLink": "Personal referral link",
+      "copy": "Copy link",
+      "promote": "Promote",
+      "trackingUnavailable": "Tracking is not verified yet. Links can be prepared, but sales are not credited until a verified connection is active.",
+      "empty": "No published products are available to promote yet.",
+      "inactive": "Seller access is not active for this program."
+    },
+    "entitlement": {
+      "temporarilyUnavailableTitle": "Sales Partner er midlertidigt utilgængelig",
+      "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
+      "activationPendingTitle": "Sales Partner-adgang aktiveres",
+      "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
     }
   }
 }

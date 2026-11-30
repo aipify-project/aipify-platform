@@ -203,10 +203,16 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
             {labels.recruitmentFixedHeroNote}
           </p>
           <div className="overflow-hidden rounded-xl border border-[color:var(--aipify-border)]">
-            <div className="bg-[color:var(--aipify-companion-purple)] px-4 py-10 text-center text-white">
+            <div className="relative bg-[color:var(--aipify-companion-purple)] px-4 pb-10 pt-6 text-center text-white">
               <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
-              <p className="mt-2 text-lg font-semibold">
+              <div className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/70 bg-white/15 text-xs font-semibold">
+                {(draft.companyDisplayName || "SP").trim().slice(0, 2).toUpperCase()}
+              </div>
+              <p className="mt-3 text-lg font-semibold">
                 {draft.headline || labels.recruitmentPreviewHeadlineFallback}
+              </p>
+              <p className="mt-1 text-sm opacity-90">
+                {draft.programDisplayName || labels.fieldProgram}
               </p>
             </div>
             <div className="space-y-2 bg-white px-4 py-4 text-sm">

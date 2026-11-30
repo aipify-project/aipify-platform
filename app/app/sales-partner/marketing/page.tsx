@@ -12,6 +12,9 @@ export default async function SalesPartnerMarketingPage() {
   if (ctx.mode === "csp") {
     redirect("/app/sales-partner/materials");
   }
+  if (ctx.mode !== "tenant_commercial") {
+    return null;
+  }
 
   return (
     <Suspense

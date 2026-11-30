@@ -5,21 +5,59 @@ import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { SalesPartnerCommercialShell } from "@/components/app/sales-partner-commercial/SalesPartnerCommercialShell";
+import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { getLocale } from "@/lib/i18n/get-locale";
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
- * Paid tenant_commercial owners get six-tab shell — never CSP session provider.
+ * Transient entitlement failures must not present as "license required".
+ * Paid tenant_commercial owners get shell without duplicating primary sidebar tabs.
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
-  const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
+  const access = await resolveCommercialPanelAccess({
+    prefer: "sales_partner_commercial",
+    includeMembershipSummary: false,
+  });
+
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner");
   }
-  if (access.kind === "denied") {
-    const commercialDenied =
-      access.reason.includes("commercial") ||
-      access.reason.includes("license") ||
-      access.reason === "csp_partner_or_commercial_license_required";
+
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    const locale = await getLocale();
+    const labels = await getSalesPartnerCommercialLabels(locale);
+
+    if (access.kind === "unavailable") {
+      return (
+        <div className={`${AppLayoutClasses.pageWidth} px-4 sm:px-6 lg:px-8 py-10`}>
+          <div className="mx-auto max-w-xl space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-6">
+            <h1 className="text-xl font-semibold text-[color:var(--aipify-text-primary)]">
+              {labels.entitlementTemporarilyUnavailableTitle}
+            </h1>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.entitlementTemporarilyUnavailableBody}
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    if (access.entitlementState === "EXPIRED") {
+      return <AipifySystemNotice status="subscription_required" />;
+    }
+    if (access.entitlementState === "ACTIVATION_PENDING") {
+      return (
+        <div className={`${AppLayoutClasses.pageWidth} px-4 sm:px-6 lg:px-8 py-10`}>
+          <div className="mx-auto max-w-xl space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-6">
+            <h1 className="text-xl font-semibold">{labels.entitlementActivationPendingTitle}</h1>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.entitlementActivationPendingBody}
+            </p>
+          </div>
+        </div>
+      );
+    }
+    const commercialDenied = access.entitlementState === "UNLICENSED";
     return (
       <AipifySystemNotice
         status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
@@ -29,7 +67,9 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
 
   if (access.source === "tenant_commercial") {
     return (
-      <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+      <div
+        className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}
+      >
         <SalesPartnerCommercialShell>{children}</SalesPartnerCommercialShell>
       </div>
     );
@@ -37,7 +77,9 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
 
   return (
     <CspPortalSessionProvider>
-      <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+      <div
+        className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}
+      >
         {children}
       </div>
     </CspPortalSessionProvider>

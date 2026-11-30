@@ -7,6 +7,10 @@ export default async function SalesPartnerLinksPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/links");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/marketing?tab=links");
   }

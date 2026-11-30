@@ -13,6 +13,9 @@ export default async function SalesPartnerSellersAdminPage() {
     const PartnersProspects = (await import("@/app/partners/customers/prospects/page")).default;
     return <PartnersProspects />;
   }
+  if (ctx.mode !== "tenant_commercial") {
+    return null;
+  }
 
   return (
     <Suspense

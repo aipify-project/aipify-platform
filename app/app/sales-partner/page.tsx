@@ -11,6 +11,9 @@ export default async function SalesPartnerOverviewPage() {
     const PartnersHome = (await import("@/app/partners/page")).default;
     return <PartnersHome />;
   }
+  if (ctx.mode !== "tenant_commercial") {
+    return null;
+  }
 
   return (
     <SalesPartnerCommercialDashboard

@@ -8,10 +8,11 @@ import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFoot
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
+import { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { MerchantLedgerStatusKind } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
 
-type SalesSubTab = "sales" | "commissions" | "settlements" | "rules";
+type SalesSubTab = "sales" | "commissions" | "settlements" | "rules" | "products";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -22,7 +23,14 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
   const params = useSearchParams();
   const tab = useMemo((): SalesSubTab => {
     const raw = params.get("tab");
-    if (raw === "commissions" || raw === "settlements" || raw === "rules") return raw;
+    if (
+      raw === "commissions" ||
+      raw === "settlements" ||
+      raw === "rules" ||
+      raw === "products"
+    ) {
+      return raw;
+    }
     return "sales";
   }, [params]);
 
@@ -30,7 +38,7 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
   const [ledgerLoading, setLedgerLoading] = useState(false);
 
   useEffect(() => {
-    if (!licenseActive || tab === "rules") {
+    if (!licenseActive || tab === "rules" || tab === "products") {
       setLedgerKind(null);
       return;
     }
@@ -66,11 +74,15 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
       href: "/app/sales-partner/sales?tab=commissions",
     },
     {
+      id: "products",
+      label: labels.salesHubTabProducts,
+      href: "/app/sales-partner/sales?tab=products",
+    },
+    {
       id: "settlements",
       label: labels.salesHubTabSettlements,
       href: "/app/sales-partner/sales?tab=settlements",
     },
-    { id: "rules", label: labels.salesHubTabRules, href: "/app/sales-partner/sales?tab=rules" },
   ];
 
   function ledgerBody() {
@@ -147,6 +159,8 @@ export function SalesPartnerSalesCommissionHubPanel({ labels, licenseActive }: P
         <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm">
           {labels.licenseUnavailable}
         </p>
+      ) : tab === "products" ? (
+        <SalesPartnerProductCommissionPanel labels={labels} />
       ) : tab === "rules" ? (
         <SalesPartnerCommissionRulesPanel labels={labels} />
       ) : (

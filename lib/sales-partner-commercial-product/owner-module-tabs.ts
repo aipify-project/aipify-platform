@@ -54,7 +54,7 @@ export const SALES_PARTNER_OWNER_TABS: readonly SalesPartnerOwnerTab[] = [
 
 /** Legacy deep links → canonical tab routes (preserve bookmarks). */
 export const SALES_PARTNER_OWNER_ROUTE_ALIASES: Readonly<Record<string, string>> = {
-  "/app/sales-partner/products": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings#offers`,
+  "/app/sales-partner/products": `${SALES_PARTNER_OWNER_MODULE_BASE}/sales?tab=products`,
   "/app/sales-partner/customers": `${SALES_PARTNER_OWNER_MODULE_BASE}/sellers?tab=applications`,
   "/app/sales-partner/links": `${SALES_PARTNER_OWNER_MODULE_BASE}/marketing?tab=links`,
   "/app/sales-partner/materials": `${SALES_PARTNER_OWNER_MODULE_BASE}/marketing?tab=materials`,

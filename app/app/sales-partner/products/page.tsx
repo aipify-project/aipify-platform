@@ -19,6 +19,9 @@ export default async function SalesPartnerProductsAdminPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/products");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
   if (isTenantCommercialAccess(access)) {
     redirect(
       SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/products"] ??

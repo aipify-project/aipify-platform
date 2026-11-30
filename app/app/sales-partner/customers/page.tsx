@@ -7,6 +7,10 @@ export default async function SalesPartnerCustomersPage() {
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/customers");
   }
+  if (access.kind === "unavailable" || access.kind === "denied") {
+    return null;
+  }
+
   if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/sellers?tab=applications");
   }

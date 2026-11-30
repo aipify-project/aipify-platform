@@ -19,9 +19,25 @@ export async function GET(request: Request) {
     if (access.kind === "unauthorized") {
       return NextResponse.json({ error: "Unauthorized", found: false }, { status: 401, headers: NO_STORE });
     }
+    if (access.kind === "unavailable") {
+      return NextResponse.json(
+        {
+          error: access.reason,
+          found: false,
+          access_state: "temporarily_unavailable",
+          entitlement_state: access.entitlementState,
+        },
+        { status: 503, headers: NO_STORE },
+      );
+    }
     if (access.kind === "denied") {
       return NextResponse.json(
-        { error: access.reason, found: false, access_state: "forbidden" },
+        {
+          error: access.reason,
+          found: false,
+          access_state: "forbidden",
+          entitlement_state: access.entitlementState,
+        },
         { status: 403, headers: NO_STORE },
       );
     }

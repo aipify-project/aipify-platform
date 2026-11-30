@@ -1,0 +1,138 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import {
+  buildSellerSalesProductsModel,
+  type SellerSalesProductRow,
+} from "@/lib/sales-partner-commercial-product/seller-sales-products";
+import type { ProductCommissionRegisterDraft } from "@/lib/sales-partner-commercial-product/product-commission-register";
+import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+
+type Props = {
+  labels: SalesPartnerCommercialLabels;
+  sellerActive: boolean;
+  trackingReady: boolean;
+  generalReferralToken: string | null;
+  products: Array<{ id: string; draft: ProductCommissionRegisterDraft }>;
+};
+
+export function SalesPartnerSellerSalesProductsPanel({
+  labels,
+  sellerActive,
+  trackingReady,
+  generalReferralToken,
+  products,
+}: Props) {
+  const model = useMemo(
+    () =>
+      buildSellerSalesProductsModel({
+        sellerActive,
+        trackingReady,
+        generalReferralToken,
+        products,
+      }),
+    [sellerActive, trackingReady, generalReferralToken, products],
+  );
+  const [copied, setCopied] = useState<string | null>(null);
+
+  async function copyText(value: string, key: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(key);
+    } catch {
+      setCopied(null);
+    }
+  }
+
+  function rowActions(row: SellerSalesProductRow) {
+    return (
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="rounded-xl border px-3 py-1.5 text-sm"
+          onClick={() => void copyText(row.productLinkPath, row.productId)}
+          disabled={!row.canPromote}
+        >
+          {labels.sellerProductsCopy}
+        </button>
+        <button
+          type="button"
+          className="rounded-xl bg-[color:var(--aipify-purple)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+          disabled={!row.canPromote}
+        >
+          {labels.sellerProductsPromote}
+        </button>
+        {copied === row.productId ? (
+          <span className="text-xs text-[color:var(--aipify-text-muted)]">✓</span>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${AppLayoutClasses.sectionGap}`}>
+      <header className="space-y-2">
+        <h1 className="text-2xl font-semibold">{labels.sellerProductsTitle}</h1>
+        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.sellerProductsSubtitle}
+        </p>
+      </header>
+
+      {model.unavailableReason === "seller_inactive" ? (
+        <AipifyStatusBadge kind="needs_attention" label={labels.sellerProductsInactive} />
+      ) : null}
+
+      {model.generalReferralToken ? (
+        <section className={`${AppLayoutClasses.card} space-y-2`}>
+          <h2 className="font-semibold">{labels.sellerProductsGeneralLink}</h2>
+          <code className="block break-all text-sm">{model.generalReferralToken}</code>
+          <button
+            type="button"
+            className="rounded-xl border px-3 py-1.5 text-sm"
+            onClick={() => void copyText(model.generalReferralToken!, "general")}
+          >
+            {labels.sellerProductsCopy}
+          </button>
+        </section>
+      ) : null}
+
+      {!model.trackingReady && model.unavailableReason === "integration_unverified" ? (
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.sellerProductsTrackingUnavailable}
+        </p>
+      ) : null}
+
+      {model.rows.length === 0 ? (
+        <section className={`${AppLayoutClasses.card}`}>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.sellerProductsEmpty}
+          </p>
+        </section>
+      ) : (
+        <div className="space-y-3">
+          {model.rows.map((row) => (
+            <section key={row.productId} className={`${AppLayoutClasses.card} space-y-2`}>
+              <div className="flex flex-wrap items-start gap-3">
+                <div className="min-w-0 flex-1 space-y-1">
+                  <h3 className="font-semibold">{row.name}</h3>
+                  {row.referencePriceLabel ? (
+                    <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                      {row.referencePriceLabel}
+                    </p>
+                  ) : null}
+                  <p className="text-sm">{row.commissionLabel}</p>
+                  <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                    {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
+                  </p>
+                </div>
+              </div>
+              {rowActions(row)}
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
