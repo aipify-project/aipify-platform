@@ -8000,7 +8000,20 @@
       "subscription_inactive": "Aftalen er ikke aktiv.",
       "installation_limit_reached": "Installationsgrænsen for denne aftale er nået.",
       "domain_limit_reached": "Domænegrænsen for denne aftale er nået."
-    }
+    },
+    "tabOverview": "Oversigt",
+    "tabDomains": "Domæner",
+    "tabInstall": "Installation",
+    "tabVisibility": "Offentlig synlighed",
+    "tabLicense": "Licens og kapacitet",
+    "tabDiagnostics": "Diagnostik",
+    "capacityTotal": "Licenserede pladser",
+    "capacityUsed": "Optagne pladser",
+    "capacityAvailable": "Ledige pladser",
+    "capacityBreakdown": "{included} inkluderet + {additional} købt",
+    "capacityUnknown": "Domænelicenskapacitet kunne ikke læses. Dette er ikke det samme som nul ledige pladser.",
+    "capacityOver": "Flere domæner er registreret end licenserede pladser. Eksisterende websteder forbliver tilgængelige — køb eller frigør en plads, før du tilføjer flere.",
+    "capacityAtLimit": "Alle licenserede domænepladser er i brug. Flere websteder kræver bekræftet køb af ekstra websted."
   },
   "websiteKompisPlans": {
     "title": "Kompis Web-planer",

@@ -24,6 +24,19 @@ export type DomainLicenseCenter = {
     included: number;
     purchased_additional: number;
   };
+  /** Capacity presentation — unknown when pool missing; never invent free slots. */
+  license_capacity?: {
+    state: "meter" | "unknown" | "over_capacity" | "unlimited_ceiling";
+    total: number | null;
+    used: number | null;
+    available: number | null;
+    included: number | null;
+    purchased_additional: number | null;
+    occupying_domain_count: number;
+    synthetic_domain_count: number;
+    plan_ceiling: number | null;
+    notes: string[];
+  };
   active_domains?: DomainRecord[];
   pending_domains?: DomainRecord[];
   installed_packs?: {

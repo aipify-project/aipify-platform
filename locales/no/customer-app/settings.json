@@ -2332,7 +2332,10 @@
       "supportContactMissing": "Ingen offentlig kontaktside er tilgjengelig ennå. Legg inn en reserve-URL over, eller vent til automatisk oppdagelse finner én.",
       "supportContactUrlInvalid": "Oppgi en gyldig HTTPS-URL på dette bekreftede domenet. Private eller admin-sider er ikke tillatt.",
       "supportContactUrlClear": "Fjern reserve-URL"
-    }
+    },
+    "capacityUnknown": "Domenelisenskapasitet kunne ikke leses. Dette er ikke det samme som null ledige plasser.",
+    "capacityOver": "Flere domener er registrert enn lisensierte plasser. Eksisterende nettsteder forblir tilgjengelige — kjøp eller frigjør en plass før du legger til flere.",
+    "capacityAtLimit": "Alle lisensierte domenplasser er i bruk. Flere nettsteder krever bekreftet kjøp av ekstra nettsted."
   },
   "taskManagement": {
     "title": "Oppgavesenter",

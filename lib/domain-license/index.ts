@@ -35,5 +35,6 @@ export async function getCompanionDomainContext(supabase: RpcClient) {
 
 export * from "./types";
 export * from "./parse";
+export * from "./capacity";
 export { buildDomainLicenseLabels } from "./labels";
 export type { DomainLicenseLabels } from "./labels";

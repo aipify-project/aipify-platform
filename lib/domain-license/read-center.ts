@@ -1,6 +1,11 @@
 import type { RpcClient } from "@/lib/core/rpc-client";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import {
+  deriveDomainLicenseCapacity,
+  isSyntheticOrganizationDomain,
+  toLicenseSummaryFields,
+} from "./capacity";
 import { organizationMembershipCanManageDomains } from "./membership-role";
 import type { DomainLicenseCenter, DomainRecord } from "./types";
 
@@ -134,7 +139,7 @@ export async function readOrganizationDomainCenter(
     assignmentCounts.clear();
   }
 
-  const active = domainRows
+  const activeAll = domainRows
     .filter((row) => text(row.domain_status) === "active")
     .map((row) => toDomainRecord(row, packRows, assignmentCounts))
     .filter((row): row is DomainRecord => row != null)
@@ -145,31 +150,87 @@ export async function readOrganizationDomainCenter(
     .filter((row): row is DomainRecord => row != null)
     .sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""));
 
-  const primary = active.find((row) => row.is_primary) ?? pending.find((row) => row.is_primary);
+  const hasRealActive = activeAll.some((row) => !isSyntheticOrganizationDomain(row.domain));
+  const active = hasRealActive
+    ? activeAll.filter((row) => !isSyntheticOrganizationDomain(row.domain))
+    : activeAll;
+
+  const primary =
+    active.find((row) => row.is_primary) ??
+    active[0] ??
+    pending.find((row) => row.is_primary);
+
+  let planCeiling: number | null = null;
+  let registeredSiteCount: number | null = null;
+  if (context.customer_id) {
+    try {
+      const { data: limitsData } = await supabase.rpc("get_customer_license_limits", {
+        p_customer_id: context.customer_id,
+      });
+      const limits = (limitsData ?? {}) as Record<string, unknown>;
+      if (typeof limits.max_domains === "number" && Number.isFinite(limits.max_domains)) {
+        planCeiling = Math.max(0, Math.trunc(limits.max_domains));
+      }
+      if (typeof limits.used_domains === "number" && Number.isFinite(limits.used_domains)) {
+        registeredSiteCount = Math.max(0, Math.trunc(limits.used_domains));
+      }
+    } catch {
+      planCeiling = null;
+      registeredSiteCount = null;
+    }
+  }
 
   let licenseSummary: DomainLicenseCenter["license_summary"];
+  let licenseCapacity: DomainLicenseCenter["license_capacity"];
   try {
     const poolResult = await admin
       .from("organization_domain_license_pool")
       .select("included_licenses, purchased_licenses")
       .eq("organization_id", organizationId)
       .maybeSingle();
-    if (!poolResult.error && poolResult.data && typeof poolResult.data === "object") {
-      const pool = poolResult.data as Row;
-      const included = typeof pool.included_licenses === "number" ? pool.included_licenses : 0;
-      const purchasedAdditional = typeof pool.purchased_licenses === "number" ? pool.purchased_licenses : 0;
-      const used = active.length + pending.length;
-      const purchased = included + purchasedAdditional;
-      licenseSummary = {
-        purchased,
-        used,
-        available: Math.max(0, purchased - used),
-        included,
-        purchased_additional: purchasedAdditional,
-      };
-    }
+    const poolLoaded = !poolResult.error && Boolean(poolResult.data) && typeof poolResult.data === "object";
+    const pool = poolLoaded ? (poolResult.data as Row) : null;
+    const included = pool && typeof pool.included_licenses === "number" ? pool.included_licenses : null;
+    const purchasedAdditional =
+      pool && typeof pool.purchased_licenses === "number" ? pool.purchased_licenses : null;
+    const capacity = deriveDomainLicenseCapacity({
+      included,
+      purchasedAdditional,
+      domains: domainRows.map((row) => ({
+        domain: text(row.domain) ?? "",
+        domain_status: text(row.domain_status),
+      })),
+      registeredSiteCount,
+      planCeiling,
+      poolLoaded,
+    });
+    licenseCapacity = {
+      state: capacity.state,
+      total: capacity.total,
+      used: capacity.used,
+      available: capacity.available,
+      included: capacity.included,
+      purchased_additional: capacity.purchasedAdditional,
+      occupying_domain_count: capacity.occupyingDomainCount,
+      synthetic_domain_count: capacity.syntheticDomainCount,
+      plan_ceiling: capacity.planCeiling,
+      notes: capacity.notes,
+    };
+    licenseSummary = toLicenseSummaryFields(capacity);
   } catch {
     licenseSummary = undefined;
+    licenseCapacity = {
+      state: "unknown",
+      total: null,
+      used: null,
+      available: null,
+      included: null,
+      purchased_additional: null,
+      occupying_domain_count: 0,
+      synthetic_domain_count: 0,
+      plan_ceiling: planCeiling,
+      notes: ["pool_missing"],
+    };
   }
 
   return {
@@ -179,6 +240,7 @@ export async function readOrganizationDomainCenter(
     structure: "PLATFORM → APP → DOMAIN LICENSES → BUSINESS PACKS → EMPLOYEES",
     primary_domain_id: primary?.id,
     license_summary: licenseSummary,
+    license_capacity: licenseCapacity,
     active_domains: active,
     pending_domains: pending,
     installed_packs: packRows.flatMap((pack) => {

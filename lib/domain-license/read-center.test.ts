@@ -104,8 +104,18 @@ function session(
   const calls: string[] = [];
   const client = {
     calls,
-    async rpc(name: string) {
+    async rpc(name: string, _args?: Record<string, unknown>) {
       calls.push(name);
+      if (name === "get_customer_license_limits") {
+        return {
+          data: {
+            has_subscription: true,
+            max_domains: 10,
+            used_domains: 2,
+          },
+          error: null,
+        };
+      }
       if (name !== "get_app_organization_context") {
         throw new Error(`unexpected rpc ${name}`);
       }
@@ -184,12 +194,8 @@ async function readAs(userRole: string, organizationRole: string) {
     readOrganizationDomainCenter(client, { admin: store.admin }),
     readOrganizationDomainCenter(client, { admin: store.admin }),
   ]);
-  assert.deepEqual(client.calls, [
-    "get_app_organization_context",
-    "get_app_organization_context",
-    "get_app_organization_context",
-    "get_app_organization_context",
-  ]);
+  assert.equal(client.calls.filter((name) => name === "get_app_organization_context").length, 4);
+  assert.equal(client.calls.filter((name) => name === "get_customer_license_limits").length, 4);
   assert.equal(store.unchanged(), true);
   assert.deepEqual(first, second);
   return first;
@@ -204,6 +210,10 @@ assert.equal(owner.active_domains?.[0]?.domain, "example.com");
 assert.equal(owner.pending_domains?.length, 1);
 assert.equal(owner.active_domains?.[0]?.assigned_users, 1);
 assert.equal(owner.license_summary?.used, 2);
+assert.equal(owner.license_summary?.purchased, 1);
+assert.equal(owner.license_summary?.available, 0);
+assert.equal(owner.license_capacity?.state, "over_capacity");
+assert.equal(owner.license_capacity?.plan_ceiling, 10);
 assert.equal(owner.installed_packs?.length, 1);
 assert.equal(owner.active_domains?.some((row) => row.domain === "other.example"), false);
 

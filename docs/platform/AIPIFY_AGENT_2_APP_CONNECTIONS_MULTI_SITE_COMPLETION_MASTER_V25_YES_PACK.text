@@ -1,0 +1,110 @@
+AIPIFY_AGENT_2_APP_CONNECTIONS_MULTI_SITE_COMPLETION_MASTER_V25 — YES PACK
+Agent 2 · Products & Customer Experience · 2026-11-30
+This file is NOT approval. Each token below requires a separate exact owner YES.
+No SQL, grants, Production data writes, pricing, payments, checkout activation, publish flags, or secrets are authorized by the V25 master text alone.
+Do NOT replay migrations already applied. Verify target project before any operation.
+
+ENVIRONMENTS
+- Production Core: qbcqoixhrvhnuwphefvw
+- Staging Core: auedugihkduoaikfusqe
+- Production APP aliases: app.aipify.ai (aipify-platform) · aipify.ai (aipify-platform-iz5z)
+
+================================================================
+PACK ORDER (dependency)
+1) Items 0–4 Bedrift/Appearance (unchanged from V24) — if still unapplied on Production
+2) Item A — Domain License capacity Core truth (function replace)
+3) Item B — Pool purchased reconcile (data) — only after commercial confirmation
+4) Agent 1 fulfillment / checkout activation — separate Agent 1 token (not Agent 2)
+================================================================
+
+----------------------------------------------------------------
+ITEMS 0–4 — BEDRIFT / APPEARANCE (re-verified SHA256 on disk 2026-11-30)
+Historical Production 0–4 reported unapplied — VERIFY before apply. Do not replay if present.
+Prerequisite ou.status: reported present — do not replay that prerequisite.
+
+0) suspend_organization_user_last_owner_containment_v1.sql
+   Path: docs/platform/sql-candidates/suspend_organization_user_last_owner_containment_v1.sql
+   SHA256: 8bce00597357160694937c005177b1f54ce3fd0c1c2faf66b8acaaf5ab559e57
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: last-owner containment on suspend
+   Preflight: confirm migration not already in schema_migrations / function body match
+   Rollback: restore prior function definition from backup migration
+   Owner token: YES_V25_BEDRIFT_0_LAST_OWNER_CONTAINMENT
+
+1) get_customer_team_center_member_status_v1.sql
+   Path: docs/platform/sql-candidates/get_customer_team_center_member_status_v1.sql
+   SHA256: 0cd4902b5a7684913aca7c7445518800c1c2c152dbfffeebf29554e24a1d7857
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: Team Center member status honesty
+   Depends on: 0 if containment required first
+   Owner token: YES_V25_BEDRIFT_1_TEAM_MEMBER_STATUS
+
+2) restore_organization_user_v1.sql
+   Path: docs/platform/sql-candidates/restore_organization_user_v1.sql
+   SHA256: ee604acce91873e44fbcb39ce3731f1a6bb69e1ae7dc736e73026e3212017a91
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: secure restore path; preserves last-owner rules
+   Depends on: 0–1
+   Owner token: YES_V25_BEDRIFT_2_RESTORE_USER
+
+3) website_kompis_appearance_published_snapshot_v1.sql
+   Path: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_v1.sql
+   SHA256: 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: Appearance published snapshot tables/RPCs
+   Depends on: secure roles intact
+   Owner token: YES_V25_BEDRIFT_3_APPEARANCE_SNAPSHOT
+
+4) website_kompis_appearance_published_snapshot_grants_v1.sql
+   Path: docs/platform/sql-candidates/website_kompis_appearance_published_snapshot_grants_v1.sql
+   SHA256: 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0
+   Target: Production Core qbcqoixhrvhnuwphefvw
+   Impact: grants only for snapshot RPCs
+   Depends on: 3 applied successfully
+   Owner token: YES_V25_BEDRIFT_4_APPEARANCE_GRANTS
+
+Verification after 0–4: Team Center suspend/restore honesty; Appearance editor publish/readback on Staging then Production; no last-owner bypass.
+
+----------------------------------------------------------------
+ITEM A — DOMAIN LICENSE CAPACITY SLOT TRUTH (Core functions)
+Path: docs/platform/sql-candidates/domain_license_capacity_slot_truth_v25.sql
+SHA256: 228493a2bfbe0c8946a6da27b503a3ab42c0431c82bc25e54db9a575aa100e3e
+Target: Production Core qbcqoixhrvhnuwphefvw (Staging optional first: auedugihkduoaikfusqe with separate YES)
+Impact:
+  - Exclude synthetic *.aipify.app from used slot count in _dl505_license_summary
+  - Prefer real customer domain as primary; avoid inventing synthetic primary when real host exists
+  - Stop purchase_domain_license from silently minting paid slots (Agent 1 fulfillment only)
+Does NOT change purchased_licenses quantities.
+Preflight: backup current function definitions; confirm project id; dry-run summary on one org (read-only)
+Verification: _dl505_license_summary used excludes synthetic; APP Connection License tab matches
+Rollback: restore prior function bodies from Production backup
+Owner token: YES_V25_DOMAIN_CAPACITY_CORE_A
+
+----------------------------------------------------------------
+ITEM B — POOL PURCHASED RECONCILE (data — commercial rights)
+Path: docs/platform/sql-candidates/domain_license_pool_purchased_reconcile_v25.sql
+SHA256: 252099f8ca3796616b1ae24f99160438a817663cc3155647d927d224acdf448e
+Target: Production Core qbcqoixhrvhnuwphefvw ONLY after owner names organization_id
+Impact: purchased_licenses 2 → 1 for confirmed org where included=1 and purchased=2
+Expected APP meter after A+B + site sync: total 2 / used 2 / available 0
+Preflight (mandatory, paste to owner):
+  - select pool included/purchased/total
+  - list organization_domains statuses
+  - count non-synthetic occupying
+  - confirm commercial rights = two licensed domains (not lifetime max_domains=10)
+Does NOT invent charges or invoices. Agent 1 owns any paid fulfillment narrative.
+Rollback: set purchased_licenses = 2 for same organization_id
+Owner token: YES_V25_DOMAIN_POOL_RECONCILE_B + explicit organization_id
+
+----------------------------------------------------------------
+NOT IN THIS PACK (separate owners)
+- Agent 1: Stripe prices, checkout activation, paid extra-site fulfillment, administrative grant fulfillment without fictitious invoice
+- Agent 3: communications transport
+- Agent 4: merchant Sales Partner / Growth Partners
+- Website Kompis Public Chain: FROZEN — no YES in this pack unlocks edits
+- Product Center locale/media Core RPC gaps: continue on existing csp_* contracts; no SQL here
+
+----------------------------------------------------------------
+CODE (ordinary) — no YES required for merge when CI green
+V25 APP capacity derivation + Connections UX ship via ordinary PR.
+COMPLETE still requires: CI green · both Production READY · owner E2E · and for 2/2/0 claim: YES A + YES B evidence.

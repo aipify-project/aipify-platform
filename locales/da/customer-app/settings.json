@@ -6235,7 +6235,10 @@
       "supportContactMissing": "Ingen offentlig kontaktside er tilgængelig endnu. Tilføj en reserve-URL ovenfor, eller vent til automatisk opdagelse finder én.",
       "supportContactUrlInvalid": "Angiv en gyldig HTTPS-URL på dette verificerede domæne. Private eller admin-sider er ikke tilladt.",
       "supportContactUrlClear": "Fjern reserve-URL"
-    }
+    },
+    "capacityUnknown": "Domænelicenskapacitet kunne ikke læses. Dette er ikke det samme som nul ledige pladser.",
+    "capacityOver": "Flere domæner er registreret end licenserede pladser. Eksisterende websteder forbliver tilgængelige — køb eller frigør en plads, før du tilføjer flere.",
+    "capacityAtLimit": "Alle licenserede domænepladser er i brug. Flere websteder kræver bekræftet køb af ekstra websted."
   },
   "checkoutVat": {
     "title": "Checkout",

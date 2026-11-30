@@ -8000,7 +8000,20 @@
       "subscription_inactive": "Avtalet är inte aktivt.",
       "installation_limit_reached": "Installationsgränsen för det här avtalet är nådd.",
       "domain_limit_reached": "Domängränsen för det här avtalet är nådd."
-    }
+    },
+    "tabOverview": "Översikt",
+    "tabDomains": "Domäner",
+    "tabInstall": "Installation",
+    "tabVisibility": "Offentlig synlighet",
+    "tabLicense": "Licens och kapacitet",
+    "tabDiagnostics": "Diagnostik",
+    "capacityTotal": "Licensierade platser",
+    "capacityUsed": "Upptagna platser",
+    "capacityAvailable": "Lediga platser",
+    "capacityBreakdown": "{included} inkluderade + {additional} köpta",
+    "capacityUnknown": "Domänlicenskapaciteten kunde inte läsas. Detta är inte samma sak som noll lediga platser.",
+    "capacityOver": "Fler domäner är registrerade än licensierade platser. Befintliga webbplatser förblir tillgängliga — köp eller frigör en plats innan du lägger till fler.",
+    "capacityAtLimit": "Alla licensierade domänplatser används. Ytterligare webbplatser kräver bekräftat köp av extra webbplats."
   },
   "websiteKompisPlans": {
     "title": "Kompis Web-planer",

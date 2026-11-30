@@ -1467,7 +1467,20 @@
       "subscription_inactive": "Umowa nie jest aktywna.",
       "installation_limit_reached": "Osiągnięto limit instalacji dla tej umowy.",
       "domain_limit_reached": "Osiągnięto limit domen dla tej umowy."
-    }
+    },
+    "tabOverview": "Przegląd",
+    "tabDomains": "Domeny",
+    "tabInstall": "Instalacja",
+    "tabVisibility": "Widoczność publiczna",
+    "tabLicense": "Licencja i pojemność",
+    "tabDiagnostics": "Diagnostyka",
+    "capacityTotal": "Licencjonowane miejsca",
+    "capacityUsed": "Zajęte miejsca",
+    "capacityAvailable": "Dostępne miejsca",
+    "capacityBreakdown": "{included} wliczonych + {additional} kupionych",
+    "capacityUnknown": "Nie udało się odczytać pojemności licencji domen. To nie to samo co zero wolnych miejsc.",
+    "capacityOver": "Zarejestrowano więcej domen niż licencjonowanych miejsc. Istniejące witryny pozostają dostępne — kup lub zwolnij miejsce przed dodaniem kolejnej.",
+    "capacityAtLimit": "Wszystkie licencjonowane miejsca domen są zajęte. Dodatkowe witryny wymagają potwierdzonego zakupu dodatkowej witryny."
   },
   "enterpriseInvoicing": {
     "title": "Invoice details",

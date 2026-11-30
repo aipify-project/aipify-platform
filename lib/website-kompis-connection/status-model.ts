@@ -28,6 +28,16 @@ export type ConnectionDomainRow = {
   installIdMasked: string | null;
 };
 
+export type ConnectionCapacitySummary = {
+  kind: "known" | "unknown";
+  total: number | null;
+  used: number;
+  available: number | null;
+  included: number | null;
+  purchasedAdditional: number | null;
+  status: "ok" | "at_capacity" | "over_capacity" | "unknown";
+};
+
 export type ConnectionStatusSummary = {
   aggregate: ConnectionAggregateStatus;
   diagnosis: ConnectionDiagnosisCode;
@@ -43,6 +53,7 @@ export type ConnectionStatusSummary = {
   pendingDomainCount: number;
   verifiedBoundDomainCount: number;
   installDetectedCount: number;
+  capacity: ConnectionCapacitySummary;
   pageVisibilityMode: "default_all_public_approved_pages";
   pageVisibilityEditable: false;
   runtimeLastSeenAvailable: false;
@@ -60,7 +71,18 @@ export type BuildConnectionStatusInput = {
   accessDenied: boolean;
   domains: ConnectionDomainRow[];
   pendingDomainCount: number;
+  capacity?: ConnectionCapacitySummary | null;
   correlationSeed?: string | null;
+};
+
+const UNKNOWN_CAPACITY: ConnectionCapacitySummary = {
+  kind: "unknown",
+  total: null,
+  used: 0,
+  available: null,
+  included: null,
+  purchasedAdditional: null,
+  status: "unknown",
 };
 
 function maskInstallId(installId: string | null | undefined): string | null {
@@ -245,6 +267,10 @@ export function buildConnectionStatusSummary(
     pendingDomainCount: input.pendingDomainCount,
     verifiedBoundDomainCount,
     installDetectedCount,
+    capacity: input.capacity ?? {
+      ...UNKNOWN_CAPACITY,
+      used: input.domains.length + input.pendingDomainCount,
+    },
     pageVisibilityMode: "default_all_public_approved_pages",
     pageVisibilityEditable: false,
     runtimeLastSeenAvailable: false,
