@@ -114,15 +114,15 @@ export function InstallationWizardPreviewDialog({
         aria-labelledby={titleId}
         className="flex h-full w-full max-w-6xl flex-col overflow-hidden bg-[#F7F6F3] shadow-2xl dark:bg-slate-950 sm:h-[min(92vh,56rem)] sm:rounded-2xl"
       >
-        <header className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900 sm:px-6">
+        <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900 sm:px-6">
           <div className="min-w-0">
             <p
               id={titleId}
-              className="text-sm font-semibold text-violet-700 dark:text-violet-300"
+              className="truncate text-sm font-semibold text-violet-700 dark:text-violet-300"
             >
               {wizLabels.previewBadge}
             </p>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+            <p className="mt-1 line-clamp-2 text-sm leading-snug text-slate-600 dark:text-slate-300">
               {wizLabels.previewNotice}
             </p>
           </div>
@@ -136,7 +136,7 @@ export function InstallationWizardPreviewDialog({
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
           {loading ? (
             <p className="p-6 text-sm text-slate-500" aria-live="polite">
               {translate(

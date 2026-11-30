@@ -1480,7 +1480,14 @@
     "capacityBreakdown": "{included} wliczonych + {additional} kupionych",
     "capacityUnknown": "Nie udało się odczytać pojemności licencji domen. To nie to samo co zero wolnych miejsc.",
     "capacityOver": "Zarejestrowano więcej domen niż licencjonowanych miejsc. Istniejące witryny pozostają dostępne — kup lub zwolnij miejsce przed dodaniem kolejnej.",
-    "capacityAtLimit": "Wszystkie licencjonowane miejsca domen są zajęte. Dodatkowe witryny wymagają potwierdzonego zakupu dodatkowej witryny."
+    "capacityAtLimit": "Wszystkie licencjonowane miejsca domen są zajęte. Dodatkowe witryny wymagają potwierdzonego zakupu dodatkowej witryny.",
+    "billingModelLabel": "Model rozliczeń",
+    "billingModel": {
+      "monthly": "Miesięcznie",
+      "annual": "Rocznie (12 miesięcy)",
+      "lifetime": "Dożywotnio"
+    },
+    "answerPlanOwnedPending": "Buddy Web jest aktywny w tej przestrzeni roboczej. Szczegółowy licznik planu odpowiedzi nie jest jeszcze dostępny — to nie oznacza braku produktu."
   },
   "enterpriseInvoicing": {
     "title": "Invoice details",

@@ -8002,7 +8002,14 @@
     "capacityBreakdown": "{included} included + {additional} purchased",
     "capacityUnknown": "Domain license capacity could not be read. This is not the same as zero free slots.",
     "capacityOver": "More domains are registered than licensed slots. Existing sites stay available — purchase or reclaim a slot before adding another.",
-    "capacityAtLimit": "All licensed domain slots are in use. Additional sites require a confirmed extra-site purchase."
+    "capacityAtLimit": "All licensed domain slots are in use. Additional sites require a confirmed extra-site purchase.",
+    "billingModelLabel": "Billing model",
+    "billingModel": {
+      "monthly": "Monthly",
+      "annual": "Annual (12 months)",
+      "lifetime": "Lifetime"
+    },
+    "answerPlanOwnedPending": "Buddy Web is active for this workspace. A detailed answer-plan meter is not available yet — this does not mean the product is missing."
   },
   "websiteKompisPlans": {
     "title": "Buddy Web plans",

@@ -92,6 +92,10 @@ export function installationWizardMessageKeys() {
     installActionsChooseHint: `${BASE}.install.actionsChooseHint`,
     installActionsHeading: `${BASE}.install.actionsHeading`,
     installSessionPersistError: `${BASE}.install.sessionPersistError`,
+    helpEmptyTitle: `${BASE}.help.emptyTitle`,
+    helpEmptyBody: `${BASE}.help.emptyBody`,
+    helpOpenCompanion: `${BASE}.help.openCompanion`,
+    helpContactSupport: `${BASE}.help.contactSupport`,
     installPrimaryActions: {
       aipify_managed: `${BASE}.install.primaryActions.aipifyManaged`,
       guided: `${BASE}.install.primaryActions.guided`,
@@ -211,6 +215,10 @@ export type InstallationWizardLabels = {
   installActionsChooseHint: string;
   installActionsHeading: string;
   installSessionPersistError: string;
+  helpEmptyTitle: string;
+  helpEmptyBody: string;
+  helpOpenCompanion: string;
+  helpContactSupport: string;
   installPrimaryActionLabel: (mode: InstallationSupportMode) => string;
   installStatusForLifecycle: (
     mode: InstallationSupportMode | null | undefined,
@@ -242,6 +250,10 @@ export function buildInstallationWizardLabels(
   put(keys.installActionsChooseHint);
   put(keys.installActionsHeading);
   put(keys.installSessionPersistError);
+  put(keys.helpEmptyTitle);
+  put(keys.helpEmptyBody);
+  put(keys.helpOpenCompanion);
+  put(keys.helpContactSupport);
   put(keys.handoffSubmitting);
   put(keys.handoffFailed);
   put(keys.handoffInvalidRecipient);
@@ -341,6 +353,10 @@ export function buildInstallationWizardLabels(
     installActionsChooseHint: t(keys.installActionsChooseHint),
     installActionsHeading: t(keys.installActionsHeading),
     installSessionPersistError: t(keys.installSessionPersistError),
+    helpEmptyTitle: t(keys.helpEmptyTitle),
+    helpEmptyBody: t(keys.helpEmptyBody),
+    helpOpenCompanion: t(keys.helpOpenCompanion),
+    helpContactSupport: t(keys.helpContactSupport),
     installPrimaryActionLabel: (mode) => {
       const key = installPresentationKeyForSupportMode(mode);
       if (key === "choose") return t(keys.primaryContinue);

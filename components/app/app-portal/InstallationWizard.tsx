@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   buildInstallationWizardLabels,
   canActivateFromWizard,
@@ -87,6 +88,42 @@ function parseSession(raw: unknown): InstallationSessionSnapshot | null {
     last_error_code: row.last_error_code == null ? null : String(row.last_error_code),
     updated_at: String(row.updated_at ?? ""),
   };
+}
+
+function InstallationHelpFallback({
+  title,
+  body,
+  openCompanionLabel,
+  contactSupportLabel,
+}: {
+  title: string;
+  body: string;
+  openCompanionLabel: string;
+  contactSupportLabel: string;
+}) {
+  return (
+    <div
+      className="mt-3 rounded-xl border border-[#B7E4CF] bg-[#F3FBF7] p-3.5"
+      data-install-help-fallback="true"
+    >
+      <p className="text-sm font-semibold leading-snug text-[#146C43]">{title}</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{body}</p>
+      <div className="mt-3 flex flex-col gap-2">
+        <Link
+          href="/app/assistant"
+          className="inline-flex min-h-10 items-center justify-center rounded-xl bg-[#16954B] px-3 text-sm font-semibold text-white hover:bg-[#138542]"
+        >
+          {openCompanionLabel}
+        </Link>
+        <Link
+          href="/app/support"
+          className="inline-flex min-h-10 items-center justify-center rounded-xl border border-violet-300 bg-white px-3 text-sm font-medium text-violet-900 hover:border-violet-500 dark:border-violet-500/40 dark:bg-slate-950 dark:text-violet-100"
+        >
+          {contactSupportLabel}
+        </Link>
+      </div>
+    </div>
+  );
 }
 
 function statusTone(state: InstallationWizardState): string {
@@ -896,6 +933,8 @@ export function InstallationWizard({
     session?.contract_version &&
     session.contract_version !== contract.contract_version;
 
+  const embeddedPreview = isPreview && entry === "preview_dialog";
+
   return (
     <section
       className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8"
@@ -905,9 +944,9 @@ export function InstallationWizard({
       data-installation-wizard-entry={entry}
       aria-labelledby="installation-wizard-title"
     >
-      {isPreview ? (
+      {isPreview && !embeddedPreview ? (
         <div
-          className="mb-5 rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-3 text-sm text-sky-950 dark:border-sky-400/40 dark:bg-sky-950/40 dark:text-sky-50"
+          className="mb-5 rounded-xl border border-sky-500/40 bg-sky-500/10 px-4 py-3 text-sm leading-relaxed text-sky-950 dark:border-sky-400/40 dark:bg-sky-950/40 dark:text-sky-50"
           role="status"
           data-preview-banner="true"
         >
@@ -918,29 +957,31 @@ export function InstallationWizard({
 
       <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-violet-700 dark:text-violet-300">
-            {setup.display_name}
+          <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-violet-700 dark:text-violet-300">
+            <span className="truncate">{setup.display_name}</span>
             {isPreview ? (
-              <span className="ml-2 inline-flex rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-xs font-semibold text-sky-900 dark:text-sky-100">
+              <span className="inline-flex shrink-0 rounded-full border border-sky-500/40 bg-sky-500/15 px-2 py-0.5 text-xs font-semibold text-sky-900 dark:text-sky-100">
                 {wizLabels.previewBadge}
               </span>
             ) : null}
           </p>
           <h1
             id="installation-wizard-title"
-            className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 sm:text-3xl"
+            className="mt-1 text-balance text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50 sm:text-3xl"
           >
             {title}
           </h1>
           <p className="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
             {description}
           </p>
-          <p className="mt-3 max-w-3xl text-sm text-slate-500 dark:text-slate-400">
-            {wizLabels.reassurance}
-          </p>
+          {!embeddedPreview ? (
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+              {wizLabels.reassurance}
+            </p>
+          ) : null}
         </div>
         <div
-          className={`shrink-0 rounded-xl border px-4 py-3 text-sm ${
+          className={`w-full shrink-0 rounded-xl border px-4 py-3 text-sm leading-snug sm:w-auto sm:max-w-xs ${
             isPreview
               ? "border-sky-500/40 bg-sky-500/10 text-sky-900 dark:text-sky-100"
               : statusTone(statusToneState)
@@ -962,35 +1003,36 @@ export function InstallationWizard({
             const isCurrent = current?.step_key === step.step_key;
             const stepTitle = resolveCustomerSafeText(
               resolveStepPresentation(step, effectiveAudience).title,
-              { locale, translate, emptyFallback: step.step_key }
+              { locale, translate, emptyFallback: wizLabels.emptyFallback }
             );
             const className = [
-              "rounded-full border px-3 py-1.5 text-xs sm:text-sm",
+              "inline-flex max-w-full items-center rounded-full border px-3 py-1.5 text-xs leading-snug sm:max-w-[14rem] sm:text-sm",
               done
                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200"
                 : isCurrent
-                  ? "border-violet-500/50 bg-violet-500/15 text-violet-900 dark:text-violet-100"
+                  ? "border-violet-500/50 bg-violet-500/15 font-semibold text-violet-900 dark:text-violet-100"
                   : "border-slate-300/60 bg-slate-100/60 text-slate-500 dark:border-slate-600 dark:bg-slate-800/60 dark:text-slate-400",
             ].join(" ");
             return (
-              <li key={step.step_key} aria-current={isCurrent ? "step" : undefined}>
+              <li key={step.step_key} aria-current={isCurrent ? "step" : undefined} className="max-w-full">
                 {isPreview ? (
                   <button
                     type="button"
                     className={className}
+                    title={stepTitle}
                     onClick={() => jumpToPreviewStep(step.step_key)}
                   >
                     <span className="sr-only">
                       {wizLabels.progressLabel} {idx + 1}/{progressTotal}
                     </span>
-                    {stepTitle}
+                    <span className="truncate">{stepTitle}</span>
                   </button>
                 ) : (
-                  <span className={className}>
+                  <span className={className} title={stepTitle}>
                     <span className="sr-only">
                       {wizLabels.progressLabel} {idx + 1}/{progressTotal}
                     </span>
-                    {stepTitle}
+                    <span className="truncate">{stepTitle}</span>
                   </span>
                 )}
               </li>
@@ -1351,61 +1393,85 @@ export function InstallationWizard({
             data-preview-responsibility={isPreview ? "true" : undefined}
             data-install-responsibility={!isPreview ? "true" : undefined}
           >
-            <h2 className="text-sm font-semibold text-violet-900 dark:text-violet-100">
+            <h2 className="text-sm font-semibold leading-snug text-violet-900 dark:text-violet-100">
               {responsibilityLabel}
             </h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               {isPreview ? wizLabels.previewNotice : wizLabels.reassurance}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900/40">
+            <h2 className="text-sm font-semibold leading-snug text-slate-900 dark:text-slate-50">
               {isPreview
                 ? wizLabels.previewActionsExampleHeading
                 : wizLabels.installActionsHeading}
             </h2>
             {isPreview ? (
-              <ul className="mt-3 space-y-2" data-preview-actions="true">
-                {previewExampleActions.map((action) => {
-                  const label = resolveCustomerSafeText(action.label, {
-                    locale,
-                    translate,
-                    emptyFallback: action.action_key,
-                  });
-                  return (
-                    <li key={action.action_key}>
-                      <button
-                        type="button"
-                        disabled
-                        title={wizLabels.previewActionsUnavailable}
-                        aria-disabled="true"
-                        className="w-full cursor-not-allowed rounded-lg border border-slate-200 px-3 py-2 text-left text-sm text-slate-500 opacity-70 dark:border-slate-600 dark:text-slate-400"
-                      >
-                        {label}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
+              previewExampleActions.length > 0 ? (
+                <ul className="mt-3 space-y-2" data-preview-actions="true">
+                  {previewExampleActions.map((action) => {
+                    const label = resolveCustomerSafeText(action.label, {
+                      locale,
+                      translate,
+                      emptyFallback: wizLabels.emptyFallback,
+                    });
+                    return (
+                      <li key={action.action_key}>
+                        <button
+                          type="button"
+                          disabled
+                          title={wizLabels.previewActionsUnavailable}
+                          aria-disabled="true"
+                          className="w-full cursor-not-allowed rounded-xl border border-slate-200 px-3 py-2.5 text-left text-sm leading-snug text-slate-500 opacity-70 dark:border-slate-600 dark:text-slate-400"
+                        >
+                          {label}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <InstallationHelpFallback
+                  title={wizLabels.helpEmptyTitle}
+                  body={wizLabels.helpEmptyBody}
+                  openCompanionLabel={wizLabels.helpOpenCompanion}
+                  contactSupportLabel={wizLabels.helpContactSupport}
+                />
+              )
             ) : hydrated?.statusPendingHydration ? (
               <p
-                className="mt-3 text-sm text-slate-600 dark:text-slate-300"
+                className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                 data-install-actions="hydrating"
               >
                 {wizLabels.loading}
               </p>
             ) : installLifecycle === "choose" || !selectedSupportMode ? (
-              <p className="mt-3 text-sm text-slate-600 dark:text-slate-300" data-install-actions="empty">
-                {wizLabels.installActionsChooseHint}
-              </p>
+              <div data-install-actions="empty">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {wizLabels.installActionsChooseHint}
+                </p>
+                <InstallationHelpFallback
+                  title={wizLabels.helpEmptyTitle}
+                  body={wizLabels.helpEmptyBody}
+                  openCompanionLabel={wizLabels.helpOpenCompanion}
+                  contactSupportLabel={wizLabels.helpContactSupport}
+                />
+              </div>
             ) : installLifecycle === "handed_off" ? (
               <p
-                className="mt-3 text-sm text-slate-600 dark:text-slate-300"
+                className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                 data-install-actions="handed_off"
               >
                 {wizLabels.handoffNextStepHint}
               </p>
+            ) : installAssistanceActions.length === 0 ? (
+              <InstallationHelpFallback
+                title={wizLabels.helpEmptyTitle}
+                body={wizLabels.helpEmptyBody}
+                openCompanionLabel={wizLabels.helpOpenCompanion}
+                contactSupportLabel={wizLabels.helpContactSupport}
+              />
             ) : (
               <ul className="mt-3 space-y-2" data-install-actions="relevant">
                 {selectedSupportMode === "customer_it_managed" ? (
@@ -1434,7 +1500,7 @@ export function InstallationWizard({
                       : resolveCustomerSafeText(action.label, {
                           locale,
                           translate,
-                          emptyFallback: action.action_key,
+                          emptyFallback: wizLabels.emptyFallback,
                         });
                   return (
                     <li key={action.action_key}>
@@ -1446,7 +1512,7 @@ export function InstallationWizard({
                           (modeKey === "customer_it_managed" && !isValidInviteEmail(itRecipientEmail))
                         }
                         onClick={() => void onAssistance(action.action_key)}
-                        className="w-full rounded-lg border border-violet-300 bg-violet-50 px-3 py-2 text-left text-sm font-medium text-violet-950 hover:border-violet-500 disabled:opacity-60 dark:border-violet-500/40 dark:bg-violet-950/40 dark:text-violet-50"
+                        className="w-full rounded-xl border border-violet-300 bg-violet-50 px-3 py-2.5 text-left text-sm font-medium leading-snug text-violet-950 hover:border-violet-500 disabled:opacity-60 dark:border-violet-500/40 dark:bg-violet-950/40 dark:text-violet-50"
                         data-handoff-cta={action.action_key}
                       >
                         {acting ? wizLabels.handoffSubmitting : label}
