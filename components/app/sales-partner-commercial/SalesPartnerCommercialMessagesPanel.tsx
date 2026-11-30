@@ -175,7 +175,9 @@ export function SalesPartnerCommercialMessagesPanel({
           <button
             type="button"
             onClick={() => setComposeOpen((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
+            disabled={!licenseActive || !programId}
+            title={!licenseActive || !programId ? labels.licenseUnavailable : undefined}
+            className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-semibold text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
               <path d="M12 5v14M5 12h14" />

@@ -8,6 +8,10 @@
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
 import {
+  KompisVisitorWidgetAppPreview,
+  type KompisVisitorWidgetAppPreviewLabels,
+} from "@/components/app/website-kompis/KompisVisitorWidgetAppPreview";
+import {
   DESIGN_PACK_PRODUCT,
   DESIGN_STUDIO_THEMES,
   type DesignStudioThemeId,
@@ -29,6 +33,7 @@ export type DesignStudioPanelLabels = {
   entitlementRequired: string;
   previewTitle: string;
   productOfAipify: string;
+  widgetPreview: KompisVisitorWidgetAppPreviewLabels;
   themeLabels: Record<DesignStudioThemeId, string>;
 };
 
@@ -126,12 +131,19 @@ export function KompisDesignStudioPanel({
         aria-disabled={locked}
       >
         <span
-          className="h-16 w-full"
+          className="relative flex h-20 w-full items-end justify-end p-2"
           style={{
             background: `linear-gradient(135deg, ${theme.tileFrom}, ${theme.tileTo})`,
           }}
           aria-hidden
-        />
+        >
+          <span
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full shadow-md"
+            style={{ backgroundColor: appearanceAccentSwatch(theme.accentToken) }}
+          >
+            <span className="h-3 w-3 rounded-full bg-white/90" />
+          </span>
+        </span>
         <span className="flex items-center justify-between gap-2 px-3 py-2">
           <span className="text-sm font-medium text-[var(--app-text)]">
             {labels.themeLabels[theme.id]}
@@ -191,30 +203,13 @@ export function KompisDesignStudioPanel({
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-4">
           <h3 className="text-sm font-semibold text-[var(--app-text)]">{labels.previewTitle}</h3>
-          <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[#F7F6F3]">
-            <div className="flex items-center gap-2 border-b border-[var(--app-border)] bg-white px-3 py-2">
-              <span
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold text-white"
-                style={{ backgroundColor: appearanceAccentSwatch(selected.accentToken) }}
-                aria-hidden
-              >
-                A
-              </span>
-              <span className="truncate text-sm font-medium text-[var(--app-text)]">
-                {(initialWelcome ?? "").trim() || labels.themeLabels[selected.id]}
-              </span>
-            </div>
-            <div className="space-y-2 px-3 py-4">
-              <div
-                className="max-w-[85%] rounded-2xl rounded-bl-md px-3 py-2 text-xs text-white"
-                style={{ backgroundColor: appearanceAccentSwatch(selected.accentToken) }}
-              >
-                {(initialWelcome ?? "").trim() || labels.themeLabels[selected.id]}
-              </div>
-            </div>
-            <p className="border-t border-[var(--app-border)] bg-white px-3 py-2 text-center text-[10px] text-[var(--app-text-muted)]">
-              {labels.productOfAipify}
-            </p>
+          <div className="mt-3">
+            <KompisVisitorWidgetAppPreview
+              accentHex={appearanceAccentSwatch(selected.accentToken)}
+              welcomeMessage={initialWelcome}
+              mode="desktop"
+              labels={labels.widgetPreview}
+            />
           </div>
         </div>
         <div className="flex flex-col items-stretch justify-end gap-3 sm:items-end">

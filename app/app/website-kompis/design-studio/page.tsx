@@ -184,6 +184,13 @@ export default async function KompisDesignStudioPage({ searchParams }: PageProps
             entitlementRequired: hubT(t, "web.designStudioEntitlementRequired"),
             previewTitle: hubT(t, "web.designStudioPreviewTitle"),
             productOfAipify: t("branding.productOfAipify"),
+            widgetPreview: {
+              productOfAipify: t("branding.productOfAipify"),
+              welcomeFallback: hubT(t, "web.appearanceEditorWelcomePlaceholder"),
+              sampleVisitorQuestion: hubT(t, "web.appearancePreviewSampleQuestion"),
+              sampleReply: hubT(t, "web.appearancePreviewSampleReply"),
+              previewNote: hubT(t, "web.appearancePreviewAppOnlyNote"),
+            },
             themeLabels,
           }}
         />

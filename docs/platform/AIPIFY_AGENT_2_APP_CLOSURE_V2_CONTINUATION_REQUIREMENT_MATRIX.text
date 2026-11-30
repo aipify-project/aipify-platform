@@ -1,0 +1,46 @@
+AIPIFY_AGENT_2_APP_CLOSURE_V2_CONTINUATION — REQUIREMENT MATRIX
+Agent 2 | 2026-11-30 | helpers=0
+Base: origin/main 08464eaec (#722 c1eb0e5a5 ancestor YES)
+Prior: AIPIFY_AGENT_2_APP_DESIGN_FUNCTIONAL_CLOSURE_V2 (COMPLETE=NO)
+
+STATUS KEY: NOT_STARTED | CODE_READY | LIVE | OPERATIONAL | BLOCKED
+
+---
+ID | STATUS | OWNER | EVIDENCE / NEXT
+---
+A01 product cards 4-col | LIVE | A2 | #722 preserved; do not redesign
+A02 locale titles/deps/CTA | LIVE | A2 | #722 resolve-product-copy; retain
+A03 publish→APP→Mine produkter→Growth Partners | CODE_READY | A2+A1+A4 | channel-card-family.contract.test.ts; E2E_BLOCKED auth; no protected publish writes
+B01 Appearance widget preview | CODE_READY→ship | A2 | KompisVisitorWidgetAppPreview replaces skeleton lines
+B02 Design Studio themes/preview/nav | CODE_READY→ship | A2 | shared preview + tile launcher facsimile; nav LIVE from #722
+B03 Design Pack site entitlement | PREPARED_ONLY | A1+A2 | SQL candidates SHA known; entitledInstallIds null fail-closed; YES pack below
+B04 #721 dashboard/wizard regress | LIVE (code) | A2 | dashboard-status-presentation.test.ts; browser VISUAL_QA_BLOCKED
+B05 Bedrift licensed presentation | BLOCKED/partial | A2+A1 | no new product; Core contracts Agent 1 if missing
+
+--- Sales Partner original B01–B17 (verbatim recover) ---
+SP-B01 Overview | partial LIVE UI | A2 chrome / A4 writers | KPI icons present; sales totals writers A4
+SP-B02 Recruitment | BLOCKED writers | A4 | fixed template publish — A4
+SP-B03 Program | BLOCKED | A4 | settings persistence
+SP-B04 Commission rules | BLOCKED writes | A4 | YES-gated rule writer
+SP-B05 Tracking/store | BLOCKED connect | A4+A1 | no fake connect; provider adapters A4
+SP-B06 Settlement settings | BLOCKED | A4 | ledger/policy
+SP-B07 Sales emails | BLOCKED | A3+A4 | transport A3; templates A4
+SP-B08 Messages | CODE_READY UI | A3+A4 | compose UI present; transport A3 — verify when Core applied
+SP-B09 Links | BLOCKED | A4 |
+SP-B10 Materials | BLOCKED upload | A4 | YES storage
+SP-B11 Learning | BLOCKED | A4 |
+SP-B12 Sales | BLOCKED ledger | A4 |
+SP-B13 Commissions | BLOCKED ledger | A4 |
+SP-B14 Products | partial LIVE CTA | A2+A4 | Add-product contrast LIVE #722; mapping A4
+SP-B15 Settlements | BLOCKED | A4 |
+SP-B16 Sellers | partial UI | A2+A4 | capacity read path exists; invite A4
+SP-B17 Invitations | BLOCKED | A4+A3 |
+
+ACTIONABLE HANDOFFS (exact)
+1) Agent 1 — project entitledInstallIds[] for design_pack after verified payment; bind Stripe one-time 24900 minor; YES_DESIGN_PACK_STRIPE_BIND
+2) Agent 1 — YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL apply Staging first (SHA below)
+3) Agent 4 — SP-B02/B04/B05/B09–B17 writers per commercial surfaces; acceptance: save→reload on authorized Staging
+4) Agent 3 — SP-B07/B08/B17 transport; no live Production send without YES
+
+DESIGN PROTOCOL D1–D15 | in progress this PR for Appearance/Design Studio preview
+VISUAL_QA / E2E | BLOCKED without authenticated Preview session
