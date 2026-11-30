@@ -66,27 +66,78 @@ function IconTextButton({
 export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
   const [landing, setLanding] = useState<RecruitmentLandingDraft | null>(null);
   const [landingKnown, setLandingKnown] = useState(false);
+  const [commissionComplete, setCommissionComplete] = useState<boolean | null>(null);
+  const [materialsComplete, setMaterialsComplete] = useState<boolean | null>(null);
+  const [inviteComplete, setInviteComplete] = useState<boolean | null>(null);
   const [copyNotice, setCopyNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/api/app/sales-partner/recruitment", {
-          credentials: "same-origin",
-          cache: "no-store",
-        });
-        const data = (await res.json().catch(() => null)) as {
+        const [recruitmentRes, commissionRes, packagesRes, sellersRes] = await Promise.all([
+          fetch("/api/app/sales-partner/recruitment", {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+          fetch("/api/app/sales-partner/commission-rules", {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+          fetch("/api/shared-marketing/packages?programKind=tenant_commercial", {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+          fetch("/api/app/sales-partner/sellers?tab=active", {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+        ]);
+        const data = (await recruitmentRes.json().catch(() => null)) as {
           landing?: RecruitmentLandingDraft;
         } | null;
-        if (!cancelled) {
-          if (data?.landing) setLanding(data.landing);
-          setLandingKnown(true);
+        const commission = (await commissionRes.json().catch(() => null)) as {
+          ok?: boolean;
+          rule?: unknown;
+          persisted?: boolean;
+        } | null;
+        const packages = (await packagesRes.json().catch(() => null)) as {
+          packages?: Array<{ status?: string }>;
+          persisted?: boolean;
+        } | null;
+        const sellers = (await sellersRes.json().catch(() => null)) as {
+          ok?: boolean;
+          counts?: { active?: number; invited?: number };
+        } | null;
+        if (cancelled) return;
+        if (data?.landing) setLanding(data.landing);
+        setLandingKnown(Boolean(recruitmentRes.ok));
+        if (commissionRes.ok && commission) {
+          setCommissionComplete(Boolean(commission.rule || commission.persisted));
+        } else {
+          setCommissionComplete(null);
+        }
+        if (packagesRes.ok && packages && packages.persisted === true) {
+          const published = (packages.packages ?? []).some((p) => p.status === "published");
+          setMaterialsComplete(published);
+        } else {
+          // Core pending — unknown, never fake 0/5 complete
+          setMaterialsComplete(null);
+        }
+        if (sellersRes.ok && sellers?.ok && sellers.counts) {
+          const active = sellers.counts.active ?? 0;
+          const invited = sellers.counts.invited ?? 0;
+          setInviteComplete(active + invited > 0);
+        } else {
+          setInviteComplete(null);
         }
       } catch {
         if (!cancelled) {
           setLanding(null);
           setLandingKnown(false);
+          setCommissionComplete(null);
+          setMaterialsComplete(null);
+          setInviteComplete(null);
         }
       }
     })();
@@ -134,10 +185,10 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
       id: "recruitment",
       complete: landingKnown ? isPublished : null,
     },
-    { id: "commission", complete: null },
+    { id: "commission", complete: commissionComplete },
     { id: "store", complete: null },
-    { id: "materials", complete: null },
-    { id: "invite", complete: null },
+    { id: "materials", complete: materialsComplete },
+    { id: "invite", complete: inviteComplete },
   ];
 
   return (

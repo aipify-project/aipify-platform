@@ -38,3 +38,17 @@ export {
   SHARED_MARKETING_CHANNEL_ASSET_GAP,
 } from "./channel-brand-assets";
 export { buildPlatformBannerLibraryLabels } from "./banner-library-labels";
+export {
+  resolveSharedMarketingCustomerNotice,
+  programKindDisplayKey,
+  type SharedMarketingPackageRow,
+  type SharedMarketingPackagesResponse,
+  type SharedMarketingCustomerNoticeKey,
+} from "./packages";
+export {
+  metricOrUnavailable,
+  formatChannelMetric,
+  buildEmptyChannelStats,
+  type ChannelMetricValue,
+  type SharedMarketingChannelStatsRow,
+} from "./channel-stats";

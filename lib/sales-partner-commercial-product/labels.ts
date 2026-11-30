@@ -176,6 +176,34 @@ export type SalesPartnerCommercialLabels = {
   marketingBannerFormatReadyNote: string;
   marketingBannerEmptyCampaigns: string;
   marketingBannerProgramKind: string;
+  marketingBannerProgramTenant: string;
+  marketingBannerProgramGrowth: string;
+  marketingBannerProgramAipify: string;
+  marketingBannerNoticeCorePending: string;
+  marketingBannerNoticeWriterClosed: string;
+  marketingBannerNoticeStorageClosed: string;
+  marketingBannerNoticePublishClosed: string;
+  marketingBannerNoticeEmptyVerified: string;
+  marketingBannerNoticeUnavailable: string;
+  marketingBannerDimensionMismatch: string;
+  marketingBannerDimensionOk: string;
+  marketingBannerCampaignsTitle: string;
+  marketingBannerStatusDraft: string;
+  marketingBannerStatusPublished: string;
+  marketingBannerStatusWithdrawn: string;
+  marketingBannerShelfTitle: string;
+  marketingBannerShelfSubtitle: string;
+  marketingBannerShelfEmptyTitle: string;
+  marketingBannerShelfEmptyBody: string;
+  marketingBannerShelfDownload: string;
+  marketingBannerShelfCopyText: string;
+  marketingBannerShelfCopyLink: string;
+  marketingBannerShelfShare: string;
+  marketingBannerShelfChannelReady: string;
+  marketingBannerShelfChannelPending: string;
+  marketingBannerShelfPersonalLinkMissing: string;
+  marketingBannerShelfCopied: string;
+  marketingBannerShelfShareUnavailable: string;
   marketingLinksTitle: string;
   marketingLinksBody: string;
   marketingLinksEmpty: string;
@@ -637,6 +665,34 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingBannerFormatReadyNote: t(`${NS}.marketing.bannerFormatReadyNote`),
     marketingBannerEmptyCampaigns: t(`${NS}.marketing.bannerEmptyCampaigns`),
     marketingBannerProgramKind: t(`${NS}.marketing.bannerProgramKind`),
+    marketingBannerProgramTenant: t(`${NS}.marketing.bannerProgramTenant`),
+    marketingBannerProgramGrowth: t(`${NS}.marketing.bannerProgramGrowth`),
+    marketingBannerProgramAipify: t(`${NS}.marketing.bannerProgramAipify`),
+    marketingBannerNoticeCorePending: t(`${NS}.marketing.bannerNoticeCorePending`),
+    marketingBannerNoticeWriterClosed: t(`${NS}.marketing.bannerNoticeWriterClosed`),
+    marketingBannerNoticeStorageClosed: t(`${NS}.marketing.bannerNoticeStorageClosed`),
+    marketingBannerNoticePublishClosed: t(`${NS}.marketing.bannerNoticePublishClosed`),
+    marketingBannerNoticeEmptyVerified: t(`${NS}.marketing.bannerNoticeEmptyVerified`),
+    marketingBannerNoticeUnavailable: t(`${NS}.marketing.bannerNoticeUnavailable`),
+    marketingBannerDimensionMismatch: t(`${NS}.marketing.bannerDimensionMismatch`),
+    marketingBannerDimensionOk: t(`${NS}.marketing.bannerDimensionOk`),
+    marketingBannerCampaignsTitle: t(`${NS}.marketing.bannerCampaignsTitle`),
+    marketingBannerStatusDraft: t(`${NS}.marketing.bannerStatusDraft`),
+    marketingBannerStatusPublished: t(`${NS}.marketing.bannerStatusPublished`),
+    marketingBannerStatusWithdrawn: t(`${NS}.marketing.bannerStatusWithdrawn`),
+    marketingBannerShelfTitle: t(`${NS}.marketing.bannerShelfTitle`),
+    marketingBannerShelfSubtitle: t(`${NS}.marketing.bannerShelfSubtitle`),
+    marketingBannerShelfEmptyTitle: t(`${NS}.marketing.bannerShelfEmptyTitle`),
+    marketingBannerShelfEmptyBody: t(`${NS}.marketing.bannerShelfEmptyBody`),
+    marketingBannerShelfDownload: t(`${NS}.marketing.bannerShelfDownload`),
+    marketingBannerShelfCopyText: t(`${NS}.marketing.bannerShelfCopyText`),
+    marketingBannerShelfCopyLink: t(`${NS}.marketing.bannerShelfCopyLink`),
+    marketingBannerShelfShare: t(`${NS}.marketing.bannerShelfShare`),
+    marketingBannerShelfChannelReady: t(`${NS}.marketing.bannerShelfChannelReady`),
+    marketingBannerShelfChannelPending: t(`${NS}.marketing.bannerShelfChannelPending`),
+    marketingBannerShelfPersonalLinkMissing: t(`${NS}.marketing.bannerShelfPersonalLinkMissing`),
+    marketingBannerShelfCopied: t(`${NS}.marketing.bannerShelfCopied`),
+    marketingBannerShelfShareUnavailable: t(`${NS}.marketing.bannerShelfShareUnavailable`),
     marketingLinksTitle: t(`${NS}.marketing.linksTitle`),
     marketingLinksBody: t(`${NS}.marketing.linksBody`),
     marketingLinksEmpty: t(`${NS}.marketing.linksEmpty`),
