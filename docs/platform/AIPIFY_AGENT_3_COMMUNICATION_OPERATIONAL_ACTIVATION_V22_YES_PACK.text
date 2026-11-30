@@ -1,0 +1,62 @@
+AIPIFY_AGENT_3_COMMUNICATION_OPERATIONAL_ACTIVATION_V22_YES_PACK
+Date: 2026-11-30
+Environment: Production aliases aipify.ai + app.aipify.ai · Core qbcqoixhrvhnuwphefvw
+Code candidate: branch agent/communication-operational-activation-v22-20261130
+Prerequisite: #691 merged (862003971) on main
+This pack is NOT self-authorizing. Reply with the exact token string for each step.
+
+────────────────────────────────────────
+TOKEN 1 — YES_V22_MARKETING_FOOTER_POLICY
+Impact: Allow evaluateMarketingFooterPolicy to return allowed when recipient has lawful marketing permission (flip MARKETING_FOOTER_POLICY_ACTIVATED in a follow-up PR).
+Does not send email by itself.
+Rollback: keep / set MARKETING_FOOTER_POLICY_ACTIVATED=false
+
+────────────────────────────────────────
+TOKEN 2 — YES_V22_RESEND_SENDER_DNS_CONFIRM
+Impact: Owner confirms in Resend dashboard that aipify.ai (partners@aipify.ai) is verified; confirms SPF includes required Resend path; confirms RESEND_API_KEY present on BOTH Vercel projects (app + apex) without pasting the secret into chat.
+Preflight observed: DKIM TXT present; SPF currently only include:_spf.domeneshop.no; DMARC p=none.
+DNS changes (if any) are owner/DNS-provider actions — not agent-applied.
+Rollback: do not open transport until confirm complete
+
+────────────────────────────────────────
+TOKEN 3 — YES_V22_SHARED_SYSTEM_EMAIL_TRANSPORT
+Impact: Flip SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED=true for allowlisted events only (single-recipient gate enforced).
+Prerequisites: TOKEN 1 (if CTA used) + TOKEN 2.
+Does not authorize newsletter or bulk.
+Rollback: set flag false; outbox suppresses
+
+────────────────────────────────────────
+TOKEN 4 — YES_V22_BOUNDED_TEST_SEND:<exact-recipient>
+Impact: Set BOUNDED_TEST_APPROVED_RECIPIENT to the exact address and activate bounded prepare/send for ONE message only.
+Prerequisites: TOKEN 3.
+Forbidden: any second recipient, BCC, or fan-out.
+Verification: provider accepted id (redacted) + inbox check by owner; footer locale; /r/email-salepartner click.
+Rollback: deactivate bounded flags; no further sends
+
+────────────────────────────────────────
+TOKEN 5 — YES_V22_EMAIL_SALEPARTNER_TRACK_PERSISTENCE
+Impact: Enable durable aggregate hit recording for /r/email-salepartner (no PII; scanners separated).
+Prerequisites: Core table/RPC if required (separate SQL YES if missing — none in this pack by default).
+Rollback: EMAIL_SALEPARTNER_TRACK_PERSISTENCE_ACTIVATED=false
+
+────────────────────────────────────────
+TOKEN 6 — YES_V22_PRODUCTION_E2E_SESSION
+Impact: Owner-supplied authenticated browser session for Support + VoC same-ID reply + Platform↔APP / Growth Partner / merchant-seller messaging checks.
+No VoC SQL replay. Cleanup of any test rows requires explicit cleanup YES if needed.
+Rollback: stop session; no further writes
+
+────────────────────────────────────────
+TOKEN 7 — YES_V22_NEWSLETTER_AUDIENCE_TEMPLATE_SCHEDULE
+Impact: Activate newsletter audience rules + template + schedule (1st/15th 10:00 Europe/Oslo) after successful bounded verification.
+Audience: eligible APP customers + Growth Partners; dedupe; marketing/unsubscribe; sellers excluded by default.
+Prerequisites: TOKEN 4 success evidence.
+Rollback: schedule/transport false; cancel queued occurrence; emergency pause
+
+────────────────────────────────────────
+SQL
+None in this pack. Do not reapply VoC migrations.
+
+SECRETS
+Never print RESEND_API_KEY or webhook secrets.
+
+END OF YES PACK

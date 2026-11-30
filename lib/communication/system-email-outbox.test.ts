@@ -16,5 +16,6 @@ const queued = enqueueSystemEmailOutbox(
 );
 assert.equal(queued.state, "suppressed");
 assert.equal(queued.deliveryAllowed, false);
+assert.equal(queued.gateReason, "transport_master_off");
 
 console.log("system-email-outbox.test.ts: ok");

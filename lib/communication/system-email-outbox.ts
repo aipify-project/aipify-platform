@@ -7,6 +7,7 @@ import {
   SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED,
   type SharedSystemEmailEventDraft,
 } from "./shared-system-email-events";
+import { gateSharedSystemEmailTransport } from "./activation/transport-allowlist";
 
 export const SYSTEM_EMAIL_OUTBOX_STATES = [
   "queued",
@@ -32,10 +33,24 @@ export function enqueueSystemEmailOutbox(draft: SharedSystemEmailEventDraft): {
   state: SystemEmailOutboxState;
   deliveryAllowed: false;
   idempotencyKey: string;
+  gateReason?: string;
 } {
-  void SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED;
+  const gate = gateSharedSystemEmailTransport({
+    event: draft.event,
+    recipientCount: 1,
+  });
+  if (!gate.ok || !SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED) {
+    return {
+      state: "suppressed",
+      deliveryAllowed: false,
+      idempotencyKey: draft.idempotencyKey,
+      gateReason: gate.ok ? "transport_master_off" : gate.reason,
+    };
+  }
+  // Master + allowlist open would queue — still return deliveryAllowed false until
+  // a separate send executor YES wires Resend. Never claim sent here.
   return {
-    state: "suppressed",
+    state: "queued",
     deliveryAllowed: false,
     idempotencyKey: draft.idempotencyKey,
   };
