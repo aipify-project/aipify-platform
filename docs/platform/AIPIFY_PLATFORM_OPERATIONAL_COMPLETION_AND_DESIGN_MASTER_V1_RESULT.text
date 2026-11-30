@@ -1,0 +1,111 @@
+AIPIFY_PLATFORM_OPERATIONAL_COMPLETION_AND_DESIGN_MASTER_V1_RESULT
+Agent: 1 (single executing agent — no helpers / Task / subagents)
+Branch: feat/platform-operational-completion-design-master-v1
+Repo: aipify-project/aipify-platform
+Base tip at start: 6165dd3b1
+Helpers used: none
+COMPLETE: false (owner authenticated E2E + required YES activations pending)
+
+========================================================================
+SECTION STATUS
+========================================================================
+A Support reply templates     CODE_READY | LIVE=pending merge/deploy | OPERATIONAL=pending owner E2E | E2E_BLOCKED=owner session | COMPLETE=false
+B Support channels/settings   CODE_READY (contracts/gates) | LIVE=n/a (no activation) | OPERATIONAL=false | E2E_BLOCKED=YES packs | COMPLETE=false
+C Organizations loader        CODE_READY | LIVE=pending merge/deploy | OPERATIONAL=pending visual owner check | VISUAL_QA_BLOCKED (no authenticated browser session) | COMPLETE=false
+D Firma / company edit        CODE_READY (UI+API fail-closed) | LIVE=false (COMPANY_ADDRESS_WRITE_CORE_LIVE=false) | OPERATIONAL=false | YES required for SQL | COMPLETE=false
+E Website Kompis status       CODE_READY (matrix + tab split) | LIVE=pending merge | OPERATIONAL=pending owner verify | COMPLETE=false
+F Kompis Bedrift visibility   CODE_READY | LIVE=pending merge | OPERATIONAL=pending owner verify | COMPLETE=false
+G Admin license grant UI      CODE_READY (prepare/tiles; execute locked) | LIVE=pending merge | OPERATIONAL=false until secure V25 YES | COMPLETE=false
+H Customer 360 tabs           CODE_READY | LIVE=pending merge | OPERATIONAL=pending owner verify | COMPLETE=false
+I Commercial follow-up queue  DOCUMENTED / deferred boundaries preserved | no Stripe/SQL writes | COMPLETE=false
+
+========================================================================
+WHAT SHIPPED IN THIS BRANCH (ordinary code)
+========================================================================
+A — Template locale persistence
+- template-store update preserves/filters by persisted locale key (not title inference).
+- Reversible correction SQL candidate: docs/platform/sql-candidates/support_template_locale_correction_v1.sql
+  SHA256: ff259a381454bb6d9726192288d19f0ee3c80b44cadb8a0d39042744e47d3a8f
+- No auto-send on insert; archive/restore path unchanged.
+
+B — Support channels
+- Honest activation list already in channel-status.ts (module + kompis = not_activated).
+- New gates contract: lib/platform-portal/support-center/channel-activation-gates.ts
+  Distinguishes Growth Partners vs Sales Partner module customers vs Kompis handoff.
+  Outbound email reply: SUPPORT_EMAIL_SEND_CONFIGURED=false (Resend transport test ≠ reply delivery).
+- No channel activation performed. Agent 3 contracts consumed, not duplicated.
+
+C — Organizations loader
+- AipifyLoader / AipifyLoadingState: transparent background; visible label only when explicitly set; otherwise sr-only.
+- PlatformCustomersOverviewPanel uses animation + localized sr-only customers.loading (en/no/sv/da/pl/uk/es).
+- No fabricated timing evidence.
+
+D — Firma edit
+- CompanyAddressEditCard remains locked while COMPANY_ADDRESS_WRITE_CORE_LIVE=false.
+- SQL candidate (existing): docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.sql
+  SHA256: 4937fda41d6c9216d35d2cab12e0e76a82aaf10701e3cecca850b9cea067b768
+- No customer edits by agent. Legal name/org number stay high-risk path.
+
+E — Website Kompis status honesty
+- Delivery / runtime panels moved under Teknisk tab; activation stays on Produkter.
+- Source-to-field matrix: lib/platform-portal/website-kompis-status-matrix.ts
+  (entitlement ≠ delivery green; mayShowActiveWithoutLiveProof=false for all rows).
+- Domain pool discrepancy (3/2/1) audited earlier; no automatic capacity write.
+
+F — Bedrift visibility
+- PlatformPortalKompisBedriftStatusPanel returns null when inactive / no entitlement.
+- Agreement/plan must not imply Bedrift product right.
+
+G — Administrative license system (Tildel produktlisens)
+- Product tiles: Kompis/Buddy Web, Bedrift, Sales Partner, Design Pack.
+- Duration tiles: 14 / 30 / 90 / 365 / lifetime.
+- Free grant note: 0 NOK — not Stripe / sale / revenue / commission.
+- Prepare + preview only; execute locked until Core RPCs + owner YES.
+- Product key design_pack (Agent 2); plane → admin_provision_commercial_entitlement (ready=false).
+- Panel only on Products tab.
+
+H — Customer detail navigation
+- Horizontal tabs: Kontakt, Firma, Produkter og lisenser, Abonnement og faktura, Support, Teknisk.
+- Compact identity summary retained above tabs; technical diagnostics under Teknisk.
+
+I — Follow-up queue (boundaries)
+- Preserve paid SP 499 NOK vs historical manual EUR invoice separately.
+- No synthetic Stripe replay; no cross-currency sum; no MRR invention.
+- Extra-site purchase remains OFF; secure domain gate / admin provision YES separate (#706 lineage).
+- Domain pool investigation facts unchanged; no capacity change.
+
+========================================================================
+TESTS RUN
+========================================================================
+- npx tsx lib/platform-portal/support-center/channel-activation-gates.test.ts → ok
+- npx tsx lib/platform-portal/customer-company-address-write.test.ts → ok
+- npx tsx lib/domain-license/pool-investigation.test.ts → OK
+- npx tsx lib/platform-portal/support-center/support-center.test.ts → ok
+
+VISUAL_QA_BLOCKED: no authenticated Platform browser session in this agent run.
+Owner steps: open /platform/customers Organizations tab (no/locale), customer 360 tabs, Support templates filter, Products grant tiles — compare BEFORE/AFTER.
+
+========================================================================
+DEPLOY / MERGE
+========================================================================
+- Ordinary code PR: https://github.com/aipify-project/aipify-platform/pull/718
+- Branch HEAD: 26bac1c0ad0d9237791d1f28b9c17dfa4f6bddd1
+- SQL / financial / channel activation: NOT merged by this RESULT; see YES PACK.
+- Open related: #706 secure V25 SQL (if still open) — do not apply without exact YES.
+- Auto-merge when CI green for ordinary code only; COMPLETE remains false until owner E2E.
+
+========================================================================
+OWNER ACCEPTANCE CHECKLIST
+========================================================================
+[ ] A Templates: locale filter matches persisted locale; correction YES after audit counts
+[ ] B Channels: module + kompis remain not_activated; email send honest
+[ ] C Orgs loader: no white box; localized preparing copy / animation-only
+[ ] D Firma: edit still locked until company-address YES; then save/reload APP+Platform
+[ ] E Kompis: Products activation ≠ Teknisk delivery green
+[ ] F Bedrift card hidden without entitlement
+[ ] G Grant UI: tiles + preview; execute still locked; no free grant executed by Cursor
+[ ] H Tabs: Kontakt/Firma/Produkter/Abonnement/Support/Teknisk
+[ ] I Commercial honesty: invoices/currencies/capacity unchanged without YES
+
+END OF RESULT.
+COMPLETE=false

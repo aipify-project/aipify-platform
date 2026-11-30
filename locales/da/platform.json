@@ -492,11 +492,11 @@
     }
   },
   "customers": {
-    "title": "Customers",
-    "subtitle": "Permanent customer numbers, profiles, and tenant links — Platform Admin only.",
-    "loading": "Loading customers...",
-    "empty": "No customers yet.",
-    "search": "Search customers...",
+    "title": "Organisationer",
+    "subtitle": "Kundeorganisationer, profiler og lejerlinks — kun Platform Admin.",
+    "loading": "Aipify forbereder kundeorganisationer…",
+    "empty": "Ingen organisationer endnu.",
+    "search": "Søg organisationer…",
     "filterStatus": "Status",
     "filterType": "All types",
     "filterAll": "Alle",
@@ -9191,6 +9191,20 @@
     "reason": "Intern begrundelse",
     "prepare": "Forbered plan",
     "preparing": "Forbereder…",
-    "executeLocked": "Udførelse er låst til ejergodkendelse."
+    "executeLocked": "Udførelse er låst til ejergodkendelse.",
+    "assignTitle": "Tildel produktlicens",
+    "productsHeading": "Produkt",
+    "durationHeading": "Varighed",
+    "productKompisWeb": "Kompis / Buddy Web",
+    "productKompisBedrift": "Kompis / Buddy Business",
+    "productSalesPartner": "Sales Partner",
+    "productDesignPack": "Design Pack",
+    "duration14": "14 dage",
+    "duration30": "30 dage",
+    "duration90": "90 dage",
+    "duration365": "12 måneder",
+    "durationLifetime": "Livstid",
+    "freeGrantNote": "Administrativ tildeling er 0 NOK — ikke betalt abonnement, Stripe-begivenhed, salg eller provision.",
+    "previewHeading": "Forhåndsvisning"
   }
 }

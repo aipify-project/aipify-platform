@@ -626,7 +626,12 @@
     "statusInfo": "Información",
     "statusUnknown": "Desconocido",
     "columnCustomerNumber": "Número de cliente",
-    "customerNumber": "Número de cliente"
+    "customerNumber": "Número de cliente",
+    "loading": "Aipify está preparando las organizaciones de clientes…",
+    "title": "Organizaciones",
+    "subtitle": "Organizaciones de clientes, perfiles y vínculos de inquilinos — solo Platform Admin.",
+    "empty": "Aún no hay organizaciones.",
+    "search": "Buscar organizaciones…"
   },
   "nav": {
     "kompisAi": "Buddy",
@@ -3214,6 +3219,20 @@
     "reason": "Motivo interno",
     "prepare": "Preparar plan",
     "preparing": "Preparando…",
-    "executeLocked": "La ejecución está bloqueada hasta la aprobación del propietario."
+    "executeLocked": "La ejecución está bloqueada hasta la aprobación del propietario.",
+    "assignTitle": "Asignar licencia de producto",
+    "productsHeading": "Producto",
+    "durationHeading": "Duración",
+    "productKompisWeb": "Kompis / Buddy Web",
+    "productKompisBedrift": "Kompis / Buddy Business",
+    "productSalesPartner": "Sales Partner",
+    "productDesignPack": "Design Pack",
+    "duration14": "14 días",
+    "duration30": "30 días",
+    "duration90": "90 días",
+    "duration365": "12 meses",
+    "durationLifetime": "De por vida",
+    "freeGrantNote": "La concesión administrativa es 0 NOK: no es suscripción de pago, evento de Stripe, venta ni comisión.",
+    "previewHeading": "Vista previa"
   }
 }

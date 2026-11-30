@@ -106,7 +106,9 @@ export function createSupportTemplate(input: {
 
 export function updateSupportTemplate(
   id: string,
-  patch: Partial<Pick<EditableSupportTemplate, "name" | "category" | "subject" | "body" | "active">>,
+  patch: Partial<
+    Pick<EditableSupportTemplate, "name" | "category" | "subject" | "body" | "active" | "locale">
+  >,
 ): TemplateMutationResult {
   const store = ensureStore();
   const idx = store.templates.findIndex((t) => t.id === id);
@@ -123,6 +125,11 @@ export function updateSupportTemplate(
   });
   if (!probe.ok) return { ok: false, error: probe.error };
 
+  const nextLocale =
+    typeof patch.locale === "string" && patch.locale.trim()
+      ? patch.locale.trim().toLowerCase()
+      : current.locale;
+
   const updated: EditableSupportTemplate = {
     ...current,
     name: patch.name?.trim() ? patch.name.trim().slice(0, 160) : current.name,
@@ -131,6 +138,7 @@ export function updateSupportTemplate(
       ? patch.subject.trim().slice(0, 200)
       : current.subject,
     body: nextBody,
+    locale: nextLocale,
     active: patch.active ?? current.active,
     version: current.version + 1,
   };

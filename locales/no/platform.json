@@ -534,11 +534,11 @@
     }
   },
   "customers": {
-    "title": "Customers",
-    "subtitle": "Permanent customer numbers, profiles, and tenant links — Platform Admin only.",
-    "loading": "Loading customers...",
-    "empty": "No customers yet.",
-    "search": "Search customers...",
+    "title": "Organisasjoner",
+    "subtitle": "Kundeorganisasjoner, profiler og leietakerkoblinger — kun Platform Admin.",
+    "loading": "Aipify forbereder kundeorganisasjoner…",
+    "empty": "Ingen organisasjoner ennå.",
+    "search": "Søk i organisasjoner…",
     "filterStatus": "Status",
     "filterType": "All types",
     "filterAll": "Alle",
@@ -9443,7 +9443,7 @@
     "unavailable": "Ikke tilgjengelig"
   },
   "commercialEntitlementProvision": {
-    "title": "Klargjøring av kommersielle rettigheter",
+    "title": "Tildel produktlisens",
     "subtitle": "Forbered produktlisenser uten Stripe-betalinger eller omsetning. Utføring er låst til Core-RPC og eiergodkjenning.",
     "product": "Produkt",
     "licenseType": "Lisensetype",
@@ -9452,6 +9452,20 @@
     "reason": "Intern begrunnelse",
     "prepare": "Forbered plan",
     "preparing": "Forbereder…",
-    "executeLocked": "Utføring er låst til eiergodkjenning."
+    "executeLocked": "Utføring er låst til eiergodkjenning.",
+    "assignTitle": "Tildel produktlisens",
+    "productsHeading": "Produkt",
+    "durationHeading": "Varighet",
+    "productKompisWeb": "Kompis / Buddy Web",
+    "productKompisBedrift": "Kompis / Buddy Bedrift",
+    "productSalesPartner": "Sales Partner",
+    "productDesignPack": "Design Pack",
+    "duration14": "14 dager",
+    "duration30": "30 dager",
+    "duration90": "90 dager",
+    "duration365": "12 måneder",
+    "durationLifetime": "Livstid",
+    "freeGrantNote": "Administrativ tildeling er 0 NOK — ikke betalt abonnement, Stripe-hendelse, salg eller provisjon.",
+    "previewHeading": "Forhåndsvisning"
   }
 }

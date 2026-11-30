@@ -207,11 +207,16 @@ begin
     v_result := public.admin_provision_product_module_access(
       p_organization_id, v_product, v_reason, v_key
     );
-  elsif v_product = 'kompis_design' then
+  elsif v_product in ('design_pack', 'kompis_design') then
+    -- design_pack is the Agent 2 catalog key; kompis_design kept as legacy alias.
+    -- Secure V25 YES must mint real Design plane entitlements (capability kompis_design_studio)
+    -- with website scope + active Web prerequisite. This stub refuses until that apply.
     return jsonb_build_object(
       'ok', false,
-      'error', 'design_plane_unspecified',
-      'message', 'Resolve Core product_key/entitlement plane with Agent 2 before grant'
+      'error', 'design_plane_requires_secure_v25_yes',
+      'product_key', 'design_pack',
+      'capability', 'kompis_design_studio',
+      'message', 'Apply secure admin_provision_commercial_entitlement YES before Design Pack grants'
     );
   else
     return jsonb_build_object('ok', false, 'error', 'product_unsupported');

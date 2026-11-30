@@ -40,18 +40,20 @@ export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectur
     productKey: "kompis_web",
     displayFamily: "Kompis / Buddy Web",
     entitlementPlane: "tenant_modules_or_product_access",
-    existingAdminRpc: null,
-    sqlCandidatePath: null,
+    existingAdminRpc: "admin_provision_commercial_entitlement",
+    sqlCandidatePath:
+      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql",
     schemaSupportsAdminGrantToday: false,
     notes:
-      "Uses product/module access + domain capacity pool for sites. Do not route through Sales Partner admin RPC. Extra sites use kompis_web_extra_site quote after Stripe price YES.",
+      "Uses product/module access + domain capacity pool for sites. Do not route through Sales Partner admin RPC. Extra sites use kompis_web_extra_site quote after Stripe price YES. Execute blocked until secure V25 YES.",
   },
   {
     productKey: "kompis_web_extra_site",
     displayFamily: "Kompis Web extra website",
     entitlementPlane: "organization_domain_license_pool",
-    existingAdminRpc: null,
-    sqlCandidatePath: null,
+    existingAdminRpc: "admin_provision_domain_license_capacity",
+    sqlCandidatePath:
+      "docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25.sql",
     schemaSupportsAdminGrantToday: false,
     notes:
       "Capacity expands only after verified payment (or separate pool-correction YES). Legacy purchase_domain_license had no payment_ref — refused without proof in APP guard.",
@@ -60,19 +62,23 @@ export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectur
     productKey: "kompis_bedrift",
     displayFamily: "Kompis Business / Bedrift",
     entitlementPlane: "tenant_modules_or_product_access",
-    existingAdminRpc: null,
-    sqlCandidatePath: null,
+    existingAdminRpc: "admin_provision_commercial_entitlement",
+    sqlCandidatePath:
+      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql",
     schemaSupportsAdminGrantToday: false,
-    notes: "Admin grant requires a future product-scoped candidate — not Sales Partner seats.",
+    notes:
+      "Admin grant via shared commercial entitlement dispatcher — not Sales Partner seats. Execute blocked until secure V25 YES.",
   },
   {
-    productKey: "kompis_design",
-    displayFamily: "Kompis Design",
-    entitlementPlane: "unspecified_requires_new_candidate",
-    existingAdminRpc: null,
-    sqlCandidatePath: null,
+    productKey: "design_pack",
+    displayFamily: "Design Pack",
+    entitlementPlane: "tenant_modules_or_product_access",
+    existingAdminRpc: "admin_provision_commercial_entitlement",
+    sqlCandidatePath:
+      "docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql",
     schemaSupportsAdminGrantToday: false,
-    notes: "No admin assign RPC in existing candidate. Resolve Core product_key with Agent 2 before any YES.",
+    notes:
+      "Agent 2 key design_pack / capability kompis_design_studio. Free admin grant must keep website scope + active Web prerequisite. Paid catalog is 249 NOK ex VAT one-time — not created here.",
   },
   {
     productKey: "future_catalog_product",

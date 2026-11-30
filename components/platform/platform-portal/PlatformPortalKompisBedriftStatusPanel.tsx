@@ -96,6 +96,16 @@ export function PlatformPortalKompisBedriftStatusPanel({
     void load();
   }, [load]);
 
+  // No entitlement and not active → hide activation/technical card from normal detail.
+  if (
+    state.kind === "success" &&
+    !state.data.active &&
+    !state.data.eligible &&
+    state.data.displayStatus === "inactive"
+  ) {
+    return null;
+  }
+
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
       <div className="flex flex-wrap items-start justify-between gap-3">
