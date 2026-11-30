@@ -35,10 +35,11 @@ export const DESIGN_PACK_PRODUCT = {
   products: ["kompisWeb", "kompisBedrift"] as const,
   catalogCategory: "addons" as const,
   /**
-   * Canonical discovery surface — APP Explore.
+   * Canonical discovery surface — APP Explore with Design Pack focus.
    * Do not use /app/store?product=design_pack (dead / non-working deep link).
+   * `features` opens the product-info modal; `product` is accepted as an alias on /app/explore.
    */
-  learnMoreHref: "/app/explore",
+  learnMoreHref: "/app/explore?features=design_pack",
   manageHref: "/app/website-kompis/design-studio",
   purchaseOwner: "agent_1_central_catalog" as const,
   /** Policy note — never render this string as a customer price without Core variants. */
@@ -105,4 +106,18 @@ export function resolveDesignPackEntitlement(input: {
 
 export function canUsePremiumDesignThemes(entitlement: DesignPackEntitlement): boolean {
   return entitlement.active === true;
+}
+
+/**
+ * CTA honesty (Agent 1 checkout gate):
+ * - purchaseCtaAllowed=false → discover / view Design Pack (never promise buy)
+ * - purchaseCtaAllowed=true → Buy Design Pack
+ * Public bind / writer failures must not use a purchase CTA as the remedy.
+ */
+export type DesignPackExploreCtaKind = "view" | "buy";
+
+export function resolveDesignPackExploreCtaKind(
+  purchaseCtaAllowed: boolean = DESIGN_PACK_PRODUCT.purchaseCtaAllowed,
+): DesignPackExploreCtaKind {
+  return purchaseCtaAllowed ? "buy" : "view";
 }

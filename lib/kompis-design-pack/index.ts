@@ -5,7 +5,9 @@ export {
   DESIGN_PACK_OWNER_APPROVED_COMMERCIAL,
   resolveDesignPackEntitlement,
   canUsePremiumDesignThemes,
+  resolveDesignPackExploreCtaKind,
   type DesignPackEntitlement,
+  type DesignPackExploreCtaKind,
 } from "./product";
 export { DESIGN_PACK_AGENT1_CONTRACT } from "./agent1-contract";
 export {

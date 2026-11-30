@@ -7756,7 +7756,10 @@
         "designThemeChristmas": "Різдво",
         "designThemeWinterFrost": "Winter Frost",
         "designThemeCelebration": "Celebration",
-        "designStudioBuyDesignPack": "Купити Design Pack"
+        "designStudioBuyDesignPack": "Купити Design Pack",
+        "designStudioViewDesignPack": "Переглянути Design Pack",
+        "designStudioExplorePremiumThemes": "Оглянути преміум-теми",
+        "appearanceBindNotFixedByPurchase": "Купівля Design Pack не виправляє відсутню прив’язку публічної презентації чи активацію запису. Прив’язку потрібно вирішити окремо."
       },
       "bedrift": {
         "dashboardTitle": "Огляд Buddy Business",
