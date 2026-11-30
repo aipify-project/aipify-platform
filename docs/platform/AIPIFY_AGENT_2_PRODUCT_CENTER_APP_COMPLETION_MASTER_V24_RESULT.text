@@ -7,17 +7,23 @@ BASELINE (verified source, not prior report alone)
 - Repository: aipify-project/aipify-platform
 - Worktree branch: agent/app-product-center-completion-v24-20261130
 - origin/main at start: 7c05f80528e35452abb39fd9d3f7b370c4e37d65 (#689)
-- PR: https://github.com/aipify-project/aipify-platform/pull/692 (commits 68ad7e7bc, f95d371fa)
 - Prior LIVE baselines assumed: #688 modular shell, #684/#680 entitlement, #682/#687 support/feedback, #685 invoice, #683 seller isolation
 
-P0 DELIVERED — CODE
+SHIP
+- PR: https://github.com/aipify-project/aipify-platform/pull/692 (MERGED)
+- Merge SHA: 9a8ceb3b1cb286139af8eb54a1af1aa36f76b29d
+- Production aipify-platform (app.aipify.ai): Vercel success · dashboard id 2ey65TG5kUDQ57DnmodGY5pfwCxM · host aipify-platform-68x1ardu4 · alias app.aipify.ai HTTP 200
+- Production aipify-platform-iz5z (aipify.ai): Vercel success · dashboard id F6NPbju8mioFfLFqGBwrmGG4mirq · host aipify-platform-iz5z-7xz3ckwtb · alias aipify.ai HTTP 200
+- Commit status overall: success on merge SHA (both projects)
+
+P0 DELIVERED — CODE → LIVE
 1) ONE REAL PRODUCT CENTER
-- Platform Product Management nav + legacy route now resolve to /platform/sellers/products (existing editor: locale, benefits, media, channels, variants).
+- Platform Product Management nav + legacy route resolve to /platform/sellers/products (existing editor: locale, benefits, media, channels, variants).
 - /platform/product/management redirects to sellers/products (bookmarks preserved).
 - APP store continues to read Core catalog via existing billing/commerce contracts — no second catalog invented.
 
 2) APPROVED PRODUCT STORE VISUAL STANDARD
-- New reusable AppProductStoreCard + AppProductInfoModal (same-page dialog).
+- Reusable AppProductStoreCard + AppProductInfoModal (same-page dialog).
 - Grid: xl 3 / md 2 / mobile 1; AppLayoutClasses.pageWidth on /app/explore.
 - 16:9 hero; Core/product image preferred; verified Aipify logo fallback on miss/error.
 - State matrix: active / lifetime / buy / closed / unknown; Product info secondary CTA.
@@ -37,11 +43,12 @@ P1
 - Admin license grant UI remains prepare-only (existing PlatformPortalLicenseProvisioningPanel).
 - PremiumProductCatalogCard (shared/Growth surfaces) uses same logo fallback on hero failure.
 
-TESTS (local, this worktree)
+TESTS (local, this worktree — before merge)
 - npx tsx lib/app-portal/customer-catalog/store-card-v24.test.ts → ok
 - npx tsx lib/app-portal/customer-catalog/model.test.ts → ok
 - npx tsx lib/product-catalog/app-cx-integrated-master-v2.test.ts → ok
 - npx tsx lib/platform/product-center-ui-contract.test.ts → 10 pass
+- npx tsx lib/platform/product-center-views.test.ts → 3 pass
 - npx tsx lib/platform/nav-master-structure.test.ts → 7 pass
 - npx tsx lib/product-catalog/kompis-bedrift-operational-activation-v5.test.ts → ok
 - npx tsx lib/platform/legacy-skills-marketplace.test.ts → ok (after link update)
@@ -54,15 +61,15 @@ PROTECTED SQL / GRANTS — NOT APPLIED
 See companion YES pack. SHAs re-verified on disk 2026-11-30; historical references only.
 
 TRACK STATUS
-- Product store card UX: CODE_READY → (after merge/deploy) LIVE
-- Product Center single entry: CODE_READY → LIVE (after merge)
-- Locale/benefits APP copy: CODE_READY → LIVE
+- Product store card UX: LIVE (code merged + both Production projects READY)
+- Product Center single entry: LIVE
+- Locale/benefits APP copy: LIVE
 - Core locale-media persist gaps: INTEGRATION_READY (existing editor honesty; no fake save)
 - Bedrift/Appearance SQL 0–4: APPROVAL_READY (YES pack)
 - Support/feedback: OPERATIONAL (prior Agent 3; read-only verify)
 - Invoice/checkout: Agent 1 authority — not mutated
 - E2E store matrix: E2E_BLOCKED
-- COMPLETE: NO (merge/deploy ≠ complete; E2E + SQL YES outstanding)
+- COMPLETE: NO (LIVE code ≠ complete; E2E + SQL YES outstanding)
 
 KEY FILES
 - components/app/catalog/AppProductStoreCard.tsx (new)
