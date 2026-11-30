@@ -1,14 +1,14 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 export default async function SalesPartnerAcademyPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/academy");
   }
-  if (access.source === "tenant_commercial") {
+  if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/marketing?tab=learning");
   }
-  const PartnersAcademy = (await import("@/app/partners/academy/page")).default;
-  return <PartnersAcademy />;
+  redirect("/partners/academy/training");
 }

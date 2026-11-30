@@ -12,10 +12,11 @@ type SettingsSubTab = "recruitment" | "communication" | "program";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
+  locale: string;
   organizationName?: string | null;
 };
 
-export function SalesPartnerSettingsHubPanel({ labels, organizationName }: Props) {
+export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName }: Props) {
   const params = useSearchParams();
   const tab = useMemo((): SettingsSubTab => {
     const raw = params.get("tab");
@@ -76,7 +77,9 @@ export function SalesPartnerSettingsHubPanel({ labels, organizationName }: Props
           organizationName={organizationName}
         />
       ) : null}
-      {tab === "communication" ? <SalesPartnerEmailTemplatesAdminPanel labels={labels} /> : null}
+      {tab === "communication" ? (
+        <SalesPartnerEmailTemplatesAdminPanel labels={labels} locale={locale} />
+      ) : null}
       {tab === "program" ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>
           <h2 className="font-semibold">{labels.settingsTabProgram}</h2>

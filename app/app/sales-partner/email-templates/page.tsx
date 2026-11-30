@@ -1,14 +1,14 @@
 import { redirect } from "next/navigation";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { isTenantCommercialAccess } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 
 export default async function SalesPartnerEmailTemplatesPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/settings?tab=communication");
   }
-  if (access.source === "tenant_commercial") {
+  if (isTenantCommercialAccess(access)) {
     redirect("/app/sales-partner/settings?tab=communication");
   }
-  const PartnersEmail = (await import("@/app/partners/marketing/email-templates/page")).default;
-  return <PartnersEmail />;
+  redirect("/partners/marketing/email-templates");
 }

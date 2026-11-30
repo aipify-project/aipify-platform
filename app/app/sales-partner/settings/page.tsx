@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SalesPartnerSettingsHubPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSettingsHubPanel";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
+import { getLocale } from "@/lib/i18n/get-locale";
 
 export default async function SalesPartnerSettingsPage() {
   const ctx = await loadCommercialSalesPartnerPage();
@@ -13,6 +14,8 @@ export default async function SalesPartnerSettingsPage() {
     redirect("/app/settings/sales-partner/branding");
   }
 
+  const locale = await getLocale();
+
   return (
     <Suspense
       fallback={
@@ -21,7 +24,11 @@ export default async function SalesPartnerSettingsPage() {
         </div>
       }
     >
-      <SalesPartnerSettingsHubPanel labels={ctx.labels} organizationName={null} />
+      <SalesPartnerSettingsHubPanel
+        labels={ctx.labels}
+        locale={locale}
+        organizationName={null}
+      />
     </Suspense>
   );
 }

@@ -10,8 +10,7 @@ export default async function SalesPartnerSalesPage() {
     redirect("/login?next=/app/sales-partner/sales");
   }
   if (ctx.mode === "csp") {
-    const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;
-    return <PartnersSettlement />;
+    redirect("/partners/settlement");
   }
 
   return (
