@@ -16,13 +16,6 @@ export {
   type SharedMarketingFormatDefinition,
   type SharedMarketingPublishEvent,
 } from "./channel-formats";
-<<<<<<< HEAD
-export {
-  SHARED_MARKETING_CHANNEL_BRAND_SRC,
-  SHARED_MARKETING_CHANNEL_ASSET_GAP,
-} from "./channel-brand-assets";
-export { buildPlatformBannerLibraryLabels } from "./banner-library-labels";
-=======
 
 export {
   SHARED_MARKETING_E2E_CASES,
@@ -33,4 +26,9 @@ export {
   type E2ECaseStatus,
   type ChannelReadyInput,
 } from "./e2e-matrix";
->>>>>>> origin/main
+
+export {
+  SHARED_MARKETING_CHANNEL_BRAND_SRC,
+  SHARED_MARKETING_CHANNEL_ASSET_GAP,
+} from "./channel-brand-assets";
+export { buildPlatformBannerLibraryLabels } from "./banner-library-labels";
