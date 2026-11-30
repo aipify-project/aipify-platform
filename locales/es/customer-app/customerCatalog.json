@@ -50,17 +50,23 @@
     "purchaseDialogTitle": "Completar compra",
     "noCommitment": "Sin permanencia. Cancela cuando quieras.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Crea tu propia red de vendedores para tu sitio web y tienda.",
+    "salesPartnerDescription": "Cree su propia red de vendedores para su sitio y tienda — separada de Aipify Growth Partners.",
     "productInfo": "Información del producto",
-    "salesPartnerBenefit1": "Página de registro propia",
-    "salesPartnerBenefit2": "Enlaces de venta y estadísticas",
-    "salesPartnerBenefit3": "Comisión y liquidación",
+    "salesPartnerBenefit1": "10 vendedores activos",
+    "salesPartnerBenefit2": "La misma funcionalidad en todos los niveles",
+    "salesPartnerBenefit3": "Suscripción mensual — sin periodo de compromiso",
     "designPackTitle": "Aipify Design Pack",
     "designPackDescription": "Desbloquea temas premium para un sitio web. Compra única. Requiere Buddy Web activo.",
     "designPackBenefit1": "Todos los temas premium actuales y futuros para el sitio con licencia",
     "designPackBenefit2": "Pago único — sin suscripción recurrente",
     "designPackBenefit3": "Los temas estándar siguen incluidos con Buddy Web sin coste extra",
     "oneTime": "Pago único",
-    "perWebsite": "Por sitio web"
+    "perWebsite": "Por sitio web",
+    "kompisWebBenefit1": "Responde a visitantes con el contenido aprobado del sitio",
+    "kompisWebBenefit2": "Funciona donde los clientes ya navegan su sitio",
+    "kompisWebBenefit3": "Temas estándar incluidos con Buddy Web",
+    "kompisBedriftBenefit1": "Conocimiento interno para el equipo de la empresa",
+    "kompisBedriftBenefit2": "Flujos guiados para preguntas del día a día",
+    "kompisBedriftBenefit3": "Facilita encontrar los procedimientos de la empresa"
   }
 }

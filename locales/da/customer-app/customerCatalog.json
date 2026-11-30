@@ -50,17 +50,23 @@
     "purchaseDialogTitle": "Fuldfør køb",
     "noCommitment": "Ingen bindingstid. Opsig når som helst.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Byg dit eget sælgernetværk til dit website og din butik.",
+    "salesPartnerDescription": "Byg dit eget sælgernetværk til website og butik — adskilt fra Aipify Growth Partners.",
     "productInfo": "Produktinfo",
-    "salesPartnerBenefit1": "Egen registreringsside",
-    "salesPartnerBenefit2": "Salgslinks og statistik",
-    "salesPartnerBenefit3": "Provision og afregning",
+    "salesPartnerBenefit1": "10 aktive sælgere",
+    "salesPartnerBenefit2": "Samme funktionalitet på alle niveauer",
+    "salesPartnerBenefit3": "Månedligt abonnement — ingen bindingsperiode",
     "designPackTitle": "Aipify Design Pack",
     "designPackDescription": "Lås premiumtemaer op for ét website. Engangskøb. Kræver aktiv Kompis Web.",
     "designPackBenefit1": "Alle nuværende og fremtidige premiumtemaer til det licenserede website",
     "designPackBenefit2": "Engangsbetaling — intet løbende abonnement",
     "designPackBenefit3": "Standardtemaer forbliver inkluderet med Kompis Web uden ekstra omkostning",
     "oneTime": "Engangskøb",
-    "perWebsite": "Pr. website"
+    "perWebsite": "Pr. website",
+    "kompisWebBenefit1": "Svarer besøgende ud fra godkendt websiteindhold",
+    "kompisWebBenefit2": "Fungerer der, hvor kunderne allerede er på websitet",
+    "kompisWebBenefit3": "Standardtemaer inkluderet med Kompis Web",
+    "kompisBedriftBenefit1": "Intern viden til virksomhedens team",
+    "kompisBedriftBenefit2": "Vejledte arbejdsgange til hverdagsspørgsmål",
+    "kompisBedriftBenefit3": "Gør virksomhedens procedurer nemme at finde"
   }
 }

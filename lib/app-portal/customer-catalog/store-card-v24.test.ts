@@ -1,10 +1,11 @@
 /**
- * V24 product store card contract — visual standard + copy + Core title preference.
+ * Product store card contract — global branded card + four-column grid.
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { APP_STORE_BRAND_LOGO_SRC } from "@/lib/app-portal/customer-catalog/brand-assets";
+import { resolveAppStoreProductIconKind } from "@/lib/app-portal/customer-catalog/product-card-icons";
 import { buildCustomerCatalog } from "./model";
 
 const cardSrc = readFileSync(
@@ -20,17 +21,41 @@ const modalSrc = readFileSync(
   "utf8",
 );
 
-assert.match(cardSrc, /aspect-video/);
+assert.match(cardSrc, /data-product-store-card="global-v1"/);
 assert.match(cardSrc, /APP_STORE_BRAND_LOGO_SRC/);
+assert.match(cardSrc, /HEADER_HEIGHT_PX/);
+assert.match(cardSrc, /LOGO_MAX_WIDTH_PX/);
 assert.match(cardSrc, /onOpenInfo/);
+assert.match(cardSrc, /bg-\[#16954B\]/);
+assert.doesNotMatch(cardSrc, /aspect-video/);
+assert.doesNotMatch(cardSrc, /resolveAppStoreHeroSrc/);
 assert.doesNotMatch(cardSrc, /Sell Aipify/);
 assert.match(catalogSrc, /AppProductStoreCard/);
-assert.match(catalogSrc, /md:grid-cols-2 xl:grid-cols-3/);
+assert.match(catalogSrc, /min-\[1200px\]:grid-cols-4/);
 assert.match(catalogSrc, /resolveCatalogProductTitle/);
 assert.match(catalogSrc, /salesPartnerBenefits/);
+assert.match(catalogSrc, /kompisWebBenefits/);
 assert.match(modalSrc, /showModal/);
 assert.match(modalSrc, /APP_STORE_BRAND_LOGO_SRC/);
 assert.ok(APP_STORE_BRAND_LOGO_SRC.startsWith("/website-kompis/"));
+
+assert.equal(
+  resolveAppStoreProductIconKind({ id: "website_kompis", titleKey: "kompisWeb" }),
+  "monitor",
+);
+assert.equal(
+  resolveAppStoreProductIconKind({ id: "kompis_bedrift", titleKey: "kompisBedrift" }),
+  "building",
+);
+assert.equal(
+  resolveAppStoreProductIconKind({ id: "sales_partner", titleKey: "salesPartner" }),
+  "chart",
+);
+assert.equal(
+  resolveAppStoreProductIconKind({ id: "design_pack", titleKey: "designPack" }),
+  "palette",
+);
+assert.equal(resolveAppStoreProductIconKind({ id: "future_widget", titleKey: null }), "package");
 
 const locales = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
 for (const locale of locales) {
@@ -45,19 +70,22 @@ for (const locale of locales) {
   assert.ok(String(catalog.salesPartnerBenefit1).length > 2);
   assert.ok(String(catalog.salesPartnerBenefit2).length > 2);
   assert.ok(String(catalog.salesPartnerBenefit3).length > 2);
+  assert.ok(String(catalog.kompisWebBenefit1).length > 2);
+  assert.ok(String(catalog.kompisBedriftBenefit1).length > 2);
+  assert.ok(String(catalog.designPackBenefit1).length > 2);
 }
 
 assert.equal(
   JSON.parse(
     readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
-  ).customerCatalog.salesPartnerDescription,
-  "Bygg ditt eget selgernettverk.",
+  ).customerCatalog.salesPartnerBenefit1,
+  "10 aktive selgere",
 );
 assert.equal(
   JSON.parse(
-    readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
+    readFileSync(join(process.cwd(), "locales/en/customer-app/customerCatalog.json"), "utf8"),
   ).customerCatalog.salesPartnerBenefit1,
-  "Egen registreringsside",
+  "10 active sellers",
 );
 
 const withCoreTitle = buildCustomerCatalog({

@@ -80,6 +80,8 @@ function resolveCatalogProductBenefits(
   labels: CustomerCatalogLabels,
 ): string[] {
   if (product.features.length > 0) return product.features;
+  if (product.titleKey === "kompisWeb") return labels.kompisWebBenefits;
+  if (product.titleKey === "kompisBedrift") return labels.kompisBedriftBenefits;
   if (product.titleKey === "salesPartner") return labels.salesPartnerBenefits;
   if (product.titleKey === "designPack") return labels.designPackBenefits;
   return [];
@@ -181,7 +183,10 @@ export function CustomerProductCatalog({
           <p className="mt-1 text-sm text-[var(--app-text-muted)]">{labels.emptyDescription}</p>
         </div>
       ) : (
-        <div className="grid auto-rows-fr gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div
+          className="grid auto-rows-fr grid-cols-1 gap-4 min-[600px]:grid-cols-2 min-[900px]:grid-cols-3 min-[1200px]:grid-cols-4"
+          data-product-store-grid="global-v1"
+        >
           {products.map((product) => {
             const title = resolveCatalogProductTitle(product, labels);
             const description = resolveCatalogProductDescription(product, labels);

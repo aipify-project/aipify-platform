@@ -50,17 +50,23 @@
     "purchaseDialogTitle": "Завершити покупку",
     "noCommitment": "Без зобов’язання. Скасуйте будь-коли.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Побудуйте власну мережу продавців для свого сайту та магазину.",
+    "salesPartnerDescription": "Побудуйте власну мережу продавців для сайту й магазину — окремо від Aipify Growth Partners.",
     "productInfo": "Про продукт",
-    "salesPartnerBenefit1": "Власна сторінка реєстрації",
-    "salesPartnerBenefit2": "Посилання на продаж і статистика",
-    "salesPartnerBenefit3": "Комісія та розрахунки",
+    "salesPartnerBenefit1": "10 активних продавців",
+    "salesPartnerBenefit2": "Однакова функціональність на всіх рівнях",
+    "salesPartnerBenefit3": "Місячна підписка — без зобов’язань",
     "designPackTitle": "Aipify Design Pack",
     "designPackDescription": "Розблокуйте преміум-теми для одного сайту. Разовий платіж. Потрібен активний Buddy Web.",
     "designPackBenefit1": "Усі поточні та майбутні преміум-теми для ліцензованого сайту",
     "designPackBenefit2": "Разовий платіж — без повторюваної підписки",
     "designPackBenefit3": "Стандартні теми залишаються в Buddy Web без додаткової плати",
     "oneTime": "Одноразово",
-    "perWebsite": "На сайт"
+    "perWebsite": "На сайт",
+    "kompisWebBenefit1": "Відповідає відвідувачам за схваленим вмістом сайту",
+    "kompisWebBenefit2": "Працює там, де клієнти вже переглядають сайт",
+    "kompisWebBenefit3": "Стандартні теми включені з Buddy Web",
+    "kompisBedriftBenefit1": "Внутрішні знання для команди компанії",
+    "kompisBedriftBenefit2": "Керовані робочі процеси для щоденних запитань",
+    "kompisBedriftBenefit3": "Полегшує пошук процедур компанії"
   }
 }

@@ -162,9 +162,10 @@ assert.match(page, /AppLayoutClasses\.pageWidth/);
 assert.match(modelSource, /checkoutEnabled: false/);
 assert.match(view, /AppProductStoreCard/);
 assert.match(view, /AppProductInfoModal/);
-assert.match(view, /md:grid-cols-2 xl:grid-cols-3/);
+assert.match(view, /min-\[1200px\]:grid-cols-4/);
 assert.match(view, /CatalogPurchaseModal/);
-assert.match(card, /aspect-video/);
+assert.match(card, /data-product-store-card="global-v1"/);
+assert.doesNotMatch(card, /aspect-video/);
 assert.match(card, /APP_STORE_BRAND_LOGO_SRC/);
 assert.match(card, /taxExclusive/);
 assert.match(card, /manageProduct/);
@@ -172,9 +173,10 @@ assert.match(card, /purchaseClosed/);
 assert.doesNotMatch(view, /AppWorkspaceHero/);
 assert.doesNotMatch(view, /appSoftwareDetailHref/);
 assert.doesNotMatch(enCatalog.salesPartnerDescription + noCatalog.salesPartnerDescription, /Sell Aipify|Selg Aipify/i);
-assert.equal(noCatalog.salesPartnerDescription, "Bygg ditt eget selgernettverk.");
+assert.match(noCatalog.salesPartnerDescription, /selgernettverk/);
 assert.equal(typeof noCatalog.productInfo, "string");
 assert.equal(typeof noCatalog.salesPartnerBenefit1, "string");
+assert.equal(noCatalog.salesPartnerBenefit1, "10 aktive selgere");
 assert.ok(noCatalog.salesPartnerBenefit1.length > 2);
 
 const lifetimeCatalog = buildCustomerCatalog({
