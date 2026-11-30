@@ -1,7 +1,9 @@
 AIPIFY_AGENT_2_DESIGN_PACK_OPERATIONAL_COMPLETION — RESULT
 
-Status: CODE_READY · INTEGRATION_READY partial · not LIVE (this PR) · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
+Status: CODE_READY · INTEGRATION_READY partial · PR OPEN #711 · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
 Agent 2 | 2026-11-30
+PR: https://github.com/aipify-project/aipify-platform/pull/711
+HEAD: 968d452e4
 Branch: agent/design-pack-operational-completion
 Worktree: aipify-app-design-pack-operational-20261130
 Baseline origin/main tip: 2f70054b2 (includes #707 ef675a6d6 + #702)
