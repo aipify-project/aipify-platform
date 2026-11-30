@@ -1,0 +1,95 @@
+AIPIFY_AGENT_4_MERCHANT_STAGING_PREFLIGHT_AND_MARKETING_E2E_V5_RESULT
+Agent 4 | 2026-11-30 | helpers=0 | COMPLETE=false
+PREPARE ONLY — this header supersedes historical YES language in appended V3/V4/addendum.
+No SQL apply · no flag flip · no fixture writes · no Stripe/email/Production mutations.
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- Repo: aipify-project/aipify-platform · worktree isolated · branch agent4/merchant-staging-preflight-v5-20261130
+- #745 squash 89f67adf1 in main ancestry: YES
+- Production aliases (this turn):
+  - READY tip still on 89f67adf1 (#745) for both projects while #746 BUILDING
+    app.aipify.ai ← dpl_4je9dw4s3s1utu8DcpAxh6kENios
+    aipify.ai ← dpl_EQaxGndmoVSs1eURzJeyBdwYPscM
+  - When #746 READY, aliases will be descendants still including 89f67adf1
+- #748 docs evidence: OPEN (Preview pending) — not required for CODE_LIVE of #745
+- V4 YES hashes resealed: UNCHANGED (see YES_PACK)
+- Staging/Production ledger: merchant + shared_marketing tables/RPCs ABSENT; branding foundation PRESENT;
+  dual-membership body NOT installed; Staging branding_writes_enabled=false / Production=true
+
+────────────────────────────────────────
+COMPACT 7-STEP APPROVAL (see YES_PACK for full)
+────────────────────────────────────────
+Y1 YES_V5_STAGING_Y1_BRANDING_DUAL_MEMBERSHIP · 30133000 · 1f2681f4… · auedugihkduoaikfusqe
+Y2 YES_V5_STAGING_Y2_MERCHANT_OPERATIONAL_SCHEMA · 30150000 · 430b942f… · auedugihkduoaikfusqe
+Y3 YES_V5_STAGING_Y3_MERCHANT_WRITER_RPCS · 30200000 · a43c69db… · auedugihkduoaikfusqe
+Y4 YES_V5_STAGING_Y4_RECRUITMENT_DRAFT_FLAG · RECRUITMENT_LANDING_WRITES_ACTIVATED Staging
+Y5 YES_V5_STAGING_Y5_RECRUITMENT_PUBLISH_FLAG · RECRUITMENT_LANDING_PUBLISH_ACTIVATED Staging
+Y6 YES_V5_STAGING_Y6_COMMISSION_RULE_FLAG · MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED Staging
+Y7 YES_V5_STAGING_Y7_SHARED_MARKETING_SCHEMA · 30210000 · edd25e30… · auedugihkduoaikfusqe
+Already installed among Y1–Y7: NONE
+
+────────────────────────────────────────
+REQUIREMENT → EVIDENCE
+────────────────────────────────────────
+#740 / PL-SP01–05
+  Status: CODE_LIVE (prior) · owner visual OPEN · not re-done
+
+#745 merchant writers + shared marketing registry
+  Status: CODE_LIVE · flags false · SQL candidates not applied
+
+V5 publish route
+  /api/app/sales-partner/recruitment/publish — fail-closed until Y4+Y5
+  Status: CODE_READY (this PR)
+
+V5 packages API
+  GET/POST /api/shared-marketing/packages — empty/403 fail-closed
+  Status: CODE_READY
+
+Channel-ready + E01–E10 matrix
+  lib/shared-marketing/e2e-matrix.ts + test
+  Status: CODE_CONTRACT · E2E mutations blocked_needs_yes
+
+Agent 2 handoff V5
+  docs/platform/AIPIFY_AGENT_4_TO_AGENT_2_SHARED_MARKETING_UI_HANDOFF_V5.text
+  Routes/DTO/errors/capabilities/locale/storage — Status: DOCUMENTED
+
+APP-B01–B20 / E01–E10
+  Matrix in e2e-matrix + handoff; UI Agent 2; Core Agent 4
+  Status: PARTIAL — contracts ready; Core schema/flags blocked on YES
+
+M01–M07 merchant journey
+  Status: CODE_LIVE gates + SQL candidates · OPERATIONAL=no · E2E_BLOCKED
+
+G1–G4 / Growth Partners master
+  Status: OPEN / master source historically missing; P1 sellers LIVE only
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+npx tsx lib/shared-marketing/e2e-matrix.test.ts
+npx tsx lib/shared-marketing/channel-formats.test.ts
+npx tsx lib/sales-partner-commercial-product/operational-isolation.contract.test.ts
+
+────────────────────────────────────────
+DEPLOY / PR
+────────────────────────────────────────
+(filled after merge)
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+CODE_READY: yes (V5 ordinary code)
+CODE_LIVE: #745 yes · V5 pending this PR
+INTEGRATION_READY: no
+OPERATIONAL: no
+E2E_VERIFIED: no
+VISUAL_QA_BLOCKED: yes
+COMPLETE: false
+
+NEXT EXECUTABLE STEP
+1) Merge V5 ordinary code when Preview green → verify Production ancestry
+2) Owner reply with exact Y1–Y7 tokens for Staging
+3) After YES: apply → postflight → then E03/E02 Staging smoke (still no Production)
+4) Agent 2 consumes V5 handoff; Agent 3 notification consumer
