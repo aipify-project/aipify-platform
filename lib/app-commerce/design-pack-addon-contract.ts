@@ -76,3 +76,17 @@ export function isDesignPackOwnerApprovedAmount(
 export function isDesignPackUiHardcodedPriceLeak(source: string): boolean {
   return /\b249\s*NOK\b/i.test(source) || /\b24900\b/.test(source);
 }
+
+/**
+ * Compatibility alias — owner approved the amount, but Agent 2 must still not hardcode it into UI.
+ * Returns true when the amount matches the approved minor (treat as forbidden hardcode target).
+ */
+export function isDesignPackForbiddenHardcodedPrice(
+  amountMinor: number | null | undefined,
+): boolean {
+  return isDesignPackOwnerApprovedAmount(amountMinor);
+}
+
+/** Compatibility alias for older readers expecting a null proposed amount field. */
+export const proposedAmountMinorNokExVat =
+  DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.approvedAmountMinorNokExVat;

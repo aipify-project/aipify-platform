@@ -48,6 +48,8 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
     adminTestGrant: "YES_DESIGN_PACK_ADMIN_TEST_GRANT",
     financialTest: "YES_DESIGN_PACK_FINANCIAL_TEST",
   },
+  /** Next gated YES after owner price/scope — Stripe bind. */
+  openYesId: "YES_DESIGN_PACK_STRIPE_BIND" as const,
   fulfilledOwnerYesIds: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.openYesFulfilled,
   /** Appearance draft/publish must become per-install before public bind. */
   appearancePersistenceGap: {
