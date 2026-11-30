@@ -27,6 +27,25 @@ export type PlatformDashboardLiveView = {
   todaysSalesGross: LiveCount;
   todaysSalesCurrency: string | null;
   todaysNewCustomers: LiveCount;
+  rolling24hSalesCount: LiveCount;
+  rolling24hSalesGross: LiveCount;
+  rolling24hSalesCurrency: string | null;
+  rolling24hNewCustomers: LiveCount;
+  rolling24hWindowStart: string | null;
+  rolling24hWindowEnd: string | null;
+  dayStart: string | null;
+  dayEnd: string | null;
+  salesRefreshedAt: string | null;
+  recentSales: Array<{
+    providerEventId: string;
+    organizationId: string | null;
+    amountMajor: number | null;
+    currency: string | null;
+    paidAt: string;
+    productKey: string | null;
+    paymentStatus: string;
+    provider: string;
+  }>;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -93,6 +112,8 @@ export function toPlatformDashboardLiveView(raw: unknown): PlatformDashboardLive
   const organizationsAttention = readNonNegativeCount(row.organizations_requiring_attention);
   const support = readSupportInbox(row);
   const daily = asRecord(row.daily_commerce) ?? {};
+  const rolling = asRecord(daily.rolling_24h) ?? {};
+  const recentSales = readRecentSales(daily.recent_sales);
 
   return {
     checkedAt: readCheckedAt(row.checked_at),
@@ -113,7 +134,55 @@ export function toPlatformDashboardLiveView(raw: unknown): PlatformDashboardLive
     todaysSalesCurrency:
       typeof daily.todays_sales_currency === "string" ? daily.todays_sales_currency : null,
     todaysNewCustomers: readLiveCountObject(daily.todays_new_customers),
+    rolling24hSalesCount: readLiveCountObject(rolling.sales_count),
+    rolling24hSalesGross: readLiveCountObject(rolling.sales_gross),
+    rolling24hSalesCurrency:
+      typeof rolling.sales_currency === "string" ? rolling.sales_currency : null,
+    rolling24hNewCustomers: readLiveCountObject(rolling.new_customers),
+    rolling24hWindowStart:
+      typeof rolling.window_start === "string" ? rolling.window_start : null,
+    rolling24hWindowEnd: typeof rolling.window_end === "string" ? rolling.window_end : null,
+    dayStart: typeof daily.day_start === "string" ? daily.day_start : null,
+    dayEnd: typeof daily.day_end === "string" ? daily.day_end : null,
+    salesRefreshedAt:
+      typeof daily.refreshed_at === "string"
+        ? daily.refreshed_at
+        : readCheckedAt(row.checked_at),
+    recentSales,
   };
+}
+
+function readRecentSales(value: unknown): PlatformDashboardLiveView["recentSales"] {
+  if (!Array.isArray(value)) return [];
+  const out: PlatformDashboardLiveView["recentSales"] = [];
+  for (const item of value) {
+    const row = asRecord(item);
+    if (!row) continue;
+    const providerEventId =
+      typeof row.provider_event_id === "string" ? row.provider_event_id.trim() : "";
+    const paidAt = typeof row.paid_at === "string" ? row.paid_at.trim() : "";
+    if (!providerEventId.startsWith("evt_") || !paidAt || Number.isNaN(Date.parse(paidAt))) {
+      continue;
+    }
+    out.push({
+      providerEventId,
+      organizationId: typeof row.organization_id === "string" ? row.organization_id : null,
+      amountMajor:
+        typeof row.amount_major === "number" && Number.isFinite(row.amount_major)
+          ? row.amount_major
+          : null,
+      currency: typeof row.currency === "string" ? row.currency : null,
+      paidAt,
+      productKey: typeof row.product_key === "string" ? row.product_key : null,
+      paymentStatus:
+        typeof row.payment_status === "string" && row.payment_status.trim()
+          ? row.payment_status
+          : "paid",
+      provider:
+        typeof row.provider === "string" && row.provider.trim() ? row.provider : "stripe",
+    });
+  }
+  return out;
 }
 
 function readLiveCountObject(value: unknown): LiveCount {

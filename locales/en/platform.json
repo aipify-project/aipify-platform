@@ -101,8 +101,21 @@
       "todaysNewCustomers": "New customers today",
       "defTodaysSales": "Confirmed successful payments today (gross)",
       "defTodaysNewCustomers": "New unique customer organizations today",
-      "openTodaysSales": "Open finance overview",
-      "openTodaysNewCustomers": "Open customer list"
+      "openTodaysSales": "Open sales",
+      "openTodaysNewCustomers": "Open customer list",
+      "salesRevenueTitle": "Sales and revenue",
+      "salesRevenueSubtitle": "Confirmed paid purchases. Today uses Europe/Oslo midnight; last 24 hours is a rolling window.",
+      "rolling24hSales": "Last 24 hours",
+      "defRolling24hSales": "Unique confirmed payments in the last 24 hours (gross)",
+      "rolling24hNewCustomers": "New customers (24h)",
+      "defRolling24hNewCustomers": "New customer organizations in the last 24 hours",
+      "scopeTodayOslo": "Calendar day Europe/Oslo",
+      "scopeRolling24h": "Rolling 24 hours",
+      "lastSuccessfulRefresh": "Last refreshed",
+      "latestSalesTitle": "Latest sales",
+      "latestSalesEmpty": "No confirmed sales recently.",
+      "openAllSales": "View all sales",
+      "unknownProduct": "Unknown product"
     },
     "foundation": {
       "loading": "Loading…",
@@ -226,7 +239,7 @@
     "dashboard": "Dashboard",
     "support": "Support",
     "modules": "Modules",
-    "billing": "Billing",
+    "billing": "Sales and finance",
     "settings": "Settings"
   },
   "sidebar": {
@@ -352,7 +365,8 @@
     "sellersSettings": "Seller settings",
     "analyticsOverview": "Analytics",
     "publishAndVerify": "Publishing & verification",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Sales"
   },
   "executive": {
     "title": "Executive Center",
@@ -2078,7 +2092,7 @@
       "paymentProviders": "Payment providers",
       "taxRules": "Tax rules (display)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "License purchases",
+      "licensePurchases": "Sales",
       "domainLicenses": "Domain licenses",
       "growthPartnerAttribution": "Sales links and attribution",
       "licenses": "License registry",
@@ -9635,5 +9649,26 @@
     "frozen": "Frozen / out of scope",
     "retry": "Try again",
     "nav": "Product of Aipify"
+  },
+  "billingSales": {
+    "title": "Sales",
+    "subtitle": "Confirmed paid Aipify SaaS purchases. Administrative grants are never counted as sales.",
+    "loading": "Loading sales…",
+    "loadError": "Could not load sales.",
+    "retry": "Try again",
+    "empty": "No confirmed sales match the filters.",
+    "searchPlaceholder": "Search org, product, invoice, or event",
+    "exportCsv": "Export CSV",
+    "paidAt": "Paid",
+    "customer": "Customer",
+    "product": "Product",
+    "reference": "Reference",
+    "amount": "Amount",
+    "status": "Status",
+    "provider": "Provider",
+    "detail": "Detail",
+    "totalMatching": "Matching",
+    "lastRefreshed": "Last refreshed",
+    "unavailable": "Unavailable"
   }
 }

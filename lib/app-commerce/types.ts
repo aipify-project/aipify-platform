@@ -102,7 +102,9 @@ export type CommerceInvoiceReadModel = {
     currency: string | null;
     amount: number | null;
     issuedAt: string | null;
+    /** Authenticated proxy path — never a raw Stripe signed URL. */
     pdfUrl: string | null;
+    documentKind: "pdf" | "hosted" | null;
   }>;
   blocker: string | null;
 };

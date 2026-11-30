@@ -101,8 +101,21 @@
       "todaysNewCustomers": "Nya kunder idag",
       "defTodaysSales": "Bekräftade lyckade betalningar idag (brutto)",
       "defTodaysNewCustomers": "Nya unika kundorganisationer idag",
-      "openTodaysSales": "Öppna ekonomiöversikt",
-      "openTodaysNewCustomers": "Öppna kundlista"
+      "openTodaysSales": "Öppna försäljning",
+      "openTodaysNewCustomers": "Öppna kundlista",
+      "salesRevenueTitle": "Försäljning och intäkter",
+      "salesRevenueSubtitle": "Bekräftade betalda köp. Idag följer Europe/Oslo midnatt; senaste 24 timmarna är rullande.",
+      "rolling24hSales": "Senaste 24 timmarna",
+      "defRolling24hSales": "Unika bekräftade betalningar senaste 24 timmarna (brutto)",
+      "rolling24hNewCustomers": "Nya kunder (24 t)",
+      "defRolling24hNewCustomers": "Nya kundorganisationer senaste 24 timmarna",
+      "scopeTodayOslo": "Kalenderdag Europe/Oslo",
+      "scopeRolling24h": "Rullande 24 timmar",
+      "lastSuccessfulRefresh": "Senast uppdaterad",
+      "latestSalesTitle": "Senaste försäljningar",
+      "latestSalesEmpty": "Inga bekräftade försäljningar nyligen.",
+      "openAllSales": "Visa alla försäljningar",
+      "unknownProduct": "Okänd produkt"
     },
     "foundation": {
       "loading": "Laddar…",
@@ -226,7 +239,7 @@
     "dashboard": "Dashboard",
     "support": "Support",
     "modules": "Moduler",
-    "billing": "Betalning",
+    "billing": "Försäljning och ekonomi",
     "settings": "Inställningar"
   },
   "sidebar": {
@@ -352,7 +365,8 @@
     "sellersSettings": "Säljarinställningar",
     "analyticsOverview": "Analys",
     "publishAndVerify": "Publicering och verifiering",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Försäljning"
   },
   "executive": {
     "title": "Executive Center",
@@ -2078,7 +2092,7 @@
       "paymentProviders": "Betalleverantörer",
       "taxRules": "Skatteregler (visning)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "Licensköp",
+      "licensePurchases": "Försäljning",
       "domainLicenses": "Domänlicenser",
       "growthPartnerAttribution": "Försäljningslänkar och attribution",
       "licenses": "Licensregister",
@@ -9629,5 +9643,26 @@
     "frozen": "Frozen / out of scope",
     "retry": "Try again",
     "nav": "Product of Aipify"
+  },
+  "billingSales": {
+    "title": "Försäljning",
+    "subtitle": "Bekräftade betalda Aipify SaaS-köp. Administrativa tilldelningar räknas inte som försäljning.",
+    "loading": "Laddar försäljning…",
+    "loadError": "Kunde inte ladda försäljning.",
+    "retry": "Försök igen",
+    "empty": "Inga bekräftade försäljningar matchar filtren.",
+    "searchPlaceholder": "Sök org, produkt, faktura eller händelse",
+    "exportCsv": "Exportera CSV",
+    "paidAt": "Betald",
+    "customer": "Kund",
+    "product": "Produkt",
+    "reference": "Referens",
+    "amount": "Belopp",
+    "status": "Status",
+    "provider": "Leverantör",
+    "detail": "Detalj",
+    "totalMatching": "Träffar",
+    "lastRefreshed": "Senast uppdaterad",
+    "unavailable": "Otillgänglig"
   }
 }

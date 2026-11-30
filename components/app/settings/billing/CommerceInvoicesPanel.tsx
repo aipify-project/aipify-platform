@@ -11,6 +11,7 @@ type CommerceInvoiceRow = {
   amount: number | null;
   issuedAt: string | null;
   pdfUrl: string | null;
+  documentKind?: "pdf" | "hosted" | null;
 };
 
 type CommerceInvoicesResponse = {
@@ -165,9 +166,7 @@ export function CommerceInvoicesPanel({ labels, locale }: CommerceInvoicesPanelP
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center rounded-xl bg-[var(--app-primary)] px-4 py-2.5 text-sm font-semibold text-white"
                     >
-                      {invoice.pdfUrl.includes("invoice_pdf") || invoice.pdfUrl.endsWith(".pdf")
-                        ? labels.downloadPdf
-                        : labels.openInvoice}
+                      {invoice.documentKind === "hosted" ? labels.openInvoice : labels.downloadPdf}
                     </a>
                   ) : null}
                 </div>

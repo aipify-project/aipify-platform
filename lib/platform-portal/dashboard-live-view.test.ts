@@ -65,12 +65,38 @@ const withDaily = toPlatformDashboardLiveView({
     todays_sales_gross: { state: "value", value: 998 },
     todays_sales_currency: "NOK",
     todays_new_customers: { state: "value", value: 1 },
+    rolling_24h: {
+      sales_count: { state: "value", value: 3 },
+      sales_gross: { state: "value", value: 1497 },
+      sales_currency: "NOK",
+      new_customers: { state: "value", value: 2 },
+      window_start: "2026-11-28T12:00:00.000Z",
+      window_end: "2026-11-29T12:00:00.000Z",
+    },
+    recent_sales: [
+      {
+        provider_event_id: "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+        organization_id: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+        amount_major: 499,
+        currency: "NOK",
+        paid_at: "2026-11-29T15:31:00.000Z",
+        product_key: "sales_partner",
+        payment_status: "paid",
+        provider: "stripe",
+      },
+    ],
   },
 });
 assert.equal(withDaily.todaysSalesCount.state === "value" && withDaily.todaysSalesCount.value, 2);
 assert.equal(withDaily.todaysSalesGross.state === "value" && withDaily.todaysSalesGross.value, 998);
 assert.equal(withDaily.todaysSalesCurrency, "NOK");
 assert.equal(withDaily.todaysNewCustomers.state === "value" && withDaily.todaysNewCustomers.value, 1);
+assert.equal(
+  withDaily.rolling24hSalesCount.state === "value" && withDaily.rolling24hSalesCount.value,
+  3,
+);
+assert.equal(withDaily.recentSales.length, 1);
+assert.equal(withDaily.recentSales[0]?.providerEventId, "evt_1UhA4zJYPkrdM68VOOjFcV3j");
 
 const missingInbox = toPlatformDashboardLiveView({
   organizations_requiring_attention: 0,

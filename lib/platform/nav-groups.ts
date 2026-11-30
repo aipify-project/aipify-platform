@@ -81,6 +81,7 @@ export const PLATFORM_NAV_GROUPS: PlatformNavGroup[] = [
     defaultExpanded: true,
     items: [
       { id: "payments", labelKey: "platform.nav.payments" },
+      { id: "sales", labelKey: "platform.nav.sales" },
       { id: "invoices", labelKey: "platform.nav.invoices" },
       { id: "subscriptions", labelKey: "platform.nav.subscriptions" },
     ],

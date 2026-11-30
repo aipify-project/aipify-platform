@@ -104,7 +104,7 @@ test("locale parity for dashboard and reorganized labels", () => {
   assert.equal(no.navGroups.dashboard, "Dashboard");
   assert.equal(no.navGroups.support, "Support");
   assert.equal(no.navGroups.modules, "Moduler");
-  assert.equal(no.navGroups.billing, "Betaling");
+  assert.equal(no.navGroups.billing, "Salg og økonomi");
   assert.equal(no.navGroups.settings, "Innstillinger");
   assert.equal(no.nav.overview, "Dashboard");
   assert.equal(no.nav.system, "Systeminnstillinger");

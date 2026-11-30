@@ -474,6 +474,33 @@ async function main() {
   assert.match(invoicesRoute, /listStripeHostedInvoicesForCustomer/);
   assert.match(invoicesRoute, /readStripeCustomerIdForAipifyCustomer/);
 
+  const hosted = buildCommerceInvoiceReadModel({
+    stripeHostedInvoices: [
+      {
+        id: "in_1UhA4YJYPkrdM68V13P7M7DG",
+        number: "ABC-1",
+        status: "paid",
+        currency: "nok",
+        amount_paid: 49900,
+        created: 1732890000,
+        invoice_pdf: "https://files.stripe.com/invoice_pdf/secret",
+        hosted_invoice_url: "https://invoice.stripe.com/i/secret",
+      },
+    ],
+  });
+  assert.equal(hosted.available, true);
+  assert.equal(hosted.invoices[0]?.documentKind, "pdf");
+  assert.match(hosted.invoices[0]?.pdfUrl ?? "", /\/api\/app-commerce\/invoices\/in_1UhA4YJYPkrdM68V13P7M7DG\/document\?kind=pdf/);
+  assert.doesNotMatch(hosted.invoices[0]?.pdfUrl ?? "", /files\.stripe\.com/);
+
+  const documentRoute = readFileSync(
+    join(process.cwd(), "app/api/app-commerce/invoices/[invoiceId]/document/route.ts"),
+    "utf8"
+  );
+  assert.match(documentRoute, /resolveCommerceTenantContext/);
+  assert.match(documentRoute, /listStripeHostedInvoicesForCustomer/);
+  assert.match(documentRoute, /NextResponse\.redirect/);
+
   const loadBundle = readFileSync(
     join(process.cwd(), "lib/core/app-menu-capability/load-bundle.ts"),
     "utf8"

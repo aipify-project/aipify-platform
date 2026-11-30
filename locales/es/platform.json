@@ -661,7 +661,8 @@
     "sellersAudit": "Exceptions & audit",
     "sellersSettings": "Seller settings",
     "publishAndVerify": "Publicación y verificación",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Ventas"
   },
   "kompisAi": {
     "title": "Buddy AI",
@@ -1054,7 +1055,7 @@
     "dashboard": "Dashboard",
     "support": "Soporte",
     "modules": "Módulos",
-    "billing": "Pagos",
+    "billing": "Ventas y finanzas",
     "settings": "Ajustes"
   },
   "billingCommerceCenter": {
@@ -1107,7 +1108,7 @@
       "paymentProviders": "Proveedores de pago",
       "taxRules": "Reglas fiscales (visualización)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "Compras de licencias",
+      "licensePurchases": "Ventas",
       "domainLicenses": "Licencias de dominio",
       "growthPartnerAttribution": "Enlaces de venta y atribución",
       "licenses": "Registro de licencias",
@@ -1314,8 +1315,21 @@
       "todaysNewCustomers": "Nuevos clientes hoy",
       "defTodaysSales": "Pagos correctos confirmados hoy (bruto)",
       "defTodaysNewCustomers": "Nuevas organizaciones de clientes únicas hoy",
-      "openTodaysSales": "Abrir resumen financiero",
-      "openTodaysNewCustomers": "Abrir lista de clientes"
+      "openTodaysSales": "Abrir ventas",
+      "openTodaysNewCustomers": "Abrir lista de clientes",
+      "salesRevenueTitle": "Ventas e ingresos",
+      "salesRevenueSubtitle": "Compras pagadas confirmadas. Hoy usa medianoche Europe/Oslo; las últimas 24 horas son una ventana móvil.",
+      "rolling24hSales": "Últimas 24 horas",
+      "defRolling24hSales": "Pagos confirmados únicos en las últimas 24 horas (bruto)",
+      "rolling24hNewCustomers": "Nuevos clientes (24 h)",
+      "defRolling24hNewCustomers": "Nuevas organizaciones de clientes en las últimas 24 horas",
+      "scopeTodayOslo": "Día calendario Europe/Oslo",
+      "scopeRolling24h": "Últimas 24 horas (móvil)",
+      "lastSuccessfulRefresh": "Última actualización",
+      "latestSalesTitle": "Últimas ventas",
+      "latestSalesEmpty": "No hay ventas confirmadas recientemente.",
+      "openAllSales": "Ver todas las ventas",
+      "unknownProduct": "Producto desconocido"
     },
     "superRoleAccess": {
       "title": "Roles y accesos",
@@ -3152,5 +3166,26 @@
       "allPriorities": "All priorities",
       "apply": "Apply filters"
     }
+  },
+  "billingSales": {
+    "title": "Ventas",
+    "subtitle": "Compras SaaS de Aipify pagadas y confirmadas. Las concesiones administrativas no son ventas.",
+    "loading": "Cargando ventas…",
+    "loadError": "No se pudieron cargar las ventas.",
+    "retry": "Reintentar",
+    "empty": "No hay ventas confirmadas que coincidan con los filtros.",
+    "searchPlaceholder": "Buscar org, producto, factura o evento",
+    "exportCsv": "Exportar CSV",
+    "paidAt": "Pagado",
+    "customer": "Cliente",
+    "product": "Producto",
+    "reference": "Referencia",
+    "amount": "Importe",
+    "status": "Estado",
+    "provider": "Proveedor",
+    "detail": "Detalle",
+    "totalMatching": "Coincidencias",
+    "lastRefreshed": "Última actualización",
+    "unavailable": "No disponible"
   }
 }

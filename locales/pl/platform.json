@@ -101,8 +101,21 @@
       "todaysNewCustomers": "Nowi klienci dziś",
       "defTodaysSales": "Potwierdzone udane płatności dziś (brutto)",
       "defTodaysNewCustomers": "Nowe unikalne organizacje klientów dziś",
-      "openTodaysSales": "Otwórz przegląd finansów",
-      "openTodaysNewCustomers": "Otwórz listę klientów"
+      "openTodaysSales": "Otwórz sprzedaż",
+      "openTodaysNewCustomers": "Otwórz listę klientów",
+      "salesRevenueTitle": "Sprzedaż i przychody",
+      "salesRevenueSubtitle": "Potwierdzone płatne zakupy. Dziś według północy Europe/Oslo; ostatnie 24 godziny to okno ruchome.",
+      "rolling24hSales": "Ostatnie 24 godziny",
+      "defRolling24hSales": "Unikalne potwierdzone płatności z ostatnich 24 godzin (brutto)",
+      "rolling24hNewCustomers": "Nowi klienci (24 godz.)",
+      "defRolling24hNewCustomers": "Nowe organizacje klientów z ostatnich 24 godzin",
+      "scopeTodayOslo": "Dzień kalendarzowy Europe/Oslo",
+      "scopeRolling24h": "Ruchome 24 godziny",
+      "lastSuccessfulRefresh": "Ostatnio odświeżono",
+      "latestSalesTitle": "Najnowsza sprzedaż",
+      "latestSalesEmpty": "Brak potwierdzonej sprzedaży ostatnio.",
+      "openAllSales": "Zobacz całą sprzedaż",
+      "unknownProduct": "Nieznany produkt"
     },
     "foundation": {
       "loading": "Ładowanie…",
@@ -226,7 +239,7 @@
     "dashboard": "Dashboard",
     "support": "Wsparcie",
     "modules": "Moduły",
-    "billing": "Płatności",
+    "billing": "Sprzedaż i finanse",
     "settings": "Ustawienia"
   },
   "sidebar": {
@@ -352,7 +365,8 @@
     "sellersSettings": "Ustawienia sprzedawców",
     "analyticsOverview": "Analityka",
     "publishAndVerify": "Publikacja i weryfikacja",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Sprzedaż"
   },
   "executive": {
     "title": "Centrum wykonawcze",
@@ -2078,7 +2092,7 @@
       "paymentProviders": "Dostawcy płatności",
       "taxRules": "Reguły podatkowe (wyświetlanie)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "Zakupy licencji",
+      "licensePurchases": "Sprzedaż",
       "domainLicenses": "Licencje domenowe",
       "growthPartnerAttribution": "Linki sprzedażowe i atrybucja",
       "licenses": "Rejestr licencji",
@@ -9629,5 +9643,26 @@
     "frozen": "Frozen / out of scope",
     "retry": "Try again",
     "nav": "Product of Aipify"
+  },
+  "billingSales": {
+    "title": "Sprzedaż",
+    "subtitle": "Potwierdzone płatne zakupy Aipify SaaS. Granty administracyjne nie są sprzedażą.",
+    "loading": "Ładowanie sprzedaży…",
+    "loadError": "Nie udało się załadować sprzedaży.",
+    "retry": "Spróbuj ponownie",
+    "empty": "Brak potwierdzonej sprzedaży dla filtrów.",
+    "searchPlaceholder": "Szukaj org, produkt, faktura lub zdarzenie",
+    "exportCsv": "Eksportuj CSV",
+    "paidAt": "Opłacono",
+    "customer": "Klient",
+    "product": "Produkt",
+    "reference": "Referencja",
+    "amount": "Kwota",
+    "status": "Status",
+    "provider": "Dostawca",
+    "detail": "Szczegóły",
+    "totalMatching": "Dopasowania",
+    "lastRefreshed": "Ostatnio odświeżono",
+    "unavailable": "Niedostępne"
   }
 }

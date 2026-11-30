@@ -101,8 +101,21 @@
       "todaysNewCustomers": "Nye kunder i dag",
       "defTodaysSales": "Bekreftede vellykkede betalinger i dag (brutto)",
       "defTodaysNewCustomers": "Nye unike kundeorganisasjoner i dag",
-      "openTodaysSales": "Åpne økonomioversikt",
-      "openTodaysNewCustomers": "Åpne kundeliste"
+      "openTodaysSales": "Åpne salg",
+      "openTodaysNewCustomers": "Åpne kundeliste",
+      "salesRevenueTitle": "Salg og inntekter",
+      "salesRevenueSubtitle": "Bekreftede betalte kjøp. I dag følger Europe/Oslo midnatt; siste 24 timer er rullerende.",
+      "rolling24hSales": "Siste 24 timer",
+      "defRolling24hSales": "Unike bekreftede betalinger siste 24 timer (brutto)",
+      "rolling24hNewCustomers": "Nye kunder (24 t)",
+      "defRolling24hNewCustomers": "Nye kundeorganisasjoner siste 24 timer",
+      "scopeTodayOslo": "Kalenderdag Europe/Oslo",
+      "scopeRolling24h": "Rullerende 24 timer",
+      "lastSuccessfulRefresh": "Sist oppdatert",
+      "latestSalesTitle": "Siste salg",
+      "latestSalesEmpty": "Ingen bekreftede salg i det siste.",
+      "openAllSales": "Se alle salg",
+      "unknownProduct": "Ukjent produkt"
     },
     "foundation": {
       "loading": "Laster…",
@@ -208,7 +221,7 @@
     "dashboard": "Dashboard",
     "support": "Support",
     "modules": "Moduler",
-    "billing": "Betaling",
+    "billing": "Salg og økonomi",
     "settings": "Innstillinger"
   },
   "search": "Søk etter kunder…",
@@ -333,7 +346,8 @@
     "sellersSettings": "Selgerinnstillinger",
     "analyticsOverview": "Analyse",
     "publishAndVerify": "Publisering og verifisering",
-    "analyticsProductOfAipify": "Product of Aipify"
+    "analyticsProductOfAipify": "Product of Aipify",
+    "sales": "Salg"
   },
   "overview": {
     "title": "Aipify Platform Admin",
@@ -1905,7 +1919,7 @@
       "paymentProviders": "Betalingsleverandører",
       "taxRules": "Skatteregler (visning)",
       "businessPacks": "Business Packs",
-      "licensePurchases": "Lisenskjøp",
+      "licensePurchases": "Salg",
       "domainLicenses": "Domenelisenser",
       "growthPartnerAttribution": "Salgslenker og attribusjon",
       "accountingIntegration": "Regnskapsintegrasjoner",
@@ -9390,5 +9404,26 @@
     "frozen": "Frosset / utenfor scope",
     "retry": "Prøv igjen",
     "nav": "Product of Aipify"
+  },
+  "billingSales": {
+    "title": "Salg",
+    "subtitle": "Bekreftede betalte kjøp for Aipify SaaS. Administrative tildelinger telles ikke som salg.",
+    "loading": "Laster salg…",
+    "loadError": "Kunne ikke laste salg.",
+    "retry": "Prøv igjen",
+    "empty": "Ingen bekreftede salg matcher filtrene.",
+    "searchPlaceholder": "Søk org, produkt, faktura eller hendelse",
+    "exportCsv": "Eksporter CSV",
+    "paidAt": "Betalt",
+    "customer": "Kunde",
+    "product": "Produkt",
+    "reference": "Referanse",
+    "amount": "Beløp",
+    "status": "Status",
+    "provider": "Leverandør",
+    "detail": "Detalj",
+    "totalMatching": "Treff",
+    "lastRefreshed": "Sist oppdatert",
+    "unavailable": "Ikke tilgjengelig"
   }
 }

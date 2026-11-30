@@ -3,6 +3,7 @@ import {
   buildDailyCommerceMetrics,
   europeOsloDayBounds,
   extractCheckoutAmountMajor,
+  rollingElapsedWindowBounds,
   type DailyCommerceMetrics,
   type DailyCommerceOrgRow,
   type DailyCommerceSaleRow,
@@ -11,11 +12,21 @@ import {
 /**
  * Read-only aggregate for Platform dashboard cards.
  * Fail-closed to empty inputs → metrics show zero/unavailable honestly.
+ * Loads enough history to cover calendar "today" (Europe/Oslo), rolling 24h,
+ * and a short recent-sales list. Uses provider paid timestamps when present.
  */
 export async function loadDailyCommerceMetricsForDashboard(
   now: Date = new Date()
 ): Promise<DailyCommerceMetrics> {
-  const bounds = europeOsloDayBounds(now);
+  const day = europeOsloDayBounds(now);
+  const rolling = rollingElapsedWindowBounds(now, 24);
+  // Look-back covers today start, rolling 24h start, and recent sales history.
+  const lookbackStartMs = Math.min(
+    day.start.getTime(),
+    rolling.start.getTime(),
+    now.getTime() - 31 * 24 * 60 * 60 * 1000
+  );
+  const lookbackStartIso = new Date(lookbackStartMs).toISOString();
   const sales: DailyCommerceSaleRow[] = [];
   const newOrgs: DailyCommerceOrgRow[] = [];
 
@@ -25,13 +36,14 @@ export async function loadDailyCommerceMetricsForDashboard(
       .from("payment_events")
       .select("provider, event_type, provider_event_id, status, created_at, raw_payload, customer_id")
       .eq("provider", "stripe")
-      .gte("created_at", bounds.startIso)
-      .lt("created_at", bounds.endIso)
-      .limit(500);
+      .gte("created_at", lookbackStartIso)
+      .lte("created_at", now.toISOString())
+      .order("created_at", { ascending: false })
+      .limit(1000);
 
     for (const row of events ?? []) {
-      const createdAtIso = typeof row.created_at === "string" ? row.created_at : "";
-      if (!createdAtIso) continue;
+      const ingestedAtIso = typeof row.created_at === "string" ? row.created_at : "";
+      if (!ingestedAtIso) continue;
       const status = typeof row.status === "string" ? row.status.trim() : "";
       // Soft-superseded synthetic rows and non-settled statuses are never sales.
       if (status === "superseded_by_canonical_evt") continue;
@@ -49,17 +61,20 @@ export async function loadDailyCommerceMetricsForDashboard(
         organizationId,
         amountMajor: extracted.amountMajor,
         currency: extracted.currency,
-        createdAtIso,
+        createdAtIso: extracted.paidAtIso || ingestedAtIso,
         providerEventId,
+        productKey: extracted.productKey,
+        paymentStatus: "paid",
+        provider: typeof row.provider === "string" ? row.provider : "stripe",
       });
     }
 
     const { data: orgs } = await admin
       .from("organizations")
       .select("id, created_at")
-      .gte("created_at", bounds.startIso)
-      .lt("created_at", bounds.endIso)
-      .limit(500);
+      .gte("created_at", lookbackStartIso)
+      .lte("created_at", now.toISOString())
+      .limit(1000);
 
     for (const row of orgs ?? []) {
       if (typeof row.id !== "string" || typeof row.created_at !== "string") continue;
