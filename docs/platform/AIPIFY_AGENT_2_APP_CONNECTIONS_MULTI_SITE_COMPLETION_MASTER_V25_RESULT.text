@@ -117,8 +117,8 @@ PROTECTED / NOT DONE
 - No customer-specific hardcoding; no silent truncate/revoke
 
 TRACK STATUS
-- Capacity derivation APP: CODE_READY → ship with this PR
-- Connection UX tabs: CODE_READY
+- Capacity derivation APP: LIVE (#699)
+- Connection UX tabs: LIVE (#699)
 - Core synthetic/purchase mint SQL: APPROVAL_READY
 - Pool purchased reconcile → 2/2/0: APPROVAL_READY (commercial rights confirmation)
 - Extra-site purchase/onboarding: INTEGRATION_READY (Agent 1; CTA false)
@@ -126,7 +126,8 @@ TRACK STATUS
 - Product Center persist: INTEGRATION_READY
 - Bedrift/Appearance 0–4: APPROVAL_READY
 - E2E: E2E_BLOCKED
-- LIVE: pending PR merge + both Production READY
+- LIVE: YES (merged + both Production READY)
+- OPERATIONAL: partial (APP truthful; Core pool still purchased=2 until YES B)
 - COMPLETE: blocked on E2E + YES A/B for 2/2/0 commercial truth
 
 CROSS-AGENT
@@ -135,7 +136,12 @@ CROSS-AGENT
 - Agent 4: Growth/Sales Partner untouched
 
 PR / MERGE / DEPLOY
-- PR: (filled after open)
-- Head SHA: (filled after push)
-- Merge SHA: pending
-- Production deploys: pending READY on aipify-platform + aipify-platform-iz5z
+- PR: https://github.com/aipify-project/aipify-platform/pull/699 (MERGED)
+- Head SHA: dc11b7d7c8a6561c14827c08b7c41a94cdbd8f95 (includes main #698 capacity-snapshot reconcile)
+- Feature commits: 82dfa8603 · 8da55d1ac · dc11b7d7c
+- Merge SHA: 5865610945891f9bc74e0cfdbf9f9d6add2b8ea6
+- Production aipify-platform (app.aipify.ai): Vercel success · dashboard id FajEVZcPfeVVKxSfr5E1u7PriQZJ · HTTP 200
+- Production aipify-platform-iz5z (aipify.ai): Vercel success · dashboard id 4dZvQM62o8mu4YzAQuC6CLjJQFWK · HTTP 200
+- LIVE track: CODE merged + both Production READY; COMPLETE still blocked on E2E + YES A/B for 2/2/0 pool truth
+- Zero-helper compliance: YES
+- Helper agents launched: 0
