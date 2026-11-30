@@ -8682,6 +8682,7 @@
       "inserted": "Skabelonen er indsat i svarudkastet.",
       "errorGeneric": "Skabelonen kunne ikke gemmes. Prøv igen.",
       "errorValidation": "Angiv et navn, et emne og en besked på mindst 10 tegn.",
+      "errorLocaleConflict": "Dette sprog har allerede en aktiv skabelon med samme identitet. Arkivér den anden skabelon først, eller behold dette sprog.",
       "categoryLabels": {
         "intake": "Modtagelse",
         "followup": "Opfølgning",

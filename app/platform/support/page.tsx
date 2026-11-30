@@ -186,6 +186,7 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
         "inserted",
         "errorGeneric",
         "errorValidation",
+        "errorLocaleConflict",
         "statusDraft",
         "statusActive",
         "statusArchived",

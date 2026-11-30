@@ -9204,6 +9204,7 @@
       "inserted": "Mallen har infogats i svarsutkastet.",
       "errorGeneric": "Mallen kunde inte sparas. Försök igen.",
       "errorValidation": "Ange ett namn, ett ämne och ett meddelande på minst 10 tecken.",
+      "errorLocaleConflict": "Det här språket har redan en aktiv mall med samma identitet. Arkivera den andra mallen först, eller behåll det här språket.",
       "categoryLabels": {
         "intake": "Mottagande",
         "followup": "Uppföljning",

@@ -545,15 +545,25 @@ export async function mutateSupportTemplateForUser(input: {
     const locale = normalizeSupportTemplateLocale(
       typeof input.body.locale === "string" ? input.body.locale : "no",
     );
+    const previousLocale = normalizeSupportTemplateLocale(
+      typeof input.body.previousLocale === "string" ? input.body.previousLocale : locale,
+    );
     if (!key.ok) return { ok: false, error: `template_key_${key.error}`, status: 400 };
-    if (!locale) return { ok: false, error: "invalid_locale", status: 400 };
+    if (!locale || !previousLocale) return { ok: false, error: "invalid_locale", status: 400 };
 
     if (preferCore && input.rpc) {
       const existing = await tryCoreListTemplates(input.rpc, true);
       if (existing.ok) {
+        const moving = previousLocale !== locale;
         const current = existing.items.find(
-          (t) => t.id === key.value && t.locale === locale,
+          (t) => t.id === key.value && t.locale === previousLocale,
         );
+        const target = existing.items.find(
+          (t) => t.id === key.value && t.locale === locale && t.archived !== true,
+        );
+        if (moving && target && target.id === key.value) {
+          return { ok: false, error: "locale_conflict", status: 409 };
+        }
         const name = typeof input.body.name === "string" ? input.body.name : current?.name;
         const subject =
           typeof input.body.subject === "string" ? input.body.subject : current?.subject;
@@ -596,6 +606,12 @@ export async function mutateSupportTemplateForUser(input: {
         const row = asObject(data);
         if (!row || row.ok !== true) {
           return { ok: false, error: "save_failed", status: 500 };
+        }
+        if (moving) {
+          await input.rpc.rpc("platform_support_archive_template", {
+            p_template_key: key.value,
+            p_locale: previousLocale,
+          });
         }
         return {
           ok: true,

@@ -113,7 +113,9 @@ export default function SupportTemplatesTab({
           text:
             json.error === "name_subject_body_required"
               ? tl.errorValidation
-              : tl.errorGeneric,
+              : json.error === "locale_conflict"
+                ? tl.errorLocaleConflict
+                : tl.errorGeneric,
         });
         return null;
       }
@@ -133,7 +135,12 @@ export default function SupportTemplatesTab({
       return;
     }
     if (mode === "edit" && selected) {
-      const json = await post({ action: "update", id: selected.id, ...form });
+      const json = await post({
+        action: "update",
+        id: selected.id,
+        previousLocale: selected.locale,
+        ...form,
+      });
       if (json) {
         setMode("preview");
         setFlash({ tone: "success", text: tl.saved });
@@ -474,7 +481,6 @@ export default function SupportTemplatesTab({
                   className={inputClass}
                   value={form.locale}
                   onChange={(e) => setForm((f) => ({ ...f, locale: e.target.value }))}
-                  disabled={mode !== "new"}
                 >
                   {Object.entries(tl.localeLabels).map(([code, label]) => (
                     <option key={code} value={code}>

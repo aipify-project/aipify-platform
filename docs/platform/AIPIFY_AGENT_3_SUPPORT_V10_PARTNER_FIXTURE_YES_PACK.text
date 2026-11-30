@@ -1,0 +1,24 @@
+AIPIFY_AGENT_3 — PARTNER SUPPORT INTAKE FIXTURE YES
+PREPARED ONLY — not authorized by V9 residual YES or V10 work order
+env: staging:auedugihkduoaikfusqe
+no new auth users · no Production · no email · no C28E10B3
+
+WHY
+platform_support_intake_partner_create returns forbidden for synthetic A_APP.
+S7e_partner_intake_notify stays FAIL until an authorized partner membership exists
+on an existing synthetic auth user.
+
+MINIMUM AFTER YES
+- Bind one existing @example.com auth user already used as a Staging synthetic actor
+  to the partner intake contract (Growth Partner vs merchant Sales Partner — owner names which)
+- One synthetic partner ticket via platform_support_intake_partner_create
+- Prove operator notify count = active admins and no cross-tenant read
+- Cleanup limited to rows titled v10_e2e partner* / idempotency prefix v10e2e-partner-
+
+OWNER PHRASE
+YES_STAGING_PARTNER_SUPPORT_INTAKE_FIXTURE
+  env=staging:auedugihkduoaikfusqe
+  actor=<existing synthetic auth user id>
+  path=growth_partner|merchant_sales_partner
+  production=forbidden
+  email=forbidden

@@ -9204,6 +9204,7 @@
       "inserted": "Template inserted into the reply draft.",
       "errorGeneric": "The template could not be saved. Please try again.",
       "errorValidation": "Add a name, a subject and a message of at least 10 characters.",
+      "errorLocaleConflict": "That language already has an active template with this identity. Archive the other template first, or keep this language.",
       "categoryLabels": {
         "intake": "Intake",
         "followup": "Follow-up",

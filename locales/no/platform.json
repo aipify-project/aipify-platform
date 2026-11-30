@@ -8937,6 +8937,7 @@
       "inserted": "Malen er satt inn i svarutkastet.",
       "errorGeneric": "Malen kunne ikke lagres. Prøv igjen.",
       "errorValidation": "Legg inn navn, emne og en melding på minst 10 tegn.",
+      "errorLocaleConflict": "Dette språket har allerede en aktiv mal med samme identitet. Arkiver den andre malen først, eller behold dette språket.",
       "categoryLabels": {
         "intake": "Mottak",
         "followup": "Oppfølging",
