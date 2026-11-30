@@ -8741,7 +8741,10 @@
         "designThemeChristmas": "Christmas",
         "designThemeWinterFrost": "Winter Frost",
         "designThemeCelebration": "Celebration",
-        "designStudioBuyDesignPack": "Buy Design Pack"
+        "designStudioBuyDesignPack": "Buy Design Pack",
+        "designStudioViewDesignPack": "View Design Pack",
+        "designStudioExplorePremiumThemes": "Explore premium themes",
+        "appearanceBindNotFixedByPurchase": "Buying Design Pack does not fix a missing public presentation bind or writer activation. Resolve the bind separately."
       },
       "bedrift": {
         "dashboardTitle": "Buddy Business overview",

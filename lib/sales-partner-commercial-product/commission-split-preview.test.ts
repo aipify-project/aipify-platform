@@ -89,7 +89,6 @@ assert.match(tracking, /listStoreTrackingCards/);
 for (const file of [
   "shopify-mark.svg",
   "woocommerce-mark.svg",
-  "wordpress-mark.svg",
   "other-store-mark.svg",
 ]) {
   assert.ok(
@@ -97,5 +96,11 @@ for (const file of [
       .length > 40,
   );
 }
+assert.ok(
+  readFileSync(
+    join(process.cwd(), "public/branding/commerce-integrations/wordpress-mark.png"),
+  ).byteLength > 1000,
+  "official WordPress logotype PNG required",
+);
 
 console.log("commission-split-preview.test.ts: ok");

@@ -28,11 +28,18 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 type ExplorePageProps = {
-  searchParams: Promise<{ category?: string; interval?: string; features?: string }>;
+  searchParams: Promise<{
+    category?: string;
+    interval?: string;
+    features?: string;
+    /** Alias for features — focuses Design Pack / other catalog product info. */
+    product?: string;
+  }>;
 };
 
 export default async function ExploreProductsPage({ searchParams }: ExplorePageProps) {
   const params = await searchParams;
+  const focusedProductId = params.features ?? params.product ?? null;
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "customerCatalog"]);
   const t = createTranslator(dict);
@@ -100,7 +107,7 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
           activeCategory={activeCategory}
           interval={interval}
           showIntervalToggle={showIntervalToggle}
-          expandedProductId={params.features ?? null}
+          expandedProductId={focusedProductId}
           billingUnavailable={catalog.billingUnavailable}
         />
       </div>

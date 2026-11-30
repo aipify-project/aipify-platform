@@ -7461,7 +7461,10 @@
         "designThemeChristmas": "Navidad",
         "designThemeWinterFrost": "Winter Frost",
         "designThemeCelebration": "Celebration",
-        "designStudioBuyDesignPack": "Comprar Design Pack"
+        "designStudioBuyDesignPack": "Comprar Design Pack",
+        "designStudioViewDesignPack": "Ver Design Pack",
+        "designStudioExplorePremiumThemes": "Explorar temas premium",
+        "appearanceBindNotFixedByPurchase": "Comprar Design Pack no corrige un enlace de presentación pública faltante ni la activación del escritor. El enlace debe resolverse por separado."
       },
       "bedrift": {
         "dashboardTitle": "Resumen de Buddy Business",

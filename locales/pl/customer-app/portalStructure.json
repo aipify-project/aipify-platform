@@ -7756,7 +7756,10 @@
         "designThemeChristmas": "Boże Narodzenie",
         "designThemeWinterFrost": "Winter Frost",
         "designThemeCelebration": "Celebration",
-        "designStudioBuyDesignPack": "Kup Design Pack"
+        "designStudioBuyDesignPack": "Kup Design Pack",
+        "designStudioViewDesignPack": "Zobacz Design Pack",
+        "designStudioExplorePremiumThemes": "Przeglądaj motywy premium",
+        "appearanceBindNotFixedByPurchase": "Zakup Design Pack nie naprawia braku powiązania publicznej prezentacji ani aktywacji zapisu. Powiązanie trzeba rozwiązać osobno."
       },
       "bedrift": {
         "dashboardTitle": "Przegląd Buddy Business",

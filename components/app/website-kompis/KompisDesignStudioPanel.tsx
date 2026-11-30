@@ -183,7 +183,10 @@ export function KompisDesignStudioPanel({
           <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-sm text-[var(--app-text)]">
             <p>{labels.entitlementRequired}</p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <DesignPackExploreCta label={labels.learnMore} />
+              <DesignPackExploreCta
+                label={labels.learnMore}
+                kind={purchaseCtaAllowed ? "buy" : "view"}
+              />
               {!purchaseCtaAllowed ? (
                 <span className="text-xs text-[var(--app-text-muted)]">{labels.purchaseBlocked}</span>
               ) : null}

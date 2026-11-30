@@ -8818,7 +8818,10 @@
         "designThemeChristmas": "Jul",
         "designThemeWinterFrost": "Winter Frost",
         "designThemeCelebration": "Celebration",
-        "designStudioBuyDesignPack": "Kjøp Design Pack"
+        "designStudioBuyDesignPack": "Kjøp Design Pack",
+        "designStudioViewDesignPack": "Se Design Pack",
+        "designStudioExplorePremiumThemes": "Utforsk premiumtemaer",
+        "appearanceBindNotFixedByPurchase": "Å kjøpe Design Pack løser ikke manglende offentlig presentasjonsbinding eller writer-aktivering. Bindingen må løses separat."
       },
       "bedrift": {
         "dashboardTitle": "Oversikt for Kompis Bedrift",

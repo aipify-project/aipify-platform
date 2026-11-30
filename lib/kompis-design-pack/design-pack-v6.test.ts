@@ -12,6 +12,7 @@ import {
   canUsePremiumDesignThemes,
   isSeasonalThemeAutoPublishAllowed,
   resolveDesignPackEntitlement,
+  resolveDesignPackExploreCtaKind,
 } from "./index";
 import {
   DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT,
@@ -29,7 +30,8 @@ import { WEBSITE_KOMPIS_APPEARANCE_ACCENT_TOKENS } from "@/lib/website-kompis-ap
 
 assert.equal(DESIGN_PACK_PRODUCT.priceHardcoded, false);
 assert.equal(DESIGN_PACK_PRODUCT.purchaseCtaAllowed, false);
-assert.equal(DESIGN_PACK_PRODUCT.learnMoreHref, "/app/explore");
+assert.equal(DESIGN_PACK_PRODUCT.learnMoreHref, "/app/explore?features=design_pack");
+assert.match(DESIGN_PACK_PRODUCT.learnMoreHref, /features=design_pack/);
 assert.doesNotMatch(DESIGN_PACK_PRODUCT.learnMoreHref, /\/app\/store\?product=/);
 assert.equal(COMMERCIAL_RUNTIME_MASTER.purchaseCtaAllowed, false);
 assert.equal(DESIGN_PACK_PRODUCT.productKey, DESIGN_PACK_PRODUCT_KEY);
@@ -52,6 +54,10 @@ assert.deepEqual(
   }),
   { allowed: false, reason: "stripe_bind_forbidden" },
 );
+
+assert.equal(resolveDesignPackExploreCtaKind(false), "view");
+assert.equal(resolveDesignPackExploreCtaKind(true), "buy");
+assert.equal(resolveDesignPackExploreCtaKind(), "view");
 
 const missingSite = resolveDesignPackEntitlement({
   activeProductKeys: [DESIGN_PACK_PRODUCT_KEY],

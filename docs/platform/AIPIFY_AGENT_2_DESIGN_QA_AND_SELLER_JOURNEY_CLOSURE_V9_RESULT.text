@@ -1,0 +1,92 @@
+AIPIFY_AGENT_2_DESIGN_QA_AND_SELLER_JOURNEY_CLOSURE_V9_RESULT
+Agent 2 | 2026-11-30 | helpers=0 | COMPLETE=NO
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- Repo: aipify-project/aipify-platform
+- Worktree: /Users/veltrix/Development/aipify-app-design-qa-seller-journey-closure-v9-20261130
+- Branch: agent/app-design-qa-seller-journey-closure-v9-20261130
+- Base: origin/main @ f98415b44 (includes #741/#742; V8 merge 214362ee2 ancestry YES)
+- V8 components present: CommissionSplitPreview, MerchantIntegrationCard, commerce-brand-assets, commission-split-preview
+
+────────────────────────────────────────
+REQUIREMENT MATRIX (V9 delta + carry-forward)
+────────────────────────────────────────
+D01 Shared grammar
+  Status: CODE_LIVE (V8) — unchanged
+D02 Tracking/store cards
+  Status: CODE_LIVE (V8) + ASSET_GAP update below
+D03 Commission rules preview
+  Status: CODE_LIVE (V8)
+D04 Product commission preview
+  Status: CODE_LIVE (V8)
+D05 Shared components
+  Status: CODE_LIVE (V8) — no parallel family
+D06 Visual QA vs docs/platform/v8-design-refs/*.png
+  Status: VISUAL_QA_BLOCKED (no authenticated browser session)
+  Owner click path (Preview/LIVE, 1440 / 768 / 390):
+    1) Sign in as merchant owner (Sales Partner licensed)
+    2) /app/sales-partner/settings?tab=tracking — four equal cards; WordPress official logotype; Shopify/Woo temporary fallbacks; Other = purple cart
+    3) /app/sales-partner/settings?tab=commission — two-column + live CommissionSplitPreview
+    4) /app/sales-partner/sales?tab=products — product commission preview
+    5) Compare to docs/platform/v8-design-refs/01–03 PNG; note proportion / logo arena / CTA / graph / currency / mobile
+    6) Design Pack honesty: /app/website-kompis/design-studio → CTA “Se Design Pack” (not Buy) while purchaseCtaAllowed=false → lands /app/explore?features=design_pack
+    7) Appearance bind/writer blocked states: no Buy CTA; honest note that purchase does not fix bind
+
+ASSET_GAP
+  WordPress: OFFICIAL_INSTALLED
+    File: public/branding/commerce-integrations/wordpress-mark.png
+    SHA256: c4971ce6dd8530e26f92d8a886b0b95647c98947375fc0782b8e1331355ad919
+    Source: https://s.w.org/style/images/about/WordPress-logotype-standard.png
+    Terms: https://wordpress.org/about/logos/
+    Aux: wordpress-wmark.png SHA256 b970de611ca9239bca6e2de2cfd966c25309b3a01168fd94deb7fecfe778d269
+  Shopify: TEMPORARY_FALLBACK retained
+    Blocker: shopify.com/brand-assets — express written authorization required
+  WooCommerce: TEMPORARY_FALLBACK retained
+    Blocker: woocommerce.com/trademark-guidelines — logos not permitted without trademark license
+  Other store: Aipify purple cart (unchanged)
+  Docs: public/branding/commerce-integrations/README.md
+
+Design Pack (Agent 1 V6 coord)
+  learnMoreHref → /app/explore?features=design_pack (also accepts ?product=)
+  CTA honesty: resolveDesignPackExploreCtaKind — view until purchaseCtaAllowed; buy only when true
+  Locales en/no/sv/da/pl/uk/es: designStudioViewDesignPack, appearanceBindNotFixedByPurchase
+  Appearance bind/writer failure: purchase CTA removed (purchase ≠ bind fix)
+  purchaseCtaAllowed remains false (Agent 1 / COMMERCIAL_RUNTIME_MASTER)
+  Public Chain: untouched / frozen
+
+SP E2E writers (Agent 4 V3 + Agent 3)
+  Matrix contract: lib/sales-partner-commercial-product/sp-writer-gate-matrix.contract.test.ts
+  All journey writers fail-closed except SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true
+  Staging YES pack (Agent 4, not executed): docs/platform/AIPIFY_AGENT_4_GROWTH_PARTNERS_AND_MERCHANT_OPERATIONAL_CLOSURE_V3_STAGING_YES_PACK.text
+  AUTH_UI_E2E / WRITER_E2E: E2E_BLOCKED
+  Merchant SP ≠ Growth Partners: preserved
+
+PINFO01–03 (#735)
+  Status: CODE_LIVE — retained; no new products
+
+────────────────────────────────────────
+TESTS (local)
+────────────────────────────────────────
+npx --yes tsx lib/kompis-design-pack/design-pack-v6.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/commerce-brand-assets.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/commission-split-preview.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/sp-writer-gate-matrix.contract.test.ts → ok
+
+────────────────────────────────────────
+STATUS FLAGS
+────────────────────────────────────────
+CODE_LIVE: pending merge of https://github.com/aipify-project/aipify-platform/pull/744 (HEAD 82e2359b0)
+VISUAL_QA: BLOCKED
+AUTH_UI_E2E: BLOCKED
+WRITER_E2E: BLOCKED
+COMMERCIAL_ACTIVATION: NO (no Stripe/SQL/grants)
+COMPLETE: NO — journey evidence / owner deferral still required
+
+────────────────────────────────────────
+NEXT
+────────────────────────────────────────
+1) Merge ordinary code when CI + both Preview READY on HEAD
+2) Owner D06 visual compare + optional Staging writer YES (Agent 4 pack)
+3) COMPLETE=YES only after full SP journey evidence or explicit owner deferral

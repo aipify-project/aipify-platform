@@ -1,0 +1,69 @@
+AIPIFY_AGENT_2_DESIGN_QA_AND_SELLER_JOURNEY_CLOSURE_V9_YES
+Agent 2 | 2026-11-30 | helpers=0
+Prepared ONLY — EXECUTED=false unless owner replies YES with exact scope.
+
+────────────────────────────────────────
+ORDINARY CODE (auto-merge eligible when gates green)
+────────────────────────────────────────
+Scope: APP Design Pack CTA honesty, Explore deep-link, ASSET_GAP WordPress official PNG,
+Shopify/Woo temporary fallback documentation, SP writer-gate matrix contract tests.
+No SQL · no Stripe · no Production grants · no public-chain edits · no live store connect.
+
+Files (feature HEAD of this PR):
+- public/branding/commerce-integrations/wordpress-mark.png
+- public/branding/commerce-integrations/wordpress-wmark.png
+- public/branding/commerce-integrations/README.md
+- public/branding/commerce-integrations/shopify-mark.svg (fallback comment)
+- public/branding/commerce-integrations/woocommerce-mark.svg (fallback comment)
+- lib/sales-partner-commercial-product/commerce-brand-assets.ts
+- lib/sales-partner-commercial-product/commerce-brand-assets.test.ts
+- lib/sales-partner-commercial-product/commission-split-preview.test.ts
+- lib/sales-partner-commercial-product/sp-writer-gate-matrix.contract.test.ts
+- lib/kompis-design-pack/product.ts
+- lib/kompis-design-pack/index.ts
+- lib/kompis-design-pack/design-pack-v6.test.ts
+- components/app/website-kompis/DesignPackExploreCta.tsx
+- components/app/website-kompis/KompisDesignStudioPanel.tsx
+- app/app/explore/page.tsx
+- app/app/website-kompis/appearance/page.tsx
+- app/app/website-kompis/design-studio/page.tsx
+- locales/{en,no,sv,da,pl,uk,es}/customer-app/portalStructure.json
+- docs/platform/AIPIFY_AGENT_2_DESIGN_QA_AND_SELLER_JOURNEY_CLOSURE_V9_RESULT.text
+- docs/platform/AIPIFY_AGENT_2_DESIGN_QA_AND_SELLER_JOURNEY_CLOSURE_V9_YES.text
+
+Hashes (assets):
+- wordpress-mark.png SHA256 c4971ce6dd8530e26f92d8a886b0b95647c98947375fc0782b8e1331355ad919
+- wordpress-wmark.png SHA256 b970de611ca9239bca6e2de2cfd966c25309b3a01168fd94deb7fecfe778d269
+
+Environment: APP Preview/Production ordinary deploy only.
+Test scope: design-pack-v6 + commerce-brand-assets + commission-split-preview + sp-writer-gate-matrix.
+
+────────────────────────────────────────
+SEPARATE OWNER YES (not this PR)
+────────────────────────────────────────
+Y-SP-WRITERS Staging — use Agent 4 pack:
+  docs/platform/AIPIFY_AGENT_4_GROWTH_PARTNERS_AND_MERCHANT_OPERATIONAL_CLOSURE_V3_STAGING_YES_PACK.text
+  target=auedugihkduoaikfusqe · production=NO
+
+Y-SHOPIFY-BRAND — written authorization to use official Shopify brand kit in APP UI
+Y-WOO-BRAND — Automattic trademark license for Woo logos in APP UI
+Y-DESIGN-PACK-CHECKOUT — Agent 1 YES_DESIGN_PACK_STRIPE_BIND + YES_DESIGN_PACK_CHECKOUT_LIVE
+Y-VISUAL — owner D06 acceptance after authenticated compare (not a code YES)
+
+────────────────────────────────────────
+OWNER REPLY TEMPLATES
+────────────────────────────────────────
+YES ordinary V9 code merge:
+  pack = AIPIFY_AGENT_2_DESIGN_QA_AND_SELLER_JOURNEY_CLOSURE_V9_YES
+  scope = ordinary_code_only
+  sql = NO · stripe = NO · grants = NO
+
+YES Staging merchant writers:
+  pack = AIPIFY_AGENT_4_GROWTH_PARTNERS_AND_MERCHANT_OPERATIONAL_CLOSURE_V3_STAGING_YES_PACK
+  (separate document)
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+Prepared. EXECUTED=false for protected actions.
+COMPLETE remains NO until journey evidence or owner deferral.

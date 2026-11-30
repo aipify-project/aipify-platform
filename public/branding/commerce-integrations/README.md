@@ -1,19 +1,28 @@
 # Commerce integration brand assets (Sales Partner Tracking)
 
-Local, non-hotlinked presentation marks for APP Settings → Tracking and store.
+Local, non-hotlinked marks for APP Settings → Tracking and store.
+Equal logo arena via `object-fit: contain` in `MerchantIntegrationCard` (≈220×56).
 
-| File | Brand | Notes |
-|------|-------|--------|
-| `shopify-mark.svg` | Shopify | Green bag mark + wordmark layout for card header |
-| `woocommerce-mark.svg` | WooCommerce | Purple wordmark layout for card header |
-| `wordpress-mark.svg` | WordPress | Blue W mark + WORDPRESS wordmark |
-| `other-store-mark.svg` | Generic | Aipify purple cart — not a third-party trademark |
+| File | Brand | Status | Source | Terms |
+|------|-------|--------|--------|-------|
+| `shopify-mark.svg` | Shopify | **TEMPORARY FALLBACK** | Local presentation mark (not official brand kit) | [Shopify brand assets](https://www.shopify.com/brand-assets) + [trademarks](https://www.shopify.com/legal/trademarks): use requires **express written authorization**. Official assets not installed until Aipify holds that authorization. |
+| `woocommerce-mark.svg` | WooCommerce | **TEMPORARY FALLBACK** | Local presentation wordmark (not official brand kit) | [Woo trademark guidelines](https://woocommerce.com/trademark-guidelines/): logos may **not** be used for any purpose without a trademark license. Official assets not installed until licensed. |
+| `wordpress-mark.png` | WordPress | **OFFICIAL** | [wordpress.org/about/logos](https://wordpress.org/about/logos/) → `WordPress-logotype-standard.png` via `https://s.w.org/style/images/about/WordPress-logotype-standard.png` (fetched 2026-11-30; resized locally with `sips -Z 560`) | Use per [WordPress Trademark Policy](https://wordpress.org/about/logos/) — identify WordPress only; do not imply endorsement. |
+| `wordpress-wmark.png` | WordPress W Mark | **OFFICIAL** (auxiliary) | Same logos page → `WordPress-logotype-wmark.png` | Same trademark policy. |
+| `other-store-mark.svg` | Other store | Aipify purple cart | Local Aipify icon — not a third-party trademark | Aipify internal |
 
-**Rules**
+**Legacy:** `wordpress-mark.svg` remains as unused presentation fallback; runtime points at `wordpress-mark.png`.
+
+## Rules
+
 - Do not hotlink brand CDNs.
-- Do not crop logos from owner design PNGs (those are visual references only).
-- Prefer replacing Shopify/WooCommerce/WordPress files with assets from each brand’s official press/brand kit when available; keep proportions and object-fit contain.
-- Present only inside Aipify card containers.
+- Do not crop logos from owner design PNGs (visual references only).
+- Do not use Simple Icons or other redrawn marks as “official brand kit”.
+- Present only inside Aipify card containers; WordPress tracking ≠ payment verification.
+- Shopify / WooCommerce: keep temporary fallback until owner supplies authorized brand-kit files or written trademark clearance is documented.
 
-**Asset gap**
-If official brand-kit SVGs are supplied by the owner, drop them into this folder using the same filenames and re-verify card layout at 1440/768/390.
+## ASSET_GAP blockers (exact)
+
+1. **Shopify** — official kit gated on written authorization (`shopify.com/brand-assets`). Cannot ship official SVG/PNG without that clearance.
+2. **WooCommerce** — Automattic guidelines: logos not permitted without trademark license (`woocommerce.com/trademark-guidelines`). Cannot ship official logo without license.
+3. **WordPress** — closed for standard logotype (official PNG installed locally).
