@@ -1308,7 +1308,7 @@
       "contactForAccess": "Kontakt Aipify for adgang",
       "noChange": "Produkterne og adgangen, der gælder for dit arbejdsområde.",
       "limitUnavailable": "Grænse ikke tilgængelig",
-      "plannedCatalogNote": "Pakkerne er planlagte tilbud. Køb er ikke åbnet.",
+      "plannedCatalogNote": "Kun planlagt udkastkatalog. Produktcenter er autoritet for offentliggjort pris, kapacitet og checkout-klarhed. Køb er ikke åbent fra denne liste.",
       "freeName": "Gratis",
       "standardName": "Standard",
       "proName": "Pro",

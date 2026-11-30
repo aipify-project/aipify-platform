@@ -32,6 +32,12 @@ import {
 } from "@/lib/platform-portal/business-language";
 import { buildPlatformCustomerControlPlaneSummary } from "@/lib/core/access-control-plane";
 import type { AccessProductStatus } from "@/lib/core/access-control-plane";
+import {
+  buildCustomerProductTruthBundle,
+  shouldShowWebsiteKompisActivationShortcut,
+  type CustomerProductTruthRow,
+  type ProductTruthStatus,
+} from "@/lib/platform-portal/customer-product-truth";
 import { PlatformPortalAppKompisDeliveryPanel } from "@/components/platform/platform-portal/PlatformPortalAppKompisDeliveryPanel";
 import { CustomerWebsiteRuntimeDeliveryPanel } from "@/components/platform/platform-portal/CustomerWebsiteRuntimeDeliveryPanel";
 import type { CustomerWebsiteRuntimeLabels } from "@/lib/customer-website-runtime/labels";
@@ -160,6 +166,113 @@ function controlPlaneStatusVariant(status: AccessProductStatus): MetricVariant {
   }
 }
 
+function truthStatusLabel(
+  status: ProductTruthStatus,
+  labels: PlatformPortalCustomerDetailLabels,
+): string {
+  return labels.truthStatuses[status] ?? labels.unknownStatus;
+}
+
+function productTruthTitle(
+  row: CustomerProductTruthRow,
+  labels: PlatformPortalCustomerDetailLabels,
+): string {
+  switch (row.productKey) {
+    case "app_license":
+      return labels.truthProductApp;
+    case "website_kompis":
+      return labels.truthProductWebsiteKompis;
+    case "kompis_bedrift":
+      return labels.truthProductBedrift;
+    case "sales_partner":
+      return labels.truthProductSalesPartner;
+    default:
+      return labels.notAvailable;
+  }
+}
+
+function ProductTruthLayersCard({
+  labels,
+  detail,
+  websiteKompis,
+}: {
+  labels: PlatformPortalCustomerDetailLabels;
+  detail: PlatformPortalCustomerDetail;
+  websiteKompis: PlatformPortalWebsiteKompisStatus | null;
+}) {
+  const bundle = buildCustomerProductTruthBundle({ detail, websiteKompis });
+  const rows = [
+    bundle.appLicense,
+    bundle.websiteKompis,
+    bundle.kompisBedrift,
+    bundle.salesPartner,
+  ];
+  const layerEntries: Array<{
+    key: keyof NonNullable<CustomerProductTruthRow["layers"]>;
+    label: string;
+  }> = [
+    { key: "subscription", label: labels.truthLayerAgreement },
+    { key: "entitlement", label: labels.truthLayerEntitlement },
+    { key: "setup", label: labels.truthLayerSetup },
+    { key: "installation", label: labels.truthLayerInstallation },
+    { key: "runtime", label: labels.truthLayerRuntime },
+  ];
+
+  return (
+    <SectionCard title={labels.productTruthLayersTitle} compact>
+      <p className="mb-3 text-xs text-slate-600 dark:text-slate-300">
+        {labels.productTruthLayersNote}
+      </p>
+      <ul className="space-y-3">
+        {rows.map((row) => (
+          <li
+            key={row.productKey}
+            className="rounded-lg border border-slate-200 p-3 dark:border-slate-700"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                {productTruthTitle(row, labels)}
+              </p>
+              <StatusBadge
+                label={truthStatusLabel(row.status, labels)}
+                variant={
+                  row.status === "active" || row.status === "entitled"
+                    ? "success"
+                    : row.status === "ready_for_activation" || row.status === "needs_setup"
+                      ? "warning"
+                      : row.status === "suspended"
+                        ? "danger"
+                        : "muted"
+                }
+              />
+            </div>
+            <dl className="mt-2 flex flex-wrap gap-1.5">
+              {layerEntries.map(({ key, label }) => {
+                const layerStatus = row.layers[key];
+                if (!layerStatus) return null;
+                return (
+                  <div key={`${row.productKey}-${key}`}>
+                    <StatusBadge
+                      label={`${label} · ${truthStatusLabel(layerStatus, labels)}`}
+                      variant="neutral"
+                    />
+                  </div>
+                );
+              })}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        {bundle.activatedServices.available &&
+        bundle.activatedServices.verifiedActiveCount != null
+          ? `${labels.activatedServicesVerified}: ${bundle.activatedServices.verifiedActiveCount}`
+          : labels.activatedServicesUnavailable}
+      </p>
+    </SectionCard>
+  );
+}
+
 function ControlPlaneOverviewCard({
   labels,
   data,
@@ -220,11 +333,6 @@ function ControlPlaneOverviewCard({
               ? "info"
               : "muted"
           }
-        />
-        <MetricCard
-          label={cp.overallStatus}
-          value={statusLabel(summary.overallStatus)}
-          variant={controlPlaneStatusVariant(summary.overallStatus)}
         />
       </dl>
       <div className="mt-3">
@@ -960,21 +1068,29 @@ function InvoiceStatusCards({
     ? `${labels.invoiceKpi.paidSum}: ${formatAmountList(readySummary.paidAmounts, locale, unavailable)}`
     : unavailable;
 
+  if (!readySummary) {
+    return (
+      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" role="status">
+        {labels.invoiceKpi.noInvoices}
+      </p>
+    );
+  }
+
   return (
     <div className="mt-2 grid gap-2 sm:grid-cols-2">
       <MetricCard
         label={labels.invoiceKpi.overdue}
         value={overdueValue}
         detail={overdueDetail}
-        variant={readySummary && readySummary.overdueCount > 0 ? "danger" : "muted"}
-        href={readySummary ? invoiceListHref(customerId, "overdue") : undefined}
+        variant={readySummary.overdueCount > 0 ? "danger" : "muted"}
+        href={invoiceListHref(customerId, "overdue")}
       />
       <MetricCard
         label={labels.invoiceKpi.paid}
         value={paidValue}
         detail={paidDetail}
-        variant={readySummary && readySummary.paidCount > 0 ? "success" : "muted"}
-        href={readySummary ? invoiceListHref(customerId, "paid") : undefined}
+        variant={readySummary.paidCount > 0 ? "success" : "muted"}
+        href={invoiceListHref(customerId, "paid")}
       />
     </div>
   );
@@ -1348,18 +1464,6 @@ export function PlatformPortalCustomerDetailPanel({
                   <p className="text-sm text-slate-500">{labels.notAvailable}</p>
                 )}
               </div>
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                  {labels.customerId}
-                </p>
-                <CopyableValue
-                  value={customer.id}
-                  copyKey="header-customer-id"
-                  copiedKey={copiedKey}
-                  labels={labels}
-                  onCopy={(key, value) => void handleCopy(key, value)}
-                />
-              </div>
             </div>
           </div>
 
@@ -1593,6 +1697,11 @@ export function PlatformPortalCustomerDetailPanel({
           {activeTab === "products" ? (
           <>
           <p className="text-xs text-slate-600 dark:text-slate-300">{labels.productTruthNote}</p>
+          <ProductTruthLayersCard
+            labels={labels}
+            detail={data}
+            websiteKompis={websiteKompis}
+          />
           <SectionCard
             title={labels.sectionLicenses}
             compact
@@ -1960,7 +2069,7 @@ export function PlatformPortalCustomerDetailPanel({
             title={websiteKompisLabels.sectionActivatedServices}
             compact
             headerAction={
-              websiteKompis?.eligible && !websiteKompis.active ? (
+              shouldShowWebsiteKompisActivationShortcut(websiteKompis) ? (
                 <button
                   type="button"
                   onClick={() => setWebsiteKompisOpen(true)}
@@ -2027,6 +2136,13 @@ export function PlatformPortalCustomerDetailPanel({
                     </dd>
                   </div>
                 </dl>
+                {!websiteKompis?.active &&
+                !shouldShowWebsiteKompisActivationShortcut(websiteKompis) &&
+                !(websiteKompis?.license?.eligible) ? (
+                  <p className="mt-3 text-xs text-slate-600 dark:text-slate-300">
+                    {labels.useGrantWorkflow}
+                  </p>
+                ) : null}
                 {!websiteKompis?.active && websiteKompis?.reasons?.length ? (
                   <ul className="mt-3 space-y-1">
                     {websiteKompis.reasons.map((reason) => (
@@ -2085,7 +2201,7 @@ export function PlatformPortalCustomerDetailPanel({
               </dl>
               <div className="mt-3">
                 <Link
-                  href="/platform/support"
+                  href={`/platform/support?customerId=${encodeURIComponent(customer.id)}`}
                   className="inline-flex items-center justify-center rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-medium text-violet-700 transition hover:bg-violet-50 dark:border-violet-800 dark:bg-slate-950 dark:text-violet-300 dark:hover:bg-slate-900"
                 >
                   {labels.viewSupportInbox}
@@ -2203,30 +2319,6 @@ export function PlatformPortalCustomerDetailPanel({
                 ) : (
                   <StatusBadge label={String(usage.openSupportCount)} variant="success" />
                 )}
-              </DetailRow>
-              <DetailRow label={labels.customerId}>
-                <CopyableValue
-                  value={customer.id}
-                  copyKey="status-customer-id"
-                  copiedKey={copiedKey}
-                  labels={labels}
-                  onCopy={(key, value) => void handleCopy(key, value)}
-                />
-              </DetailRow>
-              <DetailRow label={labels.companyId}>
-                <CopyableValue
-                  value={customer.companyId}
-                  copyKey="status-company-id"
-                  copiedKey={copiedKey}
-                  labels={labels}
-                  onCopy={(key, value) => void handleCopy(key, value)}
-                />
-              </DetailRow>
-              <DetailRow label={labels.slug}>
-                <div className="space-y-1">
-                  <p>{customer.slug?.trim() ? customer.slug : labels.notAvailable}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{labels.slugHelp}</p>
-                </div>
               </DetailRow>
               <DetailRow label={labels.lastChecked}>
                 {formatDate(data.metadata.generatedAt, locale, labels.notAvailable)}

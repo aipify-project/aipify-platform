@@ -12,6 +12,10 @@ import {
   type LiveCount,
   type PlatformDashboardLiveView,
 } from "@/lib/platform-portal/dashboard-live-view";
+import {
+  localizeDashboardSalePaymentStatus,
+  localizeDashboardSaleProduct,
+} from "@/lib/platform-portal/dashboard-sale-labels";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import { mapLookupLabel } from "@/lib/platform-portal/business-language";
 import type { PlatformNavGroupConfig } from "@/lib/platform/build-nav";
@@ -576,7 +580,11 @@ export function PlatformPortalDashboardPanel({
                 >
                   <div className="min-w-0 space-y-0.5">
                     <p className="font-medium text-slate-900 dark:text-slate-100">
-                      {sale.productKey?.trim() || labels.unknownProduct}
+                      {localizeDashboardSaleProduct({
+                        productKey: sale.productKey,
+                        labels: labels.saleProducts,
+                        unknownLabel: labels.unknownProduct,
+                      })}
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       {formatPlatformDateTimeShort(sale.paidAt, {
@@ -585,9 +593,13 @@ export function PlatformPortalDashboardPanel({
                         invalidFallback: labels.unavailable,
                       })}
                       {" · "}
-                      {sale.provider}
+                      {labels.saleProviders[sale.provider] ?? labels.unavailable}
                       {" · "}
-                      {sale.paymentStatus}
+                      {localizeDashboardSalePaymentStatus({
+                        paymentStatus: sale.paymentStatus,
+                        labels: labels.salePaymentStatuses,
+                        unknownLabel: labels.unavailable,
+                      })}
                     </p>
                   </div>
                   <p className="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-slate-100">

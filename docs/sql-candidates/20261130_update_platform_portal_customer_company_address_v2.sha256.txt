@@ -1,0 +1,1 @@
+57789046ac19bed6e9cf464c554d4056da69fdb44c6cece42be2b508ff49dcfd  docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql

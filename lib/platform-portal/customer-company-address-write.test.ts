@@ -12,25 +12,33 @@ import {
 const CUSTOMER = "11111111-1111-4111-8111-111111111111";
 
 const SQL_REL =
-  "docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.sql";
+  "docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql";
 const SHA_REL =
-  "docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.sha256.txt";
+  "docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sha256.txt";
+const V1_SUPERSEDED =
+  "docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.SUPERSEDED.text";
 
 {
   const sql = readFileSync(resolve(process.cwd(), SQL_REL), "utf8");
   const sha = createHash("sha256").update(sql).digest("hex");
   const ledger = readFileSync(resolve(process.cwd(), SHA_REL), "utf8").trim();
   assert.match(ledger, new RegExp(`^${sha}\\s+`));
-  assert.match(sql, /NOT APPLIED/i);
+  assert.match(sql, /APPLY_BLOCKED_UNTIL_OWNER_YES/i);
   assert.match(sql, new RegExp(COMPANY_ADDRESS_WRITE_RPC));
   assert.match(sql, /is_platform_admin\(\)/);
   assert.match(sql, /record_platform_admin_audit_event/);
   assert.match(sql, /customer_company_address_update/);
   assert.match(sql, /organization_registration_profiles/);
   assert.match(sql, /payment_profiles/);
-  assert.doesNotMatch(sql, /company_name\s*=/);
+  assert.match(sql, /companies/);
+  assert.match(sql, /company_link_missing/);
+  assert.doesNotMatch(sql, /customers\.name/);
+  assert.doesNotMatch(sql, /c\.name/);
+  assert.doesNotMatch(sql, /update public\.customers[\s\S]*company_name\s*=/);
   assert.doesNotMatch(sql, /organization_number\s*=/);
+  assert.doesNotMatch(sql, /full_name\s*=/);
   assert.doesNotMatch(sql, /update_platform_portal_customer_primary_contact/);
+  assert.match(readFileSync(resolve(process.cwd(), V1_SUPERSEDED), "utf8"), /SUPERSEDED/);
   assert.equal(COMPANY_ADDRESS_WRITE_CORE_LIVE, false);
 }
 

@@ -17,6 +17,10 @@ import {
   primarySuccessReasonCode,
   successStatusVariant,
 } from "@/lib/platform-portal/customer-success";
+import {
+  classifyCustomerSuccessRecord,
+  classifyCustomerSuspension,
+} from "@/lib/platform-portal/customer-success-classification";
 
 type PanelProps = {
   labels: PlatformCustomerSuccessLabels;
@@ -142,6 +146,12 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
   const [licenseFilter, setLicenseFilter] = useState("all");
   const [serviceFilter, setServiceFilter] = useState("all");
   const [countryFilter, setCountryFilter] = useState("all");
+  const [suspensionFilter, setSuspensionFilter] = useState<
+    "all" | "customer_suspended" | "not_suspended" | "unknown"
+  >("all");
+  const [recordClassFilter, setRecordClassFilter] = useState<
+    "all" | "real" | "test" | "internal" | "unclassified"
+  >("all");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -184,6 +194,8 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
       licenseStatus: licenseFilter,
       serviceStatus: serviceFilter,
       countryCode: countryFilter,
+      suspensionCategory: suspensionFilter,
+      recordClass: recordClassFilter,
     });
   }, [
     overview,
@@ -193,6 +205,8 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     licenseFilter,
     serviceFilter,
     countryFilter,
+    suspensionFilter,
+    recordClassFilter,
   ]);
 
   const agreementOptions = useMemo(() => {
@@ -237,7 +251,9 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     agreementFilter !== "all" ||
     licenseFilter !== "all" ||
     serviceFilter !== "all" ||
-    countryFilter !== "all";
+    countryFilter !== "all" ||
+    suspensionFilter !== "all" ||
+    recordClassFilter !== "all";
 
   function resetFilters() {
     setQuery("");
@@ -246,6 +262,8 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
     setLicenseFilter("all");
     setServiceFilter("all");
     setCountryFilter("all");
+    setSuspensionFilter("all");
+    setRecordClassFilter("all");
   }
 
   function renderCustomerRow(customer: PlatformCustomerSuccessCustomer) {
@@ -277,6 +295,24 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
       labels.notAvailable,
     );
     const serviceTitle = labels.wkSetupSignalNote;
+    const recordClass = classifyCustomerSuccessRecord({
+      customerKey: customer.customerKey,
+      companyName: customer.companyName,
+      organizationNumber: customer.organizationNumber,
+      primaryDomain: customer.domains.primaryDomain,
+    });
+    const suspension = classifyCustomerSuspension({
+      lifecycleStatus: customer.lifecycleStatus,
+      agreementStatus: customer.agreement.status,
+      reasonCodes: customer.successReasonCodes,
+    });
+    const verifiedServiceCount =
+      customer.services.websiteKompisStatus === "active"
+        ? Math.max(1, customer.services.activeCount > 0 ? 1 : 0)
+        : customer.services.activeCount > 0 &&
+            customer.services.websiteKompisStatus
+          ? customer.services.activeCount
+          : null;
 
     return (
       <tr
@@ -291,6 +327,11 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
             <div className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
               {customer.customerKey}
               {customer.countryCode ? ` · ${customer.countryCode}` : ""}
+              {" · "}
+              {labels.recordClassLabels[recordClass] ?? recordClass}
+              {suspension === "customer_suspended"
+                ? ` · ${labels.filterSuspensionCustomer}`
+                : ""}
             </div>
           </div>
         </td>
@@ -342,7 +383,11 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
           ) : null}
         </td>
         <td className="px-4 py-3 align-top text-sm text-slate-700 dark:text-slate-200">
-          <div>{formatTemplate(labels.servicesCount, customer.services.activeCount)}</div>
+          <div title={labels.servicesMetricNote}>
+            {verifiedServiceCount == null
+              ? labels.servicesUnavailable
+              : formatTemplate(labels.servicesCount, verifiedServiceCount)}
+          </div>
           <div
             className="text-xs text-slate-500 dark:text-slate-400"
             title={serviceTitle}
@@ -542,6 +587,50 @@ export function PlatformCustomerSuccessOverviewPanel({ labels, locale }: PanelPr
                 </select>
               </label>
             ) : null}
+            <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="sr-only">{labels.filterSuspension}</span>
+              <select
+                value={suspensionFilter}
+                onChange={(event) =>
+                  setSuspensionFilter(
+                    event.target.value as
+                      | "all"
+                      | "customer_suspended"
+                      | "not_suspended"
+                      | "unknown",
+                  )
+                }
+                className="mt-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+              >
+                <option value="all">{labels.filterSuspensionAll}</option>
+                <option value="customer_suspended">{labels.filterSuspensionCustomer}</option>
+                <option value="not_suspended">{labels.filterSuspensionNot}</option>
+                <option value="unknown">{labels.filterSuspensionUnknown}</option>
+              </select>
+            </label>
+            <label className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              <span className="sr-only">{labels.filterRecordClass}</span>
+              <select
+                value={recordClassFilter}
+                onChange={(event) =>
+                  setRecordClassFilter(
+                    event.target.value as
+                      | "all"
+                      | "real"
+                      | "test"
+                      | "internal"
+                      | "unclassified",
+                  )
+                }
+                className="mt-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+              >
+                <option value="all">{labels.filterRecordClassAll}</option>
+                <option value="real">{labels.filterRecordClassReal}</option>
+                <option value="test">{labels.filterRecordClassTest}</option>
+                <option value="internal">{labels.filterRecordClassInternal}</option>
+                <option value="unclassified">{labels.filterRecordClassUnclassified}</option>
+              </select>
+            </label>
           </div>
           {hasActiveFilters ? (
             <button
