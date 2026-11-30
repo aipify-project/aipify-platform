@@ -89,7 +89,7 @@ Owner steps: open /platform/customers Organizations tab (no/locale), customer 36
 DEPLOY / MERGE
 ========================================================================
 - Ordinary code PR: https://github.com/aipify-project/aipify-platform/pull/718
-- Branch HEAD: 1540f89dc7838b92e4a9302dfc5d2b7add0fd892
+- Branch HEAD: 26bac1c0ad0d9237791d1f28b9c17dfa4f6bddd1
 - SQL / financial / channel activation: NOT merged by this RESULT; see YES PACK.
 - Open related: #706 secure V25 SQL (if still open) — do not apply without exact YES.
 - Auto-merge when CI green for ordinary code only; COMPLETE remains false until owner E2E.
