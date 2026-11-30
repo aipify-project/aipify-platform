@@ -81,23 +81,27 @@ npx tsx lib/sales-partner-commercial-product/operational-isolation.contract.test
 ────────────────────────────────────────
 DEPLOY / PR
 ────────────────────────────────────────
-- PR: https://github.com/aipify-project/aipify-platform/pull/745
-- Commit: 742f3dd12
-- Merge / Production aliases: pending CI green
+- PR: https://github.com/aipify-project/aipify-platform/pull/745 MERGED
+- Squash SHA: 89f67adf1
+- Production (verified READY with aliases on merge SHA):
+  - app.aipify.ai → dpl_4je9dw4s3s1utu8DcpAxh6kENios READY · SHA 89f67adf1
+  - aipify.ai → dpl_EQaxGndmoVSs1eURzJeyBdwYPscM READY · SHA 89f67adf1
+- Later main tip may supersede aliases; 89f67adf1 remains in ancestry (#746+)
 
 ────────────────────────────────────────
 STATUS FLAGS
 ────────────────────────────────────────
 CODE_READY: yes (APP wiring + shared marketing registry; flags false)
 INTEGRATION_READY: no
-LIVE: P1 sellers yes · merchant writers no · shared marketing schema no
+LIVE: code LIVE · merchant writer SQL/flags not activated · shared marketing schema not applied
 OPERATIONAL: no
 E2E_VERIFIED: no
+VISUAL_QA_BLOCKED: yes
 COMPLETE: false
 
 NEXT EXECUTABLE STEP
-1) Merge ordinary V4 code when Preview green
-2) Owner exact YES on V4 YES PACK steps 1–7 Staging
-3) Agent 2 builds UI on registry contract
-4) Agent 3 wires publish event consumer (no email from Agent 4)
-5) Follow-up shared marketing publish RPCs + storage after schema YES
+1) Owner exact YES on V4 YES PACK steps 1–7 Staging
+2) Agent 2 builds UI on registry contract
+3) Agent 3 wires publish event consumer (no email from Agent 4)
+4) Follow-up shared marketing publish RPCs + storage after schema YES
+5) Owner Platform visual confirm of #740 sellers remains open
