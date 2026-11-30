@@ -8321,8 +8321,8 @@
       "sectionMessagesBody": "Autorisert kommunikasjon med sertifiserte selgere.",
       "sectionAuditBody": "Unntak og revisjonsspor for beslutninger om selgere.",
       "sectionSettingsBody": "Programregler for selgere, oppgjør og utbetalinger.",
-      "top5Title": "Topp 5 selgere",
-      "top5Subtitle": "Rangert etter tallet du velger – klikk som standard. Velg en selger for å åpne profilen.",
+      "top5Title": "Topp 5 aktive selgere",
+      "top5Subtitle": "Rangert etter verifiserte kvalifiserende salg som standard. Kun aktive godkjente selgere vises — suspenderte og søkere er utelatt. Velg en selger for å åpne profilen.",
       "top5Empty": "Ingen selgere passer til disse filtrene.",
       "top5Unavailable": "Selgerrangeringen kunne ikke lastes.",
       "colRank": "Plassering",
@@ -8330,10 +8330,10 @@
       "colRegistrations": "Registreringer",
       "colSales": "Kvalifiserte salg",
       "openProfile": "Åpne selgerprofil",
-      "searchTitle": "Finn en hvilken som helst selger",
+      "searchTitle": "Søk etter selgere",
       "searchLabel": "Søk etter selgere",
       "searchPlaceholder": "Navn, e-post, land eller referanse",
-      "searchHint": "Søker blant alle selgere, ikke bare topp 5. Velg et treff for å åpne profilen.",
+      "searchHint": "Søker blant selgere i rangeringen. Velg et treff for å åpne profilen.",
       "searchEmpty": "Ingen selgere passer til dette søket.",
       "searchResultsTitle": "Selgere som passer",
       "searchEmailMatch": "E-post",
@@ -8356,7 +8356,7 @@
       "followUpApplications": "Søknader til vurdering",
       "followUpSettlements": "Åpne oppgjør",
       "followUpMessages": "Åpne meldinger",
-      "searchSellers": "Finn selger",
+      "searchSellers": "Søk etter selgere",
       "pageRows": "Rader",
       "previousPage": "Forrige",
       "nextPage": "Neste",
@@ -8472,7 +8472,8 @@
         "revoked": "Tilbakekalt"
       },
       "approveActiveAppCustomerWarning": "Denne kontoen er allerede en aktiv APP-kunde. Bekreft eksplisitt før selgerrettigheter gis — APP-medlemskap alene skal aldri bli partnerrettigheter.",
-      "confirmActiveAppCustomer": "Jeg bekrefter at denne APP-kunden også skal bli godkjent Growth Partner-selger."
+      "confirmActiveAppCustomer": "Jeg bekrefter at denne APP-kunden også skal bli godkjent Growth Partner-selger.",
+      "activityUnknown": "Registrert aktivitet (detaljer ikke kartlagt)"
     },
     "commissions": {
       "title": "Provisjoner",

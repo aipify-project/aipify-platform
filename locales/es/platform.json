@@ -1719,8 +1719,8 @@
       "sectionMessagesBody": "Comunicación autorizada con vendedores certificados.",
       "sectionAuditBody": "Excepciones y registro de auditoría de las decisiones sobre vendedores.",
       "sectionSettingsBody": "Política del programa para vendedores, liquidaciones y pagos.",
-      "top5Title": "Top 5 de vendedores",
-      "top5Subtitle": "Clasificados por la cifra que elijas: clics por defecto. Selecciona un vendedor para abrir el perfil.",
+      "top5Title": "Top 5 vendedores activos",
+      "top5Subtitle": "Clasificados por ventas cualificadas verificadas por defecto. Solo vendedores activos aprobados — suspendidos y solicitantes excluidos. Seleccione un vendedor para abrir el perfil.",
       "top5Empty": "Ningún vendedor coincide con estos filtros.",
       "top5Unavailable": "No se pudo cargar la clasificación de vendedores.",
       "colRank": "Posición",
@@ -1728,10 +1728,10 @@
       "colRegistrations": "Registros",
       "colSales": "Ventas cualificadas",
       "openProfile": "Abrir perfil del vendedor",
-      "searchTitle": "Buscar cualquier vendedor",
+      "searchTitle": "Buscar vendedores",
       "searchLabel": "Buscar vendedores",
       "searchPlaceholder": "Nombre, correo, país o referencia",
-      "searchHint": "Busca entre todos los vendedores, no solo en el top 5. Selecciona un resultado para abrir el perfil.",
+      "searchHint": "Busca entre vendedores del ranking. Seleccione un resultado para abrir el perfil.",
       "searchEmpty": "Ningún vendedor coincide con la búsqueda.",
       "searchResultsTitle": "Vendedores coincidentes",
       "searchEmailMatch": "Correo",
@@ -1754,7 +1754,7 @@
       "followUpApplications": "Solicitudes en revisión",
       "followUpSettlements": "Liquidaciones abiertas",
       "followUpMessages": "Abrir mensajes",
-      "searchSellers": "Buscar vendedor",
+      "searchSellers": "Buscar vendedores",
       "pageRows": "Filas",
       "previousPage": "Anterior",
       "nextPage": "Siguiente",
@@ -1852,7 +1852,8 @@
         "revoked": "Revocado"
       },
       "approveActiveAppCustomerWarning": "Esta cuenta ya es un cliente APP activo. Confirma explícitamente antes de conceder acceso de vendedor: la membresía APP por sí sola nunca debe convertirse en derechos de partner.",
-      "confirmActiveAppCustomer": "Confirmo que este cliente APP también debe convertirse en vendedor Growth Partner aprobado."
+      "confirmActiveAppCustomer": "Confirmo que este cliente APP también debe convertirse en vendedor Growth Partner aprobado.",
+      "activityUnknown": "Actividad registrada (detalles sin asignación)"
     },
     "commissions": {
       "title": "Comisiones de vendedores",

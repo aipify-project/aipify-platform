@@ -10,7 +10,7 @@ const AVATAR_BACKFILL = 12;
 
 /**
  * Platform Admin seller ranking (GET only, read-only).
- * - `GET /api/platform/sellers/ranking` → all sellers, ranked by clicks (default).
+ * - `GET /api/platform/sellers/ranking` → all sellers (UI applies active Top-5 eligibility).
  * - `GET /api/platform/sellers/ranking?email=<fragment>` → partners whose sign-in email matches.
  */
 export async function GET(request: Request) {
@@ -44,7 +44,7 @@ export async function GET(request: Request) {
         // Raw metadata may hold the seller-portal pointer; only admin-safe URLs leave this route.
         avatarUrl: safeAvatarUrl(r.avatarUrl, r.partnerId),
       })),
-      "clicks",
+      "qualifiedSales",
     );
 
     // The ranking loader reads avatars for a bounded set of partners; make sure the leaders have theirs.

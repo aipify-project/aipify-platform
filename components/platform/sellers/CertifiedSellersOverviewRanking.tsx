@@ -7,11 +7,11 @@ import { SellerAvatar } from "@/components/platform/sellers/SellerAvatar";
 import { partnerStatusKind } from "@/lib/certified-sales-partner/platform-sellers-view";
 import {
   availableSellerCountries,
-  availableSellerStatuses,
+  countryFlagEmoji,
   filterSellerRanking,
   parseSellerRanking,
   sortSellerRanking,
-  topSellers,
+  topActiveSellers,
   type SellerRankMetric,
   type SellerRankRow,
 } from "@/lib/certified-sales-partner/seller-ranking";
@@ -32,7 +32,6 @@ type EmailSearchState =
   | { phase: "done"; query: string; matches: Array<{ partnerId: string; email: string }> }
   | { phase: "error"; query: string };
 
-const PARTNER_STATUS_ORDER = ["registered", "under_review", "needs_information", "approved", "rejected", "suspended"];
 const SEARCH_RESULT_LIMIT = 20;
 const EMAIL_SEARCH_MIN = 3;
 
@@ -48,16 +47,15 @@ function formatCountry(code: string | null, locale: string, fallback: string): s
 }
 
 /**
- * Overview: Top 5 sellers ranked by clicks (default) and a search over ALL sellers.
- * Reads `/api/platform/sellers/ranking`; filters only narrow the ranking Core returned — no invented metrics.
+ * Overview: Top 5 *active* sellers (default = verified qualifying sales) + search beside the board.
+ * Reads `/api/platform/sellers/ranking`; filters only narrow Core rows — no invented metrics.
  */
 export function CertifiedSellersOverviewRanking({ locale, labels, onOpenProfile }: Props) {
   const l = labels.text;
   const nf = useMemo(() => new Intl.NumberFormat(toBcp47Locale(locale)), [locale]);
   const [ranking, setRanking] = useState<RankingState>({ phase: "loading" });
-  const [metric, setMetric] = useState<SellerRankMetric>("clicks");
+  const [metric, setMetric] = useState<SellerRankMetric>("qualifiedSales");
   const [country, setCountry] = useState("all");
-  const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
   const [emailSearch, setEmailSearch] = useState<EmailSearchState>({ phase: "idle" });
 
@@ -144,17 +142,16 @@ export function CertifiedSellersOverviewRanking({ locale, labels, onOpenProfile 
         countryLabel,
         emailMatchIds: new Set(emailByPartner.keys()),
       }),
-      "clicks",
+      "qualifiedSales",
     );
   }, [rows, trimmedQuery, countryLabel, emailByPartner]);
 
   const top = useMemo(
-    () => (rows ? topSellers(filterSellerRanking(rows, { country, status }), 5, metric) : []),
-    [rows, country, status, metric],
+    () => (rows ? topActiveSellers(filterSellerRanking(rows, { country }), 5, metric) : []),
+    [rows, country, metric],
   );
 
   const countries = useMemo(() => (rows ? availableSellerCountries(rows) : []), [rows]);
-  const statuses = useMemo(() => (rows ? availableSellerStatuses(rows, PARTNER_STATUS_ORDER) : []), [rows]);
 
   const metricLabel: Record<SellerRankMetric, string> = {
     clicks: l.colClicks,
@@ -177,25 +174,17 @@ export function CertifiedSellersOverviewRanking({ locale, labels, onOpenProfile 
         ) : null}
         {rows ? (
           <>
-            <div className="mb-4 grid gap-3 sm:grid-cols-3">
+            <div className="mb-4 grid gap-3 sm:grid-cols-2">
               <Select label={l.rankSortLabel} value={metric} onChange={(v) => setMetric(v as SellerRankMetric)}>
+                <option value="qualifiedSales">{l.rankSortSales}</option>
                 <option value="clicks">{l.rankSortClicks}</option>
                 <option value="registrations">{l.rankSortRegistrations}</option>
-                <option value="qualifiedSales">{l.rankSortSales}</option>
               </Select>
               <Select label={l.rankFilterCountry} value={country} onChange={setCountry}>
                 <option value="all">{l.rankFilterAllCountries}</option>
                 {countries.map((c) => (
                   <option key={c} value={c}>
                     {formatCountry(c, locale, c)}
-                  </option>
-                ))}
-              </Select>
-              <Select label={l.rankFilterStatus} value={status} onChange={setStatus}>
-                <option value="all">{l.rankFilterAllStatuses}</option>
-                {statuses.map((s) => (
-                  <option key={s} value={s}>
-                    {statusLabel(s)}
                   </option>
                 ))}
               </Select>
@@ -223,6 +212,11 @@ export function CertifiedSellersOverviewRanking({ locale, labels, onOpenProfile 
                           {row.displayName ?? l.partnerUnnamed}
                         </span>
                         <span className="block truncate text-xs text-[color:var(--aipify-text-secondary)]">
+                          {countryFlagEmoji(row.country) ? (
+                            <span aria-hidden="true" className="mr-1">
+                              {countryFlagEmoji(row.country)}
+                            </span>
+                          ) : null}
                           {formatCountry(row.country, locale, l.dateEmpty)}
                         </span>
                       </span>
@@ -291,6 +285,11 @@ export function CertifiedSellersOverviewRanking({ locale, labels, onOpenProfile 
                                 {row.displayName ?? l.partnerUnnamed}
                               </span>
                               <span className="block truncate text-xs text-[color:var(--aipify-text-secondary)]">
+                                {countryFlagEmoji(row.country) ? (
+                                  <span aria-hidden="true" className="mr-1">
+                                    {countryFlagEmoji(row.country)}
+                                  </span>
+                                ) : null}
                                 {formatCountry(row.country, locale, l.dateEmpty)}
                                 {email ? ` · ${l.searchEmailMatch}: ${email}` : ""}
                               </span>

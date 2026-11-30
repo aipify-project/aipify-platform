@@ -8588,8 +8588,8 @@
       "sectionMessagesBody": "Autoryzowana komunikacja z certyfikowanymi sprzedawcami.",
       "sectionAuditBody": "Wyjątki i ślad audytu decyzji dotyczących sprzedawców.",
       "sectionSettingsBody": "Zasady programu dla sprzedawców, rozliczeń i wypłat.",
-      "top5Title": "Top 5 sprzedawców",
-      "top5Subtitle": "Ranking według wybranej wartości – domyślnie kliknięcia. Wybierz sprzedawcę, aby otworzyć profil.",
+      "top5Title": "Top 5 aktywnych sprzedawców",
+      "top5Subtitle": "Domyślnie według zweryfikowanych kwalifikujących sprzedaży. Tylko aktywni zatwierdzeni sprzedawcy — zawieszeni i wnioskodawcy są wykluczeni. Wybierz sprzedawcę, aby otworzyć profil.",
       "top5Empty": "Żaden sprzedawca nie pasuje do tych filtrów.",
       "top5Unavailable": "Nie udało się wczytać rankingu sprzedawców.",
       "colRank": "Miejsce",
@@ -8597,10 +8597,10 @@
       "colRegistrations": "Rejestracje",
       "colSales": "Kwalifikowane sprzedaże",
       "openProfile": "Otwórz profil sprzedawcy",
-      "searchTitle": "Znajdź dowolnego sprzedawcę",
+      "searchTitle": "Szukaj sprzedawców",
       "searchLabel": "Szukaj sprzedawców",
       "searchPlaceholder": "Imię i nazwisko, e-mail, kraj lub numer referencyjny",
-      "searchHint": "Przeszukuje wszystkich sprzedawców, nie tylko top 5. Wybierz wynik, aby otworzyć profil.",
+      "searchHint": "Wyszukuje wśród sprzedawców w rankingu. Wybierz wynik, aby otworzyć profil.",
       "searchEmpty": "Żaden sprzedawca nie pasuje do wyszukiwania.",
       "searchResultsTitle": "Pasujący sprzedawcy",
       "searchEmailMatch": "E-mail",
@@ -8623,7 +8623,7 @@
       "followUpApplications": "Wnioski w trakcie oceny",
       "followUpSettlements": "Otwarte rozliczenia",
       "followUpMessages": "Otwórz wiadomości",
-      "searchSellers": "Znajdź sprzedawcę",
+      "searchSellers": "Szukaj sprzedawców",
       "pageRows": "Wiersze",
       "previousPage": "Poprzednia",
       "nextPage": "Następna",
@@ -8739,7 +8739,8 @@
         "revoked": "Cofnięte"
       },
       "approveActiveAppCustomerWarning": "To konto jest już aktywnym klientem APP. Potwierdź wyraźnie przed przyznaniem dostępu sprzedawcy — samo członkostwo APP nigdy nie daje praw partnera.",
-      "confirmActiveAppCustomer": "Potwierdzam, że ten klient APP powinien także zostać zatwierdzonym sprzedawcą Growth Partner."
+      "confirmActiveAppCustomer": "Potwierdzam, że ten klient APP powinien także zostać zatwierdzonym sprzedawcą Growth Partner.",
+      "activityUnknown": "Zarejestrowana aktywność (szczegóły bez mapowania)"
     },
     "commissions": {
       "title": "Prowizje sprzedawców",

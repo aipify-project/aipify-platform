@@ -8588,8 +8588,8 @@
       "sectionMessagesBody": "Authorised communication with certified sellers.",
       "sectionAuditBody": "Exceptions and the audit trail for seller decisions.",
       "sectionSettingsBody": "Program policy for sellers, settlements and payouts.",
-      "top5Title": "Top 5 sellers",
-      "top5Subtitle": "Ranked by the figure you choose — clicks by default. Select a seller to open the profile.",
+      "top5Title": "Top 5 active sellers",
+      "top5Subtitle": "Ranked by verified qualifying sales by default. Only active approved sellers are listed — suspended and applicants are excluded. Select a seller to open the profile.",
       "top5Empty": "No sellers match these filters.",
       "top5Unavailable": "The seller ranking could not be loaded.",
       "colRank": "Rank",
@@ -8597,10 +8597,10 @@
       "colRegistrations": "Registrations",
       "colSales": "Qualified sales",
       "openProfile": "Open seller profile",
-      "searchTitle": "Find any seller",
+      "searchTitle": "Search sellers",
       "searchLabel": "Search sellers",
       "searchPlaceholder": "Name, email, country or reference",
-      "searchHint": "Searches all sellers, not only the top 5. Select a result to open the profile.",
+      "searchHint": "Searches eligible and explicit statuses in the ranking feed. Select a result to open the profile.",
       "searchEmpty": "No seller matches this search.",
       "searchResultsTitle": "Matching sellers",
       "searchEmailMatch": "Email",
@@ -8623,7 +8623,7 @@
       "followUpApplications": "Applications in review",
       "followUpSettlements": "Open settlements",
       "followUpMessages": "Open messages",
-      "searchSellers": "Find a seller",
+      "searchSellers": "Search sellers",
       "pageRows": "Rows",
       "previousPage": "Previous",
       "nextPage": "Next",
@@ -8739,7 +8739,8 @@
         "revoked": "Revoked"
       },
       "approveActiveAppCustomerWarning": "This account is already an active APP customer. Confirm explicitly before granting seller access — APP membership alone must never become partner rights.",
-      "confirmActiveAppCustomer": "I confirm this APP customer should also become an approved Growth Partner seller."
+      "confirmActiveAppCustomer": "I confirm this APP customer should also become an approved Growth Partner seller.",
+      "activityUnknown": "Recorded activity (details not mapped)"
     },
     "commissions": {
       "title": "Seller commissions",

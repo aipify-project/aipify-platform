@@ -681,6 +681,7 @@ const SELLERS_DRAWER_ERROR_CODES = [
   "email_verification_required",
 ] as const;
 
+/** Prefer live.auditActions (localized) — drawer.activityLabels keys were missing and humanized to English Title Case. */
 const SELLERS_DRAWER_ACTIVITY_KEYS = [
   "partner_application_registered",
   "partner_status_changed",
@@ -688,6 +689,12 @@ const SELLERS_DRAWER_ACTIVITY_KEYS = [
   "csp_set_partner_status",
   "academy_attempt_recorded",
   "certification_awarded",
+  "product_published",
+  "product_updated",
+  "settlement_status_changed",
+  "settlement_paid",
+  "attribution_link_created",
+  "qualified_sale_recorded",
 ] as const;
 
 const SELLERS_DRAWER_PRODUCT_KEYS = ["kompis_web", "unknown"] as const;
@@ -709,7 +716,7 @@ export function buildSellersPartnerDrawerLabels(t: Translator): PartnerDetailsDr
   return {
     ...text,
     activityLabels: Object.fromEntries(
-      SELLERS_DRAWER_ACTIVITY_KEYS.map((key) => [key, t(`platform.sellers.drawer.activityLabels.${key}`)]),
+      SELLERS_DRAWER_ACTIVITY_KEYS.map((key) => [key, t(`platform.sellers.live.auditActions.${key}`)]),
     ),
     productLabels: Object.fromEntries(
       SELLERS_DRAWER_PRODUCT_KEYS.map((key) => [key, t(`platform.sellers.drawer.productLabels.${key}`)]),
