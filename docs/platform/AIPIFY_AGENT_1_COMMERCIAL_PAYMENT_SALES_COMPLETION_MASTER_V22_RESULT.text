@@ -1,0 +1,124 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_SALES_COMPLETION_MASTER_V22_RESULT
+Agent 1 | Commercial Payment Sales Completion
+Date: 2026-11-30
+Repo: aipify-project/aipify-platform
+Branch: feat/commercial-payment-sales-completion-v22
+PR: https://github.com/aipify-project/aipify-platform/pull/693
+Merged: YES
+Merge commit: 0abf5bef0fb67f6e0e4c0dd9ad7bc0820a3ee5a7
+Feature tip: 5d1a1cc7decfff37a5ad17c4164b6c74d438e239
+
+MISSION STATUS: NOT COMPLETE (native Stripe delivery + owner browser E2E still gated)
+Ordinary code: MERGED to main (#693) — Production READY confirmation pending below
+No new charge / refund / payout / admin grant executed in V22.
+
+================================================================================
+TRACK STATUS MATRIX
+================================================================================
+Track A — Stripe native delivery / reconciliation
+  CODE_READY / MERGED (synthetic exclusion + evt_ filter + Payment Providers honesty)
+  Native delivery: PENDING (operator-signed ≠ native)
+  invoice.paid native match: NOT VERIFIED this session
+  Synthetic supersession SQL: PREPARED (YES pack Group B) — not applied
+
+Track B — Customer invoices / receipts
+  APP Fakturaer: MERGED — Stripe hosted + known in_/sub_ fallback (V21) + PDF proxy
+  APP PDF: MERGED — /api/app-commerce/invoices/[id]/document (tenant-bound)
+  Platform Kundefakturaer SaaS: MERGED — /api/platform/billing/saas-invoices + document proxy
+  Lifetime AIP-INV-000001: preserved (manual path untouched)
+  E2E PDF open / cross-tenant deny: E2E_BLOCKED (no owner browser session)
+
+Track C — Platform sales / finance experience
+  Dashboard Salg og inntekter (today Oslo + rolling 24h + latest sales): MERGED
+  Nav Betaling → Salg og økonomi (7 locales): MERGED
+  Entries Økonomioversikt / Salg / Kundefakturaer / Kundeavtaler: MERGED
+  Sales page + search/CSV: MERGED (/platform/billing/sales)
+  MRR/fee/VAT invent: NOT claimed
+
+Track D — Product / checkout
+  Duplicate subscription guard: preserved
+  Embedded checkout: CODE_PREPARED_NOT_LIVE (YES Group F)
+  Agent 2 Product Center: not overwritten
+
+Track E — Lifecycle / Customer Portal
+  Renewal fields: preserved from V21
+  Full lifecycle / portal session: gaps remain — no unauthorized billing mutation
+
+Track F — Admin grant
+  SQL SHA: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+  Not applied; named grant needs separate YES
+
+Track G — Payment Providers
+  Native pending · operator-signed verified honesty: preserved LIVE copy
+  No secret exposure
+
+================================================================================
+ACCEPTANCE MATRIX
+================================================================================
+499 NOK counted once (evt_ only): CODE MERGED — verify LIVE after Production READY
+Native checkout + invoice delivery: PENDING YES Group E
+PDF/receipt APP + Platform: CODE MERGED; E2E_BLOCKED
+Renewal display: CODE MERGED when Stripe bound
+Entitlement: LIVE prior purchase license cbc48f50… — not re-granted
+Dashboard today/24h: CODE MERGED
+Sales filters/export: CODE MERGED
+Admin grant: PREPARED only
+Portal/lifecycle: partial
+No new charge/refund/payout: CONFIRMED none this session
+
+================================================================================
+TESTS (local)
+================================================================================
+daily-commerce-metrics.test.ts — ok
+dashboard-live-view.test.ts — ok
+platform-sales-list.test.ts — ok
+saas-invoices-read.test.ts — ok
+nav-sellers-commercial-structure.test.ts — ok
+nav-master-structure.test.ts — ok
+dashboard-business-language.test.ts — ok
+app-commerce-v1.test.ts — ok
+finance-ia.test.ts — ok
+PR #693 Vercel preview checks: SUCCESS both aipify-platform and aipify-platform-iz5z
+
+================================================================================
+DEPLOY / ALIASES
+================================================================================
+Merge SHA: 0abf5bef0fb67f6e0e4c0dd9ad7bc0820a3ee5a7
+Production Vercel commit statuses: SUCCESS for both projects on merge SHA
+  - aipify-platform (app.aipify.ai): dpl_8bWa1WuNwKrTJLVBw4JShQYXjhXu
+    https://vercel.com/unonight-platform-s-projects/aipify-platform/8bWa1WuNwKrTJLVBw4JShQYXjhXu
+  - aipify-platform-iz5z (aipify.ai): dpl_GEHYzCFj55KzER17Vy1VqoTHNBzx
+    https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/GEHYzCFj55KzER17Vy1VqoTHNBzx
+Aliases: READY per GitHub Vercel status success on merge ancestry.
+
+================================================================================
+SQL CANDIDATE SHAs (verified)
+================================================================================
+payment_events_synthetic_supersede_v21.sql
+  251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+admin_assign_commercial_license_v21.sql
+  81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+
+================================================================================
+KNOWN IDS (read-only; no new mutations)
+================================================================================
+License: cbc48f50-7acf-45ef-af83-68907a194284 starter 10 seats
+Checkout evt: evt_1UhA4zJYPkrdM68VOOjFcV3j
+Invoice: in_1UhA4YJYPkrdM68V13P7M7DG 499 NOK
+Sub: sub_1UhA4wJYPkrdM68Vkqk3ncS5
+Stripe customer: cus_VibHwV33kHddv3
+Webhook destination: we_1UhE4dJYPkrdM68VwTYx8GIB
+Lifetime: AIP-INV-000001 EUR 299 provider=manual — unchanged
+
+================================================================================
+BLOCKERS / NEXT
+================================================================================
+1. Confirm both Production aliases READY on merge ancestry 0abf5bef0
+2. Owner YES Group E native Dashboard resend / invoice event proof
+3. Owner YES Group B synthetic supersession (optional soft status)
+4. Owner browser for E2E_VERIFIED Fakturaer + dashboard KPIs
+5. Admin grant / Embedded remain separate YES
+
+COMPLETE requires native delivery + E2E documents + Platform sales confirmation of 499 NOK once.
+YES pack: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_SALES_COMPLETION_MASTER_V22_YES_PACK.text
+END RESULT.

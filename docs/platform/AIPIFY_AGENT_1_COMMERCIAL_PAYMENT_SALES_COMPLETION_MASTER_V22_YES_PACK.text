@@ -1,0 +1,92 @@
+AIPIFY_AGENT_1_COMMERCIAL_PAYMENT_SALES_COMPLETION_MASTER_V22_YES_PACK
+Date: 2026-11-30
+Branch: feat/commercial-payment-sales-completion-v22
+Ordinary code: PR #693 (merge/deploy when CI green — standing authorization)
+Protected actions below require SEPARATE exact owner YES. This pack is not blanket approval.
+
+================================================================================
+GROUP A — ALREADY APPLIED (DO NOT RE-APPLY)
+================================================================================
+A1. V19 execute / first LIVE Starter purchase + license grant (historical)
+A2. V20 operator-signed webhook delivery (HTTP 200) — NOT native Stripe proof
+A3. V21 #685 invoice/store recovery ordinary code
+Do not re-run A+B SQL or regrant existing starter license cbc48f50-7acf-45ef-af83-68907a194284.
+
+================================================================================
+GROUP B — SYNTHETIC PAYMENT SUPERSESSION (SQL)
+================================================================================
+Token: YES_V22_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+Environment: Production Core project qbcqoixhrvhnuwphefvw
+Candidate path: docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+Full SHA256: 251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+Dependency order: after ordinary V22 deploy; before trusting Platform sales totals as soft-superseded
+Preflight:
+  - Confirm row provider_event_id = 71e683ce-… exists and is not already status superseded_by_canonical_evt
+  - Confirm code path excludes non-evt_ and superseded_by_canonical_evt (already in V21/V22 loaders)
+Bounded change: soft-supersede synthetic UUID payment_events row only; preserve audit; no delete
+Expected: synthetic row excluded from dashboard/sales totals; real evt_1UhA4z… remains once
+Rollback: restore prior status on that row only via compensating SQL (owner-approved)
+Security: platform/service-role apply only; no customer APP write
+
+================================================================================
+GROUP C — ADMIN COMMERCIAL LICENSE GRANT SCHEMA (SQL)
+================================================================================
+Token: YES_V22_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Candidate path: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+Full SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Dependency order: independent of Group B; before any named admin grant
+Preflight: verify function not already live; RLS/grants per candidate body
+Bounded change: install admin assign RPC + grants only — no grant execution
+Expected: RPC available; zero licenses created by apply alone
+Rollback: drop function(s) named in candidate only
+Security: platform admin only; audit required on later grant
+
+================================================================================
+GROUP D — NAMED ADMIN GRANT (FINANCIAL / ENTITLEMENT WRITE)
+================================================================================
+Token: YES_V22_ADMIN_GRANT_NAMED_ORG
+Requires: Group C applied first
+Target: owner must name exact organization_id + product + capacity + reason
+Not authorized by this brief. No blanket platform access. Distinct from paid_subscription.
+Do not revoke paid starter when testing admin grant coexistence.
+
+================================================================================
+GROUP E — NATIVE STRIPE DASHBOARD RESEND / INVOICE EVENT
+================================================================================
+Token: YES_V22_STRIPE_NATIVE_RESEND_EXISTING
+Destination: we_1UhE4dJYPkrdM68VwTYx8GIB → https://app.aipify.ai/api/webhooks/stripe
+Candidate events (exact IDs for owner Dashboard resend when available):
+  - Checkout: evt_1UhA4zJYPkrdM68VOOjFcV3j
+  - Invoice: in_1UhA4YJYPkrdM68V13P7M7DG (find matching invoice.paid / payment_succeeded evt_ via Dashboard)
+Preflight: Production STRIPE_WEBHOOK_SECRET already set by owner — do not rotate/display
+Bounded: resend existing events only; no new charge/refund
+Expected: native delivery recorded distinct from operator-signed; Core idempotent (no double license)
+Limitation: Events API list scan previously did not match invoice; Dashboard resend or invoice-scoped event lookup required
+NOT: locally signed operator resend (already done V20)
+
+================================================================================
+GROUP F — EMBEDDED CHECKOUT LIVE ACTIVATION
+================================================================================
+Token: YES_V22_EMBEDDED_CHECKOUT_ACTIVATE
+Status: CODE_PREPARED_NOT_LIVE (prior). Activate only after lifecycle proof + separate YES.
+No activation from this pack.
+
+================================================================================
+GROUP G — TRANSPORT / EMAIL (Agent 3)
+================================================================================
+Coordinate Agent 3 for product activation/welcome. No new sends without Agent 3 + owner YES.
+Stripe owns payment receipts. Do not duplicate receipt emails from Agent 1.
+
+================================================================================
+OWNER BROWSER STEPS (E2E — session required; mark E2E_BLOCKED if unavailable)
+================================================================================
+1. Platform Dashboard → top section Salg og inntekter shows rolling 24h + today for 499 NOK once
+2. Platform → Salg og økonomi → Salg → find evt_/invoice for 499 NOK
+3. Platform → Kundefakturaer → Stripe SaaS section shows in_1UhA4YJYPkrdM68V13P7M7DG
+4. APP → Administration → Fakturaer → same invoice; PDF via /api/app-commerce/invoices/…/document
+5. Confirm Lifetime AIP-INV-000001 unchanged (manual)
+6. Payment Providers: Native delivery pending until Group E; operator-signed verified
+
+No new purchase, charge, refund, or payout authorized by this pack.
+END YES PACK.
