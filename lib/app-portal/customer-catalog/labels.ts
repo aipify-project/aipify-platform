@@ -20,6 +20,9 @@ export type CustomerCatalogLabels = {
   kompisBedriftDescription: string;
   salesPartnerTitle: string;
   salesPartnerDescription: string;
+  /** Published Sales Partner benefits when Core locale media has none yet. */
+  salesPartnerBenefits: string[];
+  productInfo: string;
   stateActive: string;
   stateLifetime: string;
   stateNotLicensed: string;
@@ -76,6 +79,12 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     kompisBedriftDescription: pick("kompisBedriftDescription"),
     salesPartnerTitle: pick("salesPartnerTitle"),
     salesPartnerDescription: pick("salesPartnerDescription"),
+    salesPartnerBenefits: [
+      pick("salesPartnerBenefit1"),
+      pick("salesPartnerBenefit2"),
+      pick("salesPartnerBenefit3"),
+    ].filter((item) => item && !item.startsWith("customerApp.")),
+    productInfo: pick("productInfo"),
     stateActive: pick("stateActive"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),

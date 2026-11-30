@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Aipify products",
     "title": "Explore Aipify products",
-    "description": "Published products and your current access. Prices appear only when Platform has published them.",
+    "description": "Discover and manage Aipify products for your organization. Open what you already use, or review published options when you are ready.",
     "categoriesLabel": "Product categories",
     "all": "All products",
     "kompis": "Buddy",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Helps website visitors get clear answers from your approved site content.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Internal knowledge and workflows for your company team.",
-    "stateActive": "Licensed",
+    "stateActive": "Licensed · Active",
     "stateNotLicensed": "Not licensed",
     "stateUnknown": "Status unavailable",
     "stateComingLater": "Available for review",
@@ -30,7 +30,7 @@
     "hideFeatures": "Hide features",
     "billingUnavailable": "Billing details could not be read. Product access above is separate from price.",
     "exploreLink": "Explore Aipify products",
-    "startPurchase": "Start purchase",
+    "startPurchase": "Buy",
     "purchasePending": "Opening secure checkout…",
     "purchaseError": "Purchase could not be started. Please try again.",
     "emptyTitle": "No products in this view",
@@ -38,7 +38,7 @@
     "salesGrowth": "Sales & Growth",
     "addons": "Add-ons",
     "requiresProduct": "Requires",
-    "stateLifetime": "Lifetime",
+    "stateLifetime": "Lifetime license",
     "manageProduct": "Manage",
     "taxExclusive": "Excl. VAT",
     "selectPlan": "Choose plan",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Complete purchase",
     "noCommitment": "No fixed-term commitment. Cancel anytime.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Sell Aipify products with your company sales program."
+    "salesPartnerDescription": "Build your own seller network for your website and store.",
+    "productInfo": "Product info",
+    "salesPartnerBenefit1": "Own registration page",
+    "salesPartnerBenefit2": "Sales links and statistics",
+    "salesPartnerBenefit3": "Commission and settlement"
   }
 }

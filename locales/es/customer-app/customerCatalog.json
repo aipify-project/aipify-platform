@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Productos Aipify",
     "title": "Explorar productos Aipify",
-    "description": "Productos publicados y el acceso actual de la empresa. Los precios aparecen solo cuando Platform los ha publicado.",
+    "description": "Descubre y gestiona productos Aipify para tu organización. Abre lo que ya usas o revisa las opciones publicadas cuando estés listo.",
     "categoriesLabel": "Categorías de productos",
     "all": "Todos los productos",
     "kompis": "Buddy",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Ayuda a los visitantes a obtener respuestas claras a partir del contenido aprobado del sitio.",
     "kompisBedriftTitle": "Buddy Business",
     "kompisBedriftDescription": "Conocimiento interno y flujos de trabajo para el equipo de la empresa.",
-    "stateActive": "Con licencia",
+    "stateActive": "Con licencia · Activo",
     "stateNotLicensed": "Sin licencia",
     "stateUnknown": "Estado no disponible",
     "stateComingLater": "Disponible para revisión",
@@ -30,7 +30,7 @@
     "hideFeatures": "Ocultar funciones",
     "billingUnavailable": "No se pudieron leer los datos de facturación. El acceso al producto de arriba es independiente del precio.",
     "exploreLink": "Explorar productos Aipify",
-    "startPurchase": "Iniciar compra",
+    "startPurchase": "Comprar",
     "purchasePending": "Abriendo pago seguro…",
     "purchaseError": "No se pudo iniciar la compra. Inténtalo de nuevo.",
     "emptyTitle": "No hay productos en esta vista",
@@ -38,7 +38,7 @@
     "salesGrowth": "Ventas y crecimiento",
     "addons": "Complementos",
     "requiresProduct": "Requiere",
-    "stateLifetime": "De por vida",
+    "stateLifetime": "Licencia de por vida",
     "manageProduct": "Administrar",
     "taxExclusive": "Sin IVA",
     "selectPlan": "Elegir plan",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Completar compra",
     "noCommitment": "Sin permanencia. Cancela cuando quieras.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Venda productos Aipify con el programa comercial de su empresa."
+    "salesPartnerDescription": "Crea tu propia red de vendedores para tu sitio web y tienda.",
+    "productInfo": "Información del producto",
+    "salesPartnerBenefit1": "Página de registro propia",
+    "salesPartnerBenefit2": "Enlaces de venta y estadísticas",
+    "salesPartnerBenefit3": "Comisión y liquidación"
   }
 }

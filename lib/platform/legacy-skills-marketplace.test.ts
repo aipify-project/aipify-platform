@@ -26,7 +26,7 @@ assert.match(buildNav, /isLegacySkillsMarketplaceNavId/);
 
 assert.equal(
   LEGACY_SKILLS_MARKETPLACE_CANONICAL_LINKS.productCenter,
-  "/platform/product/management",
+  "/platform/sellers/products",
 );
 
 console.log("legacy-skills-marketplace.test.ts: ok", inventory.length);

@@ -2,7 +2,7 @@
   "customerCatalog": {
     "eyebrow": "Aipify-produkter",
     "title": "Utforska Aipify-produkter",
-    "description": "Publicerade produkter och den åtkomst företaget har nu. Priser visas bara när Plattform har publicerat dem.",
+    "description": "Upptäck och hantera Aipify-produkter för din organisation. Öppna det du redan använder, eller granska publicerade alternativ när du är redo.",
     "categoriesLabel": "Produktkategorier",
     "all": "Alla produkter",
     "kompis": "Kompis",
@@ -12,7 +12,7 @@
     "kompisWebDescription": "Svar till besökare, baserat på företagets godkända webbplatsinnehåll.",
     "kompisBedriftTitle": "Kompis Företag",
     "kompisBedriftDescription": "Intern kunskap och arbetsflöden för teamet i företaget.",
-    "stateActive": "Licensierad",
+    "stateActive": "Licensierad · Aktiv",
     "stateNotLicensed": "Inte licensierad",
     "stateUnknown": "Status är inte tillgänglig",
     "stateComingLater": "Tillgänglig för granskning",
@@ -30,7 +30,7 @@
     "hideFeatures": "Dölj funktioner",
     "billingUnavailable": "Fakturauppgifter kunde inte läsas. Produktåtkomsten ovan är skild från pris.",
     "exploreLink": "Utforska Aipify-produkter",
-    "startPurchase": "Start köp",
+    "startPurchase": "Köp",
     "purchasePending": "Öppnar säker betalning…",
     "purchaseError": "Köp kunde inte startas. Försök igen.",
     "emptyTitle": "Inga produkter i den här vyn",
@@ -38,7 +38,7 @@
     "salesGrowth": "Försäljning och tillväxt",
     "addons": "Tilläggspaket",
     "requiresProduct": "Kräver",
-    "stateLifetime": "Livstid",
+    "stateLifetime": "Livstidslicens",
     "manageProduct": "Hantera",
     "taxExclusive": "Exkl. moms",
     "selectPlan": "Välj plan",
@@ -50,6 +50,10 @@
     "purchaseDialogTitle": "Slutför köp",
     "noCommitment": "Ingen bindningstid. Avsluta när du vill.",
     "salesPartnerTitle": "Sales Partner",
-    "salesPartnerDescription": "Sälj Aipify-produkter med företagets säljprogram."
+    "salesPartnerDescription": "Bygg ditt eget säljarnätverk för din webbplats och butik.",
+    "productInfo": "Produktinfo",
+    "salesPartnerBenefit1": "Egen registreringssida",
+    "salesPartnerBenefit2": "Försäljningslänkar och statistik",
+    "salesPartnerBenefit3": "Provision och avräkning"
   }
 }

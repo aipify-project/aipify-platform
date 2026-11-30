@@ -354,7 +354,7 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
   { id: "businessPacks", href: "/platform/business-pack-factory", labelKey: "platform.nav.businessPacks" },
   { id: "moduleRegistry", href: "/platform/modules/registry", labelKey: "platform.nav.moduleRegistry" },
   { id: "appStoreRevenue", href: "/platform/store/revenue", labelKey: "platform.nav.appStoreRevenue" },
-  { id: "productManagement", href: "/platform/product/management", labelKey: "platform.nav.productManagement" },
+  { id: "productManagement", href: "/platform/sellers/products", labelKey: "platform.nav.productManagement" },
   { id: "installationOversight", href: "/platform/installations", labelKey: "platform.nav.installationOversight" },
   { id: "activityLogs", href: "/platform/governance/activity-logs", labelKey: "platform.nav.activityLogs" },
   {
