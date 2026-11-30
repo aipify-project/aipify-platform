@@ -1,0 +1,90 @@
+AIPIFY_AGENT_2_MARKETING_AND_DESIGN_OPERATIONAL_E2E_V11_RESULT
+Agent 2 | 2026-11-30 | helpers=0 | COMPLETE=NO
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- Repo: aipify-project/aipify-platform
+- Worktree: aipify-app-marketing-design-operational-e2e-v11-20261130
+- Branch: agent/app-marketing-design-e2e-v11-20261130
+- Base: origin/main @ 64dd1bb88 (includes #750 CODE_LIVE + #755 RESULT pin)
+- Agent 4 handoff: AIPIFY_AGENT_4_TO_AGENT_2_SHARED_MARKETING_UI_HANDOFF_V5.text
+- SHARED_MARKETING_* writers: false (fail-closed; Agent 4 YES packs EXECUTED=false)
+- RECRUITMENT_LANDING_WRITES_ACTIVATED / MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED: false
+- theme-core-contract-v1.ts: MISSING on main · Agent 1 #752 OPEN draft (not merged)
+- Production ancestry of #750 verified earlier: dpl_FifMVA3x… + dpl_4xoLShA8…
+
+────────────────────────────────────────
+P0 OPERATIONAL MARKETING
+────────────────────────────────────────
+CODE_READY (this PR):
+- Banner library reads GET /api/shared-marketing/packages + registry
+- Customer-language notices (no raw shared_marketing_core_pending in UI)
+- Local dimension validation + image preview (upload still gated)
+- Campaign list from Core packages (empty when none); published shelf reuse
+- Program label business names (tenant / Growth Partners / Aipify owned)
+- Channel stats helpers: unavailable ≠ zero (buildEmptyChannelStats)
+- No fake packages, no parallel writers, no email send
+
+BLOCKED for E01–E08 / WRITER_E2E:
+- Agent 4 schema + SHARED_MARKETING_WRITES/PUBLISH/STORAGE YES
+- Official social brand-kit assets (TEMPORARY_FALLBACK remains)
+
+────────────────────────────────────────
+P0 SELLER JOURNEY
+────────────────────────────────────────
+- Dual overview cards + checklist retained from #750
+- Checklist now polls recruitment / commission-rules / packages / sellers
+  — green check only when Core confirms; unknown stays null (no fake 0/5)
+- Recruitment preview localStorage+TTL+postMessage retained; contract tests pass
+- Seller login URL still /login?next=/app/sales-partner — NOT seller-role proof
+- Store tracking item remains unknown until integration reader confirms
+
+────────────────────────────────────────
+P0 DESIGN STUDIO
+────────────────────────────────────────
+- Chat tiles + dual preview retained
+- THEME_CORE_CONTRACT_ON_MAIN=false probe; honest notice via purchaseBlocked copy
+- No #752 cherry-pick · no new theme registry · public chain untouched
+- Checkout remains closed unless purchaseCtaAllowed
+
+────────────────────────────────────────
+QA
+────────────────────────────────────────
+Unit/contract:
+- recruitment-preview-storage.test.ts
+- shared-marketing-ui.contract.test.ts
+- channel-formats.test.ts
+- packages.contract.test.ts
+
+VISUAL_QA: BLOCKED (SSO)
+AUTH_UI_E2E / WRITER_E2E: BLOCKED
+
+OWNER CLICK PATH (authenticated Preview/LIVE @ merge SHA)
+1) /app/sales-partner — dual cards + checklist honesty
+2) Settings → Recruitment → Full preview new tab
+3) /app/sales-partner/marketing?tab=banners — notice + formats + gated upload
+4) /platform/sellers/materials — Growth Partners banner library
+5) Seller materials center — campaign shelf
+6) /app/website-kompis/design-studio — theme-core gap notice + previews
+7) /app/explore?features=design_pack — product focus
+8) D06 vs docs/platform/v8-design-refs (1440/768/390)
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+CODE_LIVE: pending this PR
+VISUAL_QA: BLOCKED
+AUTH_UI_E2E: BLOCKED
+WRITER_E2E: BLOCKED
+COMPLETE: NO
+
+SHA256
+- RESULT: e6a990ef596a51126869566e60b0c4762007cb2de005c9efa2273806456f809d
+- YES:    60ba0361747baca73268f8a374b910304f1864b018f01ec4a522f8c6f6397422
+
+BLOCKERS
+- Agent 4: Staging/Production YES for marketing writers + merchant writer flags
+- Agent 1: merge theme-core-contract-v1 (#752) without Agent 2 inventing tokens
+- Owner: authenticated visual QA + seller-role E2E
+- Trademark clearance for official social logos

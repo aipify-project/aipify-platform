@@ -16,6 +16,7 @@ import {
   type DesignStudioThemeId,
   type DesignStudioThemePreset,
 } from "@/lib/kompis-design-pack";
+import { THEME_CORE_CONTRACT_ON_MAIN } from "@/lib/kompis-design-pack/theme-core-availability";
 import { appearanceAccentSwatch } from "@/lib/website-kompis-appearance/accent-labels";
 export type DesignStudioPanelLabels = {
   standardSection: string;
@@ -168,6 +169,14 @@ export function KompisDesignStudioPanel({
 
   return (
     <div className="space-y-6">
+      {!THEME_CORE_CONTRACT_ON_MAIN ? (
+        <p
+          className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm text-[var(--app-text-muted)]"
+          role="status"
+        >
+          {labels.purchaseBlocked}
+        </p>
+      ) : null}
       <section className="space-y-3">
         <h2 className="text-sm font-semibold text-[var(--app-text)]">{labels.standardSection}</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">{standard.map(renderTile)}</div>
