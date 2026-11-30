@@ -17,7 +17,7 @@ export const ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED = false as const;
 export const ADMIN_COMMERCIAL_PROVISION_PRODUCTS = [
   "kompis_web",
   "kompis_bedrift",
-  "kompis_design",
+  "design_pack",
   "sales_partner_commercial",
 ] as const;
 
@@ -56,7 +56,12 @@ export type AdminCommercialProvisionPlaneAction =
     }
   | {
       plane: "tenant_modules_or_product_access";
-      rpc: "admin_provision_product_module_access";
+      rpc: "admin_provision_product_entitlement";
+      ready: boolean;
+    }
+  | {
+      plane: "commercial_addon_entitlements";
+      rpc: "admin_provision_product_entitlement";
       ready: boolean;
     }
   | {
@@ -107,11 +112,18 @@ export function resolvePlaneAction(
       ready: false, // until YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE applied
     };
   }
+  if (productKey === "design_pack") {
+    return {
+      plane: "commercial_addon_entitlements",
+      rpc: "admin_provision_product_entitlement",
+      ready: false, // until YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+    };
+  }
   if (productKey === "kompis_web" || productKey === "kompis_bedrift") {
     return {
       plane: "tenant_modules_or_product_access",
-      rpc: "admin_provision_product_module_access",
-      ready: false, // until YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT applied
+      rpc: "admin_provision_product_entitlement",
+      ready: false, // until YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
     };
   }
   return {

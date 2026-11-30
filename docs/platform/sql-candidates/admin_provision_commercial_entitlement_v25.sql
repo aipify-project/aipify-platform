@@ -1,5 +1,11 @@
+-- SUPERSEDED — DO NOT APPLY
+-- Replaced by: admin_provision_commercial_entitlement_v25_secure.sql
+-- Token: YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+-- Reason: Design plane unresolved; module-flag-only grants; audit/idempotency collision;
+--   expiry/lifetime/capacity incomplete; paid overwrite risk.
+--
 -- PREPARED_ONLY — APPLY_BLOCKED_UNTIL_OWNER_YES
--- Token: YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+-- Token: YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT (REVOKED)
 -- Environment: Production Core qbcqoixhrvhnuwphefvw
 --
 -- PURPOSE

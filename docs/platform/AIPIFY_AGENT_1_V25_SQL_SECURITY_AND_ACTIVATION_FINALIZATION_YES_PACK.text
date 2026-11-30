@@ -1,0 +1,76 @@
+AIPIFY_AGENT_1_V25_SQL_SECURITY_AND_ACTIVATION_FINALIZATION_YES_PACK
+Agent 1 | Activation-ready exact tokens (secure candidates only)
+Date: 2026-11-30
+Production Core: qbcqoixhrvhnuwphefvw
+This task grants NONE. Reply with one exact token to authorize that item only.
+
+REVOKED — DO NOT APPROVE / DO NOT APPLY
+  YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE (SHA 30f6a0c066…)
+  YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT (SHA 3091d0c9a6…)
+
+--------------------------------------------------------------------------------
+YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25_secure.sql
+SHA256: b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+Dependency: domain-license foundation present (verified Production; ABSENT on Staging auedugih…)
+Bounded effect:
+  REPLACE perform_domain_license_action purchase → payment_not_confirmed
+  CREATE ledger + fulfill_domain_license_purchase_from_verified_payment
+  CREATE admin_provision_domain_license_capacity
+  Explicit EXECUTE grants (fulfill=service_role; admin=authenticated)
+Preserve: pool rows + historical domain_license_audit_logs; apply alone no capacity change
+Verification: post-apply harness v25_secure_post_apply_verification.sql sections A–E,H
+Rollback: separate compensating YES only
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql
+SHA256: 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc
+Dependency order:
+  Prefer YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE before extra_site routes
+  Prefer YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA before SP routes
+Bounded effect:
+  CREATE entitlement ledger + audit + provision/revoke/dispatcher RPCs
+  ZERO grants until authenticated platform-admin execute with reason + idempotency
+Design plane: product_key=design_pack (Agent 2)
+Forbidden: fake Stripe revenue; overwrite paid_subscription/stripe/checkout sources
+Verification: harness sections A–B,F–G; apply alone zero entitlements
+Rollback: separate compensating YES only
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+--------------------------------------------------------------------------------
+Path: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Bounded: SP function + grants only; ZERO tenant licenses
+Product scope: Sales Partner commercial ONLY
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_GRANT_NAMED_ORG
+--------------------------------------------------------------------------------
+Dependency: secure entitlement dispatcher (and plane RPCs) applied
+Requires in YES reply: organization_id, product_key (design_pack|kompis_web|kompis_bedrift|sales_partner_commercial),
+  license_type, capacity, expires_at|lifetime, reason, idempotency_key, confirmation=true
+Forbidden: overwrite paid cbc48f50-7acf-45ef-af83-68907a194284; invent Stripe payment
+
+--------------------------------------------------------------------------------
+YES_V25_STAGING_DOMAIN_FOUNDATION (prerequisite — not this file)
+--------------------------------------------------------------------------------
+Staging auedugih… lacks perform_domain_license_action / pool / payment_events.
+Domain-gate Staging mutation tests blocked until foundation migrations exist on Staging
+or owner designates an alternate sandbox with domain-license schema.
+
+--------------------------------------------------------------------------------
+ALREADY DONE — DO NOT RE-APPROVE
+--------------------------------------------------------------------------------
+V25 ordinary code PR #703 → b14f377ede
+Paid / Lifetime entitlements not modified
+Domain pool capacity not modified
+No SQL applied in this finalization
+No Stripe / financial mutations
+
+END OF YES PACK.
