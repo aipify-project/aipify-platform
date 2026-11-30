@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import { SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE } from "@/lib/sales-partner-commercial-product/constants";
-import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
+
+type SellerSubTab = "active" | "applications" | "invitations" | "suspended";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -20,9 +21,8 @@ type Props = {
 };
 
 /**
- * Owner/admin seller administration for tenant_commercial programs.
- * Active sellers = role seller only (program_owner does not count as a seller seat).
- * Invite records may persist when Core allows; email delivery stays fail-closed.
+ * Owner Sellers — Active · Applications · Invitations · Suspended.
+ * Capacity = role=seller only; program_owner is not a seat.
  */
 export function SalesPartnerSellersAdminPanel({
   labels,
@@ -32,6 +32,13 @@ export function SalesPartnerSellersAdminPanel({
   activeSellerCount,
   pendingInvitationCount = null,
 }: Props) {
+  const params = useSearchParams();
+  const tab = useMemo((): SellerSubTab => {
+    const raw = params.get("tab");
+    if (raw === "applications" || raw === "invitations" || raw === "suspended") return raw;
+    return "active";
+  }, [params]);
+
   const active = typeof activeSellerCount === "number" ? activeSellerCount : 0;
   const pending = typeof pendingInvitationCount === "number" ? pendingInvitationCount : 0;
   const max = typeof maxActiveSellers === "number" ? maxActiveSellers : null;
@@ -40,6 +47,25 @@ export function SalesPartnerSellersAdminPanel({
   const [email, setEmail] = useState("");
   const [inviteNotice, setInviteNotice] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  const tiles: Array<{ id: SellerSubTab; label: string; href: string }> = [
+    { id: "active", label: labels.sellersTabActive, href: "/app/sales-partner/sellers?tab=active" },
+    {
+      id: "applications",
+      label: labels.sellersTabApplications,
+      href: "/app/sales-partner/sellers?tab=applications",
+    },
+    {
+      id: "invitations",
+      label: labels.sellersTabInvitations,
+      href: "/app/sales-partner/sellers?tab=invitations",
+    },
+    {
+      id: "suspended",
+      label: labels.sellersTabSuspended,
+      href: "/app/sales-partner/sellers?tab=suspended",
+    },
+  ];
 
   async function onInviteSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -64,12 +90,11 @@ export function SalesPartnerSellersAdminPanel({
       const data = (await res.json().catch(() => null)) as {
         persisted?: boolean;
         delivered?: boolean;
-        notice?: string;
       } | null;
       if (data?.persisted === true && data?.delivered === true) {
         setInviteNotice(labels.sellersInviteSent);
         setEmail("");
-      } else if (data?.persisted === true && data?.delivered !== true) {
+      } else if (data?.persisted === true) {
         setInviteNotice(labels.sellersInviteRecordedNotSent);
         setEmail("");
       } else {
@@ -83,13 +108,8 @@ export function SalesPartnerSellersAdminPanel({
   }
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={`${AppLayoutClasses.sectionGap}`}>
       <header className="space-y-2">
-        <p className="text-sm text-[color:var(--aipify-text-muted)]">
-          <Link href={SALES_PARTNER_COMMERCIAL_SURFACE_BASE} className="underline">
-            {labels.opsDashboardTitle}
-          </Link>
-        </p>
         <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
           {labels.sellersTitle}
         </h1>
@@ -136,61 +156,106 @@ export function SalesPartnerSellersAdminPanel({
         </div>
       </section>
 
+      <nav className="flex flex-wrap gap-2" aria-label={labels.sellersTitle}>
+        {tiles.map((t) => {
+          const selected = t.id === tab;
+          return (
+            <Link
+              key={t.id}
+              href={t.href}
+              className={`rounded-xl px-3 py-2 text-sm font-medium ${
+                selected
+                  ? "border-2 border-emerald-500 bg-white"
+                  : "border border-[color:var(--aipify-border)] bg-white"
+              }`}
+              aria-current={selected ? "page" : undefined}
+            >
+              {t.label}
+            </Link>
+          );
+        })}
+      </nav>
+
       {!licenseActive ? (
         <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm">
-          {labels.opsAwaitingFulfillment}
+          {labels.licenseUnavailable}
         </p>
       ) : (
         <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-5 space-y-4">
-          {active === 0 ? (
+          {tab === "active" ? (
             <>
-              <p className="text-sm font-semibold">{labels.sellersEmptyTitle}</p>
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.sellersEmptyBody}</p>
-            </>
-          ) : (
-            <p className="text-sm font-semibold">{labels.sellersListTitle}</p>
-          )}
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.sellersOwnerNotSeatNote}</p>
-
-          <form onSubmit={(e) => void onInviteSubmit(e)} className="space-y-3 max-w-md">
-            <label className="block space-y-1">
-              <span className="text-sm font-medium">{labels.sellersInviteEmailLabel}</span>
-              <input
-                type="email"
-                autoComplete="email"
-                value={email}
-                onChange={(ev) => setEmail(ev.target.value)}
-                placeholder={labels.sellersInviteEmailPlaceholder}
-                className="w-full rounded-xl border px-3 py-2 text-sm"
-                disabled={submitting || atCapacity}
-              />
-            </label>
-            <button
-              type="submit"
-              disabled={submitting || atCapacity}
-              className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-            >
-              {labels.sellersInviteCta}
-            </button>
-            {inviteNotice ? (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
-                {inviteNotice}
+              {active === 0 ? (
+                <>
+                  <p className="text-sm font-semibold">{labels.sellersEmptyTitle}</p>
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.sellersEmptyBody}
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm font-semibold">{labels.sellersListTitle}</p>
+              )}
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.sellersOwnerNotSeatNote}
               </p>
-            ) : (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.sellersInviteBlocked}</p>
-            )}
-          </form>
+            </>
+          ) : null}
 
-          <Link
-            href={SALES_PARTNER_COMMERCIAL_ONBOARDING_ROUTE}
-            className="inline-flex text-sm font-medium text-[color:var(--aipify-companion-purple)] underline"
-          >
-            {labels.ctaOnboarding}
-          </Link>
+          {tab === "applications" ? (
+            <>
+              <p className="text-sm font-semibold">{labels.sellersTabApplications}</p>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.sellersApplicationsEmpty}
+              </p>
+            </>
+          ) : null}
+
+          {tab === "invitations" ? (
+            <>
+              <p className="text-sm font-semibold">{labels.sellersTabInvitations}</p>
+              <form onSubmit={(e) => void onInviteSubmit(e)} className="space-y-3 max-w-md">
+                <label className="block space-y-1">
+                  <span className="text-sm font-medium">{labels.sellersInviteEmailLabel}</span>
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    value={email}
+                    onChange={(ev) => setEmail(ev.target.value)}
+                    placeholder={labels.sellersInviteEmailPlaceholder}
+                    className="w-full rounded-xl border px-3 py-2 text-sm"
+                    disabled={submitting || atCapacity}
+                  />
+                </label>
+                <button
+                  type="submit"
+                  disabled={submitting || atCapacity}
+                  className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+                >
+                  {labels.sellersInviteCta}
+                </button>
+                {inviteNotice ? (
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+                    {inviteNotice}
+                  </p>
+                ) : (
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.sellersInviteBlocked}
+                  </p>
+                )}
+              </form>
+            </>
+          ) : null}
+
+          {tab === "suspended" ? (
+            <>
+              <p className="text-sm font-semibold">{labels.sellersTabSuspended}</p>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.sellersSuspendedEmpty}
+              </p>
+            </>
+          ) : null}
         </div>
       )}
 
-      <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.opsCoreSourceNote}</p>
       <ProductOfAipifyFooter module="sales_partner" contentKey="sellers_admin" />
     </div>
   );

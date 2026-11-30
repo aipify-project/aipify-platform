@@ -1,11 +1,9 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SalesPartnerSellersAdminPanel } from "@/components/app/sales-partner-commercial";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 
-/**
- * Owner/admin seller administration for paid tenant_commercial programs.
- * Free CSP partners stay on the partners plane (redirect to prospects host).
- */
 export default async function SalesPartnerSellersAdminPage() {
   const ctx = await loadCommercialSalesPartnerPage();
   if (ctx.mode === "unauthorized") {
@@ -17,14 +15,22 @@ export default async function SalesPartnerSellersAdminPage() {
   }
 
   return (
-    <SalesPartnerSellersAdminPanel
-      labels={ctx.labels}
-      licenseActive={ctx.licenseActive}
-      licenseLevelKey={ctx.licenseLevelKey}
-      maxActiveSellers={ctx.maxActiveSellers}
-      activeSellerCount={ctx.activeSellerCount}
-      pendingInvitationCount={ctx.pendingInvitationCount}
-      programId={ctx.programId}
-    />
+    <Suspense
+      fallback={
+        <div className="flex min-h-[200px] items-center justify-center">
+          <AipifyLoader centered />
+        </div>
+      }
+    >
+      <SalesPartnerSellersAdminPanel
+        labels={ctx.labels}
+        licenseActive={ctx.licenseActive}
+        licenseLevelKey={ctx.licenseLevelKey}
+        maxActiveSellers={ctx.maxActiveSellers}
+        activeSellerCount={ctx.activeSellerCount}
+        pendingInvitationCount={ctx.pendingInvitationCount}
+        programId={ctx.programId}
+      />
+    </Suspense>
   );
 }

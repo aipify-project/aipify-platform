@@ -38,9 +38,9 @@ export const SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS: Record<
 
 export const SALES_PARTNER_COMMERCIAL_SALES_ROUTE = "/app/store/sales-partner" as const;
 export const SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE =
-  "/app/settings/sales-partner/branding" as const;
+  "/app/sales-partner/settings?tab=recruitment" as const;
 export const SALES_PARTNER_COMMERCIAL_EMAIL_TEMPLATES_ROUTE =
-  "/app/settings/sales-partner/email-templates" as const;
+  "/app/sales-partner/settings?tab=communication" as const;
 
 /** Email transport for tenant seller mail remains fail-closed (shared with CSP gate). */
 export const SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED: boolean = false;

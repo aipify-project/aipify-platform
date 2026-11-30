@@ -165,7 +165,7 @@ export const BRANDING_E2E_NO_ROW_ROLLBACK = {
 /** Owner click steps when browser automation is unavailable. */
 export const BRANDING_E2E_OWNER_CLICK_STEPS = [
   "Sign in as the paid tenant owner/admin (no helper account).",
-  "Open /app/settings/sales-partner/branding",
+  "Open /app/sales-partner/settings?tab=recruitment",
   "Confirm current primary color is visible (Core GET). If no row: expect default #7C3AED and persisted=false.",
   "Change only primaryColor to #6366F1 and Save (Save must stay disabled while pending).",
   "Reload page — primaryColor must remain #6366F1 and persisted=true.",

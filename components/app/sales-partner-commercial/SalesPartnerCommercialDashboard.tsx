@@ -4,12 +4,7 @@ import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
-import {
-  SALES_PARTNER_COMMERCIAL_SURFACE_BASE,
-  listAdminCommercialSurfaces,
-} from "@/lib/sales-partner-commercial-product/commercial-surfaces";
-import { SALES_PARTNER_PRODUCT_ADMIN_ROUTE } from "@/lib/sales-partner-commercial-product/product-admin";
-import { SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE } from "@/lib/sales-partner-commercial-product/constants";
+import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type Props = {
@@ -30,16 +25,32 @@ export function SalesPartnerCommercialDashboard({
   activeSellerCount = null,
   pendingInvitationCount = null,
 }: Props) {
-  const surfaces = listAdminCommercialSurfaces().filter(
-    (s) => s.id !== "overview" && s.id !== "customers",
-  );
   const active = typeof activeSellerCount === "number" ? activeSellerCount : null;
   const pending = typeof pendingInvitationCount === "number" ? pendingInvitationCount : null;
   const max = typeof maxActiveSellers === "number" ? maxActiveSellers : null;
   const available = max != null && active != null ? Math.max(0, max - active) : null;
 
+  const setup = [
+    {
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/settings?tab=recruitment`,
+      label: labels.overviewSetupRecruitment,
+    },
+    {
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sales?tab=rules`,
+      label: labels.overviewSetupCommission,
+    },
+    {
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/settings?tab=program`,
+      label: labels.overviewSetupStore,
+    },
+    {
+      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/marketing?tab=materials`,
+      label: labels.overviewSetupMaterials,
+    },
+  ];
+
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={`${AppLayoutClasses.sectionGap}`}>
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
           {labels.opsDashboardTitle}
@@ -91,53 +102,24 @@ export function SalesPartnerCommercialDashboard({
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.opsSalesUnavailable}</p>
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.opsCommissionUnavailable}</p>
           <div className="flex flex-wrap gap-3 pt-1">
+            {setup.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
-              href={SALES_PARTNER_COMMERCIAL_BRANDING_ROUTE}
-              className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
-            >
-              {labels.ctaViewBranding}
-            </Link>
-            <Link
-              href={SALES_PARTNER_PRODUCT_ADMIN_ROUTE}
-              className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
-            >
-              {labels.productsCreateCta}
-            </Link>
-            <Link
-              href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers`}
+              href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers?tab=invitations`}
               className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
             >
               {labels.sellersInviteCta}
             </Link>
-            <Link
-              href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/materials`}
-              className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
-            >
-              {labels.ctaViewMaterials}
-            </Link>
           </div>
         </section>
       ) : null}
-
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {surfaces.map((surface) => {
-          const title = labels.opsSurfaces[surface.id] ?? surface.id;
-          const body = labels.opsSurfaceBodies[surface.id] ?? "";
-          return (
-            <Link
-              key={surface.id}
-              href={surface.href}
-              className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4 transition hover:border-[color:var(--aipify-companion-purple)]"
-            >
-              <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{title}</p>
-              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">{body}</p>
-              <span className="mt-3 inline-block text-sm font-medium text-[color:var(--aipify-companion-purple)]">
-                {labels.opsOpen}
-              </span>
-            </Link>
-          );
-        })}
-      </section>
 
       <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.opsCoreSourceNote}</p>
       <ProductOfAipifyFooter module="sales_partner" contentKey="commercial_dashboard" />

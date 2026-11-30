@@ -122,12 +122,12 @@ export const SALES_PARTNER_PHASE_B_NAV_BINDINGS = {
   salesPartnerOverview: "/app/sales-partner",
   salesPartnerProducts: "/app/sales-partner/products",
   salesPartnerCustomers: "/app/sales-partner/customers",
-  salesPartnerCommissions: "/app/sales-partner/commissions",
+  salesPartnerCommissions: "/app/sales-partner/sales",
   salesPartnerAcademy: "/app/sales-partner/academy",
   salesPartnerMaterials: "/app/sales-partner/materials",
   salesPartnerLinks: "/app/sales-partner/links",
   salesPartnerMessages: "/app/sales-partner/messages",
-  salesPartnerBranding: "/app/settings/sales-partner/branding",
+  salesPartnerBranding: "/app/sales-partner/settings?tab=recruitment",
 } as const;
 
 export function thinHostsCoverMatrix(): boolean {

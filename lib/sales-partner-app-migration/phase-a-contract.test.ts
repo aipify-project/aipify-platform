@@ -94,8 +94,8 @@ test("live bindings point at Phase B APP thin hosts", () => {
   }
   assert.equal(byId.salesPartnerCustomers?.liveHref, "/app/sales-partner/customers");
   assert.equal(byId.salesPartnerAcademy?.liveHref, "/app/sales-partner/academy");
-  assert.equal(byId.salesPartnerCommissions?.liveHref, "/app/sales-partner/commissions");
-  assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerCommissions, "/app/sales-partner/commissions");
+  assert.equal(byId.salesPartnerCommissions?.liveHref, "/app/sales-partner/sales");
+  assert.equal(FOUNDATION_NAV_BINDINGS.salesPartnerCommissions, "/app/sales-partner/sales");
   assert.ok(findMatrixRowByCurrentPath("/partners/settlement"));
 });
 

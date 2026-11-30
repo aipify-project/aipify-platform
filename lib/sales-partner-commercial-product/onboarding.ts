@@ -87,17 +87,17 @@ export function buildSalesPartnerOnboardingModel(input?: {
       {
         id: "commission",
         status: gate("available"),
-        href: "/app/sales-partner/commissions",
+        href: "/app/sales-partner/sales?tab=rules",
       },
       {
         id: "invite_sellers",
         status: gate("available"),
-        href: "/app/sales-partner/customers",
+        href: "/app/sales-partner/sellers?tab=applications",
       },
       {
         id: "marketing_materials",
         status: gate("available"),
-        href: "/app/sales-partner/materials",
+        href: "/app/sales-partner/marketing?tab=materials",
       },
       {
         id: "email_templates",
