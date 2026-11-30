@@ -12,6 +12,10 @@ import type { CheckoutFailure, CheckoutIntent } from "./checkout";
 export type Agent2CommercialContracts = {
   licenseRead: SalesPartnerLicenseReadResult;
   licenseCapacity: LicenseCapacityView;
+  /** Shared domain/website capacity — same snapshot as Platform + Kompis Web. */
+  domainCapacityContractPath: "lib/domain-license/capacity-snapshot.ts";
+  /** Extra-site quote/purchase — Agent 1 owns; CTA stays blocked until Stripe price YES. */
+  extraSiteQuoteContractPath: "lib/kompis-multi-website/extra-site-quote-contract.ts";
   entitlementGate: EntitlementAuthorization;
   effectiveEntitlement: EffectiveEntitlement;
   paymentHistory: CustomerPaymentHistoryDto;

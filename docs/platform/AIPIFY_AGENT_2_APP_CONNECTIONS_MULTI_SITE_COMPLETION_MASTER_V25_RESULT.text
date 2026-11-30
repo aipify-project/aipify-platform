@@ -12,6 +12,7 @@ BASELINE (verified source)
 - Production commit status on #692 / main tip path: success — Vercel contexts aipify-platform + aipify-platform-iz5z
 - Production aliases (V24 evidence, unchanged): app.aipify.ai (aipify-platform) · aipify.ai (aipify-platform-iz5z)
 - Preserved: #688 modular shell, #680/#684 entitlement, #685 billing integration, V24 store cards (#692)
+- Reconciled with Agent 1 #698: lib/domain-license/capacity-snapshot.ts shared pool contract — APP usedCount is synthetic/alias-aware via capacity.ts before snapshot
 - Agents: Agent 1 commerce/payments · Agent 3 communications · Agent 4 Sales/Growth Partners — no parallel ledgers
 
 P0 DOMAIN ENTITLEMENT — ROOT CAUSE (canonical evidence)

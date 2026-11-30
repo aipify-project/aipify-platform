@@ -1,6 +1,8 @@
 /**
- * Agent 1 ↔ Agent 4 — commercial system email event drafts.
- * Shared transport + Product of Aipify footer. No send without YES.
+ * Agent 1 ↔ Agent 3 — commercial product lifecycle email event drafts.
+ * Agent 3 owns shared Core email events/outbox transport. Stripe owns payment receipts.
+ * Aipify drafts product welcome/activation/renewal-failure notifications only.
+ * No send / transport activation by Agent 1.
  */
 
 export const COMMERCIAL_EMAIL_TRANSPORT_ALLOWED = false as const;

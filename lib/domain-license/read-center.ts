@@ -8,6 +8,7 @@ import {
 } from "./capacity";
 import { organizationMembershipCanManageDomains } from "./membership-role";
 import type { DomainLicenseCenter, DomainRecord } from "./types";
+import { buildDomainCapacitySnapshot } from "./capacity-snapshot";
 
 /**
  * Page loads must not call get_domain_license_center or get_companion_domain_context.
@@ -188,6 +189,7 @@ export async function readOrganizationDomainCenter(
       .select("included_licenses, purchased_licenses")
       .eq("organization_id", organizationId)
       .maybeSingle();
+    // Agent 2: synthetic/alias-aware occupancy. Agent 1: shared pool snapshot contract.
     const poolLoaded = !poolResult.error && Boolean(poolResult.data) && typeof poolResult.data === "object";
     const pool = poolLoaded ? (poolResult.data as Row) : null;
     const included = pool && typeof pool.included_licenses === "number" ? pool.included_licenses : null;
@@ -216,7 +218,26 @@ export async function readOrganizationDomainCenter(
       plan_ceiling: capacity.planCeiling,
       notes: capacity.notes,
     };
-    licenseSummary = toLicenseSummaryFields(capacity);
+    const snapshot = buildDomainCapacitySnapshot(
+      poolLoaded
+        ? {
+            includedLicenses: included,
+            purchasedAdditionalLicenses: purchasedAdditional,
+          }
+        : null,
+      { usedCount: capacity.occupyingDomainCount },
+    );
+    if (snapshot.state === "known") {
+      licenseSummary = {
+        purchased: snapshot.total,
+        used: snapshot.used,
+        available: snapshot.available,
+        included: snapshot.included,
+        purchased_additional: snapshot.purchasedAdditional,
+      };
+    } else {
+      licenseSummary = toLicenseSummaryFields(capacity);
+    }
   } catch {
     licenseSummary = undefined;
     licenseCapacity = {

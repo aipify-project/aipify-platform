@@ -57,22 +57,23 @@ assert.equal(isExcludedCommerceOrg("aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"), fals
       },
     ],
   });
+  // Confirmed Stripe evt_* on platform-own org counts as SaaS sales; new-customers still excludes it.
   assert.equal(metrics.todaysSalesCount.state, "value");
-  assert.equal(metrics.todaysSalesCount.state === "value" ? metrics.todaysSalesCount.value : -1, 1);
+  assert.equal(metrics.todaysSalesCount.state === "value" ? metrics.todaysSalesCount.value : -1, 2);
   assert.equal(metrics.todaysSalesCurrency, "NOK");
   assert.equal(
     metrics.todaysSalesGrossDisplay.state === "value" ? metrics.todaysSalesGrossDisplay.value : -1,
-    499
+    998
   );
   assert.equal(metrics.todaysNewCustomers.state, "value");
   assert.equal(metrics.todaysNewCustomers.state === "value" ? metrics.todaysNewCustomers.value : -1, 1);
+  // Rolling 24h ends at `now` (noon) — the 16:31 sale is later the same day and not in the window.
   assert.equal(metrics.rolling24h.salesCount.state, "value");
   assert.equal(
     metrics.rolling24h.salesCount.state === "value" ? metrics.rolling24h.salesCount.value : -1,
     1,
   );
-  assert.equal(metrics.recentSales.length, 1);
-  assert.equal(metrics.recentSales[0]?.providerEventId, "evt_a");
+  assert.equal(metrics.recentSales.length, 2);
 }
 
 {

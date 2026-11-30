@@ -5,9 +5,16 @@
 
 import {
   extractCheckoutAmountMajor,
-  isExcludedCommerceOrg,
+  extractCommerceIdentityFromPayload,
+  isExcludedCommerceSale,
   type RecentCommerceSale,
 } from "./daily-commerce-metrics";
+import {
+  bindCommerceSaleAliases,
+  commerceSaleEconomicKey,
+  commerceSaleEconomicRank,
+  findCommerceSaleClusterId,
+} from "./commerce-sale-economic-key";
 
 export type PlatformSalesListFilters = {
   q?: string;
@@ -71,6 +78,9 @@ export function buildPlatformSalesList(input: {
     paymentStatus?: string | null;
     provider?: string | null;
     invoiceRef?: string | null;
+    checkoutSessionId?: string | null;
+    paymentIntentId?: string | null;
+    subscriptionId?: string | null;
   }>;
   filters?: PlatformSalesListFilters;
 }): PlatformSalesListResult {
@@ -78,9 +88,10 @@ export function buildPlatformSalesList(input: {
   const fromMs = filters.fromIso ? Date.parse(filters.fromIso) : Number.NaN;
   const toMs = filters.toIso ? Date.parse(filters.toIso) : Number.NaN;
 
-  const deduped = new Map<string, PlatformSalesListRow>();
+  const aliasToCluster = new Map<string, string>();
+  const deduped = new Map<string, PlatformSalesListRow & { rank: number }>();
   for (const row of input.sales) {
-    if (isExcludedCommerceOrg(row.organizationId)) continue;
+    if (isExcludedCommerceSale(row)) continue;
     const providerEventId = row.providerEventId?.trim() ?? "";
     if (!providerEventId.startsWith("evt_")) continue;
     const paidAt = Date.parse(row.createdAtIso);
@@ -88,7 +99,7 @@ export function buildPlatformSalesList(input: {
     if (!Number.isNaN(fromMs) && paidAt < fromMs) continue;
     if (!Number.isNaN(toMs) && paidAt >= toMs) continue;
 
-    const mapped: PlatformSalesListRow = {
+    const mapped: PlatformSalesListRow & { rank: number } = {
       providerEventId,
       organizationId: row.organizationId,
       amountMajor: row.amountMajor,
@@ -98,6 +109,7 @@ export function buildPlatformSalesList(input: {
       paymentStatus: row.paymentStatus?.trim() || "paid",
       provider: row.provider?.trim() || "stripe",
       invoiceRef: row.invoiceRef?.trim() || null,
+      rank: 0,
     };
 
     if (filters.provider && mapped.provider !== filters.provider.trim().toLowerCase()) continue;
@@ -111,14 +123,38 @@ export function buildPlatformSalesList(input: {
     }
     if (filters.q && !matchesQuery(mapped, filters.q)) continue;
 
-    const existing = deduped.get(providerEventId);
-    if (existing && Date.parse(existing.paidAtIso) >= paidAt) continue;
-    deduped.set(providerEventId, mapped);
+    const refs = {
+      providerEventId,
+      invoiceRef: row.invoiceRef,
+      checkoutSessionId: row.checkoutSessionId,
+      paymentIntentId: row.paymentIntentId,
+      subscriptionId: row.subscriptionId,
+      organizationId: row.organizationId,
+      amountMajor: row.amountMajor,
+      currency: row.currency,
+    };
+    const rank = commerceSaleEconomicRank(refs);
+    mapped.rank = rank;
+    const existingId = findCommerceSaleClusterId(aliasToCluster, refs);
+    const clusterId = existingId ?? commerceSaleEconomicKey(refs);
+    const existing = deduped.get(clusterId);
+    if (existing) {
+      if (existing.rank < rank) {
+        bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
+        continue;
+      }
+      if (existing.rank === rank && Date.parse(existing.paidAtIso) >= paidAt) {
+        bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
+        continue;
+      }
+    }
+    deduped.set(clusterId, mapped);
+    bindCommerceSaleAliases(aliasToCluster, clusterId, refs);
   }
 
-  const sorted = Array.from(deduped.values()).sort(
-    (a, b) => Date.parse(b.paidAtIso) - Date.parse(a.paidAtIso)
-  );
+  const sorted = Array.from(deduped.values())
+    .map(({ rank: _rank, ...row }) => row)
+    .sort((a, b) => Date.parse(b.paidAtIso) - Date.parse(a.paidAtIso));
   const grossByCurrency: Record<string, number> = {};
   for (const row of sorted) {
     if (!row.currency || row.amountMajor == null || !Number.isFinite(row.amountMajor)) continue;
@@ -193,6 +229,9 @@ export function mapPaymentEventToSaleRow(row: {
   paymentStatus: string;
   provider: string;
   invoiceRef: string | null;
+  checkoutSessionId: string | null;
+  paymentIntentId: string | null;
+  subscriptionId: string | null;
 } | null {
   const status = typeof row.status === "string" ? row.status.trim() : "";
   if (status === "superseded_by_canonical_evt") return null;
@@ -202,18 +241,10 @@ export function mapPaymentEventToSaleRow(row: {
   const ingestedAtIso = typeof row.created_at === "string" ? row.created_at : "";
   if (!ingestedAtIso) return null;
   const extracted = extractCheckoutAmountMajor(row.raw_payload);
+  const identity = extractCommerceIdentityFromPayload(row.raw_payload);
   const organizationId =
     extracted.organizationId ||
     (typeof row.customer_id === "string" ? row.customer_id : null);
-  const payload =
-    row.raw_payload && typeof row.raw_payload === "object" && !Array.isArray(row.raw_payload)
-      ? (row.raw_payload as Record<string, unknown>)
-      : {};
-  const invoiceRef =
-    (typeof payload.invoice === "string" && payload.invoice.startsWith("in_")
-      ? payload.invoice
-      : null) ||
-    (typeof payload.id === "string" && payload.id.startsWith("in_") ? payload.id : null);
 
   return {
     organizationId,
@@ -224,6 +255,9 @@ export function mapPaymentEventToSaleRow(row: {
     productKey: extracted.productKey,
     paymentStatus: "paid",
     provider: typeof row.provider === "string" ? row.provider : "stripe",
-    invoiceRef,
+    invoiceRef: identity.invoiceRef,
+    checkoutSessionId: identity.checkoutSessionId,
+    paymentIntentId: identity.paymentIntentId,
+    subscriptionId: identity.subscriptionId,
   };
 }
