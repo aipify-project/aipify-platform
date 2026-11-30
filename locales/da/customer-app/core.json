@@ -8013,7 +8013,14 @@
     "capacityBreakdown": "{included} inkluderet + {additional} købt",
     "capacityUnknown": "Domænelicenskapacitet kunne ikke læses. Dette er ikke det samme som nul ledige pladser.",
     "capacityOver": "Flere domæner er registreret end licenserede pladser. Eksisterende websteder forbliver tilgængelige — køb eller frigør en plads, før du tilføjer flere.",
-    "capacityAtLimit": "Alle licenserede domænepladser er i brug. Flere websteder kræver bekræftet køb af ekstra websted."
+    "capacityAtLimit": "Alle licenserede domænepladser er i brug. Flere websteder kræver bekræftet køb af ekstra websted.",
+    "billingModelLabel": "Faktureringsmodel",
+    "billingModel": {
+      "monthly": "Månedlig",
+      "annual": "Årlig (12 måneder)",
+      "lifetime": "Livstid"
+    },
+    "answerPlanOwnedPending": "Kompis Web er aktiv for dette arbejdsområde. En detaljeret svarplansmåler er ikke tilgængelig endnu — det betyder ikke, at produktet mangler."
   },
   "websiteKompisPlans": {
     "title": "Kompis Web-planer",

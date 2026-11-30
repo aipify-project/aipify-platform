@@ -1343,7 +1343,11 @@
         },
         "help": {
           "customer": "Aipify vejleder dig trin for trin og beder kun om det nødvendige.",
-          "internal": "Følg den publicerede installationskontrakt. Verificer scopes, kør sundhedstjek, og aktiver først derefter."
+          "internal": "Følg den publicerede installationskontrakt. Verificer scopes, kør sundhedstjek, og aktiver først derefter.",
+          "emptyTitle": "Har du brug for hjælp til opsætningen?",
+          "emptyBody": "Åbn Kompis for vejledning, eller kontakt Aipify-support, hvis du foretrækker hjælp fra en person.",
+          "openCompanion": "Åbn Kompis",
+          "contactSupport": "Kontakt support"
         },
         "steps": {
           "introduction": {

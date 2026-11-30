@@ -1,6 +1,10 @@
 import type { LucideIcon } from "lucide-react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import type {
+  DashboardConnectionFact,
+  DashboardConnectionStatusModel,
+} from "@/lib/website-kompis-connection/dashboard-status-presentation";
 
 type Metric = {
   label: string;
@@ -19,12 +23,6 @@ type Action = {
   emphasis?: boolean;
 };
 
-type Signal = {
-  label: string;
-  value: string;
-  icon: LucideIcon;
-};
-
 export function WebsiteKompisDashboardPremium({
   knowledgeTitle,
   knowledgeDescription,
@@ -34,7 +32,8 @@ export function WebsiteKompisDashboardPremium({
   qualityDescription,
   qualityMetrics,
   connectionTitle,
-  connectionSignals,
+  connectionDescription,
+  connectionStatus,
   manageConnectionLabel,
   manageConnectionHref,
   primaryActions,
@@ -50,7 +49,8 @@ export function WebsiteKompisDashboardPremium({
   qualityDescription: string;
   qualityMetrics: Metric[] | null;
   connectionTitle: string;
-  connectionSignals: Signal[];
+  connectionDescription: string;
+  connectionStatus: DashboardConnectionStatusModel;
   manageConnectionLabel: string;
   manageConnectionHref: string;
   primaryActions: Action[];
@@ -58,6 +58,8 @@ export function WebsiteKompisDashboardPremium({
   operatorHref: string;
   operatorLabel: string;
 }) {
+  const active = connectionStatus.aggregateActive || connectionStatus.productOwned;
+
   return (
     <div className="space-y-8">
       {knowledgeMetrics ? (
@@ -81,35 +83,56 @@ export function WebsiteKompisDashboardPremium({
       ) : null}
 
       <section
-        className="flex flex-col gap-4 rounded-[20px] border border-[#E4E6F2] bg-white p-5 shadow-[0_8px_22px_rgba(65,54,132,0.05)] sm:flex-row sm:items-center sm:justify-between"
+        className={`rounded-[20px] border p-5 shadow-[0_8px_22px_rgba(65,54,132,0.05)] sm:p-6 ${
+          active
+            ? "border-[#B7E4CF] bg-gradient-to-br from-white to-[#F3FBF7] ring-1 ring-[#16954B]/15"
+            : "border-[#E4E6F2] bg-white"
+        }`}
         aria-labelledby="wk-connection-status"
+        data-connection-active={active ? "true" : "false"}
       >
-        <div className="min-w-0">
-          <h2 id="wk-connection-status" className="text-lg font-semibold text-[#20243E]">
-            {connectionTitle}
-          </h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {connectionSignals.map((signal) => {
-              const Icon = signal.icon;
-              return (
-                <li
-                  key={signal.label}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#F7F6FB] px-3 text-sm text-[#20243E] ring-1 ring-[#E4E6F2]"
-                >
-                  <Icon aria-hidden className="size-4 text-[#7055EE]" strokeWidth={2} />
-                  <span className="text-[#65708A]">{signal.label}</span>
-                  <span className="font-medium">{signal.value}</span>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+          <div className="min-w-0 flex-1 space-y-4">
+            <div className="flex flex-wrap items-start gap-3">
+              <div className="min-w-0">
+                <h2 id="wk-connection-status" className="text-lg font-semibold text-[#20243E]">
+                  {connectionTitle}
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#65708A]">
+                  {connectionDescription}
+                </p>
+              </div>
+              {active ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F7F0] px-2.5 py-1 text-xs font-semibold text-[#16954B] ring-1 ring-[#B7E4CF]">
+                  <CheckCircle2 aria-hidden className="size-3.5" strokeWidth={2.25} />
+                  {connectionStatus.facts.find((f) => f.id === "connection")?.value ??
+                    connectionStatus.facts.find((f) => f.id === "product")?.value}
+                </span>
+              ) : null}
+            </div>
+
+            <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {connectionStatus.facts.map((fact) => (
+                <ConnectionFactChip key={fact.id} fact={fact} />
+              ))}
+            </ul>
+
+            {connectionStatus.answerPlanNote ? (
+              <p className="text-sm leading-relaxed text-[#65708A]">{connectionStatus.answerPlanNote}</p>
+            ) : null}
+          </div>
+
+          <Link
+            href={manageConnectionHref}
+            className={`inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-4 text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7357e8] ${
+              active
+                ? "bg-[#16954B] text-white hover:bg-[#138542]"
+                : "bg-[image:var(--app-primary-gradient)] text-white"
+            }`}
+          >
+            {manageConnectionLabel}
+          </Link>
         </div>
-        <Link
-          href={manageConnectionHref}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-[image:var(--app-primary-gradient)] px-4 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7357e8]"
-        >
-          {manageConnectionLabel}
-        </Link>
       </section>
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
@@ -144,6 +167,22 @@ export function WebsiteKompisDashboardPremium({
         </Link>
       </p>
     </div>
+  );
+}
+
+function ConnectionFactChip({ fact }: { fact: DashboardConnectionFact }) {
+  const toneClass =
+    fact.tone === "positive"
+      ? "bg-[#E8F7F0] text-[#146C43] ring-[#B7E4CF]"
+      : fact.tone === "attention"
+        ? "bg-[#FFF4E5] text-[#945A15] ring-[#F5D4A3]"
+        : "bg-[#F7F6FB] text-[#20243E] ring-[#E4E6F2]";
+
+  return (
+    <li className={`inline-flex min-h-12 flex-col justify-center gap-0.5 rounded-2xl px-3.5 py-2.5 ring-1 ${toneClass}`}>
+      <span className="text-[0.7rem] font-medium uppercase tracking-wide opacity-80">{fact.label}</span>
+      <span className="text-sm font-semibold leading-snug">{fact.value}</span>
+    </li>
   );
 }
 

@@ -1343,7 +1343,11 @@
         },
         "help": {
           "customer": "Aipify vägleder dig steg för steg och ber bara om det som behövs.",
-          "internal": "Följ det publicerade installationskontraktet. Verifiera behörigheter, kör hälsokontroll och aktivera först därefter."
+          "internal": "Följ det publicerade installationskontraktet. Verifiera behörigheter, kör hälsokontroll och aktivera först därefter.",
+          "emptyTitle": "Behöver du hjälp med installationen?",
+          "emptyBody": "Öppna Kompis för vägledning, eller kontakta Aipify-support om du vill ha hjälp av en person.",
+          "openCompanion": "Öppna Kompis",
+          "contactSupport": "Kontakta support"
         },
         "steps": {
           "introduction": {

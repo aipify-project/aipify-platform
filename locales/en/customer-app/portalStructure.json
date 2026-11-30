@@ -7154,7 +7154,11 @@
         },
         "help": {
           "customer": "Aipify guides you step by step and only asks for what is needed.",
-          "internal": "Follow the published installation contract. Verify scopes, run health check, then gate activation."
+          "internal": "Follow the published installation contract. Verify scopes, run health check, then gate activation.",
+          "emptyTitle": "Need help with setup?",
+          "emptyBody": "Open Kompis for guided help, or contact Aipify support if you prefer a person to assist.",
+          "openCompanion": "Open Kompis",
+          "contactSupport": "Contact support"
         },
         "steps": {
           "introduction": {

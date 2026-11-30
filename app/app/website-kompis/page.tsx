@@ -4,15 +4,11 @@ import {
   CircleAlert,
   FileText,
   Gauge,
-  Globe,
   Link2,
   MessagesSquare,
-  Package,
   Palette,
   Plus,
   Puzzle,
-  Server,
-  ShieldCheck,
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
@@ -28,6 +24,7 @@ import {
 import { buildWebsiteKompisFeedbackLabels } from "@/lib/website-kompis-feedback/labels";
 import { buildWebsiteKompisKnowledgeLabels } from "@/lib/website-kompis-knowledge/labels";
 import { loadWebsiteKompisKnowledgeSummary } from "@/lib/website-kompis-knowledge/load-summary";
+import { buildDashboardConnectionStatusModel } from "@/lib/website-kompis-connection/dashboard-status-presentation";
 import { buildWebsiteKompisConnectionLabels } from "@/lib/website-kompis-connection/labels";
 import { loadWebsiteKompisConnectionSummary } from "@/lib/website-kompis-connection/load-summary";
 import { getWebsiteKompisAnswerFeedbackOverview } from "@/lib/marketing/website-kompis-answer-feedback-server";
@@ -72,7 +69,7 @@ export default async function WebsiteKompisHubPage({ searchParams }: PageProps) 
 
   const aggregate = connection.summary.aggregate;
   const statusTone =
-    aggregate === "active"
+    aggregate === "active" || connection.summary.productEnabled === true
       ? "emerald"
       : aggregate === "error" || aggregate === "suspended"
         ? "purple"
@@ -85,63 +82,24 @@ export default async function WebsiteKompisHubPage({ searchParams }: PageProps) 
     typeof overview.totals.needsReview === "number"
       ? "customerApp.portalStructure.webHub.hintReview"
       : "customerApp.portalStructure.webHub.hintReviewUnseparated";
-  const checkpointSignals = (
-    [
-      { id: "domain" as const, icon: Globe },
-      { id: "installation" as const, icon: Server },
-      { id: "product" as const, icon: Package },
-    ] as const
-  ).flatMap(({ id, icon }) => {
-    const checkpoint = connection.summary.checkpoints.find((item) => item.id === id);
-    if (!checkpoint) return [];
-    return [
-      {
-        label: connectionLabels.checkpoints[id],
-        value: (connectionLabels.checkpointState as Record<string, string>)[checkpoint.state] ?? checkpoint.state,
-        icon,
-      },
-    ];
-  });
 
-  const quotaSignals =
-    quotaRead.kind === "known_plan"
-      ? [
-          {
-            label: planLabels.assignment.planLabel,
-            value: planLabels.plans[quotaRead.plan].name,
-            icon: Gauge,
-          },
-          {
-            label: planLabels.assignment.remainingLabel,
-            value: String(quotaRead.remaining),
-            icon: Gauge,
-          },
-        ]
-      : quotaRead.kind === "no_module"
-        ? [
-            {
-              label: planLabels.assignment.planLabel,
-              value: planLabels.assignment.noModuleTitle,
-              icon: Gauge,
-            },
-          ]
-        : quotaRead.kind === "unknown_plan"
-          ? [
-              {
-                label: planLabels.assignment.planLabel,
-                value: planLabels.assignment.unknownPlanTitle,
-                icon: Gauge,
-              },
-            ]
-          : quotaRead.kind === "unavailable"
-            ? [
-                {
-                  label: planLabels.assignment.planLabel,
-                  value: planLabels.assignment.unavailableTitle,
-                  icon: Gauge,
-                },
-              ]
-            : [];
+  const connectionStatus = buildDashboardConnectionStatusModel({
+    summary: connection.summary,
+    quotaRead,
+    connectionLabels,
+    planLabels,
+    domainCountLabel: t("customerApp.portalStructure.webHub.domainCount").replace(
+      "{count}",
+      String(connection.summary.domains.length),
+    ),
+    billingModelLabels: {
+      label: t("customerApp.websiteKompisConnection.billingModelLabel"),
+      monthly: t("customerApp.websiteKompisConnection.billingModel.monthly"),
+      annual: t("customerApp.websiteKompisConnection.billingModel.annual"),
+      lifetime: t("customerApp.websiteKompisConnection.billingModel.lifetime"),
+    },
+    answerPlanOwnedPending: t("customerApp.websiteKompisConnection.answerPlanOwnedPending"),
+  });
 
   return (
     <AppHubShell
@@ -212,16 +170,8 @@ export default async function WebsiteKompisHubPage({ searchParams }: PageProps) 
             : null
         }
         connectionTitle={connectionLabels.dashboardTitle}
-        connectionSignals={[
-          { label: connectionLabels.title, value: connectionLabels.aggregate[aggregate], icon: ShieldCheck },
-          {
-            label: connectionLabels.domainsTitle,
-            value: t("customerApp.portalStructure.webHub.domainCount").replace("{count}", String(connection.summary.domains.length)),
-            icon: Globe,
-          },
-          ...quotaSignals,
-          ...checkpointSignals,
-        ]}
+        connectionDescription={connectionLabels.dashboardDescription}
+        connectionStatus={connectionStatus}
         manageConnectionLabel={connectionLabels.openConnection}
         manageConnectionHref={FOUNDATION_NAV_BINDINGS.kompisWebConnection}
         primaryActions={[

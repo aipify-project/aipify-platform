@@ -137,13 +137,21 @@ function ProductCard({
 
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-[var(--app-radius-lg)] border bg-[var(--app-card)] shadow-[var(--app-shadow-card)] ${
-        active ? "border-[#B7E4CF] ring-1 ring-[var(--app-positive)]" : "border-[var(--app-border)]"
+      className={`flex h-full flex-col overflow-hidden rounded-[20px] border bg-[var(--app-card)] shadow-[0_8px_22px_rgba(65,54,132,0.05)] ${
+        active
+          ? "border-[#B7E4CF] bg-gradient-to-b from-white to-[#F3FBF7] ring-1 ring-[#16954B]/20"
+          : "border-[var(--app-border)]"
       }`}
       data-product-id={card.id}
       data-product-status={card.status}
     >
-      <ProductHeroTile hero={card.hero} title={copy.name} descriptor={copy.summary} alt={copy.alt} />
+      <ProductHeroTile
+        hero={card.hero}
+        title={copy.name}
+        descriptor={copy.summary}
+        alt={copy.alt}
+        active={active}
+      />
       <div className="flex flex-1 flex-col space-y-3 p-5">
         <p className="text-sm leading-relaxed text-[var(--app-text-muted)]">{copy.body}</p>
         <div className="flex flex-wrap gap-2">
@@ -168,7 +176,11 @@ function ProductCard({
         {href && card.primaryAction !== "none" ? (
           <Link
             href={href}
-            className={`mt-auto inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--app-primary)] hover:underline motion-reduce:transition-none ${AppPremiumShell.focusRing}`}
+            className={`mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3.5 text-sm font-semibold motion-reduce:transition-none ${AppPremiumShell.focusRing} ${
+              active
+                ? "bg-[#16954B] text-white hover:bg-[#138542]"
+                : "bg-[var(--app-primary)] text-white hover:opacity-95"
+            }`}
           >
             {actionLabel(labels, card.primaryAction)}
             <ArrowRight aria-hidden className="size-4" strokeWidth={2} />

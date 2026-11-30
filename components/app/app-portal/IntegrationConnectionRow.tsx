@@ -279,7 +279,7 @@ export function IntegrationConnectionRow({
               aria-controls={menuId}
               disabled={acting}
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex min-h-10 items-center rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-1.5 text-sm font-semibold text-violet-950 hover:border-violet-400 hover:bg-violet-100 disabled:opacity-50"
             >
               {labels.hub.actionsMenuLabel}
             </button>
@@ -287,7 +287,7 @@ export function IntegrationConnectionRow({
               <ul
                 id={menuId}
                 role="menu"
-                className="absolute right-0 z-10 mt-2 min-w-[12rem] rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
+                className="absolute right-0 z-20 mt-2 min-w-[14rem] rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg"
               >
                 {menuItems.map((item) => (
                   <li key={item.key} role="none">
@@ -295,7 +295,7 @@ export function IntegrationConnectionRow({
                       <Link
                         href={item.href}
                         role="menuitem"
-                        className="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50"
+                        className="block px-4 py-2.5 text-sm font-medium leading-snug text-slate-700 hover:bg-violet-50"
                         onClick={() => setMenuOpen(false)}
                       >
                         {item.label}
@@ -306,7 +306,11 @@ export function IntegrationConnectionRow({
                         role="menuitem"
                         disabled={acting}
                         onClick={item.onClick}
-                        className="block w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        className={`block w-full px-4 py-2.5 text-left text-sm font-medium leading-snug hover:bg-violet-50 disabled:opacity-50 ${
+                          item.key === "previewWizard"
+                            ? "text-violet-900"
+                            : "text-slate-700"
+                        }`}
                       >
                         {item.label}
                       </button>

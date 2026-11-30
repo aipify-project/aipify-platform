@@ -1344,7 +1344,11 @@
         },
         "help": {
           "customer": "Aipify veileder deg steg for steg og ber bare om det som trengs.",
-          "internal": "Følg publisert installasjonskontrakt. Verifiser scopes, kjør health check, deretter aktiveringsgate."
+          "internal": "Følg publisert installasjonskontrakt. Verifiser scopes, kjør health check, deretter aktiveringsgate.",
+          "emptyTitle": "Trenger du hjelp med oppsettet?",
+          "emptyBody": "Åpne Kompis for veiledning, eller kontakt Aipify-støtte hvis du ønsker hjelp fra en person.",
+          "openCompanion": "Åpne Kompis",
+          "contactSupport": "Kontakt støtte"
         },
         "steps": {
           "introduction": {

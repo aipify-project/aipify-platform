@@ -8013,7 +8013,14 @@
     "capacityBreakdown": "{included} inkluderade + {additional} köpta",
     "capacityUnknown": "Domänlicenskapaciteten kunde inte läsas. Detta är inte samma sak som noll lediga platser.",
     "capacityOver": "Fler domäner är registrerade än licensierade platser. Befintliga webbplatser förblir tillgängliga — köp eller frigör en plats innan du lägger till fler.",
-    "capacityAtLimit": "Alla licensierade domänplatser används. Ytterligare webbplatser kräver bekräftat köp av extra webbplats."
+    "capacityAtLimit": "Alla licensierade domänplatser används. Ytterligare webbplatser kräver bekräftat köp av extra webbplats.",
+    "billingModelLabel": "Faktureringsmodell",
+    "billingModel": {
+      "monthly": "Månadsvis",
+      "annual": "Årsvis (12 månader)",
+      "lifetime": "Livstid"
+    },
+    "answerPlanOwnedPending": "Buddy Web är aktivt för den här arbetsytan. En detaljerad svarplansmätare är inte tillgänglig ännu — det betyder inte att produkten saknas."
   },
   "websiteKompisPlans": {
     "title": "Kompis Web-planer",
