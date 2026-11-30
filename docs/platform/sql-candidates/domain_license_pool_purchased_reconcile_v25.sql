@@ -43,7 +43,7 @@ where organization_id = :organization_id
   and purchased_licenses = 2;
 
 -- Expected after: included=1, purchased=1, total=2
--- APP capacity (with synthetic excluded): used = max(org occupying, customer_domains used)
+-- APP capacity (with synthetic excluded + alias collapse): used from org occupying rows.
 -- For the observed pilot shape that yields 2/2/0.
 
 commit;

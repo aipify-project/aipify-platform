@@ -64,6 +64,13 @@ Prerequisite ou.status: reported present — do not replay that prerequisite.
    Owner token: YES_V25_BEDRIFT_4_APPEARANCE_GRANTS
 
 Verification after 0–4: Team Center suspend/restore honesty; Appearance editor publish/readback on Staging then Production; no last-owner bypass.
+WRITER/PUBLISH/visitor-bind remain false until separate owner YES.
+
+COPY-PASTE YES TOKENS (0–4)
+
+> Production YES V25-Bedrift-0-2: apply items 0–2 exact SHAs above to qbcqoixhrvhnuwphefvw only. Skip if identical. Stop on drift. Invite email OFF.
+
+> Production YES V25-Appearance-3-4: apply items 3–4 exact SHAs above to qbcqoixhrvhnuwphefvw only after 0–2 PASS. Skip if identical. Stop on drift. WRITER/PUBLISH/visitor-bind remain false.
 
 ----------------------------------------------------------------
 ITEM A — DOMAIN LICENSE CAPACITY SLOT TRUTH (Core functions)
@@ -80,10 +87,14 @@ Verification: _dl505_license_summary used excludes synthetic; APP Connection Lic
 Rollback: restore prior function bodies from Production backup
 Owner token: YES_V25_DOMAIN_CAPACITY_CORE_A
 
+COPY-PASTE
+
+> Production YES V25-Domain-Capacity-A: apply domain_license_capacity_slot_truth_v25.sql SHA256 228493a2bfbe0c8946a6da27b503a3ab42c0431c82bc25e54db9a575aa100e3e to qbcqoixhrvhnuwphefvw only. No pool quantity mutation. Stop on drift.
+
 ----------------------------------------------------------------
 ITEM B — POOL PURCHASED RECONCILE (data — commercial rights)
 Path: docs/platform/sql-candidates/domain_license_pool_purchased_reconcile_v25.sql
-SHA256: 252099f8ca3796616b1ae24f99160438a817663cc3155647d927d224acdf448e
+SHA256: db358051104a61dfbf5c72221fe0982ad00de10030b8ed68e4554bf2d725a68c
 Target: Production Core qbcqoixhrvhnuwphefvw ONLY after owner names organization_id
 Impact: purchased_licenses 2 → 1 for confirmed org where included=1 and purchased=2
 Expected APP meter after A+B + site sync: total 2 / used 2 / available 0
@@ -96,15 +107,23 @@ Does NOT invent charges or invoices. Agent 1 owns any paid fulfillment narrative
 Rollback: set purchased_licenses = 2 for same organization_id
 Owner token: YES_V25_DOMAIN_POOL_RECONCILE_B + explicit organization_id
 
-----------------------------------------------------------------
-NOT IN THIS PACK (separate owners)
-- Agent 1: Stripe prices, checkout activation, paid extra-site fulfillment, administrative grant fulfillment without fictitious invoice
-- Agent 3: communications transport
-- Agent 4: merchant Sales Partner / Growth Partners
-- Website Kompis Public Chain: FROZEN — no YES in this pack unlocks edits
-- Product Center locale/media Core RPC gaps: continue on existing csp_* contracts; no SQL here
+COPY-PASTE
+
+> Production YES V25-Domain-Pool-B: apply domain_license_pool_purchased_reconcile_v25.sql SHA256 db358051104a61dfbf5c72221fe0982ad00de10030b8ed68e4554bf2d725a68c to qbcqoixhrvhnuwphefvw only for organization_id=<PASTE_UUID> after commercial rights confirm included=1 purchased=2 → purchased=1. No invoice. Stop if row counts differ.
 
 ----------------------------------------------------------------
-CODE (ordinary) — no YES required for merge when CI green
-V25 APP capacity derivation + Connections UX ship via ordinary PR.
-COMPLETE still requires: CI green · both Production READY · owner E2E · and for 2/2/0 claim: YES A + YES B evidence.
+OPTIONAL — PRODUCT CENTER LOCALE/MEDIA (unchanged candidate; not required for Connections P0)
+Path: docs/platform/sql-candidates/csp_product_locale_media_foundation_v1.sql
+SHA256: e71b53efd593a047db9ac842997314071cf75a5d1d10ce196aafe78f9bf0b1a8
+Storage companion (NOT_APPLIED): docs/platform/sql-candidates/NOT_APPLIED_csp_product_media_storage_v1.sql
+SHA256: ebbaa026094dfe8f3e48ede50df8a00afc1d6ddbce18944184a8134969eb673a
+Owner token: YES_V25_CSP_LOCALE_MEDIA (separate)
+
+----------------------------------------------------------------
+NOT IN THIS PACK (separate owners)
+- Agent 1: Stripe prices, checkout enable, paid fulfillment, admin grant apply
+- Agent 3: communications transport
+- Agent 4: Sales Partner / Growth Partners
+- Website Kompis Public Chain edits
+- WRITER/PUBLISH/visitor-bind appearance flags
+- Production test purchases / fabricated rows
