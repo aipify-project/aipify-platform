@@ -12,10 +12,10 @@ Head before merge: ce3fc7a01acd103c633893cf9d26706c7aa89916
 Prior tip rebuild commits included: six-tab IA, typecheck unblock, branding error surfacing,
 Settings tracking/settlement, locale repair after #688 rebase, merchant ledger status API.
 Vercel preview both projects: SUCCESS before merge (CLEAN / MERGEABLE).
-Production deploys for merge SHA: BUILDING at report time
-  app project: dpl_5LVjyBki1mKMHkQKYHB4uXhuvRyr (SHA 7c05f8052)
-  aipify.ai:  dpl_6FyGyhwxZV6GabXyeUGn6VtHAhpj (SHA 7c05f8052)
-Verify aliases READY before treating Production LIVE for this SHA.
+Production deploys for merge SHA: READY
+  app.aipify.ai: dpl_5LVjyBki1mKMHkQKYHB4uXhuvRyr (SHA 7c05f8052) READY · alias app.aipify.ai
+  aipify.ai:     dpl_6FyGyhwxZV6GabXyeUGn6VtHAhpj (SHA 7c05f8052) READY · aliases aipify.ai, www.aipify.ai
+Ordinary APP code for #689 is LIVE on both Production aliases.
 
 Worktree note: fresh main worktree blocked by disk ENOSPC; continued on
 wt-agent4-sp-rebuild-20261130 branch agent4/sp-integration-v25-follow @ origin/main.
@@ -96,7 +96,7 @@ BLOCKERS / OWNERS
 ────────────────────────────────────────
 CLASSIFICATION
 ────────────────────────────────────────
-Ordinary APP code: LIVE (pending Production alias READY on 7c05f8052)
+Ordinary APP code: LIVE on app.aipify.ai + aipify.ai (7c05f8052)
 Integration writers: CODE_READY fail-closed · not OPERATIONAL
 E2E chain: not verified → cannot declare COMPLETE
 See matching YES_PACK for exact authorization asks.
