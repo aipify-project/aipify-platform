@@ -799,7 +799,9 @@
       "learningEmpty": "Inga publicerade lärandeobjekt ännu.",
       "learningNoExam": "Tentor och certifikat hör till gratis Growth Partners — inte detta betalda säljarprogram.",
       "materialsUploadCta": "Ladda upp material",
-      "materialsUploadBlocked": "Uppladdning och publicering öppnas när lagring är auktoriserad för din organisation."
+      "materialsUploadBlocked": "Uppladdning och publicering öppnas när lagring är auktoriserad för din organisation.",
+      "inviteSellersCta": "Bjud in eller godkänn säljare",
+      "learningCreateBlocked": "Skapa lärandeartiklar öppnas när merchant-författare för lärande är auktoriserade för din organisation."
     },
     "salesHub": {
       "title": "Försäljning och provision",
@@ -907,7 +909,12 @@
       "fullPreviewBanner": "Operatörsförhandsvisning — samma offentliga mall. Inte publicerad. Skicka förblir inaktiverat.",
       "fullPreviewUnavailable": "Förhandsvisning är otillgänglig. Öppna rekryteringsredigeraren och välj helsidesförhandsvisning igen.",
       "fullPreviewBack": "Tillbaka till redigeraren",
-      "gateDiagnosis": "Spara och Publicera förblir stängda tills Agent 4 aktiverar utkastlagring och publicering för din organisation."
+      "gateDiagnosis": "Spara och Publicera förblir stängda tills Agent 4 aktiverar utkastlagring och publicering för din organisation.",
+      "sellerPortalTitle": "Säljarinloggning",
+      "sellerPortalBody": "Godkända säljare loggar in via den delade Aipify-arbetsytan — inte en separat portal.",
+      "sellerPortalCopy": "Kopiera inloggningslänk",
+      "sellerPortalOpen": "Öppna säljarinloggning",
+      "recruitmentLinkTitle": "Offentlig rekryteringssida"
     },
     "overview": {
       "setupRecruitment": "Konfigurera rekryteringssida",

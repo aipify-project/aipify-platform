@@ -130,9 +130,22 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                 {labels.marketingLinksBody}
               </p>
               {!loading && linkCount === 0 ? (
-                <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                  {labels.marketingLinksEmpty}
-                </p>
+                <div className="space-y-3 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4">
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.marketingLinksEmpty}
+                  </p>
+                  <Link
+                    href="/app/sales-partner/sellers?tab=applications"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[var(--app-primary)] px-3 text-sm font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M19 8v6M22 11h-6" />
+                    </svg>
+                    {labels.marketingInviteSellersCta}
+                  </Link>
+                </div>
               ) : null}
             </>
           ) : null}
@@ -158,13 +171,15 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                 </button>
               </div>
               {!loading && materialCount === 0 ? (
-                <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                  {labels.marketingMaterialsEmpty}
-                </p>
+                <div className="space-y-2 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4">
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.marketingMaterialsEmpty}
+                  </p>
+                  <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                    {labels.marketingMaterialsUploadBlocked}
+                  </p>
+                </div>
               ) : null}
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.marketingMaterialsUploadBlocked}
-              </p>
               <p className="text-xs text-[color:var(--aipify-text-muted)]">
                 {labels.marketingMaterialsIsolated}
               </p>
@@ -172,16 +187,36 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
           ) : null}
           {tab === "learning" ? (
             <>
-              <h2 className="font-semibold">{labels.marketingLearningTitle}</h2>
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.marketingLearningBody}
-              </p>
-              <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                {labels.marketingLearningEmpty}
-              </p>
-              <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                {labels.marketingLearningNoExam}
-              </p>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="space-y-2">
+                  <h2 className="font-semibold">{labels.marketingLearningTitle}</h2>
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                    {labels.marketingLearningBody}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-50"
+                  title={labels.marketingLearningCreateBlocked}
+                >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path d="M12 5v14M5 12h14" />
+                  </svg>
+                  {labels.marketingLearningTitle}
+                </button>
+              </div>
+              <div className="space-y-2 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4">
+                <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                  {labels.marketingLearningEmpty}
+                </p>
+                <p className="text-sm text-[color:var(--aipify-text-muted)]">
+                  {labels.marketingLearningCreateBlocked}
+                </p>
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {labels.marketingLearningNoExam}
+                </p>
+              </div>
             </>
           ) : null}
         </section>

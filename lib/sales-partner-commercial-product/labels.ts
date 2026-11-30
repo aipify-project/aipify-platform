@@ -167,6 +167,7 @@ export type SalesPartnerCommercialLabels = {
   marketingLinksTitle: string;
   marketingLinksBody: string;
   marketingLinksEmpty: string;
+  marketingInviteSellersCta: string;
   marketingMaterialsTitle: string;
   marketingMaterialsBody: string;
   marketingMaterialsEmpty: string;
@@ -177,6 +178,7 @@ export type SalesPartnerCommercialLabels = {
   marketingLearningBody: string;
   marketingLearningEmpty: string;
   marketingLearningNoExam: string;
+  marketingLearningCreateBlocked: string;
   salesHubTitle: string;
   salesHubSubtitle: string;
   salesHubTabSales: string;
@@ -320,6 +322,11 @@ export type SalesPartnerCommercialLabels = {
   recruitmentShare: string;
   recruitmentEdit: string;
   recruitmentLinkCopied: string;
+  recruitmentLinkTitle: string;
+  recruitmentSellerPortalTitle: string;
+  recruitmentSellerPortalBody: string;
+  recruitmentSellerPortalCopy: string;
+  recruitmentSellerPortalOpen: string;
   recruitmentFullPreview: string;
   recruitmentGateDiagnosis: string;
   recruitmentFormSubmit: string;
@@ -582,6 +589,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingLinksTitle: t(`${NS}.marketing.linksTitle`),
     marketingLinksBody: t(`${NS}.marketing.linksBody`),
     marketingLinksEmpty: t(`${NS}.marketing.linksEmpty`),
+    marketingInviteSellersCta: t(`${NS}.marketing.inviteSellersCta`),
     marketingMaterialsTitle: t(`${NS}.marketing.materialsTitle`),
     marketingMaterialsBody: t(`${NS}.marketing.materialsBody`),
     marketingMaterialsEmpty: t(`${NS}.marketing.materialsEmpty`),
@@ -592,6 +600,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingLearningBody: t(`${NS}.marketing.learningBody`),
     marketingLearningEmpty: t(`${NS}.marketing.learningEmpty`),
     marketingLearningNoExam: t(`${NS}.marketing.learningNoExam`),
+    marketingLearningCreateBlocked: t(`${NS}.marketing.learningCreateBlocked`),
     salesHubTitle: t(`${NS}.salesHub.title`),
     salesHubSubtitle: t(`${NS}.salesHub.subtitle`),
     salesHubTabSales: t(`${NS}.salesHub.tabSales`),
@@ -741,6 +750,11 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentShare: t(`${NS}.recruitment.share`),
     recruitmentEdit: t(`${NS}.recruitment.edit`),
     recruitmentLinkCopied: t(`${NS}.recruitment.linkCopied`),
+    recruitmentLinkTitle: t(`${NS}.recruitment.recruitmentLinkTitle`),
+    recruitmentSellerPortalTitle: t(`${NS}.recruitment.sellerPortalTitle`),
+    recruitmentSellerPortalBody: t(`${NS}.recruitment.sellerPortalBody`),
+    recruitmentSellerPortalCopy: t(`${NS}.recruitment.sellerPortalCopy`),
+    recruitmentSellerPortalOpen: t(`${NS}.recruitment.sellerPortalOpen`),
     recruitmentFullPreview: t(`${NS}.recruitment.fullPreview`),
     recruitmentGateDiagnosis: t(`${NS}.recruitment.gateDiagnosis`),
     recruitmentFormSubmit: t(`${NS}.recruitment.formSubmit`),

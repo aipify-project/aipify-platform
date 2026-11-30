@@ -13,6 +13,7 @@ export const APP_STORE_KNOWN_PRODUCT_HEROES: Record<string, string> = {
   "kompis-web": "/brand/kompis-web-product-visual.png",
   kompis_bedrift: "/brand/kompis-bedrift-product-visual.png",
   "kompis-bedrift": "/brand/kompis-bedrift-product-visual.png",
+  // Sales Partner / Design Pack: no verified product hero yet — logo fallback (do not reuse Web art).
 };
 
 export function resolveAppStoreHeroSrc(input: {

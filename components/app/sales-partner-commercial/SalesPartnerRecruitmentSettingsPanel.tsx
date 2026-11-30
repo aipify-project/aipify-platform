@@ -299,31 +299,31 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 />
               ))}
             </div>
+            {availableToAdd.length > 0 ? (
+              <div className="space-y-2">
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {labels.recruitmentAddLanguage}
+                </p>
+                <div
+                  className="flex flex-wrap gap-2"
+                  role="group"
+                  aria-label={labels.recruitmentAddLanguage}
+                >
+                  {availableToAdd.map((loc) => (
+                    <button
+                      key={loc}
+                      type="button"
+                      onClick={() => addLanguage(loc)}
+                      className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium hover:border-[#16954B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                    >
+                      <span aria-hidden>{LOCALE_FLAG[loc] ?? ""}</span>
+                      {LOCALE_LABELS[loc]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
             <div className="flex flex-wrap gap-2">
-              {availableToAdd.length > 0 ? (
-                <label className="inline-flex items-center gap-2 text-sm">
-                  <span className="sr-only">{labels.recruitmentAddLanguage}</span>
-                  <select
-                    className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-                    defaultValue=""
-                    onChange={(e) => {
-                      const v = e.target.value as Locale;
-                      if (v) {
-                        addLanguage(v);
-                        e.target.value = "";
-                      }
-                    }}
-                    aria-label={labels.recruitmentAddLanguage}
-                  >
-                    <option value="">{labels.recruitmentAddLanguage}</option>
-                    {availableToAdd.map((loc) => (
-                      <option key={loc} value={loc}>
-                        {LOCALE_LABELS[loc]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : null}
               <button
                 type="button"
                 onClick={onTranslateWithKompis}
