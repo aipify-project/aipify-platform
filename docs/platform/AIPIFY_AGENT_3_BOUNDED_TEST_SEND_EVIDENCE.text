@@ -1,0 +1,41 @@
+BOUNDED_TEST_SEND_EVIDENCE
+Date: 2026-11-30T05:53:32.160Z
+Owner token: YES_V22_BOUNDED_TEST_SEND:svein@aipify.ai
+
+SEND (exactly one)
+- ok: true
+- token: TRANSPORT_BOUNDED_TEST_SEND_COMPLETE
+- providerId (Resend): 01a22b03-ffe5-7518-9ded-6f833c095f11
+- acceptedAtIso: 2026-11-30T05:53:32.160Z
+- from: Aipify Group AS <partners@aipify.ai>
+- to: svein@aipify.ai
+- subject: Aipify kommunikasjonstest (avgrenset)
+- locale: no
+- recruitHref: https://aipify.ai/r/email-salepartner
+- idempotencyKey: bounded-test-v22:svein@aipify.ai:no:once
+- deployment: dpl_9hEbULmYQ6B98eF1GeZyVPurNaBd (aipify-platform Production Ready → app.aipify.ai)
+- route: POST /api/communication/v22-bounded-test-send
+- PRs: #708 (executor+route) · #710 (typecheck fix) · main includes both
+
+RESEND STATUS API
+- GET /emails/{id} returned 401 restricted_api_key
+- Production RESEND_API_KEY is send-only; acceptance id above is the provider proof from POST /emails
+- Inbox / Resend dashboard last_event verification remains owner-side (cannot read with send-restricted key)
+
+GATES AFTER SEND (closing)
+- BOUNDED_TEST_HTTP_ENDPOINT_ACTIVATED → false (follow-up commit)
+- BOUNDED_TEST_SEND_ACTIVATED = false (unchanged)
+- BOUNDED_TEST_APPROVED_RECIPIENT = null (unchanged)
+- SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false (unchanged)
+- SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = true (transport master remains; provider send closed)
+- AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED = false
+- AIPIFY_NEWSLETTER_TRANSPORT_ALLOWED = false
+- No suppressed outbox release
+- No other recipients
+
+DESIGN INCLUDED
+- Approved light logo header (aipify-logo-light.png)
+- Approved global footer with Norwegian recruitment CTA
+- Tracking: https://aipify.ai/r/email-salepartner
+
+END
