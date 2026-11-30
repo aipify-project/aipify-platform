@@ -1,0 +1,43 @@
+AIPIFY_AGENT_2_SHARED_MARKETING_DESIGN_STUDIO_AND_SELLER_JOURNEY_V10_YES
+Agent 2 | 2026-11-30 | helpers=0
+Prepared ONLY — EXECUTED=false for protected actions.
+
+────────────────────────────────────────
+ORDINARY CODE (auto-merge when gates green)
+────────────────────────────────────────
+Scope: Shared marketing UI shells, recruitment preview fix, overview dual cards + checklist,
+Design Studio chat-preview tiles, channel temporary brand marks, locales.
+No SQL · no Stripe · no Production grants · no public-chain edits · no external posting.
+
+Key paths:
+- components/shared-marketing/*
+- components/app/sales-partner-commercial/SalesPartnerRecruitmentPreviewClient.tsx
+- components/app/sales-partner-commercial/SalesPartnerRecruitmentOverviewCard.tsx
+- components/app/sales-partner-commercial/SalesPartnerSetupChecklist.tsx
+- components/app/sales-partner-commercial/SalesPartnerMarketingHubPanel.tsx
+- components/sales-partner/marketing-materials/SellerMarketingMaterialsCenter.tsx
+- components/shared-marketing/SharedMarketingSellerCampaignShelf.tsx
+- components/app/website-kompis/KompisDesignStudioPanel.tsx
+- lib/sales-partner-commercial-product/recruitment-preview-storage.ts
+- lib/shared-marketing/*
+- public/branding/shared-marketing-channels/*
+- locales/*/customer-app/growthPartners.json
+- locales/*/platform.json (sellers.materials.banner*)
+- app/platform/sellers/materials/page.tsx
+- docs/platform/AIPIFY_AGENT_2_SHARED_MARKETING_DESIGN_STUDIO_AND_SELLER_JOURNEY_V10_{RESULT,YES}.text
+
+────────────────────────────────────────
+SEPARATE OWNER YES (not this PR)
+────────────────────────────────────────
+Y-SM-WRITERS — Agent 4 SHARED_MARKETING_* + publish/storage/SQL
+Y-THEME-CORE — Agent 1 theme-core-contract-v1 on main + public theme runtime YES
+Y-SOCIAL-BRAND — official channel logo trademark clearance
+Y-VISUAL — owner D06 / E10 authenticated QA
+
+────────────────────────────────────────
+OWNER REPLY
+────────────────────────────────────────
+YES ordinary V10 code merge:
+  pack = AIPIFY_AGENT_2_SHARED_MARKETING_DESIGN_STUDIO_AND_SELLER_JOURNEY_V10_YES
+  scope = ordinary_code_only
+  sql = NO · stripe = NO · grants = NO · public_chain = NO

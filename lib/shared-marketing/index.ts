@@ -16,3 +16,8 @@ export {
   type SharedMarketingFormatDefinition,
   type SharedMarketingPublishEvent,
 } from "./channel-formats";
+export {
+  SHARED_MARKETING_CHANNEL_BRAND_SRC,
+  SHARED_MARKETING_CHANNEL_ASSET_GAP,
+} from "./channel-brand-assets";
+export { buildPlatformBannerLibraryLabels } from "./banner-library-labels";

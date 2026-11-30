@@ -284,7 +284,19 @@
       "materialsUploadCta": "Subir material",
       "materialsUploadBlocked": "La carga y publicación se abren cuando el almacenamiento esté autorizado para su organización.",
       "inviteSellersCta": "Invitar o aprobar vendedores",
-      "learningCreateBlocked": "Crear artículos de aprendizaje se abre cuando los escritores de aprendizaje del comercio estén autorizados para tu organización."
+      "learningCreateBlocked": "Crear artículos de aprendizaje se abre cuando los escritores de aprendizaje del comercio estén autorizados para tu organización.",
+      "tabBanners": "Banners",
+      "bannerLibraryTitle": "Biblioteca de banners",
+      "bannerLibrarySubtitle": "Elige canales y formatos; sube cuando la publicación esté desbloqueada para el programa.",
+      "bannerChannelsTitle": "Canales",
+      "bannerFormatsTitle": "Formatos",
+      "bannerUploadTitle": "Subir imágenes",
+      "bannerUploadHint": "Arrastra o elige archivos. Se conservan los originales; el formato se valida antes de publicar.",
+      "bannerCreatePackage": "Crear paquete de banners",
+      "bannerWritesBlocked": "La carga y publicación de banners permanecen cerradas hasta activar los writers de Core.",
+      "bannerFormatReadyNote": "Listo de formato significa publicado y validado por tamaño — no aprobación publicitaria ni publicación automática.",
+      "bannerEmptyCampaigns": "Aún no hay paquetes de banners.",
+      "bannerProgramKind": "Programa"
     },
     "salesHub": {
       "title": "Ventas y comisión",

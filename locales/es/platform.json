@@ -3235,5 +3235,22 @@
     "durationLifetime": "De por vida",
     "freeGrantNote": "La concesión administrativa es 0 NOK: no es suscripción de pago, evento de Stripe, venta ni comisión.",
     "previewHeading": "Vista previa"
+  },
+  "platform": {
+    "sellers": {
+      "materials": {
+        "bannerLibraryTitle": "Biblioteca de banners",
+        "bannerLibrarySubtitle": "Shared channel and format registry for Growth Partners marketing materials.",
+        "bannerChannelsTitle": "Canales",
+        "bannerFormatsTitle": "Formatos",
+        "bannerUploadTitle": "Subir imágenes",
+        "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
+        "bannerCreatePackage": "Crear paquete de banners",
+        "bannerWritesBlocked": "La carga y publicación de banners permanecen cerradas hasta activar los writers de Core.",
+        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerEmptyCampaigns": "Aún no hay paquetes de banners.",
+        "bannerProgramKind": "Programa"
+      }
+    }
   }
 }

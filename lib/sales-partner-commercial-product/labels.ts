@@ -162,8 +162,20 @@ export type SalesPartnerCommercialLabels = {
   marketingTitle: string;
   marketingSubtitle: string;
   marketingTabLinks: string;
+  marketingTabBanners: string;
   marketingTabMaterials: string;
   marketingTabLearning: string;
+  marketingBannerLibraryTitle: string;
+  marketingBannerLibrarySubtitle: string;
+  marketingBannerChannelsTitle: string;
+  marketingBannerFormatsTitle: string;
+  marketingBannerUploadTitle: string;
+  marketingBannerUploadHint: string;
+  marketingBannerCreatePackage: string;
+  marketingBannerWritesBlocked: string;
+  marketingBannerFormatReadyNote: string;
+  marketingBannerEmptyCampaigns: string;
+  marketingBannerProgramKind: string;
   marketingLinksTitle: string;
   marketingLinksBody: string;
   marketingLinksEmpty: string;
@@ -611,8 +623,20 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingTitle: t(`${NS}.marketing.title`),
     marketingSubtitle: t(`${NS}.marketing.subtitle`),
     marketingTabLinks: t(`${NS}.marketing.tabLinks`),
+    marketingTabBanners: t(`${NS}.marketing.tabBanners`),
     marketingTabMaterials: t(`${NS}.marketing.tabMaterials`),
     marketingTabLearning: t(`${NS}.marketing.tabLearning`),
+    marketingBannerLibraryTitle: t(`${NS}.marketing.bannerLibraryTitle`),
+    marketingBannerLibrarySubtitle: t(`${NS}.marketing.bannerLibrarySubtitle`),
+    marketingBannerChannelsTitle: t(`${NS}.marketing.bannerChannelsTitle`),
+    marketingBannerFormatsTitle: t(`${NS}.marketing.bannerFormatsTitle`),
+    marketingBannerUploadTitle: t(`${NS}.marketing.bannerUploadTitle`),
+    marketingBannerUploadHint: t(`${NS}.marketing.bannerUploadHint`),
+    marketingBannerCreatePackage: t(`${NS}.marketing.bannerCreatePackage`),
+    marketingBannerWritesBlocked: t(`${NS}.marketing.bannerWritesBlocked`),
+    marketingBannerFormatReadyNote: t(`${NS}.marketing.bannerFormatReadyNote`),
+    marketingBannerEmptyCampaigns: t(`${NS}.marketing.bannerEmptyCampaigns`),
+    marketingBannerProgramKind: t(`${NS}.marketing.bannerProgramKind`),
     marketingLinksTitle: t(`${NS}.marketing.linksTitle`),
     marketingLinksBody: t(`${NS}.marketing.linksBody`),
     marketingLinksEmpty: t(`${NS}.marketing.linksEmpty`),

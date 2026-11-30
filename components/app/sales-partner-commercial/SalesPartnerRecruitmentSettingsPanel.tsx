@@ -22,7 +22,10 @@ import {
   extractLocaleContentFromDraft,
   type RecruitmentLocaleVersionMap,
 } from "@/lib/sales-partner-commercial-product/recruitment-locale-versions";
-import { RECRUITMENT_PREVIEW_STORAGE_KEY } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
+import {
+  RECRUITMENT_PREVIEW_MESSAGE_TYPE,
+  writeRecruitmentPreviewToLocalStorage,
+} from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
 import { LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
@@ -172,13 +175,25 @@ export function SalesPartnerRecruitmentSettingsPanel({
       logoPath: draft.logoPath,
       destinationWebsiteUrl: draft.destinationWebsiteUrl,
     };
-    try {
-      sessionStorage.setItem(RECRUITMENT_PREVIEW_STORAGE_KEY, JSON.stringify(model));
-    } catch {
+    // localStorage is shared across tabs (sessionStorage is not — Safari new-tab bug).
+    if (!writeRecruitmentPreviewToLocalStorage(model)) {
       setNotice(labels.retry);
       return;
     }
-    window.open("/app/sales-partner/recruitment/preview", "_blank", "noopener,noreferrer");
+    // Do not use noopener — preview tab may request payload via postMessage.
+    const previewWin = window.open(
+      "/app/sales-partner/recruitment/preview",
+      "_blank",
+      "noreferrer",
+    );
+    try {
+      previewWin?.postMessage(
+        { type: RECRUITMENT_PREVIEW_MESSAGE_TYPE, model },
+        window.location.origin,
+      );
+    } catch {
+      /* storage path remains */
+    }
   }
 
   async function onSave() {

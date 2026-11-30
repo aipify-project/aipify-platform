@@ -9548,5 +9548,22 @@
     "planHeading": "Plan",
     "planStandard": "Standard",
     "planNotApplicable": "Ikke aktuelt"
+  },
+  "platform": {
+    "sellers": {
+      "materials": {
+        "bannerLibraryTitle": "Bannerbibliotek",
+        "bannerLibrarySubtitle": "Felles kanal- og formatregister for Growth Partners-markedsføringsmateriell.",
+        "bannerChannelsTitle": "Kanaler",
+        "bannerFormatsTitle": "Formater",
+        "bannerUploadTitle": "Last opp bilder",
+        "bannerUploadHint": "Opplasting er stengt til Core-writers og lagring er aktivert.",
+        "bannerCreatePackage": "Opprett bannerpakke",
+        "bannerWritesBlocked": "Opplasting og publisering av bannere er stengt til Core-writers er aktivert.",
+        "bannerFormatReadyNote": "Formatklar betyr publisert og størrelsesvalidert — ikke annonsegodkjenning.",
+        "bannerEmptyCampaigns": "Ingen bannerpakker ennå.",
+        "bannerProgramKind": "Program"
+      }
+    }
   }
 }

@@ -801,7 +801,19 @@
       "materialsUploadCta": "Upload materiale",
       "materialsUploadBlocked": "Upload og publicering åbner, når lagring er autoriseret for din organisation.",
       "inviteSellersCta": "Inviter eller godkend sælgere",
-      "learningCreateBlocked": "Oprettelse af læringsartikler åbnes, når merchant-forfattere til læring er autoriseret for din organisation."
+      "learningCreateBlocked": "Oprettelse af læringsartikler åbnes, når merchant-forfattere til læring er autoriseret for din organisation.",
+      "tabBanners": "Bannere",
+      "bannerLibraryTitle": "Bannerbibliotek",
+      "bannerLibrarySubtitle": "Vælg kanaler og formater, og upload derefter når publicering er låst op for programmet.",
+      "bannerChannelsTitle": "Kanaler",
+      "bannerFormatsTitle": "Formater",
+      "bannerUploadTitle": "Upload billeder",
+      "bannerUploadHint": "Træk og slip eller vælg filer. Originaler bevares; format valideres før publicering.",
+      "bannerCreatePackage": "Opret bannerpakke",
+      "bannerWritesBlocked": "Upload og publicering af bannere er lukket, indtil Core-writers er aktiveret.",
+      "bannerFormatReadyNote": "Formatklar betyder publiceret og størrelsesvalideret til en placering — ikke annoncegodkendelse eller automatisk posting.",
+      "bannerEmptyCampaigns": "Ingen bannerpakker endnu.",
+      "bannerProgramKind": "Program"
     },
     "salesHub": {
       "title": "Salg og provision",

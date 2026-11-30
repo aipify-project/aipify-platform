@@ -9787,5 +9787,22 @@
     "planHeading": "Plan",
     "planStandard": "Standard",
     "planNotApplicable": "Ej tillämpligt"
+  },
+  "platform": {
+    "sellers": {
+      "materials": {
+        "bannerLibraryTitle": "Bannernbibliotek",
+        "bannerLibrarySubtitle": "Shared channel and format registry for Growth Partners marketing materials.",
+        "bannerChannelsTitle": "Kanaler",
+        "bannerFormatsTitle": "Format",
+        "bannerUploadTitle": "Ladda upp bilder",
+        "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
+        "bannerCreatePackage": "Skapa bannerpaket",
+        "bannerWritesBlocked": "Uppladdning och publicering av banners är stängd tills Core-writers är aktiverade.",
+        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerEmptyCampaigns": "Inga bannerpaket ännu.",
+        "bannerProgramKind": "Program"
+      }
+    }
   }
 }
