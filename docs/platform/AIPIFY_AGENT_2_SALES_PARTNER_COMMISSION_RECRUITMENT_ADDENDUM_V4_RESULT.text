@@ -4,6 +4,15 @@ Feature owner: CUSTOMER APP (presentation) · Agent 4 owns merchant writers/rule
 
 BRANCH: agent/sp-commission-recruitment-addendum-v4
 BASE: origin/main @ a4ce53358 (#726 ancestry present via a18ea5526)
+PR: https://github.com/aipify-project/aipify-platform/pull/728 MERGED
+MERGE: 2084776062058cf9035cf9bf7d2dee78ebce5c79
+FEATURE HEAD: 06c08e16a12aaad6d9ff5e14c4f6d76ba068dccb
+LIVE: YES (both Production READY + aliases)
+  - aipify-platform: dpl_24xurV1UffrsBHYFdgCYCBYZw6JX → app.aipify.ai
+  - aipify-platform-iz5z: dpl_E7kSZywW2ZChCyv4J51rAnNKPBEy → aipify.ai / www.aipify.ai
+Preview (pre-merge HEAD):
+  - dpl_TQyyiMDmpBrajMvy9PFEXBwqctZu
+  - dpl_5W1E8TBWyzA1LkJ8FddSipgxUay9
 COMPLETE: NO (VISUAL_QA_BLOCKED; writers fail-closed pending Agent 4 + owner YES)
 
 ────────────────────────────────────────────────────────────────────────
