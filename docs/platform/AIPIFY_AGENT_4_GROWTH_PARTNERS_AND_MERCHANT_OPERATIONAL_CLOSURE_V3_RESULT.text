@@ -71,22 +71,26 @@ npx tsx lib/certified-sales-partner/seller-ranking.test.ts → 8 pass
 ────────────────────────────────────────
 DEPLOY / PR
 ────────────────────────────────────────
-- PR: https://github.com/aipify-project/aipify-platform/pull/740
-- Commit: cf5b70c02
-- Merge / Production aliases: pending CI green
+- PR: https://github.com/aipify-project/aipify-platform/pull/740 MERGED
+- Squash SHA: 445e994b4
+- Production:
+  - app.aipify.ai → dpl_UKtRjLBpgBt81eNRzBwYaMiDUM2o READY · SHA 445e994b4
+  - aipify.ai → dpl_3bemsUdEpM1QSxULjM43ErPz2HbY READY · SHA 445e994b4
+- #713 (9af063492) still in origin/main ancestry: YES
 
 ────────────────────────────────────────
 STATUS FLAGS
 ────────────────────────────────────────
-CODE_READY: yes (P1 + G1 subset)
+CODE_READY: yes (P1 + G1 subset LIVE)
 INTEGRATION_READY: no (merchant writers)
-LIVE: pending this PR
-OPERATIONAL: no
+LIVE: yes (P1 Platform sellers on Production aliases)
+OPERATIONAL: no (owner journey + merchant writers open)
 E2E_VERIFIED: no
+VISUAL_QA_BLOCKED: yes (no owner session)
 COMPLETE: false
 
 NEXT EXECUTABLE STEP
-1) Merge ordinary P1 code when gates green → verify Production aliases include merge ancestry
-2) Owner Platform QA: /platform/sellers overview Top 5 + follow-up + partner Historikk locale
-3) Owner review Staging YES PACK → exact YES before Core writer SQL
-4) Continue M01–M07 / G2–G4 after writers activated
+1) Owner Platform QA: /platform/sellers overview Top 5 + follow-up + partner Historikk locale
+2) Owner review Staging YES PACK → exact YES before Core writer SQL / Staging env
+3) Continue M01–M07 / G2–G4 after writers activated
+4) Provide Growth Partners master source if P2 completion required
