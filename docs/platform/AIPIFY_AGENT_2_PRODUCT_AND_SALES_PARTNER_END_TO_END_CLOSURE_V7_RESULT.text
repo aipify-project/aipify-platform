@@ -49,6 +49,7 @@ RELEASE
 - Merge SHA: cc348f99c0924fc617051192c4bbad46dd28f288
 - Feature SHA: 7e575d11c
 - Preview both projects: READY on feature SHA before merge
-- Production: pending READY confirmation on merge SHA (both projects)
-- CODE_LIVE: YES after both Production READY
+- Production both READY on merge SHA: aipify-platform dpl_BkwCNTN2zuyG846spS8YZ5qLN88S · aipify-platform-iz5z dpl_3gkwz7fcaihMT22h7ZTkhqQwwsdK
+- Aliases: app.aipify.ai · aipify.ai · www.aipify.ai
+- CODE_LIVE: YES
 - OPERATIONAL / COMPLETE: NO (E2E_BLOCKED auth; writer gates Agent 4/3/1)
