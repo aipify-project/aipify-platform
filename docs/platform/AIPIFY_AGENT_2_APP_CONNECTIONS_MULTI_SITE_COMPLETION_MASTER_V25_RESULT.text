@@ -135,7 +135,11 @@ CROSS-AGENT
 - Agent 4: Growth/Sales Partner untouched
 
 PR / MERGE / DEPLOY
-- PR: (filled after open)
-- Head SHA: (filled after push)
-- Merge SHA: pending
-- Production deploys: pending READY on aipify-platform + aipify-platform-iz5z
+- PR: https://github.com/aipify-project/aipify-platform/pull/699
+- Head SHA: dc11b7d7c8a6561c14827c08b7c41a94cdbd8f95 (includes main #698 capacity-snapshot reconcile)
+- Feature commits: 82dfa8603 · 8da55d1ac · dc11b7d7c
+- Merge SHA: 5865610945891f9bc74e0cfdbf9f9d6add2b8ea6
+- Production commit status: success — Vercel aipify-platform + aipify-platform-iz5z READY
+- Production aliases (unchanged): app.aipify.ai · aipify.ai
+- LIVE track: CODE merged + both Production READY; COMPLETE still blocked on E2E + YES A/B for 2/2/0 pool truth
+- Zero-helper compliance: YES
