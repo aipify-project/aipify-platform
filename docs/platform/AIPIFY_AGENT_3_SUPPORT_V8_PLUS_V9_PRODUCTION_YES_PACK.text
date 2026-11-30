@@ -1,0 +1,36 @@
+AIPIFY_AGENT_3_SUPPORT — PRODUCTION INSTALL YES PACK (V8 + V9)
+PREPARED ONLY — NOT AUTHORIZATION · DO NOT APPLY UNDER THIS FILE ALONE
+helpers=0 · No Staging mutation via this pack · No email · No Stripe · No auth/MFA · No C28E10B3
+
+PRECONDITIONS
+1) Staging V8 applied + V9 residual applied + S1–S7 PASS including public reply + multi-ticket notify
+2) ACL parity verified: helpers no EXECUTE for anon/authenticated; public RPCs only
+3) Baseline counts captured on Production before apply
+4) Rollback: restore prior function/trigger/index/constraint bodies; retain notification history
+
+APPLY ORDER (Production qbcqoixhrvhnuwphefvw ONLY after exact YES)
+  1) platform_support_core_security_final_closure_v8.sql
+     SHA256 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  2) platform_support_core_security_final_closure_v9.sql
+     SHA256 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+
+POSTFLIGHT
+  draft markers PREPARED_ONLY_*_v8 and *_v9
+  trigger trg_psv8_notify_new_support_ticket
+  unique index includes ticket_id
+  public_reply_idempotency has payload_hash + platform_message_id
+  assigned_support_owner_id FK → auth.users
+
+BOUNDED EMAIL (separate token — never implied by SQL YES)
+  YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  (Production email requires its own explicit token — not prepared as Production send here)
+
+OWNER APPROVAL PHRASE (Production)
+
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V8_PLUS_V9_PRODUCTION_INSTALL
+  files=v8.sql+v9.sql
+  sha256_v8=31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+  sha256_v9=651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+  env=production:qbcqoixhrvhnuwphefvw
+  email=forbidden
+  staging_pass_required=true
