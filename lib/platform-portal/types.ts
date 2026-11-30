@@ -435,15 +435,10 @@ export type PlatformPortalCustomerDetailLabels = {
     cancel: string;
     reasonLabel: string;
     reasonPlaceholder: string;
-    reasonRequiredHint: string;
     ticketLabel: string;
     ticketPlaceholder: string;
     confirmLabel: string;
     confirmInvoiceLabel: string;
-    confirmRequiredHint: string;
-    confirmInvoiceRequiredHint: string;
-    nothingChangedHint: string;
-    saveBlockedTitle: string;
     coreGateLocked: string;
     success: string;
     errorGeneric: string;
