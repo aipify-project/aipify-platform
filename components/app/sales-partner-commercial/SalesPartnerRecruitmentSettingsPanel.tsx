@@ -5,6 +5,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
+import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import {
   defaultRecruitmentLandingDraft,
   RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
@@ -12,23 +13,50 @@ import {
   validateRecruitmentLandingDraft,
   type RecruitmentLandingDraft,
 } from "@/lib/sales-partner-commercial-product/recruitment-landing";
+import {
+  RECRUITMENT_EDITABLE_LOCALES,
+  RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED,
+  applyLocaleContentToDraft,
+  emptyRecruitmentLocaleContent,
+  extractLocaleContentFromDraft,
+  type RecruitmentLocaleVersionMap,
+} from "@/lib/sales-partner-commercial-product/recruitment-locale-versions";
+import { LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
   organizationName?: string | null;
+  /** Operator UI locale — distinct from content language being edited. */
+  operatorLocale?: Locale;
 };
 
-/**
- * Settings → Recruitment landing — fixed Aipify hero; owner content fields only.
- */
-export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName }: Props) {
+const LOCALE_FLAG: Partial<Record<Locale, string>> = {
+  en: "🇬🇧",
+  no: "🇳🇴",
+  sv: "🇸🇪",
+  da: "🇩🇰",
+  pl: "🇵🇱",
+  uk: "🇺🇦",
+  es: "🇪🇸",
+};
+
+export function SalesPartnerRecruitmentSettingsPanel({
+  labels,
+  organizationName,
+  operatorLocale = "en",
+}: Props) {
   const defaults = useMemo(
     () => defaultRecruitmentLandingDraft(organizationName),
     [organizationName],
   );
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState<RecruitmentLandingDraft>(defaults);
+  const [contentLocale, setContentLocale] = useState<Locale>(operatorLocale);
+  const [enabledLocales, setEnabledLocales] = useState<Locale[]>([operatorLocale]);
+  const [versions, setVersions] = useState<RecruitmentLocaleVersionMap>({});
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -43,14 +71,28 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
         const data = (await res.json().catch(() => null)) as {
           landing?: Partial<RecruitmentLandingDraft>;
           organizationName?: string;
+          localeVersions?: RecruitmentLocaleVersionMap;
+          contentLocale?: Locale;
         } | null;
         if (cancelled) return;
-        if (data?.landing) {
-          setDraft({
-            ...defaultRecruitmentLandingDraft(data.organizationName ?? organizationName),
-            ...data.landing,
-          });
-        }
+        const base = defaultRecruitmentLandingDraft(
+          data?.organizationName ?? organizationName,
+        );
+        const landing = data?.landing ? { ...base, ...data.landing } : base;
+        setDraft(landing);
+        const initialLocale =
+          data?.contentLocale && RECRUITMENT_EDITABLE_LOCALES.includes(data.contentLocale)
+            ? data.contentLocale
+            : operatorLocale;
+        setContentLocale(initialLocale);
+        const map: RecruitmentLocaleVersionMap = {
+          ...(data?.localeVersions ?? {}),
+          [initialLocale]: extractLocaleContentFromDraft(landing),
+        };
+        setVersions(map);
+        setEnabledLocales(
+          RECRUITMENT_EDITABLE_LOCALES.filter((loc) => map[loc] != null || loc === initialLocale),
+        );
       } catch {
         if (!cancelled) setNotice(labels.retry);
       } finally {
@@ -60,10 +102,59 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
     return () => {
       cancelled = true;
     };
-  }, [labels.retry, organizationName]);
+  }, [labels.retry, organizationName, operatorLocale]);
 
-  function patch<K extends keyof RecruitmentLandingDraft>(key: K, value: RecruitmentLandingDraft[K]) {
+  function persistCurrentLocaleIntoMap(
+    current: RecruitmentLandingDraft,
+    locale: Locale,
+    map: RecruitmentLocaleVersionMap,
+  ): RecruitmentLocaleVersionMap {
+    return {
+      ...map,
+      [locale]: extractLocaleContentFromDraft(current),
+    };
+  }
+
+  function switchContentLocale(next: Locale) {
+    if (next === contentLocale) return;
+    setVersions((prev) => {
+      const saved = persistCurrentLocaleIntoMap(draft, contentLocale, prev);
+      const nextContent = saved[next] ?? emptyRecruitmentLocaleContent();
+      setDraft(applyLocaleContentToDraft(draft, nextContent));
+      return saved;
+    });
+    setContentLocale(next);
+    setNotice(null);
+  }
+
+  function addLanguage(locale: Locale) {
+    if (enabledLocales.includes(locale)) {
+      switchContentLocale(locale);
+      return;
+    }
+    setEnabledLocales((prev) => [...prev, locale]);
+    setVersions((prev) => {
+      const saved = persistCurrentLocaleIntoMap(draft, contentLocale, prev);
+      const nextContent = saved[locale] ?? emptyRecruitmentLocaleContent();
+      setDraft(applyLocaleContentToDraft(draft, nextContent));
+      return { ...saved, [locale]: nextContent };
+    });
+    setContentLocale(locale);
+  }
+
+  function patch<K extends keyof RecruitmentLandingDraft>(
+    key: K,
+    value: RecruitmentLandingDraft[K],
+  ) {
     setDraft((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function onTranslateWithKompis() {
+    if (!RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED) {
+      setNotice(labels.recruitmentTranslateBlocked);
+      return;
+    }
+    setNotice(labels.recruitmentTranslateBlocked);
   }
 
   async function onSave() {
@@ -75,12 +166,18 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
     }
     setSaving(true);
     setNotice(null);
+    const nextVersions = persistCurrentLocaleIntoMap(validated.value, contentLocale, versions);
+    setVersions(nextVersions);
     try {
       const res = await fetch("/api/app/sales-partner/recruitment", {
         method: "PATCH",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(validated.value),
+        body: JSON.stringify({
+          ...validated.value,
+          contentLocale,
+          localeVersions: nextVersions,
+        }),
       });
       const data = (await res.json().catch(() => null)) as {
         saved?: boolean;
@@ -108,6 +205,11 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
     }
   }
 
+  const availableToAdd = RECRUITMENT_EDITABLE_LOCALES.filter(
+    (loc) => !enabledLocales.includes(loc),
+  );
+  const localeStatus = versions[contentLocale]?.status ?? "draft";
+
   if (loading) {
     return (
       <div className="flex min-h-[240px] items-center justify-center">
@@ -123,64 +225,197 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
         <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
           {labels.recruitmentSubtitle}
         </p>
-        <AipifyStatusBadge
-          kind={draft.status === "published" ? "completed" : "waiting"}
-          label={
-            draft.status === "published"
-              ? labels.recruitmentStatusPublished
-              : labels.recruitmentStatusDraft
-          }
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <AipifyStatusBadge
+            kind={draft.status === "published" ? "completed" : "waiting"}
+            label={
+              draft.status === "published"
+                ? labels.recruitmentStatusPublished
+                : labels.recruitmentStatusDraft
+            }
+          />
+          <AipifyStatusBadge
+            kind={localeStatus === "published" ? "completed" : "waiting"}
+            label={`${LOCALE_LABELS[contentLocale]}: ${
+              localeStatus === "published"
+                ? labels.recruitmentStatusPublished
+                : labels.recruitmentStatusDraft
+            }`}
+          />
+        </div>
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+          {labels.recruitmentOperatorLocaleHint.replace(
+            "{locale}",
+            LOCALE_LABELS[operatorLocale],
+          )}
+        </p>
       </header>
 
       <div className="grid gap-4 xl:grid-cols-12">
-        <section className={`${AppLayoutClasses.card} xl:col-span-7 space-y-3`}>
+        <section className={`${AppLayoutClasses.card} xl:col-span-7 space-y-4`}>
           <h2 className="font-semibold">{labels.recruitmentEditorTitle}</h2>
-          {(
-            [
-              ["companyDisplayName", labels.fieldCompany],
-              ["programDisplayName", labels.fieldProgram],
-              ["headline", labels.recruitmentHeadline],
-              ["intro", labels.recruitmentIntro],
-              ["benefitsText", labels.recruitmentBenefits],
-              ["supportContact", labels.fieldSupport],
-              ["destinationWebsiteUrl", labels.fieldWebsite],
-              ["termsUrl", labels.fieldTerms],
-              ["privacyUrl", labels.fieldPrivacy],
-              ["slugCandidate", labels.recruitmentSlug],
-            ] as const
-          ).map(([key, label]) => (
-            <label key={key} className="block space-y-1 text-sm">
-              <span className="text-[color:var(--aipify-text-secondary)]">{label}</span>
-              {key === "intro" || key === "benefitsText" ? (
-                <textarea
-                  value={String(draft[key] ?? "")}
-                  onChange={(e) => patch(key, e.target.value)}
-                  rows={key === "intro" ? 4 : 3}
-                  className="w-full rounded-xl border px-3 py-2"
+
+          {/* Language administration */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.recruitmentLanguagesTitle}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {enabledLocales.map((loc) => (
+                <CommissionChoiceTile
+                  key={loc}
+                  selected={contentLocale === loc}
+                  label={`${LOCALE_FLAG[loc] ?? ""} ${LOCALE_LABELS[loc]}`.trim()}
+                  description={
+                    (versions[loc]?.status ?? "draft") === "published"
+                      ? labels.recruitmentStatusPublished
+                      : labels.recruitmentStatusDraft
+                  }
+                  onSelect={() => switchContentLocale(loc)}
                 />
-              ) : (
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {availableToAdd.length > 0 ? (
+                <label className="inline-flex items-center gap-2 text-sm">
+                  <span className="sr-only">{labels.recruitmentAddLanguage}</span>
+                  <select
+                    className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
+                    defaultValue=""
+                    onChange={(e) => {
+                      const v = e.target.value as Locale;
+                      if (v) {
+                        addLanguage(v);
+                        e.target.value = "";
+                      }
+                    }}
+                    aria-label={labels.recruitmentAddLanguage}
+                  >
+                    <option value="">{labels.recruitmentAddLanguage}</option>
+                    {availableToAdd.map((loc) => (
+                      <option key={loc} value={loc}>
+                        {LOCALE_LABELS[loc]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : null}
+              <button
+                type="button"
+                onClick={onTranslateWithKompis}
+                disabled={!RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED}
+                className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                title={labels.recruitmentTranslateBlocked}
+              >
+                {labels.recruitmentTranslateWithKompis}
+              </button>
+            </div>
+          </div>
+
+          {/* Shared identity */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.recruitmentSharedIdentity}
+            </p>
+            {(
+              [
+                ["companyDisplayName", labels.fieldCompany],
+                ["supportContact", labels.fieldSupport],
+                ["destinationWebsiteUrl", labels.fieldWebsite],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="block space-y-1 text-sm">
+                <span className="text-[color:var(--aipify-text-secondary)]">{label}</span>
                 <input
                   value={String(draft[key] ?? "")}
                   onChange={(e) => patch(key, e.target.value)}
-                  className="w-full rounded-xl border px-3 py-2"
+                  className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
                 />
+              </label>
+            ))}
+          </div>
+
+          {/* Localized content */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.recruitmentLocalizedContent.replace(
+                "{locale}",
+                LOCALE_LABELS[contentLocale],
               )}
-            </label>
-          ))}
+            </p>
+            {(
+              [
+                ["programDisplayName", labels.fieldProgram],
+                ["headline", labels.recruitmentHeadline],
+                ["intro", labels.recruitmentIntro],
+                ["benefitsText", labels.recruitmentBenefits],
+                ["termsUrl", labels.fieldTerms],
+                ["privacyUrl", labels.fieldPrivacy],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="block space-y-1 text-sm">
+                <span className="text-[color:var(--aipify-text-secondary)]">{label}</span>
+                {key === "intro" || key === "benefitsText" ? (
+                  <textarea
+                    value={String(draft[key] ?? "")}
+                    onChange={(e) => patch(key, e.target.value)}
+                    rows={key === "intro" ? 4 : 5}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                ) : (
+                  <input
+                    value={String(draft[key] ?? "")}
+                    onChange={(e) => patch(key, e.target.value)}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                )}
+              </label>
+            ))}
+          </div>
+
+          {/* Advanced: slug */}
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => setAdvancedOpen((v) => !v)}
+              className="flex w-full items-center justify-between rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              aria-expanded={advancedOpen}
+            >
+              <span>{labels.recruitmentAdvancedSlug}</span>
+              <span className="text-[color:var(--aipify-text-muted)]" aria-hidden>
+                {advancedOpen ? "−" : "+"}
+              </span>
+            </button>
+            {advancedOpen ? (
+              <label className="block space-y-1 text-sm">
+                <span className="text-[color:var(--aipify-text-secondary)]">
+                  {labels.recruitmentSlug}
+                </span>
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {labels.recruitmentSlugHint}
+                </p>
+                <input
+                  value={draft.slugCandidate}
+                  onChange={(e) => patch("slugCandidate", e.target.value)}
+                  className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                />
+              </label>
+            ) : null}
+          </div>
+
           <div className="flex flex-wrap gap-3 pt-2">
             <button
               type="button"
               disabled={saving || !RECRUITMENT_LANDING_WRITES_ACTIVATED}
               onClick={() => void onSave()}
-              className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
               {labels.save}
             </button>
             <button
               type="button"
               disabled={!RECRUITMENT_LANDING_PUBLISH_ACTIVATED}
-              className="rounded-xl border border-[color:var(--aipify-border)] px-4 py-2 text-sm font-semibold disabled:opacity-50"
+              className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
               title={labels.recruitmentPublishBlocked}
             >
               {labels.recruitmentPublish}
@@ -198,11 +433,29 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
         </section>
 
         <aside className={`${AppLayoutClasses.card} xl:col-span-5 space-y-3`}>
-          <h2 className="font-semibold">{labels.recruitmentPreviewTitle}</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">{labels.recruitmentPreviewTitle}</h2>
+            <div className="flex gap-1">
+              <CommissionChoiceTile
+                selected={previewMode === "desktop"}
+                label={labels.recruitmentPreviewDesktop}
+                onSelect={() => setPreviewMode("desktop")}
+              />
+              <CommissionChoiceTile
+                selected={previewMode === "mobile"}
+                label={labels.recruitmentPreviewMobile}
+                onSelect={() => setPreviewMode("mobile")}
+              />
+            </div>
+          </div>
           <p className="text-xs text-[color:var(--aipify-text-muted)]">
             {labels.recruitmentFixedHeroNote}
           </p>
-          <div className="overflow-hidden rounded-xl border border-[color:var(--aipify-border)]">
+          <div
+            className={`mx-auto overflow-hidden rounded-xl border border-[color:var(--aipify-border)] ${
+              previewMode === "mobile" ? "max-w-[320px]" : "w-full"
+            }`}
+          >
             <div className="relative bg-[color:var(--aipify-companion-purple)] px-4 pb-10 pt-6 text-center text-white">
               <p className="text-xs uppercase tracking-wide opacity-90">Aipify</p>
               <div className="mx-auto mt-4 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/70 bg-white/15 text-xs font-semibold">
@@ -216,7 +469,9 @@ export function SalesPartnerRecruitmentSettingsPanel({ labels, organizationName 
               </p>
             </div>
             <div className="space-y-2 bg-white px-4 py-4 text-sm">
-              <p className="font-semibold">{draft.companyDisplayName || labels.fieldCompany}</p>
+              <p className="font-semibold">
+                {draft.companyDisplayName || labels.fieldCompany}
+              </p>
               <p className="text-[color:var(--aipify-text-secondary)]">
                 {draft.intro || labels.recruitmentPreviewIntroFallback}
               </p>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
+import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import {
   PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
   defaultProductCommissionDraft,
@@ -24,10 +25,17 @@ type ListRow = {
 
 type Props = { labels: SalesPartnerCommercialLabels };
 
+const TRIGGERS: ProductEarningTrigger[] = [
+  "first_confirmed_payment",
+  "second_distinct_paid_period",
+  "every_qualifying_payment",
+];
+
 export function SalesPartnerProductCommissionPanel({ labels }: Props) {
   const [rows, setRows] = useState<ListRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
+  const [mappingOpen, setMappingOpen] = useState(false);
   const [draft, setDraft] = useState<ProductCommissionRegisterDraft>(defaultProductCommissionDraft());
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -70,6 +78,7 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
     const validated = validateProductCommissionDraft(draft);
     if (!validated.ok) {
       setNotice(labels.productCommissionInvalid);
+      setMappingOpen(true);
       return;
     }
     setSaving(true);
@@ -85,6 +94,7 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
       if (data?.persisted === true) {
         setNotice(labels.productCommissionSaved);
         setEditing(false);
+        setMappingOpen(false);
         setDraft(defaultProductCommissionDraft());
         await reload();
       } else {
@@ -93,6 +103,13 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
     } finally {
       setSaving(false);
     }
+  }
+
+  function cancelEdit() {
+    setEditing(false);
+    setMappingOpen(false);
+    setDraft(defaultProductCommissionDraft());
+    setNotice(null);
   }
 
   return (
@@ -105,7 +122,7 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
           {labels.productCommissionGeneralLinkHint}{" "}
           <Link
-            href="/app/sales-partner/settings?tab=commission"
+            href="/app/sales-partner/sales?tab=rules"
             className="underline text-[color:var(--aipify-link)]"
           >
             {labels.salesHubTabRules}
@@ -140,7 +157,17 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.id} className="border-b last:border-0">
-                  <td className="px-3 py-2">{row.draft.productName}</td>
+                  <td className="px-3 py-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] text-[10px] font-semibold text-[color:var(--aipify-text-muted)]"
+                        aria-hidden
+                      >
+                        {(row.draft.productName || "?").trim().slice(0, 2).toUpperCase()}
+                      </span>
+                      <span>{row.draft.productName}</span>
+                    </div>
+                  </td>
                   <td className="px-3 py-2">
                     {row.draft.referencePriceMajor != null
                       ? `${row.draft.referencePriceMajor} ${row.draft.currency}`
@@ -151,7 +178,10 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
                       ? `${row.draft.fixedAmountMajor ?? "—"} ${row.draft.currency}`
                       : `${row.draft.percentRate ?? "—"}%`}
                   </td>
-                  <td className="px-3 py-2">{row.draft.earningTrigger}</td>
+                  <td className="px-3 py-2">
+                    {labels.productCommissionTriggers[row.draft.earningTrigger] ??
+                      row.draft.earningTrigger}
+                  </td>
                   <td className="px-3 py-2">{row.mappingStatus}</td>
                   <td className="px-3 py-2">{row.draft.publicationStatus}</td>
                 </tr>
@@ -170,193 +200,235 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
           {labels.productCommissionAdd}
         </button>
       ) : (
-        <section className={`${AppLayoutClasses.card} space-y-4`}>
+        <section className={`${AppLayoutClasses.card} space-y-5`}>
           <h3 className="font-semibold">{labels.productCommissionFormTitle}</h3>
 
-          <label className="block text-sm space-y-1">
-            <span>{labels.productCommissionColName}</span>
-            <input
-              value={draft.productName}
-              onChange={(e) => setDraft((p) => ({ ...p, productName: e.target.value }))}
-              className="w-full rounded-xl border px-3 py-2"
-            />
-          </label>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="text-sm space-y-1">
-              <span>{labels.productCommissionColPrice}</span>
-              <input
-                type="number"
-                min={0}
-                step="0.01"
-                value={draft.referencePriceMajor ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({
-                    ...p,
-                    referencePriceMajor: e.target.value === "" ? null : Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-xl border px-3 py-2"
-              />
-            </label>
-            <label className="text-sm space-y-1">
-              <span>{labels.commissionRuleCurrency}</span>
-              <input
-                value={draft.currency}
-                onChange={(e) => setDraft((p) => ({ ...p, currency: e.target.value }))}
-                className="w-full rounded-xl border px-3 py-2"
-                maxLength={3}
-              />
-            </label>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {(["fixed", "percent"] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => selectMode(mode)}
-                className={`rounded-xl px-4 py-3 text-sm font-medium ${
-                  draft.mode === mode
-                    ? "border-2 border-emerald-500 bg-white"
-                    : "border border-[color:var(--aipify-border)] bg-white"
-                }`}
-              >
-                {mode === "fixed" ? labels.commissionRuleFixed : labels.commissionRulePercent}
-              </button>
-            ))}
-          </div>
-
-          {draft.mode === "fixed" ? (
-            <label className="block text-sm space-y-1 max-w-xs">
-              <span>{labels.commissionRuleAmount}</span>
-              <input
-                type="number"
-                min={0}
-                step="0.01"
-                value={draft.fixedAmountMajor ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({
-                    ...p,
-                    fixedAmountMajor: e.target.value === "" ? null : Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-xl border px-3 py-2"
-              />
-            </label>
-          ) : (
-            <label className="block text-sm space-y-1 max-w-xs">
-              <span>{labels.commissionRulePercent}</span>
-              <input
-                type="number"
-                min={0}
-                max={100}
-                step="0.01"
-                value={draft.percentRate ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({
-                    ...p,
-                    percentRate: e.target.value === "" ? null : Number(e.target.value),
-                  }))
-                }
-                className="w-full rounded-xl border px-3 py-2"
-              />
-            </label>
-          )}
-
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                "first_confirmed_payment",
-                "second_distinct_paid_period",
-                "every_qualifying_payment",
-              ] as const
-            ).map((trigger) => (
-              <button
-                key={trigger}
-                type="button"
-                onClick={() => selectTrigger(trigger)}
-                className={`rounded-xl px-3 py-2 text-sm ${
-                  draft.earningTrigger === trigger
-                    ? "border-2 border-emerald-500 bg-white"
-                    : "border border-[color:var(--aipify-border)] bg-white"
-                }`}
-              >
-                {labels.productCommissionTriggers[trigger]}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid gap-3 sm:grid-cols-3">
-            <label className="text-sm space-y-1">
-              <span>{labels.productCommissionProvider}</span>
-              <input
-                value={draft.providerNamespace ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({
-                    ...p,
-                    providerNamespace: e.target.value.trim() ? e.target.value : null,
-                  }))
-                }
-                className="w-full rounded-xl border px-3 py-2"
-              />
-            </label>
-            <label className="text-sm space-y-1">
-              <span>{labels.productCommissionExternalProduct}</span>
-              <input
-                value={draft.externalProductId ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({
-                    ...p,
-                    externalProductId: e.target.value.trim() ? e.target.value : null,
-                  }))
-                }
-                className="w-full rounded-xl border px-3 py-2"
-              />
-            </label>
-            <label className="text-sm space-y-1">
-              <span>{labels.productCommissionExternalVariant}</span>
-              <input
-                value={draft.externalVariantId ?? ""}
-                onChange={(e) =>
-                  setDraft((p) => ({
-                    ...p,
-                    externalVariantId: e.target.value.trim() ? e.target.value : null,
-                  }))
-                }
-                className="w-full rounded-xl border px-3 py-2"
-              />
-            </label>
-          </div>
-
-          <label className="block text-sm space-y-1">
-            <span>{labels.productCommissionSalesPage}</span>
-            <input
-              value={draft.salesPageUrl ?? ""}
-              onChange={(e) =>
-                setDraft((p) => ({
-                  ...p,
-                  salesPageUrl: e.target.value.trim() ? e.target.value : null,
-                }))
-              }
-              className="w-full rounded-xl border px-3 py-2"
-              placeholder="https://"
-            />
-          </label>
-
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.productCommissionPreviewHint}
-          </p>
-          {preview.sellerCommissionMajor != null ? (
-            <p className="text-sm">
-              {labels.productCommissionPreview
-                .replace("{commission}", String(preview.sellerCommissionMajor))
-                .replace("{remaining}", String(preview.remainingAfterCommissionMajor ?? "—"))
-                .replace("{currency}", draft.currency)}
+          {/* Product identity */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionSectionProduct}
             </p>
-          ) : null}
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div
+                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] text-xs font-medium text-[color:var(--aipify-text-muted)]"
+                role="img"
+                aria-label={labels.productCommissionImagePlaceholder}
+              >
+                {draft.productName.trim()
+                  ? draft.productName.trim().slice(0, 2).toUpperCase()
+                  : labels.productCommissionImagePlaceholder}
+              </div>
+              <div className="min-w-0 flex-1 space-y-3">
+                <label className="block space-y-1 text-sm">
+                  <span>{labels.productCommissionColName}</span>
+                  <input
+                    value={draft.productName}
+                    onChange={(e) => setDraft((p) => ({ ...p, productName: e.target.value }))}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                </label>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="space-y-1 text-sm">
+                    <span>{labels.productCommissionColPrice}</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step="0.01"
+                      value={draft.referencePriceMajor ?? ""}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          referencePriceMajor:
+                            e.target.value === "" ? null : Number(e.target.value),
+                        }))
+                      }
+                      className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm">
+                    <span>{labels.commissionRuleCurrency}</span>
+                    <input
+                      value={draft.currency}
+                      onChange={(e) => setDraft((p) => ({ ...p, currency: e.target.value }))}
+                      className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                      maxLength={3}
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <div className="flex flex-wrap gap-2">
+          {/* Commission type */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionSectionCommission}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {(["fixed", "percent"] as const).map((mode) => (
+                <CommissionChoiceTile
+                  key={mode}
+                  selected={draft.mode === mode}
+                  label={
+                    mode === "fixed" ? labels.commissionRuleFixed : labels.commissionRulePercent
+                  }
+                  onSelect={() => selectMode(mode)}
+                />
+              ))}
+            </div>
+            {draft.mode === "fixed" ? (
+              <label className="block max-w-xs space-y-1 text-sm">
+                <span>{labels.commissionRuleAmount}</span>
+                <input
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  value={draft.fixedAmountMajor ?? ""}
+                  onChange={(e) =>
+                    setDraft((p) => ({
+                      ...p,
+                      fixedAmountMajor: e.target.value === "" ? null : Number(e.target.value),
+                    }))
+                  }
+                  className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                />
+              </label>
+            ) : (
+              <label className="block max-w-xs space-y-1 text-sm">
+                <span>{labels.commissionRulePercent}</span>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  step="0.01"
+                  value={draft.percentRate ?? ""}
+                  onChange={(e) =>
+                    setDraft((p) => ({
+                      ...p,
+                      percentRate: e.target.value === "" ? null : Number(e.target.value),
+                    }))
+                  }
+                  className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                />
+              </label>
+            )}
+          </div>
+
+          {/* Earning trigger */}
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionColTrigger}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {TRIGGERS.map((trigger) => (
+                <CommissionChoiceTile
+                  key={trigger}
+                  selected={draft.earningTrigger === trigger}
+                  label={labels.productCommissionTriggers[trigger]}
+                  onSelect={() => selectTrigger(trigger)}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Illustrative calculation */}
+          <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-4 py-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionSectionExample}
+            </p>
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionPreviewHint}
+            </p>
+            {preview.sellerCommissionMajor != null ? (
+              <p className="text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.productCommissionPreview
+                  .replace("{commission}", String(preview.sellerCommissionMajor))
+                  .replace("{remaining}", String(preview.remainingAfterCommissionMajor ?? "—"))
+                  .replace("{currency}", draft.currency)}
+              </p>
+            ) : (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">—</p>
+            )}
+          </div>
+
+          {/* Advanced mapping */}
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => setMappingOpen((v) => !v)}
+              className="flex w-full items-center justify-between rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              aria-expanded={mappingOpen}
+            >
+              <span>{labels.productCommissionAdvancedMapping}</span>
+              <span className="text-[color:var(--aipify-text-muted)]" aria-hidden>
+                {mappingOpen ? "−" : "+"}
+              </span>
+            </button>
+            {mappingOpen ? (
+              <div className="space-y-3 rounded-xl border border-[color:var(--aipify-border)] px-3 py-3">
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {labels.productCommissionAdvancedMappingHint}
+                </p>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <label className="space-y-1 text-sm">
+                    <span>{labels.productCommissionProvider}</span>
+                    <input
+                      value={draft.providerNamespace ?? ""}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          providerNamespace: e.target.value.trim() ? e.target.value : null,
+                        }))
+                      }
+                      className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm">
+                    <span>{labels.productCommissionExternalProduct}</span>
+                    <input
+                      value={draft.externalProductId ?? ""}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          externalProductId: e.target.value.trim() ? e.target.value : null,
+                        }))
+                      }
+                      className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm">
+                    <span>{labels.productCommissionExternalVariant}</span>
+                    <input
+                      value={draft.externalVariantId ?? ""}
+                      onChange={(e) =>
+                        setDraft((p) => ({
+                          ...p,
+                          externalVariantId: e.target.value.trim() ? e.target.value : null,
+                        }))
+                      }
+                      className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    />
+                  </label>
+                </div>
+                <label className="block space-y-1 text-sm">
+                  <span>{labels.productCommissionSalesPage}</span>
+                  <input
+                    value={draft.salesPageUrl ?? ""}
+                    onChange={(e) =>
+                      setDraft((p) => ({
+                        ...p,
+                        salesPageUrl: e.target.value.trim() ? e.target.value : null,
+                      }))
+                    }
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    placeholder="https://"
+                  />
+                </label>
+              </div>
+            ) : null}
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-1">
             <button
               type="button"
               disabled={saving || !PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED}
@@ -367,12 +439,8 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setEditing(false);
-                setDraft(defaultProductCommissionDraft());
-                setNotice(null);
-              }}
-              className="rounded-xl border px-4 py-2 text-sm"
+              onClick={cancelEdit}
+              className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
               {labels.cancel}
             </button>
@@ -385,7 +453,11 @@ export function SalesPartnerProductCommissionPanel({ labels }: Props) {
         </section>
       )}
 
-      {notice ? <p className="text-sm text-[color:var(--aipify-text-secondary)]">{notice}</p> : null}
+      {notice ? (
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+          {notice}
+        </p>
+      ) : null}
     </div>
   );
 }

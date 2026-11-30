@@ -9,6 +9,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 import { buildSeatCapacityDisplay } from "@/lib/sales-partner-commercial-product/capacity-display";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { SalesPartnerRecruitmentOverviewCard } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentOverviewCard";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -222,28 +223,31 @@ export function SalesPartnerCommercialDashboard({
       ) : null}
 
       {licenseActive ? (
-        <section className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4 space-y-3">
-          <p className="text-sm font-semibold">{labels.opsNextActionsTitle}</p>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.opsSalesUnavailable}</p>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.opsCommissionUnavailable}</p>
-          <div className="flex flex-wrap gap-3 pt-1">
-            {setup.map((item) => (
+        <>
+          <SalesPartnerRecruitmentOverviewCard labels={labels} />
+          <section className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4 space-y-3">
+            <p className="text-sm font-semibold">{labels.opsNextActionsTitle}</p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.opsSalesUnavailable}</p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.opsCommissionUnavailable}</p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              {setup.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
+                >
+                  {item.label}
+                </Link>
+              ))}
               <Link
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-sm font-medium text-[color:var(--aipify-companion-purple)]"
+                href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers?tab=invitations`}
+                className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-medium text-white"
               >
-                {item.label}
+                {labels.sellersInviteCta}
               </Link>
-            ))}
-            <Link
-              href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers?tab=invitations`}
-              className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-medium text-white"
-            >
-              {labels.sellersInviteCta}
-            </Link>
-          </div>
-        </section>
+            </div>
+          </section>
+        </>
       ) : null}
 
       <ProductOfAipifyFooter module="sales_partner" contentKey="commercial_dashboard" />

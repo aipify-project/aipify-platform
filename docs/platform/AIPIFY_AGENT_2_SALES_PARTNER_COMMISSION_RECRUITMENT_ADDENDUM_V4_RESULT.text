@@ -1,0 +1,61 @@
+AIPIFY_AGENT_2_SALES_PARTNER_COMMISSION_RECRUITMENT_ADDENDUM_V4 — RESULT
+2026-11-30 | Agent 2 | Design / shared APP presentation
+Feature owner: CUSTOMER APP (presentation) · Agent 4 owns merchant writers/rules · Agent 3 email · Agent 1 billing
+
+BRANCH: agent/sp-commission-recruitment-addendum-v4
+BASE: origin/main @ a4ce53358 (#726 ancestry present via a18ea5526)
+COMPLETE: NO (VISUAL_QA_BLOCKED; writers fail-closed pending Agent 4 + owner YES)
+
+────────────────────────────────────────────────────────────────────────
+MATRIX (addendum IDs; V2 open rows preserved)
+────────────────────────────────────────────────────────────────────────
+SP-C01 Product commission form redesign …………… CODE_SHIPPED / VISUAL_QA_BLOCKED
+SP-C02 Default commission same family …………… CODE_SHIPPED / VISUAL_QA_BLOCKED
+SP-R01 Overview recruitment card ………………… CODE_SHIPPED / VISUAL_QA_BLOCKED
+SP-R02 Recruitment editor template ……………… CODE_SHIPPED / VISUAL_QA_BLOCKED
+SP-R03 Multilingual language tiles + Kompis …… CODE_SHIPPED / TRANSLATE_GATE_CLOSED
+SP-N01 Shell/sidebar independent scroll ……… CODE_SHIPPED / VISUAL_QA_BLOCKED
+
+────────────────────────────────────────────────────────────────────────
+WHAT SHIPPED (Agent 2)
+────────────────────────────────────────────────────────────────────────
+1. CommissionChoiceTile — shared green-outline (#16954B) selection for fixed/%, triggers, languages, preview mode.
+2. SalesPartnerProductCommissionPanel — sectioned form (product image placeholder + name/price/currency; commission tiles; earning triggers; illustrative calc; advanced mapping collapsed; Save/Cancel via --app-primary). Table shows localized trigger labels.
+3. SalesPartnerCommissionRulesPanel — same tile family; loads GET; product-override hint; illustrative net sample + basis copy; unset vs persisted hint; Save uses --app-primary (not purple token alone).
+4. SalesPartnerRecruitmentOverviewCard on commercial dashboard — draft → setup/edit only (no fake public URL); published → real publicPath + copy/open/share/edit.
+5. SalesPartnerRecruitmentSettingsPanel — language tiles from LOCALES registry; shared vs localized fields; per-locale version map in client; desktop/mobile preview; slug in advanced; Translate with Kompis fail-closed (RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED=false).
+6. SP-N01 — AppVisualClasses shellRoot/appFrame/mainColumn/mainScroll locked to h-dvh + min-h-0 so sidebar + topbar stay stable; main content scrolls independently; sidebar navScrollRegion unchanged.
+7. i18n en/no/sv/da/pl/uk/es for all new salesPartnerCommercial keys (Kompis NO/SV/DA; Buddy elsewhere for translate CTA).
+
+────────────────────────────────────────────────────────────────────────
+GATES / BLOCKERS (honest)
+────────────────────────────────────────────────────────────────────────
+- PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED = false
+- MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED = false
+- RECRUITMENT_LANDING_WRITES_ACTIVATED = false
+- RECRUITMENT_LANDING_PUBLISH_ACTIVATED = false
+- RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED = false
+- Owner Save/Publish disabled = expected until Agent 4 Core writers + exact owner YES.
+- Original approved visual reference for SP-C01/C02 not found in Downloads 19:05–19:08; fidelity not claimed against missing baseline.
+- UnoNight sample content = local preview only; not loaded as default; never published from this task.
+- Auth/browser Preview not available in this agent turn → VISUAL_QA_BLOCKED (not VISUAL_PASS).
+- No SQL, secrets, Stripe, email send, Production writes, or protected activation.
+
+────────────────────────────────────────────────────────────────────────
+AGENT 4 CONTRACT (prepare — do not activate here)
+────────────────────────────────────────────────────────────────────────
+- Persist localeVersions + contentLocale on recruitment PATCH without duplicating programs.
+- Activate merchant commission / product commission / recruitment writers with idempotency + confirmation.
+- Kompis translate: shared Core runtime only; drafts editable; no auto-publish/overwrite.
+- Public published language only; draft translations invisible to visitors.
+
+────────────────────────────────────────────────────────────────────────
+EVIDENCE
+────────────────────────────────────────────────────────────────────────
+- typecheck: PASS (tsc --noEmit)
+- unit: recruitment-locale-versions.test.ts PASS
+- locale keys: all seven locales present for new keys
+- VISUAL: BLOCKED — Preview links after PR READY required for owner/browser QA
+- helpers: 0
+
+END RESULT.

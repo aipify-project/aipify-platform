@@ -209,6 +209,12 @@ export type SalesPartnerCommercialLabels = {
   productCommissionInvalid: string;
   productCommissionSaved: string;
   productCommissionSaveBlocked: string;
+  productCommissionSectionProduct: string;
+  productCommissionSectionCommission: string;
+  productCommissionSectionExample: string;
+  productCommissionImagePlaceholder: string;
+  productCommissionAdvancedMapping: string;
+  productCommissionAdvancedMappingHint: string;
   productCommissionTriggers: Record<string, string>;
   sellerProductsTitle: string;
   sellerProductsSubtitle: string;
@@ -227,6 +233,11 @@ export type SalesPartnerCommercialLabels = {
   commissionRuleApprovalDelay: string;
   commissionRuleManualReview: string;
   commissionRuleExample: string;
+  commissionRuleExampleOrderNet: string;
+  commissionRuleExampleBasis: string;
+  commissionRuleOverrideHint: string;
+  commissionRulePersistedHint: string;
+  commissionRuleUnsetHint: string;
   commissionRuleInvalid: string;
   commissionRuleSaved: string;
   commissionRuleSaveBlocked: string;
@@ -290,6 +301,25 @@ export type SalesPartnerCommercialLabels = {
   recruitmentValidationFailed: string;
   recruitmentSaved: string;
   recruitmentSaveBlocked: string;
+  recruitmentLanguagesTitle: string;
+  recruitmentAddLanguage: string;
+  recruitmentTranslateWithKompis: string;
+  recruitmentTranslateBlocked: string;
+  recruitmentOperatorLocaleHint: string;
+  recruitmentSharedIdentity: string;
+  recruitmentLocalizedContent: string;
+  recruitmentAdvancedSlug: string;
+  recruitmentSlugHint: string;
+  recruitmentPreviewDesktop: string;
+  recruitmentPreviewMobile: string;
+  recruitmentCardTitle: string;
+  recruitmentCardPublishedBody: string;
+  recruitmentCardDraftBody: string;
+  recruitmentCopyLink: string;
+  recruitmentOpenPage: string;
+  recruitmentShare: string;
+  recruitmentEdit: string;
+  recruitmentLinkCopied: string;
   overviewSetupRecruitment: string;
   overviewSetupCommission: string;
   overviewSetupStore: string;
@@ -586,6 +616,12 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productCommissionInvalid: t(`${NS}.productCommission.invalid`),
     productCommissionSaved: t(`${NS}.productCommission.saved`),
     productCommissionSaveBlocked: t(`${NS}.productCommission.saveBlocked`),
+    productCommissionSectionProduct: t(`${NS}.productCommission.sectionProduct`),
+    productCommissionSectionCommission: t(`${NS}.productCommission.sectionCommission`),
+    productCommissionSectionExample: t(`${NS}.productCommission.sectionExample`),
+    productCommissionImagePlaceholder: t(`${NS}.productCommission.imagePlaceholder`),
+    productCommissionAdvancedMapping: t(`${NS}.productCommission.advancedMapping`),
+    productCommissionAdvancedMappingHint: t(`${NS}.productCommission.advancedMappingHint`),
     productCommissionTriggers: {
       first_confirmed_payment: t(`${NS}.productCommission.triggers.first_confirmed_payment`),
       second_distinct_paid_period: t(
@@ -610,6 +646,11 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     commissionRuleApprovalDelay: t(`${NS}.commissionRule.approvalDelay`),
     commissionRuleManualReview: t(`${NS}.commissionRule.manualReview`),
     commissionRuleExample: t(`${NS}.commissionRule.example`),
+    commissionRuleExampleOrderNet: t(`${NS}.commissionRule.exampleOrderNet`),
+    commissionRuleExampleBasis: t(`${NS}.commissionRule.exampleBasis`),
+    commissionRuleOverrideHint: t(`${NS}.commissionRule.overrideHint`),
+    commissionRulePersistedHint: t(`${NS}.commissionRule.persistedHint`),
+    commissionRuleUnsetHint: t(`${NS}.commissionRule.unsetHint`),
     commissionRuleInvalid: t(`${NS}.commissionRule.invalid`),
     commissionRuleSaved: t(`${NS}.commissionRule.saved`),
     commissionRuleSaveBlocked: t(`${NS}.commissionRule.saveBlocked`),
@@ -673,6 +714,25 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     recruitmentValidationFailed: t(`${NS}.recruitment.validationFailed`),
     recruitmentSaved: t(`${NS}.recruitment.saved`),
     recruitmentSaveBlocked: t(`${NS}.recruitment.saveBlocked`),
+    recruitmentLanguagesTitle: t(`${NS}.recruitment.languagesTitle`),
+    recruitmentAddLanguage: t(`${NS}.recruitment.addLanguage`),
+    recruitmentTranslateWithKompis: t(`${NS}.recruitment.translateWithKompis`),
+    recruitmentTranslateBlocked: t(`${NS}.recruitment.translateBlocked`),
+    recruitmentOperatorLocaleHint: t(`${NS}.recruitment.operatorLocaleHint`),
+    recruitmentSharedIdentity: t(`${NS}.recruitment.sharedIdentity`),
+    recruitmentLocalizedContent: t(`${NS}.recruitment.localizedContent`),
+    recruitmentAdvancedSlug: t(`${NS}.recruitment.advancedSlug`),
+    recruitmentSlugHint: t(`${NS}.recruitment.slugHint`),
+    recruitmentPreviewDesktop: t(`${NS}.recruitment.previewDesktop`),
+    recruitmentPreviewMobile: t(`${NS}.recruitment.previewMobile`),
+    recruitmentCardTitle: t(`${NS}.recruitment.cardTitle`),
+    recruitmentCardPublishedBody: t(`${NS}.recruitment.cardPublishedBody`),
+    recruitmentCardDraftBody: t(`${NS}.recruitment.cardDraftBody`),
+    recruitmentCopyLink: t(`${NS}.recruitment.copyLink`),
+    recruitmentOpenPage: t(`${NS}.recruitment.openPage`),
+    recruitmentShare: t(`${NS}.recruitment.share`),
+    recruitmentEdit: t(`${NS}.recruitment.edit`),
+    recruitmentLinkCopied: t(`${NS}.recruitment.linkCopied`),
     overviewSetupRecruitment: t(`${NS}.overview.setupRecruitment`),
     overviewSetupCommission: t(`${NS}.overview.setupCommission`),
     overviewSetupStore: t(`${NS}.overview.setupStore`),

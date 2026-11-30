@@ -307,7 +307,12 @@
       "example": "Comisión de ejemplo en un pedido de muestra: {amount}",
       "invalid": "Revisa el importe, la moneda o el porcentaje antes de guardar.",
       "saved": "Regla de comisión guardada.",
-      "saveBlocked": "Guardar reglas de comisión se abre cuando el almacenamiento de reglas del programa está autorizado para tu organización."
+      "saveBlocked": "Guardar reglas de comisión se abre cuando el almacenamiento de reglas del programa está autorizado para tu organización.",
+      "exampleOrderNet": "Pedido de ejemplo neto (sin IVA)",
+      "exampleBasis": "Solo ilustrativo. Los ingresos reales usan el neto pagado verificado, no este ejemplo.",
+      "overrideHint": "Las reglas por producto anulan este valor predeterminado cuando están definidas:",
+      "persistedHint": "Mostrando la regla de comisión predeterminada guardada del programa.",
+      "unsetHint": "Aún no hay regla predeterminada guardada: los valores siguientes son borrador hasta que se autorice el guardado."
     },
     "settings": {
       "title": "Configuración",
@@ -355,7 +360,26 @@
       "publishBlocked": "La publicación se abre cuando la publicación de captación está autorizada para tu organización.",
       "validationFailed": "Completa los campos obligatorios con enlaces https válidos antes de guardar.",
       "saved": "Borrador de captación guardado.",
-      "saveBlocked": "Guardar la página de captación se abre cuando el almacenamiento de borradores está autorizado para tu organización."
+      "saveBlocked": "Guardar la página de captación se abre cuando el almacenamiento de borradores está autorizado para tu organización.",
+      "languagesTitle": "Idiomas de la página",
+      "addLanguage": "Añadir idioma",
+      "translateWithKompis": "Traducir con Buddy",
+      "translateBlocked": "Traducir con Buddy se abre cuando el motor compartido de traducción Buddy esté autorizado para su organización. El texto generado permanece como borrador editable hasta que lo revise y publique.",
+      "operatorLocaleHint": "El idioma de su espacio de trabajo es {locale}. El idioma del contenido se edita por separado.",
+      "sharedIdentity": "Identidad compartida del programa",
+      "localizedContent": "Contenido en {locale}",
+      "advancedSlug": "Avanzado — dirección pública de la página",
+      "slugHint": "Dirección pública de la página (slug). Core asigna la dirección única final al publicar.",
+      "previewDesktop": "Escritorio",
+      "previewMobile": "Móvil",
+      "cardTitle": "Página de reclutamiento",
+      "cardPublishedBody": "Su página de reclutamiento publicada está lista para compartir. Los solicitantes se unen a este programa comercial.",
+      "cardDraftBody": "Configure y publique la página de reclutamiento antes de compartir un enlace público.",
+      "copyLink": "Copiar enlace",
+      "openPage": "Abrir página",
+      "share": "Compartir",
+      "edit": "Editar",
+      "linkCopied": "Enlace copiado."
     },
     "overview": {
       "setupRecruitment": "Configurar página de captación",
@@ -391,7 +415,13 @@
         "first_confirmed_payment": "First confirmed payment",
         "second_distinct_paid_period": "Second paid subscription period",
         "every_qualifying_payment": "Every qualifying payment"
-      }
+      },
+      "sectionProduct": "Producto",
+      "sectionCommission": "Comisión",
+      "sectionExample": "Cálculo ilustrativo",
+      "imagePlaceholder": "Imagen",
+      "advancedMapping": "Avanzado — asignación de tienda",
+      "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada."
     },
     "sellerProducts": {
       "title": "Mis productos de venta",

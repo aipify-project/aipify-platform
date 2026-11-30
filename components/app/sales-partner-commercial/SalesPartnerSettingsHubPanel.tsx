@@ -10,6 +10,7 @@ import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplat
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 import { listCustomerFacingMerchantIntegrations } from "@/lib/sales-partner-commercial-product/merchant-conversion";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+import { isValidLocale, type Locale } from "@/lib/i18n/config";
 
 type SettingsSubTab =
   | "recruitment"
@@ -148,6 +149,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         <SalesPartnerRecruitmentSettingsPanel
           labels={labels}
           organizationName={organizationName}
+          operatorLocale={isValidLocale(locale) ? (locale as Locale) : "en"}
         />
       ) : null}
       {tab === "communication" ? (

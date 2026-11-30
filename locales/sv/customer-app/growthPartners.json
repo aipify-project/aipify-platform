@@ -824,7 +824,12 @@
       "example": "Exempelprovision på en exempelorder: {amount}",
       "invalid": "Kontrollera belopp, valuta eller procent innan du sparar.",
       "saved": "Provisionsregel sparad.",
-      "saveBlocked": "Sparande av provisionsregler öppnas när lagring av programregler är auktoriserad för din organisation."
+      "saveBlocked": "Sparande av provisionsregler öppnas när lagring av programregler är auktoriserad för din organisation.",
+      "exampleOrderNet": "Exempelorder netto (exkl. moms)",
+      "exampleBasis": "Endast illustration. Live-intäkter använder verifierad betald netto, inte detta exempel.",
+      "overrideHint": "Produktspecifika regler åsidosätter denna standard när de är satta:",
+      "persistedHint": "Visar den sparade standardprovisionsregeln för programmet.",
+      "unsetHint": "Ingen sparad standardregel ännu — värdena nedan är utkast tills auktoriserad sparning lyckas."
     },
     "settings": {
       "title": "Inställningar",
@@ -872,7 +877,26 @@
       "publishBlocked": "Publicering öppnas när rekryteringspublicering är auktoriserad för din organisation.",
       "validationFailed": "Fyll i obligatoriska fält med giltiga https-länkar innan du sparar.",
       "saved": "Rekryteringsutkast sparat.",
-      "saveBlocked": "Sparande av rekryteringssidan öppnas när utkastlagring är auktoriserad för din organisation."
+      "saveBlocked": "Sparande av rekryteringssidan öppnas när utkastlagring är auktoriserad för din organisation.",
+      "languagesTitle": "Sidans språk",
+      "addLanguage": "Lägg till språk",
+      "translateWithKompis": "Översätt med Kompis",
+      "translateBlocked": "Översätt med Kompis öppnas när den delade Kompis-översättningsmotorn är auktoriserad för organisationen. Genererad text förblir redigerbart utkast tills du granskar och publicerar.",
+      "operatorLocaleHint": "Ditt arbetsytesspråk är {locale}. Innehållsspråket nedan redigeras separat.",
+      "sharedIdentity": "Delad programidentitet",
+      "localizedContent": "Innehåll på {locale}",
+      "advancedSlug": "Avancerat — offentlig sidadress",
+      "slugHint": "Offentlig sidadress (slug). Core tilldelar den slutliga unika adressen vid publicering.",
+      "previewDesktop": "Skrivbord",
+      "previewMobile": "Mobil",
+      "cardTitle": "Rekryteringssida",
+      "cardPublishedBody": "Din publicerade rekryteringssida är redo att delas. Sökande ansluter till detta handelsprogram.",
+      "cardDraftBody": "Konfigurera och publicera rekryteringssidan innan du delar en offentlig länk.",
+      "copyLink": "Kopiera länk",
+      "openPage": "Öppna sida",
+      "share": "Dela",
+      "edit": "Redigera",
+      "linkCopied": "Länk kopierad."
     },
     "overview": {
       "setupRecruitment": "Konfigurera rekryteringssida",
@@ -908,7 +932,13 @@
         "first_confirmed_payment": "First confirmed payment",
         "second_distinct_paid_period": "Second paid subscription period",
         "every_qualifying_payment": "Every qualifying payment"
-      }
+      },
+      "sectionProduct": "Produkt",
+      "sectionCommission": "Provision",
+      "sectionExample": "Illustrativ beräkning",
+      "imagePlaceholder": "Bild",
+      "advancedMapping": "Avancerat — butiksmappning",
+      "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering."
     },
     "sellerProducts": {
       "title": "Mina försäljningsprodukter",
