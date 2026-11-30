@@ -1,65 +1,61 @@
 AIPIFY_AGENT_2_DESIGN_PACK_FINAL_ACTIVATION — RESULT
 
-Status: CODE_READY · PR OPEN #715 · INTEGRATION_READY partial · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
+Status: CODE_READY · LIVE (contracts/Product Center) · INTEGRATION_READY partial · not OPERATIONAL · E2E_BLOCKED · COMPLETE=no
 Agent 2 | 2026-11-30
-PR: https://github.com/aipify-project/aipify-platform/pull/715
-HEAD: ab554b3f6
-Branch: agent/design-pack-final-activation
-Continues: #711 (ba9ab0647) Design Pack Appearance/Design Studio UX LIVE
+PR: https://github.com/aipify-project/aipify-platform/pull/715 · MERGED
+Merge HEAD: 0650fd3df
+Continues: #711 (ba9ab0647) Design Pack Appearance/Design Studio UX
 Helpers created=0 · delegated agents active=0
+
+## Production LIVE
+
+| Project | Deployment | State |
+| --- | --- | --- |
+| aipify-platform | dpl_85SRWk5n5tZSTzxW77a9nJzJc2CN | READY (app.aipify.ai) |
+| aipify-platform-iz5z | dpl_Faszze2FqtaWQahVFc3twDEE2bu5 | READY |
 
 ## Owner policy absorbed
 
-| Token | Decision recorded in code |
+| Token | Decision in code |
 | --- | --- |
 | YES_DESIGN_PACK_SITE_SCOPE | per_site_license |
 | YES_DESIGN_PACK_OWNER_PRICE | 24900 NOK minor ex VAT · one_time · per website · requires Kompis/Buddy Web · all premium themes · standard free |
 
-Stripe create, checkout CTA, SQL apply, Production entitlement writes, public bind, financial charge: still GATED.
+Still gated: Stripe create · checkout CTA · SQL apply · Production entitlement writes · public bind · financial charge.
 
-## Chain progress (1–14)
+## Chain (1–14)
 
-| # | Item | Status |
-| --- | --- | --- |
-| 1 | Product Center publication readiness | CODE_READY — design_pack family card + addons category + one_time interval |
-| 2 | Localized name/description/benefits/media | CODE_READY — en/no/sv/da/pl/uk/es customerCatalog + Aipify logo/Web hero fallback |
-| 3 | Stripe one-time + checkout (Agent 1) | CONTRACT_READY — YES_DESIGN_PACK_STRIPE_BIND required |
-| 4 | Payment → entitlement fulfillment | CONTRACT_READY — entitledInstallIds only; org key alone fails closed |
-| 5 | Automatic premium unlock for purchased website | CODE_READY fail-closed until Agent 1 DTO |
-| 6 | Invoice/receipt visibility | CONTRACT_READY — Agent 1 billing history; Agent 3 invoice_available |
-| 7 | Purchase/activation email (Agent 3) | CONTRACT_READY — agent3-email-contract.ts · deliveryAllowed=false |
-| 8 | Persistent appearance settings | GAP — org draft live; per-site SQL candidate prepared |
-| 9 | Real desktop/mobile preview | LIVE from #711 (unchanged) |
-| 10 | Draft save/publish/reload | E2E_BLOCKED — publish SQL/live gated |
-| 11 | Published appearance on authorized website | BLOCKED — per-site SQL + publish-live + Public Chain YES |
-| 12 | Tenant/website isolation | CODE_READY in entitlement resolver + SQL candidate authz |
-| 13 | Public Kompis regression | PASS contract — no protectedRuntimeFiles edited; freeze_drift=3 documented |
-| 14 | Seven-language coverage | CODE_READY for Design Pack catalog + prior Design Studio keys |
+1 Product Center readiness — LIVE  
+2 Localized name/description/benefits/media (7 locales) — LIVE  
+3 Stripe one-time + checkout (Agent 1) — CONTRACT · YES_DESIGN_PACK_STRIPE_BIND  
+4 Payment→entitlement — CONTRACT · entitledInstallIds fail-closed  
+5 Premium unlock purchased website — fail-closed until Agent 1 DTO  
+6 Invoice/receipt — CONTRACT (Agent 1 history + Agent 3 invoice_available)  
+7 Purchase/activation email — CONTRACT agent3-email-contract · deliveryAllowed=false  
+8 Persistent appearance — org draft live; per-site SQL candidate prepared  
+9 Desktop/mobile preview — LIVE (#711)  
+10 Save/publish/reload — E2E_BLOCKED  
+11 Published on authorized website — BLOCKED  
+12 Tenant/website isolation — CODE_READY  
+13 Public Kompis regression — no protected files edited · freeze_drift=3  
+14 Seven-language coverage — LIVE for Design Pack catalog
 
-## SQL candidates (exact SHA256)
+## SQL SHA256 (exact)
 
-| File | SHA256 | Role |
-| --- | --- | --- |
-| website_kompis_appearance_per_site_v1.sql | 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5 | REQUIRED for per-site policy |
-| website_kompis_appearance_per_site_grants_v1.sql | d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db | Grants after 1 |
-| website_kompis_appearance_published_snapshot_v1.sql | 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a | Legacy org-only — insufficient alone |
-| website_kompis_appearance_published_snapshot_grants_v1.sql | 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0 | Legacy grants |
-| website_kompis_appearance_settings_v1.sql | 6a95f4dc9f1dcd3aaf12146da914de9034a576521c16a3fc44020b7ec614f696 | Already applied |
-| website_kompis_appearance_settings_grants_v1.sql | e9670e813b5040cec48b5c1402cbf3a97da96d52a875eeeca2c115d757d8c934 | Already applied |
+| File | SHA256 |
+| --- | --- |
+| website_kompis_appearance_per_site_v1.sql | 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5 |
+| website_kompis_appearance_per_site_grants_v1.sql | d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db |
+| website_kompis_appearance_published_snapshot_v1.sql (legacy org-only) | 9c9f2baf2247ce84d18b7b15358b76455cf9aabff749fcd8e36d27d39cda2c6a |
+| website_kompis_appearance_published_snapshot_grants_v1.sql | 2ddc6f479641fbcdac4942b4dbf1671c86263ad46dd1ec721a0c25c1327e2fd0 |
 
-Verified Staging+Production: org draft settings present; published snapshots ABSENT.
-
-## Flags
-
-WEBSITE_KOMPIS_APPEARANCE_WRITER_LIVE=false · WEBSITE_KOMPIS_APPEARANCE_PUBLISH_LIVE=false · purchaseCtaAllowed=false · stripeBindAllowed=false
+Prefer per-site candidate for per_site_license policy. No SQL applied this job.
 
 ## YES pack
 
-docs/platform/AIPIFY_AGENT_2_DESIGN_PACK_FINAL_ACTIVATION_YES_PACK.md
+docs/platform/AIPIFY_AGENT_2_DESIGN_PACK_FINAL_ACTIVATION_YES_PACK.md  
 ~/Downloads/AIPIFY_AGENT_2_DESIGN_PACK_FINAL_ACTIVATION_YES_PACK.md
 
-Next owner tokens: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL → YES_DESIGN_PACK_STRIPE_BIND → YES_DESIGN_PACK_CHECKOUT_LIVE → YES_APPEARANCE_PUBLISH_LIVE → Website Kompis Public Chain YES → Agent 3 email YES → E2E
+Next: YES_DESIGN_PACK_APPEARANCE_PER_SITE_SQL → YES_DESIGN_PACK_STRIPE_BIND → YES_DESIGN_PACK_CHECKOUT_LIVE → YES_APPEARANCE_PUBLISH_LIVE → Website Kompis Public Chain YES → Agent 3 email → E2E
 
-## Status labels
-
-CODE_READY yes · LIVE (prior #711 UX) yes · INTEGRATION_READY partial · OPERATIONAL no · E2E_BLOCKED · COMPLETE no
+COMPLETE=no
