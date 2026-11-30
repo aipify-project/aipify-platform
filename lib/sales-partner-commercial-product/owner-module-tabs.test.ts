@@ -10,6 +10,7 @@ import {
 } from "./commission-rules";
 import { validateRecruitmentLandingDraft } from "./recruitment-landing";
 import {
+  listCustomerFacingMerchantIntegrations,
   listMerchantIntegrationReadiness,
   validateMerchantConversionIngest,
 } from "./merchant-conversion";
@@ -87,6 +88,14 @@ assert.equal(conv.ok, true);
 if (conv.ok) assert.equal(conv.idempotencyKey, "local_fixture:evt_1");
 
 assert.ok(listMerchantIntegrationReadiness().some((r) => r.provider === "shopify" && !r.operational));
+assert.ok(
+  listMerchantIntegrationReadiness().every(
+    (r) => r.provider !== "local_fixture" || r.operational === false,
+  ),
+);
+const customerFacing = listCustomerFacingMerchantIntegrations();
+assert.ok(customerFacing.every((r) => r.provider !== "local_fixture"));
+assert.ok(customerFacing.some((r) => r.provider === "shopify"));
 assert.equal(normalizeRecruitmentSlug("My Program!"), null);
 assert.equal(normalizeRecruitmentSlug("acme-sellers"), "acme-sellers");
 assert.equal(

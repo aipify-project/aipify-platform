@@ -621,7 +621,10 @@
         "tenant_admin": "Virksomhedsadmin",
         "buyer": "Køber",
         "employee": "Medarbejder"
-      }
+      },
+      "previewSyntheticNote": "Forhåndsvisningen bruger tydeligt mærket eksempeldata. Den ændrer ikke modtagerens sprogpræference og sender ikke e-mail.",
+      "showPlainText": "Vis almindelig tekst-forhåndsvisning",
+      "hidePlainText": "Skjul almindelig tekst-forhåndsvisning"
     },
     "retry": "Prøv igen",
     "fields": {
@@ -773,7 +776,10 @@
       "tabInvitations": "Invitationer",
       "tabSuspended": "Suspenderede",
       "applicationsEmpty": "Ingen ansøgninger kræver opmærksomhed endnu. Offentliggjorte rekrutteringssider sender ansøgere hertil.",
-      "suspendedEmpty": "Ingen suspenderede sælgere. Historiske provisionsposter forbliver tilgængelige efter suspension."
+      "suspendedEmpty": "Ingen suspenderede sælgere. Historiske provisionsposter forbliver tilgængelige efter suspension.",
+      "invitePreviewTitle": "Hvad sker der videre",
+      "invitePreviewBody": "Sælgeren modtager et engangs sikkert invitationslink via e-mail. Eksisterende Aipify-konti genbruger login; nye konti fuldfører registrering og tilmelder sig dette program inden for licenseret kapacitet.",
+      "inviteWriterBlocked": "Invitationsregistrering er endnu ikke aktiveret for denne organisation. Kapacitetstjek bruger stadig live programdata."
     },
     "marketing": {
       "title": "Marketing",
@@ -791,7 +797,9 @@
       "learningTitle": "Læring",
       "learningBody": "Enkle læringsartikler til dine sælgere. Ingen eksamener eller certifikater i dette program.",
       "learningEmpty": "Ingen offentliggjorte læringselementer endnu.",
-      "learningNoExam": "Eksamener og certifikater hører til gratis Growth Partners — ikke dette betalte sælgerprogram."
+      "learningNoExam": "Eksamener og certifikater hører til gratis Growth Partners — ikke dette betalte sælgerprogram.",
+      "materialsUploadCta": "Upload materiale",
+      "materialsUploadBlocked": "Upload og publicering åbner, når lagring er autoriseret for din organisation."
     },
     "salesHub": {
       "title": "Salg og provision",
@@ -822,16 +830,27 @@
       "title": "Indstillinger",
       "subtitle": "Rekrutteringsside, kommunikationsskabeloner og programdetaljer for din virksomheds sælgerprogram.",
       "tabRecruitment": "Rekrutteringsside",
-      "tabCommunication": "Kommunikation",
+      "tabCommunication": "Salgs-e-mails",
       "tabProgram": "Program",
       "programBody": "Programkapacitet og licensdetaljer ligger under organisationsabonnementet. Brug rekrutteringssiden til at invitere sælgere.",
       "tabTracking": "Sporing og butik",
       "tabSettlement": "Afregningsindstillinger",
-      "trackingBody": "Sporing af handelsordrer er forberedt pr. udbyder. Kun verificerede signerede hændelser kan skabe provision — klik alene giver aldrig provision.",
-      "trackingOperational": "I drift",
-      "trackingPrepared": "Forberedt — ikke live",
+      "trackingBody": "Tilslut din webshop for at registrere kvalificerende salg og provision for sælgerlinks.",
+      "trackingOperational": "Tilsluttet",
+      "trackingPrepared": "Klar til at tilslutte",
       "trackingUnavailable": "Utilgængelig",
-      "settlementBody": "Registrer ekstern afregningsdokumentation manuelt. Aipify overfører ikke midler fra denne skærm."
+      "settlementBody": "Registrer ekstern afregningsdokumentation manuelt. Aipify overfører ikke midler fra denne skærm.",
+      "trackingShopifyTitle": "Shopify",
+      "trackingShopifyBody": "Forbind salg fra Shopify til sælgernes personlige salgslinks.",
+      "trackingWooTitle": "WooCommerce",
+      "trackingWooBody": "Registrer kvalificerende salg fra din WooCommerce-butik.",
+      "trackingGenericTitle": "Anden webshop",
+      "trackingGenericBody": "Tilslut en kompatibel handelsintegration, når den er tilgængelig for din organisation.",
+      "trackingConnectCta": "Tilslut",
+      "trackingSetupCta": "Se opsætning",
+      "trackingGuideCta": "Vejledning",
+      "trackingConnectUnavailable": "Tilslutning åbner, når butiksintegration er autoriseret for din organisation.",
+      "trackingCommissionNote": "Provision beregnes kun fra bekræftede kvalificerende salg — klik alene giver aldrig provision."
     },
     "recruitment": {
       "title": "Rekrutteringsside",
@@ -906,6 +925,18 @@
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
       "activationPendingTitle": "Sales Partner-adgang aktiveres",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
+    },
+    "messages": {
+      "newCta": "Ny besked",
+      "composeTitle": "Send besked til sælger",
+      "recipientLabel": "Modtager",
+      "subjectLabel": "Emne",
+      "bodyLabel": "Besked",
+      "sendCta": "Send",
+      "sendBlocked": "Afsendelse åbner, når sælgerbeskeder er autoriseret for din organisation.",
+      "recorded": "Beskeden er registreret. Leveringsstatus forbliver ærlig, indtil e-mail eller push er autoriseret.",
+      "noRecipients": "Inviter og aktiver en sælger, før du sender en programbesked.",
+      "selectRecipient": "Vælg en sælger"
     }
   }
 }

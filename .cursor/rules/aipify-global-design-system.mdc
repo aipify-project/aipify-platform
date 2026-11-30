@@ -1,0 +1,21 @@
+---
+description: Permanent global design system contract — reuse Light Enterprise; visual verification protocol; surface-specific layouts
+alwaysApply: true
+---
+
+# Aipify Global Design System
+
+See [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](../../docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](../../AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](../../ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md).
+
+## Rules
+
+1. **One system** — reuse Light Enterprise tokens (`AipifyDesignColors`, `--aipify-*`, Companion Purple `#7C3AED`). Do not invent a parallel palette or shell.
+2. **Surface-specific layouts stay** — APP (`AppLayoutClasses` · 1560px), Platform, Super Admin, Sales Partner tenant, Growth Partners, public website each keep their own IA. Do not force one layout onto all.
+3. **Do not globally redesign approved pages** — apply tokens and shared components; preserve working information architecture.
+4. **Status = icon + localized text** — use `AipifyStatusBadge` / semantic helpers; never color alone.
+5. **Customer copy** — no developer jargon, raw IDs, fixture names, RPC names, or fake success. Distinguish verified zero · loading · unavailable · error.
+6. **i18n** — all customer-facing strings via locales (`en` `no` `sv` `da` `pl` `uk` `es` + active). Kompis in `no`/`sv`/`da`; Buddy elsewhere.
+7. **Visual verification** — never claim `VISUAL_PASS` from typecheck/build/CI alone. If browser/session unavailable → `VISUAL_QA_BLOCKED`. Owner visual acceptance required for COMPLETE on design masters.
+8. **Component inventory first** — check `docs/design/COMPONENT_INVENTORY_V1.md` before creating new chrome, cards, or status patterns.
+9. **Attribution** — `ProductOfAipifyFooter` where APP commercial surfaces already use it.
+10. **Gated writes** — design-system UX work does not authorize SQL, Stripe, or live email send without a separate owner YES.

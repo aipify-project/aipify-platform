@@ -117,7 +117,10 @@
         "tenant_admin": "Administrator firmy",
         "buyer": "Nabywca",
         "employee": "Pracownik"
-      }
+      },
+      "previewSyntheticNote": "Podgląd używa wyraźnie oznaczonych danych przykładowych. Nie zmienia preferencji językowych odbiorcy i nie wysyła poczty.",
+      "showPlainText": "Pokaż podgląd zwykłego tekstu",
+      "hidePlainText": "Ukryj podgląd zwykłego tekstu"
     },
     "retry": "Spróbuj ponownie",
     "fields": {
@@ -269,7 +272,10 @@
       "tabInvitations": "Zaproszenia",
       "tabSuspended": "Zawieszeni",
       "applicationsEmpty": "Brak wniosków wymagających uwagi. Opublikowane strony rekrutacji wysyłają kandydatów tutaj.",
-      "suspendedEmpty": "Brak zawieszonych sprzedawców. Historyczne zapisy prowizji pozostają dostępne po zawieszeniu."
+      "suspendedEmpty": "Brak zawieszonych sprzedawców. Historyczne zapisy prowizji pozostają dostępne po zawieszeniu.",
+      "invitePreviewTitle": "Co dalej",
+      "invitePreviewBody": "Sprzedawca otrzymuje jednorazowy bezpieczny link zaproszenia e-mailem. Istniejące konta Aipify ponownie używają logowania; nowe konta kończą rejestrację i dołączają do programu w ramach licencjonowanej pojemności.",
+      "inviteWriterBlocked": "Rejestracja zaproszeń nie jest jeszcze aktywowana dla tej organizacji. Kontrole pojemności nadal używają danych programu na żywo."
     },
     "marketing": {
       "title": "Marketing",
@@ -287,7 +293,9 @@
       "learningTitle": "Nauka",
       "learningBody": "Proste artykuły edukacyjne dla sprzedawców. Bez egzaminów i certyfikatów w tym programie.",
       "learningEmpty": "Brak opublikowanych materiałów edukacyjnych.",
-      "learningNoExam": "Egzaminy i certyfikaty należą do darmowego Growth Partners — nie do tego płatnego programu sprzedawców."
+      "learningNoExam": "Egzaminy i certyfikaty należą do darmowego Growth Partners — nie do tego płatnego programu sprzedawców.",
+      "materialsUploadCta": "Prześlij materiał",
+      "materialsUploadBlocked": "Przesyłanie i publikowanie materiałów otwiera się, gdy magazyn jest autoryzowany dla Twojej organizacji."
     },
     "salesHub": {
       "title": "Sprzedaż i prowizja",
@@ -318,16 +326,27 @@
       "title": "Ustawienia",
       "subtitle": "Strona rekrutacji, szablony komunikacji i szczegóły programu sprzedawców Twojej firmy.",
       "tabRecruitment": "Strona rekrutacji",
-      "tabCommunication": "Komunikacja",
+      "tabCommunication": "E-maile sprzedażowe",
       "tabProgram": "Program",
       "programBody": "Pojemność programu i szczegóły licencji są w subskrypcji organizacji. Użyj strony rekrutacji, aby zapraszać sprzedawców.",
       "tabTracking": "Śledzenie i sklep",
       "tabSettlement": "Ustawienia rozliczeń",
-      "trackingBody": "Śledzenie zamówień handlowych jest przygotowane dla każdego dostawcy. Tylko zweryfikowane podpisane zdarzenia mogą tworzyć prowizję — same kliknięcia nigdy nie dają prowizji.",
-      "trackingOperational": "Działa",
-      "trackingPrepared": "Przygotowane — nie na żywo",
+      "trackingBody": "Połącz sklep internetowy, aby rejestrować kwalifikujące sprzedaże i prowizje dla linków sprzedawców.",
+      "trackingOperational": "Połączono",
+      "trackingPrepared": "Gotowe do połączenia",
       "trackingUnavailable": "Niedostępne",
-      "settlementBody": "Rejestruj zewnętrzne dowody rozliczenia ręcznie. Aipify nie przelewa środków z tego ekranu."
+      "settlementBody": "Rejestruj zewnętrzne dowody rozliczenia ręcznie. Aipify nie przelewa środków z tego ekranu.",
+      "trackingShopifyTitle": "Shopify",
+      "trackingShopifyBody": "Połącz sprzedaż z Shopify z osobistymi linkami sprzedażowymi sprzedawców.",
+      "trackingWooTitle": "WooCommerce",
+      "trackingWooBody": "Rejestruj kwalifikujące sprzedaże ze sklepu WooCommerce.",
+      "trackingGenericTitle": "Inny sklep internetowy",
+      "trackingGenericBody": "Połącz kompatybilną integrację handlową, gdy będzie dostępna dla Twojej organizacji.",
+      "trackingConnectCta": "Połącz",
+      "trackingSetupCta": "Zobacz konfigurację",
+      "trackingGuideCta": "Przewodnik",
+      "trackingConnectUnavailable": "Połączenie otwiera się, gdy integracja sklepu jest autoryzowana dla Twojej organizacji.",
+      "trackingCommissionNote": "Prowizja jest liczona tylko z potwierdzonych kwalifikujących sprzedaży — same kliknięcia nigdy nie dają prowizji."
     },
     "recruitment": {
       "title": "Strona rekrutacji",
@@ -402,6 +421,18 @@
       "temporarilyUnavailableBody": "Aipify could not confirm your program access right now. This is not treated as a missing license. Please try again shortly — your existing paid license is not removed by this check.",
       "activationPendingTitle": "Dostęp Sales Partner jest aktywowany",
       "activationPendingBody": "Your organization license is recorded but not yet ready to operate. No repurchase is required — access opens when activation completes."
+    },
+    "messages": {
+      "newCta": "Nowa wiadomość",
+      "composeTitle": "Wiadomość do sprzedawcy",
+      "recipientLabel": "Odbiorca",
+      "subjectLabel": "Temat",
+      "bodyLabel": "Wiadomość",
+      "sendCta": "Wyślij",
+      "sendBlocked": "Wysyłanie otwiera się, gdy wiadomości sprzedawców są autoryzowane dla Twojej organizacji.",
+      "recorded": "Wiadomość została zapisana. Status dostawy pozostaje uczciwy do czasu autoryzacji e-maila lub powiadomienia push.",
+      "noRecipients": "Zaproś i aktywuj sprzedawcę przed wysłaniem wiadomości programu.",
+      "selectRecipient": "Wybierz sprzedawcę"
     }
   }
 }

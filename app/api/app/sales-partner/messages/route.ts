@@ -113,6 +113,8 @@ export async function POST(request: Request) {
       message_id?: string;
       email?: boolean;
       mass_send?: boolean;
+      direction?: "admin_to_seller" | "seller_to_admin";
+      seller_user_id?: string;
     } | null;
 
     if (body?.email === true || body?.mass_send === true) {
@@ -177,11 +179,29 @@ export async function POST(request: Request) {
       );
     }
 
+    const direction =
+      body?.direction === "admin_to_seller" ? "admin_to_seller" : "seller_to_admin";
+    const sellerUserId =
+      direction === "admin_to_seller"
+        ? (body?.seller_user_id ?? "").trim()
+        : // Core V9 bind: seller_to_admin uses authenticated actor, not client seller id.
+          "00000000-0000-0000-0000-000000000000";
+    if (direction === "admin_to_seller" && !sellerUserId) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "seller_user_id_required",
+          error_key: tenantSellerMessageErrorKey("invalid_argument"),
+          sent: false,
+        },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
     const sent = await sendTenantSellerMessage(supabase, {
       programId: body.program_id,
-      // Core V9 bind: seller_to_admin uses authenticated actor, not client seller id.
-      sellerUserId: "00000000-0000-0000-0000-000000000000",
-      direction: "seller_to_admin",
+      sellerUserId,
+      direction,
       body: messageBody,
       subject: body?.subject ?? null,
       idempotencyKey: body?.idempotency_key ?? null,

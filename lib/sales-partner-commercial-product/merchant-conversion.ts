@@ -113,7 +113,8 @@ export function listMerchantIntegrationReadiness(): MerchantIntegrationReadiness
   return [
     {
       provider: "local_fixture",
-      operational: true,
+      // Staging/test fixture only — never operational for customer Production commissions.
+      operational: false,
       prepared: true,
       noteKey: "local_fixture_only",
     },
@@ -136,4 +137,27 @@ export function listMerchantIntegrationReadiness(): MerchantIntegrationReadiness
       noteKey: "generic_prepared_not_live",
     },
   ];
+}
+
+export type CustomerFacingMerchantIntegration = {
+  provider: Exclude<MerchantConversionProvider, "local_fixture">;
+  operational: boolean;
+  prepared: boolean;
+  noteKey: string;
+};
+
+/**
+ * Customer Settings → Tracking — hide local_fixture; show real connection state only.
+ */
+export function listCustomerFacingMerchantIntegrations(): CustomerFacingMerchantIntegration[] {
+  return listMerchantIntegrationReadiness()
+    .filter((row): row is MerchantIntegrationReadiness & {
+      provider: Exclude<MerchantConversionProvider, "local_fixture">;
+    } => row.provider !== "local_fixture")
+    .map((row) => ({
+      provider: row.provider,
+      operational: row.operational,
+      prepared: row.prepared,
+      noteKey: row.noteKey,
+    }));
 }

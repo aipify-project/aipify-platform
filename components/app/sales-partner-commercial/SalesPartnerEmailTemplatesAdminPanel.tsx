@@ -18,7 +18,12 @@ type Props = {
 
 export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) {
   const [selected, setSelected] = useState(SALES_PARTNER_EMAIL_TEMPLATES[0]?.key ?? "");
-  const branding = useMemo(() => defaultSalesPartnerWhiteLabel("Example Company", "Partner Program"), []);
+  const [showPlainText, setShowPlainText] = useState(false);
+  // Clearly labelled synthetic preview branding — never "Example Company" in customer UI.
+  const branding = useMemo(
+    () => defaultSalesPartnerWhiteLabel("Sample Company (preview)", "Seller Program (preview)"),
+    [],
+  );
   const template = useMemo(
     () => SALES_PARTNER_EMAIL_TEMPLATES.find((row) => row.key === selected) ?? null,
     [selected],
@@ -28,17 +33,25 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       templateKey: selected,
       locale,
       branding,
-      variables: { seller_name: "Alex" },
+      variables: { seller_name: "Alex (preview)" },
       ctaHref: "/app/sales-partner",
     });
   }, [selected, locale, branding]);
   const gates = salesPartnerEmailSendGates();
 
   return (
-    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
+    <div className={`${AppLayoutClasses.sectionGap}`}>
       <header className="space-y-1">
-        <h1 className="text-2xl font-semibold">{labels.emailAdminTitle}</h1>
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.emailAdminSubtitle}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 className="text-2xl font-semibold">{labels.emailAdminTitle}</h1>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.emailAdminSubtitle}</p>
+          </div>
+          <span className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1 text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+            {locale}
+          </span>
+        </div>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.emailPreviewSyntheticNote}</p>
       </header>
 
       <div className="grid gap-4 xl:grid-cols-12">
@@ -100,9 +113,18 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 className="mt-3 h-[28rem] w-full rounded-xl border border-[color:var(--aipify-border)] bg-white"
                 srcDoc={preview.html}
               />
-              <pre className="mt-3 max-h-40 overflow-auto rounded-xl bg-[color:var(--aipify-canvas,#F7F6F3)] p-3 text-xs whitespace-pre-wrap">
-                {preview.plainText}
-              </pre>
+              <button
+                type="button"
+                className="mt-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] underline"
+                onClick={() => setShowPlainText((v) => !v)}
+              >
+                {showPlainText ? labels.emailHidePlainText : labels.emailShowPlainText}
+              </button>
+              {showPlainText ? (
+                <pre className="mt-2 max-h-40 overflow-auto rounded-xl bg-[color:var(--aipify-canvas,#F7F6F3)] p-3 text-xs whitespace-pre-wrap">
+                  {preview.plainText}
+                </pre>
+              ) : null}
             </>
           ) : (
             <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
@@ -124,13 +146,6 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               {labels.emailInvoiceRule}
             </p>
           ) : null}
-          <button
-            type="button"
-            disabled
-            className="mt-2 rounded-xl border px-3 py-2 text-sm font-semibold opacity-50"
-          >
-            {labels.emailPreview}
-          </button>
         </div>
       </div>
 

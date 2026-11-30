@@ -17,6 +17,11 @@ type MessageRow = {
   delivery_state?: string;
 };
 
+type SellerOption = {
+  membershipId: string;
+  sellerUserId: string | null;
+};
+
 type Props = {
   labels: SalesPartnerCommercialLabels;
   programId: string | null;
@@ -25,7 +30,7 @@ type Props = {
 
 /**
  * Tenant-commercial messages — TCM Core API only (never CSP).
- * No send without separate YES; list/read use existing Core RPCs when programId present.
+ * Compose uses admin_to_seller when Core is applied; never invents delivery.
  */
 export function SalesPartnerCommercialMessagesPanel({
   labels,
@@ -35,6 +40,13 @@ export function SalesPartnerCommercialMessagesPanel({
   const [loading, setLoading] = useState(true);
   const [messages, setMessages] = useState<MessageRow[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [composeOpen, setComposeOpen] = useState(false);
+  const [sellers, setSellers] = useState<SellerOption[]>([]);
+  const [recipient, setRecipient] = useState("");
+  const [subject, setSubject] = useState("");
+  const [body, setBody] = useState("");
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -45,22 +57,37 @@ export function SalesPartnerCommercialMessagesPanel({
         return;
       }
       try {
-        const res = await fetch(
-          `/api/app/sales-partner/messages?program_id=${encodeURIComponent(programId)}&folder=inbox`,
-          { credentials: "same-origin" },
-        );
-        const data = (await res.json().catch(() => null)) as {
+        const [msgRes, sellerRes] = await Promise.all([
+          fetch(
+            `/api/app/sales-partner/messages?program_id=${encodeURIComponent(programId)}&folder=inbox`,
+            { credentials: "same-origin" },
+          ),
+          fetch(`/api/app/sales-partner/sellers?tab=active`, {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+        ]);
+        const data = (await msgRes.json().catch(() => null)) as {
           ok?: boolean;
           messages?: MessageRow[] | null;
           error?: string;
         } | null;
+        const sellerData = (await sellerRes.json().catch(() => null)) as {
+          ok?: boolean;
+          rows?: SellerOption[];
+        } | null;
         if (cancelled) return;
-        if (!res.ok || !data?.ok) {
+        if (!msgRes.ok || !data?.ok) {
           setError(labels.opsEmptyWaitingCore);
           setMessages([]);
-          return;
+        } else {
+          setMessages(Array.isArray(data.messages) ? data.messages : []);
         }
-        setMessages(Array.isArray(data.messages) ? data.messages : []);
+        setSellers(
+          Array.isArray(sellerData?.rows)
+            ? sellerData.rows.filter((r) => Boolean(r.sellerUserId))
+            : [],
+        );
       } catch {
         if (!cancelled) {
           setError(labels.retry);
@@ -74,6 +101,51 @@ export function SalesPartnerCommercialMessagesPanel({
       cancelled = true;
     };
   }, [licenseActive, programId, labels.opsEmptyWaitingCore, labels.retry]);
+
+  async function onSend(e: React.FormEvent) {
+    e.preventDefault();
+    setNotice(null);
+    if (!programId || !recipient) {
+      setNotice(labels.messagesSelectRecipient);
+      return;
+    }
+    if (!body.trim()) return;
+    setSending(true);
+    try {
+      const res = await fetch(`/api/app/sales-partner/messages`, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          program_id: programId,
+          seller_user_id: recipient,
+          direction: "admin_to_seller",
+          subject: subject.trim() || null,
+          message_body: body.trim(),
+          idempotency_key: `sp-msg-${programId}-${recipient}-${Date.now()}`,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        recorded?: boolean;
+        sent?: boolean;
+      } | null;
+      if (res.ok && data?.ok && data.recorded) {
+        setNotice(labels.messagesRecorded);
+        setBody("");
+        setSubject("");
+        setComposeOpen(false);
+      } else if (res.status === 503) {
+        setNotice(labels.messagesSendBlocked);
+      } else {
+        setNotice(labels.messagesSendBlocked);
+      }
+    } catch {
+      setNotice(labels.retry);
+    } finally {
+      setSending(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -93,10 +165,24 @@ export function SalesPartnerCommercialMessagesPanel({
             {labels.opsDashboardTitle}
           </Link>
         </p>
-        <h1 className="text-2xl font-semibold">{labels.opsSurfaces.messages}</h1>
-        <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.opsSurfaceBodies.messages}
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-2">
+            <h1 className="text-2xl font-semibold">{labels.opsSurfaces.messages}</h1>
+            <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.opsSurfaceBodies.messages}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setComposeOpen((v) => !v)}
+            className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white"
+          >
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            {labels.messagesNewCta}
+          </button>
+        </div>
         <AipifyStatusBadge
           kind={!licenseActive || !programId ? "needs_attention" : rows.length ? "completed" : "waiting"}
           label={
@@ -108,6 +194,68 @@ export function SalesPartnerCommercialMessagesPanel({
           }
         />
       </header>
+
+      {composeOpen ? (
+        <form
+          onSubmit={(e) => void onSend(e)}
+          className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4 space-y-3 max-w-xl"
+        >
+          <h2 className="font-semibold">{labels.messagesComposeTitle}</h2>
+          {sellers.length === 0 ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.messagesNoRecipients}</p>
+          ) : (
+            <label className="block space-y-1">
+              <span className="text-sm font-medium">{labels.messagesRecipientLabel}</span>
+              <select
+                value={recipient}
+                onChange={(ev) => setRecipient(ev.target.value)}
+                className="w-full rounded-xl border px-3 py-2 text-sm"
+                required
+              >
+                <option value="">{labels.messagesSelectRecipient}</option>
+                {sellers.map((s) => (
+                  <option key={s.membershipId} value={s.sellerUserId ?? ""}>
+                    {s.sellerUserId}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="block space-y-1">
+            <span className="text-sm font-medium">{labels.messagesSubjectLabel}</span>
+            <input
+              type="text"
+              value={subject}
+              onChange={(ev) => setSubject(ev.target.value)}
+              className="w-full rounded-xl border px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className="text-sm font-medium">{labels.messagesBodyLabel}</span>
+            <textarea
+              value={body}
+              onChange={(ev) => setBody(ev.target.value)}
+              rows={5}
+              className="w-full rounded-xl border px-3 py-2 text-sm"
+              required
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={sending || sellers.length === 0 || !programId}
+            className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          >
+            {labels.messagesSendCta}
+          </button>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.messagesSendBlocked}</p>
+        </form>
+      ) : null}
+
+      {notice ? (
+        <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm" role="status">
+          {notice}
+        </p>
+      ) : null}
 
       {error ? (
         <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm">
