@@ -9204,6 +9204,7 @@
       "inserted": "Szablon wstawiono do wersji roboczej odpowiedzi.",
       "errorGeneric": "Nie udało się zapisać szablonu. Spróbuj ponownie.",
       "errorValidation": "Podaj nazwę, temat i wiadomość liczącą co najmniej 10 znaków.",
+      "errorLocaleConflict": "Ten język ma już aktywny szablon o tej samej tożsamości. Najpierw zarchiwizuj drugi szablon albo zostaw ten język.",
       "categoryLabels": {
         "intake": "Przyjęcie zgłoszenia",
         "followup": "Kontynuacja",

@@ -1,0 +1,21 @@
+AIPIFY_AGENT_3 — V10 STAGING RESIDUAL YES PACK
+PREPARED — DO NOT APPLY WITHOUT EXACT OWNER YES
+helpers=0 · No Production · No email · No template data rewrite · No C28E10B3
+
+APPLY
+  docs/platform/sql-candidates/platform_support_core_security_final_closure_v10.sql
+  SHA256: 5a746c3e00e5bd6811c5c071a1b52d77929ce5d441c585e5975980c5e6625218
+  env: staging:auedugihkduoaikfusqe ONLY
+
+SCOPE
+  - _psv5_support_locale_for_user falls back to en when users.preferred_locale is absent
+  - platform_support_get_active_signature reads platform_support_signatures (found=false when none)
+  - Retest S7_public_reply with include_signature true and false, idempotent replay, payload_hash set
+
+OWNER PHRASE
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V10_STAGING_AND_PUBLIC_REPLY_RETEST
+  file=docs/platform/sql-candidates/platform_support_core_security_final_closure_v10.sql
+  sha256=5a746c3e00e5bd6811c5c071a1b52d77929ce5d441c585e5975980c5e6625218
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  email=forbidden

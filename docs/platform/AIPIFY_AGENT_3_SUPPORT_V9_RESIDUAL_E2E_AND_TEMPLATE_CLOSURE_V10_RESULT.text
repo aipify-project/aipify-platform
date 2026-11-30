@@ -1,0 +1,57 @@
+AIPIFY_AGENT_3_SUPPORT_V9_RESIDUAL_E2E_AND_TEMPLATE_CLOSURE_V10 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO
+- aipify-project/aipify-platform
+- branch agent/support-v9-residual-e2e-v10 from origin/main 9530d02c7
+
+STATUS
+- SQL_APPLIED V8 Staging = true (prior)
+- SQL_APPLIED V9 Staging = true this task · auedugihkduoaikfusqe
+  SHA 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+- SQL_PREPARED V10 = true · NOT APPLIED
+  SHA 5a746c3e00e5bd6811c5c071a1b52d77929ce5d441c585e5975980c5e6625218
+- SQL_APPLIED Production = false
+- VISUAL_QA = BLOCKED
+- E2E = PARTIAL
+
+V9 POSTFLIGHT
+- unique index includes ticket_id
+- public reply idempotency has payload_hash + platform_message_id
+- assigned_support_owner_id FK → auth.users
+- orphan assignees = 0 before swap
+
+S1–S7 RETEST (public.v10_support_e2e_results)
+Ticket a60a1103-2dee-415d-a36b-a48b1df72d3a
+Second ticket e7f98071-0254-49cf-922e-c0f096349747 (notify n=2 and n=2, suspended=0)
+Web ticket 136d013a-2f8b-45b6-a2ce-b898de6929bb
+
+PASS: S1 assign/unassign/suspended/anon · S2 idempotency both directions + cross-tenant
+      S3 internal note · S4 timeline 110 · S5 resolve/reopen · S6 urgent≠high
+      S7e APP two tickets + web · S7c read/archive + cross-recipient not_found · S7d reconcile
+FAIL: S7_public_reply — platform_support_get_active_signature() missing when include_signature=true
+      follow-up include_signature=false — _psv5_support_locale_for_user reads users.preferred_locale (column absent)
+      S7e_partner_intake — forbidden (no authorized partner fixture; not PASS)
+S3b helper ACL: not re-executed inside the superuser batch. Prior V9 evidence under SET ROLE authenticated
+      remains permission denied. Not claimed as a new V10 proof.
+
+SUP-T01–T09
+- Editor locale select was disabled on edit. Ordinary code now allows locale change, copies body to the
+  new locale, archives the previous locale, and returns locale_conflict when the destination is already active.
+  Filters reload via onReload. No automatic send.
+- Staging records (read-only, not corrected):
+  help_with_logging_in locale=en version=2 active English
+  help_with_logging_in locale=no version=1 inactive English name/subject
+  Duplicate English under Norwegian is this mis-tagged inactive row plus the English row.
+  No delete/overwrite. Existing support_template_locale_correction_v1.sql still unauthorized.
+
+PARTNER
+- Exact fixture YES prepared: YES_STAGING_PARTNER_SUPPORT_INTAKE_FIXTURE
+
+NEXT
+YES_APPLY_SUPPORT_CORE_SECURITY_FINAL_CLOSURE_V10_STAGING_AND_PUBLIC_REPLY_RETEST
+  sha256=5a746c3e00e5bd6811c5c071a1b52d77929ce5d441c585e5975980c5e6625218
+Production V8+V9+V10 pack stays unprepared as permission until Staging public reply PASS.
+
+COMPLETE=false
+END.

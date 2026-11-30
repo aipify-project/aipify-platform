@@ -97,6 +97,7 @@ export type SupportCenterLabels = {
     inserted: string;
     errorGeneric: string;
     errorValidation: string;
+    errorLocaleConflict: string;
     statusDraft: string;
     statusActive: string;
     statusArchived: string;
