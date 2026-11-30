@@ -1,0 +1,114 @@
+AIPIFY_AGENT_3_SUPPORT_OPERATIONAL_E2E_AND_SHARED_COMMUNICATION_V14 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+
+REPO
+- aipify-project/aipify-platform
+- origin/main at start: cb43e69a5 (#754); tip moved to 64dd1bb (#755 docs) during V14
+- Branch: agent3/support-operational-e2e-v14-20261130
+- No V13 RESULT file in repo or Downloads. V13 outcomes reconstructed from Staging
+  public.v13_support_e2e_results + signature/template ledgers (read-only).
+- V14 authorizes NO new protected actions. Prior V13 YES tokens are NOT renewed here.
+
+#754 SCOPE (do not redo) — Production READY on both aliases at cb43e69a5
+- aipify-platform dpl_6bEyJUtors5rQpQ23cGyGnufNjAg READY production
+- aipify-platform-iz5z dpl_8pgE3ynpbdAjBue3sxZHyb1eBJY5 READY production
+- Preview READY: dpl_6QUThW3jLDo6VG8WQCX2F7Dx3YYR / dpl_BxmWMhfxa3EVZM8GVN44kC2tkC8L
+- Content: staging-activation-gates + seller-packages + journey routes + V6 docs
+- Merchant SQL still ABSENT until owner Y1–Y7
+
+═══════════════════════════════════════════════════════════════
+V13 THREE APPROVED LANES — STATUS (from evidence; no V14 re-exec)
+═══════════════════════════════════════════════════════════════
+
+1) YES_STAGING_SUPPORT_SIGNATURE_FIXTURE — EXECUTED (evidence in Core)
+   env staging:auedugihkduoaikfusqe
+   candidate docs/platform/sql-candidates/support_signature_fixture_v1.sql
+   SHA256 882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
+   actor 1735d241-630f-4499-a89a-47e72852f766
+   residual: 1 signature row id 4fd17ea9-096b-4e47-96ff-1a847934b748
+     display_name=STAGING E2E Signature version=1 is_active=false created_by=actor
+   FIXTURE_deactivate ok=true deactivated=1
+   S7_signed_reply ok=true signature_version=1 hash_set markers=1
+     app_message_id fc5b321e-68b3-4c8a-a2df-5193772919c4
+     platform_message_id c408dde8-4553-4cb0-be3a-d2f09b31298f
+     notification_id 423dc553-05ab-483f-be07-28d3f9ffe753
+   S7_unsigned_reply ok=true signature_version=null
+   Replay / conflict / no_double / ACL / locale chain: ok in v13_support_e2e_results
+   Uncertainty: no written V13 RESULT artifact; reconstruction from table only.
+
+2) YES_APPLY_SUPPORT_V8_V9_V11_PRODUCTION — NOT EXECUTED / STILL REQUIRED
+   Production qbcqoixhrvhnuwphefvw has platform_support_send_public_reply and related
+   assign/status/draft RPCs, and platform_support_signatures/templates tables.
+   Missing Staging V8 helpers on Production: _psv8_trg_notify_new_support_ticket,
+   _psv5_localized_support_public_reply_copy (not present).
+   schema_migrations does not record V8/V9/V11 candidate version keys.
+   Do NOT re-apply under V14. Requires renewed exact owner YES (see YES_PACK).
+
+3) YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V2_PRODUCTION — NOT EXECUTED
+   Production pinned rows (read-only 2026-11-30):
+     9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 locale=no version=2 is_active=true  (English-under-NO)
+     c61f3862-6664-4802-bd47-a29f11a6524a locale=en version=1 is_active=true
+     e68064f1-e2a4-47a1-9062-af66fd3c7f1f locale=no version=1 is_active=false
+   Correction candidate still prepared; not applied under V14.
+
+═══════════════════════════════════════════════════════════════
+STAGING SUPPORT MATRIX (V13 evidence retained; V14 did not mutate tickets)
+═══════════════════════════════════════════════════════════════
+Source: public.v13_support_e2e_results (updated_at 2026-11-30 22:35:09+00)
+
+PASS (ok=true): S1 assign/unassign/anon/suspended · S2 idempotency/cross-tenant/conflict
+  S3 internal note · S3b helper ACL deny · S4 timeline 114 · S5 resolve/reopen
+  S6 urgent vs high · S7 locale chain (user pref column absent → org → en)
+  S7 signed + unsigned + replay/conflict · S7c read/archive · S7d reconcile before=after=6
+  S7e APP notify · web intake · partner_prior_v12 · partner_rerun_still_terminated
+NOT RUN: S7e_merchant_intake (ok=false not_run=true — merchant fixture unauthorized)
+Growth Partner fixture: csp_partner_profiles auth_user_id 16649acd… status=terminated
+Email: not sent.
+
+Staging templates: en v2 active 936656cb… · no v1 inactive cab6e62e…
+Staging V8/V9/V11: retained from V12 (migrations 20261990000001–005 present). V10 excluded.
+
+═══════════════════════════════════════════════════════════════
+ORDINARY CODE SHIPPED IN V14 (flags off; no SQL/email/Production writes)
+═══════════════════════════════════════════════════════════════
+- lib/shared-marketing/presence-notification-adapter.ts
+  Maps PublicationNotice → record_presence_notification arg shape
+  eventType shared_marketing_package_published · in_app only · email=false
+  Dual-program partition helper for Growth Partners vs merchant Sales Partner
+- lib/tenant-seller-messages/notification-plan.ts
+  message_received / announcement_published / message_archived
+  fail-closed email + mass_send · locale user→org→en · dedupe per recipient
+- lib/tenant-seller-messages/email-preview.ts
+  Localized preview only · TENANT_SELLER_EMAIL_SEND_ACTIVATED=false
+  Blocks support@aipify.ai and @aipify.com · requires verified from/reply-to
+- Unit tests (PASS via npx tsx):
+  publication-notification · presence-notification-adapter
+  notification-plan · email-preview
+- SHARED_MARKETING_PUBLISH_ACTIVATED remains false — no fabricated publish E2E PASS
+- Withdraw still out of contract (no Agent 4 withdraw writer)
+
+═══════════════════════════════════════════════════════════════
+OWNER CLICK PATHS (VISUAL_QA_BLOCKED — no authorized browser session)
+═══════════════════════════════════════════════════════════════
+Platform: /platform/support — open ticket (read-only for agent: C28E10B3)
+  assign · internal note · public reply signed/unsigned · resolve/reopen
+APP: /app/support (or APP support inbox) — customer thread two-way, unread counts
+Partner: Growth Partner ticket path (fixture terminated — expect deny)
+Merchant Sales Partner: /app/sales-partner/messages?program_id=<id>
+  list/compose/read/archive — Core TCM RPCs present on Staging; E2E intake NOT RUN
+Marketing seller: /app/sales-partner/marketing?package=<id>
+  notification deep link after real publish (publish flag still off)
+
+═══════════════════════════════════════════════════════════════
+BLOCKERS / COMPLETE=false
+═══════════════════════════════════════════════════════════════
+- No owner VISUAL_QA session
+- Merchant support intake fixture still missing (exact actor/program/RPC/SHA)
+- Production V8/V9/V11 pack not applied under renewed YES
+- Production template correction not applied
+- Shared marketing publish writers + schema still gated (Agent 4)
+- Bounded email transport unapproved (owner must name recipient)
+- No fabricated delivery PASS
+
+COMPLETE=false
+END.

@@ -24,6 +24,12 @@ export {
   type PublicationSellerRecipient,
 } from "./publication-notification";
 export {
+  SHARED_MARKETING_PRESENCE_EVENT_TYPE,
+  buildPresenceArgsFromPublicationNotice,
+  partitionNoticesByProgram,
+  type PresenceNotificationWriteArgs,
+} from "./presence-notification-adapter";
+export {
   SHARED_MARKETING_E2E_CASES,
   STAGING_E2E_FIXTURE_IDS,
   evaluateChannelReady,
