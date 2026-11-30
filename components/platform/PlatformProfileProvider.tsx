@@ -65,7 +65,8 @@ export function PlatformProfileProvider({ children }: { children: ReactNode }) {
 
 export function usePlatformProfile() {
   const ctx = useContext(PlatformProfileContext);
-  return ctx ?? { platformAdmin: null, displayName: "Platform Admin", loading: true };
+  // Outside PlatformProfileProvider (Customer APP shell), never invent a Platform Admin identity.
+  return ctx ?? { platformAdmin: null, displayName: "", loading: false };
 }
 
 export function useOptionalPlatformProfile() {

@@ -1,0 +1,69 @@
+AIPIFY_APP_P0_LOADING_ENTITLEMENT_RUNTIME_HOTFIX — RESULT
+Agent 2 · APP/shared runtime · 2026-11-30
+Helpers created=0 · Delegated agents active=0
+
+BASELINE
+- Repo: aipify-project/aipify-platform
+- Worktree: /Users/veltrix/Development/aipify-app-p0-loading-entitlement-hotfix-20261130
+- Branch: agent/app-p0-loading-entitlement-hotfix-20261130 from origin/main 29104b7d3
+- Production at incident window: main tip with both Vercel projects success (app.aipify.ai · aipify.ai)
+- #702 tip 15fe18b02 (Agent 4 Sales Partner false-unlicensed + waterfall): OPEN, NOT on main/Production
+  → Owner Sales Partner purchase CTA / unpublished price on Production is expected until #702 merges
+  → Agent 2 did not rewrite Agent 4 module gates
+
+ROOT CAUSES (shared APP — proven in source)
+
+1) Customer shell identity contamination (matches Company / Platform Admin)
+- usePlatformProfile() outside PlatformProfileProvider returned
+  { displayName: "Platform Admin", loading: true }
+- DashboardShell (customer) used that as profileName when DashboardProfile was null/slow
+- companyFallbackName = "Company" → visible "Company / Platform Admin"
+- Intermittent: appears during profile load; persistent if getDashboardProfile returns null
+
+2) Layout nav wipe on secondary failure (matches missing sidebar modules)
+- app/app/layout.tsx wrapped capability + ACP + activation + feature + dynamic nav in one try/catch
+- Any throw → fail-closed empty nav even when capability bundle already succeeded
+
+3) Duplicate / cascading org-context reads (latency contributor)
+- Layout + loadAppMenuCapabilityBundle each called get_app_organization_context
+- getDashboardProfile sequenced org context after user row (now parallelized with company)
+
+4) Organization-context API treated Core errors as hard HTTP failure
+- 400/500 bodies without parseable context encouraged false “missing” handling downstream
+- Now returns 200 + state=database_execution_error (TEMPORARILY_UNAVAILABLE semantics)
+
+NOT root-caused as license revocation (owner recovery 05:57–06:03 confirms intermittent load)
+
+FIXES SHIPPED (this PR)
+- PlatformProfileProvider: no invented Platform Admin displayName outside provider
+- DashboardShell customer: ignore platform profile for name/role/loading
+- layout: request-scoped getRequestAppOrganizationContext(); Promise.allSettled for secondary reads;
+  pass serverWorkspaceName as companyNameOverride
+- loadAppMenuCapabilityBundle: reuse request-scoped org context
+- GET /api/app/organization-context: transient Core → parseable database_execution_error
+- License sidebar: keep last ready context on transient_error; do not treat execution_error as stable ready
+- getDashboardProfile: parallel org-context + company reads
+
+TESTS
+- npx tsx lib/app/customer-shell-identity.test.ts → ok
+- npx tsx lib/app/organization-context-sidebar.test.ts → all assertions passed
+- npx tsx lib/tenant/resolve-app-organization-context.test.ts → all assertions passed
+
+E2E
+- E2E_BLOCKED (no authenticated owner browser session in this run)
+- Owner click-through after LIVE:
+  1) Hard reload /app — must not show Platform Admin as customer identity
+  2) Warm navigate store → Mine produkter → subscription → Sales Partner <~2s descriptive
+  3) Confirm sidebar modules remain after several navigations
+  4) After #702 merges: Sales Partner must not show purchase CTA when licensed
+
+STATUS
+- CODE_READY → ship PR
+- LIVE: pending merge + both Production READY
+- OPERATIONAL: after LIVE + owner timing confirmation
+- COMPLETE: blocked on E2E + #702 for Sales Partner module gate
+- YES pack: none for this hotfix (no SQL/grants/secrets)
+
+CROSS-AGENT
+- Agent 4: merge #702 when owner-approved for Sales Partner entitlement honesty
+- Agent 1: billing source unchanged; no invoice/capacity mutations

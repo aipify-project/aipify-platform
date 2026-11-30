@@ -121,13 +121,25 @@ export default function LicenseSidebarPanel({ labels }: LicenseSidebarPanelProps
         profileFallback: profileFallbackRef.current,
       });
 
+      // Keep last confirmed ready context while Core is temporarily unavailable.
+      const keepPreviousReady =
+        nextPhase === "transient_error" &&
+        phaseRef.current === "ready" &&
+        contextRef.current !== null &&
+        shouldCacheOrganizationSidebarContext(contextRef.current);
+
+      if (keepPreviousReady) {
+        setPhase("ready");
+        return true;
+      }
+
       if (nextContext && shouldCacheOrganizationSidebarContext(nextContext)) {
         setCachedValue(
           LICENSE_CACHE_KEY,
           { phase: nextPhase, context: nextContext },
           CACHE_TTL_LICENSE_MS,
         );
-      } else {
+      } else if (nextPhase !== "ready") {
         invalidateCachedValue(LICENSE_CACHE_KEY);
       }
 

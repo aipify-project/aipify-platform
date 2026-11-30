@@ -4,7 +4,7 @@ import { APP_NAV_PERMISSION_KEYS } from "@/lib/app-portal/nav-route-access";
 import { resolvePortalFeatureEnabled } from "@/lib/app-portal/feature-entitlements";
 import { parseAppPortalFeatureAccess } from "@/lib/app-portal/parse";
 import { getOrganizationBusinessPackActivationGates } from "@/lib/business-pack-activation-gate";
-import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import {
   applyTenantModuleLookup,
   KOMPIS_BEDRIFT_MODULE_KEY,
@@ -79,8 +79,7 @@ export async function loadAppMenuCapabilityBundle(
   }
 
   try {
-    const { data: contextData } = await supabase.rpc("get_app_organization_context");
-    const context = parseAppOrganizationContext(contextData);
+    const { context } = await getRequestAppOrganizationContext();
     const planKey =
       context.state === "ready" ? context.plan_name?.toLowerCase() ?? null : null;
 
