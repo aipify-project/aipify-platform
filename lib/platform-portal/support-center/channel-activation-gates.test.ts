@@ -28,8 +28,10 @@ assert.equal(ADMIN_COMMERCIAL_PROVISION_PRODUCTS.includes("kompis_design" as nev
 {
   const design = resolvePlaneAction("design_pack", "admin_manual");
   assert.equal(design.plane, "tenant_modules_or_product_access");
-  assert.equal(design.rpc, "admin_provision_commercial_entitlement");
-  assert.equal(design.ready, false);
+  if (design.plane === "tenant_modules_or_product_access") {
+    assert.equal(design.rpc, "admin_provision_commercial_entitlement");
+    assert.equal(design.ready, false);
+  }
 }
 
 console.log("channel-activation-gates + status matrix + design_pack plane: ok");

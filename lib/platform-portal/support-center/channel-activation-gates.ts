@@ -108,5 +108,5 @@ export function listBlockedSupportChannelActivations(): SupportChannelActivation
 }
 
 export function supportOutboundEmailSendConfigured(): boolean {
-  return SUPPORT_EMAIL_SEND_CONFIGURED === true;
+  return Boolean(SUPPORT_EMAIL_SEND_CONFIGURED);
 }

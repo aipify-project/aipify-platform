@@ -56,7 +56,9 @@ export type AdminCommercialProvisionPlaneAction =
     }
   | {
       plane: "tenant_modules_or_product_access";
-      rpc: "admin_provision_product_module_access";
+      rpc:
+        | "admin_provision_product_module_access"
+        | "admin_provision_commercial_entitlement";
       ready: boolean;
     }
   | {
