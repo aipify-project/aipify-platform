@@ -108,6 +108,7 @@ export function buildWebsiteKompisPlanPlatformLabels(t: TranslateFn) {
     checkoutNotEnabled: t(`${p}.checkoutNotEnabled`),
     stripeTrialNote: t(`${p}.stripeTrialNote`),
     catalogNotProductCenterTruth: t(`${p}.catalogNotProductCenterTruth`),
+    openProductCenter: t(`${p}.openProductCenter`),
     mapsToGlobalEvent: t(`${p}.mapsToGlobalEvent`),
     legacyMapSection: t(`${p}.legacyMapSection`),
     stripeOwnedTemplate: t(`${p}.stripeOwnedTemplate`),

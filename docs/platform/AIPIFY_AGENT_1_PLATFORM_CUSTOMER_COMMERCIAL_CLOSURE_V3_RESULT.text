@@ -1,0 +1,113 @@
+AIPIFY_AGENT_1_PLATFORM_CUSTOMER_COMMERCIAL_CLOSURE_V3_RESULT
+Agent 1 | 2026-11-30 continuation | helpers=0 | subagents=0 | background=0
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-customer-commercial-closure-v3-20261130
+Worktree: .worktrees/platform-customer-commercial-closure-v3-20261130
+Base: rebased onto origin/main (preserved WIP)
+
+STATUS FLAGS
+  CODE_READY: true (ordinary UI/read-contract work landed; typecheck clean)
+  INTEGRATION_READY: false (Staging Group D/E SQL not authorized this turn)
+  LIVE: pending merge/deploy after green CI
+  OPERATIONAL: false (Core LIVE gates + E2E remaining)
+  E2E_VERIFIED: false
+  COMPLETE: false
+  VISUAL_QA: VISUAL_QA_BLOCKED (no authenticated Preview browser session)
+  SQL: not executed (exact AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text not received)
+
+========================================================================
+STAGING SQL STATUS
+========================================================================
+Already applied (not replayed): A1 · A2 · A5
+Held pending exact Group D/E approval file: D1 foundation V2 · D2 design-failclosed V2 · E1/E2/E3
+COMPANY_ADDRESS_WRITE_CORE_LIVE=false
+Design Pack remains fail-closed / not selectable in admin grant UI
+
+OWNER MUST PROVIDE:
+  /Users/veltrix/Downloads/AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text
+(or equivalent exact filename) — continuation text alone is not SQL approval.
+
+========================================================================
+REQUIREMENT MATRIX (P1–P7)
+========================================================================
+
+P1 Customer detail tabs / layout
+  Route: /platform/customers/[id]
+  Source: PlatformPortalCustomerDetailPanel.tsx
+  Core: get_platform_portal_customer_detail
+  After: six tabs preserved; header UUID removed (customer number retained);
+    subscription aside no longer shows internal UUIDs/slug (technical tab only);
+    invoice empty-state honesty retained
+  Evidence: typecheck clean; VISUAL_QA_BLOCKED
+  Status: CODE_READY partial — browser timings / viewport QA blocked
+
+P2 Firma disabled edit
+  Route: company tab · CompanyAddressEditCard
+  Source: customer-company-address-write.ts (LIVE=false) · locales companyAddress*
+  After: customer-friendly disabled reason (no SQL/YES copy); V2 path + test
+    retarget retained; legal name locked
+  Evidence: customer-company-address-write.test.ts ok
+  Status: CODE_READY; OPERATIONAL blocked on Group E + fixture bind YES
+
+P3 Entitlement / runtime reconciliation
+  Route: products tab
+  Source: lib/platform-portal/customer-product-truth.ts · ProductTruthLayersCard
+  Core contract layers: agreement · entitlement · setup · installation · runtime
+  After: product truth card for APP / Website Buddy / Buddy Business / Sales Partner;
+    verified activations metric (never invent 0 from empty entitlements);
+    Website Kompis Activate only when eligible+ready; else grant workflow copy;
+    support inbox link scoped ?customerId=
+  Evidence: customer-product-truth.test.ts ok
+  Status: CODE_READY; live tenant cross-surface compare needs authorized reads
+
+P4 Admin grant UI
+  Route: products tab · PlatformCommercialEntitlementProvisionPanel
+  After: green selected tiles; purple icon chips; Design Pack blocked;
+    locale product names; plan + capacity unit by product; human confirmation
+    summary (0 NOK, expiry, reason); execute locked; no real grant
+  Evidence: typecheck/lint on panel
+  Status: CODE_READY; Core execute + Design Pack fail-closed DDL need D2 YES
+
+P5 Billing / latest sale
+  Route: /platform (dashboard) · subscription invoice empty-state
+  Source: dashboard-sale-labels.ts · PlatformPortalDashboardPanel
+  After: latest sales show localized product / payment / provider (not raw
+    sales_partner_commercial · stripe · paid); Europe/Oslo rolling window copy
+    already present; no duplicate invoices created
+  Evidence: dashboard-sale-labels.test.ts ok
+  Status: CODE_READY; EUR299 vs NOK499 live cross-check needs authorized Billing reads
+
+P6 Customer success
+  Route: /platform/customer-success
+  Source: customer-success-classification.ts · PlatformCustomerSuccessOverviewPanel
+  After: filters for customer suspension (not seller) + record class
+    (real/test/internal/unclassified) without silent exclude; services column
+    shows unavailable when activation count not verified; open customer scoped
+  Evidence: customer-success-classification.test.ts ok
+  Status: CODE_READY; no status mutations
+
+P7 Product Center / Kompis Web plans
+  Route: /platform/communications/website-kompis-plans · APP billing portfolio note
+  Source: WebsiteKompisPlansCommunicationPanel · website-kompis-plans/labels
+  After: planned catalog honesty retained; link to Product Center
+    (/platform/sellers/products) as authority; APP plannedCatalogNote strengthened
+    across core locales; checkout not enabled; no price activation
+  Status: CODE_READY; publish/readback E2E with Agent 2/4 contracts remaining
+
+========================================================================
+TESTS / CHECKS
+========================================================================
+- tsc --noEmit: EXIT 0
+- unit: customer-product-truth · dashboard-sale-labels · customer-success-classification ·
+  customer-company-address-write: ok
+- eslint on touched panels/libs: (run at commit)
+- No SQL apply this turn
+- VISUAL_QA_BLOCKED
+
+========================================================================
+RELEASE
+========================================================================
+Ordinary code will PR → Preview READY on HEAD → merge → Production READY +
+aliases app.aipify.ai / aipify.ai when CI green. IDs filled after push.
+
+END OF RESULT.

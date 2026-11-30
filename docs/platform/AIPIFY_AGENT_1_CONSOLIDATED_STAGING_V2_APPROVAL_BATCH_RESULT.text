@@ -1,0 +1,125 @@
+AIPIFY_AGENT_1_CONSOLIDATED_STAGING_V2_APPROVAL_BATCH_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false | helpers=0
+Target: Staging auedugihkduoaikfusqe ONLY
+Repo: aipify-project/aipify-platform (origin) · branch feat/agent1-staging-core-dependency-parity-v1
+COMPANY_ADDRESS_WRITE_CORE_LIVE=false (unchanged)
+Production / Stripe / email / license grants / Group C / B3 binding: NOT executed
+
+========================================================================
+ITEM STATUS
+========================================================================
+
+A1 APPLIED — YES_STAGING_ENSURE_SALES_PARTNER_COMMERCIAL_MODULE_PROJECTION_V1
+File: docs/sql-candidates/20261130_staging_ensure_sales_partner_commercial_module_projection_v1.sql
+SHA256: eff096cc6454d66cb5070b92f6001f6c7a7ea9d3017678551df72e055a64fe25
+Before: ensure_proj=false · license_rows=0 · tm_rows=0
+After:  ensure_proj=true  · license_rows=0 · tm_rows=0
+Installed: public.ensure_sales_partner_commercial_module_projection(uuid)
+Grants: EXECUTE postgres only (anon=false, authenticated=false via has_function_privilege)
+Effect: helper only; zero new license/module rows
+
+A2 APPLIED — YES_STAGING_COMPANY_ADDRESS_WRITE_SQL_V2
+File: docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql
+SHA256: 57789046ac19bed6e9cf464c554d4056da69fdb44c6cece42be2b508ff49dcfd
+Relationship evidence (not assumed universal):
+  customers=9 · orgs=7 · customers⋈organizations on id=7 · without matching org=2
+  org.id=customer.id is CANONICAL for portal-created customers when present;
+  V2 updates organizations only WHERE id=p_customer_id (0 rows if absent) — safe
+  company_id set=2 · company join ok=0 (orphaned; fixture later) · customers.name ABSENT
+Before: rpc absent · reg=0 · pay=0 · customers=9
+After:  rpc present · reg=0 · pay=0 · customers=9 · customers.name still ABSENT · join still 0
+Grants: EXECUTE authenticated + service_role + postgres; anon EXECUTE=false
+Body gates: is_platform_admin + confirmation + reason (runtime not mutation-tested this session)
+Limitation: non-admin denial and confirmation_required not mutation-tested (read-only grant evidence only)
+
+A3 HELD — YES_STAGING_DOMAIN_LICENSE_FOUNDATION_FAILCLOSED_V1
+File: docs/sql-candidates/20261130_staging_domain_license_foundation_failclosed_v1.sql
+SHA256: 6ff9aa3acc4b3986244d9e637671147b3b87a9ff8dcbb01cf8b91451030d94fb
+HOLD reason: Staging shim ≠ Production contract.
+  Production _bde_require_admin → _app_has_canonical_admin_capability()
+    (platform_admins.role=super_admin OR users.role in owner/admin)
+  V1 candidate shim → is_platform_admin() OR _tcm_is_tenant_admin(...)
+  Staging lacks _app_has_canonical_admin_capability (false) and _bde_require_admin (false)
+  Instruction: stop if security semantics differ — HELD; not applied
+Prepared replacement (NOT applied — needs new YES):
+  File: docs/sql-candidates/20261130_staging_domain_license_foundation_failclosed_v2.sql
+  SHA256: 7c857d0153a518736123f08162f0c04dfab825caccec109918d00c9b89bc6d85
+  Token proposed: YES_STAGING_DOMAIN_LICENSE_FOUNDATION_FAILCLOSED_V2
+  Change: create Production-matching _app_has_canonical_admin_capability + _bde_require_admin
+    if absent; retain fail-closed purchase + domain schema from V1 body
+
+A4 HELD — YES_STAGING_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_V25_SECURE
+File: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql
+SHA256: 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc
+HOLD reason: callable function permits product_key=design_pack org-level provisioning
+  via admin_provision_product_entitlement / dispatcher without website_id / active Web /
+  customer_websites (ABSENT on Staging). Instruction-not-to-call ≠ access control.
+Prepared replacement (NOT applied — needs new YES):
+  File: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+  SHA256: c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+  Token proposed: YES_STAGING_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_V25_SECURE_DESIGN_FAILCLOSED_V2
+  Change: raise design_pack_site_scope_required at all three writers; remove design_pack
+    from allowed product check / dispatcher branch; keep sales_partner + domain capacity +
+    kompis_web/bedrift supported paths
+
+A5 APPLIED — YES_STAGING_SUPPORT_TEMPLATE_HELP_LOGGING_IN_FIXTURE_V1
+File: docs/sql-candidates/20261130_staging_support_template_help_logging_in_fixture_v1.sql
+SHA256: 0d1cc9daa7e4c64953ef3ed2cd7917e1f42724993dc02d57f1982a613ad60ac8
+Before: template_rows=0 · help_with_logging_in=0
+After:  template_rows=1 · active no/version1 prefix STAGING_FIXTURE: · is_active=true
+No email / tickets
+
+CHECKPOINT A — Group A prerequisite INCOMPLETE
+Applied: A1, A2, A5
+Held: A3, A4
+Therefore Group B items conditionally authorized by this batch are NOT executed
+(pack prerequisite not silently relaxed).
+
+B1 NOT EXECUTED — blocked: Group A incomplete (A3+A4 held); A1 alone insufficient for pack gate
+  File SHA still valid: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+
+B2 NOT EXECUTED — blocked: Group A incomplete + A3 foundation absent
+  File SHA still valid: b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+
+B3 EXCLUDED — no bind / no company_id repair / no registration insert
+Prepared parameterized immutable candidate (unbound; separate YES + exact UUID parameter):
+  File: docs/sql-candidates/20261130_staging_company_address_e2e_fixture_parameterized_v2.sql
+  SHA256: e9566288f0c807b769ea0841a2f0c09f0c2bbde14001ab8bb7b89101b771e4c6
+  Token proposed: YES_STAGING_COMPANY_ADDRESS_E2E_FIXTURE_PARAMETERIZED_V2
+  Owner must approve exact synthetic Staging UUID separately; agent must not bind/edit file
+
+B4 NOT EXECUTED — blocked: Group A incomplete (pack gate); A5 fixture IS present if later re-authorized alone
+  File SHA still valid: c48f9252b4d5640b8cf08d4b0a8fcf1941ad0e8fc24bf30a3e38d223eb4c77dc
+  Preflight ready for B4 when pack gate satisfied: active STAGING_FIXTURE no row exists
+
+Group C — NOT authorized
+
+========================================================================
+DESIGN PACK DECISION
+========================================================================
+BLOCKED path remains Agent 2 (site-scope / website_id / installation_id / customer_websites).
+A4 V1 HELD because callable Design Pack org-level path exists.
+A4 V2 prepared to fail closed server-side until Agent 2 contract ships.
+Supported entitlement schema lanes after A3V2+A4V2 YES: Sales Partner, domain capacity,
+non-Design kompis_web/bedrift product modules — still schema-only until call-time YES.
+
+========================================================================
+REMAINING OWNER YES REQUESTS (dependency order)
+========================================================================
+1) YES_STAGING_DOMAIN_LICENSE_FOUNDATION_FAILCLOSED_V2
+   docs/sql-candidates/20261130_staging_domain_license_foundation_failclosed_v2.sql
+   SHA256 7c857d0153a518736123f08162f0c04dfab825caccec109918d00c9b89bc6d85
+
+2) YES_STAGING_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_V25_SECURE_DESIGN_FAILCLOSED_V2
+   docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+   SHA256 c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+
+3) After (1)+(2) verified — re-authorize B1 + B2 + B4 (or full Group B minus B3)
+
+4) Separate: YES_STAGING_COMPANY_ADDRESS_E2E_FIXTURE_PARAMETERIZED_V2
+   + exact approved synthetic Staging customer UUID parameter
+   SHA256 e9566288f0c807b769ea0841a2f0c09f0c2bbde14001ab8bb7b89101b771e4c6
+
+5) Later: Group C E2E save/reload — not requested here
+
+END OF RESULT.

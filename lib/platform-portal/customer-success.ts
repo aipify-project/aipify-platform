@@ -3,6 +3,11 @@
  * Read-only portal contract. No invented health/churn scores.
  */
 
+import {
+  classifyCustomerSuccessRecord,
+  classifyCustomerSuspension,
+} from "./customer-success-classification";
+
 export const PLATFORM_CUSTOMER_SUCCESS_STATUSES = [
   "healthy",
   "attention",
@@ -123,6 +128,20 @@ export type PlatformCustomerSuccessLabels = {
   filterLicense: string;
   filterService: string;
   filterCountry: string;
+  filterSuspension: string;
+  filterSuspensionAll: string;
+  filterSuspensionCustomer: string;
+  filterSuspensionNot: string;
+  filterSuspensionUnknown: string;
+  filterRecordClass: string;
+  filterRecordClassAll: string;
+  filterRecordClassReal: string;
+  filterRecordClassTest: string;
+  filterRecordClassInternal: string;
+  filterRecordClassUnclassified: string;
+  servicesUnavailable: string;
+  servicesMetricNote: string;
+  recordClassLabels: Record<string, string>;
   kpiTotal: string;
   kpiHealthy: string;
   kpiAttention: string;
@@ -469,6 +488,10 @@ export function filterCustomerSuccessCustomers(
     licenseStatus?: string | "all";
     serviceStatus?: string | "all";
     countryCode?: string | "all";
+    /** Customer suspension only — never seller suspension. */
+    suspensionCategory?: "all" | "customer_suspended" | "not_suspended" | "unknown";
+    /** Display filter — never silently drops unclassified rows from the dataset. */
+    recordClass?: "all" | "real" | "test" | "internal" | "unclassified";
   },
 ): PlatformCustomerSuccessCustomer[] {
   const query = (input.query ?? "").trim().toLowerCase();
@@ -477,6 +500,8 @@ export function filterCustomerSuccessCustomers(
   const licenseStatus = (input.licenseStatus ?? "all").toLowerCase();
   const serviceStatus = (input.serviceStatus ?? "all").toLowerCase();
   const countryCode = (input.countryCode ?? "all").toUpperCase();
+  const suspensionCategory = input.suspensionCategory ?? "all";
+  const recordClass = input.recordClass ?? "all";
 
   return customers.filter((customer) => {
     if (status !== "all" && customer.successStatus !== status) return false;
@@ -499,6 +524,25 @@ export function filterCustomerSuccessCustomers(
     if (countryCode !== "ALL") {
       const value = (customer.countryCode ?? "").toUpperCase();
       if (value !== countryCode) return false;
+    }
+
+    if (suspensionCategory !== "all") {
+      const category = classifyCustomerSuspension({
+        lifecycleStatus: customer.lifecycleStatus,
+        agreementStatus: customer.agreement.status,
+        reasonCodes: customer.successReasonCodes,
+      });
+      if (category !== suspensionCategory) return false;
+    }
+
+    if (recordClass !== "all") {
+      const classified = classifyCustomerSuccessRecord({
+        customerKey: customer.customerKey,
+        companyName: customer.companyName,
+        organizationNumber: customer.organizationNumber,
+        primaryDomain: customer.domains.primaryDomain,
+      });
+      if (classified !== recordClass) return false;
     }
 
     if (!query) return true;
