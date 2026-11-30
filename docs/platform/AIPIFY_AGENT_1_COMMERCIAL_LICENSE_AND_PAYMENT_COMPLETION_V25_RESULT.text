@@ -1,0 +1,189 @@
+AIPIFY_AGENT_1_COMMERCIAL_LICENSE_AND_PAYMENT_COMPLETION_V25_RESULT
+Agent 1 | Commercial license + payment completion
+Date: 2026-11-30
+COMPLETE=false
+
+================================================================================
+SINGLE-AGENT COMPLIANCE
+================================================================================
+helpers_created=0
+active_delegated_agents=0
+task_tool_used=false
+subagents_used=false
+repository=aipify-project/aipify-platform
+branch_v25=feat/commercial-license-payment-completion-v25
+continued_from=V24 PR #701
+
+================================================================================
+1. V24 MERGE / DEPLOY
+================================================================================
+PR_#701=MERGED
+merge_commit=1c9f4744b122b75c90572fc6af593629cb8db51b
+merged_at=2026-11-30T04:28:43Z
+head_feature=d557723e1 (V24 tip at merge)
+CI_at_merge=Vercel aipify-platform SUCCESS + aipify-platform-iz5z SUCCESS (preview on PR)
+Production_deploy_at_report_time=PENDING
+  APP target_url=https://vercel.com/unonight-platform-s-projects/aipify-platform/E363LYNHDpYzomiDDk1r9D3Y2Bqc
+  apex target_url=https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/6xixd1NsuPBuVfoYZd2VLz8ANS6E
+  commit statuses at report: both pending (post-merge Production)
+Status: LIVE=false until both Production deployments READY.
+SQL/financial actions: none applied.
+Domain capacity: unchanged (3/2/1 preserved).
+
+================================================================================
+2. P0 DOMAIN ENTITLEMENT SECURITY
+================================================================================
+Caller audit (lib/domain-license/purchase-gate.ts DOMAIN_LICENSE_PURCHASE_CALLER_AUDIT):
+  1. app/api/app/domains/action/route.ts — refused by domainActionRefusal
+  2. lib/domain-license/index.ts#performDomainLicenseAction — must not purchase from APP
+  3. perform_domain_license_action purchase_domain_license — legacy open increment (Core)
+  4. phase510 purchase_domain_license proxy — delegates to perform
+  5. DomainLicenseCenterPanel — no purchase CTA
+
+APP gate: CUSTOMER_DOMAIN_LICENSE_PURCHASE_ALLOWED=false
+  domainActionRefusal(purchase_domain_license)=payment_not_confirmed
+
+Expansion decision contract decideDomainCapacityExpansion:
+  verified_payment_fulfillment → requires paymentRef | evt_ | in_
+  platform_admin_provisioning → requires adminReason (≥8 chars)
+  customer paths → blocked
+
+SQL candidate (NOT APPLIED):
+  path=docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25.sql
+  SHA256=30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+  Adds: fulfill_domain_license_purchase_from_verified_payment
+        admin_provision_domain_license_capacity
+  PATCH NOTE: refuse purchase_domain_license branch in perform_domain_license_action
+  Preserves: pool rows + domain_license_audit_logs; no license row edits
+
+Agent 2 capacity snapshot: lib/domain-license/capacity-snapshot.ts remains canonical.
+No capacity writes in V25 code path.
+
+================================================================================
+3. P0 GLOBAL ADMINISTRATIVE LICENSE PROVISIONING
+================================================================================
+Shared UI: PlatformCommercialEntitlementProvisionPanel
+  Mounted: customer detail tabs technical | subscription | products
+  Prepare API: POST /api/platform-portal/commercial-entitlement/prepare
+  Execute: ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED=false (fail-closed)
+  i18n: platform.commercialEntitlementProvision.* in en/no/sv/da/pl/uk/es
+
+Contract: lib/app-commerce/admin-commercial-provisioning.ts
+  Products: kompis_web | kompis_bedrift | kompis_design | sales_partner_commercial
+  Planes (no parallel entitlement invent):
+    sales_partner_commercial → admin_assign_sales_partner_commercial_license (V21 candidate)
+    kompis_web extra_site_capacity → admin_provision_domain_license_capacity (domain gate)
+    kompis_web / kompis_bedrift → admin_provision_product_module_access (tenant_modules)
+    kompis_design → unspecified until product plane candidate
+  Fields: product, licenseType, capacity, expiry, lifetime, reason, actor, idempotency
+  createsStripeArtifacts=false createsRevenue=false
+
+SQL candidate (NOT APPLIED):
+  path=docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql
+  SHA256=3091d0c9a6ebdf027d51ea366eacc37abee6003d1d6a38a8df96c3d83cfbe311
+  Audit table + module access RPC + dispatcher admin_provision_commercial_entitlement
+  Dependency: prefer SP schema + domain gate first
+
+SP-only schema (carry-forward, unchanged body):
+  path=docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+  SHA256=81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+
+================================================================================
+4. P0 EXTRA WEBSITE PURCHASE
+================================================================================
+Price: 50% of published ordinary monthly Core catalog (no hardcoded 599/299.5)
+  Preview evidence: ordinaryMonthlyMajor=599 → unitPriceMajor=299.5 NOK
+  Code: resolveExtraSiteQuotePreviewFromCatalog + computeExtraSiteUnitMajorFromOrdinaryMonthly
+Fulfillment contract: lib/kompis-multi-website/extra-site-fulfillment.ts
+  EXTRA_SITE_CHECKOUT_ACTIVATED=false
+  prepareExtraSiteCheckout → purchaseEnabled=false, stripePriceId=null
+  decideExtraSiteFulfillment → refuses while checkout_off; amount must equal 50% of quote ordinary
+  Target Core RPC after YES+gate: fulfill_domain_license_purchase_from_verified_payment
+Stripe immutable price bind: MISSING (csp_product_variant_prices still empty for extra_site)
+Customer invoice integration: prepared in contract only — purchasing OFF
+
+================================================================================
+5. P0 STRIPE NATIVE DELIVERY — OWNER DASHBOARD (NO NEW CHARGE)
+================================================================================
+Invoice=in_1UhA4YJYPkrdM68V13P7M7DG amount=499 NOK
+Subscription=sub_1UhA4w… Customer=cus_VibHwV…
+Webhook endpoint=we_1UhE4dJYPkrdM68VwTYx8GIB → https://app.aipify.ai/api/webhooks/stripe
+Core: checkout evt_1UhA4z… present; invoice.paid evt_ row still absent at last read
+Agent env: no sk_live — cannot Events API list
+
+Exact owner steps:
+  1. Stripe Dashboard → Developers → Events
+  2. Filter Customer = cus_VibHwV33kHddv3 OR search in_1UhA4YJYPkrdM68V13P7M7DG
+  3. Open type invoice.paid (preferred) or invoice.payment_succeeded for that invoice
+  4. Copy exact evt_ id (native delivery target)
+  5. Developers → Webhooks → we_1UhE4dJYPkrdM68VwTYx8GIB
+     Confirm URL https://app.aipify.ai/api/webhooks/stripe
+     Confirm signing secret present (do not paste)
+     Confirm enabled events include invoice.paid / invoice.payment_succeeded
+  6. On the event page → Resend to endpoint we_1UhE4d… (existing event only)
+  7. Verify APP webhook 2xx + Core payment_events stores that evt_ once
+  8. Confirm Platform Salg still shows 499 NOK once (economic dedup)
+Do NOT create a new charge. Do NOT use operator-signed substitute.
+Token: YES_V25_STRIPE_NATIVE_RESEND_EXISTING
+
+================================================================================
+6. P0 COMMERCIAL VERIFICATION (EVIDENCE STATUS)
+================================================================================
+Platform sales dashboard code (V23 economic dedup + org exclusion fix): merged #698; LIVE after Production READY
+Rolling 24h sales: code path ready; E2E_BLOCKED without owner session post-deploy
+Economic deduplication: unit-tested (commerce-sale-economic-key); Production proof pending LIVE
+Customer invoice / receipt: E2E_BLOCKED (owner session)
+Platform invoice: E2E_BLOCKED
+Subscription / renewal / license projection: paid Starter cbc48f50-… preserved; no writes
+Domain capacity consistency: Core read 3/2/1 explained (V24); V25 does not modify
+Agent 3 communication contracts: commercial-email-events + agent2-agent3 — agent1MaySend=false
+Agent 4 merchant conversion: coordinate only; no Merchant conversion code in this agent scope
+
+================================================================================
+7. SQL CANDIDATES — ACTIVATION-READY (NOT APPLIED)
+================================================================================
+D domain payment gate:
+  SHA256=30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+  token=YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE
+E admin commercial entitlement dispatcher:
+  SHA256=3091d0c9a6ebdf027d51ea366eacc37abee6003d1d6a38a8df96c3d83cfbe311
+  token=YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+B synthetic supersede (carry-forward unchanged):
+  SHA256=251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+  token=YES_V25_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+C SP admin schema (carry-forward unchanged):
+  SHA256=81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+  token=YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+
+================================================================================
+TRACK STATUS
+================================================================================
+V24_merge                 MERGED (#701 → 1c9f4744b); Production PENDING
+Domain_purchase_gate_APP  OPERATIONAL (CUSTOMER purchase false)
+Domain_purchase_gate_Core BLOCKED (await YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE)
+Admin_unified_provision   CODE_READY prepare-only; execute OFF
+Admin_Core_dispatcher     BLOCKED (await YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT)
+Extra_site_checkout       BLOCKED (preview 50%; purchase OFF)
+Native_stripe_delivery    BLOCKED (owner Dashboard + YES resend)
+Sales_docs_E2E            E2E_BLOCKED (Production LIVE + owner session)
+Agent3_notifications      INTEGRATION_READY (no send)
+Agent4_merchant           COORDINATION_ONLY
+COMPLETE                  false
+
+================================================================================
+TESTS
+================================================================================
+npx tsx lib/app-commerce/admin-commercial-provisioning.test.ts OK
+npx tsx lib/domain-license/domain-action-guard.test.ts OK
+npx tsx lib/domain-license/pool-investigation.test.ts OK
+
+================================================================================
+REMAINING FOR COMPLETE=true
+================================================================================
+1. Both Production deployments READY for 1c9f4744b + owner E2E sales/docs/invoices
+2. Native invoice evt_ delivery evidence (YES_V25_STRIPE_NATIVE_RESEND_EXISTING)
+3. Optional YES apply B / C / D / E per YES PACK (exact tokens)
+4. Stripe extra-site immutable price publish + YES_V25_EXTRA_SITE_CHECKOUT
+5. Merge + deploy V25 PR when CI green (code only; no SQL without YES)
+
+END OF RESULT.

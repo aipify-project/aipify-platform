@@ -9180,5 +9180,17 @@
     "openDocument": "Åbn kvittering",
     "downloadPdf": "Download PDF",
     "unavailable": "Ikke tilgængelig"
+  },
+  "commercialEntitlementProvision": {
+    "title": "Klargøring af kommercielle rettigheder",
+    "subtitle": "Forbered produktlicenser uden Stripe-betalinger eller omsætning. Udførelse er låst til Core-RPC og ejergodkendelse.",
+    "product": "Produkt",
+    "licenseType": "Licenstype",
+    "capacity": "Kapacitet",
+    "lifetime": "Livstid (uden udløb)",
+    "reason": "Intern begrundelse",
+    "prepare": "Forbered plan",
+    "preparing": "Forbereder…",
+    "executeLocked": "Udførelse er låst til ejergodkendelse."
   }
 }

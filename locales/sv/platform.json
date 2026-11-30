@@ -9680,5 +9680,17 @@
     "openDocument": "Öppna kvitto",
     "downloadPdf": "Ladda ner PDF",
     "unavailable": "Otillgänglig"
+  },
+  "commercialEntitlementProvision": {
+    "title": "Provisionering av kommersiella rättigheter",
+    "subtitle": "Förbered produktlicenser utan Stripe-betalningar eller intäkter. Körning är låst tills Core-RPC och ägargodkännande.",
+    "product": "Produkt",
+    "licenseType": "Licenstyp",
+    "capacity": "Kapacitet",
+    "lifetime": "Livstid (utan utgång)",
+    "reason": "Intern anledning",
+    "prepare": "Förbered plan",
+    "preparing": "Förbereder…",
+    "executeLocked": "Körning är låst tills ägargodkännande."
   }
 }

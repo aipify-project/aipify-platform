@@ -9441,5 +9441,17 @@
     "openDocument": "Åpne kvittering",
     "downloadPdf": "Last ned PDF",
     "unavailable": "Ikke tilgjengelig"
+  },
+  "commercialEntitlementProvision": {
+    "title": "Klargjøring av kommersielle rettigheter",
+    "subtitle": "Forbered produktlisenser uten Stripe-betalinger eller omsetning. Utføring er låst til Core-RPC og eiergodkjenning.",
+    "product": "Produkt",
+    "licenseType": "Lisensetype",
+    "capacity": "Kapasitet",
+    "lifetime": "Ubegrenset (uten utløp)",
+    "reason": "Intern begrunnelse",
+    "prepare": "Forbered plan",
+    "preparing": "Forbereder…",
+    "executeLocked": "Utføring er låst til eiergodkjenning."
   }
 }

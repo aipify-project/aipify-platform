@@ -1,0 +1,125 @@
+AIPIFY_AGENT_1_COMMERCIAL_LICENSE_AND_PAYMENT_COMPLETION_V25_YES_PACK
+Agent 1 | Activation-ready exact tokens
+Date: 2026-11-30
+Production Core: qbcqoixhrvhnuwphefvw
+This task grants NONE. Reply with one exact token to authorize that item only.
+
+--------------------------------------------------------------------------------
+YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25.sql
+SHA256: 30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+Dependency: none (apply before relying on payment/admin capacity RPCs)
+Bounded effect:
+  CREATE fulfill_domain_license_purchase_from_verified_payment
+  CREATE admin_provision_domain_license_capacity
+  PATCH NOTE: refuse customer purchase_domain_license branch (no open increment)
+Preserve: existing organization_domain_license_pool rows; domain_license_audit_logs immutable
+Forbidden: rewrite historical purchase audits; change included_licenses/purchased without RPC call
+Verification:
+  to_regprocedure both new functions present
+  perform_domain_license_action purchase → error payment_not_confirmed
+  pool counts unchanged until explicit fulfill/admin call
+Rollback: separate compensating YES only
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql
+SHA256: 3091d0c9a6ebdf027d51ea366eacc37abee6003d1d6a38a8df96c3d83cfbe311
+Dependency (preferred order):
+  YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA (SP plane)
+  YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE (domain capacity plane)
+Bounded effect: audit table + admin_provision_product_module_access + dispatcher
+  ZERO tenant grants until authenticated execute call with reason + idempotency
+Forbidden: fake Stripe invoices/payment_events/revenue; overload SP RPC for Web/Bedrift/Design
+Verification: to_regprocedure dispatcher present; license/module counts unchanged after apply alone
+Rollback: DROP FUNCTION / table via separate YES
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Dependency: none
+Preflight: function absent (last verified)
+Bounded: CREATE OR REPLACE FUNCTION + grants; ZERO tenant licenses
+Product scope: Sales Partner commercial ONLY
+Verification: to_regprocedure present; license row counts unchanged
+Rollback: DROP FUNCTION via separate YES
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_GRANT_NAMED_ORG
+--------------------------------------------------------------------------------
+Dependency: YES_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA and/or YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+Requires in YES reply: organization_id, product_key, license_type, capacity, expires_at|lifetime,
+  reason, idempotency_key, confirmation=true
+Forbidden: regrant paid cbc48f50-…; invent Stripe payment; grant Design without plane ready
+Bounded: one admin_manual entitlement via product plane
+
+--------------------------------------------------------------------------------
+YES_V25_PAYMENT_EVENTS_SYNTHETIC_SUPERSEDE
+--------------------------------------------------------------------------------
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/payment_events_synthetic_supersede_v21.sql
+SHA256: 251c94727af3732b88a74ab7fcc5cfc6221f093e8cd9a7de2f3e111ddbb567ba
+Dependency: none
+Preflight:
+  synthetic provider_event_id=71e683ce-e794-490b-baf4-0d8e9fcc83f9 status=received
+  canonical evt_1UhA4zJYPkrdM68VOOjFcV3j remains
+Bounded: status → superseded_by_canonical_evt only; no delete; Lifetime untouched
+Verification: Platform sales still 499 NOK once; synthetic UUID absent from evt_ sales
+Rollback: separate compensating YES only
+
+--------------------------------------------------------------------------------
+YES_V25_STRIPE_NATIVE_RESEND_EXISTING
+--------------------------------------------------------------------------------
+Environment: Stripe LIVE → we_1UhE4dJYPkrdM68VwTYx8GIB → https://app.aipify.ai/api/webhooks/stripe
+Preflight: owner locates exact invoice.paid (or payment_succeeded) evt_ for in_1UhA4YJYPkrdM68V13P7M7DG
+Bounded: resend existing event only; no new charge/refund/payout; no operator-signed substitute
+Verification: Core stores invoice evt_; economic dedup keeps one 499; license capacity unchanged
+
+Owner steps:
+  Stripe → Developers → Events → find invoice event for in_1UhA4YJ… / cus_VibHwV…
+  Copy evt_ id → Webhooks we_1UhE4d… confirm URL + secret present + events → Resend
+
+--------------------------------------------------------------------------------
+YES_V25_EXTRA_SITE_CHECKOUT
+--------------------------------------------------------------------------------
+Environment: Production APP + Stripe LIVE immutable price for extra site
+Dependency:
+  published Stripe price = 50% of ordinary monthly Core catalog (preview 599→299.5 NOK)
+  Core csp_product_variant_prices bind for extra_site
+  YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE applied (fulfill RPC)
+  commercial policy confirmed for Lifetime/annual interaction
+Bounded: flip EXTRA_SITE_CHECKOUT_ACTIVATED / purchaseEnabled after bind;
+  fulfillment only after verified payment; idempotent capacity expansion
+Forbidden: hardcode amounts; expand pool without payment; silent site data deletion
+Verification: authorized test plan only (no real purchase in this pack)
+Rollback: purchaseEnabled=false / EXTRA_SITE_CHECKOUT_ACTIVATED=false
+
+--------------------------------------------------------------------------------
+YES_V25_ADMIN_EXECUTE_FLAG (code)
+--------------------------------------------------------------------------------
+Dependency: Core dispatcher + plane RPCs applied; owner names org + product + reason
+Bounded: set ADMIN_COMMERCIAL_PROVISION_EXECUTE_ENABLED=true in APP only after Core ready
+Forbidden: execute without is_platform_admin; create revenue artifacts
+Rollback: flag=false
+
+--------------------------------------------------------------------------------
+ALREADY DONE — DO NOT RE-APPROVE
+--------------------------------------------------------------------------------
+V23 code merge #698 → 0c5e9c925
+V24 code merge #701 → 1c9f4744b (Production deploy may still be finishing)
+Paid Starter license cbc48f50-… preserved
+Lifetime AIP-INV-000001 preserved
+Domain pool capacity NOT modified by Agent 1
+No secret rotation / DNS / provider permission writes
+No SQL applied in V25
+No Stripe price created
+No financial charge
+
+END OF YES PACK.

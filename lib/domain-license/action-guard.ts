@@ -1,4 +1,10 @@
+import { CUSTOMER_DOMAIN_LICENSE_PURCHASE_ALLOWED } from "./purchase-gate";
+
 export const DOMAIN_ACTIONS_REFUSED_WITHOUT_PROOF = {
+  /**
+   * Customer APP must never expand capacity via this action.
+   * Verified payment fulfillment and Platform admin provisioning use separate server paths.
+   */
   purchase_domain_license: "payment_not_confirmed",
   activate_domain: "verification_not_recorded",
   remove_domain: "domain_removal_not_available",
@@ -7,6 +13,9 @@ export const DOMAIN_ACTIONS_REFUSED_WITHOUT_PROOF = {
 export type RefusedDomainAction = keyof typeof DOMAIN_ACTIONS_REFUSED_WITHOUT_PROOF;
 
 export function domainActionRefusal(actionType: string): string | null {
+  if (actionType === "purchase_domain_license" && !CUSTOMER_DOMAIN_LICENSE_PURCHASE_ALLOWED) {
+    return "payment_not_confirmed";
+  }
   if (actionType in DOMAIN_ACTIONS_REFUSED_WITHOUT_PROOF) {
     return DOMAIN_ACTIONS_REFUSED_WITHOUT_PROOF[actionType as RefusedDomainAction];
   }
