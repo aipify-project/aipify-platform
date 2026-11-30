@@ -1,4 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 
 export type CommerceTenantContext = {
   userId: string;
@@ -18,21 +20,20 @@ function asUuid(value: unknown): string | null {
 }
 
 /**
- * Fast org id for entitlement gates — one RPC, no customer/subscription waterfall.
+ * Fast org id for entitlement gates — request-scoped org context (#707), no Auth getUser().
  * Never accept organization IDs from the client body.
  */
 export async function resolveCommerceOrganizationId(
   supabase: SupabaseClient,
 ): Promise<{ userId: string; organizationId: string } | null> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUserFromSession(supabase);
   if (!user) return null;
   try {
-    const { data } = await supabase.rpc("get_app_organization_context");
-    const root = asRecord(data);
+    const { context } = await getRequestAppOrganizationContext();
     const organizationId =
-      asUuid(root?.organization_id) || asUuid(root?.organizationId) || null;
+      typeof context.organization_id === "string" && context.organization_id.length > 0
+        ? context.organization_id
+        : null;
     if (!organizationId) return null;
     return { userId: user.id, organizationId };
   } catch {
@@ -49,9 +50,7 @@ export async function resolveCommerceOrganizationId(
 export async function resolveCommerceTenantContext(
   supabase: SupabaseClient
 ): Promise<CommerceTenantContext | null> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getAuthenticatedUserFromSession(supabase);
   if (!user) return null;
 
   let organizationId: string | null = null;

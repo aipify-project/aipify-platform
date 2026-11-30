@@ -67,11 +67,32 @@ const panel = readFileSync(
   join(process.cwd(), "lib/app-commerce/commercial-panel-access.ts"),
   "utf8",
 );
-assert.match(panel, /Promise\.all/);
 assert.match(panel, /resolveCommercialPanelAccessCached/);
 assert.match(panel, /TEMPORARILY_UNAVAILABLE/);
 assert.match(panel, /includeMembershipSummary/);
+assert.match(panel, /Commercial lane first/);
+assert.match(panel, /buildCommercialAllowed/);
 assert.doesNotMatch(panel, /catch \{\s*return \{ kind: "denied"/);
+// Licensed commercial path must not await Growth/CSP before returning.
+const commercialFirstIdx = panel.indexOf("Commercial lane first");
+const partnersAwaitIdx = panel.indexOf("await resolvePartnersPortalServerAccess");
+assert.ok(commercialFirstIdx > 0, "commercial-first comment required");
+assert.ok(partnersAwaitIdx > commercialFirstIdx, "CSP portal await must follow commercial-first short-circuit");
+
+const resolveTenant = readFileSync(
+  join(process.cwd(), "lib/app-commerce/resolve-tenant.ts"),
+  "utf8",
+);
+assert.match(resolveTenant, /getAuthenticatedUserFromSession/);
+assert.match(resolveTenant, /getRequestAppOrganizationContext/);
+assert.doesNotMatch(resolveTenant, /auth\.getUser\(\)/);
+
+const loadPage = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/load-commercial-page.ts"),
+  "utf8",
+);
+assert.match(loadPage, /includeMembershipSummary: false/);
+assert.doesNotMatch(loadPage, /readTenantCommercialMembershipSummary/);
 
 const layout = readFileSync(join(process.cwd(), "app/app/sales-partner/layout.tsx"), "utf8");
 assert.match(layout, /unavailable/);
@@ -89,5 +110,14 @@ assert.match(icons, /case "salesPartnerSellers"/);
 assert.match(icons, /case "salesPartnerMarketing"/);
 assert.match(icons, /case "salesPartnerMessages"/);
 assert.match(icons, /case "salesPartnerSettings"/);
+
+const sidebar = readFileSync(
+  join(process.cwd(), "components/dashboard/GroupedSidebar.tsx"),
+  "utf8",
+);
+assert.match(sidebar, /group\.id !== "salesPartner"/);
+
+const appLoading = readFileSync(join(process.cwd(), "app/app/loading.tsx"), "utf8");
+assert.match(appLoading, /AipifyLoader/);
 
 console.log("commercial-entitlement-state.test.ts: ok");

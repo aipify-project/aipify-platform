@@ -3,6 +3,10 @@
  * Dual membership is allowed — APP /app/sales-partner prefers commercial when licensed.
  * Transient Core failures → TEMPORARILY_UNAVAILABLE (never false UNLICENSED).
  * Fail-closed authorization — never grants from client claims.
+ *
+ * Critical path for licensed commercial owners:
+ *   session + request-scoped org context + license snapshot
+ * Growth/CSP portal RPCs are secondary and must not block that path.
  */
 
 import { cache } from "react";
@@ -63,7 +67,7 @@ export type ResolveCommercialPanelAccessOptions = {
   includeMembershipSummary?: boolean;
 };
 
-async function resolveCommercialLane(supabase: Awaited<ReturnType<typeof createClient>>): Promise<{
+type CommercialLane = {
   organizationId: string | null;
   entitlementState: CommercialEntitlementState;
   mayOperate: boolean;
@@ -75,19 +79,23 @@ async function resolveCommercialLane(supabase: Awaited<ReturnType<typeof createC
   licenseStatus: string | null;
   activeSellerCount: number | null;
   pendingInvitationCount: number | null;
-}> {
-  const empty = {
-    organizationId: null as string | null,
-    entitlementState: "UNLICENSED" as CommercialEntitlementState,
+};
+
+async function resolveCommercialLane(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+): Promise<CommercialLane> {
+  const empty: CommercialLane = {
+    organizationId: null,
+    entitlementState: "UNLICENSED",
     mayOperate: false,
     ready: false,
-    reason: "tenant_required" as string | null,
-    maxActiveSellers: null as number | null,
-    licenseLevelKey: null as string | null,
-    programId: null as string | null,
-    licenseStatus: null as string | null,
-    activeSellerCount: null as number | null,
-    pendingInvitationCount: null as number | null,
+    reason: "tenant_required",
+    maxActiveSellers: null,
+    licenseLevelKey: null,
+    programId: null,
+    licenseStatus: null,
+    activeSellerCount: null,
+    pendingInvitationCount: null,
   };
 
   try {
@@ -141,6 +149,51 @@ async function resolveCommercialLane(supabase: Awaited<ReturnType<typeof createC
 
 type PreferKey = "auto" | "sales_partner_commercial" | "growth_partners";
 
+function buildCommercialAllowed(
+  userId: string,
+  commercialLane: CommercialLane,
+  opts?: {
+    cspSource?: "csp" | "growth" | null;
+    activeSellerCount?: number | null;
+    pendingInvitationCount?: number | null;
+  },
+): Extract<CommercialPanelAccess, { kind: "allowed" }> {
+  const cspSource = opts?.cspSource ?? null;
+  const authorizedSources: Array<"csp" | "growth" | "tenant_commercial"> = ["tenant_commercial"];
+  if (cspSource) authorizedSources.unshift(cspSource);
+
+  const programs = [
+    buildGrowthPartnersProgram({ authorized: Boolean(cspSource) }),
+    commercialLane.organizationId
+      ? buildSalesPartnerCommercialProgram({
+          organizationId: commercialLane.organizationId,
+          mayOperate: commercialLane.mayOperate,
+          ready: commercialLane.ready,
+          programId: commercialLane.programId,
+        })
+      : null,
+  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  return {
+    kind: "allowed",
+    source: "tenant_commercial",
+    authorizedSources,
+    userId,
+    organizationId: commercialLane.organizationId,
+    maxActiveSellers: commercialLane.maxActiveSellers,
+    activeSellerCount: opts?.activeSellerCount ?? commercialLane.activeSellerCount,
+    pendingInvitationCount:
+      opts?.pendingInvitationCount ?? commercialLane.pendingInvitationCount,
+    licenseLevelKey: commercialLane.licenseLevelKey,
+    programId: commercialLane.programId,
+    programContext: buildAppProgramContextSnapshot({
+      organizationId: commercialLane.organizationId,
+      programs,
+    }),
+    entitlementState: commercialLane.entitlementState,
+  };
+}
+
 /**
  * Cached core resolution — primitive cache key so layout + page share one gate
  * (object options previously busted React cache and doubled entitlement RPCs).
@@ -155,11 +208,38 @@ const resolveCommercialPanelAccessCached = cache(
       const user = await getAuthenticatedUserFromSession(supabase);
       if (!user) return { kind: "unauthorized" };
 
-      // Parallel lanes — commercial license must not wait on Growth/CSP portal RPCs.
-      const [portal, commercialLane] = await Promise.all([
-        resolvePartnersPortalServerAccess().catch(() => ({ kind: "denied" as const })),
-        resolveCommercialLane(supabase),
-      ]);
+      // Commercial lane first for APP Sales Partner — do not await Growth/CSP when licensed.
+      const commercialLane = await resolveCommercialLane(supabase);
+
+      if (
+        (preferKey === "sales_partner_commercial" || preferKey === "auto") &&
+        commercialLane.mayOperate
+      ) {
+        let activeSellerCount = commercialLane.activeSellerCount;
+        let pendingInvitationCount = commercialLane.pendingInvitationCount;
+        if (
+          includeMembershipSummary &&
+          commercialLane.organizationId &&
+          commercialLane.programId
+        ) {
+          const membership = await readTenantCommercialMembershipSummary({
+            organizationId: commercialLane.organizationId,
+            programId: commercialLane.programId,
+            maxActiveSellers: commercialLane.maxActiveSellers,
+          });
+          activeSellerCount = membership?.activeSellerCount ?? 0;
+          pendingInvitationCount = membership?.pendingInvitationCount ?? 0;
+        }
+        return buildCommercialAllowed(user.id, commercialLane, {
+          activeSellerCount,
+          pendingInvitationCount,
+        });
+      }
+
+      // Secondary path: Growth/CSP (or commercial failed) — still fail-closed.
+      const portal = await resolvePartnersPortalServerAccess().catch(() => ({
+        kind: "denied" as const,
+      }));
 
       const cspAllowed = portal.kind === "allowed";
       const cspUnauthorized = portal.kind === "unauthorized";
@@ -244,15 +324,10 @@ const resolveCommercialPanelAccessCached = cache(
       }
 
       let source: "csp" | "growth" | "tenant_commercial";
-      if (
-        (preferKey === "sales_partner_commercial" || preferKey === "auto") &&
-        commercialLane.mayOperate
-      ) {
+      if (commercialLane.mayOperate) {
         source = "tenant_commercial";
       } else if (preferKey === "growth_partners" && cspSource) {
         source = cspSource;
-      } else if (commercialLane.mayOperate) {
-        source = "tenant_commercial";
       } else if (cspSource) {
         source = cspSource;
       } else {
@@ -263,21 +338,27 @@ const resolveCommercialPanelAccessCached = cache(
         };
       }
 
+      if (source === "tenant_commercial") {
+        return buildCommercialAllowed(user.id, commercialLane, {
+          cspSource,
+          activeSellerCount,
+          pendingInvitationCount,
+        });
+      }
+
       return {
         kind: "allowed",
         source,
         authorizedSources,
         userId: user.id,
-        organizationId: source === "tenant_commercial" ? commercialLane.organizationId : null,
-        maxActiveSellers: source === "tenant_commercial" ? commercialLane.maxActiveSellers : null,
-        activeSellerCount: source === "tenant_commercial" ? activeSellerCount : null,
-        pendingInvitationCount:
-          source === "tenant_commercial" ? pendingInvitationCount : null,
-        licenseLevelKey: source === "tenant_commercial" ? commercialLane.licenseLevelKey : null,
-        programId: source === "tenant_commercial" ? commercialLane.programId : null,
+        organizationId: null,
+        maxActiveSellers: null,
+        activeSellerCount: null,
+        pendingInvitationCount: null,
+        licenseLevelKey: null,
+        programId: null,
         programContext,
-        entitlementState:
-          source === "tenant_commercial" ? commercialLane.entitlementState : "ACTIVE",
+        entitlementState: "ACTIVE",
       };
     } catch {
       return {
@@ -290,8 +371,7 @@ const resolveCommercialPanelAccessCached = cache(
 );
 
 /**
- * Evaluate CSP/growth and commercial independently in parallel.
- * Prefer commercial for APP when both are authorized.
+ * Prefer commercial for APP when licensed — do not wait on Growth/CSP.
  * Never interpret timeout/RPC failure as a missing paid license.
  */
 export async function resolveCommercialPanelAccess(
@@ -302,8 +382,8 @@ export async function resolveCommercialPanelAccess(
     preferRaw === "sales_partner_commercial" || preferRaw === "growth_partners"
       ? preferRaw
       : "auto";
-  // Always use membership=false for shared layout/page gate cache.
-  // Seat counts load only when an overview/sellers page asks explicitly via true.
+  // Membership counts are never part of the shared layout/page gate cache key path
+  // unless a caller explicitly opts in (secondary surfaces only).
   return resolveCommercialPanelAccessCached(
     preferKey,
     options.includeMembershipSummary === true,
