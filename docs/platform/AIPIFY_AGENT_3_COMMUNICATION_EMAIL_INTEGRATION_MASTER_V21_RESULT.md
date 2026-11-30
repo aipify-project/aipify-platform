@@ -4,15 +4,17 @@
 **Agent:** Agent 3 (Communication / Support / Customer Engagement)  
 **Repo:** aipify-project/aipify-platform  
 **Branch:** `agent/communication-email-integration-master-v21-20261130`  
-**HEAD:** `643f54dbdd65e1ccb5ee3161cf34d6156d2b6576`  
-**PR:** https://github.com/aipify-project/aipify-platform/pull/691  
+**Branch HEAD:** `3d7d2c8437d45ecfafc681992bb089b7364f6691`  
+**Merge SHA:** `862003971d5a5868591d17e76d87846e6bd8df51`  
+**PR:** https://github.com/aipify-project/aipify-platform/pull/691 (**MERGED**)  
+**Production deploys READY:** `dpl_HnK1nxwSLatn7Epnmzs8KSH5WdxH` (aipify-platform) · `dpl_F7qZfzo9hQxEhNn1Z6XXNFGJFD5Y` (aipify-platform-iz5z)
 
 ## Status flags (honest)
 
 | Track | Flag | Evidence |
 |---|---|---|
-| Shared email footer renderer | **CODE_READY** | `lib/aipify-product-attribution/email-system-footer.ts` + tests |
-| `/r/email-salepartner` track | **CODE_READY** | Routes committed; Production alias READY after merge deploy |
+| Shared email footer renderer | **LIVE (code)** | Merged + both aliases READY |
+| `/r/email-salepartner` track | **LIVE** | Production 302 verified to Growth Partners `#apply` |
 | Email event inventory | **CODE_READY** | `lib/communication/email-event-inventory.ts` |
 | Communication matrix A–F | **CODE_READY** | `lib/communication/communication-matrix.ts` |
 | Newsletter draft/schedule contract | **CODE_READY** / schedule **not LIVE** | `AIPIFY_NEWSLETTER_SCHEDULE_ACTIVATED=false` |
@@ -84,18 +86,23 @@ npx tsx lib/communication/system-email-outbox.test.ts                       # ok
 - Paid Sales Partner commercial module projection present (`spc_modules=1`)
 - Do **not** reapply VoC A/B SQL
 
+## Live redirect proof (2026-11-30)
+
+- `GET https://aipify.ai/r/email-salepartner` → **302** `Location: https://aipify.ai/growth-partners#apply`
+- `GET https://aipify.ai/email-salepartner` → **302** `Location: https://aipify.ai/r/email-salepartner` (alias, single count surface)
+- `GET https://app.aipify.ai/r/email-salepartner` → **302** same Growth Partners destination
+
 ## Remaining blockers (owner action)
 
-1. Merge #691 → confirm both Production aliases READY (deployment IDs in follow-up)
-2. Exact YES: transport activation + verified sender (see YES pack)
-3. Exact YES: marketing footer policy / merchant permission
-4. Exact YES: newsletter audience + template + schedule + bounded test recipient
-5. Exact YES: optional tracking persistence (raw request vs human) if desired beyond redirect
-6. Owner E2E checklist (support both ways, VoC same ID, platform/partner/seller messages, authorized test email click, newsletter dry-run)
+1. Exact YES: transport activation + verified sender (see YES pack)
+2. Exact YES: marketing footer policy / merchant permission
+3. Exact YES: newsletter audience + template + schedule + bounded test recipient
+4. Exact YES: optional tracking persistence (raw request vs human) if desired beyond redirect
+5. Owner E2E checklist (support both ways, VoC same ID, platform/partner/seller messages, authorized test email click, newsletter dry-run)
 
 ## Owner clicks (only after prerequisites)
 
-- After merge READY: open `https://aipify.ai/r/email-salepartner` → expect Growth Partners apply (`#apply`)
+- Open `https://aipify.ai/r/email-salepartner` → Growth Partners apply (`#apply`) — **route LIVE**
 - After transport YES: approved single test send with footer locale check
 - After newsletter YES: Campaigns draft preview → schedule dry-run → emergency pause verified
 
