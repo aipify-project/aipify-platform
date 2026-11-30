@@ -5,11 +5,14 @@ import { resolve } from "node:path";
 import {
   COMPANY_ADDRESS_WRITE_CORE_LIVE,
   COMPANY_ADDRESS_WRITE_RPC,
+  COMPANY_ADDRESS_WRITE_STAGING_E2E_FIXTURE_CUSTOMER_ID,
+  isCompanyAddressWriteGateOpen,
   parsePlatformCompanyAddressWriteInput,
   writePlatformCustomerCompanyAddress,
 } from "./customer-company-address-write";
 
 const CUSTOMER = "11111111-1111-4111-8111-111111111111";
+const FIXTURE = COMPANY_ADDRESS_WRITE_STAGING_E2E_FIXTURE_CUSTOMER_ID;
 
 const SQL_REL =
   "docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql";
@@ -39,7 +42,7 @@ const V1_SUPERSEDED =
   assert.doesNotMatch(sql, /full_name\s*=/);
   assert.doesNotMatch(sql, /update_platform_portal_customer_primary_contact/);
   assert.match(readFileSync(resolve(process.cwd(), V1_SUPERSEDED), "utf8"), /SUPERSEDED/);
-  assert.equal(COMPANY_ADDRESS_WRITE_CORE_LIVE, false);
+  assert.equal(COMPANY_ADDRESS_WRITE_CORE_LIVE, true);
 }
 
 {
@@ -136,12 +139,48 @@ const V1_SUPERSEDED =
 }
 
 void (async () => {
-  const gated = await writePlatformCustomerCompanyAddress(
+  assert.equal(COMPANY_ADDRESS_WRITE_CORE_LIVE, true);
+  assert.equal(isCompanyAddressWriteGateOpen(FIXTURE), true);
+  assert.equal(isCompanyAddressWriteGateOpen(CUSTOMER), true);
+
+  let rpcCalled = false;
+  const opened = await writePlatformCustomerCompanyAddress(
+    {
+      userClient: {
+        rpc: async () => {
+          rpcCalled = true;
+          return {
+            data: {
+              ok: true,
+              customer_id: CUSTOMER,
+              previous: {},
+              next: { street: "Storgata 1" },
+              audit_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            },
+            error: null,
+          };
+        },
+      },
+    },
+    {
+      customerId: CUSTOMER,
+      updateCompany: true,
+      updateInvoice: false,
+      copyCompanyToInvoice: false,
+      confirmation: true,
+      internalReason: "Permanent LIVE gate open after owner YES",
+      street: "Storgata 1",
+    },
+  );
+  assert.equal(rpcCalled, true);
+  assert.equal(opened.ok, true);
+
+  const forbiddenRpc = await writePlatformCustomerCompanyAddress(
     {
       userClient: {
         rpc: async () => ({
-          data: { ok: true },
-          error: null,
+          data: null,
+          error: { message: "forbidden: platform_admin required" },
         }),
       },
     },
@@ -151,11 +190,28 @@ void (async () => {
       updateInvoice: false,
       copyCompanyToInvoice: false,
       confirmation: true,
-      internalReason: "Should stay gated until Core live flag flips",
-      street: "Storgata 1",
+      internalReason: "Unauthorized caller must map to forbidden",
+      street: "Should not persist",
     },
   );
-  assert.equal(gated.ok, false);
-  if (!gated.ok) assert.equal(gated.code, "core_gate_pending");
+  assert.equal(forbiddenRpc.ok, false);
+  if (!forbiddenRpc.ok) assert.equal(forbiddenRpc.code, "forbidden");
+
+  // Staging E2E env remains a valid fail-closed override path when LIVE is ever re-gated;
+  // with LIVE=true the permanent gate already opens all customer IDs.
+  const prevE2e = process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E;
+  const prevCust = process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E_CUSTOMER_ID;
+  try {
+    process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E = "1";
+    process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E_CUSTOMER_ID = FIXTURE;
+    assert.equal(isCompanyAddressWriteGateOpen(FIXTURE), true);
+    assert.equal(isCompanyAddressWriteGateOpen(CUSTOMER), true);
+  } finally {
+    if (prevE2e === undefined) delete process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E;
+    else process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E = prevE2e;
+    if (prevCust === undefined) delete process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E_CUSTOMER_ID;
+    else process.env.AIPIFY_STAGING_COMPANY_ADDRESS_E2E_CUSTOMER_ID = prevCust;
+  }
+
   console.log("customer-company-address-write.test.ts: ok");
 })();

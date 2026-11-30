@@ -1,0 +1,173 @@
+AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false | helpers=0 | subagents=0 | background=0
+Authorization file: /Users/veltrix/Downloads/AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text
+Authorization SHA256: 95ec319645cc3995f770527110489bd6b1da326458b9959a33a1995388091cdd
+YES PACK prerequisite SHA256 (verified): 8a7e75d21d47467ab2f5b71f362d813ec50d4bd708305459249b99233a90524b
+  File: /Users/veltrix/Downloads/AIPIFY_AGENT_1_COMPANY_ADDRESS_SCHEMA_CORRECTION_V2_YES_PACK.text
+
+Target: Staging Core auedugihkduoaikfusqe ONLY
+Forbidden / untouched for writes: Production qbcqoixhrvhnuwphefvw
+Repo: aipify-project/aipify-platform (origin)
+Branch: agent/platform-customer-commercial-closure-v3-20261130
+Worktree: .worktrees/platform-customer-commercial-closure-v3-20261130
+COMPANY_ADDRESS_WRITE_CORE_LIVE=false (unchanged)
+Stripe / email / license grants / Design Pack grants / B3 bind / Production SQL: NOT executed
+
+========================================================================
+RECONFIRM A1 / A2 / A5 (read-only — not replayed)
+========================================================================
+A1 present: public.ensure_sales_partner_commercial_module_projection(uuid)
+  ACL: postgres EXECUTE only · license_rows still 0
+A2 present: public.update_platform_portal_customer_company_address(... long named args ...)
+  ACL: authenticated + service_role + postgres · customers=9 · reg profiles before E3 path=0
+A5 before E3: help_with_logging_in locale=no version=1 is_active=true body prefix STAGING_FIXTURE:
+  Table: public.platform_support_reply_templates (not support_message_templates)
+
+========================================================================
+ITEM STATUS — GROUP D then E
+========================================================================
+
+D1 APPLIED_VERIFIED — YES_STAGING_DOMAIN_LICENSE_FOUNDATION_FAILCLOSED_V2
+File: docs/sql-candidates/20261130_staging_domain_license_foundation_failclosed_v2.sql
+SHA256: 7c857d0153a518736123f08162f0c04dfab825caccec109918d00c9b89bc6d85
+Apply: apply_migration name=staging_domain_license_foundation_failclosed_v2 on auedugihkduoaikfusqe
+Before: organization_domains/pool/audit/assignments/pack_installs/payment_events ABSENT;
+  _app_has_canonical_admin_capability ABSENT; _bde_require_admin ABSENT
+After:
+  Tables present: organization_domains, organization_domain_license_pool,
+    domain_license_audit_logs, domain_user_assignments,
+    domain_business_pack_installations, payment_events
+  Functions: _app_has_canonical_admin_capability(), _bde_require_admin(),
+    _dl505_log / _dl505_ensure_license_pool / _dl505_license_summary (+ related)
+  Counts: customers=9 · payment_events=0 · domain_pool_rows=0 · domain_rows=0
+Auth parity (semantic): Staging body matches Production contract
+  (platform_admins.role=super_admin OR users.role in owner/admin; null auth → false).
+  MD5 differs (stg canonical 44d81810a490e6c0ddb878fe09d6be94 vs prod 29d8007c77f34262a767d7ac2294f624)
+  due to CREATE-vs-CREATE OR REPLACE / whitespace only — logic identical on read-only compare.
+  _bde_require_admin → _app_has_canonical_admin_capability on both (stg md5 63b50cab…; prod ac165742…).
+Grants: EXECUTE authenticated+service_role on canonical gates; anon=false
+RLS: enabled + revoke all from public/authenticated/anon on new domain/payment tables
+Negative (non-mutating): fulfill_domain_license_purchase_from_verified_payment without admin
+  session → SQLERRM=forbidden; pool 0→0; payment_events 0→0
+
+D2 APPLIED_VERIFIED — YES_STAGING_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_V25_SECURE_DESIGN_FAILCLOSED_V2
+File: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+SHA256: c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+Apply: apply_migration name=admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2
+Before: admin_commercial_product_entitlements / provision_audit ABSENT; provision RPCs ABSENT
+After:
+  Tables present; entitlement_rows=0; audit_rows=0
+  product_chk = CHECK product_key IN (kompis_web, website_kompis, kompis_bedrift)
+    — design_pack NOT in allowed set
+  Writers with design_pack_site_scope_required in body:
+    admin_provision_product_entitlement (1), admin_provision_commercial_entitlement (1)
+  ACL: authenticated EXECUTE on provision/revoke/product writers; anon=false;
+    service_role NOT granted on these (matches candidate GRANT authenticated only)
+Runtime negatives (no platform-admin JWT in MCP — auth gate fires first):
+  admin_provision_commercial_entitlement(...,'design_pack',...) → forbidden; rows 0→0
+  admin_provision_product_entitlement(...,'kompis_design_studio',...) → forbidden; rows 0→0
+  ASSERTION LIMIT: design_pack_site_scope_required exception path itself is static-verified
+  in function bodies but NOT runtime-reached without an authenticated platform_admin session.
+Design Pack remains BLOCKED for org-level grant until Agent 2 site-scoped contract.
+
+E1 APPLIED_VERIFIED — YES_STAGING_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+File: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Apply: apply_migration name=admin_assign_commercial_license_v21
+Prerequisite: A1 ensure_projection present; sales_partner_program_licenses + programs present
+Installed: public.admin_assign_sales_partner_commercial_license(
+  uuid, text, text, integer, timestamptz, text)
+  security definer · gates is_platform_admin · calls ensure_sales_partner_commercial_module_projection
+ACL: service_role + postgres EXECUTE; authenticated=false; anon=false
+Effect of apply: zero new license rows (count remained 0)
+
+E2 APPLIED_VERIFIED — YES_STAGING_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE_V1
+File: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25_secure.sql
+SHA256: b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+Apply: apply_migration name=domain_license_purchase_payment_gate_v25_secure
+Prerequisite: D1 tables + _bde_require_admin present
+Installed:
+  perform_domain_license_action(p_action_type text, p_payload jsonb) secdef · authenticated
+  fulfill_domain_license_purchase_from_verified_payment(...9 args...) secdef · service_role
+  admin_provision_domain_license_capacity(...4 args...) secdef · authenticated
+Body evidence: fulfill references payment_events; perform gates _bde_require_admin
+Schema-only: payment_events=0; domain_pool_rows=0; customers=9 unchanged
+Negative: unpaid/unauth fulfill → forbidden; no capacity/payment mutation
+
+E3 APPLIED_VERIFIED — YES_STAGING_SUPPORT_TEMPLATE_HELP_LOGGING_IN_LOCALE_CORRECTION_V1
+File: docs/sql-candidates/20261130_staging_support_template_help_logging_in_locale_correction_v1.sql
+SHA256: c48f9252b4d5640b8cf08d4b0a8fcf1941ad0e8fc24bf30a3e38d223eb4c77dc
+Apply: apply_migration name=staging_support_template_help_logging_in_locale_correction_v1
+Before: active no v1 STAGING_FIXTURE; no active en
+After:
+  locale=no version=1 is_active=false STAGING_FIXTURE (archived)
+  locale=en version=2 is_active=true STAGING_FIXTURE (active English)
+No email / tickets. History preserved (no deletes).
+
+========================================================================
+PRODUCTION READ-ONLY CONFIRMATION
+========================================================================
+No Production apply this batch.
+prod assign_fn=false · prod fulfill_fn=false
+prod organization_domain_license_pool already existed (pre-existing; not from this batch)
+
+========================================================================
+B3 PREPARE ONLY (NOT AUTHORIZED — NO APPLY)
+========================================================================
+Candidate: docs/sql-candidates/20261130_staging_company_address_e2e_fixture_parameterized_v2.sql
+SHA256: e9566288f0c807b769ea0841a2f0c09f0c2bbde14001ab8bb7b89101b771e4c6
+Token: YES_STAGING_COMPANY_ADDRESS_E2E_FIXTURE_PARAMETERIZED_V2
+File remains UNBOUND (v_customer_id null). Do not edit approved bytes.
+
+Relationship evidence (Staging, this session):
+  customers=9 · organizations⋈customers on id=7 · without matching org=2
+  company_id set=2 · company join ok=0 (orphaned) · registration_profiles=0
+
+NOT eligible (missing organizations.id=customers.id):
+  aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa (orphaned company_id cccccccc-…)
+  bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb (orphaned company_id dddddddd-…)
+
+Eligible synthetic Staging CSP V6 fixtures (matching org, no company, no reg profile):
+  07301af5-f44a-4db9-80ee-eb67f11fcb55  org=CSP V6 Org 1
+  7e98bb9e-7d65-4511-9ec6-a425d074558c  org=CSP V6 Org 1
+  af393f61-fb72-4e26-856f-592ad3888ad4  org=CSP V6 Org 1
+  0c2620e2-1640-4e30-b1a9-ac965b0f2bb5  org=CSP V6 Org 2
+  5f394b53-a9ae-4bcd-a3a0-6cd0ca916f11  org=CSP V6 Org 2
+  6056b030-2067-49e9-8c66-7b35f9d4b30f  org=CSP V6 Org 2
+  063c4962-5c3e-4137-88c4-cc304004a436  org=CSP V6 Org 3  ← RECOMMENDED BIND
+
+Recommended exact UUID parameter (owner must approve separately; agent does not bind):
+  063c4962-5c3e-4137-88c4-cc304004a436
+Expected single-row / bounded effects if owner binds that UUID in a one-shot DO wrapper:
+  1) create companies row STAGING FIXTURE Display Co + set customers.company_id
+  2) insert exactly one organization_registration_profiles row
+     workspace_metadata.staging_fixture='company_address_e2e_v2'
+  3) does NOT call update_platform_portal_customer_company_address
+Bind method: owner-pasted DO wrapper setting v_customer_id to approved UUID
+  OR re-issue bound disposable candidate with new SHA after binding — do not mutate
+  the immutable parameterized file.
+
+========================================================================
+DESIGN PACK
+========================================================================
+BLOCKED. Coordinate Agent 2 for site-scoped active Web prerequisite.
+No parallel Design Pack catalog/schema. No org-level grant path open.
+
+========================================================================
+E2E / LIVE GATES STILL CLOSED
+========================================================================
+COMPANY_ADDRESS_WRITE_CORE_LIVE=false
+Authenticated save/reload company-address E2E: PREPARED only (needs B3 + LIVE)
+Non-admin / confirmation_required mutation tests for A2: still untested at call-time
+design_pack_site_scope_required under real platform_admin JWT: static only
+COMPLETE=false until operational E2E evidence
+
+========================================================================
+NEXT OWNER YES (separate; not executed here)
+========================================================================
+1) YES_STAGING_COMPANY_ADDRESS_E2E_FIXTURE_PARAMETERIZED_V2
+   + exact UUID 063c4962-5c3e-4137-88c4-cc304004a436 (or another eligible CSP V6 id above)
+2) After fixture: authenticated save/reload E2E + negative non-admin/confirmation tests
+3) Only then consider LIVE flip / Production YES blocks (separate packs)
+
+END OF RESULT.

@@ -3,29 +3,51 @@ Agent 1 | 2026-11-30 continuation | helpers=0 | subagents=0 | background=0
 Repo: aipify-project/aipify-platform
 Branch: agent/platform-customer-commercial-closure-v3-20261130
 Worktree: .worktrees/platform-customer-commercial-closure-v3-20261130
-Base: rebased onto origin/main (preserved WIP)
 
 STATUS FLAGS
-  CODE_READY: true (ordinary UI/read-contract work landed; typecheck clean)
-  INTEGRATION_READY: false (Staging Group D/E SQL not authorized this turn)
-  LIVE: pending merge/deploy after green CI
+  CODE_READY: true
+  INTEGRATION_READY: false (Staging Group D/E SQL not authorized)
+  LIVE: true (ordinary code Production READY on merge ancestry)
   OPERATIONAL: false (Core LIVE gates + E2E remaining)
   E2E_VERIFIED: false
   COMPLETE: false
-  VISUAL_QA: VISUAL_QA_BLOCKED (no authenticated Preview browser session)
-  SQL: not executed (exact AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text not received)
+  VISUAL_QA: VISUAL_QA_BLOCKED
+  SQL: not executed — exact AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text not received
+
+========================================================================
+RELEASE EVIDENCE
+========================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/723
+Feature HEAD: 32eb81a8d6f633038b3a29fcc1c4ac741fed55bd
+Merge commit (main): 08464eaecd604f7053c82c18eff6ef38607f85c4
+MergedAt: 2026-11-30T18:03:56Z
+
+Preview READY (exact feature HEAD):
+  aipify-platform: dpl_2gupKfovm7GMQ5bf4M89ZJnrXYeu READY
+  aipify-platform-iz5z: dpl_58ypZ1e1GzDM5A9kC7tTE6VwxMwT READY
+  (Preview Comments alone was not treated as sufficient)
+
+Production READY (merge SHA 08464eaec):
+  aipify-platform: dpl_AbN6zLD6VtCpG4yXi8nvwi9aNpT8 READY
+    aliases include app.aipify.ai
+  aipify-platform-iz5z: dpl_HbxvwU4UwHSFsqz7kiqsHUdpkvHj READY
+    aliases include aipify.ai
+
+Local gates before PR: tsc --noEmit EXIT 0; unit tests ok
+  (customer-product-truth, dashboard-sale-labels, customer-success-classification,
+   customer-company-address-write)
 
 ========================================================================
 STAGING SQL STATUS
 ========================================================================
 Already applied (not replayed): A1 · A2 · A5
-Held pending exact Group D/E approval file: D1 foundation V2 · D2 design-failclosed V2 · E1/E2/E3
+Pending exact Group D/E approval file: D1 foundation V2 · D2 design-failclosed V2 · E1/E2/E3
 COMPANY_ADDRESS_WRITE_CORE_LIVE=false
-Design Pack remains fail-closed / not selectable in admin grant UI
+Design Pack remains fail-closed / not selectable
 
-OWNER MUST PROVIDE:
-  /Users/veltrix/Downloads/AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text
-(or equivalent exact filename) — continuation text alone is not SQL approval.
+OWNER MUST PROVIDE exact file for SQL execution:
+  AIPIFY_AGENT_1_STAGING_GROUP_D_E_APPROVAL_BATCH_V3.text
+Continuation text alone is not SQL approval.
 
 ========================================================================
 REQUIREMENT MATRIX (P1–P7)
@@ -35,79 +57,55 @@ P1 Customer detail tabs / layout
   Route: /platform/customers/[id]
   Source: PlatformPortalCustomerDetailPanel.tsx
   Core: get_platform_portal_customer_detail
-  After: six tabs preserved; header UUID removed (customer number retained);
-    subscription aside no longer shows internal UUIDs/slug (technical tab only);
-    invoice empty-state honesty retained
-  Evidence: typecheck clean; VISUAL_QA_BLOCKED
-  Status: CODE_READY partial — browser timings / viewport QA blocked
+  After: six tabs preserved; header UUID removed; technical tab retains IDs;
+    subscription aside cleared of internal UUID/slug clutter
+  Status: CODE_READY + LIVE; VISUAL_QA_BLOCKED for browser timings/viewports
 
 P2 Firma disabled edit
-  Route: company tab · CompanyAddressEditCard
-  Source: customer-company-address-write.ts (LIVE=false) · locales companyAddress*
-  After: customer-friendly disabled reason (no SQL/YES copy); V2 path + test
-    retarget retained; legal name locked
-  Evidence: customer-company-address-write.test.ts ok
-  Status: CODE_READY; OPERATIONAL blocked on Group E + fixture bind YES
+  Route: company tab
+  Source: customer-company-address-write.ts LIVE=false · locales
+  After: customer-friendly disabled reason; V2 Staging RPC already applied prior
+  Status: CODE_READY + LIVE UI; OPERATIONAL blocked on Group E + fixture YES
 
 P3 Entitlement / runtime reconciliation
-  Route: products tab
-  Source: lib/platform-portal/customer-product-truth.ts · ProductTruthLayersCard
-  Core contract layers: agreement · entitlement · setup · installation · runtime
-  After: product truth card for APP / Website Buddy / Buddy Business / Sales Partner;
-    verified activations metric (never invent 0 from empty entitlements);
-    Website Kompis Activate only when eligible+ready; else grant workflow copy;
-    support inbox link scoped ?customerId=
-  Evidence: customer-product-truth.test.ts ok
-  Status: CODE_READY; live tenant cross-surface compare needs authorized reads
+  Route: products tab · ProductTruthLayersCard
+  Source: customer-product-truth.ts
+  After: agreement/entitlement/setup/installation/runtime layers for APP,
+    Website Buddy, Buddy Business, Sales Partner; verified activations metric;
+    Activate gated to ready+eligible; else grant workflow; support ?customerId=
+  Status: CODE_READY + LIVE; live tenant cross-surface compare pending authorized reads
 
 P4 Admin grant UI
-  Route: products tab · PlatformCommercialEntitlementProvisionPanel
-  After: green selected tiles; purple icon chips; Design Pack blocked;
-    locale product names; plan + capacity unit by product; human confirmation
-    summary (0 NOK, expiry, reason); execute locked; no real grant
-  Evidence: typecheck/lint on panel
-  Status: CODE_READY; Core execute + Design Pack fail-closed DDL need D2 YES
+  Route: products tab provision panel
+  After: green selected tiles; purple icons; Design Pack blocked; plan + capacity
+    unit; confirmation summary 0 NOK; execute locked
+  Status: CODE_READY + LIVE UI; execute Core needs D2 YES
 
 P5 Billing / latest sale
-  Route: /platform (dashboard) · subscription invoice empty-state
-  Source: dashboard-sale-labels.ts · PlatformPortalDashboardPanel
-  After: latest sales show localized product / payment / provider (not raw
-    sales_partner_commercial · stripe · paid); Europe/Oslo rolling window copy
-    already present; no duplicate invoices created
-  Evidence: dashboard-sale-labels.test.ts ok
-  Status: CODE_READY; EUR299 vs NOK499 live cross-check needs authorized Billing reads
+  Route: Platform dashboard
+  Source: dashboard-sale-labels.ts
+  After: localized product/payment/provider; no duplicate invoices
+  Status: CODE_READY + LIVE; EUR299 vs NOK499 live compare pending authorized reads
 
 P6 Customer success
   Route: /platform/customer-success
-  Source: customer-success-classification.ts · PlatformCustomerSuccessOverviewPanel
-  After: filters for customer suspension (not seller) + record class
-    (real/test/internal/unclassified) without silent exclude; services column
-    shows unavailable when activation count not verified; open customer scoped
-  Evidence: customer-success-classification.test.ts ok
-  Status: CODE_READY; no status mutations
+  After: customer suspension filter (not seller); record class filter without
+    silent exclude; services unavailable when unverified
+  Status: CODE_READY + LIVE; no status mutations
 
 P7 Product Center / Kompis Web plans
-  Route: /platform/communications/website-kompis-plans · APP billing portfolio note
-  Source: WebsiteKompisPlansCommunicationPanel · website-kompis-plans/labels
-  After: planned catalog honesty retained; link to Product Center
-    (/platform/sellers/products) as authority; APP plannedCatalogNote strengthened
-    across core locales; checkout not enabled; no price activation
-  Status: CODE_READY; publish/readback E2E with Agent 2/4 contracts remaining
+  Route: /platform/communications/website-kompis-plans
+  After: planned catalog honesty + Open Product Center link; APP plannedCatalogNote
+    strengthened; checkout not enabled
+  Status: CODE_READY + LIVE; publish/readback E2E with Agent 2/4 remaining
 
 ========================================================================
-TESTS / CHECKS
+REMAINING BLOCKERS FOR COMPLETE=true
 ========================================================================
-- tsc --noEmit: EXIT 0
-- unit: customer-product-truth · dashboard-sale-labels · customer-success-classification ·
-  customer-company-address-write: ok
-- eslint on touched panels/libs: (run at commit)
-- No SQL apply this turn
-- VISUAL_QA_BLOCKED
-
-========================================================================
-RELEASE
-========================================================================
-Ordinary code will PR → Preview READY on HEAD → merge → Production READY +
-aliases app.aipify.ai / aipify.ai when CI green. IDs filled after push.
+1. Exact Staging Group D/E approval file for D1/D2 then E1/E2/E3
+2. Parameterized B3 fixture bind + company-address E2E → LIVE flag
+3. Authenticated browser VISUAL_QA (Preview links above)
+4. Authorized live tenant reconciliation evidence (APP vs Platform product truth)
+5. Agent 2/3/4 contract coordination for Design Pack site-scope / support / sellers
 
 END OF RESULT.

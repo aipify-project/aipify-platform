@@ -1,0 +1,104 @@
+AIPIFY_AGENT_1_PRODUCTION_P1_P4_APPLY_RESULT
+Agent 1 | 2026-11-30 | COMPLETE=false | helpers=0 | subagents=0 | background=0
+Authorization: OWNER YES — PRODUCTION P1–P4 ONLY
+  YES_PRODUCTION_COMPANY_ADDRESS_WRITE_SQL_V2
+  YES_PRODUCTION_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_V25_SECURE_DESIGN_FAILCLOSED_V2
+  YES_PRODUCTION_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+  YES_PRODUCTION_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE_V1
+Environment: Production Core qbcqoixhrvhnuwphefvw ONLY
+G1/G2: NOT authorized · NOT executed
+COMPANY_ADDRESS_WRITE_CORE_LIVE: false (unchanged)
+Stripe / email / license grants / Design Pack unlock / Staging re-apply: NOT executed
+
+========================================================================
+HASH VERIFICATION (all MATCH)
+========================================================================
+P1 57789046ac19bed6e9cf464c554d4056da69fdb44c6cece42be2b508ff49dcfd
+  docs/sql-candidates/20261130_update_platform_portal_customer_company_address_v2.sql
+P2 c72fe25e1ee9008d8ddb3351abe04d8d298f8629b2485b8565dc9585e1041707
+  docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure_design_failclosed_v2.sql
+P3 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+  docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+P4 b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+  docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25_secure.sql
+
+========================================================================
+BASELINE (before apply) → FINAL (after P1–P4)
+========================================================================
+customers          4 → 4
+payment_events     3 → 3
+licenses           1 → 1
+domain_pool_rows   1 → 1
+tenant_modules   145 → 145
+orgs               4 → 4
+entitlement_rows   n/a → 0
+provision_audit    n/a → 0
+
+Auth semantics (Production, pre-existing; not replaced):
+  _app_has_canonical_admin_capability md5 29d8007c77f34262a767d7ac2294f624
+    uses platform_admins.super_admin + users.role owner/admin
+  _bde_require_admin md5 ac165742b5be31ef2ba42f2832c737c2
+    calls _app_has_canonical_admin_capability
+  is_platform_admin present (platform_admins membership)
+Domain foundation already present → Staging foundation V2 NOT applied
+
+========================================================================
+ROLLBACK CANDIDATES (document only — not executed)
+========================================================================
+P1: DROP FUNCTION public.update_platform_portal_customer_company_address(
+      uuid,text,text,text,text,text,text,text,boolean,
+      text,text,text,text,boolean,boolean,boolean,text,text);
+P2: DROP FUNCTION writers/dispatcher; DROP TABLE admin_commercial_provision_audit,
+      admin_commercial_product_entitlements (destructive — separate YES)
+P3: DROP FUNCTION public.admin_assign_sales_partner_commercial_license(
+      uuid,text,text,integer,timestamptz,text);
+P4: restore prior perform/fulfill/admin_capacity definitions from backup/migration
+      history (no automatic prior body captured this session)
+
+========================================================================
+P1 APPLIED_VERIFIED
+========================================================================
+RPC present · args match Staging · SECURITY DEFINER · search_path=public
+EXECUTE: anon=false · authenticated=true · service_role=true
+Gates: is_platform_admin · confirmation_required · audit wired
+Negative (no JWT): forbidden: platform_admin required
+Counts unchanged
+
+========================================================================
+P2 APPLIED_VERIFIED
+========================================================================
+Tables present · RLS enabled on entitlements + provision_audit
+product_chk = kompis_web|website_kompis|kompis_bedrift (design_pack ABSENT)
+design_pack_site_scope_required present in dispatcher body (count=1)
+ent_rows=0 · audit_rows=0
+Negative design_pack call without admin JWT → forbidden; no row mutation
+Design Pack remains FAIL-CLOSED
+
+========================================================================
+P3 APPLIED_VERIFIED (+ grant alignment)
+========================================================================
+assign_fn present · args match Staging · SECURITY DEFINER · search_path=public
+gates is_platform_admin · calls ensure_sales_partner_commercial_module_projection
+licenses remained 1 (no new grant)
+Post-apply DEFAULT PRIVILEGES left anon/authenticated EXECUTE briefly;
+  corrected by re-running approved candidate grant lines:
+  REVOKE ALL FROM public, anon, authenticated; GRANT EXECUTE TO service_role
+Final ACL: postgres + service_role only · anon_x=false · auth_x=false
+
+========================================================================
+P4 APPLIED_VERIFIED
+========================================================================
+fulfill_domain_license_purchase_from_verified_payment present (args match Staging)
+perform_domain_license_action present · gates _bde_require_admin
+admin_provision_domain_license_capacity present
+fulfill ACL: service_role only · perform ACL: authenticated (+ service_role inherited)
+SECURITY DEFINER · search_path=public · body references payment_events
+Negative unpaid/unauth fulfill → forbidden; pool/payment_events unchanged
+
+========================================================================
+NEXT PACK
+========================================================================
+Prepared: AIPIFY_AGENT_1_PRODUCTION_ACTIVATION_REMAINING_YES_PACK.text
+Includes G1 LIVE · optional G2 smoke · Agent 2 Design Pack site-scope preflight
+
+END OF RESULT.
