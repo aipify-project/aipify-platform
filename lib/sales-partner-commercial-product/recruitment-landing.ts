@@ -4,6 +4,8 @@
  * Preserves compatibility with sales_partner_program_branding rows.
  */
 
+import { resolveMerchantStagingGate } from "./staging-activation-gates";
+
 export type RecruitmentLandingDraft = {
   companyDisplayName: string;
   programDisplayName: string;
@@ -110,6 +112,15 @@ export function validateRecruitmentLandingDraft(
   };
 }
 
-/** Fail-closed until recruitment publish Core is authorized. */
-export const RECRUITMENT_LANDING_WRITES_ACTIVATED = false;
-export const RECRUITMENT_LANDING_PUBLISH_ACTIVATED = false;
+/** Compile-time fail-closed; Staging may enable only after Y4/Y5 + AIPIFY_CORE_ENV=staging. */
+const RECRUITMENT_LANDING_WRITES_COMPILE = false;
+const RECRUITMENT_LANDING_PUBLISH_COMPILE = false;
+
+export const RECRUITMENT_LANDING_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "RECRUITMENT_LANDING_WRITES_ACTIVATED",
+  RECRUITMENT_LANDING_WRITES_COMPILE,
+);
+export const RECRUITMENT_LANDING_PUBLISH_ACTIVATED = resolveMerchantStagingGate(
+  "RECRUITMENT_LANDING_PUBLISH_ACTIVATED",
+  RECRUITMENT_LANDING_PUBLISH_COMPILE,
+);
