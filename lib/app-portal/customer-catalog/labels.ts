@@ -7,6 +7,20 @@ export type CustomerCatalogLabels = {
   title: string;
   description: string;
   categoriesLabel: string;
+  mine: string;
+  overview: string;
+  integrations: string;
+  security: string;
+  faq: string;
+  backToStore: string;
+  unavailableDetails: string;
+  contactSupport: string;
+  retry: string;
+  capacityUsed: string;
+  currentPlan: string;
+  quotaTotal: string;
+  quotaMonthly: string;
+  taxInclusive: string;
   all: string;
   kompis: string;
   salesGrowth: string;
@@ -73,6 +87,20 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     title: pick("title"),
     description: pick("description"),
     categoriesLabel: pick("categoriesLabel"),
+    mine: pick("mine"),
+    overview: pick("overview"),
+    integrations: pick("integrations"),
+    security: pick("security"),
+    faq: pick("faq"),
+    backToStore: pick("backToStore"),
+    unavailableDetails: pick("unavailableDetails"),
+    contactSupport: pick("contactSupport"),
+    retry: pick("retry"),
+    capacityUsed: pick("capacityUsed"),
+    currentPlan: pick("currentPlan"),
+    quotaTotal: pick("quotaTotal"),
+    quotaMonthly: pick("quotaMonthly"),
+    taxInclusive: pick("taxInclusive"),
     all: pick("all"),
     kompis: pick("kompis"),
     salesGrowth: pick("salesGrowth"),

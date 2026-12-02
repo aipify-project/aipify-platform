@@ -1,5 +1,9 @@
 "use client";
 
+import Link from "next/link";
+import { AipifyIcon } from "@/components/ui/aipify-icon";
+import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
+import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
 import { useEffect, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
@@ -127,6 +131,13 @@ export function SalesPartnerCommercialDashboard({
             <span className="text-sm text-[color:var(--aipify-text-muted)]">
               {labels.opsPlanLabel}: {licenseLevelKey}
             </span>
+          ) : null}
+          {licenseActive ? (
+            <Link href={catalogHref({ product: "sales_partner", tab: "pricing" })}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-aipify-border px-3 text-sm font-medium text-aipify-companion focus-visible:ring-2 focus-visible:ring-aipify-focus">
+              <AipifyIcon icon={AIPIFY_PRODUCT_ICONS["product.upgrade"]} size={16} />
+              {labels.pricingTitle}
+            </Link>
           ) : null}
         </div>
       </header>

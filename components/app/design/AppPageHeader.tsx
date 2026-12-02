@@ -6,6 +6,7 @@ import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 type AppPageHeaderProps = {
   eyebrow?: string;
   title: string;
+  titleIcon?: ReactNode;
   description?: string;
   actions?: ReactNode;
   contextRow?: ReactNode;
@@ -19,6 +20,7 @@ type AppPageHeaderProps = {
 export function AppPageHeader({
   eyebrow,
   title,
+  titleIcon,
   description,
   actions,
   contextRow,
@@ -29,7 +31,10 @@ export function AppPageHeader({
       <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 flex-1 space-y-1.5">
           {eyebrow ? <p className={AppPremiumShell.eyebrow}>{eyebrow}</p> : null}
-          <h1 className={AppPremiumShell.pageTitle}>{title}</h1>
+          <h1 className={`${AppPremiumShell.pageTitle}${titleIcon ? " flex items-center gap-3" : ""}`}>
+            {titleIcon}
+            {title}
+          </h1>
           {description ? <p className={AppPremiumShell.pageDescription}>{description}</p> : null}
         </div>
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}

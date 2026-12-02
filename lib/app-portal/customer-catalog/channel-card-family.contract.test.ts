@@ -16,13 +16,13 @@ import { createTranslator } from "@/lib/i18n/translate";
 const root = process.cwd();
 const cardSrc = readFileSync(join(root, "components/app/catalog/AppProductStoreCard.tsx"), "utf8");
 assert.match(cardSrc, /data-product-store-card="global-v1"/);
-assert.match(cardSrc, /APP_STORE_BRAND_LOGO_SRC/);
+assert.match(cardSrc, /ProductStoreMedia/);
 assert.match(cardSrc, /resolveDependencyProductLabel/);
 assert.ok(APP_STORE_BRAND_LOGO_SRC.startsWith("/"));
 
 const catalogPage = readFileSync(join(root, "components/app/catalog/CustomerProductCatalog.tsx"), "utf8");
 assert.match(catalogPage, /AppProductStoreCard/);
-assert.match(catalogPage, /min-\[1200px\]:grid-cols-4/);
+assert.match(catalogPage, /xl:grid-cols-4/);
 
 // Growth Partners seller surfaces must not invent a parallel photographic card for Aipify catalog products.
 const growthHits = [

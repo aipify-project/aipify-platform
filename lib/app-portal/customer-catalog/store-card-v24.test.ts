@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { APP_STORE_BRAND_LOGO_SRC } from "@/lib/app-portal/customer-catalog/brand-assets";
-import { resolveAppStoreProductIconKind } from "@/lib/app-portal/customer-catalog/product-card-icons";
+import { resolveAppStoreProductIconId } from "@/lib/app-portal/customer-catalog/product-card-icons";
 import { buildCustomerCatalog } from "./model";
 
 const cardSrc = readFileSync(
@@ -16,47 +16,44 @@ const catalogSrc = readFileSync(
   join(process.cwd(), "components/app/catalog/CustomerProductCatalog.tsx"),
   "utf8",
 );
-const modalSrc = readFileSync(
-  join(process.cwd(), "components/app/catalog/AppProductInfoModal.tsx"),
+const detailsSrc = readFileSync(
+  join(process.cwd(), "components/app/catalog/ProductStoreDetails.tsx"),
   "utf8",
 );
 
 assert.match(cardSrc, /data-product-store-card="global-v1"/);
-assert.match(cardSrc, /APP_STORE_BRAND_LOGO_SRC/);
-assert.match(cardSrc, /HEADER_HEIGHT_PX/);
-assert.match(cardSrc, /LOGO_MAX_WIDTH_PX/);
-assert.match(cardSrc, /onOpenInfo/);
-assert.match(cardSrc, /bg-\[#16954B\]/);
-assert.doesNotMatch(cardSrc, /aspect-video/);
-assert.doesNotMatch(cardSrc, /resolveAppStoreHeroSrc/);
+assert.match(cardSrc, /ProductStoreMedia/);
+assert.match(cardSrc, /AipifyIconTile/);
+assert.match(cardSrc, /detailsHref/);
+assert.match(cardSrc, /aspect-video/);
 assert.doesNotMatch(cardSrc, /Sell Aipify/);
 assert.match(catalogSrc, /AppProductStoreCard/);
-assert.match(catalogSrc, /min-\[1200px\]:grid-cols-4/);
+assert.match(catalogSrc, /xl:grid-cols-4/);
 assert.match(catalogSrc, /resolveCatalogProductTitle/);
 assert.match(catalogSrc, /resolveCatalogProductDescription\(product, labels, locale\)/);
 assert.match(catalogSrc, /kompisWebBenefits|resolveCatalogProductBenefits/);
-assert.match(modalSrc, /showModal/);
-assert.match(modalSrc, /APP_STORE_BRAND_LOGO_SRC/);
-assert.match(modalSrc, /pricingHeading/);
+assert.doesNotMatch(detailsSrc, /showModal|<dialog/);
+assert.match(detailsSrc, /ProductStorePlans/);
+assert.match(detailsSrc, /pricingHeading/);
 assert.ok(APP_STORE_BRAND_LOGO_SRC.startsWith("/website-kompis/"));
 
 assert.equal(
-  resolveAppStoreProductIconKind({ id: "website_kompis", titleKey: "kompisWeb" }),
-  "monitor",
+  resolveAppStoreProductIconId({ id: "website_kompis", titleKey: "kompisWeb" }),
+  "product.kompis_web",
 );
 assert.equal(
-  resolveAppStoreProductIconKind({ id: "kompis_bedrift", titleKey: "kompisBedrift" }),
-  "building",
+  resolveAppStoreProductIconId({ id: "kompis_bedrift", titleKey: "kompisBedrift" }),
+  "product.kompis_business",
 );
 assert.equal(
-  resolveAppStoreProductIconKind({ id: "sales_partner", titleKey: "salesPartner" }),
-  "chart",
+  resolveAppStoreProductIconId({ id: "sales_partner", titleKey: "salesPartner" }),
+  "product.sales_partner",
 );
 assert.equal(
-  resolveAppStoreProductIconKind({ id: "design_pack", titleKey: "designPack" }),
-  "palette",
+  resolveAppStoreProductIconId({ id: "design_pack", titleKey: "designPack" }),
+  "product.design_pack",
 );
-assert.equal(resolveAppStoreProductIconKind({ id: "future_widget", titleKey: null }), "package");
+assert.equal(resolveAppStoreProductIconId({ id: "future_widget", titleKey: null }), "product.generic");
 
 const locales = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
 for (const locale of locales) {
@@ -88,17 +85,17 @@ assert.equal(
   ).customerCatalog.stateLifetime,
   "Livstidslisens",
 );
-assert.equal(
+assert.doesNotMatch(
   JSON.parse(
     readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
   ).customerCatalog.salesPartnerBenefit1,
-  "10 aktive selgere",
+  /\d/,
 );
-assert.equal(
+assert.doesNotMatch(
   JSON.parse(
     readFileSync(join(process.cwd(), "locales/en/customer-app/customerCatalog.json"), "utf8"),
   ).customerCatalog.salesPartnerBenefit1,
-  "10 active sellers",
+  /\d/,
 );
 
 const withCoreTitle = buildCustomerCatalog({

@@ -51,6 +51,24 @@ export type CatalogPrice = {
   interval: CatalogInterval;
   /** Server-published offer id for commerce checkout. Never a raw Stripe price. */
   offerId?: string;
+  variantKey?: string;
+  tax?: CatalogPlanPrice["tax"];
+};
+
+export type CatalogPlanPrice = {
+  amount: number;
+  currency: string;
+  interval: CatalogInterval;
+  tax: "unknown" | "inclusive" | "exclusive";
+};
+
+export type CatalogDisplayPlan = {
+  id: string;
+  label: string;
+  quota: string | null;
+  quotaKind: "lifetime_total" | "monthly_renewing" | "annual_pool" | "unit_count" | "none";
+  annualRenewsQuotaMonthly: boolean;
+  prices: CatalogPlanPrice[];
 };
 
 export type CatalogProduct = {
@@ -62,6 +80,11 @@ export type CatalogProduct = {
   descriptionKey: "kompisWeb" | "kompisBedrift" | "salesPartner" | "designPack" | null;
   description: string | null;
   imagePath: string | null;
+  iconId?: string | null;
+  approvedMedia?: { src: string; alt: string };
+  plans?: CatalogDisplayPlan[];
+  currentPlanId?: string | null;
+  capacity?: { used: number; total: number };
   state: CatalogProductState;
   /** True when authoritative workspace license is Lifetime for this product family. */
   lifetime: boolean;
@@ -146,11 +169,19 @@ function publishedPrice(row: Record<string, unknown>, interval: CatalogInterval)
   const offerRaw = row.offer_id ?? row.offerId;
   const offerId =
     typeof offerRaw === "string" && offerRaw.trim().length > 0 ? offerRaw.trim() : undefined;
-  return { amount, currency, interval, ...(offerId ? { offerId } : {}) };
+  const variantKey = typeof row.variant_key === "string" && /^[a-z0-9_-]{1,96}$/i.test(row.variant_key)
+    ? row.variant_key : undefined;
+  const tax = row.vat_label === "inclusive" || row.vat_label === "exclusive" ? row.vat_label : undefined;
+  return { amount, currency, interval, ...(offerId ? { offerId } : {}), ...(variantKey ? { variantKey } : {}), ...(tax ? { tax } : {}) };
 }
 
 function pricesFromRow(row: Record<string, unknown>): CatalogPrice[] {
-  const prices: CatalogPrice[] = [];
+  const prices = Array.isArray(row.prices) ? row.prices.flatMap((source): CatalogPrice[] => {
+    const price = asRecord(source);
+    if (!price || (price.interval !== "month" && price.interval !== "year" && price.interval !== "one_time")) return [];
+    const item = publishedPrice(price, price.interval);
+    return item ? [item] : [];
+  }) : [];
   const directInterval =
     row.interval === "year" || row.interval === "month" || row.interval === "one_time"
       ? row.interval
@@ -181,7 +212,7 @@ function pricesFromRow(row: Record<string, unknown>): CatalogPrice[] {
   }
   const seen = new Set<string>();
   return prices.filter((price) => {
-    const key = `${price.interval}:${price.currency}:${price.amount}`;
+    const key = price.offerId ?? `${price.variantKey ?? ""}:${price.interval}:${price.currency}:${price.amount}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
@@ -198,7 +229,7 @@ function featuresFromRow(row: Record<string, unknown>): string[] {
 
 function safeImage(value: unknown, fallbackId: string): string | null {
   if (typeof value === "string" && value.startsWith("/brand/") && !value.includes("..")) return value;
-  return KNOWN_IMAGES[fallbackId] ?? null;
+  return Object.hasOwn(KNOWN_IMAGES, fallbackId) ? KNOWN_IMAGES[fallbackId] : null;
 }
 
 function offerRows(billing: unknown): Record<string, unknown>[] {
@@ -270,7 +301,7 @@ function mergeOffer(
   const canPurchase =
     commerceCheckoutEnabled &&
     !comingLater &&
-    product.state !== "active" &&
+    product.state === "not_licensed" &&
     mergedPrices.some((price) => Boolean(price.offerId));
   const publishedTitle = humanText(row.name ?? row.title, 120);
   return {
@@ -314,6 +345,7 @@ function dynamicProduct(
     title,
     descriptionKey: null,
     description: humanText(row.description),
+    iconId: humanText(row.icon_id, 64),
     imagePath: safeImage(row.image_path ?? row.imagePath, id),
     state: comingLater ? "coming_later" : "not_licensed",
     lifetime: false,
@@ -360,6 +392,7 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     description: null,
     imagePath: KNOWN_IMAGES.website_kompis,
     state: webStateValue,
+    currentPlanId: webStateValue === "active" ? input.access.webPlan : null,
     lifetime: webStateValue === "active" && workspaceLifetime,
     prices: [],
     features: [],
@@ -396,6 +429,11 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     const id = rowId(row);
     return id ? matchesFamily(id, "sales_partner") : false;
   });
+  const seatRead = input.access.salesPartnerCapacity;
+  const seats = salesPartnerStateValue === "active" && seatRead?.state === "meter" &&
+    seatRead.used != null && seatRead.max != null
+    ? { used: seatRead.used, total: seatRead.max }
+    : undefined;
   let salesPartner: CatalogProduct = {
     id: "sales_partner",
     categoryId: resolveStoreCategoryId({
@@ -411,6 +449,8 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
       KNOWN_IMAGES.sales_partner ??
       null,
     state: salesPartnerStateValue,
+    currentPlanId: salesPartnerStateValue === "active" ? seatRead?.licenseLevelKey : null,
+    capacity: seats,
     lifetime: false,
     prices: [],
     features: [],
@@ -452,9 +492,7 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     descriptionKey: "designPack",
     description: null,
     imagePath:
-      safeImage(designPackOffer?.image_path ?? designPackOffer?.imagePath, "design_pack") ??
-      KNOWN_IMAGES.website_kompis ??
-      null,
+      safeImage(designPackOffer?.image_path ?? designPackOffer?.imagePath, "design_pack"),
     state: designPackStateValue,
     lifetime: false,
     prices: [],
@@ -489,7 +527,7 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     );
 
   const products = [web, bedrift, salesPartner, designPack, ...dynamic];
-  const categoryIds = sortStoreCategoryIds(["all", ...products.map((product) => product.categoryId)]);
+  const categoryIds = sortStoreCategoryIds(["all", "mine", ...products.map((product) => product.categoryId)]);
   const categories: CatalogCategory[] = categoryIds.map((id) => {
     const sample = products.find((product) => product.categoryId === id);
     const offer = offers.find(
@@ -502,13 +540,15 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
         id === "all" || storeCategoryLabelKey(id)
           ? null
           : humanText(offer?.category_label) ?? sample?.title ?? null,
-      count: id === "all" ? products.length : products.filter((product) => product.categoryId === id).length,
+      count: id === "all" ? products.length : products.filter((product) =>
+        id === "mine" ? product.state === "active" : product.categoryId === id
+      ).length,
     };
   });
 
   return {
     billingUnavailable: input.billingUnavailable,
-    categories: categories.filter((category) => category.count > 0),
+    categories: categories.filter((category) => category.id === "mine" || category.count > 0),
     products,
   };
 }
@@ -519,6 +559,7 @@ export function selectCatalogProducts(
 ): CatalogProduct[] {
   const category = categoryId && catalog.categories.some((item) => item.id === categoryId) ? categoryId : "all";
   if (category === "all") return catalog.products;
+  if (category === "mine") return catalog.products.filter((product) => product.state === "active");
   return catalog.products.filter((product) => product.categoryId === category);
 }
 

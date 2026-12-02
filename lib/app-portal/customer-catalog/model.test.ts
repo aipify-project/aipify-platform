@@ -161,12 +161,12 @@ assert.match(page, /getCustomerBillingCenter/);
 assert.match(page, /AppLayoutClasses\.pageWidth/);
 assert.match(modelSource, /checkoutEnabled: false/);
 assert.match(view, /AppProductStoreCard/);
-assert.match(view, /AppProductInfoModal/);
-assert.match(view, /min-\[1200px\]:grid-cols-4/);
-assert.match(view, /CatalogPurchaseModal/);
+assert.match(page, /ProductStoreDetails/);
+assert.match(view, /xl:grid-cols-4/);
+assert.match(page, /getStoreProductTab/);
 assert.match(card, /data-product-store-card="global-v1"/);
-assert.doesNotMatch(card, /aspect-video/);
-assert.match(card, /APP_STORE_BRAND_LOGO_SRC/);
+assert.match(card, /aspect-video/);
+assert.match(card, /ProductStoreMedia/);
 assert.match(card, /taxExclusive/);
 assert.match(card, /manageProduct/);
 assert.match(card, /purchaseClosed/);
@@ -176,7 +176,7 @@ assert.doesNotMatch(enCatalog.salesPartnerDescription + noCatalog.salesPartnerDe
 assert.match(noCatalog.salesPartnerDescription, /selgernettverk/);
 assert.equal(typeof noCatalog.productInfo, "string");
 assert.equal(typeof noCatalog.salesPartnerBenefit1, "string");
-assert.equal(noCatalog.salesPartnerBenefit1, "10 aktive selgere");
+assert.doesNotMatch(noCatalog.salesPartnerBenefit1, /\d/);
 assert.ok(noCatalog.salesPartnerBenefit1.length > 2);
 
 const lifetimeCatalog = buildCustomerCatalog({

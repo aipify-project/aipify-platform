@@ -2,7 +2,8 @@
 
 import { CatalogPurchaseButton } from "@/components/app/catalog/CatalogPurchaseButton";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
-import type { CatalogInterval, CatalogPrice, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
+import type { CatalogInterval, CatalogProduct } from "@/lib/app-portal/customer-catalog/model";
+import { formatCatalogPrice } from "@/lib/app-portal/customer-catalog/presentation";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { Check, X } from "lucide-react";
 import Image from "next/image";
@@ -19,18 +20,6 @@ type CatalogPurchaseModalProps = {
   locale: string;
   initialInterval: CatalogInterval | null;
 };
-
-function formatPrice(price: CatalogPrice, locale: string): string | null {
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: price.currency,
-      maximumFractionDigits: Number.isInteger(price.amount) ? 0 : 2,
-    }).format(price.amount);
-  } catch {
-    return null;
-  }
-}
 
 export function CatalogPurchaseModal({
   open,
@@ -108,7 +97,8 @@ export function CatalogPurchaseModal({
 
   if (!open) return null;
 
-  const selectedFormatted = selected ? formatPrice(selected, locale) : null;
+  const selectedFormatted = selected ? formatCatalogPrice(selected.amount, selected.currency, locale) : null;
+  const tax = selected?.tax === "inclusive" ? labels.taxInclusive : selected?.tax === "exclusive" ? labels.taxExclusive : null;
   const previewFeatures = product.features.slice(0, 8);
 
   return (
@@ -186,7 +176,7 @@ export function CatalogPurchaseModal({
             <div className="mt-2 grid gap-2" role="radiogroup" aria-label={labels.selectPlan}>
               {purchasablePrices.map((price) => {
                 const selectedPlan = price.offerId === selected?.offerId;
-                const amount = formatPrice(price, locale);
+                const amount = formatCatalogPrice(price.amount, price.currency, locale);
                 return (
                   <button
                     key={price.offerId}
@@ -209,7 +199,7 @@ export function CatalogPurchaseModal({
                             : labels.monthly}
                       </p>
                       <p className="text-xs text-[var(--app-text-muted)]">
-                        {labels.taxExclusive}
+                        {tax}
                         {price.interval === "one_time"
                           ? ` · ${labels.perWebsite}`
                           : ` · ${labels.noCommitment}`}
@@ -241,7 +231,7 @@ export function CatalogPurchaseModal({
                 : selected?.interval === "year"
                   ? labels.perYear
                   : labels.perMonth}{" "}
-              · {labels.taxExclusive}
+              {tax ? `· ${tax}` : null}
             </p>
           </div>
 
