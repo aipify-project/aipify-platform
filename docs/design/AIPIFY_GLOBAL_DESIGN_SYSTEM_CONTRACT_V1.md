@@ -67,3 +67,13 @@ Illustrative hex values in briefs (e.g. `#7355E7`, `#16A34A`) are **not** replac
 ## Component inventory (reuse first)
 
 See `docs/design/COMPONENT_INVENTORY_V1.md`.
+
+## Semantiske ikoner
+
+Det felles ikonregisteret i `lib/design/icons/` er presentasjonskontrakten for APP og andre ABOS-flater. Bruk semantisk ID fra riktig registergruppe og den eksisterende Lucide-familien. Importer bare registergruppen flaten trenger. Vis registrerte produktikoner fra produktmetadata eller en eksplisitt katalogkobling. Bruk `product.generic` når et produkt mangler registrert ikon. Ukjente statusverdier får en lokalisert ukjent-status med nøytral presentasjon.
+
+`AipifyIcon` gjenbruker Light Enterprise-tokens med 16 px i tabeller og status, 20 px i handlinger, 24 px i navigasjon og nøkkeltall og 32 px for store produktikoner. Standard strektykkelse er 2. Bruk `AipifyIconTile` der en ikonflate hjelper hierarkiet. Handlinger har ikon og lokalisert tekst. Ikonknapper har lokalisert tilgjengelig navn på selve kontrollen, synlig fokus og egnet trefflate. Dekorative ikoner skjules for skjermlesere. Lastesymbol respekterer redusert bevegelse.
+
+Bruk `AipifyStatusBadge` med en autoritativ status og en lokalisert, synlig etikett. Migrer statussymboler i de berørte komponentene etter hvert. Ikon og tekst bærer statusen sammen. Eksterne logoer følger dokumenterte rettigheter og beholdes i egne proporsjoner og farger. Ved manglende autorisert logo vises leverandørnavn og et nøytralt integrasjonsikon.
+
+Utvid den relevante registergruppen for nye ikoner, dokumenter avvikende Lucide-aliaser og kjør registertesten. Generer den interne visuelle katalogen lokalt med `npx tsx scripts/qa/aipify-icon-catalog.tsx no > /tmp/aipify-icon-catalog.html`, og åpne HTML-filen i en nettleser. Katalogen bruker de faktiske komponentene, godkjente APP-tokens og eksisterende lokalefiler. Den har ingen produksjonsrute.
