@@ -85,7 +85,7 @@ test("materials host is distinct from tools host", () => {
 
 test("public and excluded surfaces are not thin hosts", () => {
   const paths = new Set(SALES_PARTNER_THIN_HOSTS.map((h) => h.appPath));
-  assert.equal(paths.has("/p/[slug]"), false);
+  assert.equal(paths.has("/p/[partnerSlug]"), false);
   assert.equal(paths.has("/app/growth-partner"), false);
   assert.equal(paths.has("/app/partners"), false);
 });
