@@ -1380,7 +1380,8 @@
         "client_relationship_loyalty": "Kunderelasjon lojalitet",
         "community_collective_intelligence": "Fellesskap kollektiv intelligens",
         "community_engagement_services": "Fellesskap engasjementstjenester",
-        "community_pack_adapter": "Ekstern fellesskapsadapter"
+        "community_pack_adapter": "Ekstern fellesskapsadapter",
+        "unonight_community_adapter": "Adapter for fellesskapsleverandør"
       },
       "searchTerms": {
         "community_network_center": "fellesskap medlem medlemskap aktivitet engasjement diskusjoner arrangementer omdømme markedsplass",

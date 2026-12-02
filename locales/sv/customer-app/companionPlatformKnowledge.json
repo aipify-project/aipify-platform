@@ -1218,7 +1218,8 @@
         "client_relationship_loyalty": "Kundrelation lojalitet",
         "community_collective_intelligence": "Community kollektiv intelligens",
         "community_engagement_services": "Community engagemangstjänster",
-        "community_pack_adapter": "Extern community-adapter"
+        "community_pack_adapter": "Extern community-adapter",
+        "unonight_community_adapter": "Adapter för communityleverantör"
       },
       "searchTerms": {
         "community_network_center": "community medlem medlemskap aktivitet engagemang diskussioner evenemang rykte marknadsplats",

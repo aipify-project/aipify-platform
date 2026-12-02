@@ -269,6 +269,9 @@
       "playfulBellMoment": "Legende øjeblik",
       "approvalAwaitingAction": "Godkendelse",
       "default": "Notifikation"
-    }
+    },
+    "readStatusUnread": "Ulæst",
+    "readStatusRead": "Læst",
+    "archive": "Arkivér"
   }
 }

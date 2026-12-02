@@ -72,6 +72,10 @@
           "3": {
             "href": "/app/settings/business-dna",
             "label": "Business DNA"
+          },
+          "4": {
+            "href": "/app/website-kompis/faq",
+            "label": "Vanliga frågor om Website Kompis"
           }
         }
       },
@@ -193,7 +197,17 @@
         "disabled": "🔒 Aviseringsljud är avstängt.",
         "quietHours": "⏳ Tyst tid är aktiv."
       },
-      "manageFromDrawer": "Hantera aviseringsinställningar"
+      "manageFromDrawer": "Hantera aviseringsinställningar",
+      "activeOrganization": "Aktiv organisation: {name}",
+      "contextGate": {
+        "organizationMissing": "Organisationskontext saknas. Öppna din arbetsyta i appen innan du ändrar aviseringsinställningarna.",
+        "pageLoadError": "Det gick inte att läsa in aviseringsinställningarna för arbetsytan. Försök igen om en stund.",
+        "accessDenied": "Aviseringsinställningarna är inte tillgängliga för det här kontot.",
+        "subscriptionRequired": "En aktiv prenumeration krävs för att läsa in aviseringsinställningarna.",
+        "permissionMissing": "Du har inte behörighet att visa aviseringsinställningarna för den här arbetsytan.",
+        "entitlementLocked": "Aviseringsinställningar kräver att arbetsytan har åtkomst till den relevanta modulen.",
+        "retry": "Försök igen"
+      }
     },
     "accountNotifications": {
       "sectionTitle": "Senaste aviseringar",
@@ -519,7 +533,40 @@
     },
     "saveError": "Kunde inte spara preferenser. Försök igen.",
     "loadFailed": "Kunde inte läsa in preferenser. Försök igen.",
-    "homeBreadcrumb": "Arbetsyta"
+    "homeBreadcrumb": "Arbetsyta",
+    "notificationInbox": {
+      "activeOrganization": "Aktiv organisation: {name}",
+      "contextGate": {
+        "organizationMissing": "Organisationskontext saknas. Öppna din arbetsyta i appen innan du visar aviseringar.",
+        "pageLoadError": "Det gick inte att läsa in aviseringar för arbetsytan. Försök igen om en stund.",
+        "accessDenied": "Aviseringar är inte tillgängliga för det här kontot.",
+        "subscriptionRequired": "En aktiv prenumeration krävs för att läsa in aviseringar.",
+        "permissionMissing": "Du har inte behörighet att visa aviseringar för den här arbetsytan.",
+        "entitlementLocked": "Aviseringar kräver att arbetsytan har åtkomst till den relevanta modulen.",
+        "retry": "Försök igen"
+      },
+      "filters": {
+        "unread": "Olästa",
+        "all": "Alla",
+        "archived": "Arkiverade"
+      },
+      "emptyTitle": "Inga aviseringar just nu",
+      "emptyDescription": "När Aipify har operativa uppdateringar, Companion-svar eller något som kräver din uppmärksamhet visas det här.",
+      "readStatusRead": "Läst",
+      "readStatusUnread": "Oläst",
+      "readStatusArchived": "Arkiverad",
+      "markAsRead": "Markera som läst",
+      "archive": "Arkivera",
+      "markAllAsRead": "Markera alla som lästa",
+      "archiveAllRead": "Arkivera alla lästa",
+      "archiveAllReadConfirm": "Vill du arkivera alla lästa aviseringar? De finns kvar under Arkiverade.",
+      "openAction": "Öppna",
+      "categoryLabel": "Kategori",
+      "loadMore": "Visa fler",
+      "loadingMore": "Laddar fler…",
+      "actionError": "Det gick inte att uppdatera aviseringarna. Försök igen.",
+      "manageSettingsLink": "Hantera aviseringsinställningar"
+    }
   },
   "governance": {
     "center": {

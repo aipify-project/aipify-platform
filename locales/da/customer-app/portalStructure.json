@@ -385,11 +385,16 @@
         "emptyTitle": "Ingen notifikationer lige nu",
         "emptyDescription": "Når Aipify har operationelle opdateringer, Companion-svar eller elementer, der kræver opmærksomhed, vises de her.",
         "emptyAction": "Åbn Command Center",
-        "secondaryAction": "Åbn indstillinger"
+        "secondaryAction": "Åbn indstillinger",
+        "manageInboxLink": "Åbn notifikationsindbakken"
       },
       "apiAccess": {
         "title": "API Access",
         "subtitle": "Organization API access principles — read-only by default, explicit scope approval, encrypted storage."
+      },
+      "notificationInbox": {
+        "title": "Notifikationer",
+        "subtitle": "Se notifikationer, Companion-svar og det, der kræver din opmærksomhed."
       }
     },
     "faq": {

@@ -1218,7 +1218,8 @@
         "client_relationship_loyalty": "Kunderelation loyalitet",
         "community_collective_intelligence": "Community kollektiv intelligens",
         "community_engagement_services": "Community engagement-tjenester",
-        "community_pack_adapter": "Ekstern community-adapter"
+        "community_pack_adapter": "Ekstern community-adapter",
+        "unonight_community_adapter": "Adapter til fællesskabsudbyder"
       },
       "searchTerms": {
         "community_network_center": "community medlem medlemskab aktivitet engagement diskussioner begivenheder omdømme markedsplads",
