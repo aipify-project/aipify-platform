@@ -7,6 +7,7 @@ type LoaderSize = "sm" | "md" | "lg";
 
 export type AipifyLoaderProps = {
   label?: string;
+  accessibilityLabel?: string;
   size?: LoaderSize;
   centered?: boolean;
   fullPage?: boolean;
@@ -19,6 +20,7 @@ export type AipifyLoaderProps = {
 
 export function AipifyLoader({
   label,
+  accessibilityLabel,
   size = "md",
   centered = true,
   fullPage = false,
@@ -33,6 +35,7 @@ export function AipifyLoader({
   return (
     <AipifyLoadingState
       message={label}
+      accessibilityLabel={accessibilityLabel}
       preset={preset}
       size={size}
       centered={centered}
