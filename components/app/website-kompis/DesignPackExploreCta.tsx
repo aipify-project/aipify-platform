@@ -1,17 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import {
-  DESIGN_PACK_PRODUCT,
-  resolveDesignPackExploreCtaKind,
-  type DesignPackExploreCtaKind,
-} from "@/lib/kompis-design-pack";
+import type { DesignPackExploreCtaKind } from "@/lib/kompis-design-pack/product";
 
 type Props = {
   /** Localized button label — must match kind (view vs buy). */
   label: string;
-  /** Defaults from commercial runtime; callers may override for tests. */
-  kind?: DesignPackExploreCtaKind;
+  href: string;
+  kind: DesignPackExploreCtaKind;
   className?: string;
 };
 
@@ -20,15 +16,14 @@ type Props = {
  * Never points at dead /app/store?product=… routes.
  * When checkout is closed, label must be View/Explore — never Buy.
  */
-export function DesignPackExploreCta({ label, kind, className = "" }: Props) {
-  const resolvedKind = kind ?? resolveDesignPackExploreCtaKind(DESIGN_PACK_PRODUCT.purchaseCtaAllowed);
+export function DesignPackExploreCta({ href, label, kind, className = "" }: Props) {
   return (
     <Link
-      href={DESIGN_PACK_PRODUCT.learnMoreHref}
+      href={href}
       className={`inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] ${className}`}
-      data-design-pack-cta={resolvedKind}
+      data-design-pack-cta={kind}
     >
-      {resolvedKind === "buy" ? (
+      {kind === "buy" ? (
         <svg
           viewBox="0 0 24 24"
           className="h-4 w-4 shrink-0"

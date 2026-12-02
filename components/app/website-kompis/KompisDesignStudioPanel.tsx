@@ -15,7 +15,7 @@ import {
   DESIGN_STUDIO_THEMES,
   type DesignStudioThemeId,
   type DesignStudioThemePreset,
-} from "@/lib/kompis-design-pack";
+} from "@/lib/kompis-design-pack/themes";
 import { appearanceAccentSwatch } from "@/lib/website-kompis-appearance/accent-labels";
 export type DesignStudioPanelLabels = {
   standardSection: string;
@@ -41,6 +41,7 @@ type Props = {
   labels: DesignStudioPanelLabels;
   entitled: boolean;
   purchaseCtaAllowed: boolean;
+  designPackHref: string;
   writerLive: boolean;
   initialWelcome: string | null;
   /** Sync tile selection to the accent currently saved in Appearance. */
@@ -59,6 +60,7 @@ export function KompisDesignStudioPanel({
   labels,
   entitled,
   purchaseCtaAllowed,
+  designPackHref,
   writerLive,
   initialWelcome,
   initialAccentToken = null,
@@ -180,6 +182,7 @@ export function KompisDesignStudioPanel({
             <p>{labels.entitlementRequired}</p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <DesignPackExploreCta
+                href={designPackHref}
                 label={labels.learnMore}
                 kind={purchaseCtaAllowed ? "buy" : "view"}
               />
