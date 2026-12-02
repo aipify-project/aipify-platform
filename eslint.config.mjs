@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "apps/command-center/**",
   ]),
   {
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     rules: {
       "react-hooks/set-state-in-effect": "off",
       "react-hooks/immutability": "off",
