@@ -42,11 +42,12 @@ Use the existing canonical architecture:
 
 ## Verification before lock
 
-1. `npm run validate:app-i18n` passes
-2. No missing keys in any core locale for touched namespaces
-3. Language switch works without reload/hydration errors
-4. Desktop and mobile show the selected language consistently
-5. Dynamic values use label lookup / semantic status system — not string concat of raw IDs
+1. `npm run validate:app-i18n:release -- --base <verified origin/main SHA>` passes with the reviewed scope and a ratcheted baseline. Follow [APP localization release policy](../../docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md).
+2. Record the strict global `npm run validate:app-i18n` result and known debt.
+3. No missing keys in any core locale for touched namespaces
+4. Language switch works without reload/hydration errors
+5. Desktop and mobile show the selected language consistently
+6. Dynamic values use label lookup / semantic status system — not string concat of raw IDs
 
 ## Workflow
 
