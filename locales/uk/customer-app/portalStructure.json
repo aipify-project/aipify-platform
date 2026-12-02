@@ -6829,7 +6829,7 @@
           "canChange": "Оновіть ключ у Unonight, замініть у Aipify, протестуйте знову й відкличіть старий ключ.",
           "revoke": "Відкличіть ключ у Unonight Admin і видаліть інтеграцію в Aipify.",
           "steps": {
-            "1": "Увійдіть до Unonight Admin.",
+            "1": "Увійдіть до {adminName}.",
             "2": "Відкрийте Інтеграції → Aipify.",
             "3": "Створіть новий безпечний ключ підключення.",
             "4": "Оберіть лише доступ для читання.",
@@ -6860,7 +6860,7 @@
           "wrongOrg": "Ключ належить іншій організації, ніж ваш робочий простір Aipify.",
           "missingScope": "У ключі бракує обов’язкового read-only scope. Увімкніть metadata.read, organization.read і integration.status.read.",
           "unreachable": "Aipify не змогла досягти API {providerName}. Перевірте базовий URL і повторіть спробу.",
-          "timeout": "Час перевірки з’єднання минув. Спробуйте ще раз незабаром.",
+          "timeout": "Час перевірки з’єднання минув. Можливо, {providerName} зараз зайнятий. Спробуйте ще раз за мить.",
           "badCertificate": "Сертифікат API {providerName} не вдалося перевірити. Зверніться до підтримки {providerName}.",
           "unsupportedApiVersion": "Ця версія API {providerName} ще не підтримується. Зверніться до Aipify Support.",
           "malformedResponse": "{providerName} повернув неочікувану відповідь. Перевірте базовий URL і ключ.",

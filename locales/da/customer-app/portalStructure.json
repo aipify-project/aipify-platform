@@ -827,7 +827,7 @@
           "canChange": "Roter nøglen i Unonight, opdater i Aipify, test igen og tilbagekald den gamle.",
           "revoke": "Tilbagekald nøglen i Unonight Admin og fjern integrationen i Aipify.",
           "steps": {
-            "1": "Log ind i Unonight Admin.",
+            "1": "Log ind i {adminName}.",
             "2": "Åbn Integrationer → Aipify.",
             "3": "Opret en ny sikker forbindelsesnøgle.",
             "4": "Vælg kun skrivebeskyttet adgang.",
@@ -858,7 +858,7 @@
           "wrongOrg": "Nøglen tilhører en anden organisation end dit Aipify-arbejdsområde.",
           "missingScope": "Nøglen mangler et påkrævet skrivebeskyttet scope. Aktiver metadata.read, organization.read og integration.status.read.",
           "unreachable": "Aipify kunne ikke nå {providerName} API. Tjek base-URL og prøv igen.",
-          "timeout": "Forbindelsestesten fik timeout. Prøv igen om lidt.",
+          "timeout": "Forbindelsestesten nåede tidsgrænsen. {providerName} kan være optaget. Prøv igen om lidt.",
           "badCertificate": "{providerName} API-certifikatet kunne ikke verificeres. Kontakt {providerName} support ved behov.",
           "unsupportedApiVersion": "Denne {providerName} API-version understøttes ikke endnu. Kontakt Aipify Support.",
           "malformedResponse": "{providerName} returnerede et uventet svar. Tjek base-URL og nøgle.",
