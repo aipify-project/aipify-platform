@@ -7,7 +7,7 @@ import {
   renderSupportSignatureHtml,
   renderSupportSignatureText,
   type SupportSignatureDraft,
-} from "@/lib/platform-portal/support-center";
+} from "@/lib/platform-portal/support-center/signature";
 import type { SupportCenterLabels } from "./support-center-labels";
 import {
   FlashMessage,

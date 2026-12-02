@@ -1,7 +1,7 @@
 "use client";
 
 import { formatPlatformDateTimeFull } from "@/lib/platform-presentation-quality";
-import { ticketReference } from "@/lib/platform-portal/support-center";
+import { ticketReference } from "@/lib/platform-portal/support-center/ticket-view";
 import type { PlatformSupportTicketsListItem } from "@/lib/platform-portal/support-tickets-read-adapter";
 import type { SupportCenterLabels } from "./support-center-labels";
 import {

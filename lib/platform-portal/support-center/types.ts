@@ -27,6 +27,35 @@ export const SUPPORT_TICKET_STATUSES = [
 
 export type SupportTicketStatus = (typeof SUPPORT_TICKET_STATUSES)[number];
 
+/** Allowed status transitions for Platform agents (aligned with Core check). */
+export const SUPPORT_STATUS_TRANSITIONS: Record<string, readonly string[]> = {
+  new: ["open", "in_progress", "in_review", "closed"],
+  open: [
+    "in_progress",
+    "in_review",
+    "waiting_for_customer",
+    "waiting_for_aipify",
+    "waiting_internal",
+    "resolved",
+    "closed",
+  ],
+  in_progress: [
+    "waiting_for_customer",
+    "waiting_for_aipify",
+    "waiting_internal",
+    "resolved",
+    "closed",
+  ],
+  in_review: ["in_progress", "waiting_for_customer", "resolved", "closed"],
+  waiting_for_customer: ["in_progress", "waiting_for_aipify", "resolved", "closed"],
+  waiting_for_aipify: ["in_progress", "waiting_for_customer", "resolved", "closed"],
+  waiting_internal: ["in_progress", "resolved", "closed"],
+  resolved: ["closed", "reopened"],
+  closed: ["reopened"],
+  reopened: ["in_progress", "waiting_for_customer", "resolved", "closed"],
+  archived: [],
+};
+
 export const SUPPORT_TICKET_PRIORITIES = [
   "low",
   "normal",
