@@ -448,8 +448,8 @@
         "rollbackEvent": "Rollback event"
       },
       "relatedActions": {
-        "similarExecuted": "Similar actions executed successfully",
-        "averageSuccess": "Average success rate"
+        "similarExecuted": "{count} liknande åtgärder utfördes i din arbetsyta",
+        "averageSuccess": "Genomsnittlig andel lyckade åtgärder: {rate}%"
       },
       "timeline": {
         "review": "Review",

@@ -4,6 +4,10 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## APP localization release gate
+
+Follow [APP localization release policy](./docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md) for new and redesigned APP surfaces. Before release, verify fresh origin/main, run the APP baseline gate, validate the complete affected scope, and record the strict global result.
+
 ## Website Kompis Public Chain — FROZEN (mandatory)
 
 The public Website Kompis visitor chain is an **owner-accepted frozen Core contract**.

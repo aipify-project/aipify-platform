@@ -4,13 +4,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { formatPlatformDateTimeFull } from "@/lib/platform-presentation-quality";
+import { supportTemplateOptionValue } from "@/lib/platform-portal/support-center/template-locale-selection";
 import {
   nextStatusOptions,
-  SUPPORT_STATUS_TRANSITIONS,
-  supportTemplateOptionValue,
   ticketReference,
   type SupportTimelineEntry,
-} from "@/lib/platform-portal/support-center";
+} from "@/lib/platform-portal/support-center/ticket-view";
+import { SUPPORT_STATUS_TRANSITIONS } from "@/lib/platform-portal/support-center/types";
 import type { PlatformSupportTicketsListItem } from "@/lib/platform-portal/support-tickets-read-adapter";
 import type { SupportCenterLabels } from "./support-center-labels";
 import {

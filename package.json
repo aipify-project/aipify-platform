@@ -21,6 +21,8 @@
     "test:semantic-status": "npx --yes tsx lib/design/semantic-status-system.test.ts",
     "test:app-i18n": "npx --yes tsx lib/i18n/app-language-selector.test.ts",
     "validate:app-i18n": "npx --yes tsx scripts/validate-app-i18n.ts",
+    "validate:app-i18n:release": "tsx scripts/validate-app-i18n-release.ts",
+    "test:app-i18n:release": "tsx --test scripts/app-i18n-release.test.ts",
     "test:since-last-login": "npx --yes tsx lib/command-center/since-last-login.test.ts",
     "test:unonight-pilot": "npx --yes tsx lib/unonight-pilot/unonight-pilot.test.ts",
     "test:ecc-tab-datasets": "npx --yes tsx lib/command-center/ecc-tab-datasets.test.ts",

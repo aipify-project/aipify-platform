@@ -1,0 +1,33 @@
+{
+  "namespaces": [
+    "customer-app/customerCatalog.json"
+  ],
+  "shared": {
+    "common.json": [
+      "loadingState.loading"
+    ],
+    "customer-app/portalStructure.json": [
+      "portalStructure.productHubs.common.home",
+      "portalStructure.productHubs.common.breadcrumb",
+      "portalStructure.productHubs.common.orgFallback",
+      "portalStructure.productHubs.common.licenseStatus.active",
+      "portalStructure.productHubs.common.licenseStatus.lifetime",
+      "portalStructure.productHubs.common.licenseStatus.paused",
+      "portalStructure.productHubs.common.licenseStatus.suspended",
+      "portalStructure.productHubs.common.licenseStatus.cancelled",
+      "portalStructure.productHubs.common.licenseStatus.expired",
+      "portalStructure.productHubs.common.licenseStatus.unknown"
+    ],
+    "customer-app/growthPartners.json": [
+      "salesPartnerCommercial.sales.pricingTitle"
+    ]
+  },
+  "brandKeys": {
+    "customer-app/customerCatalog.json:customerCatalog.kompis": "Buddy",
+    "customer-app/customerCatalog.json:customerCatalog.voice": "Aipify Voice",
+    "customer-app/customerCatalog.json:customerCatalog.kompisWebTitle": "Buddy Web",
+    "customer-app/customerCatalog.json:customerCatalog.kompisBedriftTitle": "Buddy Business",
+    "customer-app/customerCatalog.json:customerCatalog.salesPartnerTitle": "Sales Partner",
+    "customer-app/customerCatalog.json:customerCatalog.designPackTitle": "Aipify Design Pack"
+  }
+}

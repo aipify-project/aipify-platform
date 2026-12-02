@@ -13,7 +13,7 @@ export const APP_STORE_KNOWN_PRODUCT_HEROES: Record<string, string> = {
   "kompis-web": "/brand/kompis-web-product-visual.png",
   kompis_bedrift: "/brand/kompis-bedrift-product-visual.png",
   "kompis-bedrift": "/brand/kompis-bedrift-product-visual.png",
-  // Sales Partner / Design Pack: no verified product hero yet — logo fallback (do not reuse Web art).
+  // Use the shared product icon until an approved hero is available.
 };
 
 export function resolveAppStoreHeroSrc(input: {
@@ -23,5 +23,6 @@ export function resolveAppStoreHeroSrc(input: {
   const path = typeof input.imagePath === "string" ? input.imagePath.trim() : "";
   if (path.startsWith("/brand/") && !path.includes("..")) return path;
   if (path.startsWith("/website-kompis/") && !path.includes("..")) return path;
-  return APP_STORE_KNOWN_PRODUCT_HEROES[input.productId] ?? null;
+  return Object.hasOwn(APP_STORE_KNOWN_PRODUCT_HEROES, input.productId)
+    ? APP_STORE_KNOWN_PRODUCT_HEROES[input.productId] : null;
 }

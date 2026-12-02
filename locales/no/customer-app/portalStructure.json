@@ -864,7 +864,7 @@
           "wrongOrg": "Nøkkelen tilhører en annen organisasjon enn Aipify-arbeidsområdet ditt.",
           "missingScope": "Nøkkelen mangler et påkrevd skrivebeskyttet scope. Aktiver metadata.read, organization.read og integration.status.read.",
           "unreachable": "Aipify nådde ikke {providerName} API. Kontroller base-URL og prøv igjen.",
-          "timeout": "Tilkoblingstesten tok timeout. Prøv igjen om litt.",
+          "timeout": "Tilkoblingstesten nådde tidsgrensen. {providerName} kan være opptatt. Prøv igjen om litt.",
           "badCertificate": "{providerName} API-sertifikatet kunne ikke verifiseres. Kontakt {providerName} support ved behov.",
           "unsupportedApiVersion": "Denne {providerName} API-versjonen støttes ikke ennå. Kontakt Aipify Support.",
           "malformedResponse": "{providerName} returnerte et uventet svar. Kontroller base-URL og nøkkel.",

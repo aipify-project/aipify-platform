@@ -269,6 +269,9 @@
       "playfulBellMoment": "Lekfullt ögonblick",
       "approvalAwaitingAction": "Godkännande",
       "default": "Avisering"
-    }
+    },
+    "readStatusUnread": "Oläst",
+    "readStatusRead": "Läst",
+    "archive": "Arkivera"
   }
 }

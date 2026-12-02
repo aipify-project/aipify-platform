@@ -16,6 +16,7 @@ type LoaderSize = keyof typeof AIPIFY_LOADER_ANIMATION_SIZE;
 export type AipifyLoadingStateProps = {
   /** Visible message below the Companion icon */
   message?: string;
+  accessibilityLabel?: string;
   /** Default copy when message is omitted */
   preset?: AipifyLoadingPreset;
   status?: AipifyVisualStatus;
@@ -33,6 +34,7 @@ export type AipifyLoadingStateProps = {
 
 export function AipifyLoadingState({
   message,
+  accessibilityLabel,
   preset = "workspace",
   status = "waiting",
   showActivePulse = true,
@@ -48,7 +50,7 @@ export function AipifyLoadingState({
   const statusVisual = getAipifyVisualStatus(status);
 
   const hasVisibleMessage = Boolean(message?.trim());
-  const a11yMessage = resolvedMessage;
+  const a11yMessage = accessibilityLabel?.trim() || resolvedMessage;
 
   const containerClasses = [
     "w-full bg-transparent",

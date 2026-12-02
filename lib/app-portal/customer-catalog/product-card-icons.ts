@@ -1,31 +1,16 @@
-/**
- * Product-store card icon registry — reusable for current and future products.
- * Prefer titleKey, then product id family; generic package fallback otherwise.
- */
-
 import type { CatalogProduct } from "./model";
+import type { AipifyProductIconId } from "@/lib/design/icons/product-icons";
 
-export type AppStoreProductIconKind =
-  | "monitor"
-  | "building"
-  | "chart"
-  | "palette"
-  | "package";
+const productIcons = {
+  kompisWeb: "product.kompis_web",
+  kompisBedrift: "product.kompis_business",
+  salesPartner: "product.sales_partner",
+  designPack: "product.design_pack",
+} satisfies Record<NonNullable<CatalogProduct["titleKey"]>, AipifyProductIconId>;
 
-export function resolveAppStoreProductIconKind(
-  product: Pick<CatalogProduct, "id" | "titleKey">,
-): AppStoreProductIconKind {
-  if (product.titleKey === "kompisWeb") return "monitor";
-  if (product.titleKey === "kompisBedrift") return "building";
-  if (product.titleKey === "salesPartner") return "chart";
-  if (product.titleKey === "designPack") return "palette";
-
-  const id = product.id.toLowerCase();
-  if (id.includes("website") || id.includes("kompis_web") || id.includes("kompis-web")) {
-    return "monitor";
-  }
-  if (id.includes("bedrift") || id.includes("business")) return "building";
-  if (id.includes("sales") || id.includes("seller")) return "chart";
-  if (id.includes("design")) return "palette";
-  return "package";
+/** Known cards are identified by the catalog. New products can use their published icon metadata. */
+export function resolveAppStoreProductIconId(
+  product: Pick<CatalogProduct, "id" | "titleKey" | "iconId">,
+): string {
+  return (product.titleKey && productIcons[product.titleKey]) || product.iconId || "product.generic";
 }

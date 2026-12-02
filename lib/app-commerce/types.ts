@@ -20,6 +20,8 @@ export type PublishedCommercePrice = {
   /** Stripe Price ID — server-only; never trust from browser. */
   stripePriceId: string;
   trialDays: number;
+  variantKey?: string;
+  tax?: "inclusive" | "exclusive";
   publicationStatus: "published";
   locales: Partial<Record<CommerceLocaleCode, { title?: string; description?: string }>>;
 };

@@ -72,6 +72,10 @@
           "3": {
             "href": "/app/settings/business-dna",
             "label": "Business DNA"
+          },
+          "4": {
+            "href": "/app/website-kompis/faq",
+            "label": "Ofte stillede spørgsmål om Website Kompis"
           }
         }
       },
@@ -193,7 +197,17 @@
         "disabled": "🔒 Notifikationslyd er slået fra.",
         "quietHours": "⏳ Stilletid er aktiv."
       },
-      "manageFromDrawer": "Administrer notifikationsindstillinger"
+      "manageFromDrawer": "Administrer notifikationsindstillinger",
+      "activeOrganization": "Aktiv organisation: {name}",
+      "contextGate": {
+        "organizationMissing": "Organisationskonteksten mangler. Åbn dit arbejdsområde i appen, før du ændrer notifikationsindstillingerne.",
+        "pageLoadError": "Notifikationsindstillingerne for arbejdsområdet kunne ikke indlæses. Prøv igen om lidt.",
+        "accessDenied": "Notifikationsindstillingerne er ikke tilgængelige for denne konto.",
+        "subscriptionRequired": "Der kræves et aktivt abonnement for at indlæse notifikationsindstillingerne.",
+        "permissionMissing": "Du har ikke tilladelse til at se notifikationsindstillingerne for dette arbejdsområde.",
+        "entitlementLocked": "Notifikationsindstillinger kræver, at arbejdsområdet har adgang til det relevante modul.",
+        "retry": "Prøv igen"
+      }
     },
     "accountNotifications": {
       "sectionTitle": "Seneste notifikationer",
@@ -519,7 +533,40 @@
     },
     "saveError": "Kunne ikke gemme præferencer. Prøv igen.",
     "loadFailed": "Kunne ikke indlæse præferencer. Prøv igen.",
-    "homeBreadcrumb": "Arbejdsområde"
+    "homeBreadcrumb": "Arbejdsområde",
+    "notificationInbox": {
+      "activeOrganization": "Aktiv organisation: {name}",
+      "contextGate": {
+        "organizationMissing": "Organisationskonteksten mangler. Åbn dit arbejdsområde i appen, før du ser notifikationer.",
+        "pageLoadError": "Notifikationerne for arbejdsområdet kunne ikke indlæses. Prøv igen om lidt.",
+        "accessDenied": "Notifikationer er ikke tilgængelige for denne konto.",
+        "subscriptionRequired": "Der kræves et aktivt abonnement for at indlæse notifikationer.",
+        "permissionMissing": "Du har ikke tilladelse til at se notifikationer for dette arbejdsområde.",
+        "entitlementLocked": "Notifikationer kræver, at arbejdsområdet har adgang til det relevante modul.",
+        "retry": "Prøv igen"
+      },
+      "filters": {
+        "unread": "Ulæste",
+        "all": "Alle",
+        "archived": "Arkiverede"
+      },
+      "emptyTitle": "Ingen notifikationer lige nu",
+      "emptyDescription": "Når Aipify har driftsopdateringer, Companion-svar eller noget, der kræver din opmærksomhed, vises det her.",
+      "readStatusRead": "Læst",
+      "readStatusUnread": "Ulæst",
+      "readStatusArchived": "Arkiveret",
+      "markAsRead": "Markér som læst",
+      "archive": "Arkivér",
+      "markAllAsRead": "Markér alle som læst",
+      "archiveAllRead": "Arkivér alle læste",
+      "archiveAllReadConfirm": "Vil du arkivere alle læste notifikationer? De vil stadig være tilgængelige under Arkiverede.",
+      "openAction": "Åbn",
+      "categoryLabel": "Kategori",
+      "loadMore": "Vis flere",
+      "loadingMore": "Indlæser flere…",
+      "actionError": "Notifikationerne kunne ikke opdateres. Prøv igen.",
+      "manageSettingsLink": "Administrer notifikationsindstillinger"
+    }
   },
   "governance": {
     "center": {

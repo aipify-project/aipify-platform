@@ -1,3 +1,6 @@
+import { AipifyIconTile } from "@/components/ui/aipify-icon";
+import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
+import { ProductStoreDetails } from "@/components/app/catalog/ProductStoreDetails";
 import { CustomerProductCatalog } from "@/components/app/catalog/CustomerProductCatalog";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
@@ -6,6 +9,11 @@ import {
   formatHubContextLine,
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
+import { applyApprovedStorePresentation } from "@/lib/app-portal/customer-catalog/approved-presentation";
+import { catalogHref, getStoreProductTab } from "@/lib/app-portal/customer-catalog/presentation";
+import { resolveCatalogProductTitle } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
+import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
+import type { AppSoftwareCatalogLoad } from "@/lib/product-catalog/load-app-software-catalog";
 import { buildCustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
 import {
   buildCustomerCatalog,
@@ -29,17 +37,19 @@ export const revalidate = 0;
 
 type ExplorePageProps = {
   searchParams: Promise<{
-    category?: string;
-    interval?: string;
-    features?: string;
+    category?: string | string[];
+    interval?: string | string[];
+    features?: string | string[];
+    tab?: string | string[];
     /** Alias for features — focuses Design Pack / other catalog product info. */
-    product?: string;
+    product?: string | string[];
   }>;
 };
 
 export default async function ExploreProductsPage({ searchParams }: ExplorePageProps) {
   const params = await searchParams;
-  const focusedProductId = params.features ?? params.product ?? null;
+  const focus = params.product ?? params.features;
+  const focusedProductId = typeof focus === "string" && /^[a-z0-9_-]{1,64}$/i.test(focus) ? focus : null;
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "customerCatalog"]);
   const t = createTranslator(dict);
@@ -53,9 +63,16 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
   let billing: unknown = null;
   let billingUnavailable = false;
   let commerceCheckoutEnabled = false;
+  let storefront: AppSoftwareCatalogLoad | null = null;
   try {
     const supabase = await createClient();
-    billing = await getCustomerBillingCenter(supabase);
+    const [billingResult, storeResult] = await Promise.allSettled([
+      getCustomerBillingCenter(supabase),
+      loadAppSoftwareCatalog(locale, { supabase, productReads }),
+    ]);
+    billing = billingResult.status === "fulfilled" ? billingResult.value : null;
+    billingUnavailable = billingResult.status === "rejected";
+    storefront = storeResult.status === "fulfilled" ? storeResult.value : null;
     const commerceCatalog = await loadAppCommerceCatalog({ supabase, billing });
     commerceCheckoutEnabled = isAppCommerceCheckoutEnabled() && commerceCatalog.checkoutEnabled;
     if (commerceCatalog.products.length > 0) {
@@ -75,15 +92,17 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
     billingUnavailable,
     commerceCheckoutEnabled,
   });
-  const activeCategory = catalog.categories.some((category) => category.id === params.category)
-    ? params.category ?? "all"
-    : "all";
+  if (storefront?.coreChannelApplied) {
+    catalog.products = catalog.products.map((product) => applyApprovedStorePresentation(product, storefront.products, locale));
+  }
+  const activeCategory = catalog.categories.find((category) => category.id === params.category)?.id ?? "all";
   const products = selectCatalogProducts(catalog, activeCategory);
+  const focusedProduct = catalog.products.find((product) => product.id === focusedProductId);
+  const title = focusedProduct ? resolveCatalogProductTitle(focusedProduct, labels) : labels.title;
+  const tab = getStoreProductTab(params.tab);
   const showIntervalToggle = catalogHasBothIntervals(products);
-  const interval: CatalogInterval | null = showIntervalToggle
-    ? params.interval === "year"
-      ? "year"
-      : "month"
+  const interval: CatalogInterval | null = (showIntervalToggle || focusedProduct)
+    ? params.interval === "year" ? "year" : params.interval === "month" || showIntervalToggle ? "month" : null
     : null;
 
   return (
@@ -91,15 +110,20 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
       breadcrumbLabel={common.breadcrumb}
       breadcrumb={[
         { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
-        { label: labels.title },
+        { label: labels.title, ...(focusedProduct ? { href: catalogHref({ category: activeCategory, interval }) } : {}) },
+        ...(focusedProduct ? [{ label: title }] : []),
       ]}
       eyebrow={labels.eyebrow}
-      title={labels.title}
-      description={labels.description}
+      title={title}
+      titleIcon={focusedProduct ? undefined : <AipifyIconTile icon={AIPIFY_PRODUCT_ICONS["product.store"]} size={24} />}
+      description={focusedProduct ? "" : labels.description}
       contextLabel={formatHubContextLine(common, ctx)}
     >
       <div className={AppLayoutClasses.pageWidth}>
-        <CustomerProductCatalog
+        {focusedProduct ? (
+          <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
+            tab={tab} labels={labels} locale={locale} />
+        ) : <CustomerProductCatalog
           labels={labels}
           locale={locale}
           categories={catalog.categories}
@@ -107,9 +131,8 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
           activeCategory={activeCategory}
           interval={interval}
           showIntervalToggle={showIntervalToggle}
-          expandedProductId={focusedProductId}
           billingUnavailable={catalog.billingUnavailable}
-        />
+        />}
       </div>
     </AppHubShell>
   );

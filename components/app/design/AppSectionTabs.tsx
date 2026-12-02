@@ -18,6 +18,7 @@ type AppSectionTabsProps = {
   activeKey: string;
   ariaLabel: string;
   size?: AppSectionTabSize;
+  appearance?: "solid" | "outline";
 };
 
 const TAB_SIZE_CLASSES: Record<
@@ -41,13 +42,15 @@ export function AppSectionTabs({
   activeKey,
   ariaLabel,
   size = "default",
+  appearance = "solid",
 }: AppSectionTabsProps) {
   const sizing = TAB_SIZE_CLASSES[size];
+  const outlined = appearance === "outline";
 
   return (
     <nav aria-label={ariaLabel} className="-mx-1 overflow-x-auto px-1 pb-1">
       <ul
-        className={`flex min-w-max flex-nowrap border border-aipify-border bg-aipify-surface-muted ${sizing.list}`}
+        className={outlined ? "flex flex-wrap gap-2" : `flex min-w-max flex-nowrap border border-aipify-border bg-aipify-surface-muted ${sizing.list}`}
       >
         {items.map((item) => {
           const active = item.key === activeKey;
@@ -57,13 +60,15 @@ export function AppSectionTabs({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`inline-flex items-center rounded-lg font-medium whitespace-nowrap transition-colors ${sizing.link} ${AppPremiumShell.focusRing} ${
-                  active
-                    ? "bg-aipify-companion font-semibold text-white shadow-sm"
-                    : "text-aipify-text/80 hover:bg-aipify-surface hover:text-aipify-text focus-visible:bg-aipify-surface focus-visible:text-aipify-text"
+                  outlined
+                    ? `min-h-11 border ${active ? "border-emerald-700 bg-emerald-50 text-emerald-900 font-semibold" : "border-aipify-border bg-aipify-surface text-aipify-text"}`
+                    : active
+                      ? "bg-aipify-companion font-semibold text-white shadow-sm"
+                      : "text-aipify-text/80 hover:bg-aipify-surface hover:text-aipify-text focus-visible:bg-aipify-surface focus-visible:text-aipify-text"
                 }`}
               >
                 <span
-                  className={`shrink-0 ${active ? "text-white" : "text-aipify-companion"} ${sizing.icon}`}
+                  className={`shrink-0 ${active && !outlined ? "text-white" : "text-aipify-companion"} ${sizing.icon}`}
                   aria-hidden="true"
                 >
                   {item.icon}

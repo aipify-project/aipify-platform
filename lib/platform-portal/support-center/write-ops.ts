@@ -13,6 +13,9 @@ import {
   isSupportSendPublicReplyApplied,
   SUPPORT_SEND_PUBLIC_REPLY_RPC,
 } from "./send-public-reply-contract";
+import { SUPPORT_STATUS_TRANSITIONS } from "./types";
+
+export { SUPPORT_STATUS_TRANSITIONS } from "./types";
 
 export {
   SUPPORT_SEND_PUBLIC_REPLY_RPC,
@@ -81,35 +84,6 @@ export function getSupportWriteGateState() {
     emailSendConfigured: SUPPORT_EMAIL_SEND_CONFIGURED,
   };
 }
-
-/** Allowed status transitions for Platform agents (aligned with Core check). */
-export const SUPPORT_STATUS_TRANSITIONS: Record<string, readonly string[]> = {
-  new: ["open", "in_progress", "in_review", "closed"],
-  open: [
-    "in_progress",
-    "in_review",
-    "waiting_for_customer",
-    "waiting_for_aipify",
-    "waiting_internal",
-    "resolved",
-    "closed",
-  ],
-  in_progress: [
-    "waiting_for_customer",
-    "waiting_for_aipify",
-    "waiting_internal",
-    "resolved",
-    "closed",
-  ],
-  in_review: ["in_progress", "waiting_for_customer", "resolved", "closed"],
-  waiting_for_customer: ["in_progress", "waiting_for_aipify", "resolved", "closed"],
-  waiting_for_aipify: ["in_progress", "waiting_for_customer", "resolved", "closed"],
-  waiting_internal: ["in_progress", "resolved", "closed"],
-  resolved: ["closed", "reopened"],
-  closed: ["reopened"],
-  reopened: ["in_progress", "waiting_for_customer", "resolved", "closed"],
-  archived: [],
-};
 
 export function canTransitionSupportStatus(
   from: string,

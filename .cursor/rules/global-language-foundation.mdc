@@ -37,3 +37,5 @@ Every new module, Business Pack, Industry Pack, Knowledge Center section, FAQ se
 ## Scope
 
 Mandatory before shipping any new customer-facing or operator-facing surface.
+
+The [APP localization release policy](../../docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md) tracks existing APP debt. Releases require zero new missing translations and complete localization of the affected surfaces. Record the strict global result separately.

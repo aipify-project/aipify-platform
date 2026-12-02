@@ -6,6 +6,7 @@
 
 export const STORE_CATEGORY_ORDER = [
   "all",
+  "mine",
   "kompis",
   "sales_growth",
   "voice",
@@ -17,13 +18,14 @@ export type StoreCategoryId = (typeof STORE_CATEGORY_ORDER)[number];
 
 export type StoreCategoryLabelKey =
   | "all"
+  | "mine"
   | "kompis"
   | "salesGrowth"
   | "voice"
   | "addons"
   | null;
 
-const CATEGORY_ALIASES: Record<string, Exclude<StoreCategoryId, "all">> = {
+const CATEGORY_ALIASES: Record<string, Exclude<StoreCategoryId, "all" | "mine">> = {
   kompis: "kompis",
   buddy: "kompis",
   sales_growth: "sales_growth",
@@ -42,7 +44,7 @@ const CATEGORY_ALIASES: Record<string, Exclude<StoreCategoryId, "all">> = {
   other: "other",
 };
 
-const PRODUCT_KEY_CATEGORY: Record<string, Exclude<StoreCategoryId, "all">> = {
+const PRODUCT_KEY_CATEGORY: Record<string, Exclude<StoreCategoryId, "all" | "mine">> = {
   website_kompis: "kompis",
   kompis_web: "kompis",
   "kompis-web": "kompis",
@@ -62,7 +64,7 @@ export function resolveStoreCategoryId(input: {
 }): string {
   if (typeof input.category === "string") {
     const open = input.category.trim().toLowerCase();
-    if (/^[a-z0-9_-]{1,40}$/.test(open) && open !== "all") {
+    if (/^[a-z0-9_-]{1,40}$/.test(open) && open !== "all" && open !== "mine") {
       return CATEGORY_ALIASES[open] ?? open;
     }
   }
@@ -73,6 +75,7 @@ export function resolveStoreCategoryId(input: {
 
 export function storeCategoryLabelKey(id: string): StoreCategoryLabelKey {
   if (id === "all") return "all";
+  if (id === "mine") return "mine";
   if (id === "kompis") return "kompis";
   if (id === "sales_growth") return "salesGrowth";
   if (id === "voice") return "voice";

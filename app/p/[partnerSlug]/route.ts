@@ -11,9 +11,9 @@ const COOKIE_MAX_AGE = 60 * 60 * 24 * 90; // 90 days
 
 export async function GET(
   request: Request,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ partnerSlug: string }> }
 ) {
-  const { slug } = await context.params;
+  const { partnerSlug: slug } = await context.params;
   const url = new URL(request.url);
   const to = url.searchParams.get("to");
   const pack = url.searchParams.get("pack");

@@ -27,10 +27,14 @@ export type AppSoftwareCatalogLoad = {
 
 export async function loadAppSoftwareCatalog(
   locale: ProductCatalogLocaleCode,
+  existing?: {
+    productReads: Awaited<ReturnType<typeof loadSubscriptionProductReads>>;
+    supabase: Awaited<ReturnType<typeof createClient>>;
+  },
 ): Promise<AppSoftwareCatalogLoad> {
   const [productReads, supabase] = await Promise.all([
-    loadSubscriptionProductReads(),
-    createClient(),
+    existing?.productReads ?? loadSubscriptionProductReads(),
+    existing?.supabase ?? createClient(),
   ]);
   const access = productReads.access;
   const webActive = access.webKind === "known_plan" && Boolean(access.webPlan);

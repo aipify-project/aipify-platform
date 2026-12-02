@@ -1,0 +1,98 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { buildAppCommerceCatalog, toBillingCatalogPayload } from "@/lib/app-commerce/published-catalog";
+import { buildCustomerCatalog, selectCatalogProducts, type CatalogProduct } from "./model";
+import { catalogHref, formatCatalogPrice, getStoreProductTab } from "./presentation";
+import { resolveAppStoreHeroSrc } from "./brand-assets";
+import { buildCustomerCatalogLabels } from "./labels";
+import { LOCALES } from "@/lib/i18n/config";
+import { createTranslator } from "@/lib/i18n/translate";
+import { applyApprovedStorePresentation } from "./approved-presentation";
+import type { UnifiedCatalogProduct } from "@/lib/product-catalog/types";
+
+const access = {
+  webKind: "known_plan",
+  webPlan: "free",
+  bedrift: "unknown",
+  salesPartnerCommercial: "not_licensed",
+} as const;
+
+test("every unambiguous published offer survives the commerce bridge", () => {
+  const base = { amount: 299.5, currency: "NOK", interval: "month", vat_label: "exclusive" };
+  const catalog = buildAppCommerceCatalog({
+    coreCatalog: { products: [{
+      product_key: "sales_partner", published: true, prices: [
+        { ...base, offer_id: "test-starter", variant_key: "starter", price_status: "published" },
+        { ...base, offer_id: "test-business", variant_key: "business", price_status: "published" },
+        { ...base, offer_id: "draft", variant_key: "draft", price_status: "draft" },
+        { ...base, offer_id: "unverified", variant_key: "unverified" },
+      ],
+    }] },
+  });
+  const view = buildCustomerCatalog({ access, billing: toBillingCatalogPayload(catalog), billingUnavailable: false });
+  const sales = view.products.find((row) => row.id === "sales_partner")!;
+  assert.deepEqual(sales.prices.map((price) => [price.offerId, price.variantKey, price.tax]), [
+    ["test-starter", "starter", "exclusive"],
+    ["test-business", "business", "exclusive"],
+  ]);
+  assert.equal(sales.checkoutEnabled, false);
+  assert.deepEqual(selectCatalogProducts(view, "mine").map((product) => product.id), ["website_kompis"]);
+});
+
+test("approved presentation joins only explicit offer variants and never passes editorial amounts", () => {
+  const product: CatalogProduct = {
+    id: "sales_partner",
+    categoryId: "sales_growth",
+    titleKey: "salesPartner",
+    title: null,
+    descriptionKey: "salesPartner",
+    description: null,
+    imagePath: null,
+    state: "not_licensed",
+    lifetime: false,
+    features: [],
+    dependsOnProductKeys: [],
+    openHref: null,
+    checkoutEnabled: false,
+    prices: [{ amount: 299.5, currency: "NOK", interval: "month", variantKey: "business", offerId: "fixture-offer" }],
+  };
+  const canonical = {
+    productKey: "sales_partner_commercial",
+    app: { source: "core", visibleInStore: true },
+    variants: [
+      { variantKey: "starter", active: true, customerLabel: "Starter", quotaValue: null, monthlyPrice: { amountMajor: 999 } },
+      { variantKey: "business", active: true, customerLabel: "Business", quotaValue: null, monthlyPrice: { amountMajor: 999 } },
+    ],
+  } as UnifiedCatalogProduct;
+  const result = applyApprovedStorePresentation(product, [canonical], "no");
+  assert.deepEqual(result.plans?.map((plan) => [plan.id, plan.prices.map((price) => price.amount)]), [
+    ["starter", []], ["business", [299.5]],
+  ]);
+  assert.ok(!JSON.stringify(result.plans).includes("fixture-offer"));
+  assert.equal(applyApprovedStorePresentation(product, [{ ...canonical, app: { ...canonical.app, source: "registry_fallback" } }], "no"), product);
+});
+
+test("detail routes, media and currency keep predictable boundaries", () => {
+  assert.equal(catalogHref({ category: "mine", product: "design_pack", tab: "pricing" }),
+    "/app/explore?category=mine&product=design_pack&tab=pricing");
+  assert.equal(getStoreProductTab(["pricing"]), "overview");
+  assert.equal(getStoreProductTab("faq"), "faq");
+  assert.equal(resolveAppStoreHeroSrc({ productId: "design_pack", imagePath: null }), null);
+  assert.equal(resolveAppStoreHeroSrc({ productId: "constructor", imagePath: "/brand/../private.png" }), null);
+  assert.match(formatCatalogPrice(299.5, "NOK", "no") ?? "", /299,50/);
+  assert.equal(formatCatalogPrice(-5, "NOK", "no"), null);
+});
+
+test("Product Store labels exist in all active locales", () => {
+  for (const locale of LOCALES) {
+    const dictionary = JSON.parse(readFileSync(`locales/${locale}/customer-app/customerCatalog.json`, "utf8"));
+    const t = createTranslator({ customerApp: dictionary });
+    const labels = buildCustomerCatalogLabels(t);
+    for (const key of ["mine", "faq", "capacityUsed", "quotaTotal", "quotaMonthly", "backToStore",
+      "currentPlan", "taxInclusive", "contactSupport", "retry"] as const) {
+      assert.ok(dictionary.customerCatalog[key]?.trim(), `${locale}/${key}`);
+      assert.equal(labels[key], dictionary.customerCatalog[key], `${locale}/${key}`);
+    }
+  }
+});

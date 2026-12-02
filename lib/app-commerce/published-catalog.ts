@@ -59,6 +59,9 @@ function publishedPriceFromRow(
   const trialDays =
     typeof trialRaw === "number" && Number.isInteger(trialRaw) && trialRaw >= 0 ? trialRaw : 0;
 
+  const variantKey = typeof row.variant_key === "string" && /^[a-z0-9_-]{1,96}$/i.test(row.variant_key)
+    ? row.variant_key : undefined;
+  const tax = row.vat_label === "inclusive" || row.vat_label === "exclusive" ? row.vat_label : undefined;
   return {
     offerId,
     productKey,
@@ -68,6 +71,8 @@ function publishedPriceFromRow(
     market,
     stripePriceId,
     trialDays,
+    ...(variantKey ? { variantKey } : {}),
+    ...(tax ? { tax } : {}),
     publicationStatus: "published",
     locales: {},
   };
@@ -106,7 +111,12 @@ function parseProductRow(row: Record<string, unknown>): PublishedCommerceProduct
     row.publication_status === "published";
   if (!published) return null;
 
-  const prices: PublishedCommercePrice[] = [];
+  const prices = Array.isArray(row.prices) ? row.prices.flatMap((value): PublishedCommercePrice[] => {
+    const item = asRecord(value);
+    if (!item || (item.price_status ?? item.publication_status ?? item.status) !== "published") return [];
+    const price = publishedPriceFromRow(item, productKey);
+    return price ? [price] : [];
+  }) : [];
   const direct = publishedPriceFromRow(row, productKey);
   if (direct) prices.push(direct);
   const monthly = asRecord(row.monthly);
@@ -244,30 +254,15 @@ export function toBillingCatalogPayload(catalog: AppCommerceCatalog): Record<str
       published: true,
       publication_status: "published",
       purchasable: product.purchasable,
-      monthly: product.prices
-        .filter((price) => price.interval === "month")
-        .map((price) => ({
-          offer_id: price.offerId,
-          amount: price.amount,
-          currency: price.currency,
-          interval: "month",
-          market: price.market,
-          stripe_price_id: price.stripePriceId,
-          trial_days: price.trialDays,
-          price_status: "published",
-        }))[0],
-      annual: product.prices
-        .filter((price) => price.interval === "year")
-        .map((price) => ({
-          offer_id: price.offerId,
-          amount: price.amount,
-          currency: price.currency,
-          interval: "year",
-          market: price.market,
-          stripe_price_id: price.stripePriceId,
-          trial_days: price.trialDays,
-          price_status: "published",
-        }))[0],
+      prices: product.prices.map((price) => ({
+        offer_id: price.offerId,
+        variant_key: price.variantKey,
+        amount: price.amount,
+        currency: price.currency,
+        interval: price.interval,
+        vat_label: price.tax,
+        price_status: "published",
+      })),
     })),
   };
 }

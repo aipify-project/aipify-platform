@@ -166,6 +166,7 @@ export default async function KompisDesignStudioPage({ searchParams }: PageProps
         <KompisDesignStudioPanel
           entitled={entitled}
           purchaseCtaAllowed={DESIGN_PACK_PRODUCT.purchaseCtaAllowed}
+          designPackHref={DESIGN_PACK_PRODUCT.learnMoreHref}
           writerLive={gate.writerLive && appearanceRead.kind === "available"}
           initialWelcome={preview.welcomeMessage}
           initialAccentToken={preview.accentToken}

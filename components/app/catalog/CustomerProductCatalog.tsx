@@ -1,15 +1,13 @@
-"use client";
-
-import { AppProductInfoModal } from "@/components/app/catalog/AppProductInfoModal";
-import { AppProductStoreCard } from "@/components/app/catalog/AppProductStoreCard";
-import { CatalogPurchaseModal } from "@/components/app/catalog/CatalogPurchaseModal";
-import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
+import Link from "next/link";
+import { AppProductStoreCard } from "./AppProductStoreCard";
+import { AipifyIcon } from "@/components/ui/aipify-icon";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/labels";
-import type {
-  CatalogCategory,
-  CatalogInterval,
-  CatalogProduct,
+import {
+  CUSTOMER_CATALOG_ROUTE,
+  type CatalogCategory, type CatalogInterval, type CatalogProduct,
 } from "@/lib/app-portal/customer-catalog/model";
+import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
 import {
   resolveCatalogProductBenefits,
   resolveCatalogProductDescription,
@@ -17,8 +15,8 @@ import {
   resolveDependencyProductLabel,
 } from "@/lib/app-portal/customer-catalog/resolve-product-copy";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
-import Link from "next/link";
-import { useMemo, useState } from "react";
+import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
+import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 
 export {
   resolveCatalogProductBenefits,
@@ -27,7 +25,7 @@ export {
   resolveDependencyProductLabel,
 };
 
-type CustomerProductCatalogProps = {
+type Props = {
   labels: CustomerCatalogLabels;
   locale: string;
   categories: CatalogCategory[];
@@ -35,197 +33,91 @@ type CustomerProductCatalogProps = {
   activeCategory: string;
   interval: CatalogInterval | null;
   showIntervalToggle: boolean;
-  expandedProductId: string | null;
   billingUnavailable: boolean;
 };
 
-function catalogHref(input: {
-  category: string;
-  interval: CatalogInterval | null;
-  expanded: string | null;
-}): string {
-  const params = new URLSearchParams();
-  if (input.category && input.category !== "all") params.set("category", input.category);
-  if (input.interval) params.set("interval", input.interval);
-  if (input.expanded) params.set("features", input.expanded);
-  const query = params.toString();
-  return query ? `${CUSTOMER_CATALOG_ROUTE}?${query}` : CUSTOMER_CATALOG_ROUTE;
-}
+const categoryIcons = {
+  all: AIPIFY_PRODUCT_ICONS["product.store"],
+  mine: AIPIFY_PRODUCT_ICONS["product.license"],
+  kompis: AIPIFY_APP_ICONS["comm.messages"],
+  sales_growth: AIPIFY_APP_ICONS["sales.revenue"],
+  addons: AIPIFY_PRODUCT_ICONS["product.modules"],
+} as const;
 
 function categoryLabel(category: CatalogCategory, labels: CustomerCatalogLabels): string {
-  if (category.labelKey === "all") return labels.all;
-  if (category.labelKey === "kompis") return labels.kompis;
-  if (category.labelKey === "salesGrowth") return labels.salesGrowth;
-  if (category.labelKey === "voice") return labels.voice;
-  if (category.labelKey === "addons") return labels.addons;
-  return category.label ?? labels.otherCategory;
+  return category.labelKey ? labels[category.labelKey] : category.label ?? labels.otherCategory;
 }
 
+const controlClass = `inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-medium ${AppPremiumShell.focusRing}`;
+const selected = "border-emerald-700 bg-emerald-50 text-emerald-900";
+const unselected = "border-[var(--app-border)] bg-[var(--app-card)] text-[var(--app-text)]";
+
 export function CustomerProductCatalog({
-  labels,
-  locale,
-  categories,
-  products,
-  activeCategory,
-  interval,
-  showIntervalToggle,
-  expandedProductId,
-  billingUnavailable,
-}: CustomerProductCatalogProps) {
-  const [purchaseProductId, setPurchaseProductId] = useState<string | null>(null);
-  const [infoProductId, setInfoProductId] = useState<string | null>(
-    expandedProductId && products.some((p) => p.id === expandedProductId)
-      ? expandedProductId
-      : null,
-  );
-
-  const purchaseProduct = useMemo(
-    () => products.find((product) => product.id === purchaseProductId) ?? null,
-    [products, purchaseProductId],
-  );
-  const infoProduct = useMemo(
-    () => products.find((product) => product.id === infoProductId) ?? null,
-    [products, infoProductId],
-  );
-
+  labels, locale, categories, products, activeCategory, interval, showIntervalToggle, billingUnavailable,
+}: Props) {
   return (
-    <div className="space-y-5">
+    <div className="min-w-0 space-y-6">
       {billingUnavailable ? (
-        <p className="rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-4 py-3 text-sm text-[var(--app-text)]">
-          {labels.billingUnavailable}
-        </p>
+        <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] p-4">
+          <AipifyStatusBadge status="status.unknown" label={labels.billingUnavailable} />
+          <form action={CUSTOMER_CATALOG_ROUTE} method="get">
+            {activeCategory !== "all" ? <input type="hidden" name="category" value={activeCategory} /> : null}
+            {interval ? <input type="hidden" name="interval" value={interval} /> : null}
+            <button type="submit" className={`${controlClass} ${unselected}`}>
+            <AipifyIcon icon={AIPIFY_APP_ICONS["action.retry"]} size={16} /> {labels.retry}
+            </button>
+          </form>
+        </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
         <nav aria-label={labels.categoriesLabel} className="min-w-0">
-          <ul className="flex gap-1 overflow-x-auto pb-1">
-            {categories.map((category) => {
-              const active = category.id === activeCategory;
-              return (
-                <li key={category.id} className="shrink-0">
-                  <Link
-                    href={catalogHref({ category: category.id, interval, expanded: null })}
-                    aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium ${AppPremiumShell.focusRing} ${
-                      active
-                        ? "bg-[var(--app-primary)] text-white shadow-sm"
-                        : "bg-[var(--app-soft-surface)] text-[var(--app-text-muted)] hover:bg-[var(--app-primary-soft)] hover:text-[var(--app-primary)]"
-                    }`}
-                  >
-                    {categoryLabel(category, labels)}
-                    <span className={`text-xs ${active ? "text-white/80" : "opacity-70"}`}>
-                      {category.count}
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <li key={category.id}>
+                <Link href={catalogHref({ category: category.id, interval })}
+                  aria-current={category.id === activeCategory ? "page" : undefined}
+                  className={`${controlClass} ${category.id === activeCategory ? selected : unselected}`}>
+                  <AipifyIcon icon={Object.hasOwn(categoryIcons, category.id) ? categoryIcons[category.id as keyof typeof categoryIcons] : AIPIFY_PRODUCT_ICONS["product.generic"]} size={16} />
+                  {categoryLabel(category, labels)}
+                  {!billingUnavailable ? <span className="text-xs tabular-nums">{category.count}</span> : null}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
-
         {showIntervalToggle && interval ? (
-          <div
-            className="inline-flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-card)] p-1"
-            role="group"
-            aria-label={labels.intervalLabel}
-          >
+          <div className="flex flex-wrap gap-2" role="group" aria-label={labels.intervalLabel}>
             {(["month", "year"] as const).map((value) => (
-              <Link
-                key={value}
-                href={catalogHref({
-                  category: activeCategory,
-                  interval: value,
-                  expanded: infoProductId,
-                })}
+              <Link key={value} href={catalogHref({ category: activeCategory, interval: value })}
                 aria-current={interval === value ? "page" : undefined}
-                className={`inline-flex min-h-9 items-center rounded-[calc(var(--app-radius-md)-2px)] px-3.5 text-sm font-medium ${AppPremiumShell.focusRing} ${
-                  interval === value
-                    ? "bg-[var(--app-primary)] text-white"
-                    : "text-[var(--app-text-muted)] hover:text-[var(--app-text)]"
-                }`}
-              >
+                className={`${controlClass} ${interval === value ? selected : unselected}`}>
                 {value === "month" ? labels.monthly : labels.yearly}
               </Link>
             ))}
           </div>
         ) : null}
       </div>
-
-      {products.length === 0 ? (
-        <div className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-soft-surface)] px-5 py-6">
-          <p className="text-sm text-[var(--app-text)]">{labels.emptyTitle}</p>
-          <p className="mt-1 text-sm text-[var(--app-text-muted)]">{labels.emptyDescription}</p>
+      {products.length ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+          data-product-store-grid="global-v1">
+          {products.map((product) => (
+            <AppProductStoreCard key={product.id} product={product}
+              title={resolveCatalogProductTitle(product, labels)}
+              description={resolveCatalogProductDescription(product, labels, locale)}
+              benefits={resolveCatalogProductBenefits(product, labels, locale)}
+              labels={labels} locale={locale} interval={interval}
+              detailsHref={catalogHref({ category: activeCategory, interval, product: product.id })}
+              pricingHref={catalogHref({ category: activeCategory, interval, product: product.id, tab: "pricing" })}
+            />
+          ))}
         </div>
       ) : (
-        <div
-          className="grid auto-rows-fr grid-cols-1 gap-4 min-[600px]:grid-cols-2 min-[900px]:grid-cols-3 min-[1200px]:grid-cols-4"
-          data-product-store-grid="global-v1"
-        >
-          {products.map((product) => {
-            const title = resolveCatalogProductTitle(product, labels);
-            const description = resolveCatalogProductDescription(product, labels, locale);
-            const benefits = resolveCatalogProductBenefits(product, labels, locale);
-            return (
-              <AppProductStoreCard
-                key={product.id}
-                product={product}
-                title={title}
-                description={description}
-                benefits={benefits}
-                labels={labels}
-                locale={locale}
-                interval={interval}
-                onStartPurchase={() => setPurchaseProductId(product.id)}
-                onOpenInfo={() => setInfoProductId(product.id)}
-              />
-            );
-          })}
+        <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-soft-surface)] p-5" role="status">
+          <p className="text-sm font-semibold">{billingUnavailable ? labels.billingUnavailable : labels.emptyTitle}</p>
+          {billingUnavailable ? null : <p className="mt-1 text-sm text-[var(--app-text-muted)]">{labels.emptyDescription}</p>}
         </div>
       )}
-
-      {infoProduct ? (
-        <AppProductInfoModal
-          open
-          onClose={() => setInfoProductId(null)}
-          product={infoProduct}
-          title={resolveCatalogProductTitle(infoProduct, labels)}
-          description={resolveCatalogProductDescription(infoProduct, labels, locale)}
-          benefits={resolveCatalogProductBenefits(infoProduct, labels, locale)}
-          labels={{
-            productInfo: labels.productInfo,
-            closePurchase: labels.closePurchase,
-            includedHeading: labels.includedHeading,
-            manageProduct: labels.manageProduct,
-            openProduct: labels.openProduct,
-            startPurchase: labels.startPurchase,
-            purchaseClosed: labels.purchaseClosed,
-            pricingHeading: labels.pricingHeading,
-            selectPlan: labels.selectPlan,
-            taxExclusive: labels.taxExclusive,
-            requiresProduct: labels.requiresProduct,
-            stateLifetime: labels.stateLifetime,
-            perMonth: labels.perMonth,
-            perYear: labels.perYear,
-            oneTime: labels.oneTime,
-          }}
-          locale={locale}
-          dependencyLabel={(key) => resolveDependencyProductLabel(key, labels)}
-          onBuy={() => setPurchaseProductId(infoProduct.id)}
-        />
-      ) : null}
-
-      {purchaseProduct ? (
-        <CatalogPurchaseModal
-          open
-          onClose={() => setPurchaseProductId(null)}
-          product={purchaseProduct}
-          title={resolveCatalogProductTitle(purchaseProduct, labels)}
-          description={resolveCatalogProductDescription(purchaseProduct, labels, locale)}
-          labels={labels}
-          locale={locale}
-          initialInterval={interval}
-        />
-      ) : null}
     </div>
   );
 }

@@ -37,15 +37,14 @@ export function CatalogPurchaseButton({
               const payload = (await response.json().catch(() => ({}))) as {
                 checkoutUrl?: string;
                 blocked?: boolean;
-                message?: string;
                 error?: string;
               };
               if (!response.ok) {
-                setError(payload.message || errorLabel);
+                setError(errorLabel);
                 return;
               }
               if (payload.blocked) {
-                setError(payload.message || errorLabel);
+                setError(errorLabel);
                 return;
               }
               if (payload.checkoutUrl) {

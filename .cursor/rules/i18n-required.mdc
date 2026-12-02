@@ -53,3 +53,5 @@ Support AI · Install AI · Analytics AI · Commerce AI · Assistant Chat · Not
 ## Technical debt
 
 New text without i18n is technical debt and must be fixed before the feature is considered complete.
+
+The [APP localization release policy](../../docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md) tracks existing APP debt. Releases require zero new missing translations and complete localization of the affected surfaces. Record the strict global result separately.

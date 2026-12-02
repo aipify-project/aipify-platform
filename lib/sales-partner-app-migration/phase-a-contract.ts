@@ -208,7 +208,7 @@ export const SALES_PARTNER_APP_ROUTE_MATRIX: readonly SalesPartnerRouteRow[] = [
 
 /** Surfaces that must stay public / out of APP authenticated module. */
 export const SALES_PARTNER_PUBLIC_SURFACES = [
-  { path: "/p/[slug]", kind: "attribution" },
+  { path: "/p/[partnerSlug]", kind: "attribution" },
   { path: "/p/[partnerSlug]/[productSlug]", kind: "product_attribution" },
   { path: "/s/[code]", kind: "personal_sales_page" },
   { path: "/partners/academy/verify/[certificateId]", kind: "certificate_verify" },

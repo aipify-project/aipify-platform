@@ -19,6 +19,7 @@ type AppHubShellProps = {
   breadcrumb: AppHubBreadcrumbItem[];
   eyebrow: string;
   title: string;
+  titleIcon?: ReactNode;
   description: string;
   contextLabel?: string | null;
   status?: AppHubStatus | null;
@@ -55,6 +56,7 @@ export function AppHubShell({
   breadcrumb,
   eyebrow,
   title,
+  titleIcon,
   description,
   contextLabel,
   status,
@@ -98,6 +100,7 @@ export function AppHubShell({
           <AppPageHeader
             eyebrow={eyebrow}
             title={title}
+            titleIcon={titleIcon}
             description={[description, note].filter(Boolean).join(" ")}
             actions={
               primaryAction ? (

@@ -4,34 +4,40 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { listSupportChannelActivations } from "@/lib/platform-portal/support-center/channel-status";
+import { getSupportCenterGateState } from "@/lib/platform-portal/support-center/gates";
+import { listSupportReplyStarterTemplates } from "@/lib/platform-portal/support-center/reply-templates";
+import { isSupportSendPublicReplyApplied } from "@/lib/platform-portal/support-center/send-public-reply-contract";
 import {
   attachSupportSignatureToDraft,
-  computeSupportKpis,
   createDefaultSupportSignature,
-  filterTicketsForTab,
-  getSupportCenterGateState,
-  isSupportSendPublicReplyApplied,
-  listSupportChannelActivations,
-  listSupportReplyStarterTemplates,
-  normalizeSupportTimeline,
-  parseSupportCenterTab,
-  parseSupportTemplateOptionValue,
-  parseSupportTimelinePage,
   renderSupportSignatureText,
-  renderSupportTemplateBody,
+  type SupportSignatureDraft,
+} from "@/lib/platform-portal/support-center/signature";
+import {
   findActiveSupportTemplate,
-  resolveTicketDescription,
+  parseSupportTemplateOptionValue,
   supportTemplateOptionValue,
+} from "@/lib/platform-portal/support-center/template-locale-selection";
+import { renderSupportTemplateBody } from "@/lib/platform-portal/support-center/template-render";
+import type { EditableSupportTemplate } from "@/lib/platform-portal/support-center/template-store";
+import {
+  computeSupportKpis,
+  filterTicketsForTab,
+  normalizeSupportTimeline,
+  parseSupportTimelinePage,
+  resolveTicketDescription,
   ticketFromDetailItem,
   ticketReference,
-  type EditableSupportTemplate,
-  type SupportCenterTabId,
   type SupportKpiState,
-  type SupportSignatureDraft,
   type SupportTicketCounts,
   type SupportTimelineEntry,
   type SupportTimelinePageMeta,
-} from "@/lib/platform-portal/support-center";
+} from "@/lib/platform-portal/support-center/ticket-view";
+import {
+  parseSupportCenterTab,
+  type SupportCenterTabId,
+} from "@/lib/platform-portal/support-center/types";
 import type { PlatformSupportTicketsListItem } from "@/lib/platform-portal/support-tickets-read-adapter";
 import type { SupportCenterLabels } from "./support-center-labels";
 import SupportSignatureTab, { type StoredSignatureState } from "./SupportSignatureTab";
