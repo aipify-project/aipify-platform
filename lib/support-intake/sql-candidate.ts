@@ -24,6 +24,18 @@ export const SUPPORT_ALL_CHANNELS_INTAKE_RPCS = [
   "reply_partner_support_request",
 ] as const;
 
+/** Merchant → Aipify Support. Prepared only — not applied under V14. */
+export const SUPPORT_MERCHANT_INTAKE_SQL_PATH =
+  "docs/platform/sql-candidates/platform_support_intake_merchant_create_v1.sql" as const;
+
+export const SUPPORT_MERCHANT_INTAKE_SQL_SHA256 =
+  "b04823dd7e7c75369b37500e65bfa806a5e8c197c9e0cd2eee137b975ba2a5ed" as const;
+
+export const SUPPORT_MERCHANT_INTAKE_RPCS = [
+  "platform_support_intake_merchant_create",
+  "_psmiv1_require_merchant_membership",
+] as const;
+
 /** Legacy placeholder — not installable DDL. */
 export const SUPPORT_INTAKE_PLACEHOLDER_SQL_PATH =
   "docs/platform/sql-candidates/platform_support_center_intake_rpc_v1.sql" as const;

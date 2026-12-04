@@ -1025,6 +1025,21 @@
       "fixedExceedsOrder": "Fixed commission cannot exceed the sample order net.",
       "percentInvalid": "Percentage must be between 0 and 100.",
       "empty": "Enter commission values to see the example."
+    },
+    "helpContact": {
+      "title": "Contact Aipify Support",
+      "intro": "Open a Support case with Aipify for your merchant Sales Partner program. Company messages with your sellers stay in Messages.",
+      "blockedTitle": "Merchant Support intake is not activated yet",
+      "blockedBody": "Aipify Support for merchant Sales Partner is prepared and fail-closed until Core intake is authorized. Use Messages for seller and company communication inside your program.",
+      "messagesCta": "Open Messages",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners use a separate Support path and must not be mixed with merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Prepared · fail-closed",
+      "statusLive": "Live",
+      "programLabel": "Program",
+      "emailTransportLabel": "Email transport",
+      "emailTransportOff": "Off"
     }
   }
 }

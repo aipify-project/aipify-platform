@@ -522,6 +522,21 @@
       "fixedExceedsOrder": "Фіксована комісія не може перевищувати приклад замовлення нетто.",
       "percentInvalid": "Відсоток має бути від 0 до 100.",
       "empty": "Введіть значення комісії, щоб побачити приклад."
+    },
+    "helpContact": {
+      "title": "Зв’язок з Aipify Support",
+      "intro": "Відкрийте звернення Support до Aipify для вашої програми merchant Sales Partner. Повідомлення компанії з продавцями залишаються в Повідомленнях.",
+      "blockedTitle": "Прийом merchant Support ще не активовано",
+      "blockedBody": "Aipify Support для merchant Sales Partner підготовлено й закрито, доки Core не авторизує прийом. Використовуйте Повідомлення для спілкування продавця й компанії в програмі.",
+      "messagesCta": "Відкрити Повідомлення",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners мають окремий шлях Support і їх не можна змішувати з merchant Sales Partner.",
+      "statusLabel": "Статус",
+      "statusPrepared": "Підготовлено · закрито",
+      "statusLive": "Активно",
+      "programLabel": "Програма",
+      "emailTransportLabel": "Email-транспорт",
+      "emailTransportOff": "Вимкнено"
     }
   }
 }

@@ -1026,6 +1026,21 @@
       "fixedExceedsOrder": "Fast provision kan ikke overstige eksempelordren netto.",
       "percentInvalid": "Procent skal være mellem 0 og 100.",
       "empty": "Angiv provisionsværdier for at se eksemplet."
+    },
+    "helpContact": {
+      "title": "Kontakt Aipify Support",
+      "intro": "Åbn en supportsag med Aipify for dit merchant Sales Partner-program. Virksomhedsbeskeder med sælgere ligger under Beskeder.",
+      "blockedTitle": "Merchant Support-indtag er ikke aktiveret endnu",
+      "blockedBody": "Aipify Support for merchant Sales Partner er forberedt og lukket, indtil Core-indtag er autoriseret. Brug Beskeder til sælger- og virksomhedskommunikation i programmet.",
+      "messagesCta": "Åbn Beskeder",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners bruger en separat Support-sti og må ikke blandes med merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Forberedt · lukket",
+      "statusLive": "Live",
+      "programLabel": "Program",
+      "emailTransportLabel": "E-mailtransport",
+      "emailTransportOff": "Fra"
     }
   }
 }

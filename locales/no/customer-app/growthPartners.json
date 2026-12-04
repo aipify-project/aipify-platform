@@ -1026,6 +1026,21 @@
       "fixedExceedsOrder": "Fast provisjon kan ikke være høyere enn eksempelordren netto.",
       "percentInvalid": "Prosentandel må være mellom 0 og 100.",
       "empty": "Skriv inn provisjonsverdier for å se eksempelet."
+    },
+    "helpContact": {
+      "title": "Kontakt Aipify Support",
+      "intro": "Åpne en supportsak med Aipify for Sales Partner-programmet ditt. Meldinger mellom bedrift og selgere ligger i Meldinger.",
+      "blockedTitle": "Merchant Support-inntak er ikke aktivert ennå",
+      "blockedBody": "Aipify Support for merchant Sales Partner er forberedt og stengt til Core-inntak er autorisert. Bruk Meldinger for kommunikasjon mellom selger og bedrift i programmet.",
+      "messagesCta": "Åpne Meldinger",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners bruker en egen Support-sti og må ikke blandes med merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Forberedt · stengt",
+      "statusLive": "Live",
+      "programLabel": "Program",
+      "emailTransportLabel": "E-posttransport",
+      "emailTransportOff": "Av"
     }
   }
 }
