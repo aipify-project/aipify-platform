@@ -9901,7 +9901,13 @@
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
       "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
-      "unauthorizedAnalysis": "Analiza między klientami nie jest dostępna w tym obszarze roboczym."
+      "unauthorizedAnalysis": "Analiza między klientami nie jest dostępna w tym obszarze roboczym.",
+      "relatedVideos": "Powiązane filmy szkoleniowe",
+      "openVideo": "Otwórz wideo",
+      "durationUnavailable": "Czas trwania nieustawiony",
+      "videosEmpty": "Nie ma jeszcze dostępnych filmów szkoleniowych.",
+      "videosUnavailable": "Filmy szkoleniowe są tymczasowo niedostępne.",
+      "duration": "Czas trwania"
     },
     "hub": {
       "title": "Platform {name}",
@@ -9966,7 +9972,16 @@
       "approvePublic": "Zatwierdź do publikacji publicznej",
       "updateTargeting": "Zapisz targetowanie",
       "fieldLocales": "Języki",
-      "localesHint": "Języki pochodzą z rejestru locale Core. Filmy szkoleniowe pozostają niezależne od języka, chyba że zawęzisz zestaw."
+      "localesHint": "Języki pochodzą z rejestru locale Core. Filmy szkoleniowe pozostają niezależne od języka, chyba że zawęzisz zestaw.",
+      "setPreview": "Oznacz jako podgląd",
+      "publicationHistory": "Historia publikacji",
+      "historyEmpty": "Brak zdarzeń publikacji.",
+      "historyUnavailable": "Historia publikacji jest teraz niedostępna.",
+      "publishedAt": "Opublikowano",
+      "updatedAt": "Ostatnia aktualizacja",
+      "versionLabel": "Wersja",
+      "durationUnavailable": "Czas trwania nieustawiony",
+      "noDescription": "Brak opisu"
     }
   }
 }

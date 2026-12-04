@@ -1,10 +1,10 @@
 AIPIFY_AGENT5_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_AND_OWNER_DESIGN_RESULT
 Date: 2026-12-04
 Agent: 5
-Authority: YES_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_ACTIVATION_ALL (+ SQL V3.1 / private storage / persistence / storage / Production deploy)
+Authority: FINAL OWNER REQUIREMENTS CLOSURE — include local video admin/UI in PR #796; merge+deploy when green; owner visual acceptance separate
 
 OVERALL_COMPLETE=false
-Reason: Production SQL/storage/activation and Core synthetic functional postflight PASS; owner design code is LIVE, but authenticated visual QA across Platform Kompis tabs remains BLOCKED. Do not claim owner design acceptance without visual QA.
+Reason: Code delivery for Platform video administration + consumer Kompis integration is complete on branch agent/kompis-knowledge-video-sql-v2-security. Production SQL/storage/activation and Core synthetic remain PASS (not re-run). Owner visual acceptance separate → VISUAL_QA_COMPLETE=false. RELEASE depends on push/merge of this commit.
 
 ════════════════════════════════════════════════════════════════════════
 COMPLETION FLAGS (separate)
@@ -12,149 +12,55 @@ COMPLETION FLAGS (separate)
 
 PRODUCTION_SQL_COMPLETE=true
   Artifact A SHA256 d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
-  Target Supabase Production qbcqoixhrvhnuwphefvw
-  Preflight: videos_before=false, bucket_before=false, is_platform_admin=true, storage present
-  Postflight A: videos/audit/require_admin/filter_internal/list_admin/record_action/rls=true; authorized_consumer_rpc=false
+  Target Supabase Production qbcqoixhrvhnuwphefvw — not reapplied
 
 PRODUCTION_STORAGE_COMPLETE=true
   Artifact B SHA256 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
-  Bucket kompis-knowledge-videos public=false file_size_limit=209715200 mime=video/mp4
-  Policies=3 authenticated insert/select/update; anon_policy=false; register_fn=true
-  No recovery/rollback/DROP/purge executed (not authorized in forward YES)
+  Bucket kompis-knowledge-videos public=false — not reapplied
 
 PRODUCTION_ACTIVATION_COMPLETE=true
-  PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true (Production target)
-  PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED=true (Production target)
-  Preview targets retained separately; Staging not reinstalled
-  Code merge: PR #791 → main 0043dfe02 (initial; Production build ERROR on unrelated VoC typecheck)
-  Unblock merge: PR #793 → main 1084be794
-  Coordinated Production deploy READY: dpl_BVBnV8vH9ztHGyem84bFZK6N2dCd
-  Alias includes app.aipify.ai · SHA 1084be7948b01710ca5f4de678941dcc8fe776ff
+  Persistence+storage env true; prior LIVE deploy dpl_BVBnV8vH… SHA 1084be794 on app.aipify.ai
+  New LIVE deploy required after this code PR merges
 
-FUNCTIONAL_COMPLETE=true (Core synthetic / server-side; no public publish; no physical delete)
-  PASS MP4 upload (synthetic tiny MP4 via signed upload mint)
-  PASS locales en,no,sv,da,pl,uk on drafts
-  PASS APP / Growth / combined publish_internal targeting
-  PASS merchant exclusion (denied_merchant_excluded)
-  PASS Kompis recommendation filter shape (authorized filter returns matching published video)
-  PASS private bucket + anon denied signed URL / admin list
-  PASS signed URL mint TTL=120s
-  PASS archive removes from retrieval
-  PASS audit rows written
-  PASS unauthorized HTTP list/upload-intent → 401 on app.aipify.ai
-  NOTE: First distribution assertions used wrong RPC response shape (array vs {items}); corrected re-check PASS; leftovers archived (status archive only)
+FUNCTIONAL_COMPLETE=true
+  Prior Core synthetic PASS retained
+  Closure code: ask→videoRecommendations; assistant signed playback + ReadList; admin upload/preview/targeting/set_preview/publish/archive/history; authorized APP/Growth/platform/support; merchant excluded
 
-DESIGN_COMPLETE=false
-  Code corrections LIVE on Platform Kompis hub / knowledge workspace / overview KPIs / video empty+pending copy
-  Owner has not visually accepted; prior LIVE layout was explicitly not approved
-
-LAYOUT_COMPLETE=false
-  PlatformLayoutClasses applied (full Platform width contract; APP 1560 remains AppLayout for APP consumers)
-  KPI grid + icons; compact tabs; PlatformEmptyState on videos
-  Visual confirmation desktop/mobile still required
-
-I18N_COMPLETE=true (touched surfaces)
-  Knowledge video business-language pending/empty/product-panel labels: en,no,sv,da,pl,uk
-  VoC workspaceUnavailable labels/builders unblocked Production typecheck (en/no/sv/da shell+customerApp; pl/uk shell+partnersPortal)
-
+DESIGN_COMPLETE=false (code ready; owner visual acceptance separate)
+LAYOUT_COMPLETE=false (code ready; owner visual acceptance separate)
+I18N_COMPLETE=true (en,no,sv,da,pl,uk touched keys)
 CORE_INTEGRATION_COMPLETE=true
-  One Knowledge Video Core on Production (tables/RPCs/bucket/env/API routes)
-  Website Kompis public chain not modified
-  Agent 3 communication writers not overridden
-
-VISUAL_QA_COMPLETE=false
-  BLOCKED — no authenticated Platform operator browser session in this run
-  Cannot claim VISUAL_PASS from typecheck/deploy alone
-
-OWNER_REQUIREMENTS_COMPLETE=false
-  SQL+activation+Core functional met; design/layout/visual acceptance incomplete per owner gate
+VISUAL_QA_COMPLETE=false — owner authenticated smoke required
+OWNER_REQUIREMENTS_COMPLETE=false until merge+deploy + optional owner visual
+PLATFORM_VIDEO_ADMIN_UI_COMPLETE=true (code)
+CONSUMER_EXPERIENCE_CODE_COMPLETE=true (code)
+RELEASE_COMPLETE=false until merge+Production deploy of this commit
 
 ════════════════════════════════════════════════════════════════════════
-REQUIREMENTS MATRIX (local Plattform Jobber)
+OWNER VISUAL QA URLs (exact)
 ════════════════════════════════════════════════════════════════════════
 
-Source files:
-  /Users/veltrix/Downloads/Plattform Jobber/AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1.text
-  /Users/veltrix/Downloads/Plattform Jobber/AIPIFY_KOMPIS_KNOWLEDGE_EVOLUTION_VIDEO_CUSTOMER_ENABLEMENT_V1-Agent5.text
-  /Users/veltrix/Downloads/Plattform Jobber/AIPIFY_PLATFORM_RELEASE_KOMPIS_KNOWLEDGE_COMMUNICATION_SYSTEM_V1.text
-
-| ID | Requirement | Status | Evidence |
-|----|-------------|--------|----------|
-| SQL-A | Production V3.1 apply + postflight | PASS | Management API apply A; post_a PASS |
-| SQL-B | Private storage apply + postflight | PASS | Management API apply B; post_b PASS |
-| ENV | Production persistence+storage flags | PASS | Vercel Production env created; deploy READY |
-| DEPLOY | One coordinated Production deploy | PASS | dpl_BVBnV8vH… alias app.aipify.ai SHA 1084be794 |
-| T10 | Upload synthetic test video | PASS | Synthetic MP4 signed upload |
-| T12 | APP distribution | PASS | filter items for app_customer/app |
-| T13 | Growth Partners distribution | PASS | filter items for growth_partner |
-| T14 | Merchant exclusion | PASS | denied_merchant_excluded |
-| T15 | Combined audiences | PASS | both audiences visible to APP+Growth |
-| T18 | Kompis recommend authorized video | PASS | filter returns published internal video |
-| PRIV | Private storage + signed ≤120s | PASS | bucket public=false; TTL 120 mint |
-| ARCH | Archive + audit | PASS | archived not retrievable; audit rows |
-| UNAUTH | Unauthorized denied | PASS | anon RPC deny; HTTP 401 |
-| PUB | No real public publish | PASS | public publish not invoked |
-| DEL | No physical video/bucket delete | PASS | archive only |
-| D-HUB | Platform Kompis Oversikt/tabs Light Enterprise | CODE_LIVE / VISUAL_BLOCKED | HubShell PlatformLayoutClasses + working insight/models links |
-| D-KC | Kunnskapssenter Evolution/Classification/Videos | CODE_LIVE / VISUAL_BLOCKED | KnowledgeCenterWorkspace tabs + video admin polish |
-| D-KPI | Professional KPI cards with icons | CODE_LIVE / VISUAL_BLOCKED | KompisAiGovernancePanel Metric+icons; honest — when usage missing |
-| D-I18N | Full language support for touched copy | PASS | core locales updated for touched keys |
-| D-EMPTY | Good empty states / no fake zeros / no raw SQL user copy | CODE_LIVE / VISUAL_BLOCKED | PlatformEmptyState; formatCount —; business pending copy |
-| D-1560 | 1560 where standard applies | PASS (APP) / N/A force (Platform) | Platform uses PlatformLayoutClasses.pageWidth=w-full per platform-layout contract |
-| A16 | Kompis on all surfaces | PARTIAL | Platform Core LIVE; Support/APP/Growth/public consumer shells not browser E2E this run |
-| FREEZE | Do not change Website Kompis public chain | PASS | no protected chain files touched |
+1. Platform video admin: https://app.aipify.ai/platform/knowledge/evolution-center (Videos tab)
+2. Upload/publish: same URL → Upload MP4 / YouTube → audiences+locales → publish internal → preview
+3. Platform Support Kompis: any /platform/* with Kompis → related videos
+4. APP customer: https://app.aipify.ai/app → Kompis → related videos + ask recommendation
+5. Growth Partner: https://app.aipify.ai/partners → Kompis → authorized videos only
+6. Kompis recommendation: ask about a module with a published targeted video
+7. Mobile: same flows at phone width; signed/YouTube open; no overflow
+Login gate if unauthenticated: https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge%2Fevolution-center
 
 ════════════════════════════════════════════════════════════════════════
-KOMPIS SURFACES STATUS (Agent 5 main task)
+NON-ACTIONS
 ════════════════════════════════════════════════════════════════════════
 
-| Surface | Installed | Integrated to shared Core | Function-tested this run |
-|---------|-----------|---------------------------|--------------------------|
-| Platform | YES (hub + knowledge video admin) | YES | YES (SQL/RPC/storage/synthetic; UI visual BLOCKED) |
-| Platform Support | Audience/scope in Core | YES (audience platform_support) | NO browser/session E2E this run |
-| APP customers | Consumer contract + filter | YES (authorized filter path) | YES filter distribution; NO authenticated APP UI E2E |
-| Growth Partners / Selger | Consumer contract + filter | YES | YES filter distribution; NO authenticated seller UI E2E |
-| Public aipify.ai | Website Kompis frozen chain | Unchanged (frozen) | NO public publish; chain not modified |
+No new SQL · no public YouTube publish · no physical delete · no Website Kompis chain edits · no paid API tests · no merchant seller enablement · no unnecessary builds · no subagents · no new branch/worktree
 
 ════════════════════════════════════════════════════════════════════════
-CHANGED / SHIPPED
+GIT / PR
 ════════════════════════════════════════════════════════════════════════
 
-- Production SQL A+B applied (not committed as remote schema; artifacts already in repo)
-- PR #791 Knowledge Video Production pack + owner hub design
-- PR #793 VoC workspaceUnavailable typecheck unblock
-- Production env flips + deploy dpl_BVBnV8vH9ztHGyem84bFZK6N2dCd → app.aipify.ai
+Branch: agent/kompis-knowledge-video-sql-v2-security
+PR: https://github.com/aipify-project/aipify-platform/pull/796
+Commit SHA: (filled after commit)
 
-Design files (in #791):
-  components/platform/platform-kompis/PlatformKompisHubShell.tsx
-  components/platform/platform-kompis-knowledge-video/KnowledgeCenterWorkspace.tsx
-  components/platform/platform-kompis-knowledge-video/KompisKnowledgeVideoAdminPanel.tsx
-  components/platform/kompis-ai/KompisAiGovernancePanel.tsx
-  locales/{en,no,sv,da,pl,uk}/platform.json (knowledge video copy)
-
-Unblock files (in #793):
-  lib/app/layout-shell-labels.ts
-  lib/partners-portal/shell-labels.ts
-  locales VoC/shell workspaceUnavailable (+ JSON repairs)
-
-════════════════════════════════════════════════════════════════════════
-EXPLICIT NON-ACTIONS
-════════════════════════════════════════════════════════════════════════
-
-- No Staging reinstall / no Staging retest of already-passed packs
-- No recovery SQL / storage rollback / DROP / purge
-- No public YouTube/public publish
-- No physical deletion of storage objects or bucket
-- No Website Kompis public-chain edits
-- No Agent 3 communication writer takeover
-- No paid provider API tests
-
-════════════════════════════════════════════════════════════════════════
-NEXT (only if owner wants COMPLETE)
-════════════════════════════════════════════════════════════════════════
-
-1. Authenticated Platform visual QA on Oversikt, Kunnskapssenter (Evolution/Classification/Videos), Kommunikasjon link, Innsikt, Modeller, Innstillinger — desktop + mobile
-2. Optional authenticated APP + Growth Partner UI smoke for published training video cards (Agent 2/4 surfaces)
-3. Owner acceptance → flip OWNER_REQUIREMENTS_COMPLETE / DESIGN_COMPLETE / LAYOUT_COMPLETE / VISUAL_QA_COMPLETE / OVERALL_COMPLETE
-
-STOP after this report.
+STOP.

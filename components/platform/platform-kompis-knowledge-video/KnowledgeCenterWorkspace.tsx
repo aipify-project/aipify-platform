@@ -53,7 +53,9 @@ export function KnowledgeCenterWorkspace({
               key={entry.id}
               type="button"
               className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition ring-1 ${
-                active ? PlatformLayoutClasses.tabActive : PlatformLayoutClasses.tabIdle
+                active
+                  ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                  : PlatformLayoutClasses.tabIdle
               }`}
               aria-pressed={active}
               onClick={() => setTab(entry.id)}

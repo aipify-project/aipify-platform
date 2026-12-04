@@ -9401,7 +9401,13 @@
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
       "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
-      "unauthorizedAnalysis": "Analyse på tværs af kunder er ikke tilgængelig i dette arbejdsområde."
+      "unauthorizedAnalysis": "Analyse på tværs af kunder er ikke tilgængelig i dette arbejdsområde.",
+      "relatedVideos": "Relaterede træningsvideoer",
+      "openVideo": "Åbn video",
+      "durationUnavailable": "Varighed er ikke angivet",
+      "videosEmpty": "Ingen træningsvideoer er tilgængelige for dig endnu.",
+      "videosUnavailable": "Træningsvideoer er midlertidigt utilgængelige.",
+      "duration": "Varighed"
     },
     "hub": {
       "title": "Platform {name}",
@@ -9466,7 +9472,16 @@
       "approvePublic": "Godkend til offentlig",
       "updateTargeting": "Gem målretning",
       "fieldLocales": "Sprog",
-      "localesHint": "Sprog kommer fra Core-sprogregistret. Træningsvideoer forbliver sproguafhængige, medmindre du indsnævrer sættet."
+      "localesHint": "Sprog kommer fra Core-sprogregistret. Træningsvideoer forbliver sproguafhængige, medmindre du indsnævrer sættet.",
+      "setPreview": "Markér som forhåndsvisning",
+      "publicationHistory": "Publiceringshistorik",
+      "historyEmpty": "Ingen publiceringshændelser endnu.",
+      "historyUnavailable": "Publiceringshistorik er utilgængelig lige nu.",
+      "publishedAt": "Publiceret",
+      "updatedAt": "Sidst opdateret",
+      "versionLabel": "Version",
+      "durationUnavailable": "Varighed er ikke angivet",
+      "noDescription": "Ingen beskrivelse endnu"
     }
   }
 }

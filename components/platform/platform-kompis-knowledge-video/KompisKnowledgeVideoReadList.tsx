@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import type { KompisKnowledgeVideoRecommendation } from "@/lib/platform-kompis-knowledge-video";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 
@@ -21,10 +22,18 @@ type KompisKnowledgeVideoReadListProps = {
     empty: string;
     open: string;
     duration: string;
+    durationUnavailable: string;
     unavailable: string;
     retry: string;
   };
 };
+
+function formatDuration(seconds: number | null, unavailable: string): string {
+  if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) return unavailable;
+  const mins = Math.floor(seconds / 60);
+  const rem = Math.floor(seconds % 60);
+  return `${mins}:${String(rem).padStart(2, "0")}`;
+}
 
 export function KompisKnowledgeVideoReadList({
   workspace,
@@ -36,6 +45,7 @@ export function KompisKnowledgeVideoReadList({
   const [items, setItems] = useState<KompisKnowledgeVideoRecommendation[]>([]);
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
   const MediaIcon = AIPIFY_ICONS["comm.media"].component;
 
   const load = useCallback(async () => {
@@ -73,6 +83,38 @@ export function KompisKnowledgeVideoReadList({
     void load();
   }, [load]);
 
+  const openItem = useCallback(
+    async (item: KompisKnowledgeVideoRecommendation) => {
+      if (item.canonicalOpen.kind === "youtube" && item.canonicalOpen.youtubeVideoId) {
+        window.open(
+          `https://www.youtube.com/watch?v=${item.canonicalOpen.youtubeVideoId}`,
+          "_blank",
+          "noopener,noreferrer",
+        );
+        return;
+      }
+      setBusyId(item.videoId);
+      try {
+        const res = await fetch("/api/platform-kompis-knowledge-video/signed-playback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            video_id: item.videoId,
+            workspace,
+            locale,
+          }),
+        });
+        const json = (await res.json()) as { signedUrl?: string | null };
+        if (res.ok && json.signedUrl) {
+          window.open(json.signedUrl, "_blank", "noopener,noreferrer");
+        }
+      } finally {
+        setBusyId(null);
+      }
+    },
+    [locale, workspace],
+  );
+
   if (loading) {
     return (
       <div className="flex min-h-[12vh] items-center justify-center">
@@ -84,8 +126,8 @@ export function KompisKnowledgeVideoReadList({
 
   if (unavailable) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-5 text-sm text-slate-600">
-        <p>{labels.unavailable}</p>
+      <div className={PlatformLayoutClasses.card}>
+        <p className="text-sm text-slate-600">{labels.unavailable}</p>
         <button
           type="button"
           className="mt-3 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
@@ -99,8 +141,8 @@ export function KompisKnowledgeVideoReadList({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-200 bg-white px-4 py-5 text-sm text-slate-600">
-        {labels.empty}
+      <div className={PlatformLayoutClasses.card}>
+        <p className="text-sm text-slate-600">{labels.empty}</p>
       </div>
     );
   }
@@ -110,42 +152,34 @@ export function KompisKnowledgeVideoReadList({
       <h3 className="text-sm font-semibold text-slate-900">{labels.title}</h3>
       <ul className="space-y-2">
         {items.map((item) => (
-          <li
-            key={item.videoId}
-            className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3"
-          >
-            <div className="flex h-12 w-20 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
-              {item.thumbnailUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.thumbnailUrl} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <MediaIcon className="size-5 text-slate-400" aria-hidden />
-              )}
-            </div>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-900">{item.title}</p>
-              <p className="text-xs text-slate-500">
-                {item.durationSeconds != null
-                  ? `${labels.duration}: ${Math.floor(item.durationSeconds / 60)}:${String(
-                      Math.floor(item.durationSeconds % 60),
-                    ).padStart(2, "0")}`
-                  : "—"}
-              </p>
-            </div>
-            {item.canonicalOpen.kind === "youtube" && item.canonicalOpen.youtubeVideoId ? (
-              <a
-                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
-                href={`https://www.youtube.com/watch?v=${item.canonicalOpen.youtubeVideoId}`}
-                target="_blank"
-                rel="noreferrer"
+          <li key={item.videoId} className={`${PlatformLayoutClasses.card} !p-3`}>
+            <div className="flex items-center gap-3">
+              <div className="flex h-12 w-20 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+                {item.thumbnailUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={item.thumbnailUrl} alt="" className="h-full w-full object-cover" />
+                ) : (
+                  <span className="inline-flex size-8 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+                    <MediaIcon className="size-4" aria-hidden />
+                  </span>
+                )}
+              </div>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-slate-900">{item.title}</p>
+                <p className="text-xs text-slate-500">
+                  {labels.duration}:{" "}
+                  {formatDuration(item.durationSeconds, labels.durationUnavailable)}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={busyId === item.videoId}
+                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                onClick={() => void openItem(item)}
               >
                 {labels.open}
-              </a>
-            ) : (
-              <span className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-500">
-                {labels.open}
-              </span>
-            )}
+              </button>
+            </div>
           </li>
         ))}
       </ul>
