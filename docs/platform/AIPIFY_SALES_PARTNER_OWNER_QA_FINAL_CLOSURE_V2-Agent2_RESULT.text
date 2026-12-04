@@ -100,4 +100,8 @@ RELEASE
 PR / merge SHA / Production aliases: filled after push+merge
 No SQL applied. No unnecessary rebuilds beyond ordinary PR deploy.
 
+HEAD (branch tip): b9f862d3dd6d370da256110370c9f24d3e59fd3f
+RESULT: https://github.com/aipify-project/aipify-platform/blob/b9f862d3dd6d370da256110370c9f24d3e59fd3f/docs/platform/AIPIFY_SALES_PARTNER_OWNER_QA_FINAL_CLOSURE_V2-Agent2_RESULT.text
+Branch: https://github.com/aipify-project/aipify-platform/tree/agent/app-sales-partner-owner-qa-final-closure-v2-20261204
+
 STOP.
