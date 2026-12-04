@@ -8,6 +8,7 @@ import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFoot
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { SharedMarketingBannerLibraryPanel } from "@/components/shared-marketing/SharedMarketingBannerLibraryPanel";
+import { SalesPartnerMaterialsLibraryPanel } from "@/components/app/sales-partner-commercial/SalesPartnerMaterialsLibraryPanel";
 
 type MarketingSubTab = "links" | "banners" | "materials" | "learning";
 
@@ -29,34 +30,22 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
 
   const [loading, setLoading] = useState(false);
   const [linkCount, setLinkCount] = useState<number | null>(null);
-  const [materialCount, setMaterialCount] = useState<number | null>(null);
   const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     if (!licenseActive) return;
-    if (tab === "banners") return;
+    if (tab !== "links") return;
     let cancelled = false;
     setLoading(true);
     setLoadError(false);
     (async () => {
       try {
-        if (tab === "links") {
-          const res = await fetch("/api/app/sales-partner/sales-links", {
-            credentials: "same-origin",
-            cache: "no-store",
-          });
-          const data = (await res.json().catch(() => null)) as { links?: unknown[] } | null;
-          if (!cancelled) setLinkCount(Array.isArray(data?.links) ? data.links.length : 0);
-        } else if (tab === "materials") {
-          const res = await fetch("/api/app/sales-partner/materials", {
-            credentials: "same-origin",
-            cache: "no-store",
-          });
-          const data = (await res.json().catch(() => null)) as { materials?: unknown[] } | null;
-          if (!cancelled) {
-            setMaterialCount(Array.isArray(data?.materials) ? data.materials.length : 0);
-          }
-        }
+        const res = await fetch("/api/app/sales-partner/sales-links", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as { links?: unknown[] } | null;
+        if (!cancelled) setLinkCount(Array.isArray(data?.links) ? data.links.length : 0);
       } catch {
         if (!cancelled) setLoadError(true);
       } finally {
@@ -137,6 +126,35 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
             programKindLabel: labels.marketingBannerProgramKind,
           }}
         />
+      ) : tab === "materials" ? (
+        <SalesPartnerMaterialsLibraryPanel
+          labels={{
+            title: labels.marketingMaterialsTitle,
+            body: labels.marketingMaterialsBody,
+            empty: labels.marketingMaterialsEmpty,
+            isolated: labels.marketingMaterialsIsolated,
+            uploadCta: labels.marketingMaterialsUploadCta,
+            uploadBlocked: labels.marketingMaterialsUploadBlocked,
+            preview: labels.marketingMaterialsPreview,
+            download: labels.marketingMaterialsDownload,
+            publish: labels.marketingMaterialsPublish,
+            withdraw: labels.marketingMaterialsWithdraw,
+            statusDraft: labels.marketingMaterialsStatusDraft,
+            statusPublished: labels.marketingMaterialsStatusPublished,
+            statusArchived: labels.marketingMaterialsStatusArchived,
+            categoryLabel: labels.marketingMaterialsCategoryLabel,
+            storagePending: labels.marketingMaterialsStoragePending,
+            retry: labels.retry,
+            categories: {
+              product_image: labels.marketingMaterialsCategoryProductImage,
+              campaign_image: labels.marketingMaterialsCategoryCampaignImage,
+              sales_material: labels.marketingMaterialsCategorySalesMaterial,
+              document_pdf: labels.marketingMaterialsCategoryDocumentPdf,
+              presentation: labels.marketingMaterialsCategoryPresentation,
+              other_allowed: labels.marketingMaterialsCategoryOther,
+            },
+          }}
+        />
       ) : (
         <section className={`${AppLayoutClasses.card} space-y-3`}>
           {loading ? (
@@ -166,39 +184,6 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
                   </Link>
                 </div>
               ) : null}
-            </>
-          ) : null}
-          {tab === "materials" ? (
-            <>
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-2">
-                  <h2 className="font-semibold">{labels.marketingMaterialsTitle}</h2>
-                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                    {labels.marketingMaterialsBody}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  disabled
-                  className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-2 text-sm font-semibold text-white opacity-50"
-                  title={labels.marketingMaterialsUploadBlocked}
-                >
-                  {labels.marketingMaterialsUploadCta}
-                </button>
-              </div>
-              {!loading && materialCount === 0 ? (
-                <div className="space-y-2 rounded-xl border border-dashed border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/30 px-4 py-4">
-                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                    {labels.marketingMaterialsEmpty}
-                  </p>
-                  <p className="text-sm text-[color:var(--aipify-text-muted)]">
-                    {labels.marketingMaterialsUploadBlocked}
-                  </p>
-                </div>
-              ) : null}
-              <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                {labels.marketingMaterialsIsolated}
-              </p>
             </>
           ) : null}
           {tab === "learning" ? (

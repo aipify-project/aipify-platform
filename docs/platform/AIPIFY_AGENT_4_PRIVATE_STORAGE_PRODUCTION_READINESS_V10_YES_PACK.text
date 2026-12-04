@@ -1,0 +1,88 @@
+AIPIFY_AGENT_4_PRIVATE_STORAGE_AND_PRODUCTION_READINESS_V10_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Target: Staging auedugihkduoaikfusqe ONLY · production=NO
+Continues V9. Y1–Y9 NOT reinstalled. PR #769 already MERGED/CODE_LIVE.
+No Stripe · payouts · email send · Production SQL/flags · secret rotation · Sales Commission Center.
+
+────────────────────────────────────────
+A) SQL CANDIDATES (apply only after YES — order fixed)
+────────────────────────────────────────
+Y10A YES_V10_STAGING_ACTIVE_SELLER_CAPACITY_ROLE_FILTER
+  path=supabase/migrations/candidates/20261204200000_sales_partner_active_seller_capacity_role_filter_v10.sql
+  SHA256=5de285e18c3356659d3dac5ee7119c5744f0d9b240e44fa9daa769368b172156
+  scope=assert_sales_partner_seller_capacity + get_sales_partner_program_license_snapshot
+  definition=active_seller_count = role seller AND status active ONLY (owners excluded)
+
+Y10B YES_V10_STAGING_PRIVATE_MATERIAL_FILES
+  path=supabase/migrations/candidates/20261204210000_sales_partner_private_material_files_v10.sql
+  SHA256=0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+  scope=materials file metadata columns + attach + authorize download RPCs
+  depends=Y8 merchant materials LIVE on Staging
+
+Y10C YES_V10_STAGING_PRIVATE_STORAGE_BUCKET
+  path=supabase/migrations/candidates/20261204220000_sales_partner_private_storage_bucket_v10.sql
+  SHA256=472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+  scope=private bucket sales-partner-private + storage policies (public=false)
+  note=no signed URL mint without APP server; no public ACL; no physical delete
+
+────────────────────────────────────────
+B) STAGING FLAGS (Preview branch only after Y10A–C postflight)
+────────────────────────────────────────
+Branch: agent/design-pack-theme-runtime-preview-v14
+Retain V9 flags. Add:
+  SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true
+
+Require already set:
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
+  MERCHANT_MATERIALS_WRITES_ACTIVATED=true
+  SHARED_MARKETING_STORAGE_ACTIVATED=true   # banner metadata path
+
+Do not set on Production target.
+
+────────────────────────────────────────
+C) SIGNED URL CONTRACT
+────────────────────────────────────────
+TTL=120s · bucket=sales-partner-private
+Path=sp/{program_kind}/{owner_tenant_id}/{program_id}/{category}/{asset_id}/{safe_filename}
+Categories=product_image|campaign_image|sales_material|document_pdf|presentation|other_allowed
+APP routes:
+  POST/GET /api/app/sales-partner/materials/storage
+Authz RPC: authorize_sales_partner_merchant_material_download
+Suspended/inactive sellers → seller_not_active
+GP CSP path prefix never mixes with tenant_commercial
+No service_role credentials in client
+
+────────────────────────────────────────
+D) SYNTHETIC E2E (reuse V9 fixture orgs/actors)
+────────────────────────────────────────
+tenants=…a001 / …b002
+actors=owner, active seller, suspended(=inactive) seller, dual membership
+seed files under exact synthetic IDs only
+Tests: upload validation · attach · publish · seller preview/download · cross-tenant deny · GP isolation · suspended deny
+email=NO · stripe=NO · external publish=NO
+
+────────────────────────────────────────
+E) AGENT 2 CAPACITY ALIGNMENT
+────────────────────────────────────────
+After Y10A: Core active_seller_count excludes program_owner/program_admin.
+Subscription Center / Sales Partner Dashboard / Platform must consume Core snapshot — no local seat workaround.
+
+────────────────────────────────────────
+F) SERVICE ROLE
+────────────────────────────────────────
+confirm_only — Preview SUPABASE_SERVICE_ROLE_KEY exists (sensitive). No rotate in this pack.
+If diagnostic serviceRoleConfigured=false → use V9 set_service_role_preview_branch token.
+
+────────────────────────────────────────
+OWNER REPLY TOKEN
+────────────────────────────────────────
+YES Staging V10 execute private storage + capacity:
+  target=auedugihkduoaikfusqe
+  allow=Y10A,Y10B,Y10C,flags,fixtures
+  production=NO
+  hashes=5de285e1…,0e387ce5…,472f23b0…
+  service_role=confirm_only
+
+EXECUTED=false · COMPLETE=false

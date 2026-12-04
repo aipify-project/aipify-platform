@@ -309,7 +309,22 @@
       "bannerWritesBlocked": "Завантаження та публікація банерів закриті, доки не активовано Core writers.",
       "bannerFormatReadyNote": "Готовність формату означає опублікований і перевірений розмір — не схвалення реклами чи автопублікацію.",
       "bannerEmptyCampaigns": "Ще немає пакетів банерів.",
-      "bannerProgramKind": "Програма"
+      "bannerProgramKind": "Програма",
+      "materialsPreview": "Перегляд",
+      "materialsDownload": "Завантажити",
+      "materialsPublish": "Опублікувати",
+      "materialsWithdraw": "Відкликати",
+      "materialsStatusDraft": "Чернетка",
+      "materialsStatusPublished": "Опубліковано",
+      "materialsStatusArchived": "В архіві",
+      "materialsCategoryLabel": "Категорія",
+      "materialsStoragePending": "Приватне сховище відкриється після авторизації для вашої організації.",
+      "materialsCategoryProductImage": "Зображення продукту",
+      "materialsCategoryCampaignImage": "Зображення кампанії",
+      "materialsCategorySalesMaterial": "Продажні матеріали",
+      "materialsCategoryDocumentPdf": "PDF-документ",
+      "materialsCategoryPresentation": "Презентація",
+      "materialsCategoryOther": "Інший дозволений файл"
     },
     "salesHub": {
       "title": "Продажі та комісія",
