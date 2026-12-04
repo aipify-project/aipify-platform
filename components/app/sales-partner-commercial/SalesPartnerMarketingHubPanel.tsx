@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { Link2, Image, FolderOpen, GraduationCap, Megaphone } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
@@ -57,48 +58,68 @@ export function SalesPartnerMarketingHubPanel({ labels, licenseActive }: Props) 
     };
   }, [licenseActive, tab]);
 
-  const tiles: Array<{ id: MarketingSubTab; label: string; href: string }> = [
-    { id: "links", label: labels.marketingTabLinks, href: "/app/sales-partner/marketing?tab=links" },
+  const tiles: Array<{
+    id: MarketingSubTab;
+    label: string;
+    href: string;
+    icon: typeof Link2;
+  }> = [
+    {
+      id: "links",
+      label: labels.marketingTabLinks,
+      href: "/app/sales-partner/marketing?tab=links",
+      icon: Link2,
+    },
     {
       id: "banners",
       label: labels.marketingTabBanners,
       href: "/app/sales-partner/marketing?tab=banners",
+      icon: Image,
     },
     {
       id: "materials",
       label: labels.marketingTabMaterials,
       href: "/app/sales-partner/marketing?tab=materials",
+      icon: FolderOpen,
     },
     {
       id: "learning",
       label: labels.marketingTabLearning,
       href: "/app/sales-partner/marketing?tab=learning",
+      icon: GraduationCap,
     },
   ];
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold">{labels.marketingTitle}</h1>
-        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.marketingSubtitle}
-        </p>
+      <header className="rounded-xl border border-[#E0E3EB] bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex items-start gap-3">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950DF]">
+            <Megaphone className="h-[18px] w-[18px]" aria-hidden />
+          </span>
+          <div className="min-w-0 space-y-1">
+            <h1 className="text-2xl font-semibold text-[#172033]">{labels.marketingTitle}</h1>
+            <p className="max-w-3xl text-sm text-[#64748B]">{labels.marketingSubtitle}</p>
+          </div>
+        </div>
       </header>
 
       <nav className="flex flex-wrap gap-2" aria-label={labels.marketingTitle}>
         {tiles.map((t) => {
           const selected = t.id === tab;
+          const Icon = t.icon;
           return (
             <Link
               key={t.id}
               href={t.href}
-              className={`rounded-xl px-3 py-2 text-sm font-medium ${
+              className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
                 selected
-                  ? "border-2 border-emerald-500 bg-white"
-                  : "border border-[color:var(--aipify-border)] bg-white"
+                  ? "border-2 border-[#16A34A] bg-white"
+                  : "border border-[#E0E3EB] bg-white"
               }`}
               aria-current={selected ? "page" : undefined}
             >
+              <Icon className="h-4 w-4 text-[#7950DF]" aria-hidden />
               {t.label}
             </Link>
           );

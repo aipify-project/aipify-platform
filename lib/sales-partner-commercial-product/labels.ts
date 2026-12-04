@@ -508,6 +508,42 @@ export type SalesPartnerCommercialLabels = {
   resultsColMonth: string;
   resultsSellerOverviewTitle: string;
   resultsSellerOverviewBody: string;
+  resultsPeriodLabel: string;
+  resultsPeriod30d: string;
+  resultsPeriod90d: string;
+  resultsPeriod12m: string;
+  resultsPeriodAll: string;
+  resultsKpiPaid: string;
+  resultsSellerResultsTitle: string;
+  resultsSellerResultsSubtitle: string;
+  resultsSellerResultsUnavailable: string;
+  resultsSellerColSeller: string;
+  resultsSellerColSales: string;
+  resultsSellerColCommission: string;
+  activityPeriodLabel: string;
+  activityPeriod7d: string;
+  activityPeriod30d: string;
+  activityPeriod90d: string;
+  activityPeriodAll: string;
+  activityFilterLabel: string;
+  activityFilterAll: string;
+  activityFilterProgram: string;
+  activityFilterConversion: string;
+  activityFilterSettlement: string;
+  planLevelStarter: string;
+  planLevelGrowth: string;
+  planLevelBusiness: string;
+  planLevelEnterprise: string;
+  recruitmentKpiVisits: string;
+  recruitmentKpiVisitsUnavailable: string;
+  recruitmentKpiApplications: string;
+  recruitmentKpiApproved: string;
+  recruitmentKpiPending: string;
+  recruitmentRecentTitle: string;
+  recruitmentRecentOpen: string;
+  recruitmentRecentEmpty: string;
+  recruitmentApplicantFallback: string;
+  salesHubKpiPlaceholderNote: string;
 };
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
@@ -1105,6 +1141,42 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     resultsColMonth: t(`${NS}.overview.resultsColMonth`),
     resultsSellerOverviewTitle: t(`${NS}.overview.resultsSellerOverviewTitle`),
     resultsSellerOverviewBody: t(`${NS}.overview.resultsSellerOverviewBody`),
+    resultsPeriodLabel: t(`${NS}.overview.resultsPeriodLabel`),
+    resultsPeriod30d: t(`${NS}.overview.resultsPeriod30d`),
+    resultsPeriod90d: t(`${NS}.overview.resultsPeriod90d`),
+    resultsPeriod12m: t(`${NS}.overview.resultsPeriod12m`),
+    resultsPeriodAll: t(`${NS}.overview.resultsPeriodAll`),
+    resultsKpiPaid: t(`${NS}.overview.resultsKpiPaid`),
+    resultsSellerResultsTitle: t(`${NS}.overview.resultsSellerResultsTitle`),
+    resultsSellerResultsSubtitle: t(`${NS}.overview.resultsSellerResultsSubtitle`),
+    resultsSellerResultsUnavailable: t(`${NS}.overview.resultsSellerResultsUnavailable`),
+    resultsSellerColSeller: t(`${NS}.overview.resultsSellerColSeller`),
+    resultsSellerColSales: t(`${NS}.overview.resultsSellerColSales`),
+    resultsSellerColCommission: t(`${NS}.overview.resultsSellerColCommission`),
+    activityPeriodLabel: t(`${NS}.overview.activityPeriodLabel`),
+    activityPeriod7d: t(`${NS}.overview.activityPeriod7d`),
+    activityPeriod30d: t(`${NS}.overview.activityPeriod30d`),
+    activityPeriod90d: t(`${NS}.overview.activityPeriod90d`),
+    activityPeriodAll: t(`${NS}.overview.activityPeriodAll`),
+    activityFilterLabel: t(`${NS}.overview.activityFilterLabel`),
+    activityFilterAll: t(`${NS}.overview.activityFilterAll`),
+    activityFilterProgram: t(`${NS}.overview.activityFilterProgram`),
+    activityFilterConversion: t(`${NS}.overview.activityFilterConversion`),
+    activityFilterSettlement: t(`${NS}.overview.activityFilterSettlement`),
+    planLevelStarter: t(`${NS}.overview.planLevelStarter`),
+    planLevelGrowth: t(`${NS}.overview.planLevelGrowth`),
+    planLevelBusiness: t(`${NS}.overview.planLevelBusiness`),
+    planLevelEnterprise: t(`${NS}.overview.planLevelEnterprise`),
+    recruitmentKpiVisits: t(`${NS}.overview.recruitmentKpiVisits`),
+    recruitmentKpiVisitsUnavailable: t(`${NS}.overview.recruitmentKpiVisitsUnavailable`),
+    recruitmentKpiApplications: t(`${NS}.overview.recruitmentKpiApplications`),
+    recruitmentKpiApproved: t(`${NS}.overview.recruitmentKpiApproved`),
+    recruitmentKpiPending: t(`${NS}.overview.recruitmentKpiPending`),
+    recruitmentRecentTitle: t(`${NS}.overview.recruitmentRecentTitle`),
+    recruitmentRecentOpen: t(`${NS}.overview.recruitmentRecentOpen`),
+    recruitmentRecentEmpty: t(`${NS}.overview.recruitmentRecentEmpty`),
+    recruitmentApplicantFallback: t(`${NS}.overview.recruitmentApplicantFallback`),
+    salesHubKpiPlaceholderNote: t(`${NS}.salesHub.kpiPlaceholderNote`),
   };
 }
 
