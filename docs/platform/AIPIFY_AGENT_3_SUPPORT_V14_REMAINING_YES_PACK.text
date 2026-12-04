@@ -1,0 +1,61 @@
+AIPIFY_AGENT_3 — REMAINING YES AFTER V14
+PREPARED ONLY. This file does not authorize apply, send, flag flip, or Production writes.
+Historical V13 tokens remain consumed/superseded and grant no new authority.
+
+Consumed / do not repeat:
+- YES_STAGING_SUPPORT_SIGNATURE_FIXTURE sha 882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
+  Staging residual 4fd17ea9-096b-4e47-96ff-1a847934b748 inactive — do not delete/reactivate.
+- YES_APPLY_SUPPORT_V8_V9_V11_PRODUCTION ledgers 20261130223906 / 20261130223955 / 20261130224636
+  V10 stays out.
+- YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V2_PRODUCTION sha 29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
+  Row 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 archived.
+
+1. MERCHANT INTAKE RPC — STAGING FIRST
+YES_APPLY_SUPPORT_MERCHANT_INTAKE_RPC_STAGING
+  env=staging:auedugihkduoaikfusqe
+  path=docs/platform/sql-candidates/platform_support_intake_merchant_create_v1.sql
+  SHA256=b04823dd7e7c75369b37500e65bfa806a5e8c197c9e0cd2eee137b975ba2a5ed
+  RPC=platform_support_intake_merchant_create
+  helper=_psmiv1_require_merchant_membership
+  program_kind=tenant_commercial
+  production=forbidden under this token
+Postflight required before any activation: function exists, channel check includes merchant,
+idempotency scope includes merchant, Growth Partner RPC unchanged, no email send path.
+
+2. MERCHANT FIXTURE + E2E (SEPARATE FROM APPLY)
+YES_STAGING_MERCHANT_SUPPORT_INTAKE_FIXTURE_AND_E2E
+  Must name exact synthetic actor user_id, program_id, membership role/status,
+  cleanup (restore membership), and expected ticket/notification effects.
+  Deny: suspended, terminated, anonymous, cross-program, Growth Partner actor on merchant RPC.
+  Do not invent actor/program IDs in this pack.
+
+3. MERCHANT FEATURE GATE ACTIVATION (AFTER 1+2 PASS)
+YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION
+  Flip only MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED + FEATURE_GATE after Staging E2E PASS.
+  Separate YES_SUPPORT_MODULE_CHANNEL_E2E for authenticated journey proof.
+
+4. BOUNDED EMAIL — still unapproved. Recipients are not invented.
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named>
+  event=<support_public_reply|sales_partner.message_received|announcement_published>
+  from=<verified sender>
+  reply_to=<verified reply-to>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+  No public support@ address. No Growth Academy/exam templates.
+
+5. SHARED MARKETING PUBLISH / STORAGE
+Do not activate SHARED_MARKETING_PUBLISH_ACTIVATED / WRITES / STORAGE without exact YES naming
+SQL candidate path, SHA, env, and writer contract. Withdraw remains out until authorized writer exists.
+Publication notice delivery bridge is wired fail-closed in ordinary code.
+
+6. PRODUCTION OPERATIONAL OWNER E2E
+Not authorized by V14. No Production ticket writes, notification smoke, signature fixture, or email.
+Owner session visual QA:
+  https://app.aipify.ai/platform/support
+  https://app.aipify.ai/app/support/requests
+  https://app.aipify.ai/app/sales-partner/help/contact
+  https://app.aipify.ai/partners/account/help/contact
+Case C28E10B3 stays read-only until a separate action YES.
+END.

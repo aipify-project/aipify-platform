@@ -537,6 +537,21 @@
       "fixedExceedsOrder": "Stała prowizja nie może przekraczać przykładowego zamówienia netto.",
       "percentInvalid": "Procent musi być między 0 a 100.",
       "empty": "Podaj wartości prowizji, aby zobaczyć przykład."
+    },
+    "helpContact": {
+      "title": "Kontakt z Aipify Support",
+      "intro": "Otwórz sprawę Support u Aipify dla programu merchant Sales Partner. Wiadomości firmy ze sprzedawcami pozostają w Wiadomościach.",
+      "blockedTitle": "Przyjmowanie zgłoszeń merchant Support nie jest jeszcze aktywne",
+      "blockedBody": "Aipify Support dla merchant Sales Partner jest przygotowany i zamknięty, dopóki Core nie autoryzuje przyjmowania. Użyj Wiadomości do komunikacji sprzedawcy z firmą w programie.",
+      "messagesCta": "Otwórz Wiadomości",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners mają osobną ścieżkę Support i nie wolno ich mieszać z merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Przygotowane · zamknięte",
+      "statusLive": "Aktywne",
+      "programLabel": "Program",
+      "emailTransportLabel": "Transport e-mail",
+      "emailTransportOff": "Wyłączony"
     }
   }
 }

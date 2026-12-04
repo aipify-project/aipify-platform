@@ -45,6 +45,12 @@ export {
   type PresenceNotificationWriteArgs,
 } from "./presence-notification-adapter";
 export {
+  deliverSharedMarketingPublicationNotices,
+  summarizePublicationDeliveryByProgram,
+  type PublicationNoticeDeliveryResult,
+  type PresenceNotificationRecorder,
+} from "./publication-notice-delivery";
+export {
   SHARED_MARKETING_E2E_CASES,
   STAGING_E2E_FIXTURE_IDS,
   evaluateChannelReady,

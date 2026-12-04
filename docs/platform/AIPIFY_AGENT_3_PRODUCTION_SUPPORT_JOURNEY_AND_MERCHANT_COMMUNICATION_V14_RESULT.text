@@ -1,0 +1,90 @@
+AIPIFY_AGENT_3_PRODUCTION_SUPPORT_JOURNEY_AND_MERCHANT_COMMUNICATION_V14 — RESULT
+Agent 3 | 2026-12-04 | COMPLETE=false
+Repo aipify-project/aipify-platform.
+Worktree /Users/veltrix/Development/aipify-agent3-support-production-journey-v14
+Branch agent/support-production-journey-v14 from origin/main 2db6984ce (#772).
+Production qbcqoixhrvhnuwphefvw. Staging auedugihkduoaikfusqe.
+No new SQL apply. No real email. No Production ticket/notification writes. No economic actions.
+
+1. V13 EVIDENCE ACCEPTED (READ-ONLY REVERIFY)
+Production ledger present exact:
+- 20261130223906 platform_support_core_security_final_closure_v8
+- 20261130223955 platform_support_core_security_final_closure_v9
+- 20261130224636 platform_support_core_security_final_closure_v11
+V10 not present. merchant_rpc exists=false. v8 notify trigger exists=true.
+Signatures: 1 active (prefix 4c213a86). No Staging residual reactivation.
+Template help_with_logging_in:
+- en c61f3862-6664-4802-bd47-a29f11a6524a active
+- no e68064f1-e2a4-47a1-9062-af66fd3c7f1f inactive
+- no 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 archived inactive
+PR ancestry on main:
+- #759 MERGED 652aa2870d2c8610bc1e9c1933d3c9693beb3579 (2026-12-04)
+- #756 MERGED 8958bc8cdc61ce40480bbde217a188c9ee1d8bf5 (2026-11-30)
+No reapply of V8/V9/V11. Historical V13 approvals have no new authority.
+
+2. PRODUCTION OWNER JOURNEY P0
+VISUAL_QA = BLOCKED (no authorized owner session / no SSO bypass).
+Agent remained read-only on Production tickets and notifications.
+Owner click paths (owner may act; agent must not):
+- https://app.aipify.ai/platform/support — templates (active vs archive), assignment, signature/locale, case C28E10B3
+- https://app.aipify.ai/app/support/requests — customer timeline, unread/archive, status
+- https://app.aipify.ai/app/sales-partner/help/contact — merchant Support surface (fail-closed)
+- https://app.aipify.ai/partners/account/help/contact — Growth Partners CSP contact (unchanged)
+- https://app.aipify.ai/app/sales-partner/messages — seller↔company plane (not Platform Support)
+Existing evidence ≠ new owner actions. No reply / mutate / notify / email as agent test.
+SUPPORT_EMAIL_TRANSPORT_ENABLED=false. SUPPORT_EMAIL_DELIVERY_LIVE remains gated off.
+
+3. MERCHANT SALES PARTNER SUPPORT (ORDINARY CODE + SEALED SQL)
+Implemented fail-closed merchant → Aipify Support path distinct from Growth Partners and from tenant-seller messages.
+Ordinary code:
+- lib/support-intake/merchant-intake.ts (+ merchant-intake.test.ts PASS)
+  gates MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED=false, FEATURE_GATE=false, live=false
+  RPC name platform_support_intake_merchant_create
+  program kind tenant_commercial; Growth Partner RPC named separately
+- app/api/sales-partner/support-intake/route.ts POST/GET — rejects client program/tenant IDs; fail-closed
+- app/app/sales-partner/help/contact/page.tsx — merchant-specific UI with i18n (en/no/sv/da/pl/uk)
+- Partners CSP contact left on /partners/account/help/contact
+- channel-activation-gates module notes sealed merchant SQL + required YES tokens
+Sealed SQL (PREPARED ONLY, not applied):
+- docs/platform/sql-candidates/platform_support_intake_merchant_create_v1.sql
+- SHA256 b04823dd7e7c75369b37500e65bfa806a5e8c197c9e0cd2eee137b975ba2a5ed
+- Exports SUPPORT_MERCHANT_INTAKE_SQL_PATH / SHA256 / RPCS in sql-candidate.ts
+Production postflight: platform_support_intake_merchant_create = false (expected).
+
+4. SHARED MARKETING P0
+Canonical publication notice delivery bridge wired and fail-closed:
+- lib/shared-marketing/publication-notice-delivery.ts (+ test PASS)
+- Exports via lib/shared-marketing/index.ts
+- app/api/shared-marketing/packages/route.ts POST probes deliverSharedMarketingPublicationNotices
+  with committed=false / event=null → writer_not_activated + publicationNotices.wired=true
+- SHARED_MARKETING_PUBLISH_ACTIVATED=false; no email on publication; withdraw still out of contract
+Unit: publication-notification / presence-notification-adapter / publication-notice-delivery PASS.
+
+5. EMAIL AND TEMPLATE CLOSURE
+- Active-only composer: English row retained active; archived Norwegian-tagged English row remains inactive.
+- Tenant seller email preview: TENANT_SELLER_EMAIL_SEND_ACTIVATED=false (email-preview.test.ts PASS).
+- aipify.com from blocked in preview; verified example domains allowed for preview only.
+- No provider activation. No send. Bounded Staging email YES remains prepared (owner-named recipients required).
+
+6. TESTS
+PASS:
+- lib/support-intake/merchant-intake.test.ts
+- lib/support-intake/support-intake.test.ts
+- lib/shared-marketing/publication-notice-delivery.test.ts
+- lib/shared-marketing/publication-notification.test.ts
+- lib/shared-marketing/presence-notification-adapter.test.ts
+- lib/tenant-seller-messages/email-preview.test.ts
+NOT RUN (authorization / session / Core writer missing):
+- Production owner browser E2E (assignment, reply mirror, unread, KPI)
+- Merchant intake Staging E2E (RPC not applied)
+- Shared marketing publish E2E (publish flag + writers off)
+- Real email transport
+- Visual QA authenticated surfaces
+
+7. RELEASE
+Ordinary-code PR for this RESULT ships when both Preview projects READY on exact HEAD and mandatory checks green; Production aliases must follow merge ancestry. No SQL, secrets, flag flips, or Production protected writes in this PR.
+
+COMPLETE=false
+Reason: authenticated customer/seller journeys and verified delivery are not proven; merchant RPC not applied; publish flag off; owner visual QA blocked; email transport off.
+Do not start Support V2 from this RESULT.
+END.

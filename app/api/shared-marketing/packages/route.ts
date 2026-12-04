@@ -4,6 +4,7 @@ import {
   SHARED_MARKETING_PUBLISH_ACTIVATED,
   SHARED_MARKETING_STORAGE_ACTIVATED,
   SHARED_MARKETING_WRITES_ACTIVATED,
+  deliverSharedMarketingPublicationNotices,
 } from "@/lib/shared-marketing";
 import {
   isDatabaseExecutionError,
@@ -72,13 +73,33 @@ export async function GET(request: Request) {
   }
 }
 
+/**
+ * Publish / package write stays fail-closed until Agent 4 writers + flags are live.
+ * After a future committed publish, call deliverSharedMarketingPublicationNotices
+ * with server-resolved recipients — never draft, never cross-program, no email.
+ */
 export async function POST() {
+  const deliveryProbe = await deliverSharedMarketingPublicationNotices({
+    event: null,
+    publicationStatus: "published",
+    committed: false,
+    recipients: [],
+    resolveTenantIdForSeller: () => null,
+  });
+
   return NextResponse.json(
     {
       saved: false,
       persisted: false,
       error: API_ERROR_CODES.writer_not_activated,
       writesActivated: SHARED_MARKETING_WRITES_ACTIVATED,
+      publishActivated: SHARED_MARKETING_PUBLISH_ACTIVATED,
+      storageActivated: SHARED_MARKETING_STORAGE_ACTIVATED,
+      publicationNotices: {
+        ok: deliveryProbe.ok,
+        reason: deliveryProbe.ok ? null : deliveryProbe.reason,
+        wired: true,
+      },
     },
     { status: 403 },
   );
