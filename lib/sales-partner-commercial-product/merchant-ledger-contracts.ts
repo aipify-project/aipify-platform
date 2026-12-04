@@ -93,6 +93,59 @@ export function mapConversionEventsToActivity(
   }));
 }
 
+export function mapSettlementRowsToActivity(
+  rows: MerchantSettlementListRow[],
+): Agent2ActivityFeedItem[] {
+  return rows.map((r) => ({
+    kind: "merchant_settlement_status" as const,
+    entityId: r.id,
+    occurredAt: r.confirmed_at ?? r.created_at,
+    titleKey: `merchant.settlement.${r.status}`,
+    href: `/app/sales-partner/sales?tab=settlements&settlement=${encodeURIComponent(r.id)}`,
+    amountMinor: r.amount_minor,
+    currency: r.currency,
+  }));
+}
+
+/** Monthly series from Core conversion events — never demo fixtures. */
+export function buildMonthlySeriesFromConversions(
+  rows: MerchantConversionListRow[],
+): Array<{
+  month: string;
+  revenueMinor: number;
+  commissionMinor: number;
+  currency: string;
+}> {
+  const buckets = new Map<
+    string,
+    { revenueMinor: number; commissionMinor: number; currency: string }
+  >();
+  for (const row of rows) {
+    if (!/^[A-Z]{3}$/.test(row.currency || "")) continue;
+    const occurred = Date.parse(row.occurred_at);
+    if (Number.isNaN(occurred)) continue;
+    const d = new Date(occurred);
+    const month = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+    const key = `${month}:${row.currency}`;
+    const cur = buckets.get(key) ?? {
+      revenueMinor: 0,
+      commissionMinor: 0,
+      currency: row.currency,
+    };
+    cur.revenueMinor += row.net_eligible_minor || 0;
+    cur.commissionMinor += row.commission_minor || 0;
+    buckets.set(key, cur);
+  }
+  return [...buckets.entries()]
+    .map(([key, v]) => ({
+      month: key.split(":")[0]!,
+      revenueMinor: v.revenueMinor,
+      commissionMinor: v.commissionMinor,
+      currency: v.currency,
+    }))
+    .sort((a, b) => a.month.localeCompare(b.month));
+}
+
 export function buildAgent2ResultsSummary(
   ledger: MerchantCommissionLedgerRow[],
   settlements: MerchantSettlementListRow[],

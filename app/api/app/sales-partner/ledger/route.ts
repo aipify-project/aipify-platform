@@ -16,7 +16,10 @@ import { buildDashboardResultsView } from "@/lib/sales-partner-commercial-produc
 import {
   MERCHANT_LEDGER_RPC,
   buildAgent2ResultsSummary,
+  buildMonthlySeriesFromConversions,
   mapConversionEventsToActivity,
+  mapSettlementRowsToActivity,
+  type Agent2ActivityFeedItem,
   type MerchantCommissionLedgerRow,
   type MerchantConversionListRow,
   type MerchantSettlementListRow,
@@ -30,9 +33,38 @@ function asArray<T>(value: unknown, key: string): T[] {
   return Array.isArray(bag[key]) ? (bag[key] as T[]) : [];
 }
 
+function pickPrimaryCurrency(
+  byCurrency: Record<string, number>,
+  fallback: string | null,
+): string | null {
+  const keys = Object.keys(byCurrency).filter((c) => /^[A-Z]{3}$/.test(c));
+  if (keys.length === 1) return keys[0]!;
+  if (fallback && /^[A-Z]{3}$/.test(fallback)) return fallback;
+  return keys[0] ?? null;
+}
+
+function sumCurrencyBag(byCurrency: Record<string, number>, currency: string | null): number {
+  if (!currency) return Object.values(byCurrency).reduce((a, b) => a + b, 0);
+  return byCurrency[currency] ?? 0;
+}
+
+function mergeActivityByTime(
+  conversion: Agent2ActivityFeedItem[],
+  settlement: Agent2ActivityFeedItem[],
+): Agent2ActivityFeedItem[] {
+  return [...conversion, ...settlement].sort((a, b) => {
+    const ta = Date.parse(a.occurredAt);
+    const tb = Date.parse(b.occurredAt);
+    if (Number.isNaN(ta) && Number.isNaN(tb)) return 0;
+    if (Number.isNaN(ta)) return 1;
+    if (Number.isNaN(tb)) return -1;
+    return tb - ta;
+  });
+}
+
 /**
- * Merchant ledger — fail-closed until SCC readers YES-applied
- * (MERCHANT_LEDGER_CORE_READY). When ready, calls Core list RPCs only.
+ * Merchant ledger — Core list RPCs when MERCHANT_LEDGER_CORE_READY.
+ * Agent 2 Activity/Results consume agent2.activity + agent2.resultsSummary.
  * Never invents sales/commission rows.
  */
 export async function GET(request: Request) {
@@ -75,6 +107,7 @@ export async function GET(request: Request) {
         agent2: {
           activity: [],
           resultsSummary: null,
+          sellerOverview: null,
         },
         handoff: "agent4_sales_commission_center_readers",
         coreReady: false,
@@ -118,9 +151,7 @@ export async function GET(request: Request) {
 
     const status = resolveMerchantLedgerStatus(surface, { rowCount: rows.length });
 
-    let activity = mapConversionEventsToActivity(
-      surface === "sales" ? (rows as MerchantConversionListRow[]) : [],
-    );
+    let conversionRows: MerchantConversionListRow[] = [];
     let ledgerRows: MerchantCommissionLedgerRow[] = [];
     let settlementRows: MerchantSettlementListRow[] = [];
 
@@ -129,6 +160,7 @@ export async function GET(request: Request) {
     } else if (surface === "settlements") {
       settlementRows = rows as MerchantSettlementListRow[];
     } else {
+      conversionRows = rows as MerchantConversionListRow[];
       const [ledgerRes, settleRes] = await Promise.all([
         supabase.rpc(MERCHANT_LEDGER_RPC.listCommissionLedger, {
           p_program_key: "tenant_commercial",
@@ -141,20 +173,87 @@ export async function GET(request: Request) {
       ]);
       ledgerRows = asArray<MerchantCommissionLedgerRow>(ledgerRes.data, "entries");
       settlementRows = asArray<MerchantSettlementListRow>(settleRes.data, "settlements");
-      activity = mapConversionEventsToActivity(rows as MerchantConversionListRow[]);
     }
 
+    if (surface !== "sales") {
+      const convRes = await supabase.rpc(MERCHANT_LEDGER_RPC.listConversionEvents, {
+        p_program_key: "tenant_commercial",
+        p_limit: 100,
+      });
+      conversionRows = asArray<MerchantConversionListRow>(convRes.data, "events");
+      if (surface === "commissions") {
+        const settleRes = await supabase.rpc(MERCHANT_LEDGER_RPC.listSettlements, {
+          p_program_key: "tenant_commercial",
+          p_limit: 100,
+        });
+        settlementRows = asArray<MerchantSettlementListRow>(settleRes.data, "settlements");
+      }
+      if (surface === "settlements") {
+        const ledgerRes = await supabase.rpc(MERCHANT_LEDGER_RPC.listCommissionLedger, {
+          p_program_key: "tenant_commercial",
+          p_limit: 100,
+        });
+        ledgerRows = asArray<MerchantCommissionLedgerRow>(ledgerRes.data, "entries");
+      }
+    }
+
+    const activity = mergeActivityByTime(
+      mapConversionEventsToActivity(conversionRows),
+      mapSettlementRowsToActivity(settlementRows),
+    );
     const resultsSummary = buildAgent2ResultsSummary(ledgerRows, settlementRows);
+    const series = buildMonthlySeriesFromConversions(conversionRows);
+
+    const primaryCurrency =
+      pickPrimaryCurrency(resultsSummary.earnedCommissionMinorByCurrency, null) ??
+      pickPrimaryCurrency(
+        Object.fromEntries(
+          conversionRows
+            .filter((r) => /^[A-Z]{3}$/.test(r.currency || ""))
+            .map((r) => [r.currency, 1]),
+        ),
+        conversionRows[0]?.currency ?? null,
+      );
+
+    const netRevenueMinor = conversionRows
+      .filter((r) => !primaryCurrency || r.currency === primaryCurrency)
+      .reduce((sum, r) => sum + (r.net_eligible_minor || 0), 0);
+
     const results = buildDashboardResultsView({
       sales: resolveMerchantLedgerStatus("sales", {
-        rowCount: surface === "sales" ? rows.length : undefined,
+        rowCount: conversionRows.length,
       }),
       commissions: resolveMerchantLedgerStatus("commissions", {
         rowCount: ledgerRows.length,
       }),
-      series: null,
-      kpis: null,
+      series,
+      kpis: {
+        confirmedSalesCount: conversionRows.length,
+        netRevenueMinor,
+        commissionEarnedMinor: sumCurrencyBag(
+          resultsSummary.earnedCommissionMinorByCurrency,
+          primaryCurrency,
+        ),
+        currency: primaryCurrency,
+      },
     });
+
+    let sellerOverview: unknown = null;
+    const overviewRes = await supabase.rpc(MERCHANT_LEDGER_RPC.listSellerOverview, {
+      p_program_key: "tenant_commercial",
+      p_limit: 50,
+    });
+    if (!overviewRes.error && overviewRes.data && typeof overviewRes.data === "object") {
+      const ov = overviewRes.data as Record<string, unknown>;
+      if (ov.ok === true) {
+        sellerOverview = {
+          definition: ov.definition ?? "merchant_seller_overview_v1",
+          membershipId: ov.membership_id ?? null,
+          events: Array.isArray(ov.events) ? ov.events : [],
+          settlements: Array.isArray(ov.settlements) ? ov.settlements : [],
+        };
+      }
+    }
 
     return NextResponse.json({
       ok: true,
@@ -164,6 +263,7 @@ export async function GET(request: Request) {
       agent2: {
         activity,
         resultsSummary,
+        sellerOverview,
       },
       handoff: "agent2_activity_results_contract",
       coreReady: true,

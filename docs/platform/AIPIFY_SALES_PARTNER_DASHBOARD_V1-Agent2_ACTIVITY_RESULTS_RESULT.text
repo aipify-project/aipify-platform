@@ -1,0 +1,86 @@
+AIPIFY_SALES_PARTNER_DASHBOARD_V1 — Agent 2 ACTIVITY/RESULTS FUNCTIONAL CLOSURE RESULT
+Date: 2026-12-04 | Agent: 2 | Cost Control V2
+Branch: agent/app-sales-partner-dashboard-v1-20261204
+Handoff: docs/platform/AIPIFY_SCC_AGENT2_ACTIVITY_RESULTS_HANDOFF.text
+
+================================================================
+STATUS
+================================================================
+COMPLETE = YES (code path)
+NO SQL · NO Stripe · NO payouts · NO Production fixtures · NO hub rebuild
+MERCHANT_LEDGER_CORE_READY = true (Agent 4 handoff)
+Activity + Results consume GET /api/app/sales-partner/ledger agent2 contract only.
+
+================================================================
+STEP 1 — PERMANENT GLOBAL DESIGN STANDARD
+================================================================
+Updated:
+  AGENTS.md — Permanent Aipify Global Design Standard
+  .cursor/rules/aipify-global-design-standard.mdc (alwaysApply: true)
+Consolidates 1560 width, icon registry, menus/nav, colors, purple sidebar,
+green selection, purple icon wells, status icon+text, compact CTAs, shared
+cards/KPI/tables/charts, counts 0, money 0,00+currency, percent 0,00 %,
+no dash placeholders, localized unverified, no fabricated values, dynamic
+language register, responsive, no overflow, no agent/YES/developer copy in
+operational UI, professional localized errors. No repository-wide redesign.
+
+================================================================
+STEP 2 — PERMANENT PROTECTED SQL APPROVAL DOCUMENTATION
+================================================================
+Updated:
+  AGENTS.md — Permanent protected SQL approval documentation
+  .cursor/rules/aipify-protected-sql-approval-documentation.mdc (alwaysApply: true)
+Every protected SQL YES request must include committed+pushed:
+  SQL candidate · exact SHA256 · RESULT · YES PACK · rollback/recovery ·
+  GitHub commit SHA + direct file links.
+No local-only approval artifacts. Cost Control V2 preserved.
+
+================================================================
+STEP 3 — ACTIVITY / RESULTS INTEGRATION
+================================================================
+Authoritative contracts reused (no parallel register):
+  lib/sales-partner-commercial-product/merchant-ledger-contracts.ts
+  lib/sales-partner-commercial-product/ledger-numeric-display.ts
+  GET /api/app/sales-partner/ledger
+
+Ledger response (coreReady=true):
+  agent2.activity — conversion + settlement rows (time-sorted)
+  agent2.resultsSummary — earned / paid / pending / ready from Core
+  agent2.sellerOverview — personal seller overview when membership active
+  results.kpis + results.series — from Core conversions (monthly buckets)
+  empty verified shows 0 / 0,00 — never dash / never demo chart
+
+UI:
+  SalesPartnerDashboardActivityPanel → ledger agent2.activity
+  SalesPartnerDashboardResultsPanel → results + agent2.resultsSummary + seller overview
+  Global Design Standard applied (icon wells, compact CTAs, numeric helpers)
+
+i18n: en/no/sv/da/pl/uk/es growthPartners overview keys for conversion/settlement
+kinds + seller overview copy.
+
+Tests: merchant-ledger-contracts · ledger-numeric-display · dashboard-results PASS
+tsc --noEmit: PASS
+
+================================================================
+OUT OF SCOPE (honored)
+================================================================
+SQL · Stripe · payouts · Product Store/SLC rebuild · demodata · unnecessary builds
+
+================================================================
+GITHUB LINKS (fill after push)
+================================================================
+Commit: REPLACE_SHA
+AGENTS.md: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/AGENTS.md
+Design rule: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/.cursor/rules/aipify-global-design-standard.mdc
+Approval rule: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/.cursor/rules/aipify-protected-sql-approval-documentation.mdc
+Ledger route: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/app/api/app/sales-partner/ledger/route.ts
+Contracts: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/lib/sales-partner-commercial-product/merchant-ledger-contracts.ts
+Numeric display: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/lib/sales-partner-commercial-product/ledger-numeric-display.ts
+Activity panel: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/components/app/sales-partner-commercial/SalesPartnerDashboardActivityPanel.tsx
+Results panel: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/components/app/sales-partner-commercial/SalesPartnerDashboardResultsPanel.tsx
+This RESULT: https://github.com/aipify-project/aipify-platform/blob/REPLACE_SHA/docs/platform/AIPIFY_SALES_PARTNER_DASHBOARD_V1-Agent2_ACTIVITY_RESULTS_RESULT.text
+
+VISUAL_QA: BLOCKED (no authenticated browser session in this run)
+CODE_LIVE: pending ordinary auto-merge / Vercel when CI green
+
+STOP.
