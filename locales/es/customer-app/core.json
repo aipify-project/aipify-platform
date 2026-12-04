@@ -1051,19 +1051,29 @@
       "markRead": "Marcar como leído"
     },
     "panel": {
-      "title": "Mensajes",
-      "subtitle": "Mensajes con vendedores autorizados de su programa.",
+      "title": "Centro de comunicación",
+      "subtitle": "Mantén el contacto con tu equipo de vendedores.",
       "emptyTitle": "Aún no hay mensajes",
-      "emptyBody": "Los mensajes enviados o recibidos aparecerán aquí.",
+      "emptyBody": "Inicia una conversación con un vendedor autorizado.",
       "loadError": "No se pudieron cargar los mensajes. Inténtelo de nuevo.",
       "retry": "Intentar de nuevo",
       "unreadBadge": "No leídos",
-      "composePlaceholder": "Escriba un mensaje",
+      "composePlaceholder": "Escribe un mensaje…",
       "send": "Enviar",
       "sending": "Enviando",
       "recordedHint": "Guardado en Aipify. Registrado no es lo mismo que entregado o leído.",
       "noProgram": "No hay un programa activo disponible para mensajes.",
-      "licensePending": "Los mensajes se abrirán cuando la licencia comercial esté activa para esta organización."
+      "licensePending": "Los mensajes se abrirán cuando la licencia comercial esté activa para esta organización.",
+      "kpiUnread": "Mensajes no leídos",
+      "kpiAwaiting": "Esperando respuesta",
+      "kpiConversations": "Conversaciones",
+      "newMessage": "Nuevo mensaje",
+      "newMessageHint": "Elige un vendedor de conversaciones recientes. La búsqueda completa llega con el YES del directorio.",
+      "cancelCompose": "Cancelar",
+      "subjectPlaceholder": "Asunto",
+      "announcementsUnavailable": "Los anuncios aún no están disponibles en este panel.",
+      "statusUnread": "No leído",
+      "statusRead": "Leído"
     }
   },
   "websiteKompisConnection": {

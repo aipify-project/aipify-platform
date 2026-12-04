@@ -41,5 +41,6 @@ assert.equal(sanitizeFeedbackPageUrl("not-a-path"), "");
 
 assert.equal(mapVocSubmitError("violates foreign key constraint"), "unavailable");
 assert.equal(mapVocSubmitError("Not authorized"), "forbidden");
+assert.equal(mapVocSubmitError("ready_candidate required"), "workspace_unavailable");
 
 console.log("submit-contract.test.ts: ok");

@@ -205,6 +205,7 @@ export type VocWidgetLabels = {
     invalid: string;
     unauthorized: string;
     forbidden: string;
+    workspaceUnavailable: string;
     unavailable: string;
     rateLimited: string;
   };

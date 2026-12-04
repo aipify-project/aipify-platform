@@ -8124,19 +8124,29 @@
       "markRead": "Markera som läst"
     },
     "panel": {
-      "title": "Meddelanden",
-      "subtitle": "Meddelanden med behöriga säljare i ditt program.",
+      "title": "Kommunikationscenter",
+      "subtitle": "Håll kontakten med ditt säljteam.",
       "emptyTitle": "Inga meddelanden ännu",
-      "emptyBody": "När du skickar eller tar emot ett meddelande visas det här.",
+      "emptyBody": "Starta en konversation med en behörig säljare.",
       "loadError": "Meddelandena kunde inte laddas. Försök igen.",
       "retry": "Försök igen",
       "unreadBadge": "Oläst",
-      "composePlaceholder": "Skriv ett meddelande",
+      "composePlaceholder": "Skriv ett meddelande…",
       "send": "Skicka",
       "sending": "Skickar",
       "recordedHint": "Sparat i Aipify. Registrerat är inte samma sak som levererat eller läst.",
       "noProgram": "Inget aktivt program finns för meddelanden.",
-      "licensePending": "Meddelanden öppnas när den kommersiella licensen är aktiv för organisationen."
+      "licensePending": "Meddelanden öppnas när den kommersiella licensen är aktiv för organisationen.",
+      "kpiUnread": "Olästa meddelanden",
+      "kpiAwaiting": "Väntar på svar",
+      "kpiConversations": "Konversationer",
+      "newMessage": "Nytt meddelande",
+      "newMessageHint": "Välj en säljare från senaste konversationer. Full säljsökning kommer med separat YES för katalog.",
+      "cancelCompose": "Avbryt",
+      "subjectPlaceholder": "Ämne",
+      "announcementsUnavailable": "Tillkännagivanden är inte tillgängliga i den här panelen ännu.",
+      "statusUnread": "Oläst",
+      "statusRead": "Läst"
     }
   }
 }

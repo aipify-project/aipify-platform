@@ -24,6 +24,7 @@ export type VocSubmitDenial =
   | "invalid_priority"
   | "unauthorized"
   | "forbidden"
+  | "workspace_unavailable"
   | "unavailable"
   | "rate_limited";
 
@@ -103,6 +104,16 @@ export function parseVocSubmitBody(
 export function mapVocSubmitError(message: string | null | undefined): VocSubmitDenial {
   const m = (message ?? "").toLowerCase();
   if (m.includes("unauthorized") || m.includes("not authenticated")) return "unauthorized";
+  // Company alignment is installed; remaining denials are usually tenant resolve
+  // (ready_candidate / company_id) — surface as workspace, not generic unavailable.
+  if (
+    m.includes("ready_candidate") ||
+    m.includes("company_id") ||
+    m.includes("no customer") ||
+    m.includes("organization")
+  ) {
+    return "workspace_unavailable";
+  }
   if (m.includes("forbidden") || m.includes("not authorized")) return "forbidden";
   if (m.includes("empty_title")) return "empty_title";
   if (m.includes("empty_description")) return "empty_description";
@@ -118,6 +129,7 @@ export const VOC_SUBMIT_ERROR_KEYS: Record<VocSubmitDenial, string> = {
   invalid_priority: "customerApp.voiceOfCustomer.errors.invalid",
   unauthorized: "customerApp.voiceOfCustomer.errors.unauthorized",
   forbidden: "customerApp.voiceOfCustomer.errors.forbidden",
+  workspace_unavailable: "customerApp.voiceOfCustomer.errors.workspaceUnavailable",
   unavailable: "customerApp.voiceOfCustomer.errors.unavailable",
   rate_limited: "customerApp.voiceOfCustomer.errors.rateLimited",
 };
