@@ -1068,7 +1068,7 @@
       "kpiAwaiting": "Esperando respuesta",
       "kpiConversations": "Conversaciones",
       "newMessage": "Nuevo mensaje",
-      "newMessageHint": "Elige un vendedor de conversaciones recientes. La búsqueda completa llega con el YES del directorio.",
+      "newMessageHint": "Elija un vendedor activo autorizado del directorio del programa.",
       "cancelCompose": "Cancelar",
       "subjectPlaceholder": "Asunto",
       "announcementsUnavailable": "Los anuncios aún no están disponibles en este panel.",
@@ -1079,12 +1079,12 @@
       "kpiUnavailable": "Aún no disponible",
       "newAnnouncement": "Nuevo anuncio",
       "sellerGroups": "Grupos de vendedores",
-      "corePendingHint": "Los anuncios y grupos de vendedores se abren tras Communication Center Core YES.",
+      "corePendingHint": "Los grupos de vendedores se abren tras el núcleo aditivo de grupos de Communication Center. Borradores y programados están en Comunicaciones.",
       "folderAnnouncements": "Anuncios",
       "folderDrafts": "Borradores",
       "folderScheduled": "Programado",
       "sellersUnavailable": "El recuento de vendedores se abre con el directorio autoritativo.",
-      "announcementsCountUnavailable": "Los recuentos de anuncios se abren con el Core de anuncios."
+      "announcementsCountUnavailable": "El recuento de anuncios aparece cuando el núcleo de Comunicaciones está disponible para la organización."
     }
   },
   "websiteKompisConnection": {

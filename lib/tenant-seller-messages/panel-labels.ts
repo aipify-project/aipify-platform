@@ -98,13 +98,13 @@ export async function getTenantSellerMessagesPanelLabels(
     newMessage: str(panel.newMessage, "New message"),
     newMessageHint: str(
       panel.newMessageHint,
-      "Choose a seller from recent conversations. Full seller search arrives with the directory YES.",
+      "Choose an authorised active seller from your programme directory.",
     ),
     newAnnouncement: str(panel.newAnnouncement, "New announcement"),
     sellerGroups: str(panel.sellerGroups, "Seller groups"),
     corePendingHint: str(
       panel.corePendingHint,
-      "Announcements and seller groups open after Communication Center Core YES.",
+      "Seller groups open after additive Communication Center groups Core. Drafts and scheduled stay on the Communications surface.",
     ),
     cancelCompose: str(panel.cancelCompose, "Cancel"),
     subjectPlaceholder: str(panel.subjectPlaceholder, "Subject"),

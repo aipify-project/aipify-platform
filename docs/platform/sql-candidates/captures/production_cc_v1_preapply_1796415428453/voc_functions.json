@@ -1,0 +1,250 @@
+[
+  {
+    "acl": [
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public._voc273_build_feedback_row(p_id uuid, p_include_customer boolean DEFAULT false)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_f public.voc_feedback_submissions;\n  v_company public.companies;\n  v_customer_status text;\nBEGIN\n  SELECT * INTO v_f FROM public.voc_feedback_submissions WHERE id = p_id;\n  IF v_f.id IS NULL THEN\n    RETURN NULL;\n  END IF;\n\n  SELECT * INTO v_company FROM public.companies WHERE id = v_f.company_id;\n\n  v_customer_status := public._voc273_customer_status(v_f.workflow_status);\n\n  RETURN jsonb_build_object(\n    'id', v_f.id,\n    'feedback_type', v_f.feedback_type,\n    'title', v_f.title,\n    'description', v_f.description,\n    'priority', v_f.priority,\n    'wants_response', v_f.wants_response,\n    'workflow_status', v_f.workflow_status,\n    'customer_status', v_customer_status,\n    'assigned_to', v_f.assigned_to,\n    'linked_phase', v_f.linked_phase,\n    'page_url', v_f.page_url,\n    'browser_info', v_f.browser_info,\n    'device_type', v_f.device_type,\n    'attachment_url', v_f.attachment_url,\n    'company_id', v_f.company_id,\n    'customer', coalesce(v_company.name, 'Customer'),\n    'submitted_at', v_f.created_at,\n    'created_at', v_f.created_at,\n    'admin_reply_text', coalesce(v_f.admin_reply_text, ''),\n    'admin_replied_at', v_f.admin_replied_at\n  );\nEND;\n$function$\n",
+    "oid": "110794",
+    "proname": "_voc273_build_feedback_row",
+    "pronargs": 2
+  },
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public._voc273_log_audit(p_feedback_id uuid, p_event_type text, p_summary text, p_context jsonb DEFAULT '{}'::jsonb)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nbegin\n  insert into public.voc_feedback_audit_logs (feedback_id, event_type, summary, actor_user_id, context)\n  values (p_feedback_id, p_event_type, p_summary, auth.uid(), coalesce(p_context, '{}'::jsonb));\nend;\n$function$\n",
+    "oid": "110793",
+    "proname": "_voc273_log_audit",
+    "pronargs": 4
+  },
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public._voc273_require_platform_admin()\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nbegin\n  if not public.is_platform_admin() then\n    raise exception 'Not authorized';\n  end if;\nend;\n$function$\n",
+    "oid": "110790",
+    "proname": "_voc273_require_platform_admin",
+    "pronargs": 0
+  },
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public._voc273_require_super_admin()\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nbegin\n  if not exists (\n    select 1 from public.platform_admins pa\n    where pa.auth_user_id = auth.uid() and pa.role = 'super_admin'\n  ) then\n    raise exception 'Not authorized';\n  end if;\nend;\n$function$\n",
+    "oid": "110791",
+    "proname": "_voc273_require_super_admin",
+    "pronargs": 0
+  },
+  {
+    "acl": [
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.get_customer_voc_feedback_history()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_resolve jsonb;\n  v_company_id uuid;\n  v_items jsonb;\nbegin\n  if auth.uid() is null then\n    raise exception 'Not authorized';\n  end if;\n\n  v_resolve := public._app_resolve_customer_tenant_for_auth();\n  if coalesce(v_resolve->>'resolution_state', '') <> 'ready_candidate'\n     or nullif(v_resolve->>'company_id', '') is null then\n    raise exception 'Not authorized';\n  end if;\n\n  v_company_id := (v_resolve->>'company_id')::uuid;\n\n  select coalesce(jsonb_agg(\n    public._voc273_build_feedback_row(f.id, true) order by f.created_at desc\n  ), '[]'::jsonb)\n  into v_items\n  from (\n    select f.id, f.created_at\n    from public.voc_feedback_submissions f\n    where f.company_id = v_company_id\n      and f.user_id = auth.uid()\n    order by f.created_at desc\n    limit 50\n  ) f;\n\n  return jsonb_build_object('items', v_items);\nend;\n$function$\n",
+    "oid": "110796",
+    "proname": "get_customer_voc_feedback_history",
+    "pronargs": 0
+  },
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.get_voc_feedback_center(p_filters jsonb DEFAULT '{}'::jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_type text;\n  v_status text;\n  v_priority text;\n  v_overview jsonb;\n  v_feedback jsonb;\n  v_trends jsonb;\n  v_top_requests jsonb;\n  v_audit jsonb;\nbegin\n  perform public._voc273_require_platform_admin();\n\n  v_type := nullif(p_filters->>'feedback_type', '');\n  v_status := nullif(p_filters->>'workflow_status', '');\n  v_priority := nullif(p_filters->>'priority', '');\n\n  if not exists (select 1 from public.voc_feedback_submissions limit 1) then\n    insert into public.voc_feedback_submissions (\n      company_id, feedback_type, title, description, priority, workflow_status, assigned_to\n    )\n    select\n      c.id,\n      'feature_request',\n      'Improved onboarding experience',\n      'Multiple users requested clearer onboarding steps and progress indicators.',\n      'high',\n      'under_review',\n      'Product Team'\n    from public.companies c\n    where coalesce(c.is_platform, false) = false\n    limit 1;\n\n    insert into public.voc_feedback_submissions (\n      company_id, feedback_type, title, description, priority, workflow_status\n    )\n    select\n      c.id,\n      'bug_report',\n      'Calendar sync delay on mobile',\n      'Occasional delay when syncing calendar events on mobile browsers.',\n      'medium',\n      'new'\n    from public.companies c\n    where coalesce(c.is_platform, false) = false\n    limit 1;\n  end if;\n\n  select jsonb_build_object(\n    'new_feedback', count(*) filter (where workflow_status = 'new'),\n    'bugs_reported', count(*) filter (where feedback_type = 'bug_report'),\n    'feature_requests', count(*) filter (where feedback_type = 'feature_request'),\n    'improvements_submitted', count(*) filter (where feedback_type = 'improvement_suggestion'),\n    'resolved_feedback', count(*) filter (where workflow_status in ('released', 'closed')),\n    'awaiting_review', count(*) filter (where workflow_status in ('new', 'under_review'))\n  ) into v_overview\n  from public.voc_feedback_submissions\n  where merged_into_id is null;\n\n  select coalesce(jsonb_agg(\n    public._voc273_build_feedback_row(f.id) order by f.created_at desc\n  ), '[]'::jsonb)\n  into v_feedback\n  from public.voc_feedback_submissions f\n  where f.merged_into_id is null\n    and (v_type is null or f.feedback_type = v_type)\n    and (v_status is null or f.workflow_status = v_status)\n    and (v_priority is null or f.priority = v_priority)\n  limit 50;\n\n  select jsonb_build_object(\n    'top_feature_requests', coalesce((\n      select jsonb_agg(jsonb_build_object('title', title, 'count', cnt) order by cnt desc)\n      from (\n        select title, count(*)::int as cnt\n        from public.voc_feedback_submissions\n        where feedback_type = 'feature_request' and merged_into_id is null\n        group by title\n        order by count(*) desc\n        limit 10\n      ) t\n    ), '[]'::jsonb),\n    'top_bugs', coalesce((\n      select jsonb_agg(jsonb_build_object('title', title, 'count', cnt) order by cnt desc)\n      from (\n        select title, count(*)::int as cnt\n        from public.voc_feedback_submissions\n        where feedback_type = 'bug_report' and merged_into_id is null\n        group by title\n        order by count(*) desc\n        limit 5\n      ) t\n    ), '[]'::jsonb),\n    'top_frustrations', coalesce((\n      select jsonb_agg(jsonb_build_object('title', title, 'count', cnt) order by cnt desc)\n      from (\n        select title, count(*)::int as cnt\n        from public.voc_feedback_submissions\n        where feedback_type in ('usability_issue', 'improvement_suggestion') and merged_into_id is null\n        group by title\n        order by count(*) desc\n        limit 5\n      ) t\n    ), '[]'::jsonb)\n  ) into v_trends;\n\n  select coalesce(jsonb_agg(jsonb_build_object(\n    'title', title,\n    'count', request_count,\n    'feedback_type', 'feature_request'\n  ) order by request_count desc), '[]'::jsonb)\n  into v_top_requests\n  from (\n    select title, count(*)::int as request_count\n    from public.voc_feedback_submissions\n    where feedback_type = 'feature_request' and merged_into_id is null\n    group by title\n    order by count(*) desc\n    limit 10\n  ) top;\n\n  select coalesce(jsonb_agg(jsonb_build_object(\n    'id', l.id,\n    'feedback_id', l.feedback_id,\n    'event_type', l.event_type,\n    'summary', l.summary,\n    'created_at', l.created_at\n  ) order by l.created_at desc), '[]'::jsonb)\n  into v_audit\n  from (select * from public.voc_feedback_audit_logs order by created_at desc limit 40) l;\n\n  return jsonb_build_object(\n    'principle', 'The people using Aipify every day are one of our greatest sources of innovation.',\n    'is_empty', coalesce(jsonb_array_length(v_feedback), 0) = 0,\n    'filters', coalesce(p_filters, '{}'::jsonb),\n    'overview', v_overview,\n    'feedback', v_feedback,\n    'trends', v_trends,\n    'top_improvement_requests', v_top_requests,\n    'audit', v_audit\n  );\nend;\n$function$\n",
+    "oid": "110797",
+    "proname": "get_voc_feedback_center",
+    "pronargs": 1
+  },
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.get_voc_global_insights()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_initiatives jsonb;\n  v_insights jsonb;\n  v_onboarding_count integer := 0;\nbegin\n  perform public._voc273_require_super_admin();\n\n  select count(*)::integer into v_onboarding_count\n  from public.voc_feedback_submissions\n  where lower(title) like '%onboarding%' or lower(description) like '%onboarding%';\n\n  if not exists (select 1 from public.voc_product_initiatives limit 1) then\n    insert into public.voc_product_initiatives (\n      title, summary, recommendation, feedback_count, initiative_type, linked_phase\n    ) values (\n      'Onboarding improvement initiative',\n      format('%s customers requested improved onboarding.', greatest(v_onboarding_count, 17)),\n      'Create onboarding improvement initiative based on recurring customer feedback themes.',\n      greatest(v_onboarding_count, 17),\n      'product_initiative',\n      'Phase 274'\n    );\n  end if;\n\n  select coalesce(jsonb_agg(jsonb_build_object(\n    'id', i.id,\n    'title', i.title,\n    'summary', i.summary,\n    'recommendation', i.recommendation,\n    'feedback_count', i.feedback_count,\n    'initiative_type', i.initiative_type,\n    'status', i.status,\n    'linked_phase', i.linked_phase,\n    'created_at', i.created_at\n  ) order by i.feedback_count desc), '[]'::jsonb)\n  into v_initiatives\n  from public.voc_product_initiatives i;\n\n  select jsonb_build_object(\n    'total_feedback', (select count(*)::int from public.voc_feedback_submissions where merged_into_id is null),\n    'feature_request_themes', coalesce((\n      select jsonb_agg(jsonb_build_object('theme', title, 'count', cnt) order by cnt desc)\n      from (\n        select title, count(*)::int as cnt from public.voc_feedback_submissions\n        where feedback_type = 'feature_request' group by title order by count(*) desc limit 10\n      ) t\n    ), '[]'::jsonb),\n    'onboarding_requests', v_onboarding_count,\n    'recommendation', case\n      when v_onboarding_count >= 5 then\n        format('%s customers requested improved onboarding. Recommendation: Create onboarding improvement initiative.', v_onboarding_count)\n      else\n        'Monitor emerging feedback themes for product intelligence opportunities.'\n    end\n  ) into v_insights;\n\n  return jsonb_build_object(\n    'principle', 'Listen carefully. Improve continuously. Build with customers, not just for customers.',\n    'insights', v_insights,\n    'initiatives', v_initiatives\n  );\nend;\n$function$\n",
+    "oid": "110800",
+    "proname": "get_voc_global_insights",
+    "pronargs": 0
+  },
+  {
+    "acl": [
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.record_voc_feedback_action(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\nDECLARE\n  v_action text;\n  v_id uuid;\n  v_status text;\n  v_summary text;\n  v_event_type text;\n  v_target_id uuid;\n  v_reply text;\n  v_wants boolean;\n  v_existing text;\nBEGIN\n  PERFORM public._voc273_require_platform_admin();\n\n  v_action := p_payload->>'action';\n  v_id := nullif(p_payload->>'feedback_id', '')::uuid;\n\n  CASE v_action\n    WHEN 'assign' THEN\n      UPDATE public.voc_feedback_submissions SET\n        assigned_to = coalesce(p_payload->>'assigned_to', assigned_to),\n        workflow_status = CASE WHEN workflow_status = 'new' THEN 'under_review' ELSE workflow_status END,\n        updated_at = now()\n      WHERE id = v_id;\n      v_event_type := 'feedback_assigned';\n      v_summary := 'Feedback assigned to ' || coalesce(p_payload->>'assigned_to', 'team');\n\n    WHEN 'update_status' THEN\n      v_status := coalesce(p_payload->>'workflow_status', 'under_review');\n      UPDATE public.voc_feedback_submissions SET\n        workflow_status = v_status, updated_at = now()\n      WHERE id = v_id;\n      v_event_type := 'status_changed';\n      v_summary := 'Status changed to ' || v_status;\n\n    WHEN 'link_phase' THEN\n      UPDATE public.voc_feedback_submissions SET\n        linked_phase = coalesce(p_payload->>'linked_phase', linked_phase),\n        workflow_status = CASE WHEN workflow_status = 'new' THEN 'planned' ELSE workflow_status END,\n        updated_at = now()\n      WHERE id = v_id;\n      v_event_type := 'feedback_linked_roadmap';\n      v_summary := 'Feedback linked to phase ' || coalesce(p_payload->>'linked_phase', '');\n\n    WHEN 'reply_customer' THEN\n      IF v_id IS NULL THEN\n        RAISE EXCEPTION 'feedback_id required';\n      END IF;\n      SELECT wants_response, coalesce(admin_reply_text, '')\n        INTO v_wants, v_existing\n      FROM public.voc_feedback_submissions\n      WHERE id = v_id;\n      IF NOT FOUND THEN\n        RAISE EXCEPTION 'feedback not found';\n      END IF;\n      IF coalesce(v_wants, false) = false THEN\n        RAISE EXCEPTION 'customer did not request a response';\n      END IF;\n      v_reply := left(trim(coalesce(p_payload->>'reply_text', '')), 8000);\n      IF v_reply = '' THEN\n        RAISE EXCEPTION 'reply_text required';\n      END IF;\n      IF v_existing = v_reply AND v_existing <> '' THEN\n        v_event_type := 'admin_reply_idempotent';\n        v_summary := 'Admin reply already recorded (idempotent)';\n      ELSE\n        UPDATE public.voc_feedback_submissions SET\n          admin_reply_text = v_reply,\n          admin_replied_at = now(),\n          admin_replied_by = auth.uid(),\n          workflow_status = CASE\n            WHEN workflow_status IN ('new', 'under_review') THEN 'released'\n            ELSE workflow_status\n          END,\n          updated_at = now()\n        WHERE id = v_id;\n        v_event_type := 'admin_replied';\n        v_summary := 'Admin reply recorded for customer-visible history';\n      END IF;\n\n    WHEN 'notify_customer' THEN\n      v_event_type := 'customer_notified';\n      v_summary := coalesce(p_payload->>'summary', 'Customer notified about feedback update');\n\n    WHEN 'merge_duplicates' THEN\n      v_target_id := (p_payload->>'target_id')::uuid;\n      UPDATE public.voc_feedback_submissions SET\n        merged_into_id = v_target_id, workflow_status = 'closed', updated_at = now()\n      WHERE id = v_id;\n      v_event_type := 'feedback_merged';\n      v_summary := 'Feedback merged into related item';\n\n    ELSE\n      RAISE EXCEPTION 'Unknown action: %', v_action;\n  END CASE;\n\n  PERFORM public._voc273_log_audit(v_id, v_event_type, v_summary, p_payload);\n  RETURN public._voc273_build_feedback_row(v_id);\nEND;\n$function$\n",
+    "oid": "110799",
+    "proname": "record_voc_feedback_action",
+    "pronargs": 1
+  },
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.record_voc_product_initiative(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_id uuid;\nbegin\n  perform public._voc273_require_super_admin();\n\n  insert into public.voc_product_initiatives (\n    title, summary, recommendation, feedback_count, initiative_type, linked_phase, status\n  ) values (\n    coalesce(p_payload->>'title', 'Product initiative'),\n    coalesce(p_payload->>'summary', ''),\n    coalesce(p_payload->>'recommendation', ''),\n    coalesce((p_payload->>'feedback_count')::integer, 0),\n    coalesce(p_payload->>'initiative_type', 'product_initiative'),\n    coalesce(p_payload->>'linked_phase', ''),\n    coalesce(p_payload->>'status', 'accepted')\n  ) returning id into v_id;\n\n  perform public._voc273_log_audit(null, 'initiative_created', 'Product initiative created: ' || coalesce(p_payload->>'title', ''));\n\n  return jsonb_build_object('ok', true, 'id', v_id);\nend;\n$function$\n",
+    "oid": "110801",
+    "proname": "record_voc_product_initiative",
+    "pronargs": 1
+  },
+  {
+    "acl": [
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.submit_voc_feedback(p_payload jsonb)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_resolve jsonb;\n  v_company_id uuid;\n  v_id uuid;\n  v_type text;\n  v_priority text;\n  v_title text;\n  v_description text;\n  v_page_url text;\nbegin\n  if auth.uid() is null then\n    raise exception 'Not authorized';\n  end if;\n\n  v_resolve := public._app_resolve_customer_tenant_for_auth();\n  if coalesce(v_resolve->>'resolution_state', '') <> 'ready_candidate'\n     or nullif(v_resolve->>'company_id', '') is null then\n    raise exception 'Not authorized';\n  end if;\n\n  v_company_id := (v_resolve->>'company_id')::uuid;\n\n  if not exists (\n    select 1\n    from public.companies c\n    where c.id = v_company_id\n      and coalesce(c.is_platform, false) = false\n  ) then\n    raise exception 'Not authorized';\n  end if;\n\n  v_type := coalesce(nullif(trim(p_payload->>'feedback_type'), ''), 'general_feedback');\n  if v_type not in (\n    'bug_report', 'improvement_suggestion', 'feature_request',\n    'compliment', 'usability_issue', 'general_feedback'\n  ) then\n    raise exception 'Invalid feedback type';\n  end if;\n\n  v_priority := coalesce(nullif(trim(p_payload->>'priority'), ''), 'medium');\n  if v_priority not in ('low', 'medium', 'high') then\n    raise exception 'Invalid priority';\n  end if;\n\n  v_title := left(coalesce(nullif(trim(p_payload->>'title'), ''), 'Feedback'), 200);\n  v_description := left(coalesce(p_payload->>'description', ''), 8000);\n  v_page_url := left(split_part(coalesce(p_payload->>'page_url', ''), '?', 1), 500);\n  v_page_url := split_part(v_page_url, '#', 1);\n\n  insert into public.voc_feedback_submissions (\n    company_id, user_id, feedback_type, title, description, priority,\n    wants_response, page_url, browser_info, device_type, attachment_url\n  ) values (\n    v_company_id,\n    auth.uid(),\n    v_type,\n    v_title,\n    v_description,\n    v_priority,\n    coalesce((p_payload->>'wants_response')::boolean, false),\n    v_page_url,\n    left(coalesce(p_payload->>'browser_info', ''), 200),\n    left(coalesce(p_payload->>'device_type', ''), 40),\n    ''\n  ) returning id into v_id;\n\n  perform public._voc273_log_audit(v_id, 'feedback_submitted', 'Customer feedback submitted');\n\n  return jsonb_build_object(\n    'ok', true,\n    'id', v_id,\n    'customer_status', 'received',\n    'acknowledgement', true\n  );\nend;\n$function$\n",
+    "oid": "110795",
+    "proname": "submit_voc_feedback",
+    "pronargs": 1
+  }
+]

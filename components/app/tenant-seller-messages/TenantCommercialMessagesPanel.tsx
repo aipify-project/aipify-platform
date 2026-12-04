@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import {
   Archive,
+  ArrowLeft,
   CalendarClock,
   CheckCircle2,
   FilePen,
@@ -120,16 +122,30 @@ export function TenantCommercialMessagesPanel({
   const [error, setError] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [directorySellers, setDirectorySellers] = useState<
+    { id: string; label: string }[]
+  >([]);
+  const [sellerCount, setSellerCount] = useState<number | null>(null);
+  const [sellerDirectoryState, setSellerDirectoryState] = useState<
+    "loading" | "ready" | "unavailable"
+  >("loading");
+  const [announcementCount, setAnnouncementCount] = useState<number | null>(null);
+  const [announcementState, setAnnouncementState] = useState<
+    "loading" | "ready" | "unavailable"
+  >("loading");
 
   const selected = messages.find((m) => m.id === selectedId) ?? null;
 
   const knownSellers = useMemo(() => {
-    const ids = new Set<string>();
+    const ids = new Map<string, string>();
+    for (const s of directorySellers) ids.set(s.id, s.label);
     for (const m of messages) {
-      if (m.seller_user_id) ids.add(m.seller_user_id);
+      if (m.seller_user_id && !ids.has(m.seller_user_id)) {
+        ids.set(m.seller_user_id, `${m.seller_user_id.slice(0, 8)}…`);
+      }
     }
-    return Array.from(ids);
-  }, [messages]);
+    return Array.from(ids.entries()).map(([id, label]) => ({ id, label }));
+  }, [directorySellers, messages]);
 
   const awaitingReply = useMemo(() => {
     return messages.filter((m) => isUnreadForViewer(m, viewerRole)).length;
@@ -207,6 +223,80 @@ export function TenantCommercialMessagesPanel({
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    if (viewerRole !== "admin") {
+      setSellerDirectoryState("unavailable");
+      setAnnouncementState("unavailable");
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const [sellersRes, commRes] = await Promise.all([
+          fetch("/api/app/sales-partner/sellers?tab=active", {
+            credentials: "same-origin",
+            cache: "no-store",
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          }),
+          fetch("/api/app/communications", {
+            credentials: "same-origin",
+            cache: "no-store",
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          }),
+        ]);
+        if (cancelled) return;
+        const sellersJson = (await sellersRes.json().catch(() => ({}))) as {
+          ok?: boolean;
+          rows?: Array<{ sellerUserId?: string | null; status?: string }>;
+          counts?: { active?: number };
+          snapshot_active_seller_count?: number;
+        };
+        if (sellersRes.ok && sellersJson.ok) {
+          const rows = Array.isArray(sellersJson.rows) ? sellersJson.rows : [];
+          const active = rows
+            .map((r) => str(r.sellerUserId).trim())
+            .filter(Boolean)
+            .map((id) => ({ id, label: `${id.slice(0, 8)}…` }));
+          setDirectorySellers(active);
+          const count =
+            typeof sellersJson.snapshot_active_seller_count === "number"
+              ? sellersJson.snapshot_active_seller_count
+              : typeof sellersJson.counts?.active === "number"
+                ? sellersJson.counts.active
+                : active.length;
+          setSellerCount(count);
+          setSellerDirectoryState("ready");
+        } else {
+          setSellerDirectoryState("unavailable");
+          setSellerCount(null);
+        }
+
+        const commJson = (await commRes.json().catch(() => ({}))) as {
+          found?: boolean;
+          overview?: { announcements?: number };
+        };
+        if (commRes.ok && commJson.found === true) {
+          const n = Number(commJson.overview?.announcements ?? 0);
+          setAnnouncementCount(Number.isFinite(n) ? n : 0);
+          setAnnouncementState("ready");
+        } else {
+          setAnnouncementState("unavailable");
+          setAnnouncementCount(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setSellerDirectoryState("unavailable");
+          setAnnouncementState("unavailable");
+          setSellerCount(null);
+          setAnnouncementCount(null);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [viewerRole]);
 
   async function markRead(messageId: string) {
     if (!programId) return;
@@ -412,10 +502,19 @@ export function TenantCommercialMessagesPanel({
             <Users className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
             {labels.kpiSellers}
           </div>
-          <p className="mt-1 text-base font-semibold text-aipify-ink" aria-label={labels.sellersUnavailable}>
-            {labels.kpiUnavailable}
-          </p>
-          <p className="mt-1 text-xs text-aipify-muted">{labels.sellersUnavailable}</p>
+          {sellerDirectoryState === "ready" && sellerCount !== null ? (
+            <p className="mt-1 text-2xl font-semibold text-aipify-ink">{sellerCount}</p>
+          ) : (
+            <>
+              <p
+                className="mt-1 text-base font-semibold text-aipify-ink"
+                aria-label={labels.sellersUnavailable}
+              >
+                {labels.kpiUnavailable}
+              </p>
+              <p className="mt-1 text-xs text-aipify-muted">{labels.sellersUnavailable}</p>
+            </>
+          )}
         </div>
         <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
           <div className="flex items-center gap-2 text-sm text-aipify-muted">
@@ -436,13 +535,19 @@ export function TenantCommercialMessagesPanel({
             <Megaphone className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
             {labels.kpiAnnouncements}
           </div>
-          <p
-            className="mt-1 text-base font-semibold text-aipify-ink"
-            aria-label={labels.announcementsCountUnavailable}
-          >
-            {labels.kpiUnavailable}
-          </p>
-          <p className="mt-1 text-xs text-aipify-muted">{labels.announcementsCountUnavailable}</p>
+          {announcementState === "ready" && announcementCount !== null ? (
+            <p className="mt-1 text-2xl font-semibold text-aipify-ink">{announcementCount}</p>
+          ) : (
+            <>
+              <p
+                className="mt-1 text-base font-semibold text-aipify-ink"
+                aria-label={labels.announcementsCountUnavailable}
+              >
+                {labels.kpiUnavailable}
+              </p>
+              <p className="mt-1 text-xs text-aipify-muted">{labels.announcementsCountUnavailable}</p>
+            </>
+          )}
         </div>
       </div>
 
@@ -460,15 +565,13 @@ export function TenantCommercialMessagesPanel({
             <SquarePen className="h-4 w-4" aria-hidden="true" />
             {labels.newMessage}
           </button>
-          <button
-            type="button"
-            disabled
-            title={labels.corePendingHint}
-            className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-2 text-sm font-medium text-aipify-ink opacity-60"
+          <Link
+            href="/app/communications"
+            className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-2 text-sm font-medium text-aipify-ink"
           >
             <Megaphone className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
             {labels.newAnnouncement}
-          </button>
+          </Link>
           <button
             type="button"
             disabled
@@ -557,21 +660,25 @@ export function TenantCommercialMessagesPanel({
           <h3 className="text-base font-semibold text-aipify-ink">{labels.newMessage}</h3>
           <p className="text-sm text-aipify-muted">{labels.newMessageHint}</p>
           {knownSellers.length === 0 ? (
-            <p className="text-sm text-aipify-muted">{labels.emptyBody}</p>
+            <p className="text-sm text-aipify-muted">
+              {sellerDirectoryState === "unavailable"
+                ? labels.sellersUnavailable
+                : labels.emptyBody}
+            </p>
           ) : (
             <div className="flex flex-wrap gap-2">
-              {knownSellers.map((id) => (
+              {knownSellers.map((s) => (
                 <button
-                  key={id}
+                  key={s.id}
                   type="button"
-                  onClick={() => setComposeSellerId(id)}
+                  onClick={() => setComposeSellerId(s.id)}
                   className={`rounded-lg border px-3 py-1.5 text-sm ${
-                    composeSellerId === id
+                    composeSellerId === s.id
                       ? "border-green-600 bg-green-50"
                       : "border-aipify-border"
                   }`}
                 >
-                  {id.slice(0, 8)}…
+                  {s.label}
                 </button>
               ))}
             </div>
@@ -633,7 +740,12 @@ export function TenantCommercialMessagesPanel({
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <ul className="space-y-2 lg:col-span-4" aria-busy={pending}>
+        <ul
+          className={`space-y-2 lg:col-span-4 ${
+            selected && !composeOpen ? "hidden lg:block" : ""
+          }`}
+          aria-busy={pending}
+        >
           {messages.map((m) => {
             const unreadRow = isUnreadForViewer(m, viewerRole);
             return (
@@ -668,9 +780,21 @@ export function TenantCommercialMessagesPanel({
           })}
         </ul>
 
-        <div className="min-w-0 space-y-3 lg:col-span-8">
+        <div
+          className={`min-w-0 space-y-3 lg:col-span-8 ${
+            !selected || composeOpen ? "hidden lg:block" : ""
+          }`}
+        >
           {selected && !composeOpen ? (
             <>
+              <button
+                type="button"
+                className="inline-flex items-center gap-2 rounded-lg border border-aipify-border px-3 py-1.5 text-sm lg:hidden"
+                onClick={() => setSelectedId(null)}
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                {labels.folders.inbox}
+              </button>
               <article className="rounded-xl border border-aipify-border bg-aipify-surface p-4">
                 <h3 className="text-base font-semibold text-aipify-ink">
                   {selected.subject?.trim() || labels.title}

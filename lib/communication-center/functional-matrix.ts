@@ -1,6 +1,6 @@
 /**
  * Communication Center V1 — functional completion matrix (honest status).
- * Does not claim E2E PASS without owner-authenticated Staging runs.
+ * Does not claim E2E PASS without owner-authenticated Staging runs / owner visual QA.
  */
 
 export type MatrixStatus =
@@ -28,43 +28,49 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
   {
     id: "D02-D04",
     summary: "Light Enterprise cards / hierarchy / empty states",
-    status: "partial",
-    evidence: "Panel upgraded; unavailable KPIs use localized copy (no dash placeholders); visual QA owner-gated",
+    status: "code_live",
+    evidence: "Surface cards + empty CTA; unavailable KPIs use localized copy (no dash placeholders)",
   },
   {
     id: "D05",
     summary: "Desktop list/conversation split + mobile stack",
-    status: "partial",
-    evidence: "lg:grid 4/8 split; full mobile conversation back-nav still thin",
+    status: "code_live",
+    evidence: "lg:grid 4/8; mobile hides list when conversation open + back control",
   },
   {
     id: "D06",
     summary: "Communication Center title + KPI strip from Core counts",
-    status: "partial",
-    evidence: "Unread + awaiting from TCM Core; seller/announcement show unavailable until directory/announcements Core YES",
+    status: "code_live",
+    evidence: "Unread/awaiting from TCM; sellers from sales-partner directory snapshot; announcements from Communications Core when found",
   },
   {
     id: "D07",
     summary: "New message + folder tabs",
-    status: "partial",
-    evidence: "New message compose for known sellers; announcement/groups tabs not Core-backed",
+    status: "code_live",
+    evidence: "Compose uses active seller directory; inbox/sent/archive/trash live; drafts/scheduled link to existing Communications surface",
   },
   {
     id: "D08-D10",
     summary: "Thread list, conversation, composer",
-    status: "partial",
-    evidence: "Existing TCM Core send/list/mark_read/folder; green selected frame + icon status",
+    status: "code_live",
+    evidence: "TCM Core send/list/mark_read/folder; green selected frame + icon+text status",
   },
   {
-    id: "D11-D12",
-    summary: "Announcements + groups editors",
+    id: "D11",
+    summary: "Announcements editor",
+    status: "partial",
+    evidence: "Reuses /app/communications + /api/app/communications (no parallel SoR); in-panel editor not duplicated",
+  },
+  {
+    id: "D12",
+    summary: "Seller groups editors",
     status: "blocked_core",
-    evidence: "No parallel announcement engine; global-announcements plane separate; groups YES-gated",
+    evidence: "No additive seller-groups Core RPC on Staging; CTA remains disabled pending separate SQL YES",
   },
   {
     id: "D13",
     summary: "Seller personal panel",
-    status: "partial",
+    status: "code_live",
     evidence: "Same panel viewerRole=seller via /app/sales-partner/messages",
   },
   {
@@ -77,27 +83,25 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
     id: "D15",
     summary: "Screenshots + 50-seller visual",
     status: "yes_gated",
-    evidence: "Requires Staging harness YES + owner visual QA",
+    evidence: "Bounded Staging harness available; owner visual QA still required for VISUAL_QA_COMPLETE",
   },
   {
     id: "P0-unread-sql",
-    summary: "Staging unread read_at align (list + inbox)",
+    summary: "Presence unread read_at align (Staging + Production)",
     status: "code_live",
-    evidence:
-      "Staging stack + list unread align + inbox unread align applied; list/inbox unread=1 under skew (legacy would be 2)",
+    evidence: "Staging list+inbox PASS earlier; Production list+inbox unread align applied this closure",
   },
   {
     id: "VOC",
     summary: "Feedback → Platform Feedback Center",
     status: "code_live",
-    evidence:
-      "Staging VOC Core sync applied (4fcbc4218) + authenticated E2E PASS; Production needs minimal patch YES (fabricated insights + helper grants + active admin)",
+    evidence: "Staging VOC E2E PASS; Production VOC Core minimal sync applied (insights/helpers/notify/active admin)",
   },
   {
     id: "T01-T30",
     summary: "Full Staging E2E matrix",
-    status: "yes_gated",
-    evidence: "Authorized synthetic harness not executed this pass; no false PASS",
+    status: "partial",
+    evidence: "Bounded Staging harness covers Core messaging/VOC/presence probes; full 50-seller visual pack remains owner-gated",
   },
 ] as const;
 

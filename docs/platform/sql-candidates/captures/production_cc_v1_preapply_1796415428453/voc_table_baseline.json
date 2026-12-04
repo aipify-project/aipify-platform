@@ -1,0 +1,28 @@
+{
+  "cols": [
+    "id",
+    "company_id",
+    "user_id",
+    "feedback_type",
+    "title",
+    "description",
+    "priority",
+    "wants_response",
+    "workflow_status",
+    "assigned_to",
+    "linked_phase",
+    "page_url",
+    "browser_info",
+    "device_type",
+    "attachment_url",
+    "merged_into_id",
+    "created_at",
+    "updated_at",
+    "admin_reply_text",
+    "admin_replied_at",
+    "admin_replied_by"
+  ],
+  "audit": 2,
+  "initiatives": 0,
+  "submissions": 0
+}

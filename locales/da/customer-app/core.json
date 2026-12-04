@@ -8141,7 +8141,7 @@
       "kpiAwaiting": "Afventer svar",
       "kpiConversations": "Samtaler",
       "newMessage": "Ny besked",
-      "newMessageHint": "Vælg en sælger fra seneste samtaler. Fuld sælger-søgning kommer med separat YES for katalog.",
+      "newMessageHint": "Vælg en autoriseret aktiv sælger fra programkataloget.",
       "cancelCompose": "Annuller",
       "subjectPlaceholder": "Emne",
       "announcementsUnavailable": "Meddelelser er endnu ikke tilgængelige i dette panel.",
@@ -8152,12 +8152,12 @@
       "kpiUnavailable": "Ikke tilgængelig endnu",
       "newAnnouncement": "Ny meddelelse",
       "sellerGroups": "Sælgergrupper",
-      "corePendingHint": "Meddelelser og sælgergrupper åbnes efter Communication Center Core YES.",
+      "corePendingHint": "Sælgergrupper åbner efter additiv Communication Center-gruppekerne. Kladder og planlagt ligger på Kommunikationsfladen.",
       "folderAnnouncements": "Meddelelser",
       "folderDrafts": "Kladder",
       "folderScheduled": "Planlagt",
       "sellersUnavailable": "Sælgerantal åbnes med det autoritative register.",
-      "announcementsCountUnavailable": "Meddelelsestal åbnes med meddelelses-Core."
+      "announcementsCountUnavailable": "Antal meddelelser vises, når Kommunikationskernen er tilgængelig for organisationen."
     }
   }
 }

@@ -1,0 +1,47 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_REMAINING_AFTER_PRODUCTION_CLOSURE_YES_PACK
+======================================================================
+PREPARED ONLY after Production VOC + Presence unread/inbox PASS
+and Communication Center ordinary-code closure pass.
+STOP — ordinary code does not authorize these.
+
+Source RESULT:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_PRODUCTION_AND_FUNCTIONAL_CLOSURE_RESULT.text
+
+======================================================================
+1) SELLER GROUPS CORE (protected SQL — exact separate YES required)
+======================================================================
+YES_COMMUNICATION_CENTER_V1_SELLER_GROUPS_CORE_SQL
+  Additive seller-groups on existing Communication Core only
+  No parallel SoR · no email/push · no mass-send
+  path=<seal exact SQL candidate + SHA256 before apply>
+  production=forbidden until Staging PASS + named Production YES
+
+======================================================================
+2) OWNER VISUAL QA
+======================================================================
+YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
+  Owner screenshots + 50-seller visual acceptance
+  Required for VISUAL_QA_COMPLETE
+  Do not claim VISUAL_PASS from CI/typecheck/harness alone
+
+======================================================================
+3) BOUNDED EMAIL TRANSPORT (optional Staging)
+======================================================================
+YES_BOUNDED_VOC_OR_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named REQUIRED>
+  from=<verified sender REQUIRED>
+  reply_to=<verified reply-to REQUIRED>
+  max_attempts=1
+  production=forbidden
+
+======================================================================
+4) VOC PRODUCTION ROLLBACK EXECUTION (emergency only)
+======================================================================
+Prefer restore from captured Production definitions:
+  docs/platform/sql-candidates/captures/production_cc_v1_preapply_1796415428453/
+Sealed non-destructive rollback candidate (separate YES to execute):
+  docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
+  SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
+
+STOP before further protected SQL.
+END.

@@ -8130,7 +8130,7 @@
       "kpiAwaiting": "Awaiting reply",
       "kpiConversations": "Conversations",
       "newMessage": "New message",
-      "newMessageHint": "Choose a seller from recent conversations. Full seller search arrives with the directory YES.",
+      "newMessageHint": "Choose an authorised active seller from your programme directory.",
       "cancelCompose": "Cancel",
       "subjectPlaceholder": "Subject",
       "announcementsUnavailable": "Announcements are not available in this panel yet.",
@@ -8141,12 +8141,12 @@
       "kpiUnavailable": "Not available yet",
       "newAnnouncement": "New announcement",
       "sellerGroups": "Seller groups",
-      "corePendingHint": "Announcements and seller groups open after Communication Center Core YES.",
+      "corePendingHint": "Seller groups open after additive Communication Center groups Core. Drafts and scheduled stay on the Communications surface.",
       "folderAnnouncements": "Announcements",
       "folderDrafts": "Drafts",
       "folderScheduled": "Scheduled",
       "sellersUnavailable": "Seller count opens with the authoritative directory.",
-      "announcementsCountUnavailable": "Announcement counts open with announcements Core."
+      "announcementsCountUnavailable": "Announcement counts open when Communications Core is available for this organisation."
     }
   }
 }

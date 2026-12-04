@@ -1845,7 +1845,7 @@
       "kpiAwaiting": "Oczekuje na odpowiedź",
       "kpiConversations": "Rozmowy",
       "newMessage": "Nowa wiadomość",
-      "newMessageHint": "Wybierz sprzedawcę z ostatnich rozmów. Pełne wyszukiwanie sprzedawców pojawi się po YES katalogu.",
+      "newMessageHint": "Wybierz uprawnionego aktywnego sprzedawcę z katalogu programu.",
       "cancelCompose": "Anuluj",
       "subjectPlaceholder": "Temat",
       "announcementsUnavailable": "Ogłoszenia nie są jeszcze dostępne w tym panelu.",
@@ -1856,12 +1856,12 @@
       "kpiUnavailable": "Jeszcze niedostępne",
       "newAnnouncement": "Nowe ogłoszenie",
       "sellerGroups": "Grupy sprzedawców",
-      "corePendingHint": "Ogłoszenia i grupy sprzedawców otworzą się po Communication Center Core YES.",
+      "corePendingHint": "Grupy sprzedawców otwierają się po addytywnym rdzeniu grup Communication Center. Szkice i zaplanowane są na powierzchni Komunikacji.",
       "folderAnnouncements": "Ogłoszenia",
       "folderDrafts": "Wersje robocze",
       "folderScheduled": "Zaplanowane",
       "sellersUnavailable": "Liczba sprzedawców pojawi się wraz z oficjalnym katalogiem.",
-      "announcementsCountUnavailable": "Liczniki ogłoszeń pojawią się wraz z Core ogłoszeń."
+      "announcementsCountUnavailable": "Liczba ogłoszeń pojawi się, gdy rdzeń Komunikacji będzie dostępny dla organizacji."
     }
   }
 }
