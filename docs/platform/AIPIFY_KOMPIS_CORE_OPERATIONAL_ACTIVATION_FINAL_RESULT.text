@@ -14,6 +14,11 @@ Paid API=none
 Production test data=none
 Knowledge Evolution & Video=NOT STARTED
 
+## PR
+- https://github.com/aipify-project/aipify-platform/pull/772
+- Branch: `agent/kompis-core-operational-activation-final`
+- HEAD: `aecb4da2c762f2619d3bd9691dda7141689e0525`
+
 ## Staging FAQ E2E (auedugihkduoaikfusqe)
 
 Script: `scripts/kompis-staging-faq-e2e.mjs`
