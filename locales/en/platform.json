@@ -9185,7 +9185,8 @@
       "phone": "Phone",
       "assistant": "Assistant",
       "web": "Website",
-      "partner": "Sales Partner"
+      "partner": "Sales Partner",
+      "merchant": "Merchant Sales Partner"
     },
     "templates": {
       "title": "Reply templates",
@@ -9324,7 +9325,10 @@
       "emailSendBlocked": "Email sending is not configured. Replies are saved as drafts and are never sent automatically.",
       "incomingLive": "Incoming",
       "stagingOnly": "Staging only",
-      "runtimeUnverified": "Runtime not verified"
+      "runtimeUnverified": "Runtime not verified",
+      "merchant": "Merchant Sales Partner → Aipify Support",
+      "merchantNote": "Merchant intake RPC is prepared. Feature gates control live create.",
+      "merchantNoteLive": "Merchant Sales Partner can open Aipify Support tickets on the merchant channel."
     },
     "reply": {
       "title": "Reply",
@@ -9394,6 +9398,57 @@
     "attachments": "Attachments",
     "navBadge": {
       "needsAttention": "Support tickets needing attention"
+    },
+    "v2": {
+      "opsTitle": "Customer operations",
+      "opsEyebrow": "Aipify Platform Support only",
+      "opsExclusiveNote": "This rail is for authorized Aipify Platform Support. It is not part of customer APP, merchant, or Growth Partner support.",
+      "domain": "Verified domain",
+      "domainUnavailable": "No verified domain on this ticket",
+      "licenseStatus": "License status",
+      "installationStatus": "Installation status",
+      "lastSignal": "Last verified signal",
+      "paidServiceStatus": "Paid service / order",
+      "scope": "Assignment scope",
+      "actionsTitle": "Actions",
+      "actionsBlockedHint": "Buttons stay disabled with a precise reason until the matching Core adapter is authorized. Private tokens are never shown.",
+      "secureAccessTitle": "Secure access",
+      "secureAccessBody": "Prefer delegated collaborator access. Vault and credential collection stay off until a separate security YES. Never share passwords in ordinary ticket text.",
+      "customerInfo": "Customer info",
+      "actions": {
+        "view_public_embed": "View install code",
+        "copy_public_embed": "Copy code",
+        "verify_installation": "Check installation",
+        "open_website": "Open website",
+        "secure_access": "Secure access",
+        "installation_history": "Installation history"
+      },
+      "services": {
+        "kompisWebStandard": {
+          "name": "Buddy Web — standard (one compatible site)",
+          "description": "Bounded install and verification on one authorized domain."
+        },
+        "kompisWebExtended": {
+          "name": "Buddy Web — extended",
+          "description": "Extended scoped work after approved quote."
+        },
+        "consultingHourly": {
+          "name": "Consulting (hourly)",
+          "description": "Time-based professional services with approved scope."
+        },
+        "kompisBedriftStartup": {
+          "name": "Buddy Company — startup",
+          "description": "Startup assistance for Buddy Company."
+        },
+        "salesPartnerStartup": {
+          "name": "Sales Partner — startup",
+          "description": "Startup assistance for Sales Partner programs."
+        },
+        "specialIntegration": {
+          "name": "Special integration / training",
+          "description": "Quoted special integration or training."
+        }
+      }
     }
   },
   "customersHub": {

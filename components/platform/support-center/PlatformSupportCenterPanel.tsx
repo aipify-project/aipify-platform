@@ -48,12 +48,17 @@ import SupportTicketDetail, {
   type SupportFeedbackScope,
 } from "./SupportTicketDetail";
 import SupportTicketList from "./SupportTicketList";
+import SupportCustomerOpsPanel from "./SupportCustomerOpsPanel";
 import {
   FlashMessage,
   inputClass,
   secondaryButtonClass,
   type SupportFlash,
 } from "./support-center-ui";
+import {
+  buildCustomerOpsPanelModel,
+  runCustomerOpsSecureAccess,
+} from "@/lib/platform-portal/support-center/v2";
 
 type PlatformSupportCenterPanelProps = {
   locale: string;
@@ -858,8 +863,23 @@ export default function PlatformSupportCenterPanel({
       );
     }
 
+    const opsModel = selectedTicket
+      ? buildCustomerOpsPanelModel({
+          ticket: selectedTicket,
+          actor: {
+            pathname,
+            // Viewers already authorized for /platform/support ticket APIs.
+            // Explicit Core capability grants refine this in a later YES.
+            role: viewerUserId ? "platform_support" : null,
+            assignmentActive: Boolean(viewerUserId),
+            hasInternalCustomerOpsCapability: Boolean(viewerUserId),
+            authenticated: Boolean(viewerUserId),
+          },
+        })
+      : null;
+
     return (
-      <div className="grid gap-4 lg:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)]">
+      <div className="grid gap-4 xl:grid-cols-[minmax(16rem,19rem)_minmax(0,1fr)_minmax(16rem,20rem)] lg:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)]">
         <div className="hidden lg:block">
           {visibleItems.length > 0 ? (
             <SupportTicketList
@@ -935,6 +955,28 @@ export default function PlatformSupportCenterPanel({
             />
           )}
         </div>
+        {opsModel ? (
+          <div className="hidden min-h-0 xl:block">
+            <SupportCustomerOpsPanel
+              labels={labels}
+              model={opsModel}
+              onOpenWebsite={(domain) => {
+                const url = domain.startsWith("http") ? domain : `https://${domain}`;
+                window.open(url, "_blank", "noopener,noreferrer");
+              }}
+              onSecureAccess={() => {
+                const result = runCustomerOpsSecureAccess(
+                  selectedTicket?.id ?? "",
+                  Boolean(opsModel.access.ok),
+                );
+                setFlash({
+                  tone: "error",
+                  text: result.message,
+                });
+              }}
+            />
+          </div>
+        ) : null}
       </div>
     );
   }
@@ -1154,9 +1196,15 @@ export default function PlatformSupportCenterPanel({
                     ? labels.channels.partnerNoteLive
                     : labels.channels.partnerNote,
                 ],
+                merchant: [
+                  labels.channels.merchant,
+                  ch.noteKey === "channels.merchantNoteLive"
+                    ? labels.channels.merchantNoteLive
+                    : labels.channels.merchantNote,
+                ],
                 module: [labels.channels.module, labels.channels.moduleNote],
                 kompis: [labels.channels.kompis, labels.channels.kompisNote],
-              }[ch.id as "web" | "app" | "partner" | "module" | "kompis"];
+              }[ch.id as "web" | "app" | "partner" | "merchant" | "module" | "kompis"];
               const tone =
                 ch.status === "active" || ch.status === "incoming_live"
                   ? "border-emerald-200 bg-emerald-50 text-emerald-900"

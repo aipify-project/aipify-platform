@@ -1,0 +1,45 @@
+AIPIFY_SUPPORT_CENTER V2 — REMAINING YES PACK
+PREPARED ONLY. Ordinary code in the V2 PR does not authorize these.
+
+Consumed (ordinary code): START SUPPORT CENTER V2 — contracts + exclusive ops rail + merchant channel UI.
+
+1) SECURE ACCESS VAULT (security design first)
+YES_SUPPORT_CENTER_V2_SECURE_ACCESS_VAULT_DESIGN
+  Deliver: threat model, KMS/vault provider choice, TTL 24/48/72, audit schema, crypto-erasure,
+  customer share/revoke APP form, no secrets in tickets/logs/AI.
+  No collection / no Production secret until follow-on apply YES naming exact SHA.
+
+YES_SUPPORT_CENTER_V2_SECURE_ACCESS_VAULT_APPLY
+  env=<staging|production> path=<sealed sql> SHA256=<full>
+  Depends: design YES accepted + Staging synthetic secret E2E PASS.
+
+2) PROFESSIONAL SERVICES COMMERCIAL (Agent 1 lead)
+YES_SUPPORT_CENTER_V2_PROFESSIONAL_SERVICES_PRODUCTS
+  Publish Product Center “Professional Services” offers / Stripe products.
+  Agent 1 owns price/order/payment/invoice. Agent 3 consumes paid-order status only.
+  production=forbidden without explicit Product/Stripe YES.
+
+3) INSTALL VERIFIER + PUBLIC EMBED ADAPTERS
+YES_SUPPORT_CENTER_V2_INSTALL_OPS_ADAPTERS
+  Wire read-only verifier + server-classified public embed for Platform Support ops rail.
+  SSRF protections mandatory. No private tokens in responses.
+
+4) BOUNDED EMAIL (unchanged requirement)
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named REQUIRED>
+  from=<verified sender REQUIRED>
+  reply_to=<verified reply-to REQUIRED>
+  event=<support_public_reply|sales_partner.message_received|announcement_published>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+
+5) COMMUNICATION CENTER (separate job)
+YES_COMMUNICATION_CENTER_V1_START
+  Defects preserved: feedback send · notifications hang · unread clear · full panel review.
+
+FORBIDDEN without named YES
+- SQL apply · vault enable · Stripe publish · email send · Production fixtures · secret changes
+- Parallel SHARED_MARKETING publish gate (use Agent 4 authoritative resolver only)
+
+END.

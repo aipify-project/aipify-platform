@@ -1,0 +1,75 @@
+AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2 — RESULT
+Agent 3 | Job started from owner YES (START SUPPORT CENTER V2)
+COMPLETE=false (Ticket Core preserved; V2 contracts + exclusive ops rail shipped; vault/checkout/email/SQL remain fail-closed)
+
+CODE_LIVE=pending_merge
+PR: https://github.com/aipify-project/aipify-platform/pull/786 OPEN / MERGEABLE
+Checks at RESULT time: aipify-platform-iz5z PASS · aipify-platform still deploying · merge deferred until both green (Cost Control: no further polling)
+
+═══════════════════════════════════════════════════════════════════════════════
+SHARED MARKETING GATE — DISCREPANCY CLARIFIED
+═══════════════════════════════════════════════════════════════════════════════
+Authoritative resolver: resolveMerchantStagingGate("SHARED_MARKETING_PUBLISH_ACTIVATED")
+Notice delivery: deliverSharedMarketingPublicationNotices only — NO parallel publish gate.
+
+V14 Agent 3 reported compile-time default false correctly for that job (Agent 3 did not flip it).
+Agent 4 Production Y1–Y10 activates via AIPIFY_PRODUCTION_MERCHANT_GATES=1 + named env
+SHARED_MARKETING_PUBLISH_ACTIVATED=true on the SAME resolver.
+Support Center V2 consumes that resolver/authority module only.
+
+═══════════════════════════════════════════════════════════════════════════════
+IMPLEMENTED (ordinary code)
+═══════════════════════════════════════════════════════════════════════════════
+- Exclusive Platform Support customer-ops capability contract (deny APP/merchant/GP surfaces;
+  super_admin without explicit capability denied for ops grant)
+- Professional Services catalog drafts (Product Center category) — checkout/Stripe OFF
+- Secure Access fail-closed contract (vault OFF; prefer delegated collaborator; credential
+  free-text risk detector; no real vault/KMS/collection)
+- Customer ops right-rail view model + SupportCustomerOpsPanel wired into /platform/support
+  3-column desktop layout (queue | conversation | ops)
+- Merchant channel filter + Channels tab status using MERCHANT_SUPPORT_INTAKE_* live gates
+- i18n en/no/sv/da/pl/uk for V2 ops + merchant channel labels
+- Communication Center defects CC-D01…D04 registered as queued (not fixed here)
+
+Files (primary):
+  lib/platform-portal/support-center/v2/*
+  components/platform/support-center/SupportCustomerOpsPanel.tsx
+  components/platform/support-center/PlatformSupportCenterPanel.tsx
+  app/platform/support/page.tsx
+  locales/{en,no,sv,da,pl,uk}/platform.json
+  lib/platform-portal/support-tickets-cross-tenant-read-contract.ts (merchant channel)
+  lib/platform-portal/support-center/channel-status.ts
+
+Unit: support-center-v2.contract.test.ts PASS · support-tickets-read-adapter.test.ts PASS
+
+═══════════════════════════════════════════════════════════════════════════════
+PRESERVED
+═══════════════════════════════════════════════════════════════════════════════
+- Existing Ticket Core / RPC writers / reply-note-assign-status semantics
+- Email transport SUPPORT_EMAIL_SEND_CONFIGURED=false
+- No SQL · no Production fixtures · no secrets · no Stripe · no external publication
+- Website Kompis Public Chain untouched
+
+═══════════════════════════════════════════════════════════════════════════════
+COMMUNICATION CENTER (NEXT JOB — NOT THIS RESULT)
+═══════════════════════════════════════════════════════════════════════════════
+- Feedback form cannot send
+- Notifications hang
+- Read does not clear unread
+- Full communication review across panels
+
+═══════════════════════════════════════════════════════════════════════════════
+NOT DONE / BLOCKED (honest)
+═══════════════════════════════════════════════════════════════════════════════
+- Full D01–D15 visual redesign of entire inbox (composer tabs, KPI six-pack, reports charts)
+- Support Workspace employee portal + team invite/IAM Core
+- Live install verifier / public-embed Core adapters
+- Secure access vault + MFA step-up + encrypted secret store (needs security YES)
+- Professional Services Stripe products / Agent 1 checkout LIVE
+- CSAT, capacity tests, bounded email transport
+- Owner visual QA screenshots on Production HEAD
+
+S55–S70: contracts unit PASS for capability/deny/catalog/vault-closed/marketing authority;
+  runtime S55–S70 UI/E2E = NOT_RUN without Staging auth session + further YES.
+
+END.

@@ -9185,7 +9185,8 @@
       "phone": "Телефон",
       "assistant": "Асистент",
       "web": "Вебсайт",
-      "partner": "Sales Partner"
+      "partner": "Sales Partner",
+      "merchant": "Merchant Sales Partner"
     },
     "templates": {
       "title": "Шаблони відповідей",
@@ -9324,7 +9325,10 @@
       "emailSendBlocked": "Надсилання електронної пошти не налаштовано. Відповіді зберігаються як чернетки й ніколи не надсилаються автоматично.",
       "incomingLive": "Вхідні",
       "stagingOnly": "Лише staging",
-      "runtimeUnverified": "Runtime не підтверджено"
+      "runtimeUnverified": "Runtime не підтверджено",
+      "merchant": "Merchant Sales Partner → Aipify Support",
+      "merchantNote": "RPC прийому merchant підготовлено. Функційні шлюзи керують живим створенням.",
+      "merchantNoteLive": "Merchant Sales Partner може відкривати звернення Aipify Support на каналі merchant."
     },
     "reply": {
       "title": "Відповідь",
@@ -9394,6 +9398,57 @@
     "attachments": "Вкладення",
     "navBadge": {
       "needsAttention": "Звернення до підтримки, що потребують уваги"
+    },
+    "v2": {
+      "opsTitle": "Операції клієнта",
+      "opsEyebrow": "Лише Aipify Platform Support",
+      "opsExclusiveNote": "Ця панель лише для авторизованої підтримки Aipify Platform Support.",
+      "domain": "Підтверджений домен",
+      "domainUnavailable": "Немає підтвердженого домену для звернення",
+      "licenseStatus": "Статус ліцензії",
+      "installationStatus": "Статус встановлення",
+      "lastSignal": "Останній підтверджений сигнал",
+      "paidServiceStatus": "Платна послуга / замовлення",
+      "scope": "Обсяг завдання",
+      "actionsTitle": "Дії",
+      "actionsBlockedHint": "Кнопки залишаються вимкненими з точною причиною, доки адаптер Core не авторизовано. Приватні ключі ніколи не показуються.",
+      "secureAccessTitle": "Безпечний доступ",
+      "secureAccessBody": "Надавайте перевагу делегованому collaborator-доступу. Сховище та збір секретів вимкнено до окремого YES безпеки.",
+      "customerInfo": "Дані клієнта",
+      "actions": {
+        "view_public_embed": "Показати код встановлення",
+        "copy_public_embed": "Копіювати код",
+        "verify_installation": "Перевірити встановлення",
+        "open_website": "Відкрити сайт",
+        "secure_access": "Безпечний доступ",
+        "installation_history": "Історія встановлення"
+      },
+      "services": {
+        "kompisWebStandard": {
+          "name": "Buddy Web — standard (one compatible site)",
+          "description": "Bounded install and verification on one authorized domain."
+        },
+        "kompisWebExtended": {
+          "name": "Buddy Web — extended",
+          "description": "Extended scoped work after approved quote."
+        },
+        "consultingHourly": {
+          "name": "Consulting (hourly)",
+          "description": "Time-based professional services with approved scope."
+        },
+        "kompisBedriftStartup": {
+          "name": "Buddy Company — startup",
+          "description": "Startup assistance for Buddy Company."
+        },
+        "salesPartnerStartup": {
+          "name": "Sales Partner — startup",
+          "description": "Startup assistance for Sales Partner programs."
+        },
+        "specialIntegration": {
+          "name": "Special integration / training",
+          "description": "Quoted special integration or training."
+        }
+      }
     }
   },
   "customersHub": {

@@ -5,6 +5,7 @@
  */
 
 import { getSupportIntakeGateState } from "@/lib/support-intake/submit";
+import { getMerchantSupportIntakeGateState } from "@/lib/support-intake/merchant-intake";
 import { PLATFORM_SUPPORT_PRODUCT_CHANNEL_LINK } from "@/lib/platform-portal/support-tickets-read-adapter";
 
 export type SupportChannelActivation = {
@@ -47,6 +48,17 @@ export function listSupportChannelActivations(): SupportChannelActivation[] {
       status: intakeLive ? "active" : "staging_only",
       noteKey: intakeLive ? "channels.partnerNoteLive" : "channels.partnerNote",
       sotChannels: link.sellers_partners.sotChannels,
+      runtimeHealth: "unverified",
+    },
+    {
+      id: "merchant",
+      labelKey: "channels.merchant",
+      // Merchant → Aipify Support uses MERCHANT_SUPPORT_INTAKE_* gates (V14).
+      status: getMerchantSupportIntakeGateState().live ? "active" : "prepared_only",
+      noteKey: getMerchantSupportIntakeGateState().live
+        ? "channels.merchantNoteLive"
+        : "channels.merchantNote",
+      sotChannels: ["merchant"],
       runtimeHealth: "unverified",
     },
     {
