@@ -1562,6 +1562,7 @@
       "send": "Send invoice",
       "view": "View",
       "downloadPdf": "Download PDF",
+      "openReceipt": "Відкрити квитанцію",
       "markPaid": "Mark as paid",
       "partialPayment": "Register partial payment",
       "sendReminder": "Send reminder",

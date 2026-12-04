@@ -13,7 +13,7 @@ type SaasInvoiceRow = {
   issuedAt: string | null;
   organizationId: string | null;
   documentUrl: string | null;
-  documentKind: "pdf" | "hosted" | null;
+  documentKind: "pdf" | "hosted" | "receipt" | null;
 };
 
 export type PlatformSaasInvoicesSectionLabels = {
@@ -150,7 +150,9 @@ export function PlatformSaasInvoicesSection({
                         rel="noopener noreferrer"
                         className="text-xs font-medium underline-offset-2 hover:underline"
                       >
-                        {row.documentKind === "hosted" ? labels.openDocument : labels.downloadPdf}
+                        {row.documentKind === "receipt" || row.documentKind === "hosted"
+                          ? labels.openDocument
+                          : labels.downloadPdf}
                       </a>
                     ) : null}
                   </td>

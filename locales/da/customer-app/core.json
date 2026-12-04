@@ -6452,6 +6452,7 @@
       "create": "Create invoice",
       "send": "Send invoice",
       "downloadPdf": "Download PDF",
+      "openReceipt": "Åbn kvittering",
       "markPaid": "Mark as paid",
       "partialPayment": "Register partial payment",
       "sendReminder": "Send reminder",

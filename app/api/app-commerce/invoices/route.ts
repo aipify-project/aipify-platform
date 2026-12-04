@@ -43,6 +43,8 @@ export async function GET() {
   let stripeHostedInvoices: Awaited<ReturnType<typeof listStripeHostedInvoicesForCustomer>> = [];
   let nextBillingDate: string | null = null;
   let subscriptionStatus: string | null = null;
+  let stripeSubscriptionId: string | null = null;
+  let cancelAtPeriodEnd = false;
   let stripeCustomerBound = false;
   try {
     const admin = createServiceRoleClient();
@@ -79,6 +81,8 @@ export async function GET() {
       const active = subscriptions.find((s) => s.status === "active" || s.status === "trialing");
       nextBillingDate = active?.currentPeriodEnd ?? null;
       subscriptionStatus = active?.status ?? null;
+      stripeSubscriptionId = active?.id ?? null;
+      cancelAtPeriodEnd = active?.cancelAtPeriodEnd === true;
     }
   } catch {
     stripeHostedInvoices = [];
@@ -94,7 +98,12 @@ export async function GET() {
     tenantResolved: true,
     organizationId: tenant.organizationId,
     stripeCustomerBound,
+    // Sales Partner Stripe subscription renewal — distinct from Lifetime APP license.
     nextBillingDate,
     subscriptionStatus,
+    stripeSubscriptionId,
+    cancelAtPeriodEnd,
+    lifetimePreserved: true,
+    productFamily: "sales_partner_stripe",
   });
 }

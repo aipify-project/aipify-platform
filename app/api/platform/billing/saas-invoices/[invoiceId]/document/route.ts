@@ -1,4 +1,7 @@
-import { retrieveStripeHostedInvoiceById } from "@/lib/app-commerce/stripe-hosted-invoices";
+import {
+  retrieveStripeHostedInvoiceById,
+  selectStripeInvoiceDocumentUrl,
+} from "@/lib/app-commerce/stripe-hosted-invoices";
 import { collectKnownStripeInvoiceIdsFromPaymentEvents } from "@/lib/platform-portal/saas-invoices-read";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -37,8 +40,12 @@ export async function GET(request: Request, context: RouteContext) {
   }
 
   const url = new URL(request.url);
-  const kind = (url.searchParams.get("kind") ?? "pdf").trim().toLowerCase();
-  if (kind !== "pdf" && kind !== "hosted") {
+  const kindRaw = (url.searchParams.get("kind") ?? "pdf").trim().toLowerCase();
+  const kind =
+    kindRaw === "hosted" || kindRaw === "receipt" || kindRaw === "invoice" || kindRaw === "pdf"
+      ? kindRaw
+      : null;
+  if (!kind) {
     return NextResponse.json({ error: "invalid_kind" }, { status: 400, headers: NO_STORE });
   }
 
@@ -61,12 +68,9 @@ export async function GET(request: Request, context: RouteContext) {
       return NextResponse.json({ error: "document_unavailable" }, { status: 404, headers: NO_STORE });
     }
 
-    const target =
-      kind === "hosted"
-        ? fresh.hosted_invoice_url ?? fresh.invoice_pdf
-        : fresh.invoice_pdf ?? fresh.hosted_invoice_url;
+    const target = selectStripeInvoiceDocumentUrl({ invoice: fresh, kind });
 
-    if (!target || typeof target !== "string" || !target.startsWith("https://")) {
+    if (!target) {
       return NextResponse.json({ error: "document_unavailable" }, { status: 404, headers: NO_STORE });
     }
 

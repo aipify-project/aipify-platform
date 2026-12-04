@@ -3,6 +3,9 @@ import type { CommerceInvoiceReadModel } from "./types";
 /**
  * APP only displays invoices issued by Platform/Stripe for the caller's tenant.
  * No synthetic PDF generation from UI state.
+ *
+ * Paid invoices: primary document is Stripe Charge receipt (payment proof).
+ * Stripe invoice_pdf remains available as secondary invoice document and is not rewritten.
  */
 export function buildCommerceInvoiceReadModel(input: {
   stripeHostedInvoices?: Array<{
@@ -14,6 +17,7 @@ export function buildCommerceInvoiceReadModel(input: {
     created?: number | null;
     invoice_pdf?: string | null;
     hosted_invoice_url?: string | null;
+    receipt_url?: string | null;
   }>;
   platformInvoicesAvailable?: boolean;
 }): CommerceInvoiceReadModel {
@@ -23,15 +27,28 @@ export function buildCommerceInvoiceReadModel(input: {
       available: true,
       source: "stripe_hosted",
       invoices: stripe.map((invoice) => {
+        const status = (invoice.status ?? "unknown").toLowerCase();
         const hasPdf = Boolean(invoice.invoice_pdf);
         const hasHosted = Boolean(invoice.hosted_invoice_url);
-        // Never expose Stripe signed URLs to the browser — use authenticated proxy.
-        const pdfUrl =
-          hasPdf || hasHosted
-            ? `/api/app-commerce/invoices/${encodeURIComponent(invoice.id)}/document?kind=${
-                hasPdf ? "pdf" : "hosted"
-              }`
-            : null;
+        const hasReceipt = Boolean(invoice.receipt_url);
+        const base = `/api/app-commerce/invoices/${encodeURIComponent(invoice.id)}/document`;
+
+        let documentKind: "pdf" | "hosted" | "receipt" | null = null;
+        let pdfUrl: string | null = null;
+        let invoiceDocumentUrl: string | null = null;
+
+        if (status === "paid" && (hasReceipt || hasHosted || hasPdf)) {
+          // Payment proof first — invoice_pdf alone can still show "amount due / pay online".
+          documentKind = hasReceipt ? "receipt" : hasHosted ? "hosted" : "pdf";
+          pdfUrl = `${base}?kind=${documentKind === "pdf" ? "pdf" : documentKind}`;
+          if (hasPdf || hasHosted) {
+            invoiceDocumentUrl = `${base}?kind=invoice`;
+          }
+        } else if (hasPdf || hasHosted) {
+          documentKind = hasPdf ? "pdf" : "hosted";
+          pdfUrl = `${base}?kind=${documentKind}`;
+        }
+
         return {
           id: invoice.id,
           number: invoice.number ?? null,
@@ -46,7 +63,8 @@ export function buildCommerceInvoiceReadModel(input: {
               ? new Date(invoice.created * 1000).toISOString()
               : null,
           pdfUrl,
-          documentKind: hasPdf ? ("pdf" as const) : hasHosted ? ("hosted" as const) : null,
+          documentKind,
+          invoiceDocumentUrl,
         };
       }),
       blocker: null,

@@ -14,6 +14,9 @@ export { tenantHasActiveCommercialSalesPartnerLicense } from "./commercial-licen
 export {
   listStripeHostedInvoicesForCustomer,
   listStripeSubscriptionBillingForCustomer,
+  resolveStripeInvoiceReceiptUrl,
+  selectStripeInvoiceDocumentUrl,
+  retrieveStripeHostedInvoiceById,
 } from "./stripe-hosted-invoices";
 export {
   readStripeCustomerIdForAipifyCustomer,

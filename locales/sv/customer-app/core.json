@@ -6417,7 +6417,8 @@
     "actions": {
       "create": "Create invoice",
       "send": "Send invoice",
-      "downloadPdf": "Download PDF",
+      "downloadPdf": "Ladda ner PDF",
+      "openReceipt": "Öppna kvitto",
       "markPaid": "Mark as paid",
       "partialPayment": "Register partial payment",
       "sendReminder": "Send reminder",

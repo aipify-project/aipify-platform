@@ -43,19 +43,22 @@ void (async () => {
     ],
     retrieveInvoice: async () => ({
       id: "in_1UhA4YJYPkrdM68V13P7M7DG",
-      number: "ABC-499",
+      number: "SKOURGLZ-0001",
       status: "paid",
       currency: "nok",
       amount_paid: 49900,
       created: 1732890000,
       invoice_pdf: "https://files.stripe.com/invoice_pdf/x",
       hosted_invoice_url: "https://invoice.stripe.com/i/x",
+      receipt_url: "https://pay.stripe.com/receipts/payment/x",
     }),
   });
   assert.equal(rows.length, 1);
   assert.equal(rows[0]?.amountMajor, 499);
   assert.equal(rows[0]?.currency, "NOK");
-  assert.equal(rows[0]?.number, "ABC-499");
+  assert.equal(rows[0]?.number, "SKOURGLZ-0001");
   assert.equal(rows[0]?.hasPdf, true);
+  assert.equal(rows[0]?.hasReceipt, true);
+  assert.equal(rows[0]?.documentKind, "receipt");
   console.log("saas-invoices-read.test.ts: ok");
 })();
