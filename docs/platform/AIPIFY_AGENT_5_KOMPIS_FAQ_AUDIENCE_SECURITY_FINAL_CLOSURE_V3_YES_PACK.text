@@ -1,0 +1,72 @@
+# AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3 — YES PACK
+Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
+
+## STATUS
+AWAITING OWNER YES — not executed.
+V1 rejected (collision). V2 rejected (client-callable filter RPC + competing locale registry).
+
+## Exact candidate
+- Path: `supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+- Mirror: `docs/platform/sql-candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+- Full SHA256: `112679ecaaa4b41b1f56cf7e6862e50494afaa23e14a3f2868aea0135a193622`
+- Verify: `shasum -a 256 supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+
+## Environment
+- Staging first: `auedugihkduoaikfusqe`
+- Production: `qbcqoixhrvhnuwphefvw` — separate Production YES
+- Outside ordinary migration apply queue (`migrations/candidates/`)
+
+## Dependencies
+- Base applied: `20261465000000_knowledge_evolution_learning_engine_phase278.sql`
+- Locale contract (Agent 3): `lib/i18n/config.ts` + `lib/i18n/customer-active-locale-registry.ts` via `lib/platform-kompis/locale-contract.ts`
+- No `aipify_locale_registry` table
+- Preflight existing localization locales: en/no/sv/da only (safe to widen check)
+
+## Expected schema changes
+1. Widen localization locale format check (no new registry; no language enablement overwrite)
+2. Audience/visibility/product/panel/program + classification_status columns
+3. Internal helpers with REVOKE from PUBLIC/anon/authenticated
+4. Internal `_platform_kompis_filter_knowledge_internal` — no client EXECUTE
+5. DROP client-callable V2 `filter_platform_kompis_knowledge_for_retrieval` if present
+6. Hardened `record_knowledge_evolution_action` (approved-before-publish, omit-vs-empty, program_scope lock, article_id required, published audience changes → review_required)
+7. Classification queue for pending empty-audience articles
+
+## Existing FAQ plan
+- Admin published rows preserved (no demotion on migrate)
+- Empty audiences fail-closed for KEC→Kompis retrieval only
+- Live Kompis Core corpus (`searchPlatformKnowledge`) unaffected → no customer knowledge cutoff
+- Operators classify via queue before enabling persistence flag
+
+## Security controls (P0/P1)
+- No client-trusted audiences/workspace/program/product/panel/internal flags on callable RPC
+- Retrieval only via server-derived scope + internal function (or TS filter until service boundary wired)
+- faq_display alone ≠ Kompis retrieval
+- internal_only blocked unless platform workspace + server allow
+- program_scope cannot be cleared on scoped knowledge
+- Missing article_id raises (no false success)
+
+## Staging E2E / negative DB probes (REQUIRES THIS YES — not run now)
+1. As anon: CALL `_platform_kompis_filter_knowledge_internal` → permission denied
+2. As APP customer / Growth / merchant / suspended / Support: same internal filter → denied; cannot escalate via forged audiences
+3. As admin: CALL helpers `_kel278_assert_publishable` / `_kel278_jsonb_text_array_or_null` → denied (revoke)
+4. Publish draft without approve → rejected
+5. Publish with faq_display only → allowed for FAQ, but filter excludes from Kompis
+6. Clear program_scope on scoped published article → rejected
+7. Update audiences without article_id → rejected
+8. Create without server locales → rejected
+9. Add locale via TS registry only (no SQL) → create localizations for new code after registry enablement
+
+## Postflight
+- Persistence flag remains false until Staging proof + separate flip YES
+- Contract tests green
+- No Website Kompis frozen-chain changes
+
+## Rollback
+- Drop new helpers/queue/internal filter
+- Restore prior `record_knowledge_evolution_action` / `_kel278_build_article_row` from phase278
+- Drop added columns only if never used for Production writes
+
+## Also separate YES
+- Production apply
+- Persistence flag flip
+- Live DB grant probes / paid API / model switch / Staging fixture identity changes

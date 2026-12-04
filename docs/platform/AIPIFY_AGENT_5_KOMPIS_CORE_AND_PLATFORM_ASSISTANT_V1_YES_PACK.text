@@ -1,73 +1,7 @@
-# AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1 — YES PACK (V2 SECURITY CLOSURE)
-Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
+# SUPERSEDED BY V3
+See: docs/platform/AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3_YES_PACK.text
 
-## STATUS
-AWAITING OWNER YES — not executed.
-Rejected V1 (`20261941000000`, SHA256 `035ee44f…`) removed from ordinary migration queue (collided with `certified_sales_partner_core_v1`).
-
-## Exact candidate
-- Path: `supabase/migrations/candidates/20261204170000_platform_kompis_faq_audience_scope_v2.sql`
-- Mirror: `docs/platform/sql-candidates/20261204170000_platform_kompis_faq_audience_scope_v2.sql`
-- Full SHA256: `34b63087f9b8ff7a95e9dec39d17f76e6e450d8fc86c8a8985793368b6afdc38`
-- Verify: `shasum -a 256 supabase/migrations/candidates/20261204170000_platform_kompis_faq_audience_scope_v2.sql`
-
-## Environment
-- Staging Supabase first: `auedugihkduoaikfusqe`
-- Production Supabase: `qbcqoixhrvhnuwphefvw` — separate Production YES required
-- Candidate lives under `migrations/candidates/` so ordinary deploy/apply-pending does NOT auto-apply it
-
-## Dependencies
-- Applied base: `20261465000000_knowledge_evolution_learning_engine_phase278.sql`
-- Must NOT collide with `20261941000000_certified_sales_partner_core_v1.sql`
-- After YES: copy/promote candidate into ordered migration queue with the same version `20261204170000` (or owner-approved apply-one-file), then Staging apply only
-
-## Expected schema changes
-1. Table `public.aipify_locale_registry` + `aipify_enabled_locale_codes()`
-2. `knowledge_evolution_localizations.locale` FK → registry (removes hardcoded en/no/sv/da check)
-3. Columns on `knowledge_evolution_articles`: audiences, visibility_purposes, product_refs, panel_refs, program_scope, audience_classification_status
-4. Helpers: `_kel278_jsonb_text_array_or_null`, `_kel278_assert_publishable`
-5. RPCs: updated `record_knowledge_evolution_action`, `_kel278_build_article_row`, `list_knowledge_evolution_audience_classification_queue`, `filter_platform_kompis_knowledge_for_retrieval`
-6. Grants: execute to authenticated on new/replaced RPCs; table still revoke-all + admin RPC gate via `_kel278_require_platform_admin` for writes/queue
-
-## Existing FAQ handling (no auto-grant, no knowledge loss)
-- Existing published articles remain `published` in admin (no demotion)
-- New columns default audiences=`{}` → Kompis retrieval fail-closed
-- `audience_classification_status='pending_classification'` until operators tag audiences
-- Classification queue RPC lists pending items for controlled tagging
-- Never auto-assign all audiences
-
-## Security controls corrected vs V1
-1. Localizations created from `aipify_locale_registry` (future languages = enable row; no hardcoded values list)
-2. `update_workflow_status → published` uses same `_kel278_assert_publishable` as `publish_article`
-3. Partial updates: omitted JSON keys preserve existing metadata; explicit `[]` clears only when key present
-4. `create_article` persists audiences, visibility_purposes, product_refs, panel_refs, program_scope
-5. Retrieval RPC + TypeScript `evaluateKompisKnowledgeEligibility` enforce published + audiences + purposes + internal_only + program/product/panel before model input
-6. Empty audiences rejected for publish; published rows cannot be left with empty audiences
-
-## Staging E2E / fixture plan (after YES apply — not run now)
-1. Snapshot article counts + sample published rows
-2. Confirm classification queue lists empty-audience published/approved items
-3. Tag one fixture article with `app_customer` + `kompis_retrieval`; reload proves persistence
-4. Negative: APP ask must not receive `platform_admin` / `internal_only` / other program_scope
-5. Negative: Growth vs merchant program_scope isolation
-6. Negative: draft/archived excluded; empty audiences cannot publish via either path
-7. Add locale `xx` to registry (enabled); create article; confirm localization row without code change
-8. Flip `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED` only after Staging proof (separate code commit)
-
-## Postflight
-- RPC returns new fields
-- UI persistence flag remains false until Staging proof + owner flip YES
-- Isolation unit tests green
-- No Website Kompis frozen-chain files touched
-
-## Rollback
-- Drop new RPCs/helpers
-- Drop added columns only if never used for Production writes
-- Restore prior `record_knowledge_evolution_action` / `_kel278_build_article_row` from phase278
-- Keep locale registry if other features depend on it; otherwise drop
-
-## Also requiring separate YES
-- Production SQL apply
-- Persistence flag flip
-- Model switch / paid API tests
-- Aipify Internal Website Staging changes
+V1 and V2 candidates are rejected.
+V3 path: supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql
+V3 SHA256: 112679ecaaa4b41b1f56cf7e6862e50494afaa23e14a3f2868aea0135a193622
+STATUS: AWAITING OWNER YES — not executed.

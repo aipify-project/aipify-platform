@@ -61,7 +61,7 @@ test("audience persistence remains gated until YES apply", () => {
     "utf8",
   );
   assert.match(persistence, /PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = false/);
-  assert.match(persistence, /20261204170000_platform_kompis_faq_audience_scope_v2/);
+  assert.match(persistence, /20261204183000_platform_kompis_faq_audience_scope_v3/);
   assert.doesNotMatch(persistence, /20261941000000_platform_kompis_faq_audience_scope_v1/);
   const panel = readFileSync(
     join(process.cwd(), "components/platform/platform-knowledge-evolution/KnowledgeEvolutionCenterPanel.tsx"),
@@ -72,15 +72,15 @@ test("audience persistence remains gated until YES apply", () => {
   const candidate = readFileSync(
     join(
       process.cwd(),
-      "supabase/migrations/candidates/20261204170000_platform_kompis_faq_audience_scope_v2.sql",
+      "supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql",
     ),
     "utf8",
   );
-  assert.match(candidate, /aipify_locale_registry/);
+  assert.doesNotMatch(candidate, /create table if not exists public\.aipify_locale_registry/);
   assert.match(candidate, /_kel278_assert_publishable/);
-  assert.match(candidate, /_kel278_jsonb_text_array_or_null/);
-  assert.doesNotMatch(candidate, /values \('en'\), \('no'\), \('sv'\), \('da'\)/);
-  assert.match(candidate, /filter_platform_kompis_knowledge_for_retrieval/);
+  assert.match(candidate, /_platform_kompis_filter_knowledge_internal/);
+  assert.doesNotMatch(candidate, /from \(values \('en'\), \('no'\), \('sv'\), \('da'\)\)/);
+  assert.match(candidate, /revoke all on function public\._platform_kompis_filter_knowledge_internal/);
 });
 
 test("five workspace mounts are present in shells", () => {

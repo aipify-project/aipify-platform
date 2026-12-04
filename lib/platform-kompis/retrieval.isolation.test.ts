@@ -156,3 +156,38 @@ test("product and panel refs are enforced before model input", () => {
   );
   assert.equal(allowed.allowed, true);
 });
+
+test("faq_display alone does not grant Kompis retrieval", () => {
+  const scope = buildPlatformKompisScope({ workspace: "app", locale: "en" });
+  const result = evaluateKompisKnowledgeEligibility(
+    article({
+      id: "faq-only",
+      audiences: ["app_customer"],
+      visibility_purposes: ["faq_display"],
+    }),
+    { scope },
+  );
+  assert.equal(result.allowed, false);
+  if (!result.allowed) assert.equal(result.reason, "missing_kompis_retrieval_purpose");
+});
+
+test("internal_only cannot leak to support or app via eligibility filter", () => {
+  for (const workspace of ["app", "support", "growth_partner", "merchant_sales_partner"] as const) {
+    const scope = buildPlatformKompisScope({
+      workspace,
+      locale: "en",
+      isPlatformOperator: workspace === "support",
+      programScopeId: workspace === "merchant_sales_partner" ? "m1" : null,
+    });
+    const result = evaluateKompisKnowledgeEligibility(
+      article({
+        id: `leak-${workspace}`,
+        audiences: ["app_customer", "platform_support", "growth_partner", "merchant_sales_partner"],
+        visibility_purposes: ["kompis_retrieval", "internal_only"],
+      }),
+      { scope },
+    );
+    assert.equal(result.allowed, false);
+    if (!result.allowed) assert.equal(result.reason, "internal_only");
+  }
+});

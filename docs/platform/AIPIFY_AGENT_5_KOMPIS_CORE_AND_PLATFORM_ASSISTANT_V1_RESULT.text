@@ -1,4 +1,4 @@
-# AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1 — RESULT (FAQ SECURITY + GLOBAL LANGUAGE CLOSURE)
+# AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3 — RESULT
 Dato: 2026-12-04 | Agent 5 | STOP after this report
 
 ## Verdict
@@ -6,108 +6,59 @@ COMPLETE=false
 LIVE=false
 SQL applied=false
 Persistence flag=false
-Model=gpt-4.1-mini unchanged
-Website Kompis frozen chain untouched
-Knowledge Evolution & Video job=NOT STARTED
+Model=gpt-4.1-mini
+Website Kompis unchanged
+Five shells retained
+Knowledge Evolution & Video=NOT STARTED
 
-## PR / release
-- PR: https://github.com/aipify-project/aipify-platform/pull/765
+## PR
+- https://github.com/aipify-project/aipify-platform/pull/765
 - Branch: agent/kompis-core-platform-assistant-v1-20261204
-- Candidate HEAD: `8c43d05f13335340929c11bb5488c0155d87e5f9`
-- Merge SHA: not merged
-- Production deployment: not LIVE
+- Candidate HEAD: set on push
+- Merge/Production: not LIVE
 
-## Five workspaces
-Unchanged mounts retained: Platform, Support, APP, Growth Partners, Sales Partner.
-No shell rebuild.
+## Exact V3 YES PACK (single pack)
+- Path: `supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+- Mirror: `docs/platform/sql-candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+- Full SHA256: `112679ecaaa4b41b1f56cf7e6862e50494afaa23e14a3f2868aea0135a193622`
+- Staging: `auedugihkduoaikfusqe`
+- Outside auto-apply queue
+- Pack file: `docs/platform/AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3_YES_PACK.text`
 
-## Rejected V1
-- Path removed from ordinary queue: `supabase/migrations/20261941000000_platform_kompis_faq_audience_scope_v1.sql`
-- Prior SHA256: `035ee44f48ccc397078395ff5115de24ee62f37d4be9215f513e523dbd0d7c43`
-- Reasons: migration number collision with CSP core; hardcoded locales; publish bypass via update_workflow_status; omit-vs-empty array bug; incomplete create fields; no retrieval ACL enforcement
+### Corrected vs V2
+1. **P0 RPC:** `_platform_kompis_filter_knowledge_internal` only; REVOKE PUBLIC/anon/authenticated; drop client-callable V2 name. Scope must be server-derived (TS `resolvePlatformKompisAskAccess` + eligibility filter). No client privilege escalation.
+2. **P0 locale:** No `aipify_locale_registry`. Reuses Language Center/APP registry (`lib/i18n/config.ts` + `customer-active-locale-registry.ts`) via `locale-contract.ts`. Server supplies `locales` on create. Existing en/no/sv/da checked before widening format constraint. No enablement overwrite.
+3. **P1 publish/classify:** approved workflow required; faq_display ≠ Kompis retrieval; internal_only gated; program_scope cannot clear; published audience edits → review_required; missing article_id fails; existing published preserved in admin; live Core corpus unaffected.
 
----
+## Negative security tests
+### Contract (ran; no DB)
+- `lib/platform-kompis/rpc-security.contract.test.ts` — grants/revokes/no client filter/no competing registry
+- `lib/platform-kompis/retrieval.isolation.test.ts` — public/APP/growth/merchant/support/internal_only/faq_display/draft
+- `lib/platform-kompis/locale-contract.test.ts`
 
-# EXACT YES PACK (V2) — single pack for owner approval
+### Live DB probes (BLOCKED — require Staging YES)
+anon, APP, Growth, merchant, suspended, Support, admin calling:
+- `_platform_kompis_filter_knowledge_internal`
+- `_kel278_assert_publishable`, `_kel278_jsonb_text_array_or_null`, `_kel278_require_article_id`
+Expect: permission denied for non-service callers; no forged audience escalation.
 
-## Candidate
-- Path: `supabase/migrations/candidates/20261204170000_platform_kompis_faq_audience_scope_v2.sql`
-- Mirror: `docs/platform/sql-candidates/20261204170000_platform_kompis_faq_audience_scope_v2.sql`
-- Full SHA256: `34b63087f9b8ff7a95e9dec39d17f76e6e450d8fc86c8a8985793368b6afdc38`
-- Staging: `auedugihkduoaikfusqe` first
-- Production: `qbcqoixhrvhnuwphefvw` requires separate YES
-- Outside ordinary apply queue (`migrations/candidates/`)
+## T01–T22 (delta)
+| ID | Result |
+|---|---|
+| T01 | PASS |
+| T02 | PASS (unit) |
+| T05–T08 | PASS (unit isolation) |
+| T10 | BLOCKED (YES) |
+| T12 | PASS (unit) |
+| T14 | PASS |
+| T16 | PASS |
+| T19 | PARTIAL (Job 57 frozen-hash note unchanged) |
+| T21 | BLOCKED visual |
+| T22 | NOT RUN |
+| Others | NOT RUN / unchanged |
 
-## Dependencies
-- Base: `20261465000000_knowledge_evolution_learning_engine_phase278.sql`
-- Avoid collision with `20261941000000_certified_sales_partner_core_v1.sql`
-
-## Schema expectations
-- `aipify_locale_registry` + enabled-locale helper
-- Audience/visibility/product/panel/program + classification_status columns
-- Shared publish assert for all publish paths
-- Omit-vs-empty JSON helpers
-- Classification queue + retrieval filter RPC
-- Full prior action set preserved on `record_knowledge_evolution_action`
-
-## Existing FAQ
-- Fail-closed empty audiences
-- No auto-grant to all audiences
-- Published rows preserved in admin; classification queue for controlled tagging
-- No unintended knowledge deletion
-
-## Security
-- internal_only / published / audiences / program / product / panel enforced in retrieval before model input (SQL + TS)
-- Platform Support cannot use platform aggregates / internal_only
-- Empty audiences blocked on publish (publish_article and update_workflow_status)
-
-## Staging E2E (after YES — not run)
-- Persist create/update + reload
-- Isolation negatives for public/APP/growth/merchant/support
-- Dynamic locale via registry insert
-- Draft/archive/internal_only/empty-audience negatives
-
-## Postflight / rollback
-See `docs/platform/AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1_YES_PACK.text`
-
-STATUS: AWAITING OWNER YES — not executed.
-
----
-
-## Tests T01–T22
-| ID | Result | Notes |
-|---|---|---|
-| T01 | PASS | Shared Core reused |
-| T02 | PASS (unit) | public audience filter |
-| T03 | NOT RUN | Auth platform aggregates E2E |
-| T04 | PASS (contract) | APP Bedrift not auto-enabled |
-| T05 | PASS (unit) | tenant scope + product filter |
-| T06 | PASS (unit) | growth isolation |
-| T07 | PASS (unit) | merchant program_scope isolation |
-| T08 | PASS (unit) | support ≠ admin; internal_only denied |
-| T09 | PASS (contract) | page context mounts retained |
-| T10 | BLOCKED | FAQ persistence awaiting V2 YES |
-| T11 | NOT RUN | Import E2E |
-| T12 | PASS (unit) | draft/archived excluded |
-| T13 | NOT RUN | Registry discovery E2E |
-| T14 | PASS (unit) | model routing |
-| T15 | NOT RUN | Cost metering |
-| T16 | PASS (contract) | safe page context |
-| T17 | NOT RUN | Tool writers |
-| T18 | NOT RUN | Product cards |
-| T19 | PARTIAL | platform-kompis + isolation tests; Job 57 frozen-hash mismatch documented separately |
-| T20 | PASS (doc) | Staging fixture org unchanged |
-| T21 | BLOCKED | Authenticated visual QA unavailable |
-| T22 | NOT RUN | Production smoke pending merge |
-
-Isolation unit file: `lib/platform-kompis/retrieval.isolation.test.ts`
-
-## Job 57 note (separate)
-`docs/platform/AIPIFY_AGENT_5_JOB57_FROZEN_HASH_NOTE.text`
-Do not change expected frozen hash to force green.
-
-## Visual QA
-VISUAL_QA_BLOCKED
+## Job 57
+Separate note retained; expected hash not altered.
 
 COMPLETE=false
 STOP.
