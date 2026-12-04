@@ -746,6 +746,7 @@ export function SubscriptionWorkspace({
                 status: invoiceLabels.customerWorkspace.statusLabel,
                 openInvoice: invoiceLabels.customerWorkspace.showDetails,
                 downloadPdf: invoiceLabels.actions.downloadPdf,
+                openReceipt: invoiceLabels.actions.openReceipt,
                 stripeBound: portfolio.mySubscription,
                 stripeUnbound: portfolio.detailsUnavailable,
                 statusPaid: portfolio.invoiceStatusPaid,

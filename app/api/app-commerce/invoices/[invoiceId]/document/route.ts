@@ -3,6 +3,7 @@ import { resolveCommerceTenantContext } from "@/lib/app-commerce/resolve-tenant"
 import {
   listStripeHostedInvoicesForCustomer,
   retrieveStripeHostedInvoiceById,
+  selectStripeInvoiceDocumentUrl,
 } from "@/lib/app-commerce/stripe-hosted-invoices";
 import { readStripeCustomerIdForAipifyCustomer } from "@/lib/app-commerce/stripe-payment-profile";
 import { createClient } from "@/lib/supabase/server";
@@ -18,9 +19,13 @@ type RouteContext = {
 };
 
 /**
- * Authenticated tenant-bound document access for Stripe invoice PDF / hosted receipt.
+ * Authenticated tenant-bound document access for Stripe invoice PDF / hosted page / charge receipt.
  * Never accepts arbitrary invoice IDs outside the caller's verified Stripe customer binding.
- * Does not invent PDFs. Redirects to a freshly retrieved Stripe URL when authorized.
+ * Does not invent or rewrite Stripe accounting PDFs. Redirects to a freshly retrieved Stripe URL.
+ *
+ * kind=pdf on paid invoices prefers Charge receipt_url (payment proof).
+ * kind=invoice always selects invoice_pdf (original invoice document).
+ * kind=receipt selects receipt_url when available.
  */
 export async function GET(request: Request, context: RouteContext) {
   const supabase = await createClient();
@@ -38,8 +43,12 @@ export async function GET(request: Request, context: RouteContext) {
   }
 
   const url = new URL(request.url);
-  const kind = (url.searchParams.get("kind") ?? "pdf").trim().toLowerCase();
-  if (kind !== "pdf" && kind !== "hosted") {
+  const kindRaw = (url.searchParams.get("kind") ?? "pdf").trim().toLowerCase();
+  const kind =
+    kindRaw === "hosted" || kindRaw === "receipt" || kindRaw === "invoice" || kindRaw === "pdf"
+      ? kindRaw
+      : null;
+  if (!kind) {
     return NextResponse.json({ error: "invalid_kind" }, { status: 400, headers: NO_STORE });
   }
 
@@ -92,12 +101,9 @@ export async function GET(request: Request, context: RouteContext) {
       return NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });
     }
 
-    const target =
-      kind === "hosted"
-        ? fresh.hosted_invoice_url ?? fresh.invoice_pdf
-        : fresh.invoice_pdf ?? fresh.hosted_invoice_url;
+    const target = selectStripeInvoiceDocumentUrl({ invoice: fresh, kind });
 
-    if (!target || typeof target !== "string" || !target.startsWith("https://")) {
+    if (!target) {
       return NextResponse.json(
         { error: "document_unavailable" },
         { status: 404, headers: NO_STORE },

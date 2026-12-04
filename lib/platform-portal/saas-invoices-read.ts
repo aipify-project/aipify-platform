@@ -19,6 +19,9 @@ export type PlatformSaasInvoiceRow = {
   provider: "stripe";
   hasPdf: boolean;
   hasHosted: boolean;
+  hasReceipt: boolean;
+  /** Primary document kind for Platform CTA — receipt preferred when paid. */
+  documentKind: "pdf" | "hosted" | "receipt" | null;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -120,6 +123,17 @@ export async function buildPlatformSaasInvoiceRows(input: {
       provider: "stripe",
       hasPdf: Boolean(invoice.invoice_pdf),
       hasHosted: Boolean(invoice.hosted_invoice_url),
+      hasReceipt: Boolean(invoice.receipt_url),
+      documentKind:
+        (invoice.status ?? "").toLowerCase() === "paid" && invoice.receipt_url
+          ? "receipt"
+          : invoice.invoice_pdf
+            ? "pdf"
+            : invoice.hosted_invoice_url
+              ? "hosted"
+              : invoice.receipt_url
+                ? "receipt"
+                : null,
     });
   }
 

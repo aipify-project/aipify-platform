@@ -62,12 +62,13 @@ export async function GET() {
           organizationId: row.organizationId,
           providerEventId: row.providerEventId,
           provider: row.provider,
-          documentUrl: row.hasPdf || row.hasHosted
-            ? `/api/platform/billing/saas-invoices/${encodeURIComponent(row.id)}/document?kind=${
-                row.hasPdf ? "pdf" : "hosted"
-              }`
-            : null,
-          documentKind: row.hasPdf ? "pdf" : row.hasHosted ? "hosted" : null,
+          documentUrl:
+            row.documentKind != null
+              ? `/api/platform/billing/saas-invoices/${encodeURIComponent(row.id)}/document?kind=${
+                  row.documentKind
+                }`
+              : null,
+          documentKind: row.documentKind,
         })),
         refreshedAt: new Date().toISOString(),
       },

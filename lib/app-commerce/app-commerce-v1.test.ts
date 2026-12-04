@@ -478,20 +478,29 @@ async function main() {
     stripeHostedInvoices: [
       {
         id: "in_1UhA4YJYPkrdM68V13P7M7DG",
-        number: "ABC-1",
+        number: "SKOURGLZ-0001",
         status: "paid",
         currency: "nok",
         amount_paid: 49900,
         created: 1732890000,
         invoice_pdf: "https://files.stripe.com/invoice_pdf/secret",
         hosted_invoice_url: "https://invoice.stripe.com/i/secret",
+        receipt_url: "https://pay.stripe.com/receipts/payment/secret",
       },
     ],
   });
   assert.equal(hosted.available, true);
-  assert.equal(hosted.invoices[0]?.documentKind, "pdf");
-  assert.match(hosted.invoices[0]?.pdfUrl ?? "", /\/api\/app-commerce\/invoices\/in_1UhA4YJYPkrdM68V13P7M7DG\/document\?kind=pdf/);
+  assert.equal(hosted.invoices[0]?.documentKind, "receipt");
+  assert.match(
+    hosted.invoices[0]?.pdfUrl ?? "",
+    /\/api\/app-commerce\/invoices\/in_1UhA4YJYPkrdM68V13P7M7DG\/document\?kind=receipt/
+  );
+  assert.match(
+    hosted.invoices[0]?.invoiceDocumentUrl ?? "",
+    /\/api\/app-commerce\/invoices\/in_1UhA4YJYPkrdM68V13P7M7DG\/document\?kind=invoice/
+  );
   assert.doesNotMatch(hosted.invoices[0]?.pdfUrl ?? "", /files\.stripe\.com/);
+  assert.doesNotMatch(hosted.invoices[0]?.pdfUrl ?? "", /pay\.stripe\.com/);
 
   const documentRoute = readFileSync(
     join(process.cwd(), "app/api/app-commerce/invoices/[invoiceId]/document/route.ts"),

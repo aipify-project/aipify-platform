@@ -72,6 +72,7 @@ export function buildEnterpriseInvoicingLabels(
       send: t(`${prefix}.actions.send`),
       view: t(`${prefix}.actions.view`),
       downloadPdf: t(`${prefix}.actions.downloadPdf`),
+      openReceipt: t(`${prefix}.actions.openReceipt`),
       markPaid: t(`${prefix}.actions.markPaid`),
       partialPayment: t(`${prefix}.actions.partialPayment`),
       sendReminder: t(`${prefix}.actions.sendReminder`),
