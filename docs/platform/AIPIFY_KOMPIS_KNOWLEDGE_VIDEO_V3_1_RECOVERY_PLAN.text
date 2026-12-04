@@ -1,0 +1,51 @@
+# Kompis Knowledge Video V3.1 — Recovery / Deactivation Plan
+Agent 5 | Cost Control V2 | Non-destructive first
+
+## Priority order (always)
+
+1. Environment gate deactivation (fastest, no SQL)
+2. Non-destructive SQL recovery (revoke authenticated EXECUTE; retain data)
+3. Destructive DROP / object purge — ONLY with separate exact owner YES
+
+## 1) Safe deactivation via existing env gates (preferred)
+
+Unset or set to anything other than the string `true` on the target Vercel environment:
+
+- PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED
+- PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED
+
+Effect:
+- Admin list/actions/upload-intent return fail-closed / storage_pending
+- Authorized consumer APIs return empty / unavailable
+- Signed playback does not mint
+- Database tables, audit, and private objects remain untouched
+
+No Production/Staging SQL required for this step.
+
+## 2) Non-destructive SQL recovery (sealed)
+
+File:
+  docs/platform/sql-candidates/kompis_knowledge_video_v3_1_non_destructive_recovery_v1.sql
+
+Requires exact YES naming recovery + environment + SHA256 before apply.
+Does not drop kompis_knowledge_videos / kompis_knowledge_video_audit.
+Does not delete Storage objects or bucket.
+
+## 3) Storage safe rollback (sealed)
+
+File:
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1_ROLLBACK.sql
+
+Drops register RPC + storage policies only.
+NEVER deletes video objects or the kompis-knowledge-videos bucket.
+
+## 4) Destructive actions (separate YES only)
+
+- DROP tables/functions for V3.1 — no sealed file; owner must authorize a named destructive pack
+- Storage object/bucket purge:
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_destructive_purge_REQUIRES_YES.sql
+  (body remains commented until exact YES)
+
+## Forward SQL SHA256 unchanged
+
+V3.1 final and storage executable candidates are not modified by this recovery plan.
