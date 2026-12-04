@@ -62,6 +62,17 @@ test("ask path wires FAQ evidence loader and keeps gpt-4.1-mini recommendation",
   assert.match(askSource, /loadAuthorizedFaqEvidenceForAsk/);
   assert.match(askSource, /composeFaqMockAnswer/);
   assert.match(askSource, /forceFaqPersistence/);
+  assert.match(askSource, /workspaceAllowsKecFaqEvidence/);
   const routing = readFileSync(join(process.cwd(), "lib/platform-kompis/model-routing.ts"), "utf8");
   assert.match(routing, /gpt-4\.1-mini/);
+});
+
+test("commercial workspaces are excluded from KEC FAQ evidence", () => {
+  const askSource = readFileSync(join(process.cwd(), "lib/platform-kompis/ask.ts"), "utf8");
+  assert.match(askSource, /workspaceAllowsKecFaqEvidence/);
+  assert.match(
+    askSource,
+    /return workspace === "platform" \|\| workspace === "support";/,
+  );
+  assert.match(askSource, /workspaceAllowsKecFaqEvidence\(input\.scope\.workspace\)/);
 });

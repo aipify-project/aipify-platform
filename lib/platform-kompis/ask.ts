@@ -18,10 +18,18 @@ import {
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "./persistence";
 import type { PlatformKompisScope } from "./scope";
 
-// Live ask uses Core corpus (searchPlatformKnowledge). When persistence is true,
-// authorized FAQ evidence from KEC is loaded via service_role internal filter and
-// merged into the answer path with TS eligibility re-check before model input.
+// Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
+// KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
+// operator-only — never merged into APP / Growth / Sales / public commercial
+// retrieval. Website Kompis and Kompis Bedrift are out of this path entirely.
 // See lib/platform-kompis/retrieval-boundary.ts (no client bypass path).
+
+/** Operator workspaces may consume KEC FAQ evidence. Commercial shells do not. */
+export function workspaceAllowsKecFaqEvidence(
+  workspace: PlatformKompisScope["workspace"],
+): boolean {
+  return workspace === "platform" || workspace === "support";
+}
 
 export type PlatformKompisAskInput = {
   message: string;
@@ -157,7 +165,8 @@ export async function askPlatformKompis(
 
   let faqEvidence: FaqEvidenceItem[] = [];
   const shouldLoadFaq =
-    PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED || input.forceFaqPersistence === true;
+    workspaceAllowsKecFaqEvidence(input.scope.workspace) &&
+    (PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED || input.forceFaqPersistence === true);
   if (shouldLoadFaq) {
     try {
       const loader = input.faqEvidenceLoader ?? loadAuthorizedFaqEvidenceForAsk;

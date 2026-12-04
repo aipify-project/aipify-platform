@@ -55,20 +55,24 @@ test("page context covers app partners and sales surfaces", () => {
   assert.equal(sales.surface, "sales_partner");
 });
 
-test("audience persistence remains gated until YES apply", () => {
+test("audience persistence enabled with commercial Core isolation", () => {
   const persistence = readFileSync(
     join(process.cwd(), "lib/platform-kompis/persistence.ts"),
     "utf8",
   );
-  assert.match(persistence, /PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = false/);
-  assert.match(persistence, /20261204194500_platform_kompis_faq_audience_scope_v3_final/);
+  assert.match(persistence, /PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = true/);
+  assert.match(persistence, /Website Kompis public chain/);
+  assert.match(persistence, /Kompis Bedrift/);
   assert.doesNotMatch(persistence, /20261941000000_platform_kompis_faq_audience_scope_v1/);
+  const ask = readFileSync(join(process.cwd(), "lib/platform-kompis/ask.ts"), "utf8");
+  assert.match(ask, /workspaceAllowsKecFaqEvidence/);
+  assert.match(ask, /workspace === "platform" \|\| workspace === "support"/);
+  assert.match(ask, /never merged into APP \/ Growth \/ Sales/);
   const panel = readFileSync(
     join(process.cwd(), "components/platform/platform-knowledge-evolution/KnowledgeEvolutionCenterPanel.tsx"),
     "utf8",
   );
   assert.match(panel, /PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED/);
-  assert.match(panel, /Never claim audience persistence/);
   const candidate = readFileSync(
     join(
       process.cwd(),
