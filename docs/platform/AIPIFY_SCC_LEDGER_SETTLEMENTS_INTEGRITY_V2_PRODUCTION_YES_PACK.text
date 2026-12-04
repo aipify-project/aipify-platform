@@ -1,62 +1,77 @@
 AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_PRODUCTION_YES_PACK
 Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
 THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
-Staging PASS documented in AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_STAGING_RESULT.text
+Canonical pack: AIPIFY_AGENT4_SCC_PRODUCTION_FINAL_APPROVAL_READY.text
+Staging PASS: AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_STAGING_RESULT.text (T01–T14)
 production target=qbcqoixhrvhnuwphefvw · staging=DONE
-No Stripe · payouts · email under this pack.
+No Stripe · payouts · email · Production SQL under FINAL_APPROVAL_READY alone.
 
 ────────────────────────────────────────
 INSTALL ORDER (exact)
 ────────────────────────────────────────
 0) Read-only Production preflight — STOP on FAIL
-1) IF trust audit missing on Production (expected PRESENT — verify only):
-   skip (Production already has trust_audit_events + record_trust_audit_event)
+1) Trust audit: VERIFY_PRESENT only (Production already PRESENT — do NOT install)
 2) Apply SCC integrity V2
-3) Apply eligible VOLATILE hotfix
-4) Postflight + smoke (no full destructive E2E on Production customer data)
-5) STOP — App MERCHANT_LEDGER_CORE_READY flip is separate YES
+3) Apply eligible VOLATILE hotfix immediately (same window; no mid-exposure)
+4) Bounded postflight (no customer synthetic writes unless separate YES)
+5) STOP — MERCHANT_LEDGER_CORE_READY flip is separate App YES
+
+Operator note (checklist only):
+  scripts/production/scc-integrity-v2-hotfix-atomic-forward.sql
+  sha256=4c3a4f2fb606bc8e7ef2d276bb0a41e60f34b42034816221d12993d5f525ae8a
 
 ────────────────────────────────────────
-FILES + SHA256
+FORWARD FILES + SHA256 (verified)
 ────────────────────────────────────────
-1) TRUST AUDIT (apply ONLY if Production preflight shows ABSENT — currently PRESENT)
-  file=supabase/migrations/candidates/20261204240000_core_trust_audit_events_staging_parity_v1.sql
-  sha256=df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698
-  rollback=scripts/staging/core-trust-audit-staging-rollback.sql
-  rollback_sha256=759fcb80e421f414745f8f2b832fdb6abf46151da0c501aef6bb16682dc06eb1
+A) supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+   sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
 
-2) SCC LEDGER SETTLEMENTS INTEGRITY V2 (required)
-  file=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
-  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
-  rollback=scripts/staging/scc-integrity-v2-rollback.sql
-  rollback_sha256=57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492
-
-3) ELIGIBLE VOLATILE HOTFIX (required after V2)
-  file=supabase/migrations/candidates/20261204241000_scc_settlement_eligible_volatile_hotfix_v1.sql
-  sha256=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
-  rollback_note=DROP FUNCTION _sp_merchant_conversion_settlement_eligible(...) after V2 rollback; or re-apply V2 body then omit hotfix only if accepting broken STABLE
+B) supabase/migrations/candidates/20261204241000_scc_settlement_eligible_volatile_hotfix_v1.sql
+   sha256=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
 
 REJECTED — never apply:
-  20261204230000_…_v1.sql sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+  b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
 
 ────────────────────────────────────────
-PRODUCTION READ-ONLY PREFLIGHT
+ROLLBACK / RECOVERY
 ────────────────────────────────────────
-target == qbcqoixhrvhnuwphefvw
-sha256 matches for files 2+3 (and 1 if needed)
-customers + installations present
-record_trust_audit_event present (or apply #1)
-Y2 conversion_events + settlements present
-branding helpers present
-create_settlement ABSENT before apply
-eligible ABSENT before apply (or STABLE-broken if partial — then apply #2+#3 only as needed)
+PRODUCTION preferred (non-destructive — covers V2 + hotfix RPC surface):
+  scripts/production/scc-integrity-v2-hotfix-rollback-nondestructive.sql
+  sha256=fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9
+  Drops RPC readers/writers/eligible only.
+  PRESERVES conversion_events, settlements, settlement_lines, idempotency, trust_audit_events.
+  Does NOT rewrite status_check. Does NOT delete economic or audit history.
+  Recovery: re-apply sealed V2 + hotfix under new exact YES.
+
+LEGACY staging rollback (destructive — NOT preferred for Production):
+  scripts/staging/scc-integrity-v2-rollback.sql
+  sha256=57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492
+  Drops settlement_lines + idempotency tables — NOT_AUTHORIZED by default.
 
 ────────────────────────────────────────
-STAGING E2E EVIDENCE (do not re-run as Production)
+PRODUCTION BASELINE (read-only preflight)
 ────────────────────────────────────────
-T01–T14 ALL PASS on auedugihkduoaikfusqe after V2+hotfix
-See AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_STAGING_RESULT.text
-scripts/staging/scc-integrity-v2-staging-e2e-last.json
+target=qbcqoixhrvhnuwphefvw
+trust_audit_events + record_trust_audit_event = PRESENT → skip trust install
+Y2 conversion_events + settlements + branding helpers = PRESENT
+create/list/eligible/lines/idempotency writers = ABSENT (ready for forward)
+MERCHANT_LEDGER_CORE_READY = false (code) — remains disabled
+
+────────────────────────────────────────
+BOUNDED PRODUCTION POSTFLIGHT
+────────────────────────────────────────
+PF1 create/list/transition/eligible exist
+PF2 eligible provolatile='v'
+PF3 settlement_lines + idempotency RLS on; revoke authenticated/anon table
+PF4 record_trust_audit_event still present
+PF5 MERCHANT_LEDGER_CORE_READY remains false
+PF6 no anon execute on settlement writers
+
+────────────────────────────────────────
+APP ACTIVATION
+────────────────────────────────────────
+MERCHANT_LEDGER_CORE_READY=false until separate App YES after Production SQL PASS
+Hub rebuild = NO (correct documented gaps only)
 
 ────────────────────────────────────────
 OWNER TOKEN
@@ -65,13 +80,15 @@ YES Production SCC ledger settlements integrity V2+hotfix:
   target=qbcqoixhrvhnuwphefvw
   allow=SQL_READERS_AND_SETTLEMENT_WRITERS
   staging=DONE
-  trust_audit=VERIFY_PRESENT_OR_APPLY
+  trust_audit=VERIFY_PRESENT_ONLY
   file_v2=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
   sha256_v2=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
   file_hotfix=supabase/migrations/candidates/20261204241000_scc_settlement_eligible_volatile_hotfix_v1.sql
   sha256_hotfix=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
-  rollback_v2_sha256=57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492
+  rollback=scripts/production/scc-integrity-v2-hotfix-rollback-nondestructive.sql
+  rollback_sha256=fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9
   reject_sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
   app_flag_MERCHANT_LEDGER_CORE_READY=NO
+  destructive_legacy_rollback=NOT_AUTHORIZED
 
-EXECUTED=false · STOP until owner YES
+EXECUTED=false · STOP until owner YES · STOP before Production
