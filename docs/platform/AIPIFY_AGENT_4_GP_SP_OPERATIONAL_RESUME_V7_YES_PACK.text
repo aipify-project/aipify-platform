@@ -1,0 +1,57 @@
+AIPIFY_AGENT_4_GP_SP_OPERATIONAL_RESUME_V7_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION.
+V7 resume does not alter sealed candidate bytes. Same Staging target as V6.
+Target: Staging auedugihkduoaikfusqe ONLY.
+Production qbcqoixhrvhnuwphefvw: READ-ONLY under this pack.
+No Stripe · email · external publish · Production flag/env · destructive ops.
+
+────────────────────────────────────────
+Y1–Y7 (sealed bytes re-verified 2026-12-04 — UNCHANGED)
+────────────────────────────────────────
+Y1 YES_V5_STAGING_Y1_BRANDING_DUAL_MEMBERSHIP
+  supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+  SHA256=1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+
+Y2 YES_V5_STAGING_Y2_MERCHANT_OPERATIONAL_SCHEMA
+  supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+  SHA256=430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+
+Y3 YES_V5_STAGING_Y3_MERCHANT_WRITER_RPCS
+  supabase/migrations/candidates/20261130200000_sales_partner_merchant_writer_rpcs_v1.sql
+  SHA256=a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+
+Y4 YES_V5_STAGING_Y4_RECRUITMENT_DRAFT_FLAG
+  Staging Vercel env only after Y3 postflight:
+    AIPIFY_CORE_ENV=staging
+    AIPIFY_STAGING_MERCHANT_GATES=1
+    RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+
+Y5 YES_V5_STAGING_Y5_RECRUITMENT_PUBLISH_FLAG
+  Same Staging project after Y4:
+    RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+
+Y6 YES_V5_STAGING_Y6_COMMISSION_RULE_FLAG
+  Same Staging project after Y3:
+    MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+
+Y7 YES_V5_STAGING_Y7_SHARED_MARKETING_SCHEMA
+  supabase/migrations/candidates/20261130210000_shared_marketing_channels_core_v1.sql
+  SHA256=edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+
+FOLLOW-UP (not authorized by Y1–Y7 alone):
+  shared marketing publish/storage RPCs + SHARED_MARKETING_* flags
+  seller application / seat / sales-link / materials write flags
+  conversion ingest + Agent 1 economy
+  Agent 3 email transport / named Staging send recipient
+  Sales Commission Center V1 (separate archived start order)
+
+OWNER REPLY:
+YES Staging V7 execute Y1-Y7:
+  pack=AIPIFY_AGENT_4_GP_SP_OPERATIONAL_RESUME_V7_YES_PACK
+  (identical bodies to V6 YES PACK)
+  target=auedugihkduoaikfusqe
+  allow=Y1,Y2,Y3,Y4,Y5,Y6,Y7
+  production=NO
+
+EXECUTED=false · COMPLETE=false
