@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useState, useTransition } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import { formatDateTime } from "@/lib/i18n/format-date";
 import type { KompisAiGovernanceLabels } from "@/lib/platform/kompis-ai-labels";
 import { SEVERITY_BADGE_CLASS, providerReadinessTone, type KompisOperatorSeverityTone } from "@/lib/kompis-operator/severity";
+import type { AipifyIconId } from "@/lib/design/icons";
 
 function formatOpsTimestamp(value: string | null | undefined, locale: string): string {
   if (!value) return "—";
@@ -81,13 +84,35 @@ function Badge({ tone, label }: { tone: KompisOperatorSeverityTone; label: strin
   );
 }
 
-function Metric({ label, value }: { label: string; value: string }) {
+function Metric({
+  label,
+  value,
+  icon,
+}: {
+  label: string;
+  value: string;
+  icon: AipifyIconId;
+}) {
+  const Icon = AIPIFY_ICONS[icon].component;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
-      <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</p>
-      <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-50">{value}</p>
+    <div className={PlatformLayoutClasses.card + " !p-4"}>
+      <div className="flex items-start gap-3">
+        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+          <Icon className="size-4" aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            {label}
+          </p>
+          <p className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-50">{value}</p>
+        </div>
+      </div>
     </div>
   );
+}
+
+function formatCount(value: number | null | undefined): string {
+  return value == null ? "—" : String(value);
 }
 
 export function KompisAiGovernancePanel({
@@ -178,24 +203,32 @@ export function KompisAiGovernancePanel({
   const status = data.readiness?.status ?? "not_configured";
   const tone = providerReadinessTone(status);
   const configured = data.readiness?.providerConfigured === true;
-  const events = data.usage24h?.events_24h ?? 0;
-  const fallbackEvents = data.usage24h?.fallback_24h ?? 0;
-  const fallbackShare = events > 0 ? Math.round((fallbackEvents / events) * 100) : 0;
+  const usage = data.usage24h;
+  const events = usage?.events_24h;
+  const fallbackEvents = usage?.fallback_24h;
+  const fallbackShare =
+    events != null && events > 0 && fallbackEvents != null
+      ? `${Math.round((fallbackEvents / events) * 100)}%`
+      : "—";
+  const latency =
+    data.lastLatencyMs ?? data.readiness?.lastLatencyMs ?? usage?.avg_latency_ms_24h;
+  const modelProfile = data.modelProfile ?? data.readiness?.modelProfile;
 
   return (
-    <div className="w-full space-y-6 py-2">
+    <div className={PlatformLayoutClasses.sectionGap}>
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-50">{labels.title}</h1>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-50">{labels.title}</h2>
           <Badge tone={tone} label={statusLabel(labels, status)} />
         </div>
-        <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-300">{labels.subtitle}</p>
+        <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
         <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-300">{labels.scopeNote}</p>
         <p className="text-xs text-slate-500 dark:text-slate-400">{labels.noSensitiveInfo}</p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className={PlatformLayoutClasses.metricGrid} aria-label={labels.operationsStatus}>
         <Metric
+          icon="system.health"
           label={labels.liveAi}
           value={
             data.readiness?.liveAiActive
@@ -205,21 +238,17 @@ export function KompisAiGovernancePanel({
                 : labels.liveAiNotEnabled
           }
         />
-        <Metric label={labels.safeFallback} value={labels.usingSafeFallback} />
-        <Metric label={labels.modelProfile} value={data.modelProfile ?? data.readiness?.modelProfile ?? "—"} />
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-950">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            {labels.circuitBreaker}
-          </p>
-          <p className="mt-2 text-lg font-semibold text-slate-900 dark:text-slate-50">
-            {data.circuitOpen || data.readiness?.circuitOpen ? labels.open : labels.closed}
-          </p>
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{labels.circuitBreakerHelp}</p>
-        </div>
+        <Metric icon="system.permissions" label={labels.safeFallback} value={labels.usingSafeFallback} />
+        <Metric icon="system.api" label={labels.modelProfile} value={modelProfile ?? "—"} />
+        <Metric
+          icon="status.attention"
+          label={labels.circuitBreaker}
+          value={data.circuitOpen || data.readiness?.circuitOpen ? labels.open : labels.closed}
+        />
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-950">
+      <section id="models-performance" className="grid scroll-mt-24 gap-4 lg:grid-cols-2">
+        <div className={PlatformLayoutClasses.card}>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">{labels.operationsStatus}</h2>
           <dl className="mt-4 space-y-3 text-sm">
             <div className="flex justify-between gap-4">
@@ -237,46 +266,36 @@ export function KompisAiGovernancePanel({
             <div className="flex justify-between gap-4">
               <dt className="text-slate-500">{labels.lastCheck}</dt>
               <dd className="font-medium text-slate-900 dark:text-slate-100">
-                {formatOpsTimestamp(
-                  data.lastHealthAt ?? data.readiness?.lastHealthAt,
-                  locale,
-                )}
+                {formatOpsTimestamp(data.lastHealthAt ?? data.readiness?.lastHealthAt, locale)}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-slate-500">{labels.lastSuccessfulCall}</dt>
               <dd className="font-medium text-slate-900 dark:text-slate-100">
-                {formatOpsTimestamp(
-                  data.lastSuccessAt ?? data.readiness?.lastSuccessAt,
-                  locale,
-                )}
+                {formatOpsTimestamp(data.lastSuccessAt ?? data.readiness?.lastSuccessAt, locale)}
               </dd>
             </div>
             <div className="flex justify-between gap-4">
               <dt className="text-slate-500">{labels.responseTime}</dt>
               <dd className="font-medium text-slate-900 dark:text-slate-100">
-                {data.lastLatencyMs ?? data.readiness?.lastLatencyMs ?? data.usage24h?.avg_latency_ms_24h ?? "—"}
-                {(data.lastLatencyMs ?? data.readiness?.lastLatencyMs) != null ? " ms" : ""}
+                {latency == null ? "—" : `${latency} ms`}
               </dd>
             </div>
           </dl>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-950">
+        <div className={PlatformLayoutClasses.card}>
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-50">{labels.usageLast24h}</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <Metric label={labels.events} value={String(events)} />
-            <Metric label={labels.success} value={String(data.usage24h?.success_24h ?? 0)} />
-            <Metric label={labels.fallback} value={String(fallbackEvents)} />
-            <Metric label={labels.fallbackShare} value={`${fallbackShare}%`} />
-            <Metric label={labels.errors} value={String(data.usage24h?.error_24h ?? 0)} />
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Metric icon="sales.analytics" label={labels.events} value={formatCount(events)} />
+            <Metric icon="status.success" label={labels.success} value={formatCount(usage?.success_24h)} />
+            <Metric icon="status.attention" label={labels.fallback} value={formatCount(fallbackEvents)} />
+            <Metric icon="system.traffic" label={labels.fallbackShare} value={fallbackShare} />
+            <Metric icon="status.error" label={labels.errors} value={formatCount(usage?.error_24h)} />
             <Metric
+              icon="nav.organizations"
               label={labels.activeOrganizations}
-              value={
-                data.activeOrganizations24h == null
-                  ? "—"
-                  : String(data.activeOrganizations24h)
-              }
+              value={formatCount(data.activeOrganizations24h)}
             />
           </div>
         </div>

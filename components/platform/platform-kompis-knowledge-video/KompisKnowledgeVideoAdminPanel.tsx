@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
+import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
   KOMPIS_KNOWLEDGE_VIDEO_MAX_UPLOAD_BYTES,
@@ -266,22 +268,22 @@ export function KompisKnowledgeVideoAdminPanel({
   }
 
   return (
-    <div className="space-y-6">
+    <div className={PlatformLayoutClasses.sectionGap}>
       <header className="space-y-2">
         <h2 className="text-xl font-semibold text-slate-900">{labels.title}</h2>
-        <p className="max-w-3xl text-sm text-slate-600">{labels.subtitle}</p>
+        <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
         <p className="text-xs text-slate-500">{labels.merchantIsolationNote}</p>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section className={PlatformLayoutClasses.card}>
         <h3 className="font-semibold text-slate-900">{labels.createTitle}</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
-            className={`rounded-xl border px-3 py-2 text-sm font-medium ${
+            className={`rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
               source === "youtube_id"
-                ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500"
-                : "border-slate-200 bg-white text-slate-700"
+                ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                : PlatformLayoutClasses.tabIdle
             }`}
             aria-pressed={source === "youtube_id"}
             onClick={() => setSource("youtube_id")}
@@ -290,10 +292,10 @@ export function KompisKnowledgeVideoAdminPanel({
           </button>
           <button
             type="button"
-            className={`rounded-xl border px-3 py-2 text-sm font-medium ${
+            className={`rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
               source === "upload_mp4"
-                ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500"
-                : "border-slate-200 bg-white text-slate-700"
+                ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                : PlatformLayoutClasses.tabIdle
             }`}
             aria-pressed={source === "upload_mp4"}
             onClick={() => setSource("upload_mp4")}
@@ -457,11 +459,10 @@ export function KompisKnowledgeVideoAdminPanel({
       </section>
 
       {items.length === 0 ? (
-        <section className="rounded-2xl border border-slate-200 bg-white px-5 py-8 text-center shadow-sm">
-          <h3 className="text-base font-semibold text-slate-900">{labels.emptyTitle}</h3>
-          <p className="mt-2 text-sm text-slate-600">{labels.emptyBody}</p>
-          <p className="mt-4 text-xs text-slate-500">{labels.emptyCta}</p>
-        </section>
+        <PlatformEmptyState
+          title={labels.emptyTitle}
+          message={`${labels.emptyBody} ${labels.emptyCta}`}
+        />
       ) : (
         <div className="space-y-3">
           {items.map((video) => (
