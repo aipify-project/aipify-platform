@@ -478,6 +478,20 @@ export type SalesPartnerCommercialLabels = {
   activityKindSalesLink: string;
   activityKindMaterialPublished: string;
   activityKindMaterialDraft: string;
+  activityKindConversionOrderPaid: string;
+  activityKindConversionSubscriptionPaid: string;
+  activityKindConversionRefunded: string;
+  activityKindConversionPartialRefund: string;
+  activityKindConversionCancelled: string;
+  activityKindConversionChargeback: string;
+  activityKindConversionGeneric: string;
+  activityKindSettlementReady: string;
+  activityKindSettlementInProgress: string;
+  activityKindSettlementApproved: string;
+  activityKindSettlementPaid: string;
+  activityKindSettlementOnHold: string;
+  activityKindSettlementVoid: string;
+  activityKindSettlementGeneric: string;
   resultsTitle: string;
   resultsSubtitle: string;
   resultsOpenSales: string;
@@ -492,6 +506,8 @@ export type SalesPartnerCommercialLabels = {
   resultsLegendRevenue: string;
   resultsLegendCommission: string;
   resultsColMonth: string;
+  resultsSellerOverviewTitle: string;
+  resultsSellerOverviewBody: string;
 };
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
@@ -1059,6 +1075,20 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     activityKindSalesLink: t(`${NS}.overview.activityKindSalesLink`),
     activityKindMaterialPublished: t(`${NS}.overview.activityKindMaterialPublished`),
     activityKindMaterialDraft: t(`${NS}.overview.activityKindMaterialDraft`),
+    activityKindConversionOrderPaid: t(`${NS}.overview.activityKindConversionOrderPaid`),
+    activityKindConversionSubscriptionPaid: t(`${NS}.overview.activityKindConversionSubscriptionPaid`),
+    activityKindConversionRefunded: t(`${NS}.overview.activityKindConversionRefunded`),
+    activityKindConversionPartialRefund: t(`${NS}.overview.activityKindConversionPartialRefund`),
+    activityKindConversionCancelled: t(`${NS}.overview.activityKindConversionCancelled`),
+    activityKindConversionChargeback: t(`${NS}.overview.activityKindConversionChargeback`),
+    activityKindConversionGeneric: t(`${NS}.overview.activityKindConversionGeneric`),
+    activityKindSettlementReady: t(`${NS}.overview.activityKindSettlementReady`),
+    activityKindSettlementInProgress: t(`${NS}.overview.activityKindSettlementInProgress`),
+    activityKindSettlementApproved: t(`${NS}.overview.activityKindSettlementApproved`),
+    activityKindSettlementPaid: t(`${NS}.overview.activityKindSettlementPaid`),
+    activityKindSettlementOnHold: t(`${NS}.overview.activityKindSettlementOnHold`),
+    activityKindSettlementVoid: t(`${NS}.overview.activityKindSettlementVoid`),
+    activityKindSettlementGeneric: t(`${NS}.overview.activityKindSettlementGeneric`),
     resultsTitle: t(`${NS}.overview.resultsTitle`),
     resultsSubtitle: t(`${NS}.overview.resultsSubtitle`),
     resultsOpenSales: t(`${NS}.overview.resultsOpenSales`),
@@ -1073,6 +1103,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     resultsLegendRevenue: t(`${NS}.overview.resultsLegendRevenue`),
     resultsLegendCommission: t(`${NS}.overview.resultsLegendCommission`),
     resultsColMonth: t(`${NS}.overview.resultsColMonth`),
+    resultsSellerOverviewTitle: t(`${NS}.overview.resultsSellerOverviewTitle`),
+    resultsSellerOverviewBody: t(`${NS}.overview.resultsSellerOverviewBody`),
   };
 }
 

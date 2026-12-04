@@ -1,13 +1,16 @@
 import assert from "node:assert/strict";
 import { buildDashboardResultsView } from "./dashboard-results";
-import { resolveMerchantLedgerStatus } from "./merchant-ledger-status";
+import { MERCHANT_LEDGER_CORE_READY, resolveMerchantLedgerStatus } from "./merchant-ledger-status";
 
-const pending = buildDashboardResultsView({
+assert.equal(MERCHANT_LEDGER_CORE_READY, true);
+
+const empty = buildDashboardResultsView({
   sales: resolveMerchantLedgerStatus("sales"),
   commissions: resolveMerchantLedgerStatus("commissions"),
 });
-assert.equal(pending.kind, "core_pending");
-assert.equal(pending.series.length, 0);
+assert.equal(empty.kind, "empty");
+assert.equal(empty.kpis.confirmedSalesCount, 0);
+assert.equal(empty.series.length, 0);
 
 const populated = buildDashboardResultsView({
   sales: { surface: "sales", kind: "populated", notice: "ledger_populated", rowCount: 2 },

@@ -6,7 +6,9 @@ import {
   MERCHANT_SETTLEMENT_MONEY_TRANSFER,
   MERCHANT_SETTLEMENT_SQL_CANDIDATE_V2,
   buildAgent2ResultsSummary,
+  buildMonthlySeriesFromConversions,
   mapConversionEventsToActivity,
+  mapSettlementRowsToActivity,
   type MerchantCommissionLedgerRow,
   type MerchantConversionListRow,
   type MerchantSettlementListRow,
@@ -66,6 +68,63 @@ describe("merchant ledger contracts", () => {
     assert.equal(activity.length, 1);
     assert.equal(activity[0].kind, "merchant_conversion");
     assert.match(activity[0].href, /tab=sales/);
+  });
+
+  it("maps settlements and monthly series from Core rows only", () => {
+    const settlements: MerchantSettlementListRow[] = [
+      {
+        id: "s1",
+        seller_membership_id: "m1",
+        currency: "NOK",
+        amount_minor: 500,
+        status: "paid",
+        external_reference: "BANK-1",
+        notes: null,
+        created_at: "2026-12-03T00:00:00Z",
+        confirmed_at: "2026-12-03T00:00:00Z",
+        line_count: 1,
+      },
+    ];
+    const settleActivity = mapSettlementRowsToActivity(settlements);
+    assert.equal(settleActivity[0]?.kind, "merchant_settlement_status");
+    assert.match(settleActivity[0]!.href, /tab=settlements/);
+
+    const series = buildMonthlySeriesFromConversions([
+      {
+        id: "e1",
+        provider: "shopify",
+        provider_event_id: "pe1",
+        provider_order_id: "o1",
+        event_kind: "order_paid",
+        currency: "NOK",
+        net_eligible_minor: 10000,
+        commission_minor: 1000,
+        status: "registered",
+        sales_link_token: "tok",
+        seller_membership_id: "m1",
+        occurred_at: "2026-12-01T00:00:00Z",
+        created_at: "2026-12-01T00:00:00Z",
+      },
+      {
+        id: "e2",
+        provider: "shopify",
+        provider_event_id: "pe2",
+        provider_order_id: "o2",
+        event_kind: "order_paid",
+        currency: "NOK",
+        net_eligible_minor: 5000,
+        commission_minor: 500,
+        status: "registered",
+        sales_link_token: "tok",
+        seller_membership_id: "m1",
+        occurred_at: "2026-12-15T00:00:00Z",
+        created_at: "2026-12-15T00:00:00Z",
+      },
+    ]);
+    assert.equal(series.length, 1);
+    assert.equal(series[0]?.month, "2026-12");
+    assert.equal(series[0]?.revenueMinor, 15000);
+    assert.equal(series[0]?.commissionMinor, 1500);
   });
 
   it("builds Agent 2 results summary without inventing currencies", () => {

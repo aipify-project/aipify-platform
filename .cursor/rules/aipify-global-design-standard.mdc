@@ -22,19 +22,20 @@ This rule **consolidates** existing approved standards — it does not invent a 
 ## Mandatory APP requirements
 
 1. **Canonical width** — Customer APP content uses `AppLayoutClasses` / `APP_CONTENT_MAX_WIDTH_PX = 1560` (`lib/design/app-layout.ts`). No page-local competing max-widths.
-2. **Global icon pack** — Lucide / `AipifyIcon` / product icon registry. No emoji, letter logos, or ad-hoc icon styles.
-3. **Consistent chrome** — shared menus, tabs, buttons, and color tokens (`--aipify-*`, Light Enterprise). No one-off palettes.
-4. **Active selection** — green outline frames for active choices/tabs (`#16A34A` pattern already used in APP).
-5. **Active sidebar** — solid Companion Purple for the active nav item (token / `#7C3AED` family; avoid heavy gradients).
-6. **Status** — always **icon + localized text** (`AipifyStatusBadge` / semantic helpers). Never color alone. Never status dots as the only signal.
-7. **Counts** — verified zero shows **`0`**. Never dashes (`—` / `-`) as numeric placeholders for known counts.
-8. **Money** — economic zero shows **`0,00` / `0.00`** with correct currency via shared money formatters (e.g. `formatAppMoney` / locale-aware helpers). Never bare `0` for money when currency context exists, and never invented amounts.
-9. **Percents** — two decimal places via shared formatters.
-10. **Unverified sources** — mark clearly (unavailable / pending / retry). Do not present unverified data as live facts.
-11. **Shared components** — cards, KPIs, tables, charts, empty states from inventory / shared UI. Prefer reuse over local one-offs. See `docs/design/COMPONENT_INVENTORY_V1.md`.
-12. **Dynamic language register** — translation keys only; core locales mandatory; English fallback. No hardcoded customer-facing strings.
-13. **Responsive layout** — desktop → tablet → mobile without clipping or fixed widths that break the shell.
-14. **No competing local design standards** — do not introduce panel-specific “design systems,” duplicate tokens, or alternate shells.
+2. **Global semantic icon registry** — Lucide / `AipifyIcon` / product icon registry. No emoji, letter logos, or ad-hoc icon styles. Purple icon wells where appropriate (`#F0EAFE` / brand well).
+3. **Consistent chrome** — shared menus, navigation, tabs, buttons, and approved color tokens (`--aipify-*`, Light Enterprise). Compact CTAs (36–44px). No one-off palettes.
+4. **Active selection** — green outline frames for active choices/tabs (`#16A34A`).
+5. **Active sidebar** — solid Companion Purple for the active nav item (`#7C3AED` family; avoid heavy gradients).
+6. **Status** — always **icon + localized text** (`AipifyStatusBadge` / semantic helpers). Never isolated status dots.
+7. **Counts** — verified zero shows **`0`**. Never dashes (`—` / `-`) as numeric placeholders.
+8. **Money** — verified zero shows **`0,00` / `0.00`** with correct currency via shared formatters (`formatAppMoney` / `ledger-numeric-display`). Never invent amounts.
+9. **Percents** — **`0,00 %`** style with two decimals via shared formatters (`formatLedgerPercent`).
+10. **Unverified sources** — explicit localized Unverified / unavailable / retry. Never present unverified data as live facts. Never fabricate values.
+11. **Shared components** — cards, KPIs, tables, charts, empty states from inventory / shared UI. Prefer reuse over local one-offs.
+12. **Dynamic language register** — translation keys only; core locales mandatory. No hardcoded customer-facing strings.
+13. **Responsive** — desktop and mobile; no text overflow; no clipping that breaks the shell.
+14. **Operational UI copy** — no developer instructions, agent names, YES tokens, RPC names, or raw stack traces in customer UI. Professional localized error handling.
+15. **No competing local design standards** — no panel-specific parallel systems.
 
 ## Implementation rule
 
