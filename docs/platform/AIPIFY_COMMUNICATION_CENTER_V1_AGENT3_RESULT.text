@@ -1,0 +1,122 @@
+AIPIFY COMMUNICATION CENTER V1 — Agent 3 RESULT
+Aipify Group AS | 2026-12-04
+COMPLETE=false (P0 ordinary-code pass + inventory; full D01–D15 / T01–T30 not claimed)
+Feature owner: APP (notifications/VOC) + PLATFORM (Support ops reuse) + shared Communication Core inventory
+
+----------------------------------------------------------------------
+0. PREFLIGHT
+----------------------------------------------------------------------
+- Work order: /Users/veltrix/Downloads/App Panel Jobber/AIPIFY_COMMUNICATION_CENTER_V1-Agent3.text (read in full)
+- Prior Support V2 PR #786 MERGED at 0297ae9ef86ee31b0b882cc2c44c774619d89720
+- Branch: agent/communication-center-v1-p0 from origin/main
+- Cost Control V2: no Explore/subagents/Background/Max; no continuous polling; no unnecessary builds
+- No SQL apply · no real email · no secrets · no Production writes in this job
+
+----------------------------------------------------------------------
+1. P0 OWNER DEFECTS
+----------------------------------------------------------------------
+CC-D01 Feedback form cannot send
+  Status: requires_core_yes (ordinary timeout hardening shipped)
+  Path: ShareFeedbackDialog → POST /api/voice-of-the-customer/submit → RPC submit_voc_feedback
+  Evidence: prior V18 RESULT reports company_id alignment APPLIED on Production; submit still fails
+  closed when tenant resolve ≠ ready_candidate / missing company. Client now times out at 20s
+  instead of hanging. Confirm Production prosrc + tenant resolve with separate YES if needed.
+  Candidate retained: docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+  SHA256 7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+
+CC-D02 Notifications hang
+  Status: ordinary_code_fix_shipped
+  Root cause: UnifiedNotificationFeedProvider.refresh() returned early on settings/audit routes
+  and when org context was not ready WITHOUT setLoading(false), leaving loading=true forever.
+  Inbox panel also stayed loading when org gate finished without organizationKey; org/inbox
+  fetches had no timeout.
+  Fix: always clear loading latch; AbortSignal.timeout(20s) on feed, inbox, and org-context fetches;
+  clear inbox loading when gate not ready.
+
+CC-D03 Read notifications do not clear unread indicator
+  Status: ordinary_code_fix_shipped (+ Core YES candidate for full SoR align)
+  Root cause: optimistic mark-as-read raced with feed refresh; wasUnread captured inside
+  setState updater; performNotificationAction ignored HTTP failures; no post-mark refresh.
+  Fix: notificationsRef + pendingMarkReadRef overlay (applyPendingMarkReadOverlay);
+  postPresenceNotificationAction returns boolean; refresh after mark/archive for Core unread_count.
+  Core candidate: docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+  SHA256 9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+  (unread_count / unread_only require read_at IS NULL)
+
+CC-D04 Full communication review
+  Status: review_in_progress (inventory only — no false COMPLETE)
+  Surfaces mapped in lib/communication-center/core-surfaces.ts — one Communication Core,
+  no parallel message registry / notification engine / email system introduced.
+
+----------------------------------------------------------------------
+2. FUNCTIONAL REVIEW MATRIX (code-path inventory)
+----------------------------------------------------------------------
+Surface              | Send/receive | Read/unread | Archive | ACL scope        | Delivery SoR
+---------------------|--------------|-------------|---------|------------------|-------------
+APP presence inbox   | receive      | fixed P0    | yes     | tenant auth RPC  | presence_notifications
+APP VOC feedback     | submit       | n/a         | n/a     | company resolve  | voc_feedback_submissions
+Platform Support     | ticket Core  | ticket      | ticket  | platform_support  | Support Ticket Core
+Sales Partner msgs   | existing     | existing    | existing| org+program      | seller communication Core
+Growth Partners      | reuse SP     | reuse       | reuse   | program-scoped   | same Core, separate ACL
+Kompis feedback      | VOC path     | n/a         | n/a     | customer APP     | voc_feedback
+Email contracts      | review-only  | n/a         | n/a     | outbox templates | existing email outbox
+
+Email: no send in this job. Contracts remain prepare-only (see YES pack). Support V2 YES pack
+for vault / professional services / checkout retained unchanged.
+
+----------------------------------------------------------------------
+3. DESIGN / i18n / LAYOUT
+----------------------------------------------------------------------
+- Global lucide icon pack retained
+- APP 1560px AppLayoutClasses standard retained
+- Full Communication Center UI (D01–D15) NOT built in this P0 pass — functions-first P0 only
+- No new parallel shell
+
+----------------------------------------------------------------------
+4. FILES
+----------------------------------------------------------------------
+Ordinary code:
+- components/presence/UnifiedNotificationFeedProvider.tsx
+- components/app/notifications/NotificationInboxPanel.tsx
+- components/app/notifications/useNotificationOrganizationGate.ts
+- components/app/voice-of-the-customer/ShareFeedbackDialog.tsx
+- lib/app/notifications/inbox.ts
+- lib/presence/unified-notification-feed/pending-mark-overlay.ts (+ test)
+- lib/presence/unified-notification-feed/index.ts
+- lib/communication-center/core-surfaces.ts (+ test)
+- lib/platform-portal/support-center/v2/communication-center-queued-defects.ts
+
+Prepare-only SQL:
+- docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+
+Docs:
+- docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_RESULT.text
+- docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_YES_PACK.text
+
+----------------------------------------------------------------------
+5. TESTS (unit)
+----------------------------------------------------------------------
+- pending-mark-overlay.test.ts: ok
+- core-surfaces.test.ts: ok
+- support-center-v2.contract.test.ts: ok
+- unified-notification-feed.test.ts: ok
+- organization-context-gate.test.ts: ok
+E2E / visual QA: NOT RUN (owner login required) → not claimed PASS
+
+----------------------------------------------------------------------
+6. RELEASE
+----------------------------------------------------------------------
+PR / merge SHA / Preview / Production deploy: filled after ordinary-code PR merges green.
+Support V2 YES pack kept for later vault / professional services / checkout activation.
+
+----------------------------------------------------------------------
+7. BLOCKERS / NEXT
+----------------------------------------------------------------------
+1) Owner YES for presence unread read_at SQL (Staging then Production) — see YES pack
+2) Optional VOC Production prosrc verify / re-apply only if company alignment missing
+3) Bounded email transport YES (recipients named) — no send without it
+4) Full Communication Center UI + T01–T30 on authorized Staging after P0 LIVE
+5) Owner visual QA paths: /app/notifications · feedback dialog · Support Center · Sales Partner messages
+
+STOP.
+END.

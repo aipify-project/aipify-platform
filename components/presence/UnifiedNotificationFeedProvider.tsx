@@ -54,9 +54,14 @@ import {
   applyActiveCompanionSeenSync,
 } from "@/lib/presence/unified-notification-feed/companion-seen-sync";
 import { getCompanionActiveSession } from "@/lib/presence/unified-notification-feed/companion-active-session";
+import {
+  applyPendingMarkReadOverlay,
+  postPresenceNotificationAction,
+} from "@/lib/presence/unified-notification-feed/pending-mark-overlay";
 
 const FEED_LIMIT = 40;
 const PULSE_DURATION_MS = 2600;
+const FEED_FETCH_TIMEOUT_MS = 20_000;
 
 type UnifiedNotificationFeedContextValue = {
   labels: UnifiedNotificationCenterLabels;
@@ -88,17 +93,6 @@ type UnifiedNotificationFeedContextValue = {
 const UnifiedNotificationFeedContext = createContext<UnifiedNotificationFeedContextValue | null>(
   null,
 );
-
-async function performNotificationAction(
-  notificationId: string,
-  actionType: "mark_as_reviewed" | "archive" | "dismiss",
-): Promise<void> {
-  await fetch(`/api/presence/notifications/${notificationId}/action`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action_type: actionType }),
-  });
-}
 
 type UnifiedNotificationFeedProviderProps = {
   children: ReactNode;
@@ -135,10 +129,15 @@ export function UnifiedNotificationFeedProvider({
   const audioPrimedRef = useRef(false);
   const preferencesRef = useRef<PresenceNotificationPreferences | null>(null);
   const pendingMarkReadRef = useRef<Set<string>>(new Set());
+  const notificationsRef = useRef<PresenceNotification[]>([]);
 
   useEffect(() => {
     preferencesRef.current = preferences;
   }, [preferences]);
+
+  useEffect(() => {
+    notificationsRef.current = notifications;
+  }, [notifications]);
 
   const resetNotificationsForOrganizationChange = useCallback(() => {
     knownIdsRef.current.clear();
@@ -337,11 +336,13 @@ export function UnifiedNotificationFeedProvider({
     if (uniqueIds.length === 0) return;
 
     await Promise.all(
-      uniqueIds.map((notificationId) =>
-        performNotificationAction(notificationId, "mark_as_reviewed").finally(() => {
+      uniqueIds.map(async (notificationId) => {
+        try {
+          await postPresenceNotificationAction(notificationId, "mark_as_reviewed");
+        } finally {
           pendingMarkReadRef.current.delete(notificationId);
-        }),
-      ),
+        }
+      }),
     );
   }, []);
 
@@ -408,10 +409,14 @@ export function UnifiedNotificationFeedProvider({
   );
 
   const refresh = useCallback(async (): Promise<boolean> => {
+    // Always clear the loading latch on early exits — otherwise the bell/inbox
+    // hang forever on settings/audit routes or when org context is not ready.
     if (!shouldPollNotifications(pathname)) {
+      setLoading(false);
       return true;
     }
     if (!(await ensureOrgReady())) {
+      setLoading(false);
       return false;
     }
 
@@ -419,14 +424,22 @@ export function UnifiedNotificationFeedProvider({
       const ok = await dedupeFetch("unified-presence-notifications", async () => {
         const res = await fetch(
           `/api/presence/notifications?limit=${FEED_LIMIT}&unread_only=false`,
-          { cache: "no-store" },
+          {
+            cache: "no-store",
+            signal: AbortSignal.timeout(FEED_FETCH_TIMEOUT_MS),
+          },
         );
         if (!res.ok) return false;
 
         const data = (await res.json()) as unknown;
         const feed = parsePresenceNotificationFeed(data);
+        const overlaid = applyPendingMarkReadOverlay(
+          feed.notifications,
+          feed.unreadCount,
+          pendingMarkReadRef.current,
+        );
         const prefs = preferencesRef.current;
-        const synced = applyFeedEffects(feed.notifications, prefs, feed.unreadCount);
+        const synced = applyFeedEffects(overlaid.notifications, prefs, overlaid.unreadCount);
         setNotifications(synced.notifications);
         setUnreadCount(synced.unreadCount);
         return true;
@@ -486,52 +499,58 @@ export function UnifiedNotificationFeedProvider({
     execute: refresh,
   });
 
-  const markNotificationRead = useCallback(async (notificationId: string) => {
-    let wasUnread = false;
-    setNotifications((current) => {
-      const target = current.find((item) => item.id === notificationId);
-      if (!target || !isNotificationUnread(target)) return current;
-      wasUnread = true;
-      return patchNotificationReadLocally(current, notificationId);
-    });
-    if (wasUnread) {
-      setUnreadCount((current) => Math.max(0, current - 1));
-    }
-    await performNotificationAction(notificationId, "mark_as_reviewed");
-  }, []);
+  const markNotificationRead = useCallback(
+    async (notificationId: string) => {
+      const target = notificationsRef.current.find((item) => item.id === notificationId);
+      const wasUnread = Boolean(target && isNotificationUnread(target));
+      if (wasUnread) {
+        pendingMarkReadRef.current.add(notificationId);
+        setNotifications((current) => patchNotificationReadLocally(current, notificationId));
+        setUnreadCount((current) => Math.max(0, current - 1));
+      }
+
+      const ok = await postPresenceNotificationAction(notificationId, "mark_as_reviewed");
+      pendingMarkReadRef.current.delete(notificationId);
+      if (!ok && wasUnread) {
+        await refresh();
+        return;
+      }
+      // Authoritative Core unread_count after persist — keeps bell + inbox in sync.
+      await refresh();
+    },
+    [refresh],
+  );
 
   const markConversationNotificationsRead = useCallback(
     async (conversationId: string) => {
-      let idsToMark: string[] = [];
-      setNotifications((current) => {
-        const session = getCompanionActiveSession();
-        const synced = applyActiveCompanionSeenSync(
-          { notifications: current, unreadCount: 0 },
-          {
-            panelVisible: true,
-            conversationId,
-            hasVisibleAssistantReply: session.hasVisibleAssistantReply || true,
-          },
-        );
-        idsToMark = synced.idsToMarkRead;
-        return synced.feed.notifications;
-      });
+      const session = getCompanionActiveSession();
+      const synced = applyActiveCompanionSeenSync(
+        { notifications: notificationsRef.current, unreadCount: 0 },
+        {
+          panelVisible: true,
+          conversationId,
+          hasVisibleAssistantReply: session.hasVisibleAssistantReply || true,
+        },
+      );
+      const idsToMark = synced.idsToMarkRead;
       if (idsToMark.length === 0) return;
+      for (const id of idsToMark) pendingMarkReadRef.current.add(id);
+      setNotifications(synced.feed.notifications);
       setUnreadCount((current) => Math.max(0, current - idsToMark.length));
       await markReadOnServer(idsToMark);
+      await refresh();
     },
-    [markReadOnServer],
+    [markReadOnServer, refresh],
   );
 
   const dismissNotification = useCallback(
     async (notificationId: string) => {
-      let wasUnread = false;
-      setNotifications((current) => {
-        const target = current.find((item) => item.id === notificationId);
-        if (!target) return current;
-        if (isNotificationUnread(target)) wasUnread = true;
-        return patchNotificationArchivedLocally(current, notificationId);
-      });
+      const target = notificationsRef.current.find((item) => item.id === notificationId);
+      const wasUnread = Boolean(target && isNotificationUnread(target));
+      if (wasUnread) {
+        pendingMarkReadRef.current.add(notificationId);
+      }
+      setNotifications((current) => patchNotificationArchivedLocally(current, notificationId));
       if (wasUnread) {
         setUnreadCount((current) => Math.max(0, current - 1));
       }
@@ -539,9 +558,15 @@ export function UnifiedNotificationFeedProvider({
       if (toastNotification?.id === notificationId) {
         setToastNotification(null);
       }
-      await performNotificationAction(notificationId, "archive");
+      const ok = await postPresenceNotificationAction(notificationId, "archive");
+      pendingMarkReadRef.current.delete(notificationId);
+      if (!ok) {
+        await refresh();
+        return;
+      }
+      await refresh();
     },
-    [toastNotification?.id],
+    [refresh, toastNotification?.id],
   );
 
   const openNotification = useCallback(

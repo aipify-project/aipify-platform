@@ -27,7 +27,10 @@ export function useNotificationOrganizationGate() {
     setLoading(true);
     setFetchFailed(false);
     try {
-      const res = await fetch("/api/app/organization-context", { cache: "no-store" });
+      const res = await fetch("/api/app/organization-context", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(20_000),
+      });
       if (!res.ok) {
         setFetchFailed(true);
         setContext(null);
