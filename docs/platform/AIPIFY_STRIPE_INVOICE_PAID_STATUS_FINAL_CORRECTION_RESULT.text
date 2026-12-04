@@ -1,0 +1,60 @@
+# AIPIFY_STRIPE_INVOICE_PAID_STATUS_FINAL_CORRECTION_RESULT
+Agent 1 | 2026-12-04
+COMPLETE=false (owner must re-open primary receipt after Production LIVE)
+
+Constraints honoured:
+  No secret repair · No rotation · No resend · No webhook disable/remap
+  No new payment · No SQL · No Core invoice invent · No double invoicing
+  Both Stripe destinations KEEP · Original Stripe invoice PDF not rewritten
+
+Owner QA confirmed before this job:
+  APP shows SKOURGLZ-0001 · 499,00 NOK · status paid · PDF opens
+  Both webhook destination IDs match
+  PDF content still: Betal på nett · Utestående 499,00 · Forfall 29.11.2026
+  Product Sales Partner Starter · period 29.11.2026–29.12.2026
+  Core payment registered paid
+
+========================================================================
+1) ROOT CAUSE
+========================================================================
+APP document proxy defaulted to Stripe invoice_pdf.
+Stripe invoice PDF is the invoice statement and can still show amount due /
+pay-online after payment. Authoritative payment proof is Charge receipt_url.
+Projection error — not wrong invoice id, not missing Core payment, not double ledger.
+
+========================================================================
+2) CORRECTION (ordinary code) — MERGED
+========================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/776
+  MERGED 2026-12-04T17:39:55Z
+  Merge commit: 68e78fb158d1f753aa913b2b13f1977b563c949b
+  Feature: 4ea42c523
+
+Paid primary CTA → document?kind=receipt (Charge receipt_url)
+Secondary → document?kind=invoice (original invoice_pdf, unchanged)
+Platform saas-invoices same preference
+i18n openReceipt (en/no/sv/da/pl/uk)
+SP renewal fields distinct from Lifetime (lifetimePreserved=true)
+
+Tests: stripe-invoice-document / app-commerce-v1 / saas-invoices-read → ok
+
+========================================================================
+3) NEXT PERIOD / LIFETIME (Agent 2)
+========================================================================
+SP Starter Stripe sub period 29.11–29.12.2026; nextBillingDate from Stripe
+current_period_end. Lifetime (AIP-INV-000001 / EUR 299) separate — not hidden by SP.
+
+========================================================================
+4) OWNER VERIFY AFTER PRODUCTION LIVE
+========================================================================
+APP Fakturaer SKOURGLZ-0001:
+  Primary → paid receipt (not Betal på nett)
+  Secondary PDF → original invoice (due framing possible; expected)
+Confirm Lifetime unchanged · both webhooks still active
+
+========================================================================
+5) COMPLETE
+========================================================================
+COMPLETE=false until Production LIVE + owner receipt re-open confirms paid proof.
+
+END.
