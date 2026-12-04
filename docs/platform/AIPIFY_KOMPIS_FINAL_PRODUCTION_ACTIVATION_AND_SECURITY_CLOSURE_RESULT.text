@@ -1,0 +1,125 @@
+# AIPIFY_KOMPIS_FINAL_PRODUCTION_ACTIVATION_AND_SECURITY_CLOSURE — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=partial (Phase317 APPLIED · Authenticated Staging API GREEN · Persistence FLIPPED in code · PR merge/LIVE pending)
+Knowledge Evolution & Video=NOT STARTED
+Model=gpt-4.1-mini
+Website Kompis frozen files=untouched by this PR
+Commercial APP/Growth/Sales retrieval=unchanged (operator-only KEC FAQ evidence gate)
+
+## 1) Phase 317 execution ledger
+
+| Step | Result |
+|---|---|
+| Candidate path | `supabase/migrations/candidates/20261204199000_phase317_kec_uuid_revoke_public_anon.sql` |
+| SHA256 verify | `36fe4f1a66a634fc3923044def405652f64b26eab2f40a114385fdcbdddc8692` MATCH |
+| DB identity | Production `qbcqoixhrvhnuwphefvw` · `current_database=postgres` · `current_user=postgres` |
+| Signatures present | `get_knowledge_evolution_center(uuid)` · `get_knowledge_evolution_center(jsonb)` · `process_knowledge_evolution_action(jsonb)` |
+| Dependencies | `_kec_require_tenant` · `_irp_require_permission` present |
+| Body change | NONE (postflight: tenant+irp+knowledge_evolution.view still in uuid body) |
+| Ordinary migration queue | NOT promoted |
+| Apply Production | APPLIED (Management API) + `NOTIFY pgrst` |
+| Apply Staging | SKIPPED — uuid overload does not exist on Staging (optional); jsonb Platform KEC present |
+
+### Effective grants (Production post-apply)
+
+| Function | anon | authenticated | public |
+|---|---|---|---|
+| `get_knowledge_evolution_center(uuid)` | deny | allow | deny |
+| `process_knowledge_evolution_action(jsonb)` | deny | allow | deny |
+
+Pre-apply: anon/public EXECUTE were true on both.
+
+Authorized APP path retains authenticated EXECUTE + body ACL (`_kec_require_tenant` + `_irp_require_permission`).
+
+## 2) Authenticated Staging API verification
+
+Target: `auedugihkduoaikfusqe` · ephemeral platform admin JWT via Auth Admin + PostgREST RPC (not Management API postgres table ops).
+
+| Check | Result |
+|---|---|
+| A1 ephemeral platform admin | PASS |
+| A2 authenticated JWT | PASS |
+| A3 create_article via authenticated RPC + server locales | PASS |
+| A4 save/reopen audiences+product+panel+classification | PASS |
+| A5 approve+publish authenticated | PASS |
+| A6 authenticated client denied `_platform_kompis_filter_knowledge_internal` (403) | PASS |
+| A7 service_role authorized retrieval before model input | PASS |
+| A8 growth_partner excluded | PASS |
+| A9 archive stops retrieval | PASS |
+| A10 classification queue authenticated | PASS |
+| A11 locales en/no persisted | PASS |
+| CLEAN ephemeral fixtures removed | PASS |
+
+**Authenticated Staging API = GREEN**
+
+## 3) Persistence activation
+
+| Item | Status |
+|---|---|
+| Gate | Authenticated Staging API GREEN + commercial Core isolation |
+| Flip | `lib/platform-kompis/persistence.ts` → `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = true` |
+| Operator KEC FAQ evidence | platform + support only |
+| Commercial APP / Growth / Sales ask | Core corpus only (no KEC FAQ merge) |
+| Website Kompis / Kompis Bedrift | out of path / untouched |
+| Model | gpt-4.1-mini unchanged |
+| SQL for persistence | none (V3 already applied) |
+
+## 4) Permanent commercial Core protection
+
+Consequence analysis (applied as code gate before flip):
+- Flipping persistence without workspace gate would merge KEC FAQ into APP/Growth/Sales ask answers → **forbidden** under Agent 5 permanent architecture rule.
+- Mitigation shipped: `workspaceAllowsKecFaqEvidence()` limits KEC evidence to Platform Admin / Platform Support.
+- Platform KEC UI persistence enables audience/product/panel classification for operators only.
+
+## 5) PR / merge / Production deployments
+
+| Item | Status |
+|---|---|
+| PR | https://github.com/aipify-project/aipify-platform/pull/772 |
+| Branch | `agent/kompis-core-operational-activation-final` |
+| Base | must rebase/merge current `origin/main` (behind 4 commits at RESULT draft) |
+| Merge SHA | pending |
+| Production deployments / aliases | pending after merge gates green |
+
+## 6) Five workspace verification matrix
+
+| Workspace | Mount | Page context | Chat isolation | KEC FAQ evidence |
+|---|---|---|---|---|
+| Platform | platform layout | pathname → pageId | workspace+org session | YES (when persistence) |
+| Platform Support | platform layout → support | support surface | workspace scoped | YES |
+| APP | app layout | app pageIds | org-scoped session | NO (commercial Core) |
+| Growth Partners | partners layout | partners pageIds | workspace scoped | NO |
+| Sales Partner | partners → merchant | program_scope | program scoped | NO |
+
+## 7) Visual QA
+
+| Surface | Status |
+|---|---|
+| KEC timeout/error/retry | code contract PASS |
+| No demodata Platform KEC | Production articles remain 0 |
+| No eternal loader | AbortController + 20s |
+| Browser visual | VISUAL_QA_BLOCKED (no owner browser session this pack) |
+
+## 8) Website Kompis / Kompis Bedrift regression
+
+| Check | Result |
+|---|---|
+| Diff touches frozen Website Kompis paths | NO |
+| Diff touches Kompis Bedrift commercial paths | NO |
+| Frozen manifest SHA vs working tree | 43/46 match; **3 pre-existing mismatches on main** (not introduced by #772): `WebsiteKompisEmbedWidget.tsx`, `website-kompis-public-answer-policy.ts`, `website-kompis-answer-feedback-server.ts` — separate owner follow-up; this PR does not modify them |
+
+## 9) Remaining blockers
+
+1. Rebase/merge PR #772 onto current main; wait for Vercel Production success on both projects/aliases.
+2. Owner browser Visual QA for KEC UI after LIVE.
+3. Optional: reconcile frozen Website Kompis manifest SHA drift (pre-existing; out of this YES).
+
+## 10) COMPLETE
+
+COMPLETE=false until PR merge + both Production deployments verified.
+
+Knowledge Evolution & Video: **do not start** until COMPLETE=true on this RESULT.
+
+STOP.

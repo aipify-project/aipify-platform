@@ -60,7 +60,15 @@ export function KnowledgeEvolutionCenterPanel({
   const [newTitle, setNewTitle] = useState("");
   const [newSummary, setNewSummary] = useState("");
   const [selectedAudiences, setSelectedAudiences] = useState<PlatformKompisAudience[]>([]);
+  const [productRefsText, setProductRefsText] = useState("");
+  const [panelRefsText, setPanelRefsText] = useState("");
   const abortRef = useRef<AbortController | null>(null);
+
+  const parseRefList = (value: string): string[] =>
+    value
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
 
   const load = useCallback(async (activeFilters: EvolutionFilters) => {
     abortRef.current?.abort();
@@ -144,12 +152,16 @@ export function KnowledgeEvolutionCenterPanel({
       payload.audiences = selectedAudiences;
       payload.visibility_purposes =
         selectedAudiences.length > 0 ? ["kompis_retrieval"] : [];
+      payload.product_refs = parseRefList(productRefsText);
+      payload.panel_refs = parseRefList(panelRefsText);
     }
     await handleAction(payload);
     setNewTitle("");
     setNewSummary("");
     setSelectedAudiences([]);
-  }, [handleAction, newSummary, newTitle, selectedAudiences]);
+    setProductRefsText("");
+    setPanelRefsText("");
+  }, [handleAction, newSummary, newTitle, panelRefsText, productRefsText, selectedAudiences]);
 
   if (loading && !center) {
     return (
@@ -324,6 +336,22 @@ export function KnowledgeEvolutionCenterPanel({
             />
             {!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED && audiencesPendingNote ? (
               <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
+            ) : null}
+            {PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED ? (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                  placeholder={labels.create.placeholderProductRefs}
+                  value={productRefsText}
+                  onChange={(event) => setProductRefsText(event.target.value)}
+                />
+                <input
+                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                  placeholder={labels.create.placeholderPanelRefs}
+                  value={panelRefsText}
+                  onChange={(event) => setPanelRefsText(event.target.value)}
+                />
+              </div>
             ) : null}
           </div>
         ) : null}

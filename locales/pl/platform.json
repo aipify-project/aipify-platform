@@ -3945,7 +3945,9 @@
       "summary": "Podsumowanie",
       "submit": "Utwórz artykuł",
       "placeholderTitle": "Tytuł artykułu",
-      "placeholderSummary": "Opisz treść wiedzy i docelowych odbiorców…"
+      "placeholderSummary": "Opisz treść wiedzy i docelowych odbiorców…",
+      "placeholderProductRefs": "Odwołania do produktów (oddzielone przecinkami, opcjonalne)",
+      "placeholderPanelRefs": "Odwołania do paneli (oddzielone przecinkami, opcjonalne)"
     },
     "errorTitle": "Nie udało się wczytać Knowledge Evolution Center.",
     "timedOut": "Upłynął limit czasu. Spróbuj ponownie.",

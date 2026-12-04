@@ -1,0 +1,74 @@
+# AIPIFY_KOMPIS_CORE_OPERATIONAL_ACTIVATION_FINAL — YES PACK
+Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves
+
+## STATUS
+AWAITING OWNER YES — not executed.
+Staging functional FAQ E2E = GREEN (documented in RESULT).
+Persistence remains false until this pack is approved.
+No Production SQL apply in this pack (except optional separate Phase 317 revoke pack).
+
+## Exact activation (Production env / deploy config)
+
+```
+PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=true
+```
+
+Code flip location (after YES):
+`lib/platform-kompis/persistence.ts` → `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = true`
+
+## Preconditions (all required)
+
+1. Staging FAQ E2E PASS (create → multi-audience → product/panel → save/reopen → approve/publish → authorized retrieval → unauthorized excluded → archive stops retrieval → locale constraint) — see RESULT.
+2. Server create path supplies locales via `listAuthoritativeEnabledLocalesForFaq()` (actions route).
+3. Ask path loads FAQ evidence only when persistence=true; TS `filterKompisKnowledgeForModelInput` re-checks before model input.
+4. Model remains `gpt-4.1-mini` (no paid API / no model switch in this pack).
+5. Five workspace mounts retained; chat session storage workspace+org scoped.
+6. Website Kompis Public Chain untouched.
+7. Knowledge Evolution & Video NOT started.
+
+## Out of scope
+
+- New SQL apply for V3 (already applied A→C).
+- Production test data / synthetic Production articles.
+- Phase 317 revoke (separate YES below).
+- Knowledge Evolution & Video.
+
+## Exact owner token
+
+```
+YES PRODUCTION persistence flip PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=true after Staging FAQ E2E GREEN; model=gpt-4.1-mini; no SQL apply; no Phase317 in this pack
+```
+
+---
+
+# SEPARATE — Phase 317 uuid EXECUTE revoke YES PACK
+
+## STATUS
+AWAITING OWNER YES — not applied.
+
+## Finding (Production `qbcqoixhrvhnuwphefvw`)
+
+`get_knowledge_evolution_center(uuid)` still has:
+- anon EXECUTE = true
+- public EXECUTE = true
+- authenticated EXECUTE = true
+
+Body remains gated by `_kec_require_tenant()` + `_irp_require_permission('knowledge_evolution.view')`.
+Unnecessary EXECUTE surface for PUBLIC/anon.
+
+## Exact candidate
+
+| | |
+|---|---|
+| Path | `supabase/migrations/candidates/20261204199000_phase317_kec_uuid_revoke_public_anon.sql` |
+| Mirror | `docs/platform/sql-candidates/20261204199000_phase317_kec_uuid_revoke_public_anon.sql` |
+| SHA256 | `36fe4f1a66a634fc3923044def405652f64b26eab2f40a114385fdcbdddc8692` |
+| Queue | `candidates/` — not ordinary auto-apply |
+| Change | REVOKE PUBLIC/anon on uuid overload + process_knowledge_evolution_action; GRANT authenticated retained |
+| Body | unchanged |
+
+## Exact owner token
+
+```
+YES PRODUCTION APPLY Phase317 revoke SHA256=36fe4f1a66a634fc3923044def405652f64b26eab2f40a114385fdcbdddc8692 on qbcqoixhrvhnuwphefvw; Staging optional; no function body change; no persistence flip
+```

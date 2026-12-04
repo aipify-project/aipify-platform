@@ -8,19 +8,20 @@ import { AIPIFY_ICONS } from "@/lib/design/icons";
 import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisPageContext } from "@/lib/platform-kompis/page-context";
-
-type ChatMessage = {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  sources?: Array<{ id: string; label: string }>;
-};
+import {
+  clearPlatformKompisChatSession,
+  readPlatformKompisChatSession,
+  writePlatformKompisChatSession,
+  type PlatformKompisChatMessage,
+} from "@/lib/platform-kompis/chat-session";
 
 type PlatformKompisAssistantShellProps = {
   labels: PlatformKompisAssistantLabels;
   workspace: PlatformKompisWorkspace;
   locale: string;
   compact?: boolean;
+  organizationKey?: string | null;
+  programScopeId?: string | null;
 };
 
 export function PlatformKompisAssistantShell({
@@ -28,6 +29,8 @@ export function PlatformKompisAssistantShell({
   workspace,
   locale,
   compact = false,
+  organizationKey = null,
+  programScopeId = null,
 }: PlatformKompisAssistantShellProps) {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -35,7 +38,8 @@ export function PlatformKompisAssistantShell({
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [messages, setMessages] = useState<PlatformKompisChatMessage[]>([]);
+  const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const titleId = useId();
   const pageContext = resolvePlatformKompisPageContext(pathname);
@@ -43,6 +47,32 @@ export function PlatformKompisAssistantShell({
   const XIcon = AIPIFY_ICONS["action.close"].component;
   const Maximize = AIPIFY_ICONS["action.expand"].component;
   const Minimize = AIPIFY_ICONS["action.collapse"].component;
+
+  useEffect(() => {
+    const existing = readPlatformKompisChatSession({
+      workspace,
+      organizationKey,
+      programScopeId,
+    });
+    if (existing) {
+      setMessages(existing.messages);
+    } else {
+      setMessages([]);
+    }
+    setHydrated(true);
+  }, [workspace, organizationKey, programScopeId]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    writePlatformKompisChatSession({
+      version: 1,
+      workspace,
+      organizationKey,
+      programScopeId,
+      messages,
+      updatedAt: Date.now(),
+    });
+  }, [hydrated, messages, workspace, organizationKey, programScopeId]);
 
   useEffect(() => {
     return () => {
@@ -55,7 +85,7 @@ export function PlatformKompisAssistantShell({
     if (!text || sending) return;
     setInput("");
     setError(null);
-    const userMessage: ChatMessage = {
+    const userMessage: PlatformKompisChatMessage = {
       id: `u-${Date.now()}`,
       role: "user",
       content: text,
@@ -231,6 +261,7 @@ export function PlatformKompisAssistantShell({
                 abortRef.current?.abort();
                 setMessages([]);
                 setError(null);
+                clearPlatformKompisChatSession(workspace);
               }}
             >
               {labels.newConversation}

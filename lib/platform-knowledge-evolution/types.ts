@@ -203,5 +203,7 @@ export type KnowledgeEvolutionCenterLabels = {
     submit: string;
     placeholderTitle: string;
     placeholderSummary: string;
+    placeholderProductRefs: string;
+    placeholderPanelRefs: string;
   };
 };
