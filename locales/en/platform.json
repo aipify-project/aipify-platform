@@ -9913,7 +9913,11 @@
       "classificationSubtitle": "Articles with empty audiences stay fail-closed for Kompis retrieval until an authorized editor classifies them.",
       "classificationEmpty": "No articles are waiting for audience classification.",
       "classifySave": "Save audiences",
-      "noAutoPublishNote": "Knowledge improvements never auto-publish. Human approval is required before live retrieval."
+      "noAutoPublishNote": "Knowledge improvements never auto-publish. Human approval is required before live retrieval.",
+      "approvePublic": "Approve for public",
+      "updateTargeting": "Save targeting",
+      "fieldLocales": "Languages",
+      "localesHint": "Languages come from the Core locale registry. Training videos stay language-independent unless you narrow the set."
     }
   }
 }

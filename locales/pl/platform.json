@@ -9907,7 +9907,11 @@
       "classificationSubtitle": "Artykuły bez odbiorców pozostają zamknięte dla Kompis retrieval do czasu klasyfikacji przez autoryzowanego redaktora.",
       "classificationEmpty": "Brak artykułów oczekujących na klasyfikację odbiorców.",
       "classifySave": "Zapisz odbiorców",
-      "noAutoPublishNote": "Ulepszenia wiedzy nigdy nie publikują się automatycznie. Wymagana jest akceptacja człowieka przed live retrieval."
+      "noAutoPublishNote": "Ulepszenia wiedzy nigdy nie publikują się automatycznie. Wymagana jest akceptacja człowieka przed live retrieval.",
+      "approvePublic": "Zatwierdź do publikacji publicznej",
+      "updateTargeting": "Zapisz targetowanie",
+      "fieldLocales": "Języki",
+      "localesHint": "Języki pochodzą z rejestru locale Core. Filmy szkoleniowe pozostają niezależne od języka, chyba że zawęzisz zestaw."
     }
   }
 }

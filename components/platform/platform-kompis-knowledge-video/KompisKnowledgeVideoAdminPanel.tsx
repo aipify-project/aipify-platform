@@ -5,6 +5,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
+  listKompisKnowledgeVideoCaptionLocales,
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
   parseKompisKnowledgeVideoList,
@@ -17,6 +18,7 @@ import { KompisKnowledgeVideoCard } from "./KompisKnowledgeVideoCard";
 
 const PRODUCT_REF_OPTIONS = listKompisKnowledgeVideoProductRefs();
 const PANEL_REF_OPTIONS = listKompisKnowledgeVideoPanelRefs();
+const LOCALE_OPTIONS = [...listKompisKnowledgeVideoCaptionLocales()];
 
 type KompisKnowledgeVideoAdminPanelProps = {
   labels: KompisKnowledgeVideoAdminLabels;
@@ -44,6 +46,7 @@ export function KompisKnowledgeVideoAdminPanel({
   const [audiences, setAudiences] = useState<PlatformKompisAudience[]>([]);
   const [productRefs, setProductRefs] = useState("");
   const [panelRefs, setPanelRefs] = useState("");
+  const [locales, setLocales] = useState<string[]>([...LOCALE_OPTIONS]);
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -126,15 +129,22 @@ export function KompisKnowledgeVideoAdminPanel({
       setValidationError(`${labels.validationError}: ${validation.reason}`);
       return;
     }
+    if (source === "upload_mp4") {
+      setValidationError(`${labels.validationError}: storage_pending`);
+      return;
+    }
+    if (locales.length === 0) {
+      setValidationError(`${labels.validationError}: locales_required`);
+      return;
+    }
     await runAction({
       action: "create_draft",
       title: title.trim(),
       description: description.trim(),
       source,
       youtube_video_id: source === "youtube_id" ? youtubeId.trim() : null,
-      mime_type: source === "upload_mp4" ? "video/mp4" : null,
-      byte_size: source === "upload_mp4" ? 1024 : null,
       audiences,
+      locales,
       product_refs: productRefs
         .split(",")
         .map((part) => part.trim())
@@ -148,12 +158,14 @@ export function KompisKnowledgeVideoAdminPanel({
     setDescription("");
     setYoutubeId("");
     setAudiences([]);
+    setLocales([...LOCALE_OPTIONS]);
     setProductRefs("");
     setPanelRefs("");
   }, [
     audiences,
     description,
     labels.validationError,
+    locales,
     panelRefs,
     productRefs,
     runAction,
@@ -266,6 +278,37 @@ export function KompisKnowledgeVideoAdminPanel({
           />
           <p className="mt-1 text-xs text-slate-500">{labels.previewAudiences}</p>
         </div>
+        <fieldset className="mt-3">
+          <legend className="text-xs font-medium text-slate-600">{labels.fieldLocales}</legend>
+          <p className="mt-1 text-[11px] text-slate-500">{labels.localesHint}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {LOCALE_OPTIONS.map((code) => {
+              const checked = locales.includes(code);
+              return (
+                <label
+                  key={code}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs ${
+                    checked
+                      ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                      : "border-slate-200 bg-white text-slate-700"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={checked}
+                    onChange={() => {
+                      setLocales((prev) =>
+                        checked ? prev.filter((item) => item !== code) : [...prev, code],
+                      );
+                    }}
+                  />
+                  {code}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <input
             className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
@@ -311,6 +354,7 @@ export function KompisKnowledgeVideoAdminPanel({
               setDescription("");
               setYoutubeId("");
               setAudiences([]);
+              setLocales([...LOCALE_OPTIONS]);
               setValidationError(null);
             }}
           >
@@ -332,8 +376,18 @@ export function KompisKnowledgeVideoAdminPanel({
               key={video.id}
               video={video}
               labels={labels}
+              audienceLabels={audienceLabels}
+              audiencesGroupLabel={audiencesGroupLabel}
               locale={locale}
               busy={busy}
+              onUpdateTargeting={({ audiences: nextAudiences, locales: nextLocales }) =>
+                void runAction({
+                  action: "update_targeting",
+                  id: video.id,
+                  audiences: nextAudiences,
+                  locales: nextLocales,
+                })
+              }
               onPublishInternal={() =>
                 void runAction({
                   action: "publish_internal",
@@ -341,12 +395,17 @@ export function KompisKnowledgeVideoAdminPanel({
                   audiences: video.audiences,
                 })
               }
+              onApprovePublic={() =>
+                void runAction({
+                  action: "approve_public",
+                  id: video.id,
+                })
+              }
               onPublishPublic={() =>
                 void runAction({
                   action: "publish_public",
                   id: video.id,
                   audiences: video.audiences,
-                  public_publish_approved: true,
                 })
               }
               onArchive={() => void runAction({ action: "archive", id: video.id })}

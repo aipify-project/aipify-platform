@@ -1,0 +1,31 @@
+-- PREPARED_ONLY — do not create bucket or apply Storage policies without separate owner YES.
+-- Agent 5 — Kompis Knowledge Video Private Storage V1
+--
+-- PURPOSE
+-- Private bucket contract for authorized MP4 training videos.
+-- Reuses Product Center / Marketing Materials private-bucket pattern.
+--
+-- BUCKET
+-- kompis-knowledge-videos
+--
+-- REQUIRED (documented for apply pack)
+-- 1. Private bucket (public = false). No anonymous access. No permanent public links.
+-- 2. Authorized platform admin upload only (super_admin | platform_support via is_platform_admin / kel gate).
+-- 3. File type + size validation: video/mp4 only; ≤ 200 MiB (matches KOMPIS_KNOWLEDGE_VIDEO_MAX_UPLOAD_BYTES).
+-- 4. Path contract: videos/{video_uuid}/{version_label}/{safe_name}.mp4
+--    Regex aligned with Core check: ^videos/[a-zA-Z0-9/_-]{8,240}\.mp4$
+-- 5. Audience-scoped playback authorization in APP (resolvePlatformKompisAskAccess +
+--    _kompis_knowledge_video_filter_internal) before any signed URL mint.
+-- 6. Short-lived signed URLs only (TTL ≤ 120s). Never return public object URLs.
+-- 7. Audit trail via kompis_knowledge_video_audit + storage path registration RPC (executable pack).
+-- 8. Version / archive: Core row status archived removes consumer availability; objects retained
+--    (no authenticated delete policy — physical delete requires separate YES).
+--
+-- OUT OF SCOPE until YES
+-- Creating the bucket, policies, register_kompis_knowledge_video_storage_path DDL,
+-- or flipping signed-URL mint (mintPendingStorageYes remains true).
+--
+-- This file intentionally contains NO executable DDL that mutates Storage.
+-- Owner YES must authorize the executable companion + SHA256.
+
+select 'kompis_knowledge_video_private_storage_v1_prepared_only' as status;

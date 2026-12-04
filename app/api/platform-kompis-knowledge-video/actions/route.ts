@@ -2,12 +2,33 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   isKompisKnowledgeVideoPersistenceEnabled,
   knowledgeVideoUnavailablePayload,
+  listKompisKnowledgeVideoCaptionLocales,
   parseKompisKnowledgeVideoList,
   validateKompisKnowledgeVideoUpload,
   type KompisKnowledgeVideoSource,
 } from "@/lib/platform-kompis-knowledge-video";
 import { parsePlatformKompisAudiences } from "@/lib/platform-kompis/audiences";
 import { createClient } from "@/lib/supabase/server";
+
+const AUTHORITATIVE_LOCALES = new Set(
+  listKompisKnowledgeVideoCaptionLocales().map((locale) => locale.toLowerCase()),
+);
+
+function resolveServerLocales(raw: unknown, required: boolean): string[] | null {
+  const allowed = AUTHORITATIVE_LOCALES;
+  if (Array.isArray(raw)) {
+    const next: string[] = [];
+    for (const item of raw) {
+      if (typeof item !== "string") continue;
+      const locale = item.trim().toLowerCase();
+      if (!allowed.has(locale)) continue;
+      if (!next.includes(locale)) next.push(locale);
+    }
+    if (next.length > 0) return next;
+  }
+  if (required) return [...listKompisKnowledgeVideoCaptionLocales()];
+  return null;
+}
 
 const ALLOWED_ACTIONS = new Set([
   "create_draft",
@@ -88,10 +109,23 @@ export async function POST(request: NextRequest) {
     // Never treat caller-supplied public_publish_approved as approval evidence.
     const { public_publish_approved: _ignoredPublicApproval, ...safeBody } = body;
 
+    const localesRequired =
+      body.action === "create_draft" ||
+      body.action === "update_draft" ||
+      body.action === "update_targeting";
+    const locales = resolveServerLocales(body.locales, body.action === "create_draft");
+    if (localesRequired && locales !== null && locales.length === 0) {
+      return NextResponse.json(
+        { ok: false, error: "locales_required", message: "Locales must come from the Core locale registry." },
+        { status: 400 },
+      );
+    }
+
     const { data, error } = await supabase.rpc("record_kompis_knowledge_video_action", {
       p_payload: {
         ...safeBody,
         audiences,
+        ...(locales ? { locales } : {}),
       },
     });
     if (error) {

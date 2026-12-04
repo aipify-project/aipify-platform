@@ -29,6 +29,9 @@ export const KOMPIS_KNOWLEDGE_VIDEO_STORAGE_CONTRACT = {
   publicBucketForbidden: true as const,
   arbitraryEmbedHtmlForbidden: true as const,
   registerRpc: "register_kompis_knowledge_video_storage_path",
-  sqlCandidate:
-    "docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql",
+  sqlCandidatePrepared:
+    "docs/platform/sql-candidates/kompis_knowledge_video_private_storage_v1.sql",
+  sqlCandidateExecutable:
+    "docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql",
+  maxUploadBytes: 209715200,
 } as const;

@@ -9668,7 +9668,11 @@
       "classificationSubtitle": "Artikler uten målgrupper forblir lukket for Kompis-retrieval til en autorisert redaktør klassifiserer dem.",
       "classificationEmpty": "Ingen artikler venter på målgruppeklassifisering.",
       "classifySave": "Lagre målgrupper",
-      "noAutoPublishNote": "Kunnskapsforbedringer publiseres aldri automatisk. Menneskelig godkjenning kreves før live retrieval."
+      "noAutoPublishNote": "Kunnskapsforbedringer publiseres aldri automatisk. Menneskelig godkjenning kreves før live retrieval.",
+      "approvePublic": "Godkjenn for offentlig",
+      "updateTargeting": "Lagre målretting",
+      "fieldLocales": "Språk",
+      "localesHint": "Språk hentes fra Core-språkregisteret. Opplæringsvideoer forblir språkuavhengige med mindre du begrenser settet."
     }
   }
 }
