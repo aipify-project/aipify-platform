@@ -50,9 +50,23 @@ No new SQL · No Production customer fixtures · No Staging retests
 No real payouts · No email · No Trust Audit reinstall · No hub rebuild
 
 ────────────────────────────────────────
+SHIP
+────────────────────────────────────────
+PR=https://github.com/aipify-project/aipify-platform/pull/792
+PR_STATE=MERGED
+merge_commit=218163cfe13490d2da320b4f548a0874a4e9752e
+activation_commit=1592aead98acee725549998659e6cd5073e17a9a
+typecheck_fix_commit=cc303ca90749de7358db4fafc04f99da2f579757
+Vercel Production (aipify-platform)=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/75j3MTh3PgZwVsYKg14rkf2eXTKw
+Vercel Production (aipify-platform-iz5z)=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/EFL4ARyUQrBXDn1Q5qEvPyJyHjSN
+
+────────────────────────────────────────
 VERDICT
 ────────────────────────────────────────
 APP_FLAG=true
 PRODUCTION_SQL=unchanged (prior PASS)
-COMPLETE=pending_merge_deploy
-STOP after merge+LIVE deploy documentation.
+LIVE_DEPLOY=success
+COMPLETE=true
+STOP.
