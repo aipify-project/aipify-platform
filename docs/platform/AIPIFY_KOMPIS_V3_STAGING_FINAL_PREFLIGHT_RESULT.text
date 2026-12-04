@@ -1,0 +1,66 @@
+# AIPIFY_KOMPIS_V3_STAGING_FINAL_PREFLIGHT — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=false
+LIVE=code_pushed_awaiting_staging_yes
+SQL applied=false
+Persistence flag=false
+Model=gpt-4.1-mini
+Website Kompis unchanged
+Five shells retained
+Knowledge Evolution & Video=NOT STARTED
+Paid API calls=none
+
+## PR
+- https://github.com/aipify-project/aipify-platform/pull/765
+- Branch: agent/kompis-core-platform-assistant-v1-20261204
+- Sealed candidate outside auto-apply queue
+- Merge/Production SQL: not LIVE
+
+## Exact sealed YES PACK (single pack)
+- Path: `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql`
+- Mirror: `docs/platform/sql-candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql`
+- Full SHA256: `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10`
+- Staging: `auedugihkduoaikfusqe`
+- Pack file: `docs/platform/AIPIFY_KOMPIS_V3_STAGING_FINAL_PREFLIGHT_YES_PACK.text`
+- Scope: Staging SQL + synthetic negative DB probes only — no Production writes
+
+## Preflight controls
+| # | Control | Result |
+|---|---|---|
+| 1 | Revoke authenticated EXECUTE on `_kel278_build_article_row`; center RPCs retained | PASS (SQL + contract) |
+| 2 | Published security-field change → review_required; merchant cannot go global | PASS (SQL + contract) |
+| 3 | BCP 47 locale format (script/region/3-letter) | PASS (SQL + TS + tests) |
+| 4 | Server retrieval boundary: service_role grant; TS filter; no client bypass | PASS (documented + module) |
+| 5 | YES pack = Staging SQL + synthetic probes; no Prod write tests | PASS (pack text) |
+| 6 | gpt-4.1-mini / five shells / Website Kompis retained | PASS |
+
+## Server retrieval boundary (authoritative)
+- Authorized SQL roles: `service_role` (GRANT EXECUTE), postgres/owner
+- Revoked: PUBLIC, anon, authenticated
+- Live ask: `POST /api/platform-kompis/ask` → `resolvePlatformKompisAskAccess` → `askPlatformKompis` → `searchPlatformKnowledge`
+- Core corpus does not read KEC audience columns → no filter bypass for KEC articles while persistence=false
+- When persistence flips (separate YES): `applyServerKompisKnowledgeFilter` / `invokeInternalKompisKnowledgeFilter` with server-derived scope only
+- Code: `lib/platform-kompis/retrieval-boundary.ts`
+
+## Negative security tests
+### Contract (ran; no DB)
+- `lib/platform-kompis/rpc-security.contract.test.ts`
+- `lib/platform-kompis/retrieval.isolation.test.ts`
+- `lib/platform-kompis/locale-contract.test.ts`
+- `lib/platform-kompis/platform-kompis.test.ts`
+- Result: 31/31 PASS
+
+### Live Staging DB probes (BLOCKED — require this YES)
+Synthetic fixtures only. Expect permission denied for anon/authenticated on internal filter + helpers; center admin RPCs succeed; security-field edits force review_required; merchant without program_scope rejected.
+
+## Retained
+- Model: gpt-4.1-mini
+- Shells: platform / app / growth_partner / merchant_sales_partner / support
+- Website Kompis public chain: frozen / untouched
+- No new language registers
+- No Knowledge Evolution & Video
+
+COMPLETE=false (awaiting owner Staging YES + probe proof)
+STOP.

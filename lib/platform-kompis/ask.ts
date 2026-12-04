@@ -12,6 +12,10 @@ import {
 } from "./page-context";
 import type { PlatformKompisScope } from "./scope";
 
+// Live ask uses Core corpus (searchPlatformKnowledge). KEC audience SQL filter is
+// service_role-only and gated by PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED —
+// see lib/platform-kompis/retrieval-boundary.ts (no client bypass path).
+
 export type PlatformKompisAskInput = {
   message: string;
   pathname: string;

@@ -36,3 +36,15 @@ export function listAuthoritativeEnabledLocalesForFaq(): readonly Locale[] {
 export function assertLocaleAllowedForFaq(locale: string): locale is CustomerActiveLocale {
   return (CUSTOMER_ACTIVE_LOCALE_ORDER as readonly string[]).includes(locale);
 }
+
+/**
+ * Soft BCP 47 format guard aligned with V3 final SQL check constraint.
+ * Accepts 2–3 letter language, optional script, region, and variant subtags.
+ * Enablement remains in TS registries — this only rejects malformed tags.
+ */
+export const BCP47_LOCALE_TAG_FORMAT =
+  /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?(-([a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*$/i;
+
+export function isBcp47LocaleTagFormat(locale: string): boolean {
+  return BCP47_LOCALE_TAG_FORMAT.test(locale);
+}
