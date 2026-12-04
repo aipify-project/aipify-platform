@@ -41,7 +41,10 @@ function run() {
   assert.doesNotMatch(workspace, /privacy_note/);
   assert.doesNotMatch(workspace, /sample|fixture|mockInvoice/i);
   assert.doesNotMatch(workspace, /payment-providers/);
-  assert.match(workspace, /ModulesAdminPanel|TrustLicenseCenterPanel|EnterpriseInvoiceDetailsPanel/);
+  assert.match(workspace, /TrustLicenseCenterPanel|CommerceInvoicesPanel/);
+  assert.match(workspace, /tab === "sites"|activeTab === "sites"/);
+  assert.match(workspace, /activeTab === "payment"/);
+  assert.doesNotMatch(workspace, /Partner portal for certified sellers|Partnerportal for sertifiserte/);
 
   assert.match(api, /getCustomerBillingCenter/);
   assert.match(layout, /1560/);

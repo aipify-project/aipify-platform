@@ -1,5 +1,5 @@
 /**
- * Staging-only merchant writer gate helpers (Agent 4 V6/V9).
+ * Staging-only merchant writer gate helpers (Agent 4 V6/V9/V10).
  * Compile-time defaults remain false. After owner YES, Staging may set
  * AIPIFY_STAGING_MERCHANT_GATES=1 plus the named env flag = "true".
  * Production / Vercel production is always forced false — never silent enable.

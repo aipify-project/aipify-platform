@@ -1,0 +1,12 @@
+# Job 57 frozen-hash mismatch — separate note (Agent 5)
+
+Observed while running `lib/app/companion/floating-companion-decommission-57.test.ts`
+on branch for PR #765.
+
+File: `components/embed/WebsiteKompisEmbedWidget.tsx`
+Expected (manifest): `73585a579de9ee5127cb4b4c0cc258202eb7c37ddff243e8ae283325c1134863`
+Actual on tree:      `4aa343c10595a8d39eb06a3badd77ddf1001792cd9dae598dc11fb6806201f4e`
+
+Agent 5 did not modify this file or the frozen Website Kompis chain.
+Do not change the expected hash only to make the test green.
+Remediation belongs to a Website Kompis Public Chain owner-approved task.

@@ -1,0 +1,7 @@
+# SUPERSEDED BY V3
+See: docs/platform/AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3_YES_PACK.text
+
+V1 and V2 candidates are rejected.
+V3 path: supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql
+V3 SHA256: 112679ecaaa4b41b1f56cf7e6862e50494afaa23e14a3f2868aea0135a193622
+STATUS: AWAITING OWNER YES — not executed.

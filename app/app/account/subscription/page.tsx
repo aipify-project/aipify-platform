@@ -22,7 +22,10 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadWebsiteKompisOwnedSites } from "@/lib/website-kompis-site-context";
+import { loadAccountCompanyProfile } from "@/lib/app/account-profile/load-company-profile";
+import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -57,14 +60,42 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
   const existingWebsiteHostnames = ownedSites.sites.map((site) => site.domain).filter(Boolean);
   const portfolio = buildPortfolioLabels(t);
 
+  let paymentAddress: {
+    street: string | null;
+    postalCode: string | null;
+    city: string | null;
+    country: string | null;
+  } | null = null;
+  try {
+    const orgResult = await supabase.rpc("get_app_organization_context");
+    const org = parseAppOrganizationContext(orgResult.data);
+    const customerId = org.customer_id;
+    if (customerId) {
+      const admin = createServiceRoleClient();
+      const profile = await loadAccountCompanyProfile(admin, customerId);
+      if (profile.readState === "ready") {
+        paymentAddress = {
+          street: profile.invoiceStreet ?? profile.street,
+          postalCode: profile.invoicePostalCode ?? profile.postalCode,
+          city: profile.invoiceCity ?? profile.city,
+          country: profile.invoiceCountry ?? profile.country,
+        };
+      }
+    }
+  } catch {
+    paymentAddress = null;
+  }
+
   const tabLabels = {
     overview: portfolio.tabOverview,
     products: portfolio.tabProducts,
     store: portfolio.tabStore,
     addons: portfolio.tabAddons,
     capacity: portfolio.tabCapacity,
+    sites: portfolio.tabSites,
     license: portfolio.tabLicense,
     invoices: portfolio.tabInvoices,
+    payment: portfolio.tabPayment,
   };
 
   return (
@@ -72,11 +103,11 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
       breadcrumbLabel={common.breadcrumb}
       breadcrumb={[
         { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
-        { label: t("customerApp.portalStructure.nav.accountSubscription") },
+        { label: portfolio.centerTitle },
       ]}
       eyebrow={hubT(t, "account.subscriptionEyebrow")}
-      title={t("customerApp.portalStructure.nav.accountSubscription")}
-      description={hubT(t, "account.subscriptionDescription")}
+      title={portfolio.centerTitle}
+      description={portfolio.centerSubtitle}
       contextLabel={formatHubContextLine(common, ctx)}
     >
       <Suspense fallback={<AipifyLoader centered />}>
@@ -93,6 +124,7 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
           licenseLabels={buildLicenseCenterLabels(licenseDict)}
           invoiceLabels={buildEnterpriseInvoicingLabels(t, "customerApp")}
           existingWebsiteHostnames={existingWebsiteHostnames}
+          paymentAddress={paymentAddress}
         />
       </Suspense>
     </AppHubShell>

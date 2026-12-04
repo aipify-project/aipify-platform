@@ -10,3 +10,4 @@ export * from "./package-presentation";
 export * from "./product-hero";
 export * from "./portfolio-presentation";
 export * from "./subscription-tabs";
+export * from "./format-app-money";

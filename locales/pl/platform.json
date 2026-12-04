@@ -1060,12 +1060,17 @@
         "cancel": "Anuluj",
         "reasonLabel": "Wewnętrzne uzasadnienie",
         "reasonPlaceholder": "Dlaczego ta zmiana jest potrzebna?",
+        "reasonRequiredHint": "Podaj wewnętrzne uzasadnienie (co najmniej 3 znaki).",
         "ticketLabel": "Numer zgłoszenia (opcjonalnie)",
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Potwierdzam, że ta zwykła aktualizacja firmy jest poprawna i będzie audytowana.",
         "confirmInvoiceLabel": "Potwierdzam, że zmiana adresu do faktury jest zamierzona i poprawna.",
+        "confirmRequiredHint": "Potwierdź zwykłą aktualizację danych firmy.",
+        "confirmInvoiceRequiredHint": "Potwierdź zmianę adresu faktury.",
+        "nothingChangedHint": "Zmień co najmniej jedno pole firmy lub faktury przed zapisaniem.",
+        "saveBlockedTitle": "Zapisywanie zmian jest niedostępne, dopóki:",
         "coreGateLocked": "Edycja adresu firmy i faktury nie jest jeszcze dostępna dla tej przestrzeni. Poproś administratora platformy o włączenie aktualizacji adresu, a następnie użyj Edytuj dane firmy. Nazwa prawna i numer organizacji pozostają zablokowane tutaj.",
-        "success": "Dane firmy zostały zaktualizowane.",
+        "success": "Dane firmy zostały zaktualizowane",
         "errorGeneric": "Nie udało się zaktualizować danych firmy. Spróbuj ponownie.",
         "errorForbidden": "Nie masz uprawnień do aktualizacji tej firmy.",
         "errorValidation": "Sprawdź pola i potwierdzenie, a następnie spróbuj ponownie.",
@@ -3941,7 +3946,10 @@
       "submit": "Utwórz artykuł",
       "placeholderTitle": "Tytuł artykułu",
       "placeholderSummary": "Opisz treść wiedzy i docelowych odbiorców…"
-    }
+    },
+    "errorTitle": "Nie udało się wczytać Knowledge Evolution Center.",
+    "timedOut": "Upłynął limit czasu. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie"
   },
   "governance": {
     "nav": {
@@ -9804,5 +9812,55 @@
         "bannerProgramKind": "Program"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Otwórz {name}",
+      "close": "Zamknij",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "titlePlatform": "Platform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Support {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
+      "unauthorizedAnalysis": "Analiza między klientami nie jest dostępna w tym obszarze roboczym."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Grupy docelowe",
+    "audiencesPendingPersistence": "Wybór odbiorców jest gotowy w UI. Zapis w bazie czeka na YES właściciela dla schematu."
   }
 }

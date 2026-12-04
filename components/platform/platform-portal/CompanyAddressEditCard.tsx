@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import {
+  canSaveCompanyAddressEdit,
+  listCompanyAddressSaveBlockers,
+  type CompanyAddressSaveBlocker,
+} from "@/lib/platform-portal/company-address-edit-form";
 import { COMPANY_ADDRESS_WRITE_CORE_LIVE } from "@/lib/platform-portal/customer-company-address-write";
 
 export type CompanyAddressEditLabels = {
@@ -9,10 +14,15 @@ export type CompanyAddressEditLabels = {
   cancel: string;
   reasonLabel: string;
   reasonPlaceholder: string;
+  reasonRequiredHint: string;
   ticketLabel: string;
   ticketPlaceholder: string;
   confirmLabel: string;
   confirmInvoiceLabel: string;
+  confirmRequiredHint: string;
+  confirmInvoiceRequiredHint: string;
+  nothingChangedHint: string;
+  saveBlockedTitle: string;
   copyCompanyToInvoice: string;
   displayName: string;
   companyPhone: string;
@@ -52,6 +62,26 @@ type Props = {
   onSaved: () => void;
 };
 
+function blockerMessage(
+  blocker: CompanyAddressSaveBlocker,
+  labels: CompanyAddressEditLabels,
+): string | null {
+  switch (blocker) {
+    case "reason":
+      return labels.reasonRequiredHint;
+    case "confirm":
+      return labels.confirmRequiredHint;
+    case "confirmInvoice":
+      return labels.confirmInvoiceRequiredHint;
+    case "nothingChanged":
+      return labels.nothingChangedHint;
+    case "busy":
+      return null;
+    default:
+      return null;
+  }
+}
+
 export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }: Props) {
   const [open, setOpen] = useState(false);
   const [displayName, setDisplayName] = useState(initial.displayName);
@@ -73,6 +103,41 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+  const [attemptedSave, setAttemptedSave] = useState(false);
+
+  const formValues = {
+    displayName,
+    website,
+    companyPhone,
+    street,
+    postalCode,
+    city,
+    country,
+    invoiceStreet,
+    invoicePostalCode,
+    invoiceCity,
+    invoiceCountry,
+    copyInvoice,
+    reason,
+    confirmed,
+    confirmInvoice,
+  };
+
+  const blockers = listCompanyAddressSaveBlockers({
+    initial,
+    values: formValues,
+    busy,
+  });
+
+  const canSave = canSaveCompanyAddressEdit({
+    initial,
+    values: formValues,
+    busy,
+  });
+
+  const visibleBlockers = blockers
+    .map((b) => blockerMessage(b, labels))
+    .filter((msg): msg is string => Boolean(msg));
 
   function reset() {
     setDisplayName(initial.displayName);
@@ -92,10 +157,12 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
     setConfirmed(false);
     setConfirmInvoice(false);
     setError(null);
+    setAttemptedSave(false);
   }
 
   async function save() {
-    if (busy) return;
+    setAttemptedSave(true);
+    if (busy || !canSave) return;
     setBusy(true);
     setError(null);
     setSuccess(null);
@@ -154,6 +221,18 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
     }
   }
 
+  const successBanner = success ? (
+    <p
+      className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+      role="status"
+    >
+      <span aria-hidden="true" className="text-sm leading-none">
+        ✓
+      </span>
+      <span>{success}</span>
+    </p>
+  ) : null;
+
   if (!COMPANY_ADDRESS_WRITE_CORE_LIVE) {
     return (
       <div className="mt-3 space-y-2">
@@ -167,11 +246,7 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
         <p className="text-xs leading-relaxed text-amber-800 dark:text-amber-200" role="status">
           {labels.coreGateLocked}
         </p>
-        {success ? (
-          <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300" role="status">
-            {success}
-          </p>
-        ) : null}
+        {successBanner}
       </div>
     );
   }
@@ -189,17 +264,14 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
         >
           {labels.editCompany}
         </button>
-        {success ? (
-          <p className="text-xs font-medium text-emerald-700 dark:text-emerald-300" role="status">
-            {success}
-          </p>
-        ) : null}
+        {successBanner}
       </div>
     );
   }
 
   const fieldClass =
     "mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950";
+  const reasonInvalid = attemptedSave && blockers.includes("reason");
 
   return (
     <div className="mt-3 space-y-4 rounded-xl border border-violet-200 bg-violet-50/40 p-3 dark:border-violet-800 dark:bg-violet-950/20">
@@ -297,13 +369,29 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
       </div>
 
       <label className="block text-sm">
-        <span className="font-medium text-slate-700 dark:text-slate-200">{labels.reasonLabel}</span>
+        <span className="font-medium text-slate-700 dark:text-slate-200">
+          {labels.reasonLabel}
+          <span className="text-rose-600" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        </span>
         <input
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder={labels.reasonPlaceholder}
-          className={fieldClass}
+          required
+          aria-required="true"
+          aria-invalid={reasonInvalid}
+          className={`${fieldClass}${reasonInvalid ? " border-rose-400 dark:border-rose-500" : ""}`}
         />
+        {reasonInvalid ? (
+          <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+            {labels.reasonRequiredHint}
+          </p>
+        ) : (
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{labels.reasonRequiredHint}</p>
+        )}
       </label>
       <label className="block text-sm">
         <span className="font-medium text-slate-700 dark:text-slate-200">{labels.ticketLabel}</span>
@@ -332,6 +420,19 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
         />
         <span>{labels.confirmInvoiceLabel}</span>
       </label>
+      {!canSave && visibleBlockers.length > 0 ? (
+        <div
+          className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+          role="status"
+        >
+          <p className="font-semibold">{labels.saveBlockedTitle}</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-4">
+            {visibleBlockers.map((msg) => (
+              <li key={msg}>{msg}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {error ? (
         <p className="text-sm text-rose-700 dark:text-rose-300" role="alert">
           {error}
@@ -340,9 +441,10 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          disabled={busy || !confirmed || !confirmInvoice || reason.trim().length < 3}
+          disabled={!canSave}
+          aria-disabled={!canSave}
           onClick={() => void save()}
-          className="inline-flex min-h-9 items-center justify-center rounded-lg bg-[#7C3AED] px-3 text-xs font-semibold text-white disabled:opacity-60"
+          className="inline-flex min-h-9 items-center justify-center rounded-lg bg-[#7C3AED] px-3 text-xs font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
         >
           {labels.saveChanges}
         </button>

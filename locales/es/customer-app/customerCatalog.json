@@ -81,6 +81,15 @@
     "kompisWebBenefit3": "Temas estándar incluidos con Buddy Web",
     "kompisBedriftBenefit1": "Conocimiento interno para el equipo de la empresa",
     "kompisBedriftBenefit2": "Flujos guiados para preguntas del día a día",
-    "kompisBedriftBenefit3": "Facilita encontrar los procedimientos de la empresa"
+    "kompisBedriftBenefit3": "Facilita encontrar los procedimientos de la empresa",
+    "integrationsBody": "Conecta Aipify a tus sistemas empresariales aprobados cuando la configuración esté disponible para tu organización.",
+    "securityBody": "La información de seguridad y confianza de los productos Aipify se publica en el Trust Center público.",
+    "faqIntro": "Buddy es la experiencia de ayuda principal de Aipify. Usa Buddy o el soporte cuando necesites orientación.",
+    "faqPurchaseQ": "¿Cómo elijo el paquete adecuado?",
+    "faqPurchaseA": "Abre la sección de paquetes en esta página, selecciona un plan publicado y continúa solo cuando la compra esté disponible para tu organización.",
+    "faqSupportQ": "¿Dónde puedo obtener ayuda?",
+    "faqSupportA": "Pregunta a Buddy en Aipify o contacta con soporte. Las respuestas siguen el conocimiento aprobado de tu organización.",
+    "askKompis": "Preguntar a Buddy",
+    "priceFrom": "Desde"
   }
 }

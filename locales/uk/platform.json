@@ -1060,12 +1060,17 @@
         "cancel": "Скасувати",
         "reasonLabel": "Внутрішнє обґрунтування",
         "reasonPlaceholder": "Чому потрібна ця зміна?",
+        "reasonRequiredHint": "Введіть внутрішнє обґрунтування щонайменше з 3 символів.",
         "ticketLabel": "Посилання на заявку (необов’язково)",
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Підтверджую, що це звичайне оновлення компанії коректне і буде перевірено.",
         "confirmInvoiceLabel": "Підтверджую, що зміна адреси для рахунків є навмисною і коректною.",
+        "confirmRequiredHint": "Підтвердіть звичайне оновлення даних компанії.",
+        "confirmInvoiceRequiredHint": "Підтвердіть зміну адреси рахунку.",
+        "nothingChangedHint": "Змініть принаймні одне поле компанії або рахунку перед збереженням.",
+        "saveBlockedTitle": "Збереження змін недоступне, доки:",
         "coreGateLocked": "Редагування адреси компанії та рахунку ще недоступне для цієї робочої області. Попросіть адміністратора платформи ввімкнути оновлення адреси, потім використайте Редагувати дані компанії. Юридична назва та номер організації залишаються заблокованими тут.",
-        "success": "Дані компанії оновлено.",
+        "success": "Дані компанії оновлено",
         "errorGeneric": "Не вдалося оновити дані компанії. Спробуйте ще раз.",
         "errorForbidden": "У вас немає дозволу оновлювати цю компанію.",
         "errorValidation": "Перевірте поля та підтвердження й спробуйте ще раз.",
@@ -3941,7 +3946,10 @@
       "submit": "Створити статтю",
       "placeholderTitle": "Назва статті",
       "placeholderSummary": "Опишіть зміст знань і цільову аудиторію…"
-    }
+    },
+    "errorTitle": "Не вдалося завантажити Knowledge Evolution Center.",
+    "timedOut": "Час очікування вичерпано. Спробуйте ще раз.",
+    "retry": "Спробувати знову"
   },
   "governance": {
     "nav": {
@@ -9804,5 +9812,55 @@
         "bannerProgramKind": "Програма"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Відкрити {name}",
+      "close": "Закрити",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "titlePlatform": "Platform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Support {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
+      "unauthorizedAnalysis": "Міжклієнтський аналіз недоступний у цьому робочому просторі."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Цільові аудиторії",
+    "audiencesPendingPersistence": "Вибір аудиторій готовий в UI. Збереження в базі очікує YES власника для схеми."
   }
 }

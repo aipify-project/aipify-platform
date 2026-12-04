@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import { formatDate } from "@/lib/i18n/format-date";
 import { useCallback, useEffect, useState } from "react";
 
@@ -40,26 +41,44 @@ export type CommerceInvoicesPanelLabels = {
   downloadPdf: string;
   stripeBound: string;
   stripeUnbound: string;
+  statusPaid: string;
+  statusOpen: string;
+  statusDraft: string;
+  statusVoid: string;
+  statusUncollectible: string;
+  statusUnknown: string;
 };
 
 type CommerceInvoicesPanelProps = {
   labels: CommerceInvoicesPanelLabels;
   locale: string;
+  /** When commerce has rows, parent can suppress a second empty enterprise panel. */
+  onInvoicePresenceChange?: (hasInvoices: boolean) => void;
 };
 
-function money(amount: number | null, currency: string | null, locale: string): string {
-  if (amount == null || !currency) return "—";
-  try {
-    return new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: currency.toUpperCase(),
-    }).format(amount);
-  } catch {
-    return `${amount} ${currency.toUpperCase()}`;
+function invoiceStatusLabel(status: string, labels: CommerceInvoicesPanelLabels): string {
+  switch (status.trim().toLowerCase()) {
+    case "paid":
+      return labels.statusPaid;
+    case "open":
+    case "unpaid":
+      return labels.statusOpen;
+    case "draft":
+      return labels.statusDraft;
+    case "void":
+      return labels.statusVoid;
+    case "uncollectible":
+      return labels.statusUncollectible;
+    default:
+      return labels.statusUnknown;
   }
 }
 
-export function CommerceInvoicesPanel({ labels, locale }: CommerceInvoicesPanelProps) {
+export function CommerceInvoicesPanel({
+  labels,
+  locale,
+  onInvoicePresenceChange,
+}: CommerceInvoicesPanelProps) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [payload, setPayload] = useState<CommerceInvoicesResponse | null>(null);
@@ -72,16 +91,21 @@ export function CommerceInvoicesPanel({ labels, locale }: CommerceInvoicesPanelP
       if (!res.ok) {
         setPayload(null);
         setLoadError(true);
+        onInvoicePresenceChange?.(false);
         return;
       }
-      setPayload((await res.json()) as CommerceInvoicesResponse);
+      const next = (await res.json()) as CommerceInvoicesResponse;
+      setPayload(next);
+      const rows = Array.isArray(next.invoices) ? next.invoices : [];
+      onInvoicePresenceChange?.(rows.length > 0);
     } catch {
       setPayload(null);
       setLoadError(true);
+      onInvoicePresenceChange?.(false);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [onInvoicePresenceChange]);
 
   useEffect(() => {
     void load();
@@ -122,7 +146,7 @@ export function CommerceInvoicesPanel({ labels, locale }: CommerceInvoicesPanelP
         <p className="text-xs font-semibold uppercase tracking-wide text-[var(--app-text-muted)]">
           {labels.nextRenewal}
         </p>
-        <p className="mt-2 text-2xl font-semibold text-[var(--app-text)]">
+        <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
           {nextBilling ?? labels.noRenewal}
         </p>
         <p className="mt-2 text-sm text-[var(--app-text-muted)]">
@@ -133,47 +157,61 @@ export function CommerceInvoicesPanel({ labels, locale }: CommerceInvoicesPanelP
       {invoices.length === 0 ? (
         <p className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-5 text-sm text-[var(--app-text-muted)]">
           {labels.empty}
-          {payload.blocker ? ` (${payload.blocker})` : ""}
         </p>
       ) : (
-        <ul className="grid gap-3">
-          {invoices.map((invoice) => (
-            <li
-              key={invoice.id}
-              className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-5 shadow-sm"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0 space-y-1">
-                  <p className="text-base font-semibold text-[var(--app-text)]">
-                    {invoice.number ?? invoice.id}
-                  </p>
-                  <p className="text-2xl font-semibold tracking-tight text-[var(--app-text)]">
-                    {money(invoice.amount, invoice.currency, locale)}
-                  </p>
-                  <p className="text-sm text-[var(--app-text-muted)]">
-                    {labels.issued}:{" "}
-                    {invoice.issuedAt ? formatDate(invoice.issuedAt, locale) : "—"}
-                  </p>
-                  <p className="text-sm text-[var(--app-text-muted)]">
-                    {labels.status}: {invoice.status}
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {invoice.pdfUrl ? (
-                    <a
-                      href={invoice.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center rounded-xl bg-[var(--app-primary)] px-4 py-2.5 text-sm font-semibold text-white"
-                    >
-                      {invoice.documentKind === "hosted" ? labels.openInvoice : labels.downloadPdf}
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto rounded-2xl border border-[var(--app-border)]">
+          <table className="min-w-full border-collapse text-sm">
+            <thead>
+              <tr className="h-10 border-b border-[var(--app-border)] bg-[var(--app-soft-surface)] text-left text-xs font-semibold uppercase tracking-wide text-[var(--app-text-muted)]">
+                <th className="px-4 py-2 font-semibold">{labels.title}</th>
+                <th className="px-4 py-2 font-semibold">{labels.issued}</th>
+                <th className="px-4 py-2 text-right font-semibold">{labels.amount}</th>
+                <th className="px-4 py-2 font-semibold">{labels.status}</th>
+                <th className="px-4 py-2 font-semibold">
+                  <span className="sr-only">{labels.openInvoice}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {invoices.map((invoice) => {
+                const amount = formatAppMoney(invoice.amount, invoice.currency, locale);
+                return (
+                  <tr
+                    key={invoice.id}
+                    className="h-14 border-b border-[var(--app-border)] last:border-b-0"
+                  >
+                    <td className="px-4 py-3 font-medium text-[var(--app-text)]">
+                      {invoice.number ?? invoice.id}
+                    </td>
+                    <td className="px-4 py-3 text-[var(--app-text-muted)]">
+                      {invoice.issuedAt ? formatDate(invoice.issuedAt, locale) : "—"}
+                    </td>
+                    <td className="px-4 py-3 text-right tabular-nums font-semibold text-[var(--app-text)]">
+                      {amount ?? "—"}
+                    </td>
+                    <td className="px-4 py-3 text-[var(--app-text)]">
+                      {invoiceStatusLabel(invoice.status, labels)}
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      {invoice.pdfUrl ? (
+                        <a
+                          href={invoice.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center rounded-xl bg-[var(--app-primary)] px-3.5 py-2 text-sm font-semibold text-white"
+                        >
+                          {invoice.documentKind === "hosted"
+                            ? labels.openInvoice
+                            : labels.downloadPdf}
+                        </a>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

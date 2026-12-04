@@ -604,12 +604,17 @@
         "cancel": "Cancelar",
         "reasonLabel": "Motivo interno",
         "reasonPlaceholder": "¿Por qué se necesita este cambio?",
+        "reasonRequiredHint": "Escriba un motivo interno de al menos 3 caracteres.",
         "ticketLabel": "Referencia de ticket (opcional)",
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Confirmo que esta actualización ordinaria de la empresa es correcta y quedará auditada.",
         "confirmInvoiceLabel": "Confirmo que el cambio de dirección de facturación es intencional y correcto.",
+        "confirmRequiredHint": "Confirme la actualización ordinaria de la empresa.",
+        "confirmInvoiceRequiredHint": "Confirme el cambio de la dirección de factura.",
+        "nothingChangedHint": "Cambie al menos un campo de empresa o factura antes de guardar.",
+        "saveBlockedTitle": "Guardar cambios no está disponible hasta:",
         "coreGateLocked": "Requiere activación de Core: la escritura de direcciones de empresa y facturación está preparada pero no habilitada hasta aplicar el candidato SQL aprobado.",
-        "success": "Los datos de la empresa se actualizaron.",
+        "success": "Los datos de la empresa están actualizados",
         "errorGeneric": "No se pudieron actualizar los datos de la empresa. Inténtalo de nuevo.",
         "errorForbidden": "No tienes permiso para actualizar esta empresa.",
         "errorValidation": "Revisa los campos y la confirmación e inténtalo de nuevo.",
@@ -3252,5 +3257,66 @@
         "bannerProgramKind": "Programa"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Abrir {name}",
+      "close": "Cerrar",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "titlePlatform": "Platform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Soporte {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
+      "unauthorizedAnalysis": "El análisis entre clientes no está disponible en este espacio de trabajo."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Audiencias objetivo",
+    "audiencesPendingPersistence": "La selección de audiencias está lista en la UI. La persistencia en base de datos espera YES del propietario."
+  },
+  "knowledgeEvolutionCenter": {
+    "title": "Knowledge Evolution Center",
+    "subtitle": "",
+    "loading": "Preparing Knowledge Evolution Center…",
+    "back": "Back",
+    "principle": "",
+    "emptyState": "",
+    "errorTitle": "No se pudo cargar Knowledge Evolution Center.",
+    "timedOut": "La solicitud agotó el tiempo de espera. Inténtelo de nuevo.",
+    "retry": "Reintentar"
   }
 }

@@ -1,0 +1,109 @@
+# YES STAGING APPLY A→C→D — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=true (Staging YES scope)
+SQL applied=true (Staging only)
+PRODUCTION=NO
+Persistence flag=false (unchanged)
+Model=gpt-4.1-mini
+Five shells retained
+Website Kompis unchanged
+Demodata seed=disabled (no-op)
+Paid API=none
+Knowledge Evolution & Video=NOT STARTED
+
+## Target
+`auedugihkduoaikfusqe` (`aipify-core-staging`)
+
+## Preflight
+| Check | Result |
+|---|---|
+| A SHA256 | `8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813` PASS |
+| C SHA256 | `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10` PASS |
+| Project identity | PASS |
+| Deps (`is_platform_admin`, `platform_admins`, pgcrypto) | PASS |
+| `is_platform_admin()` null/unauthorized → false | PASS (boundary_ok) |
+| Original Phase 278 installed | NO (forbidden; skipped) |
+| Ordinary migration queue promotion | NO |
+
+## SQL execution ledger
+| Step | File | SHA256 | Mode | Result |
+|---|---|---|---|---|
+| A/B | `supabase/migrations/candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql` | `8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813` | BEGIN/COMMIT explicit apply | APPLIED |
+| C | `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql` | `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10` | BEGIN/COMMIT explicit apply | APPLIED |
+| Reload | `NOTIFY pgrst, 'reload schema'` | n/a | best-effort | issued |
+
+After A: KEC tables + center present; article_count=0  
+After C: audiences/program_scope columns + internal filter + classification queue present; article_count=0 before probes
+
+## Probes 1–14
+| # | Result |
+|---|---|
+| 1 anon filter denied | PASS |
+| 2 authenticated filter denied | PASS |
+| 3 helpers denied; admin center+queue OK | PASS |
+| 4 service_role empty audiences denied_empty | PASS |
+| 5 publish draft without approve rejected | PASS |
+| 6 merchant without program_scope rejected | PASS |
+| 7 clear program_scope rejected | PASS |
+| 8 published security change → review_required | PASS |
+| 9 no-op update stays published | PASS |
+| 10 create without locales rejected | PASS |
+| 11 malformed locale rejected; zh-Hans OK | PASS |
+| 12 empty honesty (0 / not 68.5) | PASS |
+| 13 seed inserts 0 rows | PASS |
+| 14 counts: only SYNTH fixtures | PASS |
+
+**14/14 PASS**
+
+## Negative security tests
+| ID | Result |
+|---|---|
+| N1 workflow_status publish bypass blocked | PASS |
+| N2 security metadata change forces re-approval | PASS |
+| N3 retrieval isolation (kompis_retrieval vs faq_display; app audiences empty) | PASS |
+
+**3/3 PASS**
+
+## Counts
+| | articles | localizations | non-synth |
+|---|---|---|---|
+| Before apply/probes | 0 | 0 | 0 |
+| After probes | 5 | 6 | 0 |
+
+All 5 articles titled `SYNTH %` (synthetic fixtures only).
+
+## Persistence evidence (Staging)
+- Audiences / visibility / product_refs / panel_refs / program_scope / audience_classification_status stored on rows
+- Locales persisted via `knowledge_evolution_localizations` (e.g. en/no on draft fixture)
+- Locale format check active (BCP 47): `locale ~* '^[a-z]{2,3}(-[a-z]{4})?...'`
+- Classification: created fixtures with audiences → `classified`
+- Reload: PostgREST schema reload notified after C
+- App flag `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED` remains **false** (KEC DB ready; live ask corpus unchanged)
+
+## Effective grants (post-apply)
+| Function | anon | authenticated | service_role |
+|---|---|---|---|
+| `_platform_kompis_filter_knowledge_internal` | deny | deny | **allow** |
+| `_kel278_build_article_row` + helpers + seed stub | deny | deny | deny |
+| `get_knowledge_evolution_center` | deny | allow | deny* |
+| `record_knowledge_evolution_action` | deny | allow | deny* |
+| `list_knowledge_evolution_audience_classification_queue` | deny | allow | deny* |
+
+\*Callable as function owner / postgres; client path is authenticated + `is_platform_admin()`.
+
+## PR #765 / merge / deployment
+- URL: https://github.com/aipify-project/aipify-platform/pull/765
+- State: OPEN · mergeable=MERGEABLE
+- Branch HEAD at apply docs push: see latest commit
+- Vercel checks at RESULT time: Preview Comments SUCCESS; deployment status contexts were PENDING — ordinary code LIVE merge/deploy when release gates green
+- This YES does **not** merge/deploy Production SQL
+
+## Exact Production YES PACK
+Ready: `docs/platform/AIPIFY_KOMPIS_PRODUCTION_PHASE278_HARDENING_AND_V3_FINAL_YES_PACK.text`
+
+Order: same A SHA then C SHA on `qbcqoixhrvhnuwphefvw` (overlay hardening + V3). Not executed.
+
+COMPLETE=true
+STOP.

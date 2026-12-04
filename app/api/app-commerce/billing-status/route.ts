@@ -48,6 +48,7 @@ export async function GET() {
       const known = await readKnownStripeBillingRefsForOrganization({
         supabase: admin,
         organizationId: tenant.organizationId,
+        customerId: tenant.customerId ?? tenant.organizationId,
       });
       subscriptions = await listStripeSubscriptionBillingForCustomer({
         stripeCustomerId,

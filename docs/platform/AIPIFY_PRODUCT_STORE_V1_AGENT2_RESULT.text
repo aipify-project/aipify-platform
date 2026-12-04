@@ -1,0 +1,78 @@
+AIPIFY_PRODUCT_STORE_V1-Agent2 RESULT
+Agent 2 | 2026-12-04 | helpers=0 | COMPLETE=false
+
+────────────────────────────────────────
+STATUS
+────────────────────────────────────────
+CODE_LIVE: YES (#762 / 9751ece6064fd839d251b3bd90cef9292267d567)
+VISUAL_QA: BLOCKED (authenticated browser not available this session)
+AUTH_UI_E2E / purchase E2E: BLOCKED (no Stripe / Production writes)
+COMPLETE: false
+
+RELEASE:
+PR: https://github.com/aipify-project/aipify-platform/pull/762
+Merge: 9751ece6064fd839d251b3bd90cef9292267d567
+HEAD before merge: 3d4ab366a29f6a61cfc0daba1739873beee846b5
+Preview READY: aipify-platform dpl_DNZdgXQCiTdFELFa3FEhdP16U6Mj · aipify-platform-iz5z dpl_FaJhiDNN6ZcRxZgFfVetjcEAhvCP
+Production SUCCESS (GitHub deployments 8290914191 / 8290926835) on merge SHA
+
+────────────────────────────────────────
+ALREADY DELIVERED BY CODEX (#761 / aa85afe2a)
+────────────────────────────────────────
+- Global icon system (125 semantic IDs) — retained, not rebuilt
+- Product Store V1 shells: CustomerProductCatalog, AppProductStoreCard,
+  ProductStoreDetails, ProductStorePlans, ProductStoreMedia
+- Core catalog / commerce bridges and i18n baseline
+
+────────────────────────────────────────
+CORRECTED THIS JOB (owner feedback)
+────────────────────────────────────────
+1. Too many tabs → single professional sales page (no AppSectionTabs panels)
+2. Uniform 16:9 heroes for Sales Partner + Design Pack (new /brand/* visuals)
+3. Card media uses object-cover + larger icon fallback (less empty space)
+4. Consistent price row: lowest published price; multi-plan shows “From …”
+5. Starter price join: offer_id token match when variant_key missing on commerce offers
+6. Hide raw technical quota units (active_sellers → localized “sellers”; snake_case suppressed)
+7. Overview/features no longer duplicated across tabs
+8. FAQ/help uses Buddy/Kompis-first copy + Trust/Integrations compact sections
+9. Prices still from Core/commerce only — no new hard-coded prices
+
+────────────────────────────────────────
+KEY FILES
+────────────────────────────────────────
+- components/app/catalog/ProductStoreDetails.tsx
+- components/app/catalog/AppProductStoreCard.tsx
+- components/app/catalog/ProductStoreMedia.tsx
+- components/app/catalog/ProductStoreScrollTarget.tsx
+- lib/app-portal/customer-catalog/approved-presentation.ts
+- lib/app-portal/customer-catalog/match-offer-variant.ts
+- lib/app-portal/customer-catalog/brand-assets.ts
+- lib/product-catalog/quota-labels.ts
+- public/brand/sales-partner-product-visual.png
+- public/brand/design-pack-product-visual.png
+- locales/*/customer-app/customerCatalog.json
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+npx tsx --test \
+  lib/app-portal/customer-catalog/product-store-v1.test.ts \
+  lib/product-catalog/quota-labels.test.ts \
+  lib/app-portal/customer-catalog/store-card-v24.test.ts
+→ 8 pass
+
+────────────────────────────────────────
+OWNER CLICK PATH (authenticated Preview/LIVE)
+────────────────────────────────────────
+1) /app/explore — four equal hero cards
+2) Open Sales Partner → single sales page, Starter shows published price if Core offer published
+3) Open Design Pack → full hero (not empty icon tile)
+4) Confirm no tab strip; scroll #plans; FAQ asks Buddy/Kompis
+5) Confirm no raw `active_sellers` in package quota text
+
+────────────────────────────────────────
+BLOCKERS
+────────────────────────────────────────
+- Authenticated visual QA
+- Stripe / purchase E2E (requires separate YES)
+- Product Center media may still override local heroes when Core publishes images

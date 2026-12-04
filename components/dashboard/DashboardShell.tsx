@@ -164,6 +164,8 @@ type DashboardShellProps = {
   };
   /** Platform Admin global live status bar (topbar slot). */
   trafficStatusLabels?: PlatformTrafficStatusLabels;
+  /** Shared Platform Kompis / Buddy shell assistant entry (topbar). */
+  companionButton?: React.ReactNode;
   onMenuClick?: () => void;
   children: React.ReactNode;
 };
@@ -207,6 +209,7 @@ export default function DashboardShell({
   customerSupportLink,
   supportContactLink,
   trafficStatusLabels,
+  companionButton,
   children,
 }: DashboardShellProps) {
   if (commandBar) {
@@ -252,6 +255,7 @@ export default function DashboardShell({
           customerSupportLink={customerSupportLink}
           supportContactLink={supportContactLink}
           trafficStatusLabels={trafficStatusLabels}
+          companionButton={companionButton}
           shellUiLabels={shellUiLabels}
           organizationSwitcherLabels={organizationSwitcherLabels}
           productContext={productContext}
@@ -299,6 +303,7 @@ export default function DashboardShell({
       customerSupportLink={customerSupportLink}
       supportContactLink={supportContactLink}
       trafficStatusLabels={trafficStatusLabels}
+      companionButton={companionButton}
       shellUiLabels={shellUiLabels}
       organizationSwitcherLabels={organizationSwitcherLabels}
       productContext={productContext}
@@ -350,6 +355,7 @@ function DashboardShellFrame({
   customerSupportLink,
   supportContactLink,
   trafficStatusLabels,
+  companionButton,
   commandBarLabels,
   children,
 }: DashboardShellFrameProps) {
@@ -758,6 +764,7 @@ function DashboardShellFrame({
               <TopbarShareFeedbackButton labels={voiceOfCustomerLabels} />
             ) : undefined
           }
+          companionButton={companionButton}
           statusSlot={
             shellVariant === "platform" && trafficStatusLabels ? (
               <PlatformGlobalLiveStatusBar

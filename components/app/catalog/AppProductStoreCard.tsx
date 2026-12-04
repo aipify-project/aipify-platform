@@ -31,11 +31,15 @@ export function AppProductStoreCard({
   product, title, description, benefits, labels, locale, interval, detailsHref, pricingHref,
 }: Props) {
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
-  const priceOptions = product.prices.filter((price) => price.interval === (interval ?? "month"));
-  const displayedPrice = priceOptions.length === 1
-    ? priceOptions[0]
-    : product.prices.length === 1 ? product.prices[0] : null;
-  const priceText = displayedPrice ? formatCatalogPrice(displayedPrice.amount, displayedPrice.currency, locale) : null;
+  const preferredInterval = interval ?? "month";
+  const priceOptions = product.prices.filter((price) => price.interval === preferredInterval);
+  const pool = priceOptions.length > 0 ? priceOptions : product.prices;
+  const sorted = [...pool].sort((a, b) => a.amount - b.amount);
+  const displayedPrice = sorted[0] ?? null;
+  const multiPrice = sorted.length > 1;
+  const priceText = displayedPrice
+    ? formatCatalogPrice(displayedPrice.amount, displayedPrice.currency, locale)
+    : null;
   const lifetime = product.state === "active" && product.lifetime;
   const showPlans = product.prices.length > 1 || Boolean(product.plans?.length);
 
@@ -73,7 +77,9 @@ export function AppProductStoreCard({
           {lifetime ? <p className="text-sm font-medium">{labels.stateLifetime}</p> :
             displayedPrice && priceText ? (
               <div className="break-words">
-                <p className="text-lg font-semibold tabular-nums">{priceText}</p>
+                <p className="text-lg font-semibold tabular-nums">
+                  {multiPrice ? `${labels.priceFrom} ${priceText}` : priceText}
+                </p>
                 <p className="text-xs text-[var(--app-text-muted)]">
                   {catalogIntervalLabel(displayedPrice.interval, labels)}
                   {displayedPrice.tax === "exclusive" ? ` · ${labels.taxExclusive}` : displayedPrice.tax === "inclusive" ? ` · ${labels.taxInclusive}` : ""}

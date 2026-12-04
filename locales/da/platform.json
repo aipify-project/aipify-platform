@@ -867,12 +867,17 @@
         "cancel": "Annuller",
         "reasonLabel": "Intern begrundelse",
         "reasonPlaceholder": "Hvorfor er denne ændring nødvendig?",
+        "reasonRequiredHint": "Angiv en intern begrundelse med mindst 3 tegn.",
         "ticketLabel": "Supportsagsreference (valgfrit)",
         "ticketPlaceholder": "SUP-…",
         "confirmLabel": "Jeg bekræfter, at denne almindelige firmaopdatering er korrekt og revideres.",
         "confirmInvoiceLabel": "Jeg bekræfter, at ændringen af faktureringsadresse er tilsigtet og korrekt.",
+        "confirmRequiredHint": "Bekræft den ordinære firmaopdatering.",
+        "confirmInvoiceRequiredHint": "Bekræft ændringen af fakturaadresse.",
+        "nothingChangedHint": "Ændr mindst ét firma- eller fakturafelt, før du gemmer.",
+        "saveBlockedTitle": "Gem ændringer er utilgængelig indtil:",
         "coreGateLocked": "Redigering af firma- og faktureringsadresse er ikke tilgængelig for dette arbejdsområde endnu. Bed en platformadministrator om at aktivere adresseopdateringer, og brug derefter Rediger firmadetaljer. Juridisk navn og organisationsnummer forbliver låst her.",
-        "success": "Firmaoplysninger blev opdateret.",
+        "success": "Firmaoplysninger er opdateret",
         "errorGeneric": "Firmaoplysninger kunne ikke opdateres. Prøv igen.",
         "errorForbidden": "Du har ikke tilladelse til at opdatere dette firma.",
         "errorValidation": "Kontroller felterne og bekræftelsen, og prøv igen.",
@@ -5412,7 +5417,10 @@
       "submit": "Opret artikel",
       "placeholderTitle": "Artikeltitel",
       "placeholderSummary": "Beskriv vidensindholdet og målgruppen…"
-    }
+    },
+    "errorTitle": "Knowledge Evolution Center kunne ikke indlæses.",
+    "timedOut": "Anmodningen tog for lang tid. Prøv igen.",
+    "retry": "Prøv igen"
   },
   "governance": {
     "nav": {
@@ -9304,5 +9312,55 @@
         "bannerProgramKind": "Program"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Åbn {name}",
+      "close": "Luk",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "titlePlatform": "Platform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Support {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
+      "unauthorizedAnalysis": "Analyse på tværs af kunder er ikke tilgængelig i dette arbejdsområde."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Målgrupper",
+    "audiencesPendingPersistence": "Målgruppevalg er klar i UI. Databasepersistens afventer ejer-YES for additivt skema."
   }
 }

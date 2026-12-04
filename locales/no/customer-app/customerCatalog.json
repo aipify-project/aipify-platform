@@ -81,6 +81,15 @@
     "kompisWebBenefit3": "Standardtemaer inkludert med Kompis Web",
     "kompisBedriftBenefit1": "Intern kunnskap for teamet i bedriften",
     "kompisBedriftBenefit2": "Veiledede arbeidsflyter for hverdagsspørsmål",
-    "kompisBedriftBenefit3": "Gjør bedriftens prosedyrer enkle å finne"
+    "kompisBedriftBenefit3": "Gjør bedriftens prosedyrer enkle å finne",
+    "integrationsBody": "Koble Aipify til godkjente virksomhetssystemer når oppsett er tilgjengelig for organisasjonen din.",
+    "securityBody": "Sikkerhets- og tillitsinformasjon for Aipify-produkter er publisert i det offentlige Trust Center.",
+    "faqIntro": "Kompis er Aipifys primære hjelpeopplevelse. Bruk Kompis eller support når du trenger veiledning.",
+    "faqPurchaseQ": "Hvordan velger jeg riktig pakke?",
+    "faqPurchaseA": "Åpne pakkedelen på denne siden, velg en publisert plan, og fortsett bare når kjøp er tilgjengelig for organisasjonen din.",
+    "faqSupportQ": "Hvor får jeg hjelp?",
+    "faqSupportA": "Spør Kompis i Aipify, eller kontakt support. Svar følger organisasjonens godkjente kunnskap.",
+    "askKompis": "Spør Kompis",
+    "priceFrom": "Fra"
   }
 }
