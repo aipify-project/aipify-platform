@@ -1,0 +1,118 @@
+AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_PRODUCTION_APPLY_RESULT
+======================================================================
+Agent 3 · YES_APPLY_PRODUCTION_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+UTC: 2026-12-04T21:20:00Z
+COMPLETE=true on Production · rollback NOT executed
+
+Feature owner: PLATFORM ADMIN (support Core RPCs) + CUSTOMER APP (portal reply)
+Cost Control V2: respected · no VOC SQL · no Presence reinstall · no email/push ·
+  no Stripe · no synthetic Production fixtures · no Staging retest · no unnecessary builds
+
+======================================================================
+APPROVED INPUTS (sealed)
+======================================================================
+token=YES_APPLY_PRODUCTION_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+env=production:qbcqoixhrvhnuwphefvw
+staging=PASS_E01_E15
+approved_docs_commit=2355a19b618bc8b75e33d21d46a290e8ad48a4a3
+path=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+SHA256=7127f06d674b8cd4d057f4bc12d8f537c2569f58ada10abd1d471a19d643aea4
+companion_rollback=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+rollback_SHA256=5d291f84996fc74d0a61d2f6b11b3b47adf86f4eca11ebed6558e4ce4b02633e
+hash_verify=PASS
+
+======================================================================
+ROLLBACK CAPTURE (required · not executed)
+======================================================================
+Captured Production pg_get_functiondef + ACL for BOTH RPCs before apply:
+  docs/platform/sql-candidates/production_support_customer_reply_author_auth_uid_preapply_capture_v1.sql
+  capture_SHA256=f21c1a912b6ddc1864888c3901a7763745f62b2fc66393c6b9ba68f5851ef54a
+
+Pre-apply markers:
+  reply_has_v_auth_uid=false
+  reply_plat_uses_auth=false
+  create_seeds_opening=false
+  fk_auth_users=auth.users
+
+Pre-apply ACL (both RPCs):
+  EXECUTE: authenticated · postgres · service_role
+  anon/PUBLIC: none
+
+======================================================================
+APPLY
+======================================================================
+Method: Supabase Management API · single transaction BEGIN…COMMIT
+Objects replaced in one TX:
+  public.reply_app_portal_support_request(uuid, text, text)
+  public.create_app_portal_support_request(text, text, text, text, text)
++ revoke public/anon · grant EXECUTE authenticated (as sealed SQL)
+
+Preserved:
+  authorization (_apsr271_access_context / _apsr271_can_reply_request)
+  idempotency (app_portal_support_reply_idempotency)
+  tenant isolation
+  notification protections (_psv5_notify_platform_operators_customer_reply fail-closed)
+  FK platform_support_ticket_messages.author_user_id → auth.users
+
+Identity contract now live on Production:
+  APP message author_user_id     = public.users.id
+  Platform mirror author_user_id = auth.uid() (auth.users.id)
+
+======================================================================
+BOUNDED PRODUCTION POSTFLIGHT (PASS)
+======================================================================
+reply_has_v_auth_uid=true
+reply_plat_uses_auth=true
+reply_keeps_users_id_app=true
+create_seeds_opening=true
+create_seeds_plat=true
+fk_auth_users=auth.users
+anon_exec_reply=false
+anon_exec_create=false
+table_grants_msgs=[] (no anon/authenticated table grants creep)
+helpers_still: access_ctx · can_reply · idem_table · notify_fn = true
+post-apply ACL unchanged: authenticated · postgres · service_role EXECUTE
+
+Ticket 4C60A877 preserved (no mutation by apply):
+  id=4c60a877-f94d-45da-928e-9fdeda6175d4
+  status=waiting_for_customer
+  created_by(users.id)=0f1ea9dd-09c4-48af-b890-834fa87c6e06
+  auth_user_id=0644bb1a-155a-4668-bef2-0046257fbe2e
+  ids_differ=true  ← FK bug class that this seal fixes
+  description retained (len=10)
+  app_msgs=1 (existing Platform outbound support reply)
+  plat_msgs=1 (same outbound preserved)
+  Conversation history intact · no synthetic fixtures created
+
+Owner action remaining (out of Agent scope this cycle):
+  Actual Production conversation E2E on ticket 4C60A877 by owner
+  (customer reply must no longer FK-fail)
+
+======================================================================
+OUT OF SCOPE (honored)
+======================================================================
+No rollback execution (requires separate YES)
+No VOC SQL
+No Presence reinstall
+No actual email/push
+No Stripe
+No synthetic Production customer fixtures
+No repeated Staging tests
+No unnecessary builds
+
+======================================================================
+LINKS
+======================================================================
+Approved docs commit:
+  https://github.com/aipify-project/aipify-platform/commit/2355a19b618bc8b75e33d21d46a290e8ad48a4a3
+SQL candidate:
+  https://github.com/aipify-project/aipify-platform/blob/2355a19b618bc8b75e33d21d46a290e8ad48a4a3/docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+Companion rollback (not executed):
+  https://github.com/aipify-project/aipify-platform/blob/2355a19b618bc8b75e33d21d46a290e8ad48a4a3/docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+Staging gate RESULT:
+  https://github.com/aipify-project/aipify-platform/blob/2355a19b618bc8b75e33d21d46a290e8ad48a4a3/docs/platform/AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_STAGING_APPLY_RESULT.text
+Production YES PACK:
+  https://github.com/aipify-project/aipify-platform/blob/2355a19b618bc8b75e33d21d46a290e8ad48a4a3/docs/platform/AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_PRODUCTION_YES_PACK.text
+
+STOP.
+END.
