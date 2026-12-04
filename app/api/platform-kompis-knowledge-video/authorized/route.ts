@@ -8,6 +8,7 @@ import {
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const WORKSPACES: readonly PlatformKompisWorkspace[] = [
   "app",
@@ -17,9 +18,9 @@ const WORKSPACES: readonly PlatformKompisWorkspace[] = [
 ];
 
 /**
- * Authorized consumer read contract (APP / Growth Partner / internal).
- * Workspace is resolved server-side — never trust client workspace for SQL auth.
- * Merchant sales partner is intentionally excluded.
+ * Authorized consumer read — FAQ V3 pattern.
+ * resolvePlatformKompisAskAccess derives scope; service_role calls internal filter.
+ * Raw client product/panel/workspace never grant access.
  */
 export async function GET(request: NextRequest) {
   try {
@@ -61,35 +62,10 @@ export async function GET(request: NextRequest) {
     }
 
     const locale = request.nextUrl.searchParams.get("locale") ?? "en";
-    const productRefs = (request.nextUrl.searchParams.get("product_refs") ?? "")
-      .split(",")
-      .map((part) => part.trim())
-      .filter(Boolean);
-    const panelRefs = (request.nextUrl.searchParams.get("panel_refs") ?? "")
-      .split(",")
-      .map((part) => part.trim())
-      .filter(Boolean);
-
-    // V3 SQL derives audience/org from Core memberships; requested workspace is advisory only.
-    const { data, error } = await supabase.rpc("list_kompis_knowledge_videos_authorized", {
-      p_locale: locale,
-      p_product_refs: productRefs.length > 0 ? productRefs : null,
-      p_panel_refs: panelRefs.length > 0 ? panelRefs : null,
-      p_requested_workspace: access.workspace,
-    });
-    if (error) {
-      const message = error.message ?? "";
-      if (/merchant_excluded/i.test(message)) {
-        return NextResponse.json(
-          { ok: false, error: "merchant_excluded", recommendations: [] },
-          { status: 403 },
-        );
-      }
-      return NextResponse.json(
-        { ok: false, error: message, recommendations: [] },
-        { status: 400 },
-      );
-    }
+    // Client product/panel query params are ignored for authorization.
+    // Server-derived allowlists only (empty = fail closed on targeted videos).
+    const serverProductRefs: string[] = [];
+    const serverPanelRefs: string[] = [];
 
     const scope = buildPlatformKompisScope({
       workspace: access.workspace,
@@ -98,10 +74,42 @@ export async function GET(request: NextRequest) {
       programScopeId: access.programScopeId,
       isPlatformOperator: access.isPlatformOperator,
     });
-    const videos = parseKompisKnowledgeVideoList(data);
+    if (scope.audiences.length === 0) {
+      return NextResponse.json(
+        { ok: false, error: "forbidden", recommendations: [] },
+        { status: 403 },
+      );
+    }
+
+    const service = createServiceRoleClient();
+    const { data, error } = await service.rpc("_kompis_knowledge_video_filter_internal", {
+      p_request_audiences: [...scope.audiences],
+      p_workspace: access.workspace,
+      p_program_scope: access.programScopeId,
+      p_allowed_product_refs: serverProductRefs,
+      p_allowed_panel_refs: serverPanelRefs,
+      p_locale: locale,
+      p_video_id: null,
+    });
+    if (error) {
+      return NextResponse.json(
+        { ok: false, error: error.message, recommendations: [] },
+        { status: 400 },
+      );
+    }
+
+    const payload = (data ?? {}) as { items?: unknown; denied_merchant_excluded?: boolean };
+    if (payload.denied_merchant_excluded) {
+      return NextResponse.json(
+        { ok: false, error: "merchant_excluded", recommendations: [] },
+        { status: 403 },
+      );
+    }
+
+    const videos = parseKompisKnowledgeVideoList(payload.items);
     const recommendations = buildKompisKnowledgeVideoRecommendations(videos, scope, {
-      allowedProductRefs: productRefs,
-      allowedPanelRefs: panelRefs,
+      allowedProductRefs: serverProductRefs,
+      allowedPanelRefs: serverPanelRefs,
     });
 
     return NextResponse.json({

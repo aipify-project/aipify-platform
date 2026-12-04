@@ -52,4 +52,7 @@ Covers: forged product/panel narrowing, dual membership / workspace switch, susp
 - UI rebuild (out of scope)
 - Paid API / external publication
 
-STATUS: AWAITING OWNER STAGING YES — not executed. No SQL apply in this delivery.
+STATUS: **NOT APPROVED** — superseded by V3.1 final
+`docs/platform/AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_FINAL_STAGING_YES_PACK.text`
+(V3.1 SHA256 `d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881`).
+Do not apply this V3 pack.

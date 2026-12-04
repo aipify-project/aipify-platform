@@ -151,22 +151,22 @@ assert.equal(recommendations[0]?.canonicalOpen.kind, "youtube");
 const sql = readFileSync(
   join(
     process.cwd(),
-    "docs/platform/sql-candidates/20261204223000_kompis_knowledge_video_admin_v3_final.sql",
+    "docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql",
   ),
   "utf8",
 );
 assert.match(sql, /list_kompis_knowledge_videos_admin/);
-assert.match(sql, /list_kompis_knowledge_videos_authorized/);
+assert.match(sql, /_kompis_knowledge_video_filter_internal/);
 assert.match(sql, /record_kompis_knowledge_video_action/);
-assert.match(sql, /get_kompis_knowledge_video/);
 assert.match(sql, /empty_audiences/);
 assert.match(sql, /public_approval_required/);
-assert.match(sql, /_kompis_knowledge_video_resolve_caller/);
-assert.match(sql, /merchant_excluded/);
+assert.match(sql, /merchant_excluded|denied_merchant_excluded/);
 assert.match(sql, /approve_public/);
 assert.match(sql, /_kompis_knowledge_video_locale_format_ok/);
+assert.match(sql, /_kel278_require_platform_admin/);
+assert.match(sql, /grant execute on function public\._kompis_knowledge_video_filter_internal[\s\S]*to service_role/);
 assert.doesNotMatch(sql, /array\['en', 'no', 'sv', 'da', 'pl', 'uk', 'es'\]/);
-assert.doesNotMatch(sql, /create or replace function public\.list_kompis_knowledge_videos_authorized\(\s*p_workspace/i);
+assert.doesNotMatch(sql, /grant execute on function public\.list_kompis_knowledge_videos_authorized/i);
 assert.doesNotMatch(sql, /values\s*\(\s*'Install/i);
 assert.doesNotMatch(sql, /unonight/i);
 
