@@ -268,6 +268,31 @@ $$;
 revoke all on function public.record_kompis_knowledge_video_action(jsonb) from public, anon;
 grant execute on function public.record_kompis_knowledge_video_action(jsonb) to authenticated;
 
+create or replace function public.get_kompis_knowledge_video(p_video_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_row public.kompis_knowledge_videos%rowtype;
+begin
+  if auth.uid() is null then
+    raise exception 'unauthorized';
+  end if;
+  select * into v_row from public.kompis_knowledge_videos where id = p_video_id;
+  if not found then
+    return null;
+  end if;
+  -- Row returned only for subsequent server-side eligibility checks.
+  return public._kompis_knowledge_video_row(v_row);
+end;
+$$;
+
+revoke all on function public.get_kompis_knowledge_video(uuid) from public, anon;
+grant execute on function public.get_kompis_knowledge_video(uuid) to authenticated;
+
 -- Private storage bucket note: create via Storage dashboard / separate storage YES.
 -- Bucket name: kompis-knowledge-videos (private). No public policies.
 
