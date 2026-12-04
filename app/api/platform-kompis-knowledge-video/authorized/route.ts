@@ -5,6 +5,7 @@ import {
   knowledgeVideoUnavailablePayload,
   parseKompisKnowledgeVideoList,
 } from "@/lib/platform-kompis-knowledge-video";
+import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { createClient } from "@/lib/supabase/server";
 
@@ -17,8 +18,8 @@ const WORKSPACES: readonly PlatformKompisWorkspace[] = [
 
 /**
  * Authorized consumer read contract (APP / Growth Partner / internal).
- * Server resolves scope — never trust client audiences alone.
- * Merchant sales partner is intentionally excluded unless SQL + scope later allow.
+ * Workspace is resolved server-side — never trust client workspace for SQL auth.
+ * Merchant sales partner is intentionally excluded.
  */
 export async function GET(request: NextRequest) {
   try {
@@ -37,14 +38,25 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const workspaceParam = request.nextUrl.searchParams.get("workspace") ?? "app";
-    const workspace = (WORKSPACES as readonly string[]).includes(workspaceParam)
-      ? (workspaceParam as PlatformKompisWorkspace)
+    const workspaceHint = request.nextUrl.searchParams.get("workspace") ?? "app";
+    const requested = (WORKSPACES as readonly string[]).includes(workspaceHint)
+      ? (workspaceHint as PlatformKompisWorkspace)
       : null;
-    if (!workspace) {
+    if (!requested) {
       return NextResponse.json(
         { ok: false, error: "workspace_not_allowed", recommendations: [] },
         { status: 403 },
+      );
+    }
+
+    const access = await resolvePlatformKompisAskAccess({
+      supabase,
+      requestedWorkspace: requested,
+    });
+    if (!access.ok) {
+      return NextResponse.json(
+        { ok: false, error: access.error, recommendations: [] },
+        { status: access.status },
       );
     }
 
@@ -58,21 +70,32 @@ export async function GET(request: NextRequest) {
       .map((part) => part.trim())
       .filter(Boolean);
 
+    // V2 SQL derives workspace/audience server-side — do not pass p_workspace.
     const { data, error } = await supabase.rpc("list_kompis_knowledge_videos_authorized", {
-      p_workspace: workspace,
       p_locale: locale,
+      p_product_refs: productRefs.length > 0 ? productRefs : null,
+      p_panel_refs: panelRefs.length > 0 ? panelRefs : null,
     });
     if (error) {
+      const message = error.message ?? "";
+      if (/merchant_excluded/i.test(message)) {
+        return NextResponse.json(
+          { ok: false, error: "merchant_excluded", recommendations: [] },
+          { status: 403 },
+        );
+      }
       return NextResponse.json(
-        { ok: false, error: error.message, recommendations: [] },
+        { ok: false, error: message, recommendations: [] },
         { status: 400 },
       );
     }
 
     const scope = buildPlatformKompisScope({
-      workspace,
+      workspace: access.workspace,
       locale,
-      isPlatformOperator: workspace === "platform" || workspace === "support",
+      organizationId: access.organizationId,
+      programScopeId: access.programScopeId,
+      isPlatformOperator: access.isPlatformOperator,
     });
     const videos = parseKompisKnowledgeVideoList(data);
     const recommendations = buildKompisKnowledgeVideoRecommendations(videos, scope, {

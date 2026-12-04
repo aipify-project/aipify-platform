@@ -30,5 +30,5 @@ export const KOMPIS_KNOWLEDGE_VIDEO_STORAGE_CONTRACT = {
   arbitraryEmbedHtmlForbidden: true as const,
   registerRpc: "register_kompis_knowledge_video_storage_path",
   sqlCandidate:
-    "docs/platform/sql-candidates/20261204210000_kompis_knowledge_video_admin_v1.sql",
+    "docs/platform/sql-candidates/20261204220000_kompis_knowledge_video_admin_v2_security.sql",
 } as const;
