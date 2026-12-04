@@ -1,0 +1,168 @@
+# AIPIFY_STRIPE_LIVE_WEBHOOK_INCIDENT_P0_RESULT
+Agent 1 | 2026-12-04 | COMPLETE=false
+Priority P0 | SINGLE AGENT | No Stripe live event forge · No destination delete · No secret values
+
+========================================================================
+0) PREFLIGHT — DONE
+========================================================================
+Repo: aipify-project/aipify-platform
+Isolated branch: agent/stripe-live-webhook-incident-p0-20261204
+Base: origin/main @ aa85afe2a0e21c198e2fa2528ca5bed288640f67
+Tip: 305f200dc2546a7e040934da8eae9466a5d3b41e
+PR: https://github.com/aipify-project/aipify-platform/pull/763
+Worktree: .worktrees/stripe-live-webhook-incident-p0-20261204
+Prior V17 company-save work left untouched on separate branch/worktree.
+
+Production Core: qbcqoixhrvhnuwphefvw
+Staging Core: auedugihkduoaikfusqe
+Canonical SaaS webhook (code): https://app.aipify.ai/api/webhooks/stripe
+Canonical destination id (code): we_1UhE4dJYPkrdM68VwTYx8GIB
+Incident destination (owner report): we_1Tqj8zJYPkrdM68V1SbCYbNF
+Incident URL: https://aipify.tech/api/payments/stripe/webhook
+Stripe stop warning: 2026-12-08 15:32 UTC · first fail window: 2026-11-29 15:32 UTC
+
+========================================================================
+1) ROOT CAUSE — EVIDENCE (not guessed as sole cause of 503 body)
+========================================================================
+PASS — Destination class:
+  we_1Tqj8z… points at aipify.tech path /api/payments/stripe/webhook
+  This path is NOT the canonical SaaS APP webhook in current Core/APP docs
+  (canonical = we_1UhE4d… → app.aipify.ai/api/webhooks/stripe).
+  saas-stripe-webhook.ts historically: "Legacy api.aipify.ai / aipify.tech untouched".
+
+PASS — Reachability (read-only, non-Stripe forged):
+  GET  aipify.tech/.../webhook → 405 · x-matched-path=/api/payments/stripe/webhook
+  OPTIONS → Allow: OPTIONS, POST
+  POST unsigned {} → 400 {"error":"invalid_signature"}
+  POST bad stripe-signature → 400 {"error":"invalid_signature"}
+  GET unknown /api/payments/... → 404
+  Therefore: route EXISTS on current aipify.tech deploy and runs a signature gate.
+
+PASS — Canonical APP contrast:
+  POST app.aipify.ai/api/webhooks/stripe unsigned → 401 {"error":"Webhook signature required"}
+  POST bad signature → 400 {"error":"Invalid signature"}
+  Different error contract than aipify.tech → distinct handler/build, not the same route file as main tip before this PR.
+
+PASS — Deploy / domain drift:
+  aipify.tech HTML deploy id: dpl_5B6SwRAw2MdGpvNYsgoyAzsJ2rZG
+  app.aipify.ai Production (aipify-platform status): dpl_HDXbHpa4SJsizR4BsfvaLPCVjZ5A
+  aipify.ai / iz5z Production status: dpl_HwRLx1By29kC6yULcAdyg7UscNfo
+  aipify.tech is NOT serving the same Production deployment as current APP/apex tips.
+  Git history on aipify-platform (before this PR): NO app/api/payments/stripe/webhook route file.
+
+BLOCKED — Stripe Dashboard delivery log detail for we_1Tqj8z…:
+  Agent has no Stripe LIVE Dashboard session / MCP in this run.
+  Cannot list exact HTTP reason body Stripe stored, unique evt_ IDs, or retry matrix beyond owner report (11 failed attempts since 2026-11-29 15:32 UTC).
+  Owner click path (read-only):
+    1) Stripe Dashboard → Developers → Webhooks → LIVE
+    2) Open we_1Tqj8zJYPkrdM68V1SbCYbNF
+    3) Export/screenshot failed attempts: HTTP status, event id/type, timestamp
+    4) Compare sibling destination we_1UhE4dJYPkrdM68VwTYx8GIB delivery success/fail for same evt_
+
+BLOCKED — Vercel runtime logs for aipify.tech project:
+  Deploy id known (dpl_5B6S…) but project ownership of aipify.tech domain not readable without Vercel auth in this session.
+  Owner click path:
+    Vercel → team unonight-platform-s-projects → Domains → aipify.tech
+    → note Project + Production deployment SHA
+    → Runtime Logs filter path /api/payments/stripe/webhook around failed Stripe times
+
+Working conclusion (evidence-bounded):
+  aipify.tech hosts a LIVE Stripe destination that is not the current aipify-platform Production APP build.
+  Signature gate responds (400) for unsigned/invalid probes; Stripe reports 503 on real deliveries →
+  failure is after/ besides simple missing-route, on the orphan/old runtime (crash/timeout/upstream) OR
+  Stripe-classified 5xx from that deployment. Not fixed by assuming the URL is "retired" without YES.
+  Canonical fulfillment path remains app.aipify.ai/api/webhooks/stripe.
+
+No false 2xx invented. No destination disabled.
+
+========================================================================
+2) RUN TOKENS — READ-ONLY
+========================================================================
+AIPIFY_STRIPE_LIVE_EVENT_RESEND_RUN_TOKEN
+  Used by: app/api/commerce-ops/stripe-live-event-resend/route.ts
+  Gate: Bearer must match env OR platform AAL2 session; body yes token required
+  Purpose: operator-signed resend of existing LIVE events to AIPIFY_STRIPE_LIVE_WEBHOOK_URL
+  Values: not read · not rotated · not deleted
+
+AIPIFY_STRIPE_LIVE_WEBHOOK_DESTINATION_RUN_TOKEN
+  Used by: app/api/commerce-ops/stripe-live-webhook-destination/route.ts
+  Gate: Bearer OR platform AAL2; YES_STRIPE_LIVE_WEBHOOK_DESTINATION
+  Purpose: ensure canonical LIVE destination URL/events (app.aipify.ai)
+  Values: not read · not rotated · not deleted
+
+Needs Attention in Vercel: likely unset/placeholder flags — not proven as root cause of 503.
+Separate YES required to rotate/clear/set (see YES pack). Do not treat as test accounts.
+
+========================================================================
+3) RECONCILIATION — READ-ONLY / PARTIAL
+========================================================================
+Sales Partner purchase 2026-11-29 ~15:31–15:32 UTC (499 NOK):
+  Documented in AIPIFY_P0_FIRST_PAYMENT_FULFILLMENT_WEBHOOK_REPLAY_YES_PACKAGE.md
+  and V21 RESULT — Checkout completed; native POST /api/webhooks/stripe was zero in that window;
+  later operator-signed / Core license path referenced (org 32d748eb-…, invoice in_1UhA4Y…, price 49900 minor).
+  Incident start time aligns with that purchase window on we_1Tqj8z… — do NOT assume unpaid.
+
+This session:
+  Stripe event inventory vs Core ledger: NOT RUN (no LIVE Stripe API/Dashboard; no Production SQL probe executed).
+  No charges · no refunds · no grants · no repair writes.
+
+Avvik (prepare):
+  A1 — Destination we_1Tqj8z… backlog of failed deliveries (owner: 11 attempts) — needs Dashboard export of unique evt_
+  A2 — Possible dual LIVE destinations (we_1Tqj8z… tech + we_1UhE4d… app) — dual without YES forbidden for new register; existing must be inventoried
+  A3 — Orphan aipify.tech deploy ≠ current APP Production SHA — domain/project remap or destination URL update required for that URL to serve current handler
+  A4 — Canonical native delivery evidence still "pending" in saas-stripe-webhook alignment until owner proves Stripe→we_1UhE4d… 2xx + Core rows
+
+========================================================================
+4) FIX + TEST (ordinary code — no financial write)
+========================================================================
+CODE on PR #763 (305f200dc):
+  + app/api/payments/stripe/webhook/route.ts
+      re-export POST from canonical /api/webhooks/stripe (same idempotent handler)
+  + lib/app-commerce/saas-stripe-webhook.ts
+      document LEGACY aipify.tech URL + we_1Tqj8z… id; honest note
+  + lib/platform/stripe-webhook-health.ts(+test)
+      classify aipify.tech URL as legacy_tech → degraded
+  + lib/billing/stripe-webhook-gate.test.ts
+      assert compat route is re-export only
+
+Tests RUN:
+  npx tsx lib/platform/stripe-webhook-health.test.ts → ok
+  npx tsx lib/billing/stripe-webhook-gate.test.ts → ok
+  npx tsx lib/app-commerce/webhook-event-mapping.test.ts → ok
+
+IMPORTANT — code alone does NOT clear Stripe 503 on current aipify.tech:
+  Until aipify.tech Production alias serves this commit (or destination URL moves to app.aipify.ai),
+  Stripe will keep hitting the orphan deploy. Merge/LIVE of #763 is necessary but not sufficient.
+
+No Production load test. No synthetic signed Stripe live POST.
+
+========================================================================
+5) RECOVERY — PREPARE ONLY (see YES pack)
+========================================================================
+Prepared tokens:
+  YES_STRIPE_LIVE_WEBHOOK_AIPIFY_TECH_DOMAIN_REMAP_TO_APP_PRODUCTION
+  YES_STRIPE_LIVE_WEBHOOK_DESTINATION_WE_1TQJ8Z_DISABLE_AFTER_CANONICAL_GREEN
+  YES_STRIPE_LIVE_EVENT_RESEND_BACKLOG_WE_1TQJ8Z_TO_CANONICAL
+  YES_VERCEL_STRIPE_RUN_TOKEN_NEEDS_ATTENTION_AUDIT
+  (plus retained Production Design Pack / SP tokens are out of this mandate)
+
+Do not resend while automatic retries may still target we_1Tqj8z… without a plan to avoid double processing — Core idempotency on evt_ is required and present on canonical handler, but orphan handler behavior is unknown.
+
+========================================================================
+6) DRIFT / HEALTH
+========================================================================
+Platform webhook health now treats aipify.tech payments URL as legacy_tech/degraded.
+Payment Providers card continues to show canonical we_1UhE4d… URL; native delivery remains pending honesty text.
+No new schema. Monitoring reuse only.
+
+========================================================================
+7) RELEASE / COMPLETE
+========================================================================
+PR #763 ordinary code — merge when CI green; LIVE on both Production projects when SHA matches.
+COMPLETE=false until:
+  - Stripe delivery success on an authorized destination for backlog events
+  - Unique failed events reconciled to Core (no dup licenses/receipts)
+  - we_1Tqj8z… disposition decided (remap OR disable-after-green) with YES
+  - aipify.tech deploy ownership clarified
+
+END OF P0 RESULT.

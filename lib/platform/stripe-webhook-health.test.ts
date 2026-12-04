@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   CANONICAL_STRIPE_WEBHOOK_URL,
+  LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL,
   LEGACY_STRIPE_WEBHOOK_URL,
   buildStripeWebhookHealthView,
   classifyStripeWebhookUrl,
@@ -8,7 +9,15 @@ import {
 
 assert.equal(classifyStripeWebhookUrl(CANONICAL_STRIPE_WEBHOOK_URL), "canonical");
 assert.equal(classifyStripeWebhookUrl(LEGACY_STRIPE_WEBHOOK_URL), "legacy");
+assert.equal(classifyStripeWebhookUrl(LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL), "legacy_tech");
 assert.equal(classifyStripeWebhookUrl(""), "missing");
+
+const legacyTech = buildStripeWebhookHealthView({
+  configuredUrl: LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL,
+});
+assert.equal(legacyTech.status, "degraded");
+assert.equal(legacyTech.detailKey, "legacyEndpoint");
+assert.equal(legacyTech.endpointClass, "legacy_tech");
 
 const legacy = buildStripeWebhookHealthView({ configuredUrl: LEGACY_STRIPE_WEBHOOK_URL });
 assert.equal(legacy.status, "degraded");
