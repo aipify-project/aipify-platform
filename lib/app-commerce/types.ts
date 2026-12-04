@@ -106,7 +106,13 @@ export type CommerceInvoiceReadModel = {
     issuedAt: string | null;
     /** Authenticated proxy path — never a raw Stripe signed URL. */
     pdfUrl: string | null;
-    documentKind: "pdf" | "hosted" | null;
+    /**
+     * Primary document: receipt for paid (payment proof), else invoice pdf/hosted.
+     * Stripe invoice_pdf can still show amount due after payment — receipt is authoritative paid proof.
+     */
+    documentKind: "pdf" | "hosted" | "receipt" | null;
+    /** Optional secondary link to original Stripe invoice PDF (not mutated). */
+    invoiceDocumentUrl: string | null;
   }>;
   blocker: string | null;
 };

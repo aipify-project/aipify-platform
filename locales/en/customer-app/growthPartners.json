@@ -810,7 +810,7 @@
       "linksBody": "Each approved seller receives a personal opaque sales link to your verified website. Channel tiles and sharing open when link creation is available.",
       "linksEmpty": "No seller sales links yet. Approve a seller to create their personal link.",
       "materialsTitle": "Materials",
-      "materialsBody": "Upload banners, images, and short sharing text for your sellers. Only published items appear in the seller view.",
+      "materialsBody": "Upload product images, campaign creatives, sales materials, PDFs, and presentations for your sellers. Only published items appear in the seller view.",
       "materialsEmpty": "No published materials yet.",
       "materialsIsolated": "This library is your company program only — Growth Partners materials are not shown here.",
       "materialsUploadCta": "Upload material",
@@ -832,7 +832,22 @@
       "bannerWritesBlocked": "Banner upload and publish stay closed until Core writers are activated.",
       "bannerFormatReadyNote": "Format-ready means published and size-validated for a placement — not ad-network approval or automatic posting.",
       "bannerEmptyCampaigns": "No banner packages yet.",
-      "bannerProgramKind": "Program"
+      "bannerProgramKind": "Program",
+      "materialsPreview": "Preview",
+      "materialsDownload": "Download",
+      "materialsPublish": "Publish",
+      "materialsWithdraw": "Withdraw",
+      "materialsStatusDraft": "Draft",
+      "materialsStatusPublished": "Published",
+      "materialsStatusArchived": "Archived",
+      "materialsCategoryLabel": "Category",
+      "materialsStoragePending": "Private storage opens when authorized for your organization.",
+      "materialsCategoryProductImage": "Product image",
+      "materialsCategoryCampaignImage": "Campaign image",
+      "materialsCategorySalesMaterial": "Sales material",
+      "materialsCategoryDocumentPdf": "PDF document",
+      "materialsCategoryPresentation": "Presentation",
+      "materialsCategoryOther": "Other allowed file"
     },
     "salesHub": {
       "title": "Sales and commission",
@@ -1068,6 +1083,21 @@
       "recruitment": "Recruitment",
       "activity": "Activity",
       "results": "Results"
+    },
+    "helpContact": {
+      "title": "Contact Aipify Support",
+      "intro": "Open a Support case with Aipify for your merchant Sales Partner program. Company messages with your sellers stay in Messages.",
+      "blockedTitle": "Merchant Support intake is not activated yet",
+      "blockedBody": "Aipify Support for merchant Sales Partner is prepared and fail-closed until Core intake is authorized. Use Messages for seller and company communication inside your program.",
+      "messagesCta": "Open Messages",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners use a separate Support path and must not be mixed with merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Prepared · fail-closed",
+      "statusLive": "Live",
+      "programLabel": "Program",
+      "emailTransportLabel": "Email transport",
+      "emailTransportOff": "Off"
     }
   }
 }

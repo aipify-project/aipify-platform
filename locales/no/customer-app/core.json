@@ -6418,6 +6418,7 @@
       "create": "Opprett faktura",
       "send": "Send faktura",
       "downloadPdf": "Last ned PDF",
+      "openReceipt": "Åpne kvittering",
       "markPaid": "Merk som betalt",
       "partialPayment": "Registrer delbetaling",
       "sendReminder": "Send påminnelse",

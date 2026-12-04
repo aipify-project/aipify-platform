@@ -1,0 +1,162 @@
+AIPIFY_AGENT_4_PRODUCTION_Y1_Y10_CONSOLIDATED_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Target: Production Core qbcqoixhrvhnuwphefvw ONLY after explicit YES.
+Staging auedugihkduoaikfusqe already has Y1–Y10 LIVE — do not re-derive from Staging apply logs alone.
+No Stripe · payouts · email send · secret rotation · Sales Commission Center · external marketing publication.
+
+────────────────────────────────────────
+0) LIVE PRODUCTION LEDGER (verified read-only 2026-12-04)
+────────────────────────────────────────
+Production ref=qbcqoixhrvhnuwphefvw
+
+PRESENT on Production (subset — commercial license/branding plane):
+  assert_sales_partner_seller_capacity (EXISTS) — BUT capacity_v10 role_seller_active_only = false
+  get_sales_partner_program_license_snapshot
+  activate_sales_partner_seller_seat
+  activate_sales_partner_commercial_license_from_payment
+  admin_assign_sales_partner_commercial_license
+  ensure_sales_partner_commercial_module_projection
+  get/upsert_sales_partner_program_branding
+  list/upsert_sales_partner_license_level(s)
+  record_sales_partner_product_of_aipify_click
+  sales_partner_program_memberships / licenses tables (memberships+licenses=true)
+
+ABSENT on Production (must apply before activation):
+  sales_partner_merchant_materials / sales_links / seller_applications / recruitment_landings / commission_rules tables
+  shared_marketing_banner_packages / banner_assets / channel_registry
+  attach_sales_partner_merchant_material_file
+  authorize_sales_partner_merchant_material_download
+  publish/upsert/list merchant material writers (Y8 surface)
+  shared marketing publish/register RPCs (Y9 surface)
+  storage.buckets id=sales-partner-private
+
+Therefore missing dependency chain for Production operational private storage + capacity V10:
+  Y1 → Y2 → Y3 → (Y4–Y6 flags) → Y7 → Y8 → Y9 → Y10A → Y10B → Y10C
+  plus Production Preview/Production flag policy (separate; default fail-closed).
+
+────────────────────────────────────────
+A) SQL CANDIDATES — exact paths + SHA256 + order
+────────────────────────────────────────
+Apply ONLY after owner YES naming this pack + hashes + target=qbcqoixhrvhnuwphefvw.
+Order fixed. Stop on hash mismatch.
+
+Y1 YES_PROD_Y1_BRANDING_DUAL_MEMBERSHIP
+  path=supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+  SHA256=1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+  depends=existing Sales Partner branding plane
+  note=may already be effectively present via branding helpers — verify postflight; skip-if-equivalent only with owner note
+
+Y2 YES_PROD_Y2_MERCHANT_OPERATIONAL_SCHEMA
+  path=supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+  SHA256=430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+  depends=Y1
+  creates=landings, applications, commission rules, sales links, materials (+ RLS posture)
+
+Y3 YES_PROD_Y3_MERCHANT_WRITER_RPCS
+  path=supabase/migrations/candidates/20261130200000_sales_partner_merchant_writer_rpcs_v1.sql
+  SHA256=a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+  depends=Y2
+
+Y7 YES_PROD_Y7_SHARED_MARKETING_SCHEMA
+  path=supabase/migrations/candidates/20261130210000_shared_marketing_channels_core_v1.sql
+  SHA256=edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+  depends=Y2/Y3 commercial tenant plane
+  creates=shared marketing registries/packages/assets
+
+Y8 YES_PROD_Y8_MERCHANT_OPERATIONAL_WRITERS
+  path=supabase/migrations/candidates/20261204180000_sales_partner_merchant_operational_writers_v1.sql
+  SHA256=dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806
+  depends=Y2+Y3
+  grants=authenticated EXECUTE on list/decide/upsert/publish writers; activate_sales_partner_seller_seat service_role-oriented as sealed
+
+Y9 YES_PROD_Y9_SHARED_MARKETING_PUBLISH_STORAGE_RPCS
+  path=supabase/migrations/candidates/20261204190000_shared_marketing_publish_storage_rpcs_v1.sql
+  SHA256=4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766
+  depends=Y7
+  note=metadata register only until private bucket + APP signed URL path
+
+Y10A YES_PROD_Y10A_ACTIVE_SELLER_CAPACITY_ROLE_FILTER
+  path=supabase/migrations/candidates/20261204200000_sales_partner_active_seller_capacity_role_filter_v10.sql
+  SHA256=5de285e18c3356659d3dac5ee7119c5744f0d9b240e44fa9daa769368b172156
+  depends=existing capacity + license snapshot RPCs (present on Production but NOT V10 definition)
+  scope=assert_sales_partner_seller_capacity + get_sales_partner_program_license_snapshot
+  definition=active_seller_count = role seller AND status active ONLY (owners excluded)
+  preserves=commercial license entitlement contracts
+
+Y10B YES_PROD_Y10B_PRIVATE_MATERIAL_FILES
+  path=supabase/migrations/candidates/20261204210000_sales_partner_private_material_files_v10.sql
+  SHA256=0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+  depends=Y8 materials table + writers
+  scope=file metadata columns + attach + authorize download RPCs
+  grants=EXECUTE authenticated on attach/authorize (auth.uid required)
+
+Y10C YES_PROD_Y10C_PRIVATE_STORAGE_BUCKET
+  path=supabase/migrations/candidates/20261204220000_sales_partner_private_storage_bucket_v10.sql
+  SHA256=472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+  depends=Y10B
+  scope=bucket sales-partner-private public=false file_size_limit=26214400
+  storage policies=sales_partner_private_insert (INSERT) · sales_partner_private_select (SELECT) for authenticated
+  note=no physical delete; signed URL mint only via APP server; TTL=120s
+
+Flag-only steps (no SQL) — Production gate policy:
+Y4 RECRUITMENT_LANDING_WRITES_ACTIVATED (+ AIPIFY_STAGING_MERCHANT_GATES not for Production)
+Y5 RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+Y6 MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+Y8/Y9 writer flags (seller/materials/links/shared marketing) — Production defaults remain false until named YES
+Y10 SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED — Production defaults false until named YES
+
+────────────────────────────────────────
+B) PRODUCTION FLAGS (fail-closed default)
+────────────────────────────────────────
+Do NOT set under this pack. Separate owner YES required per flag.
+Recommended Production activation order AFTER SQL postflight:
+  1) AIPIFY_CORE_ENV=production (already)
+  2) merchant writer flags only when operationally approved
+  3) SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true last
+Never copy Staging AIPIFY_STAGING_MERCHANT_GATES=1 to Production.
+
+────────────────────────────────────────
+C) STORAGE POLICY / SECURITY REQUIREMENTS
+────────────────────────────────────────
+bucket=sales-partner-private
+public=false
+path=sp/{program_kind}/{owner_tenant_id}/{program_id}/{category}/{asset_id}/{safe_filename}
+categories=product_image|campaign_image|sales_material|document_pdf|presentation|other_allowed
+signed URL TTL=120s
+reject: path traversal, slash filenames, GP path on merchant materials, public ACL
+No service_role to client.
+
+────────────────────────────────────────
+D) ROLLBACK REQUIREMENTS
+────────────────────────────────────────
+1) Unset Production activation flags first (fail-closed APP).
+2) Do not hard-delete storage.objects (retain evidence).
+3) Optional: set materials.status=archived; leave bucket + policies.
+4) SQL rollback only via additive inverse candidate (new file) — never rewrite applied candidates.
+5) Capacity Y10A rollback requires restoring prior function bodies from Production backup/ledger — capture pg_get_functiondef before apply.
+
+────────────────────────────────────────
+E) POSTFLIGHT CHECKLIST (Production — after future YES)
+────────────────────────────────────────
+[ ] Each SHA256 re-hashed against repo bytes immediately before apply
+[ ] Y2 tables exist · Y8 writers exist · Y9 publish RPCs exist
+[ ] Y10A definition=role_seller_active_only
+[ ] Y10B attach+authorize present · file columns present
+[ ] Y10C bucket public=false · 2 storage policies
+[ ] capacity snapshot identical in APP + Platform consumers
+[ ] PROD_FLAG_LEAK check for Staging-only gates = 0 unintended
+
+────────────────────────────────────────
+OWNER REPLY TOKEN (NOT issued — packaging only)
+────────────────────────────────────────
+YES Production Y1-Y10 execute private storage + capacity:
+  target=qbcqoixhrvhnuwphefvw
+  allow=Y1,Y2,Y3,Y7,Y8,Y9,Y10A,Y10B,Y10C
+  flags=SEPARATE_TOKEN_REQUIRED
+  production=YES
+  hashes=<paste full SHA256 list from section A>
+  service_role=confirm_only
+
+EXECUTED=false · COMPLETE=false
+This Staging V10 approval does NOT authorize Production execution.

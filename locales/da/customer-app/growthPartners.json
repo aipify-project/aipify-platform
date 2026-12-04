@@ -813,7 +813,22 @@
       "bannerWritesBlocked": "Upload og publicering af bannere er lukket, indtil Core-writers er aktiveret.",
       "bannerFormatReadyNote": "Formatklar betyder publiceret og størrelsesvalideret til en placering — ikke annoncegodkendelse eller automatisk posting.",
       "bannerEmptyCampaigns": "Ingen bannerpakker endnu.",
-      "bannerProgramKind": "Program"
+      "bannerProgramKind": "Program",
+      "materialsPreview": "Forhåndsvis",
+      "materialsDownload": "Download",
+      "materialsPublish": "Publicér",
+      "materialsWithdraw": "Træk tilbage",
+      "materialsStatusDraft": "Kladde",
+      "materialsStatusPublished": "Publiceret",
+      "materialsStatusArchived": "Arkiveret",
+      "materialsCategoryLabel": "Kategori",
+      "materialsStoragePending": "Privat lagring åbner, når det er godkendt for din organisation.",
+      "materialsCategoryProductImage": "Produktbillede",
+      "materialsCategoryCampaignImage": "Kampagnebillede",
+      "materialsCategorySalesMaterial": "Salgsmateriale",
+      "materialsCategoryDocumentPdf": "PDF-dokument",
+      "materialsCategoryPresentation": "Præsentation",
+      "materialsCategoryOther": "Anden tilladt fil"
     },
     "salesHub": {
       "title": "Salg og provision",
@@ -1069,6 +1084,21 @@
       "recruitment": "Rekruttering",
       "activity": "Aktivitet",
       "results": "Resultater"
+    },
+    "helpContact": {
+      "title": "Kontakt Aipify Support",
+      "intro": "Åbn en supportsag med Aipify for dit merchant Sales Partner-program. Virksomhedsbeskeder med sælgere ligger under Beskeder.",
+      "blockedTitle": "Merchant Support-indtag er ikke aktiveret endnu",
+      "blockedBody": "Aipify Support for merchant Sales Partner er forberedt og lukket, indtil Core-indtag er autoriseret. Brug Beskeder til sælger- og virksomhedskommunikation i programmet.",
+      "messagesCta": "Åbn Beskeder",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners bruger en separat Support-sti og må ikke blandes med merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Forberedt · lukket",
+      "statusLive": "Live",
+      "programLabel": "Program",
+      "emailTransportLabel": "E-mailtransport",
+      "emailTransportOff": "Fra"
     }
   }
 }

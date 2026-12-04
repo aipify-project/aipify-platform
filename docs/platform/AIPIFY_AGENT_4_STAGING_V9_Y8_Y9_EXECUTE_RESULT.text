@@ -1,0 +1,185 @@
+AIPIFY_AGENT_4_STAGING_V9_Y8_Y9_EXECUTE_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=true
+YES token honored: YES Staging V9 execute operational completion
+target=auedugihkduoaikfusqe · allow=Y8,Y9,flags,fixtures · production=NO · service_role=confirm_only
+Sales Commission Center: NOT STARTED.
+
+────────────────────────────────────────
+0) PREFLIGHT
+────────────────────────────────────────
+Staging project: aipify-core-staging
+  ref=auedugihkduoaikfusqe · region=eu-west-1 · status=ACTIVE_HEALTHY
+Production Core qbcqoixhrvhnuwphefvw: Y8/Y9 functions ABSENT (y9_missing=true, y8_link_missing=true)
+Preview branch isolation: agent/design-pack-theme-runtime-preview-v14
+  AIPIFY_CORE_ENV=staging (Preview branch only)
+  Production AIPIFY_CORE_ENV=production (unchanged)
+Y1–Y7 NOT reapplied. Verified present:
+  Y2 landings+commission tables=true
+  Y3 upsert recruitment=true
+  Y7 channel_registry=9 · format_registry=9
+Candidate hashes MATCHED approved:
+  Y8 SHA256=dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806
+  Y9 SHA256=4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766
+
+────────────────────────────────────────
+1) Y8 / Y9 INSTALLATION LEDGER
+────────────────────────────────────────
+Method: sealed Management API apply on Staging ONLY (candidates/, not Production).
+schema_migrations.version rows for 20261204180000/190000: not recorded (direct candidate apply).
+Postflight function presence on Staging: PASS.
+
+Y8 APPLIED — sales_partner_merchant_operational_writers_v1
+  SHA256=dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806
+  Effective EXECUTE grants (anon=false unless noted):
+    list/decide_sales_partner_seller_application → authenticated
+    list/upsert/revoke_sales_partner_merchant_sales_link → authenticated
+    list/upsert/publish_sales_partner_merchant_material → authenticated
+    list_published_sales_partner_merchant_materials_for_seller → authenticated
+    activate_sales_partner_seller_seat → service_role only (auth=false)
+
+Y9 APPLIED — shared_marketing_publish_storage_rpcs_v1
+  SHA256=4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766
+  Effective EXECUTE grants:
+    upsert/list/publish/withdraw_shared_marketing_banner_package → authenticated
+    list_published_shared_marketing_packages_for_seller → authenticated
+    register_shared_marketing_banner_asset → authenticated (metadata only)
+
+Isolation:
+  RLS enabled on operational tables; policy_count=0 (RPC security definer path).
+  Direct authenticated table INSERT/UPDATE not required for writers.
+  Cross-tenant deny proved on fixtures (tenant B cannot see tenant A rows by owner_tenant_id).
+
+Production: NO Y8/Y9 SQL applied.
+
+────────────────────────────────────────
+2) STAGING FLAGS (Preview branch ONLY)
+────────────────────────────────────────
+Branch: agent/design-pack-theme-runtime-preview-v14
+Projects: aipify-platform · aipify-platform-iz5z
+Targets: preview only (no Production target)
+
+SET=true:
+  SELLER_APPLICATION_WRITES_ACTIVATED=true
+  SELLER_SEAT_ACTIVATION_ACTIVATED=true
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
+  MERCHANT_MATERIALS_WRITES_ACTIVATED=true
+  SHARED_MARKETING_WRITES_ACTIVATED=true
+  SHARED_MARKETING_PUBLISH_ACTIVATED=true
+  SHARED_MARKETING_STORAGE_ACTIVATED=true   # metadata register gate only
+Prerequisite retained:
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
+
+────────────────────────────────────────
+3) SERVICE-ROLE (confirm_only)
+────────────────────────────────────────
+No replace · no rotate.
+
+Config evidence:
+  SUPABASE_SERVICE_ROLE_KEY EXISTS on Preview branch both projects
+  type=sensitive
+  comment="V16 YES: Staging service_role for design-pack Preview branch only"
+  Vercel Management API decrypt of sensitive = empty (expected; same for Production)
+
+Authenticated runtime diagnostic:
+  GET /api/app/sales-partner/staging-runtime-diagnostic
+  Preview hosts return HTTP 302 (Vercel Authentication wall)
+  serviceRoleConfigured boolean NOT readable without owner session
+
+If authenticated diagnostic returns serviceRoleConfigured=false, exact owner action:
+  YES Staging V9 set_service_role_preview_branch:
+    project=aipify-platform
+    gitBranch=agent/design-pack-theme-runtime-preview-v14
+    key=SUPABASE_SERVICE_ROLE_KEY
+    source=Staging auedugihkduoaikfusqe service_role only
+    production=NO
+    rotate=NO
+
+────────────────────────────────────────
+4) SYNTHETIC FIXTURE INVENTORY (Staging only)
+────────────────────────────────────────
+Hex-normalized reserved IDs (pack placeholders with non-hex p/k/s mapped to valid UUIDs):
+  tenantA=00000000-0000-4000-8000-00000000a001
+  tenantB=00000000-0000-4000-8000-00000000b002
+  programA=…c001 · programB=…c002 · programGP_standin=…c0a1 (aipify_certified_free)
+  licenseA/B/GP=…d001/d002/d0a1 · source=internal_system
+  sellerActive=…e001 · sellerSuspended=…e099 · sellerDual=…e0d1
+  membershipActive=…f001 · membershipSuspended=…f099 (status=inactive)
+  membershipDualMerchant=…f0d1 · membershipDualGP=…f0d2
+  landingA=…a201 · ruleA=…a301 · app=…a401 · linkA=…a501 · materialA=…a601
+  packageDraft=…a101 · packagePublished=…a102 · packageWithdrawn=…a103 · assetA=…a701
+
+Actors: owner plane via program licenses · active seller · suspended(=inactive) seller ·
+  dual membership (tenant_commercial + aipify_certified_free stand-in for GP plane)
+  Note: sales_partner_programs.kind check allows only aipify_certified_free|tenant_commercial.
+
+Cleanup scope: owner_tenant_id in {a001,b002} + exact IDs above only.
+email=NO · stripe=NO · external publish=NO
+
+────────────────────────────────────────
+5) FUNCTIONAL E2E RESULTS (Staging Core)
+────────────────────────────────────────
+PASS recruitment publish → status=published slug=v9-fixture-tenant-a
+PASS application decide → status=approved
+PASS commission save/reload → percent_basis_points=1250 currency=NOK
+PASS sales link reload → token=v9fixturelinktoken001 status=active
+PASS material publish → status=published
+PASS marketing publish → campaign_key=v9-published status=published
+PASS seller activation inventory → a_active=3 · a_inactive=1 · dual_memberships=2
+PASS cross-tenant isolation → B sees A landing/pkg/link/material = false/false/false/false
+PASS tenant B empty operational seed (landings/rules/packages=0)
+
+Authenticated APP UI session E2E: VISUAL_QA_BLOCKED (Preview Vercel Auth).
+Core writers + isolation proven via Staging SQL path under sealed fixtures.
+
+────────────────────────────────────────
+6) REMAINING PRIVATE STORAGE REQUIREMENTS
+────────────────────────────────────────
+SHARED_MARKETING_STORAGE_ACTIVATED enables metadata RPC only.
+Still required before real asset delivery (separate owner YES):
+  - Create private Storage bucket (no public ACL)
+  - Bind register_shared_marketing_banner_asset paths to bucket
+  - Signed URL mint/revoke path (server-side only)
+  - APP upload → Core register → seller/read signed URL contract
+  - No external marketing publication under current approval
+
+────────────────────────────────────────
+7) PR / MERGE / DEPLOYMENTS
+────────────────────────────────────────
+PR #769 MERGED
+  url=https://github.com/aipify-project/aipify-platform/pull/769
+  merge SHA=ead79cccca4bc37db9da2fb4b7807d0e67e74d7b
+  title=feat(sales-partner): Agent 4 Staging operational completion V9 (#769)
+
+Production LIVE (code only; SQL/flags fail-closed):
+  aipify-platform      dpl_VtCiasjEcgffkGJQRueXVFyTK7yK READY @ ead79ccc
+  aipify-platform-iz5z dpl_4ku4RP12nKBh84ozuYkjmhvLW6kS READY @ ead79ccc
+
+Staging Preview READY (flags applied; redeploy after env set):
+  aipify-platform      dpl_9u8AB5Q2Ti3EgFjhuUQEAxQ9GJrx READY
+    branch=agent/design-pack-theme-runtime-preview-v14 sha=f5f30fb56dea184c3ec88d1d4aac65a05c2b348f
+  aipify-platform-iz5z dpl_DfuG1SvB2VSQ8fjYf3oeF2re6s3T READY
+    branch=agent/design-pack-theme-runtime-preview-v14 sha=f5f30fb56dea184c3ec88d1d4aac65a05c2b348f
+
+No Production SQL. No Production flags. No Stripe. No payouts. No email.
+No secret rotation. No new Storage bucket. No external marketing publication.
+
+────────────────────────────────────────
+8) CONSOLIDATED PRODUCTION YES PACK
+────────────────────────────────────────
+NOT_READY.
+Production remains fail-closed until separate owner YES for Production SQL Y1–Y9
+(or sealed Production promote pack) + Production flag policy.
+Do not treat this Staging execute RESULT as Production authorization.
+
+────────────────────────────────────────
+9) VERDICT
+────────────────────────────────────────
+COMPLETE=true
+OPERATIONAL=yes
+INTEGRATION_READY=yes
+
+Scope: Staging auedugihkduoaikfusqe + Preview branch gates + synthetic fixtures + PR #769 LIVE.
+Production functionality fail-closed where SQL/activation missing.
+Sales Commission Center: NOT STARTED.
+STOP.

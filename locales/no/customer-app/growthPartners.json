@@ -791,7 +791,7 @@
       "linksBody": "Hver godkjente selger får en personlig ugjennomsiktig salgslenke til ditt verifiserte nettsted. Kanalfliser og deling åpner når lenkeoppretting er tilgjengelig.",
       "linksEmpty": "Ingen selger-salgslenker ennå. Godkjenn en selger for å opprette den personlige lenken.",
       "materialsTitle": "Materiell",
-      "materialsBody": "Last opp bannere, bilder og kort delingstekst for selgerne dine. Kun publiserte elementer vises i selgervisningen.",
+      "materialsBody": "Last opp produktbilder, kampanjebilder, salgsmateriell, PDF-er og presentasjoner for selgerne dine. Kun publiserte elementer vises i selgervisningen.",
       "materialsEmpty": "Ingen publiserte materialer ennå.",
       "materialsIsolated": "Dette biblioteket er bare for bedriftsprogrammet ditt — Growth Partners-materiell vises ikke her.",
       "learningTitle": "Læring",
@@ -813,7 +813,22 @@
       "bannerWritesBlocked": "Opplasting og publisering av bannere er stengt til Core-writers er aktivert.",
       "bannerFormatReadyNote": "Formatklar betyr publisert og størrelsesvalidert for en plassering — ikke annonsegodkjenning eller automatisk posting.",
       "bannerEmptyCampaigns": "Ingen bannerpakker ennå.",
-      "bannerProgramKind": "Program"
+      "bannerProgramKind": "Program",
+      "materialsPreview": "Forhåndsvis",
+      "materialsDownload": "Last ned",
+      "materialsPublish": "Publiser",
+      "materialsWithdraw": "Trekk tilbake",
+      "materialsStatusDraft": "Utkast",
+      "materialsStatusPublished": "Publisert",
+      "materialsStatusArchived": "Arkivert",
+      "materialsCategoryLabel": "Kategori",
+      "materialsStoragePending": "Privat lagring åpner når det er autorisert for organisasjonen din.",
+      "materialsCategoryProductImage": "Produktbilde",
+      "materialsCategoryCampaignImage": "Kampanjebilde",
+      "materialsCategorySalesMaterial": "Salgsmateriell",
+      "materialsCategoryDocumentPdf": "PDF-dokument",
+      "materialsCategoryPresentation": "Presentasjon",
+      "materialsCategoryOther": "Annen tillatt fil"
     },
     "salesHub": {
       "title": "Salg og provisjon",
@@ -1069,6 +1084,21 @@
       "recruitment": "Rekruttering",
       "activity": "Aktivitet",
       "results": "Resultater"
+    },
+    "helpContact": {
+      "title": "Kontakt Aipify Support",
+      "intro": "Åpne en supportsak med Aipify for Sales Partner-programmet ditt. Meldinger mellom bedrift og selgere ligger i Meldinger.",
+      "blockedTitle": "Merchant Support-inntak er ikke aktivert ennå",
+      "blockedBody": "Aipify Support for merchant Sales Partner er forberedt og stengt til Core-inntak er autorisert. Bruk Meldinger for kommunikasjon mellom selger og bedrift i programmet.",
+      "messagesCta": "Åpne Meldinger",
+      "appSupportCta": "APP Support",
+      "growthPartnerNote": "Aipify Growth Partners bruker en egen Support-sti og må ikke blandes med merchant Sales Partner.",
+      "statusLabel": "Status",
+      "statusPrepared": "Forberedt · stengt",
+      "statusLive": "Live",
+      "programLabel": "Program",
+      "emailTransportLabel": "E-posttransport",
+      "emailTransportOff": "Av"
     }
   }
 }

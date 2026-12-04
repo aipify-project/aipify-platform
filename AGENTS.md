@@ -4,6 +4,24 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## Permanent Cursor Cost Control V2 (mandatory)
+
+Replaces prior cost instructions.
+
+```
+ON_DEMAND_USAGE_ALLOWED=true
+EXPENSIVE_MODEL_SELECTION_ALLOWED=false
+SUBAGENTS_ALLOWED=false
+BACKGROUND_AGENTS_ALLOWED=false
+MAX_MODE_ALLOWED=false
+```
+
+Ultra quota is exhausted. On-Demand is approved for ordinary development. Prefer AUTO and the most cost-effective models. Do not manually select Grok Build or escalate to expensive models without owner approval. No subagents, Explore Agents, Background Agents, or Max Mode. Reuse prior RESULT/tests; avoid whole-codebase reads, repeated audits, and unnecessary Vercel rechecks. Keep mandatory security and quality gates.
+
+Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-cost-control-v2.mdc)
+
+---
+
 ## APP localization release gate
 
 Follow [APP localization release policy](./docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md) for new and redesigned APP surfaces. Before release, verify fresh origin/main, run the APP baseline gate, validate the complete affected scope, and record the strict global result.

@@ -61,15 +61,16 @@ const GATE_META: Record<
     activationBlocked: true,
     blockers: [
       "channel_not_activated",
-      "tenant_routing_contract_pending_agent3",
+      "merchant_intake_rpc_prepared_not_applied",
       "rate_limit_and_permissions_evidence_required",
     ],
     requiredOwnerYes: [
+      "YES_APPLY_SUPPORT_MERCHANT_INTAKE_RPC_STAGING",
       "YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION",
       "YES_SUPPORT_MODULE_CHANNEL_E2E",
     ],
     notes:
-      "Distinct from Growth Partners and from merchant↔seller private messaging. Consume Agent 3 contracts; do not duplicate.",
+      "Ordinary adapter + sealed SQL platform_support_intake_merchant_create_v1 prepared. Distinct from Growth Partners and from merchant↔seller private messaging. Fail-closed until apply + activation YES.",
   },
   kompis: {
     businessLabel: "Website Kompis / Buddy handoff",
