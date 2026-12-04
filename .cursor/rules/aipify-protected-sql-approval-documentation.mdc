@@ -1,0 +1,25 @@
+---
+description: Permanent rule — protected SQL owner YES packs must ship committed SQL + SHA256 + RESULT + YES PACK + rollback with GitHub commit and file links; no local-only artifacts
+alwaysApply: true
+---
+
+# Protected SQL approval documentation (permanent)
+
+Every **protected SQL** owner approval request must include **all** of the following, already **committed and pushed** to the remote repository:
+
+1. SQL candidate file(s) under the approved candidates/migrations path
+2. Exact **SHA256** of each candidate file
+3. **RESULT** document
+4. **YES PACK** document
+5. **Rollback / recovery** candidate (or explicit nondestructive rollback SQL)
+6. Exact **GitHub commit SHA** and **direct file links** to each artifact
+
+## Forbidden
+
+- Local-only approval artifacts (not pushed)
+- Asking for YES without SHA256 + commit links
+- Unnecessary documentation roundtrips that delay the YES pack contents above
+
+## Still required
+
+Cost Control V2 · no SQL apply without separate owner YES · no secrets in commits
