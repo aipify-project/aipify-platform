@@ -4,9 +4,23 @@
  * Agent 2 owns UI; Agent 3 owns notification delivery.
  */
 
-export const SHARED_MARKETING_WRITES_ACTIVATED = false;
-export const SHARED_MARKETING_PUBLISH_ACTIVATED = false;
-export const SHARED_MARKETING_STORAGE_ACTIVATED = false;
+import { resolveMerchantStagingGate } from "@/lib/sales-partner-commercial-product/staging-activation-gates";
+
+export const SHARED_MARKETING_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "SHARED_MARKETING_WRITES_ACTIVATED",
+  false,
+);
+export const SHARED_MARKETING_PUBLISH_ACTIVATED = resolveMerchantStagingGate(
+  "SHARED_MARKETING_PUBLISH_ACTIVATED",
+  false,
+);
+export const SHARED_MARKETING_STORAGE_ACTIVATED = resolveMerchantStagingGate(
+  "SHARED_MARKETING_STORAGE_ACTIVATED",
+  false,
+);
+
+export const SHARED_MARKETING_PUBLISH_SQL_CANDIDATE =
+  "supabase/migrations/candidates/20261204190000_shared_marketing_publish_storage_rpcs_v1.sql" as const;
 
 export type SharedMarketingProgramKind =
   | "tenant_commercial"

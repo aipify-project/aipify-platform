@@ -1,0 +1,130 @@
+AIPIFY_AGENT_4_STAGING_V8_Y1_Y7_EXECUTE_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | COMPLETE=partial (SQL+flags+Preview redeploy READY)
+Owner YES: YES Staging V8 execute Y1-Y7 · target=auedugihkduoaikfusqe · allow=Y1..Y7 · production=NO
+Sales Commission Center: NOT STARTED (ordered STOP)
+
+────────────────────────────────────────
+0) PREFLIGHT
+────────────────────────────────────────
+SHA256 verified exact match (no byte drift):
+  Y1 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+  Y2 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+  Y3 a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+  Y7 edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+
+Staging DB identity: auedugihkduoaikfusqe (Management API query target locked)
+Production DB: qbcqoixhrvhnuwphefvw — NOT targeted · no Production SQL · no Production flags
+
+Staging Vercel Preview exclusivity (branch agent/design-pack-theme-runtime-preview-v14):
+  aipify-platform      NEXT_PUBLIC_SUPABASE_URL → auedugihkduoaikfusqe.supabase.co · AIPIFY_CORE_ENV=staging
+  aipify-platform-iz5z NEXT_PUBLIC_SUPABASE_URL → auedugihkduoaikfusqe.supabase.co · AIPIFY_CORE_ENV=staging
+  aipify-platform Production: AIPIFY_CORE_ENV=production · NEXT_PUBLIC_SUPABASE_URL → qbcqoixhrvhnuwphefvw
+  aipify-platform-iz5z shared Production/Preview URL row: empty value (pre-existing; not modified)
+
+────────────────────────────────────────
+1) INSTALLATION LEDGER (Staging only)
+────────────────────────────────────────
+Y1 APPLIED · dual-membership assert (_sp_branding_assert_write_actor has v_has_commercial)
+Y2 APPLIED · 8 merchant tables present · rowcounts 0
+Y3 APPLIED · writer RPCs present:
+  get/upsert/publish/unpublish_sales_partner_recruitment_landing
+  upsert_sales_partner_merchant_commission_rule
+  _sp_merchant_resolve_tenant_commercial_program
+Y4 SET · AIPIFY_STAGING_MERCHANT_GATES=1 + RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+Y5 SET · RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+Y6 SET · MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+Y7 APPLIED · shared_marketing_* tables (7) · channel seed 9 · format seed 9 · packages/assets 0
+
+Order: Y1→Y2→Y3 (dependency) → Y4–Y6 after Y3 postflight → Y7 sealed schema
+
+────────────────────────────────────────
+2) EFFECTIVE GRANTS / RLS / ISOLATION
+────────────────────────────────────────
+Merchant + shared_marketing tables:
+  relrowsecurity=true
+  grantees visible via role_table_grants: postgres, service_role only
+  anon/authenticated direct SELECT privilege = false (all checked tables)
+  pg_policies rows for these tables = none (RPC/security-definer model; no client table grants)
+
+RPC execute matrix:
+  helpers (_sp_branding_assert_write_actor, _sp_merchant_resolve_tenant_commercial_program):
+    anon=false · authenticated=false · public=false
+  public writers (get/upsert/publish/unpublish recruitment + upsert commission rule):
+    anon=false · authenticated=true · public=false
+
+Tenant isolation markers:
+  resolver mentions tenant_commercial = true
+  writers use _sp_branding_assert_write_actor = true
+  writers do not mention growth_partners_csp write path = true
+  Production AIPIFY_CORE_ENV remains production (staging override forced off by gate)
+
+────────────────────────────────────────
+3) FLAGS (Y4–Y6)
+────────────────────────────────────────
+Scope: Preview + gitBranch=agent/design-pack-theme-runtime-preview-v14 ONLY
+Projects: aipify-platform · aipify-platform-iz5z
+Values verified:
+  AIPIFY_STAGING_MERCHANT_GATES=1
+  RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+Production target count for these keys = 0
+Shared Preview (no gitBranch) count = 0
+
+Redeploy READY (Preview only, not Production):
+  aipify-platform      dpl_G6Z6atzqwfTjKkx5X3SNqAsPbPYG READY
+    url=aipify-platform-ersxd3p3u-unonight-platform-s-projects.vercel.app
+  aipify-platform-iz5z dpl_56HawyPuR5vCK5bAs9WVcQgeg8AZ READY
+    url=aipify-platform-iz5z-72j6eeqtr-unonight-platform-s-projects.vercel.app
+  branch confirmed agent/design-pack-theme-runtime-preview-v14 · target=null
+
+────────────────────────────────────────
+4) TESTS / SMOKE (read-only)
+────────────────────────────────────────
+PASS SHA256 exact for Y1/Y2/Y3/Y7
+PASS Staging apply HTTP 201 for Y1/Y2/Y3/Y7
+PASS Y1 dual-membership postflight
+PASS Y2 table presence + empty merchant rowcounts
+PASS Y3 RPC presence
+PASS Y7 table presence + channel/format seed · ACL revoked
+PASS direct table deny (anon/authenticated)
+PASS writer tenant_commercial + assert markers
+PASS Production flag non-leak postflight
+NOTE unit file staging-activation-gates.test.ts is assert-harness (not vitest suite);
+     Production-forced-off / staging-on logic is code-covered; local node runner blocked by module resolution —
+     gate behavior re-verified via env postflight + Production AIPIFY_CORE_ENV=production
+
+NOT_RUN (separate approval required):
+  persistent E2E fixtures outside sealed scope
+  authenticated browser write/publish E2E (M-04/M-05/M-08)
+  shared marketing publish/storage RPCs (not in Y7)
+  Stripe · payouts · email · external marketing publication
+
+────────────────────────────────────────
+5) REMAINING BLOCKERS
+────────────────────────────────────────
+1. Staging Preview branch SUPABASE_SERVICE_ROLE_KEY type=sensitive decrypts empty on both projects —
+   server routes needing service role may fail until owner sets Staging-only service role on that branch.
+2. Staging Preview redeploys are READY; authenticated browser smoke still owner-gated.
+3. Persistent E2E fixtures still require separate owner YES (not in sealed Y1–Y7).
+4. Shared marketing publish/storage RPCs + SHARED_MARKETING_* flags = follow-up (outside Y7).
+5. Seller application / seat / sales-link / materials write flags = follow-up.
+6. aipify-platform-iz5z shared Production/Preview NEXT_PUBLIC_SUPABASE_URL row is empty (pre-existing);
+   branch override remains Staging-exclusive; do not use iz5z Production for this track.
+7. Visual/browser E2E on Staging Preview still needs owner session after READY + service-role fix.
+
+────────────────────────────────────────
+6) FORBIDDEN / NOT DONE
+────────────────────────────────────────
+No Production SQL
+No Production flags
+No Stripe
+No real payouts
+No email
+No external marketing publication
+No destructive cleanup
+No additional migrations beyond sealed Y1/Y2/Y3/Y7 candidates
+Sales Commission Center V1: NOT STARTED
+
+EXECUTED=true · COMPLETE=partial (SQL+flags+Preview redeploy READY; E2E/fixtures blocked as above)
+STOP after RESULT.

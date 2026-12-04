@@ -1,0 +1,95 @@
+AIPIFY_AGENT_4_STAGING_OPERATIONAL_COMPLETION_V9_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | COMPLETE=false
+Continues sealed V8 Y1–Y7. Sales Commission Center: NOT STARTED.
+
+────────────────────────────────────────
+1) SERVICE-ROLE RUNTIME STATUS
+────────────────────────────────────────
+Staging Preview branch: agent/design-pack-theme-runtime-preview-v14
+Projects: aipify-platform · aipify-platform-iz5z
+
+Evidence:
+  - Env row SUPABASE_SERVICE_ROLE_KEY EXISTS (type=sensitive)
+  - Comment on aipify-platform branch row: "V16 YES: Staging service_role for design-pack Preview branch only"
+  - Vercel Management API decrypt of sensitive = always empty (same for Production SR)
+  - Conclusion: empty API decrypt is Vercel protection, NOT proof of missing runtime value
+  - NEXT_PUBLIC_SUPABASE_URL branch = auedugihkduoaikfusqe (Staging exclusive)
+  - NEXT_PUBLIC_SUPABASE_ANON_KEY claims role=anon ref=auedugihkduoaikfusqe (not service_role)
+  - Production aipify-platform URL = qbcqoixhrvhnuwphefvw; AIPIFY_CORE_ENV=production
+  - Preview hosts protected by Vercel Authentication — unauthenticated runtime probe blocked (302)
+
+Exact owner action if authenticated Staging diagnostic returns serviceRoleConfigured=false:
+  YES Staging V9 set_service_role_preview_branch (see YES_PACK) — Staging key only, no Production rotate.
+
+New code: GET /api/app/sales-partner/staging-runtime-diagnostic (staging-only booleans).
+
+────────────────────────────────────────
+2) Y1–Y7 STILL INSTALLED (Staging auedugihkduoaikfusqe)
+────────────────────────────────────────
+Verified read-only 2026-12-04:
+  Y1 dual-membership assert = true
+  Y2 landings + commission rules tables = true
+  Y3 upsert recruitment + commission rule RPCs = true
+  Y7 channel_registry + formats = true (channels=9, formats=9)
+No re-apply performed.
+
+────────────────────────────────────────
+3) REMAINING FUNCTIONS — CODE vs BLOCKED
+────────────────────────────────────────
+CODE_READY this turn (fail-closed until V9 YES):
+  - Seller applications decide/list RPCs candidate (Y8)
+  - Seller seat activation already Core LIVE; APP gate now Staging-resolvable
+  - Sales links list/upsert/revoke RPCs + APP route wiring (Y8)
+  - Merchant materials list/upsert/publish + seller published read (Y8)
+  - Shared marketing publish/withdraw/list/seller-read/asset metadata RPCs (Y9)
+  - Staging gate helper extended for application/seat/links/materials/shared marketing flags
+  - Agent 3 coordination unchanged — emit-only presence/outbox contracts; no parallel engine; email transport OFF
+
+BLOCKED pending owner YES (YES_PACK):
+  - Apply Y8/Y9 SQL on Staging
+  - Flip V9 Staging Preview flags
+  - Synthetic fixtures create
+  - Authenticated Staging E2E (save/reload/publish/isolation)
+  - Private Storage bucket + signed URLs (explicit follow-up; Y9 registers metadata only)
+  - Service-role runtime boolean confirm via owner session / diagnostic after deploy
+
+────────────────────────────────────────
+4) STAGING YES PACK
+────────────────────────────────────────
+docs/platform/AIPIFY_AGENT_4_STAGING_OPERATIONAL_COMPLETION_V9_YES_PACK.text
+  Y8 SHA256=dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806
+  Y9 SHA256=4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766
+  Flags + fixtures + optional service_role set token included.
+
+────────────────────────────────────────
+5) E2E MATRIX (prepare — NOT_RUN)
+────────────────────────────────────────
+Anchors: SHARED_MARKETING_E2E_CASES + STAGING_E2E_FIXTURE_IDS
+  E01–E04 / E07–E08 = blocked_needs_yes (V9 SQL/flags/fixtures)
+  E05–E06 / E09 = code_contract
+  E10 = VISUAL_QA_BLOCKED (owner session)
+Merchant journey: recruitment/commission writers Staging-flaggable via Y4–Y6 already set;
+  applications/links/materials/shared publish need Y8/Y9 + flags.
+
+────────────────────────────────────────
+6) PR / DEPLOYMENT
+────────────────────────────────────────
+PR #769: https://github.com/aipify-project/aipify-platform/pull/769
+Branch: agent4/gp-sp-staging-operational-completion-v9-20261204
+SHA: 2403514d0
+Ordinary merge → LIVE when mandatory checks green.
+No Production SQL. No Production flags. No Stripe. No payouts. No email.
+No secret changes performed.
+
+────────────────────────────────────────
+7) VERDICT
+────────────────────────────────────────
+COMPLETE=false
+OPERATIONAL=no
+INTEGRATION_READY=no
+
+Reason: Core Y1–Y7 installed; V9 writers CODE_READY as candidates + APP gates/routes;
+operational E2E requires owner YES for Y8/Y9 SQL, flags, fixtures, and authenticated Staging proof.
+
+Sales Commission Center: NOT STARTED.
+STOP after RESULT.

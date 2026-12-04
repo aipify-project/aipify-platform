@@ -44,13 +44,34 @@ export async function GET() {
       return NextResponse.json({ error: "commercial_license_required" }, { status: 403 });
     }
 
+    if (!MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
+      return NextResponse.json({
+        ok: true,
+        program_id: commercial.snapshot.program.programId,
+        links: [],
+        empty_verified: true,
+        writes_activated: false,
+        notice: "sales_links_core_pending",
+      });
+    }
+
+    const { data, error } = await supabase.rpc("list_sales_partner_merchant_sales_links", {
+      p_program_key: "tenant_commercial",
+    });
+    if (error) {
+      return NextResponse.json(
+        { error: error.message, ok: false, writes_activated: true },
+        { status: 500 },
+      );
+    }
+
+    const payload = (data ?? {}) as { ok?: boolean; links?: unknown[]; program_id?: string };
     return NextResponse.json({
-      ok: true,
-      program_id: commercial.snapshot.program.programId,
-      links: [],
+      ok: payload.ok === true,
+      program_id: payload.program_id ?? commercial.snapshot.program.programId,
+      links: Array.isArray(payload.links) ? payload.links : [],
       empty_verified: true,
-      writes_activated: MERCHANT_SALES_LINK_WRITES_ACTIVATED,
-      notice: "sales_links_core_pending",
+      writes_activated: true,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "sales_links_failed";
@@ -102,10 +123,33 @@ export async function POST(request: Request) {
       });
     }
 
+    const idempotencyKey =
+      typeof body?.idempotencyKey === "string" && body.idempotencyKey.trim()
+        ? body.idempotencyKey.trim()
+        : `sales-link:${Date.now()}`;
+    const sellerMembershipId =
+      typeof body?.sellerMembershipId === "string" && body.sellerMembershipId.trim()
+        ? body.sellerMembershipId.trim()
+        : null;
+
+    const { data, error } = await supabase.rpc("upsert_sales_partner_merchant_sales_link", {
+      p_program_key: "tenant_commercial",
+      p_label: validated.value.label,
+      p_destination_url: validated.value.destinationUrl,
+      p_destination_path: validated.value.destinationPath,
+      p_seller_membership_id: sellerMembershipId,
+      p_idempotency_key: idempotencyKey,
+    });
+    if (error) {
+      return NextResponse.json({ saved: false, persisted: false, error: error.message }, { status: 500 });
+    }
+
+    const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; link?: unknown; reason?: string };
     return NextResponse.json({
-      saved: false,
-      persisted: false,
-      notice: "sales_link_core_writer_pending",
+      saved: payload.ok === true && payload.persisted === true,
+      persisted: payload.persisted === true,
+      link: payload.link ?? null,
+      notice: payload.reason ?? null,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "sales_links_write_failed";
