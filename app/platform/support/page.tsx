@@ -47,7 +47,16 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
     "feedback",
     "bug",
   ] as const;
-  const channelKeys = ["app_portal", "email", "chat", "phone", "assistant", "web", "partner"] as const;
+  const channelKeys = [
+    "app_portal",
+    "email",
+    "chat",
+    "phone",
+    "assistant",
+    "web",
+    "partner",
+    "merchant",
+  ] as const;
   const templateCategoryKeys = [
     "intake",
     "followup",
@@ -268,6 +277,9 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
       "partner",
       "partnerNote",
       "partnerNoteLive",
+      "merchant",
+      "merchantNote",
+      "merchantNoteLive",
       "module",
       "moduleNote",
       "kompis",
@@ -318,6 +330,33 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
       entryKinds: pick(t, "detail.entryKinds", entryKindKeys),
       deliveryLabels: pick(t, "detail.deliveryLabels", deliveryKeys),
       writeErrors: pick(t, "detail.writeErrors", writeErrorKeys),
+    },
+    v2: {
+      ...pick(t, "v2", [
+        "opsTitle",
+        "opsEyebrow",
+        "opsExclusiveNote",
+        "domain",
+        "domainUnavailable",
+        "licenseStatus",
+        "installationStatus",
+        "lastSignal",
+        "paidServiceStatus",
+        "scope",
+        "actionsTitle",
+        "actionsBlockedHint",
+        "secureAccessTitle",
+        "secureAccessBody",
+        "customerInfo",
+      ] as const),
+      actions: pick(t, "v2.actions", [
+        "view_public_embed",
+        "copy_public_embed",
+        "verify_installation",
+        "open_website",
+        "secure_access",
+        "installation_history",
+      ] as const),
     },
   };
 }
