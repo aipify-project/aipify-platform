@@ -1,6 +1,9 @@
--- CANDIDATE ONLY — do not apply without exact owner YES + SHA256.
--- Sales Commission Center V1: merchant conversion/commission/settlement readers +
--- documented manual settlement writers. Reuses Y2 tables. No money movement.
+-- REJECTED by project management (financial integrity) — DO NOT APPLY.
+-- Superseded by:
+--   20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+-- Rejected SHA256: b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+--
+-- Original intent (readers + settlement writers) retained only for history.
 -- Depends: Y2 operational core + Y8 writers helpers
 --   (_sp_branding_resolve_organization, _sp_branding_assert_write_actor,
 --    _sp_merchant_resolve_tenant_commercial_program).

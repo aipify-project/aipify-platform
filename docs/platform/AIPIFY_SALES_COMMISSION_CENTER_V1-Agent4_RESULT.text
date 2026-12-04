@@ -1,74 +1,60 @@
 AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_RESULT
 Agent 4 | 2026-12-04 | helpers=0
+Work: FINANCIAL INTEGRITY CORRECTION
 Worktree: /Users/veltrix/Development/wt-agent4-sales-commission-center-v1-20261204
 Branch: agent4/sales-commission-center-v1-20261204
-Repo: aipify-project/aipify-platform
-Round: FUNCTIONAL CORE COMPLETION (post PR #783 hub)
-Y1–Y10 Production: NOT re-executed. Hub: NOT rebuilt.
+Hub: NOT rebuilt (#783). Prior functional merge #785 preserved Agent 1/2 contracts.
 
 ────────────────────────────────────────
-1) WHAT SHIPPED (this round)
+1) REJECTED
 ────────────────────────────────────────
-Core readers + settlement writers (SQL CANDIDATE — not applied):
-  supabase/migrations/candidates/20261204230000_sales_partner_merchant_ledger_readers_settlements_v1.sql
-  SHA256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
-  RPCs: list_conversion_events · list_commission_ledger · list_settlements ·
-        list_seller_overview · create_settlement · transition_settlement
-  Table: sales_partner_merchant_settlement_lines
-  money_transfer=false on all settlement responses
-
-TS contracts:
-  lib/.../merchant-ledger-contracts.ts (+test) — Agent 2 activity/results
-  lib/.../commission-settlement-contracts.ts — calc/refund/period/export
-  lib/.../agent1-verified-payment-contract.ts — Agent 1 handoff gate
-
-APP wire (fail-closed):
-  app/api/app/sales-partner/ledger/route.ts
-  MERCHANT_LEDGER_CORE_READY=false until owner SQL YES + App flip
-
-Docs:
-  docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
-  docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent1_VERIFIED_PAYMENT_CONTRACT.text
-
-Tests: merchant-ledger-contracts.test.ts PASS (6) with commission-math.
+File: supabase/migrations/candidates/20261204230000_…_v1.sql
+SHA256: b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+Status: NOT APPROVED (annotated REJECTED in file header)
 
 ────────────────────────────────────────
-2) OWNERSHIP / HANDOFFS
+2) CORRECTED SEALED CANDIDATE
 ────────────────────────────────────────
-Agent 4: readers/settlement Core candidate + contracts + ledger API path — DONE (no apply).
-Agent 1: verified payment ingest — DOCUMENTED; Agent 1 STILL (no YES requested).
-Agent 2: consume mapConversionEventsToActivity + buildAgent2ResultsSummary — contracts LIVE in code.
-Agent 3: E01–E09 unchanged; send still BLOCKED.
-No parallel registries. No empty new dashboards. No money movement.
+File: supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+SHA256: 3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+
+Corrections:
+1. Eligibility — earned + payable event_kind + unreserved + refund/chargeback reconcile
+   via _sp_merchant_conversion_settlement_eligible; re-check before approve/paid
+2. Idempotency — sales_partner_merchant_settlement_idempotency (scoped unique + payload_hash);
+   notes never hold canonical identity; mismatch denied; transition replay safe
+3. Lifecycle — lines retained; void → released; paid → paid_locked; no duplicate active allocate
+4. Audit/RLS — record_trust_audit_event (actor/prev/new/ref/reason); RLS on lines + idempotency;
+   _sp_branding_assert_write_actor + tenant_commercial at RPC boundary
+5. Staging tests — scripts/staging/sales-commission-settlement-integrity-e2e.sql
+
+money_transfer=false always. No SQL apply. No Stripe/payouts/email/Production writes.
 
 ────────────────────────────────────────
-3) ACCEPTANCE DELTA
+3) PRESERVED
 ────────────────────────────────────────
-T09–T15 PARTIAL — refund/earn contracts + reader RPCs authored; LIVE blocked on SQL YES + Agent 1.
-T16–T20 PARTIAL — settlement create/transition candidate sealed; apply pending YES.
-T24 PARTIAL — report export contract present; UI export after readers LIVE.
-T30 BLOCKED — Staging E2E payment→settlement needs YES Staging token.
-T31 PENDING — this PR merge for ordinary code.
+Agent 1 verified-payment contract modules/docs — unchanged intent
+Agent 2 activity/results mappers — unchanged; eligibility constants added only
+MERCHANT_LEDGER_CORE_READY=false
 
 ────────────────────────────────────────
-4) YES PACK (summary)
+4) YES PACK
 ────────────────────────────────────────
-See AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
-Staging token requires:
+docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
+
+YES Staging SCC ledger settlements integrity V2:
   target=auedugihkduoaikfusqe
-  sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
   allow=SQL_READERS_AND_SETTLEMENT_WRITERS
   production=NO
-SQL_APPLY=forbidden_until_owner_YES
+  file=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  reject_sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
 
 ────────────────────────────────────────
 5) VERDICT
 ────────────────────────────────────────
-FUNCTIONAL_CORE_CODE=ready_for_ordinary_merge
-SQL_CANDIDATE=sealed
+SQL_CANDIDATE=sealed_v2_integrity
 SQL_APPLIED=false
-MERCHANT_LEDGER_CORE_READY=false
+REJECTED_V1=b7fd39a5…
 COMPLETE=false
-INTEGRATION_READY=no (Staging SQL YES + Agent 1 payment still required for full chain)
-Sales Commission Center: functional Core contracts + sealed YES PACK delivered.
 STOP.
