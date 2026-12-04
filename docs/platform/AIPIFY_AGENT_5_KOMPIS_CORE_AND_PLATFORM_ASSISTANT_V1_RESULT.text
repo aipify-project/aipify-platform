@@ -12,7 +12,7 @@ Knowledge Evolution & Video job=NOT STARTED
 - PR: https://github.com/aipify-project/aipify-platform/pull/765
 - Branch: agent/kompis-core-platform-assistant-v1-20261204
 - Base synced with origin/main (includes Stripe webhook P0 #763)
-- Candidate SHA: see HEAD after continuation commit on PR #765
+- Candidate SHA: `79d30185cf8cd1b9a2f5a48d4b910f94a90e058e`
 - Merge SHA: not merged yet
 - Production deployment: not LIVE from this continuation
 
