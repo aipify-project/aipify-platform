@@ -70,7 +70,7 @@ function TicketTable({ items, selectedId, viewerUserId, locale, labels, onOpen }
                   aria-selected={selected}
                   className={`cursor-pointer transition-colors hover:bg-[color:var(--aipify-surface-muted)] ${
                     selected
-                      ? "bg-violet-50 shadow-[inset_3px_0_0_var(--aipify-companion-purple)]"
+                      ? "bg-violet-50/80 shadow-[inset_3px_0_0_#16A34A]"
                       : ""
                   }`}
                   onClick={() => onOpen(row.id)}
@@ -159,7 +159,7 @@ function TicketCards({
               aria-current={selected ? "true" : undefined}
               className={`block w-full rounded-xl border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)] ${
                 selected
-                  ? "border-[color:var(--aipify-companion-purple)] bg-violet-50"
+                  ? "border-emerald-600 bg-violet-50/80 shadow-[inset_0_0_0_1px_#16A34A]"
                   : "border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] hover:bg-[color:var(--aipify-surface-muted)]"
               }`}
             >

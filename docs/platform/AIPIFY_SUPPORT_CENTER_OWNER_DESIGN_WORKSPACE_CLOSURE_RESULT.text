@@ -1,0 +1,73 @@
+AIPIFY_SUPPORT_CENTER_OWNER_DESIGN_WORKSPACE_CLOSURE_RESULT
+======================================================================
+Agent 3 · Owner design requirements — Platform Support workspace
+UTC: 2026-12-04T21:45:00Z
+CODE_READY=true · VISUAL_QA=owner (not claimed PASS from typecheck)
+
+Source requirements reopened:
+  ~/Downloads/Plattform Jobber/Arkiv/AIPIFY_SUPPORT_CENTER_V1-Agent3.text
+  ~/Downloads/Plattform Jobber/AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2-Agent3.text
+
+Owner confirmation retained:
+  Two-way Production support communication PASS (reply-author seal LIVE).
+  Preserve working Ticket Core · no SQL reapply · no Email Studio · no new design system.
+  Platform language selector deferred to Global Language Center.
+
+======================================================================
+DESIGN DELTA (ordinary code)
+======================================================================
+Three-column workspace (queue · conversation · customer info):
+  CSS grid minmax(260px,300px) · flexible center · minmax(260px,320px)
+  Independent column scroll · sticky ticket header · sticky composer
+
+Conversation vs activity separated:
+  Tabs: Conversation | Activity
+  Conversation: message bubbles (customer / support / internal note)
+  Activity: technical events and drafts only
+  Latest conversation messages at top (owner observation)
+  Original customer message pinned and always visible
+    (description seed when timeline has no matching opening message)
+
+Composer:
+  Single editor with tabs Reply to customer | Internal note
+  Drafts preserved when switching tabs
+  No side-by-side dual editors
+
+Customer info rail:
+  Uses Core-backed ops model (name, product, domain, license/install when relevant)
+  Header = Customer info · removed developer exclusivity copy from primary surface
+
+Copy / i18n:
+  Softened developer/placeholder wording (no RPC jargon in channel notes)
+  Fixed broken JSON in no/sv/da/pl/uk supportCenter.v2 blocks
+  New detail keys localized en/no/sv/da/pl/uk
+  Global Design Standard: green active selection · Companion Purple shell · Lucide icons
+
+Preserved:
+  Working reply/send/note/status/assign writers and Ticket Core contracts
+  No VOC SQL · no Presence reinstall · no Email Studio · no Stripe
+
+======================================================================
+FILES
+======================================================================
+components/platform/support-center/SupportTicketDetail.tsx
+components/platform/support-center/SupportTicketList.tsx
+components/platform/support-center/SupportCustomerOpsPanel.tsx
+components/platform/support-center/PlatformSupportCenterPanel.tsx
+components/platform/support-center/support-center-labels.ts
+app/platform/support/page.tsx
+lib/platform-portal/support-center/ticket-view.ts
+lib/platform-portal/support-center/support-center.test.ts
+locales/{en,no,sv,da,pl,uk}/platform.json
+
+======================================================================
+VERIFICATION
+======================================================================
+npx tsx lib/platform-portal/support-center/support-center.test.ts → ok
+npx tsx lib/platform-portal/support-center/v2/support-center-v2.contract.test.ts → ok
+Locale JSON parse + new detail keys present for core locales
+
+Owner visual acceptance still required for VISUAL_PASS / COMPLETE on design masters.
+
+STOP.
+END.

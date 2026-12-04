@@ -218,6 +218,14 @@ export type SupportCenterLabels = {
     detailError: string;
     description: string;
     noDescription: string;
+    conversation: string;
+    conversationEmpty: string;
+    originalRequest: string;
+    workspaceTabsAria: string;
+    composerTabsAria: string;
+    composerReplyTab: string;
+    composerNoteTab: string;
+    internalOnlyBadge: string;
     activity: string;
     noHistory: string;
     loadOlder: string;
