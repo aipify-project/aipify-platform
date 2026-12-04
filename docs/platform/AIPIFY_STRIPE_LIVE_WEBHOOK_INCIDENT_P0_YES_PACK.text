@@ -1,0 +1,76 @@
+# Sendt til Cursor
+AIPIFY_STRIPE_LIVE_WEBHOOK_INCIDENT_P0_YES_PACK
+Agent 1 | 2026-12-04 | AFTER P0 INVESTIGATION + COMPAT CODE
+PR: https://github.com/aipify-project/aipify-platform/pull/763
+Commit: 305f200dc2546a7e040934da8eae9466a5d3b41e
+SINGLE AGENT. No secrets in this pack. purchaseCtaAllowed unchanged.
+
+========================================================================
+EXECUTED (do not re-approve)
+========================================================================
+Read-only probes of aipify.tech / app.aipify.ai webhook paths (GET/OPTIONS/unsigned POST)
+Ordinary code: compatibility route + health classification on PR #763
+No destination disable · No live event resend · No Stripe/secret rotation · No SQL
+
+========================================================================
+NEXT OWNER SENDS (copy exact blocks)
+========================================================================
+
+YES_STRIPE_LIVE_WEBHOOK_AIPIFY_TECH_DOMAIN_REMAP_TO_APP_PRODUCTION
+  Purpose: Point hostname aipify.tech Production alias at the same Vercel project/deployment
+           that serves app.aipify.ai (aipify-platform) AFTER PR #763 is LIVE on that project,
+           so /api/payments/stripe/webhook is the compat re-export of /api/webhooks/stripe.
+  Preflight:
+    - PR #763 merged; both Production targets READY on identical git SHA including
+      app/api/payments/stripe/webhook/route.ts
+    - Vercel Domains: record current project for aipify.tech (today serving dpl_5B6SwRAw…)
+    - Confirm remap does not break marketing /no redirects unintentionally — use path-preserving alias
+  Effect: Stripe retries to we_1Tqj8z… hit current handler + STRIPE_WEBHOOK_SECRET of APP Production
+  Rollback: restore previous Vercel domain→project assignment
+  Stop: if signing secret on orphan project differs and cannot be aligned — prefer destination URL change instead
+  Forbidden: delete we_1Tqj8z… in same step; no new charges
+
+YES_STRIPE_LIVE_WEBHOOK_DESTINATION_WE_1TQJ8Z_DISABLE_AFTER_CANONICAL_GREEN
+  Destination: we_1Tqj8zJYPkrdM68V1SbCYbNF
+  URL: https://aipify.tech/api/payments/stripe/webhook
+  Only after:
+    1) Canonical we_1UhE4dJYPkrdM68VwTYx8GIB shows successful LIVE deliveries for required events
+    2) Backlog unique evt_ reconciled in Core (payment_events / licenses) with no duplicates
+  Action: disable (not delete) we_1Tqj8z… in Stripe LIVE Dashboard
+  Rollback: re-enable destination; do not create a third URL without YES
+  Stop: if any unique paid evt_ still missing in Core
+
+YES_STRIPE_LIVE_EVENT_RESEND_BACKLOG_WE_1TQJ8Z_TO_CANONICAL
+  Target destination: we_1UhE4dJYPkrdM68VwTYx8GIB
+  URL: https://app.aipify.ai/api/webhooks/stripe
+  Source: failed attempt list on we_1Tqj8z… (owner export of unique evt_ id + type)
+  Overlap warning: Stripe may still auto-retry we_1Tqj8z… — disable OR remap first, or accept Core evt_ idempotency only on canonical handler
+  Events minimum: checkout.session.completed, invoice.payment_succeeded, invoice.paid,
+                  customer.subscription.updated, customer.subscription.deleted
+  No new Checkout · No new charge · No refund · No manual license SQL
+  Verify: Stripe delivery 2xx AND Core rows for each evt_; no duplicate SP licenses
+
+YES_VERCEL_STRIPE_RUN_TOKEN_NEEDS_ATTENTION_AUDIT
+  Env names only:
+    AIPIFY_STRIPE_LIVE_EVENT_RESEND_RUN_TOKEN
+    AIPIFY_STRIPE_LIVE_WEBHOOK_DESTINATION_RUN_TOKEN
+  Scope: Production aipify-platform (+ iz5z if present)
+  Action: owner confirms whether values are required for gated commerce-ops routes or should be cleared
+  Forbidden without this YES: rotate, delete, or print values
+  Note: not proven as 503 root cause
+
+========================================================================
+OWNER CLICK PATHS (immediate)
+========================================================================
+Stripe LIVE Webhooks:
+  Developers → Webhooks → we_1Tqj8zJYPkrdM68V1SbCYbNF → failed deliveries export
+  Compare we_1UhE4dJYPkrdM68VwTYx8GIB for same events
+
+Vercel:
+  Domains → aipify.tech → which project + Production deployment
+  Logs → filter /api/payments/stripe/webhook
+
+APP health:
+  Platform → Payment Providers → Stripe card shows canonical we_1UhE4d… (not All systems operational)
+
+END.

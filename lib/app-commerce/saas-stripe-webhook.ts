@@ -9,6 +9,13 @@ export const AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_URL =
 export const AIPIFY_LEGACY_PAYMENT_PROVIDERS_STRIPE_WEBHOOK_URL =
   "https://api.aipify.ai/webhooks/stripe" as const;
 
+/** Stripe LIVE destination reporting repeated 503s (incident P0 2026-12-02). */
+export const AIPIFY_LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL =
+  "https://aipify.tech/api/payments/stripe/webhook" as const;
+
+export const AIPIFY_LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_DESTINATION_ID =
+  "we_1Tqj8zJYPkrdM68V1SbCYbNF" as const;
+
 /** Owner-created LIVE destination — signing secret lives only in Vercel Production Sensitive. */
 export const AIPIFY_SAAS_STRIPE_LIVE_WEBHOOK_DESTINATION_ID =
   "we_1UhE4dJYPkrdM68VwTYx8GIB" as const;
@@ -64,7 +71,7 @@ export function getSaasStripeWebhookAlignment(): SaasStripeWebhookAlignment {
       state: "native_delivery_unverified",
     },
     note:
-      "SaaS APP destination we_1UhE4d… is configured. Operator-signed processing verified (V20). Native Stripe→destination delivery still pending. Legacy api.aipify.ai / aipify.tech untouched — do not dual-register or delete without YES. Do not show All systems operational for commerce while native delivery and invoice reconcile remain open.",
+      "SaaS APP destination we_1UhE4d… is configured. Operator-signed processing verified (V20). Native Stripe→app.aipify.ai delivery still pending owner proof. Legacy destination we_1Tqj8z… → aipify.tech/api/payments/stripe/webhook is failing Stripe deliveries (503) and must not be deleted/disabled until YES after canonical delivery + reconcile. Do not show All systems operational while backlog or dual destinations remain open.",
   };
 }
 
