@@ -1,0 +1,92 @@
+AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_PRODUCTION_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Source Staging RESULT (PASS):
+  docs/platform/AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_STAGING_APPLY_RESULT.text
+Ordinary-code prerequisite:
+  PR #799 MERGED + Vercel Production SUCCESS
+  https://github.com/aipify-project/aipify-platform/pull/799
+  merge=2ef1dc05f27287b2d5a101e4c102a734ea8de90d
+
+STOP before Production SQL until owner sends the named token below.
+
+======================================================================
+YES_APPLY_PRODUCTION_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+======================================================================
+env=production:qbcqoixhrvhnuwphefvw
+staging=auedugihkduoaikfusqe (gate PASS — already applied)
+path=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+SHA256=7127f06d674b8cd4d057f4bc12d8f537c2569f58ada10abd1d471a19d643aea4
+rollback_capture_required=true
+  Capture Production pg_get_functiondef for BOTH functions BEFORE apply:
+    public.reply_app_portal_support_request(uuid, text, text)
+    public.create_app_portal_support_request(text, text, text, text, text)
+sealed_rollback_companion=
+  docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+  rollback_SHA256=5d291f84996fc74d0a61d2f6b11b3b47adf86f4eca11ebed6558e4ce4b02633e
+  (companion is Staging-era body restore; Production must prefer captured pre-apply defs)
+
+Apply rules:
+  1) Verify sealed SHA256 before apply
+  2) Apply BOTH corrected RPC definitions in ONE transaction
+  3) Preserve authorization, idempotency, tenant isolation, notification protections
+  4) Preserve FK platform_support_ticket_messages.author_user_id → auth.users
+  5) Do NOT drop FK · do NOT fabricate authors · do NOT bypass validation
+
+Postflight (Production):
+  reply_has_v_auth_uid=true
+  reply_plat_uses_auth=true (platform mirror insert uses auth.uid())
+  create seeds opening APP + Platform when description non-empty
+  grants EXECUTE to authenticated retained; no table grants creep
+  APP author_user_id = public.users.id · Platform mirror = auth.uid()
+
+Bounded Production verify (after YES apply only · synthetic + cleanup):
+  1 Customer creates support ticket
+  2 Platform receives original / opening message
+  3 Platform replies
+  4 APP receives reply
+  5 Customer replies (must not FK-fail — ticket 4C60A877 class)
+  6 Platform receives customer reply
+  7 Platform replies again
+  8 Full chronology both surfaces
+  9 No duplicate opening message
+  10 Internal notes remain private (direction=internal_note never on APP get)
+  11 Unauthorized / cross-tenant replies denied
+  12 Idempotent retries do not create duplicate messages
+  Include one legacy ticket without seeded opening message in regression
+
+Forbidden under this Production YES:
+  VOC SQL reinstall
+  Presence reinstall / Presence SQL
+  email / push mass-send
+  Production fixtures left behind
+  unnecessary builds
+  Staging re-apply (already PASS)
+
+Production RO baseline before YES (this cycle):
+  reply_has_v_auth_uid=false
+  reply_plat_uses_auth=false
+  create_seeds_opening=false
+  fk_auth_users=auth.users
+
+======================================================================
+OWNER SEND FORMAT
+======================================================================
+YES_APPLY_PRODUCTION_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+
+env=production:qbcqoixhrvhnuwphefvw
+
+path=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+SHA256=7127f06d674b8cd4d057f4bc12d8f537c2569f58ada10abd1d471a19d643aea4
+
+rollback_capture=required
+companion_rollback=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+rollback_SHA256=5d291f84996fc74d0a61d2f6b11b3b47adf86f4eca11ebed6558e4ce4b02633e
+
+Apply both corrected RPC definitions in one transaction.
+Run authenticated Production E2E steps 1–12 + legacy ticket regression.
+No VOC SQL. No Presence reinstall. No email/push. No fixtures left.
+Return Production RESULT. STOPP.
+
+STOP before Production SQL.
+END.
