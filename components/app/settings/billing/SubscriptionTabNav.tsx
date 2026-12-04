@@ -6,10 +6,12 @@ import {
 } from "@/lib/commercial-packages/subscription-tabs";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import {
-  FileText,
+  CreditCard,
   Gauge,
+  Globe,
   LayoutDashboard,
   Package,
+  Receipt,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -20,11 +22,19 @@ const TAB_ICONS: Partial<Record<SubscriptionTabId, LucideIcon>> = {
   overview: LayoutDashboard,
   products: Package,
   capacity: Gauge,
+  sites: Globe,
   license: ShieldCheck,
-  invoices: FileText,
+  invoices: Receipt,
+  payment: CreditCard,
 };
 
 const TAB_ORDER: readonly SubscriptionTabId[] = SUBSCRIPTION_VISIBLE_TAB_IDS;
+
+/** Active tab: green outline (#16A34A), not filled purple pills. */
+const ACTIVE_TAB_CLASS =
+  "border-2 border-[#16A34A] bg-white text-[#172033] shadow-sm ring-1 ring-[#16A34A]/15";
+const IDLE_TAB_CLASS =
+  "border border-[#E0E3EB] bg-[var(--app-soft-surface)] text-[#64748B] hover:border-[#7950DF]/40 hover:text-[#7950DF]";
 
 type SubscriptionTabNavProps = {
   active: SubscriptionTabId;
@@ -38,7 +48,7 @@ export function SubscriptionTabNav({ active, labels, onSelect }: SubscriptionTab
       <div
         role="tablist"
         aria-label={labels.overview}
-        className="flex min-w-max gap-1 px-1 sm:flex-wrap sm:min-w-0"
+        className="flex min-w-max gap-2 px-1 sm:flex-wrap sm:min-w-0"
       >
         {TAB_ORDER.map((id) => {
           const Icon = TAB_ICONS[id];
@@ -54,13 +64,15 @@ export function SubscriptionTabNav({ active, labels, onSelect }: SubscriptionTab
               aria-controls={`subscription-panel-${id}`}
               tabIndex={selected ? 0 : -1}
               onClick={() => onSelect(id)}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-colors motion-reduce:transition-none ${AppPremiumShell.focusRing} ${
-                selected
-                  ? "bg-[var(--app-primary)] text-white shadow-sm"
-                  : "bg-[var(--app-soft-surface)] text-[var(--app-text-muted)] hover:bg-[var(--app-primary-soft)] hover:text-[var(--app-primary)]"
+              className={`inline-flex h-9 shrink-0 items-center gap-2 rounded-xl px-3.5 text-sm font-medium transition-colors motion-reduce:transition-none sm:h-10 ${AppPremiumShell.focusRing} ${
+                selected ? ACTIVE_TAB_CLASS : IDLE_TAB_CLASS
               }`}
             >
-              <Icon aria-hidden className="size-4 shrink-0" strokeWidth={2} />
+              <Icon
+                aria-hidden
+                className={`size-[18px] shrink-0 ${selected ? "text-[#16A34A]" : "text-[#7950DF]"}`}
+                strokeWidth={2}
+              />
               <span>{labels[id]}</span>
             </button>
           );

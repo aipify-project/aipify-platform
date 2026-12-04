@@ -68,8 +68,38 @@ export type PortfolioLabels = {
   tabStore: string;
   tabAddons: string;
   tabCapacity: string;
+  tabSites: string;
   tabLicense: string;
   tabInvoices: string;
+  tabPayment: string;
+  centerTitle: string;
+  centerSubtitle: string;
+  kpiCustomerRelationship: string;
+  kpiActiveProducts: string;
+  kpiFixedCosts: string;
+  kpiPaymentStatus: string;
+  actionAddWebsite: string;
+  actionPaymentInfo: string;
+  exploreStoreLink: string;
+  sitesEmpty: string;
+  sitesManage: string;
+  paymentMethodsTitle: string;
+  paymentMethodsBody: string;
+  paymentPortalCta: string;
+  paymentPortalUnavailable: string;
+  paymentInvoiceAddress: string;
+  paymentAddressUnavailable: string;
+  paymentUpcoming: string;
+  fixedCostsUnavailable: string;
+  invoiceStatusPaid: string;
+  invoiceStatusOpen: string;
+  invoiceStatusDraft: string;
+  invoiceStatusVoid: string;
+  invoiceStatusUncollectible: string;
+  invoiceStatusUnknown: string;
+  loadUnavailableRetry: string;
+  packageInfoUnavailable: string;
+  secondaryMyLicense: string;
   plannedCatalogNote: string;
   freeName: string;
   standardName: string;
@@ -161,8 +191,38 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     tabStore: t(`${NS}.tabStore`),
     tabAddons: t(`${NS}.tabAddons`),
     tabCapacity: t(`${NS}.tabCapacity`),
+    tabSites: t(`${NS}.tabSites`),
     tabLicense: t(`${NS}.tabLicense`),
     tabInvoices: t(`${NS}.tabInvoices`),
+    tabPayment: t(`${NS}.tabPayment`),
+    centerTitle: t(`${NS}.centerTitle`),
+    centerSubtitle: t(`${NS}.centerSubtitle`),
+    kpiCustomerRelationship: t(`${NS}.kpiCustomerRelationship`),
+    kpiActiveProducts: t(`${NS}.kpiActiveProducts`),
+    kpiFixedCosts: t(`${NS}.kpiFixedCosts`),
+    kpiPaymentStatus: t(`${NS}.kpiPaymentStatus`),
+    actionAddWebsite: t(`${NS}.actionAddWebsite`),
+    actionPaymentInfo: t(`${NS}.actionPaymentInfo`),
+    exploreStoreLink: t(`${NS}.exploreStoreLink`),
+    sitesEmpty: t(`${NS}.sitesEmpty`),
+    sitesManage: t(`${NS}.sitesManage`),
+    paymentMethodsTitle: t(`${NS}.paymentMethodsTitle`),
+    paymentMethodsBody: t(`${NS}.paymentMethodsBody`),
+    paymentPortalCta: t(`${NS}.paymentPortalCta`),
+    paymentPortalUnavailable: t(`${NS}.paymentPortalUnavailable`),
+    paymentInvoiceAddress: t(`${NS}.paymentInvoiceAddress`),
+    paymentAddressUnavailable: t(`${NS}.paymentAddressUnavailable`),
+    paymentUpcoming: t(`${NS}.paymentUpcoming`),
+    fixedCostsUnavailable: t(`${NS}.fixedCostsUnavailable`),
+    invoiceStatusPaid: t(`${NS}.invoiceStatusPaid`),
+    invoiceStatusOpen: t(`${NS}.invoiceStatusOpen`),
+    invoiceStatusDraft: t(`${NS}.invoiceStatusDraft`),
+    invoiceStatusVoid: t(`${NS}.invoiceStatusVoid`),
+    invoiceStatusUncollectible: t(`${NS}.invoiceStatusUncollectible`),
+    invoiceStatusUnknown: t(`${NS}.invoiceStatusUnknown`),
+    loadUnavailableRetry: t(`${NS}.loadUnavailableRetry`),
+    packageInfoUnavailable: t(`${NS}.packageInfoUnavailable`),
+    secondaryMyLicense: t(`${NS}.secondaryMyLicense`),
     plannedCatalogNote: t(`${NS}.plannedCatalogNote`),
     freeName: t(`${NS}.freeName`),
     standardName: t(`${NS}.standardName`),

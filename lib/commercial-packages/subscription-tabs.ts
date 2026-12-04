@@ -1,8 +1,9 @@
 /**
- * APP Abonnement Premium V3 — internal tab contract (?tab=).
+ * APP Subscription & License Center — internal tab contract (?tab=).
  * Sidebar keeps a single Abonnement entry; deep-links land on the matching tab.
  *
- * Visible tabs (owner V2): Oversikt | Mine produkter | Kapasitet | Lisens | Fakturaer.
+ * Visible tabs: Oversikt | Mine produkter | Kapasitet og bruk | Nettsteder |
+ * Lisenser | Fakturaer | Betaling.
  * Produktbutikk is the global `/app/explore` destination.
  * `?tab=store` / `addons` are deep-link aliases that redirect to `/app/explore`.
  */
@@ -13,8 +14,10 @@ export const SUBSCRIPTION_TAB_IDS = [
   "store",
   "addons",
   "capacity",
+  "sites",
   "license",
   "invoices",
+  "payment",
 ] as const;
 
 export type SubscriptionTabId = (typeof SUBSCRIPTION_TAB_IDS)[number];
@@ -24,8 +27,10 @@ export const SUBSCRIPTION_VISIBLE_TAB_IDS: readonly SubscriptionTabId[] = [
   "overview",
   "products",
   "capacity",
+  "sites",
   "license",
   "invoices",
+  "payment",
 ];
 
 export const DEFAULT_SUBSCRIPTION_TAB: SubscriptionTabId = "overview";
@@ -49,12 +54,21 @@ const ALIASES: Record<string, SubscriptionTabId> = {
   capacity: "capacity",
   usage: "capacity",
   kapasitet: "capacity",
+  sites: "sites",
+  websites: "sites",
+  nettsteder: "sites",
+  domains: "sites",
   license: "license",
   licence: "license",
   lisens: "license",
+  licenses: "license",
+  lisenser: "license",
   invoices: "invoices",
   fakturaer: "invoices",
   billing: "invoices",
+  payment: "payment",
+  betaling: "payment",
+  "payment-methods": "payment",
 };
 
 export function isSubscriptionTabId(value: unknown): value is SubscriptionTabId {
@@ -85,6 +99,7 @@ export function legacyPathToSubscriptionTab(pathname: string): SubscriptionTabId
   if (pathname.startsWith("/app/settings/modules")) return "store";
   if (pathname.startsWith("/app/license") || pathname.startsWith("/app/licenses")) return "license";
   if (pathname.startsWith("/app/settings/billing/packages")) return "store";
+  if (pathname.startsWith("/app/settings/billing/payment-providers")) return "payment";
   if (pathname.startsWith("/app/settings/billing") && !pathname.includes("payment-providers")) {
     return "overview";
   }

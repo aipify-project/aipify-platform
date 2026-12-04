@@ -1,0 +1,136 @@
+AIPIFY_SUBSCRIPTION_LICENSE_CENTER_V1 — Agent 2 RESULT
+Date: 2026-12-04 | Owner: Aipify Group AS | Agent: 2
+Work file: /Users/veltrix/Downloads/App Panel Jobber/AIPIFY_SUBSCRIPTION_LICENSE_CENTER_V1-Agent2.text
+Repo: aipify-project/aipify-platform
+Branch: agent/app-subscription-license-center-v1-20261204
+Worktree: /Users/veltrix/Development/aipify-app-subscription-license-center-v1-20261204
+Base HEAD at start: 732de4ba5 (origin/main after Product Store #767)
+
+================================================================
+STATUS
+================================================================
+CODE shipped for APP Subscription & License Center upgrade on existing Core.
+COMPLETE = NO (authenticated visual QA, Stripe E2E with Agent 1, dual Production alias verify NOT_RUN).
+CODE_LIVE = pending green CI / merge / deploy.
+NO SQL apply · NO Stripe mutation · NO Production writes · NO license model/schema/RPC/key/access change.
+Product Store #761/#762 left untouched (CODE_LIVE).
+
+================================================================
+LICENSE MODEL — READ-ONLY ANSWER (T02)
+================================================================
+Question: one license per customer vs per-product licenses?
+
+Conclusion: ONE workspace / customer Aipify license code + separate product entitlements (not duplicate license codes).
+
+Sources (read-only):
+1. lib/license/types.ts — CustomerLicenseCenterRpc / LicenseCenterOverview
+   - has_license_code / license_code (single masked customer code)
+   - subscription.{planName, planType, renewalDate, …}
+   - app_subscription_license_status
+2. get_customer_license_center RPC (consumed by TrustLicenseCenterPanel / companion / ACP)
+3. lib/commercial-packages/load-kompis-product-access.ts
+   - Workspace license: get_app_organization_context → plan_name, license_status
+   - Kompis Web: loadWebsiteKompisLicenseQuotaRead (module/plan entitlement)
+   - Kompis Bedrift: is_tenant_module_enabled(KOMPIS_BEDRIFT_MODULE_KEY)
+   - Sales Partner: readTenantCommercialLicenseForOwner → presentCommercialEntitlement
+4. lib/sales-partner-commercial-product/commercial-entitlement-presentation.ts
+   - ownership licensed|not_licensed|unknown + capacity meter (not a second Aipify license code)
+5. Reveal path: RevealCustomerAppLicenseCodeResponse (existing reveal only; not extended)
+
+UI rule applied: keep one masked workspace license in Lisenser tab; show product rights on Mine produkter / Kapasitet as entitlements — no invented product license keys; no schema/RPC/access changes (T03–T06).
+
+================================================================
+SALES PARTNER CAPACITY 0/10 vs 1/10 (T18)
+================================================================
+Cause documented in lib/sales-partner-commercial-product/tenant-membership-summary.ts:
+- Core snapshot active_seller_count includes program_owner memberships.
+- Seller-facing dashboards that count role=seller only can show 0 while Abonnement meter shows 1/10 (owner counted in snapshot).
+This job did NOT change Core enforcement. APP capacity still reads presentCommercialEntitlement snapshot (Agent 4 shared definition). Aligning all surfaces to seller-only requires Agent 4 coordinated membership summary wiring — documented, not mutated here.
+
+================================================================
+INVOICE EMPTY + PAID (P0 / T30–T31)
+================================================================
+Cause: Subscription invoices tab previously rendered CommerceInvoicesPanel (Stripe hosted — had SKOURGLZ-0001) AND EnterpriseInvoiceDetailsPanel (platform enterprise bridge empty / not wired for self-serve).
+Fix: invoices tab now uses ONE authoritative projection — CommerceInvoicesPanel only (/api/app-commerce/invoices → buildCommerceInvoiceReadModel). No false empty when Stripe rows exist. Enterprise panel removed from this tab (still available on legacy invoice-details routes if used). Status labels localized (paid → Betalt / Paid). Amounts via formatAppMoney (2 decimals).
+
+================================================================
+FILE MAP (primary)
+================================================================
+lib/commercial-packages/subscription-tabs.ts — +sites +payment; 7 visible tabs
+lib/commercial-packages/format-app-money.ts (+ test) — 2dp money helper
+lib/commercial-packages/portfolio-labels.ts — new center/KPI/payment/sites/status keys
+lib/commercial-packages/index.ts — export format-app-money
+lib/app-portal/customer-catalog/presentation.ts — formatCatalogPrice 2dp
+components/app/settings/billing/SubscriptionTabNav.tsx — green outline active; Receipt/Globe/CreditCard
+components/app/settings/billing/SubscriptionWorkspace.tsx — 7-tab UX, overview KPIs + actions, sites, payment
+components/app/settings/billing/CommerceInvoicesPanel.tsx — table + 2dp + localized status
+components/app/settings/billing/AddExtraWebsitesCard.tsx — hide empty discount badge
+app/app/account/subscription/page.tsx — tab labels, payment address read, center title
+locales/{en,no,sv,da,pl,uk,es}/customer-app/settings.json — portfolio copy
+lib/commercial-packages/*.test.ts — tabs / billing route / money
+
+================================================================
+DESIGN MATRIX D01–D15 (summary)
+================================================================
+D01 1560 AppLayoutClasses retained
+D02 tokens / green active outline #16A34A / purple #7950DF icons
+D03 compact header title+subtitle+status
+D04 seven tabs icon+text, green outline, deep-link ?tab=
+D05 card radius/border/gap preserved
+D06 Lucide product/function icons (not logo-per-product on tabs)
+D07 AipifyStatusBadge icon+text
+D08 primary purple CTAs; portal secondary risk unchanged
+D09 overview four KPIs
+D10 Mine produkter reuses KompisProductPortfolio / product-hero read model
+D11 invoices compact table
+D12 capacity meters 80/100 color thresholds; unknown ≠ 0
+D13 no new dialogs
+D14 Product Store catalog untouched
+D15 VISUAL_QA_BLOCKED — no authenticated browser session in this agent run
+
+================================================================
+TEST MATRIX T01–T50 (abbrev)
+================================================================
+T01 PASS worktree/branch isolated from main work
+T02 PASS license mapping documented above
+T03 PASS no license schema/RPC/key/access diffs
+T04–T06 PASS TrustLicenseCenterPanel unchanged contract
+T07 PASS seven tabs in SUBSCRIPTION_VISIBLE_TAB_IDS + parse aliases
+T08 PASS /app/account/invoices redirect retained (existing)
+T09 PASS AppLayoutClasses / 1560 reference
+T10–T15 PARTIAL — unit coverage; Sales Partner NO copy fixed; visual NOT_RUN
+T16 PASS no Growth Partner leakage added
+T17 PASS product-hero ownership rules unchanged
+T18 DOCUMENTED (snapshot vs seller-only)
+T19–T22 PARTIAL unit; Free quota Core not changed
+T23–T24 PASS formatAppMoney / formatCatalogPrice 299,50; no hardcoded 50% badge on sites order card
+T25 PASS money tests 499.00 / 0.00 / 2500 / negative
+T26–T29 NOT_RUN / checkout still gated (Agent 1)
+T30–T31 PASS single Commerce invoice projection
+T32–T34 PARTIAL — status localized; full filters/credit notes deferred to Agent 1 data
+T35–T39 NOT_RUN authenticated / no Stripe writes
+T40 PASS locales en/no/sv/da/pl/uk/es portfolio keys
+T41–T44 PARTIAL static; regression unit OK for commercial-packages
+T45 PARTIAL unit tests green; full CI on PR
+T46–T48 NOT_RUN / VISUAL_QA_BLOCKED
+T49 PASS no secrets in this RESULT
+T50 COMPLETE=NO
+
+================================================================
+KNOWN BLOCKERS
+================================================================
+- Authenticated E2E + screenshots per tab/viewport (owner visual QA)
+- Stripe portal return URL still legacy create-portal-session contract (no Stripe YES)
+- Design Pack product card on Mine produkter still catalog/dashboard shared model — not duplicated here; Product Store remains authority
+- Seller-only capacity alignment with Agent 4 membership summary
+- Full invoice subfilters (upcoming/unpaid/paid/credit) need Agent 1 projection completeness
+
+================================================================
+PR / DEPLOY
+================================================================
+PR: (filled after create)
+Merge SHA: pending
+Production aliases: NOT_RUN this job
+YES_PACK: none (no protected mutations requested)
+
+END OF RESULT.
