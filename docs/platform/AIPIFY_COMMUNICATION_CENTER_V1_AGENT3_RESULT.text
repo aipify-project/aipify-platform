@@ -106,8 +106,16 @@ E2E / visual QA: NOT RUN (owner login required) → not claimed PASS
 ----------------------------------------------------------------------
 6. RELEASE
 ----------------------------------------------------------------------
-PR / merge SHA / Preview / Production deploy: filled after ordinary-code PR merges green.
+PR: https://github.com/aipify-project/aipify-platform/pull/787 MERGED
+HEAD commit: 89c54958de73b5b5a8786b2d0e7d6b86b7c1635b
+Merge SHA (main): c56efaab587c1f108d1731f3e0767d2c937c418f
+Support V2 prior merge: #786 @ 0297ae9ef86ee31b0b882cc2c44c774619d89720
 Support V2 YES pack kept for later vault / professional services / checkout activation.
+Vercel Preview deploys were in progress at merge; no extra redeploy polling in this job.
+RESULT SHA256: 13343767268a01b84af486ace40b34a036198287059347b1fbdc0af2f6c3ade5
+YES PACK SHA256: 0f4f739ae5cf887afaa1a7d3cd8688d13c6e00a736c04dc091aca9e6288aab7a
+Unread SQL candidate SHA256: 9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+Downloads copies: /Users/veltrix/Downloads/App Panel Jobber/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_{RESULT,YES_PACK}.text
 
 ----------------------------------------------------------------------
 7. BLOCKERS / NEXT
