@@ -2,7 +2,9 @@ AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2 — RESULT
 Agent 3 | Job started from owner YES (START SUPPORT CENTER V2)
 COMPLETE=false (Ticket Core preserved; V2 contracts + exclusive ops rail shipped; vault/checkout/email/SQL remain fail-closed)
 
-CODE_LIVE=pending_merge (ordinary PR when checks green)
+CODE_LIVE=pending_merge
+PR: https://github.com/aipify-project/aipify-platform/pull/786 OPEN / MERGEABLE
+Checks at RESULT time: aipify-platform-iz5z PASS · aipify-platform still deploying · merge deferred until both green (Cost Control: no further polling)
 
 ═══════════════════════════════════════════════════════════════════════════════
 SHARED MARKETING GATE — DISCREPANCY CLARIFIED
