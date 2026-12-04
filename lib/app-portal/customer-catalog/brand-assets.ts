@@ -13,7 +13,12 @@ export const APP_STORE_KNOWN_PRODUCT_HEROES: Record<string, string> = {
   "kompis-web": "/brand/kompis-web-product-visual.png",
   kompis_bedrift: "/brand/kompis-bedrift-product-visual.png",
   "kompis-bedrift": "/brand/kompis-bedrift-product-visual.png",
-  // Use the shared product icon until an approved hero is available.
+  sales_partner: "/brand/sales-partner-product-visual.png",
+  "sales-partner": "/brand/sales-partner-product-visual.png",
+  sales_partner_commercial: "/brand/sales-partner-product-visual.png",
+  design_pack: "/brand/design-pack-product-visual.png",
+  "design-pack": "/brand/design-pack-product-visual.png",
+  aipify_design_pack: "/brand/design-pack-product-visual.png",
 };
 
 export function resolveAppStoreHeroSrc(input: {

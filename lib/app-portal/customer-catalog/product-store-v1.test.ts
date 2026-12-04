@@ -55,7 +55,10 @@ test("approved presentation joins only explicit offer variants and never passes 
     dependsOnProductKeys: [],
     openHref: null,
     checkoutEnabled: false,
-    prices: [{ amount: 299.5, currency: "NOK", interval: "month", variantKey: "business", offerId: "fixture-offer" }],
+    prices: [
+      { amount: 499, currency: "NOK", interval: "month", offerId: "sales_partner_commercial_starter_month_nok" },
+      { amount: 299.5, currency: "NOK", interval: "month", variantKey: "business", offerId: "fixture-offer" },
+    ],
   };
   const canonical = {
     productKey: "sales_partner_commercial",
@@ -67,7 +70,7 @@ test("approved presentation joins only explicit offer variants and never passes 
   } as UnifiedCatalogProduct;
   const result = applyApprovedStorePresentation(product, [canonical], "no");
   assert.deepEqual(result.plans?.map((plan) => [plan.id, plan.prices.map((price) => price.amount)]), [
-    ["starter", []], ["business", [299.5]],
+    ["starter", [499]], ["business", [299.5]],
   ]);
   assert.ok(!JSON.stringify(result.plans).includes("fixture-offer"));
   assert.equal(applyApprovedStorePresentation(product, [{ ...canonical, app: { ...canonical.app, source: "registry_fallback" } }], "no"), product);
@@ -78,7 +81,14 @@ test("detail routes, media and currency keep predictable boundaries", () => {
     "/app/explore?category=mine&product=design_pack&tab=pricing");
   assert.equal(getStoreProductTab(["pricing"]), "overview");
   assert.equal(getStoreProductTab("faq"), "faq");
-  assert.equal(resolveAppStoreHeroSrc({ productId: "design_pack", imagePath: null }), null);
+  assert.equal(
+    resolveAppStoreHeroSrc({ productId: "design_pack", imagePath: null }),
+    "/brand/design-pack-product-visual.png",
+  );
+  assert.equal(
+    resolveAppStoreHeroSrc({ productId: "sales_partner", imagePath: null }),
+    "/brand/sales-partner-product-visual.png",
+  );
   assert.equal(resolveAppStoreHeroSrc({ productId: "constructor", imagePath: "/brand/../private.png" }), null);
   assert.match(formatCatalogPrice(299.5, "NOK", "no") ?? "", /299,50/);
   assert.equal(formatCatalogPrice(-5, "NOK", "no"), null);
@@ -90,7 +100,8 @@ test("Product Store labels exist in all active locales", () => {
     const t = createTranslator({ customerApp: dictionary });
     const labels = buildCustomerCatalogLabels(t);
     for (const key of ["mine", "faq", "capacityUsed", "quotaTotal", "quotaMonthly", "backToStore",
-      "currentPlan", "taxInclusive", "contactSupport", "retry"] as const) {
+      "currentPlan", "taxInclusive", "contactSupport", "retry", "askKompis", "priceFrom",
+      "faqIntro", "integrationsBody", "securityBody"] as const) {
       assert.ok(dictionary.customerCatalog[key]?.trim(), `${locale}/${key}`);
       assert.equal(labels[key], dictionary.customerCatalog[key], `${locale}/${key}`);
     }

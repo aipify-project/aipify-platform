@@ -78,6 +78,15 @@ export type CustomerCatalogLabels = {
   closePurchase: string;
   purchaseDialogTitle: string;
   noCommitment: string;
+  integrationsBody: string;
+  securityBody: string;
+  faqIntro: string;
+  faqPurchaseQ: string;
+  faqPurchaseA: string;
+  faqSupportQ: string;
+  faqSupportA: string;
+  askKompis: string;
+  priceFrom: string;
 };
 
 export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels {
@@ -173,5 +182,14 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     closePurchase: pick("closePurchase"),
     purchaseDialogTitle: pick("purchaseDialogTitle"),
     noCommitment: pick("noCommitment"),
+    integrationsBody: pick("integrationsBody"),
+    securityBody: pick("securityBody"),
+    faqIntro: pick("faqIntro"),
+    faqPurchaseQ: pick("faqPurchaseQ"),
+    faqPurchaseA: pick("faqPurchaseA"),
+    faqSupportQ: pick("faqSupportQ"),
+    faqSupportA: pick("faqSupportA"),
+    askKompis: pick("askKompis"),
+    priceFrom: pick("priceFrom"),
   };
 }

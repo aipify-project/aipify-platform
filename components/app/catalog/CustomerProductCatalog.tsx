@@ -108,7 +108,7 @@ export function CustomerProductCatalog({
               benefits={resolveCatalogProductBenefits(product, labels, locale)}
               labels={labels} locale={locale} interval={interval}
               detailsHref={catalogHref({ category: activeCategory, interval, product: product.id })}
-              pricingHref={catalogHref({ category: activeCategory, interval, product: product.id, tab: "pricing" })}
+              pricingHref={`${catalogHref({ category: activeCategory, interval, product: product.id })}#plans`}
             />
           ))}
         </div>

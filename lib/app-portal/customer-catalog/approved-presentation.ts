@@ -1,6 +1,7 @@
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog/types";
 import { formatVariantQuotaLabel } from "@/lib/product-catalog/variants";
 import type { CatalogProduct } from "./model";
+import { offerMatchesVariantKey } from "./match-offer-variant";
 
 const canonicalProductKeys: Readonly<Record<string, string>> = {
   website_kompis: "kompis_web",
@@ -30,15 +31,23 @@ export function applyApprovedStorePresentation(
     approvedMedia,
     plans: source.variants.flatMap((variant) => {
       const label = variant.customerLabel.trim();
-      if (!variant.active || !label || /^(customerApp\.|[a-z]+_[a-z_]+$)/.test(label)) return [];
+      // Reject raw technical codes / i18n keys as customer-facing plan names.
+      if (!variant.active || !label || /^(customerApp\.|[a-z]+_[a-z0-9_]+$)/.test(label)) return [];
+      const prices = product.prices
+        .filter((price) => offerMatchesVariantKey(price, variant.variantKey))
+        .map((price) => ({
+          amount: price.amount,
+          currency: price.currency,
+          interval: price.interval,
+          tax: price.tax ?? "unknown" as const,
+        }));
       return [{
         id: variant.variantKey,
         label,
         quota: variant.quotaValue == null ? null : formatVariantQuotaLabel(variant, locale),
         quotaKind: variant.quotaKind,
         annualRenewsQuotaMonthly: variant.annualRenewsQuotaMonthly,
-        prices: product.prices.filter((price) => price.variantKey === variant.variantKey)
-          .map((price) => ({ amount: price.amount, currency: price.currency, interval: price.interval, tax: price.tax ?? "unknown" })),
+        prices,
       }];
     }),
   };
