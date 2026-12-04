@@ -65,14 +65,16 @@ export default function SupportCustomerOpsPanel({
     <aside className="flex h-full min-h-0 flex-col gap-4 overflow-y-auto rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4">
       <header className="min-w-0">
         <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
-          {v2.opsEyebrow}
+          {v2.customerInfo}
         </p>
         <h3 className="mt-1 break-words text-base font-semibold text-[color:var(--aipify-text)]">
           {model.customerName}
         </h3>
-        <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-          {model.compactAccountContext ? v2.opsAccountNote : v2.opsExclusiveNote}
-        </p>
+        {model.compactAccountContext ? (
+          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+            {v2.opsAccountNote}
+          </p>
+        ) : null}
       </header>
 
       <dl className="grid gap-3 text-sm">
@@ -174,9 +176,11 @@ export default function SupportCustomerOpsPanel({
             );
           })}
         </div>
-        <p className="mt-2 text-xs text-[color:var(--aipify-text-secondary)]">
-          {v2.actionsBlockedHint}
-        </p>
+        {model.actions.some((action) => !action.available) ? (
+          <p className="mt-2 text-xs text-[color:var(--aipify-text-secondary)]">
+            {v2.actionsBlockedHint}
+          </p>
+        ) : null}
       </div>
 
       <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-3 text-sm text-[color:var(--aipify-text)]">

@@ -250,6 +250,81 @@ export function resolveTicketDescription(
   return full ?? fallbackPreview;
 }
 
+const CONVERSATION_KINDS: ReadonlySet<SupportTimelineEntryKind> = new Set([
+  "customer_message",
+  "reply",
+  "internal_note",
+]);
+
+function normalizeCompareText(value: string): string {
+  return value.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
+/**
+ * Split timeline into conversation bubbles vs technical activity, and keep the
+ * original customer request visible even when only the ticket description exists.
+ * Conversation is newest-first (owner design: latest message at top).
+ */
+export function buildSupportConversationView(
+  entries: SupportTimelineEntry[],
+  description: string,
+): {
+  originalRequest: SupportTimelineEntry | null;
+  conversation: SupportTimelineEntry[];
+  activity: SupportTimelineEntry[];
+} {
+  const conversationRaw = entries.filter((e) => CONVERSATION_KINDS.has(e.kind));
+  const activity = entries
+    .filter((e) => !CONVERSATION_KINDS.has(e.kind))
+    .slice()
+    .sort((a, b) => {
+      const ta = a.at ? Date.parse(a.at) : 0;
+      const tb = b.at ? Date.parse(b.at) : 0;
+      if (tb !== ta) return tb - ta;
+      return b.id.localeCompare(a.id);
+    });
+
+  const desc = description.trim();
+  const descNorm = desc ? normalizeCompareText(desc) : "";
+  const hasMatchingCustomer = Boolean(
+    descNorm &&
+      conversationRaw.some(
+        (e) =>
+          e.kind === "customer_message" &&
+          normalizeCompareText(e.text) === descNorm,
+      ),
+  );
+
+  const originalRequest: SupportTimelineEntry | null =
+    desc && !hasMatchingCustomer
+      ? {
+          id: "original-request",
+          kind: "customer_message",
+          text: desc,
+          at: null,
+          deliveryStatus: null,
+        }
+      : desc && hasMatchingCustomer
+        ? conversationRaw.find(
+            (e) =>
+              e.kind === "customer_message" &&
+              normalizeCompareText(e.text) === descNorm,
+          ) ?? null
+        : conversationRaw.find((e) => e.kind === "customer_message") ?? null;
+
+  const conversation = conversationRaw
+    .filter((e) => !(originalRequest && e.id === originalRequest.id))
+    .slice()
+    .sort((a, b) => {
+      const ta = a.at ? Date.parse(a.at) : 0;
+      const tb = b.at ? Date.parse(b.at) : 0;
+      if (tb !== ta) return tb - ta;
+      return b.id.localeCompare(a.id);
+    });
+
+  return { originalRequest, conversation, activity };
+}
+
 /** Short, display-only ticket reference. */
 export function ticketReference(id: string): string {
   return id.slice(0, 8).toUpperCase();

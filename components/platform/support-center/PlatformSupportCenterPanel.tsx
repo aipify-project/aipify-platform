@@ -879,8 +879,8 @@ export default function PlatformSupportCenterPanel({
       : null;
 
     return (
-      <div className="grid gap-4 xl:grid-cols-[minmax(16rem,19rem)_minmax(0,1fr)_minmax(16rem,20rem)] lg:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)]">
-        <div className="hidden lg:block">
+      <div className="grid gap-4 xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(260px,320px)] lg:grid-cols-[minmax(260px,300px)_minmax(0,1fr)] xl:items-start">
+        <div className="hidden max-h-[calc(100vh-12rem)] overflow-y-auto lg:block">
           {visibleItems.length > 0 ? (
             <SupportTicketList
               items={visibleItems}
@@ -896,7 +896,7 @@ export default function PlatformSupportCenterPanel({
             </p>
           )}
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 min-h-0">
           {selectedTicket ? (
             <SupportTicketDetail
               labels={labels}
@@ -956,7 +956,7 @@ export default function PlatformSupportCenterPanel({
           )}
         </div>
         {opsModel ? (
-          <div className="hidden min-h-0 xl:block">
+          <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto xl:block">
             <SupportCustomerOpsPanel
               labels={labels}
               model={opsModel}
