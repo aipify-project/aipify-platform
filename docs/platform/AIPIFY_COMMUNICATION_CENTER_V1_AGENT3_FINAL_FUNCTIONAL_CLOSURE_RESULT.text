@@ -3,8 +3,10 @@ AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_FINAL_FUNCTIONAL_CLOSURE_RESULT
 Agent 3 · Communication Center V1 — Final Functional Closure
 UTC: 2026-12-04T20:28:00Z
 Baseline: 9851bc9bdb78f8272c26c7f0101491b48c3a7547
+Seal commit: 848564f2900e11a3072fd623f82fd8b335f371e0
 Branch: agent/communication-center-v1-functional
-COMPLETE=false (seller-groups SQL sealed not applied; T19–T25/T30 gated; post-#789 ordinary deltas not LIVE)
+PR (remaining ordinary + seal): https://github.com/aipify-project/aipify-platform/pull/794
+COMPLETE=false (seller-groups SQL sealed not applied; T19–T25/T30 gated; post-#789 ordinary deltas pending #794 merge+Production deploy)
 
 Cost Control V2: no subagents · no Max · no unnecessary rebuild of panel · no Stripe · no Production fixtures · no VOC/Presence SQL re-apply
 
@@ -93,12 +95,18 @@ Branch:
   https://github.com/aipify-project/aipify-platform/tree/agent/communication-center-v1-functional
 PR #789 (merged first wave):
   https://github.com/aipify-project/aipify-platform/pull/789
-Seller groups YES pack (path after push):
+PR #794 (remaining ordinary + seal — merge when checks green):
+  https://github.com/aipify-project/aipify-platform/pull/794
+Seller groups YES pack:
   https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK.text
-This RESULT (path after push):
+This RESULT:
   https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_FINAL_FUNCTIONAL_CLOSURE_RESULT.text
-SQL candidate (path after push):
+SQL candidate:
   https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/sql-candidates/staging_tcm_seller_groups_core_v1.sql
+Email readiness:
+  https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_EMAIL_READINESS_STAGING.text
+50-seller visual prep:
+  https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_50_SELLER_VISUAL_QA_PREP.text
 
 ======================================================================
 STOP

@@ -1,0 +1,52 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1 — Staging APPLY RESULT
+Dato: 2026-12-04 | Agent 5 | YES_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_STAGING
+
+## Gate
+- Environment: STAGING ONLY `auedugihkduoaikfusqe`
+- Candidate: `docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql`
+- Mirror matched SHA256: `d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881`
+- Approved commit: `9ec4f0ac864d9d620de515e11c4ea7e7b5a25d65`
+- Production SQL: NOT run (apply script hard-refuses `qbcqoixhrvhnuwphefvw`)
+
+## Preflight
+| Check | Status | Evidence |
+|---|---|---|
+| SHA both copies | PASS | exact match `d879c0fd…e4881` |
+| V1/V2/V3 never applied | PASS | no `kompis_knowledge_videos` / no client authorized list/get / no prior migration name before apply |
+| Apply V3.1 once | PASS | Management API `database/query` on Staging |
+
+## Authorization / E2E matrix
+| Check | Status | Evidence |
+|---|---|---|
+| Probes 1–4 privilege DO blocks | PASS | probes SQL completed without exception |
+| Direct authenticated retrieval denied | PASS | `list`/`get` → PGRST202 (absent); `_filter_internal` → 42501 |
+| Service_role retrieval works | PASS | empty audiences → `denied_empty_request_audiences`; scoped call returned synth APP video |
+| Server-derived scope before retrieval | PASS | APP + product/panel + locale `zz` returned expected id |
+| Forged product/panel denied | PASS | forged refs → empty `items` (API ignores client refs; server allowlist empty/forged fails closed) |
+| APP / Growth / Platform isolation | PASS | cross-audience retrieval empty |
+| Unauthorized existing video ID | PASS | growth-only id not returned to app audience |
+| Private YouTube redaction | PASS | `youtube_video_id` null on `published_internal` consumer row |
+| Probe 5 public approval invalidated | PASS | session `super_admin`: approve_public then update_targeting → `public_publish_approved=false` (draft) |
+| Probe 5 publish bypass denied | PASS | `publish_public` with payload flag → `public_approval_required` |
+| Probe 6 suspended denied | PASS | suspended `platform_admins` → `forbidden` on admin list |
+| Dynamic locale `zz` | PASS | stored/accepted without competing DB registry / SQL migration |
+| API adapters match V3.1 | PASS | authorized + signed-playback use `resolvePlatformKompisAskAccess` + service_role `_kompis_knowledge_video_filter_internal` |
+| Persistence flag OFF | PASS | `isKompisKnowledgeVideoPersistenceEnabled()` requires env `=== "true"` (default off; not flipped) |
+| Storage OFF | PASS | no bucket create; signed mint still fail-closed |
+| Cleanup | PASS | synth videos/audit/admins/users removed |
+
+## Counts
+PASS: 22 · FAIL: 0 · BLOCKED: 0
+
+(Script initially mis-flagged persistence by looking for `= false` literal; corrected evidence above — env gate remains OFF.)
+
+## Remaining YES PACK (not in this YES)
+1. Flip `PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true` (Staging then Production separately)
+2. Private storage bucket `kompis-knowledge-videos` create + policies + signed URL mint
+3. Production SQL apply of sealed V3.1 (separate YES; same SHA)
+4. Authenticated Preview/Production HTTP E2E with persistence ON
+5. Public YouTube channel publication (Agent 3)
+6. UI rebuild / consumer shell polish (out of scope)
+7. Paid API / new model provider
+
+STATUS: Staging V3.1 SQL APPLIED + probes/E2E PASS. Persistence OFF. Storage OFF. Production untouched.

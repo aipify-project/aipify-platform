@@ -1,0 +1,71 @@
+AIPIFY_SCC_MERCHANT_LEDGER_CORE_READY_APP_ACTIVATION_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
+Prerequisite: AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_PRODUCTION_RESULT.text
+Production SQL V2+hotfix = APPLIED_VERIFIED on qbcqoixhrvhnuwphefvw
+No Stripe · payouts · email · SQL under this pack alone.
+
+────────────────────────────────────────
+PURPOSE
+────────────────────────────────────────
+Flip App fail-closed gate MERCHANT_LEDGER_CORE_READY from false → true
+so Customer APP / Sales Commission Center may call Core settlement readers/writers
+already installed on Production.
+
+Does NOT re-apply SQL. Does NOT install Trust Audit. Does NOT authorize Stripe/payouts/email.
+
+────────────────────────────────────────
+PRECONDITIONS (must remain true)
+────────────────────────────────────────
+1) Production V2+hotfix applied (see Production RESULT)
+2) PF1–PF6 PASS retained
+3) trust_audit VERIFY_PRESENT_ONLY (already present — do not reinstall)
+4) Sealed SQL hashes unchanged:
+   sha256_v2=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+   sha256_hotfix=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
+5) Non-destructive rollback available:
+   scripts/production/scc-integrity-v2-hotfix-rollback-nondestructive.sql
+   sha256=fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9
+6) destructive_legacy_rollback=NOT_AUTHORIZED
+
+────────────────────────────────────────
+EXACT CHANGE (when YES)
+────────────────────────────────────────
+file=lib/sales-partner-commercial-product/merchant-ledger-status.ts
+change: export const MERCHANT_LEDGER_CORE_READY = false → true
+scope: App activation only — no hub rebuild, no parallel economy, no SQL
+
+Optional follow-up (separate if needed): deploy / PR merge of the flag flip only.
+
+────────────────────────────────────────
+BOUNDED APP POSTFLIGHT (after flag flip)
+────────────────────────────────────────
+AF1 MERCHANT_LEDGER_CORE_READY === true in shipped code
+AF2 Ledger API no longer returns core_writer_pending solely due to flag
+AF3 APP still uses AppLayout 1560px + Global Design Standard (no redesign)
+AF4 No fake zeros; money/percent formatters unchanged
+AF5 No Stripe / payout / email side effects from flag alone
+AF6 Production RPCs still present; anon execute writers remain false
+
+────────────────────────────────────────
+ROLLBACK (App)
+────────────────────────────────────────
+Set MERCHANT_LEDGER_CORE_READY = false and redeploy.
+SQL rollback remains separate owner YES (non-destructive preferred).
+
+────────────────────────────────────────
+OWNER TOKEN
+────────────────────────────────────────
+YES App MERCHANT_LEDGER_CORE_READY activation:
+  target=app_flag_only
+  production_sql=DONE
+  file=lib/sales-partner-commercial-product/merchant-ledger-status.ts
+  set_MERCHANT_LEDGER_CORE_READY=true
+  sql_reapply=NO
+  trust_audit=VERIFY_PRESENT_ONLY
+  stripe=NO
+  payouts=NO
+  email=NO
+  hub_rebuild=NO
+
+EXECUTED=false · STOP until owner YES · flag remains false now

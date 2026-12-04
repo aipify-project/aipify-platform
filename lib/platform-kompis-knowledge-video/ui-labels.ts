@@ -23,6 +23,10 @@ export type KompisKnowledgeVideoAdminLabels = {
   previewAudiences: string;
   publishInternal: string;
   publishPublic: string;
+  approvePublic: string;
+  updateTargeting: string;
+  fieldLocales: string;
+  localesHint: string;
   archive: string;
   replaceVersion: string;
   publicRequiresApproval: string;
@@ -67,6 +71,10 @@ export function buildKompisKnowledgeVideoAdminLabels(
     previewAudiences: t(`${p}.previewAudiences`),
     publishInternal: t(`${p}.publishInternal`),
     publishPublic: t(`${p}.publishPublic`),
+    approvePublic: t(`${p}.approvePublic`),
+    updateTargeting: t(`${p}.updateTargeting`),
+    fieldLocales: t(`${p}.fieldLocales`),
+    localesHint: t(`${p}.localesHint`),
     archive: t(`${p}.archive`),
     replaceVersion: t(`${p}.replaceVersion`),
     publicRequiresApproval: t(`${p}.publicRequiresApproval`),

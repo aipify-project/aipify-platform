@@ -7,24 +7,32 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { DashboardResultsView } from "@/lib/sales-partner-commercial-product/dashboard-results";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
+import {
+  formatLedgerCount,
+  formatLedgerMoneyMinor,
+  ledgerNumericText,
+} from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 
 type Props = { labels: SalesPartnerCommercialLabels };
 
-function formatMinor(amount: number | null, currency: string | null): string {
-  if (amount == null) return "—";
-  const major = amount / 100;
-  if (currency) {
-    try {
-      return new Intl.NumberFormat(undefined, {
-        style: "currency",
-        currency,
-        maximumFractionDigits: 2,
-      }).format(major);
-    } catch {
-      /* fall through */
-    }
-  }
-  return major.toLocaleString(undefined, { maximumFractionDigits: 2 });
+function displayLocale(): string {
+  if (typeof navigator !== "undefined" && navigator.language) return navigator.language;
+  return "en";
+}
+
+function formatMinor(
+  amount: number | null,
+  currency: string | null,
+  unverifiedLabel: string,
+): string {
+  return ledgerNumericText(
+    formatLedgerMoneyMinor(amount, currency, displayLocale()),
+    unverifiedLabel,
+  );
+}
+
+function formatCount(value: number | null, unverifiedLabel: string): string {
+  return ledgerNumericText(formatLedgerCount(value), unverifiedLabel);
 }
 
 export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
@@ -111,6 +119,7 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
       return <p className="text-sm text-[#64748B]">{labels.resultsEmptyVerified}</p>;
     }
 
+    const unverified = labels.salesHubKpiUnverifiedValue;
     const maxRevenue = Math.max(1, ...view.series.map((p) => p.revenueMinor));
     return (
       <div className="space-y-4">
@@ -118,19 +127,19 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
           <div className="rounded-xl border border-[#E0E3EB] px-3 py-3">
             <p className="text-xs text-[#64748B]">{labels.resultsKpiSales}</p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-[#172033]">
-              {view.kpis.confirmedSalesCount ?? "—"}
+              {formatCount(view.kpis.confirmedSalesCount, unverified)}
             </p>
           </div>
           <div className="rounded-xl border border-[#E0E3EB] px-3 py-3">
             <p className="text-xs text-[#64748B]">{labels.resultsKpiRevenue}</p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-[#172033]">
-              {formatMinor(view.kpis.netRevenueMinor, view.kpis.currency)}
+              {formatMinor(view.kpis.netRevenueMinor, view.kpis.currency, unverified)}
             </p>
           </div>
           <div className="rounded-xl border border-[#E0E3EB] px-3 py-3">
             <p className="text-xs text-[#64748B]">{labels.resultsKpiCommission}</p>
             <p className="mt-1 text-xl font-semibold tabular-nums text-[#172033]">
-              {formatMinor(view.kpis.commissionEarnedMinor, view.kpis.currency)}
+              {formatMinor(view.kpis.commissionEarnedMinor, view.kpis.currency, unverified)}
             </p>
           </div>
         </div>
@@ -154,14 +163,14 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
                     <div
                       className="w-3 rounded-t bg-[#7950DF]"
                       style={{ height: `${Math.max(4, (point.revenueMinor / maxRevenue) * 100)}%` }}
-                      title={formatMinor(point.revenueMinor, point.currency)}
+                      title={formatMinor(point.revenueMinor, point.currency, unverified)}
                     />
                     <div
                       className="w-3 rounded-t bg-[#179B61]"
                       style={{
                         height: `${Math.max(4, (point.commissionMinor / maxRevenue) * 100)}%`,
                       }}
-                      title={formatMinor(point.commissionMinor, point.currency)}
+                      title={formatMinor(point.commissionMinor, point.currency, unverified)}
                     />
                   </div>
                   <span className="text-[10px] tabular-nums text-[#64748B]">{point.month}</span>
@@ -183,10 +192,10 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
                     <tr key={`row-${point.month}`} className="border-t border-[#E0E3EB]">
                       <td className="px-2 py-1 tabular-nums">{point.month}</td>
                       <td className="px-2 py-1 tabular-nums">
-                        {formatMinor(point.revenueMinor, point.currency)}
+                        {formatMinor(point.revenueMinor, point.currency, unverified)}
                       </td>
                       <td className="px-2 py-1 tabular-nums">
-                        {formatMinor(point.commissionMinor, point.currency)}
+                        {formatMinor(point.commissionMinor, point.currency, unverified)}
                       </td>
                     </tr>
                   ))}

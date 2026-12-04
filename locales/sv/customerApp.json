@@ -23511,7 +23511,7 @@
       "create": "Create invoice",
       "send": "Send invoice",
       "downloadPdf": "Download PDF",
-      "openReceipt": "Öppna kvitto"
+      "openReceipt": "Öppna kvitto",
       "markPaid": "Mark as paid",
       "partialPayment": "Register partial payment",
       "sendReminder": "Send reminder",
@@ -23656,6 +23656,7 @@
       "invalid": "Feedbacken kunde inte tas emot.",
       "unauthorized": "Logga in för att skicka feedback.",
       "forbidden": "Du har inte behörighet att skicka feedback för den här organisationen.",
+      "workspaceUnavailable": "Den här arbetsytan är inte tillgänglig för feedback just nu.",
       "unavailable": "Feedback kunde inte sparas just nu. Försök igen strax.",
       "rateLimited": "För många försök. Vänta en stund och försök igen."
     },

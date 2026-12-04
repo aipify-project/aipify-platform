@@ -232,6 +232,7 @@
       "invalid": "Tilbakemeldingen kunne ikke godtas.",
       "unauthorized": "Logg inn for å sende tilbakemelding.",
       "forbidden": "Du har ikke tilgang til å sende tilbakemelding for denne organisasjonen.",
+      "workspaceUnavailable": "Denne arbeidsområdet er ikke tilgjengelig for tilbakemelding akkurat nå.",
       "unavailable": "Tilbakemeldingen kunne ikke lagres akkurat nå. Prøv igjen om litt.",
       "rateLimited": "For mange forsøk. Vent litt og prøv igjen."
     }

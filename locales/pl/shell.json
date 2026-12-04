@@ -219,6 +219,7 @@
       "invalid": "Tej opinii nie można było przyjąć.",
       "unauthorized": "Zaloguj się, aby wysłać opinię.",
       "forbidden": "Nie masz dostępu do wysyłania opinii dla tej organizacji.",
+      "workspaceUnavailable": "Ten obszar roboczy nie jest teraz dostępny do przesyłania opinii.",
       "unavailable": "Nie udało się teraz zapisać opinii. Spróbuj ponownie za chwilę.",
       "rateLimited": "Zbyt wiele prób. Poczekaj chwilę i spróbuj ponownie."
     }

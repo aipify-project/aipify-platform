@@ -23521,7 +23521,7 @@
       "create": "Create invoice",
       "send": "Send invoice",
       "downloadPdf": "Download PDF",
-      "openReceipt": "Åbn kvittering"
+      "openReceipt": "Åbn kvittering",
       "markPaid": "Mark as paid",
       "partialPayment": "Register partial payment",
       "sendReminder": "Send reminder",
@@ -23666,6 +23666,7 @@
       "invalid": "Feedbacken kunne ikke accepteres.",
       "unauthorized": "Log ind for at sende feedback.",
       "forbidden": "Du har ikke adgang til at sende feedback for denne organisation.",
+      "workspaceUnavailable": "Dette arbejdsområde er ikke tilgængeligt for feedback lige nu.",
       "unavailable": "Feedback kunne ikke gemmes lige nu. Prøv igen om lidt.",
       "rateLimited": "For mange forsøg. Vent et øjeblik, og prøv igen."
     },

@@ -65,4 +65,7 @@ shasum -a 256 docs/platform/sql-candidates/20261204210000_kompis_knowledge_video
 - Protected Production writes / customer fixtures
 - Owner-delivered master video files / captions
 
-STATUS: AWAITING OWNER YES — not executed.
+STATUS: **NOT APPROVED** — superseded by V3 final
+`docs/platform/AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_FINAL_STAGING_YES_PACK.text`
+(V3 SHA256 `55d800b2aa5db6323edb00d19eea59a259f558b8876faf1f18070548002062bd`).
+Do not apply this V1 pack.

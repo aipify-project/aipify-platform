@@ -5,6 +5,8 @@ alwaysApply: true
 
 # Aipify Global Design System
 
+**Acceptance checklist (owner 04.12.2026):** [aipify-global-design-standard.mdc](./aipify-global-design-standard.mdc) — permanent Global Design Standard; this file remains the system/contract inventory.
+
 See [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](../../docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](../../AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](../../ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md).
 
 ## Rules

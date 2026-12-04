@@ -1,0 +1,58 @@
+AIPIFY_SCC_MERCHANT_LEDGER_CORE_READY_APP_ACTIVATION_RESULT
+Agent 4 | 2026-12-04 | helpers=0
+YES App MERCHANT_LEDGER_CORE_READY activation — EXECUTED.
+
+────────────────────────────────────────
+AUTHORIZATION
+────────────────────────────────────────
+target=app_flag_only
+production_sql=DONE
+file=lib/sales-partner-commercial-product/merchant-ledger-status.ts
+set_MERCHANT_LEDGER_CORE_READY=true
+sql_reapply=NO
+trust_audit=VERIFY_PRESENT_ONLY
+stripe=NO
+payouts=NO
+email=NO
+hub_rebuild=NO
+
+────────────────────────────────────────
+CHANGE
+────────────────────────────────────────
+MERCHANT_LEDGER_CORE_READY: false → true
+Shared numeric display:
+  lib/sales-partner-commercial-product/ledger-numeric-display.ts
+Hub/Results: no numeric dash placeholders; unverified uses salesHub.kpiUnverifiedValue
+Locales: en/no/sv/da/pl/uk/es kpiUnverifiedValue
+Layout preserved: AppLayoutClasses · APP_CONTENT_MAX_WIDTH_PX=1560
+
+────────────────────────────────────────
+AF1–AF6 POSTFLIGHT
+────────────────────────────────────────
+AF1 PASS — MERCHANT_LEDGER_CORE_READY === true
+AF2 PASS — resolveMerchantLedgerStatus empty/populated (not core_writer_pending when ready)
+AF3 PASS — AppLayoutClasses retained; 1560px constant unchanged; no hub rebuild
+AF4 PASS — ledger-numeric-display tests 5/5; counts 0; money 0,00+currency; percent 0.00%; no dashes; no fabricated money without currency
+AF5 PASS — ledger route has no Stripe/payout/email side effects
+AF6 PASS — Production RPCs retained from V2+hotfix RESULT (d4faf855…); no SQL reapply this task
+           (create/list/transition/eligible VOLATILE; anon execute writers=false)
+
+────────────────────────────────────────
+HANDOFFS
+────────────────────────────────────────
+Agent 1: docs/platform/AIPIFY_SCC_AGENT1_VERIFIED_PAYMENT_HANDOFF.text
+Agent 2: docs/platform/AIPIFY_SCC_AGENT2_ACTIVITY_RESULTS_HANDOFF.text
+
+────────────────────────────────────────
+NON-ACTIONS
+────────────────────────────────────────
+No new SQL · No Production customer fixtures · No Staging retests
+No real payouts · No email · No Trust Audit reinstall · No hub rebuild
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+APP_FLAG=true
+PRODUCTION_SQL=unchanged (prior PASS)
+COMPLETE=pending_merge_deploy
+STOP after merge+LIVE deploy documentation.

@@ -179,6 +179,8 @@ export function buildLayoutVocWidgetLabels(t: Translator): VocWidgetLabels {
       invalid: t(`${p}.errors.invalid`),
       unauthorized: t(`${p}.errors.unauthorized`),
       forbidden: t(`${p}.errors.forbidden`),
+      workspaceUnavailable:
+        t(`${p}.errors.workspaceUnavailable`) || t(`${p}.errors.forbidden`),
       unavailable: t(`${p}.errors.unavailable`),
       rateLimited: t(`${p}.errors.rateLimited`),
     },

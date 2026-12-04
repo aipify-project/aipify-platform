@@ -878,7 +878,8 @@
       "reportSettlements": "Settlement report",
       "reportSellers": "Results by seller",
       "reportProducts": "Results by product",
-      "reportRefunds": "Refunds and exceptions"
+      "reportRefunds": "Refunds and exceptions",
+      "kpiUnverifiedValue": "Ikke verificeret"
     },
     "commissionRule": {
       "title": "Provisionsregler",
