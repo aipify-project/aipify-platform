@@ -18,8 +18,8 @@ export type MerchantLedgerStatus = {
   rowCount: number;
 };
 
-/** Core merchant conversion/ledger tables are not LIVE until YES-applied migration. */
-export const MERCHANT_LEDGER_CORE_READY = false;
+/** Core merchant conversion/ledger readers+writers are LIVE after Production YES + App activation. */
+export const MERCHANT_LEDGER_CORE_READY = true;
 
 export function resolveMerchantLedgerStatus(
   surface: MerchantLedgerSurface,

@@ -878,7 +878,8 @@
       "reportSettlements": "Oppgjørsrapport",
       "reportSellers": "Resultater per selger",
       "reportProducts": "Resultater per produkt",
-      "reportRefunds": "Refusjoner og avvik"
+      "reportRefunds": "Refusjoner og avvik",
+      "kpiUnverifiedValue": "Ikke verifisert"
     },
     "commissionRule": {
       "title": "Provisjonsregler",

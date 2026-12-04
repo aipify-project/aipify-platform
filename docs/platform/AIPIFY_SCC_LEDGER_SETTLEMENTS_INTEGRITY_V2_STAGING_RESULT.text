@@ -1,0 +1,63 @@
+AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_STAGING_RESULT
+Agent 4 | 2026-12-04 | helpers=0
+YES Staging SCC ledger settlements integrity V2 — EXECUTED.
+
+────────────────────────────────────────
+1) APPLY
+────────────────────────────────────────
+target=auedugihkduoaikfusqe
+production=NO
+
+A) Sealed V2 (unchanged bytes):
+  file=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  SQL_APPLIED=true
+
+B) Required runtime hotfix (STABLE+FOR SHARE illegal):
+  file=supabase/migrations/candidates/20261204241000_scc_settlement_eligible_volatile_hotfix_v1.sql
+  sha256=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
+  SQL_APPLIED=true
+  Effect: _sp_merchant_conversion_settlement_eligible → VOLATILE + FOR UPDATE
+
+C) Trust audit (prior YES) — not reinstalled
+  sha256=df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698
+  status=already APPLIED_VERIFIED
+
+Rejected V1 never applied (b7fd39a5…).
+
+Rollback V2:
+  scripts/staging/scc-integrity-v2-rollback.sql
+  sha256=57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492
+Hotfix rollback: recreate eligible via V2 body then re-apply hotfix, or DROP eligible after V2 rollback.
+
+────────────────────────────────────────
+2) E2E T01–T14 (synthetic Staging) — ALL PASS
+────────────────────────────────────────
+T01 PASS — registered not earned denied (commission_not_earned)
+T02 PASS — refunded/adjusted excluded
+T03 PASS — earned reserved in settlement (money_transfer=false)
+T04 PASS — duplicate active reservation denied
+T05 PASS — single active line + unique partial index
+T06 PASS — idempotent replay
+T07 PASS — payload_hash mismatch denied
+T08 PASS — chargeback blocks approved_for_payout
+T09 PASS — void releases lines; history retained
+T10 PASS — paid → paid_locked; re-reserve denied
+T11 PASS — monthly: first=register_pending; second=accrue
+T12 PASS — annual: first confirmed year = accrue
+T13 PASS — renewal = no_commission
+T14 PASS — audit_n>=1, RLS, list RPC, transition replay, Agent 1/2 contracts preserved
+
+Evidence: scripts/staging/scc-integrity-v2-staging-e2e-last.json
+Hub not rebuilt. No Stripe/payouts/email/Production.
+
+────────────────────────────────────────
+3) VERDICT
+────────────────────────────────────────
+STAGING=PASS
+SQL_APPLIED=true (V2 + hotfix)
+PRODUCTION=NOT_STARTED
+COMPLETE=false
+STOP before Production.
+
+Production YES PACK: docs/platform/AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_PRODUCTION_YES_PACK.text

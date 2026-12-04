@@ -86,6 +86,8 @@ export function buildPartnersPortalTopbarLabels(t: Translator): PartnersPortalTo
         invalid: t(`${f}.errors.invalid`),
         unauthorized: t(`${f}.errors.unauthorized`),
         forbidden: t(`${f}.errors.forbidden`),
+        workspaceUnavailable:
+          t(`${f}.errors.workspaceUnavailable`) || t(`${f}.errors.forbidden`),
         unavailable: t(`${f}.errors.unavailable`),
         rateLimited: t(`${f}.errors.rateLimited`),
       },
