@@ -21,12 +21,14 @@ const dashboardShell = read("components/dashboard/DashboardShell.tsx");
 const appLayout = read("app/app/layout.tsx");
 
 // 1. APP shell must not mount floating Companion / launcher / drawer.
+// Platform Kompis assistant may use companionButton topbar slot — that is not CompanionShell.
 assert.doesNotMatch(dashboardShell, /CompanionShell/);
 assert.doesNotMatch(dashboardShell, /CompanionTopBarButton/);
 assert.doesNotMatch(dashboardShell, /CompanionFloatingButton/);
 assert.doesNotMatch(dashboardShell, /CompanionDrawer/);
 assert.doesNotMatch(dashboardShell, /companion-experience/);
 assert.doesNotMatch(dashboardShell, /companionExperienceLabels/);
+assert.match(dashboardShell, /companionButton/);
 
 // 2. Layout must not supply floating Companion labels (no mount enablement).
 assert.doesNotMatch(appLayout, /buildLayoutCompanionExperienceLabels/);

@@ -3941,7 +3941,10 @@
       "submit": "Створити статтю",
       "placeholderTitle": "Назва статті",
       "placeholderSummary": "Опишіть зміст знань і цільову аудиторію…"
-    }
+    },
+    "errorTitle": "Не вдалося завантажити Knowledge Evolution Center.",
+    "timedOut": "Час очікування вичерпано. Спробуйте ще раз.",
+    "retry": "Спробувати знову"
   },
   "governance": {
     "nav": {
@@ -9804,5 +9807,49 @@
         "bannerProgramKind": "Програма"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Відкрити {name}",
+      "close": "Закрити",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Цільові аудиторії",
+    "audiencesPendingPersistence": "Вибір аудиторій готовий в UI. Збереження в базі очікує YES власника для схеми."
   }
 }

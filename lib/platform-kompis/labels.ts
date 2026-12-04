@@ -1,0 +1,99 @@
+import type { Translator } from "@/lib/i18n/translate";
+import { kompisFamilyName } from "@/lib/brand/kompis-buddy-display";
+import {
+  PLATFORM_KOMPIS_AUDIENCES,
+  type PlatformKompisAudience,
+} from "./audiences";
+
+export type PlatformKompisAssistantLabels = {
+  open: string;
+  close: string;
+  expand: string;
+  collapse: string;
+  title: string;
+  subtitle: string;
+  placeholder: string;
+  send: string;
+  newConversation: string;
+  pageContext: string;
+  loading: string;
+  errorTitle: string;
+  retry: string;
+  emptyHint: string;
+  sources: string;
+  unknown: string;
+  cancelled: string;
+};
+
+export type PlatformKompisHubLabels = {
+  title: string;
+  subtitle: string;
+  tabs: {
+    overview: string;
+    knowledge: string;
+    communication: string;
+    insight: string;
+    models: string;
+    settings: string;
+  };
+};
+
+export type PlatformKompisAudienceLabels = Record<PlatformKompisAudience, string>;
+
+function withName(template: string, name: string): string {
+  return template.replaceAll("{name}", name);
+}
+
+export function buildPlatformKompisAssistantLabels(
+  t: Translator,
+  locale: string,
+): PlatformKompisAssistantLabels {
+  const name = kompisFamilyName(locale);
+  const p = "platform.platformKompis.assistant";
+  return {
+    open: withName(t(`${p}.open`), name),
+    close: t(`${p}.close`),
+    expand: t(`${p}.expand`),
+    collapse: t(`${p}.collapse`),
+    title: withName(t(`${p}.title`), name),
+    subtitle: t(`${p}.subtitle`),
+    placeholder: t(`${p}.placeholder`),
+    send: t(`${p}.send`),
+    newConversation: t(`${p}.newConversation`),
+    pageContext: t(`${p}.pageContext`),
+    loading: t(`${p}.loading`),
+    errorTitle: t(`${p}.errorTitle`),
+    retry: t(`${p}.retry`),
+    emptyHint: withName(t(`${p}.emptyHint`), name),
+    sources: t(`${p}.sources`),
+    unknown: t(`${p}.unknown`),
+    cancelled: t(`${p}.cancelled`),
+  };
+}
+
+export function buildPlatformKompisHubLabels(
+  t: Translator,
+  locale: string,
+): PlatformKompisHubLabels {
+  const name = kompisFamilyName(locale);
+  const p = "platform.platformKompis.hub";
+  return {
+    title: withName(t(`${p}.title`), name),
+    subtitle: t(`${p}.subtitle`),
+    tabs: {
+      overview: t(`${p}.tabs.overview`),
+      knowledge: t(`${p}.tabs.knowledge`),
+      communication: t(`${p}.tabs.communication`),
+      insight: t(`${p}.tabs.insight`),
+      models: t(`${p}.tabs.models`),
+      settings: t(`${p}.tabs.settings`),
+    },
+  };
+}
+
+export function buildPlatformKompisAudienceLabels(t: Translator): PlatformKompisAudienceLabels {
+  const p = "platform.platformKompis.audiences";
+  return Object.fromEntries(
+    PLATFORM_KOMPIS_AUDIENCES.map((key) => [key, t(`${p}.${key}`)]),
+  ) as PlatformKompisAudienceLabels;
+}

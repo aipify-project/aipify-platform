@@ -3941,7 +3941,10 @@
       "submit": "Create article",
       "placeholderTitle": "Article title",
       "placeholderSummary": "Describe the knowledge content and intended audience…"
-    }
+    },
+    "errorTitle": "Knowledge Evolution Center could not be loaded.",
+    "timedOut": "The request timed out. Please try again.",
+    "retry": "Retry"
   },
   "governance": {
     "nav": {
@@ -9810,5 +9813,49 @@
         "bannerProgramKind": "Program"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Open {name}",
+      "close": "Close",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Target audiences",
+    "audiencesPendingPersistence": "Audience selection is ready in UI. Database persistence awaits owner YES for the additive schema pack."
   }
 }

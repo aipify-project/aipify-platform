@@ -16,6 +16,8 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildPresenceLabels } from "@/lib/presence/labels";
 import { buildPlatformTrafficStatusLabels } from "@/lib/platform-portal/traffic-status-labels";
+import { buildPlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
+import { PlatformKompisAssistantMount } from "@/components/platform/platform-kompis/PlatformKompisAssistantMount";
 
 /** Platform admin shell — skip build-time static prerender. */
 export const dynamic = "force-dynamic";
@@ -33,6 +35,7 @@ export default async function PlatformLayout({
   const navGroups = buildPlatformNavGroupConfig(t);
   const navConfig = buildPlatformNavConfig(t);
   const navSearchIndex = buildPlatformNavSearchIndex(navGroups, navConfig, t);
+  const platformKompisLabels = buildPlatformKompisAssistantLabels(t, locale);
 
   return (
     <PlatformAuthGuard loadingLabel={t("common.loading")}>
@@ -102,6 +105,13 @@ export default async function PlatformLayout({
             navSources: platformNavSources(t),
           }}
           trafficStatusLabels={buildPlatformTrafficStatusLabels(t)}
+          companionButton={
+            <PlatformKompisAssistantMount
+              labels={platformKompisLabels}
+              workspace="platform"
+              locale={locale}
+            />
+          }
         >
           {children}
         </DashboardShell>

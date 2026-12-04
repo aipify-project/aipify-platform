@@ -118,6 +118,9 @@ export type KnowledgeEvolutionCenterLabels = {
   title: string;
   subtitle: string;
   loading: string;
+  errorTitle: string;
+  timedOut: string;
+  retry: string;
   back: string;
   principle: string;
   emptyState: string;
