@@ -33,6 +33,8 @@ assert.match(catalogSrc, /resolveCatalogProductTitle/);
 assert.match(catalogSrc, /resolveCatalogProductDescription\(product, labels, locale\)/);
 assert.match(catalogSrc, /kompisWebBenefits|resolveCatalogProductBenefits/);
 assert.doesNotMatch(detailsSrc, /showModal|<dialog/);
+assert.doesNotMatch(detailsSrc, /AppSectionTabs/);
+assert.match(detailsSrc, /data-product-store-sales-page="v1"/);
 assert.match(detailsSrc, /ProductStorePlans/);
 assert.match(detailsSrc, /pricingHeading/);
 assert.ok(APP_STORE_BRAND_LOGO_SRC.startsWith("/website-kompis/"));
