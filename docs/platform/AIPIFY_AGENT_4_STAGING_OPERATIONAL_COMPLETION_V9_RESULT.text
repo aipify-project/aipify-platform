@@ -74,7 +74,10 @@ Merchant journey: recruitment/commission writers Staging-flaggable via Y4–Y6 a
 ────────────────────────────────────────
 6) PR / DEPLOYMENT
 ────────────────────────────────────────
-See PR created this turn (ordinary merge → LIVE when checks green).
+PR #769: https://github.com/aipify-project/aipify-platform/pull/769
+Branch: agent4/gp-sp-staging-operational-completion-v9-20261204
+SHA: 2403514d0
+Ordinary merge → LIVE when mandatory checks green.
 No Production SQL. No Production flags. No Stripe. No payouts. No email.
 No secret changes performed.
 
