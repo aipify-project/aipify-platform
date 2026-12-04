@@ -13,7 +13,94 @@ import {
   readPlatformKompisChatSession,
   writePlatformKompisChatSession,
   type PlatformKompisChatMessage,
+  type PlatformKompisChatVideoRecommendation,
 } from "@/lib/platform-kompis/chat-session";
+import { KompisKnowledgeVideoReadList } from "@/components/platform/platform-kompis-knowledge-video/KompisKnowledgeVideoReadList";
+
+function formatVideoDuration(
+  seconds: number | null,
+  unavailableLabel: string,
+): string {
+  if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) return unavailableLabel;
+  const mins = Math.floor(seconds / 60);
+  const rem = Math.floor(seconds % 60);
+  return `${mins}:${String(rem).padStart(2, "0")}`;
+}
+
+function KompisRecommendedVideoRow({
+  video,
+  workspace,
+  locale,
+  openLabel,
+  durationUnavailable,
+}: {
+  video: PlatformKompisChatVideoRecommendation;
+  workspace: PlatformKompisWorkspace;
+  locale: string;
+  openLabel: string;
+  durationUnavailable: string;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const MediaIcon = AIPIFY_ICONS["comm.media"].component;
+
+  const open = useCallback(async () => {
+    setError(false);
+    if (video.canonicalOpen.kind === "youtube" && video.canonicalOpen.youtubeVideoId) {
+      window.open(
+        `https://www.youtube.com/watch?v=${video.canonicalOpen.youtubeVideoId}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
+      return;
+    }
+    setBusy(true);
+    try {
+      const res = await fetch("/api/platform-kompis-knowledge-video/signed-playback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          video_id: video.videoId,
+          workspace,
+          locale,
+        }),
+      });
+      const json = (await res.json()) as { signedUrl?: string | null; ok?: boolean };
+      if (!res.ok || !json.signedUrl) {
+        setError(true);
+        return;
+      }
+      window.open(json.signedUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }, [locale, video, workspace]);
+
+  return (
+    <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/90 px-2 py-1.5 text-slate-800">
+      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+        <MediaIcon className="size-3.5" aria-hidden />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-xs font-medium">{video.title}</p>
+        <p className="text-[11px] text-slate-500">
+          {formatVideoDuration(video.durationSeconds, durationUnavailable)}
+        </p>
+      </div>
+      <button
+        type="button"
+        disabled={busy}
+        className="shrink-0 rounded-lg bg-violet-700 px-2.5 py-1 text-[11px] font-medium text-white disabled:opacity-50"
+        onClick={() => void open()}
+      >
+        {openLabel}
+      </button>
+      {error ? <span className="sr-only">{durationUnavailable}</span> : null}
+    </div>
+  );
+}
 
 type PlatformKompisAssistantShellProps = {
   labels: PlatformKompisAssistantLabels;
@@ -113,6 +200,7 @@ export function PlatformKompisAssistantShell({
         ok?: boolean;
         answer?: string;
         sources?: Array<{ id: string; label: string }>;
+        videoRecommendations?: PlatformKompisChatVideoRecommendation[];
         error?: string;
       };
       if (!response.ok || !json.ok) {
@@ -126,6 +214,9 @@ export function PlatformKompisAssistantShell({
           role: "assistant",
           content: json.answer ?? labels.unknown,
           sources: json.sources,
+          videoRecommendations: Array.isArray(json.videoRecommendations)
+            ? json.videoRecommendations
+            : undefined,
         },
       ]);
     } catch (err) {
@@ -215,6 +306,21 @@ export function PlatformKompisAssistantShell({
                     {labels.sources}: {message.sources.map((source) => source.label).join(", ")}
                   </p>
                 ) : null}
+                {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
+                  <div className="mt-3 space-y-2">
+                    <p className="text-xs font-medium opacity-90">{labels.relatedVideos}</p>
+                    {message.videoRecommendations.map((video) => (
+                      <KompisRecommendedVideoRow
+                        key={video.videoId}
+                        video={video}
+                        workspace={workspace}
+                        locale={locale}
+                        openLabel={labels.openVideo}
+                        durationUnavailable={labels.durationUnavailable}
+                      />
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ))}
             {sending ? (
@@ -224,6 +330,23 @@ export function PlatformKompisAssistantShell({
               </div>
             ) : null}
             {error ? <p className="text-sm text-red-600">{error}</p> : null}
+            {workspace !== "merchant_sales_partner" && workspace !== "public" ? (
+              <div className="mt-4 border-t border-slate-100 pt-4">
+                <KompisKnowledgeVideoReadList
+                  workspace={workspace}
+                  locale={locale}
+                  labels={{
+                    title: labels.relatedVideos,
+                    empty: labels.videosEmpty,
+                    open: labels.openVideo,
+                    duration: labels.duration,
+                    durationUnavailable: labels.durationUnavailable,
+                    unavailable: labels.videosUnavailable,
+                    retry: labels.retry,
+                  }}
+                />
+              </div>
+            ) : null}
           </div>
 
           <form

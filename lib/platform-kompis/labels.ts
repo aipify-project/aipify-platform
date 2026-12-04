@@ -24,6 +24,12 @@ export type PlatformKompisAssistantLabels = {
   sources: string;
   unknown: string;
   cancelled: string;
+  relatedVideos: string;
+  openVideo: string;
+  durationUnavailable: string;
+  videosEmpty: string;
+  videosUnavailable: string;
+  duration: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -87,6 +93,12 @@ export function buildPlatformKompisAssistantLabels(
     sources: t(`${p}.sources`),
     unknown: t(`${p}.unknown`),
     cancelled: t(`${p}.cancelled`),
+    relatedVideos: t(`${p}.relatedVideos`),
+    openVideo: t(`${p}.openVideo`),
+    durationUnavailable: t(`${p}.durationUnavailable`),
+    videosEmpty: t(`${p}.videosEmpty`),
+    videosUnavailable: t(`${p}.videosUnavailable`),
+    duration: t(`${p}.duration`),
   };
 }
 

@@ -9917,7 +9917,13 @@
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
       "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
-      "unauthorizedAnalysis": "Cross-tenant analysis is not available in this workspace."
+      "unauthorizedAnalysis": "Cross-tenant analysis is not available in this workspace.",
+      "relatedVideos": "Related training videos",
+      "openVideo": "Open video",
+      "durationUnavailable": "Duration not set",
+      "videosEmpty": "No training videos are available for you yet.",
+      "videosUnavailable": "Training videos are temporarily unavailable.",
+      "duration": "Duration"
     },
     "hub": {
       "title": "Platform {name}",
@@ -9982,7 +9988,16 @@
       "approvePublic": "Approve for public",
       "updateTargeting": "Save targeting",
       "fieldLocales": "Languages",
-      "localesHint": "Languages come from the Core locale registry. Training videos stay language-independent unless you narrow the set."
+      "localesHint": "Languages come from the Core locale registry. Training videos stay language-independent unless you narrow the set.",
+      "setPreview": "Mark as preview",
+      "publicationHistory": "Publication history",
+      "historyEmpty": "No publication events yet.",
+      "historyUnavailable": "Publication history is unavailable right now.",
+      "publishedAt": "Published",
+      "updatedAt": "Last updated",
+      "versionLabel": "Version",
+      "durationUnavailable": "Duration not set",
+      "noDescription": "No description yet"
     }
   }
 }

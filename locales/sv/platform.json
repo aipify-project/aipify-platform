@@ -9911,7 +9911,13 @@
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
       "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
-      "unauthorizedAnalysis": "Tvärgående analys mellan kunder är inte tillgänglig i den här arbetsytan."
+      "unauthorizedAnalysis": "Tvärgående analys mellan kunder är inte tillgänglig i den här arbetsytan.",
+      "relatedVideos": "Relaterade utbildningsvideor",
+      "openVideo": "Öppna video",
+      "durationUnavailable": "Längd är inte angiven",
+      "videosEmpty": "Inga utbildningsvideor är tillgängliga för dig ännu.",
+      "videosUnavailable": "Utbildningsvideor är tillfälligt otillgängliga.",
+      "duration": "Längd"
     },
     "hub": {
       "title": "Plattform {name}",
@@ -9976,7 +9982,16 @@
       "approvePublic": "Godkänn för offentlig",
       "updateTargeting": "Spara målgruppsstyrning",
       "fieldLocales": "Språk",
-      "localesHint": "Språk hämtas från Core-språkregistret. Utbildningsvideor förblir språköberoende om du inte begränsar urvalet."
+      "localesHint": "Språk hämtas från Core-språkregistret. Utbildningsvideor förblir språköberoende om du inte begränsar urvalet.",
+      "setPreview": "Markera som förhandsvisning",
+      "publicationHistory": "Publiceringshistorik",
+      "historyEmpty": "Inga publiceringshändelser ännu.",
+      "historyUnavailable": "Publiceringshistorik är inte tillgänglig just nu.",
+      "publishedAt": "Publicerad",
+      "updatedAt": "Senast uppdaterad",
+      "versionLabel": "Version",
+      "durationUnavailable": "Längd är inte angiven",
+      "noDescription": "Ingen beskrivning ännu"
     }
   }
 }

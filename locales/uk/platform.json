@@ -9911,7 +9911,13 @@
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
       "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
-      "unauthorizedAnalysis": "Міжклієнтський аналіз недоступний у цьому робочому просторі."
+      "unauthorizedAnalysis": "Міжклієнтський аналіз недоступний у цьому робочому просторі.",
+      "relatedVideos": "Пов’язані навчальні відео",
+      "openVideo": "Відкрити відео",
+      "durationUnavailable": "Тривалість не вказана",
+      "videosEmpty": "Навчальні відео для вас ще недоступні.",
+      "videosUnavailable": "Навчальні відео тимчасово недоступні.",
+      "duration": "Тривалість"
     },
     "hub": {
       "title": "Platform {name}",
@@ -9976,7 +9982,16 @@
       "approvePublic": "Схвалити для публікації",
       "updateTargeting": "Зберегти таргетинг",
       "fieldLocales": "Мови",
-      "localesHint": "Мови беруться з реєстру локалей Core. Навчальні відео залишаються незалежними від мови, якщо ви не звузите набір."
+      "localesHint": "Мови беруться з реєстру локалей Core. Навчальні відео залишаються незалежними від мови, якщо ви не звузите набір.",
+      "setPreview": "Позначити як попередній перегляд",
+      "publicationHistory": "Історія публікації",
+      "historyEmpty": "Подій публікації ще немає.",
+      "historyUnavailable": "Історія публікації зараз недоступна.",
+      "publishedAt": "Опубліковано",
+      "updatedAt": "Останнє оновлення",
+      "versionLabel": "Версія",
+      "durationUnavailable": "Тривалість не вказана",
+      "noDescription": "Опису ще немає"
     }
   }
 }

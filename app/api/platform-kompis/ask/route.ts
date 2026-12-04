@@ -2,9 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { askPlatformKompis } from "@/lib/platform-kompis/ask";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
+import {
+  isKompisKnowledgeVideoPersistenceEnabled,
+  parseKompisKnowledgeVideoList,
+} from "@/lib/platform-kompis-knowledge-video";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 
 function asWorkspace(value: unknown): PlatformKompisWorkspace {
@@ -73,6 +78,26 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
     }
 
+    let knowledgeVideos: ReturnType<typeof parseKompisKnowledgeVideoList> = [];
+    if (isKompisKnowledgeVideoPersistenceEnabled() && scope.audiences.length > 0) {
+      try {
+        const service = createServiceRoleClient();
+        const { data } = await service.rpc("_kompis_knowledge_video_filter_internal", {
+          p_request_audiences: [...scope.audiences],
+          p_workspace: access.workspace,
+          p_program_scope: access.programScopeId,
+          p_allowed_product_refs: [],
+          p_allowed_panel_refs: [],
+          p_locale: locale,
+          p_video_id: null,
+        });
+        const payload = (data ?? {}) as { items?: unknown };
+        knowledgeVideos = parseKompisKnowledgeVideoList(payload.items);
+      } catch {
+        knowledgeVideos = [];
+      }
+    }
+
     const result = await askPlatformKompis({
       message,
       pathname,
@@ -80,6 +105,7 @@ export async function POST(request: NextRequest) {
       userRole: access.userRole,
       t,
       customerAppDict: customerAppDict.customerApp as Record<string, unknown>,
+      knowledgeVideos,
     });
 
     if (!result.ok && result.errorCode === "empty_message") {
@@ -99,6 +125,7 @@ export async function POST(request: NextRequest) {
       },
       confidence: result.confidence,
       usedTool: result.usedTool,
+      videoRecommendations: result.videoRecommendations ?? [],
       error: result.errorCode,
     });
   } catch {

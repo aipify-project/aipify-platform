@@ -1,0 +1,66 @@
+AIPIFY_AGENT5_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_AND_OWNER_DESIGN_RESULT
+Date: 2026-12-04
+Agent: 5
+Authority: FINAL OWNER REQUIREMENTS CLOSURE — include local video admin/UI in PR #796; merge+deploy when green; owner visual acceptance separate
+
+OVERALL_COMPLETE=false
+Reason: Code delivery for Platform video administration + consumer Kompis integration is complete on branch agent/kompis-knowledge-video-sql-v2-security. Production SQL/storage/activation and Core synthetic remain PASS (not re-run). Owner visual acceptance separate → VISUAL_QA_COMPLETE=false. RELEASE depends on push/merge of this commit.
+
+════════════════════════════════════════════════════════════════════════
+COMPLETION FLAGS (separate)
+════════════════════════════════════════════════════════════════════════
+
+PRODUCTION_SQL_COMPLETE=true
+  Artifact A SHA256 d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+  Target Supabase Production qbcqoixhrvhnuwphefvw — not reapplied
+
+PRODUCTION_STORAGE_COMPLETE=true
+  Artifact B SHA256 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+  Bucket kompis-knowledge-videos public=false — not reapplied
+
+PRODUCTION_ACTIVATION_COMPLETE=true
+  Persistence+storage env true; prior LIVE deploy dpl_BVBnV8vH… SHA 1084be794 on app.aipify.ai
+  New LIVE deploy required after this code PR merges
+
+FUNCTIONAL_COMPLETE=true
+  Prior Core synthetic PASS retained
+  Closure code: ask→videoRecommendations; assistant signed playback + ReadList; admin upload/preview/targeting/set_preview/publish/archive/history; authorized APP/Growth/platform/support; merchant excluded
+
+DESIGN_COMPLETE=false (code ready; owner visual acceptance separate)
+LAYOUT_COMPLETE=false (code ready; owner visual acceptance separate)
+I18N_COMPLETE=true (en,no,sv,da,pl,uk touched keys)
+CORE_INTEGRATION_COMPLETE=true
+VISUAL_QA_COMPLETE=false — owner authenticated smoke required
+OWNER_REQUIREMENTS_COMPLETE=false until merge+deploy + optional owner visual
+PLATFORM_VIDEO_ADMIN_UI_COMPLETE=true (code)
+CONSUMER_EXPERIENCE_CODE_COMPLETE=true (code)
+RELEASE_COMPLETE=false until merge+Production deploy of this commit
+
+════════════════════════════════════════════════════════════════════════
+OWNER VISUAL QA URLs (exact)
+════════════════════════════════════════════════════════════════════════
+
+1. Platform video admin: https://app.aipify.ai/platform/knowledge/evolution-center (Videos tab)
+2. Upload/publish: same URL → Upload MP4 / YouTube → audiences+locales → publish internal → preview
+3. Platform Support Kompis: any /platform/* with Kompis → related videos
+4. APP customer: https://app.aipify.ai/app → Kompis → related videos + ask recommendation
+5. Growth Partner: https://app.aipify.ai/partners → Kompis → authorized videos only
+6. Kompis recommendation: ask about a module with a published targeted video
+7. Mobile: same flows at phone width; signed/YouTube open; no overflow
+Login gate if unauthenticated: https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge%2Fevolution-center
+
+════════════════════════════════════════════════════════════════════════
+NON-ACTIONS
+════════════════════════════════════════════════════════════════════════
+
+No new SQL · no public YouTube publish · no physical delete · no Website Kompis chain edits · no paid API tests · no merchant seller enablement · no unnecessary builds · no subagents · no new branch/worktree
+
+════════════════════════════════════════════════════════════════════════
+GIT / PR
+════════════════════════════════════════════════════════════════════════
+
+Branch: agent/kompis-knowledge-video-sql-v2-security
+PR: https://github.com/aipify-project/aipify-platform/pull/796
+Commit SHA: 2e7e160d01666dcd365f5f118ac456b0d741dcac
+
+STOP.

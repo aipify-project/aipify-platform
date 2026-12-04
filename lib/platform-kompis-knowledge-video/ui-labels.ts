@@ -36,6 +36,15 @@ export type KompisKnowledgeVideoAdminLabels = {
   duration: string;
   status: string;
   openPreview: string;
+  setPreview: string;
+  publicationHistory: string;
+  historyEmpty: string;
+  historyUnavailable: string;
+  publishedAt: string;
+  updatedAt: string;
+  versionLabel: string;
+  durationUnavailable: string;
+  noDescription: string;
   merchantIsolationNote: string;
   classificationTitle: string;
   classificationSubtitle: string;
@@ -84,6 +93,15 @@ export function buildKompisKnowledgeVideoAdminLabels(
     duration: t(`${p}.duration`),
     status: t(`${p}.status`),
     openPreview: t(`${p}.openPreview`),
+    setPreview: t(`${p}.setPreview`),
+    publicationHistory: t(`${p}.publicationHistory`),
+    historyEmpty: t(`${p}.historyEmpty`),
+    historyUnavailable: t(`${p}.historyUnavailable`),
+    publishedAt: t(`${p}.publishedAt`),
+    updatedAt: t(`${p}.updatedAt`),
+    versionLabel: t(`${p}.versionLabel`),
+    durationUnavailable: t(`${p}.durationUnavailable`),
+    noDescription: t(`${p}.noDescription`),
     merchantIsolationNote: t(`${p}.merchantIsolationNote`),
     classificationTitle: t(`${p}.classificationTitle`),
     classificationSubtitle: t(`${p}.classificationSubtitle`),

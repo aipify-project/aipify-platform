@@ -50,8 +50,8 @@ export function KompisKnowledgeVideoAdminPanel({
   const [source, setSource] = useState<KompisKnowledgeVideoSource>("youtube_id");
   const [mp4File, setMp4File] = useState<File | null>(null);
   const [audiences, setAudiences] = useState<PlatformKompisAudience[]>([]);
-  const [productRefs, setProductRefs] = useState("");
-  const [panelRefs, setPanelRefs] = useState("");
+  const [productRefs, setProductRefs] = useState<string[]>([]);
+  const [panelRefs, setPanelRefs] = useState<string[]>([]);
   const [locales, setLocales] = useState<string[]>([...LOCALE_OPTIONS]);
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -208,14 +208,8 @@ export function KompisKnowledgeVideoAdminPanel({
       byte_size: source === "upload_mp4" && mp4File ? mp4File.size : null,
       audiences,
       locales,
-      product_refs: productRefs
-        .split(",")
-        .map((part) => part.trim())
-        .filter(Boolean),
-      panel_refs: panelRefs
-        .split(",")
-        .map((part) => part.trim())
-        .filter(Boolean),
+      product_refs: productRefs,
+      panel_refs: panelRefs,
     });
     setTitle("");
     setDescription("");
@@ -223,8 +217,8 @@ export function KompisKnowledgeVideoAdminPanel({
     setMp4File(null);
     setAudiences([]);
     setLocales([...LOCALE_OPTIONS]);
-    setProductRefs("");
-    setPanelRefs("");
+    setProductRefs([]);
+    setPanelRefs([]);
   }, [
     audiences,
     description,
@@ -379,55 +373,82 @@ export function KompisKnowledgeVideoAdminPanel({
             {LOCALE_OPTIONS.map((code) => {
               const checked = locales.includes(code);
               return (
-                <label
+                <button
                   key={code}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs ${
+                  type="button"
+                  className={`inline-flex min-h-9 items-center rounded-lg px-2.5 py-1 text-xs font-medium ring-1 ${
                     checked
-                      ? "border-emerald-500 bg-emerald-50 text-emerald-900"
-                      : "border-slate-200 bg-white text-slate-700"
+                      ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                      : PlatformLayoutClasses.tabIdle
                   }`}
+                  aria-pressed={checked}
+                  onClick={() => {
+                    setLocales((prev) =>
+                      checked ? prev.filter((item) => item !== code) : [...prev, code],
+                    );
+                  }}
                 >
-                  <input
-                    type="checkbox"
-                    className="sr-only"
-                    checked={checked}
-                    onChange={() => {
-                      setLocales((prev) =>
-                        checked ? prev.filter((item) => item !== code) : [...prev, code],
-                      );
-                    }}
-                  />
                   {code}
-                </label>
+                </button>
               );
             })}
           </div>
         </fieldset>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <input
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
-            placeholder={labels.fieldProductRefs}
-            value={productRefs}
-            onChange={(event) => setProductRefs(event.target.value)}
-            list="kompis-knowledge-video-product-refs"
-          />
-          <input
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
-            placeholder={labels.fieldPanelRefs}
-            value={panelRefs}
-            onChange={(event) => setPanelRefs(event.target.value)}
-            list="kompis-knowledge-video-panel-refs"
-          />
-          <datalist id="kompis-knowledge-video-product-refs">
-            {PRODUCT_REF_OPTIONS.map((ref) => (
-              <option key={ref} value={ref} />
-            ))}
-          </datalist>
-          <datalist id="kompis-knowledge-video-panel-refs">
-            {PANEL_REF_OPTIONS.map((ref) => (
-              <option key={ref} value={ref} />
-            ))}
-          </datalist>
+        <div className="mt-3 space-y-3">
+          <fieldset>
+            <legend className="text-xs font-medium text-slate-600">{labels.fieldProductRefs}</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {PRODUCT_REF_OPTIONS.map((ref) => {
+                const active = productRefs.includes(ref);
+                return (
+                  <button
+                    key={ref}
+                    type="button"
+                    className={`inline-flex min-h-9 items-center rounded-lg px-2.5 py-1 text-xs font-medium ring-1 ${
+                      active
+                        ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                        : PlatformLayoutClasses.tabIdle
+                    }`}
+                    aria-pressed={active}
+                    onClick={() =>
+                      setProductRefs((prev) =>
+                        active ? prev.filter((item) => item !== ref) : [...prev, ref],
+                      )
+                    }
+                  >
+                    {ref}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="text-xs font-medium text-slate-600">{labels.fieldPanelRefs}</legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {PANEL_REF_OPTIONS.map((ref) => {
+                const active = panelRefs.includes(ref);
+                return (
+                  <button
+                    key={ref}
+                    type="button"
+                    className={`inline-flex min-h-9 items-center rounded-lg px-2.5 py-1 text-xs font-medium ring-1 ${
+                      active
+                        ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                        : PlatformLayoutClasses.tabIdle
+                    }`}
+                    aria-pressed={active}
+                    onClick={() =>
+                      setPanelRefs((prev) =>
+                        active ? prev.filter((item) => item !== ref) : [...prev, ref],
+                      )
+                    }
+                  >
+                    {ref}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
         </div>
         {validationError ? <p className="mt-2 text-sm text-red-700">{validationError}</p> : null}
         {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
@@ -450,6 +471,8 @@ export function KompisKnowledgeVideoAdminPanel({
               setMp4File(null);
               setAudiences([]);
               setLocales([...LOCALE_OPTIONS]);
+              setProductRefs([]);
+              setPanelRefs([]);
               setValidationError(null);
             }}
           >
@@ -474,36 +497,44 @@ export function KompisKnowledgeVideoAdminPanel({
               audiencesGroupLabel={audiencesGroupLabel}
               locale={locale}
               busy={busy}
-              onUpdateTargeting={({ audiences: nextAudiences, locales: nextLocales }) =>
-                void runAction({
-                  action: "update_targeting",
-                  id: video.id,
-                  audiences: nextAudiences,
-                  locales: nextLocales,
-                })
-              }
-              onPublishInternal={() =>
-                void runAction({
-                  action: "publish_internal",
-                  id: video.id,
-                  audiences: video.audiences,
-                })
-              }
-              onApprovePublic={() =>
-                void runAction({
-                  action: "approve_public",
-                  id: video.id,
-                })
-              }
-              onPublishPublic={() =>
-                void runAction({
-                  action: "publish_public",
-                  id: video.id,
-                  audiences: video.audiences,
-                })
-              }
-              onArchive={() => void runAction({ action: "archive", id: video.id })}
-            />
+            onUpdateTargeting={({
+              audiences: nextAudiences,
+              locales: nextLocales,
+              productRefs: nextProducts,
+              panelRefs: nextPanels,
+            }) =>
+              void runAction({
+                action: "update_targeting",
+                id: video.id,
+                audiences: nextAudiences,
+                locales: nextLocales,
+                product_refs: nextProducts,
+                panel_refs: nextPanels,
+              })
+            }
+            onSetPreview={() => void runAction({ action: "set_preview", id: video.id })}
+            onPublishInternal={() =>
+              void runAction({
+                action: "publish_internal",
+                id: video.id,
+                audiences: video.audiences,
+              })
+            }
+            onApprovePublic={() =>
+              void runAction({
+                action: "approve_public",
+                id: video.id,
+              })
+            }
+            onPublishPublic={() =>
+              void runAction({
+                action: "publish_public",
+                id: video.id,
+                audiences: video.audiences,
+              })
+            }
+            onArchive={() => void runAction({ action: "archive", id: video.id })}
+          />
           ))}
         </div>
       )}

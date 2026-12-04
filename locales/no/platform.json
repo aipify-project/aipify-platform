@@ -9672,7 +9672,13 @@
       "unknown": "Jeg fant ikke verifisert kunnskap for dette spørsmålet innenfor autorisert scope.",
       "cancelled": "Forespørselen ble avbrutt.",
       "privateMemoryBlocked": "Privat kundeminne er ikke tilgjengelig i dette arbeidsområdet.",
-      "unauthorizedAnalysis": "Analyse på tvers av kunder er ikke tilgjengelig i dette arbeidsområdet."
+      "unauthorizedAnalysis": "Analyse på tvers av kunder er ikke tilgjengelig i dette arbeidsområdet.",
+      "relatedVideos": "Relaterte opplæringsvideoer",
+      "openVideo": "Åpne video",
+      "durationUnavailable": "Varighet er ikke satt",
+      "videosEmpty": "Ingen opplæringsvideoer er tilgjengelige for deg ennå.",
+      "videosUnavailable": "Opplæringsvideoer er midlertidig utilgjengelige.",
+      "duration": "Varighet"
     },
     "hub": {
       "title": "Plattform {name}",
@@ -9737,7 +9743,16 @@
       "approvePublic": "Godkjenn for offentlig",
       "updateTargeting": "Lagre målretting",
       "fieldLocales": "Språk",
-      "localesHint": "Språk hentes fra Core-språkregisteret. Opplæringsvideoer forblir språkuavhengige med mindre du begrenser settet."
+      "localesHint": "Språk hentes fra Core-språkregisteret. Opplæringsvideoer forblir språkuavhengige med mindre du begrenser settet.",
+      "setPreview": "Merk som forhåndsvisning",
+      "publicationHistory": "Publiseringshistorikk",
+      "historyEmpty": "Ingen publiseringshendelser ennå.",
+      "historyUnavailable": "Publiseringshistorikk er utilgjengelig akkurat nå.",
+      "publishedAt": "Publisert",
+      "updatedAt": "Sist oppdatert",
+      "versionLabel": "Versjon",
+      "durationUnavailable": "Varighet er ikke satt",
+      "noDescription": "Ingen beskrivelse ennå"
     }
   }
 }

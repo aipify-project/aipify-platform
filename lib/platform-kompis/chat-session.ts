@@ -7,11 +7,24 @@ import type { PlatformKompisWorkspace } from "./scope";
 
 export const PLATFORM_KOMPIS_CHAT_SESSION_VERSION = 1 as const;
 
+export type PlatformKompisChatVideoRecommendation = {
+  videoId: string;
+  title: string;
+  durationSeconds: number | null;
+  thumbnailUrl: string | null;
+  canonicalOpen: {
+    kind: "youtube" | "signed_playback";
+    youtubeVideoId?: string;
+    requiresSignedUrl: boolean;
+  };
+};
+
 export type PlatformKompisChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
   sources?: Array<{ id: string; label: string }>;
+  videoRecommendations?: PlatformKompisChatVideoRecommendation[];
 };
 
 export type PlatformKompisChatSession = {
@@ -49,11 +62,43 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
           })
           .filter((s): s is { id: string; label: string } => s !== null)
       : undefined;
+    let videoRecommendations: PlatformKompisChatVideoRecommendation[] | undefined;
+    if (Array.isArray(row.videoRecommendations)) {
+      const parsedVideos: PlatformKompisChatVideoRecommendation[] = [];
+      for (const item of row.videoRecommendations) {
+        if (!item || typeof item !== "object") continue;
+        const v = item as Record<string, unknown>;
+        if (typeof v.videoId !== "string" || typeof v.title !== "string") continue;
+        const open = v.canonicalOpen;
+        if (!open || typeof open !== "object") continue;
+        const canonical = open as Record<string, unknown>;
+        if (canonical.kind !== "youtube" && canonical.kind !== "signed_playback") continue;
+        const recommendation: PlatformKompisChatVideoRecommendation = {
+          videoId: v.videoId,
+          title: v.title,
+          durationSeconds:
+            typeof v.durationSeconds === "number" && Number.isFinite(v.durationSeconds)
+              ? v.durationSeconds
+              : null,
+          thumbnailUrl: typeof v.thumbnailUrl === "string" ? v.thumbnailUrl : null,
+          canonicalOpen: {
+            kind: canonical.kind,
+            requiresSignedUrl: canonical.requiresSignedUrl === true,
+          },
+        };
+        if (typeof canonical.youtubeVideoId === "string") {
+          recommendation.canonicalOpen.youtubeVideoId = canonical.youtubeVideoId;
+        }
+        parsedVideos.push(recommendation);
+      }
+      videoRecommendations = parsedVideos;
+    }
     out.push({
       id: row.id,
       role: row.role,
       content: row.content,
       sources,
+      videoRecommendations,
     });
   }
   return out;
