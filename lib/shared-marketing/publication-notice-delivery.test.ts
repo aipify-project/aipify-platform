@@ -10,7 +10,8 @@ async function main() {
 
   const event = buildSharedMarketingPublishEvent({
     packageId: "pkg-1",
-    version: 3,
+    versionNo: 3,
+    programId: "program-1",
     programKind: "tenant_commercial",
     ownerTenantId: "tenant-1",
     locale: "en",

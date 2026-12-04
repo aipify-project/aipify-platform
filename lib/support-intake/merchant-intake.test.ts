@@ -21,15 +21,13 @@ async function main() {
   assert.equal(gate.programKind, "tenant_commercial");
   assert.equal(gate.emailTransportEnabled, false);
 
-  assert.equal(
-    assertMerchantMembershipAllowsIntake({
-      userId: "u1",
-      programId: "p1",
-      membershipStatus: "terminated",
-      role: "seller",
-    })?.code,
-    "membership_inactive",
-  );
+  const inactive = assertMerchantMembershipAllowsIntake({
+    userId: "u1",
+    programId: "p1",
+    membershipStatus: "terminated",
+    role: "seller",
+  });
+  assert.equal(inactive && !inactive.ok ? inactive.code : null, "membership_inactive");
 
   assert.equal(
     assertMerchantMembershipAllowsIntake({

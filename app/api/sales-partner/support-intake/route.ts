@@ -105,13 +105,13 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(
       {
+        ...gate,
         ok: true,
         live: true,
         ticketId: result.ticketId,
         ticketNumber: result.ticketNumber,
         channel: result.channel,
         programKind: result.programKind,
-        ...gate,
       },
       { status: 200, headers: NO_STORE },
     );
