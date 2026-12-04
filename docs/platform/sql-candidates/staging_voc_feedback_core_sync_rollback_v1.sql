@@ -19,7 +19,6 @@ revoke all on function public.get_voc_global_insights() from public, anon, authe
 revoke all on function public.record_voc_product_initiative(jsonb) from public, anon, authenticated;
 revoke all on function public._voc273_build_feedback_row(uuid, boolean) from public, anon, authenticated;
 revoke all on function public._voc273_log_audit(uuid, text, text, jsonb) from public, anon, authenticated;
-revoke all on function public._voc273_log_audit(uuid, text, text) from public, anon, authenticated;
 revoke all on function public._voc273_customer_status(text) from public, anon, authenticated;
 revoke all on function public._voc273_require_super_admin() from public, anon, authenticated;
 revoke all on function public._voc273_require_platform_admin() from public, anon, authenticated;
@@ -32,7 +31,6 @@ drop function if exists public.get_voc_global_insights();
 drop function if exists public.record_voc_product_initiative(jsonb);
 drop function if exists public._voc273_build_feedback_row(uuid, boolean);
 drop function if exists public._voc273_log_audit(uuid, text, text, jsonb);
-drop function if exists public._voc273_log_audit(uuid, text, text);
 drop function if exists public._voc273_customer_status(text);
 drop function if exists public._voc273_require_super_admin();
 drop function if exists public._voc273_require_platform_admin();

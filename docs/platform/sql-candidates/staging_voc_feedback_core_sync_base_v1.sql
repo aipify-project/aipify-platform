@@ -8,7 +8,7 @@
 --   1) Removed get_voc_feedback_center empty-table demo INSERT seed
 --   2) Removed bootstrap voc_feedback_audit_logs seed insert
 --   3) get_voc_global_insights is READ-ONLY (no demo initiative INSERT; no fabricated counts)
---   4) notify_customer uses honest pending/failed unless Communication Core delivery confirmed
+--   4) notify_customer remains customer_notify_pending until authoritative Core delivery verification exists
 --   5) Internal _voc273_* helpers revoked from public/anon/authenticated
 -- MUST be followed immediately by company_align candidate in the same YES order.
 --
@@ -120,7 +120,14 @@ security definer
 set search_path = public
 as $$
 begin
-  if not public.is_platform_admin() then
+  -- Canonical active Platform Admin: platform_admins row for auth.uid() with status active.
+  if not public.is_platform_admin()
+     or not exists (
+       select 1
+       from public.platform_admins pa
+       where pa.auth_user_id = auth.uid()
+         and coalesce(pa.status, 'active') = 'active'
+     ) then
     raise exception 'Not authorized';
   end if;
 end;
@@ -134,8 +141,11 @@ set search_path = public
 as $$
 begin
   if not exists (
-    select 1 from public.platform_admins pa
-    where pa.auth_user_id = auth.uid() and pa.role = 'super_admin'
+    select 1
+    from public.platform_admins pa
+    where pa.auth_user_id = auth.uid()
+      and pa.role = 'super_admin'
+      and coalesce(pa.status, 'active') = 'active'
   ) then
     raise exception 'Not authorized';
   end if;
@@ -466,30 +476,14 @@ begin
       v_summary := 'Feedback linked to phase ' || coalesce(p_payload->>'linked_phase', '');
 
     when 'notify_customer' then
-      -- Honest delivery states only. customer_notified requires Communication Core proof.
-      -- Accepted proof fields (set by existing Communication Core / shared outbox after confirm):
-      --   delivery_status in ('sent','delivered') AND non-empty delivery_reference
-      -- Do NOT invent a parallel notification engine here.
-      if lower(coalesce(p_payload->>'delivery_status', '')) in ('failed', 'suppressed', 'held') then
-        v_event_type := 'customer_notify_failed';
-        v_summary := coalesce(
-          nullif(trim(p_payload->>'summary'), ''),
-          'Customer notification failed or was not delivered'
-        );
-      elsif lower(coalesce(p_payload->>'delivery_status', '')) in ('sent', 'delivered')
-        and nullif(trim(coalesce(p_payload->>'delivery_reference', '')), '') is not null then
-        v_event_type := 'customer_notified';
-        v_summary := coalesce(
-          nullif(trim(p_payload->>'summary'), ''),
-          'Customer notification delivery confirmed by Communication Core'
-        );
-      else
-        v_event_type := 'customer_notify_pending';
-        v_summary := coalesce(
-          nullif(trim(p_payload->>'summary'), ''),
-          'Customer notification pending — delivery not confirmed by Communication Core'
-        );
-      end if;
+      -- Until authoritative Communication Core delivery verification exists for VOC,
+      -- never trust caller-supplied delivery_status/delivery_reference alone.
+      -- Keep honest pending. Do not invent a parallel notification engine.
+      v_event_type := 'customer_notify_pending';
+      v_summary := coalesce(
+        nullif(trim(p_payload->>'summary'), ''),
+        'Customer notification pending — authoritative Communication Core delivery verification not available'
+      );
 
     when 'merge_duplicates' then
       v_target_id := (p_payload->>'target_id')::uuid;
@@ -518,7 +512,7 @@ language plpgsql
 stable
 security definer
 set search_path = public
-as $
+as $$
 declare
   v_initiatives jsonb;
   v_insights jsonb;
@@ -592,7 +586,7 @@ begin
     'initiatives', v_initiatives
   );
 end;
-$;
+$$;
 
 create or replace function public.record_voc_product_initiative(p_payload jsonb)
 returns jsonb
@@ -634,7 +628,6 @@ grant execute on function public.record_voc_product_initiative(jsonb) to authent
 -- Internal helpers: not directly executable by clients
 revoke all on function public._voc273_build_feedback_row(uuid, boolean) from public, anon, authenticated;
 revoke all on function public._voc273_log_audit(uuid, text, text, jsonb) from public, anon, authenticated;
-revoke all on function public._voc273_log_audit(uuid, text, text) from public, anon, authenticated;
 revoke all on function public._voc273_require_platform_admin() from public, anon, authenticated;
 revoke all on function public._voc273_require_super_admin() from public, anon, authenticated;
 revoke all on function public._voc273_customer_status(text) from public, anon, authenticated;

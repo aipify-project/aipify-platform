@@ -1,7 +1,7 @@
 AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_VOC_STAGING_YES_PACK
 ======================================================================
 PREPARED ONLY — STOP before SQL apply.
-CORRECTED after owner review of 26cae577 (fabricated insights / grants / notify / rollback).
+FINAL MINIMAL PATCH after review of db1448919 (dollar quoting / delivery trust / revoke signatures / active super_admin).
 Token: YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
 env=staging:auedugihkduoaikfusqe
 production=forbidden
@@ -12,27 +12,27 @@ presence_stack=do_not_reinstall
 ORDERED APPLY (exact)
 ======================================================================
 1) docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
-   SHA256=72724b277cd06a55f06597c6e22854b557906fdfc8d9bdc5a63bb63f637f5d5a
+   SHA256=8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
    Absolute:
    /Users/veltrix/Development/aipify-agent3-support-production-journey-v14/docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
-   Corrections vs prior seal:
-     - get_voc_global_insights READ-ONLY (no greatest(...,17); no auto initiative INSERT)
-     - notify_customer: customer_notified only with Communication Core delivery proof
-       else customer_notify_pending / customer_notify_failed
-     - revoke direct EXECUTE on _voc273_build_feedback_row / _voc273_log_audit (+ other helpers)
-     - public RPCs: revoke public/anon; grant authenticated; admin gated in-body
-       (is_platform_admin / platform_admins.super_admin)
+   Minimal patch vs db1448919:
+     - get_voc_global_insights: valid PostgreSQL dollar quoting (as $$ … $$;)
+     - notify_customer: always customer_notify_pending until authoritative Communication Core
+       delivery verification exists (never trust caller delivery_status/delivery_reference alone)
+     - REVOKE only real signatures (no false 3-arg _voc273_log_audit overload; defaults ≠ overload)
+     - _voc273_require_super_admin / _voc273_require_platform_admin require active status
+     - Helper EXECUTE revoked; public RPCs grant authenticated; admin gated in-body
 
 2) docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
-   SHA256=494db3548a3948d773ec43955749aa0988b7414605fb24a5856ab217b5d93021
+   SHA256=288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
    Absolute:
    /Users/veltrix/Development/aipify-agent3-support-production-journey-v14/docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
    company_id via _app_resolve_customer_tenant_for_auth (ready_candidate)
-   Reinforces helper EXECUTE revokes
+   Reinforces helper EXECUTE revokes (4-arg _voc273_log_audit only)
 
 Rollback (non-destructive — preserves VOC tables + history; no DROP TABLE statements):
   docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
-  SHA256=9a3ee85ce196fc40d0662565b421323bf0643b11bcba32a56e7b83cfdafd8c27
+  SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
 
 Copy/paste:
 YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
@@ -40,12 +40,12 @@ YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
   production=forbidden
   order=
     1) docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
-       SHA256=72724b277cd06a55f06597c6e22854b557906fdfc8d9bdc5a63bb63f637f5d5a
+       SHA256=8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
     2) docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
-       SHA256=494db3548a3948d773ec43955749aa0988b7414605fb24a5856ab217b5d93021
+       SHA256=288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
   rollback=
     docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
-    SHA256=9a3ee85ce196fc40d0662565b421323bf0643b11bcba32a56e7b83cfdafd8c27
+    SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
   postflight_tests=scripts/cc-v1-staging-voc-core-postflight-tests.mjs
 
 ======================================================================
@@ -55,13 +55,15 @@ script=scripts/cc-v1-staging-voc-core-postflight-tests.mjs
   node scripts/cc-v1-staging-voc-core-postflight-tests.mjs
   APPLY_TESTS=1 node scripts/cc-v1-staging-voc-core-postflight-tests.mjs
 env=staging:auedugihkduoaikfusqe
+authenticated role required for public VOC RPCs; helpers have no EXECUTE for anon/authenticated
 V1 helpers: no EXECUTE for authenticated/anon on _voc273_build_feedback_row / _voc273_log_audit
-V2 get_voc_global_insights prosrc: no greatest(...,17); no INSERT into voc_product_initiatives
-V3 notify_customer without delivery proof -> customer_notify_pending audit
-V4 notify_customer delivery_status=failed -> customer_notify_failed
-V5 notify_customer delivery_status=sent + delivery_reference -> customer_notified
-V6 submit + history company_id via _app_resolve_customer_tenant_for_auth
-V7 synthetic marker cleanup; no email/push
+V2 get_voc_global_insights: valid $$ quoting; prosrc no greatest(...,17); no INSERT into voc_product_initiatives
+V3 notify_customer with any caller delivery_status/delivery_reference -> customer_notify_pending
+V4 notify_customer never sets customer_notified from caller-supplied proof alone
+V5 _voc273_require_super_admin / platform_admin require coalesce(status,'active')='active'
+V6 revoke catalog: _voc273_log_audit(uuid,text,text,jsonb) only (no 3-arg overload)
+V7 submit + history company_id via _app_resolve_customer_tenant_for_auth
+V8 synthetic marker cleanup; no email/push
 
 STOP before SQL apply.
 END.

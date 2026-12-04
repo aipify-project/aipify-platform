@@ -1,19 +1,20 @@
 AIPIFY_AGENT3_VOC_CORE_APPROVAL_AND_COMMUNICATION_CENTER_PROGRESS
 ======================================================================
 Agent: Agent 3
-Correction pass after owner rejection of 26cae577 package.
+FINAL MINIMAL PATCH after review of commit db1448919.
 STOP before SQL apply. No Presence changes. No UI rebuild. No Production. No email/push.
 
 FINAL SEALED SHA256
-  base     = 72724b277cd06a55f06597c6e22854b557906fdfc8d9bdc5a63bb63f637f5d5a
-  align    = 494db3548a3948d773ec43955749aa0988b7414605fb24a5856ab217b5d93021
-  rollback = 9a3ee85ce196fc40d0662565b421323bf0643b11bcba32a56e7b83cfdafd8c27
+  base     = 8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
+  align    = 288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
+  rollback = 247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
 
-CORRECTED ITEMS
-  1) Fabricated insights removed from get_voc_global_insights (read-only)
-  2) Helper EXECUTE revoked from public/anon/authenticated
-  3) notify_customer honest pending/failed; customer_notified only with Core delivery proof
-  4) Rollback preserves VOC submissions/initiatives/audit (no DROP TABLE statements)
+MINIMAL PATCH ITEMS
+  1) get_voc_global_insights dollar quoting fixed (as $$ … $$;)
+  2) notify_customer always customer_notify_pending until authoritative Communication Core delivery verification
+  3) REVOKE only real _voc273_log_audit(uuid, text, text, jsonb) — defaults do not create a 3-arg overload
+  4) active super_admin / platform_admin status required (coalesce(status,'active')='active')
+  5) Structural SQL syntax validated; authenticated Staging postflight plan executable after YES apply
 
 YES PACK: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_VOC_STAGING_YES_PACK.text
 TESTS: scripts/cc-v1-staging-voc-core-postflight-tests.mjs
