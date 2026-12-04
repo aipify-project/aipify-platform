@@ -179,8 +179,24 @@ export function SalesPartnerCommercialDashboard({
         </span>
       );
     }
-    if (countsUnavailable || value == null) return "—";
+    if (countsUnavailable || value == null) return labels.salesHubKpiUnverifiedValue;
     return value;
+  }
+
+  function localizedPlanName(key: string | null): string {
+    switch ((key || "").toLowerCase()) {
+      case "starter":
+        return labels.planLevelStarter;
+      case "growth":
+      case "professional":
+        return labels.planLevelGrowth;
+      case "business":
+        return labels.planLevelBusiness;
+      case "enterprise":
+        return labels.planLevelEnterprise;
+      default:
+        return key && key.trim() ? key : labels.opsPlanLabel;
+    }
   }
 
   const tabLabels = {
@@ -192,7 +208,7 @@ export function SalesPartnerCommercialDashboard({
   };
 
   const planStatusLabel = licenseActive
-    ? labels.activePlanLabel.replace("{plan}", licenseLevelKey || labels.opsPlanLabel)
+    ? labels.activePlanLabel.replace("{plan}", localizedPlanName(licenseLevelKey))
     : labels.licenseUnavailable;
 
   return (
@@ -274,7 +290,7 @@ export function SalesPartnerCommercialDashboard({
                   {countsLoading
                     ? kpiValue(null)
                     : countsUnavailable || active == null || max == null
-                      ? "—"
+                      ? labels.salesHubKpiUnverifiedValue
                       : `${active} / ${max}`}
                 </p>
                 {usedPercent != null && !countsUnavailable ? (
@@ -331,7 +347,7 @@ export function SalesPartnerCommercialDashboard({
         ) : null}
 
         {licenseActive && activeTab === "overview" ? (
-          <div className="space-y-4">
+          <div className="mt-2 space-y-6">
             <SalesPartnerRecruitmentOverviewCard
               labels={labels}
               showSetupChecklist={false}

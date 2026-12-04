@@ -2,7 +2,16 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Copy, ExternalLink, Pencil, Share2 } from "lucide-react";
+import {
+  Copy,
+  ExternalLink,
+  Pencil,
+  Share2,
+  Eye,
+  FileText,
+  UserCheck,
+  Clock3,
+} from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
@@ -80,6 +89,12 @@ export function SalesPartnerRecruitmentOverviewCard({
   const [landingKnown, setLandingKnown] = useState(false);
   const [materialsComplete, setMaterialsComplete] = useState<boolean | null>(null);
   const [copyNotice, setCopyNotice] = useState<string | null>(null);
+  const [applicationsReceived, setApplicationsReceived] = useState<number | null>(null);
+  const [applicationsApproved, setApplicationsApproved] = useState<number | null>(null);
+  const [applicationsPending, setApplicationsPending] = useState<number | null>(null);
+  const [recentApplications, setRecentApplications] = useState<
+    Array<{ id: string; name: string; status: string; createdAt: string }>
+  >([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -135,6 +150,63 @@ export function SalesPartnerRecruitmentOverviewCard({
     };
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/app/sales-partner/sellers?tab=applications", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          rows?: Array<Record<string, unknown>>;
+          counts?: {
+            pendingApplication?: number;
+            active?: number;
+          };
+        } | null;
+        if (cancelled) return;
+        if (!res.ok || !data) {
+          setApplicationsReceived(null);
+          setApplicationsApproved(null);
+          setApplicationsPending(null);
+          setRecentApplications([]);
+          return;
+        }
+        const rows = Array.isArray(data.rows) ? data.rows : [];
+        const pending =
+          typeof data.counts?.pendingApplication === "number"
+            ? data.counts.pendingApplication
+            : rows.filter((r) => r.status === "pending" || r.status === "submitted").length;
+        const approved = rows.filter((r) => r.status === "approved").length;
+        setApplicationsReceived(rows.length);
+        setApplicationsApproved(approved);
+        setApplicationsPending(pending);
+        setRecentApplications(
+          rows.slice(0, 5).map((r, idx) => ({
+            id: String(r.id ?? r.application_id ?? idx),
+            name: String(
+              r.applicant_name ?? r.display_name ?? r.email ?? labels.recruitmentApplicantFallback,
+            ),
+            status: String(r.status ?? "pending"),
+            createdAt: String(r.created_at ?? r.submitted_at ?? ""),
+          })),
+        );
+      } catch {
+        if (!cancelled) {
+          setApplicationsReceived(null);
+          setApplicationsApproved(null);
+          setApplicationsPending(null);
+          setRecentApplications([]);
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [labels.recruitmentApplicantFallback]);
+
   const editorHref = `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/settings?tab=recruitment`;
   const isPublished = landing?.status === "published";
   const publicUrl =
@@ -186,8 +258,71 @@ export function SalesPartnerRecruitmentOverviewCard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [landingKnown, isPublished, materialsComplete, inviteComplete, onChecklistChange]);
 
+  const kpiCards = [
+    {
+      label: labels.recruitmentKpiVisits,
+      value: labels.recruitmentKpiVisitsUnavailable,
+      icon: Eye,
+      verified: false,
+    },
+    {
+      label: labels.recruitmentKpiApplications,
+      value:
+        applicationsReceived == null
+          ? labels.salesHubKpiUnverifiedValue
+          : String(applicationsReceived),
+      icon: FileText,
+      verified: applicationsReceived != null,
+    },
+    {
+      label: labels.recruitmentKpiApproved,
+      value:
+        applicationsApproved == null
+          ? labels.salesHubKpiUnverifiedValue
+          : String(applicationsApproved),
+      icon: UserCheck,
+      verified: applicationsApproved != null,
+    },
+    {
+      label: labels.recruitmentKpiPending,
+      value:
+        applicationsPending == null
+          ? labels.salesHubKpiUnverifiedValue
+          : String(applicationsPending),
+      icon: Clock3,
+      verified: applicationsPending != null,
+    },
+  ];
+
   return (
     <div className="space-y-4">
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {kpiCards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.label}
+              className="flex gap-3 rounded-xl border border-[#E0E3EB] bg-white px-4 py-3 shadow-sm"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950DF]">
+                <Icon className="h-4 w-4" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs text-[#64748B]">{card.label}</p>
+                <p className="mt-1 truncate text-xl font-semibold tabular-nums text-[#172033]">
+                  {card.value}
+                </p>
+                {!card.verified ? (
+                  <p className="mt-0.5 text-[11px] text-[#64748B]">
+                    {labels.salesHubKpiUnavailableHint}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+
       {/* APP-D10 — two separate cards on one row (stack on mobile) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <section className={`${AppLayoutClasses.card} space-y-4`}>
@@ -272,6 +407,42 @@ export function SalesPartnerRecruitmentOverviewCard({
           </div>
         </section>
       </div>
+
+      <section className="rounded-xl border border-[#E0E3EB] bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-semibold text-[#172033]">{labels.recruitmentRecentTitle}</h3>
+          <Link
+            href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers?tab=applications`}
+            className="text-sm font-medium text-[#7950DF]"
+          >
+            {labels.recruitmentRecentOpen}
+          </Link>
+        </div>
+        {recentApplications.length === 0 ? (
+          <p className="mt-3 text-sm text-[#64748B]">{labels.recruitmentRecentEmpty}</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-[#E0E3EB] rounded-xl border border-[#E0E3EB]">
+            {recentApplications.map((app) => (
+              <li key={app.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium text-[#172033]">{app.name}</p>
+                  <p className="text-xs tabular-nums text-[#64748B]">
+                    {app.createdAt ? new Date(app.createdAt).toLocaleDateString() : labels.salesHubKpiUnverifiedValue}
+                    {" · "}
+                    {app.status}
+                  </p>
+                </div>
+                <Link
+                  href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers?tab=applications`}
+                  className="inline-flex min-h-9 items-center rounded-xl border border-[#E0E3EB] px-3 text-sm font-medium text-[#7950DF]"
+                >
+                  {labels.opsOpen}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       {showSetupChecklist ? (
         <SalesPartnerSetupChecklist labels={labels} items={checklist} />

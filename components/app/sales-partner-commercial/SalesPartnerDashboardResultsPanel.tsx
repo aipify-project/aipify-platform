@@ -1,8 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ChartNoAxesCombined, CircleAlert, CircleCheck } from "lucide-react";
+import {
+  ChartNoAxesCombined,
+  CircleAlert,
+  CircleCheck,
+  Users,
+  Wallet,
+  ShoppingBag,
+  Banknote,
+} from "lucide-react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { DashboardResultsView } from "@/lib/sales-partner-commercial-product/dashboard-results";
@@ -20,6 +28,8 @@ type SellerOverviewPayload = {
   events?: unknown[];
   settlements?: unknown[];
 } | null;
+
+type PeriodId = "30d" | "90d" | "12m" | "all";
 
 type Props = { labels: SalesPartnerCommercialLabels };
 
@@ -54,11 +64,27 @@ function primaryFromMap(map: Record<string, number> | undefined): {
   return { currency, amount: map[currency] ?? 0 };
 }
 
+function periodStartMs(period: PeriodId): number | null {
+  if (period === "all") return null;
+  const days = period === "30d" ? 30 : period === "90d" ? 90 : 365;
+  return Date.now() - days * 24 * 60 * 60 * 1000;
+}
+
+function monthInPeriod(month: string, startMs: number | null): boolean {
+  if (startMs == null) return true;
+  const [y, m] = month.split("-").map(Number);
+  if (!y || !m) return false;
+  const point = Date.UTC(y, m - 1, 1);
+  return point >= startMs;
+}
+
 export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<DashboardResultsView | null>(null);
   const [summary, setSummary] = useState<Agent2ResultsSummary | null>(null);
   const [sellerOverview, setSellerOverview] = useState<SellerOverviewPayload>(null);
+  const [companySellersUnavailable, setCompanySellersUnavailable] = useState(true);
+  const [period, setPeriod] = useState<PeriodId>("30d");
 
   const load = useCallback(() => {
     setLoading(true);
@@ -90,11 +116,14 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
           });
           setSummary(null);
           setSellerOverview(null);
+          setCompanySellersUnavailable(true);
           return;
         }
         setView(data.results);
         setSummary(data.agent2?.resultsSummary ?? null);
         setSellerOverview(data.agent2?.sellerOverview ?? null);
+        // Personal seller overview ≠ company seller results aggregate.
+        setCompanySellersUnavailable(true);
       } catch {
         setView({
           kind: "unavailable",
@@ -109,6 +138,7 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
         });
         setSummary(null);
         setSellerOverview(null);
+        setCompanySellersUnavailable(true);
       } finally {
         setLoading(false);
       }
@@ -119,7 +149,22 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
     load();
   }, [load]);
 
-  const body = (() => {
+  const unverified = labels.salesHubKpiUnverifiedValue;
+  const startMs = periodStartMs(period);
+
+  const filteredSeries = useMemo(() => {
+    if (!view || view.kind === "unavailable" || view.kind === "core_pending") return [];
+    return view.series.filter((p) => monthInPeriod(p.month, startMs));
+  }, [view, startMs]);
+
+  const periods: Array<{ id: PeriodId; label: string }> = [
+    { id: "30d", label: labels.resultsPeriod30d },
+    { id: "90d", label: labels.resultsPeriod90d },
+    { id: "12m", label: labels.resultsPeriod12m },
+    { id: "all", label: labels.resultsPeriodAll },
+  ];
+
+  const structure = (() => {
     if (loading || !view) {
       return (
         <div className="flex min-h-24 items-center justify-center">
@@ -127,173 +172,248 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
         </div>
       );
     }
-    if (view.kind === "unavailable") {
-      return (
-        <p className="text-sm text-[#64748B]" role="status">
-          {labels.loadAreaFailed.replace("{area}", labels.resultsTitle)}{" "}
-          <button type="button" className="font-medium text-[#7950DF] underline" onClick={() => load()}>
-            {labels.retry}
-          </button>
-        </p>
-      );
-    }
-    if (view.kind === "core_pending") {
-      return (
-        <div className="space-y-2 text-sm text-[#64748B]">
-          <p className="inline-flex items-center gap-2">
-            <CircleAlert className="h-4 w-4 text-[#B45309]" aria-hidden />
-            <span>{labels.resultsCorePending}</span>
-          </p>
-          <p>{labels.opsSalesUnavailable}</p>
-        </div>
-      );
-    }
-    if (view.kind === "empty") {
-      return (
-        <div className="space-y-3">
-          <p className="inline-flex items-center gap-2 text-sm text-[#64748B]">
-            <CircleCheck className="h-4 w-4 text-[#179B61]" aria-hidden />
-            <span>{labels.resultsEmptyVerified}</span>
-          </p>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <KpiCard
-              label={labels.resultsKpiSales}
-              value={formatCount(0, labels.salesHubKpiUnverifiedValue)}
-            />
-            <KpiCard
-              label={labels.resultsKpiRevenue}
-              value={formatMinor(0, view.kpis.currency, labels.salesHubKpiUnverifiedValue)}
-            />
-            <KpiCard
-              label={labels.resultsKpiCommission}
-              value={formatMinor(0, view.kpis.currency, labels.salesHubKpiUnverifiedValue)}
-            />
-          </div>
-        </div>
-      );
-    }
 
-    const unverified = labels.salesHubKpiUnverifiedValue;
     const earned = primaryFromMap(summary?.earnedCommissionMinorByCurrency);
     const paid = primaryFromMap(summary?.paidSettlementMinorByCurrency);
     const currency = view.kpis.currency ?? earned.currency ?? paid.currency;
-    const maxRevenue = Math.max(1, ...view.series.map((p) => p.revenueMinor));
-    const sellerEventCount = Array.isArray(sellerOverview?.events)
-      ? sellerOverview!.events!.length
-      : null;
-    const sellerSettlementCount = Array.isArray(sellerOverview?.settlements)
-      ? sellerOverview!.settlements!.length
-      : null;
+    const verifiedEmpty = view.kind === "empty";
+    const unavailable = view.kind === "unavailable" || view.kind === "core_pending";
+
+    const salesCount = unavailable
+      ? null
+      : verifiedEmpty
+        ? 0
+        : view.kpis.confirmedSalesCount;
+    const revenue = unavailable
+      ? null
+      : verifiedEmpty
+        ? 0
+        : view.kpis.netRevenueMinor;
+    const commission = unavailable
+      ? null
+      : summary
+        ? earned.amount
+        : view.kpis.commissionEarnedMinor;
+    const paidAmount = unavailable ? null : verifiedEmpty ? 0 : paid.amount;
+
+    const maxRevenue = Math.max(1, ...filteredSeries.map((p) => p.revenueMinor));
 
     return (
-      <div className="space-y-4">
-        <div className="grid gap-3 sm:grid-cols-3">
+      <div className="space-y-5">
+        {view.kind === "unavailable" ? (
+          <p className="inline-flex items-center gap-2 text-sm text-[#64748B]" role="status">
+            <CircleAlert className="h-4 w-4 text-[#B45309]" aria-hidden />
+            <span>
+              {labels.loadAreaFailed.replace("{area}", labels.resultsTitle)}{" "}
+              <button type="button" className="font-medium text-[#7950DF] underline" onClick={() => load()}>
+                {labels.retry}
+              </button>
+            </span>
+          </p>
+        ) : null}
+        {view.kind === "core_pending" ? (
+          <p className="inline-flex items-center gap-2 text-sm text-[#64748B]" role="status">
+            <CircleAlert className="h-4 w-4 text-[#B45309]" aria-hidden />
+            <span>{labels.resultsCorePending}</span>
+          </p>
+        ) : null}
+        {verifiedEmpty ? (
+          <p className="inline-flex items-center gap-2 text-sm text-[#64748B]" role="status">
+            <CircleCheck className="h-4 w-4 text-[#179B61]" aria-hidden />
+            <span>{labels.resultsEmptyVerified}</span>
+          </p>
+        ) : null}
+
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={labels.resultsPeriodLabel}
+        >
+          {periods.map((p) => {
+            const selected = p.id === period;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPeriod(p.id)}
+                className={`inline-flex min-h-9 items-center rounded-xl px-3 text-sm font-medium ${
+                  selected
+                    ? "border-2 border-[#16A34A] bg-white text-[#172033]"
+                    : "border border-[#E0E3EB] bg-white text-[#172033]"
+                }`}
+                aria-pressed={selected}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <KpiCard
-            label={labels.resultsKpiSales}
-            value={formatCount(view.kpis.confirmedSalesCount, unverified)}
-          />
-          <KpiCard
+            icon={<ShoppingBag className="h-4 w-4" aria-hidden />}
             label={labels.resultsKpiRevenue}
-            value={formatMinor(view.kpis.netRevenueMinor, currency, unverified)}
+            value={formatMinor(revenue, currency, unverified)}
+            hint={unavailable ? unverified : undefined}
           />
           <KpiCard
+            icon={<ChartNoAxesCombined className="h-4 w-4" aria-hidden />}
+            label={labels.resultsKpiSales}
+            value={formatCount(salesCount, unverified)}
+            hint={unavailable ? unverified : undefined}
+          />
+          <KpiCard
+            icon={<Wallet className="h-4 w-4" aria-hidden />}
             label={labels.resultsKpiCommission}
-            value={formatMinor(
-              summary ? earned.amount : view.kpis.commissionEarnedMinor,
-              currency,
+            value={formatMinor(commission, currency, unverified)}
+            hint={unavailable ? unverified : undefined}
+          />
+          <KpiCard
+            icon={<Banknote className="h-4 w-4" aria-hidden />}
+            label={labels.resultsKpiPaid}
+            value={formatMinor(paidAmount, paid.currency ?? currency, unverified)}
+            hint={unavailable ? unverified : undefined}
+          />
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <KpiCard
+            icon={<CircleAlert className="h-4 w-4" aria-hidden />}
+            label={labels.salesHubKpiPendingQualification}
+            value={formatCount(
+              unavailable ? null : (summary?.pendingQualificationCount ?? (verifiedEmpty ? 0 : null)),
+              unverified,
+            )}
+          />
+          <KpiCard
+            icon={<CircleCheck className="h-4 w-4" aria-hidden />}
+            label={labels.salesHubKpiReadyForSettlement}
+            value={formatCount(
+              unavailable ? null : (summary?.readySettlementCount ?? (verifiedEmpty ? 0 : null)),
               unverified,
             )}
           />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          <KpiCard
-            label={labels.salesHubKpiPaidInPeriod}
-            value={formatMinor(paid.amount, paid.currency ?? currency, unverified)}
-          />
-          <KpiCard
-            label={labels.salesHubKpiPendingQualification}
-            value={formatCount(summary?.pendingQualificationCount ?? null, unverified)}
-          />
-          <KpiCard
-            label={labels.salesHubKpiReadyForSettlement}
-            value={formatCount(summary?.readySettlementCount ?? null, unverified)}
-          />
+        <div className="space-y-2" role="img" aria-label={labels.resultsChartLabel}>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-sm bg-[#7950DF]" aria-hidden />
+              {labels.resultsLegendRevenue}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <span className="h-2 w-2 rounded-sm bg-[#179B61]" aria-hidden />
+              {labels.resultsLegendCommission}
+            </span>
+          </div>
+          {filteredSeries.length > 0 ? (
+            <>
+              <div className="flex h-60 items-end gap-2 overflow-x-auto pb-1">
+                {filteredSeries.map((point) => (
+                  <div key={point.month} className="flex min-w-[3rem] flex-1 flex-col items-center gap-1">
+                    <div className="flex h-48 w-full items-end justify-center gap-1">
+                      <div
+                        className="w-3 rounded-t bg-[#7950DF]"
+                        style={{ height: `${Math.max(4, (point.revenueMinor / maxRevenue) * 100)}%` }}
+                        title={formatMinor(point.revenueMinor, point.currency, unverified)}
+                      />
+                      <div
+                        className="w-3 rounded-t bg-[#179B61]"
+                        style={{
+                          height: `${Math.max(4, (point.commissionMinor / maxRevenue) * 100)}%`,
+                        }}
+                        title={formatMinor(point.commissionMinor, point.currency, unverified)}
+                      />
+                    </div>
+                    <span className="text-[10px] tabular-nums text-[#64748B]">{point.month}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="overflow-x-auto">
+                <table className="min-w-full text-left text-xs text-[#64748B]">
+                  <caption className="sr-only">{labels.resultsChartLabel}</caption>
+                  <thead>
+                    <tr>
+                      <th className="px-2 py-1 font-medium">{labels.resultsColMonth}</th>
+                      <th className="px-2 py-1 font-medium">{labels.resultsLegendRevenue}</th>
+                      <th className="px-2 py-1 font-medium">{labels.resultsLegendCommission}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredSeries.map((point) => (
+                      <tr key={`row-${point.month}`} className="border-t border-[#E0E3EB]">
+                        <td className="px-2 py-1 tabular-nums">{point.month}</td>
+                        <td className="px-2 py-1 tabular-nums">
+                          {formatMinor(point.revenueMinor, point.currency, unverified)}
+                        </td>
+                        <td className="px-2 py-1 tabular-nums">
+                          {formatMinor(point.commissionMinor, point.currency, unverified)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : (
+            <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-[#E0E3EB] bg-[#F7F6F3] px-4 text-center text-sm text-[#64748B]">
+              {labels.resultsNoDemoChart}
+            </div>
+          )}
         </div>
 
-        {sellerOverview ? (
-          <div className="rounded-xl border border-[#E0E3EB] px-3 py-3">
-            <p className="text-xs font-medium text-[#64748B]">{labels.resultsSellerOverviewTitle}</p>
-            <p className="mt-1 text-sm text-[#172033]">
+        <div className="rounded-xl border border-[#E0E3EB] px-3 py-4">
+          <div className="mb-3 flex items-center gap-2">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7950DF]">
+              <Users className="h-4 w-4" aria-hidden />
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-[#172033]">{labels.resultsSellerResultsTitle}</p>
+              <p className="text-xs text-[#64748B]">{labels.resultsSellerResultsSubtitle}</p>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#E0E3EB] text-xs text-[#64748B]">
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColSeller}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColSales}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColCommission}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colSpan={3} className="px-2 py-4 text-sm text-[#64748B]">
+                    {companySellersUnavailable
+                      ? labels.resultsSellerResultsUnavailable
+                      : labels.resultsEmptyVerified}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          {sellerOverview ? (
+            <p className="mt-2 text-xs text-[#64748B]">
               {labels.resultsSellerOverviewBody
-                .replace("{events}", formatCount(sellerEventCount, unverified))
-                .replace("{settlements}", formatCount(sellerSettlementCount, unverified))}
+                .replace(
+                  "{events}",
+                  formatCount(
+                    Array.isArray(sellerOverview.events) ? sellerOverview.events.length : null,
+                    unverified,
+                  ),
+                )
+                .replace(
+                  "{settlements}",
+                  formatCount(
+                    Array.isArray(sellerOverview.settlements)
+                      ? sellerOverview.settlements.length
+                      : null,
+                    unverified,
+                  ),
+                )}
             </p>
-          </div>
-        ) : null}
-
-        {view.series.length > 0 ? (
-          <div className="space-y-2" role="img" aria-label={labels.resultsChartLabel}>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B]">
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-sm bg-[#7950DF]" aria-hidden />
-                {labels.resultsLegendRevenue}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <span className="h-2 w-2 rounded-sm bg-[#179B61]" aria-hidden />
-                {labels.resultsLegendCommission}
-              </span>
-            </div>
-            <div className="flex h-60 items-end gap-2 overflow-x-auto pb-1">
-              {view.series.map((point) => (
-                <div key={point.month} className="flex min-w-[3rem] flex-1 flex-col items-center gap-1">
-                  <div className="flex h-48 w-full items-end justify-center gap-1">
-                    <div
-                      className="w-3 rounded-t bg-[#7950DF]"
-                      style={{ height: `${Math.max(4, (point.revenueMinor / maxRevenue) * 100)}%` }}
-                      title={formatMinor(point.revenueMinor, point.currency, unverified)}
-                    />
-                    <div
-                      className="w-3 rounded-t bg-[#179B61]"
-                      style={{
-                        height: `${Math.max(4, (point.commissionMinor / maxRevenue) * 100)}%`,
-                      }}
-                      title={formatMinor(point.commissionMinor, point.currency, unverified)}
-                    />
-                  </div>
-                  <span className="text-[10px] tabular-nums text-[#64748B]">{point.month}</span>
-                </div>
-              ))}
-            </div>
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-left text-xs text-[#64748B]">
-                <caption className="sr-only">{labels.resultsChartLabel}</caption>
-                <thead>
-                  <tr>
-                    <th className="px-2 py-1 font-medium">{labels.resultsColMonth}</th>
-                    <th className="px-2 py-1 font-medium">{labels.resultsLegendRevenue}</th>
-                    <th className="px-2 py-1 font-medium">{labels.resultsLegendCommission}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {view.series.map((point) => (
-                    <tr key={`row-${point.month}`} className="border-t border-[#E0E3EB]">
-                      <td className="px-2 py-1 tabular-nums">{point.month}</td>
-                      <td className="px-2 py-1 tabular-nums">
-                        {formatMinor(point.revenueMinor, point.currency, unverified)}
-                      </td>
-                      <td className="px-2 py-1 tabular-nums">
-                        {formatMinor(point.commissionMinor, point.currency, unverified)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        ) : (
-          <p className="text-xs text-[#64748B]">{labels.resultsNoDemoChart}</p>
-        )}
+          ) : null}
+        </div>
       </div>
     );
   })();
@@ -310,7 +430,7 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
               <h2 className="text-base font-semibold text-[#172033]">{labels.resultsTitle}</h2>
               <p className="mt-1 text-sm text-[#64748B]">{labels.resultsSubtitle}</p>
             </div>
-            {body}
+            {structure}
             <div className="flex flex-wrap gap-2">
               <Link
                 href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sales`}
@@ -332,11 +452,29 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
   );
 }
 
-function KpiCard({ label, value }: { label: string; value: string }) {
+function KpiCard({
+  label,
+  value,
+  icon,
+  hint,
+}: {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+  hint?: string;
+}) {
   return (
     <div className="rounded-xl border border-[#E0E3EB] px-3 py-3">
-      <p className="text-xs text-[#64748B]">{label}</p>
-      <p className="mt-1 truncate text-xl font-semibold tabular-nums text-[#172033]">{value}</p>
+      <div className="flex items-start gap-2">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7950DF]">
+          {icon}
+        </span>
+        <div className="min-w-0">
+          <p className="text-xs text-[#64748B]">{label}</p>
+          <p className="mt-1 truncate text-xl font-semibold tabular-nums text-[#172033]">{value}</p>
+          {hint ? <p className="mt-0.5 text-[11px] text-[#64748B]">{hint}</p> : null}
+        </div>
+      </div>
     </div>
   );
 }
