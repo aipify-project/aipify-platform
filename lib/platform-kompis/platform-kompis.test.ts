@@ -43,6 +43,44 @@ test("page context updates across platform panels", () => {
   assert.notEqual(b.pageId, c.pageId);
 });
 
+test("page context covers app partners and sales surfaces", () => {
+  const app = resolvePlatformKompisPageContext("/app/settings/billing");
+  const partnersA = resolvePlatformKompisPageContext("/partners/leads");
+  const partnersB = resolvePlatformKompisPageContext("/partners/academy");
+  const sales = resolvePlatformKompisPageContext("/app/sales-partner");
+  assert.equal(app.surface, "app");
+  assert.equal(partnersA.surface, "partners");
+  assert.equal(partnersB.surface, "partners");
+  assert.notEqual(partnersA.pageId, partnersB.pageId);
+  assert.equal(sales.surface, "sales_partner");
+});
+
+test("audience persistence remains gated until YES apply", () => {
+  const persistence = readFileSync(
+    join(process.cwd(), "lib/platform-kompis/persistence.ts"),
+    "utf8",
+  );
+  assert.match(persistence, /PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = false/);
+  const panel = readFileSync(
+    join(process.cwd(), "components/platform/platform-knowledge-evolution/KnowledgeEvolutionCenterPanel.tsx"),
+    "utf8",
+  );
+  assert.match(panel, /PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED/);
+  assert.match(panel, /Never claim audience persistence/);
+});
+
+test("five workspace mounts are present in shells", () => {
+  const platformLayout = readFileSync(join(process.cwd(), "app/platform/layout.tsx"), "utf8");
+  const appLayout = readFileSync(join(process.cwd(), "app/app/layout.tsx"), "utf8");
+  const partnersLayout = readFileSync(join(process.cwd(), "app/partners/layout.tsx"), "utf8");
+  assert.match(platformLayout, /PlatformKompisAssistantMount/);
+  assert.match(platformLayout, /platform_support/);
+  assert.match(appLayout, /workspace="app"/);
+  assert.match(partnersLayout, /growth_partner/);
+  assert.match(partnersLayout, /merchant_sales_partner/);
+  assert.doesNotMatch(appLayout, /CompanionShell/);
+});
+
 test("model routing uses approved Fast/Balanced/Advanced/Fallback classes", () => {
   assert.equal(resolvePlatformKompisModelRoute("faq_lookup").tier, "fast");
   assert.equal(resolvePlatformKompisModelRoute("guided_assistance").tier, "balanced");

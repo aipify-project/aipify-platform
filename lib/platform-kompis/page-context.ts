@@ -31,12 +31,23 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
   }
 
   if (path.startsWith("/partners")) {
+    const segment = path.split("/").filter(Boolean)[1] ?? "overview";
     return {
       pathname: path,
-      pageId: "growth_partners",
-      moduleId: "growth_partners",
+      pageId: `partners_${segment}`,
+      moduleId: segment,
       surface: "partners",
       titleKey: "partnersPortal.certifiedSalesPartner.portal.title",
+    };
+  }
+
+  if (path.startsWith("/platform/support")) {
+    return {
+      pathname: path,
+      pageId: getPlatformActiveNavId(path) ?? "support",
+      moduleId: "support",
+      surface: "platform",
+      titleKey: "platform.supportCenter.title",
     };
   }
 

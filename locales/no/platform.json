@@ -9576,6 +9576,11 @@
       "expand": "Utvid",
       "collapse": "Forminsk",
       "title": "Plattform {name}",
+      "titlePlatform": "Plattform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Support {name}",
       "subtitle": "Autorisert Aipify-hjelp for dette arbeidsområdet.",
       "placeholder": "Spør om denne siden…",
       "send": "Send",
@@ -9588,7 +9593,8 @@
       "sources": "Kilder",
       "unknown": "Jeg fant ikke verifisert kunnskap for dette spørsmålet innenfor autorisert scope.",
       "cancelled": "Forespørselen ble avbrutt.",
-      "privateMemoryBlocked": "Privat kundeminne er ikke tilgjengelig i dette arbeidsområdet."
+      "privateMemoryBlocked": "Privat kundeminne er ikke tilgjengelig i dette arbeidsområdet.",
+      "unauthorizedAnalysis": "Analyse på tvers av kunder er ikke tilgjengelig i dette arbeidsområdet."
     },
     "hub": {
       "title": "Plattform {name}",

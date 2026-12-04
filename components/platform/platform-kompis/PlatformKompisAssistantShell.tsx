@@ -20,12 +20,14 @@ type PlatformKompisAssistantShellProps = {
   labels: PlatformKompisAssistantLabels;
   workspace: PlatformKompisWorkspace;
   locale: string;
+  compact?: boolean;
 };
 
 export function PlatformKompisAssistantShell({
   labels,
   workspace,
   locale,
+  compact = false,
 }: PlatformKompisAssistantShellProps) {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
@@ -111,13 +113,19 @@ export function PlatformKompisAssistantShell({
     <>
       <button
         type="button"
-        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-aipify-border bg-white px-3 py-2 text-sm font-medium text-slate-800 transition hover:border-violet-300 hover:bg-violet-50"
+        className={
+          compact
+            ? "inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E8E4F2] bg-white text-[#64748B] transition hover:border-[#7C3AED]/35 hover:text-[#7C3AED] sm:h-12 sm:min-w-12"
+            : "inline-flex min-h-11 items-center gap-2 rounded-xl border border-aipify-border bg-white px-3 py-2 text-sm font-medium text-slate-800 transition hover:border-violet-300 hover:bg-violet-50"
+        }
         aria-expanded={open}
         aria-controls={titleId}
+        aria-label={open ? labels.close : labels.open}
+        title={open ? labels.close : labels.open}
         onClick={() => setOpen((value) => !value)}
       >
-        <AipifyCompanionLauncherIcon size={22} withRing={false} title="" ariaLabel="" />
-        <span>{open ? labels.close : labels.open}</span>
+        <AipifyCompanionLauncherIcon size={compact ? 22 : 22} withRing={false} title="" ariaLabel="" />
+        {compact ? null : <span>{open ? labels.close : labels.open}</span>}
       </button>
 
       {open ? (

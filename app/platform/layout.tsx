@@ -18,6 +18,9 @@ import { buildPresenceLabels } from "@/lib/presence/labels";
 import { buildPlatformTrafficStatusLabels } from "@/lib/platform-portal/traffic-status-labels";
 import { buildPlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
 import { PlatformKompisAssistantMount } from "@/components/platform/platform-kompis/PlatformKompisAssistantMount";
+import { createClient } from "@/lib/supabase/server";
+import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
+import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 
 /** Platform admin shell — skip build-time static prerender. */
 export const dynamic = "force-dynamic";
@@ -35,7 +38,11 @@ export default async function PlatformLayout({
   const navGroups = buildPlatformNavGroupConfig(t);
   const navConfig = buildPlatformNavConfig(t);
   const navSearchIndex = buildPlatformNavSearchIndex(navGroups, navConfig, t);
-  const platformKompisLabels = buildPlatformKompisAssistantLabels(t, locale);
+  const supabase = await createClient();
+  const platformProfile = await getPlatformProfile(supabase);
+  const kompisWorkspace: PlatformKompisWorkspace =
+    platformProfile?.role === "platform_support" ? "support" : "platform";
+  const platformKompisLabels = buildPlatformKompisAssistantLabels(t, locale, kompisWorkspace);
 
   return (
     <PlatformAuthGuard loadingLabel={t("common.loading")}>
@@ -108,7 +115,7 @@ export default async function PlatformLayout({
           companionButton={
             <PlatformKompisAssistantMount
               labels={platformKompisLabels}
-              workspace="platform"
+              workspace={kompisWorkspace}
               locale={locale}
             />
           }

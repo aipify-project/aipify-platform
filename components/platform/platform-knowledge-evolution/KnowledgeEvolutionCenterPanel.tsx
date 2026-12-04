@@ -15,6 +15,7 @@ import {
 import type { HealthStatus, KnowledgeSource, KnowledgeLocale, WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
+import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "@/lib/platform-kompis/persistence";
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 
@@ -132,14 +133,19 @@ export function KnowledgeEvolutionCenterPanel({
   const handleCreate = useCallback(async () => {
     if (!newTitle.trim()) return;
     setBusyId("create");
-    await handleAction({
+    const payload: Record<string, unknown> = {
       action: "create_article",
       title: newTitle.trim(),
       summary: newSummary.trim(),
       source: "internal_documentation",
-      audiences: selectedAudiences,
-      visibility_purposes: selectedAudiences.length > 0 ? ["kompis_retrieval"] : [],
-    });
+    };
+    // Never claim audience persistence until the YES-gated schema is applied.
+    if (PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED) {
+      payload.audiences = selectedAudiences;
+      payload.visibility_purposes =
+        selectedAudiences.length > 0 ? ["kompis_retrieval"] : [];
+    }
+    await handleAction(payload);
     setNewTitle("");
     setNewSummary("");
     setSelectedAudiences([]);
@@ -314,8 +320,9 @@ export function KnowledgeEvolutionCenterPanel({
               selected={selectedAudiences}
               onChange={setSelectedAudiences}
               groupLabel={audiencesGroupLabel}
+              disabled={!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED}
             />
-            {audiencesPendingNote ? (
+            {!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED && audiencesPendingNote ? (
               <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
             ) : null}
           </div>

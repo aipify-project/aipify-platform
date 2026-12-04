@@ -8,16 +8,20 @@ export function PlatformKompisAssistantMount({
   labels,
   workspace,
   locale,
+  compact = false,
 }: {
   labels: PlatformKompisAssistantLabels;
   workspace: PlatformKompisWorkspace;
   locale: string;
+  /** Icon-forward launcher for dense partner topbars. */
+  compact?: boolean;
 }) {
   return (
     <PlatformKompisAssistantShell
       labels={labels}
       workspace={workspace}
       locale={locale}
+      compact={compact}
     />
   );
 }

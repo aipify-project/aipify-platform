@@ -1,135 +1,96 @@
-# AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1 — RESULT
-Dato: 2026-12-04 | Agent 5 | Kompis Core & Platform Assistant
+# AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1 — RESULT (CONTINUATION)
+Dato: 2026-12-04 | Agent 5 | STOP after this report
 
+## Verdict
 COMPLETE=false
-LIVE=false
+LIVE=false (PR open; Vercel checks pending after continuation push)
+SQL applied=false
+Model switch=false (gpt-4.1-mini retained)
+Knowledge Evolution & Video job=NOT STARTED
 
-## Repo / environment
-- Worktree: /Users/veltrix/Development/aipify-agent5-kompis-core-platform-assistant-v1-20261204
-- Origin: https://github.com/aipify-project/aipify-platform.git
-- Branch: agent/kompis-core-platform-assistant-v1-20261204
-- Base (start): origin/main @ aa85afe2a0e21c198e2fa2528ca5bed288640f67 (#761)
-- Candidate commit: 1316db6810be4f0b0671714aab547cc1804f80c2
+## PR / SHA
 - PR: https://github.com/aipify-project/aipify-platform/pull/765
-- Deployment-ID: not yet (awaiting green checks / merge)
-- Alias: not READY for this candidate
-- Staging Supabase: auedugihkduoaikfusqe (no SQL applied)
-- Production Supabase: qbcqoixhrvhnuwphefvw (no writes)
-- Frozen Website Kompis chain: untouched in this diff
+- Branch: agent/kompis-core-platform-assistant-v1-20261204
+- Base synced with origin/main (includes Stripe webhook P0 #763)
+- Candidate SHA: see HEAD after continuation commit on PR #765
+- Merge SHA: not merged yet
+- Production deployment: not LIVE from this continuation
 
-## What shipped in this PR (code)
-1. Knowledge Evolution Center hang fix
-   - AbortController + 20s timeout, error/retry, AipifyLoader
-   - Routes: /platform/knowledge/evolution-center
-2. Platform Kompis hub shell (tabs)
-   - Overview → /platform/kompis-ai
-   - Knowledge → /platform/knowledge/evolution-center
-   - Communication / Insight / Models / Settings linked to existing destinations
-3. Shared Platform Kompis assistant (shell-level)
-   - Topbar mount via DashboardShell companionButton
-   - Side panel open/close/expand, page context strip, ask API
-   - API: POST /api/platform-kompis/ask (server auth + platform profile gate)
-   - Reuses searchPlatformKnowledge / companion-platform-knowledge Core
-4. Audience contract + multi-select UI (icon + text, green outline)
-   - No default “all”
-   - Persistence blocked until YES pack SQL
-5. Model routing Fast/Balanced/Advanced/Fallback on existing profiles
-   - Current LIVE runtime remains gpt-4.1-mini (openai_compatible)
-   - Recommendation documented; no provider/secret change
+## Five workspaces
+| Workspace | Mount | Ask ACL | Status |
+|---|---|---|---|
+| Platform administrators | `/platform` DashboardShell companionButton | platform_admins required; workspace=platform | MOUNTED |
+| Plattform Support | same Platform shell; workspace=support when role=platform_support | cannot escalate to platform aggregates | MOUNTED |
+| APP customers | `/app` DashboardShell companionButton | org-ready membership; tenant-scoped org id | MOUNTED |
+| Growth Partners | `/partners` topbar when access.source=growth | partner gate; programScopeId=user | MOUNTED |
+| Sales Partner sellers | `/partners` topbar when access.source=csp | partner gate; no growth cross-scope | MOUNTED |
 
-## Reuse map (existing Core — no parallel runtime)
-| Concern | Existing source |
-|---|---|
-| Knowledge search | lib/companion-platform-knowledge/* · searchPlatformKnowledge |
-| Orchestrator | lib/companion-runtime/orchestrator.ts |
-| Operator models | lib/kompis-operator/model-profiles.ts (gpt-4.1-mini) |
-| Intelligence profiles | lib/intelligence/* |
-| Public Web Kompis | Website Kompis frozen chain (unchanged) |
-| KEC admin | get_knowledge_evolution_center RPC · KnowledgeEvolutionCenterPanel |
-| Icons | lib/design/icons (#761) |
-| Buddy/Kompis naming | lib/brand/kompis-buddy-display.ts |
+Shared Core: `searchPlatformKnowledge` via `askPlatformKompis`. No new intelligence engine.
+Public aipify.ai remains ordinary Website Kompis (frozen chain untouched).
+Job 57 CompanionShell remains decommissioned; mounts use companionButton / partners topbar only.
 
-## Model / cost recommendation (no switch executed)
-Source: https://developers.openai.com/api/docs/pricing (verified 2026-12-04) · USD / 1M tokens
+## FAQ YES PACK (exact approval basis — do not re-send files)
+- Path: `docs/platform/AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1_YES_PACK.text`
+- Migration candidate path: `supabase/migrations/20261941000000_platform_kompis_faq_audience_scope_v1.sql`
+- Full SHA256: `035ee44f48ccc397078395ff5115de24ee62f37d4be9215f513e523dbd0d7c43`
+- Staging project: auedugihkduoaikfusqe first
+- Production project: qbcqoixhrvhnuwphefvw requires separate Production YES
+- ACL: revoke-all table + `_kel278_require_platform_admin()` / `is_platform_admin()`
+- Empty audiences fail closed; existing rows remain `{}` until tagged
+- Runtime flag `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=false` — UI selection does NOT persist; no false storage confirmation
+- STATUS: AWAITING OWNER YES — not executed
 
-| Tier | Current | Candidate (needs YES) | Input | Cached | Output |
-|---|---|---|---:|---:|---:|
-| Fast | kompis_result_summary_v1 / gpt-4.1-mini | gpt-5-nano | 0.05 | 0.005 | 0.40 |
-| Balanced | kompis_planner_balanced_v1 / gpt-4.1-mini | gpt-5-mini | 0.25 | 0.025 | 2.00 |
-| Advanced | aipify-reasoning mapping | gpt-5 | 1.25 | 0.125 | 10.00 |
-| Fallback | kompis_planner_fallback_v1 / gpt-4.1-mini | keep until verified | 0.40 | 0.10 | 1.60 |
-
-Note: gpt-4.1-mini is marked deprecated on OpenAI docs but remains the active runtime alias. Prefer deterministic Core FAQ lookup before any model call. No paid benchmark run.
-
-## Aipify Internal Website Staging
-- Not modified.
-- Recommendation: keep AIP-000003 Non-commercial fixture unchanged for release verification; create a separate internal org via existing customer process if Aipify wants to operate as a customer of its own products.
-- No license assignment / Stripe / Production access given.
-
-## YES packs (not executed)
-docs/platform/AIPIFY_AGENT_5_KOMPIS_CORE_AND_PLATFORM_ASSISTANT_V1_YES_PACK.text
-- Additive audiences/visibility columns on knowledge_evolution_articles
-- Staging first; Production only with separate YES
-Also still needing YES if pursued: model alias switch to gpt-5-mini, paid API tests, secrets, Staging fixture identity changes.
+## Model / cost
+- Runtime unchanged: openai_compatible / gpt-4.1-mini
+- Recommendation documented only: gpt-5-mini as Balanced candidate (owner YES required)
 
 ## Tests T01–T22
 | ID | Result | Evidence |
 |---|---|---|
-| T01 | PASS | Preflight worktree from origin/main; reuse map above; no parallel runtime |
-| T02 | NOT RUN | Public Web regression not re-executed this round; frozen chain untouched |
-| T03 | PARTIAL | Ask path uses platform knowledge; authorized live KPI tools not fully wired |
-| T04 | NOT RUN | APP shell assistant mount deferred (Job 57 decommission still active for CompanionShell) |
-| T05 | PASS (unit) | assertScopeIsolatesTenant fails closed org-a vs org-b |
-| T06 | NOT RUN | Growth Partners mount deferred |
-| T07 | NOT RUN | Merchant Sales Partner mount deferred |
-| T08 | NOT RUN | Support scope deferred |
-| T09 | PARTIAL | Page context resolver updates across platform routes (unit); authenticated nav E2E pending |
-| T10 | PARTIAL | Audience UI + filter helpers; DB publish filter awaits YES SQL |
-| T11 | NOT RUN | FAQ import path not extended this round |
-| T12 | PARTIAL | Draft/archive still governed by existing KEC workflow; audience cache invalidation awaits SQL |
-| T13 | NOT RUN | Synthetic module discovery E2E pending |
-| T14 | PASS (unit) | Fast/Balanced/Advanced routing + fallback profiles |
-| T15 | NOT RUN | Usage ledger / budget gates not instrumented this round |
-| T16 | PARTIAL | Private memory blocked by scope heuristic; broader injection suite pending |
-| T17 | NOT RUN | Writer/action tools intentionally not enabled |
-| T18 | NOT RUN | Product Center cards deferred |
-| T19 | BLOCKED | floating-companion-decommission-57 frozen hash already mismatched on main for WebsiteKompisEmbedWidget.tsx (pre-existing; not in this diff) |
-| T20 | PASS | Staging fixture not changed; documented |
-| T21 | PARTIAL | i18n keys added en/no/sv/da/pl/uk/es; visual QA blocked (no authenticated browser session) |
-| T22 | BLOCKED | Preview/Production deploy not READY for candidate yet |
+| T01 | PASS | Reuses searchPlatformKnowledge / platform-kompis lib; no parallel runtime |
+| T02 | NOT RUN | Public Web frozen; no change this job |
+| T03 | NOT RUN | Auth E2E platform aggregates |
+| T04 | PASS (contract) | APP mount without Bedrift entitlement; allowBedriftInternalKnowledge=false |
+| T05 | PASS (unit) | assertScopeIsolatesTenant + ask route rejects cross-org id |
+| T06 | PASS (contract) | growth_partner bound to access.source=growth |
+| T07 | PASS (contract) | merchant_sales_partner bound to csp; no cross program |
+| T08 | PASS (contract) | support workspace from platform_support role; private memory blocked |
+| T09 | PASS (unit/contract) | page context changes across panels; shell-level chat state persists |
+| T10 | BLOCKED | Audience DB persistence awaiting YES pack |
+| T11 | NOT RUN | FAQ import E2E |
+| T12 | NOT RUN | Draft/archive retrieval E2E |
+| T13 | NOT RUN | Registry discovery E2E |
+| T14 | PASS (unit) | Fast/Balanced/Advanced routing mocks |
+| T15 | NOT RUN | Cost metering E2E |
+| T16 | PASS (contract) | Safe page context payload; no DOM/secrets |
+| T17 | NOT RUN | Tool draft/writer E2E |
+| T18 | NOT RUN | Product Center cards E2E |
+| T19 | PARTIAL | platform-kompis 8/8 PASS; Job 57 frozen WebsiteKompisEmbedWidget hash mismatch pre-existing on main (not this diff) |
+| T20 | PASS (doc) | Aipify Internal Website Staging unchanged |
+| T21 | BLOCKED | Authenticated visual QA — no authorized browser session in agent |
+| T22 | NOT RUN | Production smoke / merge LIVE pending green checks |
 
-Targeted unit: lib/platform-kompis/platform-kompis.test.ts → 5/5 PASS
+## Visual QA
+VISUAL_QA_BLOCKED — no authenticated Platform/APP/Partners session available to agent. Do not treat build alone as visual pass.
 
-## Example answers (redacted / illustrative)
-- Platform: “What is this page?” → page_id from route registry + platform knowledge corpus when matched
-- APP (planned): Aipify product/license help without Bedrift docs unless entitlement
-- Growth Partner / Merchant / Support: scope contracts ready; shell mount not LIVE
-- Public aipify.ai: continues ordinary Website Kompis (frozen); not rewired
+## Design / i18n
+- Global Codex icons for audiences + assistant chrome
+- Compact partner launcher; full label launcher on Platform/APP
+- Locales updated: en/no/sv/da/pl/uk/es (workspace title keys + unauthorizedAnalysis)
+- Buddy/Kompis naming via kompisFamilyName(locale)
 
-## Changed files / routes
-See PR #765. Primary routes:
-- /platform/kompis-ai
-- /platform/knowledge/evolution-center
-- POST /api/platform-kompis/ask
+## Remaining agent dependencies
+- Agent 2 / Agent 4: no competing CompanionShell; shared DashboardShell companionButton + PartnersPortalShell topbarActions contracts reused (no parallel assistant code)
+- Owner YES for FAQ audience SQL Staging apply
+- After Staging proof: code flip of PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED + optional Production YES
+- Authenticated visual QA on five shells
+- Optional separate YES for gpt-5-mini
 
-## Ownership / dependencies
-- Agent 5 owns assistant runtime, FAQ retrieval, model routing, KEC hang fix
-- Release job still owns full Kompis admin navigation consolidation / communication writers
-- Agent 1 owns prices/licenses; Agent 2 APP shell remount coordination; Agent 3 public/support writers; Agent 4 seller panels
-- Next Agent 5 job (Knowledge Evolution & Video) must wait for owner assignment after this RESULT
-
-## Next concrete steps
-1. Wait for PR #765 checks; auto-merge when green per ordinary policy
-2. Owner YES for audience SQL pack (Staging) before declaring FAQ multi-audience COMPLETE
-3. Mount same assistant in APP / Growth Partners / Sales Partner / Support with workspace scopes (coordinate Job 57)
-4. Authenticated visual + T09/T10 E2E
-5. Optional YES for gpt-5-mini Balanced candidate after mock/replay verification
-
-## Integrity
-- No fake data / demo KPI invented
-- No double FAQ register
-- No unauthorized SQL, secrets, paid API tests, or Production writes
-- No change to Aipify Internal Website Staging
-- Knowledge Evolution & Video job not started
+## What was not done
+- SQL apply
+- Model switch / paid API tests
+- Production protected writes
+- Aipify Internal Website Staging changes
+- Knowledge Evolution & Video job
 
 STOP after this report.

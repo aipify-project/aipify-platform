@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { askPlatformKompis } from "@/lib/platform-kompis/ask";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
-import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
-import type { UserRole } from "@/lib/tenant/types";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 
 function asWorkspace(value: unknown): PlatformKompisWorkspace {
@@ -18,7 +17,7 @@ function asWorkspace(value: unknown): PlatformKompisWorkspace {
     case "support":
       return value;
     default:
-      return "platform";
+      return "app";
   }
 }
 
@@ -32,24 +31,18 @@ function asLocale(value: unknown): Locale {
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 });
-    }
-
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
-    const workspace = asWorkspace(body.workspace);
+    const requestedWorkspace = asWorkspace(body.workspace);
     const locale = asLocale(body.locale);
-    const pathname = typeof body.pathname === "string" ? body.pathname : "/platform";
+    const pathname = typeof body.pathname === "string" ? body.pathname : "/";
     const message = typeof body.message === "string" ? body.message : "";
 
-    if (workspace === "platform" || workspace === "support") {
-      const profile = await getPlatformProfile(supabase);
-      if (!profile) {
-        return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
-      }
+    const access = await resolvePlatformKompisAskAccess({
+      supabase,
+      requestedWorkspace,
+    });
+    if (!access.ok) {
+      return NextResponse.json({ ok: false, error: access.error }, { status: access.status });
     }
 
     const dict = await getDictionary(locale, ["platform"]);
@@ -60,17 +53,31 @@ export async function POST(request: NextRequest) {
     const t = createTranslator({ ...dict, customerApp: customerAppDict.customerApp });
 
     const scope = buildPlatformKompisScope({
-      workspace,
+      workspace: access.workspace,
       locale,
-      isPlatformOperator: workspace === "platform" || workspace === "support",
-      organizationId: typeof body.organizationId === "string" ? body.organizationId : null,
+      organizationId: access.organizationId,
+      programScopeId: access.programScopeId,
+      isPlatformOperator: access.isPlatformOperator,
+      // Bedrift internal knowledge requires explicit entitlement — never from APP login alone.
+      hasKompisBedriftEntitlement: false,
     });
+
+    // Never honor client-supplied organizationId for non-operator workspaces.
+    if (
+      typeof body.organizationId === "string" &&
+      body.organizationId &&
+      !scope.allowCrossTenantAggregates &&
+      scope.organizationId &&
+      body.organizationId !== scope.organizationId
+    ) {
+      return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+    }
 
     const result = await askPlatformKompis({
       message,
       pathname,
       scope,
-      userRole: "admin" as UserRole,
+      userRole: access.userRole,
       t,
       customerAppDict: customerAppDict.customerApp as Record<string, unknown>,
     });
@@ -84,6 +91,7 @@ export async function POST(request: NextRequest) {
       answer: result.answer,
       sources: result.sources,
       pageContext: result.pageContext,
+      workspace: access.workspace,
       modelRoute: {
         tier: result.modelRoute.tier,
         profileId: result.modelRoute.profileId,

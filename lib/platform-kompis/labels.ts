@@ -4,6 +4,7 @@ import {
   PLATFORM_KOMPIS_AUDIENCES,
   type PlatformKompisAudience,
 } from "./audiences";
+import type { PlatformKompisWorkspace } from "./scope";
 
 export type PlatformKompisAssistantLabels = {
   open: string;
@@ -44,9 +45,27 @@ function withName(template: string, name: string): string {
   return template.replaceAll("{name}", name);
 }
 
+function titleKeyForWorkspace(workspace: PlatformKompisWorkspace): string {
+  switch (workspace) {
+    case "platform":
+      return "titlePlatform";
+    case "support":
+      return "titleSupport";
+    case "growth_partner":
+      return "titleGrowthPartner";
+    case "merchant_sales_partner":
+      return "titleSalesPartner";
+    case "app":
+      return "titleApp";
+    default:
+      return "titleApp";
+  }
+}
+
 export function buildPlatformKompisAssistantLabels(
   t: Translator,
   locale: string,
+  workspace: PlatformKompisWorkspace = "platform",
 ): PlatformKompisAssistantLabels {
   const name = kompisFamilyName(locale);
   const p = "platform.platformKompis.assistant";
@@ -55,7 +74,7 @@ export function buildPlatformKompisAssistantLabels(
     close: t(`${p}.close`),
     expand: t(`${p}.expand`),
     collapse: t(`${p}.collapse`),
-    title: withName(t(`${p}.title`), name),
+    title: withName(t(`${p}.${titleKeyForWorkspace(workspace)}`), name),
     subtitle: t(`${p}.subtitle`),
     placeholder: t(`${p}.placeholder`),
     send: t(`${p}.send`),

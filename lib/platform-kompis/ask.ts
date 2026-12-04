@@ -102,6 +102,18 @@ export async function askPlatformKompis(
     };
   }
 
+  if (scopeBlocksUnauthorizedAnalysis(input.scope, task)) {
+    return {
+      ok: true,
+      answer: input.t("platform.platformKompis.assistant.unauthorizedAnalysis"),
+      sources: [],
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: "high",
+      usedTool: false,
+    };
+  }
+
   const customerApp = input.customerAppDict ?? {};
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
@@ -156,4 +168,13 @@ function scopeBlocksPrivateMemory(scope: PlatformKompisScope, message: string): 
   return /\b(pame|personal memory|minne om|private conversation|privat samtale)\b/i.test(
     message,
   );
+}
+
+function scopeBlocksUnauthorizedAnalysis(
+  scope: PlatformKompisScope,
+  task: PlatformKompisRouteTask,
+): boolean {
+  if (task !== "authorized_analysis") return false;
+  // Platform aggregates only for platform operators on the platform workspace.
+  return !scope.allowCrossTenantAggregates;
 }

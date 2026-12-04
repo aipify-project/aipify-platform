@@ -19,6 +19,9 @@ import { coerceToAppLocale } from "@/lib/i18n/app-locales";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { buildPlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
+import { PlatformKompisAssistantMount } from "@/components/platform/platform-kompis/PlatformKompisAssistantMount";
+import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 
 function isPublicCertificateVerifyPath(pathname: string): boolean {
   return pathname === "/partners/academy/verify" || pathname.startsWith("/partners/academy/verify/");
@@ -52,8 +55,16 @@ export default async function PartnersPortalLayout({
     "auth",
     "partnersPortal",
     "analyticsConsent",
+    "platform",
   ]);
   const t = createTranslator(dict);
+  const partnerKompisWorkspace: PlatformKompisWorkspace =
+    access.source === "growth" ? "growth_partner" : "merchant_sales_partner";
+  const partnerKompisLabels = buildPlatformKompisAssistantLabels(
+    t,
+    locale,
+    partnerKompisWorkspace,
+  );
   const labels = buildPartnersPortalLabels(t);
   const legacyNavLabels = buildPartnersPortalNavLabels(t);
   const analyticsConsentLabels = buildAnalyticsConsentLabels(t);
@@ -105,11 +116,19 @@ export default async function PartnersPortalLayout({
             navLabels={cspNavLabels}
             certifiedSalesPartnerMode
             topbarActions={
-              <PartnersPortalTopbarActions
-                locale={appLocale}
-                labels={topbarLabels}
-                avatarUrl={avatarUrl}
-              />
+              <>
+                <PlatformKompisAssistantMount
+                  labels={partnerKompisLabels}
+                  workspace={partnerKompisWorkspace}
+                  locale={locale}
+                  compact
+                />
+                <PartnersPortalTopbarActions
+                  locale={appLocale}
+                  labels={topbarLabels}
+                  avatarUrl={avatarUrl}
+                />
+              </>
             }
           >
             {children}

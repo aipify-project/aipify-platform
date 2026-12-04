@@ -2,69 +2,56 @@
 Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
 
 ## Scope
-FAQ multi-audience / visibility columns for Knowledge Evolution Center so Platform Kompis retrieval can filter by audience before model input.
+FAQ multi-audience / visibility columns for Knowledge Evolution Center so Platform Kompis retrieval can filter by audience before model input. Additive schema + RPC persistence for create/update audiences. Publish fails closed when audiences is empty.
 
 ## Environment
 - Staging Supabase: auedugihkduoaikfusqe
 - Production Supabase: qbcqoixhrvhnuwphefvw
 - Do NOT apply to Production without explicit Production YES.
+- Apply Staging first. Verify RPC + UI persistence before any Production YES.
 
 ## Proposed migration (NOT APPLIED)
-Path (candidate): supabase/migrations/20261941000000_platform_kompis_faq_audience_scope_v1.sql
+Path (exact candidate in repository):
+`supabase/migrations/20261941000000_platform_kompis_faq_audience_scope_v1.sql`
 
-```sql
--- Platform Kompis FAQ audience / visibility — additive only
-alter table public.knowledge_evolution_articles
-  add column if not exists audiences text[] not null default '{}'::text[],
-  add column if not exists visibility_purposes text[] not null default '{}'::text[],
-  add column if not exists product_refs text[] not null default '{}'::text[],
-  add column if not exists panel_refs text[] not null default '{}'::text[],
-  add column if not exists program_scope text;
-
-alter table public.knowledge_evolution_articles
-  drop constraint if exists knowledge_evolution_articles_audiences_check;
-
-alter table public.knowledge_evolution_articles
-  add constraint knowledge_evolution_articles_audiences_check check (
-    audiences <@ array[
-      'public_aipify',
-      'platform_admin',
-      'app_customer',
-      'growth_partner',
-      'merchant_sales_partner',
-      'platform_support'
-    ]::text[]
-  );
-
-create index if not exists knowledge_evolution_articles_audiences_gin
-  on public.knowledge_evolution_articles using gin (audiences);
-
--- RPC updates for get_knowledge_evolution_center / publish filters:
--- filter audiences && request audiences BEFORE returning retrieval chunks.
--- Empty audiences = not publishable for Kompis retrieval (fail closed).
+## Full SHA256 (exact file content in this branch)
+```
+035ee44f48ccc397078395ff5115de24ee62f37d4be9215f513e523dbd0d7c43
 ```
 
-## SHA256
-Compute after owner confirms file content and before apply:
-`shasum -a 256 supabase/migrations/20261941000000_platform_kompis_faq_audience_scope_v1.sql`
+Verify before apply:
+```
+shasum -a 256 supabase/migrations/20261941000000_platform_kompis_faq_audience_scope_v1.sql
+```
+
+## Dependencies / ACL / RLS / isolation
+- Table: `public.knowledge_evolution_articles` (existing Phase 278). Direct table access remains `revoke all` from anon/authenticated.
+- Writes/reads only via security definer RPCs gated by `_kel278_require_platform_admin()` / `is_platform_admin()`.
+- No tenant customer rows in this table — platform knowledge only. Empty audiences = fail closed for Kompis retrieval.
+- Existing FAQ/article rows keep `audiences = '{}'` until operators tag them.
+- Runtime flag `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED` stays `false` until after verified Staging apply + UI flip (separate code toggle after YES).
+- Does not touch Website Kompis frozen chain, Aipify Internal Website Staging, secrets, or model providers.
 
 ## Preflight
-- Confirm no conflicting open Agent Release-job migration on same tables
-- Staging only first
-- Verify get_knowledge_evolution_center still authorized via is_platform_admin()
-- Rollback: drop added columns only if never used in Production writes
+- Confirm no conflicting open Agent Release-job migration on same tables/RPCs.
+- Staging only first.
+- Confirm `get_knowledge_evolution_center` / `record_knowledge_evolution_action` still authorized via `is_platform_admin()`.
+- Snapshot current article count and one sample row audiences.
+- Rollback: drop added columns / restore prior function bodies only if never used in Production writes.
 
 ## Postflight
-- RPC returns audiences/visibility
-- UI multi-select persists
-- Public / cross-audience negative tests PASS
-- No Website Kompis frozen-chain files touched
+- RPC returns audiences / visibility_purposes on article rows.
+- UI multi-select can persist after flag flip.
+- Public / cross-audience negative tests PASS.
+- Publish without audiences is rejected.
+- No Website Kompis frozen-chain files touched.
 
 ## Also requiring separate YES (not in this pack)
+- Flip `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED` to true (code) after Staging proof
 - New model provider / gpt-5-mini runtime switch
 - Paid API benchmark traffic
 - Secrets rotation
 - Aipify Internal Website Staging identity/license changes
-- Protected Production writes
+- Protected Production writes / Production SQL apply
 
 STATUS: AWAITING OWNER YES — not executed.

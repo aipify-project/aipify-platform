@@ -3260,6 +3260,11 @@
       "expand": "Expand",
       "collapse": "Collapse",
       "title": "Platform {name}",
+      "titlePlatform": "Platform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Soporte {name}",
       "subtitle": "Authorized Aipify help for this workspace.",
       "placeholder": "Ask about this page…",
       "send": "Send",
@@ -3272,7 +3277,8 @@
       "sources": "Sources",
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
-      "privateMemoryBlocked": "Private customer memory is not available in this workspace."
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
+      "unauthorizedAnalysis": "El análisis entre clientes no está disponible en este espacio de trabajo."
     },
     "hub": {
       "title": "Platform {name}",
