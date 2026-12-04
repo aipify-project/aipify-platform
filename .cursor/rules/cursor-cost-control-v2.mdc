@@ -1,0 +1,29 @@
+# Aipify — Permanent Cursor Cost Control V2
+
+Replaces prior cost instructions. Effective immediately for all coding agents.
+
+```
+ON_DEMAND_USAGE_ALLOWED=true
+EXPENSIVE_MODEL_SELECTION_ALLOWED=false
+SUBAGENTS_ALLOWED=false
+BACKGROUND_AGENTS_ALLOWED=false
+MAX_MODE_ALLOWED=false
+```
+
+Ultra quota is exhausted. On-Demand is approved for ordinary development only.
+
+## Mandatory
+
+1. Prefer AUTO with the most cost-effective models available.
+2. Do **not** manually select Grok Build or other expensive models.
+3. Do **not** escalate to a more expensive model without explicit owner approval.
+4. No subagents / Explore Agents.
+5. No Background Agents.
+6. No unnecessary analyses or repeated audits of already-verified work.
+7. Do not read the whole codebase when relevant files are already identified.
+8. Reuse prior RESULT docs, tests, and verification evidence.
+9. Limit unnecessary Vercel builds and redeploys.
+10. Do not re-check deployments already verified success in this task.
+11. Keep all mandatory security and quality controls.
+
+Goal: maximum development progress at the lowest possible cost.
