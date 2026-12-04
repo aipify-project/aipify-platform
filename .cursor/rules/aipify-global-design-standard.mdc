@@ -1,0 +1,67 @@
+---
+description: Permanent Aipify Global Design Standard (owner 04.12.2026) — APP 1560, shared components/formatters, acceptance gate; no parallel local standards or wholesale redesign
+alwaysApply: true
+---
+
+# Aipify Global Design Standard (permanent)
+
+**Owner decision: 04.12.2026.** Applies to all future APP / customer-facing UI work automatically.
+
+This rule **consolidates** existing approved standards — it does not invent a parallel design system:
+
+- [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](../../AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md)
+- [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](../../ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md)
+- [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](../../docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md)
+- [aipify-global-design-system.mdc](./aipify-global-design-system.mdc)
+- [light-enterprise-design-standard.mdc](./light-enterprise-design-standard.mdc)
+- [enterprise-design-communication-standard.mdc](./enterprise-design-communication-standard.mdc)
+- [enterprise-polish.mdc](./enterprise-polish.mdc)
+- [page-redesign-localization-gate.mdc](./page-redesign-localization-gate.mdc)
+- [global-language-foundation.mdc](./global-language-foundation.mdc)
+
+## Mandatory APP requirements
+
+1. **Canonical width** — Customer APP content uses `AppLayoutClasses` / `APP_CONTENT_MAX_WIDTH_PX = 1560` (`lib/design/app-layout.ts`). No page-local competing max-widths.
+2. **Global icon pack** — Lucide / `AipifyIcon` / product icon registry. No emoji, letter logos, or ad-hoc icon styles.
+3. **Consistent chrome** — shared menus, tabs, buttons, and color tokens (`--aipify-*`, Light Enterprise). No one-off palettes.
+4. **Active selection** — green outline frames for active choices/tabs (`#16A34A` pattern already used in APP).
+5. **Active sidebar** — solid Companion Purple for the active nav item (token / `#7C3AED` family; avoid heavy gradients).
+6. **Status** — always **icon + localized text** (`AipifyStatusBadge` / semantic helpers). Never color alone. Never status dots as the only signal.
+7. **Counts** — verified zero shows **`0`**. Never dashes (`—` / `-`) as numeric placeholders for known counts.
+8. **Money** — economic zero shows **`0,00` / `0.00`** with correct currency via shared money formatters (e.g. `formatAppMoney` / locale-aware helpers). Never bare `0` for money when currency context exists, and never invented amounts.
+9. **Percents** — two decimal places via shared formatters.
+10. **Unverified sources** — mark clearly (unavailable / pending / retry). Do not present unverified data as live facts.
+11. **Shared components** — cards, KPIs, tables, charts, empty states from inventory / shared UI. Prefer reuse over local one-offs. See `docs/design/COMPONENT_INVENTORY_V1.md`.
+12. **Dynamic language register** — translation keys only; core locales mandatory; English fallback. No hardcoded customer-facing strings.
+13. **Responsive layout** — desktop → tablet → mobile without clipping or fixed widths that break the shell.
+14. **No competing local design standards** — do not introduce panel-specific “design systems,” duplicate tokens, or alternate shells.
+
+## Implementation rule
+
+Design rules ship through **reusable components and shared formatting functions**, not repeated local special-cases.
+
+## Scope of change
+
+- **Do not** start a new wholesale redesign of existing panels.
+- **Do** correct deviations when the panel is already being worked in the current task.
+- Surface-specific IA (Platform, Super Admin, Partners, public site) may differ; APP customer surfaces follow this standard.
+
+## Acceptance gate (every task)
+
+A task is **not done** until design control is checked alongside function and i18n:
+
+- [ ] 1560 / `AppLayoutClasses` where APP content applies
+- [ ] Shared icons, tabs, buttons, colors
+- [ ] Green active selection · purple active sidebar item
+- [ ] Status = icon + text
+- [ ] Counts `0` · money `0,00`+currency · percent 2 dp
+- [ ] Unverified sources labeled
+- [ ] Shared card/KPI/table/chart/empty patterns
+- [ ] Locales complete for touched strings
+- [ ] Responsive; no parallel local design standard
+
+Visual QA: never claim `VISUAL_PASS` from typecheck alone. If session unavailable → `VISUAL_QA_BLOCKED`.
+
+## Cost Control V2
+
+Still applies: no subagents, Explore Agents, Background Agents, Max Mode, or expensive model escalation without owner approval.
