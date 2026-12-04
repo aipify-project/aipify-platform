@@ -44,22 +44,21 @@ export function AudienceClassificationQueuePanel({
         return;
       }
       const json = (await res.json()) as { items?: unknown[] };
-      const parsed = Array.isArray(json.items)
-        ? json.items
-            .map((row) => {
-              if (!row || typeof row !== "object") return null;
-              const r = row as Record<string, unknown>;
-              if (typeof r.id !== "string" || typeof r.title !== "string") return null;
-              return {
-                id: r.id,
-                title: r.title,
-                summary: typeof r.summary === "string" ? r.summary : undefined,
-                workflow_status:
-                  typeof r.workflow_status === "string" ? r.workflow_status : undefined,
-              } satisfies QueueItem;
-            })
-            .filter((row): row is QueueItem => row !== null)
-        : [];
+      const parsed: QueueItem[] = [];
+      if (Array.isArray(json.items)) {
+        for (const row of json.items) {
+          if (!row || typeof row !== "object") continue;
+          const r = row as Record<string, unknown>;
+          if (typeof r.id !== "string" || typeof r.title !== "string") continue;
+          parsed.push({
+            id: r.id,
+            title: r.title,
+            summary: typeof r.summary === "string" ? r.summary : undefined,
+            workflow_status:
+              typeof r.workflow_status === "string" ? r.workflow_status : undefined,
+          });
+        }
+      }
       setItems(parsed);
     } catch {
       setItems([]);
