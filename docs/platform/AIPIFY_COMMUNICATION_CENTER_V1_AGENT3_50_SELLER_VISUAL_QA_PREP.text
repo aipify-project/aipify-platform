@@ -1,0 +1,45 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_50_SELLER_VISUAL_QA_PREP
+======================================================================
+Functional evidence ≠ visual owner acceptance.
+This pack prepares the 50-seller visual QA surface. It does NOT claim VISUAL_PASS.
+
+Baseline: 9851bc9bdb78f8272c26c7f0101491b48c3a7547
+Environment: Staging synthetic only · no Production customer fixtures
+
+======================================================================
+FUNCTIONAL EVIDENCE (separate)
+======================================================================
+Harness: scripts/cc-v1-staging-functional-harness.mjs
+T01–T12 retained PASS (prior closure).
+T13–T18 / T26–T29 runnable pre seller-groups apply.
+T19–T25 DEFERRED until YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1.
+T30 visual owner QA remains DEFERRED here.
+
+======================================================================
+VISUAL QA CHECKLIST (owner session — Staging)
+======================================================================
+Routes (do not rebuild panel):
+  /app/sales-partner/messages  (tenant admin Communication Center)
+  /app/sales-partner/messages  (seller role — personal panel)
+  /app/communications          (announcements reuse — no parallel SoR)
+  /app/notifications           (Presence unread — already Production-aligned)
+
+Prep for ~50 synthetic sellers (Staging only):
+  1) Use existing Staging sales_partner_program_memberships where available
+  2) If shortfall, create bounded synthetic memberships under Staging YES only
+     (marker + cleanup plan required; no Production IDs)
+  3) Capture screenshots for:
+     - KPI strip (unread / sellers / announcements — no dash placeholders)
+     - Thread list + conversation split (desktop) and stacked mobile
+     - Composer recipient search (individuals)
+     - Groups picker (after seller-groups apply) with member counts
+     - Deduped recipient chip set across overlapping groups
+     - Suspended seller excluded from selectable set
+     - Empty / unauthorized / loading states (AipifyLoader; no Loading… copy)
+
+Owner token for acceptance (separate):
+  YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
+
+Do not claim VISUAL_QA_COMPLETE from CI/typecheck/harness alone.
+
+END.

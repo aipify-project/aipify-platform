@@ -1,0 +1,30 @@
+[
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.list_presence_notification_inbox(p_filter text DEFAULT 'all'::text, p_limit integer DEFAULT 25, p_offset integer DEFAULT 0)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_tenant_id uuid;\n  v_limit integer := greatest(least(coalesce(p_limit, 25), 50), 1);\n  v_offset integer := greatest(coalesce(p_offset, 0), 0);\n  v_filter text := lower(coalesce(nullif(trim(p_filter), ''), 'all'));\n  v_rows jsonb := '[]'::jsonb;\n  v_has_more boolean := false;\nbegin\n  v_tenant_id := public._presence_tenant_for_auth();\n  if v_tenant_id is null then\n    return jsonb_build_object(\n      'notifications', '[]'::jsonb,\n      'filter', v_filter,\n      'limit', v_limit,\n      'offset', v_offset,\n      'has_more', false,\n      'counts', jsonb_build_object('unread', 0, 'all', 0, 'archived', 0)\n    );\n  end if;\n\n  with filtered as (\n    select distinct on (\n      coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text)\n    )\n      n.*\n    from public.presence_notifications n\n    where n.tenant_id = v_tenant_id\n      and not public._presence_notification_is_test(n.metadata)\n      and (\n        (v_filter = 'archived' and n.archived_at is not null)\n        or (\n          v_filter <> 'archived'\n          and n.archived_at is null\n          and (\n            v_filter = 'all'\n            or (v_filter = 'unread' and n.status in ('pending', 'delivered'))\n          )\n        )\n      )\n    order by\n      coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text),\n      n.created_at desc\n  ),\n  ordered as (\n    select *\n    from filtered\n    order by case when v_filter = 'archived' then archived_at else created_at end desc nulls last\n  ),\n  page as (\n    select *\n    from ordered\n    offset v_offset\n    limit v_limit + 1\n  )\n  select\n    coalesce(\n      (\n        select jsonb_agg(\n          jsonb_build_object(\n            'id', p.id,\n            'event_type', p.event_type,\n            'level', p.level,\n            'title', p.title,\n            'body', p.body,\n            'status', p.status,\n            'channels', p.channels,\n            'actions', p.actions,\n            'action_href', p.action_href,\n            'metadata', p.metadata,\n            'created_at', p.created_at,\n            'read_at', p.read_at,\n            'archived_at', p.archived_at\n          )\n          order by case when v_filter = 'archived' then p.archived_at else p.created_at end desc nulls last\n        )\n        from (select * from page limit v_limit) p\n      ),\n      '[]'::jsonb\n    ),\n    (select count(*) > v_limit from page)\n  into v_rows, v_has_more;\n\n  return jsonb_build_object(\n    'notifications', v_rows,\n    'filter', v_filter,\n    'limit', v_limit,\n    'offset', v_offset,\n    'has_more', v_has_more,\n    'counts', jsonb_build_object(\n      'unread', (\n        select count(*)::integer\n        from public.presence_notifications n\n        where n.tenant_id = v_tenant_id\n          and n.archived_at is null\n          and not public._presence_notification_is_test(n.metadata)\n          and n.status in ('pending', 'delivered')\n      ),\n      'all', (\n        select count(*)::integer\n        from (\n          select distinct coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text)\n          from public.presence_notifications n\n          where n.tenant_id = v_tenant_id\n            and n.archived_at is null\n            and not public._presence_notification_is_test(n.metadata)\n        ) active_rows\n      ),\n      'archived', (\n        select count(*)::integer\n        from public.presence_notifications n\n        where n.tenant_id = v_tenant_id\n          and n.archived_at is not null\n          and not public._presence_notification_is_test(n.metadata)\n      )\n    )\n  );\nend;\n$function$\n",
+    "oid": "418995",
+    "proname": "list_presence_notification_inbox",
+    "pronargs": 3
+  }
+]

@@ -8141,12 +8141,23 @@
       "kpiAwaiting": "Avventer svar",
       "kpiConversations": "Samtaler",
       "newMessage": "Ny melding",
-      "newMessageHint": "Velg en selger fra nylige samtaler. Fullt selgersøk kommer med egen YES for katalog.",
+      "newMessageHint": "Velg en autorisert aktiv selger fra programkatalogen.",
       "cancelCompose": "Avbryt",
       "subjectPlaceholder": "Emne",
       "announcementsUnavailable": "Kunngjøringer er ikke tilgjengelig i dette panelet ennå.",
       "statusUnread": "Ulest",
-      "statusRead": "Lest"
+      "statusRead": "Lest",
+      "kpiSellers": "Selgere",
+      "kpiAnnouncements": "Kunngjøringer",
+      "kpiUnavailable": "Ikke tilgjengelig ennå",
+      "newAnnouncement": "Ny kunngjøring",
+      "sellerGroups": "Selgergrupper",
+      "corePendingHint": "Selgergrupper åpnes etter additiv Communication Center-grupper-kjerne. Utkast og planlagt ligger på Kommunikasjon-flaten.",
+      "folderAnnouncements": "Kunngjøringer",
+      "folderDrafts": "Utkast",
+      "folderScheduled": "Planlagt",
+      "sellersUnavailable": "Selgerantall åpnes med autoritativt selgerregister.",
+      "announcementsCountUnavailable": "Antall kunngjøringer vises når Kommunikasjon-kjernen er tilgjengelig for organisasjonen."
     }
   }
 }

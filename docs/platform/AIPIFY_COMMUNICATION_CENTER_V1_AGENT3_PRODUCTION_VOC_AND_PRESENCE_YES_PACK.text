@@ -1,0 +1,72 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_PRODUCTION_VOC_AND_PRESENCE_YES_PACK
+======================================================================
+PREPARED ONLY — STOP before Production SQL.
+Ordinary Staging PASS does not authorize Production apply.
+Source: Staging VOC Core sync PASS (commit 4fcbc4218) + Production RO gaps below.
+
+======================================================================
+1) PRODUCTION VOC CORE MINIMAL SYNC (exact)
+======================================================================
+YES_APPLY_PRODUCTION_VOC_FEEDBACK_CORE_SYNC
+  env=production:qbcqoixhrvhnuwphefvw
+  staging_gate=YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC PASS (done)
+  production_ro=
+    table+submit company_id alignment ALREADY installed
+    gaps: fabricated insights greatest(...,17); helper EXECUTE grants;
+          _voc273_require_super_admin lacks active status;
+          record_voc_feedback_action lacks customer_notify_pending honesty
+  order=
+    1) docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
+       SHA256=8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
+       effect=CREATE OR REPLACE VOC helpers/RPCs + revoke helper EXECUTE;
+              read-only insights; notify pending; active admin gates
+    2) docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
+       SHA256=288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
+       effect=idempotent re-assert submit/history company_id via
+              _app_resolve_customer_tenant_for_auth (already present)
+  rollback=
+    docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
+    SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
+    note=non-destructive (preserves VOC tables/history; drops RPC surface only)
+  apply=
+    one controlled transaction begin; base; align; commit;
+    capture Production pg_get_functiondef rollback for replaced RPCs before apply
+  postflight=
+    insights prosrc: no greatest(...,17); no initiative INSERT
+    notify_customer → customer_notify_pending (ignore caller delivery_status)
+    helper grants empty for anon/authenticated/PUBLIC on _voc273_build_feedback_row/_voc273_log_audit
+    _voc273_require_super_admin requires coalesce(status,'active')='active'
+    submit/history still use _app_resolve_customer_tenant_for_auth + company_id
+  do_not=
+    reinstall Presence Stack
+    send email/push
+    fabricate statistics
+    invent parallel notification engine
+
+======================================================================
+2) PRODUCTION PRESENCE UNREAD ALIGNS (exact — after Staging inbox PASS: DONE)
+======================================================================
+YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_PRODUCTION
+  env=production:qbcqoixhrvhnuwphefvw
+  path=docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+  SHA256=9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+  capture Production pg_get_functiondef(list_presence_notifications) before apply
+  email=forbidden · push=forbidden
+
+YES_APPLY_PRESENCE_NOTIFICATION_INBOX_UNREAD_READ_AT_ALIGN_PRODUCTION
+  env=production:qbcqoixhrvhnuwphefvw
+  depends=Production list unread align PASS
+  path=docs/platform/sql-candidates/presence_notification_inbox_unread_read_at_align_v1.sql
+  SHA256=c4a9ae108215031cf5389c3e69ccab371bce0caa7369206c6c0ec49396095a6d
+  capture Production pg_get_functiondef(list_presence_notification_inbox) before apply
+
+======================================================================
+3) COMMUNICATION CENTER CORE (not SQL — separate YES)
+======================================================================
+YES_COMMUNICATION_CENTER_V1_ANNOUNCEMENTS_AND_GROUPS_CORE
+YES_COMMUNICATION_CENTER_V1_SELLER_DIRECTORY_FOR_COMPOSE
+YES_COMMUNICATION_CENTER_V1_FULL_UI_AND_STAGING_E2E
+  (D11–D15 / T01–T30 — no parallel SoR; owner visual QA required)
+
+STOP before Production SQL.
+END.

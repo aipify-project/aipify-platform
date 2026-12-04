@@ -1,0 +1,30 @@
+[
+  {
+    "acl": [
+      {
+        "grantee": "PUBLIC",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "anon",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "authenticated",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "postgres",
+        "privilege": "EXECUTE"
+      },
+      {
+        "grantee": "service_role",
+        "privilege": "EXECUTE"
+      }
+    ],
+    "def": "CREATE OR REPLACE FUNCTION public.list_presence_notifications(p_limit integer DEFAULT 20, p_unread_only boolean DEFAULT false)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$\ndeclare\n  v_tenant_id uuid;\n  v_user_id uuid;\n  v_org_id uuid;\nbegin\n  v_tenant_id := public._presence_tenant_for_auth();\n  v_user_id := public._mta_app_user_id();\n  v_org_id := public._oaa_current_org_id();\n  if v_tenant_id is null then\n    return jsonb_build_object('notifications', '[]'::jsonb, 'unread_count', 0);\n  end if;\n\n  return jsonb_build_object(\n    'notifications', coalesce(\n      (select jsonb_agg(\n        jsonb_build_object(\n          'id', n.id,\n          'event_type', n.event_type,\n          'level', n.level,\n          'title', n.title,\n          'body', n.body,\n          'status', n.status,\n          'channels', n.channels,\n          'actions', n.actions,\n          'action_href', n.action_href,\n          'created_at', n.created_at,\n          'read_at', n.read_at\n        ) order by n.created_at desc\n      )\n      from public.presence_notifications n\n      where n.tenant_id = v_tenant_id\n        and (not p_unread_only or n.status in ('pending', 'delivered'))\n        and (\n          coalesce(n.metadata->>'approver_only', 'false') <> 'true'\n          or (v_org_id is not null and v_user_id is not null and public._oaa_is_approver(v_org_id, v_user_id))\n        )\n      limit greatest(p_limit, 1)),\n      '[]'::jsonb\n    ),\n    'unread_count', (\n      select count(*)::integer from public.presence_notifications n\n      where n.tenant_id = v_tenant_id\n        and n.status in ('pending', 'delivered')\n        and (\n          coalesce(n.metadata->>'approver_only', 'false') <> 'true'\n          or (v_org_id is not null and v_user_id is not null and public._oaa_is_approver(v_org_id, v_user_id))\n        )\n    )\n  );\nend;\n$function$\n",
+    "oid": "20022",
+    "proname": "list_presence_notifications",
+    "pronargs": 2
+  }
+]
