@@ -1,0 +1,80 @@
+# AIPIFY_KOMPIS_V3_STAGING_FINAL_PREFLIGHT — YES PACK
+Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
+
+## STATUS
+AWAITING OWNER YES — not executed.
+Single Staging pack: sealed SQL candidate + bounded synthetic negative DB probes.
+No Production write testing in this pack.
+
+V1 rejected (collision). V2 rejected (client-callable filter + competing locale registry).
+Prior V3 (`20261204183000_…_v3.sql`) superseded by this final sealed candidate.
+
+## Exact sealed candidate
+- Path: `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql`
+- Mirror: `docs/platform/sql-candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql`
+- Full SHA256: `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10`
+- Verify: `shasum -a 256 supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql`
+
+## Environment
+- Staging first: `auedugihkduoaikfusqe`
+- Production: `qbcqoixhrvhnuwphefvw` — separate Production YES (not this pack)
+- Outside ordinary migration apply queue (`migrations/candidates/`)
+
+## Dependencies
+- Base applied: `20261465000000_knowledge_evolution_learning_engine_phase278.sql`
+- Locale contract (Agent 3): `lib/i18n/config.ts` + `lib/i18n/customer-active-locale-registry.ts` via `lib/platform-kompis/locale-contract.ts`
+- No `aipify_locale_registry` table / no new language registers
+- Preflight existing localization locales: en/no/sv/da only (BCP 47 format widen is safe)
+
+## Preflight closure (6 controls)
+1. REVOKE authenticated (+ anon/PUBLIC) EXECUTE on `_kel278_build_article_row` — center SECURITY DEFINER RPCs still call as owner
+2. Published changes to audiences / visibility_purposes / product_refs / panel_refs / program_scope → `review_required` + clear `published_at` when actually changed; merchant_sales_partner always requires program_scope (create/update/publish)
+3. Locale format check = BCP 47-compatible (2–3 letter language, optional script/region/variants); enablement stays in TS
+4. Server retrieval boundary documented + wired:
+   - Authorized SQL role: `service_role` (GRANT EXECUTE) + function owner
+   - Revoked: PUBLIC / anon / authenticated
+   - Live ask: `resolvePlatformKompisAskAccess` → `searchPlatformKnowledge` (Core corpus; does not read KEC audience columns)
+   - KEC path gated by `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=false`; when flipped: TS `filterKompisKnowledgeForModelInput` and/or service_role RPC — no client bypass
+5. This YES pack = Staging SQL apply + synthetic fixture negative DB probes only — no Production writes
+6. Retained: gpt-4.1-mini, five shells, Website Kompis frozen chain untouched
+
+## Expected schema changes
+1. BCP 47 localization locale format check (no new registry; no language enablement overwrite)
+2. Audience/visibility/product/panel/program + classification_status columns
+3. Internal helpers with REVOKE from PUBLIC/anon/authenticated
+4. Internal `_platform_kompis_filter_knowledge_internal` — GRANT service_role only; drop V2 client name
+5. `_kel278_build_article_row` — no authenticated EXECUTE
+6. Hardened `record_knowledge_evolution_action` (approved-before-publish, security-field review_required, program_scope lock, merchant scope required)
+7. Classification queue for pending empty-audience articles
+
+## Staging E2E / synthetic negative DB probes (REQUIRES THIS YES — not run now)
+Use synthetic fixtures only on Staging. No Production write probes.
+
+1. As anon: CALL `_platform_kompis_filter_knowledge_internal` → permission denied
+2. As authenticated (APP / Growth / merchant / Support): same → denied; forged audiences cannot escalate
+3. As authenticated: CALL `_kel278_build_article_row` / helpers → denied; center RPC `get_knowledge_evolution_center` / `list_knowledge_evolution_audience_classification_queue` still works for platform admin
+4. As service_role: internal filter executes with server-derived empty audiences → denied_empty_request_audiences
+5. Publish draft without approve → rejected
+6. Publish merchant_sales_partner without program_scope → rejected
+7. Clear program_scope on scoped published article → rejected
+8. Update published audiences / visibility_purposes / product_refs / panel_refs / program_scope → workflow becomes review_required
+9. No-op update (same values) on published → stays published
+10. Create without server locales → rejected
+11. Insert localization with malformed tag (not BCP 47) → constraint rejects; valid `zh-Hans` format accepted by check (enablement still TS-gated)
+
+## Postflight
+- Persistence flag remains false until Staging proof + separate flip YES
+- Contract tests green (31/31 platform-kompis suite)
+- No Website Kompis frozen-chain changes
+- No Knowledge Evolution & Video start
+- No paid API calls
+
+## Rollback
+- Drop new helpers/queue/internal filter
+- Restore prior `record_knowledge_evolution_action` / `_kel278_build_article_row` from phase278
+- Drop added columns only if never used for Production writes
+
+## Also separate YES (not this pack)
+- Production apply
+- Persistence flag flip
+- Paid API / model switch / Staging fixture identity changes beyond synthetic probes

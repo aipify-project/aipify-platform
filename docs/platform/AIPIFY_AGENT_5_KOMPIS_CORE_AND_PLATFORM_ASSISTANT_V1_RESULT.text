@@ -1,0 +1,64 @@
+# AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3 — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=false
+LIVE=false
+SQL applied=false
+Persistence flag=false
+Model=gpt-4.1-mini
+Website Kompis unchanged
+Five shells retained
+Knowledge Evolution & Video=NOT STARTED
+
+## PR
+- https://github.com/aipify-project/aipify-platform/pull/765
+- Branch: agent/kompis-core-platform-assistant-v1-20261204
+- Candidate HEAD: 
+- Merge/Production: not LIVE
+
+## Exact V3 YES PACK (single pack)
+- Path: `supabase/migrations/candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+- Mirror: `docs/platform/sql-candidates/20261204183000_platform_kompis_faq_audience_scope_v3.sql`
+- Full SHA256: `112679ecaaa4b41b1f56cf7e6862e50494afaa23e14a3f2868aea0135a193622`
+- Staging: `auedugihkduoaikfusqe`
+- Outside auto-apply queue
+- Pack file: `docs/platform/AIPIFY_AGENT_5_KOMPIS_FAQ_AUDIENCE_SECURITY_FINAL_CLOSURE_V3_YES_PACK.text`
+
+### Corrected vs V2
+1. **P0 RPC:** `_platform_kompis_filter_knowledge_internal` only; REVOKE PUBLIC/anon/authenticated; drop client-callable V2 name. Scope must be server-derived (TS `resolvePlatformKompisAskAccess` + eligibility filter). No client privilege escalation.
+2. **P0 locale:** No `aipify_locale_registry`. Reuses Language Center/APP registry (`lib/i18n/config.ts` + `customer-active-locale-registry.ts`) via `locale-contract.ts`. Server supplies `locales` on create. Existing en/no/sv/da checked before widening format constraint. No enablement overwrite.
+3. **P1 publish/classify:** approved workflow required; faq_display ≠ Kompis retrieval; internal_only gated; program_scope cannot clear; published audience edits → review_required; missing article_id fails; existing published preserved in admin; live Core corpus unaffected.
+
+## Negative security tests
+### Contract (ran; no DB)
+- `lib/platform-kompis/rpc-security.contract.test.ts` — grants/revokes/no client filter/no competing registry
+- `lib/platform-kompis/retrieval.isolation.test.ts` — public/APP/growth/merchant/support/internal_only/faq_display/draft
+- `lib/platform-kompis/locale-contract.test.ts`
+
+### Live DB probes (BLOCKED — require Staging YES)
+anon, APP, Growth, merchant, suspended, Support, admin calling:
+- `_platform_kompis_filter_knowledge_internal`
+- `_kel278_assert_publishable`, `_kel278_jsonb_text_array_or_null`, `_kel278_require_article_id`
+Expect: permission denied for non-service callers; no forged audience escalation.
+
+## T01–T22 (delta)
+| ID | Result |
+|---|---|
+| T01 | PASS |
+| T02 | PASS (unit) |
+| T05–T08 | PASS (unit isolation) |
+| T10 | BLOCKED (YES) |
+| T12 | PASS (unit) |
+| T14 | PASS |
+| T16 | PASS |
+| T19 | PARTIAL (Job 57 frozen-hash note unchanged) |
+| T21 | BLOCKED visual |
+| T22 | NOT RUN |
+| Others | NOT RUN / unchanged |
+
+## Job 57
+Separate note retained; expected hash not altered.
+
+COMPLETE=false
+STOP.

@@ -1,0 +1,48 @@
+# AIPIFY_KOMPIS_PRODUCTION — Phase 278 hardening + V3 FINAL YES PACK
+Dato: 2026-12-04 | Agent 5 | PR #765
+STATUS: READY AFTER STAGING GREEN — **not executed**. Separate owner YES required.
+
+## Gate
+Staging `auedugihkduoaikfusqe` applied A→C and probes 1–14 + negatives PASS
+(see `docs/platform/AIPIFY_KOMPIS_STAGING_PHASE278_V3_APPLY_AND_PROBES_RESULT.text`).
+
+PRODUCTION target: `qbcqoixhrvhnuwphefvw`
+PRODUCTION writes: only after explicit owner YES for this pack.
+
+## Why Production needs hardening first
+Production already has historical `20261465000000_…phase278.sql` with:
+- demodata seed via `_kel278_seed_if_empty`
+- STABLE `get_knowledge_evolution_center` calling seed
+- hardcoded `resolution_contribution_rate = 68.5`
+- missing explicit client REVOKE on helpers
+
+Staging used the safe foundation candidate instead of original Phase 278.
+Production must apply the **same sealed safe foundation bytes** as CREATE OR REPLACE /
+IF NOT EXISTS overlay (no customer data copy; article_count was 0 at Staging preflight
+read-only check on Production).
+
+## Installasjonsrekkefølge (Production)
+
+```
+1) A/B  supabase/migrations/candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql
+        SHA256=8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813
+        (filename retained; apply explicitly — do NOT promote to ordinary migration queue)
+
+2) C    supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql
+        SHA256=4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10
+
+3) D    Bounded synthetic negative probes (Production-safe subset) — optional separate YES
+```
+
+Do **not** re-apply original Phase 278 migration file.
+
+## Retained after Production apply (unless separate YES)
+- `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=false`
+- gpt-4.1-mini
+- five shells
+- Website Kompis unchanged
+- no demodata seed behavior
+- no paid API / model switch
+
+## Owner YES line (copy when approving)
+`YES PRODUCTION qbcqoixhrvhnuwphefvw APPLY A=8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813 THEN C=4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10; persistence=false`
