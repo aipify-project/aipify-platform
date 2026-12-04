@@ -1,0 +1,111 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_FINAL_FUNCTIONAL_CLOSURE_RESULT
+======================================================================
+Agent 3 · Communication Center V1 — Final Functional Closure
+UTC: 2026-12-04T20:28:00Z
+Baseline: 9851bc9bdb78f8272c26c7f0101491b48c3a7547
+Branch: agent/communication-center-v1-functional
+COMPLETE=false (seller-groups SQL sealed not applied; T19–T25/T30 gated; post-#789 ordinary deltas not LIVE)
+
+Cost Control V2: no subagents · no Max · no unnecessary rebuild of panel · no Stripe · no Production fixtures · no VOC/Presence SQL re-apply
+
+======================================================================
+STEP 1 — SELLER GROUPS CORE (SEALED · NOT APPLIED)
+======================================================================
+Candidate:
+  docs/platform/sql-candidates/staging_tcm_seller_groups_core_v1.sql
+  SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+
+Rollback companion:
+  docs/platform/sql-candidates/staging_tcm_seller_groups_core_rollback_v1.sql
+  SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
+
+YES PACK:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK.text
+  Owner token: YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1
+  production=forbidden
+
+Coverage sealed in SQL:
+  create/edit groups · add/remove sellers · member counts · search
+  composer resolve (individuals + groups) · dedupe · exclude suspended/unauthorized
+  tenant+program isolation · TCM helpers · audit logs · non-destructive recovery
+  No parallel seller register · no email/push · no mass-send
+
+======================================================================
+STEP 2 — FUNCTIONAL TESTS T13–T30 (Staging RO)
+======================================================================
+Harness: scripts/cc-v1-staging-functional-harness.mjs
+Result: PASS_WITH_DEFERRED (failed=0 · passed=22 · deferred=8)
+
+Retained: T01–T12 PASS
+Runnable this pass: T13–T18 · T26–T29 PASS
+  T17 recipient isolation catalog: active=3 non_active=1 (synthetic Staging)
+  T18 seller-groups absent pre-apply (expected PASS)
+
+DEFERRED until seller-groups apply:
+  T19–T25 (create/edit/members/counts/search/dedupe/exclude)
+
+DEFERRED owner visual (separate from functional):
+  T30 + docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_50_SELLER_VISUAL_QA_PREP.text
+  Owner token: YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
+  Do not claim VISUAL_PASS from harness
+
+======================================================================
+STEP 3 — PRODUCTION RELEASE VERIFICATION
+======================================================================
+Ordinary panel first wave MERGED via PR #789:
+  https://github.com/aipify-project/aipify-platform/pull/789
+  merge commit on main: 29f3c9add3f9182530b3af16536a9c9052e89a8c
+  title: feat(communication): functional Communication Center panel and Staging SQL stop
+
+NOT LIVE as Production evidence for baseline 9851bc9:
+  9851bc9 is NOT an ancestor of origin/main
+  Post-#789 ordinary deltas still only on branch (panel KPI/directory polish + i18n ~374 LOC)
+  Vercel statuses for 9851bc9: failure (preview deploys) — not Production proof
+  GitHub Deployments "Production" API still shows stale June SHAs (not usable as LIVE proof)
+
+Honest status:
+  PR #789 ordinary code is on main
+  Baseline 9851bc9 branch commit alone ≠ Production LIVE
+  Remaining ordinary-code deltas require merge+green Production deploy before LIVE claim
+  Panel NOT rebuilt this pass
+
+======================================================================
+STEP 4 — EMAIL READINESS (NO SEND)
+======================================================================
+docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_EMAIL_READINESS_STAGING.text
+
+Verified configuration for owner approval:
+  from = Aipify Group AS <partners@aipify.ai>
+  reply_to = partners@aipify.ai
+  return-path = send.aipify.ai
+  PROVIDER_SEND_ARMED = false
+  TENANT_SELLER_EMAIL_SEND_ACTIVATED = false
+
+Owner token (fill recipient before any send):
+  YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named REQUIRED>
+  max_attempts=1 · production=forbidden · no mass-send
+
+======================================================================
+GITHUB LINKS
+======================================================================
+Branch:
+  https://github.com/aipify-project/aipify-platform/tree/agent/communication-center-v1-functional
+PR #789 (merged first wave):
+  https://github.com/aipify-project/aipify-platform/pull/789
+Seller groups YES pack (path after push):
+  https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK.text
+This RESULT (path after push):
+  https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_FINAL_FUNCTIONAL_CLOSURE_RESULT.text
+SQL candidate (path after push):
+  https://github.com/aipify-project/aipify-platform/blob/agent/communication-center-v1-functional/docs/platform/sql-candidates/staging_tcm_seller_groups_core_v1.sql
+
+======================================================================
+STOP
+======================================================================
+No SQL applied.
+No email sent.
+No panel rebuild.
+No VOC/Presence SQL re-apply.
+Await exact owner YES tokens for apply / visual / bounded email.
+END.

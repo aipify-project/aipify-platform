@@ -1,0 +1,58 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+STOP — do not apply until owner replies with the exact token below.
+
+Baseline commit: 9851bc9bdb78f8272c26c7f0101491b48c3a7547
+Environment: Staging only (auedugihkduoaikfusqe)
+production=forbidden under this token
+
+======================================================================
+1) APPLY — Staging TCM Seller Groups Core V1
+======================================================================
+Owner token to reply:
+  YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1
+
+Candidate (exact):
+  path=docs/platform/sql-candidates/staging_tcm_seller_groups_core_v1.sql
+  SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+
+Rollback companion (exact; apply only under separate rollback YES):
+  path=docs/platform/sql-candidates/staging_tcm_seller_groups_core_rollback_v1.sql
+  SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
+
+Scope (additive Communication Core only):
+  - Create / edit seller groups (active|archived)
+  - Add / remove sellers from groups
+  - List groups with active member counts
+  - Search groups; list members for recipient picker
+  - Resolve composer recipients (individuals + groups)
+  - Deduplicate recipients across selected groups
+  - Exclude suspended / unauthorized sellers (active seller membership only)
+  - Tenant + program isolation via _tcm_require_program + _tcm_is_tenant_admin
+  - Audit history in tcm_seller_group_audit_logs
+  - Membership SoT remains sales_partner_program_memberships (no parallel seller register)
+  - No email · no push · no mass-send · no VOC/Presence SQL · no Stripe
+
+Preflight deps (must already exist on Staging):
+  _tcm_require_program · _tcm_is_tenant_admin · _mta_app_user_id
+  sales_partner_programs · sales_partner_program_memberships
+
+Verification after apply (bounded Staging):
+  node scripts/cc-v1-staging-functional-harness.mjs
+  Expect T19–T25 flip from DEFERRED → PASS (RPC presence); mutation E2E still admin-session gated
+
+Non-destructive recovery:
+  Prefer revoke/drop RPCs; DROP TABLE removes audit — owner confirms before rollback apply
+
+======================================================================
+2) NOT INCLUDED
+======================================================================
+- Production apply
+- Email send
+- Panel rebuild
+- Presence / VOC SQL re-apply
+- Parallel communication SoR
+
+STOP before SQL apply.
+END.

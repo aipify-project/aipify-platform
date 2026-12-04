@@ -1,38 +1,45 @@
 AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_REMAINING_AFTER_PRODUCTION_CLOSURE_YES_PACK
 ======================================================================
 PREPARED ONLY after Production VOC + Presence unread/inbox PASS
-and Communication Center ordinary-code closure pass.
-STOP — ordinary code does not authorize these.
+and Communication Center ordinary-code first wave (#789).
+STOP — ordinary code / sealed SQL do not authorize these by themselves.
 
 Source RESULT:
-  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_PRODUCTION_AND_FUNCTIONAL_CLOSURE_RESULT.text
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_FINAL_FUNCTIONAL_CLOSURE_RESULT.text
 
 ======================================================================
 1) SELLER GROUPS CORE (protected SQL — exact separate YES required)
 ======================================================================
-YES_COMMUNICATION_CENTER_V1_SELLER_GROUPS_CORE_SQL
-  Additive seller-groups on existing Communication Core only
-  No parallel SoR · no email/push · no mass-send
-  path=<seal exact SQL candidate + SHA256 before apply>
+YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1
+  path=docs/platform/sql-candidates/staging_tcm_seller_groups_core_v1.sql
+  SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+  rollback=docs/platform/sql-candidates/staging_tcm_seller_groups_core_rollback_v1.sql
+  rollback_SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
   production=forbidden until Staging PASS + named Production YES
+  No parallel SoR · no email/push · no mass-send
+
+Full pack:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK.text
 
 ======================================================================
 2) OWNER VISUAL QA
 ======================================================================
 YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
   Owner screenshots + 50-seller visual acceptance
+  Prep: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_50_SELLER_VISUAL_QA_PREP.text
   Required for VISUAL_QA_COMPLETE
   Do not claim VISUAL_PASS from CI/typecheck/harness alone
 
 ======================================================================
 3) BOUNDED EMAIL TRANSPORT (optional Staging)
 ======================================================================
-YES_BOUNDED_VOC_OR_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
   recipients=<owner-named REQUIRED>
-  from=<verified sender REQUIRED>
-  reply_to=<verified reply-to REQUIRED>
+  from=Aipify Group AS <partners@aipify.ai>
+  reply_to=partners@aipify.ai
   max_attempts=1
   production=forbidden
+  Readiness: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_EMAIL_READINESS_STAGING.text
 
 ======================================================================
 4) VOC PRODUCTION ROLLBACK EXECUTION (emergency only)
@@ -43,5 +50,5 @@ Sealed non-destructive rollback candidate (separate YES to execute):
   docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
   SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
 
-STOP before further protected SQL.
+STOP before further protected SQL / email send.
 END.

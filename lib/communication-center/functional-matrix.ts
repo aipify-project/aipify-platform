@@ -64,8 +64,8 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
   {
     id: "D12",
     summary: "Seller groups editors",
-    status: "blocked_core",
-    evidence: "No additive seller-groups Core RPC on Staging; CTA remains disabled pending separate SQL YES",
+    status: "yes_gated",
+    evidence: "Staging seller-groups Core SQL sealed (SHA256 in YES pack); CTA stays disabled until YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1",
   },
   {
     id: "D13",
@@ -101,7 +101,7 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
     id: "T01-T30",
     summary: "Full Staging E2E matrix",
     status: "partial",
-    evidence: "Bounded Staging harness covers Core messaging/VOC/presence probes; full 50-seller visual pack remains owner-gated",
+    evidence: "Harness T01–T18/T26–T29 PASS; T19–T25 DEFERRED until seller-groups apply; T30 owner visual QA separate",
   },
 ] as const;
 
