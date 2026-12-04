@@ -8880,18 +8880,20 @@
     "v2": {
       "opsTitle": "Kundeoperationer",
       "opsEyebrow": "Kun Aipify Platform Support",
-      "opsExclusiveNote": "Dette panel er kun for autoriseret Aipify Platform Support.",
+      "opsExclusiveNote": "Dette panel er kun for autoriseret Aipify Platform Support.",,
+      "opsAccountNote": "Kontosupport — kun kundeidentitet. Installationsværktøjer skjules, når ingen produktinstallation gælder."
       "domain": "Verificeret domæne",
       "domainUnavailable": "Intet verificeret domæne på sagen",
       "licenseStatus": "Licensstatus",
       "installationStatus": "Installationsstatus",
       "lastSignal": "Seneste verificerede signal",
-      "paidServiceStatus": "Betalt tjeneste / ordre",
+      "paidServiceStatus": "Betalt tjeneste / ordre",,
+      "paidServiceCatalogPrepared": "Katalog for professionelle tjenester er forberedt. Betaling forbliver lukket indtil autoriseret kommerciel aktivering."
       "scope": "Opgavens omfang",
       "actionsTitle": "Handlinger",
-      "actionsBlockedHint": "Knapper forbliver deaktiverede med præcis årsag indtil Core-adapteren er autoriseret. Private nøgler vises aldrig.",
+      "actionsBlockedHint": "Handlinger forbliver deaktiverede med klar årsag, indtil den tilhørende Core-funktion er autoriseret. Hemmeligheder vises aldrig.",
       "secureAccessTitle": "Sikker adgang",
-      "secureAccessBody": "Foretræk delegeret collaborator-adgang. Vault og hemmelighedsindhentning er slået fra indtil separat sikkerheds-YES.",
+      "secureAccessBody": "Foretræk delegeret collaborator-adgang. Indsamling af loginoplysninger forbliver lukket. Del aldrig adgangskoder i almindelig sagsstekst.",
       "customerInfo": "Kundeinfo",
       "actions": {
         "view_public_embed": "Vis installationskode",

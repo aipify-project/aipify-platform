@@ -33,7 +33,11 @@ export async function POST(request: Request, context: RouteContext) {
 
     const existing = await supabase.rpc("get_app_portal_support_request", { p_id: id });
     if (existing.error) {
-      return NextResponse.json({ error: existing.error.message }, { status: 400 });
+      console.error("[support-reply-load]", {
+        message: (existing.error.message ?? "").slice(0, 300),
+        requestId: id,
+      });
+      return NextResponse.json({ error: "reply_unavailable" }, { status: 400 });
     }
     const detail = parseSupportRequestDetail(existing.data);
     if (!detail.found) {
@@ -55,17 +59,28 @@ export async function POST(request: Request, context: RouteContext) {
 
     if (error) {
       const message = error.message ?? "";
+      // Never expose raw Postgres / FK / table names to customers.
+      console.error("[support-reply]", {
+        code: (error as { code?: string }).code ?? null,
+        message: message.slice(0, 300),
+        requestId: id,
+      });
       if (/function .* does not exist|could not find/i.test(message)) {
+        return NextResponse.json({ error: "reply_unavailable" }, { status: 503 });
+      }
+      if (/foreign key|author_user_id_fkey|violates foreign key/i.test(message)) {
+        return NextResponse.json({ error: "reply_identity_blocked" }, { status: 409 });
+      }
+      if (/case_closed/i.test(message)) {
         return NextResponse.json(
-          {
-            error: "portal_reply_rpc_not_applied",
-            message:
-              "Customer portal reply requires approved SQL candidate customer_self_service_support_profile_portal_reply_v1.sql",
-          },
-          { status: 503 },
+          { error: "case_closed", requires_reopen: true },
+          { status: 409 },
         );
       }
-      return NextResponse.json({ error: message }, { status: 400 });
+      if (/access denied|unauthorized|not authenticated/i.test(message)) {
+        return NextResponse.json({ error: "unauthorized" }, { status: 403 });
+      }
+      return NextResponse.json({ error: "reply_failed" }, { status: 400 });
     }
 
     return NextResponse.json({ ok: true, result: data });

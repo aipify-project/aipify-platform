@@ -235,12 +235,14 @@ export type SupportCenterLabels = {
     opsTitle: string;
     opsEyebrow: string;
     opsExclusiveNote: string;
+    opsAccountNote: string;
     domain: string;
     domainUnavailable: string;
     licenseStatus: string;
     installationStatus: string;
     lastSignal: string;
     paidServiceStatus: string;
+    paidServiceCatalogPrepared: string;
     scope: string;
     actionsTitle: string;
     actionsBlockedHint: string;

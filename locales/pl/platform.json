@@ -9402,18 +9402,20 @@
     "v2": {
       "opsTitle": "Operacje klienta",
       "opsEyebrow": "Tylko Aipify Platform Support",
-      "opsExclusiveNote": "Ten panel jest wyłącznie dla autoryzowanego Aipify Platform Support.",
+      "opsExclusiveNote": "Ten panel jest wyłącznie dla autoryzowanego Aipify Platform Support.",,
+      "opsAccountNote": "Wsparcie konta — tylko tożsamość klienta. Narzędzia instalacji są ukryte, gdy nie dotyczy żadna instalacja produktu."
       "domain": "Zweryfikowana domena",
       "domainUnavailable": "Brak zweryfikowanej domeny dla zgłoszenia",
       "licenseStatus": "Status licencji",
       "installationStatus": "Status instalacji",
       "lastSignal": "Ostatni zweryfikowany sygnał",
-      "paidServiceStatus": "Usługa płatna / zamówienie",
+      "paidServiceStatus": "Usługa płatna / zamówienie",,
+      "paidServiceCatalogPrepared": "Katalog usług profesjonalnych jest przygotowany. Płatności pozostają wyłączone do autoryzowanej aktywacji handlowej."
       "scope": "Zakres zlecenia",
       "actionsTitle": "Działania",
-      "actionsBlockedHint": "Przyciski pozostają nieaktywne z jasnym powodem, dopóki adapter Core nie jest autoryzowany. Klucze prywatne nigdy nie są pokazywane.",
+      "actionsBlockedHint": "Akcje pozostają wyłączone z jasnym powodem, dopóki odpowiednia funkcja Core nie zostanie autoryzowana. Sekrety nigdy nie są pokazywane.",
       "secureAccessTitle": "Bezpieczny dostęp",
-      "secureAccessBody": "Preferuj dostęp collaborator. Sejf i zbieranie tajemnic są wyłączone do osobnego YES bezpieczeństwa.",
+      "secureAccessBody": "Preferuj delegowany dostęp collaborator. Zbieranie danych logowania pozostaje wyłączone. Nigdy nie udostępniaj haseł w zwykłej treści zgłoszenia.",
       "customerInfo": "Dane klienta",
       "actions": {
         "view_public_embed": "Pokaż kod instalacji",

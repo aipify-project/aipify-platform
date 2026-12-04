@@ -1,0 +1,44 @@
+AIPIFY_COMMUNICATION_CENTER_OWNER_QA_CORRECTIONS_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Source RESULT:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_OWNER_QA_CORRECTIONS_RESULT.text
+
+======================================================================
+1) STAGING — customer reply author identity + opening message seed
+======================================================================
+YES_APPLY_STAGING_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+  path=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+  SHA256=7127f06d674b8cd4d057f4bc12d8f537c2569f58ada10abd1d471a19d643aea4
+  rollback=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+  rollback_SHA256=5d291f84996fc74d0a61d2f6b11b3b47adf86f4eca11ebed6558e4ce4b02633e
+  env=Staging auedugihkduoaikfusqe
+  production=forbidden under this token
+  Verify after apply (bounded Staging synthetic only):
+    create ticket → Platform reply → customer reply → further Platform reply
+    Full chronology visible · no FK error · internal notes never customer-visible
+
+======================================================================
+2) PRODUCTION — same SQL after Staging PASS (separate token)
+======================================================================
+YES_APPLY_PRODUCTION_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+  Same path + SHA256 as above
+  Prerequisites: Staging two-way PASS + ordinary-code LIVE
+  No Presence reinstall · no VOC SQL · no email/push · no mass-send
+
+======================================================================
+3) OWNER VISUAL QA (Platform technical panel + APP thread)
+======================================================================
+YES_COMMUNICATION_CENTER_OWNER_QA_VISUAL_ACCEPT_P1
+  Confirm: product labels localized · no Agent/YES UI · no overflow
+  Confirm: original customer message remains after Platform reply
+
+======================================================================
+4) VOC
+======================================================================
+No SQL YES — Core submit already verified under owner auth simulation.
+Requires Production APP deploy LIVE for #794 (or successor) then owner retest.
+Optional: YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING remains separate.
+
+STOP before protected SQL apply.
+END.

@@ -9402,18 +9402,20 @@
     "v2": {
       "opsTitle": "Kundoperationer",
       "opsEyebrow": "Endast Aipify Platform Support",
-      "opsExclusiveNote": "Denna panel är endast för auktoriserad Aipify Platform Support.",
+      "opsExclusiveNote": "Denna panel är endast för auktoriserad Aipify Platform Support.",,
+      "opsAccountNote": "Kontostöd — endast kundidentitet. Installationsverktyg döljs när ingen produktinstallation gäller."
       "domain": "Verifierad domän",
       "domainUnavailable": "Ingen verifierad domän på ärendet",
       "licenseStatus": "Licensstatus",
       "installationStatus": "Installationsstatus",
       "lastSignal": "Senaste verifierade signal",
-      "paidServiceStatus": "Betald tjänst / order",
+      "paidServiceStatus": "Betald tjänst / order",,
+      "paidServiceCatalogPrepared": "Katalogen för professionella tjänster är förberedd. Kassa förblir stängd tills kommersiell aktivering är godkänd."
       "scope": "Uppdragets omfattning",
       "actionsTitle": "Åtgärder",
-      "actionsBlockedHint": "Knappar förblir inaktiva med tydlig orsak tills Core-adaptern är auktoriserad. Privata nycklar visas aldrig.",
+      "actionsBlockedHint": "Åtgärder förblir inaktiverade med tydlig orsak tills motsvarande Core-förmåga är godkänd. Hemligheter visas aldrig.",
       "secureAccessTitle": "Säker åtkomst",
-      "secureAccessBody": "Föredra delegerad collaborator-åtkomst. Valv och hemlighetsinsamling är av tills separat säkerhets-YES.",
+      "secureAccessBody": "Föredra delegerad collaborator-åtkomst. Insamling av inloggningsuppgifter förblir stängd. Dela aldrig lösenord i vanlig ärendetext.",
       "customerInfo": "Kundinfo",
       "actions": {
         "view_public_embed": "Visa installationskod",
