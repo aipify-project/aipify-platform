@@ -1,0 +1,50 @@
+AIPIFY_AGENT_3_SUPPORT_PRODUCTION_AND_COMMUNICATION_CLOSURE_V13 — RESULT
+Agent 3 | 2026-11-30 | COMPLETE=false
+Repo aipify-project/aipify-platform. Work started from origin/main cb43e69a5. Production qbcqoixhrvhnuwphefvw. Staging auedugihkduoaikfusqe.
+
+1. STAGING SIGNATURE FIXTURE
+- Applied exact support_signature_fixture_v1.sql SHA 882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
+- Actor 1735d241-630f-4499-a89a-47e72852f766, platform_support, active, example.com
+- Before: 0 signature rows. Inserted 1 row id 4fd17ea9-096b-4e47-96ff-1a847934b748 version 1 active.
+- Signed reply PASS. App message fc5b321e-68b3-4c8a-a2df-5193772919c4. Platform message c408dde8-4553-4cb0-be3a-d2f09b31298f. Signature version 1. One marker. Locale en. Notification 423dc553-05ab-483f-be07-28d3f9ffe753. Replay one copy. Changed payload conflict. No double marker.
+- Unsigned reply PASS. App message ab804d95-8860-4f77-bc65-1f2e735da3d9. Signature version empty. No marker.
+- Reader hidden from the APP actor and the other tenant. Foreign copies 0.
+- Deactivated that one row. Residual: 1 row, is_active false, active signatures 0. No delete.
+- Growth Partner profile stayed terminated. Rerun intake denied. Prior V12 PASS retained as prior evidence, not repeated.
+- users.preferred_locale is absent on Staging. Locale function returned en from organization default_language en.
+- Merchant intake NOT RUN. No merchant intake RPC exists.
+
+S1-S7 rerun (public.v13_support_e2e_results), all ok except the explicit merchant NOT RUN:
+assign, unassign, suspended, anonymous, idempotency, cross-tenant, helper ACL under authenticated, internal note hidden, timeline 114, resolve and reopen, urgent 1 / high 1, two APP tickets notify 2 and 2, web notify 2, read/archive, reconcile before=after=6.
+
+2. PRODUCTION V8 THEN V9 THEN V11
+Preflight: assign orphans 0, operator inbox absent, public-reply idempotency present with organization_scope default platform, signature reader already canonical, 6 signature rows / 1 active, 7 tickets, users.preferred_locale present, no merchant intake function. V10 was not executed.
+Applied in order. Ledger:
+- 20261130223906 platform_support_core_security_final_closure_v8 SHA 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
+- 20261130223955 platform_support_core_security_final_closure_v9 SHA 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
+- 20261130224636 platform_support_core_security_final_closure_v11 SHA ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
+Postflight: notify trigger enabled, dedupe index includes ticket_id, assignment FK is auth.users, orphans 0, idempotency rows 2 backfilled to legacy_unhashed, platform_message_id present, locale function reads preferred_locale then organization default language and is not executable by authenticated or anon, signature reader still has logo_url and the access check, tickets stayed 7, signatures stayed 6 with 1 active. No ticket or notification smoke writes. No automatic destructive rollback.
+Access gate tightened from coalesce(status, active) to status = active, so a null admin status is denied.
+Public reply notification now requires one active creator membership. It does not pick an arbitrary customer.
+
+3. PRODUCTION TEMPLATE ARCHIVE
+SHA 29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
+Archived only 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 (no v2). English row c61f3862-6664-4802-bd47-a29f11a6524a stays active. Inactive history e68064f1-e2a4-47a1-9062-af66fd3c7f1f stays inactive. No delete and no body rewrite.
+Rollback, only if separately authorized: set that archived id active again only when no other active no row exists for the same key.
+
+4. COMMUNICATION
+Publication planner from #751 remains fail-closed while publish is off. Withdraw stays outside the contract. No email. #756 on main adds the Presence adapter and merchant message planning; this order did not send mail or activate publish.
+Current aliased Production while #756 was still building:
+- app.aipify.ai on dpl_6bYaRgGh1dFejJB6zepRqx1NBvwg (main 64dd1bb88, #755)
+- aipify.ai, www.aipify.ai, super.aipify.ai on dpl_G1RHLDGdxSeqkexirytqJNbSSLEZ (same commit)
+#756 8958bc8cdc61ce40480bbde217a188c9ee1d8bf5 was BUILDING and was not the aliased deployment.
+
+VISUAL_QA = BLOCKED. Owner session required.
+Click paths, read only until the owner acts:
+- https://app.aipify.ai/platform/support — templates, active list, archive, and case C28E10B3
+- https://app.aipify.ai/app/support/requests
+- https://app.aipify.ai/partners/account/help/contact
+
+COMPLETE=false
+Production SQL install is not a customer or seller journey. Merchant intake, signed Production reply, visual QA, and real delivery remain open.
+END.

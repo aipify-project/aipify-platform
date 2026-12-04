@@ -1,0 +1,39 @@
+AIPIFY_AGENT_3 — REMAINING YES AFTER V13
+PREPARED ONLY. This file does not authorize apply.
+
+Consumed by the V13 order, do not repeat:
+- YES_STAGING_SUPPORT_SIGNATURE_FIXTURE sha 882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
+  Staging row 4fd17ea9-096b-4e47-96ff-1a847934b748 is inactive. Do not insert another signature under that token.
+- YES_APPLY_SUPPORT_V8_V9_V11_PRODUCTION
+  Ledger 20261130223906 / 20261130223955 / 20261130224636 on qbcqoixhrvhnuwphefvw. Do not reapply. V10 stays out.
+- YES_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V2_PRODUCTION
+  sha 29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
+  Row 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 is archived.
+
+1. MERCHANT SALES PARTNER SUPPORT FIXTURE
+No merchant intake RPC exists in the support contract. platform_support_intake_partner_create is the Growth Partner path and was not reactivated.
+A separate owner token must name the synthetic actor, program, RPC, cleanup, and full SHA.
+Growth Partner evidence does not cover merchant Sales Partner.
+
+2. BOUNDED EMAIL — still unapproved. Recipients are not invented.
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named>
+  event=<support_public_reply|sales_partner.message_received>
+  from=<verified sender>
+  reply_to=<verified reply-to>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+No Growth Academy or exam template. No public support address.
+
+3. PRODUCTION OPERATIONAL E2E
+Not authorized by V13. No Production ticket writes, no notification smoke, no signature fixture, no email.
+Owner session for visual QA:
+  https://app.aipify.ai/platform/support
+  https://app.aipify.ai/app/support/requests
+  https://app.aipify.ai/partners/account/help/contact
+Case C28E10B3 stays read-only until a separate action YES.
+
+4. SHARED MARKETING PUBLISH
+Publish flag stays off. Withdraw writer is not in the current event contract.
+Do not activate SHARED_MARKETING_PUBLISH_ACTIVATED and do not apply the shared marketing core SQL under this pack.

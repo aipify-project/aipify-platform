@@ -5689,7 +5689,10 @@
       "submit": "Opprett artikkel",
       "placeholderTitle": "Artikkeltittel",
       "placeholderSummary": "Beskriv kunnskapsinnholdet og målgruppen…"
-    }
+    },
+    "errorTitle": "Knowledge Evolution Center kunne ikke lastes.",
+    "timedOut": "Forespørselen tok for lang tid. Prøv igjen.",
+    "retry": "Prøv igjen"
   },
   "governance": {
     "nav": {
@@ -9565,5 +9568,55 @@
         "bannerProgramKind": "Program"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Åpne {name}",
+      "close": "Lukk",
+      "expand": "Utvid",
+      "collapse": "Forminsk",
+      "title": "Plattform {name}",
+      "titlePlatform": "Plattform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Support {name}",
+      "subtitle": "Autorisert Aipify-hjelp for dette arbeidsområdet.",
+      "placeholder": "Spør om denne siden…",
+      "send": "Send",
+      "newConversation": "Ny samtale",
+      "pageContext": "Side",
+      "loading": "Forbereder svar",
+      "errorTitle": "Noe uventet skjedde. Prøv igjen.",
+      "retry": "Prøv igjen",
+      "emptyHint": "Spør {name} om denne siden, produkter eller neste steg.",
+      "sources": "Kilder",
+      "unknown": "Jeg fant ikke verifisert kunnskap for dette spørsmålet innenfor autorisert scope.",
+      "cancelled": "Forespørselen ble avbrutt.",
+      "privateMemoryBlocked": "Privat kundeminne er ikke tilgjengelig i dette arbeidsområdet.",
+      "unauthorizedAnalysis": "Analyse på tvers av kunder er ikke tilgjengelig i dette arbeidsområdet."
+    },
+    "hub": {
+      "title": "Plattform {name}",
+      "subtitle": "Kunnskap, modeller og autoriserte assistentkontroller for Aipify-operatorer.",
+      "tabs": {
+        "overview": "Oversikt",
+        "knowledge": "Kunnskapssenter",
+        "communication": "Kommunikasjon",
+        "insight": "Innsikt og læring",
+        "models": "Modeller og ytelse",
+        "settings": "Innstillinger"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Offentlig aipify.ai",
+      "platform_admin": "Plattformadministratorer",
+      "app_customer": "APP-kunder",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner-selgere",
+      "platform_support": "Plattform Support"
+    },
+    "audiencesGroup": "Målgrupper",
+    "audiencesPendingPersistence": "Målgruppevalg er klart i UI. Lagring i database venter eier-YES for additivt skjema."
   }
 }

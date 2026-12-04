@@ -5412,7 +5412,10 @@
       "submit": "Opret artikel",
       "placeholderTitle": "Artikeltitel",
       "placeholderSummary": "Beskriv vidensindholdet og målgruppen…"
-    }
+    },
+    "errorTitle": "Knowledge Evolution Center kunne ikke indlæses.",
+    "timedOut": "Anmodningen tog for lang tid. Prøv igen.",
+    "retry": "Prøv igen"
   },
   "governance": {
     "nav": {
@@ -9304,5 +9307,55 @@
         "bannerProgramKind": "Program"
       }
     }
+  },
+  "platformKompis": {
+    "assistant": {
+      "open": "Åbn {name}",
+      "close": "Luk",
+      "expand": "Expand",
+      "collapse": "Collapse",
+      "title": "Platform {name}",
+      "titlePlatform": "Platform {name}",
+      "titleApp": "{name}",
+      "titleGrowthPartner": "{name}",
+      "titleSalesPartner": "{name}",
+      "titleSupport": "Support {name}",
+      "subtitle": "Authorized Aipify help for this workspace.",
+      "placeholder": "Ask about this page…",
+      "send": "Send",
+      "newConversation": "New conversation",
+      "pageContext": "Page",
+      "loading": "Preparing answer",
+      "errorTitle": "Something unexpected happened. Please try again.",
+      "retry": "Retry",
+      "emptyHint": "Ask {name} about this page, products, or next steps.",
+      "sources": "Sources",
+      "unknown": "I could not find verified knowledge for this question in the authorized scope.",
+      "cancelled": "Request cancelled.",
+      "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
+      "unauthorizedAnalysis": "Analyse på tværs af kunder er ikke tilgængelig i dette arbejdsområde."
+    },
+    "hub": {
+      "title": "Platform {name}",
+      "subtitle": "Knowledge, models, and authorized assistant controls for Aipify operators.",
+      "tabs": {
+        "overview": "Overview",
+        "knowledge": "Knowledge center",
+        "communication": "Communication",
+        "insight": "Insight and learning",
+        "models": "Models and performance",
+        "settings": "Settings"
+      }
+    },
+    "audiences": {
+      "public_aipify": "Public aipify.ai",
+      "platform_admin": "Platform administrators",
+      "app_customer": "APP customers",
+      "growth_partner": "Growth Partners",
+      "merchant_sales_partner": "Merchant Sales Partner sellers",
+      "platform_support": "Platform Support"
+    },
+    "audiencesGroup": "Målgrupper",
+    "audiencesPendingPersistence": "Målgruppevalg er klar i UI. Databasepersistens afventer ejer-YES for additivt skema."
   }
 }

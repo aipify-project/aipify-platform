@@ -1,0 +1,116 @@
+import "server-only";
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { resolvePartnersPortalServerAccess } from "@/lib/partners-portal/server-access";
+import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
+import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
+import type { UserRole } from "@/lib/tenant/types";
+import type { PlatformKompisWorkspace } from "./scope";
+
+export type PlatformKompisAskAccess =
+  | {
+      ok: true;
+      workspace: PlatformKompisWorkspace;
+      organizationId: string | null;
+      programScopeId: string | null;
+      userRole: UserRole;
+      isPlatformOperator: boolean;
+    }
+  | { ok: false; status: 401 | 403; error: "unauthorized" | "forbidden" | "workspace_mismatch" };
+
+/**
+ * Server-derived workspace access. Client workspace hint is advisory only —
+ * never grant a higher-privilege workspace from the browser body alone.
+ */
+export async function resolvePlatformKompisAskAccess(input: {
+  supabase: SupabaseClient;
+  requestedWorkspace: PlatformKompisWorkspace;
+}): Promise<PlatformKompisAskAccess> {
+  const {
+    data: { user },
+  } = await input.supabase.auth.getUser();
+  if (!user) {
+    return { ok: false, status: 401, error: "unauthorized" };
+  }
+
+  const requested = input.requestedWorkspace;
+
+  if (requested === "platform" || requested === "support") {
+    const profile = await getPlatformProfile(input.supabase);
+    if (!profile) {
+      return { ok: false, status: 403, error: "forbidden" };
+    }
+    const workspace: PlatformKompisWorkspace =
+      profile.role === "platform_support" ? "support" : "platform";
+    // Client may not escalate support → platform aggregates beyond role.
+    if (requested === "platform" && profile.role === "platform_support") {
+      return {
+        ok: true,
+        workspace: "support",
+        organizationId: null,
+        programScopeId: null,
+        userRole: "support",
+        isPlatformOperator: true,
+      };
+    }
+    return {
+      ok: true,
+      workspace,
+      organizationId: null,
+      programScopeId: null,
+      userRole: profile.role === "platform_support" ? "support" : "admin",
+      isPlatformOperator: true,
+    };
+  }
+
+  if (requested === "growth_partner" || requested === "merchant_sales_partner") {
+    const access = await resolvePartnersPortalServerAccess();
+    if (access.kind === "unauthorized") {
+      return { ok: false, status: 401, error: "unauthorized" };
+    }
+    if (access.kind === "denied") {
+      return { ok: false, status: 403, error: "forbidden" };
+    }
+    const workspace: PlatformKompisWorkspace =
+      access.source === "growth" ? "growth_partner" : "merchant_sales_partner";
+    // Bound to actual partner source — never cross growth ↔ merchant scopes.
+    return {
+      ok: true,
+      workspace,
+      organizationId: null,
+      programScopeId: access.userId,
+      userRole: "staff",
+      isPlatformOperator: false,
+    };
+  }
+
+  if (requested === "app") {
+    const { context } = await getRequestAppOrganizationContext();
+    if (!context.authenticated) {
+      return { ok: false, status: 401, error: "unauthorized" };
+    }
+    if (context.state !== "ready" || !context.organization_id) {
+      return { ok: false, status: 403, error: "forbidden" };
+    }
+    const rawRole = context.organization_role ?? context.user_role ?? "staff";
+    const role: UserRole =
+      rawRole === "owner" ||
+      rawRole === "admin" ||
+      rawRole === "support" ||
+      rawRole === "staff" ||
+      rawRole === "read_only"
+        ? rawRole
+        : "staff";
+    return {
+      ok: true,
+      workspace: "app",
+      organizationId: context.organization_id,
+      programScopeId: null,
+      userRole: role,
+      isPlatformOperator: false,
+    };
+  }
+
+  // public workspace is Website Kompis demo — not this authenticated ask route.
+  return { ok: false, status: 403, error: "forbidden" };
+}

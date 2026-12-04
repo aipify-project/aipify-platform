@@ -1,0 +1,40 @@
+# AIPIFY_KOMPIS_STAGING_PHASE278_DEPENDENCY_SYNC — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=false
+SQL applied=false
+PRODUCTION=NO
+Persistence=false
+Model=gpt-4.1-mini
+Five shells retained
+Website Kompis unchanged
+Demodata=none
+Paid API=none
+Knowledge Evolution & Video=NOT STARTED
+
+## Samlet YES PACK
+`docs/platform/AIPIFY_KOMPIS_STAGING_PHASE278_DEPENDENCY_SYNC_YES_PACK.text`
+
+## Installasjonsrekkefølge + SHA256
+
+| Step | Path | SHA256 |
+|---|---|---|
+| 1 A/B | `supabase/migrations/candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql` | `8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813` |
+| 1 mirror | `docs/platform/sql-candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql` | same |
+| 2 C | `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql` | `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10` |
+| 3 D | Synthetic probes (no SQL file) | n/a |
+
+**Do not apply** original `supabase/migrations/20261465000000_knowledge_evolution_learning_engine_phase278.sql` (`8be0e4a4…24e9`) to Staging.
+
+## Findings
+1. Staging missing all KEC phase278 objects; has `is_platform_admin()`, `platform_admins`, pgcrypto.
+2. No later migration fixes seed / STABLE+write / 68.5 / helper REVOKE for kel278.
+3. Safe foundation candidate prepared: no demodata, no seed call, honest resolution rate, helper REVOKEs.
+4. V3 FINAL sealed candidate **unchanged** (SHA verified).
+
+## Not executed
+Awaiting owner YES on the consolidated pack. No Staging/Production SQL apply in this turn.
+
+COMPLETE=false
+STOP.

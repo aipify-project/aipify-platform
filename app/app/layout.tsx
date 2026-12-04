@@ -52,6 +52,8 @@ import {
   isKompisBedriftProductPath,
   isKompisWebOperationalPath,
 } from "@/lib/core/access-control-plane/tenant-module-lookup";
+import { buildPlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
+import { PlatformKompisAssistantMount } from "@/components/platform/platform-kompis/PlatformKompisAssistantMount";
 
 /** Authenticated app shell — skip build-time static prerender (700+ routes). */
 export const dynamic = "force-dynamic";
@@ -72,6 +74,9 @@ export default async function AppLayout({
   const pwaDict = await getDictionary(locale, ["pwa"]);
   const pwaT = createTranslator(pwaDict);
   const pwaLabels = buildPwaInstallLabels(pwaT);
+  const platformDict = await getDictionary(locale, ["platform"]);
+  const platformT = createTranslator(platformDict);
+  const appKompisLabels = buildPlatformKompisAssistantLabels(platformT, locale, "app");
   const consentDict = await getDictionary(locale, ["analyticsConsent"]);
   const analyticsConsentLabels = buildAnalyticsConsentLabels(createTranslator(consentDict));
   const failClosedPresented = presentAppNavFromCapabilities(
@@ -367,6 +372,13 @@ export default async function AppLayout({
             href: "/app/support/requests?new=1",
             label: t("shell.topbar.contactSupport"),
           }}
+          companionButton={
+            <PlatformKompisAssistantMount
+              labels={appKompisLabels}
+              workspace="app"
+              locale={locale}
+            />
+          }
         >
           <NavigationUseTracker />
           {/* Fail-closed: APP_LIVE_PRESENCE_PRODUCER_MOUNT_LIVE=false → no heartbeat until owner YES */}

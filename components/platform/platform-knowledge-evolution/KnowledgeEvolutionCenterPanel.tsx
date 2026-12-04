@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   buildEvolutionFilterQuery,
   HEALTH_BADGES,
@@ -12,10 +13,18 @@ import {
   type KnowledgeEvolutionCenterLabels,
 } from "@/lib/platform-knowledge-evolution";
 import type { HealthStatus, KnowledgeSource, KnowledgeLocale, WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
+import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
+import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
+import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "@/lib/platform-kompis/persistence";
+
+const OVERVIEW_TIMEOUT_MS = 20_000;
 
 type KnowledgeEvolutionCenterPanelProps = {
   labels: KnowledgeEvolutionCenterLabels;
   backHref: string;
+  audienceLabels?: Record<PlatformKompisAudience, string>;
+  audiencesGroupLabel?: string;
+  audiencesPendingNote?: string;
 };
 
 function OverviewCard({ label, value }: { label: string; value: string | number }) {
@@ -35,25 +44,72 @@ function StatusPill({ label, className }: { label: string; className: string }) 
   );
 }
 
-export function KnowledgeEvolutionCenterPanel({ labels, backHref }: KnowledgeEvolutionCenterPanelProps) {
+export function KnowledgeEvolutionCenterPanel({
+  labels,
+  backHref,
+  audienceLabels,
+  audiencesGroupLabel,
+  audiencesPendingNote,
+}: KnowledgeEvolutionCenterPanelProps) {
   const [center, setCenter] = useState<KnowledgeEvolutionCenter | null>(null);
   const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [filters, setFilters] = useState<EvolutionFilters>({});
   const [draftFilters, setDraftFilters] = useState<EvolutionFilters>({});
   const [newTitle, setNewTitle] = useState("");
   const [newSummary, setNewSummary] = useState("");
+  const [selectedAudiences, setSelectedAudiences] = useState<PlatformKompisAudience[]>([]);
+  const abortRef = useRef<AbortController | null>(null);
 
   const load = useCallback(async (activeFilters: EvolutionFilters) => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), OVERVIEW_TIMEOUT_MS);
+
     setLoading(true);
-    const query = buildEvolutionFilterQuery(activeFilters);
-    const res = await fetch(`/api/platform-knowledge-evolution/overview${query}`);
-    if (res.ok) setCenter(parseKnowledgeEvolutionCenter(await res.json()));
-    setLoading(false);
-  }, []);
+    setErrorMessage(null);
+    try {
+      const query = buildEvolutionFilterQuery(activeFilters);
+      const res = await fetch(`/api/platform-knowledge-evolution/overview${query}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        setCenter(null);
+        setErrorMessage(labels.errorTitle);
+        return;
+      }
+      const parsed = parseKnowledgeEvolutionCenter(await res.json());
+      if (!parsed) {
+        setCenter(null);
+        setErrorMessage(labels.errorTitle);
+        return;
+      }
+      setCenter(parsed);
+    } catch (error) {
+      if (controller.signal.aborted) {
+        setErrorMessage(labels.timedOut);
+      } else {
+        setErrorMessage(labels.errorTitle);
+      }
+      if (!(error instanceof DOMException && error.name === "AbortError")) {
+        setCenter(null);
+      }
+    } finally {
+      window.clearTimeout(timeoutId);
+      if (abortRef.current === controller) {
+        setLoading(false);
+      }
+    }
+  }, [labels.errorTitle, labels.timedOut]);
 
   useEffect(() => {
     void load(filters);
+    return () => {
+      abortRef.current?.abort();
+    };
   }, [filters, load]);
 
   const handleAction = useCallback(
@@ -77,22 +133,47 @@ export function KnowledgeEvolutionCenterPanel({ labels, backHref }: KnowledgeEvo
   const handleCreate = useCallback(async () => {
     if (!newTitle.trim()) return;
     setBusyId("create");
-    await handleAction({
+    const payload: Record<string, unknown> = {
       action: "create_article",
       title: newTitle.trim(),
       summary: newSummary.trim(),
       source: "internal_documentation",
-    });
+    };
+    // Never claim audience persistence until the YES-gated schema is applied.
+    if (PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED) {
+      payload.audiences = selectedAudiences;
+      payload.visibility_purposes =
+        selectedAudiences.length > 0 ? ["kompis_retrieval"] : [];
+    }
+    await handleAction(payload);
     setNewTitle("");
     setNewSummary("");
-  }, [handleAction, newSummary, newTitle]);
+    setSelectedAudiences([]);
+  }, [handleAction, newSummary, newTitle, selectedAudiences]);
 
   if (loading && !center) {
-    return <p className="p-6 text-sm text-gray-500">{labels.loading}</p>;
+    return (
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 p-6">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
   }
 
   if (!center) {
-    return <p className="p-6 text-sm text-red-600">{labels.loading}</p>;
+    return (
+      <div className="mx-auto max-w-3xl space-y-4 p-6">
+        <h1 className="text-xl font-semibold text-slate-900">{labels.errorTitle}</h1>
+        <p className="text-sm text-slate-600">{errorMessage ?? labels.errorTitle}</p>
+        <button
+          type="button"
+          className="rounded-xl bg-violet-700 px-4 py-2 text-sm font-medium text-white"
+          onClick={() => void load(filters)}
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
   }
 
   const { overview, analytics } = center;
@@ -232,6 +313,20 @@ export function KnowledgeEvolutionCenterPanel({ labels, backHref }: KnowledgeEvo
           value={newSummary}
           onChange={(e) => setNewSummary(e.target.value)}
         />
+        {audienceLabels && audiencesGroupLabel ? (
+          <div className="mt-4 space-y-2">
+            <PlatformKompisAudiencePicker
+              labels={audienceLabels}
+              selected={selectedAudiences}
+              onChange={setSelectedAudiences}
+              groupLabel={audiencesGroupLabel}
+              disabled={!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED}
+            />
+            {!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED && audiencesPendingNote ? (
+              <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
+            ) : null}
+          </div>
+        ) : null}
         <button
           type="button"
           disabled={!newTitle.trim() || busyId === "create"}

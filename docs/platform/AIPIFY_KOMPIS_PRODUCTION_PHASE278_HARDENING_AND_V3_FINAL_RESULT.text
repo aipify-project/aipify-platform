@@ -1,0 +1,108 @@
+# YES PRODUCTION APPLY A→C — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=true (Production SQL YES scope)
+SQL applied=true (Production `qbcqoixhrvhnuwphefvw`)
+Atomic transaction=BEGIN + A + C + COMMIT
+Persistence flag=false (unchanged)
+Model=gpt-4.1-mini
+Five shells retained
+Website Kompis unchanged
+Demodata=none
+Paid API=none
+Synthetic Production articles=none
+Knowledge Evolution & Video=NOT STARTED
+
+## Exact SHA256
+| Step | Path | SHA256 |
+|---|---|---|
+| A/B | `supabase/migrations/candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql` | `8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813` |
+| C | `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql` | `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10` |
+
+Original Phase 278 **not** reinstalled. Candidates **not** promoted to ordinary auto-apply queue.
+
+## Preflight (PASS)
+- Project: `qbcqoixhrvhnuwphefvw` (`Aipify Core`)
+- Phase 278 schema + `is_platform_admin()` boundary OK
+- Counts before: articles/localizations/gaps/suggestions/recommendations/audits = **0**
+- Pre-state: seed inserted demodata capability=true; center called seed; hardcoded 68.5 present
+- V3 filter/audiences columns absent before apply
+- Related later migration present: phase434 (customer-app; separate surface, not overwritten)
+
+## SQL execution ledger
+| Step | Result |
+|---|---|
+| Atomic BEGIN→A→C→COMMIT | APPLIED |
+| `NOTIFY pgrst, 'reload schema'` | issued |
+| Half-finished install | none |
+
+## Postflight (PASS — read-only)
+| Check | Result |
+|---|---|
+| KEC center works for platform admin | PASS (empty arrays / overview zeros) |
+| No automatic demodata after seed stub | PASS (articles remain 0) |
+| No hardcoded 68.5 | PASS (rate=0) |
+| Center does not PERFORM seed | PASS (comment-only mention) |
+| Existing knowledge counts preserved | PASS (0→0) |
+| Audience columns present | PASS (6/6) |
+| Internal filter service_role only (anon/auth denied) | PASS |
+| Client denied on `_kel278_*` helpers | PASS |
+| Empty request audiences denied | PASS |
+| BCP 47 locale format check | PASS |
+
+Note: Phase 317 overload `get_knowledge_evolution_center(uuid)` still has legacy PUBLIC/anon EXECUTE (untouched by this YES). jsonb overload is correctly revoked from anon.
+
+## Counts before/after
+| Metric | Before | After |
+|---|---|---|
+| articles | 0 | 0 |
+| localizations | 0 | 0 |
+| gaps | 0 | 0 |
+| suggestions | 0 | 0 |
+| recommendations | 0 | 0 |
+| audits | 0 | 0 |
+
+## Effective grants (jsonb/V3 surface)
+| Function | anon | authenticated | service_role |
+|---|---|---|---|
+| `_platform_kompis_filter_knowledge_internal` | deny | deny | allow |
+| `_kel278_*` helpers / build_row / seed stub | deny | deny | allow* |
+| `get_knowledge_evolution_center(jsonb)` | deny | allow | allow* |
+| `record_knowledge_evolution_action` | deny | allow | allow* |
+| `list_knowledge_evolution_audience_classification_queue` | deny | allow | allow* |
+
+\*Not granted to browsers; service_role is server-only. Client path remains authenticated + `is_platform_admin()`.
+
+## Five Kompis surfaces (code retained)
+1. Platform Admin
+2. APP
+3. Growth Partner
+4. Merchant Sales Partner
+5. Support  
+Website Kompis public chain unchanged. Runtime model: gpt-4.1-mini. Persistence flag false.
+
+## PR / merge / deployment
+- PR: https://github.com/aipify-project/aipify-platform/pull/765 — **MERGED**
+- Merge SHA: `6c3bd356dd5ac2bb30651b1a8db410022f44622b`
+- Merged at: 2026-12-04T16:36:31Z
+- Production – aipify-platform: deployment `8291529938` · state=success · SHA `6c3bd356…`
+- Production – aipify-platform-iz5z: deployment `8291546248` · state=success · SHA `6c3bd356…`
+- Commit status contexts: both Vercel Production statuses **success**
+
+## Next approval (persistence activation)
+Separate YES required, e.g.:
+
+`YES PRODUCTION persistence flip PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=true after functional E2E; no model switch`
+
+Do **not** flip in this pack.
+
+## Remaining functional E2E (not in this YES)
+1. Platform admin KEC UI empty/honest analytics on Production
+2. Audience classification queue UI
+3. Server ask path still uses `searchPlatformKnowledge` until persistence YES
+4. Optional bounded Production synthetic probes under separate YES
+5. Revoke/review Phase 317 `get_knowledge_evolution_center(uuid)` anon EXECUTE if desired (separate task)
+
+COMPLETE=true
+STOP.
