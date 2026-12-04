@@ -22,6 +22,10 @@ import { SELLER_COMM_EMAIL_TRANSPORT_ALLOWED } from "@/lib/seller-communication/
 export const SP_STAGING_YES_PACK_V6 =
   "docs/platform/AIPIFY_AGENT_4_MERCHANT_STAGING_Y1_Y7_EXECUTION_AND_SELLER_E2E_V6_YES_PACK.text" as const;
 
+/** V9 operational completion YES pack (Y8/Y9 SQL + remaining flags/fixtures). */
+export const SP_STAGING_YES_PACK_V9 =
+  "docs/platform/AIPIFY_AGENT_4_STAGING_OPERATIONAL_COMPLETION_V9_YES_PACK.text" as const;
+
 export const SP_JOURNEY_WRITER_GATES = [
   {
     id: "SP-JOURNEY01",
@@ -45,7 +49,7 @@ export const SP_JOURNEY_WRITER_GATES = [
     gate: "SELLER_APPLICATION_WRITES_ACTIVATED",
     activated: SELLER_APPLICATION_WRITES_ACTIVATED,
     owner: "agent_4",
-    yesPack: SP_STAGING_YES_PACK_V6,
+    yesPack: SP_STAGING_YES_PACK_V9,
   },
   {
     id: "SP-JOURNEY03",
@@ -101,7 +105,7 @@ export const SP_JOURNEY_WRITER_GATES = [
     gate: "MERCHANT_SALES_LINK_WRITES_ACTIVATED",
     activated: MERCHANT_SALES_LINK_WRITES_ACTIVATED,
     owner: "agent_4",
-    yesPack: SP_STAGING_YES_PACK_V6,
+    yesPack: SP_STAGING_YES_PACK_V9,
   },
   {
     id: "SP-JOURNEY07b",
@@ -109,7 +113,7 @@ export const SP_JOURNEY_WRITER_GATES = [
     gate: "MARKETING_MATERIALS_WRITES_ACTIVATED",
     activated: MARKETING_MATERIALS_WRITES_ACTIVATED,
     owner: "agent_4",
-    yesPack: SP_STAGING_YES_PACK_V6,
+    yesPack: SP_STAGING_YES_PACK_V9,
   },
   {
     id: "SP-JOURNEY07c",
@@ -117,7 +121,7 @@ export const SP_JOURNEY_WRITER_GATES = [
     gate: "SHARED_MARKETING_WRITES_ACTIVATED",
     activated: SHARED_MARKETING_WRITES_ACTIVATED,
     owner: "agent_4",
-    yesPack: SP_STAGING_YES_PACK_V6,
+    yesPack: SP_STAGING_YES_PACK_V9,
   },
   {
     id: "SP-JOURNEY07d",
@@ -125,7 +129,7 @@ export const SP_JOURNEY_WRITER_GATES = [
     gate: "SHARED_MARKETING_PUBLISH_ACTIVATED+STORAGE",
     activated: SHARED_MARKETING_PUBLISH_ACTIVATED || SHARED_MARKETING_STORAGE_ACTIVATED,
     owner: "agent_4",
-    yesPack: "follow-up after Y7 schema YES — not activated in V6 pack bodies",
+    yesPack: SP_STAGING_YES_PACK_V9,
   },
   {
     id: "SP-JOURNEY_branding",

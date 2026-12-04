@@ -85,7 +85,7 @@ export const SALES_PARTNER_COMMERCIAL_JOURNEY: readonly JourneyStep[] = [
     actor: "both",
     href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/marketing?tab=materials`,
     status: "read_only_until_yes",
-    notes: "Shared marketing registry CODE_READY; schema/publish/storage gated until Y7+",
+    notes: "Y7 schema LIVE on Staging; publish/storage writers CODE_READY behind V9 YES candidates",
   },
   {
     id: "owner_seller_rights",

@@ -3,6 +3,8 @@
  * `sales_partner_program_memberships`. Writes (invite/approve/suspend) stay gated.
  */
 
+import { resolveMerchantStagingGate } from "./staging-activation-gates";
+
 export type SellerMembershipStatus =
   | "active"
   | "invited"
@@ -115,6 +117,14 @@ export async function listTenantCommercialSellerMemberships(input: {
 }
 
 /** Activate seat via LIVE Core RPC — APP flag must be true before calling. */
-export const SELLER_SEAT_ACTIVATION_ACTIVATED = false;
+const SELLER_SEAT_ACTIVATION_COMPILE = false;
+export const SELLER_SEAT_ACTIVATION_ACTIVATED = resolveMerchantStagingGate(
+  "SELLER_SEAT_ACTIVATION_ACTIVATED",
+  SELLER_SEAT_ACTIVATION_COMPILE,
+);
 
-export const SELLER_APPLICATION_WRITES_ACTIVATED = false;
+const SELLER_APPLICATION_WRITES_COMPILE = false;
+export const SELLER_APPLICATION_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "SELLER_APPLICATION_WRITES_ACTIVATED",
+  SELLER_APPLICATION_WRITES_COMPILE,
+);

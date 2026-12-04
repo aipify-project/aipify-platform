@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
 import { createClient } from "@/lib/supabase/server";
+import { MERCHANT_MATERIALS_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-materials-gate";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -43,17 +44,45 @@ export async function GET(request: Request) {
     }
 
     if (access.source === "tenant_commercial") {
+      if (!MERCHANT_MATERIALS_WRITES_ACTIVATED) {
+        return NextResponse.json(
+          {
+            found: true,
+            materials: [],
+            favorite_ids: [],
+            personal_sales_link: null,
+            access_source: access.source,
+            program_id: access.programId,
+            writes_activated: false,
+            notice: "tenant_materials_unconfigured",
+            empty_reason: "no_tenant_materials_yet",
+          },
+          { headers: NO_STORE },
+        );
+      }
+
+      const supabase = await createClient();
+      const { data, error } = await supabase.rpc("list_sales_partner_merchant_materials", {
+        p_program_key: "tenant_commercial",
+        p_include_drafts: true,
+      });
+      if (error) {
+        return NextResponse.json(
+          { error: error.message, found: false, writes_activated: true },
+          { status: 500, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as { ok?: boolean; materials?: unknown[]; program_id?: string };
       return NextResponse.json(
         {
           found: true,
-          materials: [],
+          materials: Array.isArray(payload.materials) ? payload.materials : [],
           favorite_ids: [],
           personal_sales_link: null,
           access_source: access.source,
-          program_id: access.programId,
-          writes_activated: false,
-          notice: "tenant_materials_unconfigured",
-          empty_reason: "no_tenant_materials_yet",
+          program_id: payload.program_id ?? access.programId,
+          writes_activated: true,
+          notice: "tenant_materials_core",
         },
         { headers: NO_STORE },
       );

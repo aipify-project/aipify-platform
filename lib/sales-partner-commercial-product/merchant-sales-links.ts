@@ -3,6 +3,8 @@
  * Persist/issue stay fail-closed until Core YES.
  */
 
+import { resolveMerchantStagingGate } from "./staging-activation-gates";
+
 export type MerchantSalesLinkDraft = {
   label: string;
   destinationUrl: string;
@@ -14,7 +16,11 @@ export type MerchantSalesLinkValidation =
   | { ok: true; value: MerchantSalesLinkDraft }
   | { ok: false; issues: string[] };
 
-export const MERCHANT_SALES_LINK_WRITES_ACTIVATED = false;
+const MERCHANT_SALES_LINK_WRITES_COMPILE = false;
+export const MERCHANT_SALES_LINK_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "MERCHANT_SALES_LINK_WRITES_ACTIVATED",
+  MERCHANT_SALES_LINK_WRITES_COMPILE,
+);
 
 function isHttpsUrl(value: string): boolean {
   try {
