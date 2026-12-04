@@ -1,0 +1,113 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_ADMIN_V2_SECURITY — Staging YES PACK
+Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
+
+## Verdict on V1
+V1 candidate is **NOT APPROVED**.
+
+Path: `docs/platform/sql-candidates/20261204210000_kompis_knowledge_video_admin_v1.sql`  
+SHA256: `f5bdf062b032d33002fd157e20bb3842d7bb209a024670bf5c27e7dba1e1abe1`
+
+Rejection reasons (project management):
+- Trusted caller-supplied `p_workspace` in `list_kompis_knowledge_videos_authorized`
+- Unrestricted `get_kompis_knowledge_video` metadata for any authenticated client
+- Insufficient publication / targeting / merchant isolation enforcement
+
+Do **not** apply V1. Use V2 only.
+
+## Scope (V2)
+Corrected additive Platform Kompis Knowledge Video admin tables + RPCs with server-derived authorization:
+- Caller workspace / audience / organization / program derived from Core contracts (`platform_admins`, `_gpsf259_resolve_growth_role`, `_presence_tenant_for_auth`). Client workspace hints are not trusted.
+- Consumer `get_kompis_knowledge_video` returns metadata only after eligibility (draft / preview / archived / rejected / wrong audience → null).
+- Internal helpers revoke EXECUTE from public / anon / authenticated.
+- Publication requires non-empty audiences, authoritative locale registry checks, product/panel/program scope fields, and separate `public_publish_approved` for `published_public`.
+- Merchant / CSP sellers raise `merchant_excluded` — no automatic Growth Partner or Aipify internal training access.
+- RLS enabled on both tables; client table grants revoked.
+
+## Environment
+- Staging Supabase: auedugihkduoaikfusqe
+- Production Supabase: qbcqoixhrvhnuwphefvw
+- Do NOT apply to Production without explicit Production YES.
+- Apply Staging first. Run Staging security probes before any persistence flip or Production YES.
+
+## Proposed migration (NOT APPLIED)
+Path (exact candidate in repository):
+`docs/platform/sql-candidates/20261204220000_kompis_knowledge_video_admin_v2_security.sql`
+
+Mirror:
+`supabase/migrations/candidates/20261204220000_kompis_knowledge_video_admin_v2_security.sql`
+
+Staging probes (manual, not a migration):
+`docs/platform/sql-candidates/kompis_knowledge_video_v2_staging_security_probes.sql`
+
+## Full SHA256 (exact file content — both candidate paths must match)
+```
+92ba3723346362d0014a1be952d587e3ff20cc83d00057364d91a347f93af803
+```
+
+Verify before apply:
+```
+shasum -a 256 docs/platform/sql-candidates/20261204220000_kompis_knowledge_video_admin_v2_security.sql
+shasum -a 256 supabase/migrations/candidates/20261204220000_kompis_knowledge_video_admin_v2_security.sql
+```
+
+## RPCs included
+- `list_kompis_knowledge_videos_admin`
+- `list_kompis_knowledge_videos_authorized(p_locale, p_product_refs, p_panel_refs)` — no `p_workspace`
+- `record_kompis_knowledge_video_action`
+- `get_kompis_knowledge_video(p_video_id, p_locale, p_product_refs, p_panel_refs)` — eligibility-gated
+- `get_kompis_knowledge_video_admin` — platform admin only
+
+Dropped insecure V1 signatures (if present):
+- `list_kompis_knowledge_videos_authorized(text, text)`
+- `get_kompis_knowledge_video(uuid)`
+
+## Staging security tests (required postflight)
+1. Ordinary APP customer cannot obtain platform-scope videos.
+2. Growth Partner cannot obtain support-scope videos.
+3. Merchant seller cannot retrieve Growth Partner videos (`merchant_excluded`).
+4. Unauthorized video ID returns null (no metadata leak).
+5. Draft and archived videos denied on consumer get/list.
+6. Direct `publish_public` without `public_publish_approved` denied.
+7. Private storage authorization remains fail-closed (no signed mint / no public bucket).
+8. Internal helpers: authenticated EXECUTE = false; RLS enabled; table SELECT denied.
+
+## Dependencies / ACL / RLS / isolation
+- Tables: `kompis_knowledge_videos`, `kompis_knowledge_video_audit` — RLS on; `revoke all` from public/anon/authenticated.
+- Admin mutations gated by `is_platform_admin()` / `_kompis_knowledge_video_require_platform_admin`.
+- Locale enablement mirrors TS authoritative registry (`en,no,sv,da,pl,uk,es`) — no competing DB locale registry.
+- Runtime flag `PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED` stays unset/false until after verified Staging apply (separate code flip after YES).
+- Does not touch Website Kompis frozen chain, commercial Kompis Core/Web/Bedrift retrieval, model routing, secrets, Stripe, or storage bucket creation (bucket note only — separate storage YES).
+
+## Preflight
+- Confirm V1 was never applied (or was rolled back).
+- Confirm no conflicting open Agent migration on same table names.
+- Staging only first.
+- Snapshot: tables absent (or match V2 additive schema) before apply.
+- Rollback: drop new functions/tables only if never used for Production writes.
+
+## Postflight
+- Admin list/actions RPC succeed for platform admin.
+- Publish without audiences rejected (`empty_audiences`).
+- Public publish without approval rejected (`public_approval_required`).
+- Authorized APP/Growth reads return only matching published rows for server-derived audience.
+- Merchant session denied (`merchant_excluded`).
+- Consumer `get_kompis_knowledge_video` returns null for draft/archived/wrong audience.
+- Internal helper EXECUTE revoked for authenticated.
+- No Website Kompis frozen-chain files touched.
+- Persistence env remains false until separate flip YES after E2E.
+- Storage mint remains fail-closed until separate storage YES.
+
+## Also requiring separate YES (not in this pack)
+- Flip `PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true`
+- Private storage bucket `kompis-knowledge-videos` create + policies + signed URL mint
+- Production SQL apply
+- Public YouTube channel OAuth / publishing (Agent 3)
+- Paid API / new model provider
+- Protected Production writes / customer fixtures
+- Owner-delivered master video files / captions
+- UI rebuild (explicitly out of scope for this correction)
+
+STATUS: **NOT APPROVED for apply** — superseded by V3 final
+`docs/platform/AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_FINAL_STAGING_YES_PACK.text`
+(V3 SHA256 `55d800b2aa5db6323edb00d19eea59a259f558b8876faf1f18070548002062bd`).
+Do not apply this V2 pack.

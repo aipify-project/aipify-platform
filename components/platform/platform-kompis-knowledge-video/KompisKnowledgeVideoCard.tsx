@@ -1,9 +1,13 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
+import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
   labelKompisKnowledgeVideoSource,
   labelKompisKnowledgeVideoStatus,
+  listKompisKnowledgeVideoCaptionLocales,
   type KompisKnowledgeVideo,
   type KompisKnowledgeVideoAdminLabels,
 } from "@/lib/platform-kompis-knowledge-video";
@@ -11,11 +15,18 @@ import {
 type KompisKnowledgeVideoCardProps = {
   video: KompisKnowledgeVideo;
   labels: KompisKnowledgeVideoAdminLabels;
+  audienceLabels: Record<PlatformKompisAudience, string>;
+  audiencesGroupLabel: string;
   locale: string;
   busy?: boolean;
   onPublishInternal?: () => void;
+  onApprovePublic?: () => void;
   onPublishPublic?: () => void;
   onArchive?: () => void;
+  onUpdateTargeting?: (input: {
+    audiences: PlatformKompisAudience[];
+    locales: string[];
+  }) => void;
 };
 
 function formatDuration(seconds: number | null, label: string): string {
@@ -28,15 +39,26 @@ function formatDuration(seconds: number | null, label: string): string {
 export function KompisKnowledgeVideoCard({
   video,
   labels,
+  audienceLabels,
+  audiencesGroupLabel,
   locale,
   busy = false,
   onPublishInternal,
+  onApprovePublic,
   onPublishPublic,
   onArchive,
+  onUpdateTargeting,
 }: KompisKnowledgeVideoCardProps) {
   const PlayIcon = AIPIFY_ICONS["comm.media"].component;
   const statusLabel = labelKompisKnowledgeVideoStatus(video.status, locale);
   const sourceLabel = labelKompisKnowledgeVideoSource(video.source, locale);
+  const localeOptions = useMemo(() => [...listKompisKnowledgeVideoCaptionLocales()], []);
+  const [editAudiences, setEditAudiences] = useState<PlatformKompisAudience[]>([
+    ...video.audiences,
+  ]);
+  const [editLocales, setEditLocales] = useState<string[]>(
+    video.locales.length > 0 ? [...video.locales] : [...localeOptions],
+  );
 
   return (
     <article className="flex gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
@@ -70,7 +92,59 @@ export function KompisKnowledgeVideoCard({
           <span>{sourceLabel}</span>
           <span>{formatDuration(video.durationSeconds, labels.duration)}</span>
           <span>v{video.versionLabel}</span>
+          <span>
+            {labels.fieldLocales}: {(video.locales.length ? video.locales : localeOptions).join(", ")}
+          </span>
         </div>
+        {onUpdateTargeting ? (
+          <div className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+            <PlatformKompisAudiencePicker
+              labels={audienceLabels}
+              selected={editAudiences}
+              onChange={setEditAudiences}
+              groupLabel={audiencesGroupLabel}
+            />
+            <fieldset>
+              <legend className="text-xs font-medium text-slate-600">{labels.fieldLocales}</legend>
+              <p className="mt-1 text-[11px] text-slate-500">{labels.localesHint}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {localeOptions.map((code) => {
+                  const checked = editLocales.includes(code);
+                  return (
+                    <label
+                      key={code}
+                      className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-xs ${
+                        checked
+                          ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                          : "border-slate-200 bg-white text-slate-700"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="sr-only"
+                        checked={checked}
+                        onChange={() => {
+                          setEditLocales((prev) =>
+                            checked ? prev.filter((item) => item !== code) : [...prev, code],
+                          );
+                        }}
+                      />
+                      {code}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <button
+              type="button"
+              disabled={busy || editAudiences.length === 0 || editLocales.length === 0}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 disabled:opacity-50"
+              onClick={() => onUpdateTargeting({ audiences: editAudiences, locales: editLocales })}
+            >
+              {labels.updateTargeting}
+            </button>
+          </div>
+        ) : null}
         <div className="flex flex-wrap gap-2">
           {video.status !== "published_internal" && video.status !== "published_public" ? (
             <button
@@ -82,10 +156,21 @@ export function KompisKnowledgeVideoCard({
               {labels.publishInternal}
             </button>
           ) : null}
-          {video.status !== "published_public" ? (
+          {!video.publicPublishApproved && video.status !== "published_public" ? (
             <button
               type="button"
               disabled={busy}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 disabled:opacity-50"
+              onClick={onApprovePublic}
+              title={labels.publicRequiresApproval}
+            >
+              {labels.approvePublic}
+            </button>
+          ) : null}
+          {video.status !== "published_public" ? (
+            <button
+              type="button"
+              disabled={busy || !video.publicPublishApproved}
               className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 disabled:opacity-50"
               onClick={onPublishPublic}
               title={labels.publicRequiresApproval}

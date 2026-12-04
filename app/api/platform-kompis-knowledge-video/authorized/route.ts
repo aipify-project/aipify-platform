@@ -5,8 +5,10 @@ import {
   knowledgeVideoUnavailablePayload,
   parseKompisKnowledgeVideoList,
 } from "@/lib/platform-kompis-knowledge-video";
+import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const WORKSPACES: readonly PlatformKompisWorkspace[] = [
   "app",
@@ -16,9 +18,9 @@ const WORKSPACES: readonly PlatformKompisWorkspace[] = [
 ];
 
 /**
- * Authorized consumer read contract (APP / Growth Partner / internal).
- * Server resolves scope — never trust client audiences alone.
- * Merchant sales partner is intentionally excluded unless SQL + scope later allow.
+ * Authorized consumer read — FAQ V3 pattern.
+ * resolvePlatformKompisAskAccess derives scope; service_role calls internal filter.
+ * Raw client product/panel/workspace never grant access.
  */
 export async function GET(request: NextRequest) {
   try {
@@ -37,30 +39,57 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const workspaceParam = request.nextUrl.searchParams.get("workspace") ?? "app";
-    const workspace = (WORKSPACES as readonly string[]).includes(workspaceParam)
-      ? (workspaceParam as PlatformKompisWorkspace)
+    const workspaceHint = request.nextUrl.searchParams.get("workspace") ?? "app";
+    const requested = (WORKSPACES as readonly string[]).includes(workspaceHint)
+      ? (workspaceHint as PlatformKompisWorkspace)
       : null;
-    if (!workspace) {
+    if (!requested) {
       return NextResponse.json(
         { ok: false, error: "workspace_not_allowed", recommendations: [] },
         { status: 403 },
       );
     }
 
-    const locale = request.nextUrl.searchParams.get("locale") ?? "en";
-    const productRefs = (request.nextUrl.searchParams.get("product_refs") ?? "")
-      .split(",")
-      .map((part) => part.trim())
-      .filter(Boolean);
-    const panelRefs = (request.nextUrl.searchParams.get("panel_refs") ?? "")
-      .split(",")
-      .map((part) => part.trim())
-      .filter(Boolean);
+    const access = await resolvePlatformKompisAskAccess({
+      supabase,
+      requestedWorkspace: requested,
+    });
+    if (!access.ok) {
+      return NextResponse.json(
+        { ok: false, error: access.error, recommendations: [] },
+        { status: access.status },
+      );
+    }
 
-    const { data, error } = await supabase.rpc("list_kompis_knowledge_videos_authorized", {
-      p_workspace: workspace,
+    const locale = request.nextUrl.searchParams.get("locale") ?? "en";
+    // Client product/panel query params are ignored for authorization.
+    // Server-derived allowlists only (empty = fail closed on targeted videos).
+    const serverProductRefs: string[] = [];
+    const serverPanelRefs: string[] = [];
+
+    const scope = buildPlatformKompisScope({
+      workspace: access.workspace,
+      locale,
+      organizationId: access.organizationId,
+      programScopeId: access.programScopeId,
+      isPlatformOperator: access.isPlatformOperator,
+    });
+    if (scope.audiences.length === 0) {
+      return NextResponse.json(
+        { ok: false, error: "forbidden", recommendations: [] },
+        { status: 403 },
+      );
+    }
+
+    const service = createServiceRoleClient();
+    const { data, error } = await service.rpc("_kompis_knowledge_video_filter_internal", {
+      p_request_audiences: [...scope.audiences],
+      p_workspace: access.workspace,
+      p_program_scope: access.programScopeId,
+      p_allowed_product_refs: serverProductRefs,
+      p_allowed_panel_refs: serverPanelRefs,
       p_locale: locale,
+      p_video_id: null,
     });
     if (error) {
       return NextResponse.json(
@@ -69,15 +98,18 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const scope = buildPlatformKompisScope({
-      workspace,
-      locale,
-      isPlatformOperator: workspace === "platform" || workspace === "support",
-    });
-    const videos = parseKompisKnowledgeVideoList(data);
+    const payload = (data ?? {}) as { items?: unknown; denied_merchant_excluded?: boolean };
+    if (payload.denied_merchant_excluded) {
+      return NextResponse.json(
+        { ok: false, error: "merchant_excluded", recommendations: [] },
+        { status: 403 },
+      );
+    }
+
+    const videos = parseKompisKnowledgeVideoList(payload.items);
     const recommendations = buildKompisKnowledgeVideoRecommendations(videos, scope, {
-      allowedProductRefs: productRefs,
-      allowedPanelRefs: panelRefs,
+      allowedProductRefs: serverProductRefs,
+      allowedPanelRefs: serverPanelRefs,
     });
 
     return NextResponse.json({

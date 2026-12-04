@@ -1,50 +1,78 @@
-AIPIFY_AGENT_3_SUPPORT_PRODUCTION_AND_COMMUNICATION_CLOSURE_V13 — RESULT
-Agent 3 | 2026-11-30 | COMPLETE=false
-Repo aipify-project/aipify-platform. Work started from origin/main cb43e69a5. Production qbcqoixhrvhnuwphefvw. Staging auedugihkduoaikfusqe.
+AIPIFY_AGENT_3_SUPPORT_PRODUCTION_AND_COMMUNICATION_CLOSURE_V13_RESULT
+======================================================================
+Agent: Agent 3
+Token executed: YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
+Approved commit: 4fcbc421854899cd92f6f498a02e9406075d296d
+env=staging:auedugihkduoaikfusqe
+production=forbidden for this token
+email=forbidden · push=forbidden · Stripe=forbidden
+Presence Stack: not reinstalled
 
-1. STAGING SIGNATURE FIXTURE
-- Applied exact support_signature_fixture_v1.sql SHA 882ecbaf6b726f91e16cc318f5aea8796c65676df77216240650a9bcc4060d4c
-- Actor 1735d241-630f-4499-a89a-47e72852f766, platform_support, active, example.com
-- Before: 0 signature rows. Inserted 1 row id 4fd17ea9-096b-4e47-96ff-1a847934b748 version 1 active.
-- Signed reply PASS. App message fc5b321e-68b3-4c8a-a2df-5193772919c4. Platform message c408dde8-4553-4cb0-be3a-d2f09b31298f. Signature version 1. One marker. Locale en. Notification 423dc553-05ab-483f-be07-28d3f9ffe753. Replay one copy. Changed payload conflict. No double marker.
-- Unsigned reply PASS. App message ab804d95-8860-4f77-bc65-1f2e735da3d9. Signature version empty. No marker.
-- Reader hidden from the APP actor and the other tenant. Foreign copies 0.
-- Deactivated that one row. Residual: 1 row, is_active false, active signatures 0. No delete.
-- Growth Partner profile stayed terminated. Rerun intake denied. Prior V12 PASS retained as prior evidence, not repeated.
-- users.preferred_locale is absent on Staging. Locale function returned en from organization default_language en.
-- Merchant intake NOT RUN. No merchant intake RPC exists.
+======================================================================
+HASH + DEPENDENCY VERIFY
+======================================================================
+base     SHA256=8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655 MATCH
+align    SHA256=288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c MATCH
+rollback SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c MATCH
+deps: companies · platform_admins · is_platform_admin · _presence_tenant_for_auth ·
+      _app_resolve_customer_tenant_for_auth (company_id) PRESENT
+customer fixture ready_candidate company_id=a69a32dc-012d-40c4-a7b3-c9d42e890f1f
 
-S1-S7 rerun (public.v13_support_e2e_results), all ok except the explicit merchant NOT RUN:
-assign, unassign, suspended, anonymous, idempotency, cross-tenant, helper ACL under authenticated, internal note hidden, timeline 114, resolve and reopen, urgent 1 / high 1, two APP tickets notify 2 and 2, web notify 2, read/archive, reconcile before=after=6.
+======================================================================
+APPLY
+======================================================================
+One controlled transaction: begin; base; align; commit;
+Result: APPLY_TXN_OK (first execution this session)
+No intermediate legacy _presence_tenant_for_auth company resolution exposure after commit
+submit/history prosrc: _app_resolve_customer_tenant_for_auth only
 
-2. PRODUCTION V8 THEN V9 THEN V11
-Preflight: assign orphans 0, operator inbox absent, public-reply idempotency present with organization_scope default platform, signature reader already canonical, 6 signature rows / 1 active, 7 tickets, users.preferred_locale present, no merchant intake function. V10 was not executed.
-Applied in order. Ledger:
-- 20261130223906 platform_support_core_security_final_closure_v8 SHA 31d047d2be25c66ca3b3b4916a96b8b0149684c59cde75b40e64e2e72f0fcb50
-- 20261130223955 platform_support_core_security_final_closure_v9 SHA 651104320d2dd096ed0ca297213f591db63b04937360ba719c679e9bdd2583cf
-- 20261130224636 platform_support_core_security_final_closure_v11 SHA ca0f87966183f5a277914cd2a5429e8421a92e30d674beab4b15fb7c41c2289c
-Postflight: notify trigger enabled, dedupe index includes ticket_id, assignment FK is auth.users, orphans 0, idempotency rows 2 backfilled to legacy_unhashed, platform_message_id present, locale function reads preferred_locale then organization default language and is not executable by authenticated or anon, signature reader still has logo_url and the access check, tickets stayed 7, signatures stayed 6 with 1 active. No ticket or notification smoke writes. No automatic destructive rollback.
-Access gate tightened from coalesce(status, active) to status = active, so a null admin status is denied.
-Public reply notification now requires one active creator membership. It does not pick an arbitrary customer.
+======================================================================
+POSTFLIGHT + AUTHENTICATED STAGING E2E
+======================================================================
+script=scripts/cc-v1-staging-voc-core-apply-e2e.mjs
+marker=SYNTH_VOC_CORE_1796414845931 (scoped cleanup PASS)
+APPLY_TESTS=1 scripts/cc-v1-staging-voc-core-postflight-tests.mjs → STATIC_PASS + LIVE_PASS
 
-3. PRODUCTION TEMPLATE ARCHIVE
-SHA 29310e7d313e0e4867e15f432f379848088826d555a628e649b7161305a68356
-Archived only 9de46ad0-d6ba-45b9-9f0e-c551ef0087c5 (no v2). English row c61f3862-6664-4802-bd47-a29f11a6524a stays active. Inactive history e68064f1-e2a4-47a1-9062-af66fd3c7f1f stays inactive. No delete and no body rewrite.
-Rollback, only if separately authorized: set that archived id active again only when no other active no row exists for the same key.
+E2E checks PASS:
+  - Customer submit_voc_feedback ok
+  - company_id persisted = STAGING E2E Display Co (a69a32dc-…)
+  - Customer history shows submitted feedback
+  - Platform get_voc_feedback_center receives feedback
+  - Platform record_voc_feedback_action update_status → under_review
+  - Cross-tenant history denied / no leak
+  - Suspended platform administrator denied
+  - Internal _voc273_* helpers inaccessible to clients (no EXECUTE grants)
+  - notify_customer with fake delivery_status/reference → customer_notify_pending
+  - get_voc_global_insights: no fabricated greatest(...,17) / demo initiative
 
-4. COMMUNICATION
-Publication planner from #751 remains fail-closed while publish is off. Withdraw stays outside the contract. No email. #756 on main adds the Presence adapter and merchant message planning; this order did not send mail or activate publish.
-Current aliased Production while #756 was still building:
-- app.aipify.ai on dpl_6bYaRgGh1dFejJB6zepRqx1NBvwg (main 64dd1bb88, #755)
-- aipify.ai, www.aipify.ai, super.aipify.ai on dpl_G1RHLDGdxSeqkexirytqJNbSSLEZ (same commit)
-#756 8958bc8cdc61ce40480bbde217a188c9ee1d8bf5 was BUILDING and was not the aliased deployment.
+======================================================================
+COMMUNICATION CENTER (independent, no Presence reinstall)
+======================================================================
+Continued owner design standards on Tenant Commercial Messages panel:
+  - Removed dash KPI placeholders for unavailable seller/announcement counts
+  - Localized unavailable copy (permanent owner KPI standard)
+  - Matrix VOC row updated: Staging Core live; Production minimal patch remaining
+D11–D12 announcements/groups remain Core YES-gated (no parallel SoR)
+T01–T30 full harness remains yes_gated
 
-VISUAL_QA = BLOCKED. Owner session required.
-Click paths, read only until the owner acts:
-- https://app.aipify.ai/platform/support — templates, active list, archive, and case C28E10B3
-- https://app.aipify.ai/app/support/requests
-- https://app.aipify.ai/partners/account/help/contact
+======================================================================
+PRODUCTION RO (read-only — no Production SQL this token)
+======================================================================
+project=qbcqoixhrvhnuwphefvw
+voc_feedback_submissions EXISTS · submit uses _app_resolve + company_id (alignment installed)
+Gaps vs Staging sealed minimal patch:
+  insights_has_greatest_17=true
+  super_active_check=false
+  action_has_pending=false
+  helper EXECUTE still granted to authenticated/anon/PUBLIC on _voc273_*
 
-COMPLETE=false
-Production SQL install is not a customer or seller journey. Merchant intake, signed Production reply, visual QA, and real delivery remain open.
+Exact remaining Production YES PACK:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_PRODUCTION_VOC_AND_PRESENCE_YES_PACK.text
+
+======================================================================
+STOPP
+======================================================================
+No Production SQL applied.
+No real email/push.
+No Presence Stack reinstall.
 END.

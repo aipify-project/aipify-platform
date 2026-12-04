@@ -22,6 +22,20 @@ Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-c
 
 ---
 
+## Permanent Aipify Global Design Standard (mandatory)
+
+**Owner decision: 04.12.2026.** Consolidates Light Enterprise, Enterprise Design & Communication, and the Global Design System contract. All future APP / customer-facing UI work must follow this standard automatically. Design control is part of ordinary acceptance before a task is declared done.
+
+Mandatory highlights: APP content width **1560px** (`AppLayoutClasses`); global icon pack; consistent menus/tabs/buttons/colors; **green** outline for active choices; **purple** active sidebar; status = icon + text; counts show **0** (never dash placeholders); money shows **0,00** with currency; percents with two decimals; unverified sources labeled; shared card/KPI/table/chart/empty components; dynamic language register; responsive layout; **no** competing local design standards.
+
+Implement via reusable components and shared formatters — not repeated local special-cases. Do **not** start wholesale redesigns; fix deviations when the panel is already in scope.
+
+Cursor rule: [.cursor/rules/aipify-global-design-standard.mdc](./.cursor/rules/aipify-global-design-standard.mdc) (`alwaysApply: true`)
+
+Related: [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](./AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](./ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md) · [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](./docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [.cursor/rules/aipify-global-design-system.mdc](./.cursor/rules/aipify-global-design-system.mdc)
+
+---
+
 ## APP localization release gate
 
 Follow [APP localization release policy](./docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md) for new and redesigned APP surfaces. Before release, verify fresh origin/main, run the APP baseline gate, validate the complete affected scope, and record the strict global result.

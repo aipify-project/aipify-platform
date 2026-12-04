@@ -232,6 +232,7 @@
       "invalid": "Feedbacken kunne ikke accepteres.",
       "unauthorized": "Log ind for at sende feedback.",
       "forbidden": "Du har ikke adgang til at sende feedback for denne organisation.",
+      "workspaceUnavailable": "Dette arbejdsområde er ikke tilgængeligt for feedback lige nu.",
       "unavailable": "Feedback kunne ikke gemmes lige nu. Prøv igen om lidt.",
       "rateLimited": "For mange forsøg. Vent lidt, og prøv igen."
     }

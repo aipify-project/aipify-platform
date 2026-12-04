@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   isKompisKnowledgeVideoPersistenceEnabled,
+  isKompisKnowledgeVideoPath,
+  isKompisKnowledgeVideoStorageEnabled,
   knowledgeVideoUnavailablePayload,
+  listKompisKnowledgeVideoCaptionLocales,
   parseKompisKnowledgeVideoList,
   validateKompisKnowledgeVideoUpload,
   type KompisKnowledgeVideoSource,
@@ -9,10 +12,32 @@ import {
 import { parsePlatformKompisAudiences } from "@/lib/platform-kompis/audiences";
 import { createClient } from "@/lib/supabase/server";
 
+const AUTHORITATIVE_LOCALES = new Set(
+  listKompisKnowledgeVideoCaptionLocales().map((locale) => locale.toLowerCase()),
+);
+
+function resolveServerLocales(raw: unknown, required: boolean): string[] | null {
+  const allowed = AUTHORITATIVE_LOCALES;
+  if (Array.isArray(raw)) {
+    const next: string[] = [];
+    for (const item of raw) {
+      if (typeof item !== "string") continue;
+      const locale = item.trim().toLowerCase();
+      if (!allowed.has(locale)) continue;
+      if (!next.includes(locale)) next.push(locale);
+    }
+    if (next.length > 0) return next;
+  }
+  if (required) return [...listKompisKnowledgeVideoCaptionLocales()];
+  return null;
+}
+
 const ALLOWED_ACTIONS = new Set([
   "create_draft",
   "update_draft",
+  "update_targeting",
   "set_preview",
+  "approve_public",
   "publish_internal",
   "publish_public",
   "archive",
@@ -56,18 +81,29 @@ export async function POST(request: NextRequest) {
       }
     }
     if (body.action === "create_draft" && source === "upload_mp4") {
-      const storagePath =
-        typeof body.storage_path === "string" ? body.storage_path.trim() : "";
-      if (!storagePath) {
+      if (!isKompisKnowledgeVideoStorageEnabled()) {
         return NextResponse.json(
           {
             ok: false,
             error: "storage_pending",
             reason: "mp4_storage_yes_required",
             message:
-              "MP4 drafts require private storage path registration after storage SQL YES. Use YouTube ID until then.",
+              "MP4 drafts require private storage activation. Use YouTube ID until then.",
           },
           { status: 409 },
+        );
+      }
+      const storagePath =
+        typeof body.storage_path === "string" ? body.storage_path.trim() : "";
+      if (!storagePath || !isKompisKnowledgeVideoPath(storagePath)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "validation_failed",
+            reason: "invalid_storage_path",
+            message: "MP4 drafts require a validated private storage path from upload-intent.",
+          },
+          { status: 400 },
         );
       }
     }
@@ -82,21 +118,27 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    if (body.action === "publish_public" && body.public_publish_approved !== true) {
+    // V3: public approval is a separate approve_public action on the row.
+    // Never treat caller-supplied public_publish_approved as approval evidence.
+    const { public_publish_approved: _ignoredPublicApproval, ...safeBody } = body;
+
+    const localesRequired =
+      body.action === "create_draft" ||
+      body.action === "update_draft" ||
+      body.action === "update_targeting";
+    const locales = resolveServerLocales(body.locales, body.action === "create_draft");
+    if (localesRequired && locales !== null && locales.length === 0) {
       return NextResponse.json(
-        {
-          ok: false,
-          error: "public_approval_required",
-          message: "Public publish requires separate explicit approval.",
-        },
+        { ok: false, error: "locales_required", message: "Locales must come from the Core locale registry." },
         { status: 400 },
       );
     }
 
     const { data, error } = await supabase.rpc("record_kompis_knowledge_video_action", {
       p_payload: {
-        ...body,
+        ...safeBody,
         audiences,
+        ...(locales ? { locales } : {}),
       },
     });
     if (error) {

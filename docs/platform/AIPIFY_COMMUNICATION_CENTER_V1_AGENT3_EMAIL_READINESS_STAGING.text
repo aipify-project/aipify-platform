@@ -1,0 +1,60 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_EMAIL_READINESS_STAGING
+======================================================================
+Bounded Staging email readiness — Communication Core / Shared System Email.
+NO SEND until owner names recipient + exact authorization token.
+No mass-send. production send forbidden under this pack.
+
+Baseline: 9851bc9bdb78f8272c26c7f0101491b48c3a7547
+
+======================================================================
+VERIFIED SENDER / REPLY-TO (code contract)
+======================================================================
+from (verified Shared System Email default):
+  Aipify Group AS <partners@aipify.ai>
+
+reply-to (verified same-domain default for Shared System Email / TCM preview):
+  partners@aipify.ai
+
+sending / return-path domain:
+  send.aipify.ai  (Resend return-path subdomain)
+
+apex sending domain:
+  aipify.ai
+
+Code anchors:
+  lib/communication/activation/resend-preflight.ts
+    AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT = "Aipify Group AS <partners@aipify.ai>"
+    AIPIFY_RESEND_SEND_SUBDOMAIN = "send.aipify.ai"
+  lib/communication/shared-system-email-events.ts
+    SHARED_SYSTEM_EMAIL_TRANSPORT_ALLOWED = true
+    SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED = false
+  lib/tenant-seller-messages/email-preview.ts
+    TENANT_SELLER_EMAIL_SEND_ACTIVATED = false
+    preview only — verifiedFrom + verifiedReplyTo required
+
+Forbidden addresses:
+  support@aipify.ai (public support@ not for this transport)
+  *@aipify.com (unowned domain — forbidden)
+
+======================================================================
+BOUNDED STAGING TEST (not authorized until filled)
+======================================================================
+Owner token to reply (exact):
+  YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+
+Fill before any send:
+  recipients=<owner-named REQUIRED — single address>
+  from=Aipify Group AS <partners@aipify.ai>
+  reply_to=partners@aipify.ai
+  max_attempts=1
+  production=forbidden
+  PROVIDER_SEND_ARMED must remain false until this exact YES + recipient
+
+Optional alternate reply-to:
+  Owner may substitute another verified @aipify.ai address; document in YES reply.
+
+======================================================================
+STOP
+======================================================================
+Do not send email in this closure pass.
+END.

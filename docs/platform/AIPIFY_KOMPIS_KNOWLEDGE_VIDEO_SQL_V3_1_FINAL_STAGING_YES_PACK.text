@@ -1,0 +1,38 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_ADMIN_V3_1_FINAL — Staging YES PACK
+Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
+
+## Verdict on prior candidates
+- V1 NOT APPROVED — SHA `f5bdf062b032d33002fd157e20bb3842d7bb209a024670bf5c27e7dba1e1abe1`
+- V2 NOT APPROVED — commit `c10f07a00b6abce1b1fcf7757d7b5b9f9ae8a910`
+- V3 NOT APPROVED — commit `f3bb4f36f975ee5017226b2c5e654839d42b7eed`
+
+Do **not** apply V1/V2/V3. Use V3.1 only.
+
+## Targeted corrections (no redesign)
+1. FAQ V3 service_role-only `_kompis_knowledge_video_filter_internal`
+2. Authenticated EXECUTE revoked on consumer list/get; client-callable names dropped
+3. Server scope via `resolvePlatformKompisAskAccess` before service_role RPC — raw client product/panel/workspace never grant
+4. Mutations: `_kel278_require_platform_admin` + canonical roles `super_admin|platform_support` (active) — not any active `platform_admins` row
+5. `public_publish_approved` cleared on ANY security-relevant targeting change (including draft/preview)
+6. Executable Staging probes: `docs/platform/sql-candidates/kompis_knowledge_video_v3_1_staging_authorization_probes.sql`
+
+## Proposed migration (NOT APPLIED)
+`docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql`  
+Mirror: `supabase/migrations/candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql`
+
+## Full SHA256
+```
+d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+```
+
+Verify:
+```
+shasum -a 256 docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
+shasum -a 256 supabase/migrations/candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
+```
+
+## Environment
+- Staging: auedugihkduoaikfusqe first
+- Production: qbcqoixhrvhnuwphefvw — separate YES
+
+STATUS: AWAITING OWNER STAGING YES — not executed. No SQL apply in this delivery.
