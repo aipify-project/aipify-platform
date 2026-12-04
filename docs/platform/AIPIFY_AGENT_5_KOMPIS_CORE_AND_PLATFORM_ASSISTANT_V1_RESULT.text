@@ -13,7 +13,7 @@ Knowledge Evolution & Video job=NOT STARTED
 ## PR / release
 - PR: https://github.com/aipify-project/aipify-platform/pull/765
 - Branch: agent/kompis-core-platform-assistant-v1-20261204
-- Candidate HEAD: see push SHA for this closure commit
+- Candidate HEAD: `8c43d05f13335340929c11bb5488c0155d87e5f9`
 - Merge SHA: not merged
 - Production deployment: not LIVE
 
