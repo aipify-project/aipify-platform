@@ -128,9 +128,11 @@ KNOWN BLOCKERS
 ================================================================
 PR / DEPLOY
 ================================================================
-PR: (filled after create)
-Merge SHA: pending
+PR: https://github.com/aipify-project/aipify-platform/pull/768
+Branch HEAD: c9fd13e98e17a810a73df1f2ac0e122630b1bf17
+Merge SHA: pending CI / auto-merge
 Production aliases: NOT_RUN this job
 YES_PACK: none (no protected mutations requested)
+Downloads copy: blocked by sandbox — canonical RESULT in docs/platform/
 
 END OF RESULT.
