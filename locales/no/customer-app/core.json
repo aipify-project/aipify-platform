@@ -8124,19 +8124,29 @@
       "markRead": "Merk som lest"
     },
     "panel": {
-      "title": "Meldinger",
-      "subtitle": "Meldinger med autoriserte selgere i programmet ditt.",
+      "title": "Kommunikasjonssenter",
+      "subtitle": "Hold kontakten med selgerteamet ditt.",
       "emptyTitle": "Ingen meldinger ennå",
-      "emptyBody": "Når du sender eller mottar en melding, vises den her.",
+      "emptyBody": "Start en samtale med en autorisert selger.",
       "loadError": "Meldingene kunne ikke lastes. Prøv igjen.",
       "retry": "Prøv igjen",
       "unreadBadge": "Ulest",
-      "composePlaceholder": "Skriv en melding",
+      "composePlaceholder": "Skriv en melding…",
       "send": "Send",
       "sending": "Sender",
       "recordedHint": "Lagret i Aipify. Registrert er ikke det samme som levert eller lest.",
       "noProgram": "Ingen aktivt program er tilgjengelig for meldinger.",
-      "licensePending": "Meldinger åpnes når den kommersielle lisensen er aktiv for denne organisasjonen."
+      "licensePending": "Meldinger åpnes når den kommersielle lisensen er aktiv for denne organisasjonen.",
+      "kpiUnread": "Uleste meldinger",
+      "kpiAwaiting": "Avventer svar",
+      "kpiConversations": "Samtaler",
+      "newMessage": "Ny melding",
+      "newMessageHint": "Velg en selger fra nylige samtaler. Fullt selgersøk kommer med egen YES for katalog.",
+      "cancelCompose": "Avbryt",
+      "subjectPlaceholder": "Emne",
+      "announcementsUnavailable": "Kunngjøringer er ikke tilgjengelig i dette panelet ennå.",
+      "statusUnread": "Ulest",
+      "statusRead": "Lest"
     }
   }
 }

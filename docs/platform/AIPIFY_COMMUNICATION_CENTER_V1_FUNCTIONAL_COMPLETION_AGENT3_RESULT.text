@@ -1,0 +1,85 @@
+AIPIFY COMMUNICATION CENTER V1 — FUNCTIONAL COMPLETION — Agent 3 RESULT
+Aipify Group AS | 2026-12-04
+COMPLETE=false
+Prior P0 merge: PR #787 @ c56efaab587c1f108d1731f3e0767d2c937c418f
+
+----------------------------------------------------------------------
+1. AUTHORIZED STAGING SQL — STOPPED (preflight fail)
+----------------------------------------------------------------------
+Token: YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_STAGING
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+SHA256=9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456 MATCH
+
+Preflight:
+- list_presence_notifications: MISSING on Staging
+- Helpers _presence_notification_dedupe_key / _presence_notification_is_test: MISSING
+- Only record_presence_notification + _presence_tenant_for_auth present
+- presence_notifications table exists (schema older: channels jsonb; archive/read_at columns present)
+
+APPLY: STOPPED — candidate cannot replace a non-existent function without dropping
+authorization/dedupe/test/archive protections that exist only on Production-class stacks.
+Mark-as-read verify: NOT RUN (no list/action RPCs on Staging).
+Production SQL: NOT applied (not authorized).
+
+Required next YES: Staging presence notification inbox stack sync (list + inbox + action + helpers)
+before unread read_at align can be re-attempted.
+
+----------------------------------------------------------------------
+2. VOC PRODUCTION RO VERIFY — DONE
+----------------------------------------------------------------------
+Token: YES_VERIFY_SUBMIT_VOC_FEEDBACK_COMPANY_ALIGNMENT_PRODUCTION_RO
+env=production:qbcqoixhrvhnuwphefvw
+No DDL. No reapply.
+
+Findings:
+- uses_app_resolve=true
+- uses_presence_tenant=false
+- writes company_id=true; FK → companies
+- ready_candidate gate present
+- alignment_installed=true
+- voc_feedback_submissions.row_count=0
+- Platform destination UI: /platform/product/feedback-center (get_voc_feedback_center)
+
+Root cause if submit fails (alignment already installed):
+  Tenant resolve not ready_candidate / missing company membership / auth —
+  NOT the historical organization_id→companies FK misbind.
+Ordinary code: clearer workspace_unavailable mapping when Core message exposes resolve cues;
+  ShareFeedbackDialog handles the code (falls back to forbidden copy until locale keys land).
+
+----------------------------------------------------------------------
+3. COMMUNICATION CENTER FUNCTIONAL WORK (ordinary code)
+----------------------------------------------------------------------
+Reused single Communication Core (tenant_commercial TCM + presence + VOC + Support Ticket Core).
+No parallel message registry / notification engine / email system.
+
+Panel: components/app/tenant-seller-messages/TenantCommercialMessagesPanel.tsx
+- Communication Center title/subtitle (i18n en/no/sv/da/pl/uk/es in customer-app/core.json)
+- KPI strip: unread (Core), awaiting reply (list-derived), conversations (list-derived)
+- New message compose for admin from known sellers in history (no fake directory)
+- Icon+text status (AipifyStatusBadge); green selected frame; lucide icons
+- 1560px AppLayoutClasses.pageWidth; ~4/8 list/conversation split
+- Fetch/mark/send timeouts 20s; mark_read checks HTTP ok then refreshes
+- Announcements explicitly unavailable (no fake engine)
+
+Matrix: lib/communication-center/functional-matrix.ts (honest partial/blocked/yes_gated)
+Surfaces inventory: lib/communication-center/core-surfaces.ts (prior)
+
+D01–D15 / T01–T30: NOT fully COMPLETE — see matrix. No false E2E PASS.
+No real email/push. No Production fixtures. No vault/Stripe.
+
+Support V2 YES pack retained for vault / professional services / checkout.
+
+----------------------------------------------------------------------
+4. RELEASE
+----------------------------------------------------------------------
+RESULT SHA256: 52a2707674b917f373d52eb04cee58078dbecc13724bc2d545033ef453fee9ab
+YES PACK SHA256: 80638294c115db68681f286abf0d8a32a1978726d2fb76e559eba5c20f7aa6ed
+Downloads: /Users/veltrix/Downloads/App Panel Jobber/
+Tests: functional-matrix, core-surfaces, submit-contract, pending-mark-overlay — ok
+PR / merge SHA: filled on ship.
+
+----------------------------------------------------------------------
+5. STOP
+----------------------------------------------------------------------
+END.
