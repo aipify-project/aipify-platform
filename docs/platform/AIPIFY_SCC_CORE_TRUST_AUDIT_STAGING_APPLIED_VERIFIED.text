@@ -1,0 +1,78 @@
+AIPIFY_SCC_CORE_TRUST_AUDIT_STAGING_APPLIED_VERIFIED
+Agent 4 | 2026-12-04 | helpers=0
+YES Staging Core Trust Audit parity — EXECUTED on Staging only.
+
+────────────────────────────────────────
+1) APPLY
+────────────────────────────────────────
+target=auedugihkduoaikfusqe
+production=NO
+file=supabase/migrations/candidates/20261204240000_core_trust_audit_events_staging_parity_v1.sql
+forward_sha256=df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698  VERIFIED
+rollback_sha256=759fcb80e421f414745f8f2b832fdb6abf46151da0c501aef6bb16682dc06eb1  VERIFIED
+SQL_APPLIED=true
+scc_v2_apply=NO (honored)
+Rejected V1 not applied.
+
+────────────────────────────────────────
+2) PREFLIGHT
+────────────────────────────────────────
+PF0 PASS — forward/rollback/SCC V2 hashes
+PF1 PASS — customers + installations present; trust objects absent (no history overwrite)
+PF2 PASS — Production parity baseline fn_md5=bbcda1ba22ab7e432f4d654945f11c73
+             FK tenant_id→customers(id); RLS=true
+
+────────────────────────────────────────
+3) POSTFLIGHT
+────────────────────────────────────────
+PO1 PASS — trust_audit_events + record_trust_audit_event installed; RLS; grants
+           authenticated+service_role EXECUTE; anon denied; table revoke for authenticated/anon
+           Staging fn_md5 == Production (bbcda1ba22ab7e432f4d654945f11c73)
+PO2 PASS — authorized synthetic audit insert; no payment secrets/credentials in details
+PO3 PASS — unknown tenant_id FK denied (tenant isolation)
+PO4 PASS — invalid outcome denied
+PO5 PASS — UPDATE/DELETE raise immutable
+PO6 PASS — synth rows cleaned (owner trigger disable/enable only for cleanup)
+
+────────────────────────────────────────
+4) SCC V2 READ-ONLY DEPENDENCY PREFLIGHT
+────────────────────────────────────────
+SCC V2 file unchanged:
+  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+
+Staging deps for SCC V2:
+  sales_partner_merchant_conversion_events     PASS
+  sales_partner_merchant_settlements           PASS
+  _sp_merchant_resolve_tenant_commercial_program PASS
+  _sp_branding_resolve_organization            PASS
+  _sp_branding_assert_write_actor              PASS
+  trust_audit_events                           PASS (this apply)
+  record_trust_audit_event                     PASS (this apply)
+  create/list/eligible SCC V2 RPCs             ABSENT (expected; not applied)
+
+NOTE for next SCC V2 apply/E2E:
+  trust_audit_events.tenant_id FK → customers(id).
+  Staging SYNTH sales_partner owner_tenant_id fixtures may not be customers.id;
+  E2E must use a valid customers.id (or mapped tenant) for audit writes.
+
+────────────────────────────────────────
+5) READY OWNER TOKEN — SCC V2 (NOT EXECUTED)
+────────────────────────────────────────
+YES Staging SCC ledger settlements integrity V2:
+  target=auedugihkduoaikfusqe
+  allow=SQL_READERS_AND_SETTLEMENT_WRITERS
+  production=NO
+  file=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  reject_sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+  trust_audit_dependency=APPLIED_VERIFIED
+  trust_audit_forward_sha256=df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698
+
+────────────────────────────────────────
+6) VERDICT
+────────────────────────────────────────
+TRUST_AUDIT_STAGING=PASS
+SQL_APPLIED=true (trust audit only)
+SCC_V2_APPLIED=false
+COMPLETE=false
+STOP before SCC V2 apply.

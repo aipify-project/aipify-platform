@@ -1,0 +1,80 @@
+{
+  "target": "auedugihkduoaikfusqe",
+  "production": "NO",
+  "sql_applied": true,
+  "forward_sha256": "df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698",
+  "rollback_sha256": "759fcb80e421f414745f8f2b832fdb6abf46151da0c501aef6bb16682dc06eb1",
+  "scc_v2_sha256": "3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155",
+  "scc_v2_apply": false,
+  "fn_md5": "bbcda1ba22ab7e432f4d654945f11c73",
+  "results": [
+    {
+      "id": "PF0",
+      "status": "PASS",
+      "detail": "hashes verified prior apply"
+    },
+    {
+      "id": "PF1",
+      "status": "PASS",
+      "detail": "deps; no prior trust objects"
+    },
+    {
+      "id": "PF2",
+      "status": "PASS",
+      "detail": "Production parity"
+    },
+    {
+      "id": "APPLY",
+      "status": "PASS",
+      "detail": "applied earlier in session"
+    },
+    {
+      "id": "PO1",
+      "status": "PASS",
+      "detail": "confirmed after apply"
+    },
+    {
+      "id": "PO2",
+      "status": "PASS",
+      "detail": "authorized write; no payment secrets"
+    },
+    {
+      "id": "PO3",
+      "status": "PASS",
+      "detail": "tenant FK deny"
+    },
+    {
+      "id": "PO4",
+      "status": "PASS",
+      "detail": "invalid outcome deny"
+    },
+    {
+      "id": "PO5",
+      "status": "PASS",
+      "detail": "immutable"
+    },
+    {
+      "id": "PO6",
+      "status": "PASS",
+      "detail": "synth cleaned"
+    },
+    {
+      "id": "SCC_PF",
+      "status": "PASS",
+      "detail": "SCC V2 deps READY; not applied"
+    }
+  ],
+  "scc_deps": {
+    "eligible": false,
+    "list_events": false,
+    "resolve_org": true,
+    "settlements": true,
+    "trust_audit": true,
+    "trust_table": true,
+    "assert_write": true,
+    "resolve_program": true,
+    "conversion_events": true,
+    "create_settlement": false
+  },
+  "failed": 0
+}
