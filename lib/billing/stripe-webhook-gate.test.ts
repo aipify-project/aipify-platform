@@ -53,4 +53,11 @@ assert.doesNotMatch(route, /from \"@\/lib\/supabase\/server\"/);
 assert.doesNotMatch(route, /if\s*\(\s*webhookSecret\s*&&\s*signature\s*\)/);
 assert.doesNotMatch(route, /create-checkout-session|STRIPE_SECRET_KEY|STRIPE_PRICE_ID/);
 
+const compat = readFileSync(
+  join(process.cwd(), "app/api/payments/stripe/webhook/route.ts"),
+  "utf8"
+);
+assert.match(compat, /export \{ POST \} from "@\/app\/api\/webhooks\/stripe\/route"/);
+assert.doesNotMatch(compat, /createServiceRoleClient|STRIPE_SECRET_KEY/);
+
 console.log("stripe-webhook-gate.test.ts: ok");
