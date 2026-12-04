@@ -139,3 +139,21 @@ export const MERCHANT_SETTLEMENT_TRANSITIONS = {
 
 /** Manual payout documentation only — never implies Aipify bank transfer. */
 export const MERCHANT_SETTLEMENT_MONEY_TRANSFER = false as const;
+
+/** Settlement line may enter create only when all of these hold in Core. */
+export const MERCHANT_SETTLEMENT_ELIGIBILITY = {
+  requiredEarningStatus: "earned",
+  payableEventKinds: ["order_paid", "subscription_invoice_paid"] as const,
+  blockingAdjustmentKinds: [
+    "order_refunded",
+    "order_partial_refund",
+    "order_cancelled",
+    "chargeback",
+  ] as const,
+  activeLineStatuses: ["reserved", "paid_locked"] as const,
+  releasedLineStatus: "released",
+  moneyTransfer: false,
+} as const;
+
+export const MERCHANT_SETTLEMENT_SQL_CANDIDATE_V2 =
+  "supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql" as const;

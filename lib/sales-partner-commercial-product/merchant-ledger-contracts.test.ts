@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   MERCHANT_LEDGER_RPC,
+  MERCHANT_SETTLEMENT_ELIGIBILITY,
   MERCHANT_SETTLEMENT_MONEY_TRANSFER,
+  MERCHANT_SETTLEMENT_SQL_CANDIDATE_V2,
   buildAgent2ResultsSummary,
   mapConversionEventsToActivity,
   type MerchantCommissionLedgerRow,
@@ -36,6 +38,10 @@ describe("merchant ledger contracts", () => {
       "list_sales_partner_merchant_settlements",
     );
     assert.equal(MERCHANT_SETTLEMENT_MONEY_TRANSFER, false);
+    assert.equal(MERCHANT_SETTLEMENT_ELIGIBILITY.requiredEarningStatus, "earned");
+    assert.ok(
+      MERCHANT_SETTLEMENT_SQL_CANDIDATE_V2.includes("integrity_v2.sql"),
+    );
   });
 
   it("maps conversions to Agent 2 activity items", () => {
