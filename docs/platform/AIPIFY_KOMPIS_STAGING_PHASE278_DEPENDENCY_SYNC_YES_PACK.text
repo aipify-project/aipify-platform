@@ -1,0 +1,128 @@
+# AIPIFY_KOMPIS_STAGING_PHASE278_DEPENDENCY_SYNC — SAMLET YES PACK
+Dato: 2026-12-04 | Agent 5 | PR #765 | PRODUCTION=NO
+
+## STATUS
+AWAITING OWNER YES — not executed.
+Single Staging pack covering A+B+C+D below.
+No Production SQL. No customer data copy. No demodata. No flag flip. No paid API.
+
+Target: `auedugihkduoaikfusqe` (`aipify-core-staging`)
+
+## Dependency map (exact)
+
+### Already present on Staging (verified read-only — reuse, do not sync Production)
+| Object | Status |
+|---|---|
+| `public.is_platform_admin()` | present (SECURITY DEFINER) |
+| `public.platform_admins` | present |
+| `public.users` / `public.organizations` | present (not required by KEC DDL) |
+| `pgcrypto` / `gen_random_uuid()` | present |
+
+### Missing on Staging (required for V3 FINAL)
+| Object | Provided by |
+|---|---|
+| `knowledge_evolution_articles` (+ indexes, RLS, revoke) | A — safe foundation |
+| `knowledge_evolution_gaps` | A |
+| `knowledge_evolution_suggestions` | A |
+| `knowledge_evolution_recommendations` | A |
+| `knowledge_evolution_localizations` | A |
+| `knowledge_evolution_audit_logs` | A |
+| `_kel278_*` helpers | A (with client REVOKE) |
+| `get_knowledge_evolution_center(jsonb)` | A (no seed; honest analytics) |
+| `record_knowledge_evolution_action(jsonb)` | A (baseline; replaced by C) |
+| Audience/security columns + hardened publish/filter | C — sealed V3 FINAL |
+
+### Explicitly NOT synced
+- Entire Production database
+- Customer / tenant operational rows
+- Phase 317 `get_knowledge_evolution_center(uuid)` overload (separate surface)
+- Phase 434 customer-app Knowledge Evolution Engine (`customers` FK)
+- Original historical `20261465000000_…phase278.sql` **as-is** (contains demodata seed)
+
+### Later migrations checked for reuse
+- `20261424500000_…phase317.sql` — different uuid RPC; does **not** fix kel278 seed/68.5
+- `20261843400000_…phase434.sql` — customer-app engine; no kel278 fixes
+- No later migration removes `_kel278_seed_if_empty` demodata or hardcoded `68.5`
+
+## Installasjonsrekkefølge (exact)
+
+```
+1) A/B  supabase/migrations/candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql
+        SHA256=8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813
+        Mirror: docs/platform/sql-candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql
+
+2) C    supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql
+        SHA256=4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10
+        Mirror: docs/platform/sql-candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql
+        UNCHANGED sealed candidate
+
+3) D    Synthetic security probes (SQL statements / role switches only — no third candidate file)
+        Defined below + prior YES pack probes 1–11
+```
+
+Do **not** apply `supabase/migrations/20261465000000_knowledge_evolution_learning_engine_phase278.sql`
+(SHA256 `8be0e4a481670ed51f4f1e283ea6fd9cb1fa705a50e8de0e463037feb82a24e9`) to Staging.
+
+---
+
+## A — Phase 278 Staging foundation (safe)
+- File: `supabase/migrations/candidates/20261204196000_knowledge_evolution_phase278_staging_foundation_safe.sql`
+- SHA256: `8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813`
+- Creates KEC tables + Platform Admin RPC surface required by V3
+- Empty center returns empty arrays / overview zeros / resolution rate `0`
+- No demodata inserts
+
+## B — Security & demo corrections (included in A; not a separate apply)
+Corrections vs original Phase 278 GitHub SQL:
+1. `_kel278_seed_if_empty` → no-op (compatibility stub; REVOKE client EXECUTE)
+2. `get_knowledge_evolution_center` → does **not** call seed (STABLE remains valid)
+3. `resolution_contribution_rate` → avg(published resolution_effectiveness)/5*100; **0 when empty** (not 68.5)
+4. All `_kel278_*` helpers → explicit REVOKE from PUBLIC/anon/authenticated
+5. Center/action RPCs → REVOKE PUBLIC/anon; GRANT authenticated (admin-gated body)
+
+## C — Sealed V3 FINAL (unchanged)
+- File: `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql`
+- SHA256: `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10`
+- Apply only after A/B succeeds
+
+## D — Synthetic security probes (after A→C)
+Use synthetic fixtures only. Protect existing customer/knowledge records (none expected in KEC on Staging).
+
+From prior pack (1–11):
+1. anon → `_platform_kompis_filter_knowledge_internal` denied
+2. authenticated forged audiences → denied
+3. authenticated helpers / `_kel278_build_article_row` denied; platform-admin center + classification queue work
+4. service_role empty audiences → `denied_empty_request_audiences`
+5. publish draft without approve → rejected
+6. merchant without program_scope → rejected
+7. clear program_scope on scoped published → rejected
+8. published security-field change → `review_required`
+9. no-op published update → stays published
+10. create without server locales → rejected
+11. malformed locale rejected; `zh-Hans` format accepted by check
+
+Plus foundation honesty checks:
+12. Fresh empty center: articles/gaps/suggestions/recommendations/audit = `[]`; overview counts = 0; resolution rate = 0 (not 68.5)
+13. `_kel278_seed_if_empty()` as service_role/owner inserts **0** rows
+14. Existing row counts before/after probes: only synthetic fixtures created/removed by probe script (no Production writes)
+
+## Retained
+- `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=false`
+- gpt-4.1-mini
+- Five shells
+- Website Kompis frozen chain untouched
+- No new language registers
+- No Knowledge Evolution & Video start
+
+## Rollback readiness
+1. Drop V3-added functions/columns if C applied
+2. Drop safe foundation functions/tables if A applied and unused
+3. Do not restore demodata seed behavior
+
+## Also separate (not this pack)
+- Production apply
+- Persistence flag flip
+- Model switch / paid API
+
+## Owner YES line (copy when approving)
+`YES STAGING auedugihkduoaikfusqe APPLY A=8bf9ab04064c56620a183f65849977545eb420ff875fcc9c80d9c7dac1ea4813 THEN C=4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10 THEN D probes; PRODUCTION=NO; persistence=false`
