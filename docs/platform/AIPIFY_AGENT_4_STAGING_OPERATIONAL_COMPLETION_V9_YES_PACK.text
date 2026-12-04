@@ -1,18 +1,19 @@
 AIPIFY_AGENT_4_STAGING_OPERATIONAL_COMPLETION_V9_YES_PACK
-Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
-THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=true
+THIS FILE WAS THE AUTHORIZATION PACK. Owner token consumed.
 Target: Staging auedugihkduoaikfusqe ONLY · production=NO
-No Stripe · payouts · email · external publish · Production SQL/flags · secret rotation unless named YES · no Sales Commission Center.
+Execute ledger: docs/platform/AIPIFY_AGENT_4_STAGING_V9_Y8_Y9_EXECUTE_RESULT.text
 
-Y1–Y7 already APPLIED on Staging — do not re-apply.
+Y1–Y7 already APPLIED on Staging — not re-applied.
+Y8/Y9 APPLIED · Preview flags SET · synthetic fixtures SEEDED · PR #769 MERGED.
 
 ────────────────────────────────────────
-A) SERVICE ROLE (no rotate unless named)
+A) SERVICE ROLE (confirm_only — no rotate)
 ────────────────────────────────────────
 Finding: SUPABASE_SERVICE_ROLE_KEY exists on Preview branch
   agent/design-pack-theme-runtime-preview-v14 (type=sensitive, comment V16 YES).
-Vercel Management API never decrypts sensitive values (Production also empty via API).
-Empty decrypt ≠ missing runtime.
+Vercel Management API never decrypts sensitive values.
+Authenticated diagnostic blocked by Preview Vercel Auth (HTTP 302).
 
 Owner action if runtime diagnostic reports serviceRoleConfigured=false:
 YES Staging V9 set_service_role_preview_branch:
@@ -23,64 +24,50 @@ YES Staging V9 set_service_role_preview_branch:
   production=NO
   rotate=NO (set/replace empty only; do not rotate Production)
 
-Diagnostic (after code LIVE): GET /api/app/sales-partner/staging-runtime-diagnostic
-  returns booleans only when AIPIFY_CORE_ENV=staging.
-
 ────────────────────────────────────────
-B) SQL CANDIDATES (new — apply only after YES)
+B) SQL CANDIDATES (APPLIED on Staging)
 ────────────────────────────────────────
 Y8 YES_V9_STAGING_MERCHANT_OPERATIONAL_WRITERS
   path=supabase/migrations/candidates/20261204180000_sales_partner_merchant_operational_writers_v1.sql
   SHA256=dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806
-  scope=applications list/decide · sales links list/upsert/revoke · materials list/upsert/publish · seller published materials read
+  status=APPLIED Staging
 
 Y9 YES_V9_STAGING_SHARED_MARKETING_PUBLISH_STORAGE_RPCS
   path=supabase/migrations/candidates/20261204190000_shared_marketing_publish_storage_rpcs_v1.sql
   SHA256=4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766
-  scope=package upsert/publish/withdraw/list · seller published list · asset metadata register
+  status=APPLIED Staging
   note=no Storage bucket create; signed URLs need separate storage YES
 
 ────────────────────────────────────────
-C) STAGING FLAGS (Preview branch only after Y8/Y9 postflight)
+C) STAGING FLAGS (SET — Preview branch only)
 ────────────────────────────────────────
-Require already set:
-  AIPIFY_CORE_ENV=staging
-  AIPIFY_STAGING_MERCHANT_GATES=1
-
-Add (Preview + gitBranch agent/design-pack-theme-runtime-preview-v14 ONLY):
+Branch agent/design-pack-theme-runtime-preview-v14 · both projects:
   SELLER_APPLICATION_WRITES_ACTIVATED=true
   SELLER_SEAT_ACTIVATION_ACTIVATED=true
   MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
   MERCHANT_MATERIALS_WRITES_ACTIVATED=true
   SHARED_MARKETING_WRITES_ACTIVATED=true
   SHARED_MARKETING_PUBLISH_ACTIVATED=true
-  SHARED_MARKETING_STORAGE_ACTIVATED=true   # metadata register only until bucket YES
-
-Do not set on Production target.
-
-────────────────────────────────────────
-D) SYNTHETIC FIXTURES (separate YES — IDs reserved)
-────────────────────────────────────────
-IDs: lib/shared-marketing/e2e-matrix.ts STAGING_E2E_FIXTURE_IDS
-  tenantA=…a001 · tenantB=…b002 · seller=…s001 · suspended=…s099
-  packages k001/k002/k003 · payment/refund local fixtures
-
-YES Staging V9 create_synthetic_e2e_fixtures:
-  target=auedugihkduoaikfusqe
-  orgs=2 merchant · owner · active seller · suspended seller · growth partner · dual membership
-  seed=recruitment landing · commission rule · marketing package draft
-  production=NO · email=NO · stripe=NO
-
-Cleanup: DELETE only fixture IDs + owner_tenant_id in {a001,b002}
+  SHARED_MARKETING_STORAGE_ACTIVATED=true
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
 
 ────────────────────────────────────────
-OWNER REPLY TOKEN
+D) SYNTHETIC FIXTURES (SEEDED)
+────────────────────────────────────────
+See EXECUTE_RESULT inventory. Cleanup: exact fixture IDs + tenants a001/b002 only.
+
+────────────────────────────────────────
+OWNER REPLY TOKEN (CONSUMED)
 ────────────────────────────────────────
 YES Staging V9 execute operational completion:
   target=auedugihkduoaikfusqe
   allow=Y8,Y9,flags,fixtures
   production=NO
   hashes=dfd81754…,4ac9ba8d…
-  service_role=confirm_or_set_preview_branch_only
+  service_role=confirm_only
 
-EXECUTED=false · COMPLETE=false
+EXECUTED=true · COMPLETE=true
+Consolidated Production YES PACK: NOT_READY
+Sales Commission Center: NOT STARTED
+STOP.

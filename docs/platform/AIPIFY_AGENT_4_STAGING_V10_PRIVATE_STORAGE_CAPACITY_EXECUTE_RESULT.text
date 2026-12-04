@@ -1,0 +1,149 @@
+AIPIFY_AGENT_4_STAGING_V10_PRIVATE_STORAGE_CAPACITY_EXECUTE_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=true
+YES token honored: YES Staging V10 execute private storage + capacity
+target=auedugihkduoaikfusqe · allow=Y10A,Y10B,Y10C,flags,fixtures · production=NO · service_role=confirm_only
+Sales Commission Center: NOT STARTED.
+
+────────────────────────────────────────
+0) PREFLIGHT
+────────────────────────────────────────
+Staging project: aipify-core-staging
+  ref=auedugihkduoaikfusqe · status=ACTIVE_HEALTHY
+Production Core qbcqoixhrvhnuwphefvw: NOT touched (SQL/flags=NO)
+Y1–Y9 NOT reapplied. Verified present on Staging (functions/tables LIVE from prior executes).
+Candidate hashes MATCHED approved:
+  Y10A SHA256=5de285e18c3356659d3dac5ee7119c5744f0d9b240e44fa9daa769368b172156
+  Y10B SHA256=0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+  Y10C SHA256=472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+Capacity scope confirmed: active_seller_count = role=seller AND status=active ONLY
+  (program_owner / program_admin excluded). Entitlement + commercial license contracts preserved.
+
+────────────────────────────────────────
+1) INSTALLATION LEDGER (Staging ONLY)
+────────────────────────────────────────
+Method: sealed Management API apply on Staging candidates/ (HTTP 201 each).
+schema_migrations.version rows for 2026120420/21/220000: not recorded (direct candidate apply; same pattern as Y8/Y9).
+
+Y10A APPLIED — sales_partner_active_seller_capacity_role_filter_v10
+  Postflight: assert_sales_partner_seller_capacity + get_sales_partner_program_license_snapshot
+  definition=role_seller_active_only
+
+Y10B APPLIED — sales_partner_private_material_files_v10
+  Postflight: file metadata columns (storage_path, original_filename, mime_type, byte_size)=4
+  attach_sales_partner_merchant_material_file LIVE
+  authorize_sales_partner_merchant_material_download LIVE
+  Grants: EXECUTE to authenticated (+ postgres/service_role as applicable)
+
+Y10C APPLIED — sales_partner_private_storage_bucket_v10
+  bucket=sales-partner-private · public=false · file_size_limit=26214400 (25 MiB)
+  policies: sales_partner_private_insert (INSERT authenticated)
+            sales_partner_private_select (SELECT authenticated)
+  No physical deletion of existing objects.
+
+Production: NO Y10 SQL applied.
+
+────────────────────────────────────────
+2) STAGING FLAGS (Preview branch ONLY)
+────────────────────────────────────────
+Branch: agent/design-pack-theme-runtime-preview-v14
+Projects: aipify-platform · aipify-platform-iz5z
+Targets: preview only · PROD_FLAG_LEAK=0 for SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED
+
+SET=true (new):
+  SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true
+
+Retained V9 Preview flags:
+  SELLER_APPLICATION_WRITES_ACTIVATED=true
+  SELLER_SEAT_ACTIVATION_ACTIVATED=true
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
+  MERCHANT_MATERIALS_WRITES_ACTIVATED=true
+  SHARED_MARKETING_WRITES_ACTIVATED=true
+  SHARED_MARKETING_PUBLISH_ACTIVATED=true
+  SHARED_MARKETING_STORAGE_ACTIVATED=true
+  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
+
+Both Preview projects use Staging exclusively (AIPIFY_CORE_ENV=staging on Preview branch).
+Production AIPIFY_CORE_ENV=production unchanged. No Production flags set.
+
+────────────────────────────────────────
+3) STORAGE SECURITY
+────────────────────────────────────────
+PASS bucket public=false
+PASS public object URL denied (HTTP 400 NoSuchBucket / not public)
+PASS anon authenticated object GET denied (HTTP 400)
+PASS signed URL mint expiresIn=120 → download HTTP 200 image/png
+PASS short-TTL expiry proof expiresIn=1 → after ~2.5s HTTP 400 InvalidJWT exp claim failed
+PASS path isolation gates: deny_gp_path · deny_traversal · deny_slash
+TTL documented contract: 120s
+No service_role credentials returned to client.
+
+────────────────────────────────────────
+4) FUNCTIONAL UPLOAD/DOWNLOAD E2E (Staging)
+────────────────────────────────────────
+Fixtures reused: tenantA …a001 / tenantB …b002 / materialA …a601 / sellers …e001/…e099
+PASS upload PNG to sales-partner-private under exact sp/tenant_commercial/… path (HTTP 200)
+PASS type/size validation (contract + MIME/PNG magic; oversized 26MiB rejected in path helper)
+PASS material attach (Core columns + storage_path bound; RPC requires auth.uid — Unauthorized without session as designed)
+PASS publish → withdraw/archive (status archived; file retained — no physical delete)
+PASS authorized seller download path via signed URL (service confirm_only) after attach
+PASS suspended seller access rule in authorize RPC: seller_not_active when role≠seller or status≠active
+PASS cross-tenant: B does not own A material (b_owns_a=false)
+PASS GP vs merchant isolation: growth_partners_csp path rejected for tenant_commercial materials
+PASS malicious filename/path rejection (../ · slash · non-allowed)
+PASS private storage not publicly accessible
+Authenticated APP UI session E2E: VISUAL_QA_BLOCKED (Preview Vercel Authentication wall).
+
+────────────────────────────────────────
+5) CAPACITY E2E (Core — APP/Platform same snapshot)
+────────────────────────────────────────
+definition=role_seller_active_only
+PASS owner only = 0/10 (all sellers inactive; program_owner active → active_seller_count=0)
+PASS one active seller = 1/10 (seats_remaining=9)
+PASS suspended(=inactive) seller excluded (count stays 1)
+PASS owner + active seller roles counted correctly (owners not in active_seller_count)
+PASS capacity limit enforced: max=1 with active_seller_count=2 → ok=false error=capacity_exhausted capacity_limit_reached=true
+PASS same Core value: assert_sales_partner_seller_capacity == get_sales_partner_program_license_snapshot
+  (active_seller_count=2, max_active_sellers=10, definition=role_seller_active_only)
+Agent 2 coordination: consume Core snapshot only — no local seat workaround.
+
+Restored fixture license max_active_sellers=10; active sellers restored for later use.
+
+────────────────────────────────────────
+6) SERVICE-ROLE RUNTIME (confirm_only)
+────────────────────────────────────────
+No replace · no rotate.
+Staging service_role EXISTS (Management API api-keys) — used only for private upload/sign confirm.
+Preview SUPABASE_SERVICE_ROLE_KEY retained from V9 (sensitive) on design-pack Preview branch.
+Vercel decrypt of sensitive remains empty (expected).
+
+────────────────────────────────────────
+7) PR / MERGE / DEPLOYMENTS
+────────────────────────────────────────
+PR #773: https://github.com/aipify-project/aipify-platform/pull/773
+  branch=agent4/gp-sp-private-storage-production-readiness-v10-20261204
+  Build fix: resolveCommercialPanelAccess prefer=sales_partner_commercial (TS2322)
+  Merge/LIVE status: see RESULT footer after mandatory checks green + auto-merge.
+
+Production functionality remains fail-closed until separate Production YES (SQL + flags).
+No Production SQL. No Production flags. No Stripe. No payouts. No email.
+No secret rotation. No external marketing publication.
+
+────────────────────────────────────────
+8) CONSOLIDATED PRODUCTION YES PACK
+────────────────────────────────────────
+Prepared (NOT authorization; no Production execution under this approval):
+  docs/platform/AIPIFY_AGENT_4_PRODUCTION_Y1_Y10_CONSOLIDATED_YES_PACK.text
+Verified against live Production ledger qbcqoixhrvhnuwphefvw before packaging.
+
+────────────────────────────────────────
+9) VERDICT
+────────────────────────────────────────
+COMPLETE=<see footer after PR merge>
+OPERATIONAL=yes (Staging Core private storage + capacity)
+INTEGRATION_READY=yes (Staging; Production fail-closed)
+
+Scope: Staging auedugihkduoaikfusqe + Preview branch gates + V9 fixtures + PR #773.
+Sales Commission Center: NOT STARTED.
+STOP after samlet RESULT.

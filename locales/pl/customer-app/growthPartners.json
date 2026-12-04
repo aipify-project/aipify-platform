@@ -309,7 +309,22 @@
       "bannerWritesBlocked": "Przesyłanie i publikacja bannerów są zamknięte do aktywacji zapisów Core.",
       "bannerFormatReadyNote": "Gotowość formatu oznacza opublikowany i zweryfikowany rozmiar — nie zatwierdzenie reklam ani automatyczne publikowanie.",
       "bannerEmptyCampaigns": "Brak pakietów bannerów.",
-      "bannerProgramKind": "Program"
+      "bannerProgramKind": "Program",
+      "materialsPreview": "Podgląd",
+      "materialsDownload": "Pobierz",
+      "materialsPublish": "Opublikuj",
+      "materialsWithdraw": "Wycofaj",
+      "materialsStatusDraft": "Szkic",
+      "materialsStatusPublished": "Opublikowano",
+      "materialsStatusArchived": "Zarchiwizowano",
+      "materialsCategoryLabel": "Kategoria",
+      "materialsStoragePending": "Prywatne przechowywanie otworzy się po autoryzacji dla Twojej organizacji.",
+      "materialsCategoryProductImage": "Zdjęcie produktu",
+      "materialsCategoryCampaignImage": "Obraz kampanii",
+      "materialsCategorySalesMaterial": "Materiały sprzedażowe",
+      "materialsCategoryDocumentPdf": "Dokument PDF",
+      "materialsCategoryPresentation": "Prezentacja",
+      "materialsCategoryOther": "Inny dozwolony plik"
     },
     "salesHub": {
       "title": "Sprzedaż i prowizja",

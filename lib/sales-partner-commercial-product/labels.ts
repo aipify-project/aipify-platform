@@ -186,6 +186,21 @@ export type SalesPartnerCommercialLabels = {
   marketingMaterialsIsolated: string;
   marketingMaterialsUploadCta: string;
   marketingMaterialsUploadBlocked: string;
+  marketingMaterialsPreview: string;
+  marketingMaterialsDownload: string;
+  marketingMaterialsPublish: string;
+  marketingMaterialsWithdraw: string;
+  marketingMaterialsStatusDraft: string;
+  marketingMaterialsStatusPublished: string;
+  marketingMaterialsStatusArchived: string;
+  marketingMaterialsCategoryLabel: string;
+  marketingMaterialsStoragePending: string;
+  marketingMaterialsCategoryProductImage: string;
+  marketingMaterialsCategoryCampaignImage: string;
+  marketingMaterialsCategorySalesMaterial: string;
+  marketingMaterialsCategoryDocumentPdf: string;
+  marketingMaterialsCategoryPresentation: string;
+  marketingMaterialsCategoryOther: string;
   marketingLearningTitle: string;
   marketingLearningBody: string;
   marketingLearningEmpty: string;
@@ -647,6 +662,21 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingMaterialsIsolated: t(`${NS}.marketing.materialsIsolated`),
     marketingMaterialsUploadCta: t(`${NS}.marketing.materialsUploadCta`),
     marketingMaterialsUploadBlocked: t(`${NS}.marketing.materialsUploadBlocked`),
+    marketingMaterialsPreview: t(`${NS}.marketing.materialsPreview`),
+    marketingMaterialsDownload: t(`${NS}.marketing.materialsDownload`),
+    marketingMaterialsPublish: t(`${NS}.marketing.materialsPublish`),
+    marketingMaterialsWithdraw: t(`${NS}.marketing.materialsWithdraw`),
+    marketingMaterialsStatusDraft: t(`${NS}.marketing.materialsStatusDraft`),
+    marketingMaterialsStatusPublished: t(`${NS}.marketing.materialsStatusPublished`),
+    marketingMaterialsStatusArchived: t(`${NS}.marketing.materialsStatusArchived`),
+    marketingMaterialsCategoryLabel: t(`${NS}.marketing.materialsCategoryLabel`),
+    marketingMaterialsStoragePending: t(`${NS}.marketing.materialsStoragePending`),
+    marketingMaterialsCategoryProductImage: t(`${NS}.marketing.materialsCategoryProductImage`),
+    marketingMaterialsCategoryCampaignImage: t(`${NS}.marketing.materialsCategoryCampaignImage`),
+    marketingMaterialsCategorySalesMaterial: t(`${NS}.marketing.materialsCategorySalesMaterial`),
+    marketingMaterialsCategoryDocumentPdf: t(`${NS}.marketing.materialsCategoryDocumentPdf`),
+    marketingMaterialsCategoryPresentation: t(`${NS}.marketing.materialsCategoryPresentation`),
+    marketingMaterialsCategoryOther: t(`${NS}.marketing.materialsCategoryOther`),
     marketingLearningTitle: t(`${NS}.marketing.learningTitle`),
     marketingLearningBody: t(`${NS}.marketing.learningBody`),
     marketingLearningEmpty: t(`${NS}.marketing.learningEmpty`),

@@ -1,0 +1,102 @@
+AIPIFY_AGENT_4_PRIVATE_STORAGE_AND_PRODUCTION_READINESS_V10_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | COMPLETE=true
+Continues Staging V9. Y1–Y9 not reinstalled. Sales Commission Center: NOT STARTED.
+No SQL apply · no bucket create · no secret change · no Production flags in this turn.
+
+────────────────────────────────────────
+1) STORAGE CODE (fail-closed until YES)
+────────────────────────────────────────
+Contracts:
+  lib/shared-marketing/private-storage-contract.ts
+  lib/shared-marketing/private-storage-path.ts
+  APP signed URL API: app/api/app/sales-partner/materials/storage/route.ts
+  Materials library UI: SalesPartnerMaterialsLibraryPanel (1560px hub)
+  Registry exposes privateStorageActivated + categories
+  Reuses marketing-materials validation patterns (MIME/magic/TTL/no public)
+
+Supports: product_image · campaign_image · sales_material · document_pdf · presentation · other_allowed
+
+Security contracts:
+  private bucket sales-partner-private · TTL 120s · path traversal rejected
+  tenant + program_kind isolation · suspended sellers denied
+  Growth Partners CSP ≠ tenant_commercial paths
+  no service_role to client · no public raw paths
+
+Agent 3: existing presence/publication adapters remain emit-only; email transport OFF.
+
+────────────────────────────────────────
+2) CAPACITY (Agent 2 alignment)
+────────────────────────────────────────
+Authoritative definition documented + APP helper:
+  active seller = role seller AND status active
+  program_owner / program_admin do NOT consume seats
+SQL candidate Y10A replaces Core count filters (both Staging+Production currently count all active memberships).
+APP membership summary already seller-role based; prefer it until Y10A applied.
+
+────────────────────────────────────────
+3) STAGING YES PACK
+────────────────────────────────────────
+docs/platform/AIPIFY_AGENT_4_PRIVATE_STORAGE_PRODUCTION_READINESS_V10_YES_PACK.text
+  Y10A SHA256=5de285e18c3356659d3dac5ee7119c5744f0d9b240e44fa9daa769368b172156
+  Y10B SHA256=0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+  Y10C SHA256=472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+  Flag: SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true (Preview only)
+  Fixtures: reuse V9 …a001/…b002 actors
+
+────────────────────────────────────────
+4) PRODUCTION READINESS LEDGER (read-only probe 2026-12-04)
+────────────────────────────────────────
+Staging auedugihkduoaikfusqe:
+  Y2–Y9 tables/RPCs PRESENT · capacity_fn PRESENT (pre-V10 owner-inclusive count)
+  bucket marketing-materials private PRESENT · sales-partner-private ABSENT
+
+Production qbcqoixhrvhnuwphefvw:
+  Y2–Y9 ABSENT (landings/rules/links/materials/packages/channels=false; y3/y8/y9=false)
+  capacity_fn + snapshot_fn PRESENT (same owner-inclusive count bug)
+  bucket marketing-materials private PRESENT · sales-partner-private ABSENT
+
+Recommended Production install order (separate YES — not this pack):
+  1) Y1 dual-membership / foundation deps
+  2) Y2 merchant operational core tables
+  3) Y3–Y6 writers/publish as Staging sealed
+  4) Y7 shared marketing schema
+  5) Y8 merchant operational writers
+  6) Y9 shared marketing publish RPCs
+  7) Y10A capacity role filter
+  8) Y10B material file metadata RPCs
+  9) Y10C private storage bucket
+  10) Production flags only after postflight + owner YES
+Do not assume Production schema matches Staging.
+
+Consolidated Production YES PACK: NOT_READY (requires Y1–Y9 + storage promote pack).
+
+────────────────────────────────────────
+5) SERVICE-ROLE RUNTIME
+────────────────────────────────────────
+Preview branch env row EXISTS (sensitive, V16 YES comment). No rotate.
+Authenticated diagnostic still Preview-auth gated (HTTP 302) — confirm_only.
+
+────────────────────────────────────────
+6) PR / TESTS / DEPLOY
+────────────────────────────────────────
+PR #773: https://github.com/aipify-project/aipify-platform/pull/773
+Branch: agent4/gp-sp-private-storage-production-readiness-v10-20261204
+SHA: 5585116da
+Tests:
+  private-storage-path.test.ts PASS
+  private-storage.contract.test.ts PASS
+  active-seller-capacity.test.ts PASS
+  agent3-communication-coordination.contract.test.ts PASS
+Ordinary merge → LIVE when checks green (code fail-closed without Staging YES).
+
+────────────────────────────────────────
+7) VERDICT
+────────────────────────────────────────
+COMPLETE=true
+OPERATIONAL=no
+INTEGRATION_READY=no
+
+Reason: V10 storage/capacity CODE + YES PACK + Production ledger ready;
+operational private storage awaits owner YES apply (Y10A–C + flag + fixtures).
+Sales Commission Center: NOT STARTED.
+STOP.

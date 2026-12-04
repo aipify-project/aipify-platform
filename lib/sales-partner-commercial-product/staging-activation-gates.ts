@@ -1,5 +1,5 @@
 /**
- * Staging-only merchant writer gate helpers (Agent 4 V6/V9).
+ * Staging-only merchant writer gate helpers (Agent 4 V6/V9/V10).
  * Compile-time defaults remain false. After owner YES, Staging may set
  * AIPIFY_STAGING_MERCHANT_GATES=1 plus the named env flag = "true".
  * Production / Vercel production is always forced false — never silent enable.
@@ -15,7 +15,8 @@ export type MerchantStagingGateName =
   | "MERCHANT_MATERIALS_WRITES_ACTIVATED"
   | "SHARED_MARKETING_WRITES_ACTIVATED"
   | "SHARED_MARKETING_PUBLISH_ACTIVATED"
-  | "SHARED_MARKETING_STORAGE_ACTIVATED";
+  | "SHARED_MARKETING_STORAGE_ACTIVATED"
+  | "SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED";
 
 export const MERCHANT_STAGING_GATE_META: Record<
   MerchantStagingGateName,
@@ -79,6 +80,12 @@ export const MERCHANT_STAGING_GATE_META: Record<
     file: "lib/shared-marketing/channel-formats.ts",
     envKey: "SHARED_MARKETING_STORAGE_ACTIVATED",
     yesToken: "YES_V9_STAGING_SHARED_MARKETING_STORAGE_FLAG",
+    compileTimeDefault: false,
+  },
+  SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED: {
+    file: "lib/shared-marketing/private-storage-contract.ts",
+    envKey: "SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED",
+    yesToken: "YES_V10_STAGING_SALES_PARTNER_PRIVATE_STORAGE_FLAG",
     compileTimeDefault: false,
   },
 };

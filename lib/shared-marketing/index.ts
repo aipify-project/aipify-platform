@@ -17,6 +17,21 @@ export {
   type SharedMarketingPublishEvent,
 } from "./channel-formats";
 export {
+  SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED,
+  SALES_PARTNER_PRIVATE_STORAGE,
+  SALES_PARTNER_PRIVATE_MATERIAL_CATEGORIES,
+  SALES_PARTNER_PRIVATE_STORAGE_SQL_CANDIDATES,
+  isSalesPartnerPrivateStorageWriteAllowed,
+  type SalesPartnerPrivateMaterialCategory,
+} from "./private-storage-contract";
+export {
+  buildSalesPartnerPrivateObjectPath,
+  assertSalesPartnerPrivateUploadBytes,
+  sellerMayAccessPrivateMaterial,
+  sanitizeSalesPartnerPrivateFilename,
+  SALES_PARTNER_PRIVATE_OBJECT_PATH_PATTERN,
+} from "./private-storage-path";
+export {
   planSharedMarketingPublicationNotifications,
   resolveSellerNoticeLocale,
   type PublicationNotice,

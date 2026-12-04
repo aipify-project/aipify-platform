@@ -1,9 +1,9 @@
 /**
  * Tenant-commercial membership summary — seller seats vs program owners.
  *
- * Core license snapshot `active_seller_count` counts every active membership
- * (including program_owner). Capacity for inviting sellers must present
- * role=seller (+ invited) distinctly so owners are not shown as sellers.
+ * Authoritative seat definition (V10 / Agent 2): active seller =
+ * role='seller' AND status='active'. Program owners/admins never consume seats.
+ * Prefer this membership count over legacy snapshot totals until V10 SQL is applied.
  *
  * Service-role read only AFTER organizationId is resolved from authenticated APP context.
  */
@@ -58,27 +58,14 @@ export async function readTenantCommercialMembershipSummary(input: {
 
     if (error || !Array.isArray(rows)) return null;
 
-    let activeSellerCount = 0;
-    let activeOwnerAdminCount = 0;
-    let pendingInvitationCount = 0;
-
-    for (const row of rows) {
-      const role = typeof row.role === "string" ? row.role : "";
-      const status = typeof row.status === "string" ? row.status : "";
-      if (status === "invited") {
-        pendingInvitationCount += 1;
-        continue;
-      }
-      if (status !== "active") continue;
-      if (role === "seller") activeSellerCount += 1;
-      else if (role === "program_owner" || role === "program_admin") activeOwnerAdminCount += 1;
-    }
+    const { countActiveSellersFromMemberships } = await import("./active-seller-capacity");
+    const counted = countActiveSellersFromMemberships(rows);
 
     return {
       programId,
-      activeSellerCount,
-      activeOwnerAdminCount,
-      pendingInvitationCount,
+      activeSellerCount: counted.activeSellerCount,
+      activeOwnerAdminCount: counted.activeOwnerAdminCount,
+      pendingInvitationCount: counted.pendingInvitationCount,
       snapshotActiveMembershipCount:
         typeof input.snapshotActiveMembershipCount === "number"
           ? input.snapshotActiveMembershipCount
