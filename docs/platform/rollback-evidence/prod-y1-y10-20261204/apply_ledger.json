@@ -1,0 +1,56 @@
+[
+  {
+    "id": "Y1",
+    "path": "supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql",
+    "sha256": "1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y2",
+    "path": "supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql",
+    "sha256": "430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y3",
+    "path": "supabase/migrations/candidates/20261130200000_sales_partner_merchant_writer_rpcs_v1.sql",
+    "sha256": "a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y7",
+    "path": "supabase/migrations/candidates/20261130210000_shared_marketing_channels_core_v1.sql",
+    "sha256": "edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y8",
+    "path": "supabase/migrations/candidates/20261204180000_sales_partner_merchant_operational_writers_v1.sql",
+    "sha256": "dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y9",
+    "path": "supabase/migrations/candidates/20261204190000_shared_marketing_publish_storage_rpcs_v1.sql",
+    "sha256": "4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y10A",
+    "path": "supabase/migrations/candidates/20261204200000_sales_partner_active_seller_capacity_role_filter_v10.sql",
+    "sha256": "5de285e18c3356659d3dac5ee7119c5744f0d9b240e44fa9daa769368b172156",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y10B",
+    "path": "supabase/migrations/candidates/20261204210000_sales_partner_private_material_files_v10.sql",
+    "sha256": "0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e",
+    "status": "APPLIED"
+  },
+  {
+    "id": "Y10C",
+    "path": "supabase/migrations/candidates/20261204220000_sales_partner_private_storage_bucket_v10.sql",
+    "sha256": "472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f",
+    "status": "APPLIED"
+  }
+]
