@@ -4,10 +4,17 @@ Agent 2 | 2026-12-04 | helpers=0 | COMPLETE=false
 ────────────────────────────────────────
 STATUS
 ────────────────────────────────────────
-CODE_LIVE: pending this PR
+CODE_LIVE: YES (#762 / 9751ece6064fd839d251b3bd90cef9292267d567)
 VISUAL_QA: BLOCKED (authenticated browser not available this session)
 AUTH_UI_E2E / purchase E2E: BLOCKED (no Stripe / Production writes)
 COMPLETE: false
+
+RELEASE:
+PR: https://github.com/aipify-project/aipify-platform/pull/762
+Merge: 9751ece6064fd839d251b3bd90cef9292267d567
+HEAD before merge: 3d4ab366a29f6a61cfc0daba1739873beee846b5
+Preview READY: aipify-platform dpl_DNZdgXQCiTdFELFa3FEhdP16U6Mj · aipify-platform-iz5z dpl_FaJhiDNN6ZcRxZgFfVetjcEAhvCP
+Production SUCCESS (GitHub deployments 8290914191 / 8290926835) on merge SHA
 
 ────────────────────────────────────────
 ALREADY DELIVERED BY CODEX (#761 / aa85afe2a)
