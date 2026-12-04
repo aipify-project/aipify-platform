@@ -2,7 +2,7 @@
 AIPIFY_STRIPE_LIVE_WEBHOOK_INCIDENT_P0_YES_PACK
 Agent 1 | 2026-12-04 | AFTER P0 INVESTIGATION + COMPAT CODE
 PR: https://github.com/aipify-project/aipify-platform/pull/763
-Commit: a1436304314dcf4efd4b789fad2ca3039c479a1d
+Commit: 305f200dc2546a7e040934da8eae9466a5d3b41e
 SINGLE AGENT. No secrets in this pack. purchaseCtaAllowed unchanged.
 
 ========================================================================

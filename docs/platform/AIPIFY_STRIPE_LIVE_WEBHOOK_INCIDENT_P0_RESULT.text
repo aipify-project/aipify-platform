@@ -8,7 +8,7 @@ Priority P0 | SINGLE AGENT | No Stripe live event forge · No destination delete
 Repo: aipify-project/aipify-platform
 Isolated branch: agent/stripe-live-webhook-incident-p0-20261204
 Base: origin/main @ aa85afe2a0e21c198e2fa2528ca5bed288640f67
-Tip: a1436304314dcf4efd4b789fad2ca3039c479a1d
+Tip: 305f200dc2546a7e040934da8eae9466a5d3b41e
 PR: https://github.com/aipify-project/aipify-platform/pull/763
 Worktree: .worktrees/stripe-live-webhook-incident-p0-20261204
 Prior V17 company-save work left untouched on separate branch/worktree.
@@ -115,7 +115,7 @@ Avvik (prepare):
 ========================================================================
 4) FIX + TEST (ordinary code — no financial write)
 ========================================================================
-CODE on PR #763 (a14363043):
+CODE on PR #763 (305f200dc):
   + app/api/payments/stripe/webhook/route.ts
       re-export POST from canonical /api/webhooks/stripe (same idempotent handler)
   + lib/app-commerce/saas-stripe-webhook.ts
