@@ -64,6 +64,7 @@ export async function POST(request: NextRequest) {
       p_locale: locale,
       p_product_refs: productRefs.length > 0 ? productRefs : null,
       p_panel_refs: panelRefs.length > 0 ? panelRefs : null,
+      p_requested_workspace: access.workspace,
     });
     if (error) {
       return NextResponse.json({ ok: false, error: error.message }, { status: 400 });

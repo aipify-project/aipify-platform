@@ -107,4 +107,7 @@ Dropped insecure V1 signatures (if present):
 - Owner-delivered master video files / captions
 - UI rebuild (explicitly out of scope for this correction)
 
-STATUS: AWAITING OWNER STAGING YES — not executed. No SQL apply in this delivery.
+STATUS: **NOT APPROVED for apply** — superseded by V3 final
+`docs/platform/AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_FINAL_STAGING_YES_PACK.text`
+(V3 SHA256 `55d800b2aa5db6323edb00d19eea59a259f558b8876faf1f18070548002062bd`).
+Do not apply this V2 pack.

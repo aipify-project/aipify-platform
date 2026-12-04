@@ -12,7 +12,9 @@ import { createClient } from "@/lib/supabase/server";
 const ALLOWED_ACTIONS = new Set([
   "create_draft",
   "update_draft",
+  "update_targeting",
   "set_preview",
+  "approve_public",
   "publish_internal",
   "publish_public",
   "archive",
@@ -82,20 +84,13 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    if (body.action === "publish_public" && body.public_publish_approved !== true) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: "public_approval_required",
-          message: "Public publish requires separate explicit approval.",
-        },
-        { status: 400 },
-      );
-    }
+    // V3: public approval is a separate approve_public action on the row.
+    // Never treat caller-supplied public_publish_approved as approval evidence.
+    const { public_publish_approved: _ignoredPublicApproval, ...safeBody } = body;
 
     const { data, error } = await supabase.rpc("record_kompis_knowledge_video_action", {
       p_payload: {
-        ...body,
+        ...safeBody,
         audiences,
       },
     });

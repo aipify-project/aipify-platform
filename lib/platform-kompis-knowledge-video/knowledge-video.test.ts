@@ -151,7 +151,7 @@ assert.equal(recommendations[0]?.canonicalOpen.kind, "youtube");
 const sql = readFileSync(
   join(
     process.cwd(),
-    "docs/platform/sql-candidates/20261204220000_kompis_knowledge_video_admin_v2_security.sql",
+    "docs/platform/sql-candidates/20261204223000_kompis_knowledge_video_admin_v3_final.sql",
   ),
   "utf8",
 );
@@ -163,6 +163,9 @@ assert.match(sql, /empty_audiences/);
 assert.match(sql, /public_approval_required/);
 assert.match(sql, /_kompis_knowledge_video_resolve_caller/);
 assert.match(sql, /merchant_excluded/);
+assert.match(sql, /approve_public/);
+assert.match(sql, /_kompis_knowledge_video_locale_format_ok/);
+assert.doesNotMatch(sql, /array\['en', 'no', 'sv', 'da', 'pl', 'uk', 'es'\]/);
 assert.doesNotMatch(sql, /create or replace function public\.list_kompis_knowledge_videos_authorized\(\s*p_workspace/i);
 assert.doesNotMatch(sql, /values\s*\(\s*'Install/i);
 assert.doesNotMatch(sql, /unonight/i);

@@ -70,11 +70,12 @@ export async function GET(request: NextRequest) {
       .map((part) => part.trim())
       .filter(Boolean);
 
-    // V2 SQL derives workspace/audience server-side — do not pass p_workspace.
+    // V3 SQL derives audience/org from Core memberships; requested workspace is advisory only.
     const { data, error } = await supabase.rpc("list_kompis_knowledge_videos_authorized", {
       p_locale: locale,
       p_product_refs: productRefs.length > 0 ? productRefs : null,
       p_panel_refs: panelRefs.length > 0 ? panelRefs : null,
+      p_requested_workspace: access.workspace,
     });
     if (error) {
       const message = error.message ?? "";
