@@ -1,0 +1,44 @@
+# AIPIFY_STRIPE_LIVE_WEBHOOK_INCIDENT_P0_MERGE_RESULT
+Agent 1 | 2026-12-04 | Consolidated after PR #763
+
+PR status: MERGED
+PR: https://github.com/aipify-project/aipify-platform/pull/763
+Merge SHA: c146a9c9dfadd4755719aac5f66e447470426bcf
+Merged at: 2026-12-04T15:51:38Z
+
+Production deployment: READY (both Vercel Production targets success on merge SHA)
+  Vercel – aipify-platform: success · https://vercel.com/unonight-platform-s-projects/aipify-platform/8k3b7ufAQbRGtWMfLPqysSf9UZEC
+  Vercel – aipify-platform-iz5z: success · https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/8kn2gxRENUu3RhvCN5QnaJ5VcvqZ
+
+Webhook compatibility status:
+  CODE_LIVE on Production APP/apex projects via merge SHA
+  Compat route: app/api/payments/stripe/webhook → re-export POST of /api/webhooks/stripe
+  Canonical handler: raw body request.text(); authorizeStripeWebhook before any Core mutate
+  Shared SP idempotency: p_payment_ref = Stripe eventId
+  app.aipify.ai/api/webhooks/stripe: PASS signature gate (unsigned POST → 401 Webhook signature required)
+  app.aipify.ai/api/payments/stripe/webhook: LIVE probe unsigned POST → 401 {"error":"Webhook signature required"}
+  aipify.tech/api/payments/stripe/webhook: STILL orphan deploy (dpl_5B6S…) — NOT serving merge SHA until domain remap YES
+    current probe: unsigned POST → 400 invalid_signature (old handler)
+
+Test results:
+  stripe-webhook-gate.test.ts: ok (sig fail-closed + compat re-export assert)
+  stripe-webhook-health.test.ts: ok (legacy_tech degraded)
+  webhook-event-mapping.test.ts: ok
+  SOURCE_CONTRACT: PASS (raw body, sig before mutate, SP payment_ref)
+
+Remaining blockers:
+  1) aipify.tech hostname still not on current Production APP deployment → Stripe we_1Tqj8z… 503 backlog uncleared
+  2) Stripe Dashboard delivery log / unique evt_ inventory not agent-readable this run
+  3) No live event resend / destination disable executed (YES required)
+  4) Native delivery proof on we_1UhE4d… still owner-pending
+
+Required owner approvals (unchanged YES pack):
+  YES_STRIPE_LIVE_WEBHOOK_AIPIFY_TECH_DOMAIN_REMAP_TO_APP_PRODUCTION
+  YES_STRIPE_LIVE_WEBHOOK_DESTINATION_WE_1TQJ8Z_DISABLE_AFTER_CANONICAL_GREEN
+  YES_STRIPE_LIVE_EVENT_RESEND_BACKLOG_WE_1TQJ8Z_TO_CANONICAL
+  YES_VERCEL_STRIPE_RUN_TOKEN_NEEDS_ATTENTION_AUDIT
+
+COMPLETE=false
+Reason: ordinary code merged+deployed, but Stripe LIVE deliveries to we_1Tqj8z… / aipify.tech are not yet healed or reconciled.
+
+END.
