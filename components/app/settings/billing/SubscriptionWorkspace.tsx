@@ -34,6 +34,7 @@ import {
   type SubscriptionTabId,
 } from "@/lib/commercial-packages/subscription-tabs";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
+import type { EnterpriseInvoicingLabels } from "@/lib/enterprise-invoicing";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import type { AipifyStatusKind } from "@/lib/design/status-system";
@@ -71,21 +72,7 @@ type SubscriptionWorkspaceProps = {
   /** @deprecated Tilleggsmoduler removed — kept optional for call-site compatibility. */
   modulesLabels?: unknown;
   licenseLabels: React.ComponentProps<typeof TrustLicenseCenterPanel>["labels"];
-  invoiceLabels: {
-    title: string;
-    subtitle: string;
-    loading: string;
-    customerWorkspace: {
-      loadError: string;
-      retry: string;
-      historyEmptyBody: string;
-      issuedLabel: string;
-      amountLabel: string;
-      statusLabel: string;
-      showDetails: string;
-    };
-    actions: { downloadPdf: string };
-  };
+  invoiceLabels: EnterpriseInvoicingLabels;
   existingWebsiteHostnames?: string[];
   paymentAddress?: SubscriptionPaymentAddress | null;
 };
