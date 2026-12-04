@@ -1,0 +1,24 @@
+AIPIFY_SALES_PARTNER_DASHBOARD_V1 — Agent 2 RELEASE RESULT
+Date: 2026-12-04
+
+PR: https://github.com/aipify-project/aipify-platform/pull/779
+Feature commit: 624726329bad0a682b91e94311b65e641b8f156f
+Merge / main SHA: 016af908465b459c1c7645da8701cd927cf4b744
+Action: locale conflicts resolved (tabs + helpContact); fast-forward push to origin/main
+
+Deployment status:
+- origin/main contains SPD dashboard code at 016af9084
+- Production alias READY not verified in this agent host (gh GraphQL forbidden; Vercel CLI probe not confirmed)
+- Expect Vercel Production auto-deploy from main; owner should confirm aipify-platform / aipify-platform-iz5z alias on 016af9084
+
+Remaining functional blockers (not reworked here):
+- Aktivitet: Core event timeline contract from Agent 4 not wired (honest empty + deep links only)
+- Resultater: Core sales/commission KPI + chart contract from Agent 4 not wired (no LIVE demodata)
+- Authenticated visual QA still required for COMPLETE=true
+- PR UI close via gh may still show open until GitHub reflects main inclusion / manual close
+
+COMPLETE=false
+CODE_ON_MAIN=true
+CODE_LIVE=unverified_in_agent_host
+
+STOP.
