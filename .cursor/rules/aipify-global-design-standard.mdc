@@ -1,0 +1,45 @@
+---
+description: Permanent Aipify Global Design Standard — consolidates approved design contracts for all future UI work
+alwaysApply: true
+---
+
+# Aipify Global Design Standard (permanent)
+
+Owner decision 2026-12-04. Applies to all future work automatically.
+
+## Authority (reuse — do not invent parallel standards)
+
+1. [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](../../ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md)  
+2. [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](../../AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md)  
+3. [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](../../docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md)  
+4. Related always-on rules: `light-enterprise-design-standard.mdc` · `aipify-global-design-system.mdc` · `enterprise-design-communication-standard.mdc` · `page-redesign-localization-gate.mdc` · `enterprise-polish.mdc`
+
+Implementation via shared components and formatters — not one-off local styling.
+
+## Mandatory requirements
+
+1. **APP content width** — `AppLayoutClasses` / `APP_CONTENT_MAX_WIDTH_PX = 1560` (`lib/design/app-layout.ts`). No competing narrower APP shells.
+2. **Global icon pack** — `lib/design/icons/` + `AipifyIcon` / inventory in `docs/design/COMPONENT_INVENTORY_V1.md`.
+3. **Consistent chrome** — menus, tabs, buttons, and colors from Light Enterprise tokens (`AipifyDesignColors`, `--aipify-*`, Companion Purple `#7C3AED`).
+4. **Active choice frames** — green outline for selected choices (`border-emerald-500` / approved selection pattern).
+5. **Active sidebar** — solid Companion Purple for the active side-nav item (`AipifyNavClasses`).
+6. **Status** — icon + localized text via `AipifyStatusBadge` / `getAipifyStatusPresentation()`. Never color alone.
+7. **No dash placeholders for counts** — counts show as `0`, not `—` / `-` / blank when the value is a verified zero.
+8. **Money zeros** — verified economic zero shows as `0,00` (locale) with correct currency via shared money formatters (e.g. `formatAppMoney`). Do not invent money zeros for unknown/unavailable sources.
+9. **Percents** — two decimal places via shared percent formatters.
+10. **Unverified sources** — mark clearly (unavailable / not verified / loading). Never fake success or silent empty.
+11. **Shared components** — cards, KPI, tables, charts, empty states from inventory / design-system components. Check inventory before creating new patterns.
+12. **Dynamic language register** — i18n for all user-facing strings; core locales `en` `no` `sv` `da` `pl` `uk` (+ active).
+13. **Responsive layout** — usable on desktop and mobile; no desktop-only assumptions for APP primary flows.
+14. **No local competing design standards** — no page-local palettes, ad-hoc widths, or parallel status systems.
+
+## Process
+
+- **Do not** start a broad redesign of existing panels.
+- Fix deviations when those panels are already being touched.
+- Design compliance is part of ordinary acceptance before a task is COMPLETE.
+- Visual QA: never claim visual pass from typecheck/build alone (`VISUAL_QA_BLOCKED` if session unavailable).
+
+## Cost Control V2
+
+Cost Control V2 remains in force (`cursor-cost-control-v2.mdc`). No subagents, no Max Mode, no unnecessary redesign audits.

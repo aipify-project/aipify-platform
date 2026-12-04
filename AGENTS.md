@@ -22,6 +22,20 @@ Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-c
 
 ---
 
+## Aipify Global Design Standard (mandatory)
+
+Owner decision 2026-12-04. Permanent. Consolidates approved design contracts — does not replace Light Enterprise or Enterprise Design & Communication; binds them for implementation.
+
+Cursor rule (alwaysApply): [.cursor/rules/aipify-global-design-standard.mdc](./.cursor/rules/aipify-global-design-standard.mdc)
+
+Canonical docs: [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](./docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](./AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](./ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md)
+
+**Must:** APP layout 1560px (`AppLayoutClasses`) · global icon pack · consistent menus/tabs/buttons/colors · green frames for active choices · purple active sidebar · status = icon + text · counts as `0` (no dash placeholders) · money zeros as `0,00` + currency · percents with two decimals · mark unverified data sources · shared card/KPI/table/chart/empty components · dynamic i18n · responsive layout · no competing local design standards.
+
+Implement through reusable components and shared formatters. No broad redesign of existing panels — correct deviations when those panels are already in scope. Design control is part of ordinary acceptance before COMPLETE. Cost Control V2 still applies.
+
+---
+
 ## APP localization release gate
 
 Follow [APP localization release policy](./docs/AIPIFY_APP_I18N_RELEASE_BASELINE.md) for new and redesigned APP surfaces. Before release, verify fresh origin/main, run the APP baseline gate, validate the complete affected scope, and record the strict global result.
