@@ -378,6 +378,47 @@ export type SalesPartnerCommercialLabels = {
   overviewSetupCommission: string;
   overviewSetupStore: string;
   overviewSetupMaterials: string;
+  tabOverview: string;
+  tabSetup: string;
+  tabRecruitment: string;
+  tabActivity: string;
+  tabResults: string;
+  capacityUsedLabel: string;
+  activePlanLabel: string;
+  loadAreaFailed: string;
+  setupStatusComplete: string;
+  setupStatusNotStarted: string;
+  setupStatusUnknown: string;
+  setupProgressOf: string;
+  setupProgressLead: string;
+  setupBodyRecruitment: string;
+  setupBodyCommission: string;
+  setupBodyStore: string;
+  setupBodyMaterials: string;
+  setupBodyInvite: string;
+  setupCtaRecruitment: string;
+  setupCtaCommission: string;
+  setupCtaStore: string;
+  setupCtaMaterials: string;
+  setupCtaInvite: string;
+  upgradeTitle: string;
+  upgradeCta: string;
+  upgradeOptionalBadge: string;
+  upgradePlanChip: string;
+  upgradeSeatsUsed: string;
+  upgradeCapacityOk: string;
+  upgradeCapacityNear: string;
+  upgradeCapacityFull: string;
+  upgradeCapacityUnavailable: string;
+  activityTitle: string;
+  activityEmpty: string;
+  activityOpenSellers: string;
+  activityOpenMessages: string;
+  activityOpenSales: string;
+  resultsTitle: string;
+  resultsOpenSales: string;
+  resultsOpenMarketing: string;
+  resultsNoDemoChart: string;
 };
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
@@ -845,6 +886,47 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     overviewSetupCommission: t(`${NS}.overview.setupCommission`),
     overviewSetupStore: t(`${NS}.overview.setupStore`),
     overviewSetupMaterials: t(`${NS}.overview.setupMaterials`),
+    tabOverview: t(`${NS}.tabs.overview`),
+    tabSetup: t(`${NS}.tabs.setup`),
+    tabRecruitment: t(`${NS}.tabs.recruitment`),
+    tabActivity: t(`${NS}.tabs.activity`),
+    tabResults: t(`${NS}.tabs.results`),
+    capacityUsedLabel: t(`${NS}.overview.capacityUsedLabel`),
+    activePlanLabel: t(`${NS}.overview.activePlanLabel`),
+    loadAreaFailed: t(`${NS}.overview.loadAreaFailed`),
+    setupStatusComplete: t(`${NS}.overview.setupStatusComplete`),
+    setupStatusNotStarted: t(`${NS}.overview.setupStatusNotStarted`),
+    setupStatusUnknown: t(`${NS}.overview.setupStatusUnknown`),
+    setupProgressOf: t(`${NS}.overview.setupProgressOf`),
+    setupProgressLead: t(`${NS}.overview.setupProgressLead`),
+    setupBodyRecruitment: t(`${NS}.overview.setupBodyRecruitment`),
+    setupBodyCommission: t(`${NS}.overview.setupBodyCommission`),
+    setupBodyStore: t(`${NS}.overview.setupBodyStore`),
+    setupBodyMaterials: t(`${NS}.overview.setupBodyMaterials`),
+    setupBodyInvite: t(`${NS}.overview.setupBodyInvite`),
+    setupCtaRecruitment: t(`${NS}.overview.setupCtaRecruitment`),
+    setupCtaCommission: t(`${NS}.overview.setupCtaCommission`),
+    setupCtaStore: t(`${NS}.overview.setupCtaStore`),
+    setupCtaMaterials: t(`${NS}.overview.setupCtaMaterials`),
+    setupCtaInvite: t(`${NS}.overview.setupCtaInvite`),
+    upgradeTitle: t(`${NS}.overview.upgradeTitle`),
+    upgradeCta: t(`${NS}.overview.upgradeCta`),
+    upgradeOptionalBadge: t(`${NS}.overview.upgradeOptionalBadge`),
+    upgradePlanChip: t(`${NS}.overview.upgradePlanChip`),
+    upgradeSeatsUsed: t(`${NS}.overview.upgradeSeatsUsed`),
+    upgradeCapacityOk: t(`${NS}.overview.upgradeCapacityOk`),
+    upgradeCapacityNear: t(`${NS}.overview.upgradeCapacityNear`),
+    upgradeCapacityFull: t(`${NS}.overview.upgradeCapacityFull`),
+    upgradeCapacityUnavailable: t(`${NS}.overview.upgradeCapacityUnavailable`),
+    activityTitle: t(`${NS}.overview.activityTitle`),
+    activityEmpty: t(`${NS}.overview.activityEmpty`),
+    activityOpenSellers: t(`${NS}.overview.activityOpenSellers`),
+    activityOpenMessages: t(`${NS}.overview.activityOpenMessages`),
+    activityOpenSales: t(`${NS}.overview.activityOpenSales`),
+    resultsTitle: t(`${NS}.overview.resultsTitle`),
+    resultsOpenSales: t(`${NS}.overview.resultsOpenSales`),
+    resultsOpenMarketing: t(`${NS}.overview.resultsOpenMarketing`),
+    resultsNoDemoChart: t(`${NS}.overview.resultsNoDemoChart`),
   };
 }
 

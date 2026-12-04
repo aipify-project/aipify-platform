@@ -695,8 +695,8 @@
       "createCta": "Opret produkt"
     },
     "ops": {
-      "dashboardTitle": "Sales Partner-arbejdsområde",
-      "dashboardSubtitle": "Virksomhedens sælgerprogram — branding, produkter, sælgere, links, provision, materialer og beskeder efter licensbekræftelse.",
+      "dashboardTitle": "Sales Partner",
+      "dashboardSubtitle": "Administrer dit sælgerteam, følg salget, og byg programmet videre.",
       "planLabel": "Plan",
       "capacityLabel": "Kapacitet",
       "awaitingFulfillment": "Adgang åbnes automatisk, når Core bekræfter Sales Partner-licensen. Ingen manuel licensoprettelse kræves.",
@@ -933,10 +933,46 @@
       "recruitmentLinkTitle": "Offentlig rekrutteringsside"
     },
     "overview": {
-      "setupRecruitment": "Konfigurer rekrutteringsside",
-      "setupCommission": "Angiv provisionsregler",
+      "setupRecruitment": "Rekrutteringsside",
+      "setupCommission": "Provisionsregler",
       "setupStore": "Tilslut butik",
-      "setupMaterials": "Offentliggør materialer"
+      "setupMaterials": "Publicér materiale",
+      "capacityUsedLabel": "Kapacitet brugt",
+      "activePlanLabel": "Aktiv plan: {plan}",
+      "loadAreaFailed": "Vi kunne ikke hente {area}. Prøv igen.",
+      "setupStatusComplete": "Fuldført",
+      "setupStatusNotStarted": "Ikke startet",
+      "setupStatusUnknown": "Status ukendt",
+      "setupProgressOf": "{done} af {total} nødvendige trin",
+      "setupProgressLead": "Nødvendig opsætning for sælgerprogrammet",
+      "setupBodyRecruitment": "Opret en offentlig side, hvor nye sælgere kan søge.",
+      "setupBodyCommission": "Bestem, hvad sælgere tjener på kvalificerede salg.",
+      "setupBodyStore": "Tilslut en butik eller betalingskilde for at registrere salg.",
+      "setupBodyMaterials": "Giv sælgere bannere og salgstekster.",
+      "setupBodyInvite": "Inviter eller godkend nye sælgere.",
+      "setupCtaRecruitment": "Rediger side",
+      "setupCtaCommission": "Angiv provisionsregler",
+      "setupCtaStore": "Tilslut",
+      "setupCtaMaterials": "Åbn markedsføring",
+      "setupCtaInvite": "Administrer sælgere",
+      "upgradeTitle": "Opgrader plan",
+      "upgradeCta": "Se planer og opgrader",
+      "upgradeOptionalBadge": "Valgfrit",
+      "upgradePlanChip": "{plan} · {seats} sælgerpladser",
+      "upgradeSeatsUsed": "{used} af {max} pladser brugt",
+      "upgradeCapacityOk": "Du har {n} ledige pladser.",
+      "upgradeCapacityNear": "Du nærmer dig kapacitetsgrænsen.",
+      "upgradeCapacityFull": "Alle sælgerpladser er i brug. Opgrader for at invitere flere.",
+      "upgradeCapacityUnavailable": "Kapacitet er midlertidigt utilgængelig.",
+      "activityTitle": "Aktivitet",
+      "activityEmpty": "Ingen aktivitet endnu. Nye begivenheder vises her, når ansøgninger, invitationer og salg er bekræftet i Core.",
+      "activityOpenSellers": "Åbn sælgere",
+      "activityOpenMessages": "Åbn beskeder",
+      "activityOpenSales": "Åbn salg",
+      "resultsTitle": "Resultater",
+      "resultsOpenSales": "Åbn salg og provision",
+      "resultsOpenMarketing": "Åbn markedsføring",
+      "resultsNoDemoChart": "Diagrammer vises, når bekræftede merchantsalg findes for den valgte periode — eksempelserier vises aldrig som live resultater."
     },
     "cancel": "Annuller",
     "productCommission": {
@@ -1026,6 +1062,13 @@
       "fixedExceedsOrder": "Fast provision kan ikke overstige eksempelordren netto.",
       "percentInvalid": "Procent skal være mellem 0 og 100.",
       "empty": "Angiv provisionsværdier for at se eksemplet."
+    },
+    "tabs": {
+      "overview": "Oversigt",
+      "setup": "Opsætning",
+      "recruitment": "Rekruttering",
+      "activity": "Aktivitet",
+      "results": "Resultater"
     }
   }
 }

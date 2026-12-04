@@ -1,0 +1,127 @@
+AIPIFY_SALES_PARTNER_DASHBOARD_V1 — Agent 2 RESULT
+Date: 2026-12-04 | Owner: Aipify Group AS | Agent: 2
+Work file: /Users/veltrix/Downloads/App Panel Jobber/AIPIFY_SALES_PARTNER_DASHBOARD_V1-Agent2.text
+Repo: aipify-project/aipify-platform
+Branch: agent/app-sales-partner-dashboard-v1-20261204
+Worktree: /Users/veltrix/Development/aipify-app-sales-partner-dashboard-v1-20261204
+Base HEAD at start: 2db6984ce (origin/main)
+
+================================================================
+STATUS
+================================================================
+CODE shipped for APP Sales Partner Oversikt dashboard upgrade on existing Core readers.
+COMPLETE = NO (authenticated visual QA NOT_RUN; Activity timeline / Results chart Core contracts thin → honest empty + links; Agent 4 Y10A Production capacity alignment reused via sellers API, not reimplemented).
+CODE_LIVE = pending green CI / merge / deploy.
+NO SQL · NO Stripe · NO Production writes · NO parallel capacity math · NO new communication engine.
+Subscription & License Center #768 and Product Store left untouched.
+
+================================================================
+WHAT SHIPPED
+================================================================
+1. URL-driven interior tabs on /app/sales-partner (?tab=):
+   Oversikt · Oppsett · Rekruttering · Aktivitet · Resultater
+   Green outline active (#16A34A), icon + text, horizontal mobile scroll.
+2. Four KPI cards (Overview + Setup): active sellers · capacity used (n/max + bar) · available · pending invitations
+   Source: GET /api/app/sales-partner/sellers (Agent 4 seller-role counts + max_active_sellers).
+   Unknown/unavailable shows "—" with retry — never invented zeros.
+3. Setup progress always denominator 5 (REQUIRED_SETUP_STEP_COUNT). Upgrade excluded.
+   Status = icon + text (no purple status dots).
+4. Upgrade as 6th card (bottom-right on desktop 3×2) → catalogHref sales_partner pricing.
+5. Recruitment cards retained; SetupStatusSync reads recruitment + materials for honest checklist.
+6. Activity / Results: honest empty + deep links to sellers/messages/sales/marketing (no demo chart in LIVE).
+7. i18n: en/no/sv/da/pl/uk/es growthPartners.salesPartnerCommercial tabs + overview keys.
+8. App width 1560 via AppLayoutClasses; Product of Aipify footer retained.
+
+================================================================
+FILE MAP
+================================================================
+app/app/sales-partner/page.tsx — Suspense + initialTab from searchParams
+components/.../SalesPartnerCommercialDashboard.tsx — tabbed shell + KPIs
+components/.../SalesPartnerDashboardTabNav.tsx — green outline tab nav
+components/.../SalesPartnerSetupChecklist.tsx — 5 required + Upgrade card
+components/.../SalesPartnerSetupStatusSync.tsx — Core-backed checklist sync
+components/.../SalesPartnerRecruitmentOverviewCard.tsx — materials/invite props
+lib/.../dashboard-tabs.ts (+test) — tab parse / href / constants
+lib/.../setup-progress.ts (+test) — progress always /5
+lib/.../labels.ts — new dashboard strings
+locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+
+================================================================
+CORE SOURCES (read-only reuse)
+================================================================
+- /api/app/sales-partner/sellers — active/invited counts, max_active_sellers (seller role)
+- /api/app/sales-partner/recruitment — published landing for checklist
+- /api/app/sales-partner/materials — verified empty vs has materials
+- buildSeatCapacityDisplay — remaining seats (no hardcoded Starter=10)
+- catalogHref({ product: "sales_partner", tab: "pricing" }) — Agent 1 catalog
+- Messages surface links only — Agent 3 shared communication engine (no parallel)
+
+================================================================
+DESIGN MATRIX D01–D15
+================================================================
+D01 PASS AppLayout / 1560
+D02 PASS APP tokens
+D03 PASS card radius/border/shadow/gap
+D04 PASS colors; status icon+text; no dots
+D05 PASS title/subtitle/KPI hierarchy
+D06 PASS Lucide icons in icon wells
+D07 PASS compact CTAs
+D08 PASS 4 KPI / 2 recruitment / 3×2 setup+upgrade
+D09 PASS loading / empty / unavailable+retry
+D10 PASS no demodata in LIVE
+D11 PARTIAL Results chart deferred — no LIVE demo series; link to sales hub
+D12 PASS compact overview + tab split
+D13 PASS locales en/no/sv/da/pl/uk/es
+D14 PASS Product of Aipify
+D15 VISUAL_QA_BLOCKED — no authenticated browser session
+
+================================================================
+TEST MATRIX T01–T27 (abbrev)
+================================================================
+T01 PASS isolated worktree/branch from origin/main
+T02 PASS shell/1560 retained
+T03 PASS tabs + URL parse/aliases + Suspense
+T04 PASS KPI from sellers API; unavailable ≠ 0
+T05–T07 LOGIC PASS via capacity-display + sellers contract; Production seller-count Y10A not mutated here
+T08 PASS Upgrade 6th card
+T09 PASS catalog pricing href (no hardcoded plans)
+T10–T12 NOT_RUN checkout/payment (Agent 1); no Stripe in this job
+T13 PASS setup progress /5; Upgrade excluded; unknown not complete
+T14 PASS retry / loading / empty activity
+T15 PASS recruitment cards + Core status
+T16 DOCUMENTED seller login path note (existing)
+T17 PARTIAL Activity honest empty until Core timeline
+T18 PARTIAL Results honest empty; no demo chart LIVE
+T19 PASS no fictional KPIs
+T20 N/A ranking deferred with Results
+T21 PASS no Growth Partner leakage added
+T22 PASS locale keys present all active locales
+T23 VISUAL_QA_BLOCKED
+T24 PASS no email send; notification templates not activated
+T25 PASS no rewrite of sellers/sales/marketing/messages/settings hubs
+T26 PARTIAL tsc --noEmit PASS; unit inline + dedicated tests present; full CI on PR
+T27 pending merge/deploy READY
+
+================================================================
+KNOWN BLOCKERS / HANDOFF
+================================================================
+- Agent 4: Y10A Core seller-capacity if Production still counts owners — APP already filters sellers API role=seller.
+- Agent 4: Activity event timeline + Results KPI/chart Core readers when available — wire into Activity/Results tabs without parallel engines.
+- Agent 3: capacity near/full notification templates remain contract-only (no send).
+- Authenticated visual QA required before COMPLETE=true.
+
+================================================================
+YES PACK
+================================================================
+NONE — no SQL, Stripe, secrets, or protected Production writes in this job.
+
+================================================================
+RELEASE
+================================================================
+PR: (filled after create)
+Merge SHA: pending
+Deploy / aliases: pending CI green
+COMPLETE=false
+CODE_LIVE=pending
+
+END OF RESULT.

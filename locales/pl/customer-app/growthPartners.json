@@ -191,8 +191,8 @@
       "createCta": "Utwórz produkt"
     },
     "ops": {
-      "dashboardTitle": "Obszar Sales Partner",
-      "dashboardSubtitle": "Program sprzedawców firmy — branding, produkty, sprzedawcy, linki, prowizje, materiały i wiadomości po potwierdzeniu licencji.",
+      "dashboardTitle": "Sales Partner",
+      "dashboardSubtitle": "Zarządzaj zespołem sprzedawców, śledź sprzedaż i rozwijaj program.",
       "planLabel": "Plan",
       "capacityLabel": "Pojemność",
       "awaitingFulfillment": "Dostęp otwiera się automatycznie, gdy Core potwierdzi licencję Sales Partner. Nie jest wymagane ręczne tworzenie licencji.",
@@ -429,10 +429,46 @@
       "recruitmentLinkTitle": "Publiczna strona rekrutacji"
     },
     "overview": {
-      "setupRecruitment": "Skonfiguruj stronę rekrutacji",
-      "setupCommission": "Ustaw zasady prowizji",
+      "setupRecruitment": "Strona rekrutacyjna",
+      "setupCommission": "Zasady prowizji",
       "setupStore": "Połącz sklep",
-      "setupMaterials": "Opublikuj materiały"
+      "setupMaterials": "Opublikuj materiały",
+      "capacityUsedLabel": "Wykorzystana pojemność",
+      "activePlanLabel": "Aktywny plan: {plan}",
+      "loadAreaFailed": "Nie udało się pobrać {area}. Spróbuj ponownie.",
+      "setupStatusComplete": "Ukończono",
+      "setupStatusNotStarted": "Nie rozpoczęto",
+      "setupStatusUnknown": "Status nieznany",
+      "setupProgressOf": "{done} z {total} wymaganych kroków",
+      "setupProgressLead": "Wymagana konfiguracja programu sprzedawców",
+      "setupBodyRecruitment": "Utwórz publiczną stronę, na której nowi sprzedawcy mogą składać wnioski.",
+      "setupBodyCommission": "Określ, ile sprzedawcy zarabiają na kwalifikowanej sprzedaży.",
+      "setupBodyStore": "Połącz sklep lub źródło płatności, aby rejestrować sprzedaż.",
+      "setupBodyMaterials": "Udostępnij sprzedawcom banery i teksty sprzedażowe.",
+      "setupBodyInvite": "Zaproś lub zatwierdź nowych sprzedawców.",
+      "setupCtaRecruitment": "Edytuj stronę",
+      "setupCtaCommission": "Ustaw zasady prowizji",
+      "setupCtaStore": "Połącz",
+      "setupCtaMaterials": "Otwórz marketing",
+      "setupCtaInvite": "Zarządzaj sprzedawcami",
+      "upgradeTitle": "Ulepsz plan",
+      "upgradeCta": "Zobacz plany i ulepsz",
+      "upgradeOptionalBadge": "Opcjonalne",
+      "upgradePlanChip": "{plan} · {seats} miejsc sprzedawców",
+      "upgradeSeatsUsed": "{used} z {max} miejsc użytych",
+      "upgradeCapacityOk": "Masz {n} wolnych miejsc.",
+      "upgradeCapacityNear": "Zbliżasz się do limitu pojemności.",
+      "upgradeCapacityFull": "Wszystkie miejsca sprzedawców są zajęte. Ulepsz, aby zaprosić więcej.",
+      "upgradeCapacityUnavailable": "Pojemność jest tymczasowo niedostępna.",
+      "activityTitle": "Aktywność",
+      "activityEmpty": "Brak aktywności. Nowe zdarzenia pojawią się tutaj, gdy wnioski, zaproszenia i sprzedaż zostaną potwierdzone w Core.",
+      "activityOpenSellers": "Otwórz sprzedawców",
+      "activityOpenMessages": "Otwórz wiadomości",
+      "activityOpenSales": "Otwórz sprzedaż",
+      "resultsTitle": "Wyniki",
+      "resultsOpenSales": "Otwórz sprzedaż i prowizję",
+      "resultsOpenMarketing": "Otwórz marketing",
+      "resultsNoDemoChart": "Wykresy pojawiają się, gdy istnieje potwierdzona sprzedaż merchant dla wybranego okresu — serie przykładowe nigdy nie są pokazywane jako wyniki na żywo."
     },
     "cancel": "Anuluj",
     "productCommission": {
@@ -522,6 +558,13 @@
       "fixedExceedsOrder": "Stała prowizja nie może przekraczać przykładowego zamówienia netto.",
       "percentInvalid": "Procent musi być między 0 a 100.",
       "empty": "Podaj wartości prowizji, aby zobaczyć przykład."
+    },
+    "tabs": {
+      "overview": "Przegląd",
+      "setup": "Konfiguracja",
+      "recruitment": "Rekrutacja",
+      "activity": "Aktywność",
+      "results": "Wyniki"
     }
   }
 }

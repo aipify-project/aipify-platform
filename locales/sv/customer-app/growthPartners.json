@@ -695,8 +695,8 @@
       "createCta": "Skapa produkt"
     },
     "ops": {
-      "dashboardTitle": "Sales Partner-arbetsyta",
-      "dashboardSubtitle": "Företagets säljarprogram — varumärke, produkter, säljare, länkar, provision, material och meddelanden efter licensbekräftelse.",
+      "dashboardTitle": "Sales Partner",
+      "dashboardSubtitle": "Hantera ditt säljarteam, följ försäljningen och bygg programmet vidare.",
       "planLabel": "Plan",
       "capacityLabel": "Kapacitet",
       "awaitingFulfillment": "Åtkomst öppnas automatiskt när Core bekräftar Sales Partner-licensen. Ingen manuell licensskapande krävs.",
@@ -933,10 +933,46 @@
       "recruitmentLinkTitle": "Offentlig rekryteringssida"
     },
     "overview": {
-      "setupRecruitment": "Konfigurera rekryteringssida",
-      "setupCommission": "Ange provisionsregler",
+      "setupRecruitment": "Rekryteringssida",
+      "setupCommission": "Provisionsregler",
       "setupStore": "Anslut butik",
-      "setupMaterials": "Publicera material"
+      "setupMaterials": "Publicera material",
+      "capacityUsedLabel": "Kapacitet använd",
+      "activePlanLabel": "Aktiv plan: {plan}",
+      "loadAreaFailed": "Vi kunde inte hämta {area}. Försök igen.",
+      "setupStatusComplete": "Slutförd",
+      "setupStatusNotStarted": "Ej påbörjad",
+      "setupStatusUnknown": "Status okänd",
+      "setupProgressOf": "{done} av {total} obligatoriska steg",
+      "setupProgressLead": "Obligatorisk installation för säljarprogrammet",
+      "setupBodyRecruitment": "Skapa en offentlig sida där nya säljare kan ansöka.",
+      "setupBodyCommission": "Bestäm vad säljare tjänar på kvalificerad försäljning.",
+      "setupBodyStore": "Anslut en butik eller betalningskälla för att registrera försäljning.",
+      "setupBodyMaterials": "Ge säljare banners och säljtexter.",
+      "setupBodyInvite": "Bjud in eller godkänn nya säljare.",
+      "setupCtaRecruitment": "Redigera sida",
+      "setupCtaCommission": "Ange provisionsregler",
+      "setupCtaStore": "Anslut",
+      "setupCtaMaterials": "Öppna marknadsföring",
+      "setupCtaInvite": "Hantera säljare",
+      "upgradeTitle": "Uppgradera plan",
+      "upgradeCta": "Se planer och uppgradera",
+      "upgradeOptionalBadge": "Valfritt",
+      "upgradePlanChip": "{plan} · {seats} säljarplatser",
+      "upgradeSeatsUsed": "{used} av {max} platser använda",
+      "upgradeCapacityOk": "Du har {n} lediga platser.",
+      "upgradeCapacityNear": "Du närmar dig kapacitetsgränsen.",
+      "upgradeCapacityFull": "Alla säljarplatser används. Uppgradera för att bjuda in fler.",
+      "upgradeCapacityUnavailable": "Kapacitet är tillfälligt otillgänglig.",
+      "activityTitle": "Aktivitet",
+      "activityEmpty": "Ingen aktivitet ännu. Nya händelser visas här när ansökningar, inbjudningar och försäljning bekräftats i Core.",
+      "activityOpenSellers": "Öppna säljare",
+      "activityOpenMessages": "Öppna meddelanden",
+      "activityOpenSales": "Öppna försäljning",
+      "resultsTitle": "Resultat",
+      "resultsOpenSales": "Öppna försäljning och provision",
+      "resultsOpenMarketing": "Öppna marknadsföring",
+      "resultsNoDemoChart": "Diagram visas när bekräftad merchantförsäljning finns för vald period — exempelserier visas aldrig som live resultat."
     },
     "cancel": "Avbryt",
     "productCommission": {
@@ -1026,6 +1062,13 @@
       "fixedExceedsOrder": "Fast provision kan inte överstiga exempelordern netto.",
       "percentInvalid": "Procent måste vara mellan 0 och 100.",
       "empty": "Ange provisionsvärden för att se exemplet."
+    },
+    "tabs": {
+      "overview": "Översikt",
+      "setup": "Inställning",
+      "recruitment": "Rekrytering",
+      "activity": "Aktivitet",
+      "results": "Resultat"
     }
   }
 }

@@ -694,8 +694,8 @@
       "createCta": "Create product"
     },
     "ops": {
-      "dashboardTitle": "Sales Partner workspace",
-      "dashboardSubtitle": "Your company seller program — recruit sellers, track sales and commission, and share marketing for your own website.",
+      "dashboardTitle": "Sales Partner",
+      "dashboardSubtitle": "Manage your seller team, follow sales, and keep building the program.",
       "planLabel": "Plan",
       "capacityLabel": "Capacity",
       "awaitingFulfillment": "Access opens automatically when your Sales Partner license is confirmed. No manual license setup is required.",
@@ -952,10 +952,46 @@
       "recruitmentLinkTitle": "Public recruitment page"
     },
     "overview": {
-      "setupRecruitment": "Set up recruitment page",
-      "setupCommission": "Set commission rules",
+      "setupRecruitment": "Recruitment page",
+      "setupCommission": "Commission rules",
       "setupStore": "Connect store",
-      "setupMaterials": "Publish materials"
+      "setupMaterials": "Publish materials",
+      "capacityUsedLabel": "Capacity used",
+      "activePlanLabel": "Active plan: {plan}",
+      "loadAreaFailed": "We could not load {area}. Try again.",
+      "setupStatusComplete": "Complete",
+      "setupStatusNotStarted": "Not started",
+      "setupStatusUnknown": "Status unknown",
+      "setupProgressOf": "{done} of {total} required steps",
+      "setupProgressLead": "Required setup for your seller program",
+      "setupBodyRecruitment": "Create a public page where new sellers can apply.",
+      "setupBodyCommission": "Decide what sellers earn on qualifying sales.",
+      "setupBodyStore": "Connect a store or payment source to record sales.",
+      "setupBodyMaterials": "Give sellers banners and sales copy.",
+      "setupBodyInvite": "Invite or approve new sellers.",
+      "setupCtaRecruitment": "Edit page",
+      "setupCtaCommission": "Set commission rules",
+      "setupCtaStore": "Connect",
+      "setupCtaMaterials": "Open marketing",
+      "setupCtaInvite": "Manage sellers",
+      "upgradeTitle": "Upgrade plan",
+      "upgradeCta": "View plans and upgrade",
+      "upgradeOptionalBadge": "Optional",
+      "upgradePlanChip": "{plan} · {seats} seller seats",
+      "upgradeSeatsUsed": "{used} of {max} seats used",
+      "upgradeCapacityOk": "You have {n} available seats.",
+      "upgradeCapacityNear": "You are approaching the seller capacity limit.",
+      "upgradeCapacityFull": "All seller seats are in use. Upgrade to invite more.",
+      "upgradeCapacityUnavailable": "Capacity is temporarily unavailable.",
+      "activityTitle": "Activity",
+      "activityEmpty": "No activity yet. New events appear here when applications, invitations, and sales are confirmed in Core.",
+      "activityOpenSellers": "Open sellers",
+      "activityOpenMessages": "Open messages",
+      "activityOpenSales": "Open sales",
+      "resultsTitle": "Results",
+      "resultsOpenSales": "Open sales and commission",
+      "resultsOpenMarketing": "Open marketing",
+      "resultsNoDemoChart": "Charts appear when confirmed merchant sales exist for the selected period — example series are never shown as live results."
     },
     "cancel": "Cancel",
     "productCommission": {
@@ -1025,6 +1061,13 @@
       "fixedExceedsOrder": "Fixed commission cannot exceed the sample order net.",
       "percentInvalid": "Percentage must be between 0 and 100.",
       "empty": "Enter commission values to see the example."
+    },
+    "tabs": {
+      "overview": "Overview",
+      "setup": "Setup",
+      "recruitment": "Recruitment",
+      "activity": "Activity",
+      "results": "Results"
     }
   }
 }

@@ -191,8 +191,8 @@
       "createCta": "Створити продукт"
     },
     "ops": {
-      "dashboardTitle": "Робоча область Sales Partner",
-      "dashboardSubtitle": "Програма продавців компанії — брендинг, продукти, продавці, посилання, комісії, матеріали та повідомлення після підтвердження ліцензії.",
+      "dashboardTitle": "Sales Partner",
+      "dashboardSubtitle": "Керуйте командою продавців, відстежуйте продажі та розвивайте програму.",
       "planLabel": "План",
       "capacityLabel": "Місткість",
       "awaitingFulfillment": "Доступ відкривається автоматично, коли Core підтвердить ліцензію Sales Partner. Ручне створення ліцензії не потрібне.",
@@ -429,10 +429,46 @@
       "recruitmentLinkTitle": "Публічна сторінка рекрутингу"
     },
     "overview": {
-      "setupRecruitment": "Налаштувати сторінку рекрутингу",
-      "setupCommission": "Встановити правила комісії",
+      "setupRecruitment": "Сторінка рекрутингу",
+      "setupCommission": "Правила комісії",
       "setupStore": "Підключити магазин",
-      "setupMaterials": "Опублікувати матеріали"
+      "setupMaterials": "Опублікувати матеріали",
+      "capacityUsedLabel": "Використана місткість",
+      "activePlanLabel": "Активний план: {plan}",
+      "loadAreaFailed": "Не вдалося завантажити {area}. Спробуйте ще раз.",
+      "setupStatusComplete": "Завершено",
+      "setupStatusNotStarted": "Не розпочато",
+      "setupStatusUnknown": "Статус невідомий",
+      "setupProgressOf": "{done} з {total} обов’язкових кроків",
+      "setupProgressLead": "Обов’язкове налаштування програми продавців",
+      "setupBodyRecruitment": "Створіть публічну сторінку, де нові продавці можуть подати заявку.",
+      "setupBodyCommission": "Визначте, що продавці заробляють на кваліфікованих продажах.",
+      "setupBodyStore": "Підключіть магазин або джерело платежів для реєстрації продажів.",
+      "setupBodyMaterials": "Надайте продавцям банери та продажові тексти.",
+      "setupBodyInvite": "Запросіть або схваліть нових продавців.",
+      "setupCtaRecruitment": "Редагувати сторінку",
+      "setupCtaCommission": "Встановити правила комісії",
+      "setupCtaStore": "Підключити",
+      "setupCtaMaterials": "Відкрити маркетинг",
+      "setupCtaInvite": "Керувати продавцями",
+      "upgradeTitle": "Оновити план",
+      "upgradeCta": "Переглянути плани та оновити",
+      "upgradeOptionalBadge": "Необов’язково",
+      "upgradePlanChip": "{plan} · {seats} місць продавців",
+      "upgradeSeatsUsed": "{used} з {max} місць використано",
+      "upgradeCapacityOk": "У вас є {n} вільних місць.",
+      "upgradeCapacityNear": "Ви наближаєтеся до ліміту місткості.",
+      "upgradeCapacityFull": "Усі місця продавців зайняті. Оновіть план, щоб запросити більше.",
+      "upgradeCapacityUnavailable": "Місткість тимчасово недоступна.",
+      "activityTitle": "Активність",
+      "activityEmpty": "Поки немає активності. Нові події з’являться тут, коли заявки, запрошення та продажі підтверджено в Core.",
+      "activityOpenSellers": "Відкрити продавців",
+      "activityOpenMessages": "Відкрити повідомлення",
+      "activityOpenSales": "Відкрити продажі",
+      "resultsTitle": "Результати",
+      "resultsOpenSales": "Відкрити продажі та комісію",
+      "resultsOpenMarketing": "Відкрити маркетинг",
+      "resultsNoDemoChart": "Діаграми з’являються, коли є підтверджені продажі merchant за обраний період — прикладові серії ніколи не показуються як живі результати."
     },
     "cancel": "Скасувати",
     "productCommission": {
@@ -522,6 +558,13 @@
       "fixedExceedsOrder": "Фіксована комісія не може перевищувати приклад замовлення нетто.",
       "percentInvalid": "Відсоток має бути від 0 до 100.",
       "empty": "Введіть значення комісії, щоб побачити приклад."
+    },
+    "tabs": {
+      "overview": "Огляд",
+      "setup": "Налаштування",
+      "recruitment": "Рекрутинг",
+      "activity": "Активність",
+      "results": "Результати"
     }
   }
 }

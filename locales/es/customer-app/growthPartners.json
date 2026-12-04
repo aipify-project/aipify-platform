@@ -178,8 +178,8 @@
       "createCta": "Crear producto"
     },
     "ops": {
-      "dashboardTitle": "Espacio Sales Partner",
-      "dashboardSubtitle": "Programa de vendedores de la empresa: marca, productos, vendedores, enlaces, comisiones, materiales y mensajes tras confirmar la licencia.",
+      "dashboardTitle": "Sales Partner",
+      "dashboardSubtitle": "Gestiona tu equipo de vendedores, sigue las ventas y sigue construyendo el programa.",
       "planLabel": "Plan",
       "capacityLabel": "Capacidad",
       "awaitingFulfillment": "El acceso se abre automáticamente cuando Core confirma la licencia de Sales Partner. No se requiere crear la licencia manualmente.",
@@ -416,10 +416,46 @@
       "recruitmentLinkTitle": "Página pública de reclutamiento"
     },
     "overview": {
-      "setupRecruitment": "Configurar página de captación",
-      "setupCommission": "Definir reglas de comisión",
+      "setupRecruitment": "Página de reclutamiento",
+      "setupCommission": "Reglas de comisión",
       "setupStore": "Conectar tienda",
-      "setupMaterials": "Publicar materiales"
+      "setupMaterials": "Publicar materiales",
+      "capacityUsedLabel": "Capacidad usada",
+      "activePlanLabel": "Plan activo: {plan}",
+      "loadAreaFailed": "No pudimos cargar {area}. Inténtalo de nuevo.",
+      "setupStatusComplete": "Completado",
+      "setupStatusNotStarted": "No iniciado",
+      "setupStatusUnknown": "Estado desconocido",
+      "setupProgressOf": "{done} de {total} pasos obligatorios",
+      "setupProgressLead": "Configuración obligatoria del programa de vendedores",
+      "setupBodyRecruitment": "Crea una página pública donde nuevos vendedores puedan solicitar.",
+      "setupBodyCommission": "Decide lo que ganan los vendedores en ventas cualificadas.",
+      "setupBodyStore": "Conecta una tienda o fuente de pago para registrar ventas.",
+      "setupBodyMaterials": "Proporciona a los vendedores banners y textos de venta.",
+      "setupBodyInvite": "Invita o aprueba nuevos vendedores.",
+      "setupCtaRecruitment": "Editar página",
+      "setupCtaCommission": "Definir reglas de comisión",
+      "setupCtaStore": "Conectar",
+      "setupCtaMaterials": "Abrir marketing",
+      "setupCtaInvite": "Gestionar vendedores",
+      "upgradeTitle": "Mejorar plan",
+      "upgradeCta": "Ver planes y mejorar",
+      "upgradeOptionalBadge": "Opcional",
+      "upgradePlanChip": "{plan} · {seats} plazas de vendedor",
+      "upgradeSeatsUsed": "{used} de {max} plazas usadas",
+      "upgradeCapacityOk": "Tienes {n} plazas disponibles.",
+      "upgradeCapacityNear": "Te estás acercando al límite de capacidad.",
+      "upgradeCapacityFull": "Todas las plazas de vendedor están en uso. Mejora para invitar a más.",
+      "upgradeCapacityUnavailable": "La capacidad no está disponible temporalmente.",
+      "activityTitle": "Actividad",
+      "activityEmpty": "Aún no hay actividad. Los nuevos eventos aparecen aquí cuando se confirman solicitudes, invitaciones y ventas en Core.",
+      "activityOpenSellers": "Abrir vendedores",
+      "activityOpenMessages": "Abrir mensajes",
+      "activityOpenSales": "Abrir ventas",
+      "resultsTitle": "Resultados",
+      "resultsOpenSales": "Abrir ventas y comisión",
+      "resultsOpenMarketing": "Abrir marketing",
+      "resultsNoDemoChart": "Los gráficos aparecen cuando existen ventas de comercio confirmadas para el período seleccionado; las series de ejemplo nunca se muestran como resultados en vivo."
     },
     "cancel": "Cancelar",
     "productCommission": {
@@ -501,6 +537,13 @@
       "fixedExceedsOrder": "La comisión fija no puede superar el pedido de ejemplo neto.",
       "percentInvalid": "El porcentaje debe estar entre 0 y 100.",
       "empty": "Introduce valores de comisión para ver el ejemplo."
+    },
+    "tabs": {
+      "overview": "Resumen",
+      "setup": "Configuración",
+      "recruitment": "Reclutamiento",
+      "activity": "Actividad",
+      "results": "Resultados"
     }
   }
 }

@@ -21,7 +21,14 @@ import {
 export const SALES_PARTNER_SELLER_SIGN_IN_PATH =
   `/login?next=${encodeURIComponent(SALES_PARTNER_COMMERCIAL_SURFACE_BASE)}` as const;
 
-type Props = { labels: SalesPartnerCommercialLabels };
+type Props = {
+  labels: SalesPartnerCommercialLabels;
+  /** When false, only the recruitment + seller login cards are shown. */
+  showSetupChecklist?: boolean;
+  onChecklistChange?: (items: SetupChecklistItemState[]) => void;
+  /** Core-verified invite activity: true when active or pending invitations > 0; false when verified zero; null unknown. */
+  inviteComplete?: boolean | null;
+};
 
 function absoluteFromPath(path: string): string {
   if (path.startsWith("http")) return path;
@@ -63,9 +70,15 @@ function IconTextButton({
   );
 }
 
-export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
+export function SalesPartnerRecruitmentOverviewCard({
+  labels,
+  showSetupChecklist = true,
+  onChecklistChange,
+  inviteComplete = null,
+}: Props) {
   const [landing, setLanding] = useState<RecruitmentLandingDraft | null>(null);
   const [landingKnown, setLandingKnown] = useState(false);
+  const [materialsComplete, setMaterialsComplete] = useState<boolean | null>(null);
   const [copyNotice, setCopyNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -88,6 +101,33 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
           setLanding(null);
           setLandingKnown(false);
         }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/app/sales-partner/materials", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          found?: boolean;
+          materials?: unknown[];
+        } | null;
+        if (cancelled) return;
+        if (!res.ok || !data?.found) {
+          setMaterialsComplete(null);
+          return;
+        }
+        setMaterialsComplete(Array.isArray(data.materials) && data.materials.length > 0);
+      } catch {
+        if (!cancelled) setMaterialsComplete(null);
       }
     })();
     return () => {
@@ -134,11 +174,17 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
       id: "recruitment",
       complete: landingKnown ? isPublished : null,
     },
+    // Commission/store stay unknown until Core readers prove completion (no invented checks).
     { id: "commission", complete: null },
     { id: "store", complete: null },
-    { id: "materials", complete: null },
-    { id: "invite", complete: null },
+    { id: "materials", complete: materialsComplete },
+    { id: "invite", complete: inviteComplete },
   ];
+
+  useEffect(() => {
+    onChecklistChange?.(checklist);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [landingKnown, isPublished, materialsComplete, inviteComplete, onChecklistChange]);
 
   return (
     <div className="space-y-4">
@@ -227,7 +273,9 @@ export function SalesPartnerRecruitmentOverviewCard({ labels }: Props) {
         </section>
       </div>
 
-      <SalesPartnerSetupChecklist labels={labels} items={checklist} />
+      {showSetupChecklist ? (
+        <SalesPartnerSetupChecklist labels={labels} items={checklist} />
+      ) : null}
 
       {copyNotice ? (
         <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
