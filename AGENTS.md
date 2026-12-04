@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Permanent Cursor Cost Control V2 (mandatory)
 
-Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-cost-control-v2.mdc)
+Replaces prior cost instructions.
 
 ```
 ON_DEMAND_USAGE_ALLOWED=true
@@ -16,7 +16,11 @@ BACKGROUND_AGENTS_ALLOWED=false
 MAX_MODE_ALLOWED=false
 ```
 
-Ultra quota is exhausted. On-Demand is approved for ordinary development. Prefer AUTO and the most cost-effective models. Do not manually select Grok Build or escalate to expensive models without owner approval. No subagents, Explore Agents, or Background Agents. Reuse prior RESULT/tests; avoid whole-codebase reads, repeated audits, and unnecessary Vercel rechecks. Keep mandatory security and quality gates.
+Ultra quota is exhausted. On-Demand is approved for ordinary development. Prefer AUTO and the most cost-effective models. Do not manually select Grok Build or escalate to expensive models without owner approval. No subagents, Explore Agents, Background Agents, or Max Mode. Reuse prior RESULT/tests; avoid whole-codebase reads, repeated audits, and unnecessary Vercel rechecks. Keep mandatory security and quality gates.
+
+Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-cost-control-v2.mdc)
+
+---
 
 ## APP localization release gate
 
