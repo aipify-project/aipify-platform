@@ -15,6 +15,7 @@ Paid API calls=none
 ## PR
 - https://github.com/aipify-project/aipify-platform/pull/765
 - Branch: agent/kompis-core-platform-assistant-v1-20261204
+- Candidate HEAD: `556962797f45728f23b5d802ef82d2fa79605f8f`
 - Sealed candidate outside auto-apply queue
 - Merge/Production SQL: not LIVE
 
