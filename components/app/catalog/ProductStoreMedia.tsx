@@ -21,13 +21,23 @@ export function ProductStoreMedia({
   const [failedSource, setFailedSource] = useState<string | null>(null);
   const icon = resolveAipifyProductIcon(resolveAppStoreProductIconId(product));
   return (
-    <div className={`flex w-full items-center justify-center overflow-hidden bg-aipify-accent-soft ${className}`}>
+    <div
+      className={`relative flex w-full items-center justify-center overflow-hidden bg-[color:var(--aipify-companion-purple)]/8 ${className}`}
+      data-product-store-media
+    >
       {src && failedSource !== src ? (
         // eslint-disable-next-line @next/next/no-img-element -- Core's approved signed media is request-scoped.
-        <img src={src} alt={product.approvedMedia?.alt ?? ""} loading="lazy"
-          className="h-full w-full object-contain" onError={() => setFailedSource(src)} />
+        <img
+          src={src}
+          alt={product.approvedMedia?.alt ?? ""}
+          loading="lazy"
+          className="h-full w-full object-cover object-center"
+          onError={() => setFailedSource(src)}
+        />
       ) : (
-        <AipifyIconTile icon={icon} variant="large" size={32} />
+        <div className="flex h-full min-h-[9rem] w-full items-center justify-center bg-gradient-to-br from-[color:var(--aipify-companion-purple)]/15 via-white to-[color:var(--aipify-companion-purple)]/5 p-6">
+          <AipifyIconTile icon={icon} variant="large" size={48} />
+        </div>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import { AipifyIconTile } from "@/components/ui/aipify-icon";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 import { ProductStoreDetails } from "@/components/app/catalog/ProductStoreDetails";
+import { ProductStoreScrollTarget } from "@/components/app/catalog/ProductStoreScrollTarget";
 import { CustomerProductCatalog } from "@/components/app/catalog/CustomerProductCatalog";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
@@ -121,8 +122,11 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
     >
       <div className={AppLayoutClasses.pageWidth}>
         {focusedProduct ? (
-          <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
-            tab={tab} labels={labels} locale={locale} />
+          <>
+            <ProductStoreScrollTarget tab={tab} />
+            <ProductStoreDetails product={focusedProduct} category={activeCategory} interval={interval}
+              tab={tab} labels={labels} locale={locale} />
+          </>
         ) : <CustomerProductCatalog
           labels={labels}
           locale={locale}

@@ -492,7 +492,9 @@ export function buildCustomerCatalog(input: CustomerCatalogInput): CustomerCatal
     descriptionKey: "designPack",
     description: null,
     imagePath:
-      safeImage(designPackOffer?.image_path ?? designPackOffer?.imagePath, "design_pack"),
+      safeImage(designPackOffer?.image_path ?? designPackOffer?.imagePath, "design_pack") ??
+      KNOWN_IMAGES.design_pack ??
+      null,
     state: designPackStateValue,
     lifetime: false,
     prices: [],
