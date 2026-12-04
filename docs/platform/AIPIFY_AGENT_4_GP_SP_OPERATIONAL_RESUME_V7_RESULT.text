@@ -1,0 +1,101 @@
+AIPIFY_AGENT_4_GP_SP_OPERATIONAL_RESUME_V7_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | COMPLETE=false
+Resume of ongoing Growth Partners + Sales Partner operational track.
+Did NOT restart Sales Commission Center V1 (arkivert / ikke startet).
+No SQL apply · no flag flip · no Stripe · no email send · no Production writes.
+
+────────────────────────────────────────
+PREFLIGHT
+────────────────────────────────────────
+- Repo: aipify-project/aipify-platform
+- Worktree: /Users/veltrix/Development/wt-agent4-gp-sp-operational-resume-v7-20261204
+- Branch: agent4/gp-sp-operational-resume-v7-20261204
+- Base: origin/main aa85afe2a (#761 global icons + Product Store)
+- Master read: AIPIFY_PLATFORM_MASTER_ARCHITECTURE_AND_NAVIGATION_V1.text
+- Last Agent 4 RESULT: MERCHANT_STAGING_Y1_Y7…V6 (COMPLETE=false; await Y1–Y7)
+- Last Agent 4 YES PACK: V6 Y1–Y7 Staging (EXECUTED=false) — sealed hashes UNCHANGED
+
+PRIOR PR ANCESTRY ON origin/main (verified merge-base --is-ancestor):
+  #739 214362ee2 — Agent 2 approved Sales Partner design ops V8 · ANCESTOR_OK
+  #740 445e994b4 — Agent 4 V3 Growth Partners seller overview · ANCESTOR_OK
+  #745 89f67adf1 — Agent 4 V4 merchant writers + shared marketing contracts · ANCESTOR_OK
+  #749 a289a7af4 — Agent 4 V5 Staging preflight + marketing E2E contracts · ANCESTOR_OK
+  #754 cb43e69a5 — Agent 4 V6 Staging Y1–Y7 gate path + seller E2E contracts · ANCESTOR_OK
+
+Production alias smoke this turn:
+  - app.aipify.ai / aipify.ai → HTTP 403 (Vercel Authentication / SSO) — VISUAL_QA_BLOCKED
+  - Prior Agent 3 V14 evidence: #754 READY on both Production projects at cb43e69a5
+  - Current main tip aa85afe2a is descendant of #754; alias SHA not re-proved without deploy token
+
+Sales Commission Center V1-Agent4: ARKIVERT / IKKE STARTET — not opened.
+
+────────────────────────────────────────
+V7 INDEPENDENT PROGRESS (no YES required)
+────────────────────────────────────────
+1) Seller rights matrix
+   lib/sales-partner-commercial-product/seller-rights-matrix.ts
+   Fail-closed capabilities for merchant_owner_admin / merchant_seller /
+   growth_partner / dual_membership · planes tenant_commercial ≠ growth_partners_csp
+
+2) Journey routes + domain owners
+   seller-journey-routes.ts expanded: sellers, sales registration, commissions,
+   materials, messages, Growth Partners Platform routes, Agent 3 communication ownership
+
+3) Writer gate matrix → V6 YES pack
+   sp-writer-gate-matrix.contract.test.ts points all merchant writers to
+   AIPIFY_AGENT_4_MERCHANT_STAGING_Y1_Y7…V6_YES_PACK
+   + shared marketing write/publish/storage rows (still false)
+
+4) Journey inventory residual domains
+   owner_sales_registration · owner_seller_rights · materials/comms statuses aligned
+
+5) Agent 3 coordination contract
+   agent3-communication-coordination.contract.test.ts
+   Reuses: shared-email-events · email-outbox-contract · TCM notification-plan ·
+   presence-notification-adapter · partitionNoticesByProgram
+   Asserts: transport closed · no parallel mailer · dual-program partition
+
+────────────────────────────────────────
+FUNCTIONAL TEST STATUS
+────────────────────────────────────────
+PASS (npx --yes tsx):
+  seller-rights-matrix.test.ts
+  agent3-communication-coordination.contract.test.ts
+  sp-writer-gate-matrix.contract.test.ts (14 rows)
+  operational-isolation.contract.test.ts
+  journey-inventory.test.ts
+  presence-notification-adapter.test.ts
+  e2e-matrix.test.ts
+  staging-activation-gates.test.ts
+
+NOT_RUN / BLOCKED:
+  Authenticated browser QA (VISUAL_QA_BLOCKED)
+  Staging Y1–Y7 apply + seller E2E smoke (needs exact owner YES)
+  Sales Commission Center V1 T01–T31 (archived — not started)
+  Economic / Stripe / real email (forbidden without YES)
+
+────────────────────────────────────────
+REMAINING OPERATIONAL GAPS (require YES — not code restart)
+────────────────────────────────────────
+Seller admin / applications / seats …… writers OFF until Y2–Y3 + application flags
+Commission rules / product register … Y3 + Y6 / separate product-register YES
+Sales registration ledger …………… conversion ingest YES (Agent 1 economy)
+Marketing materials / shared marketing … Y7 schema + follow-up publish/storage RPCs
+Seller rights enforcement …………… Core ACL after writers; APP matrix CODE_READY
+Communication ………………………… Agent 3 TCM Core applied; email transport OFF;
+                                      shared marketing publish notices after publish YES
+Growth Partners Platform …………… #740 LIVE; master file historically missing; P2 OPEN
+
+────────────────────────────────────────
+STATUS FLAGS
+────────────────────────────────────────
+CODE_READY: yes (V7 residual contracts)
+CODE_LIVE: prior #739/#740/#745/#749/#754 in main · this PR pending
+INTEGRATION_READY: no
+OPERATIONAL: no
+E2E_VERIFIED: no
+VISUAL_QA_BLOCKED: yes
+COMPLETE: false
+
+NEXT: Owner paste YES Staging V6 execute Y1-Y7 (unchanged sealed SHA256) → Agent 4 applies Staging only → postflight → smoke.
+Do not start AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4 without explicit start order.

@@ -7,6 +7,8 @@ import {
 assert.ok(SALES_PARTNER_COMMERCIAL_JOURNEY.length >= 10);
 assert.ok(SALES_PARTNER_COMMERCIAL_JOURNEY.some((s) => s.id === "owner_branding"));
 assert.ok(SALES_PARTNER_COMMERCIAL_JOURNEY.some((s) => s.id === "owner_materials"));
+assert.ok(SALES_PARTNER_COMMERCIAL_JOURNEY.some((s) => s.id === "owner_sales_registration"));
+assert.ok(SALES_PARTNER_COMMERCIAL_JOURNEY.some((s) => s.id === "owner_seller_rights"));
 assert.ok(
   SALES_PARTNER_COMMERCIAL_JOURNEY.every((s) => s.href.startsWith("/app/")),
 );

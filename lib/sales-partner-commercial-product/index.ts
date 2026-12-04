@@ -18,4 +18,6 @@ export * from "./journey-inventory";
 export * from "./branding-e2e-contract";
 export * from "./capacity-display";
 export * from "./seller-card-actions";
+export * from "./seller-rights-matrix";
+export * from "./seller-journey-routes";
 /** labels.ts stays a separate import — pulls Translator without bundling into node tests. */
