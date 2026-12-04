@@ -1,0 +1,77 @@
+AIPIFY_SALES_COMMISSION_CENTER_V1 — Agent 1 Verified Payment Contract
+Owner: Agent 1 delivery · Consumer: Agent 4 Core ledger
+Contract module: lib/sales-partner-commercial-product/agent1-verified-payment-contract.ts
+Contract id: merchant_verified_payment_handoff_v1
+Agent 1 stands STILL until separate owner YES. This document is the exact handoff.
+
+────────────────────────────────────────
+1) WHAT AGENT 1 MUST DELIVER
+────────────────────────────────────────
+Into Core table only (no parallel payment registry):
+  public.sales_partner_merchant_conversion_events
+
+Each verified event must satisfy Agent1VerifiedPaymentEvent:
+  - ownerTenantId + programId (tenant_commercial only)
+  - provider ∈ shopify | woocommerce | generic_webhook (local_fixture never credits Production)
+  - providerStoreId from Commerce Integration Center
+  - providerEventId + economicOrderId (stable across retries)
+  - eventKind ∈ order_paid | order_refunded | order_partial_refund | order_cancelled |
+                subscription_invoice_paid | chargeback
+  - paidCaptured=true for order_paid / subscription_invoice_paid
+  - signatureValid=true (signed webhook or verified API)
+  - currency ISO 4217 alpha-3
+  - netEligibleMinor ≥ 0 integer (excludes VAT/shipping; after discounts)
+  - salesLinkToken when known; sellerMembershipId when attributed (else null → exception queue)
+  - idempotencyKey unique per owner_tenant + program
+  - originalEconomicCommissionKey for refund/chargeback linkage
+
+Gate helper: assertAgent1PaymentReadyForLedger(event)
+Hard requirements (AGENT1_PAYMENT_REQUIREMENTS):
+  signedWebhooks · replayProtection · idempotencyRequired
+  noCreditOnUnsigned · noCreditOnClickAlone
+  separateFromAipifySubscriptionStripe
+  localFixtureCreditInProduction=false
+  deliverIntoCoreTable=sales_partner_merchant_conversion_events
+  consumeByAgent4Rpc=list_sales_partner_merchant_conversion_events
+
+────────────────────────────────────────
+2) ATTRIBUTION
+────────────────────────────────────────
+- Prefer sales_link_token → resolve seller_membership_id in Core writers.
+- Never invent seller when attribution missing — leave null; Agent 4 exception path.
+- Do not mix Growth Partners / CSP attribution tables.
+
+────────────────────────────────────────
+3) IDEMPOTENCY
+────────────────────────────────────────
+- Unique key: (owner_tenant_id, program_id, provider, provider_event_id) and/or
+  explicit idempotencyKey persisted on ingest.
+- Retries must return the same conversion row — never double commission.
+
+────────────────────────────────────────
+4) REFUND / CHARGEBACK
+────────────────────────────────────────
+Deliver Agent1RefundCorrection into conversion_events with:
+  eventKind order_refunded | order_partial_refund | chargeback
+  remainingEligibleNetMinor
+  same economicOrderId / originalEconomicCommissionKey
+Agent 4 adjusts commission via prepareCommissionRefundCorrection /
+  adjustCommissionOnRefund (percent proportional; fixed keep_until_full_cancel).
+
+────────────────────────────────────────
+5) OUT OF SCOPE FOR AGENT 1 (this pack)
+────────────────────────────────────────
+- Settlement create/transition (Agent 4)
+- Manual documented payout (Agent 4; money_transfer=false always)
+- Aipify SaaS Stripe subscription billing
+- Email/notification send (Agent 3)
+
+────────────────────────────────────────
+6) AGENT 4 CONSUMERS (ready after SCC SQL YES)
+────────────────────────────────────────
+  list_sales_partner_merchant_conversion_events
+  list_sales_partner_merchant_commission_ledger
+  list_sales_partner_merchant_settlements
+  list_sales_partner_merchant_seller_overview
+
+EXECUTED=false · Agent 1 YES not requested in this pack.
