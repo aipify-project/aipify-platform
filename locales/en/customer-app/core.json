@@ -8135,7 +8135,18 @@
       "subjectPlaceholder": "Subject",
       "announcementsUnavailable": "Announcements are not available in this panel yet.",
       "statusUnread": "Unread",
-      "statusRead": "Read"
+      "statusRead": "Read",
+      "kpiSellers": "Sellers",
+      "kpiAnnouncements": "Announcements",
+      "kpiUnavailable": "Not available yet",
+      "newAnnouncement": "New announcement",
+      "sellerGroups": "Seller groups",
+      "corePendingHint": "Announcements and seller groups open after Communication Center Core YES.",
+      "folderAnnouncements": "Announcements",
+      "folderDrafts": "Drafts",
+      "folderScheduled": "Scheduled",
+      "sellersUnavailable": "Seller count opens with the authoritative directory.",
+      "announcementsCountUnavailable": "Announcement counts open with announcements Core."
     }
   }
 }

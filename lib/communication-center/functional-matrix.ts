@@ -29,7 +29,7 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
     id: "D02-D04",
     summary: "Light Enterprise cards / hierarchy / empty states",
     status: "partial",
-    evidence: "Panel upgraded; full D-system polish remains with Agent 2 visual QA",
+    evidence: "Panel upgraded; unavailable KPIs use localized copy (no dash placeholders); visual QA owner-gated",
   },
   {
     id: "D05",
@@ -41,7 +41,7 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
     id: "D06",
     summary: "Communication Center title + KPI strip from Core counts",
     status: "partial",
-    evidence: "Unread + awaiting from TCM unread/list; seller/announcement KPIs need Core counts",
+    evidence: "Unread + awaiting from TCM Core; seller/announcement show unavailable until directory/announcements Core YES",
   },
   {
     id: "D07",
@@ -81,17 +81,17 @@ export const COMMUNICATION_CENTER_FUNCTIONAL_MATRIX: readonly MatrixRow[] = [
   },
   {
     id: "P0-unread-sql",
-    summary: "Staging unread read_at align apply",
-    status: "blocked_staging_gap",
+    summary: "Staging unread read_at align (list + inbox)",
+    status: "code_live",
     evidence:
-      "Staging missing list_presence_notifications + dedupe/is_test helpers; apply STOPPED",
+      "Staging stack + list unread align + inbox unread align applied; list/inbox unread=1 under skew (legacy would be 2)",
   },
   {
     id: "VOC",
     summary: "Feedback → Platform Feedback Center",
-    status: "partial",
+    status: "code_live",
     evidence:
-      "submit_voc_feedback company alignment installed; row_count=0; Platform /platform/product/feedback-center",
+      "Staging VOC Core sync applied (4fcbc4218) + authenticated E2E PASS; Production needs minimal patch YES (fabricated insights + helper grants + active admin)",
   },
   {
     id: "T01-T30",

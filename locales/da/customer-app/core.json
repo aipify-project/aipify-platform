@@ -8146,7 +8146,18 @@
       "subjectPlaceholder": "Emne",
       "announcementsUnavailable": "Meddelelser er endnu ikke tilgængelige i dette panel.",
       "statusUnread": "Ulæst",
-      "statusRead": "Læst"
+      "statusRead": "Læst",
+      "kpiSellers": "Sælgere",
+      "kpiAnnouncements": "Meddelelser",
+      "kpiUnavailable": "Ikke tilgængelig endnu",
+      "newAnnouncement": "Ny meddelelse",
+      "sellerGroups": "Sælgergrupper",
+      "corePendingHint": "Meddelelser og sælgergrupper åbnes efter Communication Center Core YES.",
+      "folderAnnouncements": "Meddelelser",
+      "folderDrafts": "Kladder",
+      "folderScheduled": "Planlagt",
+      "sellersUnavailable": "Sælgerantal åbnes med det autoritative register.",
+      "announcementsCountUnavailable": "Meddelelsestal åbnes med meddelelses-Core."
     }
   }
 }

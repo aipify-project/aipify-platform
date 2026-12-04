@@ -8146,7 +8146,18 @@
       "subjectPlaceholder": "Ämne",
       "announcementsUnavailable": "Tillkännagivanden är inte tillgängliga i den här panelen ännu.",
       "statusUnread": "Oläst",
-      "statusRead": "Läst"
+      "statusRead": "Läst",
+      "kpiSellers": "Säljare",
+      "kpiAnnouncements": "Tillkännagivanden",
+      "kpiUnavailable": "Inte tillgängligt ännu",
+      "newAnnouncement": "Nytt tillkännagivande",
+      "sellerGroups": "Säljargrupper",
+      "corePendingHint": "Tillkännagivanden och säljargrupper öppnas efter Communication Center Core YES.",
+      "folderAnnouncements": "Tillkännagivanden",
+      "folderDrafts": "Utkast",
+      "folderScheduled": "Schemalagt",
+      "sellersUnavailable": "Säljarantal öppnas med den auktoritativa katalogen.",
+      "announcementsCountUnavailable": "Antal tillkännagivanden öppnas med tillkännagivande-Core."
     }
   }
 }

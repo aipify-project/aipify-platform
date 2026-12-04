@@ -8146,7 +8146,18 @@
       "subjectPlaceholder": "Emne",
       "announcementsUnavailable": "Kunngjøringer er ikke tilgjengelig i dette panelet ennå.",
       "statusUnread": "Ulest",
-      "statusRead": "Lest"
+      "statusRead": "Lest",
+      "kpiSellers": "Selgere",
+      "kpiAnnouncements": "Kunngjøringer",
+      "kpiUnavailable": "Ikke tilgjengelig ennå",
+      "newAnnouncement": "Ny kunngjøring",
+      "sellerGroups": "Selgergrupper",
+      "corePendingHint": "Kunngjøringer og selgergrupper åpnes etter Communication Center Core YES.",
+      "folderAnnouncements": "Kunngjøringer",
+      "folderDrafts": "Utkast",
+      "folderScheduled": "Planlagt",
+      "sellersUnavailable": "Selgerantall åpnes med autoritativt selgerregister.",
+      "announcementsCountUnavailable": "Kunngjøringstellere åpnes med kunngjørings-Core."
     }
   }
 }

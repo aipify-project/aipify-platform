@@ -1073,7 +1073,18 @@
       "subjectPlaceholder": "Asunto",
       "announcementsUnavailable": "Los anuncios aún no están disponibles en este panel.",
       "statusUnread": "No leído",
-      "statusRead": "Leído"
+      "statusRead": "Leído",
+      "kpiSellers": "Vendedores",
+      "kpiAnnouncements": "Anuncios",
+      "kpiUnavailable": "Aún no disponible",
+      "newAnnouncement": "Nuevo anuncio",
+      "sellerGroups": "Grupos de vendedores",
+      "corePendingHint": "Los anuncios y grupos de vendedores se abren tras Communication Center Core YES.",
+      "folderAnnouncements": "Anuncios",
+      "folderDrafts": "Borradores",
+      "folderScheduled": "Programado",
+      "sellersUnavailable": "El recuento de vendedores se abre con el directorio autoritativo.",
+      "announcementsCountUnavailable": "Los recuentos de anuncios se abren con el Core de anuncios."
     }
   },
   "websiteKompisConnection": {

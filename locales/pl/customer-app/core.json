@@ -1850,7 +1850,18 @@
       "subjectPlaceholder": "Temat",
       "announcementsUnavailable": "Ogłoszenia nie są jeszcze dostępne w tym panelu.",
       "statusUnread": "Nieprzeczytane",
-      "statusRead": "Przeczytane"
+      "statusRead": "Przeczytane",
+      "kpiSellers": "Sprzedawcy",
+      "kpiAnnouncements": "Ogłoszenia",
+      "kpiUnavailable": "Jeszcze niedostępne",
+      "newAnnouncement": "Nowe ogłoszenie",
+      "sellerGroups": "Grupy sprzedawców",
+      "corePendingHint": "Ogłoszenia i grupy sprzedawców otworzą się po Communication Center Core YES.",
+      "folderAnnouncements": "Ogłoszenia",
+      "folderDrafts": "Wersje robocze",
+      "folderScheduled": "Zaplanowane",
+      "sellersUnavailable": "Liczba sprzedawców pojawi się wraz z oficjalnym katalogiem.",
+      "announcementsCountUnavailable": "Liczniki ogłoszeń pojawią się wraz z Core ogłoszeń."
     }
   }
 }

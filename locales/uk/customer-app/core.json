@@ -1850,7 +1850,18 @@
       "subjectPlaceholder": "Тема",
       "announcementsUnavailable": "Оголошення ще недоступні в цій панелі.",
       "statusUnread": "Непрочитане",
-      "statusRead": "Прочитане"
+      "statusRead": "Прочитане",
+      "kpiSellers": "Продавці",
+      "kpiAnnouncements": "Оголошення",
+      "kpiUnavailable": "Ще недоступно",
+      "newAnnouncement": "Нове оголошення",
+      "sellerGroups": "Групи продавців",
+      "corePendingHint": "Оголошення та групи продавців відкриються після Communication Center Core YES.",
+      "folderAnnouncements": "Оголошення",
+      "folderDrafts": "Чернетки",
+      "folderScheduled": "Заплановано",
+      "sellersUnavailable": "Кількість продавців з’явиться з авторитетним каталогом.",
+      "announcementsCountUnavailable": "Лічильники оголошень з’являться з Core оголошень."
     }
   }
 }

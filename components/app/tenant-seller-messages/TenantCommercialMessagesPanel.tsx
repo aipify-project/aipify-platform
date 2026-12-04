@@ -3,13 +3,17 @@
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
 import {
   Archive,
+  CalendarClock,
   CheckCircle2,
+  FilePen,
   Inbox,
   Mail,
+  Megaphone,
   MessageSquare,
   Send,
   SquarePen,
   Trash2,
+  Users,
 } from "lucide-react";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -400,23 +404,19 @@ export function TenantCommercialMessagesPanel({
             <p className="mt-1 text-sm text-aipify-muted">{labels.subtitle}</p>
           </div>
         </div>
-        {viewerRole === "admin" ? (
-          <button
-            type="button"
-            onClick={() => {
-              setComposeOpen(true);
-              setSelectedId(null);
-              setError(null);
-            }}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-3 py-2 text-sm font-medium text-white"
-          >
-            <SquarePen className="h-4 w-4" aria-hidden="true" />
-            {labels.newMessage}
-          </button>
-        ) : null}
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
+          <div className="flex items-center gap-2 text-sm text-aipify-muted">
+            <Users className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.kpiSellers}
+          </div>
+          <p className="mt-1 text-base font-semibold text-aipify-ink" aria-label={labels.sellersUnavailable}>
+            {labels.kpiUnavailable}
+          </p>
+          <p className="mt-1 text-xs text-aipify-muted">{labels.sellersUnavailable}</p>
+        </div>
         <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
           <div className="flex items-center gap-2 text-sm text-aipify-muted">
             <Mail className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
@@ -433,12 +433,53 @@ export function TenantCommercialMessagesPanel({
         </div>
         <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
           <div className="flex items-center gap-2 text-sm text-aipify-muted">
-            <MessageSquare className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
-            {labels.kpiConversations}
+            <Megaphone className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.kpiAnnouncements}
           </div>
-          <p className="mt-1 text-2xl font-semibold text-aipify-ink">{conversationCount}</p>
+          <p
+            className="mt-1 text-base font-semibold text-aipify-ink"
+            aria-label={labels.announcementsCountUnavailable}
+          >
+            {labels.kpiUnavailable}
+          </p>
+          <p className="mt-1 text-xs text-aipify-muted">{labels.announcementsCountUnavailable}</p>
         </div>
       </div>
+
+      {viewerRole === "admin" ? (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setComposeOpen(true);
+              setSelectedId(null);
+              setError(null);
+            }}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-3 py-2 text-sm font-medium text-white"
+          >
+            <SquarePen className="h-4 w-4" aria-hidden="true" />
+            {labels.newMessage}
+          </button>
+          <button
+            type="button"
+            disabled
+            title={labels.corePendingHint}
+            className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-2 text-sm font-medium text-aipify-ink opacity-60"
+          >
+            <Megaphone className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.newAnnouncement}
+          </button>
+          <button
+            type="button"
+            disabled
+            title={labels.corePendingHint}
+            className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-2 text-sm font-medium text-aipify-ink opacity-60"
+          >
+            <Users className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.sellerGroups}
+          </button>
+        </div>
+      ) : null}
 
       <nav className="flex flex-wrap gap-2" aria-label={labels.folders.inbox}>
         {folders.map((f) => (
@@ -461,9 +502,36 @@ export function TenantCommercialMessagesPanel({
             {labels.folders[f]}
           </button>
         ))}
+        <button
+          type="button"
+          disabled
+          title={labels.announcementsUnavailable}
+          className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-1.5 text-sm text-aipify-muted opacity-70"
+        >
+          <Megaphone className="h-4 w-4" aria-hidden="true" />
+          {labels.folderAnnouncements}
+        </button>
+        <button
+          type="button"
+          disabled
+          title={labels.corePendingHint}
+          className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-1.5 text-sm text-aipify-muted opacity-70"
+        >
+          <FilePen className="h-4 w-4" aria-hidden="true" />
+          {labels.folderDrafts}
+        </button>
+        <button
+          type="button"
+          disabled
+          title={labels.corePendingHint}
+          className="inline-flex items-center gap-2 rounded-lg border border-aipify-border bg-aipify-surface px-3 py-1.5 text-sm text-aipify-muted opacity-70"
+        >
+          <CalendarClock className="h-4 w-4" aria-hidden="true" />
+          {labels.folderScheduled}
+        </button>
       </nav>
 
-      <p className="text-xs text-aipify-muted">{labels.announcementsUnavailable}</p>
+      <p className="text-xs text-aipify-muted">{labels.corePendingHint}</p>
 
       {error ? (
         <p className="text-sm text-red-700" role="alert">
