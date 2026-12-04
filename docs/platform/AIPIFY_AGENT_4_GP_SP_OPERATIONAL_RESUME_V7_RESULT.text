@@ -89,13 +89,26 @@ Growth Partners Platform …………… #740 LIVE; master file historically mis
 ────────────────────────────────────────
 STATUS FLAGS
 ────────────────────────────────────────
+DEPLOY / PR
+- PR: https://github.com/aipify-project/aipify-platform/pull/764
+- HEAD: 9d35f9ee2
+- Ordinary code: auto-merge when mandatory checks green
+- Production deploy: after merge (aliases not re-proved this turn — SSO 403)
+
+STATUS FLAGS
 CODE_READY: yes (V7 residual contracts)
-CODE_LIVE: prior #739/#740/#745/#749/#754 in main · this PR pending
+CODE_LIVE: prior #739/#740/#745/#749/#754 in main · #764 pending
 INTEGRATION_READY: no
 OPERATIONAL: no
 E2E_VERIFIED: no
 VISUAL_QA_BLOCKED: yes
 COMPLETE: false
 
-NEXT: Owner paste YES Staging V6 execute Y1-Y7 (unchanged sealed SHA256) → Agent 4 applies Staging only → postflight → smoke.
+Downloads copies:
+  AIPIFY_AGENT_4_GP_SP_OPERATIONAL_RESUME_V7_RESULT.text
+    SHA256=08715417c653438baba7bb5d063424009bf9db9844907df679ceab3a8c39f053
+  AIPIFY_AGENT_4_GP_SP_OPERATIONAL_RESUME_V7_YES_PACK.text
+    SHA256=05c6535c253c656e2b9dfb72ced4f7463513ee953154cb1d9d2c379e517b7c59
+
+NEXT: Owner paste YES Staging V7/V6 execute Y1-Y7 (unchanged sealed SHA256) → Agent 4 applies Staging only → postflight → smoke.
 Do not start AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4 without explicit start order.
