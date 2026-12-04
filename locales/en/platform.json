@@ -3879,7 +3879,11 @@
       "expand_article": "Expand existing article",
       "update_screenshots": "Update screenshots",
       "improve_troubleshooting": "Improve troubleshooting steps",
-      "add_localization": "Add localization support"
+      "add_localization": "Add localization support",
+      "faq_improvement": "FAQ improvement",
+      "documentation_change": "Documentation change",
+      "product_improvement": "Product improvement",
+      "relevant_video": "Relevant training video"
     },
     "workflowStatuses": {
       "draft": "Draft",
@@ -3951,7 +3955,9 @@
     },
     "errorTitle": "Knowledge Evolution Center could not be loaded.",
     "timedOut": "The request timed out. Please try again.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "noAutoPublishNote": "Knowledge improvements require human approval before publish — never auto-publish unverified knowledge.",
+    "suggestionSearch": "Search suggestions"
   },
   "governance": {
     "nav": {
@@ -9869,6 +9875,45 @@
       "platform_support": "Platform Support"
     },
     "audiencesGroup": "Target audiences",
-    "audiencesPendingPersistence": "Audience selection is ready in UI. Database persistence awaits owner YES for the additive schema pack."
+    "audiencesPendingPersistence": "Audience selection is ready in UI. Database persistence awaits owner YES for the additive schema pack.",
+    "knowledgeVideo": {
+      "tabVideos": "Videos",
+      "tabEvolution": "Evolution",
+      "tabClassification": "Classification",
+      "title": "Training videos",
+      "subtitle": "Manage language-independent training videos for APP customers, Growth Partners, and authorized internal workspaces. Public YouTube publishing is a separate explicit choice.",
+      "sqlPendingTitle": "Video tables are not active yet",
+      "sqlPendingBody": "Create, publish, and distribution stay fail-closed until the owner approves and applies the Knowledge Video SQL pack.",
+      "emptyTitle": "No training videos yet",
+      "emptyBody": "Approved editors can register a YouTube video ID or prepare an MP4 upload after SQL activation.",
+      "emptyCta": "Start with a draft targeted to APP customers or Growth Partners — never default to all audiences.",
+      "retry": "Retry",
+      "createTitle": "Create video draft",
+      "fieldTitle": "Title",
+      "fieldDescription": "Description",
+      "fieldYoutubeId": "YouTube video ID",
+      "fieldProductRefs": "Product refs (comma-separated)",
+      "fieldPanelRefs": "Panel refs (comma-separated)",
+      "sourceYoutube": "YouTube ID",
+      "sourceUpload": "MP4 upload",
+      "previewAudiences": "Audience selection is not authorization. Merchant sellers never inherit Aipify internal sales archives.",
+      "publishInternal": "Publish internal",
+      "publishPublic": "Publish public",
+      "archive": "Archive",
+      "replaceVersion": "Replace version",
+      "publicRequiresApproval": "Public publish requires a separate explicit approval.",
+      "uploadProgress": "MP4 upload minting activates after storage SQL YES. Use YouTube ID for contract testing until then.",
+      "validationError": "Validation failed",
+      "cancel": "Cancel",
+      "duration": "Duration",
+      "status": "Status",
+      "openPreview": "Open preview",
+      "merchantIsolationNote": "Merchant Sales Partner sellers do not receive Aipify internal sales material unless audiences and program scope are explicitly approved.",
+      "classificationTitle": "Audience classification queue",
+      "classificationSubtitle": "Articles with empty audiences stay fail-closed for Kompis retrieval until an authorized editor classifies them.",
+      "classificationEmpty": "No articles are waiting for audience classification.",
+      "classifySave": "Save audiences",
+      "noAutoPublishNote": "Knowledge improvements never auto-publish. Human approval is required before live retrieval."
+    }
   }
 }

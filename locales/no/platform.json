@@ -5627,7 +5627,11 @@
       "expand_article": "Utvid eksisterende artikkel",
       "update_screenshots": "Oppdater skjermbilder",
       "improve_troubleshooting": "Forbedre feilsøkingstrinn",
-      "add_localization": "Legg til lokalisering"
+      "add_localization": "Legg til lokalisering",
+      "faq_improvement": "FAQ-forbedring",
+      "documentation_change": "Dokumentasjonsendring",
+      "product_improvement": "Produktforbedring",
+      "relevant_video": "Relevant opplæringsvideo"
     },
     "workflowStatuses": {
       "draft": "Utkast",
@@ -5699,7 +5703,9 @@
     },
     "errorTitle": "Knowledge Evolution Center kunne ikke lastes.",
     "timedOut": "Forespørselen tok for lang tid. Prøv igjen.",
-    "retry": "Prøv igjen"
+    "retry": "Prøv igjen",
+    "noAutoPublishNote": "Kunnskapsforbedringer krever menneskelig godkjenning før publisering — aldri automatisk publisering av ubekreftet kunnskap.",
+    "suggestionSearch": "Søk i forslag"
   },
   "governance": {
     "nav": {
@@ -9624,6 +9630,45 @@
       "platform_support": "Plattform Support"
     },
     "audiencesGroup": "Målgrupper",
-    "audiencesPendingPersistence": "Målgruppevalg er klart i UI. Lagring i database venter eier-YES for additivt skjema."
+    "audiencesPendingPersistence": "Målgruppevalg er klart i UI. Lagring i database venter eier-YES for additivt skjema.",
+    "knowledgeVideo": {
+      "tabVideos": "Videoer",
+      "tabEvolution": "Evolusjon",
+      "tabClassification": "Klassifisering",
+      "title": "Opplæringsvideoer",
+      "subtitle": "Administrer språkuavhengige opplæringsvideoer for APP-kunder, Growth Partners og autoriserte interne arbeidsområder. Offentlig YouTube-publisering er et separat eksplisitt valg.",
+      "sqlPendingTitle": "Videotabeller er ikke aktive ennå",
+      "sqlPendingBody": "Opprettelse, publisering og distribusjon forblir lukket til eier godkjenner og anvender Knowledge Video SQL-pakken.",
+      "emptyTitle": "Ingen opplæringsvideoer ennå",
+      "emptyBody": "Godkjente redaktører kan registrere YouTube-video-ID eller forberede MP4-opplasting etter SQL-aktivering.",
+      "emptyCta": "Start med et utkast målrettet til APP-kunder eller Growth Partners — aldri standard til alle målgrupper.",
+      "retry": "Prøv igjen",
+      "createTitle": "Opprett videoukast",
+      "fieldTitle": "Tittel",
+      "fieldDescription": "Beskrivelse",
+      "fieldYoutubeId": "YouTube-video-ID",
+      "fieldProductRefs": "Produktreferanser (kommaseparert)",
+      "fieldPanelRefs": "Panelreferanser (kommaseparert)",
+      "sourceYoutube": "YouTube-ID",
+      "sourceUpload": "MP4-opplasting",
+      "previewAudiences": "Målgruppevalg er ikke autorisasjon. Merchant-selgere arver aldri Aipifys interne salgsarkiv.",
+      "publishInternal": "Publiser internt",
+      "publishPublic": "Publiser offentlig",
+      "archive": "Arkiver",
+      "replaceVersion": "Erstatt versjon",
+      "publicRequiresApproval": "Offentlig publisering krever separat eksplisitt godkjenning.",
+      "uploadProgress": "MP4-opplasting aktiveres etter storage SQL YES. Bruk YouTube-ID for kontraktstesting inntil da.",
+      "validationError": "Validering feilet",
+      "cancel": "Avbryt",
+      "duration": "Varighet",
+      "status": "Status",
+      "openPreview": "Åpne forhåndsvisning",
+      "merchantIsolationNote": "Merchant Sales Partner-selgere får ikke Aipifys interne salgsmateriell med mindre målgrupper og program-scope er eksplisitt godkjent.",
+      "classificationTitle": "Klassifiseringskø for målgrupper",
+      "classificationSubtitle": "Artikler uten målgrupper forblir lukket for Kompis-retrieval til en autorisert redaktør klassifiserer dem.",
+      "classificationEmpty": "Ingen artikler venter på målgruppeklassifisering.",
+      "classifySave": "Lagre målgrupper",
+      "noAutoPublishNote": "Kunnskapsforbedringer publiseres aldri automatisk. Menneskelig godkjenning kreves før live retrieval."
+    }
   }
 }

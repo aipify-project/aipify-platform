@@ -3879,7 +3879,11 @@
       "expand_article": "Rozwiń istniejący artykuł",
       "update_screenshots": "Zaktualizuj zrzuty ekranu",
       "improve_troubleshooting": "Usprawnij kroki rozwiązywania problemów",
-      "add_localization": "Dodaj obsługę lokalizacji"
+      "add_localization": "Dodaj obsługę lokalizacji",
+      "faq_improvement": "Ulepszenie FAQ",
+      "documentation_change": "Zmiana dokumentacji",
+      "product_improvement": "Ulepszenie produktu",
+      "relevant_video": "Odpowiedni film szkoleniowy"
     },
     "workflowStatuses": {
       "draft": "Wersja robocza",
@@ -3951,7 +3955,9 @@
     },
     "errorTitle": "Nie udało się wczytać Knowledge Evolution Center.",
     "timedOut": "Upłynął limit czasu. Spróbuj ponownie.",
-    "retry": "Spróbuj ponownie"
+    "retry": "Spróbuj ponownie",
+    "noAutoPublishNote": "Ulepszenia wiedzy wymagają ludzkiej akceptacji przed publikacją — nigdy automatyczna publikacja niezweryfikowanej wiedzy.",
+    "suggestionSearch": "Szukaj sugestii"
   },
   "governance": {
     "nav": {
@@ -9863,6 +9869,45 @@
       "platform_support": "Platform Support"
     },
     "audiencesGroup": "Grupy docelowe",
-    "audiencesPendingPersistence": "Wybór odbiorców jest gotowy w UI. Zapis w bazie czeka na YES właściciela dla schematu."
+    "audiencesPendingPersistence": "Wybór odbiorców jest gotowy w UI. Zapis w bazie czeka na YES właściciela dla schematu.",
+    "knowledgeVideo": {
+      "tabVideos": "Filmy",
+      "tabEvolution": "Ewolucja",
+      "tabClassification": "Klasyfikacja",
+      "title": "Filmy szkoleniowe",
+      "subtitle": "Zarządzaj niezależnymi od języka filmami szkoleniowymi dla klientów APP, Growth Partners i autoryzowanych przestrzeni wewnętrznych. Publiczna publikacja YouTube to osobny, wyraźny wybór.",
+      "sqlPendingTitle": "Tabele wideo nie są jeszcze aktywne",
+      "sqlPendingBody": "Tworzenie, publikacja i dystrybucja pozostają zamknięte do czasu zatwierdzenia i zastosowania pakietu SQL Knowledge Video przez właściciela.",
+      "emptyTitle": "Brak filmów szkoleniowych",
+      "emptyBody": "Autoryzowani redaktorzy mogą zarejestrować ID wideo YouTube lub przygotować przesłanie MP4 po aktywacji SQL.",
+      "emptyCta": "Zacznij od szkicu skierowanego do klientów APP lub Growth Partners — nigdy domyślnie do wszystkich odbiorców.",
+      "retry": "Spróbuj ponownie",
+      "createTitle": "Utwórz szkic wideo",
+      "fieldTitle": "Tytuł",
+      "fieldDescription": "Opis",
+      "fieldYoutubeId": "ID wideo YouTube",
+      "fieldProductRefs": "Odnośniki produktu (po przecinku)",
+      "fieldPanelRefs": "Odnośniki panelu (po przecinku)",
+      "sourceYoutube": "ID YouTube",
+      "sourceUpload": "Przesyłanie MP4",
+      "previewAudiences": "Wybór odbiorców nie jest autoryzacją. Sprzedawcy merchant nigdy nie dziedziczą wewnętrznego archiwum sprzedaży Aipify.",
+      "publishInternal": "Opublikuj wewnętrznie",
+      "publishPublic": "Opublikuj publicznie",
+      "archive": "Archiwizuj",
+      "replaceVersion": "Zastąp wersję",
+      "publicRequiresApproval": "Publikacja publiczna wymaga osobnego, wyraźnego zatwierdzenia.",
+      "uploadProgress": "Przesyłanie MP4 aktywuje się po storage SQL YES. Do testów kontraktu używaj ID YouTube.",
+      "validationError": "Walidacja nie powiodła się",
+      "cancel": "Anuluj",
+      "duration": "Czas trwania",
+      "status": "Status",
+      "openPreview": "Otwórz podgląd",
+      "merchantIsolationNote": "Sprzedawcy Merchant Sales Partner nie otrzymują wewnętrznych materiałów sprzedażowych Aipify, chyba że odbiorcy i zakres programu są wyraźnie zatwierdzone.",
+      "classificationTitle": "Kolejka klasyfikacji odbiorców",
+      "classificationSubtitle": "Artykuły bez odbiorców pozostają zamknięte dla Kompis retrieval do czasu klasyfikacji przez autoryzowanego redaktora.",
+      "classificationEmpty": "Brak artykułów oczekujących na klasyfikację odbiorców.",
+      "classifySave": "Zapisz odbiorców",
+      "noAutoPublishNote": "Ulepszenia wiedzy nigdy nie publikują się automatycznie. Wymagana jest akceptacja człowieka przed live retrieval."
+    }
   }
 }

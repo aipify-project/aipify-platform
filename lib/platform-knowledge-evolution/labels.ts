@@ -122,5 +122,7 @@ export function buildKnowledgeEvolutionCenterLabels(t: Translator): KnowledgeEvo
       placeholderProductRefs: t(`${p}.create.placeholderProductRefs`),
       placeholderPanelRefs: t(`${p}.create.placeholderPanelRefs`),
     },
+    noAutoPublishNote: t(`${p}.noAutoPublishNote`),
+    suggestionSearch: t(`${p}.suggestionSearch`),
   };
 }
