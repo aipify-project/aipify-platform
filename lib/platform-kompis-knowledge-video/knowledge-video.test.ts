@@ -3,12 +3,24 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildPlatformKompisScope } from "@/lib/platform-kompis/scope";
 import {
+  assertNoSupportSecretStoreAccess,
+  attachKompisKnowledgeVideosToAsk,
+  authorizeKompisKnowledgeVideoSignedPlayback,
+  buildKompisFeedbackLearningSignal,
+  buildKompisInstallGuidanceBundle,
   buildKompisKnowledgeVideoRecommendations,
+  draftSuggestionFromGroupedSignals,
   evaluateKompisKnowledgeVideoEligibility,
+  gateTextForGlobalLearning,
   isKompisKnowledgeVideoPath,
   isValidYoutubeVideoId,
+  KOMPIS_VIDEO_RECORDING_PLAN,
+  listKompisKnowledgeVideoCaptionLocales,
+  listKompisKnowledgeVideoProductRefs,
   mayAutoPublishKnowledgeImprovement,
+  mayTreatUnlistedYoutubeAsPrivateAccess,
   parseKompisKnowledgeVideo,
+  sanitizeKompisKnowledgeAnalyticsPayload,
   validateKompisKnowledgeVideoUpload,
   type KompisKnowledgeVideo,
 } from "./index";
@@ -143,10 +155,94 @@ const sql = readFileSync(
 assert.match(sql, /list_kompis_knowledge_videos_admin/);
 assert.match(sql, /list_kompis_knowledge_videos_authorized/);
 assert.match(sql, /record_kompis_knowledge_video_action/);
+assert.match(sql, /get_kompis_knowledge_video/);
 assert.match(sql, /empty_audiences/);
 assert.match(sql, /public_approval_required/);
 assert.match(sql, /merchant sales partner is intentionally excluded/i);
 assert.doesNotMatch(sql, /values\s*\(\s*'Install/i);
 assert.doesNotMatch(sql, /unonight/i);
+
+assert.equal(gateTextForGlobalLearning("sk-abcdefghijklmnopqrstuvwxyz").ok, false);
+assert.equal(gateTextForGlobalLearning("How do I install Kompis?").ok, true);
+assert.equal(assertNoSupportSecretStoreAccess(), false);
+
+const signalA = buildKompisFeedbackLearningSignal({
+  outcome: "knowledge_gap",
+  locale: "en",
+  workspace: "app",
+  productRef: "kompis_web",
+  questionRaw: "How do I install Kompis on Shopify?",
+});
+assert.equal(signalA.ok, true);
+const signalB = buildKompisFeedbackLearningSignal({
+  outcome: "thumbs_down",
+  locale: "no",
+  workspace: "app",
+  productRef: "kompis_web",
+  questionRaw: "How do I install Kompis on Shopify?",
+});
+assert.equal(signalB.ok, true);
+if (signalA.ok && signalB.ok) {
+  assert.equal(signalA.signal.groupKey, signalB.signal.groupKey);
+  const draft = draftSuggestionFromGroupedSignals([signalA.signal, signalB.signal]);
+  assert.ok(draft);
+  assert.equal(draft?.autoPublish, false);
+  assert.equal(draft?.requiresHumanApproval, true);
+}
+
+assert.ok(listKompisKnowledgeVideoProductRefs().includes("kompis_web"));
+assert.ok(listKompisKnowledgeVideoCaptionLocales().includes("en"));
+assert.ok(listKompisKnowledgeVideoCaptionLocales().includes("uk"));
+assert.equal(mayTreatUnlistedYoutubeAsPrivateAccess(), false);
+assert.ok(KOMPIS_VIDEO_RECORDING_PLAN.every((item) => item.status === "planned_storyboard"));
+
+const analytics = sanitizeKompisKnowledgeAnalyticsPayload({
+  event: "kompis_video_start",
+  workspace: "app",
+  locale: "en",
+  videoId: baseVideo.id,
+  consentGranted: true,
+  dedupeKey: "d1",
+});
+assert.equal(analytics.ok, true);
+assert.equal(
+  sanitizeKompisKnowledgeAnalyticsPayload({
+    event: "kompis_video_start",
+    workspace: "app",
+    locale: "en",
+    consentGranted: false,
+    dedupeKey: "d1",
+  }).ok,
+  false,
+);
+
+const guidance = buildKompisInstallGuidanceBundle([
+  {
+    check: "widget_operative",
+    status: "unknown",
+    explanation: "Widget operative status not verified in this session.",
+  },
+]);
+assert.equal(guidance.supportSecretStoreAccessible, false);
+assert.equal(guidance.hardCodedPriceForbidden, true);
+
+assert.deepEqual(
+  attachKompisKnowledgeVideosToAsk({
+    scope: appScope,
+    videos: [baseVideo],
+    allowedProductRefs: ["kompis_web"],
+    allowedPanelRefs: ["install"],
+  }),
+  [],
+);
+
+const signed = authorizeKompisKnowledgeVideoSignedPlayback({
+  video: { ...baseVideo, source: "upload_mp4", youtubeVideoId: null, storagePath: "videos/demo/master.mp4" },
+  scope: appScope,
+  allowedProductRefs: ["kompis_web"],
+  allowedPanelRefs: ["install"],
+});
+assert.equal(signed.ok, false);
+assert.equal(signed.ok === false && signed.reason, "persistence_required");
 
 console.log("knowledge-video.test.ts: ok");

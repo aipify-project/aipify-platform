@@ -5,6 +5,8 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
+  listKompisKnowledgeVideoPanelRefs,
+  listKompisKnowledgeVideoProductRefs,
   parseKompisKnowledgeVideoList,
   validateKompisKnowledgeVideoUpload,
   type KompisKnowledgeVideo,
@@ -12,6 +14,9 @@ import {
   type KompisKnowledgeVideoSource,
 } from "@/lib/platform-kompis-knowledge-video";
 import { KompisKnowledgeVideoCard } from "./KompisKnowledgeVideoCard";
+
+const PRODUCT_REF_OPTIONS = listKompisKnowledgeVideoProductRefs();
+const PANEL_REF_OPTIONS = listKompisKnowledgeVideoPanelRefs();
 
 type KompisKnowledgeVideoAdminPanelProps = {
   labels: KompisKnowledgeVideoAdminLabels;
@@ -267,13 +272,25 @@ export function KompisKnowledgeVideoAdminPanel({
             placeholder={labels.fieldProductRefs}
             value={productRefs}
             onChange={(event) => setProductRefs(event.target.value)}
+            list="kompis-knowledge-video-product-refs"
           />
           <input
             className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
             placeholder={labels.fieldPanelRefs}
             value={panelRefs}
             onChange={(event) => setPanelRefs(event.target.value)}
+            list="kompis-knowledge-video-panel-refs"
           />
+          <datalist id="kompis-knowledge-video-product-refs">
+            {PRODUCT_REF_OPTIONS.map((ref) => (
+              <option key={ref} value={ref} />
+            ))}
+          </datalist>
+          <datalist id="kompis-knowledge-video-panel-refs">
+            {PANEL_REF_OPTIONS.map((ref) => (
+              <option key={ref} value={ref} />
+            ))}
+          </datalist>
         </div>
         {validationError ? <p className="mt-2 text-sm text-red-700">{validationError}</p> : null}
         {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
