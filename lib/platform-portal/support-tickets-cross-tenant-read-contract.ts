@@ -31,6 +31,7 @@ export const APP_PORTAL_SUPPORT_CHANNEL_VALUES = [
   "assistant",
   "web",
   "partner",
+  "merchant",
 ] as const;
 
 /**

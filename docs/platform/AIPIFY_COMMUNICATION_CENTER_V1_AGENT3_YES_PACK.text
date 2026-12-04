@@ -1,0 +1,66 @@
+AIPIFY COMMUNICATION CENTER V1 — Agent 3 YES PACK
+PREPARED ONLY. Ordinary P0 code in the Communication Center PR does not authorize these.
+
+Support Center V2 YES pack remains active for vault / professional services / checkout:
+  docs/platform/AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2-Agent3_YES_PACK.text
+
+----------------------------------------------------------------------
+1) PRESENCE UNREAD read_at ALIGNMENT (Core)
+----------------------------------------------------------------------
+YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_STAGING
+  env=staging:auedugihkduoaikfusqe
+  path=docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+  SHA256=9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+  scope=replace list_presence_notifications unread_count + unread_only filter to require read_at IS NULL
+  preflight=function exists; skip if body already contains read_at is null on unread_count
+  postflight=unread_count excludes rows with read_at set; archived still excluded
+  rollback=restore prior function body from schema history
+  production=forbidden
+
+YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_PRODUCTION
+  env=production:qbcqoixhrvhnuwphefvw
+  path=docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+  SHA256=9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+  Depends: Staging apply + postflight PASS
+  production=allowed only with this exact token
+
+----------------------------------------------------------------------
+2) VOC FEEDBACK (verify / conditional re-apply)
+----------------------------------------------------------------------
+YES_VERIFY_SUBMIT_VOC_FEEDBACK_COMPANY_ALIGNMENT_PRODUCTION_RO
+  env=production:qbcqoixhrvhnuwphefvw
+  scope=read-only prosrc probe: submit_voc_feedback uses _app_resolve_customer_tenant_for_auth
+  and not _presence_tenant_for_auth; no DDL
+  production=read-only
+
+YES_APPLY_SUBMIT_VOC_FEEDBACK_COMPANY_ID_ALIGNMENT_V1_PRODUCTION
+  Only if verify shows alignment missing.
+  env=production:qbcqoixhrvhnuwphefvw
+  path=docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+  SHA256=7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+  production=forbidden without this exact token after RO verify FAIL
+
+----------------------------------------------------------------------
+3) BOUNDED EMAIL (no send without named recipients)
+----------------------------------------------------------------------
+YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named REQUIRED>
+  from=<verified sender REQUIRED>
+  reply_to=<verified reply-to REQUIRED>
+  event=<sales_partner.message_received|announcement_published|voc_feedback_ack|support_public_reply>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+
+----------------------------------------------------------------------
+4) FULL COMMUNICATION CENTER UI / E2E (later)
+----------------------------------------------------------------------
+YES_COMMUNICATION_CENTER_V1_FULL_UI_AND_STAGING_E2E
+  Authorize D01–D15 UI build + T01–T30 on Staging synthetic harness (50 sellers).
+  No Production load test. No Public Chain edits.
+
+FORBIDDEN without named YES
+- SQL apply · real email/push · secrets · Production fixtures · vault · Stripe
+- Parallel notification engine or second messaging SoR
+
+END.

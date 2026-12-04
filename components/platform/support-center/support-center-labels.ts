@@ -179,6 +179,9 @@ export type SupportCenterLabels = {
     partner: string;
     partnerNote: string;
     partnerNoteLive: string;
+    merchant: string;
+    merchantNote: string;
+    merchantNoteLive: string;
     module: string;
     moduleNote: string;
     kompis: string;
@@ -227,5 +230,30 @@ export type SupportCenterLabels = {
     entryKinds: Record<string, string>;
     deliveryLabels: Record<string, string>;
     writeErrors: Record<string, string>;
+  };
+  v2: {
+    opsTitle: string;
+    opsEyebrow: string;
+    opsExclusiveNote: string;
+    domain: string;
+    domainUnavailable: string;
+    licenseStatus: string;
+    installationStatus: string;
+    lastSignal: string;
+    paidServiceStatus: string;
+    scope: string;
+    actionsTitle: string;
+    actionsBlockedHint: string;
+    secureAccessTitle: string;
+    secureAccessBody: string;
+    customerInfo: string;
+    actions: {
+      view_public_embed: string;
+      copy_public_embed: string;
+      verify_installation: string;
+      open_website: string;
+      secure_access: string;
+      installation_history: string;
+    };
   };
 };

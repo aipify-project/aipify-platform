@@ -9185,7 +9185,8 @@
       "phone": "Telefon",
       "assistant": "Asystent",
       "web": "Strona",
-      "partner": "Sales Partner"
+      "partner": "Sales Partner",
+      "merchant": "Merchant Sales Partner"
     },
     "templates": {
       "title": "Szablony odpowiedzi",
@@ -9324,7 +9325,10 @@
       "emailSendBlocked": "Wysyłanie e-maili nie jest skonfigurowane. Odpowiedzi są zapisywane jako wersje robocze i nigdy nie są wysyłane automatycznie.",
       "incomingLive": "Przychodzące",
       "stagingOnly": "Tylko staging",
-      "runtimeUnverified": "Runtime niepotwierdzony"
+      "runtimeUnverified": "Runtime niepotwierdzony",
+      "merchant": "Merchant Sales Partner → Aipify Support",
+      "merchantNote": "RPC przyjęcia merchant jest przygotowane. Bramy funkcji sterują tworzeniem na żywo.",
+      "merchantNoteLive": "Merchant Sales Partner może otwierać zgłoszenia Aipify Support na kanale merchant."
     },
     "reply": {
       "title": "Odpowiedź",
@@ -9394,6 +9398,57 @@
     "attachments": "Załączniki",
     "navBadge": {
       "needsAttention": "Zgłoszenia wsparcia wymagające uwagi"
+    },
+    "v2": {
+      "opsTitle": "Operacje klienta",
+      "opsEyebrow": "Tylko Aipify Platform Support",
+      "opsExclusiveNote": "Ten panel jest wyłącznie dla autoryzowanego Aipify Platform Support.",
+      "domain": "Zweryfikowana domena",
+      "domainUnavailable": "Brak zweryfikowanej domeny dla zgłoszenia",
+      "licenseStatus": "Status licencji",
+      "installationStatus": "Status instalacji",
+      "lastSignal": "Ostatni zweryfikowany sygnał",
+      "paidServiceStatus": "Usługa płatna / zamówienie",
+      "scope": "Zakres zlecenia",
+      "actionsTitle": "Działania",
+      "actionsBlockedHint": "Przyciski pozostają nieaktywne z jasnym powodem, dopóki adapter Core nie jest autoryzowany. Klucze prywatne nigdy nie są pokazywane.",
+      "secureAccessTitle": "Bezpieczny dostęp",
+      "secureAccessBody": "Preferuj dostęp collaborator. Sejf i zbieranie tajemnic są wyłączone do osobnego YES bezpieczeństwa.",
+      "customerInfo": "Dane klienta",
+      "actions": {
+        "view_public_embed": "Pokaż kod instalacji",
+        "copy_public_embed": "Kopiuj kod",
+        "verify_installation": "Sprawdź instalację",
+        "open_website": "Otwórz stronę",
+        "secure_access": "Bezpieczny dostęp",
+        "installation_history": "Historia instalacji"
+      },
+      "services": {
+        "kompisWebStandard": {
+          "name": "Buddy Web — standard (one compatible site)",
+          "description": "Bounded install and verification on one authorized domain."
+        },
+        "kompisWebExtended": {
+          "name": "Buddy Web — extended",
+          "description": "Extended scoped work after approved quote."
+        },
+        "consultingHourly": {
+          "name": "Consulting (hourly)",
+          "description": "Time-based professional services with approved scope."
+        },
+        "kompisBedriftStartup": {
+          "name": "Buddy Company — startup",
+          "description": "Startup assistance for Buddy Company."
+        },
+        "salesPartnerStartup": {
+          "name": "Sales Partner — startup",
+          "description": "Startup assistance for Sales Partner programs."
+        },
+        "specialIntegration": {
+          "name": "Special integration / training",
+          "description": "Quoted special integration or training."
+        }
+      }
     }
   },
   "customersHub": {
