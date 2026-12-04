@@ -237,6 +237,7 @@ export function ShareFeedbackDialog({
       const res = await fetch("/api/voice-of-the-customer/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(20_000),
         body: JSON.stringify({
           feedback_type: form.feedback_type,
           title: form.title.trim(),

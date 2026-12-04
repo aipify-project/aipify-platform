@@ -106,6 +106,8 @@ function parseInboxNotification(value: unknown): PresenceNotification | null {
   };
 }
 
+const INBOX_FETCH_TIMEOUT_MS = 20_000;
+
 export async function fetchNotificationInboxPage(input: {
   filter: NotificationInboxFilter;
   offset: number;
@@ -116,11 +118,16 @@ export async function fetchNotificationInboxPage(input: {
     offset: String(input.offset),
     limit: String(input.limit ?? INBOX_PAGE_SIZE),
   });
-  const res = await fetch(`/api/presence/notifications/inbox?${params.toString()}`, {
-    cache: "no-store",
-  });
-  if (!res.ok) return emptyInboxPage(input.filter);
-  return parseNotificationInboxPage(await res.json());
+  try {
+    const res = await fetch(`/api/presence/notifications/inbox?${params.toString()}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(INBOX_FETCH_TIMEOUT_MS),
+    });
+    if (!res.ok) return emptyInboxPage(input.filter);
+    return parseNotificationInboxPage(await res.json());
+  } catch {
+    return emptyInboxPage(input.filter);
+  }
 }
 
 export async function performPresenceNotificationAction(

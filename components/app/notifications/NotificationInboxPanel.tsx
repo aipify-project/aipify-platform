@@ -115,9 +115,14 @@ export function NotificationInboxPanel({ labels, locale }: NotificationInboxPane
   );
 
   useEffect(() => {
-    if (!orgGate.isReady || !orgGate.organizationKey) return;
+    if (orgGate.loading) return;
+    if (!orgGate.isReady || !orgGate.organizationKey) {
+      // Gate shows access empty-state; never leave the panel latch stuck on loading.
+      setLoading(false);
+      return;
+    }
     void loadPage("unread", 0, false);
-  }, [loadPage, orgGate.isReady, orgGate.organizationKey]);
+  }, [loadPage, orgGate.isReady, orgGate.loading, orgGate.organizationKey]);
 
   const setPending = useCallback((notificationId: string, pending: boolean) => {
     setPendingIds((current) => {
