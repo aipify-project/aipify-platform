@@ -9185,7 +9185,8 @@
       "phone": "Telefon",
       "assistant": "Assistent",
       "web": "Webbplats",
-      "partner": "Sales Partner"
+      "partner": "Sales Partner",
+      "merchant": "Merchant Sales Partner"
     },
     "templates": {
       "title": "Svarsmallar",
@@ -9324,7 +9325,10 @@
       "emailSendBlocked": "E-postutskick är inte konfigurerat. Svar sparas som utkast och skickas aldrig automatiskt.",
       "incomingLive": "Inkommande",
       "stagingOnly": "Endast staging",
-      "runtimeUnverified": "Runtime inte bekräftad"
+      "runtimeUnverified": "Runtime inte bekräftad",
+      "merchant": "Merchant Sales Partner → Aipify Support",
+      "merchantNote": "Merchant-intake-RPC är förberedd. Funktionsgrindar styr live skapande.",
+      "merchantNoteLive": "Merchant Sales Partner kan öppna Aipify Support-ärenden på merchant-kanalen."
     },
     "reply": {
       "title": "Svar",
@@ -9394,6 +9398,57 @@
     "attachments": "Bilagor",
     "navBadge": {
       "needsAttention": "Supportärenden som behöver uppmärksamhet"
+    },
+    "v2": {
+      "opsTitle": "Kundoperationer",
+      "opsEyebrow": "Endast Aipify Platform Support",
+      "opsExclusiveNote": "Denna panel är endast för auktoriserad Aipify Platform Support.",
+      "domain": "Verifierad domän",
+      "domainUnavailable": "Ingen verifierad domän på ärendet",
+      "licenseStatus": "Licensstatus",
+      "installationStatus": "Installationsstatus",
+      "lastSignal": "Senaste verifierade signal",
+      "paidServiceStatus": "Betald tjänst / order",
+      "scope": "Uppdragets omfattning",
+      "actionsTitle": "Åtgärder",
+      "actionsBlockedHint": "Knappar förblir inaktiva med tydlig orsak tills Core-adaptern är auktoriserad. Privata nycklar visas aldrig.",
+      "secureAccessTitle": "Säker åtkomst",
+      "secureAccessBody": "Föredra delegerad collaborator-åtkomst. Valv och hemlighetsinsamling är av tills separat säkerhets-YES.",
+      "customerInfo": "Kundinfo",
+      "actions": {
+        "view_public_embed": "Visa installationskod",
+        "copy_public_embed": "Kopiera kod",
+        "verify_installation": "Kontrollera installation",
+        "open_website": "Öppna webbplats",
+        "secure_access": "Säker åtkomst",
+        "installation_history": "Installationshistorik"
+      },
+      "services": {
+        "kompisWebStandard": {
+          "name": "Buddy Web — standard (one compatible site)",
+          "description": "Bounded install and verification on one authorized domain."
+        },
+        "kompisWebExtended": {
+          "name": "Buddy Web — extended",
+          "description": "Extended scoped work after approved quote."
+        },
+        "consultingHourly": {
+          "name": "Consulting (hourly)",
+          "description": "Time-based professional services with approved scope."
+        },
+        "kompisBedriftStartup": {
+          "name": "Buddy Company — startup",
+          "description": "Startup assistance for Buddy Company."
+        },
+        "salesPartnerStartup": {
+          "name": "Sales Partner — startup",
+          "description": "Startup assistance for Sales Partner programs."
+        },
+        "specialIntegration": {
+          "name": "Special integration / training",
+          "description": "Quoted special integration or training."
+        }
+      }
     }
   },
   "customersHub": {

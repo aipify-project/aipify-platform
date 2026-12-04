@@ -208,13 +208,52 @@ export type SalesPartnerCommercialLabels = {
   marketingLearningCreateBlocked: string;
   salesHubTitle: string;
   salesHubSubtitle: string;
+  salesHubTabOverview: string;
   salesHubTabSales: string;
   salesHubTabCommissions: string;
   salesHubTabSettlements: string;
   salesHubTabRules: string;
   salesHubTabProducts: string;
+  salesHubTabReports: string;
   salesHubEmptyBody: string;
   salesHubMerchantOnly: string;
+  salesHubKpiRegion: string;
+  salesHubKpiRevenueExVat: string;
+  salesHubKpiConfirmedSales: string;
+  salesHubKpiEarnedCommissions: string;
+  salesHubKpiPendingQualification: string;
+  salesHubKpiReadyForSettlement: string;
+  salesHubKpiPaidInPeriod: string;
+  salesHubKpiUnavailableHint: string;
+  salesHubChartTitle: string;
+  salesHubChartEmpty: string;
+  salesHubFollowUpTitle: string;
+  salesHubFollowUpEmpty: string;
+  salesHubNotReadyTitle: string;
+  salesHubNotReadyBody: string;
+  salesHubDataUnavailable: string;
+  salesHubDataUnavailableBody: string;
+  salesHubEmptySalesTitle: string;
+  salesHubEmptySalesBody: string;
+  salesHubEmptyCommissionsTitle: string;
+  salesHubEmptyCommissionsBody: string;
+  salesHubEmptySettlementsTitle: string;
+  salesHubEmptySettlementsBody: string;
+  salesHubCtaSalesLinks: string;
+  salesHubCtaIntegrations: string;
+  salesHubCtaProducts: string;
+  salesHubCtaViewSales: string;
+  salesHubCtaViewCommissions: string;
+  salesHubCtaSettlements: string;
+  salesHubReportsTitle: string;
+  salesHubReportsBody: string;
+  salesHubReportsNotReady: string;
+  salesHubReportSales: string;
+  salesHubReportCommissions: string;
+  salesHubReportSettlements: string;
+  salesHubReportSellers: string;
+  salesHubReportProducts: string;
+  salesHubReportRefunds: string;
   cancel: string;
   productCommissionTitle: string;
   productCommissionSubtitle: string;
@@ -743,13 +782,52 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingLearningCreateBlocked: t(`${NS}.marketing.learningCreateBlocked`),
     salesHubTitle: t(`${NS}.salesHub.title`),
     salesHubSubtitle: t(`${NS}.salesHub.subtitle`),
+    salesHubTabOverview: t(`${NS}.salesHub.tabOverview`),
     salesHubTabSales: t(`${NS}.salesHub.tabSales`),
     salesHubTabCommissions: t(`${NS}.salesHub.tabCommissions`),
     salesHubTabSettlements: t(`${NS}.salesHub.tabSettlements`),
     salesHubTabRules: t(`${NS}.salesHub.tabRules`),
     salesHubTabProducts: t(`${NS}.salesHub.tabProducts`),
+    salesHubTabReports: t(`${NS}.salesHub.tabReports`),
     salesHubEmptyBody: t(`${NS}.salesHub.emptyBody`),
     salesHubMerchantOnly: t(`${NS}.salesHub.merchantOnly`),
+    salesHubKpiRegion: t(`${NS}.salesHub.kpiRegion`),
+    salesHubKpiRevenueExVat: t(`${NS}.salesHub.kpiRevenueExVat`),
+    salesHubKpiConfirmedSales: t(`${NS}.salesHub.kpiConfirmedSales`),
+    salesHubKpiEarnedCommissions: t(`${NS}.salesHub.kpiEarnedCommissions`),
+    salesHubKpiPendingQualification: t(`${NS}.salesHub.kpiPendingQualification`),
+    salesHubKpiReadyForSettlement: t(`${NS}.salesHub.kpiReadyForSettlement`),
+    salesHubKpiPaidInPeriod: t(`${NS}.salesHub.kpiPaidInPeriod`),
+    salesHubKpiUnavailableHint: t(`${NS}.salesHub.kpiUnavailableHint`),
+    salesHubChartTitle: t(`${NS}.salesHub.chartTitle`),
+    salesHubChartEmpty: t(`${NS}.salesHub.chartEmpty`),
+    salesHubFollowUpTitle: t(`${NS}.salesHub.followUpTitle`),
+    salesHubFollowUpEmpty: t(`${NS}.salesHub.followUpEmpty`),
+    salesHubNotReadyTitle: t(`${NS}.salesHub.notReadyTitle`),
+    salesHubNotReadyBody: t(`${NS}.salesHub.notReadyBody`),
+    salesHubDataUnavailable: t(`${NS}.salesHub.dataUnavailable`),
+    salesHubDataUnavailableBody: t(`${NS}.salesHub.dataUnavailableBody`),
+    salesHubEmptySalesTitle: t(`${NS}.salesHub.emptySalesTitle`),
+    salesHubEmptySalesBody: t(`${NS}.salesHub.emptySalesBody`),
+    salesHubEmptyCommissionsTitle: t(`${NS}.salesHub.emptyCommissionsTitle`),
+    salesHubEmptyCommissionsBody: t(`${NS}.salesHub.emptyCommissionsBody`),
+    salesHubEmptySettlementsTitle: t(`${NS}.salesHub.emptySettlementsTitle`),
+    salesHubEmptySettlementsBody: t(`${NS}.salesHub.emptySettlementsBody`),
+    salesHubCtaSalesLinks: t(`${NS}.salesHub.ctaSalesLinks`),
+    salesHubCtaIntegrations: t(`${NS}.salesHub.ctaIntegrations`),
+    salesHubCtaProducts: t(`${NS}.salesHub.ctaProducts`),
+    salesHubCtaViewSales: t(`${NS}.salesHub.ctaViewSales`),
+    salesHubCtaViewCommissions: t(`${NS}.salesHub.ctaViewCommissions`),
+    salesHubCtaSettlements: t(`${NS}.salesHub.ctaSettlements`),
+    salesHubReportsTitle: t(`${NS}.salesHub.reportsTitle`),
+    salesHubReportsBody: t(`${NS}.salesHub.reportsBody`),
+    salesHubReportsNotReady: t(`${NS}.salesHub.reportsNotReady`),
+    salesHubReportSales: t(`${NS}.salesHub.reportSales`),
+    salesHubReportCommissions: t(`${NS}.salesHub.reportCommissions`),
+    salesHubReportSettlements: t(`${NS}.salesHub.reportSettlements`),
+    salesHubReportSellers: t(`${NS}.salesHub.reportSellers`),
+    salesHubReportProducts: t(`${NS}.salesHub.reportProducts`),
+    salesHubReportRefunds: t(`${NS}.salesHub.reportRefunds`),
     cancel: t(`${NS}.cancel`),
     productCommissionTitle: t(`${NS}.productCommission.title`),
     productCommissionSubtitle: t(`${NS}.productCommission.subtitle`),

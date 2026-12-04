@@ -1,0 +1,43 @@
+AIPIFY_SUPPORT — MERCHANT INTAKE RPC V3 PRODUCTION APPLY RESULT
+Token: YES_APPLY_SUPPORT_MERCHANT_INTAKE_RPC_V3_PRODUCTION
+COMPLETE=false (SQL installed; feature gates OFF; no activation; no email; no fixtures)
+
+Target: production qbcqoixhrvhnuwphefvw
+Path: docs/platform/sql-candidates/platform_support_intake_merchant_create_v1_seller_user_id_author_role.sql
+SHA256: ea69b82b8d087f1b145683b31dfd5805d9a6ced8b00fb1291a9402a3bee36d15 — MATCH
+Applied: YES (draft_marker PREPARED_ONLY_platform_support_intake_merchant_create_v1_seller_user_id_author_role)
+V1/V2 install: NOT run (V3 only)
+
+PREFLIGHT (PASS)
+- merchant_rpc absent before apply
+- sales_partner_program_memberships.seller_user_id present; auth_user_id absent
+- author_role_check includes customer (not altered)
+- direction inbound · delivery not_applicable · status open allowed
+- channel/idempotency lacked merchant (candidate extends both)
+- deps present: partner/web intake · _psacv3_* · _psv5_notify_platform_operators_new_ticket
+- platform company present (2697c432-…)
+- partner_src_md5 before e540df9c… · web_src_md5 before 25eb1b4b…
+
+POSTFLIGHT (PASS)
+- platform_support_intake_merchant_create installed
+- _psmiv1_require_merchant_membership uses seller_user_id (not auth_user_id)
+- author_role literal customer; merchant_seller absent
+- channel check includes merchant; idempotency scope includes merchant
+- author_role_check unchanged
+- EXECUTE: authenticated + postgres + service_role on merchant RPC; helper not granted to anon/authenticated
+- anon EXECUTE merchant = false
+- partner_src_md5 after = before (unchanged)
+- web_src_md5 after = before (unchanged)
+- _psv8_trg_notify_new_support_ticket present (notification engine preserved)
+- merchant channel ticket count = 0 (no Production fixtures / no test writes)
+
+GATES (unchanged / OFF)
+- MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED = false
+- MERCHANT_SUPPORT_INTAKE_FEATURE_GATE remains gated off in ordinary code
+- SHARED_MARKETING_PUBLISH_ACTIVATED = false
+- No email · No secrets · No new organizations · No membership edits
+
+Staging E2E 15/15 previously accepted — not re-run (Cost Control V2).
+
+Support Center V2: next in queue (not started).
+END.

@@ -1,0 +1,60 @@
+AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_RESULT
+Agent 4 | 2026-12-04 | helpers=0
+Work: FINANCIAL INTEGRITY CORRECTION
+Worktree: /Users/veltrix/Development/wt-agent4-sales-commission-center-v1-20261204
+Branch: agent4/sales-commission-center-v1-20261204
+Hub: NOT rebuilt (#783). Prior functional merge #785 preserved Agent 1/2 contracts.
+
+────────────────────────────────────────
+1) REJECTED
+────────────────────────────────────────
+File: supabase/migrations/candidates/20261204230000_…_v1.sql
+SHA256: b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+Status: NOT APPROVED (annotated REJECTED in file header)
+
+────────────────────────────────────────
+2) CORRECTED SEALED CANDIDATE
+────────────────────────────────────────
+File: supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+SHA256: 3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+
+Corrections:
+1. Eligibility — earned + payable event_kind + unreserved + refund/chargeback reconcile
+   via _sp_merchant_conversion_settlement_eligible; re-check before approve/paid
+2. Idempotency — sales_partner_merchant_settlement_idempotency (scoped unique + payload_hash);
+   notes never hold canonical identity; mismatch denied; transition replay safe
+3. Lifecycle — lines retained; void → released; paid → paid_locked; no duplicate active allocate
+4. Audit/RLS — record_trust_audit_event (actor/prev/new/ref/reason); RLS on lines + idempotency;
+   _sp_branding_assert_write_actor + tenant_commercial at RPC boundary
+5. Staging tests — scripts/staging/sales-commission-settlement-integrity-e2e.sql
+
+money_transfer=false always. No SQL apply. No Stripe/payouts/email/Production writes.
+
+────────────────────────────────────────
+3) PRESERVED
+────────────────────────────────────────
+Agent 1 verified-payment contract modules/docs — unchanged intent
+Agent 2 activity/results mappers — unchanged; eligibility constants added only
+MERCHANT_LEDGER_CORE_READY=false
+
+────────────────────────────────────────
+4) YES PACK
+────────────────────────────────────────
+docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
+
+YES Staging SCC ledger settlements integrity V2:
+  target=auedugihkduoaikfusqe
+  allow=SQL_READERS_AND_SETTLEMENT_WRITERS
+  production=NO
+  file=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  reject_sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+
+────────────────────────────────────────
+5) VERDICT
+────────────────────────────────────────
+SQL_CANDIDATE=sealed_v2_integrity
+SQL_APPLIED=false
+REJECTED_V1=b7fd39a5…
+COMPLETE=false
+STOP.

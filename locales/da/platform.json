@@ -8663,7 +8663,8 @@
       "phone": "Telefon",
       "assistant": "Assistent",
       "web": "Website",
-      "partner": "Sales Partner"
+      "partner": "Sales Partner",
+      "merchant": "Merchant Sales Partner"
     },
     "templates": {
       "title": "Svarskabeloner",
@@ -8802,7 +8803,10 @@
       "emailSendBlocked": "E-mailafsendelse er ikke konfigureret. Svar gemmes som udkast og sendes aldrig automatisk.",
       "incomingLive": "Indgående",
       "stagingOnly": "Kun staging",
-      "runtimeUnverified": "Runtime ikke bekræftet"
+      "runtimeUnverified": "Runtime ikke bekræftet",
+      "merchant": "Merchant Sales Partner → Aipify Support",
+      "merchantNote": "Merchant-intake-RPC er forberedt. Funktionsporte styrer live oprettelse.",
+      "merchantNoteLive": "Merchant Sales Partner kan åbne Aipify Support-sager på merchant-kanalen."
     },
     "reply": {
       "title": "Svar",
@@ -8872,6 +8876,57 @@
     "attachments": "Bilag",
     "navBadge": {
       "needsAttention": "Supportsager der kræver opmærksomhed"
+    },
+    "v2": {
+      "opsTitle": "Kundeoperationer",
+      "opsEyebrow": "Kun Aipify Platform Support",
+      "opsExclusiveNote": "Dette panel er kun for autoriseret Aipify Platform Support.",
+      "domain": "Verificeret domæne",
+      "domainUnavailable": "Intet verificeret domæne på sagen",
+      "licenseStatus": "Licensstatus",
+      "installationStatus": "Installationsstatus",
+      "lastSignal": "Seneste verificerede signal",
+      "paidServiceStatus": "Betalt tjeneste / ordre",
+      "scope": "Opgavens omfang",
+      "actionsTitle": "Handlinger",
+      "actionsBlockedHint": "Knapper forbliver deaktiverede med præcis årsag indtil Core-adapteren er autoriseret. Private nøgler vises aldrig.",
+      "secureAccessTitle": "Sikker adgang",
+      "secureAccessBody": "Foretræk delegeret collaborator-adgang. Vault og hemmelighedsindhentning er slået fra indtil separat sikkerheds-YES.",
+      "customerInfo": "Kundeinfo",
+      "actions": {
+        "view_public_embed": "Vis installationskode",
+        "copy_public_embed": "Kopiér kode",
+        "verify_installation": "Kontrollér installation",
+        "open_website": "Åbn website",
+        "secure_access": "Sikker adgang",
+        "installation_history": "Installationshistorik"
+      },
+      "services": {
+        "kompisWebStandard": {
+          "name": "Buddy Web — standard (one compatible site)",
+          "description": "Bounded install and verification on one authorized domain."
+        },
+        "kompisWebExtended": {
+          "name": "Buddy Web — extended",
+          "description": "Extended scoped work after approved quote."
+        },
+        "consultingHourly": {
+          "name": "Consulting (hourly)",
+          "description": "Time-based professional services with approved scope."
+        },
+        "kompisBedriftStartup": {
+          "name": "Buddy Company — startup",
+          "description": "Startup assistance for Buddy Company."
+        },
+        "salesPartnerStartup": {
+          "name": "Sales Partner — startup",
+          "description": "Startup assistance for Sales Partner programs."
+        },
+        "specialIntegration": {
+          "name": "Special integration / training",
+          "description": "Quoted special integration or training."
+        }
+      }
     }
   },
   "customersHub": {

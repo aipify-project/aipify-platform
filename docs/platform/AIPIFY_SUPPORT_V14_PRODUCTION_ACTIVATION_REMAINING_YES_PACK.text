@@ -1,0 +1,78 @@
+AIPIFY_SUPPORT V14 — CONSOLIDATED ACTIVATION YES PACK (AFTER PRODUCTION MERCHANT V3 SQL)
+PREPARED ONLY. This file does not authorize gate flips, email, fixtures, or further SQL.
+
+Consumed:
+YES_APPLY_SUPPORT_MERCHANT_INTAKE_RPC_V3_PRODUCTION
+  env=production:qbcqoixhrvhnuwphefvw
+  path=docs/platform/sql-candidates/platform_support_intake_merchant_create_v1_seller_user_id_author_role.sql
+  SHA256=ea69b82b8d087f1b145683b31dfd5805d9a6ced8b00fb1291a9402a3bee36d15
+  Applied. Do not reapply. Staging E2E 15/15 accepted. No Production fixtures. Gates OFF.
+
+Consumed activation:
+YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION
+  MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED=true
+  MERCHANT_SUPPORT_INTAKE_FEATURE_GATE=true
+  Gates ON in ordinary code (this PR). SHARED_MARKETING_PUBLISH_ACTIVATED remains false.
+
+Coordinate with Agent 4 Production merchant activation before flipping APP/API gates.
+Do not flip gates if Agent 4 Production merchant program/membership activation is incomplete.
+
+═══════════════════════════════════════════════════════════════════════════════
+1) MERCHANT SUPPORT MODULE ACTIVATION (ordinary code — after Agent 4 Prod ready)
+═══════════════════════════════════════════════════════════════════════════════
+YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION — CONSUMED (see RESULT)
+  Was flip ONLY:
+    MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED = true
+    MERCHANT_SUPPORT_INTAKE_FEATURE_GATE = true (or named env equivalent)
+  Preserve fail-closed deny when membership/program invalid.
+  No SQL. No email. No fixtures.
+  Depends: Agent 4 Production merchant activation evidence + this V3 RPC postflight PASS.
+
+YES_SUPPORT_MODULE_CHANNEL_E2E
+  Authenticated APP/API journey proof after gate flip.
+  Assert: seller/owner create · idempotency · platform routing · deny inactive/cross-program/GP/anonymous.
+  Production ticket writes only if this token explicitly names Production actors; otherwise Staging-first.
+
+═══════════════════════════════════════════════════════════════════════════════
+2) SHARED MARKETING PUBLICATION NOTICE BRIDGE
+═══════════════════════════════════════════════════════════════════════════════
+YES_STAGING_SHARED_MARKETING_PUBLICATION_NOTICE_BRIDGE
+  Connect deliverSharedMarketingPublicationNotices to Agent 4 committed publish events only.
+  No duplicate notices on replay. No draft/suspended/cross-program recipients. No email.
+  SHARED_MARKETING_PUBLISH_ACTIVATED stays off unless this YES explicitly names flag flip.
+
+═══════════════════════════════════════════════════════════════════════════════
+3) BOUNDED EMAIL TRANSPORT TEST (STAGING ONLY UNTIL FILLED)
+═══════════════════════════════════════════════════════════════════════════════
+YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named — REQUIRED>
+  event=<support_public_reply|sales_partner.message_received|announcement_published>
+  from=<verified sender — REQUIRED>
+  reply_to=<verified reply-to — REQUIRED>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+  No public support@ address. Invalid until recipients/from/reply_to filled.
+
+═══════════════════════════════════════════════════════════════════════════════
+4) OPTIONAL STAGING CLEANUP
+═══════════════════════════════════════════════════════════════════════════════
+YES_STAGING_MERCHANT_INTAKE_E2E_USER_SEED_CLEANUP
+  delete only auth.users + public.users for …e001/…e0a1/…e099
+  No Production. No membership edits beyond seed users.
+
+═══════════════════════════════════════════════════════════════════════════════
+5) NEXT QUEUE (SEPARATE JOB — NOT AUTHORIZED HERE)
+═══════════════════════════════════════════════════════════════════════════════
+Support Center V2 / Communication Center functional review
+  Owner defects when that job starts: feedback form send · notifications hang · unread clear · full review.
+
+FORBIDDEN without a new named YES
+- Reapply merchant V1/V2/V3 SQL
+- Production fixtures / test ticket writes
+- Email send
+- Secret / env rotation beyond named gate flip
+- New organizations
+- Weakening author_role_check or membership validation
+
+END.

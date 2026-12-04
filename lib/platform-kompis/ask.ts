@@ -15,6 +15,9 @@ import {
   resolvePlatformKompisPageContext,
   toSafePageContextPayload,
 } from "./page-context";
+import { attachKompisKnowledgeVideosToAsk } from "@/lib/platform-kompis-knowledge-video/ask-attachment";
+import type { KompisKnowledgeVideoRecommendation } from "@/lib/platform-kompis-knowledge-video/recommendation";
+import type { KompisKnowledgeVideo } from "@/lib/platform-kompis-knowledge-video/types";
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "./persistence";
 import type { PlatformKompisScope } from "./scope";
 
@@ -44,6 +47,11 @@ export type PlatformKompisAskInput = {
   /** Staging/unit harness only — never from client body. */
   forceFaqPersistence?: boolean;
   faqEvidenceLoader?: typeof loadAuthorizedFaqEvidenceForAsk;
+  /**
+   * Optional authorized video list — server-resolved only.
+   * Empty / omitted keeps commercial Core retrieval unchanged.
+   */
+  knowledgeVideos?: readonly KompisKnowledgeVideo[];
 };
 
 export type PlatformKompisAskResult = {
@@ -56,6 +64,7 @@ export type PlatformKompisAskResult = {
   usedTool: boolean;
   errorCode?: string;
   faqEvidenceCount?: number;
+  videoRecommendations?: KompisKnowledgeVideoRecommendation[];
 };
 
 function classifyTask(message: string): PlatformKompisRouteTask {
@@ -206,6 +215,13 @@ export async function askPlatformKompis(
       kind: source.kind,
     }));
 
+    const videoRecommendations = attachKompisKnowledgeVideosToAsk({
+      scope: input.scope,
+      videos: input.knowledgeVideos ?? [],
+      allowedProductRefs: input.allowedProductRefs,
+      allowedPanelRefs: input.allowedPanelRefs,
+    });
+
     return {
       ok: true,
       answer,
@@ -215,6 +231,7 @@ export async function askPlatformKompis(
       confidence: answerBody.confidence ?? (faqEvidence.length > 0 ? "high" : null),
       usedTool: Boolean(answerBody.liveIntegrationToolUsed),
       faqEvidenceCount: faqEvidence.length,
+      videoRecommendations,
     };
   } catch {
     if (faqEvidence.length > 0) {
@@ -234,6 +251,12 @@ export async function askPlatformKompis(
         confidence: "high",
         usedTool: false,
         faqEvidenceCount: faqEvidence.length,
+        videoRecommendations: attachKompisKnowledgeVideosToAsk({
+          scope: input.scope,
+          videos: input.knowledgeVideos ?? [],
+          allowedProductRefs: input.allowedProductRefs,
+          allowedPanelRefs: input.allowedPanelRefs,
+        }),
       };
     }
     return {
