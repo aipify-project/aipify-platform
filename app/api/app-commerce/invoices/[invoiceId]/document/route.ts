@@ -68,6 +68,7 @@ export async function GET(request: Request, context: RouteContext) {
     const known = await readKnownStripeBillingRefsForOrganization({
       supabase: admin,
       organizationId: tenant.organizationId,
+      customerId: tenant.customerId ?? tenant.organizationId,
     });
 
     // Authorize: invoice must belong to this Stripe customer (list/known merge).
