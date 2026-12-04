@@ -12,7 +12,11 @@ export const CANONICAL_STRIPE_WEBHOOK_URL =
 export const LEGACY_STRIPE_WEBHOOK_URL =
   "https://api.aipify.ai/webhooks/stripe" as const;
 
-export type StripeWebhookEndpointClass = "canonical" | "legacy" | "unknown" | "missing";
+/** Legacy LIVE destination currently failing Stripe retries (P0 incident). */
+export const LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL =
+  "https://aipify.tech/api/payments/stripe/webhook" as const;
+
+export type StripeWebhookEndpointClass = "canonical" | "legacy" | "legacy_tech" | "unknown" | "missing";
 
 export type StripeFulfillmentHealthSignal = {
   /** Agent 1 publishes this when Core has verified processing evidence. */
@@ -59,6 +63,7 @@ export function classifyStripeWebhookUrl(url: string | null | undefined): Stripe
   if (!normalized) return "missing";
   if (normalized === CANONICAL_STRIPE_WEBHOOK_URL) return "canonical";
   if (normalized === LEGACY_STRIPE_WEBHOOK_URL) return "legacy";
+  if (normalized === LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL) return "legacy_tech";
   return "unknown";
 }
 
@@ -75,10 +80,13 @@ export function buildStripeWebhookHealthView(input: {
   const signal = input.fulfillment;
   const now = input.now ?? new Date();
 
-  if (endpointClass === "legacy") {
+  if (endpointClass === "legacy" || endpointClass === "legacy_tech") {
     return {
       endpointClass,
-      configuredUrlLabel: LEGACY_STRIPE_WEBHOOK_URL,
+      configuredUrlLabel:
+        endpointClass === "legacy_tech"
+          ? LEGACY_AIPIFY_TECH_STRIPE_WEBHOOK_URL
+          : LEGACY_STRIPE_WEBHOOK_URL,
       phase: "error",
       status: "degraded",
       detailKey: "legacyEndpoint",
