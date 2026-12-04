@@ -69,16 +69,17 @@ SQL · Stripe · payouts · Product Store/SLC rebuild · demodata · unnecessary
 ================================================================
 GITHUB LINKS (fill after push)
 ================================================================
-Commit: b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466
-AGENTS.md: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/AGENTS.md
-Design rule: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/.cursor/rules/aipify-global-design-standard.mdc
-Approval rule: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/.cursor/rules/aipify-protected-sql-approval-documentation.mdc
-Ledger route: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/app/api/app/sales-partner/ledger/route.ts
-Contracts: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/lib/sales-partner-commercial-product/merchant-ledger-contracts.ts
-Numeric display: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/lib/sales-partner-commercial-product/ledger-numeric-display.ts
-Activity panel: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/components/app/sales-partner-commercial/SalesPartnerDashboardActivityPanel.tsx
-Results panel: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/components/app/sales-partner-commercial/SalesPartnerDashboardResultsPanel.tsx
-This RESULT: https://github.com/aipify-project/aipify-platform/blob/b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466/docs/platform/AIPIFY_SALES_PARTNER_DASHBOARD_V1-Agent2_ACTIVITY_RESULTS_RESULT.text
+Commit: e52ea212c63d6cc5628178edb0ff12bc560d5fc5
+Code commit: b2c9cfbecadec0f1cb7cccb8570e42d6d8d95466
+AGENTS.md: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/AGENTS.md
+Design rule: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/.cursor/rules/aipify-global-design-standard.mdc
+Approval rule: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/.cursor/rules/aipify-protected-sql-approval-documentation.mdc
+Ledger route: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/app/api/app/sales-partner/ledger/route.ts
+Contracts: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/lib/sales-partner-commercial-product/merchant-ledger-contracts.ts
+Numeric display: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/lib/sales-partner-commercial-product/ledger-numeric-display.ts
+Activity panel: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/components/app/sales-partner-commercial/SalesPartnerDashboardActivityPanel.tsx
+Results panel: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/components/app/sales-partner-commercial/SalesPartnerDashboardResultsPanel.tsx
+This RESULT: https://github.com/aipify-project/aipify-platform/blob/e52ea212c63d6cc5628178edb0ff12bc560d5fc5/docs/platform/AIPIFY_SALES_PARTNER_DASHBOARD_V1-Agent2_ACTIVITY_RESULTS_RESULT.text
 
 VISUAL_QA: BLOCKED (no authenticated browser session in this run)
 CODE_LIVE: pending ordinary auto-merge / Vercel when CI green
