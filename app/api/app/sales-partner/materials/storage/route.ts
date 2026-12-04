@@ -26,7 +26,7 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
  */
 export async function POST(request: Request) {
   try {
-    const access = await resolveCommercialPanelAccess({ prefer: "tenant_commercial" });
+    const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
     if (access.kind === "unauthorized") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
     }
@@ -156,7 +156,7 @@ export async function POST(request: Request) {
 
 export async function GET(request: Request) {
   try {
-    const access = await resolveCommercialPanelAccess({ prefer: "tenant_commercial" });
+    const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
     if (access.kind === "unauthorized") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
     }
