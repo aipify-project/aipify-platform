@@ -1,0 +1,48 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_VIDEO — Remaining YES PACK (Storage + Production)
+Date: 2026-12-04 | Agent 5
+
+Staging consolidated activation is COMPLETE (persistence Preview ON, HTTP E2E PASS, UI wired).
+Below is NOT approved by this pack. Quote exact tokens to authorize.
+
+## A) Private storage (Staging first)
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_STAGING
+
+Apply executable candidate only after SHA verify:
+- File: docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+- SHA256: 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+- Project: auedugihkduoaikfusqe (Staging ONLY)
+- Then enable signed-URL mint in signed-playback (remove mintPendingStorageYes gate)
+
+Prepared reference (no DDL):
+- docs/platform/sql-candidates/kompis_knowledge_video_private_storage_v1.sql
+- SHA256: 23e0726c791aee7c2e0dbb2229222e7884f856d1bfc2a26f9c7eff3560e95bff
+
+Do not create bucket / policies without this YES.
+
+## B) Production SQL (sealed V3.1)
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_PRODUCTION
+
+- Same sealed V3.1 candidate already Staging-applied
+- File: docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
+- SHA256: d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+- Project: qbcqoixhrvhnuwphefvw
+- Separate Production YES required. No Staging reapply.
+
+## C) Production persistence
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_PRODUCTION
+
+- PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true on Production only after B (+ storage as required)
+- Preview already has Staging persistence; do not assume Production inherits it
+
+## D) Still forbidden without named YES
+
+- External YouTube publication workflow
+- Commercial Kompis Core / Web / Bedrift corpus changes
+- Physical Storage object delete
+- Paid API calls
+- UI rebuild / new dashboard architecture
+
+STATUS: AWAITING exact owner YES per item A–C (and D if needed).

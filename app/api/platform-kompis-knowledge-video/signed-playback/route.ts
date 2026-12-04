@@ -2,11 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   authorizeKompisKnowledgeVideoSignedPlayback,
   isKompisKnowledgeVideoPersistenceEnabled,
+  isKompisKnowledgeVideoStorageEnabled,
   knowledgeVideoUnavailablePayload,
-  parseKompisKnowledgeVideo,
+  KOMPIS_KNOWLEDGE_VIDEO_SIGNED_URL_TTL_SECONDS,
+  KOMPIS_KNOWLEDGE_VIDEO_STORAGE_BUCKET,
+  parseKompisKnowledgeVideoList,
 } from "@/lib/platform-kompis-knowledge-video";
+import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const WORKSPACES: readonly PlatformKompisWorkspace[] = [
   "app",
@@ -17,7 +22,7 @@ const WORKSPACES: readonly PlatformKompisWorkspace[] = [
 
 /**
  * Authorize short-lived private MP4 playback.
- * Does not mint until persistence + storage YES; never returns a public bucket URL.
+ * Scope from resolvePlatformKompisAskAccess; metadata from service_role internal filter.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -43,36 +48,89 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: "workspace_not_allowed" }, { status: 403 });
     }
 
-    const { data, error } = await supabase.rpc("get_kompis_knowledge_video", {
+    const access = await resolvePlatformKompisAskAccess({
+      supabase,
+      requestedWorkspace: workspaceParam as PlatformKompisWorkspace,
+    });
+    if (!access.ok) {
+      return NextResponse.json({ ok: false, error: access.error }, { status: access.status });
+    }
+
+    const scope = buildPlatformKompisScope({
+      workspace: access.workspace,
+      locale,
+      organizationId: access.organizationId,
+      programScopeId: access.programScopeId,
+      isPlatformOperator: access.isPlatformOperator,
+    });
+    if (scope.audiences.length === 0) {
+      return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 });
+    }
+
+    const service = createServiceRoleClient();
+    const { data, error } = await service.rpc("_kompis_knowledge_video_filter_internal", {
+      p_request_audiences: [...scope.audiences],
+      p_workspace: access.workspace,
+      p_program_scope: access.programScopeId,
+      p_allowed_product_refs: [],
+      p_allowed_panel_refs: [],
+      p_locale: locale,
       p_video_id: videoId,
     });
     if (error) {
       return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
     }
-    const video = parseKompisKnowledgeVideo(data);
+
+    const payload = (data ?? {}) as { items?: unknown };
+    const items = parseKompisKnowledgeVideoList(payload.items);
+    const video = items[0] ?? null;
     if (!video) {
       return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 });
     }
 
-    const scope = buildPlatformKompisScope({
-      workspace: workspaceParam as PlatformKompisWorkspace,
-      locale,
-      isPlatformOperator: workspaceParam === "platform" || workspaceParam === "support",
-    });
     const authz = authorizeKompisKnowledgeVideoSignedPlayback({ video, scope });
     if (!authz.ok) {
       return NextResponse.json({ ok: false, error: authz.reason }, { status: 403 });
+    }
+
+    if (!isKompisKnowledgeVideoStorageEnabled()) {
+      return NextResponse.json({
+        ok: true,
+        authorized: true,
+        path: authz.path,
+        expiresIn: authz.expiresIn,
+        bucket: authz.bucket,
+        signedUrl: null,
+        mintPendingStorageYes: true,
+      });
+    }
+
+    const ttl = Math.min(
+      authz.expiresIn,
+      KOMPIS_KNOWLEDGE_VIDEO_SIGNED_URL_TTL_SECONDS,
+    );
+    const { data: signed, error: signedError } = await service.storage
+      .from(KOMPIS_KNOWLEDGE_VIDEO_STORAGE_BUCKET)
+      .createSignedUrl(authz.path, ttl);
+    if (signedError || !signed?.signedUrl) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "signed_url_failed",
+          detail: signedError?.message ?? "missing_signed_url",
+        },
+        { status: 503 },
+      );
     }
 
     return NextResponse.json({
       ok: true,
       authorized: true,
       path: authz.path,
-      expiresIn: authz.expiresIn,
+      expiresIn: ttl,
       bucket: authz.bucket,
-      /** Storage mint remains separate YES — client must not invent public URLs. */
-      signedUrl: null,
-      mintPendingStorageYes: true,
+      signedUrl: signed.signedUrl,
+      mintPendingStorageYes: false,
     });
   } catch {
     return NextResponse.json({ ok: false, error: "failed" }, { status: 500 });

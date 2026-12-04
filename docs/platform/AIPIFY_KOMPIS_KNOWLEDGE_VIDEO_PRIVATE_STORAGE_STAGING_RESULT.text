@@ -1,0 +1,61 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_STAGING_RESULT
+Date: 2026-12-04 | Agent 5 | Cost Control V2
+
+YES: YES_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_STAGING
+Target: Staging ONLY `auedugihkduoaikfusqe`
+Executable: docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+SHA256: 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+Prepared artifact NOT applied as a separate migration.
+Production unchanged.
+
+------------------------------------------------------------------------------
+Pre-apply gate
+------------------------------------------------------------------------------
+PASS exact path + SHA256 + YES PACK match
+PASS dependencies: storage.buckets/objects, is_platform_admin, V3.1 tables/helpers
+PASS rollback SQL present:
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1_ROLLBACK.sql
+
+------------------------------------------------------------------------------
+Staging apply
+------------------------------------------------------------------------------
+PASS bucket kompis-knowledge-videos created (public=false, 200 MiB, video/mp4)
+PASS policies: admin select/insert/update for authenticated; no anon/public select
+PASS register_kompis_knowledge_video_storage_path granted to authenticated
+PASS Preview env PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED=true
+PASS Production storage env absent
+
+------------------------------------------------------------------------------
+Post-apply video flow verification
+------------------------------------------------------------------------------
+Script: scripts/kompis-knowledge-video-private-storage-staging-verify.mjs
+
+1  PASS Admin MP4 upload (admin RPC gate → service-role signed upload mint)
+2  PASS Preview/playback HTTP 200 via signed URL
+3  PASS Language + audience targeting (en/no + APP/Growth)
+4  PASS Publish APP customers
+5  PASS Publish Growth Partners
+6  PASS Combined APP + Growth
+7  PASS Excluded audiences (merchant / cross-audience)
+8  PASS Kompis-authorized recommendation retrieval + locale gate
+9  PASS Private bucket; anon denied
+10 PASS Signed URL TTL ≤ 120s
+11 PASS Expired URL rejected (HTTP 400 after 1s TTL)
+12 PASS Archived video blocked from new authz/playback filter
+13 PASS Invalid mime / >200 MiB rejected by contract
+14 PASS Audit trail + suspended admin denied
+15 BLOCKED Mobile playback — no authorized browser/mobile session in this run
+     (server-side mint + TTL + archive gates verified)
+
+APP wiring (existing Knowledge Center only):
+- upload-intent route
+- signed-playback mints URL when storage env ON
+- admin panel MP4 file picker when storageEnabled
+
+------------------------------------------------------------------------------
+STATUS
+------------------------------------------------------------------------------
+STAGING STORAGE APPLY + FUNCTIONAL VERIFY: PASS
+(with MOBILE_PLAYBACK BLOCKED / noted — not a storage SQL failure)
+
+Production: STOP — see Production YES PACK.

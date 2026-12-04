@@ -1,0 +1,80 @@
+# AIPIFY — Kompis Knowledge Video Consolidated Staging Activation RESULT
+Date: 2026-12-04 | Agent 5 | Cost Control V2
+
+YES executed:
+- YES_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_STAGING
+- YES_KOMPIS_KNOWLEDGE_VIDEO_HTTP_E2E_STAGING
+Storage prepare-only (no create/apply). No Production SQL. No Production persistence. No YouTube publish. No commercial Core changes. No paid APIs. V3.1 not reapplied.
+
+Environment: STAGING ONLY — Supabase `auedugihkduoaikfusqe`
+Vercel: `aipify-platform` Preview only (`prj_tPgcqwgUAAkGvBy802arVXVYf1fv`)
+Production Supabase `qbcqoixhrvhnuwphefvw` and Production Vercel env untouched.
+
+------------------------------------------------------------------------------
+1) Persistence activation — PASS
+------------------------------------------------------------------------------
+PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true
+Applied to Vercel Preview for project aipify-platform.
+Production listing: no PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_* match (Production unchanged).
+
+------------------------------------------------------------------------------
+2) Private video storage — PREPARED (awaiting YES)
+------------------------------------------------------------------------------
+Bucket: kompis-knowledge-videos
+Contract: private; admin upload; video/mp4 ≤ 200 MiB; path videos/.../*.mp4;
+audience-scoped playback authz; signed URL TTL ≤ 120s; no anon/public; audit;
+version/archive via Core status (no physical delete policy).
+
+Prepared (no DDL):
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_v1.sql
+  SHA256: 23e0726c791aee7c2e0dbb2229222e7884f856d1bfc2a26f9c7eff3560e95bff
+
+Executable candidate (NOT applied):
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+  Mirror: supabase/migrations/candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+  SHA256: 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+
+TS contract: lib/platform-kompis-knowledge-video/storage-contract.ts
+signed-playback remains mintPendingStorageYes / signedUrl=null until storage YES.
+
+------------------------------------------------------------------------------
+3) Functional HTTP E2E (persistence ON) — PASS
+------------------------------------------------------------------------------
+Script: scripts/kompis-knowledge-video-http-e2e-staging.mjs
+Synthetic Staging content only. Cleaned up after run.
+
+PASS HTTP_UNAUTHORIZED_DENIED
+PASS HTTP_ADMIN_CREATE_DRAFT
+PASS HTTP_EDIT_TARGETING_LANGUAGE
+PASS HTTP_PUBLISH_INTERNAL
+PASS HTTP_APP_CUSTOMER_AUTHORIZED
+PASS HTTP_GROWTH_PARTNER_AUTHORIZED
+PASS HTTP_MERCHANT_EXCLUDED
+PASS HTTP_KOMPIS_RECOMMEND_AUTHORIZED
+PASS HTTP_STORAGE_PLAYBACK_BLOCKED
+PASS HTTP_ARCHIVE_REMOVES_CUSTOMER
+PASS HTTP_PERSISTENCE_ON
+PASS CLEANUP
+
+------------------------------------------------------------------------------
+4) Functional UI integration — PASS (existing Knowledge Center)
+------------------------------------------------------------------------------
+No new dashboard architecture.
+- Server injects Core locale registry on create_draft (actions route).
+- Admin panel: locale picker, targeting edit, approve_public vs publish_public,
+  MP4 blocked until storage YES, archive.
+- i18n keys added en/no/sv/da/pl/uk (approvePublic, updateTargeting, fieldLocales, localesHint).
+- Mount unchanged: KnowledgeCenterWorkspace → Videos tab.
+
+------------------------------------------------------------------------------
+Explicit non-actions
+------------------------------------------------------------------------------
+- Did not reapply V3.1 SQL
+- Did not create Storage bucket / policies
+- Did not flip Production persistence
+- Did not apply Production SQL
+- Did not publish YouTube / change commercial Kompis Core
+- Did not run unnecessary full builds
+
+STATUS: STAGING ACTIVATION COMPLETE for persistence + HTTP E2E + UI.
+Storage + Production remain AWAITING separate YES (see remaining pack).

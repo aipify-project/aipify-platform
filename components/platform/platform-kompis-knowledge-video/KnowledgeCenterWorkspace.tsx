@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import { KnowledgeEvolutionCenterPanel } from "@/components/platform/platform-knowledge-evolution";
 import type { KnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
@@ -42,7 +43,7 @@ export function KnowledgeCenterWorkspace({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className={PlatformLayoutClasses.sectionGap}>
       <nav className="flex flex-wrap gap-2" aria-label={videoLabels.title}>
         {tabs.map((entry) => {
           const active = tab === entry.id;
@@ -51,10 +52,8 @@ export function KnowledgeCenterWorkspace({
             <button
               key={entry.id}
               type="button"
-              className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
-                active
-                  ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500"
-                  : "border-slate-200 bg-white text-slate-700 hover:border-violet-300"
+              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition ring-1 ${
+                active ? PlatformLayoutClasses.tabActive : PlatformLayoutClasses.tabIdle
               }`}
               aria-pressed={active}
               onClick={() => setTab(entry.id)}

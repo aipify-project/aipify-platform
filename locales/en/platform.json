@@ -9930,25 +9930,25 @@
       "platform_support": "Platform Support"
     },
     "audiencesGroup": "Target audiences",
-    "audiencesPendingPersistence": "Audience selection is ready in UI. Database persistence awaits owner YES for the additive schema pack.",
+    "audiencesPendingPersistence": "Audience selection is ready. Saving audiences becomes available after knowledge activation.",
     "knowledgeVideo": {
       "tabVideos": "Videos",
       "tabEvolution": "Evolution",
       "tabClassification": "Classification",
       "title": "Training videos",
       "subtitle": "Manage language-independent training videos for APP customers, Growth Partners, and authorized internal workspaces. Public YouTube publishing is a separate explicit choice.",
-      "sqlPendingTitle": "Video tables are not active yet",
-      "sqlPendingBody": "Create, publish, and distribution stay fail-closed until the owner approves and applies the Knowledge Video SQL pack.",
+      "sqlPendingTitle": "Training videos are not ready yet",
+      "sqlPendingBody": "Create, publish, and distribution stay unavailable until Aipify activates training video storage for this environment.",
       "emptyTitle": "No training videos yet",
-      "emptyBody": "Approved editors can register a YouTube video ID or prepare an MP4 upload after SQL activation.",
+      "emptyBody": "Approved editors can register a YouTube video ID or upload an MP4 training video.",
       "emptyCta": "Start with a draft targeted to APP customers or Growth Partners — never default to all audiences.",
       "retry": "Retry",
       "createTitle": "Create video draft",
       "fieldTitle": "Title",
       "fieldDescription": "Description",
       "fieldYoutubeId": "YouTube video ID",
-      "fieldProductRefs": "Product refs (comma-separated)",
-      "fieldPanelRefs": "Panel refs (comma-separated)",
+      "fieldProductRefs": "Related products (optional)",
+      "fieldPanelRefs": "Related panels (optional)",
       "sourceYoutube": "YouTube ID",
       "sourceUpload": "MP4 upload",
       "previewAudiences": "Audience selection is not authorization. Merchant sellers never inherit Aipify internal sales archives.",
@@ -9957,7 +9957,7 @@
       "archive": "Archive",
       "replaceVersion": "Replace version",
       "publicRequiresApproval": "Public publish requires a separate explicit approval.",
-      "uploadProgress": "MP4 upload minting activates after storage SQL YES. Use YouTube ID for contract testing until then.",
+      "uploadProgress": "MP4 upload becomes available after private storage is activated. Use a YouTube video ID until then.",
       "validationError": "Validation failed",
       "cancel": "Cancel",
       "duration": "Duration",
@@ -9968,7 +9968,11 @@
       "classificationSubtitle": "Articles with empty audiences stay fail-closed for Kompis retrieval until an authorized editor classifies them.",
       "classificationEmpty": "No articles are waiting for audience classification.",
       "classifySave": "Save audiences",
-      "noAutoPublishNote": "Knowledge improvements never auto-publish. Human approval is required before live retrieval."
+      "noAutoPublishNote": "Knowledge improvements never auto-publish. Human approval is required before live retrieval.",
+      "approvePublic": "Approve for public",
+      "updateTargeting": "Save targeting",
+      "fieldLocales": "Languages",
+      "localesHint": "Languages come from the Core locale registry. Training videos stay language-independent unless you narrow the set."
     }
   }
 }
