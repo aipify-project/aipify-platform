@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   authorizeKompisKnowledgeVideoSignedPlayback,
   isKompisKnowledgeVideoPersistenceEnabled,
+  isKompisKnowledgeVideoStorageEnabled,
   knowledgeVideoUnavailablePayload,
+  KOMPIS_KNOWLEDGE_VIDEO_SIGNED_URL_TTL_SECONDS,
+  KOMPIS_KNOWLEDGE_VIDEO_STORAGE_BUCKET,
   parseKompisKnowledgeVideoList,
 } from "@/lib/platform-kompis-knowledge-video";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
@@ -90,14 +93,44 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: authz.reason }, { status: 403 });
     }
 
+    if (!isKompisKnowledgeVideoStorageEnabled()) {
+      return NextResponse.json({
+        ok: true,
+        authorized: true,
+        path: authz.path,
+        expiresIn: authz.expiresIn,
+        bucket: authz.bucket,
+        signedUrl: null,
+        mintPendingStorageYes: true,
+      });
+    }
+
+    const ttl = Math.min(
+      authz.expiresIn,
+      KOMPIS_KNOWLEDGE_VIDEO_SIGNED_URL_TTL_SECONDS,
+    );
+    const { data: signed, error: signedError } = await service.storage
+      .from(KOMPIS_KNOWLEDGE_VIDEO_STORAGE_BUCKET)
+      .createSignedUrl(authz.path, ttl);
+    if (signedError || !signed?.signedUrl) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "signed_url_failed",
+          detail: signedError?.message ?? "missing_signed_url",
+        },
+        { status: 503 },
+      );
+    }
+
     return NextResponse.json({
       ok: true,
       authorized: true,
       path: authz.path,
-      expiresIn: authz.expiresIn,
+      expiresIn: ttl,
       bucket: authz.bucket,
-      signedUrl: null,
-      mintPendingStorageYes: true,
+      signedUrl: signed.signedUrl,
+      mintPendingStorageYes: false,
     });
   } catch {
     return NextResponse.json({ ok: false, error: "failed" }, { status: 500 });

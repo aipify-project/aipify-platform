@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   isKompisKnowledgeVideoPersistenceEnabled,
+  isKompisKnowledgeVideoPath,
+  isKompisKnowledgeVideoStorageEnabled,
   knowledgeVideoUnavailablePayload,
   listKompisKnowledgeVideoCaptionLocales,
   parseKompisKnowledgeVideoList,
@@ -79,18 +81,29 @@ export async function POST(request: NextRequest) {
       }
     }
     if (body.action === "create_draft" && source === "upload_mp4") {
-      const storagePath =
-        typeof body.storage_path === "string" ? body.storage_path.trim() : "";
-      if (!storagePath) {
+      if (!isKompisKnowledgeVideoStorageEnabled()) {
         return NextResponse.json(
           {
             ok: false,
             error: "storage_pending",
             reason: "mp4_storage_yes_required",
             message:
-              "MP4 drafts require private storage path registration after storage SQL YES. Use YouTube ID until then.",
+              "MP4 drafts require private storage activation. Use YouTube ID until then.",
           },
           { status: 409 },
+        );
+      }
+      const storagePath =
+        typeof body.storage_path === "string" ? body.storage_path.trim() : "";
+      if (!storagePath || !isKompisKnowledgeVideoPath(storagePath)) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "validation_failed",
+            reason: "invalid_storage_path",
+            message: "MP4 drafts require a validated private storage path from upload-intent.",
+          },
+          { status: 400 },
         );
       }
     }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   isKompisKnowledgeVideoPersistenceEnabled,
+  isKompisKnowledgeVideoStorageEnabled,
   knowledgeVideoUnavailablePayload,
   parseKompisKnowledgeVideoList,
 } from "@/lib/platform-kompis-knowledge-video";
@@ -47,6 +48,7 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       persistenceEnabled: true,
+      storageEnabled: isKompisKnowledgeVideoStorageEnabled(),
       items: parseKompisKnowledgeVideoList(data),
     });
   } catch {

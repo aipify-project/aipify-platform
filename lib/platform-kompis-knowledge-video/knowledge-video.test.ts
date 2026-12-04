@@ -65,7 +65,11 @@ assert.equal(validateKompisKnowledgeVideoUpload({
   byteSize: 1024,
 }).ok, false);
 
-assert.equal(isKompisKnowledgeVideoPath("videos/demo/master-001.mp4"), true);
+assert.equal(
+  isKompisKnowledgeVideoPath("videos/11111111-1111-4111-8111-111111111111/v1/master-001.mp4"),
+  true,
+);
+assert.equal(isKompisKnowledgeVideoPath("videos/demo/master-001.mp4"), false);
 assert.equal(isKompisKnowledgeVideoPath("../secret.mp4"), false);
 
 const appScope = buildPlatformKompisScope({ workspace: "app", locale: "en" });
@@ -245,7 +249,12 @@ assert.deepEqual(
 );
 
 const signed = authorizeKompisKnowledgeVideoSignedPlayback({
-  video: { ...baseVideo, source: "upload_mp4", youtubeVideoId: null, storagePath: "videos/demo/master.mp4" },
+  video: {
+    ...baseVideo,
+    source: "upload_mp4",
+    youtubeVideoId: null,
+    storagePath: "videos/11111111-1111-4111-8111-111111111111/v1/master.mp4",
+  },
   scope: appScope,
   allowedProductRefs: ["kompis_web"],
   allowedPanelRefs: ["install"],

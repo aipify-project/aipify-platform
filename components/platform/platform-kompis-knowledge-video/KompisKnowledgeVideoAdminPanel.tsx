@@ -5,6 +5,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
+  KOMPIS_KNOWLEDGE_VIDEO_MAX_UPLOAD_BYTES,
   listKompisKnowledgeVideoCaptionLocales,
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
@@ -14,6 +15,7 @@ import {
   type KompisKnowledgeVideoAdminLabels,
   type KompisKnowledgeVideoSource,
 } from "@/lib/platform-kompis-knowledge-video";
+import { createClient as createBrowserSupabase } from "@/lib/supabase/client";
 import { KompisKnowledgeVideoCard } from "./KompisKnowledgeVideoCard";
 
 const PRODUCT_REF_OPTIONS = listKompisKnowledgeVideoProductRefs();
@@ -36,6 +38,7 @@ export function KompisKnowledgeVideoAdminPanel({
   const [items, setItems] = useState<KompisKnowledgeVideo[]>([]);
   const [loading, setLoading] = useState(true);
   const [persistenceEnabled, setPersistenceEnabled] = useState(false);
+  const [storageEnabled, setStorageEnabled] = useState(false);
   const [sqlPending, setSqlPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -43,6 +46,7 @@ export function KompisKnowledgeVideoAdminPanel({
   const [description, setDescription] = useState("");
   const [youtubeId, setYoutubeId] = useState("");
   const [source, setSource] = useState<KompisKnowledgeVideoSource>("youtube_id");
+  const [mp4File, setMp4File] = useState<File | null>(null);
   const [audiences, setAudiences] = useState<PlatformKompisAudience[]>([]);
   const [productRefs, setProductRefs] = useState("");
   const [panelRefs, setPanelRefs] = useState("");
@@ -58,17 +62,20 @@ export function KompisKnowledgeVideoAdminPanel({
         ok?: boolean;
         reason?: string;
         persistenceEnabled?: boolean;
+        storageEnabled?: boolean;
         items?: unknown;
         message?: string;
       };
       if (json.reason === "knowledge_video_sql_pending") {
         setSqlPending(true);
         setPersistenceEnabled(false);
+        setStorageEnabled(false);
         setItems([]);
         return;
       }
       setSqlPending(false);
       setPersistenceEnabled(json.persistenceEnabled === true);
+      setStorageEnabled(json.storageEnabled === true);
       setItems(parseKompisKnowledgeVideoList(json.items ?? json));
       if (!res.ok && json.ok === false) {
         setError(json.message ?? labels.sqlPendingTitle);
@@ -119,30 +126,84 @@ export function KompisKnowledgeVideoAdminPanel({
 
   const handleCreate = useCallback(async () => {
     if (!title.trim()) return;
-    const validation = validateKompisKnowledgeVideoUpload({
-      source,
-      youtubeVideoId: source === "youtube_id" ? youtubeId : null,
-      mimeType: source === "upload_mp4" ? "video/mp4" : null,
-      byteSize: source === "upload_mp4" ? 1024 : null,
-    });
-    if (!validation.ok) {
-      setValidationError(`${labels.validationError}: ${validation.reason}`);
-      return;
-    }
-    if (source === "upload_mp4") {
-      setValidationError(`${labels.validationError}: storage_pending`);
-      return;
-    }
     if (locales.length === 0) {
       setValidationError(`${labels.validationError}: locales_required`);
       return;
     }
+
+    let storagePath: string | null = null;
+    if (source === "upload_mp4") {
+      if (!storageEnabled) {
+        setValidationError(`${labels.validationError}: storage_pending`);
+        return;
+      }
+      if (!mp4File) {
+        setValidationError(`${labels.validationError}: file_required`);
+        return;
+      }
+      const validation = validateKompisKnowledgeVideoUpload({
+        source: "upload_mp4",
+        mimeType: mp4File.type || "video/mp4",
+        byteSize: mp4File.size,
+      });
+      if (!validation.ok) {
+        setValidationError(`${labels.validationError}: ${validation.reason}`);
+        return;
+      }
+      setBusy(true);
+      setValidationError(null);
+      try {
+        const intentRes = await fetch("/api/platform-kompis-knowledge-video/upload-intent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            filename: mp4File.name,
+            mime_type: mp4File.type || "video/mp4",
+            byte_size: mp4File.size,
+          }),
+        });
+        const intent = await intentRes.json();
+        if (!intentRes.ok || !intent.ok || !intent.storage_path || !intent.token) {
+          setValidationError(
+            `${labels.validationError}: ${intent.reason ?? intent.error ?? "upload_intent_failed"}`,
+          );
+          return;
+        }
+        const supabase = createBrowserSupabase();
+        const { error: uploadError } = await supabase.storage
+          .from(String(intent.bucket))
+          .uploadToSignedUrl(String(intent.storage_path), String(intent.token), mp4File, {
+            contentType: mp4File.type || "video/mp4",
+            upsert: false,
+          });
+        if (uploadError) {
+          setValidationError(`${labels.validationError}: ${uploadError.message}`);
+          return;
+        }
+        storagePath = String(intent.storage_path);
+      } finally {
+        setBusy(false);
+      }
+    } else {
+      const validation = validateKompisKnowledgeVideoUpload({
+        source: "youtube_id",
+        youtubeVideoId: youtubeId,
+      });
+      if (!validation.ok) {
+        setValidationError(`${labels.validationError}: ${validation.reason}`);
+        return;
+      }
+    }
+
     await runAction({
       action: "create_draft",
       title: title.trim(),
       description: description.trim(),
       source,
       youtube_video_id: source === "youtube_id" ? youtubeId.trim() : null,
+      storage_path: storagePath,
+      mime_type: source === "upload_mp4" ? "video/mp4" : null,
+      byte_size: source === "upload_mp4" && mp4File ? mp4File.size : null,
       audiences,
       locales,
       product_refs: productRefs
@@ -157,6 +218,7 @@ export function KompisKnowledgeVideoAdminPanel({
     setTitle("");
     setDescription("");
     setYoutubeId("");
+    setMp4File(null);
     setAudiences([]);
     setLocales([...LOCALE_OPTIONS]);
     setProductRefs("");
@@ -166,10 +228,12 @@ export function KompisKnowledgeVideoAdminPanel({
     description,
     labels.validationError,
     locales,
+    mp4File,
     panelRefs,
     productRefs,
     runAction,
     source,
+    storageEnabled,
     title,
     youtubeId,
   ]);
@@ -254,6 +318,34 @@ export function KompisKnowledgeVideoAdminPanel({
                 value={youtubeId}
                 onChange={(event) => setYoutubeId(event.target.value)}
                 maxLength={11}
+              />
+            </label>
+          ) : storageEnabled ? (
+            <label className="text-sm">
+              <span className="text-xs text-slate-500">{labels.sourceUpload}</span>
+              <input
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                type="file"
+                accept="video/mp4,.mp4"
+                onChange={(event) => {
+                  const file = event.target.files?.[0] ?? null;
+                  if (!file) {
+                    setMp4File(null);
+                    return;
+                  }
+                  if (file.size > KOMPIS_KNOWLEDGE_VIDEO_MAX_UPLOAD_BYTES) {
+                    setValidationError(`${labels.validationError}: invalid_size`);
+                    setMp4File(null);
+                    return;
+                  }
+                  if (file.type && file.type !== "video/mp4") {
+                    setValidationError(`${labels.validationError}: invalid_mime`);
+                    setMp4File(null);
+                    return;
+                  }
+                  setValidationError(null);
+                  setMp4File(file);
+                }}
               />
             </label>
           ) : (
@@ -353,6 +445,7 @@ export function KompisKnowledgeVideoAdminPanel({
               setTitle("");
               setDescription("");
               setYoutubeId("");
+              setMp4File(null);
               setAudiences([]);
               setLocales([...LOCALE_OPTIONS]);
               setValidationError(null);

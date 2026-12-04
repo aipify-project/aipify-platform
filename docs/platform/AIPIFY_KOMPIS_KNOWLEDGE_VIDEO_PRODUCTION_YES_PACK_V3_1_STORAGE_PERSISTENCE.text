@@ -1,0 +1,51 @@
+# AIPIFY — Kompis Knowledge Video Production YES PACK
+# SQL V3.1 + Private Storage + Persistence (+ Storage env)
+Date: 2026-12-04 | Agent 5
+
+Staging is PASS for V3.1 SQL, persistence Preview, private storage apply, and storage verify.
+This pack is NOT approved. Quote exact tokens. STOP until owner YES.
+
+Target Production project: qbcqoixhrvhnuwphefvw
+Vercel Production project: aipify-platform (prj_tPgcqwgUAAkGvBy802arVXVYf1fv)
+
+------------------------------------------------------------------------------
+Install order (mandatory)
+------------------------------------------------------------------------------
+
+## 1) SQL V3.1 schema/security
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_PRODUCTION
+
+File: docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
+Mirror: supabase/migrations/candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
+SHA256: d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+
+## 2) Private storage executable
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_PRODUCTION
+
+File: docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+Mirror: supabase/migrations/candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+SHA256: 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+Rollback: docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1_ROLLBACK.sql
+
+Do NOT apply the prepared-only storage artifact as a migration.
+
+## 3) Runtime env (Production only after 1+2 verified)
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_PRODUCTION
+  PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true
+
+YES_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_PRODUCTION
+  PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED=true
+
+------------------------------------------------------------------------------
+Still forbidden without named YES
+------------------------------------------------------------------------------
+- External YouTube publication
+- Commercial Kompis Core / Web / Bedrift changes
+- Physical Storage object delete
+- Paid API calls
+- Parallel video libraries / new dashboards
+
+STATUS: AWAITING exact Production YES tokens above.
