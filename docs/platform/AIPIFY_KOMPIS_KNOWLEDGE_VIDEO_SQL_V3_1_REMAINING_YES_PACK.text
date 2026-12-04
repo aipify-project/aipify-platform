@@ -1,0 +1,23 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1 — Remaining YES PACK
+Dato: 2026-12-04 | Agent 5
+
+Staging SQL V3.1 is APPLIED (`auedugihkduoaikfusqe`, SHA `d879c0fd…e4881`). Below is NOT approved by this pack.
+
+## Remaining owner YES items
+1. Persistence env flip: `PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true` (Staging first)
+2. Private storage bucket `kompis-knowledge-videos` + policies + signed URL mint
+3. Production SQL apply of the same sealed V3.1 candidate (separate environment YES)
+4. Persistence flip on Production after Production SQL + storage
+5. Full authenticated HTTP E2E with persistence ON (Preview/Staging app host)
+6. Public YouTube publication workflow (Agent 3)
+7. Any UI rebuild / consumer surface expansion
+
+## Explicitly still forbidden without named YES
+- Production SQL
+- Storage creation
+- Persistence ON
+- Commercial Kompis Core/Web/Bedrift changes
+- Paid API calls
+- External publication
+
+STATUS: AWAITING separate owner YES per item.
