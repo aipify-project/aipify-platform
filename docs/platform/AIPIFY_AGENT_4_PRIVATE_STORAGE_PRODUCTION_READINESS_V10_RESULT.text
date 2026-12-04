@@ -79,7 +79,9 @@ Authenticated diagnostic still Preview-auth gated (HTTP 302) — confirm_only.
 ────────────────────────────────────────
 6) PR / TESTS / DEPLOY
 ────────────────────────────────────────
+PR #773: https://github.com/aipify-project/aipify-platform/pull/773
 Branch: agent4/gp-sp-private-storage-production-readiness-v10-20261204
+SHA: 5585116da
 Tests:
   private-storage-path.test.ts PASS
   private-storage.contract.test.ts PASS
