@@ -26,6 +26,10 @@ export const SUGGESTION_TYPES = [
   "update_screenshots",
   "improve_troubleshooting",
   "add_localization",
+  "faq_improvement",
+  "documentation_change",
+  "product_improvement",
+  "relevant_video",
 ] as const;
 
 export type SuggestionType = (typeof SUGGESTION_TYPES)[number];

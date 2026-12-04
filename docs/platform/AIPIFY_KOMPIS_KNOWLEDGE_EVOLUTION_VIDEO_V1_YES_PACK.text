@@ -1,0 +1,60 @@
+# AIPIFY_KOMPIS_KNOWLEDGE_EVOLUTION_VIDEO_CUSTOMER_ENABLEMENT_V1 — YES PACK
+Dato: 2026-12-04 | Agent 5 | Separat eiergodkjenning kreves før apply
+
+## Scope
+Additive Platform Kompis Knowledge Video admin tables + RPCs so Platform editors can draft, target audiences, publish internal/public (explicit), and archive training videos. Authorized read RPC for APP / Growth Partner / Platform / Support workspaces. Merchant sales partner intentionally excluded from authorized list until a later exact YES.
+
+## Environment
+- Staging Supabase: auedugihkduoaikfusqe
+- Production Supabase: qbcqoixhrvhnuwphefvw
+- Do NOT apply to Production without explicit Production YES.
+- Apply Staging first. Verify RPC + UI fail-closed flip before any Production YES.
+
+## Proposed migration (NOT APPLIED)
+Path (exact candidate in repository):
+`docs/platform/sql-candidates/20261204210000_kompis_knowledge_video_admin_v1.sql`
+
+Mirror:
+`supabase/migrations/candidates/20261204210000_kompis_knowledge_video_admin_v1.sql`
+
+## Full SHA256 (exact file content in this branch)
+```
+d87ae31423d0072aeb245f8552ab565cd0369ec51595e8199d7d066b354c5272
+```
+
+Verify before apply:
+```
+shasum -a 256 docs/platform/sql-candidates/20261204210000_kompis_knowledge_video_admin_v1.sql
+```
+
+## Dependencies / ACL / RLS / isolation
+- Tables: `kompis_knowledge_videos`, `kompis_knowledge_video_audit` — `revoke all` from public/anon/authenticated.
+- Writes/reads via security definer RPCs gated by `is_platform_admin()` for admin mutations/list.
+- Authorized consumer list requires authenticated session + allowed workspace; empty audiences fail closed; public publish requires `public_publish_approved`.
+- Runtime flag `PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED` stays unset/false until after verified Staging apply (separate code flip after YES).
+- Does not touch Website Kompis frozen chain, commercial Kompis Core/Web/Bedrift retrieval, model routing, secrets, Stripe, or storage bucket creation (bucket note only — separate storage YES).
+
+## Preflight
+- Confirm no conflicting open Agent migration on same table names.
+- Staging only first.
+- Snapshot: tables absent before apply.
+- Rollback: drop new functions/tables only if never used for Production writes.
+
+## Postflight
+- Admin list/actions RPC succeed for platform admin.
+- Publish without audiences rejected.
+- Public publish without approval rejected.
+- Authorized APP/Growth reads return only matching published rows.
+- Merchant workspace call rejected (`workspace_not_allowed`).
+- No Website Kompis frozen-chain files touched.
+- Persistence env remains false until separate flip YES after E2E.
+
+## Also requiring separate YES (not in this pack)
+- Flip `PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true`
+- Private storage bucket `kompis-knowledge-videos` create + policies
+- Production SQL apply
+- Public YouTube channel OAuth / publishing
+- Paid API / new model provider
+- Protected Production writes / customer fixtures
+
+STATUS: AWAITING OWNER YES — not executed.

@@ -206,4 +206,6 @@ export type KnowledgeEvolutionCenterLabels = {
     placeholderProductRefs: string;
     placeholderPanelRefs: string;
   };
+  noAutoPublishNote: string;
+  suggestionSearch: string;
 };

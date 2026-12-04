@@ -3879,7 +3879,11 @@
       "expand_article": "Розгорнути існуючу статтю",
       "update_screenshots": "Оновити скріншоти",
       "improve_troubleshooting": "Удосконалення кроків усунення несправностей",
-      "add_localization": "Додайте підтримку локалізації"
+      "add_localization": "Додайте підтримку локалізації",
+      "faq_improvement": "Покращення FAQ",
+      "documentation_change": "Зміна документації",
+      "product_improvement": "Покращення продукту",
+      "relevant_video": "Релевантне навчальне відео"
     },
     "workflowStatuses": {
       "draft": "Чернетка",
@@ -3951,7 +3955,9 @@
     },
     "errorTitle": "Не вдалося завантажити Knowledge Evolution Center.",
     "timedOut": "Час очікування вичерпано. Спробуйте ще раз.",
-    "retry": "Спробувати знову"
+    "retry": "Спробувати знову",
+    "noAutoPublishNote": "Покращення знань потребують людського схвалення перед публікацією — ніколи не публікуйте автоматично неперевірені знання.",
+    "suggestionSearch": "Пошук пропозицій"
   },
   "governance": {
     "nav": {
@@ -9863,6 +9869,45 @@
       "platform_support": "Platform Support"
     },
     "audiencesGroup": "Цільові аудиторії",
-    "audiencesPendingPersistence": "Вибір аудиторій готовий в UI. Збереження в базі очікує YES власника для схеми."
+    "audiencesPendingPersistence": "Вибір аудиторій готовий в UI. Збереження в базі очікує YES власника для схеми.",
+    "knowledgeVideo": {
+      "tabVideos": "Відео",
+      "tabEvolution": "Еволюція",
+      "tabClassification": "Класифікація",
+      "title": "Навчальні відео",
+      "subtitle": "Керуйте незалежними від мови навчальними відео для клієнтів APP, Growth Partners і авторизованих внутрішніх робочих просторів. Публічна публікація YouTube — окремий явний вибір.",
+      "sqlPendingTitle": "Таблиці відео ще не активні",
+      "sqlPendingBody": "Створення, публікація та розповсюдження залишаються закритими, доки власник не схвалить і не застосує SQL-пакет Knowledge Video.",
+      "emptyTitle": "Ще немає навчальних відео",
+      "emptyBody": "Авторизовані редактори можуть зареєструвати ID відео YouTube або підготувати завантаження MP4 після активації SQL.",
+      "emptyCta": "Почніть із чернетки для клієнтів APP або Growth Partners — ніколи не за замовчуванням для всіх аудиторій.",
+      "retry": "Повторити",
+      "createTitle": "Створити чернетку відео",
+      "fieldTitle": "Заголовок",
+      "fieldDescription": "Опис",
+      "fieldYoutubeId": "ID відео YouTube",
+      "fieldProductRefs": "Посилання на продукти (через кому)",
+      "fieldPanelRefs": "Посилання на панелі (через кому)",
+      "sourceYoutube": "ID YouTube",
+      "sourceUpload": "Завантаження MP4",
+      "previewAudiences": "Вибір аудиторії не є авторизацією. Merchant-продавці ніколи не успадковують внутрішній архів продажів Aipify.",
+      "publishInternal": "Опублікувати внутрішньо",
+      "publishPublic": "Опублікувати публічно",
+      "archive": "Архівувати",
+      "replaceVersion": "Замінити версію",
+      "publicRequiresApproval": "Публічна публікація потребує окремого явного схвалення.",
+      "uploadProgress": "Завантаження MP4 активується після storage SQL YES. Для тестів контракту використовуйте ID YouTube.",
+      "validationError": "Помилка перевірки",
+      "cancel": "Скасувати",
+      "duration": "Тривалість",
+      "status": "Статус",
+      "openPreview": "Відкрити перегляд",
+      "merchantIsolationNote": "Продавці Merchant Sales Partner не отримують внутрішні матеріали продажів Aipify, якщо аудиторії та program scope не схвалені явно.",
+      "classificationTitle": "Черга класифікації аудиторій",
+      "classificationSubtitle": "Статті без аудиторій залишаються закритими для Kompis retrieval, доки авторизований редактор їх не класифікує.",
+      "classificationEmpty": "Немає статей, що очікують класифікації аудиторій.",
+      "classifySave": "Зберегти аудиторії",
+      "noAutoPublishNote": "Покращення знань ніколи не публікуються автоматично. Потрібне людське схвалення перед live retrieval."
+    }
   }
 }

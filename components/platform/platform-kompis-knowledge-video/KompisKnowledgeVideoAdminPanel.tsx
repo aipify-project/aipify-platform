@@ -1,0 +1,342 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
+import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
+import {
+  parseKompisKnowledgeVideoList,
+  validateKompisKnowledgeVideoUpload,
+  type KompisKnowledgeVideo,
+  type KompisKnowledgeVideoAdminLabels,
+  type KompisKnowledgeVideoSource,
+} from "@/lib/platform-kompis-knowledge-video";
+import { KompisKnowledgeVideoCard } from "./KompisKnowledgeVideoCard";
+
+type KompisKnowledgeVideoAdminPanelProps = {
+  labels: KompisKnowledgeVideoAdminLabels;
+  audienceLabels: Record<PlatformKompisAudience, string>;
+  audiencesGroupLabel: string;
+  locale: string;
+};
+
+export function KompisKnowledgeVideoAdminPanel({
+  labels,
+  audienceLabels,
+  audiencesGroupLabel,
+  locale,
+}: KompisKnowledgeVideoAdminPanelProps) {
+  const [items, setItems] = useState<KompisKnowledgeVideo[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [persistenceEnabled, setPersistenceEnabled] = useState(false);
+  const [sqlPending, setSqlPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [youtubeId, setYoutubeId] = useState("");
+  const [source, setSource] = useState<KompisKnowledgeVideoSource>("youtube_id");
+  const [audiences, setAudiences] = useState<PlatformKompisAudience[]>([]);
+  const [productRefs, setProductRefs] = useState("");
+  const [panelRefs, setPanelRefs] = useState("");
+  const [validationError, setValidationError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/platform-kompis-knowledge-video/list", { cache: "no-store" });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        reason?: string;
+        persistenceEnabled?: boolean;
+        items?: unknown;
+        message?: string;
+      };
+      if (json.reason === "knowledge_video_sql_pending") {
+        setSqlPending(true);
+        setPersistenceEnabled(false);
+        setItems([]);
+        return;
+      }
+      setSqlPending(false);
+      setPersistenceEnabled(json.persistenceEnabled === true);
+      setItems(parseKompisKnowledgeVideoList(json.items ?? json));
+      if (!res.ok && json.ok === false) {
+        setError(json.message ?? labels.sqlPendingTitle);
+      }
+    } catch {
+      setError(labels.sqlPendingTitle);
+      setItems([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [labels.sqlPendingTitle]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const runAction = useCallback(
+    async (payload: Record<string, unknown>) => {
+      setBusy(true);
+      setValidationError(null);
+      try {
+        const res = await fetch("/api/platform-kompis-knowledge-video/actions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (json.reason === "knowledge_video_sql_pending") {
+          setSqlPending(true);
+          return;
+        }
+        if (!res.ok) {
+          setValidationError(
+            typeof json.reason === "string"
+              ? `${labels.validationError}: ${json.reason}`
+              : labels.validationError,
+          );
+          return;
+        }
+        if (json.items) setItems(parseKompisKnowledgeVideoList(json.items));
+        else await load();
+      } finally {
+        setBusy(false);
+      }
+    },
+    [labels.validationError, load],
+  );
+
+  const handleCreate = useCallback(async () => {
+    if (!title.trim()) return;
+    const validation = validateKompisKnowledgeVideoUpload({
+      source,
+      youtubeVideoId: source === "youtube_id" ? youtubeId : null,
+      mimeType: source === "upload_mp4" ? "video/mp4" : null,
+      byteSize: source === "upload_mp4" ? 1024 : null,
+    });
+    if (!validation.ok) {
+      setValidationError(`${labels.validationError}: ${validation.reason}`);
+      return;
+    }
+    await runAction({
+      action: "create_draft",
+      title: title.trim(),
+      description: description.trim(),
+      source,
+      youtube_video_id: source === "youtube_id" ? youtubeId.trim() : null,
+      mime_type: source === "upload_mp4" ? "video/mp4" : null,
+      byte_size: source === "upload_mp4" ? 1024 : null,
+      audiences,
+      product_refs: productRefs
+        .split(",")
+        .map((part) => part.trim())
+        .filter(Boolean),
+      panel_refs: panelRefs
+        .split(",")
+        .map((part) => part.trim())
+        .filter(Boolean),
+    });
+    setTitle("");
+    setDescription("");
+    setYoutubeId("");
+    setAudiences([]);
+    setProductRefs("");
+    setPanelRefs("");
+  }, [
+    audiences,
+    description,
+    labels.validationError,
+    panelRefs,
+    productRefs,
+    runAction,
+    source,
+    title,
+    youtubeId,
+  ]);
+
+  if (loading) {
+    return (
+      <div className="flex min-h-[30vh] items-center justify-center">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.title}</span>
+      </div>
+    );
+  }
+
+  if (sqlPending || !persistenceEnabled) {
+    return (
+      <section className="space-y-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-6">
+        <h2 className="text-lg font-semibold text-amber-950">{labels.sqlPendingTitle}</h2>
+        <p className="text-sm text-amber-900">{labels.sqlPendingBody}</p>
+        <p className="text-xs text-amber-800">{labels.merchantIsolationNote}</p>
+        <p className="text-xs text-amber-800">{labels.noAutoPublishNote}</p>
+        <button
+          type="button"
+          className="rounded-lg border border-amber-300 bg-white px-3 py-2 text-sm font-medium text-amber-950"
+          onClick={() => void load()}
+        >
+          {labels.retry}
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      <header className="space-y-2">
+        <h2 className="text-xl font-semibold text-slate-900">{labels.title}</h2>
+        <p className="max-w-3xl text-sm text-slate-600">{labels.subtitle}</p>
+        <p className="text-xs text-slate-500">{labels.merchantIsolationNote}</p>
+      </header>
+
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 className="font-semibold text-slate-900">{labels.createTitle}</h3>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className={`rounded-xl border px-3 py-2 text-sm font-medium ${
+              source === "youtube_id"
+                ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500"
+                : "border-slate-200 bg-white text-slate-700"
+            }`}
+            aria-pressed={source === "youtube_id"}
+            onClick={() => setSource("youtube_id")}
+          >
+            {labels.sourceYoutube}
+          </button>
+          <button
+            type="button"
+            className={`rounded-xl border px-3 py-2 text-sm font-medium ${
+              source === "upload_mp4"
+                ? "border-emerald-500 bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500"
+                : "border-slate-200 bg-white text-slate-700"
+            }`}
+            aria-pressed={source === "upload_mp4"}
+            onClick={() => setSource("upload_mp4")}
+          >
+            {labels.sourceUpload}
+          </button>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <label className="text-sm">
+            <span className="text-xs text-slate-500">{labels.fieldTitle}</span>
+            <input
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+            />
+          </label>
+          {source === "youtube_id" ? (
+            <label className="text-sm">
+              <span className="text-xs text-slate-500">{labels.fieldYoutubeId}</span>
+              <input
+                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
+                value={youtubeId}
+                onChange={(event) => setYoutubeId(event.target.value)}
+                maxLength={11}
+              />
+            </label>
+          ) : (
+            <p className="self-end text-xs text-slate-500">{labels.uploadProgress}</p>
+          )}
+        </div>
+        <label className="mt-3 block text-sm">
+          <span className="text-xs text-slate-500">{labels.fieldDescription}</span>
+          <textarea
+            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2"
+            rows={3}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+          />
+        </label>
+        <div className="mt-3">
+          <PlatformKompisAudiencePicker
+            labels={audienceLabels}
+            selected={audiences}
+            onChange={setAudiences}
+            groupLabel={audiencesGroupLabel}
+          />
+          <p className="mt-1 text-xs text-slate-500">{labels.previewAudiences}</p>
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <input
+            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            placeholder={labels.fieldProductRefs}
+            value={productRefs}
+            onChange={(event) => setProductRefs(event.target.value)}
+          />
+          <input
+            className="rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            placeholder={labels.fieldPanelRefs}
+            value={panelRefs}
+            onChange={(event) => setPanelRefs(event.target.value)}
+          />
+        </div>
+        {validationError ? <p className="mt-2 text-sm text-red-700">{validationError}</p> : null}
+        {error ? <p className="mt-2 text-sm text-red-700">{error}</p> : null}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={busy || !title.trim()}
+            className="rounded-lg bg-violet-700 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+            onClick={() => void handleCreate()}
+          >
+            {labels.createTitle}
+          </button>
+          <button
+            type="button"
+            className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700"
+            onClick={() => {
+              setTitle("");
+              setDescription("");
+              setYoutubeId("");
+              setAudiences([]);
+              setValidationError(null);
+            }}
+          >
+            {labels.cancel}
+          </button>
+        </div>
+      </section>
+
+      {items.length === 0 ? (
+        <section className="rounded-2xl border border-slate-200 bg-white px-5 py-8 text-center shadow-sm">
+          <h3 className="text-base font-semibold text-slate-900">{labels.emptyTitle}</h3>
+          <p className="mt-2 text-sm text-slate-600">{labels.emptyBody}</p>
+          <p className="mt-4 text-xs text-slate-500">{labels.emptyCta}</p>
+        </section>
+      ) : (
+        <div className="space-y-3">
+          {items.map((video) => (
+            <KompisKnowledgeVideoCard
+              key={video.id}
+              video={video}
+              labels={labels}
+              locale={locale}
+              busy={busy}
+              onPublishInternal={() =>
+                void runAction({
+                  action: "publish_internal",
+                  id: video.id,
+                  audiences: video.audiences,
+                })
+              }
+              onPublishPublic={() =>
+                void runAction({
+                  action: "publish_public",
+                  id: video.id,
+                  audiences: video.audiences,
+                  public_publish_approved: true,
+                })
+              }
+              onArchive={() => void runAction({ action: "archive", id: video.id })}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
