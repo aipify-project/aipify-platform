@@ -426,14 +426,32 @@ export type SalesPartnerCommercialLabels = {
   upgradeCapacityFull: string;
   upgradeCapacityUnavailable: string;
   activityTitle: string;
+  activitySubtitle: string;
   activityEmpty: string;
   activityOpenSellers: string;
   activityOpenMessages: string;
   activityOpenSales: string;
+  activityKindApplicationReceived: string;
+  activityKindApplicationApproved: string;
+  activityKindApplicationDeclined: string;
+  activityKindInvitationPending: string;
+  activityKindSalesLink: string;
+  activityKindMaterialPublished: string;
+  activityKindMaterialDraft: string;
   resultsTitle: string;
+  resultsSubtitle: string;
   resultsOpenSales: string;
   resultsOpenMarketing: string;
   resultsNoDemoChart: string;
+  resultsCorePending: string;
+  resultsEmptyVerified: string;
+  resultsKpiSales: string;
+  resultsKpiRevenue: string;
+  resultsKpiCommission: string;
+  resultsChartLabel: string;
+  resultsLegendRevenue: string;
+  resultsLegendCommission: string;
+  resultsColMonth: string;
 };
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
@@ -949,14 +967,32 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     upgradeCapacityFull: t(`${NS}.overview.upgradeCapacityFull`),
     upgradeCapacityUnavailable: t(`${NS}.overview.upgradeCapacityUnavailable`),
     activityTitle: t(`${NS}.overview.activityTitle`),
+    activitySubtitle: t(`${NS}.overview.activitySubtitle`),
     activityEmpty: t(`${NS}.overview.activityEmpty`),
     activityOpenSellers: t(`${NS}.overview.activityOpenSellers`),
     activityOpenMessages: t(`${NS}.overview.activityOpenMessages`),
     activityOpenSales: t(`${NS}.overview.activityOpenSales`),
+    activityKindApplicationReceived: t(`${NS}.overview.activityKindApplicationReceived`),
+    activityKindApplicationApproved: t(`${NS}.overview.activityKindApplicationApproved`),
+    activityKindApplicationDeclined: t(`${NS}.overview.activityKindApplicationDeclined`),
+    activityKindInvitationPending: t(`${NS}.overview.activityKindInvitationPending`),
+    activityKindSalesLink: t(`${NS}.overview.activityKindSalesLink`),
+    activityKindMaterialPublished: t(`${NS}.overview.activityKindMaterialPublished`),
+    activityKindMaterialDraft: t(`${NS}.overview.activityKindMaterialDraft`),
     resultsTitle: t(`${NS}.overview.resultsTitle`),
+    resultsSubtitle: t(`${NS}.overview.resultsSubtitle`),
     resultsOpenSales: t(`${NS}.overview.resultsOpenSales`),
     resultsOpenMarketing: t(`${NS}.overview.resultsOpenMarketing`),
     resultsNoDemoChart: t(`${NS}.overview.resultsNoDemoChart`),
+    resultsCorePending: t(`${NS}.overview.resultsCorePending`),
+    resultsEmptyVerified: t(`${NS}.overview.resultsEmptyVerified`),
+    resultsKpiSales: t(`${NS}.overview.resultsKpiSales`),
+    resultsKpiRevenue: t(`${NS}.overview.resultsKpiRevenue`),
+    resultsKpiCommission: t(`${NS}.overview.resultsKpiCommission`),
+    resultsChartLabel: t(`${NS}.overview.resultsChartLabel`),
+    resultsLegendRevenue: t(`${NS}.overview.resultsLegendRevenue`),
+    resultsLegendCommission: t(`${NS}.overview.resultsLegendCommission`),
+    resultsColMonth: t(`${NS}.overview.resultsColMonth`),
   };
 }
 

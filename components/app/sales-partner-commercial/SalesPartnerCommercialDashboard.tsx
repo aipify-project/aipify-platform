@@ -3,11 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, useTransition } from "react";
-import {
-  ChartNoAxesCombined,
-  History,
-  Users,
-} from "lucide-react";
+import { Users } from "lucide-react";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
@@ -22,7 +18,6 @@ import {
   type SalesPartnerDashboardTabId,
 } from "@/lib/sales-partner-commercial-product/dashboard-tabs";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 import { SalesPartnerDashboardTabNav } from "@/components/app/sales-partner-commercial/SalesPartnerDashboardTabNav";
 import { SalesPartnerRecruitmentOverviewCard } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentOverviewCard";
 import {
@@ -30,6 +25,8 @@ import {
   type SetupChecklistItemState,
 } from "@/components/app/sales-partner-commercial/SalesPartnerSetupChecklist";
 import { SalesPartnerSetupStatusSync } from "@/components/app/sales-partner-commercial/SalesPartnerSetupStatusSync";
+import { SalesPartnerDashboardActivityPanel } from "@/components/app/sales-partner-commercial/SalesPartnerDashboardActivityPanel";
+import { SalesPartnerDashboardResultsPanel } from "@/components/app/sales-partner-commercial/SalesPartnerDashboardResultsPanel";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -116,26 +113,34 @@ export function SalesPartnerCommercialDashboard({
     setCountsLoading(true);
     void (async () => {
       try {
-        const res = await fetch(`/api/app/sales-partner/sellers?tab=active`, {
+        // Authoritative capacity: get_sales_partner_program_license_snapshot only.
+        const res = await fetch(`/api/app/sales-partner/capacity`, {
           credentials: "same-origin",
           cache: "no-store",
         });
         const data = (await res.json().catch(() => null)) as {
           ok?: boolean;
           empty_verified?: boolean;
-          counts?: { active?: number; invited?: number };
+          active_seller_count?: number;
           max_active_sellers?: number | null;
+          available_seats?: number | null;
+          pending_invitation_count?: number | null;
         } | null;
         if (!res.ok || !data?.ok || data.empty_verified === false) {
           setCountsUnavailable(true);
           return;
         }
-        // Agent 4 sellers list: counts.active / invited are seller-role only.
-        setActive(typeof data.counts?.active === "number" ? data.counts.active : 0);
-        setPending(typeof data.counts?.invited === "number" ? data.counts.invited : 0);
-        if (typeof data.max_active_sellers === "number") {
-          setMax(data.max_active_sellers);
-        }
+        setActive(
+          typeof data.active_seller_count === "number" ? data.active_seller_count : 0,
+        );
+        setPending(
+          typeof data.pending_invitation_count === "number"
+            ? data.pending_invitation_count
+            : null,
+        );
+        setMax(
+          typeof data.max_active_sellers === "number" ? data.max_active_sellers : null,
+        );
         setCountsUnavailable(false);
       } catch {
         setCountsUnavailable(true);
@@ -363,69 +368,11 @@ export function SalesPartnerCommercialDashboard({
         ) : null}
 
         {licenseActive && activeTab === "activity" ? (
-          <section className="rounded-xl border border-[#E0E3EB] bg-white p-5 shadow-sm sm:p-6">
-            <div className="flex items-start gap-3">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950DF]">
-                <History className="h-[18px] w-[18px]" aria-hidden />
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="text-base font-semibold text-[#172033]">{labels.activityTitle}</h2>
-                <p className="mt-1 text-sm text-[#64748B]">{labels.activityEmpty}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  <Link
-                    href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sellers`}
-                    className="inline-flex min-h-10 items-center rounded-xl border border-[#E0E3EB] px-3 text-sm font-medium text-[#172033]"
-                  >
-                    {labels.activityOpenSellers}
-                  </Link>
-                  <Link
-                    href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/messages`}
-                    className="inline-flex min-h-10 items-center rounded-xl border border-[#E0E3EB] px-3 text-sm font-medium text-[#172033]"
-                  >
-                    {labels.activityOpenMessages}
-                  </Link>
-                  <Link
-                    href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sales`}
-                    className="inline-flex min-h-10 items-center rounded-xl border border-[#E0E3EB] px-3 text-sm font-medium text-[#172033]"
-                  >
-                    {labels.activityOpenSales}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </section>
+          <SalesPartnerDashboardActivityPanel labels={labels} />
         ) : null}
 
         {licenseActive && activeTab === "results" ? (
-          <section className="space-y-4">
-            <div className="rounded-xl border border-[#E0E3EB] bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950DF]">
-                  <ChartNoAxesCombined className="h-[18px] w-[18px]" aria-hidden />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h2 className="text-base font-semibold text-[#172033]">{labels.resultsTitle}</h2>
-                  <p className="mt-1 text-sm text-[#64748B]">{labels.opsSalesUnavailable}</p>
-                  <p className="mt-2 text-sm text-[#64748B]">{labels.opsCommissionUnavailable}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <Link
-                      href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/sales`}
-                      className="inline-flex min-h-10 items-center rounded-xl bg-[#7950DF] px-3 text-sm font-semibold text-white"
-                    >
-                      {labels.resultsOpenSales}
-                    </Link>
-                    <Link
-                      href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/marketing`}
-                      className="inline-flex min-h-10 items-center rounded-xl border border-[#E0E3EB] px-3 text-sm font-medium text-[#172033]"
-                    >
-                      {labels.resultsOpenMarketing}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p className="text-xs text-[#64748B]">{labels.resultsNoDemoChart}</p>
-          </section>
+          <SalesPartnerDashboardResultsPanel labels={labels} />
         ) : null}
       </div>
 

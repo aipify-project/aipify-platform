@@ -11,12 +11,14 @@ import {
   resolveMerchantLedgerStatus,
   type MerchantLedgerSurface,
 } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
+import { buildDashboardResultsView } from "@/lib/sales-partner-commercial-product/dashboard-results";
 
 const SURFACES: MerchantLedgerSurface[] = ["sales", "commissions", "settlements"];
 
 /**
- * Merchant ledger status — fail-closed until Core conversion tables + RPCs are YES-applied.
- * Never returns fabricated sales or commission rows.
+ * Merchant ledger status — fail-closed until Sales Commission Center readers exist.
+ * Tables from Y1–Y10 are present; conversion/settlement list RPCs remain Agent 4 SCC scope.
+ * Never returns fabricated sales or commission rows / chart series.
  */
 export async function GET(request: Request) {
   try {
@@ -43,10 +45,18 @@ export async function GET(request: Request) {
       : "sales";
 
     const status = resolveMerchantLedgerStatus(surface);
+    const results = buildDashboardResultsView({
+      sales: resolveMerchantLedgerStatus("sales"),
+      commissions: resolveMerchantLedgerStatus("commissions"),
+      series: null,
+      kpis: null,
+    });
     return NextResponse.json({
       ok: true,
       status,
       rows: [],
+      results,
+      handoff: "agent4_sales_commission_center_readers",
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load ledger";

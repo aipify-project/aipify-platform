@@ -68,8 +68,8 @@ export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageCo
     licenseActive: true,
     licenseLevelKey: access.licenseLevelKey,
     maxActiveSellers: access.maxActiveSellers,
-    // Secondary: overview shows "—" until a dedicated surface loads seats.
-    activeSellerCount: null,
+    // Seat count from get_sales_partner_program_license_snapshot (via panel access).
+    activeSellerCount: access.activeSellerCount,
     pendingInvitationCount: null,
     organizationId: access.organizationId,
     programId: access.programId,

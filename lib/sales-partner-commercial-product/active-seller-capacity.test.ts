@@ -35,6 +35,13 @@ assert.equal(
     membershipSellerCount: 1,
     snapshotActiveMembershipCount: 3,
   }),
+  3,
+);
+assert.equal(
+  preferMembershipSellerCountOverSnapshot({
+    membershipSellerCount: 1,
+    snapshotActiveMembershipCount: null,
+  }),
   1,
 );
 

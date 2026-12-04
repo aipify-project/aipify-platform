@@ -80,12 +80,20 @@ export function buildActiveSellerCapacityCounts(input: {
   };
 }
 
-/** Prefer Core snapshot only when it matches the seller-role definition after V10 apply. */
+/**
+ * After Production Y10A (role_seller_active_only), snapshot is authoritative.
+ * Membership recount is fallback only when snapshot is missing.
+ */
 export function preferMembershipSellerCountOverSnapshot(input: {
   membershipSellerCount: number;
   snapshotActiveMembershipCount: number | null | undefined;
 }): number {
-  // Until V10 SQL is applied, snapshot may include owners — prefer membership seller count.
-  void input.snapshotActiveMembershipCount;
+  if (
+    typeof input.snapshotActiveMembershipCount === "number" &&
+    Number.isInteger(input.snapshotActiveMembershipCount) &&
+    input.snapshotActiveMembershipCount >= 0
+  ) {
+    return input.snapshotActiveMembershipCount;
+  }
   return input.membershipSellerCount;
 }
