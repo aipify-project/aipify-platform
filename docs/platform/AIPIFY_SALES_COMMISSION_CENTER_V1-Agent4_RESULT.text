@@ -1,0 +1,68 @@
+AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_RESULT
+Agent 4 | 2026-12-04 | helpers=0
+Worktree: /Users/veltrix/Development/wt-agent4-sales-commission-center-v1-20261204
+Branch: agent4/sales-commission-center-v1-20261204
+Base: origin/main @ d702d981 (PR #781 activation merge)
+Repo: aipify-project/aipify-platform
+Y1–Y10 Production: NOT re-executed (already installed+activated).
+
+────────────────────────────────────────
+1) WHAT SHIPPED (this round)
+────────────────────────────────────────
+- Sales & Commission Center hub redesign (functions + layout D01–D08 shell):
+  components/app/sales-partner-commercial/SalesPartnerSalesCommissionHubPanel.tsx
+- Tab model: lib/sales-partner-commercial-product/sales-commission-center-tabs.ts (+test)
+- Labels + locales en/no/sv/da/pl/uk/es (salesHub.*)
+- YES pack: docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
+Preserved: product commission panel, commission rules, Growth Partners separation,
+merchant-only copy, fail-closed ledger (MERCHANT_LEDGER_CORE_READY=false until readers YES).
+
+────────────────────────────────────────
+2) OWNERSHIP / HANDOFFS
+────────────────────────────────────────
+Agent 4: merchant product/commission/settlement UI + Core writers (existing) + hub.
+Agent 1: verified payments / Stripe / conversion ingest LIVE — BLOCKED pending Agent 1 YES.
+Agent 2: Activity/Results dashboard feeds — consume same Core; UI tabs exist empty-state.
+Agent 3: E01–E09 notifications/email — reuse Communication Core; send BLOCKED pending YES.
+No parallel economy/commission/communication registries created.
+
+────────────────────────────────────────
+3) ACCEPTANCE T01–T31 (summary)
+────────────────────────────────────────
+T01 PASS — repo/worktree/main mapped; existing hub/contracts/ledger API found.
+T02 PARTIAL — 1560px shell + six tabs + responsive classes; VISUAL_QA_BLOCKED (no auth browser).
+T03 PARTIAL — KPI show — / unavailable hint (no invented zeros); drilldown links OK.
+T04 PARTIAL — chart empty-state only (no fake Production series).
+T05–T07 BLOCKED — Commerce Integration Center import/sync needs Agent 4 CIC + YES.
+T08 PARTIAL — product commission + CommissionSplitPreview already present.
+T09–T15 BLOCKED — publish/attribution/payment/refund/earn need payment YES + ledger readers.
+T16–T20 BLOCKED — settlement transitions/bank/export need settlement RPCs YES.
+T21 NOT_RUN — 50-seller synthetic requires Staging fixture YES.
+T22 PARTIAL — seller panel routes exist; dual-membership isolation retained elsewhere.
+T23 PARTIAL — hub uses commercial panel access; full IDOR matrix not re-run this round.
+T24–T26 BLOCKED — reports/email send need Agent 3/readers YES.
+T27 PASS intent — Growth Partners redirect from /sales for CSP mode retained.
+T28 PARTIAL — salesHub keys in en/no/sv/da/pl/uk/es; full registry audit not exhaustive.
+T29 VISUAL_QA_BLOCKED — owner click paths below.
+T30 BLOCKED — full Staging E2E payment→settlement needs YES chain.
+T31 PENDING — PR merge/LIVE after green checks.
+
+────────────────────────────────────────
+4) OWNER CLICK PATHS (VISUAL_QA_BLOCKED)
+────────────────────────────────────────
+1. /app/sales-partner/sales
+2. Tabs: Overview · Sales · Commissions · Products · Settlements · Reports
+3. Products → commission draft/preview
+4. Settings → tracking (integrations CTA)
+5. Marketing → sales links
+6. Confirm CSP user hitting /app/sales-partner/sales redirects to /partners/settlement
+
+────────────────────────────────────────
+5) VERDICT
+────────────────────────────────────────
+CODE_LIVE=<after PR merge>
+COMPLETE=false
+OPERATIONAL=partial_ui_shell
+INTEGRATION_READY=no (payment+ledger readers+settlement writers pending)
+Sales Commission Center: STARTED — foundation UI shipped; full chain not complete.
+STOP.

@@ -1,0 +1,55 @@
+AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Work order: AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4 (owner-started).
+Y1–Y10 Production already APPLIED+ACTIVATED — do not reapply.
+No Stripe live charges · payouts · email send · secret rotation under this pack.
+Growth Partners / CSP remain separate.
+
+────────────────────────────────────────
+A) CODE FOUNDATION (this PR — no YES required for merge)
+────────────────────────────────────────
+Sales & Commission Center hub shell: overview KPIs, six tabs, business empty states,
+products+rules reuse, reports library shell. Ledger remains fail-closed until B).
+
+────────────────────────────────────────
+B) CORE LEDGER READERS (SQL candidates — separate YES)
+────────────────────────────────────────
+Needed before live registers show Core rows (tables already exist from Y2):
+  list_sales_partner_merchant_conversion_events
+  list_sales_partner_merchant_commission_ledger (or projection from conversion_events)
+  list/create/transition_sales_partner_merchant_settlements
+Exact candidate files + SHA256 to be sealed in a follow-up YES after SQL authored.
+Effect: APP ledger API returns empty|populated from Core (never invent rows).
+Env: Staging first, then Production.
+Rollback: DROP FUNCTION only; retain tables/history.
+
+────────────────────────────────────────
+C) AGENT 1 — VERIFIED PAYMENTS
+────────────────────────────────────────
+Signed webhook → conversion_events with idempotency, refunds/chargebacks.
+No parallel payment registry. Checkout/commerce contracts remain Agent 1.
+Token placeholder only — Agent 1 owns Stripe YES.
+
+────────────────────────────────────────
+D) AGENT 2 — ACTIVITY & RESULTS
+────────────────────────────────────────
+Consume same Core snapshot/conversion/settlement readers.
+No parallel analytics tables for merchant commission.
+
+────────────────────────────────────────
+E) AGENT 3 — COMMUNICATION
+────────────────────────────────────────
+Events E01–E09 via existing Notification/Email Core only.
+No parallel outbox. Real send requires Agent 3 YES.
+
+────────────────────────────────────────
+OWNER REPLY (SQL readers example)
+────────────────────────────────────────
+YES Staging SCC ledger readers:
+  target=auedugihkduoaikfusqe
+  allow=SQL_READERS_ONLY
+  production=NO
+  hashes=<seal when candidates ready>
+
+EXECUTED=false · COMPLETE=false

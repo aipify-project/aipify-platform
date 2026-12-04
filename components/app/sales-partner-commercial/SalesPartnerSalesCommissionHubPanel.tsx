@@ -3,6 +3,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import {
+  Wallet,
+  ShoppingBag,
+  Calculator,
+  Package,
+  Landmark,
+  FileSpreadsheet,
+  Download,
+  PackagePlus,
+  RefreshCw,
+  Link2,
+  Plug,
+} from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
@@ -11,13 +24,22 @@ import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesP
 import { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { MerchantLedgerStatusKind } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
-
-type SalesSubTab = "sales" | "commissions" | "settlements" | "rules" | "products";
+import {
+  parseSalesCommissionCenterTab,
+  salesCommissionCenterTabHref,
+  type SalesCommissionCenterTab,
+} from "@/lib/sales-partner-commercial-product/sales-commission-center-tabs";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
   licenseActive: boolean;
   locale?: string;
+};
+
+type KpiCard = {
+  id: string;
+  label: string;
+  href: string;
 };
 
 export function SalesPartnerSalesCommissionHubPanel({
@@ -26,24 +48,19 @@ export function SalesPartnerSalesCommissionHubPanel({
   locale = "en",
 }: Props) {
   const params = useSearchParams();
-  const tab = useMemo((): SalesSubTab => {
-    const raw = params.get("tab");
-    if (
-      raw === "commissions" ||
-      raw === "settlements" ||
-      raw === "rules" ||
-      raw === "products"
-    ) {
-      return raw;
-    }
-    return "sales";
-  }, [params]);
+  const tab = useMemo(
+    (): SalesCommissionCenterTab => parseSalesCommissionCenterTab(params.get("tab")),
+    [params],
+  );
 
   const [ledgerKind, setLedgerKind] = useState<MerchantLedgerStatusKind | null>(null);
   const [ledgerLoading, setLedgerLoading] = useState(false);
 
+  const ledgerSurface =
+    tab === "sales" || tab === "commissions" || tab === "settlements" ? tab : null;
+
   useEffect(() => {
-    if (!licenseActive || tab === "rules" || tab === "products") {
+    if (!licenseActive || !ledgerSurface) {
       setLedgerKind(null);
       return;
     }
@@ -51,7 +68,7 @@ export function SalesPartnerSalesCommissionHubPanel({
     setLedgerLoading(true);
     (async () => {
       try {
-        const res = await fetch(`/api/app/sales-partner/ledger?surface=${tab}`, {
+        const res = await fetch(`/api/app/sales-partner/ledger?surface=${ledgerSurface}`, {
           credentials: "same-origin",
           cache: "no-store",
         });
@@ -69,28 +86,109 @@ export function SalesPartnerSalesCommissionHubPanel({
     return () => {
       cancelled = true;
     };
-  }, [licenseActive, tab]);
+  }, [licenseActive, ledgerSurface]);
 
-  const tiles: Array<{ id: SalesSubTab; label: string; href: string }> = [
-    { id: "sales", label: labels.salesHubTabSales, href: "/app/sales-partner/sales?tab=sales" },
+  const tiles: Array<{
+    id: SalesCommissionCenterTab;
+    label: string;
+    icon: typeof ShoppingBag;
+  }> = [
+    { id: "overview", label: labels.salesHubTabOverview, icon: Wallet },
+    { id: "sales", label: labels.salesHubTabSales, icon: ShoppingBag },
+    { id: "commissions", label: labels.salesHubTabCommissions, icon: Calculator },
+    { id: "products", label: labels.salesHubTabProducts, icon: Package },
+    { id: "settlements", label: labels.salesHubTabSettlements, icon: Landmark },
+    { id: "reports", label: labels.salesHubTabReports, icon: FileSpreadsheet },
+  ];
+
+  const kpis: KpiCard[] = [
     {
-      id: "commissions",
-      label: labels.salesHubTabCommissions,
-      href: "/app/sales-partner/sales?tab=commissions",
+      id: "revenue_ex_vat",
+      label: labels.salesHubKpiRevenueExVat,
+      href: salesCommissionCenterTabHref("sales"),
     },
     {
-      id: "products",
-      label: labels.salesHubTabProducts,
-      href: "/app/sales-partner/sales?tab=products",
+      id: "confirmed_sales",
+      label: labels.salesHubKpiConfirmedSales,
+      href: salesCommissionCenterTabHref("sales"),
     },
     {
-      id: "settlements",
-      label: labels.salesHubTabSettlements,
-      href: "/app/sales-partner/sales?tab=settlements",
+      id: "earned_commissions",
+      label: labels.salesHubKpiEarnedCommissions,
+      href: salesCommissionCenterTabHref("commissions"),
+    },
+    {
+      id: "pending_qualification",
+      label: labels.salesHubKpiPendingQualification,
+      href: salesCommissionCenterTabHref("commissions"),
+    },
+    {
+      id: "ready_for_settlement",
+      label: labels.salesHubKpiReadyForSettlement,
+      href: salesCommissionCenterTabHref("settlements"),
+    },
+    {
+      id: "paid_in_period",
+      label: labels.salesHubKpiPaidInPeriod,
+      href: salesCommissionCenterTabHref("settlements"),
     },
   ];
 
-  function ledgerBody() {
+  function emptyCtas(surface: "sales" | "commissions" | "settlements") {
+    if (surface === "sales") {
+      return (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href="/app/sales-partner/marketing?tab=links"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7950DF] px-4 text-sm font-medium text-white"
+          >
+            <Link2 className="h-4 w-4" aria-hidden />
+            {labels.salesHubCtaSalesLinks}
+          </Link>
+          <Link
+            href="/app/sales-partner/settings?tab=tracking"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#E1E5EB] bg-white px-4 text-sm font-medium text-[#172033]"
+          >
+            <Plug className="h-4 w-4" aria-hidden />
+            {labels.salesHubCtaIntegrations}
+          </Link>
+        </div>
+      );
+    }
+    if (surface === "commissions") {
+      return (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href={salesCommissionCenterTabHref("products")}
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7950DF] px-4 text-sm font-medium text-white"
+          >
+            <Package className="h-4 w-4" aria-hidden />
+            {labels.salesHubCtaProducts}
+          </Link>
+          <Link
+            href={salesCommissionCenterTabHref("sales")}
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#E1E5EB] bg-white px-4 text-sm font-medium text-[#172033]"
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden />
+            {labels.salesHubCtaViewSales}
+          </Link>
+        </div>
+      );
+    }
+    return (
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Link
+          href={salesCommissionCenterTabHref("commissions")}
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7950DF] px-4 text-sm font-medium text-white"
+        >
+          <Calculator className="h-4 w-4" aria-hidden />
+          {labels.salesHubCtaViewCommissions}
+        </Link>
+      </div>
+    );
+  }
+
+  function ledgerBody(surface: "sales" | "commissions" | "settlements") {
     if (ledgerLoading || ledgerKind == null) {
       return (
         <div className="flex min-h-[120px] items-center justify-center">
@@ -99,87 +197,237 @@ export function SalesPartnerSalesCommissionHubPanel({
       );
     }
     if (ledgerKind === "error") {
-      return <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>;
+      return (
+        <div className="space-y-2">
+          <AipifyStatusBadge kind="needs_attention" label={labels.salesHubDataUnavailable} />
+          <p className="text-sm text-[#64748B]">{labels.salesHubDataUnavailableBody}</p>
+          <button
+            type="button"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[#E1E5EB] bg-white px-4 text-sm font-medium text-[#172033]"
+            onClick={() => {
+              setLedgerKind(null);
+              setLedgerLoading(true);
+              void fetch(`/api/app/sales-partner/ledger?surface=${surface}`, {
+                credentials: "same-origin",
+                cache: "no-store",
+              })
+                .then((r) => r.json())
+                .then((data) => setLedgerKind(data?.status?.kind ?? "error"))
+                .catch(() => setLedgerKind("error"))
+                .finally(() => setLedgerLoading(false));
+            }}
+          >
+            <RefreshCw className="h-4 w-4" aria-hidden />
+            {labels.retry}
+          </button>
+        </div>
+      );
     }
     if (ledgerKind === "core_writer_pending") {
       return (
-        <>
-          <AipifyStatusBadge kind="needs_attention" label={labels.opsSalesUnavailable} />
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.salesHubEmptyBody}
-          </p>
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.salesHubMerchantOnly}
-          </p>
-        </>
+        <div className="space-y-2">
+          <AipifyStatusBadge kind="needs_attention" label={labels.salesHubNotReadyTitle} />
+          <p className="text-sm text-[#64748B]">{labels.salesHubNotReadyBody}</p>
+          <p className="text-xs text-[#64748B]">{labels.salesHubMerchantOnly}</p>
+          {emptyCtas(surface)}
+        </div>
       );
     }
     if (ledgerKind === "empty") {
+      const title =
+        surface === "sales"
+          ? labels.salesHubEmptySalesTitle
+          : surface === "settlements"
+            ? labels.salesHubEmptySettlementsTitle
+            : labels.salesHubEmptyCommissionsTitle;
+      const body =
+        surface === "sales"
+          ? labels.salesHubEmptySalesBody
+          : surface === "settlements"
+            ? labels.salesHubEmptySettlementsBody
+            : labels.salesHubEmptyCommissionsBody;
       return (
-        <>
-          <AipifyStatusBadge kind="completed" label={labels.commissionLedgerWaiting} />
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.salesHubMerchantOnly}
-          </p>
-        </>
+        <div className="space-y-2">
+          <AipifyStatusBadge kind="completed" label={title} />
+          <p className="text-sm text-[#64748B]">{body}</p>
+          <p className="text-xs text-[#64748B]">{labels.salesHubMerchantOnly}</p>
+          {emptyCtas(surface)}
+        </div>
       );
     }
-    return (
-      <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-        {labels.commissionLedgerWaiting}
-      </p>
-    );
+    return <p className="text-sm text-[#64748B]">{labels.commissionLedgerWaiting}</p>;
   }
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold">{labels.salesHubTitle}</h1>
-        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.salesHubSubtitle}
-        </p>
+      <header className="rounded-[1rem] border border-[#E1E5EB] bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950DF]">
+            <Wallet className="h-6 w-6" aria-hidden />
+          </span>
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#172033] sm:text-[1.65rem]">
+              {labels.salesHubTitle}
+            </h1>
+            <p className="max-w-3xl text-sm leading-relaxed text-[#64748B]">
+              {labels.salesHubSubtitle}
+            </p>
+          </div>
+        </div>
+        <nav
+          className="mt-5 flex flex-wrap gap-2"
+          aria-label={labels.salesHubTitle}
+        >
+          {tiles.map((t) => {
+            const selected = t.id === tab;
+            const Icon = t.icon;
+            return (
+              <Link
+                key={t.id}
+                href={salesCommissionCenterTabHref(t.id)}
+                className={`inline-flex min-h-9 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
+                  selected
+                    ? "border-2 border-[#16A34A] bg-white text-[#172033]"
+                    : "border border-[#E1E5EB] bg-white text-[#172033]"
+                }`}
+                aria-current={selected ? "page" : undefined}
+              >
+                <Icon className="h-4 w-4 text-[#7950DF]" aria-hidden />
+                {t.label}
+              </Link>
+            );
+          })}
+        </nav>
       </header>
 
-      <nav className="flex flex-wrap gap-2" aria-label={labels.salesHubTitle}>
-        {tiles.map((t) => {
-          const selected = t.id === tab;
-          return (
-            <Link
-              key={t.id}
-              href={t.href}
-              className={`rounded-xl px-3 py-2 text-sm font-medium ${
-                selected
-                  ? "border-2 border-emerald-500 bg-white"
-                  : "border border-[color:var(--aipify-border)] bg-white"
-              }`}
-              aria-current={selected ? "page" : undefined}
-            >
-              {t.label}
-            </Link>
-          );
-        })}
-      </nav>
-
       {!licenseActive ? (
-        <p className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3 text-sm">
+        <p className="rounded-xl border border-[#E1E5EB] bg-white px-4 py-3 text-sm text-[#64748B]">
           {labels.licenseUnavailable}
         </p>
-      ) : tab === "products" ? (
-        <SalesPartnerProductCommissionPanel labels={labels} locale={locale} />
-      ) : tab === "rules" ? (
-        <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
-      ) : (
+      ) : null}
+
+      {licenseActive && tab === "overview" ? (
+        <div className="space-y-4">
+          <section
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+            aria-label={labels.salesHubKpiRegion}
+          >
+            {kpis.map((kpi) => (
+              <Link
+                key={kpi.id}
+                href={kpi.href}
+                className="flex min-h-[110px] flex-col justify-between rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm transition hover:border-[#7950DF]/40"
+              >
+                <p className="text-xs font-medium text-[#64748B]">{kpi.label}</p>
+                <p className="mt-2 text-[1.65rem] font-semibold tabular-nums text-[#172033]">—</p>
+                <p className="mt-1 text-xs text-[#64748B]">{labels.salesHubKpiUnavailableHint}</p>
+              </Link>
+            ))}
+          </section>
+
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <section className="rounded-xl border border-[#E1E5EB] bg-white p-5 shadow-sm lg:col-span-2">
+              <h2 className="text-base font-semibold text-[#172033]">
+                {labels.salesHubChartTitle}
+              </h2>
+              <p className="mt-2 text-sm text-[#64748B]">{labels.salesHubChartEmpty}</p>
+              <div
+                className="mt-4 flex h-[300px] items-center justify-center rounded-xl border border-dashed border-[#E1E5EB] bg-[#F7F6F3]"
+                role="img"
+                aria-label={labels.salesHubChartEmpty}
+              >
+                <p className="max-w-sm px-4 text-center text-sm text-[#64748B]">
+                  {labels.salesHubChartEmpty}
+                </p>
+              </div>
+            </section>
+            <section className="rounded-xl border border-[#E1E5EB] bg-white p-5 shadow-sm">
+              <h2 className="text-base font-semibold text-[#172033]">
+                {labels.salesHubFollowUpTitle}
+              </h2>
+              <p className="mt-2 text-sm text-[#64748B]">{labels.salesHubFollowUpEmpty}</p>
+              <div className="mt-4 space-y-2">
+                <Link
+                  href={salesCommissionCenterTabHref("products")}
+                  className="flex min-h-10 items-center gap-2 rounded-xl border border-[#E1E5EB] px-3 text-sm font-medium text-[#172033]"
+                >
+                  <PackagePlus className="h-4 w-4 text-[#7950DF]" aria-hidden />
+                  {labels.salesHubCtaProducts}
+                </Link>
+                <Link
+                  href="/app/sales-partner/settings?tab=tracking"
+                  className="flex min-h-10 items-center gap-2 rounded-xl border border-[#E1E5EB] px-3 text-sm font-medium text-[#172033]"
+                >
+                  <Plug className="h-4 w-4 text-[#7950DF]" aria-hidden />
+                  {labels.salesHubCtaIntegrations}
+                </Link>
+                <Link
+                  href={salesCommissionCenterTabHref("settlements")}
+                  className="flex min-h-10 items-center gap-2 rounded-xl border border-[#E1E5EB] px-3 text-sm font-medium text-[#172033]"
+                >
+                  <Download className="h-4 w-4 text-[#7950DF]" aria-hidden />
+                  {labels.salesHubCtaSettlements}
+                </Link>
+              </div>
+            </section>
+          </div>
+          <p className="text-xs text-[#64748B]">{labels.salesHubMerchantOnly}</p>
+        </div>
+      ) : null}
+
+      {licenseActive && tab === "products" ? (
+        <div className="space-y-4">
+          <SalesPartnerProductCommissionPanel labels={labels} locale={locale} />
+          <details className="rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm">
+            <summary className="cursor-pointer text-sm font-semibold text-[#172033]">
+              {labels.salesHubTabRules}
+            </summary>
+            <div className="mt-4">
+              <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
+            </div>
+          </details>
+        </div>
+      ) : null}
+
+      {licenseActive && tab === "reports" ? (
+        <section className="rounded-xl border border-[#E1E5EB] bg-white p-5 shadow-sm">
+          <h2 className="text-base font-semibold text-[#172033]">{labels.salesHubReportsTitle}</h2>
+          <p className="mt-2 text-sm text-[#64748B]">{labels.salesHubReportsBody}</p>
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            {[
+              labels.salesHubReportSales,
+              labels.salesHubReportCommissions,
+              labels.salesHubReportSettlements,
+              labels.salesHubReportSellers,
+              labels.salesHubReportProducts,
+              labels.salesHubReportRefunds,
+            ].map((name) => (
+              <li
+                key={name}
+                className="flex min-h-12 items-center gap-2 rounded-xl border border-[#E1E5EB] px-3 text-sm text-[#172033]"
+              >
+                <FileSpreadsheet className="h-4 w-4 text-[#7950DF]" aria-hidden />
+                {name}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-[#64748B]">{labels.salesHubReportsNotReady}</p>
+        </section>
+      ) : null}
+
+      {licenseActive &&
+      (tab === "sales" || tab === "commissions" || tab === "settlements") ? (
         <section className={`${AppLayoutClasses.card} space-y-3`}>
-          <h2 className="font-semibold">
+          <h2 className="font-semibold text-[#172033]">
             {tab === "sales"
               ? labels.salesHubTabSales
               : tab === "settlements"
                 ? labels.salesHubTabSettlements
                 : labels.salesHubTabCommissions}
           </h2>
-          {ledgerBody()}
+          {ledgerBody(tab)}
         </section>
-      )}
+      ) : null}
 
       <ProductOfAipifyFooter module="sales_partner" contentKey="sales_commission_hub" />
     </div>
