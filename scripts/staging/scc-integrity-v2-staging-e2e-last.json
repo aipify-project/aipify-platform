@@ -1,0 +1,116 @@
+{
+  "target": "auedugihkduoaikfusqe",
+  "production": "NO",
+  "forward_sha256": "3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155",
+  "rollback_sha256": "57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492",
+  "reject_sha256": "b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55",
+  "marker": "SYNTH_SCC_V2_1796413140077",
+  "results": [
+    {
+      "id": "PF0",
+      "status": "PASS",
+      "detail": "fwd=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155 rollback=57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492"
+    },
+    {
+      "id": "PF1",
+      "status": "PASS",
+      "detail": "deps OK; trust audit present; create_exists=true"
+    },
+    {
+      "id": "APPLY",
+      "status": "PASS",
+      "detail": "SCC V2 already present — skipped re-apply"
+    },
+    {
+      "id": "HOTFIX",
+      "status": "PASS",
+      "detail": "eligible volatile sha=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255"
+    },
+    {
+      "id": "POST",
+      "status": "PASS",
+      "detail": "functions+RLS+volatile OK"
+    },
+    {
+      "id": "FX0",
+      "status": "PASS",
+      "detail": "program=edece757-fd30-44fa-b4cf-a0b730f2c24f seller=6b095a17-b344-4ac2-aed3-fed2466b82aa"
+    },
+    {
+      "id": "T01",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: settlement_line_ineligible:5381408c-62f1-40cd-b020-e5a976337cd9:commission_not_earned\\nCONTEXT:  PL/pgSQL function"
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: settlement_line_ineligible:2c7a7fb1-44b8-4f83-8d03-53664c9e3b03:refund_or_adjustment_blocks_settlement\\nCONTEXT:  "
+    },
+    {
+      "id": "T03",
+      "status": "PASS",
+      "detail": "settlement=fa98f9cd-57de-4b9c-ac29-f5897e785d04"
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: settlement_line_ineligible:ad76f594-41d1-4340-84ba-e386d3c86073:already_reserved_or_paid\\nCONTEXT:  PL/pgSQL funct"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "detail": "active=1 uniq_index=true"
+    },
+    {
+      "id": "T06",
+      "status": "PASS",
+      "detail": "replay"
+    },
+    {
+      "id": "T07",
+      "status": "PASS",
+      "detail": "{\"ok\":false,\"reason\":\"idempotency_payload_mismatch\",\"idempotency_key\":\"SYNTH_SCC_V2_1796413140077_t3\"}"
+    },
+    {
+      "id": "T08",
+      "status": "PASS",
+      "detail": "{\"ok\":false,\"reason\":\"line_no_longer_payable\",\"conversion_event_id\":\"5b9b3d0b-c74b-47ee-a402-74045411e37a\"}"
+    },
+    {
+      "id": "T09",
+      "status": "PASS",
+      "detail": "released; history_n=1"
+    },
+    {
+      "id": "T10",
+      "status": "PASS",
+      "detail": "paid locked; re-reserve denied"
+    },
+    {
+      "id": "T11",
+      "status": "PASS",
+      "detail": "{\"m1\":{\"action\":\"register_pending\",\"model\":\"fixed_one_time\",\"reason\":\"monthly_first_payment_awaits_second_period\"},\"m2\":{\"action\":\"accrue\",\"model\":\"fixed_one_time\",\"reason\":\"monthly_after_second_paid_period\"}}"
+    },
+    {
+      "id": "T12",
+      "status": "PASS",
+      "detail": "{\"action\":\"accrue\",\"model\":\"fixed_one_time\",\"reason\":\"annual_on_first_paid_year\"}"
+    },
+    {
+      "id": "T13",
+      "status": "PASS",
+      "detail": "{\"action\":\"no_commission\",\"reason\":\"renewal_excluded\"}"
+    },
+    {
+      "id": "T14",
+      "status": "PASS",
+      "detail": "audit_n=8 list_ok replay_ok agent_contracts"
+    },
+    {
+      "id": "CLEAN",
+      "status": "PASS",
+      "detail": "synthetic controlled cleanup"
+    }
+  ],
+  "failed": 0
+}
