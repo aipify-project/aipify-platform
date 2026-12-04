@@ -1,55 +1,136 @@
 AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK
 Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
 THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
-Work order: AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4 (owner-started).
+Work order: AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4 FUNCTIONAL CORE COMPLETION.
 Y1–Y10 Production already APPLIED+ACTIVATED — do not reapply.
+Hub PR #783 MERGED — do not rebuild dashboard shell.
 No Stripe live charges · payouts · email send · secret rotation under this pack.
-Growth Partners / CSP remain separate.
+Growth Partners / CSP remain separate. No parallel registries.
+MERCHANT_LEDGER_CORE_READY remains false until this pack is applied + App flag flip YES.
 
 ────────────────────────────────────────
-A) CODE FOUNDATION (this PR — no YES required for merge)
+A) CODE FOUNDATION (ordinary merge — no SQL YES)
 ────────────────────────────────────────
-Sales & Commission Center hub shell: overview KPIs, six tabs, business empty states,
-products+rules reuse, reports library shell. Ledger remains fail-closed until B).
+Already / this PR:
+  - Hub shell MERGED (#783)
+  - lib/.../merchant-ledger-contracts.ts (+ Agent 2 activity/results mappers)
+  - lib/.../commission-settlement-contracts.ts
+  - lib/.../agent1-verified-payment-contract.ts
+  - docs/.../AIPIFY_SALES_COMMISSION_CENTER_V1-Agent1_VERIFIED_PAYMENT_CONTRACT.text
+  - app/api/app/sales-partner/ledger/route.ts (wired RPC path; fail-closed until ready)
+No YES required for code merge.
 
 ────────────────────────────────────────
-B) CORE LEDGER READERS (SQL candidates — separate YES)
+B) SEALED SQL CANDIDATE (readers + settlement writers)
 ────────────────────────────────────────
-Needed before live registers show Core rows (tables already exist from Y2):
-  list_sales_partner_merchant_conversion_events
-  list_sales_partner_merchant_commission_ledger (or projection from conversion_events)
-  list/create/transition_sales_partner_merchant_settlements
-Exact candidate files + SHA256 to be sealed in a follow-up YES after SQL authored.
-Effect: APP ledger API returns empty|populated from Core (never invent rows).
-Env: Staging first, then Production.
-Rollback: DROP FUNCTION only; retain tables/history.
+File (exact):
+  supabase/migrations/candidates/20261204230000_sales_partner_merchant_ledger_readers_settlements_v1.sql
+SHA256:
+  b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
 
-────────────────────────────────────────
-C) AGENT 1 — VERIFIED PAYMENTS
-────────────────────────────────────────
-Signed webhook → conversion_events with idempotency, refunds/chargebacks.
-No parallel payment registry. Checkout/commerce contracts remain Agent 1.
-Token placeholder only — Agent 1 owns Stripe YES.
+Objects delivered:
+  READERS
+    list_sales_partner_merchant_conversion_events(text, integer)
+    list_sales_partner_merchant_commission_ledger(text, integer)
+    list_sales_partner_merchant_settlements(text, integer)
+    list_sales_partner_merchant_seller_overview(text, integer)
+  WRITERS (documented only; money_transfer=false always)
+    create_sales_partner_merchant_settlement(text, uuid, text, uuid[], text)
+    transition_sales_partner_merchant_settlement(uuid, text, text, text, boolean, text)
+  TABLE (additive)
+    sales_partner_merchant_settlement_lines
+  ALTER
+    sales_partner_merchant_settlements.status check extended
+      (ready|in_progress|approved_for_payout|paid|on_hold|missing_payout_info|
+       payout_exception|recorded|confirmed|void)
 
-────────────────────────────────────────
-D) AGENT 2 — ACTIVITY & RESULTS
-────────────────────────────────────────
-Consume same Core snapshot/conversion/settlement readers.
-No parallel analytics tables for merchant commission.
+Dependencies (must already exist — Y2 + Y8 helpers):
+  sales_partner_merchant_conversion_events
+  sales_partner_merchant_settlements
+  sales_partner_merchant_commission_rules (used by prior writers; not altered here)
+  _sp_merchant_resolve_tenant_commercial_program(uuid)
+  _sp_branding_resolve_organization()
+  _sp_branding_assert_write_actor(uuid)
+  sales_partner_program_memberships
 
-────────────────────────────────────────
-E) AGENT 3 — COMMUNICATION
-────────────────────────────────────────
-Events E01–E09 via existing Notification/Email Core only.
-No parallel outbox. Real send requires Agent 3 YES.
+RLS / grants:
+  settlement_lines: revoke all from public, anon, authenticated (RPC-only)
+  all new functions: revoke public+anon; grant execute to authenticated + service_role
+  security definer; search_path=public; auth.uid() required
+  tenant isolation via _sp_branding_resolve_organization + program resolve
+  program key forced to tenant_commercial
 
-────────────────────────────────────────
-OWNER REPLY (SQL readers example)
-────────────────────────────────────────
-YES Staging SCC ledger readers:
+Staging E2E (after YES apply on Staging only):
   target=auedugihkduoaikfusqe
-  allow=SQL_READERS_ONLY
-  production=NO
-  hashes=<seal when candidates ready>
+  1) Auth as tenant owner → list_* return ok + empty or fixture rows
+  2) Seller auth → seller_overview scoped to own membership
+  3) create_settlement with idempotency → replay returns same id
+  4) transition → paid requires external_reference; response money_transfer=false
+  5) Cross-tenant IDOR: second org cannot list first org rows
+  6) Flip MERCHANT_LEDGER_CORE_READY only after Staging E2E green (separate App YES)
 
-EXECUTED=false · COMPLETE=false
+Rollback:
+  DROP FUNCTION IF EXISTS
+    list_sales_partner_merchant_conversion_events(text, integer),
+    list_sales_partner_merchant_commission_ledger(text, integer),
+    list_sales_partner_merchant_settlements(text, integer),
+    list_sales_partner_merchant_seller_overview(text, integer),
+    create_sales_partner_merchant_settlement(text, uuid, text, uuid[], text),
+    transition_sales_partner_merchant_settlement(uuid, text, text, text, boolean, text);
+  DROP TABLE IF EXISTS sales_partner_merchant_settlement_lines;
+  Restore prior status check if required (retain settlement history rows).
+  Do NOT drop conversion_events / settlements base tables.
+
+────────────────────────────────────────
+C) COMMISSION / SETTLEMENT CONTRACTS (code — no money)
+────────────────────────────────────────
+Covered in commission-settlement-contracts.ts + merchant-commission-math.ts:
+  - Provisjonsberegning (computeCommissionMinor)
+  - Registrert vs opptjent (registered → earned phases)
+  - Refusjonskorrigering (prepareCommissionRefundCorrection)
+  - Oppgjørsperioder (create_settlement + settlement_lines reservation)
+  - Manuell dokumentert utbetaling (transition → paid + external_reference)
+  - Oppgjørshistorikk (list_settlements)
+  - Selgerens personlige oversikt (list_seller_overview)
+  - Rapporter/eksport contract (SETTLEMENT_REPORT_EXPORT; moneyTransfer=false)
+
+────────────────────────────────────────
+D) AGENT 1 — VERIFIED PAYMENTS (document only; Agent 1 STILL)
+────────────────────────────────────────
+Exact contract:
+  docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent1_VERIFIED_PAYMENT_CONTRACT.text
+  lib/.../agent1-verified-payment-contract.ts
+No Agent 1 YES in this pack. Independent Core readers proceed without payment LIVE.
+
+────────────────────────────────────────
+E) AGENT 2 — RESULT CONTRACTS
+────────────────────────────────────────
+From merchant-ledger-contracts.ts:
+  Agent2ActivityFeedItem via mapConversionEventsToActivity
+  Agent2ResultsSummary via buildAgent2ResultsSummary
+  definition=merchant_commission_results_v1
+Ledger API returns agent2.activity + agent2.resultsSummary when coreReady.
+
+────────────────────────────────────────
+OWNER REPLY TOKENS
+────────────────────────────────────────
+YES Staging SCC ledger readers+settlements:
+  target=auedugihkduoaikfusqe
+  allow=SQL_READERS_AND_SETTLEMENT_WRITERS
+  production=NO
+  file=supabase/migrations/candidates/20261204230000_sales_partner_merchant_ledger_readers_settlements_v1.sql
+  sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+
+YES Production SCC ledger readers+settlements:
+  (only after Staging E2E green)
+  target=qbcqoixhrvhnuwphefvw
+  allow=SQL_READERS_AND_SETTLEMENT_WRITERS
+  staging=DONE
+  sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+
+YES App flip MERCHANT_LEDGER_CORE_READY:
+  (only after Staging readers return live empty|populated)
+  allow=APP_FLAG_ONLY
+  sql=already_applied
+
+EXECUTED=false · COMPLETE=false · SQL_APPLY=forbidden_until_owner_YES

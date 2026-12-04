@@ -2,67 +2,73 @@ AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_RESULT
 Agent 4 | 2026-12-04 | helpers=0
 Worktree: /Users/veltrix/Development/wt-agent4-sales-commission-center-v1-20261204
 Branch: agent4/sales-commission-center-v1-20261204
-Base: origin/main @ d702d981 (PR #781 activation merge)
 Repo: aipify-project/aipify-platform
-Y1–Y10 Production: NOT re-executed (already installed+activated).
+Round: FUNCTIONAL CORE COMPLETION (post PR #783 hub)
+Y1–Y10 Production: NOT re-executed. Hub: NOT rebuilt.
 
 ────────────────────────────────────────
 1) WHAT SHIPPED (this round)
 ────────────────────────────────────────
-- Sales & Commission Center hub redesign (functions + layout D01–D08 shell):
-  components/app/sales-partner-commercial/SalesPartnerSalesCommissionHubPanel.tsx
-- Tab model: lib/sales-partner-commercial-product/sales-commission-center-tabs.ts (+test)
-- Labels + locales en/no/sv/da/pl/uk/es (salesHub.*)
-- YES pack: docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
-Preserved: product commission panel, commission rules, Growth Partners separation,
-merchant-only copy, fail-closed ledger (MERCHANT_LEDGER_CORE_READY=false until readers YES).
+Core readers + settlement writers (SQL CANDIDATE — not applied):
+  supabase/migrations/candidates/20261204230000_sales_partner_merchant_ledger_readers_settlements_v1.sql
+  SHA256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+  RPCs: list_conversion_events · list_commission_ledger · list_settlements ·
+        list_seller_overview · create_settlement · transition_settlement
+  Table: sales_partner_merchant_settlement_lines
+  money_transfer=false on all settlement responses
+
+TS contracts:
+  lib/.../merchant-ledger-contracts.ts (+test) — Agent 2 activity/results
+  lib/.../commission-settlement-contracts.ts — calc/refund/period/export
+  lib/.../agent1-verified-payment-contract.ts — Agent 1 handoff gate
+
+APP wire (fail-closed):
+  app/api/app/sales-partner/ledger/route.ts
+  MERCHANT_LEDGER_CORE_READY=false until owner SQL YES + App flip
+
+Docs:
+  docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
+  docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent1_VERIFIED_PAYMENT_CONTRACT.text
+
+Tests: merchant-ledger-contracts.test.ts PASS (6) with commission-math.
 
 ────────────────────────────────────────
 2) OWNERSHIP / HANDOFFS
 ────────────────────────────────────────
-Agent 4: merchant product/commission/settlement UI + Core writers (existing) + hub.
-Agent 1: verified payments / Stripe / conversion ingest LIVE — BLOCKED pending Agent 1 YES.
-Agent 2: Activity/Results dashboard feeds — consume same Core; UI tabs exist empty-state.
-Agent 3: E01–E09 notifications/email — reuse Communication Core; send BLOCKED pending YES.
-No parallel economy/commission/communication registries created.
+Agent 4: readers/settlement Core candidate + contracts + ledger API path — DONE (no apply).
+Agent 1: verified payment ingest — DOCUMENTED; Agent 1 STILL (no YES requested).
+Agent 2: consume mapConversionEventsToActivity + buildAgent2ResultsSummary — contracts LIVE in code.
+Agent 3: E01–E09 unchanged; send still BLOCKED.
+No parallel registries. No empty new dashboards. No money movement.
 
 ────────────────────────────────────────
-3) ACCEPTANCE T01–T31 (summary)
+3) ACCEPTANCE DELTA
 ────────────────────────────────────────
-T01 PASS — repo/worktree/main mapped; existing hub/contracts/ledger API found.
-T02 PARTIAL — 1560px shell + six tabs + responsive classes; VISUAL_QA_BLOCKED (no auth browser).
-T03 PARTIAL — KPI show — / unavailable hint (no invented zeros); drilldown links OK.
-T04 PARTIAL — chart empty-state only (no fake Production series).
-T05–T07 BLOCKED — Commerce Integration Center import/sync needs Agent 4 CIC + YES.
-T08 PARTIAL — product commission + CommissionSplitPreview already present.
-T09–T15 BLOCKED — publish/attribution/payment/refund/earn need payment YES + ledger readers.
-T16–T20 BLOCKED — settlement transitions/bank/export need settlement RPCs YES.
-T21 NOT_RUN — 50-seller synthetic requires Staging fixture YES.
-T22 PARTIAL — seller panel routes exist; dual-membership isolation retained elsewhere.
-T23 PARTIAL — hub uses commercial panel access; full IDOR matrix not re-run this round.
-T24–T26 BLOCKED — reports/email send need Agent 3/readers YES.
-T27 PASS intent — Growth Partners redirect from /sales for CSP mode retained.
-T28 PARTIAL — salesHub keys in en/no/sv/da/pl/uk/es; full registry audit not exhaustive.
-T29 VISUAL_QA_BLOCKED — owner click paths below.
-T30 BLOCKED — full Staging E2E payment→settlement needs YES chain.
-T31 PENDING — PR merge/LIVE after green checks.
+T09–T15 PARTIAL — refund/earn contracts + reader RPCs authored; LIVE blocked on SQL YES + Agent 1.
+T16–T20 PARTIAL — settlement create/transition candidate sealed; apply pending YES.
+T24 PARTIAL — report export contract present; UI export after readers LIVE.
+T30 BLOCKED — Staging E2E payment→settlement needs YES Staging token.
+T31 PENDING — this PR merge for ordinary code.
 
 ────────────────────────────────────────
-4) OWNER CLICK PATHS (VISUAL_QA_BLOCKED)
+4) YES PACK (summary)
 ────────────────────────────────────────
-1. /app/sales-partner/sales
-2. Tabs: Overview · Sales · Commissions · Products · Settlements · Reports
-3. Products → commission draft/preview
-4. Settings → tracking (integrations CTA)
-5. Marketing → sales links
-6. Confirm CSP user hitting /app/sales-partner/sales redirects to /partners/settlement
+See AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4_YES_PACK.text
+Staging token requires:
+  target=auedugihkduoaikfusqe
+  sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+  allow=SQL_READERS_AND_SETTLEMENT_WRITERS
+  production=NO
+SQL_APPLY=forbidden_until_owner_YES
 
 ────────────────────────────────────────
 5) VERDICT
 ────────────────────────────────────────
-CODE_LIVE=<after PR merge>
+FUNCTIONAL_CORE_CODE=ready_for_ordinary_merge
+SQL_CANDIDATE=sealed
+SQL_APPLIED=false
+MERCHANT_LEDGER_CORE_READY=false
 COMPLETE=false
-OPERATIONAL=partial_ui_shell
-INTEGRATION_READY=no (payment+ledger readers+settlement writers pending)
-Sales Commission Center: STARTED — foundation UI shipped; full chain not complete.
+INTEGRATION_READY=no (Staging SQL YES + Agent 1 payment still required for full chain)
+Sales Commission Center: functional Core contracts + sealed YES PACK delivered.
 STOP.
