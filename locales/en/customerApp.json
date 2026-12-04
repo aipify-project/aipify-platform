@@ -1614,7 +1614,7 @@
       "send": "Send invoice",
       "view": "View",
       "downloadPdf": "Download PDF",
-      "openReceipt": "Open receipt"
+      "openReceipt": "Open receipt",
       "markPaid": "Mark as paid",
       "partialPayment": "Register partial payment",
       "sendReminder": "Send reminder",
@@ -32392,6 +32392,7 @@
       "invalid": "That feedback could not be accepted.",
       "unauthorized": "Sign in to submit feedback.",
       "forbidden": "You do not have access to submit feedback for this organisation.",
+      "workspaceUnavailable": "This workspace is not available for feedback right now.",
       "unavailable": "Feedback could not be saved right now. Try again in a moment.",
       "rateLimited": "Too many attempts. Wait a moment and try again."
     },
