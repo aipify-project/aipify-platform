@@ -225,6 +225,7 @@ export type SalesPartnerCommercialLabels = {
   salesHubKpiReadyForSettlement: string;
   salesHubKpiPaidInPeriod: string;
   salesHubKpiUnavailableHint: string;
+  salesHubKpiUnverifiedValue: string;
   salesHubChartTitle: string;
   salesHubChartEmpty: string;
   salesHubFollowUpTitle: string;
@@ -799,6 +800,7 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     salesHubKpiReadyForSettlement: t(`${NS}.salesHub.kpiReadyForSettlement`),
     salesHubKpiPaidInPeriod: t(`${NS}.salesHub.kpiPaidInPeriod`),
     salesHubKpiUnavailableHint: t(`${NS}.salesHub.kpiUnavailableHint`),
+    salesHubKpiUnverifiedValue: t(`${NS}.salesHub.kpiUnverifiedValue`),
     salesHubChartTitle: t(`${NS}.salesHub.chartTitle`),
     salesHubChartEmpty: t(`${NS}.salesHub.chartEmpty`),
     salesHubFollowUpTitle: t(`${NS}.salesHub.followUpTitle`),

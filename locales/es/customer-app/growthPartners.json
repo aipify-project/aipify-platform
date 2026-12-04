@@ -346,7 +346,8 @@
       "reportSettlements": "Settlement report",
       "reportSellers": "Results by seller",
       "reportProducts": "Results by product",
-      "reportRefunds": "Refunds and exceptions"
+      "reportRefunds": "Refunds and exceptions",
+      "kpiUnverifiedValue": "No verificado"
     },
     "commissionRule": {
       "title": "Reglas de comisión",

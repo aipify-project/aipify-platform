@@ -1,0 +1,52 @@
+AIPIFY_SCC_AGENT2_ACTIVITY_RESULTS_HANDOFF
+Agent 4 → Agent 2 | 2026-12-04 | functional handoff only
+NO SQL · NO parallel economy · NO fabricated KPIs · NO fixtures under this handoff
+
+────────────────────────────────────────
+CONTEXT
+────────────────────────────────────────
+Production Core ledger settlements integrity V2+hotfix = APPLIED
+MERCHANT_LEDGER_CORE_READY = true
+Agent 4 owns Sales Commission Center + Core list RPCs.
+Agent 2 Activity / Results consume the same Core contract — no duplicate stores.
+
+────────────────────────────────────────
+CONTRACT (authoritative code)
+────────────────────────────────────────
+lib/sales-partner-commercial-product/merchant-ledger-contracts.ts
+  MERCHANT_LEDGER_RPC
+    list_sales_partner_merchant_conversion_events
+    list_sales_partner_merchant_commission_ledger
+    list_sales_partner_merchant_settlements
+    list_sales_partner_merchant_seller_overview
+  mapConversionEventsToActivity(...)
+  buildAgent2ResultsSummary(...)
+  Agent2ActivityFeedItem · Agent2ResultsSummary
+
+APP surface:
+  GET /api/app/sales-partner/ledger?surface=sales|commissions|settlements
+  Returns: status · rows · results · agent2.activity · agent2.resultsSummary · coreReady
+
+Numeric design (Global Design Standard):
+  counts → 0 when verified zero
+  money → 0,00 + currency when verified zero
+  percent → 0,00 %
+  never dash placeholders for numbers
+  unverified sources → localized Unverified (salesHub.kpiUnverifiedValue)
+  helpers: lib/sales-partner-commercial-product/ledger-numeric-display.ts
+
+────────────────────────────────────────
+READY FOR AGENT 2
+────────────────────────────────────────
+Activity feed maps Core conversion/settlement rows only
+Results KPIs/series only from verified Core aggregates — empty verified ≠ unavailable
+Preserve AppLayout 1560px · no hub rebuild under Agent 2 scope unless separate YES
+
+────────────────────────────────────────
+OUT OF SCOPE FOR AGENT 2
+────────────────────────────────────────
+Payment webhook ingest (Agent 1)
+Settlement money transfer / Stripe payouts
+Email
+SQL migrations
+STOP — await Agent 2 task YES

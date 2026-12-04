@@ -319,7 +319,9 @@ export function SalesPartnerSalesCommissionHubPanel({
                 className="flex min-h-[110px] flex-col justify-between rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm transition hover:border-[#7950DF]/40"
               >
                 <p className="text-xs font-medium text-[#64748B]">{kpi.label}</p>
-                <p className="mt-2 text-[1.65rem] font-semibold tabular-nums text-[#172033]">—</p>
+                <p className="mt-2 text-[1.65rem] font-semibold tabular-nums text-[#172033]">
+                  {labels.salesHubKpiUnverifiedValue}
+                </p>
                 <p className="mt-1 text-xs text-[#64748B]">{labels.salesHubKpiUnavailableHint}</p>
               </Link>
             ))}
