@@ -3,6 +3,7 @@
  * Persistence-gated SQL retrieval + deterministic (mock-safe) answer composition.
  * Never calls paid model APIs.
  */
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "./persistence";
 import {
   invokeInternalKompisKnowledgeFilter,
@@ -11,13 +12,6 @@ import {
 import type { PlatformKompisKnowledgeArticle } from "./retrieval";
 import type { PlatformKompisScope } from "./scope";
 
-type ServiceRoleClient = {
-  rpc: (
-    fn: string,
-    args: Record<string, unknown>,
-  ) => Promise<{ data: unknown; error: { code?: string; message?: string } | null }>;
-};
-
 export type FaqEvidenceItem = {
   id: string;
   title: string;
@@ -25,27 +19,27 @@ export type FaqEvidenceItem = {
 };
 
 export function mapFilterPayloadToArticles(items: unknown[]): PlatformKompisKnowledgeArticle[] {
-  return items
-    .map((raw) => {
-      if (!raw || typeof raw !== "object") return null;
-      const row = raw as Record<string, unknown>;
-      const id = typeof row.id === "string" ? row.id : null;
-      if (!id) return null;
-      return {
-        id,
-        workflow_status: "published",
-        audiences: Array.isArray(row.audiences) ? row.audiences.map(String) : [],
-        visibility_purposes: Array.isArray(row.visibility_purposes)
-          ? row.visibility_purposes.map(String)
-          : [],
-        product_refs: Array.isArray(row.product_refs) ? row.product_refs.map(String) : [],
-        panel_refs: Array.isArray(row.panel_refs) ? row.panel_refs.map(String) : [],
-        program_scope: typeof row.program_scope === "string" ? row.program_scope : null,
-        title: typeof row.title === "string" ? row.title : undefined,
-        summary: typeof row.summary === "string" ? row.summary : undefined,
-      } satisfies PlatformKompisKnowledgeArticle;
-    })
-    .filter((item): item is PlatformKompisKnowledgeArticle => item !== null);
+  const out: PlatformKompisKnowledgeArticle[] = [];
+  for (const raw of items) {
+    if (!raw || typeof raw !== "object") continue;
+    const row = raw as Record<string, unknown>;
+    const id = typeof row.id === "string" ? row.id : null;
+    if (!id) continue;
+    out.push({
+      id,
+      workflow_status: "published",
+      audiences: Array.isArray(row.audiences) ? row.audiences.map(String) : [],
+      visibility_purposes: Array.isArray(row.visibility_purposes)
+        ? row.visibility_purposes.map(String)
+        : [],
+      product_refs: Array.isArray(row.product_refs) ? row.product_refs.map(String) : [],
+      panel_refs: Array.isArray(row.panel_refs) ? row.panel_refs.map(String) : [],
+      program_scope: typeof row.program_scope === "string" ? row.program_scope : null,
+      title: typeof row.title === "string" ? row.title : undefined,
+      summary: typeof row.summary === "string" ? row.summary : undefined,
+    });
+  }
+  return out;
 }
 
 export function toFaqEvidence(articles: readonly PlatformKompisKnowledgeArticle[]): FaqEvidenceItem[] {
@@ -80,7 +74,7 @@ export async function loadAuthorizedFaqEvidenceForAsk(
     allowedPanelRefs?: readonly string[];
     /** Test/Staging harness only — never expose to client. */
     forcePersistenceEnabled?: boolean;
-    serviceRoleClient?: ServiceRoleClient;
+    serviceRoleClient?: SupabaseClient;
   },
 ): Promise<
   | { ok: true; evidence: FaqEvidenceItem[]; skipped?: false }
@@ -99,7 +93,8 @@ export async function loadAuthorizedFaqEvidenceForAsk(
 
   const client =
     extras?.serviceRoleClient ??
-    ((await import("@/lib/supabase/service-role")).createServiceRoleClient() as ServiceRoleClient);
+    (await import("@/lib/supabase/service-role")).createServiceRoleClient();
+
   // Temporarily bypass module flag inside invoke by inlining RPC when forced.
   if (extras?.forcePersistenceEnabled && !PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED) {
     const audiences = [...scope.audiences];
@@ -125,15 +120,12 @@ export async function loadAuthorizedFaqEvidenceForAsk(
     return { ok: true, evidence: toFaqEvidence(filtered) };
   }
 
-  const result = await invokeInternalKompisKnowledgeFilter(
-    client as Parameters<typeof invokeInternalKompisKnowledgeFilter>[0],
-    scope,
-    extras,
-  );
+  const result = await invokeInternalKompisKnowledgeFilter(client, scope, extras);
   if ("skipped" in result && result.skipped) {
     return { ok: true, evidence: [], skipped: true, reason: result.reason };
   }
-  const articles = mapFilterPayloadToArticles(result.items);
+  const items = "items" in result ? result.items : [];
+  const articles = mapFilterPayloadToArticles(items);
   const filtered = applyServerKompisKnowledgeFilter(articles, scope, extras);
   return { ok: true, evidence: toFaqEvidence(filtered) };
 }
