@@ -7,7 +7,9 @@
 -- Staging deltas vs raw migration (documented):
 --   1) Removed get_voc_feedback_center empty-table demo INSERT seed
 --   2) Removed bootstrap voc_feedback_audit_logs seed insert
--- Submit/history in this file still use _presence_tenant_for_auth (legacy).
+--   3) get_voc_global_insights is READ-ONLY (no demo initiative INSERT; no fabricated counts)
+--   4) notify_customer uses honest pending/failed unless Communication Core delivery confirmed
+--   5) Internal _voc273_* helpers revoked from public/anon/authenticated
 -- MUST be followed immediately by company_align candidate in the same YES order.
 --
 -- Preflight deps (must exist on Staging — verified present):
@@ -87,7 +89,8 @@ create table if not exists public.voc_feedback_audit_logs (
   event_type text not null check (
     event_type in (
       'feedback_submitted', 'feedback_assigned', 'status_changed',
-      'customer_notified', 'feedback_linked_roadmap', 'feedback_merged', 'initiative_created'
+      'customer_notified', 'customer_notify_pending', 'customer_notify_failed',
+      'feedback_linked_roadmap', 'feedback_merged', 'initiative_created'
     )
   ),
   summary text not null,
@@ -463,8 +466,30 @@ begin
       v_summary := 'Feedback linked to phase ' || coalesce(p_payload->>'linked_phase', '');
 
     when 'notify_customer' then
-      v_event_type := 'customer_notified';
-      v_summary := coalesce(p_payload->>'summary', 'Customer notified about feedback update');
+      -- Honest delivery states only. customer_notified requires Communication Core proof.
+      -- Accepted proof fields (set by existing Communication Core / shared outbox after confirm):
+      --   delivery_status in ('sent','delivered') AND non-empty delivery_reference
+      -- Do NOT invent a parallel notification engine here.
+      if lower(coalesce(p_payload->>'delivery_status', '')) in ('failed', 'suppressed', 'held') then
+        v_event_type := 'customer_notify_failed';
+        v_summary := coalesce(
+          nullif(trim(p_payload->>'summary'), ''),
+          'Customer notification failed or was not delivered'
+        );
+      elsif lower(coalesce(p_payload->>'delivery_status', '')) in ('sent', 'delivered')
+        and nullif(trim(coalesce(p_payload->>'delivery_reference', '')), '') is not null then
+        v_event_type := 'customer_notified';
+        v_summary := coalesce(
+          nullif(trim(p_payload->>'summary'), ''),
+          'Customer notification delivery confirmed by Communication Core'
+        );
+      else
+        v_event_type := 'customer_notify_pending';
+        v_summary := coalesce(
+          nullif(trim(p_payload->>'summary'), ''),
+          'Customer notification pending — delivery not confirmed by Communication Core'
+        );
+      end if;
 
     when 'merge_duplicates' then
       v_target_id := (p_payload->>'target_id')::uuid;
@@ -493,30 +518,24 @@ language plpgsql
 stable
 security definer
 set search_path = public
-as $$
+as $
 declare
   v_initiatives jsonb;
   v_insights jsonb;
   v_onboarding_count integer := 0;
+  v_total integer := 0;
 begin
   perform public._voc273_require_super_admin();
 
+  -- READ-ONLY: verified counts only. No fabricated floors. No automatic initiative INSERT.
   select count(*)::integer into v_onboarding_count
   from public.voc_feedback_submissions
-  where lower(title) like '%onboarding%' or lower(description) like '%onboarding%';
+  where merged_into_id is null
+    and (lower(title) like '%onboarding%' or lower(description) like '%onboarding%');
 
-  if not exists (select 1 from public.voc_product_initiatives limit 1) then
-    insert into public.voc_product_initiatives (
-      title, summary, recommendation, feedback_count, initiative_type, linked_phase
-    ) values (
-      'Onboarding improvement initiative',
-      format('%s customers requested improved onboarding.', greatest(v_onboarding_count, 17)),
-      'Create onboarding improvement initiative based on recurring customer feedback themes.',
-      greatest(v_onboarding_count, 17),
-      'product_initiative',
-      'Phase 274'
-    );
-  end if;
+  select count(*)::integer into v_total
+  from public.voc_feedback_submissions
+  where merged_into_id is null;
 
   select coalesce(jsonb_agg(jsonb_build_object(
     'id', i.id,
@@ -533,21 +552,38 @@ begin
   from public.voc_product_initiatives i;
 
   select jsonb_build_object(
-    'total_feedback', (select count(*)::int from public.voc_feedback_submissions where merged_into_id is null),
+    'total_feedback', v_total,
     'feature_request_themes', coalesce((
       select jsonb_agg(jsonb_build_object('theme', title, 'count', cnt) order by cnt desc)
       from (
-        select title, count(*)::int as cnt from public.voc_feedback_submissions
-        where feedback_type = 'feature_request' group by title order by count(*) desc limit 10
+        select title, count(*)::int as cnt
+        from public.voc_feedback_submissions
+        where feedback_type = 'feature_request' and merged_into_id is null
+        group by title
+        order by count(*) desc
+        limit 10
       ) t
     ), '[]'::jsonb),
     'onboarding_requests', v_onboarding_count,
     'recommendation', case
       when v_onboarding_count >= 5 then
-        format('%s customers requested improved onboarding. Recommendation: Create onboarding improvement initiative.', v_onboarding_count)
+        format(
+          '%s verified feedback items mention onboarding. Review for a human-approved initiative.',
+          v_onboarding_count
+        )
+      when v_onboarding_count > 0 then
+        format(
+          '%s verified feedback item(s) mention onboarding. Monitor themes before creating initiatives.',
+          v_onboarding_count
+        )
       else
-        'Monitor emerging feedback themes for product intelligence opportunities.'
-    end
+        'No verified onboarding themes in current feedback. Insights remain empty until real submissions exist.'
+    end,
+    'data_integrity', jsonb_build_object(
+      'fabricated_counts', false,
+      'auto_initiative_insert', false,
+      'read_only', true
+    )
   ) into v_insights;
 
   return jsonb_build_object(
@@ -556,7 +592,7 @@ begin
     'initiatives', v_initiatives
   );
 end;
-$$;
+$;
 
 create or replace function public.record_voc_product_initiative(p_payload jsonb)
 returns jsonb
@@ -587,6 +623,29 @@ begin
 end;
 $$;
 
+grant execute on function public.submit_voc_feedback(jsonb) to authenticated;
+grant execute on function public.get_customer_voc_feedback_history() to authenticated;
+grant execute on function public.get_voc_feedback_center(jsonb) to authenticated;
+grant execute on function public.record_voc_feedback_action(jsonb) to authenticated;
+grant execute on function public.get_voc_global_insights() to authenticated;
+grant execute on function public.record_voc_product_initiative(jsonb) to authenticated;
+
+
+-- Internal helpers: not directly executable by clients
+revoke all on function public._voc273_build_feedback_row(uuid, boolean) from public, anon, authenticated;
+revoke all on function public._voc273_log_audit(uuid, text, text, jsonb) from public, anon, authenticated;
+revoke all on function public._voc273_log_audit(uuid, text, text) from public, anon, authenticated;
+revoke all on function public._voc273_require_platform_admin() from public, anon, authenticated;
+revoke all on function public._voc273_require_super_admin() from public, anon, authenticated;
+revoke all on function public._voc273_customer_status(text) from public, anon, authenticated;
+
+-- Public RPCs: authenticated only (canonical platform admin gated inside bodies)
+revoke all on function public.submit_voc_feedback(jsonb) from public, anon;
+revoke all on function public.get_customer_voc_feedback_history() from public, anon;
+revoke all on function public.get_voc_feedback_center(jsonb) from public, anon;
+revoke all on function public.record_voc_feedback_action(jsonb) from public, anon;
+revoke all on function public.get_voc_global_insights() from public, anon;
+revoke all on function public.record_voc_product_initiative(jsonb) from public, anon;
 grant execute on function public.submit_voc_feedback(jsonb) to authenticated;
 grant execute on function public.get_customer_voc_feedback_history() to authenticated;
 grant execute on function public.get_voc_feedback_center(jsonb) to authenticated;

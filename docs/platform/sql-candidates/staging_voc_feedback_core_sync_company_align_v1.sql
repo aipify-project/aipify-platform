@@ -159,3 +159,8 @@ revoke all on function public.submit_voc_feedback(jsonb) from public, anon;
 revoke all on function public.get_customer_voc_feedback_history() from public, anon;
 grant execute on function public.submit_voc_feedback(jsonb) to authenticated;
 grant execute on function public.get_customer_voc_feedback_history() to authenticated;
+
+-- Reinforce: internal helpers remain non-executable
+revoke all on function public._voc273_build_feedback_row(uuid, boolean) from public, anon, authenticated;
+revoke all on function public._voc273_log_audit(uuid, text, text, jsonb) from public, anon, authenticated;
+revoke all on function public._voc273_log_audit(uuid, text, text) from public, anon, authenticated;
