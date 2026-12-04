@@ -1,0 +1,136 @@
+# YES_STAGING_KOMPIS_V3_FINAL_SQL_AND_SYNTHETIC_SECURITY_PROBES — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=false
+SQL applied=false
+Probes run=false
+PRODUCTION=NO (no Production SQL / writes)
+Persistence flag=false (unchanged)
+Model=gpt-4.1-mini (unchanged)
+Five shells retained
+Website Kompis unchanged
+Knowledge Evolution & Video=NOT STARTED
+Paid API calls=none
+Destructive cleanup=none
+
+## STOP reason (preflight mismatch)
+Staging `auedugihkduoaikfusqe` is missing required dependency
+`20261465000000_knowledge_evolution_learning_engine_phase278.sql`
+(tables/RPCs for Knowledge Evolution Center / `_kel278_*`).
+
+YES PACK allows only the exact sealed V3 final candidate. Applying that
+candidate without phase278 would fail and is outside this YES scope.
+Per gate: verify dependencies → **Stop on mismatch**. Candidate was **not** executed.
+
+## Preflight ledger
+
+| Check | Result |
+|---|---|
+| Candidate path | `supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql` |
+| Expected SHA256 | `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10` |
+| Actual SHA256 | `4c96559c4ca8602fbedd8592bb9040bc92151d0baf837e261946d75bd63d4d10` |
+| SHA match | PASS |
+| Target project | `auedugihkduoaikfusqe` (`aipify-core-staging`) |
+| Project identity API | PASS |
+| Public tables (Staging) | 118 |
+| `knowledge_evolution_articles` | MISSING |
+| `knowledge_evolution_localizations` | MISSING |
+| `record_knowledge_evolution_action` | MISSING |
+| `get_knowledge_evolution_center` | MISSING |
+| `_kel278_build_article_row` | MISSING |
+| phase278 in `schema_migrations` | MISSING |
+| Forbidden `aipify_locale_registry` | absent (OK) |
+| Rollback readiness for V3 | N/A — V3 not applied |
+| Execution | **NOT RUN** |
+
+## SQL execution ledger
+- Attempted apply: **NO**
+- Exact applied SHA256: **n/a** (not applied)
+- schema_migrations record for V3 final: **not written**
+
+## Database probes (YES PACK 1–11)
+All **NOT RUN** (blocked by dependency stop).
+
+| # | Probe | Result |
+|---|---|---|
+| 1 | anon → internal filter denied | NOT RUN |
+| 2 | authenticated forged audiences denied | NOT RUN |
+| 3 | authenticated helpers denied; center RPC works for admin | NOT RUN |
+| 4 | service_role empty audiences → denied_empty | NOT RUN |
+| 5 | publish draft without approve rejected | NOT RUN |
+| 6 | merchant without program_scope rejected | NOT RUN |
+| 7 | clear program_scope on scoped published rejected | NOT RUN |
+| 8 | published security fields → review_required | NOT RUN |
+| 9 | no-op update stays published | NOT RUN |
+| 10 | create without locales rejected | NOT RUN |
+| 11 | malformed locale rejected; zh-Hans format OK | NOT RUN |
+
+### Additional verifications (also blocked)
+- Security metadata on approved articles cannot bypass renewed approval | NOT RUN
+- Direct workflow-status publish cannot bypass approval | NOT RUN
+- Server-side retrieval excludes unauthorized knowledge before model input | Contract-only evidence retained (TS filter + retrieval-boundary); live service_role RPC NOT RUN on Staging
+- Existing KEC functionality intact | NOT RUN (KEC objects absent on Staging)
+
+## Effective grants (Staging)
+Pre-apply: target functions do not exist on Staging.
+Post-apply: n/a.
+
+Intended after successful apply (from sealed SQL):
+- `_platform_kompis_filter_knowledge_internal`: REVOKE PUBLIC/anon/authenticated; GRANT service_role
+- `_kel278_build_article_row`: REVOKE PUBLIC/anon/authenticated (no authenticated EXECUTE)
+- Helpers `_kel278_*`: REVOKE PUBLIC/anon/authenticated
+- Center/action RPCs: GRANT authenticated (SECURITY DEFINER + platform admin gate)
+
+## Functional retrieval evidence
+- Live ask path code: `resolvePlatformKompisAskAccess` → `askPlatformKompis` → `searchPlatformKnowledge`
+- KEC audience persistence: `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=false` (verified in source; not flipped)
+- TS eligibility filter + `retrieval-boundary.ts` present; Staging SQL RPC verification blocked
+
+## Existing article counts
+### Staging
+- articles: **n/a** (table missing)
+- localizations: **n/a** (table missing)
+- before/after V3: unchanged (no apply)
+
+### Production (read-only identity check only — no writes)
+- `knowledge_evolution_articles`: 0
+- `knowledge_evolution_localizations`: 0
+- phase278 present: yes
+- Used only to confirm Production has dependency; **no Production SQL executed**
+
+## Synthetic fixture inventory
+- Created: **none** (execution stopped before probes)
+- Customer/knowledge records: **protected** (no Staging KEC writes; no Production writes)
+
+## PR and deployment status
+- PR: https://github.com/aipify-project/aipify-platform/pull/765
+- Branch: `agent/kompis-core-platform-assistant-v1-20261204`
+- Sealed candidate already on branch (SHA verified)
+- Staging SQL deploy: **blocked**
+- Ordinary independent code: may merge/deploy when release gates green (this YES does not flip flags or apply SQL)
+
+## Remaining blockers
+1. **P0 — Staging dependency sync:** Apply/sync `20261465000000_knowledge_evolution_learning_engine_phase278.sql` (and any required KEC prerequisites) to Staging `auedugihkduoaikfusqe` under a **separate owner YES**. This pack does not authorize that sync.
+2. Re-run this YES pack after dependency sync: apply sealed V3 final once + eleven probes + additional approval/retrieval/KEC integrity checks.
+3. Persistence flag flip remains a separate YES.
+4. Production apply remains a separate YES after Staging proof.
+
+## Exact Production YES PACK
+**NOT READY.**
+
+Do not issue Production YES until:
+1. Staging phase278 (+ prerequisites) synced under explicit YES
+2. This Staging V3 final candidate applies once with matching SHA256
+3. All eleven probes + additional approval/retrieval/KEC checks PASS
+4. Persistence remains false unless separately approved
+5. A new sealed Production YES PACK is issued naming Production ref `qbcqoixhrvhnuwphefvw` and the same candidate SHA
+
+## Retained
+- gpt-4.1-mini
+- Five shells
+- Website Kompis public chain untouched
+- No new registers / no Video job
+
+COMPLETE=false
+STOP.
