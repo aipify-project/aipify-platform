@@ -1,0 +1,95 @@
+AIPIFY_AGENT_4_PRODUCTION_Y1_Y10_EXECUTE_RESULT
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=true
+YES token honored: YES Production Y1-Y10 execute private storage + capacity
+target=qbcqoixhrvhnuwphefvw · allow=Y1,Y2,Y3,Y7,Y8,Y9,Y10A,Y10B,Y10C
+flags=SEPARATE_TOKEN_REQUIRED · production=YES · service_role=confirm_only
+Canonical pack: docs/platform/AIPIFY_AGENT_4_PRODUCTION_Y1_Y10_CONSOLIDATED_YES_PACK.text
+Sales Commission Center: NOT STARTED.
+
+────────────────────────────────────────
+0) PREFLIGHT
+────────────────────────────────────────
+Production identity: Aipify Core · ref=qbcqoixhrvhnuwphefvw · eu-west-1 · ACTIVE_HEALTHY
+All 9 candidate SHA256 MATCHED approved.
+Rollback evidence captured before Y10A:
+  docs/platform/rollback-evidence/prod-y1-y10-20261204/assert_sales_partner_seller_capacity_pre_y10a.sql
+  docs/platform/rollback-evidence/prod-y1-y10-20261204/get_sales_partner_program_license_snapshot_pre_y10a.sql
+Pre-apply: capacity existed WITHOUT role_seller_active_only; merchant/shared tables ABSENT; bucket ABSENT.
+Y1 skip NOT used — dual-membership branding body not proven equivalent (applied Y1).
+No Staging reapply. No fixtures. No migration queue promotion.
+
+────────────────────────────────────────
+1) EXECUTION LEDGER (Production ONLY)
+────────────────────────────────────────
+Method: sealed Management API apply · HTTP 201 each · order fixed.
+
+Y1  APPLIED  …133000_…dual_membership_fix_v1.sql
+     SHA256=1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+Y2  APPLIED  …150000_…merchant_operational_core_v1.sql
+     SHA256=430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+Y3  APPLIED  …200000_…merchant_writer_rpcs_v1.sql
+     SHA256=a43c69db5d3d6f3bfc8d58d3dada12b1dbb74f4117414f3ae863ae2d3de3c762
+Y7  APPLIED  …210000_…shared_marketing_channels_core_v1.sql
+     SHA256=edd25e3038ed15b9a69e79cfd3153459914e8e64a969e549cee38ee5a6cb1ad9
+Y8  APPLIED  …4180000_…merchant_operational_writers_v1.sql
+     SHA256=dfd81754b9e8a02992294738e3788629b7a52747da9410958f225006776ad806
+Y9  APPLIED  …4190000_…shared_marketing_publish_storage_rpcs_v1.sql
+     SHA256=4ac9ba8d27bc8551b127091d4ef18b3e4d219e769651a9d163082007d52d5766
+Y10A APPLIED …4200000_…capacity_role_filter_v10.sql
+     SHA256=5de285e18c3356659d3dac5ee7119c5744f0d9b240e44fa9daa769368b172156
+Y10B APPLIED …4210000_…private_material_files_v10.sql
+     SHA256=0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+Y10C APPLIED …4220000_…private_storage_bucket_v10.sql
+     SHA256=472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+
+schema_migrations not written (direct candidate apply; same pattern as Staging).
+
+────────────────────────────────────────
+2) POSTFLIGHT
+────────────────────────────────────────
+Merchant tables: landings · applications · sales_links · materials · merchant_commission_rules = PRESENT
+Shared marketing: channel_registry · banner_packages · banner_assets = PRESENT
+RPCs: publish_material · upsert_link · upsert_banner · register_asset · attach · authz = PRESENT
+Capacity: definition role_seller_active_only on assert + snapshot = true (owners excluded)
+Branding dual-membership fix body present on _sp_branding_assert_write_actor
+File columns on materials: category · storage_path · original_filename · mime_type · byte_size · checksum_sha256
+Bucket sales-partner-private: public=false · file_size_limit=26214400
+Storage policies: sales_partner_private_insert/select · roles={authenticated} · anon policies=0
+Table access: revoke-all + security definer RPCs (direct authenticated table privilege not required)
+anon materials SELECT privilege=false
+Grants: attach/authz/publish/register/upsert_banner → authenticated (+ service_role)
+  activate_sales_partner_seller_seat → service_role only (no authenticated in grant probe)
+No service_role returned to client under this execute.
+Production activation flags UNCHANGED (fail-closed).
+No AIPIFY_STAGING_MERCHANT_GATES introduced on Production.
+
+────────────────────────────────────────
+3) EXISTING DATA PRESERVATION
+────────────────────────────────────────
+Pre/post counts unchanged:
+  sales_partner_program_licenses = 1
+  sales_partner_program_memberships = 1
+  sales_partner_programs = 1
+No synthetic fixtures. No destructive deletes. No physical object deletion.
+
+────────────────────────────────────────
+4) ACTIVATION
+────────────────────────────────────────
+No flags set under this approval (flags=SEPARATE_TOKEN_REQUIRED).
+Consolidated Production activation YES PACK prepared:
+  docs/platform/AIPIFY_AGENT_4_PRODUCTION_ACTIVATION_GATES_YES_PACK.text
+IMPORTANT: resolveMerchantStagingGate() returns false when AIPIFY_CORE_ENV=production.
+  Env-only Staging-style flags will NOT activate Production writers/storage.
+  Activation YES must include compile-time true and/or a Production-safe resolver (P1/P2 in pack).
+THIS EXECUTE IS NOT ACTIVATION AUTHORIZATION.
+
+────────────────────────────────────────
+5) VERDICT
+────────────────────────────────────────
+COMPLETE=true
+OPERATIONAL=sql_installed_fail_closed (flags off)
+INTEGRATION_READY=pending_activation_token
+
+No Stripe · payouts · email · secret rotation · external marketing publication.
+Sales Commission Center: NOT STARTED.
+STOP.

@@ -1,0 +1,83 @@
+AIPIFY_AGENT_4_PRODUCTION_ACTIVATION_GATES_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+AIPIFY_SALES_PARTNER_PRODUCTION_ACTIVATION_CLOSURE
+Prerequisite SQL: Y1–Y10 APPLIED on Production qbcqoixhrvhnuwphefvw
+  (docs/platform/AIPIFY_AGENT_4_PRODUCTION_Y1_Y10_EXECUTE_RESULT.text)
+Resolver: lib/sales-partner-commercial-product/staging-activation-gates.ts
+  Production path = AIPIFY_CORE_ENV=production
+    + AIPIFY_PRODUCTION_MERCHANT_GATES=1
+    + per-function env flag = "true"
+  Staging isolation unchanged (AIPIFY_STAGING_MERCHANT_GATES never unlocks Production).
+  Fail-closed default. Tenant/role/license remain in Core RPCs.
+  Growth Partners / CSP surfaces: not gated by these flags.
+No SQL · no auto-activation · no Stripe · payouts · email · secret rotation.
+Sales Commission Center: NOT IN SCOPE.
+
+────────────────────────────────────────
+A) TARGET
+────────────────────────────────────────
+Vercel Production env ONLY (target=production) for:
+  aipify-platform
+  aipify-platform-iz5z
+
+Required baseline (must remain):
+  AIPIFY_CORE_ENV=production
+  SUPABASE_SERVICE_ROLE_KEY = confirm_only (exists; no rotate)
+
+Forbidden:
+  AIPIFY_STAGING_MERCHANT_GATES=1 on Production
+  AIPIFY_CORE_ENV=staging on Production
+  Auto-enabling all gates without listing each flag
+
+────────────────────────────────────────
+B) EXACT ACTIVATION GATES (order fixed)
+────────────────────────────────────────
+Master (required first):
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1
+
+Then per function (each explicit):
+  1) RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+  2) RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+  3) MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=true
+  4) SELLER_APPLICATION_WRITES_ACTIVATED=true
+  5) SELLER_SEAT_ACTIVATION_ACTIVATED=true
+  6) MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
+  7) MERCHANT_MATERIALS_WRITES_ACTIVATED=true
+  8) SHARED_MARKETING_WRITES_ACTIVATED=true
+  9) SHARED_MARKETING_PUBLISH_ACTIVATED=true
+ 10) SHARED_MARKETING_STORAGE_ACTIVATED=true
+     # metadata register only — not public CDN
+ 11) SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true
+     # last — signed URL mint for sales-partner-private (TTL=120s)
+
+Partial activation allowed: omit any flag to keep that function fail-closed.
+No gate turns on without its own =true under the Production master.
+
+────────────────────────────────────────
+C) POST-ACTIVATION CHECKS (after future YES)
+────────────────────────────────────────
+[ ] AIPIFY_PRODUCTION_MERCHANT_GATES=1 on Production only
+[ ] AIPIFY_STAGING_MERCHANT_GATES absent / not unlocking Production
+[ ] Named flags match owner allow-list exactly
+[ ] Private bucket public=false · signed TTL=120
+[ ] Capacity definition=role_seller_active_only in APP + Platform
+[ ] service_role not exposed to client
+[ ] Growth Partners flows unchanged
+
+────────────────────────────────────────
+OWNER REPLY TOKEN
+────────────────────────────────────────
+YES Production activate merchant + private storage gates:
+  target=production
+  projects=aipify-platform,aipify-platform-iz5z
+  allow=flags_only
+  master=AIPIFY_PRODUCTION_MERCHANT_GATES=1
+  flags=RECRUITMENT_LANDING_WRITES_ACTIVATED,RECRUITMENT_LANDING_PUBLISH_ACTIVATED,MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED,SELLER_APPLICATION_WRITES_ACTIVATED,SELLER_SEAT_ACTIVATION_ACTIVATED,MERCHANT_SALES_LINK_WRITES_ACTIVATED,MERCHANT_MATERIALS_WRITES_ACTIVATED,SHARED_MARKETING_WRITES_ACTIVATED,SHARED_MARKETING_PUBLISH_ACTIVATED,SHARED_MARKETING_STORAGE_ACTIVATED,SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED
+  staging_gates=FORBIDDEN
+  production=YES
+  service_role=confirm_only
+  prerequisite_sql=Y1-Y10_APPLIED
+  auto_activate=NO
+
+EXECUTED=false · COMPLETE=false

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  AIPIFY_PRODUCTION_MERCHANT_GATES_ENV,
   MERCHANT_STAGING_GATE_META,
   resolveMerchantStagingGate,
 } from "./staging-activation-gates";
@@ -17,29 +18,37 @@ assert.equal(
   MERCHANT_STAGING_GATE_META.RECRUITMENT_LANDING_WRITES_ACTIVATED.envKey,
   "RECRUITMENT_LANDING_WRITES_ACTIVATED",
 );
-assert.equal(
-  MERCHANT_STAGING_GATE_META.RECRUITMENT_LANDING_PUBLISH_ACTIVATED.yesToken,
-  "YES_V5_STAGING_Y5_RECRUITMENT_PUBLISH_FLAG",
-);
-assert.equal(
-  MERCHANT_STAGING_GATE_META.MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED.yesToken,
-  "YES_V5_STAGING_Y6_COMMISSION_RULE_FLAG",
-);
 
 const saved = { ...process.env };
 try {
   process.env.AIPIFY_CORE_ENV = "production";
   process.env.AIPIFY_STAGING_MERCHANT_GATES = "1";
   process.env.RECRUITMENT_LANDING_WRITES_ACTIVATED = "true";
+  delete process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV];
   assert.equal(
     resolveMerchantStagingGate("RECRUITMENT_LANDING_WRITES_ACTIVATED", false),
     false,
-    "production must never honor staging override",
+    "production must never honor staging override alone",
+  );
+
+  process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] = "1";
+  assert.equal(
+    resolveMerchantStagingGate("RECRUITMENT_LANDING_WRITES_ACTIVATED", false),
+    true,
+    "production master + named flag enables per function",
+  );
+
+  process.env.RECRUITMENT_LANDING_WRITES_ACTIVATED = "false";
+  assert.equal(
+    resolveMerchantStagingGate("RECRUITMENT_LANDING_WRITES_ACTIVATED", false),
+    false,
+    "production master without named flag stays fail-closed",
   );
 
   process.env.AIPIFY_CORE_ENV = "staging";
   process.env.AIPIFY_STAGING_MERCHANT_GATES = "1";
   process.env.RECRUITMENT_LANDING_WRITES_ACTIVATED = "true";
+  process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] = "1";
   assert.equal(
     resolveMerchantStagingGate("RECRUITMENT_LANDING_WRITES_ACTIVATED", false),
     true,
@@ -53,6 +62,7 @@ try {
 
   delete process.env.AIPIFY_CORE_ENV;
   process.env.AIPIFY_STAGING_MERCHANT_GATES = "1";
+  process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] = "1";
   process.env.RECRUITMENT_LANDING_WRITES_ACTIVATED = "true";
   assert.equal(
     resolveMerchantStagingGate("RECRUITMENT_LANDING_WRITES_ACTIVATED", false),

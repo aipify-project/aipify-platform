@@ -1,8 +1,10 @@
 /**
- * Staging-only merchant writer gate helpers (Agent 4 V6/V9/V10).
- * Compile-time defaults remain false. After owner YES, Staging may set
- * AIPIFY_STAGING_MERCHANT_GATES=1 plus the named env flag = "true".
- * Production / Vercel production is always forced false — never silent enable.
+ * Merchant Sales Partner writer/storage activation gates (Agent 4).
+ * Fail-closed by default. Does not gate Growth Partners / CSP surfaces.
+ *
+ * Staging: AIPIFY_CORE_ENV=staging + AIPIFY_STAGING_MERCHANT_GATES=1 + named flag=true
+ * Production: AIPIFY_CORE_ENV=production + AIPIFY_PRODUCTION_MERCHANT_GATES=1 + named flag=true
+ * Staging master must never enable Production. Production master must never enable Staging.
  */
 
 export type MerchantStagingGateName =
@@ -90,21 +92,38 @@ export const MERCHANT_STAGING_GATE_META: Record<
   },
 };
 
+/** Production master switch — never set AIPIFY_STAGING_MERCHANT_GATES on Production. */
+export const AIPIFY_PRODUCTION_MERCHANT_GATES_ENV = "AIPIFY_PRODUCTION_MERCHANT_GATES";
+
 /**
- * Resolve a merchant writer gate.
- * Compile-time true only after explicit code YES (not this pack).
- * Staging env override requires AIPIFY_CORE_ENV=staging + AIPIFY_STAGING_MERCHANT_GATES=1
- * + named flag "true". Production Core env never honors Staging override.
+ * Resolve a merchant writer / private-storage gate.
+ * Compile-time true only after explicit code YES.
+ * Per-function Production activation requires master + named flag (no auto-enable).
+ * Tenant / role / license enforcement remains in Core RPCs — gates only open APP writers.
  */
 export function resolveMerchantStagingGate(
   name: MerchantStagingGateName,
   compileTimeDefault: boolean,
 ): boolean {
-  const aipify = (process.env.AIPIFY_CORE_ENV ?? "").toLowerCase();
-  if (aipify === "production") return false;
   if (compileTimeDefault === true) return true;
-  if (aipify !== "staging") return false;
-  if (process.env.AIPIFY_STAGING_MERCHANT_GATES !== "1") return false;
+
+  const aipify = (process.env.AIPIFY_CORE_ENV ?? "").toLowerCase();
   const envKey = MERCHANT_STAGING_GATE_META[name].envKey;
-  return process.env[envKey] === "true";
+  const namedOn = process.env[envKey] === "true";
+
+  if (aipify === "production") {
+    // Staging master must never unlock Production.
+    if (process.env.AIPIFY_STAGING_MERCHANT_GATES === "1" && process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] !== "1") {
+      return false;
+    }
+    if (process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] !== "1") return false;
+    return namedOn;
+  }
+
+  if (aipify === "staging") {
+    if (process.env.AIPIFY_STAGING_MERCHANT_GATES !== "1") return false;
+    return namedOn;
+  }
+
+  return false;
 }
