@@ -1,0 +1,125 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_VOC_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — STOP before SQL apply.
+Token: YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
+env=staging:auedugihkduoaikfusqe
+production=forbidden
+email=forbidden · push=forbidden
+
+Authoritative sources:
+  supabase/migrations/20261460000000_voice_of_the_customer_engine_phase273.sql
+    SHA256=b1017c72e47b8b9cc5827ecc3f37ac13e00805c3dc99c9b6bfbea2349c5a7a63
+  docs/platform/sql-candidates/submit_voc_feedback_company_id_alignment_v1.sql
+    SHA256=7e789faa9b10bcca51f844a04aff70815f971c2cc6d3b8b89eb4117eb7c05171
+
+======================================================================
+ORDERED APPLY (exact)
+======================================================================
+1) docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
+   SHA256=19287339a8323b17100bce37556258779491332cb90825ed117fdc485082ba01
+   Absolute:
+   /Users/veltrix/Development/aipify-agent3-support-production-journey-v14/docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
+   Installs: voc_feedback_submissions · voc_product_initiatives · voc_feedback_audit_logs
+     _voc273_* helpers · submit_voc_feedback · get_customer_voc_feedback_history
+     get_voc_feedback_center · record_voc_feedback_action · get_voc_global_insights
+     record_voc_product_initiative
+   Staging deltas vs raw phase273: no demo seed rows in get_voc_feedback_center;
+     no bootstrap audit seed insert (honest empty until synthetic diagnostic).
+
+2) docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
+   SHA256=2de656e361a7418b825263783b6cbfd1ce152858e164aa8eedf8c159fea17929
+   Absolute:
+   /Users/veltrix/Development/aipify-agent3-support-production-journey-v14/docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
+   Replaces submit + history to resolve company_id via
+     _app_resolve_customer_tenant_for_auth() (ready_candidate)
+   Prevents FK failure (organizations.id != companies.id)
+
+Rollback (not executed unless owner rollback YES):
+  docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
+  SHA256=70566495f5a0abcfd1b6deb8c927b9447701b531599732f3e4dccb5ac4dd10aa
+  Drops only VOC objects installed by this pack · non-destructive to presence/TCM/companies
+
+Copy/paste token:
+YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  order=
+    1) docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
+       SHA256=19287339a8323b17100bce37556258779491332cb90825ed117fdc485082ba01
+    2) docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
+       SHA256=2de656e361a7418b825263783b6cbfd1ce152858e164aa8eedf8c159fea17929
+  rollback=
+    docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
+    SHA256=70566495f5a0abcfd1b6deb8c927b9447701b531599732f3e4dccb5ac4dd10aa
+
+======================================================================
+DEPENDENCY CHAIN (preflight — avoid single-object stops)
+======================================================================
+Already present on Staging (verified RO this cycle):
+  public.companies (id, is_platform)
+  public.organizations
+  public.platform_admins
+  public.is_platform_admin()
+  auth.users
+  public._presence_tenant_for_auth()
+  public._app_resolve_customer_tenant_for_auth() (company_id in prosrc)
+
+Missing (this pack installs):
+  voc_feedback_submissions · voc_product_initiatives · voc_feedback_audit_logs
+  submit_voc_feedback · get_voc_feedback_center · get_customer_voc_feedback_history
+  record_voc_feedback_action · get_voc_global_insights · record_voc_product_initiative
+  _voc273_require_platform_admin · _voc273_require_super_admin
+  _voc273_customer_status · _voc273_log_audit · _voc273_build_feedback_row
+
+RLS / grants:
+  RLS enabled on all three VOC tables
+  revoke all table privileges from authenticated/anon
+  EXECUTE grants to authenticated on customer + platform RPCs
+  Platform RPCs gated by is_platform_admin / super_admin helpers
+  Customer submit/history scoped by company_id after align step
+
+Tenant/workspace isolation:
+  Submit requires resolution_state=ready_candidate + non-platform company
+  History filters company_id + auth.uid()
+  Platform center requires platform admin
+
+Do NOT reinstall Presence Stack / list unread / inbox unread under this YES.
+
+======================================================================
+PREFLIGHT
+======================================================================
+- SHA match base + align + rollback
+- project=auedugihkduoaikfusqe
+- companies / is_platform_admin / _app_resolve_customer_tenant_for_auth exist
+- to_regclass(voc_feedback_submissions) is null (fresh install) OR STOP and reassess
+- submit_voc_feedback / get_voc_feedback_center absent (expected)
+- STOP if dependency chain incomplete
+
+======================================================================
+POSTFLIGHT
+======================================================================
+- Tables + helpers + RPCs exist
+- submit prosrc contains _app_resolve_customer_tenant_for_auth
+- submit prosrc does NOT use _presence_tenant_for_auth for company_id
+- get_voc_feedback_center has no demo seed inserts
+- RLS enabled · authenticated table grants empty · EXECUTE authenticated present
+- No email/push side effects
+
+======================================================================
+VOC E2E TESTPLAN (after apply)
+======================================================================
+V1 Auth null -> submit raises Not authorized
+V2 Synthetic APP user without ready_candidate -> Not authorized (no row)
+V3 Synthetic APP user ready_candidate + non-platform company ->
+    submit_voc_feedback marker -> row in voc_feedback_submissions with correct company_id
+V4 Same user get_customer_voc_feedback_history includes marker row
+V5 Platform admin get_voc_feedback_center lists marker (no fake seed pollution)
+V6 Other company user cannot see marker in history
+V7 Cleanup: delete marker rows (+ audit rows for marker) only
+V8 No real email/push invoked
+
+Follow-on after PASS:
+  YES_VOC_FEEDBACK_TENANT_RESOLVE_DIAGNOSTIC_STAGING (re-issue execute)
+
+STOP before SQL apply.
+END.

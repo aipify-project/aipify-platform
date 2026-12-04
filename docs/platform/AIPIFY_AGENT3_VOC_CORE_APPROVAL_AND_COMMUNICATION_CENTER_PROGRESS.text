@@ -1,0 +1,126 @@
+AIPIFY_AGENT3_VOC_CORE_APPROVAL_AND_COMMUNICATION_CENTER_PROGRESS
+======================================================================
+Agent: Agent 3
+UTC: 2026-12-04T19:55:00Z
+STOP before protected SQL apply.
+
+INBOX_UNREAD_ALIGN_STAGING = PASS (not reinstalled)
+VOC_CORE_SYNC = SEALED APPROVAL ONLY (not applied)
+PRODUCTION_SQL = NOT RUN
+
+======================================================================
+OWNER FILES REVIEWED (authoritative)
+======================================================================
+~/Downloads/App Panel Jobber/
+  AIPIFY_COMMUNICATION_CENTER_V1-Agent3.text
+  AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_YES_PACK.text
+  AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_RESULT.text
+  AIPIFY_COMMUNICATION_CENTER_V1_FUNCTIONAL_COMPLETION_AGENT3_YES_PACK.text
+  AIPIFY_COMMUNICATION_CENTER_V1_FUNCTIONAL_COMPLETION_AGENT3_RESULT.text
+  AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_STAGING_STACK_APPROVAL_READY.text
+  AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_STAGING_YES_PACK.text
+
+~/Downloads/Plattform Jobber/
+  AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2-Agent3.text
+  AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2-Agent3_RESULT.text
+  AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2-Agent3_YES_PACK.text
+
+======================================================================
+STEP 1 — VOC STAGING YES PACK (sealed)
+======================================================================
+Full pack file:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_VOC_STAGING_YES_PACK.text
+
+YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
+  env=staging:auedugihkduoaikfusqe
+  production=forbidden
+  order=
+    1) docs/platform/sql-candidates/staging_voc_feedback_core_sync_base_v1.sql
+       SHA256=19287339a8323b17100bce37556258779491332cb90825ed117fdc485082ba01
+       (Phase 273 authoritative; Staging: no demo seed)
+    2) docs/platform/sql-candidates/staging_voc_feedback_core_sync_company_align_v1.sql
+       SHA256=2de656e361a7418b825263783b6cbfd1ce152858e164aa8eedf8c159fea17929
+       (company_id via _app_resolve_customer_tenant_for_auth)
+  rollback=
+    docs/platform/sql-candidates/staging_voc_feedback_core_sync_rollback_v1.sql
+    SHA256=70566495f5a0abcfd1b6deb8c927b9447701b531599732f3e4dccb5ac4dd10aa
+
+Dependency chain verified present on Staging before seal:
+  companies · organizations · platform_admins · is_platform_admin
+  auth.users · _presence_tenant_for_auth · _app_resolve_customer_tenant_for_auth
+Installs full VOC surface (tables+helpers+RPCs) so diagnostic is not blocked by
+single missing objects after apply.
+
+E2E plan: V1–V8 in VOC Staging YES PACK (auth, ready_candidate, history,
+platform center, isolation, cleanup, no email/push).
+
+======================================================================
+STEP 2–3 — COMMUNICATION CENTER PROGRESS (no protected writes)
+======================================================================
+Ordinary UI progress this cycle (TCM / Communication Center shell):
+  - D06 KPI strip expanded to 4 cards (Sellers / Unread / Awaiting / Announcements)
+  - Sellers + Announcements show em dash + unavailable copy (NOT fake zero)
+  - D07 action row: New message (live) · New announcement / Seller groups (disabled, honest)
+  - Extra folder tabs Announcements / Drafts / Scheduled (disabled until Core YES)
+  - 1560px AppLayoutClasses.pageWidth retained
+  - Icon + text patterns retained; purple icon wells per D03 reference
+  - i18n keys added en/no/sv/da/pl/uk (+es) under tenantSellerMessages.panel
+
+Still blocked without further YES / Core:
+  - Announcements editor (D11) · Seller groups (D12) · Seller directory compose search
+  - Full D08–D10 polish · D13–D15 · T01–T30 E2E · owner visual QA
+
+REQUIREMENTS MATRIX (local job files -> status)
+----------------------------------------------------------------------
+D01 1560px shell ..................... PARTIAL (pageWidth used; full CC shell TBD)
+D02 cards/tokens ..................... PARTIAL
+D03 purple icons + green selected .... PARTIAL (present on KPI/actions/folders)
+D04 hierarchy / compact CTA .......... PARTIAL
+D05 desktop 35/65 + mobile ........... PARTIAL (list/conversation exists; polish TBD)
+D06 four KPI cards ................... ADVANCED this cycle (honest unavailable)
+D07 action row + tabs ................ ADVANCED this cycle (Core-gated disabled)
+D08–D10 list/thread/composer ......... PARTIAL (existing TCM Core)
+D11 announcements editor ............. BLOCKED_CORE
+D12 seller groups .................... BLOCKED_CORE
+D13 seller personal panel ............ PARTIAL (same panel seller role)
+D14 a11y ............................. PARTIAL
+D15 visual QA / 50 sellers ........... NOT_RUN
+VOC APP->Platform center ............. BLOCKED until VOC Core sync YES apply
+Presence unread list+inbox Staging ... PASS
+T01–T30 .............................. YES_GATED
+No parallel systems .................. HELD
+
+======================================================================
+STEP 4 — PRODUCTION PRESENCE YES PACK (retained + OAA note)
+======================================================================
+docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_PRESENCE_CORE_PRODUCTION_YES_PACK.text
+Updated with OAA/202619210 note:
+  Production list unread align YES replaces OAA-degraded list body with sealed
+  202619210+read_at semantics (dedupe/is_test/archived/read_at) — does not weaken.
+  Inbox Production align remains additive read_at on counts/filter.
+STOP before Production SQL.
+
+Also:
+  docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_REMAINING_YES_PACK.text
+
+======================================================================
+COMPLETION FLAGS
+======================================================================
+FUNCTIONAL_COMPLETE=false
+DESIGN_COMPLETE=false
+LAYOUT_COMPLETE=false
+I18N_COMPLETE=false
+CORE_INTEGRATION_COMPLETE=false
+VISUAL_QA_COMPLETE=false
+OWNER_REQUIREMENTS_COMPLETE=false
+
+Notes:
+  Presence Staging Core unread path is aligned (list+inbox).
+  VOC Staging Core sealed but not applied.
+  Design/layout advanced toward D06–D07; not owner-accepted complete.
+  i18n extended for new panel keys; full D-system copy incomplete.
+  Visual QA / owner acceptance not claimed.
+
+COST: no Presence reinstall · no Production SQL · no real email/push · no docs-only PR.
+STOP before protected SQL apply.
+END.
