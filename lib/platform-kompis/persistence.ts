@@ -1,8 +1,8 @@
 /**
  * FAQ audience persistence gate.
- * Remains false until owner YES applies the V3 final sealed candidate:
- * supabase/migrations/candidates/20261204194500_platform_kompis_faq_audience_scope_v3_final.sql
- * and Staging verification (SQL + synthetic negative DB probes) passes.
- * Outside ordinary migration apply queue. No Production write testing in that pack.
+ * V3 SQL (A→C) is applied on Staging + Production. This flag remains false until
+ * owner YES after Staging functional FAQ E2E is green — see
+ * docs/platform/AIPIFY_KOMPIS_CORE_OPERATIONAL_ACTIVATION_FINAL_YES_PACK.text
+ * Candidate SQL already applied; this flip only enables live ask/KEC UI persistence paths.
  */
 export const PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED = false;

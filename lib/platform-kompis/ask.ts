@@ -3,6 +3,11 @@ import type { PlatformSearchOptions } from "@/lib/companion-platform-knowledge/t
 import type { Translator } from "@/lib/i18n/translate";
 import type { UserRole } from "@/lib/tenant/types";
 import {
+  composeFaqMockAnswer,
+  loadAuthorizedFaqEvidenceForAsk,
+  type FaqEvidenceItem,
+} from "./faq-ask-integration";
+import {
   resolvePlatformKompisModelRoute,
   type PlatformKompisRouteTask,
 } from "./model-routing";
@@ -10,11 +15,13 @@ import {
   resolvePlatformKompisPageContext,
   toSafePageContextPayload,
 } from "./page-context";
+import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "./persistence";
 import type { PlatformKompisScope } from "./scope";
 
-// Live ask uses Core corpus (searchPlatformKnowledge). KEC audience SQL filter is
-// service_role-only and gated by PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED —
-// see lib/platform-kompis/retrieval-boundary.ts (no client bypass path).
+// Live ask uses Core corpus (searchPlatformKnowledge). When persistence is true,
+// authorized FAQ evidence from KEC is loaded via service_role internal filter and
+// merged into the answer path with TS eligibility re-check before model input.
+// See lib/platform-kompis/retrieval-boundary.ts (no client bypass path).
 
 export type PlatformKompisAskInput = {
   message: string;
@@ -24,6 +31,11 @@ export type PlatformKompisAskInput = {
   t: Translator;
   customerAppDict?: Record<string, unknown>;
   task?: PlatformKompisRouteTask;
+  allowedProductRefs?: readonly string[];
+  allowedPanelRefs?: readonly string[];
+  /** Staging/unit harness only — never from client body. */
+  forceFaqPersistence?: boolean;
+  faqEvidenceLoader?: typeof loadAuthorizedFaqEvidenceForAsk;
 };
 
 export type PlatformKompisAskResult = {
@@ -35,6 +47,7 @@ export type PlatformKompisAskResult = {
   confidence: string | null;
   usedTool: boolean;
   errorCode?: string;
+  faqEvidenceCount?: number;
 };
 
 function classifyTask(message: string): PlatformKompisRouteTask {
@@ -71,6 +84,19 @@ function getSearchTermsArray(customerApp: Record<string, unknown>, key: string):
       .filter(Boolean);
   }
   return [];
+}
+
+function mergeFaqWithCoreAnswer(
+  faqEvidence: readonly FaqEvidenceItem[],
+  coreParts: string[],
+  fallbackUnknown: string,
+): string {
+  const faqAnswer = composeFaqMockAnswer(faqEvidence, "");
+  const coreAnswer = coreParts.join("\n\n").trim();
+  if (faqAnswer && coreAnswer) {
+    return `${faqAnswer}\n\n${coreAnswer}`.trim();
+  }
+  return faqAnswer || coreAnswer || fallbackUnknown;
 }
 
 export async function askPlatformKompis(
@@ -129,6 +155,25 @@ export async function askPlatformKompis(
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
   };
 
+  let faqEvidence: FaqEvidenceItem[] = [];
+  const shouldLoadFaq =
+    PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED || input.forceFaqPersistence === true;
+  if (shouldLoadFaq) {
+    try {
+      const loader = input.faqEvidenceLoader ?? loadAuthorizedFaqEvidenceForAsk;
+      const faqResult = await loader(input.scope, {
+        allowedProductRefs: input.allowedProductRefs,
+        allowedPanelRefs: input.allowedPanelRefs,
+        forcePersistenceEnabled: input.forceFaqPersistence === true,
+      });
+      if (faqResult.ok && !("skipped" in faqResult && faqResult.skipped)) {
+        faqEvidence = faqResult.evidence;
+      }
+    } catch {
+      faqEvidence = [];
+    }
+  }
+
   try {
     const search = await searchPlatformKnowledge(message, searchOptions);
     const answerBody = search.answer;
@@ -138,22 +183,50 @@ export async function askPlatformKompis(
       ...(answerBody.steps ?? []),
     ].filter((part): part is string => Boolean(part && part.trim()));
 
+    const unknown = input.t("platform.platformKompis.assistant.unknown");
+    const answer = mergeFaqWithCoreAnswer(faqEvidence, parts, unknown);
+
+    const faqSources = faqEvidence.map((item) => ({
+      id: item.id,
+      label: item.title,
+      kind: "faq",
+    }));
+    const coreSources = (answerBody.sources ?? []).map((source) => ({
+      id: source.id,
+      label: source.label,
+      kind: source.kind,
+    }));
+
     return {
       ok: true,
-      answer:
-        parts.join("\n\n").trim() ||
-        input.t("platform.platformKompis.assistant.unknown"),
-      sources: (answerBody.sources ?? []).map((source) => ({
-        id: source.id,
-        label: source.label,
-        kind: source.kind,
-      })),
+      answer,
+      sources: [...faqSources, ...coreSources],
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
-      confidence: answerBody.confidence ?? null,
+      confidence: answerBody.confidence ?? (faqEvidence.length > 0 ? "high" : null),
       usedTool: Boolean(answerBody.liveIntegrationToolUsed),
+      faqEvidenceCount: faqEvidence.length,
     };
   } catch {
+    if (faqEvidence.length > 0) {
+      return {
+        ok: true,
+        answer: composeFaqMockAnswer(
+          faqEvidence,
+          input.t("platform.platformKompis.assistant.unknown"),
+        ),
+        sources: faqEvidence.map((item) => ({
+          id: item.id,
+          label: item.title,
+          kind: "faq",
+        })),
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: "high",
+        usedTool: false,
+        faqEvidenceCount: faqEvidence.length,
+      };
+    }
     return {
       ok: false,
       answer: "",

@@ -119,6 +119,8 @@ export function buildKnowledgeEvolutionCenterLabels(t: Translator): KnowledgeEvo
       submit: t(`${p}.create.submit`),
       placeholderTitle: t(`${p}.create.placeholderTitle`),
       placeholderSummary: t(`${p}.create.placeholderSummary`),
+      placeholderProductRefs: t(`${p}.create.placeholderProductRefs`),
+      placeholderPanelRefs: t(`${p}.create.placeholderPanelRefs`),
     },
   };
 }

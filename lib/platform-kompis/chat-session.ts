@@ -1,0 +1,118 @@
+/**
+ * Workspace-scoped Kompis chat retention (sessionStorage).
+ * Conversation survives in-workspace navigation; never crosses workspaces
+ * or organization/program boundaries.
+ */
+import type { PlatformKompisWorkspace } from "./scope";
+
+export const PLATFORM_KOMPIS_CHAT_SESSION_VERSION = 1 as const;
+
+export type PlatformKompisChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  sources?: Array<{ id: string; label: string }>;
+};
+
+export type PlatformKompisChatSession = {
+  version: typeof PLATFORM_KOMPIS_CHAT_SESSION_VERSION;
+  workspace: PlatformKompisWorkspace;
+  organizationKey: string | null;
+  programScopeId: string | null;
+  messages: PlatformKompisChatMessage[];
+  updatedAt: number;
+};
+
+function storageKey(workspace: PlatformKompisWorkspace): string {
+  return `aipify:platform-kompis:chat:v1:${workspace}`;
+}
+
+function isBrowser(): boolean {
+  return typeof window !== "undefined" && typeof window.sessionStorage !== "undefined";
+}
+
+function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
+  if (!Array.isArray(raw)) return [];
+  const out: PlatformKompisChatMessage[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const row = item as Record<string, unknown>;
+    if (typeof row.id !== "string" || typeof row.content !== "string") continue;
+    if (row.role !== "user" && row.role !== "assistant") continue;
+    const sources = Array.isArray(row.sources)
+      ? row.sources
+          .map((source) => {
+            if (!source || typeof source !== "object") return null;
+            const s = source as Record<string, unknown>;
+            if (typeof s.id !== "string" || typeof s.label !== "string") return null;
+            return { id: s.id, label: s.label };
+          })
+          .filter((s): s is { id: string; label: string } => s !== null)
+      : undefined;
+    out.push({
+      id: row.id,
+      role: row.role,
+      content: row.content,
+      sources,
+    });
+  }
+  return out;
+}
+
+export function readPlatformKompisChatSession(input: {
+  workspace: PlatformKompisWorkspace;
+  organizationKey?: string | null;
+  programScopeId?: string | null;
+}): PlatformKompisChatSession | null {
+  if (!isBrowser()) return null;
+  try {
+    const raw = window.sessionStorage.getItem(storageKey(input.workspace));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<PlatformKompisChatSession>;
+    if (parsed.version !== PLATFORM_KOMPIS_CHAT_SESSION_VERSION) return null;
+    if (parsed.workspace !== input.workspace) return null;
+    const organizationKey =
+      typeof parsed.organizationKey === "string" ? parsed.organizationKey : null;
+    const programScopeId =
+      typeof parsed.programScopeId === "string" ? parsed.programScopeId : null;
+    const expectedOrg = input.organizationKey ?? null;
+    const expectedProgram = input.programScopeId ?? null;
+    if (organizationKey !== expectedOrg) return null;
+    if (programScopeId !== expectedProgram) return null;
+    return {
+      version: PLATFORM_KOMPIS_CHAT_SESSION_VERSION,
+      workspace: input.workspace,
+      organizationKey,
+      programScopeId,
+      messages: normalizeMessages(parsed.messages),
+      updatedAt: typeof parsed.updatedAt === "number" ? parsed.updatedAt : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function writePlatformKompisChatSession(session: PlatformKompisChatSession): void {
+  if (!isBrowser()) return;
+  try {
+    window.sessionStorage.setItem(
+      storageKey(session.workspace),
+      JSON.stringify({
+        ...session,
+        version: PLATFORM_KOMPIS_CHAT_SESSION_VERSION,
+        updatedAt: Date.now(),
+      }),
+    );
+  } catch {
+    // sessionStorage may be unavailable
+  }
+}
+
+export function clearPlatformKompisChatSession(workspace: PlatformKompisWorkspace): void {
+  if (!isBrowser()) return;
+  try {
+    window.sessionStorage.removeItem(storageKey(workspace));
+  } catch {
+    // ignore
+  }
+}

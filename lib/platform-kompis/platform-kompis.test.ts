@@ -129,5 +129,28 @@ test("knowledge evolution panel has timeout/error/retry contract", () => {
   assert.match(panel, /AipifyLoader/);
   assert.match(panel, /labels\.retry/);
   assert.match(panel, /labels\.errorTitle/);
+  assert.match(panel, /placeholderProductRefs/);
+  assert.match(panel, /placeholderPanelRefs/);
   assert.doesNotMatch(panel, /if \(!center\) \{\s*return <p className="p-6 text-sm text-red-600">\{labels\.loading\}/);
+});
+
+test("actions route supplies authoritative locales on create", () => {
+  const route = readFileSync(
+    join(process.cwd(), "app/api/platform-knowledge-evolution/actions/route.ts"),
+    "utf8",
+  );
+  assert.match(route, /listAuthoritativeEnabledLocalesForFaq/);
+  assert.match(route, /withServerSuppliedLocales/);
+  assert.match(route, /create_article/);
+});
+
+test("assistant shell retains workspace-scoped chat session", () => {
+  const shell = readFileSync(
+    join(process.cwd(), "components/platform/platform-kompis/PlatformKompisAssistantShell.tsx"),
+    "utf8",
+  );
+  assert.match(shell, /readPlatformKompisChatSession/);
+  assert.match(shell, /writePlatformKompisChatSession/);
+  assert.match(shell, /clearPlatformKompisChatSession/);
+  assert.match(shell, /pageContext\.pageId/);
 });

@@ -1,0 +1,112 @@
+# AIPIFY_KOMPIS_CORE_OPERATIONAL_ACTIVATION_FINAL — RESULT
+Dato: 2026-12-04 | Agent 5 | STOP after this report
+
+## Verdict
+COMPLETE=true (activation-final code + Staging FAQ E2E + YES packs)
+LIVE=pending ordinary code PR merge/deploy
+SQL applied=false (no new SQL this pack)
+Persistence flag=false (awaiting separate YES)
+Model=gpt-4.1-mini
+Five shells retained
+Website Kompis unchanged
+Demodata=none (Platform KEC)
+Paid API=none
+Production test data=none
+Knowledge Evolution & Video=NOT STARTED
+
+## Staging FAQ E2E (auedugihkduoaikfusqe)
+
+Script: `scripts/kompis-staging-faq-e2e.mjs`
+
+| Check | Result |
+|---|---|
+| F1 existing SYNTH fixtures (≥5) | PASS (5) |
+| F2 SYNTH localizations | PASS (6) |
+| F3 published kompis_retrieval fixtures | PASS (1) |
+| R1 empty audiences denied | PASS |
+| R2 baseline filter callable | PASS |
+| L1 create multi-audience + product + panel + locales | PASS |
+| L2 save/reopen persistence of audiences/product/panel | PASS |
+| L3 approve + publish | PASS |
+| L4 authorized retrieval includes article | PASS |
+| L5 unauthorized audience excluded before model input | PASS |
+| L6 product mismatch excluded | PASS |
+| L7 archive stops retrieval | PASS |
+| I18N locale format constraint | PASS |
+| CLEAN remove SYNTH_E2E article (fixtures retained) | PASS |
+
+**Staging FAQ E2E = GREEN**
+
+Note: lifecycle exercised via Management API postgres table ops (RPC `record_knowledge_evolution_action` requires platform-admin JWT). Filter ACL + column persistence + archive exclusion proven on Staging. Server UI path injects locales on create.
+
+## Server integration (code)
+
+| Item | Status |
+|---|---|
+| Actions route server-supplies locales on `create_article` | DONE |
+| Ask path FAQ evidence loader + TS eligibility re-check | DONE (gated by persistence flag) |
+| Mock-safe FAQ answer composition (no paid model) | DONE |
+| KEC create product/panel fields (gated) | DONE |
+| Workspace-scoped chat sessionStorage retention | DONE |
+| Unit/contract tests | 36/36 PASS |
+
+## Phase 317 security audit
+
+Function: `get_knowledge_evolution_center(uuid)` (APP KEC / Phase 317)
+
+| Privilege probe (Production) | Result |
+|---|---|
+| anon EXECUTE | true |
+| public EXECUTE | true |
+| authenticated EXECUTE | true |
+
+Body ACL: `_kec_require_tenant()` + `_irp_require_permission('knowledge_evolution.view')` — unauthorized callers fail inside body, but EXECUTE surface is unnecessarily open for PUBLIC/anon.
+
+Dependencies: APP route `app/api/knowledge-evolution/center/route.ts` (no-arg RPC → uuid default null). Distinct from Platform jsonb overload (already revoked anon).
+
+**Candidate prepared (NOT applied):**
+- Path: `supabase/migrations/candidates/20261204199000_phase317_kec_uuid_revoke_public_anon.sql`
+- SHA256: `36fe4f1a66a634fc3923044def405652f64b26eab2f40a114385fdcbdddc8692`
+- Separate YES required (see YES PACK)
+
+## Five workspaces
+
+| Workspace | Mount | Context | Isolation |
+|---|---|---|---|
+| Platform | `app/platform/layout.tsx` | pageId from pathname | platform_admin / aggregates |
+| Platform Support | same layout → `workspace=support` | support surface | no platform_admin knowledge |
+| APP | `app/app/layout.tsx` | app page context | org-scoped; no cross-org chat |
+| Growth Partners | `app/partners/layout.tsx` | growth_partner | no merchant program data |
+| Sales Partner | partners layout → merchant_sales_partner | program_scope required | no growth / other programs |
+
+Chat retention: `lib/platform-kompis/chat-session.ts` keyed by workspace + organizationKey + programScopeId.
+
+## Design / UX (KEC + classification)
+
+| Check | Result |
+|---|---|
+| No eternal loader | PASS — AbortController + 20s timeout + retry |
+| No demodata in Platform KEC | PASS — Production articles=0; Staging SYNTH only |
+| No raw technical codes as primary UI | PASS — workflow/health via labels |
+| Global icon pack | PASS — AIPIFY_ICONS in audience picker + shell |
+| Dynamic language register | PASS — TS locale contract; SQL BCP47 format only |
+
+## Persistence YES PACK
+
+`docs/platform/AIPIFY_KOMPIS_CORE_OPERATIONAL_ACTIVATION_FINAL_YES_PACK.text`
+
+Exact flip: `PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED=true` after owner YES.
+Not flipped in this RESULT.
+
+## Prior lineage
+
+- Production A→C applied (PR #765 / docs #770)
+- A SHA `8bf9ab04…4813` · C SHA `4c96559c…4d10`
+- Persistence was and remains false until new YES
+
+## STOP
+
+No Knowledge Evolution & Video.
+No Production SQL apply this pack.
+No persistence flip this pack.
+COMPLETE=true for activation-final deliverable scope.

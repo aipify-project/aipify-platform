@@ -3945,7 +3945,9 @@
       "summary": "Summary",
       "submit": "Create article",
       "placeholderTitle": "Article title",
-      "placeholderSummary": "Describe the knowledge content and intended audience…"
+      "placeholderSummary": "Describe the knowledge content and intended audience…",
+      "placeholderProductRefs": "Product refs (comma-separated, optional)",
+      "placeholderPanelRefs": "Panel refs (comma-separated, optional)"
     },
     "errorTitle": "Knowledge Evolution Center could not be loaded.",
     "timedOut": "The request timed out. Please try again.",

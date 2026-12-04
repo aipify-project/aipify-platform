@@ -3945,7 +3945,9 @@
       "summary": "Резюме",
       "submit": "Створити статтю",
       "placeholderTitle": "Назва статті",
-      "placeholderSummary": "Опишіть зміст знань і цільову аудиторію…"
+      "placeholderSummary": "Опишіть зміст знань і цільову аудиторію…",
+      "placeholderProductRefs": "Посилання на продукти (через кому, необовʼязково)",
+      "placeholderPanelRefs": "Посилання на панелі (через кому, необовʼязково)"
     },
     "errorTitle": "Не вдалося завантажити Knowledge Evolution Center.",
     "timedOut": "Час очікування вичерпано. Спробуйте ще раз.",

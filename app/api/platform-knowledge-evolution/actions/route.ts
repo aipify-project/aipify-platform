@@ -1,6 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
+import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
+
+/**
+ * Inject authoritative locales on create_article.
+ * V3 SQL rejects create without locales; clients must never invent the registry.
+ */
+function withServerSuppliedLocales(payload: Record<string, unknown>): Record<string, unknown> {
+  if (payload.action !== "create_article") return payload;
+  const locales = listAuthoritativeEnabledLocalesForFaq();
+  return {
+    ...payload,
+    locales: [...locales],
+  };
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,7 +24,8 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const payload = await request.json();
+    const raw = (await request.json().catch(() => ({}))) as Record<string, unknown>;
+    const payload = withServerSuppliedLocales(raw);
     const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
       p_payload: payload,
     });

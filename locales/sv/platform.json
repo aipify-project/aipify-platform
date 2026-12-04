@@ -3945,7 +3945,9 @@
       "summary": "Sammanfattning",
       "submit": "Skapa artikel",
       "placeholderTitle": "Artikeltitel",
-      "placeholderSummary": "Beskriv kunskapsinnehållet och målgruppen…"
+      "placeholderSummary": "Beskriv kunskapsinnehållet och målgruppen…",
+      "placeholderProductRefs": "Produktreferenser (kommaseparerade, valfritt)",
+      "placeholderPanelRefs": "Panelreferenser (kommaseparerade, valfritt)"
     },
     "errorTitle": "Knowledge Evolution Center kunde inte laddas.",
     "timedOut": "Begäran tog för lång tid. Försök igen.",
