@@ -15,6 +15,16 @@ export type TenantSellerMessagesPanelLabels = {
   recordedHint: string;
   noProgram: string;
   licensePending: string;
+  kpiUnread: string;
+  kpiAwaiting: string;
+  kpiConversations: string;
+  newMessage: string;
+  newMessageHint: string;
+  cancelCompose: string;
+  subjectPlaceholder: string;
+  announcementsUnavailable: string;
+  statusUnread: string;
+  statusRead: string;
   folders: Record<"inbox" | "sent" | "archive" | "trash", string>;
   actions: Record<"restore" | "archive" | "remove" | "markRead", string>;
   delivery: Record<"recorded" | "delivered" | "read" | "unknown", string>;
@@ -38,7 +48,10 @@ export async function getTenantSellerMessagesPanelLabels(
 ): Promise<TenantSellerMessagesPanelLabels> {
   const dict = await getCustomerAppDictionaryForSplits(locale, ["core"]);
   const customerApp = asRecord((dict as { customerApp?: unknown }).customerApp);
-  const root = asRecord(customerApp.tenantSellerMessages);
+  const root = asRecord(
+    customerApp.tenantSellerMessages ??
+      (dict as { tenantSellerMessages?: unknown }).tenantSellerMessages,
+  );
   const errors = asRecord(root.errors);
   const folders = asRecord(root.folders);
   const actions = asRecord(root.actions);
@@ -46,14 +59,14 @@ export async function getTenantSellerMessagesPanelLabels(
   const panel = asRecord(root.panel);
 
   return {
-    title: str(panel.title, "Messages"),
-    subtitle: str(panel.subtitle, "Messages with authorised sellers in your programme."),
+    title: str(panel.title, "Communication Center"),
+    subtitle: str(panel.subtitle, "Stay in touch with your seller team."),
     emptyTitle: str(panel.emptyTitle, "No messages yet"),
-    emptyBody: str(panel.emptyBody, "When you send or receive a message, it appears here."),
+    emptyBody: str(panel.emptyBody, "Start a conversation with an authorised seller."),
     loadError: str(panel.loadError, "Messages could not be loaded. Try again."),
     retry: str(panel.retry, "Try again"),
     unreadBadge: str(panel.unreadBadge, "Unread"),
-    composePlaceholder: str(panel.composePlaceholder, "Write a message"),
+    composePlaceholder: str(panel.composePlaceholder, "Write a message…"),
     send: str(panel.send, "Send"),
     sending: str(panel.sending, "Sending"),
     recordedHint: str(
@@ -65,6 +78,22 @@ export async function getTenantSellerMessagesPanelLabels(
       panel.licensePending,
       "Messaging opens after the commercial licence is active for this organisation.",
     ),
+    kpiUnread: str(panel.kpiUnread, "Unread messages"),
+    kpiAwaiting: str(panel.kpiAwaiting, "Awaiting reply"),
+    kpiConversations: str(panel.kpiConversations, "Conversations"),
+    newMessage: str(panel.newMessage, "New message"),
+    newMessageHint: str(
+      panel.newMessageHint,
+      "Choose a seller from recent conversations. Full seller search arrives with the directory YES.",
+    ),
+    cancelCompose: str(panel.cancelCompose, "Cancel"),
+    subjectPlaceholder: str(panel.subjectPlaceholder, "Subject"),
+    announcementsUnavailable: str(
+      panel.announcementsUnavailable,
+      "Announcements are not available in this panel yet.",
+    ),
+    statusUnread: str(panel.statusUnread, "Unread"),
+    statusRead: str(panel.statusRead, "Read"),
     folders: {
       inbox: str(folders.inbox, "Inbox"),
       sent: str(folders.sent, "Sent"),

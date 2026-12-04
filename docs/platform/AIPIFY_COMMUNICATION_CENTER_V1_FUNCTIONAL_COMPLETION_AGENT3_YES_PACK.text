@@ -1,0 +1,76 @@
+AIPIFY COMMUNICATION CENTER V1 — FUNCTIONAL COMPLETION — REMAINING YES PACK
+PREPARED ONLY. Ordinary code does not authorize these.
+
+Support Center V2 YES pack remains for vault / professional services / checkout:
+  docs/platform/AIPIFY_SUPPORT_CENTER_PROFESSIONAL_SERVICES_SECURE_ACCESS_V2-Agent3_YES_PACK.text
+
+----------------------------------------------------------------------
+1) STAGING PRESENCE NOTIFICATION STACK SYNC (blocks unread align)
+----------------------------------------------------------------------
+YES_APPLY_STAGING_PRESENCE_NOTIFICATION_INBOX_STACK_SYNC
+  env=staging:auedugihkduoaikfusqe
+  scope=bring Staging to Production-class presence inbox RPCs required by APP:
+    _presence_notification_dedupe_key
+    _presence_notification_is_test
+    list_presence_notifications
+    list_presence_notification_inbox
+    perform_presence_notification_action (+ bulk if present)
+  Preserve auth (_presence_tenant_for_auth), archive, dedupe, test filters.
+  Align channels column type if required (Staging jsonb vs text[]).
+  path=<sealed migration pack OR ordered candidates with full SHA256 each>
+  production=forbidden
+  Depends: owner-named exact file list + hashes after Agent 3 seals pack from repo migrations.
+
+YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_STAGING
+  RE-ISSUE after stack sync postflight PASS.
+  env=staging:auedugihkduoaikfusqe
+  path=docs/platform/sql-candidates/presence_notifications_unread_read_at_align_v1.sql
+  SHA256=9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+  Also extend list_presence_notification_inbox counts.unread + unread filter with read_at IS NULL
+  (deduped consistently with list) in a follow-on candidate if inbox still diverges.
+  production=forbidden
+
+YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_PRODUCTION
+  env=production:qbcqoixhrvhnuwphefvw
+  Depends: Staging align + mark-as-read verify PASS
+  path + SHA256 as above (or sealed inbox extension)
+  production=allowed only with this exact token
+
+----------------------------------------------------------------------
+2) VOC / FEEDBACK DESTINATION
+----------------------------------------------------------------------
+YES_VOC_FEEDBACK_TENANT_RESOLVE_DIAGNOSTIC_STAGING
+  env=staging:auedugihkduoaikfusqe
+  Synthetic APP user with ready_candidate company submit → row in voc_feedback_submissions
+  → visible in get_voc_feedback_center / Platform Feedback Center
+  cleanup marker required
+  production=forbidden
+
+YES_BOUNDED_VOC_OR_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+  recipients=<owner-named REQUIRED>
+  from=<verified sender REQUIRED>
+  reply_to=<verified reply-to REQUIRED>
+  event=<voc_feedback_ack|sales_partner.message_received|announcement_published>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+  production=forbidden
+
+----------------------------------------------------------------------
+3) FULL COMMUNICATION CENTER / E2E
+----------------------------------------------------------------------
+YES_COMMUNICATION_CENTER_V1_ANNOUNCEMENTS_AND_GROUPS_CORE
+  Additive Core for announcements + seller groups on existing Communication Core only.
+  No parallel SoR. No Production load.
+
+YES_COMMUNICATION_CENTER_V1_SELLER_DIRECTORY_FOR_COMPOSE
+  Authoritative active-seller directory for New message recipient search (ACL + program scope).
+
+YES_COMMUNICATION_CENTER_V1_FULL_UI_AND_STAGING_E2E
+  Authorize remaining D11–D15 + T01–T30 on Staging synthetic 50-seller harness.
+  Owner visual QA required. No Production fixtures. No real email/push.
+
+FORBIDDEN without named YES
+- SQL apply · real email/push · secrets · Production fixtures · vault · Stripe
+- Parallel messaging/notification/email systems
+
+END.

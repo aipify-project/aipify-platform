@@ -8124,19 +8124,29 @@
       "markRead": "Marker som læst"
     },
     "panel": {
-      "title": "Beskeder",
-      "subtitle": "Beskeder med autoriserede sælgere i dit program.",
+      "title": "Kommunikationscenter",
+      "subtitle": "Hold kontakten med dit sælgerteam.",
       "emptyTitle": "Ingen beskeder endnu",
-      "emptyBody": "Når du sender eller modtager en besked, vises den her.",
+      "emptyBody": "Start en samtale med en autoriseret sælger.",
       "loadError": "Beskederne kunne ikke indlæses. Prøv igen.",
       "retry": "Prøv igen",
       "unreadBadge": "Ulæst",
-      "composePlaceholder": "Skriv en besked",
+      "composePlaceholder": "Skriv en besked…",
       "send": "Send",
       "sending": "Sender",
       "recordedHint": "Gemt i Aipify. Registreret er ikke det samme som leveret eller læst.",
       "noProgram": "Intet aktivt program er tilgængeligt til beskeder.",
-      "licensePending": "Beskeder åbnes, når den kommercielle licens er aktiv for organisationen."
+      "licensePending": "Beskeder åbnes, når den kommercielle licens er aktiv for organisationen.",
+      "kpiUnread": "Ulæste beskeder",
+      "kpiAwaiting": "Afventer svar",
+      "kpiConversations": "Samtaler",
+      "newMessage": "Ny besked",
+      "newMessageHint": "Vælg en sælger fra seneste samtaler. Fuld sælger-søgning kommer med separat YES for katalog.",
+      "cancelCompose": "Annuller",
+      "subjectPlaceholder": "Emne",
+      "announcementsUnavailable": "Meddelelser er endnu ikke tilgængelige i dette panel.",
+      "statusUnread": "Ulæst",
+      "statusRead": "Læst"
     }
   }
 }

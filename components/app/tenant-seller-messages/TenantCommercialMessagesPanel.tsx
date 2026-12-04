@@ -1,6 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+import {
+  Archive,
+  CheckCircle2,
+  Inbox,
+  Mail,
+  MessageSquare,
+  Send,
+  SquarePen,
+  Trash2,
+} from "lucide-react";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import type { TenantSellerMessagesPanelLabels } from "@/lib/tenant-seller-messages/panel-labels";
 
@@ -28,6 +39,8 @@ type Props = {
   /** admin → app-portal API; seller → sales-partner API */
   viewerRole: "admin" | "seller";
 };
+
+const FETCH_TIMEOUT_MS = 20_000;
 
 function str(v: unknown): string {
   return typeof v === "string" ? v : "";
@@ -59,7 +72,6 @@ function deliveryLabel(
   row: MessageRow,
   labels: TenantSellerMessagesPanelLabels,
 ): string {
-  // Never claim delivered/read without Core evidence.
   if (row.delivery_status === "read" || row.read_at) return labels.delivery.read;
   if (row.delivery_status === "delivered" || row.delivered_at) return labels.delivery.delivered;
   if (row.delivery_status === "recorded" || row.recorded_at || row.created_at) {
@@ -80,6 +92,13 @@ function isUnreadForViewer(row: MessageRow, viewerRole: "admin" | "seller"): boo
   return row.direction === "admin_to_seller";
 }
 
+function folderIcon(folder: Folder) {
+  if (folder === "sent") return <Send className="h-4 w-4" aria-hidden="true" />;
+  if (folder === "archive") return <Archive className="h-4 w-4" aria-hidden="true" />;
+  if (folder === "trash") return <Trash2 className="h-4 w-4" aria-hidden="true" />;
+  return <Inbox className="h-4 w-4" aria-hidden="true" />;
+}
+
 export function TenantCommercialMessagesPanel({
   labels,
   programId,
@@ -91,11 +110,34 @@ export function TenantCommercialMessagesPanel({
   const [unread, setUnread] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [body, setBody] = useState("");
+  const [subject, setSubject] = useState("");
+  const [composeOpen, setComposeOpen] = useState(false);
+  const [composeSellerId, setComposeSellerId] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [pending, startTransition] = useTransition();
 
   const selected = messages.find((m) => m.id === selectedId) ?? null;
+
+  const knownSellers = useMemo(() => {
+    const ids = new Set<string>();
+    for (const m of messages) {
+      if (m.seller_user_id) ids.add(m.seller_user_id);
+    }
+    return Array.from(ids);
+  }, [messages]);
+
+  const awaitingReply = useMemo(() => {
+    return messages.filter((m) => isUnreadForViewer(m, viewerRole)).length;
+  }, [messages, viewerRole]);
+
+  const conversationCount = useMemo(() => {
+    const keys = new Set<string>();
+    for (const m of messages) {
+      keys.add(m.thread_id || m.seller_user_id || m.id);
+    }
+    return keys.size;
+  }, [messages]);
 
   const load = useCallback(() => {
     if (!programId) return;
@@ -117,10 +159,12 @@ export function TenantCommercialMessagesPanel({
           fetch(`${base}?${listQs.toString()}`, {
             credentials: "same-origin",
             cache: "no-store",
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
           }),
           fetch(`${base}?${unreadQs.toString()}`, {
             credentials: "same-origin",
             cache: "no-store",
+            signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
           }),
         ]);
         const listJson = (await listRes.json().catch(() => ({}))) as {
@@ -145,7 +189,7 @@ export function TenantCommercialMessagesPanel({
         setUnread(
           unreadRes.ok && unreadJson.ok && typeof unreadJson.unread_count === "number"
             ? unreadJson.unread_count
-            : 0,
+            : rows.filter((m) => isUnreadForViewer(m, viewerRole)).length,
         );
       } catch {
         setLoadFailed(true);
@@ -163,15 +207,28 @@ export function TenantCommercialMessagesPanel({
   async function markRead(messageId: string) {
     if (!programId) return;
     try {
-      await fetch(apiBase(viewerRole), {
+      const res = await fetch(apiBase(viewerRole), {
         method: "PATCH",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         body: JSON.stringify({
           action: "mark_read",
           message_id: messageId,
         }),
       });
+      if (!res.ok) {
+        setError(labels.loadError);
+        return;
+      }
+      setMessages((current) =>
+        current.map((m) =>
+          m.id === messageId
+            ? { ...m, read_at: m.read_at ?? new Date().toISOString(), delivery_status: "read" }
+            : m,
+        ),
+      );
+      setUnread((c) => Math.max(0, c - 1));
       load();
     } catch {
       /* keep list; retry available */
@@ -193,12 +250,17 @@ export function TenantCommercialMessagesPanel({
               message_ids: [messageId],
               folder: next,
             };
-      await fetch(apiBase(viewerRole), {
+      const res = await fetch(apiBase(viewerRole), {
         method: "PATCH",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         body: JSON.stringify(payload),
       });
+      if (!res.ok) {
+        setError(labels.loadError);
+        return;
+      }
       setSelectedId(null);
       load();
     } catch {
@@ -239,6 +301,7 @@ export function TenantCommercialMessagesPanel({
           method: "POST",
           credentials: "same-origin",
           headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
           body: JSON.stringify(payload),
         });
         const json = (await res.json().catch(() => ({}))) as {
@@ -250,6 +313,51 @@ export function TenantCommercialMessagesPanel({
           return;
         }
         setBody("");
+        load();
+      } catch {
+        setError(labels.errors.unavailable);
+      }
+    });
+  }
+
+  async function sendNewMessage() {
+    if (!programId || viewerRole !== "admin") return;
+    const text = body.trim();
+    const seller = composeSellerId.trim();
+    if (!text) {
+      setError(labels.errors.emptyBody);
+      return;
+    }
+    if (!seller) {
+      setError(labels.errors.forbidden);
+      return;
+    }
+    setError(null);
+    startTransition(async () => {
+      try {
+        const res = await fetch(apiBase("admin"), {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+          body: JSON.stringify({
+            program_id: programId,
+            seller_user_id: seller,
+            body: text,
+            subject: subject.trim() || null,
+            idempotency_key: `new:${seller}:${Date.now()}`,
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as { ok?: boolean };
+        if (!res.ok || !json.ok) {
+          setError(labels.errors.unavailable);
+          return;
+        }
+        setBody("");
+        setSubject("");
+        setComposeOpen(false);
+        setComposeSellerId("");
+        setFolder("sent");
         load();
       } catch {
         setError(labels.errors.unavailable);
@@ -278,22 +386,59 @@ export function TenantCommercialMessagesPanel({
   const folders: Folder[] = ["inbox", "sent", "archive", "trash"];
 
   return (
-    <section className={`${AppLayoutClasses.card} space-y-4`} aria-label={labels.title}>
+    <section
+      className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.card} space-y-4`}
+      aria-label={labels.title}
+    >
       <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-aipify-ink">{labels.title}</h2>
-          <p className="mt-1 text-sm text-aipify-muted">{labels.subtitle}</p>
-        </div>
-        {unread > 0 ? (
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700"
-            aria-label={`${unread} ${labels.unreadBadge}`}
-          >
-            <span className="h-2 w-2 rounded-full bg-red-600" aria-hidden />
-            {unread} {labels.unreadBadge}
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950df]">
+            <MessageSquare className="h-5 w-5" aria-hidden="true" />
           </span>
+          <div>
+            <h2 className="text-lg font-semibold text-aipify-ink">{labels.title}</h2>
+            <p className="mt-1 text-sm text-aipify-muted">{labels.subtitle}</p>
+          </div>
+        </div>
+        {viewerRole === "admin" ? (
+          <button
+            type="button"
+            onClick={() => {
+              setComposeOpen(true);
+              setSelectedId(null);
+              setError(null);
+            }}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-3 py-2 text-sm font-medium text-white"
+          >
+            <SquarePen className="h-4 w-4" aria-hidden="true" />
+            {labels.newMessage}
+          </button>
         ) : null}
       </header>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
+          <div className="flex items-center gap-2 text-sm text-aipify-muted">
+            <Mail className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.kpiUnread}
+          </div>
+          <p className="mt-1 text-2xl font-semibold text-aipify-ink">{unread}</p>
+        </div>
+        <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
+          <div className="flex items-center gap-2 text-sm text-aipify-muted">
+            <Inbox className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.kpiAwaiting}
+          </div>
+          <p className="mt-1 text-2xl font-semibold text-aipify-ink">{awaitingReply}</p>
+        </div>
+        <div className="rounded-xl border border-aipify-border bg-aipify-surface px-3 py-3">
+          <div className="flex items-center gap-2 text-sm text-aipify-muted">
+            <MessageSquare className="h-4 w-4 text-[#7950df]" aria-hidden="true" />
+            {labels.kpiConversations}
+          </div>
+          <p className="mt-1 text-2xl font-semibold text-aipify-ink">{conversationCount}</p>
+        </div>
+      </div>
 
       <nav className="flex flex-wrap gap-2" aria-label={labels.folders.inbox}>
         {folders.map((f) => (
@@ -303,18 +448,22 @@ export function TenantCommercialMessagesPanel({
             onClick={() => {
               setFolder(f);
               setSelectedId(null);
+              setComposeOpen(false);
             }}
-            className={`rounded-lg px-3 py-1.5 text-sm ${
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm ${
               folder === f
-                ? "bg-violet-700 text-white"
-                : "bg-aipify-surface-muted text-aipify-ink hover:bg-aipify-border/40"
+                ? "border-green-600 bg-green-50 text-aipify-ink"
+                : "border-aipify-border bg-aipify-surface text-aipify-ink hover:bg-aipify-surface-muted"
             }`}
             aria-pressed={folder === f}
           >
+            {folderIcon(f)}
             {labels.folders[f]}
           </button>
         ))}
       </nav>
+
+      <p className="text-xs text-aipify-muted">{labels.announcementsUnavailable}</p>
 
       {error ? (
         <p className="text-sm text-red-700" role="alert">
@@ -327,7 +476,7 @@ export function TenantCommercialMessagesPanel({
           <p className="text-sm text-aipify-ink">{labels.loadError}</p>
           <button
             type="button"
-            className="mt-3 rounded-lg bg-violet-700 px-3 py-1.5 text-sm text-white"
+            className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-3 py-1.5 text-sm text-white"
             onClick={load}
           >
             {labels.retry}
@@ -335,15 +484,88 @@ export function TenantCommercialMessagesPanel({
         </div>
       ) : null}
 
-      {!loadFailed && messages.length === 0 && !pending ? (
+      {composeOpen && viewerRole === "admin" ? (
+        <div className="space-y-3 rounded-xl border border-aipify-border bg-aipify-surface p-4">
+          <h3 className="text-base font-semibold text-aipify-ink">{labels.newMessage}</h3>
+          <p className="text-sm text-aipify-muted">{labels.newMessageHint}</p>
+          {knownSellers.length === 0 ? (
+            <p className="text-sm text-aipify-muted">{labels.emptyBody}</p>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {knownSellers.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setComposeSellerId(id)}
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${
+                    composeSellerId === id
+                      ? "border-green-600 bg-green-50"
+                      : "border-aipify-border"
+                  }`}
+                >
+                  {id.slice(0, 8)}…
+                </button>
+              ))}
+            </div>
+          )}
+          <input
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder={labels.subjectPlaceholder}
+            className="w-full rounded-xl border border-aipify-border bg-aipify-surface px-3 py-2 text-sm"
+          />
+          <textarea
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            rows={4}
+            className="w-full rounded-xl border border-aipify-border bg-aipify-surface px-3 py-2 text-sm"
+            placeholder={labels.composePlaceholder}
+          />
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={pending || knownSellers.length === 0}
+              onClick={() => void sendNewMessage()}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+            >
+              <Send className="h-4 w-4" aria-hidden="true" />
+              {pending ? labels.sending : labels.send}
+            </button>
+            <button
+              type="button"
+              className="rounded-lg border border-aipify-border px-3 py-2 text-sm"
+              onClick={() => {
+                setComposeOpen(false);
+                setBody("");
+                setSubject("");
+                setComposeSellerId("");
+              }}
+            >
+              {labels.cancelCompose}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {!loadFailed && messages.length === 0 && !pending && !composeOpen ? (
         <div className="rounded-xl border border-dashed border-aipify-border p-6 text-center">
           <p className="font-medium text-aipify-ink">{labels.emptyTitle}</p>
           <p className="mt-1 text-sm text-aipify-muted">{labels.emptyBody}</p>
+          {viewerRole === "admin" ? (
+            <button
+              type="button"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-3 py-2 text-sm text-white"
+              onClick={() => setComposeOpen(true)}
+            >
+              <SquarePen className="h-4 w-4" aria-hidden="true" />
+              {labels.newMessage}
+            </button>
+          ) : null}
         </div>
       ) : null}
 
       <div className="grid gap-4 lg:grid-cols-12">
-        <ul className="space-y-2 lg:col-span-5" aria-busy={pending}>
+        <ul className="space-y-2 lg:col-span-4" aria-busy={pending}>
           {messages.map((m) => {
             const unreadRow = isUnreadForViewer(m, viewerRole);
             return (
@@ -351,12 +573,13 @@ export function TenantCommercialMessagesPanel({
                 <button
                   type="button"
                   onClick={() => {
+                    setComposeOpen(false);
                     setSelectedId(m.id);
                     if (unreadRow) void markRead(m.id);
                   }}
                   className={`w-full rounded-xl border px-3 py-2 text-left ${
                     selectedId === m.id
-                      ? "border-violet-600 bg-violet-50"
+                      ? "border-green-600 bg-green-50"
                       : "border-aipify-border bg-aipify-surface"
                   }`}
                 >
@@ -364,9 +587,10 @@ export function TenantCommercialMessagesPanel({
                     <span className="truncate text-sm font-medium text-aipify-ink">
                       {m.subject?.trim() || labels.title}
                     </span>
-                    {unreadRow ? (
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-red-600" aria-hidden />
-                    ) : null}
+                    <AipifyStatusBadge
+                      kind={unreadRow ? "needs_attention" : "verified"}
+                      label={unreadRow ? labels.statusUnread : labels.statusRead}
+                    />
                   </div>
                   <p className="mt-1 line-clamp-2 text-xs text-aipify-muted">{m.body}</p>
                   <p className="mt-1 text-xs text-aipify-muted">{deliveryLabel(m, labels)}</p>
@@ -376,21 +600,36 @@ export function TenantCommercialMessagesPanel({
           })}
         </ul>
 
-        <div className="min-w-0 space-y-3 lg:col-span-7">
-          {selected ? (
+        <div className="min-w-0 space-y-3 lg:col-span-8">
+          {selected && !composeOpen ? (
             <>
               <article className="rounded-xl border border-aipify-border bg-aipify-surface p-4">
                 <h3 className="text-base font-semibold text-aipify-ink">
                   {selected.subject?.trim() || labels.title}
                 </h3>
-                <p className="mt-1 text-xs text-aipify-muted">{deliveryLabel(selected, labels)}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <AipifyStatusBadge
+                    kind={
+                      isUnreadForViewer(selected, viewerRole) ? "needs_attention" : "verified"
+                    }
+                    label={
+                      isUnreadForViewer(selected, viewerRole)
+                        ? labels.statusUnread
+                        : labels.statusRead
+                    }
+                  />
+                  <span className="inline-flex items-center gap-1 text-xs text-aipify-muted">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    {deliveryLabel(selected, labels)}
+                  </span>
+                </div>
                 <p className="mt-3 whitespace-pre-wrap text-sm text-aipify-ink">{selected.body}</p>
                 <p className="mt-3 text-xs text-aipify-muted">{labels.recordedHint}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {folder === "trash" || folder === "archive" ? (
                     <button
                       type="button"
-                      className="rounded-lg border border-aipify-border px-3 py-1.5 text-sm"
+                      className="inline-flex items-center gap-2 rounded-lg border border-aipify-border px-3 py-1.5 text-sm"
                       onClick={() => void mutateFolder(selected.id, "restore")}
                     >
                       {labels.actions.restore}
@@ -399,16 +638,18 @@ export function TenantCommercialMessagesPanel({
                     <>
                       <button
                         type="button"
-                        className="rounded-lg border border-aipify-border px-3 py-1.5 text-sm"
+                        className="inline-flex items-center gap-2 rounded-lg border border-aipify-border px-3 py-1.5 text-sm"
                         onClick={() => void mutateFolder(selected.id, "archive")}
                       >
+                        <Archive className="h-4 w-4" aria-hidden="true" />
                         {labels.actions.archive}
                       </button>
                       <button
                         type="button"
-                        className="rounded-lg border border-aipify-border px-3 py-1.5 text-sm"
+                        className="inline-flex items-center gap-2 rounded-lg border border-aipify-border px-3 py-1.5 text-sm"
                         onClick={() => void mutateFolder(selected.id, "trash")}
                       >
+                        <Trash2 className="h-4 w-4" aria-hidden="true" />
                         {labels.actions.remove}
                       </button>
                     </>
@@ -433,16 +674,17 @@ export function TenantCommercialMessagesPanel({
                     type="button"
                     disabled={pending}
                     onClick={() => void sendReply()}
-                    className="rounded-lg bg-violet-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#7950df] px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
                   >
+                    <Send className="h-4 w-4" aria-hidden="true" />
                     {pending ? labels.sending : labels.send}
                   </button>
                 </div>
               )}
             </>
-          ) : (
+          ) : !composeOpen ? (
             <p className="text-sm text-aipify-muted">{labels.emptyBody}</p>
-          )}
+          ) : null}
         </div>
       </div>
     </section>
