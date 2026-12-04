@@ -83,8 +83,12 @@ Note: Phase 317 overload `get_knowledge_evolution_center(uuid)` still has legacy
 Website Kompis public chain unchanged. Runtime model: gpt-4.1-mini. Persistence flag false.
 
 ## PR / merge / deployment
-- PR: https://github.com/aipify-project/aipify-platform/pull/765
-- Merge/LIVE: completed in this turn when gates green (see final lines below if updated)
+- PR: https://github.com/aipify-project/aipify-platform/pull/765 — **MERGED**
+- Merge SHA: `6c3bd356dd5ac2bb30651b1a8db410022f44622b`
+- Merged at: 2026-12-04T16:36:31Z
+- Production – aipify-platform: deployment `8291529938` · state=success · SHA `6c3bd356…`
+- Production – aipify-platform-iz5z: deployment `8291546248` · state=success · SHA `6c3bd356…`
+- Commit status contexts: both Vercel Production statuses **success**
 
 ## Next approval (persistence activation)
 Separate YES required, e.g.:
