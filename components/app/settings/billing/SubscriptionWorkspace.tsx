@@ -8,7 +8,6 @@ import {
 } from "@/components/app/settings/billing/SubscriptionTabNav";
 import { TrustLicenseCenterPanel } from "@/components/app/license";
 import { CommerceInvoicesPanel } from "@/components/app/settings/billing/CommerceInvoicesPanel";
-import { EnterpriseInvoiceDetailsPanel } from "@/components/shared/enterprise-invoicing";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import {
@@ -18,6 +17,7 @@ import {
   type BillingReferenceLabels,
   type BillingViewModel,
 } from "@/lib/commercial-packages";
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import type { PortfolioLabels } from "@/lib/commercial-packages/portfolio-labels";
 import {
   isLegacyCommercialPackage,
@@ -34,14 +34,31 @@ import {
   type SubscriptionTabId,
 } from "@/lib/commercial-packages/subscription-tabs";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
+import type { EnterpriseInvoicingLabels } from "@/lib/enterprise-invoicing";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import type { AipifyStatusKind } from "@/lib/design/status-system";
 import { formatDate } from "@/lib/i18n/format-date";
-import { Boxes, FileText, Globe, Monitor, Package, ShieldCheck, Users, type LucideIcon } from "lucide-react";
+import {
+  CreditCard,
+  FileText,
+  Globe,
+  Monitor,
+  Package,
+  ShieldCheck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react";
+
+export type SubscriptionPaymentAddress = {
+  street: string | null;
+  postalCode: string | null;
+  city: string | null;
+  country: string | null;
+};
 
 type SubscriptionWorkspaceProps = {
   labels: BillingReferenceLabels;
@@ -55,8 +72,9 @@ type SubscriptionWorkspaceProps = {
   /** @deprecated Tilleggsmoduler removed — kept optional for call-site compatibility. */
   modulesLabels?: unknown;
   licenseLabels: React.ComponentProps<typeof TrustLicenseCenterPanel>["labels"];
-  invoiceLabels: React.ComponentProps<typeof EnterpriseInvoiceDetailsPanel>["labels"];
+  invoiceLabels: EnterpriseInvoicingLabels;
   existingWebsiteHostnames?: string[];
+  paymentAddress?: SubscriptionPaymentAddress | null;
 };
 
 function statusKind(statusKey: string | null): AipifyStatusKind {
@@ -65,6 +83,7 @@ function statusKind(statusKey: string | null): AipifyStatusKind {
     case "lifetime":
       return "verified";
     case "trial":
+    case "trialing":
       return "information";
     case "past_due":
       return "needs_attention";
@@ -85,6 +104,13 @@ function limitIcon(key: string): LucideIcon {
   if (key === "users") return Users;
   if (key === "installations") return Monitor;
   return Globe;
+}
+
+function meterBarClass(percent: number | null): string {
+  if (percent == null) return "bg-[var(--app-primary)]";
+  if (percent >= 100) return "bg-[#C24141]";
+  if (percent >= 80) return "bg-[#B7791F]";
+  return "bg-[var(--app-primary)]";
 }
 
 function UsageMeter({
@@ -121,6 +147,8 @@ function UsageMeter({
       </div>
     );
   }
+  const remaining =
+    used == null ? null : Math.max(0, max - used);
   const valueText = usedOfMax.replace("{used}", String(used ?? 0)).replace("{max}", String(max));
   return (
     <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
@@ -129,10 +157,13 @@ function UsageMeter({
           <Icon aria-hidden className="size-4 text-[var(--app-primary)]" strokeWidth={2} />
           <p className="text-sm font-medium text-[var(--app-text)]">{label}</p>
         </div>
-        <p className="text-sm tabular-nums text-[var(--app-text-muted)]">{valueText}</p>
+        <p className="text-sm tabular-nums text-[var(--app-text-muted)]">
+          {valueText}
+          {remaining != null ? ` · ${remaining}` : ""}
+        </p>
       </div>
       <div
-        className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--app-primary-soft)]"
+        className="mt-3 h-2.5 overflow-hidden rounded-full bg-[var(--app-primary-soft)]"
         role="progressbar"
         aria-valuenow={percent ?? 0}
         aria-valuemin={0}
@@ -140,11 +171,43 @@ function UsageMeter({
         aria-label={label}
       >
         <div
-          className="h-full rounded-full bg-[image:var(--app-primary-gradient)] motion-reduce:transition-none"
-          style={{ width: `${percent == null ? 0 : percent}%` }}
+          className={`h-full rounded-full motion-reduce:transition-none ${meterBarClass(percent)}`}
+          style={{ width: `${percent == null ? 0 : Math.min(100, percent)}%` }}
         />
       </div>
     </div>
+  );
+}
+
+function ActionCard({
+  icon: Icon,
+  title,
+  onClick,
+  href,
+}: {
+  icon: LucideIcon;
+  title: string;
+  onClick?: () => void;
+  href?: string;
+}) {
+  const className = `flex min-h-[4.5rem] flex-col justify-between rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 text-left shadow-[var(--app-shadow-card)] transition-colors hover:border-[#7950DF]/40 ${AppPremiumShell.focusRing}`;
+  const body = (
+    <>
+      <Icon aria-hidden className="size-5 text-[#7950DF]" strokeWidth={2} />
+      <span className="mt-3 text-sm font-semibold text-[var(--app-text)]">{title}</span>
+    </>
+  );
+  if (href) {
+    return (
+      <Link href={href} className={className}>
+        {body}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={onClick} className={className}>
+      {body}
+    </button>
   );
 }
 
@@ -161,6 +224,7 @@ export function SubscriptionWorkspace({
   licenseLabels,
   invoiceLabels,
   existingWebsiteHostnames = [],
+  paymentAddress = null,
 }: SubscriptionWorkspaceProps) {
   void _modulesLabels;
   const router = useRouter();
@@ -173,7 +237,6 @@ export function SubscriptionWorkspace({
     setActiveTab(urlTab);
   }, [urlTab]);
 
-  // Produktbutikk lives at /app/explore — keep ?tab=store as a deep-link alias only.
   useEffect(() => {
     if (urlTab === "store" || urlTab === "addons") {
       startTransition(() => {
@@ -200,8 +263,15 @@ export function SubscriptionWorkspace({
 
   const [vm, setVm] = useState<BillingViewModel | null>(null);
   const [stripeNextBillingDate, setStripeNextBillingDate] = useState<string | null>(null);
+  const [billingStatusKey, setBillingStatusKey] = useState<string | null>(null);
+  const [latestInvoiceAmount, setLatestInvoiceAmount] = useState<{
+    amount: number;
+    currency: string;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [portalPending, setPortalPending] = useState(false);
+  const [portalError, setPortalError] = useState(false);
   const presentationOptions = useMemo(
     () => presentationOptionsFromMaps(presentation),
     [presentation]
@@ -211,9 +281,10 @@ export function SubscriptionWorkspace({
     setLoading(true);
     setLoadError(false);
     try {
-      const [billingRes, statusRes] = await Promise.all([
+      const [billingRes, statusRes, invoicesRes] = await Promise.all([
         fetch("/api/commercial-packages/billing"),
         fetch("/api/app-commerce/billing-status"),
+        fetch("/api/app-commerce/invoices"),
       ]);
       if (!billingRes.ok) {
         setVm(null);
@@ -222,12 +293,38 @@ export function SubscriptionWorkspace({
       }
       setVm(buildBillingViewModel(await billingRes.json(), presentationOptions));
       if (statusRes.ok) {
-        const status = (await statusRes.json()) as { nextBillingDate?: string | null };
+        const status = (await statusRes.json()) as {
+          nextBillingDate?: string | null;
+          subscriptionStatus?: string | null;
+        };
         setStripeNextBillingDate(
           typeof status.nextBillingDate === "string" ? status.nextBillingDate : null
         );
+        setBillingStatusKey(
+          typeof status.subscriptionStatus === "string" ? status.subscriptionStatus : null
+        );
       } else {
         setStripeNextBillingDate(null);
+        setBillingStatusKey(null);
+      }
+      if (invoicesRes.ok) {
+        const inv = (await invoicesRes.json()) as {
+          invoices?: Array<{ amount: number | null; currency: string | null }>;
+        };
+        const first = Array.isArray(inv.invoices) ? inv.invoices[0] : null;
+        if (
+          first &&
+          typeof first.amount === "number" &&
+          Number.isFinite(first.amount) &&
+          typeof first.currency === "string" &&
+          first.currency
+        ) {
+          setLatestInvoiceAmount({ amount: first.amount, currency: first.currency });
+        } else {
+          setLatestInvoiceAmount(null);
+        }
+      } else {
+        setLatestInvoiceAmount(null);
       }
     } catch {
       setVm(null);
@@ -238,15 +335,47 @@ export function SubscriptionWorkspace({
   }, [presentationOptions]);
 
   useEffect(() => {
-    if (activeTab === "overview" || activeTab === "capacity" || activeTab === "products") {
+    if (
+      activeTab === "overview" ||
+      activeTab === "capacity" ||
+      activeTab === "products" ||
+      activeTab === "payment" ||
+      activeTab === "sites"
+    ) {
       void refreshBilling();
     }
   }, [activeTab, refreshBilling]);
 
+  const openPaymentPortal = useCallback(async () => {
+    setPortalPending(true);
+    setPortalError(false);
+    try {
+      const res = await fetch("/api/billing/create-portal-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      if (!res.ok) {
+        setPortalError(true);
+        return;
+      }
+      const data = (await res.json()) as { portal_url?: string; demo_mode?: boolean };
+      if (typeof data.portal_url === "string" && data.portal_url && !data.demo_mode) {
+        window.location.assign(data.portal_url);
+        return;
+      }
+      setPortalError(true);
+    } catch {
+      setPortalError(true);
+    } finally {
+      setPortalPending(false);
+    }
+  }, []);
+
   const productCards = buildWorkspaceProductCards(access);
   const productsUnavailable = productAccessReadsUnavailable(access);
   const activeProducts = productCards.filter((c) => c.inMyProducts);
-  const shownStatusKey = license.licenseStatus || vm?.statusKey || null;
+  const shownStatusKey = license.licenseStatus || billingStatusKey || vm?.statusKey || null;
   const packageStatus = statusLabel(labels, shownStatusKey);
   const legacyPackage = isLegacyCommercialPackage(vm?.packageKey);
   const distinctLicense = subscriptionShowsDistinctLicense(vm?.packageName ?? null, license);
@@ -262,14 +391,23 @@ export function SubscriptionWorkspace({
   });
   const knownLimits = (vm?.limits ?? []).filter((limit) => limit.state !== "unknown");
   const knownUsage = (vm?.usageItems ?? []).filter((item) => item.value != null);
+  const fixedCostLabel =
+    latestInvoiceAmount != null
+      ? formatAppMoney(latestInvoiceAmount.amount, latestInvoiceAmount.currency, locale)
+      : null;
+  const paymentAddressLine = paymentAddress
+    ? [paymentAddress.street, [paymentAddress.postalCode, paymentAddress.city].filter(Boolean).join(" "), paymentAddress.country]
+        .filter(Boolean)
+        .join(", ")
+    : "";
 
   return (
     <div className={`w-full ${AppLayoutClasses.sectionGap}`}>
       <header className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] p-5 shadow-[var(--app-shadow-card)] sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 max-w-3xl">
-            <h2 className={AppPremiumShell.pageTitle}>{labels.title}</h2>
-            <p className={`mt-2 ${AppPremiumShell.pageDescription}`}>{labels.subtitle}</p>
+            <h2 className={AppPremiumShell.pageTitle}>{portfolio.centerTitle}</h2>
+            <p className={`mt-2 ${AppPremiumShell.pageDescription}`}>{portfolio.centerSubtitle}</p>
           </div>
           <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
         </div>
@@ -289,7 +427,7 @@ export function SubscriptionWorkspace({
             <AipifyLoader centered />
           ) : loadError && !vm ? (
             <div className={`${AppLayoutClasses.card} border-rose-200 bg-rose-50/70`}>
-              <p className="text-sm text-rose-800">{labels.loadError}</p>
+              <p className="text-sm text-rose-800">{portfolio.loadUnavailableRetry}</p>
               <button
                 type="button"
                 onClick={() => void refreshBilling()}
@@ -299,106 +437,110 @@ export function SubscriptionWorkspace({
               </button>
             </div>
           ) : (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-              <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
-                <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-                  {portfolio.mySubscription}
-                </p>
-                <p className="mt-2 text-xl font-semibold tracking-tight text-[var(--app-text)]">
-                  {subscriptionTitle || portfolio.detailsUnavailable}
-                </p>
-                <p className="mt-2 text-sm text-[var(--app-text-muted)]">
-                  {labels.renewalDate}:{" "}
-                  {renewal === "date" && effectiveRenewalDate
-                    ? formatDate(effectiveRenewalDate, locale)
-                    : renewal === "lifetime"
-                      ? portfolio.noRenewal
-                      : "—"}
-                </p>
-                {legacyPackage && vm?.packageName && distinctLicense ? (
-                  <p className="mt-3 text-xs text-[var(--app-text-muted)]">
-                    {portfolio.registeredLegacy}: {vm.packageName}
+            <div className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
+                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
+                    {portfolio.kpiCustomerRelationship}
                   </p>
-                ) : null}
-                <div className="mt-auto pt-4">
-                  <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
-                </div>
-              </article>
+                  <p className="mt-2 text-xl font-semibold tracking-tight text-[var(--app-text)] sm:text-2xl">
+                    {subscriptionTitle || portfolio.detailsUnavailable}
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                    {labels.renewalDate}:{" "}
+                    {renewal === "date" && effectiveRenewalDate
+                      ? formatDate(effectiveRenewalDate, locale)
+                      : renewal === "lifetime"
+                        ? portfolio.noRenewal
+                        : "—"}
+                  </p>
+                  <div className="mt-auto pt-4">
+                    <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
+                  </div>
+                </article>
 
-              <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
-                <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-                  {portfolio.myProducts}
-                </p>
-                <p className="mt-2 text-xl font-semibold tabular-nums text-[var(--app-text)]">
-                  {productsUnavailable ? "—" : activeProducts.length}
-                </p>
-                <p className="mt-2 text-sm text-[var(--app-text-muted)]">
-                  {productsUnavailable
-                    ? portfolio.productsUnavailable
-                    : activeProducts.length > 0
-                    ? activeProducts
-                        .map((p) =>
-                          p.id === "kompis_web"
-                            ? portfolio.kompisWeb
-                            : p.id === "kompis_bedrift"
-                              ? portfolio.kompisBedrift
-                              : portfolio.salesPartner
-                        )
-                        .join(" · ")
-                    : portfolio.detailsUnavailable}
-                </p>
-                <button
-                  type="button"
+                <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
+                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
+                    {portfolio.kpiActiveProducts}
+                  </p>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
+                    {productsUnavailable ? "—" : activeProducts.length}
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                    {productsUnavailable
+                      ? portfolio.productsUnavailable
+                      : activeProducts.length > 0
+                        ? activeProducts
+                            .map((p) =>
+                              p.id === "kompis_web"
+                                ? portfolio.kompisWeb
+                                : p.id === "kompis_bedrift"
+                                  ? portfolio.kompisBedrift
+                                  : portfolio.salesPartner
+                            )
+                            .join(" · ")
+                        : portfolio.detailsUnavailable}
+                  </p>
+                </article>
+
+                <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
+                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
+                    {portfolio.kpiFixedCosts}
+                  </p>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
+                    {fixedCostLabel ?? "—"}
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                    {fixedCostLabel
+                      ? portfolio.viewInvoices
+                      : portfolio.fixedCostsUnavailable}
+                  </p>
+                </article>
+
+                <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
+                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
+                    {portfolio.kpiPaymentStatus}
+                  </p>
+                  <div className="mt-3">
+                    <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
+                  </div>
+                  <p className="mt-3 text-sm text-[var(--app-text-muted)]">
+                    {renewal === "lifetime" ? portfolio.noRenewal : labels.renewalDate}
+                  </p>
+                </article>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <ActionCard
+                  icon={Package}
+                  title={portfolio.myProducts}
                   onClick={() => selectTab("products")}
-                  className={`mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-medium text-[var(--app-primary)] hover:underline ${AppPremiumShell.focusRing}`}
-                >
-                  <Package aria-hidden className="size-4" />
-                  {portfolio.myProducts}
-                </button>
-              </article>
+                />
+                <ActionCard
+                  icon={Globe}
+                  title={portfolio.actionAddWebsite}
+                  onClick={() => selectTab("sites")}
+                />
+                <ActionCard
+                  icon={FileText}
+                  title={portfolio.viewInvoices}
+                  onClick={() => selectTab("invoices")}
+                />
+                <ActionCard
+                  icon={CreditCard}
+                  title={portfolio.actionPaymentInfo}
+                  onClick={() => selectTab("payment")}
+                />
+              </div>
 
-              <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
-                <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-                  {tabLabels.store}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--app-text-muted)]">
-                  {portfolio.exploreProducts}
-                </p>
+              <p className="text-sm text-[var(--app-text-muted)]">
                 <Link
                   href={CUSTOMER_CATALOG_ROUTE}
-                  className={`mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-medium text-[var(--app-primary)] hover:underline ${AppPremiumShell.focusRing}`}
+                  className={`font-medium text-[var(--app-primary)] hover:underline ${AppPremiumShell.focusRing}`}
                 >
-                  <Boxes aria-hidden className="size-4" />
-                  {portfolio.exploreProductsCta}
+                  {portfolio.exploreStoreLink}
                 </Link>
-              </article>
-
-              <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
-                <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-                  {tabLabels.invoices} / {tabLabels.license}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--app-text-muted)]">
-                  {portfolio.viewInvoices} · {portfolio.viewLicenseCenter}
-                </p>
-                <div className="mt-auto flex flex-wrap gap-3 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => selectTab("invoices")}
-                    className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--app-primary)] hover:underline ${AppPremiumShell.focusRing}`}
-                  >
-                    <FileText aria-hidden className="size-4" />
-                    {portfolio.viewInvoices}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => selectTab("license")}
-                    className={`inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--app-primary)] hover:underline ${AppPremiumShell.focusRing}`}
-                  >
-                    <ShieldCheck aria-hidden className="size-4" />
-                    {portfolio.viewLicenseCenter}
-                  </button>
-                </div>
-              </article>
+              </p>
             </div>
           )
         ) : null}
@@ -430,24 +572,6 @@ export function SubscriptionWorkspace({
             <AipifyLoader centered />
           ) : (
             <div className="space-y-6">
-              <AddExtraWebsitesCard
-                labels={{
-                  title: portfolio.extraWebsitesTitle,
-                  subtitle: portfolio.extraWebsitesSubtitle,
-                  discountBadge: portfolio.extraWebsitesDiscount,
-                  manageSites: portfolio.extraWebsitesManage,
-                  manageSitesHref: "/app/website-kompis/connection?section=domains",
-                  checkoutUnavailable: portfolio.extraWebsitesCheckoutUnavailable,
-                  orderSetup: portfolio.extraWebsitesOrder,
-                  addLine: portfolio.extraWebsitesAddLine,
-                  removeLine: portfolio.extraWebsitesRemoveLine,
-                  urlPlaceholder: portfolio.extraWebsitesUrlPlaceholder,
-                  invalidUrl: portfolio.extraWebsitesInvalidUrl,
-                  duplicateUrl: portfolio.extraWebsitesDuplicateUrl,
-                  currentSite: portfolio.extraWebsitesCurrentSite,
-                }}
-                existingHostnames={existingWebsiteHostnames}
-              />
               <section className={AppLayoutClasses.card}>
                 <h3 className={AppPremiumShell.sectionTitle}>{labels.sections.limits}</h3>
                 {knownLimits.length > 0 ||
@@ -483,9 +607,10 @@ export function SubscriptionWorkspace({
                             : Math.min(
                                 100,
                                 Math.round(
-                                  (access.salesPartnerCapacity.used / access.salesPartnerCapacity.max) *
-                                    100,
-                                ),
+                                  (access.salesPartnerCapacity.used /
+                                    access.salesPartnerCapacity.max) *
+                                    100
+                                )
                               )
                         }
                         state="meter"
@@ -540,6 +665,63 @@ export function SubscriptionWorkspace({
           )
         ) : null}
 
+        {activeTab === "sites" ? (
+          <div className="space-y-6">
+            <section className={AppLayoutClasses.card}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className={AppPremiumShell.sectionTitle}>{portfolio.tabSites}</h3>
+                <Link
+                  href="/app/website-kompis/connection?section=domains"
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--app-border)] px-3.5 text-sm font-medium text-[var(--app-text)] hover:border-[#7950DF]/40 ${AppPremiumShell.focusRing}`}
+                >
+                  <Globe aria-hidden className="size-4 text-[#7950DF]" />
+                  {portfolio.sitesManage}
+                </Link>
+              </div>
+              {existingWebsiteHostnames.length > 0 ? (
+                <ul className="mt-5 divide-y divide-[var(--app-border)] rounded-xl border border-[var(--app-border)]">
+                  {existingWebsiteHostnames.map((host) => (
+                    <li
+                      key={host}
+                      className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5"
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        <Globe aria-hidden className="size-4 shrink-0 text-[#7950DF]" />
+                        <span className="truncate text-sm font-medium text-[var(--app-text)]">
+                          {host}
+                        </span>
+                      </div>
+                      <span className="text-xs text-[var(--app-text-muted)]">
+                        {portfolio.kompisWeb}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-4 text-sm text-[var(--app-text-muted)]">{portfolio.sitesEmpty}</p>
+              )}
+            </section>
+            <AddExtraWebsitesCard
+              labels={{
+                title: portfolio.extraWebsitesTitle,
+                subtitle: portfolio.extraWebsitesSubtitle,
+                discountBadge: "",
+                manageSites: portfolio.extraWebsitesManage,
+                manageSitesHref: "/app/website-kompis/connection?section=domains",
+                checkoutUnavailable: portfolio.extraWebsitesCheckoutUnavailable,
+                orderSetup: portfolio.extraWebsitesOrder,
+                addLine: portfolio.extraWebsitesAddLine,
+                removeLine: portfolio.extraWebsitesRemoveLine,
+                urlPlaceholder: portfolio.extraWebsitesUrlPlaceholder,
+                invalidUrl: portfolio.extraWebsitesInvalidUrl,
+                duplicateUrl: portfolio.extraWebsitesDuplicateUrl,
+                currentSite: portfolio.extraWebsitesCurrentSite,
+              }}
+              existingHostnames={existingWebsiteHostnames}
+            />
+          </div>
+        ) : null}
+
         {activeTab === "license" ? (
           <div className={AppLayoutClasses.card}>
             <TrustLicenseCenterPanel locale={locale} labels={licenseLabels} />
@@ -547,37 +729,86 @@ export function SubscriptionWorkspace({
         ) : null}
 
         {activeTab === "invoices" ? (
-          <div className="space-y-6">
-            <div className={AppLayoutClasses.card}>
-              <CommerceInvoicesPanel
-                locale={locale}
-                labels={{
-                  title: invoiceLabels.title,
-                  subtitle: invoiceLabels.subtitle,
-                  loading: invoiceLabels.loading,
-                  loadError: invoiceLabels.customerWorkspace.loadError,
-                  retry: invoiceLabels.customerWorkspace.retry,
-                  empty: invoiceLabels.customerWorkspace.historyEmptyBody,
-                  nextRenewal: labels.renewalDate,
-                  noRenewal: portfolio.noRenewal,
-                  issued: invoiceLabels.customerWorkspace.issuedLabel,
-                  amount: invoiceLabels.customerWorkspace.amountLabel,
-                  status: invoiceLabels.customerWorkspace.statusLabel,
-                  openInvoice: invoiceLabels.customerWorkspace.showDetails,
-                  downloadPdf: invoiceLabels.actions.downloadPdf,
-                  stripeBound: portfolio.mySubscription,
-                  stripeUnbound: portfolio.detailsUnavailable,
-                }}
-              />
-            </div>
-            <div className={AppLayoutClasses.card}>
-              <EnterpriseInvoiceDetailsPanel
-                backHref={subscriptionTabHref("overview")}
-                labels={invoiceLabels}
-                locale={locale}
-                embedded
-              />
-            </div>
+          <div className={AppLayoutClasses.card}>
+            <CommerceInvoicesPanel
+              locale={locale}
+              labels={{
+                title: invoiceLabels.title,
+                subtitle: invoiceLabels.subtitle,
+                loading: invoiceLabels.loading,
+                loadError: invoiceLabels.customerWorkspace.loadError,
+                retry: invoiceLabels.customerWorkspace.retry,
+                empty: invoiceLabels.customerWorkspace.historyEmptyBody,
+                nextRenewal: labels.renewalDate,
+                noRenewal: portfolio.noRenewal,
+                issued: invoiceLabels.customerWorkspace.issuedLabel,
+                amount: invoiceLabels.customerWorkspace.amountLabel,
+                status: invoiceLabels.customerWorkspace.statusLabel,
+                openInvoice: invoiceLabels.customerWorkspace.showDetails,
+                downloadPdf: invoiceLabels.actions.downloadPdf,
+                stripeBound: portfolio.mySubscription,
+                stripeUnbound: portfolio.detailsUnavailable,
+                statusPaid: portfolio.invoiceStatusPaid,
+                statusOpen: portfolio.invoiceStatusOpen,
+                statusDraft: portfolio.invoiceStatusDraft,
+                statusVoid: portfolio.invoiceStatusVoid,
+                statusUncollectible: portfolio.invoiceStatusUncollectible,
+                statusUnknown: portfolio.invoiceStatusUnknown,
+              }}
+            />
+          </div>
+        ) : null}
+
+        {activeTab === "payment" ? (
+          <div className="space-y-4">
+            <section className={AppLayoutClasses.card}>
+              <h3 className={AppPremiumShell.sectionTitle}>{portfolio.paymentMethodsTitle}</h3>
+              <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                {portfolio.paymentMethodsBody}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
+                <button
+                  type="button"
+                  disabled={portalPending}
+                  onClick={() => void openPaymentPortal()}
+                  className={`inline-flex min-h-10 items-center gap-2 rounded-xl bg-[var(--app-primary)] px-4 text-sm font-semibold text-white disabled:opacity-60 ${AppPremiumShell.focusRing}`}
+                >
+                  <CreditCard aria-hidden className="size-4" />
+                  {portfolio.paymentPortalCta}
+                </button>
+              </div>
+              {portalError ? (
+                <p className="mt-3 text-sm text-[#C24141]">{portfolio.paymentPortalUnavailable}</p>
+              ) : null}
+            </section>
+
+            <section className={AppLayoutClasses.card}>
+              <h3 className={AppPremiumShell.sectionTitle}>{portfolio.paymentInvoiceAddress}</h3>
+              {paymentAddressLine ? (
+                <p className="mt-2 text-sm text-[var(--app-text)]">{paymentAddressLine}</p>
+              ) : (
+                <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                  {portfolio.paymentAddressUnavailable}
+                </p>
+              )}
+            </section>
+
+            <section className={AppLayoutClasses.card}>
+              <h3 className={AppPremiumShell.sectionTitle}>{portfolio.paymentUpcoming}</h3>
+              <p className="mt-2 text-sm tabular-nums text-[var(--app-text)]">
+                {renewal === "lifetime"
+                  ? portfolio.noRenewal
+                  : effectiveRenewalDate
+                    ? formatDate(effectiveRenewalDate, locale)
+                    : "—"}
+              </p>
+              {fixedCostLabel ? (
+                <p className="mt-1 text-sm tabular-nums text-[var(--app-text-muted)]">
+                  {fixedCostLabel}
+                </p>
+              ) : null}
+            </section>
           </div>
         ) : null}
       </div>

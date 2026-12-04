@@ -49,9 +49,11 @@ export function AddExtraWebsitesCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold text-aipify-text">{labels.title}</h3>
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-200">
-              {labels.discountBadge}
-            </span>
+            {labels.discountBadge.trim() ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-inset ring-emerald-200">
+                {labels.discountBadge}
+              </span>
+            ) : null}
           </div>
           <p className="mt-1 text-sm text-aipify-text-secondary">{labels.subtitle}</p>
         </div>
