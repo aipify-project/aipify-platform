@@ -36,7 +36,7 @@ export function ProductStoreMedia({
         />
       ) : (
         <div className="flex h-full min-h-[9rem] w-full items-center justify-center bg-gradient-to-br from-[color:var(--aipify-companion-purple)]/15 via-white to-[color:var(--aipify-companion-purple)]/5 p-6">
-          <AipifyIconTile icon={icon} variant="large" size={48} />
+          <AipifyIconTile icon={icon} variant="large" size={32} />
         </div>
       )}
     </div>

@@ -53,7 +53,7 @@ export function ProductStoreDetails({ product, category, interval, tab, labels, 
       <section className="grid gap-5 overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-4 sm:p-6 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
         <div className="min-w-0 space-y-4 self-center">
           <div className="flex flex-wrap items-center gap-3">
-            <AipifyIconTile icon={icon} variant="large" size={28} />
+            <AipifyIconTile icon={icon} variant="large" size={32} />
             <div className="min-w-0 space-y-1">
               <h1 className="break-words text-2xl font-semibold tracking-tight text-[var(--app-text)] sm:text-[1.75rem]">
                 {title}
