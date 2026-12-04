@@ -116,6 +116,44 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
 }
 
 {
+  // Original description must remain after Platform reply messages exist.
+  const afterReply = parseSupportRequestDetail({
+    found: true,
+    request: {
+      id: "r-open",
+      title: "TEST",
+      description: "Original customer submission",
+      description_full: "Original customer submission",
+      category: "general",
+      priority: "medium",
+      status: "waiting_for_customer",
+      created_by: "Customer",
+      created_at: "2026-12-04T20:00:00Z",
+      updated_at: "2026-12-04T20:30:00Z",
+    },
+    messages: [
+      {
+        id: "m-platform",
+        body: "Platform reply",
+        author_role: "support",
+        visibility: "customer_visible",
+        created_at: "2026-12-04T20:30:00Z",
+      },
+    ],
+    status_history: [],
+  });
+  const timeline = buildSupportConversation(afterReply, {
+    customerFallback: "You",
+    aipifyName: "Aipify",
+    systemName: "System",
+    openingMessage: "Opening",
+    statusChanged: "Status",
+  });
+  assert.ok(timeline.some((e) => e.body === "Original customer submission"));
+  assert.ok(timeline.some((e) => e.body === "Platform reply"));
+}
+
+{
   const items: SupportRequestItem[] = [
     {
       id: "1",

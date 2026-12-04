@@ -111,7 +111,17 @@ export function SupportRequestDetailPanel({
       return;
     }
     const payload = (await res.json().catch(() => ({}))) as { message?: string; error?: string };
-    setReplyError(payload.message ?? payload.error ?? labels.detail.replyError);
+    // Never surface raw Postgres / FK text — API returns stable error codes only.
+    const code = payload.error ?? "";
+    const safe =
+      code === "reply_identity_blocked" ||
+      code === "reply_failed" ||
+      code === "reply_unavailable" ||
+      code === "unauthorized" ||
+      code === "case_closed"
+        ? labels.detail.replyError
+        : labels.detail.replyError;
+    setReplyError(safe);
   }
 
   async function reopenCase() {

@@ -110,6 +110,7 @@ function main() {
   });
   assert.equal(panel.access.ok, true);
   assert.equal(panel.secureAccessVaultLive, false);
+  assert.equal(panel.paidServiceStatusCode, "catalog_prepared_not_published");
   assert.equal(
     panel.actions.find((a) => a.id === "open_website")?.available,
     true,
@@ -118,6 +119,7 @@ function main() {
     panel.actions.find((a) => a.id === "secure_access")?.available,
     false,
   );
+  assert.notEqual(panel.productLabel, "kompis_web");
 
   const marketing = explainSharedMarketingPublishGateAuthority();
   assert.equal(marketing.parallelGateAllowed, false);

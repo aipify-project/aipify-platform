@@ -9135,18 +9135,20 @@
     "v2": {
       "opsTitle": "Kundeoperasjoner",
       "opsEyebrow": "Kun Aipify Platform Support",
-      "opsExclusiveNote": "Dette panelet er kun for autorisert Aipify Platform Support. Det er ikke del av kundens APP, merchant- eller Growth Partner-support.",
+      "opsExclusiveNote": "Dette panelet er kun for autorisert Aipify Platform Support. Det er ikke del av kundens APP, merchant- eller Growth Partner-support.",,
+      "opsAccountNote": "Kontosak — kun kundens identitet. Installasjonsverktøy skjules når ingen produktinstallasjon gjelder."
       "domain": "Verifisert domene",
       "domainUnavailable": "Ingen verifisert domene på denne saken",
       "licenseStatus": "Lisensstatus",
       "installationStatus": "Installasjonsstatus",
       "lastSignal": "Siste verifiserte signal",
-      "paidServiceStatus": "Betalt tjeneste / ordre",
+      "paidServiceStatus": "Betalt tjeneste / ordre",,
+      "paidServiceCatalogPrepared": "Katalog for profesjonelle tjenester er forberedt. Betaling forblir stengt til autorisert kommersiell aktivering."
       "scope": "Oppdragets omfang",
       "actionsTitle": "Handlinger",
-      "actionsBlockedHint": "Knapper forblir deaktivert med presis årsak til Core-adapteren er autorisert. Private nøkler vises aldri.",
+      "actionsBlockedHint": "Handlinger forblir deaktivert med tydelig årsak til tilhørende Core-funksjon er autorisert. Hemmeligheter vises aldri.",
       "secureAccessTitle": "Sikker tilgang",
-      "secureAccessBody": "Foretrekk delegert collaborator-tilgang. Vault og innsamling av hemmeligheter er av til separat sikkerhets-YES. Del aldri passord i vanlig sakstekst.",
+      "secureAccessBody": "Foretrekk delegert collaborator-tilgang. Innsamling av påloggingsdetaljer forblir stengt. Del aldri passord i vanlig sakstekst.",
       "customerInfo": "Kundeinfo",
       "actions": {
         "view_public_embed": "Vis installasjonskode",

@@ -103,18 +103,21 @@ export function parseVocSubmitBody(
 
 export function mapVocSubmitError(message: string | null | undefined): VocSubmitDenial {
   const m = (message ?? "").toLowerCase();
-  if (m.includes("unauthorized") || m.includes("not authenticated")) return "unauthorized";
-  // Company alignment is installed; remaining denials are usually tenant resolve
-  // (ready_candidate / company_id) — surface as workspace, not generic unavailable.
+  if (m.includes("not authenticated")) return "unauthorized";
+  // Core raises "Not authorized" when tenant resolve is not ready_candidate.
   if (
+    m.includes("not authorized") ||
     m.includes("ready_candidate") ||
     m.includes("company_id") ||
     m.includes("no customer") ||
-    m.includes("organization")
+    m.includes("organization") ||
+    m.includes("selection_required") ||
+    m.includes("membership_missing")
   ) {
     return "workspace_unavailable";
   }
-  if (m.includes("forbidden") || m.includes("not authorized")) return "forbidden";
+  if (m.includes("unauthorized")) return "unauthorized";
+  if (m.includes("forbidden")) return "forbidden";
   if (m.includes("empty_title")) return "empty_title";
   if (m.includes("empty_description")) return "empty_description";
   if (m.includes("invalid")) return "invalid_type";
