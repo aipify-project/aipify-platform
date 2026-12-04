@@ -1,51 +1,215 @@
 # AIPIFY — Kompis Knowledge Video Production YES PACK
-# SQL V3.1 + Private Storage + Persistence (+ Storage env)
-Date: 2026-12-04 | Agent 5
-
-Staging is PASS for V3.1 SQL, persistence Preview, private storage apply, and storage verify.
-This pack is NOT approved. Quote exact tokens. STOP until owner YES.
-
-Target Production project: qbcqoixhrvhnuwphefvw
-Vercel Production project: aipify-platform (prj_tPgcqwgUAAkGvBy802arVXVYf1fv)
+# SQL V3.1 + Private Storage + Persistence + Storage env
+# Agent 5 | Date: 2026-12-04 | Cost Control V2
+#
+# STATUS: NOT APPROVED. Quote exact YES tokens. STOP before Production.
+# Staging private storage + HTTP E2E already PASS — do not re-run Staging applies/tests.
 
 ------------------------------------------------------------------------------
-Install order (mandatory)
+Exact Production targets
 ------------------------------------------------------------------------------
+Supabase Production project ref: qbcqoixhrvhnuwphefvw
+Supabase Production URL host:    qbcqoixhrvhnuwphefvw.supabase.co
 
-## 1) SQL V3.1 schema/security
+Vercel Production project name:  aipify-platform
+Vercel Production project id:    prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+Vercel team:                     unonight-platform-s-projects
+Production app host:             https://app.aipify.ai
 
-YES_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_PRODUCTION
+Preserve (no parallel systems):
+- Existing Platform Knowledge Center
+- Existing APP integration
+- Existing Growth Partners integration
+- Existing Kompis Core (no commercial Core/Web/Bedrift corpus changes)
 
-File: docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
-Mirror: supabase/migrations/candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
-SHA256: d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+Forbidden without separate named YES:
+- External YouTube publication
+- Physical Storage object delete beyond rollback script scope
+- Paid API calls
+- New video libraries / dashboards / parallel storage systems
+- Staging re-apply or reinstall
 
-## 2) Private storage executable
+------------------------------------------------------------------------------
+Phase tokens (exact — all three required for full activation)
+------------------------------------------------------------------------------
+Phase 1 SQL:
+  YES_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_PRODUCTION
 
-YES_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_PRODUCTION
+Phase 2 Storage:
+  YES_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_PRODUCTION
 
-File: docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql
-Mirror: supabase/migrations/candidates/kompis_knowledge_video_private_storage_executable_v1.sql
-SHA256: 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
-Rollback: docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1_ROLLBACK.sql
+Phase 3 Env + coordinated deploy:
+  YES_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_PRODUCTION
+  YES_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_PRODUCTION
+  YES_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_DEPLOY
 
-Do NOT apply the prepared-only storage artifact as a migration.
+Optional single umbrella token (if owner prefers one message covering 1–3):
+  YES_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_ACTIVATION_ALL
+  (still requires SHA verify of both SQL files below before any apply)
 
-## 3) Runtime env (Production only after 1+2 verified)
+------------------------------------------------------------------------------
+Artifact A — SQL V3.1 (schema + security RPCs)
+------------------------------------------------------------------------------
+Full path:
+  docs/platform/sql-candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
 
-YES_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_PRODUCTION
+Byte-identical mirror:
+  supabase/migrations/candidates/20261204224500_kompis_knowledge_video_admin_v3_1_final.sql
+
+SHA256 (full):
+  d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+
+V3.1 rollback file:
+  NONE SEALED as a separate reverse migration.
+  Forward-only apply on Production. If emergency reverse is required after apply,
+  owner must issue a separate named YES for a destructive DROP of
+  kompis_knowledge_videos / kompis_knowledge_video_audit and related functions.
+  Do not invent an unsealed rollback.
+
+------------------------------------------------------------------------------
+Artifact B — Private Storage executable
+------------------------------------------------------------------------------
+Full path:
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+
+Byte-identical mirror:
+  supabase/migrations/candidates/kompis_knowledge_video_private_storage_executable_v1.sql
+
+SHA256 (full):
+  38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+
+Prepared-only reference (DO NOT apply as a Production migration):
+  docs/platform/sql-candidates/kompis_knowledge_video_private_storage_v1.sql
+  SHA256 (full):
+  23e0726c791aee7c2e0dbb2229222e7884f856d1bfc2a26f9c7eff3560e95bff
+
+Storage rollback (sealed):
+  Full path:
+    docs/platform/sql-candidates/kompis_knowledge_video_private_storage_executable_v1_ROLLBACK.sql
+  SHA256 (full):
+    d79de861a3325e710c33a56285c6e98795bc3756d90e3408dac12e23b0063d67
+  Effect: drop register_kompis_knowledge_video_storage_path; drop kompis_knowledge_videos_*
+  storage policies; delete objects in bucket; delete bucket kompis-knowledge-videos.
+  Does not delete kompis_knowledge_videos table rows.
+
+------------------------------------------------------------------------------
+Mandatory install order (Production)
+------------------------------------------------------------------------------
+1. Preflight (read-only on Production) — see below. STOP on any FAIL.
+2. Apply Artifact A (V3.1) with YES_KOMPIS_KNOWLEDGE_VIDEO_SQL_V3_1_PRODUCTION
+   after SHA256 verify of both docs + mirror paths.
+3. Verify V3.1 postflight checks (tables, admin RPCs, service_role filter, no client
+   consumer RPCs). STOP on FAIL — do not continue to storage.
+4. Apply Artifact B (storage executable) with
+   YES_KOMPIS_KNOWLEDGE_VIDEO_PRIVATE_STORAGE_PRODUCTION after SHA256 verify.
+5. Verify storage postflight (private bucket, policies, register fn, no anon).
+   STOP on FAIL — do not flip env.
+6. Set Production env (Vercel aipify-platform Production only):
+     PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true
+     PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED=true
+   Tokens:
+     YES_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_PRODUCTION
+     YES_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_PRODUCTION
+7. One coordinated Production deploy of the already-merged Knowledge Video app
+   code that consumes those env gates (Knowledge Center / upload-intent /
+   signed-playback / authorized). Token:
+     YES_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_DEPLOY
+8. Production functional postflight (synthetic only) — see below.
+
+Never apply Staging to Production. Never re-apply Staging. Never flip env before SQL 1+2 PASS.
+
+------------------------------------------------------------------------------
+Production preflight (read-only — required before any apply)
+------------------------------------------------------------------------------
+Confirm project ref is exactly qbcqoixhrvhnuwphefvw (refuse if auedugihkduoaikfusqe).
+Confirm SHA256 of Artifact A docs path == mirror == d879c0fd0e706c284c37071e978e6ec593b32a68219d17ac8f679725b73e4881
+Confirm SHA256 of Artifact B docs path == mirror == 38528e41d4f776c0dec9a8ec98232a0f4ae7dc465fd7a1d930fd4dc35380dfe6
+Confirm storage rollback SHA256 == d79de861a3325e710c33a56285c6e98795bc3756d90e3408dac12e23b0063d67
+Confirm public.is_platform_admin() exists
+Confirm storage.buckets and storage.objects exist
+Confirm V3.1 not already conflicting / partial on Production (document baseline)
+Confirm PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED is NOT already true on Production
+Confirm PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED is NOT already true on Production
+Confirm no parallel knowledge-video bucket/policies already present unless idempotent match
+Confirm rollback SQL file present for storage before storage apply
+Confirm commercial Kompis Core / Website Kompis frozen chain untouched by this pack
+
+STOP if any preflight check fails or SHA mismatches.
+
+------------------------------------------------------------------------------
+Production postflight after SQL V3.1
+------------------------------------------------------------------------------
+kompis_knowledge_videos and kompis_knowledge_video_audit exist
+_kompis_knowledge_video_require_platform_admin / _kompis_knowledge_video_filter_internal exist
+list_kompis_knowledge_videos_admin / record_kompis_knowledge_video_action executable for authenticated
+Client consumer RPCs list_kompis_knowledge_videos_authorized / get_kompis_knowledge_video remain dropped
+RLS enabled; table grants revoked from anon/authenticated
+No Production persistence env flip yet
+
+------------------------------------------------------------------------------
+Production postflight after Storage executable
+------------------------------------------------------------------------------
+Bucket kompis-knowledge-videos exists
+  public = false
+  file_size_limit = 209715200
+  allowed_mime_types includes video/mp4
+Policies present (authenticated admin select/insert/update only):
+  kompis_knowledge_videos_admin_select
+  kompis_knowledge_videos_admin_insert
+  kompis_knowledge_videos_admin_update
+No anon/public select policies on this bucket
+register_kompis_knowledge_video_storage_path exists; EXECUTE to authenticated
+Storage rollback file still available with SHA above
+No Production storage/persistence env flip yet
+
+------------------------------------------------------------------------------
+Persistence + Storage environment activation (Production)
+------------------------------------------------------------------------------
+After SQL phases 1–2 postflight PASS only:
+
+Vercel project aipify-platform — environment Production (not Preview):
   PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_PERSISTENCE_ENABLED=true
-
-YES_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_PRODUCTION
   PLATFORM_KOMPIS_KNOWLEDGE_VIDEO_STORAGE_ENABLED=true
 
-------------------------------------------------------------------------------
-Still forbidden without named YES
-------------------------------------------------------------------------------
-- External YouTube publication
-- Commercial Kompis Core / Web / Bedrift changes
-- Physical Storage object delete
-- Paid API calls
-- Parallel video libraries / new dashboards
+Preview already holds Staging activation values; do not copy Staging project SQL to Production.
+Do not set these on Production before Artifact A + B verified.
 
-STATUS: AWAITING exact Production YES tokens above.
+Then one coordinated Production deploy (YES_KOMPIS_KNOWLEDGE_VIDEO_PRODUCTION_DEPLOY)
+so Knowledge Center, upload-intent, signed-playback (≤120s), and authorized consumer
+routes read the new env gates. No unnecessary extra builds beyond that single deploy.
+
+------------------------------------------------------------------------------
+Production functional postflight (after env + one deploy)
+------------------------------------------------------------------------------
+Synthetic content only. Do not repeat Staging suites wholesale — verify Production once:
+1. Platform admin can create MP4 draft via Knowledge Center / upload-intent
+2. Targeting + locales editable
+3. Internal publish to APP
+4. Internal publish to Growth Partner
+5. Combined audiences
+6. Merchant / unauthorized denied
+7. Kompis authorized recommendation path
+8. Signed URL TTL ≤ 120 seconds; expired URL rejected
+9. Archive removes consumer availability / new playback authz
+10. Invalid mime and >200 MiB rejected
+11. Audit events written
+12. Anon has no bucket access
+
+Mobile browser check only if an authorized Production browser session exists;
+otherwise record BLOCKED without inventing a session.
+
+------------------------------------------------------------------------------
+Coordinated Production deploy note
+------------------------------------------------------------------------------
+After owner YES for phases 1–3:
+- Apply SQL in order A → B on qbcqoixhrvhnuwphefvw only
+- Flip both Production env vars
+- Perform exactly one Production deploy of the Knowledge Video–capable app revision
+- Run Production postflight once
+- STOP — no Staging rework, no extra PR churn, no parallel systems
+
+------------------------------------------------------------------------------
+STATUS
+------------------------------------------------------------------------------
+AWAITING exact owner YES tokens listed under “Phase tokens”.
+No Production SQL, env, or deploy has been executed by this pack.
