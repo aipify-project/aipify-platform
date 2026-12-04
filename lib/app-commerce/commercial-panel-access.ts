@@ -135,7 +135,8 @@ async function resolveCommercialLane(
       licenseLevelKey: commercial.snapshot.licenseLevelKey,
       programId: commercial.snapshot.program.programId,
       licenseStatus: commercial.snapshot.status,
-      activeSellerCount: null,
+      // Authoritative seat consumers from get_sales_partner_program_license_snapshot (Y10A).
+      activeSellerCount: commercial.snapshot.activeSellerCount,
       pendingInvitationCount: null,
     };
   } catch {
@@ -225,9 +226,17 @@ const resolveCommercialPanelAccessCached = cache(
           const membership = await readTenantCommercialMembershipSummary({
             organizationId: commercialLane.organizationId,
             programId: commercialLane.programId,
+            snapshotActiveMembershipCount: commercialLane.activeSellerCount,
             maxActiveSellers: commercialLane.maxActiveSellers,
           });
-          activeSellerCount = membership?.activeSellerCount ?? 0;
+          const { preferMembershipSellerCountOverSnapshot } = await import(
+            "@/lib/sales-partner-commercial-product/active-seller-capacity"
+          );
+          // Snapshot (Y10A) wins; membership only fills pending invites / fallback.
+          activeSellerCount = preferMembershipSellerCountOverSnapshot({
+            membershipSellerCount: membership?.activeSellerCount ?? 0,
+            snapshotActiveMembershipCount: commercialLane.activeSellerCount,
+          });
           pendingInvitationCount = membership?.pendingInvitationCount ?? 0;
         }
         return buildCommercialAllowed(user.id, commercialLane, {

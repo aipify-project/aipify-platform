@@ -77,6 +77,9 @@ export async function GET(request: Request) {
       rows,
       counts: listed.counts,
       max_active_sellers: commercial.snapshot.maxActiveSellers,
+      // Authoritative capacity — snapshot only (Y10A role_seller_active_only).
+      snapshot_active_seller_count: commercial.snapshot.activeSellerCount,
+      capacity_source: "get_sales_partner_program_license_snapshot",
       empty_verified: true,
       notice: rows.length === 0 ? "empty" : "populated",
     });

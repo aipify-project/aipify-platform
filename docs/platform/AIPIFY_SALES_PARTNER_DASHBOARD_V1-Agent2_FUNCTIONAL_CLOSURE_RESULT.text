@@ -1,0 +1,68 @@
+AIPIFY_SALES_PARTNER_DASHBOARD_V1 — Agent 2 FUNCTIONAL CLOSURE RESULT
+Date: 2026-12-04 | Agent: 2 | Cost Control V2
+Branch: agent/app-sales-partner-dashboard-v1-20261204
+Base: origin/main after Y1–Y10 execute docs
+
+================================================================
+STATUS
+================================================================
+CODE shipped for capacity honesty + Activity Core feed + Results fail-closed wiring.
+COMPLETE = NO (Sales Commission Center conversion/settlement list readers not started by Agent 4 —
+  Results chart/KPI populate only when Core series/rows exist; currently core_pending).
+CODE_LIVE = pending green CI / merge to main.
+NO SQL · NO Stripe · NO Product Store / SLC rebuild · NO demodata charts.
+
+================================================================
+WHAT SHIPPED
+================================================================
+1. Capacity KPIs from get_sales_partner_program_license_snapshot only
+   - GET /api/app/sales-partner/capacity
+   - Dashboard refreshCounts uses capacity API (not sellers recount)
+   - commercial-panel-access + load-commercial-page pass snapshot.activeSellerCount
+   - preferMembershipSellerCountOverSnapshot prefers snapshot after Y10A
+2. Activity tab
+   - GET /api/app/sales-partner/activity from Agent 4 list RPCs:
+     list_sales_partner_seller_applications · list_sales_partner_merchant_sales_links ·
+     list_sales_partner_merchant_materials · membership invitations
+   - SalesPartnerDashboardActivityPanel — verified empty / unavailable / event list
+3. Results tab
+   - buildDashboardResultsView + ledger results payload
+   - Charts/KPIs render only for Core-validated series (month YYYY-MM + currency)
+   - MERCHANT_LEDGER_CORE_READY remains false until Agent 4 Sales Commission Center readers
+   - Honest core_pending copy + deep link to /app/sales-partner/sales
+4. i18n en/no/sv/da/pl/uk/es for activity kinds + results KPIs
+5. Design/shell/1560/icons retained
+
+================================================================
+AGENT 4 HANDOFF (Sales Commission Center)
+================================================================
+Needed for LIVE Results KPIs/charts (do not invent APP-side):
+  - list/read RPCs for sales_partner_merchant_conversion_events
+  - settlements / commission ledger aggregates by period + currency
+  - optional monthly series contract for dashboard chart
+Wire into /api/app/sales-partner/ledger → results.series / results.kpis
+Then set MERCHANT_LEDGER_CORE_READY when readers are LIVE.
+
+Activation note: Y1–Y10 SQL installed; merchant writer env gates may still be fail-closed
+per AIPIFY_AGENT_4_PRODUCTION_ACTIVATION_GATES_YES_PACK (EXECUTED=false in repo).
+List RPCs still callable when Core grants allow; empty ≠ fake.
+
+================================================================
+FILES
+================================================================
+app/api/app/sales-partner/capacity/route.ts
+app/api/app/sales-partner/activity/route.ts
+app/api/app/sales-partner/ledger/route.ts (results + handoff)
+app/api/app/sales-partner/sellers/route.ts (snapshot fields)
+components/.../SalesPartnerCommercialDashboard.tsx
+components/.../SalesPartnerDashboardActivityPanel.tsx
+components/.../SalesPartnerDashboardResultsPanel.tsx
+lib/.../dashboard-activity.ts (+test)
+lib/.../dashboard-results.ts (+test)
+lib/.../active-seller-capacity.ts (+test)
+lib/.../commercial-panel-access.ts / load-commercial-page.ts / labels.ts
+locales/*/customer-app/growthPartners.json
+
+================================================================
+COMPLETE=false · CODE_ON_MAIN=pending · CODE_LIVE=pending
+STOP.

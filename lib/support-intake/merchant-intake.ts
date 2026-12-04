@@ -13,9 +13,9 @@ export const MERCHANT_SUPPORT_INTAKE_RPC =
 export const MERCHANT_SUPPORT_INTAKE_SQL_PATH =
   "docs/platform/sql-candidates/platform_support_intake_merchant_create_v1.sql" as const;
 
-/** Gate: RPC applied + owner activation. Both false until authorized. */
-export const MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED = false as const;
-export const MERCHANT_SUPPORT_INTAKE_FEATURE_GATE = false as const;
+/** Gate: RPC applied + owner activation (YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION). */
+export const MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED = true as const;
+export const MERCHANT_SUPPORT_INTAKE_FEATURE_GATE = true as const;
 
 export const MERCHANT_SUPPORT_PROGRAM_KIND = "tenant_commercial" as const;
 

@@ -1,0 +1,68 @@
+AIPIFY_SUPPORT V14 — FINAL ACTIVATION RESULT
+Token: YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION
+Job: AIPIFY_SUPPORT_V14_FINAL_ACTIVATION
+COMPLETE=false (gates ON in ordinary code pending LIVE merge/deploy; email + Support Center V2 remain)
+
+Target: Production qbcqoixhrvhnuwphefvw (code gates; no SQL this round)
+
+PREREQUISITES (accepted / not re-run)
+- Merchant Support V3 SQL APPLIED (SHA ea69b82b…)
+- Staging E2E 15/15 PASS
+- Agent 4 Production Y1–Y10 activated (owner prerequisite)
+- Support security contracts preserved (no auth/FK/role-check changes)
+
+GATE IDENTIFIERS (verified exact match before flip)
+Canonical code:
+  MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED
+  MERCHANT_SUPPORT_INTAKE_FEATURE_GATE
+Sealed pack: AIPIFY_SUPPORT_V14_PRODUCTION_ACTIVATION_REMAINING_YES_PACK.text — MATCH
+Mismatch stop: not triggered
+
+ACTIVATION (approved scope ONLY)
+- MERCHANT_SUPPORT_INTAKE_RPC_CONNECTED = true
+- MERCHANT_SUPPORT_INTAKE_FEATURE_GATE = true
+- getMerchantSupportIntakeGateState().live = true
+- emailTransportEnabled remains false
+
+PRESERVED
+- Growth Partners RPC name unchanged: platform_support_intake_partner_create
+- Web / APP / partner intake paths not modified
+- No Production fixtures / test tickets / additional SQL / secrets / external publication
+
+SHARED MARKETING (verify only — NOT activated by this YES)
+- Single delivery bridge: deliverSharedMarketingPublicationNotices
+  (plans notices → Presence args → optional recorder; dedupe via alreadyDeliveredKeys / recorder.duplicate)
+- Requires committed=true + publicationStatus=published; draft/withdrawn fail-closed
+- packages route probes the same bridge — no second writer
+- SHARED_MARKETING_PUBLISH_ACTIVATED = false (unchanged)
+- SHARED_MARKETING_WRITES_ACTIVATED = false (unchanged)
+- Remaining named YES for live publish→notice wiring / flag flip:
+  YES_STAGING_SHARED_MARKETING_PUBLICATION_NOTICE_BRIDGE
+
+UNIT
+- lib/support-intake/merchant-intake.test.ts PASS (live path + membership deny)
+- lib/shared-marketing/publication-notice-delivery.test.ts PASS (publish flag still off)
+
+EMAIL (DISABLED — exact remaining requirements)
+Token required: YES_BOUNDED_SUPPORT_OR_SP_EMAIL_TRANSPORT_TEST_STAGING
+Must name ALL of:
+  recipients=<owner-verified>
+  from=<verified sender>
+  reply_to=<verified reply-to>
+  event=<support_public_reply|sales_partner.message_received|announcement_published>
+  env=staging:auedugihkduoaikfusqe
+  max_attempts=1
+Invalid until those fields are filled. Production email forbidden by that token.
+
+OWNER QA REMAINING
+1) Confirm LIVE deploy after ordinary merge (merchant gates true in Production build)
+2) Optional YES_SUPPORT_MODULE_CHANNEL_E2E (authenticated APP/API journey; no synthetic Prod fixtures unless actors named)
+3) YES_STAGING_SHARED_MARKETING_PUBLICATION_NOTICE_BRIDGE (Agent 4 committed publish → notice; no duplicates; flag only if YES names flip)
+4) Bounded Staging email YES with verified recipients/from/reply_to
+5) Optional Staging seed cleanup …e001/…e0a1/…e099
+6) Support Center V2 / Communication Center (queued — separate job)
+
+FORBIDDEN / NOT DONE
+- Email send · Production test tickets · SQL reapply · secret changes · SHARED_MARKETING_PUBLISH_ACTIVATED flip
+
+END.

@@ -3,7 +3,8 @@
  *
  * Authoritative seat definition (V10 / Agent 2): active seller =
  * role='seller' AND status='active'. Program owners/admins never consume seats.
- * Prefer this membership count over legacy snapshot totals until V10 SQL is applied.
+ * After Production Y10A, dashboard capacity uses get_sales_partner_program_license_snapshot;
+ * this summary remains for pending invitations and diagnostics.
  *
  * Service-role read only AFTER organizationId is resolved from authenticated APP context.
  */
