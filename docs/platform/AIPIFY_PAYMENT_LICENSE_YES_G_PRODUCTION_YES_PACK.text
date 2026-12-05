@@ -1,7 +1,8 @@
 # AIPIFY — Production YES_G pack (after Staging E2E PASS)
 Date: 2026-12-05
-Status: AWAITING OWNER YES — Production SQL not applied
-Target Production: qbcqoixhrvhnuwphefvw ONLY (separate token required)
+Status: APPLIED PASS — YES_G_PRODUCTION_APPLY_V2_20261205 on qbcqoixhrvhnuwphefvw
+Target Production: qbcqoixhrvhnuwphefvw ONLY
+RESULT: docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_PRODUCTION_APPLY_RESULT.text
 Staging: auedugihkduoaikfusqe — foundation + YES_G/E COMPLETE (see RESULT)
 
 YES_A = REJECTED

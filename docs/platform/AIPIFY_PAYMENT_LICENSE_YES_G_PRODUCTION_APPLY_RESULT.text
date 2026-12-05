@@ -1,0 +1,43 @@
+# FINAL RESULT — YES_G Production apply
+Date: 2026-12-05
+Token: YES_G_PRODUCTION_APPLY_V2_20261205
+Target: qbcqoixhrvhnuwphefvw (Aipify Core · eu-west-1)
+Status: PASS · overall=true
+Finance Center: NOT_STARTED
+YES_A=REJECTED · YES_F=HOLD · Stripe=NO · Email=NO · Fixtures=NO
+
+## Sealed artifacts
+Commit: 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1
+Apply SHA256: 4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4 PASS
+Rollback SHA256: 948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e PASS
+
+## Preflight
+plans=true · subscriptions=true
+product_package_key absent · helper absent · assign=7-arg
+assert_license_capacity PRESENT (p_customer_id, p_check_installation, p_check_domain, p_domain)
+starter plan active 1/1/1
+subscription_count=1 · capacity fingerprint=ffac3271f1f331833a8771dc804a0d81
+
+## Apply
+APPLIED sealed YES_G candidate (schema + function rewrite only).
+No Staging retest. No Production fixtures. No customer capacity writes.
+
+## Postflight
+product_package_key present (nullable)
+_resolve_product_package_capacity('starter') → 1/1/1
+set_platform_portal_customer_commercial_plan → 8-arg with p_product_package_key
+assert_license_capacity unchanged (PRESENT · same identity)
+subscription_count=1 unchanged
+capacity fingerprint unchanged=ffac3271f1f331833a8771dc804a0d81
+existing rows: product_package_key null=1 · nonnull=0 (legacy preserved; fail-closed on new package writes)
+
+## Capacity enforcement compatibility
+PASS — Production assert_license_capacity remains live and identity-stable after YES_G.
+
+## Staging
+Accepted prior E2E PASS (not re-run).
+
+## Machine report
+docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_PRODUCTION_APPLY_RESULT.json
+
+END.
