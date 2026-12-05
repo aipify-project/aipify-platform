@@ -1,0 +1,72 @@
+AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Owner HOLD on V1 (SHA256 fbb6f2d08a0add8a5b7a9ab8247baf5e908c7215a3787967e6316f4df8bdf727):
+  invented delivery default · LIMIT-after-agg · incomplete effective-expired alignment.
+V1 is NOT approved. Use V2 only.
+
+ROOT CAUSE (unchanged):
+  get_global_announcement_center is STABLE but INSERT/UPDATE on empty/read → API fail.
+
+V2 delta vs V1:
+  • No invented delivery rate (null + delivery_success_rate_status=unavailable when no rows)
+  • Verified 0 when AVG is 0; basis documented as mean_of_announcement_analytics_rows
+  • LIMIT 50 via sorted subquery BEFORE jsonb_agg
+  • Effective expired aligned in filter, overview, and _gacc272_build_row (read-only)
+  • No seed / expire writes / sends / fake metrics on GET
+
+Schema/grants (existing Phase 272 — RO verified earlier):
+  tables: global_announcements · global_announcement_analytics · global_announcement_audit_logs
+  revoke all from authenticated/anon on tables
+  helpers: _gacc272_require_platform_admin (SECURITY DEFINER, raises if not is_platform_admin)
+  grants: EXECUTE get_global_announcement_center(jsonb) → authenticated; revoke public/anon
+
+STOP before Staging SQL until owner sends the named token below.
+
+======================================================================
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2
+======================================================================
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2.sql
+SHA256=b9cfcbebf636d10a2387cb9a81b797ded8f821af9252d90eaf3dce1eac83c3e7
+
+rollback=
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2_rollback.sql
+  SHA256=d8bf5f15cf6e42e088f991887179cc036896dd6c8bd9ed0a7dbe705ea4e27ff3
+  (restores pre-V2 capture body + Phase 272 build_row)
+
+preapply_capture_reference=
+  docs/platform/sql-candidates/production_get_global_announcement_center_preapply_capture_v1.sql
+  SHA256=63026742b09b7e1b90fce0f8d67da3ffa8627f486706bd9b12d22759363100f9
+  Re-capture Staging pg_get_functiondef for BOTH functions BEFORE apply.
+
+Apply rules:
+  1) Verify sealed SHA256 before apply
+  2) Capture current defs BEFORE apply
+  3) Apply V2 (build_row + get_global_announcement_center) in one transaction
+  4) Confirm ZERO INSERT/UPDATE/DELETE in GET body; no 98.5 default
+  5) Empty table → 200 empty center; delivery_success_rate null + status unavailable
+  6) Non-admin / anon denied
+
+Postflight (Staging):
+  GET /api/global-announcements/overview → 200 (empty or populated)
+  UI not temporarily unavailable / not read_rpc_write_blocked
+  Filter status=expired returns effective-expired published rows
+  >50 announcements → list length ≤ 50
+  No seed rows invented by GET
+
+Forbidden:
+  Production apply (separate YES later)
+  Phase 272 reinstall / VOC / Presence reinstall
+  email / push mass-send
+  inventing fixture announcements without separate YES
+
+======================================================================
+OWNER SEND FORMAT
+======================================================================
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2
+
+env=staging:auedugihkduoaikfusqe
+
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2.sql
+SHA256=b9cfcbebf636d10a2387cb9a81b797ded8f821af9252d90eaf3dce1eac83c3e7

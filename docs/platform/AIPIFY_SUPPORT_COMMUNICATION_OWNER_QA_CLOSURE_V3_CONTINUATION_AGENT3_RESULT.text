@@ -1,0 +1,113 @@
+AIPIFY_SUPPORT_COMMUNICATION_OWNER_QA_CLOSURE_V3_CONTINUATION — Agent3 RESULT
+Date: 2026-12-05
+Branch: agent/communication-center-v1-functional
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+
+======================================================================
+1) PR #806
+======================================================================
+HEAD (at push of this RESULT commit — see git): pending on branch tip
+Prior verified: OPEN · MERGEABLE · head e0ec1d0de8b1a1df3994cb139311b77e0c3b6b7b
+Vercel aipify-platform + aipify-platform-iz5z: PENDING at last check (UNSTABLE)
+gh GraphQL may be Forbidden intermittently; owner merge when both Production-bound
+checks SUCCESS. No SQL apply on merge.
+
+CODE_READY: YES (ordinary Support QA + Announcement honesty + V2 pack)
+LIVE: NOT_RUN / pending merge+deploy evidence
+
+======================================================================
+2) Announcement SQL V2 (NOT APPLIED)
+======================================================================
+V1 HOLD (not approved): SHA256 fbb6f2d08a0add8a5b7a9ab8247baf5e908c7215a3787967e6316f4df8bdf727
+
+V2 candidate:
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2.sql
+  SHA256=b9cfcbebf636d10a2387cb9a81b797ded8f821af9252d90eaf3dce1eac83c3e7
+rollback:
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2_rollback.sql
+  SHA256=d8bf5f15cf6e42e088f991887179cc036896dd6c8bd9ed0a7dbe705ea4e27ff3
+YES PACK:
+  docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2_STAGING_YES_PACK.text
+env=staging:auedugihkduoaikfusqe · Production later separate
+
+Local contract test PASS:
+  npx tsx lib/global-announcements/read-only-stable-v2.contract.test.ts
+  (no INSERT/UPDATE on GET · no invented rate · LIMIT before agg · expired alignment ·
+   empty null rate · verified zero parse)
+
+Immutable GitHub links (after push of this commit — fill commit SHA):
+  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2_STAGING_YES_PACK.text
+
+======================================================================
+3) Support QA evidence (ordinary code)
+======================================================================
+PASS tests:
+  support-center.test.ts · support-center-v2.contract.test.ts
+
+Icons: AIPIFY_APP_ICONS / AIPIFY_STATUS_ICONS via AipifyIcon + AipifyIconTile
+  (comm.inbox · comm.support · comm.templates · comm.signature · action.manage ·
+   status.pending · status.attention · status.success · status.active · status.inactive)
+  No local Lucide-only KPI/tab/channel variants after this continuation.
+
+Mine KPI:
+  Server assigned_to=me list + preferPageScope from that filtered set
+  listTotal from pagination; mineScopeTruncatedNote when total > loaded length
+  Label no longer implies full inbox counts
+  BLOCKED for full Mine Core counts RPC (counts route still global) — honest truncated note
+
+Layout:
+  Queue / conversation / ops: max-h calc(100vh-12rem) + overflow-y-auto / overscroll-contain
+  Conversation column: flex max-h + SupportTicketDetail h-full + sticky header/composer
+  VISUAL_QA_COMPLETE: NOT_RUN (no browser session evidence this cycle)
+
+Signature:
+  Light preview → light logo; dark preview → aipify-logo-dark.png (no white plate)
+  Firm profile from COMPANY_CONFIG; agent name/title editable; persist still Core-gated
+
+i18n active locales (CORE + EXTENDED es):
+  en/no/sv/da/pl/uk/es — notSpecified · templateLocaleHelp · productLabels ·
+  eventTypeLabels · mineScopeTruncatedNote · readRpcWriteBlocked*
+  PASS key presence gate (script)
+
+Product binding: channel codes ≠ Buddy Web (contract test PASS)
+
+======================================================================
+4) Communication Center T13–30 / VOC
+======================================================================
+Mapped remaining YES PACKs (do not reuse on new files):
+  Seller groups Core Staging YES — AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK
+  Owner visual QA D15 — 50-seller prep doc
+  Bounded email Staging — EMAIL_READINESS (optional)
+  VOC rollback emergency — separate YES only
+Recipient picker / seller directory / groups / announcements:
+  CODE exists from prior CC waves; Staging E2E / VOC owner-error: BLOCKED
+  Requires authenticated Staging + exact fixture YES — not run this cycle
+  No real email · no Production fixtures · Email Studio / Language Center not started
+Agent 2 dependency: APP/merchant recipient scope contract remains Agent 2 owned surface
+
+======================================================================
+5) Completeness matrix
+======================================================================
+CODE_READY                         PASS (PR #806 tip after this push)
+LIVE                               NOT_RUN (merge/deploy pending)
+FUNCTIONAL_COMPLETE                PARTIAL (Announcement empty needs V2 YES; CC E2E BLOCKED)
+CORE_INTEGRATION_COMPLETE          PARTIAL (V2 sealed, not applied)
+DESIGN_COMPLETE                    PASS (registry icons · purple wells · green active · no redesign)
+LAYOUT_COMPLETE                    CODE_PASS — VISUAL_QA NOT_RUN
+I18N_COMPLETE                      PASS (en/no/sv/da/pl/uk/es for touched keys)
+VISUAL_QA_COMPLETE                 NOT_RUN
+OWNER_REQUIREMENTS_COMPLETE        PARTIAL (V1 HOLD addressed via V2 pack; Staging YES pending)
+OVERALL_COMPLETE                   NO
+
+======================================================================
+NEXT OWNER ACTIONS
+======================================================================
+1) Merge #806 when both Vercel Production-bound checks green (or owner merge)
+2) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2
+   SHA256=b9cfcbebf636d10a2387cb9a81b797ded8f821af9252d90eaf3dce1eac83c3e7
+3) Visual Owner QA Support scroll/sticky + Announcement empty after YES
+4) CC seller-groups / VOC Staging only with existing named YES packs
+
+STOPP — no SQL applied.

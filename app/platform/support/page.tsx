@@ -168,6 +168,7 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
     search: s("search"),
     searchPlaceholder: s("searchPlaceholder"),
     mineScopeNote: s("mineScopeNote"),
+    mineScopeTruncatedNote: s("mineScopeTruncatedNote"),
     dirtyLeave: s("dirtyLeave"),
     saved: s("saved"),
     tabAll: s("tabs.all"),

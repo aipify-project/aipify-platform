@@ -9128,7 +9128,7 @@
     "filterAll": "Wszystkie",
     "search": "Szukaj",
     "searchPlaceholder": "Szukaj w temacie lub u klienta",
-    "mineScopeNote": "KPI Moich zgłoszeń liczą tylko zgłoszenia widoczne dla Ciebie — nie całą skrzynkę Support.",
+    "mineScopeNote": "KPI Moich zgłoszeń odpowiadają serwerowo przefiltrowanemu zestawowi Mine załadowanemu dla Ciebie — nie całej skrzynce Support.",
     "dirtyLeave": "Masz niezapisany tekst w tym zgłoszeniu. Wyjść bez zapisywania?",
     "saved": "Zapisano",
     "tabs": {
@@ -9484,7 +9484,8 @@
       "account": "Wsparcie konta",
       "billing": "Rozliczenia",
       "license": "Licencja"
-    }
+    },
+    "mineScopeTruncatedNote": "KPI liczą tylko przypisane zgłoszenia aktualnie załadowane dla Moich zgłoszeń (paginacja). Poza tą stroną mogą być kolejne — to nie jest pełny zbiór Mine, dopóki nie ma Core Mine counts."
   },
   "customersHub": {
     "tabsAria": "Karty sekcji Klienci",

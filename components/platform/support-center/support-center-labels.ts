@@ -43,6 +43,8 @@ export type SupportCenterLabels = {
   search: string;
   searchPlaceholder: string;
   mineScopeNote: string;
+  /** When Mine list is paginated and KPIs cover only the loaded page. */
+  mineScopeTruncatedNote: string;
   dirtyLeave: string;
   saved: string;
   tabAll: string;

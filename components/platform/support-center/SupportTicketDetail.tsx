@@ -186,7 +186,7 @@ export default function SupportTicketDetail(props: Props) {
     }`;
 
   return (
-    <article className="flex min-h-[70vh] flex-col overflow-hidden rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)]">
+    <article className="flex h-full min-h-[70vh] max-h-full flex-col overflow-hidden rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)]">
       <header className="sticky top-0 z-10 space-y-3 border-b border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] px-4 py-3 sm:px-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

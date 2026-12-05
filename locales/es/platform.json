@@ -2268,7 +2268,8 @@
       "normal": "Normal",
       "high": "High",
       "critical": "Critical",
-      "urgent": "Urgent"
+      "urgent": "Urgent",
+      "notSpecified": "No especificado"
     },
     "categoryLabels": {
       "general": "General",
@@ -2324,7 +2325,8 @@
       "cancelConfirm": "Cancelar",
       "localeLabels": {
         "es": "Español"
-      }
+      },
+      "templateLocaleHelp": "El idioma de la plantilla solo cambia el texto de la respuesta. No cambia el idioma de la interfaz de la Plataforma."
     },
     "signature": {
       "title": "Company signature",
@@ -2410,6 +2412,16 @@
       },
       "writeErrors": {
         "invalid_transition": "Ese cambio de estado no está permitido para este caso."
+      },
+      "eventTypeLabels": {
+        "created": "Ticket creado",
+        "status_changed": "Estado actualizado",
+        "assigned": "Asignación actualizada",
+        "customer_portal_reply": "Mensaje del portal del cliente registrado",
+        "public_reply_sent": "Respuesta pública registrada",
+        "external_reply_draft": "Borrador de respuesta externa",
+        "inbound_message": "Mensaje entrante registrado",
+        "internal_note": "Nota interna registrada"
       }
     },
     "_fallbackFrom": "en",
@@ -2418,6 +2430,19 @@
     "attachments": "Adjuntos",
     "navBadge": {
       "needsAttention": "Tickets de soporte que requieren atención"
+    },
+    "mineScopeNote": "Los KPI de Mis tickets coinciden con el conjunto Mine filtrado en el servidor cargado para ti — no con toda la bandeja de Support.",
+    "mineScopeTruncatedNote": "Los KPI cuentan solo los tickets asignados cargados ahora en Mis tickets (paginado). Puede haber más asignados fuera de esta página: no es el dataset Mine completo hasta que existan conteos Mine en Core.",
+    "productLabels": {
+      "kompis_web": "Buddy Web",
+      "kompis_bedrift": "Buddy Empresa",
+      "kompis_bedrift_app": "Buddy Empresa",
+      "sales_partner": "Sales Partner",
+      "sales_partner_merchant": "Merchant Sales Partner",
+      "general": "Soporte de cuenta",
+      "account": "Soporte de cuenta",
+      "billing": "Facturación",
+      "license": "Licencia"
     }
   },
   "customersHub": {
@@ -3028,7 +3053,9 @@
       "delivered": "Entregado",
       "read": "Leído",
       "unknown": "Desconocido"
-    }
+    },
+    "readRpcWriteBlockedTitle": "El centro de anuncios necesita una corrección de lectura de Core",
+    "readRpcWriteBlockedMessage": "El RPC de resumen está marcado como de solo lectura, pero aún intenta escribir cuando está vacío. Aplica la corrección STABLE aprobada con un YES aparte. No se modificaron anuncios."
   },
   "productOfAipifyAnalytics": {
     "title": "Product of Aipify",

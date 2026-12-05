@@ -9128,7 +9128,7 @@
     "filterAll": "All",
     "search": "Search",
     "searchPlaceholder": "Search subject or customer",
-    "mineScopeNote": "My tickets KPIs count only the tickets currently listed for you — not the whole Support inbox.",
+    "mineScopeNote": "My tickets KPIs match the server-filtered Mine result set currently loaded for you — not the whole Support inbox.",
     "dirtyLeave": "You have unsaved text on this ticket. Leave without saving?",
     "saved": "Saved",
     "tabs": {
@@ -9484,7 +9484,8 @@
       "account": "Account support",
       "billing": "Billing",
       "license": "License"
-    }
+    },
+    "mineScopeTruncatedNote": "KPIs count only the assigned tickets currently loaded for My tickets (paginated). More assigned tickets may exist beyond this page — totals are not the full Mine dataset until Core Mine counts exist."
   },
   "customersHub": {
     "tabsAria": "Customers section tabs",

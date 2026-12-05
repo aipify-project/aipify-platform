@@ -9128,7 +9128,7 @@
     "filterAll": "Alla",
     "search": "Sök",
     "searchPlaceholder": "Sök i ämne eller kund",
-    "mineScopeNote": "KPI:erna för Mina ärenden räknar bara ärendena som visas för dig nu — inte hela Support-inkorgen.",
+    "mineScopeNote": "KPI:erna för Mina ärenden matchar det serverfiltrerade Mine-resultatet som är inläst för dig — inte hela Support-inkorgen.",
     "dirtyLeave": "Du har osparad text i det här ärendet. Lämna utan att spara?",
     "saved": "Sparat",
     "tabs": {
@@ -9484,7 +9484,8 @@
       "account": "Kontosupport",
       "billing": "Fakturering",
       "license": "Licens"
-    }
+    },
+    "mineScopeTruncatedNote": "KPI räknar bara de tilldelade ärenden som är inlästa för Mina ärenden (paginerat). Fler tilldelade ärenden kan finnas utanför den här sidan — totalerna är inte hela Mine-datasetet förrän Core Mine-räkningar finns."
   },
   "customersHub": {
     "tabsAria": "Flikar i Kundsektionen",

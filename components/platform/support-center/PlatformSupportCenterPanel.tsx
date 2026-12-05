@@ -2,24 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import type { LucideIcon } from "lucide-react";
-import {
-  AlertTriangle,
-  CheckCircle2,
-  CircleDashed,
-  Clock3,
-  FileText,
-  FolderOpen,
-  Globe2,
-  Inbox,
-  MessageSquare,
-  PenLine,
-  Radio,
-  Settings2,
-  UserRound,
-} from "lucide-react";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AipifyIcon, AipifyIconTile } from "@/components/ui/aipify-icon";
+import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
+import { AIPIFY_STATUS_ICONS } from "@/lib/design/icons/status-icons";
+import type { AipifyIconDefinition } from "@/lib/design/icons/types";
 import { listSupportChannelActivations } from "@/lib/platform-portal/support-center/channel-status";
 import { getSupportCenterGateState } from "@/lib/platform-portal/support-center/gates";
 import { listSupportReplyStarterTemplates } from "@/lib/platform-portal/support-center/reply-templates";
@@ -90,6 +78,9 @@ type LoadState =
       items: PlatformSupportTicketsListItem[];
       counts: SupportTicketCounts | null;
       viewerUserId: string | null;
+      /** Core pagination total for the active filter (Mine / search). */
+      listTotal: number | null;
+      mineFilterServerApplied: boolean;
     };
 
 type DetailLoad = {
@@ -139,12 +130,12 @@ function KpiCard({
   label,
   kpi,
   labels,
-  icon: Icon,
+  icon,
 }: {
   label: string;
   kpi: SupportKpiState;
   labels: SupportCenterLabels;
-  icon: LucideIcon;
+  icon: AipifyIconDefinition;
 }) {
   return (
     <article
@@ -155,9 +146,7 @@ function KpiCard({
         <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
           {label}
         </p>
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-[color:var(--aipify-companion-purple)]">
-          <Icon className="h-3.5 w-3.5" aria-hidden />
-        </span>
+        <AipifyIconTile icon={icon} size={14} variant="compact" />
       </div>
       {kpi.state === "value" ? (
         <p className="mt-2 text-2xl font-semibold text-[color:var(--aipify-text)]">
@@ -364,6 +353,9 @@ export default function PlatformSupportCenterPanel({
       const listJson = (await listRes.json()) as {
         items?: PlatformSupportTicketsListItem[];
         viewerUserId?: string | null;
+        pagination?: { total?: number; page_size?: number };
+        filters?: { mine_filter_server_applied?: boolean };
+        mineFilterApplied?: boolean;
       };
       let counts: SupportTicketCounts | null = null;
       if (countsRes.ok) {
@@ -386,12 +378,21 @@ export default function PlatformSupportCenterPanel({
           : null;
       }
       if (requestId !== requestRef.current) return;
+      const items = Array.isArray(listJson.items) ? listJson.items : [];
+      const listTotal =
+        typeof listJson.pagination?.total === "number"
+          ? listJson.pagination.total
+          : null;
       setLoad({
         kind: "ready",
-        items: Array.isArray(listJson.items) ? listJson.items : [],
+        items,
         counts,
         viewerUserId:
           typeof listJson.viewerUserId === "string" ? listJson.viewerUserId : null,
+        listTotal,
+        mineFilterServerApplied: Boolean(
+          listJson.filters?.mine_filter_server_applied ?? listJson.mineFilterApplied,
+        ),
       });
     } catch {
       if (requestId !== requestRef.current) return;
@@ -526,6 +527,12 @@ export default function PlatformSupportCenterPanel({
     debouncedSearch || statusFilter || priorityFilter || channelFilter,
   );
 
+  const listTotal = load.kind === "ready" ? load.listTotal : null;
+  const mineKpiIncomplete =
+    tab === "mine" &&
+    load.kind === "ready" &&
+    typeof listTotal === "number" &&
+    listTotal > visibleItems.length;
   const kpis = computeSupportKpis({
     status:
       load.kind === "loading"
@@ -535,6 +542,7 @@ export default function PlatformSupportCenterPanel({
           : "unavailable",
     counts: load.kind === "ready" ? load.counts : null,
     // Mine / filtered views must not show global Core counts that disagree with the list.
+    // Prefer the server-filtered Mine/search result set currently loaded; label when truncated.
     items: tab === "mine" || hasFilters ? visibleItems : readyItems,
     preferPageScope: tab === "mine" || hasFilters,
   });
@@ -821,12 +829,28 @@ export default function PlatformSupportCenterPanel({
 
   // ----- render ----------------------------------------------------------------
 
-  const tabs: { id: SupportCenterTabId; label: string; icon: LucideIcon }[] = [
-    { id: "all", label: labels.tabAll, icon: Inbox },
-    { id: "mine", label: labels.tabMine, icon: UserRound },
-    { id: "templates", label: labels.tabTemplates, icon: FileText },
-    { id: "signature", label: labels.tabSignature, icon: PenLine },
-    { id: "channels", label: labels.tabChannels, icon: Settings2 },
+  const tabs: {
+    id: SupportCenterTabId;
+    label: string;
+    icon: AipifyIconDefinition;
+  }[] = [
+    { id: "all", label: labels.tabAll, icon: AIPIFY_APP_ICONS["comm.inbox"] },
+    { id: "mine", label: labels.tabMine, icon: AIPIFY_APP_ICONS["comm.support"] },
+    {
+      id: "templates",
+      label: labels.tabTemplates,
+      icon: AIPIFY_APP_ICONS["comm.templates"],
+    },
+    {
+      id: "signature",
+      label: labels.tabSignature,
+      icon: AIPIFY_APP_ICONS["comm.signature"],
+    },
+    {
+      id: "channels",
+      label: labels.tabChannels,
+      icon: AIPIFY_APP_ICONS["action.manage"],
+    },
   ];
 
   function renderListArea() {
@@ -905,8 +929,8 @@ export default function PlatformSupportCenterPanel({
       : null;
 
     return (
-      <div className="grid gap-4 xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(260px,320px)] lg:grid-cols-[minmax(260px,300px)_minmax(0,1fr)] xl:items-start">
-        <div className="hidden max-h-[calc(100vh-12rem)] overflow-y-auto lg:block">
+      <div className="grid gap-4 xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(260px,320px)] lg:grid-cols-[minmax(260px,300px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto overscroll-contain lg:block">
           {visibleItems.length > 0 ? (
             <SupportTicketList
               items={visibleItems}
@@ -922,7 +946,7 @@ export default function PlatformSupportCenterPanel({
             </p>
           )}
         </div>
-        <div className="min-w-0 min-h-0">
+        <div className="flex min-h-0 min-w-0 max-h-[calc(100vh-12rem)] flex-col overflow-hidden">
           {selectedTicket ? (
             <SupportTicketDetail
               labels={labels}
@@ -982,7 +1006,7 @@ export default function PlatformSupportCenterPanel({
           )}
         </div>
         {opsModel ? (
-          <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto xl:block">
+          <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto overscroll-contain xl:block">
             <SupportCustomerOpsPanel
               labels={labels}
               model={opsModel}
@@ -1044,7 +1068,7 @@ export default function PlatformSupportCenterPanel({
                       : "text-[color:var(--aipify-text-secondary)] hover:bg-[color:var(--aipify-surface)] hover:text-[color:var(--aipify-text)]"
                   }`}
                 >
-                  <item.icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                  <AipifyIcon icon={item.icon} size={14} />
                   {item.label}
                 </button>
               </li>
@@ -1131,25 +1155,35 @@ export default function PlatformSupportCenterPanel({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <KpiCard label={labels.kpiNew} kpi={kpis.open} labels={labels} icon={FolderOpen} />
+            <KpiCard
+              label={labels.kpiNew}
+              kpi={kpis.open}
+              labels={labels}
+              icon={AIPIFY_APP_ICONS["comm.inbox"]}
+            />
             <KpiCard
               label={labels.kpiInProgress}
               kpi={kpis.inProgress}
               labels={labels}
-              icon={MessageSquare}
+              icon={AIPIFY_APP_ICONS["comm.messages"]}
             />
-            <KpiCard label={labels.kpiWaiting} kpi={kpis.waiting} labels={labels} icon={Clock3} />
+            <KpiCard
+              label={labels.kpiWaiting}
+              kpi={kpis.waiting}
+              labels={labels}
+              icon={AIPIFY_STATUS_ICONS["status.pending"]}
+            />
             <KpiCard
               label={labels.kpiCritical}
               kpi={kpis.critical}
               labels={labels}
-              icon={AlertTriangle}
+              icon={AIPIFY_STATUS_ICONS["status.attention"]}
             />
             <KpiCard
               label={labels.kpiResolved}
               kpi={kpis.resolved}
               labels={labels}
-              icon={CheckCircle2}
+              icon={AIPIFY_STATUS_ICONS["status.success"]}
             />
           </div>
           <p className="text-xs text-[color:var(--aipify-text-secondary)]">
@@ -1158,7 +1192,9 @@ export default function PlatformSupportCenterPanel({
           </p>
           {tab === "mine" ? (
             <p className="text-xs text-[color:var(--aipify-text-secondary)]">
-              {labels.mineScopeNote}
+              {mineKpiIncomplete
+                ? labels.mineScopeTruncatedNote
+                : labels.mineScopeNote}
             </p>
           ) : null}
 
@@ -1224,20 +1260,20 @@ export default function PlatformSupportCenterPanel({
                       : ch.status === "prepared_only"
                         ? labels.channels.preparedOnly
                         : labels.channels.notActivated;
-              const StatusIcon =
+              const statusIcon =
                 ch.status === "active" || ch.status === "incoming_live"
-                  ? CheckCircle2
+                  ? AIPIFY_STATUS_ICONS["status.active"]
                   : ch.status === "prepared_only" || ch.status === "staging_only"
-                    ? CircleDashed
-                    : Radio;
-              const ChannelIcon =
+                    ? AIPIFY_STATUS_ICONS["status.pending"]
+                    : AIPIFY_STATUS_ICONS["status.inactive"];
+              const channelIcon =
                 ch.id === "web"
-                  ? Globe2
+                  ? AIPIFY_APP_ICONS["system.cloud"]
                   : ch.id === "app"
-                    ? Inbox
+                    ? AIPIFY_APP_ICONS["comm.inbox"]
                     : ch.id === "partner" || ch.id === "merchant"
-                      ? UserRound
-                      : Settings2;
+                      ? AIPIFY_APP_ICONS["comm.support"]
+                      : AIPIFY_APP_ICONS["action.manage"];
               const copy = {
                 web: [
                   labels.channels.web,
@@ -1271,12 +1307,12 @@ export default function PlatformSupportCenterPanel({
                 <li key={ch.id} className={`rounded-xl border p-4 ${tone}`}>
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="inline-flex items-center gap-2 font-semibold">
-                      <ChannelIcon className="h-4 w-4 shrink-0" aria-hidden />
+                      <AipifyIcon icon={channelIcon} size={16} />
                       {copy[0]}
                     </h3>
                     <span className="inline-flex flex-col items-end gap-0.5 text-xs font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <StatusIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                        <AipifyIcon icon={statusIcon} size={14} />
                         {statusLabel}
                       </span>
                       {ch.runtimeHealth === "unverified" ? (

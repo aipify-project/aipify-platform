@@ -8861,7 +8861,7 @@
     "filterAll": "Alle",
     "search": "Søk",
     "searchPlaceholder": "Søk i emne eller kunde",
-    "mineScopeNote": "KPI-ene for Mine saker teller bare sakene som vises for deg nå — ikke hele Support-innboksen.",
+    "mineScopeNote": "KPI-ene for Mine saker matcher det serverfiltrerte Mine-resultatet som er lastet for deg — ikke hele Support-innboksen.",
     "dirtyLeave": "Du har ulagret tekst på denne saken. Forlate uten å lagre?",
     "saved": "Lagret",
     "tabs": {
@@ -9217,7 +9217,8 @@
       "account": "Kontostøtte",
       "billing": "Fakturering",
       "license": "Lisens"
-    }
+    },
+    "mineScopeTruncatedNote": "KPI teller bare de tildelte sakene som er lastet for Mine saker (paginert). Flere tildelte saker kan finnes utenfor denne siden — totalene er ikke hele Mine-datasettet før Core Mine-tellinger finnes."
   },
   "customersHub": {
     "tabsAria": "Faner i Kunder-seksjonen",
