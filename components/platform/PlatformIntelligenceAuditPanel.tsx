@@ -188,6 +188,7 @@ export default function PlatformIntelligenceAuditPanel({
               title: entry.pattern_title,
               environment: entry.environment,
               recordedAt: entry.created_at,
+              reviewer: entry.reviewer_email,
             });
             return (
             <article

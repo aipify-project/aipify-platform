@@ -101,9 +101,10 @@ export default function PlatformBrainDashboardPanel({
   }
 
   const metrics = dashboard.metrics;
+  // Aggregates mix live RPC counts with Phase-12 seed patterns; env alone is not evidence.
   const metricsProvenance = classifyIntelligenceProvenance({
     recordedAt: metrics?.recorded_at ?? null,
-    environment: "internal",
+    operationalEvidence: false,
   });
 
   return (

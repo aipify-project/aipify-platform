@@ -90,6 +90,7 @@ export default function PlatformGlobalPatternsPanel({
               title: pattern.pattern_title,
               environment: pattern.source_environment,
               recordedAt: pattern.approved_at,
+              approvedBy: pattern.approved_by,
             });
             return (
               <article

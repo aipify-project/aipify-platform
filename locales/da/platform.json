@@ -3344,6 +3344,17 @@
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
         }
+      },
+      "enforcement": {
+        "title": "Hvad Core faktisk håndhæver",
+        "summary": "Denne side forklarer politik. Live-håndhævelse ligger i Core-RPC’er — ikke i denne indstillingsoverflade.",
+        "items": {
+          "adminGate": "Intelligence-RPC’er kræver platformadmin-autorisation.",
+          "reviewGate": "Mønsterpromovering kræver en eksplicit menneskelig gennemgang og revisionsrække.",
+          "envScope": "Mønstre er afgrænset efter miljøtype (intern, pilot, kunde, global).",
+          "noAutoPromote": "Der er ingen automatisk promote-til-global-sti fra denne indstillingsside."
+        },
+        "gapNote": "Samtykke-kontakter og læringskontakter pr. tenant kan ikke redigeres her. Manglende runtime-gate kræver separat protected SQL/godkendelsespakke — ikke påstået konfigureret fra denne side."
       }
     },
     "auditLog": {

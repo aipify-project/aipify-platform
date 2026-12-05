@@ -6833,6 +6833,17 @@
           "supportCategories": "Kategorii wsparcia",
           "installationEvents": "Zdarzeń instalacyjnych"
         }
+      },
+      "enforcement": {
+        "title": "Co Core faktycznie egzekwuje",
+        "summary": "Ta strona wyjaśnia politykę. Egzekwowanie na żywo jest w RPC Core — nie w tym panelu ustawień.",
+        "items": {
+          "adminGate": "RPC Intelligence wymagają autoryzacji administratora platformy.",
+          "reviewGate": "Promocja wzorca wymaga jawnej ludzkiej przeglądu i wiersza audytu.",
+          "envScope": "Wzorce są ograniczone typem środowiska (internal, pilot, customer, global).",
+          "noAutoPromote": "Nie ma automatycznej ścieżki promote-to-global z tej strony ustawień."
+        },
+        "gapNote": "Przełączniki zgody i uczenia per tenant nie są tu edytowalne. Brakujący gate runtime wymaga osobnego protected SQL/paczki zatwierdzenia — nie jest twierdzony jako skonfigurowany z tej strony."
       }
     },
     "auditLog": {

@@ -62,6 +62,17 @@ export default async function IntelligenceSettingsPage() {
           title: t("platform.intelligence.settings.publicTrust.title"),
           description: t("platform.intelligence.settings.publicTrust.description"),
         },
+        enforcement: {
+          title: t("platform.intelligence.settings.enforcement.title"),
+          summary: t("platform.intelligence.settings.enforcement.summary"),
+          items: [
+            t("platform.intelligence.settings.enforcement.items.adminGate"),
+            t("platform.intelligence.settings.enforcement.items.reviewGate"),
+            t("platform.intelligence.settings.enforcement.items.envScope"),
+            t("platform.intelligence.settings.enforcement.items.noAutoPromote"),
+          ],
+          gapNote: t("platform.intelligence.settings.enforcement.gapNote"),
+        },
       }}
     />
   );

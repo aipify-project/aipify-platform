@@ -6833,6 +6833,17 @@
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
         }
+      },
+      "enforcement": {
+        "title": "Vad Core faktiskt verkställer",
+        "summary": "Den här sidan förklarar policy. Live-verkställande finns i Core-RPC:er — inte i den här inställningsytan.",
+        "items": {
+          "adminGate": "Intelligence-RPC:er kräver plattformsadmin-auktorisering.",
+          "reviewGate": "Mönsterpromotion kräver en uttrycklig mänsklig granskning och revisionsrad.",
+          "envScope": "Mönster begränsas av miljötyp (intern, pilot, kund, global).",
+          "noAutoPromote": "Det finns ingen automatisk promote-till-global-väg från den här inställningssidan."
+        },
+        "gapNote": "Samtyckesreglage och lärande per tenant kan inte redigeras här. Saknad runtime-gate kräver separat protected SQL/godkännandepaket — hävdas inte som konfigurerad från den här sidan."
       }
     },
     "auditLog": {

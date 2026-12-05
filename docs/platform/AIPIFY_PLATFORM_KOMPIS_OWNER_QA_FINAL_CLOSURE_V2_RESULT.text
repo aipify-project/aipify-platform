@@ -1,120 +1,152 @@
 AIPIFY_PLATFORM_KOMPIS_OWNER_QA_FINAL_CLOSURE_V2_RESULT
-Continuation: AIPIFY_PLATFORM_KOMPIS_OWNER_QA_CLOSURE_V2_CONTINUATION-Agent5.text
+Verification: AIPIFY_PLATFORM_KOMPIS_OWNER_QA_V2_FINAL_VERIFICATION-Agent5.text
 Date: 2026-12-05
 Agent: 5
-Authority: Owner QA Final Closure V2 + Continuation
 
 OVERALL_COMPLETE=false
-Reason: Code/provenance/load-path honesty shipped on branch; authenticated five-shell visual QA, Staging MP4 E2E, and LIVE merge remain owner/auth gated (NOT_RUN / BLOCKED). gh PR create/merge Forbidden — owner uses compare URL.
+Remaining gate: owner/auth visual + Staging E2E credentials; PR #807 merge blocked while both Vercel commit statuses are pending (checked once). No redesign loops.
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
 
-FUNCTIONAL_COMPLETE=partial (P0–P4 UI/load/provenance code complete; auth browser E2E NOT_RUN)
-CORE_INTEGRATION_COMPLETE=true (read-only RPCs/routes reused; no new SQL; no reapply)
-DESIGN_COMPLETE=partial (code aligned to Global Design Standard; owner visual separate)
+FUNCTIONAL_COMPLETE=partial
+CORE_INTEGRATION_COMPLETE=true (read-only RPC contracts mapped; no new SQL; no reapply)
+DESIGN_COMPLETE=partial (code aligned; VISUAL owner approval separate)
 LAYOUT_COMPLETE=partial
-I18N_COMPLETE=true (en/no/sv/da/pl/uk keys for provenance + Decision errors + Self-Healing status)
+I18N_COMPLETE=true (active register en/no/sv/da/pl/uk + extended es for new keys)
 VISUAL_QA_COMPLETE=false
 OWNER_REQUIREMENTS_COMPLETE=false
-PRODUCTION_SQL_COMPLETE=true (unchanged; not reapplied)
+PRODUCTION_SQL_COMPLETE=true (unchanged)
 PRODUCTION_STORAGE_COMPLETE=true (unchanged)
-#796 MERGED=true ac9fb4b01 on origin/main
-DEPLOY_LIVE=pending owner merge of this tip after green gates
 
 ════════════════════════════════════════════════════════════════════════
-TIP / BASE (verified)
+RELEASE STATUS (single check)
 ════════════════════════════════════════════════════════════════════════
 
+Repo: aipify-project/aipify-platform
 Branch: agent/kompis-knowledge-video-sql-v2-security
-Continuation tip SHA: c2697aad895d75657493bab92f15039a75744311
-Functional tip (provenance/load): 1f694cf3f6f420df300e9540d4a3eb0c7f3b06b9
-Prior tip: 6f01deba0eac81d93641d5a71e679158db4f9d40
-PR: https://github.com/aipify-project/aipify-platform/pull/807 (open; agent merge blocked by approval gate — owner merge when gates green; #796 already MERGED)
+PR: https://github.com/aipify-project/aipify-platform/pull/807 — OPEN
+Verified head at check: da4caf78af05a34356b8f2442553c1e21ecace93 (pre-verification tip)
+#796: MERGED (do not resend)
+
+Vercel statuses at single check (same SHA):
+- Vercel – aipify-platform-iz5z: pending (deploying)
+- Vercel – aipify-platform: pending (deploying)
+Other: Vercel Preview Comments = success
+
+Merge/LIVE: NOT performed — mandatory Vercel gates not green. Agent merge previously blocked by approval gate. Owner: when both Vercel contexts SUCCESS and required CI green, squash-merge #807 and verify Production READY ancestry includes merge SHA. No duplicate PR. No bypass.
+
 Compare: https://github.com/aipify-project/aipify-platform/compare/main...agent/kompis-knowledge-video-sql-v2-security?expand=1
-No duplicate re-push of already-shipped overlay/video UI; this tip adds Continuation deepening only.
 
 ════════════════════════════════════════════════════════════════════════
-P0 – Shared Kompis overlay
+PROVENANCE (targeted Core honesty)
 ════════════════════════════════════════════════════════════════════════
 
-Sources: PlatformKompisAssistantShell; lib/design/overlay-layer.ts (prior tip)
-Status: PASS code — portal + z-70/z-60 + sticky composer preserved
-NOT_RUN: authenticated Platform / Support / APP / Growth Partners / merchant shells; desktop/mobile stacking; focus/keyboard; conversation retention
-Frozen commercial Web/Bedrift + Website Kompis public chain: untouched
+Helper: lib/platform/intelligence-provenance.ts (+ unit tests)
+Rule change: environment labels (production/global/staging/internal) NEVER imply verified_operational.
+verified_operational only when caller sets operationalEvidence=true with documented live evidence.
+Otherwise: fixture_or_seed (title/approved_by/system-seed/known Phase-12 titles) | historical (>120d) | unknown.
+
+Known seed evidence (migration 20260610310000, not deleted):
+- Titles: Support tickets peak…; Webhook failures…; Customers completing onboarding…; Billing confusion…
+- Confidence/detections: 89/18, 95/31, 87/24, 76/14 (owner-noted 87/76/95 and 18/24/31 align to seed INSERT)
+- global_patterns.approved_by = 'system-seed' for seed promote path
+- June-dated audit/metrics rows → historical when age >120d and no seed cue; seed titles → fixture_or_seed even if last_detected is recent (seed used now()-N intervals)
+
+Brain awaiting 0 vs Global Patterns 2 — exact scopes (not assumed identical Core-state):
+- Brain KPI patterns_awaiting_review: count intelligence_patterns where approval_status='pending' (refresh_brain_metrics)
+- Brain presence pending_reviews (phase14): pending + pending_review
+- Learning Queue list: pending + more_data
+- Global Patterns list: global_patterns where active=true (includes system-seed rows)
+Different tables/filters explain awaiting 0 with global count >0 after seed approve + any later reviews.
+
+Brain KPI aggregates: refresh_brain_metrics counts live tables but confidence avg includes seed patterns → UI marks metrics provenance unknown (not verified).
+Recommendations from get_intelligence_brain_dashboard read active global_patterns (seed titles classify fixture_or_seed).
+
+Self-Healing: live strip only when attempts>0 AND active state; otherwise stalePresence with state/action/ETA/approval from same RPC (ETA shown only as Core-provided eta_seconds, labeled; not invented). Strategy operationalEvidence only if liveIsActive + last_executed + success_count>0.
+
+Audit: filters (date/risk/status) + provenance; Dec5 filter vs June rows is client date boundary → ISO since/until; timezone = browser local date input → UTC ISO (document for operators). No deletion/hiding of audit.
 
 ════════════════════════════════════════════════════════════════════════
-P1 – Knowledge Evolution
+INTELLIGENCE SETTINGS (enforcement map)
 ════════════════════════════════════════════════════════════════════════
 
-Sources: KnowledgeEvolutionCenterPanel (AbortController timeout + error/retry already present)
-Status: PASS code layout/register chips/KPI wells (prior); load path has timeout/error honesty
-NOT_RUN: Staging knowledge read/write/review with auth; live 24h provider freshness (no paid provider called)
-Empty/unavailable/error: skill via existing errorTitle/timedOut — no auto publish
+UI: PlatformIntelligenceSettingsPanel — policy copy + new enforcement honesty banner.
+This page is informational for levels/privacy — NOT a live consent/settings controller.
+
+Core enforcement that exists today:
+- get_* / review_* intelligence RPCs: is_platform_admin() gate
+- review_intelligence_pattern: explicit human action → intelligence_reviews audit; approve inserts global_patterns; no auto-promote from Settings UI
+- environment_type check constraint: internal|pilot|customer|enterprise|global
+- Learning modes elsewhere (customer learning center) separate from this static page
+
+Gap (no false COMPLETE): Settings UI does not toggle consent/anonymization/runtime policy. Closing that gap needs separate protected SQL/runtime YES pack if product requires editable gates. Commercial Kompis Web/Bedrift + Website Kompis public chain: untouched.
 
 ════════════════════════════════════════════════════════════════════════
-P2 – Video library
+P0–P2 (verify / no redesign)
 ════════════════════════════════════════════════════════════════════════
 
-Sources: KompisKnowledgeVideoAdminPanel, KompisKnowledgeVideoCard
-Change this tip: audience filter + status/search; 16:9 aspect-video thumbnail; duration already shown via formatDuration
-SYNTH_KV excluded from ordinary KPI (prior); no Prod fixture create/delete; no public YouTube publish
-NOT_RUN / BLOCKED: Staging MP4 upload/playback/recommendation/publish/archive + signed TTL + APP/Growth allow + merchant/cross-tenant deny — requires Staging auth / exact YES for protected writes
+P0 overlay code: PASS prior tip (portal + AipifyOverlayClasses). Five-shell auth visual: NOT_RUN — needs platform admin + Support + APP + Growth Partners + merchant sessions (desktop/mobile). Do not reset passwords/secrets.
+P1 Knowledge Evolution: load timeout/error code PASS; Staging read/write/review + 24h provider freshness: NOT_RUN (no paid API called).
+P2 Video: audience filter + 16:9 + library-first PASS code; Staging MP4 lifecycle: BLOCKED pending auth.
+
+Staging testplan (auedugihkduoaikfusqe only — never Prod qbcqoixhrvhnuwphefvw):
+1. Auth as platform admin on Staging APP host.
+2. Upload synthetic MP4 under draft; expect signed preview TTL ≤120s; no Prod fixture create.
+3. Preview playback; publish_internal; recommend to APP role; archive.
+4. Negative: merchant session deny; cross-tenant deny; Growth Partners only own scope.
+5. Cleanup: archive synthetic only — no physical delete without exact YES.
+6. If SQL required: stop; commit candidate + SHA256 + RESULT + YES PACK + rollback links before owner YES.
+Protected writes: NOT executed this run.
 
 ════════════════════════════════════════════════════════════════════════
-P3 – Brain / Learning / Global Patterns / Decision
+P3/P4 Decision / Self-Healing / Audit
 ════════════════════════════════════════════════════════════════════════
 
-Provenance helper: lib/platform/intelligence-provenance.ts
-Kinds: verified_operational | historical (>120d) | fixture_or_seed (title/env cues) | unknown
-Does not mutate/delete Core data.
+Decision Center: AbortController 20s + 401/timeout/failed + retry + i18n — code PASS.
+Successful authenticated response: NOT_RUN (no auth session in agent).
+Loader alone is not claimed as functional proof.
 
-Brain Dashboard: AipifyLoader; failed empty honesty; recorded_at + provenance on metrics/recommendations
-Learning Queue: AipifyLoader; provenance chip per pattern
-Global Patterns: AipifyLoader; provenance chip; approved_by uses localized none (not dash)
-Intelligence Settings: static policy surface — no fake metrics; four levels remain copy from Core i18n (tenant isolation/consent documented in panel; no auto-promote)
-Decision Center: AbortController 20s; 401/timeout/failed + retry + i18n error keys; AipifyLoader only while request in flight — not a fake success
-
-Data honesty note (no deletion): June / seed-like / high-confidence / benefit % rows classify as historical or fixture_or_seed when timestamps/titles match; Brain awaiting 0 vs Global Patterns count difference is Core-state, not UI invention — operators see provenance labels.
-
-NOT_RUN: authenticated browser proof of live RPC payloads and scoped review actions
-
-════════════════════════════════════════════════════════════════════════
-P4 – Self-Healing / Audit Log
-════════════════════════════════════════════════════════════════════════
-
-Self-Healing: live strip only when attempts>0 AND state active/running/healing; otherwise stalePresence panel shows state/action/ETA/approval (not silent hide); strategy authorization labels planned/active/verified/unknown + locked; last_executed never uses dash; AipifyLoader; no execute/webhook/retry/secrets
-Audit Log: date/risk/status filters preserved; scroll-bounded list; provenance chip per entry; AipifyLoader
-NOT_RUN: Staging safe mocks; Dec5-vs-June filter proof with auth
+Learning review: review_intelligence_pattern scoped + audited; UI actions only; no auto-promote.
+Auth browser checklist (owner):
+- Decision: load success; force timeout (throttle); signed-out 401; retry
+- Self-Healing: attempts 0 → stale panel; attempts>0 active → strip; ETA only if Core sends eta_seconds
+- Audit: set dateFrom=2026-12-05 → expect June rows excluded; clear filter → historical rows visible with provenance
+- Learning Queue: approve/keep/reject writes review + audit; Global Patterns unchanged until approve_global
 
 ════════════════════════════════════════════════════════════════════════
 DESIGN / I18N
 ════════════════════════════════════════════════════════════════════════
 
-Reused AIPIFY_ICONS, AipifyOverlayClasses, AipifyLoader, PlatformLayoutClasses, purple wells, green selection patterns
-Locales: en no sv da pl uk — intelligenceProvenance.*; decisionCenter error*; selfHealing.strategies.status*; selfHealing.stalePresence
-No new icon family; no repo-wide redesign; Agent 3 Communication / Agent 2 APP commercial UI untouched
+Active locales: CORE en/no/sv/da/pl/uk + EXTENDED es.
+New keys added to all active locales including es (provenance, Decision errors, Self-Healing status, Settings enforcement).
+Kompis/Buddy mapping preserved. No repo-wide redesign.
+DESIGN/LAYOUT/I18N code aligned ≠ visual owner approved.
 
 ════════════════════════════════════════════════════════════════════════
-QA / RELEASE
+OWNER QA URLS + PER-PAGE CHECKLIST (after LIVE)
 ════════════════════════════════════════════════════════════════════════
 
-Focused tsc: no errors on changed intelligence/video/decision surfaces (npx tsc --noEmit exit 0)
-Auth browser visual: NOT_RUN (credentials/session not available in agent)
-Staging MP4 E2E: BLOCKED pending auth / exact YES
-gh PR create/merge: Forbidden — push branch; owner opens compare/PR
-No new SQL · no secrets · no paid API · no public publish · no Website Kompis chain edits
+1. /platform/intelligence — Brain metrics show provenance unknown/fixture (not false verified); recommendations seed titles fixture
+2. /platform/intelligence/learning-queue — seed pending titles fixture; review buttons only for admin
+3. /platform/intelligence/global-patterns — system-seed approved_by → fixture; count may be 2 while awaiting 0
+4. /platform/intelligence/settings — enforcement banner visible; levels remain informational
+5. /platform/intelligence/self-healing — stale vs active; no execute buttons
+6. /platform/intelligence/audit-log — Dec5 filter excludes June; provenance chips
+7. Decision Center — real data or explicit error/retry (not hung loader)
+8. Knowledge Evolution — KPI/chips; no auto publish
+9. Kompis video admin — library KPI; audience/status filters; 16:9 thumbs
+10. Kompis overlay — five shells open/close/scroll/sticky composer (auth)
 
-Owner visual QA URLs:
-- https://app.aipify.ai/platform/knowledge/evolution-center
-- Platform/APP Kompis overlay open/close/scroll/sticky composer (five shells)
-- Videos tab: library KPI + audience/status filters + 16:9 thumbs
-- /platform/intelligence (Brain provenance)
-- /platform/intelligence/learning-queue
-- /platform/intelligence/global-patterns
-- Decision Center load / timeout / retry
-- /platform/intelligence/self-healing (stale vs active)
-- /platform/intelligence/audit-log (date filter + provenance)
+════════════════════════════════════════════════════════════════════════
+QA EVIDENCE
+════════════════════════════════════════════════════════════════════════
+
+Focused: node --test lib/platform/intelligence-provenance.test.ts
+Auth visual / Staging E2E: NOT_RUN / BLOCKED — session credentials not available; no password/secret reset attempts.
+
+Immutable RESULT path: docs/platform/AIPIFY_PLATFORM_KOMPIS_OWNER_QA_FINAL_CLOSURE_V2_RESULT.text
+Full pushed HEAD: reported in final agent message after push (not self-referential inside same commit).
 
 STOP.

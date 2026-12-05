@@ -199,6 +199,11 @@ export default function PlatformSelfHealingPanel({
               const provenance = classifyIntelligenceProvenance({
                 title: strategy.title,
                 recordedAt: strategy.last_executed_at,
+                // Execution history alone is not enough; live active run from same RPC is.
+                operationalEvidence:
+                  liveIsActive &&
+                  Boolean(strategy.last_executed_at) &&
+                  strategy.success_count > 0,
               });
               return (
                 <li
