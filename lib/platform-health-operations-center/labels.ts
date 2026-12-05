@@ -27,6 +27,12 @@ export function buildPlatformHealthOperationsLabels(
     principle: t(`${p}.principle`),
     emptyState: t(`${p}.emptyState`),
     unknownVerified: t(`${p}.unknownVerified`),
+    notMeasured: t(`${p}.notMeasured`),
+    noVerifiedDeployment: t(`${p}.noVerifiedDeployment`),
+    orgScopeNote: t(`${p}.orgScopeNote`),
+    subscriptionScopeNote: t(`${p}.subscriptionScopeNote`),
+    monitoringEmptyTitle: t(`${p}.monitoringEmptyTitle`),
+    monitoringEmptyBody: t(`${p}.monitoringEmptyBody`),
     sections: {
       services: t(`${p}.sections.services`),
       executiveSummary: t(`${p}.sections.executiveSummary`),

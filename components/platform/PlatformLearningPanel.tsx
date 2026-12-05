@@ -5,6 +5,7 @@ import {
   parsePlatformLearningOverview,
   type PlatformLearningOverview,
 } from "@/lib/platform/self-learning";
+import { classifyIntelligenceProvenance } from "@/lib/platform/intelligence-provenance";
 
 type PlatformLearningPanelProps = {
   labels: {
@@ -22,6 +23,7 @@ type PlatformLearningPanelProps = {
       title: string;
       empty: string;
       approved: string;
+      detections?: string;
     };
     environments: {
       title: string;
@@ -79,7 +81,23 @@ export default function PlatformLearningPanel({ labels }: PlatformLearningPanelP
     return <p className="text-sm text-gray-500">{labels.loading}</p>;
   }
 
-  const approvedPatterns = overview.patterns.filter((p) => p.approved_for_global_use);
+  const approvedPatterns = overview.patterns.filter((p) => {
+    if (!p.approved_for_global_use) return false;
+    const provenance = classifyIntelligenceProvenance({
+      title: p.pattern_name,
+      environment: p.source_environment,
+      firstDetected: p.created_at,
+      lastDetected: p.updated_at,
+    });
+    return provenance.kind !== "fixture_or_seed";
+  });
+  const operationalPatternCount = overview.patterns.filter((p) => {
+    const provenance = classifyIntelligenceProvenance({
+      title: p.pattern_name,
+      environment: p.source_environment,
+    });
+    return provenance.kind !== "fixture_or_seed";
+  }).length;
 
   return (
     <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -87,10 +105,10 @@ export default function PlatformLearningPanel({ labels }: PlatformLearningPanelP
       <p className="mt-1 text-sm text-gray-600">{labels.subtitle}</p>
 
       <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <MetricCard label={labels.totals.patterns} value={String(overview.totals.patterns)} />
+        <MetricCard label={labels.totals.patterns} value={String(operationalPatternCount)} />
         <MetricCard
           label={labels.totals.approvedPatterns}
-          value={String(overview.totals.approved_patterns)}
+          value={String(approvedPatterns.length)}
         />
         <MetricCard
           label={labels.totals.learningEvents}
@@ -117,7 +135,10 @@ export default function PlatformLearningPanel({ labels }: PlatformLearningPanelP
               >
                 <span className="font-medium text-gray-900">{pattern.pattern_name}</span>
                 <span className="mt-1 block text-xs text-violet-600">
-                  {labels.patterns.approved} · {pattern.detection_count} detections
+                  {labels.patterns.approved}
+                  {labels.patterns.detections
+                    ? ` · ${labels.patterns.detections.replace("{count}", String(pattern.detection_count))}`
+                    : null}
                 </span>
               </li>
             ))}

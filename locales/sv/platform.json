@@ -552,7 +552,7 @@
       "viewBrain": "Open Brain Dashboard",
       "loading": "Loading brain metrics...",
       "approvedPatterns": "Approved patterns",
-      "awaitingReview": "Awaiting review",
+      "awaitingReview": "Mönster som väntar på granskning",
       "healingSuccessRate": "Self-healing success",
       "learningConfidence": "Learning confidence",
       "automationCoverage": "Automation coverage",
@@ -582,7 +582,8 @@
       "patterns": {
         "title": "Approved patterns",
         "empty": "No approved patterns yet.",
-        "approved": "Approved for global use"
+        "approved": "Approved for global use",
+        "detections": "{count} detektioner"
       },
       "environments": {
         "title": "Learning by environment",
@@ -601,7 +602,16 @@
     "linkPlatformHealth": "Plattformsstatus",
     "linkAuditLogs": "Händelselogg",
     "linkInstallations": "Installationer",
-    "linkSupport": "Support"
+    "linkSupport": "Support",
+    "observedAtLabel": "Senast kontrollerad: {time}",
+    "healthUnknownLabel": "Okänd",
+    "healthReasons": {
+      "stale_service_observations": "Vissa tjänsteobservationer är äldre än färskhetsfönstret.",
+      "no_service_observations": "Inga tjänsteobservationer är tillgängliga ännu.",
+      "services_unobserved": "Tjänster är registrerade men ännu inte observerade. Status förblir okänd.",
+      "health_center_rpc_missing": "Plattformshälsa i Core är inte tillgänglig för den här sessionen.",
+      "health_center_parse_failed": "Plattformshälsodata kunde inte tolkas."
+    }
   },
   "customerType": {
     "company": "Company",
@@ -6275,7 +6285,7 @@
     "loading": "Laddar plattformshälsa-dashboard…",
     "back": "Tillbaka till plattform",
     "principle": "Aipify Group AS använder detta center för att observera plattformshälsa, hantera incidenter och granska driftsättningar med full revisionsspårning.",
-    "emptyState": "Inga öppna incidenter. Plattformshälsedata visas här när tillgänglig.",
+    "emptyState": "Incident- och varningsövervakning har inga registrerade händelser ännu. Tjänstestatus förblir okänd tills observationer kommer.",
     "sections": {
       "services": "Systemhälsaöversikt",
       "executiveSummary": "Ledningssammanfattning",
@@ -6374,7 +6384,13 @@
     "loadErrorTitle": "Kunde inte ladda plattformsstatus",
     "loadErrorMessage": "Hälsosignaler kunde inte verifieras. Försök igen eller kontrollera Platform Admin-åtkomst.",
     "retry": "Försök igen",
-    "unknownVerified": "Status: okänd / kan inte verifieras förrän en hälsosignal bekräftas."
+    "unknownVerified": "Status: okänd / kan inte verifieras förrän en hälsosignal bekräftas.",
+    "notMeasured": "Ej uppmätt",
+    "noVerifiedDeployment": "Ingen verifierad distributionsinformation är tillgänglig. Status förblir okänd.",
+    "orgScopeNote": "Organisationer räknas från Core-kundföretag (icke-plattform). Interna, staging-, pilot- och kommersiella hyresgäster kan ingå när de finns.",
+    "subscriptionScopeNote": "Prenumerationer räknas från Core-rader med aktiv eller provstatus.",
+    "monitoringEmptyTitle": "Inga registrerade incidenter eller varningar",
+    "monitoringEmptyBody": "Incident- och varningstabellerna är tomma. Detta är inte bevis för att tjänster är friska — det betyder att inga övervakningshändelser har registrerats ännu."
   },
   "system": {
     "title": "System status",

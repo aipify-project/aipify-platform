@@ -15,6 +15,7 @@ export default async function PlatformHealthOperationsCenterPage() {
     <PlatformDriftHubShell hub={DRIFT_OPERATIONS_HUB_ID}>
           <PlatformHealthOperationsCenterPanel
             backHref="/platform"
+            locale={locale}
             labels={buildPlatformHealthOperationsLabels(t)}
           />
     </PlatformDriftHubShell>

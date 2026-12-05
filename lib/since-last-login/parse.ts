@@ -48,12 +48,30 @@ function parseScope(value: unknown): SinceLastLoginScope {
   return "platform_executive";
 }
 
+/**
+ * Lifetime usage_statistics / seed phrasing must not appear as operational since-login facts.
+ * Filter in the parse layer (projection only — Core rows are not deleted).
+ */
+const FIXTURE_SUMMARY_PATTERNS: RegExp[] = [
+  /\bsupport requests?\s+resolved\b/i,
+  /\brevenue increased by\b/i,
+  /\bapproval awaiting review\b/i,
+  /\brecommendations?\s+awaiting review\b/i,
+  /\bautomations?\s+completed\b/i,
+  /\bworkflow rollback\b/i,
+];
+
+export function isFixtureProneSinceLastLoginSummary(summary: string): boolean {
+  return FIXTURE_SUMMARY_PATTERNS.some((re) => re.test(summary));
+}
+
 function parseEvent(item: unknown): SinceLastLoginEvent | null {
   if (!item || typeof item !== "object") return null;
   const row = item as Record<string, unknown>;
   const id = typeof row.id === "string" ? row.id : null;
   const summary = typeof row.summary_text === "string" ? row.summary_text : null;
   if (!id || !summary) return null;
+  if (isFixtureProneSinceLastLoginSummary(summary)) return null;
 
   return {
     id,

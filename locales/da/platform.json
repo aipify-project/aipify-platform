@@ -397,7 +397,7 @@
       "viewBrain": "Open Brain Dashboard",
       "loading": "Loading brain metrics...",
       "approvedPatterns": "Approved patterns",
-      "awaitingReview": "Awaiting review",
+      "awaitingReview": "Mønstre der afventer gennemgang",
       "healingSuccessRate": "Self-healing success",
       "learningConfidence": "Learning confidence",
       "automationCoverage": "Automation coverage",
@@ -422,7 +422,21 @@
     "linkPlatformHealth": "Platformstatus",
     "linkAuditLogs": "Hændelseslog",
     "linkInstallations": "Installationer",
-    "linkSupport": "Support"
+    "linkSupport": "Support",
+    "observedAtLabel": "Sidst kontrolleret: {time}",
+    "healthUnknownLabel": "Ukendt",
+    "healthReasons": {
+      "stale_service_observations": "Nogle tjenesteobservationer er ældre end friskhedsvinduet.",
+      "no_service_observations": "Ingen tjenesteobservationer er tilgængelige endnu.",
+      "services_unobserved": "Tjenester er registreret, men endnu ikke observeret. Status forbliver ukendt.",
+      "health_center_rpc_missing": "Platformhelse i Core er ikke tilgængelig for denne session.",
+      "health_center_parse_failed": "Platformhelsedata kunne ikke fortolkes."
+    },
+    "learning": {
+      "patterns": {
+        "detections": "{count} detektioner"
+      }
+    }
   },
   "customerType": {
     "company": "Company",
@@ -2967,7 +2981,7 @@
     "loading": "Indlæser platformsundhed-dashboard…",
     "back": "Tilbage til platform",
     "principle": "Aipify Group AS bruger dette center til at observere platformsundhed, håndtere hændelser og gennemgå udrulninger med fuld revisionssporing.",
-    "emptyState": "Ingen åbne hændelser. Platformsundhedsdata vises her, når tilgængelig.",
+    "emptyState": "Hændelses- og advarselsovervågning har ingen registrerede hændelser endnu. Tjenestestatus forbliver ukendt, indtil observationer kommer.",
     "sections": {
       "services": "Systemhelbredsoversigt",
       "executiveSummary": "Ledelsesresume",
@@ -3066,7 +3080,13 @@
     "loadErrorTitle": "Kunne ikke indlæse platformstatus",
     "loadErrorMessage": "Helbredssignaler kunne ikke verificeres. Prøv igen eller kontrollér Platform Admin-adgang.",
     "retry": "Prøv igen",
-    "unknownVerified": "Status: ukendt / kan ikke verificeres, før et helbredssignal er bekræftet."
+    "unknownVerified": "Status: ukendt / kan ikke verificeres, før et helbredssignal er bekræftet.",
+    "notMeasured": "Ikke målt",
+    "noVerifiedDeployment": "Ingen verificeret udrulningsinformation er tilgængelig. Status forbliver ukendt.",
+    "orgScopeNote": "Organisationer tælles fra Core-kundeselskaber (ikke platform). Interne, staging-, pilot- og kommercielle lejere kan indgå, når de findes.",
+    "subscriptionScopeNote": "Abonnementer tælles fra Core-rækker med aktiv eller prøvestatus.",
+    "monitoringEmptyTitle": "Ingen registrerede hændelser eller advarsler",
+    "monitoringEmptyBody": "Hændelses- og advarselstabellerne er tomme. Dette er ikke bevis for, at tjenester er sunde — det betyder, at ingen overvågningshændelser er registreret endnu."
   },
   "system": {
     "title": "System status",
