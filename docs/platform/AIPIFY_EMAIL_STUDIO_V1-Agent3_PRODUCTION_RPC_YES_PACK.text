@@ -1,0 +1,54 @@
+AIPIFY EMAIL STUDIO V1 — PRODUCTION CORE RPC YES PACK
+Status: READY_FOR_OWNER_YES (not applied)
+Date: 2026-12-05
+Prerequisite: Staging Core RPC YES applied and Staging E2E PASS (this session).
+
+======================================================================
+1. AUTHORIZATION REQUESTED
+======================================================================
+Apply Email Studio Core read RPCs to Production only:
+  get_email_studio_working_version
+  list_email_studio_version_history
+
+Does NOT authorize:
+  ACTUAL_EMAIL_SEND · TEST_SEND · TRANSPORT · DNS · PROVIDER_WRITES
+  PRODUCTION_FIXTURES · LANGUAGE_CENTER · write RPCs beyond existing APP service-role path
+
+======================================================================
+2. CANDIDATE (immutable)
+======================================================================
+Candidate:
+  supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql
+  SHA256: f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+Rollback:
+  supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.rollback.sql
+  SHA256: fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896
+
+Artifact commit (merge #833 / content verified):
+  de7608a65755c9d7408d5fa06f539416a15681d9
+
+Target:
+  qbcqoixhrvhnuwphefvw
+
+Requires Production persistence table already present
+  (YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION applied this session — PASS)
+
+======================================================================
+3. TOKEN
+======================================================================
+YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+======================================================================
+4. PREFLIGHT / POSTFLIGHT
+======================================================================
+Preflight:
+- SHA256 match
+- artifact blob match
+- to_regclass('public.email_studio_template_versions') is not null
+Postflight:
+- both procedures registered
+- anon execute = false
+- authenticated + service_role execute = true
+
+END OF PRODUCTION RPC YES PACK.

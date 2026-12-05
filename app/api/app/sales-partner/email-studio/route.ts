@@ -10,12 +10,14 @@ import { createClient } from "@/lib/supabase/server";
 import type { EmailStudioDraft } from "@/lib/email-studio/types";
 import {
   activateEmailStudioDraft,
-  getEmailStudioWorkingVersion,
-  listEmailStudioVersionHistory,
   restoreEmailStudioOriginal,
   saveEmailStudioDraft,
   storedVersionToDraft,
 } from "@/lib/email-studio/persistence";
+import {
+  readEmailStudioVersionHistory,
+  readEmailStudioWorkingVersion,
+} from "@/lib/email-studio/core-rpc-read";
 
 export const dynamic = "force-dynamic";
 
@@ -79,7 +81,8 @@ export async function GET(request: Request) {
     }
 
     if (history) {
-      const listed = await listEmailStudioVersionHistory({
+      const listed = await readEmailStudioVersionHistory({
+        supabase: access.supabase,
         organizationId: access.organizationId,
         templateKey,
         locale,
@@ -100,7 +103,8 @@ export async function GET(request: Request) {
       });
     }
 
-    const working = await getEmailStudioWorkingVersion({
+    const working = await readEmailStudioWorkingVersion({
+      supabase: access.supabase,
       organizationId: access.organizationId,
       templateKey,
       locale,
@@ -113,6 +117,7 @@ export async function GET(request: Request) {
       found: Boolean(working.value),
       draft: working.value ? storedVersionToDraft(working.value) : null,
       version: working.value,
+      readPath: "core_rpc_or_service_role",
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

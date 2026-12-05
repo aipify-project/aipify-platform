@@ -1,0 +1,17 @@
+{
+  "token": "YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING",
+  "target": "auedugihkduoaikfusqe",
+  "forward": "supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql",
+  "forwardSha": "f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec",
+  "rollbackSha": "fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896",
+  "artifactCommit": "de7608a65755c9d7408d5fa06f539416a15681d9",
+  "appliedAt": "2026-12-05T06:01:46.592Z",
+  "postflight": {
+    "get_ok": true,
+    "list_ok": true,
+    "anon_get": false,
+    "auth_get": true,
+    "service_get": true
+  },
+  "status": "PASS"
+}

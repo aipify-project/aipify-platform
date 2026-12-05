@@ -1,0 +1,79 @@
+{
+  "target": "auedugihkduoaikfusqe",
+  "productionWrites": false,
+  "emailSend": false,
+  "results": [
+    {
+      "id": "save_draft",
+      "status": "PASS",
+      "detail": "revision=c2df0a37-92f3-4cb8-a83a-45b264fd7a19"
+    },
+    {
+      "id": "edit_save",
+      "status": "PASS",
+      "detail": "revision=1ef935c2-5f4f-4a56-8197-f2168918cbec"
+    },
+    {
+      "id": "optimistic_concurrency",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "activate",
+      "status": "PASS",
+      "detail": "revision=9080d3a3-1858-486e-9ead-945790bce58e"
+    },
+    {
+      "id": "history",
+      "status": "PASS",
+      "detail": "rows=2"
+    },
+    {
+      "id": "tenant_isolation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "program_isolation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "locked_aipify_footer",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "sender_template_ownership",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "restore",
+      "status": "PASS",
+      "detail": "archived=2"
+    },
+    {
+      "id": "staging_rpc_fail_closed_without_auth",
+      "status": "PASS",
+      "detail": "{\"ok\":false,\"reason\":\"organization_context_required\"}"
+    },
+    {
+      "id": "staging_list_rpc_callable",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "cleanup",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "footer_render_contract",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "status": "PASS",
+  "finishedAt": "2026-12-05T06:02:16.573Z"
+}
