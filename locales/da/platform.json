@@ -830,7 +830,7 @@
         "legalLockedNote": "Juridisk firmanavn og organisationsnummer kræver særlig godkendelse og forbliver låst her.",
         "invoiceNotRegistered": "Faktureringsadresse ikke registreret",
         "needsVerification": "Skal verificeres",
-        "needsVerificationBody": "Den gemte faktureringsadresse ser ud som en pladsholder og skal verificeres af en platformsadministrator, før den behandles som faktureringsklar."
+        "needsVerificationBody": "Den gemte fakturaadresse ligner en pladsholder og skal verificeres, før den behandles som klar til fakturering. Brug Rediger firmadetaljer og vælg Samme som firmadresse, eller angiv en verificeret separat fakturaadresse."
       },
       "invoiceKpi": {
         "overdue": "Forfaldne fakturaer",

@@ -4,6 +4,10 @@
  */
 
 import { normalizePlatformCountryInput } from "@/lib/platform-portal/countries";
+import {
+  isInvoiceAddressPlaceholder,
+  type CustomerCompanyProfile,
+} from "@/lib/platform-portal/customer-company-address";
 
 export type CompanyAddressEditFormValues = {
   displayName: string;
@@ -22,6 +26,10 @@ export type CompanyAddressEditFormValues = {
   confirmed: boolean;
   confirmInvoice: boolean;
 };
+
+function asFormText(value: string | null | undefined): string {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 /** Normalize legacy country display values for select value=ISO. */
 export function normalizeCompanyAddressCountryForForm(value: string): string {
@@ -111,6 +119,8 @@ export function listCompanyAddressSaveBlockers(input: {
   initial: CompanyAddressEditInitialValues;
   values: CompanyAddressEditFormValues;
   busy: boolean;
+  /** True when Core invoice quality is needs_verification and same-as-company will repair it. */
+  allowSameAsCompanyRepair?: boolean;
 }): CompanyAddressSaveBlocker[] {
   const blockers: CompanyAddressSaveBlocker[] = [];
   if (input.busy) blockers.push("busy");
@@ -130,7 +140,9 @@ export function listCompanyAddressSaveBlockers(input: {
     invoiceCity: input.values.invoiceCity,
     invoiceCountry: input.values.invoiceCountry,
   });
-  if (!dirty) blockers.push("nothingChanged");
+  const repairingInvoice =
+    input.allowSameAsCompanyRepair === true && input.values.copyInvoice === true;
+  if (!dirty && !repairingInvoice) blockers.push("nothingChanged");
   return blockers;
 }
 
@@ -138,6 +150,75 @@ export function canSaveCompanyAddressEdit(input: {
   initial: CompanyAddressEditInitialValues;
   values: CompanyAddressEditFormValues;
   busy: boolean;
+  allowSameAsCompanyRepair?: boolean;
 }): boolean {
   return listCompanyAddressSaveBlockers(input).length === 0;
+}
+
+/**
+ * Build edit-form initial values from the authoritative company profile contract.
+ * Never prefill invoice fields with known Core placeholders.
+ * Prefer same-as-company when invoice matches, is empty, or needs verification
+ * while company address fields are present.
+ */
+export function buildCompanyAddressEditInitialFromProfile(input: {
+  displayName: string;
+  profile: CustomerCompanyProfile | undefined;
+}): {
+  values: CompanyAddressEditInitialValues;
+  copyInvoice: boolean;
+} {
+  const profile = input.profile;
+  const companyReady = profile?.readState === "ready";
+  const street = companyReady ? asFormText(profile?.street) : "";
+  const postalCode = companyReady ? asFormText(profile?.postalCode) : "";
+  const city = companyReady ? asFormText(profile?.city) : "";
+  const country = companyReady
+    ? normalizeCompanyAddressCountryForForm(asFormText(profile?.country))
+    : "";
+  const website = companyReady ? asFormText(profile?.website) : "";
+  const companyPhone = companyReady ? asFormText(profile?.phone) : "";
+
+  const invoice = profile?.invoiceAddress;
+  const rawInvoice = {
+    street: asFormText(invoice?.street),
+    postalCode: asFormText(invoice?.postalCode),
+    city: asFormText(invoice?.city),
+    country: normalizeCompanyAddressCountryForForm(asFormText(invoice?.country)),
+  };
+  const invoiceIsPlaceholder = isInvoiceAddressPlaceholder({
+    street: rawInvoice.street || null,
+    postalCode: rawInvoice.postalCode || null,
+    city: rawInvoice.city || null,
+    country: rawInvoice.country || null,
+  });
+  const companyHasAddress = Boolean(street || postalCode || city || country);
+  const preferSameAsCompany =
+    Boolean(invoice?.sameAsCompany) ||
+    invoice?.quality === "not_registered" ||
+    (invoice?.quality === "needs_verification" && companyHasAddress) ||
+    invoiceIsPlaceholder ||
+    (!rawInvoice.street && !rawInvoice.postalCode && !rawInvoice.city && !rawInvoice.country);
+
+  const invoiceStreet = preferSameAsCompany ? street : rawInvoice.street;
+  const invoicePostalCode = preferSameAsCompany ? postalCode : rawInvoice.postalCode;
+  const invoiceCity = preferSameAsCompany ? city : rawInvoice.city;
+  const invoiceCountry = preferSameAsCompany ? country : rawInvoice.country;
+
+  return {
+    values: {
+      displayName: asFormText(input.displayName),
+      website,
+      companyPhone,
+      street,
+      postalCode,
+      city,
+      country,
+      invoiceStreet,
+      invoicePostalCode,
+      invoiceCity,
+      invoiceCountry,
+    },
+    copyInvoice: preferSameAsCompany,
+  };
 }

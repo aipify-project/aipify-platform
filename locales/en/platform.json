@@ -1023,7 +1023,7 @@
         "legalLockedNote": "Legal company name and organization number require separate high-risk approval and stay locked here.",
         "invoiceNotRegistered": "Invoice address not registered",
         "needsVerification": "Needs verification",
-        "needsVerificationBody": "The stored invoice address looks like a placeholder and must be verified by a Platform Admin before it is treated as billing-ready."
+        "needsVerificationBody": "The stored invoice address looks like a placeholder and must be verified before it is treated as billing-ready. Use Edit company details and choose Same as company address, or enter a verified separate invoice address."
       },
       "invoiceKpi": {
         "overdue": "Overdue invoices",
