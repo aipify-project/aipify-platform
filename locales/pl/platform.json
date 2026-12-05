@@ -3824,6 +3824,46 @@
   "knowledge": {
     "nav": {
       "evolutionCenter": "Centrum rozwoju"
+    },
+    "centerNav": {
+      "aria": "Sekcje Centrum wiedzy",
+      "overview": "Przegląd",
+      "faq": "FAQ",
+      "articles": "Artykuły",
+      "videos": "Filmy",
+      "evolution": "Ewolucja",
+      "classification": "Klasyfikacja",
+      "history": "Historia"
+    },
+    "faqAdmin": {
+      "title": "Administracja FAQ",
+      "subtitle": "Zarządzaj zatwierdzonymi pytaniami i odpowiedziami dla odbiorców Kompis. Odbiorcy nigdy nie są ustawiani na wszystkich domyślnie.",
+      "searchPlaceholder": "Szukaj pytań",
+      "categoriesTitle": "Kategorie",
+      "categoryAll": "Wszystkie pytania",
+      "categoryGeneral": "Ogólne",
+      "questionListTitle": "Pytania",
+      "editorTitle": "Edytor",
+      "fieldQuestion": "Pytanie",
+      "fieldAnswer": "Odpowiedź",
+      "fieldLanguage": "Język",
+      "previewTitle": "Podgląd",
+      "recipientsPreview": "Kto to zobaczy",
+      "recipientsEmpty": "Wybierz co najmniej jedną grupę odbiorców przed publikacją. Nie ma domyślnej opcji publicznej ani wszystkich.",
+      "createNew": "Nowe pytanie",
+      "saveDraft": "Zapisz wersję roboczą",
+      "submitReview": "Wyślij do przeglądu",
+      "approve": "Zatwierdź",
+      "publish": "Opublikuj",
+      "archive": "Archiwizuj",
+      "emptyList": "Żadne pytania nie pasują do tego filtra.",
+      "loading": "Przygotowywanie administracji FAQ",
+      "errorTitle": "Nie udało się wczytać administracji FAQ",
+      "timedOut": "Administracja FAQ przekroczyła limit czasu. Spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "noDefaultAll": "Wybór odbiorców jest jawny. Nieopublikowane wersje robocze nigdy nie trafiają do wyszukiwania Kompis.",
+      "visibilityFaq": "Wyświetlanie FAQ",
+      "visibilityKompis": "Wyszukiwanie Kompis"
     }
   },
   "knowledgeEvolutionCenter": {

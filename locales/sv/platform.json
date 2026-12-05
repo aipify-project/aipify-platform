@@ -3824,6 +3824,46 @@
   "knowledge": {
     "nav": {
       "evolutionCenter": "Evolution Center"
+    },
+    "centerNav": {
+      "aria": "Kunskapscenter-sektioner",
+      "overview": "Översikt",
+      "faq": "FAQ",
+      "articles": "Artiklar",
+      "videos": "Videor",
+      "evolution": "Evolution",
+      "classification": "Klassificering",
+      "history": "Historik"
+    },
+    "faqAdmin": {
+      "title": "FAQ-administration",
+      "subtitle": "Hantera godkända frågor och svar för Kompis-målgrupper. Mottagare sätts aldrig till alla som standard.",
+      "searchPlaceholder": "Sök frågor",
+      "categoriesTitle": "Kategorier",
+      "categoryAll": "Alla frågor",
+      "categoryGeneral": "Allmänt",
+      "questionListTitle": "Frågor",
+      "editorTitle": "Redigerare",
+      "fieldQuestion": "Fråga",
+      "fieldAnswer": "Svar",
+      "fieldLanguage": "Språk",
+      "previewTitle": "Förhandsgranskning",
+      "recipientsPreview": "Vem ser detta",
+      "recipientsEmpty": "Välj minst en målgrupp före publicering. Det finns ingen standard offentlig eller alla-målgrupp.",
+      "createNew": "Ny fråga",
+      "saveDraft": "Spara utkast",
+      "submitReview": "Skicka till granskning",
+      "approve": "Godkänn",
+      "publish": "Publicera",
+      "archive": "Arkivera",
+      "emptyList": "Inga frågor matchar det här filtret ännu.",
+      "loading": "Förbereder FAQ-administration",
+      "errorTitle": "FAQ-administration kunde inte laddas",
+      "timedOut": "FAQ-administration tog timeout. Försök igen.",
+      "retry": "Försök igen",
+      "noDefaultAll": "Målgruppsval är uttryckligt. Opublicerade utkast går aldrig in i Kompis-retrieval.",
+      "visibilityFaq": "FAQ-visning",
+      "visibilityKompis": "Kompis-retrieval"
     }
   },
   "knowledgeEvolutionCenter": {

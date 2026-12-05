@@ -3469,5 +3469,50 @@
     "errorTimeout": "Decision Center tardó demasiado en responder. Inténtelo de nuevo.",
     "errorFailed": "No se pudo cargar Decision Center en este momento.",
     "retry": "Intentar de nuevo"
+  },
+  "knowledge": {
+    "centerNav": {
+      "aria": "Secciones del Centro de conocimiento",
+      "overview": "Resumen",
+      "faq": "FAQ",
+      "articles": "Artículos",
+      "videos": "Vídeos",
+      "evolution": "Evolución",
+      "classification": "Clasificación",
+      "history": "Historial"
+    },
+    "faqAdmin": {
+      "title": "Administración de FAQ",
+      "subtitle": "Gestione preguntas y respuestas aprobadas para audiencias de Kompis. Los destinatarios nunca se establecen en todos de forma predeterminada.",
+      "searchPlaceholder": "Buscar preguntas",
+      "categoriesTitle": "Categorías",
+      "categoryAll": "Todas las preguntas",
+      "categoryGeneral": "General",
+      "questionListTitle": "Preguntas",
+      "editorTitle": "Editor",
+      "fieldQuestion": "Pregunta",
+      "fieldAnswer": "Respuesta",
+      "fieldLanguage": "Idioma",
+      "previewTitle": "Vista previa",
+      "recipientsPreview": "Quién verá esto",
+      "recipientsEmpty": "Seleccione al menos una audiencia antes de publicar. No hay opción pública o «todos» por defecto.",
+      "createNew": "Nueva pregunta",
+      "saveDraft": "Guardar borrador",
+      "submitReview": "Enviar a revisión",
+      "approve": "Aprobar",
+      "publish": "Publicar",
+      "archive": "Archivar",
+      "emptyList": "Ninguna pregunta coincide con este filtro todavía.",
+      "loading": "Preparando la administración de FAQ",
+      "errorTitle": "No se pudo cargar la administración de FAQ",
+      "timedOut": "La administración de FAQ agotó el tiempo de espera. Inténtelo de nuevo.",
+      "retry": "Reintentar",
+      "noDefaultAll": "La selección de audiencia es explícita. Los borradores no publicados nunca entran en la recuperación de Kompis.",
+      "visibilityFaq": "Visualización FAQ",
+      "visibilityKompis": "Recuperación Kompis"
+    },
+    "nav": {
+      "evolutionCenter": "Centro de evolución"
+    }
   }
 }

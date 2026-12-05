@@ -3824,6 +3824,46 @@
   "knowledge": {
     "nav": {
       "evolutionCenter": "Evolution Center"
+    },
+    "centerNav": {
+      "aria": "Knowledge Center sections",
+      "overview": "Overview",
+      "faq": "FAQ",
+      "articles": "Articles",
+      "videos": "Videos",
+      "evolution": "Evolution",
+      "classification": "Classification",
+      "history": "History"
+    },
+    "faqAdmin": {
+      "title": "FAQ administration",
+      "subtitle": "Manage approved questions and answers for Kompis audiences. Recipients are never set to everyone by default.",
+      "searchPlaceholder": "Search questions",
+      "categoriesTitle": "Categories",
+      "categoryAll": "All questions",
+      "categoryGeneral": "General",
+      "questionListTitle": "Questions",
+      "editorTitle": "Editor",
+      "fieldQuestion": "Question",
+      "fieldAnswer": "Answer",
+      "fieldLanguage": "Language",
+      "previewTitle": "Preview",
+      "recipientsPreview": "Who will see this",
+      "recipientsEmpty": "Select at least one audience before publishing. There is no default public or all-audience option.",
+      "createNew": "New question",
+      "saveDraft": "Save draft",
+      "submitReview": "Submit for review",
+      "approve": "Approve",
+      "publish": "Publish",
+      "archive": "Archive",
+      "emptyList": "No questions match this filter yet.",
+      "loading": "Preparing FAQ administration",
+      "errorTitle": "FAQ administration could not load",
+      "timedOut": "FAQ administration timed out. Try again.",
+      "retry": "Retry",
+      "noDefaultAll": "Audience selection is explicit. Unpublished drafts never enter Kompis retrieval.",
+      "visibilityFaq": "FAQ display",
+      "visibilityKompis": "Kompis retrieval"
     }
   },
   "knowledgeEvolutionCenter": {

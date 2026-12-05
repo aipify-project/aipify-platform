@@ -1,6 +1,7 @@
 import { KnowledgeCenterWorkspace } from "@/components/platform/platform-kompis-knowledge-video";
 import { PlatformKompisHubShell } from "@/components/platform/platform-kompis/PlatformKompisHubShell";
 import { buildKnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
+import { buildPlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
 import {
   buildPlatformKompisAudienceLabels,
   buildPlatformKompisHubLabels,
@@ -22,9 +23,20 @@ export default async function PlatformKnowledgeEvolutionCenterPage() {
         locale={locale}
         evolutionLabels={buildKnowledgeEvolutionCenterLabels(t)}
         videoLabels={buildKompisKnowledgeVideoAdminLabels(t)}
+        faqLabels={buildPlatformKnowledgeFaqAdminLabels(t)}
         audienceLabels={buildPlatformKompisAudienceLabels(t)}
         audiencesGroupLabel={t("platform.platformKompis.audiencesGroup")}
         audiencesPendingNote={t("platform.platformKompis.audiencesPendingPersistence")}
+        navAriaLabel={t("platform.knowledge.centerNav.aria")}
+        centerNavLabels={{
+          overview: t("platform.knowledge.centerNav.overview"),
+          faq: t("platform.knowledge.centerNav.faq"),
+          articles: t("platform.knowledge.centerNav.articles"),
+          videos: t("platform.knowledge.centerNav.videos"),
+          evolution: t("platform.knowledge.centerNav.evolution"),
+          classification: t("platform.knowledge.centerNav.classification"),
+          history: t("platform.knowledge.centerNav.history"),
+        }}
       />
     </PlatformKompisHubShell>
   );

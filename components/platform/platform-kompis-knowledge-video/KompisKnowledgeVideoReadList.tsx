@@ -5,12 +5,16 @@
  * Agent 2 owns APP mount; Agent 4 owns seller panels. Agent 5 owns the contract.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import type { KompisKnowledgeVideoRecommendation } from "@/lib/platform-kompis-knowledge-video";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+
+/** Stable defaults — inline `= []` recreates identity every render and retriggers load. */
+const EMPTY_REFS: readonly string[] = [];
+const VIDEO_LIST_TIMEOUT_MS = 15_000;
 
 type KompisKnowledgeVideoReadListProps = {
   workspace: Exclude<PlatformKompisWorkspace, "merchant_sales_partner" | "public">;
@@ -38,27 +42,36 @@ function formatDuration(seconds: number | null, unavailable: string): string {
 export function KompisKnowledgeVideoReadList({
   workspace,
   locale,
-  productRefs = [],
-  panelRefs = [],
+  productRefs = EMPTY_REFS,
+  panelRefs = EMPTY_REFS,
   labels,
 }: KompisKnowledgeVideoReadListProps) {
   const [items, setItems] = useState<KompisKnowledgeVideoRecommendation[]>([]);
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
   const MediaIcon = AIPIFY_ICONS["comm.media"].component;
+  const productKey = productRefs.join(",");
+  const panelKey = panelRefs.join(",");
 
   const load = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), VIDEO_LIST_TIMEOUT_MS);
+
     setLoading(true);
     try {
       const params = new URLSearchParams({
         workspace,
         locale,
       });
-      if (productRefs.length) params.set("product_refs", productRefs.join(","));
-      if (panelRefs.length) params.set("panel_refs", panelRefs.join(","));
+      if (productKey) params.set("product_refs", productKey);
+      if (panelKey) params.set("panel_refs", panelKey);
       const res = await fetch(`/api/platform-kompis-knowledge-video/authorized?${params}`, {
         cache: "no-store",
+        signal: controller.signal,
       });
       const json = (await res.json()) as {
         reason?: string;
@@ -71,16 +84,27 @@ export function KompisKnowledgeVideoReadList({
       }
       setUnavailable(false);
       setItems(Array.isArray(json.recommendations) ? json.recommendations : []);
-    } catch {
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        setUnavailable(true);
+        setItems([]);
+        return;
+      }
       setUnavailable(true);
       setItems([]);
     } finally {
-      setLoading(false);
+      window.clearTimeout(timeoutId);
+      if (abortRef.current === controller) {
+        setLoading(false);
+      }
     }
-  }, [locale, panelRefs, productRefs, workspace]);
+  }, [locale, panelKey, productKey, workspace]);
 
   useEffect(() => {
     void load();
+    return () => {
+      abortRef.current?.abort();
+    };
   }, [load]);
 
   const openItem = useCallback(
