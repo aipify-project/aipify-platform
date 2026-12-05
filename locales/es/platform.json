@@ -3551,6 +3551,37 @@
     },
     "nav": {
       "evolutionCenter": "Centro de evolución"
+    },
+    "csvImport": {
+      "downloadTemplate": "Descargar plantilla CSV",
+      "importCsv": "Importar CSV",
+      "dialogTitleFaq": "Importar FAQ CSV",
+      "dialogTitleArticle": "Importar artículos CSV",
+      "dialogSubtitle": "Obtenga una vista previa y valide los archivos antes de importar filas válidas como borradores.",
+      "selectFiles": "Seleccionar archivos CSV",
+      "preview": "Vista previa / validar",
+      "importDrafts": "Importar filas válidas como borradores",
+      "close": "Cerrar",
+      "draftOnlyNote": "La validación sola no escribe nada. La importación solo crea borradores.",
+      "bulkPublishBlocked": "La publicación masiva permanece bloqueada hasta verificar la licencia interna y el aislamiento de instalación de Aipify.",
+      "ownershipNote": "El conocimiento importado pertenece al alcance interno de Aipify. Nunca se distribuye automáticamente a instalaciones de Website Kompis o Kompis Bedrift del cliente.",
+      "ready": "Listos",
+      "invalid": "No válidos",
+      "duplicates": "Duplicados",
+      "conflicts": "Conflictos publicados",
+      "examplesSkipped": "Ejemplos omitidos",
+      "files": "Archivos",
+      "importResult": "Resultado de importación",
+      "saved": "Borradores guardados",
+      "failed": "Filas fallidas",
+      "previewFailed": "La vista previa falló. Revise el formato del archivo e inténtelo de nuevo.",
+      "importFailed": "La importación falló. No se intentó publicación masiva.",
+      "noFiles": "Seleccione al menos un archivo CSV.",
+      "confirmHint": "Confirme la importación solo después de la vista previa. No se usan llamadas de IA de pago.",
+      "row": "Fila",
+      "status": "Estado",
+      "titleColumn": "Título",
+      "issues": "Problemas"
     }
   }
 }

@@ -1,0 +1,56 @@
+AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_PREP
+Date: 2026-12-05 | Agent 5 | READ-ONLY PREP — NOT A YES
+
+PURPOSE
+Prepare a future owner YES for non-billable Aipify Group AS internal license / organization / install identity used by Platform Kompis and six assistant contexts. No billing, no customer license changes, no Production writes in this prep.
+
+READ-ONLY PROBE EVIDENCE (2026-12-05)
+Staging auedugihkduoaikfusqe:
+- companies: id=2d77cb52-2f26-413d-846f-633a0a83d3b0 name=Aipify slug=aipify is_platform=true
+- customers for platform company: 0
+- organizations matching aipify: 0
+- installations for platform company: 0
+→ INTERNAL_LICENSE_VERIFIED=PARTIAL (org company only) · INSTALLATION_ISOLATION_VERIFIED=MISSING
+
+Production qbcqoixhrvhnuwphefvw:
+- companies: id=2697c432-d03d-44f6-839c-66200fd20b55 name=Aipify slug=aipify is_platform=true
+- customers: id=97a4bbcd-a223-47bd-9a3e-eadab02aaf1c customer_number=AIP-000002 company_name=Aipify Group AS slug=aipify-group
+- organizations: same id, name=Aipify Group AS slug=aipify
+- organization_app_license_state: app_license_status=active
+- subscriptions / organization_licenses rows: 0
+- installations for platform company/customer: 0
+- Unonight company separate: slug=unonight is_platform=false (1 install) — must never be Aipify fallback
+→ INTERNAL_LICENSE_VERIFIED=PARTIAL · INSTALLATION_ISOLATION_VERIFIED=MISSING
+
+SCOPE (if owner approves separate YES)
+- Staging first: ensure Aipify Group AS customer/org exists under platform company (or confirm existing Production pattern is desired)
+- Non-commercial dedicated internal license record (not a billable customer SKU; not Kompis Bedrift sale)
+- Dedicated install identity for APP help surfaces — never UnoNight or customer tenant fallback
+- Read-back proof only after controlled Staging apply first
+- Then Production only after Staging PASS
+
+EXPLICITLY EXCLUDED
+- AIP-000003 Website Staging fixture as Production internal identity
+- Stripe, invoicing, provisjon, customer subscription changes
+- Auth/MFA/password changes
+- Website Kompis public chain
+- Commercial Kompis Web/Bedrift runtime changes
+- CSV bulk publication enablement (separate after isolation PASS)
+
+CODE CONTRACT (already LIVE / this PR)
+- lib/platform-kompis/internal-aipify-identity.ts
+- lib/platform-knowledge-evolution/csv-import/distribution.ts
+  - INTERNAL_LICENSE_VERIFIED=PARTIAL
+  - INSTALLATION_ISOLATION_VERIFIED=MISSING
+  - KNOWLEDGE_DISTRIBUTION_VERIFIED=PASS (unit/contract)
+  - isBulkKnowledgePublicationEnabled()=false
+
+SUGGESTED YES PACK CONTENTS (when requested)
+1. SQL candidate path + SHA256 (additive only)
+2. Staging target: auedugihkduoaikfusqe
+3. Production target: qbcqoixhrvhnuwphefvw (only after Staging PASS)
+4. RESULT + YES PACK + rollback candidate
+5. Read-only postflight: org id, license id, install id (redacted in public reports if needed)
+
+STATUS
+PREP_ONLY — no candidate SQL in this document. Owner must request exact provisioning goal before SQL is authored.

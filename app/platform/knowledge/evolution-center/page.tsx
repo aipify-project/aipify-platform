@@ -1,6 +1,7 @@
 import { KnowledgeCenterWorkspace } from "@/components/platform/platform-kompis-knowledge-video";
 import { PlatformKompisHubShell } from "@/components/platform/platform-kompis/PlatformKompisHubShell";
 import { buildKnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
+import { buildKnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
 import { buildPlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
 import {
   buildPlatformKompisAudienceLabels,
@@ -24,6 +25,7 @@ export default async function PlatformKnowledgeEvolutionCenterPage() {
         evolutionLabels={buildKnowledgeEvolutionCenterLabels(t)}
         videoLabels={buildKompisKnowledgeVideoAdminLabels(t)}
         faqLabels={buildPlatformKnowledgeFaqAdminLabels(t)}
+        csvImportLabels={buildKnowledgeCsvImportLabels(t)}
         audienceLabels={buildPlatformKompisAudienceLabels(t)}
         audiencesGroupLabel={t("platform.platformKompis.audiencesGroup")}
         audiencesPendingNote={t("platform.platformKompis.audiencesPendingPersistence")}

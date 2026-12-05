@@ -8,6 +8,7 @@ import { PlatformKnowledgeFaqAdminPanel } from "@/components/platform/platform-k
 import type { KnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import type { PlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
+import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
 import type { KompisKnowledgeVideoAdminLabels } from "@/lib/platform-kompis-knowledge-video";
 import { AudienceClassificationQueuePanel } from "./AudienceClassificationQueuePanel";
 import { KompisKnowledgeVideoAdminPanel } from "./KompisKnowledgeVideoAdminPanel";
@@ -25,6 +26,7 @@ type KnowledgeCenterWorkspaceProps = {
   evolutionLabels: KnowledgeEvolutionCenterLabels;
   videoLabels: KompisKnowledgeVideoAdminLabels;
   faqLabels: PlatformKnowledgeFaqAdminLabels;
+  csvImportLabels: KnowledgeCsvImportLabels;
   audienceLabels: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
@@ -38,6 +40,7 @@ export function KnowledgeCenterWorkspace({
   evolutionLabels,
   videoLabels,
   faqLabels,
+  csvImportLabels,
   audienceLabels,
   audiencesGroupLabel,
   audiencesPendingNote,
@@ -113,6 +116,7 @@ export function KnowledgeCenterWorkspace({
           audienceLabels={audienceLabels}
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
+          csvImportLabels={csvImportLabels}
         />
       ) : null}
       {tab === "articles" ? (
@@ -122,6 +126,7 @@ export function KnowledgeCenterWorkspace({
           audienceLabels={audienceLabels}
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
+          csvImportLabels={csvImportLabels}
           focus="articles"
         />
       ) : null}

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
+import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -17,7 +18,10 @@ export async function GET() {
     const { data, error } = await supabase.rpc(
       "list_knowledge_evolution_audience_classification_queue",
     );
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      const mapped = knowledgeEvolutionRpcClientError(error, "load");
+      return NextResponse.json({ error: mapped.code }, { status: mapped.status });
+    }
 
     const items =
       data && typeof data === "object" && Array.isArray((data as { items?: unknown }).items)
@@ -61,6 +65,6 @@ export async function GET() {
       }),
     });
   } catch {
-    return NextResponse.json({ error: "Failed to load classification queue" }, { status: 500 });
+    return NextResponse.json({ error: "load_failed" }, { status: 500 });
   }
 }

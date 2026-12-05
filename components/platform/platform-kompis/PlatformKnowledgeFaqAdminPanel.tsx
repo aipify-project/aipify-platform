@@ -13,6 +13,8 @@ import {
   type KnowledgeArticle,
   type KnowledgeEvolutionCenterLabels,
 } from "@/lib/platform-knowledge-evolution";
+import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
+import { KnowledgeCsvImportDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog";
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 const PAGE_SIZE = 12;
@@ -23,6 +25,7 @@ type PlatformKnowledgeFaqAdminPanelProps = {
   audienceLabels: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
+  csvImportLabels: KnowledgeCsvImportLabels;
 };
 
 type EditorState = {
@@ -49,6 +52,7 @@ export function PlatformKnowledgeFaqAdminPanel({
   audienceLabels,
   audiencesGroupLabel,
   audiencesPendingNote,
+  csvImportLabels,
 }: PlatformKnowledgeFaqAdminPanelProps) {
   const [articles, setArticles] = useState<KnowledgeArticle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -58,6 +62,7 @@ export function PlatformKnowledgeFaqAdminPanel({
   const [category, setCategory] = useState<"all" | "general">("all");
   const [page, setPage] = useState(0);
   const [editor, setEditor] = useState<EditorState>(emptyEditor());
+  const [csvOpen, setCsvOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const HelpIcon = AIPIFY_ICONS["comm.support"].component;
 
@@ -246,13 +251,28 @@ export function PlatformKnowledgeFaqAdminPanel({
         <section className={`${PlatformLayoutClasses.card} space-y-3`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-slate-900">{labels.questionListTitle}</h3>
-            <button
-              type="button"
-              className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
-              onClick={() => setEditor(emptyEditor())}
-            >
-              {labels.createNew}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="/api/platform-knowledge-evolution/csv-import/template?kind=faq"
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700"
+              >
+                {csvImportLabels.downloadTemplate}
+              </a>
+              <button
+                type="button"
+                className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
+                onClick={() => setCsvOpen(true)}
+              >
+                {csvImportLabels.importCsv}
+              </button>
+              <button
+                type="button"
+                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
+                onClick={() => setEditor(emptyEditor())}
+              >
+                {labels.createNew}
+              </button>
+            </div>
           </div>
           <input
             className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
@@ -459,6 +479,14 @@ export function PlatformKnowledgeFaqAdminPanel({
           </div>
         </section>
       </div>
+
+      <KnowledgeCsvImportDialog
+        kind="faq"
+        labels={csvImportLabels}
+        open={csvOpen}
+        onClose={() => setCsvOpen(false)}
+        onImported={() => void load()}
+      />
     </div>
   );
 }
