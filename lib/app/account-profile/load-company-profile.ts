@@ -1,20 +1,18 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import {
-  cleanCompanyText,
-  cleanCompanyWebsite,
-} from "./company-profile-format";
+import { buildCustomerCompanyProfile } from "@/lib/platform-portal/customer-company-address";
 import type { AccountCompanyProfileRead } from "./types";
 
 export type { AccountCompanyProfileRead };
 
-function sameText(left: string | null, right: string | null): boolean {
-  return (left ?? "").toLocaleLowerCase() === (right ?? "").toLocaleLowerCase();
+function text(value: unknown): string | null {
+  return typeof value === "string" ? value : null;
 }
 
 /**
  * Tenant-scoped company registration/payment profile read for APP Kundeforhold.
+ * Reuses the shared Platform company-profile contract (single Core source).
  * Caller must pass only the signed-in workspace `customer_id` from Core context.
  * Never accepts client-supplied organization or customer identifiers.
  */
@@ -46,36 +44,47 @@ export async function loadAccountCompanyProfile(
     return emptyRead("unavailable");
   }
 
-  const street = cleanCompanyText(registration.data?.business_address);
-  const postalCode = cleanCompanyText(registration.data?.postal_code);
-  const city = cleanCompanyText(registration.data?.city);
-  const country = cleanCompanyText(registration.data?.organization_country);
-  const invoiceStreet = payment.error ? null : cleanCompanyText(payment.data?.billing_address);
-  const invoicePostalCode = payment.error ? null : cleanCompanyText(payment.data?.postal_code);
-  const invoiceCity = payment.error ? null : cleanCompanyText(payment.data?.city);
-  const invoiceCountry = payment.error ? null : cleanCompanyText(payment.data?.country);
-  const invoiceSameAsCompany =
-    Boolean(invoiceStreet || invoicePostalCode || invoiceCity || invoiceCountry) &&
-    sameText(street, invoiceStreet) &&
-    sameText(postalCode, invoicePostalCode) &&
-    sameText(city, invoiceCity) &&
-    sameText(country, invoiceCountry);
+  const profile = buildCustomerCompanyProfile(
+    {
+      readState: "ready",
+      street: text(registration.data?.business_address),
+      postalCode: text(registration.data?.postal_code),
+      city: text(registration.data?.city),
+      country: text(registration.data?.organization_country),
+      website: text(registration.data?.website),
+      phone: text(registration.data?.owner_phone),
+      organizationNumber: text(registration.data?.organization_number),
+      legalName: text(registration.data?.company_name),
+    },
+    {
+      readState: payment.error ? "unavailable" : "ready",
+      rowPresent: Boolean(payment.data),
+      street: text(payment.data?.billing_address),
+      postalCode: text(payment.data?.postal_code),
+      city: text(payment.data?.city),
+      country: text(payment.data?.country),
+    },
+  );
+
+  if (profile.readState !== "ready") {
+    return emptyRead("unavailable");
+  }
 
   return {
     readState: "ready",
-    legalName: cleanCompanyText(registration.data?.company_name),
-    organizationNumber: cleanCompanyText(registration.data?.organization_number),
-    website: cleanCompanyWebsite(registration.data?.website),
-    phone: cleanCompanyText(registration.data?.owner_phone),
-    street,
-    postalCode,
-    city,
-    country,
-    invoiceStreet: invoiceSameAsCompany ? null : invoiceStreet,
-    invoicePostalCode: invoiceSameAsCompany ? null : invoicePostalCode,
-    invoiceCity: invoiceSameAsCompany ? null : invoiceCity,
-    invoiceCountry: invoiceSameAsCompany ? null : invoiceCountry,
-    invoiceSameAsCompany,
+    legalName: profile.legalName,
+    organizationNumber: profile.organizationNumber,
+    website: profile.website,
+    phone: profile.phone,
+    street: profile.street,
+    postalCode: profile.postalCode,
+    city: profile.city,
+    country: profile.country,
+    invoiceStreet: profile.invoiceAddress.street,
+    invoicePostalCode: profile.invoiceAddress.postalCode,
+    invoiceCity: profile.invoiceAddress.city,
+    invoiceCountry: profile.invoiceAddress.country,
+    invoiceSameAsCompany: profile.invoiceAddress.sameAsCompany,
   };
 }
 

@@ -872,7 +872,7 @@
         "legalLockedNote": "Juridisk firmanavn og organisasjonsnummer krever særskilt godkjenning og forblir låst her.",
         "invoiceNotRegistered": "Fakturaadresse ikke registrert",
         "needsVerification": "Må verifiseres",
-        "needsVerificationBody": "Den lagrede fakturaadressen ser ut som en plassholder og må verifiseres av en Plattform-administrator før den brukes som faktureringsklar."
+        "needsVerificationBody": "Den lagrede fakturaadressen ser ut som en plassholder og må verifiseres før den behandles som klar for fakturering. Bruk Rediger firmadetaljer og velg Samme som firmadresse, eller oppgi en verifisert separat fakturaadresse."
       },
       "invoiceKpi": {
         "overdue": "Forfalte fakturaer",

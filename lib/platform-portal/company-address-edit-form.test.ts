@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  buildCompanyAddressEditInitialFromProfile,
   canSaveCompanyAddressEdit,
   deriveCompanyAddressInvoiceFields,
   isCompanyAddressFormDirty,
@@ -7,6 +8,11 @@ import {
   listCompanyAddressSaveBlockers,
   normalizeCompanyAddressCountryForForm,
 } from "./company-address-edit-form";
+import { buildCustomerCompanyProfile } from "./customer-company-address";
+import {
+  COMPANY_PROFILE_UNSUPPORTED_PRESENTATION_FIELDS,
+  CUSTOMER_IDENTITY_PROFILE_CONTRACT,
+} from "@/lib/customer-identity-profile";
 
 const initial = {
   displayName: "Acme",
@@ -122,5 +128,59 @@ assert.deepEqual(
     invoiceCountry: "NO",
   },
 );
+
+const placeholderProfile = buildCustomerCompanyProfile(
+  {
+    readState: "ready",
+    street: "Storgata 1",
+    postalCode: "0155",
+    city: "Oslo",
+    country: "NO",
+    website: "https://customer.example",
+    phone: "+4712345678",
+    organizationNumber: "999999999",
+    legalName: "Example AS",
+  },
+  {
+    readState: "ready",
+    rowPresent: true,
+    street: "Billing address pending",
+    postalCode: "0000",
+    city: "Oslo",
+    country: "NO",
+  },
+);
+assert.equal(placeholderProfile.invoiceAddress.quality, "needs_verification");
+
+const editSeed = buildCompanyAddressEditInitialFromProfile({
+  displayName: "Example",
+  profile: placeholderProfile,
+});
+assert.equal(editSeed.copyInvoice, true);
+assert.equal(editSeed.values.street, "Storgata 1");
+assert.equal(editSeed.values.invoiceStreet, "Storgata 1");
+assert.equal(editSeed.values.invoiceStreet.toLowerCase().includes("pending"), false);
+assert.equal(editSeed.values.website, "https://customer.example");
+assert.equal(editSeed.values.companyPhone, "+4712345678");
+
+assert.deepEqual(
+  listCompanyAddressSaveBlockers({
+    initial: editSeed.values,
+    values: {
+      ...editSeed.values,
+      copyInvoice: true,
+      reason: "Replace placeholder invoice with company address",
+      confirmed: true,
+      confirmInvoice: true,
+    },
+    busy: false,
+    allowSameAsCompanyRepair: true,
+  }),
+  [],
+);
+
+assert.equal(CUSTOMER_IDENTITY_PROFILE_CONTRACT, "customer_identity_profile_v1_20261205");
+assert.ok(COMPANY_PROFILE_UNSUPPORTED_PRESENTATION_FIELDS.includes("line2"));
+assert.ok(COMPANY_PROFILE_UNSUPPORTED_PRESENTATION_FIELDS.includes("region"));
 
 console.log("company-address-edit-form.test.ts: ok");
