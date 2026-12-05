@@ -1,0 +1,122 @@
+# RESULT — Owner QA investigation: AIP-INV-000001 EUR 299 (read-only)
+Date: 2026-12-05
+Agent: 1
+Feature owner: PLATFORM ADMIN
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO
+Environment: Production qbcqoixhrvhnuwphefvw
+
+================================================================================
+VERDICT
+================================================================================
+AIP-INV-000001 is NOT genuine Stripe cash evidence.
+It is a pilot / manually provisioned Lifetime invoice placeholder tied to a manual
+Lifetime subscription (provider=manual), with KID-PLACEHOLDER and null provider_payment_id.
+
+Genuine confirmed cash for KUNDE (pilot) is NOK 499 Sales Partner Starter via Stripe
+Checkout + invoice in_… + evt_…, recorded in payment_events + SPA activation — but NOT
+projected into public.invoices.
+
+Do not overwrite EUR 299 → NOK 499 on the historical invoice row.
+Preserve NOK 499 payment, SPA activation, and Lifetime entitlement.
+
+================================================================================
+1. DATABASE SOURCE OF AIP-INV-000001
+================================================================================
+Table: public.invoices
+id: 5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf
+invoice_number: AIP-INV-000001
+status: paid (insufficient alone)
+amount: 299.00 · currency: EUR
+created_at / issued_at: 2026-06-10 15:28:18.955189+00
+paid_at: 2026-06-10 18:31:42.661147+00
+kid_number: KID-PLACEHOLDER-000001
+provider_payment_id: null
+pdf_url: null
+subscription_id: bf8a5bcc-92b6-4f1e-bc65-de8c1bafb26f
+customer_id: 32d748eb-9a66-4174-a416-18a813610d3e
+
+Only invoice row in public.invoices on Production (count non-placeholder = 0).
+
+================================================================================
+2. CREATION / ORIGIN / CUSTOMER / PRODUCT / AGREEMENT
+================================================================================
+Customer: company_name/slug pilot KUNDE · environment_type=pilot · status=active
+  created_at same timestamp as invoice (2026-06-10 15:28:18.955189+00)
+Organization: same id as customer · subscription_plan=enterprise · status=trial
+Subscription (linked):
+  plan_name = Lifetime (plan_key/plan_type/billing_cycle = lifetime)
+  price_amount = 299.00 EUR · status=active · license_service_status=active
+  provider = manual · provider_subscription_id = null
+  created_at identical to invoice/customer create (single provisioning moment)
+
+Origin classification: historical pilot / development / manually created Lifetime
+agreement + placeholder invoice — not a Stripe-collected sale.
+
+================================================================================
+3. GENUINE PAYMENT EVIDENCE FOR EUR 299?
+================================================================================
+payment_events with currency=eur or amount_total in (29900,299): NONE
+provider_payment_id on AIP-INV-000001: null
+Stripe invoice / receipt fields: absent
+Conclusion: no genuine payment evidence for EUR 299. status=paid is not sufficient.
+
+================================================================================
+4. RELATIONSHIP TO PILOT LIFETIME AGREEMENT
+================================================================================
+AIP-INV-000001.subscription_id → Lifetime subscription bf8a5bcc… (provider=manual).
+Invoice is the accounting-facing placeholder for that manual Lifetime entitlement.
+Lifetime entitlement must be preserved; invoice economics must be corrected separately.
+
+================================================================================
+5. WHY NOK 499 IS NOT IN THE INVOICE REGISTER
+================================================================================
+Genuine NOK 499 lives in:
+  public.payment_events (evt_1UhA4zJYPkrdM68VOOjFcV3j + related subscription_created)
+  public.sales_partner_paid_license_activations (payment_ref=evt_1UhA4zJY… · starter)
+There is no public.invoices row for amount 499 NOK / provider_payment_id in_… / evt_….
+Invoice register currently only contains the Lifetime placeholder.
+Sales / cash truth is payment_events; invoices table was never backfilled from Stripe SPA checkout.
+
+================================================================================
+6. STRIPE REFERENCES FOR GENUINE NOK 499
+================================================================================
+provider_event_id: evt_1UhA4zJYPkrdM68VOOjFcV3j
+event_type: payment_succeeded · status: received · livemode: true
+Checkout session id: cs_live_agsJd1rRXVBChGVnjMfeWNf2hJxFI2IVdFL4MRkzitRAyyCLUgwc3J0YDz
+Stripe invoice: in_1UhA4YJYPkrdM68V13P7M7DG
+Stripe subscription: sub_1UhA4wJYPkrdM68Vkqk3ncS5
+amount_total: 49900 · currency: nok · payment_status: paid · session status: complete
+metadata.product_key / plan_key: sales_partner_commercial
+metadata.commerce_offer_id: sales_partner_commercial_starter_month_nok
+stripe_price_id: price_1Uh7ejJYPkrdM68VJQBydK4H
+SPA: license_level_key=starter · payment_ref=evt_1UhA4zJY… · created 2026-11-29
+
+Related non-canonical event (same economics, different id shape):
+  provider_event_id 71e683ce-… · subscription_created · also references in_1UhA4YJY… / 49900 NOK
+  (cash series economic-dedupe prefers evt_ canonical)
+
+================================================================================
+ROOT CAUSE
+================================================================================
+1) Pilot Lifetime was provisioned with provider=manual + placeholder invoice
+   (KID-PLACEHOLDER, null Stripe payment id) marked paid without Stripe cash.
+2) Later genuine SPA Starter payment was recorded in payment_events + SPA only;
+   invoice register was not updated to project Stripe in_/evt_ cash.
+
+================================================================================
+RECOMMENDED CORRECTION (SQL_APPLY=NO until separate owner YES)
+================================================================================
+See sealed YES PACK:
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+
+Principles:
+- Never overwrite EUR 299 invoice amounts to NOK 499
+- Preserve Lifetime entitlement (subscription bf8a5bcc…)
+- Preserve NOK 499 payment_events + SPA
+- Reclassify / exclude placeholder invoice from economic “paid cash” invoice UI
+- Add authoritative invoice/register projection for Stripe SPA cash (in_1UhA4YJY…)
+  OR clearly separate Sales cash vs Lifetime entitlement docs in UI
+
+================================================================================
+END INVESTIGATION RESULT
+================================================================================

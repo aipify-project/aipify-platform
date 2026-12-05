@@ -565,7 +565,7 @@
         "legalLockedNote": "El nombre legal y el número de organización requieren aprobación de alto riesgo y permanecen bloqueados aquí.",
         "invoiceNotRegistered": "Dirección de facturación no registrada",
         "needsVerification": "Debe verificarse",
-        "needsVerificationBody": "La dirección de facturación almacenada parece un marcador de posición y debe verificarla un administrador de Platform antes de usarla para facturación."
+        "needsVerificationBody": "La dirección de factura almacenada parece un marcador de posición y debe verificarse antes de tratarse como lista para facturación. Use Editar datos de la empresa y elija Igual que la dirección de la empresa, o introduzca una dirección de factura verificada por separado."
       },
       "invoiceKpi": {
         "overdue": "Facturas vencidas",
@@ -1241,8 +1241,13 @@
       "cashSeriesTitle": "Cobrado bruto (efectivo) por mes",
       "cashSeriesHint": "Solo cobros en efectivo confirmados. No es ingreso contable ni MRR. Las monedas se mantienen separadas.",
       "cashSeriesPeriod": "Periodo",
-      "mrrChartUnavailableHint": "Los gráficos de tendencia de MRR permanecen no disponibles hasta que Core guarde instantáneas históricas de MRR. El MRR actual no se rellena hacia atrás en el historial.",
-      "mrrDefinitionHint": "MRR es el valor SaaS recurrente normalizado (anual ÷ 12). Se excluyen lifetime, únicos, gratuitos, de plataforma y activaciones Sales Partner. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "Los gráficos de tendencia de MRR/ARR permanecen no disponibles hasta que existan instantáneas diarias inmutables para el periodo seleccionado. El MRR actual no se rellena hacia atrás en el historial.",
+      "mrrDefinitionHint": "MRR es el valor SaaS recurrente normalizado (anual ÷ 12). Se excluyen lifetime, únicos, gratuitos, de plataforma y activaciones Sales Partner. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR por mes",
+      "mrrSeriesHint": "Solo instantáneas diarias inmutables. Los días sin instantánea permanecen no disponibles. Lifetime, SPA de un solo pago y marcadores se excluyen.",
+      "arrSeriesTitle": "ARR por mes",
+      "arrSeriesHint": "ARR = 12 × MRR en cada instantánea. Las monedas se mantienen separadas. Cero verificado es un día capturado vacío.",
+      "verifiedZeroLabel": "0"
     }
   },
   "unifiedBillingAdmin": {
@@ -3369,7 +3374,7 @@
   },
   "billingSaasInvoices": {
     "title": "Facturas SaaS de Stripe",
-    "subtitle": "Facturas Stripe pagadas confirmadas desde Core. Las facturas Lifetime manuales permanecen en la lista inferior.",
+    "subtitle": "Facturas Stripe pagadas confirmadas desde Core. Los marcadores Lifetime manuales permanecen abajo y no son efectivo verificado.",
     "loading": "Cargando facturas de Stripe…",
     "loadError": "No se pudieron cargar las facturas de Stripe.",
     "retry": "Reintentar",
@@ -4010,5 +4015,31 @@
     "executive_insights": "Briefing ejecutivo",
     "notifications": "Notificaciones",
     "unknown": "Módulo desconocido"
+  },
+  "financeInvoiceRegister": {
+    "title": "Registro de facturas de efectivo verificado",
+    "subtitle": "Registro autoritativo de facturas para efectivo Stripe confirmado. Los marcadores Lifetime manuales se excluyen del efectivo verificado.",
+    "loading": "Cargando registro de facturas…",
+    "loadError": "No se pudo cargar el registro de facturas.",
+    "retry": "Reintentar",
+    "empty": "No hay facturas de efectivo verificado en el registro.",
+    "invoiceNumber": "Referencia de factura",
+    "customer": "Cliente",
+    "amount": "Importe",
+    "status": "Estado",
+    "issued": "Emitida",
+    "paymentStatus": "Estado del pago",
+    "recordClass": "Clase económica",
+    "stripeReference": "Evento de pago",
+    "openCustomer": "Abrir cliente",
+    "unavailable": "No disponible",
+    "statusPaid": "Pagada",
+    "classVerifiedCash": "Efectivo Stripe verificado",
+    "classPlaceholder": "Marcador Lifetime",
+    "classEntitlement": "Documento de derecho",
+    "classOther": "Documento manual",
+    "verifiedCashHint": "Usa finance_invoice_register_v1_20261205. Los marcadores EUR no son ingresos confirmados.",
+    "receiptLink": "Abrir recibo",
+    "placeholderNotCashNote": "Marcador Lifetime manual — documento de derecho, no efectivo Stripe verificado."
   }
 }

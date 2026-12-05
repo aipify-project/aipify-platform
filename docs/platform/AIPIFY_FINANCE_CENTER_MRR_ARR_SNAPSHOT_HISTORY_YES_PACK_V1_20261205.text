@@ -1,0 +1,96 @@
+# SEALED YES PACK — Platform Finance MRR/ARR snapshot history V1 (Staging)
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Definition: finance_metrics_v1_20261205
+Shared contract: lib/platform-portal/finance-metrics-contract.ts
+Prior invoice register correction: PRESERVED (not replayed)
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_STAGING_PLATFORM_FINANCE_MRR_ARR_SNAPSHOT_HISTORY_V1_20261205
+
+Environment binding for apply (when authorized):
+  Staging Supabase project ref: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw requires a SEPARATE exact YES after Staging E2E.
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FABRICATED_METRICS=NO
+AUTOMATIC_ROLLBACK=NO · HISTORICAL_BACKFILL=NO
+
+================================================================================
+EXECUTION PREREQUISITES
+================================================================================
+1. Exact YES token above
+2. Staging project auedugihkduoaikfusqe
+3. Already present from prior metric YES:
+   - _platform_finance_metrics_definition_version()
+   - _platform_finance_normalize_monthly_amount(numeric, text)
+   - get_platform_finance_mrr_by_currency()
+   - get_platform_finance_metric_series(text, date, date, text)
+   - is_platform_admin()
+4. Forward SHA256 matches seal commit blob
+5. No invented past-day snapshots (capture refuses non-UTC-today dates)
+
+================================================================================
+IMMUTABLE ARTIFACTS
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1.sql | c8914c7a74a1f48183acf6e8050903923d3b0cd2329ecb4f9ab0e6e8bd3380ce |
+| 2 | docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql | d9e06a32ee5aaf742e896697e0cd8a9a7f301687469e28fb6ce270a42dbd1807 |
+| 3 | docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql | 3e9af3a28d558da4e47f9721aea1f200ca9e51362ba6b536ba04d6051350d69b |
+
+Immutable SQL artifact commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
+Pack stamp commit: ab96dd1c104bf7127de046fda3806d9f8d571167
+Branch: agent1/finance-invoice-correction-yes-pack-20261205
+PR: https://github.com/aipify-project/aipify-platform/pull/872
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/ab96dd1c104bf7127de046fda3806d9f8d571167/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
+
+Superseded stub (do not apply):
+  docs/platform/sql-candidates/20261205200000_platform_finance_mrr_arr_snapshot_history_v1.sql
+
+================================================================================
+WHAT THE PACK INSTALLS (when YES)
+================================================================================
+- platform_finance_mrr_arr_daily_snapshots — immutable daily currency-separated MRR/ARR
+- platform_finance_mrr_arr_snapshot_audit — capture / idempotent_hit audit
+- _platform_finance_eligible_recurring_subscriptions_core() — shared eligibility
+- capture_platform_finance_mrr_arr_daily_snapshot(date) — idempotent, UTC-today only
+- get_platform_finance_metric_series — mrr/arr read snapshots; cash path unchanged
+- Cron route (code): /api/cron/platform-finance-mrr-arr-snapshot (CRON_SECRET) · vercel 20 1 * * *
+
+Eligibility excludes: Lifetime, free, platform-own, SPA one-time, invoice placeholders.
+Annual → monthly/12. Cancellations/upgrades appear only on subsequent day captures.
+Historical gaps without snapshot rows → unavailable (never invented).
+Verified zero = captured day with empty currency maps / count 0.
+
+================================================================================
+ROLLBACK / RECOVERY
+================================================================================
+Rollback candidate drops capture + restores metric_series mrr/arr to unavailable.
+Snapshot tables retained by default (history preserved).
+Destructive table drop requires separate owner instruction (commented in rollback).
+AUTOMATIC_ROLLBACK=NO.
+
+================================================================================
+FUTURE SQL POLICY
+================================================================================
+Any Production SQL error after a sealed apply requires a corrected sealed candidate
+and a separate exact owner YES before execution. Do not replay. Do not auto-rollback.
+
+Invoice register 42P10 hotfix (already applied; documented deviation; no replay):
+  docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
+  SHA256 cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9
+  Delivery commit 179440d883107068b43002ac8680968b4bc37efb
+  Deviation:
+    AIPIFY_FINANCE_CENTER_INVOICE_REGISTER_DISTINCT_ON_HOTFIX_PROTECTED_SQL_DEVIATION_V1_20261205.text
+
+END YES PACK — NO EXECUTE

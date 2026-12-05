@@ -48,6 +48,7 @@ import {
 import { formatEconomyMoney } from "@/lib/platform/economy-display";
 import {
   PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE,
+  PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE,
   formatCurrencyMapDisplay,
   parsePlatformFinanceMrrPayload,
   parsePlatformFinanceSeriesPayload,
@@ -448,6 +449,7 @@ export function PlatformPortalDashboardPanel({
   const [live, setLive] = useState<PlatformDashboardLiveView | null>(null);
   const [financeMrr, setFinanceMrr] = useState<PlatformFinanceMrrPayload | null>(null);
   const [cashSeries, setCashSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
+  const [mrrSeries, setMrrSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
@@ -461,12 +463,16 @@ export function PlatformPortalDashboardPanel({
     const seriesUrl =
       `/api/platform/billing/finance-metrics?view=series&metric=gross_collected_cash` +
       `&grain=${seriesParams.grain}&from=${seriesParams.from}&to=${seriesParams.to}`;
+    const mrrSeriesUrl =
+      `/api/platform/billing/finance-metrics?view=series&metric=mrr` +
+      `&grain=${seriesParams.grain}&from=${seriesParams.from}&to=${seriesParams.to}`;
 
     try {
-      const [res, mrrRes, seriesRes] = await Promise.all([
+      const [res, mrrRes, seriesRes, mrrSeriesRes] = await Promise.all([
         fetch("/api/platform-portal/dashboard"),
         fetch("/api/platform/billing/finance-metrics?view=mrr"),
         fetch(seriesUrl),
+        fetch(mrrSeriesUrl),
       ]);
       if (!res.ok) {
         setLoadError(true);
@@ -508,6 +514,16 @@ export function PlatformPortalDashboardPanel({
         }
       } else {
         setCashSeries(null);
+      }
+
+      if (mrrSeriesRes.ok) {
+        try {
+          setMrrSeries(parsePlatformFinanceSeriesPayload(await mrrSeriesRes.json()));
+        } catch {
+          setMrrSeries(null);
+        }
+      } else {
+        setMrrSeries(null);
       }
     } catch {
       setLoadError(true);
@@ -903,6 +919,27 @@ export function PlatformPortalDashboardPanel({
                   }
                   verifiedZeroLabel="0"
                 />
+                <div className="mt-4">
+                  <FinanceCashSeriesChart
+                    series={mrrSeries}
+                    locale={locale}
+                    unavailable={
+                      mrrSeries?.state === "unavailable"
+                        ? hubLabels.periodSeriesUnavailable
+                        : labels.unavailable
+                    }
+                    title={hubLabels.mrrLabel}
+                    hint={PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE}
+                    periodLabel={
+                      period === "7d"
+                        ? hubLabels.period7d
+                        : period === "30d"
+                          ? hubLabels.period30d
+                          : hubLabels.period12m
+                    }
+                    verifiedZeroLabel="0"
+                  />
+                </div>
               </div>
               <div className="xl:col-span-4 rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-700 dark:bg-slate-950">
                 <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">

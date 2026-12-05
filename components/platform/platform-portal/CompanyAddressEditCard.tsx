@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   canSaveCompanyAddressEdit,
   deriveCompanyAddressInvoiceFields,
@@ -73,9 +73,13 @@ type InitialValues = {
 type Props = {
   customerId: string;
   initial: InitialValues;
+  /** Prefer same-as-company when invoice is empty, matches, or needs verification. */
+  defaultCopyInvoice?: boolean;
+  /** Allow save when same-as-company repairs a Core placeholder invoice. */
+  allowSameAsCompanyRepair?: boolean;
   labels: CompanyAddressEditLabels;
   locale: string;
-  onSaved: () => void;
+  onSaved: () => void | Promise<void>;
 };
 
 function blockerMessage(
@@ -147,6 +151,8 @@ function normalizeInitial(initial: InitialValues): InitialValues {
 export function CompanyAddressEditCard({
   customerId,
   initial,
+  defaultCopyInvoice = false,
+  allowSameAsCompanyRepair = false,
   labels,
   locale,
   onSaved,
@@ -168,7 +174,7 @@ export function CompanyAddressEditCard({
   );
   const [invoiceCity, setInvoiceCity] = useState(normalizedInitial.invoiceCity);
   const [invoiceCountry, setInvoiceCountry] = useState(normalizedInitial.invoiceCountry);
-  const [copyInvoice, setCopyInvoice] = useState(false);
+  const [copyInvoice, setCopyInvoice] = useState(defaultCopyInvoice);
   const [reason, setReason] = useState("");
   const [ticket, setTicket] = useState("");
   const [confirmed, setConfirmed] = useState(false);
@@ -178,6 +184,22 @@ export function CompanyAddressEditCard({
   const [fieldErrorCode, setFieldErrorCode] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [attemptedSave, setAttemptedSave] = useState(false);
+
+  useEffect(() => {
+    if (open) return;
+    setDisplayName(normalizedInitial.displayName);
+    setWebsite(normalizedInitial.website);
+    setCompanyPhone(normalizedInitial.companyPhone);
+    setStreet(normalizedInitial.street);
+    setPostalCode(normalizedInitial.postalCode);
+    setCity(normalizedInitial.city);
+    setCountry(normalizedInitial.country);
+    setInvoiceStreet(normalizedInitial.invoiceStreet);
+    setInvoicePostalCode(normalizedInitial.invoicePostalCode);
+    setInvoiceCity(normalizedInitial.invoiceCity);
+    setInvoiceCountry(normalizedInitial.invoiceCountry);
+    setCopyInvoice(defaultCopyInvoice);
+  }, [normalizedInitial, defaultCopyInvoice, open]);
 
   const formValues = {
     displayName,
@@ -201,12 +223,14 @@ export function CompanyAddressEditCard({
     initial: normalizedInitial,
     values: formValues,
     busy,
+    allowSameAsCompanyRepair,
   });
 
   const canSave = canSaveCompanyAddressEdit({
     initial: normalizedInitial,
     values: formValues,
     busy,
+    allowSameAsCompanyRepair,
   });
 
   const visibleBlockers = blockers
@@ -238,7 +262,7 @@ export function CompanyAddressEditCard({
     setInvoicePostalCode(next.invoicePostalCode);
     setInvoiceCity(next.invoiceCity);
     setInvoiceCountry(next.invoiceCountry);
-    setCopyInvoice(false);
+    setCopyInvoice(defaultCopyInvoice);
     setReason("");
     setTicket("");
     setConfirmed(false);
@@ -303,10 +327,18 @@ export function CompanyAddressEditCard({
         setBusy(false);
         return;
       }
-      onSaved();
+      // Persist success only after Core accepted the write; then refresh summary.
+      await onSaved();
       setSuccess(labels.success);
       setOpen(false);
-      reset();
+      setReason("");
+      setTicket("");
+      setConfirmed(false);
+      setConfirmInvoice(false);
+      setAttemptedSave(false);
+      setError(null);
+      setFieldErrorCode(null);
+      // Field state syncs from refreshed `initial` via effect while closed.
     } catch {
       setError(labels.errorGeneric);
     } finally {

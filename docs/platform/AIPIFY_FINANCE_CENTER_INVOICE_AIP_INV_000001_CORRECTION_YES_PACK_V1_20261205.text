@@ -1,0 +1,161 @@
+# SEALED YES PACK — Platform Finance invoice register correction (AIP-INV-000001)
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Definition: finance_invoice_register_v1_20261205
+Shared contract: lib/platform-portal/finance-metrics-contract.ts (+ invoice register constants)
+Prerequisite investigation (accepted root cause):
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_OWNER_QA_INVESTIGATION_RESULT_V1_20261205.text
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+
+Environment binding for apply (when authorized):
+  Production Supabase project ref: qbcqoixhrvhnuwphefvw
+Optional Staging-first: auedugihkduoaikfusqe (same SQL bytes; preserve guards may no-op if fixtures absent)
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until token)
+AUTOMATIC_ROLLBACK=NO · FABRICATED_METRICS=NO · PRODUCTION_FIXTURES=NO
+
+================================================================================
+IMMUTABLE ARTIFACTS
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql | 85f7e58528d1102056a5dc7516d377682a2d899fe1d3ab7301d0f798c27d5f36 |
+| 2 | docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql | 1a589a1f263d676a38d5ed1a9d79436cb6d6a5ef76451eb450e78a1bbacf2746 |
+| 3 | docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_verify_readonly.sql | 43a69db4067b08969db5c4b7c651a82643ce9dfb617d51327ed01d24941afb04 |
+
+Immutable SQL artifact commit: fa84f1847159f2be7788a3df7e111fc93b2b1cee
+Pack links commit: dd134682da0cbcad0ef24caf56dcba98878e4ac5
+Branch: agent1/finance-invoice-correction-yes-pack-20261205
+PR: https://github.com/aipify-project/aipify-platform/pull/872
+PR #851: NOT rebuilt. Audit docs consolidated into this Finance release from
+  origin/agent1/finance-mrr-arr-production-result-20261205 @ 1a3a74f5609cfa4e62875fc15c17f84be942de48
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/dd134682da0cbcad0ef24caf56dcba98878e4ac5/docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+
+Downloads mirror (local):
+  ~/Downloads/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+
+================================================================================
+EXACT AFFECTED / PRESERVED RECORDS (Production)
+================================================================================
+
+PRESERVE (must remain after apply):
+| Record | Identity | Notes |
+|--------|----------|-------|
+| payment_events | evt_1UhA4zJYPkrdM68VOOjFcV3j | NOK 49900 · payment_succeeded · invoice in_1UhA4YJYPkrdM68V13P7M7DG |
+| SPA activation | payment_ref=evt_1UhA4zJY… · starter | Sales Partner Starter |
+| Lifetime subscription | bf8a5bcc-92b6-4f1e-bc65-de8c1bafb26f | active · billing_cycle=lifetime · provider=manual |
+| Historical invoice row | 5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf · AIP-INV-000001 | amount 299.00 EUR UNCHANGED · not deleted |
+
+MUTATE / CREATE (on YES apply only):
+| Object | Action |
+|--------|--------|
+| platform_invoice_economic_classifications | UPSERT class=manual_lifetime_placeholder for invoice 5ddc5fbb… |
+| get_platform_finance_invoice_register(boolean) | CREATE OR REPLACE read model |
+| _platform_finance_invoice_register_definition_version() | CREATE OR REPLACE |
+
+NOT touched:
+  payment_events rows · SPA rows · subscription amounts/status · invoices.amount/currency/status
+  No INSERT into invoices for NOK 499 (projection avoids duplicates)
+  No Stripe API writes
+
+================================================================================
+EXPECTED FINANCIAL TOTALS — BEFORE (Production RO baseline 2026-12-05)
+================================================================================
+| Metric | Value |
+|--------|-------|
+| public.invoices rows | 1 (AIP-INV-000001 EUR 299 paid placeholder) |
+| Verified Stripe cash (payment_events evt_ canonical) | NOK 499.00 (one economic collection) |
+| EUR verified Stripe cash | 0 |
+| SPA starter activations for evt_1UhA4zJY… | 1 |
+| Lifetime subscription active | 1 |
+| MRR by currency (finance_metrics_v1_20261205) | {} verified zero (SPA/Lifetime excluded) |
+| ARR by currency | {} verified zero |
+| Historical MRR/ARR series | unavailable (snapshots not persisted) |
+| Classification rows | 0 (table absent) |
+| Verified-cash invoice register RPC | absent |
+
+================================================================================
+EXPECTED FINANCIAL TOTALS — AFTER (when YES applied; not applied now)
+================================================================================
+| Metric | Value |
+|--------|-------|
+| public.invoices rows | 1 (same EUR 299 row; amount/currency unchanged) |
+| Classification | 1 × manual_lifetime_placeholder for AIP-INV-000001 |
+| get_platform_finance_invoice_register(true) | includes NOK 499 Stripe projection (in_1UhA4YJY…); excludes EUR 299 placeholder |
+| get_platform_finance_invoice_register(false) | includes both: placeholder (classed) + NOK 499 projection |
+| payment_events count for evt_1UhA4zJY… | unchanged (=1) |
+| SPA count | unchanged (=1) |
+| Lifetime active | unchanged (=1) |
+| Duplicate invoices for in_1UhA4YJY… | 0 stored inserts; projection only |
+| MRR/ARR | unchanged (still exclude Lifetime + SPA from recurring MRR) |
+| Gross cash series | unchanged NOK 499 (already from payment_events) |
+
+================================================================================
+PREFLIGHT (mandatory before any apply)
+================================================================================
+1. Exact owner token above + Production ref qbcqoixhrvhnuwphefvw
+2. SHA256 of files (1)(2)(3) match this pack + git blob at seal commit
+3. Preserve inventory matches BEFORE table (pe_499=1, spa=1, lifetime=1, AIP-INV-000001 EUR 299)
+4. Confirm SQL_APPLY intent is invoice register correction only (no MRR snapshot SQL)
+5. Confirm no Stripe write tooling attached
+
+================================================================================
+POSTFLIGHT (mandatory after apply)
+================================================================================
+1. Run verify_readonly SQL (3)
+2. classification_table_present=true · register_rpc_present=true · definition_version match
+3. verified_cash_register contains NOK 499 / in_1UhA4YJY… · does NOT contain AIP-INV-000001
+4. full_register contains AIP-INV-000001 with record_class=manual_lifetime_placeholder
+5. Preserve counts unchanged; invoices.amount still 299.00 EUR
+6. anon/public EXECUTE denied on new RPC
+7. Dashboard / Sales / Finance Center / Customer Invoices / Agreements consumers must use
+   finance_metrics_v1_20261205 + finance_invoice_register_v1_20261205 (Agent 2 shared)
+
+================================================================================
+SURFACE RECONCILIATION (one Core contract)
+================================================================================
+| Surface | Cash / invoice truth |
+|---------|----------------------|
+| Sales Register | payment_events evt_ (NOK 499) |
+| Finance Overview cash series | get_platform_finance_metric_series gross_collected_cash |
+| Finance / Platform invoice register | get_platform_finance_invoice_register (this pack) |
+| Legacy list_platform_invoices | still returns raw invoices table — UI must not treat placeholder as verified cash after classification |
+| SaaS invoice Core projection | saas-invoices-read from payment_events (already projects in_) |
+| Customer Agreements / Lifetime | subscription bf8a5bcc… entitlement preserved |
+| MRR/ARR | get_platform_finance_mrr_by_currency — excludes Lifetime + SPA |
+
+================================================================================
+REMAINING CONSOLIDATED FINANCE SCOPE (not in this YES)
+================================================================================
+1. Immutable MRR/ARR snapshot history so metric_series('mrr'|'arr') can return state=value
+   — requires SEPARATE protected SQL YES; do not invent historical MRR/ARR
+2. Ordinary UI thin-client wiring to get_platform_finance_invoice_register after this SQL YES
+3. PR #851 docs merge when Vercel green (do not rebuild obsolete branch repeatedly)
+
+================================================================================
+ROLLBACK / RECOVERY
+================================================================================
+File (2) only: DROP register RPC + helper + classification table.
+Historical invoice EUR 299 row remains. Stripe cash / SPA / Lifetime untouched.
+Requires separate explicit owner YES to roll back. AUTOMATIC_ROLLBACK=NO.
+
+================================================================================
+SEAL FOOTER (filled after commit/push)
+================================================================================
+Immutable artifact commit: fa84f1847159f2be7788a3df7e111fc93b2b1cee
+YES pack path:
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+
+END OF SEALED YES PACK.

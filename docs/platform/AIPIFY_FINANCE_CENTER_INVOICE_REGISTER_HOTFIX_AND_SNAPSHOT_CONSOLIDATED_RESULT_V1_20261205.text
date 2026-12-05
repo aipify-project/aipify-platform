@@ -1,0 +1,79 @@
+# RESULT — Invoice register LIVE verification + MRR/ARR snapshot Staging YES pack
+Date: 2026-12-05
+Agent: 1
+SQL_APPLY (snapshot)=NO · STRIPE_WRITES=NO · AUTOMATIC_ROLLBACK=NO · FABRICATED_METRICS=NO
+
+================================================================================
+1. INVOICE REGISTER — PRODUCTION PASS (preserved)
+================================================================================
+Production ref alias: qbcqoixhrvhnuwphefvw
+YES alias: YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+
+Verified once (RO, no replay):
+  inv_def=finance_invoice_register_v1_20261205
+  placeholder_class=manual_lifetime_placeholder
+  verified_nok_499=1 · placeholder_in_verified=0
+  eur_preserved=1 · pe_preserved=1 · spa_preserved=1 · lifetime_preserved=1
+
+Immutable sealed apply: fa84f1847159f2be7788a3df7e111fc93b2b1cee · SHA 85f7e585…
+YES pack: dd134682da0cbcad0ef24caf56dcba98878e4ac5
+
+--------------------------------------------------------------------------------
+42P10 HOTFIX DEVIATION (outside sealed forward; already applied; no replay)
+--------------------------------------------------------------------------------
+Root cause: DISTINCT ON (stripe_invoice_id) vs ORDER BY expression mismatch.
+Hotfix file:
+  docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
+SHA256: cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9
+Immutable delivery commit: 179440d883107068b43002ac8680968b4bc37efb
+Scope: CREATE OR REPLACE get_platform_finance_invoice_register(boolean) only
+Recovery: re-apply parent function from fa84f184 (broken) OR parent rollback DROP
+  — either requires separate owner YES. AUTOMATIC_ROLLBACK=NO. Do not replay hotfix.
+Policy: future SQL errors require a corrected sealed candidate + separate exact YES.
+
+Deviation doc:
+  AIPIFY_FINANCE_CENTER_INVOICE_REGISTER_DISTINCT_ON_HOTFIX_PROTECTED_SQL_DEVIATION_V1_20261205.text
+
+================================================================================
+2. MRR/ARR SNAPSHOT HISTORY — APPLY-READY STAGING YES PACK (NOT EXECUTED)
+================================================================================
+Token: YES_STAGING_PLATFORM_FINANCE_MRR_ARR_SNAPSHOT_HISTORY_V1_20261205
+Target: auedugihkduoaikfusqe (Production separate YES later)
+
+| Artifact | SHA256 |
+|----------|--------|
+| Forward 20261205210000_…_v1.sql | c8914c7a74a1f48183acf6e8050903923d3b0cd2329ecb4f9ab0e6e8bd3380ce |
+| Rollback …_rollback.sql | d9e06a32ee5aaf742e896697e0cd8a9a7f301687469e28fb6ce270a42dbd1807 |
+| Verify RO …_verify_readonly.sql | 3e9af3a28d558da4e47f9721aea1f200ca9e51362ba6b536ba04d6051350d69b |
+
+YES pack:
+  docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
+
+Installs: daily immutable snapshot storage · UTC-today capture only · currency MRR/ARR ·
+eligible recurring only · idempotent · audit · metric_series wiring · cron route
+No invented historical MRR/ARR. Gaps unavailable. Verified zero ≠ missing data.
+
+================================================================================
+3. UI / SHARED CONTRACTS
+================================================================================
+finance_metrics_v1_20261205 · finance_invoice_register_v1_20261205
+Finance Overview + Platform Dashboard MRR/ARR series charts + i18n
+Cron: /api/cron/platform-finance-mrr-arr-snapshot (CRON_SECRET) · vercel 20 1 * * *
+
+================================================================================
+4. PR #872 / LIVE
+================================================================================
+Seal/delivery commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
+PR: https://github.com/aipify-project/aipify-platform/pull/872
+Merge when mandatory checks green · ordinary auto-merge · no #851 rebuild
+
+================================================================================
+5. OWNER QA (after code LIVE; snapshot SQL still unapplied until Staging YES)
+================================================================================
+1. /platform — cash NOK 499; MRR chart Unavailable until snapshots exist
+2. /platform/billing — overview KPIs + cash + MRR/ARR chart shells
+3. /platform/billing/invoices — verified cash register NOK 499; placeholder classed
+4. /platform/billing/sales — SPA NOK 499 preserved
+5. After Staging YES: capture once → metric_series mrr/arr state=value for today
+
+END RESULT — STOP

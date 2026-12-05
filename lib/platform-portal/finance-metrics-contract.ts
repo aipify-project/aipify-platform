@@ -6,6 +6,10 @@
 
 export const PLATFORM_FINANCE_METRICS_DEFINITION_VERSION = "finance_metrics_v1_20261205" as const;
 
+/** Invoice register read-model definition (Agent 1/2 shared). Requires Core RPC after separate SQL YES. */
+export const PLATFORM_FINANCE_INVOICE_REGISTER_DEFINITION_VERSION =
+  "finance_invoice_register_v1_20261205" as const;
+
 export const PLATFORM_FINANCE_MRR_DEFINITION =
   "MRR is normalized recurring SaaS subscription value; annual divided by 12; excludes lifetime, one-time, free, internal platform-own, and Sales Partner paid license activations.";
 
@@ -14,6 +18,18 @@ export const PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE =
 
 export const PLATFORM_FINANCE_FX_NOTE =
   "Currencies are never mixed. Cross-currency totals require a separate approved FX contract.";
+
+export const PLATFORM_FINANCE_INVOICE_PLACEHOLDER_NOTE =
+  "Manual Lifetime placeholder invoices (KID-PLACEHOLDER / null Stripe payment id) are entitlement documents, not verified Stripe cash.";
+
+export const PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE =
+  "MRR/ARR trend series use immutable daily snapshots only. Days without a snapshot stay unavailable. Verified zero is an empty captured day, not missing data. Lifetime, SPA one-time, and invoice placeholders are excluded.";
+
+export type PlatformFinanceInvoiceRecordClass =
+  | "verified_stripe_cash"
+  | "manual_lifetime_placeholder"
+  | "entitlement_document"
+  | "other_manual";
 
 export type FinanceMetricState = "value" | "unavailable";
 
@@ -231,4 +247,136 @@ export function formatCurrencyMapDisplay(
     .map(([currency, amount]) => formatMoney(amount, currency))
     .filter(Boolean) as string[];
   return parts.length > 0 ? parts.join(" · ") : unavailable;
+}
+
+export type PlatformFinanceInvoiceRegisterRow = {
+  rowId: string;
+  source: string;
+  documentNumber: string | null;
+  status: string | null;
+  currency: string | null;
+  amountMajor: number | null;
+  organizationId: string | null;
+  subscriptionId: string | null;
+  providerPaymentId: string | null;
+  kidNumber: string | null;
+  issuedAt: string | null;
+  paidAt: string | null;
+  createdAt: string | null;
+  recordClass: PlatformFinanceInvoiceRecordClass | string;
+  providerEventId: string | null;
+  stripeInvoiceId: string | null;
+  stripeSubscriptionId: string | null;
+  definitionVersion: string;
+};
+
+export type PlatformFinanceInvoiceRegisterPayload = {
+  definitionVersion: string;
+  verifiedCashOnly: boolean;
+  state: FinanceMetricState;
+  rows: PlatformFinanceInvoiceRegisterRow[];
+  coreContractMissing: boolean;
+  placeholderNote: string;
+  cashVsAccountingNote: string;
+  fxNote: string;
+};
+
+/** Heuristic for stored invoice rows when classification RPC is not in the list payload. */
+export function inferStoredInvoiceEconomicClass(input: {
+  kidNumber?: string | null;
+  providerPaymentId?: string | null;
+}): PlatformFinanceInvoiceRecordClass {
+  const kid = typeof input.kidNumber === "string" ? input.kidNumber : "";
+  const provider = typeof input.providerPaymentId === "string" ? input.providerPaymentId : "";
+  if (kid.startsWith("KID-PLACEHOLDER") && !provider) {
+    return "manual_lifetime_placeholder";
+  }
+  if (provider.startsWith("in_")) return "verified_stripe_cash";
+  return "other_manual";
+}
+
+export function unavailableInvoiceRegisterPayload(
+  reason: string,
+  verifiedCashOnly = true,
+): PlatformFinanceInvoiceRegisterPayload {
+  return {
+    definitionVersion: PLATFORM_FINANCE_INVOICE_REGISTER_DEFINITION_VERSION,
+    verifiedCashOnly,
+    state: "unavailable",
+    rows: [],
+    coreContractMissing: reason === "invoice_register_feed_not_wired",
+    placeholderNote: PLATFORM_FINANCE_INVOICE_PLACEHOLDER_NOTE,
+    cashVsAccountingNote: PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE,
+    fxNote: PLATFORM_FINANCE_FX_NOTE,
+  };
+}
+
+export function parsePlatformFinanceInvoiceRegisterPayload(
+  raw: unknown,
+): PlatformFinanceInvoiceRegisterPayload {
+  const row = asRecord(raw);
+  if (!row) return unavailableInvoiceRegisterPayload("invoice_register_feed_not_wired");
+
+  const rowsRaw = Array.isArray(row.rows) ? row.rows : [];
+  const rows: PlatformFinanceInvoiceRegisterRow[] = [];
+  for (const entry of rowsRaw) {
+    const item = asRecord(entry);
+    if (!item) continue;
+    const amountRaw = item.amount_major;
+    const amountMajor =
+      typeof amountRaw === "number"
+        ? amountRaw
+        : amountRaw == null
+          ? null
+          : Number(amountRaw);
+    rows.push({
+      rowId: typeof item.row_id === "string" ? item.row_id : String(item.row_id ?? ""),
+      source: typeof item.source === "string" ? item.source : "unknown",
+      documentNumber:
+        typeof item.document_number === "string" ? item.document_number : null,
+      status: typeof item.status === "string" ? item.status : null,
+      currency:
+        typeof item.currency === "string" ? item.currency.trim().toUpperCase() : null,
+      amountMajor: amountMajor != null && Number.isFinite(amountMajor) ? amountMajor : null,
+      organizationId:
+        typeof item.organization_id === "string" ? item.organization_id : null,
+      subscriptionId:
+        typeof item.subscription_id === "string" ? item.subscription_id : null,
+      providerPaymentId:
+        typeof item.provider_payment_id === "string" ? item.provider_payment_id : null,
+      kidNumber: typeof item.kid_number === "string" ? item.kid_number : null,
+      issuedAt: typeof item.issued_at === "string" ? item.issued_at : null,
+      paidAt: typeof item.paid_at === "string" ? item.paid_at : null,
+      createdAt: typeof item.created_at === "string" ? item.created_at : null,
+      recordClass:
+        typeof item.record_class === "string" ? item.record_class : "other_manual",
+      providerEventId:
+        typeof item.provider_event_id === "string" ? item.provider_event_id : null,
+      stripeInvoiceId:
+        typeof item.stripe_invoice_id === "string" ? item.stripe_invoice_id : null,
+      stripeSubscriptionId:
+        typeof item.stripe_subscription_id === "string"
+          ? item.stripe_subscription_id
+          : null,
+      definitionVersion:
+        typeof item.definition_version === "string"
+          ? item.definition_version
+          : PLATFORM_FINANCE_INVOICE_REGISTER_DEFINITION_VERSION,
+    });
+  }
+
+  const stateRaw = typeof row.state === "string" ? row.state : "";
+  return {
+    definitionVersion:
+      typeof row.definition_version === "string" && row.definition_version
+        ? row.definition_version
+        : PLATFORM_FINANCE_INVOICE_REGISTER_DEFINITION_VERSION,
+    verifiedCashOnly: row.verified_cash_only !== false,
+    state: stateRaw === "value" ? "value" : "unavailable",
+    rows,
+    coreContractMissing: false,
+    placeholderNote: PLATFORM_FINANCE_INVOICE_PLACEHOLDER_NOTE,
+    cashVsAccountingNote: PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE,
+    fxNote: PLATFORM_FINANCE_FX_NOTE,
+  };
 }

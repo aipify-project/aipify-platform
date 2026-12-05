@@ -1,0 +1,96 @@
+# RESULT — Core customer identity + company form journey (Agent 1 consolidated)
+Date: 2026-12-05
+Task: AIPIFY_CORE_CUSTOMER_IDENTITY_AND_PROFILE_REUSE_COMPLETE_V1
+Feature owner: PLATFORM ADMIN (+ APP reuse readers)
+SQL_APPLY=NO · STRIPE_WRITES=NO · HISTORICAL_INVOICE_MUTATION=NO · FABRICATED_METRICS=NO
+PR: https://github.com/aipify-project/aipify-platform/pull/877
+Commit: 9e0c957ec (on agent1/customer-identity-profile-reuse-20261205)
+
+================================================================================
+1. ROOT CAUSE (authenticated read / summary vs edit)
+================================================================================
+Shared Core sources were already correct (organization_registration_profiles +
+payment_profiles via loadCustomer360CompanyAndInvoices). Summary looked empty /
+"unregistered" for the wrong reasons:
+
+1. Summary rendered Address line 2 + Region as "not registered" even though Core
+   has no columns for those fields — false empty-state noise.
+2. Invoice placeholder rows (Billing address pending / 0000) surfaced as
+   needs_verification while the edit form could still show company website/phone
+   and (via fallback) company street — journey felt inconsistent.
+3. Edit defaulted copyInvoice=false and could seed invoice inputs from the
+   placeholder; same-as-company repair could be blocked as "nothingChanged".
+4. Full-page reload after save flashed loading and could race form reset against
+   stale props before summary refresh completed.
+
+No competing customer registry was created. Existing financial records untouched.
+
+================================================================================
+2. SINGLE SOURCE OF TRUTH (mapping)
+================================================================================
+Contract: customer_identity_profile_v1_20261205
+Module: lib/customer-identity-profile/source-map.ts
+
+| Concern | Authoritative source |
+|---------|----------------------|
+| Personal name / login / phone | users.* · auth.users.* |
+| Company display name | companies.name |
+| Legal name / org number | customers.company_name · organization_registration_profiles |
+| Company address / web / phone | organization_registration_profiles.* |
+| Billing / invoice address | payment_profiles.* (may equal company) |
+| Authorized contact | customers.full_name / phone / email |
+| Unsupported presentation | line2 · region (no Core columns) |
+
+Personal vs company remain separate. Legal name / organization number stay on
+the existing high-risk identity path.
+
+Downstream consumers (reuse, no duplicate forms): APP profile company tab,
+Platform Customer Center, agreements, Finance Center, billing invoices,
+Sales Partner company step, Email Studio / Page Studio / Support context.
+
+APP loadAccountCompanyProfile now builds through buildCustomerCompanyProfile
+(shared Platform contract).
+
+================================================================================
+3. FIXES SHIPPED (code)
+================================================================================
+- Hide unsupported line2/region unless a value exists
+- buildCompanyAddressEditInitialFromProfile — no placeholder invoice seed;
+  prefer same-as-company when empty / match / needs_verification
+- allowSameAsCompanyRepair save path when Core invoice quality needs verification
+- Soft reload after successful PATCH (no false success; await Core ok + refresh)
+- Sync closed form state from refreshed initial props
+- i18n needsVerificationBody updated en/no/sv/da/pl/uk/es
+
+Write path unchanged: update_platform_portal_customer_company_address (already LIVE).
+Never overwrites populated company fields with empty strings for street/city/postal
+(validation rejects empty). Website/phone empty clears only when explicitly sent.
+Historical invoices not mutated. Stripe not touched. No new SQL required.
+
+================================================================================
+4. READ / EDIT / SAVE / RELOAD JOURNEY (evidence)
+================================================================================
+1. GET /api/platform-portal/customers/:id → companyProfile from Core tables
+2. Summary shows registered Core fields only (no fake line2/region)
+3. Edit opens from buildCompanyAddressEditInitialFromProfile
+4. PATCH /api/platform-portal/customers/:id/company-address → RPC; success only if ok
+5. Soft load refreshes companyProfile without blanking the tab
+6. Invoice same-as-company clears placeholder via copyCompanyToInvoice
+
+Unit evidence:
+  npx tsx --test lib/platform-portal/company-address-edit-form.test.ts
+  npx tsx --test lib/platform-portal/customer-company-address.test.ts
+
+Functional COMPLETE requires owner browser QA on a live customer with:
+  - populated company street/website/phone
+  - placeholder or empty invoice address
+Owner confirms summary + edit + save + reload align.
+
+================================================================================
+5. SQL / YES
+================================================================================
+No new protected SQL pack required for this journey fix.
+Existing company-address write RPC remains the write contract.
+Future legal-name / registration-number changes keep separate high-risk YES.
+
+END RESULT

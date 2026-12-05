@@ -54,6 +54,7 @@ import {
 import { PlatformPortalCustomerIdentityPanel } from "@/components/platform/platform-portal/PlatformPortalCustomerIdentityPanel";
 import { PrimaryContactEditCard } from "@/components/platform/platform-portal/PrimaryContactEditCard";
 import { CompanyAddressEditCard } from "@/components/platform/platform-portal/CompanyAddressEditCard";
+import { buildCompanyAddressEditInitialFromProfile } from "@/lib/platform-portal/company-address-edit-form";
 import type { PlatformCustomerIdentityLabels } from "@/lib/platform-portal/customer-identity-labels";
 import {
   parsePlatformPortalWebsiteKompisStatus,
@@ -819,13 +820,16 @@ function AddressFields({
   const address = labels.companyAddress;
   const show = (value: string | null) =>
     registeredOrEmpty(value, ready, labels.notRegistered, address.unavailable);
+  // Core has no line2/region columns today — never show false "not registered".
+  const showLine2 = Boolean(line2?.trim());
+  const showRegion = Boolean(region?.trim());
   return (
     <dl className="grid gap-0 sm:grid-cols-2 sm:gap-x-6">
       <DetailRow label={address.street}>{show(street)}</DetailRow>
-      <DetailRow label={address.line2}>{show(line2)}</DetailRow>
+      {showLine2 ? <DetailRow label={address.line2}>{show(line2)}</DetailRow> : null}
       <DetailRow label={address.postalCode}>{show(postalCode)}</DetailRow>
       <DetailRow label={address.city}>{show(city)}</DetailRow>
-      <DetailRow label={address.region}>{show(region)}</DetailRow>
+      {showRegion ? <DetailRow label={address.region}>{show(region)}</DetailRow> : null}
       <DetailRow label={address.country}>{show(country)}</DetailRow>
       {website !== undefined ? (
         <DetailRow label={address.website}>{show(website)}</DetailRow>
@@ -858,7 +862,7 @@ function CompanyAddressSection({
   profile: CustomerCompanyProfile | undefined;
   labels: PlatformPortalCustomerDetailLabels;
   locale: string;
-  onSaved: () => void;
+  onSaved: () => void | Promise<void>;
 }) {
   const companyReady = profile?.readState === "ready";
   const invoiceReady = profile?.invoiceAddress.readState === "ready";
@@ -874,6 +878,10 @@ function CompanyAddressSection({
         labels.notRegistered,
         labels.companyAddress.unavailable,
       );
+  const editInitial = buildCompanyAddressEditInitialFromProfile({
+    displayName: customerName,
+    profile,
+  });
 
   return (
     <div className="space-y-4">
@@ -939,19 +947,9 @@ function CompanyAddressSection({
       <CompanyAddressEditCard
         customerId={customerId}
         locale={locale}
-        initial={{
-          displayName: customerName,
-          website: profile?.website ?? "",
-          companyPhone: profile?.phone ?? "",
-          street: profile?.street ?? "",
-          postalCode: profile?.postalCode ?? "",
-          city: profile?.city ?? "",
-          country: profile?.country ?? "",
-          invoiceStreet: profile?.invoiceAddress.street ?? profile?.street ?? "",
-          invoicePostalCode: profile?.invoiceAddress.postalCode ?? profile?.postalCode ?? "",
-          invoiceCity: profile?.invoiceAddress.city ?? profile?.city ?? "",
-          invoiceCountry: profile?.invoiceAddress.country ?? profile?.country ?? "",
-        }}
+        initial={editInitial.values}
+        defaultCopyInvoice={editInitial.copyInvoice}
+        allowSameAsCompanyRepair={invoiceQuality === "needs_verification"}
         labels={{
           ...labels.companyAddressEdit,
           displayName: labels.customerName,
@@ -1168,9 +1166,12 @@ export function PlatformPortalCustomerDetailPanel({
     [pathname, router],
   );
 
-  const load = useCallback(async () => {
-    setLoadState({ kind: "loading" });
-    setCopiedKey(null);
+  const load = useCallback(async (opts?: { soft?: boolean }) => {
+    const soft = opts?.soft === true;
+    if (!soft) {
+      setLoadState({ kind: "loading" });
+      setCopiedKey(null);
+    }
 
     try {
       const res = await fetch(`/api/platform-portal/customers/${customerId}`, {
@@ -1190,7 +1191,7 @@ export function PlatformPortalCustomerDetailPanel({
         return;
       }
       if (!res.ok) {
-        setLoadState({ kind: "error" });
+        if (!soft) setLoadState({ kind: "error" });
         return;
       }
 
@@ -1198,18 +1199,18 @@ export function PlatformPortalCustomerDetailPanel({
       try {
         body = await res.json();
       } catch {
-        setLoadState({ kind: "error" });
+        if (!soft) setLoadState({ kind: "error" });
         return;
       }
 
       if (!isDetailPayload(body)) {
-        setLoadState({ kind: "error" });
+        if (!soft) setLoadState({ kind: "error" });
         return;
       }
 
       setLoadState({ kind: "success", data: body });
     } catch {
-      setLoadState({ kind: "error" });
+      if (!soft) setLoadState({ kind: "error" });
     }
   }, [customerId]);
 
@@ -1605,9 +1606,7 @@ export function PlatformPortalCustomerDetailPanel({
               profile={data.companyProfile}
               labels={labels}
               locale={locale}
-              onSaved={() => {
-                void load();
-              }}
+              onSaved={() => load({ soft: true })}
             />
           ) : null}
 

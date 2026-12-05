@@ -1,0 +1,133 @@
+# RESULT — Production apply Platform Finance MRR / ARR / metric series V1
+Date: 2026-12-05
+Agent: 1 (Finance Center Phase B + C)
+Feature owner: PLATFORM ADMIN
+Shared read contract: Agent 2 via `lib/platform-portal/finance-metrics-contract.ts`
+
+================================================================================
+STATUS
+================================================================================
+
+| Flag | Value |
+|------|-------|
+| PRODUCTION_SQL_APPLY | YES — exact sealed SQL once on qbcqoixhrvhnuwphefvw |
+| PRODUCTION_HOTFIX | YES — unix-epoch `created` parse for cash series only |
+| PRODUCTION_PREFLIGHT | PASS |
+| PRODUCTION_POSTFLIGHT | PASS |
+| STAGING_REPLAY | NO |
+| PHASE_C_CODE | LIVE on main via #847 (0963ce3a) |
+| STRIPE_WRITES | NO |
+| FINANCIAL_MUTATIONS | NO (no payment/invoice/SPA row changes) |
+| PRODUCTION_FIXTURES | NO |
+| FABRICATED_METRICS | NO |
+| AUTOMATIC_ROLLBACK | NO |
+| OVERALL_COMPLETE | true (Core + Phase C contract; owner visual QA pending) |
+
+Owner token executed:
+  YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+
+Environment:
+  Production Supabase project ref: qbcqoixhrvhnuwphefvw
+  Staging auedugihkduoaikfusqe: not replayed
+
+Immutable SQL artifact commit: fd1db14c6131a4345ef6ed98a75060e04fc237e9
+PR #847 merge: 0963ce3a87c163e0e266a88fd7f1ae191ddaf9d0
+
+================================================================================
+SEALED ARTIFACTS
+================================================================================
+
+| File | SHA256 |
+|------|--------|
+| 20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql | 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52 |
+| staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c |
+| staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
+| 20261205083000_production_platform_finance_metric_series_unix_ts_hotfix_v1.sql | 22f559e796cb94a18f7abc68842b4fbd3efcd7cdf0e92d01e965c33196e4defc |
+
+================================================================================
+PREFLIGHT (PASS)
+================================================================================
+- Exact Production YES + ref qbcqoixhrvhnuwphefvw
+- SHA256 forward/rollback/verify matched pack + fd1db14c blob
+- Preserve inventory BEFORE apply:
+  pe_499_count=1 · spa_499_count=1 · inv_eur299_count=1
+  pe_total=3 · spa_total=1 · inv_total=1
+- Functions absent before apply (no replay)
+
+================================================================================
+APPLY (PASS — once) + HOTFIX
+================================================================================
+1) Forward sealed SQL applied once (12674 bytes) → RPCs created
+2) Postflight cash series hit Production Stripe payload shape:
+   raw_payload.created = Unix epoch string → parent `::timestamptz` raised 22008
+3) Hotfix CREATE OR REPLACE get_platform_finance_metric_series only
+   (ISO timestamp OR Unix epoch OR pe.created_at fallback)
+   SHA256 22f559e796cb94a18f7abc68842b4fbd3efcd7cdf0e92d01e965c33196e4defc
+4) No payment_events / SPA / invoices row mutations
+
+================================================================================
+ACTUAL PRODUCTION METRIC VALUES (postflight)
+================================================================================
+
+Definition: finance_metrics_v1_20261205
+
+get_platform_finance_mrr_by_currency():
+  mrr_state = value
+  mrr_by_currency = {}
+  arr_by_currency = {}
+  eligible_subscription_count = 0
+  arr_derived_from = mrr_by_currency_x_12
+  → verified zero (SPA Starter one-time activation correctly excluded from recurring MRR)
+
+get_platform_finance_metric_series('gross_collected_cash', last 12 months, month):
+  state = value
+  rows = [
+    { currency: "NOK", bucket_start: "2026-11-01", value: 499, source: "payment_events" }
+  ]
+  → authoritative confirmed cash; economic-deduped evt_1UhA4zJY… = 499,00 NOK
+
+get_platform_finance_metric_series('mrr'|'arr'):
+  state = unavailable
+  reason = historical_mrr_snapshots_not_persisted
+  → no fabricated historical MRR/ARR
+
+Access:
+  anon EXECUTE = false · public EXECUTE = false
+  unauthenticated call denied · is_platform_admin() required
+
+Preserve AFTER (unchanged):
+  pe_499_count=1 · amount_total=49900 (NOK)
+  spa_499_count=1 · license_level_key=starter · payment_ref=evt_1UhA4zJY…
+  inv_eur299_count=1 · AIP-INV-000001 · EUR 299,00 · paid
+
+================================================================================
+PHASE C — Finance Center integration
+================================================================================
+Already merged on main (#847):
+- lib/platform-portal/finance-metrics-contract.ts (Agent 1/2 shared)
+- GET /api/platform/billing/finance-metrics
+- BillingCommerceOverviewPanel + FinanceCashSeriesChart consumers
+- Locales en/no/sv/da/pl/uk/es
+
+One Core economy engine — Agent 2 must reuse the contract; no parallel MRR math.
+
+================================================================================
+DEPLOYMENT / LIVE
+================================================================================
+Code: on origin/main via #847 (0963ce3a) — Phase C thin consumers LIVE with main deploy pipeline.
+Core RPCs: LIVE on Production qbcqoixhrvhnuwphefvw (sealed apply + unix-ts hotfix).
+Hotfix SQL candidate + this RESULT: committed on Agent 1 branch for ordinary merge.
+
+================================================================================
+OWNER VISUAL QA PATHS
+================================================================================
+1. /platform/billing — Overview tab
+   - MRR / ARR cards: verified zero (empty currency maps) — not Unavailable, not fabricated FX totals
+   - Cash chart: NOK 499 in 2026-11 bucket from series RPC
+2. Confirm SPA Starter cash is NOT counted as MRR
+3. Confirm AIP-INV-000001 EUR 299 remains visible in Accounting/invoices surfaces (unchanged)
+4. Switch locale (en/no/…) — Overview metric labels localize; no raw RPC names
+
+================================================================================
+END PRODUCTION RESULT — STOP
+================================================================================
