@@ -1,0 +1,65 @@
+# SEALED YES PACK — Production company-address ensure registration CHECK constraint fix V2
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Prerequisite: Staging constraint-fix V2 applied + verified on auedugihkduoaikfusqe
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_PRODUCTION_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+
+Environment binding for apply (when authorized):
+  Production Supabase project ref: qbcqoixhrvhnuwphefvw ONLY
+  Staging: already covered by Staging token (do not re-apply Staging under this token)
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until token)
+AUTOMATIC_ROLLBACK=NO · PRODUCTION_FIXTURES=NO · HISTORICAL_INVOICE_MUTATION=NO
+NO_CUSTOMER_SPECIFIC_SQL · NO_COMPETING_REGISTRY
+
+================================================================================
+ROOT CAUSE (exact)
+================================================================================
+After Production ensure v1 was installed, company-address save still failed.
+Ensure INSERT used invalid CHECK literals:
+  employee_range = 'unspecified'  → 23514 organization_registration_profiles_employee_range_check
+  organization_type = 'customer'  → 23514 organization_registration_profiles_organization_type_check
+API mapped Postgres error → update_failed → HTTP 503 → UI errorGeneric.
+Lifetime customers still had has_reg=false after failed saves (transaction rolled back).
+NOT registration_profile_missing as the active failure mode.
+
+================================================================================
+IMMUTABLE ARTIFACTS (same sealed bytes as Staging pack)
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql | ec910d1316b0bc5807b95f4cea5bc26c2b380f153ce6e06151cc7e2ebccd2a00 |
+| 2 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql | 1f710f0fe06b483b0bc475c2b328b58f7bd9f68266e61b5c3dc78e89d0b74bb9 |
+| 3 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql | 254b4ece8b230e7e355b91d16b33758fc0b29097ec971e13977c8ac5f830c0f7 |
+
+Immutable SQL artifact commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
+
+================================================================================
+PRODUCTION VERIFY (after YES apply)
+================================================================================
+Run verify_readonly.sql on qbcqoixhrvhnuwphefvw:
+  has_valid_employee_range_literal=true
+  has_valid_organization_type_literal=true
+  has_invalid_v1_triple_literal=false
+  AIP-INV-000001 unchanged
+Then Platform Admin save for missing-reg customer → registration row created → address persists.
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+MRR/ARR · automatic SQL hotfix · Stripe · create-customer onboarding pack (separate YES)
+
+Immutable GitHub commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
+https://github.com/aipify-project/aipify-platform/commit/5be25f59f746e82f776ab1c71b5529b4356f2df5
+
+Direct links:
+https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql

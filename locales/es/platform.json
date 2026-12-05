@@ -632,6 +632,7 @@
         "errorInvalidInvoiceCity": "Introduce una ciudad de facturación válida.",
         "errorInvalidInvoiceCountry": "Selecciona un país de facturación válido.",
         "errorRegistrationProfileMissing": "Los datos de registro de la empresa aún no están configurados para este cliente. Pida a un administrador de la plataforma que aplique la actualización del perfil de registro y vuelva a intentarlo. Se conservan los valores introducidos.",
+        "errorRegistrationProfileEnsureFailed": "No se pudo crear el registro de la empresa al guardar la dirección. Se requiere una actualización de Core para las restricciones del perfil de registro. Se conservan los valores introducidos.",
         "discardUnsavedTitle": "¿Descartar los datos de empresa sin guardar?",
         "discardUnsavedBody": "Tiene cambios sin guardar. Descarte o siga editando para volver a intentar guardar.",
         "discardUnsavedConfirm": "Descartar cambios",

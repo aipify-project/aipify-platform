@@ -56,7 +56,8 @@ export async function PATCH(
               ? 404
               : result.code === "core_gate_pending"
                 ? 501
-                : result.code === "update_failed"
+                : result.code === "update_failed" ||
+                    result.code === "registration_profile_ensure_failed"
                   ? 503
                   : 400;
       return fail("Unable to update company address.", status, result.code);

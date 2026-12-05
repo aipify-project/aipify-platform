@@ -43,6 +43,28 @@ const V1_SUPERSEDED =
   assert.doesNotMatch(sql, /update_platform_portal_customer_primary_contact/);
   assert.match(readFileSync(resolve(process.cwd(), V1_SUPERSEDED), "utf8"), /SUPERSEDED/);
   assert.equal(COMPANY_ADDRESS_WRITE_CORE_LIVE, true);
+
+  const ensureFix = readFileSync(
+    resolve(
+      process.cwd(),
+      "docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql",
+    ),
+    "utf8",
+  );
+  assert.match(ensureFix, /APPLY_BLOCKED_UNTIL_OWNER_YES/i);
+  assert.match(ensureFix, /'1-5'/);
+  assert.match(ensureFix, /'company'/);
+  assert.doesNotMatch(ensureFix, /'unspecified',\s*'unspecified',\s*'customer'/);
+  assert.match(
+    readFileSync(
+      resolve(
+        process.cwd(),
+        "docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1.sql",
+      ),
+      "utf8",
+    ),
+    /registration_profile_on_customer_onboarding/,
+  );
 }
 
 {
@@ -264,6 +286,37 @@ void (async () => {
   );
   assert.equal(forbiddenRpc.ok, false);
   if (!forbiddenRpc.ok) assert.equal(forbiddenRpc.code, "forbidden");
+
+  const checkViolation = await writePlatformCustomerCompanyAddress(
+    {
+      userClient: {
+        rpc: async () => ({
+          data: null,
+          error: {
+            message:
+              'new row for relation "organization_registration_profiles" violates check constraint "organization_registration_profiles_employee_range_check"',
+            code: "23514",
+          },
+        }),
+      },
+    },
+    {
+      customerId: CUSTOMER,
+      updateCompany: true,
+      updateInvoice: false,
+      copyCompanyToInvoice: false,
+      confirmation: true,
+      internalReason: "Map Postgres check_violation to ensure_failed",
+      street: "Storgata 1",
+      postalCode: "0155",
+      city: "Oslo",
+      country: "NO",
+    },
+  );
+  assert.equal(checkViolation.ok, false);
+  if (!checkViolation.ok) {
+    assert.equal(checkViolation.code, "registration_profile_ensure_failed");
+  }
 
   // Staging E2E env remains a valid fail-closed override path when LIVE is ever re-gated;
   // with LIVE=true the permanent gate already opens all customer IDs.

@@ -1,0 +1,60 @@
+# SEALED YES PACK — Staging company-address ensure registration CHECK constraint fix V2
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+
+Environment binding for apply (when authorized):
+  Staging Supabase project ref: auedugihkduoaikfusqe ONLY
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until token)
+AUTOMATIC_ROLLBACK=NO · PRODUCTION_FIXTURES=NO · HISTORICAL_INVOICE_MUTATION=NO
+NO_CUSTOMER_SPECIFIC_SQL · NO_COMPETING_REGISTRY
+
+================================================================================
+ROOT CAUSE (exact)
+================================================================================
+Production/Staging ensure INSERT (v1) used invalid CHECK literals:
+  employee_range = 'unspecified'  → organization_registration_profiles_employee_range_check (23514)
+  organization_type = 'customer'  → organization_registration_profiles_organization_type_check (23514)
+Transaction aborted → PostgREST error → API update_failed / HTTP 503 → UI errorGeneric
+("Firmaopplysningene kunne ikke oppdateres. Prøv igjen.")
+NOT registration_profile_missing — ensure path was reached; INSERT failed on constraints.
+
+================================================================================
+IMMUTABLE ARTIFACTS
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql | ec910d1316b0bc5807b95f4cea5bc26c2b380f153ce6e06151cc7e2ebccd2a00 |
+| 2 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql | 1f710f0fe06b483b0bc475c2b328b58f7bd9f68266e61b5c3dc78e89d0b74bb9 |
+| 3 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql | 254b4ece8b230e7e355b91d16b33758fc0b29097ec971e13977c8ac5f830c0f7 |
+
+Direct links are bound to the GitHub commit that seals this pack (fill after push).
+
+================================================================================
+EXPECTED EFFECTS
+================================================================================
+- CREATE OR REPLACE update_platform_portal_customer_company_address
+- Ensure INSERT uses employee_range='1-5', organization_type='company'
+- No Stripe / invoice / subscription mutations
+- Rollback restores 20261205194500 v1 body (invalid literals); does not delete rows
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+Production apply · create_platform_portal_customer onboarding pack (separate YES) · MRR/ARR · Stripe
+
+Immutable GitHub commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
+https://github.com/aipify-project/aipify-platform/commit/5be25f59f746e82f776ab1c71b5529b4356f2df5
+
+Direct links:
+https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql

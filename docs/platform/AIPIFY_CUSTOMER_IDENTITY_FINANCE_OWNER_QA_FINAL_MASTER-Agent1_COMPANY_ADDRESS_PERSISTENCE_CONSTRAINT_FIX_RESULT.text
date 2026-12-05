@@ -1,0 +1,88 @@
+# RESULT — Company address persistence failure after Production ensure v1
+Date: 2026-12-05
+Agent: 1
+Feature owner: PLATFORM ADMIN
+Status: ROOT_CAUSE_CONFIRMED · ORDINARY_CODE_SHIPPED · SQL_SEALED_AWAITING_YES · SQL_APPLY=NO
+
+================================================================================
+ACCEPTED (unchanged — do not reopen)
+================================================================================
+- Lifetime agreement no longer displays EUR 299 as payable
+- Verified paid invoice KPI excludes placeholder invoice AIP-INV-000001
+
+================================================================================
+FAILED SYMPTOM (owner QA 20:18–20:20)
+================================================================================
+Company address save → "Firmaopplysningene kunne ikke oppdateres. Prøv igjen."
+(after approved Production ensure-registration RPC was already installed)
+
+================================================================================
+TRACE (browser → API → Core → DB)
+================================================================================
+1) UI CompanyAddressEditCard PATCH /api/platform-portal/customers/[id]/company-address
+2) parsePlatformCompanyAddressWriteInput OK → writePlatformCustomerCompanyAddress
+3) RPC update_platform_portal_customer_company_address (single overload, 18 args) — signature match OK
+4) Ensure path entered (no registration row; lifetime customers has_reg=false)
+5) INSERT organization_registration_profiles FAILED
+6) PostgreSQL error class: check_violation
+   - SQLSTATE: 23514
+   - Constraint A: organization_registration_profiles_employee_range_check
+     invalid literal: employee_range = 'unspecified'
+     allowed: '1-5' | '6-25' | '26-100' | '101-250' | '251-1000' | '1000+'
+   - Constraint B: organization_registration_profiles_organization_type_check
+     invalid literal: organization_type = 'customer'
+     allowed: 'company' | 'growth_partner' | 'consultant' | 'freelancer' | 'internal_team_pilot'
+7) Transaction rollback → no registration row persisted (still has_reg=false)
+8) PostgREST/Supabase client error.message contains check constraint text
+9) mapRpcError → update_failed (pre-fix) → HTTP 503 + code update_failed
+10) UI maps unmapped/generic → errorGeneric (Norwegian copy above)
+
+NOT root cause: registration_profile_missing (ensure path was reached).
+NOT root cause: overload resolution / payload arity (1 overload; args match).
+NOT root cause: missing company link / missing org row (present for lifetime customer).
+NOT root cause: payment_profiles (exists; invoice update would UPDATE).
+NOT root cause: audit event (failure occurred before successful return).
+
+RO evidence (Production qbcqoixhrvhnuwphefvw, no writes):
+- lifetime customer 32d748eb-… has_company_id=true, has_email=true, org_row_equals_customer_id=true, has_payment_profile=true, has_reg=false
+- installed function body contains 'unspecified','unspecified','customer' insert values
+- Staging auedugihkduoaikfusqe same CHECK constraints + same invalid literals
+
+================================================================================
+GLOBAL CORE FIX (SQL — sealed, not applied)
+================================================================================
+Pack A — ensure constraint fix V2:
+  YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+  YES_PRODUCTION_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+  Forward: employee_range='1-5', organization_type='company'
+  SHA256 forward: ec910d1316b0bc5807b95f4cea5bc26c2b380f153ce6e06151cc7e2ebccd2a00
+
+Pack B — onboarding registration creation (recurrence prevention):
+  YES_STAGING_PLATFORM_CUSTOMER_CREATE_REGISTRATION_PROFILE_V1_20261205
+  YES_PRODUCTION_PLATFORM_CUSTOMER_CREATE_REGISTRATION_PROFILE_V1_20261205
+  create_platform_portal_customer inserts registration after org sync
+  SHA256 forward: 07305b43b73bc5bc6f44cc01128b6d410fa00acd6290c91ef57e676c2649b2f1
+
+SQL_APPLY=NO until exact owner YES. No automatic Production hotfix.
+
+================================================================================
+ORDINARY CODE (LIVE)
+================================================================================
+- Map Postgres 23514 / employee_range / organization_type / check constraint →
+  registration_profile_ensure_failed (HTTP 503)
+- UI + i18n (en/no/sv/da/pl/uk/es) for ensure-failed; draft retention preserved
+- Unit test covers check_violation mapping + SQL candidate literals
+- Accepted finance KPI / lifetime presentation untouched
+
+================================================================================
+MRR/ARR
+================================================================================
+Remains queued.
+
+================================================================================
+STOP
+================================================================================
+Await owner YES for Staging then Production SQL packs. No unauthorized Production writes.
+
+Immutable GitHub commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
+https://github.com/aipify-project/aipify-platform/commit/5be25f59f746e82f776ab1c71b5529b4356f2df5

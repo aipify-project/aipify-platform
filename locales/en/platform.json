@@ -1090,6 +1090,7 @@
         "errorInvalidInvoiceCity": "Enter a valid invoice city.",
         "errorInvalidInvoiceCountry": "Select a valid invoice country.",
         "errorRegistrationProfileMissing": "Company registration details are not set up for this customer yet. Ask a Platform Admin to apply the registration-profile ensure update, then try again. Your entered values are kept.",
+        "errorRegistrationProfileEnsureFailed": "Company registration could not be created while saving the address. A Core registration-profile constraint update is required. Your entered values are kept.",
         "discardUnsavedTitle": "Discard unsaved company details?",
         "discardUnsavedBody": "You have unsaved changes. Discard them, or keep editing to retry save.",
         "discardUnsavedConfirm": "Discard changes",

@@ -939,6 +939,7 @@
         "errorInvalidInvoiceCity": "Oppgi et gyldig faktura-sted.",
         "errorInvalidInvoiceCountry": "Velg et gyldig faktura-land.",
         "errorRegistrationProfileMissing": "Firmaregistrering er ikke satt opp for denne kunden ennå. Be en plattformadministrator om å kjøre ensure-oppdateringen for registreringsprofil, og prøv deretter på nytt. Verdiene du har skrevet inn er beholdt.",
+        "errorRegistrationProfileEnsureFailed": "Firmaregistrering kunne ikke opprettes under lagring av adressen. En Core-oppdatering for registreringsprofil-begrensninger er påkrevd. Verdiene du har skrevet inn er beholdt.",
         "discardUnsavedTitle": "Forkaste ulagrede firmaopplysninger?",
         "discardUnsavedBody": "Du har ulagrede endringer. Forkast dem, eller fortsett redigering for å prøve lagring på nytt.",
         "discardUnsavedConfirm": "Forkast endringer",

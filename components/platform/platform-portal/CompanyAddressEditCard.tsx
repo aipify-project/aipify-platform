@@ -44,6 +44,7 @@ export type CompanyAddressEditLabels = {
   errorValidation: string;
   errorCoreGatePending: string;
   errorRegistrationProfileMissing: string;
+  errorRegistrationProfileEnsureFailed: string;
   discardUnsavedTitle: string;
   discardUnsavedBody: string;
   discardUnsavedConfirm: string;
@@ -141,6 +142,8 @@ function errorForCode(code: string | undefined, labels: CompanyAddressEditLabels
       return labels.errorValidation;
     case "registration_profile_missing":
       return labels.errorRegistrationProfileMissing;
+    case "registration_profile_ensure_failed":
+      return labels.errorRegistrationProfileEnsureFailed;
     default:
       if (code?.startsWith("invalid_")) return labels.errorValidation;
       return labels.errorGeneric;

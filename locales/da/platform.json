@@ -897,6 +897,7 @@
         "errorInvalidInvoiceCity": "Angiv en gyldig faktureringsby.",
         "errorInvalidInvoiceCountry": "Vælg et gyldigt faktureringsland.",
         "errorRegistrationProfileMissing": "Firmaregistrering er ikke sat op for denne kunde endnu. Bed en platformadministrator om at køre ensure-opdateringen for registreringsprofil, og prøv derefter igen. Dine indtastede værdier er bevaret.",
+        "errorRegistrationProfileEnsureFailed": "Firmaregistrering kunne ikke oprettes under lagring af adressen. En Core-opdatering for registreringsprofil-begrænsninger er påkrævet. Dine indtastede værdier er bevaret.",
         "discardUnsavedTitle": "Kassér ikke-gemte firmaoplysninger?",
         "discardUnsavedBody": "Du har ikke-gemte ændringer. Kassér dem, eller fortsæt redigering for at prøve at gemme igen.",
         "discardUnsavedConfirm": "Kassér ændringer",

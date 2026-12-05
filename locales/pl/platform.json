@@ -1090,6 +1090,7 @@
         "errorInvalidInvoiceCity": "Podaj prawidłowe miasto do faktury.",
         "errorInvalidInvoiceCountry": "Wybierz prawidłowy kraj do faktury.",
         "errorRegistrationProfileMissing": "Dane rejestracyjne firmy nie są jeszcze skonfigurowane dla tego klienta. Poproś administratora platformy o zastosowanie aktualizacji profilu rejestracyjnego, a następnie spróbuj ponownie. Wprowadzone wartości zostały zachowane.",
+        "errorRegistrationProfileEnsureFailed": "Nie udało się utworzyć rejestracji firmy podczas zapisywania adresu. Wymagana jest aktualizacja Core dla ograniczeń profilu rejestracyjnego. Wprowadzone wartości zostały zachowane.",
         "discardUnsavedTitle": "Odrzucić niezapisane dane firmy?",
         "discardUnsavedBody": "Masz niezapisane zmiany. Odrzuć je albo kontynuuj edycję, aby ponowić zapis.",
         "discardUnsavedConfirm": "Odrzuć zmiany",
