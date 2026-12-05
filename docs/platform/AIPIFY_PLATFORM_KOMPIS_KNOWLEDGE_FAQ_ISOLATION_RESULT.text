@@ -2,9 +2,13 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-STATUS: Production identity + Core RO isolation accepted. Authenticated actor HTTP/UI E2E
-BLOCKED (login wall; no authorized sessions in agent environment). Bulk publication remain
-FAIL-CLOSED. Bulk YES PACK prepared but not activatable. Global Analytics NOT_STARTED.
+ASSIGNMENT_STOPPED=true (2026-12-05 — no further execution until authorized actor access or owner QA evidence)
+STATUS: Production identity + Core RO isolation ACCEPTED. Authenticated actor E2E recorded as
+OUTSTANDING SECURITY ACCEPTANCE GATE (not PASS). Bulk publication FAIL-CLOSED. Bulk YES PACK
+prepared but inactive. Agent stopped: no cookie/keychain/session/DNS discovery, no SQL replay,
+no re-run of passed tests. Global Analytics NOT_STARTED.
+OWNER: will review CSV UI and provide canonical CSV template.
+ENGINEERING (not manual owner QA): API, cache, index, and cross-tenant security verification.
 
 ========================================================================
 STAGING (accepted — no replay)
@@ -47,16 +51,16 @@ Code gates:
 AUTHENTICATED_ACTOR_E2E
 ========================================================================
 AUTHENTICATED_ACTOR_E2E = false
-Evidence status: BLOCKED_NO_AUTHORIZED_SESSION
-  - Agent opened https://app.aipify.ai/platform/knowledge → redirected to
-    https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge
-  - No AIPIFY_INTERNAL_IDENTITY_SESSION_* env vars present
-  - No passwords/session tokens requested or accepted via chat
+OUTSTANDING_SECURITY_ACCEPTANCE_GATE = AUTHENTICATED_ACTOR_E2E
+Evidence status: BLOCKED_NO_AUTHORIZED_SESSION (agent stopped; no further discovery)
+  - Prior probe: /platform/knowledge → login redirect; no session env in agent
   - Core/contract PASS ≠ authenticated HTTP/UI E2E PASS
-  - P1–P6 / N1–N7 across six audiences + customer Kompis Web/Bedrift: NOT EXECUTED (no session)
+  - Gate remains MISSING in INTERNAL_IDENTITY_GATES; bulk cannot enable
 
-Owner paths (exact):
+Reference paths (inactive until access/evidence):
   docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
+  Owner CSV UI review + canonical template: owner-owned
+  API / cache / index / cross-tenant security verification: engineering-owned
 
 ========================================================================
 BULK / COMPLETE / EXCLUSIONS
@@ -64,9 +68,11 @@ BULK / COMPLETE / EXCLUSIONS
 BULK_PUBLICATION_ENABLED = false
 Bulk YES PACK (prepared, inactive):
   docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
-  Token (do not send until E2E PASS): YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+  Token (do not send until AUTHENTICATED_ACTOR_E2E security gate PASS):
+    YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
 
 COMPLETE = false
+ASSIGNMENT_STOPPED = true
 
 STRIPE=NO
 EMAIL=NO
@@ -74,12 +80,12 @@ UNONIGHT_MUTATION=NO
 STAGING_REPLAY=NO
 GLOBAL_ANALYTICS=NOT_STARTED
 PRODUCTION_FIXTURES_CREATED=NO
+SESSION_COOKIE_KEYCHAIN_DNS_DISCOVERY=STOPPED
 
 ========================================================================
-REMAINING TO CLOSE ASSIGNMENT
+RESUME CONDITIONS (do not execute before these)
 ========================================================================
-1) Owner completes authenticated P1–P6 / N1–N7 using existing sessions (paths doc above)
-2) Return redacted PASS journal (no tokens)
-3) Only then reply with YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX + EXECUTE=1
-4) Agent flips AUTHENTICATED_ACTOR_E2E gate + enables bulk under that YES
-5) Global Analytics remains blocked until assignment COMPLETE
+- Authorized actor access available to agent, OR
+- Owner QA evidence for the security acceptance gate, AND/OR
+- Exact bulk YES token after gate PASS
+Until then: STOP. No SQL, no test replay, no bulk enable, no Global Analytics.

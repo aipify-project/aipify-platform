@@ -5,9 +5,11 @@ Internal install (only): b1f1ce00-1157-4b11-9011-1de071f10001 · AIP-000002
 Forbidden fallback: AIP-000003 · UnoNight customer install 180c9d31-3340-4633-b210-3b64edf1e1be
 Preserve: 6451 UnoNight FAQ rows (tenant 32d748eb-…)
 
-STATUS: Agent browser hit login wall at /login?next=%2Fplatform%2Fknowledge — no authorized
-session available in agent environment. Owner must complete paths below in an already-signed-in
-browser (or sign in locally). Do not paste passwords or session tokens into chat.
+STATUS: ASSIGNMENT STOPPED. AUTHENTICATED_ACTOR_E2E is an outstanding security acceptance gate.
+Agent must not discover cookies/keychain/sessions/DNS. Owner will review CSV UI and provide the
+canonical CSV template. Technical API, cache, index, and cross-tenant security verification is
+engineering-owned (not a manual owner checklist). Resume only with authorized actor access or
+owner QA evidence. Do not paste passwords or session tokens into chat.
 
 ════════════════════════════════════════════════════════════════════════
 ROLES REQUIRED
