@@ -29,7 +29,11 @@ import {
   assertStagingStorageUrl,
   extractProjectRefFromSupabaseHost,
   STAGING_SUPABASE_API_HOST,
+  type StagingLifecycleHttpClient,
+  type StagingLifecycleHttpResponse,
 } from "./staging-lifecycle-transport";
+
+export type { StagingLifecycleHttpClient, StagingLifecycleHttpResponse };
 
 export { STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3, STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4 };
 
@@ -52,22 +56,6 @@ export type StagingBackendBindingEvidence = {
 export type StagingLifecycleSessionTokens = Partial<
   Record<Exclude<StagingKompisVideoSessionRole, "signed_out">, string>
 >;
-
-export type StagingLifecycleHttpResponse = {
-  status: number;
-  json: Record<string, unknown>;
-  headers?: Record<string, string>;
-  bodyBytes?: Uint8Array;
-};
-
-export type StagingLifecycleHttpClient = (input: {
-  method: string;
-  path: string;
-  token?: string | null;
-  body?: Record<string, unknown> | null;
-  rawBody?: Uint8Array | null;
-  contentType?: string;
-}) => Promise<StagingLifecycleHttpResponse>;
 
 export type StagingLifecycleJournal = {
   runId: string;

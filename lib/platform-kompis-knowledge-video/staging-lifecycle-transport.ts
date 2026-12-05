@@ -12,10 +12,25 @@ import {
   STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS,
   assertStrictStagingAppOrigin,
 } from "./staging-lifecycle-live-gates";
-import type { StagingLifecycleHttpClient, StagingLifecycleHttpResponse } from "./staging-lifecycle-execution-v3";
 
 export const STAGING_SUPABASE_API_HOST = `${STAGING_KOMPIS_VIDEO_PROJECT_REF}.supabase.co` as const;
 export const PRODUCTION_SUPABASE_API_HOST = `${PRODUCTION_KOMPIS_VIDEO_PROJECT_REF}.supabase.co` as const;
+
+export type StagingLifecycleHttpResponse = {
+  status: number;
+  json: Record<string, unknown>;
+  headers?: Record<string, string>;
+  bodyBytes?: Uint8Array;
+};
+
+export type StagingLifecycleHttpClient = (input: {
+  method: string;
+  path: string;
+  token?: string | null;
+  body?: Record<string, unknown> | null;
+  rawBody?: Uint8Array | null;
+  contentType?: string;
+}) => Promise<StagingLifecycleHttpResponse>;
 
 export type LiveTransportConfig = {
   appOrigin: string;
