@@ -6,7 +6,7 @@ SQL_APPLY=NO · ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO
 STATUS FLAGS
 ======================================================================
 CODE_COMPLETE: true (ordinary + sealed Staging YES pack artifacts)
-LIVE: pending_merge (ordinary code this delivery)
+LIVE: pending_merge (ordinary code; seal commit 8311f0eec)
 OPERATIONAL:
   Core product/collections persistence: false (await Staging YES apply)
   Session register still interim until flags+SQL: true (not final)
@@ -28,7 +28,8 @@ SEALED YES PACK
 ======================================================================
 docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_CORE_PERSISTENCE_STAGING_YES_PACK.text
 Items A–D SQL + rollback companion with full SHA256 (see pack).
-Immutable GitHub blob links filled after push of this delivery.
+Immutable commit: 8311f0eec36aecc9e209479319d21d13e3237e9e
+https://github.com/aipify-project/aipify-platform/commit/8311f0eec36aecc9e209479319d21d13e3237e9e
 
 ======================================================================
 ORDINARY CODE THIS DELIVERY
