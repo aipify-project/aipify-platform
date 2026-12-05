@@ -1,0 +1,72 @@
+AIPIFY_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_GAP_PLAN
+Date: 2026-12-05
+Agent: 5
+Status: DOCUMENTED REMAINING REQUIREMENT — NOT IMPLEMENTED — NOT COMPLETE
+
+════════════════════════════════════════════════════════════════════════
+WHAT EXISTS TODAY (authoritative Core reuse)
+════════════════════════════════════════════════════════════════════════
+
+Platform Intelligence (phase12/14):
+- RPC gate: is_platform_admin() on get_* / review_* dashboards
+- Pattern scope column: environment_type in (internal, pilot, customer, enterprise, global)
+- tenant_id nullable FK for customer-scoped rows
+- Human review: review_intelligence_pattern → intelligence_reviews audit; approve inserts global_patterns
+- No Settings UI toggle writes these policies
+
+Customer Learning Engine (separate surface /app/learning):
+- customer_learning_settings including adaptive_consent_at
+- get_customer_learning_center returns adaptive_consent boolean
+- Assisted/adaptive modes with human approval paths
+- Forbidden raw content in learning memory (product rules)
+
+Provenance UI (Owner QA V2):
+- Read-side honesty only; does not enforce learning policy
+
+════════════════════════════════════════════════════════════════════════
+CONFIRMED GAP
+════════════════════════════════════════════════════════════════════════
+
+Intelligence Settings page = informational policy copy.
+Admin gate + environment_type CHECK alone do NOT prove:
+- runtime consent checks before pattern ingestion per tenant
+- anonymization pipeline before global promotion beyond “no customer content” narrative
+- enterprise mapping distinct from customer beyond enum value
+- scoped retrieval filters excluding unapproved environments for non-admin surfaces
+- deny paths for global promotion without human review outside review_intelligence_pattern
+
+Do not declare OWNER_REQUIREMENTS_COMPLETE or OVERALL_COMPLETE while this gap remains product-required.
+
+════════════════════════════════════════════════════════════════════════
+BOUNDED IMPLEMENTATION / APPROVAL PLAN (future YES)
+════════════════════════════════════════════════════════════════════════
+
+Reuse existing tables/RPCs; no parallel database:
+1. Inventory write paths that insert intelligence_patterns / learning events — attach consent + environment checks server-side
+2. Global promotion: only via review_intelligence_pattern (already) — add explicit deny tests for non-admin and missing review
+3. Enterprise: map enterprise environment_type to same tenant isolation as customer unless product specifies otherwise — document in RPC comments + tests
+4. Anonymization: enforce metadata-only fields on promote (reject payloads with forbidden keys) — extend existing privacy helpers if present
+5. Platform Settings: either remain informational OR become thin client over new RPC — never client-side-only enforcement
+
+Deliverables before any protected SQL/runtime YES:
+- SQL/RPC candidate file(s) under approved path
+- SHA256 per file
+- RESULT + YES PACK + rollback/recovery
+- Direct GitHub links on pushed commit
+- Focused negative tests (non-admin deny, cross-tenant deny, auto-promote deny)
+
+Out of scope without separate owner YES:
+- Commercial Kompis Web/Bedrift runtime/model/prompt/retrieval
+- Website Kompis public chain
+- Global Analytics & Realtime Intelligence
+- Speculative new policy schema replacing Learning Engine
+
+════════════════════════════════════════════════════════════════════════
+DEPENDENCY
+════════════════════════════════════════════════════════════════════════
+
+Release of PR #807 (provenance/UI honesty) does NOT close this gap.
+Owner visual QA after LIVE does NOT close this gap.
+Requires separate exact owner YES for any Core policy enforcement SQL/runtime change.
+
+STOP.
