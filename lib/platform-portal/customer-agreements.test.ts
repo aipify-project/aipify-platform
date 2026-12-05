@@ -70,6 +70,7 @@ function sampleAgreement(
     cancelledAt: null,
     currency: "NOK",
     amount: 0,
+    amountPresentation: "not_applicable",
     billingInterval: "lifetime",
     ...overrides,
   };
@@ -176,8 +177,39 @@ test("parser handles overview payload", () => {
   assert.equal(parsed.agreements[0]?.agreementStatus, "active");
   assert.equal(parsed.agreements[0]?.duration, "lifetime");
   assert.equal(parsed.agreements[0]?.currency, "NOK");
+  assert.equal(parsed.agreements[0]?.amountPresentation, "not_applicable");
   assert.equal(parsed.agreements[0]?.isCurrent, true);
   assert.equal(parsed.generatedAt, "2026-07-15T10:00:00.000Z");
+});
+
+test("lifetime EUR 299 list price is not presented as payable cash", () => {
+  const parsed = parsePlatformCustomerAgreementsOverview({
+    generated_at: "2026-12-05T18:00:00.000Z",
+    agreements: [
+      {
+        agreement_id: "a1111111-1111-4111-8111-111111111111",
+        customer_id: "32d748eb-9a66-4174-a416-18a813610d3e",
+        company_name: "ORGANIZATION",
+        customer_key: "org",
+        agreement_name: "Lifetime",
+        agreement_status: "active",
+        duration: "lifetime",
+        currency: "EUR",
+        amount: 299,
+      },
+    ],
+  });
+  assert.equal(parsed.agreements[0]?.amount, 299);
+  assert.equal(parsed.agreements[0]?.amountPresentation, "not_applicable");
+  assert.equal(
+    formatAgreementAmount(
+      parsed.agreements[0]!.amount,
+      parsed.agreements[0]!.currency,
+      "en",
+      parsed.agreements[0]!.amountPresentation,
+    ),
+    null,
+  );
 });
 
 test("parser recovers metrics from rows and handles malformed payload", () => {
@@ -244,6 +276,10 @@ test("null renewal amount and currency handling", () => {
   assert.equal(formatAgreementAmount(null, "NOK", "en"), null);
   assert.equal(formatAgreementAmount(100, null, "en"), null);
   assert.match(formatAgreementAmount(6999, "NOK", "en") ?? "", /6.?999|NOK|kr/i);
+  assert.equal(
+    formatAgreementAmount(299, "EUR", "en", "not_applicable"),
+    null,
+  );
 });
 
 test("search and filters", () => {

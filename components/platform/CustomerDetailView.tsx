@@ -230,7 +230,12 @@ export default function CustomerDetailView({
                 <Row label={labels.billingCycle} value={subscription.billing_cycle} />
                 <Row
                   label={labels.price}
-                  value={`${subscription.price_amount} ${subscription.currency}`}
+                  value={
+                    String(subscription.billing_cycle ?? "").toLowerCase() === "lifetime"
+                      ? (labels.invoicePlaceholderNote ??
+                        "Not applicable (unlimited entitlement)")
+                      : `${subscription.price_amount} ${subscription.currency}`
+                  }
                 />
                 <Row
                   label={labels.nextBillingDate}

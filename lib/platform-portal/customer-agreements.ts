@@ -62,6 +62,11 @@ export type PlatformCustomerAgreement = {
   cancelledAt: string | null;
   currency: string | null;
   amount: number | null;
+  /**
+   * Lifetime list/seed prices are not verified payable cash. UI must not present
+   * them as agreement payable amounts (e.g. EUR 299 manual Lifetime placeholder).
+   */
+  amountPresentation: "monetary" | "not_applicable";
   billingInterval: string | null;
 };
 
@@ -110,6 +115,8 @@ export type PlatformCustomerAgreementsLabels = {
   historicalAgreement: string;
   openCustomer: string;
   notAvailable: string;
+  /** Lifetime entitlement — amount is not a verified payable/cash figure. */
+  amountNotApplicable: string;
   emptyTitle: string;
   emptyDescription: string;
   filteredEmptyTitle: string;
@@ -282,6 +289,9 @@ function parseAgreement(raw: unknown): PlatformCustomerAgreement | null {
     row.agreement_status ?? row.agreementStatus,
   );
   const rawDuration = asNullableTrimmedString(row.duration);
+  const duration = normalizeAgreementDuration(rawDuration);
+  const amount = asNullableAmount(row.amount);
+  const currency = asNullableTrimmedString(row.currency)?.toUpperCase() ?? null;
 
   return {
     agreementId,
@@ -299,7 +309,7 @@ function parseAgreement(raw: unknown): PlatformCustomerAgreement | null {
     planType: asNullableTrimmedString(row.plan_type ?? row.planType),
     agreementStatus: normalizeAgreementStatus(rawStatus),
     rawAgreementStatus: rawStatus,
-    duration: normalizeAgreementDuration(rawDuration),
+    duration,
     rawDuration,
     isCurrent: row.is_current === true || row.isCurrent === true || row.is_current == null,
     startedAt: asIsoDate(row.started_at ?? row.startedAt),
@@ -309,8 +319,10 @@ function parseAgreement(raw: unknown): PlatformCustomerAgreement | null {
     renewsAt: asIsoDate(row.renews_at ?? row.renewsAt),
     pausedAt: asIsoDate(row.paused_at ?? row.pausedAt),
     cancelledAt: asIsoDate(row.cancelled_at ?? row.cancelledAt),
-    currency: asNullableTrimmedString(row.currency)?.toUpperCase() ?? null,
-    amount: asNullableAmount(row.amount),
+    currency,
+    amount,
+    // Unlimited Lifetime seed/list prices are entitlement provenance, not payable cash.
+    amountPresentation: duration === "lifetime" ? "not_applicable" : "monetary",
     billingInterval: asNullableTrimmedString(row.billing_interval ?? row.billingInterval),
   };
 }
@@ -411,7 +423,9 @@ export function formatAgreementAmount(
   amount: number | null,
   currency: string | null,
   locale: string,
+  presentation: "monetary" | "not_applicable" = "monetary",
 ): string | null {
+  if (presentation === "not_applicable") return null;
   if (amount == null || amount < 0 || !currency) return null;
   try {
     return new Intl.NumberFormat(locale, {

@@ -1030,7 +1030,7 @@
         "paid": "Opłacone faktury",
         "amount": "Kwota",
         "outstanding": "Zaległość",
-        "paidSum": "Suma zapłaconych kwot",
+        "paidSum": "Suma zweryfikowanych zapłaconych kwot",
         "unavailable": "Niedostępne",
         "latestInvoice": "Ostatnia faktura",
         "invoiceNumber": "Numer faktury",
@@ -1088,7 +1088,12 @@
         "errorInvalidInvoiceStreet": "Podaj prawidłowy adres ulicy do faktury.",
         "errorInvalidInvoicePostalCode": "Podaj prawidłowy kod pocztowy do faktury.",
         "errorInvalidInvoiceCity": "Podaj prawidłowe miasto do faktury.",
-        "errorInvalidInvoiceCountry": "Wybierz prawidłowy kraj do faktury."
+        "errorInvalidInvoiceCountry": "Wybierz prawidłowy kraj do faktury.",
+        "errorRegistrationProfileMissing": "Dane rejestracyjne firmy nie są jeszcze skonfigurowane dla tego klienta. Poproś administratora platformy o zastosowanie aktualizacji profilu rejestracyjnego, a następnie spróbuj ponownie. Wprowadzone wartości zostały zachowane.",
+        "discardUnsavedTitle": "Odrzucić niezapisane dane firmy?",
+        "discardUnsavedBody": "Masz niezapisane zmiany. Odrzuć je albo kontynuuj edycję, aby ponowić zapis.",
+        "discardUnsavedConfirm": "Odrzuć zmiany",
+        "discardUnsavedKeepEditing": "Kontynuuj edycję"
       },
       "productTruthLayersTitle": "Warstwy produktu",
       "productTruthLayersNote": "Umowa, licencja, uprawnienie, witryna i runtime są osobne. Jedna zielona warstwa nie aktywuje pozostałych.",
@@ -1853,7 +1858,8 @@
         "lifetime": "Bezterminowa",
         "monthly": "Miesięczna",
         "yearly": "Roczna"
-      }
+      },
+      "amountNotApplicable": "Nie dotyczy (nielimitowane uprawnienie)"
     },
     "licensesOverview": {
       "title": "Licencje",

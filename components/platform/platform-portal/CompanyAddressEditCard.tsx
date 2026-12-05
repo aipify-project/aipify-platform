@@ -43,6 +43,11 @@ export type CompanyAddressEditLabels = {
   errorForbidden: string;
   errorValidation: string;
   errorCoreGatePending: string;
+  errorRegistrationProfileMissing: string;
+  discardUnsavedTitle: string;
+  discardUnsavedBody: string;
+  discardUnsavedConfirm: string;
+  discardUnsavedKeepEditing: string;
   errorInvalidDisplayName: string;
   errorInvalidWebsite: string;
   errorInvalidCompanyPhone: string;
@@ -134,6 +139,8 @@ function errorForCode(code: string | undefined, labels: CompanyAddressEditLabels
     case "nothing_to_update":
     case "invalid_internal_reason":
       return labels.errorValidation;
+    case "registration_profile_missing":
+      return labels.errorRegistrationProfileMissing;
     default:
       if (code?.startsWith("invalid_")) return labels.errorValidation;
       return labels.errorGeneric;
@@ -184,6 +191,7 @@ export function CompanyAddressEditCard({
   const [fieldErrorCode, setFieldErrorCode] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [attemptedSave, setAttemptedSave] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
 
   useEffect(() => {
     if (open) return;
@@ -199,6 +207,7 @@ export function CompanyAddressEditCard({
     setInvoiceCity(normalizedInitial.invoiceCity);
     setInvoiceCountry(normalizedInitial.invoiceCountry);
     setCopyInvoice(defaultCopyInvoice);
+    setConfirmDiscard(false);
   }, [normalizedInitial, defaultCopyInvoice, open]);
 
   const formValues = {
@@ -270,6 +279,50 @@ export function CompanyAddressEditCard({
     setError(null);
     setFieldErrorCode(null);
     setAttemptedSave(false);
+    setConfirmDiscard(false);
+  }
+
+  const isDirty =
+    displayName !== normalizedInitial.displayName ||
+    website !== normalizedInitial.website ||
+    companyPhone !== normalizedInitial.companyPhone ||
+    street !== normalizedInitial.street ||
+    postalCode !== normalizedInitial.postalCode ||
+    city !== normalizedInitial.city ||
+    country !== normalizedInitial.country ||
+    invoiceStreet !== normalizedInitial.invoiceStreet ||
+    invoicePostalCode !== normalizedInitial.invoicePostalCode ||
+    invoiceCity !== normalizedInitial.invoiceCity ||
+    invoiceCountry !== normalizedInitial.invoiceCountry ||
+    copyInvoice !== defaultCopyInvoice ||
+    reason.trim().length > 0 ||
+    ticket.trim().length > 0 ||
+    confirmed ||
+    confirmInvoice;
+
+  useEffect(() => {
+    if (!open || !isDirty) return;
+    function onBeforeUnload(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [open, isDirty]);
+
+  function requestClose() {
+    if (busy) return;
+    if (isDirty) {
+      setConfirmDiscard(true);
+      return;
+    }
+    setOpen(false);
+    reset();
+  }
+
+  function confirmCloseDiscard() {
+    setOpen(false);
+    reset();
   }
 
   async function save() {
@@ -279,6 +332,7 @@ export function CompanyAddressEditCard({
     setError(null);
     setFieldErrorCode(null);
     setSuccess(null);
+    setConfirmDiscard(false);
     const invoice = deriveCompanyAddressInvoiceFields({
       copyInvoice,
       street,
@@ -322,6 +376,7 @@ export function CompanyAddressEditCard({
         ok?: boolean;
       };
       if (!res.ok || body.ok !== true) {
+        // Retain all entered values for retry — never wipe draft on Core failure.
         setFieldErrorCode(body.code ?? null);
         setError(errorForCode(body.code, labels));
         setBusy(false);
@@ -338,6 +393,7 @@ export function CompanyAddressEditCard({
       setAttemptedSave(false);
       setError(null);
       setFieldErrorCode(null);
+      setConfirmDiscard(false);
       // Field state syncs from refreshed `initial` via effect while closed.
     } catch {
       setError(labels.errorGeneric);
@@ -677,6 +733,34 @@ export function CompanyAddressEditCard({
           {error}
         </p>
       ) : null}
+      {confirmDiscard ? (
+        <div
+          className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-100"
+          role="alertdialog"
+          aria-labelledby="company-address-discard-title"
+        >
+          <p id="company-address-discard-title" className="font-semibold">
+            {labels.discardUnsavedTitle}
+          </p>
+          <p className="mt-1">{labels.discardUnsavedBody}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={confirmCloseDiscard}
+              className="inline-flex min-h-9 items-center justify-center rounded-lg border border-amber-300 bg-white px-3 text-xs font-semibold text-amber-950 dark:border-amber-700 dark:bg-slate-950 dark:text-amber-100"
+            >
+              {labels.discardUnsavedConfirm}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmDiscard(false)}
+              className="inline-flex min-h-9 items-center justify-center rounded-lg bg-[#7C3AED] px-3 text-xs font-semibold text-white"
+            >
+              {labels.discardUnsavedKeepEditing}
+            </button>
+          </div>
+        </div>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -690,10 +774,7 @@ export function CompanyAddressEditCard({
         <button
           type="button"
           disabled={busy}
-          onClick={() => {
-            setOpen(false);
-            reset();
-          }}
+          onClick={requestClose}
           className="inline-flex min-h-9 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
         >
           {labels.cancel}

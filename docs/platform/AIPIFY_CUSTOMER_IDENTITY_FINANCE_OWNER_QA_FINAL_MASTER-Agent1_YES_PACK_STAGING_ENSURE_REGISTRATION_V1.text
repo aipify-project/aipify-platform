@@ -1,0 +1,70 @@
+# SEALED YES PACK — Staging company-address ensure registration profile
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Related assignment: AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+
+Environment binding for apply (when authorized):
+  Staging Supabase project ref: auedugihkduoaikfusqe FIRST
+  Production qbcqoixhrvhnuwphefvw requires a SEPARATE exact Production YES (not this token)
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until token)
+AUTOMATIC_ROLLBACK=NO · PRODUCTION_FIXTURES=NO · HISTORICAL_INVOICE_MUTATION=NO
+
+================================================================================
+ROOT CAUSE (authenticated Production QA)
+================================================================================
+Platform company-address save fails with Core code registration_profile_missing when
+organization_registration_profiles has no row for the customer (observed: Lifetime
+pilot customer has payment_profiles placeholder only). UI previously mapped the
+unhandled code to errorGeneric ("Firmaopplysningene kunne ikke oppdateres").
+
+Code in this PR retains draft + maps the error. Durable save still requires this
+ensure RPC on Staging (then Production) before owner re-QA can PASS D05.
+
+================================================================================
+IMMUTABLE ARTIFACTS
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1.sql | de4a2c73a08b1873e760c373f7cd43619d5c8379ab687ef41247b2efa7b4c5fe |
+| 2 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql | b6be760ed0fcf0c8b53bc84a0d0a1ac924649def76f7d48eda604bfee5181f0d |
+| 3 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql | 1e7fc87dc64667e3dee59f74442bff0a429aed21bd2b74e610adc977912b5f98 |
+
+Immutable SQL artifact commit: 538a276c0fe56ba5e6437e1fad425357b047b8e8
+Branch: agent1/customer-identity-finance-owner-qa-final-20261205
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER-Agent1_YES_PACK_STAGING_ENSURE_REGISTRATION_V1.text
+
+================================================================================
+EXPECTED EFFECTS (Staging apply)
+================================================================================
+- CREATE OR REPLACE update_platform_portal_customer_company_address
+- When company linked and registration row missing: INSERT minimal
+  organization_registration_profiles from customer + provided address fields
+- Continues update path; returns registration_created=true when inserted
+- Never invents organization numbers; never touches invoices/Stripe/subscriptions
+- Rollback restores v2 hard-fail body; does NOT delete ensured registration rows
+
+================================================================================
+VERIFY (read-only)
+================================================================================
+Run verify_readonly.sql on Staging before and after apply.
+Expect has_ensure_marker=true and has_ensure_insert=true after forward apply.
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+MRR/ARR snapshot apply · invoice AIP-INV-000001 amount rewrite · Stripe · SPA rows
+Replay of prior invoice correction SQL · Production apply under this Staging token

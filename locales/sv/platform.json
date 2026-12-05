@@ -1030,7 +1030,7 @@
         "paid": "Betalda fakturor",
         "amount": "Belopp",
         "outstanding": "Utestående",
-        "paidSum": "Summerat betalt belopp",
+        "paidSum": "Summa av verifierade betalda belopp",
         "unavailable": "Inte tillgängligt",
         "latestInvoice": "Senaste faktura",
         "invoiceNumber": "Fakturanummer",
@@ -1088,7 +1088,12 @@
         "errorInvalidInvoiceStreet": "Ange en giltig fakturagatuadress.",
         "errorInvalidInvoicePostalCode": "Ange ett giltigt fakturapostnummer.",
         "errorInvalidInvoiceCity": "Ange en giltig fakturaort.",
-        "errorInvalidInvoiceCountry": "Välj ett giltigt fakturaland."
+        "errorInvalidInvoiceCountry": "Välj ett giltigt fakturaland.",
+        "errorRegistrationProfileMissing": "Företagsregistrering är inte uppsatt för den här kunden ännu. Be en plattformsadministratör att köra ensure-uppdateringen för registreringsprofil och försök sedan igen. Dina angivna värden behålls.",
+        "discardUnsavedTitle": "Kassera osparade företagsuppgifter?",
+        "discardUnsavedBody": "Du har osparade ändringar. Kassera dem, eller fortsätt redigera för att försöka spara igen.",
+        "discardUnsavedConfirm": "Kassera ändringar",
+        "discardUnsavedKeepEditing": "Fortsätt redigera"
       },
       "productTruthLayersTitle": "Produktlager",
       "productTruthLayersNote": "Avtal, licens, rättighet, webbplats och runtime är åtskilda. Ett grönt lager aktiverar inte de andra.",
@@ -1853,7 +1858,8 @@
         "lifetime": "Obegränsad",
         "monthly": "Månadsvis",
         "yearly": "Årsvis"
-      }
+      },
+      "amountNotApplicable": "Ej tillämpligt (obegränsad rättighet)"
     },
     "licensesOverview": {
       "title": "Licenser",

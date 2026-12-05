@@ -490,6 +490,11 @@ export type PlatformPortalCustomerDetailLabels = {
     errorForbidden: string;
     errorValidation: string;
     errorCoreGatePending: string;
+    errorRegistrationProfileMissing: string;
+    discardUnsavedTitle: string;
+    discardUnsavedBody: string;
+    discardUnsavedConfirm: string;
+    discardUnsavedKeepEditing: string;
     countrySelectPlaceholder: string;
     errorInvalidDisplayName: string;
     errorInvalidWebsite: string;
