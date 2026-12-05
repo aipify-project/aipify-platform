@@ -9,10 +9,12 @@ import {
   AGENT4_SHOPIFY_BILLING_CHANNEL_CONTRACT,
   GLOBAL_CHECKOUT_MASTER_CONTRACT,
   GLOBAL_CHECKOUT_PACKAGE_MATRIX,
+  createPublicCheckoutSession,
   decideActivationStep,
   getPackageDisplayReference,
   interpretPublicCheckoutReturn,
   isPublicCheckoutEnabled,
+  listExpectedPurchasableOffers,
   preparePublicCheckout,
   resolvePublicCheckoutGate,
   type PublicCheckoutClientRequest,
@@ -99,9 +101,11 @@ test("B: free plan never creates payment session", () => {
     }),
   });
   assert.equal(r.ok, true);
-  assert.equal(r.ok && r.status, "redirect_free_registration");
-  assert.ok(r.ok && r.href.includes("plan=free"));
-  assert.ok(r.ok && r.requiresCard === false);
+  if (!r.ok || r.status !== "redirect_free_registration") {
+    assert.fail("expected free registration redirect");
+  }
+  assert.ok(r.href.includes("plan=free"));
+  assert.equal(r.requiresCard, false);
 });
 
 test("C: manipulated amount / price / tenant / offer rejected; unpublished not purchasable", () => {
@@ -169,9 +173,11 @@ test("D: cancelled / unverified return never activates license; retry preserves 
     { catalog: starterCatalog, gate: openGate }
   );
   assert.equal(first.ok, true);
-  assert.equal(first.ok && first.status, "session_prepared");
-  assert.equal(first.ok && first.checkoutUrl, null);
-  assert.equal(first.ok && first.intent.paymentConfirmed, false);
+  if (!first.ok || first.status !== "session_prepared") {
+    assert.fail("expected session_prepared");
+  }
+  assert.equal(first.checkoutUrl, null);
+  assert.equal(first.intent.paymentConfirmed, false);
 
   const replay = preparePublicCheckout(
     paidReq({ productFamily: "sales_partner_commercial", planKey: "starter" }),
@@ -179,11 +185,14 @@ test("D: cancelled / unverified return never activates license; retry preserves 
       catalog: starterCatalog,
       gate: openGate,
       existingByIdempotency: {
-        "idem-public-checkout-01": first.ok ? first.intent : (null as never),
+        "idem-public-checkout-01": first.intent,
       },
     }
   );
-  assert.equal(replay.ok && replay.replayed, true);
+  if (!replay.ok || replay.status !== "session_prepared") {
+    assert.fail("expected replayed session_prepared");
+  }
+  assert.equal(replay.replayed, true);
 });
 
 test("E: verified payment still requires activation; duplicate attach blocked", () => {
@@ -281,7 +290,12 @@ test("H: Agent 3 i18n locales + error/status keys registered", () => {
   );
   for (const locale of AGENT3_PUBLIC_CHECKOUT_HANDOFF.i18n.locales) {
     const raw = readFileSync(join(process.cwd(), `locales/${locale}/marketing.json`), "utf8");
-    const json = JSON.parse(raw) as { publicCheckout?: { errors?: Record<string, string> } };
+    const json = JSON.parse(raw) as {
+      publicCheckout?: {
+        errors?: Record<string, string>;
+        status?: Record<string, string>;
+      };
+    };
     assert.ok(json.publicCheckout?.errors?.checkout_closed, `${locale} missing checkout_closed`);
     assert.ok(json.publicCheckout?.status?.activation_pending, `${locale} missing activation_pending`);
   }
@@ -305,6 +319,58 @@ test("I: Shopify/Stripe dual billing blocked; gates stay closed by default", () 
   assert.equal(AGENT3_PUBLIC_CHECKOUT_HANDOFF.gates.purchaseCtaAllowed, false);
 });
 
+test("guest session factory returns URL when gate open + injected factory", async () => {
+  const openGate = resolvePublicCheckoutGate({
+    NODE_ENV: "test",
+    AIPIFY_PUBLIC_CHECKOUT_ENABLED: "1",
+    AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1",
+  });
+  const result = await createPublicCheckoutSession({
+    request: paidReq({
+      productFamily: "sales_partner_commercial",
+      planKey: "starter",
+      idempotencyKey: "idem-public-checkout-factory",
+    }),
+    catalog: starterCatalog,
+    origin: "https://app.aipify.ai",
+    gate: openGate,
+    env: {
+      NODE_ENV: "test",
+      AIPIFY_PUBLIC_CHECKOUT_ENABLED: "1",
+      AIPIFY_APP_COMMERCE_TEST_CHECKOUT: "1",
+      STRIPE_SECRET_KEY: "sk_test_dummy",
+    },
+    createSession: async ({ intent }) => ({
+      ok: true,
+      demoMode: false,
+      checkoutUrl: "https://checkout.stripe.com/c/pay/cs_test_factory",
+      sessionId: "cs_test_factory",
+      purchaseRef: intent.purchaseRef,
+    }),
+  });
+  assert.equal(result.ok, true);
+  if (!result.ok || result.status !== "session_prepared") {
+    assert.fail("expected session_prepared with factory URL");
+  }
+  assert.equal(result.checkoutUrl, "https://checkout.stripe.com/c/pay/cs_test_factory");
+  assert.equal(result.message, "checkout_session_created");
+});
+
+test("expected purchasable offers cover WK + SP capacities without hardcoding amounts", () => {
+  const offers = listExpectedPurchasableOffers();
+  assert.equal(offers.filter((o) => o.productFamily === "kompis_web").length, 4);
+  assert.equal(offers.filter((o) => o.productFamily === "sales_partner_commercial").length, 8);
+  assert.ok(offers.every((o) => o.expectedOfferId.includes(o.planKey)));
+  assert.equal(
+    offers.find((o) => o.planKey === "standard" && o.interval === "month")?.capacityValue,
+    2500
+  );
+  assert.equal(
+    offers.find((o) => o.planKey === "pro" && o.interval === "month")?.capacityValue,
+    10000
+  );
+});
+
 test("route wiring exists and does not open gates", () => {
   const session = readFileSync(
     join(process.cwd(), "app/api/public-checkout/session/route.ts"),
@@ -314,9 +380,11 @@ test("route wiring exists and does not open gates", () => {
     join(process.cwd(), "app/api/public-checkout/activation/status/route.ts"),
     "utf8"
   );
-  assert.match(session, /preparePublicCheckout/);
+  const webhook = readFileSync(join(process.cwd(), "app/api/webhooks/stripe/route.ts"), "utf8");
+  assert.match(session, /createPublicCheckoutSession/);
   assert.match(session, /client_price_rejected/);
   assert.doesNotMatch(session, /AIPIFY_PUBLIC_CHECKOUT_ENABLED\s*=\s*["']1["']/);
   assert.match(activation, /paymentVerifiedFromWebhook: false/);
   assert.match(activation, /licenseActive/);
+  assert.match(webhook, /maybeRecordGuestPublicCheckoutFromAuthorizedStripe/);
 });

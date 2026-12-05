@@ -1,0 +1,120 @@
+# AIPIFY_GLOBAL_CHECKOUT_OPERATIONAL_COMPLETION_V2 — CONSOLIDATED YES PACK
+Date: 2026-12-06
+Status: AWAITING OWNER YES — nothing in this pack has been applied
+Agent 1 · branch agent1/global-checkout-account-activation-master-v1-20261206
+PR: https://github.com/aipify-project/aipify-platform/pull/893
+
+Environments
+- Staging Supabase: auedugihkduoaikfusqe ONLY for SQL first
+- Production Supabase: qbcqoixhrvhnuwphefvw — separate YES after Staging verify
+- Vercel team: unonight-platform-s-projects (aipify-platform + aipify-platform-iz5z)
+- Forbidden: aipify.tech · live Stripe price creation · actual charges without E2E YES
+
+================================================================================
+A) ACTIVATION-TOKEN CORE STORAGE (SQL)
+================================================================================
+Exact token: YES_STAGING_PUBLIC_CHECKOUT_ACTIVATION_STORE_V1_20261206
+(Production token after Staging PASS: YES_PRODUCTION_PUBLIC_CHECKOUT_ACTIVATION_STORE_V1_20261206)
+
+Forward candidate
+  Path: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1.sql
+  SHA256: 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32
+
+Rollback / recovery
+  Path: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1_rollback.sql
+  SHA256: 134ac9a460a9b8703229e0f62300085af713e52978b058b9d54288d12be757ef
+
+Creates
+  - public.public_checkout_purchases
+  - public.public_checkout_activation_tokens
+  - record_public_checkout_payment_verified (service_role)
+  - issue_public_checkout_activation_token (service_role)
+  - consume_public_checkout_activation_token (service_role)
+
+Apply side effects: schema/RPC only · 0 customers · 0 Stripe · 0 email
+Verify: tables exist; RPCs executable by service_role; anon/authenticated revoked
+Rollback: drop RPCs; drop tables only if empty
+
+================================================================================
+B) PURCHASABLE PRODUCT OFFERS (CORE / PRODUCT CENTER — NO LIVE PRICE CREATE HERE)
+================================================================================
+Exact token: YES_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V1_20261206
+
+Expected offer identities (amounts/price IDs from Core/Stripe mapping only):
+  kompis_web_standard_month_nok · kompis_web_standard_year_nok
+  kompis_web_pro_month_nok · kompis_web_pro_year_nok
+  sales_partner_commercial_{starter|business|professional|enterprise}_{month|year}_nok
+
+Capacity (authoritative package matrix — not prices):
+  Kompis free 150 lifetime · Standard 2500/mo · Pro 10000/mo
+  Sales Partner 10 / 50 / 100 / 250 sellers
+
+Known LIVE binding already present (do not recreate):
+  sales_partner_commercial_starter_month_nok
+  price_1Uh7ejJYPkrdM68VJQBydK4H / prod_ViYmbLiCW9Ziyi
+
+This pack does NOT authorize creating new Stripe Prices/Products.
+Owner must bind existing Stripe price IDs into Core published catalog rows.
+
+================================================================================
+C) STRIPE CONFIGURATION (NO LIVE PRICE CREATE / NO CHARGES)
+================================================================================
+Exact token: YES_STRIPE_PUBLIC_GUEST_CHECKOUT_CONFIG_V1_20261206
+
+Required (secrets stay in Vercel Sensitive — do not paste):
+  - STRIPE_SECRET_KEY mode matches environment (sk_test_ Staging/Preview; sk_live_/rk_live_ Production)
+  - STRIPE_WEBHOOK_SECRET for https://app.aipify.ai/api/webhooks/stripe
+  - Webhook events already listed in saas-stripe-webhook alignment
+  - Restricted key permissions: checkout.session write, prices/products read
+
+Guest session metadata channel: aipify_checkout_channel=public_guest
+Factory module: lib/global-checkout/guest-stripe-session.ts
+No dual Stripe+Shopify billing (Agent 4 guard).
+
+================================================================================
+D) CHECKOUT ACTIVATION GATES (ENV — FAIL-CLOSED DEFAULT)
+================================================================================
+Exact token: YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_V1_20261206
+(Production: YES_PUBLIC_CHECKOUT_GATES_ON_PRODUCTION_V1_20261206)
+
+Set only after A+B+C verified on that environment:
+  AIPIFY_PUBLIC_CHECKOUT_ENABLED=1
+  AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1   (Production)
+  AIPIFY_APP_COMMERCE_TEST_CHECKOUT=1      (Preview/Staging only — never opens Production alone)
+
+Rollback: set both PUBLIC and APP commerce checkout flags to 0 / unset
+purchaseCtaAllowed on public marketing remains false until Agent 3 flips after operational proof
+
+================================================================================
+E) CONTROLLED STAGING / TEST-MODE E2E PAYMENT VERIFICATION
+================================================================================
+Exact token: YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V1_20261206
+
+Scope: Stripe TEST mode only · Staging Core · no Production charges
+Steps after A–D Staging:
+  1. POST /api/public-checkout/session with Standard/Pro or SP package
+  2. Complete Stripe Checkout TEST card
+  3. Confirm webhook → record_public_checkout_payment_verified
+  4. Issue/consume activation token · verify no duplicate org invent
+  5. Confirm capacity from Core package (not display invent)
+
+Forbidden without this YES: real charges · Production E2E · economic activation claims
+
+================================================================================
+DEPENDENCY ORDER
+================================================================================
+1. Merge ordinary code PR #893 (gates closed)
+2. YES A Staging SQL apply + verify
+3. YES B publish/bind Core purchasable offers (no price invent in Aipify)
+4. YES C Stripe TEST config confirm
+5. YES D Staging gates ON
+6. YES E Staging TEST payment E2E
+7. Separate Production YES sequence (A→D) — never skip Staging
+8. Agent 3 enables purchase CTAs only after CHECKOUT_OPERATIONAL=true
+
+================================================================================
+OUT OF SCOPE / FORBIDDEN
+================================================================================
+Unauthorized SQL apply · live Stripe price creation · actual Production charges
+Economic activation without E2E YES · duplicate customer storage · public redesign
+Opening gates from this document alone without typing the exact token

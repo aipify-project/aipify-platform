@@ -29,6 +29,23 @@ export {
   type PublicCheckoutPreparedIntent,
 } from "./prepare-public-checkout";
 export {
+  createPublicCheckoutSession,
+  type CreatePublicCheckoutSessionInput,
+  type CreatePublicCheckoutSessionResult,
+} from "./create-public-checkout-session";
+export {
+  createGuestCommerceStripeCheckoutSession,
+  type GuestStripeSessionInput,
+  type GuestStripeSessionResult,
+} from "./guest-stripe-session";
+export {
+  listExpectedPurchasableOffers,
+  resolvePurchasableOffer,
+  buildPurchasableCatalogReadiness,
+  type ExpectedPurchasableOffer,
+  type PurchasableOfferResolveResult,
+} from "./purchasable-offers";
+export {
   ACCOUNT_ACTIVATION_POLICY,
   resolveActivationStatus,
   decideActivationStep,
@@ -37,6 +54,7 @@ export {
   type ActivationDecision,
   type ActivationBuyerKind,
 } from "./account-activation";
+// activation-tokens + guest-webhook import service_role — use leaf paths from API routes.
 export { AGENT3_PUBLIC_CHECKOUT_HANDOFF } from "./agent3-handoff";
 export { AGENT4_SHOPIFY_BILLING_CHANNEL_CONTRACT } from "./agent4-shopify-channel";
 export {

@@ -45,10 +45,11 @@ export const GLOBAL_CHECKOUT_MASTER_CONTRACT = {
     },
   },
   gaps: [
-    "No unauthenticated public Stripe Checkout Session factory wired (checkoutUrl held null even if public gate opens until separate YES).",
-    "Kompis Web Standard/Pro lack published purchasable Stripe price bindings for public buy.",
+    "Guest Stripe session factory is wired in code; Production remains closed until AIPIFY_PUBLIC_CHECKOUT_ENABLED + APP commerce YES.",
+    "Kompis Web Standard/Pro lack published purchasable Stripe price bindings for public buy (expected offerIds documented; no live price creation in this job).",
     "Sales Partner Business/Professional/Enterprise lack LIVE public offer bindings (Starter LIVE exists for APP commerce only).",
-    "Durable public purchaseRef / activation token store is contract-only — Core SQL requires separate YES.",
+    "Durable public purchaseRef / activation token Core store SQL prepared — apply requires separate YES (not applied).",
+    "Org/customer binder after token consume still requires activation-store + identity YES (no duplicate customer invent).",
     "Native Stripe→destination delivery still pending per saas-stripe-webhook alignment.",
   ],
   closedGates: [

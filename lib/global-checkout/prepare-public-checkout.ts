@@ -5,8 +5,7 @@
  */
 
 import { createHash, randomBytes } from "node:crypto";
-import type { AppCommerceCatalog, PublishedCommercePrice, PublishedCommerceProduct } from "@/lib/app-commerce/types";
-import { findPublishedOffer } from "@/lib/app-commerce/published-catalog";
+import type { AppCommerceCatalog } from "@/lib/app-commerce/types";
 import { resolvePublicCheckoutGate, type PublicCheckoutGate } from "./gates";
 import type { PublicCheckoutErrorCode } from "./error-codes";
 import {
@@ -16,6 +15,7 @@ import {
   type GlobalCheckoutBillingInterval,
   type GlobalCheckoutProductFamily,
 } from "./package-matrix";
+import { resolvePurchasableOffer } from "./purchasable-offers";
 
 export type PublicCheckoutClientRequest = {
   productFamily: GlobalCheckoutProductFamily;
@@ -63,7 +63,8 @@ export type PublicCheckoutPreparedIntent = {
   createdAt: string;
   expiresAt: string;
   paymentConfirmed: false;
-  liveSessionCreationEnabled: false;
+  /** True only after guest Stripe factory successfully creates a live session path. */
+  liveSessionCreationEnabled: boolean;
 };
 
 export type PublicCheckoutPrepareResult =
@@ -117,48 +118,6 @@ function rejectClientOverrides(
   if (req.clientClaimedStripePriceId != null) return "client_price_id_rejected";
   if (req.clientClaimedTenantId != null) return "client_tenant_rejected";
   if (req.clientClaimedOfferId != null) return "client_price_rejected";
-  return null;
-}
-
-function resolvePublishedMatch(
-  catalog: AppCommerceCatalog,
-  productFamily: GlobalCheckoutProductFamily,
-  planKey: string,
-  interval: GlobalCheckoutBillingInterval
-): { product: PublishedCommerceProduct; price: PublishedCommercePrice } | null {
-  // Prefer explicit offerId known for LIVE Starter; otherwise match productKey + variant + interval.
-  const productKey =
-    productFamily === "kompis_web" ? "kompis_web" : "sales_partner_commercial";
-
-  for (const product of catalog.products) {
-    if (product.productKey !== productKey) continue;
-    if (product.publicationStatus !== "published") continue;
-    for (const price of product.prices) {
-      if (price.interval !== interval) continue;
-      const variant = (price.variantKey ?? "").toLowerCase();
-      const offer = price.offerId.toLowerCase();
-      const plan = planKey.toLowerCase();
-      if (
-        variant === plan ||
-        offer.includes(plan) ||
-        (plan === "starter" && offer.includes("starter")) ||
-        (plan === "standard" && (variant === "standard" || offer.includes("standard"))) ||
-        (plan === "pro" && (variant === "pro" || offer.includes("pro")))
-      ) {
-        return { product, price };
-      }
-    }
-  }
-
-  // Fallback: known LIVE offer id for SP starter month
-  if (productFamily === "sales_partner_commercial" && planKey === "starter" && interval === "month") {
-    const pkg = getPackageDisplayReference(productFamily, planKey);
-    if (pkg?.knownLiveStripeOfferId) {
-      const matched = findPublishedOffer(catalog, pkg.knownLiveStripeOfferId);
-      if (matched) return matched;
-    }
-  }
-
   return null;
 }
 
@@ -257,36 +216,21 @@ export function preparePublicCheckout(
     };
   }
 
-  const matched = resolvePublishedMatch(
-    ctx.catalog,
-    req.productFamily,
-    req.planKey,
-    req.interval
-  );
+  const matched = resolvePurchasableOffer({
+    catalog: ctx.catalog,
+    productFamily: req.productFamily,
+    planKey: req.planKey,
+    interval: req.interval,
+  });
 
-  if (!matched) {
+  if (!matched.ok) {
     return {
       ok: false,
-      error: "offer_not_purchasable",
+      error:
+        matched.reason === "not_published"
+          ? "product_not_published"
+          : "offer_not_purchasable",
       message: "No published purchasable offer for this selection.",
-      cancelHref,
-    };
-  }
-
-  if (!matched.product.purchasable || matched.product.publicationStatus !== "published") {
-    return {
-      ok: false,
-      error: "product_not_published",
-      message: "Product is not published for purchase.",
-      cancelHref,
-    };
-  }
-
-  if (!matched.price.stripePriceId || !matched.price.stripePriceId.startsWith("price_")) {
-    return {
-      ok: false,
-      error: "offer_not_purchasable",
-      message: "Published offer is missing an authorized Stripe price.",
       cancelHref,
     };
   }
@@ -306,12 +250,10 @@ export function preparePublicCheckout(
     createdAt: now.toISOString(),
     expiresAt: new Date(now.getTime() + INTENT_TTL_MS).toISOString(),
     paymentConfirmed: false,
+    // Session URL is created by createPublicCheckoutSession guest factory.
     liveSessionCreationEnabled: false,
   };
 
-  // Gate is open in this branch, but live Stripe session creation for public
-  // guests remains disabled until a separate owner YES wires session factory.
-  // Returning prepared intent without URL keeps fail-closed honesty.
   return {
     ok: true,
     status: "session_prepared",

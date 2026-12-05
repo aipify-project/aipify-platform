@@ -27,6 +27,13 @@ export const AGENT3_PUBLIC_CHECKOUT_HANDOFF = {
     path: "/api/public-checkout/activation/status",
     auth: "activation_token_or_authenticated",
   },
+  activationRedeemEndpoint: {
+    method: "POST",
+    path: "/api/public-checkout/activation/redeem",
+    auth: "single_use_activation_token",
+    body: { token: "act_…" },
+    note: "Consumes token after verified payment; does not invent organizations.",
+  },
   existingAppCheckoutEndpoint: {
     method: "POST",
     path: "/api/app-commerce/checkout",
@@ -53,8 +60,23 @@ export const AGENT3_PUBLIC_CHECKOUT_HANDOFF = {
   },
   successShapes: [
     "redirect_free_registration — href to /start with product+plan preserved",
-    "session_prepared — intent + cancelHref; checkoutUrl null while gate holds session factory",
+    "session_prepared — intent + cancelHref; checkoutUrl set when gate open + Core offer purchasable + Stripe credentials match mode",
   ],
+  sessionFactory: {
+    module: "lib/global-checkout/guest-stripe-session.ts",
+    orchestrator: "lib/global-checkout/create-public-checkout-session.ts",
+    requiresGate: "AIPIFY_PUBLIC_CHECKOUT_ENABLED=1 and APP commerce gate open",
+    metadataChannel: "public_guest",
+    preserves: [
+      "productFamily",
+      "planKey",
+      "interval",
+      "currency",
+      "locale",
+      "salesLinkCode",
+      "purchaseRef",
+    ],
+  },
   errorCodes: PUBLIC_CHECKOUT_ERROR_CODES,
   statusCodes: PUBLIC_CHECKOUT_STATUS_CODES,
   i18n: {

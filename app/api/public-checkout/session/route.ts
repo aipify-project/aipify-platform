@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
 import { createClient } from "@/lib/supabase/server";
 import {
+  createPublicCheckoutSession,
   enforcePublicCheckoutRateLimit,
-  preparePublicCheckout,
   type GlobalCheckoutBillingInterval,
   type GlobalCheckoutProductFamily,
   type PublicCheckoutClientRequest,
@@ -30,7 +30,7 @@ function ipHash(ip: string): string {
 /**
  * Public checkout entry — no APP login required.
  * Accepts product/plan/interval only. Rejects client price/tenant authority.
- * Gate stays closed until owner YES; free plan redirects to registration.
+ * Guest Stripe session factory runs only when public checkout gate is open.
  */
 export async function POST(request: Request) {
   try {
@@ -54,7 +54,6 @@ export async function POST(request: Request) {
 
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
 
-    // Reject forbidden authority fields even if nested under aliases.
     if (
       body.amount != null ||
       body.clientClaimedAmount != null ||
@@ -131,7 +130,24 @@ export async function POST(request: Request) {
       };
     }
 
-    const result = preparePublicCheckout(req, { catalog });
+    const origin =
+      request.headers.get("origin") ??
+      process.env.NEXT_PUBLIC_APP_URL ??
+      "https://app.aipify.ai";
+
+    const salesLinkCode =
+      typeof body.salesLinkCode === "string"
+        ? body.salesLinkCode.trim().slice(0, 64)
+        : typeof body.sales_link_code === "string"
+          ? body.sales_link_code.trim().slice(0, 64)
+          : null;
+
+    const result = await createPublicCheckoutSession({
+      request: req,
+      catalog,
+      origin,
+      salesLinkCode,
+    });
 
     if (!result.ok) {
       const status =
@@ -143,7 +159,10 @@ export async function POST(request: Request) {
             ? 404
             : result.error === "active_entitlement_exists"
               ? 409
-              : 400;
+              : result.error === "stripe_live_required" ||
+                  result.error === "stripe_permission_denied"
+                ? 403
+                : 400;
       return NextResponse.json(result, { status });
     }
 

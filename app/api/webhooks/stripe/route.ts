@@ -11,6 +11,7 @@ import {
   mapStripeEventToPaymentEvent,
 } from "@/lib/billing/stripe-client";
 import { maybeApplyCspPaidPeriodFromAuthorizedStripeTest } from "@/lib/certified-sales-partner/stripe-test-webhook";
+import { maybeRecordGuestPublicCheckoutFromAuthorizedStripe } from "@/lib/global-checkout/guest-webhook";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 /**
@@ -74,7 +75,23 @@ export async function POST(request: Request) {
 
     const eventId = typeof event.id === "string" ? event.id : "";
 
+    // Guest public checkout — verified payment only; no org invent.
+    let guestPublicCheckout: {
+      attempted: boolean;
+      applied: boolean;
+      reason?: string;
+      purchaseId?: string;
+    } | null = null;
+    if (eventId) {
+      guestPublicCheckout = await maybeRecordGuestPublicCheckoutFromAuthorizedStripe({
+        eventId,
+        eventType: event.type,
+        object,
+      });
+    }
+
     // Sales Partner commercial license — verified payment only, after signature gate.
+    // Requires existing org UUID metadata (APP path). Guest path uses activation binder.
     let spLicense: {
       attempted: boolean;
       applied: boolean;
@@ -144,6 +161,7 @@ export async function POST(request: Request) {
         event_id: eventId || null,
         event_type: event.type,
         mapped_event: mappedEvent,
+        guest_public_checkout: guestPublicCheckout,
         sp_license: spLicense,
         payment_profile: paymentProfile,
       })
@@ -152,6 +170,7 @@ export async function POST(request: Request) {
     return NextResponse.json({
       received: true,
       event_type: event.type,
+      ...(guestPublicCheckout ? { guest_public_checkout: guestPublicCheckout } : {}),
       ...(spLicense ? { sp_license: spLicense } : {}),
       ...(paymentProfile ? { payment_profile: paymentProfile } : {}),
     });
