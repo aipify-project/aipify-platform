@@ -15,6 +15,8 @@ export type PlatformPortalCommercialPlanErrorCode =
   | "invalid_start_mode"
   | "invalid_internal_reason"
   | "invalid_idempotency_key"
+  | "invalid_product_package"
+  | "product_package_required"
   | "trial_not_supported"
   | "customer_not_found"
   | "plan_not_found"
@@ -132,6 +134,7 @@ export function parseSetCommercialPlanInput(
     "mode",
     "startMode",
     "trialDays",
+    "productPackageKey",
     "internalReason",
     "idempotencyKey",
   ]);
@@ -159,6 +162,20 @@ export function parseSetCommercialPlanInput(
     return { ok: false, code: "trial_not_supported" };
   }
 
+  const packageRaw = asNullableTrimmedString(row.productPackageKey)?.toLowerCase() ?? null;
+  const packageOk =
+    packageRaw == null ||
+    packageRaw === "starter" ||
+    packageRaw === "growth" ||
+    packageRaw === "business" ||
+    packageRaw === "enterprise";
+  if (!packageOk) {
+    return { ok: false, code: "invalid_product_package" };
+  }
+  if (mode === "lifetime" && packageRaw == null) {
+    return { ok: false, code: "product_package_required" };
+  }
+
   const internalReason = asNullableTrimmedString(row.internalReason);
   if (!internalReason || internalReason.length < 3 || internalReason.length > 500) {
     return { ok: false, code: "invalid_internal_reason" };
@@ -177,6 +194,12 @@ export function parseSetCommercialPlanInput(
       mode,
       startMode,
       trialDays: null,
+      productPackageKey: packageRaw as
+        | "starter"
+        | "growth"
+        | "business"
+        | "enterprise"
+        | null,
       internalReason,
       idempotencyKey,
     },
@@ -245,6 +268,17 @@ export function mapCommercialPlanRpcError(
     return { status: 422, code: "plan_recurring_unsupported" };
   }
   if (text.includes("TRIAL_NOT_SUPPORTED")) return { status: 422, code: "trial_not_supported" };
+  if (text.includes("PRODUCT_PACKAGE_REQUIRED")) {
+    return { status: 422, code: "product_package_required" };
+  }
+  if (
+    text.includes("PRODUCT_PACKAGE_INVALID") ||
+    text.includes("PRODUCT_PACKAGE_PLAN_MISSING") ||
+    text.includes("PRODUCT_PACKAGE_CAPACITY_INCOMPLETE") ||
+    text.includes("PRODUCT_PACKAGE_CUSTOM_MAX_REQUIRED")
+  ) {
+    return { status: 422, code: "invalid_product_package" };
+  }
   if (text.includes("INVALID_INTERNAL_REASON")) {
     return { status: 400, code: "invalid_internal_reason" };
   }

@@ -18,9 +18,9 @@ export const COMMERCIAL_ASSIGNMENT_PATH_MATRIX: AssignmentPathRow[] = [
     executable:
       "public.set_platform_portal_customer_commercial_plan(p_customer_id, p_plan_id, p_mode, …) — supabase/migrations/20261934100000_platform_portal_customer_commercial_plan.sql",
     capacityWrite:
-      "INSERT/UPDATE subscriptions.max_* from plans; LIVE still coalesce(v_plan.max_*, s.max_*) on update",
+      "INSERT/UPDATE subscriptions.max_users/max_installations from product_package_key via _resolve_product_package_capacity; domains preserved on update",
     defectOrNote:
-      "Lifetime plan null max retains prior Business ceilings; no product_package_key column yet",
+      "YES_G candidate (not applied): drop coalesce retain; lifetime requires p_product_package_key",
   },
   {
     id: "lifetime_duration_change_legacy",

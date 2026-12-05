@@ -80,12 +80,40 @@ test("accepts valid write input", () => {
     mode: "lifetime",
     startMode: "now",
     trialDays: null,
+    productPackageKey: "starter",
     internalReason: "Platform operator assignment",
     idempotencyKey: "idem-key-123456",
   });
   assert.equal(parsed.ok, true);
   if (!parsed.ok) return;
   assert.equal(parsed.value.mode, "lifetime");
+  assert.equal(parsed.value.productPackageKey, "starter");
+});
+
+test("lifetime requires product package key", () => {
+  const missing = parseSetCommercialPlanInput(CUSTOMER, {
+    planId: PLAN,
+    mode: "lifetime",
+    startMode: "now",
+    internalReason: "Platform operator assignment",
+    idempotencyKey: "idem-key-123456",
+  });
+  assert.equal(missing.ok, false);
+  if (missing.ok) return;
+  assert.equal(missing.code, "product_package_required");
+});
+
+test("recurring may omit package (inherits plan key in Core)", () => {
+  const parsed = parseSetCommercialPlanInput(CUSTOMER, {
+    planId: PLAN,
+    mode: "recurring",
+    startMode: "now",
+    internalReason: "Platform operator assignment",
+    idempotencyKey: "idem-key-123456",
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.equal(parsed.value.productPackageKey, null);
 });
 
 test("parses write result", () => {
@@ -151,6 +179,23 @@ test("migration defines plan listing and write RPC without payment side effects"
   assert.doesNotMatch(sql, /fiken\.|create_fiken/i);
   assert.doesNotMatch(sql, /ensure_aipify_app_subscription_license/);
   assert.doesNotMatch(sql, /insert into public\.licenses/i);
+});
+
+test("YES_G candidate separates duration from package and stops coalesce retain", () => {
+  const sql = readFileSync(
+    join(
+      process.cwd(),
+      "supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql",
+    ),
+    "utf8",
+  );
+  assert.match(sql, /product_package_key/);
+  assert.match(sql, /_resolve_product_package_capacity/);
+  assert.match(sql, /PRODUCT_PACKAGE_REQUIRED/);
+  assert.match(sql, /p_product_package_key/);
+  assert.doesNotMatch(sql, /coalesce\(v_plan\.max_users,\s*s\.max_users\)/);
+  assert.match(sql, /max_domains = s\.max_domains/);
+  assert.doesNotMatch(sql, /stripe\.com|create_stripe/i);
 });
 
 test("API routes are protected and RPC-only", () => {
