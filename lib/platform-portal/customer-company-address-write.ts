@@ -4,6 +4,13 @@
  * Persist only via security-definer RPC (SQL candidate until owner YES).
  */
 
+import { normalizePlatformCountryInput } from "@/lib/platform-portal/countries";
+import {
+  dialForCspCountry,
+  validateCspCombinedPhone,
+  validateCspPhone,
+} from "@/lib/certified-sales-partner/phone";
+
 const UUID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -11,6 +18,34 @@ const SECRET =
   /(sk-|rk_|bearer\s|password|secret|api[_-]?key|totp|mfa|authorization:)/i;
 
 const E164 = /^\+[1-9][0-9]{6,14}$/;
+
+function normalizeOptionalCompanyPhone(
+  value: unknown,
+  countryHint: string | undefined,
+): string | undefined | "invalid" {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string") return "invalid";
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (trimmed.length > 32) return "invalid";
+  if (E164.test(trimmed)) return trimmed;
+
+  const compact = trimmed.replace(/[\s().\-–]/g, "");
+  if (E164.test(compact)) return compact;
+
+  const combined = validateCspCombinedPhone(trimmed);
+  if (combined.ok) return combined.e164 ?? "";
+
+  if (countryHint) {
+    const dial = dialForCspCountry(countryHint);
+    if (dial) {
+      const national = validateCspPhone({ dial, national: trimmed });
+      if (national.ok) return national.e164 ?? "";
+    }
+  }
+
+  return "invalid";
+}
 
 export const COMPANY_ADDRESS_WRITE_RPC =
   "update_platform_portal_customer_company_address" as const;
@@ -147,12 +182,6 @@ export function parsePlatformCompanyAddressWriteInput(
     return { ok: false, code: "invalid_website" };
   }
 
-  const companyPhone = cleanOptionalText(row.companyPhone ?? row.company_phone, 32);
-  if (companyPhone === "invalid") return { ok: false, code: "invalid_company_phone" };
-  if (typeof companyPhone === "string" && companyPhone.length > 0 && !E164.test(companyPhone)) {
-    return { ok: false, code: "invalid_company_phone" };
-  }
-
   const street = cleanOptionalText(row.street, 300);
   if (street === "invalid" || (typeof street === "string" && street.length < 1 && updateCompany && row.street !== undefined)) {
     return { ok: false, code: "invalid_street" };
@@ -166,17 +195,36 @@ export function parsePlatformCompanyAddressWriteInput(
   const city = cleanOptionalText(row.city, 120);
   if (city === "invalid") return { ok: false, code: "invalid_city" };
 
-  const countryRaw = cleanOptionalText(row.country, 2);
-  if (countryRaw === "invalid") return { ok: false, code: "invalid_country" };
-  const country =
-    typeof countryRaw === "string" && countryRaw.length > 0
-      ? countryRaw.toUpperCase()
-      : countryRaw;
-  if (typeof country === "string" && country.length > 0 && !/^[A-Z]{2}$/.test(country)) {
-    return { ok: false, code: "invalid_country" };
+  let country: string | undefined;
+  if (row.country === undefined) {
+    country = undefined;
+  } else {
+    const countryNormalized = normalizePlatformCountryInput(row.country);
+    if (countryNormalized === "invalid") return { ok: false, code: "invalid_country" };
+    country = countryNormalized === null ? "" : countryNormalized;
   }
 
-  const invoiceStreet = cleanOptionalText(row.invoiceStreet ?? row.invoice_street, 300);
+  const companyPhone = normalizeOptionalCompanyPhone(
+    row.companyPhone ?? row.company_phone,
+    typeof country === "string" && country.length === 2 ? country : undefined,
+  );
+  if (companyPhone === "invalid") return { ok: false, code: "invalid_company_phone" };
+
+  // Same-as-company: derive invoice from company so stale billing inputs cannot reject.
+  const sourceInvoiceStreet = copyCompanyToInvoice
+    ? street
+    : row.invoiceStreet ?? row.invoice_street;
+  const sourceInvoicePostal = copyCompanyToInvoice
+    ? postalCode
+    : row.invoicePostalCode ?? row.invoice_postal_code;
+  const sourceInvoiceCity = copyCompanyToInvoice
+    ? city
+    : row.invoiceCity ?? row.invoice_city;
+  const sourceInvoiceCountry = copyCompanyToInvoice
+    ? country
+    : row.invoiceCountry ?? row.invoice_country;
+
+  const invoiceStreet = cleanOptionalText(sourceInvoiceStreet, 300);
   if (invoiceStreet === "invalid") return { ok: false, code: "invalid_invoice_street" };
   if (
     typeof invoiceStreet === "string" &&
@@ -185,29 +233,31 @@ export function parsePlatformCompanyAddressWriteInput(
     return { ok: false, code: "invalid_invoice_street" };
   }
 
-  const invoicePostal = cleanOptionalText(
-    row.invoicePostalCode ?? row.invoice_postal_code,
-    32,
-  );
+  const invoicePostal = cleanOptionalText(sourceInvoicePostal, 32);
   if (invoicePostal === "invalid" || invoicePostal === "0000") {
     return { ok: false, code: "invalid_invoice_postal_code" };
   }
 
-  const invoiceCity = cleanOptionalText(row.invoiceCity ?? row.invoice_city, 120);
+  const invoiceCity = cleanOptionalText(sourceInvoiceCity, 120);
   if (invoiceCity === "invalid") return { ok: false, code: "invalid_invoice_city" };
 
-  const invoiceCountryRaw = cleanOptionalText(row.invoiceCountry ?? row.invoice_country, 2);
-  if (invoiceCountryRaw === "invalid") return { ok: false, code: "invalid_invoice_country" };
-  const invoiceCountry =
-    typeof invoiceCountryRaw === "string" && invoiceCountryRaw.length > 0
-      ? invoiceCountryRaw.toUpperCase()
-      : invoiceCountryRaw;
-  if (
-    typeof invoiceCountry === "string" &&
-    invoiceCountry.length > 0 &&
-    !/^[A-Z]{2}$/.test(invoiceCountry)
+  let invoiceCountry: string | undefined;
+  if (sourceInvoiceCountry === undefined) {
+    invoiceCountry = undefined;
+  } else if (
+    copyCompanyToInvoice &&
+    typeof sourceInvoiceCountry === "string" &&
+    /^[A-Z]{2}$/.test(sourceInvoiceCountry)
   ) {
-    return { ok: false, code: "invalid_invoice_country" };
+    invoiceCountry = sourceInvoiceCountry;
+  } else if (copyCompanyToInvoice && sourceInvoiceCountry === "") {
+    invoiceCountry = "";
+  } else {
+    const invoiceCountryNormalized = normalizePlatformCountryInput(sourceInvoiceCountry);
+    if (invoiceCountryNormalized === "invalid") {
+      return { ok: false, code: "invalid_invoice_country" };
+    }
+    invoiceCountry = invoiceCountryNormalized === null ? "" : invoiceCountryNormalized;
   }
 
   const ticket =

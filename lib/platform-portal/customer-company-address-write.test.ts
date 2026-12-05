@@ -134,8 +134,76 @@ const V1_SUPERSEDED =
   assert.equal(ok.ok, true);
   if (ok.ok) {
     assert.equal(ok.value.country, "NO");
+    assert.equal(ok.value.invoiceCountry, "NO");
     assert.equal(ok.value.copyCompanyToInvoice, true);
   }
+}
+
+{
+  // Owner regression: company country "No", stale billing "Norge", same-as-company.
+  const sameAs = parsePlatformCompanyAddressWriteInput(CUSTOMER, {
+    confirmation: true,
+    internalReason: "Repair ordinary company address save",
+    updateCompany: true,
+    updateInvoice: true,
+    copyCompanyToInvoice: true,
+    displayName: "Example Customer AS",
+    website: "https://customer.example",
+    companyPhone: "91234567",
+    street: "Karl Johans gate 1",
+    postalCode: "0154",
+    city: "Oslo",
+    country: "No",
+    invoiceStreet: "Old Billing Street",
+    invoicePostalCode: "0001",
+    invoiceCity: "Bergen",
+    invoiceCountry: "Norge",
+    supportTicketReference: null,
+  });
+  assert.equal(sameAs.ok, true);
+  if (sameAs.ok) {
+    assert.equal(sameAs.value.country, "NO");
+    assert.equal(sameAs.value.invoiceCountry, "NO");
+    assert.equal(sameAs.value.invoiceStreet, "Karl Johans gate 1");
+    assert.equal(sameAs.value.invoicePostalCode, "0154");
+    assert.equal(sameAs.value.invoiceCity, "Oslo");
+    assert.equal(sameAs.value.companyPhone, "+4791234567");
+    assert.equal(sameAs.value.supportTicketReference, null);
+  }
+}
+
+{
+  const legacyName = parsePlatformCompanyAddressWriteInput(CUSTOMER, {
+    confirmation: true,
+    internalReason: "Independent invoice country by localized name",
+    updateCompany: true,
+    updateInvoice: true,
+    copyCompanyToInvoice: false,
+    street: "Main 1",
+    postalCode: "0155",
+    city: "Oslo",
+    country: "Norge",
+    invoiceStreet: "Billing 2",
+    invoicePostalCode: "11122",
+    invoiceCity: "Stockholm",
+    invoiceCountry: "Sweden",
+  });
+  assert.equal(legacyName.ok, true);
+  if (legacyName.ok) {
+    assert.equal(legacyName.value.country, "NO");
+    assert.equal(legacyName.value.invoiceCountry, "SE");
+  }
+}
+
+{
+  const unknownCountry = parsePlatformCompanyAddressWriteInput(CUSTOMER, {
+    confirmation: true,
+    internalReason: "Reject unknown country labels",
+    updateCompany: true,
+    country: "Narnia",
+  });
+  assert.equal(unknownCountry.ok, false);
+  if (!unknownCountry.ok) assert.equal(unknownCountry.code, "invalid_country");
 }
 
 void (async () => {

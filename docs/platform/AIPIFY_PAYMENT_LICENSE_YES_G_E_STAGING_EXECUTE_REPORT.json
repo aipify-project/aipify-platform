@@ -1,0 +1,67 @@
+{
+  "tokens_received": true,
+  "staging_ref": "auedugihkduoaikfusqe",
+  "staging_name": "aipify-core-staging",
+  "identity_pass": true,
+  "production_writes": "NO",
+  "hashVerify": {
+    "YES_G": {
+      "pass": true,
+      "sha": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
+      "expect": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
+      "rel": "supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql"
+    },
+    "YES_G_ROLLBACK": {
+      "pass": true,
+      "sha": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
+      "expect": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
+      "rel": "docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql"
+    },
+    "YES_E_SEED": {
+      "pass": true,
+      "sha": "f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99",
+      "expect": "f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99",
+      "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql"
+    },
+    "YES_E_ASSIGN": {
+      "pass": true,
+      "sha": "864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8",
+      "expect": "864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8",
+      "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_assign_v1.sql"
+    },
+    "YES_E_VERIFY": {
+      "pass": true,
+      "sha": "fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59",
+      "expect": "fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59",
+      "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql"
+    },
+    "YES_E_CLEANUP": {
+      "pass": true,
+      "sha": "e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9",
+      "expect": "e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9",
+      "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql"
+    }
+  },
+  "snapshot": [
+    {
+      "snapshot": {
+        "db": "postgres",
+        "user": "postgres",
+        "plans": false,
+        "companies": true,
+        "customers": true,
+        "assign_rpc": false,
+        "helper_rpc": false,
+        "public_tables": 152,
+        "subscriptions": false,
+        "platform_admins": true,
+        "assign_overloads": []
+      }
+    }
+  ],
+  "yesG_applied": false,
+  "yesE_executed": false,
+  "auth_e2e": "NOT_RUN",
+  "cleanup": "NOT_RUN",
+  "blocked_reason": "Staging public schema lacks public.plans and public.subscriptions (and commercial assign RPC). YES_G/E require those objects. Staging has ~149 public tables vs Production ~5666. No SQL applied. Prerequisite: Staging commercial schema sync (separate owner YES), then re-run YES_G/E tokens."
+}

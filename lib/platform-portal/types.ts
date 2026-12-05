@@ -450,6 +450,18 @@ export type PlatformPortalCustomerDetailLabels = {
     errorForbidden: string;
     errorValidation: string;
     errorCoreGatePending: string;
+    countrySelectPlaceholder: string;
+    errorInvalidDisplayName: string;
+    errorInvalidWebsite: string;
+    errorInvalidCompanyPhone: string;
+    errorInvalidStreet: string;
+    errorInvalidPostalCode: string;
+    errorInvalidCity: string;
+    errorInvalidCountry: string;
+    errorInvalidInvoiceStreet: string;
+    errorInvalidInvoicePostalCode: string;
+    errorInvalidInvoiceCity: string;
+    errorInvalidInvoiceCountry: string;
   };
   invoiceKpi: {
     overdue: string;

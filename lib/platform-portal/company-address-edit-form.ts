@@ -3,6 +3,8 @@
  * Security gates (confirmations + internal reason) stay mandatory.
  */
 
+import { normalizePlatformCountryInput } from "@/lib/platform-portal/countries";
+
 export type CompanyAddressEditFormValues = {
   displayName: string;
   website: string;
@@ -20,6 +22,49 @@ export type CompanyAddressEditFormValues = {
   confirmed: boolean;
   confirmInvoice: boolean;
 };
+
+/** Normalize legacy country display values for select value=ISO. */
+export function normalizeCompanyAddressCountryForForm(value: string): string {
+  const normalized = normalizePlatformCountryInput(value);
+  if (normalized === null || normalized === "invalid") return "";
+  return normalized;
+}
+
+/**
+ * When same-as-company is checked, invoice payload must come from company fields
+ * (never stale hidden invoice inputs).
+ */
+export function deriveCompanyAddressInvoiceFields(input: {
+  copyInvoice: boolean;
+  street: string;
+  postalCode: string;
+  city: string;
+  country: string;
+  invoiceStreet: string;
+  invoicePostalCode: string;
+  invoiceCity: string;
+  invoiceCountry: string;
+}): {
+  invoiceStreet: string;
+  invoicePostalCode: string;
+  invoiceCity: string;
+  invoiceCountry: string;
+} {
+  if (input.copyInvoice) {
+    return {
+      invoiceStreet: input.street,
+      invoicePostalCode: input.postalCode,
+      invoiceCity: input.city,
+      invoiceCountry: input.country,
+    };
+  }
+  return {
+    invoiceStreet: input.invoiceStreet,
+    invoicePostalCode: input.invoicePostalCode,
+    invoiceCity: input.invoiceCity,
+    invoiceCountry: input.invoiceCountry,
+  };
+}
 
 export type CompanyAddressEditInitialValues = Omit<
   CompanyAddressEditFormValues,
