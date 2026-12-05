@@ -9,7 +9,7 @@
 
 | Flag | Value |
 |------|-------|
-| CODE_LIVE | PENDING (await green Vercel gates + merge) |
+| CODE_LIVE | PENDING production deploy after merge (`#842` MERGED) |
 | OPERATIONAL | PARTIAL |
 | OWNER_QA | PARTIAL (no authenticated browser proof this round) |
 | OWNER_VISUAL_QA | PARTIAL (owner screenshots remain acceptance reference) |
@@ -37,7 +37,7 @@
 | Gate | Previously passed unit tests (saas Core projection, critical providers) | **PASS** (not re-litigated beyond regression) | Re-run only for new `audit-display` + critical-providers after typefix |
 | Gate | Authenticated desktop/mobile visual QA all tabs | **NOT_RUN** | No owner session |
 | Gate | SQL / Stripe writes / economic writes | **NOT_RUN** (correctly skipped) | No YES requested |
-| Gate | PR #842 merge / LIVE | **BLOCKED** → fix pushed | Prior deploy failed typecheck (`needsReview`); fix included this commit. Await green Vercel |
+| Gate | PR #842 merge / LIVE | **PASS** (merged) / LIVE **PENDING** | Squash-merged `#842`. Production LIVE not re-polled per cost rule |
 
 ## Data honesty preserved
 
