@@ -2137,7 +2137,8 @@
       "invalidValidations": "Invalid validations",
       "serviceFailures": "Service failures"
     },
-    "auditLogs": "Audit log"
+    "auditLogs": "Audit log",
+    "availabilityNote": "VAT KPIs and session lists stay Unavailable when Core has no verified tax-verification sessions for the current scope. Invoice VAT fields appear only when a stored invoice history row exists — rates are never invented here."
   },
   "billingCommerceCenter": {
     "title": "Agreements & sales — finance",
@@ -2274,6 +2275,19 @@
       "accountingBody": "Configuration status for accounting connections. Not live posting.",
       "taxDisplayTitle": "Tax rules (display)",
       "taxDisplayBody": "Catalogue display only. Rates and calculation logic are unchanged here."
+    },
+    "primaryKpis": {
+      "revenue": "Gross collected (confirmed)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Paying customers",
+      "outstandingInvoices": "Outstanding invoices",
+      "receivedPayments": "Confirmed payments",
+      "secondaryHeading": "Customer counts (secondary)",
+      "unknownNote": "MRR, ARR, revenue totals, and paying-customer counts stay Unavailable until Core confirms a single-currency commercial scope. One-time payments are never treated as MRR. Open Sales for verified paid events.",
+      "productBreakdown": "Confirmed collections by product",
+      "grossCollectedHint": "Revenue KPI shows confirmed gross collected from Sales (cash). MRR and ARR stay Unavailable until a recurring subscription feed is wired. One-time payments are never MRR. Currencies are never mixed.",
+      "openSales": "Open Sales register"
     }
   },
   "unifiedBillingAdmin": {
@@ -2317,7 +2331,23 @@
     "trialEnds": "Trial ends",
     "nextBillingDate": "Next charge date",
     "provider": "Provider",
-    "paymentStatus": "Payment status"
+    "paymentStatus": "Payment status",
+    "filters": {
+      "all": "All",
+      "commercial": "Commercial",
+      "internal": "Internal non-billable",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Internal non-billable",
+      "lifetime": "Lifetime (one-time)",
+      "commercial": "Commercial"
+    },
+    "honestyNote": "This list shows customer agreements from Core. Paid product checkouts (for example Sales Partner) appear under Sales and may exist as product entitlements without a separate agreement row here. Internal non-billable licenses are not commercial MRR. Lifetime is unlimited agreement duration — not unlimited capacity.",
+    "salesLink": "Open Sales",
+    "noNextChargeLifetime": "No recurring charge",
+    "productEntitlementsTitle": "Confirmed product purchases",
+    "productEntitlementsSubtitle": "Paid product checkouts from Sales. Shown for visibility — not invented as agreement rows above."
   },
   "paymentProviders": {
     "title": "Payment Infrastructure",
@@ -2533,7 +2563,8 @@
       "nextSettlement": "Next expected settlement",
       "nextSettlementNone": "No pending settlements scheduled.",
       "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total"
+      "pendingSettlementTotal": "Pending settlement total",
+      "criticalProvidersInactive": "No critical providers are enabled. Configuration is inactive — not a live outage. Historical paid events may still exist."
     },
     "indicators": {
       "healthy": "Healthy",
@@ -2562,7 +2593,8 @@
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
       "countries": "Supported countries",
-      "configure": "Configure provider"
+      "configure": "Configure provider",
+      "historicalLiveNote": "Current configuration is Sandbox or disabled. Confirmed LIVE paid events in Sales remain valid history and are not denied by this status."
     },
     "settlements": {
       "today": "Today's settlements",
@@ -10018,7 +10050,14 @@
     "detail": "Detail",
     "totalMatching": "Matching",
     "lastRefreshed": "Last refreshed",
-    "unavailable": "Unavailable"
+    "unavailable": "Unavailable",
+    "statusPaid": "Paid",
+    "providerStripe": "Stripe",
+    "openInvoice": "Open invoice / receipt",
+    "technicalRef": "Technical reference",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS invoices",
@@ -10034,7 +10073,9 @@
     "issued": "Issued",
     "openDocument": "Open receipt",
     "downloadPdf": "Download PDF",
-    "unavailable": "Unavailable"
+    "unavailable": "Unavailable",
+    "statusPaid": "Paid",
+    "documentPending": "Receipt available after Stripe document retrieve (gated)"
   },
   "commercialEntitlementProvision": {
     "title": "Commercial entitlement provisioning",

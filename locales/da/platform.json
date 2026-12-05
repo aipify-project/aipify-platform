@@ -2059,6 +2059,19 @@
       "accountingBody": "Konfigurationsstatus for regnskabsforbindelser. Ikke live bogføring.",
       "taxDisplayTitle": "Skatteregler (visning)",
       "taxDisplayBody": "Kun katalogvisning. Satser og beregningslogik ændres ikke her."
+    },
+    "primaryKpis": {
+      "revenue": "Omsætning (bekræftet)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Betalende kunder",
+      "outstandingInvoices": "Udestående fakturaer",
+      "receivedPayments": "Modtagne betalinger",
+      "secondaryHeading": "Kundetal (sekundært)",
+      "unknownNote": "MRR, ARR, omsætning og betalende kunder forbliver Ikke tilgængelig, indtil Core bekræfter ét valutascope. Engangsbetalinger tælles aldrig som MRR. Åbn Salg for verificerede betalte hændelser.",
+      "productBreakdown": "Bekræftede indbetalinger pr. produkt",
+      "grossCollectedHint": "Omsætnings-KPI viser bekræftet brutto indbetalt fra Salg (kontant). MRR og ARR forbliver Ikke tilgængelig, indtil et tilbagevendende abonnementsfeed er koblet. Engangsbetalinger er aldrig MRR. Valutaer blandes ikke.",
+      "openSales": "Åbn salgsregister"
     }
   },
   "subscriptions": {
@@ -2080,7 +2093,23 @@
     "trialEnds": "Trial ends",
     "nextBillingDate": "Næste trækdato",
     "provider": "Udbyder",
-    "paymentStatus": "Betalingsstatus"
+    "paymentStatus": "Betalingsstatus",
+    "filters": {
+      "all": "Alle",
+      "commercial": "Kommercielle",
+      "internal": "Interne ikke-fakturerbare",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Intern ikke-fakturerbar",
+      "lifetime": "Lifetime (engangs)",
+      "commercial": "Kommerciel"
+    },
+    "honestyNote": "Listen viser kundeaftaler fra Core. Betalte produktkøb (for eksempel Sales Partner) findes under Salg og kan eksistere som produktrettigheder uden en separat aftalerække her. Interne ikke-fakturerbare licenser er ikke kommerciel MRR. Lifetime er ubegrænset aftalevarighed — ikke ubegrænset kapacitet.",
+    "salesLink": "Åbn Salg",
+    "noNextChargeLifetime": "Ingen gentagen opkrævning",
+    "productEntitlementsTitle": "Bekræftede produktkøb",
+    "productEntitlementsSubtitle": "Betalte produktkøb fra Salg. Vises for synlighed — ikke oprettet som aftalerækker ovenfor."
   },
   "paymentProviders": {
     "title": "Betalingsudbydere",
@@ -4160,7 +4189,8 @@
       "nextSettlement": "Next expected settlement",
       "nextSettlementNone": "No pending settlements scheduled.",
       "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total"
+      "pendingSettlementTotal": "Pending settlement total",
+      "criticalProvidersInactive": "Ingen kritiske udbydere er aktiveret. Konfigurationen er inaktiv — ikke et driftsafbrud. Historiske betalte hændelser kan stadig findes."
     },
     "indicators": {
       "healthy": "Healthy",
@@ -4189,7 +4219,8 @@
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
       "countries": "Supported countries",
-      "configure": "Configure provider"
+      "configure": "Configure provider",
+      "historicalLiveNote": "Aktuel konfiguration er Sandbox eller deaktiveret. Bekræftede LIVE-betalinger under Salg forbliver gyldig historik og nægtes ikke af denne status."
     },
     "settlements": {
       "today": "Today's settlements",
@@ -9285,7 +9316,8 @@
       "reverseChargeCount": "Omvendt betalingspligt",
       "invalidValidations": "Ugyldige valideringer",
       "serviceFailures": "Tjenestefejl"
-    }
+    },
+    "availabilityNote": "Moms-KPI’er og sessionslister forbliver Ikke tilgængelig, når Core mangler verificerede skattesessioner for aktuelt scope. Faktura-moms vises kun, når lagret historik findes — satser opfindes aldrig her."
   },
   "trafficStatus": {
     "region": "Platformaktivitet",
@@ -9512,7 +9544,14 @@
     "detail": "Detalje",
     "totalMatching": "Match",
     "lastRefreshed": "Sidst opdateret",
-    "unavailable": "Ikke tilgængelig"
+    "unavailable": "Ikke tilgængelig",
+    "statusPaid": "Betalt",
+    "providerStripe": "Stripe",
+    "openInvoice": "Åbn faktura / kvittering",
+    "technicalRef": "Teknisk reference",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturaer",
@@ -9528,7 +9567,9 @@
     "issued": "Udstedt",
     "openDocument": "Åbn kvittering",
     "downloadPdf": "Download PDF",
-    "unavailable": "Ikke tilgængelig"
+    "unavailable": "Ikke tilgængelig",
+    "statusPaid": "Betalt",
+    "documentPending": "Dokument er endnu ikke hentet fra Stripe"
   },
   "commercialEntitlementProvision": {
     "title": "Klargøring af kommercielle rettigheder",

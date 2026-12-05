@@ -2137,7 +2137,8 @@
       "invalidValidations": "Ogiltiga valideringar",
       "serviceFailures": "Tjänstefel"
     },
-    "auditLogs": "Revisionslogg"
+    "auditLogs": "Revisionslogg",
+    "availabilityNote": "Moms-KPI:er och sessionslistor förblir Otillgängligt när Core saknar verifierade skattesessioner för aktuell scope. Faktura-moms visas bara när sparad historik finns — satser hittas aldrig på här."
   },
   "billingCommerceCenter": {
     "title": "Avtal och försäljning — ekonomi",
@@ -2274,6 +2275,19 @@
       "accountingBody": "Konfigurationsstatus för bokföringsanslutningar. Inte livebokföring.",
       "taxDisplayTitle": "Skatteregler (visning)",
       "taxDisplayBody": "Endast katalogvisning. Satser och beräkningslogik ändras inte här."
+    },
+    "primaryKpis": {
+      "revenue": "Intäkter (bekräftade)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Betalande kunder",
+      "outstandingInvoices": "Utestående fakturor",
+      "receivedPayments": "Mottagna betalningar",
+      "secondaryHeading": "Kundtal (sekundärt)",
+      "unknownNote": "MRR, ARR, intäkter och betalande kunder förblir Otillgängligt tills Core bekräftar ett valutascope. Engångsbetalningar räknas aldrig som MRR. Öppna Försäljning för verifierade betalda händelser.",
+      "productBreakdown": "Bekräftade inbetalningar per produkt",
+      "grossCollectedHint": "Intäkts-KPI visar bekräftad bruttoinbetalning från Försäljning (kassa). MRR och ARR förblir Otillgängligt tills en återkommande abonnemangsfeed finns. Engångsbetalningar är aldrig MRR. Valutor blandas inte.",
+      "openSales": "Öppna försäljningsregister"
     }
   },
   "unifiedBillingAdmin": {
@@ -2317,7 +2331,23 @@
     "trialEnds": "Trial ends",
     "nextBillingDate": "Nästa dragdatum",
     "provider": "Leverantör",
-    "paymentStatus": "Betalningsstatus"
+    "paymentStatus": "Betalningsstatus",
+    "filters": {
+      "all": "Alla",
+      "commercial": "Kommersiella",
+      "internal": "Interna icke-fakturerbara",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Intern icke-fakturerbar",
+      "lifetime": "Lifetime (engångs)",
+      "commercial": "Kommersiell"
+    },
+    "honestyNote": "Listan visar kundavtal från Core. Betalda produktköp (till exempel Sales Partner) visas under Försäljning och kan finnas som produktberättiganden utan egen avtalsrad här. Interna icke-fakturerbara licenser är inte kommersiell MRR. Lifetime är obegränsad avtalslängd — inte obegränsad kapacitet.",
+    "salesLink": "Öppna försäljning",
+    "noNextChargeLifetime": "Ingen återkommande debitering",
+    "productEntitlementsTitle": "Bekräftade produktköp",
+    "productEntitlementsSubtitle": "Betalda produktköp från Försäljning. Visas för synlighet — inte skapade som avtalsrader ovan."
   },
   "paymentProviders": {
     "title": "Betalningsleverantörer",
@@ -2533,7 +2563,8 @@
       "nextSettlement": "Next expected settlement",
       "nextSettlementNone": "No pending settlements scheduled.",
       "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total"
+      "pendingSettlementTotal": "Pending settlement total",
+      "criticalProvidersInactive": "Inga kritiska leverantörer är aktiverade. Konfigurationen är inaktiv — inte ett driftsavbrott. Historiska betalda händelser kan fortfarande finnas."
     },
     "indicators": {
       "healthy": "Healthy",
@@ -2562,7 +2593,8 @@
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
       "countries": "Supported countries",
-      "configure": "Configure provider"
+      "configure": "Configure provider",
+      "historicalLiveNote": "Aktuell konfiguration är Sandbox eller inaktiverad. Bekräftade LIVE-betalningar under Försäljning förblir giltig historik och nekas inte av denna status."
     },
     "settlements": {
       "today": "Today's settlements",
@@ -10012,7 +10044,14 @@
     "detail": "Detalj",
     "totalMatching": "Träffar",
     "lastRefreshed": "Senast uppdaterad",
-    "unavailable": "Otillgänglig"
+    "unavailable": "Otillgänglig",
+    "statusPaid": "Betald",
+    "providerStripe": "Stripe",
+    "openInvoice": "Öppna faktura / kvitto",
+    "technicalRef": "Teknisk referens",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturor",
@@ -10028,7 +10067,9 @@
     "issued": "Utfärdad",
     "openDocument": "Öppna kvitto",
     "downloadPdf": "Ladda ner PDF",
-    "unavailable": "Otillgänglig"
+    "unavailable": "Otillgänglig",
+    "statusPaid": "Betald",
+    "documentPending": "Dokumentet har inte hämtats från Stripe ännu"
   },
   "commercialEntitlementProvision": {
     "title": "Provisionering av kommersiella rättigheter",

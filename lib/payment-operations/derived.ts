@@ -10,7 +10,8 @@ import type { OperationsIndicator } from "./types";
 export type ExecutivePaymentSummary = {
   health_score: number;
   health_label: OperationsIndicator;
-  critical_provider_status: "operational" | "degraded";
+  /** operational = enabled+healthy critical providers; inactive = none enabled; degraded = enabled but unhealthy */
+  critical_provider_status: "operational" | "degraded" | "inactive";
   warnings_count: number;
   next_settlement_provider: string | null;
   next_settlement_date: string | null;
@@ -73,12 +74,17 @@ export function computeExecutiveSummary(center: PaymentOperationsCenter): Execut
   healthScore -= settlements.failed.length * 3;
   healthScore = Math.max(0, Math.min(100, healthScore));
 
-  const criticalDegraded = providers.some(
-    (provider) =>
-      CRITICAL_PROVIDER_KEYS.has(provider.provider_key) &&
-      provider.enabled &&
-      provider.status !== "operational"
+  // Critical providers are "operational" only when enabled and status=operational.
+  // Disabled / pending_setup must not read as "all critical providers operational".
+  const criticalProviders = providers.filter((provider) =>
+    CRITICAL_PROVIDER_KEYS.has(provider.provider_key),
   );
+  const enabledCritical = criticalProviders.filter((provider) => provider.enabled);
+  const criticalOperational =
+    enabledCritical.length > 0 &&
+    enabledCritical.every((provider) => provider.status === "operational");
+  const criticalInactive = enabledCritical.length === 0;
+  const criticalDegraded = !criticalOperational && !criticalInactive;
 
   const pendingTotal = sumSettlementAmount(settlements.pending);
   const todayTotal = sumSettlementAmount(settlements.today);
@@ -92,15 +98,25 @@ export function computeExecutiveSummary(center: PaymentOperationsCenter): Execut
       return aTime - bTime;
     })[0];
 
+  // Disabled providers are configuration state, not a live outage.
+  // Historical paid events remain valid even when current mode is test/disabled.
   let healthLabel: OperationsIndicator = "healthy";
-  if (healthScore < 85 || criticalDegraded) healthLabel = "attention";
-  if (healthScore < 70 || criticalCount > 0) healthLabel = "critical";
-  if (healthScore >= 95 && warningCount === 0 && !criticalDegraded) healthLabel = "healthy";
+  if (criticalInactive) {
+    healthLabel = warningCount > 0 || criticalCount > 0 ? "attention" : "attention";
+  } else {
+    if (healthScore < 85 || criticalDegraded) healthLabel = "attention";
+    if (healthScore < 70 || criticalCount > 0) healthLabel = "critical";
+    if (healthScore >= 95 && warningCount === 0 && !criticalDegraded) healthLabel = "healthy";
+  }
 
   return {
     health_score: healthScore,
     health_label: healthLabel,
-    critical_provider_status: criticalDegraded ? "degraded" : "operational",
+    critical_provider_status: criticalOperational
+      ? "operational"
+      : criticalInactive
+        ? "inactive"
+        : "degraded",
     warnings_count: warningCount,
     next_settlement_provider: nextPending?.provider_key ?? null,
     next_settlement_date: nextPending?.estimated_payout_date ?? null,

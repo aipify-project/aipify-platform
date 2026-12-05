@@ -4,7 +4,11 @@
  */
 
 import { retrieveStripeHostedInvoiceById } from "@/lib/app-commerce/stripe-hosted-invoices";
-import { extractCheckoutAmountMajor, isExcludedCommerceOrg } from "./daily-commerce-metrics";
+import {
+  extractCheckoutAmountMajor,
+  extractCommerceIdentityFromPayload,
+  isExcludedCommerceSale,
+} from "./daily-commerce-metrics";
 
 export type PlatformSaasInvoiceRow = {
   id: string;
@@ -22,6 +26,9 @@ export type PlatformSaasInvoiceRow = {
   hasReceipt: boolean;
   /** Primary document kind for Platform CTA — receipt preferred when paid. */
   documentKind: "pdf" | "hosted" | "receipt" | null;
+  /** Core projection only — Stripe hosted document not retrieved in this response. */
+  documentSource: "core_payment_event" | "stripe_hosted";
+  documentUnavailableReason: "stripe_document_not_retrieved" | null;
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -62,7 +69,16 @@ export function collectKnownStripeInvoiceIdsFromPaymentEvents(
     const organizationId =
       extracted.organizationId ||
       (typeof row.customer_id === "string" ? row.customer_id : null);
-    if (isExcludedCommerceOrg(organizationId)) continue;
+    // Mirror Sales Register: confirmed Stripe evt_* collections remain visible even for
+    // platform-own pilot orgs; non-evt admin/internal rows stay excluded.
+    if (
+      isExcludedCommerceSale({
+        organizationId,
+        providerEventId: providerEventId || null,
+      })
+    ) {
+      continue;
+    }
 
     const invoiceCandidates = [payload.invoice, payload.id];
     for (const candidate of invoiceCandidates) {
@@ -78,6 +94,71 @@ export function collectKnownStripeInvoiceIdsFromPaymentEvents(
   }
 
   return out;
+}
+
+/** Core-only SaaS invoice projection — no Stripe API. Document download remains gated. */
+export function buildPlatformSaasInvoiceRowsFromCore(input: {
+  events: Array<{
+    provider_event_id?: unknown;
+    status?: unknown;
+    event_type?: unknown;
+    customer_id?: unknown;
+    raw_payload?: unknown;
+    created_at?: unknown;
+  }>;
+  limit?: number;
+}): PlatformSaasInvoiceRow[] {
+  const refs = collectKnownStripeInvoiceIdsFromPaymentEvents(input.events).slice(
+    0,
+    Math.min(Math.max(input.limit ?? 40, 1), 80),
+  );
+  const byInvoice = new Map<string, PlatformSaasInvoiceRow>();
+
+  for (const event of input.events) {
+    const providerEventId =
+      typeof event.provider_event_id === "string" ? event.provider_event_id.trim() : "";
+    const payload = asRecord(event.raw_payload);
+    if (!payload) continue;
+    const extracted = extractCheckoutAmountMajor(payload);
+    const identity = extractCommerceIdentityFromPayload(payload);
+    const invoiceId = identity.invoiceRef;
+    if (!invoiceId || !invoiceId.startsWith("in_")) continue;
+    if (!refs.some((ref) => ref.invoiceId === invoiceId)) continue;
+
+    const organizationId =
+      extracted.organizationId ||
+      (typeof event.customer_id === "string" ? event.customer_id : null);
+    const issuedAt =
+      extracted.paidAtIso ||
+      (typeof event.created_at === "string" ? event.created_at : null);
+
+    const existing = byInvoice.get(invoiceId);
+    // Prefer payment_succeeded evt_ row when both companion + canonical exist.
+    if (existing && existing.providerEventId?.startsWith("evt_") && !providerEventId.startsWith("evt_")) {
+      continue;
+    }
+
+    byInvoice.set(invoiceId, {
+      id: invoiceId,
+      number: null,
+      status: "paid",
+      currency: extracted.currency ? extracted.currency.toUpperCase() : null,
+      amountMajor: extracted.amountMajor,
+      issuedAt,
+      paidAt: issuedAt,
+      organizationId,
+      providerEventId: providerEventId || null,
+      provider: "stripe",
+      hasPdf: false,
+      hasHosted: false,
+      hasReceipt: false,
+      documentKind: null,
+      documentSource: "core_payment_event",
+      documentUnavailableReason: "stripe_document_not_retrieved",
+    });
+  }
+
+  return Array.from(byInvoice.values());
 }
 
 export async function buildPlatformSaasInvoiceRows(input: {
@@ -134,6 +215,16 @@ export async function buildPlatformSaasInvoiceRows(input: {
               : invoice.receipt_url
                 ? "receipt"
                 : null,
+      documentSource: "stripe_hosted",
+      documentUnavailableReason: null,
+    });
+  }
+
+  // Fall back to Core projection when Stripe retrieve returns nothing (no invented docs).
+  if (rows.length === 0) {
+    return buildPlatformSaasInvoiceRowsFromCore({
+      events: input.events,
+      limit: input.limit,
     });
   }
 

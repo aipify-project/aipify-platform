@@ -48,6 +48,8 @@ export default async function PlatformBillingInvoicesPage({ searchParams }: Page
           openDocument: t(`${s}.openDocument`),
           downloadPdf: t(`${s}.downloadPdf`),
           unavailable: t(`${s}.unavailable`),
+          statusPaid: t(`${s}.statusPaid`),
+          documentPending: t(`${s}.documentPending`),
         }}
       />
       <InvoicesPanel

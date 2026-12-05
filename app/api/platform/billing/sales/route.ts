@@ -3,6 +3,7 @@ import {
   mapPaymentEventToSaleRow,
   salesListToCsv,
 } from "@/lib/platform-portal/platform-sales-list";
+import { commerceProductFallbackLabel } from "@/lib/platform-portal/commerce-product-display";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
@@ -84,6 +85,53 @@ export async function GET(request: Request) {
 
     const list = buildPlatformSalesList({ sales, filters });
 
+    const orgIds = Array.from(
+      new Set(list.rows.map((row) => row.organizationId).filter(Boolean) as string[]),
+    );
+    const customerById = new Map<
+      string,
+      { companyName: string | null; customerNumber: string | null }
+    >();
+    if (orgIds.length > 0) {
+      const { data: customers } = await admin
+        .from("customers")
+        .select("id, company_name, customer_number")
+        .in("id", orgIds);
+      for (const customer of customers ?? []) {
+        if (typeof customer.id !== "string") continue;
+        customerById.set(customer.id, {
+          companyName:
+            typeof customer.company_name === "string" ? customer.company_name : null,
+          customerNumber:
+            typeof customer.customer_number === "string" ? customer.customer_number : null,
+        });
+      }
+    }
+
+    const enrichedRows = list.rows.map((row) => {
+      const customer = row.organizationId ? customerById.get(row.organizationId) : undefined;
+      return {
+        providerEventId: row.providerEventId,
+        organizationId: row.organizationId,
+        customerName: customer?.companyName ?? null,
+        customerNumber: customer?.customerNumber ?? null,
+        amountMajor: row.amountMajor,
+        currency: row.currency,
+        paidAt: row.paidAtIso,
+        productKey: row.productKey,
+        productLabel: commerceProductFallbackLabel(row.productKey) ?? row.productKey,
+        paymentStatus: row.paymentStatus,
+        provider: row.provider,
+        invoiceRef: row.invoiceRef,
+        invoiceHref: row.invoiceRef?.startsWith("in_")
+          ? `/platform/billing/invoices?invoice=${encodeURIComponent(row.invoiceRef)}`
+          : null,
+        customerHref: row.organizationId
+          ? `/platform/customers/${row.organizationId}`
+          : null,
+      };
+    });
+
     if (format === "csv") {
       // Export matches the filtered dataset (up to CSV limit), not unfiltered dump.
       const csv = salesListToCsv(list.rows);
@@ -101,17 +149,7 @@ export async function GET(request: Request) {
       {
         total: list.total,
         grossByCurrency: list.grossByCurrency,
-        rows: list.rows.map((row) => ({
-          providerEventId: row.providerEventId,
-          organizationId: row.organizationId,
-          amountMajor: row.amountMajor,
-          currency: row.currency,
-          paidAt: row.paidAtIso,
-          productKey: row.productKey,
-          paymentStatus: row.paymentStatus,
-          provider: row.provider,
-          invoiceRef: row.invoiceRef,
-        })),
+        rows: enrichedRows,
         refreshedAt: new Date().toISOString(),
       },
       { headers: NO_STORE },
