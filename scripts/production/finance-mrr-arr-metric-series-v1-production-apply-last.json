@@ -1,0 +1,35 @@
+{
+  "phase": "production_postflight_pass",
+  "hotfix_sha": "22f559e796cb94a18f7abc68842b4fbd3efcd7cdf0e92d01e965c33196e4defc",
+  "definition_version": "finance_metrics_v1_20261205",
+  "mrr_state": "value",
+  "mrr_by_currency": {},
+  "arr_by_currency": {},
+  "eligible_subscription_count": 0,
+  "eligible_count": 0,
+  "cash_state": "value",
+  "cash_rows": [
+    {
+      "value": 499,
+      "source": "payment_events",
+      "currency": "NOK",
+      "bucket_start": "2026-11-01",
+      "definition_version": "finance_metrics_v1_20261205"
+    }
+  ],
+  "nok_cash_sum": 499,
+  "mrr_series_reason": "historical_mrr_snapshots_not_persisted",
+  "arr_series_reason": "historical_mrr_snapshots_not_persisted",
+  "preserve": {
+    "pe_499_count": 1,
+    "spa_499_count": 1,
+    "inv_eur299_count": 1,
+    "pe_amount_total": "49900"
+  },
+  "grants": {
+    "anon_mrr": false,
+    "anon_series": false,
+    "public_mrr": false,
+    "public_series": false
+  }
+}
