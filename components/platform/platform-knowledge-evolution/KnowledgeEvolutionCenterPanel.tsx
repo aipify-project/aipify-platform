@@ -24,6 +24,8 @@ import {
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
 } from "@/lib/platform-kompis-knowledge-video";
+import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
+import { KnowledgeCsvImportDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog";
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 
@@ -40,6 +42,7 @@ type KnowledgeEvolutionCenterPanelProps = {
   audienceLabels?: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel?: string;
   audiencesPendingNote?: string;
+  csvImportLabels?: KnowledgeCsvImportLabels;
   /** One active Knowledge Center section — avoids the long stacked page. */
   focus?: KnowledgeEvolutionFocus;
 };
@@ -82,6 +85,7 @@ export function KnowledgeEvolutionCenterPanel({
   audienceLabels,
   audiencesGroupLabel,
   audiencesPendingNote,
+  csvImportLabels,
   focus = "full",
 }: KnowledgeEvolutionCenterPanelProps) {
   const showOverview = focus === "full" || focus === "overview";
@@ -96,6 +100,7 @@ export function KnowledgeEvolutionCenterPanel({
   const [draftFilters, setDraftFilters] = useState<EvolutionFilters>({});
   const [newTitle, setNewTitle] = useState("");
   const [newSummary, setNewSummary] = useState("");
+  const [csvOpen, setCsvOpen] = useState(false);
   const [selectedAudiences, setSelectedAudiences] = useState<PlatformKompisAudience[]>([]);
   const [productRefs, setProductRefs] = useState<string[]>([]);
   const [panelRefs, setPanelRefs] = useState<string[]>([]);
@@ -353,7 +358,26 @@ export function KnowledgeEvolutionCenterPanel({
       </section>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h2 className="font-semibold text-gray-900">{labels.sections.createArticle}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-semibold text-gray-900">{labels.sections.createArticle}</h2>
+          {csvImportLabels ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="/api/platform-knowledge-evolution/csv-import/template?kind=article"
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700"
+              >
+                {csvImportLabels.downloadTemplate}
+              </a>
+              <button
+                type="button"
+                className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
+                onClick={() => setCsvOpen(true)}
+              >
+                {csvImportLabels.importCsv}
+              </button>
+            </div>
+          ) : null}
+        </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <input
             className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
@@ -755,6 +779,16 @@ export function KnowledgeEvolutionCenterPanel({
           </ul>
         )}
       </section>
+      ) : null}
+
+      {csvImportLabels ? (
+        <KnowledgeCsvImportDialog
+          kind="article"
+          labels={csvImportLabels}
+          open={csvOpen}
+          onClose={() => setCsvOpen(false)}
+          onImported={() => void load(filters)}
+        />
       ) : null}
     </div>
   );
