@@ -1,0 +1,147 @@
+{
+  "pass": true,
+  "at": "2026-12-05T06:52:10.548Z",
+  "verify": {
+    "a": [
+      {
+        "locale": "no",
+        "audiences": [
+          "platform_admin",
+          "platform_support"
+        ],
+        "external_id": "accept-q-install-no",
+        "category_key": "install",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "wordpress",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "pl",
+        "audiences": [
+          "app_customer"
+        ],
+        "external_id": "accept-q-onboarding-pl",
+        "category_key": "onboarding",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "first-login",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "en",
+        "audiences": [
+          "app_customer"
+        ],
+        "external_id": "accept-q-subscription-en",
+        "category_key": "subscription",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "plans",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "da",
+        "audiences": [
+          "platform_support"
+        ],
+        "external_id": "accept-q-support-da",
+        "category_key": "support",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "tickets",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "sv",
+        "audiences": [
+          "app_customer",
+          "platform_support"
+        ],
+        "external_id": "accept-q-team-sv",
+        "category_key": "team",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "roles",
+        "workflow_status": "draft"
+      }
+    ],
+    "b": [
+      {
+        "locale": "da",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "en",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "es",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "no",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "pl",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "sv",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "uk",
+        "audiences": [
+          "app_customer",
+          "platform_admin"
+        ],
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      }
+    ],
+    "b_locales": 7,
+    "faq_total": 3,
+    "all_draft_internal": true
+  }
+}

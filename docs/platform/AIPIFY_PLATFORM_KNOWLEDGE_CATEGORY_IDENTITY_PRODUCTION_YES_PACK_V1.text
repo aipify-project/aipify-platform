@@ -1,0 +1,72 @@
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN BELOW
+Prerequisite: Staging PASS (YES_STAGING_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_AUEDUGIH)
+Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
+Staging: FORBIDDEN for this token
+
+Exact YES token:
+YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX
+
+Also require for any write:
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_EXECUTE=1
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+Durable category/subcategory persistence + locale-aware knowledge identity
+(external_id + locale) + audiences text[] on draft import + duplicate prevention.
+
+Includes Staging-proven audiences persistence fix (sealed Staging apply SHA remains
+historical for auedugih; this Production forward SQL is the audiences-complete candidate).
+
+Does NOT enable bulk publication.
+Does NOT flip AUTHENTICATED_ACTOR_E2E.
+Does NOT mutate UnoNight / customer FAQ (preserve baseline 6451).
+Does NOT create Production fixtures.
+
+Locale contract (Agent 5 ↔ Agent 3):
+- lib/i18n/config.ts · customer-active-locale-registry.ts · platform-kompis/locale-contract.ts
+- Forbidden: competing SQL locale registry table
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT / POSTFLIGHT
+════════════════════════════════════════════════════════════════════════
+1) Confirm Management API project_ref == qbcqoixhrvhnuwphefvw
+2) Run Production verify RO (preflight-safe)
+3) Record tenant_public_companion_faq_items.total (expect 6451 baseline)
+4) Apply once
+5) Postflight verify + category counts SQL from verify payload
+6) FAQ total unchanged
+7) Optional: acceptance import pattern as Staging (drafts only) — no bulk publish
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256
+════════════════════════════════════════════════════════════════════════
+Repo: https://github.com/aipify-project/aipify-platform
+Package commit: (filled after seal push)
+
+1) Apply
+   Path: docs/platform/sql-candidates/20261205195500_production_platform_knowledge_category_identity_v1.sql
+   Mirror: docs/sql-candidates/ · supabase/migrations/candidates/
+   SHA256: 8780700d2975e57bc04068207b7e79a250c4dd72f214367afac5dc32dda67e11
+
+2) Rollback
+   Path: docs/platform/sql-candidates/production_platform_knowledge_category_identity_rollback_v1.sql
+   SHA256: 0606fe4f89d721462a6abbf7bcf3c9622b58e811a5a32534e462947a742cc5e9
+
+3) Verify RO
+   Path: docs/platform/sql-candidates/production_platform_knowledge_category_identity_verify_readonly_v1.sql
+   SHA256: 3152f0b7ecd0a7c7caed99a1cb96a61b6b49240b527ebf6238513f2781486058
+
+4) Staging RESULT (prerequisite evidence)
+   Path: docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_RESULT_V1.text
+
+5) This YES PACK
+   Path: docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_YES_PACK_V1.text
+
+EXCLUDED: Stripe · email · Staging writes · UnoNight mutation · Global Analytics · bulk publish · Production fixtures
+
+Owner: reply with exact Production token + EXECUTE=1 + OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw only when approving apply.

@@ -1,0 +1,78 @@
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_RESULT_V1
+Date: 2026-12-05
+Agent: 5
+Status: STAGING PASS
+
+════════════════════════════════════════════════════════════════════════
+OWNER YES EXECUTED
+════════════════════════════════════════════════════════════════════════
+Token: YES_STAGING_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_AUEDUGIH
+EXECUTE=1
+OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+Immutable apply commit: 31404b9ccad58196be497f0e9b95cfeec75108ca
+Apply SHA256: af97295e6dc8b9f01825ab08abb15d90dcd3d0d1652d3e5fb3d560fbf88330ac
+Rollback SHA256: 622835e0a5355e8da8287228d7f6cb43cb0e672bdaabf9d8420986b78a0d1099
+Verify RO SHA256: e3b3032f83f187690843a6b5fefa6f02869db2bf87855792b44de324090b44a3
+
+════════════════════════════════════════════════════════════════════════
+ENVIRONMENT
+════════════════════════════════════════════════════════════════════════
+Staging Core: auedugihkduoaikfusqe — WRITE once (apply) + acceptance
+Production: qbcqoixhrvhnuwphefvw — NO WRITE
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT / APPLY / POSTFLIGHT
+════════════════════════════════════════════════════════════════════════
+Preflight: sealed verify RO cannot parse before table exists (CASE ELSE naming);
+           equivalent RO probe used; sealed SHA verified; FAQ baseline total=3
+Apply: exact sealed Staging SQL once — PASS
+Postflight sealed verify:
+  has_platform_knowledge_categories=true
+  has_import_rpc=true
+  ke_columns all true
+  categories roots=9 subs=6 total=15
+  duplicate_index_present=true
+  FAQ total unchanged=3
+
+════════════════════════════════════════════════════════════════════════
+ACCEPTANCE CSV A / B
+════════════════════════════════════════════════════════════════════════
+CSV A (5 questions · no/en/sv/da/pl · 5 category/sub pairs): PASS
+  category + subcategory + locale filter + draft + aipify_internal: PASS
+  duplicate_external_locale on re-import: PASS
+CSV B (accept-identity-seven · 7 locales no/en/sv/da/pl/uk/es): PASS
+  single external_id identity grouping: PASS
+
+Audience:
+  Sealed Staging import initially omitted audiences write (pre-existing audiences text[]).
+  Staging post-apply CREATE OR REPLACE wired audience_keys → audiences; CSV A/B re-imported.
+  Audience assignment verified against CSV for all 12 rows: PASS
+  Production YES pack includes audiences persistence in forward SQL.
+
+Persistence after re-read: accept_rows=12 PASS
+All drafts + ownership_scope/owner=aipify_internal: PASS
+FAQ preserved (Staging total 3 unchanged): PASS
+
+════════════════════════════════════════════════════════════════════════
+LOCALE CONTRACT (Agent 3)
+════════════════════════════════════════════════════════════════════════
+Authoritative: lib/i18n/config.ts · customer-active-locale-registry.ts · platform-kompis/locale-contract.ts
+No competing SQL locale registry. SQL stores BCP47 tags only.
+
+════════════════════════════════════════════════════════════════════════
+NOT CLAIMED
+════════════════════════════════════════════════════════════════════════
+AUTHENTICATED_BROWSER_E2E = NOT_CLAIMED (SQL/RPC Staging only; no browser session evidence)
+BULK_PUBLICATION = NO
+PRODUCTION_SQL = NO
+PRODUCTION_FIXTURES = NO
+UNONIGHT_MUTATION = NO
+PAID_AI_CALLS = NO
+GLOBAL_ANALYTICS = NOT_STARTED
+AUTOMATIC_ROLLBACK = NO
+
+Evidence JSON:
+  docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_EXECUTE_LAST.json
+  docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_ACCEPTANCE_AUDIENCE_PASS.json
+
+Next: sealed Production YES PACK (do not apply without exact Production token).

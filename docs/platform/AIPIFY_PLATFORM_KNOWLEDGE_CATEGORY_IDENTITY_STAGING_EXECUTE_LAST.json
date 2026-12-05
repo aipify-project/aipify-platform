@@ -1,0 +1,258 @@
+{
+  "token": "YES_STAGING_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_AUEDUGIH",
+  "target": "auedugihkduoaikfusqe",
+  "immutable_commit": "31404b9ccad58196be497f0e9b95cfeec75108ca",
+  "sha256": {
+    "apply": "af97295e6dc8b9f01825ab08abb15d90dcd3d0d1652d3e5fb3d560fbf88330ac",
+    "rollback": "622835e0a5355e8da8287228d7f6cb43cb0e672bdaabf9d8420986b78a0d1099",
+    "verify": "e3b3032f83f187690843a6b5fefa6f02869db2bf87855792b44de324090b44a3",
+    "commit": "31404b9ccad58196be497f0e9b95cfeec75108ca"
+  },
+  "faq_baseline": 3,
+  "faq_final": 3,
+  "results": [
+    {
+      "id": "TOKEN",
+      "status": "PASS",
+      "detail": "YES_STAGING_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_AUEDUGIH"
+    },
+    {
+      "id": "TARGET_REF",
+      "status": "PASS",
+      "detail": "auedugihkduoaikfusqe"
+    },
+    {
+      "id": "SHA256_APPLY",
+      "status": "PASS",
+      "detail": "af97295e6dc8b9f01825ab08abb15d90dcd3d0d1652d3e5fb3d560fbf88330ac"
+    },
+    {
+      "id": "SHA256_ROLLBACK",
+      "status": "PASS",
+      "detail": "622835e0a5355e8da8287228d7f6cb43cb0e672bdaabf9d8420986b78a0d1099"
+    },
+    {
+      "id": "SHA256_VERIFY",
+      "status": "PASS",
+      "detail": "e3b3032f83f187690843a6b5fefa6f02869db2bf87855792b44de324090b44a3"
+    },
+    {
+      "id": "IMMUTABLE_COMMIT",
+      "status": "PASS",
+      "detail": "31404b9ccad58196be497f0e9b95cfeec75108ca"
+    },
+    {
+      "id": "PROJECT_PROBE",
+      "status": "PASS",
+      "detail": "{\"db\":\"postgres\",\"sub\":null}"
+    },
+    {
+      "id": "PREFLIGHT_VERIFY",
+      "status": "PASS",
+      "detail": "{\"ke_table\":true,\"has_import_rpc\":false,\"faq_preservation\":{\"note\":\"Staging may differ from Production 6451; never mutate customer FAQ in this pack\",\"total\":3},\"project_expectation\":\"auedugihkduoaikfusqe\",\"sealed_verify_sha256\":\"e3b3032f83f187690843a6b5fefa6f02869db2bf87855792b44de324090b44a3\",\"has_list_categories_rpc\":false,\"has_platform_knowledge_categories\":false,\"sealed_verify_deferred_until_postflight\":true}"
+    },
+    {
+      "id": "FAQ_BASELINE",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "id": "APPLY",
+      "status": "PASS",
+      "detail": "docs/platform/sql-candidates/20261205194000_staging_platform_knowledge_category_identity_v1.sql"
+    },
+    {
+      "id": "POSTFLIGHT_VERIFY",
+      "status": "PASS",
+      "detail": "{\"categories\":{\"subs\":6,\"roots\":9,\"total\":15},\"ke_columns\":{\"locale\":true,\"external_id\":true,\"category_key\":true,\"ownership_scope\":true,\"subcategory_key\":true},\"ke_identity\":{\"total\":5,\"drafts\":1,\"accept_rows\":0,\"with_external_id\":0,\"ownership_internal\":5},\"has_import_rpc\":true,\"faq_preservation\":{\"note\":\"Staging may differ from Production 6451; never mutate customer FAQ in this pack\",\"total\":3},\"project_expectation\":\"auedugihkduoaikfusqe\",\"duplicate_index_present\":true,\"has_list_categories_rpc\":true,\"has_platform_knowledge_categories\":true}"
+    },
+    {
+      "id": "FAQ_PRESERVED",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "id": "AGENT3_LOCALE_CONTRACT",
+      "status": "PASS",
+      "detail": "{\"authoritative\":[\"lib/i18n/config.ts\",\"lib/i18n/customer-active-locale-registry.ts\",\"lib/platform-kompis/locale-contract.ts\"],\"sql_locale_registry\":\"forbidden\",\"csv_b_locales\":[\"no\",\"en\",\"sv\",\"da\",\"pl\",\"uk\",\"es\"]}"
+    },
+    {
+      "id": "PLATFORM_ADMIN_AUTH",
+      "status": "PASS",
+      "detail": "1735d241-630f-4499-a89a-47e72852f766"
+    },
+    {
+      "id": "ACCEPT_CLEAN",
+      "status": "PASS",
+      "detail": "accept-% drafts cleared"
+    },
+    {
+      "id": "CSV_A_IMPORT",
+      "status": "PASS",
+      "detail": "imported=5"
+    },
+    {
+      "id": "CSV_A_DUPLICATE",
+      "status": "PASS",
+      "detail": "{\"ok\":false,\"code\":\"duplicate_external_locale\",\"locale\":\"no\",\"article_id\":\"a3c592ae-2d47-48f7-b17f-dd141a5e7f25\",\"external_id\":\"accept-q-install-no\",\"workflow_status\":\"draft\"}"
+    },
+    {
+      "id": "CSV_B_IMPORT",
+      "status": "PASS",
+      "detail": "imported=7"
+    },
+    {
+      "id": "CSV_A_ASSIGNMENTS",
+      "status": "PASS",
+      "detail": "[{\"owner\":\"aipify_internal\",\"locale\":\"no\",\"external_id\":\"accept-q-install-no\",\"category_key\":\"install\",\"ownership_scope\":\"aipify_internal\",\"subcategory_key\":\"wordpress\",\"workflow_status\":\"draft\"},{\"owner\":\"aipify_internal\",\"locale\":\"pl\",\"external_id\":\"accept-q-onboarding-pl\",\"category_key\":\"onboarding\",\"ownership_scope\":\"aipify_internal\",\"subcategory_key\":\"first-login\",\"workflow_status\":\"draft\"},{\"owner\":\"aipify_internal\",\"locale\":\"en\",\"external_id\":\"accept-q-subscription-en\",\"category_key\":\"subscription\",\"ownership_scope\":\"aipify_internal\",\"subcategory_key\":\"plans\",\"workflow_status\":\"draft\"},{\"owner\":\"aipify_internal\",\"locale\":\"da\",\"external_id\":\"accept-q-support-da\",\"category_key\":\"support\",\"ownership_scope\":\"aipify_internal\",\"subcategory_key\":\"tickets\",\"workflow_status\":\"draft\"},{\"owner\":\"aipify_internal\",\"locale\":\"sv\",\"external_id\":\"accept-q-team-sv\",\"category_key\":\"team\",\"ownership_scope\":\"aipify_internal\",\"subcategory_key\":\"roles\",\"workflow_status\":\"draft\"}]"
+    },
+    {
+      "id": "CSV_B_IDENTITY_GROUP",
+      "status": "PASS",
+      "detail": "{\"count\":7,\"locales\":[\"da\",\"en\",\"es\",\"no\",\"pl\",\"sv\",\"uk\"]}"
+    },
+    {
+      "id": "DRAFT_AND_OWNERSHIP",
+      "status": "PASS",
+      "detail": "all accept-* draft + aipify_internal"
+    },
+    {
+      "id": "AUDIENCE_ASSIGNMENT",
+      "status": "PASS",
+      "detail": "Core audience column present"
+    },
+    {
+      "id": "PERSISTENCE_RELOAD",
+      "status": "PASS",
+      "detail": "accept_rows=12"
+    },
+    {
+      "id": "FAQ_FINAL",
+      "status": "PASS",
+      "detail": "3"
+    },
+    {
+      "id": "AUTHENTICATED_BROWSER_E2E",
+      "status": "NOT_CLAIMED",
+      "detail": "SQL/RPC Staging acceptance only; no browser session evidence"
+    }
+  ],
+  "acceptance": {
+    "csv_a": [
+      {
+        "owner": "aipify_internal",
+        "locale": "no",
+        "external_id": "accept-q-install-no",
+        "category_key": "install",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "wordpress",
+        "workflow_status": "draft"
+      },
+      {
+        "owner": "aipify_internal",
+        "locale": "pl",
+        "external_id": "accept-q-onboarding-pl",
+        "category_key": "onboarding",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "first-login",
+        "workflow_status": "draft"
+      },
+      {
+        "owner": "aipify_internal",
+        "locale": "en",
+        "external_id": "accept-q-subscription-en",
+        "category_key": "subscription",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "plans",
+        "workflow_status": "draft"
+      },
+      {
+        "owner": "aipify_internal",
+        "locale": "da",
+        "external_id": "accept-q-support-da",
+        "category_key": "support",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "tickets",
+        "workflow_status": "draft"
+      },
+      {
+        "owner": "aipify_internal",
+        "locale": "sv",
+        "external_id": "accept-q-team-sv",
+        "category_key": "team",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "roles",
+        "workflow_status": "draft"
+      }
+    ],
+    "csv_b": [
+      {
+        "locale": "da",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "en",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "es",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "no",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "pl",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "sv",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      },
+      {
+        "locale": "uk",
+        "external_id": "accept-identity-seven",
+        "category_key": "security",
+        "ownership_scope": "aipify_internal",
+        "subcategory_key": "mfa",
+        "workflow_status": "draft"
+      }
+    ],
+    "audience_mode": "core_column"
+  },
+  "constraints": {
+    "PRODUCTION_SQL": "NO",
+    "PRODUCTION_FIXTURES": "NO",
+    "BULK_PUBLICATION": "NO",
+    "UNONIGHT_MUTATION": "NO",
+    "PAID_AI_CALLS": "NO",
+    "GLOBAL_ANALYTICS": "NOT_STARTED",
+    "AUTOMATIC_ROLLBACK": "NO"
+  },
+  "finished_at": "2026-12-05T06:51:28.896Z"
+}
