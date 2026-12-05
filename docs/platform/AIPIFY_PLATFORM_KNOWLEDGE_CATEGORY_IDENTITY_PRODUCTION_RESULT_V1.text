@@ -1,0 +1,53 @@
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_RESULT_V1
+Date: 2026-12-05
+Agent: 5
+Status: PRODUCTION PASS — STOP
+
+════════════════════════════════════════════════════════════════════════
+OWNER YES EXECUTED
+════════════════════════════════════════════════════════════════════════
+Token: YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX
+EXECUTE=1
+OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+Immutable apply commit: 7a28dc93689d06f9c3894ce8989bdf728c55ab7c
+Apply SHA256: 8780700d2975e57bc04068207b7e79a250c4dd72f214367afac5dc32dda67e11
+Rollback SHA256: 0606fe4f89d721462a6abbf7bcf3c9622b58e811a5a32534e462947a742cc5e9
+Verify RO SHA256: 3152f0b7ecd0a7c7caed99a1cb96a61b6b49240b527ebf6238513f2781486058
+
+Staging PASS accepted (CSV A/B · audiences · duplicate prevention) — no Staging replay.
+
+════════════════════════════════════════════════════════════════════════
+EXECUTION
+════════════════════════════════════════════════════════════════════════
+Target: Production Core qbcqoixhrvhnuwphefvw
+Preflight FAQ baseline: 6451
+Apply: exact sealed Production SQL once — PASS
+Postflight:
+  platform_knowledge_categories roots=9 · subs=6 · total=15 — PASS
+  KE columns external_id/category_key/subcategory_key/locale/ownership_scope/audiences — PASS
+  duplicate index knowledge_evolution_articles_external_locale_uidx — PASS
+  import_platform_knowledge_draft draft-only + aipify_internal + audiences + platform_admin gate — PASS
+  ACL: table denied anon/authenticated direct SELECT; RPC execute authenticated; helper denied; anon denied import — PASS
+  FAQ preservation: 6451 unchanged — PASS
+  Synthetic CSV imports in Production: NOT RUN (owner QA only)
+
+Evidence JSON:
+  docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_EXECUTE_LAST.json
+
+Owner QA:
+  docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_OWNER_QA_INSTRUCTIONS_V1.text
+  docs/platform/acceptance/owner_qa_five_questions_five_locales_template.csv
+  Contract headers match PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS + import_platform_knowledge_draft
+
+════════════════════════════════════════════════════════════════════════
+CONSTRAINTS
+════════════════════════════════════════════════════════════════════════
+BULK_PUBLICATION=NO
+PRODUCTION_FIXTURES=NO
+UNONIGHT_MUTATION=NO
+PAID_AI_CALLS=NO
+GLOBAL_ANALYTICS=NOT_STARTED
+AUTOMATIC_ROLLBACK=NO
+AUTHENTICATED_ACTOR_E2E=OUTSTANDING (no browser/session evidence)
+
+STOP.

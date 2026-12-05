@@ -1,0 +1,160 @@
+{
+  "token": "YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX",
+  "target": "qbcqoixhrvhnuwphefvw",
+  "immutable_commit": "7a28dc93689d06f9c3894ce8989bdf728c55ab7c",
+  "sha256": {
+    "apply": "8780700d2975e57bc04068207b7e79a250c4dd72f214367afac5dc32dda67e11",
+    "rollback": "0606fe4f89d721462a6abbf7bcf3c9622b58e811a5a32534e462947a742cc5e9",
+    "verify": "3152f0b7ecd0a7c7caed99a1cb96a61b6b49240b527ebf6238513f2781486058",
+    "commit": "7a28dc93689d06f9c3894ce8989bdf728c55ab7c"
+  },
+  "faq_baseline": 6451,
+  "faq_final": 6451,
+  "categories": {
+    "keys": [
+      "general",
+      "install",
+      "wordpress",
+      "subscription",
+      "plans",
+      "team",
+      "roles",
+      "support",
+      "tickets",
+      "onboarding",
+      "first-login",
+      "academy",
+      "billing",
+      "security",
+      "mfa"
+    ],
+    "subs": 6,
+    "roots": 9,
+    "total": 15
+  },
+  "access_controls": {
+    "ownership_chk": true,
+    "import_denied_anon": true,
+    "external_locale_uidx": true,
+    "table_revoked_from_anon": true,
+    "list_grant_authenticated": true,
+    "import_grant_authenticated": true,
+    "upsert_grant_authenticated": true,
+    "helper_denied_authenticated": true,
+    "table_revoked_from_authenticated_select": true
+  },
+  "import_contract": {
+    "import_persists_audiences": true,
+    "import_returns_draft_only": true,
+    "import_sets_aipify_internal": true,
+    "import_requires_platform_admin": true
+  },
+  "results": [
+    {
+      "id": "TOKEN",
+      "status": "PASS",
+      "detail": "YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX"
+    },
+    {
+      "id": "TARGET_REF",
+      "status": "PASS",
+      "detail": "qbcqoixhrvhnuwphefvw"
+    },
+    {
+      "id": "NO_STAGING_REPLAY",
+      "status": "PASS",
+      "detail": "confirmed"
+    },
+    {
+      "id": "NO_SYNTHETIC_CSV",
+      "status": "PASS",
+      "detail": "confirmed"
+    },
+    {
+      "id": "SHA256_APPLY",
+      "status": "PASS",
+      "detail": "8780700d2975e57bc04068207b7e79a250c4dd72f214367afac5dc32dda67e11"
+    },
+    {
+      "id": "SHA256_ROLLBACK",
+      "status": "PASS",
+      "detail": "0606fe4f89d721462a6abbf7bcf3c9622b58e811a5a32534e462947a742cc5e9"
+    },
+    {
+      "id": "SHA256_VERIFY",
+      "status": "PASS",
+      "detail": "3152f0b7ecd0a7c7caed99a1cb96a61b6b49240b527ebf6238513f2781486058"
+    },
+    {
+      "id": "IMMUTABLE_COMMIT",
+      "status": "PASS",
+      "detail": "7a28dc93689d06f9c3894ce8989bdf728c55ab7c"
+    },
+    {
+      "id": "PROJECT_PROBE",
+      "status": "PASS",
+      "detail": "{\"db\":\"postgres\"}"
+    },
+    {
+      "id": "PREFLIGHT_VERIFY",
+      "status": "PASS",
+      "detail": "{\"ke_table\":true,\"has_import_rpc\":false,\"ke_columns_pre\":{\"audiences\":true,\"external_id\":false,\"category_key\":false},\"faq_preservation\":{\"total\":6451,\"baseline_unonight_expected\":6451},\"project_expectation\":\"qbcqoixhrvhnuwphefvw\",\"sealed_verify_sha256\":\"3152f0b7ecd0a7c7caed99a1cb96a61b6b49240b527ebf6238513f2781486058\",\"has_platform_knowledge_categories\":false,\"sealed_verify_deferred_until_postflight\":true}"
+    },
+    {
+      "id": "FAQ_BASELINE",
+      "status": "PASS",
+      "detail": "6451"
+    },
+    {
+      "id": "APPLY",
+      "status": "PASS",
+      "detail": "docs/platform/sql-candidates/20261205195500_production_platform_knowledge_category_identity_v1.sql"
+    },
+    {
+      "id": "POSTFLIGHT_VERIFY",
+      "status": "PASS",
+      "detail": "{\"ke_columns\":{\"locale\":true,\"audiences\":true,\"external_id\":true,\"category_key\":true,\"ownership_scope\":true,\"subcategory_key\":true},\"ke_identity\":{\"total\":0,\"drafts\":0,\"accept_rows\":0,\"with_external_id\":0,\"ownership_internal\":0},\"has_import_rpc\":true,\"faq_preservation\":{\"note\":\"Must remain unchanged by this pack; never mutate customer FAQ\",\"total\":6451,\"baseline_unonight_expected\":6451},\"project_expectation\":\"qbcqoixhrvhnuwphefvw\",\"duplicate_index_present\":true,\"has_list_categories_rpc\":true,\"categories_via_rpc_available\":true,\"postflight_category_counts_sql\":\"select jsonb_build_object('total', count(*)::int, 'roots', count(*) filter (where parent_key is null and archived_at is null)::int, 'subs', count(*) filter (where parent_key is not null and archived_at is null)::int) from public.platform_knowledge_categories\",\"has_platform_knowledge_categories\":true}"
+    },
+    {
+      "id": "FAQ_PRESERVED_6451",
+      "status": "PASS",
+      "detail": "6451"
+    },
+    {
+      "id": "CATEGORY_TREE",
+      "status": "PASS",
+      "detail": "{\"keys\":[\"general\",\"install\",\"wordpress\",\"subscription\",\"plans\",\"team\",\"roles\",\"support\",\"tickets\",\"onboarding\",\"first-login\",\"academy\",\"billing\",\"security\",\"mfa\"],\"subs\":6,\"roots\":9,\"total\":15}"
+    },
+    {
+      "id": "ACCESS_CONTROLS",
+      "status": "PASS",
+      "detail": "{\"ownership_chk\":true,\"import_denied_anon\":true,\"external_locale_uidx\":true,\"table_revoked_from_anon\":true,\"list_grant_authenticated\":true,\"import_grant_authenticated\":true,\"upsert_grant_authenticated\":true,\"helper_denied_authenticated\":true,\"table_revoked_from_authenticated_select\":true}"
+    },
+    {
+      "id": "IMPORT_CONTRACT",
+      "status": "PASS",
+      "detail": "{\"import_persists_audiences\":true,\"import_returns_draft_only\":true,\"import_sets_aipify_internal\":true,\"import_requires_platform_admin\":true}"
+    },
+    {
+      "id": "AUTHENTICATED_ACTOR_E2E",
+      "status": "OUTSTANDING",
+      "detail": "no browser/session evidence in this task"
+    },
+    {
+      "id": "BULK_PUBLICATION",
+      "status": "NO",
+      "detail": "unchanged"
+    }
+  ],
+  "constraints": {
+    "BULK_PUBLICATION": "NO",
+    "PRODUCTION_FIXTURES": "NO",
+    "UNONIGHT_MUTATION": "NO",
+    "PAID_AI_CALLS": "NO",
+    "GLOBAL_ANALYTICS": "NOT_STARTED",
+    "AUTOMATIC_ROLLBACK": "NO",
+    "NO_STAGING_REPLAY": true,
+    "NO_SYNTHETIC_CSV": true
+  },
+  "finished_at": "2026-12-05T06:54:45.611Z"
+}

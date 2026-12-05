@@ -1,0 +1,71 @@
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_OWNER_QA_INSTRUCTIONS_V1
+Date: 2026-12-05
+Audience: Owner visual / functional QA in Production Platform Admin
+Prerequisite: Production category/identity SQL applied (YES_PRODUCTION…QBCQOIX)
+
+════════════════════════════════════════════════════════════════════════
+CSV CONTRACT (matches deployed import)
+════════════════════════════════════════════════════════════════════════
+Schema: platform-knowledge-csv-v1
+Headers (FAQ — exact order):
+  external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref
+
+Source of truth:
+  lib/platform-knowledge-evolution/csv-import/schema.ts → PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS
+  Core RPC: public.import_platform_knowledge_draft(jsonb)
+    required: external_id, locale, category_key, question/title, answer/body, audience_keys[]
+    optional: subcategory_key
+    forced: workflow_status=draft · ownership_scope=aipify_internal · owner=aipify_internal
+    duplicate: same external_id + locale → duplicate_external_locale (no second row)
+
+Multi-value delimiter: |  (pipe)
+File delimiter: , or ; (auto-detected)
+Locales (Agent 3): enabled via APP registries — template uses no · en · sv · da · pl
+Categories/subcategories seeded on Production Core:
+  install/wordpress · subscription/plans · team/roles · support/tickets · onboarding/first-login
+  (+ security/mfa · general · academy · billing roots)
+
+Owner five-question template:
+  docs/platform/acceptance/owner_qa_five_questions_five_locales_template.csv
+
+Also available in UI:
+  Platform → Knowledge → Download CSV template
+  GET /api/platform-knowledge-evolution/csv-import/template?kind=faq
+
+════════════════════════════════════════════════════════════════════════
+EXACT UI STEPS — five-question acceptance import
+════════════════════════════════════════════════════════════════════════
+1) Sign in as Platform Admin on Production Platform Admin.
+2) Open: /platform/knowledge/evolution-center
+3) Select the FAQ / Knowledge admin surface (FAQ tab / Knowledge Center FAQ list).
+4) Confirm language filter chips and category tree are visible (Core-backed).
+5) Click Download CSV template (optional) OR use the owner template file above.
+6) Click Import CSV.
+7) Upload: owner_qa_five_questions_five_locales_template.csv (exactly five data rows).
+8) Preview must show 5 ready rows · 0 invalid (example rows skipped if present).
+9) Confirm import as drafts only (bulk publish remains disabled / fail-closed).
+10) Verify list after import:
+    a) Correct category per row (install / subscription / team / support / onboarding)
+    b) Correct subcategory (wordpress / plans / roles / tickets / first-login)
+    c) Language filter isolates each of: NO · EN · SV · DA · PL
+    d) Audience chips match CSV audience_keys
+    e) Status = Draft for all five
+    f) Ownership = Aipify internal only
+11) Reload the page — all five drafts still present with same category/sub/locale/audience.
+12) Import the SAME CSV again — preview/import must report duplicates; row count must not double.
+13) Do NOT publish. Do NOT enable bulk publication.
+
+Optional second check (one identity · seven locales):
+  Use Staging-proven pattern external_id shared across no|en|sv|da|pl|uk|es
+  under category security / subcategory mfa — UI should group as one knowledge identity.
+  No agent synthetic Production fixture will be created for this.
+
+════════════════════════════════════════════════════════════════════════
+PASS CRITERIA
+════════════════════════════════════════════════════════════════════════
+- 5 drafts created · aipify_internal · correct category/sub/locale/audience
+- Persist after reload
+- Duplicate import blocked
+- FAQ customer table untouched (6451)
+- AUTHENTICATED_ACTOR_E2E still outstanding until separate evidence exists
+- BULK_PUBLICATION remains NO

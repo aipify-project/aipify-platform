@@ -1,0 +1,6 @@
+external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref
+owner-qa-install-no,no,platform_admin|platform_support,install,wordpress,,,Hvordan installerer jeg Aipify?,Åpne Install-veiviseren i APP og følg trinnene.,/app/install,owner-qa-5x5
+owner-qa-subscription-en,en,app_customer,subscription,plans,,,How do subscription plans work?,Open Billing in APP to review the active agreement.,/app/settings/billing,owner-qa-5x5
+owner-qa-team-sv,sv,app_customer|platform_support,team,roles,,,Hur hanterar jag teamroller?,Öppna Team i APP och tilldela roller enligt behörighet.,/app/team,owner-qa-5x5
+owner-qa-support-da,da,platform_support,support,tickets,,,Hvordan opretter jeg en supportsag?,Åbn Support i APP og opret en sag med klar beskrivelse.,/app/support,owner-qa-5x5
+owner-qa-onboarding-pl,pl,app_customer,onboarding,first-login,,,Jak zacząć po pierwszym logowaniu?,Otwórz APP Command Center i dokończ kroki onboardingowe.,/app/command-center,owner-qa-5x5
