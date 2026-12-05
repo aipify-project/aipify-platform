@@ -8,7 +8,7 @@ import { MERCHANT_LEDGER_CORE_READY } from "@/lib/sales-partner-commercial-produ
 import {
   COMPANY_SELLER_RESULTS_RPC,
   companySellerResultsUnavailable,
-  type CompanySellerResultsContract,
+  mapCompanySellerResultsFromRpc,
 } from "@/lib/sales-partner-commercial-product/company-seller-results-contract";
 import { MERCHANT_LEDGER_RPC } from "@/lib/sales-partner-commercial-product/merchant-ledger-contracts";
 
@@ -16,6 +16,7 @@ import { MERCHANT_LEDGER_RPC } from "@/lib/sales-partner-commercial-product/merc
  * Company-level seller results — thin Core client for Agent 2.
  * Does not invent KPIs. Does not change APP dashboard UI.
  * Fail-closed when Core RPC missing or ledger gate off.
+ * Feature owner: CUSTOMER APP (thin) + Core RPC (Agent 4).
  */
 export async function GET(request: Request) {
   try {
@@ -73,12 +74,12 @@ export async function GET(request: Request) {
       );
     }
 
-    const results = data as CompanySellerResultsContract;
+    const results = mapCompanySellerResultsFromRpc(data);
     return NextResponse.json({
       ok: Boolean(results?.ok),
       results,
       coreReady: true,
-      handoff: "agent4_company_seller_results_v1",
+      handoff: "agent4_company_seller_results_v2",
     });
   } catch {
     return NextResponse.json(
