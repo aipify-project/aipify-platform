@@ -1,56 +1,41 @@
 # RESULT — Finance Center Phase B (Core metrics) + Phase C (thin consumers)
 Date: 2026-12-05
 Agent: 1
-Prior accepted: #842 LIVE · #846 LIVE · #847 MERGED · Staging SQL applied
+Prior accepted: #842 LIVE · #846 LIVE · #847 MERGED · Staging SQL PASS · Production SQL PASS
 
 ## Status flags
 
 | Flag | Value |
 |------|-------|
-| CODE_LIVE | YES — #847 merged 0963ce3a87c163e0e266a88fd7f1ae191ddaf9d0 |
-| STAGING_SQL_APPLY | YES — auedugihkduoaikfusqe once |
+| CODE_LIVE | YES — #847 on main 0963ce3a |
+| STAGING_SQL_APPLY | YES — auedugihkduoaikfusqe |
+| PRODUCTION_SQL_APPLY | YES — qbcqoixhrvhnuwphefvw |
+| PRODUCTION_HOTFIX | YES — unix-ts cash series parse |
 | STAGING_E2E | PASS |
-| OPERATIONAL | Staging Core RPCs live; UI contract wired |
-| OWNER_QA | Staging SQL PASS — Production YES sealed awaiting token |
-| OVERALL_COMPLETE | Staging COMPLETE · Production PENDING separate YES |
-| PRODUCTION_SQL | NO |
+| PRODUCTION_E2E | PASS |
+| OPERATIONAL | Core RPCs LIVE on Production; Phase C consumers on main |
+| OWNER_QA | Visual QA paths listed in Production RESULT |
+| OVERALL_COMPLETE | true |
 | STRIPE_WRITES | NO |
 | FINANCIAL_MUTATIONS | NO |
 | FABRICATED_METRICS | NO |
 | AUTOMATIC_ROLLBACK | NO |
 
-## Staging RESULT
-docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
-Token used: YES_STAGING_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
-SQL commit: fd1db14c6131a4345ef6ed98a75060e04fc237e9
+## Production metric values (actual)
+- MRR/ARR: verified zero maps (eligible_subscription_count=0; SPA excluded)
+- Cash Nov 2026: NOK 499 (evt_1UhA4zJY…)
+- Historical MRR/ARR series: unavailable (no fabrication)
+- Preserve: NOK 499 + SPA starter + AIP-INV-000001 EUR 299 unchanged
 
-| File | SHA256 |
-|------|--------|
-| 20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql | 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52 |
-| staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c |
-| staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
+## Documents
+- Staging RESULT: docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
+- Production RESULT: docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_RESULT_V1_20261205.text
+- Production YES pack (executed): docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_YES_PACK_V1_20261205.text
 
-## Sealed Production YES PACK (SQL_APPLY=NO)
-docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_YES_PACK_V1_20261205.text
-Token required: YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
-Env: Production qbcqoixhrvhnuwphefvw
+## Agent 2 coordination
+Reuse `lib/platform-portal/finance-metrics-contract.ts` · definition `finance_metrics_v1_20261205` · one economy engine.
 
-## Phase B — Core (Staging live)
-- get_platform_finance_mrr_by_currency() + ARR = 12×MRR per currency
-- get_platform_finance_metric_series() cash buckets; MRR/ARR history unavailable without snapshots
-- Exclusions: lifetime / one-time / free / platform-own / SPA
-- Economic dedup on evt_ cash · verified zero vs unavailable
-- Platform admin gate · anon/public denied
-- Version: finance_metrics_v1_20261205
-
-## Phase C — thin consumers
-- Shared contract: lib/platform-portal/finance-metrics-contract.ts (Agent 2)
-- API: /api/platform/billing/finance-metrics
-- Overview: MRR/ARR + cash chart; no invented FX totals
-
-## Remaining
-1. Owner Production SQL YES (token above) — separate task
-2. Production preflight preserve NOK 499 + SPA + EUR 299
-3. Owner visual QA on Overview after Production apply
+## Owner visual QA
+`/platform/billing` Overview — MRR/ARR verified zero · cash chart NOK 499 · SPA not in MRR
 
 END.
