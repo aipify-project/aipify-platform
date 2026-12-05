@@ -91,7 +91,8 @@ STATUS FLAGS
   OWNER_QA: REQUIRED (home width, Companion launcher, /sales-partner, locales)
   OVERALL_COMPLETE: NO — checkout/price LIVE + owner visual QA remain
 
-PR / commit: filled after push
+PR: https://github.com/aipify-project/aipify-platform/pull/886
+Commit: 7d861f91a065076eede2fa7e67aa7e6f37ad0405
 
 END.
 STOP.
