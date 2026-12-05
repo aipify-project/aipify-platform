@@ -1289,7 +1289,17 @@
       "invoiceStatusUnknown": "Nieznany status",
       "loadUnavailableRetry": "Nie udało się pobrać danych. Spróbuj ponownie.",
       "packageInfoUnavailable": "Informacje o pakiecie są niedostępne",
-      "secondaryMyLicense": "Moja licencja"
+      "secondaryMyLicense": "Moja licencja",
+      "kpiOpenInvoices": "Otwarte faktury",
+      "valueUnverified": "Niezweryfikowane",
+      "fixedCostsHint": "Kwota ostatniej potwierdzonej faktury",
+      "openInvoicesHint": "{count} otwartych faktur",
+      "openInvoicesUnavailable": "Sumy otwartych faktur są chwilowo niedostępne",
+      "productAgreementsTitle": "Umowy produktowe",
+      "agreementPlanLabel": "Plan",
+      "agreementRenewalLabel": "Odnowienie",
+      "salesPartnerMonthlyHint": "Sales Partner ({plan}) odnawiany miesięcznie osobno",
+      "salesPartnerMonthlySeparate": "Miesięczna umowa Sales Partner"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",
