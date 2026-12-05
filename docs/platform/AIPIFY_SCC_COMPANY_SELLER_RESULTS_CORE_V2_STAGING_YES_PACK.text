@@ -1,0 +1,117 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V2_STAGING_YES_PACK
+Agent 4 | 2026-12-05 | helpers=0 | EXECUTED=false
+*** HOLD — DO NOT YES / DO NOT APPLY — superseded by V3 ***
+Use: docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_YES_PACK.text
+V2 retained as history only (sha f5293d67…). Fixtures HOLD — do not run.
+THIS FILE IS NOT AUTHORIZATION.
+Continuation of AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1 (#803 LIVE code).
+V1 SQL candidate REJECTED for apply (see review in RESULT). Staging first.
+target=auedugihkduoaikfusqe · production=NO
+No Stripe · payouts · email · Production fixtures · protected writes outside this pack.
+
+────────────────────────────────────────
+A) REJECTED — DO NOT APPLY
+────────────────────────────────────────
+file=supabase/migrations/candidates/20261205013000_sales_partner_merchant_company_seller_results_v1.sql
+sha256=c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac
+(merge baseline 82c3f49286d1f22b257f7e7f1152e6adf60052e5)
+Reasons: page-based availability; orders conflated with invoices; eligible without
+refund/chargeback block predicate matching Integrity V2.
+
+────────────────────────────────────────
+B) SEALED FORWARD (exact)
+────────────────────────────────────────
+file=supabase/migrations/candidates/20261205020000_sales_partner_merchant_company_seller_results_v2.sql
+sha256=f5293d6767d70a8dd21c6d48029df1477847330feec87e944d3b78400c46822b
+definition=merchant_company_seller_results_v2
+rpc=list_sales_partner_merchant_company_seller_results(text,timestamptz,timestamptz,integer,integer)
+provolatile=STABLE · security definer · search_path=public
+auth=_sp_branding_assert_write_actor (owner/admin; raises; no write)
+grants=authenticated + service_role · revoke public/anon
+
+────────────────────────────────────────
+C) ROLLBACK (non-destructive)
+────────────────────────────────────────
+file=scripts/production/scc-company-seller-results-v2-rollback-nondestructive.sql
+sha256=4d884af2c5cf00350f0a9c29a35dfa011cd4a0e95257b41328901b51da266201
+Drops company seller results RPC only. Preserves conversion/settlement/audit history.
+
+────────────────────────────────────────
+D) STAGING FIXTURES (separate YES required to execute)
+────────────────────────────────────────
+seed=scripts/staging/scc-company-seller-results-v2-seed.sql
+seed_sha256=881705aece7758ec0362b793c4bf157f737f1889a3d1f167b27f53cf73a0ce7c
+test=scripts/staging/scc-company-seller-results-v2-test.sql
+test_sha256=19fdae49728d051a96fd9e86443d1789c5c97506d431a9c63c2c2ce33b8652d1
+cleanup=scripts/staging/scc-company-seller-results-v2-cleanup.sql
+cleanup_sha256=7a753992b8eb08e70fe6ad97136ee2d81645d4afd70fbbf6ebbc9f65d6a31623
+Operator must fill v_org / v_program / v_actor in seed before run.
+Authenticated E2E mandatory before any Production proposal.
+
+────────────────────────────────────────
+E) INSTALL ORDER
+────────────────────────────────────────
+1) Read-only preflight (section F) — STOP on FAIL
+2) Apply forward V2 (section B) to auedugihkduoaikfusqe ONLY
+3) Postflight (section G)
+4) Separate fixture YES → seed → authenticated E2E test → cleanup
+5) STOP — no Production apply from this pack
+
+────────────────────────────────────────
+F) READ-ONLY PREFLIGHT
+────────────────────────────────────────
+target == auedugihkduoaikfusqe
+forward sha256 == f5293d6767d70a8dd21c6d48029df1477847330feec87e944d3b78400c46822b
+rollback sha256 == 4d884af2c5cf00350f0a9c29a35dfa011cd4a0e95257b41328901b51da266201
+Integrity V2 settlement eligible present
+_sp_branding_assert_write_actor present
+sales_partner_merchant_conversion_events / settlements / settlement_lines present
+company RPC absent OR prior V2 body (idempotent replace OK)
+production project qbcqoixhrvhnuwphefvw not targeted
+Rejected V1 sha c938ce7c… not in apply set
+
+────────────────────────────────────────
+G) POSTFLIGHT
+────────────────────────────────────────
+PF1 to_regprocedure list_sales_partner_merchant_company_seller_results(...) IS NOT NULL
+PF2 provolatile = s (STABLE)
+PF3 anon EXECUTE = false; authenticated EXECUTE = true; service_role EXECUTE = true
+PF4 definition in payload = merchant_company_seller_results_v2
+PF5 page_state / availability / program_totals keys present
+PF6 seller JWT / anon / cross-tenant → deny
+
+────────────────────────────────────────
+OWNER TOKEN — SQL READER (Staging)
+────────────────────────────────────────
+YES Staging SCC company seller results Core V2:
+  target=auedugihkduoaikfusqe
+  allow=SQL_COMPANY_SELLER_RESULTS_READER_V2
+  file=supabase/migrations/candidates/20261205020000_sales_partner_merchant_company_seller_results_v2.sql
+  sha256=f5293d6767d70a8dd21c6d48029df1477847330feec87e944d3b78400c46822b
+  rollback=scripts/production/scc-company-seller-results-v2-rollback-nondestructive.sql
+  rollback_sha256=4d884af2c5cf00350f0a9c29a35dfa011cd4a0e95257b41328901b51da266201
+  reject_v1_sha256=c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac
+  payouts=NO
+  stripe=NO
+  email=NO
+  fixtures=NO
+  production=NO
+
+────────────────────────────────────────
+OWNER TOKEN — FIXTURES (Staging, separate)
+────────────────────────────────────────
+YES Staging SCC company seller results Core V2 fixtures:
+  target=auedugihkduoaikfusqe
+  allow=SQL_COMPANY_SELLER_RESULTS_FIXTURES_V2
+  seed=scripts/staging/scc-company-seller-results-v2-seed.sql
+  seed_sha256=881705aece7758ec0362b793c4bf157f737f1889a3d1f167b27f53cf73a0ce7c
+  test=scripts/staging/scc-company-seller-results-v2-test.sql
+  test_sha256=19fdae49728d051a96fd9e86443d1789c5c97506d431a9c63c2c2ce33b8652d1
+  cleanup=scripts/staging/scc-company-seller-results-v2-cleanup.sql
+  cleanup_sha256=7a753992b8eb08e70fe6ad97136ee2d81645d4afd70fbbf6ebbc9f65d6a31623
+  production=NO
+  payouts=NO
+  stripe=NO
+  email=NO
+
+EXECUTED=false · STOP until owner YES · no SQL apply under RESULT alone

@@ -1,0 +1,17 @@
+# AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_YES_PACK
+Revised 2026-12-05 — consolidated Staging YES_G + YES_E delivery
+
+Status:
+  YES_A REJECTED
+  YES_F HOLD (no Prod UPDATE)
+  YES_G NOT APPROVED — full Core candidate ready (Staging first)
+  YES_E NOT APPROVED — seed/assign/verify/cleanup ready (after YES_G Staging)
+
+Authoritative Staging approval document:
+  docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_E_STAGING_APPROVAL_PACK.text
+
+Ordinary APP/Platform code (productPackageKey on commercial assign):
+  auto merge/LIVE when mandatory checks green — does not apply SQL.
+
+No SQL apply without exact owner token from the Staging approval pack.
+END.

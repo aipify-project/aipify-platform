@@ -3660,7 +3660,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planlagt",
+        "statusActive": "Aktiv",
+        "statusVerified": "Verifisert",
+        "statusUnknown": "Ukjent",
+        "authorization": "Autorisasjon"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -3671,13 +3676,14 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence-signal finnes, men healing-forsøk er 0 — behandle som utdatert til en verifisert kjøring oppdaterer Core."
     },
     "settings": {
       "title": "Intelligence Settings",
       "subtitle": "Learning levels, tenant isolation, and privacy principles.",
       "levels": {
-        "title": "Four learning levels",
+        "title": "Fem læringsnivåer",
         "internal": {
           "title": "Level 1 — Internal Learning",
           "description": "Aipify Group AS operational data. Full learning allowed. Highest trust. Never shared externally without approval."
@@ -3693,6 +3699,10 @@
         "global": {
           "title": "Level 4 — Global Intelligence",
           "description": "Approved anonymised patterns that improve every installation across the ecosystem."
+        },
+        "enterprise": {
+          "title": "Nivå 3b — Enterprise-læring",
+          "description": "Operasjonelle mønstre for enterprise-tenant. Samme tenantisolasjon og samtykke fail-closed som kundelæring. Aldri delt globalt uten menneskelig gjennomgang."
         }
       },
       "tenantIsolation": {
@@ -3723,6 +3733,36 @@
           "errors": "Error frequencies",
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
+        }
+      },
+      "enforcement": {
+        "title": "Hva Core faktisk håndhever",
+        "summary": "Denne siden forklarer policy. Live håndheving skjer i Core-RPC-er — ikke i denne innstillingsflaten.",
+        "items": {
+          "adminGate": "Intelligence-RPC-er krever plattformadmin-autorisasjon.",
+          "reviewGate": "Mønsterpromotering krever eksplisitt menneskelig gjennomgang og revisjonsrad.",
+          "envScope": "Mønstre er avgrenset etter miljøtype (intern, pilot, kunde, global).",
+          "noAutoPromote": "Det finnes ingen automatisk promote-til-global-sti fra denne innstillingssiden."
+        },
+        "gapNote": "Samtykkebrytere og læringsbrytere per tenant kan ikke redigeres her. Manglende runtime-gate krever separat protected SQL/godkjenningspakke — ikke hevdes som konfigurert fra denne siden.",
+        "statusTitle": "Autoritativ håndhevingsstatus",
+        "states": {
+          "enforced_in_core": "Håndhevet i Core",
+          "informational_ui_only": "Kun informativt",
+          "pending_staging_yes": "Venter på Staging YES",
+          "denied_by_design": "Avvist by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Innstillingsside",
+          "platform_admin_rpc_gate": "Plattformadmin RPC-port",
+          "human_review_audit_row": "Menneskelig gjennomgang (revisjon)",
+          "environment_type_scope": "Miljøtype-scope",
+          "auto_promote_to_global": "Automatisk global promotering",
+          "tenant_isolation_on_upsert": "Tenantisolasjon ved upsert",
+          "customer_learning_consent_on_upsert": "Kundesamtykke ved upsert",
+          "reject_archived_promote_block": "Blokk for avvist/arkivert promotering",
+          "metadata_only_promote_payload": "Kun metadata ved promotering",
+          "enterprise_maps_to_tenant_isolation": "Enterprise tenantisolasjon"
         }
       }
     },
@@ -5949,7 +5989,11 @@
       "note": "Legg til notat",
       "roadmapLink": "Roadmap-lenke",
       "taskTitle": "Oppgavetittel"
-    }
+    },
+    "errorUnauthorized": "Logg inn på nytt for å laste Decision Center.",
+    "errorTimeout": "Decision Center brukte for lang tid. Prøv igjen.",
+    "errorFailed": "Decision Center kunne ikke lastes akkurat nå.",
+    "retry": "Prøv igjen"
   },
   "operations": {
     "nav": {
@@ -9780,5 +9824,12 @@
       "durationUnavailable": "Varighet er ikke satt",
       "noDescription": "Ingen beskrivelse ennå"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verifisert drift",
+    "historical": "Historikk",
+    "fixture_or_seed": "Fixture eller system-seed",
+    "unknown": "Kilde ikke verifisert",
+    "recordedAt": "Sist registrert"
   }
 }

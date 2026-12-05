@@ -4201,7 +4201,11 @@
       "note": "Lägg till anteckning",
       "roadmapLink": "Roadmap-länk",
       "taskTitle": "Uppgiftstitel"
-    }
+    },
+    "errorUnauthorized": "Logga in igen för att läsa Decision Center.",
+    "errorTimeout": "Decision Center tog för lång tid. Försök igen.",
+    "errorFailed": "Decision Center kunde inte laddas just nu.",
+    "retry": "Försök igen"
   },
   "operations": {
     "nav": {
@@ -6761,7 +6765,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planerad",
+        "statusActive": "Aktiv",
+        "statusVerified": "Verifierad",
+        "statusUnknown": "Okänd",
+        "authorization": "Auktorisering"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -6772,13 +6781,14 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence-signal finns, men healing-försök är 0 — behandla som inaktuellt tills en verifierad körning uppdaterar Core."
     },
     "settings": {
       "title": "Intelligence Settings",
       "subtitle": "Learning levels, tenant isolation, and privacy principles.",
       "levels": {
-        "title": "Four learning levels",
+        "title": "Fem inlärningsnivåer",
         "internal": {
           "title": "Level 1 — Internal Learning",
           "description": "Aipify Group AS operational data. Full learning allowed. Highest trust. Never shared externally without approval."
@@ -6794,6 +6804,10 @@
         "global": {
           "title": "Level 4 — Global Intelligence",
           "description": "Approved anonymised patterns that improve every installation across the ecosystem."
+        },
+        "enterprise": {
+          "title": "Nivå 3b — Enterprise-lärande",
+          "description": "Operativa mönster för enterprise-tenant. Samma tenantisolering och samtycke fail-closed som kundlärande. Aldrig delat globalt utan mänsklig granskning."
         }
       },
       "tenantIsolation": {
@@ -6824,6 +6838,36 @@
           "errors": "Error frequencies",
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
+        }
+      },
+      "enforcement": {
+        "title": "Vad Core faktiskt verkställer",
+        "summary": "Den här sidan förklarar policy. Live-verkställande finns i Core-RPC:er — inte i den här inställningsytan.",
+        "items": {
+          "adminGate": "Intelligence-RPC:er kräver plattformsadmin-auktorisering.",
+          "reviewGate": "Mönsterpromotion kräver en uttrycklig mänsklig granskning och revisionsrad.",
+          "envScope": "Mönster begränsas av miljötyp (intern, pilot, kund, global).",
+          "noAutoPromote": "Det finns ingen automatisk promote-till-global-väg från den här inställningssidan."
+        },
+        "gapNote": "Samtyckesreglage och lärande per tenant kan inte redigeras här. Saknad runtime-gate kräver separat protected SQL/godkännandepaket — hävdas inte som konfigurerad från den här sidan.",
+        "statusTitle": "Auktoritativ tillämpningsstatus",
+        "states": {
+          "enforced_in_core": "Tillämpas i Core",
+          "informational_ui_only": "Endast information",
+          "pending_staging_yes": "Väntar på Staging YES",
+          "denied_by_design": "Nekad by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Inställningsyta",
+          "platform_admin_rpc_gate": "Plattformsadmin RPC-grind",
+          "human_review_audit_row": "Mänsklig granskning (revision)",
+          "environment_type_scope": "Miljötypsomfattning",
+          "auto_promote_to_global": "Automatisk global promotering",
+          "tenant_isolation_on_upsert": "Tenantisolering vid upsert",
+          "customer_learning_consent_on_upsert": "Kundsamtycke vid upsert",
+          "reject_archived_promote_block": "Block för avvisad/arkiverad promotering",
+          "metadata_only_promote_payload": "Endast metadata vid promotering",
+          "enterprise_maps_to_tenant_isolation": "Enterprise tenantisolering"
         }
       }
     },
@@ -10019,5 +10063,12 @@
       "durationUnavailable": "Längd är inte angiven",
       "noDescription": "Ingen beskrivning ännu"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verifierad drift",
+    "historical": "Historik",
+    "fixture_or_seed": "Fixture eller system-seed",
+    "unknown": "Källa overifierad",
+    "recordedAt": "Senast registrerad"
   }
 }

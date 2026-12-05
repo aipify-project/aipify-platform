@@ -59,6 +59,7 @@ export async function POST(
       p_trial_days: value.trialDays,
       p_internal_reason: value.internalReason,
       p_idempotency_key: value.idempotencyKey,
+      p_product_package_key: value.productPackageKey,
     });
 
     if (error) {

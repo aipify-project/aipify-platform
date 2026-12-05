@@ -10,7 +10,12 @@ import {
   type LearningQueue,
   type ReviewAction,
 } from "@/lib/platform/intelligence-engine";
+import {
+  classifyIntelligenceProvenance,
+  type IntelligenceProvenanceKind,
+} from "@/lib/platform/intelligence-provenance";
 import { getEnvironmentStyle } from "@/lib/platform/self-learning";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 
 type PlatformLearningQueuePanelProps = {
   locale: string;
@@ -40,6 +45,7 @@ type PlatformLearningQueuePanelProps = {
       moreData: string;
       approved: string;
     };
+    provenance: Record<IntelligenceProvenanceKind, string>;
   };
 };
 
@@ -79,7 +85,12 @@ export default function PlatformLearningQueuePanel({
   }
 
   if (loading) {
-    return <p className="text-sm text-gray-500">{labels.loading}</p>;
+    return (
+      <div className="flex min-h-[30vh] items-center justify-center">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
   }
 
   return (
@@ -129,6 +140,12 @@ function PatternCard({
   onReview: (id: string, action: ReviewAction, notes: string) => void;
 }) {
   const [reason, setReason] = useState("");
+  const provenance = classifyIntelligenceProvenance({
+    title: pattern.pattern_title,
+    environment: pattern.environment_type,
+    firstDetected: pattern.first_detected,
+    lastDetected: pattern.last_detected,
+  });
 
   return (
     <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -136,6 +153,9 @@ function PatternCard({
         <div>
           <h2 className="text-lg font-semibold text-gray-900">{pattern.pattern_title}</h2>
           <div className="mt-2 flex flex-wrap gap-2">
+            <span className="rounded-full bg-violet-50 px-2 py-0.5 text-xs font-semibold text-violet-800 ring-1 ring-violet-100">
+              {labels.provenance[provenance.kind]}
+            </span>
             <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">
               {labels.category}: {pattern.category}
             </span>

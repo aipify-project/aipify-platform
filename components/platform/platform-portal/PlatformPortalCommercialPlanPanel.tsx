@@ -177,6 +177,13 @@ export function PlatformPortalCommercialPlanPanel({
             mode,
             startMode: "now",
             trialDays: null,
+            // Lifetime duration never implies capacity — default Kompis package = starter.
+            productPackageKey:
+              mode === "lifetime"
+                ? "starter"
+                : ["starter", "growth", "business", "enterprise"].includes(selectedPlan.key)
+                  ? selectedPlan.key
+                  : "starter",
             internalReason: reason.trim(),
             idempotencyKey,
           }),

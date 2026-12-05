@@ -1,0 +1,82 @@
+AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_YES_PACK
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT APPLY WITHOUT EXACT YES
+Exact YES token (proposed):
+YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH
+
+Environment: Staging ONLY auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw FORBIDDEN without separate Production YES
+No Stripe / email / paid API / video E2E / data deletion
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Harden existing upsert_intelligence_pattern + review_intelligence_pattern:
+- tenant_id required for customer/enterprise/pilot
+- customer/enterprise learning consent fail-closed via customer_learning_settings
+- block promote of rejected/archived patterns
+- metadata-only text checks (forbidden content / email-like)
+- get_intelligence_policy_enforcement_status() for Settings honesty after apply
+Reuse Learning Engine + intelligence_reviews — no parallel schema/writers.
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256 (package commit 9878c1d34f2a044d0acddab944c6d63d905748b0)
+════════════════════════════════════════════════════════════════════════
+
+docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+SHA256: 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+
+docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+
+Related code (already shippable without SQL apply):
+lib/platform/intelligence-policy-contract.ts
+SHA256: bde977bdcfbf5fe9fc69c27086e95d9da1bcf27b69015ed78abb879e07bf1bfc
+
+════════════════════════════════════════════════════════════════════════
+PRE / POST FLIGHT
+════════════════════════════════════════════════════════════════════════
+
+Pre:
+- Confirm Staging project auedugihkduoaikfusqe
+- Backup note: functions only; no table rewrite
+- Negative probes prepared: non-admin review deny (existing), upsert without tenant_id, upsert without learning settings, approve_global on rejected
+
+Post (after apply — operator):
+- Call get_intelligence_policy_enforcement_status() as platform admin → enforced flags
+- Attempt upsert customer without tenant_id → exception
+- Attempt approve_global on rejected pattern → exception
+- Confirm intelligence_reviews still written on review
+
+════════════════════════════════════════════════════════════════════════
+EXPECTED EFFECT
+════════════════════════════════════════════════════════════════════════
+
+Scoped ingest/promote fail closed; Settings inventory can flip pending→enforced after apply.
+No automatic global publish. No customer content deletion. History preserved.
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK / RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Use intelligence_policy_enforcement_core_v1_ROLLBACK.sql instructions:
+re-apply historical upsert (phase12) + review (phase14) function bodies.
+No DELETE of intelligence_* rows.
+
+════════════════════════════════════════════════════════════════════════
+NEGATIVE ACCESS TESTS (after YES apply)
+════════════════════════════════════════════════════════════════════════
+
+1. Non-admin review_intelligence_pattern → Not authorized
+2. upsert customer env without tenant_id → tenant_id_required_for_scoped_environment
+3. upsert enterprise without customer_learning_settings row → unknown_learning_consent_fail_closed
+4. approve_global when approval_status rejected → cannot_promote_rejected_or_archived_pattern
+5. notes containing email-like content → forbidden_content_in_review_notes
+
+STOP — not applied.
+
+Immutable links:
+https://github.com/aipify-project/aipify-platform/blob/9878c1d34f2a044d0acddab944c6d63d905748b0/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/9878c1d34f2a044d0acddab944c6d63d905748b0/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql

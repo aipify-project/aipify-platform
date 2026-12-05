@@ -1,0 +1,62 @@
+{
+  "target": "qbcqoixhrvhnuwphefvw",
+  "priorAbsent": true,
+  "results": [
+    {
+      "id": "PF_HASH",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "PF_IDENTITY",
+      "status": "PASS",
+      "detail": "ref=qbcqoixhrvhnuwphefvw name=Aipify Core"
+    },
+    {
+      "id": "PF_DEPS",
+      "status": "PASS",
+      "detail": "{\"rpc\":false,\"eligible\":true,\"memberships\":true,\"resolve_org\":true,\"settlements\":true,\"assert_actor\":true,\"resolve_program\":true,\"settlement_lines\":true,\"conversion_events\":true}"
+    },
+    {
+      "id": "PF_SNAPSHOT",
+      "status": "PASS",
+      "detail": "prior RPC absent — DROP rollback OK"
+    },
+    {
+      "id": "APPLY",
+      "status": "PASS",
+      "detail": "supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql"
+    },
+    {
+      "id": "POST_ACL",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"anon_exec\":false,\"auth_exec\":true,\"provolatile\":\"s\"}"
+    },
+    {
+      "id": "SMOKE_ACTOR",
+      "status": "PASS",
+      "detail": "org=32d748eb-9a66-4174-a416-18a813610d3e program=dd03a1cc-6a5f-43ed-8095-290892e42f35"
+    },
+    {
+      "id": "POST_SMOKE",
+      "status": "PASS",
+      "detail": "availability=empty_verified page_state=page_empty total_sellers=0"
+    },
+    {
+      "id": "POST_ANON_DENY",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "smoke": {
+    "organizationId": "32d748eb-9a66-4174-a416-18a813610d3e",
+    "programId": "dd03a1cc-6a5f-43ed-8095-290892e42f35",
+    "availability": "empty_verified",
+    "pageState": "page_empty",
+    "totalSellers": 0,
+    "definition": "merchant_company_seller_results_v3"
+  },
+  "forwardSha": "90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad",
+  "rollbackSha": "d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0",
+  "stagingBaseline": "0d77ab29154c2750569ece75c835903db74eb3c7"
+}

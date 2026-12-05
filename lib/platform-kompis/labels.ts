@@ -30,6 +30,8 @@ export type PlatformKompisAssistantLabels = {
   videosEmpty: string;
   videosUnavailable: string;
   duration: string;
+  /** Localized page titles for known nav ids (never raw camelCase in UI). */
+  pageTitleKnowledgeCenter: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -99,6 +101,7 @@ export function buildPlatformKompisAssistantLabels(
     videosEmpty: t(`${p}.videosEmpty`),
     videosUnavailable: t(`${p}.videosUnavailable`),
     duration: t(`${p}.duration`),
+    pageTitleKnowledgeCenter: t("platform.nav.knowledgeCenter"),
   };
 }
 

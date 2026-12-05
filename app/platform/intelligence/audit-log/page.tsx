@@ -51,6 +51,12 @@ export default async function IntelligenceAuditLogPage() {
           high: t("platform.intelligence.auditLog.riskLevels.high"),
           critical: t("platform.intelligence.auditLog.riskLevels.critical"),
         },
+        provenance: {
+          verified_operational: t("platform.intelligenceProvenance.verified_operational"),
+          historical: t("platform.intelligenceProvenance.historical"),
+          fixture_or_seed: t("platform.intelligenceProvenance.fixture_or_seed"),
+          unknown: t("platform.intelligenceProvenance.unknown"),
+        },
       }}
     />
   );

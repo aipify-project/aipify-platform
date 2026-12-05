@@ -1,0 +1,37 @@
+{
+  "pack": "AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_FIXTURES",
+  "targetProjectRef": "auedugihkduoaikfusqe",
+  "productionProjectRefForbidden": "qbcqoixhrvhnuwphefvw",
+  "syntheticOrganizationId": "063c4962-5c3e-4137-88c4-cc304004a436",
+  "ownerAuthUserId": "16649acd-2e18-49b8-965d-1cb10c54f6a3",
+  "programKey": "tenant_commercial",
+  "runMarkerPrefix": "csr_v3_",
+  "sellerCountTarget": 50,
+  "sellerStatusForCapacitySafety": "inactive",
+  "activeSellerCapacityNote": "inactive sellers do not consume active seats (V10 capacity)",
+  "period": {
+    "startIso": "2026-11-01T00:00:00.000Z",
+    "endIso": "2026-12-01T00:00:00.000Z",
+    "bound": "half_open_start_inclusive_end_exclusive"
+  },
+  "expected": {
+    "page0Limit": 10,
+    "page0Offset": 0,
+    "pastEndOffset": 50,
+    "confirmedOrdersMin": 2,
+    "confirmedInvoicesMin": 1,
+    "eligibleOrdersLessThanConfirmedWhenChargeback": true,
+    "pagePastEndAvailability": "populated",
+    "pagePastEndPageState": "page_empty",
+    "displayNameAlwaysNull": true
+  },
+  "collisionPolicy": "abort",
+  "cleanupPolicy": "only_ids_created_this_run_with_tenant_program_marker",
+  "writesAllowedWithoutYes": false,
+  "notes": [
+    "HOLD until exact fixture YES. Runner verifies Staging project identity via Management API.",
+    "Do not use V2 seed/test/cleanup files.",
+    "No new auth users; synthetic seller_user_id UUIDs only if membership FK allows.",
+    "Abort if capacity/FK/collision fails — never ON CONFLICT DO NOTHING to hide foreign rows."
+  ]
+}
