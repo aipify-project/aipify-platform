@@ -1,0 +1,76 @@
+# Finance Center V1 — Owner visual QA click paths
+Date: 2026-12-05
+Surface: Platform Admin → Finance Center (`/platform/billing`)
+Theme: Light Enterprise · 8 primary tabs · green selected outline · purple icon wells
+Auth: Platform admin session required · VISUAL_QA_BLOCKED until owner completes
+
+## Preconditions
+1. Sign in as platform admin on LIVE (or preview with platform auth).
+2. Open `/platform/billing`.
+3. Confirm 8 primary tabs visible: Oversikt · Salg · Fakturaer · Betalinger · Abonnementer · MVA · Regnskap · Innstillinger (locale-dependent labels).
+4. Confirm Sales Register shows exactly one LIVE sale ≈ 499,00 NOK (evt_1UhA4zJY…).
+5. Confirm Payment Ops pending synthetic 140200 NOK is gone (empty/honest zero).
+
+## Tab 1 — Overview (`/platform/billing`)
+- Click primary tab Overview.
+- Expect: KPI/stats + follow-up links; no navigation portal card grid of modules.
+- Spot-check: counts show `0` where verified empty (not dashes).
+- Secondary: none.
+
+## Tab 2 — Sales (`/platform/billing/sales`)
+- Click Sales.
+- Expect: PlatformSalesPanel list/search/CSV; one genuine evt_ row NOK 499.
+- Secondary: Sales all → Domain licenses → Licenses.
+- Open each secondary; confirm green active outline on selected secondary; purple icon well on primary Sales.
+
+## Tab 3 — Invoices (`/platform/billing/invoices`)
+- Click Invoices.
+- Expect: customer invoices surface; historical AIP-INV-000001 EUR 299 visible if invoices list includes it.
+- Secondary: All invoices → Enterprise invoices → Credit notes (→ disputes deep link).
+- Confirm credit-notes secondary lands on disputes without breaking tab chrome.
+
+## Tab 4 — Payments (`/platform/billing/payment-operations`)
+- Click Payments.
+- Expect: Payment Operations Center; pending/failed/today settlements empty or non-synthetic; alerts empty of Phase265 seed titles.
+- Secondary: Payment control → Providers → Billing profiles → Payment health → Disputes → Activation control (revenue-operations).
+- Confirm executive pending total is 0 (not 140200).
+
+## Tab 5 — Subscriptions (`/platform/billing/subscriptions`)
+- Click Subscriptions.
+- Expect: subscription list/ops without fabricated MRR from EUR299 invoice.
+- Secondary: All → Subscription operations.
+
+## Tab 6 — Tax (`/platform/billing/vat-engine`)
+- Click Tax / MVA.
+- Expect: VAT engine loads; no crash/empty white page.
+- Secondary: VAT engine → Tax rules → Tax verification.
+
+## Tab 7 — Accounting (`/platform/billing/reports`)
+- Click Accounting.
+- Expect: reports surface; export/integration secondaries reachable.
+- Secondary: Reports → Accounting export → Accounting integration.
+
+## Tab 8 — Settings (`/platform/billing/settings`)
+- Click Settings.
+- Expect: settings hub with links only to existing capabilities (profiles, customer identity).
+- Secondary: Settings overview → Billing profiles → Customer identity.
+- Confirm no dead CTAs inventing new finance subsystems.
+
+## Cross-cutting checks (each tab)
+- Desktop ≥1280px and mobile ~390px: no clipped tab labels; content uses Platform shell.
+- Language switch (at least `en` + `no`): tab + secondary labels translated; no raw keys.
+- Active primary = Companion Purple treatment; active secondary = green outline.
+- Status chips use icon + text where status appears.
+- No developer/RPC/YES-token copy in UI.
+
+## Owner sign-off
+- [ ] All 8 primary tabs opened
+- [ ] All secondaries under each tab opened
+- [ ] Sales = one LIVE 499 NOK
+- [ ] Payments pending synthetic gone
+- [ ] Desktop + mobile
+- [ ] Locale spot-check en/no
+
+VISUAL_PASS requires owner completion of this checklist (agents must not claim VISUAL_PASS from typecheck alone).
+
+END.
