@@ -1241,8 +1241,13 @@
       "cashSeriesTitle": "Cobrado bruto (efectivo) por mes",
       "cashSeriesHint": "Solo cobros en efectivo confirmados. No es ingreso contable ni MRR. Las monedas se mantienen separadas.",
       "cashSeriesPeriod": "Periodo",
-      "mrrChartUnavailableHint": "Los gráficos de tendencia de MRR permanecen no disponibles hasta que Core guarde instantáneas históricas de MRR. El MRR actual no se rellena hacia atrás en el historial.",
-      "mrrDefinitionHint": "MRR es el valor SaaS recurrente normalizado (anual ÷ 12). Se excluyen lifetime, únicos, gratuitos, de plataforma y activaciones Sales Partner. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "Los gráficos de tendencia de MRR/ARR permanecen no disponibles hasta que existan instantáneas diarias inmutables para el periodo seleccionado. El MRR actual no se rellena hacia atrás en el historial.",
+      "mrrDefinitionHint": "MRR es el valor SaaS recurrente normalizado (anual ÷ 12). Se excluyen lifetime, únicos, gratuitos, de plataforma y activaciones Sales Partner. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR por mes",
+      "mrrSeriesHint": "Solo instantáneas diarias inmutables. Los días sin instantánea permanecen no disponibles. Lifetime, SPA de un solo pago y marcadores se excluyen.",
+      "arrSeriesTitle": "ARR por mes",
+      "arrSeriesHint": "ARR = 12 × MRR en cada instantánea. Las monedas se mantienen separadas. Cero verificado es un día capturado vacío.",
+      "verifiedZeroLabel": "0"
     }
   },
   "unifiedBillingAdmin": {

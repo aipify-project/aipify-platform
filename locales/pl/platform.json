@@ -2294,8 +2294,13 @@
       "cashSeriesTitle": "Wpływy brutto (gotówka) miesięcznie",
       "cashSeriesHint": "Tylko potwierdzone wpływy gotówkowe. To nie przychód księgowy i nie MRR. Waluty pozostają rozdzielone.",
       "cashSeriesPeriod": "Okres",
-      "mrrChartUnavailableHint": "Wykresy trendu MRR pozostają niedostępne, dopóki Core nie zapisze historycznych migawek MRR. Bieżący MRR nie jest uzupełniany wstecz.",
-      "mrrDefinitionHint": "MRR to znormalizowana cykliczna wartość SaaS (rocznie ÷ 12). Lifetime, jednorazowe, darmowe, platformowe i aktywacje Sales Partner są wykluczone. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "Wykresy trendów MRR/ARR pozostają niedostępne, dopóki nie istnieją niezmienne dzienne migawki dla wybranego okresu. Bieżące MRR nie jest uzupełniane wstecz w historii.",
+      "mrrDefinitionHint": "MRR to znormalizowana cykliczna wartość SaaS (rocznie ÷ 12). Lifetime, jednorazowe, darmowe, platformowe i aktywacje Sales Partner są wykluczone. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR według miesiąca",
+      "mrrSeriesHint": "Tylko niezmienne dzienne migawki. Dni bez migawki pozostają niedostępne. Lifetime, SPA jednorazowe i placeholdery są wykluczone.",
+      "arrSeriesTitle": "ARR według miesiąca",
+      "arrSeriesHint": "ARR = 12 × MRR przy każdej migawce. Waluty pozostają rozdzielone. Zweryfikowane zero to pusty przechwycony dzień.",
+      "verifiedZeroLabel": "0"
     }
   },
   "unifiedBillingAdmin": {

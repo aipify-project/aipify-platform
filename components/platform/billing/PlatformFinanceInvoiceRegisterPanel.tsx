@@ -188,7 +188,11 @@ export function PlatformFinanceInvoiceRegisterPanel({
                     </td>
                     <td className="px-4 py-3 text-slate-600">
                       {row.issuedAt
-                        ? formatPlatformDateTimeShort(row.issuedAt, locale)
+                        ? formatPlatformDateTimeShort(row.issuedAt, {
+                            locale,
+                            emptyFallback: labels.unavailable,
+                            invalidFallback: labels.unavailable,
+                          })
                         : labels.unavailable}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-500">

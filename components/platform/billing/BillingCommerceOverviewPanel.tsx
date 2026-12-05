@@ -9,10 +9,12 @@ import type { BillingCommerceCenterPayload } from "@/lib/platform/billing-commer
 import { PlatformLayoutClasses, PlatformStatusToneClasses } from "@/lib/design";
 import { formatEconomyCount, type EconomyPhrases } from "@/lib/platform/economy-display";
 import {
+  PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE,
   formatCurrencyMapDisplay,
   type PlatformFinanceMrrPayload,
   type PlatformFinanceSeriesPayload,
 } from "@/lib/platform-portal/finance-metrics-contract";
+import { TrendingUp } from "lucide-react";
 
 type SalesPayload = {
   total?: number;
@@ -59,6 +61,11 @@ type BillingCommerceOverviewPanelProps = {
       cashSeriesPeriod?: string;
       mrrChartUnavailableHint?: string;
       mrrDefinitionHint?: string;
+      mrrSeriesTitle?: string;
+      mrrSeriesHint?: string;
+      arrSeriesTitle?: string;
+      arrSeriesHint?: string;
+      verifiedZeroLabel?: string;
     };
     sections: {
       finance: string;
@@ -110,17 +117,21 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
   const [sales, setSales] = useState<SalesPayload | null>(null);
   const [financeMrr, setFinanceMrr] = useState<PlatformFinanceMrrPayload | null>(null);
   const [cashSeries, setCashSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
+  const [mrrSeries, setMrrSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
+  const [arrSeries, setArrSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [centerRes, salesRes, mrrRes, seriesRes] = await Promise.all([
+    const [centerRes, salesRes, mrrRes, seriesRes, mrrSeriesRes, arrSeriesRes] = await Promise.all([
       fetch("/api/platform/billing/commerce-center?section=overview"),
       fetch("/api/platform/billing/sales?limit=100"),
       fetch("/api/platform/billing/finance-metrics?view=mrr"),
       fetch(
         "/api/platform/billing/finance-metrics?view=series&metric=gross_collected_cash&grain=month",
       ),
+      fetch("/api/platform/billing/finance-metrics?view=series&metric=mrr&grain=month"),
+      fetch("/api/platform/billing/finance-metrics?view=series&metric=arr&grain=month"),
     ]);
     if (centerRes.ok) setCenter((await centerRes.json()) as BillingCommerceCenterPayload);
     else setCenter(null);
@@ -130,6 +141,10 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
     else setFinanceMrr(null);
     if (seriesRes.ok) setCashSeries((await seriesRes.json()) as PlatformFinanceSeriesPayload);
     else setCashSeries(null);
+    if (mrrSeriesRes.ok) setMrrSeries((await mrrSeriesRes.json()) as PlatformFinanceSeriesPayload);
+    else setMrrSeries(null);
+    if (arrSeriesRes.ok) setArrSeries((await arrSeriesRes.json()) as PlatformFinanceSeriesPayload);
+    else setArrSeries(null);
     setLoading(false);
   }, []);
 
@@ -251,11 +266,51 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
                 "Confirmed cash collections only. Not accounting revenue. Currencies stay separate."
               }
               periodLabel={labels.primaryKpis.cashSeriesPeriod ?? "Period"}
+              verifiedZeroLabel={labels.primaryKpis.verifiedZeroLabel ?? "0"}
             />
-            <p className="text-xs text-slate-500">
-              {labels.primaryKpis.mrrChartUnavailableHint ??
-                "MRR trend charts stay Unavailable until Core persists historical MRR snapshots. Current MRR is not backfilled into history."}
-            </p>
+            <div className="flex items-start gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5">
+              <div
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                style={{ backgroundColor: "#F0EAFE" }}
+                aria-hidden
+              >
+                <TrendingUp className="h-5 w-5 text-[#7C3AED]" />
+              </div>
+              <div className="min-w-0 flex-1 space-y-4">
+                <FinanceCashSeriesChart
+                  series={mrrSeries}
+                  locale={locale}
+                  unavailable={
+                    mrrSeries?.reason === "historical_mrr_snapshots_missing_in_range" ||
+                    mrrSeries?.reason === "historical_mrr_snapshots_not_persisted"
+                      ? (labels.primaryKpis.mrrChartUnavailableHint ?? unavailable)
+                      : unavailable
+                  }
+                  title={labels.primaryKpis.mrrSeriesTitle ?? "MRR by month"}
+                  hint={
+                    labels.primaryKpis.mrrSeriesHint ?? PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE
+                  }
+                  periodLabel={labels.primaryKpis.cashSeriesPeriod ?? "Period"}
+                  verifiedZeroLabel={labels.primaryKpis.verifiedZeroLabel ?? "0"}
+                />
+                <FinanceCashSeriesChart
+                  series={arrSeries}
+                  locale={locale}
+                  unavailable={
+                    arrSeries?.reason === "historical_mrr_snapshots_missing_in_range" ||
+                    arrSeries?.reason === "historical_mrr_snapshots_not_persisted"
+                      ? (labels.primaryKpis.mrrChartUnavailableHint ?? unavailable)
+                      : unavailable
+                  }
+                  title={labels.primaryKpis.arrSeriesTitle ?? "ARR by month"}
+                  hint={
+                    labels.primaryKpis.arrSeriesHint ?? PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE
+                  }
+                  periodLabel={labels.primaryKpis.cashSeriesPeriod ?? "Period"}
+                  verifiedZeroLabel={labels.primaryKpis.verifiedZeroLabel ?? "0"}
+                />
+              </div>
+            </div>
             {productTotals.size > 0 ? (
               <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5">
                 <h2 className="text-sm font-semibold text-slate-900">

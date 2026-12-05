@@ -22,6 +22,9 @@ export const PLATFORM_FINANCE_FX_NOTE =
 export const PLATFORM_FINANCE_INVOICE_PLACEHOLDER_NOTE =
   "Manual Lifetime placeholder invoices (KID-PLACEHOLDER / null Stripe payment id) are entitlement documents, not verified Stripe cash.";
 
+export const PLATFORM_FINANCE_MRR_SNAPSHOT_NOTE =
+  "MRR/ARR trend series use immutable daily snapshots only. Days without a snapshot stay unavailable. Verified zero is an empty captured day, not missing data. Lifetime, SPA one-time, and invoice placeholders are excluded.";
+
 export type PlatformFinanceInvoiceRecordClass =
   | "verified_stripe_cash"
   | "manual_lifetime_placeholder"

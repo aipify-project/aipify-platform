@@ -2291,8 +2291,13 @@
       "cashSeriesTitle": "Gross collected (cash) by month",
       "cashSeriesHint": "Confirmed cash collections only. Not accounting revenue and not MRR. Currencies stay separate.",
       "cashSeriesPeriod": "Period",
-      "mrrChartUnavailableHint": "MRR trend charts stay Unavailable until Core persists historical MRR snapshots. Current MRR is not backfilled into history.",
-      "mrrDefinitionHint": "MRR is normalized recurring SaaS value (annual ÷ 12). Lifetime, one-time, free, platform-own, and Sales Partner paid activations are excluded. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "MRR/ARR trend charts stay Unavailable until immutable daily snapshots exist for the selected period. Current MRR is not backfilled into history.",
+      "mrrDefinitionHint": "MRR is normalized recurring SaaS value (annual ÷ 12). Lifetime, one-time, free, platform-own, and Sales Partner paid activations are excluded. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR by month",
+      "mrrSeriesHint": "Immutable daily snapshots only. Gaps without a snapshot stay unavailable. Lifetime, SPA one-time, and placeholders excluded.",
+      "arrSeriesTitle": "ARR by month",
+      "arrSeriesHint": "ARR = 12 × MRR at each snapshot. Currencies stay separate. Verified zero is an empty captured day.",
+      "verifiedZeroLabel": "0"
     }
   },
   "unifiedBillingAdmin": {

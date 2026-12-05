@@ -2117,8 +2117,13 @@
       "cashSeriesTitle": "Brutto innbetaling (kontant) per måned",
       "cashSeriesHint": "Kun bekreftede kontantinnbetalinger. Ikke regnskapsmessig omsetning og ikke MRR. Valutaer holdes atskilt.",
       "cashSeriesPeriod": "Periode",
-      "mrrChartUnavailableHint": "MRR-trenddiagrammer forblir utilgjengelige til Core lagrer historiske MRR-øyeblikksbilder. Nåværende MRR fylles ikke bakover i historikken.",
-      "mrrDefinitionHint": "MRR er normalisert gjentakende SaaS-verdi (årlig ÷ 12). Lifetime, engangskjøp, gratis, plattformeide og Sales Partner-aktiveringer er ekskludert. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "MRR/ARR-trendgrafer forblir utilgjengelige til uforanderlige daglige øyeblikksbilder finnes for valgt periode. Nåværende MRR fylles ikke bakover i historikken.",
+      "mrrDefinitionHint": "MRR er normalisert gjentakende SaaS-verdi (årlig ÷ 12). Lifetime, engangskjøp, gratis, plattformeide og Sales Partner-aktiveringer er ekskludert. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR per måned",
+      "mrrSeriesHint": "Kun uforanderlige daglige øyeblikksbilder. Dager uten bilde forblir utilgjengelige. Lifetime, SPA engangsbetaling og plassholdere er ekskludert.",
+      "arrSeriesTitle": "ARR per måned",
+      "arrSeriesHint": "ARR = 12 × MRR ved hvert øyeblikksbilde. Valutaer holdes atskilt. Verifisert null er en tom fanget dag.",
+      "verifiedZeroLabel": "0"
     }
   },
   "subscriptions": {

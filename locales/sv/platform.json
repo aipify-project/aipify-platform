@@ -2294,8 +2294,13 @@
       "cashSeriesTitle": "Bruttoinbetalning (kontant) per månad",
       "cashSeriesHint": "Endast bekräftade kontantinbetalningar. Inte redovisningsmässig omsättning och inte MRR. Valutor hålls åtskilda.",
       "cashSeriesPeriod": "Period",
-      "mrrChartUnavailableHint": "MRR-trenddiagram förblir otillgängliga tills Core lagrar historiska MRR-ögonblicksbilder. Aktuell MRR backfylls inte i historiken.",
-      "mrrDefinitionHint": "MRR är normaliserat återkommande SaaS-värde (årligt ÷ 12). Lifetime, engångsköp, gratis, plattformsägda och Sales Partner-aktiveringar undantas. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "MRR/ARR-trenddiagram förblir otillgängliga tills oföränderliga dagliga ögonblicksbilder finns för vald period. Aktuell MRR backfylls inte i historiken.",
+      "mrrDefinitionHint": "MRR är normaliserat återkommande SaaS-värde (årligt ÷ 12). Lifetime, engångsköp, gratis, plattformsägda och Sales Partner-aktiveringar undantas. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR per månad",
+      "mrrSeriesHint": "Endast oföränderliga dagliga ögonblicksbilder. Dagar utan bild förblir otillgängliga. Lifetime, SPA engångs och platshållare undantas.",
+      "arrSeriesTitle": "ARR per månad",
+      "arrSeriesHint": "ARR = 12 × MRR vid varje ögonblicksbild. Valutor hålls åtskilda. Verifierad nolla är en tom fångad dag.",
+      "verifiedZeroLabel": "0"
     }
   },
   "unifiedBillingAdmin": {
