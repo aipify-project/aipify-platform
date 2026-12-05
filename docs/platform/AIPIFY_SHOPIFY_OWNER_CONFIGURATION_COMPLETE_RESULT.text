@@ -1,0 +1,67 @@
+AIPIFY_SHOPIFY_OWNER_CONFIGURATION_COMPLETE — RESULT
+Agent 4 | 2026-12-05
+MERCHANT_CONNECTION=NO · APP_SUBMISSION=NO · ECONOMIC_ACTIVATION=NO · SQL=NO
+Secret values: never read / never printed
+
+────────────────────────────────────────
+1) CREDENTIAL PRESENCE (Production only)
+────────────────────────────────────────
+Team: unonight-platform-s-projects
+aipify-platform (prj_tPgcqwgUAAkGvBy802arVXVYf1fv)
+  AIPIFY_SHOPIFY_APP_CLIENT_ID     PRESENT type=sensitive target=production
+  AIPIFY_SHOPIFY_APP_CLIENT_SECRET PRESENT type=sensitive target=production
+  AIPIFY_SHOPIFY_APP_REDIRECT_URI  ABSENT (optional — runtime builds from request origin)
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED PRESENT
+aipify-platform-iz5z (prj_rekqU1SLEr3v2ifYuUkQ5d4fKR7j)
+  AIPIFY_SHOPIFY_APP_CLIENT_ID     PRESENT type=sensitive target=production
+  AIPIFY_SHOPIFY_APP_CLIENT_SECRET PRESENT type=sensitive target=production
+  AIPIFY_SHOPIFY_APP_REDIRECT_URI  ABSENT (optional)
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED PRESENT
+
+────────────────────────────────────────
+2) PRODUCTION DEPLOYMENT (secrets refresh)
+────────────────────────────────────────
+Delivery SHA #885: 723200cb5
+Redeploy (same commit, to load Secrets into runtime):
+  aipify-platform      dpl_G1RUAg8wZxAseGb458Xe6rcJszUz READY
+  aipify-platform-iz5z  dpl_GVfsnCvqyYnCD4CK6YmBaE4mNU6q READY
+Production tip at verification (descendant accepted):
+  both aliases READY on f572809ce (includes OAuth/compliance routes from #885 lineage)
+OAuth readiness code paths on main: callback · install · compliance PRESENT
+
+────────────────────────────────────────
+3) CALLBACK / INSTALL CONFIGURATION (verify)
+────────────────────────────────────────
+Callback path:
+  /api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+Absolute (Partners allowlist):
+  https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+Install URL (v1.0.1 owner-updated):
+  https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install
+Compliance ACK:
+  https://app.aipify.ai/api/webhooks/shopify/compliance
+Scopes: read_products, read_orders, read_inventory
+Runtime: CLIENT_ID/SECRET now present → getShopifyPlatformAppEnv() should resolve
+  (no merchant OAuth executed in this task)
+
+────────────────────────────────────────
+4) EXACT NEXT OWNER STEPS
+────────────────────────────────────────
+A. Partners confirm (no submission yet unless intended):
+   1) Allowed redirection URL(s) includes exact callback above
+   2) App URL / install URL = install route above (v1.0.1)
+   3) Compliance webhooks api_version=2026-10 → compliance URI above
+   4) Privacy/DPA URLs only after legal approval of drafts
+B. Optional: set AIPIFY_SHOPIFY_APP_REDIRECT_URI on both projects to the absolute callback
+   if Partners require pinned redirect distinct from request origin
+C. First merchant (separate authorization — not done here):
+   1) Log in as UnoNight owner on Production APP
+   2) Settings → Tracking → Shopify OR Shopify-initiated install
+   3) Consent → Authorize → health test → draft import only
+D. Durable compliance redact/export still needs:
+   YES shopify_compliance_webhooks_durable_execution
+E. Still locked: economic activation · Stripe payouts · email · App Store publish/submit
+   unless separately approved
+
+STOP.
+END.

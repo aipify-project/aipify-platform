@@ -1,0 +1,51 @@
+AIPIFY_SHOPIFY_COMPLIANCE_CONFIGURATION — RESULT
+Agent 4 | 2026-12-05
+DEPLOYED=false · SUBMITTED=false · UNONIGHT_APP=untouched
+Continues privacy compliance master. Dev Dashboard has no compliance webhook fields → CLI TOML required.
+
+────────────────────────────────────────
+PREPARED ARTIFACTS
+────────────────────────────────────────
+1) Candidate TOML (Aipify Sales Partner only):
+   docs/platform/candidates/shopify.app.aipify-sales-partner.toml
+2) YES pack (CLI deploy approval — not authorization until token):
+   docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_YES_PACK.text
+3) Example (prior): docs/platform/shopify.app.toml.example
+
+v1.0.1 settings preserved in candidate:
+  application_url → …/oauth/shopify/install
+  redirect callback → …/oauth/shopify/callback
+  scopes read_products,read_orders,read_inventory
+  embedded=false · use_legacy_install_flow=false
+Compliance added:
+  api_version=2026-10
+  customers/data_request · customers/redact · shop/redact
+  uri=https://app.aipify.ai/api/webhooks/shopify/compliance
+
+Candidate SHA256: b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d
+
+Runtime ACK endpoint already on Production (from #885 lineage). This pack only
+registers the Partner/CLI subscription to that endpoint.
+
+────────────────────────────────────────
+EXACT OWNER APPROVAL
+────────────────────────────────────────
+Reply with:
+YES shopify_cli_compliance_webhooks_deploy
+  app=Aipify Sales Partner
+  file=docs/platform/candidates/shopify.app.aipify-sales-partner.toml
+  api_version=2026-10
+  uri=https://app.aipify.ai/api/webhooks/shopify/compliance
+  topics=customers/data_request,customers/redact,shop/redact
+  unonight=NO
+  app_store_submit=NO
+  merchant_install=NO
+  sql=NO
+  economic_activation=NO
+
+Then owner (or agent after YES): set public client_id → shopify app deploy for this app only.
+
+Still separate: durable redact YES · privacy/DPA legal publish · first merchant connect · App Store submit.
+
+STOP — no deploy/submit performed.
+END.

@@ -1,0 +1,75 @@
+AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS — YES PACK
+Date: 2026-12-05 | Agent 4
+THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
+EXECUTED=false · DEPLOYED=false · SUBMITTED=false
+
+Context: New Shopify Dev Dashboard has no compliance webhook UI fields.
+Compliance subscriptions for public apps are configured via shopify.app.toml + CLI deploy.
+Runtime ACK endpoint already LIVE:
+  POST https://app.aipify.ai/api/webhooks/shopify/compliance
+
+App in scope (ONLY):
+  Aipify Sales Partner (Aipify Group AS public draft / v1.0.1)
+FORBIDDEN:
+  UnoNight Shopify app · PlatformV3 · any other Partners app
+  App Store submission · merchant install · vault delete · SQL · economic activation
+
+────────────────────────────────────────
+A) CANDIDATE FILE
+────────────────────────────────────────
+Path: docs/platform/candidates/shopify.app.aipify-sales-partner.toml
+Preserves v1.0.1:
+  name = Aipify Sales Partner
+  embedded = false
+  application_url = https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install
+  redirect_urls = https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+  scopes = read_products,read_orders,read_inventory
+  use_legacy_install_flow = false
+Adds:
+  [webhooks] api_version = "2026-10"
+  compliance_topics = customers/data_request, customers/redact, shop/redact
+  uri = https://app.aipify.ai/api/webhooks/shopify/compliance
+
+SHA256: b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d
+
+client_id placeholder OWNER_SET_PUBLIC_CLIENT_ID must be replaced with the public
+Client ID from Dev Dashboard before deploy (never put Client Secret in TOML).
+
+────────────────────────────────────────
+B) OWNER CLI STEPS (after YES — agent does not run without token)
+────────────────────────────────────────
+1) Confirm working directory targets Aipify Sales Partner only (not UnoNight).
+2) Copy/link candidate:
+     cp docs/platform/candidates/shopify.app.aipify-sales-partner.toml shopify.app.toml
+   OR: shopify app config link  (select Aipify Sales Partner)
+3) Set client_id to public Client ID (Dev Dashboard).
+4) Validate: shopify app config use / shopify app info
+5) Deploy config only: shopify app deploy
+   (releases app configuration including compliance webhooks — not App Store listing publish)
+6) Verify in Dev Dashboard / CLI that compliance subscriptions show the three topics
+7) Optional smoke (dev store): shopify app webhook trigger --topic customers/data_request
+   Expect 401 without valid HMAC locally if secret mismatched; Production expects 200 with valid HMAC
+
+────────────────────────────────────────
+C) NOT INCLUDED (separate packs)
+────────────────────────────────────────
+- Durable vault/shop redact execution → YES shopify_compliance_webhooks_durable_execution
+- Env CLIENT_ID/SECRET (already owner-configured)
+- App Store review submission
+
+────────────────────────────────────────
+OWNER REPLY TOKEN
+────────────────────────────────────────
+YES shopify_cli_compliance_webhooks_deploy
+  app=Aipify Sales Partner
+  file=docs/platform/candidates/shopify.app.aipify-sales-partner.toml
+  api_version=2026-10
+  uri=https://app.aipify.ai/api/webhooks/shopify/compliance
+  topics=customers/data_request,customers/redact,shop/redact
+  unonight=NO
+  app_store_submit=NO
+  merchant_install=NO
+  sql=NO
+  economic_activation=NO
+
+END OF YES PACK.
