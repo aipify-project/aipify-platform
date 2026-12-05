@@ -9,6 +9,7 @@ import {
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
 } from "@/lib/platform-kompis-knowledge-video/targeting-register";
+import { isKnownKompisActionKey } from "@/lib/kompis-navigation/enrichment";
 import {
   PLATFORM_KNOWLEDGE_CATEGORY_BOOTSTRAP,
   createBootstrapCategoryRegistry,
@@ -36,6 +37,12 @@ export const PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES = 52_428_800;
 
 export type PlatformKnowledgeCsvKind = "faq" | "article";
 
+/**
+ * Required headers remain stable for previously imported CSVs.
+ * Optional `action_keys` may appear after `source_ref` (pipe-delimited registry keys).
+ * `canonical_url` = source/reference path or URL — not an executable destination.
+ * `action_keys` = verified navigation destinations from Core registry.
+ */
 export const PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS = [
   "external_id",
   "locale",
@@ -63,6 +70,9 @@ export const PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS = [
   "canonical_url",
   "source_ref",
 ] as const;
+
+/** Optional extended header — never required for validation of legacy files. */
+export const PLATFORM_KNOWLEDGE_CSV_OPTIONAL_HEADERS = ["action_keys"] as const;
 
 /** @deprecated Use dynamic category registry — bootstrap keys only for templates. */
 export const PLATFORM_KNOWLEDGE_CATEGORY_KEYS = PLATFORM_KNOWLEDGE_CATEGORY_BOOTSTRAP.filter(
@@ -125,6 +135,17 @@ export function parsePanelKeys(raw: string): { valid: string[]; unknown: string[
   const unknown: string[] = [];
   for (const part of parts) {
     if (isKnownKompisKnowledgeVideoPanelRef(part)) valid.push(part);
+    else unknown.push(part);
+  }
+  return { valid: [...new Set(valid)], unknown };
+}
+
+export function parseActionKeys(raw: string): { valid: string[]; unknown: string[] } {
+  const parts = parseMultiValueField(raw);
+  const valid: string[] = [];
+  const unknown: string[] = [];
+  for (const part of parts) {
+    if (isKnownKompisActionKey(part)) valid.push(part);
     else unknown.push(part);
   }
   return { valid: [...new Set(valid)], unknown };

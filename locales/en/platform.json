@@ -4001,7 +4001,15 @@
         "mfa": "MFA"
       },
       "unsavedChangesConfirm": "You have unsaved changes. Discard them and continue?",
-      "categoryCountLabel": "questions"
+      "categoryCountLabel": "questions",
+      "newArticle": "New article",
+      "searchArticles": "Search articles",
+      "allArticles": "All articles",
+      "actionKeysTitle": "Navigation actions",
+      "actionKeysSearch": "Search destinations",
+      "actionKeysEmpty": "No navigation actions selected",
+      "actionKeysRemove": "Remove",
+      "actionKeysUnavailable": "No matching destinations"
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",
@@ -10451,7 +10459,9 @@
       "suggestionRoleAccess": "How do I manage Platform role access?",
       "suggestionKnowledgeDrafts": "How do Knowledge Center drafts stay internal until published?",
       "suggestionCustomers": "Where do I open customer agreements and licenses?",
-      "openDeepLink": "Open"
+      "openDeepLink": "Open",
+      "suggestedActions": "Suggested actions",
+      "openAction": "Open"
     },
     "hub": {
       "title": "Platform {name}",

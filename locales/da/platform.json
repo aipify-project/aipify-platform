@@ -5666,7 +5666,15 @@
         "mfa": "MFA"
       },
       "unsavedChangesConfirm": "Du har ikke-gemte ændringer. Kassér dem og fortsæt?",
-      "categoryCountLabel": "spørgsmål"
+      "categoryCountLabel": "spørgsmål",
+      "newArticle": "Ny artikel",
+      "searchArticles": "Søg i artikler",
+      "allArticles": "Alle artikler",
+      "actionKeysTitle": "Navigationshandlinger",
+      "actionKeysSearch": "Søg destinationer",
+      "actionKeysEmpty": "Ingen navigationshandlinger valgt",
+      "actionKeysRemove": "Fjern",
+      "actionKeysUnavailable": "Ingen matchende destinationer"
     },
     "csvImport": {
       "downloadTemplate": "Download CSV-skabelon",
@@ -9948,7 +9956,9 @@
       "suggestionRoleAccess": "Hvordan administrerer jeg Platform-rolleadgang?",
       "suggestionKnowledgeDrafts": "Hvordan forbliver Knowledge Center-kladder interne indtil publicering?",
       "suggestionCustomers": "Hvor åbner jeg kundeaftaler og licenser?",
-      "openDeepLink": "Åbn"
+      "openDeepLink": "Åbn",
+      "suggestedActions": "Foreslåede handlinger",
+      "openAction": "Åbn"
     },
     "hub": {
       "title": "Platform {name}",

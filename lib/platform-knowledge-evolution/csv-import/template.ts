@@ -1,6 +1,7 @@
 import {
   PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS,
   PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS,
+  PLATFORM_KNOWLEDGE_CSV_OPTIONAL_HEADERS,
   PLATFORM_KNOWLEDGE_CSV_MULTI_VALUE_DELIMITER,
   knowledgeCsvGuidanceKeys,
   sanitizeCsvCellForExport,
@@ -9,10 +10,12 @@ import {
 import { knowledgeCsvCell } from "./parse";
 
 export function buildKnowledgeCsvTemplate(kind: PlatformKnowledgeCsvKind): string {
-  const headers =
-    kind === "faq"
+  const headers = [
+    ...(kind === "faq"
       ? PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS
-      : PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS;
+      : PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS),
+    ...PLATFORM_KNOWLEDGE_CSV_OPTIONAL_HEADERS,
+  ];
   const guidance = knowledgeCsvGuidanceKeys();
   const audienceExample = guidance.audiences.slice(0, 2).join(
     PLATFORM_KNOWLEDGE_CSV_MULTI_VALUE_DELIMITER,
@@ -32,6 +35,7 @@ export function buildKnowledgeCsvTemplate(kind: PlatformKnowledgeCsvKind): strin
     "[example] Open APP and choose Command Center. Replace this row before import.",
     "/app/command-center",
     "example",
+    "appDashboard",
   ];
 
   const exampleArticle = [
@@ -46,6 +50,7 @@ export function buildKnowledgeCsvTemplate(kind: PlatformKnowledgeCsvKind): strin
     "[example] Install connects Aipify to your existing system. Replace this row before import.",
     "/app/install",
     "example",
+    "connectIntegration",
   ];
 
   const example = kind === "faq" ? exampleFaq : exampleArticle;
@@ -65,6 +70,8 @@ export function buildKnowledgeCsvTemplate(kind: PlatformKnowledgeCsvKind): strin
     `# Categories: ${guidance.categories.join("|")}`,
     `# Locales: ${guidance.locales.join("|")}`,
     `# Imported rows become DRAFT under Aipify internal ownership. No auto-publish.`,
+    `# canonical_url = source/reference only. action_keys = verified Core navigation keys (pipe-delimited).`,
+    `# Labels/icons are derived from the registry — never put display labels in CSV.`,
   ];
 
   return `${commentLines.join("\n")}\n${headerLine}\n${exampleLine}\n`;

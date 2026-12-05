@@ -19,11 +19,22 @@ export type PlatformKompisChatVideoRecommendation = {
   };
 };
 
+export type PlatformKompisChatNavigationAction = {
+  actionKey: string;
+  href: string;
+  label: string;
+  description?: string;
+  iconId: string;
+  availability: "available" | "unavailable" | "forbidden" | "unknown";
+  surface: string;
+};
+
 export type PlatformKompisChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
   sources?: Array<{ id: string; label: string; href?: string }>;
+  actions?: PlatformKompisChatNavigationAction[];
   videoRecommendations?: PlatformKompisChatVideoRecommendation[];
 };
 
@@ -98,11 +109,45 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
       }
       videoRecommendations = parsedVideos;
     }
+    let actions: PlatformKompisChatNavigationAction[] | undefined;
+    if (Array.isArray(row.actions)) {
+      const parsedActions: PlatformKompisChatNavigationAction[] = [];
+      for (const item of row.actions) {
+        if (!item || typeof item !== "object") continue;
+        const a = item as Record<string, unknown>;
+        if (typeof a.actionKey !== "string" || typeof a.label !== "string") continue;
+        if (typeof a.href !== "string") continue;
+        if (
+          !a.href.startsWith("/app") &&
+          !a.href.startsWith("/platform") &&
+          !a.href.startsWith("/partners")
+        ) {
+          continue;
+        }
+        if (a.href.includes("://") || a.href.includes("\\")) continue;
+        parsedActions.push({
+          actionKey: a.actionKey,
+          href: a.href,
+          label: a.label,
+          description: typeof a.description === "string" ? a.description : undefined,
+          iconId: typeof a.iconId === "string" ? a.iconId : "nav.help",
+          availability:
+            a.availability === "unavailable" ||
+            a.availability === "forbidden" ||
+            a.availability === "unknown"
+              ? a.availability
+              : "available",
+          surface: typeof a.surface === "string" ? a.surface : "platform",
+        });
+      }
+      if (parsedActions.length > 0) actions = parsedActions;
+    }
     out.push({
       id: row.id,
       role: row.role,
       content: row.content,
       sources,
+      actions,
       videoRecommendations,
     });
   }

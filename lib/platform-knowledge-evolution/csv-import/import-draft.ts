@@ -68,6 +68,8 @@ export type KnowledgeCsvDraftActionPayload = {
   visibility_purposes?: string[];
   product_refs?: string[];
   panel_refs?: string[];
+  /** Verified navigation action keys — persisted when Core action_refs YES is applied. */
+  action_keys?: string[];
   external_id: string;
   locale: string;
   category_key: string;
@@ -295,6 +297,9 @@ export function buildDraftCreatePayloadsFromPlans(
       payload.visibility_purposes = ["faq_display"];
       payload.product_refs = [...row.productKeys];
       payload.panel_refs = [...row.panelKeys];
+    }
+    if (row.actionKeys.length > 0) {
+      payload.action_keys = [...row.actionKeys];
     }
     return payload;
   });

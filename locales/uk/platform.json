@@ -4004,7 +4004,15 @@
         "mfa": "MFA"
       },
       "unsavedChangesConfirm": "Є незбережені зміни. Відхилити їх і продовжити?",
-      "categoryCountLabel": "питання"
+      "categoryCountLabel": "питання",
+      "newArticle": "Нова стаття",
+      "searchArticles": "Пошук статей",
+      "allArticles": "Усі статті",
+      "actionKeysTitle": "Дії навігації",
+      "actionKeysSearch": "Пошук призначень",
+      "actionKeysEmpty": "Не вибрано дій навігації",
+      "actionKeysRemove": "Видалити",
+      "actionKeysUnavailable": "Немає відповідних призначень"
     },
     "csvImport": {
       "downloadTemplate": "Завантажити шаблон CSV",
@@ -10448,7 +10456,9 @@
       "suggestionRoleAccess": "Як керувати доступом ролей Platform?",
       "suggestionKnowledgeDrafts": "Як чернетки Knowledge Center лишаються внутрішніми до публікації?",
       "suggestionCustomers": "Де відкрити угоди та ліцензії клієнтів?",
-      "openDeepLink": "Відкрити"
+      "openDeepLink": "Відкрити",
+      "suggestedActions": "Пропоновані дії",
+      "openAction": "Відкрити"
     },
     "hub": {
       "title": "Platform {name}",

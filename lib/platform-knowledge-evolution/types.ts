@@ -62,6 +62,8 @@ export type KnowledgeArticle = {
   canonical_url?: string | null;
   source_ref?: string | null;
   source_content_hash?: string | null;
+  /** Verified navigation action keys — present after action_refs YES. */
+  action_keys?: string[];
 };
 
 export type KnowledgeGap = {
