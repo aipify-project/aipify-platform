@@ -151,15 +151,15 @@ IMMUTABLE LINKS (fill tip SHA after seal push)
 ════════════════════════════════════════════════════════════════════════
 
 YES pack / migrations / policy SQL / recovery / apply runner:
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK.text
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610280000_self_learning_foundation.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610310000_intelligence_engine_phase12.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610320000_presence_system_phase13.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610330000_intelligence_ux_phase14.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260611700000_learning_engine_phase29.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/sql-candidates/intelligence_staging_foundation_and_policy_v1_RECOVERY.sql
-https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/scripts/staging/intelligence-staging-foundation-and-policy-v1-apply.mjs
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/supabase/migrations/20260610280000_self_learning_foundation.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/supabase/migrations/20260610310000_intelligence_engine_phase12.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/supabase/migrations/20260610320000_presence_system_phase13.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/supabase/migrations/20260610330000_intelligence_ux_phase14.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/supabase/migrations/20260611700000_learning_engine_phase29.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/docs/platform/sql-candidates/intelligence_staging_foundation_and_policy_v1_RECOVERY.sql
+https://github.com/aipify-project/aipify-platform/blob/ff19363d8937aa42ae685e82c961810be69c86f5/scripts/staging/intelligence-staging-foundation-and-policy-v1-apply.mjs
 
 STOP — Staging foundation + policy SQL NOT APPROVED / NOT APPLIED.
