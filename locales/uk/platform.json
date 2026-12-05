@@ -3824,6 +3824,46 @@
   "knowledge": {
     "nav": {
       "evolutionCenter": "Центр еволюції"
+    },
+    "centerNav": {
+      "aria": "Розділи Центру знань",
+      "overview": "Огляд",
+      "faq": "FAQ",
+      "articles": "Статті",
+      "videos": "Відео",
+      "evolution": "Еволюція",
+      "classification": "Класифікація",
+      "history": "Історія"
+    },
+    "faqAdmin": {
+      "title": "Адміністрування FAQ",
+      "subtitle": "Керуйте схваленими запитаннями та відповідями для аудиторій Kompis. Одержувачі ніколи не встановлюються як усі за замовчуванням.",
+      "searchPlaceholder": "Пошук запитань",
+      "categoriesTitle": "Категорії",
+      "categoryAll": "Усі запитання",
+      "categoryGeneral": "Загальне",
+      "questionListTitle": "Запитання",
+      "editorTitle": "Редактор",
+      "fieldQuestion": "Запитання",
+      "fieldAnswer": "Відповідь",
+      "fieldLanguage": "Мова",
+      "previewTitle": "Попередній перегляд",
+      "recipientsPreview": "Хто це побачить",
+      "recipientsEmpty": "Виберіть щонайменше одну аудиторію перед публікацією. Немає типової публічної чи «всі» опції.",
+      "createNew": "Нове запитання",
+      "saveDraft": "Зберегти чернетку",
+      "submitReview": "Надіслати на перевірку",
+      "approve": "Схвалити",
+      "publish": "Опублікувати",
+      "archive": "Архівувати",
+      "emptyList": "Немає запитань за цим фільтром.",
+      "loading": "Підготовка адміністрування FAQ",
+      "errorTitle": "Не вдалося завантажити адміністрування FAQ",
+      "timedOut": "Час очікування адміністрування FAQ минув. Спробуйте ще раз.",
+      "retry": "Повторити",
+      "noDefaultAll": "Вибір аудиторії явний. Неопубліковані чернетки ніколи не потрапляють у пошук Kompis.",
+      "visibilityFaq": "Відображення FAQ",
+      "visibilityKompis": "Пошук Kompis"
     }
   },
   "knowledgeEvolutionCenter": {

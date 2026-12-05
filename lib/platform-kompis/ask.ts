@@ -20,6 +20,7 @@ import type { KompisKnowledgeVideoRecommendation } from "@/lib/platform-kompis-k
 import type { KompisKnowledgeVideo } from "@/lib/platform-kompis-knowledge-video/types";
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "./persistence";
 import type { PlatformKompisScope } from "./scope";
+import { sanitizeKompisAnswerText, sanitizeKompisSourceLabel } from "./answer-sanitize";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -202,16 +203,19 @@ export async function askPlatformKompis(
     ].filter((part): part is string => Boolean(part && part.trim()));
 
     const unknown = input.t("platform.platformKompis.assistant.unknown");
-    const answer = mergeFaqWithCoreAnswer(faqEvidence, parts, unknown);
+    const sourceFallback = input.t("platform.platformKompis.assistant.sources");
+    const answer = sanitizeKompisAnswerText(
+      mergeFaqWithCoreAnswer(faqEvidence, parts, unknown),
+    );
 
     const faqSources = faqEvidence.map((item) => ({
       id: item.id,
-      label: item.title,
+      label: sanitizeKompisSourceLabel(item.title, sourceFallback),
       kind: "faq",
     }));
     const coreSources = (answerBody.sources ?? []).map((source) => ({
       id: source.id,
-      label: source.label,
+      label: sanitizeKompisSourceLabel(source.label, sourceFallback),
       kind: source.kind,
     }));
 
@@ -224,7 +228,7 @@ export async function askPlatformKompis(
 
     return {
       ok: true,
-      answer,
+      answer: answer || unknown,
       sources: [...faqSources, ...coreSources],
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
@@ -235,15 +239,18 @@ export async function askPlatformKompis(
     };
   } catch {
     if (faqEvidence.length > 0) {
+      const sourceFallback = input.t("platform.platformKompis.assistant.sources");
       return {
         ok: true,
-        answer: composeFaqMockAnswer(
-          faqEvidence,
-          input.t("platform.platformKompis.assistant.unknown"),
+        answer: sanitizeKompisAnswerText(
+          composeFaqMockAnswer(
+            faqEvidence,
+            input.t("platform.platformKompis.assistant.unknown"),
+          ),
         ),
         sources: faqEvidence.map((item) => ({
           id: item.id,
-          label: item.title,
+          label: sanitizeKompisSourceLabel(item.title, sourceFallback),
           kind: "faq",
         })),
         pageContext: toSafePageContextPayload(pageContext),

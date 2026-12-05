@@ -5335,6 +5335,46 @@
   "knowledge": {
     "nav": {
       "evolutionCenter": "Evolution Center"
+    },
+    "centerNav": {
+      "aria": "Videncenter-sektioner",
+      "overview": "Overblik",
+      "faq": "FAQ",
+      "articles": "Artikler",
+      "videos": "Videoer",
+      "evolution": "Evolution",
+      "classification": "Klassificering",
+      "history": "Historik"
+    },
+    "faqAdmin": {
+      "title": "FAQ-administration",
+      "subtitle": "Administrer godkendte spørgsmål og svar for Kompis-målgrupper. Modtagere sættes aldrig til alle som standard.",
+      "searchPlaceholder": "Søg i spørgsmål",
+      "categoriesTitle": "Kategorier",
+      "categoryAll": "Alle spørgsmål",
+      "categoryGeneral": "Generelt",
+      "questionListTitle": "Spørgsmål",
+      "editorTitle": "Editor",
+      "fieldQuestion": "Spørgsmål",
+      "fieldAnswer": "Svar",
+      "fieldLanguage": "Sprog",
+      "previewTitle": "Forhåndsvisning",
+      "recipientsPreview": "Hvem ser dette",
+      "recipientsEmpty": "Vælg mindst én målgruppe før publicering. Der er ingen standard offentlig eller alle-målgruppe.",
+      "createNew": "Nyt spørgsmål",
+      "saveDraft": "Gem kladde",
+      "submitReview": "Send til gennemgang",
+      "approve": "Godkend",
+      "publish": "Publicer",
+      "archive": "Arkiver",
+      "emptyList": "Ingen spørgsmål matcher dette filter endnu.",
+      "loading": "Forbereder FAQ-administration",
+      "errorTitle": "FAQ-administration kunne ikke indlæses",
+      "timedOut": "FAQ-administration fik timeout. Prøv igen.",
+      "retry": "Prøv igen",
+      "noDefaultAll": "Målgruppevalg er eksplicit. Upublicerede kladder går aldrig ind i Kompis-retrieval.",
+      "visibilityFaq": "FAQ-visning",
+      "visibilityKompis": "Kompis-retrieval"
     }
   },
   "knowledgeEvolutionCenter": {

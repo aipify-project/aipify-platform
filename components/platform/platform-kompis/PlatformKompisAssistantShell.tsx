@@ -4,7 +4,6 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { AipifyCompanionLauncherIcon } from "@/components/branding/AipifyCompanionLauncherIcon";
-import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { AipifyOverlayClasses } from "@/lib/design/overlay-layer";
 import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
@@ -17,7 +16,6 @@ import {
   type PlatformKompisChatMessage,
   type PlatformKompisChatVideoRecommendation,
 } from "@/lib/platform-kompis/chat-session";
-import { KompisKnowledgeVideoReadList } from "@/components/platform/platform-kompis-knowledge-video/KompisKnowledgeVideoReadList";
 
 function resolveKompisPageLabel(
   pageId: string,
@@ -142,6 +140,7 @@ export function PlatformKompisAssistantShell({
   const [hydrated, setHydrated] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const titleId = useId();
+  const ASK_TIMEOUT_MS = 25_000;
   const pageContext = resolvePlatformKompisPageContext(pathname);
   const MessageCircle = AIPIFY_ICONS["comm.messages"].component;
   const XIcon = AIPIFY_ICONS["action.close"].component;
@@ -196,6 +195,7 @@ export function PlatformKompisAssistantShell({
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), ASK_TIMEOUT_MS);
 
     try {
       const response = await fetch("/api/platform-kompis/ask", {
@@ -239,7 +239,10 @@ export function PlatformKompisAssistantShell({
         setError(labels.errorTitle);
       }
     } finally {
-      setSending(false);
+      window.clearTimeout(timeoutId);
+      if (abortRef.current === controller) {
+        setSending(false);
+      }
     }
   }, [input, sending, pathname, workspace, locale, labels]);
 
@@ -328,27 +331,27 @@ export function PlatformKompisAssistantShell({
                   </div>
                 ))}
                 {sending ? (
-                  <div className="flex items-center gap-2 text-sm text-slate-500">
-                    <AipifyLoader />
+                  <div
+                    className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-slate-500"
+                    aria-live="polite"
+                  >
+                    <span
+                      className="inline-flex size-4 animate-pulse rounded-full bg-violet-500"
+                      aria-hidden
+                    />
                     <span className="sr-only">{labels.loading}</span>
                   </div>
                 ) : null}
-                {error ? <p className="text-sm text-red-600">{error}</p> : null}
-                {workspace !== "merchant_sales_partner" && workspace !== "public" ? (
-                  <div className="mt-4 border-t border-slate-100 pt-4">
-                    <KompisKnowledgeVideoReadList
-                      workspace={workspace}
-                      locale={locale}
-                      labels={{
-                        title: labels.relatedVideos,
-                        empty: labels.videosEmpty,
-                        open: labels.openVideo,
-                        duration: labels.duration,
-                        durationUnavailable: labels.durationUnavailable,
-                        unavailable: labels.videosUnavailable,
-                        retry: labels.retry,
-                      }}
-                    />
+                {error ? (
+                  <div className="space-y-2">
+                    <p className="text-sm text-red-600">{error}</p>
+                    <button
+                      type="button"
+                      className="text-xs font-medium text-violet-700"
+                      onClick={() => setError(null)}
+                    >
+                      {labels.retry}
+                    </button>
                   </div>
                 ) : null}
               </div>

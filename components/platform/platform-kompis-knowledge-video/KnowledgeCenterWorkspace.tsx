@@ -4,47 +4,74 @@ import { useState } from "react";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import { KnowledgeEvolutionCenterPanel } from "@/components/platform/platform-knowledge-evolution";
+import { PlatformKnowledgeFaqAdminPanel } from "@/components/platform/platform-kompis/PlatformKnowledgeFaqAdminPanel";
 import type { KnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
+import type { PlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
 import type { KompisKnowledgeVideoAdminLabels } from "@/lib/platform-kompis-knowledge-video";
 import { AudienceClassificationQueuePanel } from "./AudienceClassificationQueuePanel";
 import { KompisKnowledgeVideoAdminPanel } from "./KompisKnowledgeVideoAdminPanel";
 
-type TabId = "evolution" | "classification" | "videos";
+export type KnowledgeCenterTabId =
+  | "overview"
+  | "faq"
+  | "articles"
+  | "videos"
+  | "evolution"
+  | "classification"
+  | "history";
 
 type KnowledgeCenterWorkspaceProps = {
   evolutionLabels: KnowledgeEvolutionCenterLabels;
   videoLabels: KompisKnowledgeVideoAdminLabels;
+  faqLabels: PlatformKnowledgeFaqAdminLabels;
   audienceLabels: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
   backHref: string;
   locale: string;
+  centerNavLabels: Record<KnowledgeCenterTabId, string>;
+  navAriaLabel: string;
 };
 
 export function KnowledgeCenterWorkspace({
   evolutionLabels,
   videoLabels,
+  faqLabels,
   audienceLabels,
   audiencesGroupLabel,
   audiencesPendingNote,
   backHref,
   locale,
+  centerNavLabels,
+  navAriaLabel,
 }: KnowledgeCenterWorkspaceProps) {
-  const [tab, setTab] = useState<TabId>("evolution");
-  const KnowledgeIcon = AIPIFY_ICONS["nav.knowledge"].component;
-  const SupportIcon = AIPIFY_ICONS["comm.support"].component;
+  const [tab, setTab] = useState<KnowledgeCenterTabId>("overview");
+  const OverviewIcon = AIPIFY_ICONS["nav.dashboard"].component;
+  const FaqIcon = AIPIFY_ICONS["comm.support"].component;
+  const ArticlesIcon = AIPIFY_ICONS["nav.knowledge"].component;
   const MediaIcon = AIPIFY_ICONS["comm.media"].component;
+  const EvolutionIcon = AIPIFY_ICONS["sales.analytics"].component;
+  const ClassificationIcon = AIPIFY_ICONS["action.filter"].component;
+  const HistoryIcon = AIPIFY_ICONS["nav.history"].component;
 
-  const tabs: { id: TabId; label: string; icon: typeof KnowledgeIcon }[] = [
-    { id: "evolution", label: videoLabels.tabEvolution, icon: KnowledgeIcon },
-    { id: "classification", label: videoLabels.tabClassification, icon: SupportIcon },
-    { id: "videos", label: videoLabels.tabVideos, icon: MediaIcon },
+  const tabs: {
+    id: KnowledgeCenterTabId;
+    label: string;
+    icon: typeof OverviewIcon;
+  }[] = [
+    { id: "overview", label: centerNavLabels.overview, icon: OverviewIcon },
+    { id: "faq", label: centerNavLabels.faq, icon: FaqIcon },
+    { id: "articles", label: centerNavLabels.articles, icon: ArticlesIcon },
+    { id: "videos", label: centerNavLabels.videos, icon: MediaIcon },
+    { id: "evolution", label: centerNavLabels.evolution, icon: EvolutionIcon },
+    { id: "classification", label: centerNavLabels.classification, icon: ClassificationIcon },
+    { id: "history", label: centerNavLabels.history, icon: HistoryIcon },
   ];
 
   return (
     <div className={PlatformLayoutClasses.sectionGap}>
-      <nav className="flex flex-wrap gap-2" aria-label={videoLabels.title}>
+      <nav className="flex flex-wrap gap-2" aria-label={navAriaLabel}>
         {tabs.map((entry) => {
           const active = tab === entry.id;
           const Icon = entry.icon;
@@ -60,13 +87,52 @@ export function KnowledgeCenterWorkspace({
               aria-pressed={active}
               onClick={() => setTab(entry.id)}
             >
-              <Icon className="size-4" aria-hidden />
+              <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+                <Icon className="size-3.5" aria-hidden />
+              </span>
               {entry.label}
             </button>
           );
         })}
       </nav>
 
+      {tab === "overview" ? (
+        <KnowledgeEvolutionCenterPanel
+          labels={evolutionLabels}
+          backHref={backHref}
+          audienceLabels={audienceLabels}
+          audiencesGroupLabel={audiencesGroupLabel}
+          audiencesPendingNote={audiencesPendingNote}
+          focus="overview"
+        />
+      ) : null}
+      {tab === "faq" ? (
+        <PlatformKnowledgeFaqAdminPanel
+          labels={faqLabels}
+          evolutionLabels={evolutionLabels}
+          audienceLabels={audienceLabels}
+          audiencesGroupLabel={audiencesGroupLabel}
+          audiencesPendingNote={audiencesPendingNote}
+        />
+      ) : null}
+      {tab === "articles" ? (
+        <KnowledgeEvolutionCenterPanel
+          labels={evolutionLabels}
+          backHref={backHref}
+          audienceLabels={audienceLabels}
+          audiencesGroupLabel={audiencesGroupLabel}
+          audiencesPendingNote={audiencesPendingNote}
+          focus="articles"
+        />
+      ) : null}
+      {tab === "videos" ? (
+        <KompisKnowledgeVideoAdminPanel
+          labels={videoLabels}
+          audienceLabels={audienceLabels}
+          audiencesGroupLabel={audiencesGroupLabel}
+          locale={locale}
+        />
+      ) : null}
       {tab === "evolution" ? (
         <KnowledgeEvolutionCenterPanel
           labels={evolutionLabels}
@@ -74,6 +140,7 @@ export function KnowledgeCenterWorkspace({
           audienceLabels={audienceLabels}
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
+          focus="evolution"
         />
       ) : null}
       {tab === "classification" ? (
@@ -83,12 +150,14 @@ export function KnowledgeCenterWorkspace({
           audiencesGroupLabel={audiencesGroupLabel}
         />
       ) : null}
-      {tab === "videos" ? (
-        <KompisKnowledgeVideoAdminPanel
-          labels={videoLabels}
+      {tab === "history" ? (
+        <KnowledgeEvolutionCenterPanel
+          labels={evolutionLabels}
+          backHref={backHref}
           audienceLabels={audienceLabels}
           audiencesGroupLabel={audiencesGroupLabel}
-          locale={locale}
+          audiencesPendingNote={audiencesPendingNote}
+          focus="history"
         />
       ) : null}
     </div>

@@ -27,12 +27,21 @@ import {
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 
+export type KnowledgeEvolutionFocus =
+  | "overview"
+  | "articles"
+  | "evolution"
+  | "history"
+  | "full";
+
 type KnowledgeEvolutionCenterPanelProps = {
   labels: KnowledgeEvolutionCenterLabels;
   backHref: string;
   audienceLabels?: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel?: string;
   audiencesPendingNote?: string;
+  /** One active Knowledge Center section — avoids the long stacked page. */
+  focus?: KnowledgeEvolutionFocus;
 };
 
 function OverviewCard({
@@ -73,7 +82,12 @@ export function KnowledgeEvolutionCenterPanel({
   audienceLabels,
   audiencesGroupLabel,
   audiencesPendingNote,
+  focus = "full",
 }: KnowledgeEvolutionCenterPanelProps) {
+  const showOverview = focus === "full" || focus === "overview";
+  const showArticles = focus === "full" || focus === "articles";
+  const showEvolution = focus === "full" || focus === "evolution";
+  const showHistory = focus === "full" || focus === "history";
   const [center, setCenter] = useState<KnowledgeEvolutionCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -213,19 +227,25 @@ export function KnowledgeEvolutionCenterPanel({
 
   return (
     <div className={`${PlatformLayoutClasses.sectionGap} w-full`}>
-      <div>
-        <Link href={backHref} className="text-sm font-medium text-violet-700 hover:text-violet-800">
-          ← {labels.back}
-        </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">{labels.title}</h1>
-        <p className={`mt-2 ${PlatformLayoutClasses.pageSubtitle}`}>{labels.subtitle}</p>
-        <p className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 text-sm text-slate-800">
-          {center.principle}
-        </p>
-      </div>
+      {focus === "full" ? (
+        <div>
+          <Link href={backHref} className="text-sm font-medium text-violet-700 hover:text-violet-800">
+            ← {labels.back}
+          </Link>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">{labels.title}</h1>
+          <p className={`mt-2 ${PlatformLayoutClasses.pageSubtitle}`}>{labels.subtitle}</p>
+          <p className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 text-sm text-slate-800">
+            {center.principle}
+          </p>
+        </div>
+      ) : null}
 
+      {showOverview ? (
       <section>
         <h2 className="mb-4 font-semibold text-slate-900">{labels.sections.overview}</h2>
+        <p className="mb-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 text-sm text-slate-800">
+          {center.principle}
+        </p>
         <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <OverviewCard label={labels.overview.knowledgeArticles} value={overview.knowledge_articles} icon={KnowledgeIcon} />
           <OverviewCard label={labels.overview.suggestedImprovements} value={overview.suggested_improvements} icon={InsightIcon} />
@@ -235,7 +255,10 @@ export function KnowledgeEvolutionCenterPanel({
           <OverviewCard label={labels.overview.learningOpportunities} value={overview.learning_opportunities} icon={InsightIcon} />
         </dl>
       </section>
+      ) : null}
 
+      {showArticles ? (
+      <>
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-gray-900">{labels.sections.filters}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -537,7 +560,11 @@ export function KnowledgeEvolutionCenterPanel({
           </div>
         )}
       </section>
+      </>
+      ) : null}
 
+      {showEvolution ? (
+      <>
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-gray-900">{labels.sections.gaps}</h2>
         {center.gaps.length === 0 ? (
@@ -707,7 +734,10 @@ export function KnowledgeEvolutionCenterPanel({
           {labels.analytics.resolutionContribution}: {analytics.resolution_contribution_rate}%
         </p>
       </section>
+      </>
+      ) : null}
 
+      {showHistory ? (
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-gray-900">{labels.sections.audit}</h2>
         {center.audit.length === 0 ? (
@@ -718,13 +748,14 @@ export function KnowledgeEvolutionCenterPanel({
               <li key={entry.id} className="py-3">
                 <p className="text-sm text-gray-900">{entry.summary}</p>
                 <p className="mt-1 text-xs text-gray-500">
-                  {entry.event_type} · {new Date(entry.created_at).toLocaleString()}
+                  {new Date(entry.created_at).toLocaleString()}
                 </p>
               </li>
             ))}
           </ul>
         )}
       </section>
+      ) : null}
     </div>
   );
 }

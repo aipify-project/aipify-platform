@@ -1,0 +1,63 @@
+AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
+Date: 2026-12-05 | Agent 5 | Branch: agent/platform-kompis-knowledge-faq-isolation
+
+COMPLETE=false
+LIVE=pending merge/deploy
+STATUS: Partial functional delivery. Ordinary code ready for PR gates. Protected SQL / Production identity provisioning NOT requested.
+
+WHAT SHIPPED (code)
+1) Assistant continuous load/shake
+   - Root cause: KompisKnowledgeVideoReadList default productRefs/panelRefs = [] created a new array each render → infinite load loop + AipifyLoader pulse.
+   - Fix: stable EMPTY_REFS, abort+timeout, string keys for deps.
+   - Assistant no longer mounts the video list inside the chat transcript (recommendations still attach on ask when authorized).
+   - Ask fetch has 25s abort timeout; compact sending indicator (no full AipifyLoader panel).
+2) Knowledge Center compact subnav
+   - Overview · FAQ · Articles · Videos · Evolution · Classification · History
+   - One active section only (KnowledgeEvolutionCenterPanel focus prop).
+3) FAQ admin shell
+   - PlatformKnowledgeFaqAdminPanel: category sidebar, searchable paginated question list, editor/preview, audience tiles with green selection, explicit recipients preview (no default all), draft/review/publish/archive via existing Knowledge Evolution actions.
+4) Answer sanitization
+   - sanitizeKompisAnswerText / sanitizeKompisSourceLabel strip RPC-like identifiers from ask answers and source labels.
+5) P0 internal identity (read-only)
+   - lib/platform-kompis/internal-aipify-identity.ts
+   - AIP-000003 treated as Website Staging fixture — not Production internal identity.
+   - Missing/partial → requiresOwnerYesForProvisioning=true (no writes).
+
+LOCALES
+en/no/sv/da/pl/uk/es — platform.knowledge.centerNav.* + platform.knowledge.faqAdmin.*
+
+TESTS (local)
+- tsc --noEmit: PASS
+- answer-sanitize.test.ts
+- internal-aipify-identity.test.ts
+- platform-kompis.test.ts
+- retrieval.isolation.test.ts
+
+NOT DONE / BLOCKED
+- FAQ SQL audience scope candidate remains outside ordinary apply until separate YES if Staging schema still incomplete for persistence columns on a given env.
+- Staging negative audience probes against live actors: NOT_RUN in this slice (reuse existing retrieval.isolation tests; live actor probes need authorized Staging sessions).
+- Internal Aipify Group AS license/org/install: read-only contract only — no Production provisioning; YES pack required if owner wants real internal IDs created.
+- Visual QA: VISUAL_QA_BLOCKED (no authenticated Platform session in agent).
+- Video V4 E2E: still HOLD (prior authorized session/origin gap).
+- Global Analytics: NOT_STARTED (queued after this RESULT).
+- Commercial Kompis Web/Bedrift + Website Public Chain: untouched / frozen.
+
+NEXT
+1) Merge ordinary PR when CI green; verify Production aliases once.
+2) If FAQ audience columns missing on env: prepare exact YES (already sealed candidate path exists) — do not apply without owner.
+3) Owner-authorized Staging actor probes for wrong panel/role/tenant.
+4) If internal identity missing in Core: exact YES for non-billable internal org/license/install only — no billing, no customer license changes.
+5) Global Analytics after owner accepts this RESULT.
+
+CHANGED ROUTES / FILES (primary)
+- /platform/knowledge/evolution-center (Knowledge Center workspace)
+- components/platform/platform-kompis-knowledge-video/KnowledgeCenterWorkspace.tsx
+- components/platform/platform-kompis/PlatformKnowledgeFaqAdminPanel.tsx
+- components/platform/platform-kompis/PlatformKompisAssistantShell.tsx
+- components/platform/platform-kompis-knowledge-video/KompisKnowledgeVideoReadList.tsx
+- components/platform/platform-knowledge-evolution/KnowledgeEvolutionCenterPanel.tsx
+- lib/platform-kompis/ask.ts
+- lib/platform-kompis/answer-sanitize.ts
+- lib/platform-kompis/internal-aipify-identity.ts
+- lib/platform-kompis/faq-admin-labels.ts
+- locales/{en,no,sv,da,pl,uk,es}/platform.json

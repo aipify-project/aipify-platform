@@ -1,1 +1,4 @@
-export { KnowledgeEvolutionCenterPanel } from "./KnowledgeEvolutionCenterPanel";
+export {
+  KnowledgeEvolutionCenterPanel,
+  type KnowledgeEvolutionFocus,
+} from "./KnowledgeEvolutionCenterPanel";

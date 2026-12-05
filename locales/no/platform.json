@@ -5612,6 +5612,46 @@
   "knowledge": {
     "nav": {
       "evolutionCenter": "Evolution Center"
+    },
+    "centerNav": {
+      "aria": "Kunnskapssenter-seksjoner",
+      "overview": "Oversikt",
+      "faq": "FAQ",
+      "articles": "Artikler",
+      "videos": "Videoer",
+      "evolution": "Evolusjon",
+      "classification": "Klassifisering",
+      "history": "Historikk"
+    },
+    "faqAdmin": {
+      "title": "FAQ-administrasjon",
+      "subtitle": "Administrer godkjente spørsmål og svar for Kompis-målgrupper. Mottakerne settes aldri til alle som standard.",
+      "searchPlaceholder": "Søk i spørsmål",
+      "categoriesTitle": "Kategorier",
+      "categoryAll": "Alle spørsmål",
+      "categoryGeneral": "Generelt",
+      "questionListTitle": "Spørsmål",
+      "editorTitle": "Redigering",
+      "fieldQuestion": "Spørsmål",
+      "fieldAnswer": "Svar",
+      "fieldLanguage": "Språk",
+      "previewTitle": "Forhåndsvisning",
+      "recipientsPreview": "Hvem ser dette",
+      "recipientsEmpty": "Velg minst én målgruppe før publisering. Det finnes ingen standard offentlig eller alle-målgruppe.",
+      "createNew": "Nytt spørsmål",
+      "saveDraft": "Lagre utkast",
+      "submitReview": "Send til vurdering",
+      "approve": "Godkjenn",
+      "publish": "Publiser",
+      "archive": "Arkiver",
+      "emptyList": "Ingen spørsmål matcher dette filteret ennå.",
+      "loading": "Forbereder FAQ-administrasjon",
+      "errorTitle": "FAQ-administrasjon kunne ikke lastes",
+      "timedOut": "FAQ-administrasjon tidsavbrøt. Prøv igjen.",
+      "retry": "Prøv igjen",
+      "noDefaultAll": "Målgruppevalg er eksplisitt. Upubliserte utkast går aldri inn i Kompis-retrieval.",
+      "visibilityFaq": "FAQ-visning",
+      "visibilityKompis": "Kompis-retrieval"
     }
   },
   "knowledgeEvolutionCenter": {
