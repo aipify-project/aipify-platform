@@ -3,6 +3,8 @@ Date: 2026-12-05
 Task: AIPIFY_CORE_CUSTOMER_IDENTITY_AND_PROFILE_REUSE_COMPLETE_V1
 Feature owner: PLATFORM ADMIN (+ APP reuse readers)
 SQL_APPLY=NO · STRIPE_WRITES=NO · HISTORICAL_INVOICE_MUTATION=NO · FABRICATED_METRICS=NO
+PR: https://github.com/aipify-project/aipify-platform/pull/877
+Commit: 9e0c957ec (on agent1/customer-identity-profile-reuse-20261205)
 
 ================================================================================
 1. ROOT CAUSE (authenticated read / summary vs edit)
