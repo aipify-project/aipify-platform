@@ -1,0 +1,55 @@
+AIPIFY_INTELLIGENCE_STAGING_A2_PREREQ_PLATFORM_AUTOMATIONS_YES_PACK
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT APPLY WITHOUT EXACT YES
+Exact YES token (proposed):
+YES_PLATFORM_INTELLIGENCE_STAGING_A2_PREREQ_PLATFORM_AUTOMATIONS_AUEDUGIH
+
+Environment: Staging ONLY auedugihkduoaikfusqe
+Production FORBIDDEN
+Video E2E HOLD · Commercial Kompis FROZEN · No Stripe/email/paid API/data deletion
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Unblock sealed A2 (20260610310000_intelligence_engine_phase12.sql) which
+requires public.platform_automations. That table is NOT created by the
+approved A1–A5+B1 pack; it comes from an earlier Core migration.
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACT + SHA256
+════════════════════════════════════════════════════════════════════════
+
+supabase/migrations/20260610250000_customer_workspace_automation.sql
+SHA256: a1defbe2e6aecb4b139ede6f1a392fe30a46127c751ae66d368bafd2595e8b85
+
+Approved operator scope under this YES (additive only):
+1. CREATE TABLE IF NOT EXISTS public.platform_automations
+   (exact column/check definitions from the file above)
+2. Do NOT run unrelated alters/triggers from that migration that require
+   missing Staging relations (e.g. activity_logs category alter) unless
+   those objects already exist — prefer tables-only extract of
+   platform_automations create + indexes + RLS revoke matching Core.
+3. Preserve all existing data and permissions (no DROP/TRUNCATE/DELETE)
+
+After apply: resume
+YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
+from A2 (skip A1) → A3 → A4 → A5 → B1 → mandatory postflight
+using sealed runner SHA256 05c66ac693c7eb70f69ecf6770cda75f540a0ae7fbb88901645bc6dceb6a9316
+
+════════════════════════════════════════════════════════════════════════
+RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Nondestructive: leave platform_automations in place if empty.
+No DELETE of rows. No Production touch.
+
+════════════════════════════════════════════════════════════════════════
+RELATION
+════════════════════════════════════════════════════════════════════════
+
+Parent RESULT:
+docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_APPLY_RESULT.text
+
+STOP — not applied.

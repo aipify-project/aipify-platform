@@ -6,25 +6,33 @@ Proposed exact YES token (future):
 YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION
 
 Environment: Production qbcqoixhrvhnuwphefvw — FORBIDDEN until all gates below are green
-Staging auedugihkduoaikfusqe must pass sealed apply + postflight first
-No Stripe / email / paid API / video E2E / data deletion
+No Stripe / email / paid API / video E2E / data deletion / commercial Kompis runtime changes
 
 ════════════════════════════════════════════════════════════════════════
 BLOCKERS (CURRENT)
 ════════════════════════════════════════════════════════════════════════
 
-1. Staging consolidated window NOT APPROVED / NOT APPLIED:
+1. Staging consolidated window incomplete:
    YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
-   Pack: docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK.text
-   Covers foundation A1–A5 (incl. Presence phase13) + policy B1 in one window
-2. Staging postflight must PASS after that YES
-3. Separate exact Production YES with Production-targeted capture + recovery
-   — this pack is the template only; do not treat as apply authority
-Policy SQL SHA256 (unchanged): 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
-Rollback SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+   Pack tip: e028c56c857a07382cbd0fbe401de8af0e035744
+   A1 PASS; A2 BLOCKED — missing public.platform_automations (OUTSIDE A1–A5+B1)
+   RESULT: docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_APPLY_RESULT.text
+
+2. Supplemental Staging YES required BEFORE resume A2–B1:
+   Proposed: YES_PLATFORM_INTELLIGENCE_STAGING_A2_PREREQ_PLATFORM_AUTOMATIONS_AUEDUGIH
+   Source: supabase/migrations/20260610250000_customer_workspace_automation.sql
+   SHA256: a1defbe2e6aecb4b139ede6f1a392fe30a46127c751ae66d368bafd2595e8b85
+   Scope: additive create-if-not-exists for public.platform_automations only
+         (or owner-approved tables-only extract); preserve data/permissions
+
+3. After supplemental YES: resume sealed apply from A2 → A3 → A4 → A5 → B1
+   (do not re-apply A1). Postflight must PASS.
+
+4. Separate exact Production YES with Production capture + recovery —
+   this document is NOT apply authority.
 
 ════════════════════════════════════════════════════════════════════════
-CANDIDATE ARTIFACTS (SAME SEALED SQL — Production apply still NO)
+CANDIDATE ARTIFACTS (POLICY SQL — UNCHANGED; Production apply still NO)
 ════════════════════════════════════════════════════════════════════════
 
 docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
@@ -33,48 +41,43 @@ SHA256: 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
 docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
 SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
 
-Package / code tip (pre-apply ordinary code):
-67e0838a4923f95b4c49f571858dc95f6a0b483f
-Contract: lib/platform/intelligence-policy-contract.ts
-SHA256: bde977bdcfbf5fe9fc69c27086e95d9da1bcf27b69015ed78abb879e07bf1bfc
+Staging recovery:
+docs/platform/sql-candidates/intelligence_staging_foundation_and_policy_v1_RECOVERY.sql
+SHA256: 4374c78f0d37b90662e1cd41ad2353100913d068ff08853ae52ba4119b2c70da
 
-Immutable Staging links (package commit):
-https://github.com/aipify-project/aipify-platform/blob/9878c1d34f2a044d0acddab944c6d63d905748b0/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/9878c1d34f2a044d0acddab944c6d63d905748b0/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+Immutable Staging pack:
+https://github.com/aipify-project/aipify-platform/blob/e028c56c857a07382cbd0fbe401de8af0e035744/docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK.text
 
 ════════════════════════════════════════════════════════════════════════
 PRODUCTION PRE / POST (WHEN UNBLOCKED)
 ════════════════════════════════════════════════════════════════════════
 
 Pre:
-- Confirm project ref qbcqoixhrvhnuwphefvw
-- Capture current upsert/review/helper defs + ACL (same capture query as Staging)
-- Confirm foundation tables already present (read-only probe)
-- Confirm exact recovery path = ROLLBACK.sql (phase12 upsert + phase14 review)
-- Exact owner YES token for Production only
+- Confirm ref qbcqoixhrvhnuwphefvw
+- Capture upsert/review/helper defs + ACL
+- Confirm foundation tables already present on Production
+- Exact Production YES token only
 
 Post:
-- get_intelligence_policy_enforcement_status() as platform admin → enforced flags
-- upsert customer without tenant_id → tenant_id_required_for_scoped_environment
-- upsert enterprise without learning settings → unknown_learning_consent_fail_closed
-- approve_global on rejected → cannot_promote_rejected_or_archived_pattern
-- non-admin review → Not authorized
-- No customer content deletion; intelligence_reviews retained
+- get_intelligence_policy_enforcement_status() as platform admin → enforced
+- Negative probes: tenant_id required, learning consent fail-closed,
+  non-admin deny, rejected promote block
+- No customer content deletion
 
 ════════════════════════════════════════════════════════════════════════
 RECOVERY
 ════════════════════════════════════════════════════════════════════════
 
-docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
-SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
-Re-apply historical function bodies only — no DELETE/TRUNCATE of intelligence_* rows.
+Policy: intelligence_policy_enforcement_core_v1_ROLLBACK.sql (aa61ef31…)
+Foundation: nondestructive — leave tables; restore function bodies from capture
+NO DELETE/TRUNCATE of intelligence_* / customer_learning_* / presence_* rows
 
 ════════════════════════════════════════════════════════════════════════
 EXPLICIT NON-AUTHORITY
 ════════════════════════════════════════════════════════════════════════
 
 This document is NOT an apply YES.
-Production SQL remains NO until a future exact sealed Production YES token is issued
-after Staging foundation sync + sealed Staging apply + postflight PASS.
+Production SQL remains NO until Staging A2–B1 + postflight PASS and a future
+exact sealed Production YES token is issued.
 
 STOP.
