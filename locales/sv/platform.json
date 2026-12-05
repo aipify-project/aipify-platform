@@ -6786,7 +6786,7 @@
       "title": "Intelligence Settings",
       "subtitle": "Learning levels, tenant isolation, and privacy principles.",
       "levels": {
-        "title": "Four learning levels",
+        "title": "Fem inlärningsnivåer",
         "internal": {
           "title": "Level 1 — Internal Learning",
           "description": "Aipify Group AS operational data. Full learning allowed. Highest trust. Never shared externally without approval."
@@ -6802,6 +6802,10 @@
         "global": {
           "title": "Level 4 — Global Intelligence",
           "description": "Approved anonymised patterns that improve every installation across the ecosystem."
+        },
+        "enterprise": {
+          "title": "Nivå 3b — Enterprise-lärande",
+          "description": "Operativa mönster för enterprise-tenant. Samma tenantisolering och samtycke fail-closed som kundlärande. Aldrig delat globalt utan mänsklig granskning."
         }
       },
       "tenantIsolation": {
@@ -6843,7 +6847,26 @@
           "envScope": "Mönster begränsas av miljötyp (intern, pilot, kund, global).",
           "noAutoPromote": "Det finns ingen automatisk promote-till-global-väg från den här inställningssidan."
         },
-        "gapNote": "Samtyckesreglage och lärande per tenant kan inte redigeras här. Saknad runtime-gate kräver separat protected SQL/godkännandepaket — hävdas inte som konfigurerad från den här sidan."
+        "gapNote": "Samtyckesreglage och lärande per tenant kan inte redigeras här. Saknad runtime-gate kräver separat protected SQL/godkännandepaket — hävdas inte som konfigurerad från den här sidan.",
+        "statusTitle": "Auktoritativ tillämpningsstatus",
+        "states": {
+          "enforced_in_core": "Tillämpas i Core",
+          "informational_ui_only": "Endast information",
+          "pending_staging_yes": "Väntar på Staging YES",
+          "denied_by_design": "Nekad by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Inställningsyta",
+          "platform_admin_rpc_gate": "Plattformsadmin RPC-grind",
+          "human_review_audit_row": "Mänsklig granskning (revision)",
+          "environment_type_scope": "Miljötypsomfattning",
+          "auto_promote_to_global": "Automatisk global promotering",
+          "tenant_isolation_on_upsert": "Tenantisolering vid upsert",
+          "customer_learning_consent_on_upsert": "Kundsamtycke vid upsert",
+          "reject_archived_promote_block": "Block för avvisad/arkiverad promotering",
+          "metadata_only_promote_payload": "Endast metadata vid promotering",
+          "enterprise_maps_to_tenant_isolation": "Enterprise tenantisolering"
+        }
       }
     },
     "auditLog": {

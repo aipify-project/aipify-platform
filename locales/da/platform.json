@@ -3297,7 +3297,7 @@
       "title": "Intelligence Settings",
       "subtitle": "Learning levels, tenant isolation, and privacy principles.",
       "levels": {
-        "title": "Four learning levels",
+        "title": "Fem læringsniveauer",
         "internal": {
           "title": "Level 1 — Internal Learning",
           "description": "Aipify Group AS operational data. Full learning allowed. Highest trust. Never shared externally without approval."
@@ -3313,6 +3313,10 @@
         "global": {
           "title": "Level 4 — Global Intelligence",
           "description": "Approved anonymised patterns that improve every installation across the ecosystem."
+        },
+        "enterprise": {
+          "title": "Niveau 3b — Enterprise-læring",
+          "description": "Operationelle mønstre for enterprise-tenant. Samme tenantisolering og samtykke fail-closed som kundelæring. Aldrig delt globalt uden menneskelig gennemgang."
         }
       },
       "tenantIsolation": {
@@ -3354,7 +3358,26 @@
           "envScope": "Mønstre er afgrænset efter miljøtype (intern, pilot, kunde, global).",
           "noAutoPromote": "Der er ingen automatisk promote-til-global-sti fra denne indstillingsside."
         },
-        "gapNote": "Samtykke-kontakter og læringskontakter pr. tenant kan ikke redigeres her. Manglende runtime-gate kræver separat protected SQL/godkendelsespakke — ikke påstået konfigureret fra denne side."
+        "gapNote": "Samtykke-kontakter og læringskontakter pr. tenant kan ikke redigeres her. Manglende runtime-gate kræver separat protected SQL/godkendelsespakke — ikke påstået konfigureret fra denne side.",
+        "statusTitle": "Autoritativ håndhævelsesstatus",
+        "states": {
+          "enforced_in_core": "Håndhævet i Core",
+          "informational_ui_only": "Kun informativt",
+          "pending_staging_yes": "Afventer Staging YES",
+          "denied_by_design": "Afvist by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Indstillingsside",
+          "platform_admin_rpc_gate": "Platformadmin RPC-port",
+          "human_review_audit_row": "Menneskelig gennemgang (revision)",
+          "environment_type_scope": "Miljøtype-scope",
+          "auto_promote_to_global": "Automatisk global promovering",
+          "tenant_isolation_on_upsert": "Tenantisolering ved upsert",
+          "customer_learning_consent_on_upsert": "Kundesamtykke ved upsert",
+          "reject_archived_promote_block": "Blok for afvist/arkiveret promovering",
+          "metadata_only_promote_payload": "Kun metadata ved promovering",
+          "enterprise_maps_to_tenant_isolation": "Enterprise tenantisolering"
+        }
       }
     },
     "auditLog": {

@@ -27,6 +27,10 @@ export default async function IntelligenceSettingsPage() {
             title: t("platform.intelligence.settings.levels.customer.title"),
             description: t("platform.intelligence.settings.levels.customer.description"),
           },
+          enterprise: {
+            title: t("platform.intelligence.settings.levels.enterprise.title"),
+            description: t("platform.intelligence.settings.levels.enterprise.description"),
+          },
           global: {
             title: t("platform.intelligence.settings.levels.global.title"),
             description: t("platform.intelligence.settings.levels.global.description"),
@@ -72,6 +76,49 @@ export default async function IntelligenceSettingsPage() {
             t("platform.intelligence.settings.enforcement.items.noAutoPromote"),
           ],
           gapNote: t("platform.intelligence.settings.enforcement.gapNote"),
+          statusTitle: t("platform.intelligence.settings.enforcement.statusTitle"),
+          states: {
+            enforced_in_core: t("platform.intelligence.settings.enforcement.states.enforced_in_core"),
+            informational_ui_only: t(
+              "platform.intelligence.settings.enforcement.states.informational_ui_only",
+            ),
+            pending_staging_yes: t(
+              "platform.intelligence.settings.enforcement.states.pending_staging_yes",
+            ),
+            denied_by_design: t("platform.intelligence.settings.enforcement.states.denied_by_design"),
+          },
+          gateLabels: {
+            settings_surface: t(
+              "platform.intelligence.settings.enforcement.gateLabels.settings_surface",
+            ),
+            platform_admin_rpc_gate: t(
+              "platform.intelligence.settings.enforcement.gateLabels.platform_admin_rpc_gate",
+            ),
+            human_review_audit_row: t(
+              "platform.intelligence.settings.enforcement.gateLabels.human_review_audit_row",
+            ),
+            environment_type_scope: t(
+              "platform.intelligence.settings.enforcement.gateLabels.environment_type_scope",
+            ),
+            auto_promote_to_global: t(
+              "platform.intelligence.settings.enforcement.gateLabels.auto_promote_to_global",
+            ),
+            tenant_isolation_on_upsert: t(
+              "platform.intelligence.settings.enforcement.gateLabels.tenant_isolation_on_upsert",
+            ),
+            customer_learning_consent_on_upsert: t(
+              "platform.intelligence.settings.enforcement.gateLabels.customer_learning_consent_on_upsert",
+            ),
+            reject_archived_promote_block: t(
+              "platform.intelligence.settings.enforcement.gateLabels.reject_archived_promote_block",
+            ),
+            metadata_only_promote_payload: t(
+              "platform.intelligence.settings.enforcement.gateLabels.metadata_only_promote_payload",
+            ),
+            enterprise_maps_to_tenant_isolation: t(
+              "platform.intelligence.settings.enforcement.gateLabels.enterprise_maps_to_tenant_isolation",
+            ),
+          },
         },
       }}
     />
