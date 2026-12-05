@@ -604,7 +604,12 @@
       "resultsSellerColStatus": "Статус",
       "resultsSellerEmptyVerified": "Немає активності продавців за цей період.",
       "resultsSellerFreshness": "Останнє оновлення {time}",
-      "resultsSellerTotal": "{count} продавців"
+      "resultsSellerTotal": "{count} продавців",
+      "resultsSellerColConfirmed": "Підтверджені продажі",
+      "resultsSellerColEligible": "Придатні продажі",
+      "resultsSellerOrphan": "Немає активного членства",
+      "resultsSellerPageEmpty": "Немає продавців на цій сторінці для вибраних фільтрів.",
+      "resultsSellerProgramTotal": "{count} продавців у програмі"
     },
     "cancel": "Скасувати",
     "productCommission": {

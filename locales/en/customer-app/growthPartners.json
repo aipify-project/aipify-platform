@@ -1127,7 +1127,12 @@
       "resultsSellerColStatus": "Status",
       "resultsSellerEmptyVerified": "No seller activity in this period.",
       "resultsSellerFreshness": "Last updated {time}",
-      "resultsSellerTotal": "{count} sellers"
+      "resultsSellerTotal": "{count} sellers",
+      "resultsSellerColConfirmed": "Confirmed sales",
+      "resultsSellerColEligible": "Eligible sales",
+      "resultsSellerOrphan": "No active membership",
+      "resultsSellerPageEmpty": "No sellers on this page for the selected filters.",
+      "resultsSellerProgramTotal": "{count} sellers in program"
     },
     "cancel": "Cancel",
     "productCommission": {

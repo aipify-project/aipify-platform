@@ -531,6 +531,11 @@ export type SalesPartnerCommercialLabels = {
   resultsSellerEmptyVerified: string;
   resultsSellerFreshness: string;
   resultsSellerTotal: string;
+  resultsSellerColConfirmed: string;
+  resultsSellerColEligible: string;
+  resultsSellerOrphan: string;
+  resultsSellerPageEmpty: string;
+  resultsSellerProgramTotal: string;
   activityPeriodLabel: string;
   activityPeriod7d: string;
   activityPeriod30d: string;
@@ -1175,6 +1180,11 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     resultsSellerEmptyVerified: t(`${NS}.overview.resultsSellerEmptyVerified`),
     resultsSellerFreshness: t(`${NS}.overview.resultsSellerFreshness`),
     resultsSellerTotal: t(`${NS}.overview.resultsSellerTotal`),
+    resultsSellerColConfirmed: t(`${NS}.overview.resultsSellerColConfirmed`),
+    resultsSellerColEligible: t(`${NS}.overview.resultsSellerColEligible`),
+    resultsSellerOrphan: t(`${NS}.overview.resultsSellerOrphan`),
+    resultsSellerPageEmpty: t(`${NS}.overview.resultsSellerPageEmpty`),
+    resultsSellerProgramTotal: t(`${NS}.overview.resultsSellerProgramTotal`),
     activityPeriodLabel: t(`${NS}.overview.activityPeriodLabel`),
     activityPeriod7d: t(`${NS}.overview.activityPeriod7d`),
     activityPeriod30d: t(`${NS}.overview.activityPeriod30d`),

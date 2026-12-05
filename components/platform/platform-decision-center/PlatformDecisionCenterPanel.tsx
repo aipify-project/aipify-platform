@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   buildDecisionFilterQuery,
   confidenceLabel,
@@ -221,19 +222,53 @@ function RecommendationCard({
   );
 }
 
+const DECISION_LOAD_TIMEOUT_MS = 20_000;
+
 export function PlatformDecisionCenterPanel({ labels, backHref }: PlatformDecisionCenterPanelProps) {
   const [center, setCenter] = useState<PlatformDecisionCenter | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<"unauthorized" | "timeout" | "failed" | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [filters, setFilters] = useState<DecisionFilters>({});
   const [draftFilters, setDraftFilters] = useState<DecisionFilters>({});
 
   const load = useCallback(async (activeFilters: DecisionFilters) => {
     setLoading(true);
-    const query = buildDecisionFilterQuery(activeFilters);
-    const res = await fetch(`/api/platform-decision-center/overview${query}`);
-    if (res.ok) setCenter(parsePlatformDecisionCenter(await res.json()));
-    setLoading(false);
+    setLoadError(null);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), DECISION_LOAD_TIMEOUT_MS);
+    try {
+      const query = buildDecisionFilterQuery(activeFilters);
+      const res = await fetch(`/api/platform-decision-center/overview${query}`, {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (res.status === 401) {
+        setCenter(null);
+        setLoadError("unauthorized");
+        return;
+      }
+      if (!res.ok) {
+        setCenter(null);
+        setLoadError("failed");
+        return;
+      }
+      const parsed = parsePlatformDecisionCenter(await res.json());
+      if (!parsed) {
+        setCenter(null);
+        setLoadError("failed");
+        return;
+      }
+      setCenter(parsed);
+    } catch (error) {
+      setCenter(null);
+      setLoadError(
+        error instanceof DOMException && error.name === "AbortError" ? "timeout" : "failed",
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -259,11 +294,33 @@ export function PlatformDecisionCenterPanel({ labels, backHref }: PlatformDecisi
   );
 
   if (loading && !center) {
-    return <p className="p-6 text-sm text-gray-500">{labels.loading}</p>;
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center p-6">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
   }
 
   if (!center) {
-    return <p className="p-6 text-sm text-red-600">{labels.loading}</p>;
+    const message =
+      loadError === "unauthorized"
+        ? labels.errorUnauthorized
+        : loadError === "timeout"
+          ? labels.errorTimeout
+          : labels.errorFailed;
+    return (
+      <div className="space-y-3 p-6">
+        <p className="text-sm text-slate-700">{message}</p>
+        <button
+          type="button"
+          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
+          onClick={() => void load(filters)}
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
   }
 
   const { overview } = center;

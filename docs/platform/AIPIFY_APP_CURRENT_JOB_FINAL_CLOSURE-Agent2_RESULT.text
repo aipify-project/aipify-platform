@@ -1,0 +1,55 @@
+AIPIFY_APP_CURRENT_JOB_FINAL_CLOSURE — Agent 2 RESULT
+Date: 2026-12-05
+Repo: aipify-project/aipify-platform
+Feature owner: CUSTOMER APP
+Assignment: finish AIPIFY_APP_SUBSCRIPTION_SALES_PARTNER_OWNER_QA_V3 only
+
+────────────────────────────────────────
+COORDINATION
+────────────────────────────────────────
+#804 V3 base — already on main (0cd3db165); not re-released.
+#805 / #816 Agent 1 commercial read + YES packs — MERGED on main; contract reused.
+#814 Agent 4 company seller results V3 — MERGED; Production OPERATIONAL handoff read.
+#809 continuation — rebased onto latest main (resolved conflicts with Agent 1 files).
+
+────────────────────────────────────────
+DONE THIS CLOSURE
+────────────────────────────────────────
+1) Merged origin/main into Agent 2 branch; conflicts resolved without duplicating
+   Agent 1 portal/assignment matrix ownership (kept + exported from main).
+2) Subscription presentation continues contract v2 rules (duration ≠ capacity,
+   partial invoice profile honesty, over-capacity notice without lockout).
+   YES_F HOLD respected — no UnoNight/customer capacity data changes.
+3) Sales Partner Results wired to LIVE V3 company seller API:
+   GET /api/app/sales-partner/company-seller-results
+   - confirmedSalesCount vs eligibleSalesCount
+   - page_empty ≠ empty_verified
+   - programTotals for program seller count
+   - sourceFreshnessOccurredAt (event time, not generatedAt)
+   - orphanMembership labeled; displayName never user id/email
+   - currencies not cross-summed
+4) i18n en/no/sv/da/pl/uk/es for new Results labels.
+5) Focused tests PASS (company-seller-results v3 + product-capacity-authority).
+   tsc --noEmit PASS on touched surfaces.
+
+────────────────────────────────────────
+NOT DONE / OWNER
+────────────────────────────────────────
+- Owner visual QA — OWNER action (not claimed).
+- Seller directory currently has no displayName field — names show Unverified
+  until directory enrichment data exists (no fabricated names).
+- Agent 3 messaging — unchanged; unavailable remains unavailable if contract missing.
+- YES_G/E Staging blocked on Agent 1 deps — not claimed enforced.
+- No SQL / Stripe / economic writes in this delivery.
+
+────────────────────────────────────────
+RELEASE
+────────────────────────────────────────
+PR: see push tip / gh pr 809 after merge attempt
+CODE_COMPLETE=true (ordinary APP integration for this assignment)
+LIVE=false until both Production deployments READY after merge
+OPERATIONAL=false for full product claim (depends on LIVE + owner visual)
+OWNER_QA=false
+OVERALL_COMPLETE=false until LIVE + owner visual acceptance
+
+STOP

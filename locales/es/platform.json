@@ -3318,5 +3318,117 @@
     "errorTitle": "No se pudo cargar Knowledge Evolution Center.",
     "timedOut": "La solicitud agotó el tiempo de espera. Inténtelo de nuevo.",
     "retry": "Reintentar"
+  },
+  "intelligence": {
+    "settings": {
+      "title": "Intelligence Settings",
+      "subtitle": "Learning levels, tenant isolation, and privacy principles.",
+      "levels": {
+        "title": "Cinco niveles de aprendizaje",
+        "internal": {
+          "title": "Level 1 — Internal Learning",
+          "description": "Aipify Group AS operational data. Full learning allowed. Highest trust. Never shared externally without approval."
+        },
+        "pilot": {
+          "title": "Level 2 — Pilot Learning",
+          "description": "Unonight production validation. Operational metadata only. Requires admin approval before becoming global."
+        },
+        "customer": {
+          "title": "Level 3 — Customer Learning",
+          "description": "External customer operational patterns. Strict tenant isolation. No conversations, identities, or documents stored."
+        },
+        "global": {
+          "title": "Level 4 — Global Intelligence",
+          "description": "Approved anonymised patterns that improve every installation across the ecosystem."
+        },
+        "enterprise": {
+          "title": "Nivel 3b — Aprendizaje Enterprise",
+          "description": "Patrones operativos del tenant enterprise. El mismo aislamiento de tenant y consentimiento fail-closed que el aprendizaje de cliente. Nunca se comparte globalmente sin revisión humana."
+        }
+      },
+      "tenantIsolation": {
+        "title": "Tenant isolation model",
+        "description": "Internal patterns stay internal. Pilot patterns stay with Unonight. Customer patterns remain customer-specific. Only approved global patterns are shared ecosystem-wide."
+      },
+      "publicTrust": {
+        "title": "How Aipify learns safely",
+        "description": "Aipify learns from operational metadata, not private customer content. Conversations, invoices, identities, uploaded files, and payment details are never used for shared learning. Only approved and anonymised operational patterns may improve the global Aipify system."
+      },
+      "privacy": {
+        "title": "Privacy principles",
+        "neverLearn": "Aipify never learns from",
+        "onlyLearn": "Aipify only learns from",
+        "neverItems": {
+          "conversations": "Conversations",
+          "names": "Names",
+          "emails": "Emails",
+          "invoices": "Invoices",
+          "files": "Uploaded files",
+          "payments": "Payment details",
+          "documents": "Verification documents"
+        },
+        "onlyItems": {
+          "behaviour": "Operational behaviour",
+          "performance": "Performance signals",
+          "automation": "Automation outcomes",
+          "errors": "Error frequencies",
+          "supportCategories": "Support categories",
+          "installationEvents": "Installation events"
+        }
+      },
+      "enforcement": {
+        "title": "Qué aplica Core realmente",
+        "summary": "Esta página explica la política. La aplicación en vivo está en los RPC de Core, no en esta UI de ajustes.",
+        "items": {
+          "adminGate": "Los RPC de Intelligence requieren autorización de administrador de plataforma.",
+          "reviewGate": "La promoción de patrones requiere revisión humana explícita y fila de auditoría.",
+          "envScope": "Los patrones se acotan por tipo de entorno (internal, pilot, customer, global).",
+          "noAutoPromote": "No hay ruta automática promote-to-global desde esta superficie de ajustes."
+        },
+        "gapNote": "Los interruptores de consentimiento y aprendizaje por tenant no se editan aquí. Cualquier gate runtime faltante requiere un paquete SQL/aprobación protegido aparte — no se afirma como configurado desde esta página.",
+        "statusTitle": "Estado de aplicación autoritativo",
+        "states": {
+          "enforced_in_core": "Aplicado en Core",
+          "informational_ui_only": "Solo informativo",
+          "pending_staging_yes": "Pendiente de Staging YES",
+          "denied_by_design": "Denegado by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Superficie de ajustes",
+          "platform_admin_rpc_gate": "Puerta RPC de admin de plataforma",
+          "human_review_audit_row": "Revisión humana (auditoría)",
+          "environment_type_scope": "Alcance por tipo de entorno",
+          "auto_promote_to_global": "Promoción global automática",
+          "tenant_isolation_on_upsert": "Aislamiento de tenant en upsert",
+          "customer_learning_consent_on_upsert": "Consentimiento del cliente en upsert",
+          "reject_archived_promote_block": "Bloqueo de promoción rechazada/archivada",
+          "metadata_only_promote_payload": "Solo metadatos en promoción",
+          "enterprise_maps_to_tenant_isolation": "Aislamiento de tenant enterprise"
+        }
+      }
+    },
+    "selfHealing": {
+      "strategies": {
+        "statusPlanned": "Planificado",
+        "statusActive": "Activo",
+        "statusVerified": "Verificado",
+        "statusUnknown": "Desconocido",
+        "authorization": "Autorización"
+      },
+      "stalePresence": "Hay señal de presencia, pero los intentos de healing son 0: trátela como obsoleta hasta que una ejecución verificada actualice Core."
+    }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Operativo verificado",
+    "historical": "Histórico",
+    "fixture_or_seed": "Fixture o semilla del sistema",
+    "unknown": "Origen no verificado",
+    "recordedAt": "Último registro"
+  },
+  "decisionCenter": {
+    "errorUnauthorized": "Inicie sesión de nuevo para cargar Decision Center.",
+    "errorTimeout": "Decision Center tardó demasiado en responder. Inténtelo de nuevo.",
+    "errorFailed": "No se pudo cargar Decision Center en este momento.",
+    "retry": "Intentar de nuevo"
   }
 }

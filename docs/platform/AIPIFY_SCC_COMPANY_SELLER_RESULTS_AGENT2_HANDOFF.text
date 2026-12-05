@@ -1,51 +1,78 @@
-AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_HANDOFF
-Agent 4 → Agent 2 | 2026-12-05 | closes #802 company seller results dependency
-NO SQL apply under this handoff · NO dashboard redesign by Agent 4
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_OPERATIONAL_HANDOFF
+Agent 4 → Agent 2 | 2026-12-05 | OPERATIONAL
+Core reader LIVE on Staging + Production. Agent 4 does not redesign UI.
 
 ────────────────────────────────────────
-USE THIS — NOT PERSONAL OVERVIEW
+STATUS
 ────────────────────────────────────────
-definition=merchant_company_seller_results_v1
+definition=merchant_company_seller_results_v3
 rpc=list_sales_partner_merchant_company_seller_results
-DO NOT use list_sales_partner_merchant_seller_overview for company totals
-  (that RPC is auth.uid seller-scoped only)
+SQL_APPLIED_STAGING=true
+SQL_APPLIED_PRODUCTION=true
+OPERATIONAL=true
+API fail-closed lifted when MERCHANT_LEDGER_CORE_READY and RPC present
 
 ────────────────────────────────────────
 APP READ PATH
 ────────────────────────────────────────
 GET /api/app/sales-partner/company-seller-results
   ?periodStart=&periodEnd=&limit=&offset=
-Typed helpers:
+Response.results = camelCase CompanySellerResultsContract
+  via mapCompanySellerResultsFromRpc
+handoff=agent4_company_seller_results_v3
+Typed contract:
   lib/sales-partner-commercial-product/company-seller-results-contract.ts
-  aggregateCompanySellerResults · companySellerResultsUnavailable
-Numeric display (existing):
-  ledger-numeric-display.ts — 0 / 0,00+currency / Unverified · no dashes
+Numeric display: ledger-numeric-display — 0 / 0,00+currency / Unverified · no dashes
 
 ────────────────────────────────────────
-SEMANTICS
+SEMANTICS (must honor in UI)
 ────────────────────────────────────────
-Auth: tenant owner/admin write actor · tenant_commercial only
-verified sales = payable order_paid / subscription_invoice_paid in period
-pending = earning registered|pending_qualification|awaiting_qualification
-earned = status earned
-eligible = earned and not reserved/paid_locked
-settled = settlement paid|confirmed
-refunds/chargebacks = blocking event kinds (existing settlement eligibility)
+confirmedOrdersCount / confirmedInvoicesCount / confirmedSalesCount
+  = historical unique sales in period (provider::provider_order_id)
+  Refund/chargeback does NOT erase these counts
+eligibleOrdersCount / eligibleInvoicesCount / eligibleSalesCount
+  = currently unblocked (Integrity V2 eligibility)
+verified* = deprecated aliases of confirmed* (migration aid only)
+periodBound=half_open_start_inclusive_end_exclusive  ([start, end))
+availability (program-wide): populated | empty_verified | unavailable
+pageState (page only): has_rows | page_empty
+  → never treat page_empty as empty_verified
+programTotals: all sellers including orphans — NOT the current page
+sourceOccurredAt / sourceFreshnessOccurredAt = event/settlement occurred_at
+  (not ingest/update; not generatedAt)
+displayName always null from Core — Agent 2 enriches from authorized seller directory
+  Never show email or raw user id as the customer-facing name
+orphanMembership=true when ledger activity lacks current membership row
+moneyTransfer=false always
 Currencies never summed across codes
-availability: populated | empty_verified | unavailable
-displayName may be null — enrich from membership directory if needed
+DO NOT use personal list_sales_partner_merchant_seller_overview for company totals
 
 ────────────────────────────────────────
-SQL STATUS
+DESIGN (Agent 2 owns UI)
 ────────────────────────────────────────
-Candidate sealed — apply requires separate YES PACK:
-  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1_YES_PACK.text
-Until applied: treat rpc_pending / unavailable honestly — no demo figures
+APP 1560px · semantic icons · purple icon wells · green active outline
+status icon+text · purple revenue / green commission
+locale labels NO/EN/SV/DA/PL/UK/ES minimum · responsive · auth QA
+true zero vs unknown · two decimal money + actual currency
 
 ────────────────────────────────────────
-AGENT 2 OWNS
+AUTH
 ────────────────────────────────────────
-Results UI presentation · localization of labels · optional name enrichment
-Preserve Global Design Standard / 1560px when building UI
+Tenant owner/admin only (_sp_branding_assert_write_actor)
+Seller / anon / cross-tenant denied
+program_key=tenant_commercial only
 
-STOP — await Agent 2 UI task / owner SQL YES as needed
+────────────────────────────────────────
+GROWTH PARTNERS
+────────────────────────────────────────
+Remain separate from merchant company seller results. Rates unchanged.
+
+────────────────────────────────────────
+EVIDENCE
+────────────────────────────────────────
+Production RESULT:
+  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_PRODUCTION_APPLIED_RESULT.text
+Staging RESULT:
+  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_EXECUTED_RESULT.text
+
+STOP — Agent 2 UI task may proceed against LIVE Core

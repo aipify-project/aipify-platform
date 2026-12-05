@@ -22,6 +22,7 @@ export {
   readStripeCustomerIdForAipifyCustomer,
   upsertStripePaymentProfileForCustomer,
 } from "./stripe-payment-profile";
+export { resolveStripeCustomerForBillingPortal } from "./resolve-stripe-portal-customer";
 export {
   AGENT2_COMMERCIAL_READ_CONTRACT_ID,
   AGENT2_COMMERCIAL_READ_RULES,
@@ -46,6 +47,10 @@ export {
   pickBestInvoiceAddress,
   readStripeCheckoutCustomerAddress,
 } from "./invoice-address-from-payment-events";
+export {
+  CAPACITY_AUTHORITY_EXECUTABLE,
+  COMMERCIAL_ASSIGNMENT_PATH_MATRIX,
+} from "./assignment-path-matrix";
 export { loadAppCommerceCatalog } from "./load-catalog";
 export {
   buildAppCommerceCatalog,

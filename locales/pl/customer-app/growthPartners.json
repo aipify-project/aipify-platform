@@ -604,7 +604,12 @@
       "resultsSellerColStatus": "Status",
       "resultsSellerEmptyVerified": "Brak aktywności sprzedawców w tym okresie.",
       "resultsSellerFreshness": "Ostatnia aktualizacja {time}",
-      "resultsSellerTotal": "{count} sprzedawców"
+      "resultsSellerTotal": "{count} sprzedawców",
+      "resultsSellerColConfirmed": "Potwierdzona sprzedaż",
+      "resultsSellerColEligible": "Kwalifikująca się sprzedaż",
+      "resultsSellerOrphan": "Brak aktywnego członkostwa",
+      "resultsSellerPageEmpty": "Brak sprzedawców na tej stronie dla wybranych filtrów.",
+      "resultsSellerProgramTotal": "{count} sprzedawców w programie"
     },
     "cancel": "Anuluj",
     "productCommission": {

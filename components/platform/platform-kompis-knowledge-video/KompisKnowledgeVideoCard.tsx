@@ -7,6 +7,9 @@ import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
+  labelKompisKnowledgeVideoLocale,
+  labelKompisKnowledgeVideoPanelRef,
+  labelKompisKnowledgeVideoProductRef,
   labelKompisKnowledgeVideoSource,
   labelKompisKnowledgeVideoStatus,
   listKompisKnowledgeVideoCaptionLocales,
@@ -75,11 +78,13 @@ function RefChipPicker({
   selected,
   onChange,
   label,
+  formatOption,
 }: {
   options: string[];
   selected: string[];
   onChange: (next: string[]) => void;
   label: string;
+  formatOption: (ref: string) => string;
 }) {
   return (
     <fieldset>
@@ -103,7 +108,7 @@ function RefChipPicker({
                 )
               }
             >
-              {ref}
+              {formatOption(ref)}
             </button>
           );
         })}
@@ -201,7 +206,7 @@ export function KompisKnowledgeVideoCard({
   return (
     <article className={`${PlatformLayoutClasses.card} !p-4`}>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="relative h-24 w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:h-20 sm:w-32">
+        <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl bg-slate-100 sm:w-40">
           {video.thumbnailUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- operator thumbnails may be signed URLs
             <img src={video.thumbnailUrl} alt="" className="h-full w-full object-cover" />
@@ -277,7 +282,7 @@ export function KompisKnowledgeVideoCard({
                       )
                     }
                   >
-                    {code}
+                    {labelKompisKnowledgeVideoLocale(code, locale)}
                   </button>
                 );
               })}
@@ -288,12 +293,14 @@ export function KompisKnowledgeVideoCard({
             options={productOptions}
             selected={editProducts}
             onChange={setEditProducts}
+            formatOption={(ref) => labelKompisKnowledgeVideoProductRef(ref, locale)}
           />
           <RefChipPicker
             label={labels.fieldPanelRefs}
             options={panelOptions}
             selected={editPanels}
             onChange={setEditPanels}
+            formatOption={(ref) => labelKompisKnowledgeVideoPanelRef(ref)}
           />
           <button
             type="button"

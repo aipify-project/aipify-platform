@@ -1,0 +1,74 @@
+AIPIFY_AGENT5_V4_SECURITY_GATE_AND_POLICY_CONTINUATION_RESULT
+Date: 2026-12-05
+Agent: 5
+Branch: agent/kompis-video-staging-lifecycle-runner-v2
+OVERALL_COMPLETE=false
+V4 LIVE: HOLD (not authorized)
+
+════════════════════════════════════════════════════════════════════════
+1. RELEASE #807
+════════════════════════════════════════════════════════════════════════
+
+MERGED: b4a7ef31c6be3c27d9461b92df33aff34edc61f9 on origin/main (ancestry verified earlier).
+Vercel Production statuses: PENDING / unverified this session (no gh-auth experiments, no redeploy, no docs push to #807).
+Owner visual QA: NOT_RUN.
+Do not declare COMPLETE.
+
+════════════════════════════════════════════════════════════════════════
+2. V4 CRITICAL GATE / ID FIXES (local only — no Staging write)
+════════════════════════════════════════════════════════════════════════
+
+A. Entry bypass closed
+- scripts/...-v4-entry.ts no longer hardcodes yesToken/executeFlag/sessionsPresent/authorizedReadConfirmed=true
+- assertLiveExecutionGates(readLiveGateEnvFromProcess) on every live entry
+- Direct entry without YES → BLOCKED LIVE_ENTRY_GATE exit 2
+- STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS sealed empty — owner must seal exact verified Staging APP origin
+- Production aliases (app/www/super/apex, git-main, .tech) rejected; credentials/path rejected
+- authorizedReadConfirmed never true from env; runtime confirm via Staging signed_url host after upload-intent
+
+B. Draft ID / archive safety
+- resolveVerifiedRunVideoId requires intent UUID + marker match in create items
+- Rejects unrelated first item; never archives arbitrary list row
+- journal.videoIds only after verification; orphan storage path reported BLOCKED for separate recovery
+- Growth authorized requires exact video ID (same as APP)
+- Merchant + signed-out signed-playback deny assertions added
+- PLAYBACK_BYTES requires sha256 match to fixture (not only >1024)
+- SIGNED_PLAYBACK_TTL_EXPIRY + BROWSER_PLAYBACK = NOT_RUN (no automatic live wait/retry)
+- Post-archive requires successful authorized read + recommendations array shape before absence PASS
+- Cleanup errors isolated as CLEANUP_RECOVERY BLOCKED
+
+Local tests: 46 PASS (guards/execution/transport/live-gates/intelligence-policy)
+runner-v4 dry-run: PASS V4_LOCAL_DRY_RUN_CONTRACTS
+Staging E2E: NOT_RUN
+
+════════════════════════════════════════════════════════════════════════
+3. OWNER BLOCKERS (never paste secrets in chat)
+════════════════════════════════════════════════════════════════════════
+
+1. Seal exact verified Staging APP origin into STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS
+2. Confirm APP deployment ↔ Supabase auedugihkduoaikfusqe via authorized read; set BINDING_EVIDENCE_SOURCE label
+3. Export five distinct existing session tokens into PLATFORM_KOMPIS_VIDEO_SESSION_* env vars
+4. Separate exact V4 YES only after reviewing this security-fixed candidate (prior V4 pack not executed)
+5. Verify both Production READY aliases for b4a7ef31c (owner dashboard)
+
+════════════════════════════════════════════════════════════════════════
+4. INTELLIGENCE POLICY
+════════════════════════════════════════════════════════════════════════
+
+Mapped (existing gap plan retained):
+- Settings UI = informational
+- Learning Engine adaptive_consent_at = customer surface (reuse, do not duplicate)
+- review_intelligence_pattern = human review path to global
+- Provenance UI = honesty only
+
+Shipped TS contract guards (no SQL / no activation):
+- lib/platform/intelligence-policy-contract.ts (+ tests)
+- metadata-only promote deny, global requires admin+review, enterprise/customer tenant isolation
+Core RPC enforcement still NOT COMPLETE — separate YES required for protected SQL/runtime.
+
+════════════════════════════════════════════════════════════════════════
+5. NEXT ACTION
+════════════════════════════════════════════════════════════════════════
+
+Owner: seal Staging origin allowlist + sessions/binding evidence, then issue exact V4 YES for one bounded live run.
+Agent: STOP — no Staging write, no Global Analytics, no new product job.

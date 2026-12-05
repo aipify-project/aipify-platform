@@ -37,6 +37,18 @@ export default async function IntelligenceSelfHealingPage() {
           failureCount: t("platform.intelligence.selfHealing.strategies.failureCount"),
           avgResolution: t("platform.intelligence.selfHealing.strategies.avgResolution"),
           empty: t("platform.intelligence.selfHealing.strategies.empty"),
+          statusPlanned: t("platform.intelligence.selfHealing.strategies.statusPlanned"),
+          statusActive: t("platform.intelligence.selfHealing.strategies.statusActive"),
+          statusVerified: t("platform.intelligence.selfHealing.strategies.statusVerified"),
+          statusUnknown: t("platform.intelligence.selfHealing.strategies.statusUnknown"),
+          authorization: t("platform.intelligence.selfHealing.strategies.authorization"),
+        },
+        stalePresence: t("platform.intelligence.selfHealing.stalePresence"),
+        provenance: {
+          verified_operational: t("platform.intelligenceProvenance.verified_operational"),
+          historical: t("platform.intelligenceProvenance.historical"),
+          fixture_or_seed: t("platform.intelligenceProvenance.fixture_or_seed"),
+          unknown: t("platform.intelligenceProvenance.unknown"),
         },
         recentRuns: {
           title: t("platform.intelligence.selfHealing.recentRuns.title"),

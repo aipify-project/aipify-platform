@@ -8,6 +8,11 @@ import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
   KOMPIS_KNOWLEDGE_VIDEO_MAX_UPLOAD_BYTES,
+  isKompisKnowledgeVideoSyntheticFixture,
+  labelKompisKnowledgeVideoLocale,
+  labelKompisKnowledgeVideoPanelRef,
+  labelKompisKnowledgeVideoProductRef,
+  labelKompisKnowledgeVideoStatus,
   listKompisKnowledgeVideoCaptionLocales,
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
@@ -17,6 +22,7 @@ import {
   type KompisKnowledgeVideoAdminLabels,
   type KompisKnowledgeVideoSource,
 } from "@/lib/platform-kompis-knowledge-video";
+import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { createClient as createBrowserSupabase } from "@/lib/supabase/client";
 import { KompisKnowledgeVideoCard } from "./KompisKnowledgeVideoCard";
 
@@ -54,6 +60,11 @@ export function KompisKnowledgeVideoAdminPanel({
   const [panelRefs, setPanelRefs] = useState<string[]>([]);
   const [locales, setLocales] = useState<string[]>([...LOCALE_OPTIONS]);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [audienceFilter, setAudienceFilter] = useState<string>("all");
+  const MediaIcon = AIPIFY_ICONS["comm.media"].component;
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -219,6 +230,7 @@ export function KompisKnowledgeVideoAdminPanel({
     setLocales([...LOCALE_OPTIONS]);
     setProductRefs([]);
     setPanelRefs([]);
+    setCreateOpen(false);
   }, [
     audiences,
     description,
@@ -261,14 +273,121 @@ export function KompisKnowledgeVideoAdminPanel({
     );
   }
 
+  const libraryItems = items.filter((video) => !isKompisKnowledgeVideoSyntheticFixture(video));
+  const kpiTotal = libraryItems.length;
+  const kpiPublished = libraryItems.filter(
+    (video) => video.status === "published_internal" || video.status === "published_public",
+  ).length;
+  const kpiDraft = libraryItems.filter(
+    (video) => video.status === "draft" || video.status === "preview",
+  ).length;
+  const kpiArchived = libraryItems.filter((video) => video.status === "archived").length;
+  const visibleItems = libraryItems.filter((video) => {
+    if (statusFilter !== "all" && video.status !== statusFilter) return false;
+    if (
+      audienceFilter !== "all" &&
+      !video.audiences.map(String).includes(audienceFilter)
+    ) {
+      return false;
+    }
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      video.title.toLowerCase().includes(q) ||
+      video.description.toLowerCase().includes(q) ||
+      video.productRefs.some((ref) =>
+        labelKompisKnowledgeVideoProductRef(ref, locale).toLowerCase().includes(q),
+      )
+    );
+  });
+
   return (
     <div className={PlatformLayoutClasses.sectionGap}>
-      <header className="space-y-2">
-        <h2 className="text-xl font-semibold text-slate-900">{labels.title}</h2>
-        <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
-        <p className="text-xs text-slate-500">{labels.merchantIsolationNote}</p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-2">
+          <h2 className="text-xl font-semibold text-slate-900">{labels.title}</h2>
+          <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
+          <p className="text-xs text-slate-500">{labels.merchantIsolationNote}</p>
+        </div>
+        <button
+          type="button"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-violet-700 px-3 py-2 text-sm font-medium text-white"
+          onClick={() => setCreateOpen((value) => !value)}
+          aria-expanded={createOpen}
+        >
+          <span className="inline-flex size-7 items-center justify-center rounded-lg bg-white/15">
+            <MediaIcon className="size-3.5" aria-hidden />
+          </span>
+          {labels.createTitle}
+        </button>
       </header>
 
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          { label: labels.title, value: kpiTotal },
+          { label: labels.publishInternal, value: kpiPublished },
+          { label: labels.createTitle, value: kpiDraft },
+          { label: labels.archive, value: kpiArchived },
+        ].map((metric) => (
+          <div key={metric.label} className={`${PlatformLayoutClasses.card} !p-4`}>
+            <div className="flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+                <MediaIcon className="size-4" aria-hidden />
+              </span>
+              <div>
+                <dt className="text-xs font-medium text-slate-500">{metric.label}</dt>
+                <dd className="text-2xl font-semibold text-slate-900">{metric.value}</dd>
+              </div>
+            </div>
+          </div>
+        ))}
+      </dl>
+
+      <div className="flex flex-wrap gap-2">
+        <input
+          className="min-h-10 min-w-[12rem] flex-1 rounded-lg border border-slate-200 px-3 text-sm"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder={labels.fieldTitle}
+          aria-label={labels.fieldTitle}
+        />
+        <select
+          className="min-h-10 rounded-lg border border-slate-200 px-3 text-sm"
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value)}
+          aria-label={labels.status}
+        >
+          <option value="all">{labels.status}</option>
+          {(
+            [
+              "draft",
+              "preview",
+              "published_internal",
+              "published_public",
+              "archived",
+            ] as const
+          ).map((status) => (
+            <option key={status} value={status}>
+              {labelKompisKnowledgeVideoStatus(status, locale)}
+            </option>
+          ))}
+        </select>
+        <select
+          className="min-h-10 rounded-lg border border-slate-200 px-3 text-sm"
+          value={audienceFilter}
+          onChange={(event) => setAudienceFilter(event.target.value)}
+          aria-label={audiencesGroupLabel}
+        >
+          <option value="all">{audiencesGroupLabel}</option>
+          {Object.entries(audienceLabels).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {createOpen ? (
       <section className={PlatformLayoutClasses.card}>
         <h3 className="font-semibold text-slate-900">{labels.createTitle}</h3>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -388,7 +507,7 @@ export function KompisKnowledgeVideoAdminPanel({
                     );
                   }}
                 >
-                  {code}
+                  {labelKompisKnowledgeVideoLocale(code, locale)}
                 </button>
               );
             })}
@@ -416,7 +535,7 @@ export function KompisKnowledgeVideoAdminPanel({
                       )
                     }
                   >
-                    {ref}
+                    {labelKompisKnowledgeVideoProductRef(ref, locale)}
                   </button>
                 );
               })}
@@ -443,7 +562,7 @@ export function KompisKnowledgeVideoAdminPanel({
                       )
                     }
                   >
-                    {ref}
+                    {labelKompisKnowledgeVideoPanelRef(ref)}
                   </button>
                 );
               })}
@@ -474,21 +593,23 @@ export function KompisKnowledgeVideoAdminPanel({
               setProductRefs([]);
               setPanelRefs([]);
               setValidationError(null);
+              setCreateOpen(false);
             }}
           >
             {labels.cancel}
           </button>
         </div>
       </section>
+      ) : null}
 
-      {items.length === 0 ? (
+      {visibleItems.length === 0 ? (
         <PlatformEmptyState
           title={labels.emptyTitle}
           message={`${labels.emptyBody} ${labels.emptyCta}`}
         />
       ) : (
         <div className="space-y-3">
-          {items.map((video) => (
+          {visibleItems.map((video) => (
             <KompisKnowledgeVideoCard
               key={video.id}
               video={video}

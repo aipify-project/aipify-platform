@@ -31,6 +31,13 @@ export default async function IntelligenceGlobalPatternsPage() {
         failurePrevention: t("platform.intelligence.globalPatterns.failurePrevention"),
         onboardingImprovement: t("platform.intelligence.globalPatterns.onboardingImprovement"),
         privacyNote: t("platform.intelligence.privacyNote"),
+        none: t("platform.intelligence.presence.no"),
+        provenance: {
+          verified_operational: t("platform.intelligenceProvenance.verified_operational"),
+          historical: t("platform.intelligenceProvenance.historical"),
+          fixture_or_seed: t("platform.intelligenceProvenance.fixture_or_seed"),
+          unknown: t("platform.intelligenceProvenance.unknown"),
+        },
       }}
     />
   );

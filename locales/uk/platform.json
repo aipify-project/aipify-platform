@@ -4201,7 +4201,11 @@
       "note": "Додати примітку",
       "roadmapLink": "Посилання на дорожню карту",
       "taskTitle": "Назва завдання"
-    }
+    },
+    "errorUnauthorized": "Увійдіть знову, щоб завантажити Decision Center.",
+    "errorTimeout": "Decision Center відповідає надто довго. Спробуйте ще раз.",
+    "errorFailed": "Не вдалося завантажити Decision Center.",
+    "retry": "Спробувати знову"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Коефіцієнт успішності",
         "failureCount": "Кількість невдач",
         "avgResolution": "Середнє час вирішення",
-        "empty": "Немає налаштованих стратегій лікування."
+        "empty": "Немає налаштованих стратегій лікування.",
+        "statusPlanned": "Заплановано",
+        "statusActive": "Активно",
+        "statusVerified": "Перевірено",
+        "statusUnknown": "Невідомо",
+        "authorization": "Авторизація"
       },
       "recentRuns": {
         "title": "Нещодавні загоєння",
@@ -6770,13 +6779,14 @@
         "medium": "Середній ризик",
         "high": "Високий ризик",
         "critical": "Критичний ризик"
-      }
+      },
+      "stalePresence": "Сигнал presence є, але спроби healing дорівнюють 0 — вважайте застарілим, доки перевірений запуск не оновить Core."
     },
     "settings": {
       "title": "Налаштування інтелекту",
       "subtitle": "Рівні навчання, ізоляція орендарів і принципи конфіденційності.",
       "levels": {
-        "title": "Чотири рівня навчання",
+        "title": "П’ять рівнів навчання",
         "internal": {
           "title": "Рівень 1 — Внутрішнє навчання",
           "description": "Операційні дані Aipify Group AS. Допускається повне навчання. Найвища довіра. Ніколи не ділився ззовні без схвалення."
@@ -6792,6 +6802,10 @@
         "global": {
           "title": "Рівень 4 — Глобальний інтелект",
           "description": "Схвалені анонімні шаблони, які покращують кожне встановлення в екосистемі."
+        },
+        "enterprise": {
+          "title": "Рівень 3b — Enterprise-навчання",
+          "description": "Операційні патерни enterprise-тенанта. Та сама ізоляція тенанта та fail-closed згода, як у клієнтському навчанні. Ніколи не поширюється глобально без людського огляду."
         }
       },
       "tenantIsolation": {
@@ -6822,6 +6836,36 @@
           "errors": "Частоти помилок",
           "supportCategories": "Категорії підтримки",
           "installationEvents": "Інсталяційні події"
+        }
+      },
+      "enforcement": {
+        "title": "Що Core фактично забезпечує",
+        "summary": "Ця сторінка пояснює політику. Живе забезпечення — у Core RPC, не в цій панелі налаштувань.",
+        "items": {
+          "adminGate": "Intelligence RPC вимагають авторизації platform admin.",
+          "reviewGate": "Просування шаблону потребує явного людського огляду та рядка аудиту.",
+          "envScope": "Шаблони обмежені типом середовища (internal, pilot, customer, global).",
+          "noAutoPromote": "Немає автоматичного шляху promote-to-global з цієї сторінки налаштувань."
+        },
+        "gapNote": "Перемикачі згоди та навчання per tenant тут не редагуються. Відсутній runtime gate потребує окремого protected SQL/пакета схвалення — не стверджується як налаштований із цієї сторінки.",
+        "statusTitle": "Авторитетний статус застосування",
+        "states": {
+          "enforced_in_core": "Застосовується в Core",
+          "informational_ui_only": "Лише інформаційно",
+          "pending_staging_yes": "Очікує Staging YES",
+          "denied_by_design": "Заборонено by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Поверхня налаштувань",
+          "platform_admin_rpc_gate": "RPC-шлюз адміна платформи",
+          "human_review_audit_row": "Людський огляд (аудит)",
+          "environment_type_scope": "Обсяг типу середовища",
+          "auto_promote_to_global": "Автопромоція в global",
+          "tenant_isolation_on_upsert": "Ізоляція тенанта при upsert",
+          "customer_learning_consent_on_upsert": "Згода клієнта при upsert",
+          "reject_archived_promote_block": "Блок промоції відхилених/архівованих",
+          "metadata_only_promote_payload": "Лише метадані при промоції",
+          "enterprise_maps_to_tenant_isolation": "Ізоляція enterprise-тенанта"
         }
       }
     },
@@ -9993,5 +10037,12 @@
       "durationUnavailable": "Тривалість не вказана",
       "noDescription": "Опису ще немає"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Перевірена експлуатація",
+    "historical": "Історія",
+    "fixture_or_seed": "Fixture або системний seed",
+    "unknown": "Джерело не перевірено",
+    "recordedAt": "Останній запис"
   }
 }

@@ -4201,7 +4201,11 @@
       "note": "Add note",
       "roadmapLink": "Roadmap link",
       "taskTitle": "Task title"
-    }
+    },
+    "errorUnauthorized": "Sign in again to load Decision Center.",
+    "errorTimeout": "Decision Center took too long to respond. Try again.",
+    "errorFailed": "Decision Center could not be loaded right now.",
+    "retry": "Try again"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planned",
+        "statusActive": "Active",
+        "statusVerified": "Verified",
+        "statusUnknown": "Unknown",
+        "authorization": "Authorization"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -6770,13 +6779,14 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence signal is present but healing attempts are 0 — treat as stale until a verified run updates Core."
     },
     "settings": {
       "title": "Intelligence Settings",
       "subtitle": "Learning levels, tenant isolation, and privacy principles.",
       "levels": {
-        "title": "Four learning levels",
+        "title": "Five learning levels",
         "internal": {
           "title": "Level 1 — Internal Learning",
           "description": "Aipify Group AS operational data. Full learning allowed. Highest trust. Never shared externally without approval."
@@ -6792,6 +6802,10 @@
         "global": {
           "title": "Level 4 — Global Intelligence",
           "description": "Approved anonymised patterns that improve every installation across the ecosystem."
+        },
+        "enterprise": {
+          "title": "Level 3b — Enterprise Learning",
+          "description": "Enterprise tenant operational patterns. Same tenant isolation and consent fail-closed rules as customer learning. Never shared globally without human review."
         }
       },
       "tenantIsolation": {
@@ -6822,6 +6836,36 @@
           "errors": "Error frequencies",
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
+        }
+      },
+      "enforcement": {
+        "title": "What Core actually enforces",
+        "summary": "This page explains policy. Live enforcement lives in Core RPCs — not in this settings UI.",
+        "items": {
+          "adminGate": "Intelligence RPCs require platform admin authorization.",
+          "reviewGate": "Pattern promotion requires an explicit human review action and audit row.",
+          "envScope": "Patterns are scoped by environment type (internal, pilot, customer, global).",
+          "noAutoPromote": "There is no automatic promote-to-global path from this settings surface."
+        },
+        "gapNote": "Consent toggles and per-tenant learning switches are not editable here. Any missing runtime gate needs a separate protected SQL/approval pack — not claimed as configured from this page.",
+        "statusTitle": "Authoritative enforcement status",
+        "states": {
+          "enforced_in_core": "Enforced in Core",
+          "informational_ui_only": "Informational only",
+          "pending_staging_yes": "Pending Staging YES",
+          "denied_by_design": "Denied by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Settings surface",
+          "platform_admin_rpc_gate": "Platform admin RPC gate",
+          "human_review_audit_row": "Human review audit row",
+          "environment_type_scope": "Environment type scope",
+          "auto_promote_to_global": "Auto-promote to global",
+          "tenant_isolation_on_upsert": "Tenant isolation on upsert",
+          "customer_learning_consent_on_upsert": "Customer learning consent on upsert",
+          "reject_archived_promote_block": "Rejected/archived promote block",
+          "metadata_only_promote_payload": "Metadata-only promote payload",
+          "enterprise_maps_to_tenant_isolation": "Enterprise tenant isolation mapping"
         }
       }
     },
@@ -9999,5 +10043,12 @@
       "durationUnavailable": "Duration not set",
       "noDescription": "No description yet"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verified operational",
+    "historical": "Historical",
+    "fixture_or_seed": "Fixture or system seed",
+    "unknown": "Source unverified",
+    "recordedAt": "Last recorded"
   }
 }

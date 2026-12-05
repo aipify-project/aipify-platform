@@ -4201,7 +4201,11 @@
       "note": "Dodaj notatkę",
       "roadmapLink": "Łącze do planu rozwoju",
       "taskTitle": "Tytuł zadania"
-    }
+    },
+    "errorUnauthorized": "Zaloguj się ponownie, aby wczytać Decision Center.",
+    "errorTimeout": "Decision Center odpowiada zbyt długo. Spróbuj ponownie.",
+    "errorFailed": "Nie udało się wczytać Decision Center.",
+    "retry": "Spróbuj ponownie"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Wskaźnik powodzenia",
         "failureCount": "Liczba niepowodzeń",
         "avgResolution": "Śr. czas rozwiązania",
-        "empty": "Nie skonfigurowano strategii naprawy."
+        "empty": "Nie skonfigurowano strategii naprawy.",
+        "statusPlanned": "Zaplanowane",
+        "statusActive": "Aktywne",
+        "statusVerified": "Zweryfikowane",
+        "statusUnknown": "Nieznane",
+        "authorization": "Autoryzacja"
       },
       "recentRuns": {
         "title": "Ostatnie uruchomienia naprawy",
@@ -6770,13 +6779,14 @@
         "medium": "Średnie ryzyko",
         "high": "Wysokie ryzyko",
         "critical": "Krytyczne ryzyko"
-      }
+      },
+      "stalePresence": "Sygnał presence istnieje, ale liczba prób healing wynosi 0 — traktuj jako nieaktualny, dopóki zweryfikowane uruchomienie nie zaktualizuje Core."
     },
     "settings": {
       "title": "Ustawienia inteligencji",
       "subtitle": "Poziomy uczenia, izolacja tenantów i zasady prywatności.",
       "levels": {
-        "title": "Cztery poziomy uczenia",
+        "title": "Pięć poziomów uczenia",
         "internal": {
           "title": "Poziom 1 — uczenie wewnętrzne",
           "description": "Dane operacyjne Aipify Group AS. Dozwolone pełne uczenie. Najwyższy poziom zaufania. Nigdy nie są udostępniane zewnętrznie bez zatwierdzenia."
@@ -6792,6 +6802,10 @@
         "global": {
           "title": "Poziom 4 — inteligencja globalna",
           "description": "Zatwierdzone, zanonimizowane wzorce usprawniające każdą instalację w całym ekosystemie."
+        },
+        "enterprise": {
+          "title": "Poziom 3b — Uczenie Enterprise",
+          "description": "Wzorce operacyjne tenanta enterprise. Ta sama izolacja tenanta i fail-closed zgody jak uczenie klienta. Nigdy nie udostępniane globalnie bez ludzkiej weryfikacji."
         }
       },
       "tenantIsolation": {
@@ -6822,6 +6836,36 @@
           "errors": "Częstotliwości błędów",
           "supportCategories": "Kategorii wsparcia",
           "installationEvents": "Zdarzeń instalacyjnych"
+        }
+      },
+      "enforcement": {
+        "title": "Co Core faktycznie egzekwuje",
+        "summary": "Ta strona wyjaśnia politykę. Egzekwowanie na żywo jest w RPC Core — nie w tym panelu ustawień.",
+        "items": {
+          "adminGate": "RPC Intelligence wymagają autoryzacji administratora platformy.",
+          "reviewGate": "Promocja wzorca wymaga jawnej ludzkiej przeglądu i wiersza audytu.",
+          "envScope": "Wzorce są ograniczone typem środowiska (internal, pilot, customer, global).",
+          "noAutoPromote": "Nie ma automatycznej ścieżki promote-to-global z tej strony ustawień."
+        },
+        "gapNote": "Przełączniki zgody i uczenia per tenant nie są tu edytowalne. Brakujący gate runtime wymaga osobnego protected SQL/paczki zatwierdzenia — nie jest twierdzony jako skonfigurowany z tej strony.",
+        "statusTitle": "Autorytatywny status egzekwowania",
+        "states": {
+          "enforced_in_core": "Egzekwowane w Core",
+          "informational_ui_only": "Tylko informacyjne",
+          "pending_staging_yes": "Oczekuje Staging YES",
+          "denied_by_design": "Odrzucone by design"
+        },
+        "gateLabels": {
+          "settings_surface": "Powierzchnia ustawień",
+          "platform_admin_rpc_gate": "Brama RPC admina platformy",
+          "human_review_audit_row": "Ludzki przegląd (audyt)",
+          "environment_type_scope": "Zakres typu środowiska",
+          "auto_promote_to_global": "Automatyczna promocja globalna",
+          "tenant_isolation_on_upsert": "Izolacja tenanta przy upsert",
+          "customer_learning_consent_on_upsert": "Zgoda klienta przy upsert",
+          "reject_archived_promote_block": "Blok promocji odrzuconych/zarchiwizowanych",
+          "metadata_only_promote_payload": "Tylko metadane przy promocji",
+          "enterprise_maps_to_tenant_isolation": "Mapowanie izolacji enterprise"
         }
       }
     },
@@ -9993,5 +10037,12 @@
       "durationUnavailable": "Czas trwania nieustawiony",
       "noDescription": "Brak opisu"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Zweryfikowana eksploatacja",
+    "historical": "Historia",
+    "fixture_or_seed": "Fixture lub seed systemu",
+    "unknown": "Źródło niezweryfikowane",
+    "recordedAt": "Ostatni zapis"
   }
 }

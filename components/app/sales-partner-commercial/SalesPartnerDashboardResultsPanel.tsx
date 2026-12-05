@@ -17,6 +17,8 @@ import type { DashboardResultsView } from "@/lib/sales-partner-commercial-produc
 import type { Agent2ResultsSummary } from "@/lib/sales-partner-commercial-product/merchant-ledger-contracts";
 import {
   COMPANY_SELLER_RESULTS_DEFINITION,
+  COMPANY_SELLER_RESULTS_DEFINITION_V1_ALIAS,
+  COMPANY_SELLER_RESULTS_DEFINITION_V2_ALIAS,
   type CompanySellerResultRow,
   type CompanySellerResultsContract,
 } from "@/lib/sales-partner-commercial-product/company-seller-results-contract";
@@ -180,11 +182,11 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
           results?: CompanySellerResultsContract;
         } | null;
         const companyBody = companyPayload?.results ?? null;
-        if (
-          companyBody &&
-          companyBody.definition === COMPANY_SELLER_RESULTS_DEFINITION &&
-          companyBody.notPersonalSellerOverview === true
-        ) {
+        const knownDefinition =
+          companyBody?.definition === COMPANY_SELLER_RESULTS_DEFINITION ||
+          companyBody?.definition === COMPANY_SELLER_RESULTS_DEFINITION_V2_ALIAS ||
+          companyBody?.definition === COMPANY_SELLER_RESULTS_DEFINITION_V1_ALIAS;
+        if (companyBody && knownDefinition && companyBody.notPersonalSellerOverview === true) {
           setCompanyResults(companyBody);
         } else {
           setCompanyResults(null);
@@ -232,7 +234,17 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
   const companyUnavailable =
     !companyResults || companyResults.availability === "unavailable" || !companyResults.ok;
   const companyEmptyVerified = companyResults?.availability === "empty_verified";
+  const companyPageEmpty =
+    !companyUnavailable &&
+    !companyEmptyVerified &&
+    companyResults?.pageState === "page_empty";
   const companyRows = companyResults?.rows ?? [];
+  const programSellerCount =
+    companyResults?.programTotals.totalSellers ?? companyResults?.pagination.totalSellers ?? null;
+  const sourceFreshnessIso =
+    companyResults?.programTotals.sourceFreshnessOccurredAt ??
+    companyResults?.programTotals.sourceFreshnessAt ??
+    null;
 
   const structure = (() => {
     if (loading || !view) {
@@ -445,9 +457,9 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
             </div>
             {!companyUnavailable && companyResults ? (
               <p className="text-xs text-[#64748B]">
-                {labels.resultsSellerTotal.replace(
+                {labels.resultsSellerProgramTotal.replace(
                   "{count}",
-                  formatCount(companyResults.pagination.totalSellers, unverified),
+                  formatCount(programSellerCount, unverified),
                 )}
               </p>
             ) : null}
@@ -458,7 +470,8 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
                 <tr className="border-b border-[#E0E3EB] text-xs text-[#64748B]">
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColSeller}</th>
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColStatus}</th>
-                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColSales}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColConfirmed}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColEligible}</th>
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColRevenue}</th>
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColPending}</th>
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColCommission}</th>
@@ -468,14 +481,20 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
               <tbody>
                 {companyUnavailable ? (
                   <tr>
-                    <td colSpan={7} className="px-2 py-4 text-sm text-[#64748B]">
+                    <td colSpan={8} className="px-2 py-4 text-sm text-[#64748B]">
                       {labels.resultsSellerResultsUnavailable}
                     </td>
                   </tr>
-                ) : companyEmptyVerified || companyRows.length === 0 ? (
+                ) : companyEmptyVerified ? (
                   <tr>
-                    <td colSpan={7} className="px-2 py-4 text-sm text-[#64748B]">
+                    <td colSpan={8} className="px-2 py-4 text-sm text-[#64748B]">
                       {labels.resultsSellerEmptyVerified}
+                    </td>
+                  </tr>
+                ) : companyPageEmpty || companyRows.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="px-2 py-4 text-sm text-[#64748B]">
+                      {labels.resultsSellerPageEmpty}
                     </td>
                   </tr>
                 ) : (
@@ -483,19 +502,29 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
                     const pending = primaryFromMap(row.commissionPendingMinorByCurrency);
                     const earnedRow = primaryFromMap(row.commissionEarnedMinorByCurrency);
                     const settled = primaryFromMap(row.commissionSettledMinorByCurrency);
+                    // Core always returns null displayName — never show user id/email as name.
+                    const sellerLabel = row.displayName?.trim() || unverified;
                     return (
                       <tr key={row.sellerMembershipId} className="border-t border-[#E0E3EB]">
                         <td className="px-2 py-2 text-[#172033]">
-                          {row.displayName?.trim() || unverified}
+                          <span className="block">{sellerLabel}</span>
+                          {row.orphanMembership ? (
+                            <span className="mt-0.5 block text-xs text-[#B45309]">
+                              {labels.resultsSellerOrphan}
+                            </span>
+                          ) : null}
                         </td>
                         <td className="px-2 py-2 text-xs text-[#64748B]">
                           {statusLabel(row.activeStatus, labels)}
                         </td>
                         <td className="px-2 py-2 tabular-nums text-[#172033]">
-                          {formatCount(row.verifiedSalesCount, unverified)}
+                          {formatCount(row.confirmedSalesCount, unverified)}
                         </td>
                         <td className="px-2 py-2 tabular-nums text-[#172033]">
-                          {moneyMapParts(row.netRevenueMinorByCurrency, unverified)}
+                          {formatCount(row.eligibleSalesCount, unverified)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {moneyMapParts(row.netEligibleMinorByCurrency, unverified)}
                         </td>
                         <td className="px-2 py-2 tabular-nums text-[#172033]">
                           {formatMinor(pending.amount, pending.currency, unverified)}
@@ -513,11 +542,11 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
               </tbody>
             </table>
           </div>
-          {companyResults?.generatedAt ? (
+          {sourceFreshnessIso ? (
             <p className="mt-2 text-xs text-[#64748B]">
               {labels.resultsSellerFreshness.replace(
                 "{time}",
-                new Date(companyResults.generatedAt).toLocaleString(displayLocale()),
+                new Date(sourceFreshnessIso).toLocaleString(displayLocale()),
               )}
             </p>
           ) : null}

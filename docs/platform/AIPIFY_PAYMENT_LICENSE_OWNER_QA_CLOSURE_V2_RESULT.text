@@ -1,0 +1,74 @@
+# AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_RESULT
+Agent 1 | 2026-12-05 YES_G + YES_E consolidated Staging pack
+Repo: aipify-project/aipify-platform
+Branch: fix/payment-license-yes-g-e-staging-pack-20261205
+HEAD (artifacts): 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1
+
+Prior LIVE accepted: PR #805 · PR #812 (not re-verified this cycle)
+
+Approvals: YES_A REJECTED · YES_F HOLD · YES_E/G NOT APPROVED · no SQL apply
+Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw untouched
+
+OVERALL_COMPLETE=false
+
+========================================================================
+SHA256 (artifact commit 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1)
+========================================================================
+YES_G apply     4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4
+YES_G rollback  948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e
+YES_E seed      f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99
+YES_E assign    864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8
+YES_E verify    fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59
+YES_E cleanup   e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9
+
+
+========================================================================
+DELIVERED THIS CYCLE
+========================================================================
+YES_G permanent Core candidate (complete CREATE OR REPLACE, not stub):
+  supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+  + product_package_key · _resolve_product_package_capacity
+  + 8-arg set_platform_portal_customer_commercial_plan (stops coalesce retain)
+  + domains preserved on replace · lifetime requires package · SP untouched
+
+YES_G rollback:
+  docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
+
+YES_E Staging execution package:
+  seed → assign → verify → cleanup under docs/platform/sql-candidates/staging_yes_e_*
+  assign proves duration≠package (lifetime billing + starter 1/1 capacity)
+
+Consolidated Staging approval pack (tokens + SHA256 placeholders → filled post-commit):
+  docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_E_STAGING_APPROVAL_PACK.text
+
+Ordinary code (safe without SQL):
+  Platform commercial-plan API/UI/parser: productPackageKey
+  lifetime UI defaults capacity package to starter (Kompis)
+
+========================================================================
+TESTS (focused only)
+========================================================================
+PASS lib/platform-portal/commercial-plan.test.ts (updated)
+NOT_RUN Staging SQL apply / YES_E E2E
+NOT_RUN Owner authenticated portal QA
+
+========================================================================
+COMPLETE FLAGS
+========================================================================
+FUNCTIONAL_COMPLETE=partial (ordinary code ready; Core awaiting YES_G Staging)
+CORE_INTEGRATION_COMPLETE=false
+OWNER_REQUIREMENTS_COMPLETE=false
+OVERALL_COMPLETE=false
+
+========================================================================
+SHA256 (artifact commit 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1)
+========================================================================
+YES_G apply     4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4
+YES_G rollback  948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e
+YES_E seed      f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99
+YES_E assign    864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8
+YES_E verify    fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59
+YES_E cleanup   e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9
+
+
+END.

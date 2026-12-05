@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import {
   buildEvolutionFilterQuery,
   HEALTH_BADGES,
@@ -16,6 +18,12 @@ import type { HealthStatus, KnowledgeSource, KnowledgeLocale, WorkflowStatus } f
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "@/lib/platform-kompis/persistence";
+import {
+  labelKompisKnowledgeVideoPanelRef,
+  labelKompisKnowledgeVideoProductRef,
+  listKompisKnowledgeVideoPanelRefs,
+  listKompisKnowledgeVideoProductRefs,
+} from "@/lib/platform-kompis-knowledge-video";
 
 const OVERVIEW_TIMEOUT_MS = 20_000;
 
@@ -27,11 +35,26 @@ type KnowledgeEvolutionCenterPanelProps = {
   audiencesPendingNote?: string;
 };
 
-function OverviewCard({ label, value }: { label: string; value: string | number }) {
+function OverviewCard({
+  label,
+  value,
+  icon: Icon,
+}: {
+  label: string;
+  value: string | number;
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+}) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm">
-      <dt className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</dt>
-      <dd className="mt-2 text-2xl font-semibold text-gray-900">{value}</dd>
+    <div className="rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+      <div className="flex items-center gap-3">
+        <span className="inline-flex size-9 items-center justify-center rounded-xl bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+          <Icon className="size-4" aria-hidden />
+        </span>
+        <div>
+          <dt className="text-xs font-medium text-slate-500">{label}</dt>
+          <dd className="text-2xl font-semibold text-slate-900">{value}</dd>
+        </div>
+      </div>
     </div>
   );
 }
@@ -60,16 +83,13 @@ export function KnowledgeEvolutionCenterPanel({
   const [newTitle, setNewTitle] = useState("");
   const [newSummary, setNewSummary] = useState("");
   const [selectedAudiences, setSelectedAudiences] = useState<PlatformKompisAudience[]>([]);
-  const [productRefsText, setProductRefsText] = useState("");
-  const [panelRefsText, setPanelRefsText] = useState("");
+  const [productRefs, setProductRefs] = useState<string[]>([]);
+  const [panelRefs, setPanelRefs] = useState<string[]>([]);
   const [suggestionQuery, setSuggestionQuery] = useState("");
   const abortRef = useRef<AbortController | null>(null);
-
-  const parseRefList = (value: string): string[] =>
-    value
-      .split(",")
-      .map((part) => part.trim())
-      .filter(Boolean);
+  const KnowledgeIcon = AIPIFY_ICONS["nav.knowledge"].component;
+  const ReviewIcon = AIPIFY_ICONS["comm.support"].component;
+  const InsightIcon = AIPIFY_ICONS["sales.analytics"].component;
 
   const load = useCallback(async (activeFilters: EvolutionFilters) => {
     abortRef.current?.abort();
@@ -153,16 +173,16 @@ export function KnowledgeEvolutionCenterPanel({
       payload.audiences = selectedAudiences;
       payload.visibility_purposes =
         selectedAudiences.length > 0 ? ["kompis_retrieval"] : [];
-      payload.product_refs = parseRefList(productRefsText);
-      payload.panel_refs = parseRefList(panelRefsText);
+      payload.product_refs = productRefs;
+      payload.panel_refs = panelRefs;
     }
     await handleAction(payload);
     setNewTitle("");
     setNewSummary("");
     setSelectedAudiences([]);
-    setProductRefsText("");
-    setPanelRefsText("");
-  }, [handleAction, newSummary, newTitle, panelRefsText, productRefsText, selectedAudiences]);
+    setProductRefs([]);
+    setPanelRefs([]);
+  }, [handleAction, newSummary, newTitle, panelRefs, productRefs, selectedAudiences]);
 
   if (loading && !center) {
     return (
@@ -192,27 +212,27 @@ export function KnowledgeEvolutionCenterPanel({
   const { overview, analytics } = center;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-6">
+    <div className={`${PlatformLayoutClasses.sectionGap} w-full`}>
       <div>
-        <Link href={backHref} className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
+        <Link href={backHref} className="text-sm font-medium text-violet-700 hover:text-violet-800">
           ← {labels.back}
         </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900">{labels.title}</h1>
-        <p className="mt-2 max-w-3xl text-gray-600">{labels.subtitle}</p>
-        <p className="mt-4 rounded-2xl border border-gray-100 bg-gray-50 px-5 py-4 text-sm text-gray-800">
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">{labels.title}</h1>
+        <p className={`mt-2 ${PlatformLayoutClasses.pageSubtitle}`}>{labels.subtitle}</p>
+        <p className="mt-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4 text-sm text-slate-800">
           {center.principle}
         </p>
       </div>
 
       <section>
-        <h2 className="mb-4 font-semibold text-gray-900">{labels.sections.overview}</h2>
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <OverviewCard label={labels.overview.knowledgeArticles} value={overview.knowledge_articles} />
-          <OverviewCard label={labels.overview.suggestedImprovements} value={overview.suggested_improvements} />
-          <OverviewCard label={labels.overview.pendingReviews} value={overview.pending_reviews} />
-          <OverviewCard label={labels.overview.recentlyUpdated} value={overview.recently_updated} />
-          <OverviewCard label={labels.overview.knowledgeGaps} value={overview.knowledge_gaps} />
-          <OverviewCard label={labels.overview.learningOpportunities} value={overview.learning_opportunities} />
+        <h2 className="mb-4 font-semibold text-slate-900">{labels.sections.overview}</h2>
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <OverviewCard label={labels.overview.knowledgeArticles} value={overview.knowledge_articles} icon={KnowledgeIcon} />
+          <OverviewCard label={labels.overview.suggestedImprovements} value={overview.suggested_improvements} icon={InsightIcon} />
+          <OverviewCard label={labels.overview.pendingReviews} value={overview.pending_reviews} icon={ReviewIcon} />
+          <OverviewCard label={labels.overview.recentlyUpdated} value={overview.recently_updated} icon={KnowledgeIcon} />
+          <OverviewCard label={labels.overview.knowledgeGaps} value={overview.knowledge_gaps} icon={ReviewIcon} />
+          <OverviewCard label={labels.overview.learningOpportunities} value={overview.learning_opportunities} icon={InsightIcon} />
         </dl>
       </section>
 
@@ -339,19 +359,65 @@ export function KnowledgeEvolutionCenterPanel({
               <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
             ) : null}
             {PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED ? (
-              <div className="grid gap-3 sm:grid-cols-2">
-                <input
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  placeholder={labels.create.placeholderProductRefs}
-                  value={productRefsText}
-                  onChange={(event) => setProductRefsText(event.target.value)}
-                />
-                <input
-                  className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-                  placeholder={labels.create.placeholderPanelRefs}
-                  value={panelRefsText}
-                  onChange={(event) => setPanelRefsText(event.target.value)}
-                />
+              <div className="space-y-3">
+                <fieldset>
+                  <legend className="text-xs font-medium text-slate-600">
+                    {labels.create.placeholderProductRefs}
+                  </legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {listKompisKnowledgeVideoProductRefs().map((ref) => {
+                      const active = productRefs.includes(ref);
+                      return (
+                        <button
+                          key={ref}
+                          type="button"
+                          className={`inline-flex min-h-9 items-center rounded-lg px-2.5 py-1 text-xs font-medium ring-1 ${
+                            active
+                              ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                              : PlatformLayoutClasses.tabIdle
+                          }`}
+                          aria-pressed={active}
+                          onClick={() =>
+                            setProductRefs((prev) =>
+                              active ? prev.filter((item) => item !== ref) : [...prev, ref],
+                            )
+                          }
+                        >
+                          {labelKompisKnowledgeVideoProductRef(ref, "en")}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend className="text-xs font-medium text-slate-600">
+                    {labels.create.placeholderPanelRefs}
+                  </legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {listKompisKnowledgeVideoPanelRefs().map((ref) => {
+                      const active = panelRefs.includes(ref);
+                      return (
+                        <button
+                          key={ref}
+                          type="button"
+                          className={`inline-flex min-h-9 items-center rounded-lg px-2.5 py-1 text-xs font-medium ring-1 ${
+                            active
+                              ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                              : PlatformLayoutClasses.tabIdle
+                          }`}
+                          aria-pressed={active}
+                          onClick={() =>
+                            setPanelRefs((prev) =>
+                              active ? prev.filter((item) => item !== ref) : [...prev, ref],
+                            )
+                          }
+                        >
+                          {labelKompisKnowledgeVideoPanelRef(ref)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
               </div>
             ) : null}
           </div>

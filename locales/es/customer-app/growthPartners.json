@@ -576,7 +576,12 @@
       "resultsSellerColStatus": "Estado",
       "resultsSellerEmptyVerified": "Sin actividad de vendedores en este periodo.",
       "resultsSellerFreshness": "Última actualización {time}",
-      "resultsSellerTotal": "{count} vendedores"
+      "resultsSellerTotal": "{count} vendedores",
+      "resultsSellerColConfirmed": "Ventas confirmadas",
+      "resultsSellerColEligible": "Ventas elegibles",
+      "resultsSellerOrphan": "Sin membresía activa",
+      "resultsSellerPageEmpty": "No hay vendedores en esta página para los filtros seleccionados.",
+      "resultsSellerProgramTotal": "{count} vendedores en el programa"
     },
     "cancel": "Cancelar",
     "productCommission": {

@@ -1108,7 +1108,12 @@
       "resultsSellerColStatus": "Status",
       "resultsSellerEmptyVerified": "Ingen sælgeraktivitet i perioden.",
       "resultsSellerFreshness": "Sidst opdateret {time}",
-      "resultsSellerTotal": "{count} sælgere"
+      "resultsSellerTotal": "{count} sælgere",
+      "resultsSellerColConfirmed": "Bekræftede salg",
+      "resultsSellerColEligible": "Kvalificerede salg",
+      "resultsSellerOrphan": "Intet aktivt medlemskab",
+      "resultsSellerPageEmpty": "Ingen sælgere på denne side for valgte filtre.",
+      "resultsSellerProgramTotal": "{count} sælgere i programmet"
     },
     "cancel": "Annuller",
     "productCommission": {

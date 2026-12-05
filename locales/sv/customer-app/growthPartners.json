@@ -1108,7 +1108,12 @@
       "resultsSellerColStatus": "Status",
       "resultsSellerEmptyVerified": "Ingen säljaraktivitet under perioden.",
       "resultsSellerFreshness": "Senast uppdaterad {time}",
-      "resultsSellerTotal": "{count} säljare"
+      "resultsSellerTotal": "{count} säljare",
+      "resultsSellerColConfirmed": "Bekräftad försäljning",
+      "resultsSellerColEligible": "Kvalificerad försäljning",
+      "resultsSellerOrphan": "Inget aktivt medlemskap",
+      "resultsSellerPageEmpty": "Inga säljare på den här sidan för valda filter.",
+      "resultsSellerProgramTotal": "{count} säljare i programmet"
     },
     "cancel": "Avbryt",
     "productCommission": {
