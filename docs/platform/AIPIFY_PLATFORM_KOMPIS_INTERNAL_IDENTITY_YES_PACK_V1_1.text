@@ -37,23 +37,28 @@ V1.1 delta only:
 ARTIFACTS + SHA256
 ════════════════════════════════════════════════════════════════════════
 Repo: https://github.com/aipify-project/aipify-platform
-Package tip after push: see PR / branch tip (must contain these exact hashes)
+Package commit: 61a30699391c2aa77f0dd42b035789a6791fa3da
+PR: https://github.com/aipify-project/aipify-platform/pull/835
 
 1) Apply candidate
    Path: docs/platform/sql-candidates/20261205183000_staging_aipify_group_internal_identity_v1_1.sql
    Mirror: supabase/migrations/candidates/ · docs/sql-candidates/
    SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/sql-candidates/20261205183000_staging_aipify_group_internal_identity_v1_1.sql
 
 2) Rollback
    Path: docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1_1.sql
    SHA256: d60ed446dc7a5c78461f32217216f3006bf11923067146a7fb54466c05f580a5
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1_1.sql
 
 3) Verify RO
    Path: docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1_1.sql
    SHA256: 1e3ebf3a9c789eaee2b217537ade9e536260968138fb17bb2849f74e781fd078
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1_1.sql
 
 4) This YES PACK
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1.text
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1.text
 
 ════════════════════════════════════════════════════════════════════════
 POST-APPLY (unchanged from V1 mandate)
