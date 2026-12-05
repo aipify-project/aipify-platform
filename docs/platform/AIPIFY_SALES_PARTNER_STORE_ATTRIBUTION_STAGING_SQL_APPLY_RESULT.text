@@ -1,61 +1,74 @@
-AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — STAGING SQL APPLY RESULT
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — STAGING SQL APPLY RESULT (CONSOLIDATED)
 Date: 2026-12-05 | Agent 4
 Target: auedugihkduoaikfusqe
-Immutable artifact commit (A–D YES): 8311f0eec36aecc9e209479319d21d13e3237e9e
 PRODUCTION_SQL=NO · APP_FLAG_ACTIVATION=NO · ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO
+AUTOMATIC_ROLLBACK=NO · CIC Phase B not replayed
+Accepted LIVE: #825 · #832 · #841
 
 ======================================================================
-STATUS
+OVERALL_SQL_COMPLETE: true
 ======================================================================
-Item A schema: PASS (applied)
-Item B writers (SHA 0e55f015…): FAIL — plpgsql syntax at IS DISTINCT FROM CASE
-Item C collections: NOT_RUN (blocked on B)
-Item D attribution policy: NOT_RUN (blocked on B)
-OVERALL_SQL_COMPLETE: false
+Item A schema: ACCEPT prior PASS (not replayed)
+Item B writers (0e55f015…): superseded by B1 (prior FAIL)
+Item B1 writers: PASS
+Item C collections + link kinds: PASS
+Item D attribution policy config: PASS
 
-Accepted LIVE: #825 · #832 · #841 (no CIC Phase B replay)
+Preservation: sales_links_count 1→1 · conversion_count 0→0
 
 ======================================================================
-ITEM A — PASS
+ITEM B1 — PASS
 ======================================================================
-Ask: YES apply_sp_product_commission_schema_staging_auedugihkduoaikfusqe
-SHA256: 0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
-Preflight: programs=true · sales_links=true · products=false · sales_links_count=1 · conversion_count=0
-Apply: OK
+Ask: YES apply_sp_product_commission_writers_v1_1_staging_auedugihkduoaikfusqe
+SHA256: 8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
+Immutable SQL commit: 36f18eb93d0d3eac891d95467004847b93c684e4
+Preflight: products=true · branding helpers=true · writer RPCs absent · sales_links=1 · conversion=0
+Apply: once OK
 Postflight:
-  scope/products/mappings/rule_versions = true
-  products_count=0 · sales_links_count=1 · conversion_count=0 (preserved)
-  RLS products=true · anon SELECT=false · authenticated SELECT=false
+  list / upsert / publish / archive = present
+  PUBLIC + anon EXECUTE = false on all four
+  authenticated EXECUTE = true on all four
+  upsert scopes owner_tenant_id + program_id
+  hotfix locals (v_incoming_fixed / commission_snapshot_locked) present
+  RLS products = true
+  sales_links_count=1 · conversion_count=0
 
 ======================================================================
-ITEM B — FAIL (stopped)
+ITEM C — PASS
 ======================================================================
-Ask: YES apply_sp_product_commission_writers_staging_auedugihkduoaikfusqe
-SHA256: 0e55f015ff0c61903c6ecd9376ac5df0276def250a4569d96f08399a74082d36
-Preflight: products=true · branding helpers=true · sales_links_count=1
-Apply: HTTP 400
-  ERROR 42601 syntax error at end of input
-  at: IS DISTINCT FROM case when v_mode = 'fixed' ...
-Postflight after fail: list/upsert/publish functions ABSENT (transaction aborted; no writers created)
-sales_links_count=1 preserved · conversion_count=0 preserved
-
-Hotfix prepared (NOT applied — needs exact YES):
-  File: supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
-  SHA256: 8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
-  Change: commission snapshot compare uses locals instead of bare CASE in IS DISTINCT FROM
+Prior YES SHA256: 17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+Preflight: sales_links + products present · collections absent · counts preserved
+Apply: once OK
+Postflight:
+  sales_partner_merchant_seller_collections / _items present · RLS on
+  PUBLIC/anon/authenticated table SELECT = false
+  link_kind + product_id + collection_id columns on sales_links
+  list / upsert_collection / resolve / upsert_sales_link_v2 present
+  list + upsert_collection + link_v2: anon EXECUTE false · authenticated true
+  resolve: anon EXECUTE true (intentional public curated resolve) · published filter + tenant/program scope in body
+  sales_links_count=1 · conversion_count=0
 
 ======================================================================
-PRESERVATION
+ITEM D — PASS
 ======================================================================
-sales_partner_merchant_sales_links count: 1 → 1
-sales_partner_merchant_conversion_events count: 0 → 0
-No automatic rollback executed
+Prior YES SHA256: a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+Preflight: programs present · policy absent · counts preserved
+Apply: once OK
+Postflight:
+  sales_partner_attribution_policy present · RLS on
+  PUBLIC/anon/authenticated table SELECT = false
+  get / upsert RPCs present
+  CHECK (economic_activation = 'not_activated')
+  window_days nullable (configurable / unapproved)
+  get+upsert: anon/PUBLIC EXECUTE false · authenticated true
+  sales_links_count=1 · conversion_count=0
 
 ======================================================================
-NEXT
+FINAL PROBE
 ======================================================================
-1) Owner YES for B1 hotfix (exact SHA above) — then apply B1 → C → D
-2) After B1+C+D postflight PASS: Staging APP writer flag YES pack (activation still separate)
-3) Authorized Staging E2E (draft import, publish gate, curated resolve, attribution not_activated)
+products · collections · policy · four product RPCs = true
+sales_links_count=1 · conversion_count=0
+
+NEXT: Staging APP writer-flag + E2E YES PACK (activation separate; APP_FLAG_ACTIVATION=NO until exact YES)
 
 END OF RESULT.
