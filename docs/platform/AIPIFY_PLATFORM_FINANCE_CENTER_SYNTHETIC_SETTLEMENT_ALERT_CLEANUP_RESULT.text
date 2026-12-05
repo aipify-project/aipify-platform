@@ -2,8 +2,8 @@
 Date: 2026-12-05
 Agent: 1
 Repo: aipify-project/aipify-platform
-Branch: __BRANCH__
-Commit: __COMMIT_SHA__
+Branch: docs/finance-center-synthetic-cleanup-yes-pack-20261205
+Commit: 01e4e99320b3da16e7ffceeed506706e5efc8246
 COMPLETE=false (YES pack sealed; SQL not applied)
 
 ## Gates
