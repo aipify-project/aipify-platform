@@ -1,0 +1,166 @@
+AIPIFY_GLOBAL_CHECKOUT_AND_ACCOUNT_ACTIVATION_MASTER_V1 — RESULT
+Agent 1 · 2026-12-06
+Repo: aipify-project/aipify-platform
+Worktree: .worktrees/global-checkout-account-activation-v1-20261206
+Branch: agent1/global-checkout-account-activation-master-v1-20261206
+Base: origin/main 0f1fc372a (#889)
+Commit: c8416aff24ad25ca65ab544066890ba0895be239 (RESULT meta; contract 5a45c5763)
+PR: https://github.com/aipify-project/aipify-platform/pull/893
+Merge SHA: pending
+Vercel Preview: deploying on both aipify-platform + aipify-platform-iz5z
+Vercel Production READY/alias: pending merge
+
+================================================================================
+VERDICT
+================================================================================
+Central public checkout + account-activation contract is CODE_READY and fail-closed.
+Gates remain closed. No Stripe price changes, no SQL, no economic activation, no
+public design edits. CHECKOUT_OPERATIONAL=false until owner YES opens
+AIPIFY_PUBLIC_CHECKOUT_ENABLED (+ APP commerce YES) and Core publishes purchasable
+offers for each plan. E2E NOT_RUN (no approved live Stripe test payment).
+
+================================================================================
+PRIOR ASSIGNMENT HANDOFF
+================================================================================
+Customer registration / company-address track STOPPED earlier:
+  Staging constraint-fix A + create-registration B PASS
+  Production consolidated YES sealed (awaiting separate owner YES)
+  Finance owner-QA closed (no EUR 299 payable KPI)
+This master starts from updated main in an isolated worktree — prior worktrees untouched.
+
+================================================================================
+1. CONTRACT MAP — REUSE / GAPS / CLOSED GATES
+================================================================================
+REUSE
+- APP authenticated checkout: POST /api/app-commerce/checkout
+  → lib/app-commerce/create-commerce-checkout.ts (offerId only; org allowlist in Production)
+- Catalog: lib/app-commerce/load-catalog.ts + published-catalog.ts
+- Intent model (tenant-bound): lib/commercial-billing-sales/checkout.ts
+  (liveSessionCreationEnabled=false)
+- Stripe webhook: https://app.aipify.ai/api/webhooks/stripe
+  (lib/app-commerce/saas-stripe-webhook.ts) — redirect never activates license
+- Product Center pricing RPC: get_csp_product_variants_bundle
+  (lib/product-catalog/authoritative-pricing.ts)
+- SP capacity: SALES_PARTNER_LEVEL_CAPACITY 10/50/100/250
+- Kompis Web display catalog: lib/website-kompis-plans/catalog.ts (planned; checkoutEnabled=false)
+- LIVE SP Starter binding: sales_partner_commercial_starter_month_nok
+  (SALES_PARTNER_STARTER_LIVE_BINDING)
+
+GAPS
+- No guest Stripe Checkout Session factory wired (checkoutUrl held null even if public gate opens)
+- Kompis Web Standard/Pro: display NOK 599/5 990 and 1 199/11 990 only — not Stripe-live purchasable
+- SP Business/Professional/Enterprise: no LIVE public offer bindings
+- Durable purchaseRef / activation token Core store: contract-only (SQL needs separate YES)
+- Native Stripe→destination delivery still pending (existing saas alignment)
+
+CLOSED GATES (unchanged / not opened)
+- AIPIFY_PUBLIC_CHECKOUT_ENABLED (default closed)
+- AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED (Production closed unless owner YES)
+- AIPIFY_APP_COMMERCE_EMBEDDED_CHECKOUT_ENABLED
+- marketing purchaseCtaAllowed=false
+
+================================================================================
+2. PRODUCT / PRICE / PERIOD MAPPING
+================================================================================
+Kompis Web
+  free      150 answers lifetime   — free registration /start?product=kompis_web&plan=free
+  standard  2500 / month           — display 599 / 5 990 NOK — NOT Stripe-bound
+  pro       10000 / month          — display 1 199 / 11 990 NOK — NOT Stripe-bound
+  Deviation: UI display references ≠ payment authority until Core publishes purchasable prices.
+
+Sales Partner commercial
+  starter       10 sellers  — display 499 NOK ex-VAT — LIVE offerId known (APP path)
+  business      50 sellers  — display 1 499 NOK — not public-purchasable yet
+  professional 100 sellers  — display 2 499 NOK — not public-purchasable yet
+  enterprise   250 sellers  — display 4 999 NOK — not public-purchasable yet
+  Seller capacity is separate from APP users / installs / domains.
+
+================================================================================
+3. AGENT 3 / AGENT 4 CONTRACTS
+================================================================================
+Agent 3 (public sales / Ribbon / CTA) — lib/global-checkout/agent3-handoff.ts
+  POST /api/public-checkout/session
+  GET  /api/public-checkout/activation/status
+  Existing APP: POST /api/app-commerce/checkout
+  Input: productFamily, planKey, interval, locale?, idempotencyKey, emailHint?, cancelPath?
+  Forbidden client fields: amount, stripePriceId, tenant/org, offerId, discount
+  Errors/status → marketing.publicCheckout.* (en/no/sv/da/pl/uk/es)
+  Cancel preserves product/plan/interval; no license on cancel
+  purchaseCtaAllowed=false until owner YES
+  Agent 1 does not change public design
+
+Agent 4 (Shopify) — lib/global-checkout/agent4-shopify-channel.ts
+  Clarify App Store billing before wiring channel
+  Same Core access model; one payment authority per subscription
+  Dual Stripe+Shopify active billing blocked
+  No Shopify / UnoNight / WooCommerce code changes in this job
+
+================================================================================
+4. CUSTOMER JOURNEYS
+================================================================================
+New unpaid buyer (paid plan):
+  Public CTA → POST /api/public-checkout/session → checkout_closed (403) today
+  When gates + Core offers ready: prepare intent → Stripe (future YES) → webhook verify
+  → activation (email control) → APP with product capacity
+  Success URL / session_id alone never activates license
+
+New free buyer:
+  POST session → redirect_free_registration → /start?product&plan=free (no card)
+
+Existing APP customer:
+  Authenticated POST /api/app-commerce/checkout (same catalog); duplicate SP license blocked
+
+Cancelled / failed / delayed:
+  No paid license; cancelHref restores selection; retry via idempotency without double purchase
+
+Recovery:
+  Paid purchase preserved on expired/invalid activation token; org attach requires auth+role
+
+================================================================================
+5. CODE DELIVERED
+================================================================================
+lib/global-checkout/* (gates, package-matrix, prepare, activation, agent3/4, rate-limit, contract)
+app/api/public-checkout/session/route.ts
+app/api/public-checkout/activation/status/route.ts
+locales/{en,no,sv,da,pl,uk,es}/marketing.json → publicCheckout.*
+tests: lib/global-checkout/global-checkout.contract.test.ts (A–I) PASS
+
+================================================================================
+6. TESTS / E2E
+================================================================================
+npx tsx lib/global-checkout/global-checkout.contract.test.ts → 10/10 PASS
+A selection preserve · B free no payment · C client authority rejected · D cancel/retry
+E webhook-only proof · F org attach auth · G capacities · H i18n · I dual billing / gates
+E2E Stripe test payment + webhook + activated account: NOT_RUN
+  Reason: no owner YES for live/test economic payment in this job; gates closed.
+
+================================================================================
+7. PROTECTED YES
+================================================================================
+None opened. No SQL candidates in this deliverable.
+Future YES (not requested here):
+  YES_PUBLIC_CHECKOUT_GATE_ON (AIPIFY_PUBLIC_CHECKOUT_ENABLED=1 + commerce YES)
+  YES_PUBLIC_CHECKOUT_STRIPE_SESSION_FACTORY
+  YES_PUBLIC_CHECKOUT_ACTIVATION_CORE_STORE (SQL)
+  YES_KOMPIS_WEB_STRIPE_PRICE_BINDINGS
+  Per-env Staging then Production; immutable SHA packs required
+
+================================================================================
+8. STATUS FLAGS (SEPARATE)
+================================================================================
+CODE_LIVE:              PR_OPEN #893 @ c8416aff2 (ordinary code; gates closed; merge pending)
+CHECKOUT_OPERATIONAL:   false
+OWNER_E2E:              NOT_RUN
+ECONOMIC_ACTIVATION:    false
+OVERALL_COMPLETE:       false
+
+================================================================================
+9. NEXT OWNER ACTION
+================================================================================
+1. Review/merge PR for this branch (ordinary fail-closed code).
+2. Decide when to publish purchasable Core offers for Kompis Web Standard/Pro and SP non-starter levels.
+3. Separate YES to open public + APP commerce gates and wire guest Stripe session factory.
+4. Separate YES for activation token Core store + owner E2E Stripe test payment.
+Do not open payment gates from this RESULT alone.
+
+STOP.
