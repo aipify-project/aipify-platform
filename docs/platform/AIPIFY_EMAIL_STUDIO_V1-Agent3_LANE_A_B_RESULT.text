@@ -1,0 +1,92 @@
+AIPIFY EMAIL STUDIO V1 — Lane A Production persistence + Lane B Staging RPCs RESULT
+Date: 2026-12-05
+COMPLETE: false (Production RPC apply pending; send/transport/DNS/Language Center closed)
+OPERATIONAL_STATUS: Staging E2E PASS · Production table PASS · #828/#833 LIVE accepted
+
+======================================================================
+1. PREFLIGHT VERIFICATION
+======================================================================
+Persistence candidate SHA256:
+  770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0 MATCH
+Persistence rollback SHA256:
+  fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957 MATCH
+Artifact blob at 3e151728ee0d15a613d8812476c46022342b9f7b MATCH
+Note: squash merges may omit ancestor link; immutable blob SHA verified.
+
+RPC candidate SHA256:
+  f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec MATCH
+RPC rollback SHA256:
+  fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896 MATCH
+Artifact blob at de7608a65755c9d7408d5fa06f539416a15681d9 MATCH
+
+Staging persistence SQL: NOT REPLAYED
+
+======================================================================
+2. LANE A — Production persistence
+======================================================================
+Token: YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION …
+Target: qbcqoixhrvhnuwphefvw
+APPLY: PASS
+POSTFLIGHT: PASS
+  table_ok=true · index_count=3
+  anon_select=false · auth_select=false · service_select=true
+Evidence: scripts/production/email-studio-persistence-v1-production-apply-last.json
+
+======================================================================
+3. LANE B — Staging Core RPCs
+======================================================================
+Token: YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING …
+Target: auedugihkduoaikfusqe
+APPLY: PASS
+POSTFLIGHT: PASS
+  get_ok=true · list_ok=true
+  anon_get=false · auth_get=true · service_get=true
+Evidence: scripts/staging/email-studio-core-rpcs-v1-staging-apply-last.json
+
+======================================================================
+4. STAGING E2E (authorized)
+======================================================================
+Evidence: scripts/staging/email-studio-persistence-staging-e2e-last.json
+PASS save_draft
+PASS edit_save
+PASS optimistic_concurrency
+PASS activate
+PASS history
+PASS tenant_isolation
+PASS program_isolation
+PASS locked_aipify_footer
+PASS sender_template_ownership
+PASS restore
+PASS staging_rpc_fail_closed_without_auth
+PASS staging_list_rpc_callable
+PASS cleanup
+PASS footer_render_contract
+E2E_PASS
+
+======================================================================
+5. ORDINARY CODE CONTINUATION
+======================================================================
+- Prefer Core RPC reads when available; fall back to service-role persistence
+  (lib/email-studio/core-rpc-read.ts + email-studio route GET)
+- Production table now present → APP save/activate can persist in Production via
+  existing service-role path (still no send)
+
+======================================================================
+6. REMAINING YES REQUIREMENTS
+======================================================================
+1) Production Core RPCs (exact pack ready):
+   docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_PRODUCTION_RPC_YES_PACK.text
+   YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+2) Bounded TEST_SEND (exact recipient/env/From/limit) — still closed
+3) TRANSPORT activation — still closed
+4) DNS / provider writes — still closed
+5) Language Center — NOT_STARTED (separate assignment)
+
+Still NO this session:
+  PRODUCTION_RPC_APPLY · ACTUAL_EMAIL_SEND · TEST_SEND · TRANSPORT · DNS
+  PROVIDER_WRITES · PRODUCTION_FIXTURES · LANGUAGE_CENTER
+
+Accepted LIVE: #828 · #833
+
+END OF RESULT.
