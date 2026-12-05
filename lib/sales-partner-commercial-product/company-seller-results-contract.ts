@@ -1,39 +1,60 @@
 /**
- * Company-level seller results — Core read contract for Agent 2 (#802).
- * V2 corrects V1: Integrity V2 eligibility predicates, orders≠invoices,
- * program-wide availability vs page empty, company totals ≠ page slice.
- * Distinct from personal `merchant_seller_overview_v1`.
+ * Company-level seller results — Core read contract for Agent 2.
+ * V3: historical confirmed sales ≠ current net/eligible; adjustments separate;
+ * economic key = provider + provider_order_id; half-open period; Integrity parity.
+ * V1/V2 SQL candidates HOLD — do not apply. Distinct from personal seller overview.
  */
 
 import { MERCHANT_SETTLEMENT_ELIGIBILITY } from "./merchant-ledger-contracts";
 import { MERCHANT_LEDGER_CORE_READY } from "./merchant-ledger-status";
 
-/** Breaking vs V1 aggregates — Agent 2 must consume this definition. */
 export const COMPANY_SELLER_RESULTS_DEFINITION =
-  "merchant_company_seller_results_v2" as const;
+  "merchant_company_seller_results_v3" as const;
 
 export const COMPANY_SELLER_RESULTS_RPC =
   "list_sales_partner_merchant_company_seller_results" as const;
 
-/** Superseded — do not apply. */
+/** HOLD — do not apply. */
 export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE_V1 =
   "supabase/migrations/candidates/20261205013000_sales_partner_merchant_company_seller_results_v1.sql" as const;
-
 export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE_V1_SHA256 =
   "c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac" as const;
 
-export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE =
+/** HOLD — do not apply. */
+export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE_V2 =
   "supabase/migrations/candidates/20261205020000_sales_partner_merchant_company_seller_results_v2.sql" as const;
-
-/** Keep in sync with shasum -a 256 of V2 candidate. */
-export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE_SHA256 =
+export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE_V2_SHA256 =
   "f5293d6767d70a8dd21c6d48029df1477847330feec87e944d3b78400c46822b" as const;
 
+export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE =
+  "supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql" as const;
+
+export const COMPANY_SELLER_RESULTS_SQL_CANDIDATE_SHA256 =
+  "90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad" as const;
+
 export const COMPANY_SELLER_RESULTS_ROLLBACK =
-  "scripts/production/scc-company-seller-results-v2-rollback-nondestructive.sql" as const;
+  "scripts/production/scc-company-seller-results-v3-rollback-nondestructive.sql" as const;
 
 export const COMPANY_SELLER_RESULTS_ROLLBACK_SHA256 =
-  "4d884af2c5cf00350f0a9c29a35dfa011cd4a0e95257b41328901b51da266201" as const;
+  "d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0" as const;
+
+/** Half-open [start, end). Null bound = unbounded. */
+export const COMPANY_SELLER_RESULTS_PERIOD_BOUND =
+  "half_open_start_inclusive_end_exclusive" as const;
+
+/**
+ * Core does not join auth/email for display names.
+ * Agent 2 enriches from authorized seller directory; never show raw user id/email as name.
+ */
+export const COMPANY_SELLER_LABEL_SOURCE =
+  "null_core_agent2_directory_enrichment" as const;
+
+/**
+ * Eligibility helper is VOLATILE (FOR UPDATE) after Integrity hotfix — cannot call from STABLE reader.
+ * Reader inlines identical predicates for semantic parity.
+ */
+export const COMPANY_SELLER_ELIGIBILITY_PARITY =
+  "inline_integrity_v2_hotfix_predicates_stable_reader" as const;
 
 export type CompanySellerResultsAvailability =
   | "populated"
@@ -49,44 +70,66 @@ export type CompanySellerActiveStatus =
   | "inactive"
   | "other";
 
-/** Minor units keyed by ISO 4217 — never sum across currencies. */
 export type MoneyMinorByCurrency = Record<string, number>;
 
 export type CompanySellerResultRow = {
   sellerMembershipId: string;
   sellerUserId: string | null;
+  /** Always null from Core — Agent 2 directory enrichment only. */
   displayName: string | null;
   activeStatus: CompanySellerActiveStatus;
+  /** True when row came from ledger events without current seller membership. */
+  orphanMembership: boolean;
   /**
-   * Distinct provider_order_id with unblocked order_paid in period.
-   * Not equal to invoice count.
+   * Historical confirmed unique orders in period (provider::provider_order_id).
+   * Later refund/chargeback does NOT erase this count.
+   */
+  confirmedOrdersCount: number;
+  confirmedInvoicesCount: number;
+  confirmedSalesCount: number;
+  /** Currently unblocked unique payables (Integrity V2 eligibility). */
+  eligibleOrdersCount: number;
+  eligibleInvoicesCount: number;
+  eligibleSalesCount: number;
+  /**
+   * @deprecated V2 name — equals confirmedOrdersCount in V3.
    */
   verifiedOrdersCount: number;
-  /** Distinct provider_order_id with unblocked subscription_invoice_paid. */
+  /** @deprecated V2 name — equals confirmedInvoicesCount. */
   verifiedInvoicesCount: number;
-  /** verifiedOrdersCount + verifiedInvoicesCount (distinct economic keys per kind). */
+  /** @deprecated V2 name — equals confirmedSalesCount. */
   verifiedSalesCount: number;
   /**
-   * Sum of payable rows' net_eligible_minor when the economic order is not
-   * blocked by a later refund/chargeback/cancel (Integrity V2 eligibility).
-   * Assumes Agent 1 keeps net_eligible_minor current on the payable row for
-   * partial refunds; company results do not invent adjustment math.
+   * Sum of payable net_eligible_minor for currently unblocked rows only.
+   * No invented refund math — Agent 1 row values.
    */
   netEligibleMinorByCurrency: MoneyMinorByCurrency;
   commissionPendingMinorByCurrency: MoneyMinorByCurrency;
   commissionEarnedMinorByCurrency: MoneyMinorByCurrency;
-  /** Mirrors _sp_merchant_conversion_settlement_eligible predicates. */
   commissionEligibleMinorByCurrency: MoneyMinorByCurrency;
   commissionSettledMinorByCurrency: MoneyMinorByCurrency;
+  /** Adjustment events in period (separate from confirmed sales). */
   refundChargebackCount: number;
   refundChargebackMinorByCurrency: MoneyMinorByCurrency;
-  /** Latest conversion/settlement source timestamp for this seller in period. */
+  /**
+   * Max conversion/settlement occurred_at (event time) for this seller in period.
+   * Not ingest/update time; not generatedAt.
+   */
+  sourceOccurredAt: string | null;
+  /** @deprecated alias of sourceOccurredAt */
   sourceUpdatedAt: string | null;
 };
 
 export type CompanySellerProgramTotals = {
   totalSellers: number;
   sellersWithActivity: number;
+  orphanMembershipCount: number;
+  confirmedOrdersCount: number;
+  confirmedInvoicesCount: number;
+  confirmedSalesCount: number;
+  eligibleOrdersCount: number;
+  eligibleInvoicesCount: number;
+  eligibleSalesCount: number;
   verifiedOrdersCount: number;
   verifiedInvoicesCount: number;
   verifiedSalesCount: number;
@@ -97,7 +140,9 @@ export type CompanySellerProgramTotals = {
   commissionSettledMinorByCurrency: MoneyMinorByCurrency;
   refundChargebackCount: number;
   refundChargebackMinorByCurrency: MoneyMinorByCurrency;
-  /** Max sourceUpdatedAt across all sellers in period — not generatedAt. */
+  /** Max sourceOccurredAt across sellers — event/settlement time, not generatedAt. */
+  sourceFreshnessOccurredAt: string | null;
+  /** @deprecated alias */
   sourceFreshnessAt: string | null;
 };
 
@@ -105,22 +150,21 @@ export type CompanySellerResultsContract = {
   definition: typeof COMPANY_SELLER_RESULTS_DEFINITION;
   ok: boolean;
   reason?: string;
-  /** Program-wide: populated | empty_verified | unavailable — never from page alone. */
   availability: CompanySellerResultsAvailability;
-  /** Current page only. */
   pageState: CompanySellerPageState;
   programId: string | null;
   programKey: "tenant_commercial";
+  periodBound: typeof COMPANY_SELLER_RESULTS_PERIOD_BOUND;
   period: { startIso: string | null; endIso: string | null };
   pagination: {
     limit: number;
     offset: number;
     totalSellers: number;
   };
-  /** Program-wide totals — not derived from the current page slice. */
   programTotals: CompanySellerProgramTotals;
   rows: CompanySellerResultRow[];
-  /** Response build time — not a ledger source proof. */
+  sellerLabelSource: typeof COMPANY_SELLER_LABEL_SOURCE;
+  eligibilityParity: typeof COMPANY_SELLER_ELIGIBILITY_PARITY;
   generatedAt: string;
   moneyTransfer: false;
   notPersonalSellerOverview: true;
@@ -129,6 +173,7 @@ export type CompanySellerResultsContract = {
 export type CompanySellerResultsEventInput = {
   id: string;
   seller_membership_id: string | null;
+  provider: string;
   provider_order_id: string;
   event_kind: string;
   currency: string;
@@ -171,6 +216,11 @@ const PENDING_EARNING = new Set([
   "awaiting_qualification",
 ]);
 
+/** Confirmed-sales dedupe key — distinct across providers/connections. */
+export function economicSaleKey(provider: string, providerOrderId: string): string {
+  return `${(provider || "").trim().toLowerCase()}::${(providerOrderId || "").trim()}`;
+}
+
 function addMoney(
   bag: MoneyMinorByCurrency,
   currency: string,
@@ -199,22 +249,33 @@ function mapActiveStatus(raw: string): CompanySellerActiveStatus {
   return "other";
 }
 
-function inPeriod(
+/** Half-open [start, end). */
+export function inCompanySellerPeriod(
   iso: string,
   startIso: string | null,
   endIso: string | null,
 ): boolean {
   if (startIso && iso < startIso) return false;
-  if (endIso && iso > endIso) return false;
+  if (endIso && iso >= endIso) return false;
   return true;
 }
 
-function emptyRow(m: CompanySellerMembershipInput): CompanySellerResultRow {
+function emptyRow(
+  m: CompanySellerMembershipInput,
+  orphan = false,
+): CompanySellerResultRow {
   return {
     sellerMembershipId: m.membershipId,
     sellerUserId: m.sellerUserId,
-    displayName: m.displayName,
+    displayName: null,
     activeStatus: mapActiveStatus(m.status),
+    orphanMembership: orphan,
+    confirmedOrdersCount: 0,
+    confirmedInvoicesCount: 0,
+    confirmedSalesCount: 0,
+    eligibleOrdersCount: 0,
+    eligibleInvoicesCount: 0,
+    eligibleSalesCount: 0,
     verifiedOrdersCount: 0,
     verifiedInvoicesCount: 0,
     verifiedSalesCount: 0,
@@ -225,6 +286,7 @@ function emptyRow(m: CompanySellerMembershipInput): CompanySellerResultRow {
     commissionSettledMinorByCurrency: {},
     refundChargebackCount: 0,
     refundChargebackMinorByCurrency: {},
+    sourceOccurredAt: null,
     sourceUpdatedAt: null,
   };
 }
@@ -233,6 +295,13 @@ function emptyTotals(totalSellers: number): CompanySellerProgramTotals {
   return {
     totalSellers,
     sellersWithActivity: 0,
+    orphanMembershipCount: 0,
+    confirmedOrdersCount: 0,
+    confirmedInvoicesCount: 0,
+    confirmedSalesCount: 0,
+    eligibleOrdersCount: 0,
+    eligibleInvoicesCount: 0,
+    eligibleSalesCount: 0,
     verifiedOrdersCount: 0,
     verifiedInvoicesCount: 0,
     verifiedSalesCount: 0,
@@ -243,19 +312,21 @@ function emptyTotals(totalSellers: number): CompanySellerProgramTotals {
     commissionSettledMinorByCurrency: {},
     refundChargebackCount: 0,
     refundChargebackMinorByCurrency: {},
+    sourceFreshnessOccurredAt: null,
     sourceFreshnessAt: null,
   };
 }
 
 function bumpSource(row: CompanySellerResultRow, iso: string): void {
-  if (!row.sourceUpdatedAt || iso > row.sourceUpdatedAt) {
+  if (!row.sourceOccurredAt || iso > row.sourceOccurredAt) {
+    row.sourceOccurredAt = iso;
     row.sourceUpdatedAt = iso;
   }
 }
 
 function rowHasActivity(r: CompanySellerResultRow): boolean {
   return (
-    r.verifiedSalesCount > 0 ||
+    r.confirmedSalesCount > 0 ||
     r.refundChargebackCount > 0 ||
     Object.keys(r.commissionSettledMinorByCurrency).length > 0 ||
     Object.keys(r.commissionPendingMinorByCurrency).length > 0 ||
@@ -264,8 +335,8 @@ function rowHasActivity(r: CompanySellerResultRow): boolean {
 }
 
 /**
- * Integrity V2: later blocking adj on same provider_order_id blocks settlement.
- * Matches `_sp_merchant_conversion_settlement_eligible` (order-scoped, not seller-scoped).
+ * Integrity V2/hotfix: later blocking adj on same provider_order_id blocks settlement.
+ * Order-scoped (not provider-scoped) — matches installed helper.
  */
 export function isPayableEventBlockedByAdjustment(
   event: CompanySellerResultsEventInput,
@@ -293,10 +364,6 @@ export function isSettlementEligibleEvent(
   return true;
 }
 
-/**
- * Pure aggregation. Membership directory defines the seller set.
- * Program totals use all sellers; page is a slice only.
- */
 export function aggregateCompanySellerResults(input: {
   memberships: CompanySellerMembershipInput[];
   events: CompanySellerResultsEventInput[];
@@ -315,6 +382,12 @@ export function aggregateCompanySellerResults(input: {
   const offset = Math.max(0, input.offset ?? 0);
   const generatedAt = input.generatedAt ?? new Date().toISOString();
 
+  const baseMeta = {
+    periodBound: COMPANY_SELLER_RESULTS_PERIOD_BOUND,
+    sellerLabelSource: COMPANY_SELLER_LABEL_SOURCE,
+    eligibilityParity: COMPANY_SELLER_ELIGIBILITY_PARITY,
+  } as const;
+
   if (!coreReady) {
     return {
       definition: COMPANY_SELLER_RESULTS_DEFINITION,
@@ -324,6 +397,7 @@ export function aggregateCompanySellerResults(input: {
       pageState: "page_empty",
       programId: input.programId,
       programKey: "tenant_commercial",
+      ...baseMeta,
       period: { startIso, endIso },
       pagination: { limit, offset, totalSellers: 0 },
       programTotals: emptyTotals(0),
@@ -336,11 +410,30 @@ export function aggregateCompanySellerResults(input: {
 
   const sellers = input.memberships.filter((m) => m.role === "seller");
   const byId = new Map<string, CompanySellerResultRow>();
-  for (const m of sellers) byId.set(m.membershipId, emptyRow(m));
+  for (const m of sellers) byId.set(m.membershipId, emptyRow(m, false));
 
   const periodEvents = input.events.filter((e) =>
-    inPeriod(e.occurred_at, startIso, endIso),
+    inCompanySellerPeriod(e.occurred_at, startIso, endIso),
   );
+
+  // Surface orphan memberships that have period activity but are missing from directory.
+  for (const e of periodEvents) {
+    const mid = e.seller_membership_id;
+    if (!mid || byId.has(mid)) continue;
+    byId.set(
+      mid,
+      emptyRow(
+        {
+          membershipId: mid,
+          sellerUserId: null,
+          displayName: null,
+          role: "seller",
+          status: "other",
+        },
+        true,
+      ),
+    );
+  }
 
   for (const e of periodEvents) {
     const mid = e.seller_membership_id;
@@ -359,49 +452,54 @@ export function aggregateCompanySellerResults(input: {
     }
 
     if (!PAYABLE_KINDS.has(e.event_kind)) continue;
-    if (isPayableEventBlockedByAdjustment(e, input.events)) continue;
-
-    if (e.event_kind === "order_paid") {
-      /* counted via distinct sets below */
-    }
 
     const commission = e.commission_minor ?? 0;
-    if (PENDING_EARNING.has(e.status)) {
+    const blocked = isPayableEventBlockedByAdjustment(e, input.events);
+
+    if (PENDING_EARNING.has(e.status) && !blocked) {
       addMoney(row.commissionPendingMinorByCurrency, e.currency, commission);
     }
-    if (e.status === "earned") {
+    if (e.status === "earned" && !blocked) {
       addMoney(row.commissionEarnedMinorByCurrency, e.currency, commission);
     }
     if (isSettlementEligibleEvent(e, input.events)) {
       addMoney(row.commissionEligibleMinorByCurrency, e.currency, commission);
+      addMoney(row.netEligibleMinorByCurrency, e.currency, e.net_eligible_minor || 0);
     }
-    addMoney(row.netEligibleMinorByCurrency, e.currency, e.net_eligible_minor || 0);
   }
 
-  // Distinct economic orders / invoices per seller (unblocked payables only).
   for (const row of byId.values()) {
     const mid = row.sellerMembershipId;
-    const orderIds = new Set<string>();
-    const invoiceIds = new Set<string>();
+    const confirmedOrders = new Set<string>();
+    const confirmedInvoices = new Set<string>();
+    const eligibleOrders = new Set<string>();
+    const eligibleInvoices = new Set<string>();
     for (const e of periodEvents) {
       if (e.seller_membership_id !== mid) continue;
       if (!PAYABLE_KINDS.has(e.event_kind)) continue;
+      const key = economicSaleKey(e.provider, e.provider_order_id);
+      if (e.event_kind === "order_paid") confirmedOrders.add(key);
+      if (e.event_kind === "subscription_invoice_paid") confirmedInvoices.add(key);
       if (isPayableEventBlockedByAdjustment(e, input.events)) continue;
-      if (e.event_kind === "order_paid") orderIds.add(e.provider_order_id);
-      if (e.event_kind === "subscription_invoice_paid") {
-        invoiceIds.add(e.provider_order_id);
-      }
+      if (e.event_kind === "order_paid") eligibleOrders.add(key);
+      if (e.event_kind === "subscription_invoice_paid") eligibleInvoices.add(key);
     }
-    row.verifiedOrdersCount = orderIds.size;
-    row.verifiedInvoicesCount = invoiceIds.size;
-    row.verifiedSalesCount = orderIds.size + invoiceIds.size;
+    row.confirmedOrdersCount = confirmedOrders.size;
+    row.confirmedInvoicesCount = confirmedInvoices.size;
+    row.confirmedSalesCount = confirmedOrders.size + confirmedInvoices.size;
+    row.eligibleOrdersCount = eligibleOrders.size;
+    row.eligibleInvoicesCount = eligibleInvoices.size;
+    row.eligibleSalesCount = eligibleOrders.size + eligibleInvoices.size;
+    row.verifiedOrdersCount = row.confirmedOrdersCount;
+    row.verifiedInvoicesCount = row.confirmedInvoicesCount;
+    row.verifiedSalesCount = row.confirmedSalesCount;
   }
 
   for (const s of input.settlements) {
     const mid = s.seller_membership_id;
     if (!mid || !byId.has(mid)) continue;
     const ts = s.confirmed_at || s.created_at;
-    if (!inPeriod(ts, startIso, endIso)) continue;
+    if (!inCompanySellerPeriod(ts, startIso, endIso)) continue;
     const row = byId.get(mid)!;
     bumpSource(row, ts);
     if (s.status === "paid" || s.status === "confirmed") {
@@ -413,9 +511,16 @@ export function aggregateCompanySellerResults(input: {
     a.sellerMembershipId.localeCompare(b.sellerMembershipId),
   );
 
-  const programTotals = emptyTotals(sellers.length);
+  const programTotals = emptyTotals(allRows.length);
   for (const r of allRows) {
+    if (r.orphanMembership) programTotals.orphanMembershipCount += 1;
     if (rowHasActivity(r)) programTotals.sellersWithActivity += 1;
+    programTotals.confirmedOrdersCount += r.confirmedOrdersCount;
+    programTotals.confirmedInvoicesCount += r.confirmedInvoicesCount;
+    programTotals.confirmedSalesCount += r.confirmedSalesCount;
+    programTotals.eligibleOrdersCount += r.eligibleOrdersCount;
+    programTotals.eligibleInvoicesCount += r.eligibleInvoicesCount;
+    programTotals.eligibleSalesCount += r.eligibleSalesCount;
     programTotals.verifiedOrdersCount += r.verifiedOrdersCount;
     programTotals.verifiedInvoicesCount += r.verifiedInvoicesCount;
     programTotals.verifiedSalesCount += r.verifiedSalesCount;
@@ -442,17 +547,18 @@ export function aggregateCompanySellerResults(input: {
       r.refundChargebackMinorByCurrency,
     );
     if (
-      r.sourceUpdatedAt &&
-      (!programTotals.sourceFreshnessAt ||
-        r.sourceUpdatedAt > programTotals.sourceFreshnessAt)
+      r.sourceOccurredAt &&
+      (!programTotals.sourceFreshnessOccurredAt ||
+        r.sourceOccurredAt > programTotals.sourceFreshnessOccurredAt)
     ) {
-      programTotals.sourceFreshnessAt = r.sourceUpdatedAt;
+      programTotals.sourceFreshnessOccurredAt = r.sourceOccurredAt;
+      programTotals.sourceFreshnessAt = r.sourceOccurredAt;
     }
   }
 
   const page = allRows.slice(offset, offset + limit);
   const availability: CompanySellerResultsAvailability =
-    sellers.length === 0 || programTotals.sellersWithActivity === 0
+    allRows.length === 0 || programTotals.sellersWithActivity === 0
       ? "empty_verified"
       : "populated";
 
@@ -463,11 +569,12 @@ export function aggregateCompanySellerResults(input: {
     pageState: page.length === 0 ? "page_empty" : "has_rows",
     programId: input.programId,
     programKey: "tenant_commercial",
+    ...baseMeta,
     period: { startIso, endIso },
     pagination: {
       limit,
       offset,
-      totalSellers: sellers.length,
+      totalSellers: allRows.length,
     },
     programTotals,
     rows: page,
@@ -489,19 +596,23 @@ export function companySellerResultsUnavailable(
     pageState: "page_empty",
     programId: null,
     programKey: "tenant_commercial",
+    periodBound: COMPANY_SELLER_RESULTS_PERIOD_BOUND,
     period: { startIso: null, endIso: null },
     pagination: { limit: 0, offset: 0, totalSellers: 0 },
     programTotals: emptyTotals(0),
     rows: [],
+    sellerLabelSource: COMPANY_SELLER_LABEL_SOURCE,
+    eligibilityParity: COMPANY_SELLER_ELIGIBILITY_PARITY,
     generatedAt,
     moneyTransfer: false,
     notPersonalSellerOverview: true,
   };
 }
 
-/** @deprecated V1 name — maps to V2. */
 export const COMPANY_SELLER_RESULTS_DEFINITION_V1_ALIAS =
   "merchant_company_seller_results_v1" as const;
+export const COMPANY_SELLER_RESULTS_DEFINITION_V2_ALIAS =
+  "merchant_company_seller_results_v2" as const;
 
 function asMoneyBag(value: unknown): MoneyMinorByCurrency {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
@@ -525,7 +636,6 @@ function asIso(value: unknown): string | null {
   return value;
 }
 
-/** Map Core RPC jsonb (snake_case) → typed camelCase contract. */
 export function mapCompanySellerResultsFromRpc(
   raw: unknown,
 ): CompanySellerResultsContract {
@@ -578,15 +688,40 @@ export function mapCompanySellerResultsFromRpc(
       statusRaw === "inactive"
         ? statusRaw
         : "other";
+    const confirmedOrders = asInt(
+      r.confirmed_orders_count ?? r.verified_orders_count,
+    );
+    const confirmedInvoices = asInt(
+      r.confirmed_invoices_count ?? r.verified_invoices_count,
+    );
+    const confirmedSales = asInt(
+      r.confirmed_sales_count ?? r.verified_sales_count,
+      confirmedOrders + confirmedInvoices,
+    );
+    const eligibleOrders = asInt(r.eligible_orders_count);
+    const eligibleInvoices = asInt(r.eligible_invoices_count);
+    const sourceOccurred = asIso(
+      r.source_occurred_at ?? r.source_updated_at,
+    );
     return {
       sellerMembershipId: String(r.seller_membership_id ?? ""),
       sellerUserId:
         typeof r.seller_user_id === "string" ? r.seller_user_id : null,
-      displayName: typeof r.display_name === "string" ? r.display_name : null,
+      displayName: null,
       activeStatus,
-      verifiedOrdersCount: asInt(r.verified_orders_count),
-      verifiedInvoicesCount: asInt(r.verified_invoices_count),
-      verifiedSalesCount: asInt(r.verified_sales_count),
+      orphanMembership: Boolean(r.orphan_membership),
+      confirmedOrdersCount: confirmedOrders,
+      confirmedInvoicesCount: confirmedInvoices,
+      confirmedSalesCount: confirmedSales,
+      eligibleOrdersCount: eligibleOrders,
+      eligibleInvoicesCount: eligibleInvoices,
+      eligibleSalesCount: asInt(
+        r.eligible_sales_count,
+        eligibleOrders + eligibleInvoices,
+      ),
+      verifiedOrdersCount: confirmedOrders,
+      verifiedInvoicesCount: confirmedInvoices,
+      verifiedSalesCount: confirmedSales,
       netEligibleMinorByCurrency: asMoneyBag(r.net_eligible_minor_by_currency),
       commissionPendingMinorByCurrency: asMoneyBag(
         r.commission_pending_minor_by_currency,
@@ -604,9 +739,14 @@ export function mapCompanySellerResultsFromRpc(
       refundChargebackMinorByCurrency: asMoneyBag(
         r.refund_chargeback_minor_by_currency,
       ),
-      sourceUpdatedAt: asIso(r.source_updated_at),
+      sourceOccurredAt: sourceOccurred,
+      sourceUpdatedAt: sourceOccurred,
     };
   });
+
+  const freshness = asIso(
+    totalsRaw.source_freshness_occurred_at ?? totalsRaw.source_freshness_at,
+  );
 
   return {
     definition: COMPANY_SELLER_RESULTS_DEFINITION,
@@ -615,6 +755,7 @@ export function mapCompanySellerResultsFromRpc(
     pageState,
     programId: typeof bag.program_id === "string" ? bag.program_id : null,
     programKey: "tenant_commercial",
+    periodBound: COMPANY_SELLER_RESULTS_PERIOD_BOUND,
     period: {
       startIso: asIso(period.start_iso),
       endIso: asIso(period.end_iso),
@@ -627,9 +768,28 @@ export function mapCompanySellerResultsFromRpc(
     programTotals: {
       totalSellers: asInt(totalsRaw.total_sellers),
       sellersWithActivity: asInt(totalsRaw.sellers_with_activity),
-      verifiedOrdersCount: asInt(totalsRaw.verified_orders_count),
-      verifiedInvoicesCount: asInt(totalsRaw.verified_invoices_count),
-      verifiedSalesCount: asInt(totalsRaw.verified_sales_count),
+      orphanMembershipCount: asInt(totalsRaw.orphan_membership_count),
+      confirmedOrdersCount: asInt(
+        totalsRaw.confirmed_orders_count ?? totalsRaw.verified_orders_count,
+      ),
+      confirmedInvoicesCount: asInt(
+        totalsRaw.confirmed_invoices_count ?? totalsRaw.verified_invoices_count,
+      ),
+      confirmedSalesCount: asInt(
+        totalsRaw.confirmed_sales_count ?? totalsRaw.verified_sales_count,
+      ),
+      eligibleOrdersCount: asInt(totalsRaw.eligible_orders_count),
+      eligibleInvoicesCount: asInt(totalsRaw.eligible_invoices_count),
+      eligibleSalesCount: asInt(totalsRaw.eligible_sales_count),
+      verifiedOrdersCount: asInt(
+        totalsRaw.confirmed_orders_count ?? totalsRaw.verified_orders_count,
+      ),
+      verifiedInvoicesCount: asInt(
+        totalsRaw.confirmed_invoices_count ?? totalsRaw.verified_invoices_count,
+      ),
+      verifiedSalesCount: asInt(
+        totalsRaw.confirmed_sales_count ?? totalsRaw.verified_sales_count,
+      ),
       netEligibleMinorByCurrency: asMoneyBag(
         totalsRaw.net_eligible_minor_by_currency,
       ),
@@ -649,9 +809,12 @@ export function mapCompanySellerResultsFromRpc(
       refundChargebackMinorByCurrency: asMoneyBag(
         totalsRaw.refund_chargeback_minor_by_currency,
       ),
-      sourceFreshnessAt: asIso(totalsRaw.source_freshness_at),
+      sourceFreshnessOccurredAt: freshness,
+      sourceFreshnessAt: freshness,
     },
     rows,
+    sellerLabelSource: COMPANY_SELLER_LABEL_SOURCE,
+    eligibilityParity: COMPANY_SELLER_ELIGIBILITY_PARITY,
     generatedAt: asIso(bag.generated_at) ?? new Date().toISOString(),
     moneyTransfer: false,
     notPersonalSellerOverview: true,
