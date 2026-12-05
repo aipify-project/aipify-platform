@@ -1,16 +1,25 @@
 import assert from "node:assert/strict";
 import {
+  EMAIL_STUDIO_ADDABLE_SECTION_TYPES,
   EMAIL_STUDIO_PERSISTENCE_ACTIVATED,
   EMAIL_STUDIO_PUBLISH_ACTIVATED,
   EMAIL_STUDIO_TEST_SEND_ACTIVATED,
+  addSection,
   assertAipifyFooterLocked,
+  buildEmailStudioKompisSuggestion,
+  buildEmailStudioLibraryLocaleCounts,
   createEmailStudioDraftFromTemplate,
+  duplicateSection,
+  filterTemplatesByLocaleAvailability,
   gateEmailStudioActivate,
   gateEmailStudioSaveDraft,
   gateEmailStudioTestSend,
   moveSection,
   previewEmailStudioDraft,
   removeOptionalSection,
+  resolveStudioCompanyDisplayName,
+  sanitizeEmailStudioDesign,
+  toggleSectionVisibility,
 } from "./index";
 import { listMerchantProgramEmailTemplates } from "@/lib/sales-partner-commercial-product/email-templates";
 import { salesPartnerEmailSendGates } from "@/lib/sales-partner-commercial-product/email-engine";
@@ -24,6 +33,10 @@ assert.equal(gateEmailStudioTestSend().allowed, false);
 assert.equal(salesPartnerEmailSendGates().productionSend, false);
 assert.equal(salesPartnerEmailSendGates().stagingSend, false);
 
+assert.equal(resolveStudioCompanyDisplayName("NETTSTED_NAVN"), "Your company");
+assert.equal(resolveStudioCompanyDisplayName("NETTSTED"), "Your company");
+assert.equal(resolveStudioCompanyDisplayName("UnoNight"), "UnoNight");
+
 const templates = listMerchantProgramEmailTemplates();
 assert.ok(templates.length >= 10);
 
@@ -31,7 +44,11 @@ const draft = createEmailStudioDraftFromTemplate(templates[0]!.key, "no", "NETTS
 assert.ok(draft);
 assert.equal(draft!.templateKey, templates[0]!.key);
 assert.equal(draft!.versionStatus, "original");
+assert.equal(draft!.senderDisplayName, "Your company");
+assert.equal(draft!.signature, "Your company");
+assert.doesNotMatch(draft!.senderDisplayName, /NETTSTED/i);
 assert.equal(assertAipifyFooterLocked(draft!.sections), true);
+assert.equal(EMAIL_STUDIO_ADDABLE_SECTION_TYPES.length, 12);
 
 const footer = draft!.sections.find((s) => s.type === "aipify_footer")!;
 const without = removeOptionalSection(draft!.sections, footer.id);
@@ -39,20 +56,96 @@ assert.equal(without.length, draft!.sections.length);
 assert.equal(assertAipifyFooterLocked(without), true);
 assert.equal(moveSection(draft!.sections, footer.id, "up").at(-1)?.type, "aipify_footer");
 
-const editable = createEmailStudioDraftFromTemplate(templates[0]!.key, "en", "NETTSTED_NAVN")!;
+let sections = draft!.sections;
+for (const type of EMAIL_STUDIO_ADDABLE_SECTION_TYPES) {
+  if (sections.some((s) => s.type === type)) continue;
+  sections = addSection(sections, type);
+}
+assert.ok(sections.some((s) => s.type === "product_card"));
+assert.ok(sections.some((s) => s.type === "commission"));
+assert.ok(sections.some((s) => s.type === "stats"));
+assert.ok(sections.some((s) => s.type === "social"));
+assert.ok(sections.some((s) => s.type === "divider"));
+assert.ok(sections.some((s) => s.type === "contact"));
+assert.equal(assertAipifyFooterLocked(sections), true);
+
+const textId = sections.find((s) => s.type === "text")!.id;
+const duplicated = duplicateSection(sections, textId);
+assert.ok(duplicated.length > sections.length);
+const hidden = toggleSectionVisibility(duplicated, textId);
+assert.equal(hidden.find((s) => s.id === textId)?.visible, false);
+
+const editable = createEmailStudioDraftFromTemplate(templates[0]!.key, "en", "Demo Company")!;
 editable.subject = "Custom subject for preview";
 editable.body = "Custom body for preview";
 editable.ctaLabel = "Open panel";
-editable.signature = "Kind regards,\nNETTSTED_NAVN";
-const preview = previewEmailStudioDraft({ draft: editable });
+editable.signature = "Kind regards,\nDemo Company";
+editable.design = sanitizeEmailStudioDesign({
+  headerBackground: "#136a51",
+  buttonBackground: "#136a51",
+  canvasBackground: "#F7F6F3",
+});
+const preview = previewEmailStudioDraft({
+  draft: editable,
+  branding: {
+    companyName: "Demo Company",
+    programName: "Seller Program",
+    logoPath: null,
+    primaryColor: "#7453dc",
+    secondaryColor: "#6366F1",
+    websiteUrl: null,
+    supportContact: null,
+    senderDisplayName: "Demo Company",
+    replyToEmail: null,
+    customFromAllowed: false,
+    termsUrl: null,
+    privacyUrl: null,
+    socialLinks: [],
+    programLocales: ["en", "no"],
+    defaultLocale: "en",
+    allowRemoveVendorAttribution: false,
+  },
+});
 assert.equal(preview.ok, true);
 if (preview.ok) {
   assert.equal(preview.footerLocked, true);
   assert.match(preview.subject, /Custom subject/);
   assert.match(preview.html, /Custom body for preview/);
+  assert.match(preview.html, /#136a51/);
+  assert.match(preview.html, /Demo Company|DC/);
+  assert.doesNotMatch(preview.html, /NETTSTED_NAVN/);
+  assert.doesNotMatch(preview.plainText, /NETTSTED_NAVN/);
   assert.match(preview.html, /Aipify|aipify/i);
   assert.match(preview.plainText, /Aipify|Product of Aipify/i);
   assert.equal(preview.sendActivated, false);
 }
+
+const counts = buildEmailStudioLibraryLocaleCounts();
+assert.ok(counts.uniqueTemplates >= 10);
+assert.ok(counts.byLocale.length >= 6);
+const filteredNo = filterTemplatesByLocaleAvailability("no", templates);
+assert.ok(filteredNo.length > 0);
+const filteredAll = filterTemplatesByLocaleAvailability("all", templates);
+assert.equal(filteredAll.length, templates.length);
+
+const kompis = buildEmailStudioKompisSuggestion({
+  action: "more_professional",
+  field: "body",
+  text: "Hey, thanks for joining.",
+  targetLocale: "en",
+});
+assert.equal(kompis.provider, "mock");
+assert.equal(kompis.paidCall, false);
+assert.ok(kompis.suggested.length > 0);
+assert.match(kompis.suggested, /Hello|Thank you|joining/i);
+
+const translate = buildEmailStudioKompisSuggestion({
+  action: "translate",
+  field: "body",
+  text: "Welcome to the seller program.",
+  targetLocale: "no",
+});
+assert.equal(translate.provider, "mock");
+assert.match(translate.suggested, /\[NO draft\]/);
 
 console.log("email-studio.contract.test.ts: PASS");

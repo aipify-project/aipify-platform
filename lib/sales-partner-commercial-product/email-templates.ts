@@ -430,6 +430,27 @@ export type RenderSalesPartnerEmailContentOverrides = {
   ctaLabel?: string;
   signature?: string;
   preheader?: string;
+  heading?: string;
+  logoPath?: string | null;
+  logoAlt?: string;
+  design?: {
+    headerBackground: string;
+    canvasBackground: string;
+    bodyBackground: string;
+    headingColor: string;
+    bodyColor: string;
+    buttonBackground: string;
+    buttonTextColor: string;
+    fontFamily: "system" | "serif" | "rounded";
+    logoPlacement: "left" | "center";
+    logoMaxWidthPx: number;
+  };
+  sections?: Array<{
+    type: string;
+    locked: boolean;
+    visible: boolean;
+    content: Record<string, string>;
+  }>;
 };
 
 export type RenderSalesPartnerEmailInput = {
@@ -523,7 +544,23 @@ export function renderSalesPartnerSystemEmail(
     contentKey: template.key,
   });
 
-  const primary = escapeHtml(input.branding.primaryColor);
+  const design = overrides?.design;
+  const canvas = escapeHtml(design?.canvasBackground ?? "#F7F6F3");
+  const bodyBg = escapeHtml(design?.bodyBackground ?? "#ffffff");
+  const headerBg = escapeHtml(design?.headerBackground ?? input.branding.primaryColor);
+  const headingColor = escapeHtml(design?.headingColor ?? "#172033");
+  const bodyColor = escapeHtml(design?.bodyColor ?? "#344054");
+  const buttonBg = escapeHtml(design?.buttonBackground ?? input.branding.primaryColor);
+  const buttonFg = escapeHtml(design?.buttonTextColor ?? "#ffffff");
+  const fontStack =
+    design?.fontFamily === "serif"
+      ? "Georgia,'Times New Roman',serif"
+      : design?.fontFamily === "rounded"
+        ? "ui-rounded,system-ui,-apple-system,sans-serif"
+        : "system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  const logoAlign = design?.logoPlacement === "center" ? "center" : "left";
+  const logoMax = Math.min(320, Math.max(64, design?.logoMaxWidthPx ?? 160));
+
   const company = escapeHtml(input.branding.companyName);
   const program = escapeHtml(input.branding.programName);
   const support = input.branding.supportContact
@@ -532,28 +569,102 @@ export function renderSalesPartnerSystemEmail(
   const terms = input.branding.termsUrl ? escapeHtml(input.branding.termsUrl) : "";
   const privacy = input.branding.privacyUrl ? escapeHtml(input.branding.privacyUrl) : "";
 
+  const headingSource =
+    overrides?.heading?.trim() || subjectSource;
+  const heading = applyVars(headingSource, vars);
+
+  const rawLogo = (overrides?.logoPath ?? input.branding.logoPath ?? "").trim();
+  let logoHtml = "";
+  if (rawLogo) {
+    try {
+      const u = new URL(rawLogo, "https://app.aipify.ai");
+      const safe =
+        u.protocol === "https:" ||
+        (rawLogo.startsWith("/") && !rawLogo.startsWith("//"));
+      if (safe) {
+        const src = escapeHtml(rawLogo.startsWith("/") ? rawLogo : u.toString());
+        const alt = escapeHtml(overrides?.logoAlt || input.branding.companyName);
+        logoHtml = `<div style="text-align:${logoAlign};margin:0 0 16px;"><img src="${src}" alt="${alt}" width="${logoMax}" style="max-width:${logoMax}px;height:auto;display:inline-block;border:0;" /></div>`;
+      }
+    } catch {
+      logoHtml = "";
+    }
+  }
+  if (!logoHtml) {
+    const initials = escapeHtml(
+      input.branding.companyName
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0]!.toUpperCase())
+        .join("") || "A",
+    );
+    logoHtml = `<div style="text-align:${logoAlign};margin:0 0 16px;"><span style="display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:48px;padding:0 12px;border-radius:12px;background:#ffffff;color:${headerBg};font-weight:700;font-size:16px;">${initials}</span></div>`;
+  }
+
   const ctaBlock =
     ctaHref && ctaLabel
-      ? `<p style="margin:24px 0;"><a href="${escapeHtml(ctaHref)}" style="display:inline-block;background:${primary};color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;">${ctaLabel}</a></p>`
+      ? `<p style="margin:24px 0;"><a href="${escapeHtml(ctaHref)}" style="display:inline-block;background:${buttonBg};color:${buttonFg};padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;">${ctaLabel}</a></p>`
       : "";
 
   const signatureBlock = signatureOverride
-    ? `<p style="margin:28px 0 0;font-size:13px;color:#475569;white-space:pre-line;">${signatureOverride}</p>`
-    : `<p style="margin:28px 0 0;font-size:13px;color:#475569;">${company}${support ? `<br/>${support}` : ""}</p>`;
+    ? `<p style="margin:28px 0 0;font-size:13px;color:${bodyColor};white-space:pre-line;">${signatureOverride}</p>`
+    : `<p style="margin:28px 0 0;font-size:13px;color:${bodyColor};">${company}${support ? `<br/>${support}` : ""}</p>`;
 
   const preheaderBlock = preheader
     ? `<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${preheader}</div>`
     : "";
 
-  const html = `<!DOCTYPE html><html><body style="margin:0;background:#F7F6F3;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">
+  const sectionExtras = (overrides?.sections ?? [])
+    .filter((s) => s.visible && !s.locked && s.type !== "aipify_footer")
+    .map((s) => {
+      if (s.type === "divider") {
+        return `<hr style="border:none;border-top:1px solid #e2e8f0;margin:20px 0;" />`;
+      }
+      if (s.type === "contact" && s.content.contactLine) {
+        return `<p style="margin:12px 0;font-size:13px;color:${bodyColor};">${escapeHtml(s.content.contactLine)}</p>`;
+      }
+      if (s.type === "product_card" && (s.content.productName || s.content.productNote)) {
+        return `<div style="margin:16px 0;padding:12px;border:1px solid #e2e8f0;border-radius:12px;"><strong style="color:${headingColor};">${escapeHtml(s.content.productName || "")}</strong><p style="margin:6px 0 0;font-size:13px;color:${bodyColor};">${escapeHtml(s.content.productNote || "")}</p></div>`;
+      }
+      if (s.type === "commission" && s.content.label) {
+        return `<p style="margin:12px 0;font-size:13px;color:${bodyColor};"><strong>${escapeHtml(s.content.label)}</strong>${s.content.amountHint ? ` — ${escapeHtml(s.content.amountHint)}` : ""}</p>`;
+      }
+      if (s.type === "stats" && s.content.label) {
+        return `<p style="margin:12px 0;font-size:13px;color:${bodyColor};"><strong>${escapeHtml(s.content.label)}</strong>${s.content.valueHint ? `: ${escapeHtml(s.content.valueHint)}` : ""}</p>`;
+      }
+      if (s.type === "social" && s.content.networks) {
+        return `<p style="margin:12px 0;font-size:12px;color:${bodyColor};">${escapeHtml(s.content.networks)}</p>`;
+      }
+      if (s.type === "image" && s.content.imageUrl) {
+        try {
+          const u = new URL(s.content.imageUrl);
+          if (u.protocol === "https:") {
+            return `<div style="margin:16px 0;"><img src="${escapeHtml(u.toString())}" alt="${escapeHtml(s.content.alt || "")}" style="max-width:100%;height:auto;border:0;" /></div>`;
+          }
+        } catch {
+          return "";
+        }
+      }
+      return "";
+    })
+    .filter(Boolean)
+    .join("");
+
+  const html = `<!DOCTYPE html><html><body style="margin:0;background:${canvas};font-family:${fontStack};color:${bodyColor};">
   ${preheaderBlock}
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F7F6F3;padding:24px 12px;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:${canvas};padding:24px 12px;">
     <tr><td align="center">
-      <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border-radius:16px;padding:28px 24px;border:1px solid #e2e8f0;">
-        <tr><td>
-          <p style="margin:0 0 4px;font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;">${program}</p>
-          <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0f172a;">${escapeHtml(subject)}</h1>
-          <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">${intro}</p>
+      <table role="presentation" width="100%" style="max-width:560px;background:${bodyBg};border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;">
+        <tr><td style="background:${headerBg};padding:20px 24px;">
+          ${logoHtml}
+          <p style="margin:0;font-size:12px;color:#ffffff;opacity:0.9;text-transform:uppercase;letter-spacing:0.04em;">${program}</p>
+        </td></tr>
+        <tr><td style="padding:28px 24px;">
+          <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:${headingColor};">${heading}</h1>
+          <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:${bodyColor};">${intro}</p>
+          ${sectionExtras}
           ${ctaBlock}
           ${signatureBlock}
           <p style="margin:12px 0 0;font-size:11px;color:#94a3b8;">
@@ -561,6 +672,8 @@ export function renderSalesPartnerSystemEmail(
             ${terms && privacy ? " · " : ""}
             ${privacy ? `<a href="${privacy}" style="color:#94a3b8;">Privacy</a>` : ""}
           </p>
+        </td></tr>
+        <tr><td style="padding:0 24px 20px;background:${bodyBg};">
           ${systemFooter.html}
         </td></tr>
       </table>
@@ -572,6 +685,7 @@ export function renderSalesPartnerSystemEmail(
     subject,
     preheader ? `\n${preheader}` : "",
     "",
+    headingSource !== subjectSource ? headingSource : "",
     introSource,
     ctaHref ? `\n${ctaLabel}: ${ctaHref}` : "",
     "",

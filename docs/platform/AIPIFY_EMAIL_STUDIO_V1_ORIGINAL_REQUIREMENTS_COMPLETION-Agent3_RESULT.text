@@ -1,0 +1,168 @@
+AIPIFY EMAIL STUDIO V1 — ORIGINAL REQUIREMENTS COMPLETION — Agent 3 RESULT
+Date: 2026-12-05
+Branch: agent/email-studio-v1-completion
+Worktree: aipify-email-studio-v1-completion-agent3
+HEAD: a4de25e79
+Feature commit: bb970c4c7
+PR: https://github.com/aipify-project/aipify-platform/pull/860
+Base: origin/main @ 55e0a8de3
+COMPLETE: false
+CODE_LIVE: pending PR #860 merge + green checks
+CORE_OPERATIONAL: true (reuse #828/#833/#840 persistence/history; no reinstall)
+BRANDING_OPERATIONAL: partial (profile read + design tokens + initials; binary logo upload blocked)
+EDITOR_OPERATIONAL: true (safe lanes)
+TRANSPORT_OPERATIONAL: false (fail-closed; intentional)
+OWNER_QA: VISUAL_QA_BLOCKED (authorized APP session / SSO not available to agent)
+OVERALL_COMPLETE: false
+
+======================================================================
+1. MANDATE
+======================================================================
+Completed independent safe lanes from AIPIFY_EMAIL_STUDIO_V1_ORIGINAL_REQUIREMENTS_COMPLETION.
+Reuse accepted baseline (#828/#833/#840). No rebuild. No send/test-send/DNS/paid/SQL without separate YES.
+Feature owner: CUSTOMER APP (UI) + Core (renderer/branding/persistence contracts).
+
+======================================================================
+2. WHAT SHIPPED IN THIS COMPLETION PASS
+======================================================================
+- Reject literal NETTSTED_NAVN / WEBSITE_NAME in sender, signature, preview From (resolveStudioCompanyDisplayName)
+- Brand color presets + custom hex for header/canvas/body/heading/body text/button + font family
+- Design tokens packed into logo section JSON on save (no schema change / no SQL)
+- Branding logo path used when available; initials fallback; honest logoUploadBlocked (no fake upload)
+- Alle språk + per-locale catalog counts from customer-active locale registry; filter agrees with list
+- All 12 addable section types + add/duplicate/hide/show/remove + arrow + drag reorder; locked footer
+- Undo/redo, Kompis six actions (honest mock/provider=mock), sender settings note (DNS closed)
+- Preview uses same server renderer with design + sections contentOverrides
+- Locales en/no/sv/da/pl/uk/es emailStudio keys extended
+- Contract test PASS (gates, footer lock, sections, NETTSTED rejection, design HTML, kompis mock, counts)
+
+Primary files:
+  components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx
+  lib/email-studio/{design,kompis-assist,library-counts,sections,preview,persistence,labels,types,index}.ts
+  lib/email-studio/email-studio.contract.test.ts
+  lib/sales-partner-commercial-product/email-templates.ts
+  locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+
+UI path:
+  /app/sales-partner/settings?tab=communication → Email Studio customize
+
+======================================================================
+3. DESIGN MATRIX D01–D15
+======================================================================
+D01 PASS   AppLayoutClasses.pageWidth / 1560 — panel uses AppLayoutClasses
+D02 PASS   Light card surfaces + existing tokens
+D03 PASS   Purple icons, icon+text actions, green selected outline (locale/section/preview)
+D04 PASS   Title / short subtitle / status / compact actions
+D05 PASS   Library → two-column editor+preview retained
+D06 PASS   Search, categories, language filter tiles, status badges
+D07 PASS   Mail icon + Email Studio + template name + locale + version badge
+D08 PASS   Flags from getCustomerActiveLocaleDefinitions; not hardcoded seven-only
+D09 PARTIAL Desktop/mobile/plain live; full-page draft preview URL blocked (honest UI)
+D10 PASS   Sender, subject, preheader, heading, body, CTA, signature, colors, fonts, sections, variables
+D11 PASS   Grip + arrows + drag, duplicate, hide/show, remove; footer lock+icon
+D12 PASS   Save/activate when gated; test-send disabled with reason; restore confirm; cancel
+D13 PARTIAL Branding logoPath + initials; binary upload/storage YES required (not faked)
+D14 PARTIAL Contrast warning copy; keyboard arrows; plain text path; client contrast meter not automated
+D15 BLOCKED VISUAL_QA_BLOCKED — no authorized browser SSO session for UnoNight APP screenshots
+
+======================================================================
+4. ACCEPTANCE MATRIX E01–E24
+======================================================================
+E01 PASS     Merchant template inventory via listMerchantProgramEmailTemplates; locales preserved
+E02 PASS     Merchant list excludes Aipify system commercial keys; Original not mutated
+E03 PASS*    Prior Staging isolation PASS (#840 evidence); not re-run this pass (*reuse)
+E04 PASS*    Persistence activated; draft save path packs design; prior concurrency PASS reused
+E05 PASS*    Activate gate open; prior activate/history/restore PASS reused; transport still closed
+E06 PASS*    Conflict/revision handling in persistence (prior PASS)
+E07 PASS     12 types addable; move/dup/hide/remove; footer retained — contract test
+E08 PASS     assertAipifyFooterLocked; renderer footer; plain text branding — contract test
+E09 PARTIAL  Branding GET scoped; design override on draft; binary logo cross-tenant storage not opened
+E10 PARTIAL  Desktop/mobile/plain same renderer; full-page blocked; no send
+E11 NOT_RUN  Gmail/Outlook/Apple Mail offline client suite not executed this pass
+E12 PARTIAL  Variable chips + synthetic preview samples; activation required-field fail-closed not newly hardened
+E13 PASS*    Existing CTA URL allowlist / escapeHtml / SSRF stance in renderer; targeted XSS suite not expanded
+E14 PASS     Active locale registry + filter + draft preserve on locale switch
+E15 PASS     Kompis mock six actions; no auto publish/send; placeholders restored
+E16 BLOCKED  Sender settings UI note only; DNS/SPF/DKIM writes closed — needs YES
+E17 BLOCKED  Delivery/outbox live send path closed — needs transport YES
+E18 PASS     Transport fail-closed; preview works; test-send gate false
+E19 PASS*    Mandatory/optional classification unchanged; no bulk marketing added
+E20 NOT_RUN  Shared marketing publish → seller notify path not exercised this pass
+E21 BLOCKED  Live delivery KPI / analytics — Agent 5 / no fabricated metrics
+E22 NOT_RUN  Full Support regression not re-run (out of delta; no Support edits)
+E23 BLOCKED  Authorized E2E with real test-send requires separate YES + SSO session
+E24 PARTIAL  Contract test PASS; typecheck clean for touched paths; CI/Preview PENDING until PR green
+
+======================================================================
+5. OWNER QA 2026-12-05 DEFECTS
+======================================================================
+Literal NETTSTED_NAVN in sender/signature/From     → PASS (code + contract test)
+Logo in header preview                             → PARTIAL (branding logoPath or initials; upload blocked)
+Upload / branding / color / font controls          → PASS UI (upload storage BLOCKED honest)
+Add section library + duplicate/hide/reorder       → PASS
+Alle språk + locale counts/filter                  → PASS (catalog counts; version rows not double-counted)
+Kompis six actions                                 → PASS (mock, labelled)
+Sender settings                                    → PARTIAL (display name + closed DNS note)
+Persistence after reload                           → PASS path (design in sections JSON; needs auth reload VISUAL)
+Locked footer                                      → PASS
+Full preview / history                             → PARTIAL (history list when Core returns; full preview blocked)
+
+======================================================================
+6. REMAINING EXACT YES PACKS (do not execute under this order)
+======================================================================
+A. EMAIL_STUDIO_LOGO_STORAGE_YES
+   Scope: private tenant-scoped logo object storage + MIME/size validation + replace/remove
+   Why blocked: binary media write / possible grant/schema; must not fake upload
+   Env: Staging auedugihkduoaikfusqe first; then Production only after Staging PASS
+   Rollback: keep prior logoPath; no hard-delete of audit
+
+B. EMAIL_STUDIO_TEST_SEND_YES (prepared earlier; still required)
+   Exact env, recipient, event, From, Reply-To, attempt limit, transport scope
+   Gate: EMAIL_STUDIO_TEST_SEND_ACTIVATED remains false until YES
+
+C. SENDER_DOMAIN_DNS_YES
+   SPF/DKIM/DMARC instruct + verify writes; provider account; no DNS without token
+
+D. PAID_KOMPIS_TRANSLATE_YES
+   Optional paid translate/improve provider; mock remains default until YES
+
+E. No new SQL in this completion pass — design packed into existing sections JSON
+
+======================================================================
+7. GATES (fail-closed evidence)
+======================================================================
+EMAIL_STUDIO_PERSISTENCE_ACTIVATED = true
+EMAIL_STUDIO_PUBLISH_ACTIVATED = true
+EMAIL_STUDIO_TEST_SEND_ACTIVATED = false
+salesPartnerEmailSendGates().productionSend = false
+salesPartnerEmailSendGates().stagingSend = false
+preview.sendActivated = false
+Kompis provider = mock; paidCall = false
+
+Contract: npx tsx lib/email-studio/email-studio.contract.test.ts → PASS
+
+======================================================================
+8. OWNER VERIFICATION STEPS
+======================================================================
+1. Open APP → Sales Partner → Settings → Salgs-e-poster / Email Studio
+2. Confirm From/sender never shows NETTSTED_NAVN; uses branding company or “Your company”
+3. Open customize → Brand colors → change header → preview header updates immediately
+4. Alle språk tile + locale filters; counts match visible templates
+5. Add section (e.g. Divider), duplicate, hide, drag reorder; footer stays locked last
+6. Kompis → Improve / Translate → Accept/Reject; no send
+7. Save draft → reload → design colors still present
+8. Confirm Send test remains disabled with explanation
+9. Provide screenshots for D15 / OWNER_QA → then reassess COMPLETE
+
+======================================================================
+9. STATUS FLAGS
+======================================================================
+CODE_LIVE: pending merge
+CORE_OPERATIONAL: true
+BRANDING_OPERATIONAL: partial
+EDITOR_OPERATIONAL: true
+TRANSPORT_OPERATIONAL: false
+OWNER_QA: VISUAL_QA_BLOCKED
+COMPLETE: false
+
+END OF RESULT.
