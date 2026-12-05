@@ -81,4 +81,4 @@ YES Staging SCC company seller results Core V3 reader:
   fixtures=NO
   production=NO
 
-EXECUTED=false · STOP until owner YES
+EXECUTED=true · Staging applied 2026-12-05 · see STAGING_EXECUTED_RESULT

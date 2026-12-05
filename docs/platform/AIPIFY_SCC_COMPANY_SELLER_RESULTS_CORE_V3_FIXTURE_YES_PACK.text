@@ -58,4 +58,4 @@ YES Staging SCC company seller results Core V3 fixtures:
   stripe=NO
   email=NO
 
-EXECUTED=false · STOP until owner YES · no Staging writes under RESULT alone
+EXECUTED=true · Staging fixtures+E2E PASS 2026-12-05 · see STAGING_EXECUTED_RESULT

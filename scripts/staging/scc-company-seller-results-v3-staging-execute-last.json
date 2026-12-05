@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "id": "PF_HASH",
+      "status": "PASS",
+      "detail": "all sealed artifact hashes match YES pack"
+    },
+    {
+      "id": "PF_IDENTITY",
+      "status": "PASS",
+      "detail": "ref=auedugihkduoaikfusqe name=aipify-core-staging"
+    },
+    {
+      "id": "PF_DEPS",
+      "status": "PASS",
+      "detail": "{\"rpc\":true,\"eligible\":true,\"memberships\":true,\"resolve_org\":true,\"settlements\":true,\"assert_actor\":true,\"resolve_program\":true,\"settlement_lines\":true,\"conversion_events\":true}"
+    },
+    {
+      "id": "PF_SNAPSHOT",
+      "status": "PASS",
+      "detail": "prior RPC snapped bytes=19725"
+    },
+    {
+      "id": "APPLY_READER",
+      "status": "PASS",
+      "detail": "supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql"
+    },
+    {
+      "id": "POST_ACL",
+      "status": "PASS",
+      "detail": "{\"exists\":true,\"anon_exec\":false,\"auth_exec\":true,\"provolatile\":\"s\"}"
+    },
+    {
+      "id": "FX_PROVISION_PROGRAM",
+      "status": "PASS",
+      "detail": "bf83e082-75b0-49b1-8769-efa7f7ab8395"
+    },
+    {
+      "id": "POST_DEF",
+      "status": "PASS",
+      "detail": "definition=merchant_company_seller_results_v3 availability=empty_verified"
+    },
+    {
+      "id": "POST_ANON_DENY",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "FX_SEED_MEMBERS",
+      "status": "PASS",
+      "detail": "count=50"
+    },
+    {
+      "id": "FX_EVENTS",
+      "status": "PASS",
+      "detail": "events=8"
+    },
+    {
+      "id": "E2E_PAGE0",
+      "status": "PASS",
+      "detail": "total=50 confirmed_orders=4"
+    },
+    {
+      "id": "E2E_PAGE_PAST",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E2E_SEMANTICS",
+      "status": "PASS",
+      "detail": "confirmed vs eligible / chargeback / reserved"
+    },
+    {
+      "id": "E2E_SELLER_DENY",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Organization context required\\nCONTEXT:  PL/pgSQL function _sp_branding_resolve_organization()"
+    },
+    {
+      "id": "FX_CLEANUP",
+      "status": "PASS",
+      "detail": "cleaned=58"
+    }
+  ],
+  "ORG": "063c4962-5c3e-4137-88c4-cc304004a436",
+  "PROGRAM": "bf83e082-75b0-49b1-8769-efa7f7ab8395",
+  "RUN": "csr_v3_1796432448198",
+  "AUTH": "16649acd-2e18-49b8-965d-1cb10c54f6a3",
+  "readerSha": "90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad",
+  "mergeBaseline": "0d77ab29154c2750569ece75c835903db74eb3c7",
+  "page0Summary": {
+    "availability": "populated",
+    "totalSellers": 50,
+    "confirmedOrders": 4,
+    "confirmedInvoices": 1,
+    "eligibleOrders": 3
+  }
+}
