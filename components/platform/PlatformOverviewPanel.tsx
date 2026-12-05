@@ -11,8 +11,8 @@ import AipifyBrainOverviewSection from "@/components/platform/AipifyBrainOvervie
 import IntelligenceRecommendationsSection from "@/components/platform/IntelligenceRecommendationsSection";
 import PlatformLearningPanel from "@/components/platform/PlatformLearningPanel";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { PlatformLayoutClasses } from "@/lib/design";
-import { createClient } from "@/lib/supabase/client";
 import { getGreetingPeriodForTimezone, getBrowserTimezone } from "@/lib/core/greeting";
 import {
   type PlatformAdminSession,
@@ -25,6 +25,9 @@ import {
 } from "@/lib/platform/executive-intelligence";
 import { getSystemHealth } from "@/lib/platform/metrics-dashboard";
 import type { PlatformMetrics } from "@/lib/platform/types";
+import type { OperationsHealthProjection } from "@/lib/platform/operations-health-projection";
+import { summarizeOperationsHealthStatus } from "@/lib/platform/operations-health-projection";
+import type { OperationsOverviewPayload } from "@/lib/platform/operations-overview";
 
 type PlatformOverviewPanelProps = {
   sinceLastLoginLabels: SinceLastLoginSummaryLabels;
@@ -140,25 +143,6 @@ type PlatformOverviewPanelProps = {
 
 const READ_STORAGE_KEY = "aipify-platform-since-login-read";
 
-const EMPTY_SNAPSHOT: PlatformDashboardSnapshot = {
-  since: new Date().toISOString(),
-  new_customers: 0,
-  new_installations: 0,
-  trials_ending_7d: 0,
-  support_resolved: 0,
-  escalated_cases: 0,
-  waiting_human: 0,
-  open_cases: 0,
-  billing_events: 0,
-  follow_up_customers: 0,
-  system_incidents: 0,
-  failed_automations: 0,
-  system_warnings: 0,
-  new_ai_recommendations: 0,
-  automations_triggered: 0,
-  revenue_events: 0,
-};
-
 const OPERATIONAL_LINKS = [
   { href: "/platform/operations/platform-health", labelKey: "linkPlatformHealth" as const },
   { href: "/platform/operations/audit-logs", labelKey: "linkAuditLogs" as const },
@@ -175,6 +159,8 @@ export default function PlatformOverviewPanel({
   const [session, setSession] = useState<PlatformAdminSession | null>(null);
   const [snapshot, setSnapshot] = useState<PlatformDashboardSnapshot | null>(null);
   const [metrics, setMetrics] = useState<PlatformMetrics | null>(null);
+  const [healthProjection, setHealthProjection] = useState<OperationsHealthProjection | null>(null);
+  const [partialLoad, setPartialLoad] = useState(false);
   const [markedRead, setMarkedRead] = useState(false);
   const [expandedEvent, setExpandedEvent] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -185,53 +171,56 @@ export default function PlatformOverviewPanel({
     async function load() {
       setLoading(true);
       setLoadError(false);
+      setPartialLoad(false);
 
       try {
-        const supabase = createClient();
-        const sessionResult = await supabase.rpc("record_platform_admin_login");
-        const previousLogin =
-          sessionResult.data && typeof sessionResult.data === "object"
-            ? ((sessionResult.data as PlatformAdminSession).previous_login_at ?? null)
-            : null;
-
-        const [snapshotResult, metricsResult] = await Promise.all([
-          supabase.rpc("get_platform_dashboard_snapshot", { p_since: previousLogin }),
-          supabase.rpc("get_platform_metrics"),
-          supabase.rpc("record_executive_metric_snapshot"),
-        ]);
-
+        const res = await fetch("/api/platform/operations/overview", { cache: "no-store" });
         if (cancelled) return;
 
-        // Partial-load policy: KPIs need snapshot. Login session is optional
-        // (since-login window). Metrics enrich recommendations only.
-        const nextSession =
-          sessionResult.error || !sessionResult.data
-            ? null
-            : (sessionResult.data as PlatformAdminSession);
-        const nextSnapshot =
-          snapshotResult.error || !snapshotResult.data
-            ? null
-            : ({ ...EMPTY_SNAPSHOT, ...(snapshotResult.data as object) } as PlatformDashboardSnapshot);
-        const nextMetrics =
-          metricsResult.error || !metricsResult.data
-            ? null
-            : (metricsResult.data as PlatformMetrics);
+        if (res.status === 401 || res.status === 403) {
+          setSession(null);
+          setSnapshot(null);
+          setMetrics(null);
+          setHealthProjection(null);
+          setLoadError(true);
+          return;
+        }
 
-        setSession(
-          nextSession ?? {
-            admin_name: "",
-            previous_login_at: null,
-            last_login_at: new Date().toISOString(),
-          },
-        );
-        setSnapshot(nextSnapshot);
-        setMetrics(nextMetrics);
-        setLoadError(!nextSnapshot);
+        let payload: OperationsOverviewPayload | null = null;
+        try {
+          payload = (await res.json()) as OperationsOverviewPayload;
+        } catch {
+          setLoadError(true);
+          return;
+        }
+
+        setSession(payload.session ?? {
+          admin_name: "",
+          previous_login_at: null,
+          last_login_at: new Date().toISOString(),
+        });
+        setSnapshot(payload.snapshot);
+        setMetrics(payload.metrics);
+        setHealthProjection(payload.health ?? null);
+
+        const usable =
+          Boolean(payload.snapshot) ||
+          payload.health?.state === "ready" ||
+          payload.health?.state === "partial";
+
+        if (!usable || payload.loadState === "unavailable" || payload.loadState === "error") {
+          setLoadError(true);
+          return;
+        }
+
+        setPartialLoad(payload.loadState === "partial" || !payload.snapshot);
+        setLoadError(false);
       } catch {
         if (!cancelled) {
           setSession(null);
           setSnapshot(null);
           setMetrics(null);
+          setHealthProjection(null);
           setLoadError(true);
         }
       } finally {
@@ -288,7 +277,7 @@ export default function PlatformOverviewPanel({
     );
   }
 
-  if (loadError || !session || !snapshot) {
+  if (loadError || !session) {
     return (
       <div
         role="alert"
@@ -315,6 +304,17 @@ export default function PlatformOverviewPanel({
 
   const adminName = session.admin_name;
   const health = metrics ? getSystemHealth(metrics) : null;
+  const sharedHealthSummary = healthProjection
+    ? summarizeOperationsHealthStatus(healthProjection)
+    : "unknown";
+  const sharedHealthKind =
+    sharedHealthSummary === "operational"
+      ? "completed"
+      : sharedHealthSummary === "incident"
+        ? "not_allowed"
+        : sharedHealthSummary === "degraded"
+          ? "needs_attention"
+          : "information";
 
   return (
     <div className={PlatformLayoutClasses.page}>
@@ -323,10 +323,74 @@ export default function PlatformOverviewPanel({
         <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
       </header>
 
+      {partialLoad ? (
+        <div
+          role="status"
+          className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-50"
+        >
+          {labels.loadErrorMessage}
+          <button
+            type="button"
+            onClick={() => setReloadToken((token) => token + 1)}
+            className="ml-3 inline-flex font-semibold underline-offset-2 hover:underline"
+          >
+            {labels.retry}
+          </button>
+        </div>
+      ) : null}
+
       <section className={PlatformLayoutClasses.cardMuted}>
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-          {labels.operationalLinksTitle}
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+            {labels.operationalLinksTitle}
+          </h2>
+          <AipifyStatusBadge
+            kind={sharedHealthKind}
+            label={
+              sharedHealthSummary === "operational"
+                ? labels.priorityLabels.informational
+                : sharedHealthSummary === "unknown"
+                  ? labels.loadErrorTitle
+                  : labels.priorityLabels.important
+            }
+          />
+        </div>
+        {healthProjection?.observedAt ? (
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+            {healthProjection.observedAt}
+          </p>
+        ) : null}
+        {healthProjection && healthProjection.services.length > 0 ? (
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {healthProjection.services.slice(0, 6).map((service) => {
+              const kind =
+                service.stale || service.status === "degraded" || service.status === "maintenance"
+                  ? "needs_attention"
+                  : service.status === "incident"
+                    ? "not_allowed"
+                    : "completed";
+              const statusLabel =
+                service.stale
+                  ? labels.priorityLabels.important
+                  : service.status === "incident"
+                    ? labels.priorityLabels.critical
+                    : service.status === "operational"
+                      ? labels.priorityLabels.informational
+                      : labels.priorityLabels.important;
+              return (
+                <li
+                  key={service.key}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                >
+                  <span className="font-medium text-slate-800 dark:text-slate-100">
+                    {service.label}
+                  </span>
+                  <AipifyStatusBadge kind={kind} label={statusLabel} />
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
         <div className={`mt-3 ${PlatformLayoutClasses.navCardGrid}`}>
           {OPERATIONAL_LINKS.map((link) => (
             <Link
@@ -347,48 +411,52 @@ export default function PlatformOverviewPanel({
         touchLogin={false}
       />
 
-      <section className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50/70 via-white to-indigo-50/40 p-6 shadow-sm sm:p-8 dark:border-violet-900/40 dark:from-violet-950/30 dark:via-slate-950 dark:to-indigo-950/20">
-        <h2 className="text-lg font-semibold text-violet-900 dark:text-violet-200">
-          {labels.briefing.title}
-        </h2>
-        <p className="mt-4 text-base font-semibold text-gray-900 dark:text-slate-100">
-          {greeting.replace("{name}", adminName)}
-        </p>
-        <p className="mt-2 text-sm font-medium text-gray-600 dark:text-slate-400">
-          {labels.briefing.sinceVisit}
-        </p>
-        <ul className="mt-4 space-y-3">
-          {briefingItems.map((item) => (
-            <li
-              key={item.id}
-              className="flex flex-wrap items-start gap-2.5 rounded-xl bg-white/60 px-3 py-2.5 dark:bg-slate-900/50"
-            >
-              <PriorityBadge
-                priority={item.priority}
-                label={labels.priorityLabels[item.priority] ?? item.priority}
-              />
-              <span className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-                {item.message}
-              </span>
-            </li>
-          ))}
-        </ul>
-        {health ? (
-          <p className="mt-5 text-xs text-gray-500 dark:text-slate-400">
-            {labels.platformScore
-              .replace("{score}", String(health.score))
-              .replace("{label}", health.label)}
+      {snapshot ? (
+        <section className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50/70 via-white to-indigo-50/40 p-6 shadow-sm sm:p-8 dark:border-violet-900/40 dark:from-violet-950/30 dark:via-slate-950 dark:to-indigo-950/20">
+          <h2 className="text-lg font-semibold text-violet-900 dark:text-violet-200">
+            {labels.briefing.title}
+          </h2>
+          <p className="mt-4 text-base font-semibold text-gray-900 dark:text-slate-100">
+            {greeting.replace("{name}", adminName)}
           </p>
-        ) : null}
-      </section>
+          <p className="mt-2 text-sm font-medium text-gray-600 dark:text-slate-400">
+            {labels.briefing.sinceVisit}
+          </p>
+          <ul className="mt-4 space-y-3">
+            {briefingItems.map((item) => (
+              <li
+                key={item.id}
+                className="flex flex-wrap items-start gap-2.5 rounded-xl bg-white/60 px-3 py-2.5 dark:bg-slate-900/50"
+              >
+                <PriorityBadge
+                  priority={item.priority}
+                  label={labels.priorityLabels[item.priority] ?? item.priority}
+                />
+                <span className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+                  {item.message}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {health ? (
+            <p className="mt-5 text-xs text-gray-500 dark:text-slate-400">
+              {labels.platformScore
+                .replace("{score}", String(health.score))
+                .replace("{label}", health.label)}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
-      <RecommendedActionsPanel
-        title={labels.recommendedActions.title}
-        actions={recommendedActions}
-        priorityLabels={labels.priorityLabels}
-        suggestedActionLabel={labels.recommendedActions.suggestedAction}
-        empty={labels.recommendedActions.empty}
-      />
+      {snapshot ? (
+        <RecommendedActionsPanel
+          title={labels.recommendedActions.title}
+          actions={recommendedActions}
+          priorityLabels={labels.priorityLabels}
+          suggestedActionLabel={labels.recommendedActions.suggestedAction}
+          empty={labels.recommendedActions.empty}
+        />
+      ) : null}
 
       <AipifyBrainOverviewSection labels={labels.brain} />
 
@@ -396,54 +464,56 @@ export default function PlatformOverviewPanel({
 
       <PlatformLearningPanel labels={labels.learning} />
 
-      <section className={PlatformLayoutClasses.card}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
-            {labels.sinceLogin.title}
-          </h2>
-          <button
-            type="button"
-            onClick={handleMarkRead}
-            disabled={markedRead}
-            className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 transition hover:border-violet-200 hover:text-violet-700 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300"
-          >
-            {markedRead ? labels.sinceLogin.markedRead : labels.sinceLogin.markRead}
-          </button>
-        </div>
-        {markedRead ? (
-          <p className="mt-4 text-sm text-gray-500 dark:text-slate-400">{labels.sinceLogin.empty}</p>
-        ) : (
-          <>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {sinceLoginEvents.map((event) => (
-                <li key={event.id}>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpandedEvent((current) => (current === event.id ? null : event.id))
-                    }
-                    className="w-full rounded-xl bg-gray-50/80 px-4 py-3 text-left text-sm text-gray-700 ring-1 ring-gray-100 transition hover:ring-violet-200 dark:bg-slate-900/50 dark:text-slate-300 dark:ring-slate-800"
-                  >
-                    <span className="font-medium">{event.label}</span>
-                    {expandedEvent === event.id && event.href ? (
-                      <Link
-                        href={event.href}
-                        className="mt-2 block text-xs font-semibold text-violet-600 hover:text-violet-700"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {labels.sinceLogin.openModule} →
-                      </Link>
-                    ) : null}
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-sm text-violet-700 dark:text-violet-300">
-              {labels.sinceLogin.recommendationHint}
-            </p>
-          </>
-        )}
-      </section>
+      {snapshot ? (
+        <section className={PlatformLayoutClasses.card}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
+              {labels.sinceLogin.title}
+            </h2>
+            <button
+              type="button"
+              onClick={handleMarkRead}
+              disabled={markedRead}
+              className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 transition hover:border-violet-200 hover:text-violet-700 disabled:opacity-50 dark:border-slate-700 dark:text-slate-300"
+            >
+              {markedRead ? labels.sinceLogin.markedRead : labels.sinceLogin.markRead}
+            </button>
+          </div>
+          {markedRead ? (
+            <p className="mt-4 text-sm text-gray-500 dark:text-slate-400">{labels.sinceLogin.empty}</p>
+          ) : (
+            <>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {sinceLoginEvents.map((event) => (
+                  <li key={event.id}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setExpandedEvent((current) => (current === event.id ? null : event.id))
+                      }
+                      className="w-full rounded-xl bg-gray-50/80 px-4 py-3 text-left text-sm text-gray-700 ring-1 ring-gray-100 transition hover:ring-violet-200 dark:bg-slate-900/50 dark:text-slate-300 dark:ring-slate-800"
+                    >
+                      <span className="font-medium">{event.label}</span>
+                      {expandedEvent === event.id && event.href ? (
+                        <Link
+                          href={event.href}
+                          className="mt-2 block text-xs font-semibold text-violet-600 hover:text-violet-700"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {labels.sinceLogin.openModule} →
+                        </Link>
+                      ) : null}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm text-violet-700 dark:text-violet-300">
+                {labels.sinceLogin.recommendationHint}
+              </p>
+            </>
+          )}
+        </section>
+      ) : null}
 
       <p className="text-sm text-slate-500 dark:text-slate-400">{labels.note}</p>
     </div>

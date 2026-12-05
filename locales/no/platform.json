@@ -10210,6 +10210,20 @@
       "products": "Produkter",
       "support": "Support",
       "operations": "Drift"
-    }
+    },
+    "salesTrendTitle": "Bekreftet innbetaling per periode",
+    "mrrArrTitle": "Gjentakende inntekt (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Supportspesialist",
+    "analytics_ai": "Analysesenter",
+    "commerce_ai": "Handelsspesialist",
+    "assistant": "Kompis",
+    "moderation_ai": "Moderasjonssenter",
+    "executive_insights": "Lederbriefing",
+    "notifications": "Varsler",
+    "unknown": "Ukjent modul"
   }
 }

@@ -82,6 +82,8 @@ test("installation freshness never invents minutes when sync is missing", () => 
   // Active agreement without sync evidence is attention — not healthy/Frisk.
   assert.equal(health.health, "attention");
   assert.equal(health.automationActive, false);
+  // Never show verified 0 problems without fresh sync evidence.
+  assert.equal(health.issuesDetected, null);
 });
 
 test("publishAndVerify hub href lands on deployments without redirect hop", () => {

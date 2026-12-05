@@ -54,10 +54,16 @@ function parseService(raw: unknown): PlatformHealthService | null {
 
 function parseExecutiveSummary(raw: unknown): PlatformHealthExecutiveSummary {
   const row = asRecord(raw) ?? {};
+  // Never invent uptime — missing Core value stays 0 and projection nulls it when unverified.
+  const uptimeRaw = row.platform_uptime_pct;
+  const uptime =
+    uptimeRaw == null || uptimeRaw === ""
+      ? Number.NaN
+      : Number(uptimeRaw);
   return {
     active_organizations: asNumber(row.active_organizations),
     active_subscriptions: asNumber(row.active_subscriptions),
-    platform_uptime_pct: asNumber(row.platform_uptime_pct, 99.9),
+    platform_uptime_pct: Number.isFinite(uptime) ? uptime : 0,
     open_incidents: asNumber(row.open_incidents),
     resolved_incidents_this_month: asNumber(row.resolved_incidents_this_month),
     critical_alerts: asNumber(row.critical_alerts),

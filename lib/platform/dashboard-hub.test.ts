@@ -5,6 +5,7 @@ import {
   DASHBOARD_HUB_TABS,
   DASHBOARD_PERIOD_SERIES_AVAILABLE,
   dashboardHubHref,
+  dashboardPeriodToFinanceSeriesParams,
   parseDashboardHubTab,
   parseDashboardPeriod,
 } from "./dashboard-hub";
@@ -21,7 +22,9 @@ assert.equal(parseDashboardPeriod(null), "30d");
 assert.equal(parseDashboardPeriod("7d"), "7d");
 assert.equal(dashboardHubHref("overview"), "/platform");
 assert.equal(dashboardHubHref("support", "7d"), "/platform?tab=support&period=7d");
-assert.equal(DASHBOARD_PERIOD_SERIES_AVAILABLE, false);
+assert.equal(DASHBOARD_PERIOD_SERIES_AVAILABLE, true);
+assert.equal(dashboardPeriodToFinanceSeriesParams("7d").grain, "day");
+assert.equal(dashboardPeriodToFinanceSeriesParams("12m").grain, "month");
 
 const ROOT = process.cwd();
 for (const locale of LOCALES) {
@@ -44,7 +47,8 @@ const panel = readFileSync(
 );
 assert.match(panel, /data-dashboard-hub="v1"/);
 assert.match(panel, /parseDashboardHubTab/);
-assert.match(panel, /AipifyStatusBadge|AttentionStatusIcon/);
+assert.match(panel, /AipifyStatusBadge|AttentionStatusIcon|FinanceCashSeriesChart/);
+assert.match(panel, /finance-metrics/);
 assert.doesNotMatch(panel, /data-quick-action=/);
 
 console.log("dashboard-hub.test.ts: ok");

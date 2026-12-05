@@ -1,6 +1,25 @@
 import { NextResponse } from "next/server";
 import { parsePlatformHealthOperationsCenter } from "@/lib/platform-health-operations-center";
 import { createClient } from "@/lib/supabase/server";
+import {
+  projectOperationsHealthFromCenter,
+  unavailableOperationsHealthProjection,
+} from "@/lib/platform/operations-health-projection";
+
+function isMissingRpc(error: { message?: string; code?: string } | null): boolean {
+  const message = (error?.message ?? "").toLowerCase();
+  return (
+    message.includes("could not find the function") ||
+    message.includes("does not exist") ||
+    error?.code === "PGRST202" ||
+    error?.code === "42883"
+  );
+}
+
+function isUnauthorized(error: { message?: string } | null): boolean {
+  const message = (error?.message ?? "").toLowerCase();
+  return message.includes("not authorized") || message.includes("unauthorized");
+}
 
 export async function GET() {
   try {
@@ -8,19 +27,69 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json(
+        {
+          error: "Unauthorized",
+          projection: unavailableOperationsHealthProjection("session_required", "unauthorized"),
+        },
+        { status: 401 },
+      );
+    }
 
     const { data, error } = await supabase.rpc("get_platform_health_operations_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      if (isUnauthorized(error)) {
+        return NextResponse.json(
+          {
+            error: "Forbidden",
+            projection: unavailableOperationsHealthProjection("not_authorized", "unauthorized"),
+          },
+          { status: 403 },
+        );
+      }
+      if (isMissingRpc(error)) {
+        // Honest unavailable — no fabricated zero KPIs
+        return NextResponse.json({
+          coreContractMissing: true,
+          projection: unavailableOperationsHealthProjection(
+            "health_center_rpc_missing",
+            "unavailable",
+          ),
+        });
+      }
+      return NextResponse.json(
+        {
+          error: error.message,
+          projection: unavailableOperationsHealthProjection("health_center_read_failed", "error"),
+        },
+        { status: 400 },
+      );
+    }
 
     const parsed = parsePlatformHealthOperationsCenter(data);
-    if (!parsed) return NextResponse.json({ error: "Invalid response" }, { status: 500 });
+    if (!parsed) {
+      return NextResponse.json(
+        {
+          error: "Invalid response",
+          projection: unavailableOperationsHealthProjection("health_center_parse_failed", "error"),
+        },
+        { status: 500 },
+      );
+    }
 
-    return NextResponse.json(parsed);
+    return NextResponse.json({
+      ...parsed,
+      projection: projectOperationsHealthFromCenter(parsed),
+      coreContractMissing: false,
+    });
   } catch {
     return NextResponse.json(
-      { error: "Failed to load platform health operations center" },
-      { status: 500 }
+      {
+        error: "Failed to load platform health operations center",
+        projection: unavailableOperationsHealthProjection("health_center_exception", "error"),
+      },
+      { status: 500 },
     );
   }
 }

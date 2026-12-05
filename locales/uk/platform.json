@@ -10430,6 +10430,20 @@
       "products": "Продукти",
       "support": "Підтримка",
       "operations": "Операції"
-    }
+    },
+    "salesTrendTitle": "Підтверджені надходження за період",
+    "mrrArrTitle": "Регулярний дохід (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Спеціаліст підтримки",
+    "analytics_ai": "Аналітичний центр",
+    "commerce_ai": "Спеціаліст комерції",
+    "assistant": "Companion",
+    "moderation_ai": "Центр модерації",
+    "executive_insights": "Короткий звіт керівництва",
+    "notifications": "Сповіщення",
+    "unknown": "Невідомий модуль"
   }
 }

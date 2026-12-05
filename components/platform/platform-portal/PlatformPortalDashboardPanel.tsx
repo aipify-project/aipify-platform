@@ -32,9 +32,9 @@ import { mapLookupLabel } from "@/lib/platform-portal/business-language";
 import type { PlatformNavGroupConfig } from "@/lib/platform/build-nav";
 import {
   DASHBOARD_HUB_TABS,
-  DASHBOARD_PERIOD_SERIES_AVAILABLE,
   DASHBOARD_PERIODS,
   dashboardHubHref,
+  dashboardPeriodToFinanceSeriesParams,
   parseDashboardHubTab,
   parseDashboardPeriod,
   type DashboardHubTab,
@@ -42,10 +42,20 @@ import {
   type DashboardPeriodId,
 } from "@/lib/platform/dashboard-hub";
 import { formatEconomyMoney } from "@/lib/platform/economy-display";
+import {
+  PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE,
+  formatCurrencyMapDisplay,
+  parsePlatformFinanceMrrPayload,
+  parsePlatformFinanceSeriesPayload,
+  type PlatformFinanceMrrPayload,
+  type PlatformFinanceSeriesPayload,
+} from "@/lib/platform-portal/finance-metrics-contract";
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import { PlatformLayoutClasses } from "@/lib/design";
 import type { PlatformSuperAdminInsightLabels } from "@/lib/super-portal/platform-insight-labels";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { FinanceCashSeriesChart } from "@/components/platform/billing/FinanceCashSeriesChart";
 import PlatformSuperAdminInsightPanel from "./PlatformSuperAdminInsightPanel";
 
 type PlatformPortalDashboardPanelProps = {
@@ -423,6 +433,8 @@ export function PlatformPortalDashboardPanel({
   );
   const [dashboard, setDashboard] = useState<PlatformPortalDashboard | null>(null);
   const [live, setLive] = useState<PlatformDashboardLiveView | null>(null);
+  const [financeMrr, setFinanceMrr] = useState<PlatformFinanceMrrPayload | null>(null);
+  const [cashSeries, setCashSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
 
@@ -432,8 +444,17 @@ export function PlatformPortalDashboardPanel({
     setDashboard(null);
     setLive(null);
 
+    const seriesParams = dashboardPeriodToFinanceSeriesParams(period);
+    const seriesUrl =
+      `/api/platform/billing/finance-metrics?view=series&metric=gross_collected_cash` +
+      `&grain=${seriesParams.grain}&from=${seriesParams.from}&to=${seriesParams.to}`;
+
     try {
-      const res = await fetch("/api/platform-portal/dashboard");
+      const [res, mrrRes, seriesRes] = await Promise.all([
+        fetch("/api/platform-portal/dashboard"),
+        fetch("/api/platform/billing/finance-metrics?view=mrr"),
+        fetch(seriesUrl),
+      ]);
       if (!res.ok) {
         setLoadError(true);
         return;
@@ -455,12 +476,32 @@ export function PlatformPortalDashboardPanel({
 
       setDashboard(parsed);
       setLive(toPlatformDashboardLiveView(payload));
+
+      if (mrrRes.ok) {
+        try {
+          setFinanceMrr(parsePlatformFinanceMrrPayload(await mrrRes.json()));
+        } catch {
+          setFinanceMrr(null);
+        }
+      } else {
+        setFinanceMrr(null);
+      }
+
+      if (seriesRes.ok) {
+        try {
+          setCashSeries(parsePlatformFinanceSeriesPayload(await seriesRes.json()));
+        } catch {
+          setCashSeries(null);
+        }
+      } else {
+        setCashSeries(null);
+      }
     } catch {
       setLoadError(true);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [period]);
 
   useEffect(() => {
     void load();
@@ -798,26 +839,76 @@ export function PlatformPortalDashboardPanel({
             />
           </dl>
 
-          {!DASHBOARD_PERIOD_SERIES_AVAILABLE || activeTab === "sales" ? (
-            <div
-              className="mt-5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 dark:border-slate-700 dark:bg-slate-900/40"
-              data-area="sales-period-series"
-            >
-              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-                {hubLabels.chartUnavailableTitle}
-              </h3>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                {hubLabels.periodSeriesUnavailable}
-              </p>
-              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                {hubLabels.mrrArrUnavailable}
-              </p>
-              <Link
-                href="/platform/billing/sales"
-                className="mt-3 inline-flex text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
-              >
-                {labels.openAllSales}
-              </Link>
+          {activeTab === "overview" || activeTab === "sales" ? (
+            <div className="mt-5 space-y-4" data-area="sales-period-series">
+              <FinanceCashSeriesChart
+                series={cashSeries}
+                locale={locale}
+                unavailable={
+                  cashSeries?.state === "unavailable"
+                    ? hubLabels.periodSeriesUnavailable
+                    : labels.unavailable
+                }
+                title={hubLabels.salesTrendTitle}
+                hint={
+                  financeMrr?.cashVsAccountingNote ?? PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE
+                }
+                periodLabel={
+                  period === "7d"
+                    ? hubLabels.period7d
+                    : period === "30d"
+                      ? hubLabels.period30d
+                      : hubLabels.period12m
+                }
+              />
+              <div className="rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-700 dark:bg-slate-950">
+                <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  {hubLabels.mrrArrTitle}
+                </h3>
+                <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <dt className="text-xs uppercase tracking-wide text-slate-500">
+                      {hubLabels.mrrLabel}
+                    </dt>
+                    <dd className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      {financeMrr
+                        ? formatCurrencyMapDisplay(
+                            financeMrr.mrrByCurrency,
+                            financeMrr.mrrState,
+                            hubLabels.mrrArrUnavailable,
+                            (amount, currency) => formatAppMoney(amount, currency, locale),
+                          )
+                        : hubLabels.mrrArrUnavailable}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs uppercase tracking-wide text-slate-500">
+                      {hubLabels.arrLabel}
+                    </dt>
+                    <dd className="mt-1 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      {financeMrr
+                        ? formatCurrencyMapDisplay(
+                            financeMrr.arrByCurrency,
+                            financeMrr.mrrState,
+                            hubLabels.mrrArrUnavailable,
+                            (amount, currency) => formatAppMoney(amount, currency, locale),
+                          )
+                        : hubLabels.mrrArrUnavailable}
+                    </dd>
+                  </div>
+                </dl>
+                {financeMrr?.mrrDefinition ? (
+                  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                    {financeMrr.mrrDefinition}
+                  </p>
+                ) : null}
+                <Link
+                  href="/platform/billing"
+                  className="mt-3 inline-flex text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
+                >
+                  {labels.openAllSales}
+                </Link>
+              </div>
             </div>
           ) : null}
 

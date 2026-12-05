@@ -10430,6 +10430,20 @@
       "products": "Produkty",
       "support": "Wsparcie",
       "operations": "Operacje"
-    }
+    },
+    "salesTrendTitle": "Potwierdzone wpłaty w okresie",
+    "mrrArrTitle": "Przychód cykliczny (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Specjalista wsparcia",
+    "analytics_ai": "Centrum analityki",
+    "commerce_ai": "Specjalista handlu",
+    "assistant": "Companion",
+    "moderation_ai": "Centrum moderacji",
+    "executive_insights": "Briefing kierowniczy",
+    "notifications": "Powiadomienia",
+    "unknown": "Nieznany moduł"
   }
 }

@@ -9930,6 +9930,20 @@
       "products": "Produkter",
       "support": "Support",
       "operations": "Drift"
-    }
+    },
+    "salesTrendTitle": "Bekræftet indbetaling pr. periode",
+    "mrrArrTitle": "Tilbagevendende omsætning (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Supportspecialist",
+    "analytics_ai": "Analysecenter",
+    "commerce_ai": "Handelsspecialist",
+    "assistant": "Kompis",
+    "moderation_ai": "Modereringscenter",
+    "executive_insights": "Lederbriefing",
+    "notifications": "Notifikationer",
+    "unknown": "Ukendt modul"
   }
 }

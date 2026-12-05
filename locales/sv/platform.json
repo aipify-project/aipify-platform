@@ -10430,6 +10430,20 @@
       "products": "Produkter",
       "support": "Support",
       "operations": "Drift"
-    }
+    },
+    "salesTrendTitle": "Bekräftad inbetalning per period",
+    "mrrArrTitle": "Återkommande intäkt (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Supportspecialist",
+    "analytics_ai": "Analyscenter",
+    "commerce_ai": "Handelsspecialist",
+    "assistant": "Kompis",
+    "moderation_ai": "Modereringscenter",
+    "executive_insights": "Ledningsbriefing",
+    "notifications": "Aviseringar",
+    "unknown": "Okänd modul"
   }
 }
