@@ -1,0 +1,136 @@
+# RESULT — Staging apply Platform Finance MRR / ARR / metric series V1
+Date: 2026-12-05
+Agent: 1 (Finance Center Phase B Core)
+Feature owner: PLATFORM ADMIN
+Shared read contract: Agent 2 via `lib/platform-portal/finance-metrics-contract.ts`
+
+================================================================================
+STATUS
+================================================================================
+
+| Flag | Value |
+|------|-------|
+| STAGING_SQL_APPLY | YES — exact once on auedugihkduoaikfusqe |
+| STAGING_PREFLIGHT | PASS |
+| STAGING_POSTFLIGHT | PASS |
+| STAGING_E2E | PASS |
+| PRODUCTION_SQL | NO |
+| STRIPE_WRITES | NO |
+| FINANCIAL_MUTATIONS | NO |
+| PRODUCTION_FIXTURES | NO |
+| FABRICATED_METRICS | NO |
+| AUTOMATIC_ROLLBACK | NO |
+| OVERALL_STAGING_COMPLETE | true |
+| PRODUCTION_YES_PACK | SEALED — SQL_APPLY=NO until separate owner YES |
+
+Owner token executed:
+  YES_STAGING_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+
+Environment:
+  Staging Supabase project ref: auedugihkduoaikfusqe
+  Production qbcqoixhrvhnuwphefvw: NOT touched
+
+PR #847: MERGED (0963ce3a87c163e0e266a88fd7f1ae191ddaf9d0)
+Immutable SQL artifact commit: fd1db14c6131a4345ef6ed98a75060e04fc237e9
+
+================================================================================
+SEALED ARTIFACTS VERIFIED BEFORE APPLY
+================================================================================
+
+| File | Expected SHA256 | Match |
+|------|-----------------|-------|
+| docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql | 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52 | YES |
+| docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c | YES |
+| docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 | YES |
+
+Git blob at fd1db14c matches forward SHA256 (immutable).
+
+Apply runner (local, not required for SQL bytes):
+  scripts/staging/finance-mrr-arr-metric-series-v1-staging-apply.mjs
+
+================================================================================
+PREFLIGHT (PASS)
+================================================================================
+- Exact owner YES + Staging ref binding enforced
+- SHA256 forward / rollback / verify matched pack
+- Artifact commit blob matched forward SHA
+- Base objects present: subscriptions, payment_events, customers, organizations, companies, is_platform_admin()
+- Preserve inventory (Staging): evt_ payment_events=0 · SPA table present count=0 · invoices table absent (null-safe)
+
+================================================================================
+APPLY (PASS — once)
+================================================================================
+Forward SQL applied exactly once via Supabase Management API to auedugihkduoaikfusqe.
+Created / replaced (additive, security definer, search_path=public):
+  - public._platform_finance_metrics_definition_version()
+  - public._platform_finance_normalize_monthly_amount(numeric, text)
+  - public._platform_finance_eligible_recurring_subscriptions()
+  - public.get_platform_finance_mrr_by_currency()
+  - public.get_platform_finance_metric_series(text, date, date, text)
+Definition version live: finance_metrics_v1_20261205
+No payment_events / subscriptions / SPA / invoice row mutations.
+No Stripe calls.
+
+================================================================================
+POSTFLIGHT + FUNCTIONAL E2E (PASS)
+================================================================================
+
+1. RPCs present
+   mrr_rpc=true · series_rpc=true
+
+2. Authoritative current MRR / ARR
+   get_platform_finance_mrr_by_currency():
+     mrr_state=value
+     mrr_by_currency={} · arr_by_currency={}
+     eligible_subscription_count=0
+     arr_derived_from=mrr_by_currency_x_12
+     definition_version=finance_metrics_v1_20261205
+   → verified zero (empty currency maps), not unavailable, not fabricated
+
+3. Historical series honesty
+   metric=mrr / arr → state=unavailable
+   reason=historical_mrr_snapshots_not_persisted
+   → no invented historical MRR
+
+4. Cash series
+   metric=gross_collected_cash → state=value · rows=[] (verified empty Staging cash)
+   per-currency contract + fx_note present; no cross-currency sum
+
+5. Exclusions (source + rolled-back SPA proof)
+   Eligible set excludes: lifetime · one-time · free (≤0) · platform-own · SPA paid license activations · inactive
+   Monthly / annual normalization helper present
+   SPA exclusion proof: temporary active subscription + SPA activation → not counted; transaction ROLLED BACK (no residual rows)
+
+6. Economic deduplication (source contract)
+   series body uses economic_key · evt_% filter · superseded_by_canonical_evt exclusion
+
+7. Access control
+   authenticated EXECUTE=true (RPC still gated by is_platform_admin() inside)
+   anon EXECUTE=false · public EXECUTE=false
+   Unauthenticated / non-admin path denied (apply runner JWT E2E)
+
+8. Preserve
+   Staging financial tables unchanged in row counts after apply
+   Production untouched
+   Rollback available (DROP FUNCTION only) — NOT executed (AUTOMATIC_ROLLBACK=NO)
+
+9. Shared UI contract
+   lib/platform-portal/finance-metrics-contract.ts
+   PLATFORM_FINANCE_METRICS_DEFINITION_VERSION = finance_metrics_v1_20261205
+   Finance Center Overview + API /api/platform/billing/finance-metrics consume same payload shapes for Agent 2 Dashboard reuse
+
+================================================================================
+GATES FOR PRODUCTION
+================================================================================
+All Staging gates required by the Staging YES pack: PASS.
+Sealed Production YES pack authored separately — SQL_APPLY remains NO until exact Production owner YES.
+
+Preserve on Production apply (must appear in Production preflight):
+  - LIVE Stripe payment_succeeded ≈ 499,00 NOK (evt_1UhA4zJY%)
+  - SPA Starter activation for that payment
+  - Historical AIP-INV-000001 EUR 299,00
+  - No Sales Register reset · no FX mix · no fabricated MRR history
+
+================================================================================
+END STAGING RESULT
+================================================================================
