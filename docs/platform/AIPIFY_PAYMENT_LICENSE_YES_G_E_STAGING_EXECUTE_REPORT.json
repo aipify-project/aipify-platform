@@ -117,7 +117,7 @@
       "assert_license_capacity_present": false
     },
     "verifyPass": true,
-    "assertLicenseCapacity": "N/A_MISSING_ON_STAGING"
+    "assertLicenseCapacity": "NOT_RUN"
   },
   "authE2E": {
     "pass": true,
