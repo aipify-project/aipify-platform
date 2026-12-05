@@ -1376,7 +1376,9 @@
       "activation_email_unverified": "Potwierdź adres e-mail przed otwarciem obszaru roboczego.",
       "activation_conflict": "Ten zakup wymaga bezpiecznej weryfikacji, zanim będzie mógł dołączyć do istniejącej organizacji.",
       "payment_not_verified": "Płatność nie została jeszcze potwierdzona. Dostęp pozostaje zamknięty do zakończenia weryfikacji.",
-      "unauthorized": "Musisz się zalogować, aby kontynuować ten krok."
+      "unauthorized": "Musisz się zalogować, aby kontynuować ten krok.",
+      "stripe_live_required": "Płatna kasa jest niedostępna w tym środowisku.",
+      "stripe_permission_denied": "Nie można autoryzować płatności. Spróbuj ponownie później."
     },
     "status": {
       "checkout_closed": "Kasa jest zamknięta",

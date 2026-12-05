@@ -8935,7 +8935,9 @@
       "activation_email_unverified": "Confirm your email before opening the workspace.",
       "activation_conflict": "This purchase needs a secure review before it can join an existing organization.",
       "payment_not_verified": "Payment is not confirmed yet. Access stays closed until verification completes.",
-      "unauthorized": "You need to sign in to continue this step."
+      "unauthorized": "You need to sign in to continue this step.",
+      "stripe_live_required": "Paid checkout is not available in this environment.",
+      "stripe_permission_denied": "Payment could not be authorized. Please try again later."
     },
     "status": {
       "checkout_closed": "Checkout is closed",

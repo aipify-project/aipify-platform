@@ -23,6 +23,8 @@ export const PUBLIC_CHECKOUT_ERROR_CODES = [
   "return_url_rejected",
   "active_entitlement_exists",
   "stripe_error",
+  "stripe_live_required",
+  "stripe_permission_denied",
   "activation_token_invalid",
   "activation_token_expired",
   "activation_email_unverified",

@@ -1142,7 +1142,9 @@
       "activation_email_unverified": "Confirma tu correo electrónico antes de abrir el espacio de trabajo.",
       "activation_conflict": "Esta compra necesita una revisión segura antes de unirse a una organización existente.",
       "payment_not_verified": "El pago aún no está confirmado. El acceso permanece cerrado hasta completar la verificación.",
-      "unauthorized": "Debes iniciar sesión para continuar este paso."
+      "unauthorized": "Debes iniciar sesión para continuar este paso.",
+      "stripe_live_required": "El pago no está disponible en este entorno.",
+      "stripe_permission_denied": "No se pudo autorizar el pago. Inténtalo de nuevo más tarde."
     },
     "status": {
       "checkout_closed": "El pago está cerrado",

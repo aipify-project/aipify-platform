@@ -30,21 +30,16 @@ export type CreatePublicCheckoutSessionInput = {
 
 export type CreatePublicCheckoutSessionResult =
   | Extract<PublicCheckoutPrepareResult, { ok: true; status: "redirect_free_registration" }>
+  | Extract<PublicCheckoutPrepareResult, { ok: false }>
   | {
       ok: true;
       status: "session_prepared";
       checkoutUrl: string | null;
-      sessionId: string | null;
+      sessionId?: string | null;
       intent: PublicCheckoutPreparedIntent;
       cancelHref: string;
       replayed: boolean;
       message: "checkout_session_created" | "checkout_gate_holds_session" | "stripe_demo_blocked";
-    }
-  | {
-      ok: false;
-      error: PublicCheckoutErrorCode;
-      message: string;
-      cancelHref?: string;
     };
 
 export async function createPublicCheckoutSession(
@@ -64,10 +59,19 @@ export async function createPublicCheckoutSession(
   if (!prepared.ok) return prepared;
   if (prepared.status === "redirect_free_registration") return prepared;
 
-  // Gate closed path already returned above from prepare.
-  // When gate open but prepare returned session_prepared with null URL (factory not yet invoked).
+  // Gate closed path already returned above from prepare as ok:false.
+  // If prepare somehow returned session_prepared while gate closed, pass through.
   if (!gate.publicCheckoutEnabled) {
-    return prepared;
+    return {
+      ok: true,
+      status: "session_prepared",
+      checkoutUrl: null,
+      sessionId: null,
+      intent: prepared.intent,
+      cancelHref: prepared.cancelHref,
+      replayed: prepared.replayed,
+      message: "checkout_gate_holds_session",
+    };
   }
 
   const resolved = resolvePurchasableOffer({

@@ -9169,7 +9169,9 @@
       "activation_email_unverified": "Bekräfta din e-post innan du öppnar arbetsytan.",
       "activation_conflict": "Det här köpet behöver en säker granskning innan det kan kopplas till en befintlig organisation.",
       "payment_not_verified": "Betalningen är inte bekräftad ännu. Åtkomst förblir stängd tills verifieringen är klar.",
-      "unauthorized": "Du måste logga in för att fortsätta det här steget."
+      "unauthorized": "Du måste logga in för att fortsätta det här steget.",
+      "stripe_live_required": "Betald kassa är inte tillgänglig i den här miljön.",
+      "stripe_permission_denied": "Betalningen kunde inte auktoriseras. Försök igen senare."
     },
     "status": {
       "checkout_closed": "Kassan är stängd",

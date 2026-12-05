@@ -9169,7 +9169,9 @@
       "activation_email_unverified": "Bekræft din e-mail, før du åbner arbejdsområdet.",
       "activation_conflict": "Dette køb kræver en sikker gennemgang, før det kan knyttes til en eksisterende organisation.",
       "payment_not_verified": "Betaling er ikke bekræftet endnu. Adgang forbliver lukket, indtil verificering er fuldført.",
-      "unauthorized": "Du skal logge ind for at fortsætte dette trin."
+      "unauthorized": "Du skal logge ind for at fortsætte dette trin.",
+      "stripe_live_required": "Betalt kasse er ikke tilgængelig i dette miljø.",
+      "stripe_permission_denied": "Betaling kunne ikke autoriseres. Prøv igen senere."
     },
     "status": {
       "checkout_closed": "Kassen er lukket",
