@@ -33,7 +33,6 @@ function article(partial: Partial<KnowledgeArticle> & Pick<KnowledgeArticle, "id
       { locale: "da", translation_status: "pending", updated_at: "" },
       { locale: "pl", translation_status: "pending", updated_at: "" },
       { locale: "uk", translation_status: "pending", updated_at: "" },
-      { locale: "es", translation_status: "pending", updated_at: "" },
     ],
     created_at: "",
     updated_at: "",
