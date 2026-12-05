@@ -23,6 +23,7 @@ import {
   createBootstrapCategoryRegistry,
   createCoreCategoryRegistry,
   renameCategoryNode,
+  reorderCategoryNode,
   upsertCategoryNode,
   type KnowledgeCategoryNode,
   type KnowledgeCategoryRegistry,
@@ -108,12 +109,78 @@ export function PlatformKnowledgeAdminPanel({
   );
   const [categoryDraftKey, setCategoryDraftKey] = useState("");
   const [categoryDraftLabel, setCategoryDraftLabel] = useState("");
-  const [editor, setEditor] = useState<EditorState>(() => emptyEditor("general"));
+  const [editor, setEditor] = useState<EditorState>(() => emptyEditor(""));
   const [csvOpen, setCsvOpen] = useState(false);
+  const [categoryBusy, setCategoryBusy] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const HelpIcon = AIPIFY_ICONS["comm.support"].component;
   const FolderIcon = AIPIFY_ICONS["nav.knowledge"].component;
   const bulkBlocked = !assertBulkPublicationAllowed().ok;
+
+  const reloadCategories = useCallback(async () => {
+    try {
+      const res = await fetch("/api/platform-knowledge-evolution/categories", {
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as {
+        persistence?: string;
+        nodes?: KnowledgeCategoryNode[];
+      };
+      if (json.persistence === "core" && Array.isArray(json.nodes) && json.nodes.length > 0) {
+        setCategoryRegistry(createCoreCategoryRegistry(json.nodes));
+      }
+    } catch {
+      // Keep current registry when Core categories are unavailable.
+    }
+  }, []);
+
+  const persistCategoryUpsert = useCallback(
+    async (input: {
+      category_key: string;
+      label: string;
+      parent_key?: string | null;
+      sort_order?: number;
+    }) => {
+      setCategoryBusy(true);
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/categories", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(input),
+        });
+        if (!res.ok) return false;
+        await reloadCategories();
+        return true;
+      } catch {
+        return false;
+      } finally {
+        setCategoryBusy(false);
+      }
+    },
+    [reloadCategories],
+  );
+
+  const persistCategoryArchive = useCallback(
+    async (categoryKey: string) => {
+      setCategoryBusy(true);
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/categories", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ category_key: categoryKey }),
+        });
+        if (!res.ok) return false;
+        await reloadCategories();
+        return true;
+      } catch {
+        return false;
+      } finally {
+        setCategoryBusy(false);
+      }
+    },
+    [reloadCategories],
+  );
 
   const load = useCallback(async () => {
     abortRef.current?.abort();
@@ -164,24 +231,8 @@ export function PlatformKnowledgeAdminPanel({
   }, [load]);
 
   useEffect(() => {
-    void (async () => {
-      try {
-        const res = await fetch("/api/platform-knowledge-evolution/categories", {
-          cache: "no-store",
-        });
-        if (!res.ok) return;
-        const json = (await res.json()) as {
-          persistence?: string;
-          nodes?: KnowledgeCategoryNode[];
-        };
-        if (json.persistence === "core" && Array.isArray(json.nodes) && json.nodes.length > 0) {
-          setCategoryRegistry(createCoreCategoryRegistry(json.nodes));
-        }
-      } catch {
-        // Keep bootstrap registry when Core categories are unavailable.
-      }
-    })();
-  }, []);
+    void reloadCategories();
+  }, [reloadCategories]);
 
   const localeOptions = useMemo(() => buildKnowledgeLocaleFilterOptions(articles), [articles]);
   const completeness = useMemo(() => evaluateTranslationCompleteness(articles), [articles]);
@@ -564,15 +615,31 @@ export function PlatformKnowledgeAdminPanel({
             <div className="flex flex-wrap gap-1">
               <button
                 type="button"
-                className="rounded-lg bg-violet-700 px-2 py-1 text-[11px] font-medium text-white"
+                disabled={categoryBusy || !categoryDraftKey.trim()}
+                className="rounded-lg bg-violet-700 px-2 py-1 text-[11px] font-medium text-white disabled:opacity-50"
                 onClick={() => {
                   if (!categoryDraftKey.trim()) return;
+                  const key = categoryDraftKey.trim();
+                  const label = categoryDraftLabel.trim() || key;
+                  const parentKey =
+                    filters.categoryKey !== "all" ? filters.categoryKey : null;
+                  if (coreCategories) {
+                    void persistCategoryUpsert({
+                      category_key: key,
+                      label,
+                      parent_key: parentKey,
+                    }).then((ok) => {
+                      if (!ok) return;
+                      setCategoryDraftKey("");
+                      setCategoryDraftLabel("");
+                    });
+                    return;
+                  }
                   setCategoryRegistry((prev) =>
                     upsertCategoryNode(prev, {
-                      key: categoryDraftKey,
-                      label: categoryDraftLabel || categoryDraftKey,
-                      parentKey:
-                        filters.categoryKey !== "all" ? filters.categoryKey : null,
+                      key,
+                      label,
+                      parentKey,
                     }),
                   );
                   setCategoryDraftKey("");
@@ -585,11 +652,28 @@ export function PlatformKnowledgeAdminPanel({
                 <>
                   <button
                     type="button"
-                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium"
+                    disabled={categoryBusy || !categoryDraftLabel.trim()}
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium disabled:opacity-50"
                     onClick={() => {
                       if (!categoryDraftLabel.trim()) return;
+                      const label = categoryDraftLabel.trim();
+                      if (coreCategories) {
+                        const node = categoryRegistry.nodes.find(
+                          (entry) => entry.key === filters.categoryKey,
+                        );
+                        void persistCategoryUpsert({
+                          category_key: filters.categoryKey,
+                          label,
+                          parent_key: node?.parentKey ?? null,
+                          sort_order: node?.sortOrder,
+                        }).then((ok) => {
+                          if (!ok) return;
+                          setCategoryDraftLabel("");
+                        });
+                        return;
+                      }
                       setCategoryRegistry((prev) =>
-                        renameCategoryNode(prev, filters.categoryKey, categoryDraftLabel),
+                        renameCategoryNode(prev, filters.categoryKey, label),
                       );
                       setCategoryDraftLabel("");
                     }}
@@ -598,8 +682,94 @@ export function PlatformKnowledgeAdminPanel({
                   </button>
                   <button
                     type="button"
-                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium"
+                    disabled={categoryBusy}
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium disabled:opacity-50"
                     onClick={() => {
+                      void (async () => {
+                        const before = categoryRegistry.nodes.find(
+                          (entry) => entry.key === filters.categoryKey,
+                        );
+                        const reordered = reorderCategoryNode(
+                          categoryRegistry,
+                          filters.categoryKey,
+                          "up",
+                        );
+                        const changed = reordered.nodes.filter((node) => {
+                          const prior = categoryRegistry.nodes.find((entry) => entry.key === node.key);
+                          return prior && prior.sortOrder !== node.sortOrder;
+                        });
+                        if (!before || changed.length === 0) return;
+                        if (coreCategories) {
+                          for (const node of changed) {
+                            const ok = await persistCategoryUpsert({
+                              category_key: node.key,
+                              label: node.label,
+                              parent_key: node.parentKey,
+                              sort_order: node.sortOrder,
+                            });
+                            if (!ok) return;
+                          }
+                          return;
+                        }
+                        setCategoryRegistry(reordered);
+                      })();
+                    }}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    disabled={categoryBusy}
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium disabled:opacity-50"
+                    onClick={() => {
+                      void (async () => {
+                        const before = categoryRegistry.nodes.find(
+                          (entry) => entry.key === filters.categoryKey,
+                        );
+                        const reordered = reorderCategoryNode(
+                          categoryRegistry,
+                          filters.categoryKey,
+                          "down",
+                        );
+                        const changed = reordered.nodes.filter((node) => {
+                          const prior = categoryRegistry.nodes.find((entry) => entry.key === node.key);
+                          return prior && prior.sortOrder !== node.sortOrder;
+                        });
+                        if (!before || changed.length === 0) return;
+                        if (coreCategories) {
+                          for (const node of changed) {
+                            const ok = await persistCategoryUpsert({
+                              category_key: node.key,
+                              label: node.label,
+                              parent_key: node.parentKey,
+                              sort_order: node.sortOrder,
+                            });
+                            if (!ok) return;
+                          }
+                          return;
+                        }
+                        setCategoryRegistry(reordered);
+                      })();
+                    }}
+                  >
+                    ↓
+                  </button>
+                  <button
+                    type="button"
+                    disabled={categoryBusy}
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium disabled:opacity-50"
+                    onClick={() => {
+                      if (coreCategories) {
+                        void persistCategoryArchive(filters.categoryKey).then((ok) => {
+                          if (!ok) return;
+                          setFilters((prev) => ({
+                            ...prev,
+                            categoryKey: "all",
+                            subcategoryKey: "all",
+                          }));
+                        });
+                        return;
+                      }
                       setCategoryRegistry((prev) =>
                         archiveCategoryNode(prev, filters.categoryKey),
                       );
@@ -851,6 +1021,25 @@ export function PlatformKnowledgeAdminPanel({
                 disabled={busy || !editor.title.trim()}
                 className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
                 onClick={() => void saveDraft()}
+              >
+                {labels.saveDraft}
+              </button>
+            ) : null}
+            {editor.articleId ? (
+              <button
+                type="button"
+                disabled={busy}
+                className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
+                onClick={() =>
+                  void runAction({
+                    action: "update_article_metadata",
+                    article_id: editor.articleId,
+                    title: editor.title.trim(),
+                    summary: editor.body.trim(),
+                    category_key: editor.categoryKey.trim().toLowerCase() || null,
+                    subcategory_key: editor.subcategoryKey.trim().toLowerCase() || null,
+                  })
+                }
               >
                 {labels.saveDraft}
               </button>

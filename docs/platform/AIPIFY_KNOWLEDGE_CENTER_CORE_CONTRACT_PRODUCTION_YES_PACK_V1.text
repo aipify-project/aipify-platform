@@ -1,0 +1,37 @@
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Environment: Production qbcqoixhrvhnuwphefvw ONLY
+Prerequisite: Staging remaining PASS
+  YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+
+Exact YES token:
+YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V1_QBCQOIX
+
+Also require:
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_EXECUTE=1
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+Apply:
+  docs/platform/sql-candidates/20261205121000_production_knowledge_center_core_contract_v1.sql
+  SHA256: 99749299ee797436022ceb78b21ee06a82baba4eff3ec1054b3d21613cb1c321
+
+Rollback:
+  docs/platform/sql-candidates/production_knowledge_center_core_contract_rollback_v1.sql
+  SHA256: e0d7f605d7899339424f8aaf89df4cbe8ebb85823f1621fcc0e64f8b76190b43
+
+Supersedes narrower pack:
+  docs/platform/AIPIFY_KNOWLEDGE_OWNER_QA_METADATA_BACKFILL_PRODUCTION_YES_PACK_V1.text
+  (do not apply both — this consolidated pack includes projection + five-draft backfill + contract)
+
+Observed BEFORE (Production RO):
+Five pkcsv-faq-owner-qa-% drafts: audiences match CSV; category/external_id/locale NULL.
+_kel278 projection lacks category_key/external_id (pre-apply).
+FAQ published count must remain unchanged (6451 UnoNight records preserved).
+
+Expected AFTER:
+Projection includes category/external_id/locale/subcategory/ownership + canonical/source fields.
+Five drafts backfilled to original CSV metadata; audiences unchanged; workflow draft.
+import/create/update_article_metadata persist full metadata contract.
+No bulk publication. No customer Kompis distribution.

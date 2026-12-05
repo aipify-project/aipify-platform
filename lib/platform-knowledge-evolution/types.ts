@@ -59,6 +59,9 @@ export type KnowledgeArticle = {
   audiences?: string[];
   product_refs?: string[];
   panel_refs?: string[];
+  canonical_url?: string | null;
+  source_ref?: string | null;
+  source_content_hash?: string | null;
 };
 
 export type KnowledgeGap = {
