@@ -63,10 +63,26 @@ TESTS (once)
   npx tsx lib/marketing/public-brand-shell-correction.test.ts → PASS
 
 ======================================================================
+PREVIEW (green checks — not Production)
+======================================================================
+  PR: https://github.com/aipify-project/aipify-platform/pull/889
+  Commit: 70afc3cf035e03a98b5a86df354de69b139ccaec
+  Checks: Vercel aipify-platform + aipify-platform-iz5z PASS
+  Preview (iz5z / public):
+    https://aipify-platform-iz5z-ii5llm991-unonight-platform-s-projects.vercel.app/
+    https://aipify-platform-iz5z-ii5llm991-unonight-platform-s-projects.vercel.app/sales-partner
+    Alias: https://aipify-platform-iz5z-git-ag-9de138-unonight-platform-s-projects.vercel.app
+  Preview (platform app project):
+    https://aipify-platform-jq6d6au1f-unonight-platform-s-projects.vercel.app/
+  Protection: Vercel Authentication SSO on Preview — automated screenshot capture blocked without owner SSO session.
+  VISUAL_EVIDENCE_BLOCKED: agent cannot open protected Preview HTML/screenshots without SSO.
+  Owner: open Preview after Vercel login; compare vs LIVE rejected #886 at https://aipify.ai/
+
+======================================================================
 STATUS FLAGS
 ======================================================================
-  CODE_READY: YES (pending PR green checks)
-  VISUAL_EVIDENCE: PENDING_PREVIEW (screenshots after Preview URL)
+  CODE_READY: YES
+  VISUAL_EVIDENCE: BLOCKED (Preview SSO) — owner visual gate required
   OWNER_VISUAL_APPROVAL: PENDING
   PRODUCTION_LIVE: NO
   OVERALL_COMPLETE: NO
