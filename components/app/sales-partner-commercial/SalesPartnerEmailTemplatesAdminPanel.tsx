@@ -155,8 +155,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     };
   }, []);
 
-  const companyFallback = studio.companyFallback || "Your company";
-  const programFallback = studio.programFallback || "Seller Program";
+  const companyFallback = studio.companyFallback;
+  const programFallback = studio.programFallback;
   const companyIdentity = resolveEmailStudioCompanyIdentity({
     branding,
     fallbackLabel: companyFallback,
@@ -428,7 +428,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           companyName: branding?.companyName ?? companyDisplayName,
-          programName: branding?.programName ?? "Sales Partner",
+          programName: branding?.programName ?? programFallback,
           primaryColor: branding?.primaryColor ?? "#7C3AED",
           secondaryColor: branding?.secondaryColor ?? "#6366F1",
           websiteUrl: branding?.websiteUrl ?? null,

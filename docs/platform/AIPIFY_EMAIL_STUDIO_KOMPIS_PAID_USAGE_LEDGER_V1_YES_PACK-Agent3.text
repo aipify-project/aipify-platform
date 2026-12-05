@@ -1,0 +1,48 @@
+AIPIFY EMAIL STUDIO — KOMPIS PAID USAGE LEDGER V1 — SEALED YES PACK
+Agent 3 | Aipify Group AS | 2026-12-05
+Status: SEALED — NOT APPLIED (awaiting separate owner YES)
+
+PURPOSE
+  Durable multi-instance tenant daily counters for Email Studio paid assist.
+  Process-local Staging counters already enforce daily_limit=50 in-process.
+  This pack is required only when multi-instance durable accounting is mandatory.
+
+SCOPE
+  Staging candidate SQL only until exact owner YES names this pack.
+  No mass send · No DNS · No Production apply in this pack · No paid calls from SQL.
+
+CANDIDATES (SHA256)
+  supabase/migrations_candidates/20261205203000_email_studio_kompis_paid_usage_ledger_v1.sql
+  SHA256: f0866258b4af7decf2cdc22b0c330d01ef367ccae7ed6d4a463acdb53f8f6f22
+
+  supabase/migrations_candidates/20261205203001_email_studio_kompis_paid_usage_ledger_v1_rollback.sql
+  SHA256: 82b85c484a35fa20e08595855a084c6f3821cf6a67c665c7abf75af1c9c82c3c
+
+OBJECTS
+  table email_studio_kompis_paid_usage_daily (organization_id, usage_day PK)
+  RPC reserve_email_studio_kompis_paid_usage(uuid, integer)
+  RPC commit_email_studio_kompis_paid_usage_tokens(uuid, integer, integer, numeric)
+  RLS enabled · revoke all from public/anon/authenticated
+  Metadata counters only — no draft/email content
+
+EXACT OWNER YES TOKEN (required before apply)
+  YES EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1 STAGING
+  sha256_primary=f0866258b4af7decf2cdc22b0c330d01ef367ccae7ed6d4a463acdb53f8f6f22
+  sha256_rollback=82b85c484a35fa20e08595855a084c6f3821cf6a67c665c7abf75af1c9c82c3c
+
+CURRENT ENFORCEMENT WITHOUT THIS SQL
+  beginEmailStudioKompisPaidUsage / commitEmailStudioKompisPaidUsage process-local Map
+  dailyLimit=50 · concurrency=1 · max tokens 4000/4000
+  durableLedger=false
+
+CREDENTIAL REUSE (no separate AI runtime)
+  AIPIFY_OPENAI_API_KEY → OPENAI_API_KEY → optional AIPIFY_KOMPIS_AI_API_KEY alias
+  Intelligence selectModelProfile(email_draft) → aipify-balanced / managed-balanced / gpt-4.1-mini
+
+GitHub commit SHA: 68a00846289fdccc81943d763fbaa998d284dd23
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/68a00846289fdccc81943d763fbaa998d284dd23/supabase/migrations_candidates/20261205203000_email_studio_kompis_paid_usage_ledger_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/68a00846289fdccc81943d763fbaa998d284dd23/supabase/migrations_candidates/20261205203001_email_studio_kompis_paid_usage_ledger_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/68a00846289fdccc81943d763fbaa998d284dd23/docs/platform/AIPIFY_EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1_YES_PACK-Agent3.text
+
+END.
