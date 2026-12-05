@@ -1,0 +1,74 @@
+# SEALED YES PACK DRAFT — Invoice register correction (AIP-INV-000001)
+Date: 2026-12-05
+Agent: 1
+Status: SEALED PLAN ONLY — SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO
+Prerequisite investigation:
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_OWNER_QA_INVESTIGATION_RESULT_V1_20261205.text
+Feature owner: PLATFORM ADMIN
+
+================================================================================
+OWNER TOKEN (exact — required later for any write)
+================================================================================
+YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+
+Until that exact token + explicit Production apply instruction are issued:
+  no SQL apply · no deletes · no Stripe writes · no financial mutations.
+
+================================================================================
+INTENT
+================================================================================
+Correct Finance Center invoice economics without destroying history:
+1) Stop presenting AIP-INV-000001 as Stripe-confirmed cash.
+2) Keep pilot Lifetime entitlement active (subscription bf8a5bcc…).
+3) Represent genuine NOK 499 SPA Starter cash with Stripe invoice in_1UhA4YJY…
+   in the invoice/register projection (additive), without overwriting EUR 299 row.
+
+================================================================================
+PRESERVE GUARDS (mandatory)
+================================================================================
+- payment_events evt_1UhA4zJYPkrdM68VOOjFcV3j · 49900 NOK · payment_succeeded
+- sales_partner_paid_license_activations payment_ref=evt_1UhA4zJY… · starter
+- Lifetime subscription bf8a5bcc… remains active (entitlement)
+- Do NOT UPDATE invoices.amount/currency from 299 EUR → 499 NOK on AIP-INV-000001
+- Do NOT DELETE AIP-INV-000001 row without separate explicit archive YES
+
+================================================================================
+PROPOSED CORRECTION STEPS (candidate SQL not authored until owner requests)
+================================================================================
+A. Classification (preferred first, additive):
+   - Mark AIP-INV-000001 as non_stripe_placeholder / manual_lifetime_entitlement_doc
+     (new column or status taxonomy) OR exclude from “confirmed cash invoices” UI
+     when kid_number like 'KID-PLACEHOLDER%' AND provider_payment_id IS NULL.
+B. Lifetime entitlement:
+   - Leave subscription provider=manual Lifetime active; document as entitlement, not MRR/cash.
+C. SPA cash invoice projection:
+   - Additive insert OR projection RPC that surfaces Stripe invoice in_1UhA4YJYPkrdM68V13P7M7DG
+     / evt_1UhA4zJY… as NOK 499 Sales Partner Starter in invoice register / Accounting.
+   - Link provider_payment_id to Stripe invoice id; never invent amounts.
+D. UI honesty:
+   - Invoices tab: separate “Confirmed Stripe cash” vs “Manual / entitlement documents”.
+   - Sales Register remains evt_ cash source of truth.
+
+================================================================================
+REQUIRED ARTIFACTS BEFORE ANY APPLY (protected SQL rule)
+================================================================================
+1) SQL candidate file(s) under docs/platform/sql-candidates/
+2) Exact SHA256 per file
+3) RESULT (this investigation + apply RESULT later)
+4) YES PACK (this file, finalized with commit SHA + links after push)
+5) Rollback / recovery candidate (nondestructive reverse of classification + projection)
+6) Exact GitHub commit SHA + direct file links
+
+Current status: PLAN SEALED · candidates NOT authored · SQL_APPLY=NO
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+- MRR/ARR snapshot history (separate future YES)
+- Stripe Dashboard mutations / refunds / invoice voids in Stripe
+- FX conversion of EUR↔NOK
+- Replay of Finance MRR/ARR Core SQL / unix-ts hotfix
+
+================================================================================
+END SEALED YES PACK (SQL_APPLY=NO)
+================================================================================
