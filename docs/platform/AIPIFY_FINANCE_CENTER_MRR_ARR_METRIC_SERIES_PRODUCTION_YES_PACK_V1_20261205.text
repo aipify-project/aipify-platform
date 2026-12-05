@@ -1,0 +1,117 @@
+# SEALED PRODUCTION YES PACK — Platform Finance MRR / ARR / metric series V1
+Date: 2026-12-05
+Agent: 1 (Finance Center Phase B)
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Prerequisite: Staging RESULT PASS
+  docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
+Shared with: Agent 2 Platform Dashboard (`finance-metrics-contract.ts`)
+
+================================================================================
+OWNER TOKEN (exact — copy to authorize Production apply only)
+================================================================================
+YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+
+Environment binding (Production only for this token):
+  Supabase Production project ref: qbcqoixhrvhnuwphefvw
+
+Staging auedugihkduoaikfusqe already applied under:
+  YES_STAGING_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+Do NOT re-apply Staging with this token.
+
+SQL_APPLY=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO · PRODUCTION_FIXTURES=NO · FABRICATED_METRICS=NO · AUTOMATIC_ROLLBACK=NO
+
+Until the exact Production token above is issued by the owner, no agent may execute Production SQL for this pack.
+
+================================================================================
+IMMUTABLE ARTIFACTS (committed + pushed — same SQL bytes as Staging)
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql | 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52 |
+| 2 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c |
+| 3 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
+
+SQL artifact commit (immutable SQL bytes): fd1db14c6131a4345ef6ed98a75060e04fc237e9
+Pack / RESULT seal commit: 31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7
+PR (code + Staging YES + candidates): https://github.com/aipify-project/aipify-platform/pull/847
+PR merge commit: 0963ce3a87c163e0e266a88fd7f1ae191ddaf9d0
+Staging RESULT: docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
+
+Direct links (immutable SQL):
+  https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql
+
+Direct links (this pack + Staging RESULT):
+  https://github.com/aipify-project/aipify-platform/blob/31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
+
+Definition version: finance_metrics_v1_20261205
+
+================================================================================
+WHAT APPLY CREATES (additive read-only — identical to Staging)
+================================================================================
+- get_platform_finance_mrr_by_currency()
+- get_platform_finance_metric_series(p_metric, p_from, p_to, p_grain)
+- Helpers: definition version, monthly normalization, eligible recurring subscription set
+- ARR = 12 × MRR per currency (no FX mix)
+- gross_collected_cash historical buckets from payment_events (evt_, economic-deduped)
+- MRR/ARR historical series → unavailable (historical_mrr_snapshots_not_persisted)
+
+Exclusions from MRR/ARR:
+  lifetime · one-time · free (price≤0) · platform-own (companies.is_platform)
+  · SPA paid license activations (authoritative contract evidence)
+  · unknown billing cycles
+
+================================================================================
+ROLLBACK / RECOVERY
+================================================================================
+File (2) only — DROP FUNCTION for the five new functions.
+No row deletes. No Stripe reverse. No financial record mutation.
+AUTOMATIC_ROLLBACK=NO — owner must explicitly authorize rollback separately if needed.
+
+================================================================================
+MANDATORY PRODUCTION PREFLIGHT (before any apply)
+================================================================================
+1. Exact token YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+2. Target ref qbcqoixhrvhnuwphefvw only (refuse Staging / other refs)
+3. SHA256 of the three SQL files match this pack + fd1db14c blob
+4. Preserve inventory MUST still show:
+   - payment_events id like evt_1UhA4zJY% with ~499 NOK confirmed cash
+   - matching sales_partner_paid_license_activations for that economic payment
+   - AIP-INV-000001 EUR 299,00 historical invoice (if invoices table present)
+5. Confirm no Stripe write intent · no fixture seed · no fabricated MRR history
+6. Confirm Staging RESULT PASS for this same SHA256 set
+
+================================================================================
+MANDATORY PRODUCTION POSTFLIGHT + E2E (after apply)
+================================================================================
+1. verify_readonly SQL — mrr_rpc_present + series_rpc_present
+2. get_platform_finance_mrr_by_currency → mrr_state=value; per-currency maps; ARR=12×MRR
+3. Eligible set excludes lifetime / one-time / free / platform-own / SPA activation
+4. metric_series('mrr'|'arr') → unavailable + historical_mrr_snapshots_not_persisted
+5. metric_series('gross_collected_cash') → value; evt_ economic-deduped buckets; period boundaries
+6. Preserve NOK 499 evt_ + SPA + EUR 299 unchanged
+7. anon/public EXECUTE denied; is_platform_admin() gate enforced
+8. Shared contract finance_metrics_v1_20261205 still matches Agent 2 Dashboard consumers
+
+================================================================================
+COORDINATION — AGENT 2
+================================================================================
+One economy engine. Do not duplicate MRR/ARR math in Platform Dashboard panels.
+Consume:
+  - Core RPCs above
+  - lib/platform-portal/finance-metrics-contract.ts
+  - PLATFORM_FINANCE_METRICS_DEFINITION_VERSION = finance_metrics_v1_20261205
+
+================================================================================
+OWNER ACTION
+================================================================================
+Reply with exact token:
+  YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+plus explicit Production apply instruction naming this pack.
+Until then: PRODUCTION_SQL=NO.
+
+END OF SEALED PRODUCTION YES PACK.

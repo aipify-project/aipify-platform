@@ -1,0 +1,60 @@
+# RESULT — PR #851 (docs / Production RESULT pack) — FINAL SHORT
+Date: 2026-12-05
+Agent: 1
+PR: https://github.com/aipify-project/aipify-platform/pull/851
+Head: efc5fad3b71d56ea08c5dd6eafefe5b68399db27
+Branch: agent1/finance-mrr-arr-production-result-20261205
+
+================================================================================
+MERGE STATUS
+================================================================================
+MERGED: NO
+Reason: mandatory Vercel checks not green (existing evidence; no rebuild).
+
+Existing GitHub / Vercel evidence for head efc5fad3…:
+  Vercel – aipify-platform        FAILURE  dpl_Dgi9xu3BKRAkNE27exfgFtgkwnqa
+  Vercel – aipify-platform-iz5z   FAILURE  dpl_6JQcFiFfexmhSt2wgbxzwwF2qsH4
+  Vercel Preview Comments         SUCCESS
+  Combined commit status: failure
+  mergeable: MERGEABLE (conflicts resolved; blocked by failed deployments)
+
+npm ECOMPROMISED during prior local vercel CLI inspect — not bypassed; lockfiles/global npm untouched.
+No redundant builds. No further Production SQL.
+
+Phase C ordinary code already LIVE via #847 (0963ce3a) on main — independent of #851 docs merge.
+
+================================================================================
+PRODUCTION CORE (accepted; no SQL replay)
+================================================================================
+RPCs live on qbcqoixhrvhnuwphefvw · finance_metrics_v1_20261205
+Unix-ts hotfix deviation documented:
+  docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_UNIX_TS_HOTFIX_PROTECTED_SQL_DEVIATION_V1_20261205.text
+  hotfix SHA256 22f559e796cb94a18f7abc68842b4fbd3efcd7cdf0e92d01e965c33196e4defc
+  commit efc5fad3b71d56ea08c5dd6eafefe5b68399db27
+  AUTOMATIC_ROLLBACK=NO · no replay
+
+Accepted metrics: MRR/ARR verified zero · cash NOK 499 (2026-11) · history unavailable
+
+================================================================================
+AGENT 2 SHARED CONTRACT
+================================================================================
+Available on main (#847): lib/platform-portal/finance-metrics-contract.ts
+Definition: finance_metrics_v1_20261205
+One economy engine — Finance Center + Platform Dashboard must reuse this contract / Core RPCs.
+
+================================================================================
+REMAINING REQUIREMENT (not implemented)
+================================================================================
+Immutable MRR/ARR snapshot history for metric_series('mrr'|'arr') state=value.
+Requires separate protected SQL YES. Do not invent historical MRR/ARR.
+
+================================================================================
+OWNER QA FOLLOW-ON (invoice) — separate from #851 merge
+================================================================================
+Investigation RESULT + correction YES PACK (SQL_APPLY=NO) authored:
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_OWNER_QA_INVESTIGATION_RESULT_V1_20261205.text
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+
+================================================================================
+END #851 RESULT — STOP
+================================================================================
