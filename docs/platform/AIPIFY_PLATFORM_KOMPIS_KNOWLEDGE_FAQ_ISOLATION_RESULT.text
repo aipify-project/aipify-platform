@@ -1,73 +1,64 @@
 AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
-Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-continuation
+Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-LIVE=pending (ordinary code PR)
-STATUS: Isolation gate documented from READ-ONLY Core probes. CSV preview/template/import-as-draft shipped. Bulk publication DISABLED.
+LIVE=PR #831 MERGED (CSV draft import) — isolation identity SQL NOT applied
+STATUS: Consolidated Staging YES PACK authored. Bulk publication remains fail-closed. No Production provisioning. No Global Analytics.
 
 ========================================================================
 MANDATORY ISOLATION FLAGS (separate)
 ========================================================================
 
 INTERNAL_LICENSE_VERIFIED = PARTIAL
-- Staging (auedugihkduoaikfusqe):
-  - Platform company PASS: id=2d77cb52-2f26-413d-846f-633a0a83d3b0 slug=aipify is_platform=true
-  - Dedicated customer/org/license for Aipify Group AS: MISSING (0 customers, 0 orgs matching aipify)
-- Production (qbcqoixhrvhnuwphefvw):
-  - Platform company PASS: id=2697c432-d03d-44f6-839c-66200fd20b55 slug=aipify is_platform=true
-  - Customer/org PASS: id=97a4bbcd-a223-47bd-9a3e-eadab02aaf1c name=Aipify Group AS customer_number=AIP-000002 slug=aipify-group / org slug=aipify
-  - organization_app_license_state: app_license_status=active for that org
-  - subscriptions / organization_licenses rows for dedicated non-billable internal license: MISSING
-- UnoNight is separate (Production company slug=unonight is_platform=false) — never used as Aipify fallback.
+- Staging: platform company PASS; Aipify Group customer/org/license MISSING until YES apply
+- Production (read-only): AIP-000002 org + organization_app_license_state active; dedicated non-billable subscription row MISSING
+- Target after Staging YES apply + verify: true
 
 INSTALLATION_ISOLATION_VERIFIED = MISSING
-- Staging: installations for platform company = 0
-- Production: installations for platform company / Aipify Group customer = 0
-- Production Unonight installs = 1 (customer tenant — correctly not used as Aipify internal install)
-- Prerequisite: owner YES to provision a dedicated Aipify internal install identity (non-customer, non-UnoNight). See YES_PACK_PREP.
+- Staging + Production: 0 platform-company installs today
+- Fixture/UnoNight must never be used as Aipify fallback
+- Target after Staging YES apply + verify: true
 
-KNOWLEDGE_DISTRIBUTION_VERIFIED = PASS (code contract)
-- Unit/contract tests: drafts never enter retrieval; empty audiences fail-closed; customer Website Kompis / Kompis Bedrift auto-distribution denied; client tenant/install overrides rejected; CSV import ownership_scope=aipify_internal; visibility on import limited to faq_display (no auto kompis_retrieval grant).
-- Live Staging actor probes (wrong tenant/role): NOT_RUN (needs authorized sessions).
-- Bulk publication: BLOCKED until INTERNAL_LICENSE_VERIFIED=PASS and INSTALLATION_ISOLATION_VERIFIED=PASS.
+KNOWLEDGE_DISTRIBUTION_VERIFIED = PASS (unit/contract) · LIVE_ACTORS=PENDING
+- Unit: drafts fail-closed; six audiences isolate; customer Web/Bedrift auto-distribution denied; client override reject includes embedding/index/cache/learning keys
+- Staging actor checklist: see YES_PACK_V1 §STAGING_ACTOR_TESTS (mandatory; not optional)
+- Bulk publication: BLOCKED
 
 CSV STATUS
-- Preview / validate / dry-run: SHIPPED
-- Template download (FAQ + Articles): SHIPPED
-- Import valid rows as DRAFT only: SHIPPED
-- Auto-publish / bulk publication: BLOCKED (isolation gates incomplete)
-- Multi-file bounded: max 100 files, 500 rows/file, 1MB/file, 10MB batch
+- Preview / template / import_drafts: LIVE (PR #831 merge 5b21ce133)
+- Owner import instructions: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
+- Auto-publish / bulk publication: BLOCKED
 
 ========================================================================
-WHAT SHIPPED (this continuation)
+YES PACK (awaiting exact owner token)
 ========================================================================
-1) CSV import library under lib/platform-knowledge-evolution/csv-import/
-   schema · parse · plan · template · distribution · import-draft + tests
-2) APIs:
-   GET  /api/platform-knowledge-evolution/csv-import/template?kind=faq|article
-   POST /api/platform-knowledge-evolution/csv-import/preview
-   POST /api/platform-knowledge-evolution/csv-import/import (confirm=import_drafts only)
-3) UI: compact Download CSV template / Import CSV next to New question (FAQ) and Create article (Articles)
-4) i18n: platform.knowledge.csvImport.* in en/no/sv/da/pl/uk/es
-5) Prior LIVE retained: Knowledge Center tabs, FAQ admin shell, loader loop fix, answer sanitize, internal identity read-only module, KE API error sanitization
+docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
+Token: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_AUEDUGIH
+SQL: docs/platform/sql-candidates/20261205180000_staging_aipify_group_internal_identity_v1.sql
+Rollback: docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1.sql
+Verify RO: docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1.sql
+Runner: scripts/aipify-internal-identity-staging-isolation-runner.mjs
+NO SQL APPLY WITHOUT EXACT OWNER YES. NO PRODUCTION PROVISIONING.
 
-RELEASE
-- Prior LIVE: PR #826 / #830
-- This continuation: see PR URL after open
+Deterministic Staging IDs (not Production clones):
+- company (existing): 2d77cb52-2f26-413d-846f-633a0a83d3b0
+- customer/org: a0f1ce00-5a6e-4a11-9c01-1de071f1ca7e
+- install: a0f1ce00-1157-4a11-9011-1de071f10001
+- subscription: a0f1ce00-5b65-4a11-9011-1de071f10002 provider=aipify_internal_non_billable
 
-TESTS (local)
-- tsx --test lib/platform-knowledge-evolution/csv-import/csv-import.test.ts PASS
-- retrieval.isolation.test.ts PASS
-- internal-aipify-identity.test.ts PASS
-- tsc --noEmit PASS
+========================================================================
+NON-PROTECTED CONTINUATION THIS ROUND
+========================================================================
+- Expanded client override reject (embeddings/indexes/caches/learning)
+- Six-audience isolation tests
+- Leak-surface tests for CSV drafts
+- Staging isolation runner (dry-run default)
+- CSV owner instructions
 
-NOT DONE / BLOCKED
-- Bulk publication (owner isolation gate)
-- Dedicated internal install + non-billable license provisioning (YES pack)
-- Live Staging negative actor probes
+NOT DONE
+- Owner YES + Staging SQL apply
+- Live Staging actor probes with authorized sessions
+- Code gate flip to PASS (only after verify + actors)
 - Visual QA: VISUAL_QA_BLOCKED
 - Global Analytics: NOT_STARTED
-- Commercial Kompis Web/Bedrift + Website Public Chain: untouched / frozen
-
-YES PACK
-- docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_PREP.text (PREP_ONLY — probe IDs updated)
+- Production internal install/license: OUT OF SCOPE this pack

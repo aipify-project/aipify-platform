@@ -90,6 +90,15 @@ export function rejectClientOwnershipOverrides(raw: Record<string, unknown>): {
     "auto_publish",
     "publish",
     "distribution_channels",
+    // Prevent client injection of retrieval/learning side-channels
+    "embedding_id",
+    "embeddings",
+    "index_id",
+    "search_index",
+    "cache_key",
+    "cache_keys",
+    "learning_memory_id",
+    "learning_payload",
   ] as const;
   for (const key of forbiddenKeys) {
     if (key in raw && raw[key] !== undefined && raw[key] !== null && raw[key] !== "") {
