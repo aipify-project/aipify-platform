@@ -1487,9 +1487,12 @@
       "kompisSubject": "Foreslå emnefelt",
       "kompisAccept": "Godta forslag",
       "kompisReject": "Avvis",
-      "kompisMockNote": "Forslag bruker en trygg lokal utkaststi. Betalt oversettelse forblir sperret til separat eier-YES.",
+      "kompisMockNote": "Disse forslagene er lokale utkastshjelpere for oppsett og ordlyd. De er ikke resultater fra Aipify Intelligence. Betalt assistanse er utilgjengelig inntil den aktiveres separat for arbeidsområdet ditt.",
+      "kompisLocalDraftBadge": "Lokalt utkastforslag",
+      "companyFallback": "Bedriften din",
+      "programFallback": "Selgerprogram",
       "senderSettingsTitle": "Avsenderinnstillinger",
-      "senderSettingsNote": "Domeneverifisering og DNS-skriving forblir sperret til separat eier-YES. Visningsnavn hentes fra merkevareprofilen.",
+      "senderSettingsNote": "Domeneverifisering og DNS-endringer er stengt foreløpig. Visningsnavn hentes fra merkevareprofilen.",
       "undo": "Angre",
       "redo": "Gjør om",
       "hiddenSection": "Skjult",
@@ -1507,7 +1510,7 @@
       "domainPending": "Venter på domeneverifisering",
       "domainVerified": "Avsenderdomene er verifisert",
       "verifyDomain": "Verifiser domene",
-      "dnsInstructions": "DNS-instruksjoner blir tilgjengelige etter eksakt eier-YES for leverandør-/DNS-skriving. SPF, DKIM og DMARC forblir ukjent til da.",
+      "dnsInstructions": "DNS-instruksjoner blir tilgjengelige når avsenderdomenet er aktivert for arbeidsområdet ditt. SPF, DKIM og DMARC forblir ukjent til da.",
       "testSendPrepare": "Forbered testsending",
       "logoUploadReady": "Logoopplasting er klar for dette arbeidsområdet."
     }

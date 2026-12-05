@@ -983,9 +983,9 @@
       "kompisSubject": "Propose subject",
       "kompisAccept": "Accept suggestion",
       "kompisReject": "Reject",
-      "kompisMockNote": "Suggestions use a safe local draft path. Paid translation stays blocked until a separate owner YES.",
+      "kompisMockNote": "Ці пропозиції — локальні помічники для макета й формулювань. Це не результати Aipify Intelligence. Платна допомога недоступна, доки її окремо не активовано для вашого робочого простору.",
       "senderSettingsTitle": "Sender settings",
-      "senderSettingsNote": "Domain verification and DNS writes stay closed until a separate owner YES. Display name uses your branding profile.",
+      "senderSettingsNote": "Перевірка домену та зміни DNS наразі закриті. Відображуване ім’я береться з профілю бренду.",
       "undo": "Undo",
       "redo": "Redo",
       "hiddenSection": "Hidden",
@@ -1003,9 +1003,12 @@
       "domainPending": "Очікування підтвердження домену",
       "domainVerified": "Домен відправника підтверджено",
       "verifyDomain": "Підтвердити домен",
-      "dnsInstructions": "Інструкції DNS з’являться після точного YES власника для записів провайдера/DNS. SPF, DKIM і DMARC залишаються невідомими доти.",
+      "dnsInstructions": "Інструкції DNS стануть доступні після активації перевірки домену відправника для вашого робочого простору. SPF, DKIM і DMARC залишаються невідомими доти.",
       "testSendPrepare": "Підготувати тестову відправку",
-      "logoUploadReady": "Завантаження логотипа готове для цієї робочої області."
+      "logoUploadReady": "Завантаження логотипа готове для цієї робочої області.",
+      "kompisLocalDraftBadge": "Локальна чернетка",
+      "companyFallback": "Ваша компанія",
+      "programFallback": "Програма продавця"
     }
   }
 }

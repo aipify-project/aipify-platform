@@ -4,6 +4,7 @@
  */
 
 import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
+import { resolveStudioCompanyDisplayName } from "./design";
 
 export type EmailStudioSenderDomainStatus =
   | "not_configured"
@@ -22,11 +23,12 @@ export type EmailStudioSenderStatusView = {
   dmarc: "unknown" | "pass" | "fail";
   dnsWritesAllowed: false;
   verifyActionAllowed: false;
-  instructions: "use_provider_dns_after_yes";
+  instructions: "use_provider_dns_after_activation";
 };
 
 export function buildEmailStudioSenderStatus(
   branding: SalesPartnerWhiteLabelBranding | null | undefined,
+  companyFallback = "Your company",
 ): EmailStudioSenderStatusView {
   const replyTo = branding?.replyToEmail?.trim() || null;
   const customFromAllowed = Boolean(branding?.customFromAllowed);
@@ -35,7 +37,10 @@ export function buildEmailStudioSenderStatus(
   else if (replyTo) domainStatus = "pending_verification";
 
   return {
-    displayName: (branding?.senderDisplayName || branding?.companyName || "").trim() || "Your company",
+    displayName: resolveStudioCompanyDisplayName(
+      branding?.senderDisplayName || branding?.companyName,
+      companyFallback,
+    ),
     replyTo,
     customFromAllowed,
     domainStatus,
@@ -44,6 +49,6 @@ export function buildEmailStudioSenderStatus(
     dmarc: "unknown",
     dnsWritesAllowed: false,
     verifyActionAllowed: false,
-    instructions: "use_provider_dns_after_yes",
+    instructions: "use_provider_dns_after_activation",
   };
 }

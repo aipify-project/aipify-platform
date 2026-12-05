@@ -14,7 +14,7 @@ import {
   type EmailStudioSection,
 } from "./types";
 import { assertAipifyFooterLocked } from "./sections";
-import { sanitizeEmailStudioDesign } from "./design";
+import { sanitizeEmailStudioDesign, sanitizeEmailStudioDraftIdentity } from "./design";
 
 export type EmailStudioVersionStatus = "draft" | "active" | "archived";
 
@@ -122,7 +122,7 @@ export function storedVersionToDraft(row: EmailStudioStoredVersion): EmailStudio
     },
     designFromLogo.headerBackground || undefined,
   );
-  return {
+  return sanitizeEmailStudioDraftIdentity({
     templateKey: row.templateKey,
     locale: row.locale,
     versionStatus: row.versionStatus === "active" ? "active" : "draft",
@@ -136,7 +136,7 @@ export function storedVersionToDraft(row: EmailStudioStoredVersion): EmailStudio
     sections: row.sections,
     design,
     revision: row.revision,
-  };
+  });
 }
 
 function isMissingRelation(message: string): boolean {
@@ -291,8 +291,9 @@ export async function saveEmailStudioDraft(input: {
     }
 
     const revision = randomUUID();
-    const design = sanitizeEmailStudioDesign(input.draft.design);
-    const sections = input.draft.sections.map((s) =>
+    const identitySafe = sanitizeEmailStudioDraftIdentity(input.draft);
+    const design = sanitizeEmailStudioDesign(identitySafe.design);
+    const sections = identitySafe.sections.map((s) =>
       s.type === "logo"
         ? {
             ...s,
@@ -315,18 +316,18 @@ export async function saveEmailStudioDraft(input: {
     const payload = {
       organization_id: input.organizationId,
       program_id: programId,
-      template_key: input.draft.templateKey,
-      locale: input.draft.locale,
+      template_key: identitySafe.templateKey,
+      locale: identitySafe.locale,
       version_status: "draft" as const,
-      subject: input.draft.subject,
-      preheader: input.draft.preheader ?? "",
-      heading: input.draft.heading ?? "",
-      body: input.draft.body,
-      cta_label: input.draft.ctaLabel ?? "",
-      signature: input.draft.signature ?? "",
-      sender_display_name: input.draft.senderDisplayName ?? "",
+      subject: identitySafe.subject,
+      preheader: identitySafe.preheader ?? "",
+      heading: identitySafe.heading ?? "",
+      body: identitySafe.body,
+      cta_label: identitySafe.ctaLabel ?? "",
+      signature: identitySafe.signature ?? "",
+      sender_display_name: identitySafe.senderDisplayName ?? "",
       sections,
-      based_on_original_key: input.draft.templateKey,
+      based_on_original_key: identitySafe.templateKey,
       revision,
       updated_by: input.userId,
       updated_at: new Date().toISOString(),

@@ -44,6 +44,14 @@ assert.equal(salesPartnerEmailSendGates().stagingSend, false);
 assert.equal(resolveStudioCompanyDisplayName("NETTSTED_NAVN"), "Your company");
 assert.equal(resolveStudioCompanyDisplayName("NETTSTED"), "Your company");
 assert.equal(resolveStudioCompanyDisplayName("UnoNight"), "UnoNight");
+assert.equal(
+  resolveStudioCompanyDisplayName("NETTSTED_NAVN", "Bedriften din"),
+  "Bedriften din",
+);
+assert.equal(
+  resolveStudioCompanyDisplayName("Kind regards,\nNETTSTED_NAVN", "Bedriften din"),
+  "Kind regards,\nBedriften din",
+);
 
 const templates = listMerchantProgramEmailTemplates();
 assert.ok(templates.length >= 10);
@@ -126,6 +134,43 @@ if (preview.ok) {
   assert.match(preview.html, /Aipify|aipify/i);
   assert.match(preview.plainText, /Aipify|Product of Aipify/i);
   assert.equal(preview.sendActivated, false);
+}
+
+const placeholderDraft = createEmailStudioDraftFromTemplate(
+  templates[0]!.key,
+  "no",
+  "NETTSTED_NAVN",
+)!;
+placeholderDraft.signature = "Med vennlig hilsen,\nNETTSTED_NAVN";
+const noPreview = previewEmailStudioDraft({
+  draft: placeholderDraft,
+  branding: {
+    companyName: "NETTSTED_NAVN",
+    programName: "NETTSTED",
+    logoPath: null,
+    primaryColor: "#7453dc",
+    secondaryColor: "#6366F1",
+    websiteUrl: null,
+    supportContact: null,
+    senderDisplayName: "NETTSTED_NAVN",
+    replyToEmail: null,
+    customFromAllowed: false,
+    termsUrl: null,
+    privacyUrl: null,
+    socialLinks: [],
+    programLocales: ["no", "en"],
+    defaultLocale: "no",
+    allowRemoveVendorAttribution: false,
+  },
+  companyFallback: "Bedriften din",
+  programFallback: "Selgerprogram",
+});
+assert.equal(noPreview.ok, true);
+if (noPreview.ok) {
+  assert.doesNotMatch(noPreview.html, /NETTSTED/i);
+  assert.doesNotMatch(noPreview.plainText, /NETTSTED/i);
+  assert.match(noPreview.html, /Bedriften din/);
+  assert.doesNotMatch(noPreview.html, /Your company/);
 }
 
 const counts = buildEmailStudioLibraryLocaleCounts();

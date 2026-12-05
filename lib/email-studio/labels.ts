@@ -89,6 +89,9 @@ export type EmailStudioLabels = {
   kompisAccept: string;
   kompisReject: string;
   kompisMockNote: string;
+  kompisLocalDraftBadge: string;
+  companyFallback: string;
+  programFallback: string;
   senderSettingsTitle: string;
   senderSettingsNote: string;
   undo: string;
@@ -204,6 +207,9 @@ export function buildEmailStudioLabels(
     kompisAccept: t(`${NS}.kompisAccept`),
     kompisReject: t(`${NS}.kompisReject`),
     kompisMockNote: t(`${NS}.kompisMockNote`),
+    kompisLocalDraftBadge: t(`${NS}.kompisLocalDraftBadge`),
+    companyFallback: t(`${NS}.companyFallback`),
+    programFallback: t(`${NS}.programFallback`),
     senderSettingsTitle: t(`${NS}.senderSettingsTitle`),
     senderSettingsNote: t(`${NS}.senderSettingsNote`),
     undo: t(`${NS}.undo`),

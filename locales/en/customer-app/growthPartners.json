@@ -1486,9 +1486,12 @@
       "kompisSubject": "Propose subject",
       "kompisAccept": "Accept suggestion",
       "kompisReject": "Reject",
-      "kompisMockNote": "Suggestions use a safe local draft path. Paid translation stays blocked until a separate owner YES.",
+      "kompisMockNote": "These suggestions are local draft helpers for layout and wording. They are not Aipify Intelligence results. Paid assistance stays unavailable until separately activated for your workspace.",
+      "kompisLocalDraftBadge": "Local draft suggestion",
+      "companyFallback": "Your company",
+      "programFallback": "Seller Program",
       "senderSettingsTitle": "Sender settings",
-      "senderSettingsNote": "Domain verification and DNS writes stay closed until a separate owner YES. Display name uses your branding profile.",
+      "senderSettingsNote": "Domain verification and DNS changes stay closed for now. Display name uses your branding profile.",
       "undo": "Undo",
       "redo": "Redo",
       "hiddenSection": "Hidden",
@@ -1506,7 +1509,7 @@
       "domainPending": "Waiting for domain verification",
       "domainVerified": "Sender domain verified",
       "verifyDomain": "Verify domain",
-      "dnsInstructions": "DNS instructions become available after an exact owner YES for provider/DNS writes. SPF, DKIM and DMARC stay unknown until then.",
+      "dnsInstructions": "DNS instructions become available after sender-domain verification is activated for your workspace. SPF, DKIM and DMARC stay unknown until then.",
       "testSendPrepare": "Prepare test send",
       "logoUploadReady": "Logo upload is ready for this workspace."
     }

@@ -1487,9 +1487,9 @@
       "kompisSubject": "Propose subject",
       "kompisAccept": "Accept suggestion",
       "kompisReject": "Reject",
-      "kompisMockNote": "Suggestions use a safe local draft path. Paid translation stays blocked until a separate owner YES.",
+      "kompisMockNote": "Disse forslag er lokale kladdehjælpere til layout og ordlyd. De er ikke resultater fra Aipify Intelligence. Betalt assistance er utilgængelig, indtil den aktiveres separat for dit arbejdsområde.",
       "senderSettingsTitle": "Sender settings",
-      "senderSettingsNote": "Domain verification and DNS writes stay closed until a separate owner YES. Display name uses your branding profile.",
+      "senderSettingsNote": "Domænebekræftelse og DNS-ændringer er lukket indtil videre. Visningsnavn hentes fra brandingprofilen.",
       "undo": "Undo",
       "redo": "Redo",
       "hiddenSection": "Hidden",
@@ -1507,9 +1507,12 @@
       "domainPending": "Afventer domæneverificering",
       "domainVerified": "Afsenderdomæne verificeret",
       "verifyDomain": "Verificer domæne",
-      "dnsInstructions": "DNS-instruktioner bliver tilgængelige efter eksakt ejer-YES for udbyder-/DNS-skrivning. SPF, DKIM og DMARC forbliver ukendte indtil da.",
+      "dnsInstructions": "DNS-instruktioner bliver tilgængelige, når afsenderdomænet aktiveres for dit arbejdsområde. SPF, DKIM og DMARC forbliver ukendte indtil da.",
       "testSendPrepare": "Forbered testforsendelse",
-      "logoUploadReady": "Logo-upload er klar til dette arbejdsområde."
+      "logoUploadReady": "Logo-upload er klar til dette arbejdsområde.",
+      "kompisLocalDraftBadge": "Lokalt kladdeforslag",
+      "companyFallback": "Din virksomhed",
+      "programFallback": "Sælgerprogram"
     }
   }
 }
