@@ -32,6 +32,10 @@ Environment:
 
 PR #847: MERGED (0963ce3a87c163e0e266a88fd7f1ae191ddaf9d0)
 Immutable SQL artifact commit: fd1db14c6131a4345ef6ed98a75060e04fc237e9
+RESULT / Production YES seal commit: 31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7
+Production YES pack:
+  docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_YES_PACK_V1_20261205.text
 
 ================================================================================
 SEALED ARTIFACTS VERIFIED BEFORE APPLY

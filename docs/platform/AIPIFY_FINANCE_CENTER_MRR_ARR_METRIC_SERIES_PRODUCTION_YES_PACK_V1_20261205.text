@@ -34,6 +34,7 @@ IMMUTABLE ARTIFACTS (committed + pushed — same SQL bytes as Staging)
 | 3 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
 
 SQL artifact commit (immutable SQL bytes): fd1db14c6131a4345ef6ed98a75060e04fc237e9
+Pack / RESULT seal commit: 31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7
 PR (code + Staging YES + candidates): https://github.com/aipify-project/aipify-platform/pull/847
 PR merge commit: 0963ce3a87c163e0e266a88fd7f1ae191ddaf9d0
 Staging RESULT: docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
@@ -42,6 +43,10 @@ Direct links (immutable SQL):
   https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql
+
+Direct links (this pack + Staging RESULT):
+  https://github.com/aipify-project/aipify-platform/blob/31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/31b4372ff2e9aeb8fa9f2c901e0313fba4ae81e7/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_RESULT_V1_20261205.text
 
 Definition version: finance_metrics_v1_20261205
 
