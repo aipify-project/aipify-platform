@@ -1473,7 +1473,21 @@
       "hiddenSection": "Hidden",
       "contrastWarning": "Check contrast for readability, especially light text on gold.",
       "fullPreview": "Open full preview",
-      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass."
+      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass.",
+      "compareVersions": "Jämför versioner",
+      "compareChanged": "{count} fält ändrade",
+      "contrastPass": "Kontrasten ser läsbar ut",
+      "contrastFail": "Förbättra kontrasten före aktivering — särskilt ljus text på guld",
+      "activationBlocked": "Mallen kan inte aktiveras förrän obligatoriska fält är åtgärdade.",
+      "analyticsTitle": "Leveransöversikt",
+      "analyticsUnavailable": "Leveransmått är otillgängliga tills en auktoritativ leveranskälla är ansluten.",
+      "domainNotConfigured": "Avsändardomän är inte konfigurerad",
+      "domainPending": "Väntar på domänverifiering",
+      "domainVerified": "Avsändardomän verifierad",
+      "verifyDomain": "Verifiera domän",
+      "dnsInstructions": "DNS-instruktioner blir tillgängliga efter exakt ägar-YES för leverantörs-/DNS-skrivning. SPF, DKIM och DMARC förblir okända tills dess.",
+      "testSendPrepare": "Förbered testsändning",
+      "logoUploadReady": "Logotypuppladdning är redo för den här arbetsytan."
     }
   }
 }

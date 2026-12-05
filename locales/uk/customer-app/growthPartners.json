@@ -969,7 +969,21 @@
       "hiddenSection": "Hidden",
       "contrastWarning": "Check contrast for readability, especially light text on gold.",
       "fullPreview": "Open full preview",
-      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass."
+      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass.",
+      "compareVersions": "Порівняти версії",
+      "compareChanged": "Змінено полів: {count}",
+      "contrastPass": "Контраст виглядає читабельним",
+      "contrastFail": "Поліпшіть контраст перед активацією — особливо світлий текст на золотому",
+      "activationBlocked": "Шаблон не можна активувати, доки не виправлено обов’язкові поля.",
+      "analyticsTitle": "Огляд доставки",
+      "analyticsUnavailable": "Метрики доставки недоступні, доки не підключено авторитетне джерело.",
+      "domainNotConfigured": "Домен відправника не налаштовано",
+      "domainPending": "Очікування підтвердження домену",
+      "domainVerified": "Домен відправника підтверджено",
+      "verifyDomain": "Підтвердити домен",
+      "dnsInstructions": "Інструкції DNS з’являться після точного YES власника для записів провайдера/DNS. SPF, DKIM і DMARC залишаються невідомими доти.",
+      "testSendPrepare": "Підготувати тестову відправку",
+      "logoUploadReady": "Завантаження логотипа готове для цієї робочої області."
     }
   }
 }

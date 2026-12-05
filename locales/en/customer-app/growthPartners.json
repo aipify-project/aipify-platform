@@ -1472,7 +1472,21 @@
       "hiddenSection": "Hidden",
       "contrastWarning": "Check contrast for readability, especially light text on gold.",
       "fullPreview": "Open full preview",
-      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass."
+      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass.",
+      "compareVersions": "Compare versions",
+      "compareChanged": "{count} fields changed",
+      "contrastPass": "Contrast looks readable",
+      "contrastFail": "Improve contrast before activating — especially light text on gold",
+      "activationBlocked": "This template cannot be activated until required fields are fixed.",
+      "analyticsTitle": "Delivery overview",
+      "analyticsUnavailable": "Delivery metrics are unavailable until an authoritative delivery source is connected.",
+      "domainNotConfigured": "Sender domain not configured",
+      "domainPending": "Waiting for domain verification",
+      "domainVerified": "Sender domain verified",
+      "verifyDomain": "Verify domain",
+      "dnsInstructions": "DNS instructions become available after an exact owner YES for provider/DNS writes. SPF, DKIM and DMARC stay unknown until then.",
+      "testSendPrepare": "Prepare test send",
+      "logoUploadReady": "Logo upload is ready for this workspace."
     }
   }
 }

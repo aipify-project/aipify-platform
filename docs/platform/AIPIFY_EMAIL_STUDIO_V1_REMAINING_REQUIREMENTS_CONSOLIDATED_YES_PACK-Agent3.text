@@ -1,0 +1,163 @@
+AIPIFY EMAIL STUDIO V1 — REMAINING REQUIREMENTS CONSOLIDATED YES PACK
+Agent 3 | Aipify Group AS | 2026-12-05
+Status: READY_FOR_OWNER_YES (not applied / not executed)
+Purpose: One consolidated approval document with separately authorizable operations A–D.
+This document grants no execution by itself. Exact YES lines required.
+
+Accepted already (do not re-approve):
+- PR #860 / #863 Email Studio completion safe lanes LIVE
+- Core persistence, isolation, history, activation, contract tests PASS
+- Branding APP writer activated (Agent 4 V17)
+- Transport / mass send remain closed
+
+Environments:
+- Staging: auedugihkduoaikfusqe
+- Production: qbcqoixhrvhnuwphefvw
+- APP projects: aipify-platform · aipify-platform-iz5z
+
+======================================================================
+A. LOGO STORAGE (private media + branding logo_path)
+======================================================================
+Scope:
+  Activate Sales Partner private storage for branding logo upload/replace/remove.
+  Reuse bucket sales-partner-private and path contract
+  sp/{program_kind}/{owner_tenant_id}/{program_id}/other_allowed/{asset_id}/{filename}
+  Persist logo_path via existing upsert_sales_partner_program_branding (no competing branding bucket).
+
+Prerequisites:
+  Branding writes already activated.
+  MIME allowlist image/png|jpeg|webp; max 2MB; magic-byte check; no SVG/HTML.
+  APP routes already wired:
+    GET|POST /api/app/sales-partner/branding/logo
+    PATCH /api/app/sales-partner/branding
+
+Immutable artifacts (existing candidates — do not rewrite):
+  supabase/migrations/candidates/20261204210000_sales_partner_private_material_files_v10.sql
+  SHA256: 0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+  supabase/migrations/candidates/20261204220000_sales_partner_private_storage_bucket_v10.sql
+  SHA256: 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+
+Runtime flag after SQL + policy PASS:
+  SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true (Staging first; Production only after Staging PASS)
+  Optional: MERCHANT_MATERIALS_WRITES_ACTIVATED if materials gate still blocks signed upload
+
+Expected effects:
+  Signed upload URL issued; client PUT; branding.logo_path persisted; Email Studio preview uses logo or initials.
+  No public raw paths; signed download TTL 120s; no service_role to client.
+
+Verification:
+  GET /api/app/sales-partner/branding/logo → uploadAllowed=true
+  Upload PNG → branding.logoPath set → Email Studio header shows image
+  Remove → logoPath null → initials fallback
+  Cross-tenant path rejected
+
+Recovery:
+  Clear logo_path via branding remove; keep prior objects (no hard-delete without separate YES)
+  Set SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=false to re-close writers
+
+Tokens (separately authorizable):
+  YES EMAIL_STUDIO_LOGO_STORAGE STAGING 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+  YES EMAIL_STUDIO_LOGO_STORAGE PRODUCTION 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+
+======================================================================
+B. CONTROLLED TEST-SEND
+======================================================================
+Scope:
+  Single controlled test of one merchant Email Studio template via existing Core outbox /
+  shared system email transport — never mass send.
+  APP prepare path already wired: POST /api/app/sales-partner/email-studio action=test_send
+  EMAIL_STUDIO_TEST_SEND_ACTIVATED remains false until this YES.
+
+Prerequisites (must be named in YES):
+  environment: staging | production
+  recipient: exact owner-approved address (no invention)
+  templateKey: exact key
+  locale: exact locale
+  From / Reply-To: exact values
+  attempt_limit: 1
+  transport: existing_core_outbox only
+
+Expected effects:
+  Flip EMAIL_STUDIO_TEST_SEND_ACTIVATED for the window; prepare+enqueue one message;
+  record provider accept id; flip gate back to false after attempt.
+  Never claim delivered without provider evidence.
+
+Verification:
+  Preview footer locked; prepare returns sent=false until executor runs
+  One accept id; recipient matches YES; no second send without new YES
+
+Recovery:
+  EMAIL_STUDIO_TEST_SEND_ACTIVATED=false
+  SALES_PARTNER_*_EMAIL_*_SEND_ACTIVATED remain false for mass transport
+  Suppress further retries
+
+Token template (fill blanks — do not execute with blanks):
+  YES EMAIL_STUDIO_TEST_SEND <ENV> recipient=<email> template=<key> locale=<loc> from=<from> reply_to=<reply> attempts=1
+
+======================================================================
+C. SENDER-DOMAIN / DNS
+======================================================================
+Scope:
+  Provider DNS instruction surface + SPF/DKIM/DMARC verification writes for merchant custom From.
+  UI already shows honest unknown/pending/verified and disabled Verify domain until YES.
+
+Prerequisites:
+  Existing email provider account authorization
+  Exact domain name owned by the tenant
+  Exact environment Staging first
+
+Expected effects:
+  Persist verification status; show DNS records from authorized config only; mask secrets;
+  customFromAllowed only when verified.
+
+Verification:
+  Domain status transitions not_configured → pending → verified with provider evidence
+  Unverified custom From rejected; approved Aipify fallback From still available
+
+Recovery:
+  Revoke customFromAllowed; keep Reply-To; do not auto-delete DNS at registrar without separate YES
+
+Token template:
+  YES EMAIL_STUDIO_SENDER_DNS <ENV> domain=<domain> provider=<provider> program=tenant_commercial
+
+======================================================================
+D. PAID KOMPIS PROVIDER
+======================================================================
+Scope:
+  Execute paid Aipify Intelligence calls for Email Studio six actions
+  (improve_text, translate, more_professional, more_personal, shorter, propose_subject)
+  using selectModelProfile(task=email_draft).
+  Code already selects profile and labels mock vs paid; EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED=false.
+
+Prerequisites:
+  Cost/usage limits named (max calls / day / org)
+  Provider/profile id from Aipify-managed profiles
+  No customer Kompis chat runtime changes
+  No PII/ledger amounts in prompts beyond draft text allowlist
+
+Expected effects:
+  EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED=true under limit; suggestions return provider=aipify_intelligence
+  Still draft-only accept/reject; never auto-activate/send
+
+Verification:
+  Contract shows paidActivated true only after YES
+  Mock path remains available as fallback if provider errors
+  Usage counters respect named limit
+
+Recovery:
+  EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED=false; continue mock_local_draft
+
+Token template:
+  YES EMAIL_STUDIO_KOMPIS_PAID <ENV> profile=<profile_id> daily_limit=<n> org_scope=tenant
+
+======================================================================
+COMBINED OWNER REPLY EXAMPLE
+======================================================================
+YES EMAIL_STUDIO_LOGO_STORAGE STAGING 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+YES EMAIL_STUDIO_TEST_SEND STAGING recipient=… template=… locale=no from=… reply_to=… attempts=1
+YES EMAIL_STUDIO_SENDER_DNS STAGING domain=… provider=…
+YES EMAIL_STUDIO_KOMPIS_PAID STAGING profile=aipify-balanced daily_limit=50 org_scope=tenant
+
+Explicitly NOT included: mass transport, Production fixtures, Website Kompis Public Chain, unrelated SQL.
+
+END OF CONSOLIDATED YES PACK.

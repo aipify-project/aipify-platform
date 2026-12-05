@@ -97,6 +97,20 @@ export type EmailStudioLabels = {
   contrastWarning: string;
   fullPreview: string;
   fullPreviewBlocked: string;
+  compareVersions: string;
+  compareChanged: string;
+  contrastPass: string;
+  contrastFail: string;
+  activationBlocked: string;
+  analyticsTitle: string;
+  analyticsUnavailable: string;
+  domainNotConfigured: string;
+  domainPending: string;
+  domainVerified: string;
+  verifyDomain: string;
+  dnsInstructions: string;
+  testSendPrepare: string;
+  logoUploadReady: string;
   variables: Record<string, string>;
   sectionTypes: Record<string, string>;
   categories: Record<string, string>;
@@ -198,6 +212,20 @@ export function buildEmailStudioLabels(
     contrastWarning: t(`${NS}.contrastWarning`),
     fullPreview: t(`${NS}.fullPreview`),
     fullPreviewBlocked: t(`${NS}.fullPreviewBlocked`),
+    compareVersions: t(`${NS}.compareVersions`),
+    compareChanged: t(`${NS}.compareChanged`),
+    contrastPass: t(`${NS}.contrastPass`),
+    contrastFail: t(`${NS}.contrastFail`),
+    activationBlocked: t(`${NS}.activationBlocked`),
+    analyticsTitle: t(`${NS}.analyticsTitle`),
+    analyticsUnavailable: t(`${NS}.analyticsUnavailable`),
+    domainNotConfigured: t(`${NS}.domainNotConfigured`),
+    domainPending: t(`${NS}.domainPending`),
+    domainVerified: t(`${NS}.domainVerified`),
+    verifyDomain: t(`${NS}.verifyDomain`),
+    dnsInstructions: t(`${NS}.dnsInstructions`),
+    testSendPrepare: t(`${NS}.testSendPrepare`),
+    logoUploadReady: t(`${NS}.logoUploadReady`),
     variables: {
       first_name: t(`${NS}.variables.first_name`),
       company_name: t(`${NS}.variables.company_name`),
