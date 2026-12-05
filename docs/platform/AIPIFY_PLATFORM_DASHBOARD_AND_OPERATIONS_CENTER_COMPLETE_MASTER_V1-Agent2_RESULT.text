@@ -9,11 +9,24 @@ Base: origin/main (includes #844 Dashboard CODE_LIVE `30f57dce9`, #856/#862 Turb
 
 | Flag | Value | Notes |
 |------|-------|-------|
-| CODE_LIVE | pending_merge | Candidate on this branch; auto-merge when gates green |
+| CODE_LIVE | true | #864 `13299561b` + typefix #866 `042548692` on main; Production READY both aliases |
 | OPERATIONAL | partial | Ops overview + health APIs hardened; finance series/MRR wired; install module labels + stale honesty; owner session still required for live smoke |
 | AUTHENTICATED_E2E | BLOCKED | No owner Platform Admin session in agent environment |
 | VISUAL_QA | BLOCKED | Owner Safari path required |
-| OVERALL_COMPLETE | false | CODE not yet LIVE + E2E/visual blocked; remaining data blockers documented honestly |
+| OVERALL_COMPLETE | false | CODE_LIVE true; E2E/visual + Agent 3/5 source blockers remain |
+
+## Production LIVE (verified once)
+
+| Project | Deploy ID | Alias | Status | Git |
+|---------|-----------|-------|--------|-----|
+| aipify-platform | `dpl_BVoUJ4CSMG4nx6Hbiaduq7dCYfG2` | app.aipify.ai | Ready | main `042548692` (#866) |
+| aipify-platform-iz5z | `dpl_2uemK2ppS9hBnQH7XmrCrrPkLS61` | aipify.ai / www / super | Ready | same window |
+
+Prior failed deploy for #864 alone: `dpl_E3fadt1NGye7y9eDZAed92s6izyf` (typecheck) — fixed by #866.
+
+PRs: https://github.com/aipify-project/aipify-platform/pull/864 · https://github.com/aipify-project/aipify-platform/pull/866
+
+Build counts this job: local Next full builds 0; Vercel Production attempts ≈4 observed (1 Error #864, 1 Ready #866 per project + prior Ready noise on main).
 
 ## Requirement matrix (start)
 
