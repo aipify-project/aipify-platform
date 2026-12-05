@@ -2600,7 +2600,18 @@
     "lifecycleActive": "Installasjon aktiv",
     "neverSynced": "Aldri synkronisert",
     "hoursAgo": "{count} timer siden",
-    "daysAgo": "{count} dager siden"
+    "daysAgo": "{count} dager siden",
+    "classification": "Klassifisering",
+    "searchPlaceholder": "Søk i installasjoner",
+    "filterAll": "Alle klassifiseringer",
+    "lastContact": "Siste kontakt",
+    "classificationLabels": {
+      "internal": "Intern",
+      "staging": "Staging",
+      "pilot": "Pilot",
+      "commercial": "Kommersiell",
+      "unknown": "Ukjent"
+    }
   },
   "support": {
     "title": "Support",
@@ -3175,7 +3186,8 @@
       "operational": "Operativ",
       "degraded": "Degradert",
       "maintenance": "Vedlikehold",
-      "incident": "Hendelse"
+      "incident": "Hendelse",
+      "unknown": "Ukjent"
     },
     "severities": {
       "low": "Lav",
@@ -4305,6 +4317,94 @@
       "degraded": "Degradert",
       "paused": "Pauset",
       "failed": "Mislyktes"
+    },
+    "stoppedControlsNote": "Nødstopp er aktiv. Oppdagelse, synk, kildegodkjenning og inkompatible kontroller forblir deaktivert til stopp oppheves.",
+    "toggleOn": "På",
+    "toggleOff": "Av",
+    "emptySources": "Ingen datakilder registrert.",
+    "emptySyncRuns": "Ingen synkjøringer registrert.",
+    "emptyDiscovery": "Ingen oppdagelsesrapporter registrert.",
+    "emptyAudit": "Ingen pilot-revisjonshendelser registrert.",
+    "actionSuccess": "Handling fullført. Tilstand oppdatert fra Core.",
+    "actionFailed": "Handling feilet. Ingen lokal tilstand ble funnet opp.",
+    "protectedActions": {
+      "cancel": "Avbryt",
+      "organizationFallback": "Pilotorganisasjon",
+      "environment": "Pilotkontroll",
+      "requiredPermissions": "Plattformadministrator",
+      "requiredPermissionsCritical": "Plattformadministrator · høyrisiko-bekreftelse",
+      "actions": {
+        "enable_discovery": {
+          "title": "Aktiver oppdagelse",
+          "currentState": "Oppdagelse er ikke aktivert for denne piloten.",
+          "expectedState": "Oppdagelsesmodus vil bli aktivert.",
+          "consequences": "Aipify kan skanne godkjente metadatakilder. Dette steget skriver ikke kundeinnhold alene.",
+          "confirmLabel": "Aktiver oppdagelse"
+        },
+        "enable_read_only": {
+          "title": "Aktiver skrivebeskyttet modus",
+          "currentState": "Skrivebeskyttet modus kan være inaktiv.",
+          "expectedState": "Piloten vil observere i skrivebeskyttet modus.",
+          "consequences": "Skrive- og kjøreveier forblir blokkert mens skrivebeskyttet er aktiv.",
+          "confirmLabel": "Aktiver skrivebeskyttet"
+        },
+        "enable_shadow_mode": {
+          "title": "Aktiver skygge-modus",
+          "currentState": "Skygge-modus kan være inaktiv.",
+          "expectedState": "Skyggeanbefalinger kan forberedes uten å bli utført.",
+          "consequences": "Forberedte anbefalinger forblir forslag til de godkjennes separat.",
+          "confirmLabel": "Aktiver skygge-modus"
+        },
+        "pause": {
+          "title": "Sett pilot på pause",
+          "currentState": "Piloten kan være i drift.",
+          "expectedState": "Piloten vil pause overvåket aktivitet.",
+          "consequences": "Pågående oppdagelse og synk bør stoppe til den gjenopptas.",
+          "confirmLabel": "Sett på pause"
+        },
+        "disable": {
+          "title": "Deaktiver pilot",
+          "currentState": "Piloten kan være aktiv eller pauset.",
+          "expectedState": "Piloten vil bli deaktivert.",
+          "consequences": "Operative pilotkontroller stopper. Eksisterende konfigurasjon bevares.",
+          "confirmLabel": "Deaktiver pilot"
+        },
+        "kill_switch_on": {
+          "title": "Aktiver nødstopp",
+          "currentState": "Nødstopp er inaktiv.",
+          "expectedState": "Nødstopp aktiveres umiddelbart.",
+          "consequences": "Oppdagelse, synk, kildegodkjenning og inkompatible kontroller forblir blokkert til stopp oppheves.",
+          "confirmLabel": "Aktiver nødstopp"
+        },
+        "kill_switch_off": {
+          "title": "Deaktiver nødstopp",
+          "currentState": "Nødstopp er aktiv.",
+          "expectedState": "Nødstopp vil bli opphevet.",
+          "consequences": "Inkompatible kontroller kan bli tilgjengelige igjen etter Core-policy.",
+          "confirmLabel": "Deaktiver nødstopp"
+        },
+        "run_discovery": {
+          "title": "Kjør oppdagelse",
+          "currentState": "Ingen oppdagelseskjøring er startet fra denne bekreftelsen ennå.",
+          "expectedState": "En oppdagelseskjøring vil bli forespurt via Core.",
+          "consequences": "Oppdagelse leser kun godkjent metadata. Blokkert mens nødstopp er aktiv.",
+          "confirmLabel": "Kjør oppdagelse"
+        },
+        "run_sync": {
+          "title": "Kjør synkronisering",
+          "currentState": "Ingen synkkjøring er startet fra denne bekreftelsen ennå.",
+          "expectedState": "En synkroniseringskjøring vil bli forespurt via Core.",
+          "consequences": "Synk bruker autoriserte pilotkilder. Blokkert mens nødstopp er aktiv.",
+          "confirmLabel": "Kjør synkronisering"
+        },
+        "approve_source": {
+          "title": "Godkjenn datakilde",
+          "currentState": "Valgt kilde er ikke godkjent.",
+          "expectedState": "Valgt kilde markeres som tillatt for pilotbruk.",
+          "consequences": "Godkjenning utvider hva piloten kan observere. Core-autorisasjon gjelder fortsatt.",
+          "confirmLabel": "Godkjenn kilde"
+        }
+      }
     }
   },
   "skillsMarketplace": {
@@ -9177,7 +9277,10 @@
       "linkApproved": "Godkjente handlinger",
       "linkFollowUp": "Krever oppfølging",
       "linkTemplates": "Handlingsmaler",
-      "linkPolicies": "Godkjenningsregler"
+      "linkPolicies": "Godkjenningsregler",
+      "empty": "Ingen operative handlinger i denne visningen.",
+      "search": "Søk i handlinger",
+      "configNote": "Maler og godkjenningsregler er konfigurasjon — ikke operative køer. Utført historikk ligger i Hendelseslogg."
     }
   },
   "supportCenter": {
@@ -10296,5 +10399,14 @@
     "verifiedCashHint": "Bruker finance_invoice_register_v1_20261205. Plassholder-EUR er ikke bekreftet omsetning.",
     "receiptLink": "Åpne kvittering",
     "placeholderNotCashNote": "Manuell Lifetime-plassholder — rettighetsdokument, ikke verifisert Stripe-kontant."
+  },
+  "protectedActionConfirm": {
+    "organization": "Organisasjon",
+    "environment": "Miljø",
+    "currentState": "Nåværende tilstand",
+    "expectedState": "Forventet ny tilstand",
+    "consequences": "Konsekvenser",
+    "requiredPermissions": "Nødvendige tillatelser",
+    "working": "Arbeider…"
   }
 }

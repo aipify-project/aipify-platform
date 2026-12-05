@@ -28,10 +28,10 @@ export default async function PlatformOperationsAuditLogsPage() {
           </p>
           <div className="mt-3 flex flex-wrap gap-3 text-sm">
             <Link
-              href="/platform/actions"
+              href="/platform/operations/actions?view=pending"
               className="font-medium text-violet-700 hover:text-violet-800 dark:text-violet-300"
             >
-              {t("platform.driftHub.auditLogs.openActions")}
+              {t("platform.driftHub.tabs.actionCenter")}
             </Link>
             <Link
               href="/platform/governance/activity-logs"

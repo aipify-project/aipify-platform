@@ -24,6 +24,10 @@ export default async function PlatformInstallationsPage() {
               customer: t("platform.installations.customer"),
               domain: t("platform.installations.domain"),
               status: t("platform.installations.status"),
+              classification: t("platform.installations.classification"),
+              searchPlaceholder: t("platform.installations.searchPlaceholder"),
+              filterAll: t("platform.installations.filterAll"),
+              lastContact: t("platform.installations.lastContact"),
               modules: t("platform.installations.modules"),
               lastSynced: t("platform.installations.lastSynced"),
               actions: t("platform.installations.actions"),
@@ -61,6 +65,13 @@ export default async function PlatformInstallationsPage() {
               pulseLabel: t("branding.pulseLabel"),
               statusLabels: installationStatusLabels(t),
               integrationStatusLabels: integrationStatusLabels(t),
+              classificationLabels: {
+                internal: t("platform.installations.classificationLabels.internal"),
+                staging: t("platform.installations.classificationLabels.staging"),
+                pilot: t("platform.installations.classificationLabels.pilot"),
+                commercial: t("platform.installations.classificationLabels.commercial"),
+                unknown: t("platform.installations.classificationLabels.unknown"),
+              },
             }}
           />
     </PlatformDriftHubShell>

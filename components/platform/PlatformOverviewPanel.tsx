@@ -28,6 +28,10 @@ import type { PlatformMetrics } from "@/lib/platform/types";
 import type { OperationsHealthProjection } from "@/lib/platform/operations-health-projection";
 import { summarizeOperationsHealthStatus } from "@/lib/platform/operations-health-projection";
 import type { OperationsOverviewPayload } from "@/lib/platform/operations-overview";
+import {
+  sanitizeOperationalOverviewSnapshot,
+  shouldSuppressNoIncidentsClaim,
+} from "@/lib/platform/operations-overview-sanitizer";
 
 type PlatformOverviewPanelProps = {
   sinceLastLoginLabels: SinceLastLoginSummaryLabels;
@@ -244,20 +248,37 @@ export default function PlatformOverviewPanel({
     return labels.briefing.greetingEvening;
   }, [labels.briefing]);
 
+  const operationalSnapshot = useMemo(
+    () => sanitizeOperationalOverviewSnapshot(snapshot),
+    [snapshot],
+  );
+
+  const healthAvailable =
+    healthProjection?.state === "ready" || healthProjection?.state === "partial";
+
   const briefingItems = useMemo(() => {
-    if (!snapshot) return [];
-    return buildExecutiveBriefingItems(snapshot, labels.briefing);
-  }, [labels.briefing, snapshot]);
+    if (!operationalSnapshot) return [];
+    return buildExecutiveBriefingItems(operationalSnapshot, labels.briefing, {
+      suppressNoIncidentsClaim: shouldSuppressNoIncidentsClaim(
+        Boolean(healthAvailable),
+        operationalSnapshot,
+      ),
+    });
+  }, [healthAvailable, labels.briefing, operationalSnapshot]);
 
   const recommendedActions = useMemo(() => {
-    if (!snapshot) return [];
-    return buildRecommendedActions(snapshot, metrics, labels.recommendedActions);
-  }, [labels.recommendedActions, metrics, snapshot]);
+    if (!operationalSnapshot) return [];
+    return buildRecommendedActions(
+      operationalSnapshot,
+      metrics,
+      labels.recommendedActions,
+    );
+  }, [labels.recommendedActions, metrics, operationalSnapshot]);
 
   const sinceLoginEvents = useMemo(() => {
-    if (!snapshot) return [];
-    return buildSinceLoginEvents(snapshot, metrics, labels.sinceLogin);
-  }, [labels.sinceLogin, metrics, snapshot]);
+    if (!operationalSnapshot) return [];
+    return buildSinceLoginEvents(operationalSnapshot, metrics, labels.sinceLogin);
+  }, [labels.sinceLogin, metrics, operationalSnapshot]);
 
   function handleMarkRead() {
     if (!session?.last_login_at) return;
@@ -410,7 +431,7 @@ export default function PlatformOverviewPanel({
         touchLogin={false}
       />
 
-      {snapshot ? (
+      {operationalSnapshot ? (
         <section className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50/70 via-white to-indigo-50/40 p-6 shadow-sm sm:p-8 dark:border-violet-900/40 dark:from-violet-950/30 dark:via-slate-950 dark:to-indigo-950/20">
           <h2 className="text-lg font-semibold text-violet-900 dark:text-violet-200">
             {labels.briefing.title}
@@ -421,23 +442,29 @@ export default function PlatformOverviewPanel({
           <p className="mt-2 text-sm font-medium text-gray-600 dark:text-slate-400">
             {labels.briefing.sinceVisit}
           </p>
-          <ul className="mt-4 space-y-3">
-            {briefingItems.map((item) => (
-              <li
-                key={item.id}
-                className="flex flex-wrap items-start gap-2.5 rounded-xl bg-white/60 px-3 py-2.5 dark:bg-slate-900/50"
-              >
-                <PriorityBadge
-                  priority={item.priority}
-                  label={labels.priorityLabels[item.priority] ?? item.priority}
-                />
-                <span className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
-                  {item.message}
-                </span>
-              </li>
-            ))}
-          </ul>
-          {health ? (
+          {briefingItems.length === 0 ? (
+            <p className="mt-4 text-sm text-gray-500 dark:text-slate-400">
+              {labels.sinceLogin.empty}
+            </p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {briefingItems.map((item) => (
+                <li
+                  key={item.id}
+                  className="flex flex-wrap items-start gap-2.5 rounded-xl bg-white/60 px-3 py-2.5 dark:bg-slate-900/50"
+                >
+                  <PriorityBadge
+                    priority={item.priority}
+                    label={labels.priorityLabels[item.priority] ?? item.priority}
+                  />
+                  <span className="text-sm leading-relaxed text-gray-700 dark:text-slate-300">
+                    {item.message}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {health && healthAvailable ? (
             <p className="mt-5 text-xs text-gray-500 dark:text-slate-400">
               {labels.platformScore
                 .replace("{score}", String(health.score))
@@ -447,7 +474,7 @@ export default function PlatformOverviewPanel({
         </section>
       ) : null}
 
-      {snapshot ? (
+      {operationalSnapshot ? (
         <RecommendedActionsPanel
           title={labels.recommendedActions.title}
           actions={recommendedActions}
@@ -463,7 +490,7 @@ export default function PlatformOverviewPanel({
 
       <PlatformLearningPanel labels={labels.learning} />
 
-      {snapshot ? (
+      {operationalSnapshot ? (
         <section className={PlatformLayoutClasses.card}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-slate-100">
@@ -478,7 +505,7 @@ export default function PlatformOverviewPanel({
               {markedRead ? labels.sinceLogin.markedRead : labels.sinceLogin.markRead}
             </button>
           </div>
-          {markedRead ? (
+          {markedRead || sinceLoginEvents.length === 0 ? (
             <p className="mt-4 text-sm text-gray-500 dark:text-slate-400">{labels.sinceLogin.empty}</p>
           ) : (
             <>

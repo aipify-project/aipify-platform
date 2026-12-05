@@ -47,7 +47,7 @@ function parseService(raw: unknown): PlatformHealthService | null {
   return {
     key: asString(row.key),
     label: asString(row.label),
-    status: parseEnum(row.status, SERVICE_STATUSES, "operational"),
+    status: parseEnum(row.status, SERVICE_STATUSES, "unknown"),
     checked_at: asString(row.checked_at),
   };
 }

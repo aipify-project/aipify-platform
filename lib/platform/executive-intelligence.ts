@@ -81,7 +81,8 @@ type BriefingTemplates = {
 
 export function buildExecutiveBriefingItems(
   snapshot: PlatformDashboardSnapshot,
-  templates: BriefingTemplates
+  templates: BriefingTemplates,
+  options?: { suppressNoIncidentsClaim?: boolean },
 ): BriefingItem[] {
   const items: BriefingItem[] = [];
 
@@ -147,17 +148,20 @@ export function buildExecutiveBriefingItems(
       priority: "informational",
     });
   }
-  if (snapshot.system_incidents === 0 && snapshot.failed_automations === 0) {
-    items.push({
-      id: "no-incidents",
-      message: templates.noIncidents,
-      priority: "informational",
-    });
-  } else if (snapshot.system_incidents > 0) {
+  if (snapshot.system_incidents > 0) {
     items.push({
       id: "incidents",
       message: formatCountTemplate(templates.incidents, snapshot.system_incidents),
       priority: "important",
+    });
+  } else if (
+    !options?.suppressNoIncidentsClaim &&
+    snapshot.failed_automations === 0
+  ) {
+    items.push({
+      id: "no-incidents",
+      message: templates.noIncidents,
+      priority: "informational",
     });
   }
 
@@ -224,9 +228,9 @@ export function buildRecommendedActions(
           Math.max(metrics.installations.total, 1)) *
           100)
       )
-    : 100;
+    : null;
 
-  if (healthScore < 90) {
+  if (healthScore != null && healthScore < 90) {
     const t = templates.healthDropped;
     actions.push({
       id: "health-dropped",
@@ -268,21 +272,17 @@ type SinceLoginTemplates = {
 
 export function buildSinceLoginEvents(
   snapshot: PlatformDashboardSnapshot,
-  metrics: PlatformMetrics | null,
+  _metrics: PlatformMetrics | null,
   templates: SinceLoginTemplates
 ): SinceLoginEvent[] {
-  return [
+  // Omit support_resolved / automations_triggered / ai recommendation aggregates —
+  // those snapshot fields are lifetime usage_statistics (seed-prone), not since-login.
+  const events: SinceLoginEvent[] = [
     {
       id: "new-customers",
       label: formatCountTemplate(templates.newCustomers, snapshot.new_customers),
       count: snapshot.new_customers,
       href: "/platform/customers",
-    },
-    {
-      id: "support-resolved",
-      label: formatCountTemplate(templates.supportResolved, snapshot.support_resolved),
-      count: snapshot.support_resolved,
-      href: "/platform/support",
     },
     {
       id: "escalated",
@@ -300,28 +300,10 @@ export function buildSinceLoginEvents(
       href: "/platform/installations",
     },
     {
-      id: "automations",
-      label: formatCountTemplate(
-        templates.automationsTriggered,
-        snapshot.automations_triggered
-      ),
-      count: snapshot.automations_triggered,
-      href: "/platform/automations",
-    },
-    {
-      id: "recommendations",
-      label: formatCountTemplate(
-        templates.aiRecommendations,
-        metrics?.ai_activity.ai_recommendations_generated ?? snapshot.new_ai_recommendations
-      ),
-      count: snapshot.new_ai_recommendations,
-      href: "/platform/metrics",
-    },
-    {
       id: "incidents",
       label: formatCountTemplate(templates.systemIncidents, snapshot.system_incidents),
       count: snapshot.system_incidents,
-      href: "/platform/system",
+      href: "/platform/operations/platform-health",
     },
     {
       id: "revenue",
@@ -330,6 +312,7 @@ export function buildSinceLoginEvents(
       href: "/platform/billing",
     },
   ];
+  return events.filter((event) => event.count > 0);
 }
 
 export function computeAutomationHealthSummary(
