@@ -39,6 +39,8 @@ Deterministic new IDs:
   subscription b1f1ce00-5b65-4b11-9011-1de071f10002
 
 ════════════════════════════════════════════════════════════════════════
+Package commit: 0117cdfb531b4c3e91a9b6e5c5c29db196a757a4
+PR: https://github.com/aipify-project/aipify-platform/pull/835
 ARTIFACTS + SHA256 (fill after push; verify before apply)
 ════════════════════════════════════════════════════════════════════════
 1) Apply
