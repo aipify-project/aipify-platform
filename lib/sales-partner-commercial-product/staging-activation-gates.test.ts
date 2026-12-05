@@ -9,10 +9,16 @@ import {
   RECRUITMENT_LANDING_WRITES_ACTIVATED,
 } from "./recruitment-landing";
 import { MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED } from "./commission-rules";
+import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "./product-commission-register";
 
 assert.equal(RECRUITMENT_LANDING_WRITES_ACTIVATED, false);
 assert.equal(RECRUITMENT_LANDING_PUBLISH_ACTIVATED, false);
 assert.equal(MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED, false);
+assert.equal(PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED, false);
+assert.equal(
+  MERCHANT_STAGING_GATE_META.PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED.envKey,
+  "PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED",
+);
 
 assert.equal(
   MERCHANT_STAGING_GATE_META.RECRUITMENT_LANDING_WRITES_ACTIVATED.envKey,
@@ -48,11 +54,27 @@ try {
   process.env.AIPIFY_CORE_ENV = "staging";
   process.env.AIPIFY_STAGING_MERCHANT_GATES = "1";
   process.env.RECRUITMENT_LANDING_WRITES_ACTIVATED = "true";
+  process.env.PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED = "true";
   process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] = "1";
   assert.equal(
     resolveMerchantStagingGate("RECRUITMENT_LANDING_WRITES_ACTIVATED", false),
     true,
   );
+  assert.equal(
+    resolveMerchantStagingGate("PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED", false),
+    true,
+    "staging master + product commission flag enables",
+  );
+  process.env.AIPIFY_CORE_ENV = "production";
+  delete process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV];
+  assert.equal(
+    resolveMerchantStagingGate("PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED", false),
+    false,
+    "production stays fail-closed without production merchant master",
+  );
+  // restore staging for remaining assertions
+  process.env.AIPIFY_CORE_ENV = "staging";
+  process.env[AIPIFY_PRODUCTION_MERCHANT_GATES_ENV] = "1";
 
   process.env.AIPIFY_STAGING_MERCHANT_GATES = "0";
   assert.equal(

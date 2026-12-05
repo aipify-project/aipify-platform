@@ -1,8 +1,11 @@
 /**
  * Merchant product-specific commission register (Sales Partner paid program).
  * Distinct from Growth Partners / Aipify catalog SKUs and from merchant-wide-only rules.
- * Persist fail-closed until Core product-commission writers are YES-applied.
+ * Persist fail-closed until Core product-commission writers are YES-applied
+ * and Staging merchant gates + PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED are on.
  */
+
+import { resolveMerchantStagingGate } from "./staging-activation-gates";
 
 export type ProductCommissionMode = "fixed" | "percent";
 
@@ -76,7 +79,11 @@ export type ProductCommissionPreview = {
   usesReferencePriceNotPaidNet: true;
 };
 
-export const PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED = false;
+const PRODUCT_COMMISSION_REGISTER_WRITES_COMPILE = false;
+export const PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED = resolveMerchantStagingGate(
+  "PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED",
+  PRODUCT_COMMISSION_REGISTER_WRITES_COMPILE,
+);
 
 /** Documented deterministic quantity policy pending owner YES for alternatives. */
 export const PRODUCT_FIXED_QUANTITY_POLICY =

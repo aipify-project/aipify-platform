@@ -192,13 +192,28 @@ export async function POST(request: Request) {
       typeof body?.sellerMembershipId === "string" && body.sellerMembershipId.trim()
         ? body.sellerMembershipId.trim()
         : null;
+    const linkKindRaw =
+      typeof body?.linkKind === "string" ? body.linkKind.trim().toLowerCase() : "general_store_referral";
+    const linkKind =
+      linkKindRaw === "product" || linkKindRaw === "collection" || linkKindRaw === "general_store_referral"
+        ? linkKindRaw
+        : "general_store_referral";
+    const productId =
+      typeof body?.productId === "string" && body.productId.trim() ? body.productId.trim() : null;
+    const collectionId =
+      typeof body?.collectionId === "string" && body.collectionId.trim()
+        ? body.collectionId.trim()
+        : null;
 
-    const { data, error } = await supabase.rpc("upsert_sales_partner_merchant_sales_link", {
+    const { data, error } = await supabase.rpc("upsert_sales_partner_merchant_sales_link_v2", {
       p_program_key: "tenant_commercial",
       p_label: validated.value.label,
       p_destination_url: validated.value.destinationUrl,
       p_destination_path: validated.value.destinationPath,
       p_seller_membership_id: sellerMembershipId,
+      p_link_kind: linkKind,
+      p_product_id: productId,
+      p_collection_id: collectionId,
       p_idempotency_key: idempotencyKey,
     });
     if (error) {
@@ -211,6 +226,7 @@ export async function POST(request: Request) {
       persisted: payload.persisted === true,
       link: payload.link ?? null,
       notice: payload.reason ?? null,
+      linkKind,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "sales_links_write_failed";

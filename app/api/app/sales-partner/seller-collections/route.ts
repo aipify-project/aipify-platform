@@ -6,6 +6,7 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
+import { MERCHANT_SALES_LINK_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-sales-links";
 import {
   buildCicCollectionShareLink,
   buildCicGeneralStoreReferralLink,
@@ -22,10 +23,11 @@ import {
 import { randomUUID } from "node:crypto";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
+const CORE_PERSISTENCE = "sales_partner_merchant_seller_collections" as const;
 
 /**
  * Seller curated collections + share link builders.
- * Resolves only authorized published products in tenant/program.
+ * When MERCHANT_SALES_LINK_WRITES_ACTIVATED: Core list/upsert/resolve.
  */
 export async function GET(request: Request) {
   try {
@@ -52,6 +54,74 @@ export async function GET(request: Request) {
 
     const url = new URL(request.url);
     const collectionId = url.searchParams.get("collectionId");
+    const shareToken = url.searchParams.get("shareToken");
+    const resolve = url.searchParams.get("resolve") === "1";
+
+    if (MERCHANT_SALES_LINK_WRITES_ACTIVATED && resolve && (shareToken || collectionId)) {
+      const { data, error } = await supabase.rpc("resolve_sales_partner_seller_collection", {
+        p_share_token: shareToken,
+        p_collection_id: collectionId,
+      });
+      if (error) {
+        return NextResponse.json(
+          { ok: false, error: error.message, writesActivated: true },
+          { status: 500, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as Record<string, unknown>;
+      return NextResponse.json(
+        {
+          ok: payload.ok === true,
+          ...payload,
+          writesActivated: true,
+          persistence: CORE_PERSISTENCE,
+        },
+        { status: payload.ok === true ? 200 : 404, headers: NO_STORE },
+      );
+    }
+
+    if (MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
+      const sellerMembershipId = url.searchParams.get("sellerMembershipId");
+      const { data, error } = await supabase.rpc("list_sales_partner_seller_collections", {
+        p_program_key: "tenant_commercial",
+        p_seller_membership_id: sellerMembershipId,
+      });
+      if (error) {
+        return NextResponse.json(
+          { ok: false, error: error.message, writesActivated: true },
+          { status: 500, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as { ok?: boolean; collections?: unknown[] };
+      if (collectionId) {
+        const collections = Array.isArray(payload.collections) ? payload.collections : [];
+        const collection = collections.find(
+          (c) => typeof c === "object" && c && (c as { id?: string }).id === collectionId,
+        );
+        if (!collection) {
+          return NextResponse.json({ ok: false, error: "not_found" }, { status: 404, headers: NO_STORE });
+        }
+        return NextResponse.json(
+          {
+            ok: true,
+            collection,
+            writesActivated: true,
+            persistence: CORE_PERSISTENCE,
+          },
+          { status: 200, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        {
+          ok: payload.ok === true,
+          collections: Array.isArray(payload.collections) ? payload.collections : [],
+          writesActivated: true,
+          persistence: CORE_PERSISTENCE,
+        },
+        { status: 200, headers: NO_STORE },
+      );
+    }
+
     if (collectionId) {
       const collection = getOperationalCollection(organizationId, collectionId);
       if (!collection || collection.programId !== programId) {
@@ -72,6 +142,7 @@ export async function GET(request: Request) {
           ok: true,
           collection,
           products,
+          writesActivated: false,
           persistence: OPERATIONAL_REGISTER_PERSISTENCE,
         },
         { status: 200, headers: NO_STORE },
@@ -89,6 +160,7 @@ export async function GET(request: Request) {
             imageUrl: p.draft.imageUrl,
           }),
         ),
+        writesActivated: false,
         persistence: OPERATIONAL_REGISTER_PERSISTENCE,
       },
       { status: 200, headers: NO_STORE },
@@ -166,6 +238,64 @@ export async function POST(request: Request) {
     const productIds = Array.isArray(body.productIds)
       ? body.productIds.filter((x): x is string => typeof x === "string")
       : [];
+
+    if (MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
+      const sellerMembershipId =
+        typeof body.sellerMembershipId === "string" && body.sellerMembershipId.trim()
+          ? body.sellerMembershipId.trim()
+          : null;
+      if (!sellerMembershipId) {
+        return NextResponse.json(
+          { ok: false, error: "seller_membership_required" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      const { data, error } = await supabase.rpc("upsert_sales_partner_seller_collection", {
+        p_program_key: "tenant_commercial",
+        p_collection_id: typeof body.collectionId === "string" ? body.collectionId : null,
+        p_seller_membership_id: sellerMembershipId,
+        p_title: typeof body.title === "string" ? body.title : "",
+        p_product_ids: productIds,
+        p_idempotency_key:
+          typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
+            ? body.idempotencyKey.trim()
+            : `collection:${crypto.randomUUID()}`,
+      });
+      if (error) {
+        return NextResponse.json(
+          { ok: false, error: error.message, writesActivated: true },
+          { status: 500, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as {
+        ok?: boolean;
+        persisted?: boolean;
+        reason?: string;
+        collection?: Record<string, unknown>;
+      };
+      if (!payload.ok || !payload.persisted) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: payload.reason ?? "collection_upsert_failed",
+            writesActivated: true,
+          },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        {
+          ok: true,
+          collection: payload.collection,
+          persisted: true,
+          writesActivated: true,
+          persistence: CORE_PERSISTENCE,
+          resolvesCuratedSelection: true,
+        },
+        { status: 200, headers: NO_STORE },
+      );
+    }
+
     const published = listPublishedOperationalProducts({ organizationId, programId });
     const items = productIds.map((productId) => {
       const row = published.find((p) => p.id === productId);
@@ -210,6 +340,7 @@ export async function POST(request: Request) {
         ok: true,
         collection: saved,
         share,
+        writesActivated: false,
         persistence: OPERATIONAL_REGISTER_PERSISTENCE,
         resolvesCuratedSelection: true,
       },
