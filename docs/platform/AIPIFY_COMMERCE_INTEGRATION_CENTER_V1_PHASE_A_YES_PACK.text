@@ -35,15 +35,17 @@ YES_PACK: this file
 ======================================================================
 GITHUB
 ======================================================================
-COMMIT_SHA: PENDING_PUSH (filled in follow-up commit on same branch)
+COMMIT_SHA (Phase A code+artifacts artifacts): 40cac1fe6cbf11c256460f6298dd5bf42b5f95fb
 BRANCH: agent4/commerce-integration-center-v1-phase-a
 Repo: aipify-project/aipify-platform
 
-Direct links (after push; replace COMMIT):
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_CANDIDATE.sql
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_ROLLBACK_CANDIDATE.sql
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_YES_PACK.text
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/40cac1fe6cbf11c256460f6298dd5bf42b5f95fb/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_CANDIDATE.sql
+  https://github.com/aipify-project/aipify-platform/blob/40cac1fe6cbf11c256460f6298dd5bf42b5f95fb/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_ROLLBACK_CANDIDATE.sql
+  https://github.com/aipify-project/aipify-platform/blob/40cac1fe6cbf11c256460f6298dd5bf42b5f95fb/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/40cac1fe6cbf11c256460f6298dd5bf42b5f95fb/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_YES_PACK.text
+
+Note: this YES_PACK file may receive a follow-up commit that only fills COMMIT links; SHA256 of schema/RESULT candidates above remain authoritative for apply matching.
 
 ======================================================================
 APPLY STATUS
