@@ -1,0 +1,20 @@
+AIPIFY EMAIL STUDIO V1 — Staging persistence apply RESULT
+Date: 2026-12-05
+Token: YES EMAIL_STUDIO_PERSISTENCE_V1 STAGING 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+Target: auedugihkduoaikfusqe
+Artifact commit: 3e151728ee0d15a613d8812476c46022342b9f7b
+Production SQL: NOT APPLIED
+
+PREFLIGHT: PASS (forward + rollback SHA256 matched sealed values)
+APPLY: PASS
+POSTFLIGHT: PASS
+  table_ok=true
+  index_count=3
+  anon_select=false
+  auth_select=false
+  service_select=true
+
+Evidence: scripts/staging/email-studio-persistence-v1-staging-apply-last.json
+Rollback SHA256: fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
+
+#828 LIVE accepted. Transport/send remain fail-closed.

@@ -1,0 +1,233 @@
+import { NextResponse } from "next/server";
+import {
+  isDatabaseExecutionError,
+  requireOrganizationViewPermission,
+  requireReadyAppPortalContext,
+  rpcErrorStatus,
+} from "@/lib/tenant/app-portal-route-access";
+import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { createClient } from "@/lib/supabase/server";
+import type { EmailStudioDraft } from "@/lib/email-studio/types";
+import {
+  activateEmailStudioDraft,
+  getEmailStudioWorkingVersion,
+  listEmailStudioVersionHistory,
+  restoreEmailStudioOriginal,
+  saveEmailStudioDraft,
+  storedVersionToDraft,
+} from "@/lib/email-studio/persistence";
+
+export const dynamic = "force-dynamic";
+
+function statusForReason(reason: string): number {
+  switch (reason) {
+    case "persistence_closed":
+    case "publish_closed":
+      return 403;
+    case "conflict":
+      return 409;
+    case "not_found":
+    case "unknown_template":
+    case "footer_unlocked":
+    case "invalid_input":
+      return 400;
+    case "core_unavailable":
+      return 503;
+    default:
+      return 500;
+  }
+}
+
+async function requireEmailStudioAccess() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { ok: false as const, response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  }
+  const access = await requireReadyAppPortalContext(supabase);
+  if (!access.ok) return access;
+  const permission = await requireOrganizationViewPermission(
+    supabase,
+    "settings.view",
+    "settings.manage",
+  );
+  if (!permission.ok) return permission;
+  const organizationId = access.context.organization_id;
+  if (!organizationId) {
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: "organization_context_required" }, { status: 409 }),
+    };
+  }
+  return { ok: true as const, supabase, user, organizationId };
+}
+
+/** GET ?templateKey=&locale=&history=1 */
+export async function GET(request: Request) {
+  try {
+    const access = await requireEmailStudioAccess();
+    if (!access.ok) return access.response;
+
+    const url = new URL(request.url);
+    const templateKey = (url.searchParams.get("templateKey") ?? "").trim();
+    const locale = (url.searchParams.get("locale") ?? "en").trim();
+    const history = url.searchParams.get("history") === "1";
+    if (!templateKey) {
+      return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+    }
+
+    if (history) {
+      const listed = await listEmailStudioVersionHistory({
+        organizationId: access.organizationId,
+        templateKey,
+        locale,
+      });
+      if (!listed.ok) {
+        return NextResponse.json({ ok: false, reason: listed.reason }, { status: statusForReason(listed.reason) });
+      }
+      return NextResponse.json({
+        ok: true,
+        history: listed.value.map((row) => ({
+          id: row.id,
+          versionStatus: row.versionStatus,
+          revision: row.revision,
+          subject: row.subject,
+          updatedAt: row.updatedAt,
+          activatedAt: row.activatedAt,
+        })),
+      });
+    }
+
+    const working = await getEmailStudioWorkingVersion({
+      organizationId: access.organizationId,
+      templateKey,
+      locale,
+    });
+    if (!working.ok) {
+      return NextResponse.json({ ok: false, reason: working.reason }, { status: statusForReason(working.reason) });
+    }
+    return NextResponse.json({
+      ok: true,
+      found: Boolean(working.value),
+      draft: working.value ? storedVersionToDraft(working.value) : null,
+      version: working.value,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (isDatabaseExecutionError(message)) {
+      const access_state = classifyAppPortalError(message);
+      return NextResponse.json(
+        { error: "load_error", access_state },
+        { status: rpcErrorStatus(message, access_state) },
+      );
+    }
+    console.error("[email-studio GET]", message);
+    return NextResponse.json({ error: "load_error" }, { status: 500 });
+  }
+}
+
+/**
+ * POST actions: save | activate | restore
+ * Never sends email.
+ */
+export async function POST(request: Request) {
+  try {
+    const access = await requireEmailStudioAccess();
+    if (!access.ok) return access.response;
+
+    const body = (await request.json().catch(() => ({}))) as {
+      action?: string;
+      draft?: EmailStudioDraft;
+      templateKey?: string;
+      locale?: string;
+      expectedRevision?: string | null;
+    };
+    const action = typeof body.action === "string" ? body.action.trim() : "";
+
+    if (action === "save") {
+      if (!body.draft) {
+        return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      const saved = await saveEmailStudioDraft({
+        organizationId: access.organizationId,
+        userId: access.user.id,
+        draft: body.draft,
+        expectedRevision: body.expectedRevision ?? body.draft.revision,
+      });
+      if (!saved.ok) {
+        return NextResponse.json({ ok: false, reason: saved.reason }, { status: statusForReason(saved.reason) });
+      }
+      return NextResponse.json({
+        ok: true,
+        draft: storedVersionToDraft(saved.value),
+        version: saved.value,
+      });
+    }
+
+    if (action === "activate") {
+      const templateKey = typeof body.templateKey === "string" ? body.templateKey.trim() : body.draft?.templateKey;
+      const locale = typeof body.locale === "string" ? body.locale.trim() : body.draft?.locale;
+      const expectedRevision =
+        typeof body.expectedRevision === "string"
+          ? body.expectedRevision
+          : body.draft?.revision;
+      if (!templateKey || !locale || !expectedRevision) {
+        return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      const activated = await activateEmailStudioDraft({
+        organizationId: access.organizationId,
+        userId: access.user.id,
+        templateKey,
+        locale,
+        expectedRevision,
+      });
+      if (!activated.ok) {
+        return NextResponse.json(
+          { ok: false, reason: activated.reason },
+          { status: statusForReason(activated.reason) },
+        );
+      }
+      return NextResponse.json({
+        ok: true,
+        draft: storedVersionToDraft(activated.value),
+        version: activated.value,
+      });
+    }
+
+    if (action === "restore") {
+      const templateKey = typeof body.templateKey === "string" ? body.templateKey.trim() : "";
+      const locale = typeof body.locale === "string" ? body.locale.trim() : "en";
+      if (!templateKey) {
+        return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      const restored = await restoreEmailStudioOriginal({
+        organizationId: access.organizationId,
+        userId: access.user.id,
+        templateKey,
+        locale,
+      });
+      if (!restored.ok) {
+        return NextResponse.json(
+          { ok: false, reason: restored.reason },
+          { status: statusForReason(restored.reason) },
+        );
+      }
+      return NextResponse.json({ ok: true, ...restored.value });
+    }
+
+    return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    if (isDatabaseExecutionError(message)) {
+      const access_state = classifyAppPortalError(message);
+      return NextResponse.json(
+        { error: "load_error", access_state },
+        { status: rpcErrorStatus(message, access_state) },
+      );
+    }
+    console.error("[email-studio POST]", message);
+    return NextResponse.json({ error: "load_error" }, { status: 500 });
+  }
+}

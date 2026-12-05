@@ -1,0 +1,28 @@
+AIPIFY EMAIL STUDIO V1 — Persistence + save/activate RESULT
+Date: 2026-12-05
+COMPLETE: false (Production table absent; transport/test-send closed; Language Center not started)
+CODE_READY: true
+
+Accepted:
+- #828 LIVE
+- Staging persistence table YES applied (auedugihkduoaikfusqe) PASS
+- Ordinary code: persistence module + /api/app/sales-partner/email-studio
+  actions save | activate | restore | get | history
+- Flags: persistence=true, publish=true, test_send=false, transport=false
+
+Production SQL: NO (await consolidated YES Lane A)
+Actual email send: NO
+Transport activation: NO
+DNS: NO
+Language Center: NOT_STARTED
+
+Tests run (targeted, no redundant suites):
+- npx tsx lib/email-studio/email-studio.contract.test.ts PASS
+- npx tsx lib/sales-partner-commercial-product/email-engine.test.ts PASS
+
+Next owner pack:
+  docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_CONSOLIDATED_REMAINING_YES_PACK.text
+
+Staging apply evidence:
+  docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_STAGING_PERSISTENCE_APPLY_RESULT.text
+  scripts/staging/email-studio-persistence-v1-staging-apply-last.json

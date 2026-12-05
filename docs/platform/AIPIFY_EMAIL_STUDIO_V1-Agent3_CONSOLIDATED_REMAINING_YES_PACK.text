@@ -1,0 +1,68 @@
+AIPIFY EMAIL STUDIO V1 — CONSOLIDATED REMAINING YES PACK
+Status: READY_FOR_OWNER_YES (not applied)
+Date: 2026-12-05
+Purpose: One approval pack for remaining operational completion lanes.
+Avoids separate rounds per individual RPC/function.
+
+Already completed (do not re-approve):
+- #828 LIVE Email Studio UI
+- Staging table apply YES EMAIL_STUDIO_PERSISTENCE_V1 STAGING (auedugihkduoaikfusqe) PASS
+- APP save / edit / draft / activate / history via authorized service-role API
+- EMAIL_STUDIO_PERSISTENCE_ACTIVATED=true, PUBLISH_ACTIVATED=true
+- TEST_SEND / transport still false
+
+======================================================================
+LANE A — Production table (same sealed candidate)
+======================================================================
+Candidate:
+  supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+  SHA256: 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+Rollback:
+  supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+  SHA256: fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
+Target: qbcqoixhrvhnuwphefvw ONLY when named
+Token:
+  YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+
+======================================================================
+LANE B — Core RPC promotion (Staging then Production)
+======================================================================
+Read RPCs for working version + history (save/activate remain APP service-role until extended):
+Candidate:
+  supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql
+  SHA256: f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+Rollback:
+  supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.rollback.sql
+  SHA256: fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896
+
+Token (Staging first):
+  YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+Token (Production):
+  YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+Requires table present on target.
+
+======================================================================
+LANE C — Bounded test send (optional; still no mass transport)
+======================================================================
+Not authorized by this document alone. Requires exact recipient, env, From/Reply-To,
+template key, and attempt limit in the YES line.
+EMAIL_STUDIO_TEST_SEND_ACTIVATED remains false until that YES.
+Transport mass activation remains separate and closed.
+
+======================================================================
+LANE D — Language Center
+======================================================================
+NOT_STARTED. Start only after owner sends Language Center assignment.
+
+======================================================================
+COMBINED TOKEN (optional single reply)
+======================================================================
+Owner may approve multiple lanes in one message, for example:
+
+YES EMAIL_STUDIO_PERSISTENCE_V1 PRODUCTION 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+YES EMAIL_STUDIO_CORE_RPCS_V1 STAGING f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+
+Explicitly NOT included: DNS, provider account writes, mass transport, Production synthetic fixtures.
+
+END OF CONSOLIDATED YES PACK.
