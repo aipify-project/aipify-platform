@@ -16,6 +16,7 @@ export const SERVICE_STATUSES = [
   "degraded",
   "maintenance",
   "incident",
+  "unknown",
 ] as const;
 
 export type ServiceStatus = (typeof SERVICE_STATUSES)[number];
@@ -62,6 +63,7 @@ export const SERVICE_STATUS_BADGES: Record<ServiceStatus, string> = {
   degraded: "bg-amber-50 text-amber-800 ring-amber-200",
   maintenance: "bg-sky-50 text-sky-800 ring-sky-200",
   incident: "bg-rose-50 text-rose-800 ring-rose-200",
+  unknown: "bg-zinc-100 text-zinc-700 ring-zinc-200",
 };
 
 export const SEVERITY_BADGES: Record<IncidentSeverity | AlertSeverity, string> = {

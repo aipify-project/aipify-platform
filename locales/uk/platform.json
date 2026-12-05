@@ -5334,7 +5334,18 @@
     "lifecycleActive": "Встановлення активне",
     "neverSynced": "Ніколи не синхронізовано",
     "hoursAgo": "{count} год тому",
-    "daysAgo": "{count} днів тому"
+    "daysAgo": "{count} днів тому",
+    "classification": "Classification",
+    "searchPlaceholder": "Search installations",
+    "filterAll": "All classifications",
+    "lastContact": "Last contact",
+    "classificationLabels": {
+      "internal": "Internal",
+      "staging": "Staging",
+      "pilot": "Pilot",
+      "commercial": "Commercial",
+      "unknown": "Unknown"
+    }
   },
   "support": {
     "title": "Підтримка",
@@ -6279,7 +6290,8 @@
       "operational": "Оперативний",
       "degraded": "Деградували",
       "maintenance": "Технічне обслуговування",
-      "incident": "Інцидент"
+      "incident": "Інцидент",
+      "unknown": "Unknown"
     },
     "severities": {
       "low": "Низький",
@@ -7448,6 +7460,94 @@
       "degraded": "Деградували",
       "paused": "Призупинено",
       "failed": "Не вдалося"
+    },
+    "stoppedControlsNote": "Emergency stop is active. Discovery, sync, source approval, and incompatible controls stay disabled until stop is cleared.",
+    "toggleOn": "On",
+    "toggleOff": "Off",
+    "emptySources": "No data sources recorded.",
+    "emptySyncRuns": "No sync runs recorded.",
+    "emptyDiscovery": "No discovery reports recorded.",
+    "emptyAudit": "No pilot audit events recorded.",
+    "actionSuccess": "Action completed. State refreshed from Core.",
+    "actionFailed": "Action failed. No local state was invented.",
+    "protectedActions": {
+      "cancel": "Cancel",
+      "organizationFallback": "Pilot organization",
+      "environment": "Pilot control",
+      "requiredPermissions": "Platform admin",
+      "requiredPermissionsCritical": "Platform admin · high-risk confirmation",
+      "actions": {
+        "enable_discovery": {
+          "title": "Enable discovery",
+          "currentState": "Discovery is not enabled for this pilot.",
+          "expectedState": "Discovery mode will be enabled.",
+          "consequences": "Aipify may scan approved metadata sources. No customer content is written by this step alone.",
+          "confirmLabel": "Enable discovery"
+        },
+        "enable_read_only": {
+          "title": "Enable read-only mode",
+          "currentState": "Read-only mode may be inactive.",
+          "expectedState": "Pilot will observe in read-only mode.",
+          "consequences": "Write and execution paths stay blocked while read-only is active.",
+          "confirmLabel": "Enable read-only"
+        },
+        "enable_shadow_mode": {
+          "title": "Enable shadow mode",
+          "currentState": "Shadow mode may be inactive.",
+          "expectedState": "Shadow recommendations may be prepared without executing them.",
+          "consequences": "Prepared recommendations remain suggestions until separately approved.",
+          "confirmLabel": "Enable shadow mode"
+        },
+        "pause": {
+          "title": "Pause pilot",
+          "currentState": "Pilot may be running.",
+          "expectedState": "Pilot will pause supervised activity.",
+          "consequences": "Ongoing discovery and sync activity should stop until resumed.",
+          "confirmLabel": "Pause pilot"
+        },
+        "disable": {
+          "title": "Disable pilot",
+          "currentState": "Pilot may be active or paused.",
+          "expectedState": "Pilot will be disabled.",
+          "consequences": "Pilot operational controls stop. Existing configuration is preserved.",
+          "confirmLabel": "Disable pilot"
+        },
+        "kill_switch_on": {
+          "title": "Enable emergency stop",
+          "currentState": "Emergency stop is inactive.",
+          "expectedState": "Emergency stop will activate immediately.",
+          "consequences": "Discovery, sync, source approval, and incompatible controls stay blocked until stop is cleared.",
+          "confirmLabel": "Enable emergency stop"
+        },
+        "kill_switch_off": {
+          "title": "Disable emergency stop",
+          "currentState": "Emergency stop is active.",
+          "expectedState": "Emergency stop will be cleared.",
+          "consequences": "Incompatible controls may become available again according to Core policy.",
+          "confirmLabel": "Disable emergency stop"
+        },
+        "run_discovery": {
+          "title": "Run discovery",
+          "currentState": "No discovery run is started from this confirmation yet.",
+          "expectedState": "A discovery run will be requested through Core.",
+          "consequences": "Discovery reads approved metadata only. Blocked while emergency stop is active.",
+          "confirmLabel": "Run discovery"
+        },
+        "run_sync": {
+          "title": "Run synchronization",
+          "currentState": "No sync run is started from this confirmation yet.",
+          "expectedState": "A synchronization run will be requested through Core.",
+          "consequences": "Sync uses authorized pilot sources. Blocked while emergency stop is active.",
+          "confirmLabel": "Run synchronization"
+        },
+        "approve_source": {
+          "title": "Approve data source",
+          "currentState": "Selected source is not approved.",
+          "expectedState": "Selected source will be marked allowed for pilot use.",
+          "consequences": "Approval expands what the pilot may observe. Core authorization still applies.",
+          "confirmLabel": "Approve source"
+        }
+      }
     }
   },
   "buildGovernance": {
@@ -9443,7 +9543,10 @@
       "linkApproved": "Approved actions",
       "linkFollowUp": "Follow-up required",
       "linkTemplates": "Action templates",
-      "linkPolicies": "Approval policies"
+      "linkPolicies": "Approval policies",
+      "empty": "No operational actions in this view.",
+      "search": "Search actions",
+      "configNote": "Templates and approval policies are configuration — not operational queues. Executed history is in Event log."
     }
   },
   "supportCenter": {
@@ -10485,5 +10588,14 @@
     "executive_insights": "Короткий звіт керівництва",
     "notifications": "Сповіщення",
     "unknown": "Невідомий модуль"
+  },
+  "protectedActionConfirm": {
+    "organization": "Organization",
+    "environment": "Environment",
+    "currentState": "Current state",
+    "expectedState": "Expected new state",
+    "consequences": "Consequences",
+    "requiredPermissions": "Required permissions",
+    "working": "Working…"
   }
 }

@@ -7,6 +7,7 @@ import {
   parseIntelligenceRecommendations,
   type IntelligenceRecommendation,
 } from "@/lib/platform/intelligence-engine";
+import { classifyIntelligenceProvenance } from "@/lib/platform/intelligence-provenance";
 
 type IntelligenceRecommendationsSectionProps = {
   labels: {
@@ -33,8 +34,15 @@ export default function IntelligenceRecommendationsSection({
       const { data, error } = await supabase.rpc("get_intelligence_recommendations");
 
       if (!cancelled) {
+        const parsed =
+          error || !data ? [] : parseIntelligenceRecommendations(data);
         setRecommendations(
-          error || !data ? [] : parseIntelligenceRecommendations(data)
+          parsed.filter((rec) => {
+            const provenance = classifyIntelligenceProvenance({
+              title: rec.message,
+            });
+            return provenance.kind !== "fixture_or_seed";
+          }),
         );
         setLoading(false);
       }

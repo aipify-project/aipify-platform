@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function ActionsPendingAliasPage() {
-  redirect("/platform/actions");
+export default function PlatformActionsPendingRedirectPage() {
+  redirect("/platform/operations/actions?view=pending");
 }

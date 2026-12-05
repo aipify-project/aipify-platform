@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import {
+  isPilotKillSwitchActive,
+  PILOT_KILL_SWITCH_BLOCKED_ACTIONS,
+} from "@/lib/platform/unonight-pilot-kill-switch";
 
 export async function POST(request: Request) {
   try {
@@ -12,6 +16,16 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { action?: string; payload?: Record<string, unknown> };
     if (!body.action) {
       return NextResponse.json({ ok: false, error: "action required" }, { status: 400 });
+    }
+
+    if (PILOT_KILL_SWITCH_BLOCKED_ACTIONS.has(body.action)) {
+      const center = await supabase.rpc("get_platform_unonight_pilot_health");
+      if (!center.error && isPilotKillSwitchActive(center.data)) {
+        return NextResponse.json(
+          { ok: false, error: "pilot_kill_switch_active" },
+          { status: 409 },
+        );
+      }
     }
 
     const { data, error } = await supabase.rpc("platform_set_unonight_pilot_state", {

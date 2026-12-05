@@ -1,0 +1,65 @@
+AIPIFY — RESULT
+TASK: AIPIFY_OPERATIONS_CENTER_FINAL_FUNCTIONAL_COMPLETION — Agent 2
+DATE: 2026-12-05
+BRANCH: agent/operations-center-final-functional-completion-v1
+OVERALL_COMPLETE: false
+AUTHENTICATED_E2E / VISUAL: BLOCKED (owner screenshots remain observed QA evidence; health Core apply pending Staging YES)
+
+## Verdict
+Ordinary Operations Center functional completion shipped in this delivery: canonical Action Center subviews, fixture gating, Installations search/classification, Pilot localization + kill-switch gates, shared protected-action confirmation, and sealed Staging health YES pack (not applied).
+
+## Health Core
+- Root cause: Production missing/unavailable `get_platform_health_operations_center`; phase256 invents uptime 99.9 and default operational green.
+- Staging YES pack sealed (not applied):
+  - docs/platform/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_YES_PACK.text
+  - docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql (+ rollback + verify)
+  - SHA256: docs/platform/sql-candidates/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1.sha256.txt
+- UI: parse defaults status to unknown; projection treats unknown/stale as not green; Overview suppresses “no incidents” when health unavailable.
+
+## Overview provenance
+- Snapshot fields from lifetime usage_statistics (support_resolved, new_ai_recommendations, automations_triggered) zeroed in operational projection.
+- Since-login list omits those aggregates; only count>0 scoped events shown.
+- Intelligence recommendations filter fixture_or_seed via classifyIntelligenceProvenance.
+- Recommended actions no longer invent healthScore=100 when metrics missing.
+
+## Action Center
+- Canonical hub: /platform/operations/actions?view=pending|approved|followup
+- KPIs from filterOperationalActions / computeActionCenterOperationalMetrics (same projection as lists)
+- Legacy /platform/actions/* redirects into Operations (executed/logs → audit)
+- ACTION_NAV chrome removed from legacy layout
+- retry_webhook + full action_engine seed keys classified demo_seed
+
+## Audit
+- Event log remains read-only history table
+- Links point to Operations Action Center + Governance (no legacy Action Center chrome)
+- Demo seed toggle retained; retry_webhook classified as seed
+
+## Installations
+- Search + classification filter (internal/staging/pilot/commercial/unknown)
+- Last contact vs scan columns; no fabricated sync activity
+
+## Pilot
+- Kill switch preserves stopped gates (UI + server 409 on discovery/sync/blocked state actions)
+- Emergency stop remains accessible; disable requires confirmation
+- Localized status badges / empty states
+- Shared AipifyProtectedActionDialog required before all listed sensitive pilot actions
+- Success/failure surfaced; state refreshed from Core after execution; busy prevents duplicate submit
+- No pilot actions executed during development
+
+## Protected action confirmation (addition)
+- components/shared/AipifyProtectedActionDialog.tsx
+- lib/platform/protected-action-confirmation.ts
+- lib/platform/pilot-protected-actions.ts
+- ConfirmActionDialog wraps shared dialog for reuse (Action Center / Settings ready)
+- i18n: platform.protectedActionConfirm.* + unonightPilot621.protectedActions.* (en+no authored; other cores registered via EN until Platform translation pass)
+
+## Outstanding (keeps OVERALL_COMPLETE=false)
+1. Owner Staging YES → apply health pack → Staging PASS
+2. Separate Production health YES after Staging PASS
+3. Authenticated owner re-QA / visual acceptance
+4. Agent 3/5 source contracts for remaining intelligence/support claims
+
+## Delivery note
+Page Studio not started. Cost Control V2 observed. No SQL applied. No secrets.
+
+END OF RESULT.
