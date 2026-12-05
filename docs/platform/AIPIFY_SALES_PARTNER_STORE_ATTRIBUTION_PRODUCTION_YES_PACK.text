@@ -51,3 +51,8 @@ YES production_e2e_sp_product_collections_attribution_core_writers
 NOT REQUESTED: economic activation · live OAuth · vault · Stripe · payouts · refunds · email
 Delivery of this file is NOT approval.
 END.
+
+Immutable pack commit: 6b66575fc55d9db139191c6fae3e5c1449716999
+RESULT: https://github.com/aipify-project/aipify-platform/blob/6b66575fc55d9db139191c6fae3e5c1449716999/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_E2E_RESULT.text
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/6b66575fc55d9db139191c6fae3e5c1449716999/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_PRODUCTION_YES_PACK.text
+
