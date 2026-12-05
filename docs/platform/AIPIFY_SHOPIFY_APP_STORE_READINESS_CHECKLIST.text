@@ -20,14 +20,16 @@ A) PRODUCT / TECH (code already merged)
 ────────────────────────────────────────
 B) PARTNERS / DEV DASHBOARD CONFIG
 ────────────────────────────────────────
-[BLOCKED] Public Client ID inserted into sealed TOML + final SHA256 recorded
-[BLOCKED] shopify app deploy once for Aipify Sales Partner (not Unonight)
-[BLOCKED] Verify released version shows compliance topics:
+[DONE] Public Client ID inserted into sealed TOML + final SHA256 recorded
+       final=5e5674d226efb2b7a899792ba2130f5d1eff2539438e3882e1274386cf26af2d
+[DONE] shopify app deploy once for Aipify Sales Partner (not Unonight)
+       released=aipify-sales-partner-3 (active) · org=Aipify Group AS 252493913
+[DONE] Verify released version shows compliance topics:
          customers/data_request · customers/redact · shop/redact
          uri=https://app.aipify.ai/api/webhooks/shopify/compliance
          api_version=2026-10
-[OWNER] Confirm application_url + redirect_urls match Production install/callback
-[OWNER] Confirm use_legacy_install_flow=false (v1.0.1)
+[DONE] application_url + redirect_urls match Production install/callback
+[DONE] use_legacy_install_flow=false preserved from v1.0.1
 [OWNER] Protected customer data Level 1 reasons attested in Partner UI
 [LEGAL] Publish privacy policy URL + DPA URL on listing after counsel approval
 
