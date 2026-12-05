@@ -94,7 +94,7 @@ export async function GET(request: Request) {
     const publishedOnly = url.searchParams.get("publishedOnly") === "1";
 
     const commercial = await readTenantCommercialLicenseForOwner(organizationId);
-    const programId = commercial.snapshot?.program?.programId ?? "unknown";
+    const programId = commercial.ready ? commercial.snapshot.program.programId : "unknown";
 
     const rows = publishedOnly
       ? listPublishedOperationalProducts({ organizationId, programId })

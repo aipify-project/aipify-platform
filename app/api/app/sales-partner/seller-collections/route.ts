@@ -48,7 +48,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ ok: false, error: "organization_required" }, { status: 403, headers: NO_STORE });
     }
     const commercial = await readTenantCommercialLicenseForOwner(organizationId);
-    const programId = commercial.snapshot?.program?.programId ?? "unknown";
+    const programId = commercial.ready ? commercial.snapshot.program.programId : "unknown";
 
     const url = new URL(request.url);
     const collectionId = url.searchParams.get("collectionId");

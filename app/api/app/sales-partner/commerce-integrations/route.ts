@@ -44,7 +44,7 @@ export async function GET() {
 
     if (organizationId) {
       const commercial = await readTenantCommercialLicenseForOwner(organizationId);
-      const programId = commercial.snapshot?.program?.programId ?? null;
+      const programId = commercial.ready ? commercial.snapshot.program.programId : null;
       if (programId) {
         const { data, error } = await supabase.rpc("list_commerce_integration_connections", {
           p_program_id: programId,
