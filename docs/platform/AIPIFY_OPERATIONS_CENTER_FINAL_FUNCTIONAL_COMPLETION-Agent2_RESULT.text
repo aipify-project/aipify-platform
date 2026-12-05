@@ -2,6 +2,8 @@ AIPIFY — RESULT
 TASK: AIPIFY_OPERATIONS_CENTER_FINAL_FUNCTIONAL_COMPLETION — Agent 2
 DATE: 2026-12-05
 BRANCH: agent/operations-center-final-functional-completion-v1
+PR: https://github.com/aipify-project/aipify-platform/pull/875
+COMMITS: 34b242cc9 (delivery) · 635720fb5 (YES pack GitHub links)
 OVERALL_COMPLETE: false
 AUTHENTICATED_E2E / VISUAL: BLOCKED (owner screenshots remain observed QA evidence; health Core apply pending Staging YES)
 
