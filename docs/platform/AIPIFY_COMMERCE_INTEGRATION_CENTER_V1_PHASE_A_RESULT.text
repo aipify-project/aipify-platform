@@ -4,6 +4,8 @@ Agent: Agent 4
 Feature owner: CUSTOMER APP (Settings → Tracking surface) + Core (registry/contracts)
 Branch: agent4/commerce-integration-center-v1-phase-a
 Base: e89ca754 (Company Seller Results V3 Production applied / #814)
+PR: https://github.com/aipify-project/aipify-platform/pull/817
+HEAD: f947eb904 (YES pack links) · Phase A code artifacts: 40cac1fe6
 
 ======================================================================
 VERDICT
