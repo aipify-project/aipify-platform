@@ -1,0 +1,158 @@
+{
+  "target": "qbcqoixhrvhnuwphefvw",
+  "settlements": [
+    {
+      "id": "211e5011-c0a7-48b3-88ca-86f8c90fca2f",
+      "provider_key": "klarna",
+      "settlement_date": "2026-06-13",
+      "amount": "1200.00",
+      "currency": "NOK",
+      "status": "failed",
+      "estimated_payout_date": "2026-06-16",
+      "reference": "KLARNA-SETTLE-FAILED",
+      "created_at": "2026-06-15 11:13:26.044034+00",
+      "updated_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "54fff35a-b90f-4bf9-9b4b-890bb2c26437",
+      "provider_key": "stripe",
+      "settlement_date": "2026-06-14",
+      "amount": "118200.00",
+      "currency": "NOK",
+      "status": "completed",
+      "estimated_payout_date": "2026-06-15",
+      "reference": "STRIPE-SETTLE-YDAY",
+      "created_at": "2026-06-15 11:13:26.044034+00",
+      "updated_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "55c2c960-088a-4115-b511-28a7746c956d",
+      "provider_key": "dnb",
+      "settlement_date": "2026-06-15",
+      "amount": "95000.00",
+      "currency": "NOK",
+      "status": "pending",
+      "estimated_payout_date": "2026-06-20",
+      "reference": "DNB-SETTLE-TODAY",
+      "created_at": "2026-06-15 11:13:26.044034+00",
+      "updated_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "9d6aefe9-0ac9-4ac7-a7ac-07217c783675",
+      "provider_key": "klarna",
+      "settlement_date": "2026-06-15",
+      "amount": "45200.00",
+      "currency": "NOK",
+      "status": "pending",
+      "estimated_payout_date": "2026-06-18",
+      "reference": "KLARNA-SETTLE-TODAY",
+      "created_at": "2026-06-15 11:13:26.044034+00",
+      "updated_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "90ace4f6-60b7-44e9-934c-76ad23f7d1e4",
+      "provider_key": "stripe",
+      "settlement_date": "2026-06-15",
+      "amount": "128450.00",
+      "currency": "NOK",
+      "status": "completed",
+      "estimated_payout_date": "2026-06-17",
+      "reference": "STRIPE-SETTLE-TODAY",
+      "created_at": "2026-06-15 11:13:26.044034+00",
+      "updated_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "a60686f2-9be4-4386-8cb8-b6accf417ffb",
+      "provider_key": "vipps",
+      "settlement_date": "2026-06-15",
+      "amount": "28300.00",
+      "currency": "NOK",
+      "status": "completed",
+      "estimated_payout_date": "2026-06-16",
+      "reference": "VIPPS-SETTLE-TODAY",
+      "created_at": "2026-06-15 11:13:26.044034+00",
+      "updated_at": "2026-06-15 11:13:26.044034+00"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "7676b9b8-25bb-48a9-a7eb-2cf462c1a9ed",
+      "provider_key": "klarna",
+      "severity": "warning",
+      "alert_type": "settlement_delay",
+      "title": "Klarna settlement delay",
+      "summary": "One settlement batch is pending longer than expected.",
+      "resolved": false,
+      "created_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "cd2775fa-bbf2-4ce9-8542-2123934e4ea9",
+      "provider_key": "dnb",
+      "severity": "info",
+      "alert_type": "enterprise_channel",
+      "title": "DNB Invoice channel active",
+      "summary": "Enterprise invoice settlement channel is configured.",
+      "resolved": false,
+      "created_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "e0d1dc40-dae4-4022-917c-bb82c754d93d",
+      "provider_key": "vipps",
+      "severity": "info",
+      "alert_type": "webhook_health",
+      "title": "Vipps webhooks receiving",
+      "summary": "Webhook endpoint is receiving events normally.",
+      "resolved": false,
+      "created_at": "2026-06-15 11:13:26.044034+00"
+    },
+    {
+      "id": "f6e3707f-f0ca-414d-bae3-f3aecdb0cb48",
+      "provider_key": "stripe",
+      "severity": "info",
+      "alert_type": "provider_status",
+      "title": "Stripe operational",
+      "summary": "Stripe platform status is operational across all regions.",
+      "resolved": false,
+      "created_at": "2026-06-15 11:13:26.044034+00"
+    }
+  ],
+  "preserve": {
+    "spa": [
+      {
+        "id": "4909e782-469a-4cfb-9c3c-6799ce9370d2",
+        "license_level_key": "starter",
+        "payment_ref_prefix": "evt_1UhA4zJYPkrdM6"
+      }
+    ],
+    "counts": {
+      "spa": 1,
+      "alerts": 4,
+      "invoices": 1,
+      "settlements": 6,
+      "payment_events": 3
+    },
+    "invoice_eur299": [
+      {
+        "id": "5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf",
+        "amount": "299.00",
+        "status": "paid",
+        "currency": "EUR",
+        "invoice_number": "AIP-INV-000001"
+      }
+    ],
+    "payment_events_499": [
+      {
+        "id": "3400bc48-bc97-4ce3-9740-f32a6ae3eab7",
+        "created_at": "2026-11-29T18:51:19.485932+00:00",
+        "event_type": "subscription_created",
+        "provider_event_prefix": "71e683ce-e794-490b"
+      },
+      {
+        "id": "3e9eeb1b-4423-4380-8993-690d96ee4515",
+        "created_at": "2026-11-29T20:46:51.660902+00:00",
+        "event_type": "payment_succeeded",
+        "provider_event_prefix": "evt_1UhA4zJYPkrdM6"
+      }
+    ]
+  }
+}

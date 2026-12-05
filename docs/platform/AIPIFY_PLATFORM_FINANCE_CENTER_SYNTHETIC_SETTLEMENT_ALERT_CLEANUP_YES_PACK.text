@@ -1,30 +1,121 @@
-# YES PACK — Finance Center synthetic settlement/alert cleanup (NOT APPLIED)
+# YES PACK — Finance Center synthetic settlement/alert archival cleanup
 Date: 2026-12-05
-Status: AWAITING OWNER YES — no SQL applied
-Target Production: qbcqoixhrvhnuwphefvw ONLY (Staging dry-run first after YES)
-Stripe=NO · Email=NO · Refunds=NO · Capacity=NO · Customer agreements=NO
+Status: SEALED — AWAITING OWNER YES (no SQL applied)
+PRODUCTION_SQL_APPLY=NO · STAGING_SQL_APPLY=NO · Stripe=NO · Email=NO · Refunds=NO
+Target Production: qbcqoixhrvhnuwphefvw ONLY (after Staging dry-run PASS)
+Repo: aipify-project/aipify-platform
 
-## Exact owner token
+## Exact owner token (verbatim required)
 YES_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_V1_20261205
 
 ## Intent
-Archive/remove documented June 2026 seed settlements and alerts that inflate operative Payment Ops KPIs (Klarna 45 200 + DNB 95 000 pending pattern). Preserve:
-- LIVE Stripe 499,00 NOK payment_events (evt_1UhA4zJY…)
-- SPA activation tied to that event
-- Historical paid invoice AIP-INV-000001 299,00 EUR
-- All real customer agreements, entitlements, users
+Reversibly archive confirmed Phase265 bootstrap synthetic settlements (6) and alerts (4)
+out of operative Finance Center / Payment Ops KPIs. Preserve all genuine financial history.
 
-## Evidence (read-only)
-settlements=6 · alerts=4 with identical created_at 2026-06-15T11:13:26Z (seed pattern)
-Pending Klarna 45200 NOK + DNB 95000 NOK = 140200 NOK matches owner screenshot.
+## Exact primary keys — settlements (6)
+| id | provider | date | amount | currency | status | reference |
+|---|---|---|---|---|---|---|
+| 211e5011-c0a7-48b3-88ca-86f8c90fca2f | klarna | 2026-06-13 | 1200.00 | NOK | failed | KLARNA-SETTLE-FAILED |
+| 54fff35a-b90f-4bf9-9b4b-890bb2c26437 | stripe | 2026-06-14 | 118200.00 | NOK | completed | STRIPE-SETTLE-YDAY |
+| 55c2c960-088a-4115-b511-28a7746c956d | dnb | 2026-06-15 | 95000.00 | NOK | pending | DNB-SETTLE-TODAY |
+| 9d6aefe9-0ac9-4ac7-a7ac-07217c783675 | klarna | 2026-06-15 | 45200.00 | NOK | pending | KLARNA-SETTLE-TODAY |
+| 90ace4f6-60b7-44e9-934c-76ad23f7d1e4 | stripe | 2026-06-15 | 128450.00 | NOK | completed | STRIPE-SETTLE-TODAY |
+| a60686f2-9be4-4386-8cb8-b6accf417ffb | vipps | 2026-06-15 | 28300.00 | NOK | completed | VIPPS-SETTLE-TODAY |
 
-## Required before apply (to be completed in follow-up after YES)
-1. Candidate SQL with full SHA256 (immutable file under docs/platform/sql-candidates/)
-2. Exact PK list for settlements + alerts
-3. Before/after counts
-4. Nondestructive rollback / restore SQL
-5. Staging dry-run evidence
-6. Abort if 499 event rows or EUR299 invoice rows would be touched
+Pending Klarna 45200 + DNB 95000 = 140200 NOK (owner screenshot match).
+
+## Exact primary keys — alerts (4)
+| id | provider | severity | alert_type | title |
+|---|---|---|---|---|
+| 7676b9b8-25bb-48a9-a7eb-2cf462c1a9ed | klarna | warning | settlement_delay | Klarna settlement delay |
+| cd2775fa-bbf2-4ce9-8542-2123934e4ea9 | dnb | info | enterprise_channel | DNB Invoice channel active |
+| e0d1dc40-dae4-4022-917c-bb82c754d93d | vipps | info | webhook_health | Vipps webhooks receiving |
+| f6e3707f-f0ca-414d-bae3-f3aecdb0cb48 | stripe | info | provider_status | Stripe operational |
+
+## Synthetic provenance evidence
+1. Migration seed (identical when tables empty):
+   supabase/migrations/20261452001000_global_payment_operations_center_phase265.sql
+   lines ~199–221 — INSERT … WHERE NOT EXISTS (select 1 … limit 1)
+   References STRIPE-SETTLE-TODAY / KLARNA-SETTLE-TODAY / VIPPS-SETTLE-TODAY /
+   DNB-SETTLE-TODAY / STRIPE-SETTLE-YDAY / KLARNA-SETTLE-FAILED
+   Alert titles match seed verbatim.
+2. Production RO capture (all six + four share created_at 2026-06-15 11:13:26.044034+00):
+   docs/platform/sql-candidates/captures/finance_center_synthetic_settlement_alert_inventory_ro.json
+3. No Stripe/provider webhook linkage on these settlement references (bootstrap demo labels).
+
+## Preservation guards (abort if missing) — MUST remain untouched
+| Guard | Evidence |
+|---|---|
+| LIVE Stripe NOK 499.00 | payment_events id 3e9eeb1b-4423-4380-8993-690d96ee4515 · provider_event_id evt_1UhA4zJY… · payment_succeeded |
+| SPA starter activation | sales_partner_paid_license_activations id 4909e782-469a-4cfb-9c3c-6799ce9370d2 · payment_ref evt_1UhA4zJY… · license_level_key=starter |
+| Historical EUR 299.00 invoice | invoices id 5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf · AIP-INV-000001 · amount 299.00 · EUR · paid |
+
+Also preserved by non-touch: customers, subscriptions, entitlements, agreements, payment_events (all), invoices (all), SPA rows (all), audit history (append-only archive event only).
+
+## Expected before / after (Production operative counts)
+| Table / signal | Before | After archive |
+|---|---|---|
+| payment_operations_settlements | 6 | 0 |
+| payment_operations_alerts | 4 | 0 |
+| payment_operations_settlements_archive (batch) | 0 | 6 |
+| payment_operations_alerts_archive (batch) | 0 | 4 |
+| payment_events | 3 | 3 |
+| invoices (AIP-INV-000001) | 1 | 1 |
+| sales_partner_paid_license_activations (evt_1UhA4zJY) | 1 | 1 |
+| Operative pending KPI (Klarna+DNB) | 140200 NOK | 0 |
+
+Archive batch_key: finance_center_synthetic_settlement_alert_cleanup_v1_20261205
+
+## Forward SQL (Production) — SHA256
+File: docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql
+SHA256: 93f6700ce0cc240f7630ed47057dde40023f5230049702f99dc5002ec2e4d911
+
+## Rollback / restore SQL — SHA256
+File: docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql
+SHA256: a9cf868dcda35e39f9d92b75a0aec559f09528ae0d093039b654fd1554f9093f
+
+## Staging dry-run SQL — SHA256
+File: docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_v1.sql
+SHA256: 92bf26a2e66ddc8680516a85fd72524b3574b731cc56646b60716e03bef8c19a
+Rollback: docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_rollback_v1.sql
+SHA256: d2d80ca04e1d59d07bf87739422dba46c64ede463c347860e7f468710fcec7e1
+
+## Inventory capture — SHA256
+File: docs/platform/sql-candidates/captures/finance_center_synthetic_settlement_alert_inventory_ro.json
+SHA256: 1bfdc89ece8a7d3fb1662ccc94896e939774bb1ea6a39182ea086ee28b43f62e
+
+## Staging dry-run procedure (after owner YES for dry-run; still PRODUCTION_SQL_APPLY=NO)
+1. RO inventory Staging (auedugihkduoaikfusqe): count settlements by seed references; count alerts by seed titles.
+2. If counts = 0/0 → record STAGING_DRY_RUN_SKIP (never seeded) and proceed to Production YES gate only with owner confirmation.
+3. If counts = 6/4 → apply staging_dry_run SQL candidate; verify operative 0/0 and archive 6/4.
+4. Apply staging_dry_run_rollback; verify operative restored 6/4 and archive batch empty.
+5. Capture before/after JSON under docs/platform/sql-candidates/captures/.
+6. Only then request Production apply with the exact token above.
+
+## Immutable GitHub artifact links
+COMMIT_SHA: 9fd6504c2974673f594147a2e23911b614f99ba0
+Branch: docs/finance-center-synthetic-cleanup-yes-pack-20261205
+- YES pack: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_YES_PACK.text
+- RESULT: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_RESULT.text
+- Forward SQL: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql
+- Forward SHA256: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql.sha256
+- Rollback SQL: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql
+- Rollback SHA256: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql.sha256
+- Staging dry-run SQL: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_v1.sql
+- Staging dry-run rollback: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_rollback_v1.sql
+- RO inventory JSON: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/captures/finance_center_synthetic_settlement_alert_inventory_ro.json
+- Migration provenance: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/supabase/migrations/20261452001000_global_payment_operations_center_phase265.sql
+
+## Method
+Reversible archival to payment_operations_*_archive tables + delete from operative.
+Not permanent destruction. Rollback restores exact PKs and original timestamps.
+
+## Explicit non-goals
+- No Stripe API calls, refunds, payouts, or webhook changes
+- No email
+- No customer agreement / entitlement / subscription mutation
+- No assert_license_capacity changes
+- No deletion of payment_events, invoices, or SPA activations
 
 ## Do not apply until token above is returned verbatim.
 END.
