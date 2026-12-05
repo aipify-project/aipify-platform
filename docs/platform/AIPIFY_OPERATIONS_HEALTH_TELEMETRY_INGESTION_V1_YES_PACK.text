@@ -1,0 +1,39 @@
+AIPIFY — PROTECTED YES PACK (NOT APPLIED)
+TITLE: Operations Health telemetry ingestion + deployment event intake V1
+PROPOSED_EXACT_YES_TOKEN: YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
+ENVIRONMENT: Staging first (auedugihkduoaikfusqe) — Production separate after Staging PASS
+STATUS: SEALED FOR OWNER AUTHORIZATION ONLY — DO NOT APPLY WITHOUT EXACT YES
+
+## Purpose
+Activate remaining real telemetry lanes for Platform Health after ordinary code honesty fixes:
+- Authorized Vercel Production/Staging deployment event intake (dedupe by project/deployment/commit/env)
+- Optional scheduled authenticated health-check writes into Core observation tables
+- Integration provider status read path persistence (no secret disclosure)
+- Measured uptime time-series storage with explicit sample window / coverage / gaps
+
+## Already live without this YES (ordinary code)
+- Fail-closed Core RPCs (prior Production SQL)
+- Null uptime → localized Not measured
+- No Successful deployment without version+time evidence
+- Unknown services not auto-Important
+- Fixture since-login / seed learning pattern exclusion from ordinary Overview
+- Read-only adapters inventory: lib/platform/operations-health-telemetry.ts
+
+## Requires this YES (do not execute now)
+1. SQL candidates for observation/uptime/deployment-ingest tables + RPCs (forward + rollback + verify)
+2. Exact SHA256 of each candidate after immutable commit
+3. Staging apply → verify → RESULT
+4. Separate Production YES after Staging PASS
+5. Credential / webhook registration for Vercel event intake if not already present
+6. Cron / secure event ingestion schedule enablement
+
+## Explicit non-authority
+- No SQL apply from this pack until exact YES token is issued
+- No automatic hotfix or rollback
+- No synthetic transactions, real mail, customer writes, or pilot activation
+- No Page Studio
+
+## Rollback
+Nondestructive rollback SQL must restore prior RPC/table contracts without deleting legitimate incident/alert/deployment history.
+
+END OF YES PACK (STAGING TOKEN DRAFT — finalize SHA256 + commit links when SQL candidates are sealed).

@@ -30,6 +30,48 @@ export default async function PlatformOperationsOverviewPage() {
               linkAuditLogs: t("platform.overview.linkAuditLogs"),
               linkInstallations: t("platform.overview.linkInstallations"),
               linkSupport: t("platform.overview.linkSupport"),
+              observedAtLabel: t("platform.overview.observedAtLabel"),
+              healthUnknownLabel: t("platform.overview.healthUnknownLabel"),
+              healthReasons: {
+                stale_service_observations: t(
+                  "platform.overview.healthReasons.stale_service_observations",
+                ),
+                no_service_observations: t(
+                  "platform.overview.healthReasons.no_service_observations",
+                ),
+                services_unobserved: t("platform.overview.healthReasons.services_unobserved"),
+                health_center_rpc_missing: t(
+                  "platform.overview.healthReasons.health_center_rpc_missing",
+                ),
+                health_center_parse_failed: t(
+                  "platform.overview.healthReasons.health_center_parse_failed",
+                ),
+              },
+              serviceLabels: {
+                authentication: t("platform.platformHealthOperationsCenter.services.authentication"),
+                database: t("platform.platformHealthOperationsCenter.services.database"),
+                email_delivery: t("platform.platformHealthOperationsCenter.services.email_delivery"),
+                payment_infrastructure: t(
+                  "platform.platformHealthOperationsCenter.services.payment_infrastructure",
+                ),
+                background_jobs: t(
+                  "platform.platformHealthOperationsCenter.services.background_jobs",
+                ),
+                file_storage: t("platform.platformHealthOperationsCenter.services.file_storage"),
+                marketplace_services: t(
+                  "platform.platformHealthOperationsCenter.services.marketplace_services",
+                ),
+                notification_services: t(
+                  "platform.platformHealthOperationsCenter.services.notification_services",
+                ),
+              },
+              serviceStatuses: {
+                operational: t("platform.platformHealthOperationsCenter.serviceStatuses.operational"),
+                degraded: t("platform.platformHealthOperationsCenter.serviceStatuses.degraded"),
+                maintenance: t("platform.platformHealthOperationsCenter.serviceStatuses.maintenance"),
+                incident: t("platform.platformHealthOperationsCenter.serviceStatuses.incident"),
+                unknown: t("platform.platformHealthOperationsCenter.serviceStatuses.unknown"),
+              },
               priorityLabels: {
                 critical: t("platform.overview.priorityLabels.critical"),
                 important: t("platform.overview.priorityLabels.important"),
@@ -136,6 +178,7 @@ export default async function PlatformOperationsOverviewPage() {
                   title: t("platform.overview.learning.patterns.title"),
                   empty: t("platform.overview.learning.patterns.empty"),
                   approved: t("platform.overview.learning.patterns.approved"),
+                  detections: t("platform.overview.learning.patterns.detections"),
                 },
                 environments: {
                   title: t("platform.overview.learning.environments.title"),

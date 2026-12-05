@@ -32,6 +32,7 @@ import {
   sanitizeOperationalOverviewSnapshot,
   shouldSuppressNoIncidentsClaim,
 } from "@/lib/platform/operations-overview-sanitizer";
+import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality";
 
 type PlatformOverviewPanelProps = {
   sinceLastLoginLabels: SinceLastLoginSummaryLabels;
@@ -68,6 +69,11 @@ type PlatformOverviewPanelProps = {
       incidents: string;
     };
     priorityLabels: Record<string, string>;
+    healthReasons?: Record<string, string>;
+    serviceLabels?: Record<string, string>;
+    serviceStatuses?: Record<string, string>;
+    observedAtLabel?: string;
+    healthUnknownLabel?: string;
     recommendedActions: {
       title: string;
       suggestedAction: string;
@@ -115,6 +121,7 @@ type PlatformOverviewPanelProps = {
         title: string;
         empty: string;
         approved: string;
+        detections?: string;
       };
       environments: {
         title: string;
@@ -347,7 +354,11 @@ export default function PlatformOverviewPanel({
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-50"
         >
           {healthProjection?.reason
-            ? `${labels.note} (${healthProjection.reason})`
+            ? `${labels.note} — ${
+                labels.healthReasons?.[healthProjection.reason] ??
+                labels.healthUnknownLabel ??
+                labels.priorityLabels.informational
+              }`
             : labels.note}
           <button
             type="button"
@@ -368,42 +379,58 @@ export default function PlatformOverviewPanel({
             kind={sharedHealthKind}
             label={
               sharedHealthSummary === "operational"
-                ? labels.priorityLabels.informational
+                ? labels.serviceStatuses?.operational ?? labels.priorityLabels.informational
                 : sharedHealthSummary === "unknown"
-                  ? labels.loadErrorTitle
-                  : labels.priorityLabels.important
+                  ? labels.serviceStatuses?.unknown ??
+                    labels.healthUnknownLabel ??
+                    labels.priorityLabels.informational
+                  : sharedHealthSummary === "incident"
+                    ? labels.serviceStatuses?.incident ?? labels.priorityLabels.critical
+                    : labels.serviceStatuses?.degraded ?? labels.priorityLabels.important
             }
           />
         </div>
         {healthProjection?.observedAt ? (
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-            {healthProjection.observedAt}
+            {(labels.observedAtLabel ?? "").replace(
+              "{time}",
+              formatPlatformDateTimeShort(healthProjection.observedAt, {
+                locale:
+                  typeof document !== "undefined"
+                    ? document.documentElement.lang || "en"
+                    : "en",
+                emptyFallback: "",
+                invalidFallback: "",
+              }) || "",
+            )}
           </p>
         ) : null}
         {healthProjection && healthProjection.services.length > 0 ? (
           <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {healthProjection.services.slice(0, 6).map((service) => {
               const kind =
-                service.stale || service.status === "degraded" || service.status === "maintenance"
-                  ? "needs_attention"
-                  : service.status === "incident"
-                    ? "not_allowed"
-                    : "completed";
-              const statusLabel =
-                service.stale
-                  ? labels.priorityLabels.important
-                  : service.status === "incident"
-                    ? labels.priorityLabels.critical
-                    : service.status === "operational"
-                      ? labels.priorityLabels.informational
-                      : labels.priorityLabels.important;
+                service.status === "incident"
+                  ? "not_allowed"
+                  : service.stale ||
+                      service.status === "degraded" ||
+                      service.status === "maintenance"
+                    ? "needs_attention"
+                    : service.status === "unknown"
+                      ? "information"
+                      : "completed";
+              const statusLabel = service.stale
+                ? labels.priorityLabels.important
+                : labels.serviceStatuses?.[service.status] ??
+                  (service.status === "unknown"
+                    ? labels.healthUnknownLabel ?? labels.priorityLabels.informational
+                    : labels.priorityLabels.informational);
               return (
                 <li
                   key={service.key}
                   className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
                 >
                   <span className="font-medium text-slate-800 dark:text-slate-100">
-                    {service.label}
+                    {labels.serviceLabels?.[service.key] ?? service.label}
                   </span>
                   <AipifyStatusBadge kind={kind} label={statusLabel} />
                 </li>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import {
   INCIDENT_SEVERITIES,
   INCIDENT_STATUSES,
@@ -13,10 +14,12 @@ import {
   type PlatformHealthOperationsCenter,
   type PlatformHealthOperationsLabels,
 } from "@/lib/platform-health-operations-center";
+import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality";
 
 type PlatformHealthOperationsCenterPanelProps = {
   labels: PlatformHealthOperationsLabels;
   backHref: string;
+  locale?: string;
 };
 
 const HEALTH_FETCH_TIMEOUT_MS = 20_000;
@@ -30,15 +33,21 @@ function OverviewCard({ label, value }: { label: string; value: string | number 
   );
 }
 
-function formatDate(value: string | null): string {
-  if (!value) return "—";
-  return new Date(value).toLocaleString();
-}
-
 export function PlatformHealthOperationsCenterPanel({
   labels,
   backHref,
+  locale = "en",
 }: PlatformHealthOperationsCenterPanelProps) {
+  const formatDate = (value: string | null | undefined): string => {
+    if (!value) return labels.notMeasured;
+    return (
+      formatPlatformDateTimeShort(value, {
+        locale,
+        emptyFallback: labels.notMeasured,
+        invalidFallback: labels.notMeasured,
+      }) || labels.notMeasured
+    );
+  };
   const [center, setCenter] = useState<PlatformHealthOperationsCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -223,7 +232,11 @@ export function PlatformHealthOperationsCenterPanel({
           />
           <OverviewCard
             label={labels.executiveSummary.platformUptime}
-            value={`${summary.platform_uptime_pct}%`}
+            value={
+              summary.platform_uptime_pct == null
+                ? labels.notMeasured
+                : `${summary.platform_uptime_pct.toFixed(2)} %`
+            }
           />
           <OverviewCard
             label={labels.executiveSummary.openIncidents}
@@ -238,6 +251,8 @@ export function PlatformHealthOperationsCenterPanel({
             value={summary.critical_alerts}
           />
         </dl>
+        <p className="mt-3 text-xs text-zinc-500">{labels.orgScopeNote}</p>
+        <p className="mt-1 text-xs text-zinc-500">{labels.subscriptionScopeNote}</p>
       </section>
 
       <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
@@ -263,35 +278,60 @@ export function PlatformHealthOperationsCenterPanel({
 
       <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
         <h2 className="font-semibold text-zinc-900">{labels.sections.deployment}</h2>
-        <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="text-zinc-500">{labels.table.version}</dt>
-            <dd className="font-medium text-zinc-900">{center.deployment.version}</dd>
+        {center.deployment ? (
+          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-zinc-500">{labels.table.version}</dt>
+              <dd className="font-medium text-zinc-900">{center.deployment.version}</dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">{labels.table.version}</dt>
+              <dd className="font-medium text-zinc-900">
+                {center.deployment.previous_version ?? labels.notMeasured}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">{labels.table.timestamp}</dt>
+              <dd className="font-medium text-zinc-900">
+                {formatDate(center.deployment.deployed_at)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">{labels.table.initiator}</dt>
+              <dd className="font-medium text-zinc-900">
+                {center.deployment.initiator || labels.notMeasured}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-zinc-500">{labels.table.status}</dt>
+              <dd className="font-medium text-zinc-900">
+                <AipifyStatusBadge
+                  kind={
+                    center.deployment.status === "successful"
+                      ? "completed"
+                      : center.deployment.status === "failed"
+                        ? "not_allowed"
+                        : "needs_attention"
+                  }
+                  label={labels.deploymentStatuses[center.deployment.status]}
+                />
+              </dd>
+            </div>
+          </dl>
+        ) : (
+          <div className="mt-4 rounded-xl border border-amber-100 bg-amber-50/70 px-4 py-3 text-sm text-amber-950">
+            <AipifyStatusBadge kind="information" label={labels.serviceStatuses.unknown} />
+            <p className="mt-2">{labels.noVerifiedDeployment}</p>
           </div>
-          <div>
-            <dt className="text-zinc-500">{labels.table.version} (prev)</dt>
-            <dd className="font-medium text-zinc-900">
-              {center.deployment.previous_version ?? "—"}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-zinc-500">{labels.table.timestamp}</dt>
-            <dd className="font-medium text-zinc-900">
-              {formatDate(center.deployment.deployed_at)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-zinc-500">{labels.table.initiator}</dt>
-            <dd className="font-medium text-zinc-900">{center.deployment.initiator || "—"}</dd>
-          </div>
-          <div>
-            <dt className="text-zinc-500">{labels.table.status}</dt>
-            <dd className="font-medium text-zinc-900">
-              {labels.deploymentStatuses[center.deployment.status]}
-            </dd>
-          </div>
-        </dl>
+        )}
       </section>
+
+      {center.monitoring_tables_empty ? (
+        <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+          <h2 className="font-semibold text-zinc-900">{labels.monitoringEmptyTitle}</h2>
+          <p className="mt-2 text-sm text-zinc-600">{labels.monitoringEmptyBody}</p>
+        </section>
+      ) : null}
 
       {center.can_manage && (
         <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">

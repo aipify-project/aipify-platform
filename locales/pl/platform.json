@@ -552,7 +552,7 @@
       "viewBrain": "Otwórz panel Brain",
       "loading": "Ładowanie metryk Brain...",
       "approvedPatterns": "Zatwierdzone wzorce",
-      "awaitingReview": "Oczekujące na weryfikację",
+      "awaitingReview": "Wzorce oczekujące na przegląd",
       "healingSuccessRate": "Skuteczność samonaprawy",
       "learningConfidence": "Pewność uczenia",
       "automationCoverage": "Zakres automatyzacji",
@@ -582,7 +582,8 @@
       "patterns": {
         "title": "Zatwierdzone wzorce",
         "empty": "Brak zatwierdzonych wzorców.",
-        "approved": "Zatwierdzone do globalnego użycia"
+        "approved": "Zatwierdzone do globalnego użycia",
+        "detections": "{count} wykryć"
       },
       "environments": {
         "title": "Uczenie według środowiska",
@@ -601,7 +602,16 @@
     "linkPlatformHealth": "Status platformy",
     "linkAuditLogs": "Dziennik zdarzeń",
     "linkInstallations": "Instalacje",
-    "linkSupport": "Wsparcie"
+    "linkSupport": "Wsparcie",
+    "observedAtLabel": "Ostatnio sprawdzono: {time}",
+    "healthUnknownLabel": "Nieznany",
+    "healthReasons": {
+      "stale_service_observations": "Niektóre obserwacje usług są starsze niż okno świeżości.",
+      "no_service_observations": "Brak dostępnych obserwacji usług.",
+      "services_unobserved": "Usługi są zarejestrowane, ale jeszcze niezaobserwowane. Status pozostaje nieznany.",
+      "health_center_rpc_missing": "Zdrowie platformy w Core jest niedostępne w tej sesji.",
+      "health_center_parse_failed": "Nie można zinterpretować danych o zdrowiu platformy."
+    }
   },
   "customerType": {
     "company": "Firma",
@@ -6296,7 +6306,7 @@
     "loading": "Ładowanie pulpitu stanu platformy…",
     "back": "Wróć do Platformy",
     "principle": "Aipify Group AS używa tego centrum do obserwowania stanu platformy, zarządzania incydentami i weryfikowania wdrożeń z pełną transparentnością audytu.",
-    "emptyState": "Brak otwartych incydentów. Dane o stanie platformy pojawią się tutaj, gdy będą dostępne.",
+    "emptyState": "Monitorowanie incydentów i alertów nie ma jeszcze zarejestrowanych zdarzeń. Status usług pozostaje nieznany do czasu obserwacji.",
     "sections": {
       "services": "Przegląd stanu systemu",
       "executiveSummary": "Podsumowanie zarządcze",
@@ -6395,7 +6405,13 @@
     "loadErrorTitle": "Nie udało się wczytać statusu platformy",
     "loadErrorMessage": "Sygnałów zdrowia nie udało się zweryfikować. Spróbuj ponownie lub sprawdź dostęp Platform Admin.",
     "retry": "Spróbuj ponownie",
-    "unknownVerified": "Status: nieznany / nie można zweryfikować, dopóki sygnał zdrowia nie zostanie potwierdzony."
+    "unknownVerified": "Status: nieznany / nie można zweryfikować, dopóki sygnał zdrowia nie zostanie potwierdzony.",
+    "notMeasured": "Nie zmierzono",
+    "noVerifiedDeployment": "Brak zweryfikowanych danych o wdrożeniu. Status pozostaje nieznany.",
+    "orgScopeNote": "Organizacje liczone z firm klientów Core (nie platformowych). Mogą być uwzględnione wewnętrzne, staging, pilotażowe i komercyjne.",
+    "subscriptionScopeNote": "Subskrypcje liczone z wierszy Core o statusie active lub trial.",
+    "monitoringEmptyTitle": "Brak zarejestrowanych incydentów lub alertów",
+    "monitoringEmptyBody": "Tabele incydentów i alertów są puste. To nie dowód, że usługi są zdrowe — oznacza brak zarejestrowanych zdarzeń monitorowania."
   },
   "system": {
     "title": "Stan systemu",
