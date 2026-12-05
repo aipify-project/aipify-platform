@@ -1,0 +1,114 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — PHASE B PRODUCTION RESULT
+Date: 2026-12-05 | Agent 4
+STATUS: BLOCKED_ON_SUPPLEMENTAL_YES — schema+RPC applied; postflight incomplete (anon EXECUTE)
+COMPLETE: false
+
+======================================================================
+SCOPE EXECUTED
+======================================================================
+TOKEN used: CIC_V1_PHASE_B_PRODUCTION_SCHEMA_RPC_YES=1
+Target: Production qbcqoixhrvhnuwphefvw
+Accepted prior Staging tests: YES (no Staging replay)
+Schema/RPC replay this turn: NO (accepted completed applies)
+
+Schema artifact commit: 413a7f8e6789748620361f7a946950de7e45eb63
+Schema SHA256: 1a730f3f5b0fe5c8292cd05ac0954f1bcd8a3f0ba2f6183652b69b24b7ef3024
+Schema rollback SHA256: 61f6dfbf258fa729d968a18f5f67d34ade8edffe413c99abd8c0ad65991f9663
+
+RPC artifact commit: 3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
+RPC SHA256: a03ff4d0f979f0f27aefab9797aba37e5f815edc49d6d76d81db46b8640feb8f
+RPC rollback SHA256: 9790e5e76c3084400f1b3c11252ab9a7c270676931852a5f121cb81d13d1b394
+
+======================================================================
+PRODUCTION SQL — ACCEPTED APPLIES
+======================================================================
+PREFLIGHT: PASS
+  ref=qbcqoixhrvhnuwphefvw
+  SHA/commits match sealed candidates
+  _presence_tenant_for_auth present
+  tables pre-apply: absent (first install)
+
+APPLY_SCHEMA: PASS (accepted)
+  commerce_integration_connections · events · products
+  RLS=true · anon/authenticated table privs=0 · row counts=0
+
+APPLY_RPC: PASS (accepted)
+  list_commerce_integration_connections(uuid) SECURITY DEFINER present
+
+POSTFLIGHT (current read-only verify): PARTIAL FAIL
+  tables/RLS/counts: PASS (3 tables, rls=true, counts=0)
+  fn security_definer: PASS
+  authenticated EXECUTE: PASS
+  PUBLIC EXECUTE: PASS (absent)
+  anon EXECUTE: FAIL — still present (Supabase default privileges)
+  Tenant isolation helper: preserved (_presence_tenant_for_auth)
+
+======================================================================
+APPROVAL BLOCKER — SUPPLEMENTAL YES REQUIRED
+======================================================================
+Required REVOKE FROM anon is OUTSIDE sealed schema/RPC YES scope
+(sealed RPC only REVOKE PUBLIC + GRANT authenticated).
+
+Exact supplemental YES pack:
+  docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES_PACK.text
+
+COPYABLE OWNER BLOCK:
+TOKEN: CIC_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES=1
+ENV: Production ONLY project_ref=qbcqoixhrvhnuwphefvw
+Candidate:
+  docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE.sql
+  sha256: 9256593d63055c42480af0506f1861fb67614ad7794303a08bcb463bcb2674f9
+Rollback:
+  docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE_ROLLBACK.sql
+  sha256: 8ad0200365ec6a42ba654afb3cc5ff6b552db60ec950f01335b855907fa60adb
+
+No schema/RPC replay. No Staging. No Live OAuth/Stripe/payouts/refunds/email.
+
+======================================================================
+ORDINARY CODE + PRODUCTION ALIASES
+======================================================================
+Ordinary CIC Phase B code: already on main via PR #817
+  merge SHA: 0c3d8b75b925fc1ef60f37ebcf0799dffa348576
+  Verified on origin/main tree: wizard, adapters, panels, API route
+  No additional ordinary CIC code merge required this turn
+  (local branch doc-only deltas; seller-results locale/panel diffs would regress main — not merged)
+
+Production aliases LIVE (Vercel READY, team unonight-platform-s-projects):
+  aipify-platform       latest READY dpl_9uyBCr3z6nDUjUGj3apprJiiogRC  sha=3494f543e7 (includes #817)
+  aipify-platform-iz5z  latest READY dpl_BM3ZKkhb6hVRvyMU2HMqBjmiSFig  sha=3494f543e7 (includes #817)
+  #817 Production READY evidence also present:
+    aipify-platform      dpl_ApgZAcheRPhwubVQniT4mX68oYHx
+    aipify-platform-iz5z dpl_CEzQHjcRPWBCwLXxcM5zYDwG8pHy
+  Host probe: https://app.aipify.ai → HTTP 200
+
+No unnecessary builds triggered this turn.
+
+======================================================================
+CREDENTIAL-DEPENDENT PROVIDER INTEGRATIONS (PENDING — separate)
+======================================================================
+Not activated. Live OAuth=NO · Stripe=NO · Payouts=NO · Refunds=NO · Email=NO
+Production fixtures=NO · aipify.tech=FORBIDDEN
+
+Pending until owner credentials + separate activation YES:
+  - Shopify live OAuth / store credential vault stream
+  - WooCommerce live credential vault stream
+  - Remaining registry providers (pending adapters) — credential + adapter activation
+  - Stripe payment capture / refund / payout paths (explicitly out of scope)
+  - Merchant verified payment handoff live provider wiring beyond mock/dual-source HOLD
+
+UI/registry/wizard/mocks + Core tables/RPC list path are present; live provider connect remains blocked.
+
+======================================================================
+FORBIDDEN GUARDS
+======================================================================
+Live OAuth=NO · Stripe=NO · Payouts=NO · Refunds=NO · Email=NO
+Staging replay=NO · schema/RPC replay this turn=NO · new architecture=NO
+
+======================================================================
+NEXT (owner only)
+======================================================================
+1) Reply with: CIC_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES=1
+2) Agent applies sealed supplemental revoke only → finish postflight → update RESULT COMPLETE=true
+3) STOP — no new assignment
+
+END OF PRODUCTION RESULT.

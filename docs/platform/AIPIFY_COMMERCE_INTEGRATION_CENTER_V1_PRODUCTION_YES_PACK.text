@@ -1,0 +1,63 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — CONSOLIDATED PRODUCTION YES PACK
+Date: 2026-12-05 | Agent 4
+STATUS: PACK ONLY — Production SQL = NO until owner sends exact Production token below.
+Staging schema + Staging RPC already APPLIED and postflight PASS.
+
+======================================================================
+COPYABLE OWNER BLOCK (Production SQL — not authorized yet)
+======================================================================
+TOKEN: CIC_V1_PHASE_B_PRODUCTION_SCHEMA_RPC_YES=1
+ENV: Production ONLY project_ref=qbcqoixhrvhnuwphefvw
+NOT: Staging auedugihkduoaikfusqe (already done)
+NOT: Live OAuth · Stripe · payouts · refunds · email · aipify.tech
+
+ALLOWED MUTATIONS (Production, after exact token only):
+  1) Apply schema candidate:
+     docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
+     (same sealed bytes as Staging; filename historical)
+     sha256: 1a730f3f5b0fe5c8292cd05ac0954f1bcd8a3f0ba2f6183652b69b24b7ef3024
+  2) Apply RPC candidate:
+     docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
+     sha256: a03ff4d0f979f0f27aefab9797aba37e5f815edc49d6d76d81db46b8640feb8f
+
+ROLLBACK:
+  Schema: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA_ROLLBACK.sql
+    sha256: 61f6dfbf258fa729d968a18f5f67d34ade8edffe413c99abd8c0ad65991f9663
+  RPC: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
+    sha256: 9790e5e76c3084400f1b3c11252ab9a7c270676931852a5f121cb81d13d1b394
+
+PREFLIGHT (Production):
+  Confirm project_ref=qbcqoixhrvhnuwphefvw
+  Confirm SHA256 exact match for both files
+  Confirm Staging evidence PASS (do not replay Staging)
+  Confirm _presence_tenant_for_auth exists
+  Snapshot information_schema for three tables + function before apply
+
+POSTFLIGHT (Production):
+  Three tables exist, RLS on, anon/authenticated table privs=0, row counts=0
+  list_commerce_integration_connections(uuid) SECURITY DEFINER
+  authenticated EXECUTE only; PUBLIC/anon EXECUTE absent
+
+STOP CONDITIONS:
+  Wrong project_ref · SHA mismatch · Staging target · missing token · Live OAuth attempt
+
+======================================================================
+STAGING EVIDENCE (already complete — not new authorization)
+======================================================================
+Schema apply: CIC_V1_PHASE_B_STAGING_SCHEMA_YES=1 → PASS
+  artifact: 413a7f8e6789748620361f7a946950de7e45eb63
+RPC apply: CIC_V1_PHASE_B_STAGING_RPC_YES=1 → PASS
+  artifact: 3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
+
+Code merge: PR #817 → main 0c3d8b75b925fc1ef60f37ebcf0799dffa348576
+
+Direct links (schema/RPC sealed bytes):
+  https://github.com/aipify-project/aipify-platform/blob/413a7f8e6789748620361f7a946950de7e45eb63/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
+
+APPLY_STATUS_PRODUCTION: SCHEMA+RPC APPLIED (accepted)
+POSTFLIGHT_STATUS: PARTIAL FAIL — anon EXECUTE remains
+SUPPLEMENTAL: see AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES_PACK.text
+RESULT: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_RESULT.text
+
+END OF PRODUCTION YES PACK.

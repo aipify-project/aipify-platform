@@ -1,0 +1,35 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — STAGING RPC APPLIED RESULT
+Date: 2026-12-05 | Agent 4
+
+======================================================================
+VERDICT
+======================================================================
+STAGING_RPC_APPLIED=true
+TARGET=auedugihkduoaikfusqe
+SCHEMA_REPLAYED=false
+PRODUCTION_SQL=false
+LIVE_OAUTH=false
+STRIPE=false
+PAYOUTS=false
+REFUNDS=false
+EMAIL=false
+
+TOKEN=CIC_V1_PHASE_B_STAGING_RPC_YES=1
+ARTIFACT_COMMIT=3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
+RPC_SHA256=a03ff4d0f979f0f27aefab9797aba37e5f815edc49d6d76d81db46b8640feb8f
+ROLLBACK_SHA256=9790e5e76c3084400f1b3c11252ab9a7c270676931852a5f121cb81d13d1b394
+
+======================================================================
+POSTFLIGHT
+======================================================================
+PF_SCHEMA_DEP PASS commerce_integration_connections
+PF_HELPER PASS _presence_tenant_for_auth
+APPLY PASS
+FN: list_commerce_integration_connections(p_program_id uuid) security_definer=true
+GRANTS: authenticated EXECUTE; PUBLIC/anon EXECUTE absent
+POSTFLIGHT PASS
+OVERALL_COMPLETE=true (RPC lane)
+
+PR #817 MERGED main=0c3d8b75b925fc1ef60f37ebcf0799dffa348576
+
+END.

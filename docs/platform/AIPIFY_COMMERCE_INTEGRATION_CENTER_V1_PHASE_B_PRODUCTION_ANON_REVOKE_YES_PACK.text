@@ -1,0 +1,61 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — PHASE B PRODUCTION SUPPLEMENTAL YES PACK
+Date: 2026-12-05 | Agent 4
+STATUS: PACK ONLY — Production REVOKE = NO until owner sends exact token below.
+
+======================================================================
+WHY (concrete approval blocker)
+======================================================================
+Approved Production schema + RPC already APPLIED on qbcqoixhrvhnuwphefvw.
+Sealed RPC candidate only:
+  REVOKE ALL … FROM PUBLIC;
+  GRANT EXECUTE … TO authenticated;
+Supabase default privileges left a direct anon EXECUTE grant.
+Postflight requirement (consolidated Production YES PACK):
+  authenticated EXECUTE only; PUBLIC/anon EXECUTE absent
+→ Required REVOKE FROM anon is OUTSIDE sealed schema/RPC YES scope.
+Do not replay schema or RPC.
+
+======================================================================
+COPYABLE OWNER BLOCK
+======================================================================
+TOKEN: CIC_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES=1
+ENV: Production ONLY project_ref=qbcqoixhrvhnuwphefvw
+NOT: Staging · schema replay · RPC replay · Live OAuth · Stripe · payouts · refunds · email · aipify.tech
+
+ALLOWED MUTATION (Production, after exact token only):
+  1) Apply supplemental revoke candidate:
+     docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE.sql
+     sha256: 9256593d63055c42480af0506f1861fb67614ad7794303a08bcb463bcb2674f9
+
+ROLLBACK:
+  docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE_ROLLBACK.sql
+  sha256: 8ad0200365ec6a42ba654afb3cc5ff6b552db60ec950f01335b855907fa60adb
+
+PREFLIGHT:
+  Confirm project_ref=qbcqoixhrvhnuwphefvw
+  Confirm SHA256 exact match
+  Confirm function list_commerce_integration_connections(uuid) exists SECURITY DEFINER
+  Confirm current grants include anon EXECUTE (reason for this pack)
+  Confirm tables present; row counts unchanged (preserve data)
+
+POSTFLIGHT:
+  anon EXECUTE absent
+  authenticated EXECUTE present
+  PUBLIC EXECUTE absent
+  service_role/postgres EXECUTE may remain (platform roles)
+  Tables/RLS/row counts unchanged
+  Tenant isolation via _presence_tenant_for_auth unchanged
+
+STOP CONDITIONS:
+  Wrong project_ref · SHA mismatch · Staging target · missing token · schema/RPC replay
+
+======================================================================
+ALREADY COMPLETE (not re-authorized here)
+======================================================================
+Production schema apply: PASS (sealed sha 1a730f3f… @ 413a7f8e)
+Production RPC apply: PASS (sealed sha a03ff4d0… @ 3092c9b97)
+Ordinary CIC code on main: PR #817 → 0c3d8b75b925fc1ef60f37ebcf0799dffa348576
+
+APPLY_STATUS: NOT APPLIED — awaiting CIC_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES=1
+
+END OF SUPPLEMENTAL YES PACK.
