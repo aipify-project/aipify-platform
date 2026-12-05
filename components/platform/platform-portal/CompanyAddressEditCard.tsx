@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   canSaveCompanyAddressEdit,
+  deriveCompanyAddressInvoiceFields,
   listCompanyAddressSaveBlockers,
+  normalizeCompanyAddressCountryForForm,
   type CompanyAddressSaveBlocker,
 } from "@/lib/platform-portal/company-address-edit-form";
+import { listIsoAlpha2Countries } from "@/lib/platform-portal/countries";
 import { COMPANY_ADDRESS_WRITE_CORE_LIVE } from "@/lib/platform-portal/customer-company-address-write";
 
 export type CompanyAddressEditLabels = {
@@ -31,6 +34,7 @@ export type CompanyAddressEditLabels = {
   postalCode: string;
   city: string;
   country: string;
+  countrySelectPlaceholder: string;
   invoiceTitle: string;
   legalLockedNote: string;
   coreGateLocked: string;
@@ -39,6 +43,17 @@ export type CompanyAddressEditLabels = {
   errorForbidden: string;
   errorValidation: string;
   errorCoreGatePending: string;
+  errorInvalidDisplayName: string;
+  errorInvalidWebsite: string;
+  errorInvalidCompanyPhone: string;
+  errorInvalidStreet: string;
+  errorInvalidPostalCode: string;
+  errorInvalidCity: string;
+  errorInvalidCountry: string;
+  errorInvalidInvoiceStreet: string;
+  errorInvalidInvoicePostalCode: string;
+  errorInvalidInvoiceCity: string;
+  errorInvalidInvoiceCountry: string;
 };
 
 type InitialValues = {
@@ -59,6 +74,7 @@ type Props = {
   customerId: string;
   initial: InitialValues;
   labels: CompanyAddressEditLabels;
+  locale: string;
   onSaved: () => void;
 };
 
@@ -82,19 +98,76 @@ function blockerMessage(
   }
 }
 
-export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }: Props) {
+function errorForCode(code: string | undefined, labels: CompanyAddressEditLabels): string {
+  switch (code) {
+    case "forbidden":
+      return labels.errorForbidden;
+    case "core_gate_pending":
+      return labels.errorCoreGatePending;
+    case "invalid_display_name":
+      return labels.errorInvalidDisplayName;
+    case "invalid_website":
+      return labels.errorInvalidWebsite;
+    case "invalid_company_phone":
+      return labels.errorInvalidCompanyPhone;
+    case "invalid_street":
+      return labels.errorInvalidStreet;
+    case "invalid_postal_code":
+      return labels.errorInvalidPostalCode;
+    case "invalid_city":
+      return labels.errorInvalidCity;
+    case "invalid_country":
+      return labels.errorInvalidCountry;
+    case "invalid_invoice_street":
+      return labels.errorInvalidInvoiceStreet;
+    case "invalid_invoice_postal_code":
+      return labels.errorInvalidInvoicePostalCode;
+    case "invalid_invoice_city":
+      return labels.errorInvalidInvoiceCity;
+    case "invalid_invoice_country":
+      return labels.errorInvalidInvoiceCountry;
+    case "confirmation_required":
+    case "nothing_to_update":
+    case "invalid_internal_reason":
+      return labels.errorValidation;
+    default:
+      if (code?.startsWith("invalid_")) return labels.errorValidation;
+      return labels.errorGeneric;
+  }
+}
+
+function normalizeInitial(initial: InitialValues): InitialValues {
+  return {
+    ...initial,
+    country: normalizeCompanyAddressCountryForForm(initial.country),
+    invoiceCountry: normalizeCompanyAddressCountryForForm(initial.invoiceCountry),
+  };
+}
+
+export function CompanyAddressEditCard({
+  customerId,
+  initial,
+  labels,
+  locale,
+  onSaved,
+}: Props) {
+  const countries = useMemo(() => listIsoAlpha2Countries(locale), [locale]);
+  const normalizedInitial = useMemo(() => normalizeInitial(initial), [initial]);
+
   const [open, setOpen] = useState(false);
-  const [displayName, setDisplayName] = useState(initial.displayName);
-  const [website, setWebsite] = useState(initial.website);
-  const [companyPhone, setCompanyPhone] = useState(initial.companyPhone);
-  const [street, setStreet] = useState(initial.street);
-  const [postalCode, setPostalCode] = useState(initial.postalCode);
-  const [city, setCity] = useState(initial.city);
-  const [country, setCountry] = useState(initial.country);
-  const [invoiceStreet, setInvoiceStreet] = useState(initial.invoiceStreet);
-  const [invoicePostalCode, setInvoicePostalCode] = useState(initial.invoicePostalCode);
-  const [invoiceCity, setInvoiceCity] = useState(initial.invoiceCity);
-  const [invoiceCountry, setInvoiceCountry] = useState(initial.invoiceCountry);
+  const [displayName, setDisplayName] = useState(normalizedInitial.displayName);
+  const [website, setWebsite] = useState(normalizedInitial.website);
+  const [companyPhone, setCompanyPhone] = useState(normalizedInitial.companyPhone);
+  const [street, setStreet] = useState(normalizedInitial.street);
+  const [postalCode, setPostalCode] = useState(normalizedInitial.postalCode);
+  const [city, setCity] = useState(normalizedInitial.city);
+  const [country, setCountry] = useState(normalizedInitial.country);
+  const [invoiceStreet, setInvoiceStreet] = useState(normalizedInitial.invoiceStreet);
+  const [invoicePostalCode, setInvoicePostalCode] = useState(
+    normalizedInitial.invoicePostalCode,
+  );
+  const [invoiceCity, setInvoiceCity] = useState(normalizedInitial.invoiceCity);
+  const [invoiceCountry, setInvoiceCountry] = useState(normalizedInitial.invoiceCountry);
   const [copyInvoice, setCopyInvoice] = useState(false);
   const [reason, setReason] = useState("");
   const [ticket, setTicket] = useState("");
@@ -102,6 +175,7 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
   const [confirmInvoice, setConfirmInvoice] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrorCode, setFieldErrorCode] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [attemptedSave, setAttemptedSave] = useState(false);
 
@@ -124,13 +198,13 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
   };
 
   const blockers = listCompanyAddressSaveBlockers({
-    initial,
+    initial: normalizedInitial,
     values: formValues,
     busy,
   });
 
   const canSave = canSaveCompanyAddressEdit({
-    initial,
+    initial: normalizedInitial,
     values: formValues,
     busy,
   });
@@ -139,24 +213,38 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
     .map((b) => blockerMessage(b, labels))
     .filter((msg): msg is string => Boolean(msg));
 
+  function syncInvoiceFromCompany(next: {
+    street: string;
+    postalCode: string;
+    city: string;
+    country: string;
+  }) {
+    setInvoiceStreet(next.street);
+    setInvoicePostalCode(next.postalCode);
+    setInvoiceCity(next.city);
+    setInvoiceCountry(next.country);
+  }
+
   function reset() {
-    setDisplayName(initial.displayName);
-    setWebsite(initial.website);
-    setCompanyPhone(initial.companyPhone);
-    setStreet(initial.street);
-    setPostalCode(initial.postalCode);
-    setCity(initial.city);
-    setCountry(initial.country);
-    setInvoiceStreet(initial.invoiceStreet);
-    setInvoicePostalCode(initial.invoicePostalCode);
-    setInvoiceCity(initial.invoiceCity);
-    setInvoiceCountry(initial.invoiceCountry);
+    const next = normalizeInitial(initial);
+    setDisplayName(next.displayName);
+    setWebsite(next.website);
+    setCompanyPhone(next.companyPhone);
+    setStreet(next.street);
+    setPostalCode(next.postalCode);
+    setCity(next.city);
+    setCountry(next.country);
+    setInvoiceStreet(next.invoiceStreet);
+    setInvoicePostalCode(next.invoicePostalCode);
+    setInvoiceCity(next.invoiceCity);
+    setInvoiceCountry(next.invoiceCountry);
     setCopyInvoice(false);
     setReason("");
     setTicket("");
     setConfirmed(false);
     setConfirmInvoice(false);
     setError(null);
+    setFieldErrorCode(null);
     setAttemptedSave(false);
   }
 
@@ -165,7 +253,19 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
     if (busy || !canSave) return;
     setBusy(true);
     setError(null);
+    setFieldErrorCode(null);
     setSuccess(null);
+    const invoice = deriveCompanyAddressInvoiceFields({
+      copyInvoice,
+      street,
+      postalCode,
+      city,
+      country,
+      invoiceStreet,
+      invoicePostalCode,
+      invoiceCity,
+      invoiceCountry,
+    });
     try {
       const res = await fetch(
         `/api/platform-portal/customers/${customerId}/company-address`,
@@ -181,15 +281,15 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
             city,
             country,
             updateCompany: true,
-            invoiceStreet,
-            invoicePostalCode,
-            invoiceCity,
-            invoiceCountry,
+            invoiceStreet: invoice.invoiceStreet,
+            invoicePostalCode: invoice.invoicePostalCode,
+            invoiceCity: invoice.invoiceCity,
+            invoiceCountry: invoice.invoiceCountry,
             updateInvoice: true,
             copyCompanyToInvoice: copyInvoice,
             confirmation: confirmed && confirmInvoice,
             internalReason: reason,
-            supportTicketReference: ticket || null,
+            supportTicketReference: ticket.trim() ? ticket.trim() : null,
           }),
         },
       );
@@ -198,15 +298,8 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
         ok?: boolean;
       };
       if (!res.ok || body.ok !== true) {
-        if (body.code === "forbidden") setError(labels.errorForbidden);
-        else if (body.code === "core_gate_pending") setError(labels.errorCoreGatePending);
-        else if (
-          body.code?.startsWith("invalid_") ||
-          body.code === "confirmation_required" ||
-          body.code === "nothing_to_update"
-        ) {
-          setError(labels.errorValidation);
-        } else setError(labels.errorGeneric);
+        setFieldErrorCode(body.code ?? null);
+        setError(errorForCode(body.code, labels));
         setBusy(false);
         return;
       }
@@ -272,6 +365,33 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
   const fieldClass =
     "mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950";
   const reasonInvalid = attemptedSave && blockers.includes("reason");
+  const countryInvalid = fieldErrorCode === "invalid_country";
+  const invoiceCountryInvalid = fieldErrorCode === "invalid_invoice_country";
+  const phoneInvalid = fieldErrorCode === "invalid_company_phone";
+
+  function countrySelect(
+    value: string,
+    onChange: (next: string) => void,
+    disabled: boolean,
+    invalid: boolean,
+  ) {
+    return (
+      <select
+        value={value}
+        disabled={disabled}
+        aria-invalid={invalid}
+        onChange={(e) => onChange(e.target.value)}
+        className={`${fieldClass}${invalid ? " border-rose-400 dark:border-rose-500" : ""}`}
+      >
+        <option value="">{labels.countrySelectPlaceholder}</option>
+        {countries.map((option) => (
+          <option key={option.code} value={option.code}>
+            {option.name}
+          </option>
+        ))}
+      </select>
+    );
+  }
 
   return (
     <div className="mt-3 space-y-4 rounded-xl border border-violet-200 bg-violet-50/40 p-3 dark:border-violet-800 dark:bg-violet-950/20">
@@ -280,30 +400,103 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
         <label className="block text-sm">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.displayName}</span>
           <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} className={fieldClass} />
+          {fieldErrorCode === "invalid_display_name" ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidDisplayName}
+            </p>
+          ) : null}
         </label>
         <label className="block text-sm">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.companyPhone}</span>
-          <input value={companyPhone} onChange={(e) => setCompanyPhone(e.target.value)} className={fieldClass} placeholder="+47…" />
+          <input
+            value={companyPhone}
+            onChange={(e) => setCompanyPhone(e.target.value)}
+            className={`${fieldClass}${phoneInvalid ? " border-rose-400 dark:border-rose-500" : ""}`}
+            placeholder="+47…"
+            aria-invalid={phoneInvalid}
+          />
+          {phoneInvalid ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidCompanyPhone}
+            </p>
+          ) : null}
         </label>
         <label className="block text-sm sm:col-span-2">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.website}</span>
           <input value={website} onChange={(e) => setWebsite(e.target.value)} className={fieldClass} />
+          {fieldErrorCode === "invalid_website" ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidWebsite}
+            </p>
+          ) : null}
         </label>
         <label className="block text-sm sm:col-span-2">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.street}</span>
-          <input value={street} onChange={(e) => setStreet(e.target.value)} className={fieldClass} />
+          <input
+            value={street}
+            onChange={(e) => {
+              const next = e.target.value;
+              setStreet(next);
+              if (copyInvoice) syncInvoiceFromCompany({ street: next, postalCode, city, country });
+            }}
+            className={fieldClass}
+          />
+          {fieldErrorCode === "invalid_street" ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidStreet}
+            </p>
+          ) : null}
         </label>
         <label className="block text-sm">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.postalCode}</span>
-          <input value={postalCode} onChange={(e) => setPostalCode(e.target.value)} className={fieldClass} />
+          <input
+            value={postalCode}
+            onChange={(e) => {
+              const next = e.target.value;
+              setPostalCode(next);
+              if (copyInvoice) syncInvoiceFromCompany({ street, postalCode: next, city, country });
+            }}
+            className={fieldClass}
+          />
+          {fieldErrorCode === "invalid_postal_code" ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidPostalCode}
+            </p>
+          ) : null}
         </label>
         <label className="block text-sm">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.city}</span>
-          <input value={city} onChange={(e) => setCity(e.target.value)} className={fieldClass} />
+          <input
+            value={city}
+            onChange={(e) => {
+              const next = e.target.value;
+              setCity(next);
+              if (copyInvoice) syncInvoiceFromCompany({ street, postalCode, city: next, country });
+            }}
+            className={fieldClass}
+          />
+          {fieldErrorCode === "invalid_city" ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidCity}
+            </p>
+          ) : null}
         </label>
         <label className="block text-sm">
           <span className="font-medium text-slate-700 dark:text-slate-200">{labels.country}</span>
-          <input value={country} onChange={(e) => setCountry(e.target.value)} className={fieldClass} maxLength={2} />
+          {countrySelect(
+            country,
+            (next) => {
+              setCountry(next);
+              if (copyInvoice) syncInvoiceFromCompany({ street, postalCode, city, country: next });
+            },
+            false,
+            countryInvalid,
+          )}
+          {countryInvalid ? (
+            <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+              {labels.errorInvalidCountry}
+            </p>
+          ) : null}
         </label>
       </div>
 
@@ -316,12 +509,7 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
             onChange={(e) => {
               const next = e.target.checked;
               setCopyInvoice(next);
-              if (next) {
-                setInvoiceStreet(street);
-                setInvoicePostalCode(postalCode);
-                setInvoiceCity(city);
-                setInvoiceCountry(country);
-              }
+              if (next) syncInvoiceFromCompany({ street, postalCode, city, country });
             }}
             className="mt-1"
           />
@@ -336,6 +524,11 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
               onChange={(e) => setInvoiceStreet(e.target.value)}
               className={fieldClass}
             />
+            {fieldErrorCode === "invalid_invoice_street" ? (
+              <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+                {labels.errorInvalidInvoiceStreet}
+              </p>
+            ) : null}
           </label>
           <label className="block text-sm">
             <span className="font-medium text-slate-700 dark:text-slate-200">{labels.postalCode}</span>
@@ -345,6 +538,11 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
               onChange={(e) => setInvoicePostalCode(e.target.value)}
               className={fieldClass}
             />
+            {fieldErrorCode === "invalid_invoice_postal_code" ? (
+              <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+                {labels.errorInvalidInvoicePostalCode}
+              </p>
+            ) : null}
           </label>
           <label className="block text-sm">
             <span className="font-medium text-slate-700 dark:text-slate-200">{labels.city}</span>
@@ -354,16 +552,25 @@ export function CompanyAddressEditCard({ customerId, initial, labels, onSaved }:
               onChange={(e) => setInvoiceCity(e.target.value)}
               className={fieldClass}
             />
+            {fieldErrorCode === "invalid_invoice_city" ? (
+              <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+                {labels.errorInvalidInvoiceCity}
+              </p>
+            ) : null}
           </label>
           <label className="block text-sm">
             <span className="font-medium text-slate-700 dark:text-slate-200">{labels.country}</span>
-            <input
-              value={invoiceCountry}
-              disabled={copyInvoice}
-              onChange={(e) => setInvoiceCountry(e.target.value)}
-              className={fieldClass}
-              maxLength={2}
-            />
+            {countrySelect(
+              invoiceCountry,
+              setInvoiceCountry,
+              copyInvoice,
+              invoiceCountryInvalid,
+            )}
+            {invoiceCountryInvalid ? (
+              <p className="mt-1 text-xs text-rose-700 dark:text-rose-300" role="alert">
+                {labels.errorInvalidInvoiceCountry}
+              </p>
+            ) : null}
           </label>
         </div>
       </div>

@@ -79,6 +79,46 @@ export function isValidIsoAlpha2Country(code: string | null | undefined): boolea
   return regionCodes().includes(normalized);
 }
 
+const COUNTRY_NAME_LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
+
+/**
+ * Normalize legacy/operator country input to ISO 3166-1 alpha-2.
+ * Accepts codes (No/NO) and localized names (Norge/Norway/…) via DisplayNames.
+ * Never maps unknown values to Norway.
+ */
+export function normalizePlatformCountryInput(
+  value: unknown,
+): string | null | "invalid" {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string") return "invalid";
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+
+  const upper = trimmed.toUpperCase();
+  if (REGION_CODE_RE.test(upper) && isValidIsoAlpha2Country(upper)) {
+    return upper;
+  }
+
+  const needle = trimmed.toLocaleLowerCase();
+  const codes = regionCodes();
+  for (const locale of COUNTRY_NAME_LOCALES) {
+    let display: Intl.DisplayNames;
+    try {
+      display = new Intl.DisplayNames([locale, "en"], { type: "region" });
+    } catch {
+      continue;
+    }
+    for (const code of codes) {
+      const name = display.of(code);
+      if (name && name.toLocaleLowerCase() === needle) {
+        return code;
+      }
+    }
+  }
+
+  return "invalid";
+}
+
 export function countryHasCompanyLookupProvider(countryCode: string): boolean {
   return (
     String(countryCode ?? "")

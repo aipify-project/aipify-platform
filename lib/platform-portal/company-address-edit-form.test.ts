@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import {
   canSaveCompanyAddressEdit,
+  deriveCompanyAddressInvoiceFields,
   isCompanyAddressFormDirty,
   isCompanyAddressInternalReasonOk,
   listCompanyAddressSaveBlockers,
+  normalizeCompanyAddressCountryForForm,
 } from "./company-address-edit-form";
 
 const initial = {
@@ -95,6 +97,30 @@ assert.ok(
     },
     busy: true,
   }).includes("busy"),
+);
+
+assert.equal(normalizeCompanyAddressCountryForForm("No"), "NO");
+assert.equal(normalizeCompanyAddressCountryForForm("Norge"), "NO");
+assert.equal(normalizeCompanyAddressCountryForForm("Narnia"), "");
+
+assert.deepEqual(
+  deriveCompanyAddressInvoiceFields({
+    copyInvoice: true,
+    street: "A",
+    postalCode: "1",
+    city: "Oslo",
+    country: "NO",
+    invoiceStreet: "Stale",
+    invoicePostalCode: "9999",
+    invoiceCity: "Bergen",
+    invoiceCountry: "Norge",
+  }),
+  {
+    invoiceStreet: "A",
+    invoicePostalCode: "1",
+    invoiceCity: "Oslo",
+    invoiceCountry: "NO",
+  },
 );
 
 console.log("company-address-edit-form.test.ts: ok");

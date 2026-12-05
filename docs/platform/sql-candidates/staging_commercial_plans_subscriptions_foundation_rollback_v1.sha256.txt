@@ -1,0 +1,1 @@
+2dfbbd45e3a1d55af16da419e0c0696b4605bf33f178974c1ca95f06bc462454  docs/platform/sql-candidates/staging_commercial_plans_subscriptions_foundation_rollback_v1.sql

@@ -618,7 +618,19 @@
         "errorGeneric": "No se pudieron actualizar los datos de la empresa. Inténtalo de nuevo.",
         "errorForbidden": "No tienes permiso para actualizar esta empresa.",
         "errorValidation": "Revisa los campos y la confirmación e inténtalo de nuevo.",
-        "errorCoreGatePending": "Las actualizaciones de dirección están preparadas, pero esperan la activación de Core antes de guardarse."
+        "errorCoreGatePending": "Las actualizaciones de dirección están preparadas, pero esperan la activación de Core antes de guardarse.",
+        "countrySelectPlaceholder": "Seleccionar país",
+        "errorInvalidDisplayName": "Introduce un nombre comercial válido.",
+        "errorInvalidWebsite": "Introduce una dirección web válida.",
+        "errorInvalidCompanyPhone": "Introduce un teléfono internacional válido (por ejemplo +47…).",
+        "errorInvalidStreet": "Introduce una calle válida.",
+        "errorInvalidPostalCode": "Introduce un código postal válido.",
+        "errorInvalidCity": "Introduce una ciudad válida.",
+        "errorInvalidCountry": "Selecciona un país válido.",
+        "errorInvalidInvoiceStreet": "Introduce una calle de facturación válida.",
+        "errorInvalidInvoicePostalCode": "Introduce un código postal de facturación válido.",
+        "errorInvalidInvoiceCity": "Introduce una ciudad de facturación válida.",
+        "errorInvalidInvoiceCountry": "Selecciona un país de facturación válido."
       }
     },
     "paginationShowing": "Mostrando {from}–{to} de {total}",

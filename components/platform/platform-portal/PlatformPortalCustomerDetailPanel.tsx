@@ -846,6 +846,7 @@ function CompanyAddressSection({
   updatedAt,
   profile,
   labels,
+  locale,
   onSaved,
 }: {
   customerId: string;
@@ -856,6 +857,7 @@ function CompanyAddressSection({
   updatedAt: string;
   profile: CustomerCompanyProfile | undefined;
   labels: PlatformPortalCustomerDetailLabels;
+  locale: string;
   onSaved: () => void;
 }) {
   const companyReady = profile?.readState === "ready";
@@ -936,6 +938,7 @@ function CompanyAddressSection({
       </div>
       <CompanyAddressEditCard
         customerId={customerId}
+        locale={locale}
         initial={{
           displayName: customerName,
           website: profile?.website ?? "",
@@ -1601,6 +1604,7 @@ export function PlatformPortalCustomerDetailPanel({
               updatedAt={formatDate(customer.updatedAt, locale, labels.notAvailable)}
               profile={data.companyProfile}
               labels={labels}
+              locale={locale}
               onSaved={() => {
                 void load();
               }}

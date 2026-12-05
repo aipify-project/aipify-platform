@@ -1,0 +1,73 @@
+# AIPIFY — Staging commercial dependency YES PACK V1
+Date: 2026-12-05
+Status: AWAITING OWNER YES — not executed
+Target: auedugihkduoaikfusqe (aipify-core-staging) ONLY
+Production qbcqoixhrvhnuwphefvw: FORBIDDEN (read-only if needed)
+aipify.tech: FORBIDDEN
+
+## Why
+Accepted #819 evidence: Staging lacks public.plans, public.subscriptions, and
+set_platform_portal_customer_commercial_plan. Sealed YES_G/E at
+0fe68e4fa6f2157bfe730ba8294e68de2018e8f1 cannot run until this foundation exists.
+This pack does NOT transfer YES_G/E approval to new bytes.
+
+## Read-only preflight (2026-12-05, Staging)
+```
+plans=false
+subscriptions=false
+fn_assign_rpc=false
+fn_resolve_capacity=false
+customers=true companies=true organizations=true
+fn_ppsf258=true platform_admin_audit_logs=true
+fn_is_platform_admin=true fn_record_platform_admin_audit=true
+customer_mta_sync=true format_customer_number=true seq_customer_number=true
+customers_environment_type=true customers_slug=true
+```
+Missing objects only: plans, subscriptions, baseline assign RPC.
+No full schema sync. No Production clone. No fake customers in this pack.
+
+## Exact owner token
+YES_STAGING_COMMERCIAL_DEPS_FOUNDATION_V1_20261205
+
+## Artifacts (immutable — verify SHA256 before apply)
+
+1) Foundation candidate
+   Path: supabase/migrations/candidates/20261205040000_staging_commercial_plans_subscriptions_foundation_v1.sql
+   Mirror: docs/platform/sql-candidates/20261205040000_staging_commercial_plans_subscriptions_foundation_v1.sql
+   SHA256: 02a908c726c49bc4886d7a7441328798a62b1297dbb85cfbe675c597cb1f0728
+
+2) Rollback / recovery
+   Path: docs/platform/sql-candidates/staging_commercial_plans_subscriptions_foundation_rollback_v1.sql
+   SHA256: 2dfbbd45e3a1d55af16da419e0c0696b4605bf33f178974c1ca95f06bc462454
+
+3) Read-only preflight SQL (already used; re-run allowed)
+   Path: docs/platform/sql-candidates/staging_commercial_deps_preflight_ro_v1.sql
+   SHA256: 59fe8fce8527a1d62ca27b1e2ad388e2dcd7f62af012162aabce2b6f13234468
+
+## Dependency order after YES
+1. Apply foundation candidate on Staging (this pack)
+2. Postflight: plans=true, subscriptions=true, assign_rpc(7-arg)=true, starter max_users=1, max_installations=1, lifetime plan present
+3. Then sealed YES_G (unchanged bytes/hashes at 0fe68e4fa…) if still valid
+4. Then YES_E seed → assign → verify → cleanup (unchanged)
+5. Authenticated synthetic assignment required for RESULT; YES_F remains HOLD
+
+## Expected affected objects / rows
+- CREATE public.plans (if missing) + RLS revoke client; grant service_role select
+- CREATE public.subscriptions (if missing) + RLS revoke client; grant service_role DML
+- UPSERT 5 catalog rows: starter, growth, business, enterprise, lifetime
+  (starter ceilings 1/1; lifetime duration row separate)
+- CREATE OR REPLACE get_platform_portal_commercial_plans()
+- CREATE OR REPLACE set_platform_portal_customer_commercial_plan(7-arg baseline)
+- Customer / payment / auth rows: 0
+
+## Ownership / ACL / RLS
+- Tables: RLS enabled; revoke all from public/anon/authenticated
+- RPCs: security definer; revoke public/anon; grant execute to authenticated
+- Platform gate: _ppsf258_require_platform_access() (already present)
+
+## Rollback
+Run rollback SQL above. Drops baseline RPCs. Drops plans/subscriptions only if empty.
+Never blind-drop with data. Existing Staging objects outside this pack preserved.
+
+## Out of scope
+YES_G product_package_key · YES_E synthetic customer · Production · Stripe · email · YES_F
