@@ -9,12 +9,24 @@ Ensure `get_platform_health_operations_center` / `perform_platform_health_operat
 ## Root cause (Production QA)
 Owner Overview/Health showed `health_center_rpc_missing` / empty unavailable Health when Core RPC was absent. Phase 256 migration invents `v_uptime := 99.9` and defaults services to `operational` without verified observation — forbidden for operational green claims.
 
+## GitHub commit
+- Commit: `34b242cc9a1214eb6ff752d249a8d93b2e9a3359`
+- Tree: https://github.com/aipify-project/aipify-platform/tree/34b242cc9a1214eb6ff752d249a8d93b2e9a3359
+
 ## Candidates (SHA256)
 See `docs/platform/sql-candidates/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1.sha256.txt`
 
-- Forward: `docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql`
-- Rollback: `docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_rollback.sql` (nondestructive; restores phase256 invent-green shapes; does not drop tables)
-- Verify: `docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql`
+```
+596dccd280eb89cd2f8b3d57e13e0a79c819a3cb7ad876f37f963cb4dd0438ef  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql
+bce0aa1431ff1802e0f048848f79a97e1b80db0b4dec93703dd2dc0458cbd857  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_rollback.sql
+3e8d7b312465e34dd2f34e03ecc4b28c71a1dadd4d90aaee45741ef568b5404a  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql
+```
+
+- Forward: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql
+- Rollback: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_rollback.sql (nondestructive; restores phase256 invent-green shapes; does not drop tables)
+- Verify: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql
+- RESULT: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/AIPIFY_OPERATIONS_CENTER_FINAL_FUNCTIONAL_COMPLETION-Agent2_RESULT.text
+- YES PACK: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_YES_PACK.text
 
 ## Expected changes
 - CREATE TABLE IF NOT EXISTS for incidents/notes/alerts/deployments/audit
