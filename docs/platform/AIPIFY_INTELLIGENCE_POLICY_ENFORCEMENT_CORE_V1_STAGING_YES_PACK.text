@@ -22,7 +22,7 @@ Harden existing upsert_intelligence_pattern + review_intelligence_pattern:
 Reuse Learning Engine + intelligence_reviews — no parallel schema/writers.
 
 ════════════════════════════════════════════════════════════════════════
-ARTIFACTS + SHA256 (package commit PLACEHOLDER)
+ARTIFACTS + SHA256 (package commit 9878c1d34f2a044d0acddab944c6d63d905748b0)
 ════════════════════════════════════════════════════════════════════════
 
 docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
@@ -76,3 +76,7 @@ NEGATIVE ACCESS TESTS (after YES apply)
 5. notes containing email-like content → forbidden_content_in_review_notes
 
 STOP — not applied.
+
+Immutable links:
+https://github.com/aipify-project/aipify-platform/blob/9878c1d34f2a044d0acddab944c6d63d905748b0/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/9878c1d34f2a044d0acddab944c6d63d905748b0/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
