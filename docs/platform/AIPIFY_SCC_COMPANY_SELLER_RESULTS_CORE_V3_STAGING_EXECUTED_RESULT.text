@@ -1,0 +1,82 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_EXECUTED_RESULT
+Agent 4 | 2026-12-05 | helpers=0
+Owner YES received for both Staging packs at merge baseline 0d77ab29154c2750569ece75c835903db74eb3c7.
+production=NO · payouts=NO · stripe=NO · email=NO
+
+────────────────────────────────────────
+EXECUTED — READER
+────────────────────────────────────────
+target=auedugihkduoaikfusqe (aipify-core-staging) — Management API identity PASS
+allow=SQL_COMPANY_SELLER_RESULTS_READER_V3
+file=supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql
+sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
+rollback=scripts/production/scc-company-seller-results-v3-rollback-nondestructive.sql
+rollback_sha256=d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0
+prior_rpc=absent before first apply (snapshot taken on re-apply; DROP OK)
+APPLY=PASS
+POST_ACL=PASS (exists · provolatile=s · anon_exec=false · auth_exec=true)
+POST_DEF=PASS definition=merchant_company_seller_results_v3
+POST_ANON_DENY=PASS
+SQL_APPLIED_STAGING=true
+
+────────────────────────────────────────
+EXECUTED — FIXTURES + E2E
+────────────────────────────────────────
+allow=SQL_COMPANY_SELLER_RESULTS_FIXTURES_V3
+manifest_sha256=bf9aad8b8db731bbc035ac0b0aa079235529be991a017225535155b076454362
+seed_sha256=903263275c484217e97df1c27fd1e98830e96839dae67ad7547dfb0996967859
+cleanup_sha256=7a458ed4d1187b96f50515e10827a40e89d3ee878b66f9c225e0b1e651d52b51
+sealed_runner_sha256=c0f504d17342f0cf967447bd666d786e9c8b4690372835f4414dd19f6e81db38
+  (sealed --apply-fixtures path remained disarmed; execution via companion operator)
+operator=scripts/staging/scc-company-seller-results-v3-staging-execute.mjs
+operator_sha256=8345e3febe3cc4637f9aced34619445ed2ac840a8f87b93497b6ac08e8708c3d
+last_json=scripts/staging/scc-company-seller-results-v3-staging-execute-last.json
+org=063c4962-5c3e-4137-88c4-cc304004a436
+auth=16649acd-2e18-49b8-965d-1cb10c54f6a3
+
+E2E PASS:
+  FX_SEED_MEMBERS 50 inactive
+  FX_EVENTS multi-currency / multi-provider / chargeback / reserved
+  E2E_PAGE0 total_sellers=50 confirmed_orders=4
+  E2E_PAGE_PAST availability=populated page_state=page_empty totals stable
+  E2E_SEMANTICS confirmed retained after chargeback; eligible=0; reserved blocked
+  E2E_SELLER_DENY PASS
+  FX_CLEANUP PASS (memberships/events/lines removed; residual 0)
+
+Durable Staging residual (intentional — keep reader callable):
+  license=58c229da-b278-4a40-b729-ae9eacb2ad4c source=internal_system status=active
+  program=df3c8a55-6865-4336-901a-25f886f6a4ed tenant_commercial
+  post-cleanup smoke: ok=true definition=v3 availability=empty_verified
+
+E2E=PASS
+STAGING_OPERATIONAL=true
+
+────────────────────────────────────────
+HOLD / NON-SCOPE
+────────────────────────────────────────
+V1/V2 candidates not applied
+No Production SQL
+No Stripe / payouts / email
+Unit tests not re-run (already PASS on #811)
+Commerce Integration Center not started
+
+────────────────────────────────────────
+PRODUCTION YES PACK (prepared — NOT authorization)
+────────────────────────────────────────
+docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_PRODUCTION_YES_PACK.text
+Requires separate exact owner YES. Do not apply from this RESULT alone.
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+CODE_COMPLETE=true (0d77ab29… LIVE)
+SQL_APPLIED_STAGING=true
+SQL_APPLIED_PRODUCTION=false
+OPERATIONAL_STAGING=true
+OPERATIONAL_PRODUCTION=false
+E2E=PASS
+VISUAL=NOT_RUN (Agent 2 UI)
+OWNER_STAGING_YES=EXECUTED
+OWNER_PRODUCTION_YES=false
+OVERALL_COMPLETE=false (awaits Production YES + apply + proof)
+STOP before Production SQL.

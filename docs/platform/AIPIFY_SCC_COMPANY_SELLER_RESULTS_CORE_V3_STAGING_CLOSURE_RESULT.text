@@ -1,0 +1,73 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_CLOSURE_RESULT
+Agent 4 | 2026-12-05 | helpers=0
+Continues V2 (#808 902c36af…) — no rematch of that release. OVERALL was false.
+
+────────────────────────────────────────
+HOLD STATUS
+────────────────────────────────────────
+V1 REJECTED sha=c938ce7c… (bytes preserved)
+V2 SQL HOLD sha=f5293d67… (bytes preserved) — no YES given; do not apply
+V2 fixtures HOLD — do not run (placeholder/collision/cleanup risks)
+SQL_APPLIED=false for V1/V2/V3
+
+────────────────────────────────────────
+V3 READ CONTRACT CORRECTIONS
+────────────────────────────────────────
+definition=merchant_company_seller_results_v3
+code=lib/sales-partner-commercial-product/company-seller-results-contract.ts
+sql=supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql
+sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
+rollback sha256=d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0
+
+Corrections vs V2:
+  confirmed* historical sales retained after refund/chargeback
+  eligible* current Integrity V2 unblocked set
+  economic key = lower(provider)||'::'||provider_order_id
+  period half-open [start,end)
+  orphan memberships surfaced in rows/totals
+  displayName forced null (Agent 2 directory)
+  sourceOccurredAt event time (adjustments+settlements included)
+  eligibility helper not called (VOLATILE FOR UPDATE) — inline parity documented
+
+────────────────────────────────────────
+FIXTURE / E2E PACK (not executed)
+────────────────────────────────────────
+YES_READER=docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_YES_PACK.text
+YES_FIXTURES=docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_FIXTURE_YES_PACK.text
+manifest sha256=bf9aad8b8db731bbc035ac0b0aa079235529be991a017225535155b076454362
+runner sha256=c0f504d17342f0cf967447bd666d786e9c8b4690372835f4414dd19f6e81db38
+seed sha256=903263275c484217e97df1c27fd1e98830e96839dae67ad7547dfb0996967859
+cleanup sha256=7a458ed4d1187b96f50515e10827a40e89d3ee878b66f9c225e0b1e651d52b51
+Local: unit tests 10/10 PASS + runner --dry-run-local PASS
+Staging identity verify=PASS (Management API → auedugihkduoaikfusqe name=aipify-core-staging)
+Staging E2E writes=NOT_RUN (awaits fixture YES)
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+company-seller-results-contract.test.ts — PASS (expected after seal)
+runner --dry-run-local — PASS
+Staging authenticated E2E — NOT_RUN
+VISUAL — NOT_RUN (Agent 2 UI)
+Query plan Staging RO — NOT_RUN (awaits reader apply / RO access)
+
+────────────────────────────────────────
+RESIDUALS
+────────────────────────────────────────
+R1 No Staging SQL apply without exact YES tokens
+R2 Fixture runner apply path intentionally disarmed until YES
+R3 50 inactive sellers require FK acceptance for synthetic seller_user_id; abort if FK blocks — no improvised auth users
+R4 Commerce Integration Center still queued (not started)
+R5 Growth Partners commercial rates unchanged
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+CODE_COMPLETE=true (after this PR LIVE)
+SQL_APPLIED=false
+OPERATIONAL=false
+E2E=NOT_RUN
+VISUAL=NOT_RUN
+OWNER_YES=false
+OVERALL_COMPLETE=false
+STOP before SQL apply / Staging writes.

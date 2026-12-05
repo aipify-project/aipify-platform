@@ -1,0 +1,116 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V2_CONTINUATION_RESULT
+Agent 4 | 2026-12-05 | helpers=0
+Continues #803 (82c3f492…) — CODE_COMPLETE was true / OPERATIONAL false / SQL_APPLIED false.
+This RESULT covers V1 review + V2 correction. No SQL apply. No rematch of #803 release.
+
+────────────────────────────────────────
+1) V1 vs INTEGRITY V2 REVIEW (PASS — V1 REJECTED FOR APPLY)
+────────────────────────────────────────
+Sealed V1 bytes unchanged:
+  file=supabase/migrations/candidates/20261205013000_sales_partner_merchant_company_seller_results_v1.sql
+  sha256=c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac
+  verified_on_merge=82c3f49286d1f22b257f7e7f1152e6adf60052e5
+
+FINDINGS (FAIL for apply):
+  F1 availability derived from current page rows → empty_verified possible while
+     other pages have sellers with activity.
+  F2 verified_orders_count conflated with all payable sales (invoices included).
+  F3 eligible = earned ∧ ¬reserved/paid_locked without explicit later
+     refund/chargeback/cancel on provider_order_id (Integrity V2 requires that block).
+  F4 net revenue summed paid events without documenting Agent 1 net_eligible_minor
+     as the sole adjustment source.
+
+INVARIANTS THAT DO HOLD (documented, not sufficient alone):
+  Auth via _sp_branding_assert_write_actor STABLE owner/admin (seller deny).
+  Currencies kept separate (jsonb_object_agg by currency).
+  Minor units integers.
+  Does not mutate ledger writers.
+
+Canonical Integrity V2 predicate source:
+  _sp_merchant_conversion_settlement_eligible in
+  supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+  (earned + payable kinds + later adj on provider_order_id + ¬reserved/paid_locked)
+
+net_eligible_minor: company reader sums Agent 1 row values for unblocked payables;
+  does not invent partial-refund adjustment math.
+
+────────────────────────────────────────
+2) V2 CORRECTIONS
+────────────────────────────────────────
+definition=merchant_company_seller_results_v2 (breaking vs v1 aggregates)
+code=lib/sales-partner-commercial-product/company-seller-results-contract.ts
+api=GET /api/app/sales-partner/company-seller-results
+  maps snake_case RPC → camelCase via mapCompanySellerResultsFromRpc
+  fail-closed until RPC applied (reason=company_seller_results_rpc_pending)
+  handoff=agent4_company_seller_results_v2
+
+SQL candidate:
+  file=supabase/migrations/candidates/20261205020000_sales_partner_merchant_company_seller_results_v2.sql
+  sha256=f5293d6767d70a8dd21c6d48029df1477847330feec87e944d3b78400c46822b
+rollback:
+  file=scripts/production/scc-company-seller-results-v2-rollback-nondestructive.sql
+  sha256=4d884af2c5cf00350f0a9c29a35dfa011cd4a0e95257b41328901b51da266201
+
+Semantics:
+  availability = program-wide (populated | empty_verified | unavailable)
+  page_state = has_rows | page_empty (page only)
+  program_totals = all sellers (not page slice) including money bags by currency
+  verified_orders_count ≠ verified_invoices_count; sales = sum of both
+  eligible mirrors Integrity V2 (order-scoped refund/chargeback block)
+  source_freshness_at from ledger timestamps — not generated_at
+
+────────────────────────────────────────
+3) STAGING YES PACK + FIXTURES
+────────────────────────────────────────
+YES_PACK=docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V2_STAGING_YES_PACK.text
+Fixtures sealed (execute only under separate fixture YES):
+  seed sha256=881705aece7758ec0362b793c4bf157f737f1889a3d1f167b27f53cf73a0ce7c
+  test sha256=19fdae49728d051a96fd9e86443d1789c5c97506d431a9c63c2c2ce33b8652d1
+  cleanup sha256=7a753992b8eb08e70fe6ad97136ee2d81645d4afd70fbbf6ebbc9f65d6a31623
+Authenticated Staging E2E mandatory before Production proposal.
+
+────────────────────────────────────────
+4) TESTS (unit)
+────────────────────────────────────────
+company-seller-results-contract.test.ts
+  PASS expected: v2 definition · Integrity V2 chargeback block · orders vs invoices
+  multi-currency · refund excludes net/eligible · page_empty with populated program
+  sourceFreshnessAt ≠ generatedAt · RPC mapper · sealed sha length
+
+────────────────────────────────────────
+5) AGENT 2 HANDOFF
+────────────────────────────────────────
+docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_HANDOFF.text (updated → v2)
+Agent 2 owns UI. Agent 4 does not edit dashboard.
+Agent 1 owns verified payment adapters / net_eligible_minor currency of truth on rows.
+
+────────────────────────────────────────
+6) RELEASE / SCOPE
+────────────────────────────────────────
+CODE: ordinary auto-merge/LIVE for this continuation branch (not rematch #803).
+SQL_APPLIED=false — no apply without exact Staging YES then later Production YES.
+IN: contract V2 · SQL V2 candidate · rollback · Staging YES PACK · fixtures · handoff · thin API
+OUT: dashboard redesign · payouts · Stripe · email · Prod fixtures · ledger writers
+OUT: Commerce Integration Center
+
+────────────────────────────────────────
+RELEASE EVIDENCE (code only)
+────────────────────────────────────────
+PR=https://github.com/aipify-project/aipify-platform/pull/808
+MERGED=true
+merge_commit=902c36af18a59824c652065cdf6280459d4d3f1b
+pr_head=d2ff6d0da298016094f1b4f0f283fd0ae6fbadbe
+Vercel aipify-platform=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/445mC83vc6CfQt59acKLKd6frQex
+Vercel aipify-platform-iz5z=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/HjGA3bSih1stHswrmoeWuYxMokyp
+unit_tests=company-seller-results-contract.test.ts 9/9 PASS
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+CODE_COMPLETE=true
+SQL_APPLIED=false
+OPERATIONAL=false
+OVERALL_COMPLETE=false (awaits Staging YES + authenticated E2E + separate Production YES)
+STOP before SQL apply.
