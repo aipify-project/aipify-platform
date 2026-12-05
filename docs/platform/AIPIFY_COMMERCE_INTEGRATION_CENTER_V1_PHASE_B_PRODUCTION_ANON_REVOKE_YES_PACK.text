@@ -65,6 +65,8 @@ Direct file links:
   https://github.com/aipify-project/aipify-platform/blob/def5c8347b9d19d33d2d74703e1ac717f557e6b6/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES_PACK.text
   https://github.com/aipify-project/aipify-platform/blob/def5c8347b9d19d33d2d74703e1ac717f557e6b6/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_RESULT.text
 
-APPLY_STATUS: NOT APPLIED — awaiting CIC_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES=1
+APPLY_STATUS: APPLIED PASS — Production qbcqoixhrvhnuwphefvw
+POSTFLIGHT: anon EXECUTE absent · authenticated EXECUTE present · counts unchanged
+FINAL RESULT: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_RESULT.text
 
 END OF SUPPLEMENTAL YES PACK.
