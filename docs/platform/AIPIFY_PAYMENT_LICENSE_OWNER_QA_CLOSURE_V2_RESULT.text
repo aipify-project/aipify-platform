@@ -4,7 +4,7 @@ Repo: aipify-project/aipify-platform
 Branch: fix/payment-license-owner-qa-closure-v2-20261205
 PR: https://github.com/aipify-project/aipify-platform/pull/805
 
-HEAD (code): see git rev-parse after push — must match PR headRefOid
+HEAD (code): eb493189abd694aa9c7d175e9fd488ff9531ece7
 Base integrated: origin/main merged (includes #803 SCC seller results)
 
 Approvals: YES_A REJECTED · YES_E/F/G NOT APPROVED · no SQL apply this cycle
