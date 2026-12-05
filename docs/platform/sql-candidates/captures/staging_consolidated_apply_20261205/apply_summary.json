@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "env": "auedugihkduoaikfusqe",
+  "results": [
+    {
+      "id": "SHA_ANNOUNCEMENT_V3",
+      "status": "PASS",
+      "detail": "b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd"
+    },
+    {
+      "id": "SHA_MINE_COUNTS_V2_1",
+      "status": "PASS",
+      "detail": "dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1"
+    },
+    {
+      "id": "SHA_SELLER_GROUPS_V1",
+      "status": "PASS",
+      "detail": "8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae"
+    },
+    {
+      "id": "APPLY_ANNOUNCEMENT_V3",
+      "status": "PASS",
+      "detail": "YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3"
+    },
+    {
+      "id": "APPLY_MINE_COUNTS_V2_1",
+      "status": "PASS",
+      "detail": "YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1"
+    },
+    {
+      "id": "APPLY_SELLER_GROUPS_V1",
+      "status": "PASS",
+      "detail": "YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1"
+    },
+    {
+      "id": "VOC_REPLAY",
+      "status": "SKIP",
+      "detail": "forbidden by owner instruction"
+    },
+    {
+      "id": "POST_ANNOUNCEMENT_NO_WRITES",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_ANNOUNCEMENT_DELIVERY_COUNT",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_BUILD_ROW_LEAST_PRIVILEGE",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "POST_MINE_COUNTS_OVERLOADS",
+      "status": "PASS",
+      "detail": "[{\"acl\":\"{postgres=X/postgres,authenticated=X/postgres}\",\"identity\":\"get_platform_app_portal_support_request_counts()\"},{\"acl\":\"{postgres=X/postgres,authenticated=X/postgres}\",\"identity\":\"get_platform_app_portal_support_request_counts(p_assigned_support_owner_id uuid)\"}]"
+    },
+    {
+      "id": "POST_SELLER_GROUPS_TABLE",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "id": "POST_NO_AUDIT_INFLATION_CHECK",
+      "status": "PASS",
+      "detail": "announcements=0 audit=2 (capture only)"
+    }
+  ],
+  "probe": {
+    "gacc_center": {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "has_insert": false,
+      "has_update": false,
+      "delivery_count": true
+    },
+    "gacc_build_row": {
+      "acl": "{postgres=X/postgres}",
+      "anon_exec": false,
+      "has_admin": true,
+      "public_exec": false,
+      "authenticated_exec": false
+    },
+    "counts_overloads": [
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "identity": "get_platform_app_portal_support_request_counts()"
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "identity": "get_platform_app_portal_support_request_counts(p_assigned_support_owner_id uuid)"
+      }
+    ],
+    "seller_groups_table": true,
+    "announcement_row_count": 0,
+    "announcement_audit_count": 2
+  }
+}

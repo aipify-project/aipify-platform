@@ -1,0 +1,28 @@
+{
+  "gacc_center": {
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "has_insert": false,
+    "has_update": false,
+    "delivery_count": true
+  },
+  "gacc_build_row": {
+    "acl": "{postgres=X/postgres}",
+    "anon_exec": false,
+    "has_admin": true,
+    "public_exec": false,
+    "authenticated_exec": false
+  },
+  "counts_overloads": [
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "identity": "get_platform_app_portal_support_request_counts()"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "identity": "get_platform_app_portal_support_request_counts(p_assigned_support_owner_id uuid)"
+    }
+  ],
+  "seller_groups_table": true,
+  "announcement_row_count": 0,
+  "announcement_audit_count": 2
+}
