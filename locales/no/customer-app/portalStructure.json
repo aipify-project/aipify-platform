@@ -505,7 +505,13 @@
         "categoryAll": "Alle",
         "searchPlaceholder": "Søk etter navn",
         "overviewNextAction": "Kontroller tilkoblinger som krever oppfølging, og åpne Alle integrasjoner for å legge til støttede plattformer.",
-        "merchantCommerceNote": "Butikkbetalingssporing for Sales Partner styres under Sales Partner → Innstillinger → Sporing."
+        "merchantCommerceNote": "Butikkbetalingssporing for Sales Partner styres under Sales Partner → Innstillinger → Sporing.",
+        "openCommerceTracking": "Åpne Sales Partner-sporing",
+        "activityColTime": "Tid",
+        "activityColIntegration": "Integrasjon",
+        "activityColEvent": "Hendelse",
+        "activityColStatus": "Status",
+        "activityColDetails": "Detaljer"
       },
       "providerNames": {
         "custom_api": "Egendefinert API",

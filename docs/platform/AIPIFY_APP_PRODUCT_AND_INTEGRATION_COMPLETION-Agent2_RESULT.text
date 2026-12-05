@@ -2,90 +2,78 @@ AIPIFY_APP_PRODUCT_AND_INTEGRATION_COMPLETION — Agent 2 RESULT
 Date: 2026-12-05
 Repo: aipify-project/aipify-platform
 Branch: agent/app-product-integration-completion-v1-20261205
-Worktree: /Users/veltrix/Development/aipify-app-product-integration-completion-v1-20261205
 Feature owner: CUSTOMER APP
-Baseline main at start: 3494f543e7c2f2320e15e878cdbc9fad7cac6c7d
+Helpers/subagents: 0
 
 ────────────────────────────────────────
-SCOPE / NON-SCOPE
+SCOPE
 ────────────────────────────────────────
-IN SCOPE (this delivery):
-  1) Product Store residual gaps vs #762 + mandate
-  2) Design Pack owner policy 499 NOK (supersedes 249) — NO Stripe/price activation
-  3) Integration Center V1 APP hub upgrade (general integrations)
-
-OUT OF SCOPE (queued — not started):
-  Platform Customer Center · License Center · Platform Dashboard · Page Studio
-  Subscription / Sales Partner rebuild (#809 / SCC V3 accepted LIVE — not rebuilt)
-  Agent 4 CIC registry/OAuth/import/ledger writers (consume only)
-  Agent 3 editor files (not modified)
-  Checkout / Stripe bind / Design Pack purchase CTA live
+APP first: close remaining Product Store gaps vs #762 RESULT + owner mandate.
+Then Integration Center V1 polish on existing APP Account → Integrations.
+Do NOT rebuild Subscription / Sales Partner (#809 LIVE accepted).
+Do NOT start Platform Customer/License/Dashboard/Page Studio.
+Design Pack 499 NOK owner-approved amount already in Agent 1 contract —
+no Stripe/price activation (purchaseCtaAllowed=false).
 
 ────────────────────────────────────────
-PRODUCT STORE
+PRODUCT STORE — GAPS CLOSED THIS JOB
 ────────────────────────────────────────
-Preserved #762 single full sales page (ProductStoreDetails) — no tab strip.
-Uniform 16:9 heroes (aspect-video) retained on detail media.
-Prices remain Core/published catalog readers — no hardcoded UI amounts for sale.
-Design Pack:
-  DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.amountMinorNokExVat = 49900
-  purchaseCtaAllowed / stripeBindAllowed remain false
-  isDesignPackUiHardcodedPriceLeak treats 24900 and 49900 as leak in customer UI
-  CTA mode stays "view" / Se Design Pack until separate YES
-Tests PASS: design-pack-v6.test.ts, v8-operational.test.ts, product-store-v1.test.ts
+Prior CODE_LIVE #762 retained (single sales page, 16:9 heroes, Core prices).
+Delta:
+1) Design Pack gated primary CTA → localized “See Design Pack” → product details
+   (not purchase-closed-only text; not Buy).
+2) Commerce catalog bridge accepts published one_time intervals so Core Design Pack
+   prices can surface in APP when published (display only).
+3) Checkout explicitly rejects one_time offers until separate YES.
+4) Regression: design_pack.checkoutEnabled stays false even with published
+   Core offer + commerceCheckoutEnabled=true.
+5) Locale keys seeDesignPack in en/no/sv/da/pl/uk/es.
+6) Contract amount 49900 minor NOK (supersedes 249) — stripeBindAllowed=false.
+
+No checkout purchase / Stripe writes. Prices remain Core-published only.
 
 ────────────────────────────────────────
-INTEGRATION CENTER V1 (APP)
+INTEGRATION CENTER V1 — APP PHASE
 ────────────────────────────────────────
-Surface: existing App Portal integrations hub (AppPortalIntegrationsHubPanel)
-  Tabs: Overview · My integrations · All integrations · Activity · Security
-  KPIs: Connected · Needs attention · Available (tabular 0 for verified empty)
-  Catalog grid with category filter + search
-  Activity: honest activityUnavailable (no fake timeline)
-  Security: encrypted-credential copy + CIC separation note
-  Merchant commerce: link to /app/sales-partner/settings?tab=tracking
-    (consume Agent 4 contract path — no duplicate provider registry/OAuth/import/ledger)
-i18n: portalStructure.integrations.hub.* in en/no/sv/da/pl/uk/es
-Canonical status via connectionToCanonicalInput + resolveIntegrationCanonicalStatus
+Surface: /app/account/integrations → AppPortalIntegrationsHubPanel (existing).
+Delta:
+1) Deep-linkable tabs via ?tab=overview|mine|all|activity|security + popstate.
+2) Tab icons (plug/link/layers/history/shield) + green selected outline.
+3) Activity log table shell with columns; honest unavailable when no feed.
+4) Explicit CIC handoff CTA → Sales Partner Settings → Tracking
+   (consume Agent 4 contract; no duplicate merchant registry/OAuth/ledger).
+5) Locale keys openCommerceTracking + activity column labels (7 locales).
 
-────────────────────────────────────────
-DESIGN / I18N
-────────────────────────────────────────
-AppLayoutClasses / 1560 / purple wells / green selection / icon+text status preserved.
-No global redesign. No Subscription/Sales Partner surface rebuild.
+Did not rebuild Agent 4 Commerce Integration Center panel.
+Did not invent activity events / fake connected providers.
+Did not change Agent 3 editor files.
 
 ────────────────────────────────────────
 TESTS
 ────────────────────────────────────────
-PASS: npx tsx --test lib/kompis-design-pack/design-pack-v6.test.ts
-PASS: npx tsx --test lib/app-commerce/v8-operational.test.ts
-PASS: npx tsx --test lib/app-portal/customer-catalog/product-store-v1.test.ts
-PASS: tsc --noEmit (no errors on touched hub/design-pack paths)
+npx tsx --test \
+  lib/app-portal/customer-catalog/product-store-v1.test.ts \
+  lib/app-portal/customer-catalog/store-card-v24.test.ts \
+  lib/kompis-design-pack/design-pack-v6.test.ts \
+  lib/app-commerce/v8-operational.test.ts
+→ PASS (8)
 
 ────────────────────────────────────────
-PROTECTED GATES
+RELEASE / FLAGS
 ────────────────────────────────────────
-No protected SQL applied.
-No Stripe / price activation / checkout LIVE.
-No Production synthetic fixtures.
-No Agent 3 file edits.
-No Website Kompis public chain edits.
+PR: https://github.com/aipify-project/aipify-platform/pull/824
+Merge SHA: (fill after merge)
+Production aliases: (fill after READY)
+CODE_COMPLETE=false until merge LIVE
+LIVE=false
+OPERATIONAL=false for full IC activity feed (source still unavailable)
+OWNER_QA=false
+OVERALL_COMPLETE=false
 
-────────────────────────────────────────
-RELEASE
-────────────────────────────────────────
-PR: (filled after open)
-Merge SHA: (filled after merge)
-Production aipify-platform: (filled after verify)
-Production aipify-platform-iz5z: (filled after verify)
-LIVE: PENDING until both Production aliases READY on merge SHA
+Remaining blockers:
+- Authenticated visual QA (owner)
+- Design Pack Stripe bind / purchase YES (Agent 1)
+- Integration activity feed Core source (when available)
+- Agent 3 editor coordination if shared editor UI changes required later
 
-────────────────────────────────────────
-BLOCKERS / NEXT
-────────────────────────────────────────
-Design Pack checkout / Stripe bind — needs separate owner YES (YES_DESIGN_PACK_STRIPE_BIND / YES_DESIGN_PACK_CHECKOUT_LIVE).
-Integration activity history persistence — not in this phase (honest unavailable).
-Platform queue (Customer Center / License / Dashboard / Page Studio) — subsequent owner assignment.
-VISUAL_QA_BLOCKED for authenticated APP session (SSO) — functional + i18n + tests shipped.
-
-END OF RESULT.
+STOP

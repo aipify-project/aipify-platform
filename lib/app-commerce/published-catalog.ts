@@ -23,6 +23,7 @@ function finiteAmount(value: unknown): number | null {
 function intervalOf(value: unknown): CommerceBillingInterval | null {
   if (value === "month" || value === "monthly") return "month";
   if (value === "year" || value === "yearly" || value === "annual") return "year";
+  if (value === "one_time" || value === "once" || value === "lifetime_purchase") return "one_time";
   return null;
 }
 

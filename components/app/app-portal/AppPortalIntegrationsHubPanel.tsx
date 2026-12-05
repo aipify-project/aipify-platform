@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
+  History,
   Layers,
   Link2,
   Plug,
@@ -30,14 +31,20 @@ import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 
+const HUB_TABS = ["overview", "mine", "all", "activity", "security"] as const;
+type HubTab = (typeof HUB_TABS)[number];
+
+function parseHubTab(raw: string | null): HubTab {
+  if (raw && (HUB_TABS as readonly string[]).includes(raw)) return raw as HubTab;
+  return "overview";
+}
+
 type AppPortalIntegrationsHubPanelProps = {
   labels: AppPortalIntegrationsLabels;
   /** Retained for call-site compatibility; FAQ block removed from hub (V8). */
   faqLabels?: Record<string, string>;
   answerLabels?: Record<string, string>;
 };
-
-type HubTab = "overview" | "mine" | "all" | "activity" | "security";
 
 function needsAttention(connection: AppPortalIntegrationsHub["connections"][number]): boolean {
   const canonical = resolveIntegrationCanonicalStatus(connectionToCanonicalInput(connection));
@@ -81,9 +88,21 @@ export function AppPortalIntegrationsHubPanel({
   const router = useRouter();
   const [hub, setHub] = useState<AppPortalIntegrationsHub | null>(null);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<HubTab>("overview");
+  const [tab, setTab] = useState<HubTab>(() => {
+    if (typeof window === "undefined") return "overview";
+    return parseHubTab(new URLSearchParams(window.location.search).get("tab"));
+  });
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string>("all");
+
+  const selectTab = useCallback((next: HubTab) => {
+    setTab(next);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (next === "overview") url.searchParams.delete("tab");
+    else url.searchParams.set("tab", next);
+    window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -102,6 +121,14 @@ export function AppPortalIntegrationsHubPanel({
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    const onPop = () => {
+      selectTab(parseHubTab(new URLSearchParams(window.location.search).get("tab")));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [selectTab]);
 
   const providers = useMemo(
     () => (hub ? filterCustomerIntegrationsCatalogProviders(hub.providers) : []),
@@ -147,12 +174,12 @@ export function AppPortalIntegrationsHubPanel({
     );
   }
 
-  const tabs: Array<{ id: HubTab; label: string }> = [
-    { id: "overview", label: labels.hub.tabOverview },
-    { id: "mine", label: labels.hub.tabMine },
-    { id: "all", label: labels.hub.tabAll },
-    { id: "activity", label: labels.hub.tabActivity },
-    { id: "security", label: labels.hub.tabSecurity },
+  const tabs: Array<{ id: HubTab; label: string; icon: typeof Plug }> = [
+    { id: "overview", label: labels.hub.tabOverview, icon: Plug },
+    { id: "mine", label: labels.hub.tabMine, icon: Link2 },
+    { id: "all", label: labels.hub.tabAll, icon: Layers },
+    { id: "activity", label: labels.hub.tabActivity, icon: History },
+    { id: "security", label: labels.hub.tabSecurity, icon: ShieldCheck },
   ];
 
   return (
@@ -178,19 +205,21 @@ export function AppPortalIntegrationsHubPanel({
         >
           {tabs.map((item) => {
             const selected = tab === item.id;
+            const Icon = item.icon;
             return (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setTab(item.id)}
-                className={`inline-flex min-h-9 items-center rounded-xl px-3 text-sm font-medium ${AppPremiumShell.focusRing} ${
+                onClick={() => selectTab(item.id)}
+                className={`inline-flex min-h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium ${AppPremiumShell.focusRing} ${
                   selected
                     ? "border-2 border-[#16A34A] bg-white text-[var(--app-text)]"
                     : "border border-[var(--app-border)] bg-white text-[var(--app-text)]"
                 }`}
               >
+                <Icon className="h-4 w-4 text-[#7950DF]" aria-hidden />
                 {item.label}
               </button>
             );
@@ -243,7 +272,7 @@ export function AppPortalIntegrationsHubPanel({
             <button
               type="button"
               className={`inline-flex min-h-10 items-center rounded-xl bg-[#7950DF] px-4 text-sm font-semibold text-white ${AppPremiumShell.focusRing}`}
-              onClick={() => setTab("mine")}
+              onClick={() => selectTab("mine")}
             >
               {labels.hub.tabMine}
             </button>
@@ -252,7 +281,7 @@ export function AppPortalIntegrationsHubPanel({
             href={`${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/settings?tab=tracking`}
             className={`inline-flex min-h-10 items-center rounded-xl border border-[var(--app-border)] px-4 text-sm font-medium text-[var(--app-text)] ${AppPremiumShell.focusRing}`}
           >
-            {labels.hub.manageCta}
+            {labels.hub.openCommerceTracking}
           </Link>
         </section>
       ) : null}
@@ -375,7 +404,26 @@ export function AppPortalIntegrationsHubPanel({
 
       {tab === "activity" ? (
         <section className="rounded-xl border border-[var(--app-border)] bg-[var(--app-card)] p-5 shadow-sm">
-          <p className="text-sm text-[var(--app-text-muted)]">{labels.hub.activityUnavailable}</p>
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--app-border)] text-xs text-[var(--app-text-muted)]">
+                  <th className="px-2 py-2 font-medium">{labels.hub.activityColTime}</th>
+                  <th className="px-2 py-2 font-medium">{labels.hub.activityColIntegration}</th>
+                  <th className="px-2 py-2 font-medium">{labels.hub.activityColEvent}</th>
+                  <th className="px-2 py-2 font-medium">{labels.hub.activityColStatus}</th>
+                  <th className="px-2 py-2 font-medium">{labels.hub.activityColDetails}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colSpan={5} className="px-2 py-4 text-[var(--app-text-muted)]">
+                    {labels.hub.activityUnavailable}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
       ) : null}
 

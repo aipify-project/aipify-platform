@@ -6548,7 +6548,13 @@
         "categoryAll": "Усі",
         "searchPlaceholder": "Пошук за назвою",
         "overviewNextAction": "Перегляньте підключення, що потребують уваги, і відкрийте Усі інтеграції, щоб додати підтримувані платформи.",
-        "merchantCommerceNote": "Відстеження оплат магазину для Sales Partner — у Sales Partner → Налаштування → Відстеження."
+        "merchantCommerceNote": "Відстеження оплат магазину для Sales Partner — у Sales Partner → Налаштування → Відстеження.",
+        "openCommerceTracking": "Відкрити відстеження Sales Partner",
+        "activityColTime": "Час",
+        "activityColIntegration": "Інтеграція",
+        "activityColEvent": "Подія",
+        "activityColStatus": "Статус",
+        "activityColDetails": "Деталі"
       },
       "providerNames": {
         "custom_api": "Користувацьке API",

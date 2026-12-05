@@ -271,6 +271,12 @@ export type AppPortalIntegrationsLabels = {
     viewIntegration: string;
     testConnection: string;
     activityUnavailable: string;
+    openCommerceTracking: string;
+    activityColTime: string;
+    activityColIntegration: string;
+    activityColEvent: string;
+    activityColStatus: string;
+    activityColDetails: string;
     securityBody: string;
     notAvailableYet: string;
     categoryAll: string;

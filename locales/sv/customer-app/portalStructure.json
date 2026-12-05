@@ -509,7 +509,13 @@
         "categoryAll": "Alla",
         "searchPlaceholder": "Sök efter namn",
         "overviewNextAction": "Granska anslutningar som behöver uppmärksamhet och öppna Alla integrationer för att lägga till stödda plattformar.",
-        "merchantCommerceNote": "Butiksbetalningsspårning för Sales Partner hanteras under Sales Partner → Inställningar → Spårning."
+        "merchantCommerceNote": "Butiksbetalningsspårning för Sales Partner hanteras under Sales Partner → Inställningar → Spårning.",
+        "openCommerceTracking": "Öppna Sales Partner-spårning",
+        "activityColTime": "Tid",
+        "activityColIntegration": "Integration",
+        "activityColEvent": "Händelse",
+        "activityColStatus": "Status",
+        "activityColDetails": "Detaljer"
       },
       "providerNames": {
         "custom_api": "Anpassat API",

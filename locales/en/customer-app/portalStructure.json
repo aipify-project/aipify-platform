@@ -6320,7 +6320,13 @@
         "categoryAll": "All",
         "searchPlaceholder": "Search by name",
         "overviewNextAction": "Review connections that need attention, then open All integrations to add supported platforms.",
-        "merchantCommerceNote": "Store payment tracking for Sales Partner is managed under Sales Partner → Settings → Tracking."
+        "merchantCommerceNote": "Store payment tracking for Sales Partner is managed under Sales Partner → Settings → Tracking.",
+        "openCommerceTracking": "Open Sales Partner tracking",
+        "activityColTime": "Time",
+        "activityColIntegration": "Integration",
+        "activityColEvent": "Event",
+        "activityColStatus": "Status",
+        "activityColDetails": "Details"
       },
       "providerNames": {
         "custom_api": "Custom API",

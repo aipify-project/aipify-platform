@@ -6548,7 +6548,13 @@
         "categoryAll": "Wszystkie",
         "searchPlaceholder": "Szukaj według nazwy",
         "overviewNextAction": "Sprawdź połączenia wymagające uwagi, a następnie otwórz Wszystkie integracje, aby dodać obsługiwane platformy.",
-        "merchantCommerceNote": "Śledzenie płatności sklepu dla Sales Partner jest w Sales Partner → Ustawienia → Śledzenie."
+        "merchantCommerceNote": "Śledzenie płatności sklepu dla Sales Partner jest w Sales Partner → Ustawienia → Śledzenie.",
+        "openCommerceTracking": "Otwórz śledzenie Sales Partner",
+        "activityColTime": "Czas",
+        "activityColIntegration": "Integracja",
+        "activityColEvent": "Zdarzenie",
+        "activityColStatus": "Status",
+        "activityColDetails": "Szczegóły"
       },
       "providerNames": {
         "custom_api": "Niestandardowe API",

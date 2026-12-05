@@ -40,6 +40,37 @@ test("every unambiguous published offer survives the commerce bridge", () => {
   assert.deepEqual(selectCatalogProducts(view, "mine").map((product) => product.id), ["website_kompis"]);
 });
 
+test("design pack stays purchase-gated even when a published Core offer exists", () => {
+  const catalog = buildAppCommerceCatalog({
+    coreCatalog: {
+      products: [{
+        product_key: "design_pack",
+        published: true,
+        prices: [{
+          amount: 499,
+          currency: "NOK",
+          interval: "one_time",
+          vat_label: "exclusive",
+          offer_id: "design-pack-offer",
+          variant_key: "default",
+          price_status: "published",
+        }],
+      }],
+    },
+  });
+  const view = buildCustomerCatalog({
+    access,
+    billing: toBillingCatalogPayload(catalog),
+    billingUnavailable: false,
+    designPackEntitledInstallIds: [],
+    commerceCheckoutEnabled: true,
+  });
+  const designPack = view.products.find((row) => row.id === "design_pack")!;
+  assert.equal(designPack.checkoutEnabled, false);
+  assert.equal(designPack.state, "not_licensed");
+  assert.ok(designPack.prices.some((price) => price.offerId === "design-pack-offer"));
+});
+
 test("approved presentation joins only explicit offer variants and never passes editorial amounts", () => {
   const product: CatalogProduct = {
     id: "sales_partner",

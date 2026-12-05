@@ -4,7 +4,7 @@
  * Never treat client-supplied amounts or price IDs as source of truth.
  */
 
-export type CommerceBillingInterval = "month" | "year";
+export type CommerceBillingInterval = "month" | "year" | "one_time";
 
 export type CommerceMarketCode = string; // ISO-like market id, e.g. NO, EU, PL
 

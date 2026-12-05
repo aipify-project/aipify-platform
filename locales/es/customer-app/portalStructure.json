@@ -6346,7 +6346,13 @@
         "categoryAll": "Todas",
         "searchPlaceholder": "Buscar por nombre",
         "overviewNextAction": "Revisa las conexiones que requieren atención y abre Todas las integraciones para añadir plataformas compatibles.",
-        "merchantCommerceNote": "El seguimiento de pagos de tienda para Sales Partner está en Sales Partner → Configuración → Seguimiento."
+        "merchantCommerceNote": "El seguimiento de pagos de tienda para Sales Partner está en Sales Partner → Configuración → Seguimiento.",
+        "openCommerceTracking": "Abrir seguimiento de Sales Partner",
+        "activityColTime": "Hora",
+        "activityColIntegration": "Integración",
+        "activityColEvent": "Evento",
+        "activityColStatus": "Estado",
+        "activityColDetails": "Detalles"
       },
       "providerNames": {
         "custom_api": "Custom API",
