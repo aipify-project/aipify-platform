@@ -1,0 +1,105 @@
+AIPIFY_EMAIL_STUDIO_FINAL_OPERATIONAL_COMPLETION — RESULT
+Agent 3 | Aipify Group AS | 2026-12-05
+PR: https://github.com/aipify-project/aipify-platform/pull/883
+HEAD: 328bee1f30258f45b175a8ed56818be19956fcef
+STOP after this RESULT.
+
+======================================================================
+#880 LIVE (both Production projects)
+======================================================================
+  MERGED 2026-12-05T18:32:49Z
+  mergeCommit: 4b019c0bc98cbd878ae9fc27802107e0122f6b47
+  Production LIVE evidence retained from prior activation (aipify-platform + aipify-platform-iz5z).
+  No rebuild / no re-verify required for this assignment.
+
+======================================================================
+B — EMAIL TEST (executed once)
+======================================================================
+  YES: EMAIL_STUDIO_TEST_SEND STAGING recipient=svein@bedriftsystem.no
+       template=partner_application_approved locale=no attempts=1
+  Runtime: Preview aipify-platform dpl_3NqKbjcrU53uUvgqFr6a3vBD1fzd
+           https://aipify-platform-gw6jyeths-unonight-platform-s-projects.vercel.app
+  Transport: shared Resend (RESEND_API_KEY in deployment runtime — not pulled/duplicated)
+  Provider acceptance: PASS
+    providerId: 01a247d5-ef57-792f-9fb0-b4901a98a21b
+    acceptedAtIso: 2026-12-05T20:12:12.543Z
+    subject: Partnersøknaden din er godkjent
+    idempotencyKey: c20418d1c13face99b49a04e15d89b11
+    attempt: 1 · massSend: false · reusedPriorAcceptance: false
+  Provider GET status: unavailable with send-only Resend key
+    (restricted_api_key — send acceptance remains authoritative)
+  Evidence: docs/platform/AIPIFY_EMAIL_STUDIO_FINAL_OPERATIONAL_COMPLETION_TEST_SEND_EVIDENCE-Agent3.text
+  Gates closed after attempt:
+    EMAIL_STUDIO_CONTROLLED_TEST_SEND_HTTP_ACTIVATED=false (Preview branch)
+    AIPIFY_EMAIL_STUDIO_TEST_SEND_PROVIDER_ID=01a247d5-ef57-792f-9fb0-b4901a98a21b
+    AIPIFY_EMAIL_STUDIO_TEST_SEND_CLOSED=1 (Preview branch)
+    Compile-time EMAIL_STUDIO_TEST_SEND_ACTIVATED=false
+    Mass staging/production send gates=false
+    SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED=false
+  No resend. No mass send. No DNS changes.
+
+======================================================================
+D — KOMPIS / Intelligence Core credential reuse
+======================================================================
+  Finding: Email Studio did not need a separate paid AI subscription.
+  Prior STOP was messaging that preferred AIPIFY_KOMPIS_AI_API_KEY; Preview already has
+  Encrypted OPENAI_API_KEY (shared Intelligence Core credential).
+
+  Fix shipped:
+    lib/email-studio/intelligence-credentials.ts
+    Preference: AIPIFY_OPENAI_API_KEY → OPENAI_API_KEY → optional AIPIFY_KOMPIS_AI_API_KEY alias
+    kompis-paid + kompis-paid-completion reuse selectModelProfile(email_draft)
+      → aipify-balanced / managed-balanced / gpt-4.1-mini leaf
+    No separate AI runtime · no duplicate provider configuration · no new paid subscription
+
+  Enforceable tenant limits (before paid execution):
+    Process-local Staging counters: daily_limit=50 · concurrency=1 · token caps 4000/4000
+    durableLedger=false today
+  Durable multi-instance counters — SEALED YES PACK (NOT APPLIED):
+    docs/platform/AIPIFY_EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1_YES_PACK-Agent3.text
+    SQL SHA256:
+      f0866258b4af7decf2cdc22b0c330d01ef367ccae7ed6d4a463acdb53f8f6f22
+      82b85c484a35fa20e08595855a084c6f3821cf6a67c665c7abf75af1c9c82c3c
+    Exact YES token:
+      YES EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1 STAGING
+      sha256_primary=f0866258b4af7decf2cdc22b0c330d01ef367ccae7ed6d4a463acdb53f8f6f22
+      sha256_rollback=82b85c484a35fa20e08595855a084c6f3821cf6a67c665c7abf75af1c9c82c3c
+  Paid six-action burn not re-executed in this assignment (credential path corrected;
+  original Staging paid YES scope unchanged; process-local limits enforceable now).
+
+======================================================================
+A — LOGO (authenticated Preview QA)
+======================================================================
+  Exact authenticated Preview URL (owner login via Vercel Authentication + APP session):
+    https://aipify-platform-gw6jyeths-unonight-platform-s-projects.vercel.app/app/sales-partner/settings?tab=communication
+  Deployment ID: dpl_3NqKbjcrU53uUvgqFr6a3vBD1fzd · commit 328bee1f3
+  Storage gate: SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED already LIVE on Staging Preview
+  Owner QA steps:
+    1) Open URL above → authenticate (Vercel + APP owner/admin)
+    2) Email Studio → Upload logo (PNG/JPEG/WebP)
+    3) Confirm live preview in editor
+    4) Save branding / draft
+    5) Reload page → logo still present
+    6) Replace with a second image → preview updates
+    7) Remove logo → path cleared; prior object retained (no hard-delete)
+  Functional browser upload in agent process remains owner-session bound (VISUAL_QA_BLOCKED for agent).
+
+======================================================================
+CUSTOMER IDENTITY + DESIGN / i18n
+======================================================================
+  Reuses customer_identity_profile_v1_20261205 via lib/email-studio/company-identity.ts
+  (no duplicate profile storage; coordinates with Agent 1 Core contract)
+  Panel hardcoded English fallbacks removed — uses localized studio.companyFallback /
+  studio.programFallback only
+  Locales en/no/sv/da/pl/uk (+ es) retain emailStudio keys from prior activation
+  Contract: npx tsx lib/email-studio/email-studio.contract.test.ts → PASS
+
+======================================================================
+HARD STOPS OBSERVED
+======================================================================
+  No mass send · No DNS writes · No unauthorized SQL apply · No secret duplication/exposure
+  No subagents · No unnecessary Production rebuilds for #880
+  Durable usage ledger SQL sealed only — awaiting separate owner YES
+
+END OF RESULT.
+STOP.

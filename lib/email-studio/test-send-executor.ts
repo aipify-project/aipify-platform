@@ -4,7 +4,7 @@
  * Mass Sales Partner send gates remain false.
  */
 
-import { createHash, randomUUID } from "node:crypto";
+import { createHash } from "node:crypto";
 import {
   AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT,
 } from "@/lib/communication/activation/resend-preflight";
@@ -57,12 +57,55 @@ export function buildEmailStudioTestSendOwnerToken(input?: {
   ].join(" ");
 }
 
+/** Stable Resend Idempotency-Key — prevents duplicate provider acceptance for the sealed YES. */
+export function buildEmailStudioTestSendIdempotencyKey(): string {
+  return createHash("sha256")
+    .update(
+      [
+        "email_studio_test_send_v1",
+        EMAIL_STUDIO_TEST_SEND_YES.environment,
+        EMAIL_STUDIO_TEST_SEND_YES.templateKey,
+        EMAIL_STUDIO_TEST_SEND_YES.locale,
+        EMAIL_STUDIO_TEST_SEND_YES.recipient,
+        EMAIL_STUDIO_TEST_SEND_YES.from,
+        EMAIL_STUDIO_TEST_SEND_YES.replyTo,
+        String(EMAIL_STUDIO_TEST_SEND_YES.attempts),
+      ].join("|"),
+    )
+    .digest("hex")
+    .slice(0, 32);
+}
+
+export function isEmailStudioTestSendGateClosed(): boolean {
+  const closed = process.env.AIPIFY_EMAIL_STUDIO_TEST_SEND_CLOSED?.trim();
+  return closed === "1" || closed === "true";
+}
+
+export function readPriorEmailStudioTestSendProviderId(): string | null {
+  const prior = process.env.AIPIFY_EMAIL_STUDIO_TEST_SEND_PROVIDER_ID?.trim();
+  return prior && prior.length > 0 ? prior : null;
+}
+
 export function isEmailStudioTestSendRuntimeArmed(recipient: string): boolean {
   const approved = normalizeRecipient(recipient);
   if (approved !== EMAIL_STUDIO_TEST_SEND_YES.recipient) return false;
+  if (isEmailStudioTestSendGateClosed()) return false;
   const token = process.env.AIPIFY_EMAIL_STUDIO_TEST_SEND_OWNER_TOKEN?.trim();
   if (!token) return false;
   return token === buildEmailStudioTestSendOwnerToken({ recipient: approved });
+}
+
+/**
+ * Staging HTTP one-shot arm — Preview runtime only under exact YES.
+ * Compile-time mass / test-send flags stay false.
+ */
+export function isEmailStudioControlledTestSendHttpActivated(): boolean {
+  if (process.env.EMAIL_STUDIO_CONTROLLED_TEST_SEND_HTTP_ACTIVATED !== "true") return false;
+  const core = (process.env.AIPIFY_CORE_ENV ?? "").toLowerCase();
+  if (core !== "staging") return false;
+  if (process.env.AIPIFY_STAGING_MERCHANT_GATES !== "1") return false;
+  if (isEmailStudioTestSendGateClosed()) return false;
+  return true;
 }
 
 function sanitizeError(raw: string, apiKey: string): string {
@@ -85,6 +128,7 @@ export type EmailStudioTestSendExecution =
       idempotencyKey: string;
       attempt: 1;
       massSend: false;
+      reusedPriorAcceptance: boolean;
     }
   | {
       ok: false;
@@ -96,8 +140,11 @@ export type EmailStudioTestSendExecution =
         | "render_failed"
         | "resend_api_key_missing"
         | "send_failed"
-        | "attempt_limit";
+        | "attempt_limit"
+        | "gate_closed"
+        | "prior_acceptance";
       error?: string;
+      providerId?: string;
     };
 
 let attemptsUsed = 0;
@@ -105,11 +152,32 @@ let attemptsUsed = 0;
 /**
  * Execute exactly one controlled Staging test-send for Email Studio.
  * Does not flip mass-transport compile-time gates.
+ * Does not resend when a prior provider acceptance id is recorded.
  */
 export async function executeEmailStudioControlledTestSend(input?: {
   branding?: SalesPartnerWhiteLabelBranding | null;
   companyName?: string;
 }): Promise<EmailStudioTestSendExecution> {
+  if (isEmailStudioTestSendGateClosed()) {
+    const prior = readPriorEmailStudioTestSendProviderId();
+    return {
+      ok: false,
+      reason: "gate_closed",
+      providerId: prior ?? undefined,
+      error: prior ? `prior_provider_id=${prior}` : undefined,
+    };
+  }
+
+  const prior = readPriorEmailStudioTestSendProviderId();
+  if (prior) {
+    return {
+      ok: false,
+      reason: "prior_acceptance",
+      providerId: prior,
+      error: "provider_acceptance_already_recorded",
+    };
+  }
+
   const recipient = EMAIL_STUDIO_TEST_SEND_YES.recipient;
   if (!isEmailStudioTestSendRuntimeArmed(recipient)) {
     return { ok: false, reason: "owner_token_mismatch" };
@@ -162,20 +230,7 @@ export async function executeEmailStudioControlledTestSend(input?: {
     return { ok: false, reason: "render_failed", error: rendered.reason };
   }
 
-  const idempotencyKey = createHash("sha256")
-    .update(
-      [
-        "email_studio_test_send",
-        EMAIL_STUDIO_TEST_SEND_YES.templateKey,
-        EMAIL_STUDIO_TEST_SEND_YES.locale,
-        recipient,
-        String(EMAIL_STUDIO_TEST_SEND_YES.attempts),
-        randomUUID(),
-      ].join("|"),
-    )
-    .digest("hex")
-    .slice(0, 32);
-
+  const idempotencyKey = buildEmailStudioTestSendIdempotencyKey();
   attemptsUsed += 1;
 
   try {
@@ -216,6 +271,7 @@ export async function executeEmailStudioControlledTestSend(input?: {
       idempotencyKey,
       attempt: 1,
       massSend: false,
+      reusedPriorAcceptance: false,
     };
   } catch (error) {
     return {
