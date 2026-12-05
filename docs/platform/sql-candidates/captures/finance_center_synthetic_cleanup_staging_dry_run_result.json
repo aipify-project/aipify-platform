@@ -1,0 +1,22 @@
+{
+  "status": "STAGING_DRY_RUN_SKIP",
+  "target": "auedugihkduoaikfusqe",
+  "artifact_commit": "82f426d37d6bc5f32c65978301aab1c7540988b5",
+  "dry_run_sha256": "92bf26a2e66ddc8680516a85fd72524b3574b731cc56646b60716e03bef8c19a",
+  "rollback_sha256": "d2d80ca04e1d59d07bf87739422dba46c64ede463c347860e7f468710fcec7e1",
+  "reason": "Phase265 operative tables absent on Staging — zero matching seed settlements/alerts; no fixtures inserted; dry-run/rollback not executed",
+  "read_only_evidence": {
+    "project": "auedugihkduoaikfusqe",
+    "invoices": null,
+    "checked_at": "2026-12-05T05:34:43.116365+00:00",
+    "payment_events": "payment_events",
+    "payment_operations_alerts": null,
+    "payment_operations_settlements": null,
+    "payment_operations_alerts_archive": null,
+    "payment_operations_settlements_archive": null
+  },
+  "matching_settlements": 0,
+  "matching_alerts": 0,
+  "sql_applied": false,
+  "production_sql_apply": false
+}
