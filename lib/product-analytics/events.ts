@@ -20,6 +20,11 @@ export const AIPIFY_CUSTOM_EVENTS = [
   "partner_application_submit",
   "academy_started",
   "academy_exam_completed",
+  /** Platform / APP Kompis — metadata only; never send message content or PII. */
+  "kompis_session_start",
+  "kompis_navigation_action",
+  "kompis_faq_view",
+  "knowledge_article_view",
 ] as const;
 
 export const PRODUCT_ANALYTICS_EVENTS = [

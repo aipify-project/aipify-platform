@@ -3477,6 +3477,26 @@
         "paidSubscription": "Paid subscription (proxy)",
         "trial": "Trial customers"
       }
+    },
+    "global": {
+      "title": "Analityka globalna",
+      "subtitle": "Wspólny kontrakt analityczny Core dla Platformy, Finansów, tożsamości, GA4 i Kompis. Brakujące źródła pozostają niedostępne — zweryfikowane zero pokazuje 0.",
+      "reuseTitle": "Kontrakty ponownego użycia między agentami",
+      "financeContract": "Metryki finansowe",
+      "identityContract": "Profil tożsamości klienta",
+      "ga4Canonical": "Kanoniczny pomiar GA4",
+      "ga4Configured": "Identyfikator pomiaru jest skonfigurowany w tym środowisku",
+      "ga4NotConfigured": "Identyfikator pomiaru nie jest skonfigurowany w tym środowisku",
+      "kompisTitle": "Zaangażowanie Kompis i wiedzy",
+      "kompisBody": "Agregaty użycia Kompis nie są jeszcze udostępniane przez Core. Taksonomia zdarzeń jest zarejestrowana do analityki za zgodą. Zaangażowanie w artykuły pozostaje w Knowledge Evolution Center.",
+      "knowledgeLink": "Otwórz Knowledge Evolution Center",
+      "sessions": "Sesje Kompis",
+      "navigationActions": "Akcje nawigacji",
+      "faqViews": "Wyświetlenia FAQ",
+      "knowledgeViews": "Wyświetlenia artykułów wiedzy",
+      "verifiedZero": "0",
+      "unavailable": "Niedostępne",
+      "sourcesTitle": "Zarejestrowane źródła analityki"
     }
   },
   "customerJourneyAnalytics": {

@@ -1,4 +1,8 @@
 import type { Translator } from "@/lib/i18n/translate";
+import {
+  buildGlobalAnalyticsLabels,
+  type GlobalAnalyticsLabels,
+} from "@/lib/global-analytics/labels";
 
 export type PlatformAnalyticsOverviewLabels = {
   title: string;
@@ -30,6 +34,7 @@ export type PlatformAnalyticsOverviewLabels = {
   productsEmpty: string;
   salesPartnersTitle: string;
   journeyTitle: string;
+  global: GlobalAnalyticsLabels;
   cards: {
     customersTotal: string;
     customerRegistrationsPeriod: string;
@@ -103,6 +108,7 @@ export function buildPlatformAnalyticsOverviewLabels(t: Translator): PlatformAna
     productsEmpty: t(`${p}.productsEmpty`),
     salesPartnersTitle: t(`${p}.salesPartnersTitle`),
     journeyTitle: t(`${p}.journeyTitle`),
+    global: buildGlobalAnalyticsLabels(t),
     cards: {
       customersTotal: t(`${p}.cards.customersTotal`),
       customerRegistrationsPeriod: t(`${p}.cards.customerRegistrationsPeriod`),

@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
+import { trackKompisNavigationAction } from "@/lib/product-analytics/track";
 
 type KompisActionCardProps = {
   action: KompisResolvedNavigationAction;
   openLabel: string;
+  surface?: string;
 };
 
-export function KompisActionCard({ action, openLabel }: KompisActionCardProps) {
+export function KompisActionCard({ action, openLabel, surface = "platform" }: KompisActionCardProps) {
   const iconEntry = AIPIFY_ICONS[action.iconId];
   const Icon = iconEntry?.component;
   const Chevron = AIPIFY_ICONS["action.next"]?.component;
@@ -17,6 +19,9 @@ export function KompisActionCard({ action, openLabel }: KompisActionCardProps) {
   return (
     <Link
       href={action.href}
+      onClick={() => {
+        trackKompisNavigationAction(action.actionKey, surface);
+      }}
       className="group flex min-h-11 w-full items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left shadow-sm outline-offset-2 transition hover:border-violet-300 hover:bg-violet-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-600"
       aria-label={`${openLabel}: ${action.label}`}
     >

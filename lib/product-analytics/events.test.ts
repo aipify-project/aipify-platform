@@ -50,6 +50,10 @@ async function main() {
       "partner_application_submit",
       "academy_started",
       "academy_exam_completed",
+      "kompis_session_start",
+      "kompis_navigation_action",
+      "kompis_faq_view",
+      "knowledge_article_view",
     ]) {
       assert.ok((PRODUCT_ANALYTICS_EVENTS as readonly string[]).includes(name), name);
     }

@@ -3474,6 +3474,26 @@
         "paidSubscription": "Paid subscription (proxy)",
         "trial": "Trial customers"
       }
+    },
+    "global": {
+      "title": "Global Analytics",
+      "subtitle": "Shared Core analytics contract for Platform, Finance, identity, GA4, and Kompis. Missing sources stay unavailable — verified zero shows 0.",
+      "reuseTitle": "Cross-agent reuse contracts",
+      "financeContract": "Finance metrics",
+      "identityContract": "Customer identity profile",
+      "ga4Canonical": "Canonical GA4 measurement",
+      "ga4Configured": "Measurement ID configured in this environment",
+      "ga4NotConfigured": "Measurement ID not configured in this environment",
+      "kompisTitle": "Kompis and knowledge engagement",
+      "kompisBody": "Kompis usage aggregates are not yet exposed by Core. Event taxonomy is registered for consented analytics. Knowledge article engagement remains in Knowledge Evolution Center.",
+      "knowledgeLink": "Open Knowledge Evolution Center",
+      "sessions": "Kompis sessions",
+      "navigationActions": "Navigation actions",
+      "faqViews": "FAQ views",
+      "knowledgeViews": "Knowledge article views",
+      "verifiedZero": "0",
+      "unavailable": "Not available",
+      "sourcesTitle": "Registered analytics sources"
     }
   },
   "customerJourneyAnalytics": {

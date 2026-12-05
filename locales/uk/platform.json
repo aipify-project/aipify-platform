@@ -3477,6 +3477,26 @@
         "paidSubscription": "Paid subscription (proxy)",
         "trial": "Trial customers"
       }
+    },
+    "global": {
+      "title": "Глобальна аналітика",
+      "subtitle": "Спільний аналітичний контракт Core для Платформи, Фінансів, ідентичності, GA4 і Kompis. Відсутні джерела лишаються недоступними — перевірений нуль показує 0.",
+      "reuseTitle": "Контракти повторного використання між агентами",
+      "financeContract": "Фінансові метрики",
+      "identityContract": "Профіль ідентичності клієнта",
+      "ga4Canonical": "Канонічне вимірювання GA4",
+      "ga4Configured": "Ідентифікатор вимірювання налаштовано в цьому середовищі",
+      "ga4NotConfigured": "Ідентифікатор вимірювання не налаштовано в цьому середовищі",
+      "kompisTitle": "Залученість Kompis і знань",
+      "kompisBody": "Агрегати використання Kompis ще не надаються Core. Таксономію подій зареєстровано для аналітики за згодою. Залученість до статей лишається в Knowledge Evolution Center.",
+      "knowledgeLink": "Відкрити Knowledge Evolution Center",
+      "sessions": "Сеанси Kompis",
+      "navigationActions": "Дії навігації",
+      "faqViews": "Перегляди FAQ",
+      "knowledgeViews": "Перегляди статей знань",
+      "verifiedZero": "0",
+      "unavailable": "Недоступно",
+      "sourcesTitle": "Зареєстровані джерела аналітики"
     }
   },
   "customerJourneyAnalytics": {
