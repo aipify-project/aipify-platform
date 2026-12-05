@@ -214,6 +214,11 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
             <p className="mt-1 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
               {labels.cicIntro}
             </p>
+            {category === "payments" ? (
+              <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.cicPaymentsAdvancedHint}
+              </p>
+            ) : null}
           </div>
         </div>
         <span
@@ -286,6 +291,8 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
               row.id === "api_webhooks" ||
               row.id === "universal_tracking";
             const wizardReady = isCicPhaseBWizardProvider(row.id);
+            const dormant = row.launchVisibility === "advanced_dormant";
+            const canOpenWizard = wizardReady && !dormant;
             return (
               <MerchantIntegrationCard
                 key={row.id}
@@ -299,9 +306,9 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
                   isSetup ? labels.cicCtaSetup : labels.cicCtaConnect
                 }
                 ctaKind={isSetup ? "setup" : "connect"}
-                ctaDisabled={!wizardReady}
+                ctaDisabled={!canOpenWizard}
                 onCtaClick={
-                  wizardReady
+                  canOpenWizard
                     ? () => {
                         setWizardProvider(row.id);
                         setImportProvider(row.id);
@@ -309,9 +316,11 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
                     : undefined
                 }
                 disabledReason={
-                  wizardReady
-                    ? labels.cicWizardOpenHint
-                    : labels.cicConnectUnavailable
+                  dormant
+                    ? labels.cicPaymentsAdvancedHint
+                    : canOpenWizard
+                      ? labels.cicWizardOpenHint
+                      : labels.cicConnectUnavailable
                 }
               />
             );

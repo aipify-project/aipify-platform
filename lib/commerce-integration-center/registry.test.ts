@@ -55,8 +55,23 @@ assert.equal(filterCicProviders({ category: "stores" }).length, 6);
 assert.equal(filterCicProviders({ category: "payments" }).length, 6);
 assert.equal(filterCicProviders({ category: "websites" }).length, 2);
 assert.equal(filterCicProviders({ category: "developer" }).length, 1);
+assert.equal(filterCicProviders({ category: "all" }).length, 9);
+assert.equal(
+  filterCicProviders({ category: "all", includeAdvancedDormant: true }).length,
+  15,
+);
 assert.equal(filterCicProviders({ query: "shop" }).some((p) => p.id === "shopify"), true);
-assert.equal(filterCicProviders({ query: "vipps" })[0]?.id, "vipps_mobilepay");
+assert.equal(
+  filterCicProviders({ query: "vipps", includeAdvancedDormant: true })[0]?.id,
+  "vipps_mobilepay",
+);
+assert.ok(
+  listCicProviders().every((p) =>
+    p.launchPriority === "payment_dormant"
+      ? p.launchVisibility === "advanced_dormant"
+      : p.launchVisibility === "default",
+  ),
+);
 
 assert.equal(cicPhaseADisplayStatus("available"), "not_connected");
 assert.equal(cicStatusToAipifyKind("connected"), "completed");

@@ -38,6 +38,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "primary_storefront",
     brand: {
       status: "TEMPORARY_FALLBACK",
       src: "/branding/commerce-integrations/shopify-mark.svg",
@@ -63,6 +65,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "primary_storefront",
     brand: {
       status: "TEMPORARY_FALLBACK",
       src: "/branding/commerce-integrations/woocommerce-mark.svg",
@@ -88,6 +92,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "established_storefront",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -110,6 +116,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "established_storefront",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -134,6 +142,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "established_storefront",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -159,6 +169,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "established_storefront",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -180,7 +192,9 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       declared: PAYMENT_CAPS,
       verified: [],
     },
-    phaseAStatus: "available",
+    phaseAStatus: "unavailable",
+    launchVisibility: "advanced_dormant",
+    launchPriority: "payment_dormant",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -206,7 +220,9 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       declared: PAYMENT_CAPS,
       verified: [],
     },
-    phaseAStatus: "available",
+    phaseAStatus: "unavailable",
+    launchVisibility: "advanced_dormant",
+    launchPriority: "payment_dormant",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -231,7 +247,9 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       declared: ["payments", "refunds", "webhooks", "subscriptions"],
       verified: [],
     },
-    phaseAStatus: "available",
+    phaseAStatus: "unavailable",
+    launchVisibility: "advanced_dormant",
+    launchPriority: "payment_dormant",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -256,7 +274,9 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       declared: ["payments", "refunds", "orders", "webhooks"],
       verified: [],
     },
-    phaseAStatus: "available",
+    phaseAStatus: "unavailable",
+    launchVisibility: "advanced_dormant",
+    launchPriority: "payment_dormant",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -280,7 +300,9 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       declared: ["products", "orders", "payments", "refunds", "webhooks"],
       verified: [],
     },
-    phaseAStatus: "available",
+    phaseAStatus: "unavailable",
+    launchVisibility: "advanced_dormant",
+    launchPriority: "payment_dormant",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -302,7 +324,9 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       declared: PAYMENT_CAPS,
       verified: [],
     },
-    phaseAStatus: "available",
+    phaseAStatus: "unavailable",
+    launchVisibility: "advanced_dormant",
+    launchPriority: "payment_dormant",
     brand: {
       status: "CATEGORY_ICON",
       src: null,
@@ -328,6 +352,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "referral_attribution",
     brand: {
       status: "OFFICIAL_INSTALLED",
       src: "/branding/commerce-integrations/wordpress-mark.png",
@@ -353,6 +379,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "referral_attribution",
     brand: {
       status: "AIPIFY_ICON",
       src: null,
@@ -378,6 +406,8 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
       verified: [],
     },
     phaseAStatus: "available",
+    launchVisibility: "default",
+    launchPriority: "referral_attribution",
     brand: {
       status: "AIPIFY_ICON",
       src: "/branding/commerce-integrations/other-store-mark.svg",
@@ -426,9 +456,16 @@ export function filterCicProviders(opts: {
   category?: CicCategoryId;
   query?: string;
   status?: CicProviderDefinition["phaseAStatus"];
+  /** When false (default), hide advanced_dormant payment providers from primary UI. */
+  includeAdvancedDormant?: boolean;
 }): CicProviderDefinition[] {
   const q = opts.query?.trim().toLowerCase() ?? "";
+  const includeDormant =
+    opts.includeAdvancedDormant === true || opts.category === "payments";
   return CIC_PROVIDER_REGISTRY.filter((p) => {
+    if (!includeDormant && p.launchVisibility === "advanced_dormant") {
+      return false;
+    }
     if (opts.category && opts.category !== "all" && p.category !== opts.category) {
       return false;
     }
