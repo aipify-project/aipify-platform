@@ -114,7 +114,7 @@ OWNER RE-QA PATH (after CODE_LIVE + Staging/Production ensure YES)
 ================================================================================
 FILES / RELEASE
 ================================================================================
-Commit: 14efea06127b2da93c69174a9ba18816beb57b0f
+Commit (SQL + code): 538a276c0fe56ba5e6437e1fad425357b047b8e8
 PR: (created on push)
 Prior LIVE identity PR #877 297019626… remains baseline; this branch corrects QA FAIL.
 Production aliases after merge/deploy: record in follow-up stamp when LIVE.

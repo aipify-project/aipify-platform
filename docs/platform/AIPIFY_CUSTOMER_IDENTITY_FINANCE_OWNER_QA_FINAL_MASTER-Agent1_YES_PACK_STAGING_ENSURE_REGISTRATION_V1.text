@@ -38,14 +38,14 @@ IMMUTABLE ARTIFACTS
 | 2 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql | b6be760ed0fcf0c8b53bc84a0d0a1ac924649def76f7d48eda604bfee5181f0d |
 | 3 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql | 1e7fc87dc64667e3dee59f74442bff0a429aed21bd2b74e610adc977912b5f98 |
 
-Immutable SQL + pack commit: 14efea06127b2da93c69174a9ba18816beb57b0f
+Immutable SQL artifact commit: 538a276c0fe56ba5e6437e1fad425357b047b8e8
 Branch: agent1/customer-identity-finance-owner-qa-final-20261205
 
 Direct links:
-  https://github.com/aipify-project/aipify-platform/blob/14efea06127b2da93c69174a9ba18816beb57b0f/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/14efea06127b2da93c69174a9ba18816beb57b0f/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/14efea06127b2da93c69174a9ba18816beb57b0f/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql
-  https://github.com/aipify-project/aipify-platform/blob/14efea06127b2da93c69174a9ba18816beb57b0f/docs/platform/AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER-Agent1_YES_PACK_STAGING_ENSURE_REGISTRATION_V1.text
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER-Agent1_YES_PACK_STAGING_ENSURE_REGISTRATION_V1.text
 
 ================================================================================
 EXPECTED EFFECTS (Staging apply)
