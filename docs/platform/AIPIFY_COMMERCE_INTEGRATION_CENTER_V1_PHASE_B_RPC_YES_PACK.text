@@ -37,16 +37,18 @@ ROLLBACK:
   path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
   sha256: 9790e5e76c3084400f1b3c11252ab9a7c270676931852a5f121cb81d13d1b394
 
-APPLIED_RESULT (schema lane already done):
+APPLIED_RESULT (schema lane already done + PR merged):
   path: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
-  sha256: 2a818ea414fd54193f588da7fbdb2384fa1717944a1ea9feb856a80284eb09bd
+  sha256: 0a23af4137bebf9f2442873dacff499def67dc21689900c3a0153b310b5b168f
+  merge_sha: 0c3d8b75b925fc1ef60f37ebcf0799dffa348576
 
-COMMIT_SHA: 3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
+RPC/ROLLBACK artifact commit (stable SHA256 for apply matching):
+  3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
 
 Direct links:
   https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
   https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
-  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RPC_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/80daa68a9/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/80daa68a9/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RPC_YES_PACK.text
 
 END.
