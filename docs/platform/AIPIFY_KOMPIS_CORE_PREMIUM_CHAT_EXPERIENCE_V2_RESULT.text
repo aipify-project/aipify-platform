@@ -2,66 +2,64 @@ AIPIFY_KOMPIS_CORE_PREMIUM_CHAT_EXPERIENCE_V2_RESULT
 Date: 2026-12-05
 Agent: 5
 Feature owner: PLATFORM ADMIN
-Status: CODE IN PROGRESS — COMPLETE=false until LIVE + owner QA evidence
+Status: MERGED — COMPLETE=false until owner Platform QA + AUTHENTICATED_ACTOR_E2E
 
 ════════════════════════════════════════════════════════════════════════
 SCOPE
 ════════════════════════════════════════════════════════════════════════
 Platform Admin authenticated Kompis only (workspace platform|support).
-APP customer Kompis, public Aipify Kompis, Website Kompis, Kompis Bedrift,
-Growth Partners, merchant Sales Partner, Desktop Companion: UNCHANGED by design.
-Shared shell kept default unless experience=platform_premium (Platform layout only).
+APP customer / public / Website Kompis / Bedrift / Growth / Sales Partner /
+Desktop Companion: unchanged (default shell; no shared corpus edits).
 
-Prior CSV Owner QA corrections preserved on main (#849/#854). This branch starts
-from origin/main tip after those merges. Global Analytics: NOT_STARTED.
+Prior CSV Owner QA (#849/#854) preserved. Global Analytics: NOT_STARTED.
 
 ════════════════════════════════════════════════════════════════════════
-ROOT CAUSES (owner screenshots)
+ROOT CAUSES
 ════════════════════════════════════════════════════════════════════════
-1) Platform ask uses searchPlatformKnowledge → companionPlatformKnowledge corpus.
-   APP FAQ/copy still says "Aipify Companion" / "Intelligence-seksjonen".
-   Provenance: locales/*/customer-app/companionPlatformKnowledge.json (shared APP).
-   Correction: Platform-only guidance + terminology adapter — shared corpora NOT edited.
-
-2) UI locale (e.g. no) used for search while message was Swedish → wrong-language answer.
-   Correction: Platform-only resolvePlatformAdminAnswerLocale (message language preference).
-
-3) Visual chat lacked avatar/actions — PlatformKompisAssistantShell default bubbles.
-   Correction: experience=platform_premium on app/platform/layout.tsx only.
-
-4) "Noe uventet skjedde" — generic labels.errorTitle on ask failure/timeout; drafts not retrieved.
-   Install/team intents now answered via Platform route guidance before Core search.
+1) Platform ask reused APP companionPlatformKnowledge → obsolete
+   "Aipify Companion" / "Intelligence-seksjonen". Shared locales NOT edited;
+   Platform-only guidance + terminology adapter.
+2) UI locale drove search while message was Swedish → wrong-language answer.
+   Platform-only message-language preference.
+3) Shell lacked avatar/actions — premium experience only on /platform layout.
+4) Generic error for install ask — Platform install/team intents answered via
+   authorized Platform routes before Core search. Draft FAQ not retrieved.
 
 ════════════════════════════════════════════════════════════════════════
-FILES
+SHIP
 ════════════════════════════════════════════════════════════════════════
-- lib/platform-kompis/platform-admin-answer-policy.ts (+ test)
-- lib/platform-kompis/ask.ts (Platform workspace branch only)
-- lib/platform-kompis/labels.ts
-- components/platform/platform-kompis/PlatformKompisAnswerActions.tsx
-- components/platform/platform-kompis/PlatformKompisAssistantShell.tsx
-- components/platform/platform-kompis/PlatformKompisAssistantMount.tsx
-- app/platform/layout.tsx (experience=platform_premium)
-- app/api/platform-kompis/answer-feedback/route.ts
-- locales/{en,no,sv,da,pl,uk}/platform.json
-- docs/platform/AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_YES_PACK_V1.text
-- docs/platform/AIPIFY_KOMPIS_CORE_PREMIUM_CHAT_EXPERIENCE_V2_RESULT.text
+PR: https://github.com/aipify-project/aipify-platform/pull/857
+Merge: 1fb6751c68a27442507302773f8c7f786d2ce67f
+Preview deploys: aipify-platform + aipify-platform-iz5z PASS before merge
+Production LIVE: verify both aliases after deploy completes
 
 ════════════════════════════════════════════════════════════════════════
-FEEDBACK
+FEEDBACK / SQL
 ════════════════════════════════════════════════════════════════════════
-Thumbs/copy UI: Platform premium only.
-Persistence: DISABLED until YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1 (honest UI).
-companion_answer_feedback / website feedback: not used (wrong ACL/scope).
+Copy works. Thumbs UI honest persistence=disabled until
+YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1 (docs/platform/AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_YES_PACK_V1.text).
+No fake recorded writes. No companion/website feedback reuse.
+
+════════════════════════════════════════════════════════════════════════
+OWNER CLICK PATH
+════════════════════════════════════════════════════════════════════════
+1) Sign in Platform Admin → any /platform page → open Kompis/Buddy header control
+2) Ask: "Hur hanterar jag teamroller?" → expect Swedish Platform role-access guidance
+3) Ask: "Hvordan installerer jeg Aipify?" → expect Platform installations guidance
+4) Confirm avatar on assistant replies; thumbs/copy; feedback shows unavailable until YES
+5) Confirm APP customer Kompis still default (no premium experience)
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-CODE_LIVE: false
-PLATFORM_OPERATIONAL: pending
-APP_CUSTOMER_KOMPIS_UNCHANGED: true (default experience; app/partners layouts untouched)
+CODE_LIVE: pending_production_aliases
+PLATFORM_OPERATIONAL: pending_owner_qa
+APP_CUSTOMER_KOMPIS_UNCHANGED: true
 CUSTOMER_RUNTIME_UNCHANGED: true
 AUTHENTICATED_ACTOR_E2E: OUTSTANDING
 OWNER_QA: OUTSTANDING
+VISUAL_QA: BLOCKED (no owner session in agent)
 OVERALL_COMPLETE: false
-VISUAL_QA: BLOCKED until LIVE + owner session
+
+Tests: platform-admin-answer-policy 4 PASS; platform-kompis 11 PASS
+CSV corrections COMPLETE: false (Staging projection YES still separate)
