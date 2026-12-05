@@ -11,6 +11,7 @@ export * from "./ui-labels";
 export * from "./privacy-gate";
 export * from "./feedback-learning";
 export * from "./targeting-register";
+export * from "./display-labels";
 export * from "./analytics-events";
 export * from "./signed-playback";
 export * from "./install-guidance";

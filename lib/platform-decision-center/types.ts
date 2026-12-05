@@ -69,6 +69,10 @@ export type PlatformDecisionCenterLabels = {
   title: string;
   subtitle: string;
   loading: string;
+  errorUnauthorized: string;
+  errorTimeout: string;
+  errorFailed: string;
+  retry: string;
   back: string;
   principle: string;
   executiveSummary: string;

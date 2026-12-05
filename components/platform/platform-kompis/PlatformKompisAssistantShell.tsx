@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { AipifyCompanionLauncherIcon } from "@/components/branding/AipifyCompanionLauncherIcon";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { AipifyOverlayClasses } from "@/lib/design/overlay-layer";
 import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisPageContext } from "@/lib/platform-kompis/page-context";
@@ -16,6 +18,17 @@ import {
   type PlatformKompisChatVideoRecommendation,
 } from "@/lib/platform-kompis/chat-session";
 import { KompisKnowledgeVideoReadList } from "@/components/platform/platform-kompis-knowledge-video/KompisKnowledgeVideoReadList";
+
+function resolveKompisPageLabel(
+  pageId: string,
+  labels: PlatformKompisAssistantLabels,
+): string {
+  if (pageId === "knowledgeCenter") return labels.pageTitleKnowledgeCenter;
+  return pageId
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
 
 function formatVideoDuration(
   seconds: number | null,
@@ -230,6 +243,163 @@ export function PlatformKompisAssistantShell({
     }
   }, [input, sending, pathname, workspace, locale, labels]);
 
+  const pageLabel = resolveKompisPageLabel(pageContext.pageId, labels);
+  const panel =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <>
+            <button
+              type="button"
+              className={AipifyOverlayClasses.backdrop}
+              aria-label={labels.close}
+              onClick={() => setOpen(false)}
+            />
+            <div
+              className={`${AipifyOverlayClasses.companionPanel} ${
+                expanded ? "w-full max-w-3xl" : "w-full max-w-md"
+              }`}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+            >
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
+                <div className="min-w-0">
+                  <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
+                    {labels.title}
+                  </h2>
+                  <p className="truncate text-xs text-slate-500">
+                    {labels.pageContext}: {pageLabel}
+                  </p>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+                    onClick={() => setExpanded((value) => !value)}
+                    aria-label={expanded ? labels.collapse : labels.expand}
+                  >
+                    {expanded ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+                    onClick={() => setOpen(false)}
+                    aria-label={labels.close}
+                  >
+                    <XIcon className="size-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+                {messages.length === 0 ? (
+                  <p className="text-sm text-slate-600">{labels.emptyHint}</p>
+                ) : null}
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`rounded-2xl px-3 py-2 text-sm ${
+                      message.role === "user"
+                        ? "ml-8 bg-violet-700 text-white"
+                        : "mr-8 border border-slate-200 bg-slate-50 text-slate-800"
+                    }`}
+                  >
+                    <p className="whitespace-pre-wrap">{message.content}</p>
+                    {message.sources && message.sources.length > 0 ? (
+                      <p className="mt-2 text-xs opacity-80">
+                        {labels.sources}: {message.sources.map((source) => source.label).join(", ")}
+                      </p>
+                    ) : null}
+                    {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
+                      <div className="mt-3 space-y-2">
+                        <p className="text-xs font-medium opacity-90">{labels.relatedVideos}</p>
+                        {message.videoRecommendations.map((video) => (
+                          <KompisRecommendedVideoRow
+                            key={video.videoId}
+                            video={video}
+                            workspace={workspace}
+                            locale={locale}
+                            openLabel={labels.openVideo}
+                            durationUnavailable={labels.durationUnavailable}
+                          />
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ))}
+                {sending ? (
+                  <div className="flex items-center gap-2 text-sm text-slate-500">
+                    <AipifyLoader />
+                    <span className="sr-only">{labels.loading}</span>
+                  </div>
+                ) : null}
+                {error ? <p className="text-sm text-red-600">{error}</p> : null}
+                {workspace !== "merchant_sales_partner" && workspace !== "public" ? (
+                  <div className="mt-4 border-t border-slate-100 pt-4">
+                    <KompisKnowledgeVideoReadList
+                      workspace={workspace}
+                      locale={locale}
+                      labels={{
+                        title: labels.relatedVideos,
+                        empty: labels.videosEmpty,
+                        open: labels.openVideo,
+                        duration: labels.duration,
+                        durationUnavailable: labels.durationUnavailable,
+                        unavailable: labels.videosUnavailable,
+                        retry: labels.retry,
+                      }}
+                    />
+                  </div>
+                ) : null}
+              </div>
+
+              <form
+                className="sticky bottom-0 shrink-0 border-t border-slate-200 bg-white p-3"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void send();
+                }}
+              >
+                <label className="sr-only" htmlFor={`${titleId}-input`}>
+                  {labels.placeholder}
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    id={`${titleId}-input`}
+                    value={input}
+                    onChange={(event) => setInput(event.target.value)}
+                    placeholder={labels.placeholder}
+                    className="min-h-11 flex-1 rounded-xl border border-slate-200 px-3 text-sm"
+                    disabled={sending}
+                  />
+                  <button
+                    type="submit"
+                    disabled={sending || !input.trim()}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-medium text-white disabled:opacity-50"
+                  >
+                    <MessageCircle className="size-4" />
+                    {labels.send}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  className="mt-2 text-xs font-medium text-violet-700"
+                  onClick={() => {
+                    abortRef.current?.abort();
+                    setMessages([]);
+                    setError(null);
+                    clearPlatformKompisChatSession(workspace);
+                  }}
+                >
+                  {labels.newConversation}
+                </button>
+              </form>
+            </div>
+          </>,
+          document.body,
+        )
+      : null;
+
   return (
     <>
       <button
@@ -248,150 +418,7 @@ export function PlatformKompisAssistantShell({
         <AipifyCompanionLauncherIcon size={compact ? 22 : 22} withRing={false} title="" ariaLabel="" />
         {compact ? null : <span>{open ? labels.close : labels.open}</span>}
       </button>
-
-      {open ? (
-        <div
-          className={`fixed inset-y-0 right-0 z-40 flex flex-col border-l border-slate-200 bg-white shadow-xl ${
-            expanded ? "w-full max-w-3xl" : "w-full max-w-md"
-          }`}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={titleId}
-        >
-          <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
-            <div className="min-w-0">
-              <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
-                {labels.title}
-              </h2>
-              <p className="truncate text-xs text-slate-500">
-                {labels.pageContext}: {pageContext.pageId}
-              </p>
-            </div>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
-                onClick={() => setExpanded((value) => !value)}
-                aria-label={expanded ? labels.collapse : labels.expand}
-              >
-                {expanded ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
-              </button>
-              <button
-                type="button"
-                className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
-                onClick={() => setOpen(false)}
-                aria-label={labels.close}
-              >
-                <XIcon className="size-4" />
-              </button>
-            </div>
-          </div>
-
-          <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
-            {messages.length === 0 ? (
-              <p className="text-sm text-slate-600">{labels.emptyHint}</p>
-            ) : null}
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={`rounded-2xl px-3 py-2 text-sm ${
-                  message.role === "user"
-                    ? "ml-8 bg-violet-700 text-white"
-                    : "mr-8 border border-slate-200 bg-slate-50 text-slate-800"
-                }`}
-              >
-                <p className="whitespace-pre-wrap">{message.content}</p>
-                {message.sources && message.sources.length > 0 ? (
-                  <p className="mt-2 text-xs opacity-80">
-                    {labels.sources}: {message.sources.map((source) => source.label).join(", ")}
-                  </p>
-                ) : null}
-                {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
-                  <div className="mt-3 space-y-2">
-                    <p className="text-xs font-medium opacity-90">{labels.relatedVideos}</p>
-                    {message.videoRecommendations.map((video) => (
-                      <KompisRecommendedVideoRow
-                        key={video.videoId}
-                        video={video}
-                        workspace={workspace}
-                        locale={locale}
-                        openLabel={labels.openVideo}
-                        durationUnavailable={labels.durationUnavailable}
-                      />
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-            {sending ? (
-              <div className="flex items-center gap-2 text-sm text-slate-500">
-                <AipifyLoader />
-                <span className="sr-only">{labels.loading}</span>
-              </div>
-            ) : null}
-            {error ? <p className="text-sm text-red-600">{error}</p> : null}
-            {workspace !== "merchant_sales_partner" && workspace !== "public" ? (
-              <div className="mt-4 border-t border-slate-100 pt-4">
-                <KompisKnowledgeVideoReadList
-                  workspace={workspace}
-                  locale={locale}
-                  labels={{
-                    title: labels.relatedVideos,
-                    empty: labels.videosEmpty,
-                    open: labels.openVideo,
-                    duration: labels.duration,
-                    durationUnavailable: labels.durationUnavailable,
-                    unavailable: labels.videosUnavailable,
-                    retry: labels.retry,
-                  }}
-                />
-              </div>
-            ) : null}
-          </div>
-
-          <form
-            className="border-t border-slate-200 p-3"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void send();
-            }}
-          >
-            <label className="sr-only" htmlFor={`${titleId}-input`}>
-              {labels.placeholder}
-            </label>
-            <div className="flex gap-2">
-              <input
-                id={`${titleId}-input`}
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                placeholder={labels.placeholder}
-                className="min-h-11 flex-1 rounded-xl border border-slate-200 px-3 text-sm"
-                disabled={sending}
-              />
-              <button
-                type="submit"
-                disabled={sending || !input.trim()}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-medium text-white disabled:opacity-50"
-              >
-                <MessageCircle className="size-4" />
-                {labels.send}
-              </button>
-            </div>
-            <button
-              type="button"
-              className="mt-2 text-xs font-medium text-violet-700"
-              onClick={() => {
-                abortRef.current?.abort();
-                setMessages([]);
-                setError(null);
-                clearPlatformKompisChatSession(workspace);
-              }}
-            >
-              {labels.newConversation}
-            </button>
-          </form>
-        </div>
-      ) : null}
+      {panel}
     </>
   );
 }

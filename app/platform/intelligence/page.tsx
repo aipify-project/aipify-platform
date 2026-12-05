@@ -11,6 +11,7 @@ export default async function IntelligenceBrainPage() {
 
   return (
     <PlatformBrainDashboardPanel
+      locale={locale}
       labels={{
         title: t("platform.intelligence.brain.title"),
         subtitle: t("platform.intelligence.brain.subtitle"),
@@ -35,6 +36,13 @@ export default async function IntelligenceBrainPage() {
           confidence: t("platform.intelligence.brain.recommendations.confidence"),
         },
         privacyNote: t("platform.intelligence.privacyNote"),
+        provenance: {
+          verified_operational: t("platform.intelligenceProvenance.verified_operational"),
+          historical: t("platform.intelligenceProvenance.historical"),
+          fixture_or_seed: t("platform.intelligenceProvenance.fixture_or_seed"),
+          unknown: t("platform.intelligenceProvenance.unknown"),
+          recordedAt: t("platform.intelligenceProvenance.recordedAt"),
+        },
       }}
     />
   );

@@ -26,6 +26,12 @@ type PlatformIntelligenceSettingsPanelProps = {
       title: string;
       description: string;
     };
+    enforcement: {
+      title: string;
+      summary: string;
+      items: string[];
+      gapNote: string;
+    };
   };
 };
 
@@ -38,6 +44,17 @@ export default function PlatformIntelligenceSettingsPanel({
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
         <p className="mt-2 text-sm text-gray-600">{labels.subtitle}</p>
       </div>
+
+      <section className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 shadow-sm">
+        <h2 className="text-lg font-semibold text-amber-950">{labels.enforcement.title}</h2>
+        <p className="mt-2 text-sm text-amber-950">{labels.enforcement.summary}</p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-amber-950/90">
+          {labels.enforcement.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs font-medium text-amber-900">{labels.enforcement.gapNote}</p>
+      </section>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <h2 className="text-lg font-semibold text-gray-900">{labels.levels.title}</h2>

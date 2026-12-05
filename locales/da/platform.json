@@ -3274,7 +3274,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planlagt",
+        "statusActive": "Aktiv",
+        "statusVerified": "Verificeret",
+        "statusUnknown": "Ukendt",
+        "authorization": "Autorisation"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -3285,7 +3290,8 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence-signal findes, men healing-forsøg er 0 — behandl som forældet indtil en verificeret kørsel opdaterer Core."
     },
     "settings": {
       "title": "Intelligence Settings",
@@ -3338,6 +3344,17 @@
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
         }
+      },
+      "enforcement": {
+        "title": "Hvad Core faktisk håndhæver",
+        "summary": "Denne side forklarer politik. Live-håndhævelse ligger i Core-RPC’er — ikke i denne indstillingsoverflade.",
+        "items": {
+          "adminGate": "Intelligence-RPC’er kræver platformadmin-autorisation.",
+          "reviewGate": "Mønsterpromovering kræver en eksplicit menneskelig gennemgang og revisionsrække.",
+          "envScope": "Mønstre er afgrænset efter miljøtype (intern, pilot, kunde, global).",
+          "noAutoPromote": "Der er ingen automatisk promote-til-global-sti fra denne indstillingsside."
+        },
+        "gapNote": "Samtykke-kontakter og læringskontakter pr. tenant kan ikke redigeres her. Manglende runtime-gate kræver separat protected SQL/godkendelsespakke — ikke påstået konfigureret fra denne side."
       }
     },
     "auditLog": {
@@ -5672,7 +5689,11 @@
       "note": "Tilføj note",
       "roadmapLink": "Roadmap-link",
       "taskTitle": "Opgavetitel"
-    }
+    },
+    "errorUnauthorized": "Log ind igen for at indlæse Decision Center.",
+    "errorTimeout": "Decision Center tog for lang tid. Prøv igen.",
+    "errorFailed": "Decision Center kunne ikke indlæses lige nu.",
+    "retry": "Prøv igen"
   },
   "operations": {
     "nav": {
@@ -9493,5 +9514,12 @@
       "durationUnavailable": "Varighed er ikke angivet",
       "noDescription": "Ingen beskrivelse endnu"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verificeret drift",
+    "historical": "Historik",
+    "fixture_or_seed": "Fixture eller system-seed",
+    "unknown": "Kilde ikke verificeret",
+    "recordedAt": "Sidst registreret"
   }
 }

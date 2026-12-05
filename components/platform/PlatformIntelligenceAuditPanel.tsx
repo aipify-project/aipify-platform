@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { formatDateTime } from "@/lib/i18n/format-date";
 import { createClient } from "@/lib/supabase/client";
 import {
@@ -8,6 +9,10 @@ import {
   type IntelligenceAuditEntry,
   type IntelligenceAuditFilters,
 } from "@/lib/platform/intelligence-engine";
+import {
+  classifyIntelligenceProvenance,
+  type IntelligenceProvenanceKind,
+} from "@/lib/platform/intelligence-provenance";
 
 type PlatformIntelligenceAuditPanelProps = {
   locale: string;
@@ -38,6 +43,7 @@ type PlatformIntelligenceAuditPanelProps = {
     };
     eventTypes: Record<string, string>;
     riskLevels: Record<string, string>;
+    provenance: Record<IntelligenceProvenanceKind, string>;
   };
 };
 
@@ -169,12 +175,22 @@ export default function PlatformIntelligenceAuditPanel({
       </section>
 
       {loading ? (
-        <p className="text-sm text-gray-500">{labels.loading}</p>
+        <div className="flex min-h-[20vh] items-center justify-center">
+          <AipifyLoader centered />
+          <span className="sr-only">{labels.loading}</span>
+        </div>
       ) : entries.length === 0 ? (
         <p className="text-sm text-gray-500">{labels.empty}</p>
       ) : (
-        <div className="space-y-3">
-          {entries.map((entry) => (
+        <div className="max-h-[70vh] space-y-3 overflow-y-auto pr-1">
+          {entries.map((entry) => {
+            const provenance = classifyIntelligenceProvenance({
+              title: entry.pattern_title,
+              environment: entry.environment,
+              recordedAt: entry.created_at,
+              reviewer: entry.reviewer_email,
+            });
+            return (
             <article
               key={`${entry.type}-${entry.id}`}
               className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
@@ -185,6 +201,9 @@ export default function PlatformIntelligenceAuditPanel({
                   <p className="mt-1 text-xs text-gray-500">
                     {formatDateTime(entry.created_at, locale)} · {labels.type}:{" "}
                     {labels.eventTypes[entry.type] ?? entry.type} · {labels.action}: {entry.action}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-violet-800">
+                    {labels.provenance[provenance.kind]}
                   </p>
                 </div>
                 {entry.risk_level ? (
@@ -210,7 +229,8 @@ export default function PlatformIntelligenceAuditPanel({
                 </p>
               ) : null}
             </article>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

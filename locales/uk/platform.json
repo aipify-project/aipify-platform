@@ -4201,7 +4201,11 @@
       "note": "Додати примітку",
       "roadmapLink": "Посилання на дорожню карту",
       "taskTitle": "Назва завдання"
-    }
+    },
+    "errorUnauthorized": "Увійдіть знову, щоб завантажити Decision Center.",
+    "errorTimeout": "Decision Center відповідає надто довго. Спробуйте ще раз.",
+    "errorFailed": "Не вдалося завантажити Decision Center.",
+    "retry": "Спробувати знову"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Коефіцієнт успішності",
         "failureCount": "Кількість невдач",
         "avgResolution": "Середнє час вирішення",
-        "empty": "Немає налаштованих стратегій лікування."
+        "empty": "Немає налаштованих стратегій лікування.",
+        "statusPlanned": "Заплановано",
+        "statusActive": "Активно",
+        "statusVerified": "Перевірено",
+        "statusUnknown": "Невідомо",
+        "authorization": "Авторизація"
       },
       "recentRuns": {
         "title": "Нещодавні загоєння",
@@ -6770,7 +6779,8 @@
         "medium": "Середній ризик",
         "high": "Високий ризик",
         "critical": "Критичний ризик"
-      }
+      },
+      "stalePresence": "Сигнал presence є, але спроби healing дорівнюють 0 — вважайте застарілим, доки перевірений запуск не оновить Core."
     },
     "settings": {
       "title": "Налаштування інтелекту",
@@ -6823,6 +6833,17 @@
           "supportCategories": "Категорії підтримки",
           "installationEvents": "Інсталяційні події"
         }
+      },
+      "enforcement": {
+        "title": "Що Core фактично забезпечує",
+        "summary": "Ця сторінка пояснює політику. Живе забезпечення — у Core RPC, не в цій панелі налаштувань.",
+        "items": {
+          "adminGate": "Intelligence RPC вимагають авторизації platform admin.",
+          "reviewGate": "Просування шаблону потребує явного людського огляду та рядка аудиту.",
+          "envScope": "Шаблони обмежені типом середовища (internal, pilot, customer, global).",
+          "noAutoPromote": "Немає автоматичного шляху promote-to-global з цієї сторінки налаштувань."
+        },
+        "gapNote": "Перемикачі згоди та навчання per tenant тут не редагуються. Відсутній runtime gate потребує окремого protected SQL/пакета схвалення — не стверджується як налаштований із цієї сторінки."
       }
     },
     "auditLog": {
@@ -9993,5 +10014,12 @@
       "durationUnavailable": "Тривалість не вказана",
       "noDescription": "Опису ще немає"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Перевірена експлуатація",
+    "historical": "Історія",
+    "fixture_or_seed": "Fixture або системний seed",
+    "unknown": "Джерело не перевірено",
+    "recordedAt": "Останній запис"
   }
 }

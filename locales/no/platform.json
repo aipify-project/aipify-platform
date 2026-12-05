@@ -3660,7 +3660,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planlagt",
+        "statusActive": "Aktiv",
+        "statusVerified": "Verifisert",
+        "statusUnknown": "Ukjent",
+        "authorization": "Autorisasjon"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -3671,7 +3676,8 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence-signal finnes, men healing-forsøk er 0 — behandle som utdatert til en verifisert kjøring oppdaterer Core."
     },
     "settings": {
       "title": "Intelligence Settings",
@@ -3724,6 +3730,17 @@
           "supportCategories": "Support categories",
           "installationEvents": "Installation events"
         }
+      },
+      "enforcement": {
+        "title": "Hva Core faktisk håndhever",
+        "summary": "Denne siden forklarer policy. Live håndheving skjer i Core-RPC-er — ikke i denne innstillingsflaten.",
+        "items": {
+          "adminGate": "Intelligence-RPC-er krever plattformadmin-autorisasjon.",
+          "reviewGate": "Mønsterpromotering krever eksplisitt menneskelig gjennomgang og revisjonsrad.",
+          "envScope": "Mønstre er avgrenset etter miljøtype (intern, pilot, kunde, global).",
+          "noAutoPromote": "Det finnes ingen automatisk promote-til-global-sti fra denne innstillingssiden."
+        },
+        "gapNote": "Samtykkebrytere og læringsbrytere per tenant kan ikke redigeres her. Manglende runtime-gate krever separat protected SQL/godkjenningspakke — ikke hevdes som konfigurert fra denne siden."
       }
     },
     "auditLog": {
@@ -5949,7 +5966,11 @@
       "note": "Legg til notat",
       "roadmapLink": "Roadmap-lenke",
       "taskTitle": "Oppgavetittel"
-    }
+    },
+    "errorUnauthorized": "Logg inn på nytt for å laste Decision Center.",
+    "errorTimeout": "Decision Center brukte for lang tid. Prøv igjen.",
+    "errorFailed": "Decision Center kunne ikke lastes akkurat nå.",
+    "retry": "Prøv igjen"
   },
   "operations": {
     "nav": {
@@ -9754,5 +9775,12 @@
       "durationUnavailable": "Varighet er ikke satt",
       "noDescription": "Ingen beskrivelse ennå"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verifisert drift",
+    "historical": "Historikk",
+    "fixture_or_seed": "Fixture eller system-seed",
+    "unknown": "Kilde ikke verifisert",
+    "recordedAt": "Sist registrert"
   }
 }

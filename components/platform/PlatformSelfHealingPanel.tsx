@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { formatDateTime } from "@/lib/i18n/format-date";
 import IntelligencePresenceStrip from "@/components/platform/IntelligencePresenceStrip";
 import { createClient } from "@/lib/supabase/client";
 import {
   getHealingStrategySuccessRate,
   parseSelfHealingDashboard,
+  type HealingStrategy,
   type SelfHealingDashboard,
 } from "@/lib/platform/intelligence-engine";
 import { getHealingResultStyle, getRiskLevelStyle } from "@/lib/platform/self-learning";
+import {
+  classifyIntelligenceProvenance,
+  type IntelligenceProvenanceKind,
+} from "@/lib/platform/intelligence-provenance";
 
 type PlatformSelfHealingPanelProps = {
   locale: string;
@@ -59,7 +65,14 @@ type PlatformSelfHealingPanelProps = {
       failureCount: string;
       avgResolution: string;
       empty: string;
+      statusPlanned: string;
+      statusActive: string;
+      statusVerified: string;
+      statusUnknown: string;
+      authorization: string;
     };
+    stalePresence: string;
+    provenance: Record<IntelligenceProvenanceKind, string>;
     recentRuns: {
       title: string;
       empty: string;
@@ -109,10 +122,22 @@ export default function PlatformSelfHealingPanel({
   }, []);
 
   if (loading) {
-    return <p className="text-sm text-gray-500">{labels.loading}</p>;
+    return (
+      <div className="flex min-h-[30vh] items-center justify-center">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
   }
 
   const { totals } = dashboard;
+  const live = dashboard.live_presence;
+  const liveIsActive =
+    Boolean(live) &&
+    totals.attempts > 0 &&
+    ["running", "healing", "active", "in_progress"].includes(
+      String(live?.state ?? "").toLowerCase(),
+    );
 
   return (
     <div className="space-y-8">
@@ -121,13 +146,31 @@ export default function PlatformSelfHealingPanel({
         <p className="mt-2 text-sm text-gray-600">{labels.subtitle}</p>
       </div>
 
-      {dashboard.live_presence ? (
+      {liveIsActive && live ? (
         <IntelligencePresenceStrip
           title={labels.presence.title}
           variant="selfHealing"
-          presence={dashboard.live_presence}
+          presence={live}
           labels={{ ...labels.presence, pulseLabel: labels.pulseLabel }}
         />
+      ) : live ? (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 space-y-1">
+          <p>{labels.stalePresence}</p>
+          <p>
+            {labels.presence.currentState}: {live.state} · {labels.presence.currentAction}:{" "}
+            {live.current_action || labels.presence.no}
+          </p>
+          <p>
+            {labels.presence.estimatedCompletion}:{" "}
+            {live.eta_seconds != null
+              ? `${live.eta_seconds} ${labels.presence.seconds}`
+              : labels.presence.no}
+          </p>
+          <p>
+            {labels.presence.approvalRequired}:{" "}
+            {live.approval_required ? labels.presence.yes : labels.presence.no}
+          </p>
+        </div>
       ) : null}
 
       <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -138,9 +181,9 @@ export default function PlatformSelfHealingPanel({
         <Metric label={labels.metrics.avgResolution} value={`${totals.avg_resolution_ms} ms`} />
         <Metric
           label={labels.metrics.mostCommonIncident}
-          value={dashboard.most_common_incident ?? "—"}
+          value={dashboard.most_common_incident ?? "0"}
         />
-        <Metric label={labels.metrics.topPattern} value={dashboard.top_pattern ?? "—"} />
+        <Metric label={labels.metrics.topPattern} value={dashboard.top_pattern ?? "0"} />
       </dl>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
@@ -152,6 +195,16 @@ export default function PlatformSelfHealingPanel({
             {dashboard.strategies.map((strategy) => {
               const isCritical = strategy.risk_level === "critical";
               const successRate = getHealingStrategySuccessRate(strategy);
+              const statusLabel = strategyStatusLabel(strategy, liveIsActive, labels.strategies);
+              const provenance = classifyIntelligenceProvenance({
+                title: strategy.title,
+                recordedAt: strategy.last_executed_at,
+                // Execution history alone is not enough; live active run from same RPC is.
+                operationalEvidence:
+                  liveIsActive &&
+                  Boolean(strategy.last_executed_at) &&
+                  strategy.success_count > 0,
+              });
               return (
                 <li
                   key={strategy.id}
@@ -163,6 +216,10 @@ export default function PlatformSelfHealingPanel({
                       {strategy.description && (
                         <p className="mt-1 text-xs text-gray-500">{strategy.description}</p>
                       )}
+                      <p className="mt-1 text-xs text-violet-800">
+                        {labels.strategies.authorization}: {statusLabel} ·{" "}
+                        {labels.provenance[provenance.kind]}
+                      </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <span
@@ -188,7 +245,7 @@ export default function PlatformSelfHealingPanel({
                       <dd className="font-semibold text-gray-900">
                         {strategy.last_executed_at
                           ? formatDateTime(strategy.last_executed_at, locale)
-                          : "—"}
+                          : labels.presence.no}
                       </dd>
                     </div>
                     <div>
@@ -260,4 +317,16 @@ function Metric({ label, value }: { label: string; value: string }) {
       <dd className="mt-2 text-xl font-bold text-gray-900">{value}</dd>
     </div>
   );
+}
+
+function strategyStatusLabel(
+  strategy: HealingStrategy,
+  liveIsActive: boolean,
+  labels: PlatformSelfHealingPanelProps["labels"]["strategies"],
+): string {
+  if (strategy.risk_level === "critical") return labels.locked;
+  if (liveIsActive && strategy.auto_execute) return labels.statusActive;
+  if (strategy.last_executed_at && strategy.success_count > 0) return labels.statusVerified;
+  if (strategy.auto_execute || !strategy.last_executed_at) return labels.statusPlanned;
+  return labels.statusUnknown;
 }

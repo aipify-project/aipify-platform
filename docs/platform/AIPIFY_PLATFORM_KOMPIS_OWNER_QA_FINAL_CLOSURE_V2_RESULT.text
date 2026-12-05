@@ -1,0 +1,103 @@
+AIPIFY_PLATFORM_KOMPIS_OWNER_QA_FINAL_CLOSURE_V2_RESULT
+Release/test closure: AIPIFY_PLATFORM_KOMPIS_OWNER_QA_V2_RELEASE_AND_TEST_CLOSURE-Agent5.text
+Date: 2026-12-05
+Agent: 5
+
+OVERALL_COMPLETE=false
+Code-ready ≠ LIVE ≠ COMPLETE.
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+
+FUNCTIONAL_COMPLETE=partial
+CORE_INTEGRATION_COMPLETE=true (read contracts + provenance; policy enforcement gap remains documented)
+DESIGN_COMPLETE=partial
+LAYOUT_COMPLETE=partial
+I18N_COMPLETE=true (active locales incl. es for delivered keys)
+VISUAL_QA_COMPLETE=false
+OWNER_REQUIREMENTS_COMPLETE=false
+
+════════════════════════════════════════════════════════════════════════
+1. RELEASE (single gate check — no poll loop)
+════════════════════════════════════════════════════════════════════════
+
+PR: https://github.com/aipify-project/aipify-platform/pull/807 OPEN
+HEAD: f58634488c236f46d8e0a7fe5df5ef755ba5b1c2
+mergeable=true · mergeable_state=unstable
+Vercel – aipify-platform: pending
+Vercel – aipify-platform-iz5z: pending
+Vercel Preview Comments: success
+
+Merge/LIVE: NOT performed — mandatory Vercel contexts not green.
+Agent merge previously approval-blocked; gates also pending.
+
+OWNER MERGE ACTION (when both Vercel SUCCESS + required CI green):
+1. Squash-merge PR #807
+2. Confirm Production deploys READY/SUCCESS for both aipify-platform and aipify-platform-iz5z
+3. Confirm Production alias ancestry includes merge commit SHA (newer deploy containing merge SHA OK)
+4. Then run owner visual checklist below on LIVE — not on stale preview
+
+No duplicate PR. No bypass. No LIVE claim without deploy proof.
+
+════════════════════════════════════════════════════════════════════════
+2. QA MATRIX (auth sessions)
+════════════════════════════════════════════════════════════════════════
+
+Browser at check: https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge%2Fevolution-center — NOT authenticated.
+VISUAL_QA / Staging E2E: NOT_RUN — authorized session missing. No credential reset. No secret requests.
+
+| # | URL (LIVE after merge) | Role | Expect | Status |
+|---|------------------------|------|--------|--------|
+| 1 | /platform/intelligence | platform admin | provenance unknown/fixture on seed KPIs; no false verified | NOT_RUN |
+| 2 | /platform/intelligence/learning-queue | platform admin | seed titles fixture; review audited; no auto-promote | NOT_RUN |
+| 3 | /platform/intelligence/global-patterns | platform admin | system-seed → fixture; count may ≠ Brain pending | NOT_RUN |
+| 4 | /platform/intelligence/settings | platform admin | enforcement banner; informational levels | NOT_RUN |
+| 5 | /platform/intelligence/self-healing | platform admin | stale vs active; no execute | NOT_RUN |
+| 6 | /platform/intelligence/audit-log | platform admin | Dec5 filter excludes June; risk/status filters | NOT_RUN |
+| 7 | Decision Center | platform admin | success data OR explicit error/retry | NOT_RUN |
+| 8 | /platform/knowledge/evolution-center | platform admin | read/write/review UI; no paid API | NOT_RUN |
+| 9 | Kompis video admin | platform admin | library KPI; filters; 16:9 | NOT_RUN |
+| 10 | Overlay ×5 shells desktop/mobile | Platform/Support/APP/Growth/merchant | portal in front; sticky composer; focus/keyboard; scope | NOT_RUN |
+
+Production review writes / global promotion / healing execute: NOT part of QA.
+
+════════════════════════════════════════════════════════════════════════
+3. VIDEO STAGING YES PACK
+════════════════════════════════════════════════════════════════════════
+
+Pack: docs/platform/AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK.text
+Candidates SHA256:
+- scripts/kompis-knowledge-video-http-e2e-staging.mjs → f9680efb1f8b1938277c425d6e1e13626a3e21fa85d18e4ace8661f0e97e8efc
+- lib/platform-kompis-knowledge-video/storage-contract.ts → 8332899a496c0342fce6ac9c378bd63326674fde4ed46fef810a30a4a7916a06
+Execution: BLOCKED pending exact owner YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH
+No Staging writes this run.
+
+════════════════════════════════════════════════════════════════════════
+4. INTELLIGENCE POLICY GAP
+════════════════════════════════════════════════════════════════════════
+
+Plan: docs/platform/AIPIFY_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_GAP_PLAN.text
+Settings informational ≠ Core policy completeness.
+Dependency: separate protected SQL/runtime YES; not closed by #807 merge or visual QA.
+Frozen commercial Kompis + public chain: untouched.
+
+════════════════════════════════════════════════════════════════════════
+5. DATA HONESTY
+════════════════════════════════════════════════════════════════════════
+
+Provenance rules preserved (env alone insufficient; seeds retained; no delete).
+Brain pending vs Global active scopes remain distinct.
+No redesign this closure.
+
+════════════════════════════════════════════════════════════════════════
+OWNER ACTIONS REQUIRED
+════════════════════════════════════════════════════════════════════════
+
+A. When Vercel green → merge #807 → verify both Production READY + ancestry
+B. Owner visual QA on LIVE using matrix above
+C. Exact YES for Staging video lifecycle pack before any Staging MP4 writes
+D. Separate YES later for Intelligence policy enforcement SQL/runtime if product requires gap closed
+
+Full HEAD after this docs push: reported in agent final message.
+STOP — wait for owner merge / visual / exact YES. No new product job.

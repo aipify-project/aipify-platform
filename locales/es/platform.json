@@ -3318,5 +3318,43 @@
     "errorTitle": "No se pudo cargar Knowledge Evolution Center.",
     "timedOut": "La solicitud agotó el tiempo de espera. Inténtelo de nuevo.",
     "retry": "Reintentar"
+  },
+  "intelligence": {
+    "settings": {
+      "enforcement": {
+        "title": "Qué aplica Core realmente",
+        "summary": "Esta página explica la política. La aplicación en vivo está en los RPC de Core, no en esta UI de ajustes.",
+        "items": {
+          "adminGate": "Los RPC de Intelligence requieren autorización de administrador de plataforma.",
+          "reviewGate": "La promoción de patrones requiere revisión humana explícita y fila de auditoría.",
+          "envScope": "Los patrones se acotan por tipo de entorno (internal, pilot, customer, global).",
+          "noAutoPromote": "No hay ruta automática promote-to-global desde esta superficie de ajustes."
+        },
+        "gapNote": "Los interruptores de consentimiento y aprendizaje por tenant no se editan aquí. Cualquier gate runtime faltante requiere un paquete SQL/aprobación protegido aparte — no se afirma como configurado desde esta página."
+      }
+    },
+    "selfHealing": {
+      "strategies": {
+        "statusPlanned": "Planificado",
+        "statusActive": "Activo",
+        "statusVerified": "Verificado",
+        "statusUnknown": "Desconocido",
+        "authorization": "Autorización"
+      },
+      "stalePresence": "Hay señal de presencia, pero los intentos de healing son 0: trátela como obsoleta hasta que una ejecución verificada actualice Core."
+    }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Operativo verificado",
+    "historical": "Histórico",
+    "fixture_or_seed": "Fixture o semilla del sistema",
+    "unknown": "Origen no verificado",
+    "recordedAt": "Último registro"
+  },
+  "decisionCenter": {
+    "errorUnauthorized": "Inicie sesión de nuevo para cargar Decision Center.",
+    "errorTimeout": "Decision Center tardó demasiado en responder. Inténtelo de nuevo.",
+    "errorFailed": "No se pudo cargar Decision Center en este momento.",
+    "retry": "Intentar de nuevo"
   }
 }
