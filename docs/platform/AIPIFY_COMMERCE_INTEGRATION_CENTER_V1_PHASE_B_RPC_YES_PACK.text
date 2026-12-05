@@ -1,0 +1,52 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — NEXT YES PACK (Staging RPC)
+Date: 2026-12-05 | Agent 4
+
+======================================================================
+COPYABLE OWNER BLOCK
+======================================================================
+TOKEN: CIC_V1_PHASE_B_STAGING_RPC_YES=1
+ENV: Staging ONLY project_ref=auedugihkduoaikfusqe
+NOT: Production qbcqoixhrvhnuwphefvw
+NOT: Live OAuth · Stripe · payouts · refunds · email · aipify.tech
+
+ALLOWED MUTATIONS:
+  Apply docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
+  Create SECURITY DEFINER function list_commerce_integration_connections(uuid)
+  REVOKE PUBLIC; GRANT EXECUTE TO authenticated
+  Uses _presence_tenant_for_auth(); never returns credential_ref plaintext
+
+PREFLIGHT:
+  Confirm commerce_integration_connections exists on Staging (already applied)
+  Confirm SHA256 match
+  Confirm _presence_tenant_for_auth() exists
+
+POSTFLIGHT:
+  Function exists; execute as anon denied; authenticated empty [] for tenants without rows
+
+ROLLBACK:
+  docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
+
+======================================================================
+ARTIFACTS (SHA256)
+======================================================================
+RPC:
+  path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
+  sha256: a03ff4d0f979f0f27aefab9797aba37e5f815edc49d6d76d81db46b8640feb8f
+
+ROLLBACK:
+  path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
+  sha256: 9790e5e76c3084400f1b3c11252ab9a7c270676931852a5f121cb81d13d1b394
+
+APPLIED_RESULT (schema lane already done):
+  path: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
+  sha256: 2a818ea414fd54193f588da7fbdb2384fa1717944a1ea9feb856a80284eb09bd
+
+COMMIT_SHA: 3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RPC_YES_PACK.text
+
+END.

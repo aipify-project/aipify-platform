@@ -1,0 +1,23 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER — HANDOFF TO AGENT 1
+From: Agent 4 | Phase A complete (code/registry/UI) | 2026-12-05
+
+Owner: Agent 1 — payment adapters, commercial contracts, authorization/economy gates.
+
+Contracts to consume (do not fork):
+- lib/commerce-integration-center/types.ts — CicProviderId, capabilities, connection status
+- lib/commerce-integration-center/registry.ts — 15 providers; verified capabilities empty until you verify
+- buildPhaseAAdapterContract() — all methods pending until Phase B+
+
+Payment providers in registry (IDs stable):
+  stripe, paypal, vipps_mobilepay, klarna, square, mollie
+
+Hard rules for Agent 1:
+- Merchant Stripe ≠ Aipify Group Stripe billing (closed; do not reopen)
+- No live keys, refunds, payouts, or Production payment writes without exact YES
+- Dual-source sale mapping (e.g. Shopify order + Stripe payment) must HOLD on ambiguity
+- Reuse company-seller-results / Integrity V2 as commission eligibility authority — do not invent parallel ledgers
+
+UI surface owned by Agent 4/2 path: Settings → tab=tracking (CommerceIntegrationCenterPanel).
+Agent 4 does not start Agent 1.
+
+END.

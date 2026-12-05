@@ -1,0 +1,63 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — PHASE B RESULT
+Date: 2026-12-05
+Agent: Agent 4
+PR: https://github.com/aipify-project/aipify-platform/pull/817
+Branch: agent4/commerce-integration-center-v1-phase-a
+
+======================================================================
+VERDICT
+======================================================================
+PHASE_B_CODE_COMPLETE=true
+SQL_APPLIED=false
+LIVE_PROVIDER_AUTH=false
+SANDBOX_PASS=false (mocks only — not claimed as sandbox)
+MOCK_AS_SANDBOX=false
+SCC_V3_UNTOUCHED=true
+UNO_NIGHT_CHECKOUT_UNTOUCHED=true
+SCOPE_REDUCED=false (all 15 lanes retained; Shopify+Woo vertical CODE_READY)
+
+======================================================================
+WHAT SHIPPED
+======================================================================
+1) Connection wizard (6 steps) — CommerceConnectionWizard
+2) Connected dashboard shell — verified-zero KPIs, no dashes
+3) Product import panel — mock catalog labeled; import CTA blocked
+4) Core contracts:
+   - wizard / connection-model / event-inbox (HMAC, dedupe, forged paid deny)
+   - canonical / import-model (idempotent + local override conflict)
+   - dual-source-reconcile (ambiguous Shopify+Stripe → HOLD)
+   - payment-handoff → merchant_verified_payment_handoff_v1
+5) Adapters: shopify + woocommerce (mock listProducts/health; live throws)
+6) i18n cicWizard*/cicDashboard*/cicImport* en/no/sv/da/pl/uk/es
+7) Staging schema YES candidates sealed (not applied)
+
+======================================================================
+ADAPTER MATRIX (Phase B evidence)
+======================================================================
+01 shopify         CODE_READY   mock evidence — auth YES blocked
+02 woocommerce     CODE_READY   mock evidence — auth YES blocked
+03–15              CODE_READY registry / NOT_STARTED adapter runtime
+
+Payment handoff: WordPress/Universal tracking alone denied as payment proof.
+
+======================================================================
+TESTS
+======================================================================
+npx tsx lib/commerce-integration-center/registry.test.ts → ok
+npx tsx lib/commerce-integration-center/phase-b.test.ts → ok
+
+======================================================================
+BLOCKERS (exact)
+======================================================================
+1) Staging schema apply requires CIC_V1_PHASE_B_STAGING_SCHEMA_YES=1 + matching SHA256
+2) Live Shopify/Woo OAuth + credentials require separate owner YES + merchant apps
+3) Agent 1 verified payment ingestion wiring remains Agent 1 owned
+4) Visual QA / AUTH_UI_PASS pending Preview after merge
+
+======================================================================
+NEXT
+======================================================================
+Owner Staging YES for schema → then secure RPCs + authorize callbacks.
+Phase C remaining providers without stopping Shopify/Woo lanes.
+
+END OF PHASE B RESULT.

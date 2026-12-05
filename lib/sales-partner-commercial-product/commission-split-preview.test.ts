@@ -82,9 +82,18 @@ const tracking = readFileSync(
   join(process.cwd(), "components/app/sales-partner-commercial/SalesPartnerSettingsHubPanel.tsx"),
   "utf8",
 );
-assert.match(tracking, /xl:grid-cols-4/);
-assert.match(tracking, /MerchantIntegrationCard/);
-assert.match(tracking, /listStoreTrackingCards/);
+assert.match(tracking, /CommerceIntegrationCenterPanel/);
+
+const cicPanel = readFileSync(
+  join(
+    process.cwd(),
+    "components/app/sales-partner-commercial/CommerceIntegrationCenterPanel.tsx",
+  ),
+  "utf8",
+);
+assert.match(cicPanel, /MerchantIntegrationCard/);
+assert.match(cicPanel, /filterCicProviders/);
+assert.match(cicPanel, /2xl:grid-cols-4/);
 
 for (const file of [
   "shopify-mark.svg",

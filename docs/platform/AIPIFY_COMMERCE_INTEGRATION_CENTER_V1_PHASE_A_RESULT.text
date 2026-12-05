@@ -1,0 +1,93 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — PHASE A RESULT
+Date: 2026-12-05
+Agent: Agent 4
+Feature owner: CUSTOMER APP (Settings → Tracking surface) + Core (registry/contracts)
+Branch: agent4/commerce-integration-center-v1-phase-a
+Base: e89ca754 (Company Seller Results V3 Production applied / #814)
+PR: https://github.com/aipify-project/aipify-platform/pull/817
+HEAD: f947eb904 (YES pack links) · Phase A code artifacts: 40cac1fe6
+
+======================================================================
+VERDICT
+======================================================================
+PHASE_A_COMPLETE=true
+SQL_APPLIED=false
+LIVE_PROVIDER_AUTH=false
+SCOPE_REDUCED=false
+ALL_15_PROVIDERS_IN_REGISTRY=true
+EXISTING_TRACKING_ROUTE_PRESERVED=true (/app/sales-partner/settings?tab=tracking)
+PARALLEL_UI=false
+SCC_V3_TOUCHED=false
+
+======================================================================
+WHAT SHIPPED (Phase A)
+======================================================================
+1) Typed provider registry — lib/commerce-integration-center/
+   - 15 providers exact (Shopify…Universal Tracking)
+   - categories: stores(6) / payments(6) / websites(2) / developer(1)
+   - capabilities declared vs verified (verified=[] in Phase A)
+   - adapter contract stubs all pending (no silent supported)
+   - brand asset honesty: TEMPORARY_FALLBACK / CATEGORY_ICON / OFFICIAL / AIPIFY_ICON
+
+2) Integration Center UI on existing tracking tab
+   - CommerceIntegrationCenterPanel
+   - category tiles + search + 15 cards
+   - MerchantIntegrationCard supports logo OR Lucide category icon (no fake logos)
+   - CTAs disabled with concrete next-step copy
+
+3) i18n — customerApp.salesPartnerCommercial.settings.cic* in en/no/sv/da/pl/uk (+ es)
+4) Tests — registry.test.ts; commerce-brand-assets; commission-split-preview hub assertion updated
+5) Schema YES candidates prepared — NOT applied
+
+======================================================================
+PROVIDER MATRIX (Phase A status = available → UI shows Not connected)
+======================================================================
+01 shopify            stores     TEMPORARY_FALLBACK  auth oauth2
+02 woocommerce        stores     TEMPORARY_FALLBACK  auth api_key
+03 bigcommerce        stores     CATEGORY_ICON       auth oauth2
+04 magento            stores     CATEGORY_ICON       auth pending_clarification
+05 wix                stores     CATEGORY_ICON       auth oauth2
+06 squarespace        stores     CATEGORY_ICON       auth oauth2
+07 stripe             payments   CATEGORY_ICON       auth oauth2 (≠ Aipify billing)
+08 paypal             payments   CATEGORY_ICON       auth oauth2
+09 vipps_mobilepay    payments   CATEGORY_ICON       auth oauth2
+10 klarna             payments   CATEGORY_ICON       auth oauth2
+11 square             payments   CATEGORY_ICON       auth oauth2
+12 mollie             payments   CATEGORY_ICON       auth api_key
+13 wordpress          websites   OFFICIAL_INSTALLED  auth merchant_plugin
+14 api_webhooks       developer  AIPIFY_ICON         auth hmac_webhook
+15 universal_tracking websites   AIPIFY_ICON         auth first_party_redirect
+
+======================================================================
+AUTHORITATIVE CONTRACTS REUSED (not rebuilt)
+======================================================================
+- GET /api/app/sales-partner/company-seller-results (V3 reader)
+- Integrity V2 / company seller results contracts
+- Existing Sales Partner commercial labels / AppLayoutClasses
+- Brand assets under public/branding/commerce-integrations/
+
+======================================================================
+EXPLICIT NON-GOALS THIS PHASE
+======================================================================
+- No SQL apply / secrets / OAuth / webhooks / product import
+- No live Stripe Connect or Aipify billing reopen
+- No UnoNight checkout changes
+- No Agent 2 SCC UI file overlap
+- No Page Studio
+- No email send
+
+======================================================================
+TESTS RUN
+======================================================================
+npx tsx lib/commerce-integration-center/registry.test.ts → ok
+npx tsx lib/sales-partner-commercial-product/commerce-brand-assets.test.ts → ok
+npx tsx lib/sales-partner-commercial-product/commission-split-preview.test.ts → ok
+locale cic* key parity en/no/sv/da/pl/uk/es → 57 keys
+
+======================================================================
+NEXT (Phase B — separate YES lanes)
+======================================================================
+Connection wizard, secure event inbox, Shopify synthetic chain, WooCommerce parallel.
+Schema apply only after owner YES on YES PACK.
+
+END OF PHASE A RESULT.

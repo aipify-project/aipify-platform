@@ -1,0 +1,18 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER — HANDOFF TO AGENT 2
+From: Agent 4 | Phase A complete | 2026-12-05
+
+Owner: Agent 2 — APP / seller UI, icons/images/design polish, SCC UI (separate).
+
+Phase A UI landed by Agent 4 (do not rebuild parallel Integration Center):
+- Route (unchanged deep link): /app/sales-partner/settings?tab=tracking
+- components/app/sales-partner-commercial/CommerceIntegrationCenterPanel.tsx
+- MerchantIntegrationCard.tsx — logoSrc OR Lucide categoryIcon (no fake brand logos)
+- Labels: SalesPartnerCommercialLabels cic* keys via growthPartners.json
+
+Agent 2 SCC company-seller-results UI remains Agent 2 owned — Agent 4 did not touch those files.
+Brand kit gaps (Shopify/Woo TEMPORARY_FALLBACK; others CATEGORY_ICON) need authorized assets before swapping icons.
+
+Design tokens: AppLayoutClasses, Companion Purple, green #16A34A selection, AipifyStatusBadge.
+Agent 4 does not start Agent 2.
+
+END.

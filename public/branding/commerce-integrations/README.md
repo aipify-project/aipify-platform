@@ -1,7 +1,9 @@
-# Commerce integration brand assets (Sales Partner Tracking)
+# Commerce integration brand assets (Sales Partner Tracking / Integration Center)
 
-Local, non-hotlinked marks for APP Settings → Tracking and store.
+Local, non-hotlinked marks for APP Settings → Tracking (Commerce Integration Center V1).
 Equal logo arena via `object-fit: contain` in `MerchantIntegrationCard` (≈220×56).
+Providers without an authorized brand kit use Lucide category icons (`CATEGORY_ICON`) — never fake logos.
+Registry: `lib/commerce-integration-center/registry.ts` (15 providers).
 
 | File | Brand | Status | Source | Terms |
 |------|-------|--------|--------|-------|

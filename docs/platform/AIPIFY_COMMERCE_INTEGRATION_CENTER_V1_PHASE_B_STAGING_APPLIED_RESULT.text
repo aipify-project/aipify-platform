@@ -1,0 +1,57 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — CONSOLIDATED RESULT
+Date: 2026-12-05 | Agent 4
+
+======================================================================
+VERDICT
+======================================================================
+STAGING_SCHEMA_APPLIED=true
+TARGET=auedugihkduoaikfusqe
+PRODUCTION_SQL=false
+LIVE_OAUTH=false
+STRIPE=false
+PAYOUTS=false
+REFUNDS=false
+EMAIL=false
+AIPIFY_TECH=untouched
+
+PHASE_B_CODE=true
+PR=https://github.com/aipify-project/aipify-platform/pull/817
+ARTIFACT_COMMIT_YES=413a7f8e6789748620361f7a946950de7e45eb63
+SCHEMA_SHA256=1a730f3f5b0fe5c8292cd05ac0954f1bcd8a3f0ba2f6183652b69b24b7ef3024
+ROLLBACK_SHA256=61f6dfbf258fa729d968a18f5f67d34ade8edffe413c99abd8c0ad65991f9663
+TOKEN=CIC_V1_PHASE_B_STAGING_SCHEMA_YES=1
+
+======================================================================
+STAGING APPLY + POSTFLIGHT
+======================================================================
+Script: scripts/staging/cic-v1-phase-b-staging-schema-apply.mjs
+PREFLIGHT_TABLES=[]
+APPLY PASS
+POSTFLIGHT:
+  commerce_integration_connections rls=true anon_auth_privs=0 rows=0
+  commerce_integration_events      rls=true anon_auth_privs=0 rows=0
+  commerce_integration_products    rls=true anon_auth_privs=0 rows=0
+POSTFLIGHT PASS
+OVERALL_COMPLETE=true (schema lane)
+
+======================================================================
+CONTINUED IMPLEMENTATION (same job; credentials blocked)
+======================================================================
+- Pending stubs for remaining 13 providers (fail-closed)
+- GET /api/app/sales-partner/commerce-integrations
+  returns empty_verified connections + adapter matrix; RPC pending
+- Shopify/Woo remain CODE_READY (mock only)
+
+Adapter lanes:
+  shopify, woocommerce → CODE_READY (live YES blocked)
+  other 13 → PENDING_STUB
+
+======================================================================
+NEXT REQUIRED APPROVAL
+======================================================================
+See AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RPC_YES_PACK.text
+Token suggestion: CIC_V1_PHASE_B_STAGING_RPC_YES=1
+Scope: Staging security-definer list/get connection RPCs (fail-closed)
+NOT: Production · OAuth · Stripe · email
+
+END.
