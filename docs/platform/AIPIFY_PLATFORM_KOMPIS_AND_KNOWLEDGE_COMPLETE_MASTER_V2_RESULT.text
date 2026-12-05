@@ -57,7 +57,11 @@ TURBOPACK=1 (unchanged)
 ========================================================================
 LIVE
 ========================================================================
-Pending PR merge + Vercel Production alias commit verification after push.
+PR: https://github.com/aipify-project/aipify-platform/pull/874
+MERGED: 537d1a05e2144a3c1f97154367fd614620e94431
+app.aipify.ai → dpl_66A7Tzc8ZaaYqyH7iJNDy6od68WG READY · SHA 537d1a05e · aliasAssigned
+aipify.ai → dpl_Fs5xt78HWh5dWq1mDWSkuTgaNhJX READY · SHA 537d1a05e · aliasAssigned
+(Verified via Vercel deployment API — not HTTP-only)
 
 Global Analytics remains next in queue.
 
