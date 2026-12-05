@@ -28,10 +28,10 @@ TIP / BASE (verified)
 ════════════════════════════════════════════════════════════════════════
 
 Branch: agent/kompis-knowledge-video-sql-v2-security
-Continuation tip SHA: b35de39d3c81622f4a0dd954b133f1b61b64ec24
+Continuation tip SHA: c2697aad895d75657493bab92f15039a75744311
 Functional tip (provenance/load): 1f694cf3f6f420df300e9540d4a3eb0c7f3b06b9
 Prior tip: 6f01deba0eac81d93641d5a71e679158db4f9d40
-PR: https://github.com/aipify-project/aipify-platform/pull/807 (open; merge not auto-applied from agent — owner merge when gates green; #796 already MERGED)
+PR: https://github.com/aipify-project/aipify-platform/pull/807 (open; agent merge blocked by approval gate — owner merge when gates green; #796 already MERGED)
 Compare: https://github.com/aipify-project/aipify-platform/compare/main...agent/kompis-knowledge-video-sql-v2-security?expand=1
 No duplicate re-push of already-shipped overlay/video UI; this tip adds Continuation deepening only.
 
