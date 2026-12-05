@@ -6,9 +6,13 @@
 
 export const EMAIL_STUDIO_MODULE_ID = "email_studio_v1" as const;
 
-/** Persistence / publish require Core YES — ordinary UI stays preview + local draft. */
-export const EMAIL_STUDIO_PERSISTENCE_ACTIVATED = false;
-export const EMAIL_STUDIO_PUBLISH_ACTIVATED = false;
+/**
+ * Persistence + publish activated after Staging table YES (2026-12-05).
+ * Runtime still returns core_unavailable when the table is absent (e.g. Production until YES).
+ * Test send / transport remain fail-closed.
+ */
+export const EMAIL_STUDIO_PERSISTENCE_ACTIVATED = true;
+export const EMAIL_STUDIO_PUBLISH_ACTIVATED = true;
 export const EMAIL_STUDIO_TEST_SEND_ACTIVATED = false;
 
 export type EmailStudioSectionType =

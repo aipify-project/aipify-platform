@@ -84,6 +84,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   const [draft, setDraft] = useState<EmailStudioDraft | null>(null);
   const [previewMode, setPreviewMode] = useState<EmailStudioPreviewMode>("desktop");
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
+  const [actionBusy, setActionBusy] = useState(false);
+  const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [historyRows, setHistoryRows] = useState<
+    Array<{ id: string; versionStatus: string; revision: string; subject: string; updatedAt: string }>
+  >([]);
 
   const categories = useMemo(() => {
     const set = new Set(merchantTemplates.map((t) => t.category));
@@ -120,17 +125,118 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   const testGate = gateEmailStudioTestSend();
   const transportGates = salesPartnerEmailSendGates();
 
-  function openEditor(templateKey: string) {
-    const next = createEmailStudioDraftFromTemplate(
+  async function openEditor(templateKey: string) {
+    setActionNotice(null);
+    setSelected(templateKey);
+    const fallback = createEmailStudioDraftFromTemplate(
       templateKey,
       draftLocale,
       "NETTSTED_NAVN",
     );
-    if (!next) return;
-    setSelected(templateKey);
+    if (!fallback) return;
+    let next = fallback;
+    try {
+      const res = await fetch(
+        `/api/app/sales-partner/email-studio?templateKey=${encodeURIComponent(templateKey)}&locale=${encodeURIComponent(draftLocale)}`,
+      );
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        draft?: EmailStudioDraft | null;
+        reason?: string;
+      };
+      if (res.ok && json.ok && json.draft) {
+        next = json.draft;
+      } else if (json.reason === "core_unavailable") {
+        setActionNotice(studio.persistenceBlocked);
+      }
+      const historyRes = await fetch(
+        `/api/app/sales-partner/email-studio?templateKey=${encodeURIComponent(templateKey)}&locale=${encodeURIComponent(draftLocale)}&history=1`,
+      );
+      const historyJson = (await historyRes.json().catch(() => ({}))) as {
+        ok?: boolean;
+        history?: typeof historyRows;
+      };
+      setHistoryRows(historyRes.ok && historyJson.ok && Array.isArray(historyJson.history) ? historyJson.history : []);
+    } catch {
+      setHistoryRows([]);
+    }
     setDraft(next);
     setSelectedSectionId(next.sections.find((s) => !s.locked)?.id ?? null);
     setMode("editor");
+  }
+
+  async function saveDraft() {
+    if (!draft || !saveGate.allowed || actionBusy) return;
+    setActionBusy(true);
+    setActionNotice(null);
+    try {
+      const payload = syncDraftFromSections(draft);
+      const res = await fetch("/api/app/sales-partner/email-studio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "save",
+          draft: payload,
+          expectedRevision: payload.revision,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        draft?: EmailStudioDraft;
+        reason?: string;
+      };
+      if (!res.ok || !json.ok || !json.draft) {
+        setActionNotice(
+          json.reason === "conflict"
+            ? studio.draftNote
+            : json.reason === "core_unavailable"
+              ? studio.persistenceBlocked
+              : studio.persistenceBlocked,
+        );
+        return;
+      }
+      setDraft(json.draft);
+      setActionNotice(studio.draftNote);
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
+  async function activateDraft() {
+    if (!draft || !activateGate.allowed || actionBusy) return;
+    if (!draft.revision) {
+      setActionNotice(studio.draftNote);
+      return;
+    }
+    setActionBusy(true);
+    setActionNotice(null);
+    try {
+      const res = await fetch("/api/app/sales-partner/email-studio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "activate",
+          templateKey: draft.templateKey,
+          locale: draft.locale,
+          expectedRevision: draft.revision,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        draft?: EmailStudioDraft;
+        reason?: string;
+      };
+      if (!res.ok || !json.ok || !json.draft) {
+        setActionNotice(
+          json.reason === "conflict" ? studio.draftNote : studio.publishBlocked,
+        );
+        return;
+      }
+      setDraft(json.draft);
+      setActionNotice(studio.activeNote);
+    } finally {
+      setActionBusy(false);
+    }
   }
 
   function patchDraft(updater: (current: EmailStudioDraft) => EmailStudioDraft) {
@@ -158,17 +264,34 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     });
   }
 
-  function restoreOriginal() {
+  async function restoreOriginal() {
     if (!draft) return;
     if (typeof window !== "undefined" && !window.confirm(studio.restoreConfirm)) return;
-    const next = createEmailStudioDraftFromTemplate(
-      draft.templateKey,
-      draft.locale,
-      draft.senderDisplayName,
-    );
-    if (!next) return;
-    setDraft(next);
-    setSelectedSectionId(next.sections.find((s) => !s.locked)?.id ?? null);
+    setActionBusy(true);
+    setActionNotice(null);
+    try {
+      await fetch("/api/app/sales-partner/email-studio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "restore",
+          templateKey: draft.templateKey,
+          locale: draft.locale,
+        }),
+      });
+      const next = createEmailStudioDraftFromTemplate(
+        draft.templateKey,
+        draft.locale,
+        draft.senderDisplayName,
+      );
+      if (!next) return;
+      setDraft(next);
+      setSelectedSectionId(next.sections.find((s) => !s.locked)?.id ?? null);
+      setHistoryRows([]);
+      setActionNotice(studio.originalNote);
+    } finally {
+      setActionBusy(false);
+    }
   }
 
   function switchLocale(nextLocale: string) {
@@ -559,18 +682,24 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         <div className="flex flex-wrap gap-2 border-t border-[color:var(--aipify-border)] pt-4">
           <button
             type="button"
-            disabled
-            title={studio.persistenceBlocked}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white opacity-60"
+            disabled={!saveGate.allowed || actionBusy}
+            onClick={() => void saveDraft()}
+            title={saveGate.allowed ? studio.saveDraft : studio.persistenceBlocked}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white ${
+              !saveGate.allowed || actionBusy ? "opacity-60" : ""
+            }`}
           >
             <Save className="h-4 w-4" aria-hidden />
             {studio.saveDraft}
           </button>
           <button
             type="button"
-            disabled
-            title={studio.publishBlocked}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-500 px-3 text-sm font-medium text-emerald-700 opacity-60"
+            disabled={!activateGate.allowed || actionBusy || !draft.revision}
+            onClick={() => void activateDraft()}
+            title={activateGate.allowed ? studio.activate : studio.publishBlocked}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border border-emerald-500 px-3 text-sm font-medium text-emerald-700 ${
+              !activateGate.allowed || actionBusy || !draft.revision ? "opacity-60" : ""
+            }`}
           >
             <CheckCircle2 className="h-4 w-4" aria-hidden />
             {studio.activate}
@@ -586,23 +715,32 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
           </button>
           <button
             type="button"
-            onClick={restoreOriginal}
+            disabled={actionBusy}
+            onClick={() => void restoreOriginal()}
             className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
           >
             <RotateCcw className="h-4 w-4" aria-hidden />
             {studio.restoreOriginal}
           </button>
-          <p className="w-full text-xs text-[color:var(--aipify-text-muted)]">
-            {!saveGate.allowed
-              ? studio.persistenceBlocked
-              : !activateGate.allowed
-                ? studio.publishBlocked
-                : !testGate.allowed
-                  ? studio.testSendBlocked
-                  : transportGates.productionSend
-                    ? studio.transportBlocked
-                    : studio.transportBlocked}
+          <p className="w-full text-xs text-[color:var(--aipify-text-muted)]" role="status">
+            {actionNotice ??
+              (!testGate.allowed ? studio.testSendBlocked : studio.transportBlocked)}
+            {!transportGates.productionSend ? ` · ${studio.transportBlocked}` : null}
           </p>
+          {historyRows.length ? (
+            <div className="w-full space-y-1">
+              <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+                {studio.history}
+              </p>
+              <ul className="space-y-1 text-xs text-[color:var(--aipify-text-secondary)]">
+                {historyRows.slice(0, 8).map((row) => (
+                  <li key={row.id}>
+                    {row.versionStatus} · {row.subject} · {row.updatedAt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
 
         <ProductOfAipifyFooter module="sales_partner" contentKey="email_studio_v1" />

@@ -15,11 +15,11 @@ import {
 import { listMerchantProgramEmailTemplates } from "@/lib/sales-partner-commercial-product/email-templates";
 import { salesPartnerEmailSendGates } from "@/lib/sales-partner-commercial-product/email-engine";
 
-assert.equal(EMAIL_STUDIO_PERSISTENCE_ACTIVATED, false);
-assert.equal(EMAIL_STUDIO_PUBLISH_ACTIVATED, false);
+assert.equal(EMAIL_STUDIO_PERSISTENCE_ACTIVATED, true);
+assert.equal(EMAIL_STUDIO_PUBLISH_ACTIVATED, true);
 assert.equal(EMAIL_STUDIO_TEST_SEND_ACTIVATED, false);
-assert.equal(gateEmailStudioSaveDraft().allowed, false);
-assert.equal(gateEmailStudioActivate().allowed, false);
+assert.equal(gateEmailStudioSaveDraft().allowed, true);
+assert.equal(gateEmailStudioActivate().allowed, true);
 assert.equal(gateEmailStudioTestSend().allowed, false);
 assert.equal(salesPartnerEmailSendGates().productionSend, false);
 assert.equal(salesPartnerEmailSendGates().stagingSend, false);
