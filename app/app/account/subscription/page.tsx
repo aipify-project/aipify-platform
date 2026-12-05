@@ -25,6 +25,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadWebsiteKompisOwnedSites } from "@/lib/website-kompis-site-context";
 import { loadAccountCompanyProfile } from "@/lib/app/account-profile/load-company-profile";
+import { isInvoiceAddressPlaceholder } from "@/lib/platform-portal/customer-company-address";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 
 type PageProps = {
@@ -74,12 +75,14 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
       const admin = createServiceRoleClient();
       const profile = await loadAccountCompanyProfile(admin, customerId);
       if (profile.readState === "ready") {
-        paymentAddress = {
+        const candidate = {
           street: profile.invoiceStreet ?? profile.street,
           postalCode: profile.invoicePostalCode ?? profile.postalCode,
           city: profile.invoiceCity ?? profile.city,
           country: profile.invoiceCountry ?? profile.country,
         };
+        // Core seed placeholders must not render as a real invoice address.
+        paymentAddress = isInvoiceAddressPlaceholder(candidate) ? null : candidate;
       }
     }
   } catch {
