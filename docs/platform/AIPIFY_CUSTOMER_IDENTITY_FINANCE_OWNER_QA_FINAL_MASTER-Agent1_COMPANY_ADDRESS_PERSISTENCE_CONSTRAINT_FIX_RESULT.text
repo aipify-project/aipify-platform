@@ -86,3 +86,15 @@ Await owner YES for Staging then Production SQL packs. No unauthorized Productio
 
 Immutable GitHub commit: 199ea642786c76d68ed63940b73f58eac7af8a29
 https://github.com/aipify-project/aipify-platform/commit/199ea642786c76d68ed63940b73f58eac7af8a29
+
+
+================================================================================
+ORDINARY CODE LIVE (2026-12-05)
+================================================================================
+PR #884 MERGED: c41f2dc28d8cdfbe93529e4f71b45f9540ad8845
+Vercel aipify-platform + aipify-platform-iz5z commit status: success
+Production deployments created for merge SHA.
+SQL_APPLY remains NO until exact YES tokens for constraint-fix V2 (+ optional create-registration).
+Accepted finance KPI/lifetime presentation: untouched.
+MRR/ARR: queued.
+STOP.
