@@ -441,6 +441,13 @@ export type SalesPartnerCommercialLabels = {
   cicWizardScopesConfirm: string;
   cicWizardAuthorizeHeading: string;
   cicWizardAuthorizeBody: string;
+  cicWizardPlatformCredHeading: string;
+  cicWizardPlatformCredBody: string;
+  cicWizardMerchantAuthHeading: string;
+  cicWizardMerchantAuthBody: string;
+  cicWizardShopifyPrepHint: string;
+  cicWizardWooPrepHint: string;
+  cicWizardVaultOnlyHint: string;
   cicWizardTestHeading: string;
   cicWizardTestBody: string;
   cicWizardImportHeading: string;
@@ -1202,6 +1209,13 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     cicWizardScopesConfirm: t(`${NS}.settings.cicWizardScopesConfirm`),
     cicWizardAuthorizeHeading: t(`${NS}.settings.cicWizardAuthorizeHeading`),
     cicWizardAuthorizeBody: t(`${NS}.settings.cicWizardAuthorizeBody`),
+    cicWizardPlatformCredHeading: t(`${NS}.settings.cicWizardPlatformCredHeading`),
+    cicWizardPlatformCredBody: t(`${NS}.settings.cicWizardPlatformCredBody`),
+    cicWizardMerchantAuthHeading: t(`${NS}.settings.cicWizardMerchantAuthHeading`),
+    cicWizardMerchantAuthBody: t(`${NS}.settings.cicWizardMerchantAuthBody`),
+    cicWizardShopifyPrepHint: t(`${NS}.settings.cicWizardShopifyPrepHint`),
+    cicWizardWooPrepHint: t(`${NS}.settings.cicWizardWooPrepHint`),
+    cicWizardVaultOnlyHint: t(`${NS}.settings.cicWizardVaultOnlyHint`),
     cicWizardTestHeading: t(`${NS}.settings.cicWizardTestHeading`),
     cicWizardTestBody: t(`${NS}.settings.cicWizardTestBody`),
     cicWizardImportHeading: t(`${NS}.settings.cicWizardImportHeading`),

@@ -1044,7 +1044,14 @@
       "cicPaymentsAdvancedHint": "Direkte betalingsadaptere er reservert for et fremtidig avansert område. Bruk butikk-tilkoblingen for ordre- og betalingsbevis.",
       "cicEvidenceMock": "Mock-katalog — ikke en live butikk-tilkobling",
       "cicImportDraftOnlyHint": "Valgte produkter importeres kun som utkast. Sett provisjon og publiser når de er klare — aldri automatisk publisert.",
-      "cicImportDraftResult": "Importerte {count} produkter som utkast. Publiseringsstatus: {publish}."
+      "cicImportDraftResult": "Importerte {count} produkter som utkast. Publiseringsstatus: {publish}.",
+      "cicWizardPlatformCredHeading": "Plattform-applegitimasjon (Aipify Group)",
+      "cicWizardPlatformCredBody": "Shopify-appklientlegitimasjon og WooCommerce-partnerinnstillinger settes én gang av Aipify-plattformoperatører — aldri limt inn i denne chatten eller kundens grensesnitt.",
+      "cicWizardMerchantAuthHeading": "Autorisering av butikk",
+      "cicWizardMerchantAuthBody": "Hvert selskap autoriserer sin egen butikk. Aipify lagrer hemmeligheter kun i Core-hvelvet etter lagring; klartekst returneres aldri.",
+      "cicWizardShopifyPrepHint": "Shopify bruker OAuth med dokumenterte rettigheter. Live autorisering er blokkert til eier gir YES for merchant-applegitimasjon.",
+      "cicWizardWooPrepHint": "WooCommerce bruker butikk-URL og API-nøkler som samles én gang via sikker hvelvstrøm (lagre → test → aktiver).",
+      "cicWizardVaultOnlyHint": "Skriv aldri nøkler i chat. Bruk Aipifys hvelvtilkobling når legitimasjon er godkjent."
     },
     "recruitment": {
       "title": "Rekrutteringsside",

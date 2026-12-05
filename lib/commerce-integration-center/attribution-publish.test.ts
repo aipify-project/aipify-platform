@@ -148,9 +148,12 @@ import { planProductImport } from "./import-model";
   assert.equal(bulk.published[0]?.index, 1);
 }
 
-// Attribution proposal never activates economics
+// Attribution proposal never activates economics; window default unset
 {
+  const unset = defaultCicAttributionPolicyProposal();
+  assert.equal(unset.windowDays, null);
   const policy = defaultCicAttributionPolicyProposal({ windowDays: 30 });
+  assert.equal(policy.windowDays, 30);
   assert.equal(policy.economicActivation, "not_activated");
   assert.equal(policy.commissionFromClickAlone, false);
   const decision = evaluateCicAttributionEligibility(policy, {

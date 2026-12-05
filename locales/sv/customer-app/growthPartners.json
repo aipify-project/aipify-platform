@@ -1044,7 +1044,14 @@
       "cicPaymentsAdvancedHint": "Direkta betalningsadaptrar är reserverade för ett framtida avancerat område. Använd butiksanslutningen för order- och betalningsbevis.",
       "cicEvidenceMock": "Mockkatalog — inte en live butiksanslutning",
       "cicImportDraftOnlyHint": "Valda produkter importeras endast som utkast. Ange provision och publicera när de är klara — aldrig automatiskt publicerade.",
-      "cicImportDraftResult": "Importerade {count} produkter som utkast. Publiceringsstatus: {publish}."
+      "cicImportDraftResult": "Importerade {count} produkter som utkast. Publiceringsstatus: {publish}.",
+      "cicWizardPlatformCredHeading": "Plattformsappuppgifter (Aipify Group)",
+      "cicWizardPlatformCredBody": "Shopify-appuppgifter och WooCommerce-partnerinställningar konfigureras en gång av Aipify-plattformsoperatörer — klistras aldrig in i denna chatt eller kundgränssnitt.",
+      "cicWizardMerchantAuthHeading": "Auktorisering av butik",
+      "cicWizardMerchantAuthBody": "Varje företag auktoriserar sin egen butik. Aipify lagrar hemligheter endast i Core-valvet efter sparning; klartext returneras aldrig.",
+      "cicWizardShopifyPrepHint": "Shopify använder OAuth med dokumenterade behörigheter. Live-auktorisering blockeras tills ägaren ger YES för merchant-appuppgifter.",
+      "cicWizardWooPrepHint": "WooCommerce använder butiks-URL och API-nycklar som samlas in en gång via säker valvström (spara → testa → aktivera).",
+      "cicWizardVaultOnlyHint": "Ange aldrig nycklar i chatten. Använd Aipifys valvanslutning när uppgifter är godkända."
     },
     "recruitment": {
       "title": "Rekryteringssida",

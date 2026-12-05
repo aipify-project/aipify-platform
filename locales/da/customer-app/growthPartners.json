@@ -1044,7 +1044,14 @@
       "cicPaymentsAdvancedHint": "Direkte betalingsadaptere er reserveret til et fremtidigt avanceret område. Brug butiksforbindelsen til ordre- og betalingsbevis.",
       "cicEvidenceMock": "Mock-katalog — ikke en live butiksforbindelse",
       "cicImportDraftOnlyHint": "Valgte produkter importeres kun som kladder. Angiv provision og publicér, når de er klar — aldrig automatisk publiceret.",
-      "cicImportDraftResult": "Importerede {count} produkter som kladder. Publiceringsstatus: {publish}."
+      "cicImportDraftResult": "Importerede {count} produkter som kladder. Publiceringsstatus: {publish}.",
+      "cicWizardPlatformCredHeading": "Platform-applegitimationsoplysninger (Aipify Group)",
+      "cicWizardPlatformCredBody": "Shopify-appoplysninger og WooCommerce-partnerindstillinger konfigureres én gang af Aipify-platformoperatører — indsættes aldrig i denne chat eller kunde-UI.",
+      "cicWizardMerchantAuthHeading": "Autorisering af butik",
+      "cicWizardMerchantAuthBody": "Hver virksomhed autoriserer sin egen butik. Aipify gemmer hemmeligheder kun i Core-hvælvet efter gem; klartekst returneres aldrig.",
+      "cicWizardShopifyPrepHint": "Shopify bruger OAuth med dokumenterede rettigheder. Live-autorisering er blokeret, indtil ejer giver YES for merchant-appoplysninger.",
+      "cicWizardWooPrepHint": "WooCommerce bruger butiks-URL og API-nøgler indsamlet én gang via sikker hvælvstrøm (gem → test → aktiver).",
+      "cicWizardVaultOnlyHint": "Indtast aldrig nøgler i chat. Brug Aipifys hvælvsforbindelse, når legitimationsoplysninger er godkendt."
     },
     "recruitment": {
       "title": "Rekrutteringsside",
