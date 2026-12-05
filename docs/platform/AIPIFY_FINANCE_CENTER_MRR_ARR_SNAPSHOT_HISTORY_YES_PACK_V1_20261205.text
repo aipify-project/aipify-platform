@@ -45,14 +45,16 @@ IMMUTABLE ARTIFACTS
 
 Immutable SQL artifact commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
 Pack stamp commit: ab96dd1c104bf7127de046fda3806d9f8d571167
-Branch: agent1/finance-invoice-correction-yes-pack-20261205
-PR: https://github.com/aipify-project/aipify-platform/pull/872
+Link stamp: 085bed0c6
+PR #872 MERGED squash → main: 9748eb72ce3f9d054de83402732ce75fe0d8bd97
+Production LIVE both aliases (verified once): aipify-platform · aipify-platform-iz5z
 
-Direct links:
+Direct links (immutable seal — SHA256 unchanged):
   https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql
   https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql
-  https://github.com/aipify-project/aipify-platform/blob/ab96dd1c104bf7127de046fda3806d9f8d571167/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/085bed0c6/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/9748eb72ce3f9d054de83402732ce75fe0d8bd97/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1.sql
 
 Superseded stub (do not apply):
   docs/platform/sql-candidates/20261205200000_platform_finance_mrr_arr_snapshot_history_v1.sql

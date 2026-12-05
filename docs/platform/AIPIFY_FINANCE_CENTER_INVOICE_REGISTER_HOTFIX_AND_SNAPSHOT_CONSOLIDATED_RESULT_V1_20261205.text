@@ -1,12 +1,13 @@
-# RESULT — Invoice register LIVE verification + MRR/ARR snapshot Staging YES pack
+# RESULT — Invoice register LIVE + 42P10 hotfix evidence + MRR/ARR snapshot Staging YES pack
 Date: 2026-12-05
 Agent: 1
 SQL_APPLY (snapshot)=NO · STRIPE_WRITES=NO · AUTOMATIC_ROLLBACK=NO · FABRICATED_METRICS=NO
+HISTORICAL_BACKFILL=NO · REPLAY=NO
 
 ================================================================================
-1. INVOICE REGISTER — PRODUCTION PASS (preserved)
+1. INVOICE REGISTER — PRODUCTION PASS (preserved; verified once; no replay)
 ================================================================================
-Production ref alias: qbcqoixhrvhnuwphefvw
+Production Supabase: qbcqoixhrvhnuwphefvw
 YES alias: YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
 
 Verified once (RO, no replay):
@@ -15,30 +16,67 @@ Verified once (RO, no replay):
   verified_nok_499=1 · placeholder_in_verified=0
   eur_preserved=1 · pe_preserved=1 · spa_preserved=1 · lifetime_preserved=1
 
-Immutable sealed apply: fa84f1847159f2be7788a3df7e111fc93b2b1cee · SHA 85f7e585…
-YES pack: dd134682da0cbcad0ef24caf56dcba98878e4ac5
+Sealed apply artifact:
+  docs/platform/sql-candidates/20261205180000_production_platform_finance_invoice_register_correction_v1.sql
+  Immutable commit: fa84f1847159f2be7788a3df7e111fc93b2b1cee
+  SHA256: 85f7e585…
+YES pack commit: dd134682da0cbcad0ef24caf56dcba98878e4ac5
+
+Financial reconciliation and existing records PRESERVED (Lifetime / SPA / evt_ / EUR row intact).
 
 --------------------------------------------------------------------------------
-42P10 HOTFIX DEVIATION (outside sealed forward; already applied; no replay)
+42P10 HOTFIX — OUTSIDE EXACT APPROVED ARTIFACT (documented; no replay; no rollback)
 --------------------------------------------------------------------------------
-Root cause: DISTINCT ON (stripe_invoice_id) vs ORDER BY expression mismatch.
-Hotfix file:
-  docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
-SHA256: cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9
-Immutable delivery commit: 179440d883107068b43002ac8680968b4bc37efb
-Scope: CREATE OR REPLACE get_platform_finance_invoice_register(boolean) only
-Recovery: re-apply parent function from fa84f184 (broken) OR parent rollback DROP
-  — either requires separate owner YES. AUTOMATIC_ROLLBACK=NO. Do not replay hotfix.
-Policy: future SQL errors require a corrected sealed candidate + separate exact YES.
+Root cause: DISTINCT ON (stripe_invoice_id) ORDER BY expression mismatch → SQLSTATE 42P10.
+Hotfix was applied once after sealed forward as CREATE OR REPLACE of
+  get_platform_finance_invoice_register(boolean) only.
+
+| Field | Value |
+|-------|-------|
+| File | docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql |
+| SHA256 | cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9 |
+| Immutable delivery commit | 179440d883107068b43002ac8680968b4bc37efb |
+| Scope | CREATE OR REPLACE get_platform_finance_invoice_register(boolean) ONLY |
+| Recovery | Separate owner YES required to re-apply parent from fa84f184 OR parent rollback DROP |
+| Replay | FORBIDDEN |
+| Auto-rollback | NO |
 
 Deviation doc:
-  AIPIFY_FINANCE_CENTER_INVOICE_REGISTER_DISTINCT_ON_HOTFIX_PROTECTED_SQL_DEVIATION_V1_20261205.text
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_REGISTER_DISTINCT_ON_HOTFIX_PROTECTED_SQL_DEVIATION_V1_20261205.text
+  SHA256: aab54dae6adde42266fe0bfb1e9770b772232132420b6e2781f1257f2935698d
+
+POLICY (permanent): Future SQL errors require a corrected sealed candidate and a
+separate exact owner YES before execution. Do not replay. Do not auto-rollback.
 
 ================================================================================
-2. MRR/ARR SNAPSHOT HISTORY — APPLY-READY STAGING YES PACK (NOT EXECUTED)
+2. PR #872 MERGE + PRODUCTION LIVE (both aliases verified once)
 ================================================================================
-Token: YES_STAGING_PLATFORM_FINANCE_MRR_ARR_SNAPSHOT_HISTORY_V1_20261205
-Target: auedugihkduoaikfusqe (Production separate YES later)
+PR: https://github.com/aipify-project/aipify-platform/pull/872
+State: MERGED
+Merged at: 2026-12-05T17:33:55Z
+Merge commit (squash): 9748eb72ce3f9d054de83402732ce75fe0d8bd97
+
+Production LIVE — both aliases verified once (GitHub Deployments API):
+
+| Alias | Environment | Deploy id | State | Completed |
+|-------|-------------|-----------|-------|-----------|
+| aipify-platform | Production – aipify-platform | 8313100770 | success | 2026-12-05T17:39:31Z |
+| aipify-platform-iz5z | Production – aipify-platform-iz5z | 8313096020 | success | 2026-12-05T17:39:07Z |
+
+Commit statuses: both Vercel contexts success for 9748eb72…
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/8sBEX8YXQepurbMRFA8r4At9JPZa
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/Evu6geEixRQtzQKbYziB4quTtoJw
+
+No #851 rebuild. No redundant builds. No repeated financial investigations.
+
+================================================================================
+3. MRR/ARR SNAPSHOT HISTORY — APPLY-READY STAGING YES PACK (NOT EXECUTED)
+================================================================================
+Exact token (required before any apply):
+  YES_STAGING_PLATFORM_FINANCE_MRR_ARR_SNAPSHOT_HISTORY_V1_20261205
+
+Target when authorized: Staging auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw requires a SEPARATE exact YES after Staging E2E.
 
 | Artifact | SHA256 |
 |----------|--------|
@@ -46,34 +84,49 @@ Target: auedugihkduoaikfusqe (Production separate YES later)
 | Rollback …_rollback.sql | d9e06a32ee5aaf742e896697e0cd8a9a7f301687469e28fb6ce270a42dbd1807 |
 | Verify RO …_verify_readonly.sql | 3e9af3a28d558da4e47f9721aea1f200ca9e51362ba6b536ba04d6051350d69b |
 
+Immutable SQL seal commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
+YES pack stamp: ab96dd1c104bf7127de046fda3806d9f8d571167 / links 085bed0c6
+On main via merge: 9748eb72ce3f9d054de83402732ce75fe0d8bd97
+
 YES pack:
   docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
 
-Installs: daily immutable snapshot storage · UTC-today capture only · currency MRR/ARR ·
-eligible recurring only · idempotent · audit · metric_series wiring · cron route
-No invented historical MRR/ARR. Gaps unavailable. Verified zero ≠ missing data.
+Installs (when YES only):
+  - platform_finance_mrr_arr_daily_snapshots (immutable daily currency MRR/ARR)
+  - platform_finance_mrr_arr_snapshot_audit
+  - _platform_finance_eligible_recurring_subscriptions_core()
+  - capture_platform_finance_mrr_arr_daily_snapshot(date) — UTC-today only, idempotent
+  - get_platform_finance_metric_series mrr/arr → snapshots; cash path unchanged
+  - Cron: /api/cron/platform-finance-mrr-arr-snapshot (CRON_SECRET) · vercel 20 1 * * *
+
+Eligibility: verified recurring only. Excludes Lifetime, free, platform-own,
+SPA one-time, invoice placeholders. Annual → /12. Cancellations/upgrades appear
+on subsequent day captures only. No invented history. Gaps → unavailable.
+Verified zero ≠ missing data. Shared Finance + Dashboard chart contracts.
+Secure admin access via is_platform_admin(). No competing financial registry.
+Superseded stub 20261205200000 — do not apply.
+
+Direct links (immutable seal):
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/085bed0c6/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
 
 ================================================================================
-3. UI / SHARED CONTRACTS
+4. UI / SHARED CONTRACTS (LIVE on Production code)
 ================================================================================
-finance_metrics_v1_20261205 · finance_invoice_register_v1_20261205
-Finance Overview + Platform Dashboard MRR/ARR series charts + i18n
-Cron: /api/cron/platform-finance-mrr-arr-snapshot (CRON_SECRET) · vercel 20 1 * * *
+Definition: finance_metrics_v1_20261205 · finance_invoice_register_v1_20261205
+Contract: lib/platform-portal/finance-metrics-contract.ts
+Panels: Invoice Register · Billing Overview · Platform Dashboard MRR/ARR charts
+i18n: en/no/sv/da/pl/uk/es platform.json
+Charts show Unavailable until snapshot rows exist (honest; no invented series).
 
 ================================================================================
-4. PR #872 / LIVE
+5. OWNER NEXT (snapshot SQL still unapplied)
 ================================================================================
-Seal/delivery commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
-PR: https://github.com/aipify-project/aipify-platform/pull/872
-Merge when mandatory checks green · ordinary auto-merge · no #851 rebuild
-
-================================================================================
-5. OWNER QA (after code LIVE; snapshot SQL still unapplied until Staging YES)
-================================================================================
-1. /platform — cash NOK 499; MRR chart Unavailable until snapshots exist
-2. /platform/billing — overview KPIs + cash + MRR/ARR chart shells
-3. /platform/billing/invoices — verified cash register NOK 499; placeholder classed
-4. /platform/billing/sales — SPA NOK 499 preserved
-5. After Staging YES: capture once → metric_series mrr/arr state=value for today
+1. Review Staging YES pack — exact token above
+2. After YES_STAGING_…: apply forward once on auedugihkduoaikfusqe · verify RO · capture today
+3. Production snapshot apply requires SEPARATE exact YES after Staging E2E
+4. Do not replay invoice correction or 42P10 hotfix
 
 END RESULT — STOP
