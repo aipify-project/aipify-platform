@@ -1,0 +1,69 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — STAGING APP WRITER FLAGS + E2E YES PACK
+Exact YES required. This file grants none.
+Date: 2026-12-05 | Agent 4
+Target: Staging only (auedugihkduoaikfusqe + Staging Vercel env)
+APP_FLAG_ACTIVATION=NO until exact YES lines below
+PRODUCTION flags / Production SQL / ECONOMIC_ACTIVATION / LIVE_OAUTH / STRIPE / PAYOUTS / REFUNDS / EMAIL = NO
+
+Prerequisites (SQL complete on Staging — verified):
+  A PASS · B1 PASS · C PASS · D PASS
+  sales_links_count=1 preserved · conversion_count=0 preserved
+  economic_activation locked not_activated · window_days nullable
+
+────────────────────────────────────────
+ITEM CODE — Wire product-commission gate (required before env flip)
+────────────────────────────────────────
+Current: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED is compile-time false
+  File: lib/sales-partner-commercial-product/product-commission-register.ts
+Required delta (Staging-safe, same pattern as MERCHANT_SALES_LINK_WRITES_ACTIVATED):
+  1) Add PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED to MerchantStagingGateName + MERCHANT_STAGING_GATE_META
+  2) Resolve via resolveMerchantStagingGate(..., false)
+  3) Keep compile default false; tests remain fail-closed without Staging masters
+Does NOT: Production · economic activation · LIVE_OAUTH
+Ask:
+YES staging_code_wire_PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED_gate
+
+────────────────────────────────────────
+ITEM FLAG 1 — Product commission Core writers (Staging env)
+────────────────────────────────────────
+Requires Item CODE merged + Staging deploy green first.
+Staging env (only when AIPIFY_CORE_ENV=staging AND AIPIFY_STAGING_MERCHANT_GATES=1):
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+Effects: /api/app/sales-partner/product-commissions uses Core list/upsert/publish/archive
+Imported products remain drafts; commission mandatory before publication
+Ask:
+YES staging_env_PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED_true
+
+────────────────────────────────────────
+ITEM FLAG 2 — Sales links + collections writers (Staging env)
+────────────────────────────────────────
+Already env-gated in merchant-sales-links.ts (compile default false).
+Staging env (only when AIPIFY_CORE_ENV=staging AND AIPIFY_STAGING_MERCHANT_GATES=1):
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
+Effects: sales-links + seller collections Core persistence; curated resolve uses selected products
+Ask:
+YES staging_env_MERCHANT_SALES_LINK_WRITES_ACTIVATED_true
+
+────────────────────────────────────────
+ITEM E2E — Authorized Staging APP E2E (after FLAG 1 + FLAG 2)
+────────────────────────────────────────
+No LIVE_OAUTH · no vault credential writes · no economic activation · no Stripe/payouts/refunds/email
+Ask:
+YES staging_e2e_sp_product_collections_attribution_core_writers
+
+Pass criteria:
+  1. Import products → draft only; autoPublished=false; reload shows Core rows
+  2. Publish without commission → publish_gate_failed / blocked
+  3. Publish with commission → published; publishedOnly seller list; cross-tenant denied
+  4. Collection of 1–2 published products → resolve returns exact selection (not empty/wrong set)
+  5. Attribution upsert window_days=30 → stored; economic_activation remains not_activated
+  6. Persistence across new session/device
+  7. Existing sales-link records remain intact
+
+Delivery of this file is NOT approval.
+END.
+
+Immutable pack commit: 86ccf67d884eada6c9281803fa577334f0500550
+RESULT: https://github.com/aipify-project/aipify-platform/blob/86ccf67d884eada6c9281803fa577334f0500550/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_SQL_APPLY_RESULT.text
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/86ccf67d884eada6c9281803fa577334f0500550/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_APP_FLAGS_E2E_YES_PACK.text
+

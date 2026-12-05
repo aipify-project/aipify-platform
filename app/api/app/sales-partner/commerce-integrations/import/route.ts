@@ -16,6 +16,8 @@ import {
   OPERATIONAL_REGISTER_PERSISTENCE,
   upsertOperationalProduct,
 } from "@/lib/commerce-integration-center/operational-register";
+import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/product-commission-register";
+import { draftToUpsertRpcArgs } from "@/lib/sales-partner-commercial-product/product-commission-core";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -97,6 +99,7 @@ export async function POST(request: Request) {
 
     const programId = commercial.snapshot.program.programId;
     const imported = [];
+    const coreOn = PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED;
     for (const candidate of selected) {
       const decision = planProductImport({
         connectionId: `operational:${providerId}`,
@@ -107,29 +110,63 @@ export async function POST(request: Request) {
       });
       if (decision.action !== "insert" && decision.action !== "update_source") continue;
       const product = decision.product;
+      const draft = {
+        productName: product.title,
+        referencePriceMajor: product.priceMinor / 100,
+        currency: product.currency,
+        mode: "percent" as const,
+        fixedAmountMajor: null,
+        percentRate: null,
+        earningTrigger: "first_confirmed_payment" as const,
+        providerNamespace: providerId,
+        externalProductId: product.externalProductId,
+        externalVariantId: product.externalVariantId,
+        salesPageUrl: null,
+        shortDescription: product.description,
+        imageUrl: product.imageUrl,
+        approvalDelayDays: null,
+        manualApprovalRequired: true,
+        isSubscriptionProduct: false,
+        publicationStatus: "draft" as const,
+        excludeFromGeneralFallback: false,
+      };
+
+      if (coreOn) {
+        const { data, error } = await supabase.rpc(
+          "upsert_sales_partner_merchant_product",
+          draftToUpsertRpcArgs({
+            draft,
+            idempotencyKey: `import:${providerId}:${product.externalProductId}:${product.externalVariantId}:${crypto.randomUUID()}`,
+            sourceConnectionId: `operational:${providerId}`,
+            sourceProviderId: providerId,
+          }),
+        );
+        if (error) {
+          return NextResponse.json(
+            { ok: false, error: error.message, writesActivated: true },
+            { status: 500, headers: NO_STORE },
+          );
+        }
+        const payload = (data ?? {}) as {
+          ok?: boolean;
+          persisted?: boolean;
+          auto_published?: boolean;
+          product?: { id?: string; publication_status?: string };
+        };
+        if (!payload.ok || !payload.product?.id) continue;
+        imported.push({
+          id: payload.product.id,
+          publicationStatus: "draft" as const,
+          autoPublished: payload.auto_published === true,
+          evidence: page.evidence,
+        });
+        continue;
+      }
+
       const row = upsertOperationalProduct({
         organizationId,
         programId,
-        draft: {
-          productName: product.title,
-          referencePriceMajor: product.priceMinor / 100,
-          currency: product.currency,
-          mode: "percent",
-          fixedAmountMajor: null,
-          percentRate: null,
-          earningTrigger: "first_confirmed_payment",
-          providerNamespace: providerId,
-          externalProductId: product.externalProductId,
-          externalVariantId: product.externalVariantId,
-          salesPageUrl: null,
-          shortDescription: product.description,
-          imageUrl: product.imageUrl,
-          approvalDelayDays: null,
-          manualApprovalRequired: true,
-          isSubscriptionProduct: false,
-          publicationStatus: "draft",
-          excludeFromGeneralFallback: false,
-        },
+        draft,
         mappingStatus: product.externalVariantId ? "mapped_variant" : "mapped_product",
         sourceProviderId: providerId,
         sourceConnectionId: `operational:${providerId}`,
@@ -148,7 +185,10 @@ export async function POST(request: Request) {
         imported,
         autoPublished: false,
         evidence: page.evidence,
-        persistence: OPERATIONAL_REGISTER_PERSISTENCE,
+        writesActivated: coreOn,
+        persistence: coreOn
+          ? "sales_partner_merchant_products"
+          : OPERATIONAL_REGISTER_PERSISTENCE,
       },
       { status: 200, headers: NO_STORE },
     );

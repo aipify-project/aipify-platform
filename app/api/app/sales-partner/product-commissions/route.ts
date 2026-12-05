@@ -14,6 +14,10 @@ import {
   type ProductCommissionRegisterDraft,
 } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import {
+  coreProductRowToApiDraft,
+  draftToUpsertRpcArgs,
+} from "@/lib/sales-partner-commercial-product/product-commission-core";
+import {
   validateCicProductPublish,
   validateCicProductPublishBulk,
 } from "@/lib/commerce-integration-center/publish-gate";
@@ -27,6 +31,7 @@ import {
 } from "@/lib/commerce-integration-center/operational-register";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
+const CORE_PERSISTENCE = "sales_partner_merchant_products" as const;
 
 function draftFromBody(body: Record<string, unknown>): Partial<ProductCommissionRegisterDraft> {
   return {
@@ -62,10 +67,17 @@ function draftFromBody(body: Record<string, unknown>): Partial<ProductCommission
   };
 }
 
+function idempotencyFrom(body: Record<string, unknown> | null, prefix: string): string {
+  if (typeof body?.idempotencyKey === "string" && body.idempotencyKey.trim()) {
+    return body.idempotencyKey.trim();
+  }
+  return `${prefix}:${crypto.randomUUID()}`;
+}
+
 /**
  * Product commission register.
- * Core writers remain fail-closed until YES; operational session register enables
- * draft/publish UX without claiming Core persistence.
+ * When PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED: Core list/upsert/publish/archive.
+ * Otherwise: operational session register (non-Core).
  */
 export async function GET(request: Request) {
   try {
@@ -93,9 +105,46 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const publishedOnly = url.searchParams.get("publishedOnly") === "1";
 
+    if (PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED) {
+      const { data, error } = await supabase.rpc("list_sales_partner_merchant_products", {
+        p_program_key: "tenant_commercial",
+        p_published_only: publishedOnly,
+      });
+      if (error) {
+        return NextResponse.json(
+          { error: error.message, writesActivated: true, coreReady: true },
+          { status: 500, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as { ok?: boolean; rows?: Record<string, unknown>[] };
+      const rows = Array.isArray(payload.rows)
+        ? payload.rows.map((r) => {
+            const mapped = coreProductRowToApiDraft(r);
+            return {
+              id: mapped.id,
+              draft: mapped.draft,
+              mappingStatus: mapped.mappingStatus,
+              sourceProviderId: mapped.sourceProviderId,
+              commissionSnapshot: null,
+              updatedAt: mapped.updatedAt,
+            };
+          })
+        : [];
+      return NextResponse.json(
+        {
+          rows,
+          writesActivated: true,
+          coreReady: true,
+          persistence: CORE_PERSISTENCE,
+          persisted: true,
+          empty_verified: rows.length === 0,
+        },
+        { status: 200, headers: NO_STORE },
+      );
+    }
+
     const commercial = await readTenantCommercialLicenseForOwner(organizationId);
     const programId = commercial.ready ? commercial.snapshot.program.programId : "unknown";
-
     const rows = publishedOnly
       ? listPublishedOperationalProducts({ organizationId, programId })
       : listOperationalProducts(organizationId, programId);
@@ -110,8 +159,8 @@ export async function GET(request: Request) {
           commissionSnapshot: r.commissionSnapshot,
           updatedAt: r.updatedAt,
         })),
-        writesActivated: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
-        coreReady: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
+        writesActivated: false,
+        coreReady: false,
         persistence: OPERATIONAL_REGISTER_PERSISTENCE,
         empty_verified: rows.length === 0,
       },
@@ -172,8 +221,19 @@ export async function POST(request: Request) {
       );
     }
 
-    // Bulk publish path
+    const coreOn = PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED;
+
     if (body.action === "bulk_publish" && Array.isArray(body.rows)) {
+      if (coreOn) {
+        return NextResponse.json(
+          {
+            persisted: false,
+            writesActivated: true,
+            error: "bulk_publish_use_single_publish",
+          },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       const candidates = body.rows.map((row) => {
         const r = (row ?? {}) as Record<string, unknown>;
         return {
@@ -208,7 +268,7 @@ export async function POST(request: Request) {
         {
           persisted: false,
           persistence: OPERATIONAL_REGISTER_PERSISTENCE,
-          writesActivated: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
+          writesActivated: false,
           publishedCount: published.length,
           failureCount: bulk.failures.length,
           published: published.map((r) => ({ id: r.id, draft: r.draft })),
@@ -219,6 +279,35 @@ export async function POST(request: Request) {
     }
 
     if (body.action === "archive" && typeof body.id === "string") {
+      if (coreOn) {
+        const { data, error } = await supabase.rpc("archive_sales_partner_merchant_product", {
+          p_product_id: body.id,
+          p_confirmation: true,
+          p_idempotency_key: idempotencyFrom(body, "archive"),
+        });
+        if (error) {
+          return NextResponse.json(
+            { persisted: false, error: error.message, writesActivated: true },
+            { status: 500, headers: NO_STORE },
+          );
+        }
+        const payload = (data ?? {}) as {
+          ok?: boolean;
+          persisted?: boolean;
+          reason?: string;
+          product?: Record<string, unknown>;
+        };
+        return NextResponse.json(
+          {
+            persisted: payload.persisted === true,
+            writesActivated: true,
+            persistence: CORE_PERSISTENCE,
+            notice: payload.reason ?? null,
+            row: payload.product ?? null,
+          },
+          { status: payload.ok === true ? 200 : 400, headers: NO_STORE },
+        );
+      }
       const archived = archiveOperationalProduct(organizationId, body.id);
       if (!archived) {
         return NextResponse.json(
@@ -257,6 +346,82 @@ export async function POST(request: Request) {
             draftIssues: gate.draftIssues,
           },
           { status: 400, headers: NO_STORE },
+        );
+      }
+
+      if (coreOn) {
+        const upsertArgs = draftToUpsertRpcArgs({
+          draft: gate.draft,
+          productId: typeof body.id === "string" ? body.id : null,
+          idempotencyKey: idempotencyFrom(body, "upsert-publish"),
+          sourceProviderId:
+            typeof body.providerNamespace === "string" ? body.providerNamespace : null,
+        });
+        const upsert = await supabase.rpc("upsert_sales_partner_merchant_product", upsertArgs);
+        if (upsert.error) {
+          return NextResponse.json(
+            { persisted: false, error: upsert.error.message, writesActivated: true },
+            { status: 500, headers: NO_STORE },
+          );
+        }
+        const upsertPayload = (upsert.data ?? {}) as {
+          ok?: boolean;
+          persisted?: boolean;
+          reason?: string;
+          product?: { id?: string };
+        };
+        if (!upsertPayload.ok || !upsertPayload.product?.id) {
+          return NextResponse.json(
+            {
+              persisted: false,
+              writesActivated: true,
+              error: upsertPayload.reason ?? "upsert_failed",
+            },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        const publish = await supabase.rpc("publish_sales_partner_merchant_product", {
+          p_product_id: upsertPayload.product.id,
+          p_confirmation: true,
+          p_idempotency_key: idempotencyFrom(body, "publish"),
+        });
+        if (publish.error) {
+          return NextResponse.json(
+            { persisted: false, error: publish.error.message, writesActivated: true },
+            { status: 500, headers: NO_STORE },
+          );
+        }
+        const publishPayload = (publish.data ?? {}) as {
+          ok?: boolean;
+          persisted?: boolean;
+          reason?: string;
+          issues?: unknown;
+          product?: Record<string, unknown>;
+        };
+        if (!publishPayload.ok) {
+          return NextResponse.json(
+            {
+              persisted: false,
+              writesActivated: true,
+              error: publishPayload.reason ?? "publish_gate_failed",
+              issues: publishPayload.issues ?? null,
+            },
+            { status: 400, headers: NO_STORE },
+          );
+        }
+        return NextResponse.json(
+          {
+            persisted: true,
+            writesActivated: true,
+            persistence: CORE_PERSISTENCE,
+            autoPublished: false,
+            row: {
+              id: upsertPayload.product.id,
+              draft: { ...gate.draft, publicationStatus: "published" },
+            },
+            core: publishPayload.product ?? null,
+          },
+          { status: 200, headers: NO_STORE },
         );
       }
 
@@ -311,7 +476,7 @@ export async function POST(request: Request) {
           persisted: false,
           operationalSaved: true,
           persistence: OPERATIONAL_REGISTER_PERSISTENCE,
-          writesActivated: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED,
+          writesActivated: false,
           mappingStatus: row.mappingStatus,
           row: { id: row.id, draft: row.draft },
         },
@@ -321,9 +486,98 @@ export async function POST(request: Request) {
 
     const validated = validateProductCommissionDraft(partial);
     if (!validated.ok) {
+      // Draft-friendly Core path: allow unset commission amounts for draft upsert.
+      if (
+        !(
+          coreOn &&
+          partial.productName &&
+          partial.productName.trim() &&
+          (partial.mode === "fixed" || partial.mode === "percent")
+        )
+      ) {
+        return NextResponse.json(
+          { persisted: false, error: "validation_failed", issues: validated.issues },
+          { status: 400, headers: NO_STORE },
+        );
+      }
+    }
+
+    const draftValue =
+      validated.ok
+        ? validated.value
+        : ({
+            ...partial,
+            productName: (partial.productName ?? "").trim(),
+            currency: (partial.currency ?? "NOK").toUpperCase().slice(0, 3),
+            mode: partial.mode === "percent" ? "percent" : "fixed",
+            earningTrigger: partial.earningTrigger ?? "first_confirmed_payment",
+            publicationStatus: "draft",
+            manualApprovalRequired: partial.manualApprovalRequired !== false,
+            isSubscriptionProduct: partial.isSubscriptionProduct === true,
+            excludeFromGeneralFallback: partial.excludeFromGeneralFallback === true,
+            fixedAmountMajor: partial.fixedAmountMajor ?? null,
+            percentRate: partial.percentRate ?? null,
+            referencePriceMajor: partial.referencePriceMajor ?? null,
+            providerNamespace: partial.providerNamespace ?? null,
+            externalProductId: partial.externalProductId ?? null,
+            externalVariantId: partial.externalVariantId ?? null,
+            salesPageUrl: partial.salesPageUrl ?? null,
+            shortDescription: partial.shortDescription ?? null,
+            imageUrl: partial.imageUrl ?? null,
+            approvalDelayDays: partial.approvalDelayDays ?? null,
+          } as ProductCommissionRegisterDraft);
+
+    if (coreOn) {
+      const upsertArgs = draftToUpsertRpcArgs({
+        draft: { ...draftValue, publicationStatus: "draft" },
+        productId: typeof body.id === "string" ? body.id : null,
+        idempotencyKey: idempotencyFrom(body, "upsert-draft"),
+        sourceProviderId:
+          typeof body.providerNamespace === "string" ? body.providerNamespace : null,
+      });
+      const { data, error } = await supabase.rpc(
+        "upsert_sales_partner_merchant_product",
+        upsertArgs,
+      );
+      if (error) {
+        return NextResponse.json(
+          { persisted: false, error: error.message, writesActivated: true },
+          { status: 500, headers: NO_STORE },
+        );
+      }
+      const payload = (data ?? {}) as {
+        ok?: boolean;
+        persisted?: boolean;
+        auto_published?: boolean;
+        reason?: string;
+        product?: { id?: string; publication_status?: string };
+      };
+      if (!payload.ok || !payload.persisted || !payload.product?.id) {
+        return NextResponse.json(
+          {
+            persisted: false,
+            writesActivated: true,
+            error: payload.reason ?? "upsert_failed",
+          },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       return NextResponse.json(
-        { persisted: false, error: "validation_failed", issues: validated.issues },
-        { status: 400, headers: NO_STORE },
+        {
+          persisted: true,
+          writesActivated: true,
+          autoPublished: payload.auto_published === true,
+          persistence: CORE_PERSISTENCE,
+          row: {
+            id: payload.product.id,
+            draft: {
+              ...draftValue,
+              publicationStatus:
+                payload.product.publication_status === "published" ? "published" : "draft",
+            },
+          },
+        },
+        { status: 200, headers: NO_STORE },
       );
     }
 
@@ -331,25 +585,11 @@ export async function POST(request: Request) {
       organizationId,
       programId,
       id: typeof body.id === "string" ? body.id : undefined,
-      draft: validated.value,
-      mappingStatus: validated.mappingStatus,
+      draft: draftValue,
+      mappingStatus: validated.ok ? validated.mappingStatus : "unmapped",
       sourceProviderId:
         typeof body.providerNamespace === "string" ? body.providerNamespace : null,
     });
-
-    if (PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED) {
-      return NextResponse.json(
-        {
-          persisted: false,
-          writesActivated: true,
-          error: "core_writer_pending",
-          operationalSaved: true,
-          persistence: OPERATIONAL_REGISTER_PERSISTENCE,
-          row: { id: row.id, draft: row.draft },
-        },
-        { status: 200, headers: NO_STORE },
-      );
-    }
 
     return NextResponse.json(
       {
@@ -357,18 +597,17 @@ export async function POST(request: Request) {
         operationalSaved: true,
         writesActivated: false,
         persistence: OPERATIONAL_REGISTER_PERSISTENCE,
-        mappingStatus: validated.mappingStatus,
         row: { id: row.id, draft: row.draft },
       },
       { status: 200, headers: NO_STORE },
     );
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to save product commission";
+    const message = err instanceof Error ? err.message : "Failed to save product commissions";
     const access_state = isDatabaseExecutionError(message)
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { persisted: false, error: message, access_state },
+      { error: message, access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

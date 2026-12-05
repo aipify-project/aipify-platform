@@ -1,0 +1,43 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — STAGING APP WRITER FLAGS YES PACK (DRAFT)
+NOT AUTHORIZED FOR ACTIVATION UNTIL B1+C+D SQL POSTFLIGHT PASS.
+APP_FLAG_ACTIVATION=NO in current owner order — this draft is prepared only.
+Date: 2026-12-05 | Agent 4
+Environment: Staging auedugihkduoaikfusqe / Staging Vercel env only
+Production flags: NOT REQUESTED
+
+Prerequisites (all required before any flag YES):
+  - Item A schema PASS (done)
+  - Item B1 writers PASS
+  - Item C collections PASS
+  - Item D attribution policy config PASS
+  - sales_links_count preserved · conversion ledger preserved
+  - anon table SELECT denied · economic_activation locked not_activated
+
+────────────────────────────────────────
+FLAG 1 — Product commission Core writers (APP)
+────────────────────────────────────────
+Flip: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true (Staging env only)
+File: lib/sales-partner-commercial-product/product-commission-register.ts
+Effects: APP product-commissions / import use Core upsert/publish/archive instead of session register
+Ask (only after SQL green): YES staging_env_PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED_true
+
+────────────────────────────────────────
+FLAG 2 — Sales links + collections writers (APP)
+────────────────────────────────────────
+Flip: MERCHANT_SALES_LINK_WRITES_ACTIVATED=true (Staging env only)
+File: lib/sales-partner-commercial-product/merchant-sales-links.ts
+Effects: sales-links + seller-collections Core persistence / resolve
+Ask (only after SQL green): YES staging_env_MERCHANT_SALES_LINK_WRITES_ACTIVATED_true
+
+────────────────────────────────────────
+AUTHORIZED STAGING E2E (after flags)
+────────────────────────────────────────
+1. Import products → draft only; autoPublished=false; reload shows Core rows
+2. Publish without commission → publish_gate_failed
+3. Publish with commission → published; publishedOnly seller list; cross-tenant denied
+4. Collection of 1–2 published products → resolve returns exact selection
+5. Attribution upsert window_days=30 → stored; economic_activation=not_activated
+6. Persistence across new session/device
+
+NOT REQUESTED: Production flags · LIVE_OAUTH · vault credential writes · economic activation
+END OF DRAFT (not an activation YES).
