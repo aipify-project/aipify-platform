@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   }> = [
     { path: "", priority: 1, changeFrequency: "weekly" },
+    { path: "/sales-partner", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/kompis-web", priority: 0.8, changeFrequency: "weekly" },
     { path: "/privacy", priority: 0.4, changeFrequency: "monthly" },
     { path: "/terms", priority: 0.4, changeFrequency: "monthly" },
     { path: "/growth-partners", priority: 0.7, changeFrequency: "weekly" },

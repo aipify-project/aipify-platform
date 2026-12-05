@@ -206,7 +206,8 @@ export default function KompisWebSalesPage({
           </Link>
 
           <nav className="kompis-web-sales-nav-links" aria-label={labels.nav.product}>
-            <a href="#product">{labels.nav.product}</a>
+            <Link href="/">{labels.nav.product}</Link>
+            <Link href="/sales-partner">Sales Partner</Link>
             <a href="#how">{labels.nav.how}</a>
             <a href="#pricing">{labels.nav.pricing}</a>
             <a href="#faq">{labels.nav.faq}</a>
@@ -263,7 +264,8 @@ export default function KompisWebSalesPage({
           </div>
         </div>
         <div className="kompis-web-sales-shell kompis-web-sales-mobile-nav" aria-label={labels.nav.product}>
-          <a href="#product">{labels.nav.product}</a>
+          <Link href="/">{labels.nav.product}</Link>
+          <Link href="/sales-partner">Sales Partner</Link>
           <a href="#how">{labels.nav.how}</a>
           <a href="#pricing">{labels.nav.pricing}</a>
           <a href="#faq">{labels.nav.faq}</a>

@@ -968,5 +968,124 @@
       ]
     },
     "footerNote": "Aipify Group AS · Bergen, Noruega"
+  },
+  "publicPlatform": {
+    "nav": {
+      "products": "Productos",
+      "salesPartner": "Sales Partner",
+      "howItWorks": "Cómo funciona",
+      "pricing": "Precios",
+      "growthPartners": "Growth Partners",
+      "languageMenu": "Idioma",
+      "login": "Iniciar sesión",
+      "startFree": "Empezar gratis",
+      "menu": "Menú",
+      "privacy": "Privacidad",
+      "terms": "Términos",
+      "support": "Soporte"
+    },
+    "home": {
+      "eyebrow": "Aipify Business Operating System",
+      "title": "One platform for the products that grow your business",
+      "subtitle": "Buddy Web for your website, Sales Partner for your own seller network, and Growth Partners for Aipify subscriptions — clearly separated.",
+      "primaryCta": "Explore Sales Partner",
+      "secondaryCta": "See Buddy Web",
+      "productsTitle": "Products",
+      "productsSubtitle": "Start with what is available today.",
+      "buddyWebName": "Buddy Web",
+      "buddyWebBody": "Website companion for visitors — free plan with a verified answer allowance.",
+      "buddyWebCta": "Open Buddy Web",
+      "salesPartnerName": "Sales Partner",
+      "salesPartnerBody": "Build and manage your own seller network for your products — with branding, capacity, and commissions.",
+      "salesPartnerCta": "Sales Partner overview",
+      "growthName": "Growth Partners",
+      "growthBody": "Earn by referring Aipify subscriptions. Separate from merchant-owned Sales Partner programs.",
+      "growthCta": "Growth Partners",
+      "howTitle": "How Aipify works",
+      "howBody": "Install where your customers already are. Configure products you license. Keep people in control.",
+      "trustTitle": "Built for trust",
+      "trustBody": "Transparent licensing, privacy-first design, and honest availability — never invented claims."
+    },
+    "salesPartner": {
+      "eyebrow": "Aipify Sales Partner",
+      "title": "¿Por qué vender solo cuando puedes construir tu propio equipo de ventas?",
+      "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
+      "primaryCta": "Request Sales Partner access",
+      "secondaryCta": "See how it works",
+      "networkTitle": "Your network. Your products.",
+      "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
+      "benefitsTitle": "What you gain",
+      "benefitReach": "Reach more buyers through trusted people who already talk to your market.",
+      "benefitBrand": "Keep your own brand on recruitment pages and seller materials.",
+      "benefitCommission": "Configure legitimate single-level product commissions — not recruitment fees or downline rewards.",
+      "benefitCentral": "Manage sellers, products, and results from one workspace.",
+      "segmentsTitle": "Built for three kinds of teams",
+      "segmentEcommerce": "E-commerce — expand reach with sellers on supported commerce channels.",
+      "segmentCreators": "Creators and influencers — promote products from supported stores with trackable links.",
+      "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
+      "howTitle": "How it works",
+      "howSteps": [
+        "Connect a supported store or configure products in Aipify.",
+        "Set products, capacity, and commission rules.",
+        "Recruit and approve sellers.",
+        "Share branded links and materials.",
+        "Track verified sales and settle commissions honestly."
+      ],
+      "experienceTitle": "Seller and admin experience",
+      "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
+      "commissionTitle": "Commissions and attribution",
+      "commissionBody": "Commissions apply to verified product sales. Pending, qualified, and refunded states stay distinct. Duplicate commissions are rejected.",
+      "emailStudioTitle": "Email Studio",
+      "emailStudioBody": "Prepare branded partner emails in APP. Sending stays gated until authorized.",
+      "kompisTitle": "Companion assistance",
+      "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
+      "analyticsTitle": "Analytics",
+      "analyticsBody": "Follow program activity with honest empty and unavailable states when sources are not live.",
+      "calculatorTitle": "Illustrative turnover calculator",
+      "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
+      "calculatorSellers": "Sellers",
+      "calculatorSales": "Sales per seller / month",
+      "calculatorAov": "Average order value",
+      "calculatorCommission": "Commission % (optional)",
+      "calculatorGross": "Illustrative gross turnover",
+      "calculatorCommissionCost": "Illustrative commission cost",
+      "calculatorDisclaimer": "Assumptions are illustrative only. Results exclude taxes, refunds, chargebacks, and unpaid commissions. No income is guaranteed.",
+      "calculatorExample10": "Example: 10 sellers",
+      "calculatorExample50": "Example: 50 sellers",
+      "plansTitle": "Capacity packages",
+      "plansSubtitle": "Same product capabilities — seller capacity differs. Live checkout opens when payment gates are confirmed.",
+      "plansBestChoice": "Mejor opción",
+      "plansSellers": "{count} vendedores",
+      "plansInterestCta": "Request this package",
+      "plansPriceUnavailable": "Purchase price publishes when checkout is available. Reference capacity is shown now.",
+      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
+      "faqTitle": "Sales Partner FAQ",
+      "faqs": [
+        {
+          "q": "Is Sales Partner the same as Growth Partners?",
+          "a": "No. Sales Partner is a merchant-owned seller program for your products. Growth Partners earn by referring Aipify subscriptions."
+        },
+        {
+          "q": "Does Aipify guarantee income?",
+          "a": "No. Any calculator figures are illustrative only and never guaranteed."
+        },
+        {
+          "q": "Is Shopify approved in the App Store?",
+          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+        },
+        {
+          "q": "How do I buy a package?",
+          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+        }
+      ],
+      "trustTitle": "Privacy and trust",
+      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "finalTitle": "Ready to build your sales team?",
+      "finalBody": "Tell us which capacity package fits. We will confirm availability without inventing checkout.",
+      "finalCta": "Contact Aipify",
+      "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
+      "shopifyStatus": "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
+      "tiktokOmittedNote": "TikTok Shop is an internal future idea only and is not claimed as available here."
+    }
   }
 }

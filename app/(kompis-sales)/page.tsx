@@ -1,25 +1,29 @@
 import type { Metadata } from "next";
-import KompisWebSalesJsonLd from "@/components/marketing/kompis-web-sales/KompisWebSalesJsonLd";
-import KompisWebSalesPage from "@/components/marketing/kompis-web-sales/KompisWebSalesPage";
-import { buildKompisWebSalesMetadata } from "@/lib/marketing/kompis-web-sales/sales-metadata";
-import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
+import PublicPlatformHome from "@/components/marketing/public-platform/PublicPlatformHome";
+import { loadPublicPlatformRouteContext } from "@/lib/marketing/public-platform/route-context";
 
 /**
- * Public root `/` — owner correction: serve the approved Kompis Web sales page.
- * Same component and locale policy as `/kompis-web` (no duplicate sales UI).
+ * Public root `/` — Aipify product platform home.
+ * Buddy Web product landing remains at `/kompis-web`.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const { labels, locale } = await loadKompisWebSalesRouteContext();
-  return buildKompisWebSalesMetadata(labels, "/", locale);
+  const { labels, locale } = await loadPublicPlatformRouteContext();
+  return {
+    title: labels.home.title,
+    description: labels.home.subtitle,
+    alternates: { canonical: "https://aipify.ai/" },
+    openGraph: {
+      title: labels.home.title,
+      description: labels.home.subtitle,
+      url: "https://aipify.ai/",
+      siteName: "Aipify",
+      locale,
+      type: "website",
+    },
+  };
 }
 
-export default async function RootKompisWebSalesPage() {
-  const { locale, labels, appName } = await loadKompisWebSalesRouteContext();
-
-  return (
-    <>
-      <KompisWebSalesJsonLd />
-      <KompisWebSalesPage labels={labels} locale={locale} appName={appName} />
-    </>
-  );
+export default async function PublicPlatformRootPage() {
+  const { locale, labels, appName } = await loadPublicPlatformRouteContext();
+  return <PublicPlatformHome labels={labels} locale={locale} appName={appName} />;
 }
