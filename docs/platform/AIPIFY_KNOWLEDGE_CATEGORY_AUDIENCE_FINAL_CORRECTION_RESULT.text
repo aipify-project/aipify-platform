@@ -2,6 +2,8 @@ AIPIFY_KNOWLEDGE_CATEGORY_AUDIENCE_FINAL_CORRECTION_RESULT
 Date: 2026-12-05
 Agent: 5
 COMPLETE=false
+PR: https://github.com/aipify-project/aipify-platform/pull/859
+Commit: 6672097f6
 AUTHENTICATED_ACTOR_E2E=not_run (no actor session; owner QA required after YES apply)
 
 ROOT CAUSE
