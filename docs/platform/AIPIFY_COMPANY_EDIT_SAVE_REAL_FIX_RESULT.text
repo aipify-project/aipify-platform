@@ -1,0 +1,34 @@
+# AIPIFY_COMPANY_EDIT_SAVE_REAL_FIX — RESULT
+Date: 2026-12-05
+Commit: c9413443667090938da6bb87dedfe152f7ebb327
+PR: https://github.com/aipify-project/aipify-platform/pull/819
+Status: CODE SHIPPED — owner Production save/reload pending (not COMPLETE)
+
+## Root cause
+1. Invoice country could remain legacy full name `Norge` while company country was 2-char `No`.
+2. Server `cleanOptionalText(..., 2)` rejected `Norge` → `invalid_invoice_country`.
+3. UI mapped all `invalid_*` codes to one generic Norwegian validation message.
+4. Same-as-company did not re-derive billing when company fields changed after check.
+5. Phone required strict E.164; national numbers failed without country-aware normalize.
+
+## Fix (ordinary code — no SQL)
+- Localized country `<select>` via `listIsoAlpha2Countries(locale)`; store ISO alpha-2.
+- `normalizePlatformCountryInput` accepts No/NO/Norge/localized DisplayNames; never maps unknown→NO.
+- Same-as-company: sync on change + derive on submit + server derive when `copyCompanyToInvoice`.
+- Field-specific localized errors (en/no/sv/da/pl/uk/es).
+- Optional blank support ticket remains valid; phone national→E.164 with country dial hint.
+
+## Targeted tests
+- company-address-edit-form.test.ts: ok
+- customer-company-address-write.test.ts: ok (T1 same-as stale Norge, T2 Sweden name, unknown country)
+- T3 authorized route/RPC persistence: NOT_RUN (agent does not write real customers; owner QA after LIVE)
+
+## Owner QA after LIVE
+Route: Platform → customer detail → Firma → Rediger firma
+Expected: save succeeds; reload shows persisted company + billing; placeholder warning clears only when canonical verified complete.
+
+## Separate lane — Staging commercial deps
+YES pack: docs/platform/AIPIFY_STAGING_COMMERCIAL_DEPENDENCY_YES_PACK_V1.text
+Token: YES_STAGING_COMMERCIAL_DEPS_FOUNDATION_V1_20261205
+Foundation SHA256: 02a908c726c49bc4886d7a7441328798a62b1297dbb85cfbe675c597cb1f0728
+Not applied. YES_G/E sealed hashes unchanged. YES_F HOLD.
