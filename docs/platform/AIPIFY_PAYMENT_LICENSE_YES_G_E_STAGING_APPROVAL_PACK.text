@@ -3,6 +3,7 @@ Agent 1 | Payment/License Owner QA Closure V2
 Date: 2026-12-05
 Target project: Staging auedugihkduoaikfusqe ONLY
 Production qbcqoixhrvhnuwphefvw: untouched until separate Prod YES
+Artifact commit: 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1
 No SQL apply until exact owner tokens below.
 
 Preserved:
@@ -35,35 +36,35 @@ ARTIFACTS — SHA256 filled after commit (immutable blob links on GitHub SHA)
 ------------------------------------------------------------------------
 YES_G apply:
   supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
-  SHA256: __YES_G_SHA256__
-  Blob: https://github.com/aipify-project/aipify-platform/blob/__GIT_SHA__/supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+  SHA256: 4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
 
 YES_G rollback/recovery:
   docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
-  SHA256: __YES_G_ROLLBACK_SHA256__
-  Blob: https://github.com/aipify-project/aipify-platform/blob/__GIT_SHA__/docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
+  SHA256: 948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
   Also restore 7-arg function from:
     supabase/migrations/20261934100000_platform_portal_customer_commercial_plan.sql
 
 YES_E seed:
   docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql
-  SHA256: __YES_E_SEED_SHA256__
-  Blob: https://github.com/aipify-project/aipify-platform/blob/__GIT_SHA__/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql
+  SHA256: f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql
 
 YES_E assign:
   docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_assign_v1.sql
-  SHA256: __YES_E_ASSIGN_SHA256__
-  Blob: https://github.com/aipify-project/aipify-platform/blob/__GIT_SHA__/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_assign_v1.sql
+  SHA256: 864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_assign_v1.sql
 
 YES_E verify (read-only):
   docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
-  SHA256: __YES_E_VERIFY_SHA256__
-  Blob: https://github.com/aipify-project/aipify-platform/blob/__GIT_SHA__/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
+  SHA256: fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
 
 YES_E cleanup:
   docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
-  SHA256: __YES_E_CLEANUP_SHA256__
-  Blob: https://github.com/aipify-project/aipify-platform/blob/__GIT_SHA__/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
+  SHA256: e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
 
 Synthetic IDs:
   company  a1111111-e111-4111-8111-111111111101
