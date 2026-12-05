@@ -1,0 +1,167 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — PRODUCTION EXECUTE RESULT
+Date: 2026-12-05 | Agent 4 | helpers=0
+Target Core: qbcqoixhrvhnuwphefvw
+Immutable YES pack commit: 6b66575fc55d9db139191c6fae3e5c1449716999
+Rollback SHA256: bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
+Accepted: Staging SQL A+B1+C+D · Staging Core E2E PASS · #848 merged
+ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO · VAULT=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+PRODUCTION_FIXTURES=NO · AUTOMATIC_ROLLBACK=NO · CIC Phase B not replayed
+
+======================================================================
+OVERALL
+======================================================================
+P1 SQL A→B1→C→D: PASS (objects present; SHA matched; data preserved at 0)
+P2 env: PARTIAL_PASS with STOP note on master greenfield enable
+P3 read-only verification: PASS (no fixtures)
+Preview accidental unscoped inventory: documented · cleanup YES separate · NOT deleted
+
+======================================================================
+P1 — SQL APPLY (A → B1 → C → D)
+======================================================================
+Candidate blobs verified on disk (register_schema filename; YES pack SHA matches):
+  A  0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
+     …/20261205070000_sales_partner_merchant_product_commission_register_schema_v1.sql
+  B1 8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
+     …/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
+  C  17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+     …/20261205072000_sales_partner_seller_collections_and_link_kinds_v1.sql
+  D  a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+     …/20261205073000_sales_partner_attribution_policy_config_v1.sql
+  RB bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
+     …/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
+
+Postflight presence (Production):
+  sales_partner_program_commission_scope
+  sales_partner_merchant_products
+  sales_partner_merchant_product_mappings
+  sales_partner_merchant_product_rule_versions
+  sales_partner_merchant_seller_collections
+  sales_partner_merchant_seller_collection_items
+  sales_partner_merchant_sales_links
+  sales_partner_attribution_policy
+
+RPCs present:
+  list/upsert/publish/archive_sales_partner_merchant_product
+  list/upsert/resolve_sales_partner_seller_collection
+  upsert_sales_partner_merchant_sales_link_v2
+  get/upsert_sales_partner_attribution_policy
+
+Grants: writer RPCs anon EXECUTE=false · authenticated=true
+  resolve_sales_partner_seller_collection anon EXECUTE=true (intentional public curated resolve; Staging-aligned)
+RLS=true on products, mappings, collections, collection_items, attribution_policy
+link_kind + product_id + collection_id columns on sales_links
+economic_activation CHECK = 'not_activated' (locked)
+Preservation counts: products=0 · mappings=0 · collections=0 · collection_items=0
+  sales_links=0 · attribution_policies=0 · conversion_events=0
+No automatic rollback. No fixtures.
+
+======================================================================
+P2 — PRODUCTION ENV / GATES
+======================================================================
+PREFLIGHT inventory (both aliases aipify-platform + aipify-platform-iz5z) BEFORE writer add:
+
+  AIPIFY_CORE_ENV=production
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1          ← already live (prior activation)
+  AIPIFY_STAGING_MERCHANT_GATES=(unset)      ← OK · never set on Production
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=true  ← already live (authorized this YES)
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=(unset) ← missing
+
+  Already true under live master (NOT authorized by this YES; prior Production activation):
+    RECRUITMENT_LANDING_WRITES_ACTIVATED
+    RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+    MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+    SELLER_APPLICATION_WRITES_ACTIVATED
+    SELLER_SEAT_ACTIVATION_ACTIVATED
+    MERCHANT_MATERIALS_WRITES_ACTIVATED
+    SHARED_MARKETING_WRITES_ACTIVATED
+    SHARED_MARKETING_PUBLISH_ACTIVATED
+    SHARED_MARKETING_STORAGE_ACTIVATED
+    SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED
+
+STOP (master greenfield): Did NOT re-enable / rewrite AIPIFY_PRODUCTION_MERCHANT_GATES.
+  Reason: inventory showed master already=1 with additional dependent writers already true.
+  Enabling master from off would have unlocked unauthorized capabilities — STOP rule honored
+  by refusing greenfield master activation. Master left unchanged (already 1).
+
+Executed under this YES only:
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+    aipify-platform     env id=n1Xtq5OPhMiDU2Nd · create HTTP 201 · Production
+    aipify-platform-iz5z env id=BCGlfsFyH42xir6P · create HTTP 201 · Production
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED: verified already true · no-op
+
+POSTFLIGHT effective Production (both aliases identical):
+  AIPIFY_CORE_ENV=production
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1
+  AIPIFY_STAGING_MERCHANT_GATES=(unset)
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
+  (+ prior unauthorized-to-this-YES writers still true — out of scope; not modified)
+
+Runtime: Production deployments observed BUILDING after env create
+  aipify-platform     dpl_GCjpa99v2T3W8Ar7vYWGaRDbfHp3 · sha 30f57dce9 (#848 ancestor)
+  aipify-platform-iz5z dpl_EiRM22uGmxXTYubbktFaCbh2pQRC · sha 30f57dce9
+  No intentional redundant rebuild commanded; env mutation triggered platform rebuild.
+  Owner: confirm READY on both aliases before functional QA.
+
+======================================================================
+P3 — PRODUCTION READ-ONLY VERIFICATION
+======================================================================
+No synthetic products · collections · sales links · attribution policies.
+No Staging E2E fixture replay.
+Schema/RPC/RLS/grants/econ CHECK/link columns: PASS (see P1 postflight).
+Counts remain zero / preserved.
+
+======================================================================
+OWNER FUNCTIONAL QA PATHS (Production · authenticated owner session)
+======================================================================
+Plane: Customer APP merchant Sales Partner (not Growth Partners /platform/sellers).
+ECONOMIC_ACTIVATION remains not_activated — no payouts / Stripe / refunds.
+
+1) Products + commission register
+   UI:  /app/sales-partner/sales?tab=products
+   API: /api/app/sales-partner/product-commissions
+   Expect: draft create → commission mapping required before publish → publish/archive
+   Gate: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED under Production master
+
+2) Seller collections
+   UI:  /app/sales-partner (seller collections surface in sales/marketing flows)
+   API: Core upsert/list/resolve_sales_partner_seller_collection
+   Expect: collection CRUD · curated public resolve only for published
+
+3) Sales links (product | collection | general_store_referral)
+   UI:  /app/sales-partner/marketing?tab=links
+   API: upsert_sales_partner_merchant_sales_link_v2
+   Gate: MERCHANT_SALES_LINK_WRITES_ACTIVATED under Production master
+
+4) Attribution policy (config only)
+   Expect: get/upsert policy · economic_activation locked not_activated
+   Expect: click-alone / payment-alone commission CHECKs remain false
+
+5) Negative / isolation
+   Seller must not open merchant admin commission writers
+   Growth Partners /platform/sellers data never appears in merchant APP materials
+   No economic ledger mutation from this QA
+
+VISUAL_QA_BLOCKED for agent (Production SSO). Owner session required.
+
+======================================================================
+PREVIEW ACCIDENTAL UNSCOPED — INVENTORY ONLY (see separate cleanup YES)
+======================================================================
+Accidental unscoped Preview (gitBranch=null) created 2026-12-05 ~07:06Z on aipify-platform:
+  AIPIFY_CORE_ENV                 id=yHZCEqK5QjunPjVc · type=sensitive · target=preview
+  AIPIFY_STAGING_MERCHANT_GATES   id=jZLkrX3vpnbBgitd · type=sensitive · target=preview
+NOT deleted this turn. Cleanup YES:
+  docs/platform/AIPIFY_SALES_PARTNER_PREVIEW_UNSCOPED_ENV_CLEANUP_YES_PACK.text
+Excluded from this accident pack: older Redis/commerce Preview entries (Nov 28) · branch-scoped Staging flags.
+
+======================================================================
+VERDICT
+======================================================================
+P1_COMPLETE=true
+P2_COMPLETE=true (authorized writers only; master not rewritten; STOP note recorded)
+P3_RO_COMPLETE=true
+OWNER_QA=OUTSTANDING
+ECONOMIC_ACTIVATION=not_activated
+PREVIEW_CLEANUP=YES_PACK_READY · EXECUTED=false
+
+STOP.

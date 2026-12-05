@@ -33,6 +33,10 @@ import {
   writeRecruitmentPreviewToLocalStorage,
 } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
 import { LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
+import {
+  getCustomerActiveLocaleDefinitions,
+  isCustomerActiveLocale,
+} from "@/lib/i18n/customer-active-locale-registry";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 type Props = {
@@ -41,6 +45,25 @@ type Props = {
   /** Operator UI locale — distinct from content language being edited. */
   operatorLocale?: Locale;
 };
+
+const ACTIVE_LOCALE_BY_CODE = Object.fromEntries(
+  getCustomerActiveLocaleDefinitions().map((d) => [d.locale, d]),
+) as Record<string, ReturnType<typeof getCustomerActiveLocaleDefinitions>[number]>;
+
+function LocaleFlagMark({ locale }: { locale: Locale }) {
+  const def = ACTIVE_LOCALE_BY_CODE[locale];
+  if (!def?.flagSrc) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- small static flag SVG from public/flags
+    <img
+      src={def.flagSrc}
+      alt=""
+      width={20}
+      height={14}
+      className="h-[14px] w-5 rounded-[3px] border border-black/5 object-cover"
+    />
+  );
+}
 
 export function SalesPartnerRecruitmentSettingsPanel({
   labels,
@@ -82,9 +105,11 @@ export function SalesPartnerRecruitmentSettingsPanel({
         const landing = data?.landing ? { ...base, ...data.landing } : base;
         setDraft(landing);
         const initialLocale =
-          data?.contentLocale && RECRUITMENT_EDITABLE_LOCALES.includes(data.contentLocale)
+          data?.contentLocale && isCustomerActiveLocale(data.contentLocale)
             ? data.contentLocale
-            : operatorLocale;
+            : isCustomerActiveLocale(operatorLocale)
+              ? operatorLocale
+              : "en";
         setContentLocale(initialLocale);
         const map: RecruitmentLocaleVersionMap = {
           ...(data?.localeVersions ?? {}),
@@ -177,8 +202,9 @@ export function SalesPartnerRecruitmentSettingsPanel({
       return;
     }
     // Do not use noopener — preview tab may request payload via postMessage.
+    // Content locale drives preview chrome independently of APP UI locale.
     const previewWin = window.open(
-      "/app/sales-partner/recruitment/preview",
+      `/app/sales-partner/recruitment/preview?contentLocale=${encodeURIComponent(contentLocale)}`,
       "_blank",
       "noreferrer",
     );
@@ -310,6 +336,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 <CommissionChoiceTile
                   key={loc}
                   selected={contentLocale === loc}
+                  leading={<LocaleFlagMark locale={loc} />}
                   label={LOCALE_LABELS[loc]}
                   description={
                     (versions[loc]?.status ?? "draft") === "published"
@@ -337,6 +364,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
                       onClick={() => addLanguage(loc)}
                       className="inline-flex min-h-9 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium hover:border-[#16954B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
                     >
+                      <LocaleFlagMark locale={loc} />
                       {LOCALE_LABELS[loc]}
                     </button>
                   ))}

@@ -1,0 +1,58 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — PRODUCTION YES PACK
+Exact YES required. This file grants none.
+Date: 2026-12-05 | Agent 4
+Prerequisite: Staging SQL A+B1+C+D PASS · Staging APP gate+E2E PASS (this assignment)
+
+PRODUCTION_SQL=NO until exact YES below
+PRODUCTION_FLAGS=NO until exact YES below
+ECONOMIC_ACTIVATION=NO (locked — not requested)
+LIVE_OAUTH=NO · VAULT=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+
+────────────────────────────────────────
+ITEM P1 — Production SQL apply (A → B1 → C → D)
+────────────────────────────────────────
+Target: qbcqoixhrvhnuwphefvw only
+Immutable Staging-proven candidates (SHA256 unchanged):
+  A schema: 0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
+    file: supabase/migrations/candidates/20261205070000_sales_partner_merchant_product_commission_schema_v1.sql
+  B1 writers: 8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
+    file: supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
+  C collections: 17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+    file: supabase/migrations/candidates/20261205072000_sales_partner_seller_collections_and_link_kinds_v1.sql
+  D attribution: a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+    file: supabase/migrations/candidates/20261205073000_sales_partner_attribution_policy_config_v1.sql
+  Rollback: bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
+    file: supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
+Mandatory preflight/postflight each item. Stop on failure. No automatic rollback.
+Preserve existing sales_links + conversion ledger.
+Ask:
+YES apply_sp_product_commission_schema_production_qbcqoixhrvhnuwphefvw SHA256=0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
+YES apply_sp_product_commission_writers_v1_1_production_qbcqoixhrvhnuwphefvw SHA256=8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
+YES apply_sp_seller_collections_link_kinds_production_qbcqoixhrvhnuwphefvw SHA256=17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+YES apply_sp_attribution_policy_config_production_qbcqoixhrvhnuwphefvw SHA256=a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+
+────────────────────────────────────────
+ITEM P2 — Production APP writer flags (after P1 postflight PASS)
+────────────────────────────────────────
+Requires AIPIFY_CORE_ENV=production + AIPIFY_PRODUCTION_MERCHANT_GATES=1 + named flags.
+Never set AIPIFY_STAGING_MERCHANT_GATES on Production.
+Ask:
+YES production_env_AIPIFY_PRODUCTION_MERCHANT_GATES_1
+YES production_env_PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED_true
+YES production_env_MERCHANT_SALES_LINK_WRITES_ACTIVATED_true
+
+────────────────────────────────────────
+ITEM P3 — Production authorized E2E (after P2)
+────────────────────────────────────────
+Same criteria as Staging E2E. ECONOMIC_ACTIVATION remains not_activated.
+Ask:
+YES production_e2e_sp_product_collections_attribution_core_writers
+
+NOT REQUESTED: economic activation · live OAuth · vault · Stripe · payouts · refunds · email
+Delivery of this file is NOT approval.
+END.
+
+Immutable pack commit: 6b66575fc55d9db139191c6fae3e5c1449716999
+RESULT: https://github.com/aipify-project/aipify-platform/blob/6b66575fc55d9db139191c6fae3e5c1449716999/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_E2E_RESULT.text
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/6b66575fc55d9db139191c6fae3e5c1449716999/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_PRODUCTION_YES_PACK.text
+

@@ -1,38 +1,32 @@
 "use client";
 
-import { useMemo } from "react";
-import { useSearchParams } from "next/navigation";
-import {
-  Banknote,
-  LayoutTemplate,
-  Mail,
-  Megaphone,
-  Percent,
-  Settings2,
-  Store,
-} from "lucide-react";
+import { useEffect, useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Mail, Megaphone, Percent, Settings2, Store } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 import { CommerceIntegrationCenterPanel } from "./CommerceIntegrationCenterPanel";
 import {
-  SettingsEmptyState,
   SettingsPageHeader,
-  SettingsSectionCard,
   SettingsTabNav,
   type SettingsTabItem,
 } from "./settings/SalesPartnerSettingsChrome";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 
-type SettingsSubTab =
+/** Visible Settings tabs after Program/Settlement consolidation. */
+type VisibleSettingsTab =
   | "recruitment"
-  | "program"
   | "commission"
   | "tracking"
-  | "settlement"
   | "communication";
+
+/** Legacy deep-link tabs — redirected, never shown in nav. */
+type LegacySettingsTab = "program" | "settlement";
+
+type SettingsSubTab = VisibleSettingsTab | LegacySettingsTab;
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -40,25 +34,48 @@ type Props = {
   organizationName?: string | null;
 };
 
+const VISIBLE_TABS: VisibleSettingsTab[] = [
+  "recruitment",
+  "commission",
+  "tracking",
+  "communication",
+];
+
 /**
- * Settings Center — horizontal subtabs with icon + label (no left-nav proliferation).
- * Recruitment is the primary branding experience; Tracking hosts Commerce Integration Center.
+ * Settings Center — horizontal icon+label tabs (PR #869 chrome).
+ * Visible: Recruitment · Commission rules · Tracking and store · Sales emails.
+ * Legacy ?tab=program|settlement deep links redirect to functional destinations.
+ * Program capacity: authoritative license/entitlement (Sellers + Core snapshot).
+ * Settlement administration: Sales → Settlements.
  */
 export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName }: Props) {
   const params = useSearchParams();
+  const router = useRouter();
+
+  const rawTab = params.get("tab");
   const tab = useMemo((): SettingsSubTab => {
-    const raw = params.get("tab");
     if (
-      raw === "program" ||
-      raw === "commission" ||
-      raw === "tracking" ||
-      raw === "settlement" ||
-      raw === "communication"
+      rawTab === "program" ||
+      rawTab === "commission" ||
+      rawTab === "tracking" ||
+      rawTab === "settlement" ||
+      rawTab === "communication" ||
+      rawTab === "recruitment"
     ) {
-      return raw;
+      return rawTab;
     }
     return "recruitment";
-  }, [params]);
+  }, [rawTab]);
+
+  useEffect(() => {
+    if (tab === "program") {
+      router.replace("/app/sales-partner/settings?tab=recruitment");
+      return;
+    }
+    if (tab === "settlement") {
+      router.replace("/app/sales-partner/sales?tab=settlements");
+    }
+  }, [tab, router]);
 
   const tabs: SettingsTabItem[] = [
     {
@@ -66,12 +83,6 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
       label: labels.settingsTabRecruitment,
       href: "/app/sales-partner/settings?tab=recruitment",
       icon: Megaphone,
-    },
-    {
-      id: "program",
-      label: labels.settingsTabProgram,
-      href: "/app/sales-partner/settings?tab=program",
-      icon: LayoutTemplate,
     },
     {
       id: "commission",
@@ -86,12 +97,6 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
       icon: Store,
     },
     {
-      id: "settlement",
-      label: labels.settingsTabSettlement,
-      href: "/app/sales-partner/settings?tab=settlement",
-      icon: Banknote,
-    },
-    {
       id: "communication",
       label: labels.settingsTabCommunication,
       href: "/app/sales-partner/settings?tab=communication",
@@ -99,96 +104,47 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
     },
   ];
 
+  if (tab === "program" || tab === "settlement") {
+    return (
+      <div className="flex min-h-[200px] items-center justify-center">
+        <span className="sr-only">{labels.settingsTitle}</span>
+      </div>
+    );
+  }
+
+  const visibleTab = VISIBLE_TABS.includes(tab as VisibleSettingsTab)
+    ? (tab as VisibleSettingsTab)
+    : "recruitment";
+
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
       <SettingsPageHeader
         title={labels.settingsTitle}
-        subtitle={labels.settingsIntro}
+        subtitle={labels.settingsIntro ?? labels.settingsSubtitle}
         icon={Settings2}
       />
 
-      <SettingsTabNav ariaLabel={labels.settingsTabsAria} tabs={tabs} activeId={tab} />
+      <SettingsTabNav
+        ariaLabel={labels.settingsTabsAria ?? labels.settingsTitle}
+        tabs={tabs}
+        activeId={visibleTab}
+      />
 
-      {tab === "recruitment" ? (
+      {visibleTab === "recruitment" ? (
         <SalesPartnerRecruitmentSettingsPanel
           labels={labels}
           organizationName={organizationName}
           operatorLocale={isValidLocale(locale) ? (locale as Locale) : "en"}
         />
       ) : null}
-      {tab === "communication" ? (
+      {visibleTab === "communication" ? (
         <SalesPartnerEmailTemplatesAdminPanel labels={labels} locale={locale} />
       ) : null}
-      {tab === "commission" ? (
+      {visibleTab === "commission" ? (
         <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
       ) : null}
-      {tab === "program" ? (
-        <div className={AppLayoutClasses.sectionGap}>
-          <SettingsSectionCard
-            title={labels.settingsTabProgram}
-            description={labels.settingsProgramBody}
-            icon={LayoutTemplate}
-            statusLabel={labels.settingsBadgePrepared}
-            statusKind="information"
-          >
-            <ul className="grid gap-3 sm:grid-cols-2">
-              <li className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/50 px-4 py-3">
-                <p className="text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                  {labels.settingsProgramCapacityTitle}
-                </p>
-                <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                  {labels.settingsProgramCapacityBody}
-                </p>
-              </li>
-              <li className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/50 px-4 py-3">
-                <p className="text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                  {labels.settingsProgramInviteTitle}
-                </p>
-                <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                  {labels.settingsProgramInviteBody}
-                </p>
-              </li>
-            </ul>
-          </SettingsSectionCard>
-          <SettingsEmptyState
-            title={labels.settingsProgramNextTitle}
-            body={labels.settingsProgramNextBody}
-            icon={Megaphone}
-            statusLabel={labels.settingsBadgeReady}
-            statusKind="completed"
-            primaryHref="/app/sales-partner/settings?tab=recruitment"
-            primaryLabel={labels.settingsTabRecruitment}
-            secondaryNote={labels.settingsProgramLicenseNote}
-          />
-        </div>
-      ) : null}
-      {tab === "tracking" ? <CommerceIntegrationCenterPanel labels={labels} /> : null}
-      {tab === "settlement" ? (
-        <div className={AppLayoutClasses.sectionGap}>
-          <SettingsEmptyState
-            title={labels.settingsSettlementTitle}
-            body={labels.settingsSettlementOverview}
-            icon={Banknote}
-            statusLabel={labels.settingsBadgePrepared}
-            statusKind="information"
-            primaryHref="/app/sales-partner/sales?tab=settlements"
-            primaryLabel={labels.salesHubTabSettlements}
-            secondaryNote={labels.settingsSettlementManualNote}
-          />
-          <SettingsSectionCard
-            title={labels.settingsSettlementWhatTitle}
-            description={labels.settingsSettlementWhatBody}
-            icon={Banknote}
-            statusLabel={labels.settingsBadgeRequiresActivation}
-            statusKind="restricted"
-          >
-            <ul className="space-y-2 text-sm text-[color:var(--aipify-text-secondary)]">
-              <li>• {labels.settingsSettlementPointRecord}</li>
-              <li>• {labels.settingsSettlementPointManual}</li>
-              <li>• {labels.settingsSettlementPointNoTransfer}</li>
-            </ul>
-          </SettingsSectionCard>
-        </div>
+      {visibleTab === "tracking" ? (
+        <CommerceIntegrationCenterPanel labels={labels} />
       ) : null}
     </div>
   );

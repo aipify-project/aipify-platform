@@ -64,6 +64,9 @@ export const SALES_PARTNER_OWNER_ROUTE_ALIASES: Readonly<Record<string, string>>
   "/app/sales-partner/email-templates": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings?tab=communication`,
   "/app/settings/sales-partner/email-templates": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings?tab=communication`,
   "/app/settings/sales-partner/onboarding": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings?tab=recruitment`,
+  /** Legacy Settings tabs consolidated — capacity via license snapshot; settlement under Sales. */
+  "/app/sales-partner/settings?tab=program": `${SALES_PARTNER_OWNER_MODULE_BASE}/settings?tab=recruitment`,
+  "/app/sales-partner/settings?tab=settlement": `${SALES_PARTNER_OWNER_MODULE_BASE}/sales?tab=settlements`,
 };
 
 export function resolveSalesPartnerOwnerTab(pathname: string): SalesPartnerOwnerTabId {
