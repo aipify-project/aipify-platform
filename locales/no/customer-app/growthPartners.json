@@ -907,7 +907,7 @@
     },
     "settings": {
       "title": "Innstillinger",
-      "subtitle": "Rekrutteringsside, kommunikasjonmaler og programdetaljer for bedriftens selgerprogram.",
+      "subtitle": "Rekrutteringsside, provisjonsregler, butikksporing og salgse-poster for bedriftens selgerprogram.",
       "tabRecruitment": "Rekrutteringsside",
       "tabCommunication": "Salgs-e-poster",
       "tabProgram": "Program",

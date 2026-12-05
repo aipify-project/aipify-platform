@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
@@ -11,13 +11,17 @@ import { CommerceIntegrationCenterPanel } from "./CommerceIntegrationCenterPanel
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 
-type SettingsSubTab =
+/** Visible Settings tabs after Program/Settlement consolidation. */
+type VisibleSettingsTab =
   | "recruitment"
-  | "program"
   | "commission"
   | "tracking"
-  | "settlement"
   | "communication";
+
+/** Legacy deep-link tabs — redirected, never shown in nav. */
+type LegacySettingsTab = "program" | "settlement";
+
+type SettingsSubTab = VisibleSettingsTab | LegacySettingsTab;
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -25,37 +29,55 @@ type Props = {
   organizationName?: string | null;
 };
 
+const VISIBLE_TABS: VisibleSettingsTab[] = [
+  "recruitment",
+  "commission",
+  "tracking",
+  "communication",
+];
+
 /**
  * Settings hub — horizontal subtabs only (no left-nav proliferation).
- * Recruitment is the primary branding experience; colors are not required.
- * Tracking tab hosts Commerce Integration Center V1 (Phase A).
+ * Visible: Recruitment · Commission rules · Tracking and store · Sales emails.
+ * Legacy ?tab=program|settlement deep links redirect to functional destinations.
+ * Program capacity remains on authoritative license/entitlement (Sellers + Core snapshot).
+ * Settlement administration remains under Sales → Settlements.
+ * PR #869: green selected outlines preserved.
  */
 export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName }: Props) {
   const params = useSearchParams();
+  const router = useRouter();
+
+  const rawTab = params.get("tab");
   const tab = useMemo((): SettingsSubTab => {
-    const raw = params.get("tab");
     if (
-      raw === "program" ||
-      raw === "commission" ||
-      raw === "tracking" ||
-      raw === "settlement" ||
-      raw === "communication"
+      rawTab === "program" ||
+      rawTab === "commission" ||
+      rawTab === "tracking" ||
+      rawTab === "settlement" ||
+      rawTab === "communication" ||
+      rawTab === "recruitment"
     ) {
-      return raw;
+      return rawTab;
     }
     return "recruitment";
-  }, [params]);
+  }, [rawTab]);
 
-  const tiles: Array<{ id: SettingsSubTab; label: string; href: string }> = [
+  useEffect(() => {
+    if (tab === "program") {
+      router.replace("/app/sales-partner/settings?tab=recruitment");
+      return;
+    }
+    if (tab === "settlement") {
+      router.replace("/app/sales-partner/sales?tab=settlements");
+    }
+  }, [tab, router]);
+
+  const tiles: Array<{ id: VisibleSettingsTab; label: string; href: string }> = [
     {
       id: "recruitment",
       label: labels.settingsTabRecruitment,
       href: "/app/sales-partner/settings?tab=recruitment",
-    },
-    {
-      id: "program",
-      label: labels.settingsTabProgram,
-      href: "/app/sales-partner/settings?tab=program",
     },
     {
       id: "commission",
@@ -68,16 +90,23 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
       href: "/app/sales-partner/settings?tab=tracking",
     },
     {
-      id: "settlement",
-      label: labels.settingsTabSettlement,
-      href: "/app/sales-partner/settings?tab=settlement",
-    },
-    {
       id: "communication",
       label: labels.settingsTabCommunication,
       href: "/app/sales-partner/settings?tab=communication",
     },
   ];
+
+  if (tab === "program" || tab === "settlement") {
+    return (
+      <div className="flex min-h-[200px] items-center justify-center">
+        <span className="sr-only">{labels.settingsTitle}</span>
+      </div>
+    );
+  }
+
+  const visibleTab = VISIBLE_TABS.includes(tab as VisibleSettingsTab)
+    ? (tab as VisibleSettingsTab)
+    : "recruitment";
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
@@ -90,7 +119,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
 
       <nav className="flex flex-wrap gap-2" aria-label={labels.settingsTitle}>
         {tiles.map((t) => {
-          const selected = t.id === tab;
+          const selected = t.id === visibleTab;
           return (
             <Link
               key={t.id}
@@ -108,63 +137,21 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         })}
       </nav>
 
-      {tab === "recruitment" ? (
+      {visibleTab === "recruitment" ? (
         <SalesPartnerRecruitmentSettingsPanel
           labels={labels}
           organizationName={organizationName}
           operatorLocale={isValidLocale(locale) ? (locale as Locale) : "en"}
         />
       ) : null}
-      {tab === "communication" ? (
+      {visibleTab === "communication" ? (
         <SalesPartnerEmailTemplatesAdminPanel labels={labels} locale={locale} />
       ) : null}
-      {tab === "commission" ? (
+      {visibleTab === "commission" ? (
         <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
       ) : null}
-      {tab === "program" ? (
-        <section className={`${AppLayoutClasses.card} space-y-3`}>
-          <h2 className="font-semibold">{labels.settingsTabProgram}</h2>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.settingsProgramBody}
-          </p>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.settingsProgramConsolidateHint}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/app/sales-partner/settings?tab=recruitment"
-              className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-4 text-sm font-medium"
-            >
-              {labels.settingsTabRecruitment}
-            </Link>
-            <Link
-              href="/app/sales-partner/settings?tab=commission"
-              className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium"
-            >
-              {labels.salesHubTabRules}
-            </Link>
-          </div>
-        </section>
-      ) : null}
-      {tab === "tracking" ? (
+      {visibleTab === "tracking" ? (
         <CommerceIntegrationCenterPanel labels={labels} />
-      ) : null}
-      {tab === "settlement" ? (
-        <section className={`${AppLayoutClasses.card} space-y-3`}>
-          <h2 className="font-semibold">{labels.settingsTabSettlement}</h2>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.settingsSettlementBody}
-          </p>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-            {labels.settingsSettlementConsolidateHint}
-          </p>
-          <Link
-            href="/app/sales-partner/sales?tab=settlements"
-            className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-4 text-sm font-medium"
-          >
-            {labels.salesHubTabSettlements}
-          </Link>
-        </section>
       ) : null}
     </div>
   );

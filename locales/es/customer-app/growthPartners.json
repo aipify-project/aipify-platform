@@ -375,7 +375,7 @@
     },
     "settings": {
       "title": "Configuración",
-      "subtitle": "Página de captación, plantillas de comunicación y detalles del programa de vendedores de tu empresa.",
+      "subtitle": "Página de captación, reglas de comisión, seguimiento de tienda y correos de ventas del programa de vendedores.",
       "tabRecruitment": "Página de captación",
       "tabCommunication": "Correos de ventas",
       "tabProgram": "Programa",

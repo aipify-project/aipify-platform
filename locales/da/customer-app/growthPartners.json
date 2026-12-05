@@ -907,7 +907,7 @@
     },
     "settings": {
       "title": "Indstillinger",
-      "subtitle": "Rekrutteringsside, kommunikationsskabeloner og programdetaljer for din virksomheds sælgerprogram.",
+      "subtitle": "Rekrutteringsside, provisionsregler, butikssporing og salgsmails for virksomhedens sælgerprogram.",
       "tabRecruitment": "Rekrutteringsside",
       "tabCommunication": "Salgs-e-mails",
       "tabProgram": "Program",

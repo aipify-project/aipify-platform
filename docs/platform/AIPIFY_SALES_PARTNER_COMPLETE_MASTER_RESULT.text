@@ -1,0 +1,87 @@
+AIPIFY_SALES_PARTNER_COMPLETE_MASTER — CONSOLIDATED RESULT
+Date: 2026-12-05 | Agent 4 | helpers=0
+Branch: agent4/sales-partner-core-persistence-yes-pack-20261205
+Owner QA 17:49–17:53 accepted · PR #869 design preserved
+ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO · VAULT=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+No protected Production writes this turn. No schema changes. No competing settings system.
+
+======================================================================
+1) SETTINGS NAV CONSOLIDATION
+======================================================================
+Visible Settings tabs (only):
+  1. Recruitment
+  2. Commission rules
+  3. Tracking and store
+  4. Sales emails
+
+Hidden (not destroyed):
+  Program  → deep link ?tab=program redirects to ?tab=recruitment
+  Settlement → deep link ?tab=settlement redirects to /app/sales-partner/sales?tab=settlements
+
+Aliases in SALES_PARTNER_OWNER_ROUTE_ALIASES preserve compatible bookmarks.
+Underlying panels, Core RPCs, permissions unchanged.
+Program capacity: authoritative get_sales_partner_program_license_snapshot /
+  commercial entitlement (Sellers admin maxActiveSellers) — not a Settings duplicate.
+Settlement administration: Sales → Settlements only.
+
+======================================================================
+2) OWNER QA CORRECTIONS (included)
+======================================================================
+- Locale flags via customer-active registry (flagSrc)
+- Recruitment preview contentLocale independent of APP UI locale
+- Authorized company name from branding Core (no "Your company" placeholder)
+- Program/Settlement consolidation completed after destination verification
+- CIC logo ASSET_GAP documented; does not block independent function
+- Agent 3 Email Studio / shared branding: coordinate only — no overlapping writers
+
+======================================================================
+3) END-TO-END STATUS MATRIX
+======================================================================
+| Journey | Ordinary code | Protected gate | Status |
+|---|---|---|---|
+| Recruitment draft persistence | APP + Core writers | Production merchant gates LIVE | READY for owner QA |
+| Recruitment publish + seller apply | APP + Core | ITEM 3 YES for Production proof | GATED proof |
+| Merchant commission rules | Settings → Commission | MERCHANT_COMMISSION_RULE_WRITES LIVE | READY |
+| Shopify/Woo connection workflow | CIC wizard Phase B UI | ITEM 2 LIVE_OAUTH+VAULT YES | MOCK until YES |
+| Secure merchant auth + vault | Core secret stream | ITEM 2 | BLOCKED |
+| Product import / draft mgmt | CIC import panel + product Core | PRODUCT gate LIVE | READY (no live store until ITEM 2) |
+| Product-specific commissions | Sales → Products | PRODUCT_COMMISSION gate LIVE | READY |
+| Product/collection/general links | Marketing links + link_v2 | MERCHANT_SALES_LINK LIVE | READY |
+| Verified sale attribution + seller results | Sales hub + attribution policy | economic CHECK not_activated | RO/config only |
+| Settlement docs + history | Sales → Settlements | no payouts | READY (manual evidence) |
+
+Asset gaps (logos) do not block the rows above.
+
+======================================================================
+4) REMAINING APPROVAL PACKS
+======================================================================
+Canonical pack:
+  docs/platform/AIPIFY_SALES_PARTNER_COMPLETE_MASTER_PROTECTED_YES_PACK.text
+
+Items outstanding:
+  1) Preview unscoped env cleanup
+  2) CIC Shopify/Woo live OAuth + vault
+  3) Production recruitment publish + seller application journey proof
+  4) Economic activation (locked — not requested)
+  5) Official CIC brand kits (optional)
+
+Prior Production SQL/RESULT:
+  docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_PRODUCTION_EXECUTE_RESULT.text
+
+======================================================================
+5) ORDINARY RELEASE
+======================================================================
+Ordinary Settings consolidation + QA fold-in → PR when mandatory checks green → LIVE.
+No extra builds solely for observations. No repeated passed tests. No subagents.
+
+======================================================================
+VERDICT
+======================================================================
+SETTINGS_NAV_CONSOLIDATED=true
+FUNCTIONAL_DESTINATIONS_VERIFIED=true
+PROTECTED_OPS=awaiting_exact_YES
+OWNER_QA_ACCEPTED=true
+COMPLETE_MASTER_ORDINARY=ready_for_PR
+COMPLETE_MASTER_PROTECTED=YES_PACKS_READY
+
+STOP until owner YES for protected items or ordinary PR merge.

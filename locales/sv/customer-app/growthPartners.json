@@ -907,7 +907,7 @@
     },
     "settings": {
       "title": "Inställningar",
-      "subtitle": "Rekryteringssida, kommunikationsmallar och programdetaljer för ditt företags säljarprogram.",
+      "subtitle": "Rekryteringssida, provisionsregler, butiksspårning och försäljningsmejl för företagets säljarprogram.",
       "tabRecruitment": "Rekryteringssida",
       "tabCommunication": "Försäljningsmejl",
       "tabProgram": "Program",
