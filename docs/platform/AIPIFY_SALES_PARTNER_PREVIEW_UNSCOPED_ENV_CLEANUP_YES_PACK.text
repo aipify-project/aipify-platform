@@ -1,0 +1,83 @@
+AIPIFY_SALES_PARTNER_PREVIEW_UNSCOPED_ENV_CLEANUP — YES PACK
+Date: 2026-12-05 | Agent 4
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+EXECUTED=false · DELETED=false
+
+Context: During Staging APP flag setup on branch-scoped Preview, two Sensitive env
+entries were accidentally created WITHOUT gitBranch scope on project aipify-platform.
+They apply to ALL Preview deployments and can collide with intentional branch-scoped
+Staging gates.
+
+────────────────────────────────────────
+A) SCOPE (exact — delete ONLY these)
+────────────────────────────────────────
+Project: aipify-platform
+  projectId: prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+  team/scope: unonight-platform-s-projects (team_JX0k4xOSmGQlKDxDaka9U6PL)
+Environment: preview ONLY
+gitBranch: null (unscoped)
+
+Entry 1:
+  key: AIPIFY_CORE_ENV
+  id:  yHZCEqK5QjunPjVc
+  type: sensitive
+  target: ["preview"]
+  createdAt: 2026-12-05T07:06:07.207Z
+  value: opaque sensitive (Vercel UI confirm; expected staging if matching intent)
+
+Entry 2:
+  key: AIPIFY_STAGING_MERCHANT_GATES
+  id:  jZLkrX3vpnbBgitd
+  type: sensitive
+  target: ["preview"]
+  createdAt: 2026-12-05T07:06:28.771Z
+  value: opaque sensitive (Vercel UI confirm; expected 1 if matching intent)
+
+────────────────────────────────────────
+B) IMPACT IF LEFT
+────────────────────────────────────────
+Unscoped Preview Sensitive vars apply to every Preview deployment without a more
+specific branch override. Risk: non-Staging Preview branches inherit Staging Core
+routing / merchant master unexpectedly.
+
+────────────────────────────────────────
+C) IMPACT OF DELETE (authorized cleanup)
+────────────────────────────────────────
+Removes only the two unscoped Sensitive entries above.
+Does NOT delete:
+  - Production env (any key)
+  - Branch-scoped Preview entries on agent4/sales-partner-core-persistence-yes-pack-20261205
+  - Branch-scoped Preview entries on agent/design-pack-theme-runtime-preview-v14
+  - aipify-platform-iz5z (no matching Dec-5 unscoped AIPIFY_CORE_ENV / STAGING_MERCHANT accidents)
+  - Older Nov-28 Redis / commerce Preview entries (out of scope)
+
+────────────────────────────────────────
+D) RECOVERY
+────────────────────────────────────────
+If branch Preview breaks after delete: re-create ONLY branch-scoped entries, e.g.
+  target=preview · gitBranch=<branch> · AIPIFY_CORE_ENV=staging
+  target=preview · gitBranch=<branch> · AIPIFY_STAGING_MERCHANT_GATES=1
+Do not recreate unscoped Preview masters.
+
+────────────────────────────────────────
+E) FORBIDDEN
+────────────────────────────────────────
+No Production env deletes/edits
+No Staging Core SQL
+No Stripe / vault / email / economic activation
+No deletion of unrelated configuration
+
+────────────────────────────────────────
+OWNER REPLY TOKEN
+────────────────────────────────────────
+YES preview_unscoped_env_cleanup_aipify-platform
+  project=aipify-platform
+  projectId=prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+  delete_ids=yHZCEqK5QjunPjVc,jZLkrX3vpnbBgitd
+  keys=AIPIFY_CORE_ENV,AIPIFY_STAGING_MERCHANT_GATES
+  target=preview
+  gitBranch=null
+  production=NO
+  unrelated=NO
+
+END OF YES PACK.
