@@ -1,0 +1,13 @@
+AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_PREAPPLY_CAPTURE
+project_ref=auedugihkduoaikfusqe
+captured_at=2026-12-05T01:08:14.862Z
+forward_sha256=843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+rollback_sha256=aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+recovery=docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql → re-apply historical phase12 upsert + phase14 review function bodies; no data DELETE
+
+{
+  "project": "postgres",
+  "captured_at": "2026-12-05T01:08:14.85567+00:00",
+  "functions": [],
+  "grants": []
+}
