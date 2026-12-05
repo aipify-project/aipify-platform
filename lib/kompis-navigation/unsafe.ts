@@ -12,6 +12,28 @@ const INTERNAL_PREFIXES = [
   "/partners",
 ] as const;
 
+/** Explicit public marketing destinations only — never open-ended site crawl. */
+const PUBLIC_ALLOWED_PATHS = [
+  "/",
+  "/sales-partner",
+  "/growth-partners",
+  "/kompis-web",
+  "/contact/support",
+  "/privacy",
+  "/terms",
+  "/login",
+  "/register",
+] as const;
+
+function pathnameOnly(href: string): string {
+  const q = href.indexOf("?");
+  const h = href.indexOf("#");
+  let end = href.length;
+  if (q >= 0) end = Math.min(end, q);
+  if (h >= 0) end = Math.min(end, h);
+  return href.slice(0, end);
+}
+
 export function isSafeKompisInternalHref(value: string): boolean {
   const href = value.trim();
   if (!href) return false;
@@ -19,8 +41,10 @@ export function isSafeKompisInternalHref(value: string): boolean {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return false;
   if (href.includes("..")) return false;
   if (!(href.startsWith("/") && !href.startsWith("//"))) return false;
+  const path = pathnameOnly(href);
+  if ((PUBLIC_ALLOWED_PATHS as readonly string[]).includes(path)) return true;
   return INTERNAL_PREFIXES.some(
-    (prefix) => href === prefix || href.startsWith(prefix.endsWith("/") ? prefix : `${prefix}/`) || href === prefix,
+    (prefix) => path === prefix || path.startsWith(prefix.endsWith("/") ? prefix : `${prefix}/`) || path === prefix,
   );
 }
 

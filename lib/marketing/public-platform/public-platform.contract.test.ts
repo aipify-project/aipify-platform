@@ -58,13 +58,16 @@ const root = process.cwd();
   assert.equal(labels.hrefs.salesPartner, "/sales-partner");
   assert.ok(labels.salesPartner.faqs.length >= 3);
   assert.ok(labels.salesPartner.howSteps.length >= 7);
+  assert.ok(labels.salesPartner.howSteps.every((s) => s.title && s.body));
   assert.ok(labels.salesPartner.integrationsTitle.length > 0);
   assert.match(labels.salesPartner.benefitsTitle, /What You Gain|Det du får/i);
   assert.match(labels.salesPartner.plansTitle, /Capacity Packages|Kapasitet/i);
   assert.doesNotMatch(labels.salesPartner.shopifyStatus, /not labeled approved|internal future/i);
   assert.doesNotMatch(labels.salesPartner.finalBody, /inventing checkout/i);
+  assert.doesNotMatch(labels.salesPartner.plansPurchaseClosedNote, /owner approval|pending implementation|gate/i);
   assert.ok(labels.salesPartner.experienceAdminTitle.length > 0);
   assert.ok(labels.salesPartner.plansFeatureSame.length > 0);
+  assert.match(labels.salesPartner.plansInterestCta, /Request Access|Meld interesse|Anmäl|Tilkendegiv|Solicitar/i);
 
   const sales = parseKompisWebSalesLabels(marketing as never);
   assert.equal(sales.hrefs.salesPartner, "/sales-partner");
@@ -74,8 +77,13 @@ const root = process.cwd();
 
 {
   const layout = readFileSync(join(root, "app/(kompis-sales)/layout.tsx"), "utf8");
-  assert.match(layout, /WebsiteCompanionAssistant/);
+  assert.match(layout, /PublicAipifyKompisMount/);
+  assert.doesNotMatch(layout, /WebsiteCompanionAssistant/);
   assert.match(layout, /Does not fork/);
+
+  const marketingLayout = readFileSync(join(root, "app/(marketing)/layout.tsx"), "utf8");
+  assert.match(marketingLayout, /PublicAipifyKompisMount/);
+  assert.doesNotMatch(marketingLayout, /WebsiteCompanionAssistant/);
 
   const home = readFileSync(join(root, "app/(kompis-sales)/page.tsx"), "utf8");
   assert.match(home, /KompisWebSalesPage/);
@@ -92,13 +100,31 @@ const root = process.cwd();
   assert.match(spLanding, /sp-ribbon/);
   assert.match(spLanding, /sp-plans-grid/);
   assert.match(spLanding, /sp-hero/);
+  assert.match(spLanding, /publicSalesPartnerInterestHref/);
+  assert.match(spLanding, /sp-integration-logo-frame/);
+  assert.match(spLanding, /href="#plans"/);
   assert.doesNotMatch(spLanding, /PublicPlatformChrome/);
   assert.doesNotMatch(spLanding, /internal future idea/i);
+  assert.doesNotMatch(spLanding, /illustrationBadge/);
   // Hero must reuse APP workspace mascot, not the SP product dashboard visual.
   assert.match(
     spLanding,
     /SP_HERO_MASCOT[\s\S]*kompis_mascot_idea_facing_in\.png/,
   );
+
+  const interest = readFileSync(
+    join(root, "lib/marketing/public-platform/interest.ts"),
+    "utf8",
+  );
+  assert.match(interest, /sales_partner_interest/);
+  assert.match(interest, /capacity/);
+
+  const resolveAccess = readFileSync(
+    join(root, "lib/platform-kompis/resolve-ask-access.ts"),
+    "utf8",
+  );
+  assert.match(resolveAccess, /requested === "public"/);
+  assert.match(resolveAccess, /workspace: "public"/);
 }
 
 console.log("public-platform.contract.test.ts: PASS");

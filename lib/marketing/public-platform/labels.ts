@@ -65,7 +65,7 @@ export type SalesPartnerLandingLabels = {
   segmentBusinessTitle: string;
   segmentBusiness: string;
   howTitle: string;
-  howSteps: string[];
+  howSteps: Array<{ title: string; body: string }>;
   experienceTitle: string;
   experienceBody: string;
   experienceAdminTitle: string;
@@ -100,6 +100,7 @@ export type SalesPartnerLandingLabels = {
   plansInterestCta: string;
   plansPriceUnavailable: string;
   plansExVatHint: string;
+  plansPurchaseClosedNote: string;
   faqTitle: string;
   faqs: Array<{ q: string; a: string }>;
   trustTitle: string;
@@ -115,6 +116,17 @@ export type SalesPartnerLandingLabels = {
   integrationsWooTitle: string;
   illustrationBadge: string;
   tiktokOmittedNote: string;
+  interestFormTitle: string;
+  interestFormSubtitle: string;
+  interestSubmit: string;
+  interestSubjectPackage: string;
+  interestSubjectGeneral: string;
+  interestMessagePackage: string;
+  interestMessageGeneral: string;
+  experienceAdminFeature1: string;
+  experienceAdminFeature2: string;
+  experienceSellerFeature1: string;
+  experienceSellerFeature2: string;
 };
 
 export type PublicPlatformLabels = {
@@ -155,6 +167,53 @@ function faqList(value: unknown): Array<{ q: string; a: string }> {
       return q && a ? { q, a } : null;
     })
     .filter((row): row is { q: string; a: string } => row != null);
+}
+
+const DEFAULT_HOW_STEPS: Array<{ title: string; body: string }> = [
+  {
+    title: "Connect your store",
+    body: "Connect a supported store or configure supported products in Aipify.",
+  },
+  {
+    title: "Review products",
+    body: "Import draft products and review them before they go live.",
+  },
+  {
+    title: "Set commissions",
+    body: "Configure product and variant commissions for verified sales.",
+  },
+  {
+    title: "Brand recruitment",
+    body: "Brand and publish a recruitment page where authorized.",
+  },
+  {
+    title: "Approve sellers",
+    body: "Approve sellers within your seat allowance.",
+  },
+  {
+    title: "Share seller links",
+    body: "Share seller-specific links and materials with approved sellers.",
+  },
+  {
+    title: "Track results",
+    body: "Follow verified sales and review commissions in one workspace.",
+  },
+];
+
+function howStepList(value: unknown): Array<{ title: string; body: string }> {
+  if (!Array.isArray(value)) return DEFAULT_HOW_STEPS;
+  const out = value
+    .map((row) => {
+      if (typeof row === "string" && row.trim()) {
+        return { title: row.trim().slice(0, 48), body: row.trim() };
+      }
+      if (!row || typeof row !== "object") return null;
+      const title = str((row as { title?: unknown }).title);
+      const body = str((row as { body?: unknown }).body);
+      return title && body ? { title, body } : null;
+    })
+    .filter((row): row is { title: string; body: string } => row != null);
+  return out.length > 0 ? out : DEFAULT_HOW_STEPS;
 }
 
 export function parsePublicPlatformLabels(marketing: Record<string, unknown>): PublicPlatformLabels {
@@ -225,7 +284,7 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.subtitle,
         "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
       ),
-      primaryCta: str(sp.primaryCta, "Request Sales Partner access"),
+      primaryCta: str(sp.primaryCta, "Choose a package"),
       secondaryCta: str(sp.secondaryCta, "See how it works"),
       networkTitle: str(sp.networkTitle, "Your network. Your products."),
       networkBody: str(
@@ -261,29 +320,37 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         "Build an ambassador or partner sales layer around your offerings.",
       ),
       howTitle: str(sp.howTitle, "How It Works"),
-      howSteps: strList(sp.howSteps, [
-        "Connect a supported store or configure supported products in Aipify.",
-        "Import draft products and review them before they go live.",
-        "Configure product and variant commissions.",
-        "Brand and publish a recruitment page where authorized.",
-        "Approve sellers within your seat allowance.",
-        "Share seller-specific links and materials.",
-        "Follow verified sales and review commissions.",
-      ]),
+      howSteps: howStepList(sp.howSteps),
       experienceTitle: str(sp.experienceTitle, "Seller and Admin Experience"),
       experienceBody: str(
         sp.experienceBody,
         "Merchants manage capacity and branding. Sellers get a clear workspace for links, materials, and results.",
       ),
-      experienceAdminTitle: str(sp.experienceAdminTitle, "For your business"),
+      experienceAdminTitle: str(sp.experienceAdminTitle, "For Your Business"),
       experienceAdminBody: str(
         sp.experienceAdminBody,
         "Configure capacity, branding, products, commissions, and seller approvals in one place.",
       ),
-      experienceSellerTitle: str(sp.experienceSellerTitle, "For your sellers"),
+      experienceSellerTitle: str(sp.experienceSellerTitle, "For Your Sellers"),
       experienceSellerBody: str(
         sp.experienceSellerBody,
         "Sellers receive their own links, materials, and results for the products you approve.",
+      ),
+      experienceAdminFeature1: str(
+        sp.experienceAdminFeature1,
+        "Capacity, branding, and product commissions in one place",
+      ),
+      experienceAdminFeature2: str(
+        sp.experienceAdminFeature2,
+        "Approve sellers within your package allowance",
+      ),
+      experienceSellerFeature1: str(
+        sp.experienceSellerFeature1,
+        "Seller-specific links and materials for approved products",
+      ),
+      experienceSellerFeature2: str(
+        sp.experienceSellerFeature2,
+        "Clear results for verified sales — no guaranteed income claims",
       ),
       commissionTitle: str(sp.commissionTitle, "Commissions and attribution"),
       commissionBody: str(
@@ -305,7 +372,7 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.analyticsBody,
         "Follow program activity with clear availability when data sources are connected.",
       ),
-      calculatorTitle: str(sp.calculatorTitle, "Illustrative turnover calculator"),
+      calculatorTitle: str(sp.calculatorTitle, "Turnover Calculator"),
       calculatorSubtitle: str(
         sp.calculatorSubtitle,
         "Explore scenarios. This is not a forecast and not profit.",
@@ -331,15 +398,19 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       plansSellers: str(sp.plansSellers, "{count} sellers"),
       plansFeatureSame: str(sp.plansFeatureSame, "Same Sales Partner capabilities"),
       plansFeatureCapacity: str(sp.plansFeatureCapacity, "Up to {count} active sellers"),
-      plansInterestCta: str(sp.plansInterestCta, "Request this package"),
+      plansInterestCta: str(sp.plansInterestCta, "Request Access"),
       plansPriceUnavailable: str(
         sp.plansPriceUnavailable,
-        "Price publishes when purchase is available. Capacity is shown now.",
+        "Published prices appear here when purchase opens.",
       ),
       plansExVatHint: str(sp.plansExVatHint, "Reference monthly amount excl. VAT (when published)"),
+      plansPurchaseClosedNote: str(
+        sp.plansPurchaseClosedNote,
+        "Purchase is not open yet. Capacity is shown now — request access and we will confirm next steps.",
+      ),
       faqTitle: str(sp.faqTitle, "Sales Partner FAQ"),
       faqs: faqList(sp.faqs),
-      trustTitle: str(sp.trustTitle, "Privacy and trust"),
+      trustTitle: str(sp.trustTitle, "Privacy and Trust"),
       trustBody: str(
         sp.trustBody,
         "Customer data stays with the customer. Public pages never expose private tenant records. Review privacy, terms, and DPA from the footer.",
@@ -349,24 +420,43 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.finalBody,
         "Choose the capacity that fits your team. We will confirm availability and next steps with you.",
       ),
-      finalCta: str(sp.finalCta, "Contact Aipify"),
+      finalCta: str(sp.finalCta, "Choose a package"),
       distinctFromGrowth: str(
         sp.distinctFromGrowth,
         "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       ),
       shopifyStatus: str(
         sp.shopifyStatus,
-        "Shopify connection is being established. Not yet available in the Shopify App Store.",
+        "Shopify app registered. Not yet approved in the Shopify App Store.",
       ),
       wooCommerceStatus: str(
         sp.wooCommerceStatus,
-        "WooCommerce readiness follows verified platform support — ask us for current status.",
+        "WooCommerce status is confirmed with Aipify — ask us for current readiness.",
       ),
       integrationsTitle: str(sp.integrationsTitle, "Integrations"),
       integrationsShopifyTitle: str(sp.integrationsShopifyTitle, "Shopify"),
       integrationsWooTitle: str(sp.integrationsWooTitle, "WooCommerce"),
       illustrationBadge: str(sp.illustrationBadge, "Illustrative"),
       tiktokOmittedNote: str(sp.tiktokOmittedNote, ""),
+      interestFormTitle: str(sp.interestFormTitle, "Request Sales Partner access"),
+      interestFormSubtitle: str(
+        sp.interestFormSubtitle,
+        "This is an interest request — not a purchase. Support remains available for other questions without product context.",
+      ),
+      interestSubmit: str(sp.interestSubmit, "Send interest request"),
+      interestSubjectPackage: str(
+        sp.interestSubjectPackage,
+        "Sales Partner interest — {package} ({capacity} sellers)",
+      ),
+      interestSubjectGeneral: str(sp.interestSubjectGeneral, "Sales Partner access interest"),
+      interestMessagePackage: str(
+        sp.interestMessagePackage,
+        "I am interested in Sales Partner {package} ({capacity} active sellers). Please confirm availability and next steps. This is an interest request, not a purchase.",
+      ),
+      interestMessageGeneral: str(
+        sp.interestMessageGeneral,
+        "I am interested in Sales Partner access. Please confirm available capacity packages and next steps. This is an interest request, not a purchase.",
+      ),
     },
     hrefs: {
       home: "/",

@@ -8794,7 +8794,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Why sell alone when you can build your own sales team?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Choose a package",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -8809,13 +8809,34 @@
       "segmentBusiness": "Build an ambassador or partner sales layer around your offerings.",
       "howTitle": "How It Works",
       "howSteps": [
-        "Connect a supported store or configure supported products in Aipify.",
-        "Import draft products and review them before they go live.",
-        "Configure product and variant commissions.",
-        "Brand and publish a recruitment page where authorized.",
-        "Approve sellers within your seat allowance.",
-        "Share seller-specific links and materials.",
-        "Follow verified sales and review commissions."
+        {
+          "title": "Connect Your Store",
+          "body": "Connect a supported store or configure supported products in Aipify."
+        },
+        {
+          "title": "Review Products",
+          "body": "Import draft products and review them before they go live."
+        },
+        {
+          "title": "Set Commissions",
+          "body": "Configure product and variant commissions for verified sales."
+        },
+        {
+          "title": "Brand Recruitment",
+          "body": "Brand and publish a recruitment page where authorized."
+        },
+        {
+          "title": "Approve Sellers",
+          "body": "Approve sellers within your seat allowance."
+        },
+        {
+          "title": "Share Seller Links",
+          "body": "Share seller-specific links and materials with approved sellers."
+        },
+        {
+          "title": "Track Results",
+          "body": "Follow verified sales and review commissions in one workspace."
+        }
       ],
       "experienceTitle": "Seller and Admin Experience",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -8827,7 +8848,7 @@
       "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Follow program activity with clear availability when data sources are connected.",
-      "calculatorTitle": "Illustrative turnover calculator",
+      "calculatorTitle": "Turnover Calculator",
       "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
       "calculatorSellers": "Sellers",
       "calculatorSales": "Sales per seller / month",
@@ -8842,8 +8863,8 @@
       "plansSubtitle": "Every package includes the same Sales Partner capabilities. Capacity is what changes.",
       "plansBestChoice": "Best Choice",
       "plansSellers": "{count} sellers",
-      "plansInterestCta": "Request this package",
-      "plansPriceUnavailable": "Price publishes when purchase is available. Capacity is shown now.",
+      "plansInterestCta": "Request Access",
+      "plansPriceUnavailable": "Published prices appear here when purchase opens.",
       "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
@@ -8857,11 +8878,11 @@
         },
         {
           "q": "Is Shopify approved in the App Store?",
-          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+          "a": "A Shopify app is registered. App Store approval is not complete yet."
         },
         {
           "q": "How do I buy a package?",
-          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+          "a": "Purchase is not open yet. Request access for your chosen capacity package and Aipify will confirm next steps."
         },
         {
           "q": "Who pays seller commissions?",
@@ -8877,16 +8898,16 @@
         },
         {
           "q": "How do I get started?",
-          "a": "Request Sales Partner access through support. Live checkout opens when payment gates are confirmed — capacity information is shown honestly meanwhile."
+          "a": "Choose a capacity package and request access. Live purchase opens when Aipify confirms checkout — capacity information is shown honestly meanwhile."
         }
       ],
-      "trustTitle": "Privacy and trust",
+      "trustTitle": "Privacy and Trust",
       "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Choose the capacity that fits your team. We will confirm availability and next steps with you.",
-      "finalCta": "Contact Aipify",
+      "finalCta": "Choose a package",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
-      "shopifyStatus": "Shopify connection is being established. Not yet available in the Shopify App Store.",
+      "shopifyStatus": "Shopify app registered. Not yet approved in the Shopify App Store.",
       "integrationsTitle": "Integrations",
       "illustrationBadge": "Illustrative",
       "tiktokOmittedNote": "",
@@ -8894,18 +8915,30 @@
       "benefitBrandTitle": "Your brand",
       "benefitCommissionTitle": "Clear commissions",
       "benefitCentralTitle": "One workspace",
-      "segmentEcommerceTitle": "Online stores",
-      "segmentCreatorsTitle": "Creators and influencers",
+      "segmentEcommerceTitle": "Online Stores",
+      "segmentCreatorsTitle": "Creators and Influencers",
       "segmentBusinessTitle": "Businesses",
-      "experienceAdminTitle": "For your business",
+      "experienceAdminTitle": "For Your Business",
       "experienceAdminBody": "Configure capacity, branding, products, commissions, and seller approvals in one place.",
-      "experienceSellerTitle": "For your sellers",
+      "experienceSellerTitle": "For Your Sellers",
       "experienceSellerBody": "Sellers receive their own links, materials, and results for the products you approve.",
       "plansFeatureSame": "Same Sales Partner capabilities",
       "plansFeatureCapacity": "Up to {count} active sellers",
-      "wooCommerceStatus": "WooCommerce readiness follows verified platform support — ask us for current status.",
+      "wooCommerceStatus": "WooCommerce status is confirmed with Aipify — ask us for current readiness.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "plansPurchaseClosedNote": "Purchase is not open yet. Capacity is shown now — request access and we will confirm next steps.",
+      "experienceAdminFeature1": "Capacity, branding, and product commissions in one place",
+      "experienceAdminFeature2": "Approve sellers within your package allowance",
+      "experienceSellerFeature1": "Seller-specific links and materials for approved products",
+      "experienceSellerFeature2": "Clear results for verified sales — no guaranteed income claims",
+      "interestFormTitle": "Request Sales Partner access",
+      "interestFormSubtitle": "This is an interest request — not a purchase. Support remains available for other questions without product context.",
+      "interestSubmit": "Send interest request",
+      "interestSubjectPackage": "Sales Partner interest — {package} ({capacity} sellers)",
+      "interestSubjectGeneral": "Sales Partner access interest",
+      "interestMessagePackage": "I am interested in Sales Partner {package} ({capacity} active sellers). Please confirm availability and next steps. This is an interest request, not a purchase.",
+      "interestMessageGeneral": "I am interested in Sales Partner access. Please confirm available capacity packages and next steps. This is an interest request, not a purchase."
     }
   }
 }

@@ -237,7 +237,8 @@ assert.match(componentSource, /chat\.welcome/);
 assert.match(componentSource, /chat\.genericError/);
 
 const layoutSource = fs.readFileSync(path.join(root, "app/(marketing)/layout.tsx"), "utf8");
-assert.match(layoutSource, /<WebsiteCompanionAssistant \{\.\.\.companion\} locale=\{locale\} \/>/);
+assert.match(layoutSource, /PublicAipifyKompisMount/);
+assert.doesNotMatch(layoutSource, /WebsiteCompanionAssistant/);
 
 const errorHistory: WebsiteCompanionChatMessage[] = [
   { id: "u1", role: "user", text: "Spørsmål" },

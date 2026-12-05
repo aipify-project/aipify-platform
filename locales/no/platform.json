@@ -10223,7 +10223,8 @@
       "suggestionCustomers": "Hvor åpner jeg kundeavtaler og lisenser?",
       "openDeepLink": "Åpne",
       "suggestedActions": "Foreslåtte handlinger",
-      "openAction": "Åpne"
+      "openAction": "Åpne",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Plattform {name}",

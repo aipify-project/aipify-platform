@@ -1,0 +1,113 @@
+AIPIFY_SALES_PARTNER_COMMERCIAL_FLOW_AND_KOMPIS_V4 — RESULT (Agent 3)
+Date: 2026-12-05
+Baseline main: 0f1fc372a (PR #889 merge)
+Branch: agent/sales-partner-commercial-flow-kompis-v4-20261205
+Repo: aipify-project/aipify-platform
+Worktree: aipify-sales-partner-commercial-flow-kompis-v4-agent3
+
+================================================================================
+SUMMARY
+================================================================================
+Completed Sales Partner commercial CTA/interest contract, visual corrections from
+owner screenshots, i18n copy cleanup, and replaced legacy public WebsiteCompanion
+mount with Platform Kompis Core (workspace=public / public_aipify). Checkout remains
+Agent 1-owned and closed (purchaseUiAllowed=false). Preview-only — no LIVE merge.
+
+================================================================================
+CTA MATRIX (checkout closed)
+================================================================================
+| CTA                         | Destination                                      | Context                         | Gate        |
+|----------------------------|---------------------------------------------------|---------------------------------|-------------|
+| Hero primary               | /sales-partner#plans                              | package picker                  | interest    |
+| Hero secondary             | #how                                              | how-it-works                    | n/a         |
+| Plan Request Access (×4)   | /contact/support?intent=sales_partner_interest…   | module+level+capacity           | interest    |
+| Final CTA                  | #plans                                            | package picker                  | interest    |
+| Generic support (no params)| /contact/support                                  | ordinary support intake         | support     |
+
+Registration with Sales Partner capacity packages: NOT supported by existing
+/register PACKAGE_PLANS (ABOS starter/professional/business/enterprise only).
+Temporary path = interest intake with server-validated module/package prefill.
+No new lead DB. No paid activation from free registration/interest.
+
+Agent 1 dependency: Stripe Price IDs, Checkout session route, webhook, license
+activation. Agent 3 reuses purchaseUiAllowed=false contract — CHECKOUT_READY=NO.
+
+================================================================================
+KOMPIS RUNTIME
+================================================================================
+LEGACY (removed from public layouts):
+  Mount: WebsiteCompanionAssistant in app/(marketing)/layout.tsx and
+         app/(kompis-sales)/layout.tsx
+  Ask:   POST /api/marketing/companion/ask → askPublicPlatformCompanion
+         (legacy public companion + Website Kompis visitor paths)
+
+CANONICAL (now mounted once per public layout):
+  Mount: PublicAipifyKompisMount → PlatformKompisAssistantMount workspace=public
+  Ask:   POST /api/platform-kompis/ask with workspace=public (anonymous allowed)
+  Scope: public_aipify audience only via buildPlatformKompisScope
+  Nav:   CORE_PUBLIC_ACTION_OVERLAY (sales-partner, plans, growth-partners,
+         interest contact, kompis-web) — allowlisted hrefs only
+  Chain: Website Kompis Public Chain loaders UNTOUCHED
+
+Audience verification: resolve-ask-access grants only workspace=public without
+auth; authenticated workspaces still require login. Public nav actions use
+audiences: ["public_aipify"].
+
+KOMPIS_RUNTIME_VERIFIED: CODE_READY (contract tests). Live browser ask QA =
+OWNER_QA / Preview (SSO may block). Do not mark PASS without owner evidence.
+
+================================================================================
+VISUAL / COPY CHANGES
+================================================================================
+- Integration logos: 96–132×32–40 containers; removed Illustrative badge on
+  Shopify/WooCommerce brand marks; honest status copy
+- Seller/Admin experience: matched 16:9 media areas; admin keeps product visual;
+  seller uses balanced icon panel (no verified seller-panel screenshot asset)
+- How It Works: 7 steps with title + body + number
+- Plans: one section note while purchase closed; Request Access / Meld interesse;
+  ribbon preserved on Business 50
+- Hero image unchanged (APP kompis_mascot_idea_facing_in.png)
+- EN Title Case headings; no/sv/da/pl/uk/es natural casing
+- FAQ buy answers updated for closed checkout (no gate jargon)
+
+================================================================================
+FILES (why)
+================================================================================
+components/marketing/public-platform/SalesPartnerLandingPage.tsx — CTA + visuals
+components/marketing/public-platform/sales-partner-landing.css — logo/experience CSS
+components/marketing/PublicAipifyKompisMount.tsx — public Core mount
+components/marketing/SupportIntakeForm.tsx — interest prefill defaults
+app/(kompis-sales)/layout.tsx · app/(marketing)/layout.tsx — swap mounts
+app/(kompis-sales)/contact/support/page.tsx — interest prefill from query
+app/api/platform-kompis/ask/route.ts — marketing dict for public labels
+lib/platform-kompis/resolve-ask-access.ts — anonymous public workspace
+lib/platform-kompis/labels.ts — titlePublic
+lib/kompis-navigation/unsafe.ts · registry.ts — public allowlist + actions
+lib/marketing/public-platform/interest.ts · plans.ts · labels.ts — commercial contract
+locales/{en,no,sv,da,pl,uk,es}/marketing.json · platform.json — copy
+lib/marketing/public-platform/public-platform.contract.test.ts — contracts
+lib/marketing/website-companion-chat.test.ts — layout assertion update
+
+================================================================================
+TESTS
+================================================================================
+npx tsx lib/marketing/public-platform/public-platform.contract.test.ts → PASS
+npx tsx lib/marketing/website-companion-chat.test.ts → PASS
+npx tsx lib/kompis-navigation/kompis-navigation.test.ts → PASS
+interest+nav smoke → PASS
+
+================================================================================
+STATUS FLAGS
+================================================================================
+CODE_READY: YES (pending PR merge)
+VISUAL_EVIDENCE: BLOCKED until Preview (SSO may apply)
+OWNER_QA: PENDING
+CHECKOUT_READY: NO (Agent 1)
+KOMPIS_RUNTIME_VERIFIED: CODE_PATH_READY (Preview ask evidence pending)
+PRODUCTION_LIVE: NO
+OVERALL_COMPLETE: NO — STOP at Preview for owner visual YES
+
+================================================================================
+STOP
+================================================================================
+Await owner Preview visual approval before merge/LIVE.

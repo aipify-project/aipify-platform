@@ -5,6 +5,7 @@ import SupportIntakeForm from "@/components/marketing/SupportIntakeForm";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
+import { buildPublicSalesPartnerInterestPrefill } from "@/lib/marketing/public-platform/interest";
 import { getSupportIntakeGateState } from "@/lib/support-intake";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
 
@@ -27,24 +28,54 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ContactSupportPage() {
+type PageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
+
+function firstParam(value: string | string[] | undefined): string | null {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value) && typeof value[0] === "string") return value[0];
+  return null;
+}
+
+export default async function ContactSupportPage({ searchParams }: PageProps) {
   const { labels: salesLabels, appName, locale } = await loadKompisWebSalesRouteContext();
   const dict = await getDictionary(locale, ["marketing", "common"]);
   const t = createTranslator(dict);
   const intakeLive = getSupportIntakeGateState().live;
+  const params = (await searchParams) ?? {};
+
+  const interest = buildPublicSalesPartnerInterestPrefill({
+    intent: firstParam(params.intent),
+    module: firstParam(params.module),
+    level: firstParam(params.level),
+    capacity: firstParam(params.capacity),
+    localeLabels: {
+      subjectWithPackage: t("marketing.publicPlatform.salesPartner.interestSubjectPackage"),
+      subjectGeneral: t("marketing.publicPlatform.salesPartner.interestSubjectGeneral"),
+      messageWithPackage: t("marketing.publicPlatform.salesPartner.interestMessagePackage"),
+      messageGeneral: t("marketing.publicPlatform.salesPartner.interestMessageGeneral"),
+    },
+  });
 
   const formLabels = {
-    title: t("marketing.supportIntake.title"),
-    subtitle: t(
-      intakeLive
-        ? "marketing.supportIntake.subtitle"
-        : "marketing.supportIntake.subtitleInactive",
-    ),
+    title: interest
+      ? t("marketing.publicPlatform.salesPartner.interestFormTitle")
+      : t("marketing.supportIntake.title"),
+    subtitle: interest
+      ? t("marketing.publicPlatform.salesPartner.interestFormSubtitle")
+      : t(
+          intakeLive
+            ? "marketing.supportIntake.subtitle"
+            : "marketing.supportIntake.subtitleInactive",
+        ),
     name: t("marketing.supportIntake.name"),
     email: t("marketing.supportIntake.email"),
     subject: t("marketing.supportIntake.subject"),
     message: t("marketing.supportIntake.message"),
-    submit: t("marketing.supportIntake.submit"),
+    submit: interest
+      ? t("marketing.publicPlatform.salesPartner.interestSubmit")
+      : t("marketing.supportIntake.submit"),
     submitting: t("marketing.supportIntake.submitting"),
     successCorePending: t("marketing.supportIntake.successCorePending"),
     temporaryUnavailable: t("marketing.supportIntake.temporaryUnavailable"),
@@ -75,6 +106,11 @@ export default async function ContactSupportPage() {
           labels={formLabels}
           verificationLabels={buildHumanVerificationLabels(t)}
           intakeLive={intakeLive}
+          defaults={
+            interest
+              ? { subject: interest.subject, message: interest.message }
+              : undefined
+          }
         />
       </div>
       <p style={{ marginTop: 28 }}>

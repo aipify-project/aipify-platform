@@ -10465,7 +10465,8 @@
       "suggestionCustomers": "Var öppnar jag kundavtal och licenser?",
       "openDeepLink": "Öppna",
       "suggestedActions": "Föreslagna åtgärder",
-      "openAction": "Öppna"
+      "openAction": "Öppna",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Plattform {name}",

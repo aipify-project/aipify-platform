@@ -117,10 +117,22 @@
 }
 
 /* 4. Integrations */
-.sp-landing .sp-integration-logo {
-  width: 40px;
+.sp-landing .sp-integration-logo-frame {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(100%, 132px);
+  min-height: 40px;
   height: 40px;
+}
+
+.sp-landing .sp-integration-logo {
+  width: 100%;
+  max-width: 132px;
+  height: 32px;
+  max-height: 40px;
   object-fit: contain;
+  object-position: left center;
 }
 
 .sp-landing .sp-status {
@@ -143,14 +155,91 @@
 }
 
 .sp-landing .sp-how-grid .kompis-web-sales-how-card {
-  min-height: 148px;
+  min-height: 168px;
 }
 
-/* 6. Experience split */
+.sp-landing .sp-how-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--sales-ink);
+  line-height: 1.25;
+}
+
+.sp-landing .kompis-web-sales-how-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 6. Experience split — matched media + copy */
 .sp-landing .sp-experience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.sp-landing .sp-experience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-landing .sp-experience-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f4f2ff, #ece9ff);
+  border: 1px solid var(--sales-stroke);
+}
+
+.sp-landing .sp-experience-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.sp-landing .sp-experience-media-balanced {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+}
+
+.sp-landing .sp-experience-media-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--sales-purple-deep);
+}
+
+.sp-landing .sp-experience-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sp-landing .sp-experience-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--sales-muted);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.sp-landing .sp-plans-note {
+  margin: 8px 0 0;
+  color: var(--sales-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  max-width: 52rem;
 }
 
 /* 7. Calculator */

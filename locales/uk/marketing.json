@@ -1251,7 +1251,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Навіщо продавати самостійно, якщо можна зібрати власну команду продажів?",
       "subtitle": "Recruit independent sellers, ambassadors, and creators to promote your products — with your brand, your rules, and clear commissions.",
-      "primaryCta": "Request Sales Partner access",
+      "primaryCta": "Choose a package",
       "secondaryCta": "See how it works",
       "networkTitle": "Your network. Your products.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -1266,13 +1266,34 @@
       "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
       "howTitle": "Як це працює",
       "howSteps": [
-        "Підключіть підтримуваний магазин або налаштуйте підтримувані продукти в Aipify.",
-        "Імпортуйте чернетки продуктів і перегляньте їх перед публікацією.",
-        "Налаштуйте комісії для продуктів і варіантів.",
-        "Оформте бренд і опублікуйте сторінку рекрутингу, коли це дозволено.",
-        "Схвалюйте продавців у межах ліміту місць.",
-        "Діліться посиланнями й матеріалами для конкретних продавців.",
-        "Відстежуйте підтверджені продажі та переглядайте комісії."
+        {
+          "title": "Підключіть магазин",
+          "body": "Підключіть підтримуваний магазин або налаштуйте продукти в Aipify."
+        },
+        {
+          "title": "Перегляньте продукти",
+          "body": "Імпортуйте чернетки продуктів і перегляньте їх перед публікацією."
+        },
+        {
+          "title": "Встановіть комісії",
+          "body": "Налаштуйте комісії продуктів і варіантів для перевірених продажів."
+        },
+        {
+          "title": "Брендуйте рекрутинг",
+          "body": "Оформте та опублікуйте сторінку рекрутингу, де це дозволено."
+        },
+        {
+          "title": "Схвалюйте продавців",
+          "body": "Схвалюйте продавців у межах вашої ємності."
+        },
+        {
+          "title": "Діліться посиланнями",
+          "body": "Діліться посиланнями та матеріалами зі схваленими продавцями."
+        },
+        {
+          "title": "Відстежуйте результати",
+          "body": "Відстежуйте перевірені продажі та комісії в одному робочому просторі."
+        }
       ],
       "experienceTitle": "Досвід продавця та адміністратора",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -1284,7 +1305,7 @@
       "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Відстежуйте активність програми з чіткою доступністю, коли джерела даних підключені.",
-      "calculatorTitle": "Illustrative turnover calculator",
+      "calculatorTitle": "Turnover Calculator",
       "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
       "calculatorSellers": "Sellers",
       "calculatorSales": "Sales per seller / month",
@@ -1297,10 +1318,10 @@
       "calculatorExample50": "Example: 50 sellers",
       "plansTitle": "Пакети місткості",
       "plansSubtitle": "Усі пакети мають ті самі можливості Sales Partner. Змінюється місткість.",
-      "plansBestChoice": "Найкращий вибір",
+      "plansBestChoice": "Best Choice",
       "plansSellers": "{count} продавців",
-      "plansInterestCta": "Request this package",
-      "plansPriceUnavailable": "Ціна з’явиться, коли покупка буде доступна. Місткість показано зараз.",
+      "plansInterestCta": "Request Access",
+      "plansPriceUnavailable": "Published prices appear here when purchase opens.",
       "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
@@ -1314,20 +1335,36 @@
         },
         {
           "q": "Is Shopify approved in the App Store?",
-          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+          "a": "A Shopify app is registered. App Store approval is not complete yet."
         },
         {
           "q": "How do I buy a package?",
-          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+          "a": "Purchase is not open yet. Request access for your chosen capacity package and Aipify will confirm next steps."
+        },
+        {
+          "q": "Who pays seller commissions?",
+          "a": "The merchant funds product-sales commissions according to their program rules. Aipify subscription fees are separate from seller commissions."
+        },
+        {
+          "q": "What happens on returns or refunds?",
+          "a": "Verified sales states stay distinct. Refunded or cancelled sales do not create duplicate commissions."
+        },
+        {
+          "q": "How do sellers access the program?",
+          "a": "Merchants approve applicants within capacity. Sellers then receive seller-specific links and materials for approved products."
+        },
+        {
+          "q": "How do I get started?",
+          "a": "Choose a capacity package and request access. Live purchase opens when Aipify confirms checkout — capacity information is shown honestly meanwhile."
         }
       ],
-      "trustTitle": "Privacy and trust",
+      "trustTitle": "Privacy and Trust",
       "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Оберіть місткість для вашої команди. Ми підтвердимо доступність і наступні кроки.",
-      "finalCta": "Contact Aipify",
+      "finalCta": "Choose a package",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
-      "shopifyStatus": "Підключення Shopify налаштовується. Ще недоступне в Shopify App Store.",
+      "shopifyStatus": "Shopify app registered. Not yet approved in the Shopify App Store.",
       "integrationsTitle": "Інтеграції",
       "illustrationBadge": "Ілюстративно",
       "tiktokOmittedNote": "",
@@ -1335,18 +1372,30 @@
       "benefitBrandTitle": "Ваш бренд",
       "benefitCommissionTitle": "Зрозумілі комісії",
       "benefitCentralTitle": "Один робочий простір",
-      "segmentEcommerceTitle": "Інтернет-магазини",
-      "segmentCreatorsTitle": "Креатори та інфлюенсери",
-      "segmentBusinessTitle": "Бізнеси",
-      "experienceAdminTitle": "Для вашого бізнесу",
+      "segmentEcommerceTitle": "Online Stores",
+      "segmentCreatorsTitle": "Creators and Influencers",
+      "segmentBusinessTitle": "For Your Business",
+      "experienceAdminTitle": "For Your Business",
       "experienceAdminBody": "Керуйте місткістю, брендингом, продуктами, комісіями та схваленням продавців в одному місці.",
-      "experienceSellerTitle": "Для ваших продавців",
+      "experienceSellerTitle": "For Your Sellers",
       "experienceSellerBody": "Продавці отримують власні посилання, матеріали та результати для схвалених продуктів.",
       "plansFeatureSame": "Ті самі можливості Sales Partner",
       "plansFeatureCapacity": "До {count} активних продавців",
-      "wooCommerceStatus": "WooCommerce залежить від підтвердженої підтримки платформи — запитайте про поточний статус.",
+      "wooCommerceStatus": "WooCommerce status is confirmed with Aipify — ask us for current readiness.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "plansPurchaseClosedNote": "Purchase is not open yet. Capacity is shown now — request access and we will confirm next steps.",
+      "experienceAdminFeature1": "Capacity, branding, and product commissions in one place",
+      "experienceAdminFeature2": "Approve sellers within your package allowance",
+      "experienceSellerFeature1": "Seller-specific links and materials for approved products",
+      "experienceSellerFeature2": "Clear results for verified sales — no guaranteed income claims",
+      "interestFormTitle": "Request Sales Partner access",
+      "interestFormSubtitle": "This is an interest request — not a purchase. Support remains available for other questions without product context.",
+      "interestSubmit": "Send interest request",
+      "interestSubjectPackage": "Sales Partner interest — {package} ({capacity} sellers)",
+      "interestSubjectGeneral": "Sales Partner access interest",
+      "interestMessagePackage": "I am interested in Sales Partner {package} ({capacity} active sellers). Please confirm availability and next steps. This is an interest request, not a purchase.",
+      "interestMessageGeneral": "I am interested in Sales Partner access. Please confirm available capacity packages and next steps. This is an interest request, not a purchase."
     }
   }
 }

@@ -10468,7 +10468,8 @@
       "suggestionCustomers": "Where do I open customer agreements and licenses?",
       "openDeepLink": "Open",
       "suggestedActions": "Suggested actions",
-      "openAction": "Open"
+      "openAction": "Open",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Platform {name}",
