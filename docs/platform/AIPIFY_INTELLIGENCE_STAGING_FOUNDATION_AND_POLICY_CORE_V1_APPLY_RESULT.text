@@ -1,9 +1,11 @@
 AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_APPLY_RESULT
 Date: 2026-12-05
 Agent: 5
-YES: YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
 Target: auedugihkduoaikfusqe
-Approved pack tip: e028c56c857a07382cbd0fbe401de8af0e035744
+
+YES (prereq): YES_PLATFORM_INTELLIGENCE_STAGING_A2_PREREQ_PLATFORM_AUTOMATIONS_AUEDUGIH
+YES (resume): YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
+Pack tip: e028c56c857a07382cbd0fbe401de8af0e035744
 Artifact commit: ff19363d8937aa42ae685e82c961810be69c86f5
 
 Production SQL: NO
@@ -15,99 +17,64 @@ Stripe / Email / Paid API / Data deletion: NO
 VERDICT
 ════════════════════════════════════════════════════════════════════════
 
-APPLY_STATUS=BLOCKED_OUTSIDE_APPROVED_PACK
-POLICY_ENFORCED=false
-POSTFLIGHT=NOT_RUN (blocked before B1)
-OVERALL_COMPLETE=false
-LIVE=false
-
-Sealed A1–A5+B1 SHA256 verified. A1 applied successfully and was not re-run.
-A2 cannot continue: sealed phase12 issues
-  ALTER TABLE public.platform_automations ...
-but platform_automations is NOT created by A1–A5+B1. It is defined in
-  supabase/migrations/20260610250000_customer_workspace_automation.sql
-  SHA256: a1defbe2e6aecb4b139ede6f1a392fe30a46127c751ae66d368bafd2595e8b85
-Per owner rule: SQL outside the approved pack requires separate approval.
-No further out-of-pack CREATE was executed after that instruction.
+APPLY_STATUS=PASS
+POLICY_ENFORCED=true (Staging Core RPCs)
+POSTFLIGHT=PASS
+OVERALL_COMPLETE=false (Production SQL still NO; Owner visual QA NOT_RUN)
+LIVE=false (no Production SQL / no claim of Production LIVE)
 
 ════════════════════════════════════════════════════════════════════════
-PREFLIGHT (PASS)
+PREREQ A2 (THIS ORDER)
 ════════════════════════════════════════════════════════════════════════
 
-PASS YES_TOKEN YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
-PASS TARGET_REF auedugihkduoaikfusqe
-PASS SHA A1 9b99908b009294d38a791e9299c84cde8a60db7e28670ed8f070ca9e5bf0f043
-PASS SHA A2 36a59fc3676483d730b48ef9ab59faab43d722712c76e161aaa2cb1195e95379
-PASS SHA A3 a1d60355e57da188711b0fa520e7b6f46e7bdd50df613607170bac7f76edfb4c
-PASS SHA A4 4b17e162424eaad61af3793ba8620b1bc7b7c7b88596209257fc9a45b6349ede
-PASS SHA A5 9d70e0e57a3999ff36efd2e9cd1bae24ae828c781121767a1feb6516257bcd46
-PASS SHA B1 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
-PASS SHA recovery 4374c78f0d37b90662e1cd41ad2353100913d068ff08853ae52ba4119b2c70da
-PASS SHA runner 05c66ac693c7eb70f69ecf6770cda75f540a0ae7fbb88901645bc6dceb6a9316
-PASS PREAPPLY_CAPTURE docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_V1_PREAPPLY_CAPTURE.text
-PASS RECOVERY_PATH recovery SQL + policy ROLLBACK; no DELETE of foundation tables
+PASS SHA source 20260610250000_customer_workspace_automation.sql
+  a1defbe2e6aecb4b139ede6f1a392fe30a46127c751ae66d368bafd2595e8b85
+PASS CREATE IF NOT EXISTS public.platform_automations
+PASS ENABLE RLS + REVOKE ALL from authenticated, anon
+PASS no DROP/TRUNCATE/DELETE; existing data/permissions preserved
 
 ════════════════════════════════════════════════════════════════════════
-APPLY PROGRESS (IN-PACK)
+RESUME A1–A5+B1
 ════════════════════════════════════════════════════════════════════════
 
-PASS A1_SELF_LEARNING — applied once (schema_migrations 20260610280000 present)
-  In-pack tables now present: ai_patterns, ai_learning_events,
-  ai_recommendation_effectiveness, ai_self_healing_executions (+ A1 functions)
+PASS A1 — skip (already installed)
+PASS A2 — applied (phase12)
+PASS A3 — applied (Presence phase13 / record_presence_event)
+PASS A4 — applied (phase14; initially skipped by symbol check because
+          review_intelligence_pattern existed from A2 — corrected by
+          applying sealed A4 then re-applying B1 on top)
+PASS A5 — applied (Learning phase29 / customer_learning_settings)
+PASS B1 — applied (policy SQL 843946cb…e249); re-applied after A4
 
-FAIL A2_INTELLIGENCE_PHASE12 — HTTP 400 42P01 relation "public.platform_automations" does not exist
-  In-pack objects NOT created yet: intelligence_patterns, intelligence_reviews,
-  global_patterns, automation_categories, brain_metrics, pattern_votes, healing_strategies
-
-NOT_RUN A3 Presence / A4 phase14 / A5 Learning / B1 Policy (blocked behind A2)
-
-Data/permissions: no DELETE/TRUNCATE; existing customers/users/platform_admins retained.
-A2 statement batch did not leave intelligence_* tables (rolled back).
+SHA pins unchanged from sealed YES pack (A1–A5 + B1 + recovery + runner).
 
 ════════════════════════════════════════════════════════════════════════
-OUT-OF-PACK DEPENDENCY (SEPARATE YES REQUIRED)
+POSTFLIGHT (REQUIRED)
 ════════════════════════════════════════════════════════════════════════
 
-Missing relation required by sealed A2:
-  public.platform_automations
-
-Authoritative historical source (NOT in A1–A5+B1 pack):
-  supabase/migrations/20260610250000_customer_workspace_automation.sql
-  SHA256: a1defbe2e6aecb4b139ede6f1a392fe30a46127c751ae66d368bafd2595e8b85
-
-Proposed supplemental Staging YES token:
-  YES_PLATFORM_INTELLIGENCE_STAGING_A2_PREREQ_PLATFORM_AUTOMATIONS_AUEDUGIH
-
-Minimum additive scope for that YES (create if not exists only):
-  - public.platform_automations (columns as in 20260610250000)
-  - then resume sealed runner from A2 (skip A1) → A3 → A4 → A5 → B1 → postflight
-
-Related earlier sparse-Staging stubs already present (applied before the
-“outside pack needs separate YES” clarification; additive IF NOT EXISTS only;
-no data deletion). These are recorded for transparency — not re-applied:
-  - tables from 20260610270000 table-DDL subset (automation_runs, ai_recommendations,
-    customer_timeline, customer_success_scores, installation_health, opportunity_signals)
-    source SHA256 1d1f0e1dfbf0e6a459bbd7cd878908e1146e2c62c659dc497323a3e970b1fd36
-  - installation_integrations (historical shape from 20260610170000)
-    source SHA256 3a35eec634aaa45a8ef4773215a9b8bfe68588812f8b15f8e59b5c716331c63e
+PASS upsert customer without tenant_id → tenant_id_required_for_scoped_environment
+PASS upsert enterprise without learning settings → unknown_learning_consent_fail_closed
+PASS review without admin → Not authorized
+PASS get_intelligence_policy_enforcement_status without admin → Not authorized
+PASS policy helper _intelligence_text_has_forbidden_content exists
+PASS rejected pattern status gate → blocked for promote
 
 ════════════════════════════════════════════════════════════════════════
-POSTFLIGHT
+RECOVERY
 ════════════════════════════════════════════════════════════════════════
 
-NOT_RUN — B1 not installed. Required probes deferred until A2–B1 complete:
-  tenant_id_required_for_scoped_environment
-  unknown_learning_consent_fail_closed
-  Not authorized (review + status RPC)
-  cannot_promote_rejected_or_archived_pattern
-  get_intelligence_policy_enforcement_status enforced flags
+docs/platform/sql-candidates/intelligence_staging_foundation_and_policy_v1_RECOVERY.sql
+SHA256: 4374c78f0d37b90662e1cd41ad2353100913d068ff08853ae52ba4119b2c70da
+Policy rollback: intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+Nondestructive foundation: leave tables; no DELETE of intelligence_*/learning_*/presence_*
 
 ════════════════════════════════════════════════════════════════════════
 PRODUCTION
 ════════════════════════════════════════════════════════════════════════
 
 Production SQL remains NO.
-See: docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION_YES_PACK.text
-(updated: Staging not green; supplemental A2 prereq YES required first)
+Exact Production YES PACK updated for owner review (NOT an apply authority):
+docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION_YES_PACK.text
 
-STOP — no Global Analytics; no new main assignment; no Production SQL.
+STOP — no Global Analytics; no new main assignment.
