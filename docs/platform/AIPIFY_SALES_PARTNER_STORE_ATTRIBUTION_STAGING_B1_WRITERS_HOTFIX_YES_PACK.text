@@ -15,7 +15,7 @@ ITEM B1 — Product commission writers (syntax hotfix)
 ────────────────────────────────────────
 File: supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
 SHA256: 8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
-GitHub: https://github.com/aipify-project/aipify-platform/blob/1e38df8387f8ba3b7fb05f28320e911dbb80f7f3/supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
+GitHub: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
 Depends: Item A schema already on Staging (sales_partner_merchant_products present)
 Effects: Creates list/upsert/publish/archive RPCs (same contract as B) with safe snapshot compare.
 Does NOT: flip APP flags · apply C/D · Production · economic activation
@@ -38,8 +38,8 @@ AFTER B1 PASS (same session, already YES’d C/D from prior pack):
 Delivery of this file is NOT approval.
 END.
 
-Immutable commit: 1e38df8387f8ba3b7fb05f28320e911dbb80f7f3
-B1 SQL: https://github.com/aipify-project/aipify-platform/blob/1e38df8387f8ba3b7fb05f28320e911dbb80f7f3/supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
-Rollback: https://github.com/aipify-project/aipify-platform/blob/1e38df8387f8ba3b7fb05f28320e911dbb80f7f3/supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
-RESULT: https://github.com/aipify-project/aipify-platform/blob/1e38df8387f8ba3b7fb05f28320e911dbb80f7f3/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_SQL_APPLY_RESULT.text
-YES PACK: https://github.com/aipify-project/aipify-platform/blob/1e38df8387f8ba3b7fb05f28320e911dbb80f7f3/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_B1_WRITERS_HOTFIX_YES_PACK.text
+Immutable SQL commit: 36f18eb93d0d3eac891d95467004847b93c684e4
+B1 SQL: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
+RESULT: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_SQL_APPLY_RESULT.text
+YES PACK: REPLACE_YES_AFTER_PUSH
