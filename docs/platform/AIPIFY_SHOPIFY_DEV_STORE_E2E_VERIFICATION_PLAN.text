@@ -1,0 +1,83 @@
+AIPIFY SALES PARTNER — DEVELOPMENT-STORE INSTALL + E2E VERIFICATION PLAN
+Agent 4 | 2026-12-05
+Status: PLAN ONLY · merchant_install=NO · app_store_submit=NO · economic_activation=NO
+App: Aipify Sales Partner (org 252493913) · Never Unonight PlatformV3
+
+────────────────────────────────────────
+A) PRECONDITIONS
+────────────────────────────────────────
+1) Active released config includes compliance webhooks (aipify-sales-partner-3+)
+2) Production env CLIENT_ID/SECRET present on both aliases
+3) Durable SQL candidate applied on Staging first (separate YES) before Production durable tests
+4) Privacy/DPA URLs optional for technical E2E; required before App Store submit
+5) Operator uses a Shopify development store (not a paying production merchant)
+
+────────────────────────────────────────
+B) INSTALL PATH (Shopify-initiated)
+────────────────────────────────────────
+1) From Dev Dashboard → Aipify Sales Partner → Test on development store
+   OR install URL:
+   https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install?shop=<dev-store>.myshopify.com
+2) Expect Shopify OAuth consent with scopes:
+   read_products, read_orders, read_inventory
+3) Callback:
+   /api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+4) Expect vault save (fingerprint in access_summary.shop) — no raw token in UI
+5) Confirm APP shows connection pending/verified without inventing success
+
+────────────────────────────────────────
+C) COMPLIANCE WEBHOOK E2E
+────────────────────────────────────────
+For each topic (CLI against the Sales Partner client id only):
+
+  shopify app webhook trigger --topic customers/data_request --client-id <public>
+  shopify app webhook trigger --topic customers/redact --client-id <public>
+  shopify app webhook trigger --topic shop/redact --client-id <public>
+
+Expect:
+- Invalid HMAC → 401
+- Valid HMAC → 200 with acknowledged=true
+- After Staging SQL apply: durable_execution not pending_sql_candidate_apply
+- customers/data_request: ID-only plan / completed (no email)
+- customers/redact: completed_no_data (no contact PII rows)
+- shop/redact without vault YES env: awaiting_vault_delete_yes
+- shop/redact with vault YES env on Staging only: shopify connection revoked for that shop
+
+Verify logs contain shop_domain / ids only — never email/phone.
+
+────────────────────────────────────────
+D) FUNCTIONAL SMOKE (NON-ECONOMIC)
+────────────────────────────────────────
+1) List products via authorized connection (read-only)
+2) Import draft catalog item into Sales Partner (no publish commission if gated)
+3) Confirm no Stripe charge, no payout, no email send
+
+────────────────────────────────────────
+E) NEGATIVE / SAFETY
+────────────────────────────────────────
+1) Do not install on Unonight production store for this plan
+2) Do not deploy TOML to Unonight org 221504984
+3) Do not enable Shopify Billing
+4) Abort if wrong Client ID / wrong org name appears in CLI banner
+
+────────────────────────────────────────
+F) EVIDENCE TO CAPTURE
+────────────────────────────────────────
+- Screenshot: Dev Dashboard version active + compliance URLs
+- CLI webhook trigger HTTP status per topic
+- Staging durable row status (after SQL YES)
+- OAuth connection fingerprint present; secret absent from UI
+
+────────────────────────────────────────
+G) OWNER TOKEN TO RUN INSTALL E2E
+────────────────────────────────────────
+YES shopify_sales_partner_dev_store_e2e
+  app=Aipify Sales Partner
+  org=Aipify Group AS
+  unonight=NO
+  app_store_submit=NO
+  economic_activation=NO
+  email=NO
+  stripe_charges=NO
+
+END OF PLAN.

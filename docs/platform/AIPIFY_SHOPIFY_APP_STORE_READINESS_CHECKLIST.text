@@ -38,10 +38,13 @@ C) DURABLE COMPLIANCE (separate YES)
 ────────────────────────────────────────
 [READY] YES pack:
         docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS_YES_PACK.text
-[BLOCKED] Owner token YES shopify_compliance_webhooks_durable_execution
-[BLOCKED] Optional SQL durable table apply (only if sql_durable_table=YES)
-[BLOCKED] Production shop/redact vault revoke execution
-[BLOCKED] customers/data_request export of attribution IDs only
+[READY] Durable code path + Staging SQL YES pack sealed
+        docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+[BLOCKED] Owner YES apply_shopify_compliance_durable_staging_…
+[BLOCKED] Owner YES shopify_compliance_webhooks_durable_execution
+[BLOCKED] Production shop/redact vault revoke (env + YES)
+[BLOCKED] customers/data_request ID export runtime after SQL
+See also: AIPIFY_SHOPIFY_APP_STORE_SUBMISSION_READINESS_CHECKLIST.text
 
 ────────────────────────────────────────
 D) REVIEW / SUBMIT (not this task)

@@ -146,6 +146,13 @@ export {
   extractShopifyAttributionOrderSlice,
   redactShopifyCompliancePayloadForAudit,
 } from "./shopify-privacy-minimize";
+export {
+  buildShopifyComplianceDurablePlan,
+  isShopifyComplianceVaultDeleteAuthorized,
+  runShopifyComplianceDurable,
+  SHOPIFY_COMPLIANCE_DURABLE_TOPICS,
+  SHOPIFY_COMPLIANCE_VAULT_DELETE_ENV,
+} from "./shopify-compliance-durable";
 
 export {
   OPERATIONAL_REGISTER_PERSISTENCE,

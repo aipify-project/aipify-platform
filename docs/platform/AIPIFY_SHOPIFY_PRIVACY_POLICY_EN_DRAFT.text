@@ -1,0 +1,101 @@
+AIPIFY SALES PARTNER — PRIVACY POLICY (ENGLISH DRAFT)
+Status: DRAFT · LEGAL REVIEW REQUIRED · DO NOT PUBLISH WITHOUT OWNER/LEGAL APPROVAL
+Controller: Aipify Group AS · Contact: partners@aipify.ai
+Effective date: TBD (set on publication) · Agent 4 | 2026-12-05
+
+This Privacy Policy describes how Aipify Group AS (“Aipify”, “we”, “us”) processes
+information when merchants install or use the public Shopify application
+“Aipify Sales Partner” and related Aipify Business Operating System (ABOS) services.
+
+This draft is not legal advice and is not an executed attestation.
+
+1. Who we are
+Aipify Group AS is a Norwegian company that provides ABOS software, including Sales Partner
+commerce integrations. Merchants remain controllers of their storefront customer
+relationships. Aipify processes merchant-authorized store data as a processor/service
+provider under the merchant’s instructions and the applicable Data Processing Agreement.
+
+2. Scope
+This policy covers the Shopify app “Aipify Sales Partner” and the server-side integration
+with Aipify Core used for catalog draft import, sales attribution, and commission
+eligibility support. It does not replace the merchant’s own storefront privacy notice.
+
+3. Personal data we process (minimum necessary)
+For App functionality and Analytics (Shopify protected customer data Level 1 reasons):
+- Shop identifiers (shop domain, shop id)
+- Product/catalog identifiers and commercial fields (titles, variants, images, prices,
+  currencies, collections) needed to operate seller catalogs and attributions
+- Order and line identifiers, quantities, financial/refund status, currency, and paid
+  timestamps needed for sales attribution and commission eligibility
+We do not intend to store customer names, email addresses, phone numbers, or postal
+addresses for Sales Partner attribution. If Shopify payloads contain such fields,
+application code extracts attribution identifiers only and does not persist customer
+contact fields.
+
+4. Purposes of processing
+- Authenticate and connect the merchant store (OAuth)
+- Import catalog drafts into the merchant’s Sales Partner program
+- Attribute verified sales to sellers under merchant-configured rules
+- Support commission eligibility with human merchant/admin review
+- Operate connection health and limited operational analytics (counts/outcomes)
+- Respond to mandatory Shopify compliance webhooks (customers/data_request,
+  customers/redact, shop/redact)
+
+We do not sell personal data. We do not use Shopify customer data for advertising networks
+or unrelated profiling.
+
+5. Legal bases / merchant responsibility
+Where GDPR or similar laws apply, merchants typically act as controllers for end-customer
+data originating from their store. Aipify processes such data under the merchant’s
+documented instructions (DPA). Merchants are responsible for storefront notices, consent
+banners, and Shopify Customer Privacy settings applicable to their storefront.
+
+6. Sharing and subprocessors (confirm before publish)
+Aipify uses infrastructure providers to operate the service. Intended list (verify locations
+and transfer tools with counsel before publication):
+- Vercel, Inc. — application hosting
+- Supabase — Aipify Core database and authentication
+- Stripe, Inc. — Aipify subscription billing (Aipify license fees — not Shopify Billing API
+  for this app unless a separate owner decision changes the contract)
+Aipify does not share Shopify customer contact data with advertising partners.
+
+7. International transfers
+Where personal data is transferred outside the EEA/UK, Aipify will use appropriate
+safeguards (such as Standard Contractual Clauses) as determined by counsel for the then-
+current subprocessor list.
+
+8. Retention
+- OAuth credentials: retained while the connection is active; revoked on disconnect or
+  shop/redact within Shopify timelines except lawful retention
+- Attribution/event identifiers: retained according to merchant program and accounting
+  needs (owner policy)
+- Compliance webhook records: retained as audit evidence with identifiers only (no email/
+  phone/raw payload)
+
+9. Security
+TLS in transit. Integration credentials encrypted at rest (AES-256-GCM vault). Tenant
+isolation and role-based access in Aipify. Secrets are not returned to browsers after save.
+Access and compliance events are logged with redacted identifiers.
+
+10. Rights and Shopify compliance webhooks
+Merchants and their customers may exercise applicable rights through the merchant and
+Shopify. Aipify acknowledges and processes Shopify mandatory compliance topics:
+customers/data_request, customers/redact, and shop/redact. Merchant privacy requests may
+also be sent to partners@aipify.ai.
+
+11. Automated decision-making
+Seller commission eligibility and seat activation may use automated gates, but final seller
+approval/activation remains human-controlled in the merchant admin. Merchants can contest
+outcomes through Aipify APP admin workflows.
+
+12. Children
+Aipify Sales Partner is a business application for merchants and is not directed to children.
+
+13. Changes
+We will update this policy when processing practices change materially and will post the
+revised version at the published URL after legal approval.
+
+14. Contact
+Aipify Group AS · partners@aipify.ai
+
+END OF ENGLISH PRIVACY POLICY DRAFT — NOT FOR PUBLICATION WITHOUT OWNER/LEGAL APPROVAL.

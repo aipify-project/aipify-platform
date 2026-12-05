@@ -1,62 +1,40 @@
-AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS — YES PACK
+AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS — DURABLE EXECUTION YES PACK
 Date: 2026-12-05 | Agent 4
 THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
 EXECUTED=false · SQL_APPLIED=false · VAULT_DELETE=false · SUBMITTED=false
 
-Context: Ordinary code ships HTTPS acknowledgement endpoint:
+Context: HTTPS acknowledgement + durable planner LIVE in code.
   POST https://app.aipify.ai/api/webhooks/shopify/compliance
 HMAC base64 verified; invalid → 401; topics customers/data_request, customers/redact, shop/redact.
-Durable Production vault/connection deletion and customer-data export execution are NOT authorized
-by ordinary merge or by YES shopify_cli_compliance_webhooks_deploy alone.
+CLI subscription deployed for Aipify Sales Partner (aipify-sales-partner-3).
+Durable Production vault/connection deletion still gated.
 
-CLI compliance webhook subscription (separate YES):
-  docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_YES_PACK.text
-  Deploy RESULT (identity-gated, not deployed):
-  docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_DEPLOY_RESULT.text
+Staging SQL pack (apply first):
+  docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
 
 ────────────────────────────────────────
 A) SCOPE
 ────────────────────────────────────────
-1) Partner / CLI compliance subscription (prerequisite, separate YES):
-   [webhooks]
-   api_version = "2026-10"
-   [[webhooks.subscriptions]]
-   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
-   uri = "https://app.aipify.ai/api/webhooks/shopify/compliance"
-   App ONLY: Aipify Sales Partner — never Unonight PlatformV3
+1) Partner / CLI compliance subscription (DONE for Sales Partner):
+   api_version = 2026-10
+   compliance_topics = customers/data_request, customers/redact, shop/redact
+   uri = https://app.aipify.ai/api/webhooks/shopify/compliance
 
-2) Optional SQL (separate apply after this YES + protected SQL pack):
-   durable shopify_compliance_requests table (candidate to be sealed before apply)
-   Columns (intent): shop_id, shop_domain, topic, webhook_idempotency_key,
-   customer_external_id, order_ids (jsonb IDs only), status, due_at, audited_at
-   NEVER email / phone / raw Shopify payload / secrets
-   Requires: SHA256 · RESULT · YES PACK · rollback · GitHub commit links before apply
+2) Durable table/RPCs — Staging YES then Production YES (separate packs):
+   shopify_compliance_requests + enqueue/process (service_role)
 
-3) Production durable execution after this YES:
-   - customers/data_request: prepare attribution IDs-only export for merchant
-     (no PII Aipify does not store; no email send without separate YES)
-   - customers/redact: delete any stored rows keyed by customer/order IDs (if any)
-   - shop/redact: revoke vault credential + disconnect Shopify connection for shop_domain
-     within 30 days (except lawful retention) — only if
-     production_vault_delete_on_shop_redact=YES
+3) Runtime after SQL + this YES:
+   - customers/data_request: ID-only export package metadata (no email unless separate YES)
+   - customers/redact: complete with zero contact-PII deletions by design
+   - shop/redact: revoke shopify provider connections/vault when
+     production_vault_delete_on_shop_redact=YES and env flag set
 
 ────────────────────────────────────────
 B) FORBIDDEN WITHOUT THIS YES
 ────────────────────────────────────────
-Production vault token deletion · shop disconnect writes · customer data export sends ·
-Partner Dashboard / App Store listing publish · SQL apply without protected pack ·
-Unonight app changes · economic activation · Stripe · email
-
-────────────────────────────────────────
-C) APPROVAL PREPARATION STATUS
-────────────────────────────────────────
-ACK route LIVE: yes
-CLI TOML candidate sealed: yes (SHA b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d)
-CLI deploy completed: no (identity gate — see DEPLOY RESULT)
-SQL candidate sealed for durable table: not yet (create only after owner chooses sql_durable_table=YES)
-Privacy/DPA drafts: ready, unpublished (legal gate)
-App Store readiness checklist:
-  docs/platform/AIPIFY_SHOPIFY_APP_STORE_READINESS_CHECKLIST.text
+Production vault token revoke · shop disconnect writes · customer email export sends ·
+Partner/App Store listing publish · SQL apply without Staging pack · Unonight changes ·
+economic activation · Stripe charges · Shopify Billing API
 
 ────────────────────────────────────────
 OWNER REPLY TOKEN
@@ -65,7 +43,7 @@ YES shopify_compliance_webhooks_durable_execution
   endpoint=https://app.aipify.ai/api/webhooks/shopify/compliance
   api_version=2026-10
   topics=customers/data_request,customers/redact,shop/redact
-  sql_durable_table=YES_OR_NO
+  sql_durable_table=YES
   production_vault_delete_on_shop_redact=YES_OR_NO
   email=NO
   stripe=NO

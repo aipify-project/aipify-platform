@@ -1,0 +1,118 @@
+AIPIFY SALES PARTNER — NINE SHOPIFY PROTECTED CUSTOMER DATA QUESTIONS
+Evidence pack for Partner Dashboard / App Store review
+Agent 4 | 2026-12-05 | App: Aipify Sales Partner only · Unonight=NO
+Status: READY FOR OWNER/LEGAL ATTESTATION · NOT SUBMITTED
+
+Official refs:
+- https://shopify.dev/docs/apps/store/data-protection/protected-customer-data
+- https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance
+
+Legend: VERIFIED (code/config) · DRAFT (docs) · OWNER · LEGAL
+
+────────────────────────────────────────
+Q1 — Why do you need access to protected customer data? Is it minimum necessary?
+────────────────────────────────────────
+Answer: Level 1 only (App functionality + Analytics). Scopes are
+read_products, read_orders, read_inventory. We need order/line/product IDs,
+quantities, financial status, currency, and paid timestamps to attribute sales
+and support commission eligibility — not customer contact fields.
+Evidence (VERIFIED):
+- lib/commerce-integration-center/adapters/shopify.ts (SHOPIFY_REQUESTED_SCOPES)
+- lib/commerce-integration-center/shopify-privacy-minimize.ts
+  extractShopifyAttributionOrderSlice
+Owner attest Level 1 reasons already selected in Dev Dashboard.
+
+────────────────────────────────────────
+Q2 — How are merchants informed about personal data processed and purpose?
+────────────────────────────────────────
+Answer: Merchant Privacy Policy + DPA drafts prepared for listing URLs after legal
+approval. In-app Sales Partner commerce integration describes connection purpose.
+Evidence (DRAFT):
+- docs/platform/AIPIFY_SHOPIFY_PRIVACY_POLICY_EN_DRAFT.text
+- docs/platform/AIPIFY_SHOPIFY_DPA_EN_DRAFT.text
+- docs/platform/AIPIFY_SHOPIFY_MERCHANT_PRIVACY_NOTICE_DRAFT.text
+Gap (LEGAL/OWNER): publish URLs on Partners listing — no publication without YES.
+
+────────────────────────────────────────
+Q3 — Is data used only for the disclosed purpose?
+────────────────────────────────────────
+Answer: Yes by design. No advertising adapters; payment handoff excludes
+tracking-alone paths; attribution storage uses minimized slices.
+Evidence (VERIFIED/PARTIAL):
+- lib/commerce-integration-center/payment-handoff.ts
+- shopify-privacy-minimize.ts forbid list (email/phone/name/address)
+OWNER/LEGAL: confirm analytics wording in Partner UI matches “operational analytics”.
+
+────────────────────────────────────────
+Q4 — Do you have a privacy policy / DPA with merchants?
+────────────────────────────────────────
+Answer: Drafts complete in English; not published/executed.
+Evidence (DRAFT): Privacy Policy EN + DPA EN paths above.
+LEGAL: approve publish + execute DPA framework.
+
+────────────────────────────────────────
+Q5 — How do you respect customer consent choices?
+────────────────────────────────────────
+Answer: No marketing pixels, no write_customers, no checkout chat scopes.
+Attribution uses order IDs under merchant install consent (OAuth scopes).
+Merchants remain responsible for storefront Customer Privacy / consent banners.
+Evidence (VERIFIED scopes + OWNER/LEGAL for storefront obligations).
+Counsel should confirm whether any Customer Privacy API subscription is required
+for the stated Analytics Level 1 reason; current app does not load storefront pixels.
+
+────────────────────────────────────────
+Q6 — Do you sell or share personal data? Opt-out of sale/share?
+────────────────────────────────────────
+Answer: No sale. No advertising share. Infrastructure subprocessors (Vercel,
+Supabase, Stripe for Aipify subscriptions) process as service providers.
+Evidence (PARTIAL code + LEGAL): no sale exporters in commerce-integration-center;
+DPA §10 subprocessors.
+CPRA “share” attestation: LEGAL.
+
+────────────────────────────────────────
+Q7 — Automated decisions with legal or similarly significant effects?
+────────────────────────────────────────
+Answer: Commission eligibility / seat gates may be automated; final seller
+activation remains human-controlled in merchant admin. Contest via APP workflows.
+Evidence (PARTIAL): Sales Partner approval/seat flows.
+LEGAL: confirm notice language in Privacy Policy §11 is sufficient.
+
+────────────────────────────────────────
+Q8 — Retention, deletion, and backup lifecycle?
+────────────────────────────────────────
+Answer: Credentials revoked on disconnect/shop/redact (within 30 days except
+lawful retention). Compliance webhooks ACK + durable enqueue/process (SQL candidate
+sealed; Staging apply pending YES). customers/redact: no contact PII stored by design.
+customers/data_request: ID-only export package metadata (no email send without YES).
+Evidence:
+- app/api/webhooks/shopify/compliance/route.ts
+- lib/commerce-integration-center/shopify-compliance-durable.ts
+- SQL candidate 20261205223000_shopify_compliance_durable_requests_v1.sql
+OWNER: backup retention for Core backups (infra policy).
+OWNER YES: durable SQL apply + vault delete flag for shop/redact.
+
+────────────────────────────────────────
+Q9 — Encryption, access control, logging?
+────────────────────────────────────────
+Answer: TLS in transit; AES-256-GCM vault at rest; tenant isolation; RBAC;
+compliance logs use redacted IDs only (no email/phone/raw body).
+Evidence (VERIFIED):
+- lib/app-portal/integrations/credential-crypto.ts
+- shopify-privacy-minimize redactShopifyCompliancePayloadForAudit
+- oauth callback stores fingerprint in access_summary, not raw token
+OWNER: confirm log pipelines never persist raw Shopify bodies outside redacted logs.
+
+────────────────────────────────────────
+PARTNER UI COPY (suggested short answers)
+────────────────────────────────────────
+Q1: Attribute verified Shopify sales to sellers using order/product IDs only; Level 1.
+Q2: Privacy Policy + DPA provided to merchants via listing URLs after legal approval.
+Q3: Used only for Sales Partner attribution, catalog drafts, and connection health.
+Q4: Yes — DPA and Privacy Policy (drafts ready; publish on legal YES).
+Q5: OAuth scopes only; no pixels/marketing writes; merchant controls storefront consent.
+Q6: No sale/share for ads; subprocessors are hosting/billing service providers.
+Q7: Human approval retained for seller activation; merchants can contest in APP.
+Q8: Revoke on uninstall/shop redact; compliance webhooks processed within 30 days.
+Q9: TLS + encrypted credential vault + tenant RBAC + redacted audit logs.
+
+END.

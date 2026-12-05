@@ -1,0 +1,81 @@
+AIPIFY_SHOPIFY_COMPLIANCE_DURABLE — STAGING YES PACK (SEALED)
+THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
+Date: 2026-12-05 | Agent 4
+EXECUTED=false · SQL_APPLY=NO · PRODUCTION=NO · VAULT_DELETE=NO · EMAIL=NO
+ECONOMIC_ACTIVATION=NO · APP_STORE_SUBMIT=NO · MERCHANT_INSTALL=NO · UNONIGHT=NO
+
+Context: CLI compliance webhooks deployed (aipify-sales-partner-3). HTTP ACK alone is
+insufficient. Durable table/RPCs + gated process path prepared. Staging-first apply required
+before Production.
+
+ENVIRONMENT
+  Staging only: auedugihkduoaikfusqe (aipify-core-staging)
+  Production qbcqoixhrvhnuwphefvw: NOT authorized by this pack
+
+────────────────────────────────────────
+ITEM A — Durable requests schema + RPCs (Staging)
+────────────────────────────────────────
+File:
+  supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+SHA256:
+  622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+Effects:
+  Creates shopify_compliance_requests (IDs only — never email/phone/raw payload)
+  enqueue_shopify_compliance_request (service_role)
+  process_shopify_compliance_request (service_role)
+  shop/redact vault revoke only when p_allow_vault_delete=true
+  Matches provider_key=shopify only (not Unonight)
+Does NOT: Production apply · set vault delete env · email · Stripe · App Store submit
+Preflight: app_portal_integration_connections + credential_vault exist
+Postflight: table exists; privileges revoked from public/anon/authenticated;
+  functions EXECUTE to service_role only
+
+Ask:
+YES apply_shopify_compliance_durable_staging_auedugihkduoaikfusqe
+  SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+
+────────────────────────────────────────
+ITEM B — Rollback / recovery (Staging)
+────────────────────────────────────────
+File:
+  supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+SHA256:
+  b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+Effects: drops process/enqueue functions + shopify_compliance_requests table only
+Does NOT: delete historical vault/connection audit rows
+
+Ask (only if recovery needed):
+YES rollback_shopify_compliance_durable_staging_auedugihkduoaikfusqe
+  SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+
+────────────────────────────────────────
+ITEM C — Durable execution runtime (after Staging SQL)
+────────────────────────────────────────
+Code already merges:
+  lib/commerce-integration-center/shopify-compliance-durable.ts
+  app/api/webhooks/shopify/compliance/route.ts
+Vault delete Production/Staging env (separate):
+  AIPIFY_SHOPIFY_COMPLIANCE_VAULT_DELETE_ON_SHOP_REDACT=true
+Only after:
+YES shopify_compliance_webhooks_durable_execution
+  production_vault_delete_on_shop_redact=YES
+  sql_durable_table=YES (Staging applied)
+  email=NO stripe=NO economic_activation=NO unonight=NO
+
+────────────────────────────────────────
+STAGING VERIFICATION (after Item A YES)
+────────────────────────────────────────
+1) Confirm table + RPCs exist; anon/authenticated cannot SELECT/EXECUTE
+2) Trigger compliance topics against Staging-linked endpoint or request path
+3) Expect enqueue + process statuses per topic
+4) shop/redact without vault env → awaiting_vault_delete_yes
+5) No email / Stripe / Unonight writes
+
+────────────────────────────────────────
+GITHUB ARTIFACTS
+────────────────────────────────────────
+Commit SHA: (filled after push)
+Files + direct links will be recorded in
+  docs/platform/AIPIFY_SHOPIFY_APP_STORE_COMPLIANCE_FINAL_CONTINUATION_RESULT.text
+
+END OF YES PACK.
