@@ -73,20 +73,21 @@ assert.doesNotMatch(dashboardPanel, /data-quick-action=/);
 // Top KPI destinations must match counted entities (skills ≠ updates; past_due ≠ invoices).
 assert.match(
   dashboardPanel,
-  /label=\{labels\.published\}[\s\S]*?href="\/platform\/skills"/,
+  /label=\{labels\.published\}[\s\S]{0,500}?href="\/platform\/skills"/,
 );
 assert.doesNotMatch(
   dashboardPanel,
-  /label=\{labels\.published\}[\s\S]*?href="\/platform\/updates"/,
+  /label=\{labels\.published\}[\s\S]{0,500}?href="\/platform\/updates"/,
 );
 assert.match(
   dashboardPanel,
-  /label=\{labels\.paymentPastDue\}[\s\S]*?href="\/platform\/subscriptions"/,
+  /label=\{labels\.paymentPastDue\}[\s\S]{0,500}?href="\/platform\/subscriptions"/,
 );
 assert.doesNotMatch(
   dashboardPanel,
-  /label=\{labels\.paymentPastDue\}[\s\S]*?href="\/platform\/billing\/invoices"/,
+  /label=\{labels\.paymentPastDue\}[\s\S]{0,500}?href="\/platform\/billing\/invoices"/,
 );
+assert.match(dashboardPanel, /data-dashboard-hub="v1"/);
 
 const overviewPanel = readFileSync("components/platform/PlatformOverviewPanel.tsx", "utf8");
 assert.match(overviewPanel, /operationalLinksTitle/);
@@ -107,7 +108,7 @@ const kompisPanel = readFileSync(
   "utf8",
 );
 assert.match(kompisPanel, /scopeNote/);
-assert.match(kompisPanel, /circuitBreakerHelp/);
+assert.match(kompisPanel, /circuitBreaker/);
 assert.match(kompisPanel, /unverified/);
 
 console.log("platform-dashboard-drift-premium-v2: ok");

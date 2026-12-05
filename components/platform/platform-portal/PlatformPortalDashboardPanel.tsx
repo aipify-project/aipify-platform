@@ -1,7 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import {
+  Activity,
+  Building2,
+  ChevronRight,
+  Headset,
+  LayoutDashboard,
+  Package,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
 import {
   buildPlatformPortalLabels,
   parsePlatformPortalDashboard,
@@ -19,6 +30,18 @@ import {
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import { mapLookupLabel } from "@/lib/platform-portal/business-language";
 import type { PlatformNavGroupConfig } from "@/lib/platform/build-nav";
+import {
+  DASHBOARD_HUB_TABS,
+  DASHBOARD_PERIOD_SERIES_AVAILABLE,
+  DASHBOARD_PERIODS,
+  dashboardHubHref,
+  parseDashboardHubTab,
+  parseDashboardPeriod,
+  type DashboardHubTab,
+  type DashboardHubTabId,
+  type DashboardPeriodId,
+} from "@/lib/platform/dashboard-hub";
+import { formatEconomyMoney } from "@/lib/platform/economy-display";
 import { PlatformLayoutClasses } from "@/lib/design";
 import type { PlatformSuperAdminInsightLabels } from "@/lib/super-portal/platform-insight-labels";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
@@ -27,10 +50,22 @@ import PlatformSuperAdminInsightPanel from "./PlatformSuperAdminInsightPanel";
 
 type PlatformPortalDashboardPanelProps = {
   labels: ReturnType<typeof buildPlatformPortalLabels>["dashboard"];
+  hubLabels: ReturnType<typeof buildPlatformPortalLabels>["dashboardHub"];
   navGroups: PlatformNavGroupConfig[];
   locale: string;
+  initialTab?: string | null;
+  initialPeriod?: string | null;
   /** Present only when server confirmed active super_admin + verified 2FA + recovery codes. */
   superAdminInsightLabels?: PlatformSuperAdminInsightLabels | null;
+};
+
+const TAB_ICONS: Record<DashboardHubTab["icon"], LucideIcon> = {
+  "layout-dashboard": LayoutDashboard,
+  "trending-up": TrendingUp,
+  "building-2": Building2,
+  package: Package,
+  headset: Headset,
+  activity: Activity,
 };
 
 type MetricVariant = "neutral" | "success" | "warning" | "danger";
@@ -97,13 +132,7 @@ function MetricCard({
         <dt className={`text-xs font-medium uppercase tracking-wide ${styles.label}`}>{label}</dt>
         {variant === "warning" || variant === "danger" || variant === "success" ? (
           <AttentionStatusIcon variant={variant} />
-        ) : (
-          <span
-            className={`mt-0.5 h-2 w-2 shrink-0 rounded-full ring-2 ${styles.marker}`}
-            aria-hidden="true"
-            data-status={variant}
-          />
-        )}
+        ) : null}
       </div>
       <dd className={`mt-2 text-2xl font-semibold tabular-nums tracking-tight ${styles.value}`}>
         {value}
@@ -316,13 +345,33 @@ function countText(count: LiveCount, unavailable: string): string {
 function formatSalesGross(
   gross: LiveCount,
   currency: string | null,
+  locale: string,
   unavailable: string,
 ): string {
   if (gross.state !== "value") return unavailable;
-  const amount = gross.value;
-  const code = currency?.trim().toUpperCase();
-  if (code) return `${amount} ${code}`;
-  return String(amount);
+  const money = formatEconomyMoney({
+    amount: gross.value,
+    currency,
+    locale,
+    scale: "major",
+  });
+  return money.state === "value" ? money.text : unavailable;
+}
+
+function formatSaleAmount(
+  amountMajor: number | null,
+  currency: string | null,
+  locale: string,
+  unavailable: string,
+): string {
+  if (amountMajor == null || !currency) return unavailable;
+  const money = formatEconomyMoney({
+    amount: amountMajor,
+    currency,
+    locale,
+    scale: "major",
+  });
+  return money.state === "value" ? money.text : unavailable;
 }
 
 function formatTodaysSalesHint(
@@ -355,12 +404,23 @@ function countCardVariant(
   return countVariant(count.value, elevated);
 }
 
+
 export function PlatformPortalDashboardPanel({
   labels,
+  hubLabels,
   navGroups,
   locale,
+  initialTab = null,
+  initialPeriod = null,
   superAdminInsightLabels = null,
 }: PlatformPortalDashboardPanelProps) {
+  const router = useRouter();
+  const [activeTab, setActiveTab] = useState<DashboardHubTabId>(() =>
+    parseDashboardHubTab(initialTab),
+  );
+  const [period, setPeriod] = useState<DashboardPeriodId>(() =>
+    parseDashboardPeriod(initialPeriod),
+  );
   const [dashboard, setDashboard] = useState<PlatformPortalDashboard | null>(null);
   const [live, setLive] = useState<PlatformDashboardLiveView | null>(null);
   const [loading, setLoading] = useState(true);
@@ -406,6 +466,88 @@ export function PlatformPortalDashboardPanel({
     void load();
   }, [load]);
 
+  const setHubNav = useCallback(
+    (nextTab: DashboardHubTabId, nextPeriod: DashboardPeriodId) => {
+      setActiveTab(nextTab);
+      setPeriod(nextPeriod);
+      router.replace(dashboardHubHref(nextTab, nextPeriod), { scroll: false });
+    },
+    [router],
+  );
+
+  const hubChrome = (
+    <div data-dashboard-hub="v1" className="mb-5 space-y-3">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+        <nav aria-label={hubLabels.tabsAria} className="flex flex-wrap gap-2" data-dashboard-tabs="v1">
+          {DASHBOARD_HUB_TABS.map((tab) => {
+            const Icon = TAB_ICONS[tab.icon];
+            const selected = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setHubNav(tab.id, period)}
+                aria-current={selected ? "page" : undefined}
+                className={[
+                  "inline-flex h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition",
+                  selected
+                    ? "border-2 border-[#16A34A] bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-slate-50"
+                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300",
+                ].join(" ")}
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7C3AED]">
+                  <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                </span>
+                {hubLabels.tabs[tab.id]}
+              </button>
+            );
+          })}
+        </nav>
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            role="group"
+            aria-label={hubLabels.periodAria}
+            className="inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900"
+          >
+            {DASHBOARD_PERIODS.map((id) => {
+              const selected = period === id;
+              const label =
+                id === "7d"
+                  ? hubLabels.period7d
+                  : id === "30d"
+                    ? hubLabels.period30d
+                    : hubLabels.period12m;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setHubNav(activeTab, id)}
+                  aria-pressed={selected}
+                  className={[
+                    "h-8 rounded-lg px-3 text-xs font-semibold transition",
+                    selected
+                      ? "border border-[#16A34A] bg-[#F0FDF4] text-[#166534]"
+                      : "text-slate-500 hover:text-slate-800 dark:text-slate-400",
+                  ].join(" ")}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="inline-flex h-9 items-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          >
+            {hubLabels.refresh}
+          </button>
+        </div>
+      </div>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{hubLabels.periodNote}</p>
+    </div>
+  );
+
   if (loading) {
     return (
       <PlatformPageFrame className="flex min-h-[60vh] items-center justify-center">
@@ -417,6 +559,7 @@ export function PlatformPortalDashboardPanel({
   if (loadError || !dashboard || !live) {
     return (
       <PlatformPageFrame>
+        {hubChrome}
         <div
           role="alert"
           className="flex flex-col gap-4 rounded-xl border border-rose-200 bg-rose-50 px-5 py-4 shadow-sm sm:flex-row sm:items-start sm:justify-between dark:border-rose-800/80 dark:bg-rose-950/40"
@@ -478,329 +621,542 @@ export function PlatformPortalDashboardPanel({
     invalidFallback: labels.unavailable,
   });
 
+  const attentionItems = [
+    {
+      key: "support-critical",
+      label: labels.criticalSupport,
+      href: "/platform/support",
+      count: live.supportCritical,
+      elevated: "danger" as const,
+    },
+    {
+      key: "support-open",
+      label: labels.openSupportWorkload,
+      href: "/platform/support",
+      count: live.supportOpen,
+      elevated: "warning" as const,
+    },
+    {
+      key: "orgs",
+      label: labels.organizationsRequiringAttention,
+      href: "/platform/customers",
+      count: live.organizationsAttention,
+      elevated: "warning" as const,
+    },
+    {
+      key: "past-due",
+      label: labels.paymentPastDue,
+      href: "/platform/subscriptions",
+      count: live.pastDue,
+      elevated: "danger" as const,
+    },
+  ];
+  const attentionAvailable = attentionItems.filter((item) => item.count.state === "value");
+  const attentionActionable = attentionAvailable.filter((item) => item.count.value > 0);
+  const attentionUnavailable = attentionItems.some((item) => item.count.state !== "value");
+
+  const showOverview = activeTab === "overview";
+  const showSales = activeTab === "overview" || activeTab === "sales";
+  const showCustomers = activeTab === "overview" || activeTab === "customers";
+  const showProducts = activeTab === "overview" || activeTab === "products";
+  const showSupport = activeTab === "overview" || activeTab === "support";
+  const showOperations = activeTab === "overview" || activeTab === "operations";
+
   return (
     <PlatformPageFrame>
       <header className={PlatformLayoutClasses.pageHeader}>
-        <h1 className={PlatformLayoutClasses.pageTitle}>{labels.title}</h1>
-        <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
+        <h1 className={PlatformLayoutClasses.pageTitle}>{hubLabels.title}</h1>
+        <p className={PlatformLayoutClasses.pageSubtitle}>{hubLabels.subtitle}</p>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           {labels.lastChecked}: {checkedLabel}
         </p>
       </header>
 
-      {superAdminInsightLabels ? (
+      {hubChrome}
+
+      {superAdminInsightLabels && showOverview ? (
         <PlatformSuperAdminInsightPanel labels={superAdminInsightLabels} />
       ) : null}
 
-      <section
-        className={PlatformLayoutClasses.card}
-        data-area="sales-revenue"
-        aria-label={labels.salesRevenueTitle}
-      >
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              {labels.salesRevenueTitle}
-            </h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              {labels.salesRevenueSubtitle}
+      {showOverview ? (
+        <section
+          className={`${PlatformLayoutClasses.card} mb-5`}
+          data-area="attention"
+          aria-label={hubLabels.attentionTitle}
+        >
+          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+            {hubLabels.attentionTitle}
+          </h2>
+          {attentionActionable.length === 0 && !attentionUnavailable ? (
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+              {hubLabels.attentionAllClear}
             </p>
-          </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            {labels.lastSuccessfulRefresh}: {salesRefreshedLabel}
-          </p>
-        </div>
-        <dl className={PlatformLayoutClasses.metricGrid}>
-          <MetricCard
-            label={labels.rolling24hSales}
-            value={formatSalesGross(
-              live.rolling24hSalesGross,
-              live.rolling24hSalesCurrency,
-              labels.unavailable,
-            )}
-            hint={formatRollingSalesHint(live, labels)}
-            scope={labels.scopeRolling24h}
-            variant="neutral"
-            href="/platform/billing/sales"
-            actionLabel={labels.openAllSales}
-          />
-          <MetricCard
-            label={labels.todaysSales}
-            value={formatSalesGross(
-              live.todaysSalesGross,
-              live.todaysSalesCurrency,
-              labels.unavailable,
-            )}
-            hint={formatTodaysSalesHint(live, labels)}
-            scope={labels.scopeTodayOslo}
-            variant="neutral"
-            href="/platform/billing/sales"
-            actionLabel={labels.openTodaysSales}
-          />
-          <MetricCard
-            label={labels.todaysNewCustomers}
-            value={countText(live.todaysNewCustomers, labels.unavailable)}
-            hint={labels.defTodaysNewCustomers}
-            scope={labels.scopeCustomerOrganizations}
-            variant="neutral"
-            href="/platform/customers"
-            actionLabel={labels.openTodaysNewCustomers}
-          />
-          <MetricCard
-            label={labels.rolling24hNewCustomers}
-            value={countText(live.rolling24hNewCustomers, labels.unavailable)}
-            hint={labels.defRolling24hNewCustomers}
-            scope={labels.scopeRolling24h}
-            variant="neutral"
-            href="/platform/customers"
-            actionLabel={labels.openTodaysNewCustomers}
-          />
-        </dl>
-
-        <div className="mt-5">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
-              {labels.latestSalesTitle}
-            </h3>
-            <Link
-              href="/platform/billing/sales"
-              className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"
-            >
-              {labels.openAllSales}
-            </Link>
-          </div>
-          {live.recentSales.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-slate-400">{labels.latestSalesEmpty}</p>
-          ) : (
-            <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
-              {live.recentSales.slice(0, 8).map((sale) => (
-                <li
-                  key={sale.providerEventId}
-                  className="flex flex-wrap items-start justify-between gap-2 px-3 py-2.5 text-sm"
-                >
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="font-medium text-slate-900 dark:text-slate-100">
-                      {localizeDashboardSaleProduct({
-                        productKey: sale.productKey,
-                        labels: labels.saleProducts,
-                        unknownLabel: labels.unknownProduct,
-                      })}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {formatPlatformDateTimeShort(sale.paidAt, {
-                        locale,
-                        emptyFallback: labels.unavailable,
-                        invalidFallback: labels.unavailable,
-                      })}
-                      {" · "}
-                      {labels.saleProviders[sale.provider] ?? labels.unavailable}
-                      {" · "}
-                      {localizeDashboardSalePaymentStatus({
-                        paymentStatus: sale.paymentStatus,
-                        labels: labels.salePaymentStatuses,
-                        unknownLabel: labels.unavailable,
-                      })}
-                    </p>
-                  </div>
-                  <p className="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                    {sale.amountMajor != null && sale.currency
-                      ? `${sale.amountMajor} ${sale.currency}`
-                      : labels.unavailable}
-                  </p>
+          ) : null}
+          {attentionActionable.length === 0 && attentionUnavailable ? (
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+              {hubLabels.attentionPartial}
+            </p>
+          ) : null}
+          {attentionActionable.length > 0 ? (
+            <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+              {attentionActionable.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    className="flex h-12 items-center gap-3 px-1 transition hover:bg-slate-50 dark:hover:bg-slate-900/40"
+                  >
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7C3AED]">
+                      <AttentionStatusIcon variant={item.elevated} />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                      {item.label}
+                    </span>
+                    <span className="tabular-nums text-sm font-semibold text-slate-800 dark:text-slate-100">
+                      {item.count.state === "value" ? item.count.value : labels.unavailable}
+                    </span>
+                    <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  </Link>
                 </li>
               ))}
             </ul>
-          )}
-        </div>
-      </section>
+          ) : null}
+          {attentionUnavailable && attentionActionable.length > 0 ? (
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              {hubLabels.attentionPartial}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
-      <section className={PlatformLayoutClasses.card} data-area="top-kpis" aria-label={labels.title}>
-        <dl className={PlatformLayoutClasses.metricGrid}>
-          <MetricCard
-            label={labels.openSupportWorkload}
-            value={countText(live.supportOpen, labels.unavailable)}
-            hint={labels.defSupportOpen}
-            scope={labels.scopeSupportInbox}
-            variant={countCardVariant(live.supportOpen)}
-            href="/platform/support"
-            actionLabel={labels.openSupport}
-          />
-          <MetricCard
-            label={labels.waitingForReply}
-            value={countText(live.supportWaiting, labels.unavailable)}
-            hint={labels.defSupportWaiting}
-            scope={labels.scopeSupportInbox}
-            variant={countCardVariant(live.supportWaiting)}
-            href="/platform/support"
-            actionLabel={labels.openSupport}
-          />
-          <MetricCard
-            label={labels.criticalSupport}
-            value={countText(live.supportCritical, labels.unavailable)}
-            hint={labels.defSupportCritical}
-            scope={labels.scopeSupportInbox}
-            variant="neutral"
-            href="/platform/support"
-            actionLabel={labels.openSupport}
-          />
-          <MetricCard
-            label={labels.organizationsRequiringAttention}
-            value={countText(live.organizationsAttention, labels.unavailable)}
-            hint={labels.defAttention}
-            scope={labels.scopeCustomerOrganizations}
-            variant={countCardVariant(live.organizationsAttention)}
-            href="/platform/customers"
-            actionLabel={labels.openCustomers}
-          />
-          <MetricCard
-            label={labels.activeSubscriptions}
-            value={countText(live.activeAgreements, labels.unavailable)}
-            hint={labels.defActiveAgreements}
-            scope={labels.scopeCustomerAgreements}
-            variant="neutral"
-            href="/platform/subscriptions"
-            actionLabel={labels.openAgreements}
-          />
-          <MetricCard
-            label={labels.paymentPastDue}
-            value={countText(live.pastDue, labels.unavailable)}
-            hint={labels.defPastDue}
-            scope={labels.scopeAllSubscriptions}
-            variant={countCardVariant(live.pastDue, "danger")}
-            href="/platform/subscriptions"
-            actionLabel={labels.openAgreements}
-          />
-        </dl>
-      </section>
-
-      <section className={PlatformLayoutClasses.card} data-area="scope-context">
-        <dl className={PlatformLayoutClasses.metricGrid}>
-          <MetricCard
-            label={labels.customerOrganizations}
-            value={countText(live.organizationsTotal, labels.unavailable)}
-            hint={labels.defOrganizations}
-            scope={labels.scopeCustomerOrganizations}
-            href="/platform/customers"
-            actionLabel={labels.openCustomers}
-          />
-          <MetricCard
-            label={labels.healthyRatio}
-            value={
-              live.healthyRatioPct.state === "value"
-                ? `${live.healthyRatioPct.value}%`
-                : labels.unavailable
-            }
-            hint={labels.defHealthy}
-            scope={labels.scopeCustomerOrganizations}
-            href="/platform/customer-success"
-            actionLabel={labels.openModule}
-          />
-          <MetricCard
-            label={labels.paymentTrialing}
-            value={countText(live.trialing, labels.unavailable)}
-            hint={labels.defTrialing}
-            scope={labels.scopeAllSubscriptions}
-            href="/platform/subscriptions"
-            actionLabel={labels.openAgreements}
-          />
-          <MetricCard
-            label={labels.pendingReview}
-            value={countText(live.skillsPending, labels.unavailable)}
-            hint={labels.defSkillsPending}
-            scope={labels.scopeSkillsCatalog}
-            href="/platform/skills"
-            actionLabel={labels.openSkills}
-          />
-          <MetricCard
-            label={labels.published}
-            value={countText(live.skillsPublished, labels.unavailable)}
-            hint={labels.defSkillsPublished}
-            scope={labels.scopeSkillsCatalog}
-            href="/platform/skills"
-            actionLabel={labels.openSkills}
-          />
-        </dl>
-      </section>
-
-      <section className={PlatformLayoutClasses.card} data-area="finance-links">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-          {labels.financeOverviewTitle}
-        </h2>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{labels.financeScopeNote}</p>
-        <div className={`mt-4 ${PlatformLayoutClasses.metricGridDense}`}>
-          {financeNavCards.map((card) => (
-            <FinanceNavCard
-              key={card.href}
-              href={card.href}
-              label={card.label}
-              actionLabel={labels.openModule}
-              icon={card.icon}
+      {showSales ? (
+        <section
+          className={PlatformLayoutClasses.card}
+          data-area="sales-revenue"
+          aria-label={labels.salesRevenueTitle}
+        >
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                {labels.salesRevenueTitle}
+              </h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                {labels.salesRevenueSubtitle}
+              </p>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {labels.lastSuccessfulRefresh}: {salesRefreshedLabel}
+            </p>
+          </div>
+          <dl className={PlatformLayoutClasses.metricGrid}>
+            <MetricCard
+              label={labels.rolling24hSales}
+              value={formatSalesGross(
+                live.rolling24hSalesGross,
+                live.rolling24hSalesCurrency,
+                locale,
+                labels.unavailable,
+              )}
+              hint={formatRollingSalesHint(live, labels)}
+              scope={labels.scopeRolling24h}
+              variant="neutral"
+              href="/platform/billing/sales"
+              actionLabel={labels.openAllSales}
             />
-          ))}
-        </div>
-      </section>
+            <MetricCard
+              label={labels.todaysSales}
+              value={formatSalesGross(
+                live.todaysSalesGross,
+                live.todaysSalesCurrency,
+                locale,
+                labels.unavailable,
+              )}
+              hint={formatTodaysSalesHint(live, labels)}
+              scope={labels.scopeTodayOslo}
+              variant="neutral"
+              href="/platform/billing/sales"
+              actionLabel={labels.openTodaysSales}
+            />
+            <MetricCard
+              label={labels.todaysNewCustomers}
+              value={countText(live.todaysNewCustomers, labels.unavailable)}
+              hint={labels.defTodaysNewCustomers}
+              scope={labels.scopeCustomerOrganizations}
+              variant="neutral"
+              href="/platform/customers"
+              actionLabel={labels.openTodaysNewCustomers}
+            />
+            <MetricCard
+              label={labels.rolling24hNewCustomers}
+              value={countText(live.rolling24hNewCustomers, labels.unavailable)}
+              hint={labels.defRolling24hNewCustomers}
+              scope={labels.scopeRolling24h}
+              variant="neutral"
+              href="/platform/customers"
+              actionLabel={labels.openTodaysNewCustomers}
+            />
+          </dl>
 
-      {partnerNavCards.length > 0 ? (
-        <section className={PlatformLayoutClasses.cardMuted} data-area="partners">
-          <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            {labels.partnerProgramSummary}
-          </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {labels.partnerScopeNote}
-          </p>
-          <div className={`mt-4 ${PlatformLayoutClasses.navCardGrid}`}>
-            {partnerNavCards.map((card) => (
-              <PartnerNavCard
-                key={card.href}
-                href={card.href}
-                label={card.label}
-                actionLabel={labels.openModule}
-                icon={card.icon}
-              />
-            ))}
+          {!DASHBOARD_PERIOD_SERIES_AVAILABLE || activeTab === "sales" ? (
+            <div
+              className="mt-5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 dark:border-slate-700 dark:bg-slate-900/40"
+              data-area="sales-period-series"
+            >
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                {hubLabels.chartUnavailableTitle}
+              </h3>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                {hubLabels.periodSeriesUnavailable}
+              </p>
+              <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                {hubLabels.mrrArrUnavailable}
+              </p>
+              <Link
+                href="/platform/billing/sales"
+                className="mt-3 inline-flex text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
+              >
+                {labels.openAllSales}
+              </Link>
+            </div>
+          ) : null}
+
+          <div className="mt-5">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                {labels.latestSalesTitle}
+              </h3>
+              <Link
+                href="/platform/billing/sales"
+                className="text-xs font-medium text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"
+              >
+                {labels.openAllSales}
+              </Link>
+            </div>
+            {live.recentSales.length === 0 ? (
+              <p className="text-sm text-slate-500 dark:text-slate-400">{labels.latestSalesEmpty}</p>
+            ) : (
+              <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+                {live.recentSales.slice(0, 8).map((sale) => (
+                  <li
+                    key={sale.providerEventId}
+                    className="flex flex-wrap items-start justify-between gap-2 px-3 py-2.5 text-sm"
+                  >
+                    <div className="min-w-0 space-y-0.5">
+                      <p className="font-medium text-slate-900 dark:text-slate-100">
+                        {localizeDashboardSaleProduct({
+                          productKey: sale.productKey,
+                          labels: labels.saleProducts,
+                          unknownLabel: labels.unknownProduct,
+                        })}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {formatPlatformDateTimeShort(sale.paidAt, {
+                          locale,
+                          emptyFallback: labels.unavailable,
+                          invalidFallback: labels.unavailable,
+                        })}
+                        {" · "}
+                        {labels.saleProviders[sale.provider] ?? labels.unavailable}
+                        {" · "}
+                        {localizeDashboardSalePaymentStatus({
+                          paymentStatus: sale.paymentStatus,
+                          labels: labels.salePaymentStatuses,
+                          unknownLabel: labels.unavailable,
+                        })}
+                      </p>
+                    </div>
+                    <p className="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      {formatSaleAmount(
+                        sale.amountMajor,
+                        sale.currency,
+                        locale,
+                        labels.unavailable,
+                      )}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </section>
       ) : null}
 
-      <section className={PlatformLayoutClasses.card} data-area="activity">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-          {labels.productDeploymentUpdates}
-        </h2>
-        {activityUpdates.length === 0 ? (
-          <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{labels.noUpdates}</p>
-        ) : (
-          <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-            {activityUpdates.map((update) => (
-              <li
-                key={update.id}
-                className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0"
+      {showSupport || showCustomers ? (
+        <section className={PlatformLayoutClasses.card} data-area="top-kpis" aria-label={labels.title}>
+          <dl className={PlatformLayoutClasses.metricGrid}>
+            {showSupport ? (
+              <>
+                <MetricCard
+                  label={labels.openSupportWorkload}
+                  value={countText(live.supportOpen, labels.unavailable)}
+                  hint={labels.defSupportOpen}
+                  scope={labels.scopeSupportInbox}
+                  variant={countCardVariant(live.supportOpen)}
+                  href="/platform/support"
+                  actionLabel={labels.openSupport}
+                />
+                <MetricCard
+                  label={labels.waitingForReply}
+                  value={countText(live.supportWaiting, labels.unavailable)}
+                  hint={labels.defSupportWaiting}
+                  scope={labels.scopeSupportInbox}
+                  variant={countCardVariant(live.supportWaiting)}
+                  href="/platform/support"
+                  actionLabel={labels.openSupport}
+                />
+                <MetricCard
+                  label={labels.criticalSupport}
+                  value={countText(live.supportCritical, labels.unavailable)}
+                  hint={labels.defSupportCritical}
+                  scope={labels.scopeSupportInbox}
+                  variant="neutral"
+                  href="/platform/support"
+                  actionLabel={labels.openSupport}
+                />
+                <MetricCard
+                  label={hubLabels.supportResolved}
+                  value={countText(live.supportResolved, labels.unavailable)}
+                  hint={labels.scopeSupportInbox}
+                  scope={labels.scopeSupportInbox}
+                  variant="neutral"
+                  href="/platform/support"
+                  actionLabel={labels.openSupport}
+                />
+              </>
+            ) : null}
+            {showCustomers ? (
+              <>
+                <MetricCard
+                  label={labels.organizationsRequiringAttention}
+                  value={countText(live.organizationsAttention, labels.unavailable)}
+                  hint={labels.defAttention}
+                  scope={labels.scopeCustomerOrganizations}
+                  variant={countCardVariant(live.organizationsAttention)}
+                  href="/platform/customers"
+                  actionLabel={labels.openCustomers}
+                />
+                <MetricCard
+                  label={labels.activeSubscriptions}
+                  value={countText(live.activeAgreements, labels.unavailable)}
+                  hint={labels.defActiveAgreements}
+                  scope={labels.scopeCustomerAgreements}
+                  variant="neutral"
+                  href="/platform/subscriptions"
+                  actionLabel={labels.openAgreements}
+                />
+                <MetricCard
+                  label={labels.paymentPastDue}
+                  value={countText(live.pastDue, labels.unavailable)}
+                  hint={labels.defPastDue}
+                  scope={labels.scopeAllSubscriptions}
+                  variant={countCardVariant(live.pastDue, "danger")}
+                  href="/platform/subscriptions"
+                  actionLabel={labels.openAgreements}
+                />
+              </>
+            ) : null}
+          </dl>
+        </section>
+      ) : null}
+
+      {showCustomers || showProducts ? (
+        <section className={PlatformLayoutClasses.card} data-area="scope-context">
+          <dl className={PlatformLayoutClasses.metricGrid}>
+            {(showCustomers || showOverview) && (
+              <>
+                <MetricCard
+                  label={labels.customerOrganizations}
+                  value={countText(live.organizationsTotal, labels.unavailable)}
+                  hint={labels.defOrganizations}
+                  scope={labels.scopeCustomerOrganizations}
+                  href="/platform/customers"
+                  actionLabel={labels.openCustomers}
+                />
+                <MetricCard
+                  label={labels.healthyRatio}
+                  value={
+                    live.healthyRatioPct.state === "value"
+                      ? `${live.healthyRatioPct.value}%`
+                      : labels.unavailable
+                  }
+                  hint={labels.defHealthy}
+                  scope={labels.scopeCustomerOrganizations}
+                  href="/platform/customer-success"
+                  actionLabel={labels.openModule}
+                />
+                <MetricCard
+                  label={labels.paymentTrialing}
+                  value={countText(live.trialing, labels.unavailable)}
+                  hint={labels.defTrialing}
+                  scope={labels.scopeAllSubscriptions}
+                  href="/platform/subscriptions"
+                  actionLabel={labels.openAgreements}
+                />
+              </>
+            )}
+            {(showProducts || showOverview) && (
+              <>
+                <MetricCard
+                  label={labels.pendingReview}
+                  value={countText(live.skillsPending, labels.unavailable)}
+                  hint={labels.defSkillsPending}
+                  scope={labels.scopeSkillsCatalog}
+                  href="/platform/skills"
+                  actionLabel={labels.openSkills}
+                />
+                <MetricCard
+                  label={labels.published}
+                  value={countText(live.skillsPublished, labels.unavailable)}
+                  hint={labels.defSkillsPublished}
+                  scope={labels.scopeSkillsCatalog}
+                  href="/platform/skills"
+                  actionLabel={labels.openSkills}
+                />
+              </>
+            )}
+          </dl>
+          {(showProducts || activeTab === "products") && (
+            <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 dark:border-slate-700 dark:bg-slate-900/40">
+              <p className="text-sm text-slate-600 dark:text-slate-300">
+                {hubLabels.productRevenueUnavailable}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-3">
+                <Link
+                  href="/platform/product"
+                  className="text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
+                >
+                  {labels.openModule}
+                </Link>
+                <Link
+                  href="/platform/billing/sales"
+                  className="text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
+                >
+                  {labels.openAllSales}
+                </Link>
+              </div>
+            </div>
+          )}
+        </section>
+      ) : null}
+
+      {(showOverview || showOperations) && (
+        <>
+          <section
+            className={PlatformLayoutClasses.card}
+            data-area="aipify-live"
+            aria-label={hubLabels.liveTitle}
+          >
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {hubLabels.liveTitle}
+            </h2>
+            <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              {hubLabels.liveUnavailable}
+            </p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              {hubLabels.liveCoverageNote}
+            </p>
+            <Link
+              href="/platform/analytics"
+              className="mt-3 inline-flex text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
+            >
+              {hubLabels.openAnalytics}
+            </Link>
+          </section>
+
+          <section className={PlatformLayoutClasses.card} data-area="finance-links">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {labels.financeOverviewTitle}
+            </h2>
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{labels.financeScopeNote}</p>
+            <div className={`mt-4 ${PlatformLayoutClasses.metricGridDense}`}>
+              {financeNavCards.map((card) => (
+                <FinanceNavCard
+                  key={card.href}
+                  href={card.href}
+                  label={card.label}
+                  actionLabel={labels.openModule}
+                  icon={card.icon}
+                />
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Link
+                href="/platform/operations/platform-health"
+                className="text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
               >
-                <div className="min-w-0">
-                  <p className="truncate text-[15px] font-medium text-slate-900 dark:text-slate-100">
-                    {update.title}
-                  </p>
-                  <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                    {update.version ? `v${update.version}` : null}
-                    {update.version && update.classification ? " · " : null}
-                    {update.classification
-                      ? mapLookupLabel(
-                          update.classification,
-                          labels.updateClassifications,
-                          labels.unknownStatus,
-                        )
-                      : null}
-                  </p>
-                </div>
-                {update.scheduled_at ? (
-                  <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">
-                    {new Date(update.scheduled_at).toLocaleDateString()}
-                  </span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                {hubLabels.openOperationsHealth}
+              </Link>
+              <Link
+                href="/platform/updates"
+                className="text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"
+              >
+                {hubLabels.openUpdates}
+              </Link>
+            </div>
+          </section>
+
+          {partnerNavCards.length > 0 ? (
+            <section className={PlatformLayoutClasses.cardMuted} data-area="partners">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+                {labels.partnerProgramSummary}
+              </h2>
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                {labels.partnerScopeNote}
+              </p>
+              <div className={`mt-4 ${PlatformLayoutClasses.navCardGrid}`}>
+                {partnerNavCards.map((card) => (
+                  <PartnerNavCard
+                    key={card.href}
+                    href={card.href}
+                    label={card.label}
+                    actionLabel={labels.openModule}
+                    icon={card.icon}
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
+
+          <section className={PlatformLayoutClasses.card} data-area="activity">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {labels.productDeploymentUpdates}
+            </h2>
+            {activityUpdates.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{labels.noUpdates}</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+                {activityUpdates.map((update) => (
+                  <li
+                    key={update.id}
+                    className="flex items-start justify-between gap-4 py-3 first:pt-0 last:pb-0"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-[15px] font-medium text-slate-900 dark:text-slate-100">
+                        {update.title}
+                      </p>
+                      <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
+                        {update.version ? `v${update.version}` : null}
+                        {update.version && update.classification ? " · " : null}
+                        {update.classification
+                          ? mapLookupLabel(
+                              update.classification,
+                              labels.updateClassifications,
+                              labels.unknownStatus,
+                            )
+                          : null}
+                      </p>
+                    </div>
+                    {update.scheduled_at ? (
+                      <span className="shrink-0 text-sm text-slate-500 dark:text-slate-400">
+                        {new Date(update.scheduled_at).toLocaleDateString()}
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
 
       <p className="text-sm text-slate-500">{labels.privacyNote}</p>
     </PlatformPageFrame>

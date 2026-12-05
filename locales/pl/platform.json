@@ -7,8 +7,8 @@
   },
   "portalStructure": {
     "dashboard": {
-      "title": "Przegląd platformy",
-      "subtitle": "Zbiorczy przegląd klientów, umów, usług i statusu platformy.",
+      "title": "Centrum sterowania platformą",
+      "subtitle": "Zbiorczy przegląd działalności Aipify Group AS.",
       "loading": "Ładowanie przeglądu platformy…",
       "principle": "Platforma obsługuje Aipify Group. Nadzór wykonawczy należy do Super Admin.",
       "privacyNote": "Tylko zagregowane operacje platformy — bez treści biznesowych klienta.",
@@ -10376,6 +10376,40 @@
       "installations": "Instalacje",
       "domains": "Domeny",
       "history": "Historia"
+    }
+  },
+  "dashboardHub": {
+    "title": "Centrum sterowania platformą",
+    "subtitle": "Zbiorczy przegląd działalności Aipify Group AS.",
+    "tabsAria": "Sekcje centrum sterowania",
+    "periodAria": "Okres raportowania",
+    "period7d": "7 dni",
+    "period30d": "30 dni",
+    "period12m": "12 miesięcy",
+    "periodNote": "Okres dotyczy tylko serii trendów. Metryki migawkowe pozostają bieżące.",
+    "periodSeriesUnavailable": "Wykresy okresowe są niedostępne, dopóki nie będą dostępne zweryfikowane serie sprzedaży i wzrostu. Dziś (Europe/Oslo) i ostatnie 24 godziny pozostają dostępne.",
+    "refresh": "Odśwież",
+    "attentionTitle": "Wymaga uwagi",
+    "attentionAllClear": "Wszystko w porządku — zweryfikowane źródła nie wskazują działań.",
+    "attentionPartial": "Niektóre źródła uwagi są niedostępne. Pokazano tylko potwierdzone pozycje.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Metryki gości i obecności online są niedostępne, dopóki Analytics Center nie dostarczy tych samych zweryfikowanych źródeł co linia górna.",
+    "liveCoverageNote": "Pomiar ruchu zależy od zgody i istniejących umów Analytics. Tutaj nie używa się równoległego trackera.",
+    "openAnalytics": "Otwórz Analytics",
+    "openOperationsHealth": "Otwórz status platformy",
+    "openUpdates": "Otwórz aktualizacje publikacji",
+    "chartTableAlt": "Widok tabeli",
+    "chartUnavailableTitle": "Wykres trendu sprzedaży niedostępny",
+    "productRevenueUnavailable": "Słupki przychodów produktów są niedostępne, dopóki nie zostanie podłączona zweryfikowana seria sprzedaży produktów.",
+    "mrrArrUnavailable": "MRR i ARR są niedostępne, dopóki nie zostanie zweryfikowana matematyka umów cyklicznych z odczytów Finance.",
+    "supportResolved": "Rozwiązane zgłoszenia",
+    "tabs": {
+      "overview": "Przegląd",
+      "sales": "Sprzedaż i wzrost",
+      "customers": "Klienci",
+      "products": "Produkty",
+      "support": "Wsparcie",
+      "operations": "Operacje"
     }
   }
 }
