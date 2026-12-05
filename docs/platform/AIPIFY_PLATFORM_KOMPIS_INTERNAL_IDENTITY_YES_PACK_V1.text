@@ -82,7 +82,7 @@ ARCHITECTURE CHOICE (existing Core only)
 ARTIFACTS + SHA256 (fill after commit; verify before apply)
 ════════════════════════════════════════════════════════════════════════
 Package commit (SQL + runner + CSV instructions): 5ee91ee4541f3894f17eefb234fc00f60ad2c3dd
-Seal commit (this YES pack + sha256 sidecars): 4f4587782a2b4b6ec5e54cda925eb6f94f53a2f8
+Seal commit (this YES pack + sha256 sidecars): f974a110bee51e7c55d2882cc56eea6973569bd9 (tip may advance by one for self-link)
 Repo: https://github.com/aipify-project/aipify-platform
 
 Stable content hashes (SQL / runner / CSV instructions — re-hash YES pack after commit-link seal):
@@ -107,11 +107,11 @@ Stable content hashes (SQL / runner / CSV instructions — re-hash YES pack afte
 4) YES PACK (this file)
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
    SHA256: see docs/platform/sql-candidates/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.sha256.txt
-   Link: https://github.com/aipify-project/aipify-platform/blob/4f4587782a2b4b6ec5e54cda925eb6f94f53a2f8/docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
+   Link: https://github.com/aipify-project/aipify-platform/blob/f974a110bee51e7c55d2882cc56eea6973569bd9/docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
 
 5) RESULT (updated continuously)
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
-   Link: https://github.com/aipify-project/aipify-platform/blob/4f4587782a2b4b6ec5e54cda925eb6f94f53a2f8/docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
+   Link: https://github.com/aipify-project/aipify-platform/blob/f974a110bee51e7c55d2882cc56eea6973569bd9/docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
 
 6) CSV owner instructions
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
