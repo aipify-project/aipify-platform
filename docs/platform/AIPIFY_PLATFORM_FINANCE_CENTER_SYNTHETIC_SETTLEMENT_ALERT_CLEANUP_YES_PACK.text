@@ -93,18 +93,18 @@ SHA256: 1bfdc89ece8a7d3fb1662ccc94896e939774bb1ea6a39182ea086ee28b43f62e
 6. Only then request Production apply with the exact token above.
 
 ## Immutable GitHub artifact links
-COMMIT_SHA: 01e4e99320b3da16e7ffceeed506706e5efc8246
+COMMIT_SHA: 9fd6504c2974673f594147a2e23911b614f99ba0
 Branch: docs/finance-center-synthetic-cleanup-yes-pack-20261205
-- YES pack: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_YES_PACK.text
-- RESULT: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_RESULT.text
-- Forward SQL: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql
-- Forward SHA256: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql.sha256
-- Rollback SQL: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql
-- Rollback SHA256: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql.sha256
-- Staging dry-run SQL: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_v1.sql
-- Staging dry-run rollback: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_rollback_v1.sql
-- RO inventory JSON: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/docs/platform/sql-candidates/captures/finance_center_synthetic_settlement_alert_inventory_ro.json
-- Migration provenance: https://github.com/aipify-project/aipify-platform/blob/01e4e99320b3da16e7ffceeed506706e5efc8246/supabase/migrations/20261452001000_global_payment_operations_center_phase265.sql
+- YES pack: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_YES_PACK.text
+- RESULT: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_RESULT.text
+- Forward SQL: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql
+- Forward SHA256: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql.sha256
+- Rollback SQL: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql
+- Rollback SHA256: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql.sha256
+- Staging dry-run SQL: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_v1.sql
+- Staging dry-run rollback: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_staging_dry_run_rollback_v1.sql
+- RO inventory JSON: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/docs/platform/sql-candidates/captures/finance_center_synthetic_settlement_alert_inventory_ro.json
+- Migration provenance: https://github.com/aipify-project/aipify-platform/blob/9fd6504c2974673f594147a2e23911b614f99ba0/supabase/migrations/20261452001000_global_payment_operations_center_phase265.sql
 
 ## Method
 Reversible archival to payment_operations_*_archive tables + delete from operative.
