@@ -10433,6 +10433,20 @@
       "products": "Products",
       "support": "Support",
       "operations": "Operations"
-    }
+    },
+    "salesTrendTitle": "Confirmed cash by period",
+    "mrrArrTitle": "Recurring revenue (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Support Specialist",
+    "analytics_ai": "Analytics Center",
+    "commerce_ai": "Commerce Specialist",
+    "assistant": "Companion",
+    "moderation_ai": "Moderation Center",
+    "executive_insights": "Executive Briefing",
+    "notifications": "Notifications",
+    "unknown": "Unknown module"
   }
 }

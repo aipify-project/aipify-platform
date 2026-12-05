@@ -38,11 +38,33 @@ export const DASHBOARD_PERIOD_AFFECTS = [
 ] as const;
 
 /**
- * Existing get_platform_portal_dashboard + live sales projection expose
- * today (Europe/Oslo) and rolling 24h — not 7d/30d/12m bucket series.
- * Period charts stay unavailable until Agent 1/5 provide verified series readers.
+ * Period charts consume `/api/platform/billing/finance-metrics?view=series`
+ * (finance_metrics_v1_20261205). Availability is runtime — never invent buckets.
+ * Snapshot KPIs still come from get_platform_portal_dashboard (today / rolling 24h).
  */
-export const DASHBOARD_PERIOD_SERIES_AVAILABLE = false;
+export const DASHBOARD_PERIOD_SERIES_AVAILABLE = true;
+
+/** Map Control Center period to Finance series query params. */
+export function dashboardPeriodToFinanceSeriesParams(period: DashboardPeriodId): {
+  grain: "day" | "month";
+  from: string;
+  to: string;
+} {
+  const to = new Date();
+  const toIso = to.toISOString().slice(0, 10);
+  const from = new Date(to);
+  if (period === "7d") {
+    from.setUTCDate(from.getUTCDate() - 6);
+    return { grain: "day", from: from.toISOString().slice(0, 10), to: toIso };
+  }
+  if (period === "30d") {
+    from.setUTCDate(from.getUTCDate() - 29);
+    return { grain: "day", from: from.toISOString().slice(0, 10), to: toIso };
+  }
+  from.setUTCMonth(from.getUTCMonth() - 11);
+  from.setUTCDate(1);
+  return { grain: "month", from: from.toISOString().slice(0, 10), to: toIso };
+}
 
 export function parseDashboardHubTab(raw: string | null): DashboardHubTabId {
   if (raw && (DASHBOARD_HUB_TABS as readonly { id: string }[]).some((tab) => tab.id === raw)) {

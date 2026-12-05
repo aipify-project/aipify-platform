@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AipifyEmptyState } from "@/components/branding";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { formatDate } from "@/lib/i18n/format-date";
 import { createClient } from "@/lib/supabase/client";
 import { deriveInstallationHealth } from "@/lib/platform/ai-dashboard";
+import {
+  formatModuleKeysForDisplay,
+  type ModuleDisplayLabels,
+} from "@/lib/platform/module-display";
 import type { PlatformInstallationRow } from "@/lib/platform/types";
-import CustomerHealthBadge from "./CustomerHealthBadge";
-import StatusBadge from "./StatusBadge";
 
 type PlatformInstallationsPanelProps = {
   locale: string;
@@ -47,6 +50,8 @@ type PlatformInstallationsPanelProps = {
     syncUnknown: string;
     syncStale: string;
     neverSynced: string;
+    unknownModule: string;
+    moduleLabels: ModuleDisplayLabels;
     healthLabels: {
       healthy: string;
       attention: string;
@@ -57,6 +62,12 @@ type PlatformInstallationsPanelProps = {
     integrationStatusLabels: Record<string, string>;
   };
 };
+
+function healthKind(health: "healthy" | "attention" | "at_risk") {
+  if (health === "healthy") return "completed" as const;
+  if (health === "at_risk") return "not_allowed" as const;
+  return "needs_attention" as const;
+}
 
 const STALE_SYNC_MINUTES = 24 * 60;
 
@@ -175,25 +186,45 @@ export default function PlatformInstallationsPanel({
                         {row.site_url ?? "—"}
                       </td>
                       <td className="px-4 py-4">
-                        <StatusBadge
-                          status={row.status}
-                          label={labels.statusLabels[row.status] ?? row.status}
+                        <AipifyStatusBadge
+                          kind={
+                            row.status === "active"
+                              ? "completed"
+                              : row.status === "revoked" || row.status === "paused"
+                                ? "not_allowed"
+                                : "needs_attention"
+                          }
+                          label={labels.statusLabels[row.status] ?? labels.syncUnknown}
                         />
                       </td>
                       <td className="px-4 py-4">
-                        <CustomerHealthBadge
-                          health={healthMeta.health}
-                          labels={labels.healthLabels}
+                        <AipifyStatusBadge
+                          kind={healthKind(healthMeta.health)}
+                          label={
+                            healthMeta.health === "healthy"
+                              ? labels.healthLabels.healthy
+                              : healthMeta.health === "attention"
+                                ? labels.healthLabels.attention
+                                : labels.healthLabels.atRisk
+                          }
                         />
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600">
-                        {row.modules.length > 0 ? row.modules.join(", ") : labels.noModules}
+                        {row.modules.length > 0
+                          ? formatModuleKeysForDisplay(
+                              row.modules,
+                              labels.moduleLabels,
+                              labels.unknownModule,
+                            ).join(", ")
+                          : labels.noModules}
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600">
                         {formatSyncFreshness(healthMeta.lastScanMinutesAgo, labels)}
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600">
-                        {healthMeta.issuesDetected}
+                        {healthMeta.issuesDetected == null
+                          ? labels.syncUnknown
+                          : healthMeta.issuesDetected}
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600">
                         {healthMeta.automationActive
@@ -234,7 +265,11 @@ export default function PlatformInstallationsPanel({
                   <h3 className="text-sm font-semibold text-gray-900">{labels.modules}</h3>
                   <p className="mt-2 text-sm text-gray-600">
                     {selected.modules.length > 0
-                      ? selected.modules.join(", ")
+                      ? formatModuleKeysForDisplay(
+                          selected.modules,
+                          labels.moduleLabels,
+                          labels.unknownModule,
+                        ).join(", ")
                       : labels.noModules}
                   </p>
                 </section>
@@ -253,11 +288,17 @@ export default function PlatformInstallationsPanel({
                           <span className="font-medium text-gray-700">
                             {integration.integration_key}
                           </span>
-                          <StatusBadge
-                            status={integration.status}
+                          <AipifyStatusBadge
+                            kind={
+                              integration.status === "connected" || integration.status === "active"
+                                ? "completed"
+                                : integration.status === "error"
+                                  ? "not_allowed"
+                                  : "needs_attention"
+                            }
                             label={
                               labels.integrationStatusLabels[integration.status] ??
-                              integration.status
+                              labels.syncUnknown
                             }
                           />
                         </li>

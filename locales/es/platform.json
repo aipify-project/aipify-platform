@@ -3955,6 +3955,20 @@
       "products": "Productos",
       "support": "Soporte",
       "operations": "Operaciones"
-    }
+    },
+    "salesTrendTitle": "Cobros confirmados por periodo",
+    "mrrArrTitle": "Ingresos recurrentes (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Especialista de soporte",
+    "analytics_ai": "Centro de analítica",
+    "commerce_ai": "Especialista de comercio",
+    "assistant": "Companion",
+    "moderation_ai": "Centro de moderación",
+    "executive_insights": "Briefing ejecutivo",
+    "notifications": "Notificaciones",
+    "unknown": "Módulo desconocido"
   }
 }

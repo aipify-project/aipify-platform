@@ -31,7 +31,11 @@ export type InstallationHealth = {
   health: CustomerHealth;
   /** Minutes since last_synced_at; null when sync timestamp is missing. */
   lastScanMinutesAgo: number | null;
-  issuesDetected: number;
+  /**
+   * Verified issue count when monitoring evidence exists.
+   * Null when sync is missing/stale — never show 0 as “no problems” without fresh evidence.
+   */
+  issuesDetected: number | null;
   automationActive: boolean;
 };
 
@@ -62,14 +66,16 @@ export function deriveInstallationHealth(row: PlatformInstallationRow): Installa
   const integrationErrors = row.integrations.filter(
     (integration) => integration.status === "error"
   ).length;
-  const issuesDetected =
-    integrationErrors + (row.status === "revoked" || row.status === "paused" ? 1 : 0);
+  const statusIssues = row.status === "revoked" || row.status === "paused" ? 1 : 0;
 
   const lastSync = row.last_synced_at ? new Date(row.last_synced_at).getTime() : NaN;
   // Never invent freshness: null sync → null minutes (UI shows unknown/never).
   const lastScanMinutesAgo = Number.isFinite(lastSync)
     ? Math.max(0, Math.floor((Date.now() - lastSync) / 60_000))
     : null;
+
+  const syncEvidenceFresh =
+    lastScanMinutesAgo != null && lastScanMinutesAgo < INSTALLATION_SYNC_STALE_MINUTES;
 
   // Agreement/install status is not the same as telemetry freshness.
   // Missing or stale sync evidence → attention (outdated/unknown monitoring),
@@ -80,11 +86,15 @@ export function deriveInstallationHealth(row: PlatformInstallationRow): Installa
   } else if (
     row.status === "paused" ||
     integrationErrors > 0 ||
-    lastScanMinutesAgo == null ||
-    lastScanMinutesAgo >= INSTALLATION_SYNC_STALE_MINUTES
+    !syncEvidenceFresh
   ) {
     health = "attention";
   }
+
+  // Issues: verified count only with fresh sync evidence; otherwise unknown (null).
+  const issuesDetected = syncEvidenceFresh
+    ? integrationErrors + statusIssues
+    : null;
 
   return {
     health,
@@ -94,8 +104,7 @@ export function deriveInstallationHealth(row: PlatformInstallationRow): Installa
     automationActive:
       row.status === "active" &&
       integrationErrors === 0 &&
-      lastScanMinutesAgo != null &&
-      lastScanMinutesAgo < INSTALLATION_SYNC_STALE_MINUTES,
+      syncEvidenceFresh,
   };
 }
 

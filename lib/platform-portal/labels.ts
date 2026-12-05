@@ -151,8 +151,12 @@ export function buildPlatformPortalLabels(t: Translator): PlatformPortalLabels {
       openUpdates: t("platform.dashboardHub.openUpdates"),
       chartTableAlt: t("platform.dashboardHub.chartTableAlt"),
       chartUnavailableTitle: t("platform.dashboardHub.chartUnavailableTitle"),
+      salesTrendTitle: t("platform.dashboardHub.salesTrendTitle"),
       productRevenueUnavailable: t("platform.dashboardHub.productRevenueUnavailable"),
       mrrArrUnavailable: t("platform.dashboardHub.mrrArrUnavailable"),
+      mrrArrTitle: t("platform.dashboardHub.mrrArrTitle"),
+      mrrLabel: t("platform.dashboardHub.mrrLabel"),
+      arrLabel: t("platform.dashboardHub.arrLabel"),
       supportResolved: t("platform.dashboardHub.supportResolved"),
       tabs: {
         overview: t("platform.dashboardHub.tabs.overview"),

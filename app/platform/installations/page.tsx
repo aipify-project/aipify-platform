@@ -1,5 +1,6 @@
 import PlatformInstallationsPanel from "@/components/platform/PlatformInstallationsPanel";
 import { installationStatusLabels, integrationStatusLabels } from "@/lib/platform/labels";
+import { buildModuleCatalogLabels } from "@/lib/platform/module-display";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -50,6 +51,8 @@ export default async function PlatformInstallationsPage() {
               syncUnknown: t("platform.installations.syncUnknown"),
               syncStale: t("platform.installations.syncStale"),
               neverSynced: t("platform.installations.neverSynced"),
+              unknownModule: t("platform.moduleCatalog.unknown"),
+              moduleLabels: buildModuleCatalogLabels(t),
               healthLabels: {
                 healthy: t("platform.customers.healthLabels.healthy"),
                 attention: t("platform.customers.healthLabels.attention"),
