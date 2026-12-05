@@ -3,12 +3,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
-import { BillingCommerceModuleIcon } from "@/components/platform/billing/BillingCommerceIcons";
-import {
-  getBillingCommerceNavByPlacement,
-  getBillingCommercePrimaryNav,
-  type BillingCommerceNavItem,
-} from "@/lib/platform/billing-commerce-center/config";
 import type { BillingCommerceCenterPayload } from "@/lib/platform/billing-commerce-center/types";
 import { PlatformLayoutClasses, PlatformStatusToneClasses } from "@/lib/design";
 import { formatEconomyCount, type EconomyPhrases } from "@/lib/platform/economy-display";
@@ -38,6 +32,7 @@ type BillingCommerceOverviewPanelProps = {
       productHint: string;
       sellersHint: string;
     };
+    followUpTitle?: string;
     locale?: string;
     economy?: EconomyPhrases;
   };
@@ -57,73 +52,6 @@ function OverviewStat({
       <dt className="text-xs font-semibold tracking-wide text-slate-500">{label}</dt>
       <dd className={`mt-1.5 text-2xl font-semibold ${PlatformStatusToneClasses[tone]}`}>{value}</dd>
     </div>
-  );
-}
-
-function ModuleCard({
-  item,
-  title,
-  description,
-  openLabel,
-}: {
-  item: BillingCommerceNavItem;
-  title: string;
-  description: string;
-  openLabel: string;
-}) {
-  return (
-    <Link
-      href={item.href}
-      className="block rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(32,35,54,0.04),0_8px_24px_rgba(32,35,54,0.05)] transition hover:border-sky-200 hover:shadow-md sm:p-5 dark:border-slate-700 dark:bg-slate-950/40"
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-sky-100">
-            <BillingCommerceModuleIcon icon={item.icon} />
-          </span>
-          <div className="min-w-0">
-            <h3 className="font-medium text-slate-900">{title}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>
-          </div>
-        </div>
-      </div>
-      <span className="mt-3 inline-block text-sm font-medium text-sky-700">
-        {openLabel} →
-      </span>
-    </Link>
-  );
-}
-
-function ModuleSection({
-  title,
-  hint,
-  items,
-  labels,
-}: {
-  title: string;
-  hint?: string;
-  items: BillingCommerceNavItem[];
-  labels: BillingCommerceOverviewPanelProps["labels"];
-}) {
-  if (items.length === 0) return null;
-  return (
-    <section className="space-y-2.5">
-      <div>
-        <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-        {hint ? <p className="mt-0.5 max-w-3xl text-sm text-slate-600">{hint}</p> : null}
-      </div>
-      <div className={PlatformLayoutClasses.navCardGrid}>
-        {items.map((item) => (
-          <ModuleCard
-            key={item.id}
-            item={item}
-            title={labels.modules[item.id] ?? item.id}
-            description={labels.moduleDescriptions[item.id] ?? ""}
-            openLabel={labels.openModule}
-          />
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -166,14 +94,7 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
   };
   const overdueRaw = stats.overdue_customers;
   const overdueNumber = typeof overdueRaw === "number" ? overdueRaw : Number(overdueRaw);
-  const productItems = getBillingCommerceNavByPlacement("relatedProduct").filter(
-    (item) => item.id !== "businessPacks",
-  );
-  const sellerItems = getBillingCommerceNavByPlacement("relatedSellers").map((item) =>
-    item.id === "growthPartnerAttribution"
-      ? { ...item, href: "/platform/sellers/attribution" }
-      : item,
-  );
+  const followUpTitle = labels.followUpTitle ?? labels.relatedOperations;
 
   return (
     <div className="space-y-5 lg:space-y-6">
@@ -205,40 +126,8 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
         </dl>
       </section>
 
-      <ModuleSection
-        title={labels.sections.finance}
-        items={getBillingCommercePrimaryNav()}
-        labels={labels}
-      />
-
-      <ModuleSection
-        title={labels.sections.customers}
-        hint={labels.sections.customersHint}
-        items={getBillingCommerceNavByPlacement("relatedCustomers")}
-        labels={labels}
-      />
-
-      <ModuleSection
-        title={labels.sections.product}
-        hint={labels.sections.productHint}
-        items={productItems}
-        labels={labels}
-      />
-      <p className="text-sm text-slate-700">
-        <Link href="/platform/product/business-packs" className="font-medium text-sky-800 hover:text-sky-900">
-          {labels.economy?.seeProductCatalog ?? labels.openModule}
-        </Link>
-      </p>
-
-      <ModuleSection
-        title={labels.sections.sellers}
-        hint={labels.sections.sellersHint}
-        items={sellerItems}
-        labels={labels}
-      />
-
       <section className="space-y-2.5">
-        <h2 className="text-base font-semibold text-slate-900">{labels.relatedOperations}</h2>
+        <h2 className="text-base font-semibold text-slate-900">{followUpTitle}</h2>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/platform/billing/payment-operations"
@@ -247,16 +136,28 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
             {labels.relatedLinks.paymentOperations}
           </Link>
           <Link
-            href="/platform/billing/revenue-operations"
+            href="/platform/billing/sales"
             className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
-            {labels.relatedLinks.revenueOperations}
+            {labels.modules.licensePurchases ?? labels.openModule}
           </Link>
           <Link
-            href="/platform/billing/subscription-operations"
+            href="/platform/billing/invoices"
             className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
           >
-            {labels.relatedLinks.subscriptionOperations}
+            {labels.modules.invoices ?? labels.openModule}
+          </Link>
+          <Link
+            href="/platform/product/business-packs"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            {labels.economy?.seeProductCatalog ?? labels.openModule}
+          </Link>
+          <Link
+            href="/platform/sellers/attribution"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50"
+          >
+            {labels.modules.growthPartnerAttribution ?? labels.openModule}
           </Link>
         </div>
       </section>

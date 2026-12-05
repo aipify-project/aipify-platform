@@ -1934,9 +1934,9 @@
     "legalReviewBanner": "Gennemgå afgifts- og momsvisningen med regnskab og jura, før kasseadfærd ændres.",
     "relatedOperations": "Relaterede handlinger",
     "relatedLinks": {
-      "paymentOperations": "Betalingshandlinger",
-      "revenueOperations": "Indtægtshandlinger",
-      "subscriptionOperations": "Aftalehandlinger"
+      "paymentOperations": "Betalings- og aktiveringskontrol",
+      "revenueOperations": "Aktiveringskontrol",
+      "subscriptionOperations": "Abonnementscenter"
     },
     "overviewStats": {
       "activeCustomers": "Aktive kunder",
@@ -2016,6 +2016,44 @@
       "customersHint": "Kundeidentitet hører hjemme i kunderegistret. Denne visning er kun understøttende faktureringsmetadata.",
       "productHint": "Business Packs og licensposter er produktområder. Primær navigation ligger under Produkt.",
       "sellersHint": "Salgslinks, attribuering og sælgerprovisioner hører under Sælgere i sidemenuen."
+    },
+    "tabs": {
+      "overview": "Oversigt",
+      "sales": "Salg",
+      "invoices": "Fakturaer",
+      "payments": "Betalinger",
+      "subscriptions": "Abonnementer",
+      "tax": "Moms og afgifter",
+      "accounting": "Regnskab",
+      "settings": "Indstillinger"
+    },
+    "secondary": {
+      "salesAll": "Alle salg",
+      "invoicesAll": "Alle fakturaer",
+      "enterpriseInvoices": "Virksomhedsfakturaer",
+      "creditNotes": "Kreditnotaer",
+      "paymentControl": "Betalings- og aktiveringskontrol",
+      "paymentHealth": "Betalingssundhed",
+      "activationControl": "Aktiveringskontrol",
+      "subscriptionsAll": "Alle aftaler",
+      "subscriptionOperations": "Abonnementscenter",
+      "taxVerification": "Momsvalideringer",
+      "settingsOverview": "Indstillingsoversigt"
+    },
+    "secondaryNavAria": "Finance Center undernavigation",
+    "followUpTitle": "Kræver opfølgning",
+    "settingsPage": {
+      "title": "Økonomiindstillinger",
+      "subtitle": "Eksisterende faktura-, betalings-, afgiftsvisnings- og regnskabskonfiguration — ingen nye privilegier.",
+      "scopeNote": "Kun godkendte kapabiliteter vises. Support kan ikke ændre leverandør, refusion eller afregning herfra.",
+      "paymentSettingsTitle": "Betalingsprofiler",
+      "paymentSettingsBody": "Fakturaadresser og betalingsprofiler. Udfører ikke betalinger.",
+      "invoiceIdentityTitle": "Faktureringsidentitet (metadata)",
+      "invoiceIdentityBody": "Kundens faktureringsmetadata der understøtter fakturaer — organisationer ligger i kunderegistret.",
+      "accountingTitle": "Regnskabsintegrationer",
+      "accountingBody": "Konfigurationsstatus for regnskabsforbindelser. Ikke live bogføring.",
+      "taxDisplayTitle": "Skatteregler (visning)",
+      "taxDisplayBody": "Kun katalogvisning. Satser og beregningslogik ændres ikke her."
     }
   },
   "subscriptions": {

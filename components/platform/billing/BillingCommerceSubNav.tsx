@@ -2,127 +2,99 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BillingCommerceModuleIcon } from "@/components/platform/billing/BillingCommerceIcons";
 import {
-  getBillingCommerceActiveNavId,
-  getBillingCommerceNavItem,
-  type BillingCommerceNavGroupId,
-  type BillingCommerceNavId,
-} from "@/lib/platform/billing-commerce-center/config";
-
-type BillingCommerceSubNavItem = {
-  id: string;
-  href: string;
-  label: string;
-};
+  FINANCE_CENTER_TABS,
+  getFinanceCenterActiveSecondaryId,
+  getFinanceCenterActiveTabId,
+  type FinanceCenterPrimaryTab,
+  type FinanceCenterTabId,
+} from "@/lib/platform/billing-commerce-center/finance-tabs";
 
 type BillingCommerceSubNavProps = {
-  items: BillingCommerceSubNavItem[];
-  groups: Array<{
-    id: string;
-    label: string;
-    itemIds: BillingCommerceNavId[];
-  }>;
-  overviewHref?: string;
-  overviewLabel?: string;
+  /** Localized primary tab labels keyed by tab id. */
+  tabLabels: Record<FinanceCenterTabId, string>;
+  /** Localized secondary labels keyed by secondary id. */
+  secondaryLabels: Record<string, string>;
   ariaLabel: string;
+  secondaryAriaLabel: string;
 };
 
-const GROUP_CHIP_STYLES: Record<
-  BillingCommerceNavGroupId,
-  { active: string; idle: string }
-> = {
-  core: {
-    active: "bg-sky-100 text-sky-950 ring-1 ring-sky-300/80",
-    idle: "bg-sky-50/70 text-sky-900 ring-1 ring-sky-200/80 hover:bg-sky-100/80",
-  },
-  tax: {
-    active: "bg-orange-100 text-orange-950 ring-1 ring-orange-300/80",
-    idle: "bg-orange-50/80 text-orange-900 ring-1 ring-orange-200/80 hover:bg-orange-100/70",
-  },
-  reporting: {
-    active: "bg-violet-100 text-violet-950 ring-1 ring-violet-300/80",
-    idle: "bg-violet-50/70 text-violet-900 ring-1 ring-violet-200/80 hover:bg-violet-100/80",
-  },
-};
-
-function groupChipClass(groupId: string, active: boolean): string {
-  const palette =
-    GROUP_CHIP_STYLES[groupId as BillingCommerceNavGroupId] ?? GROUP_CHIP_STYLES.core;
-  const tone = active ? palette.active : palette.idle;
-  return `rounded-lg px-3 py-1.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 ${tone}`;
+function primaryClass(active: boolean): string {
+  return active
+    ? "inline-flex items-center gap-2 rounded-lg border-2 border-emerald-500 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+    : "inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500";
 }
 
-function overviewChipClass(active: boolean): string {
+function secondaryClass(active: boolean): string {
   return active
-    ? "rounded-lg px-3 py-1.5 text-sm font-semibold transition bg-slate-200/90 text-slate-950 ring-1 ring-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500"
-    : "rounded-lg px-3 py-1.5 text-sm font-semibold transition bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500";
+    ? "inline-flex items-center rounded-md border border-emerald-500 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+    : "inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500";
 }
 
 export function BillingCommerceSubNav({
-  items,
-  groups,
-  overviewHref = "/platform/billing",
-  overviewLabel,
+  tabLabels,
+  secondaryLabels,
   ariaLabel,
+  secondaryAriaLabel,
 }: BillingCommerceSubNavProps) {
   const pathname = usePathname();
-  const activeId = getBillingCommerceActiveNavId(pathname);
-  const labelById = new Map(items.map((item) => [item.id, item]));
+  const activeTabId = getFinanceCenterActiveTabId(pathname);
+  const activeTab = FINANCE_CENTER_TABS.find((tab) => tab.id === activeTabId) as
+    | FinanceCenterPrimaryTab
+    | undefined;
+  const activeSecondaryId = activeTab
+    ? getFinanceCenterActiveSecondaryId(pathname, activeTab.id)
+    : null;
 
   return (
-    <nav
-      className="rounded-2xl border border-slate-200/90 bg-white/80 px-3 py-3 shadow-[0_1px_2px_rgba(32,35,54,0.04)] sm:px-4"
-      aria-label={ariaLabel}
-    >
-      <div className="flex flex-col gap-3">
-        {overviewLabel ? (
-          <div className="flex flex-wrap gap-2">
-            <Link href={overviewHref} className={overviewChipClass(activeId === "overview")}>
-              {overviewLabel}
-            </Link>
-          </div>
-        ) : null}
-
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-4">
-          {groups.map((group) => {
-            const groupItems = group.itemIds
-              .map((id) => {
-                const fromProps = labelById.get(id);
-                const fromConfig = getBillingCommerceNavItem(id);
-                if (!fromConfig) return null;
-                return {
-                  id,
-                  href: fromProps?.href ?? fromConfig.href,
-                  label: fromProps?.label ?? id,
-                };
-              })
-              .filter((item): item is BillingCommerceSubNavItem & { id: BillingCommerceNavId } =>
-                Boolean(item),
-              );
-
-            if (groupItems.length === 0) return null;
-
+    <div className="space-y-2">
+      <nav
+        className="rounded-2xl border border-slate-200/90 bg-white/90 px-3 py-3 shadow-[0_1px_2px_rgba(32,35,54,0.04)] sm:px-4"
+        aria-label={ariaLabel}
+      >
+        <div className="-mx-1 flex gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+          {FINANCE_CENTER_TABS.map((tab) => {
+            const active = tab.id === activeTabId;
             return (
-              <div key={group.id} className="min-w-0 space-y-1.5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500">
-                  {group.label}
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {groupItems.map((item) => (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      className={groupChipClass(group.id, activeId === item.id)}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              <Link
+                key={tab.id}
+                href={tab.href}
+                className={primaryClass(active)}
+                aria-current={active ? "page" : undefined}
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7C3AED]">
+                  <BillingCommerceModuleIcon icon={tab.icon} className="h-4 w-4" />
+                </span>
+                <span className="whitespace-nowrap">{tabLabels[tab.id] ?? tab.id}</span>
+              </Link>
             );
           })}
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {activeTab && activeTab.secondary.length > 0 ? (
+        <nav
+          className="rounded-xl border border-slate-200/80 bg-slate-50/80 px-3 py-2 sm:px-4"
+          aria-label={secondaryAriaLabel}
+        >
+          <div className="-mx-0.5 flex gap-1.5 overflow-x-auto sm:flex-wrap sm:overflow-visible">
+            {activeTab.secondary.map((item) => {
+              const active = item.id === activeSecondaryId;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={secondaryClass(active)}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {secondaryLabels[item.id] ?? item.id}
+                </Link>
+              );
+            })}
+          </div>
+        </nav>
+      ) : null}
+    </div>
   );
 }

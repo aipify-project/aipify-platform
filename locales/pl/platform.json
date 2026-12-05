@@ -2149,9 +2149,9 @@
     "legalReviewBanner": "Przejrzyj prezentację opłat i VAT z księgowością i prawem przed zmianą kasy.",
     "relatedOperations": "Powiązane działania",
     "relatedLinks": {
-      "paymentOperations": "Operacje płatności",
-      "revenueOperations": "Operacje przychodów",
-      "subscriptionOperations": "Operacje umów"
+      "paymentOperations": "Kontrola płatności i aktywacji",
+      "revenueOperations": "Kontrola aktywacji",
+      "subscriptionOperations": "Centrum subskrypcji"
     },
     "overviewStats": {
       "activeCustomers": "Aktywni klienci",
@@ -2231,6 +2231,44 @@
       "customersHint": "Tożsamość klienta należy do rejestru klientów. Ten widok zawiera tylko metadane rozliczeniowe.",
       "productHint": "Business Packs i licencje należą do Produktu. Główna nawigacja jest w sekcji Produkt.",
       "sellersHint": "Linki sprzedażowe, atrybucja i prowizje sprzedawców należą do Sprzedawców w menu bocznym."
+    },
+    "tabs": {
+      "overview": "Przegląd",
+      "sales": "Sprzedaż",
+      "invoices": "Faktury",
+      "payments": "Płatności",
+      "subscriptions": "Subskrypcje",
+      "tax": "VAT i opłaty",
+      "accounting": "Księgowość",
+      "settings": "Ustawienia"
+    },
+    "secondary": {
+      "salesAll": "Cała sprzedaż",
+      "invoicesAll": "Wszystkie faktury",
+      "enterpriseInvoices": "Faktury firmowe",
+      "creditNotes": "Noty kredytowe",
+      "paymentControl": "Kontrola płatności i aktywacji",
+      "paymentHealth": "Stan płatności",
+      "activationControl": "Kontrola aktywacji",
+      "subscriptionsAll": "Wszystkie umowy",
+      "subscriptionOperations": "Centrum subskrypcji",
+      "taxVerification": "Dziennik walidacji VAT",
+      "settingsOverview": "Przegląd ustawień"
+    },
+    "secondaryNavAria": "Nawigacja dodatkowa Finance Center",
+    "followUpTitle": "Wymaga działań",
+    "settingsPage": {
+      "title": "Ustawienia finansowe",
+      "subtitle": "Istniejąca konfiguracja faktur, płatności, wyświetlania podatków i księgowości — bez nowych uprawnień.",
+      "scopeNote": "Wyświetlane są tylko zatwierdzone możliwości. Wsparcie nie może zmieniać dostawców, zwrotów ani rozliczeń stąd.",
+      "paymentSettingsTitle": "Profile płatności",
+      "paymentSettingsBody": "Adresy rozliczeniowe i profile płatności. Nie wykonuje płatności.",
+      "invoiceIdentityTitle": "Tożsamość rozliczeniowa (metadane)",
+      "invoiceIdentityBody": "Metadane rozliczeniowe klienta wspierające faktury — organizacje pozostają w rejestrze klientów.",
+      "accountingTitle": "Integracje księgowe",
+      "accountingBody": "Status konfiguracji połączeń księgowych. Bez księgowania na żywo.",
+      "taxDisplayTitle": "Reguły podatkowe (wyświetlanie)",
+      "taxDisplayBody": "Tylko katalog. Stawek i logiki obliczeń tu nie zmieniamy."
     }
   },
   "unifiedBillingAdmin": {

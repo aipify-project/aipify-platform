@@ -150,6 +150,7 @@ export function buildBillingCommerceCenterLabels(t: Translator, locale = "en") {
     modules,
     moduleDescriptions,
     relatedOperations: t(`${p}.relatedOperations`),
+    followUpTitle: t(`${p}.followUpTitle`),
     relatedLinks: {
       paymentOperations: t(`${p}.relatedLinks.paymentOperations`),
       revenueOperations: t(`${p}.relatedLinks.revenueOperations`),
