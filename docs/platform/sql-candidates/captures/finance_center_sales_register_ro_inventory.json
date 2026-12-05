@@ -1,0 +1,116 @@
+{
+  "target": "qbcqoixhrvhnuwphefvw",
+  "checked_at": "2026-12-05T05:42:49.757Z",
+  "verdict": "SALES_REGISTER_RESET_NOT_REQUIRED",
+  "counts": {
+    "payment_events": 3,
+    "sales_route_candidates": 1,
+    "sales_visible_evt": 1,
+    "invoices": 1,
+    "spa": 1,
+    "settlements_operative": 0,
+    "alerts_operative": 0,
+    "settlements_archived": 6,
+    "alerts_archived": 4
+  },
+  "all_payment_events_classified": [
+    {
+      "id": "bdf97535-821c-486a-8d93-9534a14d3b2a",
+      "status": "received",
+      "currency": null,
+      "livemode": null,
+      "provider": "klarna",
+      "created_at": "2026-06-10T16:00:40.413396+00:00",
+      "event_type": "trial.started",
+      "customer_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "amount_total": null,
+      "is_uuid_like": false,
+      "is_evt_prefix": true,
+      "is_trial_prefix": true,
+      "provider_event_id": "evt_trial_placeholder",
+      "provider_event_prefix": "evt_trial_placeholder",
+      "kind": "historical_or_test_trial_event",
+      "salesVisible": false,
+      "isPaymentSucceeded": false
+    },
+    {
+      "id": "3400bc48-bc97-4ce3-9740-f32a6ae3eab7",
+      "status": "received",
+      "currency": "nok",
+      "livemode": "true",
+      "provider": "stripe",
+      "created_at": "2026-11-29T18:51:19.485932+00:00",
+      "event_type": "subscription_created",
+      "customer_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "amount_total": "49900",
+      "is_uuid_like": true,
+      "is_evt_prefix": false,
+      "is_trial_prefix": false,
+      "provider_event_id": "71e683ce-e794-490b-baf4-0d8e9fcc83f9",
+      "provider_event_prefix": "71e683ce-e794-490b-baf4-",
+      "kind": "companion_checkout_projection_uuid_not_sales_register",
+      "salesVisible": false,
+      "isPaymentSucceeded": false
+    },
+    {
+      "id": "3e9eeb1b-4423-4380-8993-690d96ee4515",
+      "status": "received",
+      "currency": "nok",
+      "livemode": "true",
+      "provider": "stripe",
+      "created_at": "2026-11-29T20:46:51.660902+00:00",
+      "event_type": "payment_succeeded",
+      "customer_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "amount_total": "49900",
+      "is_uuid_like": false,
+      "is_evt_prefix": true,
+      "is_trial_prefix": false,
+      "provider_event_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      "provider_event_prefix": "evt_1UhA4zJYPkrdM68VOOjF",
+      "kind": "genuine_live_stripe_499_nok",
+      "salesVisible": true,
+      "isPaymentSucceeded": true
+    }
+  ],
+  "invoices": [
+    {
+      "id": "5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf",
+      "amount": "299.00",
+      "status": "paid",
+      "paid_at": "2026-06-10T18:31:42.661147+00:00",
+      "currency": "EUR",
+      "issued_at": "2026-06-10T15:28:18.955189+00:00",
+      "invoice_number": "AIP-INV-000001"
+    }
+  ],
+  "spa": [
+    {
+      "id": "4909e782-469a-4cfb-9c3c-6799ce9370d2",
+      "created_at": "2026-11-29T18:51:19.807044+00:00",
+      "payment_ref": "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      "license_level_key": "starter"
+    }
+  ],
+  "synthetic_in_sales_register": [],
+  "sales_register_visible_rows": [
+    {
+      "id": "3e9eeb1b-4423-4380-8993-690d96ee4515",
+      "status": "received",
+      "currency": "nok",
+      "livemode": "true",
+      "provider": "stripe",
+      "created_at": "2026-11-29T20:46:51.660902+00:00",
+      "event_type": "payment_succeeded",
+      "customer_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "amount_total": "49900",
+      "is_uuid_like": false,
+      "is_evt_prefix": true,
+      "is_trial_prefix": false,
+      "provider_event_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      "provider_event_prefix": "evt_1UhA4zJYPkrdM68VOOjF",
+      "kind": "genuine_live_stripe_499_nok",
+      "salesVisible": true,
+      "isPaymentSucceeded": true
+    }
+  ]
+}
