@@ -1,0 +1,51 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_HANDOFF
+Agent 4 → Agent 2 | 2026-12-05 | closes #802 company seller results dependency
+NO SQL apply under this handoff · NO dashboard redesign by Agent 4
+
+────────────────────────────────────────
+USE THIS — NOT PERSONAL OVERVIEW
+────────────────────────────────────────
+definition=merchant_company_seller_results_v1
+rpc=list_sales_partner_merchant_company_seller_results
+DO NOT use list_sales_partner_merchant_seller_overview for company totals
+  (that RPC is auth.uid seller-scoped only)
+
+────────────────────────────────────────
+APP READ PATH
+────────────────────────────────────────
+GET /api/app/sales-partner/company-seller-results
+  ?periodStart=&periodEnd=&limit=&offset=
+Typed helpers:
+  lib/sales-partner-commercial-product/company-seller-results-contract.ts
+  aggregateCompanySellerResults · companySellerResultsUnavailable
+Numeric display (existing):
+  ledger-numeric-display.ts — 0 / 0,00+currency / Unverified · no dashes
+
+────────────────────────────────────────
+SEMANTICS
+────────────────────────────────────────
+Auth: tenant owner/admin write actor · tenant_commercial only
+verified sales = payable order_paid / subscription_invoice_paid in period
+pending = earning registered|pending_qualification|awaiting_qualification
+earned = status earned
+eligible = earned and not reserved/paid_locked
+settled = settlement paid|confirmed
+refunds/chargebacks = blocking event kinds (existing settlement eligibility)
+Currencies never summed across codes
+availability: populated | empty_verified | unavailable
+displayName may be null — enrich from membership directory if needed
+
+────────────────────────────────────────
+SQL STATUS
+────────────────────────────────────────
+Candidate sealed — apply requires separate YES PACK:
+  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1_YES_PACK.text
+Until applied: treat rpc_pending / unavailable honestly — no demo figures
+
+────────────────────────────────────────
+AGENT 2 OWNS
+────────────────────────────────────────
+Results UI presentation · localization of labels · optional name enrichment
+Preserve Global Design Standard / 1560px when building UI
+
+STOP — await Agent 2 UI task / owner SQL YES as needed

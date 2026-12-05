@@ -142,7 +142,9 @@ function UsageMeter({
           <p className="text-sm font-medium text-[var(--app-text)]">{label}</p>
         </div>
         <p className="mt-2 text-sm text-[var(--app-text-muted)]">
-          {state === "unlimited" ? `${used ?? "—"} · ${unlimitedLabel}` : unknownLabel}
+          {state === "unlimited"
+            ? `${used == null ? unknownLabel : used} · ${unlimitedLabel}`
+            : unknownLabel}
         </p>
       </div>
     );
@@ -154,7 +156,9 @@ function UsageMeter({
     <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4">
       <div className="flex items-baseline justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Icon aria-hidden className="size-4 text-[var(--app-primary)]" strokeWidth={2} />
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7950DF]">
+            <Icon aria-hidden className="size-4" strokeWidth={2} />
+          </span>
           <p className="text-sm font-medium text-[var(--app-text)]">{label}</p>
         </div>
         <p className="text-sm tabular-nums text-[var(--app-text-muted)]">
@@ -268,6 +272,11 @@ export function SubscriptionWorkspace({
     amount: number;
     currency: string;
   } | null>(null);
+  const [openInvoiceAmount, setOpenInvoiceAmount] = useState<{
+    amount: number;
+    currency: string;
+    count: number;
+  } | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [portalPending, setPortalPending] = useState(false);
@@ -309,22 +318,66 @@ export function SubscriptionWorkspace({
       }
       if (invoicesRes.ok) {
         const inv = (await invoicesRes.json()) as {
-          invoices?: Array<{ amount: number | null; currency: string | null }>;
+          invoices?: Array<{
+            amount: number | null;
+            currency: string | null;
+            status?: string | null;
+          }>;
         };
-        const first = Array.isArray(inv.invoices) ? inv.invoices[0] : null;
+        const rows = Array.isArray(inv.invoices) ? inv.invoices : [];
+        const paidOrLatest = rows.find((r) => (r.status || "").toLowerCase() === "paid") ?? rows[0];
         if (
-          first &&
-          typeof first.amount === "number" &&
-          Number.isFinite(first.amount) &&
-          typeof first.currency === "string" &&
-          first.currency
+          paidOrLatest &&
+          typeof paidOrLatest.amount === "number" &&
+          Number.isFinite(paidOrLatest.amount) &&
+          typeof paidOrLatest.currency === "string" &&
+          paidOrLatest.currency
         ) {
-          setLatestInvoiceAmount({ amount: first.amount, currency: first.currency });
+          setLatestInvoiceAmount({
+            amount: paidOrLatest.amount,
+            currency: paidOrLatest.currency,
+          });
         } else {
           setLatestInvoiceAmount(null);
         }
+        const openRows = rows.filter((r) => {
+          const s = (r.status || "").toLowerCase();
+          return s === "open" || s === "unpaid";
+        });
+        if (openRows.length === 0) {
+          const zeroCurrency =
+            typeof paidOrLatest?.currency === "string" &&
+            /^[A-Z]{3}$/i.test(paidOrLatest.currency)
+              ? paidOrLatest.currency.toUpperCase()
+              : "";
+          setOpenInvoiceAmount({ amount: 0, currency: zeroCurrency, count: 0 });
+        } else {
+          const currency =
+            openRows.find((r) => typeof r.currency === "string" && r.currency)?.currency || null;
+          if (!currency || !/^[A-Z]{3}$/i.test(currency)) {
+            setOpenInvoiceAmount(null);
+          } else {
+            const sameCurrency = openRows.every(
+              (r) => (r.currency || "").toUpperCase() === currency.toUpperCase(),
+            );
+            if (!sameCurrency) {
+              setOpenInvoiceAmount(null);
+            } else {
+              const sum = openRows.reduce(
+                (acc, r) => acc + (typeof r.amount === "number" && Number.isFinite(r.amount) ? r.amount : 0),
+                0,
+              );
+              setOpenInvoiceAmount({
+                amount: sum,
+                currency: currency.toUpperCase(),
+                count: openRows.length,
+              });
+            }
+          }
+        }
       } else {
         setLatestInvoiceAmount(null);
+        setOpenInvoiceAmount(null);
       }
     } catch {
       setVm(null);
@@ -395,23 +448,35 @@ export function SubscriptionWorkspace({
     latestInvoiceAmount != null
       ? formatAppMoney(latestInvoiceAmount.amount, latestInvoiceAmount.currency, locale)
       : null;
+  const openInvoiceLabel =
+    openInvoiceAmount == null
+      ? null
+      : openInvoiceAmount.count === 0 && !/^[A-Z]{3}$/.test(openInvoiceAmount.currency)
+        ? "0"
+        : formatAppMoney(openInvoiceAmount.amount, openInvoiceAmount.currency, locale);
   const paymentAddressLine = paymentAddress
     ? [paymentAddress.street, [paymentAddress.postalCode, paymentAddress.city].filter(Boolean).join(" "), paymentAddress.country]
         .filter(Boolean)
         .join(", ")
     : "";
+  const unverified = portfolio.valueUnverified;
+  const salesPartnerRenewalLabel =
+    access.salesPartnerCommercial === "licensed"
+      ? access.salesPartnerCapacity?.licenseLevelKey
+        ? portfolio.salesPartnerMonthlyHint.replace(
+            "{plan}",
+            access.salesPartnerCapacity.licenseLevelKey,
+          )
+        : portfolio.salesPartnerMonthlyHint.replace("{plan}", portfolio.salesPartner)
+      : null;
 
   return (
     <div className={`w-full ${AppLayoutClasses.sectionGap}`}>
-      <header className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] p-5 shadow-[var(--app-shadow-card)] sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0 max-w-3xl">
-            <h2 className={AppPremiumShell.pageTitle}>{portfolio.centerTitle}</h2>
-            <p className={`mt-2 ${AppPremiumShell.pageDescription}`}>{portfolio.centerSubtitle}</p>
-          </div>
+      <header className="rounded-[var(--app-radius-lg)] border border-[var(--app-border)] bg-[var(--app-card)] p-4 shadow-[var(--app-shadow-card)] sm:p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
         </div>
-        <div className="mt-5">
+        <div className="mt-4">
           <SubscriptionTabNav active={activeTab} labels={tabLabels} onSelect={selectTab} />
         </div>
       </header>
@@ -441,30 +506,10 @@ export function SubscriptionWorkspace({
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
                   <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
-                    {portfolio.kpiCustomerRelationship}
-                  </p>
-                  <p className="mt-2 text-xl font-semibold tracking-tight text-[var(--app-text)] sm:text-2xl">
-                    {subscriptionTitle || portfolio.detailsUnavailable}
-                  </p>
-                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
-                    {labels.renewalDate}:{" "}
-                    {renewal === "date" && effectiveRenewalDate
-                      ? formatDate(effectiveRenewalDate, locale)
-                      : renewal === "lifetime"
-                        ? portfolio.noRenewal
-                        : "—"}
-                  </p>
-                  <div className="mt-auto pt-4">
-                    <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
-                  </div>
-                </article>
-
-                <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
-                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
                     {portfolio.kpiActiveProducts}
                   </p>
                   <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
-                    {productsUnavailable ? "—" : activeProducts.length}
+                    {productsUnavailable ? unverified : activeProducts.length}
                   </p>
                   <p className="mt-2 text-sm text-[var(--app-text-muted)]">
                     {productsUnavailable
@@ -488,12 +533,29 @@ export function SubscriptionWorkspace({
                     {portfolio.kpiFixedCosts}
                   </p>
                   <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
-                    {fixedCostLabel ?? "—"}
+                    {fixedCostLabel ?? unverified}
                   </p>
                   <p className="mt-2 text-sm text-[var(--app-text-muted)]">
                     {fixedCostLabel
-                      ? portfolio.viewInvoices
+                      ? portfolio.fixedCostsHint
                       : portfolio.fixedCostsUnavailable}
+                  </p>
+                </article>
+
+                <article className={`${AppLayoutClasses.card} flex h-full flex-col`}>
+                  <p className="text-xs font-medium uppercase tracking-wide text-[var(--app-text-muted)]">
+                    {portfolio.kpiOpenInvoices}
+                  </p>
+                  <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
+                    {openInvoiceLabel ?? unverified}
+                  </p>
+                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                    {openInvoiceAmount == null
+                      ? portfolio.openInvoicesUnavailable
+                      : portfolio.openInvoicesHint.replace(
+                          "{count}",
+                          String(openInvoiceAmount.count),
+                        )}
                   </p>
                 </article>
 
@@ -505,10 +567,72 @@ export function SubscriptionWorkspace({
                     <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
                   </div>
                   <p className="mt-3 text-sm text-[var(--app-text-muted)]">
-                    {renewal === "lifetime" ? portfolio.noRenewal : labels.renewalDate}
+                    {renewal === "lifetime"
+                      ? portfolio.noRenewal
+                      : renewal === "date" && effectiveRenewalDate
+                        ? `${labels.renewalDate}: ${formatDate(effectiveRenewalDate, locale)}`
+                        : unverified}
                   </p>
+                  {renewal === "lifetime" && salesPartnerRenewalLabel ? (
+                    <p className="mt-2 text-sm font-medium text-[var(--app-text)]">
+                      {salesPartnerRenewalLabel}
+                    </p>
+                  ) : null}
                 </article>
               </div>
+
+              {!productsUnavailable && activeProducts.length > 0 ? (
+                <section className={AppLayoutClasses.card}>
+                  <h3 className={AppPremiumShell.sectionTitle}>{portfolio.productAgreementsTitle}</h3>
+                  <ul className="mt-4 divide-y divide-[var(--app-border)] rounded-xl border border-[var(--app-border)]">
+                    {activeProducts.map((p) => {
+                      const name =
+                        p.id === "kompis_web"
+                          ? portfolio.kompisWeb
+                          : p.id === "kompis_bedrift"
+                            ? portfolio.kompisBedrift
+                            : portfolio.salesPartner;
+                      const plan =
+                        p.id === "kompis_web" && p.planChip
+                          ? p.planChip === "free"
+                            ? portfolio.freeName
+                            : p.planChip === "standard"
+                              ? portfolio.standardName
+                              : portfolio.proName
+                          : p.id === "sales_partner" && access.salesPartnerCapacity?.licenseLevelKey
+                            ? access.salesPartnerCapacity.licenseLevelKey
+                            : subscriptionTitle || unverified;
+                      const renewalText =
+                        p.id === "sales_partner"
+                          ? salesPartnerRenewalLabel || portfolio.salesPartnerMonthlySeparate
+                          : renewal === "lifetime"
+                            ? portfolio.noRenewal
+                            : renewal === "date" && effectiveRenewalDate
+                              ? formatDate(effectiveRenewalDate, locale)
+                              : unverified;
+                      return (
+                        <li
+                          key={p.id}
+                          className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-[var(--app-text)]">{name}</p>
+                            <p className="mt-0.5 text-xs text-[var(--app-text-muted)]">
+                              {portfolio.agreementPlanLabel}: {plan}
+                            </p>
+                          </div>
+                          <div className="text-right text-xs text-[var(--app-text-muted)]">
+                            <p>{portfolio.agreementRenewalLabel}</p>
+                            <p className="mt-0.5 font-medium tabular-nums text-[var(--app-text)]">
+                              {renewalText}
+                            </p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              ) : null}
 
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <ActionCard
@@ -802,11 +926,21 @@ export function SubscriptionWorkspace({
                   ? portfolio.noRenewal
                   : effectiveRenewalDate
                     ? formatDate(effectiveRenewalDate, locale)
-                    : "—"}
+                    : unverified}
               </p>
+              {renewal === "lifetime" && salesPartnerRenewalLabel ? (
+                <p className="mt-2 text-sm font-medium text-[var(--app-text)]">
+                  {salesPartnerRenewalLabel}
+                </p>
+              ) : null}
               {fixedCostLabel ? (
                 <p className="mt-1 text-sm tabular-nums text-[var(--app-text-muted)]">
-                  {fixedCostLabel}
+                  {portfolio.kpiFixedCosts}: {fixedCostLabel}
+                </p>
+              ) : null}
+              {openInvoiceLabel ? (
+                <p className="mt-1 text-sm tabular-nums text-[var(--app-text-muted)]">
+                  {portfolio.kpiOpenInvoices}: {openInvoiceLabel}
                 </p>
               ) : null}
             </section>

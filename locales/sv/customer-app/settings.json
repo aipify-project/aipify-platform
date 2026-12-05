@@ -1441,7 +1441,17 @@
       "invoiceStatusUnknown": "Okänd status",
       "loadUnavailableRetry": "Vi kunde inte hämta uppgifterna just nu. Försök igen.",
       "packageInfoUnavailable": "Paketinformation är inte tillgänglig",
-      "secondaryMyLicense": "Min licens"
+      "secondaryMyLicense": "Min licens",
+      "kpiOpenInvoices": "Öppna fakturor",
+      "valueUnverified": "Overifierat",
+      "fixedCostsHint": "Senaste bekräftade fakturabeloppet",
+      "openInvoicesHint": "{count} öppna fakturor",
+      "openInvoicesUnavailable": "Öppna fakturatotaler är tillfälligt otillgängliga",
+      "productAgreementsTitle": "Produktavtal",
+      "agreementPlanLabel": "Plan",
+      "agreementRenewalLabel": "Förnyelse",
+      "salesPartnerMonthlyHint": "Sales Partner ({plan}) förnyas månadsvis separat",
+      "salesPartnerMonthlySeparate": "Månadsvis Sales Partner-avtal"
     },
     "pricingPhilosophy": {
       "title": "Prissättningsfilosofi",

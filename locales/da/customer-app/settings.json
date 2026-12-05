@@ -1441,7 +1441,17 @@
       "invoiceStatusUnknown": "Ukendt status",
       "loadUnavailableRetry": "Vi kunne ikke hente oplysningerne lige nu. Prøv igen.",
       "packageInfoUnavailable": "Pakkeinformation er ikke tilgængelig",
-      "secondaryMyLicense": "Min licens"
+      "secondaryMyLicense": "Min licens",
+      "kpiOpenInvoices": "Åbne fakturaer",
+      "valueUnverified": "Ikke verificeret",
+      "fixedCostsHint": "Seneste bekræftede fakturabeløb",
+      "openInvoicesHint": "{count} åbne fakturaer",
+      "openInvoicesUnavailable": "Åbne fakturatotaler er midlertidigt utilgængelige",
+      "productAgreementsTitle": "Produktaftaler",
+      "agreementPlanLabel": "Plan",
+      "agreementRenewalLabel": "Fornyelse",
+      "salesPartnerMonthlyHint": "Sales Partner ({plan}) fornyes månedligt separat",
+      "salesPartnerMonthlySeparate": "Månedlig Sales Partner-aftale"
     },
     "pricingPhilosophy": {
       "title": "Prissætningsfilosofi",
