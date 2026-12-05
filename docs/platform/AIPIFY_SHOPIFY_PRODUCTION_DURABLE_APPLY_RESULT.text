@@ -1,0 +1,55 @@
+AIPIFY_SHOPIFY_PRODUCTION_DURABLE_COMPLIANCE — APPLY RESULT
+Agent 4 | 2026-12-06
+TOKEN: YES apply_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
+IMMUTABLE_SEAL: d5a5b1d7a6629d6a9820bd9bd085d7855045c19c
+TARGET: Production qbcqoixhrvhnuwphefvw
+SQL_APPLY=YES (B only) · STAGING_REAPPLY=NO · A1/A2/A3=NO
+VAULT_DELETE=CLOSED · DURABLE_EXECUTION_ACTIVATION=CLOSED
+SYNTHETIC_FIXTURES=NO · STRIPE=NO · AGENT1=NO · MERCHANT_INSTALL=NO
+APP_STORE_SUBMIT=NO · UNONIGHT=untouched
+OVERALL_COMPLETE=false
+
+══════════════════════════════════════════════════════════════════════
+PRE-EXECUTION
+══════════════════════════════════════════════════════════════════════
+B_SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f MATCH
+RB_SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1 MATCH
+Seal tip blob MATCH
+CIC deps PRESENT (connections/vault/removed_at/fingerprint)
+Durable ABSENT before apply → proceed
+
+══════════════════════════════════════════════════════════════════════
+APPLY
+══════════════════════════════════════════════════════════════════════
+Applied B once. No Staging reapply. No A1/A2/A3.
+Evidence: docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_APPLY_EVIDENCE.json
+Schema verify PASS:
+  table + enqueue/process present
+  RLS on · anon/authenticated no table grants / no EXECUTE
+  service_role EXECUTE granted
+  indexes present
+
+══════════════════════════════════════════════════════════════════════
+GATES REMAINING CLOSED
+══════════════════════════════════════════════════════════════════════
+durable execution runtime activation: CLOSED (needs next YES)
+vault delete env: CLOSED
+merchant install / E2E: CLOSED
+App Store submit / Stripe / Agent1: CLOSED
+
+══════════════════════════════════════════════════════════════════════
+NEXT APPROVAL PACK
+══════════════════════════════════════════════════════════════════════
+docs/platform/AIPIFY_SHOPIFY_DURABLE_EXECUTION_AND_DEV_STORE_E2E_YES_PACK.text
+Tokens:
+  YES shopify_compliance_webhooks_durable_execution
+    sql_durable_table=YES production_vault_delete_on_shop_redact=NO ...
+  YES shopify_sales_partner_dev_store_e2e ...
+
+══════════════════════════════════════════════════════════════════════
+PR #895
+══════════════════════════════════════════════════════════════════════
+Docs PR merge status recorded in consolidated RESULT after green checks.
+
+STOP. No vault deletion activation. No synthetic fixtures. No App Store submit.
+END.

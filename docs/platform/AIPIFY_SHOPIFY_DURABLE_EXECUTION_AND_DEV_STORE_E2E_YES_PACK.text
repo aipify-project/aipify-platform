@@ -1,0 +1,82 @@
+AIPIFY SHOPIFY — DURABLE EXECUTION ACTIVATION + DEV-STORE E2E
+CONSOLIDATED YES PACK (SEALED)
+THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token(s) below.
+Date: 2026-12-06 | Agent 4
+EXECUTED=false · SQL_APPLY=NO (schema already on Staging+Production)
+PRODUCTION_VAULT_DELETE=NO_DEFAULT · STRIPE=NO · AGENT1_CHECKOUT=NO
+MERCHANT_INSTALL=PENDING_OWNER_YES · APP_STORE_SUBMIT=NO · UNONIGHT=NO
+ECONOMIC_ACTIVATION=NO
+
+Context: Staging A1–B PASS. Production B applied under owner YES.
+HTTP ACK route LIVE. Durable enqueue/process RPCs exist. Runtime durable path
+still requires explicit activation YES. Dev-store install/E2E requires separate YES.
+
+────────────────────────────────────────
+ITEM 1 — DURABLE EXECUTION ACTIVATION (RUNTIME)
+────────────────────────────────────────
+Code already merged (PR #890 lineage):
+  lib/commerce-integration-center/shopify-compliance-durable.ts
+  app/api/webhooks/shopify/compliance/route.ts
+Effects when activated:
+  Valid HMAC compliance webhooks enqueue+process via service_role RPCs
+  customers/data_request → completed (IDs only)
+  customers/redact → completed_no_data
+  shop/redact → awaiting_vault_delete_yes UNLESS vault env explicitly YES
+Does NOT: SQL apply · Stripe · Unonight · App Store submit · legal publish
+
+Vault delete (optional sub-decision, default NO):
+  Env: AIPIFY_SHOPIFY_COMPLIANCE_VAULT_DELETE_ON_SHOP_REDACT=true
+  Only when owner sets production_vault_delete_on_shop_redact=YES
+
+Ask:
+YES shopify_compliance_webhooks_durable_execution
+  sql_durable_table=YES
+  production_vault_delete_on_shop_redact=NO
+  email=NO stripe=NO economic_activation=NO unonight=NO
+  app_store_submit=NO
+
+(If vault revoke on shop/redact is desired later, send a separate YES with
+ production_vault_delete_on_shop_redact=YES — not implied by default.)
+
+────────────────────────────────────────
+ITEM 2 — DEVELOPMENT-STORE E2E (PLAN ALREADY SEALED)
+────────────────────────────────────────
+Plan: docs/platform/AIPIFY_SHOPIFY_DEV_STORE_E2E_VERIFICATION_PLAN.text
+App: Aipify Sales Partner only (org Aipify Group AS) — never Unonight
+Effects when YES:
+  Development-store install → OAuth → vault fingerprint → connection health
+  Trigger three compliance topics; capture evidence
+  Non-economic smoke: draft product import if available
+Does NOT: Production merchant install · Stripe charges · App Store submit · Unonight
+
+Ask:
+YES shopify_sales_partner_dev_store_e2e
+  app=Aipify Sales Partner
+  org=Aipify Group AS
+  unonight=NO
+  app_store_submit=NO
+  economic_activation=NO
+  email=NO
+  stripe_charges=NO
+  vault_delete=NO
+
+────────────────────────────────────────
+DEPENDENCY ORDER
+────────────────────────────────────────
+1) Item 1 durable execution activation (runtime)
+2) Item 2 development-store E2E (after Item 1 or with ACK-only limits documented)
+
+────────────────────────────────────────
+ACCEPTANCE (AFTER OWNER YES)
+────────────────────────────────────────
+Item 1: webhook path returns durable_execution != pending_sql_candidate_apply
+        shop/redact respects vault gate (NO → awaiting_vault_delete_yes)
+Item 2: evidence pack with install + three topics + no economic side effects
+
+────────────────────────────────────────
+OUT OF SCOPE
+────────────────────────────────────────
+SQL apply · automatic rollback · hotfix · synthetic Production fixtures
+Legal Privacy/DPA publish · App Store submit · Agent 1 checkout
+
+END OF YES PACK.
