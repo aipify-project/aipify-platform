@@ -9,10 +9,10 @@ Worktree: /Users/veltrix/Development/aipify-platform-dashboard-v1-20261205
 
 | Flag | Value | Notes |
 |------|-------|-------|
-| CODE_LIVE | pending_merge | Code complete on branch; merge/LIVE verification follows |
+| CODE_LIVE | true | Merged #844 → main `30f57dce9`; Production both aliases READY |
 | OPERATIONAL | partial | Real dashboard RPC + live sales projection wired; period charts / MRR-ARR / product bars / Aipify Live / support critical aggregate remain honest unavailable |
 | OWNER_QA | false | Authenticated browser QA blocked without owner session; VISUAL_QA_BLOCKED |
-| OVERALL_COMPLETE | false | Requires CODE_LIVE + owner visual QA + remaining data-source contracts from Agent 1/3/5 |
+| OVERALL_COMPLETE | false | CODE_LIVE true; owner visual QA + remaining data-source contracts from Agent 1/3/5 still open |
 
 ## What shipped
 
@@ -151,3 +151,13 @@ All three: ok.
 ## Next queue (do not start)
 
 Operations Center · Page Studio — only after owner prioritization.
+
+
+## Release evidence
+
+- PR: https://github.com/aipify-project/aipify-platform/pull/844
+- Merge SHA: `30f57dce9c2bfb5e71ebad851db6d08dc4c2d915`
+- Preview (pre-merge): aipify-platform `dpl_7FNcWqGkTpUsEynK1uRZnkwKkvpP` · iz5z `dpl_8fPjKX1Bn3ECrBny37UiuC3BbmKj`
+- Production main deploy: aipify-platform `dpl_GCjpa99v2T3W8Ar7vYWGaRDbfHp3` · iz5z `dpl_EiRM22uGmxXTYubbktFaCbh2pQRC`
+- Unblock note: Language Center barrel pulled `node:fs` coverage into KnowledgeCenterWorkspace client graph; fixed by leaf imports in `lib/platform-kompis/locale-contract.ts`
+- VISUAL_QA_BLOCKED / OWNER_QA=false — owner click path in RESULT above
