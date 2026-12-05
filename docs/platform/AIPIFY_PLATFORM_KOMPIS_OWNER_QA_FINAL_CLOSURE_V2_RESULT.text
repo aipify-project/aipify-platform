@@ -28,8 +28,9 @@ TIP / BASE (verified)
 ════════════════════════════════════════════════════════════════════════
 
 Branch: agent/kompis-knowledge-video-sql-v2-security
-Prior tip before this continuation commit: 6f01deba0eac81d93641d5a71e679158db4f9d40
-origin/main: 82c3f49286d1f22b257f7e7f1152e6adf60052e5 (#796 UI already on main)
+Continuation tip SHA: 1f694cf3f6f420df300e9540d4a3eb0c7f3b06b9
+Prior tip: 6f01deba0eac81d93641d5a71e679158db4f9d40
+PR: https://github.com/aipify-project/aipify-platform/pull/807 (open; #796 already MERGED)
 Compare: https://github.com/aipify-project/aipify-platform/compare/main...agent/kompis-knowledge-video-sql-v2-security?expand=1
 No duplicate re-push of already-shipped overlay/video UI; this tip adds Continuation deepening only.
 
