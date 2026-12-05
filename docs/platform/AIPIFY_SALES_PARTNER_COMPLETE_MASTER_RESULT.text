@@ -71,8 +71,12 @@ Prior Production SQL/RESULT:
 ======================================================================
 5) ORDINARY RELEASE
 ======================================================================
-Ordinary Settings consolidation + QA fold-in → PR when mandatory checks green → LIVE.
+PR #852: https://github.com/aipify-project/aipify-platform/pull/852
+Branch merged with origin/main (PR #869 Settings chrome adopted; 4-tab consolidation kept).
+HEAD at merge resolution: 8ed087009
+Ordinary merge → LIVE when mandatory Vercel checks SUCCESS (authorized when green).
 No extra builds solely for observations. No repeated passed tests. No subagents.
+No Production protected writes in this PR.
 
 ======================================================================
 VERDICT
@@ -81,7 +85,7 @@ SETTINGS_NAV_CONSOLIDATED=true
 FUNCTIONAL_DESTINATIONS_VERIFIED=true
 PROTECTED_OPS=awaiting_exact_YES
 OWNER_QA_ACCEPTED=true
-COMPLETE_MASTER_ORDINARY=ready_for_PR
+COMPLETE_MASTER_ORDINARY=PR_852_OPEN
 COMPLETE_MASTER_PROTECTED=YES_PACKS_READY
 
-STOP until owner YES for protected items or ordinary PR merge.
+STOP until green merge of #852 and/or owner YES for protected items.
