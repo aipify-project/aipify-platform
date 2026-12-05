@@ -1,0 +1,39 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — STAGING B1 WRITERS HOTFIX YES PACK
+Exact YES required. This file grants none.
+Date: 2026-12-05 | Agent 4
+Target: Staging only auedugihkduoaikfusqe
+PRODUCTION_SQL=NO · ECONOMIC_ACTIVATION=NO · APP_FLAG_ACTIVATION=NO
+
+CONTEXT
+  Item A schema PASS on Staging.
+  Item B (8311f0eec / SHA256 0e55f015…) FAIL: plpgsql syntax on IS DISTINCT FROM CASE.
+  No writer functions were created. C and D not applied.
+  sales_links_count=1 and conversion_count=0 preserved.
+
+────────────────────────────────────────
+ITEM B1 — Product commission writers (syntax hotfix)
+────────────────────────────────────────
+File: supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
+SHA256: 8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
+GitHub: REPLACE_AFTER_PUSH
+Depends: Item A schema already on Staging (sales_partner_merchant_products present)
+Effects: Creates list/upsert/publish/archive RPCs (same contract as B) with safe snapshot compare.
+Does NOT: flip APP flags · apply C/D · Production · economic activation
+Preflight: products table + branding helpers exist; writer procs may be absent
+Postflight: four writer procs exist; anon EXECUTE denied on list/upsert/publish/archive;
+            authenticated EXECUTE granted; sales_links_count unchanged
+Rollback: use existing companion
+  supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
+  SHA256: bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
+  (drops writers + later objects; does not drop sales_links table)
+
+Ask:
+YES apply_sp_product_commission_writers_v1_1_staging_auedugihkduoaikfusqe SHA256=8919256e3b9ce27aa6358118ab9d8d820034793af81dfbc21cee7d38580a80bf
+
+AFTER B1 PASS (same session, already YES’d C/D from prior pack):
+  Continue apply Item C SHA256=17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+  Continue apply Item D SHA256=a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+  (prior owner YES lines remain valid for C/D; not re-applied until B1 succeeds)
+
+Delivery of this file is NOT approval.
+END.
