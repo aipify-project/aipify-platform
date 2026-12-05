@@ -3977,6 +3977,7 @@
       "translationUnknown": "Translation status unknown",
       "categoryPersistenceActive": "Categories are stored in Core and available across sessions.",
       "categoryUnassigned": "Unassigned category",
+      "editorEmptySelection": "Select a question to review its language, category, subcategory, and audiences.",
       "categoryLabels": {
         "general": "General",
         "install": "Install",

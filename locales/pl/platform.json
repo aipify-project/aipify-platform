@@ -3980,6 +3980,7 @@
       "translationUnknown": "Status tłumaczenia nieznany",
       "categoryPersistenceActive": "Kategorie są przechowywane w Core i dostępne między sesjami.",
       "categoryUnassigned": "Nieprzypisana kategoria",
+      "editorEmptySelection": "Wybierz pytanie, aby zobaczyć język, kategorię, podkategorię i odbiorców.",
       "categoryLabels": {
         "general": "Ogólne",
         "install": "Instalacja",

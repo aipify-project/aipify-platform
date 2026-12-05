@@ -26,3 +26,8 @@ Follow-on Production pack (separate YES after Staging PASS):
   docs/platform/sql-candidates/20261205103500_production_owner_qa_metadata_backfill_v1.sql
   SHA256: c81e2645752ff683e567840fc2ab2bc3e72fbb9c9c0518f6b1938b35ba5a1738
   Token: YES_PRODUCTION_KNOWLEDGE_OWNER_QA_METADATA_BACKFILL_V1_QBCQOIX
+
+Observed Production defect (read-only, informs Staging-first order):
+_kel278_build_article_row on qbcqoix lacks category_key/external_id/locale projection (position=0).
+Five pkcsv-faq-owner-qa-% drafts: audiences present; category/external_id/locale NULL.
+Apply Staging projection before Production backfill YES.

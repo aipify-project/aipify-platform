@@ -3980,6 +3980,7 @@
       "translationUnknown": "Статус перекладу невідомий",
       "categoryPersistenceActive": "Категорії зберігаються в Core і доступні між сесіями.",
       "categoryUnassigned": "Категорію не призначено",
+      "editorEmptySelection": "Виберіть запитання, щоб переглянути мову, категорію, підкатегорію та аудиторії.",
       "categoryLabels": {
         "general": "Загальне",
         "install": "Встановлення",

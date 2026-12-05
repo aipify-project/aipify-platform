@@ -32,6 +32,7 @@ export type PlatformKnowledgeAdminExtraLabels = {
   categoryPersistenceNote: string;
   categoryPersistenceActive: string;
   categoryUnassigned: string;
+  editorEmptySelection: string;
   categoryLabels: Record<string, string>;
   articlesTitle: string;
   articlesSubtitle: string;
@@ -76,6 +77,7 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
     categoryPersistenceNote: t(`${p}.categoryPersistenceNote`),
     categoryPersistenceActive: t(`${p}.categoryPersistenceActive`),
     categoryUnassigned: t(`${p}.categoryUnassigned`),
+    editorEmptySelection: t(`${p}.editorEmptySelection`),
     categoryLabels: {
       general: t(`${p}.categoryLabels.general`),
       install: t(`${p}.categoryLabels.install`),

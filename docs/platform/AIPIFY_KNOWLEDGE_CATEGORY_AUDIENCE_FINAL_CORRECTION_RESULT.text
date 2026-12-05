@@ -1,0 +1,45 @@
+AIPIFY_KNOWLEDGE_CATEGORY_AUDIENCE_FINAL_CORRECTION_RESULT
+Date: 2026-12-05
+Agent: 5
+COMPLETE=false
+AUTHENTICATED_ACTOR_E2E=not_run (no actor session; owner QA required after YES apply)
+
+ROOT CAUSE
+1) Storage: five existing owner QA drafts have audiences correctly stored, but category_key / subcategory_key / external_id / locale are NULL (historical create_article CSV path wrote audiences only).
+2) Projection: Production _kel278_build_article_row does not project category_key/external_id/locale/subcategory_key/ownership_scope (position=0), so list/detail UI cannot show category even after reader fixes → Danish label "Ikke tilordnet kategori".
+3) Current CSV import RPC import_platform_knowledge_draft already persists full metadata; planner no longer invents General.
+
+CODE DELTA (this PR)
+- plan.ts: never invent General for blank category_key
+- PlatformKnowledgeAdminPanel: no General default; create passes category_key; explicit empty editor selection
+- admin-labels + locales: editorEmptySelection
+- csv-import.test: missing category stays invalid
+
+YES PACKS (sealed — do not apply without exact owner YES)
+Staging first:
+  docs/platform/AIPIFY_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_STAGING_YES_PACK_V1.text
+  Token: YES_STAGING_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_V1_AUEDUGIH
+  Apply SHA256 65222f585f9c8ba28ab63f5e4b4541497af4f47c174b143bbf74779edc70e8b1
+  Rollback SHA256 54914f1ff818e19f96940d83d8980ca45907fe953c29576574cb2203ecdfe309
+
+Production after Staging PASS:
+  docs/platform/AIPIFY_KNOWLEDGE_OWNER_QA_METADATA_BACKFILL_PRODUCTION_YES_PACK_V1.text
+  Token: YES_PRODUCTION_KNOWLEDGE_OWNER_QA_METADATA_BACKFILL_V1_QBCQOIX
+  Apply SHA256 c81e2645752ff683e567840fc2ab2bc3e72fbb9c9c0518f6b1938b35ba5a1738
+  Rollback SHA256 0f47046e297dfff709b85f93928d9a218257b1cc851e676eafccf8f7d8eff512
+
+OBSERVED BEFORE (Production RO)
+Five pkcsv-faq-owner-qa-% drafts: audiences match CSV; category/external_id/locale NULL; workflow draft; loc_count=7 each.
+Category registry contains install/wordpress, subscription/plans, team/roles, support/tickets, onboarding/first-login.
+
+NOT DONE WITHOUT OWNER YES
+- Staging projection apply
+- Production projection + five-draft backfill
+- Authenticated UI proof after apply
+
+PRESERVED
+- Five draft identities (no delete/reimport)
+- Language filter behavior from #854
+- FAQ 6451 untouched
+- Bulk publication closed
+- Premium Chat / Global Analytics not started

@@ -276,13 +276,20 @@ export function PlatformKnowledgeAdminPanel({
       summary: editor.body.trim(),
       source: kind === "faq" ? "faq_update" : "internal_documentation",
     };
+    if (editor.categoryKey.trim()) {
+      payload.category_key = editor.categoryKey.trim().toLowerCase();
+    }
+    if (editor.subcategoryKey.trim()) {
+      payload.subcategory_key = editor.subcategoryKey.trim().toLowerCase();
+    }
     if (PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED) {
       payload.audiences = editor.audiences;
       payload.visibility_purposes =
         editor.audiences.length > 0 ? ["faq_display", "kompis_retrieval"] : [];
     }
     await runAction(payload);
-    setEditor(emptyEditor(editor.categoryKey || "general"));
+    // Preserve true unknown — never invent General after save.
+    setEditor(emptyEditor(editor.categoryKey.trim()));
   }, [editor, kind, runAction]);
 
   const heading = kind === "faq" ? labels.title : labels.articlesTitle;
@@ -637,7 +644,9 @@ export function PlatformKnowledgeAdminPanel({
                 type="button"
                 className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
                 onClick={() =>
-                  setEditor(emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : "general"))
+                  setEditor(
+                    emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : ""),
+                  )
                 }
               >
                 {labels.createNew}
@@ -720,6 +729,11 @@ export function PlatformKnowledgeAdminPanel({
 
         <section className={`${PlatformLayoutClasses.card} space-y-4`}>
           <h3 className="text-sm font-semibold text-slate-900">{labels.editorTitle}</h3>
+          {!editor.articleId && !editor.title.trim() && !editor.body.trim() ? (
+            <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-600">
+              {labels.editorEmptySelection}
+            </p>
+          ) : null}
           <div className="rounded-xl border border-violet-100 bg-violet-50/60 px-3 py-3">
             <p className="text-xs font-medium text-violet-900">{labels.ownershipTitle}</p>
             <p className="mt-1 text-sm text-violet-950">{labels.ownershipInternal}</p>
