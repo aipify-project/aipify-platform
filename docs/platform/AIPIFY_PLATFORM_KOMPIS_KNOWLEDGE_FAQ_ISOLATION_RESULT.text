@@ -2,8 +2,15 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/platform-kompis-knowledge-faq-isolation
 
 COMPLETE=false
-LIVE=pending merge/deploy
-STATUS: Partial functional delivery. Ordinary code ready for PR gates. Protected SQL / Production identity provisioning NOT requested.
+LIVE=true (ordinary code)
+STATUS: Partial functional delivery LIVE on Production aliases. Protected SQL / Production identity provisioning NOT requested.
+
+RELEASE
+- PR: https://github.com/aipify-project/aipify-platform/pull/826
+- Merge SHA: 823b26d42b5a549ca4cd0754bcff00608ae5036f
+- aipify-platform Production READY: dpl_AFSYQ1sePUAzwudFqfDHNMh81pev → https://app.aipify.ai
+- aipify-platform-iz5z Production READY: dpl_2eLzZVN3Q25WWNHe3xb4xjdqdAzt → https://aipify.ai (aliases www/super also on this deploy at verify time)
+- Verified once under unonight-platform-s-projects (no redundant rebuilds).
 
 WHAT SHIPPED (code)
 1) Assistant continuous load/shake
