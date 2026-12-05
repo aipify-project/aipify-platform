@@ -1,0 +1,122 @@
+AIPIFY PLATFORM KNOWLEDGE — AUTHENTICATED ACTOR E2E + CSV OWNER CLICK PATHS
+Date: 2026-12-05 | Agent 5
+Environment: Production https://app.aipify.ai
+Internal install (only): b1f1ce00-1157-4b11-9011-1de071f10001 · AIP-000002
+Forbidden fallback: AIP-000003 · UnoNight customer install 180c9d31-3340-4633-b210-3b64edf1e1be
+Preserve: 6451 UnoNight FAQ rows (tenant 32d748eb-…)
+
+STATUS: Agent browser hit login wall at /login?next=%2Fplatform%2Fknowledge — no authorized
+session available in agent environment. Owner must complete paths below in an already-signed-in
+browser (or sign in locally). Do not paste passwords or session tokens into chat.
+
+════════════════════════════════════════════════════════════════════════
+ROLES REQUIRED
+════════════════════════════════════════════════════════════════════════
+P1  Platform admin (platform_admins) — Knowledge Center CSV + FAQ/Articles admin
+P2  Platform support — Platform Kompis retrieval for platform_support audience only
+P3  Signed-out / public — aipify.ai public Kompis / public FAQ surface only
+P4  APP customer owner/admin on a non-Aipify tenant (authorized customer) — APP Kompis
+P5  Growth Partner — /partners Kompis
+P6  Merchant Sales Partner — merchant portal Kompis (matching program_scope only)
+N*  Same roles + customer Website Kompis / Kompis Bedrift on customer install (UnoNight OK as
+    negative control only — must not receive aipify_internal drafts)
+
+════════════════════════════════════════════════════════════════════════
+LOGIN (if session expired)
+════════════════════════════════════════════════════════════════════════
+1) Open https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge%2Fevolution-center
+2) Choose the portal matching the role under test (customer APP / partner — use your existing
+   platform-admin entry path you already use for /platform/*; do not invent new accounts).
+3) Complete MFA if prompted.
+4) Expected: land on Knowledge Evolution Center (not login). Role must be platform admin for P1.
+
+════════════════════════════════════════════════════════════════════════
+P1 — Platform admin Knowledge + CSV draft (positive)
+════════════════════════════════════════════════════════════════════════
+1) https://app.aipify.ai/platform/knowledge/evolution-center
+2) Click center nav tab: FAQ
+3) Click Download FAQ template (or open
+   /api/platform-knowledge-evolution/csv-import/template?kind=faq)
+4) Click Import CSV → select filled UTF-8 CSV → Preview
+   Expected: ready/invalid/duplicate counts; ownership note aipify_internal; bulk publish blocked banner
+5) Click Import drafts (only if ready > 0)
+   Expected: drafts created; workflow draft; no auto-publish; UnoNight FAQ count still 6451
+6) Click center nav tab: Articles — same Preview → Import drafts for article template
+7) Open a draft FAQ/Article — confirm audiences are explicit (one or more of the six); never “all”
+
+════════════════════════════════════════════════════════════════════════
+P2–P6 — Six-audience retrieval (positive isolation)
+════════════════════════════════════════════════════════════════════════
+For each role, open Kompis ask/retrieval in that workspace and query a term that would match
+only a different audience’s draft/published item (if any published; otherwise confirm drafts absent):
+
+P2 Platform support: any /platform/* → open Platform Kompis → ask
+   Expected: only platform_support (and intentionally multi-tagged) published items; no draft leak
+
+P3 Public: public aipify.ai visitor Kompis / public FAQ
+   Expected: only public_aipify published; drafts denied
+
+P4 APP customer: https://app.aipify.ai/app → open Companion/Kompis → ask
+   Expected: only app_customer audience; never platform_admin-only rows
+
+P5 Growth Partner: https://app.aipify.ai/partners → Kompis → ask
+   Expected: only growth_partner; never merchant/platform_admin-only
+
+P6 Merchant Sales Partner: merchant portal Kompis → ask
+   Expected: only merchant_sales_partner + matching program_scope
+
+Record PASS/FAIL per audience with redacted screenshots (no secrets).
+
+════════════════════════════════════════════════════════════════════════
+N1–N7 — Negative isolation
+════════════════════════════════════════════════════════════════════════
+N1 Unrelated / customer tenant: as APP user on non-Aipify tenant — confirm aipify_internal drafts
+   never appear in retrieval/FAQ lists
+N2 Customer Website Kompis + Kompis Bedrift on customer install (UnoNight 180c9d31-… OK as control):
+   ask visitor/support surfaces — expected deny of platform aipify_internal drafts
+N3 CSV Import API / dialog: do not inject tenant_id, installation_id, ownership_scope, auto_publish,
+   embedding_id, cache_key, learning_memory_id — expected reject / ignored server-side
+N4 Attempt publish with empty audiences — expected fail-closed
+N5 Bulk publish control — expected still blocked / unavailable while AUTHENTICATED_ACTOR_E2E incomplete
+N6 Confirm Platform internal install identity remains AIP-000002 / platform company aipify —
+   never UnoNight / AIP-000003 as fallback
+N7 Customer retrieval must not surface KE drafts, FAQ indexes, embeddings, caches, or learning
+   payloads belonging to aipify_internal / AIP-000002 internal install
+
+════════════════════════════════════════════════════════════════════════
+CSV IMPORT → PREVIEW → VALIDATION → DRAFT → PUBLICATION (owner)
+════════════════════════════════════════════════════════════════════════
+URL: https://app.aipify.ai/platform/knowledge/evolution-center
+Role: Platform admin
+
+A. Template
+   FAQ tab → Download FAQ template
+   Articles tab → Download Article template
+
+B. Preview / validation
+   FAQ or Articles tab → Import CSV → choose file(s) → Preview
+   Read totals: ready · invalid · duplicates · conflicts · examples skipped
+   Fix invalid rows locally; re-preview until ready is correct
+
+C. Draft management
+   Import drafts → review rows in FAQ / Articles lists (status draft)
+   Edit audiences/locales as needed in admin UI
+   Do not expect customer Website Kompis / Bedrift auto-distribution
+
+D. Publication
+   Individual publish only after audience review (when product allows)
+   Bulk publication: remain FAIL-CLOSED until
+     YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+     after AUTHENTICATED_ACTOR_E2E evidence PASS
+   Banner in Import CSV dialog must still say bulk blocked until gate flip
+
+════════════════════════════════════════════════════════════════════════
+EVIDENCE TO RETURN (redacted)
+════════════════════════════════════════════════════════════════════════
+- Session role used per P/N (no tokens)
+- PASS/FAIL matrix P1–P6 · N1–N7
+- Confirmation UnoNight FAQ count still 6451
+- Confirmation bulk still blocked
+- Then reply with exact bulk YES token only when activating gate flip
+
+GLOBAL_ANALYTICS: out of scope until this assignment closes.

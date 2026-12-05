@@ -2,62 +2,70 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-STATUS: Staging V1.1 PASS (accepted). Production internal identity V1 APPLIED + Core RO postflight PASS. Authenticated actor HTTP/UI E2E NOT RUN. Bulk publication remain FAIL-CLOSED.
+STATUS: Production identity + Core RO isolation accepted. Authenticated actor HTTP/UI E2E
+BLOCKED (login wall; no authorized sessions in agent environment). Bulk publication remain
+FAIL-CLOSED. Bulk YES PACK prepared but not activatable. Global Analytics NOT_STARTED.
 
 ========================================================================
-STAGING VERIFICATION STATUSES (auedugihkduoaikfusqe ONLY — not Production)
+STAGING (accepted — no replay)
 ========================================================================
-INTERNAL_LICENSE_VERIFIED = true
-INSTALLATION_ISOLATION_VERIFIED = true
-KNOWLEDGE_DISTRIBUTION_VERIFIED = true
-STAGING_REPLAY = NO (accepted; not re-executed)
+INTERNAL_LICENSE_VERIFIED=true
+INSTALLATION_ISOLATION_VERIFIED=true
+KNOWLEDGE_DISTRIBUTION_VERIFIED=true
+STAGING_REPLAY=NO
 
 ========================================================================
-PRODUCTION EXECUTION (qbcqoixhrvhnuwphefvw)
-========================================================================
-Token: YES_PRODUCTION_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_QBCQOIX
-EXECUTE=1 · OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
-Approved artifact commit: f28284be3d972c502e324b5bf928ceca0ec5d905
-Apply SHA256: 2ff73fbfdeb7cdb55dea3d5d25ec18fd515d8dfa55d3caa4c4f70b86b0a3a902
-Rollback SHA256: d642675aa523eee2f8c43825d585fe26a8141de367d917a532b32ac98f1aa2fa
-Verify SHA256: 524d3803a6c3f646274e31224478010c87708bb378e562e7b9fb98103d3f5742
-HASH_GATE=PASS (working tree + sealed commit f28284be3)
-APPLY=HTTP_201 · sealed candidate only · no Staging SQL replay
-Reuse exclusive: AIP-000002 97a4bbcd-a223-47bd-9a3e-eadab02aaf1c
-Never used: AIP-000003 · UnoNight / customer install fallback
-
-Sealed verify RO postflight:
-  platform company 2697c432-… slug=aipify is_platform=true
-  customer AIP-000002 slug=aipify-group on platform company
-  subscription b1f1ce00-5b65-… provider=aipify_internal_non_billable status=active
-    license_service_status=active price_amount=0 plan_key=enterprise max_users=1000
-  installation b1f1ce00-1157-… environment_type=internal status=active revoked_at=null
-    site_url=https://app.aipify.ai company=platform
-  separation: aip000003_not_used_as_internal=true · platform_internal_active_installs=1
-  unonight_installs remain 1 (untouched)
-  organization_app_license_state AIP-000002 app_license_status=active preserved
-
-========================================================================
-PRODUCTION VERIFICATION STATUSES (separate from Staging)
+PRODUCTION CORE (accepted)
 ========================================================================
 PRODUCTION_INTERNAL_LICENSE_VERIFIED = true
 PRODUCTION_INSTALLATION_ISOLATION_VERIFIED = true
 PRODUCTION_KNOWLEDGE_DISTRIBUTION_VERIFIED = true
-  - Core RO only (not authenticated HTTP/UI E2E)
-  - tenant_public_companion_faq_items: total=6451 · on_internal=0 · on_AIP-000002=0 · on_UnoNight=6451
-  - knowledge_evolution_articles: total=0 published=0 (no customer-product published leak)
-  - knowledge_embeddings / site_index_documents: tables absent
-  - customer_learning_memory: AIP-000002=0 · UnoNight tenant=3 (customer learning untouched)
-  - Code gates: INTERNAL_LICENSE=PASS · INSTALLATION=PASS · DIST=PASS · AUTHENTICATED_ACTOR_E2E=MISSING
-  - isBulkKnowledgePublicationEnabled()=false (requires AUTHENTICATED_ACTOR_E2E=PASS)
+  (Core RO only — not authenticated HTTP/UI E2E)
 
+Identity: AIP-000002 exclusive · install b1f1ce00-1157-… environment=internal · platform company
+Subscription b1f1ce00-5b65-… aipify_internal_non_billable active/0
+Never used: AIP-000003 · UnoNight as fallback
+
+Core RO isolation re-check (2026-12-05, no mutation):
+  FAQ tenant_public_companion_faq_items:
+    total=6451 · on_internal=0 · on_AIP-000002=0 · on_UnoNight=6451 · on_AIP-000003=0
+    UNONIGHT_FAQ_PRESERVED_6451=true
+  KE articles: total=0 published=0 published_customer_products=0
+  Embeddings tables (knowledge_embeddings / embedding_chunks / tenant_faq_embeddings): absent
+  Site index documents: total=213 · on_internal=0 · on_AIP-000002=0 · on_UnoNight=212
+  Site index chunks: total=3329 · on_AIP-000002=0 · on_UnoNight=3327
+  organization_companion_offline_cache: total=0
+  customer_learning_memory: AIP-000002=0 · UnoNight=3 · AIP-000003=0
+  knowledge_faq_items sample org=UnoNight (customer KC) — not bound to internal install
+  UnoNight active install 180c9d31-… untouched (negative control only)
+
+Code gates:
+  INTERNAL_LICENSE=PASS · INSTALLATION=PASS · DIST=PASS · AUTHENTICATED_ACTOR_E2E=MISSING
+  isBulkKnowledgePublicationEnabled()=false
+
+========================================================================
+AUTHENTICATED_ACTOR_E2E
+========================================================================
 AUTHENTICATED_ACTOR_E2E = false
-  - No AIPIFY_INTERNAL_IDENTITY_SESSION / Production actor sessions present
+Evidence status: BLOCKED_NO_AUTHORIZED_SESSION
+  - Agent opened https://app.aipify.ai/platform/knowledge → redirected to
+    https://app.aipify.ai/login?next=%2Fplatform%2Fknowledge
+  - No AIPIFY_INTERNAL_IDENTITY_SESSION_* env vars present
+  - No passwords/session tokens requested or accepted via chat
   - Core/contract PASS ≠ authenticated HTTP/UI E2E PASS
-  - Required before bulk: authorized actor isolation across retrieval, FAQ, articles,
-    embeddings, indexes, caches, and learning data — against real Production env+install identity
+  - P1–P6 / N1–N7 across six audiences + customer Kompis Web/Bedrift: NOT EXECUTED (no session)
 
+Owner paths (exact):
+  docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
+
+========================================================================
+BULK / COMPLETE / EXCLUSIONS
+========================================================================
 BULK_PUBLICATION_ENABLED = false
+Bulk YES PACK (prepared, inactive):
+  docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
+  Token (do not send until E2E PASS): YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+
 COMPLETE = false
 
 STRIPE=NO
@@ -65,18 +73,13 @@ EMAIL=NO
 UNONIGHT_MUTATION=NO
 STAGING_REPLAY=NO
 GLOBAL_ANALYTICS=NOT_STARTED
+PRODUCTION_FIXTURES_CREATED=NO
 
 ========================================================================
-REMAINING ACTIVATION REQUIREMENTS (before COMPLETE / bulk)
+REMAINING TO CLOSE ASSIGNMENT
 ========================================================================
-1) Provide Production authorized actor sessions for P1–P6 / N1–N7 (or equivalent)
-   against AIP-000002 internal install b1f1ce00-1157-… only — never UnoNight / AIP-000003.
-2) Prove authenticated HTTP/UI isolation for retrieval, FAQ, articles, embeddings,
-   indexes, caches, and learning surfaces.
-3) Flip INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E to PASS only after that evidence
-   (never by hardcoded global flags alone).
-4) Then enable bulk publication under a separate explicit owner YES if still required.
-5) Global Analytics remains NOT_STARTED (out of scope).
-
-YES PACK: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_PRODUCTION_YES_PACK_V1.text
-CSV draft import remains LIVE (PR #831) with bulk fail-closed.
+1) Owner completes authenticated P1–P6 / N1–N7 using existing sessions (paths doc above)
+2) Return redacted PASS journal (no tokens)
+3) Only then reply with YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX + EXECUTE=1
+4) Agent flips AUTHENTICATED_ACTOR_E2E gate + enables bulk under that YES
+5) Global Analytics remains blocked until assignment COMPLETE

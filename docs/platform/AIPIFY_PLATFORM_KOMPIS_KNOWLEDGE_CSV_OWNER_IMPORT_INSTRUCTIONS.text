@@ -49,18 +49,23 @@ Locales: en, no, sv, da, pl, uk (+ active extended when allowed by isAllowedKnow
 Categories: general, install, subscription, team, support, onboarding, academy, billing, security
 
 ========================================================================
-OWNER WORKFLOW (safe)
+OWNER WORKFLOW (safe) — exact Production click paths
 ========================================================================
-1) Download FAQ and/or Article template.
-2) Replace example rows with real Aipify internal knowledge packages.
-3) Set audience_keys explicitly per row (never leave empty for intended publish).
-4) Preview in Platform Knowledge → Import CSV (validates only).
-5) Confirm import_drafts — rows become DRAFT under ownership_scope=aipify_internal.
-6) Review drafts in FAQ / Articles admin. Do NOT expect auto-publish.
-7) Bulk publication stays fail-closed until:
-     INTERNAL_LICENSE_VERIFIED=PASS
-     INSTALLATION_ISOLATION_VERIFIED=PASS
-     KNOWLEDGE_DISTRIBUTION_VERIFIED=PASS (including Staging actor tests)
+URL: https://app.aipify.ai/platform/knowledge/evolution-center
+Role: Platform admin (existing session; do not paste passwords into chat)
+
+1) Open Evolution Center → center nav FAQ (or Articles).
+2) Download FAQ template / Article template (or GET
+   /api/platform-knowledge-evolution/csv-import/template?kind=faq|article).
+3) Replace example rows with real Aipify internal knowledge packages.
+4) Set audience_keys explicitly per row (never leave empty for intended publish).
+5) Click Import CSV → choose file(s) → Preview (validates only; shows ready/invalid/duplicates).
+6) Click Import drafts — rows become DRAFT under ownership_scope=aipify_internal.
+7) Review drafts in FAQ / Articles tabs. Do NOT expect auto-publish to customer installs.
+8) Bulk publication stays fail-closed until AUTHENTICATED_ACTOR_E2E=PASS and exact bulk YES:
+     YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+   See: AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
+        AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
 
 ========================================================================
 MUST NOT

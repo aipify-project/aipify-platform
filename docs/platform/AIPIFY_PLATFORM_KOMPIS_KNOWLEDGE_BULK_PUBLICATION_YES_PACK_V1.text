@@ -1,0 +1,76 @@
+AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: PREPARED — DO NOT ACTIVATE — AUTHENTICATED_ACTOR_E2E evidence still MISSING
+Environment: Production app.aipify.ai / Core qbcqoixhrvhnuwphefvw
+Internal identity prerequisite: AIP-000002 install b1f1ce00-1157-… APPLIED (accepted)
+
+Exact YES token (owner reply only when activating after E2E PASS):
+YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+
+Also require:
+AIPIFY_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_EXECUTE=1
+AIPIFY_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+AIPIFY_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_ACTOR_E2E=PASS
+(Attach redacted P1–P6 / N1–N7 journal — no session tokens in chat)
+
+════════════════════════════════════════════════════════════════════════
+PREREQUISITES (must all be true before owner YES)
+════════════════════════════════════════════════════════════════════════
+PRODUCTION_INTERNAL_LICENSE_VERIFIED = true (accepted)
+PRODUCTION_INSTALLATION_ISOLATION_VERIFIED = true (accepted)
+PRODUCTION_KNOWLEDGE_DISTRIBUTION_VERIFIED = true (Core RO accepted; live actors still required)
+AUTHENTICATED_ACTOR_E2E = PASS with evidence  ← CURRENTLY false / BLOCKED_NO_AUTHORIZED_SESSION
+UnoNight FAQ preserved = 6451
+Bulk currently fail-closed via INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E=MISSING
+
+════════════════════════════════════════════════════════════════════════
+AUTHORIZED ACTIVATION ACTIONS (only after token)
+════════════════════════════════════════════════════════════════════════
+1) Set lib/platform-knowledge-evolution/csv-import/distribution.ts
+   INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E = "PASS"
+   (only with attached actor evidence; never hardcoded without sessions)
+2) Confirm isBulkKnowledgePublicationEnabled() === true in unit check
+3) Deploy / release that commit to Production app.aipify.ai
+4) Owner smoke: Evolution Center → Import CSV → bulk-blocked banner cleared only if product
+   exposes bulk after gate; otherwise use approved publish controls for aipify_internal only
+5) Re-verify N2/N5/N7 — customer Kompis Web/Bedrift still cannot receive unintended bulk
+
+════════════════════════════════════════════════════════════════════════
+FORBIDDEN
+════════════════════════════════════════════════════════════════════════
+- Stripe · email · UnoNight mutation · Staging SQL replay · Global Analytics
+- Creating Production test fixtures
+- Using AIP-000003 or UnoNight install as Aipify internal fallback
+- Enabling bulk without authenticated actor evidence
+- Website Kompis Public Chain edits
+
+════════════════════════════════════════════════════════════════════════
+OWNER CLICK PATHS
+════════════════════════════════════════════════════════════════════════
+See: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
+
+CSV: https://app.aipify.ai/platform/knowledge/evolution-center
+  FAQ/Articles → Download template → Import CSV → Preview → Import drafts → review drafts
+  Bulk publish remains blocked until this pack’s token + E2E PASS.
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256 (re-verify after clone; pack self-hash after seal commit)
+════════════════════════════════════════════════════════════════════════
+1) Owner paths
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
+   SHA256: 841af9397ebedea2887d30761437f325d658669aca742176526cced8adc5007d
+2) Gate module (AUTHENTICATED_ACTOR_E2E=MISSING — bulk fail-closed)
+   Path: lib/platform-knowledge-evolution/csv-import/distribution.ts
+   SHA256: 49f94bb5bc31c6c17d8a60d35010dbb3bbe99ead072290c126d1c06d3535a9a3
+3) Isolation RESULT
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
+   SHA256: 16941944131e4ecf3f9354b393af403895461c7526a56f018dbc6306790e5da7
+4) CSV owner import instructions
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
+   SHA256: dbe4147802ef950a0f732bc8a1288ab6a144561c4664df9681b2cfecd163bce8
+5) This YES PACK
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
+   (self SHA256 recorded in companion .sha256.txt after seal commit)
+
+Owner: do not send the bulk YES token until AUTHENTICATED_ACTOR_E2E evidence is complete.
