@@ -17,10 +17,8 @@ import {
   CUSTOMER_ACTIVE_LOCALE_ORDER,
   type CustomerActiveLocale,
 } from "@/lib/i18n/customer-active-locale-registry";
-import {
-  AGENT5_SHARED_LOCALE_CONTRACT,
-  listCustomerActiveGlobalLocales,
-} from "@/lib/global-language-center";
+import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
+import { AGENT5_SHARED_LOCALE_CONTRACT } from "@/lib/global-language-center/translation-status";
 
 export const PLATFORM_KOMPIS_LOCALE_CONTRACT = {
   ownerAgents: AGENT5_SHARED_LOCALE_CONTRACT.ownerAgents,

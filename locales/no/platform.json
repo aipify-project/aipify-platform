@@ -7,8 +7,8 @@
   },
   "portalStructure": {
     "dashboard": {
-      "title": "Platformoversikt",
-      "subtitle": "Samlet oversikt over kunder, avtaler, tjenester og plattformstatus.",
+      "title": "Plattformoversikt",
+      "subtitle": "Samlet virksomhetsoversikt for Aipify Group AS.",
       "loading": "Laster platformoversikt…",
       "principle": "Platform driver Aipify Group. Executive oversikt hører hjemme i Super Admin.",
       "privacyNote": "Kun aggregerte plattformoperasjoner — ikke kundens forretningsinnhold.",
@@ -10156,6 +10156,40 @@
     "accountingExport": {
       "title": "Regnskapseksport",
       "subtitle": "Forbered eksport av kunde, faktura, betaling, MVA og provisjon til Fiken og andre systemer."
+    }
+  },
+  "dashboardHub": {
+    "title": "Plattformoversikt",
+    "subtitle": "Samlet virksomhetsoversikt for Aipify Group AS.",
+    "tabsAria": "Seksjoner i Plattformoversikt",
+    "periodAria": "Rapporteringsperiode",
+    "period7d": "7 dager",
+    "period30d": "30 dager",
+    "period12m": "12 måneder",
+    "periodNote": "Perioden gjelder bare trendserier. Øyeblikksstatus forblir gjeldende.",
+    "periodSeriesUnavailable": "Periodegrafer er utilgjengelige inntil verifiserte salgs- og vekstserier leveres. I dag (Europe/Oslo) og siste 24 timer er fortsatt tilgjengelige.",
+    "refresh": "Oppdater",
+    "attentionTitle": "Krever din oppmerksomhet",
+    "attentionAllClear": "Alt i orden — verifiserte kilder viser ingen handling.",
+    "attentionPartial": "Noen oppmerksomhetskilder er utilgjengelige. Viser kun bekreftede punkter.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Live besøkende og online-tilstedeværelse er utilgjengelig inntil Analytics Center leverer samme verifiserte kilder som topplinjen.",
+    "liveCoverageNote": "Trafikkmåling avhenger av samtykke og eksisterende Analytics-kontrakter. Ingen parallell tracker brukes her.",
+    "openAnalytics": "Åpne Analytics",
+    "openOperationsHealth": "Åpne plattformstatus",
+    "openUpdates": "Åpne publiseringsoppdateringer",
+    "chartTableAlt": "Tabellvisning",
+    "chartUnavailableTitle": "Salgstrendgraf utilgjengelig",
+    "productRevenueUnavailable": "Produktsalgsstolper er utilgjengelige inntil en verifisert produktsalgsserie er koblet.",
+    "mrrArrUnavailable": "MRR og ARR er utilgjengelige inntil gjentakende avtaleregning er verifisert fra Finance-lesere.",
+    "supportResolved": "Løste henvendelser",
+    "tabs": {
+      "overview": "Oversikt",
+      "sales": "Salg og vekst",
+      "customers": "Kunder",
+      "products": "Produkter",
+      "support": "Support",
+      "operations": "Drift"
     }
   }
 }
