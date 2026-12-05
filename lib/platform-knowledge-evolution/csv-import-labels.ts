@@ -22,6 +22,7 @@ export type KnowledgeCsvImportLabels = {
   importResult: string;
   saved: string;
   failed: string;
+  skipped: string;
   previewFailed: string;
   importFailed: string;
   noFiles: string;
@@ -30,6 +31,15 @@ export type KnowledgeCsvImportLabels = {
   status: string;
   titleColumn: string;
   issues: string;
+  statusReady: string;
+  statusInvalid: string;
+  statusDuplicate: string;
+  statusConflict: string;
+  statusExample: string;
+  colLocale: string;
+  colCategory: string;
+  colSubcategory: string;
+  colAudience: string;
 };
 
 export function buildKnowledgeCsvImportLabels(t: Translator): KnowledgeCsvImportLabels {
@@ -56,6 +66,7 @@ export function buildKnowledgeCsvImportLabels(t: Translator): KnowledgeCsvImport
     importResult: t(`${p}.importResult`),
     saved: t(`${p}.saved`),
     failed: t(`${p}.failed`),
+    skipped: t(`${p}.skipped`),
     previewFailed: t(`${p}.previewFailed`),
     importFailed: t(`${p}.importFailed`),
     noFiles: t(`${p}.noFiles`),
@@ -64,5 +75,34 @@ export function buildKnowledgeCsvImportLabels(t: Translator): KnowledgeCsvImport
     status: t(`${p}.status`),
     titleColumn: t(`${p}.titleColumn`),
     issues: t(`${p}.issues`),
+    statusReady: t(`${p}.statusReady`),
+    statusInvalid: t(`${p}.statusInvalid`),
+    statusDuplicate: t(`${p}.statusDuplicate`),
+    statusConflict: t(`${p}.statusConflict`),
+    statusExample: t(`${p}.statusExample`),
+    colLocale: t(`${p}.colLocale`),
+    colCategory: t(`${p}.colCategory`),
+    colSubcategory: t(`${p}.colSubcategory`),
+    colAudience: t(`${p}.colAudience`),
   };
+}
+
+export function localizeCsvRowStatus(
+  status: string,
+  labels: KnowledgeCsvImportLabels,
+): string {
+  switch (status) {
+    case "ready":
+      return labels.statusReady;
+    case "invalid":
+      return labels.statusInvalid;
+    case "duplicate":
+      return labels.statusDuplicate;
+    case "conflict_published":
+      return labels.statusConflict;
+    case "example_skipped":
+      return labels.statusExample;
+    default:
+      return status;
+  }
 }

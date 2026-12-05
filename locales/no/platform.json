@@ -5807,11 +5807,32 @@
       "distributionTitle": "Distribusjon",
       "distributionNone": "Ingen automatisk distribusjon til kundens Website Kompis eller Kompis Bedrift.",
       "distributionBlocked": "Massepublisering forblir stengt.",
-      "categoryPersistenceNote": "Kategoriendringer bruker det aktive admin-treet. Varig Core-lagring krever eier-YES.",
+      "categoryPersistenceNote": "Kategoriendringer bruker det aktive admin-treet. Core-lagring er aktivert når treet lastes fra Core.",
       "articlesTitle": "Artikkeladministrasjon",
       "articlesSubtitle": "Administrer Aipify-interne artikler med samme språk-, kategori- og publikumskontroller som FAQ.",
       "fieldTitle": "Tittel",
-      "fieldBody": "Brødtekst"
+      "fieldBody": "Brødtekst",
+      "translationSource": "Kildespråk",
+      "translationUnknown": "Oversettelsesstatus ukjent",
+      "categoryPersistenceActive": "Kategorier er lagret i Core og tilgjengelige på tvers av økter.",
+      "categoryUnassigned": "Ikke tilordnet kategori",
+      "categoryLabels": {
+        "general": "Generelt",
+        "install": "Installasjon",
+        "wordpress": "WordPress",
+        "subscription": "Abonnement",
+        "plans": "Planer",
+        "team": "Team",
+        "roles": "Roller",
+        "support": "Support",
+        "tickets": "Saker",
+        "onboarding": "Onboarding",
+        "firstLogin": "Første innlogging",
+        "academy": "Akademi",
+        "billing": "Fakturering",
+        "security": "Sikkerhet",
+        "mfa": "MFA"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Last ned CSV-mal",
@@ -5826,7 +5847,7 @@
       "draftOnlyNote": "Validering alene skriver ingenting. Import oppretter kun utkast.",
       "bulkPublishBlocked": "Massepublisering er blokkert til Aipifys interne lisens og installasjonsisolasjon er verifisert.",
       "ownershipNote": "Importert kunnskap tilhører Aipifys interne omfang. Den fordeles aldri automatisk til kundens nettsted-Kompis eller Kompis Bedrift.",
-      "ready": "Klare",
+      "ready": "Klar",
       "invalid": "Ugyldige",
       "duplicates": "Duplikater",
       "conflicts": "Publiserte konflikter",
@@ -5842,7 +5863,17 @@
       "row": "Rad",
       "status": "Status",
       "titleColumn": "Tittel",
-      "issues": "Problemer"
+      "issues": "Problemer",
+      "statusReady": "Klar",
+      "statusInvalid": "Ugyldig",
+      "statusDuplicate": "Duplikat",
+      "statusConflict": "Publisert konflikt",
+      "statusExample": "Eksempel hoppet over",
+      "colLocale": "Språk",
+      "colCategory": "Kategori",
+      "colSubcategory": "Underkategori",
+      "colAudience": "Målgruppe",
+      "skipped": "Hoppet over"
     }
   },
   "knowledgeEvolutionCenter": {

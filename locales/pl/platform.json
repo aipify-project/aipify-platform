@@ -3975,7 +3975,28 @@
       "articlesTitle": "Administracja artykułów",
       "articlesSubtitle": "Zarządzaj wewnętrznymi artykułami Aipify z tymi samymi filtrami języka, kategorii i odbiorców co FAQ.",
       "fieldTitle": "Tytuł",
-      "fieldBody": "Treść"
+      "fieldBody": "Treść",
+      "translationSource": "Język źródłowy",
+      "translationUnknown": "Status tłumaczenia nieznany",
+      "categoryPersistenceActive": "Kategorie są przechowywane w Core i dostępne między sesjami.",
+      "categoryUnassigned": "Nieprzypisana kategoria",
+      "categoryLabels": {
+        "general": "Ogólne",
+        "install": "Instalacja",
+        "wordpress": "WordPress",
+        "subscription": "Subskrypcja",
+        "plans": "Plany",
+        "team": "Zespół",
+        "roles": "Role",
+        "support": "Wsparcie",
+        "tickets": "Zgłoszenia",
+        "onboarding": "Onboarding",
+        "firstLogin": "Pierwsze logowanie",
+        "academy": "Akademia",
+        "billing": "Rozliczenia",
+        "security": "Bezpieczeństwo",
+        "mfa": "MFA"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",
@@ -4006,7 +4027,17 @@
       "row": "Wiersz",
       "status": "Status",
       "titleColumn": "Tytuł",
-      "issues": "Problemy"
+      "issues": "Problemy",
+      "statusReady": "Gotowe",
+      "statusInvalid": "Nieprawidłowe",
+      "statusDuplicate": "Duplikat",
+      "statusConflict": "Konflikt z publikacją",
+      "statusExample": "Pominięto przykład",
+      "colLocale": "Język",
+      "colCategory": "Kategoria",
+      "colSubcategory": "Podkategoria",
+      "colAudience": "Odbiorcy",
+      "skipped": "Pominięto"
     }
   },
   "knowledgeEvolutionCenter": {

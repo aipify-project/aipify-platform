@@ -3975,7 +3975,28 @@
       "articlesTitle": "Artikeladministration",
       "articlesSubtitle": "Hantera Aipify-interna artiklar med samma språk-, kategori- och publikkontroller som FAQ.",
       "fieldTitle": "Titel",
-      "fieldBody": "Brödtext"
+      "fieldBody": "Brödtext",
+      "translationSource": "Källspråk",
+      "translationUnknown": "Översättningsstatus okänd",
+      "categoryPersistenceActive": "Kategorier lagras i Core och finns tillgängliga mellan sessioner.",
+      "categoryUnassigned": "Ej tilldelad kategori",
+      "categoryLabels": {
+        "general": "Allmänt",
+        "install": "Installation",
+        "wordpress": "WordPress",
+        "subscription": "Prenumeration",
+        "plans": "Planer",
+        "team": "Team",
+        "roles": "Roller",
+        "support": "Support",
+        "tickets": "Ärenden",
+        "onboarding": "Onboarding",
+        "firstLogin": "Första inloggning",
+        "academy": "Akademi",
+        "billing": "Fakturering",
+        "security": "Säkerhet",
+        "mfa": "MFA"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",
@@ -3990,7 +4011,7 @@
       "draftOnlyNote": "Validering skriver ingenting. Import skapar endast utkast.",
       "bulkPublishBlocked": "Masspublicering är blockerad tills Aipifys interna licens och installationsisolering är verifierad.",
       "ownershipNote": "Importerad kunskap tillhör Aipifys interna omfattning. Den distribueras aldrig automatiskt till kundens webbplats-Kompis eller Kompis Bedrift.",
-      "ready": "Redo",
+      "ready": "Klar",
       "invalid": "Ogiltiga",
       "duplicates": "Dubbletter",
       "conflicts": "Publicerade konflikter",
@@ -4006,7 +4027,17 @@
       "row": "Rad",
       "status": "Status",
       "titleColumn": "Titel",
-      "issues": "Problem"
+      "issues": "Problem",
+      "statusReady": "Klar",
+      "statusInvalid": "Ogiltig",
+      "statusDuplicate": "Dubblett",
+      "statusConflict": "Publicerad konflikt",
+      "statusExample": "Exempel hoppades över",
+      "colLocale": "Språk",
+      "colCategory": "Kategori",
+      "colSubcategory": "Underkategori",
+      "colAudience": "Målgrupp",
+      "skipped": "Hoppades över"
     }
   },
   "knowledgeEvolutionCenter": {

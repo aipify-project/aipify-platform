@@ -3968,11 +3968,32 @@
       "distributionTitle": "Distribution",
       "distributionNone": "No automatic customer Website Kompis or Kompis Bedrift distribution.",
       "distributionBlocked": "Bulk publication remains fail-closed.",
-      "categoryPersistenceNote": "Category changes use the live admin tree. Core persistence requires owner YES before durable Storage.",
+      "categoryPersistenceNote": "Category changes use the live admin tree. Core persistence is active when the tree loads from Core.",
       "articlesTitle": "Article administration",
       "articlesSubtitle": "Manage Aipify internal articles with the same language, category, and audience controls as FAQ.",
       "fieldTitle": "Title",
-      "fieldBody": "Body"
+      "fieldBody": "Body",
+      "translationSource": "Source language",
+      "translationUnknown": "Translation status unknown",
+      "categoryPersistenceActive": "Categories are stored in Core and available across sessions.",
+      "categoryUnassigned": "Unassigned category",
+      "categoryLabels": {
+        "general": "General",
+        "install": "Install",
+        "wordpress": "WordPress",
+        "subscription": "Subscription",
+        "plans": "Plans",
+        "team": "Team",
+        "roles": "Roles",
+        "support": "Support",
+        "tickets": "Tickets",
+        "onboarding": "Onboarding",
+        "firstLogin": "First login",
+        "academy": "Academy",
+        "billing": "Billing",
+        "security": "Security",
+        "mfa": "MFA"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",
@@ -4003,7 +4024,17 @@
       "row": "Row",
       "status": "Status",
       "titleColumn": "Title",
-      "issues": "Issues"
+      "issues": "Issues",
+      "statusReady": "Ready",
+      "statusInvalid": "Invalid",
+      "statusDuplicate": "Duplicate",
+      "statusConflict": "Published conflict",
+      "statusExample": "Example skipped",
+      "colLocale": "Language",
+      "colCategory": "Category",
+      "colSubcategory": "Subcategory",
+      "colAudience": "Audience",
+      "skipped": "Skipped"
     }
   },
   "knowledgeEvolutionCenter": {
