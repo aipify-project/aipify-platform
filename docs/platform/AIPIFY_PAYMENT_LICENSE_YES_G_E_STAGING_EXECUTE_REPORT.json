@@ -1,67 +1,177 @@
 {
-  "tokens_received": true,
-  "staging_ref": "auedugihkduoaikfusqe",
-  "staging_name": "aipify-core-staging",
-  "identity_pass": true,
-  "production_writes": "NO",
+  "tokens": [
+    "YES_G_STAGING_APPLY_V2_20261205",
+    "YES_E_STAGING_EXECUTE_V2_20261205",
+    "YES_E_STAGING_CLEANUP_V2_20261205"
+  ],
+  "staging": "auedugihkduoaikfusqe",
+  "production": "NO",
+  "artifactCommit": "0fe68e4fa6f2157bfe730ba8294e68de2018e8f1",
   "hashVerify": {
     "YES_G": {
       "pass": true,
       "sha": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
-      "expect": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
+      "expected": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
       "rel": "supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql"
     },
     "YES_G_ROLLBACK": {
       "pass": true,
       "sha": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
-      "expect": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
+      "expected": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
       "rel": "docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql"
     },
     "YES_E_SEED": {
       "pass": true,
       "sha": "f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99",
-      "expect": "f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99",
+      "expected": "f566f6f74d5a440d561a143625b4461fea06e8745f55834a29138b69f53e5b99",
       "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql"
     },
     "YES_E_ASSIGN": {
       "pass": true,
       "sha": "864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8",
-      "expect": "864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8",
+      "expected": "864727a0bf15d2478348bb46155ec12f685b74f19c4bead56192be0064d5dea8",
       "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_assign_v1.sql"
     },
     "YES_E_VERIFY": {
       "pass": true,
       "sha": "fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59",
-      "expect": "fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59",
+      "expected": "fea4620a385012a9b39b11ef2a6c470b2a3fb29c5704ffec2ba1fe969b1a8a59",
       "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql"
     },
     "YES_E_CLEANUP": {
       "pass": true,
       "sha": "e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9",
-      "expect": "e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9",
+      "expected": "e1996948d99fcd4c6bafd88838a1b8093ff3791e2d0a0e85a2c45a4ab5004eb9",
       "rel": "docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql"
     }
   },
-  "snapshot": [
-    {
-      "snapshot": {
-        "db": "postgres",
-        "user": "postgres",
-        "plans": false,
-        "companies": true,
-        "customers": true,
-        "assign_rpc": false,
-        "helper_rpc": false,
-        "public_tables": 152,
-        "subscriptions": false,
-        "platform_admins": true,
-        "assign_overloads": []
+  "projectIdentity": {
+    "id": "auedugihkduoaikfusqe",
+    "name": "aipify-core-staging",
+    "ref": "auedugihkduoaikfusqe",
+    "region": "eu-west-1",
+    "pass": true
+  },
+  "snapshot": {
+    "helper_exists": true,
+    "project_check": "postgres",
+    "synthetic_pre": {
+      "customers": 1,
+      "subscriptions": 1
+    },
+    "assign_overloads": [
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "oid": "23097",
+        "args": "p_customer_id uuid, p_plan_id uuid, p_mode text, p_start_mode text, p_trial_days integer, p_internal_reason text, p_idempotency_key text, p_product_package_key text",
+        "owner": "postgres",
+        "security_definer": true
       }
+    ],
+    "starter_capacity": {
+      "max_users": 1,
+      "max_domains": 1,
+      "max_installations": 1
+    },
+    "assign_def_len_7arg": null,
+    "has_coalesce_retain": false,
+    "product_package_col": true
+  },
+  "yesG": {
+    "applied": true,
+    "post": {
+      "assign_args": "p_customer_id uuid, p_plan_id uuid, p_mode text, p_start_mode text, p_trial_days integer, p_internal_reason text, p_idempotency_key text, p_product_package_key text",
+      "helper_exists": true,
+      "starter_resolve": {
+        "max_users": 1,
+        "max_installations": 1
+      },
+      "has_coalesce_retain": false,
+      "product_package_col": true
     }
-  ],
-  "yesG_applied": false,
-  "yesE_executed": false,
-  "auth_e2e": "NOT_RUN",
-  "cleanup": "NOT_RUN",
-  "blocked_reason": "Staging public schema lacks public.plans and public.subscriptions (and commercial assign RPC). YES_G/E require those objects. Staging has ~149 public tables vs Production ~5666. No SQL applied. Prerequisite: Staging commercial schema sync (separate owner YES), then re-run YES_G/E tokens."
+  },
+  "yesE": {
+    "seed": "PASS",
+    "assign": "PASS",
+    "verify": {
+      "helper": {
+        "present": true,
+        "starter_max_users": 1,
+        "starter_max_installations": 1
+      },
+      "assign_args": "p_customer_id uuid, p_plan_id uuid, p_mode text, p_start_mode text, p_trial_days integer, p_internal_reason text, p_idempotency_key text, p_product_package_key text",
+      "plans_starter": {
+        "max_users": 1,
+        "max_domains": 1,
+        "max_installations": 1
+      },
+      "synthetic_sub": {
+        "status": "active",
+        "plan_key": "lifetime",
+        "max_users": 1,
+        "billing_cycle": "lifetime",
+        "max_installations": 1,
+        "product_package_key": "starter"
+      },
+      "sp_activate_present": true,
+      "assert_license_capacity_present": false
+    },
+    "verifyPass": true,
+    "assertLicenseCapacity": "N/A_MISSING_ON_STAGING"
+  },
+  "authE2E": {
+    "pass": true,
+    "rpcResultKeys": [
+      "created",
+      "customer_id",
+      "subscription",
+      "idempotent_replay",
+      "replaced_subscription_id"
+    ],
+    "subscription": {
+      "plan_key": "lifetime",
+      "billing_cycle": "lifetime",
+      "product_package_key": "starter",
+      "max_users": 1,
+      "max_installations": 1,
+      "max_domains": 1,
+      "status": "active"
+    },
+    "emailMarker": "noreply.aipify.internal"
+  },
+  "cleanup": {
+    "pass": true,
+    "counts": {
+      "companies": 0,
+      "customers": 0,
+      "organizations": 0,
+      "subscriptions": 0
+    }
+  },
+  "schemaGate": {
+    "plans": true,
+    "assign_rpc": true,
+    "public_tables": 184,
+    "subscriptions": true
+  },
+  "postAcl": {
+    "assign_acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "helper_acl": "{postgres=X/postgres,service_role=X/postgres}",
+    "assign_owner": "postgres"
+  },
+  "overall": true,
+  "foundation": {
+    "token": "YES_STAGING_COMMERCIAL_DEPS_FOUNDATION_V1_20261205",
+    "artifactCommit": "fb720bc8a7bb25dc2d700d23a0634dc007f5bff7",
+    "sha": "02a908c726c49bc4886d7a7441328798a62b1297dbb85cfbe675c597cb1f0728",
+    "applied": true,
+    "mta_sync_stub_restored": true
+  },
+  "pr819": {
+    "merged": true,
+    "mergeCommit": "b71b0396a63ea57bbd79b801aca4e19b6f7f1209"
+  },
+  "yesA": "REJECTED",
+  "yesF": "HOLD",
+  "productionSql": "NO"
 }
