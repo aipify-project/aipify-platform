@@ -18,8 +18,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { MerchantIntegrationCard } from "./MerchantIntegrationCard";
+import { CommerceConnectionWizard } from "./CommerceConnectionWizard";
+import { CommerceConnectedDashboard } from "./CommerceConnectedDashboard";
+import { CommerceProductImportPanel } from "./CommerceProductImportPanel";
 import {
   filterCicProviders,
+  isCicPhaseBWizardProvider,
   type CicCategoryId,
   type CicProviderId,
   cicPhaseADisplayStatus,
@@ -183,6 +187,12 @@ function categoryLabel(
 export function CommerceIntegrationCenterPanel({ labels }: Props) {
   const [category, setCategory] = useState<CicCategoryId>("all");
   const [query, setQuery] = useState("");
+  const [wizardProvider, setWizardProvider] = useState<CicProviderId | null>(
+    null,
+  );
+  const [importProvider, setImportProvider] = useState<CicProviderId | null>(
+    "shopify",
+  );
 
   const providers = useMemo(
     () => filterCicProviders({ category, query }),
@@ -275,6 +285,7 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
               row.id === "wordpress" ||
               row.id === "api_webhooks" ||
               row.id === "universal_tracking";
+            const wizardReady = isCicPhaseBWizardProvider(row.id);
             return (
               <MerchantIntegrationCard
                 key={row.id}
@@ -288,12 +299,34 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
                   isSetup ? labels.cicCtaSetup : labels.cicCtaConnect
                 }
                 ctaKind={isSetup ? "setup" : "connect"}
-                disabledReason={labels.cicConnectUnavailable}
+                ctaDisabled={!wizardReady}
+                onCtaClick={
+                  wizardReady
+                    ? () => {
+                        setWizardProvider(row.id);
+                        setImportProvider(row.id);
+                      }
+                    : undefined
+                }
+                disabledReason={
+                  wizardReady
+                    ? labels.cicWizardOpenHint
+                    : labels.cicConnectUnavailable
+                }
               />
             );
           })}
         </div>
       )}
+
+      <CommerceConnectedDashboard labels={labels} connection={null} />
+
+      {importProvider && isCicPhaseBWizardProvider(importProvider) ? (
+        <CommerceProductImportPanel
+          labels={labels}
+          providerId={importProvider}
+        />
+      ) : null}
 
       <div className="flex gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
         <span
@@ -306,6 +339,14 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
           {labels.cicCommissionNote}
         </p>
       </div>
+
+      {wizardProvider ? (
+        <CommerceConnectionWizard
+          labels={labels}
+          providerId={wizardProvider}
+          onClose={() => setWizardProvider(null)}
+        />
+      ) : null}
     </section>
   );
 }

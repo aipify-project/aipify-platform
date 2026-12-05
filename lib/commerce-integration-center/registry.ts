@@ -10,6 +10,8 @@ import type {
   CicProviderId,
 } from "./types";
 import { CIC_PROVIDER_IDS } from "./types";
+import { shopifyAdapterContract } from "./adapters/shopify";
+import { woocommerceAdapterContract } from "./adapters/woocommerce";
 
 const STORE_CAPS = [
   "products",
@@ -390,10 +392,12 @@ export const CIC_PROVIDER_REGISTRY: readonly CicProviderDefinition[] = [
   },
 ] as const;
 
-/** Phase A: all adapters pending — no silent supported methods. */
+/** Phase A default: pending. Phase B Shopify/Woo expose supported code paths (live still YES-gated). */
 export function buildPhaseAAdapterContract(
   providerId: CicProviderId,
 ): CicAdapterContract {
+  if (providerId === "shopify") return shopifyAdapterContract;
+  if (providerId === "woocommerce") return woocommerceAdapterContract;
   return {
     providerId,
     authorize: "pending",

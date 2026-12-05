@@ -1,0 +1,184 @@
+"use client";
+
+/**
+ * Product import selection UI (Phase B).
+ * Uses mock catalog when opened in demo mode — labeled as example, not live.
+ */
+
+import { useMemo, useState } from "react";
+import { Check, Download, Package } from "lucide-react";
+import {
+  getCicAdapter,
+  type CicImportCandidate,
+  type CicProviderId,
+} from "@/lib/commerce-integration-center";
+import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
+
+type Props = {
+  labels: SalesPartnerCommercialLabels;
+  providerId: CicProviderId;
+};
+
+function formatMoney(minor: number, currency: string, localeHint: string): string {
+  try {
+    return new Intl.NumberFormat(localeHint || "en", {
+      style: "currency",
+      currency,
+      minimumFractionDigits: 2,
+    }).format(minor / 100);
+  } catch {
+    return `${(minor / 100).toFixed(2)} ${currency}`;
+  }
+}
+
+export function CommerceProductImportPanel({ labels, providerId }: Props) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [items, setItems] = useState<CicImportCandidate[] | null>(null);
+  const [evidence, setEvidence] = useState<"mock" | "live" | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  const adapter = useMemo(() => getCicAdapter(providerId), [providerId]);
+
+  async function loadMockCatalog() {
+    if (!adapter) return;
+    setLoading(true);
+    try {
+      const page = await adapter.listProducts({ cursor: null, mode: "mock" });
+      setItems(page.items);
+      setEvidence(page.evidence);
+      setSelected(new Set());
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const filtered = useMemo(() => {
+    if (!items) return [];
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(
+      (p) =>
+        p.title.toLowerCase().includes(q) ||
+        (p.sku ?? "").toLowerCase().includes(q),
+    );
+  }, [items, query]);
+
+  function toggle(id: string) {
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function selectAllFiltered() {
+    setSelected(new Set(filtered.map((p) => `${p.externalProductId}:${p.externalVariantId}`)));
+  }
+
+  return (
+    <section className="space-y-4 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h3 className="font-semibold">{labels.cicImportTitle}</h3>
+          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.cicImportBody}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void loadMockCatalog()}
+          disabled={!adapter || loading}
+          className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-companion-purple)]/40 px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] disabled:opacity-60"
+        >
+          <Package className="h-4 w-4" aria-hidden />
+          {labels.cicImportLoadExample}
+        </button>
+      </div>
+
+      {evidence === "mock" ? (
+        <p className="text-xs text-[color:var(--aipify-text-muted)]">
+          {labels.cicImportMockNotice}
+        </p>
+      ) : null}
+
+      {items ? (
+        <>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={labels.cicImportSearchPlaceholder}
+              className="min-h-10 w-full max-w-sm rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm"
+              aria-label={labels.cicImportSearchPlaceholder}
+            />
+            <button
+              type="button"
+              onClick={selectAllFiltered}
+              className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
+            >
+              {labels.cicImportSelectAll.replace(
+                "{count}",
+                String(filtered.length),
+              )}
+            </button>
+          </div>
+
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {filtered.map((p) => {
+              const key = `${p.externalProductId}:${p.externalVariantId}`;
+              const isOn = selected.has(key);
+              return (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => toggle(key)}
+                    className={`flex w-full items-start gap-3 rounded-xl border bg-white p-3 text-left ${
+                      isOn
+                        ? "border-2 border-[#16A34A]"
+                        : "border-[color:var(--aipify-border)]"
+                    }`}
+                    aria-pressed={isOn}
+                  >
+                    <span
+                      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
+                        isOn
+                          ? "border-[#16A34A] bg-[#16A34A] text-white"
+                          : "border-[color:var(--aipify-border)]"
+                      }`}
+                      aria-hidden
+                    >
+                      {isOn ? <Check className="h-3.5 w-3.5" /> : null}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium">{p.title}</span>
+                      <span className="mt-1 block text-xs text-[color:var(--aipify-text-muted)]">
+                        {p.sku ?? labels.cicImportNoSku} ·{" "}
+                        {formatMoney(p.priceMinor, p.currency, "en")}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <button
+            type="button"
+            disabled
+            title={labels.cicImportBlocked}
+            className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white opacity-60 disabled:cursor-not-allowed"
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            {labels.cicImportCta.replace("{count}", String(selected.size))}
+          </button>
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">
+            {labels.cicImportBlocked}
+          </p>
+        </>
+      ) : null}
+    </section>
+  );
+}

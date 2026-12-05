@@ -51,6 +51,9 @@ export type MerchantIntegrationCardProps = {
   ctaLabel: string;
   ctaKind: "connect" | "setup";
   disabledReason: string;
+  /** When false, CTA is clickable (e.g. open wizard). Default true. */
+  ctaDisabled?: boolean;
+  onCtaClick?: () => void;
   selected?: boolean;
 };
 
@@ -65,6 +68,8 @@ export function MerchantIntegrationCard({
   ctaLabel,
   ctaKind,
   disabledReason,
+  ctaDisabled = true,
+  onCtaClick,
   selected = false,
 }: MerchantIntegrationCardProps) {
   const src =
@@ -109,14 +114,25 @@ export function MerchantIntegrationCard({
         <p className="flex-1 text-sm text-[color:var(--aipify-text-secondary)]">{body}</p>
         <button
           type="button"
-          disabled
-          title={disabledReason}
-          className="mt-auto inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-[color:var(--aipify-companion-purple)]/40 bg-white px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] disabled:cursor-not-allowed"
+          disabled={ctaDisabled}
+          title={ctaDisabled ? disabledReason : undefined}
+          onClick={() => {
+            if (!ctaDisabled) onCtaClick?.();
+          }}
+          className={`mt-auto inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-[color:var(--aipify-companion-purple)]/40 bg-white px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] disabled:cursor-not-allowed ${
+            ctaDisabled ? "opacity-70" : "hover:bg-[color:var(--aipify-companion-purple)]/5"
+          }`}
         >
           <CtaIcon className="h-4 w-4" aria-hidden />
           {ctaLabel}
         </button>
-        <p className="text-xs text-[color:var(--aipify-text-muted)]">{disabledReason}</p>
+        {ctaDisabled ? (
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">{disabledReason}</p>
+        ) : (
+          <p className="text-xs text-[color:var(--aipify-text-muted)]">
+            {disabledReason}
+          </p>
+        )}
       </div>
     </article>
   );

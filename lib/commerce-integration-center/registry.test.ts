@@ -25,6 +25,8 @@ for (const p of providers) {
   assert.equal(p.capabilities.verified.length, 0, `${p.id} must not claim verified caps in Phase A`);
   assert.notEqual(p.phaseAStatus, "connected", `${p.id} must not claim connected in Phase A`);
   const contract = buildPhaseAAdapterContract(p.id);
+  const expected =
+    p.id === "shopify" || p.id === "woocommerce" ? "supported" : "pending";
   for (const key of [
     "authorize",
     "revoke",
@@ -32,8 +34,13 @@ for (const p of providers) {
     "listProducts",
     "verifyEvent",
   ] as const) {
-    assert.equal(contract[key], "pending", `${p.id}.${key}`);
+    assert.equal(contract[key], expected, `${p.id}.${key}`);
   }
+  assert.equal(
+    p.capabilities.verified.length,
+    0,
+    `${p.id} verified capabilities remain empty until live proof`,
+  );
   if (p.brand.src) {
     assert.ok(p.brand.src.startsWith("/branding/commerce-integrations/"), p.id);
     const rel = p.brand.src.replace(/^\//, "");

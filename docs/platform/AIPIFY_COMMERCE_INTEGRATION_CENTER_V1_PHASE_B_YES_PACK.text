@@ -1,0 +1,72 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — PHASE B STAGING SCHEMA YES PACK
+Date: 2026-12-05 | Agent 4
+
+======================================================================
+COPYABLE OWNER BLOCK
+======================================================================
+TOKEN: CIC_V1_PHASE_B_STAGING_SCHEMA_YES=1
+ENV: Staging ONLY project_ref=auedugihkduoaikfusqe
+NOT: Production qbcqoixhrvhnuwphefvw
+REPO: aipify-project/aipify-platform
+BRANCH: agent4/commerce-integration-center-v1-phase-a
+PR: https://github.com/aipify-project/aipify-platform/pull/817
+
+ALLOWED MUTATIONS (Staging only, after exact token):
+  Apply docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
+  Create tables:
+    commerce_integration_connections
+    commerce_integration_events
+    commerce_integration_products
+  Enable RLS + REVOKE ALL from PUBLIC/anon/authenticated
+
+FORBIDDEN:
+  Production apply
+  Seeds / fixtures with customer PII
+  Credential plaintext
+  OAuth live authorize
+  Stripe / refund / payout / email
+  aipify.tech
+
+PREFLIGHT:
+  Confirm project_ref=auedugihkduoaikfusqe
+  Confirm SHA256 match below
+  Confirm tables do not already exist OR IF NOT EXISTS is acceptable
+  Snapshot schema_migrations / information_schema for three tables
+
+POSTFLIGHT:
+  Tables exist, RLS on, no grants to anon/authenticated
+  No rows unless separately authorized
+
+ROLLBACK:
+  docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA_ROLLBACK.sql
+  Only if tables hold no economic customer history
+
+STOP CONDITIONS:
+  Wrong project_ref · SHA mismatch · Production · missing token
+
+======================================================================
+ARTIFACTS (SHA256)
+======================================================================
+SCHEMA:
+  path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
+  sha256: 1a730f3f5b0fe5c8292cd05ac0954f1bcd8a3f0ba2f6183652b69b24b7ef3024
+
+ROLLBACK:
+  path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA_ROLLBACK.sql
+  sha256: 61f6dfbf258fa729d968a18f5f67d34ade8edffe413c99abd8c0ad65991f9663
+
+RESULT:
+  path: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RESULT.text
+  sha256: 855dabf6e762a43a0654a985211423606886157e57b69766bcb51272467ad7d6
+
+COMMIT_SHA: PENDING_PUSH (filled after push)
+
+Direct links after push (replace COMMIT):
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA_ROLLBACK.sql
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_YES_PACK.text
+
+APPLY_STATUS: NOT APPLIED
+
+END OF YES PACK.

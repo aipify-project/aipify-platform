@@ -410,6 +410,56 @@ export type SalesPartnerCommercialLabels = {
   cicProviderApiBody: string;
   cicProviderUniversalTitle: string;
   cicProviderUniversalBody: string;
+  cicWizardTitle: string;
+  cicWizardSubtitle: string;
+  cicWizardStepsLabel: string;
+  cicWizardStepSystem: string;
+  cicWizardStepAccount: string;
+  cicWizardStepPermissions: string;
+  cicWizardStepAuthorize: string;
+  cicWizardStepTest: string;
+  cicWizardStepImport: string;
+  cicWizardAccountHeading: string;
+  cicWizardAccountBody: string;
+  cicWizardEnvironment: string;
+  cicWizardEnvTest: string;
+  cicWizardEnvLive: string;
+  cicWizardScopesHeading: string;
+  cicWizardScopesConfirm: string;
+  cicWizardAuthorizeHeading: string;
+  cicWizardAuthorizeBody: string;
+  cicWizardTestHeading: string;
+  cicWizardTestBody: string;
+  cicWizardImportHeading: string;
+  cicWizardImportBody: string;
+  cicWizardBack: string;
+  cicWizardContinue: string;
+  cicWizardCancel: string;
+  cicWizardOpenHint: string;
+  cicWizardBlockedNoProvider: string;
+  cicWizardBlockedNeedsScopes: string;
+  cicWizardBlockedAwaitingAuthYes: string;
+  cicWizardBlockedNeedsHealth: string;
+  cicWizardBlockedNoLicense: string;
+  cicDashboardEmptyTitle: string;
+  cicDashboardEmptyBody: string;
+  cicDashboardDomainUnavailable: string;
+  cicDashboardKpiImported: string;
+  cicDashboardKpiActive: string;
+  cicDashboardKpiSales: string;
+  cicDashboardKpiPending: string;
+  cicCtaSync: string;
+  cicCtaEventLog: string;
+  cicCtaManage: string;
+  cicImportTitle: string;
+  cicImportBody: string;
+  cicImportLoadExample: string;
+  cicImportMockNotice: string;
+  cicImportSearchPlaceholder: string;
+  cicImportSelectAll: string;
+  cicImportNoSku: string;
+  cicImportCta: string;
+  cicImportBlocked: string;
   settingsSettlementBody: string;
   messagesNewCta: string;
   messagesComposeTitle: string;
@@ -1100,6 +1150,56 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     cicProviderApiBody: t(`${NS}.settings.cicProviderApiBody`),
     cicProviderUniversalTitle: t(`${NS}.settings.cicProviderUniversalTitle`),
     cicProviderUniversalBody: t(`${NS}.settings.cicProviderUniversalBody`),
+    cicWizardTitle: t(`${NS}.settings.cicWizardTitle`),
+    cicWizardSubtitle: t(`${NS}.settings.cicWizardSubtitle`),
+    cicWizardStepsLabel: t(`${NS}.settings.cicWizardStepsLabel`),
+    cicWizardStepSystem: t(`${NS}.settings.cicWizardStepSystem`),
+    cicWizardStepAccount: t(`${NS}.settings.cicWizardStepAccount`),
+    cicWizardStepPermissions: t(`${NS}.settings.cicWizardStepPermissions`),
+    cicWizardStepAuthorize: t(`${NS}.settings.cicWizardStepAuthorize`),
+    cicWizardStepTest: t(`${NS}.settings.cicWizardStepTest`),
+    cicWizardStepImport: t(`${NS}.settings.cicWizardStepImport`),
+    cicWizardAccountHeading: t(`${NS}.settings.cicWizardAccountHeading`),
+    cicWizardAccountBody: t(`${NS}.settings.cicWizardAccountBody`),
+    cicWizardEnvironment: t(`${NS}.settings.cicWizardEnvironment`),
+    cicWizardEnvTest: t(`${NS}.settings.cicWizardEnvTest`),
+    cicWizardEnvLive: t(`${NS}.settings.cicWizardEnvLive`),
+    cicWizardScopesHeading: t(`${NS}.settings.cicWizardScopesHeading`),
+    cicWizardScopesConfirm: t(`${NS}.settings.cicWizardScopesConfirm`),
+    cicWizardAuthorizeHeading: t(`${NS}.settings.cicWizardAuthorizeHeading`),
+    cicWizardAuthorizeBody: t(`${NS}.settings.cicWizardAuthorizeBody`),
+    cicWizardTestHeading: t(`${NS}.settings.cicWizardTestHeading`),
+    cicWizardTestBody: t(`${NS}.settings.cicWizardTestBody`),
+    cicWizardImportHeading: t(`${NS}.settings.cicWizardImportHeading`),
+    cicWizardImportBody: t(`${NS}.settings.cicWizardImportBody`),
+    cicWizardBack: t(`${NS}.settings.cicWizardBack`),
+    cicWizardContinue: t(`${NS}.settings.cicWizardContinue`),
+    cicWizardCancel: t(`${NS}.settings.cicWizardCancel`),
+    cicWizardOpenHint: t(`${NS}.settings.cicWizardOpenHint`),
+    cicWizardBlockedNoProvider: t(`${NS}.settings.cicWizardBlockedNoProvider`),
+    cicWizardBlockedNeedsScopes: t(`${NS}.settings.cicWizardBlockedNeedsScopes`),
+    cicWizardBlockedAwaitingAuthYes: t(`${NS}.settings.cicWizardBlockedAwaitingAuthYes`),
+    cicWizardBlockedNeedsHealth: t(`${NS}.settings.cicWizardBlockedNeedsHealth`),
+    cicWizardBlockedNoLicense: t(`${NS}.settings.cicWizardBlockedNoLicense`),
+    cicDashboardEmptyTitle: t(`${NS}.settings.cicDashboardEmptyTitle`),
+    cicDashboardEmptyBody: t(`${NS}.settings.cicDashboardEmptyBody`),
+    cicDashboardDomainUnavailable: t(`${NS}.settings.cicDashboardDomainUnavailable`),
+    cicDashboardKpiImported: t(`${NS}.settings.cicDashboardKpiImported`),
+    cicDashboardKpiActive: t(`${NS}.settings.cicDashboardKpiActive`),
+    cicDashboardKpiSales: t(`${NS}.settings.cicDashboardKpiSales`),
+    cicDashboardKpiPending: t(`${NS}.settings.cicDashboardKpiPending`),
+    cicCtaSync: t(`${NS}.settings.cicCtaSync`),
+    cicCtaEventLog: t(`${NS}.settings.cicCtaEventLog`),
+    cicCtaManage: t(`${NS}.settings.cicCtaManage`),
+    cicImportTitle: t(`${NS}.settings.cicImportTitle`),
+    cicImportBody: t(`${NS}.settings.cicImportBody`),
+    cicImportLoadExample: t(`${NS}.settings.cicImportLoadExample`),
+    cicImportMockNotice: t(`${NS}.settings.cicImportMockNotice`),
+    cicImportSearchPlaceholder: t(`${NS}.settings.cicImportSearchPlaceholder`),
+    cicImportSelectAll: t(`${NS}.settings.cicImportSelectAll`),
+    cicImportNoSku: t(`${NS}.settings.cicImportNoSku`),
+    cicImportCta: t(`${NS}.settings.cicImportCta`),
+    cicImportBlocked: t(`${NS}.settings.cicImportBlocked`),
     settingsSettlementBody: t(`${NS}.settings.settlementBody`),
     messagesNewCta: t(`${NS}.messages.newCta`),
     messagesComposeTitle: t(`${NS}.messages.composeTitle`),
