@@ -46,7 +46,13 @@ PREFLIGHT / POSTFLIGHT
 ARTIFACTS + SHA256
 ════════════════════════════════════════════════════════════════════════
 Repo: https://github.com/aipify-project/aipify-platform
-Package commit: (filled after seal push)
+Immutable apply commit: 7a28dc93689d06f9c3894ce8989bdf728c55ab7c
+Direct links:
+  Apply: https://github.com/aipify-project/aipify-platform/blob/7a28dc93689d06f9c3894ce8989bdf728c55ab7c/docs/platform/sql-candidates/20261205195500_production_platform_knowledge_category_identity_v1.sql
+  Rollback: https://github.com/aipify-project/aipify-platform/blob/7a28dc93689d06f9c3894ce8989bdf728c55ab7c/docs/platform/sql-candidates/production_platform_knowledge_category_identity_rollback_v1.sql
+  Verify: https://github.com/aipify-project/aipify-platform/blob/7a28dc93689d06f9c3894ce8989bdf728c55ab7c/docs/platform/sql-candidates/production_platform_knowledge_category_identity_verify_readonly_v1.sql
+  YES PACK: https://github.com/aipify-project/aipify-platform/blob/7a28dc93689d06f9c3894ce8989bdf728c55ab7c/docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_PRODUCTION_YES_PACK_V1.text
+  Staging RESULT: https://github.com/aipify-project/aipify-platform/blob/7a28dc93689d06f9c3894ce8989bdf728c55ab7c/docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_RESULT_V1.text
 
 1) Apply
    Path: docs/platform/sql-candidates/20261205195500_production_platform_knowledge_category_identity_v1.sql
