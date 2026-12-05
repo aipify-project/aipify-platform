@@ -8,11 +8,11 @@ Base: origin/main @ 9a571032d
 
 | Flag | Value | Notes |
 |------|-------|-------|
-| CODE_LIVE | pending_merge | This delivery; set true after Production Ready |
+| CODE_LIVE | true | #871 `d3d9fea4d` on main; Production Ready both aliases |
 | OPERATIONAL | improved | Overview/Health no longer hard-fail UI on Core partial/unavailable; audit Execute/Restore removed from history |
 | AUTHENTICATED_E2E | BLOCKED | Owner session required to re-verify Production load after LIVE |
 | VISUAL_QA | BLOCKED | Owner Safari re-check required |
-| OVERALL_COMPLETE | false | Do not claim complete while owner still sees operational load errors until post-LIVE authenticated re-QA |
+| OVERALL_COMPLETE | false | CODE_LIVE true; authenticated re-QA of Overview/Health still required before COMPLETE |
 
 ## Owner observations → response
 
@@ -89,7 +89,15 @@ Protected archival YES: not required for this UI filter. Prepare later only if o
 - Health center Core: if Production still missing RPC body after LIVE, apply existing migration `20261529000000_platform_health_operations_center_phase256.sql` only with exact owner YES.
 
 ## Visual / LIVE
-Pending PR merge + Production Ready. Owner must re-run authenticated QA on Overview + Health load paths.
+
+| Project | Deploy | Alias |
+|---------|--------|-------|
+| aipify-platform | Ready (`m1g6eK8j…`) | app.aipify.ai |
+| aipify-platform-iz5z | Ready `dpl_BEwYLsA2MGX7nzZSd4MvhZxsAskL` | aipify.ai |
+
+PR: https://github.com/aipify-project/aipify-platform/pull/871 · merge `d3d9fea4d`
+
+Owner must re-run authenticated QA on Overview + Health load paths.
 
 ## Key files
 - `app/api/platform-health-operations-center/overview/route.ts`
