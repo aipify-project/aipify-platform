@@ -5,6 +5,7 @@ import {
   assertDraftCannotEnterRetrieval,
   evaluateCustomerInstallKnowledgeLeak,
   INTERNAL_IDENTITY_GATES,
+  STAGING_INTERNAL_IDENTITY_GATES,
   isBulkKnowledgePublicationEnabled,
   PLATFORM_KNOWLEDGE_OWNERSHIP_SCOPE,
   rejectClientOwnershipOverrides,
@@ -15,7 +16,10 @@ import { PLATFORM_KOMPIS_AUDIENCES } from "@/lib/platform-kompis/audiences";
 
 const encoder = (value: string) => new TextEncoder().encode(value);
 
-test("bulk publication remains fail-closed until license+install PASS", () => {
+test("bulk publication remains fail-closed until Production license+install PASS", () => {
+  // Staging may be PASS; Production bulk authority stays fail-closed.
+  assert.equal(STAGING_INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
+  assert.equal(STAGING_INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
   assert.notEqual(INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
   assert.notEqual(INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
   assert.equal(isBulkKnowledgePublicationEnabled(), false);

@@ -2,41 +2,45 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-LIVE=PR #831 MERGED (CSV draft import)
-STATUS: Staging V1 YES executed → APPLY ABORTED (clean rollback). V1.1 YES PACK prepared. No Production writes.
+STATUS: Staging V1.1 APPLIED + postflight + actor suite PASS (Staging only). Production YES PACK prepared — NOT applied. Bulk publication fail-closed.
 
 ========================================================================
-STAGING V1 EXECUTION (2026-12-05)
+STAGING VERIFICATION STATUSES (auedugihkduoaikfusqe ONLY — not Production)
 ========================================================================
-Token used: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_AUEDUGIH
-EXECUTE=1 · OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
-Approved commit: 5ee91ee4541f3894f17eefb234fc00f60ad2c3dd
-Apply SHA256 verified: fe6fd6d55eb8567651b98e3a8d6e393ce9f40aeac9c703eaca1f711c1c7a1c0a
-Result: APPLY_HTTP_400 — subscriptions.max_users NOT NULL; V1 inserted null
-Post-failure probe: customer/org/sub/install all NULL (transaction rolled back)
-Fixtures preserved: 11111111-… and 33333333-… still active
-PRODUCTION_SQL=NO · PRODUCTION_PROVISIONING=NO
+INTERNAL_LICENSE_VERIFIED = true
+  - customer a0f1ce00-5a6e-4a11-9c01-1de071f1ca7e AIP-000005 slug=aipify-group environment=internal
+  - subscription a0f1ce00-5b65-… provider=aipify_internal_non_billable status=active price=0 max_users=1000
 
-V1 apply token is REVOKED for further apply. Use V1.1.
+INSTALLATION_ISOLATION_VERIFIED = true
+  - install a0f1ce00-1157-… on platform company 2d77cb52-… environment=internal status=active
+  - fixtures 11111111-… / 33333333-… preserved active (customer)
+  - UnoNight companies on Staging: 0
+  - Never used customer install as Aipify fallback
+
+KNOWLEDGE_DISTRIBUTION_VERIFIED = true
+  - Prior 24/24 contract tests ACCEPTED
+  - P1–P6 / N1–N7 PASS (Core + accepted contracts; HTTP UI sessions not provided → Core/contract evidence)
+  - tenant_public_companion_faq_items: 3 on fixture installs only; 0 on internal install; 0 for internal tenant
+  - published KE rows with website_kompis/kompis_bedrift product_refs: 0
+  - CSV/Web/Bedrift auto-distribution remain denied; bulk publish code still fail-closed for Production
 
 ========================================================================
-STAGING V1.1 (AWAITING EXACT OWNER YES)
+STAGING V1.1 EXECUTION
 ========================================================================
-docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1.text
 Token: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_1_AUEDUGIH
-Apply: docs/platform/sql-candidates/20261205183000_staging_aipify_group_internal_identity_v1_1.sql
-SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
-Rollback SHA256: d60ed446dc7a5c78461f32217216f3006bf11923067146a7fb54466c05f580a5
-Verify SHA256: 1e3ebf3a9c789eaee2b217537ade9e536260968138fb17bb2849f74e781fd078
-Delta: max_users=1000 (Staging NOT NULL constraint)
+EXECUTE=1 · OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+Approved commit: 61a30699391c2aa77f0dd42b035789a6791fa3da
+Apply SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
+V1 revoked / not replayed
+APPLY_HTTP_201 · POSTFLIGHT identity present · fixtures untouched
 
 ========================================================================
-MANDATORY ISOLATION FLAGS — STAGING ONLY (not Production)
+PRODUCTION (SEPARATE — NOT VERIFIED BY STAGING)
 ========================================================================
-INTERNAL_LICENSE_VERIFIED = false
-INSTALLATION_ISOLATION_VERIFIED = false
-KNOWLEDGE_DISTRIBUTION_VERIFIED = false (live actors pending; unit/contract 24/24 accepted)
-Bulk publication: fail-closed
-COMPLETE=false
+PRODUCTION_SQL=NO · PRODUCTION_PROVISIONING=NO
+YES PACK: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_PRODUCTION_YES_PACK_V1.text
+Token (awaiting): YES_PRODUCTION_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_QBCQOIX
+Code INTERNAL_IDENTITY_GATES for bulk: INTERNAL_LICENSE=PARTIAL · INSTALLATION=MISSING · DIST=PASS
+STAGING_INTERNAL_IDENTITY_GATES recorded PASS without enabling Production bulk
 
-CSV draft import remains LIVE. Global Analytics NOT_STARTED.
+CSV draft import LIVE (PR #831). Global Analytics NOT_STARTED. UNONIGHT_MUTATION=NO. STRIPE=NO. EMAIL=NO.

@@ -16,16 +16,26 @@ import { buildPlatformKompisScope } from "@/lib/platform-kompis/scope";
 export type IsolationGateStatus = "PASS" | "FAIL" | "MISSING" | "PARTIAL";
 
 /**
- * Authoritative isolation gate statuses for this continuation.
- * Updated only from authorized Core probes + distribution contract tests.
- * Do not invent IDs. Do not flip to PASS without evidence.
+ * Staging-only isolation evidence (2026-12-05 V1.1 apply + actor suite).
+ * Never treat as Production verification. Does not alone enable bulk publication.
+ */
+export const STAGING_INTERNAL_IDENTITY_GATES = {
+  INTERNAL_LICENSE_VERIFIED: "PASS" as IsolationGateStatus,
+  INSTALLATION_ISOLATION_VERIFIED: "PASS" as IsolationGateStatus,
+  KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
+} as const;
+
+/**
+ * Authoritative gates for bulk publication enablement.
+ * Requires Production identity + isolation independently verified.
+ * Staging PASS must not flip these to PASS.
  */
 export const INTERNAL_IDENTITY_GATES = {
-  /** Prod: platform company + org app license state exist; dedicated non-billable license row MISSING. Staging: org-only. */
+  /** Production dedicated non-billable internal license row still MISSING. */
   INTERNAL_LICENSE_VERIFIED: "PARTIAL" as IsolationGateStatus,
-  /** Staging + Production: zero installations for Aipify platform company. */
+  /** Production platform-company internal install still MISSING. */
   INSTALLATION_ISOLATION_VERIFIED: "MISSING" as IsolationGateStatus,
-  /** Code contract: draft/fail-closed audiences + no customer Web/Bedrift auto-distribution (unit tests). */
+  /** Contract + Staging actors PASS; Production live actors still required for bulk. */
   KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
 } as const;
 
