@@ -20,6 +20,8 @@ import {
   PlatformKompisAnswerActions,
   PlatformKompisAssistantAvatar,
 } from "./PlatformKompisAnswerActions";
+import { buildPlatformKompisSuggestedQuestions } from "@/lib/platform-kompis/suggested-questions";
+import Link from "next/link";
 
 function resolveKompisPageLabel(
   pageId: string,
@@ -186,74 +188,91 @@ export function PlatformKompisAssistantShell({
     };
   }, []);
 
-  const send = useCallback(async () => {
-    const text = input.trim();
-    if (!text || sending) return;
-    setError(null);
-    const userMessage: PlatformKompisChatMessage = {
-      id: `u-${Date.now()}`,
-      role: "user",
-      content: text,
-    };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput("");
-    setSending(true);
-
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    const timeoutId = window.setTimeout(() => controller.abort(), ASK_TIMEOUT_MS);
-
-    try {
-      const response = await fetch("/api/platform-kompis/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: text,
-          pathname,
-          workspace,
-          locale,
-        }),
-        signal: controller.signal,
-      });
-      const json = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        answer?: string;
-        sources?: Array<{ id: string; label: string }>;
-        videoRecommendations?: PlatformKompisChatVideoRecommendation[];
-        error?: string;
+  const sendMessage = useCallback(
+    async (rawText: string) => {
+      const text = rawText.trim();
+      if (!text || sending) return;
+      setError(null);
+      const userMessage: PlatformKompisChatMessage = {
+        id: `u-${Date.now()}`,
+        role: "user",
+        content: text,
       };
-      if (!response.ok || !json.ok) {
+      setMessages((prev) => [...prev, userMessage]);
+      setInput("");
+      setSending(true);
+
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const timeoutId = window.setTimeout(() => controller.abort(), ASK_TIMEOUT_MS);
+
+      try {
+        const response = await fetch("/api/platform-kompis/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: text,
+            pathname,
+            workspace,
+            locale,
+          }),
+          signal: controller.signal,
+        });
+        const json = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          answer?: string;
+          sources?: Array<{ id: string; label: string; href?: string }>;
+          videoRecommendations?: PlatformKompisChatVideoRecommendation[];
+          error?: string;
+        };
+        if (!response.ok || !json.ok) {
+          setInput(text);
+          setError(labels.errorTitle);
+          return;
+        }
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `a-${Date.now()}`,
+            role: "assistant",
+            content: json.answer ?? labels.unknown,
+            sources: json.sources,
+            videoRecommendations: Array.isArray(json.videoRecommendations)
+              ? json.videoRecommendations
+              : undefined,
+          },
+        ]);
+      } catch (err) {
         setInput(text);
-        setError(labels.errorTitle);
-        return;
+        if (err instanceof DOMException && err.name === "AbortError") {
+          setError(labels.cancelled);
+        } else {
+          setError(labels.errorTitle);
+        }
+      } finally {
+        window.clearTimeout(timeoutId);
+        if (abortRef.current === controller) {
+          setSending(false);
+        }
       }
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `a-${Date.now()}`,
-          role: "assistant",
-          content: json.answer ?? labels.unknown,
-          sources: json.sources,
-          videoRecommendations: Array.isArray(json.videoRecommendations)
-            ? json.videoRecommendations
-            : undefined,
-        },
-      ]);
-    } catch (err) {
-      setInput(text);
-      if (err instanceof DOMException && err.name === "AbortError") {
-        setError(labels.cancelled);
-      } else {
-        setError(labels.errorTitle);
-      }
-    } finally {
-      window.clearTimeout(timeoutId);
-      if (abortRef.current === controller) {
-        setSending(false);
-      }
-    }
-  }, [input, sending, pathname, workspace, locale, labels]);
+    },
+    [sending, pathname, workspace, locale, labels],
+  );
+
+  const send = useCallback(async () => {
+    await sendMessage(input);
+  }, [input, sendMessage]);
+
+  const suggestions = premium
+    ? buildPlatformKompisSuggestedQuestions(pageContext, {
+        suggestionThisPage: labels.suggestionThisPage,
+        suggestionInstallations: labels.suggestionInstallations,
+        suggestionRoleAccess: labels.suggestionRoleAccess,
+        suggestionKnowledgeDrafts: labels.suggestionKnowledgeDrafts,
+        suggestionCustomers: labels.suggestionCustomers,
+      })
+    : [];
 
   const pageLabel = resolveKompisPageLabel(pageContext.pageId, labels);
   const panel =
@@ -313,10 +332,25 @@ export function PlatformKompisAssistantShell({
 
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
                 {messages.length === 0 ? (
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     <p className="text-sm text-slate-600">{labels.emptyHint}</p>
                     {premium ? (
-                      <p className="text-xs text-slate-500">{labels.welcomeSuggestionsHint}</p>
+                      <>
+                        <p className="text-xs text-slate-500">{labels.welcomeSuggestionsHint}</p>
+                        <div className="flex flex-wrap gap-2">
+                          {suggestions.map((item) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              disabled={sending}
+                              className="inline-flex h-9 max-w-full items-center rounded-lg border border-slate-200 bg-white px-3 text-left text-[11px] font-medium text-slate-700 outline-offset-2 hover:border-violet-300 hover:bg-violet-50 disabled:opacity-50"
+                              onClick={() => void sendMessage(item.prompt)}
+                            >
+                              <span className="truncate">{item.prompt}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </>
                     ) : null}
                   </div>
                 ) : null}
@@ -341,10 +375,29 @@ export function PlatformKompisAssistantShell({
                         </p>
                         <p className="whitespace-pre-wrap">{message.content}</p>
                         {message.sources && message.sources.length > 0 ? (
-                          <p className="mt-2 text-xs opacity-80">
-                            {labels.sources}:{" "}
-                            {message.sources.map((source) => source.label).join(", ")}
-                          </p>
+                          <div className="mt-2 space-y-1.5">
+                            <p className="text-xs opacity-80">
+                              {labels.sources}:{" "}
+                              {message.sources.map((source) => source.label).join(", ")}
+                            </p>
+                            <div className="flex flex-wrap gap-1.5">
+                              {message.sources
+                                .filter(
+                                  (source) =>
+                                    typeof source.href === "string" &&
+                                    source.href.startsWith("/platform"),
+                                )
+                                .map((source) => (
+                                  <Link
+                                    key={`${source.id}-${source.href}`}
+                                    href={source.href!}
+                                    className="inline-flex h-8 items-center rounded-lg border border-violet-200 bg-violet-50 px-2 text-[11px] font-medium text-violet-800"
+                                  >
+                                    {labels.openDeepLink}: {source.label}
+                                  </Link>
+                                ))}
+                            </div>
+                          </div>
                         ) : null}
                         {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
                           <div className="mt-3 space-y-2">

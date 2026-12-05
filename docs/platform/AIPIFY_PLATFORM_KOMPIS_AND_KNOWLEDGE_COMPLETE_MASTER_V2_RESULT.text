@@ -1,0 +1,64 @@
+AIPIFY_PLATFORM_KOMPIS_AND_KNOWLEDGE_COMPLETE_MASTER_V2_RESULT
+Date: 2026-12-05
+Agent: 5
+COMPLETE=false (Owner Production CSV import + authenticated Platform Kompis actor QA still required)
+
+========================================================================
+PHASE 1 — CSV IMPORT CAPACITY
+========================================================================
+PASS (code + unit)
+- Removed silent 500-row truncation (PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION = 10_000)
+- Over-capacity hard-fails with accurate totalRows; truncated always false
+- Shared FAQ + article planner/import path
+- Bounded import batches (100) with batch_offset resume
+- Preview totals: totalRows, ready, invalid, duplicates, conflicts, examples, remaining
+- Progress UI during validate/import; sessionStorage resume without duplicate drafts
+- Draft-only; BULK_PUBLICATION remains blocked
+- Unit: 600-row FAQ validates all rows; article 520 same contract; over-capacity hard-fail
+
+Owner action (not performed by agent):
+- Import AIPIFY_APP_FAQ_600_TRANSLATIONS_V1.csv on Platform Knowledge Center
+- Expect Ready ≈ 600 (or Ready + Invalid + Duplicates + Conflicts + Examples = Total rows)
+- No silent drop of 100 rows
+
+========================================================================
+PHASE 2 — PLATFORM KOMPIS PREMIUM V2
+========================================================================
+PASS (code + unit on existing + extensions)
+- Official avatar + premium chat layout (platform_premium mount retained)
+- Page-context awareness retained
+- Suggested questions (page-aware chips) added
+- Verified /platform deep links on sources (guidance + knowledge routes)
+- Conversation history (sessionStorage) retained
+- Loading / error / retry retained
+- Copy + thumbs up/down + feedback reasons retained
+- Shared Core feedback route retained; no uncontrolled automatic learning
+- Audience / authorization boundaries unchanged
+- APP customer Kompis / Website Kompis / Kompis Bedrift untouched
+
+========================================================================
+PHASE 3 — PRODUCT DESIGN
+========================================================================
+PASS (touched surfaces)
+- Semantic icons, compact CTAs (h-8/h-9), purple/green selection patterns
+- Progress + honest over-capacity / error states
+- i18n keys added en/no/sv/da/pl/uk/es for CSV capacity + Kompis suggestions
+
+========================================================================
+FLAGS
+========================================================================
+BULK_PUBLICATION=NO
+UNONIGHT_MUTATION=NO
+APP_CUSTOMER_KOMPIS_CHANGES=NO
+PAID_AI_CALLS=NO
+PRODUCTION_WRITES=NO (no agent Production CSV import; no protected SQL this pack)
+TURBOPACK=1 (unchanged)
+
+========================================================================
+LIVE
+========================================================================
+Pending PR merge + Vercel Production alias commit verification after push.
+
+Global Analytics remains next in queue.
+
+END

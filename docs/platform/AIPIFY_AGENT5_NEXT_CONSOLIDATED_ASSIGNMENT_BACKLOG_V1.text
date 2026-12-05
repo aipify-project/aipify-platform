@@ -1,0 +1,87 @@
+AIPIFY_AGENT5_NEXT_CONSOLIDATED_ASSIGNMENT_BACKLOG_V1
+Date: 2026-12-05
+Agent: 5
+Status: IMPLEMENTED in AIPIFY_PLATFORM_KOMPIS_AND_KNOWLEDGE_COMPLETE_MASTER_V2
+Standalone small job: NO
+See: docs/platform/AIPIFY_PLATFORM_KOMPIS_AND_KNOWLEDGE_COMPLETE_MASTER_V2_RESULT.text
+
+========================================================================
+ITEM 1 — KNOWLEDGE CSV IMPORT CAPACITY (≥10,000 rows)
+========================================================================
+
+Owner QA finding
+  File: AIPIFY_APP_FAQ_600_TRANSLATIONS_V1.csv (600 rows)
+  UI showed: Ready 500 · Invalid 0 · Duplicates 0 · Published conflicts 0
+  Unaccounted: 100 rows (silent drop)
+
+Root cause (confirmed in code — shared FAQ + article path)
+  Hard limit: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE = 500
+    lib/platform-knowledge-evolution/csv-import/schema.ts
+  Silent slice before validation:
+    plan.ts → input.table.rows.slice(0, PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE)
+    sets summary.truncated = true but does NOT surface total/truncated in UI totals
+  Preview/import dialog shows only ready/invalid/duplicates/conflicts/examples
+    — never totalRowsInFile, truncated, or remaining
+  Same planner is used for kind "faq" and "article" — one shared fix required
+
+Related capacity ceilings (review in same workstream)
+  MAX_FILES = 100
+  MAX_BYTES_PER_FILE = 1_048_576 (1 MiB)
+  MAX_TOTAL_BYTES = 10_485_760 (10 MiB)
+  Single-request preview/import (no batch/resume) → timeout risk at scale
+
+Required solution (shared FAQ + article)
+  1. Support ≥ 10,000 rows per import session via bounded batches
+  2. Accurate total row count from file (never silent truncate)
+  3. Validate every row; reject only with explicit per-row diagnostics
+  4. Progress indicator during validation and import
+  5. Process batches safely without request timeouts
+  6. Accurate imported / failed / duplicate / remaining counts
+  7. Safe retry and resume without creating duplicates
+     (locale-aware external_id identity; draft upsert/idempotent import keys)
+  8. Preserve metadata, language identity, and audience
+  9. Draft-only import (workflow_status_forced = draft)
+  10. If a hard session ceiling remains, hard-fail with explicit UI error
+      showing total vs limit — never drop rows silently
+
+Out of scope for this item
+  Automatic publication
+  BULK_PUBLICATION
+  APP customer Kompis changes
+  Paid AI calls
+  Protected Production SQL / data writes without exact owner YES
+  Unnecessary Core rebuild (prefer app/API batching + planner/UI;
+    Core SQL only if idempotent draft import session requires it — YES-gated)
+
+Acceptance sketch (for consolidated master)
+  - 600-row FAQ CSV: totals.totalRows = 600; ready+invalid+duplicates+conflicts+examples
+    accounts for all 600; truncated never silent
+  - Synthetic 10,000-row validation/import session completes in batches with progress
+  - Resume after interrupt does not duplicate drafts
+  - Article import uses same capacity contract as FAQ
+  - Unit tests cover >500 rows no silent drop; batch progress totals; resume idempotency
+
+Implementation anchors
+  lib/platform-knowledge-evolution/csv-import/schema.ts
+  lib/platform-knowledge-evolution/csv-import/plan.ts
+  lib/platform-knowledge-evolution/csv-import/import-draft.ts
+  components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog.tsx
+  app/api/platform-knowledge-evolution/csv-import/{preview,import}/route.ts
+  lib/platform-knowledge-evolution/csv-import-labels.ts + locales
+
+Flags for consolidated master
+  BULK_PUBLICATION=NO
+  AUTOMATIC_PUBLICATION=NO
+  PAID_AI_CALLS=NO
+  PRODUCTION_WRITES=YES_ONLY
+  APP_CUSTOMER_KOMPIS_CHANGES=NO
+
+========================================================================
+COORDINATION NOTES
+========================================================================
+Prior KC E2E master COMPLETE=false pending AUTHENTICATED_ACTOR_E2E.
+PR #859 LIVE on aliases at 2e798887d (accepted).
+This capacity item is NEW Owner QA debt — do not reopen closed SQL packs
+or replay Production V2.
+
+END

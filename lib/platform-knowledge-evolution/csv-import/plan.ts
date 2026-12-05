@@ -10,7 +10,7 @@ import { localeAwareImportKey } from "../admin/knowledge-identity";
 import type { KnowledgeCsvTable } from "./parse";
 import {
   PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS,
-  PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE,
+  PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
   PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS,
   buildImportSlug,
   containsDisallowedMarkup,
@@ -54,12 +54,16 @@ export type KnowledgeCsvPlannedRow = {
 };
 
 export type KnowledgeCsvPlanSummary = {
+  totalRows: number;
   ready: number;
   invalid: number;
   duplicates: number;
   conflictPublished: number;
   exampleSkipped: number;
+  /** Always false — capacity overruns hard-fail; rows are never silently dropped. */
   truncated: boolean;
+  overCapacity: boolean;
+  maxRowsAllowed: number;
 };
 
 export type KnowledgeCsvPlan = {
@@ -124,13 +128,32 @@ export function planKnowledgeCsvImport(input: {
   }
   const seenKeys = new Set<string>();
   const rows: KnowledgeCsvPlannedRow[] = [];
-  let truncated = false;
+  const totalRows = input.table.rows.length;
+  const overCapacity = totalRows > PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION;
 
-  const limited = input.table.rows.slice(0, PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE);
-  if (input.table.rows.length > PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE) truncated = true;
+  // Never silently truncate. Over-capacity files hard-fail with accurate totals.
+  if (overCapacity) {
+    return {
+      kind: input.kind,
+      fileName: input.fileName,
+      summary: {
+        totalRows,
+        ready: 0,
+        invalid: 0,
+        duplicates: 0,
+        conflictPublished: 0,
+        exampleSkipped: 0,
+        truncated: false,
+        overCapacity: true,
+        maxRowsAllowed: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
+      },
+      rows: [],
+      missingHeaders,
+    };
+  }
 
-  for (let index = 0; index < limited.length; index += 1) {
-    const raw = limited[index] ?? [];
+  for (let index = 0; index < input.table.rows.length; index += 1) {
+    const raw = input.table.rows[index] ?? [];
     const get = (name: string) => {
       const at = headerIndex(headers, name);
       return at >= 0 ? (raw[at] ?? "").trim() : "";
@@ -276,13 +299,16 @@ export function planKnowledgeCsvImport(input: {
   }
 
   const summary: KnowledgeCsvPlanSummary = {
+    totalRows,
     ready: rows.filter((row) => row.status === "ready" || row.status === "conflict_published")
       .length,
     invalid: rows.filter((row) => row.status === "invalid").length,
     duplicates: rows.filter((row) => row.status === "duplicate").length,
     conflictPublished: rows.filter((row) => row.status === "conflict_published").length,
     exampleSkipped: rows.filter((row) => row.status === "example_skipped").length,
-    truncated,
+    truncated: false,
+    overCapacity: false,
+    maxRowsAllowed: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
   };
 
   return {

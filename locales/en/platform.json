@@ -4037,7 +4037,14 @@
       "colCategory": "Category",
       "colSubcategory": "Subcategory",
       "colAudience": "Audience",
-      "skipped": "Skipped"
+      "skipped": "Skipped",
+      "totalRows": "Total rows",
+      "remaining": "Remaining",
+      "overCapacity": "This file exceeds the 10,000-row import limit. No rows were dropped silently — split the file or reduce rows, then validate again.",
+      "validating": "Validating rows…",
+      "importing": "Importing draft batches…",
+      "progress": "Progress",
+      "resumeHint": "If import is interrupted, start again with the same files to resume safely without duplicating drafts."
     }
   },
   "knowledgeEvolutionCenter": {
@@ -10303,7 +10310,13 @@
       "feedbackReasonOther": "Other",
       "feedbackSubmit": "Submit feedback",
       "feedbackCancel": "Cancel",
-      "welcomeSuggestionsHint": "Try a question about this page, installations, or role access."
+      "welcomeSuggestionsHint": "Try a question about this page, installations, or role access.",
+      "suggestionThisPage": "What can I do on this page?",
+      "suggestionInstallations": "Where do I review customer installations?",
+      "suggestionRoleAccess": "How do I manage Platform role access?",
+      "suggestionKnowledgeDrafts": "How do Knowledge Center drafts stay internal until published?",
+      "suggestionCustomers": "Where do I open customer agreements and licenses?",
+      "openDeepLink": "Open"
     },
     "hub": {
       "title": "Platform {name}",

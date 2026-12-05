@@ -62,10 +62,18 @@ export type PlatformKompisAskInput = {
   knowledgeVideos?: readonly KompisKnowledgeVideo[];
 };
 
+export type PlatformKompisAskSource = {
+  id: string;
+  label: string;
+  kind: string;
+  /** Verified internal Platform deep link only — never external untrusted URLs. */
+  href?: string;
+};
+
 export type PlatformKompisAskResult = {
   ok: boolean;
   answer: string;
-  sources: Array<{ id: string; label: string; kind: string }>;
+  sources: PlatformKompisAskSource[];
   pageContext: ReturnType<typeof toSafePageContextPayload>;
   modelRoute: ReturnType<typeof resolvePlatformKompisModelRoute>;
   confidence: string | null;
@@ -74,6 +82,14 @@ export type PlatformKompisAskResult = {
   faqEvidenceCount?: number;
   videoRecommendations?: KompisKnowledgeVideoRecommendation[];
 };
+
+function safeInternalHref(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const href = value.trim();
+  if (!href.startsWith("/platform/") && href !== "/platform") return undefined;
+  if (href.includes("://") || href.includes("\\")) return undefined;
+  return href;
+}
 
 function classifyTask(message: string): PlatformKompisRouteTask {
   const q = message.toLowerCase();
@@ -252,16 +268,21 @@ export async function askPlatformKompis(
         : merged,
     );
 
-    const faqSources = faqEvidence.map((item) => ({
+    const faqSources: PlatformKompisAskSource[] = faqEvidence.map((item) => ({
       id: item.id,
       label: sanitizeKompisSourceLabel(item.title, sourceFallback),
       kind: "faq",
+      href: "/platform/knowledge",
     }));
-    const coreSources = (answerBody.sources ?? []).map((source) => ({
-      id: source.id,
-      label: sanitizeKompisSourceLabel(source.label, sourceFallback),
-      kind: source.kind,
-    }));
+    const coreSources: PlatformKompisAskSource[] = (answerBody.sources ?? []).map((source) => {
+      const raw = source as { id: string; label: string; kind: string; href?: string };
+      return {
+        id: raw.id,
+        label: sanitizeKompisSourceLabel(raw.label, sourceFallback),
+        kind: raw.kind,
+        href: safeInternalHref(raw.href) ?? safeInternalHref(raw.id),
+      };
+    });
 
     const videoRecommendations = attachKompisKnowledgeVideosToAsk({
       scope: input.scope,

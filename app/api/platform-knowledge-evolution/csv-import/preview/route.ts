@@ -85,6 +85,7 @@ export async function POST(request: NextRequest) {
       existingArticles,
       defaultCategoryKey,
       defaultAudiences,
+      compactRows: true,
       clientBody: {
         // Presence of these form fields would be rejected inside preview.
         tenant_id: form.get("tenant_id") ?? undefined,
