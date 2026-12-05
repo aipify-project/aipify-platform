@@ -1417,7 +1417,9 @@
       "latestSalesTitle": "Últimas ventas",
       "latestSalesEmpty": "No hay ventas confirmadas recientemente.",
       "openAllSales": "Ver todas las ventas",
-      "unknownProduct": "Producto desconocido"
+      "unknownProduct": "Producto desconocido",
+      "title": "Centro de control de la plataforma",
+      "subtitle": "Vista unificada del negocio de Aipify Group AS."
     },
     "superRoleAccess": {
       "title": "Roles y accesos",
@@ -3916,6 +3918,40 @@
       "draftLanguages": "Idiomas en borrador",
       "publishedMarkets": "Mercados publicados",
       "missingKeys": "Claves faltantes"
+    }
+  },
+  "dashboardHub": {
+    "title": "Centro de control de la plataforma",
+    "subtitle": "Vista unificada del negocio de Aipify Group AS.",
+    "tabsAria": "Secciones del centro de control",
+    "periodAria": "Periodo de informe",
+    "period7d": "7 días",
+    "period30d": "30 días",
+    "period12m": "12 meses",
+    "periodNote": "El periodo solo afecta a series de tendencia. Las métricas instantáneas se mantienen actuales.",
+    "periodSeriesUnavailable": "Los gráficos por periodo no están disponibles hasta que existan series verificadas de ventas y crecimiento. Hoy (Europe/Oslo) y las últimas 24 horas siguen disponibles.",
+    "refresh": "Actualizar",
+    "attentionTitle": "Requiere tu atención",
+    "attentionAllClear": "Todo en orden: las fuentes verificadas no muestran acciones pendientes.",
+    "attentionPartial": "Algunas fuentes de atención no están disponibles. Solo se muestran elementos confirmados.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Las métricas de visitantes y presencia en línea no están disponibles hasta que Analytics Center aporte las mismas fuentes verificadas que la línea superior.",
+    "liveCoverageNote": "La medición del tráfico depende del consentimiento y de los contratos de Analytics existentes. Aquí no se usa un rastreador paralelo.",
+    "openAnalytics": "Abrir Analytics",
+    "openOperationsHealth": "Abrir estado de la plataforma",
+    "openUpdates": "Abrir actualizaciones de publicación",
+    "chartTableAlt": "Vista de tabla",
+    "chartUnavailableTitle": "Gráfico de tendencia de ventas no disponible",
+    "productRevenueUnavailable": "Las barras de ingresos por producto no están disponibles hasta vincular una serie de ventas de producto verificada.",
+    "mrrArrUnavailable": "MRR y ARR no están disponibles hasta verificar el cálculo de acuerdos recurrentes desde lectores de Finance.",
+    "supportResolved": "Solicitudes resueltas",
+    "tabs": {
+      "overview": "Resumen",
+      "sales": "Ventas y crecimiento",
+      "customers": "Clientes",
+      "products": "Productos",
+      "support": "Soporte",
+      "operations": "Operaciones"
     }
   }
 }

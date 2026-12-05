@@ -8,7 +8,7 @@
   "portalStructure": {
     "dashboard": {
       "title": "Plattformsöversikt",
-      "subtitle": "Samlad översikt över kunder, avtal, tjänster och plattformsstatus.",
+      "subtitle": "Samlad verksamhetsöversikt för Aipify Group AS.",
       "loading": "Läser plattformsöversikt…",
       "principle": "Platform driver Aipify Group. Executive översikt hör hemma i Super Admin.",
       "privacyNote": "Endast aggregerade plattformsoperationer — inte kundens affärsinnehåll.",
@@ -10376,6 +10376,40 @@
       "installations": "Installationer",
       "domains": "Domäner",
       "history": "Historik"
+    }
+  },
+  "dashboardHub": {
+    "title": "Plattformsöversikt",
+    "subtitle": "Samlad verksamhetsöversikt för Aipify Group AS.",
+    "tabsAria": "Sektioner i plattformsöversikten",
+    "periodAria": "Rapporteringsperiod",
+    "period7d": "7 dagar",
+    "period30d": "30 dagar",
+    "period12m": "12 månader",
+    "periodNote": "Perioden gäller endast trendserier. Ögonblicksstatus förblir aktuell.",
+    "periodSeriesUnavailable": "Perioddiagram är otillgängliga tills verifierade sälj- och tillväxtserier finns. Idag (Europe/Oslo) och rullande 24 timmar finns kvar.",
+    "refresh": "Uppdatera",
+    "attentionTitle": "Kräver din uppmärksamhet",
+    "attentionAllClear": "Allt i sin ordning — verifierade källor visar ingen åtgärd.",
+    "attentionPartial": "Vissa uppmärksamhetskällor är otillgängliga. Visar endast bekräftade punkter.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Live-besökare och online-närvaro är otillgängliga tills Analytics Center levererar samma verifierade källor som topplinjen.",
+    "liveCoverageNote": "Trafikmätning beror på samtycke och befintliga Analytics-kontrakt. Ingen parallell tracker används här.",
+    "openAnalytics": "Öppna Analytics",
+    "openOperationsHealth": "Öppna plattformsstatus",
+    "openUpdates": "Öppna publiceringsuppdateringar",
+    "chartTableAlt": "Tabellvy",
+    "chartUnavailableTitle": "Försäljningstrenddiagram otillgängligt",
+    "productRevenueUnavailable": "Produktintäktsstaplar är otillgängliga tills en verifierad produktsäljserie är kopplad.",
+    "mrrArrUnavailable": "MRR och ARR är otillgängliga tills återkommande avtalsberäkning verifierats från Finance-läsare.",
+    "supportResolved": "Lösta ärenden",
+    "tabs": {
+      "overview": "Översikt",
+      "sales": "Försäljning och tillväxt",
+      "customers": "Kunder",
+      "products": "Produkter",
+      "support": "Support",
+      "operations": "Drift"
     }
   }
 }

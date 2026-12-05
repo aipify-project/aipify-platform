@@ -75,6 +75,41 @@ export type PlatformPortalCustomersPayload = {
   customers: PlatformPortalCustomerRecord[];
 };
 
+export type PlatformPortalDashboardHubLabels = {
+  title: string;
+  subtitle: string;
+  tabsAria: string;
+  periodAria: string;
+  period7d: string;
+  period30d: string;
+  period12m: string;
+  periodNote: string;
+  periodSeriesUnavailable: string;
+  refresh: string;
+  attentionTitle: string;
+  attentionAllClear: string;
+  attentionPartial: string;
+  liveTitle: string;
+  liveUnavailable: string;
+  liveCoverageNote: string;
+  openAnalytics: string;
+  openOperationsHealth: string;
+  openUpdates: string;
+  chartTableAlt: string;
+  chartUnavailableTitle: string;
+  productRevenueUnavailable: string;
+  mrrArrUnavailable: string;
+  supportResolved: string;
+  tabs: {
+    overview: string;
+    sales: string;
+    customers: string;
+    products: string;
+    support: string;
+    operations: string;
+  };
+};
+
 export type PlatformPortalLabels = {
   dashboard: {
     title: string;
@@ -162,6 +197,7 @@ export type PlatformPortalLabels = {
     unknownStatus: string;
     updateClassifications: Record<string, string>;
   };
+  dashboardHub: PlatformPortalDashboardHubLabels;
   foundation: {
     loading: string;
     back: string;

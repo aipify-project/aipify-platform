@@ -35,11 +35,13 @@ const FORBIDDEN_NO = [
 
 const no = loadPlatform("no");
 
-assert.equal(no.portalStructure.dashboard.title, "Platformoversikt");
+assert.equal(no.portalStructure.dashboard.title, "Plattformoversikt");
 assert.match(
   no.portalStructure.dashboard.subtitle,
-  /Samlet oversikt over kunder, avtaler, tjenester og plattformstatus/,
+  /Samlet virksomhetsoversikt for Aipify Group AS/,
 );
+assert.equal(no.dashboardHub.title, "Plattformoversikt");
+assert.equal(no.dashboardHub.tabs.operations, "Drift");
 assert.equal(no.navGroups.operations, "Drift");
 assert.equal(no.navGroups.customers, "Kunder");
 assert.equal(no.navGroups.sellers, "Selgere");
@@ -130,8 +132,9 @@ const panel = readFileSync(
 );
 assert.match(panel, /mapLookupLabel/);
 assert.match(panel, /updateClassifications/);
-assert.match(panel, /labels\.title/);
-assert.match(panel, /labels\.subtitle/);
+assert.match(panel, /hubLabels\.title/);
+assert.match(panel, /hubLabels\.subtitle/);
+assert.match(panel, /data-dashboard-hub="v1"/);
 assert.doesNotMatch(panel, /labels\.principle/);
 assert.doesNotMatch(panel, /PLATFORM Dashboard/);
 assert.doesNotMatch(panel, /Operations Overview/);

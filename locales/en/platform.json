@@ -7,8 +7,8 @@
   },
   "portalStructure": {
     "dashboard": {
-      "title": "Platform overview",
-      "subtitle": "Unified view of customers, agreements, services, and platform status.",
+      "title": "Platform Control Center",
+      "subtitle": "Unified business overview for Aipify Group AS.",
       "loading": "Loading platform overview…",
       "principle": "Platform operates Aipify Group. Executive oversight belongs in Super Admin.",
       "privacyNote": "Aggregate platform operations only — no customer business content.",
@@ -10379,6 +10379,40 @@
       "installations": "Installations",
       "domains": "Domains",
       "history": "History"
+    }
+  },
+  "dashboardHub": {
+    "title": "Platform Control Center",
+    "subtitle": "Unified business overview for Aipify Group AS.",
+    "tabsAria": "Platform Control Center sections",
+    "periodAria": "Reporting period",
+    "period7d": "7 days",
+    "period30d": "30 days",
+    "period12m": "12 months",
+    "periodNote": "Period applies to trend series only. Snapshot metrics stay current.",
+    "periodSeriesUnavailable": "Period charts are unavailable until verified sales and growth series are provided. Today (Europe/Oslo) and rolling 24 hours remain available.",
+    "refresh": "Refresh",
+    "attentionTitle": "Needs your attention",
+    "attentionAllClear": "All clear — verified sources show nothing requiring action.",
+    "attentionPartial": "Some attention sources are unavailable. Showing confirmed items only.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Live visitor and online presence metrics are unavailable until Analytics Center provides the same verified sources as the top line.",
+    "liveCoverageNote": "Traffic measurement depends on consent and existing Analytics contracts. No parallel tracker is used here.",
+    "openAnalytics": "Open Analytics",
+    "openOperationsHealth": "Open platform status",
+    "openUpdates": "Open publishing updates",
+    "chartTableAlt": "Table view",
+    "chartUnavailableTitle": "Sales trend chart unavailable",
+    "productRevenueUnavailable": "Product revenue bars are unavailable until a verified product-sales series is linked.",
+    "mrrArrUnavailable": "MRR and ARR are unavailable until recurring agreement math is verified from Finance readers.",
+    "supportResolved": "Resolved requests",
+    "tabs": {
+      "overview": "Overview",
+      "sales": "Sales and growth",
+      "customers": "Customers",
+      "products": "Products",
+      "support": "Support",
+      "operations": "Operations"
     }
   }
 }

@@ -8,7 +8,7 @@
   "portalStructure": {
     "dashboard": {
       "title": "Platformoversigt",
-      "subtitle": "Samlet oversigt over kunder, aftaler, tjenester og platformstatus.",
+      "subtitle": "Samlet virksomhedsoversigt for Aipify Group AS.",
       "loading": "Indlæser platformoversigt…",
       "principle": "Platform driver Aipify Group. Executive oversigt hører hjemme i Super Admin.",
       "privacyNote": "Kun aggregerede platformoperationer — ikke kundens forretningsindhold.",
@@ -9876,6 +9876,40 @@
       "installations": "Installationer",
       "domains": "Domæner",
       "history": "Historik"
+    }
+  },
+  "dashboardHub": {
+    "title": "Platformoversigt",
+    "subtitle": "Samlet virksomhedsoversigt for Aipify Group AS.",
+    "tabsAria": "Sektioner i platformoversigten",
+    "periodAria": "Rapporteringsperiode",
+    "period7d": "7 dage",
+    "period30d": "30 dage",
+    "period12m": "12 måneder",
+    "periodNote": "Perioden gælder kun trendserier. Øjebliksbilleder forbliver aktuelle.",
+    "periodSeriesUnavailable": "Periodediagrammer er utilgængelige, indtil verificerede salgs- og vækstserier leveres. I dag (Europe/Oslo) og rullende 24 timer forbliver tilgængelige.",
+    "refresh": "Opdater",
+    "attentionTitle": "Kræver din opmærksomhed",
+    "attentionAllClear": "Alt i orden — verificerede kilder viser ingen handling.",
+    "attentionPartial": "Nogle opmærksomhedskilder er utilgængelige. Viser kun bekræftede punkter.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Live-besøgende og online-tilstedeværelse er utilgængelige, indtil Analytics Center leverer samme verificerede kilder som toplinjen.",
+    "liveCoverageNote": "Trafikmåling afhænger af samtykke og eksisterende Analytics-kontrakter. Ingen parallel tracker bruges her.",
+    "openAnalytics": "Åbn Analytics",
+    "openOperationsHealth": "Åbn platformstatus",
+    "openUpdates": "Åbn publiceringsopdateringer",
+    "chartTableAlt": "Tabelvisning",
+    "chartUnavailableTitle": "Salgstrenddiagram utilgængeligt",
+    "productRevenueUnavailable": "Produktsalgsbjælker er utilgængelige, indtil en verificeret produktsalgsserie er koblet.",
+    "mrrArrUnavailable": "MRR og ARR er utilgængelige, indtil tilbagevendende aftaleberegning er verificeret fra Finance-læsere.",
+    "supportResolved": "Løste henvendelser",
+    "tabs": {
+      "overview": "Oversigt",
+      "sales": "Salg og vækst",
+      "customers": "Kunder",
+      "products": "Produkter",
+      "support": "Support",
+      "operations": "Drift"
     }
   }
 }
