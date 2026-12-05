@@ -36,10 +36,10 @@ PR #851: NOT rebuilt. Audit docs consolidated into this Finance release from
   origin/agent1/finance-mrr-arr-production-result-20261205 @ 1a3a74f5609cfa4e62875fc15c17f84be942de48
 
 Direct links (update seal commit after push):
-  https://github.com/aipify-project/aipify-platform/blob/<SEAL_COMMIT>/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/<SEAL_COMMIT>/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/<SEAL_COMMIT>/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_verify_readonly.sql
-  https://github.com/aipify-project/aipify-platform/blob/<SEAL_COMMIT>/docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
 
 Downloads mirror (local):
   ~/Downloads/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
@@ -152,7 +152,7 @@ Requires separate explicit owner YES to roll back. AUTOMATIC_ROLLBACK=NO.
 ================================================================================
 SEAL FOOTER (filled after commit/push)
 ================================================================================
-Immutable artifact commit: PENDING_PUSH
+Immutable artifact commit: fa84f1847159f2be7788a3df7e111fc93b2b1cee
 YES pack path:
   docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
 
