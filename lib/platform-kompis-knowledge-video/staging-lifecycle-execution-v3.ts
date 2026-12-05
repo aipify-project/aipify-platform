@@ -24,7 +24,12 @@ import {
   type StagingKompisVideoPreflightResult,
   type StagingKompisVideoSessionRole,
 } from "./staging-lifecycle-runner-guards";
-import { assertDistinctSessionTokens } from "./staging-lifecycle-transport";
+import { assertDistinctSessionTokens } from "./staging-lifecycle-live-gates";
+import {
+  assertStagingStorageUrl,
+  extractProjectRefFromSupabaseHost,
+  STAGING_SUPABASE_API_HOST,
+} from "./staging-lifecycle-transport";
 
 export { STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3, STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4 };
 
@@ -85,19 +90,41 @@ export function assertV4YesToken(
   return assertStagingKompisVideoYesToken(token);
 }
 
-function extractDraftIdFromActionsResponse(
-  res: StagingLifecycleHttpResponse,
-  fallbackVideoId: string,
-): string | null {
-  const items = Array.isArray(res.json.items) ? res.json.items : [];
-  for (const item of items) {
-    if (item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string") {
-      const id = String((item as { id: string }).id).trim();
-      if (/^[0-9a-f-]{36}$/i.test(id)) return id;
-    }
+/**
+ * Bind create_draft response to this run's upload-intent ID + marker.
+ * Never archive the first arbitrary UUID in items.
+ */
+export function resolveVerifiedRunVideoId(input: {
+  createResponse: StagingLifecycleHttpResponse;
+  intentVideoId: string;
+  marker: string;
+}): { ok: true; id: string } | { ok: false; reason: string } {
+  const intent = input.intentVideoId.trim();
+  if (!/^[0-9a-f-]{36}$/i.test(intent)) {
+    return { ok: false, reason: "intent_video_id_invalid" };
   }
-  if (fallbackVideoId && /^[0-9a-f-]{36}$/i.test(fallbackVideoId)) return fallbackVideoId;
-  return null;
+  const items = Array.isArray(input.createResponse.json.items)
+    ? input.createResponse.json.items
+    : [];
+  if (items.length === 0) {
+    return { ok: false, reason: "create_response_missing_items_cannot_guess_id" };
+  }
+  const matches: string[] = [];
+  for (const item of items) {
+    if (!item || typeof item !== "object") continue;
+    const id = String((item as { id?: unknown }).id ?? "").trim();
+    if (id.toLowerCase() !== intent.toLowerCase()) continue;
+    const title = String((item as { title?: unknown }).title ?? "");
+    if (title && input.marker && !title.includes(input.marker)) {
+      return { ok: false, reason: "matching_id_title_missing_run_marker" };
+    }
+    matches.push(id);
+  }
+  if (matches.length === 1) return { ok: true, id: intent };
+  if (matches.length === 0) {
+    return { ok: false, reason: "create_response_items_do_not_include_intent_video_id" };
+  }
+  return { ok: false, reason: "ambiguous_matching_draft_ids" };
 }
 
 export function verifyImmutableFixtureSha256(input: {
@@ -131,17 +158,10 @@ export function verifyImmutableFixtureSha256(input: {
   return { ok: true };
 }
 
-export function assertBackendBindingEvidence(
+export function assertBackendBindingPreflight(
   evidence: StagingBackendBindingEvidence,
   approvedOrigin: string,
 ): StagingKompisVideoPreflightResult {
-  if (!evidence.authorizedReadConfirmed) {
-    return {
-      ok: false,
-      status: "BLOCKED",
-      reason: "backend_binding_requires_authorized_readonly_evidence",
-    };
-  }
   if (evidence.observedProjectRef === PRODUCTION_KOMPIS_VIDEO_PROJECT_REF) {
     return { ok: false, status: "FAIL", reason: "production_project_ref_observed" };
   }
@@ -158,6 +178,20 @@ export function assertBackendBindingEvidence(
     return { ok: false, status: "FAIL", reason: "aipify_tech_forbidden" };
   }
   return { ok: true };
+}
+
+export function assertBackendBindingEvidence(
+  evidence: StagingBackendBindingEvidence,
+  approvedOrigin: string,
+): StagingKompisVideoPreflightResult {
+  if (!evidence.authorizedReadConfirmed) {
+    return {
+      ok: false,
+      status: "BLOCKED",
+      reason: "backend_binding_requires_authorized_readonly_evidence",
+    };
+  }
+  return assertBackendBindingPreflight(evidence, approvedOrigin);
 }
 
 export function redactSensitiveEvidence(value: string): string {
@@ -308,17 +342,24 @@ export async function runStagingKompisVideoLifecycleV3(input: {
     step(journal, "SESSIONS", "PASS", "distinct_authorized_sessions");
 
     if (!input.backendEvidence) {
-      step(journal, "BACKEND_BINDING", "BLOCKED", "missing_authorized_readonly_evidence");
+      step(journal, "BACKEND_BINDING", "BLOCKED", "missing_binding_preflight_evidence");
       await persist();
       return journal;
     }
-    const binding = assertBackendBindingEvidence(input.backendEvidence, input.appOrigin);
-    if (!binding.ok) {
-      step(journal, "BACKEND_BINDING", binding.status, binding.reason);
+    // Env/self-declared authorizedReadConfirmed alone is insufficient — runtime
+    // confirmation happens from Staging signed_url host after upload-intent.
+    const bindingPre = assertBackendBindingPreflight(input.backendEvidence, input.appOrigin);
+    if (!bindingPre.ok) {
+      step(journal, "BACKEND_BINDING", bindingPre.status, bindingPre.reason);
       await persist();
       return journal;
     }
-    step(journal, "BACKEND_BINDING", "PASS", input.backendEvidence.observedProjectRef);
+    step(
+      journal,
+      "BACKEND_BINDING",
+      "NOT_RUN",
+      "preflight_ok_await_runtime_signed_url_host_confirm",
+    );
     if (!yesV4.ok) {
       await persist();
       return journal;
@@ -368,9 +409,12 @@ export async function runStagingKompisVideoLifecycleV3(input: {
   }
   await persist();
 
-  let activeVideoId = "";
+  /** Only IDs verified via upload-intent + create_draft marker match may be archived. */
+  let verifiedRunVideoId = "";
+  let orphanStoragePath: string | null = null;
   try {
     const fixtureBytes = readFileSync(input.fixtureAbsolutePath);
+    const fixtureSha = createHash("sha256").update(fixtureBytes).digest("hex");
     await persist();
     const intent = await input.http({
       method: "POST",
@@ -394,6 +438,7 @@ export async function runStagingKompisVideoLifecycleV3(input: {
     } else {
       const intentVideoId = String(intent.json.video_id ?? "");
       const storagePath = String(intent.json.storage_path);
+      orphanStoragePath = storagePath;
       const ttl = Number(intent.json.ttl_seconds ?? 0);
       if (!intentVideoId || !/^[0-9a-f-]{36}$/i.test(intentVideoId)) {
         step(journal, "UPLOAD_INTENT", "FAIL", "missing_or_invalid_video_id");
@@ -406,14 +451,31 @@ export async function runStagingKompisVideoLifecycleV3(input: {
       } else {
         step(journal, "UPLOAD_INTENT", "PASS", `path=${storagePath}`);
       }
-      if (intentVideoId) {
-        activeVideoId = intentVideoId;
-        if (!journal.videoIds.includes(intentVideoId)) journal.videoIds.push(intentVideoId);
-      }
       journal.storagePaths.push(storagePath);
       await persist();
 
       const uploadUrl = typeof intent.json.signed_url === "string" ? intent.json.signed_url : "";
+      if (input.mode === "live") {
+        if (!uploadUrl) {
+          step(journal, "BACKEND_BINDING", "FAIL", "missing_signed_upload_url");
+          await persist();
+          return journal;
+        }
+        const storageOk = assertStagingStorageUrl(uploadUrl, STAGING_SUPABASE_API_HOST);
+        if (!storageOk.ok) {
+          step(journal, "BACKEND_BINDING", "FAIL", storageOk.reason);
+          await persist();
+          return journal;
+        }
+        const ref = extractProjectRefFromSupabaseHost(storageOk.host);
+        if (ref !== STAGING_KOMPIS_VIDEO_PROJECT_REF) {
+          step(journal, "BACKEND_BINDING", "FAIL", `runtime_host_ref_${ref ?? "none"}`);
+          await persist();
+          return journal;
+        }
+        step(journal, "BACKEND_BINDING", "PASS", `runtime_signed_url_host_${ref}`);
+      }
+
       if (!uploadUrl && input.mode === "live") {
         step(journal, "STORAGE_UPLOAD", "FAIL", "missing_signed_upload_url");
         await persist();
@@ -436,7 +498,6 @@ export async function runStagingKompisVideoLifecycleV3(input: {
       }
       await persist();
 
-      await persist();
       const create = await input.http({
         method: "POST",
         path: "/api/platform-kompis-knowledge-video/actions",
@@ -456,25 +517,44 @@ export async function runStagingKompisVideoLifecycleV3(input: {
           id: intentVideoId || undefined,
         },
       });
-      const draftId = extractDraftIdFromActionsResponse(create, intentVideoId);
-      if (!requireOkPayload(create) || !draftId) {
+      const resolved = resolveVerifiedRunVideoId({
+        createResponse: create,
+        intentVideoId,
+        marker: journal.marker,
+      });
+      if (!requireOkPayload(create) || !resolved.ok) {
         step(
           journal,
           "CREATE_DRAFT",
           "FAIL",
-          `status=${create.status} draft_id=${draftId ? "ok" : "missing"}`,
+          `status=${create.status} reason=${resolved.ok ? "ok" : resolved.reason}`,
         );
         await persist();
-        if (input.mode === "live") return journal;
+        if (input.mode === "live") {
+          step(
+            journal,
+            "ORPHAN_STORAGE",
+            "BLOCKED",
+            `path=${storagePath} — separate recovery approval required; no broad cleanup`,
+          );
+          return journal;
+        }
       } else {
-        activeVideoId = draftId;
-        if (!journal.videoIds.includes(draftId)) journal.videoIds.push(draftId);
-        step(journal, "CREATE_DRAFT", "PASS", `id=${draftId}`);
+        verifiedRunVideoId = resolved.id;
+        journal.videoIds = [verifiedRunVideoId];
+        orphanStoragePath = null;
+        step(journal, "CREATE_DRAFT", "PASS", `id=${verifiedRunVideoId}`);
       }
       await persist();
 
-      const videoId = activeVideoId || intentVideoId;
+      if (!verifiedRunVideoId) {
+        step(journal, "CREATE_DRAFT", "FAIL", "no_verified_run_video_id");
+        if (input.mode === "live") return journal;
+      }
+
+      const videoId = verifiedRunVideoId || intentVideoId;
       for (const action of ["set_preview", "publish_internal"] as const) {
+        if (!verifiedRunVideoId && input.mode === "live") break;
         await persist();
         const res = await input.http({
           method: "POST",
@@ -508,8 +588,8 @@ export async function runStagingKompisVideoLifecycleV3(input: {
           r !== null &&
           String((r as { videoId?: string }).videoId ?? "") === videoId,
       );
-      if (requireOkPayload(appAuth) && (input.mode === "dry_run" || appHasExact)) {
-        step(journal, "APP_AUTHORIZED", "PASS", appHasExact ? `id=${videoId}` : "ok_dry_run");
+      if (requireOkPayload(appAuth) && appHasExact) {
+        step(journal, "APP_AUTHORIZED", "PASS", `id=${videoId}`);
       } else {
         step(
           journal,
@@ -528,10 +608,28 @@ export async function runStagingKompisVideoLifecycleV3(input: {
         path: "/api/platform-kompis-knowledge-video/authorized?workspace=growth_partner&locale=en",
         token: growthToken,
       });
-      if (requireOkPayload(growthAuth)) {
-        step(journal, "GROWTH_AUTHORIZED", "PASS", "ok");
+      const growthRecs = Array.isArray(growthAuth.json.recommendations)
+        ? growthAuth.json.recommendations
+        : [];
+      const growthHasExact = growthRecs.some(
+        (r) =>
+          typeof r === "object" &&
+          r !== null &&
+          String((r as { videoId?: string }).videoId ?? "") === videoId,
+      );
+      if (requireOkPayload(growthAuth) && growthHasExact) {
+        step(journal, "GROWTH_AUTHORIZED", "PASS", `id=${videoId}`);
       } else {
-        step(journal, "GROWTH_AUTHORIZED", "FAIL", `status=${growthAuth.status}`);
+        step(
+          journal,
+          "GROWTH_AUTHORIZED",
+          "FAIL",
+          `status=${growthAuth.status} exact_id=${growthHasExact}`,
+        );
+        if (input.mode === "live") {
+          await persist();
+          return journal;
+        }
       }
 
       const merchant = await input.http({
@@ -547,6 +645,35 @@ export async function runStagingKompisVideoLifecycleV3(input: {
         step(journal, "MERCHANT_DENIED", "PASS", `status=${merchant.status}`);
       } else {
         step(journal, "MERCHANT_DENIED", "FAIL", `status=${merchant.status}`);
+      }
+
+      const merchantPlayback = await input.http({
+        method: "POST",
+        path: "/api/platform-kompis-knowledge-video/signed-playback",
+        token: merchantToken,
+        body: { video_id: videoId, workspace: "merchant_sales_partner", locale: "en" },
+      });
+      if (
+        merchantPlayback.status === 403 ||
+        merchantPlayback.status === 401 ||
+        merchantPlayback.json.authorized === false ||
+        merchantPlayback.json.error
+      ) {
+        step(journal, "MERCHANT_PLAYBACK_DENIED", "PASS", `status=${merchantPlayback.status}`);
+      } else {
+        step(journal, "MERCHANT_PLAYBACK_DENIED", "FAIL", `status=${merchantPlayback.status}`);
+      }
+
+      const anonPlayback = await input.http({
+        method: "POST",
+        path: "/api/platform-kompis-knowledge-video/signed-playback",
+        token: null,
+        body: { video_id: videoId, workspace: "app", locale: "en" },
+      });
+      if (anonPlayback.status === 401 || anonPlayback.status === 403 || anonPlayback.json.ok !== true) {
+        step(journal, "SIGNED_OUT_PLAYBACK_DENIED", "PASS", `status=${anonPlayback.status}`);
+      } else {
+        step(journal, "SIGNED_OUT_PLAYBACK_DENIED", "FAIL", `status=${anonPlayback.status}`);
       }
 
       const playback = await input.http({
@@ -574,12 +701,38 @@ export async function runStagingKompisVideoLifecycleV3(input: {
           path: String(playback.json.signedUrl),
           token: null,
         });
-        const bytes = media.bodyBytes?.byteLength ?? 0;
-        if (media.status >= 200 && media.status < 300 && bytes > 1024) {
-          step(journal, "PLAYBACK_BYTES", "PASS", `bytes=${bytes}`);
+        const body = media.bodyBytes ?? new Uint8Array();
+        const bytes = body.byteLength;
+        const mediaSha = createHash("sha256").update(body).digest("hex");
+        if (
+          media.status >= 200 &&
+          media.status < 300 &&
+          bytes > 1024 &&
+          mediaSha === fixtureSha
+        ) {
+          step(journal, "PLAYBACK_BYTES", "PASS", `bytes=${bytes} sha256=${mediaSha}`);
+        } else if (media.status >= 200 && media.status < 300 && bytes > 1024) {
+          step(
+            journal,
+            "PLAYBACK_BYTES",
+            "FAIL",
+            `sha256_mismatch_or_size status=${media.status} bytes=${bytes}`,
+          );
         } else {
           step(journal, "PLAYBACK_BYTES", "FAIL", `status=${media.status} bytes=${bytes}`);
         }
+        step(
+          journal,
+          "SIGNED_PLAYBACK_TTL_EXPIRY",
+          "NOT_RUN",
+          "bounded_wait_deferred_no_automatic_live_retry",
+        );
+        step(
+          journal,
+          "BROWSER_PLAYBACK",
+          "NOT_RUN",
+          "authenticated_browser_playback_requires_owner_session",
+        );
       } else if (playback.json.mintPendingStorageYes === true) {
         step(journal, "SIGNED_PLAYBACK", "BLOCKED", "storage_mint_pending");
       } else {
@@ -588,44 +741,68 @@ export async function runStagingKompisVideoLifecycleV3(input: {
       await persist();
     }
   } finally {
-    // Archive only verified current-run IDs
-    const ids = [...new Set(journal.videoIds.filter(Boolean))];
-    if (ids.length > 0 && adminToken) {
-      for (const id of ids) {
-        await persist();
-        const archive = await input.http({
-          method: "POST",
-          path: "/api/platform-kompis-knowledge-video/actions",
-          token: adminToken,
-          body: { action: "archive", id },
-        });
-        if (!requireOkPayload(archive)) {
-          step(journal, "ARCHIVE", "BLOCKED", `status=${archive.status} id=${id}`);
-        } else {
-          step(journal, "ARCHIVE", "PASS", `videoId=${id}`);
+    try {
+      // Archive only verified current-run ID — never first arbitrary list item.
+      const ids = verifiedRunVideoId ? [verifiedRunVideoId] : [];
+      if (ids.length > 0 && adminToken) {
+        for (const id of ids) {
+          await persist();
+          const archive = await input.http({
+            method: "POST",
+            path: "/api/platform-kompis-knowledge-video/actions",
+            token: adminToken,
+            body: { action: "archive", id },
+          });
+          if (!requireOkPayload(archive)) {
+            step(journal, "ARCHIVE", "BLOCKED", `status=${archive.status} id=${id}`);
+          } else {
+            step(journal, "ARCHIVE", "PASS", `videoId=${id}`);
+          }
+          await persist();
         }
-        await persist();
-      }
 
-      if (appToken && activeVideoId) {
-        const after = await input.http({
-          method: "GET",
-          path: "/api/platform-kompis-knowledge-video/authorized?workspace=app&locale=en",
-          token: appToken,
-        });
-        const recs = Array.isArray(after.json.recommendations) ? after.json.recommendations : [];
-        const still = recs.some(
-          (r) =>
-            typeof r === "object" &&
-            r !== null &&
-            (String((r as { videoId?: string }).videoId ?? "") === activeVideoId ||
-              String((r as { title?: string }).title ?? "").includes(journal.marker)),
-        );
-        if (!still) step(journal, "POST_ARCHIVE_DENY", "PASS", "not_in_recommendations");
-        else step(journal, "POST_ARCHIVE_DENY", "FAIL", "still_recommended");
+        if (appToken && verifiedRunVideoId) {
+          const after = await input.http({
+            method: "GET",
+            path: "/api/platform-kompis-knowledge-video/authorized?workspace=app&locale=en",
+            token: appToken,
+          });
+          if (!requireOkPayload(after) || !Array.isArray(after.json.recommendations)) {
+            step(
+              journal,
+              "POST_ARCHIVE_DENY",
+              "FAIL",
+              `authorized_read_invalid status=${after.status}`,
+            );
+          } else {
+            const still = after.json.recommendations.some(
+              (r) =>
+                typeof r === "object" &&
+                r !== null &&
+                String((r as { videoId?: string }).videoId ?? "") === verifiedRunVideoId,
+            );
+            if (!still) step(journal, "POST_ARCHIVE_DENY", "PASS", "exact_id_absent");
+            else step(journal, "POST_ARCHIVE_DENY", "FAIL", "still_recommended");
+          }
+        }
+      } else if (input.mode === "live") {
+        step(journal, "ARCHIVE", "NOT_RUN", "no_verified_run_ids");
+        if (orphanStoragePath) {
+          step(
+            journal,
+            "ORPHAN_STORAGE",
+            "BLOCKED",
+            `path=${orphanStoragePath} — separate recovery approval required`,
+          );
+        }
       }
-    } else if (input.mode === "live") {
-      step(journal, "ARCHIVE", "NOT_RUN", "no_verified_run_ids");
+    } catch (cleanupErr) {
+      step(
+        journal,
+        "CLEANUP_RECOVERY",
+        "BLOCKED",
+        `cleanup_error=${redactSensitiveEvidence(String((cleanupErr as Error)?.message ?? cleanupErr))}`,
+      );
     }
   }
 

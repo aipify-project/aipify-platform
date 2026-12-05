@@ -38,8 +38,15 @@ test("accepts Staging storage signed path", () => {
   assert.equal(r.ok, true);
 });
 
-test("rejects aipify.tech origins", () => {
+test("rejects aipify.tech and Production aliases", () => {
   assert.equal(assertApprovedAppOrigin("https://app.aipify.tech").ok, false);
+  assert.equal(assertApprovedAppOrigin("https://app.aipify.ai").ok, false);
+  assert.equal(assertApprovedAppOrigin("https://www.aipify.ai").ok, false);
+  assert.equal(assertApprovedAppOrigin("https://super.aipify.ai").ok, false);
+});
+
+test("rejects unknown origin when allowlist empty", () => {
+  assert.equal(assertApprovedAppOrigin("https://staging.example.com").ok, false);
 });
 
 test("extracts Staging project ref from host", () => {
@@ -63,8 +70,20 @@ test("live transport rejects wrong Staging host binding", () => {
       createLiveAppRouteTransport({
         appOrigin: "https://staging.example.com",
         stagingSupabaseHost: "wrong.supabase.co",
+        approvedAppOrigins: ["https://staging.example.com"],
       }),
     /staging_supabase_host_must_match/,
+  );
+});
+
+test("live transport refuses unlisted origin", () => {
+  assert.throws(
+    () =>
+      createLiveAppRouteTransport({
+        appOrigin: "https://staging.example.com",
+        stagingSupabaseHost: STAGING_SUPABASE_API_HOST,
+      }),
+    /allowlist_empty|not_in_sealed_allowlist/,
   );
 });
 
@@ -73,6 +92,7 @@ test("live transport does not forward bearer to storage PUT", async () => {
   const http = createLiveAppRouteTransport({
     appOrigin: "https://staging.example.com",
     stagingSupabaseHost: STAGING_SUPABASE_API_HOST,
+    approvedAppOrigins: ["https://staging.example.com"],
     fetchImpl: (async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       const headers = new Headers(init?.headers);
@@ -105,6 +125,7 @@ test("live transport blocks Production signed_url in JSON", async () => {
   const http = createLiveAppRouteTransport({
     appOrigin: "https://staging.example.com",
     stagingSupabaseHost: STAGING_SUPABASE_API_HOST,
+    approvedAppOrigins: ["https://staging.example.com"],
     fetchImpl: (async () =>
       new Response(
         JSON.stringify({

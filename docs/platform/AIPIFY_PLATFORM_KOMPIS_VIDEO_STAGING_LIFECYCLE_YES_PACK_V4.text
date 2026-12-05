@@ -1,8 +1,10 @@
 AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V4
 Date: 2026-12-05
 Agent: 5
-Status: READY FOR OWNER REVIEW — DO NOT EXECUTE WITHOUT EXACT V4 YES
-V1 token REVOKED · V2 token REVOKED · V3 token HOLD (preflight-only CLI) · this pack is the executable real-route harness
+Status: SECURITY-FIXED CANDIDATE — HOLD — DO NOT EXECUTE WITHOUT EXACT V4 YES AFTER REVIEWING GATE/ID FIXES
+V1 token REVOKED · V2 token REVOKED · V3 token HOLD · V4 not yet owner-approved
+Also require: sealed STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS + BINDING_EVIDENCE_SOURCE
+Prior package tip 38a7ff9fa superseded for security (entry bypass + draft-ID archive risk).
 
 Exact YES token:
 YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V4_AUEDUGIH

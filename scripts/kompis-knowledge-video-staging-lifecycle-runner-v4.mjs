@@ -63,6 +63,7 @@ const testFiles = [
   "lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts",
   "lib/platform-kompis-knowledge-video/staging-lifecycle-execution-v3.test.ts",
   "lib/platform-kompis-knowledge-video/staging-lifecycle-transport.test.ts",
+  "lib/platform-kompis-knowledge-video/staging-lifecycle-live-gates.test.ts",
 ];
 for (const rel of testFiles) {
   const code = runNodeTest(rel);
@@ -116,10 +117,14 @@ if (!bindingOrigin || bindingOrigin !== appOrigin) {
   missing.push("PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_ORIGIN_must_match_APP_ORIGIN");
 }
 if (!bindingConfirmed) missing.push("PLATFORM_KOMPIS_VIDEO_STAGING_BINDING_AUTHORIZED_READ=1");
+if (!(process.env.PLATFORM_KOMPIS_VIDEO_STAGING_BINDING_EVIDENCE_SOURCE || "").trim()) {
+  missing.push("PLATFORM_KOMPIS_VIDEO_STAGING_BINDING_EVIDENCE_SOURCE");
+}
+// Sealed allowlist STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS is enforced again in entry/live-gates.
 
 if (missing.length) {
   console.error(
-    "BLOCKED LIVE_SESSIONS_OR_BINDING — owner must supply existing authorized sessions and Staging backend binding evidence (never paste secrets in chat):",
+    "BLOCKED LIVE_SESSIONS_OR_BINDING — owner must supply existing authorized sessions, sealed Staging APP origin allowlist, and binding evidence source (never paste secrets in chat):",
   );
   for (const m of missing) console.error(`  - ${m}`);
   process.exit(2);

@@ -1,18 +1,18 @@
 /**
- * V4 CLI entry — imported via Node strip-types loader from runner-v4.mjs.
- * Default dry-run uses network-forbidden + isolated mock only.
- * Live path uses createLiveAppRouteTransport after env gates in the .mjs wrapper.
+ * V4 CLI entry — every live path re-reads and verifies env gates (never hardcodes YES/EXECUTE/sessions/binding).
+ * Default dry-run: network-forbidden + isolated mock only.
  */
 
 import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import {
-  STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4,
-  STAGING_KOMPIS_VIDEO_PROJECT_REF,
-} from "../lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards";
+import { STAGING_KOMPIS_VIDEO_PROJECT_REF } from "../lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards";
 import { runStagingKompisVideoLifecycleV3 } from "../lib/platform-kompis-knowledge-video/staging-lifecycle-execution-v3";
+import {
+  assertLiveExecutionGates,
+  readLiveGateEnvFromProcess,
+} from "../lib/platform-kompis-knowledge-video/staging-lifecycle-live-gates";
 import {
   STAGING_SUPABASE_API_HOST,
   createIsolatedMockLifecycleTransport,
@@ -84,12 +84,13 @@ if (mode !== "live") {
   process.exit(1);
 }
 
-const appOrigin = (process.env.PLATFORM_KOMPIS_VIDEO_STAGING_APP_ORIGIN || "").replace(/\/$/, "");
-const bindingRef = process.env.PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_PROJECT_REF || "";
-const bindingOrigin = (process.env.PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_ORIGIN || "").replace(
-  /\/$/,
-  "",
-);
+// Direct entry without YES/EXECUTE must fail closed here (do not construct approval).
+const gates = assertLiveExecutionGates(readLiveGateEnvFromProcess(process.env));
+if (!gates.ok) {
+  console.error(`BLOCKED LIVE_ENTRY_GATE — ${gates.reason}`);
+  process.exit(2);
+}
+
 const runId = `v4-${randomUUID().slice(0, 8)}`;
 const journalDir = join(root, "tmp", "kompis-video-staging-journals");
 mkdirSync(journalDir, { recursive: true });
@@ -99,37 +100,31 @@ const persist = (journal: unknown) => {
   writeFileSync(journalPath, JSON.stringify(journal, null, 2));
 };
 
-const http = createLiveAppRouteTransport({
-  appOrigin,
-  stagingSupabaseHost: STAGING_SUPABASE_API_HOST,
-});
+let http;
+try {
+  http = createLiveAppRouteTransport({
+    appOrigin: gates.appOrigin,
+    stagingSupabaseHost: STAGING_SUPABASE_API_HOST,
+  });
+} catch (e) {
+  console.error(`BLOCKED LIVE_TRANSPORT — ${String((e as Error)?.message ?? e)}`);
+  process.exit(2);
+}
 
 const journal = await runStagingKompisVideoLifecycleV3({
   mode: "live",
   runId,
   projectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
-  yesToken: STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4,
-  executeFlag: true,
-  appOrigin,
-  sessionsPresent: {
-    platform_admin: true,
-    app_same_tenant: true,
-    growth_partner_own_scope: true,
-    merchant: true,
-    unrelated_tenant: true,
-    signed_out: true,
-  },
-  sessionTokens: {
-    platform_admin: process.env.PLATFORM_KOMPIS_VIDEO_SESSION_PLATFORM_ADMIN,
-    app_same_tenant: process.env.PLATFORM_KOMPIS_VIDEO_SESSION_APP_SAME_TENANT,
-    growth_partner_own_scope: process.env.PLATFORM_KOMPIS_VIDEO_SESSION_GROWTH_PARTNER_OWN_SCOPE,
-    merchant: process.env.PLATFORM_KOMPIS_VIDEO_SESSION_MERCHANT,
-    unrelated_tenant: process.env.PLATFORM_KOMPIS_VIDEO_SESSION_UNRELATED_TENANT,
-  },
+  yesToken: gates.yesToken,
+  executeFlag: gates.executeFlag,
+  appOrigin: gates.appOrigin,
+  sessionsPresent: gates.sessionsPresent,
+  sessionTokens: gates.sessionTokens,
   backendEvidence: {
-    observedProjectRef: bindingRef,
-    observedOrigin: bindingOrigin,
-    authorizedReadConfirmed: true,
+    observedProjectRef: gates.backendEvidencePending.observedProjectRef,
+    observedOrigin: gates.backendEvidencePending.observedOrigin,
+    // Never true from env alone — orchestrator confirms via Staging signed_url host.
+    authorizedReadConfirmed: gates.backendEvidencePending.authorizedReadConfirmed,
   },
   fixtureAbsolutePath: fixtureAbs,
   expectedFixtureSha256: EXPECTED_FIXTURE_SHA256,

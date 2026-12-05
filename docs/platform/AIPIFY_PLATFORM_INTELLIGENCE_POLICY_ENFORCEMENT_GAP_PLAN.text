@@ -1,7 +1,7 @@
 AIPIFY_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_GAP_PLAN
 Date: 2026-12-05
 Agent: 5
-Status: DOCUMENTED REMAINING REQUIREMENT — NOT IMPLEMENTED — NOT COMPLETE
+Status: DOCUMENTED REMAINING REQUIREMENT — TS CONTRACT GUARDS ADDED — CORE ENFORCEMENT NOT COMPLETE
 
 ════════════════════════════════════════════════════════════════════════
 WHAT EXISTS TODAY (authoritative Core reuse)
@@ -36,6 +36,11 @@ Admin gate + environment_type CHECK alone do NOT prove:
 - deny paths for global promotion without human review outside review_intelligence_pattern
 
 Do not declare OWNER_REQUIREMENTS_COMPLETE or OVERALL_COMPLETE while this gap remains product-required.
+
+TypeScript contract guards (no SQL / no policy activation):
+- lib/platform/intelligence-policy-contract.ts (+ tests)
+- Settings remain informational; promote metadata-only deny; global promote requires admin+review; enterprise/customer tenant isolation mapping
+- Does NOT replace Core RPC enforcement — still requires separate owner YES for protected SQL/runtime
 
 ════════════════════════════════════════════════════════════════════════
 BOUNDED IMPLEMENTATION / APPROVAL PLAN (future YES)

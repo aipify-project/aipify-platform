@@ -14,6 +14,7 @@ import {
   assertV4YesToken,
   createEmptyJournal,
   redactSensitiveEvidence,
+  resolveVerifiedRunVideoId,
   runStagingKompisVideoLifecycleV3,
   verifyImmutableFixtureSha256,
   type StagingLifecycleHttpClient,
@@ -108,12 +109,17 @@ function mockHttp(): StagingLifecycleHttpClient {
     if (path.includes("/actions") && method === "POST") {
       const action = String(body?.action ?? "");
       if (action === "archive") archived = true;
+      const title =
+        typeof body?.title === "string" && body.title
+          ? String(body.title)
+          : "SYNTH_KV_STAGING_LIFECYCLE_testv3 draft";
+      const id = typeof body?.id === "string" && body.id ? String(body.id) : videoId;
       return {
         status: 200,
         json: {
           ok: true,
           persistenceEnabled: true,
-          items: [{ id: videoId, title: "SYNTH_KV_STAGING_LIFECYCLE_test draft" }],
+          items: [{ id, title }],
         },
       };
     }
@@ -132,6 +138,12 @@ function mockHttp(): StagingLifecycleHttpClient {
       };
     }
     if (path.includes("/signed-playback")) {
+      if (!token) {
+        return { status: 401, json: { ok: false, error: "unauthorized" } };
+      }
+      if (String(body?.workspace ?? "").includes("merchant")) {
+        return { status: 403, json: { ok: false, authorized: false, error: "workspace_not_allowed" } };
+      }
       return {
         status: 200,
         json: {
@@ -276,6 +288,34 @@ test("isolated mock transport completes via shared adapter", async () => {
     Object.fromEntries(journal.steps.map((s) => [s.id, s.status])).CREATE_DRAFT,
     "PASS",
   );
+});
+
+test("resolveVerifiedRunVideoId rejects unrelated first item", () => {
+  const intent = "11111111-1111-4111-8111-111111111111";
+  const bad = resolveVerifiedRunVideoId({
+    createResponse: {
+      status: 200,
+      json: {
+        ok: true,
+        items: [{ id: "99999999-9999-4999-8999-999999999999", title: "SYNTH_KV_STAGING_LIFECYCLE_x draft" }],
+      },
+    },
+    intentVideoId: intent,
+    marker: "SYNTH_KV_STAGING_LIFECYCLE_x",
+  });
+  assert.equal(bad.ok, false);
+  const good = resolveVerifiedRunVideoId({
+    createResponse: {
+      status: 200,
+      json: {
+        ok: true,
+        items: [{ id: intent, title: "SYNTH_KV_STAGING_LIFECYCLE_x draft" }],
+      },
+    },
+    intentVideoId: intent,
+    marker: "SYNTH_KV_STAGING_LIFECYCLE_x",
+  });
+  assert.equal(good.ok, true);
 });
 
 test("createEmptyJournal tracks unique run marker", () => {

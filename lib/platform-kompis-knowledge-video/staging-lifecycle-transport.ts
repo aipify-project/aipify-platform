@@ -8,6 +8,10 @@ import {
   PRODUCTION_KOMPIS_VIDEO_PROJECT_REF,
   STAGING_KOMPIS_VIDEO_PROJECT_REF,
 } from "./staging-lifecycle-runner-guards";
+import {
+  STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS,
+  assertStrictStagingAppOrigin,
+} from "./staging-lifecycle-live-gates";
 import type { StagingLifecycleHttpClient, StagingLifecycleHttpResponse } from "./staging-lifecycle-execution-v3";
 
 export const STAGING_SUPABASE_API_HOST = `${STAGING_KOMPIS_VIDEO_PROJECT_REF}.supabase.co` as const;
@@ -18,28 +22,16 @@ export type LiveTransportConfig = {
   /** Allowed Staging Supabase API host for signed upload/playback URLs. */
   stagingSupabaseHost: string;
   fetchImpl?: typeof fetch;
+  /** Must be the sealed Staging allowlist (default empty → live construction fails closed). */
+  approvedAppOrigins?: readonly string[];
 };
 
-export function assertApprovedAppOrigin(origin: string): { ok: true } | { ok: false; reason: string } {
-  if (!/^https:\/\/[^/]+$/i.test(origin)) {
-    return { ok: false, reason: "app_origin_must_be_https_origin_without_path" };
-  }
-  if (/aipify\.tech/i.test(origin)) {
-    return { ok: false, reason: "aipify_tech_forbidden" };
-  }
-  if (/vercel\.app$/i.test(new URL(origin).hostname) === false && !/\.aipify\.ai$/i.test(new URL(origin).hostname) && origin !== "https://app.aipify.ai") {
-    // Allow known Staging APP hosts: *.aipify.ai and explicitly configured https origins that are not Production-only aliases without Staging binding.
-    // Unknown hosts are rejected unless they are https and not Production supabase / aipify.tech — still require binding evidence separately.
-  }
-  try {
-    const u = new URL(origin);
-    if (u.protocol !== "https:") return { ok: false, reason: "https_required" };
-    if (u.hostname === "aipify.tech" || u.hostname.endsWith(".aipify.tech")) {
-      return { ok: false, reason: "aipify_tech_forbidden" };
-    }
-  } catch {
-    return { ok: false, reason: "invalid_origin" };
-  }
+export function assertApprovedAppOrigin(
+  origin: string,
+  approvedOrigins: readonly string[] = STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS,
+): { ok: true } | { ok: false; reason: string } {
+  const r = assertStrictStagingAppOrigin(origin, approvedOrigins);
+  if (!r.ok) return { ok: false, reason: r.reason };
   return { ok: true };
 }
 
@@ -108,13 +100,22 @@ export function createIsolatedMockLifecycleTransport(fixtureBytes: Uint8Array): 
     }
     if (path.includes("/actions") && method === "POST") {
       if (String(body?.action) === "archive") archived = true;
-      const id = typeof body?.id === "string" ? body.id : videoId;
+      const id =
+        typeof body?.id === "string" && body.id
+          ? String(body.id)
+          : typeof body?.action === "string" && body.action === "create_draft"
+            ? videoId
+            : videoId;
+      const title =
+        typeof body?.title === "string" && body.title
+          ? String(body.title)
+          : `SYNTH_KV_STAGING_LIFECYCLE_mock ${String(body?.action ?? "")}`;
       return {
         status: 200,
         json: {
           ok: true,
           persistenceEnabled: true,
-          items: [{ id, title: `SYNTH_KV_STAGING_LIFECYCLE_mock ${String(body?.action ?? "")}` }],
+          items: [{ id, title }],
         },
       };
     }
@@ -133,6 +134,12 @@ export function createIsolatedMockLifecycleTransport(fixtureBytes: Uint8Array): 
       };
     }
     if (path.includes("/signed-playback")) {
+      if (!token) {
+        return { status: 401, json: { ok: false, error: "unauthorized" } };
+      }
+      if (String(body?.workspace ?? "").includes("merchant")) {
+        return { status: 403, json: { ok: false, error: "workspace_not_allowed", authorized: false } };
+      }
       return {
         status: 200,
         json: {
@@ -162,7 +169,10 @@ async function readJsonSafe(res: Response): Promise<Record<string, unknown>> {
  * Live APP-route transport. Construct only after YES + EXECUTE + binding gates.
  */
 export function createLiveAppRouteTransport(config: LiveTransportConfig): StagingLifecycleHttpClient {
-  const originCheck = assertApprovedAppOrigin(config.appOrigin);
+  const originCheck = assertApprovedAppOrigin(
+    config.appOrigin,
+    config.approvedAppOrigins ?? STAGING_KOMPIS_VIDEO_APPROVED_APP_ORIGINS,
+  );
   if (!originCheck.ok) {
     throw new Error(originCheck.reason);
   }
@@ -252,20 +262,4 @@ export function createLiveAppRouteTransport(config: LiveTransportConfig): Stagin
   };
 }
 
-export function assertDistinctSessionTokens(tokens: Record<string, string | undefined>): {
-  ok: true;
-} | { ok: false; reason: string } {
-  const values = Object.entries(tokens)
-    .filter(([, v]) => typeof v === "string" && v.length > 0)
-    .map(([k, v]) => [k, v as string] as const);
-  if (values.length < 2) return { ok: true };
-  const seen = new Map<string, string>();
-  for (const [role, token] of values) {
-    const prev = seen.get(token);
-    if (prev) {
-      return { ok: false, reason: `duplicate_credential_across_roles_${prev}_and_${role}` };
-    }
-    seen.set(token, role);
-  }
-  return { ok: true };
-}
+export { assertDistinctSessionTokens } from "./staging-lifecycle-live-gates";
