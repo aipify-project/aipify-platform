@@ -4004,7 +4004,15 @@
         "mfa": "MFA"
       },
       "unsavedChangesConfirm": "Masz niezapisane zmiany. Odrzucić je i kontynuować?",
-      "categoryCountLabel": "pytania"
+      "categoryCountLabel": "pytania",
+      "newArticle": "Nowy artykuł",
+      "searchArticles": "Szukaj artykułów",
+      "allArticles": "Wszystkie artykuły",
+      "actionKeysTitle": "Akcje nawigacji",
+      "actionKeysSearch": "Szukaj miejsc docelowych",
+      "actionKeysEmpty": "Nie wybrano akcji nawigacji",
+      "actionKeysRemove": "Usuń",
+      "actionKeysUnavailable": "Brak pasujących miejsc docelowych"
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",
@@ -10345,7 +10353,9 @@
       "suggestionRoleAccess": "Jak zarządzać dostępem ról Platformy?",
       "suggestionKnowledgeDrafts": "Jak wersje robocze Knowledge Center pozostają wewnętrzne do publikacji?",
       "suggestionCustomers": "Gdzie otwieram umowy i licencje klientów?",
-      "openDeepLink": "Otwórz"
+      "openDeepLink": "Otwórz",
+      "suggestedActions": "Sugerowane działania",
+      "openAction": "Otwórz"
     },
     "hub": {
       "title": "Platform {name}",

@@ -1,0 +1,39 @@
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Environment: Staging auedugihkduoaikfusqe ONLY
+
+Exact YES token:
+YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH
+
+Also require:
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_EXECUTE=1
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+Apply:
+  docs/platform/sql-candidates/20261205200000_staging_knowledge_article_action_keys_v1.sql
+  SHA256: 43a8e2548b56672350f03ac571bcf12db85eecd0b65a4a0ee6eaf1cc85a29143
+
+Rollback:
+  docs/platform/sql-candidates/staging_knowledge_article_action_keys_v1_rollback.sql
+  SHA256: 62a196b3c3d9ca9ac9cde9cf7921c35a37d586e8b04d62bff9beaaddd2f4b45e
+
+SHA inventory:
+  docs/platform/sql-candidates/AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_YES_PACK_V1.sha256.txt
+
+Purpose:
+1) Additive column knowledge_evolution_articles.action_keys text[]
+2) import_platform_knowledge_draft persists optional action_keys from CSV/API payload
+3) _kel278_build_article_row projects action_keys
+4) Draft-only; no publication; no content overwrite of existing 805 drafts
+
+PRESERVE:
+- Existing draft identities, translations, categories, audiences
+- UnoNight FAQ outside this table scope
+- No bulk publication / no customer Kompis distribution
+
+STAGING_SQL=NO until this exact YES
+PRODUCTION_SQL=NO
+BULK_PUBLICATION=NO
+AUTOMATIC_ROLLBACK=NO

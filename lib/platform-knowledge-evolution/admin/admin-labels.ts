@@ -40,6 +40,14 @@ export type PlatformKnowledgeAdminExtraLabels = {
   articlesSubtitle: string;
   fieldTitle: string;
   fieldBody: string;
+  newArticle: string;
+  searchArticles: string;
+  allArticles: string;
+  actionKeysTitle: string;
+  actionKeysSearch: string;
+  actionKeysEmpty: string;
+  actionKeysRemove: string;
+  actionKeysUnavailable: string;
 };
 
 export type PlatformKnowledgeAdminLabels = PlatformKnowledgeFaqAdminLabels &
@@ -103,5 +111,13 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
     articlesSubtitle: t(`${p}.articlesSubtitle`),
     fieldTitle: t(`${p}.fieldTitle`),
     fieldBody: t(`${p}.fieldBody`),
+    newArticle: t(`${p}.newArticle`),
+    searchArticles: t(`${p}.searchArticles`),
+    allArticles: t(`${p}.allArticles`),
+    actionKeysTitle: t(`${p}.actionKeysTitle`),
+    actionKeysSearch: t(`${p}.actionKeysSearch`),
+    actionKeysEmpty: t(`${p}.actionKeysEmpty`),
+    actionKeysRemove: t(`${p}.actionKeysRemove`),
+    actionKeysUnavailable: t(`${p}.actionKeysUnavailable`),
   };
 }

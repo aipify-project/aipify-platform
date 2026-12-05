@@ -4004,7 +4004,15 @@
         "mfa": "MFA"
       },
       "unsavedChangesConfirm": "Du har osparade ändringar. Ignorera dem och fortsätt?",
-      "categoryCountLabel": "frågor"
+      "categoryCountLabel": "frågor",
+      "newArticle": "Ny artikel",
+      "searchArticles": "Sök artiklar",
+      "allArticles": "Alla artiklar",
+      "actionKeysTitle": "Navigeringsåtgärder",
+      "actionKeysSearch": "Sök destinationer",
+      "actionKeysEmpty": "Inga navigeringsåtgärder valda",
+      "actionKeysRemove": "Ta bort",
+      "actionKeysUnavailable": "Inga matchande destinationer"
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",
@@ -10345,7 +10353,9 @@
       "suggestionRoleAccess": "Hur hanterar jag Plattforms rollbehörighet?",
       "suggestionKnowledgeDrafts": "Hur förblir Knowledge Center-utkast interna tills publicering?",
       "suggestionCustomers": "Var öppnar jag kundavtal och licenser?",
-      "openDeepLink": "Öppna"
+      "openDeepLink": "Öppna",
+      "suggestedActions": "Föreslagna åtgärder",
+      "openAction": "Öppna"
     },
     "hub": {
       "title": "Plattform {name}",

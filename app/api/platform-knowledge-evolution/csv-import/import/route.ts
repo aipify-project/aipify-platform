@@ -162,6 +162,7 @@ export async function POST(request: NextRequest) {
           audience_keys: row.audiences,
           product_keys: row.productKeys,
           panel_keys: row.panelKeys,
+          action_keys: row.actionKeys,
           canonical_url: row.canonicalUrl || null,
           source_ref: row.sourceRef || null,
         },

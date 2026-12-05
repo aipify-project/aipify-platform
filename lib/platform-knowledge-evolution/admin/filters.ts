@@ -37,6 +37,7 @@ export type KnowledgeAdminArticleView = KnowledgeArticle & {
   productRefs?: string[];
   panelRefs?: string[];
   audiences?: PlatformKompisAudience[];
+  actionKeys?: string[];
   ownershipScope?: "aipify_internal" | "unknown";
   categoryUnassigned?: boolean;
 };
@@ -75,6 +76,7 @@ export function enrichArticleForAdmin(article: KnowledgeArticle): KnowledgeAdmin
     productRefs: [...(article.product_refs ?? [])],
     panelRefs: [...(article.panel_refs ?? [])],
     audiences,
+    actionKeys: [...(article.action_keys ?? [])],
   };
 }
 

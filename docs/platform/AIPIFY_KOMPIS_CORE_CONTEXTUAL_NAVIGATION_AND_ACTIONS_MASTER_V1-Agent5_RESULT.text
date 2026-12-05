@@ -1,0 +1,123 @@
+AIPIFY_KOMPIS_CORE_CONTEXTUAL_NAVIGATION_AND_ACTIONS_MASTER_V1-Agent5_RESULT
+Date: 2026-12-05
+Agent: 5
+Branch: agent/kompis-core-contextual-navigation-actions-v1
+Baseline accepted: PR #874 / 537d1a05e (CSV capacity + Platform Kompis Premium)
+
+========================================================================
+STATUS MATRIX
+========================================================================
+CODE_LIVE: PENDING_MERGE (this RESULT sealed with PR evidence when green)
+OPERATIONAL: PARTIAL — navigation resolution + action cards ship in code;
+  durable action_keys persistence awaits Staging SQL YES
+AUTHENTICATED_E2E: NOT_RUN (no owner session / no auth bypass)
+OWNER_QA: REQUIRED — prompts listed below
+OVERALL_COMPLETE: NO — blocked on Staging SQL YES + owner authenticated QA;
+  Global Analytics not started
+
+========================================================================
+WHAT SHIPPED (safe code phases)
+========================================================================
+1) Core navigation contract — lib/kompis-navigation/
+   - Stable actionKey → href / labelKey / icon / surfaces / audiences
+   - Overlay for APP destinations (team, invoices, logo, Shopify connect, …)
+   - Built from APP portal nav + Platform admin nav + Partners nav
+   - Unsafe URL rejection; cross-surface fail-closed
+   - Query alias resolution for example intents
+
+2) CSV / editor (draft-only)
+   - Optional action_keys header (pipe-delimited); legacy CSVs unchanged
+   - Validation via isKnownKompisActionKey
+   - Templates document canonical_url = source vs action_keys = destination
+   - Import payloads include action_keys (ignored by Core until SQL YES)
+   - Editor: KompisActionKeyPicker (search/select/remove registry destinations)
+   - Article labels: new article / search articles / all articles (en/no/sv/da/pl/uk/es)
+
+3) Retrieval / response
+   - askPlatformKompis returns actions[] separate from sources[]
+   - Server resolves via resolveKompisNavigationActions (query + answer routeKeys)
+   - API /api/platform-kompis/ask returns actions
+   - PlatformKompisAssistantShell renders KompisActionCard (icon, title, chevron)
+   - Chat session persists safe action payloads
+
+4) Tests
+   - lib/kompis-navigation/kompis-navigation.test.ts — 7/7 pass
+   - Example intents + cross-surface deny + enrichment source distinction
+
+5) Enrichment (read-only)
+   - docs/platform/AIPIFY_KOMPIS_CORE_CONTEXTUAL_NAVIGATION_AND_ACTIONS_ENRICHMENT_REPORT_V1.text
+   - suggestActionKeysFromCanonicalUrl — no writes
+
+========================================================================
+ROUTE / ACTION SOURCE MAP (excerpt)
+========================================================================
+companyProfile          /app/settings/company-profile     app
+teamMembers             /app/team                         app
+invoices                /app/account/invoices             app
+connectIntegration      /app/integrations/available-apps  app
+platform.customers      /platform/customers               platform+support
+partners.*              /partners/*                       growth_partner (+ settlement merchant)
+
+Full catalog: listKompisNavigationActions()
+
+CSV header (optional last column):
+  …,canonical_url,source_ref,action_keys
+Example:
+  invite-colleague,en,app_customer,team,roles,,,Where do I invite a colleague?,Open Team members.,,/app/team,,teamMembers
+
+Template: /api/platform-knowledge-evolution/csv-import/template?kind=faq|article
+
+========================================================================
+COVERED SURFACES
+========================================================================
+- platform / support (Platform Kompis shell + Knowledge admin)
+- app (registry + resolution; customer chat shell redesign out of scope)
+- growth_partner / merchant_sales_partner (registry isolation)
+- public: no platform leak (fail-closed)
+
+APP_CUSTOMER_KOMPIS_CHANGES: NO redesign outside action presentation contract
+BULK_PUBLICATION: NO
+PROD_CSV_IMPORT_BY_AGENT: NO
+
+========================================================================
+SQL / APPROVAL
+========================================================================
+Staging YES pack (NOT applied):
+  docs/platform/AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_YES_PACK_V1.text
+  Token: YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH
+  Apply: docs/platform/sql-candidates/20261205200000_staging_knowledge_article_action_keys_v1.sql
+  SHA256: 43a8e2548b56672350f03ac571bcf12db85eecd0b65a4a0ee6eaf1cc85a29143
+  Rollback: docs/platform/sql-candidates/staging_knowledge_article_action_keys_v1_rollback.sql
+  SHA256: 62a196b3c3d9ca9ac9cde9cf7921c35a37d586e8b04d62bff9beaaddd2f4b45e
+
+Production SQL: NO until Staging PASS + separate Production YES pack
+
+========================================================================
+OWNER QA PROMPTS (authenticated Platform session)
+========================================================================
+1) Where do I upload company logo?
+2) Where are invoices?
+3) Where do I invite a colleague?
+4) Where do I connect Shopify?
+5) Where is my commission? (must not open Growth Partner settlement for APP customer)
+6) Platform: customer register / product center / operations / knowledge center
+7) Confirm drafts still excluded from live retrieval; 805 drafts unchanged
+8) CSV optional action_keys: valid key ready; unknown_action_key rejected; legacy file without column still plans
+
+========================================================================
+PRESERVED CONTENT
+========================================================================
+- 805 Aipify drafts: no reimport / no mass publish / no identity overwrite
+- UnoNight FAQ: not accessed / not mutated
+- Prior CSV 10k capacity + batch resume preserved
+
+========================================================================
+LIMITATIONS
+========================================================================
+- action_keys not durable in Core until Staging SQL YES applied
+- Authenticated E2E not claimed
+- Safe task preparation beyond navigation cards: reuse existing Action Center;
+  no new autonomous execution adapters activated
+- Global Analytics: not started (queued next)
+
+STOP.

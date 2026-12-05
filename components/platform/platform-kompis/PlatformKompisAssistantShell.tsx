@@ -20,7 +20,9 @@ import {
   PlatformKompisAnswerActions,
   PlatformKompisAssistantAvatar,
 } from "./PlatformKompisAnswerActions";
+import { KompisActionCard } from "./KompisActionCard";
 import { buildPlatformKompisSuggestedQuestions } from "@/lib/platform-kompis/suggested-questions";
+import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
 import Link from "next/link";
 
 function resolveKompisPageLabel(
@@ -223,6 +225,7 @@ export function PlatformKompisAssistantShell({
           ok?: boolean;
           answer?: string;
           sources?: Array<{ id: string; label: string; href?: string }>;
+          actions?: KompisResolvedNavigationAction[];
           videoRecommendations?: PlatformKompisChatVideoRecommendation[];
           error?: string;
         };
@@ -238,6 +241,7 @@ export function PlatformKompisAssistantShell({
             role: "assistant",
             content: json.answer ?? labels.unknown,
             sources: json.sources,
+            actions: Array.isArray(json.actions) ? json.actions : undefined,
             videoRecommendations: Array.isArray(json.videoRecommendations)
               ? json.videoRecommendations
               : undefined,
@@ -374,6 +378,20 @@ export function PlatformKompisAssistantShell({
                           {message.role === "user" ? labels.youSender : labels.assistantSender}
                         </p>
                         <p className="whitespace-pre-wrap">{message.content}</p>
+                        {message.actions && message.actions.length > 0 ? (
+                          <div className="mt-3 space-y-2">
+                            <p className="text-xs font-medium opacity-90">
+                              {labels.suggestedActions}
+                            </p>
+                            {message.actions.map((action) => (
+                              <KompisActionCard
+                                key={action.actionKey}
+                                action={action as KompisResolvedNavigationAction}
+                                openLabel={labels.openAction}
+                              />
+                            ))}
+                          </div>
+                        ) : null}
                         {message.sources && message.sources.length > 0 ? (
                           <div className="mt-2 space-y-1.5">
                             <p className="text-xs opacity-80">
