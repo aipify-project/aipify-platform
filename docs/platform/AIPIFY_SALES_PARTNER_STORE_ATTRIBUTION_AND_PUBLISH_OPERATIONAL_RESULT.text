@@ -1,0 +1,85 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_AND_PUBLISH — OPERATIONAL RESULT
+Date: 2026-12-05 | Agent 4
+Feature owner: CUSTOMER APP (surface) + Core contracts (validation / session operational register)
+
+======================================================================
+STATUS FLAGS
+======================================================================
+CODE_COMPLETE: true (ordinary operational wiring for #825 contracts)
+LIVE: pending_merge (ordinary code; verify both Production aliases once after merge)
+OPERATIONAL:
+  - draft/import/publish/archive (session register): true (persistence=session_operational_not_core)
+  - publish gate on mutations (single + bulk + import never auto-publish): true
+  - seller collections + share path builders + sales-links templates: true (session; Core writer off)
+  - Shopify/Woo live connection: false (authorize-prep only; liveOAuth=false)
+  - attribution economic ledger: false (proposal fail-closed)
+E2E: SYNTHETIC_LABELED PASS (local deterministic journey; not authenticated staging/production)
+OWNER_QA: false (VISUAL_QA_BLOCKED — no authenticated Production session)
+OVERALL_COMPLETE: false
+
+======================================================================
+BASE
+======================================================================
+Repo: aipify-project/aipify-platform
+Worktree: wt-agent4-sales-partner-store-attribution-publish-20261205
+Branch: agent4/sales-partner-store-attribution-operational-20261205
+Accepted #825: 115eebd66 — no CIC schema/RPC/anon revoke replay
+Payment adapters: dormant (untouched)
+
+======================================================================
+OPERATIONAL DELTA (this delivery)
+======================================================================
+1) Session operational register
+   lib/commerce-integration-center/operational-register.ts
+   Draft/import/publish/archive + collections without claiming Core persistence.
+
+2) Wired APIs
+   - POST/GET product-commissions — publish gate, bulk failures, snapshot lock, operational save
+   - POST commerce-integrations/import — drafts only; live import blocked
+   - GET commerce-integrations — list_commerce_integration_connections when available + authorizePrep
+   - GET/POST seller-collections — curated resolve of published products only
+   - GET sales-links — CIC shareTemplates + collections when Core writer pending
+
+3) UI
+   CommerceProductImportPanel — import CTA → import API; draft-only notice
+   SalesPartnerProductCommissionPanel — accepts operationalSaved
+   i18n en/no/sv/da/pl/uk/es: cicImportDraftOnlyHint, cicImportDraftResult
+
+4) Synthetic journey
+   lib/commerce-integration-center/operational-journey.test.ts
+   Import draft → publish gate → authorized seller visibility → curated collection
+   → snapshot lock → Agent1 handoff shape → attribution fail-closed / click-alone / payment-alone / duplicate
+
+5) YES pack (grants none)
+   docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_AND_PUBLISH_OPERATIONAL_YES_PACK.text
+   Items: Core product writer · sales-link/collection writer · attribution economic activation · Shopify OAuth · Woo vault
+
+======================================================================
+TESTS (targeted)
+======================================================================
+npx --yes tsx lib/commerce-integration-center/operational-journey.test.ts → SYNTHETIC_LABELED PASS
+npx --yes tsx lib/commerce-integration-center/attribution-publish.test.ts → ok
+npx --yes tsx lib/commerce-integration-center/registry.test.ts → ok
+npx --yes tsx lib/commerce-integration-center/phase-b.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/operational-isolation.contract.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/sp-writer-gate-matrix.contract.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/merchant-ledger-contracts.test.ts → ok
+npx --yes tsx lib/sales-partner-commercial-product/product-commission-register.test.ts → ok
+
+======================================================================
+BLOCKERS (honest)
+======================================================================
+1) PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED / Core product writer — YES Item 1
+2) MERCHANT_SALES_LINK_WRITES_ACTIVATED / collection Core RPCs — YES Item 2
+3) Attribution economicActivation — YES Item 3 (proposal only today)
+4) Shopify merchant app credentials + live OAuth — YES Item 4
+5) WooCommerce vault save/test/activate — YES Item 5
+6) Authenticated staging/production E2E + OWNER visual QA — blocked without session
+7) Established storefronts beyond Shopify/Woo remain pending adapters
+8) Agent 2 UI polish for seller shelf/collections handoff remains coordination
+
+No Stripe/payouts/refunds/email/live OAuth performed.
+No Production synthetic writes.
+No protected SQL applied.
+
+END OF OPERATIONAL RESULT.

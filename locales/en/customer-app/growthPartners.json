@@ -1061,7 +1061,9 @@
       "cicImportCta": "Import {count} selected products",
       "cicImportBlocked": "Import to Core opens when connection storage is authorized for your organization.",
       "cicPaymentsAdvancedHint": "Direct payment adapters are reserved for a future advanced scope. Use your store connection for order and payment evidence.",
-      "cicEvidenceMock": "Mock catalog — not a live store connection"
+      "cicEvidenceMock": "Mock catalog — not a live store connection",
+      "cicImportDraftOnlyHint": "Selected items import as drafts only. Set commission and publish when ready — never auto-published.",
+      "cicImportDraftResult": "Imported {count} products as drafts. Publish status: {publish}."
     },
     "recruitment": {
       "title": "Recruitment landing page",

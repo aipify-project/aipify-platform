@@ -128,6 +128,20 @@ export {
   type CicAuthorizePrep,
 } from "./authorize-prep";
 
+export {
+  OPERATIONAL_REGISTER_PERSISTENCE,
+  archiveOperationalProduct,
+  clearOperationalRegisterForTests,
+  getOperationalCollection,
+  listOperationalCollections,
+  listOperationalProducts,
+  listPublishedOperationalProducts,
+  upsertOperationalCollection,
+  upsertOperationalProduct,
+  type OperationalCollectionRow,
+  type OperationalProductRow,
+} from "./operational-register";
+
 export type {
   CicLaunchPriority,
   CicLaunchVisibility,

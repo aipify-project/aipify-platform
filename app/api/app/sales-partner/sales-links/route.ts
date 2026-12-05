@@ -11,14 +11,26 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
 import {
   MERCHANT_SALES_LINK_WRITES_ACTIVATED,
+  buildMerchantCicShareBundle,
   validateMerchantSalesLinkDraft,
 } from "@/lib/sales-partner-commercial-product/merchant-sales-links";
+import {
+  OPERATIONAL_REGISTER_PERSISTENCE,
+  listOperationalCollections,
+  listPublishedOperationalProducts,
+} from "@/lib/commerce-integration-center/operational-register";
+import {
+  buildCicCollectionShareLink,
+  buildCicGeneralStoreReferralLink,
+  buildCicProductShareLink,
+} from "@/lib/commerce-integration-center/seller-collections";
 
 /**
  * Merchant sales links — destination = merchant website/store.
  * Never returns CSP catalog or Aipify subscription SKU links.
+ * When Core writers are off, still expose CIC share path shapes + operational collections.
  */
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
@@ -44,14 +56,58 @@ export async function GET() {
       return NextResponse.json({ error: "commercial_license_required" }, { status: 403 });
     }
 
+    const programId = commercial.snapshot.program.programId;
+    const url = new URL(request.url);
+    const referralToken = url.searchParams.get("referralToken")?.trim() || "pending";
+    const sellerMembershipId = url.searchParams.get("sellerMembershipId")?.trim() || user.id;
+    const collections = listOperationalCollections(organizationId, programId);
+    const published = listPublishedOperationalProducts({ organizationId, programId });
+    const shareTemplates = {
+      general: buildCicGeneralStoreReferralLink({ sellerMembershipId, referralToken }),
+      products: published.slice(0, 20).map((p) =>
+        buildCicProductShareLink({
+          sellerMembershipId,
+          referralToken,
+          productId: p.id,
+        }),
+      ),
+      collections: collections.map((c) =>
+        buildCicCollectionShareLink({
+          sellerMembershipId,
+          referralToken,
+          collectionId: c.collectionId,
+        }),
+      ),
+      merchantBundleExample: buildMerchantCicShareBundle({
+        referralToken,
+        sellerMembershipId,
+        destinationUrl: "https://store.example/",
+        productId: published[0]?.id ?? null,
+        collectionId: collections[0]?.collectionId ?? null,
+        productPath: (() => {
+          const href = published[0]?.draft.salesPageUrl;
+          if (!href) return "";
+          try {
+            return new URL(href).pathname;
+          } catch {
+            return "";
+          }
+        })(),
+      }),
+    };
+
     if (!MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
       return NextResponse.json({
         ok: true,
-        program_id: commercial.snapshot.program.programId,
+        program_id: programId,
         links: [],
         empty_verified: true,
         writes_activated: false,
         notice: "sales_links_core_pending",
+        shareTemplates,
+        collections,
+        publishedProductCount: published.length,
+        persistence: OPERATIONAL_REGISTER_PERSISTENCE,
       });
     }
 
@@ -66,12 +122,17 @@ export async function GET() {
     }
 
     const payload = (data ?? {}) as { ok?: boolean; links?: unknown[]; program_id?: string };
+    const links = Array.isArray(payload.links) ? payload.links : [];
     return NextResponse.json({
       ok: payload.ok === true,
-      program_id: payload.program_id ?? commercial.snapshot.program.programId,
-      links: Array.isArray(payload.links) ? payload.links : [],
-      empty_verified: true,
+      program_id: payload.program_id ?? programId,
+      links,
+      empty_verified: links.length === 0,
       writes_activated: true,
+      shareTemplates,
+      collections,
+      publishedProductCount: published.length,
+      persistence: OPERATIONAL_REGISTER_PERSISTENCE,
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "sales_links_failed";

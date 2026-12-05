@@ -1042,7 +1042,9 @@
       "cicImportCta": "Importér {count} valgte produkter",
       "cicImportBlocked": "Import til Core åbner, når forbindelseslagring er autoriseret for din organisation.",
       "cicPaymentsAdvancedHint": "Direkte betalingsadaptere er reserveret til et fremtidigt avanceret område. Brug butiksforbindelsen til ordre- og betalingsbevis.",
-      "cicEvidenceMock": "Mock-katalog — ikke en live butiksforbindelse"
+      "cicEvidenceMock": "Mock-katalog — ikke en live butiksforbindelse",
+      "cicImportDraftOnlyHint": "Valgte produkter importeres kun som kladder. Angiv provision og publicér, når de er klar — aldrig automatisk publiceret.",
+      "cicImportDraftResult": "Importerede {count} produkter som kladder. Publiceringsstatus: {publish}."
     },
     "recruitment": {
       "title": "Rekrutteringsside",

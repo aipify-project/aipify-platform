@@ -100,13 +100,21 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Pr
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(validated.value),
       });
-      const data = (await res.json().catch(() => null)) as { persisted?: boolean } | null;
-      if (data?.persisted === true) {
+      const data = (await res.json().catch(() => null)) as {
+        persisted?: boolean;
+        operationalSaved?: boolean;
+        error?: string;
+        issues?: string[];
+      } | null;
+      if (data?.persisted === true || data?.operationalSaved === true) {
         setNotice(labels.productCommissionSaved);
         setEditing(false);
         setMappingOpen(false);
         setDraft(defaultProductCommissionDraft());
         await reload();
+      } else if (Array.isArray(data?.issues) && data!.issues!.length) {
+        setNotice(`${labels.productCommissionInvalid}: ${data!.issues!.join(", ")}`);
+        setMappingOpen(true);
       } else {
         setNotice(labels.productCommissionSaveBlocked);
       }

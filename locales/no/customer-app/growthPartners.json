@@ -1042,7 +1042,9 @@
       "cicImportCta": "Importer {count} valgte produkter",
       "cicImportBlocked": "Import til Core åpner når tilkoblingslagring er autorisert for organisasjonen din.",
       "cicPaymentsAdvancedHint": "Direkte betalingsadaptere er reservert for et fremtidig avansert område. Bruk butikk-tilkoblingen for ordre- og betalingsbevis.",
-      "cicEvidenceMock": "Mock-katalog — ikke en live butikk-tilkobling"
+      "cicEvidenceMock": "Mock-katalog — ikke en live butikk-tilkobling",
+      "cicImportDraftOnlyHint": "Valgte produkter importeres kun som utkast. Sett provisjon og publiser når de er klare — aldri automatisk publisert.",
+      "cicImportDraftResult": "Importerte {count} produkter som utkast. Publiseringsstatus: {publish}."
     },
     "recruitment": {
       "title": "Rekrutteringsside",

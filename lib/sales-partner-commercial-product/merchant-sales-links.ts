@@ -71,3 +71,61 @@ export function buildMerchantTrackingHref(input: {
   base.searchParams.set("aipify_sp", input.token);
   return base.toString();
 }
+
+/**
+ * Compose CIC seller share path shapes with merchant store destinations.
+ * Does not activate Core sales-link writers.
+ */
+export function buildMerchantCicShareBundle(input: {
+  referralToken: string;
+  sellerMembershipId: string;
+  destinationUrl: string;
+  productId?: string | null;
+  collectionId?: string | null;
+  productPath?: string;
+}): {
+  general: { path: string; trackingHref: string };
+  product: { path: string; trackingHref: string } | null;
+  collection: { path: string; trackingHref: string } | null;
+} {
+  const generalPath = `/r/${input.referralToken}`;
+  const productPath =
+    input.productId != null && input.productId !== ""
+      ? `/r/${input.referralToken}/p/${input.productId}`
+      : null;
+  const collectionPath =
+    input.collectionId != null && input.collectionId !== ""
+      ? `/r/${input.referralToken}/c/${input.collectionId}`
+      : null;
+
+  return {
+    general: {
+      path: generalPath,
+      trackingHref: buildMerchantTrackingHref({
+        destinationUrl: input.destinationUrl,
+        destinationPath: "",
+        token: input.referralToken,
+      }),
+    },
+    product: productPath
+      ? {
+          path: productPath,
+          trackingHref: buildMerchantTrackingHref({
+            destinationUrl: input.destinationUrl,
+            destinationPath: input.productPath ?? "",
+            token: input.referralToken,
+          }),
+        }
+      : null,
+    collection: collectionPath
+      ? {
+          path: collectionPath,
+          trackingHref: buildMerchantTrackingHref({
+            destinationUrl: input.destinationUrl,
+            destinationPath: "",
+            token: input.referralToken,
+          }),
+        }
+      : null,
+  };
+}
