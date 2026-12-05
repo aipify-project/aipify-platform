@@ -1,0 +1,54 @@
+# RESULT — Finance Center Phase B (Core metrics) + Phase C (thin consumers)
+Date: 2026-12-05
+Agent: 1
+Prior accepted: #842 LIVE · #846 LIVE · localization + deployment verification
+
+## Status flags
+
+| Flag | Value |
+|------|-------|
+| CODE_LIVE | PENDING ordinary merge of this PR |
+| STAGING_SQL_APPLY | NO — sealed YES pack awaiting owner token |
+| OPERATIONAL | PARTIAL — UI wires contracts; Core RPCs await Staging YES |
+| OWNER_QA | PARTIAL |
+| OVERALL_COMPLETE | false |
+| SQL_APPLY | NO |
+| STRIPE_WRITES | NO |
+| FINANCIAL_MUTATIONS | NO |
+| FABRICATED_METRICS | NO |
+
+## Sealed Staging YES PACK
+docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_YES_PACK_V1.text
+Token: YES_STAGING_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+Env: Staging auedugihkduoaikfusqe
+
+| File | SHA256 |
+|------|--------|
+| 20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql | 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52 |
+| staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c |
+| staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
+
+## Phase B — Core contracts prepared
+- get_platform_finance_mrr_by_currency() + ARR = 12×MRR per currency
+- get_platform_finance_metric_series() for gross_collected_cash buckets
+- MRR/ARR history unavailable without snapshots (no reconstruction)
+- Verified recurring eligibility excludes lifetime / one-time / free / platform-own / SPA activations
+- Version: finance_metrics_v1_20261205
+- Preserve NOK 499 + EUR 299 documented in verify SQL
+
+## Phase C — thin consumers
+- Shared contract: lib/platform-portal/finance-metrics-contract.ts (Agent 2 reuse)
+- API: /api/platform/billing/finance-metrics
+- Overview: MRR/ARR from contract; cash monthly chart; localized explanations
+- Missing RPC → Unavailable (not fabricated zeros)
+
+## Tests this round
+- npx tsx lib/platform-portal/finance-metrics-contract.test.ts (only new)
+
+## Remaining YES
+1. Owner Staging SQL YES (token above)
+2. Staging E2E postflight
+3. Separate Production SQL YES later
+4. Owner visual QA on Overview charts after Staging apply + code LIVE
+
+END.

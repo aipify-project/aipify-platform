@@ -2,7 +2,22 @@
  * Platform finance read honesty — never invent Stripe fees, VAT, FX, or MRR.
  * Gross collected from confirmed evt_ sales may be available; net / fee / VAT / MRR
  * stay unavailable until an authoritative sourced feed exists.
+ *
+ * Shared MRR/ARR/series contract for Finance Center + Platform Dashboard:
+ * `lib/platform-portal/finance-metrics-contract.ts` (definition finance_metrics_v1_20261205).
  */
+
+import {
+  PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE,
+  PLATFORM_FINANCE_MRR_DEFINITION,
+} from "./finance-metrics-contract";
+
+export {
+  PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE,
+  PLATFORM_FINANCE_FX_NOTE,
+  PLATFORM_FINANCE_METRICS_DEFINITION_VERSION,
+  PLATFORM_FINANCE_MRR_DEFINITION,
+} from "./finance-metrics-contract";
 
 export type FinanceMetric<T> =
   | { state: "value"; value: T }
@@ -24,11 +39,11 @@ export type CommerceFinanceReadModel = {
   cashVsAccountingNote: string;
 };
 
-export const COMMERCE_MRR_DEFINITION =
-  "MRR is normalized recurring subscription value; annual divided by 12; excludes one-time charges, manual free grants, and external merchant turnover.";
+/** Prefer PLATFORM_FINANCE_MRR_DEFINITION — alias for existing call sites. */
+export const COMMERCE_MRR_DEFINITION = PLATFORM_FINANCE_MRR_DEFINITION;
 
-export const COMMERCE_CASH_VS_ACCOUNTING_NOTE =
-  "Gross collected is cash collections from confirmed Stripe payments. It is not accounting revenue. Do not mix the two.";
+/** Prefer PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE — alias for existing call sites. */
+export const COMMERCE_CASH_VS_ACCOUNTING_NOTE = PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE;
 
 export function buildCommerceFinanceReadModel(input?: {
   grossCollectedByCurrency?: Record<string, number> | null;

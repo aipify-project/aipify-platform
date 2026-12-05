@@ -1236,8 +1236,13 @@
       "secondaryHeading": "Conteos de clientes (secundario)",
       "unknownNote": "MRR, ARR, ingresos y clientes de pago permanecen No disponible hasta que Core confirme un alcance de moneda. Los pagos únicos nunca son MRR. Abra Ventas para eventos pagados verificados.",
       "productBreakdown": "Cobros confirmados por producto",
-      "grossCollectedHint": "El KPI de ingresos muestra el bruto cobrado confirmado desde Ventas (caja). MRR y ARR permanecen No disponible hasta que exista un feed de suscripción recurrente. Los pagos únicos nunca son MRR. No se mezclan monedas.",
-      "openSales": "Abrir registro de ventas"
+      "grossCollectedHint": "El KPI de ingresos muestra el cobro bruto confirmado de Ventas (efectivo). MRR y ARR provienen del feed SaaS recurrente verificado cuando Core está aplicado — nunca de pagos únicos. Las monedas no se mezclan.",
+      "openSales": "Abrir registro de ventas",
+      "cashSeriesTitle": "Cobrado bruto (efectivo) por mes",
+      "cashSeriesHint": "Solo cobros en efectivo confirmados. No es ingreso contable ni MRR. Las monedas se mantienen separadas.",
+      "cashSeriesPeriod": "Periodo",
+      "mrrChartUnavailableHint": "Los gráficos de tendencia de MRR permanecen no disponibles hasta que Core guarde instantáneas históricas de MRR. El MRR actual no se rellena hacia atrás en el historial.",
+      "mrrDefinitionHint": "MRR es el valor SaaS recurrente normalizado (anual ÷ 12). Se excluyen lifetime, únicos, gratuitos, de plataforma y activaciones Sales Partner. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {

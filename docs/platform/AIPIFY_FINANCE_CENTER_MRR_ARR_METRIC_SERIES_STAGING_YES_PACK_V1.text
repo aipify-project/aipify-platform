@@ -1,0 +1,89 @@
+# SEALED STAGING YES PACK — Platform Finance MRR / ARR / metric series V1
+Date: 2026-12-05
+Agent: 1 (Finance Center Phase B + C)
+Status: PREPARED_ONLY — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Shared with: Agent 2 Platform Dashboard (one economy engine — `finance-metrics-contract.ts`)
+
+================================================================================
+OWNER TOKEN (exact — copy to authorize Staging apply only)
+================================================================================
+YES_STAGING_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+
+Environment binding (Staging only for this token):
+  Supabase Staging project ref: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw requires a SEPARATE YES after Staging E2E PASS.
+
+SQL_APPLY=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO · PRODUCTION_FIXTURES=NO · FABRICATED_METRICS=NO
+
+================================================================================
+IMMUTABLE ARTIFACTS (committed + pushed — fill commit SHA after push)
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql | 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52 |
+| 2 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c |
+| 3 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
+
+GitHub commit SHA (immutable pack commit): __COMMIT_SHA__
+Direct links (replace COMMIT):
+  https://github.com/aipify-project/aipify-platform/blob/__COMMIT_SHA__/docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/__COMMIT_SHA__/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/__COMMIT_SHA__/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/__COMMIT_SHA__/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_YES_PACK_V1.text
+
+Definition version: finance_metrics_v1_20261205
+
+================================================================================
+WHAT APPLY CREATES (additive read-only)
+================================================================================
+- get_platform_finance_mrr_by_currency()
+- get_platform_finance_metric_series(p_metric, p_from, p_to, p_grain)
+- Helpers: definition version, monthly normalization, eligible recurring subscription set
+- ARR derived in MRR RPC as 12 × MRR per currency (no FX mix)
+- gross_collected_cash historical buckets from payment_events (evt_, economic-deduped)
+- MRR/ARR historical series → unavailable (historical_mrr_snapshots_not_persisted) — never reconstruct from current rows
+
+Exclusions from MRR/ARR:
+  lifetime · one-time · free (price≤0) · platform-own (companies.is_platform) · SPA paid license activations near subscription create · unknown billing cycles
+
+================================================================================
+ROLLBACK
+================================================================================
+Apply rollback file (2) only — DROP FUNCTION for the five new functions. No row deletes.
+
+================================================================================
+PREFLIGHT (Staging)
+================================================================================
+1. Confirm token + Staging ref auedugihkduoaikfusqe
+2. Confirm SHA256 of the three SQL files match this pack
+3. Confirm no Stripe / economic mutation intent
+4. Optional: inventory SPA/499/EUR299 counts via verify SQL (Staging may be 0)
+
+================================================================================
+POSTFLIGHT + E2E (Staging)
+================================================================================
+1. Run verify_readonly SQL — mrr_rpc_present=true, series_rpc_present=true
+2. get_platform_finance_mrr_by_currency → mrr_state=value; empty maps OK (verified zero)
+3. get_platform_finance_metric_series('mrr',…) → state=unavailable reason=historical_mrr_snapshots_not_persisted
+4. get_platform_finance_metric_series('gross_collected_cash',…) → state=value; per-currency rows only
+5. Platform UI (after code LIVE): /platform/billing Overview shows MRR/ARR from RPC; cash chart from series; no invented FX totals
+6. Preserve on Production (separate later YES): evt_1UhA4zJY% 499 NOK + SPA starter + AIP-INV-000001 EUR 299
+
+================================================================================
+PHASE C CODE (ordinary merge — does not apply SQL)
+================================================================================
+- lib/platform-portal/finance-metrics-contract.ts — shared Agent 1/2 contract
+- app/api/platform/billing/finance-metrics/route.ts — thin RPC client (Unavailable if RPC missing)
+- BillingCommerceOverviewPanel + FinanceCashSeriesChart — thin consumers
+- Locales en/no/sv/da/pl/uk/es for metric explanations
+
+Until Staging SQL YES+apply: UI remains Unavailable for MRR/ARR (coreContractMissing) and cash series Unavailable / empty-honest.
+
+================================================================================
+RESULT DOC
+================================================================================
+docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_PHASE_BC_AGENT1_RESULT_20261205.text
+
+END.

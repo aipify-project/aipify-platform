@@ -2286,8 +2286,13 @@
       "secondaryHeading": "Customer counts (secondary)",
       "unknownNote": "MRR, ARR, revenue totals, and paying-customer counts stay Unavailable until Core confirms a single-currency commercial scope. One-time payments are never treated as MRR. Open Sales for verified paid events.",
       "productBreakdown": "Confirmed collections by product",
-      "grossCollectedHint": "Revenue KPI shows confirmed gross collected from Sales (cash). MRR and ARR stay Unavailable until a recurring subscription feed is wired. One-time payments are never MRR. Currencies are never mixed.",
-      "openSales": "Open Sales register"
+      "grossCollectedHint": "Revenue KPI shows confirmed gross collected from Sales (cash). MRR and ARR come from the verified recurring SaaS feed when Core is applied — never from one-time payments. Currencies are never mixed.",
+      "openSales": "Open Sales register",
+      "cashSeriesTitle": "Gross collected (cash) by month",
+      "cashSeriesHint": "Confirmed cash collections only. Not accounting revenue and not MRR. Currencies stay separate.",
+      "cashSeriesPeriod": "Period",
+      "mrrChartUnavailableHint": "MRR trend charts stay Unavailable until Core persists historical MRR snapshots. Current MRR is not backfilled into history.",
+      "mrrDefinitionHint": "MRR is normalized recurring SaaS value (annual ÷ 12). Lifetime, one-time, free, platform-own, and Sales Partner paid activations are excluded. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {
