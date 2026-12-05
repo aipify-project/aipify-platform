@@ -1,0 +1,74 @@
+# SEALED YES PACK — Production company-address ensure registration profile
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Prerequisite: Staging YES applied + verified on auedugihkduoaikfusqe
+  Token used: YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+  Immutable commit: 538a276c0fe56ba5e6437e1fad425357b047b8e8
+  Main land: 0e2ee32be6a19eba781a3fe98c0bd788f492070b (#879)
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_PRODUCTION_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+
+Environment binding for apply (when authorized):
+  Production Supabase project ref: qbcqoixhrvhnuwphefvw ONLY
+  Staging auedugihkduoaikfusqe: already applied under Staging token (do not re-apply Staging)
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until token)
+AUTOMATIC_ROLLBACK=NO · PRODUCTION_FIXTURES=NO · HISTORICAL_INVOICE_MUTATION=NO
+NO_CUSTOMER_SPECIFIC_SQL · NO_COMPETING_REGISTRY
+
+================================================================================
+IMMUTABLE ARTIFACTS (same sealed bytes as Staging)
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1.sql | de4a2c73a08b1873e760c373f7cd43619d5c8379ab687ef41247b2efa7b4c5fe |
+| 2 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql | b6be760ed0fcf0c8b53bc84a0d0a1ac924649def76f7d48eda604bfee5181f0d |
+| 3 | docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql | 1e7fc87dc64667e3dee59f74442bff0a429aed21bd2b74e610adc977912b5f98 |
+
+Immutable SQL artifact commit: 538a276c0fe56ba5e6437e1fad425357b047b8e8
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/sql-candidates/20261205194500_staging_platform_company_address_ensure_registration_profile_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/538a276c0fe56ba5e6437e1fad425357b047b8e8/docs/platform/AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER-Agent1_YES_PACK_STAGING_ENSURE_REGISTRATION_V1.text
+
+================================================================================
+STAGING APPLY EVIDENCE (prerequisite)
+================================================================================
+- SHA256 preflight: all three files matched sealed expectations vs commit 538a276c0
+- Applied once to auedugihkduoaikfusqe (forward only; rollback NOT executed)
+- Verify markers: has_ensure_marker=true · has_ensure_insert=true · no customer-name hardcoding
+- Grants: authenticated + service_role EXECUTE; anon/public EXECUTE=false
+- UNIQUE(customer_id) on organization_registration_profiles present (blocks duplicate rows)
+- Admin gate is_platform_admin() present in function body
+- Verify query referencing public.invoices skipped on Staging (table absent — known drift; Production has invoices)
+
+================================================================================
+EXPECTED EFFECTS (Production apply — when YES)
+================================================================================
+- CREATE OR REPLACE update_platform_portal_customer_company_address (global Core)
+- Missing registration + authorized company update → ensure INSERT then continue
+- Existing registration/company fields preserved (null args = no overwrite)
+- Same-as-company invoice uses effective company address
+- registration_created flag in response/audit when ensure insert runs
+- No Stripe / invoice amount / subscription / SPA mutations
+- Rollback restores v2 hard-fail; does NOT delete ensured registration rows
+
+================================================================================
+PRODUCTION VERIFY (after YES apply)
+================================================================================
+Run verify_readonly.sql on qbcqoixhrvhnuwphefvw (includes invoices probe for AIP-INV-000001 unchanged).
+Then Platform Admin authenticated save: missing-reg customer → company + same-as-company → reload proves persistence; repeat save → still one registration row.
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+MRR/ARR snapshot · Staging re-apply · automatic rollback · Stripe · financial writes
+New customer registry · UnoNight-specific SQL · onboarding RPC rewrite in this pack

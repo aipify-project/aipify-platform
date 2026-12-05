@@ -1,0 +1,54 @@
+# RESULT — Staging ensure registration profile APPLY
+Date: 2026-12-05
+Token: YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+Environment: auedugihkduoaikfusqe
+Immutable commit: 538a276c0fe56ba5e6437e1fad425357b047b8e8
+SQL_APPLY: ONCE (forward only) · ROLLBACK: NOT EXECUTED · PRODUCTION: NOT TOUCHED
+
+================================================================================
+SHA256 PREFLIGHT
+================================================================================
+forward  de4a2c73a08b1873e760c373f7cd43619d5c8379ab687ef41247b2efa7b4c5fe PASS
+rollback b6be760ed0fcf0c8b53bc84a0d0a1ac924649def76f7d48eda604bfee5181f0d PASS
+verify   1e7fc87dc64667e3dee59f74442bff0a429aed21bd2b74e610adc977912b5f98 PASS
+(local = sealed pack = git show 538a276c0)
+
+================================================================================
+APPLY + VERIFY
+================================================================================
+Forward applied once via Management API to Staging only.
+NOTIFY pgrst reload: ok
+has_ensure_marker=true · has_ensure_insert=true · has_customer_name=false
+anon_execute=false · authenticated_execute=true · public_execute=false
+UNIQUE index organization_registration_profiles_customer_id_key present
+is_platform_admin() gate present
+invoices verify query #4: SKIPPED (Staging public.invoices absent — known drift)
+
+CORE_FUNCTIONAL_PASS: YES (RPC body, grants, uniqueness, deny anon)
+AUTHENTICATED_UI_E2E_SAVE_RELOAD: OWNER (Platform Admin browser) — RPC ready on Staging
+
+================================================================================
+ONBOARDING RECURRENCE RISK (read-only review; no new SQL)
+================================================================================
+Creates registration profile today:
+  - complete_growth_partner_public_signup (Staging present)
+  - update_platform_portal_customer_company_address ensure path (now Staging LIVE)
+  - Repo migrations: organization registration onboarding redesign; growth partner signup family
+
+Does NOT create registration on Platform customer create:
+  - create_platform_portal_customer* migrations contain no organization_registration_profiles insert
+  - Remaining risk: Platform-created customers can still lack a registration row until first
+    authorized company-address save (now self-heals via ensure) or until a future
+    onboarding create-path enhancement (out of this YES; no competing registry)
+
+No UnoNight-specific code. Single SSoT: organization_registration_profiles + payment_profiles.
+
+================================================================================
+NEXT
+================================================================================
+Production YES pack sealed (SQL_APPLY=NO):
+  docs/platform/AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER-Agent1_YES_PACK_PRODUCTION_ENSURE_REGISTRATION_V1.text
+  Token: YES_PRODUCTION_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+
+MRR/ARR snapshot remains queued.
+STOP.
