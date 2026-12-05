@@ -36,8 +36,8 @@ bce0aa1431ff1802e0f048848f79a97e1b80db0b4dec93703dd2dc0458cbd857  docs/platform/
 - Verify: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql
 - Staging YES PACK: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_YES_PACK.text
 - Staging APPLY RESULT: https://github.com/aipify-project/aipify-platform/blob/dd1042b2b5543e40e5243c3e53e7507eb8f3f728/docs/platform/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_APPLY_RESULT.text
-- Production YES PACK: https://github.com/aipify-project/aipify-platform/blob/ff90cb6af79b2fac86d6840a307f37f22642d459/docs/platform/AIPIFY_PRODUCTION_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_YES_PACK.text
-- Pack seal commit: ff90cb6af79b2fac86d6840a307f37f22642d459
+- Production YES PACK: https://github.com/aipify-project/aipify-platform/blob/agent/platform-health-operations-center-production-yes-pack/docs/platform/AIPIFY_PRODUCTION_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_YES_PACK.text
+- Pack seal branch tip: recorded in accompanying Staging APPLY RESULT / git push of agent/platform-health-operations-center-production-yes-pack (SQL remains immutable at 34b242cc9)
 
 ## Expected changes (Production)
 - CREATE TABLE IF NOT EXISTS for incidents/notes/alerts/deployments/audit
