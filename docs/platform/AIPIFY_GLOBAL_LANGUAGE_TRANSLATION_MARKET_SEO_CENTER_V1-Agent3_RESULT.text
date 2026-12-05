@@ -6,10 +6,13 @@ Repo: aipify-project/aipify-platform
 ======================================================================
 STATUS SUMMARY
 ======================================================================
-CODE_LIVE: PENDING_PR — commit 86466385d (ordinary code + prepared SQL candidates; SQL_APPLY=NO)
-OPERATIONAL: SAFE_PHASES_EXTENDED — UI + provider/GSC/SEO/email contracts + Y1 executable Staging YES pack ready
+CODE_LIVE: PENDING_MERGE — PR #853 @ b6b114f22 (ordinary code + SQL candidates; SQL_APPLY=NO)
+  Vercel Preview for tip: FAIL (dpl_2gkyE4hZ… / dpl_BnpjLhZux…) — no VERCEL_TOKEN here for inspect logs; no Language Center-specific tsc errors found
+OPERATIONAL: SAFE_PHASES_EXTENDED — UI + provider/GSC/SEO/email contracts + Y1 executable Staging YES pack ready (apply blocked until YES)
 OWNER_QA: NOT_RUN
 OVERALL_COMPLETE: false
+
+PR: https://github.com/aipify-project/aipify-platform/pull/853
 
 Gates respected:
 SQL_APPLY=NO · PAID_API_CALLS=NO · GSC_WRITES=NO · CANONICAL_MIGRATION=NO · EMAIL_SEND=NO
