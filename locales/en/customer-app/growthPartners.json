@@ -933,6 +933,8 @@
       "tabTracking": "Tracking and store",
       "tabSettlement": "Settlement settings",
       "programBody": "Program capacity and license details stay under your organization subscription. Use the recruitment page to invite sellers.",
+      "programConsolidateHint": "This tab is explanatory only. Configure recruitment content and commission rules in their dedicated settings sections — routes stay until dependency verification completes.",
+      "settlementConsolidateHint": "Settlement configuration lives under Sales → Settlements. This tab only points there until consolidation is approved.",
       "trackingBody": "Connect your online store to register qualifying sales and commissions for seller links.",
       "trackingOperational": "Connected",
       "trackingPrepared": "Prepared — not live",

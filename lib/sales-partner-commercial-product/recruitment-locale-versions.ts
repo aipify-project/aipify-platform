@@ -4,7 +4,11 @@
  * are keyed by Locale. Persistence / publish remains Agent 4 Core contract.
  */
 
-import { LOCALES, type Locale } from "@/lib/i18n/config";
+import {
+  CUSTOMER_ACTIVE_LOCALE_ORDER,
+  type CustomerActiveLocale,
+} from "@/lib/i18n/customer-active-locale-registry";
+import type { Locale } from "@/lib/i18n/config";
 
 export type RecruitmentLocaleContent = {
   programDisplayName: string;
@@ -19,7 +23,9 @@ export type RecruitmentLocaleContent = {
 
 export type RecruitmentLocaleVersionMap = Partial<Record<Locale, RecruitmentLocaleContent>>;
 
-export const RECRUITMENT_EDITABLE_LOCALES: readonly Locale[] = LOCALES;
+/** Editable recruitment content locales — dynamic customer-active registry only. */
+export const RECRUITMENT_EDITABLE_LOCALES: readonly CustomerActiveLocale[] =
+  CUSTOMER_ACTIVE_LOCALE_ORDER;
 
 /** Kompis translate remains fail-closed until shared Core runtime is authorized. */
 export const RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED = false;

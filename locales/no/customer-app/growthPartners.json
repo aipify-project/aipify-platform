@@ -912,6 +912,8 @@
       "tabCommunication": "Salgs-e-poster",
       "tabProgram": "Program",
       "programBody": "Programkapasitet og lisensdetaljer ligger under organisasjonsabonnementet. Bruk rekrutteringssiden for å invitere selgere.",
+      "programConsolidateHint": "Denne fanen er kun forklaring. Konfigurer rekrutteringsinnhold og provisjonsregler i egne innstillingsseksjoner — rutene beholdes til avhengighetsverifisering er fullført.",
+            "settlementConsolidateHint": "Oppgjørskonfigurasjon ligger under Salg → Oppgjør. Denne fanen peker dit til konsolidering er godkjent.",
       "tabTracking": "Sporing og butikk",
       "tabSettlement": "Oppgjørsinnstillinger",
       "trackingBody": "Koble til nettbutikken din for å registrere kvalifiserende salg og provisjoner for selgerlenker.",

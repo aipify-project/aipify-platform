@@ -408,6 +408,8 @@
       "tabCommunication": "E-maile sprzedażowe",
       "tabProgram": "Program",
       "programBody": "Pojemność programu i szczegóły licencji są w subskrypcji organizacji. Użyj strony rekrutacji, aby zapraszać sprzedawców.",
+      "programConsolidateHint": "Ta karta jest tylko wyjaśniająca. Skonfiguruj treść rekrutacji i reguły prowizji w dedykowanych sekcjach ustawień — trasy pozostają do weryfikacji zależności.",
+            "settlementConsolidateHint": "Konfiguracja rozliczeń jest w Sprzedaż → Rozliczenia. Ta karta tylko tam wskazuje, dopóki konsolidacja nie zostanie zatwierdzona.",
       "tabTracking": "Śledzenie i sklep",
       "tabSettlement": "Ustawienia rozliczeń",
       "trackingBody": "Połącz sklep internetowy, aby rejestrować kwalifikujące sprzedaże i prowizje dla linków sprzedawców.",

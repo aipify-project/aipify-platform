@@ -122,31 +122,45 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         <SalesPartnerCommissionRulesPanel labels={labels} locale={locale} />
       ) : null}
       {tab === "program" ? (
-        <section className={`${AppLayoutClasses.card} space-y-2`}>
+        <section className={`${AppLayoutClasses.card} space-y-3`}>
           <h2 className="font-semibold">{labels.settingsTabProgram}</h2>
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">
             {labels.settingsProgramBody}
           </p>
-          <Link
-            href="/app/sales-partner/settings?tab=recruitment"
-            className="inline-flex text-sm font-medium text-[color:var(--aipify-companion-purple)] underline"
-          >
-            {labels.settingsTabRecruitment}
-          </Link>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.settingsProgramConsolidateHint}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/app/sales-partner/settings?tab=recruitment"
+              className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-4 text-sm font-medium"
+            >
+              {labels.settingsTabRecruitment}
+            </Link>
+            <Link
+              href="/app/sales-partner/settings?tab=commission"
+              className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium"
+            >
+              {labels.salesHubTabRules}
+            </Link>
+          </div>
         </section>
       ) : null}
       {tab === "tracking" ? (
         <CommerceIntegrationCenterPanel labels={labels} />
       ) : null}
       {tab === "settlement" ? (
-        <section className={`${AppLayoutClasses.card} space-y-2`}>
+        <section className={`${AppLayoutClasses.card} space-y-3`}>
           <h2 className="font-semibold">{labels.settingsTabSettlement}</h2>
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">
             {labels.settingsSettlementBody}
           </p>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.settingsSettlementConsolidateHint}
+          </p>
           <Link
             href="/app/sales-partner/sales?tab=settlements"
-            className="inline-flex text-sm font-medium text-[color:var(--aipify-companion-purple)] underline"
+            className="inline-flex min-h-10 items-center rounded-[10px] border-2 border-[#16954B] bg-white px-4 text-sm font-medium"
           >
             {labels.salesHubTabSettlements}
           </Link>

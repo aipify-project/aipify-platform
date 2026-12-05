@@ -912,6 +912,8 @@
       "tabCommunication": "Salgs-e-mails",
       "tabProgram": "Program",
       "programBody": "Programkapacitet og licensdetaljer ligger under organisationsabonnementet. Brug rekrutteringssiden til at invitere sælgere.",
+      "programConsolidateHint": "Denne fane er kun forklarende. Konfigurer rekrutteringsindhold og provisionsregler i deres egne indstillingssektioner — ruter bevares, indtil afhængighedsverifikation er fuldført.",
+            "settlementConsolidateHint": "Afregningskonfiguration ligger under Salg → Afregninger. Denne fane peger dertil, indtil konsolidering er godkendt.",
       "tabTracking": "Sporing og butik",
       "tabSettlement": "Afregningsindstillinger",
       "trackingBody": "Tilslut din webshop for at registrere kvalificerende salg og provision for sælgerlinks.",

@@ -17,6 +17,8 @@ import {
 } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
 
 type Props = {
+  /** Selected recruitment content locale — independent of APP UI locale. */
+  contentLocale?: string;
   labels: RecruitmentLandingViewLabels & {
     unavailable: string;
     backToEditor: string;
@@ -51,7 +53,7 @@ function tryReadStorage(): RecruitmentLandingViewModel | null {
  * Full-page authenticated draft preview.
  * Reads localStorage (shared across tabs) + opener postMessage — not sessionStorage alone.
  */
-export function SalesPartnerRecruitmentPreviewClient({ labels }: Props) {
+export function SalesPartnerRecruitmentPreviewClient({ labels, contentLocale }: Props) {
   const [model, setModel] = useState<RecruitmentLandingViewModel | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -123,7 +125,10 @@ export function SalesPartnerRecruitmentPreviewClient({ labels }: Props) {
   }
 
   return (
-    <main className={`${AppLayoutClasses.pageWidth} space-y-6 py-8`}>
+    <main
+      lang={contentLocale || undefined}
+      className={`${AppLayoutClasses.pageWidth} space-y-6 py-8`}
+    >
       <SalesPartnerRecruitmentLandingView model={model} preview labels={labels} />
       <div className="flex flex-wrap gap-3">
         <Link

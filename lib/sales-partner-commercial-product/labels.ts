@@ -342,6 +342,8 @@ export type SalesPartnerCommercialLabels = {
   settingsTabTracking: string;
   settingsTabSettlement: string;
   settingsProgramBody: string;
+  settingsProgramConsolidateHint: string;
+  settingsSettlementConsolidateHint: string;
   settingsTrackingBody: string;
   settingsTrackingOperational: string;
   settingsTrackingPrepared: string;
@@ -1111,6 +1113,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     settingsTabTracking: t(`${NS}.settings.tabTracking`),
     settingsTabSettlement: t(`${NS}.settings.tabSettlement`),
     settingsProgramBody: t(`${NS}.settings.programBody`),
+    settingsProgramConsolidateHint: t(`${NS}.settings.programConsolidateHint`),
+    settingsSettlementConsolidateHint: t(`${NS}.settings.settlementConsolidateHint`),
     settingsTrackingBody: t(`${NS}.settings.trackingBody`),
     settingsTrackingOperational: t(`${NS}.settings.trackingOperational`),
     settingsTrackingPrepared: t(`${NS}.settings.trackingPrepared`),

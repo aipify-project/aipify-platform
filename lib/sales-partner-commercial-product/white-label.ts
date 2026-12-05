@@ -112,7 +112,7 @@ export function contrastRatioApprox(hexA: string, hexB: string): number {
 }
 
 export function defaultSalesPartnerWhiteLabel(
-  companyName = "Your company",
+  companyName = "",
   programName = "Sales Partner",
 ): SalesPartnerWhiteLabelBranding {
   return {

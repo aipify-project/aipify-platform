@@ -380,6 +380,8 @@
       "tabCommunication": "Correos de ventas",
       "tabProgram": "Programa",
       "programBody": "La capacidad del programa y los detalles de la licencia están en la suscripción de la organización. Usa la página de captación para invitar vendedores.",
+      "programConsolidateHint": "Esta pestaña es solo explicativa. Configure el contenido de captación y las reglas de comisión en sus secciones dedicadas — las rutas se mantienen hasta verificar dependencias.",
+            "settlementConsolidateHint": "La configuración de liquidación está en Ventas → Liquidaciones. Esta pestaña solo apunta allí hasta aprobar la consolidación.",
       "tabTracking": "Seguimiento y tienda",
       "tabSettlement": "Ajustes de liquidación",
       "trackingBody": "Conecte su tienda en línea para registrar ventas cualificadas y comisiones de los enlaces de vendedores.",

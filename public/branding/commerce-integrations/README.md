@@ -28,3 +28,7 @@ Registry: `lib/commerce-integration-center/registry.ts` (15 providers).
 1. **Shopify** — official kit gated on written authorization (`shopify.com/brand-assets`). Cannot ship official SVG/PNG without that clearance.
 2. **WooCommerce** — Automattic guidelines: logos not permitted without trademark license (`woocommerce.com/trademark-guidelines`). Cannot ship official logo without license.
 3. **WordPress** — closed for standard logotype (official PNG installed locally).
+4. **BigCommerce** — no authorized brand kit installed. Registry uses CATEGORY_ICON until owner supplies official brand-kit files or documented trademark clearance.
+5. **Adobe Commerce (Magento)** — no authorized Adobe / Magento brand kit installed. CATEGORY_ICON until official assets + clearance.
+6. **Wix** — no authorized Wix brand kit installed. CATEGORY_ICON until official assets + clearance.
+7. **Squarespace** — no authorized Squarespace brand kit installed. CATEGORY_ICON until official assets + clearance.

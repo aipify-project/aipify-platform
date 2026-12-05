@@ -912,6 +912,8 @@
       "tabCommunication": "Försäljningsmejl",
       "tabProgram": "Program",
       "programBody": "Programkapacitet och licensdetaljer finns under organisationens prenumeration. Använd rekryteringssidan för att bjuda in säljare.",
+      "programConsolidateHint": "Den här fliken är endast förklarande. Konfigurera rekryteringsinnehåll och provisionsregler i deras egna inställningssektioner — routerna behålls tills beroendeverifiering är klar.",
+            "settlementConsolidateHint": "Avräkningskonfiguration finns under Försäljning → Avräkningar. Den här fliken pekar dit tills konsolidering godkänns.",
       "tabTracking": "Spårning och butik",
       "tabSettlement": "Avräkningsinställningar",
       "trackingBody": "Anslut din webbutik för att registrera kvalificerande försäljning och provision för säljarlänkar.",
