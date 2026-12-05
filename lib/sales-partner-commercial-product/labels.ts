@@ -352,6 +352,64 @@ export type SalesPartnerCommercialLabels = {
   settingsTrackingGuideCta: string;
   settingsTrackingConnectUnavailable: string;
   settingsTrackingCommissionNote: string;
+  /** Commerce Integration Center (Settings → Tracking). */
+  cicTitle: string;
+  cicIntro: string;
+  cicHelpLabel: string;
+  cicHelpHint: string;
+  cicCategoryNavLabel: string;
+  cicCategoryAll: string;
+  cicCategoryStores: string;
+  cicCategoryPayments: string;
+  cicCategoryWebsites: string;
+  cicCategoryDeveloper: string;
+  cicSearchLabel: string;
+  cicSearchPlaceholder: string;
+  cicEmptyTitle: string;
+  cicEmptyBody: string;
+  cicCtaConnect: string;
+  cicCtaSetup: string;
+  cicConnectUnavailable: string;
+  cicCommissionNote: string;
+  cicStatusAvailable: string;
+  cicStatusNotConnected: string;
+  cicStatusPendingApproval: string;
+  cicStatusTesting: string;
+  cicStatusConnected: string;
+  cicStatusSyncing: string;
+  cicStatusNeedsAttention: string;
+  cicStatusDisconnected: string;
+  cicStatusUnavailable: string;
+  cicProviderShopifyTitle: string;
+  cicProviderShopifyBody: string;
+  cicProviderWooTitle: string;
+  cicProviderWooBody: string;
+  cicProviderBigcommerceTitle: string;
+  cicProviderBigcommerceBody: string;
+  cicProviderMagentoTitle: string;
+  cicProviderMagentoBody: string;
+  cicProviderWixTitle: string;
+  cicProviderWixBody: string;
+  cicProviderSquarespaceTitle: string;
+  cicProviderSquarespaceBody: string;
+  cicProviderStripeTitle: string;
+  cicProviderStripeBody: string;
+  cicProviderPaypalTitle: string;
+  cicProviderPaypalBody: string;
+  cicProviderVippsTitle: string;
+  cicProviderVippsBody: string;
+  cicProviderKlarnaTitle: string;
+  cicProviderKlarnaBody: string;
+  cicProviderSquareTitle: string;
+  cicProviderSquareBody: string;
+  cicProviderMollieTitle: string;
+  cicProviderMollieBody: string;
+  cicProviderWordpressTitle: string;
+  cicProviderWordpressBody: string;
+  cicProviderApiTitle: string;
+  cicProviderApiBody: string;
+  cicProviderUniversalTitle: string;
+  cicProviderUniversalBody: string;
   settingsSettlementBody: string;
   messagesNewCta: string;
   messagesComposeTitle: string;
@@ -985,6 +1043,63 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     settingsTrackingGuideCta: t(`${NS}.settings.trackingGuideCta`),
     settingsTrackingConnectUnavailable: t(`${NS}.settings.trackingConnectUnavailable`),
     settingsTrackingCommissionNote: t(`${NS}.settings.trackingCommissionNote`),
+    cicTitle: t(`${NS}.settings.cicTitle`),
+    cicIntro: t(`${NS}.settings.cicIntro`),
+    cicHelpLabel: t(`${NS}.settings.cicHelpLabel`),
+    cicHelpHint: t(`${NS}.settings.cicHelpHint`),
+    cicCategoryNavLabel: t(`${NS}.settings.cicCategoryNavLabel`),
+    cicCategoryAll: t(`${NS}.settings.cicCategoryAll`),
+    cicCategoryStores: t(`${NS}.settings.cicCategoryStores`),
+    cicCategoryPayments: t(`${NS}.settings.cicCategoryPayments`),
+    cicCategoryWebsites: t(`${NS}.settings.cicCategoryWebsites`),
+    cicCategoryDeveloper: t(`${NS}.settings.cicCategoryDeveloper`),
+    cicSearchLabel: t(`${NS}.settings.cicSearchLabel`),
+    cicSearchPlaceholder: t(`${NS}.settings.cicSearchPlaceholder`),
+    cicEmptyTitle: t(`${NS}.settings.cicEmptyTitle`),
+    cicEmptyBody: t(`${NS}.settings.cicEmptyBody`),
+    cicCtaConnect: t(`${NS}.settings.cicCtaConnect`),
+    cicCtaSetup: t(`${NS}.settings.cicCtaSetup`),
+    cicConnectUnavailable: t(`${NS}.settings.cicConnectUnavailable`),
+    cicCommissionNote: t(`${NS}.settings.cicCommissionNote`),
+    cicStatusAvailable: t(`${NS}.settings.cicStatusAvailable`),
+    cicStatusNotConnected: t(`${NS}.settings.cicStatusNotConnected`),
+    cicStatusPendingApproval: t(`${NS}.settings.cicStatusPendingApproval`),
+    cicStatusTesting: t(`${NS}.settings.cicStatusTesting`),
+    cicStatusConnected: t(`${NS}.settings.cicStatusConnected`),
+    cicStatusSyncing: t(`${NS}.settings.cicStatusSyncing`),
+    cicStatusNeedsAttention: t(`${NS}.settings.cicStatusNeedsAttention`),
+    cicStatusDisconnected: t(`${NS}.settings.cicStatusDisconnected`),
+    cicStatusUnavailable: t(`${NS}.settings.cicStatusUnavailable`),
+    cicProviderShopifyTitle: t(`${NS}.settings.cicProviderShopifyTitle`),
+    cicProviderShopifyBody: t(`${NS}.settings.cicProviderShopifyBody`),
+    cicProviderWooTitle: t(`${NS}.settings.cicProviderWooTitle`),
+    cicProviderWooBody: t(`${NS}.settings.cicProviderWooBody`),
+    cicProviderBigcommerceTitle: t(`${NS}.settings.cicProviderBigcommerceTitle`),
+    cicProviderBigcommerceBody: t(`${NS}.settings.cicProviderBigcommerceBody`),
+    cicProviderMagentoTitle: t(`${NS}.settings.cicProviderMagentoTitle`),
+    cicProviderMagentoBody: t(`${NS}.settings.cicProviderMagentoBody`),
+    cicProviderWixTitle: t(`${NS}.settings.cicProviderWixTitle`),
+    cicProviderWixBody: t(`${NS}.settings.cicProviderWixBody`),
+    cicProviderSquarespaceTitle: t(`${NS}.settings.cicProviderSquarespaceTitle`),
+    cicProviderSquarespaceBody: t(`${NS}.settings.cicProviderSquarespaceBody`),
+    cicProviderStripeTitle: t(`${NS}.settings.cicProviderStripeTitle`),
+    cicProviderStripeBody: t(`${NS}.settings.cicProviderStripeBody`),
+    cicProviderPaypalTitle: t(`${NS}.settings.cicProviderPaypalTitle`),
+    cicProviderPaypalBody: t(`${NS}.settings.cicProviderPaypalBody`),
+    cicProviderVippsTitle: t(`${NS}.settings.cicProviderVippsTitle`),
+    cicProviderVippsBody: t(`${NS}.settings.cicProviderVippsBody`),
+    cicProviderKlarnaTitle: t(`${NS}.settings.cicProviderKlarnaTitle`),
+    cicProviderKlarnaBody: t(`${NS}.settings.cicProviderKlarnaBody`),
+    cicProviderSquareTitle: t(`${NS}.settings.cicProviderSquareTitle`),
+    cicProviderSquareBody: t(`${NS}.settings.cicProviderSquareBody`),
+    cicProviderMollieTitle: t(`${NS}.settings.cicProviderMollieTitle`),
+    cicProviderMollieBody: t(`${NS}.settings.cicProviderMollieBody`),
+    cicProviderWordpressTitle: t(`${NS}.settings.cicProviderWordpressTitle`),
+    cicProviderWordpressBody: t(`${NS}.settings.cicProviderWordpressBody`),
+    cicProviderApiTitle: t(`${NS}.settings.cicProviderApiTitle`),
+    cicProviderApiBody: t(`${NS}.settings.cicProviderApiBody`),
+    cicProviderUniversalTitle: t(`${NS}.settings.cicProviderUniversalTitle`),
+    cicProviderUniversalBody: t(`${NS}.settings.cicProviderUniversalBody`),
     settingsSettlementBody: t(`${NS}.settings.settlementBody`),
     messagesNewCta: t(`${NS}.messages.newCta`),
     messagesComposeTitle: t(`${NS}.messages.composeTitle`),

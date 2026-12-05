@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import {
+  assertCicRegistryComplete,
+  buildPhaseAAdapterContract,
+  filterCicProviders,
+  listCicProviders,
+} from "./registry";
+import { CIC_PROVIDER_IDS } from "./types";
+import { cicPhaseADisplayStatus, cicStatusToAipifyKind } from "./status";
+
+assertCicRegistryComplete();
+
+const providers = listCicProviders();
+assert.equal(providers.length, 15);
+assert.deepEqual(
+  providers.map((p) => p.id),
+  [...CIC_PROVIDER_IDS],
+);
+
+for (const p of providers) {
+  assert.ok(p.displayName.length > 0, p.id);
+  assert.ok(p.docsUrl.startsWith("https://"), p.id);
+  assert.equal(p.capabilities.verified.length, 0, `${p.id} must not claim verified caps in Phase A`);
+  assert.notEqual(p.phaseAStatus, "connected", `${p.id} must not claim connected in Phase A`);
+  const contract = buildPhaseAAdapterContract(p.id);
+  for (const key of [
+    "authorize",
+    "revoke",
+    "health",
+    "listProducts",
+    "verifyEvent",
+  ] as const) {
+    assert.equal(contract[key], "pending", `${p.id}.${key}`);
+  }
+  if (p.brand.src) {
+    assert.ok(p.brand.src.startsWith("/branding/commerce-integrations/"), p.id);
+    const rel = p.brand.src.replace(/^\//, "");
+    assert.ok(
+      existsSync(join(process.cwd(), "public", rel)),
+      `missing brand file for ${p.id}: ${rel}`,
+    );
+  }
+}
+
+assert.equal(filterCicProviders({ category: "stores" }).length, 6);
+assert.equal(filterCicProviders({ category: "payments" }).length, 6);
+assert.equal(filterCicProviders({ category: "websites" }).length, 2);
+assert.equal(filterCicProviders({ category: "developer" }).length, 1);
+assert.equal(filterCicProviders({ query: "shop" }).some((p) => p.id === "shopify"), true);
+assert.equal(filterCicProviders({ query: "vipps" })[0]?.id, "vipps_mobilepay");
+
+assert.equal(cicPhaseADisplayStatus("available"), "not_connected");
+assert.equal(cicStatusToAipifyKind("connected"), "completed");
+assert.equal(cicStatusToAipifyKind("needs_attention"), "attention");
+
+console.log("commerce-integration-center registry: ok");

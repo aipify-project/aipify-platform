@@ -1,0 +1,25 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER — HANDOFF TO AGENT 5
+From: Agent 4 | Phase A complete | 2026-12-05
+
+Owner: Agent 5 — Analytics / attribution / ops taxonomy.
+
+Proposed events (map to existing Aipify Analytics / GA4 names — do not fork):
+  integration_connect_started / verified / failed
+  product_import_completed
+  product_published
+  seller_link_click
+  lead_created
+  merchant_sale_verified
+  commission_earned / adjusted
+  connection_disconnected
+
+Rules:
+- No email, names, raw order IDs, tokens, or PII in GA4
+- Core remains authoritative for order/payment/commission
+- Clicks ≠ commission; unknown attribution must stay honest
+- Property previously noted G-8RWDW82MTE — verify current config; do not mix customer properties
+
+Phase A ships no analytics instrumentation yet — contract only.
+Agent 4 does not start Agent 5.
+
+END.

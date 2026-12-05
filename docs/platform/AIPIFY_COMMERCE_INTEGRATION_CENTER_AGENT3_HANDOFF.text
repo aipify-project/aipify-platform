@@ -1,0 +1,20 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER — HANDOFF TO AGENT 3
+From: Agent 4 | Phase A complete | 2026-12-05
+
+Owner: Agent 3 — templates, notifications, support/help copy.
+
+Phase A: no email send. Help CTA is non-navigating hint only (cicHelpHint).
+Master work order §8 templates M01–M08 are the library to implement later:
+  CONNECTION_VERIFIED, CONNECTION_ACTION_REQUIRED, IMPORT_COMPLETED,
+  MARKETING_PUBLISHED, SALE_REGISTERED, COMMISSION_EARNED,
+  COMMISSION_ADJUSTED, CONNECTION_DISCONNECTED
+
+Suggested help routes (verify before creating; do not publish dead links):
+  /app/sales-partner/settings?tab=tracking (live)
+  future provider guides under Sales Partner help — Agent 3 owns content
+
+i18n keys already present for UI; notification templates need EN master + core locales.
+Use existing communication outbox / sender policy — no spoofed From.
+Agent 4 does not start Agent 3.
+
+END.

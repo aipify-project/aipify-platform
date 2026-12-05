@@ -7,8 +7,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
-import { MerchantIntegrationCard } from "./MerchantIntegrationCard";
-import { listStoreTrackingCards } from "@/lib/sales-partner-commercial-product/commerce-brand-assets";
+import { CommerceIntegrationCenterPanel } from "./CommerceIntegrationCenterPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 
@@ -26,20 +25,10 @@ type Props = {
   organizationName?: string | null;
 };
 
-function PurpleIcon({ children }: { children: React.ReactNode }) {
-  return (
-    <span
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color:var(--aipify-companion-purple)]/10 text-[color:var(--aipify-companion-purple)]"
-      aria-hidden
-    >
-      {children}
-    </span>
-  );
-}
-
 /**
  * Settings hub — horizontal subtabs only (no left-nav proliferation).
  * Recruitment is the primary branding experience; colors are not required.
+ * Tracking tab hosts Commerce Integration Center V1 (Phase A).
  */
 export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName }: Props) {
   const params = useSearchParams();
@@ -89,34 +78,6 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
       href: "/app/sales-partner/settings?tab=communication",
     },
   ];
-
-  const trackingCards = listStoreTrackingCards();
-
-  const providerCopy: Record<
-    string,
-    { title: string; body: string; primaryCta: string }
-  > = {
-    shopify: {
-      title: labels.settingsTrackingShopifyTitle,
-      body: labels.settingsTrackingShopifyBody,
-      primaryCta: labels.settingsTrackingConnectStoreCta,
-    },
-    woocommerce: {
-      title: labels.settingsTrackingWooTitle,
-      body: labels.settingsTrackingWooBody,
-      primaryCta: labels.settingsTrackingConnectStoreCta,
-    },
-    wordpress: {
-      title: labels.settingsTrackingWordPressTitle,
-      body: labels.settingsTrackingWordPressBody,
-      primaryCta: labels.settingsTrackingSetupCta,
-    },
-    other_store: {
-      title: labels.settingsTrackingGenericTitle,
-      body: labels.settingsTrackingGenericBody,
-      primaryCta: labels.settingsTrackingSetupCta,
-    },
-  };
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
@@ -175,55 +136,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         </section>
       ) : null}
       {tab === "tracking" ? (
-        <section className="space-y-4">
-          <div className="flex gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
-            <PurpleIcon>
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07L10.5 6.5" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54L4.54 12.38a5 5 0 0 0 7.07 7.07L13.5 17.5" />
-              </svg>
-            </PurpleIcon>
-            <div>
-              <h2 className="font-semibold">{labels.settingsTabTracking}</h2>
-              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.settingsTrackingBody}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {trackingCards.map((row) => {
-              const copy = providerCopy[row.id];
-              const statusLabel = row.operational
-                ? labels.settingsTrackingOperational
-                : labels.settingsTrackingNotConnected;
-              return (
-                <MerchantIntegrationCard
-                  key={row.id}
-                  brandId={row.brandId}
-                  title={copy?.title ?? row.id}
-                  body={copy?.body ?? labels.settingsTrackingBody}
-                  statusLabel={statusLabel}
-                  statusKind={row.operational ? "completed" : "waiting"}
-                  ctaLabel={copy?.primaryCta ?? labels.settingsTrackingSetupCta}
-                  ctaKind={row.ctaKind}
-                  disabledReason={labels.settingsTrackingConnectUnavailable}
-                />
-              );
-            })}
-          </div>
-
-          <div className="flex gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
-            <PurpleIcon>
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              </svg>
-            </PurpleIcon>
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-              {labels.settingsTrackingCommissionNote}
-            </p>
-          </div>
-        </section>
+        <CommerceIntegrationCenterPanel labels={labels} />
       ) : null}
       {tab === "settlement" ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>

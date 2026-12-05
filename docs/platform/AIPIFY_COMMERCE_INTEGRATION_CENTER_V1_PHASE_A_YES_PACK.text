@@ -1,0 +1,55 @@
+AIPIFY_COMMERCE_INTEGRATION_CENTER_V1 — PHASE A YES PACK
+Protected SQL documentation pack (schema candidates only).
+Date: 2026-12-05 | Agent 4
+
+======================================================================
+REQUEST
+======================================================================
+Owner YES is requested ONLY for future apply of CIC schema candidates.
+Phase A ordinary code/UI/i18n does NOT require SQL YES and may LIVE via ordinary PR gates.
+
+Token suggestion (exact string when owner approves apply):
+  CIC_V1_SCHEMA_APPLY_YES=1
+
+Environments if approved later:
+  Staging: auedugihkduoaikfusqe
+  Production: qbcqoixhrvhnuwphefvw (separate YES; never apply both under one token)
+
+======================================================================
+ARTIFACTS (SHA256)
+======================================================================
+SCHEMA_CANDIDATE:
+  path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_CANDIDATE.sql
+  sha256: 18874894f261d5baa10313432eb2917d7fb4088b3b5db6ee7274a49e103164ef
+
+ROLLBACK_CANDIDATE:
+  path: docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_ROLLBACK_CANDIDATE.sql
+  sha256: 8d75fca2c7c97b92cc9780a61f6876ace549c6ecb1623b964ed923f67144e7c2
+
+RESULT:
+  path: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_RESULT.text
+  sha256: 4197f81b6ed08e9877197aa3b1f3f1873e4ae0024cbb0751e5379c1085c83c4d
+
+YES_PACK: this file
+
+======================================================================
+GITHUB
+======================================================================
+COMMIT_SHA: PENDING_PUSH (filled in follow-up commit on same branch)
+BRANCH: agent4/commerce-integration-center-v1-phase-a
+Repo: aipify-project/aipify-platform
+
+Direct links (after push; replace COMMIT):
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_CANDIDATE.sql
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_SCHEMA_ROLLBACK_CANDIDATE.sql
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_A_YES_PACK.text
+
+======================================================================
+APPLY STATUS
+======================================================================
+NOT APPLIED. Phase A candidate is a placeholder SELECT only (no DDL).
+Do not treat this pack as authorization to create tables until owner sends
+exact YES with matching SHA256 + commit links + environment.
+
+END OF YES PACK.
