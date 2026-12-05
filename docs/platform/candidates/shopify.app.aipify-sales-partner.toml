@@ -1,0 +1,33 @@
+# Sealed candidate — Aipify Sales Partner ONLY (public App Store draft v1.0.1 lineage).
+# NEVER use for UnoNight / PlatformV3 or any other Shopify app.
+# client_id: set by owner via `shopify app config link` or paste public Client ID (not secret).
+# DEPLOY: requires exact owner YES — do not run `shopify app deploy` without approval.
+
+name = "Aipify Sales Partner"
+client_id = "OWNER_SET_PUBLIC_CLIENT_ID"
+application_url = "https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,read_orders,read_inventory"
+# Preserve v1.0.1: non-legacy install (Shopify managed). Do not set true.
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = [
+  "https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback",
+]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+compliance_topics = [
+  "customers/data_request",
+  "customers/redact",
+  "shop/redact",
+]
+uri = "https://app.aipify.ai/api/webhooks/shopify/compliance"
+
+[build]
+automatically_update_urls_on_dev = false
