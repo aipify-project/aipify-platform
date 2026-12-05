@@ -1438,7 +1438,12 @@
       "agreementPlanLabel": "Plan",
       "agreementRenewalLabel": "Fornyelse",
       "salesPartnerMonthlyHint": "Sales Partner ({plan}) fornyes månedlig separat",
-      "salesPartnerMonthlySeparate": "Månedlig Sales Partner-avtale"
+      "salesPartnerMonthlySeparate": "Månedlig Sales Partner-avtale",
+      "paymentAddressPartial": "Delvis fakturaadresse registrert",
+      "paymentAddressPartialHint": "Opplysningene er ufullstendige og vises ikke som verifisert juridisk fakturaprofil.",
+      "paymentAddressCompleteCta": "Fullfør fakturaadresse",
+      "overCapacityNotice": "Bruken er over inkludert kapasitet. Tilgang låses ikke fra dette panelet alene — gjennomgå seter og installasjoner med administrator.",
+      "capacityPackageSeparateHint": "Avtalevarighet og produktkapasitet er separate. Livstidsvarighet betyr ikke ubegrenset kapasitet."
     },
     "pricingPhilosophy": {
       "title": "Prisingsfilosofi",

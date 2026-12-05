@@ -133,6 +133,10 @@ export type SalesPartnerCommercialLabels = {
   sellersPendingLabel: string;
   sellersStatusEmpty: string;
   sellersStatusActive: string;
+  sellersStatusInvited: string;
+  sellersStatusSuspended: string;
+  sellersStatusInactive: string;
+  sellersStatusOther: string;
   sellersEmptyTitle: string;
   sellersEmptyBody: string;
   sellersListTitle: string;
@@ -520,6 +524,13 @@ export type SalesPartnerCommercialLabels = {
   resultsSellerColSeller: string;
   resultsSellerColSales: string;
   resultsSellerColCommission: string;
+  resultsSellerColRevenue: string;
+  resultsSellerColPending: string;
+  resultsSellerColSettled: string;
+  resultsSellerColStatus: string;
+  resultsSellerEmptyVerified: string;
+  resultsSellerFreshness: string;
+  resultsSellerTotal: string;
   activityPeriodLabel: string;
   activityPeriod7d: string;
   activityPeriod30d: string;
@@ -752,6 +763,10 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersPendingLabel: t(`${NS}.sellers.pendingLabel`),
     sellersStatusEmpty: t(`${NS}.sellers.statusEmpty`),
     sellersStatusActive: t(`${NS}.sellers.statusActive`),
+    sellersStatusInvited: t(`${NS}.sellers.statusInvited`),
+    sellersStatusSuspended: t(`${NS}.sellers.statusSuspended`),
+    sellersStatusInactive: t(`${NS}.sellers.statusInactive`),
+    sellersStatusOther: t(`${NS}.sellers.statusOther`),
     sellersEmptyTitle: t(`${NS}.sellers.emptyTitle`),
     sellersEmptyBody: t(`${NS}.sellers.emptyBody`),
     sellersListTitle: t(`${NS}.sellers.listTitle`),
@@ -1153,6 +1168,13 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     resultsSellerColSeller: t(`${NS}.overview.resultsSellerColSeller`),
     resultsSellerColSales: t(`${NS}.overview.resultsSellerColSales`),
     resultsSellerColCommission: t(`${NS}.overview.resultsSellerColCommission`),
+    resultsSellerColRevenue: t(`${NS}.overview.resultsSellerColRevenue`),
+    resultsSellerColPending: t(`${NS}.overview.resultsSellerColPending`),
+    resultsSellerColSettled: t(`${NS}.overview.resultsSellerColSettled`),
+    resultsSellerColStatus: t(`${NS}.overview.resultsSellerColStatus`),
+    resultsSellerEmptyVerified: t(`${NS}.overview.resultsSellerEmptyVerified`),
+    resultsSellerFreshness: t(`${NS}.overview.resultsSellerFreshness`),
+    resultsSellerTotal: t(`${NS}.overview.resultsSellerTotal`),
     activityPeriodLabel: t(`${NS}.overview.activityPeriodLabel`),
     activityPeriod7d: t(`${NS}.overview.activityPeriod7d`),
     activityPeriod30d: t(`${NS}.overview.activityPeriod30d`),

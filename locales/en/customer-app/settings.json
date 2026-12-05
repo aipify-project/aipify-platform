@@ -940,7 +940,12 @@
       "agreementPlanLabel": "Plan",
       "agreementRenewalLabel": "Renewal",
       "salesPartnerMonthlyHint": "Sales Partner ({plan}) renews monthly separately",
-      "salesPartnerMonthlySeparate": "Monthly Sales Partner agreement"
+      "salesPartnerMonthlySeparate": "Monthly Sales Partner agreement",
+      "paymentAddressPartial": "Partial invoice address on file",
+      "paymentAddressPartialHint": "Reported details are incomplete and are not shown as a verified legal billing profile.",
+      "paymentAddressCompleteCta": "Complete invoice address",
+      "overCapacityNotice": "Usage is above included capacity. Access is not locked out from this panel alone — review seats and installations with your administrator.",
+      "capacityPackageSeparateHint": "Agreement duration and product capacity are separate. Lifetime duration does not mean unlimited capacity."
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

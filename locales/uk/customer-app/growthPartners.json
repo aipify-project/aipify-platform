@@ -275,7 +275,11 @@
       "suspendedEmpty": "Немає призупинених продавців. Історичні записи комісії залишаються доступними після призупинення.",
       "invitePreviewTitle": "Що далі",
       "invitePreviewBody": "Продавець отримує одноразове безпечне посилання-запрошення електронною поштою. Існуючі облікові записи Aipify повторно використовують вхід; нові облікові записи завершують реєстрацію та приєднуються до цієї програми в межах ліцензованої місткості.",
-      "inviteWriterBlocked": "Реєстрація запрошень ще не активована для цієї організації. Перевірки місткості все ще використовують живі дані програми."
+      "inviteWriterBlocked": "Реєстрація запрошень ще не активована для цієї організації. Перевірки місткості все ще використовують живі дані програми.",
+      "statusInvited": "Запрошений",
+      "statusSuspended": "Призупинений",
+      "statusInactive": "Неактивний",
+      "statusOther": "Інше"
     },
     "marketing": {
       "title": "Маркетинг",
@@ -593,7 +597,14 @@
       "recruitmentRecentTitle": "Останні заявки",
       "recruitmentRecentOpen": "Відкрити заявки",
       "recruitmentRecentEmpty": "Ще немає заявок. Опублікуйте сторінку рекрутингу, щоб приймати продавців.",
-      "recruitmentApplicantFallback": "Кандидат"
+      "recruitmentApplicantFallback": "Кандидат",
+      "resultsSellerColRevenue": "Чистий дохід",
+      "resultsSellerColPending": "Очікує",
+      "resultsSellerColSettled": "Розраховано",
+      "resultsSellerColStatus": "Статус",
+      "resultsSellerEmptyVerified": "Немає активності продавців за цей період.",
+      "resultsSellerFreshness": "Останнє оновлення {time}",
+      "resultsSellerTotal": "{count} продавців"
     },
     "cancel": "Скасувати",
     "productCommission": {

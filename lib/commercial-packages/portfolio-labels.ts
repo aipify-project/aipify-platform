@@ -99,6 +99,11 @@ export type PortfolioLabels = {
   paymentPortalUnavailable: string;
   paymentInvoiceAddress: string;
   paymentAddressUnavailable: string;
+  paymentAddressPartial: string;
+  paymentAddressPartialHint: string;
+  paymentAddressCompleteCta: string;
+  overCapacityNotice: string;
+  capacityPackageSeparateHint: string;
   paymentUpcoming: string;
   fixedCostsUnavailable: string;
   invoiceStatusPaid: string;
@@ -232,6 +237,11 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     paymentPortalUnavailable: t(`${NS}.paymentPortalUnavailable`),
     paymentInvoiceAddress: t(`${NS}.paymentInvoiceAddress`),
     paymentAddressUnavailable: t(`${NS}.paymentAddressUnavailable`),
+    paymentAddressPartial: t(`${NS}.paymentAddressPartial`),
+    paymentAddressPartialHint: t(`${NS}.paymentAddressPartialHint`),
+    paymentAddressCompleteCta: t(`${NS}.paymentAddressCompleteCta`),
+    overCapacityNotice: t(`${NS}.overCapacityNotice`),
+    capacityPackageSeparateHint: t(`${NS}.capacityPackageSeparateHint`),
     paymentUpcoming: t(`${NS}.paymentUpcoming`),
     fixedCostsUnavailable: t(`${NS}.fixedCostsUnavailable`),
     invoiceStatusPaid: t(`${NS}.invoiceStatusPaid`),

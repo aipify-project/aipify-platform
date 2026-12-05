@@ -25,6 +25,11 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadWebsiteKompisOwnedSites } from "@/lib/website-kompis-site-context";
 import { loadAccountCompanyProfile } from "@/lib/app/account-profile/load-company-profile";
+import {
+  pickBestInvoiceAddress,
+  readStripeCheckoutCustomerAddress,
+} from "@/lib/app-commerce/invoice-address-from-payment-events";
+import type { CommercialInvoiceProfileRead } from "@/lib/app-commerce/agent2-commercial-read-contract";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 
 type PageProps = {
@@ -66,6 +71,17 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
     city: string | null;
     country: string | null;
   } | null = null;
+  let invoiceProfile: CommercialInvoiceProfileRead = {
+    quality: "unavailable",
+    street: null,
+    postalCode: null,
+    city: null,
+    country: null,
+    source: "none",
+    placeholderSuppressed: false,
+    missingFields: ["street", "postalCode", "city", "country"],
+    isCompleteLegalBillingProfile: false,
+  };
   try {
     const orgResult = await supabase.rpc("get_app_organization_context");
     const org = parseAppOrganizationContext(orgResult.data);
@@ -73,17 +89,70 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
     if (customerId) {
       const admin = createServiceRoleClient();
       const profile = await loadAccountCompanyProfile(admin, customerId);
-      if (profile.readState === "ready") {
+      const stripeCheckout = await readStripeCheckoutCustomerAddress({
+        supabase: admin,
+        aipifyCustomerId: customerId,
+      });
+      const registration =
+        profile.readState === "ready"
+          ? {
+              street: profile.street,
+              postalCode: profile.postalCode,
+              city: profile.city,
+              country: profile.country,
+            }
+          : null;
+      const paymentProfile =
+        profile.readState === "ready"
+          ? {
+              street: profile.invoiceStreet,
+              postalCode: profile.invoicePostalCode,
+              city: profile.invoiceCity,
+              country: profile.invoiceCountry,
+            }
+          : null;
+      const best = pickBestInvoiceAddress({
+        registration,
+        paymentProfile,
+        stripeCheckout,
+      });
+      invoiceProfile = {
+        quality: best.quality,
+        street: best.street,
+        postalCode: best.postalCode,
+        city: best.city,
+        country: best.country,
+        source: best.source,
+        placeholderSuppressed: best.quality === "needs_verification",
+        missingFields: best.missingFields,
+        isCompleteLegalBillingProfile: best.isCompleteLegalBillingProfile,
+      };
+      // Only a complete legal billing profile is shown as the verified invoice address.
+      // Partial Stripe checkout (e.g. postal+country) must not appear as verified.
+      if (best.isCompleteLegalBillingProfile) {
         paymentAddress = {
-          street: profile.invoiceStreet ?? profile.street,
-          postalCode: profile.invoicePostalCode ?? profile.postalCode,
-          city: profile.invoiceCity ?? profile.city,
-          country: profile.invoiceCountry ?? profile.country,
+          street: best.street,
+          postalCode: best.postalCode,
+          city: best.city,
+          country: best.country,
         };
+      } else {
+        paymentAddress = null;
       }
     }
   } catch {
     paymentAddress = null;
+    invoiceProfile = {
+      quality: "unavailable",
+      street: null,
+      postalCode: null,
+      city: null,
+      country: null,
+      source: "none",
+      placeholderSuppressed: false,
+      missingFields: ["street", "postalCode", "city", "country"],
+      isCompleteLegalBillingProfile: false,
+    };
   }
 
   const tabLabels = {
@@ -125,6 +194,7 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
           invoiceLabels={buildEnterpriseInvoicingLabels(t, "customerApp")}
           existingWebsiteHostnames={existingWebsiteHostnames}
           paymentAddress={paymentAddress}
+          invoiceProfile={invoiceProfile}
         />
       </Suspense>
     </AppHubShell>

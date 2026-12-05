@@ -778,7 +778,11 @@
       "tabInvitations": "Invitations",
       "tabSuspended": "Suspended",
       "applicationsEmpty": "No applications need attention yet. Published recruitment pages send applicants here.",
-      "suspendedEmpty": "No suspended sellers. Historic commission records stay available after suspension."
+      "suspendedEmpty": "No suspended sellers. Historic commission records stay available after suspension.",
+      "statusInvited": "Invited",
+      "statusSuspended": "Suspended",
+      "statusInactive": "Inactive",
+      "statusOther": "Other"
     },
     "messages": {
       "newCta": "New message",
@@ -1116,7 +1120,14 @@
       "recruitmentRecentTitle": "Recent applications",
       "recruitmentRecentOpen": "Open applications",
       "recruitmentRecentEmpty": "No applications yet. Publish your recruitment page to start receiving sellers.",
-      "recruitmentApplicantFallback": "Applicant"
+      "recruitmentApplicantFallback": "Applicant",
+      "resultsSellerColRevenue": "Net revenue",
+      "resultsSellerColPending": "Pending",
+      "resultsSellerColSettled": "Settled",
+      "resultsSellerColStatus": "Status",
+      "resultsSellerEmptyVerified": "No seller activity in this period.",
+      "resultsSellerFreshness": "Last updated {time}",
+      "resultsSellerTotal": "{count} sellers"
     },
     "cancel": "Cancel",
     "productCommission": {

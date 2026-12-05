@@ -22,6 +22,30 @@ export {
   readStripeCustomerIdForAipifyCustomer,
   upsertStripePaymentProfileForCustomer,
 } from "./stripe-payment-profile";
+export {
+  AGENT2_COMMERCIAL_READ_CONTRACT_ID,
+  AGENT2_COMMERCIAL_READ_RULES,
+  BUSINESS_PACKAGE_CAPACITY_SOURCE,
+  KOMPIS_BASE_PACKAGE_CAPACITY,
+  SALES_PARTNER_STARTER_SELLER_CAPACITY,
+  emptyAgent2CommercialReadModel,
+} from "./agent2-commercial-read-contract";
+export type {
+  Agent2CommercialReadModel,
+  CommercialInvoiceProfileRead,
+  CommercialPortalReadiness,
+} from "./agent2-commercial-read-contract";
+export {
+  CORE_PLAN_CAPACITY_SNAPSHOT,
+  LIFETIME_BUSINESS_CAPACITY_RETENTION_CAUSES,
+  PRODUCT_CAPACITY_AUTHORITY,
+  classifyCapacityUsage,
+  resolveProductCapacityPackage,
+} from "./product-capacity-authority";
+export {
+  pickBestInvoiceAddress,
+  readStripeCheckoutCustomerAddress,
+} from "./invoice-address-from-payment-events";
 export { loadAppCommerceCatalog } from "./load-catalog";
 export {
   buildAppCommerceCatalog,

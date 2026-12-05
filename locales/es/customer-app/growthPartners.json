@@ -262,7 +262,11 @@
       "suspendedEmpty": "No hay vendedores suspendidos. Los registros históricos de comisión siguen disponibles tras la suspensión.",
       "invitePreviewTitle": "Qué ocurre a continuación",
       "invitePreviewBody": "El vendedor recibe un enlace de invitación seguro de un solo uso por correo. Las cuentas Aipify existentes reutilizan el inicio de sesión; las nuevas completan el registro y se unen a este programa dentro de la capacidad licenciada.",
-      "inviteWriterBlocked": "El registro de invitaciones aún no está activado para esta organización. Los controles de capacidad siguen usando datos vivos del programa."
+      "inviteWriterBlocked": "El registro de invitaciones aún no está activado para esta organización. Los controles de capacidad siguen usando datos vivos del programa.",
+      "statusInvited": "Invitado",
+      "statusSuspended": "Suspendido",
+      "statusInactive": "Inactivo",
+      "statusOther": "Otro"
     },
     "marketing": {
       "title": "Marketing",
@@ -565,7 +569,14 @@
       "recruitmentRecentTitle": "Solicitudes recientes",
       "recruitmentRecentOpen": "Abrir solicitudes",
       "recruitmentRecentEmpty": "Aún no hay solicitudes. Publica la página de reclutamiento para recibir vendedores.",
-      "recruitmentApplicantFallback": "Solicitante"
+      "recruitmentApplicantFallback": "Solicitante",
+      "resultsSellerColRevenue": "Ingresos netos",
+      "resultsSellerColPending": "Pendiente",
+      "resultsSellerColSettled": "Liquidado",
+      "resultsSellerColStatus": "Estado",
+      "resultsSellerEmptyVerified": "Sin actividad de vendedores en este periodo.",
+      "resultsSellerFreshness": "Última actualización {time}",
+      "resultsSellerTotal": "{count} vendedores"
     },
     "cancel": "Cancelar",
     "productCommission": {

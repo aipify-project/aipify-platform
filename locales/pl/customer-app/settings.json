@@ -1299,7 +1299,12 @@
       "agreementPlanLabel": "Plan",
       "agreementRenewalLabel": "Odnowienie",
       "salesPartnerMonthlyHint": "Sales Partner ({plan}) odnawiany miesięcznie osobno",
-      "salesPartnerMonthlySeparate": "Miesięczna umowa Sales Partner"
+      "salesPartnerMonthlySeparate": "Miesięczna umowa Sales Partner",
+      "paymentAddressPartial": "Częściowy adres do faktury",
+      "paymentAddressPartialHint": "Dane są niekompletne i nie są pokazywane jako zweryfikowany prawny profil rozliczeniowy.",
+      "paymentAddressCompleteCta": "Uzupełnij adres do faktury",
+      "overCapacityNotice": "Użycie przekracza włączoną pojemność. Dostęp nie jest blokowany wyłącznie z tego panelu — przejrzyj miejsca i instalacje z administratorem.",
+      "capacityPackageSeparateHint": "Czas trwania umowy i pojemność produktu są rozdzielone. Dożywotni okres nie oznacza nieograniczonej pojemności."
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

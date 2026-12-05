@@ -34,12 +34,15 @@ import {
   type SubscriptionTabId,
 } from "@/lib/commercial-packages/subscription-tabs";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
+import type { CommercialInvoiceProfileRead } from "@/lib/app-commerce/agent2-commercial-read-contract";
+import { AGENT2_COMMERCIAL_READ_RULES } from "@/lib/app-commerce/agent2-commercial-read-contract";
 import type { EnterpriseInvoicingLabels } from "@/lib/enterprise-invoicing";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import type { AipifyStatusKind } from "@/lib/design/status-system";
 import { formatDate } from "@/lib/i18n/format-date";
 import {
+  CircleAlert,
   CreditCard,
   FileText,
   Globe,
@@ -75,6 +78,8 @@ type SubscriptionWorkspaceProps = {
   invoiceLabels: EnterpriseInvoicingLabels;
   existingWebsiteHostnames?: string[];
   paymentAddress?: SubscriptionPaymentAddress | null;
+  /** Agent 1 commercial read contract v2 — invoice profile quality. */
+  invoiceProfile?: CommercialInvoiceProfileRead | null;
 };
 
 function statusKind(statusKey: string | null): AipifyStatusKind {
@@ -229,6 +234,7 @@ export function SubscriptionWorkspace({
   invoiceLabels,
   existingWebsiteHostnames = [],
   paymentAddress = null,
+  invoiceProfile = null,
 }: SubscriptionWorkspaceProps) {
   void _modulesLabels;
   const router = useRouter();
@@ -459,6 +465,23 @@ export function SubscriptionWorkspace({
         .filter(Boolean)
         .join(", ")
     : "";
+  const invoiceProfileQuality = invoiceProfile?.quality ?? "unavailable";
+  const invoiceProfilePartial =
+    invoiceProfileQuality === "partial" || invoiceProfileQuality === "needs_verification";
+  const partialAddressLine =
+    invoiceProfilePartial && invoiceProfile
+      ? [[invoiceProfile.postalCode, invoiceProfile.city].filter(Boolean).join(" "), invoiceProfile.country]
+          .filter(Boolean)
+          .join(", ")
+      : "";
+  const overCapacityLimits = knownLimits.filter(
+    (limit) =>
+      limit.state === "meter" &&
+      limit.max != null &&
+      limit.max > 0 &&
+      limit.used != null &&
+      limit.used > limit.max,
+  );
   const unverified = portfolio.valueUnverified;
   const salesPartnerRenewalLabel =
     access.salesPartnerCommercial === "licensed"
@@ -698,6 +721,20 @@ export function SubscriptionWorkspace({
             <div className="space-y-6">
               <section className={AppLayoutClasses.card}>
                 <h3 className={AppPremiumShell.sectionTitle}>{labels.sections.limits}</h3>
+                {AGENT2_COMMERCIAL_READ_RULES.lifetimeDoesNotImplyUnlimitedCapacity ? (
+                  <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+                    {portfolio.capacityPackageSeparateHint}
+                  </p>
+                ) : null}
+                {overCapacityLimits.length > 0 ? (
+                  <p
+                    className="mt-3 inline-flex items-start gap-2 text-sm text-[#B45309]"
+                    role="status"
+                  >
+                    <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                    <span>{portfolio.overCapacityNotice}</span>
+                  </p>
+                ) : null}
                 {knownLimits.length > 0 ||
                 access.salesPartnerCapacity?.state === "meter" ||
                 access.salesPartnerCommercial === "licensed" ||
@@ -710,7 +747,13 @@ export function SubscriptionWorkspace({
                         used={limit.used}
                         max={limit.max}
                         percent={limit.percent}
-                        state={limit.state}
+                        state={
+                          limit.state === "unlimited" &&
+                          AGENT2_COMMERCIAL_READ_RULES.lifetimeDoesNotImplyUnlimitedCapacity &&
+                          renewal === "lifetime"
+                            ? "unknown"
+                            : limit.state
+                        }
                         unlimitedLabel={labels.unlimited}
                         unknownLabel={portfolio.limitUnavailable}
                         usedOfMax={labels.usedOfMax}
@@ -910,8 +953,24 @@ export function SubscriptionWorkspace({
 
             <section className={AppLayoutClasses.card}>
               <h3 className={AppPremiumShell.sectionTitle}>{portfolio.paymentInvoiceAddress}</h3>
-              {paymentAddressLine ? (
+              {paymentAddressLine && invoiceProfile?.isCompleteLegalBillingProfile ? (
                 <p className="mt-2 text-sm text-[var(--app-text)]">{paymentAddressLine}</p>
+              ) : invoiceProfilePartial ? (
+                <div className="mt-2 space-y-2">
+                  <AipifyStatusBadge
+                    kind="needs_attention"
+                    label={portfolio.paymentAddressPartial}
+                  />
+                  {partialAddressLine ? (
+                    <p className="text-sm text-[var(--app-text-muted)]">{partialAddressLine}</p>
+                  ) : null}
+                  <p className="text-sm text-[var(--app-text-muted)]">
+                    {portfolio.paymentAddressPartialHint}
+                  </p>
+                  <p className="text-sm font-medium text-[var(--app-text)]">
+                    {portfolio.paymentAddressCompleteCta}
+                  </p>
+                </div>
               ) : (
                 <p className="mt-2 text-sm text-[var(--app-text-muted)]">
                   {portfolio.paymentAddressUnavailable}
