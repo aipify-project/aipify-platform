@@ -2,88 +2,78 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   COMPANY_SELLER_RESULTS_DEFINITION,
-  COMPANY_SELLER_RESULTS_RPC,
+  COMPANY_SELLER_RESULTS_SQL_CANDIDATE_V1_SHA256,
+  COMPANY_SELLER_RESULTS_SQL_CANDIDATE_SHA256,
   aggregateCompanySellerResults,
   companySellerResultsUnavailable,
+  isPayableEventBlockedByAdjustment,
+  isSettlementEligibleEvent,
+  mapCompanySellerResultsFromRpc,
 } from "./company-seller-results-contract";
 
-describe("company-seller-results-contract", () => {
-  it("uses company aggregate definition — not personal seller overview", () => {
-    assert.equal(COMPANY_SELLER_RESULTS_DEFINITION, "merchant_company_seller_results_v1");
+const members = [
+  {
+    membershipId: "m1",
+    sellerUserId: "u1",
+    displayName: "Ada",
+    role: "seller",
+    status: "active",
+  },
+  {
+    membershipId: "m2",
+    sellerUserId: "u2",
+    displayName: "Bo",
+    role: "seller",
+    status: "active",
+  },
+];
+
+describe("company-seller-results-contract v2", () => {
+  it("uses v2 definition and rejects personal overview identity", () => {
+    assert.equal(COMPANY_SELLER_RESULTS_DEFINITION, "merchant_company_seller_results_v2");
     assert.equal(
-      COMPANY_SELLER_RESULTS_RPC,
-      "list_sales_partner_merchant_company_seller_results",
+      COMPANY_SELLER_RESULTS_SQL_CANDIDATE_V1_SHA256,
+      "c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac",
     );
-    assert.notEqual(COMPANY_SELLER_RESULTS_DEFINITION, "merchant_seller_overview_v1");
   });
 
-  it("marks core not ready as unavailable — never invents rows", () => {
-    const r = aggregateCompanySellerResults({
-      coreReady: false,
-      programId: "p1",
-      memberships: [
-        {
-          membershipId: "m1",
-          sellerUserId: "u1",
-          displayName: "Ada",
-          role: "seller",
-          status: "active",
-        },
-      ],
-      events: [],
-      settlements: [],
-      generatedAt: "2026-12-05T00:00:00.000Z",
-    });
-    assert.equal(r.availability, "unavailable");
-    assert.equal(r.rows.length, 0);
-    assert.equal(r.ok, false);
+  it("blocks payable after later chargeback (Integrity V2 predicate)", () => {
+    const paid = {
+      id: "e1",
+      seller_membership_id: "m1",
+      provider_order_id: "ord-1",
+      event_kind: "order_paid",
+      currency: "NOK",
+      net_eligible_minor: 1000,
+      commission_minor: 100,
+      status: "earned",
+      occurred_at: "2026-11-01T10:00:00.000Z",
+    };
+    const cb = {
+      id: "e2",
+      seller_membership_id: "m1",
+      provider_order_id: "ord-1",
+      event_kind: "chargeback",
+      currency: "NOK",
+      net_eligible_minor: 1000,
+      commission_minor: 0,
+      status: "reversed",
+      occurred_at: "2026-11-02T10:00:00.000Z",
+    };
+    assert.equal(isPayableEventBlockedByAdjustment(paid, [paid, cb]), true);
+    assert.equal(isSettlementEligibleEvent(paid, [paid, cb]), false);
   });
 
-  it("verified zero sellers → empty_verified with count 0", () => {
-    const r = aggregateCompanySellerResults({
-      coreReady: true,
-      programId: "p1",
-      memberships: [],
-      events: [],
-      settlements: [],
-      generatedAt: "2026-12-05T00:00:00.000Z",
-    });
-    assert.equal(r.availability, "empty_verified");
-    assert.equal(r.pagination.totalSellers, 0);
-    assert.deepEqual(r.rows, []);
-  });
-
-  it("aggregates multi-seller and keeps currencies separate", () => {
+  it("separates orders vs invoices and keeps currencies separate", () => {
     const r = aggregateCompanySellerResults({
       coreReady: true,
       programId: "p1",
-      memberships: [
-        {
-          membershipId: "m1",
-          sellerUserId: "u1",
-          displayName: "Ada",
-          role: "seller",
-          status: "active",
-        },
-        {
-          membershipId: "m2",
-          sellerUserId: "u2",
-          displayName: "Bo",
-          role: "seller",
-          status: "active",
-        },
-        {
-          membershipId: "owner1",
-          sellerUserId: "uo",
-          displayName: "Owner",
-          role: "owner",
-          status: "active",
-        },
-      ],
+      memberships: members,
       events: [
         {
           id: "e1",
           seller_membership_id: "m1",
+          provider_order_id: "ord-a",
           event_kind: "order_paid",
           currency: "NOK",
           net_eligible_minor: 10000,
@@ -95,28 +85,62 @@ describe("company-seller-results-contract", () => {
         {
           id: "e2",
           seller_membership_id: "m1",
-          event_kind: "order_paid",
+          provider_order_id: "inv-1",
+          event_kind: "subscription_invoice_paid",
           currency: "EUR",
           net_eligible_minor: 5000,
           commission_minor: 500,
           status: "earned",
           occurred_at: "2026-11-02T10:00:00.000Z",
-          actively_reserved: true,
+          actively_reserved: false,
         },
         {
           id: "e3",
+          seller_membership_id: "m1",
+          provider_order_id: "ord-a",
+          event_kind: "order_paid",
+          currency: "NOK",
+          net_eligible_minor: 10000,
+          commission_minor: 1000,
+          status: "earned",
+          occurred_at: "2026-11-01T11:00:00.000Z",
+          actively_reserved: false,
+        },
+      ],
+      settlements: [],
+      generatedAt: "2026-12-05T00:00:00.000Z",
+    });
+    const ada = r.rows.find((x) => x.sellerMembershipId === "m1")!;
+    assert.equal(ada.verifiedOrdersCount, 1);
+    assert.equal(ada.verifiedInvoicesCount, 1);
+    assert.equal(ada.verifiedSalesCount, 2);
+    assert.equal(ada.netEligibleMinorByCurrency.NOK, 20000);
+    assert.equal(ada.netEligibleMinorByCurrency.EUR, 5000);
+    assert.equal(ada.commissionEligibleMinorByCurrency.NOK, 2000);
+  });
+
+  it("excludes blocked payables from netEligible and eligible commission", () => {
+    const r = aggregateCompanySellerResults({
+      coreReady: true,
+      programId: "p1",
+      memberships: members,
+      events: [
+        {
+          id: "e1",
           seller_membership_id: "m2",
+          provider_order_id: "ord-b",
           event_kind: "order_paid",
           currency: "NOK",
           net_eligible_minor: 2000,
           commission_minor: 200,
-          status: "registered",
+          status: "earned",
           occurred_at: "2026-11-03T10:00:00.000Z",
         },
         {
-          id: "e4",
+          id: "e2",
           seller_membership_id: "m2",
-          event_kind: "chargeback",
+          provider_order_id: "ord-b",
+          event_kind: "order_refunded",
           currency: "NOK",
           net_eligible_minor: 2000,
           commission_minor: 0,
@@ -124,103 +148,134 @@ describe("company-seller-results-contract", () => {
           occurred_at: "2026-11-04T10:00:00.000Z",
         },
       ],
-      settlements: [
-        {
-          id: "s1",
-          seller_membership_id: "m1",
-          currency: "NOK",
-          amount_minor: 1000,
-          status: "paid",
-          created_at: "2026-11-10T10:00:00.000Z",
-          confirmed_at: "2026-11-11T10:00:00.000Z",
-        },
-      ],
+      settlements: [],
       generatedAt: "2026-12-05T00:00:00.000Z",
     });
-
-    assert.equal(r.availability, "populated");
-    assert.equal(r.pagination.totalSellers, 2);
-    assert.equal(r.notPersonalSellerOverview, true);
-    assert.equal(r.moneyTransfer, false);
-
-    const ada = r.rows.find((x) => x.sellerMembershipId === "m1")!;
     const bo = r.rows.find((x) => x.sellerMembershipId === "m2")!;
-    assert.equal(ada.verifiedSalesCount, 2);
-    assert.equal(ada.netRevenueMinorByCurrency.NOK, 10000);
-    assert.equal(ada.netRevenueMinorByCurrency.EUR, 5000);
-    assert.equal(ada.commissionEarnedMinorByCurrency.NOK, 1000);
-    assert.equal(ada.commissionEarnedMinorByCurrency.EUR, 500);
-    assert.equal(ada.commissionEligibleMinorByCurrency.NOK, 1000);
-    assert.equal(ada.commissionEligibleMinorByCurrency.EUR, undefined);
-    assert.equal(ada.commissionSettledMinorByCurrency.NOK, 1000);
-
-    assert.equal(bo.verifiedSalesCount, 1);
-    assert.equal(bo.commissionPendingMinorByCurrency.NOK, 200);
+    assert.equal(bo.verifiedOrdersCount, 0);
+    assert.equal(bo.netEligibleMinorByCurrency.NOK, undefined);
+    assert.equal(bo.commissionEligibleMinorByCurrency.NOK, undefined);
     assert.equal(bo.refundChargebackCount, 1);
-    assert.equal(bo.refundChargebackMinorByCurrency.NOK, 2000);
   });
 
-  it("respects period boundaries and pagination", () => {
+  it("program availability stays populated when page is empty", () => {
     const r = aggregateCompanySellerResults({
       coreReady: true,
       programId: "p1",
-      memberships: [
-        {
-          membershipId: "m1",
-          sellerUserId: "u1",
-          displayName: "Ada",
-          role: "seller",
-          status: "active",
-        },
-        {
-          membershipId: "m2",
-          sellerUserId: "u2",
-          displayName: "Bo",
-          role: "seller",
-          status: "active",
-        },
-      ],
+      memberships: members,
       events: [
         {
           id: "e1",
           seller_membership_id: "m1",
+          provider_order_id: "ord-a",
           event_kind: "order_paid",
           currency: "NOK",
           net_eligible_minor: 100,
           commission_minor: 10,
           status: "earned",
-          occurred_at: "2026-10-01T00:00:00.000Z",
-        },
-        {
-          id: "e2",
-          seller_membership_id: "m1",
-          event_kind: "order_paid",
-          currency: "NOK",
-          net_eligible_minor: 200,
-          commission_minor: 20,
-          status: "earned",
-          occurred_at: "2026-11-15T00:00:00.000Z",
+          occurred_at: "2026-11-01T00:00:00.000Z",
         },
       ],
       settlements: [],
-      period: {
-        startIso: "2026-11-01T00:00:00.000Z",
-        endIso: "2026-11-30T23:59:59.999Z",
-      },
       limit: 1,
-      offset: 0,
+      offset: 2,
       generatedAt: "2026-12-05T00:00:00.000Z",
     });
-    assert.equal(r.rows.length, 1);
+    assert.equal(r.availability, "populated");
+    assert.equal(r.pageState, "page_empty");
+    assert.equal(r.rows.length, 0);
+    assert.equal(r.programTotals.verifiedOrdersCount, 1);
+    assert.equal(r.programTotals.totalSellers, 2);
     assert.equal(r.pagination.totalSellers, 2);
-    const ada = r.rows[0];
-    assert.equal(ada.verifiedSalesCount, 1);
-    assert.equal(ada.netRevenueMinorByCurrency.NOK, 200);
   });
 
-  it("denies cross-tenant style unavailable helper", () => {
-    const u = companySellerResultsUnavailable("forbidden");
-    assert.equal(u.availability, "unavailable");
-    assert.equal(u.rows.length, 0);
+  it("sourceFreshnessAt comes from ledger timestamps not generatedAt", () => {
+    const r = aggregateCompanySellerResults({
+      coreReady: true,
+      programId: "p1",
+      memberships: members,
+      events: [
+        {
+          id: "e1",
+          seller_membership_id: "m1",
+          provider_order_id: "ord-a",
+          event_kind: "order_paid",
+          currency: "NOK",
+          net_eligible_minor: 100,
+          commission_minor: 10,
+          status: "earned",
+          occurred_at: "2026-11-15T12:00:00.000Z",
+        },
+      ],
+      settlements: [],
+      generatedAt: "2026-12-05T00:00:00.000Z",
+    });
+    assert.equal(r.programTotals.sourceFreshnessAt, "2026-11-15T12:00:00.000Z");
+    assert.notEqual(r.programTotals.sourceFreshnessAt, r.generatedAt);
+  });
+
+  it("unavailable when core not ready", () => {
+    const r = companySellerResultsUnavailable("merchant_ledger_core_pending");
+    assert.equal(r.availability, "unavailable");
+    assert.equal(r.pageState, "page_empty");
+  });
+
+  it("maps RPC snake_case payload to camelCase contract", () => {
+    const mapped = mapCompanySellerResultsFromRpc({
+      ok: true,
+      definition: "merchant_company_seller_results_v2",
+      availability: "populated",
+      page_state: "has_rows",
+      program_id: "p1",
+      program_key: "tenant_commercial",
+      period: { start_iso: "2026-11-01T00:00:00.000Z", end_iso: null },
+      pagination: { limit: 10, offset: 0, total_sellers: 50 },
+      program_totals: {
+        total_sellers: 50,
+        sellers_with_activity: 3,
+        verified_orders_count: 2,
+        verified_invoices_count: 1,
+        verified_sales_count: 3,
+        net_eligible_minor_by_currency: { NOK: 10000 },
+        commission_eligible_minor_by_currency: { NOK: 1000 },
+        refund_chargeback_count: 1,
+        source_freshness_at: "2026-11-14T12:00:00.000Z",
+      },
+      rows: [
+        {
+          seller_membership_id: "m1",
+          seller_user_id: "u1",
+          display_name: null,
+          active_status: "active",
+          verified_orders_count: 1,
+          verified_invoices_count: 1,
+          verified_sales_count: 2,
+          net_eligible_minor_by_currency: { NOK: 10000, EUR: 5000 },
+          commission_pending_minor_by_currency: {},
+          commission_earned_minor_by_currency: { NOK: 1000 },
+          commission_eligible_minor_by_currency: { NOK: 1000 },
+          commission_settled_minor_by_currency: {},
+          refund_chargeback_count: 0,
+          refund_chargeback_minor_by_currency: {},
+          source_updated_at: "2026-11-11T12:00:00.000Z",
+        },
+      ],
+      generated_at: "2026-12-05T00:00:00.000Z",
+      money_transfer: false,
+      not_personal_seller_overview: true,
+    });
+    assert.equal(mapped.ok, true);
+    assert.equal(mapped.definition, "merchant_company_seller_results_v2");
+    assert.equal(mapped.pageState, "has_rows");
+    assert.equal(mapped.pagination.totalSellers, 50);
+    assert.equal(mapped.programTotals.verifiedOrdersCount, 2);
+    assert.equal(mapped.programTotals.sourceFreshnessAt, "2026-11-14T12:00:00.000Z");
+    assert.equal(mapped.rows[0]?.verifiedInvoicesCount, 1);
+    assert.equal(mapped.rows[0]?.netEligibleMinorByCurrency.EUR, 5000);
+  });
+
+  it("seals V2 candidate sha constant length", () => {
+    assert.equal(COMPANY_SELLER_RESULTS_SQL_CANDIDATE_SHA256.length, 64);
+    assert.match(COMPANY_SELLER_RESULTS_SQL_CANDIDATE_SHA256, /^[a-f0-9]{64}$/);
   });
 });

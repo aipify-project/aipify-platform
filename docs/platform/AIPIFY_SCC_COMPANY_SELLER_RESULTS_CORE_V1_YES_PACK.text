@@ -1,7 +1,10 @@
 AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1_YES_PACK
 Agent 4 | 2026-12-05 | helpers=0 | EXECUTED=false
-THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
-Closes Agent 2 #802 dependency: company-level seller results Core read.
+*** REJECTED FOR APPLY — use CORE_V2_STAGING_YES_PACK instead ***
+V1 sha c938ce7c… fails Integrity V2 eligibility / pagination / orders≠invoices review.
+Superseding pack: docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V2_STAGING_YES_PACK.text
+THIS FILE IS NOT AUTHORIZATION. Do not reply YES for V1.
+Closes Agent 2 #802 dependency: company-level seller results Core read (moved to V2).
 No Stripe · payouts · email · Production fixtures under this pack.
 
 ────────────────────────────────────────
