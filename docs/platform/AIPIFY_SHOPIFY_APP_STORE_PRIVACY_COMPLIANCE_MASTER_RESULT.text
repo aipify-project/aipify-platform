@@ -1,0 +1,150 @@
+AIPIFY_SHOPIFY_APP_STORE_PRIVACY_COMPLIANCE_MASTER — RESULT
+Agent 4 | 2026-12-05
+OVERALL_COMPLETE=false (owner/legal + credentials + Partner webhook config + durable redact YES pending)
+ECONOMIC_ACTIVATION=LOCKED · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+Unonight PlatformV3: untouched · No App Store submission · No merchant install · No secrets in chat
+
+Official refs used:
+- https://shopify.dev/docs/apps/build/compliance/privacy-law-compliance
+- https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements
+- https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/authorization-code-grant
+- https://shopify.dev/docs/apps/build/webhooks/verify-deliveries
+
+══════════════════════════════════════════════════════════════════════
+1) NINE-QUESTION EVIDENCE MATRIX
+══════════════════════════════════════════════════════════════════════
+Legend: VERIFIED · PARTIAL · MISSING · N/A? · OWNER/LEGAL
+
+Q1 Minimum personal data necessary for merchant value
+  Verdict: PARTIAL → improving to VERIFIED in code path for order normalize
+  Evidence: SHOPIFY_REQUESTED_SCOPES read_products/read_orders/read_inventory
+    lib/commerce-integration-center/adapters/shopify.ts
+  extractShopifyAttributionOrderSlice — IDs/qty/currency/financial only
+    lib/commerce-integration-center/shopify-privacy-minimize.ts
+  Gap: live listProducts/orders not yet bound to vault (import live 503)
+  Owner Level 1 reasons (App functionality + Analytics): noted; no Level 2 fields requested
+
+Q2 Merchant informed about personal data processed and purpose
+  Verdict: MISSING (public notice) / DRAFT ready
+  Evidence: docs/platform/AIPIFY_SHOPIFY_MERCHANT_PRIVACY_NOTICE_DRAFT.text
+  Gap: not published; legal review required; Partner listing privacy URL not set by agent
+
+Q3 Use limited to that purpose
+  Verdict: PARTIAL (policy + code intent)
+  Evidence: payment handoff excludes tracking-alone; no advertising adapters in CIC
+    lib/commerce-integration-center/payment-handoff.ts
+  Gap: OWNER/LEGAL confirm analytics scope wording; no data-sale pathways found in CIC
+
+Q4 Privacy/DPA with merchants
+  Verdict: MISSING (executed) / DRAFT ready
+  Evidence: docs/platform/AIPIFY_SHOPIFY_DPA_DRAFT.text
+  Gap: subprocessors/locations/SCCs need owner/legal confirmation before publish
+
+Q5 Respect customer consent choices
+  Verdict: OWNER/LEGAL — do not assume N/A
+  Evidence: Scopes include read_orders (protected customer data Level 1)
+  Gap: Merchant storefront consent / Shopify customer privacy API obligations for
+    analytics attribution must be reviewed by counsel; no pixel/marketing scopes requested
+  No write_customers / no checkout pixel scopes in SHOPIFY_REQUESTED_SCOPES
+
+Q6 Opt-out of data sale; is data sold/shared?
+  Verdict: PARTIAL (no sale found in CIC code) + OWNER/LEGAL for CPRA “share”
+  Evidence: No advertising/sale exporters in commerce-integration-center
+  Gap: Confirm “share” definition for analytics subprocessors in DPA; attest in Partner UI
+
+Q7 Automated decisions with legal/similarly significant effects
+  Verdict: PARTIAL — human review path exists for seller activation
+  Evidence: seller approval/seat gates; commission publish explicit
+    SELLER_SEAT_ACTIVATION / recruitment admin flows (existing Sales Partner)
+  Gap: OWNER/LEGAL assess whether commission eligibility automation needs extra
+    contest/notice language in merchant privacy notice
+
+Q8 Retention, deletion, backup lifecycle
+  Verdict: PARTIAL (ack path) / MISSING durable Production redact execution
+  Evidence: Compliance webhook ACK route
+    app/api/webhooks/shopify/compliance/route.ts
+  YES pack: docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS_YES_PACK.text
+  Gap: No durable compliance table applied; shop/redact vault delete not auto-run;
+    backup retention policy for Core backups = OWNER/INFRA
+
+Q9 Encryption at rest and in transit; logs; credentials
+  Verdict: PARTIAL → VERIFIED for credential vault crypto; PARTIAL for logs/backups
+  Evidence: AES-256-GCM vault
+    lib/app-portal/integrations/credential-crypto.ts (aes-256-gcm)
+  TLS: Production app.aipify.ai (platform hosting)
+  OAuth tokens vaulted; fingerprint only in access_summary
+    oauth/shopify/callback/route.ts
+  Gap: OWNER confirm log pipelines never persist raw Shopify bodies;
+    compliance route redacts email/phone from audit extracts (code VERIFIED)
+
+══════════════════════════════════════════════════════════════════════
+2) PAYLOAD / ISOLATION TRACE
+══════════════════════════════════════════════════════════════════════
+OAuth start (APP wizard / Shopify install):
+  authorize → callback HMAC + state + shop → token exchange (expiring=1) →
+  encryptIntegrationPortalCredential → save_app_portal_integration_connection
+Normalize order events: attribution slice only (no email/name/address mapped)
+Event inbox: stores payloadFingerprint hash, not raw body
+  lib/commerce-integration-center/event-inbox.ts
+Tenant isolation: APP portal context + program-scoped list RPC; CIC tables RLS revoke anon
+Vault rotation/revocation: existing app-portal activate/test/rotation_required patterns
+No Stripe/payout/email changes. Economic activation locked.
+Unonight PlatformV3: not modified.
+
+══════════════════════════════════════════════════════════════════════
+3) SHOPIFY REVIEW READINESS
+══════════════════════════════════════════════════════════════════════
+Public non-embedded app draft v1.0.0 — owner created Partners org/App Store draft.
+Callback: https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+App install URL (code): https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install
+Scopes: read_products, read_orders, read_inventory (least privilege for stated value)
+API version for compliance webhooks config: 2026-10 (Shopify docs)
+Legacy install setting false: owner confirms in Partners (agent cannot attest remotely)
+
+Required owner configuration changes:
+1) Set CLIENT_ID/SECRET (both Vercel projects) — ABSENT today
+2) Allowlist redirect URL exactly
+3) Set application_url to /oauth/shopify/install (Shopify-initiated; no manual shop typing on App Store install — requirement 2.3.1)
+4) Subscribe compliance webhooks URI to /api/webhooks/shopify/compliance (api_version 2026-10)
+5) Publish privacy policy / DPA URLs after legal approval
+6) Protected customer data Level 1 reasons already selected by owner (App functionality, Analytics)
+7) Billing: keep Aipify subscriptions/Stripe — do not enable Shopify Billing for this app unless separate YES
+8) Development-store test: after credentials, use Shopify CLI `webhook trigger` for compliance topics (owner)
+9) APP-side reconnect wizard still allows shop domain entry for already-logged-in merchants —
+   App Store install path must use install route (no manual domain)
+
+Gaps blocking review submission:
+- Platform credentials ABSENT
+- Partner compliance webhook subscription not verified by agent
+- Durable redact/export YES not granted
+- Privacy/DPA drafts unpublished
+- App Store install → Aipify tenant bind requires authenticated APP session (document / follow-up)
+
+Toolkit: Shopify CLI webhook trigger / Dev Dashboard logs — owner-run; no unapproved installs.
+
+══════════════════════════════════════════════════════════════════════
+4) ORDINARY CODE DELIVERED (this PR)
+══════════════════════════════════════════════════════════════════════
+- shopify-hmac.ts (+tests) OAuth hex HMAC + webhook base64 HMAC
+- shopify-privacy-minimize.ts (+tests)
+- OAuth callback HMAC verify + expiring offline token vault material
+- Shopify-initiated install route (2.3.1)
+- Compliance webhook ACK route (401 on bad HMAC)
+- Example shopify.app.toml
+- Privacy notice + DPA drafts (not published)
+- YES packs: env credentials · durable compliance execution
+- First-merchant owner steps doc (prior)
+
+══════════════════════════════════════════════════════════════════════
+5) REMAINING APPROVALS / BLOCKERS
+══════════════════════════════════════════════════════════════════════
+B1 YES shopify_app_env_credentials_production (owner sets secrets outside chat)
+B2 Partner Dashboard: compliance webhooks + privacy URLs + App URL = install route
+B3 YES shopify_compliance_webhooks_durable_execution (vault delete / durable table)
+B4 Legal approval to publish privacy notice + DPA
+B5 Owner-authorized first merchant connect (after B1) — separate existing journey
+B6 Economic activation LOCKED
+B7 No App Store submission until B1–B4 satisfied
+
+STOP. OVERALL_COMPLETE=false.
+END.

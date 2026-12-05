@@ -12,6 +12,7 @@ import {
   fingerprintShopifyToken,
   normalizeShopifyShopDomain,
 } from "@/lib/commerce-integration-center/shopify-oauth";
+import { verifyShopifyOAuthCallbackHmac } from "@/lib/commerce-integration-center/shopify-hmac";
 import { SHOPIFY_REQUESTED_SCOPES } from "@/lib/commerce-integration-center/adapters/shopify";
 
 const OAUTH_COOKIE = "aipify_cic_shopify_oauth";
@@ -51,6 +52,15 @@ export async function GET(request: Request) {
       return redirectWith(request, { oauth: "denied", reason: "missing_code_or_state" });
     }
 
+    if (
+      !verifyShopifyOAuthCallbackHmac({
+        searchParams: url.searchParams,
+        clientSecret: platform.clientSecret,
+      })
+    ) {
+      return redirectWith(request, { oauth: "denied", reason: "hmac_invalid" });
+    }
+
     const cookieStore = await cookies();
     const raw = cookieStore.get(OAUTH_COOKIE)?.value;
     cookieStore.delete(OAUTH_COOKIE);
@@ -84,7 +94,17 @@ export async function GET(request: Request) {
       return redirectWith(request, { oauth: "denied", reason: exchanged.error });
     }
 
-    const encrypted = encryptIntegrationPortalCredential(exchanged.accessToken);
+    // Vault stores access token; refresh token (if present) stored as opaque companion secret material.
+    const vaultMaterial = exchanged.refreshToken
+      ? JSON.stringify({
+          access_token: exchanged.accessToken,
+          refresh_token: exchanged.refreshToken,
+          expires_in: exchanged.expiresIn,
+          refresh_token_expires_in: exchanged.refreshTokenExpiresIn,
+          scope: exchanged.scope,
+        })
+      : exchanged.accessToken;
+    const encrypted = encryptIntegrationPortalCredential(vaultMaterial);
     const fingerprint = fingerprintShopifyToken(exchanged.accessToken);
 
     const supabase = await createClient();
@@ -102,6 +122,8 @@ export async function GET(request: Request) {
         encryption_key_fingerprint: encrypted.keyFingerprint,
         envelope_version: encrypted.envelopeVersion,
         organization_id: session.organization_id ?? null,
+        expiring_offline: Boolean(exchanged.refreshToken),
+        // Never store raw token/PII in access_summary.
       },
     });
 

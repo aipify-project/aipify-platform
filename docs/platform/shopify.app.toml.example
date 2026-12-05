@@ -1,0 +1,22 @@
+# EXAMPLE ONLY — owner configures in Shopify Partners / CLI. No secrets in this file.
+# api_version per Shopify privacy compliance docs (2026-10).
+
+name = "Aipify Sales Partner"
+client_id = "REPLACE_WITH_PARTNERS_CLIENT_ID"
+application_url = "https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install"
+embedded = false
+
+[access_scopes]
+scopes = "read_products,read_orders,read_inventory"
+
+[auth]
+redirect_urls = [
+  "https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback"
+]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "https://app.aipify.ai/api/webhooks/shopify/compliance"

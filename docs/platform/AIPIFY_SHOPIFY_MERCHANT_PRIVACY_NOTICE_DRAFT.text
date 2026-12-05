@@ -1,0 +1,62 @@
+AIPIFY SALES PARTNER — MERCHANT PRIVACY NOTICE (DRAFT)
+Status: DRAFT · LEGAL REVIEW REQUIRED · DO NOT PUBLISH WITHOUT OWNER APPROVAL
+Contact: partners@aipify.ai · Controller: Aipify Group AS
+Date: 2026-12-05 | Agent 4
+
+This draft describes intended processing for the public Shopify app “Aipify Sales Partner”.
+It is not legal advice and is not an attestation.
+
+1. Who we are
+Aipify Group AS (“Aipify”) provides the Aipify Business Operating System (ABOS) and the
+Sales Partner commerce integration that merchants may install from the Shopify App Store.
+
+2. Personal data we process (minimum necessary)
+For App functionality and Analytics (Shopify protected customer data Level 1 reasons):
+- Shop identifiers (shop domain, shop id)
+- Product/catalog identifiers, titles, variants, images, prices, currencies, collections
+- Order/line/variant IDs, quantities, financial/refund status, currency, paid timestamps
+  needed for sales attribution and commission eligibility
+We do not intend to store customer names, emails, phone numbers, or postal addresses for
+Sales Partner attribution. If Shopify payloads contain such fields, application code is
+designed to extract attribution IDs only and not persist customer contact fields.
+
+3. Purposes
+- Connect the merchant store to Aipify Sales Partner (OAuth)
+- Import catalog drafts and attribute verified sales to sellers under merchant rules
+- Operate commission eligibility with human merchant/admin review
+- Analytics limited to connection health, import counts, and attribution outcomes
+No sale of personal data. No advertising use of Shopify customer data.
+
+4. Legal bases / merchant responsibility
+Merchants remain responsible for their storefront privacy notices and customer consent
+where required. Aipify processes merchant-authorized store data as a processor/service
+provider under the merchant’s instructions and the Aipify DPA (draft).
+
+5. Sharing / subprocessors (draft list — confirm before publish)
+- Hosting: Vercel (application)
+- Database / auth: Supabase (Aipify Core)
+- Payments for Aipify subscriptions: Stripe (Aipify billing — not Shopify Billing API)
+Exact subprocessor list and locations require owner/legal confirmation before publication.
+
+6. Retention
+- OAuth credentials: retained while the connection is active; revoked on disconnect /
+  shop/redact (within Shopify’s timelines except lawful retention)
+- Attribution events: retention aligned to merchant program / accounting needs (owner policy)
+- Compliance webhook acknowledgements: retained as audit evidence with IDs only
+
+7. Rights
+Merchants and their customers may exercise rights via the merchant and Shopify’s
+customers/data_request and customers/redact flows. Aipify responds to mandatory Shopify
+compliance webhooks. Contact partners@aipify.ai for merchant privacy requests.
+
+8. Security
+TLS in transit. Integration credentials encrypted at rest (AES-256-GCM vault). Access
+control via Aipify tenant membership and role permissions. Secrets are not returned to
+browsers after save.
+
+9. Automated decisions
+Seller commission eligibility and seat activation involve automated scoring/gates but
+final seller approval/activation remains human-controlled in the merchant admin.
+Merchants can contest outcomes through Aipify APP admin workflows.
+
+END OF DRAFT — NOT FOR PUBLICATION WITHOUT OWNER/LEGAL APPROVAL.

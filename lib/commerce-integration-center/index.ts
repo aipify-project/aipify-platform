@@ -137,6 +137,17 @@ export {
 } from "./live-oauth-vault-gate";
 
 export {
+  verifyShopifyOAuthCallbackHmac,
+  verifyShopifyWebhookHmacBase64,
+} from "./shopify-hmac";
+
+export {
+  assertNoForbiddenShopifyCustomerFields,
+  extractShopifyAttributionOrderSlice,
+  redactShopifyCompliancePayloadForAudit,
+} from "./shopify-privacy-minimize";
+
+export {
   OPERATIONAL_REGISTER_PERSISTENCE,
   archiveOperationalProduct,
   clearOperationalRegisterForTests,

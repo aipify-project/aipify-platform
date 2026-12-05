@@ -6,6 +6,7 @@
  */
 
 import { verifyHmacSha256Hex } from "../event-inbox";
+import { extractShopifyAttributionOrderSlice } from "../shopify-privacy-minimize";
 import type { CicAdapterContract } from "../types";
 import type { CicCommerceAdapter, CicListProductsPage } from "./types";
 
@@ -84,29 +85,19 @@ export const shopifyAdapter: CicCommerceAdapter = {
   normalizeEvent(opts) {
     try {
       const body = JSON.parse(opts.rawBody) as Record<string, unknown>;
-      const id = String(body.id ?? body.order_id ?? "");
-      if (!id) return { error: "invalid_payload" };
-      const financial = String(body.financial_status ?? "");
-      const paidCaptured = financial === "paid" || financial === "partially_refunded";
-      const currency = typeof body.currency === "string" ? body.currency : null;
-      const total =
-        typeof body.total_price === "string"
-          ? Math.round(Number(body.total_price) * 100)
-          : null;
+      // Attribution-safe slice only — never map customer email/name/address into CIC events.
+      const slice = extractShopifyAttributionOrderSlice(body);
+      if ("error" in slice) return { error: "invalid_payload" };
       return {
-        canonicalType: paidCaptured ? "order_paid" : "order_created",
-        providerEventId: `shopify_order_${id}`,
-        externalOrderId: id,
-        externalPaymentId:
-          typeof body.checkout_token === "string" ? body.checkout_token : null,
-        economicOrderId: `shopify:${id}`,
-        currency,
-        netEligibleMinor: Number.isFinite(total) ? total : null,
-        paidCaptured,
-        occurredAt:
-          typeof body.created_at === "string"
-            ? body.created_at
-            : new Date().toISOString(),
+        canonicalType: slice.paidCaptured ? "order_paid" : "order_created",
+        providerEventId: `shopify_order_${slice.externalOrderId}`,
+        externalOrderId: slice.externalOrderId,
+        externalPaymentId: null,
+        economicOrderId: `shopify:${slice.externalOrderId}`,
+        currency: slice.currency,
+        netEligibleMinor: slice.netEligibleMinor,
+        paidCaptured: slice.paidCaptured,
+        occurredAt: slice.occurredAt,
       };
     } catch {
       return { error: "invalid_payload" };
