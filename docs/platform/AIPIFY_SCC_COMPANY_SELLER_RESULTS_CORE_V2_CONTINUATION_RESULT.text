@@ -94,10 +94,23 @@ OUT: dashboard redesign · payouts · Stripe · email · Prod fixtures · ledger
 OUT: Commerce Integration Center
 
 ────────────────────────────────────────
+RELEASE EVIDENCE (code only)
+────────────────────────────────────────
+PR=https://github.com/aipify-project/aipify-platform/pull/808
+MERGED=true
+merge_commit=902c36af18a59824c652065cdf6280459d4d3f1b
+pr_head=d2ff6d0da298016094f1b4f0f283fd0ae6fbadbe
+Vercel aipify-platform=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/445mC83vc6CfQt59acKLKd6frQex
+Vercel aipify-platform-iz5z=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/HjGA3bSih1stHswrmoeWuYxMokyp
+unit_tests=company-seller-results-contract.test.ts 9/9 PASS
+
+────────────────────────────────────────
 VERDICT
 ────────────────────────────────────────
-CODE_COMPLETE=true (after this PR merges/LIVE)
+CODE_COMPLETE=true
 SQL_APPLIED=false
 OPERATIONAL=false
-OVERALL_COMPLETE=false (awaits Staging YES + E2E + separate Production YES)
+OVERALL_COMPLETE=false (awaits Staging YES + authenticated E2E + separate Production YES)
 STOP before SQL apply.
