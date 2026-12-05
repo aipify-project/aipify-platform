@@ -1,0 +1,8 @@
+external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref
+accept-identity-seven,no,platform_admin|app_customer,security,mfa,,,Hvordan aktiverer jeg MFA?,Åpne sikkerhetsinnstillingene og aktiver tofaktor.,/app/settings/security,accept-pack-1x7
+accept-identity-seven,en,platform_admin|app_customer,security,mfa,,,How do I enable MFA?,Open security settings and enable two-factor authentication.,/app/settings/security,accept-pack-1x7
+accept-identity-seven,sv,platform_admin|app_customer,security,mfa,,,Hur aktiverar jag MFA?,Öppna säkerhetsinställningarna och aktivera tvåfaktorsautentisering.,/app/settings/security,accept-pack-1x7
+accept-identity-seven,da,platform_admin|app_customer,security,mfa,,,Hvordan aktiverer jeg MFA?,Åbn sikkerhedsindstillingerne og aktiver tofaktorgodkendelse.,/app/settings/security,accept-pack-1x7
+accept-identity-seven,pl,platform_admin|app_customer,security,mfa,,,Jak włączyć MFA?,Otwórz ustawienia bezpieczeństwa i włącz uwierzytelnianie dwuskładnikowe.,/app/settings/security,accept-pack-1x7
+accept-identity-seven,uk,platform_admin|app_customer,security,mfa,,,Як увімкнути MFA?,Відкрийте налаштування безпеки та увімкніть двофакторну автентифікацію.,/app/settings/security,accept-pack-1x7
+accept-identity-seven,es,platform_admin|app_customer,security,mfa,,,¿Cómo activo MFA?,Abra la configuración de seguridad y active la autenticación en dos factores.,/app/settings/security,accept-pack-1x7

@@ -1,16 +1,18 @@
 AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_YES_PACK_V1
 Date: 2026-12-05
 Agent: 5
-Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Status: SUPERSEDED FOR APPLY — use Staging-first pack first
 Purpose: Durable Core category/subcategory tree + external_id knowledge identity for FAQ/Articles
+Staging-first pack (authoritative for apply now):
+  docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_YES_PACK_V1.text
+  Token: YES_STAGING_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_AUEDUGIH
 
-Exact YES token:
+Production token (DO NOT USE until Staging PASS + separate Production YES pack):
 YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX
 
-Also require:
+Also require (Production only, later):
 AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_EXECUTE=1
 AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
-(Optional Staging-first: OBSERVED_PROJECT_REF=auedugihkduoaikfusqe with separate Staging token if owner requires)
 
 ════════════════════════════════════════════════════════════════════════
 WHY

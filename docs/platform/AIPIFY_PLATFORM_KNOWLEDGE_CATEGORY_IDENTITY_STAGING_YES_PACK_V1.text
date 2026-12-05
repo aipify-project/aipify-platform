@@ -1,0 +1,117 @@
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: FORBIDDEN for this pack (qbcqoixhrvhnuwphefvw = NO WRITE)
+Supersedes incomplete Production-first stub pack pointer for category identity until Staging PASS.
+
+Exact YES token:
+YES_STAGING_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_AUEDUGIH
+
+Also require for any write:
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_EXECUTE=1
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+Durable category/subcategory persistence + locale-aware knowledge identity
+(external_id + locale) with draft-only import and duplicate prevention.
+
+Does NOT enable bulk publication.
+Does NOT flip AUTHENTICATED_ACTOR_E2E.
+Does NOT mutate UnoNight / customer FAQ tables.
+Does NOT create Production fixtures.
+
+Locale contract (Agent 5 ↔ Agent 3 Global Language Center):
+- Authoritative enablement: lib/i18n/config.ts + lib/i18n/customer-active-locale-registry.ts
+- lib/platform-kompis/locale-contract.ts
+- Forbidden: competing SQL locale registry table
+- Apply SQL only stores BCP47 tags and widens legacy KE localization CHECK
+
+════════════════════════════════════════════════════════════════════════
+ENVIRONMENT BINDING
+════════════════════════════════════════════════════════════════════════
+Staging project_ref = auedugihkduoaikfusqe
+Production project_ref = qbcqoixhrvhnuwphefvw → FORBIDDEN for this token
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT (read-only before apply)
+════════════════════════════════════════════════════════════════════════
+1) Confirm Management API target project_ref == auedugihkduoaikfusqe
+2) Run verify RO candidate (expect categories table/RPC absent or prior partial)
+3) Record tenant_public_companion_faq_items.total (preservation baseline)
+4) Confirm no Production ref in EXECUTE env
+
+════════════════════════════════════════════════════════════════════════
+POSTFLIGHT (read-only after apply)
+════════════════════════════════════════════════════════════════════════
+1) Re-run verify RO — expect:
+   has_platform_knowledge_categories=true
+   has_import_rpc=true
+   ke_columns all true
+   categories.roots>=9 · categories.subs>=6
+   duplicate_index_present=true
+2) FAQ total unchanged vs preflight baseline
+3) No Production writes
+
+════════════════════════════════════════════════════════════════════════
+OWNER ACCEPTANCE TESTS (Staging only — after apply YES)
+════════════════════════════════════════════════════════════════════════
+A) Five questions / five languages / five category+subcategory pairs
+   CSV: docs/platform/acceptance/staging_knowledge_five_questions_five_locales.csv
+   Locales: no · en · sv · da · pl
+   Verify:
+     1 correct category_key
+     2 correct subcategory_key
+     3 language filtering
+     4 audience_keys assignment
+     5 persistence after page reload
+     6 duplicate prevention on repeated import (same external_id+locale)
+     7 all rows remain workflow_status=draft
+     8 ownership_scope=aipify_internal only
+
+B) One knowledge identity / seven languages
+   CSV: docs/platform/acceptance/staging_knowledge_one_identity_seven_locales.csv
+   external_id=accept-identity-seven
+   Locales: no · en · sv · da · pl · uk · es (Agent 3 active registry)
+   Verify: UI groups under one stable knowledge identity; 7 locale variants
+
+Import via: import_platform_knowledge_draft RPC / Knowledge Center CSV draft path
+(never bulk publish).
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256 (immutable apply/rollback/verify)
+════════════════════════════════════════════════════════════════════════
+Repo: https://github.com/aipify-project/aipify-platform
+Package commit: (filled after seal push)
+PR: https://github.com/aipify-project/aipify-platform/pull/835
+
+1) Apply
+   Path: docs/platform/sql-candidates/20261205194000_staging_platform_knowledge_category_identity_v1.sql
+   Mirror: docs/sql-candidates/ · supabase/migrations/candidates/
+   SHA256: af97295e6dc8b9f01825ab08abb15d90dcd3d0d1652d3e5fb3d560fbf88330ac
+
+2) Rollback
+   Path: docs/platform/sql-candidates/staging_platform_knowledge_category_identity_rollback_v1.sql
+   SHA256: 622835e0a5355e8da8287228d7f6cb43cb0e672bdaabf9d8420986b78a0d1099
+
+3) Verify RO (preflight/postflight)
+   Path: docs/platform/sql-candidates/staging_platform_knowledge_category_identity_verify_readonly_v1.sql
+   SHA256: e3b3032f83f187690843a6b5fefa6f02869db2bf87855792b44de324090b44a3
+
+4) Acceptance CSV A
+   Path: docs/platform/acceptance/staging_knowledge_five_questions_five_locales.csv
+   SHA256: 53a133b4b593c748b1df1107fd342d2a4d502b5c9f75f45f75912c197a2e443d
+
+5) Acceptance CSV B
+   Path: docs/platform/acceptance/staging_knowledge_one_identity_seven_locales.csv
+   SHA256: 78f84d19c83cf75fbe1e02815d4bd52065737f88da7b65bfa8982e23159d6ec4
+
+6) This YES PACK
+   Path: docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_YES_PACK_V1.text
+
+EXCLUDED: Stripe · email · Production SQL · UnoNight mutation · Global Analytics · bulk publish · Production fixtures
+
+Owner: reply with exact Staging token + EXECUTE=1 + OBSERVED_PROJECT_REF=auedugihkduoaikfusqe only when approving apply.

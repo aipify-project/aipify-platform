@@ -1,0 +1,6 @@
+external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref
+accept-q-install-no,no,platform_admin|platform_support,install,wordpress,,,Hvordan installerer jeg Aipify?,Åpne Install-veiviseren i APP og følg trinnene.,/app/install,accept-pack-5x5
+accept-q-subscription-en,en,app_customer,subscription,plans,,,How do subscription plans work?,Open Billing in APP to review the active agreement.,/app/settings/billing,accept-pack-5x5
+accept-q-team-sv,sv,app_customer|platform_support,team,roles,,,Hur hanterar jag teamroller?,Öppna Team i APP och tilldela roller enligt behörighet.,/app/team,accept-pack-5x5
+accept-q-support-da,da,platform_support,support,tickets,,,Hvordan opretter jeg en supportsag?,Åbn Support i APP og opret en sag med klar beskrivelse.,/app/support,accept-pack-5x5
+accept-q-onboarding-pl,pl,app_customer,onboarding,first-login,,,Jak zacząć po pierwszym logowaniu?,Otwórz APP Command Center i dokończ kroki onboardingowe.,/app/command-center,accept-pack-5x5
