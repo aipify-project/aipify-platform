@@ -7,6 +7,9 @@ import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import {
+  labelKompisKnowledgeVideoLocale,
+  labelKompisKnowledgeVideoPanelRef,
+  labelKompisKnowledgeVideoProductRef,
   labelKompisKnowledgeVideoSource,
   labelKompisKnowledgeVideoStatus,
   listKompisKnowledgeVideoCaptionLocales,
@@ -75,11 +78,13 @@ function RefChipPicker({
   selected,
   onChange,
   label,
+  formatOption,
 }: {
   options: string[];
   selected: string[];
   onChange: (next: string[]) => void;
   label: string;
+  formatOption: (ref: string) => string;
 }) {
   return (
     <fieldset>
@@ -103,7 +108,7 @@ function RefChipPicker({
                 )
               }
             >
-              {ref}
+              {formatOption(ref)}
             </button>
           );
         })}
@@ -277,7 +282,7 @@ export function KompisKnowledgeVideoCard({
                       )
                     }
                   >
-                    {code}
+                    {labelKompisKnowledgeVideoLocale(code, locale)}
                   </button>
                 );
               })}
@@ -288,12 +293,14 @@ export function KompisKnowledgeVideoCard({
             options={productOptions}
             selected={editProducts}
             onChange={setEditProducts}
+            formatOption={(ref) => labelKompisKnowledgeVideoProductRef(ref, locale)}
           />
           <RefChipPicker
             label={labels.fieldPanelRefs}
             options={panelOptions}
             selected={editPanels}
             onChange={setEditPanels}
+            formatOption={(ref) => labelKompisKnowledgeVideoPanelRef(ref)}
           />
           <button
             type="button"

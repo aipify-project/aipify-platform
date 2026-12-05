@@ -1,0 +1,87 @@
+AIPIFY_PLATFORM_KOMPIS_OWNER_QA_FINAL_CLOSURE_V2_RESULT
+Date: 2026-12-05
+Agent: 5
+Authority: AIPIFY_PLATFORM_KOMPIS_OWNER_QA_FINAL_CLOSURE_V2-Agent5.text
+
+OVERALL_COMPLETE=false
+Reason: P0–P2 code delivered on branch; P3/P4 partial safe display fixes; authenticated Owner QA visual NOT_RUN; merge/LIVE pending green gates + owner merge if gh Forbidden.
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+
+FUNCTIONAL_COMPLETE=partial
+DESIGN_COMPLETE=false (code aligned; owner visual separate)
+LAYOUT_COMPLETE=false
+I18N_COMPLETE=true (reused existing keys; nav.knowledgeCenter for page title)
+OWNER_QA_COMPLETE=false
+PRODUCTION_SQL_COMPLETE=true (unchanged; not reapplied)
+PRODUCTION_STORAGE_COMPLETE=true (unchanged)
+#796 MERGED=true ac9fb4b01 on origin/main (includes prior video UI)
+DEPLOY_LIVE=verify pending after this PR merges
+
+════════════════════════════════════════════════════════════════════════
+P0 – Shared Kompis overlay
+════════════════════════════════════════════════════════════════════════
+
+Sources: PlatformKompisAssistantShell; lib/design/overlay-layer.ts
+Change: createPortal(document.body) + AipifyOverlayClasses companion z-[70] + backdrop z-[60]; sticky composer; localized knowledgeCenter page title via platform.nav.knowledgeCenter
+Imports: AIPIFY_ICONS (action.close/expand/collapse, comm.messages), AipifyOverlayClasses
+NOT_RUN: authenticated Platform/APP overlay stacking browser proof
+
+════════════════════════════════════════════════════════════════════════
+P1 – Knowledge Evolution
+════════════════════════════════════════════════════════════════════════
+
+Sources: KnowledgeEvolutionCenterPanel
+Change: PlatformLayoutClasses width; KPI cards with purple icon wells (nav.knowledge, comm.support, nav.insights); product/panel chip pickers from targeting register + display labels (no comma raw keys)
+NOT_RUN: Staging knowledge read/write/review with auth
+
+════════════════════════════════════════════════════════════════════════
+P2 – Video library
+════════════════════════════════════════════════════════════════════════
+
+Sources: KompisKnowledgeVideoAdminPanel, Card, display-labels.ts
+Change: library-first KPIs (total/published/draft/archived excluding SYNTH_KV fixtures); compact add toggle; search+status filter; localized product/panel/locale chips; existing signed lifecycle preserved
+NOT_RUN: Staging MP4 lifecycle + audience negative cases with auth
+No Prod fixture create/delete
+
+════════════════════════════════════════════════════════════════════════
+P3 – Brain / Decision / Learning
+════════════════════════════════════════════════════════════════════════
+
+Decision Center: replace hanging text loading with AipifyLoader; empty/error retry without fake data
+Learning Queue / Global Patterns / Intelligence Settings: no code change this pass (read-only provenance deeper pass deferred) — NOT_RUN auth browser
+Self note: Communication Center handoff remains Agent 3
+
+════════════════════════════════════════════════════════════════════════
+P4 – Self-Healing
+════════════════════════════════════════════════════════════════════════
+
+Sources: PlatformSelfHealingPanel
+Change: suppress active live-presence strip when attempts KPI is 0 (stale presence vs zero metrics); numeric placeholders use 0 not dash; no execute/retry webhook actions added
+NOT_RUN: Staging safe mocks
+
+════════════════════════════════════════════════════════════════════════
+DESIGN RULE UPDATE
+════════════════════════════════════════════════════════════════════════
+
+.cursor/rules/aipify-global-design-standard.mdc — added capitalization + shared overlay layer requirements (coordinated narrow edit)
+
+════════════════════════════════════════════════════════════════════════
+RELEASE
+════════════════════════════════════════════════════════════════════════
+
+Branch: agent/kompis-knowledge-video-sql-v2-security
+PR: open against main after push (extend #796 closed — new commits on same branch need PR)
+No new SQL · no public publish · no paid API · no Website Kompis chain · no commercial Core regression intended
+
+Owner visual QA URLs:
+- https://app.aipify.ai/platform/knowledge/evolution-center
+- https://app.aipify.ai/platform/kompis-ai (if mounted)
+- Platform/APP Kompis overlay open/close/scroll/sticky composer
+- Videos tab library KPI + add form + filters
+- Decision Center load
+- Self-Healing with zero attempts
+
+STOP.

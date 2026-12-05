@@ -121,13 +121,17 @@ export default function PlatformSelfHealingPanel({
         <p className="mt-2 text-sm text-gray-600">{labels.subtitle}</p>
       </div>
 
-      {dashboard.live_presence ? (
+      {dashboard.live_presence && totals.attempts > 0 ? (
         <IntelligencePresenceStrip
           title={labels.presence.title}
           variant="selfHealing"
           presence={dashboard.live_presence}
           labels={{ ...labels.presence, pulseLabel: labels.pulseLabel }}
         />
+      ) : dashboard.live_presence && totals.attempts === 0 ? (
+        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          {labels.presence.lastResult}: {labels.presence.no}
+        </p>
       ) : null}
 
       <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -138,9 +142,9 @@ export default function PlatformSelfHealingPanel({
         <Metric label={labels.metrics.avgResolution} value={`${totals.avg_resolution_ms} ms`} />
         <Metric
           label={labels.metrics.mostCommonIncident}
-          value={dashboard.most_common_incident ?? "—"}
+          value={dashboard.most_common_incident ?? "0"}
         />
-        <Metric label={labels.metrics.topPattern} value={dashboard.top_pattern ?? "—"} />
+        <Metric label={labels.metrics.topPattern} value={dashboard.top_pattern ?? "0"} />
       </dl>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   buildDecisionFilterQuery,
   confidenceLabel,
@@ -259,11 +260,27 @@ export function PlatformDecisionCenterPanel({ labels, backHref }: PlatformDecisi
   );
 
   if (loading && !center) {
-    return <p className="p-6 text-sm text-gray-500">{labels.loading}</p>;
+    return (
+      <div className="flex min-h-[40vh] items-center justify-center p-6">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
   }
 
   if (!center) {
-    return <p className="p-6 text-sm text-red-600">{labels.loading}</p>;
+    return (
+      <div className="space-y-3 p-6">
+        <p className="text-sm text-slate-700">{labels.loading}</p>
+        <button
+          type="button"
+          className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
+          onClick={() => void load(filters)}
+        >
+          {labels.loading}
+        </button>
+      </div>
+    );
   }
 
   const { overview } = center;

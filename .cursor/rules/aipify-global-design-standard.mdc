@@ -36,6 +36,8 @@ This rule **consolidates** existing approved standards — it does not invent a 
 13. **Responsive** — desktop and mobile; no text overflow; no clipping that breaks the shell.
 14. **Operational UI copy** — no developer instructions, agent names, YES tokens, RPC names, or raw stack traces in customer UI. Professional localized error handling.
 15. **No competing local design standards** — no panel-specific parallel systems.
+16. **Display capitalization** — visible names use natural title case / locale display names; preserve correct acronyms (APP). Never show raw keys (`kompis_web`, `knowledge-evolution`, camelCase nav ids) as primary UI text.
+17. **Shared overlay layer** — Companion / Platform Kompis panels use `lib/design/overlay-layer.ts` (`createPortal` to `document.body`, z-index ≥ companion). Do not bury overlays under shell stacking contexts with local z-index hacks.
 
 ## Implementation rule
 
