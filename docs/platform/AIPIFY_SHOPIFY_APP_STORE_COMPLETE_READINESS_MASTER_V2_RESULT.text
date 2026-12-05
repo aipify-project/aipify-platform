@@ -107,6 +107,7 @@ EXACT OUTSTANDING OWNER APPROVALS
 9) YES shopify_app_store_submit_aipify_sales_partner (only after 1–8)
 10) Ordinary code merge to main / Production deploy for durable+billing contract
     (allowed when checks green — not a protected SQL/legal/submit token)
+    PR: https://github.com/aipify-project/aipify-platform/pull/890
 
 ══════════════════════════════════════════════════════════════════════
 REMAINING BLOCKERS
