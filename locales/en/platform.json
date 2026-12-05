@@ -9380,7 +9380,8 @@
       "deployments": "Publishing",
       "websiteVerification": "Website verification",
       "verificationHistory": "History",
-      "kompis": "Buddy"
+      "kompis": "Buddy",
+      "actionCenter": "Action Center"
     },
     "auditLogs": {
       "title": "Event log",
@@ -9392,7 +9393,23 @@
       "empty": "No platform actions recorded yet.",
       "loadError": "Could not load the platform actions feed.",
       "retry": "Try again",
-      "openActions": "Open Action Center"
+      "openActions": "Open Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publishing",
@@ -9407,6 +9424,16 @@
       "empty": "No platform updates recorded yet.",
       "loadError": "Could not load publishing history.",
       "retry": "Try again"
+    },
+    "actionCenter": {
+      "title": "Action Center",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "supportCenter": {
@@ -10410,7 +10437,7 @@
     "period30d": "30 days",
     "period12m": "12 months",
     "periodNote": "Period applies to trend series only. Snapshot metrics stay current.",
-    "periodSeriesUnavailable": "Period charts are unavailable until verified sales and growth series are provided. Today (Europe/Oslo) and rolling 24 hours remain available.",
+    "periodSeriesUnavailable": "Period cash uses verified collected cash from Finance — not unconfirmed sales.",
     "refresh": "Refresh",
     "attentionTitle": "Needs your attention",
     "attentionAllClear": "All clear — verified sources show nothing requiring action.",
@@ -10424,7 +10451,7 @@
     "chartTableAlt": "Table view",
     "chartUnavailableTitle": "Sales trend chart unavailable",
     "productRevenueUnavailable": "Product revenue bars are unavailable until a verified product-sales series is linked.",
-    "mrrArrUnavailable": "MRR and ARR are unavailable until recurring agreement math is verified from Finance readers.",
+    "mrrArrUnavailable": "MRR/ARR unavailable until verified recurring agreements exist in Finance.",
     "supportResolved": "Resolved requests",
     "tabs": {
       "overview": "Overview",

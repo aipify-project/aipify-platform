@@ -82,6 +82,19 @@ export function PlatformHealthOperationsCenterPanel({
         setLoadError(false);
         return;
       }
+      // Prefer honest projection shell over hard failure for non-auth errors
+      if (!res.ok && res.status !== 401 && res.status !== 403) {
+        const parsedSoft = parsePlatformHealthOperationsCenter(payload);
+        if (parsedSoft) {
+          setCenter(parsedSoft);
+          setLoadError(false);
+          return;
+        }
+        setCenter(null);
+        setContractMissing(true);
+        setLoadError(false);
+        return;
+      }
       if (!res.ok) {
         setCenter(null);
         setLoadError(true);
@@ -89,8 +102,10 @@ export function PlatformHealthOperationsCenterPanel({
       }
       const parsed = parsePlatformHealthOperationsCenter(payload);
       if (!parsed) {
+        // Empty / unparsable Core payload → configured-unavailable shell, not rose error
         setCenter(null);
-        setLoadError(true);
+        setContractMissing(true);
+        setLoadError(false);
         return;
       }
       setCenter(parsed);
@@ -143,9 +158,9 @@ export function PlatformHealthOperationsCenterPanel({
         className="m-6 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 sm:flex-row sm:items-start sm:justify-between"
       >
         <div className="min-w-0">
-          <h2 className="text-base font-semibold text-amber-950">{labels.loadErrorTitle}</h2>
-          <p className="mt-1 text-sm text-amber-900/90">{labels.unknownVerified}</p>
-          <p className="mt-2 text-xs text-amber-800/80">{labels.emptyState}</p>
+          <h2 className="text-base font-semibold text-amber-950">{labels.unknownVerified}</h2>
+          <p className="mt-1 text-sm text-amber-900/90">{labels.emptyState}</p>
+          <p className="mt-2 text-xs text-amber-800/80">{labels.loadErrorMessage}</p>
         </div>
         <button
           type="button"

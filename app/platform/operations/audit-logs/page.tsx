@@ -45,14 +45,31 @@ export default async function PlatformOperationsAuditLogsPage() {
         <PlatformActionsListPanel
           locale={locale}
           statusFilter={null}
-          showActions
+          showActions={false}
           hideHeader
+          historyTable
           labels={{
             ...actionLabels,
             title: t("platform.driftHub.auditLogs.title"),
             subtitle: t("platform.driftHub.auditLogs.subtitle"),
             empty: t("platform.driftHub.auditLogs.empty"),
             loadError: t("platform.driftHub.auditLogs.loadError"),
+            historySearch: t("platform.driftHub.auditLogs.historySearch"),
+            historyIncludeDemo: t("platform.driftHub.auditLogs.historyIncludeDemo"),
+            historyDemoBadge: t("platform.driftHub.auditLogs.historyDemoBadge"),
+            historyDemoNote: t("platform.driftHub.auditLogs.historyDemoNote"),
+            historyOpenDetails: t("platform.driftHub.auditLogs.historyOpenDetails"),
+            historyCloseDetails: t("platform.driftHub.auditLogs.historyCloseDetails"),
+            historyColumns: {
+              timestamp: t("platform.driftHub.auditLogs.historyColumns.timestamp"),
+              event: t("platform.driftHub.auditLogs.historyColumns.event"),
+              customer: t("platform.driftHub.auditLogs.historyColumns.customer"),
+              environment: t("platform.driftHub.auditLogs.historyColumns.environment"),
+              source: t("platform.driftHub.auditLogs.historyColumns.source"),
+              risk: t("platform.driftHub.auditLogs.historyColumns.risk"),
+              result: t("platform.driftHub.auditLogs.historyColumns.result"),
+              details: t("platform.driftHub.auditLogs.historyColumns.details"),
+            },
           }}
         />
       </div>

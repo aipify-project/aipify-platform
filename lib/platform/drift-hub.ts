@@ -16,6 +16,7 @@ export type DriftHubTabId =
   | "overview"
   | "platformHealth"
   | "installations"
+  | "actionCenter"
   | "auditLogs"
   | "pilot"
   | "deployments"
@@ -50,6 +51,12 @@ export const DRIFT_OPERATIONS_TABS: readonly DriftHubTab[] = [
     href: "/platform/installations",
     labelKey: "platform.driftHub.tabs.installations",
     legacyNavId: "installationOversight",
+  },
+  {
+    id: "actionCenter",
+    href: "/platform/operations/actions",
+    labelKey: "platform.driftHub.tabs.actionCenter",
+    legacyNavId: "actions",
   },
   {
     id: "auditLogs",
@@ -102,10 +109,13 @@ export const PUBLISH_AND_VERIFY_HREF = "/platform/operations/deployments";
 export function isDriftOperationsPath(pathname: string): boolean {
   if (pathname.startsWith("/platform/operations/overview")) return true;
   if (pathname.startsWith("/platform/operations/platform-health")) return true;
+  if (pathname.startsWith("/platform/operations/actions")) return true;
   if (pathname.startsWith("/platform/operations/audit-logs")) return true;
   if (pathname.startsWith("/platform/operations/playbooks")) return true;
   if (pathname.startsWith("/platform/installations")) return true;
   if (pathname.startsWith("/platform/unonight-pilot")) return true;
+  if (pathname.startsWith("/platform/actions")) return true;
+  if (pathname.startsWith("/platform/governance/activity-logs")) return true;
   return false;
 }
 
@@ -163,7 +173,18 @@ export function getDriftActiveTabId(
 
   if (pathname.startsWith("/platform/operations/platform-health")) return "platformHealth";
   if (pathname.startsWith("/platform/installations")) return "installations";
-  if (pathname.startsWith("/platform/operations/audit-logs")) return "auditLogs";
+  if (
+    pathname.startsWith("/platform/operations/actions") ||
+    pathname.startsWith("/platform/actions")
+  ) {
+    return "actionCenter";
+  }
+  if (
+    pathname.startsWith("/platform/operations/audit-logs") ||
+    pathname.startsWith("/platform/governance/activity-logs")
+  ) {
+    return "auditLogs";
+  }
   if (pathname.startsWith("/platform/unonight-pilot")) return "pilot";
   return "overview";
 }

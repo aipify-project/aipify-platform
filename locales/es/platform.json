@@ -2251,7 +2251,8 @@
       "deployments": "Publicaciones",
       "websiteVerification": "Verificación del sitio",
       "verificationHistory": "Historial",
-      "kompis": "Buddy"
+      "kompis": "Buddy",
+      "actionCenter": "Centro de acciones"
     },
     "auditLogs": {
       "title": "Registro de eventos",
@@ -2263,7 +2264,23 @@
       "empty": "No platform actions recorded yet.",
       "loadError": "Could not load the platform actions feed.",
       "retry": "Try again",
-      "openActions": "Open Action Center"
+      "openActions": "Open Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publicaciones",
@@ -2278,6 +2295,16 @@
       "empty": "Aún no hay actualizaciones de plataforma registradas.",
       "loadError": "No se pudo cargar el historial de publicación.",
       "retry": "Reintentar"
+    },
+    "actionCenter": {
+      "title": "Centro de acciones",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "installations": {
