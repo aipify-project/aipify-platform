@@ -73,7 +73,10 @@ RELEASE
 ════════════════════════════════════════════════════════════════════════
 
 Branch: agent/kompis-knowledge-video-sql-v2-security
-PR: open against main after push (extend #796 closed — new commits on same branch need PR)
+Tip SHA: 36e9f6f80a86bbbb4c749bb7820640bf2ffb1926
+Push: OK to origin
+PR create via gh: Forbidden — owner open PR from branch (compare URL below)
+Compare: https://github.com/aipify-project/aipify-platform/compare/main...agent/kompis-knowledge-video-sql-v2-security?expand=1
 No new SQL · no public publish · no paid API · no Website Kompis chain · no commercial Core regression intended
 
 Owner visual QA URLs:
