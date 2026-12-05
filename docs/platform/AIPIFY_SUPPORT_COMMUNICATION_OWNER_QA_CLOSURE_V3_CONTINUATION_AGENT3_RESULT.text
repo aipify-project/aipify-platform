@@ -6,7 +6,7 @@ PR: https://github.com/aipify-project/aipify-platform/pull/806
 ======================================================================
 1) PR #806
 ======================================================================
-HEAD (at push of this RESULT commit — see git): pending on branch tip
+HEAD: c6f0b5583c796eea33be98b7496d7a7ba3ed269b
 Prior verified: OPEN · MERGEABLE · head e0ec1d0de8b1a1df3994cb139311b77e0c3b6b7b
 Vercel aipify-platform + aipify-platform-iz5z: PENDING at last check (UNSTABLE)
 gh GraphQL may be Forbidden intermittently; owner merge when both Production-bound
@@ -36,9 +36,9 @@ Local contract test PASS:
    empty null rate · verified zero parse)
 
 Immutable GitHub links (after push of this commit — fill commit SHA):
-  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2.sql
-  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/c6f0b5583c796eea33be98b7496d7a7ba3ed269b/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/c6f0b5583c796eea33be98b7496d7a7ba3ed269b/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v2_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/c6f0b5583c796eea33be98b7496d7a7ba3ed269b/docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V2_STAGING_YES_PACK.text
 
 ======================================================================
 3) Support QA evidence (ordinary code)
