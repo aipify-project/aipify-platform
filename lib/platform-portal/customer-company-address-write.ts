@@ -99,6 +99,7 @@ export type PlatformCompanyAddressWriteError =
   | "forbidden"
   | "customer_not_found"
   | "registration_profile_missing"
+  | "registration_profile_ensure_failed"
   | "update_failed"
   | "core_gate_pending"
   | "unknown";
@@ -311,6 +312,15 @@ function mapRpcError(message: string | undefined): PlatformCompanyAddressWriteEr
   }
   if (m.includes("customer_not_found")) return "customer_not_found";
   if (m.includes("registration_profile_missing")) return "registration_profile_missing";
+  if (
+    m.includes("registration_profile_ensure_failed") ||
+    m.includes("employee_range") ||
+    m.includes("organization_type") ||
+    m.includes("check constraint") ||
+    m.includes("23514")
+  ) {
+    return "registration_profile_ensure_failed";
+  }
   if (m.includes("confirmation")) return "confirmation_required";
   if (m.includes("display_name")) return "invalid_display_name";
   if (m.includes("website")) return "invalid_website";

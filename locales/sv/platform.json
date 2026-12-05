@@ -1090,6 +1090,7 @@
         "errorInvalidInvoiceCity": "Ange en giltig fakturaort.",
         "errorInvalidInvoiceCountry": "Välj ett giltigt fakturaland.",
         "errorRegistrationProfileMissing": "Företagsregistrering är inte uppsatt för den här kunden ännu. Be en plattformsadministratör att köra ensure-uppdateringen för registreringsprofil och försök sedan igen. Dina angivna värden behålls.",
+        "errorRegistrationProfileEnsureFailed": "Företagsregistrering kunde inte skapas när adressen sparades. En Core-uppdatering för registreringsprofilbegränsningar krävs. Dina angivna värden behålls.",
         "discardUnsavedTitle": "Kassera osparade företagsuppgifter?",
         "discardUnsavedBody": "Du har osparade ändringar. Kassera dem, eller fortsätt redigera för att försöka spara igen.",
         "discardUnsavedConfirm": "Kassera ändringar",

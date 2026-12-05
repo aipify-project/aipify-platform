@@ -1,0 +1,108 @@
+# RESULT — Production ensure registration profile APPLY + consolidated closure
+Date: 2026-12-05
+Agent: 1
+Feature owner: PLATFORM ADMIN
+
+================================================================================
+OWNER YES EXECUTED
+================================================================================
+Token: YES_PRODUCTION_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+Environment: qbcqoixhrvhnuwphefvw (Production ONLY)
+Immutable artifact commit: 538a276c0fe56ba5e6437e1fad425357b047b8e8
+SQL_APPLY: ONCE (forward) · ROLLBACK: NOT EXECUTED · STRIPE/FINANCIAL: NOT TOUCHED
+MRR/ARR snapshot: NOT ACTIVATED
+
+Prior Staging YES: YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+  applied + verified on auedugihkduoaikfusqe
+
+================================================================================
+SHA256 PREFLIGHT (PASS)
+================================================================================
+forward  de4a2c73a08b1873e760c373f7cd43619d5c8379ab687ef41247b2efa7b4c5fe
+rollback b6be760ed0fcf0c8b53bc84a0d0a1ac924649def76f7d48eda604bfee5181f0d
+verify   1e7fc87dc64667e3dee59f74442bff0a429aed21bd2b74e610adc977912b5f98
+(local = sealed pack = git show 538a276c0)
+
+================================================================================
+PRODUCTION PREFLIGHT (PASS — stop-on-mismatch)
+================================================================================
+Present: organization_registration_profiles · payment_profiles · customers · companies ·
+  organizations · invoices · update_platform_portal_customer_company_address ·
+  is_platform_admin · record_platform_admin_audit_event
+Required columns: reg 10/10 · pay 7/7 · invoices 6/6
+UNIQUE(customer_id) on organization_registration_profiles: present
+Pre-apply RPC: ensure path absent (already_has_ensure=false); registration_profile_missing raise present
+Row counts before apply: registration=1 · payment_profiles=2
+Invoice baseline AIP-INV-000001: paid · 299.00 EUR · KID-PLACEHOLDER-000001 · provider null
+  (unchanged after apply)
+
+================================================================================
+POST-APPLY VERIFY (PASS)
+================================================================================
+has_ensure_marker=true · has_ensure_insert=true · has_customer_name=false
+anon_execute=false · authenticated_execute=true · public_execute=false
+admin_gate is_platform_admin() present
+Row counts after apply: registration=1 · payment_profiles=2 (preserved; no synthetic rows)
+AIP-INV-000001 unchanged
+NOTIFY pgrst reload: ok
+
+================================================================================
+CODE LIVE — PR #879 ON BOTH ALIASES
+================================================================================
+Merge commit: 0e2ee32be6a19eba781a3fe98c0bd788f492070b
+PR: https://github.com/aipify-project/aipify-platform/pull/879
+GitHub deployment statuses (both success / Deployment has completed):
+  Vercel – aipify-platform
+    https://vercel.com/unonight-platform-s-projects/aipify-platform/6uPkVTxSXeDnfzMzhhoEKrNQPyaG
+  Vercel – aipify-platform-iz5z
+    https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/2BcaMh4muRiJhUeLWPhUVV9wbbL9
+
+CODE_LIVE: YES (both aliases)
+OPERATIONAL_CORE_RPC: YES (Production ensure path live)
+AUTHENTICATED_E2E: OWNER QA required (below)
+VISUAL_QA: OWNER
+OVERALL_COMPLETE: PENDING owner authenticated QA only
+
+================================================================================
+OWNER QA INSTRUCTIONS (authenticated Platform Admin)
+================================================================================
+1) Finance / agreements (from #879 code LIVE)
+   - Open Customer agreements: Lifetime row amount must show Not applicable
+     (not EUR 299 as payable cash).
+   - Open Customer detail invoice KPIs: verified paid cash must exclude
+     AIP-INV-000001 placeholder (paid verified count/sum without that EUR 299).
+   - Invoice detail may still list the historical placeholder with class note.
+
+2) Company address save (Production ensure RPC now LIVE)
+   - Open a customer that has company link but NO organization_registration_profiles
+     row (or use Lifetime pilot if still missing registration).
+   - Edit company: fill street/postal/city/country (+ phone/website as needed),
+     enable same-as-company for invoice, enter internal reason (≥3 chars),
+     confirm both checkboxes → Save.
+   - Expect success (not errorGeneric / registration_profile_missing).
+   - Full browser reload and reopen customer: summary matches saved values.
+   - Save again without changing identity: still one registration row
+     (UNIQUE customer_id; no duplicate).
+
+3) Preserve existing
+   - Customer that already has registration: edit one field only; other fields
+     remain; legal name/org number stay locked on ordinary edit.
+
+4) Negative
+   - Non–Platform Admin must be denied.
+   - Cancel with dirty form: discard warning; values retained until discard.
+
+5) Do not
+   - Mutate invoices / Stripe / SPA / subscriptions / MRR snapshot.
+
+================================================================================
+ONBOARDING RECURRENCE (unchanged report)
+================================================================================
+Platform create_platform_portal_customer* still does not insert registration rows.
+Authorized company-address save now self-heals missing profiles globally via Core.
+Growth Partner signup already inserts registration. No competing registry.
+
+================================================================================
+STOP
+================================================================================
+No further SQL. No rollback. No MRR/ARR activation. Owner authenticated re-QA is the remaining gate.

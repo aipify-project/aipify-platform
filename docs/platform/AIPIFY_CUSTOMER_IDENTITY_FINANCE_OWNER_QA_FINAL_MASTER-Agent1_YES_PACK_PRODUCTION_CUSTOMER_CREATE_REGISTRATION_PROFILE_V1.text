@@ -1,0 +1,40 @@
+# SEALED YES PACK — Production create_platform_portal_customer registration profile V1
+Date: 2026-12-05
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES below
+Feature owner: PLATFORM ADMIN
+Prerequisite: Staging create-registration YES applied + verified on auedugihkduoaikfusqe
+
+================================================================================
+OWNER TOKEN (exact)
+================================================================================
+YES_PRODUCTION_PLATFORM_CUSTOMER_CREATE_REGISTRATION_PROFILE_V1_20261205
+
+Environment binding for apply (when authorized):
+  Production Supabase project ref: qbcqoixhrvhnuwphefvw ONLY
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until token)
+AUTOMATIC_ROLLBACK=NO · PRODUCTION_FIXTURES=NO · HISTORICAL_INVOICE_MUTATION=NO
+
+================================================================================
+IMMUTABLE ARTIFACTS (same sealed bytes as Staging pack)
+================================================================================
+
+| # | File | SHA256 |
+|---|------|--------|
+| 1 | docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1.sql | 07305b43b73bc5bc6f44cc01128b6d410fa00acd6290c91ef57e676c2649b2f1 |
+| 2 | docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1_rollback.sql | 151fe95ab13c8090bee0a73a5c824dc9d3432c693655b82c8287b1cab601084a |
+| 3 | docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1_verify_readonly.sql | a6e5ed90e2833b9847bed4ed820cf377dc31d499bb1509236586c45592da977a |
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+MRR/ARR · ensure constraint-fix pack (separate YES) · Stripe · synthetic fixtures
+
+Immutable GitHub commit: 199ea642786c76d68ed63940b73f58eac7af8a29
+https://github.com/aipify-project/aipify-platform/commit/199ea642786c76d68ed63940b73f58eac7af8a29
+
+Direct links:
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1_verify_readonly.sql

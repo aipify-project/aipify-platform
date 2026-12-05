@@ -7,7 +7,7 @@ Feature owner: PLATFORM ADMIN (+ APP shared identity read reuse)
 ================================================================================
 VERDICT
 ================================================================================
-CODE_LIVE: PENDING_PR (see commit/PR below after merge+deploy)
+CODE_LIVE: MERGED_TO_MAIN (0e2ee32be) — Production alias READY when Vercel finishes; AUTHENTICATED_E2E still owner
 OPERATIONAL: PARTIAL — finance presentation fixed in code; durable company save blocked on Core ensure YES
 AUTHENTICATED_E2E: NOT_RUN (owner re-QA required; agent does not impersonate)
 VISUAL_QA: BLOCKED (no authorized browser session)
@@ -115,9 +115,10 @@ OWNER RE-QA PATH (after CODE_LIVE + Staging/Production ensure YES)
 FILES / RELEASE
 ================================================================================
 Commit (SQL + code): 538a276c0fe56ba5e6437e1fad425357b047b8e8
-Docs stamp tip: 5cead2924
-PR: https://github.com/aipify-project/aipify-platform/pull/879
+Merge commit on main: 0e2ee32be6a19eba781a3fe98c0bd788f492070b
+PR: https://github.com/aipify-project/aipify-platform/pull/879 (MERGED)
 Prior LIVE identity PR #877 297019626… remains baseline; this branch corrects QA FAIL.
-Production aliases after merge/deploy: record in follow-up stamp when LIVE.
+Production aliases: deploy in progress / confirm in Vercel for both aliases after READY.
+SQL_APPLY remains NO until Staging YES token.
 
 STOP — protected SQL not applied; MRR snapshot not started; no E2E PASS claimed.

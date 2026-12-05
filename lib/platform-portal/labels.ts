@@ -1133,6 +1133,9 @@ export function buildPlatformPortalCustomerDetailLabels(
       errorRegistrationProfileMissing: t(
         `${d}.companyAddressEdit.errorRegistrationProfileMissing`,
       ),
+      errorRegistrationProfileEnsureFailed: t(
+        `${d}.companyAddressEdit.errorRegistrationProfileEnsureFailed`,
+      ),
       discardUnsavedTitle: t(`${d}.companyAddressEdit.discardUnsavedTitle`),
       discardUnsavedBody: t(`${d}.companyAddressEdit.discardUnsavedBody`),
       discardUnsavedConfirm: t(`${d}.companyAddressEdit.discardUnsavedConfirm`),

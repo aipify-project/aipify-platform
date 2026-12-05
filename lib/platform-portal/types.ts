@@ -491,6 +491,7 @@ export type PlatformPortalCustomerDetailLabels = {
     errorValidation: string;
     errorCoreGatePending: string;
     errorRegistrationProfileMissing: string;
+    errorRegistrationProfileEnsureFailed: string;
     discardUnsavedTitle: string;
     discardUnsavedBody: string;
     discardUnsavedConfirm: string;
