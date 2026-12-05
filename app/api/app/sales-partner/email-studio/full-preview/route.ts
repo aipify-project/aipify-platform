@@ -51,6 +51,8 @@ export async function POST(request: Request) {
   const body = (await request.json().catch(() => null)) as {
     draft?: EmailStudioDraft;
     branding?: SalesPartnerWhiteLabelBranding | null;
+    companyFallback?: string;
+    programFallback?: string;
   } | null;
   if (!body?.draft?.templateKey) {
     return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
@@ -59,6 +61,8 @@ export async function POST(request: Request) {
   const rendered = previewEmailStudioDraft({
     draft: body.draft,
     branding: body.branding ?? null,
+    companyFallback: body.companyFallback,
+    programFallback: body.programFallback,
   });
   if (!rendered.ok) {
     return NextResponse.json({ ok: false, reason: rendered.reason }, { status: 400 });

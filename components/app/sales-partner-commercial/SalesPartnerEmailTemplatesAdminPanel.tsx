@@ -58,6 +58,7 @@ import {
   reorderSection,
   resolveStudioCompanyDisplayName,
   sanitizeEmailStudioDesign,
+  sanitizeEmailStudioDraftIdentity,
   toggleSectionVisibility,
   validateEmailStudioActivation,
   type EmailStudioDraft,
@@ -153,9 +154,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     };
   }, []);
 
+  const companyFallback = studio.companyFallback || "Your company";
+  const programFallback = studio.programFallback || "Seller Program";
   const companyDisplayName = resolveStudioCompanyDisplayName(
     branding?.senderDisplayName || branding?.companyName,
-    "Your company",
+    companyFallback,
   );
 
   const categories = useMemo(() => {
@@ -186,8 +189,15 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
 
   const preview = useMemo(() => {
     if (!draft) return null;
-    return previewEmailStudioDraft({ draft, branding });
-  }, [draft, branding]);
+    return previewEmailStudioDraft({
+      draft,
+      branding,
+      companyFallback,
+      programFallback,
+      companyName: companyDisplayName,
+      programName: resolveStudioCompanyDisplayName(branding?.programName, programFallback),
+    });
+  }, [draft, branding, companyFallback, programFallback, companyDisplayName]);
 
   const saveGate = gateEmailStudioSaveDraft();
   const activateGate = gateEmailStudioActivate();
@@ -218,7 +228,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         reason?: string;
       };
       if (res.ok && json.ok && json.draft) {
-        next = json.draft;
+        next = sanitizeEmailStudioDraftIdentity(json.draft, companyDisplayName);
       } else if (json.reason === "core_unavailable") {
         setActionNotice(studio.persistenceBlocked);
       }
@@ -233,7 +243,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     } catch {
       setHistoryRows([]);
     }
-    setDraft(next);
+    setDraft(sanitizeEmailStudioDraftIdentity(next, companyDisplayName));
     setSelectedSectionId(next.sections.find((s) => !s.locked)?.id ?? null);
     setMode("editor");
   }
@@ -243,7 +253,10 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     setActionBusy(true);
     setActionNotice(null);
     try {
-      const payload = syncDraftFromSections(draft);
+      const payload = sanitizeEmailStudioDraftIdentity(
+        syncDraftFromSections(draft),
+        companyDisplayName,
+      );
       const res = await fetch("/api/app/sales-partner/email-studio", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -268,7 +281,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         );
         return;
       }
-      setDraft(json.draft);
+      setDraft(sanitizeEmailStudioDraftIdentity(json.draft, companyDisplayName));
       setActionNotice(studio.draftNote);
     } finally {
       setActionBusy(false);
@@ -315,7 +328,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         );
         return;
       }
-      setDraft(json.draft);
+      setDraft(sanitizeEmailStudioDraftIdentity(json.draft, companyDisplayName));
       setActionNotice(studio.activeNote);
     } finally {
       setActionBusy(false);
@@ -329,7 +342,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       const res = await fetch("/api/app/sales-partner/email-studio/full-preview", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ draft, branding }),
+        body: JSON.stringify({
+          draft: sanitizeEmailStudioDraftIdentity(draft, companyDisplayName),
+          branding,
+          companyFallback,
+          programFallback,
+        }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; path?: string };
       if (res.ok && json.ok && json.path) {
@@ -1021,6 +1039,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               </div>
               {kompisSuggestion ? (
                 <div className="space-y-2 rounded-xl bg-[color:var(--aipify-canvas,#F7F6F3)] p-3 text-xs">
+                  {kompisSuggestion.provider === "mock" ? (
+                    <AipifyStatusBadge
+                      kind="information"
+                      label={studio.kompisLocalDraftBadge}
+                    />
+                  ) : null}
                   <p className="whitespace-pre-wrap">{kompisSuggestion.suggested}</p>
                   <div className="flex flex-wrap gap-2">
                     <button

@@ -93,6 +93,29 @@ export function companyInitials(companyName: string): string {
   return parts.map((p) => p[0]!.toUpperCase()).join("");
 }
 
+/** Core / generator placeholders that must never appear in customer-facing email identity. */
+const STUDIO_IDENTITY_PLACEHOLDER_RE =
+  /\b(?:NETTSTED(?:_NAVN)?|WEBSITE_NAME|ORGANIZATION)\b/gi;
+
+/**
+ * Replace Core placeholders inside sender, signature, and company identity text.
+ * Empty or placeholder-only values fall back to the localized company name.
+ */
+export function scrubStudioIdentityPlaceholders(
+  text: string | null | undefined,
+  fallback = "Your company",
+): string {
+  const raw = String(text ?? "").trim();
+  if (!raw) return fallback;
+  if (/^(?:NETTSTED(?:_NAVN)?|WEBSITE_NAME|ORGANIZATION)$/i.test(raw)) return fallback;
+  const scrubbed = raw
+    .replace(STUDIO_IDENTITY_PLACEHOLDER_RE, fallback)
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return scrubbed || fallback;
+}
+
 /**
  * Reject literal Core placeholders and empty display names.
  */
@@ -100,10 +123,36 @@ export function resolveStudioCompanyDisplayName(
   candidate: string | null | undefined,
   fallback = "Your company",
 ): string {
-  const raw = String(candidate ?? "").trim();
-  if (!raw) return fallback;
-  if (/^NETTSTED(_NAVN)?$/i.test(raw)) return fallback;
-  if (/^WEBSITE_NAME$/i.test(raw)) return fallback;
-  if (/^ORGANIZATION$/i.test(raw)) return fallback;
-  return raw;
+  return scrubStudioIdentityPlaceholders(candidate, fallback);
+}
+
+/** Sanitize sender + signature (+ signature section) before load/save/preview. */
+export function sanitizeEmailStudioDraftIdentity<
+  T extends {
+    senderDisplayName: string;
+    signature: string;
+    sections: Array<{ type: string; content: Record<string, string> }>;
+  },
+>(draft: T, companyFallback = "Your company"): T {
+  const sender = scrubStudioIdentityPlaceholders(draft.senderDisplayName, companyFallback);
+  // Always replace Core placeholders with the localized company fallback — never an
+  // already-resolved English default that may have been stored earlier.
+  const signatureRaw = String(draft.signature ?? "").trim();
+  const signature = signatureRaw
+    ? scrubStudioIdentityPlaceholders(draft.signature, companyFallback)
+    : sender;
+  const sections = draft.sections.map((section) => {
+    if (section.type !== "signature") return section;
+    const sectionText = String(section.content.text ?? "").trim();
+    return {
+      ...section,
+      content: {
+        ...section.content,
+        text: sectionText
+          ? scrubStudioIdentityPlaceholders(section.content.text, companyFallback)
+          : signature,
+      },
+    };
+  });
+  return { ...draft, senderDisplayName: sender, signature, sections };
 }

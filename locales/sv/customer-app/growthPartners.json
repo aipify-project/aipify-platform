@@ -1487,9 +1487,9 @@
       "kompisSubject": "Propose subject",
       "kompisAccept": "Accept suggestion",
       "kompisReject": "Reject",
-      "kompisMockNote": "Suggestions use a safe local draft path. Paid translation stays blocked until a separate owner YES.",
+      "kompisMockNote": "Dessa förslag är lokala utkastshjälpare för layout och formulering. De är inte resultat från Aipify Intelligence. Betald assistans är otillgänglig tills den aktiveras separat för din arbetsyta.",
       "senderSettingsTitle": "Sender settings",
-      "senderSettingsNote": "Domain verification and DNS writes stay closed until a separate owner YES. Display name uses your branding profile.",
+      "senderSettingsNote": "Domänverifiering och DNS-ändringar är stängda tills vidare. Visningsnamn hämtas från varumärkesprofilen.",
       "undo": "Undo",
       "redo": "Redo",
       "hiddenSection": "Hidden",
@@ -1507,9 +1507,12 @@
       "domainPending": "Väntar på domänverifiering",
       "domainVerified": "Avsändardomän verifierad",
       "verifyDomain": "Verifiera domän",
-      "dnsInstructions": "DNS-instruktioner blir tillgängliga efter exakt ägar-YES för leverantörs-/DNS-skrivning. SPF, DKIM och DMARC förblir okända tills dess.",
+      "dnsInstructions": "DNS-instruktioner blir tillgängliga när avsändardomänen aktiveras för din arbetsyta. SPF, DKIM och DMARC förblir okända tills dess.",
       "testSendPrepare": "Förbered testsändning",
-      "logoUploadReady": "Logotypuppladdning är redo för den här arbetsytan."
+      "logoUploadReady": "Logotypuppladdning är redo för den här arbetsytan.",
+      "kompisLocalDraftBadge": "Lokalt utkastförslag",
+      "companyFallback": "Ditt företag",
+      "programFallback": "Säljarprogram"
     }
   }
 }

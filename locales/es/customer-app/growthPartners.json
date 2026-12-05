@@ -932,9 +932,9 @@
       "kompisSubject": "Propose subject",
       "kompisAccept": "Accept suggestion",
       "kompisReject": "Reject",
-      "kompisMockNote": "Suggestions use a safe local draft path. Paid translation stays blocked until a separate owner YES.",
+      "kompisMockNote": "Estas sugerencias son ayudas locales de borrador para el diseño y la redacción. No son resultados de Aipify Intelligence. La asistencia de pago permanece no disponible hasta que se active por separado en tu espacio de trabajo.",
       "senderSettingsTitle": "Sender settings",
-      "senderSettingsNote": "Domain verification and DNS writes stay closed until a separate owner YES. Display name uses your branding profile.",
+      "senderSettingsNote": "La verificación de dominio y los cambios de DNS permanecen cerrados por ahora. El nombre visible usa tu perfil de marca.",
       "undo": "Undo",
       "redo": "Redo",
       "hiddenSection": "Hidden",
@@ -952,9 +952,12 @@
       "domainPending": "Esperando verificación del dominio",
       "domainVerified": "Dominio de remitente verificado",
       "verifyDomain": "Verificar dominio",
-      "dnsInstructions": "Las instrucciones DNS estarán disponibles tras un YES exacto del propietario para escrituras de proveedor/DNS. SPF, DKIM y DMARC seguirán desconocidos hasta entonces.",
+      "dnsInstructions": "Las instrucciones DNS estarán disponibles cuando se active la verificación del dominio de remitente en tu espacio de trabajo. SPF, DKIM y DMARC permanecerán desconocidos hasta entonces.",
       "testSendPrepare": "Preparar envío de prueba",
-      "logoUploadReady": "La carga de logo está lista para este espacio de trabajo."
+      "logoUploadReady": "La carga de logo está lista para este espacio de trabajo.",
+      "kompisLocalDraftBadge": "Sugerencia de borrador local",
+      "companyFallback": "Tu empresa",
+      "programFallback": "Programa de vendedores"
     }
   }
 }

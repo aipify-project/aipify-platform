@@ -11,6 +11,8 @@ import { assertAipifyFooterLocked, ensureDraftDesign } from "./sections";
 import {
   resolveStudioCompanyDisplayName,
   sanitizeEmailStudioDesign,
+  sanitizeEmailStudioDraftIdentity,
+  scrubStudioIdentityPlaceholders,
 } from "./design";
 
 export type EmailStudioPreviewInput = {
@@ -18,6 +20,9 @@ export type EmailStudioPreviewInput = {
   branding?: SalesPartnerWhiteLabelBranding | null;
   companyName?: string;
   programName?: string;
+  /** Localized fallback when branding company identity is missing or a Core placeholder. */
+  companyFallback?: string;
+  programFallback?: string;
   ctaHref?: string | null;
 };
 
@@ -36,18 +41,27 @@ export function buildEmailStudioPreviewVariables(
 export function previewEmailStudioDraft(
   input: EmailStudioPreviewInput,
 ): RenderSalesPartnerEmailResult & { footerLocked: boolean } {
-  const draft = ensureDraftDesign(input.draft, input.branding?.primaryColor);
+  const companyFallback = input.companyFallback?.trim() || "Your company";
+  const programFallback = input.programFallback?.trim() || "Seller Program";
+  const draft = sanitizeEmailStudioDraftIdentity(
+    ensureDraftDesign(input.draft, input.branding?.primaryColor),
+    companyFallback,
+  );
   const footerLocked = assertAipifyFooterLocked(draft.sections);
   const company = resolveStudioCompanyDisplayName(
     input.branding?.companyName ?? input.companyName,
-    "Your company",
+    companyFallback,
   );
   const program = resolveStudioCompanyDisplayName(
     input.branding?.programName ?? input.programName,
-    "Seller Program",
+    programFallback,
   );
   const sender = resolveStudioCompanyDisplayName(
     draft.senderDisplayName || input.branding?.senderDisplayName || company,
+    company,
+  );
+  const signature = scrubStudioIdentityPlaceholders(
+    draft.signature || sender,
     company,
   );
   const design = sanitizeEmailStudioDesign(draft.design, input.branding?.primaryColor);
@@ -78,7 +92,7 @@ export function previewEmailStudioDraft(
       subject: draft.subject,
       intro: draft.body,
       ctaLabel: draft.ctaLabel,
-      signature: draft.signature,
+      signature,
       preheader: draft.preheader,
       heading: draft.heading,
       design,

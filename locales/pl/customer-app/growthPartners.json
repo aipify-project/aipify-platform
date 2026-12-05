@@ -983,9 +983,9 @@
       "kompisSubject": "Propose subject",
       "kompisAccept": "Accept suggestion",
       "kompisReject": "Reject",
-      "kompisMockNote": "Suggestions use a safe local draft path. Paid translation stays blocked until a separate owner YES.",
+      "kompisMockNote": "Te sugestie to lokalne pomoce do szkiców układu i brzmienia. Nie są wynikami Aipify Intelligence. Płatna pomoc pozostaje niedostępna, dopóki nie zostanie osobno aktywowana w Twojej przestrzeni roboczej.",
       "senderSettingsTitle": "Sender settings",
-      "senderSettingsNote": "Domain verification and DNS writes stay closed until a separate owner YES. Display name uses your branding profile.",
+      "senderSettingsNote": "Weryfikacja domeny i zmiany DNS pozostają na razie zamknięte. Nazwa wyświetlana pochodzi z profilu marki.",
       "undo": "Undo",
       "redo": "Redo",
       "hiddenSection": "Hidden",
@@ -1003,9 +1003,12 @@
       "domainPending": "Oczekiwanie na weryfikację domeny",
       "domainVerified": "Domena nadawcy zweryfikowana",
       "verifyDomain": "Zweryfikuj domenę",
-      "dnsInstructions": "Instrukcje DNS pojawią się po dokładnym YES właściciela dla zapisów dostawcy/DNS. SPF, DKIM i DMARC pozostają nieznane do tego czasu.",
+      "dnsInstructions": "Instrukcje DNS pojawią się po aktywacji weryfikacji domeny nadawcy w Twojej przestrzeni roboczej. SPF, DKIM i DMARC pozostają nieznane do tego czasu.",
       "testSendPrepare": "Przygotuj wysyłkę testową",
-      "logoUploadReady": "Przesyłanie logo jest gotowe w tej przestrzeni roboczej."
+      "logoUploadReady": "Przesyłanie logo jest gotowe w tej przestrzeni roboczej.",
+      "kompisLocalDraftBadge": "Lokalna sugestia szkicu",
+      "companyFallback": "Twoja firma",
+      "programFallback": "Program sprzedawcy"
     }
   }
 }
