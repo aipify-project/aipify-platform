@@ -1114,5 +1114,47 @@
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce"
     }
+  },
+  "publicCheckout": {
+    "title": "Pago",
+    "errors": {
+      "checkout_closed": "El pago con tarjeta aún no está abierto. Tu selección se guarda: inténtalo de nuevo cuando la compra esté disponible o comienza el registro gratuito.",
+      "offer_required": "Elige un producto y un plan para continuar.",
+      "offer_not_found": "No se encontró ese producto o plan.",
+      "offer_not_purchasable": "Este plan no se puede comprar ahora.",
+      "product_not_published": "Este producto no está disponible para la compra.",
+      "interval_invalid": "Elige un periodo de facturación mensual o anual.",
+      "currency_invalid": "Esa moneda no es compatible con esta compra.",
+      "free_plan_no_payment": "El plan gratuito no requiere pago.",
+      "rate_limited": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
+      "rate_limit_unavailable": "La protección de pago no está disponible temporalmente. Inténtalo más tarde.",
+      "idempotency_key_required": "No se pudo iniciar el pago de forma segura. Actualiza e inténtalo de nuevo.",
+      "idempotency_key_conflict": "Esta solicitud de pago entra en conflicto con una selección anterior. Empieza de nuevo con el plan elegido.",
+      "client_price_rejected": "El precio no se puede definir desde el navegador.",
+      "client_price_id_rejected": "El precio de pago no se puede definir desde el navegador.",
+      "client_tenant_rejected": "La organización no se puede definir desde el navegador.",
+      "client_amount_rejected": "El importe no se puede definir desde el navegador.",
+      "return_url_rejected": "Esa dirección de retorno no está permitida.",
+      "active_entitlement_exists": "Esta organización ya tiene una licencia activa para este producto.",
+      "stripe_error": "No se pudo iniciar el pago. Inténtalo de nuevo.",
+      "activation_token_invalid": "Este enlace de activación no es válido.",
+      "activation_token_expired": "Este enlace de activación ha caducado. Tu pago se conserva: solicita un enlace nuevo.",
+      "activation_email_unverified": "Confirma tu correo electrónico antes de abrir el espacio de trabajo.",
+      "activation_conflict": "Esta compra necesita una revisión segura antes de unirse a una organización existente.",
+      "payment_not_verified": "El pago aún no está confirmado. El acceso permanece cerrado hasta completar la verificación.",
+      "unauthorized": "Debes iniciar sesión para continuar este paso."
+    },
+    "status": {
+      "checkout_closed": "El pago está cerrado",
+      "redirect_free_registration": "Continuar con el registro gratuito",
+      "session_prepared": "Pago preparado",
+      "payment_received": "Pago recibido",
+      "activation_pending": "Activación en curso",
+      "activation_incomplete_profile": "Completa tu perfil para finalizar la activación",
+      "activation_complete": "Cuenta activada",
+      "payment_failed": "Pago no completado",
+      "checkout_cancelled": "Pago cancelado",
+      "recovery_required": "Se requiere recuperación"
+    }
   }
 }

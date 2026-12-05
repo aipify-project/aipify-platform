@@ -9141,5 +9141,47 @@
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce"
     }
+  },
+  "publicCheckout": {
+    "title": "Kassa",
+    "errors": {
+      "checkout_closed": "Betald kassa är inte öppen ännu. Ditt val sparas — försök igen när köp öppnar, eller starta gratis registrering.",
+      "offer_required": "Välj en produkt och plan för att fortsätta.",
+      "offer_not_found": "Produkten eller planen hittades inte.",
+      "offer_not_purchasable": "Den här planen kan inte köpas just nu.",
+      "product_not_published": "Den här produkten är inte tillgänglig för köp.",
+      "interval_invalid": "Välj månads- eller årsfaktureringsperiod.",
+      "currency_invalid": "Valutan stöds inte för det här köpet.",
+      "free_plan_no_payment": "Gratisplanen kräver ingen betalning.",
+      "rate_limited": "För många försök. Vänta en stund och försök igen.",
+      "rate_limit_unavailable": "Kassaskyddet är tillfälligt otillgängligt. Försök igen senare.",
+      "idempotency_key_required": "Kunde inte starta kassan säkert. Uppdatera och försök igen.",
+      "idempotency_key_conflict": "Den här kassaförfrågan konflikterar med ett tidigare val. Börja om med vald plan.",
+      "client_price_rejected": "Pris kan inte anges från webbläsaren.",
+      "client_price_id_rejected": "Betalningspris kan inte anges från webbläsaren.",
+      "client_tenant_rejected": "Organisation kan inte anges från webbläsaren.",
+      "client_amount_rejected": "Belopp kan inte anges från webbläsaren.",
+      "return_url_rejected": "Den returadressen är inte tillåten.",
+      "active_entitlement_exists": "Den här organisationen har redan en aktiv licens för den här produkten.",
+      "stripe_error": "Betalningen kunde inte startas. Försök igen.",
+      "activation_token_invalid": "Den här aktiveringslänken är ogiltig.",
+      "activation_token_expired": "Aktiveringslänken har gått ut. Din betalning bevaras — begär en ny länk.",
+      "activation_email_unverified": "Bekräfta din e-post innan du öppnar arbetsytan.",
+      "activation_conflict": "Det här köpet behöver en säker granskning innan det kan kopplas till en befintlig organisation.",
+      "payment_not_verified": "Betalningen är inte bekräftad ännu. Åtkomst förblir stängd tills verifieringen är klar.",
+      "unauthorized": "Du måste logga in för att fortsätta det här steget."
+    },
+    "status": {
+      "checkout_closed": "Kassan är stängd",
+      "redirect_free_registration": "Fortsätt med gratis registrering",
+      "session_prepared": "Kassa förberedd",
+      "payment_received": "Betalning mottagen",
+      "activation_pending": "Aktivering pågår",
+      "activation_incomplete_profile": "Slutför din profil för att färdigställa aktiveringen",
+      "activation_complete": "Konto aktiverat",
+      "payment_failed": "Betalning inte slutförd",
+      "checkout_cancelled": "Kassa avbruten",
+      "recovery_required": "Återställning krävs"
+    }
   }
 }

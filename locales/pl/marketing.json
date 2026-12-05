@@ -1348,5 +1348,47 @@
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce"
     }
+  },
+  "publicCheckout": {
+    "title": "Kasa",
+    "errors": {
+      "checkout_closed": "Płatna kasa nie jest jeszcze otwarta. Twój wybór został zapisany — spróbuj ponownie, gdy zakup będzie dostępny, lub rozpocznij bezpłatną rejestrację.",
+      "offer_required": "Wybierz produkt i plan, aby kontynuować.",
+      "offer_not_found": "Nie znaleziono produktu lub planu.",
+      "offer_not_purchasable": "Tego planu nie można obecnie kupić.",
+      "product_not_published": "Ten produkt nie jest dostępny do zakupu.",
+      "interval_invalid": "Wybierz miesięczny lub roczny okres rozliczeniowy.",
+      "currency_invalid": "Ta waluta nie jest obsługiwana dla tego zakupu.",
+      "free_plan_no_payment": "Plan darmowy nie wymaga płatności.",
+      "rate_limited": "Zbyt wiele prób. Poczekaj chwilę i spróbuj ponownie.",
+      "rate_limit_unavailable": "Ochrona kasy jest tymczasowo niedostępna. Spróbuj ponownie później.",
+      "idempotency_key_required": "Nie udało się bezpiecznie uruchomić kasy. Odśwież i spróbuj ponownie.",
+      "idempotency_key_conflict": "To żądanie kasy koliduje z wcześniejszym wyborem. Zacznij ponownie z wybranym planem.",
+      "client_price_rejected": "Ceny nie można ustawić w przeglądarce.",
+      "client_price_id_rejected": "Ceny płatności nie można ustawić w przeglądarce.",
+      "client_tenant_rejected": "Organizacji nie można ustawić w przeglądarce.",
+      "client_amount_rejected": "Kwoty nie można ustawić w przeglądarce.",
+      "return_url_rejected": "Ten adres powrotu jest niedozwolony.",
+      "active_entitlement_exists": "Ta organizacja ma już aktywną licencję na ten produkt.",
+      "stripe_error": "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
+      "activation_token_invalid": "Ten link aktywacyjny jest nieprawidłowy.",
+      "activation_token_expired": "Link aktywacyjny wygasł. Twoja płatność została zachowana — poproś o nowy link.",
+      "activation_email_unverified": "Potwierdź adres e-mail przed otwarciem obszaru roboczego.",
+      "activation_conflict": "Ten zakup wymaga bezpiecznej weryfikacji, zanim będzie mógł dołączyć do istniejącej organizacji.",
+      "payment_not_verified": "Płatność nie została jeszcze potwierdzona. Dostęp pozostaje zamknięty do zakończenia weryfikacji.",
+      "unauthorized": "Musisz się zalogować, aby kontynuować ten krok."
+    },
+    "status": {
+      "checkout_closed": "Kasa jest zamknięta",
+      "redirect_free_registration": "Kontynuuj bezpłatną rejestrację",
+      "session_prepared": "Kasa przygotowana",
+      "payment_received": "Otrzymano płatność",
+      "activation_pending": "Trwa aktywacja",
+      "activation_incomplete_profile": "Uzupełnij profil, aby dokończyć aktywację",
+      "activation_complete": "Konto aktywowane",
+      "payment_failed": "Płatność nieukończona",
+      "checkout_cancelled": "Kasa anulowana",
+      "recovery_required": "Wymagane odzyskanie"
+    }
   }
 }

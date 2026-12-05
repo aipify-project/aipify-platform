@@ -8907,5 +8907,47 @@
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce"
     }
+  },
+  "publicCheckout": {
+    "title": "Checkout",
+    "errors": {
+      "checkout_closed": "Paid checkout is not open yet. Your selection is saved — try again when purchase opens, or start free registration.",
+      "offer_required": "Choose a product and plan to continue.",
+      "offer_not_found": "That product or plan was not found.",
+      "offer_not_purchasable": "This plan cannot be purchased right now.",
+      "product_not_published": "This product is not available for purchase.",
+      "interval_invalid": "Choose a monthly or yearly billing period.",
+      "currency_invalid": "That currency is not supported for this purchase.",
+      "free_plan_no_payment": "The free plan does not require payment.",
+      "rate_limited": "Too many attempts. Please wait a moment and try again.",
+      "rate_limit_unavailable": "Checkout protection is temporarily unavailable. Please try again later.",
+      "idempotency_key_required": "Could not start checkout securely. Refresh and try again.",
+      "idempotency_key_conflict": "This checkout request conflicts with a previous selection. Start again with your chosen plan.",
+      "client_price_rejected": "Price cannot be set from the browser.",
+      "client_price_id_rejected": "Payment price cannot be set from the browser.",
+      "client_tenant_rejected": "Organization cannot be set from the browser.",
+      "client_amount_rejected": "Amount cannot be set from the browser.",
+      "return_url_rejected": "That return address is not allowed.",
+      "active_entitlement_exists": "This organization already has an active license for this product.",
+      "stripe_error": "Payment could not be started. Please try again.",
+      "activation_token_invalid": "This activation link is not valid.",
+      "activation_token_expired": "This activation link has expired. Your payment is preserved — request a new link.",
+      "activation_email_unverified": "Confirm your email before opening the workspace.",
+      "activation_conflict": "This purchase needs a secure review before it can join an existing organization.",
+      "payment_not_verified": "Payment is not confirmed yet. Access stays closed until verification completes.",
+      "unauthorized": "You need to sign in to continue this step."
+    },
+    "status": {
+      "checkout_closed": "Checkout is closed",
+      "redirect_free_registration": "Continue with free registration",
+      "session_prepared": "Checkout prepared",
+      "payment_received": "Payment received",
+      "activation_pending": "Activation in progress",
+      "activation_incomplete_profile": "Complete your profile to finish activation",
+      "activation_complete": "Account activated",
+      "payment_failed": "Payment not completed",
+      "checkout_cancelled": "Checkout cancelled",
+      "recovery_required": "Recovery required"
+    }
   }
 }

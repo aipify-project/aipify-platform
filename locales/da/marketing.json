@@ -9141,5 +9141,47 @@
       "integrationsShopifyTitle": "Shopify",
       "integrationsWooTitle": "WooCommerce"
     }
+  },
+  "publicCheckout": {
+    "title": "Kasse",
+    "errors": {
+      "checkout_closed": "Betalt kasse er ikke åben endnu. Dit valg er gemt — prøv igen, når køb åbner, eller start gratis registrering.",
+      "offer_required": "Vælg et produkt og en plan for at fortsætte.",
+      "offer_not_found": "Produktet eller planen blev ikke fundet.",
+      "offer_not_purchasable": "Denne plan kan ikke købes lige nu.",
+      "product_not_published": "Dette produkt er ikke tilgængeligt til køb.",
+      "interval_invalid": "Vælg månedlig eller årlig faktureringsperiode.",
+      "currency_invalid": "Valutaen understøttes ikke til dette køb.",
+      "free_plan_no_payment": "Gratisplanen kræver ikke betaling.",
+      "rate_limited": "For mange forsøg. Vent et øjeblik, og prøv igen.",
+      "rate_limit_unavailable": "Kassebeskyttelse er midlertidigt utilgængelig. Prøv igen senere.",
+      "idempotency_key_required": "Kunne ikke starte kassen sikkert. Opdater, og prøv igen.",
+      "idempotency_key_conflict": "Denne kasseanmodning konflikter med et tidligere valg. Start forfra med den valgte plan.",
+      "client_price_rejected": "Pris kan ikke angives fra browseren.",
+      "client_price_id_rejected": "Betalingspris kan ikke angives fra browseren.",
+      "client_tenant_rejected": "Organisation kan ikke angives fra browseren.",
+      "client_amount_rejected": "Beløb kan ikke angives fra browseren.",
+      "return_url_rejected": "Den returadresse er ikke tilladt.",
+      "active_entitlement_exists": "Denne organisation har allerede en aktiv licens til dette produkt.",
+      "stripe_error": "Betaling kunne ikke startes. Prøv igen.",
+      "activation_token_invalid": "Dette aktiveringslink er ugyldigt.",
+      "activation_token_expired": "Aktiveringslinket er udløbet. Din betaling er bevaret — anmod om et nyt link.",
+      "activation_email_unverified": "Bekræft din e-mail, før du åbner arbejdsområdet.",
+      "activation_conflict": "Dette køb kræver en sikker gennemgang, før det kan knyttes til en eksisterende organisation.",
+      "payment_not_verified": "Betaling er ikke bekræftet endnu. Adgang forbliver lukket, indtil verificering er fuldført.",
+      "unauthorized": "Du skal logge ind for at fortsætte dette trin."
+    },
+    "status": {
+      "checkout_closed": "Kassen er lukket",
+      "redirect_free_registration": "Fortsæt med gratis registrering",
+      "session_prepared": "Kasse forberedt",
+      "payment_received": "Betaling modtaget",
+      "activation_pending": "Aktivering i gang",
+      "activation_incomplete_profile": "Fuldfør din profil for at afslutte aktivering",
+      "activation_complete": "Konto aktiveret",
+      "payment_failed": "Betaling ikke fuldført",
+      "checkout_cancelled": "Kasse annulleret",
+      "recovery_required": "Gendannelse påkrævet"
+    }
   }
 }
