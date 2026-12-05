@@ -1,6 +1,6 @@
 AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_AND_PUBLISH — RESULT
 Date: 2026-12-05 | Agent 4
-STATUS: CODE_READY (ordinary) · COMPLETE=false (credentials / economic activation / live OAuth pending)
+STATUS: CODE_LIVE (ordinary) · COMPLETE=false (credentials / economic activation / live OAuth pending)
 Feature owner: CUSTOMER APP (surface) + Core contracts (validation only)
 
 ======================================================================
@@ -10,7 +10,14 @@ Repo: aipify-project/aipify-platform
 Worktree: wt-agent4-sales-partner-store-attribution-publish-20261205
 Branch: agent4/sales-partner-store-attribution-publish-20261205
 Base: origin/main 3494f543e7c2f2320e15e878cdbc9fad7cac6c7d
+PR: https://github.com/aipify-project/aipify-platform/pull/825 MERGED
+Merge SHA: 115eebd66296e83db03340dfcf676a9c87379149
 CIC Phase B Production RESULT accepted (9c8c4e083) — no schema/RPC/anon replay
+
+Production LIVE (verified once, unonight-platform-s-projects):
+  aipify-platform      SUCCESS https://vercel.com/unonight-platform-s-projects/aipify-platform/EJuNM5oE7A5v9fEHarGbBe6Pc23x
+  aipify-platform-iz5z SUCCESS https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/5he4QwSBm9DdL7fpCMkGofesr9Wf
+Preview (pre-merge): both Vercel projects PASS
 
 ======================================================================
 OWNER PRIORITIZATION DELIVERED (safe ordinary code)
