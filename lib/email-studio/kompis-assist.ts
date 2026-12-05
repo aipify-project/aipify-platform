@@ -19,7 +19,7 @@ export const EMAIL_STUDIO_KOMPIS_ACTIONS = [
 export type EmailStudioKompisAction = (typeof EMAIL_STUDIO_KOMPIS_ACTIONS)[number];
 
 /** Flip only after exact paid-provider YES — never execute paid calls from this assignment. */
-export const EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED = false as const;
+export const EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED = false;
 
 export type EmailStudioKompisSuggestion = {
   action: EmailStudioKompisAction;
