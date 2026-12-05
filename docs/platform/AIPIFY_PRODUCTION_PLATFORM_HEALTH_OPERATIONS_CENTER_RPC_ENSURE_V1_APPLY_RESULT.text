@@ -1,0 +1,151 @@
+AIPIFY — PRODUCTION APPLY + CONSOLIDATED RESULT
+TITLE: Platform Health Operations Center RPC ensure (fail-closed) V1
+DATE: 2026-12-05
+TOKEN: YES_PRODUCTION_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1
+ENVIRONMENT: Production only (qbcqoixhrvhnuwphefvw)
+IMMUTABLE_SQL_COMMIT: 34b242cc9a1214eb6ff752d249a8d93b2e9a3359
+SEALED_PRODUCTION_PACK: b0e5518bcca64c2399aebdc40dd14bc076c0a656
+PAGE_STUDIO: not started
+VERDICT: PRODUCTION_SQL_PASS · CODE_LIVE_WITH_875 · OWNER_QA_PENDING
+
+════════════════════════════════════════════════════════════════════════
+1) HASH VERIFICATION (pre-apply)
+════════════════════════════════════════════════════════════════════════
+
+Pack SHA256 (from b0e5518bcc…):
+3087e3b0dd5f8d25fdc81c6ea604c68edfc91e0e46fff76e8b8f6e691f2b3fcf
+
+SQL SHA256 (from 34b242cc9… — all matched):
+596dccd280eb89cd2f8b3d57e13e0a79c819a3cb7ad876f37f963cb4dd0438ef  …_rpc_ensure_v1.sql
+bce0aa1431ff1802e0f048848f79a97e1b80db0b4dec93703dd2dc0458cbd857  …_rollback.sql
+3e8d7b312465e34dd2f34e03ecc4b28c71a1dadd4d90aaee45741ef568b5404a  …_verify.sql
+
+════════════════════════════════════════════════════════════════════════
+2) PRODUCTION SCHEMA COMPATIBILITY (preflight)
+════════════════════════════════════════════════════════════════════════
+
+Pre-apply state:
+- platform_health_* tables: absent
+- get/action RPCs + _phoc256_* helpers: absent
+- is_platform_admin(): present (required gate)
+- Candidate: additive CREATE TABLE IF NOT EXISTS + CREATE OR REPLACE only
+- No DELETE / TRUNCATE / DROP TABLE / DROP COLUMN in sealed forward SQL
+- Existing operational rows: N/A (tables did not exist) — apply created empty tables (0 rows)
+- Security contract preserved: RLS enabled; no direct anon/authenticated table grants
+- RPC EXECUTE granted to authenticated (and PUBLIC/anon per sealed grants); admin enforced inside RPC via _phoc256_require_platform_health_admin()
+
+════════════════════════════════════════════════════════════════════════
+3) PRODUCTION SQL APPLY + VERIFICATION
+════════════════════════════════════════════════════════════════════════
+
+- Applied once via Supabase Management API → project qbcqoixhrvhnuwphefvw
+- Apply response: [] (success)
+- Verify SQL: get_rpc_exists=true · action_rpc_exists=true · incidents_table_exists=true · alerts_table_exists=true
+- Functional probes:
+  - deployments + audit tables exist
+  - incidents RLS = true
+  - derive_returns_unknown = true
+  - uptime_null_literal = true (`v_uptime numeric := null`)
+  - `99.9` appears only in comment “never invent 99.9” — not assigned
+  - derive has no default `return 'operational'`
+  - incident_rows=0 · alert_rows=0 · deployment_rows=0 · audit_rows=0 (verified empty Core tables)
+- No hotfix · no rollback · no pilot configuration changes · no unrelated writes · no builds triggered by this apply
+
+Fail-closed contract on Production Core: PASS
+
+════════════════════════════════════════════════════════════════════════
+4) PR #875 ON PRODUCTION ALIASES
+════════════════════════════════════════════════════════════════════════
+
+PR #875 merge commit: c2000dd0d494fa80b7e9e2873b74f599b67921da (MERGED)
+
+Latest successful GitHub Production deployments (both aliases):
+- Production – aipify-platform · sha 24fdeea137af (#881) · state success · target aipify-platform-d0z4nzl5g-…
+- Production – aipify-platform-iz5z · sha 24fdeea137af (#881) · state success · target aipify-platform-iz5z-q6d33zytg-…
+
+Ancestry: c2000dd0d is ancestor of 24fdeea13 → HAS_875=yes on both
+
+Alias attachment (inspect Ready):
+- aipify-platform → https://app.aipify.ai · Ready
+- aipify-platform-iz5z → https://aipify.ai · https://www.aipify.ai · https://super.aipify.ai · Ready
+
+CODE_LIVE_WITH_875: true (current Production alias-serving line contains #875)
+
+════════════════════════════════════════════════════════════════════════
+5) OVERVIEW + PLATFORM HEALTH DATA CONNECTIVITY
+════════════════════════════════════════════════════════════════════════
+
+Core now exposes:
+- get_platform_health_operations_center()
+- perform_platform_health_operations_action(jsonb)
+
+APP/API wiring (from #875 code LIVE):
+- /api/platform-health-operations-center/overview → rpc get_platform_health_operations_center
+- /api/platform/operations/overview → same RPC into operations-health-projection
+- UI: /platform/operations/platform-health
+- Overview: PlatformOverviewPanel uses healthAvailable + shouldSuppressNoIncidentsClaim() so “no incidents” is not claimed when health is unavailable
+
+With Core present and empty incident/alert tables:
+- open_incidents / critical_alerts are verified Core counts (currently 0) — not fixture invent
+- platform_uptime_pct is null (not hardcoded)
+- service statuses default unknown until evidence-backed (incidents / alerts / failed jobs / maintenance)
+
+Connectivity status: Core RPC path RESTORED · UI can load real health bundle when called as platform admin
+
+════════════════════════════════════════════════════════════════════════
+6) REMAINING REAL MONITORING / TELEMETRY DEPENDENCIES
+════════════════════════════════════════════════════════════════════════
+
+Still required for non-unknown / measured operational green (not invented by this pack):
+1. Real incident/alert ingestion into platform_health_incidents / platform_health_alerts
+2. Deployment history writes into platform_health_deployments (currently empty)
+3. Optional evidence sources already consulted when present: platform_updates (maintenance), platform_playbook_executions (failed jobs 24h)
+4. Measured uptime observation pipeline — none exists; uptime remains null until a verified source is approved
+5. External infra probes (DB/API/auth/payment/email/storage) — not fabricated; stay unknown without evidence
+6. Authenticated owner session QA (screenshots / visual acceptance) — still pending
+
+════════════════════════════════════════════════════════════════════════
+7) EXACT OWNER QA PATHS
+════════════════════════════════════════════════════════════════════════
+
+1. https://app.aipify.ai/platform/operations (Overview)
+   - Confirm health projection loads without health_center_rpc_missing
+   - Confirm no invent-green uptime %; services unknown unless evidence exists
+   - Confirm no false “no incidents” when health unavailable (RPC error path)
+2. https://app.aipify.ai/platform/operations/platform-health
+   - Bundle loads for platform admin
+   - uptime null / blank — not 99.9 / 100
+   - service rows show unknown (icon + localized text), not default operational green
+   - open incidents / alerts reflect Core tables (currently verified 0)
+3. https://app.aipify.ai/platform/operations/actions?view=pending
+   - Action Center hub from #875 still reachable
+4. Optional alias smoke: https://aipify.ai (iz5z) — Production Ready containing #875 ancestry
+5. Do not treat empty monitoring as “all systems green”
+
+════════════════════════════════════════════════════════════════════════
+8) OVERALL COMPLETION STATUS
+════════════════════════════════════════════════════════════════════════
+
+| Gate | Status |
+|---|---|
+| Staging SQL PASS | true (prior) |
+| Production SQL PASS (fail-closed) | true |
+| No invent-green / no synthetic metrics | true |
+| Operational data preserved / empty tables created safely | true |
+| RLS + RPC admin gate | true |
+| PR #875 on Production aliases | true (via 24fdeea13+) |
+| Overview/Health Core connectivity | restored |
+| Real monitoring telemetry completeness | incomplete (unknown remains unknown) |
+| Authenticated owner visual QA | PENDING |
+| Page Studio | NOT STARTED |
+
+OVERALL_COMPLETE: false
+Reason: Core + #875 code are LIVE and fail-closed, but owner authenticated visual QA remains pending and real monitoring/telemetry sources are still incomplete (by design: unknown, not invent-green).
+
+Explicit non-actions this run:
+- No Page Studio
+- No automatic SQL hotfix or rollback
+- No pilot activation/configuration changes
+- No unnecessary builds or repeated tests beyond required verify + alias check
+
+END OF RESULT.
