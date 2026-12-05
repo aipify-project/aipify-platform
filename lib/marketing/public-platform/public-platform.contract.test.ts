@@ -88,12 +88,17 @@ const root = process.cwd();
     "utf8",
   );
   assert.match(spLanding, /KompisWebSalesChrome/);
-  assert.match(spLanding, /sales-partner-product-visual/);
+  assert.match(spLanding, /kompis_mascot_idea_facing_in\.png/);
   assert.match(spLanding, /sp-ribbon/);
   assert.match(spLanding, /sp-plans-grid/);
   assert.match(spLanding, /sp-hero/);
   assert.doesNotMatch(spLanding, /PublicPlatformChrome/);
   assert.doesNotMatch(spLanding, /internal future idea/i);
+  // Hero must reuse APP workspace mascot, not the SP product dashboard visual.
+  assert.match(
+    spLanding,
+    /SP_HERO_MASCOT[\s\S]*kompis_mascot_idea_facing_in\.png/,
+  );
 }
 
 console.log("public-platform.contract.test.ts: PASS");

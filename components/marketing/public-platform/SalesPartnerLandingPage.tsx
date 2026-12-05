@@ -27,8 +27,11 @@ const LEVEL_LABELS: Record<string, string> = {
   enterprise: "Enterprise",
 };
 
-const SP_VISUAL = "/brand/sales-partner-product-visual.png";
+/** Approved APP workspace hero mascot (KompisWorkspaceMascot) — not the sales-partner product visual. */
+const SP_HERO_MASCOT = "/website-kompis/dashboard/kompis_mascot_idea_facing_in.png";
 const HERO_GLOW = "/website-kompis/dashboard/kompis_hero_glow_premium_v2.png";
+/** Product visual retained only for experience section illustration. */
+const SP_PRODUCT_VISUAL = "/brand/sales-partner-product-visual.png";
 const SHOPIFY_MARK = "/branding/commerce-integrations/shopify-mark.svg";
 const WOO_MARK = "/branding/commerce-integrations/woocommerce-mark.svg";
 
@@ -126,10 +129,10 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           />
           <Image
             className="sp-hero-product"
-            src={SP_VISUAL}
+            src={SP_HERO_MASCOT}
             alt=""
-            width={640}
-            height={480}
+            width={1100}
+            height={872}
             priority
           />
         </div>
@@ -221,7 +224,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
         </div>
         <div className="sp-experience-grid">
           <article className="sp-card">
-            <Image src={SP_VISUAL} alt="" width={420} height={240} style={{ width: "100%", height: "auto", borderRadius: 12 }} />
+            <Image src={SP_PRODUCT_VISUAL} alt="" width={420} height={240} style={{ width: "100%", height: "auto", borderRadius: 12 }} />
             <h3>{sp.experienceAdminTitle}</h3>
             <p>{sp.experienceAdminBody}</p>
           </article>

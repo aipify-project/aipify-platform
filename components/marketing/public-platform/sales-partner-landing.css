@@ -63,10 +63,11 @@
 .sp-landing .sp-hero-product {
   position: relative;
   z-index: 1;
-  width: min(100%, 520px);
+  width: min(100%, 560px);
   height: auto;
   max-height: none;
   object-fit: contain;
+  filter: drop-shadow(0 18px 40px rgba(80, 69, 160, 0.18));
 }
 
 /* 2–3. Equal-width card grids */
