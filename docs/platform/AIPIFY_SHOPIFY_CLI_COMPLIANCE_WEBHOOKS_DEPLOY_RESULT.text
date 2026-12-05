@@ -1,0 +1,79 @@
+AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_DEPLOY — RESULT
+Agent 4 | 2026-12-05
+TOKEN: YES shopify_cli_compliance_webhooks_deploy (received)
+DEPLOYED=true · APP_STORE_SUBMIT=NO · MERCHANT_INSTALL=NO · SQL=NO · ECONOMIC_ACTIVATION=NO
+Unonight PlatformV3: NOT modified
+
+══════════════════════════════════════════════════════════════════════
+1) PRECONDITIONS
+══════════════════════════════════════════════════════════════════════
+Candidate file:
+  docs/platform/candidates/shopify.app.aipify-sales-partner.toml
+Approved SHA256 (pre client_id):
+  b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d
+Verified SHA256 before insert:
+  b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d
+HASH_MATCH=yes
+
+PR #887:
+  state=MERGED
+  mergeCommit=45b5fbc235b45691fef403b741f9dda73432634e
+  required Vercel checks=SUCCESS
+
+Public Client ID inserted (Klient-ID from Dev Dashboard settings — not secret).
+Final configuration SHA256 (post client_id):
+  5e5674d226efb2b7a899792ba2130f5d1eff2539438e3882e1274386cf26af2d
+
+══════════════════════════════════════════════════════════════════════
+2) ORGANIZATION / APPLICATION IDENTITY
+══════════════════════════════════════════════════════════════════════
+Org: Aipify Group AS
+Org id: 252493913
+App: Aipify Sales Partner
+App id: 456399126529
+Client ID prefix: 8db856…
+IDENTITY_VERDICT=PASS (not Unonight Shop 221504984 / PlatformV3)
+
+══════════════════════════════════════════════════════════════════════
+3) DEPLOY
+══════════════════════════════════════════════════════════════════════
+Command: shopify app deploy --client-id <public> --allow-updates
+  --message "Compliance webhooks api 2026-10"
+Result: New version released to users
+Released version tag: aipify-sales-partner-3
+Version id: 1281434943489
+Status: active (CLI versions list + Dev Dashboard)
+URL: https://dev.shopify.com/dashboard/252493913/apps/456399126529/versions/1281434943489
+Prior 1.0.1 / 1.0.0: inactive
+
+══════════════════════════════════════════════════════════════════════
+4) POST-DEPLOY VERIFY (remote app info)
+══════════════════════════════════════════════════════════════════════
+webhooks.api_version = 2026-10
+compliance_topics =
+  customers/data_request
+  customers/redact
+  shop/redact
+uri = https://app.aipify.ai/api/webhooks/shopify/compliance
+
+v1.0.1 settings preserved:
+  name = Aipify Sales Partner
+  embedded = false
+  application_url = https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install
+  redirect_urls = https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+  scopes = read_products, read_orders, read_inventory
+  use_legacy_install_flow = false
+
+══════════════════════════════════════════════════════════════════════
+5) CONTINUED ASSIGNMENT
+══════════════════════════════════════════════════════════════════════
+Durable YES pack (EXECUTED=false):
+  docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS_YES_PACK.text
+  Token: YES shopify_compliance_webhooks_durable_execution
+Privacy/DPA drafts: unpublished (legal gate)
+App Store readiness:
+  docs/platform/AIPIFY_SHOPIFY_APP_STORE_READINESS_CHECKLIST.text
+Submission / merchant install / economic activation: NO
+
+STOP. DEPLOYED=true · OVERALL_COMPLETE=false (durable + legal + submit remain).
+END.

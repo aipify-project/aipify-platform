@@ -1,0 +1,67 @@
+AIPIFY_SHOPIFY_APP_STORE_READINESS — CHECKLIST
+Agent 4 | 2026-12-05
+App: Aipify Sales Partner only · Submission=NO until all gates pass
+Economic activation LOCKED · Stripe=NO · Email=NO · Unonight=NO
+
+Status legend: DONE · READY · BLOCKED · OWNER · LEGAL
+
+────────────────────────────────────────
+A) PRODUCT / TECH (code already merged)
+────────────────────────────────────────
+[DONE] OAuth install route (Shopify-initiated, no manual shop on App Store path)
+[DONE] OAuth callback HMAC + expiring offline token vault path
+[DONE] Compliance ACK endpoint LIVE
+       POST https://app.aipify.ai/api/webhooks/shopify/compliance
+[DONE] Payload minimize (attribution slice; no email/phone mapping)
+[DONE] Scopes least privilege: read_products, read_orders, read_inventory
+[DONE] Non-embedded app (embedded=false) preserved in sealed TOML candidate
+[DONE] Privacy notice + DPA drafts authored (unpublished)
+
+────────────────────────────────────────
+B) PARTNERS / DEV DASHBOARD CONFIG
+────────────────────────────────────────
+[DONE] Public Client ID inserted into sealed TOML + final SHA256 recorded
+       final=5e5674d226efb2b7a899792ba2130f5d1eff2539438e3882e1274386cf26af2d
+[DONE] shopify app deploy once for Aipify Sales Partner (not Unonight)
+       released=aipify-sales-partner-3 (active) · org=Aipify Group AS 252493913
+[DONE] Verify released version shows compliance topics:
+         customers/data_request · customers/redact · shop/redact
+         uri=https://app.aipify.ai/api/webhooks/shopify/compliance
+         api_version=2026-10
+[DONE] application_url + redirect_urls match Production install/callback
+[DONE] use_legacy_install_flow=false preserved from v1.0.1
+[OWNER] Protected customer data Level 1 reasons attested in Partner UI
+[LEGAL] Publish privacy policy URL + DPA URL on listing after counsel approval
+
+────────────────────────────────────────
+C) DURABLE COMPLIANCE (separate YES)
+────────────────────────────────────────
+[READY] YES pack:
+        docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS_YES_PACK.text
+[READY] Durable code path + Staging SQL YES pack sealed
+        docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+[BLOCKED] Owner YES apply_shopify_compliance_durable_staging_…
+[BLOCKED] Owner YES shopify_compliance_webhooks_durable_execution
+[BLOCKED] Production shop/redact vault revoke (env + YES)
+[BLOCKED] customers/data_request ID export runtime after SQL
+See also: AIPIFY_SHOPIFY_APP_STORE_SUBMISSION_READINESS_CHECKLIST.text
+
+────────────────────────────────────────
+D) REVIEW / SUBMIT (not this task)
+────────────────────────────────────────
+[BLOCKED] Development-store smoke: webhook trigger for three compliance topics
+[BLOCKED] App Store listing copy / screenshots / support contact
+[NO] App Store submission — explicit NO until B+C owner/legal gates clear
+[NO] Merchant install / first connect — separate owner journey
+[NO] Economic activation / Stripe / payouts
+
+────────────────────────────────────────
+E) IDENTITY SAFETY
+────────────────────────────────────────
+Never deploy to Unonight Shop org (observed Dev Dashboard id 221504984 /
+Unonight PlatformV3). Target must resolve to Aipify Sales Partner only.
+
+Related RESULT:
+  docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_DEPLOY_RESULT.text
+
+END.

@@ -1,0 +1,109 @@
+AIPIFY GROUP AS — DATA PROCESSING AGREEMENT (ENGLISH DRAFT)
+For merchants using Aipify Sales Partner (Shopify)
+Status: DRAFT · LEGAL REVIEW REQUIRED · DO NOT PUBLISH OR EXECUTE WITHOUT OWNER/LEGAL APPROVAL
+Date: 2026-12-05 | Agent 4 | Contact: partners@aipify.ai
+
+This Data Processing Agreement (“DPA”) draft sets out the terms under which Aipify Group AS
+(“Processor”) processes Personal Data on behalf of the Merchant (“Controller”) in connection
+with the Aipify Sales Partner Shopify application and related Aipify Core services.
+
+This draft is a working outline for counsel. It is not an executed DPA and not legal advice.
+
+1. Definitions
+“Personal Data”, “Processing”, “Controller”, “Processor”, “Data Subject”, and “Supervisory
+Authority” have the meanings given in applicable data protection law (including GDPR where
+applicable). “Services” means Aipify Sales Partner and associated ABOS/Core features enabled
+for the Merchant.
+
+2. Roles
+Controller: the Merchant operating a Shopify store and Aipify Sales Partner program.
+Processor: Aipify Group AS.
+Nothing in this DPA transfers ownership of Merchant business data to Aipify beyond the
+license to process as instructed.
+
+3. Subject matter and duration
+Processing of store and limited order attribution data via the Shopify app and Aipify Core
+for the term of the Merchant’s Aipify agreement and Shopify app installation, plus
+deletion/return periods after uninstall (shop/redact), subject to lawful retention.
+
+4. Nature and purpose of processing
+- OAuth connection and credential vaulting
+- Catalog draft import
+- Sales attribution and commission eligibility support
+- Connection health / operational analytics (counts and outcomes)
+- Mandatory Shopify compliance webhook handling
+No sale of Personal Data. No advertising network use of Shopify customer data.
+
+5. Types of Personal Data (intended minimum)
+Shop identifiers; product identifiers and commercial fields; order/line/variant IDs;
+quantities; financial status; currency; timestamps.
+Not intended for persistence: customer name, email, phone, postal address.
+If such fields appear transiently in Shopify JSON, they are not persisted for attribution.
+
+6. Categories of Data Subjects
+Merchant staff users of Aipify; end-customers of the Merchant only insofar as order
+identifiers are processed for attribution (no contact PII by design).
+
+7. Controller instructions
+Processor shall process Personal Data only on documented instructions from Controller,
+including configuration in Aipify APP and Shopify app installation scopes, unless required
+by law. Additional processing requires written instruction.
+
+8. Confidentiality
+Processor ensures persons authorized to process Personal Data are bound by confidentiality.
+
+9. Security measures
+Including: TLS in transit; AES-256-GCM encryption for integration credentials at rest;
+tenant isolation; RBAC; audit logging with redacted identifiers; secret rotation/revocation;
+no plaintext credential return to browsers after save.
+
+10. Subprocessors
+Controller authorizes Processor to engage subprocessors for hosting and infrastructure.
+Intended list (confirm locations/SCCs before execution):
+- Vercel, Inc. — application hosting
+- Supabase — database/authentication (Aipify Core)
+- Stripe, Inc. — Aipify subscription billing (separate from Shopify order Personal Data)
+Processor will impose data protection terms no less protective than this DPA and will
+notify Controller of material subprocessor changes as required by law/counsel policy.
+
+11. International transfers
+Where Personal Data is transferred outside the EEA/UK, Processor will implement appropriate
+safeguards (e.g. SCCs) as advised by counsel for the current subprocessor set.
+
+12. Assistance with Data Subject rights
+Processor assists Controller via Shopify mandatory compliance webhooks
+(customers/data_request, customers/redact, shop/redact) and partners@aipify.ai.
+Acknowledgements follow Shopify delivery requirements; completion within thirty (30) days
+except where lawful retention applies. Processor does not send customer emails unless a
+separate owner-approved channel exists.
+
+13. Personal Data breach
+Processor will notify Controller without undue delay after becoming aware of a Personal
+Data breach affecting Merchant Personal Data, with information reasonably available to
+assist Controller’s obligations. Exact timelines: counsel to finalize.
+
+14. Deletion and return
+On shop/redact, uninstall, or written request at end of Services: Processor will delete or
+return Merchant Personal Data within required timelines, except archives required by law.
+Durable Production vault/connection revocation is performed under operational controls and
+owner authorization where gated.
+
+15. Audits
+Upon reasonable notice, Processor will make available information necessary to demonstrate
+compliance and allow audits as agreed (scope, frequency, confidentiality). Counsel to
+finalize commercial audit terms.
+
+16. Liability and precedence
+Liability caps and insurance follow the main Aipify commercial agreement. If conflict,
+data protection mandatory law prevails; otherwise this DPA prevails over conflicting
+privacy marketing copy for processing terms.
+
+17. Governing law
+To be set by counsel (default proposal: Norway / EEA-compatible, subject to owner decision).
+
+Schedules (to attach on execution)
+A — Processing description (this §§3–6)
+B — Security overview
+C — Subprocessor list + transfer tools
+
+END OF ENGLISH DPA DRAFT — NOT FOR EXECUTION WITHOUT OWNER/LEGAL APPROVAL.

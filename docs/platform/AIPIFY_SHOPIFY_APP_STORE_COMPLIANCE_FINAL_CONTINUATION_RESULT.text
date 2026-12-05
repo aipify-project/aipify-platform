@@ -1,0 +1,98 @@
+AIPIFY_SHOPIFY_APP_STORE_COMPLIANCE_FINAL_CONTINUATION — RESULT
+Agent 4 | 2026-12-05
+Accepted prior CLI deploy RESULT (aipify-sales-partner-3 · Aipify Group AS).
+OVERALL_COMPLETE=false
+SQL_APPLY=NO · MERCHANT_INSTALL=NO · LEGAL_PUBLISH=NO · APP_STORE_SUBMIT=NO
+ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched · APP_CONFIG=preserved
+
+══════════════════════════════════════════════════════════════════════
+1) DURABLE EXECUTION (all three topics)
+══════════════════════════════════════════════════════════════════════
+Code:
+  lib/commerce-integration-center/shopify-compliance-durable.ts
+  app/api/webhooks/shopify/compliance/route.ts (ACK + durable enqueue/process attempt)
+Unit test: shopify-compliance-durable.test.ts (ok)
+
+Behavior by topic (after SQL applied):
+  customers/data_request → ID-only export metadata (no email)
+  customers/redact → completed_no_data (no contact PII stored by design)
+  shop/redact → awaiting_vault_delete_yes unless vault YES env set; then revoke
+                provider_key=shopify connections/vault only
+
+Until Staging SQL YES: durable_execution may report pending_sql_candidate_apply
+(HTTP 200 ACK still returned for valid HMAC).
+
+══════════════════════════════════════════════════════════════════════
+2) PROTECTED SQL APPROVAL PACKAGE (Staging-first)
+══════════════════════════════════════════════════════════════════════
+YES pack:
+  docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+Candidate:
+  supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+  SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+Rollback:
+  supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+  SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+Target: Staging auedugihkduoaikfusqe only (this pack)
+Production: separate YES after Staging verification
+SQL content commit: 551fc718129d6faeca2bde00b432acf6085f008c
+Docs stamp / branch tip: 4b440192c9014adafb34a2166f8d8a5973257e37
+  https://github.com/aipify-project/aipify-platform/commit/4b440192c9014adafb34a2166f8d8a5973257e37
+SQL link:
+  https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+Rollback link:
+  https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+YES pack link:
+  https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+
+══════════════════════════════════════════════════════════════════════
+3) PRIVACY POLICY + DPA (ENGLISH DRAFTS COMPLETE)
+══════════════════════════════════════════════════════════════════════
+  docs/platform/AIPIFY_SHOPIFY_PRIVACY_POLICY_EN_DRAFT.text
+  docs/platform/AIPIFY_SHOPIFY_DPA_EN_DRAFT.text
+Status: DRAFT — not published / not executed
+
+══════════════════════════════════════════════════════════════════════
+4) NINE PROTECTED CUSTOMER DATA QUESTIONS
+══════════════════════════════════════════════════════════════════════
+  docs/platform/AIPIFY_SHOPIFY_PROTECTED_CUSTOMER_DATA_NINE_QUESTIONS_EVIDENCE.text
+Evidence-based answers + suggested Partner UI short copy
+
+══════════════════════════════════════════════════════════════════════
+5) SHOPIFY BILLING × AGENT 1 CONTRACT
+══════════════════════════════════════════════════════════════════════
+  docs/platform/AIPIFY_SHOPIFY_BILLING_AGENT1_INTEGRATION_CONTRACT.text
+Default: Aipify Core licensing + Stripe subscriptions; Shopify Billing API=NO
+Duplicate billing forbidden; economic activation remains locked
+
+══════════════════════════════════════════════════════════════════════
+6) APP STORE SUBMISSION READINESS
+══════════════════════════════════════════════════════════════════════
+  docs/platform/AIPIFY_SHOPIFY_APP_STORE_SUBMISSION_READINESS_CHECKLIST.text
+
+══════════════════════════════════════════════════════════════════════
+7) DEV-STORE INSTALL + E2E PLAN
+══════════════════════════════════════════════════════════════════════
+  docs/platform/AIPIFY_SHOPIFY_DEV_STORE_E2E_VERIFICATION_PLAN.text
+Plan only — no install executed
+
+══════════════════════════════════════════════════════════════════════
+REMAINING BLOCKERS + EXACT OWNER APPROVALS
+══════════════════════════════════════════════════════════════════════
+1) YES apply_shopify_compliance_durable_staging_auedugihkduoaikfusqe
+     SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+2) After Staging verify — separate Production SQL YES (pack to seal post-Staging)
+3) YES shopify_compliance_webhooks_durable_execution
+     sql_durable_table=YES
+     production_vault_delete_on_shop_redact=YES_OR_NO
+     email=NO stripe=NO economic_activation=NO unonight=NO
+4) LEGAL approve publish Privacy Policy + DPA URLs
+5) OWNER attest nine questions in Partner UI
+6) YES shopify_app_store_billing_strategy_aipify_core_only
+     (Agent 1 confirm; Shopify Billing API=NO)
+7) YES shopify_sales_partner_dev_store_e2e
+8) YES shopify_app_store_submit_aipify_sales_partner
+     (only after 1–7)
+
+STOP. No unauthorized SQL/install/legal publish/submit/economic activation.
+END.

@@ -1,0 +1,98 @@
+AIPIFY SALES PARTNER — SHOPIFY APP STORE LISTING MATERIALS (ENGLISH DRAFT)
+Agent 4 | 2026-12-05
+Status: DRAFT · NOT SUBMITTED · Do not invent features beyond implemented surfaces
+
+────────────────────────────────────────
+1) APP LISTING TITLE
+────────────────────────────────────────
+Aipify Sales Partner
+
+────────────────────────────────────────
+2) SHORT DESCRIPTION (≤ character limits when pasted into Partner UI)
+────────────────────────────────────────
+Attribute Shopify sales to your sellers with Aipify Sales Partner — install once,
+connect your store, and run your partner program from Aipify.
+
+────────────────────────────────────────
+3) FULL DESCRIPTION (FUNCTIONALITY + BENEFITS)
+────────────────────────────────────────
+Aipify Sales Partner helps merchants run a seller / partner program on top of their
+Shopify store without replacing Shopify as the commerce system of record.
+
+What merchants can do (implemented / available surfaces):
+- Install from Shopify and authorize read access to products, orders, and inventory
+- Associate the store with their existing Aipify organization (no duplicate company setup)
+- Select a Sales Partner capacity package (10 / 50 / 100 / 250 active sellers) via
+  Aipify Core licensing — subscription managed in Aipify, not a second Shopify bill
+- Open the Sales Partner dashboard for program operations
+- Verify store connection health after OAuth
+- Import catalog items as drafts into the Sales Partner program (read-only Shopify scopes)
+
+Benefits:
+- One program identity in Aipify across channels
+- Seat capacity tied to licensed packages — same product as the Aipify Store offer
+- Privacy-minimized integration: attribution uses IDs; contact PII is not stored by design
+- Mandatory Shopify compliance webhooks acknowledged and durably processed in Aipify Core
+
+Not claimed in this listing (do not submit as live until separately verified):
+- Automatic commission payouts / economic settlement
+- Shopify Billing API charges inside Shopify Admin
+- Write-back that modifies Shopify orders or customer PII
+- Replacement of Shopify checkout
+
+────────────────────────────────────────
+4) SCREENSHOT REQUIREMENTS (OWNER ASSETS)
+────────────────────────────────────────
+Capture on a development store / Staging APP session — no production merchant PII:
+1) Shopify install / OAuth consent for Aipify Sales Partner
+2) Aipify Sales Partner dashboard (program overview)
+3) Store connection health / tracking settings after connect
+4) Capacity / license view showing seat package (not inventing prices)
+5) Draft product import or catalog draft list (if available in build)
+Specs: follow current Shopify Partner screenshot dimensions; English UI; Light Enterprise look.
+Owner supplies final PNG/JPG assets — Agent 4 does not fabricate UI screenshots.
+
+────────────────────────────────────────
+5) INSTALLATION INSTRUCTIONS (MERCHANT)
+────────────────────────────────────────
+1. From the Shopify App Store (or Partner test install), choose Aipify Sales Partner.
+2. Select the Shopify store when prompted — do not type a myshopify.com domain manually
+   on the App Store install path.
+3. Approve the requested read scopes (products, orders, inventory).
+4. Sign in to Aipify (or complete workspace association) so the store binds to your
+   existing organization — reuse company identity already on file.
+5. Choose your Sales Partner capacity package in Aipify (billing via Aipify subscription).
+6. Confirm store connection health under Sales Partner → settings / tracking.
+7. Import draft catalog items as needed; publish / commission actions remain gated by
+   Aipify policy and license status.
+
+Support URI (operational): use Aipify customer support channel configured for the tenant
+(do not publish unverified email addresses here). Owner sets Partner Dashboard support URL.
+
+────────────────────────────────────────
+6) MERCHANT SUPPORT INSTRUCTIONS
+────────────────────────────────────────
+- In-app: Sales Partner settings and License / Billing surfaces in Aipify APP
+- Privacy / data requests: follow published Privacy Policy + DPA once LEGAL publishes URLs
+- Compliance topics (data request / redact): processed by Aipify Core webhook pipeline
+- Escalation: Aipify Group AS platform support for installation failures (HMAC, scopes, vault)
+
+Do not promise phone SLAs or response times not defined by operations.
+
+────────────────────────────────────────
+7) PRIVACY POLICY · DPA · NINE QUESTIONS · RETENTION
+────────────────────────────────────────
+Privacy Policy draft: docs/platform/AIPIFY_SHOPIFY_PRIVACY_POLICY_EN_DRAFT.text
+DPA draft: docs/platform/AIPIFY_SHOPIFY_DPA_EN_DRAFT.text
+Nine PCD answers: docs/platform/AIPIFY_SHOPIFY_PROTECTED_CUSTOMER_DATA_NINE_QUESTIONS_EVIDENCE.text
+Retention / deletion: docs/platform/AIPIFY_SHOPIFY_DATA_RETENTION_AND_DELETION.text
+Reviewer access: docs/platform/AIPIFY_SHOPIFY_APP_STORE_REVIEWER_ACCESS.text
+
+LEGAL must approve and publish Privacy/DPA URLs before App Store submit.
+
+────────────────────────────────────────
+8) OUT OF SCOPE
+────────────────────────────────────────
+App Store submit · legal publication · Unonight PlatformV3 · economic activation
+
+END OF LISTING DRAFT.

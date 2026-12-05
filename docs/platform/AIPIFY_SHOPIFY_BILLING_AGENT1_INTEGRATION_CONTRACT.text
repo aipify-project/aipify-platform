@@ -1,0 +1,86 @@
+AIPIFY SALES PARTNER × SHOPIFY BILLING — AGENT 1 INTEGRATION CONTRACT (V2)
+Agent 4 (Shopify-specific) ↔ Agent 1 (Commercial pricing + central billing)
+Date: 2026-12-05 | Status: PROPOSAL · NOT ACTIVATED · ECONOMIC_ACTIVATION=LOCKED
+
+Code mirror:
+  lib/commerce-integration-center/shopify-billing-core-contract.ts
+
+────────────────────────────────────────
+1) SAME PRODUCT · SAME CAPACITY · SAME AUTHORITY
+────────────────────────────────────────
+Product: Aipify Sales Partner (identical commercial product — not a Shopify-only SKU).
+Capacity packages (active seller seats — Agent 1 catalog binds prices):
+  starter → 10 sellers
+  business → 50 sellers
+  professional → 100 sellers
+  enterprise → 250 sellers
+Entitlement SoR (Core only):
+  tables: sales_partner_program_licenses + sales_partner_programs (tenant_commercial)
+  snapshot: get_sales_partner_program_license_snapshot
+  activation: activate_sales_partner_commercial_license_from_payment (Agent 1 / Stripe)
+Forbidden:
+  - Duplicate Stripe + Shopify subscriptions for the same entitlement period
+  - Additional customer database for Shopify billing
+  - Hardcoded live prices in Shopify integration code
+  - Shopify Billing API / billing scopes until separate owner YES
+
+────────────────────────────────────────
+2) AUTHORITATIVE BILLING MODEL (DEFAULT)
+────────────────────────────────────────
+Merchants pay Aipify via existing subscription / License Center / commercial packages.
+Processor: Stripe (Agent 1) — NOT Shopify Billing API by default.
+App Store listing: Free / “subscription managed in Aipify” unless owner chooses Shopify Billing later.
+Shopify install never creates a second license store.
+
+────────────────────────────────────────
+3) OWNERSHIP SPLIT
+────────────────────────────────────────
+Agent 1 owns:
+  - Commercial package definitions and published prices
+  - Stripe collection, invoices, Finance Center MRR
+  - Entitlement truth and payment → license activation
+  - Any future Shopify charge id → Core entitlement mapping table
+
+Agent 4 owns:
+  - Shopify OAuth, compliance webhooks, App Store privacy/readiness
+  - Safe integration contract module (shopify-billing-core-contract.ts)
+  - Explicit prohibition of Shopify Billing in Sales Partner app config unless YES
+  - Wiring Shopify webhooks ONLY to Agent 1 approved Core RPCs if Billing bridge YES later
+
+────────────────────────────────────────
+4) DUPLICATE BILLING PREVENTION
+────────────────────────────────────────
+[ ] Listing price text points to Aipify subscription (or Free + in-app upgrade)
+[ ] No Shopify Billing scopes on Aipify Sales Partner app
+[ ] No dual active Stripe + Shopify charges for same entitlement period
+[ ] Uninstall / shop/redact does not leave orphan Shopify charges (N/A until Billing YES)
+[ ] Finance Center MRR does not double-count Shopify-originated fees
+[ ] Capacity matrix matches Core requirements 10/50/100/250 (unit-tested)
+
+────────────────────────────────────────
+5) OWNER DECISION TOKENS (EXACT)
+────────────────────────────────────────
+Default (recommended now):
+  YES shopify_app_store_billing_strategy_aipify_core_only
+    shopify_billing_api=NO
+    stripe_aipify_subscriptions=EXISTING
+    capacity_packages=10/50/100/250
+    duplicate_billing_guard=YES
+    economic_activation=NO
+    agent1_confirm=YES
+
+Alternative (future, Agent 1 lead):
+  YES shopify_billing_api_bridge_v1
+    charge_model=...
+    entitlement_rpc=...
+    stripe_overlap=FORBIDDEN
+    agent1_owner=YES
+    economic_activation=NO
+
+────────────────────────────────────────
+6) OUT OF SCOPE
+────────────────────────────────────────
+SQL apply · merchant install · App Store submit · legal publication · Unonight changes
+Actual Stripe charges · Shopify Billing GraphQL · economic activation / payouts
+
+END OF CONTRACT V2.

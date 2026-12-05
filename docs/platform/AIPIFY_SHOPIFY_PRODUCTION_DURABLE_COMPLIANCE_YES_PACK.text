@@ -1,0 +1,75 @@
+AIPIFY SHOPIFY — PRODUCTION DURABLE COMPLIANCE YES PACK (SEALED)
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Date: 2026-12-06 | Agent 4 | After Staging PASS
+EXECUTED=false · SQL_APPLY=NO · STAGING_ALREADY_PASS=YES · PRODUCTION=PENDING_OWNER_YES
+VAULT_DELETE=NO · STRIPE=NO · AGENT1_CHECKOUT=NO · MERCHANT_INSTALL=NO
+APP_STORE_SUBMIT=NO · ECONOMIC_ACTIVATION=NO · UNONIGHT=NO
+
+────────────────────────────────────────
+CONTEXT
+────────────────────────────────────────
+Staging auedugihkduoaikfusqe applied A1→A2→A3→B under owner YES and functionally
+passed (topics, isolation, idempotency, history, retry, unauthorized denial).
+Production already has CIC foundation (connections/vault/removed_at/fingerprint).
+Production lacks durable compliance table/RPCs only.
+
+────────────────────────────────────────
+TARGET ENVIRONMENT
+────────────────────────────────────────
+Production ONLY: qbcqoixhrvhnuwphefvw
+Staging: NOT re-applied by this pack
+
+────────────────────────────────────────
+FORWARD ARTIFACT (MINIMUM — REUSE SEALED B)
+────────────────────────────────────────
+B — Durable Shopify compliance (unchanged prior seal)
+  File: supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+  SHA256: 622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+Preflight (read-only observed): CIC present; compliance/enqueue/process ABSENT
+Does NOT: apply A1–A3 again · set vault delete env · Stripe · Unonight · Staging
+
+────────────────────────────────────────
+ROLLBACK
+────────────────────────────────────────
+R-B:
+  File: supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+  SHA256: b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+Effects: drops process/enqueue + shopify_compliance_requests only
+
+────────────────────────────────────────
+VERIFICATION (AFTER OWNER YES APPLY)
+────────────────────────────────────────
+1) compliance table + enqueue/process exist
+2) RLS on; anon/authenticated no table grants; EXECUTE service_role only
+3) Functional: data_request completed · customers/redact completed_no_data ·
+   shop/redact awaiting_vault_delete_yes (vault_delete=NO)
+4) Idempotency same id · process idempotent · retry remains awaiting without vault YES
+
+────────────────────────────────────────
+EXPLICIT OWNER YES TOKEN
+────────────────────────────────────────
+YES apply_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
+  order=B
+  B_SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+  RB_SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+  staging_reapply=NO
+  vault_delete=NO
+  stripe=NO
+  agent1_checkout=NO
+  merchant_install=NO
+  app_store_submit=NO
+  unonight=NO
+
+Rollback token (recovery only):
+YES rollback_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
+  RB_SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+
+────────────────────────────────────────
+GITHUB / IMMUTABLE COMMIT
+────────────────────────────────────────
+Commit: bfef9a498cc1cf22dbc90ab34a8879332a392dcb
+https://github.com/aipify-project/aipify-platform/commit/bfef9a498cc1cf22dbc90ab34a8879332a392dcb
+YES pack: https://github.com/aipify-project/aipify-platform/blob/bfef9a498cc1cf22dbc90ab34a8879332a392dcb/docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_COMPLIANCE_YES_PACK.text
+Staging apply RESULT: https://github.com/aipify-project/aipify-platform/blob/bfef9a498cc1cf22dbc90ab34a8879332a392dcb/docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_APPLY_RESULT.text
+
+END OF PRODUCTION YES PACK.

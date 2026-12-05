@@ -1,0 +1,42 @@
+{
+  "immutable": "d5a5b1d7a6629d6a9820bd9bd085d7855045c19c",
+  "ref": "auedugihkduoaikfusqe",
+  "production": "NO",
+  "steps": [
+    {
+      "id": "A1",
+      "ok": true,
+      "verify": {
+        "admin": "_apsf260i_require_integrations_admin()",
+        "vault": "app_portal_integration_credential_vault",
+        "providers": "app_portal_integration_providers",
+        "connections": "app_portal_integration_connections"
+      }
+    },
+    {
+      "id": "A2",
+      "ok": true,
+      "verify": {
+        "removed_at": true,
+        "activated_at": true
+      }
+    },
+    {
+      "id": "A3",
+      "ok": true,
+      "verify": {
+        "envelope": true,
+        "fingerprint": true
+      }
+    },
+    {
+      "id": "B",
+      "ok": true,
+      "verify": {
+        "table": "shopify_compliance_requests",
+        "enqueue": "enqueue_shopify_compliance_request(text,text,text,text,jsonb,text,text,integer)",
+        "process": "process_shopify_compliance_request(uuid,boolean)"
+      }
+    }
+  ]
+}

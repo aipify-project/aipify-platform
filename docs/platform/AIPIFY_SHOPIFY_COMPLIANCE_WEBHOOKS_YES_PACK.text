@@ -1,39 +1,40 @@
-AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS — YES PACK
+AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS — DURABLE EXECUTION YES PACK
 Date: 2026-12-05 | Agent 4
 THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
-EXECUTED=false
+EXECUTED=false · SQL_APPLIED=false · VAULT_DELETE=false · SUBMITTED=false
 
-Context: Ordinary code ships HTTPS acknowledgement endpoint:
+Context: HTTPS acknowledgement + durable planner LIVE in code.
   POST https://app.aipify.ai/api/webhooks/shopify/compliance
 HMAC base64 verified; invalid → 401; topics customers/data_request, customers/redact, shop/redact.
-Durable Production vault/connection deletion and customer-data export execution are NOT authorized
-by ordinary merge alone.
+CLI subscription deployed for Aipify Sales Partner (aipify-sales-partner-3).
+Durable Production vault/connection deletion still gated.
+
+Staging SQL pack (apply first):
+  docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
 
 ────────────────────────────────────────
 A) SCOPE
 ────────────────────────────────────────
-1) Partner Dashboard / shopify.app.toml (owner):
-   [webhooks]
-   api_version = "2026-10"
-   [[webhooks.subscriptions]]
-   compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
-   uri = "https://app.aipify.ai/api/webhooks/shopify/compliance"
+1) Partner / CLI compliance subscription (DONE for Sales Partner):
+   api_version = 2026-10
+   compliance_topics = customers/data_request, customers/redact, shop/redact
+   uri = https://app.aipify.ai/api/webhooks/shopify/compliance
 
-2) Optional SQL (separate apply after YES): durable shopify_compliance_requests table
-   storing shop_id, shop_domain, topic, webhook idempotency key, customer_external_id,
-   order_ids, status, due_at — NEVER email/phone/raw payload.
+2) Durable table/RPCs — Staging YES then Production YES (separate packs):
+   shopify_compliance_requests + enqueue/process (service_role)
 
-3) Production durable execution after YES:
-   - customers/data_request: export attribution IDs only to merchant (no PII we do not store)
-   - customers/redact: delete any stored rows keyed by customer/order IDs (if any)
-   - shop/redact: revoke vault credential + disconnect shopify connection for shop_domain
-     within 30 days (except lawful retention)
+3) Runtime after SQL + this YES:
+   - customers/data_request: ID-only export package metadata (no email unless separate YES)
+   - customers/redact: complete with zero contact-PII deletions by design
+   - shop/redact: revoke shopify provider connections/vault when
+     production_vault_delete_on_shop_redact=YES and env flag set
 
 ────────────────────────────────────────
 B) FORBIDDEN WITHOUT THIS YES
 ────────────────────────────────────────
-Production vault token deletion · shop disconnect writes · customer data export sends ·
-Partner Dashboard submission · App Store listing publish
+Production vault token revoke · shop disconnect writes · customer email export sends ·
+Partner/App Store listing publish · SQL apply without Staging pack · Unonight changes ·
+economic activation · Stripe charges · Shopify Billing API
 
 ────────────────────────────────────────
 OWNER REPLY TOKEN
@@ -42,10 +43,12 @@ YES shopify_compliance_webhooks_durable_execution
   endpoint=https://app.aipify.ai/api/webhooks/shopify/compliance
   api_version=2026-10
   topics=customers/data_request,customers/redact,shop/redact
-  sql_durable_table=YES_OR_NO
+  sql_durable_table=YES
   production_vault_delete_on_shop_redact=YES_OR_NO
   email=NO
   stripe=NO
   economic_activation=NO
+  unonight=NO
+  app_store_submit=NO
 
 END OF YES PACK.

@@ -4,7 +4,7 @@
 # DEPLOY: requires exact owner YES — do not run `shopify app deploy` without approval.
 
 name = "Aipify Sales Partner"
-client_id = "OWNER_SET_PUBLIC_CLIENT_ID"
+client_id = "8db85615dc50c6a432bd53356ff9a224"
 application_url = "https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install"
 embedded = false
 

@@ -1,0 +1,93 @@
+AIPIFY SALES PARTNER — SHOPIFY APP STORE SUBMISSION READINESS CHECKLIST
+Agent 4 | 2026-12-05
+Submission=NO until all gates pass · Unonight=NO · Economic activation=LOCKED
+
+Legend: DONE · READY · BLOCKED · OWNER · LEGAL · AGENT1
+
+────────────────────────────────────────
+A) APP CONFIG / IDENTITY
+────────────────────────────────────────
+[DONE] Org Aipify Group AS (252493913) — not Unonight 221504984
+[DONE] App Aipify Sales Partner
+[DONE] Compliance webhooks deployed (aipify-sales-partner-3+)
+       topics + uri + api_version 2026-10
+[DONE] v1.0.1 settings preserved (scopes/URLs/embedded/legacy)
+[DONE] Production CLIENT_ID/SECRET present (owner-configured)
+[OWNER] Listing screenshots, support URL, app icon final assets
+[READY] English listing draft (title/description/benefits/install/support)
+        docs/platform/AIPIFY_SHOPIFY_APP_STORE_LISTING_EN_DRAFT.text
+[READY] Reviewer access draft
+        docs/platform/AIPIFY_SHOPIFY_APP_STORE_REVIEWER_ACCESS.text
+[READY] Retention / deletion documentation
+        docs/platform/AIPIFY_SHOPIFY_DATA_RETENTION_AND_DELETION.text
+
+────────────────────────────────────────
+B) PRIVACY / PROTECTED CUSTOMER DATA
+────────────────────────────────────────
+[READY] English Privacy Policy draft
+        docs/platform/AIPIFY_SHOPIFY_PRIVACY_POLICY_EN_DRAFT.text
+[READY] English DPA draft
+        docs/platform/AIPIFY_SHOPIFY_DPA_EN_DRAFT.text
+[READY] Nine-question evidence pack
+        docs/platform/AIPIFY_SHOPIFY_PROTECTED_CUSTOMER_DATA_NINE_QUESTIONS_EVIDENCE.text
+[LEGAL] Approve + publish Privacy Policy URL on listing
+[LEGAL] Approve + execute/publish DPA framework
+[OWNER] Attest Partner UI answers from evidence pack
+[OWNER] Confirm Level 1 reasons + no Level 2 fields
+
+────────────────────────────────────────
+C) COMPLIANCE WEBHOOKS (DURABLE)
+────────────────────────────────────────
+[DONE] Registration + HTTP ACK route LIVE
+[READY] Durable code path (enqueue/process) — fails soft until SQL applied
+[BLOCKED] Staging SQL apply YES pack
+          docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+[BLOCKED] Production SQL apply (separate pack after Staging verify)
+[BLOCKED] Vault delete env YES
+          AIPIFY_SHOPIFY_COMPLIANCE_VAULT_DELETE_ON_SHOP_REDACT
+[BLOCKED] Dev-store webhook trigger proof (plan ready)
+
+────────────────────────────────────────
+D) BILLING (NO DUPLICATES)
+────────────────────────────────────────
+[READY] Agent 1 contract V2 — Core licensing; capacity 10/50/100/250; Shopify Billing=NO
+        docs/platform/AIPIFY_SHOPIFY_BILLING_AGENT1_INTEGRATION_CONTRACT.text
+        lib/commerce-integration-center/shopify-billing-core-contract.ts
+[OWNER] YES shopify_app_store_billing_strategy_aipify_core_only
+[AGENT1] Confirm Finance Center will not double-count if Billing ever added
+[DONE] No Shopify Billing scopes on current app config
+[READY] Merchant onboarding journey documented
+        docs/platform/AIPIFY_SHOPIFY_MERCHANT_ONBOARDING_JOURNEY.text
+
+────────────────────────────────────────
+E) FUNCTIONAL / UX REVIEW GATES
+────────────────────────────────────────
+[DONE] Shopify-initiated install route (no manual shop on App Store path)
+[OWNER] Authenticated APP session bind after install documented for merchants
+[BLOCKED] Development-store E2E
+          docs/platform/AIPIFY_SHOPIFY_DEV_STORE_E2E_VERIFICATION_PLAN.text
+          requires YES shopify_sales_partner_dev_store_e2e
+[OWNER] App Store listing copy (EN + required locales per Shopify)
+
+────────────────────────────────────────
+F) HARD NO WITHOUT SEPARATE YES
+────────────────────────────────────────
+[NO] App Store submission
+[NO] Merchant production install
+[NO] Economic activation / payouts / commission settlement
+[NO] Legal publication of Privacy/DPA without counsel
+[NO] Unauthorized SQL apply
+[NO] Unonight PlatformV3 changes
+
+────────────────────────────────────────
+G) SUBMIT GATE (ALL MUST BE DONE)
+────────────────────────────────────────
+1) Staging durable SQL applied + verified
+2) Production durable SQL applied + vault delete policy decided
+3) Privacy Policy + DPA published URLs on listing
+4) Nine questions attested in Partner UI
+5) Billing strategy owner YES (Core-only recommended)
+6) Dev-store E2E evidence attached
+7) Explicit owner token: YES shopify_app_store_submit_aipify_sales_partner
+
+END.

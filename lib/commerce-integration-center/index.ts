@@ -146,6 +146,22 @@ export {
   extractShopifyAttributionOrderSlice,
   redactShopifyCompliancePayloadForAudit,
 } from "./shopify-privacy-minimize";
+export {
+  buildShopifyComplianceDurablePlan,
+  isShopifyComplianceVaultDeleteAuthorized,
+  runShopifyComplianceDurable,
+  SHOPIFY_COMPLIANCE_DURABLE_TOPICS,
+  SHOPIFY_COMPLIANCE_VAULT_DELETE_ENV,
+} from "./shopify-compliance-durable";
+
+export {
+  assertCapacityMatchesCoreRequirements,
+  listShopifySalesPartnerCapacityPackages,
+  mayUseShopifyBillingApi,
+  SHOPIFY_APP_STORE_BILLING_STRATEGY,
+  SHOPIFY_SALES_PARTNER_CAPACITY_PACKAGES,
+  shopifyInstallEntitlementAuthority,
+} from "./shopify-billing-core-contract";
 
 export {
   OPERATIONAL_REGISTER_PERSISTENCE,

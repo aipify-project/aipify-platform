@@ -1,0 +1,21 @@
+{
+  "ref": "qbcqoixhrvhnuwphefvw",
+  "mode": "read_only",
+  "sql_apply": "NO",
+  "inventory": {
+    "vault": "app_portal_integration_credential_vault",
+    "enqueue": null,
+    "process": null,
+    "compliance": null,
+    "removed_at": true,
+    "connections": "app_portal_integration_connections",
+    "fingerprint": true
+  },
+  "protected_gates": {
+    "production_durable_apply": "CLOSED",
+    "vault_delete": "CLOSED",
+    "stripe": "CLOSED",
+    "merchant_install": "CLOSED",
+    "app_store_submit": "CLOSED"
+  }
+}

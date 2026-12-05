@@ -1,0 +1,45 @@
+AIPIFY SALES PARTNER — SHOPIFY APP STORE REVIEWER ACCESS INSTRUCTIONS
+Agent 4 | 2026-12-05 | DRAFT · Do not submit until owner YES
+
+────────────────────────────────────────
+PURPOSE
+────────────────────────────────────────
+Give Shopify App Review a reproducible path on a development store without
+exposing Production merchant data or the Unonight PlatformV3 app.
+
+────────────────────────────────────────
+REVIEWER STEPS (PROPOSED)
+────────────────────────────────────────
+1) Use Partner-provided test credentials / development store (owner supplies).
+2) Install “Aipify Sales Partner” via Test on development store (org Aipify Group AS).
+3) Complete OAuth; approve read_products, read_orders, read_inventory.
+4) Sign in to Aipify APP with reviewer test account bound to the test organization.
+5) Open Sales Partner dashboard → settings / tracking; confirm connection health.
+6) Optional: open capacity / license view (packages 10/50/100/250) — no charge in review
+   if economic activation remains locked; document “subscription managed in Aipify”.
+7) Optional smoke: draft product import if gated path allows without publish/payout.
+
+────────────────────────────────────────
+COMPLIANCE WEBHOOKS
+────────────────────────────────────────
+Reviewers may rely on Partner Dashboard mandatory webhook configuration:
+  URI: https://app.aipify.ai/api/webhooks/shopify/compliance
+  Topics: customers/data_request, customers/redact, shop/redact
+Agent 4 can demonstrate webhook trigger evidence after owner YES
+  shopify_sales_partner_dev_store_e2e (plan already sealed).
+
+────────────────────────────────────────
+SUPPORT DURING REVIEW
+────────────────────────────────────────
+Owner sets Partner Dashboard emergency contact.
+Do not place Production secrets, Unonight credentials, or live Stripe keys in this file.
+
+────────────────────────────────────────
+BLOCKERS BEFORE SUBMITTING THESE NOTES
+────────────────────────────────────────
+- Durable Staging/Production SQL applied (or reviewer path limited to ACK proof)
+- Privacy Policy + DPA URLs published
+- Billing strategy owner YES (Core-only recommended)
+- Reviewer test account + development store prepared by owner
+
+END.
