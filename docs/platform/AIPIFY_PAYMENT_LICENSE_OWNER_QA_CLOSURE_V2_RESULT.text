@@ -1,156 +1,130 @@
 # AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_RESULT
-Agent 1 | 2026-12-05
+Agent 1 | 2026-12-05 (continuation after owner review)
 Repo: aipify-project/aipify-platform
 Branch: fix/payment-license-owner-qa-closure-v2-20261205
-Base: origin/main @ fdac36a14
-Commit: 663f85235
 PR: https://github.com/aipify-project/aipify-platform/pull/805
-YES_PACK SHA256: 7d93521e2ef5daf4c0545a6071a58c96ef31349aea255b3081bc8f45c7a384c2
-RESULT SHA256: fe88549f43cdfd0ea885985aa3f3370586301892a83921ab719095cfb5b7dec3
 
-Constraints honoured:
-  No new Production payment · No secret rotation · No Stripe config change
-  No webhook disable/remap · Both Stripe destinations KEEP
-  No Prod subscription/capacity data rewrite (requires separate YES)
-  No parallel merchant ledger · aipify.tech untouched
-  Cost Control V2: no subagents / Max / unnecessary polling
+YES_A: REJECTED (honoured) — no Lifetime → NULL/unlimited capacity.
+Lifetime = agreement duration, not product package.
 
-OVERALL_COMPLETE=false (capacity data correction + owner portal/receipt QA remain)
+OVERALL_COMPLETE=false
+(new-customer Starter 1/1/1 Staging verification + Owner QA remaining)
 
 ========================================================================
-1) CAPACITY 25 / 10 / 10 — EXACT SOURCE (PASS)
+1) AUTORITATIVE PRODUKTRETTIGHETER (PASS — mapped)
 ========================================================================
-Authoritative Core RO (customer 32d748eb-9a66-4174-a416-18a813610d3e / KUNDE):
+Capacity authority table: public.plans
+  starter     1 / 1 / 1     ← Kompis grunnpakke
+  growth      5 / 3 / 3
+  business   25 / 10 / 10
+  enterprise null/null/null (custom; not auto for Lifetime customers)
+  lifetime   null/null/null (catalog identity for duration only —
+              capacityMeaning=not_a_product_package)
 
-  subscriptions row:
-    plan_key=lifetime · plan_type=lifetime · billing_cycle=lifetime · status=active
-    max_users=25 · max_installations=10 · max_domains=10
-    current_period_end=null · next_billing_date=null
+Sale catalog csp_sales_products: NO capacity columns
+  (kompis_web, kompis_bedrift, sales_partner_commercial, …)
+subscription_packages: modules/features only — no max_users
 
-  organization_subscriptions: plan_key=lifetime · active · expires_at=null
+TS mirror PRODUCT_PACKAGES matches Core starter/growth/business.
+Code: lib/app-commerce/product-capacity-authority.ts
 
-  public.plans:
-    starter     1 / 1 / 1
-    growth      5 / 3 / 3
-    business   25 / 10 / 10   ← exact ceiling source
-    enterprise null/null/null
-    lifetime   null/null/null (copied from enterprise at provision)
+Why Lifetime retained Business 25/10/10 (exact):
+  A) provision_unonight_lifetime_subscription updated plan_key/billing_cycle
+     to lifetime but did NOT rewrite max_* → prior Business ceilings stuck
+  B) platform commercial assign:
+     max_users = coalesce(v_plan.max_users, s.max_users)
+     lifetime null → keeps prior 25
+  C) organization_app_license_state.license_type set to 'enterprise'
+     (duration/package conflation)
 
-  TS mirror: lib/core/plans.ts PRODUCT_PACKAGES.business = 25/10/10
-  Seed: supabase/migrations/20260610290000_license_domain_foundation.sql
+Assignment paths documented in ASSIGNMENT_PATHS_TO_AUDIT
+(purchase, manual, upgrade, customer create, lifetime duration change).
 
-Root cause: Lifetime subscription row retained stale Business max_* ceilings.
-Lifetime plan catalog itself is NOT 25/10/10.
+Sales Partner Starter: max_active_sellers=10 — separate product lane
+(SALES_PARTNER_STARTER_SELLER_CAPACITY). Preserved.
 
-Kompis grunnpakke (new purchase authority):
-  starter = 1 user · 1 installation · 1 domain
-  Exported: KOMPIS_BASE_PACKAGE_CAPACITY in
-  lib/app-commerce/agent2-commercial-read-contract.ts
-
-Current usage (RO, same customer):
-  users=5 · installations=1 · domains=2
-  → reducing to 1/1 without grandfathering would over-subscribe users (must not lock out)
-
-Sales Partner (separate product):
-  sales_partner_program_licenses id=cbc48f50-…
-  license_level_key=starter · status=active · max_active_sellers=10
-  source=paid_subscription
-
-Controlled data fix: YES pack only (not applied this run).
+No APP hardcode of tenant capacity; Agent 2 contract forbids it.
 
 ========================================================================
-2) LIFETIME vs SP 499 — SEPARATE AGREEMENTS (PASS / evidence)
+2) STAGING STARTER 1/1/1 (PREPARED — NOT_RUN)
 ========================================================================
-Lifetime: Core subscriptions lifetime · EUR 299 historical AIP-INV-000001 (prior packs)
-SP monthly: Stripe sub_1UhA4w… · in_1UhA4Y… · 49900 nok · cus_VibHw…
-  license starter · max_active_sellers=10 · activation paid_subscription
-Renewal must come from Stripe current_period_end — not invoice issue date.
-Code already separates lifetimePreserved / nextBillingDate (PR #776).
-FUNCTIONAL owner re-open of receipt after LIVE: still OWNER_QA pending.
+YES_E pack: synthetic Staging customer → starter 1/1/1 → activate →
+replay → upgrade → APP meters. No LIVE payment.
+Status: NOT executed (requires YES_E).
+
+Local unit verification of package ceilings: PASS
+  product-capacity-authority.test.ts
+  resolve-stripe-portal-customer.test.ts
 
 ========================================================================
-3) INVOICE SKOURGLZ-0001 + PORTAL + ADDRESS
+3) EXISTING LIFETIME CUSTOMERS (PASS map / no Prod write)
 ========================================================================
-Invoice/receipt projection (prior #776): paid → receipt_url primary; invoice_pdf secondary.
-  This run: no new Stripe payment; document path preserved.
+Only Lifetime subscription row found:
+  customer 32d748eb-… · plan_name Unonight Lifetime
+  duration lifetime · max_* 25/10/10 (stale Business)
+  usage users=5 · installs=1 · domains=2
+  SP license starter · max_active_sellers=10 · active
 
-Portal failure — ROOT CAUSE FIXED (ordinary code):
-  app/api/billing/create-portal-session previously:
-    - trusted empty body / get_billing_trial_status
-    - fell back to demo_cus → demo_mode → APP showed failure
-    - returnUrl pointed at /app/platform-install
-  Now:
-    - server resolves tenant via get_app_organization_context
-    - resolveStripeCustomerForBillingPortal → payment_profiles then payment_events
-    - ignores client stripe_customer_id
-    - returnUrl /app/account/subscription?tab=payment
-    - structured portal_ready + reason (409/503/401)
+Controlled correction proposal: YES_F
+  Keep billing_cycle/plan_key lifetime (duration)
+  Set max_* to starter 1/1/1 (Kompis base product package)
+  Surface over_capacity users 5>1 and domains 2>1
+  lockoutOnOverCapacity=false — no delete/disable/suspend
+  SP sellers untouched
 
-  Core RO: payment_profiles.provider_customer_id = cus_VibHwV33kHddv3 (present)
-  → portal should succeed after deploy for this tenant (Stripe portal config assumed).
+YES_A unlimited rejected — not proposed again.
 
+========================================================================
+4) PORTAL / ADDRESS / AGENT 2 / RELEASE
+========================================================================
+Portal fix (service-role cus_* resolve): retained from #805 head.
 Invoice address:
-  payment_profiles: "Billing address pending" / 0000 / Oslo / NO
-  APP subscription page now suppresses placeholders via isInvoiceAddressPlaceholder
-  → shows unavailable copy instead of fake address.
+  payment_profiles = placeholder only
+  organization_registration_profiles = 0 rows for tenant
+  Stripe checkout customer_details (payment_events): postal 5008 · country NO
+    (street/city null) · name present on payload
+  APP now: pickBestInvoiceAddress prefers real/partial Stripe checkout
+    over placeholder; quality=partial when incomplete
+  Honest gap: full street not in Core — do not invent
+
+Agent 2 contract UPDATED → agent2_commercial_subscription_read_v2
+  agreementDuration separate from productCapacityPackage
+  productSpecificEntitlements (SP sellers)
+  overCapacity + lockoutOnOverCapacity=false
+  invoiceProfile.source includes stripe_checkout_customer_details
+
+PR #805: merge/LIVE when mandatory checks green (ordinary code).
+Lifetime data correction does not block portal/address/contract.
 
 ========================================================================
-4) ENTITLEMENTS vs USAGE (PASS mapping / no double charge invent)
+FILE CHANGES (continuation)
 ========================================================================
-Lifetime APP ceilings (stale 25/10/10) ≠ SP seller capacity (10).
-Included APP capacity must not be billed again as add-on without product purchase.
-Unknown usage must not render as verified zero (contract rule unknownIsNotZero).
-Domains: separate clarification per owner (not rewritten this run).
-
-========================================================================
-5) MERCHANT VERIFIED-PAYMENT HANDOFF (PASS continuity)
-========================================================================
-Contract unchanged:
-  lib/sales-partner-commercial-product/agent1-verified-payment-contract.ts
-  docs/platform/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent1_VERIFIED_PAYMENT_CONTRACT.text
-  id: merchant_verified_payment_handoff_v1
-Separate from Aipify SaaS Stripe · no parallel ledger · no Prod signed replay.
-
-========================================================================
-6) AGENT 2 TYPED READ-CONTRACT (PASS delivered)
-========================================================================
-Module: lib/app-commerce/agent2-commercial-read-contract.ts
-Contract id: agent2_commercial_subscription_read_v1
-Fields: product/plan · agreementType · price/interval · period/renewal ·
-  entitlements · invoices/receipts · portal readiness · invoice profile ·
-  verification · fixed/outstanding/upcoming · merchant contract id
-Exports also: KOMPIS_BASE_PACKAGE_CAPACITY · BUSINESS_PACKAGE_CAPACITY_SOURCE
-Agent 2 owns APP presentation; Agent 4 owns merchant result aggregate.
-
-========================================================================
-FILE CHANGES
-========================================================================
-+ lib/app-commerce/resolve-stripe-portal-customer.ts
-+ lib/app-commerce/resolve-stripe-portal-customer.test.ts
-+ lib/app-commerce/agent2-commercial-read-contract.ts
-~ app/api/billing/create-portal-session/route.ts
-~ app/app/account/subscription/page.tsx
++ lib/app-commerce/product-capacity-authority.ts
++ lib/app-commerce/product-capacity-authority.test.ts
++ lib/app-commerce/invoice-address-from-payment-events.ts
+~ lib/app-commerce/agent2-commercial-read-contract.ts (v2)
 ~ lib/app-commerce/index.ts
-+ docs/platform/AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_RESULT.text
-+ docs/platform/AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_YES_PACK.text
+~ lib/app-commerce/resolve-stripe-portal-customer.test.ts
+~ app/app/account/subscription/page.tsx
+~ docs/platform/AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_RESULT.text
+~ docs/platform/AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_YES_PACK.text
 
 ========================================================================
 TESTS
 ========================================================================
-PASS  npx tsx lib/app-commerce/resolve-stripe-portal-customer.test.ts
-PASS  focused import/address placeholder (existing helper)
-NOT_RUN  Staging synthetic new customer 1/1 purchase E2E (no Staging checkout YES)
-NOT_RUN  Authenticated APP portal click (requires owner session after LIVE)
-NOT_RUN  Paid Stripe API smoke (forbidden without YES)
-NOT_RUN  Production capacity UPDATE (forbidden without YES pack below)
+PASS  product-capacity-authority.test.ts
+PASS  resolve-stripe-portal-customer.test.ts
+PASS  customer-company-address.test.ts (prior)
+NOT_RUN  Staging YES_E synthetic customer E2E
+NOT_RUN  Owner APP portal/receipt QA after LIVE
+NOT_RUN  YES_F Production capacity correction
 
 ========================================================================
 COMPLETE FLAGS
 ========================================================================
-FUNCTIONAL_COMPLETE=partial (portal+address code ready; capacity data + owner QA open)
-DESIGN_COMPLETE=n/a (no Platform redesign; Design Standard rules followed for copy/format contract)
-LAYOUT_COMPLETE=n/a
-I18N_COMPLETE=pass (reuses existing paymentAddressUnavailable / paymentPortalUnavailable)
+FUNCTIONAL_COMPLETE=partial
+DESIGN_COMPLETE=n/a (no Platform redesign)
+I18N_COMPLETE=pass (existing unavailable copy)
 OWNER_QA_COMPLETE=false
 OVERALL_COMPLETE=false
 

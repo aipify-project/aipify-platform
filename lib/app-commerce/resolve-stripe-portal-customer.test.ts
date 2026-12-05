@@ -8,6 +8,7 @@ import {
   AGENT2_COMMERCIAL_READ_CONTRACT_ID,
   emptyAgent2CommercialReadModel,
 } from "./agent2-commercial-read-contract";
+// Contract id asserted below (v2).
 
 function mockSupabase(handlers: {
   paymentProfile?: { provider: string; provider_customer_id: string } | null;
@@ -101,6 +102,7 @@ async function main() {
 
   const empty = emptyAgent2CommercialReadModel();
   assert.equal(empty.contractId, AGENT2_COMMERCIAL_READ_CONTRACT_ID);
+  assert.equal(empty.contractId, "agent2_commercial_subscription_read_v2");
   assert.equal(empty.licenseEntitlements.unknownIsNotZero, true);
 
   const route = readFileSync(
@@ -117,7 +119,7 @@ async function main() {
     join(process.cwd(), "app/app/account/subscription/page.tsx"),
     "utf8",
   );
-  assert.match(page, /isInvoiceAddressPlaceholder/);
+  assert.match(page, /pickBestInvoiceAddress/);
 
   console.log("resolve-stripe-portal-customer.test.ts: ok");
 }

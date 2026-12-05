@@ -25,7 +25,10 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadWebsiteKompisOwnedSites } from "@/lib/website-kompis-site-context";
 import { loadAccountCompanyProfile } from "@/lib/app/account-profile/load-company-profile";
-import { isInvoiceAddressPlaceholder } from "@/lib/platform-portal/customer-company-address";
+import {
+  pickBestInvoiceAddress,
+  readStripeCheckoutCustomerAddress,
+} from "@/lib/app-commerce/invoice-address-from-payment-events";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 
 type PageProps = {
@@ -74,15 +77,43 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
     if (customerId) {
       const admin = createServiceRoleClient();
       const profile = await loadAccountCompanyProfile(admin, customerId);
-      if (profile.readState === "ready") {
-        const candidate = {
-          street: profile.invoiceStreet ?? profile.street,
-          postalCode: profile.invoicePostalCode ?? profile.postalCode,
-          city: profile.invoiceCity ?? profile.city,
-          country: profile.invoiceCountry ?? profile.country,
+      const stripeCheckout = await readStripeCheckoutCustomerAddress({
+        supabase: admin,
+        aipifyCustomerId: customerId,
+      });
+      const registration =
+        profile.readState === "ready"
+          ? {
+              street: profile.street,
+              postalCode: profile.postalCode,
+              city: profile.city,
+              country: profile.country,
+            }
+          : null;
+      const paymentProfile =
+        profile.readState === "ready"
+          ? {
+              street: profile.invoiceStreet,
+              postalCode: profile.invoicePostalCode,
+              city: profile.invoiceCity,
+              country: profile.invoiceCountry,
+            }
+          : null;
+      const best = pickBestInvoiceAddress({
+        registration,
+        paymentProfile,
+        stripeCheckout,
+      });
+      // Prefer verified/partial customer data; suppress placeholders; show gaps honestly.
+      if (best.quality === "registered" || best.quality === "partial") {
+        paymentAddress = {
+          street: best.street,
+          postalCode: best.postalCode,
+          city: best.city,
+          country: best.country,
         };
-        // Core seed placeholders must not render as a real invoice address.
-        paymentAddress = isInvoiceAddressPlaceholder(candidate) ? null : candidate;
+      } else {
+        paymentAddress = null;
       }
     }
   } catch {

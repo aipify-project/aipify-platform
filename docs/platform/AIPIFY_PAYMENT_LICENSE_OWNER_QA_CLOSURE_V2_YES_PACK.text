@@ -1,63 +1,83 @@
-# AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_YES_PACK
-Agent 1 | 2026-12-05
-Ordinary code (portal + placeholder address + Agent 2 contract) may merge/LIVE when gates green.
-The items below require explicit owner YES before any Production write.
+# AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_YES_PACK (revised 2026-12-05)
+Agent 1 continuation after owner review of PR #805.
+
+YES_A — REJECTED BY OWNER. Do NOT set Lifetime max_* to NULL/unlimited.
+Lifetime is agreement duration, not an unlimited product package.
+
+Ordinary code (portal, address projection, Agent 2 contract v2, capacity helpers)
+may merge/LIVE when gates green — not blocked by Lifetime data correction.
 
 ------------------------------------------------------------------------
-YES_A — Lifetime capacity ceiling sync (Production Core data)
+YES_E — Staging synthetic Starter 1/1/1 customer (isolated; no Prod payment)
 ------------------------------------------------------------------------
-Problem: customer 32d748eb-… has plan_key=lifetime but max_users=25,
-max_installations=10, max_domains=10 (stale Business ceilings).
-plans.lifetime is null/null/null. Current usage users=5 · installs=1.
+Purpose: verify new-customer assignment uses public.plans.starter = 1/1/1.
 
-Proposed controlled repair (grandfather; no lockout; no delete):
+Proposed Staging-only steps (exact; no Production):
+  1) Create synthetic Staging customer + company (placeholder NETTSTED / example.com)
+  2) Assign plan_key=starter via Platform commercial plan path
+  3) Assert subscriptions.max_users=1, max_installations=1, max_domains=1
+  4) Manual license activation replay (same idempotency key) → no capacity drift
+  5) Upgrade starter→growth → max becomes 5/3/3
+  6) APP capacity meters show verified numbers (not dashes / not invented zeros)
+  7) Optional: attach SP Starter → max_active_sellers=10 separate from APP users
+
+Requires: Staging DB write approval + synthetic customer seed SQL (delivered on YES).
+No LIVE Stripe charge.
+
+------------------------------------------------------------------------
+YES_F — Controlled Prod correction for Lifetime + Kompis base capacity (NOT unlimited)
+------------------------------------------------------------------------
+Target customer: 32d748eb-9a66-4174-a416-18a813610d3e
+Current: plan_key=lifetime, max_*=25/10/10 (stale Business)
+Usage: users=5, installations=1, domains=2
+Owner intent: Kompis grunnpakke = starter 1/1/1; duration remains lifetime.
+
+Proposed (grandfather over-capacity; NO lockout; NO delete):
+  -- 1) Set product package ceilings to starter while keeping lifetime duration
   UPDATE public.subscriptions
-  SET max_users = NULL,
-      max_installations = NULL,
-      max_domains = NULL,
+  SET max_users = 1,
+      max_installations = 1,
+      max_domains = 1,
       updated_at = now()
   WHERE customer_id = '32d748eb-9a66-4174-a416-18a813610d3e'
     AND plan_key = 'lifetime'
+    AND billing_cycle = 'lifetime'
     AND max_users = 25
     AND max_installations = 10
     AND max_domains = 10;
 
-Effect: Lifetime matches enterprise/lifetime catalog (unlimited ceilings).
-Does NOT force 1/1 on existing Lifetime pilot (would over-subscribe 5 users).
+  -- 2) Keep organization_subscriptions.billing_cycle = lifetime (duration unchanged)
+  -- 3) APP must surface over_capacity for users (5>1) and domains (2>1)
+  --    without suspending users/installs (lockoutOnOverCapacity=false)
+  -- 4) Sales Partner starter max_active_sellers=10 unchanged
 
-Alternative (only if owner wants Kompis 1/1 on this tenant): separate YES with
-grandfather max(users,1) policy + non-blocking over-capacity UX — not drafted here.
+Rollback: restore max_*=25/10/10 from pre-update SELECT.
 
-Rollback: restore prior max_*=25/10/10 from backup/select before update.
-
-------------------------------------------------------------------------
-YES_B — New-purchase authority: Kompis/starter remains 1/1/1
-------------------------------------------------------------------------
-Already true in public.plans.starter and PRODUCT_PACKAGES.starter.
-Confirm no Platform provision path writes Business ceilings onto starter/Kompis
-activations. Code audit only unless a defective writer is found — then patch PR.
+Optional follow-up YES: fix Platform assign RPC coalesce(null, prior max)
+so future lifetime/duration changes require explicit product package capacity.
 
 ------------------------------------------------------------------------
-YES_C — Staging synthetic customer 1/1 activation test
+YES_G — Assignment path SQL fix (additive migration; Staging first)
 ------------------------------------------------------------------------
-Create Staging-only customer · assign starter · verify limits 1/1/1 ·
-manual assign · purchase activation · replay · upgrade path ·
-SP Starter sellers=10 separate. No Production payment.
+Change commercial plan assign so null plan max does not retain prior ceilings:
+  Prefer: when switching packages, set max_* from target plan explicitly;
+  when duration-only change to lifetime, require explicit productCapacityPackage.
+Deliver migration candidate + Staging apply before Production.
 
 ------------------------------------------------------------------------
-YES_D — Owner APP QA after ordinary code LIVE
+YES_D — Owner APP QA after ordinary code LIVE (unchanged intent)
 ------------------------------------------------------------------------
-1) Abonnement → Betaling: Open payment portal (expect Stripe portal, not error)
-2) Fakturaer SKOURGLZ-0001: primary = paid receipt (not Betal på nett)
-3) Address: no "Billing address pending, 0000 Oslo"
-4) Lifetime card: no monthly renewal date invented; SP 499 next renewal separate
-5) Capacity meters: after YES_A, not Business 25/10/10 on Lifetime
+1) Payment portal opens for bound Stripe customer
+2) SKOURGLZ-0001 primary = paid receipt
+3) Invoice address: partial Stripe checkout (postal 5008, NO) or honest unavailable —
+   never "Billing address pending, 0000 Oslo"
+4) Lifetime duration ≠ monthly renewal invent; SP 499 separate
+5) Capacity: until YES_F, meters may still show 25/10/10 from subscription row
 
 ------------------------------------------------------------------------
 NOT IN THIS PACK
 ------------------------------------------------------------------------
-Secret rotation · Stripe webhook remap/disable · aipify.tech changes ·
-new LIVE payment · merchant signed Prod replay · destructive deletes
+Unlimited Lifetime capacity · secret rotation · Stripe webhook remap ·
+aipify.tech · new LIVE payment · merchant Prod signed replay · user/install delete
 
-SHA256 of this file will be recorded in RESULT after commit.
 END.

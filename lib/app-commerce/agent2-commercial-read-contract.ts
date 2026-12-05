@@ -2,22 +2,22 @@
  * Typed read-contract Agent 1 → Agent 2 for APP commercial presentation.
  * Agent 2 owns UI; Agent 1 owns Core/product truth projected through these fields.
  * Never invent money, capacity, renewal, or portal readiness.
+ *
+ * Contract v2: agreement duration ≠ product capacity package.
+ * Lifetime duration must never imply unlimited capacity.
  */
 
-import { PRODUCT_PACKAGES, getPlanLimit } from "@/lib/core/plans";
-import type { PlanType } from "@/lib/platform/types";
+import {
+  CORE_PLAN_CAPACITY_SNAPSHOT,
+  KOMPIS_BASE_PRODUCT_PACKAGE,
+  PRODUCT_CAPACITY_AUTHORITY,
+  type AgreementDurationKey,
+  type ProductCapacityPackageKey,
+} from "./product-capacity-authority";
 import { AGENT1_VERIFIED_PAYMENT_CONTRACT_ID } from "@/lib/sales-partner-commercial-product/agent1-verified-payment-contract";
 
 export const AGENT2_COMMERCIAL_READ_CONTRACT_ID =
-  "agent2_commercial_subscription_read_v1" as const;
-
-export type CommercialAgreementType =
-  | "lifetime"
-  | "subscription_monthly"
-  | "subscription_yearly"
-  | "one_time"
-  | "trial"
-  | "unknown";
+  "agent2_commercial_subscription_read_v2" as const;
 
 export type CommercialVerificationStatus =
   | "verified"
@@ -43,7 +43,6 @@ export type CommercialMoneyAmount = {
   amountMinor: number | null;
   amountMajor: number | null;
   currency: string | null;
-  /** false when amount/currency are not verified from Stripe/Core. */
   verified: boolean;
 };
 
@@ -51,16 +50,32 @@ export type CommercialPeriod = {
   currentPeriodStartIso: string | null;
   currentPeriodEndIso: string | null;
   nextRenewalIso: string | null;
-  /** Lifetime must keep nextRenewalIso null and never hide a separate monthly agreement. */
-  isLifetime: boolean;
+  /** True when agreementDuration is lifetime — nextRenewalIso must stay null. */
+  isLifetimeDuration: boolean;
 };
 
 export type CommercialEntitlementCapacity = {
-  users: { used: number | null; max: number | null; verified: boolean };
-  installations: { used: number | null; max: number | null; verified: boolean };
-  domains: { used: number | null; max: number | null; verified: boolean };
-  /** Unknown must not render as 0. */
+  users: { used: number | null; max: number | null; verified: boolean; overCapacity: boolean | null };
+  installations: {
+    used: number | null;
+    max: number | null;
+    verified: boolean;
+    overCapacity: boolean | null;
+  };
+  domains: { used: number | null; max: number | null; verified: boolean; overCapacity: boolean | null };
   unknownIsNotZero: true;
+  /** Over-capacity must never auto-lock or delete users/installs. */
+  lockoutOnOverCapacity: false;
+};
+
+export type CommercialProductSpecificEntitlement = {
+  productKey: string;
+  displayName: string | null;
+  /** e.g. sales_partner sellers — separate from APP user/install package. */
+  capacity: { used: number | null; max: number | null; unit: string; verified: boolean };
+  agreementDuration: AgreementDurationKey;
+  billingInterval: "month" | "year" | "lifetime" | "one_time" | null;
+  separateFromAppPackage: true;
 };
 
 export type CommercialInvoiceReceiptRef = {
@@ -76,35 +91,42 @@ export type CommercialInvoiceReceiptRef = {
 };
 
 export type CommercialInvoiceProfileRead = {
-  quality: "registered" | "needs_verification" | "not_registered" | "unavailable";
+  quality: "registered" | "partial" | "needs_verification" | "not_registered" | "unavailable";
   street: string | null;
   postalCode: string | null;
   city: string | null;
   country: string | null;
-  /** Placeholders like "Billing address pending, 0000 Oslo" must not appear as real address. */
+  source: "payment_profile" | "registration" | "stripe_checkout_customer_details" | "none";
   placeholderSuppressed: boolean;
 };
 
 export type Agent2CommercialReadModel = {
   contractId: typeof AGENT2_COMMERCIAL_READ_CONTRACT_ID;
+  /** Duration of the APP agreement (lifetime vs monthly…) — not a capacity package. */
+  agreementDuration: AgreementDurationKey;
+  /**
+   * Product package that owns numeric capacity.
+   * Kompis base = starter (1/1/1). Never derived as unlimited from lifetime duration.
+   */
+  productCapacityPackage: ProductCapacityPackageKey;
   productPlan: {
     planKey: string | null;
     planDisplayName: string | null;
-    packageKey: PlanType | null;
-    /** Product register / Core is authoritative — never APP-hardcoded for display truth. */
-    capacityAuthority: "core_plans" | "subscription_row" | "product_register" | "unknown";
+    capacityAuthority: typeof PRODUCT_CAPACITY_AUTHORITY.coreTable;
+    lifetimeDoesNotImplyUnlimited: true;
   };
-  agreementType: CommercialAgreementType;
   price: CommercialMoneyAmount & { interval: "month" | "year" | "lifetime" | "one_time" | null };
   period: CommercialPeriod;
-  /** Separate agreements must remain separate rows (e.g. Lifetime + Sales Partner 499). */
   siblingAgreements: Array<{
-    agreementType: CommercialAgreementType;
+    productKey: string | null;
+    agreementDuration: AgreementDurationKey;
     productName: string | null;
     price: CommercialMoneyAmount;
     period: CommercialPeriod;
   }>;
   licenseEntitlements: CommercialEntitlementCapacity;
+  /** Product-specific lanes (Sales Partner sellers, add-ons). */
+  productSpecificEntitlements: CommercialProductSpecificEntitlement[];
   invoices: CommercialInvoiceReceiptRef[];
   portal: CommercialPortalReadiness;
   invoiceProfile: CommercialInvoiceProfileRead;
@@ -113,34 +135,42 @@ export type Agent2CommercialReadModel = {
     stripeSubscription: CommercialVerificationStatus;
     invoiceProjection: CommercialVerificationStatus;
     capacity: CommercialVerificationStatus;
+    invoiceAddress: CommercialVerificationStatus;
   };
-  /** Merchant verified-payment stream is separate from Aipify SaaS. */
   merchantVerifiedPaymentContractId: typeof AGENT1_VERIFIED_PAYMENT_CONTRACT_ID;
   fixedCosts: CommercialMoneyAmount | null;
   outstanding: CommercialMoneyAmount | null;
   upcomingPayment: CommercialMoneyAmount | null;
 };
 
-/** Starter / Kompis base package capacity from Core product packages (not APP hardcode for a tenant). */
 export const KOMPIS_BASE_PACKAGE_CAPACITY = {
-  planKey: "starter" as const,
-  users: getPlanLimit("starter", "users"),
-  installations: getPlanLimit("starter", "installations"),
-  domains: getPlanLimit("starter", "domains"),
-  source: "lib/core/plans.ts:PRODUCT_PACKAGES.starter",
+  packageKey: KOMPIS_BASE_PRODUCT_PACKAGE,
+  users: CORE_PLAN_CAPACITY_SNAPSHOT.starter.max_users,
+  installations: CORE_PLAN_CAPACITY_SNAPSHOT.starter.max_installations,
+  domains: CORE_PLAN_CAPACITY_SNAPSHOT.starter.max_domains,
+  source: "public.plans.starter + PRODUCT_CAPACITY_AUTHORITY",
 } as const;
 
-/** Exact source of historical 25 / 10 / 10 ceilings (Business plan seed + PRODUCT_PACKAGES). */
 export const BUSINESS_PACKAGE_CAPACITY_SOURCE = {
-  planKey: "business" as const,
-  users: PRODUCT_PACKAGES.business.users,
-  installations: PRODUCT_PACKAGES.business.installations,
-  domains: PRODUCT_PACKAGES.business.domains,
+  packageKey: "business" as const,
+  users: CORE_PLAN_CAPACITY_SNAPSHOT.business.max_users,
+  installations: CORE_PLAN_CAPACITY_SNAPSHOT.business.max_installations,
+  domains: CORE_PLAN_CAPACITY_SNAPSHOT.business.max_domains,
   coreSeedMigration: "supabase/migrations/20260610290000_license_domain_foundation.sql",
-  tsPackage: "lib/core/plans.ts:PRODUCT_PACKAGES.business",
+} as const;
+
+/** Sales Partner Starter — separate product capacity (sellers), not APP users. */
+export const SALES_PARTNER_STARTER_SELLER_CAPACITY = {
+  productKey: "sales_partner_commercial",
+  licenseLevelKey: "starter",
+  maxActiveSellers: 10,
+  separateFromAppPackage: true as const,
 } as const;
 
 export const AGENT2_COMMERCIAL_READ_RULES = {
+  agreementDurationSeparateFromProductCapacity: true,
+  lifetimeDoesNotImplyUnlimitedCapacity: true,
+  kompisBaseIsStarter_1_1_1: true,
   separateLifetimeFromMonthlyRenewal: true,
   currencyPerAgreement: true,
   fixedOutstandingUpcomingAreSeparateFields: true,
@@ -148,9 +178,12 @@ export const AGENT2_COMMERCIAL_READ_RULES = {
   moneyZerosShowLocaleWithCurrency: true,
   percentsTwoDecimals: true,
   unverifiedMarkedClearly: true,
+  overCapacityNoLockoutNoDelete: true,
+  salesPartnerSellersSeparate: true,
   noParallelMerchantLedger: true,
   keepBothStripeDestinations: true,
-  productRegisterAuthoritativeForNewPurchases: true,
+  noAppHardcodedTenantCapacity: true,
+  capacityAuthorityTable: PRODUCT_CAPACITY_AUTHORITY.coreTable,
 } as const;
 
 export function emptyAgent2CommercialReadModel(
@@ -158,13 +191,14 @@ export function emptyAgent2CommercialReadModel(
 ): Agent2CommercialReadModel {
   return {
     contractId: AGENT2_COMMERCIAL_READ_CONTRACT_ID,
+    agreementDuration: "unknown",
+    productCapacityPackage: "unknown",
     productPlan: {
       planKey: null,
       planDisplayName: null,
-      packageKey: null,
-      capacityAuthority: "unknown",
+      capacityAuthority: PRODUCT_CAPACITY_AUTHORITY.coreTable,
+      lifetimeDoesNotImplyUnlimited: true,
     },
-    agreementType: "unknown",
     price: {
       amountMinor: null,
       amountMajor: null,
@@ -176,15 +210,17 @@ export function emptyAgent2CommercialReadModel(
       currentPeriodStartIso: null,
       currentPeriodEndIso: null,
       nextRenewalIso: null,
-      isLifetime: false,
+      isLifetimeDuration: false,
     },
     siblingAgreements: [],
     licenseEntitlements: {
-      users: { used: null, max: null, verified: false },
-      installations: { used: null, max: null, verified: false },
-      domains: { used: null, max: null, verified: false },
+      users: { used: null, max: null, verified: false, overCapacity: null },
+      installations: { used: null, max: null, verified: false, overCapacity: null },
+      domains: { used: null, max: null, verified: false, overCapacity: null },
       unknownIsNotZero: true,
+      lockoutOnOverCapacity: false,
     },
+    productSpecificEntitlements: [],
     invoices: [],
     portal: { ready: false, reason: "read_failed" },
     invoiceProfile: {
@@ -193,6 +229,7 @@ export function emptyAgent2CommercialReadModel(
       postalCode: null,
       city: null,
       country: null,
+      source: "none",
       placeholderSuppressed: false,
     },
     verification: {
@@ -200,6 +237,7 @@ export function emptyAgent2CommercialReadModel(
       stripeSubscription: verification,
       invoiceProjection: verification,
       capacity: verification,
+      invoiceAddress: verification,
     },
     merchantVerifiedPaymentContractId: AGENT1_VERIFIED_PAYMENT_CONTRACT_ID,
     fixedCosts: null,
