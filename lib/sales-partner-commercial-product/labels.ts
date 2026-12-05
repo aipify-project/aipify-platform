@@ -2,10 +2,15 @@ import type { Locale } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import type { Translator } from "@/lib/i18n/translate";
 import { createTranslator } from "@/lib/i18n/translate";
+import {
+  buildEmailStudioLabels,
+  type EmailStudioLabels,
+} from "@/lib/email-studio/labels";
 
 const NS = "customerApp.salesPartnerCommercial";
 
 export type SalesPartnerCommercialLabels = {
+  emailStudio: EmailStudioLabels;
   salesTitle: string;
   salesSubtitle: string;
   howTitle: string;
@@ -674,6 +679,7 @@ export type SalesPartnerCommercialLabels = {
 
 export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCommercialLabels {
   return {
+    emailStudio: buildEmailStudioLabels(t),
     salesTitle: t(`${NS}.sales.title`),
     salesSubtitle: t(`${NS}.sales.subtitle`),
     howTitle: t(`${NS}.sales.howTitle`),

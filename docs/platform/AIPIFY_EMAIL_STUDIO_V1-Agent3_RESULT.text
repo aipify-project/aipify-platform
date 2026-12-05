@@ -1,0 +1,137 @@
+AIPIFY EMAIL STUDIO V1 — Agent 3 — RESULT
+Date: 2026-12-05
+HEAD: 3e151728ee0d15a613d8812476c46022342b9f7b
+Branch: agent/email-studio-v1
+COMPLETE: false (persistence + transport lanes gated; visual QA / auth session not claimed)
+CODE_READY: true (ordinary APP studio + locked-footer preview over existing Sales Partner Core)
+
+======================================================================
+1. MANDATE EXECUTED
+======================================================================
+Started Email Studio V1 from current main in isolated worktree agent/email-studio-v1.
+Did not replay Support/Communication #806/#821.
+No actual email sends. Transport remains fail-closed.
+Language Center not started (follows after this RESULT).
+
+Feature owner: CUSTOMER APP (UI) + Core (existing renderer; persistence candidate prepared only).
+
+======================================================================
+2. INVENTORY (actual)
+======================================================================
+Route (preserved):
+  /app/sales-partner/settings?tab=communication
+  aliases: /app/sales-partner/email-templates → communication tab
+  /app/settings/sales-partner/email-templates
+
+Existing Core reused:
+  listMerchantProgramEmailTemplates / SALES_PARTNER_EMAIL_TEMPLATES
+  renderSalesPartnerSystemEmail + locked renderAipifySystemEmailFooter
+  salesPartnerEmailSendGates() → productionSend=false, stagingSend=false
+  white-label branding defaults
+  customer active locale registry (flags + native labels)
+
+Gap closed in this PR:
+  Real section-aware Email Studio editor UI (library → customize → edit/preview)
+  Draft model (original/draft/active) in APP memory only until persistence YES
+  contentOverrides on shared renderer (tenant preview without mutating Original)
+  Locked aipify_footer section (cannot remove/reorder away)
+  Locale tiles, desktop/mobile/plain preview, variable chips
+  Save / activate / test-send buttons disabled with explicit reasons
+
+Gap remaining (blocked on owner YES / other agents):
+  Core persistence table + RPCs (YES pack prepared)
+  Publish/activate wiring
+  Authorized test delivery
+  Full Kompis assist, sender-domain verification writes, analytics KPI live data
+  Agent 1 commercial system message ownership verification
+  Agent 4 merchant event bindings beyond existing template keys
+  Agent 5 delivery analytics
+  Agent 2 shared studio visual polish pass if required
+
+======================================================================
+3. FILES CHANGED (primary)
+======================================================================
+lib/email-studio/types.ts
+lib/email-studio/sections.ts
+lib/email-studio/gates.ts
+lib/email-studio/preview.ts
+lib/email-studio/labels.ts
+lib/email-studio/index.ts
+lib/email-studio/email-studio.contract.test.ts
+lib/sales-partner-commercial-product/email-templates.ts  (contentOverrides + signature/preheader)
+lib/sales-partner-commercial-product/labels.ts           (emailStudio nested labels)
+components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx
+locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json  (emailStudio + title rename)
+supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_YES_PACK.text
+docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_RESULT.text
+
+======================================================================
+4. GATES (fail-closed evidence)
+======================================================================
+EMAIL_STUDIO_PERSISTENCE_ACTIVATED = false
+EMAIL_STUDIO_PUBLISH_ACTIVATED = false
+EMAIL_STUDIO_TEST_SEND_ACTIVATED = false
+salesPartnerEmailSendGates().productionSend = false
+salesPartnerEmailSendGates().stagingSend = false
+render result sendActivated = false
+
+======================================================================
+5. TESTS RUN
+======================================================================
+PASS npx tsx lib/email-studio/email-studio.contract.test.ts
+PASS npx tsx lib/sales-partner-commercial-product/email-engine.test.ts
+PASS npx tsx lib/sales-partner-commercial-product/commercial-product.contract.test.ts
+
+Acceptance E01–E24 (summary):
+E01 PASS — merchant template library preserved / inventaried via existing registry
+E02 PASS (UI/contract) — Original templates not mutated; drafts are overrides only
+E03 NOT_RUN — cross-tenant RPC isolation requires persistence apply
+E04 BLOCKED — persistence closed (local draft only; no Core autosave)
+E05 BLOCKED — activate path gated
+E06 BLOCKED — concurrency requires Core revision
+E07 PARTIAL — default section set + move/remove; not all 12 block renderers fully specialized
+E08 PASS — footer locked in section model + server footer always appended
+E09 PARTIAL — preview branding from defaults; shared brand profile read not expanded
+E10 PARTIAL — desktop/mobile/plain preview in panel; full-page short-lived preview URL not shipped
+E11 NOT_RUN — client mail clients / visual QA session
+E12 PARTIAL — variable chips insert placeholders; activation validation gated
+E13 PASS (existing) — CTA URL safety in renderer retained
+E14 PARTIAL — active locale tiles + locale JSON for en/no/sv/da/pl/uk/es
+E15 NOT_RUN — Kompis assist deferred
+E16 NOT_RUN — sender domain verification writes not authorized
+E17 PASS (existing) — outbox/transport remain closed; no send path opened
+E18 PASS — transport blocked copy + disabled send; preview works without mail
+E19 PASS (policy untouched) — required/optional classification unchanged
+E20 NOT_RUN — shared marketing publish handoff (Agent 4)
+E21 NOT_RUN — analytics (Agent 5); no fake KPI numbers shown
+E22 PASS — Support Center not redesigned; Sales Partner communication route preserved
+E23 BLOCKED — real E2E send requires separate YES
+E24 PARTIAL — unit/contract PASS; CI/Preview/Production alias verify after PR green
+
+VISUAL_QA: BLOCKED (no authenticated browser session claimed)
+
+======================================================================
+6. PERSISTENCE YES PACK
+======================================================================
+See docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_YES_PACK.text
+
+Candidate SHA256:
+770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+
+Rollback SHA256:
+fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
+
+Recommended first target: Staging auedugihkduoaikfusqe
+
+======================================================================
+7. NEXT STEPS
+======================================================================
+1) Merge ordinary Email Studio code PR when CI green; verify both Production aliases once.
+2) Owner YES for persistence candidate (Staging first).
+3) Follow-up: RPCs + flip EMAIL_STUDIO_PERSISTENCE_ACTIVATED / PUBLISH under separate YES.
+4) Language Center after this RESULT (separate assignment).
+5) Bounded delivery / test send only with exact owner YES (recipient, env, From, limit).
+
+END OF RESULT.
