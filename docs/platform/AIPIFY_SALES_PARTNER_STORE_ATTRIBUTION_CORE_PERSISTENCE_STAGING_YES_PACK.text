@@ -1,6 +1,8 @@
 AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_CORE_PERSISTENCE — STAGING YES PACK (SEALED)
 Exact YES required. This file grants none.
 Date: 2026-12-05 | Agent 4
+IMMUTABLE_COMMIT: 8311f0eec36aecc9e209479319d21d13e3237e9e
+YES_PACK_AND_SQL_COMMIT: https://github.com/aipify-project/aipify-platform/commit/8311f0eec36aecc9e209479319d21d13e3237e9e
 SQL_APPLY=NO · ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
 
 ENVIRONMENT BINDING
@@ -30,7 +32,7 @@ ITEM A — Product commission register SCHEMA
 ────────────────────────────────────────
 File: supabase/migrations/candidates/20261205070000_sales_partner_merchant_product_commission_register_schema_v1.sql
 SHA256: 0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
-GitHub: REPLACE_AFTER_PUSH
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205070000_sales_partner_merchant_product_commission_register_schema_v1.sql
 Effects:
   Creates program commission scope, merchant products (draft-friendly), mappings, rule versions.
   Draft may omit commission amounts; published rows require explicit percent OR fixed > 0,
@@ -47,7 +49,7 @@ ITEM B — Product commission WRITERS
 Depends: Item A
 File: supabase/migrations/candidates/20261205071000_sales_partner_merchant_product_commission_writers_v1.sql
 SHA256: 0e55f015ff0c61903c6ecd9376ac5df0276def250a4569d96f08399a74082d36
-GitHub: REPLACE_AFTER_PUSH
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205071000_sales_partner_merchant_product_commission_writers_v1.sql
 Effects:
   list_sales_partner_merchant_products
   upsert_sales_partner_merchant_product (always draft path; never auto-publish)
@@ -66,7 +68,7 @@ ITEM C — Seller collections + sales-link kinds
 Depends: Item A (+ existing sales_links table/RPCs)
 File: supabase/migrations/candidates/20261205072000_sales_partner_seller_collections_and_link_kinds_v1.sql
 SHA256: 17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
-GitHub: REPLACE_AFTER_PUSH
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205072000_sales_partner_seller_collections_and_link_kinds_v1.sql
 Effects:
   Collections + items tables; sales_links columns link_kind/product_id/collection_id
   list/upsert_seller_collection; resolve_sales_partner_seller_collection (published only)
@@ -83,7 +85,7 @@ ITEM D — Attribution policy CONFIG (proposal only)
 Depends: programs + branding helpers
 File: supabase/migrations/candidates/20261205073000_sales_partner_attribution_policy_config_v1.sql
 SHA256: a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
-GitHub: REPLACE_AFTER_PUSH
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205073000_sales_partner_attribution_policy_config_v1.sql
 Effects:
   sales_partner_attribution_policy with economic_activation CHECK (= not_activated only)
   window_days nullable (30 days is a proposal option, NOT approved permanent policy)
@@ -98,7 +100,7 @@ ROLLBACK / RECOVERY (single companion)
 ────────────────────────────────────────
 File: supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
 SHA256: bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
-GitHub: REPLACE_AFTER_PUSH
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
 Effects: drops functions/tables introduced by Items A–D; drops added sales_links columns;
          does NOT drop sales_partner_merchant_sales_links table or conversion ledger.
 Ask (only if recovery needed): YES rollback_sp_store_attribution_core_persistence_staging SHA256=bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
@@ -130,6 +132,7 @@ CREDENTIAL / OAUTH (NOT in this SQL pack)
 Owner setup (no secrets in chat):
   docs/platform/AIPIFY_SALES_PARTNER_SHOPIFY_WOO_OWNER_SETUP_STEPS.text
   SHA256: dcc401576266a6349dc70ebf5e18fb5d09acbf6b4da07d052e9ebde8284c4f24
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/docs/platform/AIPIFY_SALES_PARTNER_SHOPIFY_WOO_OWNER_SETUP_STEPS.text
 Separate YES required for LIVE_OAUTH / vault merchant credentials.
 
 ────────────────────────────────────────
