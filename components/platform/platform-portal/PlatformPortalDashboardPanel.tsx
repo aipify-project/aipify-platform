@@ -651,8 +651,10 @@ export function PlatformPortalDashboardPanel({
       elevated: "danger" as const,
     },
   ];
-  const attentionAvailable = attentionItems.filter((item) => item.count.state === "value");
-  const attentionActionable = attentionAvailable.filter((item) => item.count.value > 0);
+  const attentionActionable = attentionItems.filter(
+    (item): item is (typeof attentionItems)[number] & { count: { state: "value"; value: number } } =>
+      item.count.state === "value" && item.count.value > 0,
+  );
   const attentionUnavailable = attentionItems.some((item) => item.count.state !== "value");
 
   const showOverview = activeTab === "overview";
@@ -1014,7 +1016,7 @@ export function PlatformPortalDashboardPanel({
               </>
             )}
           </dl>
-          {(showProducts || activeTab === "products") && (
+          {showProducts ? (
             <div className="mt-4 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 dark:border-slate-700 dark:bg-slate-900/40">
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 {hubLabels.productRevenueUnavailable}
@@ -1034,7 +1036,7 @@ export function PlatformPortalDashboardPanel({
                 </Link>
               </div>
             </div>
-          )}
+          ) : null}
         </section>
       ) : null}
 
