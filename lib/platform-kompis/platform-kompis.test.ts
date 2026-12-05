@@ -148,6 +148,19 @@ test("actions route supplies authoritative locales on create", () => {
   assert.match(route, /create_article/);
 });
 
+test("knowledge evolution API routes never return raw supabase error.message", () => {
+  const paths = [
+    "app/api/platform-knowledge-evolution/overview/route.ts",
+    "app/api/platform-knowledge-evolution/actions/route.ts",
+    "app/api/platform-knowledge-evolution/classification-queue/route.ts",
+  ];
+  for (const rel of paths) {
+    const source = readFileSync(join(process.cwd(), rel), "utf8");
+    assert.doesNotMatch(source, /error\.message/);
+    assert.match(source, /knowledgeEvolutionRpcClientError/);
+  }
+});
+
 test("assistant shell retains workspace-scoped chat session", () => {
   const shell = readFileSync(
     join(process.cwd(), "components/platform/platform-kompis/PlatformKompisAssistantShell.tsx"),

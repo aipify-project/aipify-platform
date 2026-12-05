@@ -49,12 +49,17 @@ NOT DONE / BLOCKED
 - Global Analytics: NOT_STARTED (queued after this RESULT).
 - Commercial Kompis Web/Bedrift + Website Public Chain: untouched / frozen.
 
+CONTINUATION (2026-12-05 fork)
+- Knowledge Evolution API routes map RPC failures to stable codes (rpc_unavailable / load_failed / action_failed) — no error.message leakage to browser.
+- Internal identity YES prep documented: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_PREP.text (PREP_ONLY).
+
 NEXT
-1) Merge ordinary PR when CI green; verify Production aliases once.
+1) ~~Merge ordinary PR when CI green; verify Production aliases once.~~ DONE (#826 LIVE, #830 docs).
 2) If FAQ audience columns missing on env: prepare exact YES (already sealed candidate path exists) — do not apply without owner.
 3) Owner-authorized Staging actor probes for wrong panel/role/tenant.
-4) If internal identity missing in Core: exact YES for non-billable internal org/license/install only — no billing, no customer license changes.
+4) If internal identity missing in Core: use YES_PACK_PREP → author SQL only after owner names provisioning goal.
 5) Global Analytics after owner accepts this RESULT.
+6) Ship continuation PR: API client error sanitization + test contract.
 
 CHANGED ROUTES / FILES (primary)
 - /platform/knowledge/evolution-center (Knowledge Center workspace)

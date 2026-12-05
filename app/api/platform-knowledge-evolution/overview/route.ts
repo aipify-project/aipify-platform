@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
+import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
 import { createClient } from "@/lib/supabase/server";
 
 function buildFilters(searchParams: URLSearchParams) {
@@ -21,13 +22,16 @@ export async function GET(request: NextRequest) {
 
     const filters = buildFilters(request.nextUrl.searchParams);
     const { data, error } = await supabase.rpc("get_knowledge_evolution_center", { p_filters: filters });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      const mapped = knowledgeEvolutionRpcClientError(error, "load");
+      return NextResponse.json({ error: mapped.code }, { status: mapped.status });
+    }
 
     const parsed = parseKnowledgeEvolutionCenter(data);
-    if (!parsed) return NextResponse.json({ error: "Invalid response" }, { status: 500 });
+    if (!parsed) return NextResponse.json({ error: "invalid_response" }, { status: 500 });
 
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load knowledge evolution center" }, { status: 500 });
+    return NextResponse.json({ error: "load_failed" }, { status: 500 });
   }
 }

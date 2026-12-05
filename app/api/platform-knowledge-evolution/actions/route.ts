@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
+import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
@@ -29,13 +30,16 @@ export async function POST(request: NextRequest) {
     const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
       p_payload: payload,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      const mapped = knowledgeEvolutionRpcClientError(error, "action");
+      return NextResponse.json({ error: mapped.code }, { status: mapped.status });
+    }
 
     const parsed = parseKnowledgeEvolutionCenter(data);
-    if (!parsed) return NextResponse.json({ error: "Invalid response" }, { status: 500 });
+    if (!parsed) return NextResponse.json({ error: "invalid_response" }, { status: 500 });
 
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Action failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }
