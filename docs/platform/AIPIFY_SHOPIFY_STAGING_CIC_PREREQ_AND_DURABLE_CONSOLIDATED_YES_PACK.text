@@ -143,6 +143,10 @@ YES rollback_shopify_staging_cic_prereq_and_durable_auedugihkduoaikfusqe
 ────────────────────────────────────────
 GITHUB / IMMUTABLE COMMIT
 ────────────────────────────────────────
-Filled after push of this pack (branch tip + direct file links).
+Commit: 776cbb9c186bc7ec66fad6b533bf5c796c242519
+https://github.com/aipify-project/aipify-platform/commit/776cbb9c186bc7ec66fad6b533bf5c796c242519
+YES pack: https://github.com/aipify-project/aipify-platform/blob/776cbb9c186bc7ec66fad6b533bf5c796c242519/docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_AND_DURABLE_CONSOLIDATED_YES_PACK.text
+RESULT: https://github.com/aipify-project/aipify-platform/blob/776cbb9c186bc7ec66fad6b533bf5c796c242519/docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQUISITE_RECONCILIATION_RESULT.text
+Observed: https://github.com/aipify-project/aipify-platform/blob/776cbb9c186bc7ec66fad6b533bf5c796c242519/docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_SCHEMA_COMPARE_OBSERVED.json
 
 END OF CONSOLIDATED YES PACK.
