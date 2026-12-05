@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   AGENT5_SHARED_LOCALE_CONTRACT,
   GLOBAL_LANGUAGE_CENTER_CONTRACT,
+  buildLocalizedPublicPath,
   buildSourceFingerprint,
   detectTranslationFreshness,
   estimateTranslationBatch,
@@ -10,13 +11,17 @@ import {
   getGlobalMarketDefinitions,
   listProposedUrlPrefixMigrations,
   listPublishedGlobalLocales,
+  previewBilingualSupportMessage,
   resolveCompanionProductName,
   resolveEmailRecipientLocale,
   resolveKnowledgeObjectFamilyId,
   resolveLanguageDimensions,
+  resolvePublicLocalePathSegment,
   resolveWebsiteCompanionTitle,
   runTranslationBatch,
   toNativeUppercaseName,
+  upsertDraftLocale,
+  buildLanguageCenterBundle,
 } from "./index";
 
 test("bootstrap registry exposes seven published customer-active locales", () => {
@@ -197,10 +202,43 @@ test("shared Agent 5 contract forbids competing SQL locale registry", () => {
     ),
   );
   assert.equal(GLOBAL_LANGUAGE_CENTER_CONTRACT.paidTranslationRequiresOwnerYes, true);
+  assert.equal(GLOBAL_LANGUAGE_CENTER_CONTRACT.uiOwner, "agent_3_communication_language");
   assert.deepEqual(GLOBAL_LANGUAGE_CENTER_CONTRACT.tabs, [
     "languages",
     "translations",
     "markets_seo",
     "history",
   ]);
+});
+
+test("public routing keeps reserved paths and proposed /dk offline", () => {
+  assert.equal(resolvePublicLocalePathSegment("/api/health").reserved, true);
+  assert.equal(resolvePublicLocalePathSegment("/no").ok, true);
+  assert.equal(resolvePublicLocalePathSegment("/dk").ok, false);
+  assert.equal(buildLocalizedPublicPath({ urlPrefix: "no", restPath: "pricing" }), "/no/pricing");
+});
+
+test("bilingual support redacts credentials and never allows send", () => {
+  const preview = previewBilingualSupportMessage({
+    originalText: "api_key=sk-test-123",
+    staffUiLocale: "no",
+    recipientPreferredLocale: "en",
+  });
+  assert.equal(preview.redacted, true);
+  assert.equal(preview.sendAllowed, false);
+});
+
+test("draft locale upsert appears in language center bundle metadata", () => {
+  const created = upsertDraftLocale({
+    id: "fi",
+    displayName: "Suomi",
+    nativeName: "Suomi",
+    bcp47: "fi-FI",
+  });
+  assert.equal(created.ok, true);
+  const bundle = buildLanguageCenterBundle();
+  assert.ok(bundle.languages.some((row) => row.id === "fi" && row.status === "draft"));
+  assert.equal(bundle.gates.paidTranslationAllowed, false);
+  assert.equal(bundle.gates.gscWritesAllowed, false);
+  assert.equal(bundle.gates.emailSendAllowed, false);
 });

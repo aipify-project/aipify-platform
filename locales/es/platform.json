@@ -3672,5 +3672,73 @@
     "provider": {
       "historicalLiveNote": "La configuración actual es Sandbox o está deshabilitada. Los pagos LIVE confirmados en Ventas siguen siendo historial válido y no se niegan con este estado."
     }
+  },
+  "languageCenter": {
+    "lastChecked": "Última comprobación",
+    "error": "Ocurrió algo inesperado. Inténtelo de nuevo.",
+    "retry": "Reintentar",
+    "refreshCoverage": "Actualizar cobertura",
+    "checkSeo": "Comprobar preparación SEO",
+    "mockTranslate": "Ejecutar traducción mock",
+    "paidBlocked": "La traducción de pago de OpenAI está bloqueada hasta un YES exacto del propietario.",
+    "gscBlocked": "Las escrituras de Google Search Console no están disponibles (solo lectura).",
+    "migrationBlocked": "La migración de URL canónica requiere YES del propietario",
+    "persistenceNote": "Los idiomas en borrador son locales al proceso hasta el YES de persistencia.",
+    "searchPlaceholder": "Buscar idiomas",
+    "createDraft": "Crear idioma en borrador",
+    "localeId": "ID de locale",
+    "displayName": "Nombre para mostrar",
+    "nativeName": "Nombre nativo",
+    "bcp47": "BCP 47",
+    "direction": "Dirección",
+    "saveDraft": "Guardar borrador",
+    "cancel": "Cancelar",
+    "supportPreview": "Vista previa de Support bilingüe",
+    "originalMessage": "Mensaje original",
+    "runPreview": "Previsualizar traducción mock",
+    "tabs": {
+      "languages": "Idiomas",
+      "translations": "Traducciones",
+      "markets_seo": "Países y SEO",
+      "history": "Historial"
+    },
+    "columns": {
+      "language": "Idioma",
+      "status": "Estado",
+      "completeness": "Completitud",
+      "phase": "Fase",
+      "actions": "Acciones",
+      "direction": "Dirección",
+      "companion": "Nombre Buddy",
+      "coverage": "Cobertura",
+      "missing": "Claves faltantes",
+      "market": "Mercado",
+      "urlPrefix": "Prefijo URL",
+      "hreflang": "hreflang",
+      "sitemap": "Sitemap",
+      "gsc": "Search Console",
+      "actor": "Actor",
+      "time": "Hora",
+      "action": "Acción",
+      "detail": "Detalles",
+      "cost": "Coste"
+    },
+    "status": {
+      "active": "Activo",
+      "in_review": "En revisión",
+      "translation_required": "Traducción requerida",
+      "draft": "Borrador",
+      "disabled": "Deshabilitado",
+      "published": "Publicado",
+      "translation_in_progress": "Traducción en curso",
+      "ready_for_review": "Listo para revisión",
+      "archived": "Archivado"
+    },
+    "metrics": {
+      "activeLanguages": "Idiomas publicados",
+      "draftLanguages": "Idiomas en borrador",
+      "publishedMarkets": "Mercados publicados",
+      "missingKeys": "Claves faltantes"
+    }
   }
 }

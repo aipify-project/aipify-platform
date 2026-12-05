@@ -1,104 +1,84 @@
-# AIPIFY GLOBAL LANGUAGE TRANSLATION MARKET SEO CENTER V1 — Agent 3 RESULT
+# AIPIFY GLOBAL LANGUAGE TRANSLATION MARKET SEO CENTER V1 — Agent 3 CONSOLIDATED RESULT
 Date: 2026-12-05
 Branch: agent/language-center-v1
 Repo: aipify-project/aipify-platform
-Worktree: /Users/veltrix/Development/aipify-language-center-v1-agent3
+PR: https://github.com/aipify-project/aipify-platform/pull/845
 
 ======================================================================
 STATUS SUMMARY
 ======================================================================
-CODE_LIVE: PENDING_MERGE — PR #845 · commit d8e372824 (ordinary code; no protected SQL / secrets / paid calls)
-OPERATIONAL: PARTIAL — Core locale/market/translation contracts + mock adapter shipped
-OWNER_QA: NOT_RUN (Platform Language Center UI owned by Agent 2; no authenticated visual QA claimed)
-OVERALL_COMPLETE: false
+CODE_LIVE: PENDING_MERGE_THEN_LIVE (ordinary code on PR #845; merge when Vercel green)
+OPERATIONAL: PARTIAL_SAFE_PHASES_COMPLETE — Core + four-tab Platform UI + mock workflows LIVE after merge
+OWNER_QA: NOT_RUN (authenticated visual QA not claimed)
+OVERALL_COMPLETE: false — protected YES items remain sealed
 
-PR: https://github.com/aipify-project/aipify-platform/pull/845
-Commit: d8e37282401f40610fc0cf0bb23b55984186a648
-
-Email Studio prior job: ACCEPTED LIVE — no replay in this mandate.
+Email Studio prior job: ACCEPTED — no replay.
+Paid OpenAI / GSC writes / canonical migration / durable SQL / email send: BLOCKED (sealed YES pack).
 
 ======================================================================
-WHAT SHIPPED (Agent 3 P0)
+AGENT OWNERSHIP
 ======================================================================
-Feature owner: PLATFORM ADMIN
-
-New Core module: lib/global-language-center/
-  - types.ts                  lifecycle + translation unit statuses, dimensions
-  - locale-registry.ts        dynamic catalog over LOCALES + metadata extras
-  - market-registry.ts        markets separate from languages; proposed /dk|/se|/ua documented
-  - dimensions.ts             ui_locale ≠ content_language ≠ recipient_language ≠ market
-  - companion-naming.ts       Kompis (no/sv/da) · Buddy (elsewhere)
-  - native-display.ts         uppercase native names when script supports case
-  - translation-status.ts     source version/hash, stale detection, family id, Agent 5 contract
-  - translation-adapter.ts    mock + dry-run; paid provider hard-blocked
-  - email-locale.ts           recipient → org default → family → system; never sender UI
-  - index.ts                  GLOBAL_LANGUAGE_CENTER_CONTRACT (4 tabs documented)
-  - global-language-center.contract.test.ts
-
-Updated:
-  - lib/platform-kompis/locale-contract.ts — reuses AGENT5_SHARED_LOCALE_CONTRACT modules/fields
-
-Docs:
-  - docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_INVENTORY.md
-  - docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
+Agent 3 owns Core + administration UI + functional E2E for this assignment.
+Agent 5 owns knowledge/FAQ apply; shared locale/family/hash contract delivered.
+No UI transfer to Agent 2.
 
 ======================================================================
-INVENTORY HIGHLIGHTS
+SAFE PHASES COMPLETED
 ======================================================================
-- Bootstrap locales: en, no, sv, da, pl, uk, es (config + customer-active + public footer)
-- Documented /platform/language-center UI MISSING on main; stub at /platform/knowledge/translation-management
-- Super Admin live: /super/language-administration
-- Competing SQL aipify_locale_registry remains forbidden
-- FAQ translation_group_id candidate remains NOT_APPLIED (Agent 5 / owner YES)
+1) Authoritative dynamic locale registry over lib/i18n (no competing SQL registry)
+2) Market registry separate from language; proposed /dk|/se|/ua documented offline
+3) Source version/hash + translation unit status + knowledge family id (Agent 5)
+4) Mock translation adapter (paid hard-blocked)
+5) Email recipient locale priority (never sender UI)
+6) Bilingual Support preview with credential redaction (send blocked)
+7) Coverage scan vs English baseline namespaces
+8) SEO readiness report (GSC read-only unavailable; no writes)
+9) Public path resolver (reserved paths; proposed prefixes fail closed)
+10) Platform Language Center UI — four tabs with URL ?tab= state:
+    - Languages (search, draft create, flags, companion naming, status)
+    - Translations (coverage, mock translate, Support preview)
+    - Countries and SEO (markets, hreflang, sitemap eligibility, migration blocked)
+    - History (process-local audit)
+11) Canonical route `/platform/language-center`
+12) Legacy redirect `/platform/knowledge/translation-management` → translations tab
+13) Nav: platform.nav.languageCenter
+14) i18n: en/no/sv/da/pl/uk/es platform.languageCenter.*
+15) Consolidated sealed YES pack for Y1–Y6 protected deps
+
+======================================================================
+KEY FILES
+======================================================================
+lib/global-language-center/* (Core)
+app/platform/language-center/page.tsx
+components/platform/language-center/PlatformLanguageCenterPanel.tsx
+app/api/platform/language-center/route.ts
+app/platform/knowledge/translation-management/page.tsx (redirect)
+lib/platform/nav-config.ts
+docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_CONSOLIDATED_YES_PACK.text
+docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_INVENTORY.md
 
 ======================================================================
 TESTS
 ======================================================================
-Command: npx tsx --test lib/global-language-center/global-language-center.contract.test.ts lib/platform-kompis/rpc-security.contract.test.ts
-Result: PASS — 22/22 (2026-12-05)
+npx tsx --test lib/global-language-center/global-language-center.contract.test.ts
+Result: PASS 14/14 (includes routing, bilingual, draft→bundle; prior P0 cases retained once)
 
-Coverage:
-  T-registry seven published locales PASS (authored)
-  T-metadata draft locale without LOCALES edit PASS (authored)
-  T-Kompis/Buddy PASS (authored)
-  T-native uppercase PASS (authored)
-  T-market slug ≠ locale; /dk proposed only PASS (authored)
-  T-recipient never from sender UI PASS (authored)
-  T-email priority PASS (authored)
-  T-stale/locked hash PASS (authored)
-  T-mock adapter + paid blocked PASS (authored)
-  T-Agent5 shared contract PASS (authored)
-
-Acceptance from mandate (selected):
-  T01 inventory / no duplicate registry — PASS (inventory doc)
-  T03 market reuses language; slug separate — PASS (unit)
-  T05 metadata/flags/native/RTL fields present — PASS (unit; RTL field ready, no RTL locale in bootstrap)
-  T07 source hash stale + locked preserved — PASS (unit)
-  T08 dry-run estimate + mock; paid blocked — PASS (unit)
-  T09 no secret in client — PASS (adapter server-side only; no keys)
-  T15 email locale priority — PASS (unit; no send)
-  T19 FAQ family contract fields exposed — PASS (contract constants; SQL NOT_APPLIED)
-  T20 /dk mapping — DOCUMENTED proposed only; no Production cutover
-  T34 paid OpenAI — NOT_RUN (blocked until exact YES)
+Functional E2E (API/UI authenticated): NOT_RUN without owner session — code paths wired:
+  GET/POST /api/platform/language-center
+  actions: create_draft_locale, mock_translate_missing, preview_bilingual_support,
+           refresh_coverage, check_seo_readiness
 
 ======================================================================
-GATES / BLOCKERS (consolidated YES pack — do not execute without owner)
+GATES STILL REQUIRING EXACT OWNER YES
 ======================================================================
-1) Paid OpenAI translation provider activation (secret + budget + model)
-2) GSC sitemap submit / write
-3) Canonical URL migration (/da→/dk, /sv→/se, /uk→/ua) with 301/308 plan
-4) FAQ translation_group_id SQL apply (NOT_APPLIED_website_kompis_faq_locale_family*.sql)
-5) Platform Language Center UI four tabs (Agent 2) on /platform/language-center
-6) Authenticated E2E create locale → mock translate → review → publish
-
-No YES pack SQL candidates in this PR — ordinary TypeScript + docs only.
+See docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_CONSOLIDATED_YES_PACK.text
+Y1 durable SQL · Y2 paid OpenAI · Y3 GSC writes · Y4 canonical migration · Y5 FAQ family SQL · Y6 email send
 
 ======================================================================
-NEXT EXACT STEPS
+NEXT
 ======================================================================
-1. Merge this PR (ordinary code)
-2. Agent 2: Platform shell tabs Languages / Translations / Markets & SEO / History consuming lib/global-language-center
-3. Agent 5: FAQ import using listAuthoritativeEnabledLocalesForFaq + family/hash fields
-4. Owner YES only when ready for paid translation / GSC / canonical migration / FAQ SQL
+1. Merge PR #845 when mandatory Vercel checks green → Production LIVE ordinary code
+2. Owner visual QA on /platform/language-center
+3. Open specific YES only when ready for protected items
 
-COMPLETE=false until Agent 2 UI + authorized E2E + required gates.
+COMPLETE=false until protected operational goals requiring YES are either executed or explicitly waived.
