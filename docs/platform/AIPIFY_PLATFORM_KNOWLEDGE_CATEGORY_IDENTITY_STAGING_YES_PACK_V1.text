@@ -85,7 +85,12 @@ Import via: import_platform_knowledge_draft RPC / Knowledge Center CSV draft pat
 ARTIFACTS + SHA256 (immutable apply/rollback/verify)
 ════════════════════════════════════════════════════════════════════════
 Repo: https://github.com/aipify-project/aipify-platform
-Package commit: (filled after seal push)
+Package commit: 31404b9ccad58196be497f0e9b95cfeec75108ca
+Direct links:
+  Apply: https://github.com/aipify-project/aipify-platform/blob/31404b9ccad58196be497f0e9b95cfeec75108ca/docs/platform/sql-candidates/20261205194000_staging_platform_knowledge_category_identity_v1.sql
+  Rollback: https://github.com/aipify-project/aipify-platform/blob/31404b9ccad58196be497f0e9b95cfeec75108ca/docs/platform/sql-candidates/staging_platform_knowledge_category_identity_rollback_v1.sql
+  Verify: https://github.com/aipify-project/aipify-platform/blob/31404b9ccad58196be497f0e9b95cfeec75108ca/docs/platform/sql-candidates/staging_platform_knowledge_category_identity_verify_readonly_v1.sql
+  YES PACK: https://github.com/aipify-project/aipify-platform/blob/31404b9ccad58196be497f0e9b95cfeec75108ca/docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_STAGING_YES_PACK_V1.text
 PR: https://github.com/aipify-project/aipify-platform/pull/835
 
 1) Apply
