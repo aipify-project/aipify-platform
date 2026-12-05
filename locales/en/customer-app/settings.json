@@ -930,7 +930,17 @@
       "invoiceStatusUnknown": "Unknown status",
       "loadUnavailableRetry": "We could not retrieve the details right now. Try again.",
       "packageInfoUnavailable": "Package information is not available",
-      "secondaryMyLicense": "My license"
+      "secondaryMyLicense": "My license",
+      "kpiOpenInvoices": "Open invoices",
+      "valueUnverified": "Unverified",
+      "fixedCostsHint": "Latest confirmed invoice amount",
+      "openInvoicesHint": "{count} open invoices",
+      "openInvoicesUnavailable": "Open invoice totals are temporarily unavailable",
+      "productAgreementsTitle": "Product agreements",
+      "agreementPlanLabel": "Plan",
+      "agreementRenewalLabel": "Renewal",
+      "salesPartnerMonthlyHint": "Sales Partner ({plan}) renews monthly separately",
+      "salesPartnerMonthlySeparate": "Monthly Sales Partner agreement"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

@@ -316,7 +316,17 @@
       "invoiceStatusUnknown": "Estado desconocido",
       "loadUnavailableRetry": "No pudimos obtener los datos ahora. Inténtelo de nuevo.",
       "packageInfoUnavailable": "La información del paquete no está disponible",
-      "secondaryMyLicense": "Mi licencia"
+      "secondaryMyLicense": "Mi licencia",
+      "kpiOpenInvoices": "Facturas abiertas",
+      "valueUnverified": "No verificado",
+      "fixedCostsHint": "Importe de la última factura confirmada",
+      "openInvoicesHint": "{count} facturas abiertas",
+      "openInvoicesUnavailable": "Los totales de facturas abiertas no están disponibles temporalmente",
+      "productAgreementsTitle": "Acuerdos de producto",
+      "agreementPlanLabel": "Plan",
+      "agreementRenewalLabel": "Renovación",
+      "salesPartnerMonthlyHint": "Sales Partner ({plan}) se renueva mensualmente por separado",
+      "salesPartnerMonthlySeparate": "Acuerdo mensual de Sales Partner"
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",

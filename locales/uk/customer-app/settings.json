@@ -1289,7 +1289,17 @@
       "invoiceStatusUnknown": "Невідомий статус",
       "loadUnavailableRetry": "Не вдалося отримати дані зараз. Спробуйте ще раз.",
       "packageInfoUnavailable": "Інформація про пакет недоступна",
-      "secondaryMyLicense": "Моя ліцензія"
+      "secondaryMyLicense": "Моя ліцензія",
+      "kpiOpenInvoices": "Відкриті рахунки",
+      "valueUnverified": "Не перевірено",
+      "fixedCostsHint": "Сума останнього підтвердженого рахунку",
+      "openInvoicesHint": "{count} відкритих рахунків",
+      "openInvoicesUnavailable": "Суми відкритих рахунків тимчасово недоступні",
+      "productAgreementsTitle": "Продуктові угоди",
+      "agreementPlanLabel": "План",
+      "agreementRenewalLabel": "Поновлення",
+      "salesPartnerMonthlyHint": "Sales Partner ({plan}) поновлюється щомісяця окремо",
+      "salesPartnerMonthlySeparate": "Щомісячна угода Sales Partner"
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

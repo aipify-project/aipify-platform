@@ -1,0 +1,76 @@
+AIPIFY_APP_SUBSCRIPTION_SALES_PARTNER_OWNER_QA_V3 — Agent 2 RESULT
+Date: 2026-12-05 | Agent: 2 APP / Customer Experience
+Repo: aipify-project/aipify-platform
+Base main: fdac36a14 (#802 Owner QA V2 Sales Partner already MERGED — not duplicated)
+Sources: Owner V3 job · AIPIFY_SUBSCRIPTION_LICENSE_CENTER_V1 RESULT · #800/#802 RESULT
+#768 Product Store RESULT: referenced via AIPIFY_PRODUCT_STORE_V1_AGENT2_RESULT (no rebuild)
+Missing original Agent4 job text in Downloads: reported earlier; used handoff/RESULT.
+
+================================================================
+PR #802 STATUS
+================================================================
+MERGED on main as fdac36a14 — Sales Partner Owner QA V2 LIVE.
+This V3 job does not re-ship #802 panel work; preserves it.
+
+================================================================
+SUBSCRIPTION / LICENSES (this delta)
+================================================================
+- Removed duplicate center title/subtitle inside SubscriptionWorkspace (AppHubShell retains title).
+- Overview: active products · fixed costs · open invoices (separate) · payment/renewal status.
+- Product agreements list: per-product plan + renewal; lifetime workspace does not hide
+  Sales Partner monthly agreement hint.
+- Capacity meters: purple icon wells; unknown ≠ fabricated zero.
+- Payment: upcoming shows lifetime + separate Sales Partner monthly when licensed;
+  open invoices shown separately from fixed costs; address uses unavailable (no fake placeholder).
+- No parallel invoice register; CommerceInvoicesPanel remains authoritative.
+- No Stripe mutation / portal write invent; portal failure stays localized unavailable.
+- i18n en/no/sv/da/pl/uk/es portfolio keys added.
+
+================================================================
+SALES PARTNER
+================================================================
+Preserved #802: Results structure-always-visible, Activity filters, Recruitment KPIs,
+Sellers invite chrome, Sales hub numeric honesty, Marketing header icons.
+Company seller aggregate: still Agent 4 dependency (table shell + unavailable).
+D09 Messages: Agent 3 dependency unchanged.
+Agent 1 payment/store adapters unchanged.
+
+================================================================
+TAB / SURFACE MATRIX
+================================================================
+Subscription Overview     PASS (code)
+Subscription Products     PASS (existing green cards + Core access)
+Subscription Capacity     PASS (honest meters)
+Subscription Sites        PASS (existing; included capacity not overridden)
+Subscription Licenses     PASS (existing TrustLicenseCenter; no secret expose)
+Subscription Invoices     PASS (Commerce projection retained)
+Subscription Payment      PASS (honest unavailable / no lifetime+499 conflation)
+Nav Fakturaer             PASS (same commerce source)
+SP Overview/Setup/…       PASS (preserved #802)
+SP Messages               BLOCKED Agent 3
+SP Tracking/store         PASS retained; Agent 1 adapters
+
+================================================================
+COMPLETENESS
+================================================================
+FUNCTIONAL_COMPLETE=false (portal/Stripe E2E Agent 1; Staging invite; Agent 3/4 deps)
+DESIGN_COMPLETE=true (touched subscription surfaces)
+LAYOUT_COMPLETE=true
+I18N_COMPLETE=true (touched keys)
+OWNER_QA_COMPLETE=false (no authenticated owner visual session claimed)
+OVERALL_COMPLETE=false
+VISUAL_QA_COMPLETE=false
+
+================================================================
+TESTS
+================================================================
+tsc --noEmit PASS
+format-app-money.test + subscription-tabs.test PASS
+No SQL · No Production fixtures · Cost Control V2
+
+================================================================
+RELEASE
+================================================================
+Branch tip / PR / merge SHA / Production: filled after push+merge
+
+STOP.
