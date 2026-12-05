@@ -1,3 +1,4 @@
+import { PlatformLicensesHubShell } from "@/components/platform/licenses/PlatformLicensesHubShell";
 import { PlatformLicensesOverviewPanel } from "@/components/platform/platform-portal/PlatformLicensesOverviewPanel";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -10,5 +11,14 @@ export default async function PlatformLicensesOverviewPage() {
   const t = createTranslator(dict);
   const labels = buildPlatformLicensesOverviewLabels(t);
 
-  return <PlatformLicensesOverviewPanel labels={labels} locale={locale} />;
+  return (
+    <PlatformLicensesHubShell>
+      <PlatformLicensesOverviewPanel
+        labels={labels}
+        locale={locale}
+        view="overview"
+        hidePageHeader
+      />
+    </PlatformLicensesHubShell>
+  );
 }

@@ -108,8 +108,10 @@ test("API route is protected and read-only", () => {
 });
 
 test("licenses page and nav wiring", () => {
+  assert.match(page, /PlatformLicensesHubShell/);
   assert.match(page, /PlatformLicensesOverviewPanel/);
   assert.match(page, /buildPlatformLicensesOverviewLabels/);
+  assert.match(page, /hidePageHeader/);
   assert.match(nav, /href: "\/platform\/licenses"/);
   assert.match(nav, /platform\.nav\.licenses/);
   assert.match(nav, /pathname\.startsWith\("\/platform\/licenses"\)/);

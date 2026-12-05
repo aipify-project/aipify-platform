@@ -626,7 +626,9 @@
       "active": "Active",
       "paused": "Paused",
       "cancelled": "Cancelled",
-      "overdue": "Overdue"
+      "overdue": "Overdue",
+      "suspended": "Suspended",
+      "archived": "Archived"
     },
     "subscription": {
       "trialing": "Trialing",
@@ -1889,7 +1891,7 @@
       "columnAgreement": "Customer agreement",
       "columnDomain": "Domain",
       "columnInstallation": "Installation",
-      "columnServices": "Activated services",
+      "columnServices": "Technical modules",
       "columnLicenseKey": "License key",
       "columnFollowUp": "Follow-up",
       "verified": "Verified",
@@ -1914,7 +1916,7 @@
       "unonightUnlimitedAgreement": "Unlimited agreement",
       "lifetimeAgreement": "Unlimited agreement for {name}",
       "websiteKompis": "Website Buddy",
-      "servicesCount": "{count} activated",
+      "servicesCount": "{count} enabled modules",
       "licenseStatuses": {
         "active": "Active",
         "pending": "Pending",
@@ -1963,7 +1965,10 @@
         "ready_for_activation": "Ready for activation",
         "not_ready": "Not ready",
         "suspended": "Suspended"
-      }
+      },
+      "servicesTechnicalNote": "Counts enabled tenant modules — not commercial products.",
+      "historyUnavailableTitle": "License history is not available yet",
+      "historyUnavailableBody": "Audit history will appear here when the authorized Trust feed is connected. No events were invented for this view."
     },
     "customerIdentity": {
       "title": "Customer contact identity",
@@ -9658,7 +9663,9 @@
     "tabs": {
       "overview": "Overview",
       "organizations": "Organizations",
-      "customerSuccess": "Customer success"
+      "customerSuccess": "Customer success",
+      "suspended": "Suspended",
+      "archive": "Archive"
     },
     "overview": {
       "title": "Customer overview",
@@ -9692,7 +9699,11 @@
       "statusCritical": "Critical",
       "statusInfo": "Information",
       "statusUnknown": "Unknown"
-    }
+    },
+    "title": "Customer Center",
+    "subtitle": "Manage and follow up Aipify customers.",
+    "createCustomer": "Create customer",
+    "openLicenses": "Open License Center"
   },
   "sellersHub": {
     "tabsAria": "Sellers sections",
@@ -10197,5 +10208,19 @@
     "fixture_or_seed": "Fixture or system seed",
     "unknown": "Source unverified",
     "recordedAt": "Last recorded"
+  },
+  "licensesHub": {
+    "title": "License Center",
+    "subtitle": "Review customer licenses, product rights, installations, and domains.",
+    "tabsAria": "License Center tabs",
+    "openCustomers": "Open Customer Center",
+    "tabs": {
+      "overview": "Overview",
+      "register": "License register",
+      "entitlements": "Product rights",
+      "installations": "Installations",
+      "domains": "Domains",
+      "history": "History"
+    }
   }
 }

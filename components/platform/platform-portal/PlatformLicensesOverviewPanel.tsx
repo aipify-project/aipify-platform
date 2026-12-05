@@ -27,6 +27,14 @@ import {
 type PanelProps = {
   labels: PlatformLicensesLabels;
   locale: string;
+  /**
+   * Hub tab mode — same Core overview payload; presentation differs.
+   * overview/register = KPI + register; entitlements/installations/domains = focused columns;
+   * history = honest unavailable until audit feed is wired.
+   */
+  view?: "overview" | "register" | "entitlements" | "installations" | "domains" | "history";
+  /** When wrapped in License Center hub, suppress duplicate page H1. */
+  hidePageHeader?: boolean;
 };
 
 type MetricVariant = "neutral" | "info" | "success" | "warning" | "danger" | "muted";
@@ -169,7 +177,12 @@ function displayLicenseKey(
   return masked.trim();
 }
 
-export function PlatformLicensesOverviewPanel({ labels, locale }: PanelProps) {
+export function PlatformLicensesOverviewPanel({
+  labels,
+  locale,
+  view = "overview",
+  hidePageHeader = false,
+}: PanelProps) {
   const [overview, setOverview] = useState<PlatformLicensesOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -410,6 +423,9 @@ export function PlatformLicensesOverviewPanel({ labels, locale }: PanelProps) {
         </td>
         <td className="px-4 py-3 align-top text-sm text-slate-700 dark:text-slate-200">
           <div>{formatTemplate(labels.servicesCount, license.services.activeCount)}</div>
+          <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            {labels.servicesTechnicalNote}
+          </div>
           {websiteKompisLabel ? (
             <div className="text-xs text-slate-500 dark:text-slate-400">
               {labels.websiteKompis}: {websiteKompisLabel}
@@ -431,20 +447,47 @@ export function PlatformLicensesOverviewPanel({ labels, locale }: PanelProps) {
     );
   }
 
+  if (view === "history") {
+    return (
+      <section
+        className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+        data-theme-support="light-dark"
+      >
+        <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">
+          {labels.historyUnavailableTitle}
+        </h2>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+          {labels.historyUnavailableBody}
+        </p>
+      </section>
+    );
+  }
+
+  const showKpis = view === "overview" || view === "register";
+
   return (
     <div className="w-full max-w-none space-y-6" data-theme-support="light-dark">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
-          {labels.title}
-        </h1>
-        <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-300">{labels.subtitle}</p>
+      {!hidePageHeader ? (
+        <header className="space-y-2">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-50">
+            {labels.title}
+          </h1>
+          <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-300">{labels.subtitle}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            {labels.lastChecked}
+            {": "}
+            {overview ? formatGeneratedAt(overview.generatedAt, locale) : "—"}
+          </p>
+        </header>
+      ) : (
         <p className="text-xs text-slate-500 dark:text-slate-400">
           {labels.lastChecked}
           {": "}
-          {overview ? formatGeneratedAt(overview.generatedAt, locale) : "—"}
+          {overview ? formatGeneratedAt(overview.generatedAt, locale) : labels.notAvailable}
         </p>
-      </header>
+      )}
 
+      {showKpis ? (
       <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
         <MetricCard
           label={labels.kpiTotal}
@@ -477,6 +520,7 @@ export function PlatformLicensesOverviewPanel({ labels, locale }: PanelProps) {
           variant="muted"
         />
       </dl>
+      ) : null}
 
       <section className="space-y-3" aria-label={labels.title}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">

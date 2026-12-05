@@ -16,15 +16,21 @@ export async function PlatformCustomersHubShell({
   const t = createTranslator(dict);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-customers-center="v1">
       <Suspense fallback={null}>
         <PlatformCustomersHubTabs
           ariaLabel={t("platform.customersHub.tabsAria")}
+          title={t("platform.customersHub.title")}
+          subtitle={t("platform.customersHub.subtitle")}
           labels={{
             overview: t("platform.customersHub.tabs.overview"),
             organizations: t("platform.customersHub.tabs.organizations"),
             customerSuccess: t("platform.customersHub.tabs.customerSuccess"),
+            suspended: t("platform.customersHub.tabs.suspended"),
+            archive: t("platform.customersHub.tabs.archive"),
             supportLink: t("platform.customersHub.supportLink"),
+            createCustomer: t("platform.customersHub.createCustomer"),
+            openLicenses: t("platform.customersHub.openLicenses"),
           }}
         />
       </Suspense>

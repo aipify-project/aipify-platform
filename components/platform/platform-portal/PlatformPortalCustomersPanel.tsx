@@ -18,10 +18,16 @@ import { PlatformLayoutClasses } from "@/lib/design";
 import type { AipifyStatusKind } from "@/lib/design/status-system";
 import { PlatformPageFrame } from "@/components/platform/PlatformPageFrame";
 import { CUSTOMERS_REGISTER_PAGE_SIZE } from "@/lib/platform/customers-hub";
+import {
+  filterCustomersByLifecycleScope,
+  type CustomerLifecycleScope,
+} from "@/lib/platform/customers-lifecycle";
 
 type PlatformPortalCustomersPanelProps = {
   labels: PlatformPortalCustomersLabels;
   locale: string;
+  /** ordinary = default Organizations list; suspended/archive for dedicated hub tabs. */
+  lifecycleScope?: CustomerLifecycleScope;
 };
 
 type MetricVariant = "neutral" | "info" | "success" | "warning" | "danger" | "muted";
@@ -243,6 +249,7 @@ function formatActivity(value: string | null, locale: string, fallback: string):
 export function PlatformPortalCustomersPanel({
   labels,
   locale,
+  lifecycleScope = "ordinary",
 }: PlatformPortalCustomersPanelProps) {
   const [payload, setPayload] = useState<PlatformPortalCustomersPayload | null>(null);
   const [loading, setLoading] = useState(true);
@@ -330,27 +337,29 @@ export function PlatformPortalCustomersPanel({
 
   const visibleCustomers = useMemo(() => {
     if (!payload) return [];
-    return payload.customers.filter((customer) => {
-      if (!matchesSearch(customer, search)) return false;
+    return filterCustomersByLifecycleScope(payload.customers, lifecycleScope).filter(
+      (customer) => {
+        if (!matchesSearch(customer, search)) return false;
 
-      if (statusFilter !== "all") {
-        if ((customer.customerStatus ?? "") !== statusFilter) return false;
-      }
-
-      if (subscriptionFilter !== "all") {
-        if (subscriptionFilter === NO_SUBSCRIPTION_FILTER) {
-          if (customer.subscriptionStatus) return false;
-        } else if ((customer.subscriptionStatus ?? "") !== subscriptionFilter) {
-          return false;
+        if (statusFilter !== "all") {
+          if ((customer.customerStatus ?? "") !== statusFilter) return false;
         }
-      }
 
-      if (attributionFilter === "partner" && !customer.isPartnerAttributed) return false;
-      if (attributionFilter === "direct" && customer.isPartnerAttributed) return false;
+        if (subscriptionFilter !== "all") {
+          if (subscriptionFilter === NO_SUBSCRIPTION_FILTER) {
+            if (customer.subscriptionStatus) return false;
+          } else if ((customer.subscriptionStatus ?? "") !== subscriptionFilter) {
+            return false;
+          }
+        }
 
-      return true;
-    });
-  }, [payload, search, statusFilter, subscriptionFilter, attributionFilter]);
+        if (attributionFilter === "partner" && !customer.isPartnerAttributed) return false;
+        if (attributionFilter === "direct" && customer.isPartnerAttributed) return false;
+
+        return true;
+      },
+    );
+  }, [payload, search, statusFilter, subscriptionFilter, attributionFilter, lifecycleScope]);
 
   const pageCount = Math.max(1, Math.ceil(visibleCustomers.length / CUSTOMERS_REGISTER_PAGE_SIZE));
   const safePage = Math.min(page, pageCount);

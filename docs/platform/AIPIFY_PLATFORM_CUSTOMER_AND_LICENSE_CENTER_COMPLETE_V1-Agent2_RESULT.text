@@ -1,0 +1,92 @@
+AIPIFY_PLATFORM_CUSTOMER_AND_LICENSE_CENTER_COMPLETE_V1 — Agent 2 RESULT
+Date: 2026-12-05
+Repo: aipify-project/aipify-platform
+Branch tip: see PR after push
+Feature owner: PLATFORM ADMIN (Customer Center + License Center UI)
+Helpers/subagents: 0
+Base main: 2d86b53e74f12cd6d97fe6e9e31e06865ded2271
+
+────────────────────────────────────────
+SCOPE
+────────────────────────────────────────
+One consolidated Platform job: Customer Center + License Center.
+Did NOT start Dashboard, Operations Center, or Page Studio.
+Accepted LIVE priors: #824 Product Store/IC, #809 Subscription/SP, #819 company edit,
+#823 YES_G lifetime capacity. No Stripe/SQL writes. No Agent 1 Finance (#827/#834).
+
+────────────────────────────────────────
+CUSTOMER CENTER — DELIVERED
+────────────────────────────────────────
+Existing hub extended from 3 → 5 tabs (same Core customers payload):
+1) Overview  2) Organizations  3) Customer success  4) Suspended  5) Archive
+- Shared hub header + green selected outline + purple icon wells + icon+text tabs
+- Deep links: /platform/customers/{overview,suspended,archive} + existing routes
+- Organizations default lifecycleScope=ordinary (excludes suspended/archived)
+- Suspended/Archive tabs filter same get_platform_portal_customers payload
+- Cross-links: Create customer · Support · License Center
+- AIP-000007: no status rewrite; UI shows Core lifecycle when present
+- Permanent delete remains unavailable (no YES)
+- #819 Rediger firma: not rewritten (no repro); Agent 1 owns writer
+
+File map:
+- lib/platform/customers-hub.ts
+- lib/platform/customers-lifecycle.ts (+ test)
+- components/platform/customers/PlatformCustomersHub{Shell,Tabs}.tsx
+- components/platform/platform-portal/PlatformPortalCustomersPanel.tsx
+- app/platform/customers/{suspended,archive}/page.tsx
+- locales/*/platform.json (customersHub.*)
+
+────────────────────────────────────────
+LICENSE CENTER — DELIVERED
+────────────────────────────────────────
+Six-tab License Center hub over existing read-only overview:
+Overview · Register · Product rights · Installations · Domains · History
+- Hub shell with shield icon well, green selection, Customer Center cross-link
+- Same get_platform_portal_licenses_overview payload; History = honest unavailable
+- Masked keys retained; no license mutations
+
+143 ACTIVATED SERVICES LINEAGE (read-only documented):
+- RPC: get_platform_portal_licenses_overview
+- Field: services.active_count
+- SQL: count(tenant_modules) where enabled and status in (enabled, active)
+- Unit: technical module rows — NOT commercial products
+- UI label updated to “Technical modules” + note
+- Commercial product activations remain customer-product-truth
+  (verified_product_activations) on customer detail
+- No hardcoding of 143 or 2
+
+File map:
+- lib/platform/licenses-hub.ts (+ test)
+- components/platform/licenses/PlatformLicensesHub{Shell,Tabs}.tsx
+- components/platform/platform-portal/PlatformLicensesOverviewPanel.tsx
+- app/platform/licenses/{page,register,entitlements,installations,domains,history}/page.tsx
+- locales/*/platform.json (licensesHub.* + licensesOverview services*)
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+npx tsx --test \
+  lib/platform/customers-hub.test.ts \
+  lib/platform/customers-lifecycle.test.ts \
+  lib/platform/licenses-hub.test.ts \
+  lib/platform-portal/licenses-overview.test.ts \
+  lib/platform-portal/customer-product-truth.test.ts
+→ PASS
+
+────────────────────────────────────────
+FLAGS
+────────────────────────────────────────
+CODE_COMPLETE=false until merge LIVE
+LIVE=false
+OPERATIONAL=false for full History audit feed and authenticated owner visual QA
+OWNER_QA=false
+OVERALL_COMPLETE=false
+
+Remaining blockers / handoffs:
+- Owner authenticated visual QA (5 Customer tabs + 6 License tabs)
+- AIP-000007 Core status vs displayed Active — Agent 1 if org status wrong in RPC
+- License History Trust audit feed (Agent 1/Trust) — UI ready, source unavailable
+- Permanent delete YES (not authorized)
+- Design Pack Stripe YES remains Agent 1 (separate)
+
+STOP

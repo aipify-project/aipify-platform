@@ -473,6 +473,9 @@ export function buildPlatformLicensesOverviewLabels(
     lifetimeAgreement: t(`${c}.lifetimeAgreement`),
     websiteKompis: t(`${c}.websiteKompis`),
     servicesCount: t(`${c}.servicesCount`),
+    servicesTechnicalNote: t(`${c}.servicesTechnicalNote`),
+    historyUnavailableTitle: t(`${c}.historyUnavailableTitle`),
+    historyUnavailableBody: t(`${c}.historyUnavailableBody`),
   };
 }
 
@@ -925,6 +928,8 @@ export function buildPlatformPortalCustomersLabels(
       trial: t(`${customerStatus}.trial`),
       active: t(`${customerStatus}.active`),
       paused: t(`${customerStatus}.paused`),
+      suspended: t(`${customerStatus}.suspended`),
+      archived: t(`${customerStatus}.archived`),
       cancelled: t(`${customerStatus}.cancelled`),
       overdue: t(`${customerStatus}.overdue`),
     },
@@ -1207,6 +1212,8 @@ export function buildPlatformPortalCustomerDetailLabels(
       trial: t(`${customerStatus}.trial`),
       active: t(`${customerStatus}.active`),
       paused: t(`${customerStatus}.paused`),
+      suspended: t(`${customerStatus}.suspended`),
+      archived: t(`${customerStatus}.archived`),
       cancelled: t(`${customerStatus}.cancelled`),
       overdue: t(`${customerStatus}.overdue`),
     },
