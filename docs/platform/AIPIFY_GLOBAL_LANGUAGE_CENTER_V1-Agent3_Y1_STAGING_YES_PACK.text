@@ -39,12 +39,13 @@ RESULT:
 This YES PACK:
   docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
 
-GitHub commit SHA: 86466385deca5e05ae6b1918246bffecd786af1c
+GitHub commit SHA: 24fcafb828e88829b38ebffd6320207d4804c264
+(SQL artifacts first landed in 86466385deca5e05ae6b1918246bffecd786af1c; tip includes sealed pack links)
 Direct links:
-  https://github.com/aipify-project/aipify-platform/blob/86466385deca5e05ae6b1918246bffecd786af1c/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/86466385deca5e05ae6b1918246bffecd786af1c/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/86466385deca5e05ae6b1918246bffecd786af1c/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
-  https://github.com/aipify-project/aipify-platform/blob/86466385deca5e05ae6b1918246bffecd786af1c/docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
 
 ======================================================================
 3. ENVIRONMENT BINDING
