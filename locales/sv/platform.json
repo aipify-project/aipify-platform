@@ -1023,7 +1023,7 @@
         "legalLockedNote": "Juridiskt företagsnamn och organisationsnummer kräver särskild godkännande och förblir låsta här.",
         "invoiceNotRegistered": "Fakturaadress inte registrerad",
         "needsVerification": "Måste verifieras",
-        "needsVerificationBody": "Den sparade fakturaadressen ser ut som en platshållare och måste verifieras av en plattformsadministratör innan den behandlas som faktureringsklar."
+        "needsVerificationBody": "Den sparade fakturaadressen ser ut som en platshållare och måste verifieras innan den behandlas som faktureringsklar. Använd Redigera företagsinformation och välj Samma som företagsadress, eller ange en verifierad separat fakturaadress."
       },
       "invoiceKpi": {
         "overdue": "Förfallna fakturor",

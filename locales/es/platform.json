@@ -565,7 +565,7 @@
         "legalLockedNote": "El nombre legal y el número de organización requieren aprobación de alto riesgo y permanecen bloqueados aquí.",
         "invoiceNotRegistered": "Dirección de facturación no registrada",
         "needsVerification": "Debe verificarse",
-        "needsVerificationBody": "La dirección de facturación almacenada parece un marcador de posición y debe verificarla un administrador de Platform antes de usarla para facturación."
+        "needsVerificationBody": "La dirección de factura almacenada parece un marcador de posición y debe verificarse antes de tratarse como lista para facturación. Use Editar datos de la empresa y elija Igual que la dirección de la empresa, o introduzca una dirección de factura verificada por separado."
       },
       "invoiceKpi": {
         "overdue": "Facturas vencidas",

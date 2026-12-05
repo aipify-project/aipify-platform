@@ -1023,7 +1023,7 @@
         "legalLockedNote": "Prawna nazwa firmy i numer organizacji wymagają osobnej zgody wysokiego ryzyka i pozostają zablokowane tutaj.",
         "invoiceNotRegistered": "Adres do faktury nie jest zarejestrowany",
         "needsVerification": "Wymaga weryfikacji",
-        "needsVerificationBody": "Zapisany adres do faktury wygląda jak placeholder i musi zostać zweryfikowany przez administratora Platformy, zanim będzie traktowany jako gotowy do rozliczeń."
+        "needsVerificationBody": "Zapisany adres do faktury wygląda na placeholder i wymaga weryfikacji, zanim zostanie uznany za gotowy do rozliczeń. Użyj Edytuj dane firmy i wybierz Taki sam jak adres firmy albo wprowadź zweryfikowany osobny adres do faktury."
       },
       "invoiceKpi": {
         "overdue": "Zaległe faktury",
