@@ -1063,7 +1063,14 @@
       "cicPaymentsAdvancedHint": "Direct payment adapters are reserved for a future advanced scope. Use your store connection for order and payment evidence.",
       "cicEvidenceMock": "Mock catalog — not a live store connection",
       "cicImportDraftOnlyHint": "Selected items import as drafts only. Set commission and publish when ready — never auto-published.",
-      "cicImportDraftResult": "Imported {count} products as drafts. Publish status: {publish}."
+      "cicImportDraftResult": "Imported {count} products as drafts. Publish status: {publish}.",
+      "cicWizardPlatformCredHeading": "Platform app credentials (Aipify Group)",
+      "cicWizardPlatformCredBody": "Shopify app client credentials and WooCommerce partner app settings are configured once by Aipify platform operators — never pasted into this chat or customer UI.",
+      "cicWizardMerchantAuthHeading": "Merchant store authorization",
+      "cicWizardMerchantAuthBody": "Each company authorizes its own store. Aipify stores merchant secrets only in the Core vault after save; plaintext is never returned.",
+      "cicWizardShopifyPrepHint": "Shopify uses OAuth with documented scopes. Live authorization stays blocked until owner YES for merchant app credentials.",
+      "cicWizardWooPrepHint": "WooCommerce uses store URL plus API keys collected once through the secure vault stream (save → test → activate).",
+      "cicWizardVaultOnlyHint": "Never enter keys in chat. Use the Aipify vault connection flow when credentials are approved."
     },
     "recruitment": {
       "title": "Recruitment landing page",

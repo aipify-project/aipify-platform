@@ -1,0 +1,145 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_CORE_PERSISTENCE — STAGING YES PACK (SEALED)
+Exact YES required. This file grants none.
+Date: 2026-12-05 | Agent 4
+IMMUTABLE_COMMIT: 8311f0eec36aecc9e209479319d21d13e3237e9e
+YES_PACK_AND_SQL_COMMIT: https://github.com/aipify-project/aipify-platform/commit/8311f0eec36aecc9e209479319d21d13e3237e9e
+SQL_APPLY=NO · ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+
+ENVIRONMENT BINDING
+  Target: Staging only — auedugihkduoaikfusqe (aipify-core-staging)
+  Production qbcqoixhrvhnuwphefvw: NOT authorized by this pack
+  aipify.tech: forbidden
+
+STAGING RO PREFLIGHT (2026-12-05, Management API query — no DDL)
+  Present: sales_partner_programs · sales_partner_merchant_sales_links
+           list/upsert_sales_partner_merchant_sales_link
+           _sp_merchant_resolve_tenant_commercial_program
+           _sp_branding_resolve_organization · _sp_branding_assert_write_actor
+           list_commerce_integration_connections
+  Absent:  sales_partner_merchant_products (+ mappings / rule_versions / scope)
+           seller_collections · attribution_policy
+           product commission writer RPCs
+  sales_links_count=1 (pre-existing; do not truncate)
+
+APPLY ORDER (Staging only, sequential)
+  1) schema products
+  2) product writers
+  3) collections + link kinds
+  4) attribution policy config (economic lock)
+
+────────────────────────────────────────
+ITEM A — Product commission register SCHEMA
+────────────────────────────────────────
+File: supabase/migrations/candidates/20261205070000_sales_partner_merchant_product_commission_register_schema_v1.sql
+SHA256: 0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205070000_sales_partner_merchant_product_commission_register_schema_v1.sql
+Effects:
+  Creates program commission scope, merchant products (draft-friendly), mappings, rule versions.
+  Draft may omit commission amounts; published rows require explicit percent OR fixed > 0,
+  HTTPS sales URL, image, description, positive reference price.
+  revoke all from public/anon/authenticated · RLS enabled.
+Does NOT: flip APP flags · email · economic activation · Production apply.
+Preflight: sales_partner_programs exists; product tables absent (or IF NOT EXISTS no-op).
+Postflight: four tables exist; privileges revoked; row counts 0.
+Ask: YES apply_sp_product_commission_schema_staging_auedugihkduoaikfusqe SHA256=0be3ff83b1945c9e0acd898729e9dc3cea6554bdd87d17fe656176720f56d23c
+
+────────────────────────────────────────
+ITEM B — Product commission WRITERS
+────────────────────────────────────────
+Depends: Item A
+File: supabase/migrations/candidates/20261205071000_sales_partner_merchant_product_commission_writers_v1.sql
+SHA256: 0e55f015ff0c61903c6ecd9376ac5df0276def250a4569d96f08399a74082d36
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205071000_sales_partner_merchant_product_commission_writers_v1.sql
+Effects:
+  list_sales_partner_merchant_products
+  upsert_sales_partner_merchant_product (always draft path; never auto-publish)
+  publish_sales_partner_merchant_product (server publish gate + rule version snapshot)
+  archive_sales_partner_merchant_product
+  Tenant isolation via branding assert + tenant_commercial program resolve.
+  Published commission snapshot locked against silent overwrite via upsert.
+Does NOT: flip PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED (separate APP flag YES after postflight).
+Preflight: product tables + helper RPCs exist.
+Postflight: four functions EXECUTE to authenticated+service_role; anon revoked.
+Ask: YES apply_sp_product_commission_writers_staging_auedugihkduoaikfusqe SHA256=0e55f015ff0c61903c6ecd9376ac5df0276def250a4569d96f08399a74082d36
+
+────────────────────────────────────────
+ITEM C — Seller collections + sales-link kinds
+────────────────────────────────────────
+Depends: Item A (+ existing sales_links table/RPCs)
+File: supabase/migrations/candidates/20261205072000_sales_partner_seller_collections_and_link_kinds_v1.sql
+SHA256: 17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205072000_sales_partner_seller_collections_and_link_kinds_v1.sql
+Effects:
+  Collections + items tables; sales_links columns link_kind/product_id/collection_id
+  list/upsert_seller_collection; resolve_sales_partner_seller_collection (published only)
+  upsert_sales_partner_merchant_sales_link_v2 (product|collection|general_store_referral)
+  Curated resolve ≠ generic homepage; revoked/inactive fail closed.
+Does NOT: flip MERCHANT_SALES_LINK_WRITES_ACTIVATED.
+Preflight: sales_links + products exist.
+Postflight: collections tables empty; resolve returns curated published products only.
+Ask: YES apply_sp_seller_collections_link_kinds_staging_auedugihkduoaikfusqe SHA256=17cb5b0da44213346c18657d90b8b340ec5d891ee9a3d9c61f8c03b434560271
+
+────────────────────────────────────────
+ITEM D — Attribution policy CONFIG (proposal only)
+────────────────────────────────────────
+Depends: programs + branding helpers
+File: supabase/migrations/candidates/20261205073000_sales_partner_attribution_policy_config_v1.sql
+SHA256: a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205073000_sales_partner_attribution_policy_config_v1.sql
+Effects:
+  sales_partner_attribution_policy with economic_activation CHECK (= not_activated only)
+  window_days nullable (30 days is a proposal option, NOT approved permanent policy)
+  touch_model first|last eligible click; consent + checkout metadata + verified order lines required
+  click-alone / payment-alone forbidden; duplicate dedupe; refund/chargeback history policy text
+  get/upsert RPCs — cannot activate economics
+Does NOT: credit ledger · enable evaluateCicAttributionEligibility for money · Production.
+Ask: YES apply_sp_attribution_policy_config_staging_auedugihkduoaikfusqe SHA256=a3b5d4bf8e93aae196e1dbdfd103f60d264a9a8eedeca4aba7c1a8c59c133b73
+
+────────────────────────────────────────
+ROLLBACK / RECOVERY (single companion)
+────────────────────────────────────────
+File: supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
+SHA256: bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
+GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
+Effects: drops functions/tables introduced by Items A–D; drops added sales_links columns;
+         does NOT drop sales_partner_merchant_sales_links table or conversion ledger.
+Ask (only if recovery needed): YES rollback_sp_store_attribution_core_persistence_staging SHA256=bd798a386a0d27e1dac7c815cb36cfbae8a9ff434452edabcd6532e55ab2b819
+
+────────────────────────────────────────
+APP FLAGS (after Staging SQL postflight — separate YES lines)
+────────────────────────────────────────
+1) PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true (Staging env) — after Items A+B green
+2) MERCHANT_SALES_LINK_WRITES_ACTIVATED=true (Staging env) — after Item C green
+Does NOT authorize Production flags.
+
+────────────────────────────────────────
+AUTHORIZED E2E ACCEPTANCE (Staging only — after SQL + flags)
+────────────────────────────────────────
+1. Import N products → all draft; autoPublished=false; reload shows Core rows
+2. Publish without commission → publish_gate_failed; stays draft
+3. Publish with valid commission → published; seller list publishedOnly sees it; other tenant cannot
+4. Bulk mixed valid/invalid → only valid publish; failures per index
+5. Upsert published commission change → commission_snapshot_locked
+6. Create collection of 1–2 published products → resolve by token returns those products only
+7. Product / collection / general share links persist across new session/device (Core rows)
+8. Attribution upsert window_days=30 → stored as proposal; economic_activation remains not_activated
+9. No commission from click-alone evidence path
+Isolation: owner_tenant_id + program_id on every write; seller_membership_id scoped collections
+
+────────────────────────────────────────
+CREDENTIAL / OAUTH (NOT in this SQL pack)
+────────────────────────────────────────
+Owner setup (no secrets in chat):
+  docs/platform/AIPIFY_SALES_PARTNER_SHOPIFY_WOO_OWNER_SETUP_STEPS.text
+  SHA256: dcc401576266a6349dc70ebf5e18fb5d09acbf6b4da07d052e9ebde8284c4f24
+  GitHub: https://github.com/aipify-project/aipify-platform/blob/8311f0eec36aecc9e209479319d21d13e3237e9e/docs/platform/AIPIFY_SALES_PARTNER_SHOPIFY_WOO_OWNER_SETUP_STEPS.text
+Separate YES required for LIVE_OAUTH / vault merchant credentials.
+
+────────────────────────────────────────
+NOT REQUESTED
+────────────────────────────────────────
+Production SQL · economic activation · Stripe · payouts · refunds · email · parallel ledgers
+Replay CIC Phase B schema/RPC/anon revoke · Website Kompis public chain
+
+Delivery of this file is NOT approval.
+END OF SEALED STAGING YES PACK.

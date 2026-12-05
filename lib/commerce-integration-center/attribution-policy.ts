@@ -63,9 +63,10 @@ export function defaultCicAttributionPolicyProposal(
     Pick<CicAttributionPolicyProposal, "touchModel" | "windowDays">
   >,
 ): CicAttributionPolicyProposal {
+  // windowDays defaults to unset — 30 days is a proposal option, not approved permanent policy.
   const windowDays =
     overrides?.windowDays === undefined
-      ? 30
+      ? null
       : overrides.windowDays == null
         ? null
         : Number.isInteger(overrides.windowDays) &&

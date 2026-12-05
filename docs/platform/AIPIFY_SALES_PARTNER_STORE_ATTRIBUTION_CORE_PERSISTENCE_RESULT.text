@@ -1,0 +1,56 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_CORE_PERSISTENCE — RESULT
+Date: 2026-12-05 | Agent 4
+SQL_APPLY=NO · ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO
+
+======================================================================
+STATUS FLAGS
+======================================================================
+CODE_COMPLETE: true (ordinary + sealed Staging YES pack artifacts)
+LIVE: pending_merge (ordinary code; seal commit 8311f0eec)
+OPERATIONAL:
+  Core product/collections persistence: false (await Staging YES apply)
+  Session register still interim until flags+SQL: true (not final)
+  Attribution economics: false (proposal/config only)
+  Shopify/Woo live: false (wizard + owner setup docs only)
+E2E: prior SYNTHETIC_LABELED accepted; Staging authorized E2E after YES
+OWNER_QA: false
+OVERALL_COMPLETE: false
+
+======================================================================
+STAGING RO PREFLIGHT SUMMARY
+======================================================================
+Present: programs, sales_links, sales-link list/upsert, branding helpers, CIC list connections
+Absent: merchant products schema/writers, seller collections, attribution_policy table
+sales_links_count=1 (preserve)
+
+======================================================================
+SEALED YES PACK
+======================================================================
+docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_CORE_PERSISTENCE_STAGING_YES_PACK.text
+Items A–D SQL + rollback companion with full SHA256 (see pack).
+Immutable commit: 8311f0eec36aecc9e209479319d21d13e3237e9e
+https://github.com/aipify-project/aipify-platform/commit/8311f0eec36aecc9e209479319d21d13e3237e9e
+
+======================================================================
+ORDINARY CODE THIS DELIVERY
+======================================================================
+- Attribution default windowDays=null (30d proposal option only)
+- Connection wizard: platform vs merchant credential distinction + vault-only hints
+- Attribution policy APP route (Core when present; fail-closed write)
+- Shopify/Woo owner setup steps document
+- Locales en/no/sv/da/pl/uk/es for wizard credential copy
+
+Accepted prior: #832 LIVE · synthetic journey PASS · Production aliases verified once
+
+======================================================================
+BLOCKERS
+======================================================================
+1) Owner YES for Staging Items A→D (exact SHA256 lines in YES pack)
+2) Staging APP flags after postflight
+3) LIVE_OAUTH / vault credentials (separate)
+4) Economic attribution activation (separate; not this pack)
+5) Production SQL (out of scope)
+
+No new main assignment until owner direction after this RESULT.
+
+END OF RESULT.

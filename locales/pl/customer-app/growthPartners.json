@@ -540,7 +540,14 @@
       "cicPaymentsAdvancedHint": "Bezpośrednie adaptery płatności są zarezerwowane na przyszły zakres zaawansowany. Użyj połączenia ze sklepem jako źródła dowodów zamówień i płatności.",
       "cicEvidenceMock": "Katalog mock — to nie jest aktywne połączenie ze sklepem",
       "cicImportDraftOnlyHint": "Wybrane produkty są importowane tylko jako szkice. Ustaw prowizję i opublikuj, gdy będą gotowe — nigdy automatycznie.",
-      "cicImportDraftResult": "Zaimportowano {count} produktów jako szkice. Status publikacji: {publish}."
+      "cicImportDraftResult": "Zaimportowano {count} produktów jako szkice. Status publikacji: {publish}.",
+      "cicWizardPlatformCredHeading": "Poświadczenia aplikacji platformy (Aipify Group)",
+      "cicWizardPlatformCredBody": "Poświadczenia aplikacji Shopify i ustawienia WooCommerce konfiguruje raz operator platformy Aipify — nigdy nie wklejaj ich na czacie ani w UI klienta.",
+      "cicWizardMerchantAuthHeading": "Autoryzacja sklepu sprzedawcy",
+      "cicWizardMerchantAuthBody": "Każda firma autoryzuje własny sklep. Aipify przechowuje sekrety wyłącznie w sejfie Core po zapisaniu; tekst jawny nigdy nie wraca.",
+      "cicWizardShopifyPrepHint": "Shopify używa OAuth z udokumentowanymi zakresami. Live autoryzacja jest zablokowana do YES właściciela dla poświadczeń aplikacji sprzedawcy.",
+      "cicWizardWooPrepHint": "WooCommerce używa URL sklepu i kluczy API zbieranych raz przez bezpieczny strumień sejfu (zapisz → test → aktywuj).",
+      "cicWizardVaultOnlyHint": "Nigdy nie podawaj kluczy na czacie. Użyj przepływu sejfu Aipify, gdy poświadczenia są zatwierdzone."
     },
     "recruitment": {
       "title": "Strona rekrutacji",

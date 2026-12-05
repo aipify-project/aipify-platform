@@ -19,6 +19,7 @@ import {
   advanceCicWizardStep,
   createCicWizardSession,
   getCicAdapter,
+  prepareCicAuthorizeFlow,
   refreshWizardDisabledReason,
   retreatCicWizardStep,
   type CicProviderId,
@@ -56,6 +57,7 @@ export function CommerceConnectionWizard({
     createCicWizardSession(providerId),
   );
   const adapter = useMemo(() => getCicAdapter(providerId), [providerId]);
+  const authorizePrep = useMemo(() => prepareCicAuthorizeFlow(providerId), [providerId]);
   const stepDef = CIC_WIZARD_STEP_DEFS.find((s) => s.id === session.step)!;
   const blocked = disabledCopy(session.disabledReasonKey, labels);
 
@@ -161,7 +163,7 @@ export function CommerceConnectionWizard({
           ) : null}
 
           {session.step === "authorize" ? (
-            <div className="rounded-xl border border-[color:var(--aipify-border)] p-4">
+            <div className="space-y-3 rounded-xl border border-[color:var(--aipify-border)] p-4">
               <div className="flex gap-2">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-[color:var(--aipify-companion-purple)]" />
                 <div>
@@ -170,6 +172,29 @@ export function CommerceConnectionWizard({
                     {labels.cicWizardAuthorizeBody}
                   </p>
                 </div>
+              </div>
+              <div className="rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 px-3 py-3 text-sm">
+                <p className="font-medium">{labels.cicWizardPlatformCredHeading}</p>
+                <p className="mt-1 text-[color:var(--aipify-text-secondary)]">
+                  {labels.cicWizardPlatformCredBody}
+                </p>
+                <p className="mt-3 font-medium">{labels.cicWizardMerchantAuthHeading}</p>
+                <p className="mt-1 text-[color:var(--aipify-text-secondary)]">
+                  {labels.cicWizardMerchantAuthBody}
+                </p>
+                {authorizePrep.method === "oauth2" ? (
+                  <p className="mt-3 text-[color:var(--aipify-text-muted)]">
+                    {labels.cicWizardShopifyPrepHint}
+                  </p>
+                ) : null}
+                {authorizePrep.method === "api_key" ? (
+                  <p className="mt-3 text-[color:var(--aipify-text-muted)]">
+                    {labels.cicWizardWooPrepHint}
+                  </p>
+                ) : null}
+                <p className="mt-3 text-[color:var(--aipify-text-muted)]">
+                  {labels.cicWizardVaultOnlyHint}
+                </p>
               </div>
             </div>
           ) : null}
