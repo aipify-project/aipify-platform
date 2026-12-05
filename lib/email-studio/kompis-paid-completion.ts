@@ -15,20 +15,10 @@ import {
   releaseEmailStudioKompisPaidUsage,
 } from "./kompis-paid";
 import type { EmailStudioKompisAction } from "./kompis-assist";
-
-const DEFAULT_BASE_URL = "https://api.openai.com/v1";
-
-function readApiKey(): string | null {
-  const key =
-    process.env.AIPIFY_KOMPIS_AI_API_KEY?.trim() ||
-    process.env.OPENAI_API_KEY?.trim() ||
-    "";
-  return key.length > 0 ? key : null;
-}
-
-function readBaseUrl(): string {
-  return process.env.AIPIFY_KOMPIS_AI_BASE_URL?.trim() || DEFAULT_BASE_URL;
-}
+import {
+  resolveEmailStudioIntelligenceApiKey,
+  resolveEmailStudioIntelligenceBaseUrl,
+} from "./intelligence-credentials";
 
 function buildSystemPrompt(action: EmailStudioKompisAction, targetLocale?: string): string {
   const locale = (targetLocale ?? "en").trim() || "en";
@@ -100,13 +90,13 @@ export async function completeEmailStudioKompisPaidAssist(input: {
     };
   }
 
-  const apiKey = readApiKey();
+  const { apiKey } = resolveEmailStudioIntelligenceApiKey();
   if (!apiKey) {
     releaseEmailStudioKompisPaidUsage(input.organizationId);
     return { ok: false, reason: "api_key_missing", preflight };
   }
 
-  const baseUrl = readBaseUrl();
+  const baseUrl = resolveEmailStudioIntelligenceBaseUrl();
   const started = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12_000);
