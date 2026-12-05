@@ -21,6 +21,13 @@ import type { KompisKnowledgeVideo } from "@/lib/platform-kompis-knowledge-video
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "./persistence";
 import type { PlatformKompisScope } from "./scope";
 import { sanitizeKompisAnswerText, sanitizeKompisSourceLabel } from "./answer-sanitize";
+import {
+  adaptPlatformAdminAnswerTerminology,
+  buildPlatformAdminGuidanceAnswer,
+  detectPlatformAdminGuidanceIntent,
+  isPlatformAdminKompisWorkspace,
+  resolvePlatformAdminAnswerLocale,
+} from "./platform-admin-answer-policy";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -162,12 +169,46 @@ export async function askPlatformKompis(
     };
   }
 
+  const platformAdminSurface = isPlatformAdminKompisWorkspace(input.scope.workspace);
+  const answerLocale = platformAdminSurface
+    ? resolvePlatformAdminAnswerLocale({
+        message,
+        uiLocale: input.scope.locale,
+      })
+    : input.scope.locale;
+
+  if (platformAdminSurface) {
+    const guidanceIntent = detectPlatformAdminGuidanceIntent(message);
+    if (guidanceIntent) {
+      const guidance = buildPlatformAdminGuidanceAnswer({
+        intent: guidanceIntent,
+        answerLocale,
+      });
+      return {
+        ok: true,
+        answer: sanitizeKompisAnswerText(guidance.answer),
+        sources: guidance.sources,
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: "high",
+        usedTool: false,
+        faqEvidenceCount: 0,
+        videoRecommendations: attachKompisKnowledgeVideosToAsk({
+          scope: input.scope,
+          videos: input.knowledgeVideos ?? [],
+          allowedProductRefs: input.allowedProductRefs,
+          allowedPanelRefs: input.allowedPanelRefs,
+        }),
+      };
+    }
+  }
+
   const customerApp = input.customerAppDict ?? {};
   const searchOptions: PlatformSearchOptions = {
     t: input.t,
-    locale: input.scope.locale,
+    locale: answerLocale,
     ctx: {
-      locale: input.scope.locale,
+      locale: answerLocale,
       userRole: input.userRole,
     },
     getSearchTermsArray: (key) => getSearchTermsArray(customerApp, key),
@@ -204,8 +245,11 @@ export async function askPlatformKompis(
 
     const unknown = input.t("platform.platformKompis.assistant.unknown");
     const sourceFallback = input.t("platform.platformKompis.assistant.sources");
+    const merged = mergeFaqWithCoreAnswer(faqEvidence, parts, unknown);
     const answer = sanitizeKompisAnswerText(
-      mergeFaqWithCoreAnswer(faqEvidence, parts, unknown),
+      platformAdminSurface
+        ? adaptPlatformAdminAnswerTerminology(merged, answerLocale)
+        : merged,
     );
 
     const faqSources = faqEvidence.map((item) => ({
@@ -240,13 +284,16 @@ export async function askPlatformKompis(
   } catch {
     if (faqEvidence.length > 0) {
       const sourceFallback = input.t("platform.platformKompis.assistant.sources");
+      const faqAnswer = composeFaqMockAnswer(
+        faqEvidence,
+        input.t("platform.platformKompis.assistant.unknown"),
+      );
       return {
         ok: true,
         answer: sanitizeKompisAnswerText(
-          composeFaqMockAnswer(
-            faqEvidence,
-            input.t("platform.platformKompis.assistant.unknown"),
-          ),
+          platformAdminSurface
+            ? adaptPlatformAdminAnswerTerminology(faqAnswer, answerLocale)
+            : faqAnswer,
         ),
         sources: faqEvidence.map((item) => ({
           id: item.id,

@@ -117,6 +117,7 @@ export default async function PlatformLayout({
               labels={platformKompisLabels}
               workspace={kompisWorkspace}
               locale={locale}
+              experience="platform_premium"
             />
           }
         >
