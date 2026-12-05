@@ -6,9 +6,13 @@
 export const STAGING_KOMPIS_VIDEO_PROJECT_REF = "auedugihkduoaikfusqe" as const;
 export const PRODUCTION_KOMPIS_VIDEO_PROJECT_REF = "qbcqoixhrvhnuwphefvw" as const;
 
-/** New exact YES token — prior pack token must not be reused. */
+/** V2 token — revoked for execution; superseded by V3. */
 export const STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V2 =
   "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH" as const;
+
+/** Current exact YES token for Staging lifecycle execution package. */
+export const STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3 =
+  "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V3_AUEDUGIH" as const;
 
 export const STAGING_KOMPIS_VIDEO_MARKER_PREFIX = "SYNTH_KV_STAGING_LIFECYCLE_" as const;
 
@@ -79,14 +83,17 @@ export function assertStagingKompisVideoYesToken(
   if (!token) {
     return { ok: false, status: "BLOCKED", reason: "exact_owner_yes_token_missing" };
   }
-  if (token === "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH") {
+  if (
+    token === "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH" ||
+    token === STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V2
+  ) {
     return {
       ok: false,
       status: "FAIL",
-      reason: "prior_yes_token_revoked_use_v2_token",
+      reason: "prior_yes_token_revoked_use_v3_token",
     };
   }
-  if (token !== STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V2) {
+  if (token !== STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3) {
     return { ok: false, status: "FAIL", reason: "yes_token_mismatch" };
   }
   return { ok: true };
@@ -200,6 +207,6 @@ export function stagingKompisVideoHistoricalRunnerForbidden(): StagingKompisVide
     ok: false,
     status: "FAIL",
     reason:
-      "historical_runner_kompis-knowledge-video-http-e2e-staging.mjs_is_not_approved_use_v2",
+      "historical_runner_kompis-knowledge-video-http-e2e-staging.mjs_is_not_approved_use_v3",
   };
 }

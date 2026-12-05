@@ -1,67 +1,55 @@
 AIPIFY_PLATFORM_KOMPIS_OWNER_QA_FINAL_CLOSURE_V2_RESULT
-Correction: AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_RUNNER_SECURITY_CORRECTION-Agent5.text
+V3 execution-ready: AIPIFY_KOMPIS_VIDEO_RUNNER_V3_EXECUTION_READY-Agent5.text
 Date: 2026-12-05
 Agent: 5
 
 OVERALL_COMPLETE=false
+V1/V2 Staging YES HOLD — no Staging writes executed.
 
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
 
-FUNCTIONAL_COMPLETE=partial
-CORE_INTEGRATION_COMPLETE=true (read contracts; policy gap open)
+FUNCTIONAL_COMPLETE=partial (V3 dry-run contracts PASS; live E2E NOT_RUN)
+CORE_INTEGRATION_COMPLETE=true (read contracts)
 DESIGN_COMPLETE=partial
 LAYOUT_COMPLETE=partial
-I18N_COMPLETE=true
+I18N_COMPLETE=true (caption locales use active LOCALES incl. es)
 VISUAL_QA_COMPLETE=false
 OWNER_REQUIREMENTS_COMPLETE=false
 
 ════════════════════════════════════════════════════════════════════════
-RELEASE #807 (separate)
+V3 RUNNER PACKAGE
 ════════════════════════════════════════════════════════════════════════
 
-PR https://github.com/aipify-project/aipify-platform/pull/807 OPEN
-Last checked tip on release branch: 0a4113eeae0370f821057e89c1e5e8ccbad66354
-Vercel contexts were pending/unstable — owner merges when green.
-No docs-only status push onto #807 for this correction.
-No visual PASS claimed.
-
-════════════════════════════════════════════════════════════════════════
-P0 RUNNER SECURITY CORRECTION
-════════════════════════════════════════════════════════════════════════
-
-Historical runner scripts/kompis-knowledge-video-http-e2e-staging.mjs:
-- Mismatch confirmed (auth create, super_admin SQL, local mirror, shared JWT, YouTube draft, DELETE cleanup incl. owner_label='synth')
-- Now refuses to run (exit 2). Not approved. Not executed.
-
-Successor (local-only until V2 YES):
-- scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
-- lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts (+ tests PASS 10/10)
-- fixtures/staging/kompis-knowledge-video-synth-v2.mp4
-
-YES PACK V2: docs/platform/AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V2.text
-Token: YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH (prior token revoked)
 Branch: agent/kompis-video-staging-lifecycle-runner-v2
+Token: YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V3_AUEDUGIH
+Pack: docs/platform/AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V3.text
+Fixture: fixtures/staging/kompis-knowledge-video-synth-v3.mp4
+SHA256: 0d2743ce2a0b82f5dd6a3bb248fbf8d7632215699f24f431c787087921bbe870
+Decode evidence: H.264 320x240 silent 1s (ffmpeg); no audio/PII; hash-locked
 
-Local evidence: preflight PASS guards; sessions/YES BLOCKED as expected; STAGING_WRITES NOT_RUN
-No Staging upload/publish/delete this run.
-
-════════════════════════════════════════════════════════════════════════
-INTELLIGENCE GAP
-════════════════════════════════════════════════════════════════════════
-
-Still open — path inventory appended to AIPIFY_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_GAP_PLAN.text
-No protected SQL. No commercial Kompis / public chain edits.
+Local PASS: guards 10/10 · execution-v3 9/9 · knowledge-video · runner-v3 CLI dry-run
+Live Staging writes: NOT_RUN / blocked without V3 YES + EXECUTE + sessions + backend binding
 
 ════════════════════════════════════════════════════════════════════════
-OWNER ACTIONS
+#807 RELEASE (separate)
 ════════════════════════════════════════════════════════════════════════
 
-1. Merge #807 when Vercel green → verify both Production READY + ancestry
-2. Review YES PACK V2 + runner on test branch; exact V2 YES before any Staging write
-3. Provide existing authorized Staging sessions (do not reset secrets in chat)
-4. Separate YES later for Intelligence policy enforcement if required
+PR https://github.com/aipify-project/aipify-platform/pull/807 OPEN merged=false
+HEAD 0a4113eeae0370f821057e89c1e5e8ccbad66354 · base 0cd3db165…
+Probe: merge of origin/main into release HEAD completed without file conflicts (mergeable_state likely CI/calculation, not content conflict).
+Owner: refresh mergeability; when mandatory gates green, squash-merge; verify both Vercel Production READY + ancestry.
+No docs-only push to #807 from this V3 pack.
 
-Full HEAD of this correction branch: reported after push in agent message (immutable commit links).
+════════════════════════════════════════════════════════════════════════
+REMAINING OWNER GATES
+════════════════════════════════════════════════════════════════════════
+
+1. Merge #807 when green → LIVE proof
+2. Exact V3 YES before any Staging MP4 lifecycle write
+3. Existing authorized sessions + Staging APP origin + backend binding evidence
+4. Visual QA five shells / Decision / Intelligence policy gap — separate
+
+Full HEAD after push: agent final message.
 STOP.

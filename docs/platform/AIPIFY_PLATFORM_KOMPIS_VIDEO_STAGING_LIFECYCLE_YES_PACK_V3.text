@@ -1,0 +1,86 @@
+AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V3
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT EXECUTE WITHOUT EXACT V3 YES
+V1 token REVOKED · V2 token REVOKED · V2 pack HOLD
+
+Exact YES token:
+YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V3_AUEDUGIH
+
+Also require for any write:
+PLATFORM_KOMPIS_VIDEO_STAGING_EXECUTE=1
+Distinct existing authorized session env vars (never print values):
+PLATFORM_KOMPIS_VIDEO_SESSION_PLATFORM_ADMIN
+PLATFORM_KOMPIS_VIDEO_SESSION_APP_SAME_TENANT
+PLATFORM_KOMPIS_VIDEO_SESSION_GROWTH_PARTNER_OWN_SCOPE
+PLATFORM_KOMPIS_VIDEO_SESSION_MERCHANT
+PLATFORM_KOMPIS_VIDEO_SESSION_UNRELATED_TENANT
+PLATFORM_KOMPIS_VIDEO_STAGING_APP_ORIGIN=https://<approved-staging-app-host>
+Authorized read-only backend binding evidence proving project ref auedugihkduoaikfusqe (not self-declared env alone)
+
+════════════════════════════════════════════════════════════════════════
+ENVIRONMENT / ACTORS
+════════════════════════════════════════════════════════════════════════
+
+Staging ONLY: auedugihkduoaikfusqe
+Production FORBIDDEN: qbcqoixhrvhnuwphefvw
+Real Staging APP HTTPS routes only — no local HTTP mirror as E2E proof
+No auth create · no super_admin SQL · no service-role as user · no aipify.tech
+Sessions: Platform admin, APP same tenant, Growth own scope, merchant, unrelated, signed-out
+Global APP audience policy: unrelated APP may legitimately see global APP videos — negative deny uses merchant / signed-out / tenant-scoped fixture, not false unrelated-APP deny
+
+════════════════════════════════════════════════════════════════════════
+MAX ONE BOUNDED RUN — PERMITTED WRITES
+════════════════════════════════════════════════════════════════════════
+
+upload-intent → signed storage PUT → create_draft(upload_mp4) → set_preview → publish_internal →
+authorized list/recommend (APP/Growth) → signed playback TTL≤120s + MP4 bytes → archive (journal video IDs only) → post-archive deny
+Idempotency: only as existing RPC/route contracts allow — do not assume repeated publish is harmless
+Locales from central register (en/no/sv/da/pl/uk/es)
+Audit preserved · archive-only recovery on journaled IDs · no DELETE/purge · no YouTube public · no new SQL/flags
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256 (seal on package commit — fill immutable links after push)
+════════════════════════════════════════════════════════════════════════
+
+fixtures/staging/kompis-knowledge-video-synth-v3.mp4
+SHA256: 0d2743ce2a0b82f5dd6a3bb248fbf8d7632215699f24f431c787087921bbe870
+Evidence: ffmpeg H.264 320x240 silent 1s (no audio/PII); hash-locked — mismatch fails closed
+
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v3.mjs
+lib/platform-kompis-knowledge-video/staging-lifecycle-execution-v3.ts
+lib/platform-kompis-knowledge-video/staging-lifecycle-execution-v3.test.ts
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+lib/platform-kompis-knowledge-video/storage-contract.ts
+lib/platform-kompis-knowledge-video/targeting-register.ts (LOCALES incl. es)
+
+Historical runners NOT approved / NOT invoked:
+scripts/kompis-knowledge-video-http-e2e-staging.mjs (refuses run)
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs (preflight-only; V2 YES HOLD)
+
+════════════════════════════════════════════════════════════════════════
+LOCAL EVIDENCE (no Staging writes)
+════════════════════════════════════════════════════════════════════════
+
+guards.test.ts PASS 10/10
+execution-v3.test.ts PASS 9/9 (mock full lifecycle + live stops without YES)
+knowledge-video.test.ts PASS
+runner-v3.mjs PASS FIXTURE_SHA256 + PASS V3_LOCAL_DRY_RUN_CONTRACTS
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK / RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Archive only video IDs recorded in the run journal (not broad prefix search)
+Do not run destructive storage purge
+Retain bucket kompis-knowledge-videos
+
+════════════════════════════════════════════════════════════════════════
+#807
+════════════════════════════════════════════════════════════════════════
+
+Separate release track. This pack is on agent/kompis-video-staging-lifecycle-runner-v2.
+No docs-only push to #807.
+
+STOP until exact V3 YES.
