@@ -1,0 +1,138 @@
+AIPIFY_KOMPIS_CORE_CONTEXTUAL_NAVIGATION_AND_ACTIONS_MASTER_V1-Agent5_CONSOLIDATED_RESULT
+Date: 2026-12-05
+Agent: 5
+
+========================================================================
+STATUS
+========================================================================
+CODE_LIVE: YES (PR #878 / 9495e878f; aliases READY on descendant Production deploys)
+STAGING_SQL: PASS — YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH → auedugihkduoaikfusqe
+PRODUCTION_SQL: PASS — YES_PRODUCTION_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_QBCQOIX → qbcqoixhrvhnuwphefvw
+AUTHENTICATED_E2E: NOT_RUN (owner session required)
+OWNER_QA: REQUIRED — prompts below
+OVERALL_OPERATIONAL_ACTION_KEYS: YES (durable column + import + projection)
+BULK_PUBLICATION: NO
+SYNTHETIC_PRODUCTION_FIXTURES: NO
+GLOBAL_ANALYTICS: queued (not started)
+
+========================================================================
+PRODUCTION VERIFICATION (qbcqoixhrvhnuwphefvw)
+========================================================================
+Artifact commit: a698e55e4f45ba33fcde241f742ed6f0ffe0772e
+Forward SHA256: 2a3f1f502cb739deb7ac3a2bff6c26e4fc45d9bf29e49d1e3e6c3af18feb317d
+Rollback SHA256: 4d99173830ae1afe33bad9fc5d8bde8c26e8b65f11d0230874855cef870b12d2
+Inventory SHA256: 22c3ddfa75931da6c1eb5b05e99318e3b72e584b8ecf22bc4afdf272cc951a61
+
+Preflight → Postflight counts (UNCHANGED):
+  total=805
+  faq_rows(source=faq_update)=700
+  article_rows(source=internal_documentation)=105
+  drafts=805 published=0 review_required=0 approved=0 archived=0
+  distinct_external_ids=205 distinct_locales=7 distinct_categories=8
+
+Content fingerprint UNCHANGED: cdd34d940dc3e95a0cd99d089968b002
+action_keys column: text[] default '{}'
+Non-empty action_keys after apply: 0 (no bulk backfill/overwrite)
+FAQ + article durable read/projection: PASS (existing rows; no fixtures)
+
+Note on 705 FAQ + 100 articles:
+  Owner business baseline total 805 is preserved.
+  Source-classified counts are 700 faq_update + 105 internal_documentation
+  (same 805 rows; classification differs from the 705/100 naming).
+  Identities, titles/summaries, external_ids, categories, audiences, workflow
+  states unchanged per fingerprint.
+
+Apply evidence:
+  docs/platform/AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_PRODUCTION_APPLY_RESULT.text
+
+========================================================================
+CSV action_keys FORMAT
+========================================================================
+Optional header (never required for legacy files):
+  action_keys
+
+Delimiter:
+  Multi-value: | (pipe)
+  CSV file delimiter: auto-detect , or ;
+
+Exact header order (FAQ):
+  external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref[,action_keys]
+
+Exact header order (Article):
+  external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,title,body,canonical_url,source_ref[,action_keys]
+
+Semantics:
+  canonical_url = source/reference only (not executable destination)
+  action_keys   = verified Core registry keys (pipe-delimited)
+
+Example FAQ row fragment:
+  ...,/app/team,,teamMembers
+  or multiple: teamMembers|rolesPermissions
+
+Validation:
+  Unknown keys → unknown_action_key (planner rejects)
+  Labels/icons/hrefs NEVER taken from CSV — resolved from lib/kompis-navigation
+
+Template:
+  GET /api/platform-knowledge-evolution/csv-import/template?kind=faq|article
+
+========================================================================
+SUPPORTED CORE ACTION REGISTRY
+========================================================================
+Module: lib/kompis-navigation
+Catalog size: 169 action keys (surfaces may overlap)
+
+By surface (approx):
+  platform/support: 103
+  growth_partner: 33
+  app: 27
+  merchant_sales_partner: 7
+
+Representative destinations (no invented routes):
+  companyProfile       → /app/settings/company-profile     icon nav.organizations  surface app
+  teamMembers          → /app/team                         icon nav.team            surface app
+  invoices             → /app/account/invoices             icon nav.settings       surface app
+  connectIntegration   → /app/integrations/available-apps  icon nav.installation   surface app
+  platform.customers   → /platform/customers               icon nav.customers      platform+support
+  platform.knowledgeCenter → /platform/knowledge/evolution-center  platform+support
+  platform.operationsOverview → /platform/operations/overview      platform+support
+
+Resolution rules:
+  Server-side only via resolveKompisNavigationActions
+  Surface + audience gates; unsafe URLs rejected
+  Tenant/company context: customer_identity_profile_v1_20261205 (reuse)
+  Cross-surface attempts fail closed
+
+========================================================================
+OWNER QA INSTRUCTIONS
+========================================================================
+1) Platform Kompis (authenticated):
+   - Where do I upload company logo?
+   - Where are invoices?
+   - Where do I invite a colleague?
+   - Where do I connect Shopify?
+   - Where is my commission? (must not open Growth Partner settlement for APP)
+   - Platform: customers / knowledge / operations
+   Expect: answer + action card(s) with registry icon/label; click opens allowed path
+
+2) Knowledge CSV (draft-only):
+   - Import legacy file without action_keys → still plans/imports
+   - Import with known action_keys → draft stores keys; reload shows them
+   - Import with unknown key → unknown_action_key; no write
+
+3) Preservation:
+   - Confirm still 805 drafts; no unexpected published rows
+   - Spot-check existing FAQ/article content unchanged
+
+4) Isolation:
+   - APP actor must not receive platform.* actions
+   - Public/Website surfaces must not leak platform admin destinations
+
+========================================================================
+LIMITATIONS
+========================================================================
+- Authenticated E2E not claimed from this agent session
+- action_keys empty on existing 805 rows until owner optionally enriches (no auto backfill)
+- Global Analytics not started
+
+STOP.

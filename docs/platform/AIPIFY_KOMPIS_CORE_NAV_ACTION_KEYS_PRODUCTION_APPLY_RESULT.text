@@ -1,0 +1,46 @@
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_PRODUCTION_APPLY_RESULT
+Date: 2026-12-05T19:18:12.986Z
+Target: qbcqoixhrvhnuwphefvw
+YES: YES_PRODUCTION_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_QBCQOIX
+Artifact commit: a698e55e4f45ba33fcde241f742ed6f0ffe0772e
+Forward SHA256: 2a3f1f502cb739deb7ac3a2bff6c26e4fc45d9bf29e49d1e3e6c3af18feb317d
+Rollback SHA256: 4d99173830ae1afe33bad9fc5d8bde8c26e8b65f11d0230874855cef870b12d2
+Verification inventory SHA256: 22c3ddfa75931da6c1eb5b05e99318e3b72e584b8ecf22bc4afdf272cc951a61
+Preflight counts: {"total":805,"faq_rows":700,"article_rows":105,"drafts":805,"published":0,"review_required":0,"approved":0,"archived":0,"distinct_external_ids":205,"distinct_locales":7,"distinct_categories":8}
+Postflight counts: {"total":805,"faq_rows":700,"article_rows":105,"drafts":805,"published":0,"review_required":0,"approved":0,"archived":0,"distinct_external_ids":205,"distinct_locales":7,"distinct_categories":8}
+
+FAQ_ACTION_KEYS_SUPPORT=YES (column + import kind=faq + projection)
+ARTICLE_ACTION_KEYS_SUPPORT=YES (column + import kind=article + projection)
+CSV_LEGACY_HEADERS=COMPATIBLE (action_keys optional)
+UNKNOWN_ACTION_KEYS=REJECTED_IN_APP_PLANNER (isKnownKompisActionKey)
+REGISTRY_RESOLUTION=lib/kompis-navigation
+IDENTITY_CONTEXT=customer_identity_profile_v1_20261205
+SYNTHETIC_FIXTURES=NO
+
+PASS SHA256_FORWARD — 2a3f1f502cb739deb7ac3a2bff6c26e4fc45d9bf29e49d1e3e6c3af18feb317d
+PASS SHA256_ROLLBACK — 4d99173830ae1afe33bad9fc5d8bde8c26e8b65f11d0230874855cef870b12d2
+PASS SHA256_VERIFICATION_INVENTORY — 22c3ddfa75931da6c1eb5b05e99318e3b72e584b8ecf22bc4afdf272cc951a61
+PASS ARTIFACT_COMMIT — a698e55e4f45ba33fcde241f742ed6f0ffe0772e
+PASS TARGET_REF — qbcqoixhrvhnuwphefvw
+PASS YES_TOKEN — YES_PRODUCTION_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_QBCQOIX
+PASS PREFLIGHT_SCHEMA_COMPAT — {"has_articles":true,"has_import":true,"has_projection":true,"has_action_keys_col":false}
+PASS PREFLIGHT_COUNTS — {"total":805,"faq_rows":700,"article_rows":105,"drafts":805,"published":0,"review_required":0,"approved":0,"archived":0,"distinct_external_ids":205,"distinct_locales":7,"distinct_categories":8}
+PASS PREFLIGHT_CONTENT_FP — {"fp":"cdd34d940dc3e95a0cd99d089968b002"}
+PASS APPLY — docs/platform/sql-candidates/20261205210000_production_knowledge_article_action_keys_v1.sql
+PASS POSTFLIGHT_COLUMN — {"data_type":"ARRAY","udt_name":"_text","column_default":"'{}'::text[]"}
+PASS POSTFLIGHT_PROJECTION — {"has_action_keys":true}
+PASS POSTFLIGHT_IMPORT_FN — {"has_action_keys":true,"has_v_action_keys":true,"supports_faq_kind":true,"supports_article_kind":true}
+PASS POSTFLIGHT_DURABLE_FAQ_AND_ARTICLE_READ — [{"kind":"faq","id":"e8ce98d3-1a79-4b4e-b2d6-1fb202dc4f7d","source":"faq_update","workflow_status":"draft","action_keys":[],"projected_action_keys":[]},{"kind":"article","id":"dd47f18e-6987-4eaa-8de5-2a7c3fe04fd3","source":"internal_documentation","workflow_status":"draft","action_keys":[],"projected_action_keys":[]}]
+PASS SYNTHETIC_FIXTURES — not_created
+PASS POSTFLIGHT_COUNTS_UNCHANGED — {"total":805,"faq_rows":700,"article_rows":105,"drafts":805,"published":0,"review_required":0,"approved":0,"archived":0,"distinct_external_ids":205,"distinct_locales":7,"distinct_categories":8}
+INFO PRODUCTION_BASELINE_NOTE — faq_rows=700 article_rows=105 total=805 (owner expectation 705+100 when source-classified)
+PASS POSTFLIGHT_CONTENT_FP_UNCHANGED — cdd34d940dc3e95a0cd99d089968b002
+PASS POSTFLIGHT_NO_BULK_ACTION_KEYS_BACKFILL — {"n":0}
+PASS AUTOMATIC_ROLLBACK — not_run_by_design
+PASS BULK_PUBLICATION — not_run
+PASS BULK_ENRICHMENT — not_run
+PASS UNONIGHT_MUTATION — not_run
+PASS PROTECTED_ACTION_EXECUTION — not_run
+
+PRODUCTION_PASS=YES
+AUTOMATIC_ROLLBACK=NO
