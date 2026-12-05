@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -12,8 +13,12 @@ type SaasInvoiceRow = {
   amountMajor: number | null;
   issuedAt: string | null;
   organizationId: string | null;
+  customerName?: string | null;
+  customerNumber?: string | null;
   documentUrl: string | null;
   documentKind: "pdf" | "hosted" | "receipt" | null;
+  documentSource?: "core_payment_event" | "stripe_hosted";
+  documentUnavailableReason?: "stripe_document_not_retrieved" | null;
 };
 
 export type PlatformSaasInvoicesSectionLabels = {
@@ -31,12 +36,23 @@ export type PlatformSaasInvoicesSectionLabels = {
   openDocument: string;
   downloadPdf: string;
   unavailable: string;
+  statusPaid: string;
+  documentPending: string;
 };
 
 type PlatformSaasInvoicesSectionProps = {
   labels: PlatformSaasInvoicesSectionLabels;
   locale: string;
 };
+
+function customerDisplay(row: SaasInvoiceRow, unavailable: string): string {
+  if (row.customerName && row.customerNumber) {
+    return `${row.customerName} (${row.customerNumber})`;
+  }
+  if (row.customerName) return row.customerName;
+  if (row.customerNumber) return row.customerNumber;
+  return unavailable;
+}
 
 export function PlatformSaasInvoicesSection({
   labels,
@@ -121,18 +137,18 @@ export function PlatformSaasInvoicesSection({
                         href={`/platform/customers/${row.organizationId}`}
                         className="font-medium underline-offset-2 hover:underline"
                       >
-                        {row.organizationId.slice(0, 8)}…
+                        {customerDisplay(row, labels.unavailable)}
                       </Link>
                     ) : (
                       labels.unavailable
                     )}
                   </td>
                   <td className="px-4 py-2.5 font-semibold tabular-nums">
-                    {row.amountMajor != null && row.currency
-                      ? `${row.amountMajor} ${row.currency}`
-                      : labels.unavailable}
+                    {formatAppMoney(row.amountMajor, row.currency, locale) ?? labels.unavailable}
                   </td>
-                  <td className="px-4 py-2.5">{row.status}</td>
+                  <td className="px-4 py-2.5">
+                    {row.status === "paid" ? labels.statusPaid : row.status}
+                  </td>
                   <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
                     {row.issuedAt
                       ? formatPlatformDateTimeShort(row.issuedAt, {
@@ -154,7 +170,9 @@ export function PlatformSaasInvoicesSection({
                           ? labels.openDocument
                           : labels.downloadPdf}
                       </a>
-                    ) : null}
+                    ) : (
+                      <span className="text-xs text-slate-500">{labels.documentPending}</span>
+                    )}
                   </td>
                 </tr>
               ))}

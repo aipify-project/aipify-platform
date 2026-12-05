@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AlertTriangle, CheckCircle2, CircleHelp, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import {
@@ -39,7 +40,8 @@ import type { PaymentProviderKey } from "@/lib/payment-providers";
 
 type PaymentOperationsCenterPanelProps = {
   labels: PaymentOperationsLabels;
-  backHref: string;
+  /** @deprecated Finance tabs own navigation — kept optional for callers. */
+  backHref?: string;
 };
 
 const EXECUTIVE_CARD =
@@ -62,9 +64,17 @@ function StatusIndicator({
   label: string;
 }) {
   const styles = OPERATIONS_INDICATOR_STYLES[indicator];
+  const Icon =
+    indicator === "healthy"
+      ? CheckCircle2
+      : indicator === "attention" || indicator === "needsReview"
+        ? AlertTriangle
+        : indicator === "critical"
+          ? XCircle
+          : CircleHelp;
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${styles.text}`}>
-      <span className={`h-2 w-2 rounded-full ${styles.dot}`} aria-hidden="true" />
+      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" strokeWidth={2} />
       {label}
     </span>
   );
@@ -90,7 +100,7 @@ function ExecutiveSummarySection({
   const items = [
     {
       label: labels.executive.healthScore,
-      value: `${executive.health_score}% ${labels.executive.healthHealthy}`,
+      value: `${executive.health_score}% · ${indicatorLabel(labels, executive.health_label)}`,
       indicator: executive.health_label,
     },
     {
@@ -98,9 +108,15 @@ function ExecutiveSummarySection({
       value:
         executive.critical_provider_status === "operational"
           ? labels.executive.criticalProvidersOperational
-          : labels.executive.criticalProvidersDegraded,
+          : executive.critical_provider_status === "inactive"
+            ? labels.executive.criticalProvidersInactive
+            : labels.executive.criticalProvidersDegraded,
       indicator:
-        executive.critical_provider_status === "operational" ? ("healthy" as const) : ("critical" as const),
+        executive.critical_provider_status === "operational"
+          ? ("healthy" as const)
+          : executive.critical_provider_status === "inactive"
+            ? ("attention" as const)
+            : ("critical" as const),
     },
     {
       label: labels.executive.warningsAttention,
@@ -373,7 +389,6 @@ function ProviderOpsCard({
 
 export function PaymentOperationsCenterPanel({
   labels,
-  backHref,
 }: PaymentOperationsCenterPanelProps) {
   const [center, setCenter] = useState<PaymentOperationsCenter | null>(null);
   const [loading, setLoading] = useState(true);
@@ -412,13 +427,10 @@ export function PaymentOperationsCenterPanel({
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-6">
+    <div className="w-full space-y-8">
       <div>
-        <Link href={backHref} className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
-          ← {labels.back}
-        </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900">{labels.title}</h1>
-        <p className="mt-2 max-w-3xl text-gray-600">{labels.subtitle}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{labels.title}</h1>
+        <p className="mt-2 text-gray-600">{labels.subtitle}</p>
         <p className="mt-4 rounded-2xl border border-gray-100 bg-gray-50 px-5 py-4 text-sm text-gray-800">
           {center.principle}
         </p>

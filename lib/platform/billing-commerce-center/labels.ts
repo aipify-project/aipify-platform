@@ -156,6 +156,16 @@ export function buildBillingCommerceCenterLabels(t: Translator, locale = "en") {
       revenueOperations: t(`${p}.relatedLinks.revenueOperations`),
       subscriptionOperations: t(`${p}.relatedLinks.subscriptionOperations`),
     },
+    primaryKpis: {
+      revenue: t(`${p}.primaryKpis.revenue`),
+      mrr: t(`${p}.primaryKpis.mrr`),
+      arr: t(`${p}.primaryKpis.arr`),
+      payingCustomers: t(`${p}.primaryKpis.payingCustomers`),
+      outstandingInvoices: t(`${p}.primaryKpis.outstandingInvoices`),
+      receivedPayments: t(`${p}.primaryKpis.receivedPayments`),
+      secondaryHeading: t(`${p}.primaryKpis.secondaryHeading`),
+      unknownNote: t(`${p}.primaryKpis.unknownNote`),
+    },
     overviewStats: {
       activeCustomers: t(`${p}.overviewStats.activeCustomers`),
       overdueCustomers: t(`${p}.overviewStats.overdueCustomers`),

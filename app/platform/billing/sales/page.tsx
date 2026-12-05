@@ -33,6 +33,10 @@ export default async function PlatformBillingSalesPage() {
         totalMatching: t(`${s}.totalMatching`),
         lastRefreshed: t(`${s}.lastRefreshed`),
         unavailable: t(`${s}.unavailable`),
+        statusPaid: t(`${s}.statusPaid`),
+        providerStripe: t(`${s}.providerStripe`),
+        openInvoice: t(`${s}.openInvoice`),
+        technicalRef: t(`${s}.technicalRef`),
       }}
     />
   );

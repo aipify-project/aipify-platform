@@ -2137,7 +2137,8 @@
       "invalidValidations": "Nieprawidłowe walidacje",
       "serviceFailures": "Błędy usługi"
     },
-    "auditLogs": "Dziennik audytu"
+    "auditLogs": "Dziennik audytu",
+    "availabilityNote": "KPI VAT i listy sesji pozostają Niedostępne, gdy Core nie ma zweryfikowanych sesji podatkowych dla bieżącego zakresu. Pola VAT faktury pojawiają się tylko przy zapisanej historii — stawek tu nie wymyślamy."
   },
   "billingCommerceCenter": {
     "title": "Umowy i sprzedaż — finanse",
@@ -2274,6 +2275,16 @@
       "accountingBody": "Status konfiguracji połączeń księgowych. Bez księgowania na żywo.",
       "taxDisplayTitle": "Reguły podatkowe (wyświetlanie)",
       "taxDisplayBody": "Tylko katalog. Stawek i logiki obliczeń tu nie zmieniamy."
+    },
+    "primaryKpis": {
+      "revenue": "Przychód (potwierdzony)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Płacący klienci",
+      "outstandingInvoices": "Zaległe faktury",
+      "receivedPayments": "Otrzymane płatności",
+      "secondaryHeading": "Liczby klientów (wtórne)",
+      "unknownNote": "MRR, ARR, przychody i płacący klienci pozostają Niedostępne, dopóki Core nie potwierdzi jednego zakresu waluty. Płatności jednorazowe nigdy nie są MRR. Otwórz Sprzedaż dla zweryfikowanych płatnych zdarzeń."
     }
   },
   "unifiedBillingAdmin": {
@@ -2317,7 +2328,21 @@
     "trialEnds": "Koniec okresu próbnego",
     "nextBillingDate": "Następna data płatności",
     "provider": "Dostawca",
-    "paymentStatus": "Status płatności"
+    "paymentStatus": "Status płatności",
+    "filters": {
+      "all": "Wszystkie",
+      "commercial": "Komercyjne",
+      "internal": "Wewnętrzne niebillable",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Wewnętrzna niebillable",
+      "lifetime": "Lifetime (jednorazowa)",
+      "commercial": "Komercyjna"
+    },
+    "honestyNote": "Lista pokazuje umowy klientów z Core. Opłacone zakupy produktów (np. Sales Partner) są w Sprzedaży i mogą istnieć jako uprawnienia produktowe bez osobnego wiersza umowy tutaj. Wewnętrzne licencje niebillable nie są komercyjnym MRR. Lifetime to nieograniczony czas umowy — nie nieograniczona pojemność.",
+    "salesLink": "Otwórz Sprzedaż",
+    "noNextChargeLifetime": "Brak cyklicznej opłaty"
   },
   "paymentProviders": {
     "title": "Dostawcy płatności",
@@ -2533,7 +2558,8 @@
       "nextSettlement": "Następne oczekiwane rozliczenie",
       "nextSettlementNone": "Nie zaplanowano oczekujących rozliczeń.",
       "expectedSettlementTotal": "Łączna oczekiwana kwota rozliczenia",
-      "pendingSettlementTotal": "Łączna kwota oczekującego rozliczenia"
+      "pendingSettlementTotal": "Łączna kwota oczekującego rozliczenia",
+      "criticalProvidersInactive": "Żaden krytyczny dostawca nie jest włączony. Konfiguracja jest nieaktywna — to nie awaria. Historyczne płatne zdarzenia mogą nadal istnieć."
     },
     "indicators": {
       "healthy": "Prawidłowy",
@@ -10012,7 +10038,14 @@
     "detail": "Szczegóły",
     "totalMatching": "Dopasowania",
     "lastRefreshed": "Ostatnio odświeżono",
-    "unavailable": "Niedostępne"
+    "unavailable": "Niedostępne",
+    "statusPaid": "Opłacone",
+    "providerStripe": "Stripe",
+    "openInvoice": "Otwórz fakturę / potwierdzenie",
+    "technicalRef": "Referencja techniczna",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Faktury SaaS Stripe",
@@ -10028,7 +10061,9 @@
     "issued": "Wystawiono",
     "openDocument": "Otwórz potwierdzenie",
     "downloadPdf": "Pobierz PDF",
-    "unavailable": "Niedostępne"
+    "unavailable": "Niedostępne",
+    "statusPaid": "Opłacone",
+    "documentPending": "Dokument nie został jeszcze pobrany ze Stripe"
   },
   "commercialEntitlementProvision": {
     "title": "Przygotowanie uprawnień komercyjnych",

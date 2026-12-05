@@ -50,6 +50,7 @@ export function buildPaymentOperationsLabels(t: Translator): PaymentOperationsLa
       criticalProviders: t(`${p}.executive.criticalProviders`),
       criticalProvidersOperational: t(`${p}.executive.criticalProvidersOperational`),
       criticalProvidersDegraded: t(`${p}.executive.criticalProvidersDegraded`),
+      criticalProvidersInactive: t(`${p}.executive.criticalProvidersInactive`),
       warningsAttention: t(`${p}.executive.warningsAttention`),
       warningsNone: t(`${p}.executive.warningsNone`),
       nextSettlement: t(`${p}.executive.nextSettlement`),

@@ -1,0 +1,129 @@
+{
+  "pe": [
+    {
+      "id": "3400bc48-bc97-4ce3-9740-f32a6ae3eab7",
+      "event_type": "subscription_created",
+      "provider_event_id": "71e683ce-e794-490b-baf4-0d8e9fcc83f9",
+      "customer_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "invoice_id": "in_1UhA4YJYPkrdM68V13P7M7DG",
+      "amount_total": "49900",
+      "currency": "nok",
+      "org_meta": null,
+      "product_key": "sales_partner_commercial",
+      "head": "{\"id\": \"cs_live_agsJd1rRXVBChGVnjMfeWNf2hJxFI2IVdFL4MRkzitRAyyCLUgwc3J0YDz\", \"url\": null, \"mode\": \"subscription\", \"locale\": null, \"object\": \"checkout.session\", \"status\": \"complete\", \"consent\": null, \"created\": 1795966191, \"invoice\": \"in_1UhA4YJYPkrdM68V13P7M7DG\", \"ui_mode\": \"hosted_page\", \"currency\": \"nok\", \"customer\": \"cus_VibHwV33kHddv3\", \"livemode\": true, \"metadata\": {\"amount\": \"499\", \"market\": \"DEFAULT\", \"currency\": \"NOK\", \"plan_key\": \"sales_partner_commercial\", \"customer_id\": \"32d748eb-9a66-4174-a416-18a813610d3e\", \"product_key\": \"sales_partner_commercial\", \"aipify_org_id\": \"32d748eb-9a66-4174-a416-18a813610d3e\", \"csp_product_key\": \"sales_partner_commercial\", \"stripe_price_id\": \"price_1Uh7ejJYPkrdM68VJQBydK4H\", \"billing_interval\": \"monthly\", \"commerce_offer_id\": \"sales_partner_commerc"
+    },
+    {
+      "id": "3e9eeb1b-4423-4380-8993-690d96ee4515",
+      "event_type": "payment_succeeded",
+      "provider_event_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      "customer_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "invoice_id": "in_1UhA4YJYPkrdM68V13P7M7DG",
+      "amount_total": "49900",
+      "currency": "nok",
+      "org_meta": null,
+      "product_key": "sales_partner_commercial",
+      "head": "{\"id\": \"cs_live_agsJd1rRXVBChGVnjMfeWNf2hJxFI2IVdFL4MRkzitRAyyCLUgwc3J0YDz\", \"url\": null, \"mode\": \"subscription\", \"locale\": null, \"object\": \"checkout.session\", \"status\": \"complete\", \"consent\": null, \"created\": 1795966191, \"invoice\": \"in_1UhA4YJYPkrdM68V13P7M7DG\", \"ui_mode\": \"hosted_page\", \"currency\": \"nok\", \"customer\": \"cus_VibHwV33kHddv3\", \"livemode\": true, \"metadata\": {\"amount\": \"499\", \"market\": \"DEFAULT\", \"currency\": \"NOK\", \"plan_key\": \"sales_partner_commercial\", \"customer_id\": \"32d748eb-9a66-4174-a416-18a813610d3e\", \"product_key\": \"sales_partner_commercial\", \"aipify_org_id\": \"32d748eb-9a66-4174-a416-18a813610d3e\", \"csp_product_key\": \"sales_partner_commercial\", \"stripe_price_id\": \"price_1Uh7ejJYPkrdM68VJQBydK4H\", \"billing_interval\": \"monthly\", \"commerce_offer_id\": \"sales_partner_commerc"
+    }
+  ],
+  "org": [
+    {
+      "id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "name": "Unonight",
+      "slug": "unonight",
+      "customer_number": "AIP-000001",
+      "company_name": "Unonight"
+    }
+  ],
+  "custCols": [
+    {
+      "column_name": "id"
+    },
+    {
+      "column_name": "customer_number"
+    },
+    {
+      "column_name": "company_id"
+    },
+    {
+      "column_name": "customer_type"
+    },
+    {
+      "column_name": "company_name"
+    },
+    {
+      "column_name": "organization_number"
+    },
+    {
+      "column_name": "full_name"
+    },
+    {
+      "column_name": "email"
+    },
+    {
+      "column_name": "phone"
+    },
+    {
+      "column_name": "country"
+    },
+    {
+      "column_name": "language"
+    },
+    {
+      "column_name": "status"
+    },
+    {
+      "column_name": "created_at"
+    },
+    {
+      "column_name": "updated_at"
+    },
+    {
+      "column_name": "environment_type"
+    },
+    {
+      "column_name": "slug"
+    },
+    {
+      "column_name": "timezone"
+    }
+  ],
+  "inv": [
+    {
+      "id": "5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf",
+      "invoice_number": "AIP-INV-000001",
+      "amount": "299.00",
+      "currency": "EUR",
+      "status": "paid"
+    }
+  ],
+  "settings": [
+    {
+      "provider_key": "dnb",
+      "mode": "test",
+      "enabled": false,
+      "last_health_check_at": null,
+      "webhook_status": "not_configured"
+    },
+    {
+      "provider_key": "klarna",
+      "mode": "test",
+      "enabled": false,
+      "last_health_check_at": null,
+      "webhook_status": "not_configured"
+    },
+    {
+      "provider_key": "stripe",
+      "mode": "test",
+      "enabled": false,
+      "last_health_check_at": "2026-07-16 19:28:23.852809+00",
+      "webhook_status": "not_configured"
+    },
+    {
+      "provider_key": "vipps",
+      "mode": "test",
+      "enabled": false,
+      "last_health_check_at": null,
+      "webhook_status": "not_configured"
+    }
+  ]
+}

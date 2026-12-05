@@ -2101,6 +2101,16 @@
       "accountingBody": "Konfigurasjonsstatus for regnskapstilkoblinger. Ikke live bokføring.",
       "taxDisplayTitle": "Skatteregler (visning)",
       "taxDisplayBody": "Kun katalogvisning. Satser og beregningslogikk endres ikke her."
+    },
+    "primaryKpis": {
+      "revenue": "Omsetning (bekreftet)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Betalende kunder",
+      "outstandingInvoices": "Utestående fakturaer",
+      "receivedPayments": "Mottatte betalinger",
+      "secondaryHeading": "Kundetall (sekundært)",
+      "unknownNote": "MRR, ARR, omsetning og betalende kunder forblir Ikke tilgjengelig til Core bekrefter ett valutascope. Engangsbetalinger telles aldri som MRR. Åpne Salg for verifiserte betalte hendelser."
     }
   },
   "subscriptions": {
@@ -2122,7 +2132,21 @@
     "trialEnds": "Prøveperioden slutter",
     "nextBillingDate": "Neste trekkdato",
     "provider": "Leverandør",
-    "paymentStatus": "Betalingsstatus"
+    "paymentStatus": "Betalingsstatus",
+    "filters": {
+      "all": "Alle",
+      "commercial": "Kommersielle",
+      "internal": "Interne ikke-fakturerbare",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Intern ikke-fakturerbar",
+      "lifetime": "Lifetime (engangs)",
+      "commercial": "Kommersiell"
+    },
+    "honestyNote": "Listen viser kundeavtaler fra Core. Betalte produktkjøp (for eksempel Sales Partner) ligger under Salg og kan finnes som produktrettigheter uten egen avtale-rad her. Interne ikke-fakturerbare lisenser er ikke kommersiell MRR. Lifetime er ubegrenset avtalevarighet — ikke ubegrenset kapasitet.",
+    "salesLink": "Åpne Salg",
+    "noNextChargeLifetime": "Ingen gjentakende trekk"
   },
   "paymentProviders": {
     "title": "Betalingsleverandører",
@@ -4437,7 +4461,8 @@
       "nextSettlement": "Next expected settlement",
       "nextSettlementNone": "No pending settlements scheduled.",
       "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total"
+      "pendingSettlementTotal": "Pending settlement total",
+      "criticalProvidersInactive": "Ingen kritiske leverandører er aktivert. Konfigurasjon er inaktiv — ikke et driftsavbrudd. Historiske betalte hendelser kan fortsatt finnes."
     },
     "indicators": {
       "healthy": "Healthy",
@@ -9546,7 +9571,8 @@
       "reverseChargeCount": "Omvendt avgiftsplikt",
       "invalidValidations": "Ugyldige valideringer",
       "serviceFailures": "Tjenestefeil"
-    }
+    },
+    "availabilityNote": "MVA-KPI-er og øktlister forblir Ikke tilgjengelig når Core mangler verifiserte avgiftsøkter for gjeldende scope. Faktura-MVA vises bare når lagret historikk finnes — satser diktes aldri her."
   },
   "trafficStatus": {
     "region": "Plattformaktivitet",
@@ -9773,7 +9799,14 @@
     "detail": "Detalj",
     "totalMatching": "Treff",
     "lastRefreshed": "Sist oppdatert",
-    "unavailable": "Ikke tilgjengelig"
+    "unavailable": "Ikke tilgjengelig",
+    "statusPaid": "Betalt",
+    "providerStripe": "Stripe",
+    "openInvoice": "Åpne faktura / kvittering",
+    "technicalRef": "Teknisk referanse",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturaer",
@@ -9789,7 +9822,9 @@
     "issued": "Utstedt",
     "openDocument": "Åpne kvittering",
     "downloadPdf": "Last ned PDF",
-    "unavailable": "Ikke tilgjengelig"
+    "unavailable": "Ikke tilgjengelig",
+    "statusPaid": "Betalt",
+    "documentPending": "Dokument er ikke hentet fra Stripe ennå"
   },
   "commercialEntitlementProvision": {
     "title": "Tildel produktlisens",

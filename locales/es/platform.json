@@ -1222,6 +1222,16 @@
       "accountingBody": "Estado de configuración de conexiones contables. Sin asientos en vivo.",
       "taxDisplayTitle": "Reglas fiscales (visualización)",
       "taxDisplayBody": "Solo catálogo. No se cambian tasas ni lógica de cálculo aquí."
+    },
+    "primaryKpis": {
+      "revenue": "Ingresos (confirmados)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Clientes de pago",
+      "outstandingInvoices": "Facturas pendientes",
+      "receivedPayments": "Pagos recibidos",
+      "secondaryHeading": "Conteos de clientes (secundario)",
+      "unknownNote": "MRR, ARR, ingresos y clientes de pago permanecen No disponible hasta que Core confirme un alcance de moneda. Los pagos únicos nunca son MRR. Abra Ventas para eventos pagados verificados."
     }
   },
   "unifiedBillingAdmin": {
@@ -2673,7 +2683,8 @@
       "reverseChargeCount": "Inversión del sujeto pasivo",
       "invalidValidations": "Validaciones no válidas",
       "serviceFailures": "Fallos del servicio"
-    }
+    },
+    "availabilityNote": "Los KPI de IVA y las listas de sesiones permanecen No disponible cuando Core no tiene sesiones fiscales verificadas para el alcance actual. Los campos de IVA de factura aparecen solo con historial almacenado — nunca se inventan tasas aquí."
   },
   "billing": {
     "title": "Pagos",
@@ -2725,7 +2736,21 @@
     "daysRemaining": "Días restantes",
     "nextBillingDate": "Próxima fecha de cobro",
     "provider": "Proveedor",
-    "paymentStatus": "Estado del pago"
+    "paymentStatus": "Estado del pago",
+    "filters": {
+      "all": "Todas",
+      "commercial": "Comerciales",
+      "internal": "Internas no facturables",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Interna no facturable",
+      "lifetime": "Lifetime (única)",
+      "commercial": "Comercial"
+    },
+    "honestyNote": "La lista muestra acuerdos de cliente desde Core. Las compras de producto pagadas (por ejemplo Sales Partner) aparecen en Ventas y pueden existir como derechos de producto sin una fila de acuerdo aquí. Las licencias internas no facturables no son MRR comercial. Lifetime es duración ilimitada del acuerdo — no capacidad ilimitada.",
+    "salesLink": "Abrir Ventas",
+    "noNextChargeLifetime": "Sin cargo recurrente"
   },
   "paymentProviders": {
     "statuses": {
@@ -3291,7 +3316,14 @@
     "detail": "Detalle",
     "totalMatching": "Coincidencias",
     "lastRefreshed": "Última actualización",
-    "unavailable": "No disponible"
+    "unavailable": "No disponible",
+    "statusPaid": "Pagado",
+    "providerStripe": "Stripe",
+    "openInvoice": "Abrir factura / recibo",
+    "technicalRef": "Referencia técnica",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Facturas SaaS de Stripe",
@@ -3307,7 +3339,9 @@
     "issued": "Emitida",
     "openDocument": "Abrir recibo",
     "downloadPdf": "Descargar PDF",
-    "unavailable": "No disponible"
+    "unavailable": "No disponible",
+    "statusPaid": "Pagado",
+    "documentPending": "Documento aún no recuperado de Stripe"
   },
   "commercialEntitlementProvision": {
     "title": "Aprovisionamiento de derechos comerciales",
@@ -3613,6 +3647,22 @@
       "installations": "Instalaciones",
       "domains": "Dominios",
       "history": "Historial"
+    }
+  },
+  "paymentOperations": {
+    "executive": {
+      "healthScore": "Puntuación de salud de la infraestructura de pagos",
+      "healthHealthy": "Saludable",
+      "criticalProviders": "Estado de proveedores críticos",
+      "criticalProvidersOperational": "Todos los proveedores críticos operativos.",
+      "criticalProvidersDegraded": "Uno o más proveedores críticos requieren atención.",
+      "criticalProvidersInactive": "Ningún proveedor crítico está habilitado. La configuración está inactiva — no es una interrupción. Pueden existir eventos de pago históricos.",
+      "warningsAttention": "{count} aviso requiere revisión.",
+      "warningsNone": "Ningún aviso requiere atención.",
+      "nextSettlement": "Próximo asentamiento esperado",
+      "nextSettlementNone": "No hay asentamientos pendientes programados.",
+      "expectedSettlementTotal": "Total de asentamiento esperado",
+      "pendingSettlementTotal": "Total de asentamiento pendiente"
     }
   }
 }

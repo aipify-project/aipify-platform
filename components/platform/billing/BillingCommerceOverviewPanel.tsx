@@ -23,6 +23,16 @@ type BillingCommerceOverviewPanelProps = {
     relatedOperations: string;
     relatedLinks: Record<string, string>;
     overviewStats: Record<string, string>;
+    primaryKpis?: {
+      revenue: string;
+      mrr: string;
+      arr: string;
+      payingCustomers: string;
+      outstandingInvoices: string;
+      receivedPayments: string;
+      secondaryHeading: string;
+      unknownNote: string;
+    };
     sections: {
       finance: string;
       customers: string;
@@ -103,7 +113,26 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
         <p className={PlatformLayoutClasses.pageSubtitle}>{labels.subtitle}</p>
       </header>
 
-      <section aria-label={labels.stats}>
+      <section aria-label={labels.stats} className="space-y-3">
+        {labels.primaryKpis ? (
+          <>
+            <dl className={PlatformLayoutClasses.metricGrid}>
+              <OverviewStat label={labels.primaryKpis.revenue} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.mrr} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.arr} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.payingCustomers} value={unavailable} />
+              <OverviewStat
+                label={labels.primaryKpis.outstandingInvoices}
+                value={countText(stats.open_invoices)}
+              />
+              <OverviewStat label={labels.primaryKpis.receivedPayments} value={unavailable} />
+            </dl>
+            <p className="text-xs text-slate-500">{labels.primaryKpis.unknownNote}</p>
+            <h2 className="pt-2 text-sm font-semibold text-slate-800">
+              {labels.primaryKpis.secondaryHeading}
+            </h2>
+          </>
+        ) : null}
         <dl className={PlatformLayoutClasses.metricGrid}>
           <OverviewStat
             label={labels.overviewStats.activeCustomers}

@@ -1,4 +1,4 @@
-import { buildPlatformSaasInvoiceRows } from "@/lib/platform-portal/saas-invoices-read";
+import { buildPlatformSaasInvoiceRowsFromCore } from "@/lib/platform-portal/saas-invoices-read";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
@@ -10,6 +10,7 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 /**
  * Platform admin read of Stripe SaaS invoices known from Core payment_events.
+ * Core projection only (no Stripe API on list). Document download stays on existing gated route.
  * Complements list_platform_invoices (manual/enterprise). No invented documents.
  */
 export async function GET() {
@@ -47,29 +48,62 @@ export async function GET() {
       );
     }
 
-    const rows = await buildPlatformSaasInvoiceRows({ events: events ?? [] });
+    const rows = buildPlatformSaasInvoiceRowsFromCore({ events: events ?? [] });
+
+    const orgIds = Array.from(
+      new Set(rows.map((row) => row.organizationId).filter(Boolean) as string[]),
+    );
+    const customerById = new Map<
+      string,
+      { companyName: string | null; customerNumber: string | null }
+    >();
+    if (orgIds.length > 0) {
+      const { data: customers } = await admin
+        .from("customers")
+        .select("id, company_name, customer_number")
+        .in("id", orgIds);
+      for (const customer of customers ?? []) {
+        if (typeof customer.id !== "string") continue;
+        customerById.set(customer.id, {
+          companyName:
+            typeof customer.company_name === "string" ? customer.company_name : null,
+          customerNumber:
+            typeof customer.customer_number === "string" ? customer.customer_number : null,
+        });
+      }
+    }
+
     return NextResponse.json(
       {
-        source: "stripe_hosted_from_payment_events",
-        rows: rows.map((row) => ({
-          id: row.id,
-          number: row.number,
-          status: row.status,
-          currency: row.currency,
-          amountMajor: row.amountMajor,
-          issuedAt: row.issuedAt,
-          paidAt: row.paidAt,
-          organizationId: row.organizationId,
-          providerEventId: row.providerEventId,
-          provider: row.provider,
-          documentUrl:
-            row.documentKind != null
-              ? `/api/platform/billing/saas-invoices/${encodeURIComponent(row.id)}/document?kind=${
-                  row.documentKind
-                }`
-              : null,
-          documentKind: row.documentKind,
-        })),
+        source: "core_payment_events",
+        rows: rows.map((row) => {
+          const customer = row.organizationId
+            ? customerById.get(row.organizationId)
+            : undefined;
+          return {
+            id: row.id,
+            number: row.number,
+            status: row.status,
+            currency: row.currency,
+            amountMajor: row.amountMajor,
+            issuedAt: row.issuedAt,
+            paidAt: row.paidAt,
+            organizationId: row.organizationId,
+            customerName: customer?.companyName ?? null,
+            customerNumber: customer?.customerNumber ?? null,
+            providerEventId: row.providerEventId,
+            provider: row.provider,
+            documentUrl:
+              row.documentKind != null
+                ? `/api/platform/billing/saas-invoices/${encodeURIComponent(row.id)}/document?kind=${
+                    row.documentKind
+                  }`
+                : null,
+            documentKind: row.documentKind,
+            documentSource: row.documentSource,
+            documentUnavailableReason: row.documentUnavailableReason,
+          };
+        }),
         refreshedAt: new Date().toISOString(),
       },
       { headers: NO_STORE },

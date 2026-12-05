@@ -111,6 +111,7 @@ export type PaymentOperationsLabels = {
     criticalProviders: string;
     criticalProvidersOperational: string;
     criticalProvidersDegraded: string;
+    criticalProvidersInactive: string;
     warningsAttention: string;
     warningsNone: string;
     nextSettlement: string;
