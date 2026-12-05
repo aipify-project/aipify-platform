@@ -626,7 +626,9 @@
       "active": "Активний",
       "paused": "Призупинено",
       "cancelled": "Скасовано",
-      "overdue": "Прострочено"
+      "overdue": "Прострочено",
+      "suspended": "Призупинено",
+      "archived": "Архівовано"
     },
     "subscription": {
       "trialing": "Пробний період",
@@ -1889,7 +1891,7 @@
       "columnAgreement": "Клієнтська угода",
       "columnDomain": "Домен",
       "columnInstallation": "Встановлення",
-      "columnServices": "Активовані сервіси",
+      "columnServices": "Технічні модулі",
       "columnLicenseKey": "Ключ ліцензії",
       "columnFollowUp": "Подальші дії",
       "verified": "Підтверджено",
@@ -1914,7 +1916,7 @@
       "unonightUnlimitedAgreement": "Безстрокова угода",
       "lifetimeAgreement": "Безстрокова угода для {name}",
       "websiteKompis": "Website Buddy",
-      "servicesCount": "{count} активовано",
+      "servicesCount": "{count} увімкнених модулів",
       "licenseStatuses": {
         "active": "Активна",
         "pending": "Очікує",
@@ -1963,7 +1965,10 @@
         "ready_for_activation": "Готово до активації",
         "not_ready": "Не готово",
         "suspended": "Призупинений"
-      }
+      },
+      "servicesTechnicalNote": "Рахує увімкнені модулі tenant — не комерційні продукти.",
+      "historyUnavailableTitle": "Історія ліцензій ще недоступна",
+      "historyUnavailableBody": "Історія аудиту з’явиться тут, коли буде підключено авторизоване джерело Trust. Події для цього перегляду не створювалися."
     },
     "customerIdentity": {
       "title": "Контактна ідентичність клієнта",
@@ -9658,7 +9663,9 @@
     "tabs": {
       "overview": "Огляд",
       "organizations": "Організації",
-      "customerSuccess": "Успіх клієнта"
+      "customerSuccess": "Успіх клієнта",
+      "suspended": "Призупинені",
+      "archive": "Архів"
     },
     "overview": {
       "title": "Огляд клієнтів",
@@ -9692,7 +9699,11 @@
       "statusCritical": "Критично",
       "statusInfo": "Інформація",
       "statusUnknown": "Невідомо"
-    }
+    },
+    "title": "Центр клієнтів",
+    "subtitle": "Керуйте та супроводжуйте клієнтів Aipify.",
+    "createCustomer": "Створити клієнта",
+    "openLicenses": "Відкрити Центр ліцензій"
   },
   "sellersHub": {
     "tabsAria": "Розділи продавців",
@@ -10191,5 +10202,19 @@
     "fixture_or_seed": "Fixture або системний seed",
     "unknown": "Джерело не перевірено",
     "recordedAt": "Останній запис"
+  },
+  "licensesHub": {
+    "title": "Центр ліцензій",
+    "subtitle": "Переглядайте ліцензії клієнтів, права на продукти, інсталяції та домени.",
+    "tabsAria": "Вкладки Центру ліцензій",
+    "openCustomers": "Відкрити Центр клієнтів",
+    "tabs": {
+      "overview": "Огляд",
+      "register": "Реєстр ліцензій",
+      "entitlements": "Права на продукти",
+      "installations": "Інсталяції",
+      "domains": "Домени",
+      "history": "Історія"
+    }
   }
 }

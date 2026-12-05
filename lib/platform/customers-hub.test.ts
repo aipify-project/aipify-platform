@@ -20,14 +20,16 @@ function read(path: string): string {
   return readFileSync(join(ROOT, path), "utf8");
 }
 
-test("customers hub tabs are Overview | Organizations | Customer success", () => {
+test("customers hub tabs are Overview | Organizations | Customer success | Suspended | Archive", () => {
   assert.deepEqual(
     CUSTOMERS_HUB_TABS.map((tab) => tab.id),
-    ["overview", "organizations", "customerSuccess"],
+    ["overview", "organizations", "customerSuccess", "suspended", "archive"],
   );
   assert.equal(CUSTOMERS_HUB_TABS[0]?.href, "/platform/customers/overview");
   assert.equal(CUSTOMERS_HUB_TABS[1]?.href, "/platform/customers");
   assert.equal(CUSTOMERS_HUB_TABS[2]?.href, "/platform/customer-success");
+  assert.equal(CUSTOMERS_HUB_TABS[3]?.href, "/platform/customers/suspended");
+  assert.equal(CUSTOMERS_HUB_TABS[4]?.href, "/platform/customers/archive");
   assert.equal(CUSTOMERS_SUPPORT_HREF, "/platform/support");
   assert.equal(CUSTOMERS_REGISTER_PAGE_SIZE, 25);
 });
@@ -46,9 +48,13 @@ test("hub tab and sidebar active ids resolve for Kunder paths", () => {
   assert.equal(getCustomersHubActiveTabId("/platform/customers/overview"), "overview");
   assert.equal(getCustomersHubActiveTabId("/platform/customers"), "organizations");
   assert.equal(getCustomersHubActiveTabId("/platform/customer-success"), "customerSuccess");
+  assert.equal(getCustomersHubActiveTabId("/platform/customers/suspended"), "suspended");
+  assert.equal(getCustomersHubActiveTabId("/platform/customers/archive"), "archive");
   assert.equal(shouldShowCustomersHubTabs("/platform/customers/overview"), true);
   assert.equal(shouldShowCustomersHubTabs("/platform/customers"), true);
   assert.equal(shouldShowCustomersHubTabs("/platform/customer-success"), true);
+  assert.equal(shouldShowCustomersHubTabs("/platform/customers/suspended"), true);
+  assert.equal(shouldShowCustomersHubTabs("/platform/customers/archive"), true);
   assert.equal(shouldShowCustomersHubTabs("/platform/customers/new"), false);
   assert.equal(shouldShowCustomersHubTabs("/platform/customer-success/risks"), false);
   assert.equal(getPlatformActiveNavId("/platform/customers/overview"), "organizations");
@@ -72,6 +78,8 @@ test("Kunder hub pages and APIs enforce auth and fail-closed copy", () => {
   const overviewPage = read("app/platform/customers/overview/page.tsx");
   const customersPage = read("app/platform/customers/page.tsx");
   const successPage = read("app/platform/customer-success/page.tsx");
+  const suspendedPage = read("app/platform/customers/suspended/page.tsx");
+  const archivePage = read("app/platform/customers/archive/page.tsx");
   const customersApi = read("app/api/platform-portal/customers/route.ts");
   const dashboardApi = read("app/api/platform-portal/dashboard/route.ts");
   const successPanel = read(
@@ -85,6 +93,8 @@ test("Kunder hub pages and APIs enforce auth and fail-closed copy", () => {
   assert.match(overviewPage, /PlatformCustomersOverviewPanel/);
   assert.match(customersPage, /PlatformCustomersHubShell/);
   assert.match(successPage, /PlatformCustomersHubShell/);
+  assert.match(suspendedPage, /lifecycleScope=\"suspended\"/);
+  assert.match(archivePage, /lifecycleScope=\"archived\"/);
 
   assert.match(customersApi, /getUser\(\)/);
   assert.match(customersApi, /getPlatformProfile/);
@@ -106,12 +116,16 @@ test("customersHub i18n keys exist for core locales", () => {
       customersHub?: {
         tabs?: Record<string, string>;
         overview?: Record<string, string>;
+        title?: string;
       };
       customers?: Record<string, string>;
     };
+    assert.ok(dict.customersHub?.title, `${locale} missing hub title`);
     assert.ok(dict.customersHub?.tabs?.overview, `${locale} missing overview tab`);
     assert.ok(dict.customersHub?.tabs?.organizations, `${locale} missing organizations tab`);
     assert.ok(dict.customersHub?.tabs?.customerSuccess, `${locale} missing success tab`);
+    assert.ok(dict.customersHub?.tabs?.suspended, `${locale} missing suspended tab`);
+    assert.ok(dict.customersHub?.tabs?.archive, `${locale} missing archive tab`);
     assert.ok(dict.customersHub?.overview?.unavailable, `${locale} missing unavailable`);
     assert.ok(dict.customersHub?.overview?.kpiCustomerOrgsHelp, `${locale} missing KPI help`);
     assert.ok(dict.customers?.paginationShowing, `${locale} missing pagination`);

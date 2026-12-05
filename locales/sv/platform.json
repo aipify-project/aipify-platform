@@ -626,7 +626,9 @@
       "active": "Aktiv",
       "paused": "Pausad",
       "cancelled": "Avslutad",
-      "overdue": "Förfallen"
+      "overdue": "Förfallen",
+      "suspended": "Spärrad",
+      "archived": "Arkiverad"
     },
     "subscription": {
       "trialing": "Provperiod",
@@ -1889,7 +1891,7 @@
       "columnAgreement": "Kundavtal",
       "columnDomain": "Domän",
       "columnInstallation": "Installation",
-      "columnServices": "Aktiverade tjänster",
+      "columnServices": "Tekniska moduler",
       "columnLicenseKey": "Licensnyckel",
       "columnFollowUp": "Uppföljning",
       "verified": "Verifierad",
@@ -1914,7 +1916,7 @@
       "unonightUnlimitedAgreement": "Obegränsat avtal",
       "lifetimeAgreement": "Obegränsat avtal för {name}",
       "websiteKompis": "Website Kompis",
-      "servicesCount": "{count} aktiverade",
+      "servicesCount": "{count} aktiverade moduler",
       "licenseStatuses": {
         "active": "Aktiv",
         "pending": "Väntar",
@@ -1963,7 +1965,10 @@
         "ready_for_activation": "Redo för aktivering",
         "not_ready": "Inte redo",
         "suspended": "Suspenderad"
-      }
+      },
+      "servicesTechnicalNote": "Räknar aktiverade tenant-moduler — inte kommersiella produkter.",
+      "historyUnavailableTitle": "Licenshistorik är inte tillgänglig ännu",
+      "historyUnavailableBody": "Revisionshistorik visas här när den auktoriserade Trust-källan är ansluten. Inga händelser har hittats på för den här vyn."
     },
     "customerIdentity": {
       "title": "Kundens kontaktidentitet",
@@ -9658,7 +9663,9 @@
     "tabs": {
       "overview": "Översikt",
       "organizations": "Organisationer",
-      "customerSuccess": "Kundframgång"
+      "customerSuccess": "Kundframgång",
+      "suspended": "Spärrade",
+      "archive": "Arkiv"
     },
     "overview": {
       "title": "Kundöversikt",
@@ -9692,7 +9699,11 @@
       "statusCritical": "Kritisk",
       "statusInfo": "Information",
       "statusUnknown": "Okänd"
-    }
+    },
+    "title": "Kundcenter",
+    "subtitle": "Hantera och följ upp Aipifys kunder.",
+    "createCustomer": "Skapa kund",
+    "openLicenses": "Öppna Licenscenter"
   },
   "sellersHub": {
     "tabsAria": "Säljaravsnitt",
@@ -10191,5 +10202,19 @@
     "fixture_or_seed": "Fixture eller system-seed",
     "unknown": "Källa overifierad",
     "recordedAt": "Senast registrerad"
+  },
+  "licensesHub": {
+    "title": "Licenscenter",
+    "subtitle": "Granska kundlicenser, produktbehörigheter, installationer och domäner.",
+    "tabsAria": "Licenscenterflikar",
+    "openCustomers": "Öppna Kundcenter",
+    "tabs": {
+      "overview": "Översikt",
+      "register": "Licensregister",
+      "entitlements": "Produktbehörigheter",
+      "installations": "Installationer",
+      "domains": "Domäner",
+      "history": "Historik"
+    }
   }
 }

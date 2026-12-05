@@ -160,6 +160,10 @@ export type PlatformLicensesLabels = {
   lifetimeAgreement: string;
   websiteKompis: string;
   servicesCount: string;
+  /** Clarifies that active_count is tenant_modules rows, not commercial products. */
+  servicesTechnicalNote: string;
+  historyUnavailableTitle: string;
+  historyUnavailableBody: string;
 };
 
 const STATUS_SET = new Set<string>(PLATFORM_LICENSE_STATUSES);

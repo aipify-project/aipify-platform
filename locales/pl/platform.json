@@ -626,7 +626,9 @@
       "active": "Aktywny",
       "paused": "Wstrzymany",
       "cancelled": "Anulowany",
-      "overdue": "Zaległy"
+      "overdue": "Zaległy",
+      "suspended": "Zawieszony",
+      "archived": "Zarchiwizowany"
     },
     "subscription": {
       "trialing": "Okres próbny",
@@ -1889,7 +1891,7 @@
       "columnAgreement": "Umowa klienta",
       "columnDomain": "Domena",
       "columnInstallation": "Instalacja",
-      "columnServices": "Aktywowane usługi",
+      "columnServices": "Moduły techniczne",
       "columnLicenseKey": "Klucz licencji",
       "columnFollowUp": "Dalsze działania",
       "verified": "Zweryfikowana",
@@ -1914,7 +1916,7 @@
       "unonightUnlimitedAgreement": "Umowa bezterminowa",
       "lifetimeAgreement": "Umowa bezterminowa dla {name}",
       "websiteKompis": "Website Buddy",
-      "servicesCount": "{count} aktywowanych",
+      "servicesCount": "{count} włączonych modułów",
       "licenseStatuses": {
         "active": "Aktywna",
         "pending": "Oczekująca",
@@ -1963,7 +1965,10 @@
         "ready_for_activation": "Gotowa do aktywacji",
         "not_ready": "Niegotowa",
         "suspended": "Zawieszona"
-      }
+      },
+      "servicesTechnicalNote": "Liczy włączone moduły tenanta — nie produkty komercyjne.",
+      "historyUnavailableTitle": "Historia licencji nie jest jeszcze dostępna",
+      "historyUnavailableBody": "Historia audytu pojawi się tutaj, gdy autoryzowane źródło Trust będzie podłączone. Nie utworzono żadnych zdarzeń dla tego widoku."
     },
     "customerIdentity": {
       "title": "Tożsamość kontaktowa klienta",
@@ -9658,7 +9663,9 @@
     "tabs": {
       "overview": "Przegląd",
       "organizations": "Organizacje",
-      "customerSuccess": "Sukces klienta"
+      "customerSuccess": "Sukces klienta",
+      "suspended": "Zawieszeni",
+      "archive": "Archiwum"
     },
     "overview": {
       "title": "Przegląd klientów",
@@ -9692,7 +9699,11 @@
       "statusCritical": "Krytyczne",
       "statusInfo": "Informacja",
       "statusUnknown": "Nieznane"
-    }
+    },
+    "title": "Centrum klientów",
+    "subtitle": "Zarządzaj i monitoruj klientów Aipify.",
+    "createCustomer": "Utwórz klienta",
+    "openLicenses": "Otwórz Centrum licencji"
   },
   "sellersHub": {
     "tabsAria": "Sekcje sprzedawców",
@@ -10191,5 +10202,19 @@
     "fixture_or_seed": "Fixture lub seed systemu",
     "unknown": "Źródło niezweryfikowane",
     "recordedAt": "Ostatni zapis"
+  },
+  "licensesHub": {
+    "title": "Centrum licencji",
+    "subtitle": "Przeglądaj licencje klientów, uprawnienia produktów, instalacje i domeny.",
+    "tabsAria": "Karty Centrum licencji",
+    "openCustomers": "Otwórz Centrum klientów",
+    "tabs": {
+      "overview": "Przegląd",
+      "register": "Rejestr licencji",
+      "entitlements": "Uprawnienia produktów",
+      "installations": "Instalacje",
+      "domains": "Domeny",
+      "history": "Historia"
+    }
   }
 }

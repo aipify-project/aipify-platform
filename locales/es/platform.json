@@ -648,7 +648,14 @@
     "title": "Organizaciones",
     "subtitle": "Organizaciones de clientes, perfiles y vínculos de inquilinos — solo Platform Admin.",
     "empty": "Aún no hay organizaciones.",
-    "search": "Buscar organizaciones…"
+    "search": "Buscar organizaciones…",
+    "licensesOverview": {
+      "columnServices": "Módulos técnicos",
+      "servicesCount": "{count} módulos habilitados",
+      "servicesTechnicalNote": "Cuenta módulos de tenant habilitados — no productos comerciales.",
+      "historyUnavailableTitle": "El historial de licencias aún no está disponible",
+      "historyUnavailableBody": "El historial de auditoría aparecerá aquí cuando la fuente Trust autorizada esté conectada. No se inventaron eventos para esta vista."
+    }
   },
   "nav": {
     "kompisAi": "Buddy",
@@ -2501,7 +2508,9 @@
     "tabs": {
       "overview": "Resumen",
       "organizations": "Organizaciones",
-      "customerSuccess": "Éxito del cliente"
+      "customerSuccess": "Éxito del cliente",
+      "suspended": "Suspendidos",
+      "archive": "Archivo"
     },
     "overview": {
       "title": "Resumen de clientes",
@@ -2535,7 +2544,11 @@
       "statusCritical": "Crítico",
       "statusInfo": "Información",
       "statusUnknown": "Desconocido"
-    }
+    },
+    "title": "Centro de clientes",
+    "subtitle": "Administre y haga seguimiento de los clientes de Aipify.",
+    "createCustomer": "Crear cliente",
+    "openLicenses": "Abrir Centro de licencias"
   },
   "sellersHub": {
     "tabsAria": "Secciones de vendedores",
@@ -2634,6 +2647,10 @@
       "active": "Activo",
       "failed": "Fallido",
       "cancelled": "Cancelado"
+    },
+    "customer": {
+      "suspended": "Suspendido",
+      "archived": "Archivado"
     }
   },
   "taxVerification": {
@@ -3582,6 +3599,20 @@
       "status": "Estado",
       "titleColumn": "Título",
       "issues": "Problemas"
+    }
+  },
+  "licensesHub": {
+    "title": "Centro de licencias",
+    "subtitle": "Revise licencias de clientes, derechos de producto, instalaciones y dominios.",
+    "tabsAria": "Pestañas del Centro de licencias",
+    "openCustomers": "Abrir Centro de clientes",
+    "tabs": {
+      "overview": "Resumen",
+      "register": "Registro de licencias",
+      "entitlements": "Derechos de producto",
+      "installations": "Instalaciones",
+      "domains": "Dominios",
+      "history": "Historial"
     }
   }
 }

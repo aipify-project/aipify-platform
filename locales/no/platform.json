@@ -478,7 +478,9 @@
       "active": "Aktiv",
       "paused": "Pauset",
       "cancelled": "Avsluttet",
-      "overdue": "Forfalt"
+      "overdue": "Forfalt",
+      "suspended": "Suspendert",
+      "archived": "Arkivert"
     },
     "subscription": {
       "trialing": "Prøveperiode",
@@ -1738,7 +1740,7 @@
       "columnAgreement": "Kundeavtale",
       "columnDomain": "Domene",
       "columnInstallation": "Installasjon",
-      "columnServices": "Aktiverte tjenester",
+      "columnServices": "Tekniske moduler",
       "columnLicenseKey": "Lisensnøkkel",
       "columnFollowUp": "Oppfølging",
       "verified": "Verifisert",
@@ -1763,7 +1765,7 @@
       "unonightUnlimitedAgreement": "Ubegrenset avtale",
       "lifetimeAgreement": "Ubegrenset avtale for {name}",
       "websiteKompis": "Website Kompis",
-      "servicesCount": "{count} aktivert",
+      "servicesCount": "{count} aktiverte moduler",
       "licenseStatuses": {
         "active": "Aktiv",
         "pending": "Avventer",
@@ -1812,7 +1814,10 @@
         "ready_for_activation": "Klar for aktivering",
         "not_ready": "Ikke klar",
         "suspended": "Suspendert"
-      }
+      },
+      "servicesTechnicalNote": "Teller aktiverte tenant-moduler — ikke kommersielle produkter.",
+      "historyUnavailableTitle": "Lisenshistorikk er ikke tilgjengelig ennå",
+      "historyUnavailableBody": "Revisjonshistorikk vises her når autorisert Trust-kilde er koblet. Ingen hendelser er funnet opp for denne visningen."
     },
     "customerIdentity": {
       "title": "Kundens kontaktidentitet",
@@ -9391,7 +9396,9 @@
     "tabs": {
       "overview": "Oversikt",
       "organizations": "Organisasjoner",
-      "customerSuccess": "Kundesuksess"
+      "customerSuccess": "Kundesuksess",
+      "suspended": "Suspenderte",
+      "archive": "Arkiv"
     },
     "overview": {
       "title": "Kundeoversikt",
@@ -9425,7 +9432,11 @@
       "statusCritical": "Kritisk",
       "statusInfo": "Informasjon",
       "statusUnknown": "Ukjent"
-    }
+    },
+    "title": "Kundesenter",
+    "subtitle": "Administrer og følg opp Aipifys kunder.",
+    "createCustomer": "Opprett kunde",
+    "openLicenses": "Åpne Lisenssenter"
   },
   "sellersHub": {
     "tabsAria": "Selgerseksjoner",
@@ -9952,5 +9963,19 @@
     "fixture_or_seed": "Fixture eller system-seed",
     "unknown": "Kilde ikke verifisert",
     "recordedAt": "Sist registrert"
+  },
+  "licensesHub": {
+    "title": "Lisenssenter",
+    "subtitle": "Se kundelisenser, produktrettigheter, installasjoner og domener.",
+    "tabsAria": "Lisenssenter-faner",
+    "openCustomers": "Åpne Kundesenter",
+    "tabs": {
+      "overview": "Oversikt",
+      "register": "Lisensregister",
+      "entitlements": "Produktrettigheter",
+      "installations": "Installasjoner",
+      "domains": "Domener",
+      "history": "Historikk"
+    }
   }
 }
