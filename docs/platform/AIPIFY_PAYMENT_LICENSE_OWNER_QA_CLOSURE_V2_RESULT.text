@@ -3,6 +3,10 @@ Agent 1 | 2026-12-05 (continuation after owner review)
 Repo: aipify-project/aipify-platform
 Branch: fix/payment-license-owner-qa-closure-v2-20261205
 PR: https://github.com/aipify-project/aipify-platform/pull/805
+Commit: 0f0db4fae
+YES_PACK SHA256: 3a12254363775ca7076c324e560390e6da2f14fcf10b2229df362d38f3d61cd6
+RESULT SHA256: 8e74c62e827ab8745b6fed62bca27d84a2e9a3447d3e9d029f7f1e9dab769037
+Release: PR OPEN · MERGEABLE · Vercel checks PENDING after continuation push (merge when green)
 
 YES_A: REJECTED (honoured) — no Lifetime → NULL/unlimited capacity.
 Lifetime = agreement duration, not product package.
