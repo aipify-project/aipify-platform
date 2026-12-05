@@ -63,6 +63,7 @@ export function KompisKnowledgeVideoAdminPanel({
   const [createOpen, setCreateOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [audienceFilter, setAudienceFilter] = useState<string>("all");
   const MediaIcon = AIPIFY_ICONS["comm.media"].component;
 
   const load = useCallback(async () => {
@@ -283,6 +284,12 @@ export function KompisKnowledgeVideoAdminPanel({
   const kpiArchived = libraryItems.filter((video) => video.status === "archived").length;
   const visibleItems = libraryItems.filter((video) => {
     if (statusFilter !== "all" && video.status !== statusFilter) return false;
+    if (
+      audienceFilter !== "all" &&
+      !video.audiences.map(String).includes(audienceFilter)
+    ) {
+      return false;
+    }
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
     return (
@@ -362,6 +369,19 @@ export function KompisKnowledgeVideoAdminPanel({
           ).map((status) => (
             <option key={status} value={status}>
               {labelKompisKnowledgeVideoStatus(status, locale)}
+            </option>
+          ))}
+        </select>
+        <select
+          className="min-h-10 rounded-lg border border-slate-200 px-3 text-sm"
+          value={audienceFilter}
+          onChange={(event) => setAudienceFilter(event.target.value)}
+          aria-label={audiencesGroupLabel}
+        >
+          <option value="all">{audiencesGroupLabel}</option>
+          {Object.entries(audienceLabels).map(([key, label]) => (
+            <option key={key} value={key}>
+              {label}
             </option>
           ))}
         </select>

@@ -4201,7 +4201,11 @@
       "note": "Lägg till anteckning",
       "roadmapLink": "Roadmap-länk",
       "taskTitle": "Uppgiftstitel"
-    }
+    },
+    "errorUnauthorized": "Logga in igen för att läsa Decision Center.",
+    "errorTimeout": "Decision Center tog för lång tid. Försök igen.",
+    "errorFailed": "Decision Center kunde inte laddas just nu.",
+    "retry": "Försök igen"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planerad",
+        "statusActive": "Aktiv",
+        "statusVerified": "Verifierad",
+        "statusUnknown": "Okänd",
+        "authorization": "Auktorisering"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -6770,7 +6779,8 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence-signal finns, men healing-försök är 0 — behandla som inaktuellt tills en verifierad körning uppdaterar Core."
     },
     "settings": {
       "title": "Intelligence Settings",
@@ -9993,5 +10003,12 @@
       "durationUnavailable": "Längd är inte angiven",
       "noDescription": "Ingen beskrivning ännu"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verifierad drift",
+    "historical": "Historik",
+    "fixture_or_seed": "Fixture eller system-seed",
+    "unknown": "Källa overifierad",
+    "recordedAt": "Senast registrerad"
   }
 }

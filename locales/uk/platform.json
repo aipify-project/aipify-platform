@@ -4201,7 +4201,11 @@
       "note": "Додати примітку",
       "roadmapLink": "Посилання на дорожню карту",
       "taskTitle": "Назва завдання"
-    }
+    },
+    "errorUnauthorized": "Увійдіть знову, щоб завантажити Decision Center.",
+    "errorTimeout": "Decision Center відповідає надто довго. Спробуйте ще раз.",
+    "errorFailed": "Не вдалося завантажити Decision Center.",
+    "retry": "Спробувати знову"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Коефіцієнт успішності",
         "failureCount": "Кількість невдач",
         "avgResolution": "Середнє час вирішення",
-        "empty": "Немає налаштованих стратегій лікування."
+        "empty": "Немає налаштованих стратегій лікування.",
+        "statusPlanned": "Заплановано",
+        "statusActive": "Активно",
+        "statusVerified": "Перевірено",
+        "statusUnknown": "Невідомо",
+        "authorization": "Авторизація"
       },
       "recentRuns": {
         "title": "Нещодавні загоєння",
@@ -6770,7 +6779,8 @@
         "medium": "Середній ризик",
         "high": "Високий ризик",
         "critical": "Критичний ризик"
-      }
+      },
+      "stalePresence": "Сигнал presence є, але спроби healing дорівнюють 0 — вважайте застарілим, доки перевірений запуск не оновить Core."
     },
     "settings": {
       "title": "Налаштування інтелекту",
@@ -9993,5 +10003,12 @@
       "durationUnavailable": "Тривалість не вказана",
       "noDescription": "Опису ще немає"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Перевірена експлуатація",
+    "historical": "Історія",
+    "fixture_or_seed": "Fixture або системний seed",
+    "unknown": "Джерело не перевірено",
+    "recordedAt": "Останній запис"
   }
 }

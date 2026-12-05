@@ -4201,7 +4201,11 @@
       "note": "Dodaj notatkę",
       "roadmapLink": "Łącze do planu rozwoju",
       "taskTitle": "Tytuł zadania"
-    }
+    },
+    "errorUnauthorized": "Zaloguj się ponownie, aby wczytać Decision Center.",
+    "errorTimeout": "Decision Center odpowiada zbyt długo. Spróbuj ponownie.",
+    "errorFailed": "Nie udało się wczytać Decision Center.",
+    "retry": "Spróbuj ponownie"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Wskaźnik powodzenia",
         "failureCount": "Liczba niepowodzeń",
         "avgResolution": "Śr. czas rozwiązania",
-        "empty": "Nie skonfigurowano strategii naprawy."
+        "empty": "Nie skonfigurowano strategii naprawy.",
+        "statusPlanned": "Zaplanowane",
+        "statusActive": "Aktywne",
+        "statusVerified": "Zweryfikowane",
+        "statusUnknown": "Nieznane",
+        "authorization": "Autoryzacja"
       },
       "recentRuns": {
         "title": "Ostatnie uruchomienia naprawy",
@@ -6770,7 +6779,8 @@
         "medium": "Średnie ryzyko",
         "high": "Wysokie ryzyko",
         "critical": "Krytyczne ryzyko"
-      }
+      },
+      "stalePresence": "Sygnał presence istnieje, ale liczba prób healing wynosi 0 — traktuj jako nieaktualny, dopóki zweryfikowane uruchomienie nie zaktualizuje Core."
     },
     "settings": {
       "title": "Ustawienia inteligencji",
@@ -9993,5 +10003,12 @@
       "durationUnavailable": "Czas trwania nieustawiony",
       "noDescription": "Brak opisu"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Zweryfikowana eksploatacja",
+    "historical": "Historia",
+    "fixture_or_seed": "Fixture lub seed systemu",
+    "unknown": "Źródło niezweryfikowane",
+    "recordedAt": "Ostatni zapis"
   }
 }

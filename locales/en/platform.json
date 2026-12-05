@@ -4201,7 +4201,11 @@
       "note": "Add note",
       "roadmapLink": "Roadmap link",
       "taskTitle": "Task title"
-    }
+    },
+    "errorUnauthorized": "Sign in again to load Decision Center.",
+    "errorTimeout": "Decision Center took too long to respond. Try again.",
+    "errorFailed": "Decision Center could not be loaded right now.",
+    "retry": "Try again"
   },
   "operations": {
     "nav": {
@@ -6759,7 +6763,12 @@
         "successRate": "Success rate",
         "failureCount": "Failure count",
         "avgResolution": "Avg. resolution time",
-        "empty": "No healing strategies configured."
+        "empty": "No healing strategies configured.",
+        "statusPlanned": "Planned",
+        "statusActive": "Active",
+        "statusVerified": "Verified",
+        "statusUnknown": "Unknown",
+        "authorization": "Authorization"
       },
       "recentRuns": {
         "title": "Recent healing runs",
@@ -6770,7 +6779,8 @@
         "medium": "Medium risk",
         "high": "High risk",
         "critical": "Critical risk"
-      }
+      },
+      "stalePresence": "Presence signal is present but healing attempts are 0 — treat as stale until a verified run updates Core."
     },
     "settings": {
       "title": "Intelligence Settings",
@@ -9999,5 +10009,12 @@
       "durationUnavailable": "Duration not set",
       "noDescription": "No description yet"
     }
+  },
+  "intelligenceProvenance": {
+    "verified_operational": "Verified operational",
+    "historical": "Historical",
+    "fixture_or_seed": "Fixture or system seed",
+    "unknown": "Source unverified",
+    "recordedAt": "Last recorded"
   }
 }
