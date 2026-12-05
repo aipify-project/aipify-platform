@@ -66,7 +66,7 @@ Pack B corrections vs first seal (required):
 
 Do NOT apply obsolete forward SHA256 07305b43b73bc5bc6f44cc01128b6d410fa00acd6290c91ef57e676c2649b2f1
 
-Immutable commit for corrected Pack B + this YES pack: (fill after push of this commit)
+Immutable commit for corrected Pack B + this YES pack: 35d6b01b11e39de836e67827de785652ab85a157
 
 ================================================================================
 PRODUCTION APPLY ORDER (when YES)
@@ -81,3 +81,11 @@ PRODUCTION APPLY ORDER (when YES)
 OUT OF SCOPE
 ================================================================================
 MRR/ARR · Stripe · Staging re-apply · automatic hotfix · synthetic Production fixtures
+
+Direct links:
+https://github.com/aipify-project/aipify-platform/blob/35d6b01b11e39de836e67827de785652ab85a157/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/35d6b01b11e39de836e67827de785652ab85a157/docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/35d6b01b11e39de836e67827de785652ab85a157/docs/platform/AIPIFY_CORE_CUSTOMER_REGISTRATION_FINAL_COMPLETION_STAGING_A_APPLY_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/35d6b01b11e39de836e67827de785652ab85a157/docs/platform/AIPIFY_CORE_CUSTOMER_REGISTRATION_FINAL_COMPLETION_STAGING_B_APPLY_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/35d6b01b11e39de836e67827de785652ab85a157/docs/platform/AIPIFY_CORE_CUSTOMER_REGISTRATION_FINAL_COMPLETION_YES_PACK_PRODUCTION_CONSOLIDATED_V1.text
+Commit: https://github.com/aipify-project/aipify-platform/commit/35d6b01b11e39de836e67827de785652ab85a157
