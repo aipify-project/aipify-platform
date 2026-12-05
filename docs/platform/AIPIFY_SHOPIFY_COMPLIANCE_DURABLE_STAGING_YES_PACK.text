@@ -75,12 +75,12 @@ STAGING VERIFICATION (after Item A YES)
 GITHUB ARTIFACTS
 ────────────────────────────────────────
 SQL content commit: 551fc718129d6faeca2bde00b432acf6085f008c
-Docs stamp commit: 1ba185b55a96404985a1416418127926780fad9a
-Branch tip (this pack): 1ba185b55a96404985a1416418127926780fad9a
-Commit: https://github.com/aipify-project/aipify-platform/commit/1ba185b55a96404985a1416418127926780fad9a
-SQL: https://github.com/aipify-project/aipify-platform/blob/1ba185b55a96404985a1416418127926780fad9a/supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
-Rollback: https://github.com/aipify-project/aipify-platform/blob/1ba185b55a96404985a1416418127926780fad9a/supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
-YES pack: https://github.com/aipify-project/aipify-platform/blob/1ba185b55a96404985a1416418127926780fad9a/docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
-RESULT: https://github.com/aipify-project/aipify-platform/blob/1ba185b55a96404985a1416418127926780fad9a/docs/platform/AIPIFY_SHOPIFY_APP_STORE_COMPLIANCE_FINAL_CONTINUATION_RESULT.text
+Docs stamp commit: 4b440192c9014adafb34a2166f8d8a5973257e37
+Branch tip (this pack): 4b440192c9014adafb34a2166f8d8a5973257e37
+Commit: https://github.com/aipify-project/aipify-platform/commit/4b440192c9014adafb34a2166f8d8a5973257e37
+SQL: https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+Rollback: https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+YES pack: https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+RESULT: https://github.com/aipify-project/aipify-platform/blob/4b440192c9014adafb34a2166f8d8a5973257e37/docs/platform/AIPIFY_SHOPIFY_APP_STORE_COMPLIANCE_FINAL_CONTINUATION_RESULT.text
 
 END OF YES PACK.
