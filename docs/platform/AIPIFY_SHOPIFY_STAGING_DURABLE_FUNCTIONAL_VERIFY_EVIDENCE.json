@@ -1,0 +1,179 @@
+{
+  "ref": "auedugihkduoaikfusqe",
+  "vault_delete": "NO",
+  "production": "NO",
+  "keys": {
+    "k1": "idem-dr-mxb2064p",
+    "k2": "idem-cr-mxb2064p",
+    "k3": "idem-sr-mxb2064p"
+  },
+  "checks": [
+    {
+      "name": "unauthorized_access_denial",
+      "ok": true,
+      "detail": {
+        "rls": true,
+        "anon_enqueue": false,
+        "anon_process": false,
+        "auth_enqueue": false,
+        "auth_process": false,
+        "table_grants": [],
+        "service_enqueue": true,
+        "service_process": true
+      }
+    },
+    {
+      "name": "topic_customers_data_request",
+      "ok": true,
+      "detail": {
+        "p1": {
+          "id": "e6986833-3006-4ea9-9ba0-e9ce67c0a500",
+          "ok": true,
+          "status": "completed",
+          "result_summary": {
+            "note": "No customer email/phone/name stored by design; merchant receives ID inventory only.",
+            "action": "export_ids_only",
+            "order_ids": [
+              "o1"
+            ],
+            "shop_domain": "staging-shop-a.myshopify.com",
+            "customer_external_id": "cust-1"
+          }
+        }
+      }
+    },
+    {
+      "name": "topic_customers_redact",
+      "ok": true,
+      "detail": {
+        "p2": {
+          "id": "0760bdab-a6a7-471c-9ddc-870dfe07b605",
+          "ok": true,
+          "status": "completed_no_data",
+          "result_summary": {
+            "note": "No customer contact PII persisted; attribution IDs retained only if lawful program accounting requires (owner policy).",
+            "action": "redact_customer_ids",
+            "order_ids": [
+              "o2"
+            ],
+            "rows_deleted": 0,
+            "customer_external_id": "cust-2"
+          }
+        }
+      }
+    },
+    {
+      "name": "topic_shop_redact_awaiting_vault",
+      "ok": true,
+      "detail": {
+        "p3": {
+          "id": "a32ffe12-976e-47f0-8597-2fc93e0145af",
+          "ok": true,
+          "status": "awaiting_vault_delete_yes",
+          "result_summary": {
+            "note": "Connection/vault revoke blocked until owner YES production_vault_delete_on_shop_redact=YES",
+            "action": "shop_redact_pending_vault_yes",
+            "shop_domain": "staging-shop-b.myshopify.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "idempotency_enqueue_same_id",
+      "ok": true,
+      "detail": {
+        "e1": {
+          "id": "e6986833-3006-4ea9-9ba0-e9ce67c0a500",
+          "ok": true,
+          "topic": "customers/data_request",
+          "due_at": "2027-01-04T23:38:42.670333+00:00",
+          "replay": false,
+          "status": "queued"
+        },
+        "e1b": {
+          "id": "e6986833-3006-4ea9-9ba0-e9ce67c0a500",
+          "ok": true,
+          "topic": "customers/data_request",
+          "due_at": "2027-01-04T23:38:42.670333+00:00",
+          "replay": true,
+          "status": "completed"
+        }
+      }
+    },
+    {
+      "name": "idempotency_process_replay",
+      "ok": true,
+      "detail": {
+        "p1b": {
+          "id": "e6986833-3006-4ea9-9ba0-e9ce67c0a500",
+          "ok": true,
+          "status": "completed",
+          "idempotent": true,
+          "result_summary": {
+            "note": "No customer email/phone/name stored by design; merchant receives ID inventory only.",
+            "action": "export_ids_only",
+            "order_ids": [
+              "o1"
+            ],
+            "shop_domain": "staging-shop-a.myshopify.com",
+            "customer_external_id": "cust-1"
+          }
+        }
+      }
+    },
+    {
+      "name": "retry_shop_redact_still_awaiting",
+      "ok": true,
+      "detail": {
+        "p3b": {
+          "id": "a32ffe12-976e-47f0-8597-2fc93e0145af",
+          "ok": true,
+          "status": "awaiting_vault_delete_yes",
+          "result_summary": {
+            "note": "Connection/vault revoke blocked until owner YES production_vault_delete_on_shop_redact=YES",
+            "action": "shop_redact_pending_vault_yes",
+            "shop_domain": "staging-shop-b.myshopify.com"
+          }
+        }
+      }
+    },
+    {
+      "name": "processing_history",
+      "ok": true,
+      "detail": {
+        "history": [
+          {
+            "idem": "idem-dr-mxb2064p",
+            "topic": "customers/data_request",
+            "status": "completed",
+            "shop_domain": "staging-shop-a.myshopify.com",
+            "result_action": "export_ids_only"
+          },
+          {
+            "idem": "idem-cr-mxb2064p",
+            "topic": "customers/redact",
+            "status": "completed_no_data",
+            "shop_domain": "staging-shop-a.myshopify.com",
+            "result_action": "redact_customer_ids"
+          },
+          {
+            "idem": "idem-sr-mxb2064p",
+            "topic": "shop/redact",
+            "status": "awaiting_vault_delete_yes",
+            "shop_domain": "staging-shop-b.myshopify.com",
+            "result_action": "shop_redact_pending_vault_yes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "tenant_isolation_vault_yes_closed",
+      "ok": true,
+      "detail": {
+        "non_shopify_connections": 0,
+        "shop_b_removed_without_vault_yes": 0
+      }
+    }
+  ],
+  "pass": true
+}
