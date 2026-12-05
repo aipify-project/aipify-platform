@@ -1,13 +1,14 @@
 AIPIFY — RESULT
 TASK: AIPIFY_OPERATIONS_CENTER_REAL_TELEMETRY_OWNER_QA_MASTER_V1 — Agent 2
-DATE: 2026-12-05
-BRANCH: agent/operations-center-real-telemetry-owner-qa-v1
-BASE: origin/main @ 4b019c0bc
+DATE: 2026-12-06
+BRANCH: agent/operations-center-real-telemetry-owner-qa-v1 (merged)
+BASE: origin/main @ 0f1fc372a (pre-merge tip)
+MERGE: PR #882 squash → main `8e27e70f42999831e839ffee50e6eed1c301da1f`
 OVERALL_COMPLETE: false
 PAGE_STUDIO: not started
 
 ## Verdict
-Ordinary honesty/localization/presentation corrections shipped for Operations Overview + Platform Health (and related Overview panels). Real telemetry ingestion beyond existing Core tables remains gated behind a protected YES pack. Authenticated owner visual QA remains PENDING. No PR #875 replay. No Production/Staging SQL applied in this delivery.
+Ordinary honesty/localization/presentation corrections are LIVE on both Production aliases. Real telemetry ingestion beyond existing Core tables remains gated behind a protected YES pack. Authenticated owner visual QA remains PENDING. No PR #875 replay. No Production/Staging SQL applied in this delivery. STOP at protected approval boundary.
 
 ## Provenance matrix (high-signal)
 
@@ -55,10 +56,13 @@ Ordinary honesty/localization/presentation corrections shipped for Operations Ov
 - npx tsx lib/platform-health-operations-center/parse.test.ts — ok
 - npx tsx lib/since-last-login/parse.test.ts — ok
 - npx tsx lib/platform/action-history-provenance.test.ts — ok
+- Preview typecheck failure fixed: Overview learning `patterns.detections` label typed on PlatformOverviewPanel
 
 ## Code / LIVE status
-- Ordinary code PR: pending merge after checks
-- Production aliases LIVE check: report after merge READY on descendant SHA (no historical polling)
+- PR #882 MERGED squash → `8e27e70f42999831e839ffee50e6eed1c301da1f` (2026-12-05T23:40:01Z)
+- aipify-platform Production: READY `dpl_G1JDxza4xbkDPvmHD3C42UZz1S1K` (target production)
+- aipify-platform-iz5z Production: READY `dpl_944TUofLHAKZBxi5jvphy9gPNhDb` (target production)
+- Both statuses SUCCESS on merge SHA (verified once; no historical polling)
 
 ## Remaining external prerequisites
 1. Owner YES for telemetry ingestion SQL + optional Vercel webhook/schedule
