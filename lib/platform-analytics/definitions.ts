@@ -73,6 +73,24 @@ export const PLATFORM_ANALYTICS_KPI_DEFINITIONS: readonly AnalyticsKpiDefinition
     definition:
       "Anonymous consented traffic stays in Google Analytics. Platform Admin does not import GA4 report rows without a separate Data API credential.",
   },
+  {
+    id: "kompis_sessions",
+    source: "product_analytics_kompis_events_v1 (GA4) / pending Core usage RPC",
+    definition:
+      "Consented Kompis session starts (surface metadata only). Platform aggregate count stays unavailable until a Core usage RPC or GA4 Data API YES.",
+  },
+  {
+    id: "kompis_navigation_actions",
+    source: "kompis_navigation_action event + Core action_keys registry",
+    definition:
+      "Navigation action card opens by action_key. Never includes chat content. Aggregate unavailable until usage RPC.",
+  },
+  {
+    id: "knowledge_article_views",
+    source: "get_knowledge_evolution_center / knowledge_article_view event",
+    definition:
+      "Knowledge engagement is owned by Knowledge Evolution Center. Global Analytics links — does not invent article metrics.",
+  },
 ] as const;
 
 export const PLATFORM_ANALYTICS_CURRENCY_POLICY =

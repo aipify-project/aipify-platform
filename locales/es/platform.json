@@ -3221,6 +3221,27 @@
   "analytics": {
     "nav": {
       "productOfAipify": "Product of Aipify"
+    },
+    "overview": {},
+    "global": {
+      "title": "Analítica global",
+      "subtitle": "Contrato compartido de analítica Core para Plataforma, Finanzas, identidad, GA4 y Kompis. Las fuentes faltantes permanecen no disponibles — el cero verificado muestra 0.",
+      "reuseTitle": "Contratos de reutilización entre agentes",
+      "financeContract": "Métricas financieras",
+      "identityContract": "Perfil de identidad del cliente",
+      "ga4Canonical": "Medición GA4 canónica",
+      "ga4Configured": "El ID de medición está configurado en este entorno",
+      "ga4NotConfigured": "El ID de medición no está configurado en este entorno",
+      "kompisTitle": "Participación de Kompis y conocimiento",
+      "kompisBody": "Los agregados de uso de Kompis aún no los expone Core. La taxonomía de eventos está registrada para analítica con consentimiento. El engagement de artículos permanece en Knowledge Evolution Center.",
+      "knowledgeLink": "Abrir Knowledge Evolution Center",
+      "sessions": "Sesiones de Kompis",
+      "navigationActions": "Acciones de navegación",
+      "faqViews": "Vistas de FAQ",
+      "knowledgeViews": "Vistas de artículos de conocimiento",
+      "verifiedZero": "0",
+      "unavailable": "No disponible",
+      "sourcesTitle": "Fuentes de analítica registradas"
     }
   },
   "system": {

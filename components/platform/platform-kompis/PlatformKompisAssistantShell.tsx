@@ -23,6 +23,7 @@ import {
 import { KompisActionCard } from "./KompisActionCard";
 import { buildPlatformKompisSuggestedQuestions } from "@/lib/platform-kompis/suggested-questions";
 import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
+import { trackKompisSessionStart } from "@/lib/product-analytics/track";
 import Link from "next/link";
 
 function resolveKompisPageLabel(
@@ -189,6 +190,11 @@ export function PlatformKompisAssistantShell({
       abortRef.current?.abort();
     };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    trackKompisSessionStart(`platform_${workspace}`);
+  }, [open, workspace]);
 
   const sendMessage = useCallback(
     async (rawText: string) => {

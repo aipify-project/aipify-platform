@@ -5138,6 +5138,26 @@
         "paidSubscription": "Paid subscription (proxy)",
         "trial": "Trial customers"
       }
+    },
+    "global": {
+      "title": "Global analyse",
+      "subtitle": "Delt Core-analysekkontrakt for Platform, Finans, identitet, GA4 og Kompis. Manglende kilder forbliver utilgængelige — verificeret nul viser 0.",
+      "reuseTitle": "Genbrugskontrakter på tværs af agenter",
+      "financeContract": "Finansnøgletal",
+      "identityContract": "Kundeidentitetsprofil",
+      "ga4Canonical": "Kanonisk GA4-måling",
+      "ga4Configured": "Målings-ID er konfigureret i dette miljø",
+      "ga4NotConfigured": "Målings-ID er ikke konfigureret i dette miljø",
+      "kompisTitle": "Kompis- og vidensengagement",
+      "kompisBody": "Kompis-brugsaggregater er endnu ikke eksponeret af Core. Begivenhedstaksonomi er registreret til samtykkebaseret analyse. Artikelengagement ligger i Knowledge Evolution Center.",
+      "knowledgeLink": "Åbn Knowledge Evolution Center",
+      "sessions": "Kompis-sessioner",
+      "navigationActions": "Navigationshandlinger",
+      "faqViews": "FAQ-visninger",
+      "knowledgeViews": "Vidensartikelvisninger",
+      "verifiedZero": "0",
+      "unavailable": "Ikke tilgængelig",
+      "sourcesTitle": "Registrerede analyserkilder"
     }
   },
   "customerJourneyAnalytics": {

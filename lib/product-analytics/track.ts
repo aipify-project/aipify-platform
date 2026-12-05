@@ -137,3 +137,33 @@ export function trackSubscriptionUpgrade(planKey?: string, coreValidated = true)
     { coreValidated },
   );
 }
+
+/** Platform / APP Kompis session — surface id only, never chat content. */
+export function trackKompisSessionStart(surface?: string): boolean {
+  return trackProductEvent("kompis_session_start", {
+    surface: surface?.slice(0, 40) ?? "platform",
+  });
+}
+
+/** Navigation action card open — action_key metadata only. */
+export function trackKompisNavigationAction(actionKey: string, surface?: string): boolean {
+  return trackProductEvent("kompis_navigation_action", {
+    action_key: actionKey.slice(0, 120),
+    surface: surface?.slice(0, 40),
+  });
+}
+
+/** FAQ / knowledge view — article or FAQ id only, never body text. */
+export function trackKompisFaqView(faqKey?: string, surface?: string): boolean {
+  return trackProductEvent("kompis_faq_view", {
+    faq_key: faqKey?.slice(0, 120),
+    surface: surface?.slice(0, 40),
+  });
+}
+
+export function trackKnowledgeArticleView(articleKey?: string, surface?: string): boolean {
+  return trackProductEvent("knowledge_article_view", {
+    article_key: articleKey?.slice(0, 120),
+    surface: surface?.slice(0, 40),
+  });
+}

@@ -3476,6 +3476,26 @@
         "paidSubscription": "Paid subscription (proxy)",
         "trial": "Trial customers"
       }
+    },
+    "global": {
+      "title": "Global analys",
+      "subtitle": "Delad Core-analyskontrakt för Plattform, Finans, identitet, GA4 och Kompis. Saknade källor förblir otillgängliga — verifierad nolla visar 0.",
+      "reuseTitle": "Återanvändningskontrakt mellan agenter",
+      "financeContract": "Finansmått",
+      "identityContract": "Kundidentitetsprofil",
+      "ga4Canonical": "Kanonisk GA4-mätning",
+      "ga4Configured": "Mätnings-ID är konfigurerat i den här miljön",
+      "ga4NotConfigured": "Mätnings-ID är inte konfigurerat i den här miljön",
+      "kompisTitle": "Kompis- och kunskapsengagemang",
+      "kompisBody": "Kompis-användningsaggregat exponeras ännu inte av Core. Händelsetaxonomi är registrerad för samtyckesbaserad analys. Artikelengagemang finns i Knowledge Evolution Center.",
+      "knowledgeLink": "Öppna Knowledge Evolution Center",
+      "sessions": "Kompis-sessioner",
+      "navigationActions": "Navigationsåtgärder",
+      "faqViews": "FAQ-visningar",
+      "knowledgeViews": "Kunskapsartikelvisningar",
+      "verifiedZero": "0",
+      "unavailable": "Inte tillgängligt",
+      "sourcesTitle": "Registrerade analyskällor"
     }
   },
   "customerJourneyAnalytics": {

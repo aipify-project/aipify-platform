@@ -9,8 +9,17 @@ import type { PlatformAnalyticsOverview } from "@/lib/platform-analytics/overvie
 import type { PlatformProductAnalytics } from "@/lib/platform-analytics/products";
 import type { PlatformAnalyticsSalesPartners } from "@/lib/platform-analytics/sales-partners";
 import type { AnalyticsPeriodKey } from "@/lib/platform-analytics/period";
+import type { GlobalAnalyticsBundle } from "@/lib/global-analytics/bundle";
+import {
+  formatGlobalAnalyticsMetricValue,
+  type GlobalAnalyticsMetric,
+} from "@/lib/global-analytics/contract";
 import { formatPlatformDateTimeFull } from "@/lib/platform-presentation-quality/date-time";
 import { resolveAuthoritativeTimeZone } from "@/lib/platform-presentation-quality/bcp47";
+
+type OverviewResponse = PlatformAnalyticsOverview & {
+  globalAnalytics?: GlobalAnalyticsBundle;
+};
 
 type Props = {
   labels: PlatformAnalyticsOverviewLabels;
@@ -23,22 +32,25 @@ function MetricCard({
   available,
   unavailableLabel,
   formatCurrency,
+  locale,
 }: {
   label: string;
   value: number | null;
   available: boolean;
   unavailableLabel: string;
   formatCurrency?: boolean;
+  locale?: string;
 }) {
+  // Verified zero (available && value === 0) must display 0 — never a dash or "unavailable".
   const display =
     !available || value == null
       ? unavailableLabel
       : formatCurrency
-        ? new Intl.NumberFormat(undefined, {
+        ? new Intl.NumberFormat(locale, {
             style: "decimal",
             maximumFractionDigits: 0,
           }).format(value)
-        : new Intl.NumberFormat(undefined).format(value);
+        : new Intl.NumberFormat(locale).format(value);
 
   return (
     <div className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5 shadow-sm">
@@ -48,12 +60,33 @@ function MetricCard({
   );
 }
 
+function GlobalMetricCard({
+  label,
+  metric,
+  unavailableLabel,
+  locale,
+}: {
+  label: string;
+  metric: GlobalAnalyticsMetric;
+  unavailableLabel: string;
+  locale: string;
+}) {
+  return (
+    <div className="rounded-xl border border-[color:var(--aipify-border)] p-3">
+      <p className="text-xs text-[color:var(--aipify-text-secondary)]">{label}</p>
+      <p className="mt-1 text-lg font-semibold text-[#1F2937]">
+        {formatGlobalAnalyticsMetricValue(metric, unavailableLabel, locale)}
+      </p>
+    </div>
+  );
+}
+
 const PERIODS: AnalyticsPeriodKey[] = ["7d", "30d", "90d", "365d", "all"];
 
 export function PlatformAnalyticsOverviewPanel({ labels, locale }: Props) {
   const [period, setPeriod] = useState<AnalyticsPeriodKey>("30d");
   const [phase, setPhase] = useState<"loading" | "ready" | "error">("loading");
-  const [data, setData] = useState<PlatformAnalyticsOverview | null>(null);
+  const [data, setData] = useState<OverviewResponse | null>(null);
   const [products, setProducts] = useState<PlatformProductAnalytics | null>(null);
   const [salesPartners, setSalesPartners] = useState<PlatformAnalyticsSalesPartners | null>(null);
 
@@ -70,7 +103,7 @@ export function PlatformAnalyticsOverviewPanel({ labels, locale }: Props) {
         setPhase("error");
         return;
       }
-      setData((await overviewRes.json()) as PlatformAnalyticsOverview);
+      setData((await overviewRes.json()) as OverviewResponse);
       if (productsRes.ok) setProducts((await productsRes.json()) as PlatformProductAnalytics);
       if (salesRes.ok) setSalesPartners((await salesRes.json()) as PlatformAnalyticsSalesPartners);
       setPhase("ready");
@@ -194,9 +227,76 @@ export function PlatformAnalyticsOverviewPanel({ labels, locale }: Props) {
             available={card.available}
             unavailableLabel={labels.unavailable}
             formatCurrency={"formatCurrency" in card ? Boolean(card.formatCurrency) : false}
+            locale={locale}
           />
         ))}
       </div>
+
+      {data.globalAnalytics ? (
+        <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5 shadow-sm">
+          <h2 className="text-lg font-semibold text-[#1F2937]">{labels.global.title}</h2>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.global.subtitle}
+          </p>
+          <p className="mt-1 text-xs text-[color:var(--aipify-text-secondary)]">
+            {data.globalAnalytics.definitionVersion}
+          </p>
+
+          <h3 className="mt-4 text-sm font-semibold text-[#1F2937]">{labels.global.reuseTitle}</h3>
+          <ul className="mt-2 space-y-1 text-sm text-[color:var(--aipify-text-secondary)]">
+            <li>
+              {labels.global.financeContract}: {data.globalAnalytics.reuse.financeMetricsVersion}
+            </li>
+            <li>
+              {labels.global.identityContract}: {data.globalAnalytics.reuse.identityProfileVersion}
+            </li>
+            <li>
+              {labels.global.ga4Canonical}: {data.globalAnalytics.reuse.canonicalGa4MeasurementId}
+              {" · "}
+              {data.globalAnalytics.reuse.ga4MeasurementConfigured
+                ? labels.global.ga4Configured
+                : labels.global.ga4NotConfigured}
+            </li>
+          </ul>
+
+          <h3 className="mt-4 text-sm font-semibold text-[#1F2937]">{labels.global.kompisTitle}</h3>
+          <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.global.kompisBody}
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <GlobalMetricCard
+              label={labels.global.sessions}
+              metric={data.globalAnalytics.kompisUsage.sessions}
+              unavailableLabel={labels.global.unavailable}
+              locale={locale}
+            />
+            <GlobalMetricCard
+              label={labels.global.navigationActions}
+              metric={data.globalAnalytics.kompisUsage.navigationActions}
+              unavailableLabel={labels.global.unavailable}
+              locale={locale}
+            />
+            <GlobalMetricCard
+              label={labels.global.faqViews}
+              metric={data.globalAnalytics.kompisUsage.faqViews}
+              unavailableLabel={labels.global.unavailable}
+              locale={locale}
+            />
+            <GlobalMetricCard
+              label={labels.global.knowledgeViews}
+              metric={data.globalAnalytics.kompisUsage.knowledgeArticleViews}
+              unavailableLabel={labels.global.unavailable}
+              locale={locale}
+            />
+          </div>
+          <Link
+            className="mt-3 inline-block text-sm font-medium text-[#7C3AED] hover:underline"
+            href={data.globalAnalytics.kompisUsage.knowledgeCenterHref}
+          >
+            {labels.global.knowledgeLink}
+          </Link>
+        </section>
+      ) : null}
 
       <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5 shadow-sm">
         <h2 className="text-lg font-semibold text-[#1F2937]">{labels.currencyPolicyTitle}</h2>

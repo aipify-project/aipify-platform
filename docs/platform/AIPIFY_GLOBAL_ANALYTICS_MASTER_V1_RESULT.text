@@ -1,0 +1,82 @@
+AIPIFY GLOBAL ANALYTICS MASTER V1 — RESULT
+Agent: Agent5
+Branch: agent/global-analytics-master-v1
+Date: 2026-12-06
+Status: CODE_COMPLETE (await LIVE after merge)
+
+========================================================================
+ACCEPTANCE CONTEXT
+========================================================================
+- Prior Kompis nav Master CODE_LIVE accepted (PR #878 lineage).
+- Knowledge action_keys Staging/Prod SQL PASS; 805 drafts preserved.
+- 169 Core action registry keys remain authoritative — not modified.
+- No knowledge publish / FAQ enrichment in this assignment.
+- No Production CSV import. No Website Kompis Public Chain edits.
+- SQL YES packs: NOT REQUIRED for Master V1 (sqlRequired=false).
+
+========================================================================
+PHASE SUMMARY
+========================================================================
+Phase 0 — Inventory
+  Existing surfaces extended (not siloed):
+  - lib/platform-analytics/ (Platform Analytics V2 overview/journey/products)
+  - lib/product-analytics/ (GA4 consent + events; canonical G-8RWDW82MTE)
+  - lib/platform-portal/finance-metrics-contract.ts (finance_metrics_v1_20261205)
+  - lib/customer-identity-profile/ (customer_identity_profile_v1_20261205)
+  - Knowledge Evolution Center engagement (link only)
+
+Phase 1 — Shared Core read contract
+  NEW: lib/global-analytics/
+  - contract.ts — global_analytics_v1_20261205
+    states: value | verified_zero | unavailable
+  - source-registry.ts — cross-agent reuse catalog
+  - kompis-usage.ts — honest unavailable Kompis/knowledge slots
+  - bundle.ts — typed GlobalAnalyticsBundle
+  - labels.ts — i18n builder (platform.analytics.global.*)
+
+Phase 2 — GA4 / event instrumentation
+  Extended AIPIFY_CUSTOM_EVENTS:
+    kompis_session_start, kompis_navigation_action,
+    kompis_faq_view, knowledge_article_view
+  Track helpers in lib/product-analytics/track.ts
+  Wired (Platform only, not public Website Kompis chain):
+    - PlatformKompisAssistantShell → trackKompisSessionStart
+    - KompisActionCard → trackKompisNavigationAction(actionKey)
+  GA4 Data API import: still NOT provisioned (owner YES separate).
+
+Phase 3–4 — Cross-agent reuse + views
+  Overview API attaches globalAnalytics bundle.
+  PlatformAnalyticsOverviewPanel shows:
+    - reuse contracts (finance / identity / GA4)
+    - Kompis engagement cards (unavailable until Core usage RPC)
+    - link to Knowledge Evolution Center
+  Metric cards: verified zero displays 0 (never dash/unavailable).
+
+Phase 5 — Design / i18n
+  platform.analytics.global.* added for en/no/sv/da/pl/uk/es (18 keys each).
+  Light Enterprise cards reused — no parallel design system.
+
+Phase 6 — SQL
+  sqlRequired=false. No Staging/Prod YES packs for this Master.
+  Active subscriptions enrichment SQL remains PREPARED_ONLY (prior V2).
+
+Phase 7 — Verification
+  npx tsx lib/global-analytics/global-analytics.test.ts → ok
+  npx tsx lib/platform-analytics/analytics-v2.test.ts → ok
+  npx tsx lib/product-analytics/events.test.ts → ok
+  Locale key parity: 7 locales × 18 keys
+
+========================================================================
+EXPLICIT NON-GOALS HONORED
+========================================================================
+- No demo / invented figures
+- No knowledge draft publish or content enrichment
+- No Website Kompis Public Chain file changes
+- No GA4 Data API secrets
+- No new parallel customer registry / MRR math
+
+========================================================================
+LIVE GATE
+========================================================================
+Merge PR → wait Vercel Production descendant of merge SHA → CODE_LIVE.
+Then STOP. No next assignment after this RESULT.
