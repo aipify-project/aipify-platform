@@ -44,8 +44,15 @@ IMMUTABLE ARTIFACTS
 | 3 | docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql | 3e9af3a28d558da4e47f9721aea1f200ca9e51362ba6b536ba04d6051350d69b |
 
 Immutable SQL artifact commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
+Pack stamp commit: ab96dd1c104bf7127de046fda3806d9f8d571167
 Branch: agent1/finance-invoice-correction-yes-pack-20261205
 PR: https://github.com/aipify-project/aipify-platform/pull/872
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/a8b17f2ad56eac9025d6d0e28f2b546b2d394824/docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql
+  https://github.com/aipify-project/aipify-platform/blob/ab96dd1c104bf7127de046fda3806d9f8d571167/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
 
 Superseded stub (do not apply):
   docs/platform/sql-candidates/20261205200000_platform_finance_mrr_arr_snapshot_history_v1.sql
