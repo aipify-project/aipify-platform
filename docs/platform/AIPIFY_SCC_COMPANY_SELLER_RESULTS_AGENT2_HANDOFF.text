@@ -1,69 +1,78 @@
-AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_HANDOFF
-Agent 4 → Agent 2 | 2026-12-05 | V3 breaking DTO vs V2
-NO SQL apply under this handoff · NO dashboard redesign by Agent 4
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_OPERATIONAL_HANDOFF
+Agent 4 → Agent 2 | 2026-12-05 | OPERATIONAL
+Core reader LIVE on Staging + Production. Agent 4 does not redesign UI.
 
 ────────────────────────────────────────
-USE THIS — NOT PERSONAL OVERVIEW
+STATUS
 ────────────────────────────────────────
 definition=merchant_company_seller_results_v3
 rpc=list_sales_partner_merchant_company_seller_results
-DO NOT use list_sales_partner_merchant_seller_overview for company totals
-
-────────────────────────────────────────
-BREAKING VS V2 (coordinate consumers)
-────────────────────────────────────────
-confirmedOrdersCount / confirmedInvoicesCount / confirmedSalesCount
-  = historical unique sales in period (provider::provider_order_id)
-  Refund/chargeback does NOT erase these counts
-eligibleOrdersCount / eligibleInvoicesCount / eligibleSalesCount
-  = currently unblocked (Integrity V2 eligibility)
-verified* fields remain as deprecated aliases of confirmed* (migration aid)
-periodBound=half_open_start_inclusive_end_exclusive  ([start, end))
-sourceOccurredAt / sourceFreshnessOccurredAt = event/settlement occurred_at
-  (not ingest/update; not generatedAt)
-displayName always null from Core — Agent 2 enriches from authorized seller directory
-  Never show email or raw user id as the customer-facing name
-orphanMembership=true when ledger activity lacks current membership row
+SQL_APPLIED_STAGING=true
+SQL_APPLIED_PRODUCTION=true
+OPERATIONAL=true
+API fail-closed lifted when MERCHANT_LEDGER_CORE_READY and RPC present
 
 ────────────────────────────────────────
 APP READ PATH
 ────────────────────────────────────────
 GET /api/app/sales-partner/company-seller-results
   ?periodStart=&periodEnd=&limit=&offset=
-Response.results = camelCase CompanySellerResultsContract (fail-closed until RPC)
+Response.results = camelCase CompanySellerResultsContract
+  via mapCompanySellerResultsFromRpc
 handoff=agent4_company_seller_results_v3
-Numeric display: ledger-numeric-display — 0 / 0,00+currency / Unverified
+Typed contract:
+  lib/sales-partner-commercial-product/company-seller-results-contract.ts
+Numeric display: ledger-numeric-display — 0 / 0,00+currency / Unverified · no dashes
 
 ────────────────────────────────────────
-AVAILABILITY / PAGINATION / TOTALS
+SEMANTICS (must honor in UI)
 ────────────────────────────────────────
+confirmedOrdersCount / confirmedInvoicesCount / confirmedSalesCount
+  = historical unique sales in period (provider::provider_order_id)
+  Refund/chargeback does NOT erase these counts
+eligibleOrdersCount / eligibleInvoicesCount / eligibleSalesCount
+  = currently unblocked (Integrity V2 eligibility)
+verified* = deprecated aliases of confirmed* (migration aid only)
+periodBound=half_open_start_inclusive_end_exclusive  ([start, end))
 availability (program-wide): populated | empty_verified | unavailable
 pageState (page only): has_rows | page_empty
-programTotals: all sellers including orphans — NOT page slice
-Currencies never summed across codes
+  → never treat page_empty as empty_verified
+programTotals: all sellers including orphans — NOT the current page
+sourceOccurredAt / sourceFreshnessOccurredAt = event/settlement occurred_at
+  (not ingest/update; not generatedAt)
+displayName always null from Core — Agent 2 enriches from authorized seller directory
+  Never show email or raw user id as the customer-facing name
+orphanMembership=true when ledger activity lacks current membership row
 moneyTransfer=false always
+Currencies never summed across codes
+DO NOT use personal list_sales_partner_merchant_seller_overview for company totals
 
 ────────────────────────────────────────
-DESIGN (Agent 2 UI — not built by Agent 4)
+DESIGN (Agent 2 owns UI)
 ────────────────────────────────────────
 APP 1560px · semantic icons · purple icon wells · green active outline
-status icon+text · purple revenue / green commission · locale labels
-NO/EN/SV/DA/PL/UK/ES minimum · responsive · auth QA
+status icon+text · purple revenue / green commission
+locale labels NO/EN/SV/DA/PL/UK/ES minimum · responsive · auth QA
 true zero vs unknown · two decimal money + actual currency
 
 ────────────────────────────────────────
-SQL STATUS
+AUTH
 ────────────────────────────────────────
-V1 REJECTED · V2 HOLD
-V3 Staging YES:
-  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_YES_PACK.text
-  forward sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
-Until applied: unavailable / rpc_pending — no demo figures
+Tenant owner/admin only (_sp_branding_assert_write_actor)
+Seller / anon / cross-tenant denied
+program_key=tenant_commercial only
 
 ────────────────────────────────────────
-GROWTH PARTNERS (unchanged; out of this RPC)
+GROWTH PARTNERS
 ────────────────────────────────────────
-GP remains separate from merchant tenant_commercial results.
-Fixed one-time GP commission rules unchanged (manual settlement; no renewal commission).
+Remain separate from merchant company seller results. Rates unchanged.
 
-STOP — Agent 2 UI task / owner Staging YES as needed
+────────────────────────────────────────
+EVIDENCE
+────────────────────────────────────────
+Production RESULT:
+  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_PRODUCTION_APPLIED_RESULT.text
+Staging RESULT:
+  docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_EXECUTED_RESULT.text
+
+STOP — Agent 2 UI task may proceed against LIVE Core
