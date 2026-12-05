@@ -1,0 +1,40 @@
+AIPIFY Agent 2 handoff — Commercial subscription read contract v2
+Owner: Agent 1 delivery · Consumer: Agent 2 APP presentation
+Contract: lib/app-commerce/agent2-commercial-read-contract.ts
+Contract id: agent2_commercial_subscription_read_v2
+Path matrix: lib/app-commerce/assignment-path-matrix.ts
+
+────────────────────────────────────────
+FIELDS (must not invent)
+────────────────────────────────────────
+agreementDuration          lifetime | monthly | yearly | …
+productCapacityPackage     starter | growth | business | enterprise | unknown
+  — NEVER derive unlimited from lifetime duration
+licenseEntitlements        used/max/overCapacity per users|installs|domains
+  lockoutOnOverCapacity=false (contract flag ≠ Core enforcement proof)
+productSpecificEntitlements  e.g. Sales Partner starters maxActiveSellers=10
+invoiceProfile
+  quality / source / missingFields / isCompleteLegalBillingProfile
+  partial (5008/NO) is NOT a complete legal profile — Agent 2 must drive
+  profile completion workflow, not show as verified address
+portal readiness           tenant-bound; no client cus_*
+invoices                   receipt primary when paid; original invoice secondary
+period.nextRenewalIso      from verified Stripe subscription only; null for lifetime duration
+siblingAgreements          Lifetime APP ≠ SP monthly 499
+
+────────────────────────────────────────
+LIVE vs PROPOSED
+────────────────────────────────────────
+Do NOT present proposed YES_F capacity (starter 1/1/1 on Lifetime tenant)
+as live APP values until Production data YES is approved and applied.
+Current LIVE ceilings for that tenant remain subscription.max_* (25/10/10)
+until YES_F.
+
+────────────────────────────────────────
+AGENT BOUNDARIES
+────────────────────────────────────────
+Agent 2: APP presentation / profile completion UX
+Agent 4: merchant company seller results aggregate (separate)
+Agent 1: SaaS capacity Core + verified payment adapters (merchant ledger separate)
+
+END.

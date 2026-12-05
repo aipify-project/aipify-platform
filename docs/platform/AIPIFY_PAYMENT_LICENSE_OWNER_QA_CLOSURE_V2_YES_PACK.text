@@ -1,0 +1,58 @@
+# AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_YES_PACK
+Revised 2026-12-05 continuation — candidates only; no apply without exact token.
+
+Approval status:
+  YES_A REJECTED (unlimited Lifetime) — do not revive
+  YES_E NOT APPROVED — Staging synthetic seed/verify/cleanup candidates ready
+  YES_F HOLD / NOT APPROVED — no Prod UPDATE; historical agreement ≠ assume starter
+  YES_G NOT APPROVED — permanent Core fix candidate ready (main task)
+
+Ordinary portal/address/contract code: auto merge/LIVE when mandatory checks green
+(PR #805). Does not require YES_E/F/G.
+
+------------------------------------------------------------------------
+YES_G — Permanent Core: duration ≠ product package (Staging first, then Prod)
+------------------------------------------------------------------------
+Candidate file:
+  supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+Adds subscriptions.product_package_key + _resolve_product_package_capacity
+Requires full rewrite of set_platform_portal_customer_commercial_plan to stop
+coalesce(null, prior max). Apply-side customer data mutations: 0.
+Sequence: Staging apply → YES_E fixtures/E2E → verified RESULT → separate Prod YES.
+Rollback: drop column + restore prior function from 202619341… + helper drop.
+
+------------------------------------------------------------------------
+YES_E — Staging synthetic Starter 1/1/1 (auedugihkduoaikfusqe)
+------------------------------------------------------------------------
+Candidates:
+  docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql
+  docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
+  docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
+Synthetic customer/company IDs a1111111-e111-4111-8111-11111111110{1,2}
+No real payment/email. Prefer after YES_G Staging install.
+Expand seed with Staging-validated customer create RPC on apply pack.
+
+------------------------------------------------------------------------
+YES_F — HOLD (Lifetime tenant capacity data)
+------------------------------------------------------------------------
+Do NOT run proposed UPDATE to 1/1/1.
+Historical agreement evidence (RO Prod):
+  AIP-INV-000001 · EUR 299.00 · paid · issued 2026-06-10 · sub bf8a5bcc-…
+  provision set license_type=enterprise + plan lifetime; invoice does NOT
+  name starter/Kompis package. Cannot assume agreed package = starter.
+Enforcement today:
+  assert_license_capacity: installs+domains only (not users)
+  invite_organization_user: no max_users check
+  Existing domain short-circuit; login not capacity-gated
+Any future datarepair must include: agreement basis, package identity backup,
+one-row guard, concurrency, audit, Staging enforcement demo, owner policy for
+NEW additions after lower ceilings. Domains separate. No tenant-hardcoded code.
+
+------------------------------------------------------------------------
+Owner QA after ordinary LIVE (no YES)
+------------------------------------------------------------------------
+Portal · SKOURGLZ receipt vs invoice · address unavailable until complete profile
+· Lifetime duration ≠ SP renewal · capacity meters show LIVE row values (not proposed)
+
+SHA256 for each candidate recorded in RESULT after commit (immutable GitHub blob links).
+END.

@@ -1,0 +1,117 @@
+# AIPIFY_PAYMENT_LICENSE_OWNER_QA_CLOSURE_V2_RESULT
+Agent 1 | 2026-12-05 CONTINUATION
+Repo: aipify-project/aipify-platform
+Branch: fix/payment-license-owner-qa-closure-v2-20261205
+PR: https://github.com/aipify-project/aipify-platform/pull/805
+
+HEAD (code): 0aca47ee4452ddf3cc96720620a5f5fb6b33cf74
+  (continuation pack: eb493189abd694aa9c7d175e9fd488ff9531ece7)
+Base integrated: origin/main merged (includes #803 SCC seller results)
+
+Approvals: YES_A REJECTED · YES_E/F/G NOT APPROVED · no SQL apply this cycle
+Production qbcqoixhrvhnuwphefvw untouched · aipify.tech untouched
+
+OVERALL_COMPLETE=false
+
+========================================================================
+PATH MATRIX (executable — PASS documented)
+========================================================================
+lib/app-commerce/assignment-path-matrix.ts
+
+| id | executable |
+|----|------------|
+| new_customer_manual_plan | set_platform_portal_customer_commercial_plan (202619341) |
+| lifetime_duration_change_legacy | provision_unonight_lifetime_subscription (2026186202) |
+| verified_purchase_sales_partner | stripe-sp-license-webhook → activate_sales_partner_commercial_license_from_payment |
+| admin_manual_sp_grant | admin_assign_sales_partner_commercial_license |
+| domain_capacity_purchase | fulfill_domain_license_purchase_from_verified_payment |
+| domain_capacity_admin | admin_provision_domain_license_capacity |
+| checkout_intent | create-commerce-checkout.ts (no write until verified) |
+| enforcement_install_domain | assert_license_capacity (install/domain only) |
+| enforcement_user_invite | invite_organization_user (NO max_users check) |
+| capacity_projection | get_customer_license_limits → _get_customer_license_limits_core |
+| upgrade_downgrade_via_platform_plan | same set_platform… update branch |
+
+LIVE RO: set_platform… still has coalesce retain (has_coalesce_retain=true).
+Capacity authority: public.plans. csp_sales_products has no capacity columns.
+
+========================================================================
+YES_G CANDIDATE (NOT applied)
+========================================================================
+supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+  SHA256: 8f3f18cba112994180cf05f290d4eff63fad55b330a2e72a428a1a4478c1a89f
+  + subscriptions.product_package_key
+  + _resolve_product_package_capacity (fail closed on lifetime/missing)
+  + documents required assign RPC rewrite (no coalesce prior)
+
+========================================================================
+YES_E CANDIDATES (NOT applied) — Staging auedugihkduoaikfusqe
+========================================================================
+docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql
+  SHA256: 6217b22e8e0f5b54ec2327f9b8c18d9c2605fb5e46659a809681947705186b4d
+docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
+  SHA256: 1a11bd98857ff4a0ea24ec61dfd343c4826024759c0cbe96fdd226305cc2bea5
+docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
+  SHA256: 623c314ee39f8bd44618bbea56420a2db8889daf76a9cd175a901c985fad5bb3
+
+========================================================================
+YES_F HOLD — historical agreement + enforcement
+========================================================================
+Customer/org id: 32d748eb-9a66-4174-a416-18a813610d3e (= customers.id / org)
+Company: 7126b75f-… slug unonight
+Lifetime Core invoice: AIP-INV-000001 · EUR 299.00 · paid 2026-06-10
+  subscription_id bf8a5bcc-… — no starter package named on invoice
+Current: plan_key=lifetime · max 25/10/10 · usage 5/1/2
+SP: cbc48f50-… starter · max_active_sellers=10 · separate
+Enforcement: users NOT gated on invite; installs/domains gated on NEW only;
+  existing domains short-circuit. lockout flag ≠ enforcement proof.
+No UPDATE executed.
+
+========================================================================
+INVOICE ADDRESS
+========================================================================
+payment_profiles: placeholder only
+registration profile: 0 rows
+Stripe checkout customer_details: postal 5008 · country NO · street/city null
+APP: shows address only when isCompleteLegalBillingProfile=true
+Contract v2: missingFields + isCompleteLegalBillingProfile for Agent 2 completion UX
+No Stripe customer write · no secret payloads to client
+
+========================================================================
+AGENT 2 HANDOFF
+========================================================================
+docs/platform/AIPIFY_AGENT2_COMMERCIAL_READ_V2_HANDOFF.text
+Contract agent2_commercial_subscription_read_v2 — duration/package split,
+per-product entitlements, invoice quality semantics, no proposed-as-live.
+
+========================================================================
+ORDINARY CODE / RELEASE
+========================================================================
+Portal + placeholder suppress + Agent2 contract + capacity helpers + path matrix
+PR #805 — merge/LIVE when checks green; PR body must not propose Lifetime null sync.
+Deploy verify after merge: both Production aliases (aipify-platform + iz5z) ancestry.
+
+========================================================================
+TESTS
+========================================================================
+PASS assignment-path-matrix.test.ts
+PASS product-capacity-authority.test.ts
+PASS resolve-stripe-portal-customer.test.ts
+NOT_RUN Staging YES_E E2E
+NOT_RUN YES_G apply
+NOT_RUN Owner authenticated portal/receipt QA
+NOT_RUN Production deploy ancestry (post-merge)
+
+========================================================================
+COMPLETE FLAGS
+========================================================================
+FUNCTIONAL_COMPLETE=partial (ordinary code ready; Core assign defect awaiting YES_G)
+CORE_INTEGRATION_COMPLETE=false (YES_G not applied)
+DESIGN_COMPLETE=n/a (no redesign; Design Standard followed)
+LAYOUT_COMPLETE=n/a
+I18N_COMPLETE=pass (existing unavailable copy)
+VISUAL_QA=BLOCKED (no owner session)
+OWNER_REQUIREMENTS_COMPLETE=false
+OVERALL_COMPLETE=false
+
+END.

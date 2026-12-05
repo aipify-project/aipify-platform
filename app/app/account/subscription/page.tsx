@@ -25,6 +25,10 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadWebsiteKompisOwnedSites } from "@/lib/website-kompis-site-context";
 import { loadAccountCompanyProfile } from "@/lib/app/account-profile/load-company-profile";
+import {
+  pickBestInvoiceAddress,
+  readStripeCheckoutCustomerAddress,
+} from "@/lib/app-commerce/invoice-address-from-payment-events";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 
 type PageProps = {
@@ -73,13 +77,44 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
     if (customerId) {
       const admin = createServiceRoleClient();
       const profile = await loadAccountCompanyProfile(admin, customerId);
-      if (profile.readState === "ready") {
+      const stripeCheckout = await readStripeCheckoutCustomerAddress({
+        supabase: admin,
+        aipifyCustomerId: customerId,
+      });
+      const registration =
+        profile.readState === "ready"
+          ? {
+              street: profile.street,
+              postalCode: profile.postalCode,
+              city: profile.city,
+              country: profile.country,
+            }
+          : null;
+      const paymentProfile =
+        profile.readState === "ready"
+          ? {
+              street: profile.invoiceStreet,
+              postalCode: profile.invoicePostalCode,
+              city: profile.invoiceCity,
+              country: profile.invoiceCountry,
+            }
+          : null;
+      const best = pickBestInvoiceAddress({
+        registration,
+        paymentProfile,
+        stripeCheckout,
+      });
+      // Only a complete legal billing profile is shown as the invoice address.
+      // Partial Stripe checkout (e.g. postal+country) must not appear as verified.
+      if (best.isCompleteLegalBillingProfile) {
         paymentAddress = {
-          street: profile.invoiceStreet ?? profile.street,
-          postalCode: profile.invoicePostalCode ?? profile.postalCode,
-          city: profile.invoiceCity ?? profile.city,
-          country: profile.invoiceCountry ?? profile.country,
+          street: best.street,
+          postalCode: best.postalCode,
+          city: best.city,
+          country: best.country,
         };
+      } else {
+        paymentAddress = null;
       }
     }
   } catch {
