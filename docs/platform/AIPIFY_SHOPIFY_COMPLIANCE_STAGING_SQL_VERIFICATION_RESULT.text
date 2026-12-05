@@ -1,0 +1,80 @@
+AIPIFY_SHOPIFY_APP_STORE_COMPLETE_READINESS_MASTER_V2 — STAGING SQL VERIFICATION RESULT
+Agent 4 | 2026-12-06
+Assignment: Shopify-specific only · Agent 1 Global Checkout/Stripe/activation = OUT OF SCOPE
+PR: https://github.com/aipify-project/aipify-platform/pull/890
+SQL_APPLY=NO · PRODUCTION=NO · VAULT_DELETE=NO · MERCHANT_INSTALL=NO
+LEGAL_PUBLISH=NO · APP_STORE_SUBMIT=NO · ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched
+
+══════════════════════════════════════════════════════════════════════
+1) ARTIFACT HASH VERIFICATION (PASS)
+══════════════════════════════════════════════════════════════════════
+File: supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+  MATCHES sealed YES pack
+
+Rollback: …/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+  MATCHES sealed YES pack
+
+YES pack:
+  docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+  EXECUTED=false · still requires exact owner token to apply
+
+══════════════════════════════════════════════════════════════════════
+2) STAGING READ-ONLY PREFLIGHT (auedugihkduoaikfusqe)
+══════════════════════════════════════════════════════════════════════
+Mode: SELECT-only Management API · DDL not executed
+Observed:
+  has_connections (app_portal_integration_connections) = 0
+  has_vault (app_portal_integration_credential_vault) = 0
+  has_compliance_table (shopify_compliance_requests) = 0
+  has_enqueue = false
+  has_process = false
+
+Verdict: PREFLIGHT_BLOCKED
+  Durable candidate preflight requires CIC connection + vault tables.
+  Those objects were not present on Staging at verification time.
+  Durable table/RPCs also not yet applied (expected until owner YES).
+
+Do NOT apply durable SQL until Staging CIC prerequisites exist OR owner
+explicitly accepts narrowed shop/redact behavior after schema reconcile.
+
+══════════════════════════════════════════════════════════════════════
+3) PR #890 STATUS
+══════════════════════════════════════════════════════════════════════
+State: OPEN · mergeable but UNSTABLE (Vercel FAILURE)
+Root cause (aipify-platform): typecheck
+  lib/commerce-integration-center/shopify-billing-core-contract.ts TS2367
+Fix committed/pushed on branch (mayUseShopifyBillingApi typing) — awaiting
+  redeploy green. No webpack flip. No shared-build reopen.
+
+Agent 1 Global Checkout / Stripe / account activation: not touched.
+
+══════════════════════════════════════════════════════════════════════
+4) APPROVAL GATES (PRESERVED — NOT BYPASSED)
+══════════════════════════════════════════════════════════════════════
+Still required for Staging apply:
+  YES apply_shopify_compliance_durable_staging_auedugihkduoaikfusqe
+    SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+Plus: Staging CIC table prerequisites green (or owner exception)
+
+After Staging apply + verify:
+  separate Production SQL YES
+  YES shopify_compliance_webhooks_durable_execution (+ vault YES_OR_NO)
+  billing / legal / E2E / submit tokens unchanged from MASTER V2 RESULT
+
+══════════════════════════════════════════════════════════════════════
+5) COMPLETED THIS TURN
+══════════════════════════════════════════════════════════════════════
+- Confirmed Agent 1 checkout master ignored / out of scope
+- Re-verified immutable Staging SQL + rollback hashes
+- Read-only Staging preflight (no apply)
+- Fixed PR #890 typecheck blocker for ordinary merge path
+- Consolidated verification RESULT
+
+OVERALL_COMPLETE=false
+NEXT OWNER ACTION: reconcile Staging CIC schema prerequisites, then reply
+exact Staging apply YES token if apply is authorized.
+
+STOP. No unauthorized SQL / install / legal publish / submit / economic activation.
+END.

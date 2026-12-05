@@ -4,6 +4,10 @@ OVERALL_COMPLETE=false
 SQL_APPLY=NO · MERCHANT_INSTALL=NO · LEGAL_PUBLISH=NO · APP_STORE_SUBMIT=NO
 ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched · APP_CONFIG=preserved
 Branch synced with origin/main (durable path retained on conflicts)
+Staging verification (2026-12-06): hashes PASS · preflight BLOCKED (CIC tables missing on
+  auedugihkduoaikfusqe) · see AIPIFY_SHOPIFY_COMPLIANCE_STAGING_SQL_VERIFICATION_RESULT.text
+PR #890: typecheck fix pushed; Vercel was FAILURE pending redeploy green
+Agent 1 Global Checkout/Stripe/activation: OUT OF SCOPE (no duplicate development)
 
 ══════════════════════════════════════════════════════════════════════
 COMPLETED FUNCTIONALITY
