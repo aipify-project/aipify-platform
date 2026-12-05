@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import {
   getPlatformSupportTicketCounts,
   getPlatformSupportTicketsReadGateState,
@@ -22,8 +22,9 @@ function jsonError(
 /**
  * Platform Support APP SoT counts — inactive until Core apply + feature gate.
  * Never mixes usage_statistics or legacy queue KPIs.
+ * Mine: ?assigned_to=me uses the same assignee scope as the list when Core supports it.
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     const supabase = await createClient();
     const {
@@ -34,7 +35,19 @@ export async function GET() {
       return jsonError("Unauthorized", 401, { code: "unauthorized" });
     }
 
-    const result = await getPlatformSupportTicketCounts(supabase);
+    const assignedRaw =
+      request.nextUrl.searchParams.get("assigned_support_owner_id") ??
+      request.nextUrl.searchParams.get("assigned_to");
+    const assignedSupportOwnerId =
+      assignedRaw === "me" || assignedRaw === "mine"
+        ? user.id
+        : assignedRaw && /^[0-9a-f-]{36}$/i.test(assignedRaw)
+          ? assignedRaw
+          : null;
+
+    const result = await getPlatformSupportTicketCounts(supabase, {
+      assignedSupportOwnerId,
+    });
 
     if (!result.ok) {
       return jsonError(result.message, httpStatusForSupportTicketsReadDenial(result.code), {

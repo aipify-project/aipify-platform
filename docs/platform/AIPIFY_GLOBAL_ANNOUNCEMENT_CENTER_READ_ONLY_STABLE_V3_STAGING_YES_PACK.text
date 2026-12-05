@@ -1,0 +1,45 @@
+AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+V1 HOLD SHA256=fbb6f2d08a0add8a5b7a9ab8247baf5e908c7215a3787967e6316f4df8bdf727
+V2 HOLD SHA256=b9cfcbebf636d10a2387cb9a81b797ded8f821af9252d90eaf3dce1eac83c3e7
+  (V2 insecure: GRANT EXECUTE on SECURITY DEFINER _gacc272_build_row to authenticated)
+
+V3 security + metric fixes:
+  · Helper: platform-admin gate + REVOKE ALL from PUBLIC/anon/authenticated (no grant)
+  · Delivery: count(non-null rates); unavailable vs verified 0; unweighted mean labeled
+  · Effective expired + LIMIT before agg + deterministic id tie-break
+  · No GET writes/sends
+
+======================================================================
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+======================================================================
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+
+rollback=
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3_rollback.sql
+  SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+  NOTE: restores STABLE+INSERT defect body; does NOT regrant helper to authenticated
+
+preflight_capture (RO):
+  path=docs/platform/sql-candidates/production_get_global_announcement_center_preapply_capture_v3.sql
+  SHA256=6af33a14f2d2984532a3db681b788854fc08896a469eb1e51e6d947b2dbf5f4d
+  Capture BOTH defs + ownership + ACLs BEFORE apply.
+
+Apply rules:
+  1) Verify SHA256
+  2) Run preflight capture; retain output
+  3) Apply V3 in one transaction
+  4) Prove: anon/ordinary authenticated customer denied on helper AND on main without admin
+  5) Prove: platform admin GET returns empty or populated without write side-effects
+  6) delivery_success_rate null+unavailable when no measured rates; 0 when verified zero
+
+Forbidden: Production · fixtures without separate YES · email/push · Phase272 replay
+
+OWNER SEND:
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd

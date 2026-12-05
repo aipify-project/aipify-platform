@@ -1,0 +1,43 @@
+AIPIFY_COMMUNICATION_CENTER_REMAINING_YES_PACK_INDEX — V3 security cycle
+======================================================================
+Do not reuse these approvals on changed files. Confirm SHA + env + installed state
+before any apply. Agent 2 owns APP/merchant recipient contract — no parallel build.
+
+1) Announcement Center read-only STABLE V3 (NEW — this cycle)
+   Token: YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   Pack: docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3_STAGING_YES_PACK.text
+   Candidate SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+   State: NOT APPLIED · V1/V2 HOLD
+   Fixture follow-up: AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_V3_SYNTHETIC_FIXTURE_STAGING_YES_PACK.text (SQL TBD)
+
+2) Seller groups Core Staging
+   Token: YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1
+   Pack: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK.text
+   Candidate SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+   Rollback SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
+   Missing for E2E: confirm Staging installed state · 50-seller fixture auth · Agent2 directory contract
+
+3) VOC Staging (prior owner error still open)
+   Token: YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC
+   Pack: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_VOC_STAGING_YES_PACK.text
+   Candidates SHA256=8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
+                 + 288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
+   Rollback SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
+   Missing: authenticated Staging E2E with correct fixture · do not reapply if already installed
+
+4) Owner visual QA D15
+   Token: YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
+   Prep: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_50_SELLER_VISUAL_QA_PREP.text
+   Required for VISUAL_QA_COMPLETE
+
+5) Bounded email Staging (optional)
+   Token: YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+   Readiness: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_EMAIL_READINESS_STAGING.text
+   recipients=<owner-named REQUIRED> · Production forbidden
+
+6) Support Mine-scoped counts (NEW — this cycle)
+   Token: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V1
+   Pack: docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_STAGING_YES_PACK.text
+   Candidate SHA256=44628e136e2e4ac1002019de6dd7bab1bc0533acf796c36d7c93126026cf25df
+
+STOP — no apply from this index alone.

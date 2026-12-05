@@ -323,11 +323,17 @@ export default function PlatformSupportCenterPanel({
       if (debouncedSearch) params.set("search", debouncedSearch);
       // Server-side Mine filter (paginated). Falls back client-side if Core lacks param.
       if (tab === "mine") params.set("assigned_to", "me");
+      const countsParams = new URLSearchParams();
+      if (tab === "mine") countsParams.set("assigned_to", "me");
+      const countsQuery = countsParams.toString();
       const [listRes, countsRes] = await Promise.all([
         fetch(`/api/platform-portal/support-requests?${params.toString()}`, {
           cache: "no-store",
         }),
-        fetch("/api/platform-portal/support-requests/counts", { cache: "no-store" }),
+        fetch(
+          `/api/platform-portal/support-requests/counts${countsQuery ? `?${countsQuery}` : ""}`,
+          { cache: "no-store" },
+        ),
       ]);
       if (requestId !== requestRef.current) return;
 
@@ -533,6 +539,15 @@ export default function PlatformSupportCenterPanel({
     load.kind === "ready" &&
     typeof listTotal === "number" &&
     listTotal > visibleItems.length;
+  // When Mine Core counts exist (assigned_to=me), prefer those totals over page slice.
+  // Until Mine-scoped counts SQL is applied, counts stay global → keep page scope + truncated note.
+  const mineCountsLikelyScoped =
+    tab === "mine" &&
+    load.kind === "ready" &&
+    load.mineFilterServerApplied &&
+    load.counts != null &&
+    typeof listTotal === "number" &&
+    load.counts.total === listTotal;
   const kpis = computeSupportKpis({
     status:
       load.kind === "loading"
@@ -541,10 +556,9 @@ export default function PlatformSupportCenterPanel({
           ? "ready"
           : "unavailable",
     counts: load.kind === "ready" ? load.counts : null,
-    // Mine / filtered views must not show global Core counts that disagree with the list.
-    // Prefer the server-filtered Mine/search result set currently loaded; label when truncated.
     items: tab === "mine" || hasFilters ? visibleItems : readyItems,
-    preferPageScope: tab === "mine" || hasFilters,
+    preferPageScope:
+      hasFilters || (tab === "mine" && !mineCountsLikelyScoped),
   });
 
   const detailForSelected =
