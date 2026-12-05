@@ -35,7 +35,7 @@ Optional confirmation lines:
   pilot=NO
 
 ## Immutable commit
-c0bb97c999c4b664b598b96bdb296817b47c5b9e
+af35afcfee119fed7b78c8465eff0070e070005f
 
 ## Candidates (SHA256)
 ```
@@ -47,12 +47,12 @@ c0bb97c999c4b664b598b96bdb296817b47c5b9e
 Ledger: docs/platform/sql-candidates/AIPIFY_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1.sha256.txt
 
 ## Direct file links (filled after seal commit)
-- Forward: https://github.com/aipify-project/aipify-platform/blob/c0bb97c999c4b664b598b96bdb296817b47c5b9e/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1.sql
-- Rollback: https://github.com/aipify-project/aipify-platform/blob/c0bb97c999c4b664b598b96bdb296817b47c5b9e/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_rollback.sql
-- Verify: https://github.com/aipify-project/aipify-platform/blob/c0bb97c999c4b664b598b96bdb296817b47c5b9e/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_verify.sql
-- SHA256 ledger: https://github.com/aipify-project/aipify-platform/blob/c0bb97c999c4b664b598b96bdb296817b47c5b9e/docs/platform/sql-candidates/AIPIFY_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1.sha256.txt
-- YES PACK: https://github.com/aipify-project/aipify-platform/blob/c0bb97c999c4b664b598b96bdb296817b47c5b9e/docs/platform/AIPIFY_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1_YES_PACK.text
-- RESULT: https://github.com/aipify-project/aipify-platform/blob/c0bb97c999c4b664b598b96bdb296817b47c5b9e/docs/platform/AIPIFY_OPERATIONS_CENTER_REAL_TELEMETRY_OWNER_QA_MASTER-Agent2_TELEMETRY_SQL_YES_RESULT.text
+- Forward: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1.sql
+- Rollback: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_rollback.sql
+- Verify: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_verify.sql
+- SHA256 ledger: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/AIPIFY_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1.sha256.txt
+- YES PACK: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/AIPIFY_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1_YES_PACK.text
+- RESULT: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/AIPIFY_OPERATIONS_CENTER_REAL_TELEMETRY_OWNER_QA_MASTER-Agent2_TELEMETRY_SQL_YES_RESULT.text
 
 ## Data sources (authorized; no invent)
 | Lane | Source | Table / RPC | Empty handling |
