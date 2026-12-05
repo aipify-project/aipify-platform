@@ -39,10 +39,10 @@ CREDENTIAL REUSE (no separate AI runtime)
   AIPIFY_OPENAI_API_KEY → OPENAI_API_KEY → optional AIPIFY_KOMPIS_AI_API_KEY alias
   Intelligence selectModelProfile(email_draft) → aipify-balanced / managed-balanced / gpt-4.1-mini
 
-GitHub commit SHA: bb7f1a168ed81ed1e9bb53bbfa2be3a275f6cedd
-Direct file links (update after push if remote SHA differs):
-  https://github.com/aipify-project/aipify/blob/bb7f1a168ed81ed1e9bb53bbfa2be3a275f6cedd/supabase/migrations_candidates/20261205203000_email_studio_kompis_paid_usage_ledger_v1.sql
-  https://github.com/aipify-project/aipify/blob/bb7f1a168ed81ed1e9bb53bbfa2be3a275f6cedd/supabase/migrations_candidates/20261205203001_email_studio_kompis_paid_usage_ledger_v1_rollback.sql
-  https://github.com/aipify-project/aipify/blob/bb7f1a168ed81ed1e9bb53bbfa2be3a275f6cedd/docs/platform/AIPIFY_EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1_YES_PACK-Agent3.text
+GitHub commit SHA: 68a00846289fdccc81943d763fbaa998d284dd23
+Direct file links:
+  https://github.com/aipify-project/aipify-platform/blob/68a00846289fdccc81943d763fbaa998d284dd23/supabase/migrations_candidates/20261205203000_email_studio_kompis_paid_usage_ledger_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/68a00846289fdccc81943d763fbaa998d284dd23/supabase/migrations_candidates/20261205203001_email_studio_kompis_paid_usage_ledger_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/68a00846289fdccc81943d763fbaa998d284dd23/docs/platform/AIPIFY_EMAIL_STUDIO_KOMPIS_PAID_USAGE_LEDGER_V1_YES_PACK-Agent3.text
 
 END.
