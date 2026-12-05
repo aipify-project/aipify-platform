@@ -168,6 +168,11 @@ export function buildBillingCommerceCenterLabels(t: Translator, locale = "en") {
       productBreakdown: t(`${p}.primaryKpis.productBreakdown`),
       grossCollectedHint: t(`${p}.primaryKpis.grossCollectedHint`),
       openSales: t(`${p}.primaryKpis.openSales`),
+      cashSeriesTitle: t(`${p}.primaryKpis.cashSeriesTitle`),
+      cashSeriesHint: t(`${p}.primaryKpis.cashSeriesHint`),
+      cashSeriesPeriod: t(`${p}.primaryKpis.cashSeriesPeriod`),
+      mrrChartUnavailableHint: t(`${p}.primaryKpis.mrrChartUnavailableHint`),
+      mrrDefinitionHint: t(`${p}.primaryKpis.mrrDefinitionHint`),
     },
     overviewStats: {
       activeCustomers: t(`${p}.overviewStats.activeCustomers`),

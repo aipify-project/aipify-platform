@@ -2289,8 +2289,13 @@
       "secondaryHeading": "Kundtal (sekundärt)",
       "unknownNote": "MRR, ARR, intäkter och betalande kunder förblir Otillgängligt tills Core bekräftar ett valutascope. Engångsbetalningar räknas aldrig som MRR. Öppna Försäljning för verifierade betalda händelser.",
       "productBreakdown": "Bekräftade inbetalningar per produkt",
-      "grossCollectedHint": "Intäkts-KPI visar bekräftad bruttoinbetalning från Försäljning (kassa). MRR och ARR förblir Otillgängligt tills en återkommande abonnemangsfeed finns. Engångsbetalningar är aldrig MRR. Valutor blandas inte.",
-      "openSales": "Öppna försäljningsregister"
+      "grossCollectedHint": "Intäkts-KPI visar bekräftad bruttoinbetalning från Försäljning (kontant). MRR och ARR kommer från verifierad återkommande SaaS-källa när Core är aktiverat — aldrig från engångsbetalningar. Valutor blandas aldrig.",
+      "openSales": "Öppna försäljningsregister",
+      "cashSeriesTitle": "Bruttoinbetalning (kontant) per månad",
+      "cashSeriesHint": "Endast bekräftade kontantinbetalningar. Inte redovisningsmässig omsättning och inte MRR. Valutor hålls åtskilda.",
+      "cashSeriesPeriod": "Period",
+      "mrrChartUnavailableHint": "MRR-trenddiagram förblir otillgängliga tills Core lagrar historiska MRR-ögonblicksbilder. Aktuell MRR backfylls inte i historiken.",
+      "mrrDefinitionHint": "MRR är normaliserat återkommande SaaS-värde (årligt ÷ 12). Lifetime, engångsköp, gratis, plattformsägda och Sales Partner-aktiveringar undantas. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {

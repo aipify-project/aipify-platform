@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { FinanceCashSeriesChart } from "@/components/platform/billing/FinanceCashSeriesChart";
 import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import type { BillingCommerceCenterPayload } from "@/lib/platform/billing-commerce-center/types";
 import { PlatformLayoutClasses, PlatformStatusToneClasses } from "@/lib/design";
 import { formatEconomyCount, type EconomyPhrases } from "@/lib/platform/economy-display";
+import {
+  formatCurrencyMapDisplay,
+  type PlatformFinanceMrrPayload,
+  type PlatformFinanceSeriesPayload,
+} from "@/lib/platform-portal/finance-metrics-contract";
 
 type SalesPayload = {
   total?: number;
@@ -48,6 +54,11 @@ type BillingCommerceOverviewPanelProps = {
       productBreakdown?: string;
       grossCollectedHint?: string;
       openSales?: string;
+      cashSeriesTitle?: string;
+      cashSeriesHint?: string;
+      cashSeriesPeriod?: string;
+      mrrChartUnavailableHint?: string;
+      mrrDefinitionHint?: string;
     };
     sections: {
       finance: string;
@@ -97,18 +108,28 @@ function formatGrossByCurrency(
 export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverviewPanelProps) {
   const [center, setCenter] = useState<BillingCommerceCenterPayload | null>(null);
   const [sales, setSales] = useState<SalesPayload | null>(null);
+  const [financeMrr, setFinanceMrr] = useState<PlatformFinanceMrrPayload | null>(null);
+  const [cashSeries, setCashSeries] = useState<PlatformFinanceSeriesPayload | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const [centerRes, salesRes] = await Promise.all([
+    const [centerRes, salesRes, mrrRes, seriesRes] = await Promise.all([
       fetch("/api/platform/billing/commerce-center?section=overview"),
       fetch("/api/platform/billing/sales?limit=100"),
+      fetch("/api/platform/billing/finance-metrics?view=mrr"),
+      fetch(
+        "/api/platform/billing/finance-metrics?view=series&metric=gross_collected_cash&grain=month",
+      ),
     ]);
     if (centerRes.ok) setCenter((await centerRes.json()) as BillingCommerceCenterPayload);
     else setCenter(null);
     if (salesRes.ok) setSales((await salesRes.json()) as SalesPayload);
     else setSales(null);
+    if (mrrRes.ok) setFinanceMrr((await mrrRes.json()) as PlatformFinanceMrrPayload);
+    else setFinanceMrr(null);
+    if (seriesRes.ok) setCashSeries((await seriesRes.json()) as PlatformFinanceSeriesPayload);
+    else setCashSeries(null);
     setLoading(false);
   }, []);
 
@@ -142,6 +163,22 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
   const followUpTitle = labels.followUpTitle ?? labels.relatedOperations;
 
   const grossText = formatGrossByCurrency(sales?.grossByCurrency, locale, unavailable);
+  const mrrText = financeMrr
+    ? formatCurrencyMapDisplay(
+        financeMrr.mrrByCurrency,
+        financeMrr.mrrState,
+        unavailable,
+        (amount, currency) => formatAppMoney(amount, currency, locale),
+      )
+    : unavailable;
+  const arrText = financeMrr
+    ? formatCurrencyMapDisplay(
+        financeMrr.arrByCurrency,
+        financeMrr.mrrState,
+        unavailable,
+        (amount, currency) => formatAppMoney(amount, currency, locale),
+      )
+    : unavailable;
   const receivedPayments =
     typeof sales?.total === "number"
       ? countText(sales.total)
@@ -187,8 +224,8 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
           <>
             <dl className={PlatformLayoutClasses.metricGrid}>
               <OverviewStat label={labels.primaryKpis.revenue} value={grossText} />
-              <OverviewStat label={labels.primaryKpis.mrr} value={unavailable} />
-              <OverviewStat label={labels.primaryKpis.arr} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.mrr} value={mrrText} />
+              <OverviewStat label={labels.primaryKpis.arr} value={arrText} />
               <OverviewStat label={labels.primaryKpis.payingCustomers} value={payingCustomers} />
               <OverviewStat
                 label={labels.primaryKpis.outstandingInvoices}
@@ -198,6 +235,26 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
             </dl>
             <p className="text-xs text-slate-500">
               {labels.primaryKpis.grossCollectedHint ?? labels.primaryKpis.unknownNote}
+            </p>
+            {financeMrr?.mrrDefinition || labels.primaryKpis.mrrDefinitionHint ? (
+              <p className="text-xs text-slate-500">
+                {financeMrr?.mrrDefinition ?? labels.primaryKpis.mrrDefinitionHint}
+              </p>
+            ) : null}
+            <FinanceCashSeriesChart
+              series={cashSeries}
+              locale={locale}
+              unavailable={unavailable}
+              title={labels.primaryKpis.cashSeriesTitle ?? "Gross collected (cash) by month"}
+              hint={
+                labels.primaryKpis.cashSeriesHint ??
+                "Confirmed cash collections only. Not accounting revenue. Currencies stay separate."
+              }
+              periodLabel={labels.primaryKpis.cashSeriesPeriod ?? "Period"}
+            />
+            <p className="text-xs text-slate-500">
+              {labels.primaryKpis.mrrChartUnavailableHint ??
+                "MRR trend charts stay Unavailable until Core persists historical MRR snapshots. Current MRR is not backfilled into history."}
             </p>
             {productTotals.size > 0 ? (
               <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5">

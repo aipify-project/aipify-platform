@@ -2112,8 +2112,13 @@
       "secondaryHeading": "Kundetall (sekundært)",
       "unknownNote": "MRR, ARR, omsetning og betalende kunder forblir Ikke tilgjengelig til Core bekrefter ett valutascope. Engangsbetalinger telles aldri som MRR. Åpne Salg for verifiserte betalte hendelser.",
       "productBreakdown": "Bekreftet innbetaling per produkt",
-      "grossCollectedHint": "Omsetnings-KPI viser bekreftet brutto innbetalt fra Salg (kontant). MRR og ARR forblir Ikke tilgjengelig til en gjentakende abonnementsfeed er koblet. Engangsbetalinger er aldri MRR. Valutaer blandes ikke.",
-      "openSales": "Åpne salgsregister"
+      "grossCollectedHint": "Inntekts-KPI viser bekreftet brutto innbetaling fra Salg (kontant). MRR og ARR kommer fra verifisert gjentakende SaaS-kilde når Core er aktivert — aldri fra engangsbetalinger. Valutaer blandes aldri.",
+      "openSales": "Åpne salgsregister",
+      "cashSeriesTitle": "Brutto innbetaling (kontant) per måned",
+      "cashSeriesHint": "Kun bekreftede kontantinnbetalinger. Ikke regnskapsmessig omsetning og ikke MRR. Valutaer holdes atskilt.",
+      "cashSeriesPeriod": "Periode",
+      "mrrChartUnavailableHint": "MRR-trenddiagrammer forblir utilgjengelige til Core lagrer historiske MRR-øyeblikksbilder. Nåværende MRR fylles ikke bakover i historikken.",
+      "mrrDefinitionHint": "MRR er normalisert gjentakende SaaS-verdi (årlig ÷ 12). Lifetime, engangskjøp, gratis, plattformeide og Sales Partner-aktiveringer er ekskludert. ARR = 12 × MRR."
     }
   },
   "subscriptions": {

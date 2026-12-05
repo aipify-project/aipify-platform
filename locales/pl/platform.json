@@ -2289,8 +2289,13 @@
       "secondaryHeading": "Liczby klientów (wtórne)",
       "unknownNote": "MRR, ARR, przychody i płacący klienci pozostają Niedostępne, dopóki Core nie potwierdzi jednego zakresu waluty. Płatności jednorazowe nigdy nie są MRR. Otwórz Sprzedaż dla zweryfikowanych płatnych zdarzeń.",
       "productBreakdown": "Potwierdzone wpływy wg produktu",
-      "grossCollectedHint": "KPI przychodu pokazuje potwierdzoną brutto zebraną kwotę ze Sprzedaży (gotówka). MRR i ARR pozostają Niedostępne, dopóki nie ma feedu subskrypcji cyklicznej. Płatności jednorazowe nigdy nie są MRR. Waluty nie są mieszane.",
-      "openSales": "Otwórz rejestr sprzedaży"
+      "grossCollectedHint": "KPI przychodu pokazuje potwierdzone wpływy brutto ze Sprzedaży (gotówka). MRR i ARR pochodzą ze zweryfikowanego cyklicznego źródła SaaS po aktywacji Core — nigdy z płatności jednorazowych. Walut się nie miesza.",
+      "openSales": "Otwórz rejestr sprzedaży",
+      "cashSeriesTitle": "Wpływy brutto (gotówka) miesięcznie",
+      "cashSeriesHint": "Tylko potwierdzone wpływy gotówkowe. To nie przychód księgowy i nie MRR. Waluty pozostają rozdzielone.",
+      "cashSeriesPeriod": "Okres",
+      "mrrChartUnavailableHint": "Wykresy trendu MRR pozostają niedostępne, dopóki Core nie zapisze historycznych migawek MRR. Bieżący MRR nie jest uzupełniany wstecz.",
+      "mrrDefinitionHint": "MRR to znormalizowana cykliczna wartość SaaS (rocznie ÷ 12). Lifetime, jednorazowe, darmowe, platformowe i aktywacje Sales Partner są wykluczone. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {
