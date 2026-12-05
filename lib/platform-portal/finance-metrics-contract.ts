@@ -6,6 +6,10 @@
 
 export const PLATFORM_FINANCE_METRICS_DEFINITION_VERSION = "finance_metrics_v1_20261205" as const;
 
+/** Invoice register read-model definition (Agent 1/2 shared). Requires Core RPC after separate SQL YES. */
+export const PLATFORM_FINANCE_INVOICE_REGISTER_DEFINITION_VERSION =
+  "finance_invoice_register_v1_20261205" as const;
+
 export const PLATFORM_FINANCE_MRR_DEFINITION =
   "MRR is normalized recurring SaaS subscription value; annual divided by 12; excludes lifetime, one-time, free, internal platform-own, and Sales Partner paid license activations.";
 
@@ -14,6 +18,15 @@ export const PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE =
 
 export const PLATFORM_FINANCE_FX_NOTE =
   "Currencies are never mixed. Cross-currency totals require a separate approved FX contract.";
+
+export const PLATFORM_FINANCE_INVOICE_PLACEHOLDER_NOTE =
+  "Manual Lifetime placeholder invoices (KID-PLACEHOLDER / null Stripe payment id) are entitlement documents, not verified Stripe cash.";
+
+export type PlatformFinanceInvoiceRecordClass =
+  | "verified_stripe_cash"
+  | "manual_lifetime_placeholder"
+  | "entitlement_document"
+  | "other_manual";
 
 export type FinanceMetricState = "value" | "unavailable";
 

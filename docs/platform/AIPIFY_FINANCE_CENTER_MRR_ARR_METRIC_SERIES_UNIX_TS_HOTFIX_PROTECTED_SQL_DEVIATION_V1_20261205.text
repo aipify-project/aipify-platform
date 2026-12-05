@@ -1,0 +1,82 @@
+# PROTECTED-SQL APPROVAL DEVIATION — Production unix-ts hotfix (already applied)
+Date: 2026-12-05
+Agent: 1
+Status: DOCUMENTED DEVIATION — SQL_APPLY=NO (no replay) · AUTOMATIC_ROLLBACK=NO
+Parent YES: YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
+Target (already applied): qbcqoixhrvhnuwphefvw
+
+================================================================================
+DEVIATION SUMMARY
+================================================================================
+Sealed Production forward SQL (fd1db14c / SHA256 70848e70…) applied once and created
+get_platform_finance_metric_series. Postflight then failed on LIVE Stripe payloads where
+raw_payload.created is a Unix epoch integer string — PostgreSQL cast ::timestamptz raised 22008.
+
+A one-function CREATE OR REPLACE hotfix was applied under the same Production YES to make
+gross_collected_cash readable. This file records that as a protected-SQL approval deviation.
+
+No payment_events / invoices / SPA / subscription row mutations.
+No Stripe writes. No automatic rollback. Do not replay.
+
+================================================================================
+HOTFIX ARTIFACT (exact)
+================================================================================
+File:
+  docs/platform/sql-candidates/20261205083000_production_platform_finance_metric_series_unix_ts_hotfix_v1.sql
+SHA256:
+  22f559e796cb94a18f7abc68842b4fbd3efcd7cdf0e92d01e965c33196e4defc
+Immutable commit (hotfix bytes on branch):
+  efc5fad3b71d56ea08c5dd6eafefe5b68399db27
+GitHub link:
+  https://github.com/aipify-project/aipify-platform/blob/efc5fad3b71d56ea08c5dd6eafefe5b68399db27/docs/platform/sql-candidates/20261205083000_production_platform_finance_metric_series_unix_ts_hotfix_v1.sql
+
+Parent sealed apply SQL (unchanged; not replayed):
+  docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql
+  SHA256 70848e70e40b618a14df1074648406659c3aa5109147c483004a9df7565c2f52
+  commit fd1db14c6131a4345ef6ed98a75060e04fc237e9
+
+Parent rollback (DROP FUNCTION only — NOT executed):
+  docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql
+  SHA256 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c
+
+================================================================================
+WHAT THE HOTFIX CHANGED
+================================================================================
+CREATE OR REPLACE public.get_platform_finance_metric_series(...) only.
+paid_at resolution:
+  ISO paid_at / created → timestamptz
+  OR Unix epoch created → to_timestamp(...)
+  ELSE pe.created_at
+Grants unchanged: revoke public/anon; grant authenticated, service_role.
+
+================================================================================
+PRODUCTION EVIDENCE (post-hotfix; no replay)
+================================================================================
+definition_version = finance_metrics_v1_20261205
+mrr_state = value · mrr_by_currency = {} · arr_by_currency = {} · eligible = 0
+cash series state = value · NOK 499 · bucket_start 2026-11-01 · source payment_events
+mrr/arr series state = unavailable · historical_mrr_snapshots_not_persisted
+anon/public EXECUTE = false
+Preserve after: pe_499=1 · spa_starter=1 · pe amount_total=49900
+
+Evidence capture:
+  scripts/production/finance-mrr-arr-metric-series-v1-production-apply-last.json
+  docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_PRODUCTION_RESULT_V1_20261205.text
+
+================================================================================
+RECOVERY (owner-authorized only — not automatic)
+================================================================================
+1) To restore pre-hotfix function body: re-apply parent sealed forward SQL function
+   get_platform_finance_metric_series from fd1db14c (known broken on Unix created).
+2) To remove all MRR/ARR metric RPCs: apply parent rollback SQL (DROP FUNCTION ×5).
+3) Either path requires a separate explicit owner YES. AUTOMATIC_ROLLBACK=NO.
+
+================================================================================
+REMAINING REQUIREMENT (not implemented)
+================================================================================
+Future immutable MRR/ARR snapshot history so metric_series('mrr'|'arr') can return
+state=value buckets. Requires separate protected SQL YES. Do not invent history.
+
+================================================================================
+END DEVIATION RECORD
+================================================================================

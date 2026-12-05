@@ -1,0 +1,51 @@
+# RESULT — Finance Center consolidated invoice correction YES pack (no apply)
+Date: 2026-12-05
+Agent: 1
+SQL_APPLY=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO · AUTOMATIC_ROLLBACK=NO
+
+================================================================================
+STATUS
+================================================================================
+| Item | Status |
+|------|--------|
+| Root cause acceptance | YES — EUR 299 placeholder; NOK 499 genuine Stripe |
+| Sealed invoice correction YES pack | COMPLETE (candidates + rollback + verify) |
+| Production SQL apply | NO |
+| PR #851 rebuild | NO — audit docs consolidated into this branch |
+| Shared Agent 2 contract constants | UPDATED in finance-metrics-contract.ts |
+| MRR/ARR snapshot history | DOCUMENTED remaining scope — not implemented |
+
+================================================================================
+GITHUB / DOWNLOADS ACCESS
+================================================================================
+Branch: agent1/finance-invoice-correction-yes-pack-20261205
+YES pack path:
+  docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+Downloads mirror:
+  ~/Downloads/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+
+Forward SHA256: 85f7e58528d1102056a5dc7516d377682a2d899fe1d3ab7301d0f798c27d5f36
+Rollback SHA256: 1a589a1f263d676a38d5ed1a9d79436cb6d6a5ef76451eb450e78a1bbacf2746
+Verify RO SHA256: 43a69db4067b08969db5c4b7c651a82643ce9dfb617d51327ed01d24941afb04
+
+Environment (apply later): qbcqoixhrvhnuwphefvw
+Token required:
+  YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+
+================================================================================
+WHAT THE PACK DOES (when later YES)
+================================================================================
+- Classify AIP-INV-000001 as manual_lifetime_placeholder (history retained)
+- Exclude placeholder from verified-cash invoice register
+- Project NOK 499 Stripe invoice in_1UhA4YJY… from payment_events (no invoice INSERT duplicate)
+- Preserve Lifetime entitlement + SPA + evt_ cash
+
+================================================================================
+REMAINING FINANCE SCOPE
+================================================================================
+1. Owner YES → Staging/Production apply of invoice register SQL
+2. Thin UI consumers for get_platform_finance_invoice_register
+3. Separate YES for immutable MRR/ARR snapshot history
+4. PR #851 docs merge only if/when Vercel green (no obsolete branch rebuild)
+
+END RESULT — STOP
