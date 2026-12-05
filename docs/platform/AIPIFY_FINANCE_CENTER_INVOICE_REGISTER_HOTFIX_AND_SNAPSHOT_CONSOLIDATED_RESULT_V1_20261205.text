@@ -63,6 +63,7 @@ Cron: /api/cron/platform-finance-mrr-arr-snapshot (CRON_SECRET) · vercel 20 1 *
 ================================================================================
 4. PR #872 / LIVE
 ================================================================================
+Seal/delivery commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
 PR: https://github.com/aipify-project/aipify-platform/pull/872
 Merge when mandatory checks green · ordinary auto-merge · no #851 rebuild
 

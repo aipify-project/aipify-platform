@@ -43,7 +43,7 @@ IMMUTABLE ARTIFACTS
 | 2 | docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql | d9e06a32ee5aaf742e896697e0cd8a9a7f301687469e28fb6ce270a42dbd1807 |
 | 3 | docs/platform/sql-candidates/20261205210000_staging_platform_finance_mrr_arr_snapshot_history_v1_verify_readonly.sql | 3e9af3a28d558da4e47f9721aea1f200ca9e51362ba6b536ba04d6051350d69b |
 
-Immutable SQL artifact commit: (filled at seal push — see RESULT)
+Immutable SQL artifact commit: a8b17f2ad56eac9025d6d0e28f2b546b2d394824
 Branch: agent1/finance-invoice-correction-yes-pack-20261205
 PR: https://github.com/aipify-project/aipify-platform/pull/872
 
