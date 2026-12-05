@@ -3980,6 +3980,7 @@
       "translationUnknown": "Översättningsstatus okänd",
       "categoryPersistenceActive": "Kategorier lagras i Core och finns tillgängliga mellan sessioner.",
       "categoryUnassigned": "Ej tilldelad kategori",
+      "editorEmptySelection": "Välj en fråga för att se språk, kategori, underkategori och målgrupper.",
       "categoryLabels": {
         "general": "Allmänt",
         "install": "Installation",
@@ -3996,7 +3997,9 @@
         "billing": "Fakturering",
         "security": "Säkerhet",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "Du har osparade ändringar. Ignorera dem och fortsätt?",
+      "categoryCountLabel": "frågor"
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",

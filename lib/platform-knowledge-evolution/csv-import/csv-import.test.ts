@@ -99,7 +99,7 @@ test("pipe multi-value audiences and duplicate external_id stay draft-only", () 
       "en",
       audiences,
       "onboarding",
-      "start",
+      "first-login",
       "",
       "install",
       "How do I start?",
@@ -165,6 +165,37 @@ test("KNOWLEDGE_DISTRIBUTION_VERIFIED: drafts never enter customer retrieval", (
   const ownership = buildCsvImportOwnership();
   assert.equal(ownership.allowCustomerInstallLeak, false);
   assert.deepEqual(ownership.distributionChannels, []);
+});
+
+test("missing category_key stays invalid and never invents General", () => {
+  const header = PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS.join(",");
+  const row = [
+    "owner-qa-missing-cat",
+    "en",
+    "platform_admin",
+    "",
+    "",
+    "",
+    "",
+    "Question without category?",
+    "Answer body.",
+    "/app",
+    "src",
+  ].join(",");
+  const parsed = parseKnowledgeCsvBytes(encoder([header, row].join("\n")));
+  assert.ok(!("error" in parsed));
+  if ("error" in parsed) return;
+  const plan = planKnowledgeCsvImport({
+    kind: "faq",
+    fileName: "missing-cat.csv",
+    table: parsed.table,
+  });
+  assert.equal(plan.summary.invalid, 1);
+  assert.equal(plan.summary.ready, 0);
+  const planned = plan.rows[0];
+  assert.equal(planned?.categoryKey, "");
+  assert.ok(planned?.issues.some((issue) => issue.code === "required"));
+  assert.notEqual(planned?.categoryKey, "general");
 });
 
 test("BOM + quoted comma CSV parses", () => {

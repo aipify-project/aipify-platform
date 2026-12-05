@@ -1,0 +1,72 @@
+AIPIFY_KNOWLEDGE_CENTER_STAGING_REMAINING_AND_PRODUCTION_V2_RESULT
+Date: 2026-12-05
+Agent: 5
+COMPLETE=false
+
+========================================================================
+STAGING RESULT — REMAINING CORE CONTRACT
+========================================================================
+Status: PASS (applied once)
+Token: YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+Target: auedugihkduoaikfusqe
+Immutable artifact commit: d45585206
+Forward SHA256: 0117e4cf61eb35286404d0e0879339dccd722bba73a732476a5462e60aab1aac
+Rollback SHA256: 85c23bc8a647f97f14c48ca49cfc473e59bdcacc5e531a100ec86622c4730c60
+Prior projection: ACCEPTED (not replayed)
+Evidence: docs/platform/AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_APPLY_RESULT.text
+
+Preflight → Postflight:
+- columns canonical/source_ref/hash: false → true
+- create category_key + update_article_metadata: false → true
+- import product_refs + canonical_url: false → true
+- projection category + canonical + hash: present
+- published count unchanged: 2
+Automatic rollback: not run
+
+========================================================================
+PRODUCTION VERIFICATION (RO) — 105 DRAFTS
+========================================================================
+Total drafts: 105
+- 100 aipify-app-v1-001..100: metadata MATCH CSV (projection-only; no overwrite)
+- 5 owner-QA: category/external_id/locale NULL; audiences already correct → conditional backfill
+
+CSV SHA256: 4f986544e1dafe835ad89271abf41d718bd6d4c333bde9eaea0b698170d2766b
+
+========================================================================
+UPDATED SEALED PRODUCTION YES PACK
+========================================================================
+docs/platform/AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_YES_PACK_V2.text
+Token: YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V2_QBCQOIX
+Apply SHA256: e59a84ef9f5acdeb003ff83c208761b3653726cfba0c68ca8159027c8f67d2bb
+Rollback SHA256: 2cd555aff27664032ff60ee6ae29148525502221db301ae55ed0b44476e47907
+PRODUCTION_SQL=NO (awaiting owner YES)
+
+Supersedes five-only / V1 production packs.
+
+========================================================================
+SAFE CODE CONTINUATION (this ship)
+========================================================================
+- Unsaved-change confirm + beforeunload
+- Category/subcategory question counts in tree
+- Editor baseline reset after create/save metadata
+- FAQ tab already routes through PlatformKnowledgeAdminPanel (kind=faq)
+- History tab already surfaces audit from overview bundle
+- Seven tabs retained (overview/faq/articles/videos/evolution/classification/history)
+
+========================================================================
+OWNER QA AFTER PRODUCTION YES + LIVE
+========================================================================
+1. Confirm 105 drafts remain; 100 app identities unchanged content/audiences
+2. Owner-QA five show correct category/subcategory/locale after projection
+3. DA+Support+Tickets → support-da; NO+Install+WordPress → install-no
+4. Aliases: app.aipify.ai and aipify.ai
+5. AUTHENTICATED_ACTOR_E2E still required for COMPLETE=true
+
+FLAGS
+PRODUCTION_SQL=NO
+BULK_PUBLICATION=NO
+PRODUCTION_FIXTURES=NO
+UNONIGHT_MUTATION=NO
+PAID_AI_CALLS=NO
+APP_CUSTOMER_KOMPIS_CHANGES=NO
+AUTOMATIC_ROLLBACK=NO

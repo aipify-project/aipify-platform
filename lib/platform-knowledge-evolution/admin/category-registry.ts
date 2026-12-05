@@ -96,6 +96,33 @@ export function isKnownSubcategoryKey(
   return Boolean(node && !node.archived && node.parentKey === categoryKey);
 }
 
+/** Nudge sort order for sibling categories (same parent). */
+export function reorderCategoryNode(
+  registry: KnowledgeCategoryRegistry,
+  key: string,
+  direction: "up" | "down",
+): KnowledgeCategoryRegistry {
+  const target = registry.nodes.find((node) => node.key === key);
+  if (!target || target.archived) return registry;
+  const siblings = registry.nodes
+    .filter((node) => !node.archived && node.parentKey === target.parentKey)
+    .sort((a, b) => a.sortOrder - b.sortOrder || a.key.localeCompare(b.key));
+  const index = siblings.findIndex((node) => node.key === key);
+  if (index < 0) return registry;
+  const swapWith = direction === "up" ? siblings[index - 1] : siblings[index + 1];
+  if (!swapWith) return registry;
+  const nextOrder = swapWith.sortOrder;
+  const nodes = registry.nodes.map((node) => {
+    if (node.key === target.key) return { ...node, sortOrder: nextOrder };
+    if (node.key === swapWith.key) return { ...node, sortOrder: target.sortOrder };
+    return node;
+  });
+  return {
+    ...registry,
+    nodes: nodes.sort((a, b) => a.sortOrder - b.sortOrder || a.key.localeCompare(b.key)),
+  };
+}
+
 export function upsertCategoryNode(
   registry: KnowledgeCategoryRegistry,
   input: {

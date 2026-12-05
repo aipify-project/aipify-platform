@@ -5816,6 +5816,7 @@
       "translationUnknown": "Oversettelsesstatus ukjent",
       "categoryPersistenceActive": "Kategorier er lagret i Core og tilgjengelige på tvers av økter.",
       "categoryUnassigned": "Ikke tilordnet kategori",
+      "editorEmptySelection": "Velg et spørsmål for å se språk, kategori, underkategori og målgrupper.",
       "categoryLabels": {
         "general": "Generelt",
         "install": "Installasjon",
@@ -5832,7 +5833,9 @@
         "billing": "Fakturering",
         "security": "Sikkerhet",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "Du har ulagrede endringer. Forkaste dem og fortsette?",
+      "categoryCountLabel": "spørsmål"
     },
     "csvImport": {
       "downloadTemplate": "Last ned CSV-mal",

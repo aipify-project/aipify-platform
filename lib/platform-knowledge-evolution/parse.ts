@@ -115,6 +115,9 @@ function parseArticle(raw: unknown): KnowledgeArticle | null {
     audiences: parseStringArray(row.audiences),
     product_refs: parseStringArray(row.product_refs),
     panel_refs: parseStringArray(row.panel_refs),
+    canonical_url: parseNullableString(row.canonical_url),
+    source_ref: parseNullableString(row.source_ref),
+    source_content_hash: parseNullableString(row.source_content_hash),
   };
 }
 

@@ -136,6 +136,9 @@ export async function POST(request: NextRequest) {
           question: row.title,
           answer: row.body,
           audience_keys: row.audiences,
+          product_keys: row.productKeys,
+          panel_keys: row.panelKeys,
+          canonical_url: row.canonicalUrl || null,
           source_ref: row.sourceRef || null,
         },
       });

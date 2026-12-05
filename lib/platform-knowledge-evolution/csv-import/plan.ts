@@ -102,10 +102,11 @@ export function planKnowledgeCsvImport(input: {
   const expected = requiredHeaders(input.kind);
   const missingHeaders = expected.filter((name) => headerIndex(headers, name) < 0);
   const categoryRegistry = input.categoryRegistry ?? createBootstrapCategoryRegistry();
+  // Never invent General — only an explicit, known defaultCategoryKey may fill blanks.
   const defaultCategory =
     input.defaultCategoryKey && isKnownCategoryKey(categoryRegistry, input.defaultCategoryKey)
       ? input.defaultCategoryKey
-      : categoryRegistry.nodes.find((node) => !node.parentKey && !node.archived)?.key || "general";
+      : "";
 
   const existingBySlug = new Map(
     (input.existingArticles ?? []).map((article) => [article.slug, article]),

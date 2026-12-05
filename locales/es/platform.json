@@ -3642,7 +3642,10 @@
       "articlesTitle": "Administración de artículos",
       "articlesSubtitle": "Gestione artículos internos de Aipify con los mismos controles de idioma, categoría y audiencia que FAQ.",
       "fieldTitle": "Título",
-      "fieldBody": "Cuerpo"
+      "fieldBody": "Cuerpo",
+      "editorEmptySelection": "Seleccione una pregunta para revisar idioma, categoría, subcategoría y audiencias.",
+      "unsavedChangesConfirm": "Tiene cambios sin guardar. ¿Descartarlos y continuar?",
+      "categoryCountLabel": "preguntas"
     },
     "nav": {
       "evolutionCenter": "Centro de evolución"

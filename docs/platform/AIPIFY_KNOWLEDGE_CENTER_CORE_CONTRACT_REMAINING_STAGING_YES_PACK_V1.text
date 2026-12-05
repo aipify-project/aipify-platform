@@ -1,0 +1,33 @@
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Environment: Staging auedugihkduoaikfusqe ONLY
+
+Prerequisite already applied:
+  YES_STAGING_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_V1_AUEDUGIH
+  APPLY RESULT: docs/platform/AIPIFY_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_STAGING_APPLY_RESULT.text
+  Projection postflight: category_key/external_id/locale/subcategory_key/ownership_scope = true
+
+Exact YES token:
+YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+
+Also require:
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_EXECUTE=1
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+Apply:
+  docs/platform/sql-candidates/20261205120000_staging_knowledge_center_core_contract_remaining_v1.sql
+  SHA256: 0117e4cf61eb35286404d0e0879339dccd722bba73a732476a5462e60aab1aac
+
+Rollback:
+  docs/platform/sql-candidates/staging_knowledge_center_core_contract_remaining_rollback_v1.sql
+  SHA256: 85c23bc8a647f97f14c48ca49cfc473e59bdcacc5e531a100ec86622c4730c60
+
+Purpose:
+- Add canonical_url / source_ref / source_content_hash columns (additive)
+- Persist product_refs/panel_refs/canonical/source_ref/hash on CSV import
+- Persist category/locale/external_id on create_article
+- Add update_article_metadata action for editor move/save
+- Extend projection with canonical_url/source_ref/source_content_hash
+No FAQ bulk mutation. No Production. No automatic rollback.

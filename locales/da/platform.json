@@ -5542,6 +5542,7 @@
       "translationUnknown": "Oversættelsesstatus ukendt",
       "categoryPersistenceActive": "Kategorier gemmes i Core og er tilgængelige på tværs af sessioner.",
       "categoryUnassigned": "Ikke tildelt kategori",
+      "editorEmptySelection": "Vælg et spørgsmål for at se sprog, kategori, underkategori og målgrupper.",
       "categoryLabels": {
         "general": "Generelt",
         "install": "Installation",
@@ -5558,7 +5559,9 @@
         "billing": "Fakturering",
         "security": "Sikkerhed",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "Du har ikke-gemte ændringer. Kassér dem og fortsæt?",
+      "categoryCountLabel": "spørgsmål"
     },
     "csvImport": {
       "downloadTemplate": "Download CSV-skabelon",
