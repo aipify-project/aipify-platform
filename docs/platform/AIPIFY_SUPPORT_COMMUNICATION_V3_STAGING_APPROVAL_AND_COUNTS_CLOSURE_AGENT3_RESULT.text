@@ -1,0 +1,97 @@
+AIPIFY_SUPPORT_COMMUNICATION_V3_STAGING_APPROVAL_AND_COUNTS_CLOSURE — Agent3 RESULT
+Date: 2026-12-05
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+Base HEAD at start: cecda4ffa8ffd2598de956d2e5f374f39fcc036a
+Seal HEAD: df789e7f6a3dc6a44e66da970d3050c29341b4ef
+
+======================================================================
+A) Announcement V3 — Staging consideration only
+======================================================================
+Status: PASS (sealed) · APPLY: NOT_RUN (no exact YES in this instruction)
+V1/V2: HOLD
+Byte-hash verify: PASS
+  forward SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+  rollback SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+Source review: helper admin gate + REVOKE authenticated EXECUTE present;
+  non-null delivery sample semantics; LIMIT-before-agg; effective expired.
+Staging live ACL/owner/preflight capture: BLOCKED (Management API credential path
+  not approved in this session) — required before any YES apply.
+Token required: YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+  env=staging:auedugihkduoaikfusqe
+No Production. No emails/push/public publication.
+
+======================================================================
+B) Mine counts V2 sealed (V1 HOLD)
+======================================================================
+Status: PASS (candidate sealed) · APPLY: NOT_RUN
+V1 HOLD SHA256=44628e136e2e4ac1002019de6dd7bab1bc0533acf796c36d7c93126026cf25df
+V2 forward:
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2.sql
+  SHA256=b651b70763fec81c1f43606b6c55ce6de8e948cfee90c70b5377fd64d8dcab53
+V2 rollback:
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_rollback.sql
+  SHA256=f8f492b14b26c1ebb7c29d1268df900670922611b249fa5f8a4003b78d6286ac
+YES PACK:
+  docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_STAGING_YES_PACK.text
+  Token: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2
+Contract test: PASS (npx tsx lib/platform-portal/support-mine-scoped-counts-v2.contract.test.ts)
+Ordinary code: counts API accepts only assigned_to=me|mine → server user.id;
+  arbitrary UUID → 400 invalid_argument; unavailable mapped distinctly from forbidden.
+PostgREST E2E on Staging: NOT_RUN (await YES + auth fixture)
+
+======================================================================
+C) Communication Center remaining
+======================================================================
+Index updated for Mine V2.
+VOC: prior docs claim Staging Core sync PASS (commit 4fcbc4218) — do not replay.
+  Live Staging install RO re-verify: BLOCKED (same credential gate).
+  Missing for E2E: authenticated Staging fixture user; owner-named VOC submit proof
+  after prior failure; never re-apply if functions already present.
+Seller groups / directory / 50-seller visual: still require separate YES + Agent2 APP UI.
+Signature persistence: still gated — dependency remains Communication Core delivery
+  verification (not sealed in this cycle).
+Email Studio / Global Language Center: queued (unchanged).
+
+======================================================================
+D) Release / PR #806
+======================================================================
+One-shot check at start: OPEN · MERGEABLE · UNSTABLE
+  Vercel Production contexts still pending/null · Preview Comments SUCCESS
+Merge: NOT_RUN (mandatory checks not green)
+LIVE: NOT_RUN
+Owner merge link when green: https://github.com/aipify-project/aipify-platform/pull/806
+No SQL on merge. No docs-only release loop beyond this functional V2 seal commit.
+
+======================================================================
+Completeness
+======================================================================
+CODE_READY                 PASS (Mine V2 + identity harden)
+LIVE                       NOT_RUN
+CORE_INTEGRATION_COMPLETE  PARTIAL (candidates sealed; none applied)
+FUNCTIONAL_COMPLETE        PARTIAL
+DESIGN_COMPLETE            PASS (no redesign)
+LAYOUT_COMPLETE            CODE_PASS · VISUAL_QA NOT_RUN
+I18N_COMPLETE              PASS (no new strings)
+VISUAL_QA_COMPLETE         NOT_RUN
+OWNER_REQUIREMENTS_COMPLETE PARTIAL
+OVERALL_COMPLETE           NO
+
+======================================================================
+OWNER NEXT
+======================================================================
+1) Merge #806 when both Production Vercel checks SUCCESS (HEAD after this push)
+2) Optional Staging RO preflight (ACL/owner/defs) then:
+   YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+3) YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2
+   SHA256=b651b70763fec81c1f43606b6c55ce6de8e948cfee90c70b5377fd64d8dcab53
+4) Authenticated Staging E2E (empty GET / role denial / All vs Mine counts)
+
+
+Immutable GitHub links (commit df789e7f6a3dc6a44e66da970d3050c29341b4ef):
+  https://github.com/aipify-project/aipify-platform/blob/df789e7f6a3dc6a44e66da970d3050c29341b4ef/docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2.sql
+  https://github.com/aipify-project/aipify-platform/blob/df789e7f6a3dc6a44e66da970d3050c29341b4ef/docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/df789e7f6a3dc6a44e66da970d3050c29341b4ef/docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/df789e7f6a3dc6a44e66da970d3050c29341b4ef/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+
+STOPP — no SQL applied.

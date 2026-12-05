@@ -665,11 +665,14 @@ export async function getPlatformSupportTicketCounts(
 
   if (error) {
     const message = error.message ?? "";
-    if (isAccessDeniedMessage(message)) {
-      return deny("forbidden", "Forbidden");
-    }
     if (isMissingRpcMessage(message)) {
       return deny("rpc_unavailable", "Support ticket read RPC is unavailable.");
+    }
+    if (/support request counts unavailable/i.test(message)) {
+      return deny("rpc_unavailable", "Support ticket counts are unavailable.");
+    }
+    if (isAccessDeniedMessage(message)) {
+      return deny("forbidden", "Forbidden");
     }
     return deny("unknown", "Unable to load support ticket counts.");
   }

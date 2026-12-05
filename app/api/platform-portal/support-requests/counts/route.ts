@@ -35,15 +35,19 @@ export async function GET(request: NextRequest) {
       return jsonError("Unauthorized", 401, { code: "unauthorized" });
     }
 
-    const assignedRaw =
-      request.nextUrl.searchParams.get("assigned_support_owner_id") ??
-      request.nextUrl.searchParams.get("assigned_to");
+    // Mine scope is server-mapped only — never accept arbitrary client UUIDs.
+    const assignedRaw = request.nextUrl.searchParams.get("assigned_to");
+    if (
+      assignedRaw &&
+      assignedRaw !== "me" &&
+      assignedRaw !== "mine"
+    ) {
+      return jsonError("Invalid assigned_to scope.", 400, {
+        code: "invalid_argument",
+      });
+    }
     const assignedSupportOwnerId =
-      assignedRaw === "me" || assignedRaw === "mine"
-        ? user.id
-        : assignedRaw && /^[0-9a-f-]{36}$/i.test(assignedRaw)
-          ? assignedRaw
-          : null;
+      assignedRaw === "me" || assignedRaw === "mine" ? user.id : null;
 
     const result = await getPlatformSupportTicketCounts(supabase, {
       assignedSupportOwnerId,

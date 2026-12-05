@@ -1,20 +1,12 @@
 AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_STAGING_YES_PACK
 ======================================================================
-PREPARED ONLY — not authorization by itself.
-Gives Mine KPIs Core totals with the same assignee filter as the list.
+HOLD — V1 superseded by V2 (PostgREST ambiguity: uuid DEFAULT NULL + zero-arg).
+Do not apply V1. Use:
+  docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_STAGING_YES_PACK.text
+  Token: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2
+  SHA256=b651b70763fec81c1f43606b6c55ce6de8e948cfee90c70b5377fd64d8dcab53
 
-YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V1
-env=staging:auedugihkduoaikfusqe
-path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v1.sql
-SHA256=44628e136e2e4ac1002019de6dd7bab1bc0533acf796c36d7c93126026cf25df
+Archived V1 reference (NOT for apply):
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v1.sql
+  SHA256=44628e136e2e4ac1002019de6dd7bab1bc0533acf796c36d7c93126026cf25df
 
-rollback=
-  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v1_rollback.sql
-  SHA256=d71dbd71ccec4fadfa8d5c6bba55dad6c2b73568d33f3a6290a05a8c68ecd87d
-
-Ordinary-code companion (already in PR #806 tip):
-  counts API ?assigned_to=me · adapter fallback when uuid overload missing
-  UI prefers Mine Core counts when totals match list pagination; else truncated note
-
-Capture live zero-arg counts def BEFORE apply. Production separate later.
-No SQL under this instruction until named YES.

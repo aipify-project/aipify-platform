@@ -1,0 +1,32 @@
+AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+V1 HOLD (ambiguous DEFAULT NULL uuid overload). V2 is the apply candidate.
+
+YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2.sql
+SHA256=b651b70763fec81c1f43606b6c55ce6de8e948cfee90c70b5377fd64d8dcab53
+
+rollback=
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_rollback.sql
+  SHA256=f8f492b14b26c1ebb7c29d1268df900670922611b249fa5f8a4003b78d6286ac
+  note=drops uuid overload; restores zero-arg All body (prefer live capture)
+
+Preflight (required before apply):
+  - pg_get_functiondef + owner + ACL for get_platform_app_portal_support_request_counts()
+  - confirm no uuid overload yet (or drop safely)
+  - confirm list visibility predicate matches (web/partner platform-company rule)
+
+Postflight (Staging, authenticated platform admin):
+  - RPC zero-arg All counts unchanged vs preflight snapshot
+  - RPC named p_assigned_support_owner_id=<admin uuid> returns Mine totals
+  - PostgREST: no-arg and named-uuid both resolve without PGRST203 ambiguity
+  - anon / ordinary authenticated deny via platform access gate
+  - API ?assigned_to=me maps server user.id only (arbitrary UUID → 400)
+
+Ordinary-code companion (PR #806):
+  counts route rejects non-me assigned_to
+  adapter prefers scoped RPC; maps "counts unavailable" → rpc_unavailable (not fake zeros)
+
+Production: separate YES later. No SQL under this pack until named token.
