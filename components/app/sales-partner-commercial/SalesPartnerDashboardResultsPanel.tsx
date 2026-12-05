@@ -15,6 +15,13 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { DashboardResultsView } from "@/lib/sales-partner-commercial-product/dashboard-results";
 import type { Agent2ResultsSummary } from "@/lib/sales-partner-commercial-product/merchant-ledger-contracts";
+import {
+  COMPANY_SELLER_RESULTS_DEFINITION,
+  COMPANY_SELLER_RESULTS_DEFINITION_V1_ALIAS,
+  COMPANY_SELLER_RESULTS_DEFINITION_V2_ALIAS,
+  type CompanySellerResultRow,
+  type CompanySellerResultsContract,
+} from "@/lib/sales-partner-commercial-product/company-seller-results-contract";
 import { SALES_PARTNER_COMMERCIAL_SURFACE_BASE } from "@/lib/sales-partner-commercial-product/commercial-surfaces";
 import {
   formatLedgerCount,
@@ -64,6 +71,26 @@ function primaryFromMap(map: Record<string, number> | undefined): {
   return { currency, amount: map[currency] ?? 0 };
 }
 
+function moneyMapParts(
+  map: Record<string, number> | undefined,
+  unverifiedLabel: string,
+): string {
+  if (!map || typeof map !== "object") return unverifiedLabel;
+  const keys = Object.keys(map).filter((c) => /^[A-Z]{3}$/.test(c));
+  if (keys.length === 0) return formatMinor(0, null, unverifiedLabel);
+  return keys
+    .map((currency) => formatMinor(map[currency] ?? 0, currency, unverifiedLabel))
+    .join(" · ");
+}
+
+function periodBounds(period: PeriodId): { startIso: string | null; endIso: string | null } {
+  if (period === "all") return { startIso: null, endIso: null };
+  const days = period === "30d" ? 30 : period === "90d" ? 90 : 365;
+  const end = new Date();
+  const start = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+  return { startIso: start.toISOString(), endIso: end.toISOString() };
+}
+
 function periodStartMs(period: PeriodId): number | null {
   if (period === "all") return null;
   const days = period === "30d" ? 30 : period === "90d" ? 90 : 365;
@@ -78,23 +105,50 @@ function monthInPeriod(month: string, startMs: number | null): boolean {
   return point >= startMs;
 }
 
+function statusLabel(
+  status: CompanySellerResultRow["activeStatus"],
+  labels: SalesPartnerCommercialLabels,
+): string {
+  if (status === "active") return labels.sellersStatusActive;
+  if (status === "invited") return labels.sellersStatusInvited;
+  if (status === "suspended") return labels.sellersStatusSuspended;
+  if (status === "inactive") return labels.sellersStatusInactive;
+  return labels.sellersStatusOther;
+}
+
 export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<DashboardResultsView | null>(null);
   const [summary, setSummary] = useState<Agent2ResultsSummary | null>(null);
   const [sellerOverview, setSellerOverview] = useState<SellerOverviewPayload>(null);
-  const [companySellersUnavailable, setCompanySellersUnavailable] = useState(true);
+  const [companyResults, setCompanyResults] = useState<CompanySellerResultsContract | null>(
+    null,
+  );
   const [period, setPeriod] = useState<PeriodId>("30d");
 
   const load = useCallback(() => {
     setLoading(true);
     void (async () => {
       try {
-        const res = await fetch(`/api/app/sales-partner/ledger?surface=sales`, {
-          credentials: "same-origin",
-          cache: "no-store",
-        });
-        const data = (await res.json().catch(() => null)) as {
+        const bounds = periodBounds(period);
+        const companyQuery = new URLSearchParams();
+        if (bounds.startIso) companyQuery.set("periodStart", bounds.startIso);
+        if (bounds.endIso) companyQuery.set("periodEnd", bounds.endIso);
+        companyQuery.set("limit", "100");
+        companyQuery.set("offset", "0");
+
+        const [ledgerRes, companyRes] = await Promise.all([
+          fetch(`/api/app/sales-partner/ledger?surface=sales`, {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+          fetch(`/api/app/sales-partner/company-seller-results?${companyQuery.toString()}`, {
+            credentials: "same-origin",
+            cache: "no-store",
+          }),
+        ]);
+
+        const data = (await ledgerRes.json().catch(() => null)) as {
           ok?: boolean;
           results?: DashboardResultsView;
           agent2?: {
@@ -102,7 +156,8 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
             sellerOverview?: SellerOverviewPayload;
           };
         } | null;
-        if (!res.ok || !data?.ok || !data.results) {
+
+        if (!ledgerRes.ok || !data?.ok || !data.results) {
           setView({
             kind: "unavailable",
             notice: "results_unavailable",
@@ -116,14 +171,26 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
           });
           setSummary(null);
           setSellerOverview(null);
-          setCompanySellersUnavailable(true);
-          return;
+        } else {
+          setView(data.results);
+          setSummary(data.agent2?.resultsSummary ?? null);
+          setSellerOverview(data.agent2?.sellerOverview ?? null);
         }
-        setView(data.results);
-        setSummary(data.agent2?.resultsSummary ?? null);
-        setSellerOverview(data.agent2?.sellerOverview ?? null);
-        // Personal seller overview ≠ company seller results aggregate.
-        setCompanySellersUnavailable(true);
+
+        const companyPayload = (await companyRes.json().catch(() => null)) as {
+          ok?: boolean;
+          results?: CompanySellerResultsContract;
+        } | null;
+        const companyBody = companyPayload?.results ?? null;
+        const knownDefinition =
+          companyBody?.definition === COMPANY_SELLER_RESULTS_DEFINITION ||
+          companyBody?.definition === COMPANY_SELLER_RESULTS_DEFINITION_V2_ALIAS ||
+          companyBody?.definition === COMPANY_SELLER_RESULTS_DEFINITION_V1_ALIAS;
+        if (companyBody && knownDefinition && companyBody.notPersonalSellerOverview === true) {
+          setCompanyResults(companyBody);
+        } else {
+          setCompanyResults(null);
+        }
       } catch {
         setView({
           kind: "unavailable",
@@ -138,12 +205,12 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
         });
         setSummary(null);
         setSellerOverview(null);
-        setCompanySellersUnavailable(true);
+        setCompanyResults(null);
       } finally {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [period]);
 
   useEffect(() => {
     load();
@@ -163,6 +230,21 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
     { id: "12m", label: labels.resultsPeriod12m },
     { id: "all", label: labels.resultsPeriodAll },
   ];
+
+  const companyUnavailable =
+    !companyResults || companyResults.availability === "unavailable" || !companyResults.ok;
+  const companyEmptyVerified = companyResults?.availability === "empty_verified";
+  const companyPageEmpty =
+    !companyUnavailable &&
+    !companyEmptyVerified &&
+    companyResults?.pageState === "page_empty";
+  const companyRows = companyResults?.rows ?? [];
+  const programSellerCount =
+    companyResults?.programTotals.totalSellers ?? companyResults?.pagination.totalSellers ?? null;
+  const sourceFreshnessIso =
+    companyResults?.programTotals.sourceFreshnessOccurredAt ??
+    companyResults?.programTotals.sourceFreshnessAt ??
+    null;
 
   const structure = (() => {
     if (loading || !view) {
@@ -363,35 +445,111 @@ export function SalesPartnerDashboardResultsPanel({ labels }: Props) {
         </div>
 
         <div className="rounded-xl border border-[#E0E3EB] px-3 py-4">
-          <div className="mb-3 flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7950DF]">
-              <Users className="h-4 w-4" aria-hidden />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-[#172033]">{labels.resultsSellerResultsTitle}</p>
-              <p className="text-xs text-[#64748B]">{labels.resultsSellerResultsSubtitle}</p>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7950DF]">
+                <Users className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-[#172033]">{labels.resultsSellerResultsTitle}</p>
+                <p className="text-xs text-[#64748B]">{labels.resultsSellerResultsSubtitle}</p>
+              </div>
             </div>
+            {!companyUnavailable && companyResults ? (
+              <p className="text-xs text-[#64748B]">
+                {labels.resultsSellerProgramTotal.replace(
+                  "{count}",
+                  formatCount(programSellerCount, unverified),
+                )}
+              </p>
+            ) : null}
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-[#E0E3EB] text-xs text-[#64748B]">
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColSeller}</th>
-                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColSales}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColStatus}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColConfirmed}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColEligible}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColRevenue}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColPending}</th>
                   <th className="px-2 py-2 font-medium">{labels.resultsSellerColCommission}</th>
+                  <th className="px-2 py-2 font-medium">{labels.resultsSellerColSettled}</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td colSpan={3} className="px-2 py-4 text-sm text-[#64748B]">
-                    {companySellersUnavailable
-                      ? labels.resultsSellerResultsUnavailable
-                      : labels.resultsEmptyVerified}
-                  </td>
-                </tr>
+                {companyUnavailable ? (
+                  <tr>
+                    <td colSpan={8} className="px-2 py-4 text-sm text-[#64748B]">
+                      {labels.resultsSellerResultsUnavailable}
+                    </td>
+                  </tr>
+                ) : companyEmptyVerified ? (
+                  <tr>
+                    <td colSpan={8} className="px-2 py-4 text-sm text-[#64748B]">
+                      {labels.resultsSellerEmptyVerified}
+                    </td>
+                  </tr>
+                ) : companyPageEmpty || companyRows.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="px-2 py-4 text-sm text-[#64748B]">
+                      {labels.resultsSellerPageEmpty}
+                    </td>
+                  </tr>
+                ) : (
+                  companyRows.map((row) => {
+                    const pending = primaryFromMap(row.commissionPendingMinorByCurrency);
+                    const earnedRow = primaryFromMap(row.commissionEarnedMinorByCurrency);
+                    const settled = primaryFromMap(row.commissionSettledMinorByCurrency);
+                    // Core always returns null displayName — never show user id/email as name.
+                    const sellerLabel = row.displayName?.trim() || unverified;
+                    return (
+                      <tr key={row.sellerMembershipId} className="border-t border-[#E0E3EB]">
+                        <td className="px-2 py-2 text-[#172033]">
+                          <span className="block">{sellerLabel}</span>
+                          {row.orphanMembership ? (
+                            <span className="mt-0.5 block text-xs text-[#B45309]">
+                              {labels.resultsSellerOrphan}
+                            </span>
+                          ) : null}
+                        </td>
+                        <td className="px-2 py-2 text-xs text-[#64748B]">
+                          {statusLabel(row.activeStatus, labels)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {formatCount(row.confirmedSalesCount, unverified)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {formatCount(row.eligibleSalesCount, unverified)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {moneyMapParts(row.netEligibleMinorByCurrency, unverified)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {formatMinor(pending.amount, pending.currency, unverified)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {formatMinor(earnedRow.amount, earnedRow.currency, unverified)}
+                        </td>
+                        <td className="px-2 py-2 tabular-nums text-[#172033]">
+                          {formatMinor(settled.amount, settled.currency, unverified)}
+                        </td>
+                      </tr>
+                    );
+                  })
+                )}
               </tbody>
             </table>
           </div>
+          {sourceFreshnessIso ? (
+            <p className="mt-2 text-xs text-[#64748B]">
+              {labels.resultsSellerFreshness.replace(
+                "{time}",
+                new Date(sourceFreshnessIso).toLocaleString(displayLocale()),
+              )}
+            </p>
+          ) : null}
           {sellerOverview ? (
             <p className="mt-2 text-xs text-[#64748B]">
               {labels.resultsSellerOverviewBody

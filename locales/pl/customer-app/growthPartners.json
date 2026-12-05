@@ -275,7 +275,11 @@
       "suspendedEmpty": "Brak zawieszonych sprzedawców. Historyczne zapisy prowizji pozostają dostępne po zawieszeniu.",
       "invitePreviewTitle": "Co dalej",
       "invitePreviewBody": "Sprzedawca otrzymuje jednorazowy bezpieczny link zaproszenia e-mailem. Istniejące konta Aipify ponownie używają logowania; nowe konta kończą rejestrację i dołączają do programu w ramach licencjonowanej pojemności.",
-      "inviteWriterBlocked": "Rejestracja zaproszeń nie jest jeszcze aktywowana dla tej organizacji. Kontrole pojemności nadal używają danych programu na żywo."
+      "inviteWriterBlocked": "Rejestracja zaproszeń nie jest jeszcze aktywowana dla tej organizacji. Kontrole pojemności nadal używają danych programu na żywo.",
+      "statusInvited": "Zaproszony",
+      "statusSuspended": "Zawieszony",
+      "statusInactive": "Nieaktywny",
+      "statusOther": "Inny"
     },
     "marketing": {
       "title": "Marketing",
@@ -593,7 +597,19 @@
       "recruitmentRecentTitle": "Ostatnie wnioski",
       "recruitmentRecentOpen": "Otwórz wnioski",
       "recruitmentRecentEmpty": "Brak wniosków. Opublikuj stronę rekrutacji, aby przyjmować sprzedawców.",
-      "recruitmentApplicantFallback": "Kandydat"
+      "recruitmentApplicantFallback": "Kandydat",
+      "resultsSellerColRevenue": "Przychód netto",
+      "resultsSellerColPending": "Oczekujące",
+      "resultsSellerColSettled": "Rozliczone",
+      "resultsSellerColStatus": "Status",
+      "resultsSellerEmptyVerified": "Brak aktywności sprzedawców w tym okresie.",
+      "resultsSellerFreshness": "Ostatnia aktualizacja {time}",
+      "resultsSellerTotal": "{count} sprzedawców",
+      "resultsSellerColConfirmed": "Potwierdzona sprzedaż",
+      "resultsSellerColEligible": "Kwalifikująca się sprzedaż",
+      "resultsSellerOrphan": "Brak aktywnego członkostwa",
+      "resultsSellerPageEmpty": "Brak sprzedawców na tej stronie dla wybranych filtrów.",
+      "resultsSellerProgramTotal": "{count} sprzedawców w programie"
     },
     "cancel": "Anuluj",
     "productCommission": {

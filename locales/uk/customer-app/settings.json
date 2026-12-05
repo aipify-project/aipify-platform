@@ -1299,7 +1299,12 @@
       "agreementPlanLabel": "План",
       "agreementRenewalLabel": "Поновлення",
       "salesPartnerMonthlyHint": "Sales Partner ({plan}) поновлюється щомісяця окремо",
-      "salesPartnerMonthlySeparate": "Щомісячна угода Sales Partner"
+      "salesPartnerMonthlySeparate": "Щомісячна угода Sales Partner",
+      "paymentAddressPartial": "Часткова адреса для рахунку",
+      "paymentAddressPartialHint": "Дані неповні й не показуються як перевірений юридичний платіжний профіль.",
+      "paymentAddressCompleteCta": "Доповнити адресу для рахунку",
+      "overCapacityNotice": "Використання перевищує включену ємність. Доступ не блокується лише з цієї панелі — перегляньте місця та інсталяції з адміністратором.",
+      "capacityPackageSeparateHint": "Тривалість угоди та ємність продукту розділені. Довічна тривалість не означає необмежену ємність."
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

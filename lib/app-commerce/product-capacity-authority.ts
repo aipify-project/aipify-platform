@@ -56,8 +56,8 @@ export const CORE_PLAN_CAPACITY_SNAPSHOT = {
 } as const;
 
 /**
- * Why KUNDE Lifetime retained Business 25/10/10:
- * 1) provision_unonight_lifetime_subscription updated plan_key/billing_cycle to lifetime
+ * Why TENANT Lifetime can retain prior Business 25/10/10 ceilings:
+ * 1) lifetime provision RPC updated plan_key/billing_cycle to lifetime
  *    but did not rewrite max_* columns — prior Business ceilings remained on subscriptions.
  * 2) platform commercial plan assign uses
  *    max_users = coalesce(v_plan.max_users, s.max_users)

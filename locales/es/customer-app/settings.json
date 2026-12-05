@@ -326,7 +326,12 @@
       "agreementPlanLabel": "Plan",
       "agreementRenewalLabel": "Renovación",
       "salesPartnerMonthlyHint": "Sales Partner ({plan}) se renueva mensualmente por separado",
-      "salesPartnerMonthlySeparate": "Acuerdo mensual de Sales Partner"
+      "salesPartnerMonthlySeparate": "Acuerdo mensual de Sales Partner",
+      "paymentAddressPartial": "Dirección de factura parcial",
+      "paymentAddressPartialHint": "Los datos están incompletos y no se muestran como un perfil de facturación legal verificado.",
+      "paymentAddressCompleteCta": "Completar dirección de factura",
+      "overCapacityNotice": "El uso supera la capacidad incluida. El acceso no se bloquea solo desde este panel: revise plazas e instalaciones con el administrador.",
+      "capacityPackageSeparateHint": "La duración del acuerdo y la capacidad del producto son independientes. La duración de por vida no implica capacidad ilimitada."
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",

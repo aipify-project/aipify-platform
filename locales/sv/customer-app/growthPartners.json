@@ -779,7 +779,11 @@
       "suspendedEmpty": "Inga avstängda säljare. Historiska provisionsposter finns kvar efter avstängning.",
       "invitePreviewTitle": "Vad händer härnäst",
       "invitePreviewBody": "Säljaren får en engångs säker inbjudningslänk via e-post. Befintliga Aipify-konton återanvänder inloggning; nya konton slutför registrering och går med i detta program inom licensierad kapacitet.",
-      "inviteWriterBlocked": "Inbjudningsregistrering är inte aktiverad för den här organisationen ännu. Kapacitetskontroller använder fortfarande live programdata."
+      "inviteWriterBlocked": "Inbjudningsregistrering är inte aktiverad för den här organisationen ännu. Kapacitetskontroller använder fortfarande live programdata.",
+      "statusInvited": "Inbjuden",
+      "statusSuspended": "Avstängd",
+      "statusInactive": "Inaktiv",
+      "statusOther": "Övrigt"
     },
     "marketing": {
       "title": "Marknadsföring",
@@ -1097,7 +1101,19 @@
       "recruitmentRecentTitle": "Senaste ansökningar",
       "recruitmentRecentOpen": "Öppna ansökningar",
       "recruitmentRecentEmpty": "Inga ansökningar ännu. Publicera rekryteringssidan för att ta emot säljare.",
-      "recruitmentApplicantFallback": "Sökande"
+      "recruitmentApplicantFallback": "Sökande",
+      "resultsSellerColRevenue": "Nettointäkt",
+      "resultsSellerColPending": "Väntande",
+      "resultsSellerColSettled": "Reglerad",
+      "resultsSellerColStatus": "Status",
+      "resultsSellerEmptyVerified": "Ingen säljaraktivitet under perioden.",
+      "resultsSellerFreshness": "Senast uppdaterad {time}",
+      "resultsSellerTotal": "{count} säljare",
+      "resultsSellerColConfirmed": "Bekräftad försäljning",
+      "resultsSellerColEligible": "Kvalificerad försäljning",
+      "resultsSellerOrphan": "Inget aktivt medlemskap",
+      "resultsSellerPageEmpty": "Inga säljare på den här sidan för valda filter.",
+      "resultsSellerProgramTotal": "{count} säljare i programmet"
     },
     "cancel": "Avbryt",
     "productCommission": {

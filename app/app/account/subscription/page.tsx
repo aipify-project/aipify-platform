@@ -29,6 +29,7 @@ import {
   pickBestInvoiceAddress,
   readStripeCheckoutCustomerAddress,
 } from "@/lib/app-commerce/invoice-address-from-payment-events";
+import type { CommercialInvoiceProfileRead } from "@/lib/app-commerce/agent2-commercial-read-contract";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 
 type PageProps = {
@@ -70,6 +71,17 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
     city: string | null;
     country: string | null;
   } | null = null;
+  let invoiceProfile: CommercialInvoiceProfileRead = {
+    quality: "unavailable",
+    street: null,
+    postalCode: null,
+    city: null,
+    country: null,
+    source: "none",
+    placeholderSuppressed: false,
+    missingFields: ["street", "postalCode", "city", "country"],
+    isCompleteLegalBillingProfile: false,
+  };
   try {
     const orgResult = await supabase.rpc("get_app_organization_context");
     const org = parseAppOrganizationContext(orgResult.data);
@@ -104,7 +116,18 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
         paymentProfile,
         stripeCheckout,
       });
-      // Only a complete legal billing profile is shown as the invoice address.
+      invoiceProfile = {
+        quality: best.quality,
+        street: best.street,
+        postalCode: best.postalCode,
+        city: best.city,
+        country: best.country,
+        source: best.source,
+        placeholderSuppressed: best.quality === "needs_verification",
+        missingFields: best.missingFields,
+        isCompleteLegalBillingProfile: best.isCompleteLegalBillingProfile,
+      };
+      // Only a complete legal billing profile is shown as the verified invoice address.
       // Partial Stripe checkout (e.g. postal+country) must not appear as verified.
       if (best.isCompleteLegalBillingProfile) {
         paymentAddress = {
@@ -119,6 +142,17 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
     }
   } catch {
     paymentAddress = null;
+    invoiceProfile = {
+      quality: "unavailable",
+      street: null,
+      postalCode: null,
+      city: null,
+      country: null,
+      source: "none",
+      placeholderSuppressed: false,
+      missingFields: ["street", "postalCode", "city", "country"],
+      isCompleteLegalBillingProfile: false,
+    };
   }
 
   const tabLabels = {
@@ -160,6 +194,7 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
           invoiceLabels={buildEnterpriseInvoicingLabels(t, "customerApp")}
           existingWebsiteHostnames={existingWebsiteHostnames}
           paymentAddress={paymentAddress}
+          invoiceProfile={invoiceProfile}
         />
       </Suspense>
     </AppHubShell>

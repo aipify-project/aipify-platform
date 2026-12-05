@@ -1,0 +1,108 @@
+AIPIFY_APP_SUBSCRIPTION_SALES_PARTNER_OWNER_QA_V3_CONTINUATION — Agent 2 RESULT
+Date: 2026-12-05
+Repo: aipify-project/aipify-platform
+Branch tip (this delivery): cebb3faa6567dca6de5a54e026d9bd0daa8eb321 (RESULT content tip; PR head advances with follow-up seals)
+PR: https://github.com/aipify-project/aipify-platform/pull/809 (OPEN)
+Feature owner: CUSTOMER APP
+
+────────────────────────────────────────
+RELEASE / COORDINATION
+────────────────────────────────────────
+#802 Owner QA Final Closure V2 — already LIVE on main (fdac36a14). Not rebuilt.
+#804 Owner QA V3 — MERGED squash 0cd3db165885adacf6436ac0dd88eb0dde9bb9dd
+  (from HEAD a2245ae94af8661d3ec215a24927be444bd60aaa). PR Vercel gates were SUCCESS;
+  Production statuses at RESULT: aipify-platform-iz5z=success, aipify-platform=pending —
+  do NOT declare LIVE until both projects are READY and alias/ancestry confirmed.
+#809 this continuation — OPEN; reported HEAD cebb3faa6567dca6de5a54e026d9bd0daa8eb321.
+#805 Agent 1 Payment/license Owner QA Closure V2 — still OPEN at RESULT time
+  (tip observed 100d320b4…). Agent 2 integrated the published read-contract + invoice
+  address helpers from #805 without taking portal resolver route changes, assignment
+  path matrix, or protected SQL seed candidates.
+#803 Agent 4 company seller results Core contract — already on main (82c3f4928).
+  Agent 2 wired Results UI to GET /api/app/sales-partner/company-seller-results.
+
+────────────────────────────────────────
+ABONNEMENT / LISENSER (tabs preserved)
+────────────────────────────────────────
+Source of truth integrated:
+  lib/app-commerce/agent2-commercial-read-contract.ts
+  contractId=agent2_commercial_subscription_read_v2
+  + product-capacity-authority.ts
+  + invoice-address-from-payment-events.ts (pickBestInvoiceAddress)
+
+UI changes:
+  /app/account/subscription page classifies invoiceProfile via Agent 1 helpers;
+  only isCompleteLegalBillingProfile is passed as verified paymentAddress.
+  Partial (e.g. postal+country) → quality=partial, not shown as verified legal address.
+  Capacity tab: duration ≠ capacity hint; lifetime no longer presents unlimited capacity;
+  over-capacity notice without lockout claim; SP sellers remain separate meter.
+  Payment tab: partial address status + completion hint; fixed/open/upcoming remain separate.
+
+Not invented:
+  Kompis 1/1/1 not forced as live entitlement (Agent 1 LIVE vs proposed YES_F rule).
+  No hardcoded 499 / capacity / renewal money.
+  Populated Agent2CommercialReadModel builder still owned by Agent 1 Core path —
+  UI consumes contract rules + invoice profile quality now; full field populate awaits
+  Agent 1 merge/#805 Production path.
+
+────────────────────────────────────────
+FAKTURAER / BETALING
+────────────────────────────────────────
+Invoices tab still uses CommerceInvoicesPanel → /api/app-commerce/invoices (same as nav).
+Portal CTA still /api/billing/create-portal-session — Agent 1 owns resolver; not forked.
+No Stripe writes / no payment creation in this delivery.
+Staging portal/receipt visual session: NOT_RUN (auth session unavailable in agent).
+
+────────────────────────────────────────
+SALES PARTNER
+────────────────────────────────────────
+Preserved #802 surfaces. Results seller table now reads company aggregate contract
+  (merchant_company_seller_results_v1) — not personal seller overview.
+Period filters reload company-seller-results; KPIs/chart structure always visible;
+currencies never cross-summed; unavailable vs empty_verified distinguished.
+SQL candidate for company seller RPC still requires separate owner YES (Agent 4 pack) —
+until applied, UI shows honest unavailable (not demo figures).
+
+Agent 3 messaging / Agent 1 store readiness — dependencies unchanged; not duplicated.
+
+────────────────────────────────────────
+DESIGN / I18N
+────────────────────────────────────────
+AppLayoutClasses / 1560 / purple wells / green selection preserved.
+New strings in settings.json + growthPartners.json for en/no/sv/da/pl/uk/es.
+No repo-wide redesign.
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+PASS: tsx lib/app-commerce/product-capacity-authority.test.ts
+PASS: tsx lib/sales-partner-commercial-product/company-seller-results-contract.test.ts
+PASS: pickBestInvoiceAddress partial 5008/NO → isCompleteLegalBillingProfile=false
+PASS: tsc --noEmit (no errors on touched surfaces)
+Staging authenticated visual: NOT_RUN
+Owner visual after LIVE: PENDING
+
+────────────────────────────────────────
+COMPLETENESS FLAGS
+────────────────────────────────────────
+FUNCTIONAL_COMPLETE=false
+CORE_INTEGRATION_COMPLETE=false
+  (Agent 1 #805 not merged; company seller SQL not YES-applied; Production #804 pending)
+DESIGN_COMPLETE=false
+LAYOUT_COMPLETE=false
+I18N_COMPLETE=false
+VISUAL_QA_COMPLETE=false
+OWNER_REQUIREMENTS_COMPLETE=false
+OWNER_QA_COMPLETE=false
+OVERALL_COMPLETE=false
+
+────────────────────────────────────────
+DEPENDENCIES / OWNER NEXT
+────────────────────────────────────────
+1) Confirm #804 Production READY + alias on both Vercel projects → then LIVE for V3 base.
+2) Merge #805 when green; reconcile any remaining subscription page diffs with this continuation.
+3) Owner YES for company seller results SQL candidate if Results must leave unavailable.
+4) Staging auth visual for subscription 7 tabs + SP Results company table + portal/receipt.
+5) Do not present proposed starter 1/1/1 as live until Agent 1 Production data YES.
+
+STOP

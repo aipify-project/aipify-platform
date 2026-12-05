@@ -779,7 +779,11 @@
       "suspendedEmpty": "Ingen suspenderte selgere. Historiske provisjonsoppføringer forblir tilgjengelige etter suspensjon.",
       "invitePreviewTitle": "Hva skjer videre",
       "invitePreviewBody": "Selgeren mottar en engangs sikker invitasjonslenke på e-post. Eksisterende Aipify-kontoer gjenbruker innlogging; nye kontoer fullfører registrering og blir med i dette programmet innen lisensiert kapasitet.",
-      "inviteWriterBlocked": "Invitasjonsregistrering er ikke aktivert for denne organisasjonen ennå. Kapasitetskontroller bruker fortsatt live programdata."
+      "inviteWriterBlocked": "Invitasjonsregistrering er ikke aktivert for denne organisasjonen ennå. Kapasitetskontroller bruker fortsatt live programdata.",
+      "statusInvited": "Invitert",
+      "statusSuspended": "Suspendert",
+      "statusInactive": "Inaktiv",
+      "statusOther": "Annet"
     },
     "marketing": {
       "title": "Markedsføring",
@@ -1097,7 +1101,19 @@
       "recruitmentRecentTitle": "Siste søknader",
       "recruitmentRecentOpen": "Åpne søknader",
       "recruitmentRecentEmpty": "Ingen søknader ennå. Publiser rekrutteringssiden for å motta selgere.",
-      "recruitmentApplicantFallback": "Søker"
+      "recruitmentApplicantFallback": "Søker",
+      "resultsSellerColRevenue": "Netto omsetning",
+      "resultsSellerColPending": "Ventende",
+      "resultsSellerColSettled": "Oppgjort",
+      "resultsSellerColStatus": "Status",
+      "resultsSellerEmptyVerified": "Ingen selgeraktivitet i denne perioden.",
+      "resultsSellerFreshness": "Sist oppdatert {time}",
+      "resultsSellerTotal": "{count} selgere",
+      "resultsSellerColConfirmed": "Bekreftede salg",
+      "resultsSellerColEligible": "Kvalifiserte salg",
+      "resultsSellerOrphan": "Ingen aktivt medlemskap",
+      "resultsSellerPageEmpty": "Ingen selgere på denne siden for valgte filtre.",
+      "resultsSellerProgramTotal": "{count} selgere i programmet"
     },
     "cancel": "Avbryt",
     "productCommission": {

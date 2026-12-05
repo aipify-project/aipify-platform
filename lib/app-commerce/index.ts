@@ -33,6 +33,7 @@ export {
 } from "./agent2-commercial-read-contract";
 export type {
   Agent2CommercialReadModel,
+  CommercialInvoiceProfileRead,
   CommercialPortalReadiness,
 } from "./agent2-commercial-read-contract";
 export {
