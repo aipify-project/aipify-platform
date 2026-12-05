@@ -23,6 +23,7 @@ type Props = {
     empty: string;
     stats: Record<string, string>;
     unavailable: string;
+    availabilityNote: string;
     locale: string;
   };
 };
@@ -79,33 +80,63 @@ export function TaxVerificationPanel({ labels }: Props) {
         })}
       </dl>
 
-      <Section title={labels.customerType} items={sessions} render={(item) => (
+      <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
+        {labels.availabilityNote}
+      </p>
+
+      <Section
+        title={labels.customerType}
+        empty={labels.unavailable}
+        items={sessions}
+        render={(item) => (
         <p className="text-sm">{String(item.customer_type)} · {String(item.company_name || labels.unavailable)} · {String(item.country)} · {formatEconomyPercent(item.vat_rate as number | string | null, labels.locale).state === "value" ? (formatEconomyPercent(item.vat_rate as number | string | null, labels.locale) as { text: string }).text : labels.unavailable} · {String(item.validation_status)}</p>
       )} />
 
-      <Section title={labels.validationLogs} items={validations} render={(item) => (
-        <p className="text-sm">{String(item.validation_source)} · {String(item.business_number)} · {String(item.validation_status)} · {String(item.registry_name || "—")}</p>
+      <Section
+        title={labels.validationLogs}
+        empty={labels.unavailable}
+        items={validations}
+        render={(item) => (
+        <p className="text-sm">{String(item.validation_source)} · {String(item.business_number)} · {String(item.validation_status)} · {String(item.registry_name || labels.unavailable)}</p>
       )} />
 
-      <Section title={labels.invoiceHistory} items={invoices} render={(item) => (
+      <Section
+        title={labels.invoiceHistory}
+        empty={labels.unavailable}
+        items={invoices}
+        render={(item) => (
         <p className="text-sm">{String(item.invoice_reference)} · {String(item.customer_type)} · VAT {String(item.vat_rate)}% · {item.reverse_charge ? labels.reverseCharge : labels.vatApplied}</p>
       )} />
 
-      <Section title={labels.auditLogs} items={audit} render={(item) => (
+      <Section
+        title={labels.auditLogs}
+        empty={labels.unavailable}
+        items={audit}
+        render={(item) => (
         <p className="text-sm">{String(item.event_type)} — {String(item.summary)}</p>
       )} />
     </div>
   );
 }
 
-function Section({ title, items, render }: { title: string; items: Record<string, unknown>[]; render: (item: Record<string, unknown>) => ReactNode }) {
+function Section({
+  title,
+  items,
+  render,
+  empty,
+}: {
+  title: string;
+  items: Record<string, unknown>[];
+  render: (item: Record<string, unknown>) => ReactNode;
+  empty: string;
+}) {
   return (
     <section>
       <h2 className="font-semibold text-zinc-900">{title}</h2>
       <div className="mt-3 space-y-2">
         {items.length ? items.map((item, i) => (
           <div key={i} className="rounded-lg border border-zinc-100 bg-zinc-50 px-3 py-2">{render(item)}</div>
-        )) : <p className="text-sm text-zinc-500">—</p>}
+        )) : <p className="text-sm text-zinc-500">{empty}</p>}
       </div>
     </section>
   );

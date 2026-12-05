@@ -2,12 +2,17 @@
 
 import { useEffect, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { Mail, Megaphone, Percent, Settings2, Store } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SalesPartnerRecruitmentSettingsPanel } from "./SalesPartnerRecruitmentSettingsPanel";
 import { SalesPartnerEmailTemplatesAdminPanel } from "./SalesPartnerEmailTemplatesAdminPanel";
 import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesPanel";
 import { CommerceIntegrationCenterPanel } from "./CommerceIntegrationCenterPanel";
+import {
+  SettingsPageHeader,
+  SettingsTabNav,
+  type SettingsTabItem,
+} from "./settings/SalesPartnerSettingsChrome";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { isValidLocale, type Locale } from "@/lib/i18n/config";
 
@@ -37,12 +42,11 @@ const VISIBLE_TABS: VisibleSettingsTab[] = [
 ];
 
 /**
- * Settings hub — horizontal subtabs only (no left-nav proliferation).
+ * Settings Center — horizontal icon+label tabs (PR #869 chrome).
  * Visible: Recruitment · Commission rules · Tracking and store · Sales emails.
  * Legacy ?tab=program|settlement deep links redirect to functional destinations.
- * Program capacity remains on authoritative license/entitlement (Sellers + Core snapshot).
- * Settlement administration remains under Sales → Settlements.
- * PR #869: green selected outlines preserved.
+ * Program capacity: authoritative license/entitlement (Sellers + Core snapshot).
+ * Settlement administration: Sales → Settlements.
  */
 export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName }: Props) {
   const params = useSearchParams();
@@ -73,26 +77,30 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
     }
   }, [tab, router]);
 
-  const tiles: Array<{ id: VisibleSettingsTab; label: string; href: string }> = [
+  const tabs: SettingsTabItem[] = [
     {
       id: "recruitment",
       label: labels.settingsTabRecruitment,
       href: "/app/sales-partner/settings?tab=recruitment",
+      icon: Megaphone,
     },
     {
       id: "commission",
       label: labels.salesHubTabRules,
       href: "/app/sales-partner/settings?tab=commission",
+      icon: Percent,
     },
     {
       id: "tracking",
       label: labels.settingsTabTracking,
       href: "/app/sales-partner/settings?tab=tracking",
+      icon: Store,
     },
     {
       id: "communication",
       label: labels.settingsTabCommunication,
       href: "/app/sales-partner/settings?tab=communication",
+      icon: Mail,
     },
   ];
 
@@ -110,32 +118,17 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold">{labels.settingsTitle}</h1>
-        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.settingsSubtitle}
-        </p>
-      </header>
+      <SettingsPageHeader
+        title={labels.settingsTitle}
+        subtitle={labels.settingsIntro ?? labels.settingsSubtitle}
+        icon={Settings2}
+      />
 
-      <nav className="flex flex-wrap gap-2" aria-label={labels.settingsTitle}>
-        {tiles.map((t) => {
-          const selected = t.id === visibleTab;
-          return (
-            <Link
-              key={t.id}
-              href={t.href}
-              className={`rounded-xl px-3 py-2 text-sm font-medium ${
-                selected
-                  ? "border-2 border-emerald-500 bg-white"
-                  : "border border-[color:var(--aipify-border)] bg-white"
-              }`}
-              aria-current={selected ? "page" : undefined}
-            >
-              {t.label}
-            </Link>
-          );
-        })}
-      </nav>
+      <SettingsTabNav
+        ariaLabel={labels.settingsTabsAria ?? labels.settingsTitle}
+        tabs={tabs}
+        activeId={visibleTab}
+      />
 
       {visibleTab === "recruitment" ? (
         <SalesPartnerRecruitmentSettingsPanel

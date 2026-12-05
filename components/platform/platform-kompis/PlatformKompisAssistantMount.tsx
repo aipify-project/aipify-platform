@@ -9,12 +9,18 @@ export function PlatformKompisAssistantMount({
   workspace,
   locale,
   compact = false,
+  experience = "default",
 }: {
   labels: PlatformKompisAssistantLabels;
   workspace: PlatformKompisWorkspace;
   locale: string;
   /** Icon-forward launcher for dense partner topbars. */
   compact?: boolean;
+  /**
+   * Platform Admin premium chat only. APP / partners must keep `default`
+   * so customer Kompis UI is unchanged.
+   */
+  experience?: "default" | "platform_premium";
 }) {
   return (
     <PlatformKompisAssistantShell
@@ -22,6 +28,7 @@ export function PlatformKompisAssistantMount({
       workspace={workspace}
       locale={locale}
       compact={compact}
+      experience={experience}
     />
   );
 }

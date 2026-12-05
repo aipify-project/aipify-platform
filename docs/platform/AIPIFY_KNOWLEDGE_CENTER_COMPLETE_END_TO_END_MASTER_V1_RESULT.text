@@ -1,0 +1,137 @@
+AIPIFY_KNOWLEDGE_CENTER_COMPLETE_END_TO_END_MASTER_V1_RESULT
+Date: 2026-12-05
+Agent: 5
+COMPLETE=false
+
+PR: https://github.com/aipify-project/aipify-platform/pull/859
+Branch: agent/knowledge-category-audience-final
+Aliases: aipify.ai / www.aipify.ai (verify after LIVE merge)
+
+========================================================================
+REQUIREMENT MATRIX
+========================================================================
+
+1. AUTHORIZED STAGING SQL (projection)
+PASS — applied once with preflight/postflight
+  Token: YES_STAGING_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_V1_AUEDUGIH
+  Target: auedugihkduoaikfusqe
+  Forward SHA256: 65222f585f9c8ba28ab63f5e4b4541497af4f47c174b143bbf74779edc70e8b1
+  Rollback SHA256: 54914f1ff818e19f96940d83d8980ca45907fe953c29576574cb2203ecdfe309
+  Evidence: docs/platform/AIPIFY_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_STAGING_APPLY_RESULT.text
+  Preflight projection keys: 0 → Postflight has_cat/ext/locale/sub/own: true
+  Published count unchanged: 2 (Staging)
+  Automatic rollback: not run
+
+2. COMPLETE CORE KNOWLEDGE CONTRACT
+PARTIAL / BLOCKED on remaining YES
+  PASS (code): parse/types project external_id, locale, category, subcategory, ownership, audiences, product/panel, canonical_url, source_ref, source_content_hash
+  PASS (Staging projection): list projection includes category/external_id/locale after §1
+  FAIL until YES: create_article still omits category (ck=0 Staging/Production)
+  FAIL until YES: import omits product_refs/panel_refs/canonical/source_ref/hash
+  FAIL until YES: update_article_metadata action absent until remaining pack
+  Sealed Staging remaining YES pack + Production consolidated YES pack (see §12)
+
+3. COMPLETE CATEGORY MANAGEMENT
+PARTIAL
+  PASS: Core list/upsert/archive RPCs + API routes
+  PASS (this PR): create/rename/archive/reorder now call Core when persistence=core (was session-only)
+  PASS: localized labels via faqAdmin.categoryLabels; expand/collapse tree; filters; unassigned label
+  PASS: archive does not delete knowledge rows
+  BLOCKED/NOT_RUN: authenticated actor proof of create→reload persistence
+  NOT_RUN: per-locale category display names table (single label column; coordinate Agent 3 for i18n labels)
+
+4. COMPLETE CSV IMPORT CENTER
+PARTIAL
+  PASS: FAQ/article templates, multi-file preview, Unicode, row diagnostics, draft-only, duplicate/conflict codes
+  PASS: missing category invalid (never invents General)
+  PASS (this PR): import payload includes product_keys/panel_keys/canonical_url/source_ref
+  BLOCKED until Staging remaining YES: Core import persistence of product/panel/canonical/hash
+  PASS (unit): duplicate prevention / distribution isolation tests
+  NOT_RUN: large multi-file Staging E2E batch with authenticated actor
+
+5. LANGUAGE AND TRANSLATION MANAGEMENT
+PARTIAL
+  PASS: authoritative locale registry filters; actual variant locale counts; identity grouping
+  PASS: outdated only via review_needed (source_hash ready after YES)
+  PASS: independent multilingual questions are separate identities (pkcsv slug contract)
+  NOT_RUN: seven-translation family authenticated E2E
+  BLOCKED: source_content_hash Core column until remaining YES
+
+6. FAQ AND ARTICLE EDITOR
+PARTIAL
+  PASS: create/save draft/reload/search/combined filters/audience picker green outline/archive/submit/approve/publish buttons
+  PASS (this PR): empty selection state; no General invent; save metadata action for selected row
+  BLOCKED until YES: update_article_metadata + create category persistence in Core create_article
+  NOT_RUN: unsaved-change guard; version history UI; restore; authenticated session reload proof
+
+7. ALL SEVEN TABS
+PARTIAL / NOT_RUN authenticated
+  Overview / FAQ / Articles / Videos / Evolution / Classification / History wired in KnowledgeCenterWorkspace
+  Videos/classification preserved (no rebuild)
+  NOT_RUN: authenticated walk of every tab with live data proof
+
+8. RECOVER FIVE OWNER QA RECORDS
+PASS (prep) / BLOCKED (Production apply)
+  RO before: audiences correct; category/external_id/locale NULL
+  Sealed Production consolidated pack includes exact five-slug backfill only
+  Do not delete/reimport
+
+9. SECURITY AND DISTRIBUTION
+PASS (code + unit)
+  ownership aipify_internal; draft not in customer retrieval; bulk publication disabled
+  No APP/public Kompis runtime changes in this assignment
+  UnoNight FAQ mutation: none performed
+
+10. DESIGN AND LOCALIZATION
+PARTIAL
+  PASS: purple icons, green selected outlines, three-column admin, editorEmptySelection locales en/no/sv/da/pl/uk/es
+  NOT_RUN: full visual QA on LIVE aliases after merge
+
+11. END-TO-END ACCEPTANCE (A–O)
+  A NOT_RUN (needs Staging remaining + actor)
+  B NOT_RUN
+  C PASS (unit) / NOT_RUN (Staging actor)
+  D PASS (unit)
+  E BLOCKED until Core contract remaining YES
+  F PASS (unit filters) / NOT_RUN actor
+  G PARTIAL (UI→API wired; actor NOT_RUN)
+  H PARTIAL
+  I PARTIAL (hash column pending YES)
+  J PASS (distribution unit) / NOT_RUN actor isolation
+  K NOT_RUN
+  L PASS (unit)
+  M PASS (no mutation)
+  N BLOCKED — no authenticated actor session available; owner QA path required
+  O NOT_RUN actor
+
+12. REMAINING PROTECTED YES LINES (exact)
+  A) Staging remaining (apply after this RESULT push):
+     YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+     AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_EXECUTE=1
+     AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+     Apply SHA256 0117e4cf61eb35286404d0e0879339dccd722bba73a732476a5462e60aab1aac
+     Rollback SHA256 85c23bc8a647f97f14c48ca49cfc473e59bdcacc5e531a100ec86622c4730c60
+
+  B) Production consolidated (after Staging remaining PASS):
+     YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V1_QBCQOIX
+     AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_EXECUTE=1
+     AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+     Apply SHA256 99749299ee797436022ceb78b21ee06a82baba4eff3ec1054b3d21613cb1c321
+     Rollback SHA256 e0d7f605d7899339424f8aaf89df4cbe8ebb85823f1621fcc0e64f8b76190b43
+
+13. OWNER QA INSTRUCTIONS (after YES applies + LIVE)
+  1. Staging: apply remaining YES → import mixed CSV → create category → assign → reload
+  2. Production: apply consolidated YES → open FAQ → DA+Support+Tickets → owner-qa-support-da with Platform Support selected
+  3. NO+Install+WordPress → owner-qa-install-no with Platform Admin + Platform Support
+  4. Confirm five drafts only; language counts unchanged; 6451 FAQ preserved
+  5. Walk all seven tabs; confirm no customer Kompis leak
+  6. AUTHENTICATED_ACTOR_E2E required before COMPLETE=true
+
+FLAGS
+PRODUCTION_SQL_WITHOUT_YES=NO
+PRODUCTION_FIXTURES=NO
+BULK_PUBLICATION=NO
+UNONIGHT_MUTATION=NO
+PAID_AI_CALLS=NO
+AUTOMATIC_ROLLBACK=NO
+Premium Chat V2 / Global Analytics: not started

@@ -1,0 +1,146 @@
+# AIPIFY PLATFORM DASHBOARD + OPERATIONS CENTER COMPLETE MASTER V1 — Agent 2 RESULT
+Date: 2026-12-05
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-dashboard-ops-complete-v1-20261205
+Worktree: /Users/veltrix/Development/aipify-platform-dashboard-ops-complete-v1-20261205
+Base: origin/main (includes #844 Dashboard CODE_LIVE `30f57dce9`, #856/#862 Turbopack rules)
+
+## STATUS FLAGS (separate)
+
+| Flag | Value | Notes |
+|------|-------|-------|
+| CODE_LIVE | true | #864 `13299561b` + typefix #866 `042548692` on main; Production READY both aliases |
+| OPERATIONAL | partial | Ops overview + health APIs hardened; finance series/MRR wired; install module labels + stale honesty; owner session still required for live smoke |
+| AUTHENTICATED_E2E | BLOCKED | No owner Platform Admin session in agent environment |
+| VISUAL_QA | BLOCKED | Owner Safari path required |
+| OVERALL_COMPLETE | false | CODE_LIVE true; E2E/visual + Agent 3/5 source blockers remain |
+
+## Production LIVE (verified once)
+
+| Project | Deploy ID | Alias | Status | Git |
+|---------|-----------|-------|--------|-----|
+| aipify-platform | `dpl_BVoUJ4CSMG4nx6Hbiaduq7dCYfG2` | app.aipify.ai | Ready | main `042548692` (#866) |
+| aipify-platform-iz5z | `dpl_2uemK2ppS9hBnQH7XmrCrrPkLS61` | aipify.ai / www / super | Ready | same window |
+
+Prior failed deploy for #864 alone: `dpl_E3fadt1NGye7y9eDZAed92s6izyf` (typecheck) — fixed by #866.
+
+PRs: https://github.com/aipify-project/aipify-platform/pull/864 · https://github.com/aipify-project/aipify-platform/pull/866
+
+Build counts this job: local Next full builds 0; Vercel Production attempts ≈4 observed (1 Error #864, 1 Ready #866 per project + prior Ready noise on main).
+
+## Requirement matrix (start)
+
+### Dashboard D01–D48 (delta vs #844)
+
+| Area | Prior (#844) | This delivery | State |
+|------|--------------|---------------|-------|
+| Six tabs + period URL | delivered | preserved | PASS |
+| Today / 24h KPIs | delivered | preserved | PASS |
+| Period cash charts | unavailable hardcoded | consume finance-metrics series API | PARTIAL — runtime value/unavailable from Core |
+| MRR/ARR | unavailable copy | finance-metrics MRR contract | PARTIAL — shows unavailable when zero eligible recurring |
+| Product revenue bars | unavailable | unchanged (Agent 5/product series) | BLOCKED source |
+| Aipify Live | unavailable | unchanged (Agent 5 Analytics) | BLOCKED source |
+| Support critical | unavailable | unchanged (Agent 3) | BLOCKED source |
+| Deep links Customer/License | preserved | no break | PASS code |
+| Locales 7 | delivered | + salesTrend/MRR labels | PASS |
+| Owner visual | blocked | still blocked | BLOCKED |
+
+### Operations T01–T13 / design
+
+| Tab | Prior symptom | Fix | State |
+|-----|---------------|-----|-------|
+| Overview | client RPC load failure | `GET /api/platform/operations/overview` + partial + shared health projection | PASS code; E2E BLOCKED |
+| Platform status | API/RPC hard fail UI | honest `coreContractMissing` + projection; no fake zeros | PASS code; E2E BLOCKED |
+| Installations | raw module codes; 0 problems + attention | module catalog i18n; issuesDetected null without fresh sync; AipifyStatusBadge | PASS code |
+| Hendelseslogg | Action Center feed | preserved read-only + Action Center link | PASS (prior); provenance note retained |
+| Pilot | read-only UnoNight | unmodified activation | PASS (no change) |
+| Shared health projection | missing | `lib/platform/operations-health-projection.ts` | PASS unit |
+| Dynamic module registry | raw keys | `lib/platform/module-display.ts` + T05 fixture helpers | PASS unit |
+| T02 RBAC | server APIs | 401/403 fail-closed | PASS code |
+| T10 locales | — | moduleCatalog + dashboardHub keys en/no/sv/da/pl/uk/es | PASS |
+| T11/T13 visual/LIVE | — | blocked / pending merge | BLOCKED / pending |
+
+## Root causes (Operations load failures)
+
+1. **Overview:** Client-side multi-RPC (`get_platform_dashboard_snapshot` + metrics) failed closed on any snapshot miss; no shared health fallback. Fixed by server route with partial load when snapshot OR health usable; session optional.
+2. **Platform status:** API returned 400 on RPC errors → full-page loadError. Missing RPC now returns honest `coreContractMissing` + projection unavailable (no fabricated 0 KPIs). Unauthorized → 401/403.
+
+## Data source matrix
+
+| Surface | Source | Notes |
+|---------|--------|-------|
+| Dashboard KPIs | `GET /api/platform-portal/dashboard` | unchanged |
+| Dashboard cash series | `GET /api/platform/billing/finance-metrics?view=series` | finance_metrics_v1_20261205; per-currency; no FX mix |
+| Dashboard MRR/ARR | `GET /api/platform/billing/finance-metrics?view=mrr` | unavailable when no eligible recurring |
+| Ops Overview | `GET /api/platform/operations/overview` | snapshot + metrics + health projection |
+| Platform status | `GET /api/platform-health-operations-center/overview` | + shared projection |
+| Installations | `list_platform_installations` | labels via module catalog |
+| Audit | `list_platform_actions` via PlatformActionsListPanel | history only |
+| Pilot | existing UnoNight panels | no activation |
+
+## Dynamic module registration (onboarding)
+
+1. Add module once to `MODULE_CATALOG` / Core module registry (canonical).
+2. Add `platform.moduleCatalog.<key>` in all active locales.
+3. Installations + filters pick up labels via `buildModuleCatalogLabels` / `resolveModuleDisplayLabel` — no per-panel hardcoded lists.
+4. Without health adapter → unknown/not configured (`syntheticModuleHealthState`).
+5. T05: use `mergeSyntheticModuleIntoCatalog` in local tests only; do not ship Production fixtures.
+
+## Tests run (local)
+
+```
+npx tsx lib/platform/operations-health-projection.test.ts  # ok
+npx tsx lib/platform/module-display.test.ts                # ok
+npx tsx lib/platform/dashboard-hub.test.ts                 # ok
+npx tsx lib/platform/drift-hub.test.ts                     # ok (7)
+npx tsx lib/platform-portal/finance-metrics-contract.test.ts # ok (5)
+```
+
+Local full Next builds: 0 (Cost Control V2 — CI covers). Vercel builds: counted after push/PR.
+
+## Changed files (primary)
+
+- `lib/platform/operations-health-projection.ts` (+ test)
+- `lib/platform/operations-overview.ts`
+- `lib/platform/module-display.ts` (+ test)
+- `lib/platform/dashboard-hub.ts` (+ test update)
+- `lib/platform/ai-dashboard.ts` (issuesDetected honesty)
+- `app/api/platform/operations/overview/route.ts`
+- `app/api/platform-health-operations-center/overview/route.ts`
+- `components/platform/PlatformOverviewPanel.tsx`
+- `components/platform/platform-health-operations-center/PlatformHealthOperationsCenterPanel.tsx`
+- `components/platform/PlatformInstallationsPanel.tsx`
+- `components/platform/platform-portal/PlatformPortalDashboardPanel.tsx`
+- `components/platform/CustomerMasterDetailView.tsx`
+- `app/platform/installations/page.tsx`
+- `lib/platform-portal/labels.ts`
+- `lib/platform-health-operations-center/parse.ts` (no invented 99.9% uptime default)
+- `locales/{en,no,sv,da,pl,uk,es}/platform.json`
+
+## Owner QA paths (after LIVE)
+
+1. `/platform` — Overview + Sales: cash series / MRR states match Finance Center definitions
+2. `/platform?tab=operations` — Drift summary deep link to platform status
+3. `/platform/operations/overview` — loads or honest partial; retry works
+4. `/platform/operations/platform-health` — loads or coreContractMissing (no fake green)
+5. `/platform/installations` — business module names; stale sync ≠ 0 problems
+6. `/platform/operations/audit-logs` — Action Center history; open Actions for execution
+7. `/platform/unonight-pilot` — read-only; no activation change
+8. Customer/License deep links from Dashboard attention rows — preserve filters
+
+## Outstanding YES / blockers
+
+- AUTHENTICATED_E2E + VISUAL_QA: owner Platform Admin login (Safari)
+- Support critical aggregate: Agent 3
+- Aipify Live / product revenue series: Agent 5 Analytics
+- EUR 299 invoice dispute: Agent 1 (do not treat as verified cash)
+- Historical MRR with zero eligible recurring: remains unavailable (correct)
+- No SQL applied in this job
+
+## Acceptance mapping summary
+
+Dashboard: D01–D13, D15–D17, D19–D22, D28, D33, D36–D39, D42, D47–D48 PASS/PARTIAL code; D14/D18 runtime PARTIAL; D23–D25/D29–D32/D41 PARTIAL/BLOCKED sources; D44–D46 BLOCKED owner QA.
+
+Operations: T01/T03/T04/T05/T07/T09/T10 PASS code/unit; T02 PASS code; T06 fixture helpers PASS unit (no Production fixture); T08 Action Center link only (no Production execute); T11–T13 BLOCKED/pending LIVE.
+
+STOP after this RESULT.

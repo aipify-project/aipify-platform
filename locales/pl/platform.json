@@ -7,8 +7,8 @@
   },
   "portalStructure": {
     "dashboard": {
-      "title": "Przegląd platformy",
-      "subtitle": "Zbiorczy przegląd klientów, umów, usług i statusu platformy.",
+      "title": "Centrum sterowania platformą",
+      "subtitle": "Zbiorczy przegląd działalności Aipify Group AS.",
       "loading": "Ładowanie przeglądu platformy…",
       "principle": "Platforma obsługuje Aipify Group. Nadzór wykonawczy należy do Super Admin.",
       "privacyNote": "Tylko zagregowane operacje platformy — bez treści biznesowych klienta.",
@@ -2137,7 +2137,8 @@
       "invalidValidations": "Nieprawidłowe walidacje",
       "serviceFailures": "Błędy usługi"
     },
-    "auditLogs": "Dziennik audytu"
+    "auditLogs": "Dziennik audytu",
+    "availabilityNote": "KPI VAT i listy sesji pozostają Niedostępne, gdy Core nie ma zweryfikowanych sesji podatkowych dla bieżącego zakresu. Pola VAT faktury pojawiają się tylko przy zapisanej historii — stawek tu nie wymyślamy."
   },
   "billingCommerceCenter": {
     "title": "Umowy i sprzedaż — finanse",
@@ -2173,7 +2174,7 @@
       "vatEngine": "Opłaty i VAT",
       "paymentProviders": "Dostawcy płatności",
       "taxRules": "Reguły podatkowe (wyświetlanie)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Pakiety biznesowe",
       "licensePurchases": "Sprzedaż",
       "domainLicenses": "Licencje domenowe",
       "growthPartnerAttribution": "Linki sprzedażowe i atrybucja",
@@ -2192,7 +2193,7 @@
       "vatEngine": "Opłaty i VAT",
       "paymentProviders": "Dostawcy płatności",
       "taxRules": "Reguły podatkowe (wyświetlanie)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Pakiety biznesowe",
       "licensePurchases": "Zakupy licencji",
       "domainLicenses": "Licencje domenowe",
       "growthPartnerAttribution": "Linki sprzedażowe i atrybucja",
@@ -2205,22 +2206,25 @@
     },
     "moduleDescriptions": {
       "customerIdentity": "Billing identity metadata only — organisations live in the customer register.",
-      "billingProfiles": "Payment profiles and billing addresses. Does not execute payments from this screen.",
-      "subscriptions": "Customer agreements and plan lifecycle across organisations.",
-      "invoices": "Faktury wystawiane przez Aipify klientom — nie faktury dostawców.",
+      "billingProfiles": "Zarządzaj profilami rozliczeniowymi i warunkami płatności.",
+      "subscriptions": "Przeglądaj subskrypcje i status umów.",
+      "invoices": "Faktury klientów i noty kredytowe.",
       "vatEngine": "Wyświetlanie VAT i opłat. Reguły kalkulacji nie są zmieniane tutaj.",
       "paymentProviders": "Konfiguracja i status dostawców. Odłączeni dostawcy nigdy nie mogą wyglądać na podłączonych.",
-      "taxRules": "Display of tax rule catalogues. Rates and calculation logic are out of scope for this view.",
-      "businessPacks": "Business Pack catalogue references for licensing.",
-      "licensePurchases": "License purchase history tied to checkout records.",
-      "domainLicenses": "Included and purchased domain license pools per organisation.",
-      "growthPartnerAttribution": "Seller attribution from first touch through commission eligibility.",
-      "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting.",
-      "licenses": "License registry for subscription, domain, and capacity licenses.",
+      "taxRules": "Zasady VAT i konfiguracja podatkowa.",
+      "businessPacks": "Odniesienia do katalogu Business Pack na potrzeby licencjonowania.",
+      "licensePurchases": "Historia zakupów licencji powiązana z rekordami checkout.",
+      "domainLicenses": "Pule licencji domenowych wliczonych i zakupionych per organizacja.",
+      "growthPartnerAttribution": "Atrybucja sprzedawcy od pierwszego kontaktu do uprawnienia do prowizji.",
+      "accountingIntegration": "Integracja księgowa i połączenie z księgowością.",
+      "licenses": "Rejestr licencji subskrypcyjnych, domenowych i pojemnościowych.",
       "commissions": "Seller commission eligibility and payout preparation from paid invoices.",
-      "accountingExport": "Prepare customer, invoice, payment, VAT and commission exports for accounting systems.",
-      "disputes": "Refund requests, credit notes, and payment disputes.",
-      "reports": "Finance reports for revenue, VAT, agreements and partner commissions."
+      "accountingExport": "Eksport do systemów księgowych.",
+      "disputes": "Spory i chargebacki.",
+      "reports": "Raporty finansowe i przeglądy.",
+      "taxVerification": "Weryfikuj obliczenia VAT i zgodność.",
+      "paymentHealth": "Kondycja płatności, webhooki i status dostawców.",
+      "enterpriseInvoices": "Faktury Enterprise i ręczne faktury."
     },
     "subNavAria": "Nawigacja Umowy i sprzedaż — finanse",
     "groups": {
@@ -2274,28 +2278,46 @@
       "accountingBody": "Status konfiguracji połączeń księgowych. Bez księgowania na żywo.",
       "taxDisplayTitle": "Reguły podatkowe (wyświetlanie)",
       "taxDisplayBody": "Tylko katalog. Stawek i logiki obliczeń tu nie zmieniamy."
+    },
+    "primaryKpis": {
+      "revenue": "Przychód (potwierdzony)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Płacący klienci",
+      "outstandingInvoices": "Zaległe faktury",
+      "receivedPayments": "Otrzymane płatności",
+      "secondaryHeading": "Liczby klientów (wtórne)",
+      "unknownNote": "MRR, ARR, przychody i płacący klienci pozostają Niedostępne, dopóki Core nie potwierdzi jednego zakresu waluty. Płatności jednorazowe nigdy nie są MRR. Otwórz Sprzedaż dla zweryfikowanych płatnych zdarzeń.",
+      "productBreakdown": "Potwierdzone wpływy wg produktu",
+      "grossCollectedHint": "KPI przychodu pokazuje potwierdzone wpływy brutto ze Sprzedaży (gotówka). MRR i ARR pochodzą ze zweryfikowanego cyklicznego źródła SaaS po aktywacji Core — nigdy z płatności jednorazowych. Walut się nie miesza.",
+      "openSales": "Otwórz rejestr sprzedaży",
+      "cashSeriesTitle": "Wpływy brutto (gotówka) miesięcznie",
+      "cashSeriesHint": "Tylko potwierdzone wpływy gotówkowe. To nie przychód księgowy i nie MRR. Waluty pozostają rozdzielone.",
+      "cashSeriesPeriod": "Okres",
+      "mrrChartUnavailableHint": "Wykresy trendu MRR pozostają niedostępne, dopóki Core nie zapisze historycznych migawek MRR. Bieżący MRR nie jest uzupełniany wstecz.",
+      "mrrDefinitionHint": "MRR to znormalizowana cykliczna wartość SaaS (rocznie ÷ 12). Lifetime, jednorazowe, darmowe, platformowe i aktywacje Sales Partner są wykluczone. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {
     "licenses": {
-      "title": "License registry",
-      "subtitle": "Subscription, domain, Business Pack, and user capacity licenses connected to billing records."
+      "title": "Rejestr licencji",
+      "subtitle": "Licencje subskrypcji, domen, Business Pack i pojemności powiązane z zapisami rozliczeniowymi."
     },
     "commissions": {
-      "title": "Seller commissions",
-      "subtitle": "Partner attribution, commission eligibility, and payout preparation from paid invoices."
+      "title": "Prowizje sprzedawców",
+      "subtitle": "Atrybucja partnerów, uprawnienie do prowizji i przygotowanie wypłat z opłaconych faktur."
     },
     "disputes": {
-      "title": "Refunds and payment disputes",
-      "subtitle": "Refund requests, approvals, credit notes, and payment disputes."
+      "title": "Zwroty i spory płatnicze",
+      "subtitle": "Wnioski o zwrot, zatwierdzenia, noty kredytowe i spory płatnicze."
     },
     "reports": {
-      "title": "Finance reports",
-      "subtitle": "Revenue, VAT, agreement, partner commission, and accounting export summaries."
+      "title": "Raporty finansowe",
+      "subtitle": "Podsumowania przychodów, VAT, umów, prowizji partnerów i eksportu księgowego."
     },
     "accountingExport": {
-      "title": "Accounting export",
-      "subtitle": "Prepare customer, invoice, payment, VAT, and commission exports for Fiken and other systems."
+      "title": "Eksport księgowy",
+      "subtitle": "Przygotuj eksport klientów, faktur, płatności, VAT i prowizji do Fiken i innych systemów."
     }
   },
   "subscriptions": {
@@ -2317,7 +2339,23 @@
     "trialEnds": "Koniec okresu próbnego",
     "nextBillingDate": "Następna data płatności",
     "provider": "Dostawca",
-    "paymentStatus": "Status płatności"
+    "paymentStatus": "Status płatności",
+    "filters": {
+      "all": "Wszystkie",
+      "commercial": "Komercyjne",
+      "internal": "Wewnętrzne niebillable",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Wewnętrzna niebillable",
+      "lifetime": "Lifetime (jednorazowa)",
+      "commercial": "Komercyjna"
+    },
+    "honestyNote": "Lista pokazuje umowy klientów z Core. Opłacone zakupy produktów (np. Sales Partner) są w Sprzedaży i mogą istnieć jako uprawnienia produktowe bez osobnego wiersza umowy tutaj. Wewnętrzne licencje niebillable nie są komercyjnym MRR. Lifetime to nieograniczony czas umowy — nie nieograniczona pojemność.",
+    "salesLink": "Otwórz Sprzedaż",
+    "noNextChargeLifetime": "Brak cyklicznej opłaty",
+    "productEntitlementsTitle": "Potwierdzone zakupy produktów",
+    "productEntitlementsSubtitle": "Opłacone zakupy produktów ze Sprzedaży. Pokazane dla widoczności — nie wymyślone jako wiersze umów powyżej."
   },
   "paymentProviders": {
     "title": "Dostawcy płatności",
@@ -2533,7 +2571,8 @@
       "nextSettlement": "Następne oczekiwane rozliczenie",
       "nextSettlementNone": "Nie zaplanowano oczekujących rozliczeń.",
       "expectedSettlementTotal": "Łączna oczekiwana kwota rozliczenia",
-      "pendingSettlementTotal": "Łączna kwota oczekującego rozliczenia"
+      "pendingSettlementTotal": "Łączna kwota oczekującego rozliczenia",
+      "criticalProvidersInactive": "Żaden krytyczny dostawca nie jest włączony. Konfiguracja jest nieaktywna — to nie awaria. Historyczne płatne zdarzenia mogą nadal istnieć."
     },
     "indicators": {
       "healthy": "Prawidłowy",
@@ -2562,7 +2601,8 @@
       "settlementStatus": "Status rozliczenia",
       "currencies": "Obsługiwane waluty",
       "countries": "Obsługiwane kraje",
-      "configure": "Konfiguruj dostawcę"
+      "configure": "Konfiguruj dostawcę",
+      "historicalLiveNote": "Bieżąca konfiguracja to Sandbox lub wyłączona. Potwierdzone płatności LIVE w Sprzedaży pozostają ważną historią i nie są negowane przez ten status."
     },
     "settlements": {
       "today": "Dzisiejsze rozliczenia",
@@ -2635,12 +2675,12 @@
       "google_pay": "Google Pay",
       "international_customers": "Klienci międzynarodowi",
       "nordic_payments": "Płatności nordyckie",
-      "mobile_checkout": "Płatność mobilna",
+      "mobile_checkout": "Mobilna kasa",
       "fast_authentication": "Szybkie uwierzytelnianie",
       "pay_now": "Zapłać teraz",
       "pay_later": "Zapłać później",
       "installments": "Raty",
-      "enterprise_invoicing": "Fakturowanie enterprise",
+      "enterprise_invoicing": "Fakturowanie Enterprise",
       "bank_transfers": "Przelewy bankowe",
       "payment_terms": "Warunki płatności"
     },
@@ -2652,14 +2692,14 @@
       "actor": "Wykonawca",
       "workspace": "Obszar roboczy",
       "timestamp": "Znacznik czasu",
-      "filterAll": "Wszystkie zdarzenia",
+      "filterAll": "Wszystkie",
       "filterPayments": "Płatności",
       "filterProviders": "Dostawcy",
       "filterWebhooks": "Webhooki",
       "filterInvoices": "Faktury",
       "filterSettlements": "Rozliczenia",
-      "filterConfiguration": "Zmiany konfiguracji",
-      "filterSecurity": "Zdarzenia bezpieczeństwa"
+      "filterConfiguration": "Konfiguracja",
+      "filterSecurity": "Bezpieczeństwo"
     }
   },
   "revenueOperations": {
@@ -3906,7 +3946,60 @@
       "retry": "Spróbuj ponownie",
       "noDefaultAll": "Wybór odbiorców jest jawny. Nieopublikowane wersje robocze nigdy nie trafiają do wyszukiwania Kompis.",
       "visibilityFaq": "Wyświetlanie FAQ",
-      "visibilityKompis": "Wyszukiwanie Kompis"
+      "visibilityKompis": "Wyszukiwanie Kompis",
+      "languagesTitle": "Języki",
+      "languageAll": "Wszystkie języki",
+      "filtersTitle": "Filtry",
+      "filterProduct": "Produkt",
+      "filterPanel": "Panel",
+      "filterAudience": "Odbiorcy",
+      "filterStatus": "Status publikacji",
+      "filterAll": "Wszystkie",
+      "categoryCreate": "Utwórz kategorię",
+      "categoryRename": "Zmień nazwę",
+      "categoryArchive": "Archiwizuj",
+      "categoryKeyPlaceholder": "Klucz kategorii",
+      "categoryLabelPlaceholder": "Nazwa kategorii",
+      "subcategoryTitle": "Podkategorie",
+      "identityLabel": "ID wiedzy",
+      "translationComplete": "Tłumaczenia kompletne",
+      "translationPartial": "Tłumaczenia niekompletne",
+      "translationMissing": "Brakujące tłumaczenia",
+      "translationOutdated": "Nieaktualne tłumaczenie",
+      "ownershipTitle": "Własność",
+      "ownershipInternal": "Wewnętrzna wiedza Aipify — nie treść klienta.",
+      "distributionTitle": "Dystrybucja",
+      "distributionNone": "Brak automatycznej dystrybucji do Website Kompis lub Kompis Bedrift klienta.",
+      "distributionBlocked": "Publikacja zbiorcza pozostaje zamknięta.",
+      "categoryPersistenceNote": "Zmiany kategorii używają aktywnego drzewa admina. Trwałe Core wymaga YES właściciela.",
+      "articlesTitle": "Administracja artykułów",
+      "articlesSubtitle": "Zarządzaj wewnętrznymi artykułami Aipify z tymi samymi filtrami języka, kategorii i odbiorców co FAQ.",
+      "fieldTitle": "Tytuł",
+      "fieldBody": "Treść",
+      "translationSource": "Język źródłowy",
+      "translationUnknown": "Status tłumaczenia nieznany",
+      "categoryPersistenceActive": "Kategorie są przechowywane w Core i dostępne między sesjami.",
+      "categoryUnassigned": "Nieprzypisana kategoria",
+      "editorEmptySelection": "Wybierz pytanie, aby zobaczyć język, kategorię, podkategorię i odbiorców.",
+      "categoryLabels": {
+        "general": "Ogólne",
+        "install": "Instalacja",
+        "wordpress": "WordPress",
+        "subscription": "Subskrypcja",
+        "plans": "Plany",
+        "team": "Zespół",
+        "roles": "Role",
+        "support": "Wsparcie",
+        "tickets": "Zgłoszenia",
+        "onboarding": "Onboarding",
+        "firstLogin": "Pierwsze logowanie",
+        "academy": "Akademia",
+        "billing": "Rozliczenia",
+        "security": "Bezpieczeństwo",
+        "mfa": "MFA"
+      },
+      "unsavedChangesConfirm": "Masz niezapisane zmiany. Odrzucić je i kontynuować?",
+      "categoryCountLabel": "pytania"
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",
@@ -3937,7 +4030,17 @@
       "row": "Wiersz",
       "status": "Status",
       "titleColumn": "Tytuł",
-      "issues": "Problemy"
+      "issues": "Problemy",
+      "statusReady": "Gotowe",
+      "statusInvalid": "Nieprawidłowe",
+      "statusDuplicate": "Duplikat",
+      "statusConflict": "Konflikt z publikacją",
+      "statusExample": "Pominięto przykład",
+      "colLocale": "Język",
+      "colCategory": "Kategoria",
+      "colSubcategory": "Podkategoria",
+      "colAudience": "Odbiorcy",
+      "skipped": "Pominięto"
     }
   },
   "knowledgeEvolutionCenter": {
@@ -5805,17 +5908,69 @@
     "expansion": "Aktywne języki",
     "status": {
       "active": "Aktywny",
-      "in_review": "W trakcie weryfikacji",
+      "in_review": "W przeglądzie",
       "translation_required": "Wymagane tłumaczenie",
-      "draft": "Wersja robocza",
-      "disabled": "Wyłączony"
+      "draft": "Szkic",
+      "disabled": "Wyłączony",
+      "published": "Opublikowany",
+      "translation_in_progress": "Tłumaczenie w toku",
+      "ready_for_review": "Gotowe do przeglądu",
+      "archived": "Zarchiwizowany"
     },
     "columns": {
       "language": "Język",
       "status": "Status",
       "completeness": "Kompletność",
       "phase": "Faza",
-      "actions": "Działania"
+      "actions": "Działania",
+      "direction": "Kierunek",
+      "companion": "Nazwa Buddy",
+      "coverage": "Pokrycie",
+      "missing": "Brakujące klucze",
+      "market": "Rynek",
+      "urlPrefix": "Prefiks URL",
+      "hreflang": "hreflang",
+      "sitemap": "Sitemap",
+      "gsc": "Search Console",
+      "actor": "Aktor",
+      "time": "Czas",
+      "action": "Działanie",
+      "detail": "Szczegóły",
+      "cost": "Koszt"
+    },
+    "lastChecked": "Ostatnio sprawdzono",
+    "error": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "refreshCoverage": "Odśwież pokrycie",
+    "checkSeo": "Sprawdź gotowość SEO",
+    "mockTranslate": "Uruchom mock-tłumaczenie",
+    "paidBlocked": "Płatne tłumaczenie OpenAI jest zablokowane do dokładnego YES właściciela.",
+    "gscBlocked": "Zapisy Google Search Console są niedostępne (tylko odczyt).",
+    "migrationBlocked": "Migracja canonical URL wymaga YES właściciela",
+    "persistenceNote": "Szkice języków są lokalne dla procesu do YES trwałego zapisu.",
+    "searchPlaceholder": "Szukaj języków",
+    "createDraft": "Utwórz szkic języka",
+    "localeId": "ID locale",
+    "displayName": "Nazwa wyświetlana",
+    "nativeName": "Nazwa natywna",
+    "bcp47": "BCP 47",
+    "direction": "Kierunek",
+    "saveDraft": "Zapisz szkic",
+    "cancel": "Anuluj",
+    "supportPreview": "Podgląd dwujęzycznego Support",
+    "originalMessage": "Oryginalna wiadomość",
+    "runPreview": "Podgląd mock-tłumaczenia",
+    "tabs": {
+      "languages": "Języki",
+      "translations": "Tłumaczenia",
+      "markets_seo": "Kraje i SEO",
+      "history": "Historia"
+    },
+    "metrics": {
+      "activeLanguages": "Opublikowane języki",
+      "draftLanguages": "Szkice języków",
+      "publishedMarkets": "Opublikowane rynki",
+      "missingKeys": "Brakujące klucze"
     }
   },
   "updates": {
@@ -9228,7 +9383,8 @@
       "deployments": "Publikacje",
       "websiteVerification": "Weryfikacja witryny",
       "verificationHistory": "Historia",
-      "kompis": "Buddy"
+      "kompis": "Buddy",
+      "actionCenter": "Centrum działań"
     },
     "auditLogs": {
       "title": "Dziennik zdarzeń",
@@ -9240,7 +9396,23 @@
       "empty": "No platform actions recorded yet.",
       "loadError": "Could not load the platform actions feed.",
       "retry": "Try again",
-      "openActions": "Open Action Center"
+      "openActions": "Open Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publikacje",
@@ -9255,6 +9427,16 @@
       "empty": "Brak zarejestrowanych aktualizacji platformy.",
       "loadError": "Nie udało się wczytać historii publikacji.",
       "retry": "Spróbuj ponownie"
+    },
+    "actionCenter": {
+      "title": "Centrum działań",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "supportCenter": {
@@ -10012,7 +10194,14 @@
     "detail": "Szczegóły",
     "totalMatching": "Dopasowania",
     "lastRefreshed": "Ostatnio odświeżono",
-    "unavailable": "Niedostępne"
+    "unavailable": "Niedostępne",
+    "statusPaid": "Opłacone",
+    "providerStripe": "Stripe",
+    "openInvoice": "Otwórz fakturę / potwierdzenie",
+    "technicalRef": "Referencja techniczna",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Faktury SaaS Stripe",
@@ -10028,7 +10217,9 @@
     "issued": "Wystawiono",
     "openDocument": "Otwórz potwierdzenie",
     "downloadPdf": "Pobierz PDF",
-    "unavailable": "Niedostępne"
+    "unavailable": "Niedostępne",
+    "statusPaid": "Opłacone",
+    "documentPending": "Dokument nie został jeszcze pobrany ze Stripe"
   },
   "commercialEntitlementProvision": {
     "title": "Przygotowanie uprawnień komercyjnych",
@@ -10119,7 +10310,24 @@
       "durationUnavailable": "Czas trwania nieustawiony",
       "videosEmpty": "Nie ma jeszcze dostępnych filmów szkoleniowych.",
       "videosUnavailable": "Filmy szkoleniowe są tymczasowo niedostępne.",
-      "duration": "Czas trwania"
+      "duration": "Czas trwania",
+      "assistantSender": "{name}",
+      "youSender": "Ty",
+      "copyAnswer": "Kopiuj odpowiedź",
+      "copyConfirm": "Skopiowano",
+      "thumbsUp": "Pomocne",
+      "thumbsDown": "Niepomocne",
+      "feedbackThanks": "Dziękujemy. Opinia została zapisana lokalnie.",
+      "feedbackUnavailable": "Zapisywanie opinii nie jest jeszcze dostępne dla Platform Admin. Kopiowanie działa.",
+      "feedbackReasonIncorrect": "Niepoprawne",
+      "feedbackReasonIncomplete": "Niekompletne",
+      "feedbackReasonOutdated": "Nieaktualne",
+      "feedbackReasonHardToUnderstand": "Trudne do zrozumienia",
+      "feedbackReasonWrongLanguage": "Zły język",
+      "feedbackReasonOther": "Inne",
+      "feedbackSubmit": "Wyślij opinię",
+      "feedbackCancel": "Anuluj",
+      "welcomeSuggestionsHint": "Zapytaj o tę stronę, instalacje lub dostęp ról."
     },
     "hub": {
       "title": "Platform {name}",
@@ -10216,5 +10424,53 @@
       "domains": "Domeny",
       "history": "Historia"
     }
+  },
+  "dashboardHub": {
+    "title": "Centrum sterowania platformą",
+    "subtitle": "Zbiorczy przegląd działalności Aipify Group AS.",
+    "tabsAria": "Sekcje centrum sterowania",
+    "periodAria": "Okres raportowania",
+    "period7d": "7 dni",
+    "period30d": "30 dni",
+    "period12m": "12 miesięcy",
+    "periodNote": "Okres dotyczy tylko serii trendów. Metryki migawkowe pozostają bieżące.",
+    "periodSeriesUnavailable": "Wykresy okresowe są niedostępne, dopóki nie będą dostępne zweryfikowane serie sprzedaży i wzrostu. Dziś (Europe/Oslo) i ostatnie 24 godziny pozostają dostępne.",
+    "refresh": "Odśwież",
+    "attentionTitle": "Wymaga uwagi",
+    "attentionAllClear": "Wszystko w porządku — zweryfikowane źródła nie wskazują działań.",
+    "attentionPartial": "Niektóre źródła uwagi są niedostępne. Pokazano tylko potwierdzone pozycje.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Metryki gości i obecności online są niedostępne, dopóki Analytics Center nie dostarczy tych samych zweryfikowanych źródeł co linia górna.",
+    "liveCoverageNote": "Pomiar ruchu zależy od zgody i istniejących umów Analytics. Tutaj nie używa się równoległego trackera.",
+    "openAnalytics": "Otwórz Analytics",
+    "openOperationsHealth": "Otwórz status platformy",
+    "openUpdates": "Otwórz aktualizacje publikacji",
+    "chartTableAlt": "Widok tabeli",
+    "chartUnavailableTitle": "Wykres trendu sprzedaży niedostępny",
+    "productRevenueUnavailable": "Słupki przychodów produktów są niedostępne, dopóki nie zostanie podłączona zweryfikowana seria sprzedaży produktów.",
+    "mrrArrUnavailable": "MRR i ARR są niedostępne, dopóki nie zostanie zweryfikowana matematyka umów cyklicznych z odczytów Finance.",
+    "supportResolved": "Rozwiązane zgłoszenia",
+    "tabs": {
+      "overview": "Przegląd",
+      "sales": "Sprzedaż i wzrost",
+      "customers": "Klienci",
+      "products": "Produkty",
+      "support": "Wsparcie",
+      "operations": "Operacje"
+    },
+    "salesTrendTitle": "Potwierdzone wpłaty w okresie",
+    "mrrArrTitle": "Przychód cykliczny (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Specjalista wsparcia",
+    "analytics_ai": "Centrum analityki",
+    "commerce_ai": "Specjalista handlu",
+    "assistant": "Companion",
+    "moderation_ai": "Centrum moderacji",
+    "executive_insights": "Briefing kierowniczy",
+    "notifications": "Powiadomienia",
+    "unknown": "Nieznany moduł"
   }
 }

@@ -1,0 +1,163 @@
+# AIPIFY PLATFORM DASHBOARD V1 — Agent 2 RESULT
+Date: 2026-12-05
+Repo: aipify-project/aipify-platform
+Branch: agent/platform-dashboard-v1-20261205
+Base: 430b48aa5 (#842 Finance honesty) on origin/main
+Worktree: /Users/veltrix/Development/aipify-platform-dashboard-v1-20261205
+
+## STATUS FLAGS (separate)
+
+| Flag | Value | Notes |
+|------|-------|-------|
+| CODE_LIVE | true | Merged #844 → main `30f57dce9`; Production both aliases READY |
+| OPERATIONAL | partial | Real dashboard RPC + live sales projection wired; period charts / MRR-ARR / product bars / Aipify Live / support critical aggregate remain honest unavailable |
+| OWNER_QA | false | Authenticated browser QA blocked without owner session; VISUAL_QA_BLOCKED |
+| OVERALL_COMPLETE | false | CODE_LIVE true; owner visual QA + remaining data-source contracts from Agent 1/3/5 still open |
+
+## What shipped
+
+Platform `/platform` Control Center hub with six summary tabs:
+
+1. Overview
+2. Sales and growth
+3. Customers
+4. Products
+5. Support
+6. Operations
+
+Period selector 7d / 30d / 12m (URL `?tab=&period=`). Period affects trend series only; snapshot KPIs stay current. Existing verified sources reused:
+
+- `GET /api/platform-portal/dashboard` → `get_platform_portal_dashboard` / live sales projection
+- Today Europe/Oslo + rolling 24h sales and new customers
+- Customer organizations, agreements, past due, trial, healthy ratio (platform company excluded per existing Core scope)
+- Support open / waiting / resolved; critical remains unavailable (inbox has no separate critical total — documented)
+- Skills pending / published (catalog, not product publish)
+- Finance deep links, Growth Partner nav cards, publishing updates
+- Super Admin insight gate unchanged
+
+Honest unavailable (no invented charts or live presence):
+
+- 7d/30d/12m sales trend chart + table series (`DASHBOARD_PERIOD_SERIES_AVAILABLE=false`)
+- MRR / ARR until Finance recurring readers verified
+- Product revenue bars until product-sales series linked
+- Aipify Live visitors/online until Analytics Center same-source contract as top line
+- Critical support total until Agent 3 aggregation exists
+
+Design: purple icon wells `#F0EAFE`, green selected tab outline `#16A34A`, icon+text attention status (no neutral color dots), Platform shell width (not APP 1560), money via `formatEconomyMoney` (2 decimals / locale).
+
+i18n: `platform.dashboardHub.*` in en/no/sv/da/pl/uk/es.
+
+## Data source matrix
+
+| Metric | Source | State |
+|--------|--------|-------|
+| Today sales gross/count | live sales projection | verified when payload numeric |
+| Rolling 24h sales | live sales projection | verified when payload numeric |
+| New customers today/24h | dashboard RPC | verified when payload numeric |
+| Orgs / attention / agreements / past due / trial | dashboard RPC | verified when payload numeric |
+| Healthy ratio | derived total−attention | unavailable if denom 0 |
+| Support open/waiting/resolved | support inbox aggregates | verified when present |
+| Support critical | none in inbox RPC | unavailable (honest) |
+| Skills pending/published | skills catalog | verified when present |
+| Latest sales rows | live sales recent | verified list or empty |
+| Period charts 7/30/12 | not provided | unavailable |
+| MRR/ARR | Finance readers not consumed as series | unavailable |
+| Product revenue bars | no product series reader | unavailable |
+| Aipify Live | Analytics Center / presence not wired here | unavailable |
+| Publishing updates | dashboard.product_deployment_updates | verified list or empty |
+
+## Acceptance D01–D48 (summary)
+
+PASS / PARTIAL / BLOCKED / N/A
+
+- D01 route/shell: PASS
+- D02 six tabs + back nav via URL: PASS
+- D03–D04 layout responsive classes: PARTIAL (code); OWNER visual BLOCKED
+- D05 icon wells Lucide: PASS
+- D06 no color-only status dots on metrics: PASS
+- D07 two-decimal money formatter: PASS
+- D08 zero only when verified: PASS (existing LiveCount)
+- D09 error/retry: PASS
+- D10 last checked: PASS
+- D11 refresh: PASS
+- D12 Oslo day: PASS (existing)
+- D13 rolling 24h: PASS (existing)
+- D14 7/30/12 buckets: PARTIAL — selector present; series unavailable until Finance/Analytics readers
+- D15–D18 payment dedupe/refunds/currency/MRR: PARTIAL — consume existing sales list; MRR/ARR unavailable
+- D19–D22 orgs/agreements/health: PASS (existing Core)
+- D23–D25 products dynamic labels from sale product keys; revenue bars unavailable
+- D26–D27 support critical vs high: PARTIAL — critical unavailable documented; open/waiting wired
+- D28 Growth Partners vs merchant: PASS (existing partner scope note + separate sales product)
+- D29–D32 Live/online/coverage: PARTIAL — Live section unavailable + coverage note; Analytics deep link
+- D33 deep links: PASS
+- D34–D35 activity: PARTIAL — publishing updates only; no fake events
+- D36 Super Admin gate: PASS
+- D37–D38 RBAC/PII: PASS (existing API)
+- D39 locales: PASS (7)
+- D40 a11y basics (aria-current, aria-pressed, nav labels): PASS code-level
+- D41 chart table alt: PARTIAL — unavailable copy; no fake chart
+- D42 no duplicate registers: PASS
+- D43 unit tests: PASS (dashboard-hub, drift, business-language)
+- D44 auth browser QA: BLOCKED (owner session)
+- D45 Preview/Production SHA: pending merge/deploy
+- D46 before/after visual: BLOCKED
+- D47 no finance/license writes: PASS
+- D48 prior entries retained: PASS
+
+## Tests run
+
+```
+npx tsx lib/platform/dashboard-hub.test.ts
+npx tsx lib/platform/platform-dashboard-drift-premium-v2.test.ts
+npx tsx lib/platform-portal/dashboard-business-language.test.ts
+```
+
+All three: ok.
+
+## Files
+
+- `lib/platform/dashboard-hub.ts`
+- `lib/platform/dashboard-hub.test.ts`
+- `components/platform/platform-portal/PlatformPortalDashboardPanel.tsx`
+- `app/platform/page.tsx`
+- `lib/platform-portal/labels.ts`
+- `locales/{en,no,sv,da,pl,uk,es}/platform.json`
+- tests: drift + business-language updates
+
+## Explicit non-goals (honored)
+
+- No Customer/License Center rebuild (#839 accepted)
+- No Operations Center / Page Studio start
+- No protected SQL, Stripe, secrets, email send
+- No new trackers / analytics DB / Finance writers
+- No invented chart series
+
+## Handoffs
+
+- Agent 1: period sales series + MRR/ARR verified readers for dashboard consume
+- Agent 3: support critical aggregate matching inbox
+- Agent 5: Aipify Live same-source as top line / Analytics Center
+- Owner: authenticated visual QA on `/platform` all six tabs + period selector
+
+## Owner click path (when session available)
+
+1. Sign in as Platform Admin / Super Admin with MFA
+2. Open `/platform`
+3. Confirm six tabs, green outline on active, period 7/30/12
+4. Overview: attention list, sales today/24h, KPIs, Live unavailable, finance links
+5. Each tab: summary + deep links; no fake charts
+6. Switch locale; money shows two decimals
+
+## Next queue (do not start)
+
+Operations Center · Page Studio — only after owner prioritization.
+
+
+## Release evidence
+
+- PR: https://github.com/aipify-project/aipify-platform/pull/844
+- Merge SHA: `30f57dce9c2bfb5e71ebad851db6d08dc4c2d915`
+- Preview (pre-merge): aipify-platform `dpl_7FNcWqGkTpUsEynK1uRZnkwKkvpP` · iz5z `dpl_8fPjKX1Bn3ECrBny37UiuC3BbmKj`
+- Production main deploy: aipify-platform `dpl_GCjpa99v2T3W8Ar7vYWGaRDbfHp3` · iz5z `dpl_EiRM22uGmxXTYubbktFaCbh2pQRC`
+- Unblock note: Language Center barrel pulled `node:fs` coverage into KnowledgeCenterWorkspace client graph; fixed by leaf imports in `lib/platform-kompis/locale-contract.ts`
+- VISUAL_QA_BLOCKED / OWNER_QA=false — owner click path in RESULT above

@@ -8,7 +8,7 @@
   "portalStructure": {
     "dashboard": {
       "title": "Plattformsöversikt",
-      "subtitle": "Samlad översikt över kunder, avtal, tjänster och plattformsstatus.",
+      "subtitle": "Samlad verksamhetsöversikt för Aipify Group AS.",
       "loading": "Läser plattformsöversikt…",
       "principle": "Platform driver Aipify Group. Executive översikt hör hemma i Super Admin.",
       "privacyNote": "Endast aggregerade plattformsoperationer — inte kundens affärsinnehåll.",
@@ -2137,7 +2137,8 @@
       "invalidValidations": "Ogiltiga valideringar",
       "serviceFailures": "Tjänstefel"
     },
-    "auditLogs": "Revisionslogg"
+    "auditLogs": "Revisionslogg",
+    "availabilityNote": "Moms-KPI:er och sessionslistor förblir Otillgängligt när Core saknar verifierade skattesessioner för aktuell scope. Faktura-moms visas bara när sparad historik finns — satser hittas aldrig på här."
   },
   "billingCommerceCenter": {
     "title": "Avtal och försäljning — ekonomi",
@@ -2173,7 +2174,7 @@
       "vatEngine": "Avgifter och moms",
       "paymentProviders": "Betalleverantörer",
       "taxRules": "Skatteregler (visning)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Affärspaket",
       "licensePurchases": "Försäljning",
       "domainLicenses": "Domänlicenser",
       "growthPartnerAttribution": "Försäljningslänkar och attribution",
@@ -2192,7 +2193,7 @@
       "vatEngine": "Avgifter och moms",
       "paymentProviders": "Betalleverantörer",
       "taxRules": "Skatteregler (visning)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Affärspaket",
       "licensePurchases": "Licensköp",
       "domainLicenses": "Domänlicenser",
       "growthPartnerAttribution": "Försäljningslänkar och attribution",
@@ -2205,22 +2206,25 @@
     },
     "moduleDescriptions": {
       "customerIdentity": "Billing identity metadata only — organisations live in the customer register.",
-      "billingProfiles": "Payment profiles and billing addresses. Does not execute payments from this screen.",
-      "subscriptions": "Customer agreements and plan lifecycle across organisations.",
-      "invoices": "Fakturor som Aipify utfärdar till kunder — inte leverantörsfakturor.",
+      "billingProfiles": "Hantera faktureringsprofiler och betalningsvillkor.",
+      "subscriptions": "Visa prenumerationer och avtalsstatus.",
+      "invoices": "Kundfakturor och kreditnotor.",
       "vatEngine": "Visning av avgifter och moms. Beräkningsregler ändras inte här.",
       "paymentProviders": "Leverantörskonfiguration och hälsa. Frånkopplade leverantörer får aldrig visas som betalda/anslutna.",
-      "taxRules": "Display of tax rule catalogues. Rates and calculation logic are out of scope for this view.",
-      "businessPacks": "Business Pack catalogue references for licensing.",
-      "licensePurchases": "License purchase history tied to checkout records.",
-      "domainLicenses": "Included and purchased domain license pools per organisation.",
-      "growthPartnerAttribution": "Seller attribution from first touch through commission eligibility.",
-      "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting.",
-      "licenses": "License registry for subscription, domain, and capacity licenses.",
+      "taxRules": "Momsregler och skattekonfiguration.",
+      "businessPacks": "Referenser till Business Pack-katalogen för licensiering.",
+      "licensePurchases": "Licensköpshistorik kopplad till checkout-poster.",
+      "domainLicenses": "Inkluderade och köpta domänlicenspooler per organisation.",
+      "growthPartnerAttribution": "Säljarattribution från första kontakt till provisionsberättigande.",
+      "accountingIntegration": "Redovisningsintegration och bokföringskoppling.",
+      "licenses": "Licensregister för prenumeration-, domän- och kapacitetslicenser.",
       "commissions": "Seller commission eligibility and payout preparation from paid invoices.",
-      "accountingExport": "Prepare customer, invoice, payment, VAT and commission exports for accounting systems.",
-      "disputes": "Refund requests, credit notes, and payment disputes.",
-      "reports": "Finance reports for revenue, VAT, agreements and partner commissions."
+      "accountingExport": "Export till redovisningssystem.",
+      "disputes": "Tvister och chargebacks.",
+      "reports": "Ekonomiska rapporter och översikter.",
+      "taxVerification": "Verifiera momsberäkningar och efterlevnad.",
+      "paymentHealth": "Betalningshälsa, webhookar och leverantörsstatus.",
+      "enterpriseInvoices": "Enterprise-fakturor och manuella fakturor."
     },
     "subNavAria": "Navigering för Avtal och försäljning — ekonomi",
     "groups": {
@@ -2274,28 +2278,46 @@
       "accountingBody": "Konfigurationsstatus för bokföringsanslutningar. Inte livebokföring.",
       "taxDisplayTitle": "Skatteregler (visning)",
       "taxDisplayBody": "Endast katalogvisning. Satser och beräkningslogik ändras inte här."
+    },
+    "primaryKpis": {
+      "revenue": "Intäkter (bekräftade)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Betalande kunder",
+      "outstandingInvoices": "Utestående fakturor",
+      "receivedPayments": "Mottagna betalningar",
+      "secondaryHeading": "Kundtal (sekundärt)",
+      "unknownNote": "MRR, ARR, intäkter och betalande kunder förblir Otillgängligt tills Core bekräftar ett valutascope. Engångsbetalningar räknas aldrig som MRR. Öppna Försäljning för verifierade betalda händelser.",
+      "productBreakdown": "Bekräftade inbetalningar per produkt",
+      "grossCollectedHint": "Intäkts-KPI visar bekräftad bruttoinbetalning från Försäljning (kontant). MRR och ARR kommer från verifierad återkommande SaaS-källa när Core är aktiverat — aldrig från engångsbetalningar. Valutor blandas aldrig.",
+      "openSales": "Öppna försäljningsregister",
+      "cashSeriesTitle": "Bruttoinbetalning (kontant) per månad",
+      "cashSeriesHint": "Endast bekräftade kontantinbetalningar. Inte redovisningsmässig omsättning och inte MRR. Valutor hålls åtskilda.",
+      "cashSeriesPeriod": "Period",
+      "mrrChartUnavailableHint": "MRR-trenddiagram förblir otillgängliga tills Core lagrar historiska MRR-ögonblicksbilder. Aktuell MRR backfylls inte i historiken.",
+      "mrrDefinitionHint": "MRR är normaliserat återkommande SaaS-värde (årligt ÷ 12). Lifetime, engångsköp, gratis, plattformsägda och Sales Partner-aktiveringar undantas. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {
     "licenses": {
-      "title": "License registry",
-      "subtitle": "Subscription, domain, Business Pack, and user capacity licenses connected to billing records."
+      "title": "Licensregister",
+      "subtitle": "Prenumerations-, domän-, Business Pack- och kapacitetlicenser kopplade till faktureringsposter."
     },
     "commissions": {
-      "title": "Seller commissions",
-      "subtitle": "Partner attribution, commission eligibility, and payout preparation from paid invoices."
+      "title": "Säljarprovisioner",
+      "subtitle": "Partnerattribuering, provisionsberättigande och utbetalningsförberedelse från betalda fakturor."
     },
     "disputes": {
-      "title": "Refunds and payment disputes",
-      "subtitle": "Refund requests, approvals, credit notes, and payment disputes."
+      "title": "Återbetalningar och betalningstvister",
+      "subtitle": "Återbetalningsbegäran, godkännanden, kreditnotor och betalningstvister."
     },
     "reports": {
-      "title": "Finance reports",
-      "subtitle": "Revenue, VAT, agreement, partner commission, and accounting export summaries."
+      "title": "Ekonomirapporter",
+      "subtitle": "Sammanfattningar för intäkter, moms, avtal, partnerprovision och bokföringsexport."
     },
     "accountingExport": {
-      "title": "Accounting export",
-      "subtitle": "Prepare customer, invoice, payment, VAT, and commission exports for Fiken and other systems."
+      "title": "Bokföringsexport",
+      "subtitle": "Förbered export av kund, faktura, betalning, moms och provision till Fiken och andra system."
     }
   },
   "subscriptions": {
@@ -2317,7 +2339,23 @@
     "trialEnds": "Trial ends",
     "nextBillingDate": "Nästa dragdatum",
     "provider": "Leverantör",
-    "paymentStatus": "Betalningsstatus"
+    "paymentStatus": "Betalningsstatus",
+    "filters": {
+      "all": "Alla",
+      "commercial": "Kommersiella",
+      "internal": "Interna icke-fakturerbara",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Intern icke-fakturerbar",
+      "lifetime": "Lifetime (engångs)",
+      "commercial": "Kommersiell"
+    },
+    "honestyNote": "Listan visar kundavtal från Core. Betalda produktköp (till exempel Sales Partner) visas under Försäljning och kan finnas som produktberättiganden utan egen avtalsrad här. Interna icke-fakturerbara licenser är inte kommersiell MRR. Lifetime är obegränsad avtalslängd — inte obegränsad kapacitet.",
+    "salesLink": "Öppna försäljning",
+    "noNextChargeLifetime": "Ingen återkommande debitering",
+    "productEntitlementsTitle": "Bekräftade produktköp",
+    "productEntitlementsSubtitle": "Betalda produktköp från Försäljning. Visas för synlighet — inte skapade som avtalsrader ovan."
   },
   "paymentProviders": {
     "title": "Betalningsleverantörer",
@@ -2506,121 +2544,123 @@
     }
   },
   "paymentOperations": {
-    "title": "Payment Operations Center",
-    "subtitle": "Complete visibility and control over Aipify's global payment infrastructure.",
-    "loading": "Preparing payment operations overview…",
-    "back": "Back to billing",
-    "principle": "Aipify should never depend on a single payment provider. The platform must remain resilient through provider diversity.",
-    "foundingPrinciple": "Payment infrastructure is not only about collecting money. It is about removing friction, increasing trust, and enabling global growth. Aipify Group AS. From Norway. For the world.",
+    "title": "Betalningsoperationscenter",
+    "subtitle": "Översikt och kontroll över Aipifys betalningsinfrastruktur.",
+    "loading": "Förbereder betalningsoperationer…",
+    "back": "Tillbaka till ekonomi",
+    "principle": "Aipify ska inte bero på en enda betalningsleverantör. Plattformen måste tåla leverantörsmångfald.",
+    "foundingPrinciple": "Betalningsinfrastruktur handlar om att minska friktion, öka förtroende och möjliggöra global tillväxt. Aipify Group AS. Från Norge. För världen.",
     "sections": {
-      "executiveSummary": "Executive payment summary",
-      "summary": "Operations overview",
-      "providers": "Payment providers",
-      "configuration": "Provider configuration",
-      "settlements": "Settlement center",
-      "regionalCoverage": "Regional coverage map",
-      "alerts": "Alert center",
-      "audit": "Audit log"
+      "executiveSummary": "Ledningssammanfattning betalning",
+      "summary": "Driftsstatus",
+      "providers": "Betalningsleverantörer",
+      "configuration": "Leverantörskonfiguration",
+      "settlements": "Avräkning",
+      "regionalCoverage": "Regional täckning",
+      "alerts": "Varningar",
+      "audit": "Revisionslogg"
     },
     "executive": {
-      "healthScore": "Payment infrastructure health score",
-      "healthHealthy": "Healthy",
-      "criticalProviders": "Critical provider status",
-      "criticalProvidersOperational": "All critical providers operational.",
-      "criticalProvidersDegraded": "One or more critical providers require attention.",
-      "warningsAttention": "{count} warning requires review.",
-      "warningsNone": "No warnings require attention.",
-      "nextSettlement": "Next expected settlement",
-      "nextSettlementNone": "No pending settlements scheduled.",
-      "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total"
+      "healthScore": "Hälsopoäng för betalningsinfrastruktur",
+      "healthHealthy": "Hälsosam",
+      "criticalProviders": "Status för kritiska leverantörer",
+      "criticalProvidersOperational": "Alla kritiska leverantörer är operativa.",
+      "criticalProvidersDegraded": "En eller flera kritiska leverantörer kräver uppmärksamhet.",
+      "warningsAttention": "{count} varning kräver granskning.",
+      "warningsNone": "Inga varningar kräver uppmärksamhet.",
+      "nextSettlement": "Nästa förväntade avräkning",
+      "nextSettlementNone": "Inga väntande avräkningar planerade.",
+      "expectedSettlementTotal": "Förväntad avräkningssumma",
+      "pendingSettlementTotal": "Väntande avräkningssumma",
+      "criticalProvidersInactive": "Inga kritiska leverantörer är aktiverade. Konfigurationen är inaktiv — inte ett driftsavbrott. Historiska betalda händelser kan fortfarande finnas."
     },
     "indicators": {
-      "healthy": "Healthy",
-      "stable": "Stable",
-      "attention": "Requires attention",
-      "critical": "Critical issue",
-      "needsReview": "Needs review"
+      "healthy": "Hälsosam",
+      "stable": "Stabil",
+      "attention": "Kräver uppmärksamhet",
+      "critical": "Kritisk",
+      "needsReview": "Behöver granskas"
     },
     "summary": {
-      "activeProviders": "Active payment providers",
-      "countriesSupported": "Countries supported",
-      "pendingSetups": "Pending provider setups",
-      "enterpriseCustomers": "Enterprise invoice customers",
-      "monthlyVolume": "Monthly transaction volume",
-      "failedEvents": "Failed payment events"
+      "activeProviders": "Aktiva betalningsleverantörer",
+      "countriesSupported": "Stödda länder",
+      "pendingSetups": "Väntande uppsättningar",
+      "enterpriseCustomers": "Enterprise-fakturakunder",
+      "monthlyVolume": "Månatlig transaktionsvolym",
+      "failedEvents": "Misslyckade betalningshändelser"
     },
     "provider": {
       "status": "Status",
-      "capabilities": "Capabilities",
-      "regions": "Regions",
-      "environment": "Environment",
-      "apiStatus": "API status",
-      "lastSync": "Last synchronization",
-      "apiKeyStatus": "API key status",
-      "webhookStatus": "Webhook status",
-      "settlementStatus": "Settlement status",
-      "currencies": "Supported currencies",
-      "countries": "Supported countries",
-      "configure": "Configure provider"
+      "capabilities": "Funktioner",
+      "regions": "Regioner",
+      "environment": "Miljö",
+      "apiStatus": "API-status",
+      "lastSync": "Senast synkroniserad",
+      "apiKeyStatus": "API-nyckelstatus",
+      "webhookStatus": "Webhook-status",
+      "settlementStatus": "Avräkningsstatus",
+      "currencies": "Valutor",
+      "countries": "Länder",
+      "configure": "Konfigurera leverantör",
+      "historicalLiveNote": "Aktuell konfiguration är Sandbox eller inaktiverad. Bekräftade LIVE-betalningar under Försäljning förblir giltig historik och nekas inte av denna status."
     },
     "settlements": {
-      "today": "Today's settlements",
-      "pending": "Pending settlements",
-      "failed": "Failed settlements",
-      "estimatedPayout": "Estimated payout",
-      "empty": "No settlement records in this category.",
-      "columnTotal": "Total"
+      "today": "Dagens avräkningar",
+      "pending": "Väntande avräkningar",
+      "failed": "Misslyckade avräkningar",
+      "estimatedPayout": "Beräknad utbetalning",
+      "empty": "Inga avräkningsrader i denna kategori.",
+      "columnTotal": "Totalt"
     },
     "alerts": {
-      "recommendedAction": "Recommended action",
-      "empty": "No open payment infrastructure alerts.",
+      "recommendedAction": "Rekommenderad åtgärd",
+      "empty": "Inga öppna betalningsinfrastrukturvarningar.",
       "actions": {
-        "reviewProvider": "Review provider",
-        "viewLogs": "View logs",
-        "runDiagnostic": "Run diagnostic"
+        "reviewProvider": "Granska leverantör",
+        "viewLogs": "Visa loggar",
+        "runDiagnostic": "Kör diagnostik"
       },
       "recommendations": {
-        "settlementDelay": "Review settlement batch and confirm provider payout schedule.",
-        "webhookInterruption": "Verify webhook endpoint health and replay failed events if needed.",
-        "providerOutage": "Confirm provider status page and enable failover routing if required.",
-        "securityIncident": "Review trust audit logs and confirm credential rotation status.",
-        "operationalUpdate": "No action required — monitor provider status.",
-        "reviewRecommended": "Review when convenient — no immediate customer impact expected.",
-        "monitor": "Continue monitoring — no action required."
+        "settlementDelay": "Granska avräkningsbatch och bekräfta leverantörens utbetalningsschema.",
+        "webhookInterruption": "Verifiera webhook-slutpunktens hälsa och spela om misslyckade händelser vid behov.",
+        "providerOutage": "Bekräfta leverantörens statussida och aktivera failover om det krävs.",
+        "securityIncident": "Granska trust-revisionsloggar och bekräfta rotationsstatus för uppgifter.",
+        "operationalUpdate": "Ingen åtgärd krävs — övervaka leverantörsstatus.",
+        "reviewRecommended": "Granska när det passar — ingen omedelbar kundpåverkan förväntas.",
+        "monitor": "Fortsätt övervaka — ingen åtgärd krävs."
       }
     },
     "regional": {
-      "nordics": "Nordics",
-      "europe": "Europe",
-      "north_america": "North America",
-      "asia_pacific": "Asia-Pacific",
+      "nordics": "Norden",
+      "europe": "Europa",
+      "north_america": "Nordamerika",
+      "asia_pacific": "Asien-Stillahavet",
       "enterprise": "Enterprise"
     },
     "severities": {
       "info": "Info",
-      "warning": "Warning",
-      "critical": "Critical"
+      "warning": "Varning",
+      "critical": "Kritisk"
     },
     "statuses": {
-      "operational": "Operational",
-      "pendingSetup": "Setup Required",
-      "setupRequired": "Setup Required",
-      "requiresAttention": "Requires attention",
-      "disabled": "Disabled",
-      "completed": "Completed",
-      "pending": "Pending",
-      "failed": "Failed",
-      "current": "Current",
-      "attention": "Requires attention"
+      "operational": "Operativ",
+      "pendingSetup": "Inställning krävs",
+      "setupRequired": "Inställning krävs",
+      "requiresAttention": "Kräver uppmärksamhet",
+      "disabled": "Inaktiverad",
+      "completed": "Slutförd",
+      "pending": "Väntande",
+      "failed": "Misslyckad",
+      "current": "Aktuell",
+      "attention": "Kräver uppmärksamhet"
     },
     "apiStatuses": {
-      "connected": "Connected",
-      "disconnected": "Disconnected"
+      "connected": "Ansluten",
+      "disconnected": "Frånkopplad"
     },
     "environments": {
       "sandbox": "Sandbox",
-      "production": "Production"
+      "production": "Produktion"
     },
     "providers": {
       "stripe": "Stripe",
@@ -2629,37 +2669,37 @@
       "dnb": "DNB Invoice"
     },
     "capabilities": {
-      "card_payments": "Card payments",
-      "global_subscriptions": "Global subscriptions",
+      "card_payments": "Kortbetalningar",
+      "global_subscriptions": "Globala prenumerationer",
       "apple_pay": "Apple Pay",
       "google_pay": "Google Pay",
-      "international_customers": "International customers",
-      "nordic_payments": "Nordic payments",
-      "mobile_checkout": "Mobile checkout",
-      "fast_authentication": "Fast authentication",
-      "pay_now": "Pay now",
-      "pay_later": "Pay later",
-      "installments": "Installments",
-      "enterprise_invoicing": "Enterprise invoicing",
-      "bank_transfers": "Bank transfers",
-      "payment_terms": "Payment terms"
+      "international_customers": "Internationella kunder",
+      "nordic_payments": "Nordiska betalningar",
+      "mobile_checkout": "Mobil kassa",
+      "fast_authentication": "Snabb autentisering",
+      "pay_now": "Betala nu",
+      "pay_later": "Betala senare",
+      "installments": "Avbetalning",
+      "enterprise_invoicing": "Enterprise-fakturering",
+      "bank_transfers": "Banköverföringar",
+      "payment_terms": "Betalningsvillkor"
     },
     "audit": {
-      "action": "Action",
-      "before": "Before",
-      "after": "After",
-      "empty": "No payment operations audit entries yet.",
-      "actor": "Actor",
-      "workspace": "Workspace",
-      "timestamp": "Timestamp",
-      "filterAll": "All events",
-      "filterPayments": "Payments",
-      "filterProviders": "Providers",
+      "action": "Åtgärd",
+      "before": "Före",
+      "after": "Efter",
+      "empty": "Inga revisionshändelser i detta filter.",
+      "actor": "Aktör",
+      "workspace": "Arbetsyta",
+      "timestamp": "Tidpunkt",
+      "filterAll": "Alla",
+      "filterPayments": "Betalningar",
+      "filterProviders": "Leverantörer",
       "filterWebhooks": "Webhooks",
-      "filterInvoices": "Invoices",
-      "filterSettlements": "Settlements",
-      "filterConfiguration": "Configuration changes",
-      "filterSecurity": "Security events"
+      "filterInvoices": "Fakturor",
+      "filterSettlements": "Avräkningar",
+      "filterConfiguration": "Konfiguration",
+      "filterSecurity": "Säkerhet"
     }
   },
   "revenueOperations": {
@@ -3906,7 +3946,60 @@
       "retry": "Försök igen",
       "noDefaultAll": "Målgruppsval är uttryckligt. Opublicerade utkast går aldrig in i Kompis-retrieval.",
       "visibilityFaq": "FAQ-visning",
-      "visibilityKompis": "Kompis-retrieval"
+      "visibilityKompis": "Kompis-retrieval",
+      "languagesTitle": "Språk",
+      "languageAll": "Alla språk",
+      "filtersTitle": "Filter",
+      "filterProduct": "Produkt",
+      "filterPanel": "Panel",
+      "filterAudience": "Publik",
+      "filterStatus": "Publiceringsstatus",
+      "filterAll": "Alla",
+      "categoryCreate": "Skapa kategori",
+      "categoryRename": "Byt namn",
+      "categoryArchive": "Arkivera",
+      "categoryKeyPlaceholder": "Kategorinyckel",
+      "categoryLabelPlaceholder": "Kategorinamn",
+      "subcategoryTitle": "Underkategorier",
+      "identityLabel": "Kunskaps-ID",
+      "translationComplete": "Översättningar klara",
+      "translationPartial": "Översättningar ofullständiga",
+      "translationMissing": "Saknade översättningar",
+      "translationOutdated": "Inaktuell översättning",
+      "ownershipTitle": "Ägarskap",
+      "ownershipInternal": "Aipify intern kunskap — inte kundinnehåll.",
+      "distributionTitle": "Distribution",
+      "distributionNone": "Ingen automatisk distribution till kundens Website Kompis eller Kompis Bedrift.",
+      "distributionBlocked": "Masspublicering förblir stängd.",
+      "categoryPersistenceNote": "Kategoriändringar använder det aktiva adminträdet. Beständig Core-lagring kräver ägar-YES.",
+      "articlesTitle": "Artikeladministration",
+      "articlesSubtitle": "Hantera Aipify-interna artiklar med samma språk-, kategori- och publikkontroller som FAQ.",
+      "fieldTitle": "Titel",
+      "fieldBody": "Brödtext",
+      "translationSource": "Källspråk",
+      "translationUnknown": "Översättningsstatus okänd",
+      "categoryPersistenceActive": "Kategorier lagras i Core och finns tillgängliga mellan sessioner.",
+      "categoryUnassigned": "Ej tilldelad kategori",
+      "editorEmptySelection": "Välj en fråga för att se språk, kategori, underkategori och målgrupper.",
+      "categoryLabels": {
+        "general": "Allmänt",
+        "install": "Installation",
+        "wordpress": "WordPress",
+        "subscription": "Prenumeration",
+        "plans": "Planer",
+        "team": "Team",
+        "roles": "Roller",
+        "support": "Support",
+        "tickets": "Ärenden",
+        "onboarding": "Onboarding",
+        "firstLogin": "Första inloggning",
+        "academy": "Akademi",
+        "billing": "Fakturering",
+        "security": "Säkerhet",
+        "mfa": "MFA"
+      },
+      "unsavedChangesConfirm": "Du har osparade ändringar. Ignorera dem och fortsätt?",
+      "categoryCountLabel": "frågor"
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",
@@ -3921,7 +4014,7 @@
       "draftOnlyNote": "Validering skriver ingenting. Import skapar endast utkast.",
       "bulkPublishBlocked": "Masspublicering är blockerad tills Aipifys interna licens och installationsisolering är verifierad.",
       "ownershipNote": "Importerad kunskap tillhör Aipifys interna omfattning. Den distribueras aldrig automatiskt till kundens webbplats-Kompis eller Kompis Bedrift.",
-      "ready": "Redo",
+      "ready": "Klar",
       "invalid": "Ogiltiga",
       "duplicates": "Dubbletter",
       "conflicts": "Publicerade konflikter",
@@ -3937,7 +4030,17 @@
       "row": "Rad",
       "status": "Status",
       "titleColumn": "Titel",
-      "issues": "Problem"
+      "issues": "Problem",
+      "statusReady": "Klar",
+      "statusInvalid": "Ogiltig",
+      "statusDuplicate": "Dubblett",
+      "statusConflict": "Publicerad konflikt",
+      "statusExample": "Exempel hoppades över",
+      "colLocale": "Språk",
+      "colCategory": "Kategori",
+      "colSubcategory": "Underkategori",
+      "colAudience": "Målgrupp",
+      "skipped": "Hoppades över"
     }
   },
   "knowledgeEvolutionCenter": {
@@ -5808,14 +5911,66 @@
       "in_review": "Under granskning",
       "translation_required": "Översättning krävs",
       "draft": "Utkast",
-      "disabled": "Inaktiverad"
+      "disabled": "Inaktiverad",
+      "published": "Publicerad",
+      "translation_in_progress": "Översättning pågår",
+      "ready_for_review": "Klar för granskning",
+      "archived": "Arkiverad"
     },
     "columns": {
       "language": "Språk",
       "status": "Status",
       "completeness": "Fullständighet",
       "phase": "Fas",
-      "actions": "Åtgärder"
+      "actions": "Åtgärder",
+      "direction": "Riktning",
+      "companion": "Kompis-namn",
+      "coverage": "Täckning",
+      "missing": "Saknade nycklar",
+      "market": "Marknad",
+      "urlPrefix": "URL-prefix",
+      "hreflang": "hreflang",
+      "sitemap": "Sitemap",
+      "gsc": "Search Console",
+      "actor": "Aktör",
+      "time": "Tid",
+      "action": "Åtgärd",
+      "detail": "Detaljer",
+      "cost": "Kostnad"
+    },
+    "lastChecked": "Senast kontrollerad",
+    "error": "Något oväntat hände. Försök igen.",
+    "retry": "Försök igen",
+    "refreshCoverage": "Uppdatera täckning",
+    "checkSeo": "Kontrollera SEO-beredskap",
+    "mockTranslate": "Kör mock-översättning",
+    "paidBlocked": "Betald OpenAI-översättning är blockerad till exakt ägar-YES.",
+    "gscBlocked": "Google Search Console-skrivning är otillgänglig (skrivskyddad).",
+    "migrationBlocked": "Canonical URL-migrering kräver ägar-YES",
+    "persistenceNote": "Utkastspråk är processlokala till YES för beständig lagring.",
+    "searchPlaceholder": "Sök språk",
+    "createDraft": "Skapa utkastspråk",
+    "localeId": "Locale-ID",
+    "displayName": "Visningsnamn",
+    "nativeName": "Lokalt namn",
+    "bcp47": "BCP 47",
+    "direction": "Riktning",
+    "saveDraft": "Spara utkast",
+    "cancel": "Avbryt",
+    "supportPreview": "Tvåspråkig Support-förhandsvisning",
+    "originalMessage": "Originalmeddelande",
+    "runPreview": "Förhandsvisa mock-översättning",
+    "tabs": {
+      "languages": "Språk",
+      "translations": "Översättningar",
+      "markets_seo": "Länder och SEO",
+      "history": "Historik"
+    },
+    "metrics": {
+      "activeLanguages": "Publicerade språk",
+      "draftLanguages": "Utkastspråk",
+      "publishedMarkets": "Publicerade marknader",
+      "missingKeys": "Saknade nycklar"
     }
   },
   "updates": {
@@ -9228,7 +9383,8 @@
       "deployments": "Publiceringar",
       "websiteVerification": "Webbplatsverifiering",
       "verificationHistory": "Historik",
-      "kompis": "Kompis"
+      "kompis": "Kompis",
+      "actionCenter": "Åtgärdscenter"
     },
     "auditLogs": {
       "title": "Händelselogg",
@@ -9240,7 +9396,23 @@
       "empty": "Inga plattformsåtgärder registrerade ännu.",
       "loadError": "Kunde inte ladda plattformshandlingsfeeden.",
       "retry": "Försök igen",
-      "openActions": "Öppna Action Center"
+      "openActions": "Öppna Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publiceringar",
@@ -9255,6 +9427,16 @@
       "empty": "Inga plattformsuppdateringar registrerade ännu.",
       "loadError": "Kunde inte ladda publiceringshistorik.",
       "retry": "Försök igen"
+    },
+    "actionCenter": {
+      "title": "Åtgärdscenter",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "supportCenter": {
@@ -10012,7 +10194,14 @@
     "detail": "Detalj",
     "totalMatching": "Träffar",
     "lastRefreshed": "Senast uppdaterad",
-    "unavailable": "Otillgänglig"
+    "unavailable": "Otillgänglig",
+    "statusPaid": "Betald",
+    "providerStripe": "Stripe",
+    "openInvoice": "Öppna faktura / kvitto",
+    "technicalRef": "Teknisk referens",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturor",
@@ -10028,7 +10217,9 @@
     "issued": "Utfärdad",
     "openDocument": "Öppna kvitto",
     "downloadPdf": "Ladda ner PDF",
-    "unavailable": "Otillgänglig"
+    "unavailable": "Otillgänglig",
+    "statusPaid": "Betald",
+    "documentPending": "Dokumentet har inte hämtats från Stripe ännu"
   },
   "commercialEntitlementProvision": {
     "title": "Provisionering av kommersiella rättigheter",
@@ -10119,7 +10310,24 @@
       "durationUnavailable": "Längd är inte angiven",
       "videosEmpty": "Inga utbildningsvideor är tillgängliga för dig ännu.",
       "videosUnavailable": "Utbildningsvideor är tillfälligt otillgängliga.",
-      "duration": "Längd"
+      "duration": "Längd",
+      "assistantSender": "{name}",
+      "youSender": "Du",
+      "copyAnswer": "Kopiera svar",
+      "copyConfirm": "Kopierat",
+      "thumbsUp": "Hjälpsamt",
+      "thumbsDown": "Inte hjälpsamt",
+      "feedbackThanks": "Tack. Din feedback har noterats.",
+      "feedbackUnavailable": "Feedbacklagring är inte tillgänglig för Plattformsadmin ännu. Kopiering fungerar.",
+      "feedbackReasonIncorrect": "Felaktigt",
+      "feedbackReasonIncomplete": "Ofullständigt",
+      "feedbackReasonOutdated": "Föråldrat",
+      "feedbackReasonHardToUnderstand": "Svårt att förstå",
+      "feedbackReasonWrongLanguage": "Fel språk",
+      "feedbackReasonOther": "Annat",
+      "feedbackSubmit": "Skicka feedback",
+      "feedbackCancel": "Avbryt",
+      "welcomeSuggestionsHint": "Fråga om den här sidan, installationer eller rollbehörighet."
     },
     "hub": {
       "title": "Plattform {name}",
@@ -10216,5 +10424,53 @@
       "domains": "Domäner",
       "history": "Historik"
     }
+  },
+  "dashboardHub": {
+    "title": "Plattformsöversikt",
+    "subtitle": "Samlad verksamhetsöversikt för Aipify Group AS.",
+    "tabsAria": "Sektioner i plattformsöversikten",
+    "periodAria": "Rapporteringsperiod",
+    "period7d": "7 dagar",
+    "period30d": "30 dagar",
+    "period12m": "12 månader",
+    "periodNote": "Perioden gäller endast trendserier. Ögonblicksstatus förblir aktuell.",
+    "periodSeriesUnavailable": "Perioddiagram är otillgängliga tills verifierade sälj- och tillväxtserier finns. Idag (Europe/Oslo) och rullande 24 timmar finns kvar.",
+    "refresh": "Uppdatera",
+    "attentionTitle": "Kräver din uppmärksamhet",
+    "attentionAllClear": "Allt i sin ordning — verifierade källor visar ingen åtgärd.",
+    "attentionPartial": "Vissa uppmärksamhetskällor är otillgängliga. Visar endast bekräftade punkter.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Live-besökare och online-närvaro är otillgängliga tills Analytics Center levererar samma verifierade källor som topplinjen.",
+    "liveCoverageNote": "Trafikmätning beror på samtycke och befintliga Analytics-kontrakt. Ingen parallell tracker används här.",
+    "openAnalytics": "Öppna Analytics",
+    "openOperationsHealth": "Öppna plattformsstatus",
+    "openUpdates": "Öppna publiceringsuppdateringar",
+    "chartTableAlt": "Tabellvy",
+    "chartUnavailableTitle": "Försäljningstrenddiagram otillgängligt",
+    "productRevenueUnavailable": "Produktintäktsstaplar är otillgängliga tills en verifierad produktsäljserie är kopplad.",
+    "mrrArrUnavailable": "MRR och ARR är otillgängliga tills återkommande avtalsberäkning verifierats från Finance-läsare.",
+    "supportResolved": "Lösta ärenden",
+    "tabs": {
+      "overview": "Översikt",
+      "sales": "Försäljning och tillväxt",
+      "customers": "Kunder",
+      "products": "Produkter",
+      "support": "Support",
+      "operations": "Drift"
+    },
+    "salesTrendTitle": "Bekräftad inbetalning per period",
+    "mrrArrTitle": "Återkommande intäkt (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Supportspecialist",
+    "analytics_ai": "Analyscenter",
+    "commerce_ai": "Handelsspecialist",
+    "assistant": "Kompis",
+    "moderation_ai": "Modereringscenter",
+    "executive_insights": "Ledningsbriefing",
+    "notifications": "Aviseringar",
+    "unknown": "Okänd modul"
   }
 }

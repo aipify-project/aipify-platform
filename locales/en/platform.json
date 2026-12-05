@@ -7,8 +7,8 @@
   },
   "portalStructure": {
     "dashboard": {
-      "title": "Platform overview",
-      "subtitle": "Unified view of customers, agreements, services, and platform status.",
+      "title": "Platform Control Center",
+      "subtitle": "Unified business overview for Aipify Group AS.",
       "loading": "Loading platform overview…",
       "principle": "Platform operates Aipify Group. Executive oversight belongs in Super Admin.",
       "privacyNote": "Aggregate platform operations only — no customer business content.",
@@ -2137,7 +2137,8 @@
       "invalidValidations": "Invalid validations",
       "serviceFailures": "Service failures"
     },
-    "auditLogs": "Audit log"
+    "auditLogs": "Audit log",
+    "availabilityNote": "VAT KPIs and session lists stay Unavailable when Core has no verified tax-verification sessions for the current scope. Invoice VAT fields appear only when a stored invoice history row exists — rates are never invented here."
   },
   "billingCommerceCenter": {
     "title": "Agreements & sales — finance",
@@ -2274,6 +2275,24 @@
       "accountingBody": "Configuration status for accounting connections. Not live posting.",
       "taxDisplayTitle": "Tax rules (display)",
       "taxDisplayBody": "Catalogue display only. Rates and calculation logic are unchanged here."
+    },
+    "primaryKpis": {
+      "revenue": "Gross collected (confirmed)",
+      "mrr": "MRR",
+      "arr": "ARR",
+      "payingCustomers": "Paying customers",
+      "outstandingInvoices": "Outstanding invoices",
+      "receivedPayments": "Confirmed payments",
+      "secondaryHeading": "Customer counts (secondary)",
+      "unknownNote": "MRR, ARR, revenue totals, and paying-customer counts stay Unavailable until Core confirms a single-currency commercial scope. One-time payments are never treated as MRR. Open Sales for verified paid events.",
+      "productBreakdown": "Confirmed collections by product",
+      "grossCollectedHint": "Revenue KPI shows confirmed gross collected from Sales (cash). MRR and ARR come from the verified recurring SaaS feed when Core is applied — never from one-time payments. Currencies are never mixed.",
+      "openSales": "Open Sales register",
+      "cashSeriesTitle": "Gross collected (cash) by month",
+      "cashSeriesHint": "Confirmed cash collections only. Not accounting revenue and not MRR. Currencies stay separate.",
+      "cashSeriesPeriod": "Period",
+      "mrrChartUnavailableHint": "MRR trend charts stay Unavailable until Core persists historical MRR snapshots. Current MRR is not backfilled into history.",
+      "mrrDefinitionHint": "MRR is normalized recurring SaaS value (annual ÷ 12). Lifetime, one-time, free, platform-own, and Sales Partner paid activations are excluded. ARR = 12 × MRR."
     }
   },
   "unifiedBillingAdmin": {
@@ -2317,7 +2336,23 @@
     "trialEnds": "Trial ends",
     "nextBillingDate": "Next charge date",
     "provider": "Provider",
-    "paymentStatus": "Payment status"
+    "paymentStatus": "Payment status",
+    "filters": {
+      "all": "All",
+      "commercial": "Commercial",
+      "internal": "Internal non-billable",
+      "lifetime": "Lifetime"
+    },
+    "classes": {
+      "internal": "Internal non-billable",
+      "lifetime": "Lifetime (one-time)",
+      "commercial": "Commercial"
+    },
+    "honestyNote": "This list shows customer agreements from Core. Paid product checkouts (for example Sales Partner) appear under Sales and may exist as product entitlements without a separate agreement row here. Internal non-billable licenses are not commercial MRR. Lifetime is unlimited agreement duration — not unlimited capacity.",
+    "salesLink": "Open Sales",
+    "noNextChargeLifetime": "No recurring charge",
+    "productEntitlementsTitle": "Confirmed product purchases",
+    "productEntitlementsSubtitle": "Paid product checkouts from Sales. Shown for visibility — not invented as agreement rows above."
   },
   "paymentProviders": {
     "title": "Payment Infrastructure",
@@ -2533,7 +2568,8 @@
       "nextSettlement": "Next expected settlement",
       "nextSettlementNone": "No pending settlements scheduled.",
       "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total"
+      "pendingSettlementTotal": "Pending settlement total",
+      "criticalProvidersInactive": "No critical providers are enabled. Configuration is inactive — not a live outage. Historical paid events may still exist."
     },
     "indicators": {
       "healthy": "Healthy",
@@ -2562,7 +2598,8 @@
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
       "countries": "Supported countries",
-      "configure": "Configure provider"
+      "configure": "Configure provider",
+      "historicalLiveNote": "Current configuration is Sandbox or disabled. Confirmed LIVE paid events in Sales remain valid history and are not denied by this status."
     },
     "settlements": {
       "today": "Today's settlements",
@@ -3906,7 +3943,60 @@
       "retry": "Retry",
       "noDefaultAll": "Audience selection is explicit. Unpublished drafts never enter Kompis retrieval.",
       "visibilityFaq": "FAQ display",
-      "visibilityKompis": "Kompis retrieval"
+      "visibilityKompis": "Kompis retrieval",
+      "languagesTitle": "Languages",
+      "languageAll": "All languages",
+      "filtersTitle": "Filters",
+      "filterProduct": "Product",
+      "filterPanel": "Panel",
+      "filterAudience": "Audience",
+      "filterStatus": "Publication status",
+      "filterAll": "All",
+      "categoryCreate": "Create category",
+      "categoryRename": "Rename",
+      "categoryArchive": "Archive",
+      "categoryKeyPlaceholder": "Category key",
+      "categoryLabelPlaceholder": "Category name",
+      "subcategoryTitle": "Subcategories",
+      "identityLabel": "Knowledge ID",
+      "translationComplete": "Translations complete",
+      "translationPartial": "Translations incomplete",
+      "translationMissing": "Missing translations",
+      "translationOutdated": "Outdated translation",
+      "ownershipTitle": "Ownership",
+      "ownershipInternal": "Aipify internal knowledge — not customer install content.",
+      "distributionTitle": "Distribution",
+      "distributionNone": "No automatic customer Website Kompis or Kompis Bedrift distribution.",
+      "distributionBlocked": "Bulk publication remains fail-closed.",
+      "categoryPersistenceNote": "Category changes use the live admin tree. Core persistence is active when the tree loads from Core.",
+      "articlesTitle": "Article administration",
+      "articlesSubtitle": "Manage Aipify internal articles with the same language, category, and audience controls as FAQ.",
+      "fieldTitle": "Title",
+      "fieldBody": "Body",
+      "translationSource": "Source language",
+      "translationUnknown": "Translation status unknown",
+      "categoryPersistenceActive": "Categories are stored in Core and available across sessions.",
+      "categoryUnassigned": "Unassigned category",
+      "editorEmptySelection": "Select a question to review its language, category, subcategory, and audiences.",
+      "categoryLabels": {
+        "general": "General",
+        "install": "Install",
+        "wordpress": "WordPress",
+        "subscription": "Subscription",
+        "plans": "Plans",
+        "team": "Team",
+        "roles": "Roles",
+        "support": "Support",
+        "tickets": "Tickets",
+        "onboarding": "Onboarding",
+        "firstLogin": "First login",
+        "academy": "Academy",
+        "billing": "Billing",
+        "security": "Security",
+        "mfa": "MFA"
+      },
+      "unsavedChangesConfirm": "You have unsaved changes. Discard them and continue?",
+      "categoryCountLabel": "questions"
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",
@@ -3937,7 +4027,17 @@
       "row": "Row",
       "status": "Status",
       "titleColumn": "Title",
-      "issues": "Issues"
+      "issues": "Issues",
+      "statusReady": "Ready",
+      "statusInvalid": "Invalid",
+      "statusDuplicate": "Duplicate",
+      "statusConflict": "Published conflict",
+      "statusExample": "Example skipped",
+      "colLocale": "Language",
+      "colCategory": "Category",
+      "colSubcategory": "Subcategory",
+      "colAudience": "Audience",
+      "skipped": "Skipped"
     }
   },
   "knowledgeEvolutionCenter": {
@@ -5808,14 +5908,66 @@
       "in_review": "In review",
       "translation_required": "Translation required",
       "draft": "Draft",
-      "disabled": "Disabled"
+      "disabled": "Disabled",
+      "published": "Published",
+      "translation_in_progress": "Translation in progress",
+      "ready_for_review": "Ready for review",
+      "archived": "Archived"
     },
     "columns": {
       "language": "Language",
       "status": "Status",
       "completeness": "Completeness",
       "phase": "Phase",
-      "actions": "Actions"
+      "actions": "Actions",
+      "direction": "Direction",
+      "companion": "Companion name",
+      "coverage": "Coverage",
+      "missing": "Missing keys",
+      "market": "Market",
+      "urlPrefix": "URL prefix",
+      "hreflang": "hreflang",
+      "sitemap": "Sitemap",
+      "gsc": "Search Console",
+      "actor": "Actor",
+      "time": "Time",
+      "action": "Action",
+      "detail": "Details",
+      "cost": "Cost"
+    },
+    "lastChecked": "Last checked",
+    "error": "Something unexpected happened. Please try again.",
+    "retry": "Retry",
+    "refreshCoverage": "Refresh coverage",
+    "checkSeo": "Check SEO readiness",
+    "mockTranslate": "Run mock translation",
+    "paidBlocked": "Paid OpenAI translation is blocked until exact owner YES.",
+    "gscBlocked": "Google Search Console writes are unavailable (read-only).",
+    "migrationBlocked": "Canonical URL migration requires owner YES",
+    "persistenceNote": "Draft locales are process-local until durable persistence YES.",
+    "searchPlaceholder": "Search languages",
+    "createDraft": "Create draft language",
+    "localeId": "Locale ID",
+    "displayName": "Display name",
+    "nativeName": "Native name",
+    "bcp47": "BCP 47",
+    "direction": "Direction",
+    "saveDraft": "Save draft",
+    "cancel": "Cancel",
+    "supportPreview": "Bilingual Support preview",
+    "originalMessage": "Original message",
+    "runPreview": "Preview mock translation",
+    "tabs": {
+      "languages": "Languages",
+      "translations": "Translations",
+      "markets_seo": "Countries and SEO",
+      "history": "History"
+    },
+    "metrics": {
+      "activeLanguages": "Published languages",
+      "draftLanguages": "Draft languages",
+      "publishedMarkets": "Published markets",
+      "missingKeys": "Missing keys"
     }
   },
   "updates": {
@@ -9228,7 +9380,8 @@
       "deployments": "Publishing",
       "websiteVerification": "Website verification",
       "verificationHistory": "History",
-      "kompis": "Buddy"
+      "kompis": "Buddy",
+      "actionCenter": "Action Center"
     },
     "auditLogs": {
       "title": "Event log",
@@ -9240,7 +9393,23 @@
       "empty": "No platform actions recorded yet.",
       "loadError": "Could not load the platform actions feed.",
       "retry": "Try again",
-      "openActions": "Open Action Center"
+      "openActions": "Open Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publishing",
@@ -9255,6 +9424,16 @@
       "empty": "No platform updates recorded yet.",
       "loadError": "Could not load publishing history.",
       "retry": "Try again"
+    },
+    "actionCenter": {
+      "title": "Action Center",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "supportCenter": {
@@ -10018,7 +10197,14 @@
     "detail": "Detail",
     "totalMatching": "Matching",
     "lastRefreshed": "Last refreshed",
-    "unavailable": "Unavailable"
+    "unavailable": "Unavailable",
+    "statusPaid": "Paid",
+    "providerStripe": "Stripe",
+    "openInvoice": "Open invoice / receipt",
+    "technicalRef": "Technical reference",
+    "products": {
+      "salesPartnerCommercial": "Sales Partner"
+    }
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS invoices",
@@ -10034,7 +10220,9 @@
     "issued": "Issued",
     "openDocument": "Open receipt",
     "downloadPdf": "Download PDF",
-    "unavailable": "Unavailable"
+    "unavailable": "Unavailable",
+    "statusPaid": "Paid",
+    "documentPending": "Receipt available after Stripe document retrieve (gated)"
   },
   "commercialEntitlementProvision": {
     "title": "Commercial entitlement provisioning",
@@ -10125,7 +10313,24 @@
       "durationUnavailable": "Duration not set",
       "videosEmpty": "No training videos are available for you yet.",
       "videosUnavailable": "Training videos are temporarily unavailable.",
-      "duration": "Duration"
+      "duration": "Duration",
+      "assistantSender": "{name}",
+      "youSender": "You",
+      "copyAnswer": "Copy answer",
+      "copyConfirm": "Copied",
+      "thumbsUp": "Helpful",
+      "thumbsDown": "Not helpful",
+      "feedbackThanks": "Thank you. Your feedback was noted.",
+      "feedbackUnavailable": "Feedback recording is not available yet for Platform Admin. Copy still works.",
+      "feedbackReasonIncorrect": "Incorrect",
+      "feedbackReasonIncomplete": "Incomplete",
+      "feedbackReasonOutdated": "Outdated",
+      "feedbackReasonHardToUnderstand": "Hard to understand",
+      "feedbackReasonWrongLanguage": "Wrong language",
+      "feedbackReasonOther": "Other",
+      "feedbackSubmit": "Submit feedback",
+      "feedbackCancel": "Cancel",
+      "welcomeSuggestionsHint": "Try a question about this page, installations, or role access."
     },
     "hub": {
       "title": "Platform {name}",
@@ -10222,5 +10427,53 @@
       "domains": "Domains",
       "history": "History"
     }
+  },
+  "dashboardHub": {
+    "title": "Platform Control Center",
+    "subtitle": "Unified business overview for Aipify Group AS.",
+    "tabsAria": "Platform Control Center sections",
+    "periodAria": "Reporting period",
+    "period7d": "7 days",
+    "period30d": "30 days",
+    "period12m": "12 months",
+    "periodNote": "Period applies to trend series only. Snapshot metrics stay current.",
+    "periodSeriesUnavailable": "Period cash uses verified collected cash from Finance — not unconfirmed sales.",
+    "refresh": "Refresh",
+    "attentionTitle": "Needs your attention",
+    "attentionAllClear": "All clear — verified sources show nothing requiring action.",
+    "attentionPartial": "Some attention sources are unavailable. Showing confirmed items only.",
+    "liveTitle": "Aipify Live",
+    "liveUnavailable": "Live visitor and online presence metrics are unavailable until Analytics Center provides the same verified sources as the top line.",
+    "liveCoverageNote": "Traffic measurement depends on consent and existing Analytics contracts. No parallel tracker is used here.",
+    "openAnalytics": "Open Analytics",
+    "openOperationsHealth": "Open platform status",
+    "openUpdates": "Open publishing updates",
+    "chartTableAlt": "Table view",
+    "chartUnavailableTitle": "Sales trend chart unavailable",
+    "productRevenueUnavailable": "Product revenue bars are unavailable until a verified product-sales series is linked.",
+    "mrrArrUnavailable": "MRR/ARR unavailable until verified recurring agreements exist in Finance.",
+    "supportResolved": "Resolved requests",
+    "tabs": {
+      "overview": "Overview",
+      "sales": "Sales and growth",
+      "customers": "Customers",
+      "products": "Products",
+      "support": "Support",
+      "operations": "Operations"
+    },
+    "salesTrendTitle": "Confirmed cash by period",
+    "mrrArrTitle": "Recurring revenue (MRR · ARR)",
+    "mrrLabel": "MRR",
+    "arrLabel": "ARR"
+  },
+  "moduleCatalog": {
+    "support_ai": "Support Specialist",
+    "analytics_ai": "Analytics Center",
+    "commerce_ai": "Commerce Specialist",
+    "assistant": "Companion",
+    "moderation_ai": "Moderation Center",
+    "executive_insights": "Executive Briefing",
+    "notifications": "Notifications",
+    "unknown": "Unknown module"
   }
 }

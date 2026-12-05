@@ -9,6 +9,12 @@ import {
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
 } from "@/lib/platform-kompis-knowledge-video/targeting-register";
+import {
+  PLATFORM_KNOWLEDGE_CATEGORY_BOOTSTRAP,
+  createBootstrapCategoryRegistry,
+  isKnownCategoryKey,
+  type KnowledgeCategoryRegistry,
+} from "../admin/category-registry";
 
 export const PLATFORM_KNOWLEDGE_CSV_SCHEMA_VERSION = "platform-knowledge-csv-v1";
 
@@ -50,25 +56,18 @@ export const PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS = [
   "source_ref",
 ] as const;
 
-export const PLATFORM_KNOWLEDGE_CATEGORY_KEYS = [
-  "general",
-  "install",
-  "subscription",
-  "team",
-  "support",
-  "onboarding",
-  "academy",
-  "billing",
-  "security",
-] as const;
+/** @deprecated Use dynamic category registry — bootstrap keys only for templates. */
+export const PLATFORM_KNOWLEDGE_CATEGORY_KEYS = PLATFORM_KNOWLEDGE_CATEGORY_BOOTSTRAP.filter(
+  (node) => !node.parentKey,
+).map((node) => node.key);
 
-export type PlatformKnowledgeCategoryKey =
-  (typeof PLATFORM_KNOWLEDGE_CATEGORY_KEYS)[number];
+export type PlatformKnowledgeCategoryKey = string;
 
 export function isPlatformKnowledgeCategoryKey(
   value: string,
-): value is PlatformKnowledgeCategoryKey {
-  return (PLATFORM_KNOWLEDGE_CATEGORY_KEYS as readonly string[]).includes(value);
+  registry: KnowledgeCategoryRegistry = createBootstrapCategoryRegistry(),
+): boolean {
+  return isKnownCategoryKey(registry, value);
 }
 
 export function parseMultiValueField(raw: string): string[] {
@@ -139,7 +138,9 @@ export function buildImportSlug(input: {
   return base;
 }
 
-export function knowledgeCsvGuidanceKeys(): {
+export function knowledgeCsvGuidanceKeys(
+  registry: KnowledgeCategoryRegistry = createBootstrapCategoryRegistry(),
+): {
   audiences: readonly string[];
   categories: readonly string[];
   products: string[];
@@ -149,7 +150,9 @@ export function knowledgeCsvGuidanceKeys(): {
 } {
   return {
     audiences: PLATFORM_KOMPIS_AUDIENCES,
-    categories: PLATFORM_KNOWLEDGE_CATEGORY_KEYS,
+    categories: registry.nodes
+      .filter((node) => !node.archived && !node.parentKey)
+      .map((node) => node.key),
     products: listKompisKnowledgeVideoProductRefs(),
     panels: listKompisKnowledgeVideoPanelRefs(),
     locales: LOCALES,

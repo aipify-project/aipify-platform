@@ -1,0 +1,1 @@
+cfa37e53c04bc482a1995b1504f665b98a469c6cabf9dec1dc693fcae4bf1f7e  docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1.sql

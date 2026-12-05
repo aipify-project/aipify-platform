@@ -45,6 +45,18 @@ export default async function PlatformBillingSubscriptionsPage() {
         monthly: t("platform.economyDisplay.monthly"),
         yearly: t("platform.economyDisplay.yearly"),
         oneTime: t("platform.economyDisplay.oneTime"),
+        filterAll: t("platform.subscriptions.filters.all"),
+        filterCommercial: t("platform.subscriptions.filters.commercial"),
+        filterInternal: t("platform.subscriptions.filters.internal"),
+        filterLifetime: t("platform.subscriptions.filters.lifetime"),
+        classInternal: t("platform.subscriptions.classes.internal"),
+        classLifetime: t("platform.subscriptions.classes.lifetime"),
+        classCommercial: t("platform.subscriptions.classes.commercial"),
+        honestyNote: t("platform.subscriptions.honestyNote"),
+        salesLink: t("platform.subscriptions.salesLink"),
+        noNextChargeLifetime: t("platform.subscriptions.noNextChargeLifetime"),
+        productEntitlementsTitle: t("platform.subscriptions.productEntitlementsTitle"),
+        productEntitlementsSubtitle: t("platform.subscriptions.productEntitlementsSubtitle"),
       }}
     />
   );

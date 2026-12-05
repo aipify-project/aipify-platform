@@ -70,6 +70,19 @@ function parseLocalization(raw: unknown): ArticleLocalization | null {
   };
 }
 
+function parseStringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((entry) => asString(entry).trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function parseNullableString(value: unknown): string | null {
+  if (value == null) return null;
+  const text = asString(value).trim();
+  return text.length > 0 ? text : null;
+}
+
 function parseArticle(raw: unknown): KnowledgeArticle | null {
   const row = asRecord(raw);
   if (!row || !row.id) return null;
@@ -94,6 +107,17 @@ function parseArticle(raw: unknown): KnowledgeArticle | null {
     created_at: asString(row.created_at),
     updated_at: asString(row.updated_at),
     published_at: row.published_at ? asString(row.published_at) : null,
+    external_id: parseNullableString(row.external_id),
+    locale: parseNullableString(row.locale)?.toLowerCase() ?? null,
+    category_key: parseNullableString(row.category_key)?.toLowerCase() ?? null,
+    subcategory_key: parseNullableString(row.subcategory_key)?.toLowerCase() ?? null,
+    ownership_scope: parseNullableString(row.ownership_scope),
+    audiences: parseStringArray(row.audiences),
+    product_refs: parseStringArray(row.product_refs),
+    panel_refs: parseStringArray(row.panel_refs),
+    canonical_url: parseNullableString(row.canonical_url),
+    source_ref: parseNullableString(row.source_ref),
+    source_content_hash: parseNullableString(row.source_content_hash),
   };
 }
 

@@ -1,0 +1,143 @@
+# Finance Center — MRR / ARR / revenue time-series Core contract plan
+Date: 2026-12-05
+Feature owner: PLATFORM ADMIN (shared metric definitions with Platform Dashboard / Agent 2)
+SQL_APPLY: NO · STRIPE: NO · REFUNDS: NO · fabricated series: NO
+
+## Purpose
+Document exact missing Core data contracts that keep Finance Overview MRR, ARR, and revenue time-series charts Unavailable — with a concrete resolution path. Do not leave these permanently blocked without a plan. Do not invent values from one-time Sales cash collections.
+
+## Current UI honesty (LIVE)
+Surface: `/platform/billing` Overview (`BillingCommerceOverviewPanel`)
+- Revenue KPI = confirmed gross collected by currency from Sales Register (`payment_events` evt_* → `buildPlatformSalesList` → `grossByCurrency`). Cash collections only.
+- Paying customers / received payments / product breakdown = derived from the same Sales rows.
+- Outstanding invoices = `get_platform_billing_commerce_center` stats (`open_invoices`) when present; else Unavailable.
+- MRR KPI = hardcoded Unavailable (reason path: `recurring_subscription_mrr_feed_not_wired` via `commerce-finance-honesty.ts`).
+- ARR KPI = Unavailable (ARR = 12 × MRR once MRR feed exists).
+- Revenue / MRR trend charts = not rendered from invented buckets; empty/Unavailable until a versioned history contract exists.
+- EUR 299 Lifetime invoice stays on invoice projection; never mixed into NOK gross or treated as MRR.
+- NOK 499.00 LIVE Stripe payment + SPA Starter activation preserved; one payment ≠ proof of recurring contract.
+
+Code anchors:
+- `lib/platform-portal/commerce-finance-honesty.ts` — metric states + MRR definition string
+- `components/platform/billing/BillingCommerceOverviewPanel.tsx` — KPI wiring
+- `app/api/platform/billing/sales/route.ts` — Sales from `payment_events`
+- `lib/platform-portal/saas-invoices-read.ts` — Core SaaS invoice projection
+- `lib/platform-analytics/overview.ts` — same honesty: no historical MRR/registration series without versioned metrics history RPC
+
+## Existing Core sources (read-only inventory)
+
+| Concern | Source | Join / scope | Status for Finance Overview |
+|---|---|---|---|
+| Confirmed payments (cash) | `payment_events` where `provider_event_id` like `evt_%`, status not superseded, economic-deduped | org via payload / `customer_id` → `customers` | WIRED — Sales + gross collected |
+| SaaS invoice refs | Same `payment_events` → `in_*` in payload; document retrieve gated | Stripe retrieve only on demand | WIRED — list/projection; PDF/receipt gated |
+| Manual / Lifetime invoices | `list_platform_invoices` / invoice tables | Separate from evt_ Sales | WIRED — keep EUR 299 separate |
+| Subscription list | `list_platform_subscriptions()` → `subscriptions` ⋈ `customers` ⋈ `payment_profiles` | Fields: `status`, `billing_cycle`, `price_amount`, `currency`, `plan_type`, `plan_name`, dates | PARTIAL — list exists; **not** a verified recurring paid MRR feed |
+| Commerce center stats | `get_platform_billing_commerce_center(p_section)` | Counts / samples | WIRED for some overview counts; no MRR/ARR/time-series |
+| Refunds / Stripe fees / VAT net | — | — | NOT WIRED (`*_not_wired` reasons in honesty helper) |
+| FX conversion | — | — | NOT WIRED — never mix currencies without approved rate source |
+| Versioned metric history | — | — | NOT WIRED — no platform finance monthly bucket RPC |
+
+## Exact gaps blocking MRR / ARR
+
+1. **No authoritative recurring paid contract feed**
+   - Required: active (or trial-paid-converting) subscriptions that are **recurring**, **paid / billable**, with normalized monthly amount per currency.
+   - `list_platform_subscriptions.price_amount` + `billing_cycle` are insufficient alone because the feed does not yet guarantee:
+     - exclusion of lifetime / one-time / manual free / internal non-billable licenses
+     - exclusion of SPA / product one-shot purchases (e.g. NOK 499) that are Sales cash, not MRR
+     - payment confirmation linkage (paid recurring vs configured-but-unpaid)
+     - plan_type / mode discrimination (`lifetime` vs `recurring`) as a hard filter
+     - multi-currency output without silent FX
+   - Missing contract id (proposed): `get_platform_finance_mrr_by_currency()` (security definer, `is_platform_admin()`).
+
+2. **No ARR contract**
+   - Definition: ARR = 12 × MRR **per currency** from the same feed.
+   - Must not annualize lifetime or one-time Sales.
+
+3. **No versioned time-series / bucket history**
+   - Required for revenue charts and MRR trend: immutable monthly (or daily) buckets with provenance.
+   - Missing contract id (proposed): `get_platform_finance_metric_series(p_metric, p_from, p_to, p_grain)` returning `{ currency, bucket_start, value, definition_version, source }`.
+   - Metrics: `gross_collected_cash`, `mrr`, optionally `arr` (derived), never invent empty zeros for missing months — verified empty source → `0`; missing source → Unavailable.
+
+4. **Cash vs accounting revenue still distinct**
+   - Gross collected (evt_ Sales) ≠ recognized accounting revenue.
+   - Charts must label series type; do not overlay cash and MRR as one “revenue” line without explicit dual series + definitions shared with Agent 2 Platform Dashboard.
+
+## Required definitions (shared with Agent 2)
+
+```
+MRR(currency) = sum(normalized_monthly_amount) for subscriptions where:
+  status in approved active set
+  AND mode/plan_type = recurring (not lifetime/one_time)
+  AND billable (not free/internal grant)
+  AND amount + currency present
+  AND not double-counted across seats/addons without an approved component model
+
+normalization:
+  monthly → amount
+  annual → amount / 12
+  other cycles → explicit mapping or exclude with Unavailable reason
+
+ARR(currency) = 12 * MRR(currency)
+
+gross_collected_cash(currency, range) = sum of economic-deduped evt_ payment_succeeded amounts
+  (existing Sales Register rules; preserve NOK 499 history)
+
+EXCLUDE from MRR/ARR:
+  lifetime purchases (incl. EUR 299 Lifetime invoice)
+  one-time product sales (incl. NOK 499 SPA Starter cash collection)
+  free/manual grants
+  external merchant turnover
+  unverified Stripe list invent
+```
+
+Join keys (target):
+- `subscriptions.id` / `customer_id` ↔ `customers.id` ↔ organization id used by Sales
+- optional payment proof: latest successful recurring invoice/charge id (not one-shot checkout evt alone)
+- series: `(metric, currency, bucket_start, definition_version)` unique
+
+Dedup:
+- reuse `commerceSaleEconomicKey` rules for cash series
+- MRR uses subscription identity, not payment event identity
+
+## Resolution plan (no apply in this task)
+
+### Phase A — read-only documentation + UI honesty (THIS DELIVERY)
+- Keep MRR/ARR Unavailable with localized reason.
+- Keep charts empty / Unavailable.
+- Document contracts above.
+- Share definitions with Platform Dashboard (Agent 2) — one economy engine.
+
+### Phase B — protected Core candidate (REQUIRES owner YES pack)
+Artifacts required before any Staging apply (standing protected-SQL rule):
+1. SQL candidate under approved candidates path
+2. Exact SHA256 per file
+3. RESULT + YES PACK + rollback/recovery candidate
+4. GitHub commit SHA + direct file links
+5. Environment: Staging first; pre/postflight; E2E
+6. Preserve guards for LIVE NOK 499 evt_ + SPA activation + EUR 299 invoice
+
+Candidate outline (not written/applied here):
+- `get_platform_finance_mrr_by_currency()` → `{ currency: amount }` + `definition_version` + `as_of`
+- `get_platform_finance_metric_series(...)` → bucket rows for `gross_collected_cash` and `mrr`
+- Explicit filters for lifetime/one-time/free/internal
+- No Stripe writes; no mutation of `payment_events` / Sales history
+- Grants: platform admin only; revoke public/anon
+
+### Phase C — Platform + Dashboard thin clients
+- Wire Overview MRR/ARR only when RPC returns `state=value`.
+- Wire charts only from series RPC; dual label cash vs MRR.
+- Zero only when RPC returns verified empty set; else Unavailable + reason.
+- No parallel metric engines in Dashboard vs Finance Center.
+
+## YES remaining
+- Protected SQL YES for Phase B candidate (Staging first).
+- Optional: approved FX source YES before any cross-currency totals.
+- Owner visual QA YES for authenticated proof (separate from CODE_LIVE).
+
+## Non-goals
+- Do not fabricate MRR from NOK 499 or EUR 299.
+- Do not reset Sales Register.
+- Do not activate Stripe providers or write refunds/payouts.
+- Do not treat Phase 588 / seed demo MRR tables as Production Finance truth.
+
+END.

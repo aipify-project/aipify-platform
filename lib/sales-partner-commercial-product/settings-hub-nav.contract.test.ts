@@ -15,21 +15,15 @@ const hub = readFileSync(
 );
 
 assert.match(hub, /VisibleSettingsTab/);
+assert.match(hub, /SettingsTabNav/);
 assert.match(hub, /tab=recruitment/);
 assert.match(hub, /tab=commission/);
 assert.match(hub, /tab=tracking/);
 assert.match(hub, /tab=communication/);
 assert.match(hub, /router\.replace\("\/app\/sales-partner\/settings\?tab=recruitment"\)/);
 assert.match(hub, /router\.replace\("\/app\/sales-partner\/sales\?tab=settlements"\)/);
-// Visible nav must not advertise program/settlement tiles
-assert.doesNotMatch(
-  hub,
-  /href: "\/app\/sales-partner\/settings\?tab=program"/,
-);
-assert.doesNotMatch(
-  hub,
-  /href: "\/app\/sales-partner\/settings\?tab=settlement"/,
-);
+assert.doesNotMatch(hub, /id: "program"/);
+assert.doesNotMatch(hub, /id: "settlement"/);
 
 assert.equal(
   SALES_PARTNER_OWNER_ROUTE_ALIASES["/app/sales-partner/settings?tab=program"],

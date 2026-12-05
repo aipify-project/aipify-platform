@@ -32,6 +32,23 @@ export type PlatformKompisAssistantLabels = {
   duration: string;
   /** Localized page titles for known nav ids (never raw camelCase in UI). */
   pageTitleKnowledgeCenter: string;
+  assistantSender: string;
+  youSender: string;
+  copyAnswer: string;
+  copyConfirm: string;
+  thumbsUp: string;
+  thumbsDown: string;
+  feedbackThanks: string;
+  feedbackUnavailable: string;
+  feedbackReasonIncorrect: string;
+  feedbackReasonIncomplete: string;
+  feedbackReasonOutdated: string;
+  feedbackReasonHardToUnderstand: string;
+  feedbackReasonWrongLanguage: string;
+  feedbackReasonOther: string;
+  feedbackSubmit: string;
+  feedbackCancel: string;
+  welcomeSuggestionsHint: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -102,6 +119,23 @@ export function buildPlatformKompisAssistantLabels(
     videosUnavailable: t(`${p}.videosUnavailable`),
     duration: t(`${p}.duration`),
     pageTitleKnowledgeCenter: t("platform.nav.knowledgeCenter"),
+    assistantSender: withName(t(`${p}.assistantSender`), name),
+    youSender: t(`${p}.youSender`),
+    copyAnswer: t(`${p}.copyAnswer`),
+    copyConfirm: t(`${p}.copyConfirm`),
+    thumbsUp: t(`${p}.thumbsUp`),
+    thumbsDown: t(`${p}.thumbsDown`),
+    feedbackThanks: t(`${p}.feedbackThanks`),
+    feedbackUnavailable: t(`${p}.feedbackUnavailable`),
+    feedbackReasonIncorrect: t(`${p}.feedbackReasonIncorrect`),
+    feedbackReasonIncomplete: t(`${p}.feedbackReasonIncomplete`),
+    feedbackReasonOutdated: t(`${p}.feedbackReasonOutdated`),
+    feedbackReasonHardToUnderstand: t(`${p}.feedbackReasonHardToUnderstand`),
+    feedbackReasonWrongLanguage: t(`${p}.feedbackReasonWrongLanguage`),
+    feedbackReasonOther: t(`${p}.feedbackReasonOther`),
+    feedbackSubmit: t(`${p}.feedbackSubmit`),
+    feedbackCancel: t(`${p}.feedbackCancel`),
+    welcomeSuggestionsHint: t(`${p}.welcomeSuggestionsHint`),
   };
 }
 

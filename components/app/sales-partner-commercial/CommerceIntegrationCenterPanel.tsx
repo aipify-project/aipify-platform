@@ -201,76 +201,83 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex gap-3">
-          <span
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color:var(--aipify-companion-purple)]/10 text-[color:var(--aipify-companion-purple)]"
-            aria-hidden
-          >
-            <Plug className="h-4 w-4" />
-          </span>
-          <div>
-            <h2 className="font-semibold">{labels.cicTitle}</h2>
-            <p className="mt-1 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-              {labels.cicIntro}
-            </p>
-            {category === "payments" ? (
-              <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-                {labels.cicPaymentsAdvancedHint}
+      <div className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5 shadow-[0_1px_2px_rgba(32,35,54,0.04),0_8px_24px_rgba(32,35,54,0.05)] sm:p-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex gap-3">
+            <span
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]"
+              aria-hidden
+            >
+              <Plug className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
+                {labels.cicTitle}
+              </h2>
+              <p className="mt-1 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.cicIntro}
               </p>
-            ) : null}
+              {category === "payments" ? (
+                <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+                  {labels.cicPaymentsAdvancedHint}
+                </p>
+              ) : null}
+              <p className="mt-2 text-xs text-[color:var(--aipify-text-muted)]">
+                {labels.settingsTrackingCommissionNote}
+              </p>
+            </div>
           </div>
+          <span
+            className="inline-flex items-center gap-1.5 self-start rounded-lg border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/50 px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
+            title={labels.cicHelpHint}
+          >
+            <HelpCircle className="h-4 w-4 shrink-0" aria-hidden />
+            {labels.cicHelpLabel}
+          </span>
         </div>
-        <span
-          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-[color:var(--aipify-border)] px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
-          title={labels.cicHelpHint}
-        >
-          <HelpCircle className="h-4 w-4 shrink-0" aria-hidden />
-          {labels.cicHelpLabel}
-        </span>
-      </div>
 
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <nav
-          className="flex flex-wrap gap-2"
-          aria-label={labels.cicCategoryNavLabel}
-        >
-          {CATEGORY_ORDER.map((id) => {
-            const selected = id === category;
-            const Icon = categoryIcon(id);
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setCategory(id)}
-                className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
-                  selected
-                    ? "border-2 border-[#16A34A] bg-white text-[color:var(--aipify-text-primary)]"
-                    : "border border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-secondary)]"
-                }`}
-                aria-pressed={selected}
-              >
-                <Icon className="h-4 w-4" aria-hidden />
-                {categoryLabel(id, labels)}
-              </button>
-            );
-          })}
-        </nav>
+        <div className="mt-4 flex flex-col gap-3 border-t border-[color:var(--aipify-border)] pt-4 lg:flex-row lg:items-center lg:justify-between">
+          <nav
+            className="flex flex-wrap gap-2"
+            aria-label={labels.cicCategoryNavLabel}
+          >
+            {CATEGORY_ORDER.map((id) => {
+              const selected = id === category;
+              const Icon = categoryIcon(id);
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setCategory(id)}
+                  className={`inline-flex min-h-9 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
+                    selected
+                      ? "border-2 border-[#16A34A] bg-white text-[color:var(--aipify-text-primary)] shadow-sm"
+                      : "border border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-secondary)] hover:border-[color:var(--aipify-companion-purple)]/40"
+                  }`}
+                  aria-pressed={selected}
+                >
+                  <Icon className="h-4 w-4" aria-hidden />
+                  {categoryLabel(id, labels)}
+                </button>
+              );
+            })}
+          </nav>
 
-        <label className="relative block w-full max-w-sm">
-          <span className="sr-only">{labels.cicSearchLabel}</span>
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--aipify-text-muted)]"
-            aria-hidden
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={labels.cicSearchPlaceholder}
-            className="min-h-10 w-full rounded-xl border border-[color:var(--aipify-border)] bg-white py-2 pl-9 pr-3 text-sm text-[color:var(--aipify-text-primary)] placeholder:text-[color:var(--aipify-text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-          />
-        </label>
+          <label className="relative block w-full max-w-sm">
+            <span className="sr-only">{labels.cicSearchLabel}</span>
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--aipify-text-muted)]"
+              aria-hidden
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={labels.cicSearchPlaceholder}
+              className="min-h-9 w-full rounded-xl border border-[color:var(--aipify-border)] bg-white py-2 pl-9 pr-3 text-sm text-[color:var(--aipify-text-primary)] placeholder:text-[color:var(--aipify-text-muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+            />
+          </label>
+        </div>
       </div>
 
       {providers.length === 0 ? (

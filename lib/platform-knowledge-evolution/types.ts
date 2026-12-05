@@ -50,6 +50,18 @@ export type KnowledgeArticle = {
   created_at: string;
   updated_at: string;
   published_at: string | null;
+  /** Durable Core metadata (may be null until projection/backfill YES). */
+  external_id?: string | null;
+  locale?: string | null;
+  category_key?: string | null;
+  subcategory_key?: string | null;
+  ownership_scope?: string | null;
+  audiences?: string[];
+  product_refs?: string[];
+  panel_refs?: string[];
+  canonical_url?: string | null;
+  source_ref?: string | null;
+  source_content_hash?: string | null;
 };
 
 export type KnowledgeGap = {

@@ -32,7 +32,7 @@ test("sidebar Drift group keeps three hubs plus system status", () => {
 test("operations hub tabs cover former sidebar destinations", () => {
   assert.deepEqual(
     DRIFT_OPERATIONS_TABS.map((t) => t.id),
-    ["overview", "platformHealth", "installations", "auditLogs", "pilot"],
+    ["overview", "platformHealth", "installations", "actionCenter", "auditLogs", "pilot"],
   );
   assert.deepEqual(
     DRIFT_PUBLISH_VERIFY_TABS.map((t) => t.id),
@@ -82,6 +82,8 @@ test("installation freshness never invents minutes when sync is missing", () => 
   // Active agreement without sync evidence is attention — not healthy/Frisk.
   assert.equal(health.health, "attention");
   assert.equal(health.automationActive, false);
+  // Never show verified 0 problems without fresh sync evidence.
+  assert.equal(health.issuesDetected, null);
 });
 
 test("publishAndVerify hub href lands on deployments without redirect hop", () => {

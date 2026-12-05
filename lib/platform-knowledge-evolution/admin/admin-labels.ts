@@ -1,0 +1,107 @@
+import type { Translator } from "@/lib/i18n/translate";
+import type { PlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
+import { buildPlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
+
+export type PlatformKnowledgeAdminExtraLabels = {
+  languagesTitle: string;
+  languageAll: string;
+  filtersTitle: string;
+  filterProduct: string;
+  filterPanel: string;
+  filterAudience: string;
+  filterStatus: string;
+  filterAll: string;
+  categoryCreate: string;
+  categoryRename: string;
+  categoryArchive: string;
+  categoryKeyPlaceholder: string;
+  categoryLabelPlaceholder: string;
+  subcategoryTitle: string;
+  identityLabel: string;
+  translationComplete: string;
+  translationPartial: string;
+  translationMissing: string;
+  translationOutdated: string;
+  translationSource: string;
+  translationUnknown: string;
+  ownershipTitle: string;
+  ownershipInternal: string;
+  distributionTitle: string;
+  distributionNone: string;
+  distributionBlocked: string;
+  categoryPersistenceNote: string;
+  categoryPersistenceActive: string;
+  categoryUnassigned: string;
+  editorEmptySelection: string;
+  unsavedChangesConfirm: string;
+  categoryCountLabel: string;
+  categoryLabels: Record<string, string>;
+  articlesTitle: string;
+  articlesSubtitle: string;
+  fieldTitle: string;
+  fieldBody: string;
+};
+
+export type PlatformKnowledgeAdminLabels = PlatformKnowledgeFaqAdminLabels &
+  PlatformKnowledgeAdminExtraLabels;
+
+export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowledgeAdminLabels {
+  const base = buildPlatformKnowledgeFaqAdminLabels(t);
+  const p = "platform.knowledge.faqAdmin";
+  return {
+    ...base,
+    languagesTitle: t(`${p}.languagesTitle`),
+    languageAll: t(`${p}.languageAll`),
+    filtersTitle: t(`${p}.filtersTitle`),
+    filterProduct: t(`${p}.filterProduct`),
+    filterPanel: t(`${p}.filterPanel`),
+    filterAudience: t(`${p}.filterAudience`),
+    filterStatus: t(`${p}.filterStatus`),
+    filterAll: t(`${p}.filterAll`),
+    categoryCreate: t(`${p}.categoryCreate`),
+    categoryRename: t(`${p}.categoryRename`),
+    categoryArchive: t(`${p}.categoryArchive`),
+    categoryKeyPlaceholder: t(`${p}.categoryKeyPlaceholder`),
+    categoryLabelPlaceholder: t(`${p}.categoryLabelPlaceholder`),
+    subcategoryTitle: t(`${p}.subcategoryTitle`),
+    identityLabel: t(`${p}.identityLabel`),
+    translationComplete: t(`${p}.translationComplete`),
+    translationPartial: t(`${p}.translationPartial`),
+    translationMissing: t(`${p}.translationMissing`),
+    translationOutdated: t(`${p}.translationOutdated`),
+    translationSource: t(`${p}.translationSource`),
+    translationUnknown: t(`${p}.translationUnknown`),
+    ownershipTitle: t(`${p}.ownershipTitle`),
+    ownershipInternal: t(`${p}.ownershipInternal`),
+    distributionTitle: t(`${p}.distributionTitle`),
+    distributionNone: t(`${p}.distributionNone`),
+    distributionBlocked: t(`${p}.distributionBlocked`),
+    categoryPersistenceNote: t(`${p}.categoryPersistenceNote`),
+    categoryPersistenceActive: t(`${p}.categoryPersistenceActive`),
+    categoryUnassigned: t(`${p}.categoryUnassigned`),
+    editorEmptySelection: t(`${p}.editorEmptySelection`),
+    unsavedChangesConfirm: t(`${p}.unsavedChangesConfirm`),
+    categoryCountLabel: t(`${p}.categoryCountLabel`),
+    categoryLabels: {
+      general: t(`${p}.categoryLabels.general`),
+      install: t(`${p}.categoryLabels.install`),
+      wordpress: t(`${p}.categoryLabels.wordpress`),
+      subscription: t(`${p}.categoryLabels.subscription`),
+      plans: t(`${p}.categoryLabels.plans`),
+      team: t(`${p}.categoryLabels.team`),
+      roles: t(`${p}.categoryLabels.roles`),
+      support: t(`${p}.categoryLabels.support`),
+      tickets: t(`${p}.categoryLabels.tickets`),
+      onboarding: t(`${p}.categoryLabels.onboarding`),
+      "first-login": t(`${p}.categoryLabels.firstLogin`),
+      academy: t(`${p}.categoryLabels.academy`),
+      billing: t(`${p}.categoryLabels.billing`),
+      security: t(`${p}.categoryLabels.security`),
+      mfa: t(`${p}.categoryLabels.mfa`),
+    },
+    articlesTitle: t(`${p}.articlesTitle`),
+    articlesSubtitle: t(`${p}.articlesSubtitle`),
+    fieldTitle: t(`${p}.fieldTitle`),
+    fieldBody: t(`${p}.fieldBody`),
+  };
+}

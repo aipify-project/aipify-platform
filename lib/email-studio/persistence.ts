@@ -14,6 +14,7 @@ import {
   type EmailStudioSection,
 } from "./types";
 import { assertAipifyFooterLocked } from "./sections";
+import { sanitizeEmailStudioDesign, sanitizeEmailStudioDraftIdentity } from "./design";
 
 export type EmailStudioVersionStatus = "draft" | "active" | "archived";
 
@@ -103,7 +104,25 @@ function mapRow(row: DbRow): EmailStudioStoredVersion {
 }
 
 export function storedVersionToDraft(row: EmailStudioStoredVersion): EmailStudioDraft {
-  return {
+  const designFromLogo = row.sections.find((s) => s.type === "logo")?.content ?? {};
+  const design = sanitizeEmailStudioDesign(
+    {
+      headerBackground: designFromLogo.headerBackground,
+      canvasBackground: designFromLogo.canvasBackground,
+      bodyBackground: designFromLogo.bodyBackground,
+      headingColor: designFromLogo.headingColor,
+      bodyColor: designFromLogo.bodyColor,
+      buttonBackground: designFromLogo.buttonBackground,
+      buttonTextColor: designFromLogo.buttonTextColor,
+      fontFamily: designFromLogo.fontFamily as "system" | "serif" | "rounded" | undefined,
+      logoPlacement: designFromLogo.logoPlacement as "left" | "center" | undefined,
+      logoMaxWidthPx: designFromLogo.logoMaxWidthPx
+        ? Number(designFromLogo.logoMaxWidthPx)
+        : undefined,
+    },
+    designFromLogo.headerBackground || undefined,
+  );
+  return sanitizeEmailStudioDraftIdentity({
     templateKey: row.templateKey,
     locale: row.locale,
     versionStatus: row.versionStatus === "active" ? "active" : "draft",
@@ -115,8 +134,9 @@ export function storedVersionToDraft(row: EmailStudioStoredVersion): EmailStudio
     signature: row.signature,
     senderDisplayName: row.senderDisplayName,
     sections: row.sections,
+    design,
     revision: row.revision,
-  };
+  });
 }
 
 function isMissingRelation(message: string): boolean {
@@ -271,21 +291,43 @@ export async function saveEmailStudioDraft(input: {
     }
 
     const revision = randomUUID();
+    const identitySafe = sanitizeEmailStudioDraftIdentity(input.draft);
+    const design = sanitizeEmailStudioDesign(identitySafe.design);
+    const sections = identitySafe.sections.map((s) =>
+      s.type === "logo"
+        ? {
+            ...s,
+            content: {
+              ...s.content,
+              headerBackground: design.headerBackground,
+              canvasBackground: design.canvasBackground,
+              bodyBackground: design.bodyBackground,
+              headingColor: design.headingColor,
+              bodyColor: design.bodyColor,
+              buttonBackground: design.buttonBackground,
+              buttonTextColor: design.buttonTextColor,
+              fontFamily: design.fontFamily,
+              logoPlacement: design.logoPlacement,
+              logoMaxWidthPx: String(design.logoMaxWidthPx),
+            },
+          }
+        : s,
+    );
     const payload = {
       organization_id: input.organizationId,
       program_id: programId,
-      template_key: input.draft.templateKey,
-      locale: input.draft.locale,
+      template_key: identitySafe.templateKey,
+      locale: identitySafe.locale,
       version_status: "draft" as const,
-      subject: input.draft.subject,
-      preheader: input.draft.preheader ?? "",
-      heading: input.draft.heading ?? "",
-      body: input.draft.body,
-      cta_label: input.draft.ctaLabel ?? "",
-      signature: input.draft.signature ?? "",
-      sender_display_name: input.draft.senderDisplayName ?? "",
-      sections: input.draft.sections,
-      based_on_original_key: input.draft.templateKey,
+      subject: identitySafe.subject,
+      preheader: identitySafe.preheader ?? "",
+      heading: identitySafe.heading ?? "",
+      body: identitySafe.body,
+      cta_label: identitySafe.ctaLabel ?? "",
+      signature: identitySafe.signature ?? "",
+      sender_display_name: identitySafe.senderDisplayName ?? "",
+      sections,
+      based_on_original_key: identitySafe.templateKey,
       revision,
       updated_by: input.userId,
       updated_at: new Date().toISOString(),

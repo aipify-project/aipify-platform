@@ -1,0 +1,29 @@
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_APPLY_RESULT
+Date: 2026-12-05T15:26:36.231Z
+Target: auedugihkduoaikfusqe
+YES: YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+Immutable commit (artifact): d45585206 (verify with git log on apply file)
+Forward SHA256: 0117e4cf61eb35286404d0e0879339dccd722bba73a732476a5462e60aab1aac
+Rollback SHA256: 85c23bc8a647f97f14c48ca49cfc473e59bdcacc5e531a100ec86622c4730c60
+Prior projection: ACCEPTED (not replayed)
+
+PASS SHA256_FORWARD — 0117e4cf61eb35286404d0e0879339dccd722bba73a732476a5462e60aab1aac
+PASS SHA256_ROLLBACK — 85c23bc8a647f97f14c48ca49cfc473e59bdcacc5e531a100ec86622c4730c60
+PASS TARGET_REF — auedugihkduoaikfusqe
+PASS YES_TOKEN — YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+PASS PRIOR_PROJECTION — accepted_not_replayed
+PASS PREFLIGHT_COLS — {"has_canonical":false,"has_source_ref":false,"has_hash":false}
+PASS PREFLIGHT_CREATE — {"create_ck":0,"has_update":0}
+PASS PREFLIGHT_IMPORT — {"import_pr":0,"import_cu":0}
+PASS PREFLIGHT_PROJECTION — {"proj_cu":0,"proj_cat":1688}
+PASS PREFLIGHT_PUBLISHED — {"faq_count":2}
+PASS APPLY — docs/platform/sql-candidates/20261205120000_staging_knowledge_center_core_contract_remaining_v1.sql
+PASS POSTFLIGHT_COLS — {"has_canonical":true,"has_source_ref":true,"has_hash":true}
+PASS POSTFLIGHT_CREATE — {"create_ck":true,"has_update":true}
+PASS POSTFLIGHT_IMPORT — {"import_pr":true,"import_cu":true}
+PASS POSTFLIGHT_PROJECTION — {"proj_cu":true,"proj_hash":true,"proj_cat":true}
+PASS POSTFLIGHT_PUBLISHED — 2
+PASS AUTOMATIC_ROLLBACK — not_run_by_design
+
+PRODUCTION_SQL=NO
+AUTOMATIC_ROLLBACK=NO

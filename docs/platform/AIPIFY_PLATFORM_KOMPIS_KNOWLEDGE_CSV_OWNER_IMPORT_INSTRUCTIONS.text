@@ -1,0 +1,81 @@
+AIPIFY PLATFORM KNOWLEDGE — CSV TEMPLATE & OWNER IMPORT INSTRUCTIONS
+Date: 2026-12-05 | Agent 5
+Status: LIVE for draft import (PR #831). Bulk publish BLOCKED until isolation YES applied + verified.
+
+========================================================================
+CANONICAL TEMPLATES (runtime)
+========================================================================
+Download from Platform Knowledge UI, or GET:
+  /api/platform-knowledge-evolution/csv-import/template?kind=faq
+  /api/platform-knowledge-evolution/csv-import/template?kind=article
+
+Filenames:
+  aipify-platform-knowledge-faq-template.csv
+  aipify-platform-knowledge-article-template.csv
+
+Code builders:
+  lib/platform-knowledge-evolution/csv-import/template.ts
+  schema version: platform-knowledge-csv-v1
+
+========================================================================
+FAQ HEADERS (exact)
+========================================================================
+external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref
+
+ARTICLE HEADERS (exact)
+========================================================================
+external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,title,body,canonical_url,source_ref
+
+Rules:
+- UTF-8. Delimiter , or ; (auto-detected). Multi-value fields use | pipe.
+- Comment lines starting with # are allowed in downloaded templates.
+- Rows whose question/title/answer/body starts with [example] are skipped.
+- Max 100 files · 500 rows/file · 1MB/file · 10MB batch.
+
+========================================================================
+SIX AUDIENCES (explicit — never "all")
+========================================================================
+public_aipify | platform_admin | app_customer | growth_partner | merchant_sales_partner | platform_support
+
+Example audience_keys:
+  platform_admin|platform_support
+  app_customer
+  public_aipify
+
+========================================================================
+LOCALES / CATEGORIES
+========================================================================
+Locales: en, no, sv, da, pl, uk (+ active extended when allowed by isAllowedKnowledgeLocale)
+Categories: general, install, subscription, team, support, onboarding, academy, billing, security
+
+========================================================================
+OWNER WORKFLOW (safe) — exact Production click paths
+========================================================================
+URL: https://app.aipify.ai/platform/knowledge/evolution-center
+Role: Platform admin (existing session; do not paste passwords into chat)
+
+1) Open Evolution Center → center nav FAQ (or Articles).
+2) Download FAQ template / Article template (or GET
+   /api/platform-knowledge-evolution/csv-import/template?kind=faq|article).
+3) Replace example rows with real Aipify internal knowledge packages.
+4) Set audience_keys explicitly per row (never leave empty for intended publish).
+5) Click Import CSV → choose file(s) → Preview (validates only; shows ready/invalid/duplicates).
+6) Click Import drafts — rows become DRAFT under ownership_scope=aipify_internal.
+7) Review drafts in FAQ / Articles tabs. Do NOT expect auto-publish to customer installs.
+8) Bulk publication stays fail-closed until AUTHENTICATED_ACTOR_E2E=PASS and exact bulk YES:
+     YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+   See: AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
+        AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
+
+========================================================================
+MUST NOT
+========================================================================
+- Import customer Website Kompis / Kompis Bedrift content into Platform CSV path expecting auto distribution
+- Pass tenant_id / installation_id / ownership_scope / auto_publish / embedding / cache / learning overrides in the API body
+- Enable Global Analytics from this workflow
+- Apply protected SQL without exact owner YES pack token
+
+========================================================================
+EXAMPLE FAQ ROW
+========================================================================
+faq-workspace-open,en,platform_admin|app_customer,onboarding,workspace,,,How do I open my workspace?,Open APP and choose Command Center.,/app/command-center,owner-pack-2026-12

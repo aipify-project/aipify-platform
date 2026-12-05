@@ -1,5 +1,6 @@
 "use client";
 
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -7,13 +8,18 @@ import Link from "next/link";
 type SalesRow = {
   providerEventId: string;
   organizationId: string | null;
+  customerName?: string | null;
+  customerNumber?: string | null;
   amountMajor: number | null;
   currency: string | null;
   paidAt: string;
   productKey: string | null;
+  productLabel?: string | null;
   paymentStatus: string;
   provider: string;
   invoiceRef: string | null;
+  invoiceHref?: string | null;
+  customerHref?: string | null;
 };
 
 type SalesResponse = {
@@ -43,12 +49,35 @@ export type PlatformSalesPanelLabels = {
   totalMatching: string;
   lastRefreshed: string;
   unavailable: string;
+  statusPaid: string;
+  providerStripe: string;
+  openInvoice: string;
+  technicalRef: string;
 };
 
 type PlatformSalesPanelProps = {
   labels: PlatformSalesPanelLabels;
   locale: string;
 };
+
+function customerDisplay(row: SalesRow, unavailable: string): string {
+  if (row.customerName && row.customerNumber) {
+    return `${row.customerName} (${row.customerNumber})`;
+  }
+  if (row.customerName) return row.customerName;
+  if (row.customerNumber) return row.customerNumber;
+  return unavailable;
+}
+
+function statusLabel(status: string, labels: PlatformSalesPanelLabels): string {
+  if (status === "paid") return labels.statusPaid;
+  return status;
+}
+
+function providerLabel(provider: string, labels: PlatformSalesPanelLabels): string {
+  if (provider === "stripe") return labels.providerStripe;
+  return provider;
+}
 
 export function PlatformSalesPanel({ labels, locale }: PlatformSalesPanelProps) {
   const [loading, setLoading] = useState(true);
@@ -84,7 +113,10 @@ export function PlatformSalesPanel({ labels, locale }: PlatformSalesPanelProps) 
 
   const rows = Array.isArray(payload?.rows) ? payload.rows : [];
   const gross = payload?.grossByCurrency ?? {};
-  const grossParts = Object.entries(gross).map(([currency, amount]) => `${amount} ${currency}`);
+  const grossParts = Object.entries(gross).map(([currency, amount]) => {
+    const formatted = formatAppMoney(amount, currency, locale);
+    return formatted ?? `${amount} ${currency}`;
+  });
 
   return (
     <div className="space-y-5">
@@ -174,52 +206,73 @@ export function PlatformSalesPanel({ labels, locale }: PlatformSalesPanelProps) 
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
-                  {rows.map((row) => (
-                    <tr key={row.providerEventId}>
-                      <td className="whitespace-nowrap px-3 py-2.5 text-slate-700 dark:text-slate-200">
-                        {formatPlatformDateTimeShort(row.paidAt, {
-                          locale,
-                          emptyFallback: labels.unavailable,
-                          invalidFallback: labels.unavailable,
-                        })}
-                      </td>
-                      <td className="px-3 py-2.5">
-                        {row.organizationId ? (
-                          <Link
-                            href={`/platform/customers/${row.organizationId}`}
-                            className="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100"
-                          >
-                            {row.organizationId.slice(0, 8)}…
-                          </Link>
-                        ) : (
-                          labels.unavailable
-                        )}
-                      </td>
-                      <td className="px-3 py-2.5 text-slate-700 dark:text-slate-200">
-                        {row.productKey ?? labels.unavailable}
-                      </td>
-                      <td className="px-3 py-2.5 font-mono text-xs text-slate-600 dark:text-slate-300">
-                        {row.invoiceRef ?? row.providerEventId}
-                      </td>
-                      <td className="whitespace-nowrap px-3 py-2.5 font-semibold tabular-nums">
-                        {row.amountMajor != null && row.currency
-                          ? `${row.amountMajor} ${row.currency}`
-                          : labels.unavailable}
-                      </td>
-                      <td className="px-3 py-2.5">{row.paymentStatus}</td>
-                      <td className="px-3 py-2.5">{row.provider}</td>
-                      <td className="px-3 py-2.5">
-                        {row.organizationId ? (
-                          <Link
-                            href={`/platform/customers/${row.organizationId}`}
-                            className="text-xs font-medium underline-offset-2 hover:underline"
-                          >
-                            {labels.detail}
-                          </Link>
-                        ) : null}
-                      </td>
-                    </tr>
-                  ))}
+                  {rows.map((row) => {
+                    const amountText =
+                      formatAppMoney(row.amountMajor, row.currency, locale) ?? labels.unavailable;
+                    return (
+                      <tr key={row.providerEventId}>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-slate-700 dark:text-slate-200">
+                          {formatPlatformDateTimeShort(row.paidAt, {
+                            locale,
+                            emptyFallback: labels.unavailable,
+                            invalidFallback: labels.unavailable,
+                          })}
+                        </td>
+                        <td className="px-3 py-2.5">
+                          {row.customerHref ? (
+                            <Link
+                              href={row.customerHref}
+                              className="font-medium text-slate-900 underline-offset-2 hover:underline dark:text-slate-100"
+                            >
+                              {customerDisplay(row, labels.unavailable)}
+                            </Link>
+                          ) : (
+                            customerDisplay(row, labels.unavailable)
+                          )}
+                        </td>
+                        <td className="px-3 py-2.5 text-slate-700 dark:text-slate-200">
+                          {row.productLabel ?? row.productKey ?? labels.unavailable}
+                        </td>
+                        <td className="px-3 py-2.5">
+                          <div className="space-y-0.5">
+                            <div className="font-mono text-xs text-slate-600 dark:text-slate-300">
+                              {row.invoiceRef ?? row.providerEventId}
+                            </div>
+                            {row.invoiceRef ? (
+                              <div className="font-mono text-[11px] text-slate-400">
+                                {labels.technicalRef}: {row.providerEventId}
+                              </div>
+                            ) : null}
+                          </div>
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 font-semibold tabular-nums">
+                          {amountText}
+                        </td>
+                        <td className="px-3 py-2.5">{statusLabel(row.paymentStatus, labels)}</td>
+                        <td className="px-3 py-2.5">{providerLabel(row.provider, labels)}</td>
+                        <td className="px-3 py-2.5">
+                          <div className="flex flex-col gap-1">
+                            {row.customerHref ? (
+                              <Link
+                                href={row.customerHref}
+                                className="text-xs font-medium underline-offset-2 hover:underline"
+                              >
+                                {labels.detail}
+                              </Link>
+                            ) : null}
+                            {row.invoiceHref ? (
+                              <Link
+                                href={row.invoiceHref}
+                                className="text-xs font-medium underline-offset-2 hover:underline"
+                              >
+                                {labels.openInvoice}
+                              </Link>
+                            ) : null}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

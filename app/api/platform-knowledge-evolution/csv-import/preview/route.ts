@@ -4,6 +4,7 @@ import {
   type PlatformKnowledgeCsvKind,
 } from "@/lib/platform-knowledge-evolution/csv-import";
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
+import { parseKnowledgeIdentityFromSlug } from "@/lib/platform-knowledge-evolution/admin/knowledge-identity";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import { createClient } from "@/lib/supabase/server";
 
@@ -34,18 +35,28 @@ export async function POST(request: NextRequest) {
       fileInputs.push({ fileName: file.name || "upload.csv", bytes: buffer });
     }
 
-    // Optional existing article slug map for conflict preview (read-only overview).
-    let existingArticles: { slug: string; workflowStatus: string }[] = [];
+    // Existing drafts for duplicate preview (slug + external_id/locale identity).
+    let existingArticles: {
+      slug: string;
+      workflowStatus: string;
+      externalId?: string | null;
+      locale?: string | null;
+    }[] = [];
     const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
       p_filters: {},
     });
     if (!error) {
       const parsed = parseKnowledgeEvolutionCenter(data);
       if (parsed) {
-        existingArticles = parsed.articles.map((article) => ({
-          slug: article.slug,
-          workflowStatus: article.workflow_status,
-        }));
+        existingArticles = parsed.articles.map((article) => {
+          const identity = parseKnowledgeIdentityFromSlug(article.slug);
+          return {
+            slug: article.slug,
+            workflowStatus: article.workflow_status,
+            externalId: article.external_id || identity?.externalId || null,
+            locale: article.locale || identity?.locale || null,
+          };
+        });
       }
     } else {
       // Preview still works without existing map; surface stable code only.

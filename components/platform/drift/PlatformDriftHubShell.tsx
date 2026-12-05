@@ -15,6 +15,7 @@ function buildTabLabels(t: (key: string) => string) {
     overview: t("platform.driftHub.tabs.overview"),
     platformHealth: t("platform.driftHub.tabs.platformHealth"),
     installations: t("platform.driftHub.tabs.installations"),
+    actionCenter: t("platform.driftHub.tabs.actionCenter"),
     auditLogs: t("platform.driftHub.tabs.auditLogs"),
     pilot: t("platform.driftHub.tabs.pilot"),
     deployments: t("platform.driftHub.tabs.deployments"),

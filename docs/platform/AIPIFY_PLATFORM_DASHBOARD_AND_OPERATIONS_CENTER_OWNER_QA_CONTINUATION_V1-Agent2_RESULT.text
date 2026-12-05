@@ -1,0 +1,109 @@
+# AIPIFY PLATFORM DASHBOARD + OPERATIONS — OWNER QA CONTINUATION V1 + ACTION/GOVERNANCE CONSOLIDATION
+Date: 2026-12-05
+Agent: 2
+Branch: agent/platform-dashboard-ops-owner-qa-continuation-v1
+Base: origin/main @ 9a571032d
+
+## STATUS FLAGS (separate)
+
+| Flag | Value | Notes |
+|------|-------|-------|
+| CODE_LIVE | pending_merge | This delivery; set true after Production Ready |
+| OPERATIONAL | improved | Overview/Health no longer hard-fail UI on Core partial/unavailable; audit Execute/Restore removed from history |
+| AUTHENTICATED_E2E | BLOCKED | Owner session required to re-verify Production load after LIVE |
+| VISUAL_QA | BLOCKED | Owner Safari re-check required |
+| OVERALL_COMPLETE | false | Do not claim complete while owner still sees operational load errors until post-LIVE authenticated re-QA |
+
+## Owner observations → response
+
+### A. Dashboard
+- Six icon tabs preserved (green outline).
+- Overview sales area: 2/3 cash SVG chart + 1/3 MRR panel grid.
+- Six compact primary KPI cards with purple icon wells (sales×2, customers×2, attention, critical support).
+- Period cash: Finance `gross_collected_cash` series only — verified 0 ≠ unavailable; sales NOK 499 is not auto-promoted to collected cash (Agent 1 contract).
+- MRR/ARR: shortened localized unavailable copy (no long English dump in NO UI).
+- Product revenue / Aipify Live: remain honest unavailable (Agent 5 sources) — no fabricated series.
+- Critical support: still from dashboard live view; unavailable when Core null.
+
+### B. Operations Overview
+Root cause addressed in UI+API contract:
+1. Panel treated `loadState unavailable|error` or missing snapshot as full-page rose failure even after authenticated 200.
+2. Fix: authenticated 200 always renders Operations shell; partial/unavailable use amber banner with projection reason; only 401/403/network → loadError.
+
+### C. Platform Health
+Root cause: API returned HTTP 400/500 on Core read/parse failures → panel rose `Kunne ikke laste plattformstatus`. Missing RPC amber state reused loadErrorTitle.
+Fix: health overview returns HTTP 200 with projection/`coreContractMissing`; panel shows unknown/not-configured shell (not rose load failure). Never invent green.
+
+### D. Installations
+Prior module-catalog + stale honesty retained. Classification/filter polish deferred where already labeled via module catalog — no timestamp refresh / module activation.
+
+### E. Audit History (priority)
+- Smoking gun: `/platform/operations/audit-logs` passed `showActions` → Execute/Restore visible.
+- Fix: `showActions={false}` + compact `PlatformActionHistoryTable` (timestamp, event, customer, environment, source, risk, result, details expander).
+- Provenance: Baltic Commerce + Nordic Retail AS + action_keys from `20260610350000_action_engine.sql` = **demo_seed** (not live customer execution). Hidden from operational totals unless “show demo” enabled. No deletion.
+
+### F. Pilot Control
+No activation changes. Shared green icon tabs now wrap pilot via Drift hub shell (existing page).
+
+### G. Shared design
+Operations Drift tabs: purple-filled strip removed → icon + text + green `#16A34A` outline (matches Dashboard).
+
+### H. Action Center + governance consolidation
+Canonical Operations tabs (6):
+1. Oversikt → `/platform/operations/overview`
+2. Plattformstatus → `/platform/operations/platform-health`
+3. Installasjoner → `/platform/installations`
+4. Handlingssenter → `/platform/operations/actions` (new; wraps existing action engine)
+5. Hendelseslogg → `/platform/operations/audit-logs`
+6. Pilotkontroll → `/platform/unonight-pilot`
+
+Legacy mapping (retained, not deleted):
+- `/platform/actions/*` → still live; linked from Handlingssenter; hub highlight → actionCenter
+- `/platform/governance/activity-logs` → redirect → audit-logs
+- Templates / policies remain under `/platform/actions/templates|policies`
+
+## Core source mapping
+
+| Surface | Source |
+|---------|--------|
+| Ops overview | `GET /api/platform/operations/overview` → snapshot + metrics + health projection |
+| Platform health | `GET /api/platform-health-operations-center/overview` → `get_platform_health_operations_center` or honest unavailable |
+| Actions | `list_platform_actions` / `get_action_center_dashboard` (unchanged) |
+| History | same actions feed; demo filter client-side |
+| Dashboard KPIs | `GET /api/platform-portal/dashboard` |
+| Cash series / MRR | `GET /api/platform/billing/finance-metrics` |
+
+## Demo-data provenance
+
+| Record class | Verdict | Evidence |
+|--------------|---------|----------|
+| Nordic Retail AS / Baltic Commerce platform_actions | demo_seed | Seed INSERT in `supabase/migrations/20260610350000_action_engine.sql` |
+| June 2026-style seed success/failed/approved | demo_seed | Same migration updates; Success ≠ live Production execution proof |
+| Real customer actions | operational | Non-matching keys/names; preserved |
+
+Protected archival YES: not required for this UI filter. Prepare later only if owner wants durable DB classification.
+
+## Remaining YES packs
+- None applied this job (no SQL).
+- Optional later: SQL to mark `platform_actions` seed rows with `provenance=demo_seed` if durable exclusion required beyond UI filter.
+- Health center Core: if Production still missing RPC body after LIVE, apply existing migration `20261529000000_platform_health_operations_center_phase256.sql` only with exact owner YES.
+
+## Visual / LIVE
+Pending PR merge + Production Ready. Owner must re-run authenticated QA on Overview + Health load paths.
+
+## Key files
+- `app/api/platform-health-operations-center/overview/route.ts`
+- `components/platform/PlatformOverviewPanel.tsx`
+- `components/platform/platform-health-operations-center/PlatformHealthOperationsCenterPanel.tsx`
+- `components/platform/drift/PlatformDriftHubTabs.tsx` / `PlatformDriftHubShell.tsx`
+- `lib/platform/drift-hub.ts`
+- `components/platform/PlatformActionHistoryTable.tsx`
+- `lib/platform/action-history-provenance.ts`
+- `app/platform/operations/actions/page.tsx`
+- `app/platform/operations/audit-logs/page.tsx`
+- `app/platform/governance/activity-logs/page.tsx`
+- `components/platform/billing/FinanceCashSeriesChart.tsx`
+- `components/platform/platform-portal/PlatformPortalDashboardPanel.tsx`
+- `locales/*/platform.json`
+
+STOP after RESULT. Page Studio not started.

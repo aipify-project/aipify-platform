@@ -42,6 +42,7 @@ export function PlatformHealthOperationsCenterPanel({
   const [center, setCenter] = useState<PlatformHealthOperationsCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [contractMissing, setContractMissing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [draftTitle, setDraftTitle] = useState("");
   const [draftSummary, setDraftSummary] = useState("");
@@ -58,17 +59,13 @@ export function PlatformHealthOperationsCenterPanel({
 
     setLoading(true);
     setLoadError(false);
+    setContractMissing(false);
 
     try {
       const res = await fetch("/api/platform-health-operations-center/overview", {
         cache: "no-store",
         signal: controller.signal,
       });
-      if (!res.ok) {
-        setCenter(null);
-        setLoadError(true);
-        return;
-      }
       let payload: unknown;
       try {
         payload = await res.json();
@@ -77,21 +74,44 @@ export function PlatformHealthOperationsCenterPanel({
         setLoadError(true);
         return;
       }
-      const parsed = parsePlatformHealthOperationsCenter(payload);
-      if (!parsed) {
+      const row =
+        payload && typeof payload === "object" ? (payload as Record<string, unknown>) : null;
+      if (row?.coreContractMissing === true) {
+        setCenter(null);
+        setContractMissing(true);
+        setLoadError(false);
+        return;
+      }
+      // Prefer honest projection shell over hard failure for non-auth errors
+      if (!res.ok && res.status !== 401 && res.status !== 403) {
+        const parsedSoft = parsePlatformHealthOperationsCenter(payload);
+        if (parsedSoft) {
+          setCenter(parsedSoft);
+          setLoadError(false);
+          return;
+        }
+        setCenter(null);
+        setContractMissing(true);
+        setLoadError(false);
+        return;
+      }
+      if (!res.ok) {
         setCenter(null);
         setLoadError(true);
         return;
       }
+      const parsed = parsePlatformHealthOperationsCenter(payload);
+      if (!parsed) {
+        // Empty / unparsable Core payload → configured-unavailable shell, not rose error
+        setCenter(null);
+        setContractMissing(true);
+        setLoadError(false);
+        return;
+      }
       setCenter(parsed);
     } catch {
-      if (!controller.signal.aborted) {
-        setCenter(null);
-        setLoadError(true);
-      } else {
-        setCenter(null);
-        setLoadError(true);
-      }
+      setCenter(null);
+      setLoadError(true);
     } finally {
       window.clearTimeout(timeoutId);
       setLoading(false);
@@ -127,6 +147,28 @@ export function PlatformHealthOperationsCenterPanel({
       <div className="flex min-h-[50vh] items-center justify-center p-6">
         <AipifyLoader centered />
         <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
+  }
+
+  if (contractMissing) {
+    return (
+      <div
+        role="status"
+        className="m-6 flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 sm:flex-row sm:items-start sm:justify-between"
+      >
+        <div className="min-w-0">
+          <h2 className="text-base font-semibold text-amber-950">{labels.unknownVerified}</h2>
+          <p className="mt-1 text-sm text-amber-900/90">{labels.emptyState}</p>
+          <p className="mt-2 text-xs text-amber-800/80">{labels.loadErrorMessage}</p>
+        </div>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="inline-flex shrink-0 items-center justify-center rounded-lg border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-amber-950 shadow-sm hover:bg-amber-100"
+        >
+          {labels.retry}
+        </button>
       </div>
     );
   }

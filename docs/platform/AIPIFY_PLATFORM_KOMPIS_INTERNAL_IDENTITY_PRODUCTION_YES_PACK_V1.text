@@ -1,0 +1,60 @@
+AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_PRODUCTION_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: APPLIED 2026-12-05 — Production identity + Core RO postflight PASS; AUTHENTICATED_ACTOR_E2E pending; bulk fail-closed
+Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
+Staging prerequisite: V1.1 PASS on auedugih (completed 2026-12-05)
+
+Exact YES token:
+YES_PRODUCTION_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_QBCQOIX
+
+Also require:
+AIPIFY_INTERNAL_IDENTITY_PRODUCTION_EXECUTE=1
+AIPIFY_INTERNAL_IDENTITY_PRODUCTION_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+════════════════════════════════════════════════════════════════════════
+STAGING PREREQUISITE EVIDENCE (not Production)
+════════════════════════════════════════════════════════════════════════
+Staging token used: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_1_AUEDUGIH
+Staging apply commit: 61a30699391c2aa77f0dd42b035789a6791fa3da
+Staging apply SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
+Staging statuses (Staging only):
+  INTERNAL_LICENSE_VERIFIED=true
+  INSTALLATION_ISOLATION_VERIFIED=true
+  KNOWLEDGE_DISTRIBUTION_VERIFIED=true
+Bulk publication code gates remain fail-closed for Production until this pack applies + Production actors PASS.
+
+════════════════════════════════════════════════════════════════════════
+PRODUCTION READ-ONLY PREFLIGHT (prior probes)
+════════════════════════════════════════════════════════════════════════
+- Platform company: 2697c432-d03d-44f6-839c-66200fd20b55 slug=aipify is_platform=true
+- Reuse customer/org: 97a4bbcd-a223-47bd-9a3e-eadab02aaf1c AIP-000002 (do not recreate)
+- organization_app_license_state: active (keep)
+- Dedicated non-billable subscription provider=aipify_internal_non_billable: PRESENT (b1f1ce00-5b65-…)
+- Platform internal install: PRESENT (b1f1ce00-1157-… environment_type=internal)
+- Forbidden: AIP-000003 cad9c228-… · Unonight 7126b75f-… / 32d748eb-… (untouched; not used as fallback)
+
+Deterministic new IDs:
+  install b1f1ce00-1157-4b11-9011-1de071f10001
+  subscription b1f1ce00-5b65-4b11-9011-1de071f10002
+
+════════════════════════════════════════════════════════════════════════
+Package commit: f28284be3d972c502e324b5bf928ceca0ec5d905
+PR: https://github.com/aipify-project/aipify-platform/pull/835
+ARTIFACTS + SHA256 (fill after push; verify before apply)
+════════════════════════════════════════════════════════════════════════
+1) Apply
+   Path: docs/platform/sql-candidates/20261205190000_production_aipify_group_internal_identity_v1.sql
+   SHA256: 2ff73fbfdeb7cdb55dea3d5d25ec18fd515d8dfa55d3caa4c4f70b86b0a3a902
+2) Rollback
+   Path: docs/platform/sql-candidates/production_aipify_group_internal_identity_rollback_v1.sql
+   SHA256: d642675aa523eee2f8c43825d585fe26a8141de367d917a532b32ac98f1aa2fa
+3) Verify RO
+   Path: docs/platform/sql-candidates/production_aipify_group_internal_identity_verify_readonly_v1.sql
+   SHA256: 524d3803a6c3f646274e31224478010c87708bb378e562e7b9fb98103d3f5742
+4) This YES PACK
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_PRODUCTION_YES_PACK_V1.text
+
+EXCLUDED: Stripe · email · UnoNight mutation · Staging replay · Global Analytics · enabling bulk publish without Production actor PASS
+
+Owner reply with exact Production token only when approving Production apply of the hashed candidate.

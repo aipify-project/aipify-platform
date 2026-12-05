@@ -1,14 +1,20 @@
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
+import {
+  createBootstrapCategoryRegistry,
+  isKnownCategoryKey,
+  isKnownSubcategoryKey,
+  listActiveSubcategoryKeys,
+  type KnowledgeCategoryRegistry,
+} from "../admin/category-registry";
+import { localeAwareImportKey } from "../admin/knowledge-identity";
 import type { KnowledgeCsvTable } from "./parse";
 import {
   PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS,
-  PLATFORM_KNOWLEDGE_CATEGORY_KEYS,
   PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE,
   PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS,
   buildImportSlug,
   containsDisallowedMarkup,
   isAllowedKnowledgeLocale,
-  isPlatformKnowledgeCategoryKey,
   isSafeCanonicalUrl,
   parseAudienceKeys,
   parsePanelKeys,
@@ -67,6 +73,8 @@ export type KnowledgeCsvPlan = {
 type ExistingArticleRef = {
   slug: string;
   workflowStatus: string;
+  externalId?: string | null;
+  locale?: string | null;
 };
 
 function headerIndex(headers: string[], name: string): number {
@@ -88,14 +96,32 @@ export function planKnowledgeCsvImport(input: {
   /** Batch-level default audiences when row audience_keys empty — still never "all". */
   defaultAudiences?: readonly PlatformKompisAudience[];
   defaultCategoryKey?: string;
+  categoryRegistry?: KnowledgeCategoryRegistry;
 }): KnowledgeCsvPlan {
   const headers = input.table.headers;
   const expected = requiredHeaders(input.kind);
   const missingHeaders = expected.filter((name) => headerIndex(headers, name) < 0);
+  const categoryRegistry = input.categoryRegistry ?? createBootstrapCategoryRegistry();
+  // Never invent General — only an explicit, known defaultCategoryKey may fill blanks.
+  const defaultCategory =
+    input.defaultCategoryKey && isKnownCategoryKey(categoryRegistry, input.defaultCategoryKey)
+      ? input.defaultCategoryKey
+      : "";
 
   const existingBySlug = new Map(
     (input.existingArticles ?? []).map((article) => [article.slug, article]),
   );
+  const existingByIdentity = new Map<string, ExistingArticleRef>();
+  for (const article of input.existingArticles ?? []) {
+    const fromSlug = article.slug.match(
+      /^pkcsv-(?:faq|article)-(.+)-([a-z]{2,3}(?:-[a-z0-9]+)*)(?:-r\d+)?$/i,
+    );
+    const externalId = (article.externalId || fromSlug?.[1] || "").trim().toLowerCase();
+    const locale = (article.locale || fromSlug?.[2] || "").trim().toLowerCase();
+    if (externalId && locale) {
+      existingByIdentity.set(localeAwareImportKey(externalId, locale), article);
+    }
+  }
   const seenKeys = new Set<string>();
   const rows: KnowledgeCsvPlannedRow[] = [];
   let truncated = false;
@@ -168,10 +194,19 @@ export function planKnowledgeCsvImport(input: {
       issues.push({ field: "audience_keys", code: "required_explicit" });
     }
 
-    if (categoryKey && !isPlatformKnowledgeCategoryKey(categoryKey)) {
+    if (categoryKey && !isKnownCategoryKey(categoryRegistry, categoryKey)) {
       issues.push({ field: "category_key", code: "unknown_category" });
     } else if (!categoryKey) {
       issues.push({ field: "category_key", code: "required" });
+    } else if (subcategoryKey) {
+      const registeredChildren = listActiveSubcategoryKeys(categoryRegistry, categoryKey);
+      // Free-text subcategory allowed until the parent has registered children.
+      if (
+        registeredChildren.length > 0 &&
+        !isKnownSubcategoryKey(categoryRegistry, categoryKey, subcategoryKey)
+      ) {
+        issues.push({ field: "subcategory_key", code: "unknown_subcategory" });
+      }
     }
 
     const products = parseProductKeys(productRaw);
@@ -188,22 +223,23 @@ export function planKnowledgeCsvImport(input: {
       externalId: externalId || `row-${index + 2}`,
       locale: locale || "und",
     });
-    const upsertKey = `${externalId.toLowerCase()}::${locale}`;
+    const upsertKey = localeAwareImportKey(externalId || `row-${index + 2}`, locale || "und");
     let status: KnowledgeCsvRowStatus = issues.length ? "invalid" : "ready";
 
     if (isExample) {
       status = "example_skipped";
     } else if (status === "ready" && seenKeys.has(upsertKey)) {
       status = "duplicate";
-      issues.push({ field: "external_id", code: "duplicate_in_batch" });
+      issues.push({ field: "external_id", code: "duplicate_in_batch_locale" });
     } else if (status === "ready") {
-      const existing = existingBySlug.get(slug);
+      const existing =
+        existingBySlug.get(slug) || existingByIdentity.get(upsertKey) || null;
       if (existing?.workflowStatus === "published") {
         status = "conflict_published";
         issues.push({ field: "external_id", code: "published_exists_new_draft" });
       } else if (existing && existing.workflowStatus !== "archived") {
         status = "duplicate";
-        issues.push({ field: "external_id", code: "draft_exists" });
+        issues.push({ field: "external_id", code: "draft_exists_same_locale" });
       }
     }
 
@@ -217,7 +253,7 @@ export function planKnowledgeCsvImport(input: {
       externalId,
       locale,
       audiences,
-      categoryKey: categoryKey || PLATFORM_KNOWLEDGE_CATEGORY_KEYS[0],
+      categoryKey: categoryKey || defaultCategory,
       subcategoryKey,
       productKeys: products.valid,
       panelKeys: panels.valid,

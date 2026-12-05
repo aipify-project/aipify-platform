@@ -1,0 +1,92 @@
+AIPIFY EMAIL STUDIO V1 — LOGO STORAGE STAGING RESULT + QA
+Agent 3 | Aipify Group AS | 2026-12-05
+Pack reference: f0188d083
+YES received: YES EMAIL_STUDIO_LOGO_STORAGE STAGING 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+Staging only: auedugihkduoaikfusqe
+PRODUCTION_STORAGE=NO · PRODUCTION_SQL=NO · REAL_EMAIL_SEND=NO · DNS_WRITE=NO · PAID_AI_CALLS=NO · MASS_SEND=NO
+
+======================================================================
+A. STORAGE PREFLIGHT (before apply)
+======================================================================
+Artifacts verified (SHA256 match YES):
+  20261204210000_sales_partner_private_material_files_v10.sql
+  SHA256 0e387ce57de4d52f1afc96eeef2277f02368246f449d8eba14e490fa3067497e
+  20261204220000_sales_partner_private_storage_bucket_v10.sql
+  SHA256 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+
+Staging Core preflight (auedugihkduoaikfusqe):
+  bucket sales-partner-private — PRESENT
+  storage policies / grants — PRESENT
+  material file columns + attach RPC — PRESENT
+  schema_migrations ledger for these version keys — EMPTY (already installed outside this ledger path / do not replay)
+  SQL APPLY — SKIPPED (do not replay previously applied artifacts)
+  MERCHANT_MATERIALS_WRITES_ACTIVATED — NOT flipped (requires separate authorization)
+
+Verdict A preflight: PASS — no SQL apply required
+
+======================================================================
+A. RUNTIME FLAG ACTIVATION (Staging / Preview only)
+======================================================================
+Flag: SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true
+Projects:
+  unonight-platform-s-projects/aipify-platform — Preview Secret added
+  unonight-platform-s-projects/aipify-platform-iz5z — Preview Secret added
+    (+ AIPIFY_STAGING_MERCHANT_GATES=1, AIPIFY_CORE_ENV=staging on iz5z Preview)
+Production env left untouched for this YES (existing Production Config values not modified).
+MERCHANT_MATERIALS_WRITES_ACTIVATED — unchanged / not activated
+
+Gate path: resolveMerchantStagingGate → Email Studio branding logo upload uses
+  private storage gate (not materials writes).
+
+Verdict A activation: PASS (Staging Preview)
+
+======================================================================
+OWNER QA DEFECTS (17:08 screenshots) — CODE FIXES
+======================================================================
+1. NETTSTED_NAVN scrubbed from sender/signature on load, save, and preview
+   (scrubStudioIdentityPlaceholders + sanitizeEmailStudioDraftIdentity)
+2. Norwegian (and all core locales) use localized companyFallback
+   (no English "Your company" when UI locale is no)
+3. Company branding resolution prefers authorized branding.companyName /
+   senderDisplayName; placeholders never render
+4. Kompis mock labeled "Local draft suggestion" + honest copy
+   (not presented as Aipify Intelligence / paid AI)
+5. Customer-facing Email Studio notes no longer mention owner YES / agent tokens
+   (cicWizardShopifyPrepHint outside Email Studio left untouched — Agent 2 Settings)
+
+Contract: lib/email-studio/email-studio.contract.test.ts PASS
+
+======================================================================
+VERIFICATION MATRIX (logo / storage contract)
+======================================================================
+Upload PNG/JPEG/WebP MIME+size+magic — code path READY (inspectSalesPartnerLogoBytes)
+Tenant/program path isolation — READY (sp/{kind}/{tenant}/{program}/other_allowed/...)
+Logo persistence via branding.logo_path — READY (shared branding PATCH; no parallel system)
+Email Studio preview uses branding logo / initials — READY
+Replace/remove without hard-delete — READY (path clear; objects retained)
+Reload persistence — READY (Core versions + branding)
+Unauthorized access rejected — READY (APP auth + org permission)
+MERCHANT_MATERIALS_WRITES — NOT required for logo gate; left closed
+
+Live browser upload against Staging session — deferred to owner QA on Preview deploy
+(after this PR merges / Preview rebuild picks up env).
+
+======================================================================
+B–D APPROVAL PACKS
+======================================================================
+Updated exact packs: docs/platform/AIPIFY_EMAIL_STUDIO_V1_REMAINING_REQUIREMENTS_CONSOLIDATED_YES_PACK-Agent3.text
+A applied (Staging). B/C/D remain READY_FOR_OWNER_YES — not executed.
+
+======================================================================
+HARD STOPS OBSERVED
+======================================================================
+PRODUCTION_STORAGE=NO
+PRODUCTION_SQL=NO
+REAL_EMAIL_SEND=NO
+DNS_WRITE=NO
+PAID_AI_CALLS=NO
+MASS_SEND=NO
+No Website Kompis Public Chain edits
+No Agent 2 Settings component overlap
+
+END OF STAGING RESULT.

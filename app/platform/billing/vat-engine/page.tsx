@@ -26,6 +26,7 @@ export default async function PlatformBillingVatEnginePage() {
         auditLogs: t("platform.taxVerification.auditLogs"),
         empty: t("platform.taxVerification.empty"),
         unavailable: t("platform.economyDisplay.unavailable"),
+        availabilityNote: t("platform.taxVerification.availabilityNote"),
         locale,
         stats: {
           totalSessions: t("platform.taxVerification.stats.totalSessions"),

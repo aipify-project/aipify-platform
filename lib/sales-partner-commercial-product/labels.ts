@@ -336,14 +336,14 @@ export type SalesPartnerCommercialLabels = {
   commissionSplitEmpty: string;
   settingsTitle: string;
   settingsSubtitle: string;
+  settingsIntro: string;
+  settingsTabsAria: string;
   settingsTabRecruitment: string;
   settingsTabCommunication: string;
   settingsTabProgram: string;
   settingsTabTracking: string;
   settingsTabSettlement: string;
   settingsProgramBody: string;
-  settingsProgramConsolidateHint: string;
-  settingsSettlementConsolidateHint: string;
   settingsTrackingBody: string;
   settingsTrackingOperational: string;
   settingsTrackingPrepared: string;
@@ -1107,14 +1107,14 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     commissionSplitEmpty: t(`${NS}.commissionSplit.empty`),
     settingsTitle: t(`${NS}.settings.title`),
     settingsSubtitle: t(`${NS}.settings.subtitle`),
+    settingsIntro: t(`${NS}.settings.intro`),
+    settingsTabsAria: t(`${NS}.settings.tabsAria`),
     settingsTabRecruitment: t(`${NS}.settings.tabRecruitment`),
     settingsTabCommunication: t(`${NS}.settings.tabCommunication`),
     settingsTabProgram: t(`${NS}.settings.tabProgram`),
     settingsTabTracking: t(`${NS}.settings.tabTracking`),
     settingsTabSettlement: t(`${NS}.settings.tabSettlement`),
     settingsProgramBody: t(`${NS}.settings.programBody`),
-    settingsProgramConsolidateHint: t(`${NS}.settings.programConsolidateHint`),
-    settingsSettlementConsolidateHint: t(`${NS}.settings.settlementConsolidateHint`),
     settingsTrackingBody: t(`${NS}.settings.trackingBody`),
     settingsTrackingOperational: t(`${NS}.settings.trackingOperational`),
     settingsTrackingPrepared: t(`${NS}.settings.trackingPrepared`),

@@ -1,0 +1,89 @@
+# AIPIFY GLOBAL LANGUAGE TRANSLATION MARKET SEO CENTER V1 — Agent 3 CONSOLIDATED RESULT
+Date: 2026-12-05 (continue assignment)
+Branch: agent/language-center-v1
+Repo: aipify-project/aipify-platform
+
+======================================================================
+STATUS SUMMARY
+======================================================================
+CODE_LIVE: PENDING_MERGE — PR #853 @ b6b114f22 (ordinary code + SQL candidates; SQL_APPLY=NO)
+  Vercel Preview for tip: FAIL (dpl_2gkyE4hZ… / dpl_BnpjLhZux…) — no VERCEL_TOKEN here for inspect logs; no Language Center-specific tsc errors found
+OPERATIONAL: SAFE_PHASES_EXTENDED — UI + provider/GSC/SEO/email contracts + Y1 executable Staging YES pack ready (apply blocked until YES)
+OWNER_QA: NOT_RUN
+OVERALL_COMPLETE: false
+
+PR: https://github.com/aipify-project/aipify-platform/pull/853
+
+Gates respected:
+SQL_APPLY=NO · PAID_API_CALLS=NO · GSC_WRITES=NO · CANONICAL_MIGRATION=NO · EMAIL_SEND=NO
+
+======================================================================
+Y1 — DURABLE LANGUAGE PERSISTENCE (executable Staging YES pack)
+======================================================================
+Candidate:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  SHA256: 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+Rollback:
+  ..._v1.rollback.sql
+  SHA256: 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+YES PACK:
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
+Env: Staging auedugihkduoaikfusqe only
+No competing aipify_locale_registry
+Supports: language create, translation drafts, reviewed/published versions, source hashes, history RPCs
+APP falls back to process store until Staging YES apply makes RPCs available
+
+======================================================================
+Y2 — OPENAI TRANSLATION (prepared)
+======================================================================
+lib/global-language-center/translation-provider.ts
+Recommended: gpt-4o-mini · ~$0.102 / 1000 short entries (documented estimate)
+Paid calls blocked; secret not created
+See Y2–Y6 prepared approvals doc
+
+======================================================================
+Y3 — GSC (read-only prepared)
+======================================================================
+lib/global-language-center/gsc-readiness.ts + owner setup instructions in bundle
+Writes blocked; separate YES required for sitemap submit
+
+======================================================================
+Y4 — INTERNATIONAL SEO
+======================================================================
+Inventory: lib/global-language-center/seo-inventory.ts
+Dynamic routing: public-routing.ts (proposed prefixes offline)
+Existing sitemap remains root paths on aipify.ai — no canonical cutover
+
+======================================================================
+Y5 — KNOWLEDGE
+======================================================================
+Reuses Agent 5 external_id identity (familyIdField=external_id)
+Legacy FAQ translation_group_id NOT_APPLIED candidates left untouched
+No duplicate knowledge identity architecture
+
+======================================================================
+Y6 — EMAIL / SUPPORT
+======================================================================
+lib/global-language-center/email-studio-locale.ts
+Locale resolution + bilingual preview; send/test-send/transport remain gated
+
+======================================================================
+UI
+======================================================================
+/platform/language-center — Languages / Translations / Countries and SEO / History
+API tries durable RPCs then falls back safely
+
+======================================================================
+TESTS
+======================================================================
+npx tsx --test lib/global-language-center/global-language-center.contract.test.ts
+PASS (includes Y1 SQL candidate forbid competing registry)
+
+======================================================================
+NEXT OWNER ACTIONS
+======================================================================
+1) Merge ordinary code PR when checks green
+2) Exact Y1 Staging YES token to apply persistence SQL
+3) Separate YES for Y2 paid / Y3 GSC write / Y4 migration / Y6 send when ready
+
+COMPLETE=false

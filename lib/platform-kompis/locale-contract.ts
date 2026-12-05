@@ -7,6 +7,7 @@
  * Sources:
  * - lib/i18n/config.ts → LOCALES (CORE + EXTENDED)
  * - lib/i18n/customer-active-locale-registry.ts → customer-active order/enablement
+ * - lib/global-language-center/* → dynamic catalog, version/hash, companion naming
  *
  * SQL create_article must receive `locales` from the server using this helper.
  * Disabled languages must not be activated by FAQ migrations.
@@ -16,20 +17,27 @@ import {
   CUSTOMER_ACTIVE_LOCALE_ORDER,
   type CustomerActiveLocale,
 } from "@/lib/i18n/customer-active-locale-registry";
+import { listCustomerActiveGlobalLocales } from "@/lib/global-language-center/locale-registry";
+import { AGENT5_SHARED_LOCALE_CONTRACT } from "@/lib/global-language-center/translation-status";
 
 export const PLATFORM_KOMPIS_LOCALE_CONTRACT = {
-  ownerAgents: ["agent_5_kompis", "agent_3_communication_language"] as const,
-  authoritativeModules: [
-    "lib/i18n/config.ts",
-    "lib/i18n/customer-active-locale-registry.ts",
-  ] as const,
-  competingSqlRegistryForbidden: true,
+  ownerAgents: AGENT5_SHARED_LOCALE_CONTRACT.ownerAgents,
+  authoritativeModules: AGENT5_SHARED_LOCALE_CONTRACT.authoritativeModules,
+  competingSqlRegistryForbidden:
+    AGENT5_SHARED_LOCALE_CONTRACT.competingSqlLocaleRegistryForbidden,
   serverSuppliesLocalesOnCreate: true,
+  familyIdField: AGENT5_SHARED_LOCALE_CONTRACT.familyIdField,
+  sourceVersionField: AGENT5_SHARED_LOCALE_CONTRACT.sourceVersionField,
+  sourceHashField: AGENT5_SHARED_LOCALE_CONTRACT.sourceHashField,
+  translationStatusField: AGENT5_SHARED_LOCALE_CONTRACT.translationStatusField,
 } as const;
 
 /** Enabled locales for new FAQ localization rows — active registry only. */
 export function listAuthoritativeEnabledLocalesForFaq(): readonly Locale[] {
-  const active = new Set<string>(CUSTOMER_ACTIVE_LOCALE_ORDER);
+  const fromGlobal = listCustomerActiveGlobalLocales().map((row) => row.id);
+  const active = new Set<string>(
+    fromGlobal.length > 0 ? fromGlobal : CUSTOMER_ACTIVE_LOCALE_ORDER,
+  );
   return LOCALES.filter((locale) => active.has(locale));
 }
 

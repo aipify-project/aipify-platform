@@ -111,6 +111,7 @@ export type PaymentOperationsLabels = {
     criticalProviders: string;
     criticalProvidersOperational: string;
     criticalProvidersDegraded: string;
+    criticalProvidersInactive: string;
     warningsAttention: string;
     warningsNone: string;
     nextSettlement: string;
@@ -146,6 +147,7 @@ export type PaymentOperationsLabels = {
     currencies: string;
     countries: string;
     configure: string;
+    historicalLiveNote: string;
   };
   settlements: {
     today: string;

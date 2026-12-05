@@ -18,6 +18,15 @@ Read **[ARCHITECTURE_REVIEW.md](../../ARCHITECTURE_REVIEW.md)** before large ref
 7. Install runtime: `/api/install/*` + `/api/embed/*` (+ `/api/installations/*` for wizard)
 8. Do not store customer email/chat/order content in platform metrics or audit tables
 
+## Server / client import boundary (Turbopack — verified 05.12.2026)
+
+Sealed evidence: `docs/platform/AIPIFY_SHARED_BUILD_HEALTH_ROOT_CAUSE_RESULT.text` · Production LIVE `3208d1d19` · keep **`AIPIFY_USE_TURBOPACK=1`**.
+
+1. **Client modules must not reach `node:fs` / `node:path`.** Turbopack NFT will pull filesystem modules into client chunks when server leaves are reachable through package barrels.
+2. **Prefer leaf imports** for server-only helpers (`locale-registry`, `translation-status`, seed loaders, coverage scanners). Do not import client UI through barrels that re-export fs scanners (`@/lib/global-language-center` coverage / center-bundle, knowledge `import-seed`).
+3. **Server-only leaves:** mark with `import "server-only"` and/or runtime `require("node:fs")` / `require("node:path")` — never static top-level `import … from "node:fs"` on paths that client panels can transitively import.
+4. **Do not disable Turbopack** to clear this failure class (webpack OOM). Fix the graph. Env / Preview-config cleanup and `TURBOPACK=0` remain separate owner YES tracks (Agent 4 / protected config).
+
 ## Next priority
 
 Customer App migration: move `app/dashboard/*` → `app/app/*`, unify nav on `lib/app/nav-config.ts`.

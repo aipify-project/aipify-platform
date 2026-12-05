@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AlertTriangle, CheckCircle2, CircleHelp, XCircle } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import {
@@ -36,10 +37,12 @@ import {
   type SettlementRecord,
 } from "@/lib/payment-operations";
 import type { PaymentProviderKey } from "@/lib/payment-providers";
+import { summarizeAuditChange } from "@/lib/payment-operations/audit-display";
 
 type PaymentOperationsCenterPanelProps = {
   labels: PaymentOperationsLabels;
-  backHref: string;
+  /** @deprecated Finance tabs own navigation — kept optional for callers. */
+  backHref?: string;
 };
 
 const EXECUTIVE_CARD =
@@ -62,9 +65,17 @@ function StatusIndicator({
   label: string;
 }) {
   const styles = OPERATIONS_INDICATOR_STYLES[indicator];
+  const Icon =
+    indicator === "healthy"
+      ? CheckCircle2
+      : indicator === "attention"
+        ? AlertTriangle
+        : indicator === "critical"
+          ? XCircle
+          : CircleHelp;
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs font-medium ${styles.text}`}>
-      <span className={`h-2 w-2 rounded-full ${styles.dot}`} aria-hidden="true" />
+      <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" strokeWidth={2} />
       {label}
     </span>
   );
@@ -90,7 +101,7 @@ function ExecutiveSummarySection({
   const items = [
     {
       label: labels.executive.healthScore,
-      value: `${executive.health_score}% ${labels.executive.healthHealthy}`,
+      value: `${executive.health_score}% · ${indicatorLabel(labels, executive.health_label)}`,
       indicator: executive.health_label,
     },
     {
@@ -98,9 +109,15 @@ function ExecutiveSummarySection({
       value:
         executive.critical_provider_status === "operational"
           ? labels.executive.criticalProvidersOperational
-          : labels.executive.criticalProvidersDegraded,
+          : executive.critical_provider_status === "inactive"
+            ? labels.executive.criticalProvidersInactive
+            : labels.executive.criticalProvidersDegraded,
       indicator:
-        executive.critical_provider_status === "operational" ? ("healthy" as const) : ("critical" as const),
+        executive.critical_provider_status === "operational"
+          ? ("healthy" as const)
+          : executive.critical_provider_status === "inactive"
+            ? ("attention" as const)
+            : ("critical" as const),
     },
     {
       label: labels.executive.warningsAttention,
@@ -275,10 +292,6 @@ function ProviderOpsCard({
   provider: PaymentOperationsProvider;
   labels: PaymentOperationsLabels;
 }) {
-  const caps =
-    provider.operational_capabilities.length > 0
-      ? provider.operational_capabilities
-      : provider.capabilities;
   const providerKey = provider.provider_key as PaymentProviderKey;
   const providerName = labels.providers[provider.provider_key] ?? provider.name;
 
@@ -289,30 +302,7 @@ function ProviderOpsCard({
       </ProviderCardAssets>
 
       <ProviderCardBody>
-        <h3 className="text-lg font-semibold tracking-tight text-neutral-900">{providerName}</h3>
-
-        <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
-            {labels.provider.capabilities}
-          </p>
-          <ul className="mt-2 space-y-1 text-sm text-neutral-700">
-            {caps.map((cap) => (
-              <li key={cap}>• {labels.capabilities[cap] ?? cap}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
-            {labels.provider.regions}
-          </p>
-          <p className="mt-2 text-sm text-neutral-700">
-            {(provider.supported_countries.length > 0
-              ? provider.supported_countries
-              : provider.regions
-            ).join(" · ")}
-          </p>
-        </div>
+        <h3 className="text-base font-semibold tracking-tight text-neutral-900">{providerName}</h3>
 
         <ProviderCardOperationalDetails>
           <ProviderCardDetail
@@ -337,10 +327,6 @@ function ProviderOpsCard({
             value={provider.webhook_status.replace(/_/g, " ")}
           />
           <ProviderCardDetail
-            label={labels.provider.settlementStatus}
-            value={labels.statuses[provider.settlement_status] ?? provider.settlement_status}
-          />
-          <ProviderCardDetail
             label={labels.provider.lastSync}
             value={
               provider.last_synchronization
@@ -348,20 +334,19 @@ function ProviderOpsCard({
                 : "—"
             }
           />
-          <ProviderCardDetail
-            label={labels.provider.currencies}
-            value={provider.supported_currencies.join(", ")}
-          />
-          <ProviderCardDetail
-            label={labels.provider.countries}
-            value={provider.supported_countries.join(", ")}
-          />
         </ProviderCardOperationalDetails>
+
+        {!provider.enabled && provider.provider_key === "stripe" ? (
+          <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            {labels.provider.historicalLiveNote ??
+              "Current configuration is Sandbox / disabled. Confirmed LIVE paid events in Sales remain valid history and are not denied by this status."}
+          </p>
+        ) : null}
 
         <ProviderCardActions>
           <Link
-            href="/platform/payment-providers"
-            className="rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+            href="/platform/billing/payment-providers"
+            className="rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             {labels.provider.configure}
           </Link>
@@ -373,7 +358,6 @@ function ProviderOpsCard({
 
 export function PaymentOperationsCenterPanel({
   labels,
-  backHref,
 }: PaymentOperationsCenterPanelProps) {
   const [center, setCenter] = useState<PaymentOperationsCenter | null>(null);
   const [loading, setLoading] = useState(true);
@@ -412,13 +396,10 @@ export function PaymentOperationsCenterPanel({
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-6">
+    <div className="w-full space-y-8">
       <div>
-        <Link href={backHref} className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
-          ← {labels.back}
-        </Link>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900">{labels.title}</h1>
-        <p className="mt-2 max-w-3xl text-gray-600">{labels.subtitle}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-gray-900">{labels.title}</h1>
+        <p className="mt-2 text-gray-600">{labels.subtitle}</p>
         <p className="mt-4 rounded-2xl border border-gray-100 bg-gray-50 px-5 py-4 text-sm text-gray-800">
           {center.principle}
         </p>
@@ -563,11 +544,11 @@ export function PaymentOperationsCenterPanel({
                 <div className="mt-2 grid gap-2 text-xs text-gray-600 sm:grid-cols-2">
                   <p>
                     <span className="font-medium text-gray-500">{labels.audit.before}: </span>
-                    {JSON.stringify(entry.before_value)}
+                    {summarizeAuditChange(entry.before_value, labels.audit.empty)}
                   </p>
                   <p>
                     <span className="font-medium text-gray-500">{labels.audit.after}: </span>
-                    {JSON.stringify(entry.after_value)}
+                    {summarizeAuditChange(entry.after_value, labels.audit.empty)}
                   </p>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">

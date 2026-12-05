@@ -1,0 +1,76 @@
+AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1
+Date: 2026-12-05
+Agent: 5
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN BELOW
+Environment: Staging Core ONLY — auedugihkduoaikfusqe
+Production: FORBIDDEN (PRODUCTION_SQL=NO · PRODUCTION_PROVISIONING=NO)
+
+Exact YES token:
+YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_1_AUEDUGIH
+
+Also require for any write:
+AIPIFY_INTERNAL_IDENTITY_STAGING_EXECUTE=1
+AIPIFY_INTERNAL_IDENTITY_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+════════════════════════════════════════════════════════════════════════
+SUPERSESSION
+════════════════════════════════════════════════════════════════════════
+V1 token REVOKED for apply:
+  YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_AUEDUGIH
+  Apply file SHA256 fe6fd6d55eb8567651b98e3a8d6e393ce9f40aeac9c703eaca1f711c1c7a1c0a — DO NOT APPLY
+
+V1 execution evidence (2026-12-05):
+- Owner approved V1 with EXECUTE + project-ref auedugih
+- HASH_GATE_PASS against commit 5ee91ee4541f3894f17eefb234fc00f60ad2c3dd
+- Preflight: platform company present; internal identity null; fixtures=2 untouched
+- APPLY aborted: subscriptions.max_users NOT NULL; V1 inserted null
+- Transaction rolled back cleanly — customer/org/sub/install all null after failure
+- Fixture installs 11111111-… and 33333333-… remain active
+- No Production writes
+
+V1.1 delta only:
+- max_users = 1000 on insert
+- update path sets max_users / max_installations / max_domains floors
+- Same deterministic IDs, platform company reuse, non-billable provider, internal install
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256
+════════════════════════════════════════════════════════════════════════
+Repo: https://github.com/aipify-project/aipify-platform
+Package commit: 61a30699391c2aa77f0dd42b035789a6791fa3da
+PR: https://github.com/aipify-project/aipify-platform/pull/835
+
+1) Apply candidate
+   Path: docs/platform/sql-candidates/20261205183000_staging_aipify_group_internal_identity_v1_1.sql
+   Mirror: supabase/migrations/candidates/ · docs/sql-candidates/
+   SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/sql-candidates/20261205183000_staging_aipify_group_internal_identity_v1_1.sql
+
+2) Rollback
+   Path: docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1_1.sql
+   SHA256: d60ed446dc7a5c78461f32217216f3006bf11923067146a7fb54466c05f580a5
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1_1.sql
+
+3) Verify RO
+   Path: docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1_1.sql
+   SHA256: 1e3ebf3a9c789eaee2b217537ade9e536260968138fb17bb2849f74e781fd078
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1_1.sql
+
+4) This YES PACK
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1.text
+   Link: https://github.com/aipify-project/aipify-platform/blob/61a30699391c2aa77f0dd42b035789a6791fa3da/docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1.text
+
+════════════════════════════════════════════════════════════════════════
+POST-APPLY (unchanged from V1 mandate)
+════════════════════════════════════════════════════════════════════════
+1. Verify RO + fixture preservation
+2. Actor tests P1–P6 and N1–N7 (mandatory)
+3. Accept prior 24/24 contract tests
+4. Report Staging-only:
+   INTERNAL_LICENSE_VERIFIED
+   INSTALLATION_ISOLATION_VERIFIED
+   KNOWLEDGE_DISTRIBUTION_VERIFIED
+5. Then prepare Production YES PACK (no Production apply)
+6. Bulk publication remains fail-closed (esp. Production)
+
+EXCLUDED: Stripe · email · Global Analytics · Production SQL/provisioning · UnoNight mutation

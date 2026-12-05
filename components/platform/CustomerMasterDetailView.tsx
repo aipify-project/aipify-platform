@@ -954,7 +954,13 @@ export default function CustomerMasterDetailView({
                       />
                       <HeaderField
                         label={labels.recentErrors}
-                        value={healthMeta.issuesDetected === 0 ? labels.noErrors : String(healthMeta.issuesDetected)}
+                        value={
+                          healthMeta.issuesDetected == null
+                            ? labels.noData
+                            : healthMeta.issuesDetected === 0
+                              ? labels.noErrors
+                              : String(healthMeta.issuesDetected)
+                        }
                       />
                     </dl>
                     <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

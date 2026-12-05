@@ -1,0 +1,104 @@
+AIPIFY EMAIL STUDIO V1 — REMAINING ORIGINAL REQUIREMENTS COMPLETION — Agent 3 RESULT
+Date: 2026-12-05
+Branch: agent/email-studio-v1-remaining-completion
+COMPLETE: false
+CODE_LIVE: true
+PR: https://github.com/aipify-project/aipify-platform/pull/865 MERGED
+HEAD / merge: 2fe7c50c3d3c3d65bfc875e78feae02cfcb292bc
+OWNER_QA: VISUAL_QA_BLOCKED
+Accepted baseline: #860 / #863 LIVE; Production deploy success reported; Core persistence/isolation/history/activation/contract PASS (not re-run beyond targeted delta).
+
+======================================================================
+1. WHAT THIS PASS COMPLETED (safe / independent)
+======================================================================
+BRANDING AND MEDIA
+- Wired branding logo upload intent + remove API reusing private storage + branding PATCH
+  GET|POST /api/app/sales-partner/branding/logo
+- Email Studio UI: file upload, remove, branding path display, use-branding-logo toggle
+- Actual binary upload remains fail-closed until Operation A YES (storage gate)
+- Remove logo via branding writer works when branding writes activated
+
+EDITOR AND PREVIEW
+- Full-page preview: POST/GET /api/app/sales-partner/email-studio/full-preview
+  short-lived token, same renderer, noindex, no send
+- Contrast evaluation (WCAG AA guidance) in editor
+- Activation validation (footer, subject/body, sender placeholder, unknown tokens)
+- History compare control (field diff count vs selected history row)
+- Restore / save / activate paths preserved; activate now requires validation
+
+SENDER / TRANSPORT
+- Sender-domain status view (not_configured / pending / verified) from branding
+- Verify domain disabled with DNS instructions until Operation C YES
+- Test-send prepare workflow (action=test_send) fail-closed until Operation B YES
+
+KOMPIS
+- Six actions route through selectModelProfile(email_draft)
+- Honest mock_local_draft until Operation D YES; never presents mock as paid intelligence
+- assist API action; no customer Kompis chat runtime changes; no paid execution
+
+ANALYTICS
+- getEmailStudioDeliveryAnalytics() — all metrics unavailable (value null), not fabricated zero
+- Outbox handoff counts available as contract metadata only
+
+======================================================================
+2. MATRIX DELTA (remaining items)
+======================================================================
+D09 full preview          PASS (authorized short-lived HTML)
+D10/D14 contrast          PASS (guidance + warnings)
+D13 logo upload           BLOCKED pending YES A (code wired)
+E10 full-page             PASS code; VISUAL_QA_BLOCKED without SSO
+E15 Kompis Core contract  PASS mock; paid BLOCKED YES D
+E16 sender DNS            PARTIAL UI; writes BLOCKED YES C
+E18 test-send prepare     PASS fail-closed; execute BLOCKED YES B
+E21 analytics             PASS unavailable (honest)
+E23 authorized E2E send   BLOCKED YES B + SSO
+D15 / OWNER_QA            VISUAL_QA_BLOCKED
+
+Prior D/E PASS items from #860 retained — not rebuilt.
+
+======================================================================
+3. FILES (primary)
+======================================================================
+lib/email-studio/{contrast,activation-validation,version-compare,delivery-analytics,
+  sender-status,branding-logo,preview-session,test-send,kompis-assist,index}.ts
+lib/email-studio/email-studio.contract.test.ts
+app/api/app/sales-partner/branding/logo/route.ts
+app/api/app/sales-partner/email-studio/full-preview/route.ts
+app/api/app/sales-partner/email-studio/route.ts
+components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx
+locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+docs/platform/AIPIFY_EMAIL_STUDIO_V1_REMAINING_REQUIREMENTS_CONSOLIDATED_YES_PACK-Agent3.text
+docs/platform/AIPIFY_EMAIL_STUDIO_V1_REMAINING_REQUIREMENTS_COMPLETION-Agent3_RESULT.text
+
+======================================================================
+4. GATES
+======================================================================
+EMAIL_STUDIO_PERSISTENCE_ACTIVATED=true
+EMAIL_STUDIO_PUBLISH_ACTIVATED=true
+EMAIL_STUDIO_TEST_SEND_ACTIVATED=false
+EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED=false
+SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=false (compile/env default)
+salesPartnerEmailSendGates production/staging = false
+Contract test delta: PASS
+
+======================================================================
+5. PROTECTED APPROVALS
+======================================================================
+See docs/platform/AIPIFY_EMAIL_STUDIO_V1_REMAINING_REQUIREMENTS_CONSOLIDATED_YES_PACK-Agent3.text
+A Logo storage · B Controlled test-send · C Sender-domain/DNS · D Paid Kompis
+No protected operation executed under this assignment.
+
+======================================================================
+6. OWNER VERIFICATION
+======================================================================
+1. Email Studio → full preview opens authorized HTML tab (logged-in session)
+2. Contrast warning appears for weak pairs; activation blocked on empty subject/body
+3. Logo file control shows blocked until YES A; remove works if logo_path set
+4. Sender verify domain disabled; DNS copy honest
+5. Send test returns blocked/prepare-closed without YES B
+6. Kompis suggestions labeled mock; profile id selected for email_draft
+7. Delivery overview shows unavailable — no fake zeros
+8. Screenshots for OWNER_QA when SSO available
+
+STATUS: CODE ready · COMPLETE=false · TRANSPORT_OPERATIONAL=false · OWNER_QA=VISUAL_QA_BLOCKED
+END OF RESULT.

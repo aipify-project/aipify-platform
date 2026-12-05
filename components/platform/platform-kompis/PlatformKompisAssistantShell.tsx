@@ -16,6 +16,10 @@ import {
   type PlatformKompisChatMessage,
   type PlatformKompisChatVideoRecommendation,
 } from "@/lib/platform-kompis/chat-session";
+import {
+  PlatformKompisAnswerActions,
+  PlatformKompisAssistantAvatar,
+} from "./PlatformKompisAnswerActions";
 
 function resolveKompisPageLabel(
   pageId: string,
@@ -120,6 +124,7 @@ type PlatformKompisAssistantShellProps = {
   compact?: boolean;
   organizationKey?: string | null;
   programScopeId?: string | null;
+  experience?: "default" | "platform_premium";
 };
 
 export function PlatformKompisAssistantShell({
@@ -129,7 +134,9 @@ export function PlatformKompisAssistantShell({
   compact = false,
   organizationKey = null,
   programScopeId = null,
+  experience = "default",
 }: PlatformKompisAssistantShellProps) {
+  const premium = experience === "platform_premium";
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -182,7 +189,6 @@ export function PlatformKompisAssistantShell({
   const send = useCallback(async () => {
     const text = input.trim();
     if (!text || sending) return;
-    setInput("");
     setError(null);
     const userMessage: PlatformKompisChatMessage = {
       id: `u-${Date.now()}`,
@@ -190,6 +196,7 @@ export function PlatformKompisAssistantShell({
       content: text,
     };
     setMessages((prev) => [...prev, userMessage]);
+    setInput("");
     setSending(true);
 
     abortRef.current?.abort();
@@ -217,6 +224,7 @@ export function PlatformKompisAssistantShell({
         error?: string;
       };
       if (!response.ok || !json.ok) {
+        setInput(text);
         setError(labels.errorTitle);
         return;
       }
@@ -233,6 +241,7 @@ export function PlatformKompisAssistantShell({
         },
       ]);
     } catch (err) {
+      setInput(text);
       if (err instanceof DOMException && err.name === "AbortError") {
         setError(labels.cancelled);
       } else {
@@ -266,13 +275,21 @@ export function PlatformKompisAssistantShell({
               aria-labelledby={titleId}
             >
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
-                <div className="min-w-0">
-                  <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
-                    {labels.title}
-                  </h2>
-                  <p className="truncate text-xs text-slate-500">
-                    {labels.pageContext}: {pageLabel}
-                  </p>
+                <div className="flex min-w-0 items-center gap-2">
+                  {premium ? <PlatformKompisAssistantAvatar label={labels.assistantSender} /> : null}
+                  <div className="min-w-0">
+                    <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
+                      {labels.title}
+                    </h2>
+                    <p className="truncate text-xs text-slate-500">
+                      {premium ? labels.subtitle : `${labels.pageContext}: ${pageLabel}`}
+                    </p>
+                    {premium ? (
+                      <p className="truncate text-[11px] text-slate-400">
+                        {labels.pageContext}: {pageLabel}
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
@@ -296,47 +313,107 @@ export function PlatformKompisAssistantShell({
 
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
                 {messages.length === 0 ? (
-                  <p className="text-sm text-slate-600">{labels.emptyHint}</p>
-                ) : null}
-                {messages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`rounded-2xl px-3 py-2 text-sm ${
-                      message.role === "user"
-                        ? "ml-8 bg-violet-700 text-white"
-                        : "mr-8 border border-slate-200 bg-slate-50 text-slate-800"
-                    }`}
-                  >
-                    <p className="whitespace-pre-wrap">{message.content}</p>
-                    {message.sources && message.sources.length > 0 ? (
-                      <p className="mt-2 text-xs opacity-80">
-                        {labels.sources}: {message.sources.map((source) => source.label).join(", ")}
-                      </p>
-                    ) : null}
-                    {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
-                      <div className="mt-3 space-y-2">
-                        <p className="text-xs font-medium opacity-90">{labels.relatedVideos}</p>
-                        {message.videoRecommendations.map((video) => (
-                          <KompisRecommendedVideoRow
-                            key={video.videoId}
-                            video={video}
-                            workspace={workspace}
-                            locale={locale}
-                            openLabel={labels.openVideo}
-                            durationUnavailable={labels.durationUnavailable}
-                          />
-                        ))}
-                      </div>
+                  <div className="space-y-2">
+                    <p className="text-sm text-slate-600">{labels.emptyHint}</p>
+                    {premium ? (
+                      <p className="text-xs text-slate-500">{labels.welcomeSuggestionsHint}</p>
                     ) : null}
                   </div>
-                ))}
+                ) : null}
+                {messages.map((message) =>
+                  premium ? (
+                    <div
+                      key={message.id}
+                      className={`flex gap-2 ${message.role === "user" ? "justify-end" : "justify-start"}`}
+                    >
+                      {message.role === "assistant" ? (
+                        <PlatformKompisAssistantAvatar label={labels.assistantSender} />
+                      ) : null}
+                      <div
+                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
+                          message.role === "user"
+                            ? "bg-violet-700 text-white"
+                            : "border border-slate-200 bg-white text-slate-800 shadow-sm"
+                        }`}
+                      >
+                        <p className="mb-1 text-[11px] font-medium opacity-80">
+                          {message.role === "user" ? labels.youSender : labels.assistantSender}
+                        </p>
+                        <p className="whitespace-pre-wrap">{message.content}</p>
+                        {message.sources && message.sources.length > 0 ? (
+                          <p className="mt-2 text-xs opacity-80">
+                            {labels.sources}:{" "}
+                            {message.sources.map((source) => source.label).join(", ")}
+                          </p>
+                        ) : null}
+                        {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
+                          <div className="mt-3 space-y-2">
+                            <p className="text-xs font-medium opacity-90">{labels.relatedVideos}</p>
+                            {message.videoRecommendations.map((video) => (
+                              <KompisRecommendedVideoRow
+                                key={video.videoId}
+                                video={video}
+                                workspace={workspace}
+                                locale={locale}
+                                openLabel={labels.openVideo}
+                                durationUnavailable={labels.durationUnavailable}
+                              />
+                            ))}
+                          </div>
+                        ) : null}
+                        {message.role === "assistant" ? (
+                          <PlatformKompisAnswerActions
+                            labels={labels}
+                            messageId={message.id}
+                            answerText={message.content}
+                            workspace={workspace}
+                            locale={locale}
+                          />
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      key={message.id}
+                      className={`rounded-2xl px-3 py-2 text-sm ${
+                        message.role === "user"
+                          ? "ml-8 bg-violet-700 text-white"
+                          : "mr-8 border border-slate-200 bg-slate-50 text-slate-800"
+                      }`}
+                    >
+                      <p className="whitespace-pre-wrap">{message.content}</p>
+                      {message.sources && message.sources.length > 0 ? (
+                        <p className="mt-2 text-xs opacity-80">
+                          {labels.sources}: {message.sources.map((source) => source.label).join(", ")}
+                        </p>
+                      ) : null}
+                      {message.videoRecommendations && message.videoRecommendations.length > 0 ? (
+                        <div className="mt-3 space-y-2">
+                          <p className="text-xs font-medium opacity-90">{labels.relatedVideos}</p>
+                          {message.videoRecommendations.map((video) => (
+                            <KompisRecommendedVideoRow
+                              key={video.videoId}
+                              video={video}
+                              workspace={workspace}
+                              locale={locale}
+                              openLabel={labels.openVideo}
+                              durationUnavailable={labels.durationUnavailable}
+                            />
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  ),
+                )}
                 {sending ? (
                   <div
                     className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-slate-500"
                     aria-live="polite"
                   >
                     <span
-                      className="inline-flex size-4 animate-pulse rounded-full bg-violet-500"
+                      className={`inline-flex size-4 rounded-full bg-violet-500 ${
+                        premium ? "motion-safe:animate-pulse motion-reduce:animate-none" : "animate-pulse"
+                      }`}
                       aria-hidden
                     />
                     <span className="sr-only">{labels.loading}</span>

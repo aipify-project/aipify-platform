@@ -16,17 +16,31 @@ import { buildPlatformKompisScope } from "@/lib/platform-kompis/scope";
 export type IsolationGateStatus = "PASS" | "FAIL" | "MISSING" | "PARTIAL";
 
 /**
- * Authoritative isolation gate statuses for this continuation.
- * Updated only from authorized Core probes + distribution contract tests.
- * Do not invent IDs. Do not flip to PASS without evidence.
+ * Staging-only isolation evidence (2026-12-05 V1.1 apply + actor suite).
+ * Never treat as Production verification. Does not alone enable bulk publication.
+ */
+export const STAGING_INTERNAL_IDENTITY_GATES = {
+  INTERNAL_LICENSE_VERIFIED: "PASS" as IsolationGateStatus,
+  INSTALLATION_ISOLATION_VERIFIED: "PASS" as IsolationGateStatus,
+  KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
+} as const;
+
+/**
+ * Authoritative gates for bulk publication enablement.
+ * Production Core identity (AIP-000002 / internal install) verified 2026-12-05.
+ * Staging PASS must never alone enable Production bulk.
+ * AUTHENTICATED_ACTOR_E2E remains MISSING until live authorized sessions prove
+ * isolation across retrieval, FAQ, articles, embeddings, indexes, caches, learning.
  */
 export const INTERNAL_IDENTITY_GATES = {
-  /** Prod: platform company + org app license state exist; dedicated non-billable license row MISSING. Staging: org-only. */
-  INTERNAL_LICENSE_VERIFIED: "PARTIAL" as IsolationGateStatus,
-  /** Staging + Production: zero installations for Aipify platform company. */
-  INSTALLATION_ISOLATION_VERIFIED: "MISSING" as IsolationGateStatus,
-  /** Code contract: draft/fail-closed audiences + no customer Web/Bedrift auto-distribution (unit tests). */
+  /** Production non-billable internal license on AIP-000002 (qbcqoix). */
+  INTERNAL_LICENSE_VERIFIED: "PASS" as IsolationGateStatus,
+  /** Production platform-company internal install (environment_type=internal). */
+  INSTALLATION_ISOLATION_VERIFIED: "PASS" as IsolationGateStatus,
+  /** Core RO + contract: no internal FAQ bind; no published KE customer-product leak. */
   KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
+  /** Live authenticated HTTP/UI actor suite — not substitutable by hardcoded Core flags. */
+  AUTHENTICATED_ACTOR_E2E: "MISSING" as IsolationGateStatus,
 } as const;
 
 export const PLATFORM_KNOWLEDGE_OWNERSHIP_SCOPE = "aipify_internal" as const;
@@ -56,7 +70,8 @@ export function isBulkKnowledgePublicationEnabled(): boolean {
   return (
     INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED === "PASS" &&
     INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED === "PASS" &&
-    INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED === "PASS"
+    INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED === "PASS" &&
+    INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E === "PASS"
   );
 }
 
@@ -90,6 +105,15 @@ export function rejectClientOwnershipOverrides(raw: Record<string, unknown>): {
     "auto_publish",
     "publish",
     "distribution_channels",
+    // Prevent client injection of retrieval/learning side-channels
+    "embedding_id",
+    "embeddings",
+    "index_id",
+    "search_index",
+    "cache_key",
+    "cache_keys",
+    "learning_memory_id",
+    "learning_payload",
   ] as const;
   for (const key of forbiddenKeys) {
     if (key in raw && raw[key] !== undefined && raw[key] !== null && raw[key] !== "") {
