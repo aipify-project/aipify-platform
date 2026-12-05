@@ -54,21 +54,34 @@ Locales metadata: en,no,sv,da,pl,uk,es
 Cleanup: archive marker fixtures only
 
 ════════════════════════════════════════════════════════════════════════
-SHA256 (files as of pack commit — verify on that commit)
+SHA256 + IMMUTABLE LINKS (commit 4f082a82591ea91f01369723c5c3be91c43f8fbe)
 ════════════════════════════════════════════════════════════════════════
 
-See commit message / RESULT for sealed SHA256 after push.
-Expected at pack authoring (re-hash on commit tip):
-- fixtures/staging/kompis-knowledge-video-synth-v2.mp4
-  de17900c6e6225de65eec7b1970c03636113a98dc8a9c0e9ea5e937fa7ad32f8
-- scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
-  (recompute on tip)
-- lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
-  (recompute on tip)
-- lib/platform-kompis-knowledge-video/storage-contract.ts
-  8332899a496c0342fce6ac9c378bd63326674fde4ed46fef810a30a4a7916a06
+fixtures/staging/kompis-knowledge-video-synth-v2.mp4
+SHA256: de17900c6e6225de65eec7b1970c03636113a98dc8a9c0e9ea5e937fa7ad32f8
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/fixtures/staging/kompis-knowledge-video-synth-v2.mp4
 
-Immutable GitHub links use commit SHA, never /blob/HEAD.
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
+SHA256: 82fa5191131c82dd7989650782f5f048bc4dd4e7614d5afa5ad6ba03fbb74a5b
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+SHA256: a09ec7fa7c5034b960a1307cb0e2216fa4e216e3f403301b8615c2b4060a840f
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+SHA256: 4ce74e0107ba16d30bbacd03ed160fd28ada404612ce3254b2557f713ebe3cb5
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+
+lib/platform-kompis-knowledge-video/storage-contract.ts
+SHA256: 8332899a496c0342fce6ac9c378bd63326674fde4ed46fef810a30a4a7916a06
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/lib/platform-kompis-knowledge-video/storage-contract.ts
+
+Historical (refuses run): scripts/kompis-knowledge-video-http-e2e-staging.mjs
+SHA256: 810f5a04abca87ca8966bb4bc8cd121bb442ec83451eb223aaf4d96ce9079f54
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/scripts/kompis-knowledge-video-http-e2e-staging.mjs
+
+Pack file sealed against package commit 4f082a825…; this seal-note commit does not change runner/fixture bytes.
 
 ════════════════════════════════════════════════════════════════════════
 PERMITTED WRITES (after exact V2 YES + EXECUTE=1 + sessions)
