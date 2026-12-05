@@ -1,0 +1,64 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_AND_PUBLISH — OPERATIONAL YES PACK
+Exact YES required per item. This file grants none.
+Date: 2026-12-05 | Agent 4
+Environments: Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
+Baseline CIC contracts LIVE: #825 · 115eebd66
+Ordinary operational wiring: session register + publish gate on APP mutations (this pack does not authorize Core economic writers).
+
+────────────────────────────────────────
+ITEM 1 — Product commission register Core writer + APP flag
+Scope: Persist draft/import/publish/archive to Core (replace session_operational_not_core).
+Flip: PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED
+Depends: existing merchant product/commission Core RPCs or new additive candidate (separate SQL YES if schema missing).
+Effects: APP product-commissions POST may call Core upsert; publish gate remains mandatory; import stays draft-only.
+Ask: YES product_commission_register_core_writer_staging_then_production
+Recovery: flip flag false; session register remains safe fallback.
+
+────────────────────────────────────────
+ITEM 2 — Merchant sales-link / seller collection Core RPCs + APP flag
+Scope: Persist seller product / curated collection / general store referral links.
+Flip: MERCHANT_SALES_LINK_WRITES_ACTIVATED (+ collection resolve RPCs if not present)
+Depends: merchant_sales_links schema (prior Agent 4 merchant operational packs).
+Effects: /api/app/sales-partner/sales-links and seller-collections write Core; curated URL resolves selection.
+Ask: YES merchant_sales_link_and_collection_core_writer_staging_then_production
+Recovery: flip flags false; keep CIC path builders + operational collections.
+
+────────────────────────────────────────
+ITEM 3 — Attribution economic activation (policy proposal → ledger)
+Scope: Activate evaluateCicAttributionEligibility economic path for confirmed qualifying order lines only.
+Policy proposal defaults (NOT live until YES): last_eligible_click · windowDays=30 · consent required · checkout metadata required · no click-alone · no payment-alone · verified order lines required · duplicate dedupe · refund/chargeback audit counter-entry.
+File (proposal code): lib/commerce-integration-center/attribution-policy.ts
+SHA256: ae854ad934311962d6b34cadee765a015e9612e87c8857716c672e1d04b727e8
+Related (publish gate / collections / authorize prep — ordinary code, not SQL):
+  publish-gate.ts SHA256 1ee1e78db18007e49d0530fc8d305f687f2e55d4de1b2426aa6e06b2b037e587
+  seller-collections.ts SHA256 cbaaa78d447ef5e05b5801eccfb682f14e7a2f7ce662408457e87728cf32ba21
+  authorize-prep.ts SHA256 44c981ed7da88818ca3bdd9144f3e42c7ad6aacec1d8dabd470eac9ed4c8cd6f
+  operational-register.ts SHA256 ffe3bfa831d254fe2e3cb3a195ef3130473512d5001a1a9d0e9128dc82d0bbfb
+Canonical ledger: merchant_verified_payment_handoff_v1 / SCC V3 only — no duplicate writers.
+Ask: YES cic_attribution_policy_economic_activation_last_click_30d_staging_then_production
+Recovery: set economicActivation back to not_activated; preserve history.
+
+────────────────────────────────────────
+ITEM 4 — Shopify merchant app credentials + live OAuth (sandbox first)
+Scope: Install merchant Shopify app; vault client id/secret; enable liveOAuth authorize → callback → signed webhooks.
+liveOAuth today: false (authorize-prep only).
+No credentials in chat. No Production synthetic fixtures.
+Ask: YES shopify_merchant_app_credentials_and_sandbox_oauth_then_optional_production
+Recovery: revoke app; rotate secrets; leave adapters mock-labeled.
+
+────────────────────────────────────────
+ITEM 5 — WooCommerce Core vault stream save/test/activate
+Scope: Store URL + consumer key/secret via Platform→Core→APP secret stream; test before activate.
+Ask: YES woocommerce_vault_credentials_save_test_activate_staging_then_production
+Recovery: mark rotation_required; revoke connection; history retained.
+
+────────────────────────────────────────
+NOT REQUESTED / FORBIDDEN IN THIS PACK
+────────────────────────────────────────
+- Stripe / PayPal / Vipps / Klarna / Square / Mollie adapter development
+- Live payouts, refunds initiation, email send, paid API spend
+- Replay CIC Phase B schema/RPC/anon revoke
+- Production synthetic order writes
+- Assumed all-basket commission or silent republish by sync
+
+END OF YES PACK.

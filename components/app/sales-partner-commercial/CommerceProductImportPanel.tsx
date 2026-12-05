@@ -37,12 +37,15 @@ export function CommerceProductImportPanel({ labels, providerId }: Props) {
   const [items, setItems] = useState<CicImportCandidate[] | null>(null);
   const [evidence, setEvidence] = useState<"mock" | "live" | null>(null);
   const [loading, setLoading] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importNotice, setImportNotice] = useState<string | null>(null);
 
   const adapter = useMemo(() => getCicAdapter(providerId), [providerId]);
 
   async function loadMockCatalog() {
     if (!adapter) return;
     setLoading(true);
+    setImportNotice(null);
     try {
       const page = await adapter.listProducts({ cursor: null, mode: "mock" });
       setItems(page.items);
@@ -50,6 +53,45 @@ export function CommerceProductImportPanel({ labels, providerId }: Props) {
       setSelected(new Set());
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function importSelectedAsDrafts() {
+    if (selected.size === 0) return;
+    setImporting(true);
+    setImportNotice(null);
+    try {
+      const res = await fetch("/api/app/sales-partner/commerce-integrations/import", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          providerId,
+          mode: "mock",
+          selectedExternalIds: [...selected],
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        importedCount?: number;
+        autoPublished?: boolean;
+        error?: string;
+      } | null;
+      if (data?.ok) {
+        setImportNotice(
+          labels.cicImportDraftResult
+            .replace("{count}", String(data.importedCount ?? 0))
+            .replace(
+              "{publish}",
+              data.autoPublished ? labels.cicStatusConnected : labels.cicStatusNotConnected,
+            ),
+        );
+        setSelected(new Set());
+      } else {
+        setImportNotice(data?.error ?? labels.cicImportBlocked);
+      }
+    } finally {
+      setImporting(false);
     }
   }
 
@@ -167,15 +209,15 @@ export function CommerceProductImportPanel({ labels, providerId }: Props) {
 
           <button
             type="button"
-            disabled
-            title={labels.cicImportBlocked}
-            className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white opacity-60 disabled:cursor-not-allowed"
+            disabled={selected.size === 0 || importing}
+            onClick={() => void importSelectedAsDrafts()}
+            className="inline-flex min-h-10 items-center gap-2 rounded-[10px] bg-[color:var(--aipify-companion-purple)] px-3 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Download className="h-4 w-4" aria-hidden />
             {labels.cicImportCta.replace("{count}", String(selected.size))}
           </button>
           <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.cicImportBlocked}
+            {importNotice ?? labels.cicImportDraftOnlyHint}
           </p>
         </>
       ) : null}

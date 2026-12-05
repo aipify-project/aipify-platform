@@ -510,7 +510,9 @@
       "cicImportCta": "Import {count} selected products",
       "cicImportBlocked": "La importación a Core se abre cuando el almacenamiento de conexión esté autorizado para su organización.",
       "cicPaymentsAdvancedHint": "Los adaptadores de pago directos están reservados para un ámbito avanzado futuro. Usa la conexión de la tienda para pruebas de pedido y pago.",
-      "cicEvidenceMock": "Catálogo mock — no es una conexión de tienda en vivo"
+      "cicEvidenceMock": "Catálogo mock — no es una conexión de tienda en vivo",
+      "cicImportDraftOnlyHint": "Los productos seleccionados se importan solo como borradores. Configura la comisión y publica cuando estén listos — nunca de forma automática.",
+      "cicImportDraftResult": "Se importaron {count} productos como borradores. Estado de publicación: {publish}."
     },
     "recruitment": {
       "title": "Página de captación",

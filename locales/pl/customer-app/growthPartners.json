@@ -538,7 +538,9 @@
       "cicImportCta": "Import {count} selected products",
       "cicImportBlocked": "Import do Core otworzy się, gdy przechowywanie połączenia zostanie autoryzowane dla Twojej organizacji.",
       "cicPaymentsAdvancedHint": "Bezpośrednie adaptery płatności są zarezerwowane na przyszły zakres zaawansowany. Użyj połączenia ze sklepem jako źródła dowodów zamówień i płatności.",
-      "cicEvidenceMock": "Katalog mock — to nie jest aktywne połączenie ze sklepem"
+      "cicEvidenceMock": "Katalog mock — to nie jest aktywne połączenie ze sklepem",
+      "cicImportDraftOnlyHint": "Wybrane produkty są importowane tylko jako szkice. Ustaw prowizję i opublikuj, gdy będą gotowe — nigdy automatycznie.",
+      "cicImportDraftResult": "Zaimportowano {count} produktów jako szkice. Status publikacji: {publish}."
     },
     "recruitment": {
       "title": "Strona rekrutacji",

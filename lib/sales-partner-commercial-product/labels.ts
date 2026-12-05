@@ -374,6 +374,8 @@ export type SalesPartnerCommercialLabels = {
   cicCategoryDeveloper: string;
   cicPaymentsAdvancedHint: string;
   cicEvidenceMock: string;
+  cicImportDraftOnlyHint: string;
+  cicImportDraftResult: string;
   cicSearchLabel: string;
   cicSearchPlaceholder: string;
   cicEmptyTitle: string;
@@ -1133,6 +1135,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     cicCategoryDeveloper: t(`${NS}.settings.cicCategoryDeveloper`),
     cicPaymentsAdvancedHint: t(`${NS}.settings.cicPaymentsAdvancedHint`),
     cicEvidenceMock: t(`${NS}.settings.cicEvidenceMock`),
+    cicImportDraftOnlyHint: t(`${NS}.settings.cicImportDraftOnlyHint`),
+    cicImportDraftResult: t(`${NS}.settings.cicImportDraftResult`),
     cicSearchLabel: t(`${NS}.settings.cicSearchLabel`),
     cicSearchPlaceholder: t(`${NS}.settings.cicSearchPlaceholder`),
     cicEmptyTitle: t(`${NS}.settings.cicEmptyTitle`),
