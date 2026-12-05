@@ -10,6 +10,10 @@ import type {
 } from "./types";
 import type { AlertSeverity, PaymentOpsProviderKey, RegionalCoverageKey } from "./constants";
 import { PAYMENT_OPS_PROVIDERS, REGIONAL_COVERAGE_KEYS } from "./constants";
+import {
+  isPhase265SyntheticAlert,
+  isPhase265SyntheticSettlement,
+} from "./synthetic-seed-exclusion";
 
 function asRecord(raw: unknown): Record<string, unknown> | null {
   return raw && typeof raw === "object" ? (raw as Record<string, unknown>) : null;
@@ -88,7 +92,9 @@ function parseSettlements(raw: unknown): PaymentOperationsSettlements {
   const row = asRecord(raw) ?? {};
   const mapList = (value: unknown) =>
     Array.isArray(value)
-      ? value.map(parseSettlement).filter(Boolean) as SettlementRecord[]
+      ? (value.map(parseSettlement).filter(Boolean) as SettlementRecord[]).filter(
+          (item) => !isPhase265SyntheticSettlement(item),
+        )
       : [];
 
   return {
@@ -159,7 +165,9 @@ export function parsePaymentOperationsCenter(raw: unknown): PaymentOperationsCen
     settlements: parseSettlements(row.settlements),
     regional_coverage: parseRegional(row.regional_coverage),
     alerts: Array.isArray(row.alerts)
-      ? row.alerts.map(parseAlert).filter(Boolean) as PaymentOperationsAlert[]
+      ? (row.alerts.map(parseAlert).filter(Boolean) as PaymentOperationsAlert[]).filter(
+          (alert) => !isPhase265SyntheticAlert(alert),
+        )
       : [],
     audit: Array.isArray(row.audit)
       ? row.audit.map(parseAudit).filter(Boolean) as PaymentOperationsAuditEntry[]
