@@ -24,6 +24,7 @@ export type PlatformNavId =
   | "growthPartners"
   | "knowledgeCenter"
   | "translationManagement"
+  | "languageCenter"
   | "documentation"
   | "businessPacks"
   | "moduleRegistry"
@@ -355,7 +356,11 @@ export const PLATFORM_ADMIN_NAV: PlatformNavItem[] = [
   { id: "marketplace", href: "/platform/skills", labelKey: "platform.nav.marketplace" },
   { id: "growthPartners", href: "/platform/pilot-operations", labelKey: "platform.nav.growthPartners" },
   { id: "knowledgeCenter", href: "/platform/knowledge/evolution-center", labelKey: "platform.nav.knowledgeCenter" },
-  { id: "translationManagement", href: "/platform/knowledge/translation-management", labelKey: "platform.nav.translationManagement" },
+  {
+    id: "languageCenter",
+    href: "/platform/language-center",
+    labelKey: "platform.nav.languageCenter",
+  },
   { id: "documentation", href: "/platform/knowledge/documentation", labelKey: "platform.nav.documentation" },
   { id: "businessPacks", href: "/platform/business-pack-factory", labelKey: "platform.nav.businessPacks" },
   { id: "moduleRegistry", href: "/platform/modules/registry", labelKey: "platform.nav.moduleRegistry" },
@@ -780,7 +785,8 @@ export function getPlatformActiveNavId(pathname: string): PlatformNavId {
   if (pathname.startsWith("/platform/companion-marketplace")) return "marketplace";
   if (pathname.startsWith("/platform/skills")) return "marketplace";
   if (pathname.startsWith("/platform/pilot-operations")) return "growthPartners";
-  if (pathname.startsWith("/platform/knowledge/translation-management")) return "translationManagement";
+  if (pathname.startsWith("/platform/language-center")) return "languageCenter";
+  if (pathname.startsWith("/platform/knowledge/translation-management")) return "languageCenter";
   if (pathname.startsWith("/platform/knowledge/documentation")) return "documentation";
   if (pathname.startsWith("/platform/knowledge/evolution-center")) return "knowledgeCenter";
   if (pathname.startsWith("/platform/knowledge")) return "knowledgeCenter";

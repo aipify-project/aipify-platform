@@ -1,0 +1,65 @@
+# AIPIFY GLOBAL LANGUAGE CENTER V1 — Agent 3 CONSOLIDATED SEALED YES PACK
+Date: 2026-12-05
+Status: SEALED — DO NOT EXECUTE without exact owner YES naming each item
+Branch: agent/language-center-v1
+
+======================================================================
+ORDINARY CODE (no YES required)
+======================================================================
+- lib/global-language-center/* Core contracts + mock adapter
+- Platform UI `/platform/language-center` four tabs
+- API `/api/platform/language-center` (draft/mock/coverage/seo read)
+- Legacy redirect from `/platform/knowledge/translation-management`
+- i18n keys platform.languageCenter.* (en/no/sv/da/pl/uk/es)
+
+======================================================================
+PROTECTED — REQUIRE EXACT OWNER YES (separate)
+======================================================================
+
+## Y1 — Durable draft locale / history SQL persistence
+Effect: Persist draft locales + audit history beyond process memory
+Environments: Staging auedugihkduoaikfusqe then Production qbcqoixhrvhnuwphefvw
+Forbidden until YES: any CREATE TABLE for locale registry competing with TS i18n
+Note: Competing `aipify_locale_registry` remains FORBIDDEN; additive draft/history tables only if designed to reference TS locale ids
+Artifacts: NOT PREPARED in this pack (design first on YES request)
+Rollback: DROP additive tables only; never delete published locale packs
+
+## Y2 — Paid OpenAI translation provider activation
+Effect: Allow real provider calls with budget/idempotency
+Requires: server secret, model policy with Agent 5, cost ceilings
+Forbidden now: paidCallsAllowed remains false
+Artifacts: NOT PREPARED — await model + budget decision
+Rollback: disable flag; retain mock path
+
+## Y3 — Google Search Console writes / sitemap submit
+Effect: Submit/read sitemap and URL inspection writes
+Forbidden now: gscWritesAllowed=false; UI shows unavailable
+Artifacts: NOT PREPARED
+Rollback: revoke credentials usage; keep read-only status
+
+## Y4 — Canonical URL migration (/da→/dk, /sv→/se, /uk→/ua)
+Effect: 301/308 + hreflang/sitemap/internal link cutover
+Forbidden now: proposed prefixes documented only; /dk resolution fails closed
+Artifacts: NOT PREPARED — requires Production inventory + redirect plan
+Rollback: reverse redirects; restore prior canonical prefixes
+
+## Y5 — FAQ translation_group_id SQL (Agent 5 coordination)
+Existing candidates (NOT APPLIED):
+- docs/platform/NOT_APPLIED_website_kompis_faq_locale_family_v1.sql
+- docs/platform/NOT_APPLIED_website_kompis_faq_locale_family_link_v1.sql
+Effect: link language versions of FAQ without changing publication scope
+Owner: Agent 5 apply with Agent 3 locale contract
+Rollback: per candidate docs; never hard-delete FAQ content
+
+## Y6 — Actual email / notification send from Language Center
+Effect: transport send or test-send
+Forbidden: emailSendAllowed=false; Email Studio transport remains gated
+Artifacts: NOT PREPARED
+
+======================================================================
+SHA256 / COMMIT
+======================================================================
+Fill at YES request time with immutable commit + file SHA256 per protected-SQL rule.
+This pack is intentionally sealed without executable SQL for Y1–Y6 until owner asks for candidates.
+
+END OF SEALED YES PACK
