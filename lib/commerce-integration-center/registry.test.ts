@@ -60,6 +60,10 @@ assert.equal(filterCicProviders({ query: "vipps" })[0]?.id, "vipps_mobilepay");
 
 assert.equal(cicPhaseADisplayStatus("available"), "not_connected");
 assert.equal(cicStatusToAipifyKind("connected"), "completed");
-assert.equal(cicStatusToAipifyKind("needs_attention"), "attention");
+assert.equal(cicStatusToAipifyKind("needs_attention"), "needs_attention");
+
+import { assertAllProvidersHaveAdapters, listCicAdapterStatuses } from "./index";
+assertAllProvidersHaveAdapters();
+assert.equal(listCicAdapterStatuses().length, 15);
 
 console.log("commerce-integration-center registry: ok");

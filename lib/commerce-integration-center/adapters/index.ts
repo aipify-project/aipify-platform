@@ -2,6 +2,7 @@ import type { CicProviderId } from "../types";
 import type { CicCommerceAdapter } from "./types";
 import { shopifyAdapter } from "./shopify";
 import { woocommerceAdapter } from "./woocommerce";
+import { PENDING_ADAPTERS, listPendingAdapterIds } from "./pending";
 
 export {
   SHOPIFY_API_VERSION_DOCUMENTED,
@@ -17,6 +18,7 @@ export {
   woocommerceAdapter,
   woocommerceAdapterContract,
 } from "./woocommerce";
+export { listPendingAdapterIds } from "./pending";
 export type {
   CicCommerceAdapter,
   CicListProductsPage,
@@ -26,10 +28,21 @@ export type {
 const PHASE_B_ADAPTERS: Partial<Record<CicProviderId, CicCommerceAdapter>> = {
   shopify: shopifyAdapter,
   woocommerce: woocommerceAdapter,
+  ...PENDING_ADAPTERS,
 };
 
 export function getCicAdapter(
   providerId: CicProviderId,
 ): CicCommerceAdapter | null {
   return PHASE_B_ADAPTERS[providerId] ?? null;
+}
+
+export function assertAllProvidersHaveAdapters(): void {
+  const missing = listPendingAdapterIds().filter((id) => !PHASE_B_ADAPTERS[id]);
+  if (!PHASE_B_ADAPTERS.shopify || !PHASE_B_ADAPTERS.woocommerce) {
+    throw new Error("missing shopify/woocommerce adapters");
+  }
+  if (missing.length) {
+    throw new Error(`missing pending adapters: ${missing.join(",")}`);
+  }
 }

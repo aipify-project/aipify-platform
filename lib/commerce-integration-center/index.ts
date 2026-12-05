@@ -76,4 +76,14 @@ export {
   cicProviderToMerchantConversionProvider,
 } from "./payment-handoff";
 
-export { getCicAdapter } from "./adapters";
+export {
+  assertAllProvidersHaveAdapters,
+  getCicAdapter,
+  listPendingAdapterIds,
+} from "./adapters";
+
+export {
+  listCicAdapterStatuses,
+  type CicAdapterLaneStatus,
+  type CicAdapterStatusRow,
+} from "./adapter-status";

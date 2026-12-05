@@ -18,10 +18,10 @@ export function cicStatusToAipifyKind(
     case "not_connected":
       return "waiting";
     case "needs_attention":
-      return "attention";
+      return "needs_attention";
     case "disconnected":
     case "unavailable":
-      return "blocked";
+      return "not_allowed";
     default:
       return "waiting";
   }
