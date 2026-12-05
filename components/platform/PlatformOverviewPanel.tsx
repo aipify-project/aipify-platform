@@ -121,6 +121,7 @@ type PlatformOverviewPanelProps = {
         title: string;
         empty: string;
         approved: string;
+        detections?: string;
       };
       environments: {
         title: string;
