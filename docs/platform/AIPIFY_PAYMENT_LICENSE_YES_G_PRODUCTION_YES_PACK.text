@@ -1,51 +1,72 @@
-# AIPIFY — Production YES PACK (YES_G) — NOT REQUESTING APPLY YET
-Agent 1 | Payment/License Owner QA Closure V2
+# AIPIFY — Production YES_G pack (after Staging E2E PASS)
 Date: 2026-12-05
+Status: AWAITING OWNER YES — Production SQL not applied
+Target Production: qbcqoixhrvhnuwphefvw ONLY (separate token required)
+Staging: auedugihkduoaikfusqe — foundation + YES_G/E COMPLETE (see RESULT)
 
-Status: DRAFT / HOLD until Staging YES_G + YES_E execute PASS
-Production project: qbcqoixhrvhnuwphefvw
-Staging prerequisite: BLOCKED (auedugihkduoaikfusqe missing public.plans + public.subscriptions)
-
-YES_A=REJECTED (lifetime ≠ unlimited)
-YES_F=HOLD (no Prod datarepair / capacity UPDATE)
-YES_G Production: NOT APPROVED — do not apply
-
-------------------------------------------------------------------------
-When Staging execute is green, Production approval token (proposed)
-------------------------------------------------------------------------
-YES_G_PRODUCTION_APPLY_V2_20261205  (do not use until Staging PASS recorded)
+YES_A = REJECTED
+YES_F = HOLD
+Stripe = NO
+Email = NO
+Existing customer row mutations by YES_G apply = NO (schema + function rewrite only)
 
 ------------------------------------------------------------------------
-Artifact (same as Staging-approved SHA256)
+STAGING EVIDENCE (accepted)
 ------------------------------------------------------------------------
-Commit: 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1
-File: supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
-SHA256: 4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4
-Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+Foundation token: YES_STAGING_COMMERCIAL_DEPS_FOUNDATION_V1_20261205
+Foundation SHA256: 02a908c726c49bc4886d7a7441328798a62b1297dbb85cfbe675c597cb1f0728
+Artifact commit (foundation pack): fb720bc8a7bb25dc2d700d23a0634dc007f5bff7
 
-Rollback:
+YES_G / YES_E tokens resumed unchanged:
+  YES_G_STAGING_APPLY_V2_20261205
+  YES_E_STAGING_EXECUTE_V2_20261205
+  YES_E_STAGING_CLEANUP_V2_20261205
+Sealed artifact commit: 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1
+All six sealed SHA256 hashes PASS.
+
+Staging RESULT highlights:
+  plans.starter max_users=1 max_installations=1
+  product_package_key column present
+  _resolve_product_package_capacity('starter') → 1/1
+  8-arg set_platform_portal_customer_commercial_plan live
+  Authenticated RPC E2E: lifetime duration + starter package 1/1 PASS
+  Synthetic cleanup PASS (0 leftover rows)
+  assert_license_capacity: N/A_MISSING_ON_STAGING (not required for YES_G capacity contract)
+  Report: docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_E_STAGING_EXECUTE_REPORT.json
+
+------------------------------------------------------------------------
+EXACT PRODUCTION OWNER TOKEN
+------------------------------------------------------------------------
+YES_G_PRODUCTION_APPLY_V2_20261205
+
+------------------------------------------------------------------------
+PRODUCTION ARTIFACTS (same sealed bytes as Staging YES_G)
+------------------------------------------------------------------------
+Apply:
+  supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+  SHA256: 4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+
+Rollback / recovery:
   docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
   SHA256: 948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e
-  + restore 7-arg function from 20261934100000_platform_portal_customer_commercial_plan.sql
+  Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
+  Also restore 7-arg function from:
+    supabase/migrations/20261934100000_platform_portal_customer_commercial_plan.sql
 
 ------------------------------------------------------------------------
-Production apply rules (future)
+PRODUCTION EXPECTED EFFECT
 ------------------------------------------------------------------------
-1) Snapshot assign function def + ACL + ownership (RO)
-2) Confirm no existing customer row mutations in migration (schema+RPC only)
-3) Apply YES_G candidate once
-4) Post-check: product_package_key column · helper · 8-arg RPC · no coalesce retain
-5) Do NOT run YES_E on Production
-6) Do NOT run YES_F
-7) Stripe=NO · Email=NO · aipify.tech=NO
++ subscriptions.product_package_key (nullable; existing rows unchanged)
++ _resolve_product_package_capacity(text)
++ Replace commercial assign with 8-arg p_product_package_key
+  — lifetime mode requires package key
+  — recurring may inherit plan_key
+  — max_users / max_installations always from package (never coalesce prior)
+  — max_domains preserved on in-place replace
+No Stripe / email / customer commercial data rewrite on apply alone.
 
 ------------------------------------------------------------------------
-Preserved product rules
+DO NOT APPLY until exact Production token above is returned.
 ------------------------------------------------------------------------
-Lifetime duration independent of product capacity
-Kompis/new standard package: 1 user + 1 installation (starter catalog)
-Domains separate (preserved on commercial replace)
-SP Starter capacity separate / untouched
-Existing agreements/entitlements not overwritten by YES_G apply
-
 END.

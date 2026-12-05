@@ -1,0 +1,40 @@
+# CONSOLIDATED RESULT — Staging commercial E2E + company save fix
+Date: 2026-12-05
+Assignment complete for this lane. Finance Center not started.
+
+## A) Company edit save (ordinary code)
+PR #819 MERGED → merge commit b71b0396a63ea57bbd79b801aca4e19b6f7f1209 on main
+Root cause: stale billing country `Norge` + 2-char validation → invalid_invoice_country → generic error; same-as-company not re-derived.
+Fix: localized country selector, ISO normalize, derive billing, field errors, phone E.164.
+Targeted tests PASS (accepted).
+Owner Production Firma save/reload: still required for COMPLETE (agent did not write real customers).
+Production deploy aliases: verify once Vercel Production statuses go green for b71b0396.
+
+## B) Staging commercial foundation
+Token: YES_STAGING_COMMERCIAL_DEPS_FOUNDATION_V1_20261205 — APPLIED
+Target: auedugihkduoaikfusqe
+Foundation SHA256: 02a908c726c49bc4886d7a7441328798a62b1297dbb85cfbe675c597cb1f0728
+Postflight: plans=true subscriptions=true starter 1/1 lifetime=true 7-arg assign present then replaced by YES_G.
+
+Gap closed during YES_E: `_mta_sync_organization_from_customer` was a no-op stub on Staging; restored working sync (customers/companies → organizations) so sealed YES_E seed could proceed. No Production SQL.
+
+## C) Staging YES_G / YES_E
+Tokens: YES_G_STAGING_APPLY_V2_20261205 · YES_E_STAGING_EXECUTE_V2_20261205 · YES_E_STAGING_CLEANUP_V2_20261205
+Sealed commit 0fe68e4fa… — all six SHA256 PASS (unchanged bytes).
+overall=true
+- YES_G applied (product_package_key + helper + 8-arg assign; no coalesce retain)
+- YES_E seed/assign PASS
+- Verify PASS (assert_license_capacity N/A_MISSING_ON_STAGING)
+- Authenticated RPC E2E PASS: lifetime + starter 1/1 / active
+- Cleanup PASS (0 synthetic leftovers)
+Report JSON: docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_E_STAGING_EXECUTE_REPORT.json
+
+## D) Production
+SQL: NO (await YES_G_PRODUCTION_APPLY_V2_20261205)
+Pack: docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_PRODUCTION_YES_PACK.text
+YES_A REJECTED · YES_F HOLD · Stripe NO · Email NO · existing customer changes NO
+
+## Owner next actions
+1. After Production deploy of #819: Firma → Rediger firma → save → reload.
+2. Reply `YES_G_PRODUCTION_APPLY_V2_20261205` to apply sealed YES_G on Production Core.
+END.
