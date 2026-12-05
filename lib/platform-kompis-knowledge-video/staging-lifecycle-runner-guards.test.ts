@@ -3,6 +3,7 @@ import { test } from "node:test";
 import {
   PRODUCTION_KOMPIS_VIDEO_PROJECT_REF,
   STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3,
+  STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4,
   STAGING_KOMPIS_VIDEO_PROJECT_REF,
   assertStagingKompisVideoProjectRef,
   assertStagingKompisVideoYesToken,
@@ -13,7 +14,7 @@ import {
 
 const baseOk = {
   projectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
-  yesToken: STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3,
+  yesToken: STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4,
   appOrigin: "https://staging.example.com",
   sessions: {
     platform_admin: true,
@@ -39,19 +40,23 @@ test("Production project ref fails closed", () => {
   assert.equal(result.ok, false);
 });
 
-test("prior V1/V2 YES tokens are rejected", () => {
+test("prior V1/V2/V3 YES tokens are rejected", () => {
   const v1 = assertStagingKompisVideoYesToken(
     "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH",
   );
   const v2 = assertStagingKompisVideoYesToken(
     "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH",
   );
+  const v3 = assertStagingKompisVideoYesToken(STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3);
   assert.equal(v1.ok, false);
   assert.equal(v2.ok, false);
-  assert.equal(v1.ok === false && v1.reason, "prior_yes_token_revoked_use_v3_token");
+  assert.equal(v3.ok, false);
+  assert.equal(v1.ok === false && v1.reason, "prior_yes_token_revoked_use_v4_token");
+  assert.equal(v3.ok === false && v3.reason, "v3_yes_token_hold_use_v4_executable_token");
+  assert.equal(assertStagingKompisVideoYesToken(STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4).ok, true);
 });
 
-test("v3 YES + Staging sessions preflight PASS", () => {
+test("v4 YES + Staging sessions preflight PASS", () => {
   const result = preflightStagingKompisVideoLifecycleRunner(baseOk);
   assert.equal(result.ok, true);
 });

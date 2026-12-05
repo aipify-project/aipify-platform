@@ -5,18 +5,23 @@ import { join } from "node:path";
 import { test } from "node:test";
 import {
   STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3,
+  STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4,
   STAGING_KOMPIS_VIDEO_PROJECT_REF,
 } from "./staging-lifecycle-runner-guards";
 import {
   STAGING_KOMPIS_VIDEO_V3_FIXTURE_REL,
   assertBackendBindingEvidence,
-  assertV3YesToken,
+  assertV4YesToken,
   createEmptyJournal,
   redactSensitiveEvidence,
   runStagingKompisVideoLifecycleV3,
   verifyImmutableFixtureSha256,
   type StagingLifecycleHttpClient,
 } from "./staging-lifecycle-execution-v3";
+import {
+  createIsolatedMockLifecycleTransport,
+  createNetworkForbiddenTransport,
+} from "./staging-lifecycle-transport";
 import { listKompisKnowledgeVideoCaptionLocales } from "./targeting-register";
 import { KOMPIS_KNOWLEDGE_VIDEO_SIGNED_URL_TTL_SECONDS } from "./storage-contract";
 
@@ -42,16 +47,17 @@ test("hash mismatch fails closed without regenerate", () => {
   assert.equal(check.ok, false);
 });
 
-test("V1/V2 YES tokens revoked", () => {
+test("V1/V2/V3 YES tokens revoked; V4 accepted", () => {
   assert.equal(
-    assertV3YesToken("YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH").ok,
+    assertV4YesToken("YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH").ok,
     false,
   );
   assert.equal(
-    assertV3YesToken("YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH").ok,
+    assertV4YesToken("YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH").ok,
     false,
   );
-  assert.equal(assertV3YesToken(STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3).ok, true);
+  assert.equal(assertV4YesToken(STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3).ok, false);
+  assert.equal(assertV4YesToken(STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4).ok, true);
 });
 
 test("caption locales include es from central register", () => {
@@ -102,7 +108,14 @@ function mockHttp(): StagingLifecycleHttpClient {
     if (path.includes("/actions") && method === "POST") {
       const action = String(body?.action ?? "");
       if (action === "archive") archived = true;
-      return { status: 200, json: { ok: true, persistenceEnabled: true, items: [] } };
+      return {
+        status: 200,
+        json: {
+          ok: true,
+          persistenceEnabled: true,
+          items: [{ id: videoId, title: "SYNTH_KV_STAGING_LIFECYCLE_test draft" }],
+        },
+      };
     }
     if (path.includes("workspace=merchant")) {
       return { status: 403, json: { ok: false, error: "merchant_excluded" } };
@@ -168,7 +181,7 @@ test("dry-run mock lifecycle completes without network writes", async () => {
   assert.equal(byId.PLAYBACK_BYTES, "PASS");
   assert.equal(byId.ARCHIVE, "PASS");
   assert.equal(byId.POST_ARCHIVE_DENY, "PASS");
-  assert.equal(byId.YES_TOKEN_V3, "BLOCKED");
+  assert.equal(byId.YES_TOKEN_V4, "BLOCKED");
 });
 
 test("live mode stops without YES", async () => {
@@ -177,6 +190,7 @@ test("live mode stops without YES", async () => {
     runId: "liveblock",
     projectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
     yesToken: null,
+    executeFlag: true,
     appOrigin: "https://staging.example.com",
     sessionsPresent: {
       platform_admin: true,
@@ -194,8 +208,74 @@ test("live mode stops without YES", async () => {
     expectedFixtureSha256: fixtureSha,
     http: mockHttp(),
   });
-  assert.ok(journal.steps.some((s) => s.id === "YES_TOKEN_V3" && s.status === "BLOCKED"));
+  assert.ok(journal.steps.some((s) => s.id === "YES_TOKEN_V4" && s.status === "BLOCKED"));
   assert.ok(!journal.steps.some((s) => s.id === "STORAGE_UPLOAD"));
+});
+
+test("live mode stops without EXECUTE flag even with V4 YES", async () => {
+  const journal = await runStagingKompisVideoLifecycleV3({
+    mode: "live",
+    runId: "noexec",
+    projectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
+    yesToken: STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4,
+    executeFlag: false,
+    appOrigin: "https://staging.example.com",
+    sessionsPresent: {
+      platform_admin: true,
+      app_same_tenant: true,
+      growth_partner_own_scope: true,
+      merchant: true,
+      unrelated_tenant: true,
+    },
+    backendEvidence: {
+      observedProjectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
+      observedOrigin: "https://staging.example.com",
+      authorizedReadConfirmed: true,
+    },
+    fixtureAbsolutePath: fixtureAbs,
+    expectedFixtureSha256: fixtureSha,
+    http: mockHttp(),
+  });
+  assert.ok(journal.steps.some((s) => s.id === "EXECUTE_FLAG" && s.status === "BLOCKED"));
+  assert.ok(!journal.steps.some((s) => s.id === "UPLOAD_INTENT"));
+});
+
+test("network-forbidden transport throws before writes", async () => {
+  await assert.rejects(
+    () =>
+      runStagingKompisVideoLifecycleV3({
+        mode: "dry_run",
+        runId: "noforbidden",
+        projectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
+        yesToken: null,
+        appOrigin: "https://staging.example.com",
+        sessionsPresent: {},
+        backendEvidence: null,
+        fixtureAbsolutePath: fixtureAbs,
+        expectedFixtureSha256: fixtureSha,
+        http: createNetworkForbiddenTransport(),
+      }),
+    /dry-run must not perform network I\/O/,
+  );
+});
+
+test("isolated mock transport completes via shared adapter", async () => {
+  const journal = await runStagingKompisVideoLifecycleV3({
+    mode: "dry_run",
+    runId: "iso",
+    projectRef: STAGING_KOMPIS_VIDEO_PROJECT_REF,
+    yesToken: null,
+    appOrigin: "https://staging.example.com",
+    sessionsPresent: {},
+    backendEvidence: null,
+    fixtureAbsolutePath: fixtureAbs,
+    expectedFixtureSha256: fixtureSha,
+    http: createIsolatedMockLifecycleTransport(readFileSync(fixtureAbs)),
+  });
+  assert.equal(
+    Object.fromEntries(journal.steps.map((s) => [s.id, s.status])).CREATE_DRAFT,
+    "PASS",
+  );
 });
 
 test("createEmptyJournal tracks unique run marker", () => {

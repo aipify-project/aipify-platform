@@ -10,9 +10,13 @@ export const PRODUCTION_KOMPIS_VIDEO_PROJECT_REF = "qbcqoixhrvhnuwphefvw" as con
 export const STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V2 =
   "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH" as const;
 
-/** Current exact YES token for Staging lifecycle execution package. */
+/** V3 token — HOLD / superseded by executable V4 pack (preflight-only CLI). */
 export const STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3 =
   "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V3_AUEDUGIH" as const;
+
+/** Current exact YES token for executable real-route Staging lifecycle package. */
+export const STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4 =
+  "YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V4_AUEDUGIH" as const;
 
 export const STAGING_KOMPIS_VIDEO_MARKER_PREFIX = "SYNTH_KV_STAGING_LIFECYCLE_" as const;
 
@@ -90,10 +94,17 @@ export function assertStagingKompisVideoYesToken(
     return {
       ok: false,
       status: "FAIL",
-      reason: "prior_yes_token_revoked_use_v3_token",
+      reason: "prior_yes_token_revoked_use_v4_token",
     };
   }
-  if (token !== STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3) {
+  if (token === STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V3) {
+    return {
+      ok: false,
+      status: "FAIL",
+      reason: "v3_yes_token_hold_use_v4_executable_token",
+    };
+  }
+  if (token !== STAGING_KOMPIS_VIDEO_LIFECYCLE_YES_TOKEN_V4) {
     return { ok: false, status: "FAIL", reason: "yes_token_mismatch" };
   }
   return { ok: true };

@@ -1,0 +1,64 @@
+AIPIFY_AGENT5_KOMPIS_VIDEO_FINAL_EXECUTABLE_E2E_RESULT
+Date: 2026-12-05
+Agent: 5
+Branch: agent/kompis-video-staging-lifecycle-runner-v2
+OVERALL_COMPLETE=false
+
+════════════════════════════════════════════════════════════════════════
+RELEASE #807
+════════════════════════════════════════════════════════════════════════
+
+MERGED to origin/main (squash): b4a7ef31c Owner QA V2 Continuation: Kompis intelligence provenance (#807)
+Ancestry: merge-base --is-ancestor b4a7ef31c origin/main → true
+Production READY / dual alias verification: BLOCKED — gh auth token invalid (Unonight keyring). Owner must verify Vercel Production statuses for b4a7ef31c.
+Owner authenticated five-shell + Kompis tab visual QA: NOT_RUN / BLOCKED until evidence.
+
+════════════════════════════════════════════════════════════════════════
+EXECUTABLE HARNESS (test-only branch)
+════════════════════════════════════════════════════════════════════════
+
+Delivered real-route adapter + V4 CLI (no npx --yes; Node strip-types loader).
+Default dry-run cannot network-write (createNetworkForbiddenTransport).
+Live requires V4 YES + EXECUTE=1 + distinct sessions + Staging binding evidence.
+V1/V2 YES revoked · V3 YES HOLD · new token V4 only for this complete executable pack.
+
+Local results:
+- unit tests 31 PASS (guards + execution + transport)
+- runner-v4.mjs PASS V4_LOCAL_DRY_RUN_CONTRACTS
+- fixture SHA256 0d2743ce… decode H.264 320x240 1s PASS
+- Staging E2E: NOT_RUN
+- Live with V4 YES alone: BLOCKED LIVE_SESSIONS_OR_BINDING (precise missing env list)
+
+YES pack: docs/platform/AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V4.text
+
+════════════════════════════════════════════════════════════════════════
+SESSION / BINDING BLOCKERS (owner action — never paste secrets in chat)
+════════════════════════════════════════════════════════════════════════
+
+Missing until live:
+PLATFORM_KOMPIS_VIDEO_SESSION_PLATFORM_ADMIN
+PLATFORM_KOMPIS_VIDEO_SESSION_APP_SAME_TENANT
+PLATFORM_KOMPIS_VIDEO_SESSION_GROWTH_PARTNER_OWN_SCOPE
+PLATFORM_KOMPIS_VIDEO_SESSION_MERCHANT
+PLATFORM_KOMPIS_VIDEO_SESSION_UNRELATED_TENANT
+PLATFORM_KOMPIS_VIDEO_STAGING_APP_ORIGIN
+PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_ORIGIN (must match APP origin)
+PLATFORM_KOMPIS_VIDEO_STAGING_BINDING_AUTHORIZED_READ=1
+(Binding must be confirmed via authorized read of APP↔Staging project, not a self-asserted boolean alone.)
+
+════════════════════════════════════════════════════════════════════════
+INTELLIGENCE POLICY GAP (informational only — no change this lane)
+════════════════════════════════════════════════════════════════════════
+
+Retain original Kompis Core / Knowledge Evolution / Video masters and approved design.
+Do not mark informational Settings as enforced Core gates.
+Consent / anonymization / human review / scope filtering / enterprise mapping remain inventory for a separately scoped protected proposal if needed.
+No commercial runtime / provider / protected-data / Global Analytics work in this assignment.
+
+════════════════════════════════════════════════════════════════════════
+STOP
+════════════════════════════════════════════════════════════════════════
+
+No Staging write performed. No SQL. No Production write.
+Await exact V4 YES + owner sessions/binding before live E2E.

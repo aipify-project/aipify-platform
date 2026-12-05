@@ -1,0 +1,150 @@
+AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V4
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT EXECUTE WITHOUT EXACT V4 YES
+V1 token REVOKED · V2 token REVOKED · V3 token HOLD (preflight-only CLI) · this pack is the executable real-route harness
+
+Exact YES token:
+YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V4_AUEDUGIH
+
+Also require for any write:
+PLATFORM_KOMPIS_VIDEO_STAGING_EXECUTE=1
+Distinct existing authorized session env vars (never print values):
+PLATFORM_KOMPIS_VIDEO_SESSION_PLATFORM_ADMIN
+PLATFORM_KOMPIS_VIDEO_SESSION_APP_SAME_TENANT
+PLATFORM_KOMPIS_VIDEO_SESSION_GROWTH_PARTNER_OWN_SCOPE
+PLATFORM_KOMPIS_VIDEO_SESSION_MERCHANT
+PLATFORM_KOMPIS_VIDEO_SESSION_UNRELATED_TENANT
+PLATFORM_KOMPIS_VIDEO_STAGING_APP_ORIGIN=https://<approved-staging-app-host>
+PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+PLATFORM_KOMPIS_VIDEO_STAGING_OBSERVED_ORIGIN=<same as APP_ORIGIN>
+PLATFORM_KOMPIS_VIDEO_STAGING_BINDING_AUTHORIZED_READ=1
+(Binding must reflect an authorized read proving APP deployment ↔ Staging auedugih — not env boolean alone without operator confirmation of that read.)
+
+CLI:
+node scripts/kompis-knowledge-video-staging-lifecycle-runner-v4.mjs
+Default dry-run: unit contracts + network-forbidden proof + isolated mock — no Staging writes.
+Live: exact V4 YES + EXECUTE + sessions + binding above.
+
+════════════════════════════════════════════════════════════════════════
+ENVIRONMENT / ACTORS
+════════════════════════════════════════════════════════════════════════
+
+Staging ONLY: auedugihkduoaikfusqe
+Production FORBIDDEN: qbcqoixhrvhnuwphefvw
+Real Staging APP HTTPS routes only — no local HTTP mirror as E2E proof
+No auth create · no super_admin SQL · no service-role as user · no aipify.tech
+Bearer never forwarded to storage hosts; signed URL host/path validated to Staging storage/v1
+Sessions: Platform admin, APP same tenant, Growth own scope, merchant, unrelated, signed-out
+Global APP audience policy: unrelated APP may legitimately see global APP videos — negative deny uses merchant / signed-out / workspace_not_allowed, not false unrelated-APP deny
+
+════════════════════════════════════════════════════════════════════════
+MAX ONE BOUNDED RUN — PERMITTED WRITES
+════════════════════════════════════════════════════════════════════════
+
+upload-intent → signed storage PUT → create_draft(upload_mp4) → set_preview → publish_internal →
+authorized list/recommend (APP exact video ID / Growth) → signed playback TTL≤120s + MP4 bytes →
+archive (journal video IDs only, try/finally) → post-archive deny
+Idempotency: only as existing RPC/route contracts allow — do not assume repeated publish is harmless
+Locales from central register (en/no/sv/da/pl/uk/es)
+Audit preserved · archive-only recovery on journaled IDs · no DELETE/purge · no YouTube public · no new SQL/flags
+Redacted journal: tmp/kompis-video-staging-journals/<runId>.json (tokens/signed URLs redacted in step detail)
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256 (package commit PLACEHOLDER_PACKAGE_COMMIT)
+════════════════════════════════════════════════════════════════════════
+
+fixtures/staging/kompis-knowledge-video-synth-v3.mp4
+SHA256: 0d2743ce2a0b82f5dd6a3bb248fbf8d7632215699f24f431c787087921bbe870
+Evidence: ffmpeg H.264 320x240 silent 1.00s decode PASS (@ffmpeg-installer); hash-locked — mismatch fails closed
+
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v4.mjs
+SHA256: 1b2da3a7d1c974514432cfe5d10a3f1649733775cf5f13cd3c9c778a5c750d6c
+
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v4-entry.ts
+SHA256: d4387ed27a207ce6b3cbb4991ae3e3e982ed70defe8f38b91d70df9c7348e872
+
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v3.mjs (HOLD redirect)
+SHA256: f51ca09f50494899d3a358b74c1ac29540caac6fb35292a4106bb48f840633c8
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-transport.ts
+SHA256: 2ef74a7c14a0462341a512cbdbb024f721a567f99542bef20a01c87867f21830
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-transport.test.ts
+SHA256: ce50f987061ed2f1f597bfeb2a41ce725b78dfa37fdf2b79c1937155c2daf2ef
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-execution-v3.ts
+SHA256: aa3025a1a403b7628a7f58ba3a4da4dbe5caa07d897bc6993e101b1a02fddccb
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-execution-v3.test.ts
+SHA256: 9fcf8963891770da2d9f1a04485df64fc0df1ad4b524fb48d25ef80424045e23
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+SHA256: 0998404ef524111d54f056039760d83d1849bd05b79434028839bb734e3af899
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+SHA256: b2cdf416dfa28fb85228b0d0263333434ef809732f2ffff6f4eaa79e4069623a
+
+lib/platform-kompis-knowledge-video/targeting-register.ts (LOCALES incl. es)
+SHA256: dba4b696cba3172ec2af6c05568e6187e83acf23712c6056822380e718bbdbd5
+
+lib/platform-kompis-knowledge-video/storage-contract.ts
+SHA256: 8332899a496c0342fce6ac9c378bd63326674fde4ed46fef810a30a4a7916a06
+
+scripts/register-strip-loader.mjs
+SHA256: 46018b4c29d01df3fc9a19929b8c4c5b84a3d89a0d9fae61acbf918c2d28515e
+
+scripts/_strip-types-alias-loader.mjs
+SHA256: 633f013ff20f3b9855c37ee1774b050d45ded95bd053054ce6d2dc9d11345079
+
+Historical / superseded runners NOT approved for Staging writes:
+scripts/kompis-knowledge-video-http-e2e-staging.mjs (refuses run)
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs (preflight-only; V2 YES HOLD)
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v3.mjs (HOLD → V4)
+
+Immutable GitHub blob links filled in seal-note commit after package push.
+
+════════════════════════════════════════════════════════════════════════
+LOCAL EVIDENCE (no Staging writes)
+════════════════════════════════════════════════════════════════════════
+
+guards.test.ts PASS
+execution-v3.test.ts PASS (mock lifecycle + live stops without YES / without EXECUTE + network-forbidden + isolated mock)
+transport.test.ts PASS (no bearer to storage; Production signed_url blocked; distinct credentials)
+runner-v4.mjs PASS FIXTURE_SHA256 + unit tests + PASS V4_LOCAL_DRY_RUN_CONTRACTS
+V4 YES alone without sessions → BLOCKED LIVE_SESSIONS_OR_BINDING (exit 2)
+Fixture local decode: H.264 320x240 1.00s PASS
+
+Staging E2E: NOT_RUN (awaiting V4 YES + sessions + binding)
+Owner visual QA: NOT_RUN / BLOCKED until evidence
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK / RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Archive only video IDs recorded in the run journal (not broad prefix search)
+If upload orphan remains after failed create_draft: report exact storage_path for separate recovery approval
+Do not run destructive storage purge
+Retain bucket kompis-knowledge-videos
+
+════════════════════════════════════════════════════════════════════════
+#807 RELEASE
+════════════════════════════════════════════════════════════════════════
+
+Separate track. Squash merge on origin/main: b4a7ef31c Owner QA V2 Continuation (#807)
+Production READY / Vercel alias check: BLOCKED (gh auth token invalid for this agent session)
+Owner: verify both Production aliases READY for b4a7ef31c independently
+Owner visual QA remains NOT_RUN
+
+════════════════════════════════════════════════════════════════════════
+OWNER ACTION REQUIRED BEFORE LIVE (no secrets in chat)
+════════════════════════════════════════════════════════════════════════
+
+1. Confirm Staging APP origin that serves /api/platform-kompis-knowledge-video/*
+2. Confirm authorized read-only evidence that that APP deployment is bound to Supabase project auedugihkduoaikfusqe
+3. Export five distinct existing session tokens into the env vars listed above (do not paste here)
+4. Set exact V4 YES + EXECUTE=1
+5. Run: node scripts/kompis-knowledge-video-staging-lifecycle-runner-v4.mjs
+6. Review redacted journal under tmp/kompis-video-staging-journals/
+
+STOP until exact V4 YES. No Staging write authorized by this pack text alone.
