@@ -1,7 +1,8 @@
 AIPIFY_APP_SUBSCRIPTION_SALES_PARTNER_OWNER_QA_V3_CONTINUATION — Agent 2 RESULT
 Date: 2026-12-05
 Repo: aipify-project/aipify-platform
-Branch tip (this delivery): 40707c348125d4b5c96dccedf9ad281f29d80985
+Branch tip (this delivery): 9f782dc20bf5b87ba4d83c9f1018313028f03fb5
+PR: https://github.com/aipify-project/aipify-platform/pull/809 (OPEN)
 Feature owner: CUSTOMER APP
 
 ────────────────────────────────────────
@@ -10,9 +11,9 @@ RELEASE / COORDINATION
 #802 Owner QA Final Closure V2 — already LIVE on main (fdac36a14). Not rebuilt.
 #804 Owner QA V3 — MERGED squash 0cd3db165885adacf6436ac0dd88eb0dde9bb9dd
   (from HEAD a2245ae94af8661d3ec215a24927be444bd60aaa). PR Vercel gates were SUCCESS;
-  Production commit statuses for 0cd3db165 were still pending at RESULT write —
-  do NOT declare LIVE until both aipify-platform and aipify-platform-iz5z are READY
-  and alias/ancestry confirmed.
+  Production statuses at RESULT: aipify-platform-iz5z=success, aipify-platform=pending —
+  do NOT declare LIVE until both projects are READY and alias/ancestry confirmed.
+#809 this continuation — OPEN at 9f782dc20bf5b87ba4d83c9f1018313028f03fb5.
 #805 Agent 1 Payment/license Owner QA Closure V2 — still OPEN at RESULT time
   (tip observed 100d320b4…). Agent 2 integrated the published read-contract + invoice
   address helpers from #805 without taking portal resolver route changes, assignment
