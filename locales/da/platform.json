@@ -837,7 +837,7 @@
         "paid": "Betalte fakturaer",
         "amount": "Beløb",
         "outstanding": "Udestående",
-        "paidSum": "Summeret betalt beløb",
+        "paidSum": "Sum af verificerede betalte beløb",
         "unavailable": "Ikke tilgængelig",
         "latestInvoice": "Seneste faktura",
         "invoiceNumber": "Fakturanummer",
@@ -895,7 +895,12 @@
         "errorInvalidInvoiceStreet": "Angiv en gyldig faktureringsgadeadresse.",
         "errorInvalidInvoicePostalCode": "Angiv et gyldigt faktureringspostnummer.",
         "errorInvalidInvoiceCity": "Angiv en gyldig faktureringsby.",
-        "errorInvalidInvoiceCountry": "Vælg et gyldigt faktureringsland."
+        "errorInvalidInvoiceCountry": "Vælg et gyldigt faktureringsland.",
+        "errorRegistrationProfileMissing": "Firmaregistrering er ikke sat op for denne kunde endnu. Bed en platformadministrator om at køre ensure-opdateringen for registreringsprofil, og prøv derefter igen. Dine indtastede værdier er bevaret.",
+        "discardUnsavedTitle": "Kassér ikke-gemte firmaoplysninger?",
+        "discardUnsavedBody": "Du har ikke-gemte ændringer. Kassér dem, eller fortsæt redigering for at prøve at gemme igen.",
+        "discardUnsavedConfirm": "Kassér ændringer",
+        "discardUnsavedKeepEditing": "Fortsæt redigering"
       },
       "productTruthLayersTitle": "Produktlag",
       "productTruthLayersNote": "Aftale, licens, rettighed, website og runtime er adskilt. Ét grønt lag aktiverer ikke de andre.",
@@ -1660,7 +1665,8 @@
         "lifetime": "Ubegrænset",
         "monthly": "Månedlig",
         "yearly": "Årlig"
-      }
+      },
+      "amountNotApplicable": "Ikke relevant (ubegrænset rettighed)"
     },
     "licensesOverview": {
       "title": "Licenser",

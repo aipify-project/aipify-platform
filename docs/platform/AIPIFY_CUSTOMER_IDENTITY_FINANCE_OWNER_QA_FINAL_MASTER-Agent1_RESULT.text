@@ -1,0 +1,122 @@
+# RESULT — AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER — Agent 1
+Date: 2026-12-05
+Assignment: Owner authenticated Production QA FAIL 19:05–19:08 Oslo
+Branch: agent1/customer-identity-finance-owner-qa-final-20261205
+Feature owner: PLATFORM ADMIN (+ APP shared identity read reuse)
+
+================================================================================
+VERDICT
+================================================================================
+CODE_LIVE: PENDING_PR (see commit/PR below after merge+deploy)
+OPERATIONAL: PARTIAL — finance presentation fixed in code; durable company save blocked on Core ensure YES
+AUTHENTICATED_E2E: NOT_RUN (owner re-QA required; agent does not impersonate)
+VISUAL_QA: BLOCKED (no authorized browser session)
+OVERALL_COMPLETE: NO — stop at protected SQL boundary + owner re-QA
+
+================================================================================
+ROOT CAUSE (sanitized)
+================================================================================
+1) Finance EUR 299 / paid=1
+   Production invoice AIP-INV-000001: status=paid, amount=299.00 EUR,
+   kid_number=KID-PLACEHOLDER-000001, provider_payment_id=NULL
+   → economic class manual_lifetime_placeholder (not verified Stripe cash).
+   Customer agreements overview exposed subscriptions.price_amount (EUR 299)
+   as agreement amount for lifetime duration — list/seed, not verified payable cash.
+   Genuine NOK 499 SPA Stripe collection remains separate (payment_events / SPA scope).
+
+2) Company summary unregistered vs edit values
+   Edit form shows typed/unsaved draft (and/or empty Core). Summary reads
+   organization_registration_profiles — missing for Lifetime pilot customer
+   (payment_profiles placeholder exists; registration row absent). Unsaved draft
+   must not be presented as persisted Core.
+
+3) Save → «Firmaopplysningene kunne ikke oppdateres» + data loss
+   Core RPC update_platform_portal_customer_company_address raises
+   registration_profile_missing when registration row absent.
+   API returned that code; UI mapped unknown → errorGeneric and Cancel wiped draft.
+   Fix: map code + retain draft + discard warning. Durable insert path requires
+   sealed Staging ensure-registration YES pack (not applied).
+
+================================================================================
+CANONICAL DATA SOURCES
+================================================================================
+Invoices / paid KPIs: public.invoices via get_platform_customer_detail (+ kid/provider)
+  summarizePlatformInvoices → excludes manual_lifetime_placeholder from paidCount/paidAmounts
+Agreements amount: get_platform_portal_customer_agreements_overview → amountPresentation
+  lifetime → not_applicable (UI shows localized Not applicable)
+Company identity: organization_registration_profiles + payment_profiles via
+  buildCustomerCompanyProfile / CompanyAddressEditCard
+Shared handoff: docs/platform/AIPIFY_CUSTOMER_IDENTITY_PROFILE_REUSE_HANDOFF_V1_20261205.text
+Finance contracts: finance_invoice_register_v1 / finance_metrics_v1 (unchanged; no SQL replay)
+
+================================================================================
+PER-SURFACE FINANCE RECONCILIATION (code)
+================================================================================
+| Surface | Before | After (code) |
+|---------|--------|--------------|
+| Customer agreements amount (lifetime) | EUR 299 shown | Not applicable (unlimited entitlement) |
+| Customer 360 paid count / paid sum | Counted placeholder as paid cash | Excludes KID-PLACEHOLDER without provider id |
+| Invoice register / Sales Register | Already class-aware (#872) | Unchanged; no replay |
+| Lifetime entitlement / SPA | Active | Untouched |
+| NOK 499 SPA | Separate verified cash | Preserved; not overwritten onto EUR invoice |
+
+================================================================================
+PERSISTENCE PROOF / BLOCKER
+================================================================================
+Durable same-as-company save on Production: BLOCKED until
+  YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+  applied on Staging, verified, then separate Production YES.
+SQL_APPLY=NO in this assignment.
+
+UI after this PR (without SQL): failed save retains values, shows
+errorRegistrationProfileMissing, discard/navigation warning; no false success.
+
+================================================================================
+OUTSTANDING EXACT YES PACKS
+================================================================================
+1) Staging ensure registration (sealed):
+   docs/platform/AIPIFY_CUSTOMER_IDENTITY_FINANCE_OWNER_QA_FINAL_MASTER-Agent1_YES_PACK_STAGING_ENSURE_REGISTRATION_V1.text
+   Token: YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_V1_20261205
+2) Production ensure (NOT prepared as apply token here — separate after Staging PASS)
+3) MRR/ARR snapshot YES pack: RETAINED unused (no regenerate / no apply)
+
+SHA256 (immutable SQL candidates):
+  forward  de4a2c73a08b1873e760c373f7cd43619d5c8379ab687ef41247b2efa7b4c5fe
+  rollback b6be760ed0fcf0c8b53bc84a0d0a1ac924649def76f7d48eda604bfee5181f0d
+  verify   1e7fc87dc64667e3dee59f74442bff0a429aed21bd2b74e610adc977912b5f98
+
+================================================================================
+ACCEPTANCE MATRIX
+================================================================================
+D01 EUR 299 out of verified paid / not payable cash in agreements — CODE_PASS (E2E owner)
+D02 NOK 499 SPA once / receipt preserved — CODE_PRESERVE (no mutation)
+D03 Lifetime + SPA unchanged; no Stripe/dupes — CODE_PASS
+D04 Summary vs edit same persisted data — BLOCKED until ensure YES + owner save
+D05 Same-as-company durable save — BLOCKED until ensure YES + owner save
+D06 Separate billing / legal locked — CODE_PASS (unchanged rules)
+D07 Failed save retains / retry / discard warning — CODE_PASS
+D08 Unauthorized denied / audit — CODE_PASS (RPC unchanged grants)
+D09 APP/Platform shared readers + handoff — CODE_PASS (handoff published)
+D10 Locales en/no/sv/da/pl/uk (+ es edit keys) — CODE_PASS
+D11 Canonical sources; true zero ≠ unavailable — CODE_PASS
+D12 Merge/LIVE — PENDING_PR; AUTHENTICATED_E2E distinct
+
+================================================================================
+OWNER RE-QA PATH (after CODE_LIVE + Staging/Production ensure YES)
+================================================================================
+1) Platform → Customer agreements: Lifetime row amount = Not applicable (not EUR 299)
+2) Platform → Customer detail (Lifetime pilot): Paid invoices verified cash = 0
+   (placeholder still listed in invoice detail with class note)
+3) Edit company: fill company + same-as-company billing + reason + both confirms → Save
+   Expect success, summary matches after full reload/reopen
+4) Fail path (optional): cancel with dirty form → discard warning; values kept until discard
+
+================================================================================
+FILES / RELEASE
+================================================================================
+Commit: 14efea06127b2da93c69174a9ba18816beb57b0f
+PR: (created on push)
+Prior LIVE identity PR #877 297019626… remains baseline; this branch corrects QA FAIL.
+Production aliases after merge/deploy: record in follow-up stamp when LIVE.
+
+STOP — protected SQL not applied; MRR snapshot not started; no E2E PASS claimed.

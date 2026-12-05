@@ -14,6 +14,7 @@
  */
 
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
+import { inferStoredInvoiceEconomicClass } from "@/lib/platform-portal/finance-metrics-contract";
 
 export type InvoiceReadState = "ready" | "unavailable";
 
@@ -38,6 +39,9 @@ export type PlatformInvoiceInput = {
   dueDate?: string | null;
   issuedAt?: string | null;
   paidAt?: string | null;
+  /** Used to exclude manual Lifetime placeholders from verified paid cash KPIs. */
+  kidNumber?: string | null;
+  providerPaymentId?: string | null;
 };
 
 export type CurrencyAmount = {
@@ -58,15 +62,33 @@ export type CustomerInvoiceLatest = {
 export type CustomerInvoiceSummary = {
   readState: InvoiceReadState;
   overdueCount: number;
+  /**
+   * Count of invoices with status paid that are verified cash (excludes
+   * manual Lifetime placeholders such as KID-PLACEHOLDER without provider id).
+   */
   paidCount: number;
   overdueAmounts: CurrencyAmount[];
-  /** Sum of invoice amounts whose authoritative status is paid. Includes 0. */
+  /**
+   * Sum of verified paid cash amounts only. Manual Lifetime placeholders are
+   * excluded — they remain visible in invoice detail / register with their class.
+   */
   paidAmounts: CurrencyAmount[];
-  paidMeasure: "summed_paid_amount";
+  paidMeasure: "summed_verified_paid_cash";
+  /** Placeholder entitlement invoices excluded from paidCount/paidAmounts. */
+  placeholderPaidCount: number;
   latest: CustomerInvoiceLatest | null;
   /** Authoritative subscription.next_billing_date only. Never derived. */
   nextBillingDate: string | null;
 };
+
+function isVerifiedPaidCashInvoice(invoice: PlatformInvoiceInput): boolean {
+  return (
+    inferStoredInvoiceEconomicClass({
+      kidNumber: invoice.kidNumber,
+      providerPaymentId: invoice.providerPaymentId,
+    }) !== "manual_lifetime_placeholder"
+  );
+}
 
 const OPEN_STATUSES = new Set([
   "sent",
@@ -191,7 +213,8 @@ export function summarizePlatformInvoices(input: {
     paidCount: 0,
     overdueAmounts: [],
     paidAmounts: [],
-    paidMeasure: "summed_paid_amount",
+    paidMeasure: "summed_verified_paid_cash",
+    placeholderPaidCount: 0,
     latest: null,
     nextBillingDate: null,
   });
@@ -202,6 +225,7 @@ export function summarizePlatformInvoices(input: {
   const paidAmounts = new Map<string, number>();
   let overdueCount = 0;
   let paidCount = 0;
+  let placeholderPaidCount = 0;
   let latest: { invoice: PlatformInvoiceInput; presentation: InvoicePresentationStatus; amount: number; currency: string; stamp: number } | null =
     null;
 
@@ -216,8 +240,12 @@ export function summarizePlatformInvoices(input: {
       addAmount(overdueAmounts, classified.currency, classified.outstanding);
     }
     if (classified.presentation === "paid") {
-      paidCount += 1;
-      addAmount(paidAmounts, classified.currency, amount);
+      if (isVerifiedPaidCashInvoice(invoice)) {
+        paidCount += 1;
+        addAmount(paidAmounts, classified.currency, amount);
+      } else {
+        placeholderPaidCount += 1;
+      }
     }
 
     const stamp = issuedStamp(invoice);
@@ -239,7 +267,8 @@ export function summarizePlatformInvoices(input: {
     paidCount,
     overdueAmounts: toList(overdueAmounts),
     paidAmounts: toList(paidAmounts),
-    paidMeasure: "summed_paid_amount",
+    paidMeasure: "summed_verified_paid_cash",
+    placeholderPaidCount,
     latest: latest
       ? {
           id: latest.invoice.id ?? null,

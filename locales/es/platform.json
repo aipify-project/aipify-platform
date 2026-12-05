@@ -572,7 +572,7 @@
         "paid": "Facturas pagadas",
         "amount": "Importe",
         "outstanding": "Pendiente",
-        "paidSum": "Suma de importes pagados",
+        "paidSum": "Suma de importes pagados verificados",
         "unavailable": "No disponible",
         "latestInvoice": "Última factura",
         "invoiceNumber": "Número de factura",
@@ -630,7 +630,12 @@
         "errorInvalidInvoiceStreet": "Introduce una calle de facturación válida.",
         "errorInvalidInvoicePostalCode": "Introduce un código postal de facturación válido.",
         "errorInvalidInvoiceCity": "Introduce una ciudad de facturación válida.",
-        "errorInvalidInvoiceCountry": "Selecciona un país de facturación válido."
+        "errorInvalidInvoiceCountry": "Selecciona un país de facturación válido.",
+        "errorRegistrationProfileMissing": "Los datos de registro de la empresa aún no están configurados para este cliente. Pida a un administrador de la plataforma que aplique la actualización del perfil de registro y vuelva a intentarlo. Se conservan los valores introducidos.",
+        "discardUnsavedTitle": "¿Descartar los datos de empresa sin guardar?",
+        "discardUnsavedBody": "Tiene cambios sin guardar. Descarte o siga editando para volver a intentar guardar.",
+        "discardUnsavedConfirm": "Descartar cambios",
+        "discardUnsavedKeepEditing": "Seguir editando"
       }
     },
     "paginationShowing": "Mostrando {from}–{to} de {total}",
@@ -655,6 +660,9 @@
       "servicesTechnicalNote": "Cuenta módulos de tenant habilitados — no productos comerciales.",
       "historyUnavailableTitle": "El historial de licencias aún no está disponible",
       "historyUnavailableBody": "El historial de auditoría aparecerá aquí cuando la fuente Trust autorizada esté conectada. No se inventaron eventos para esta vista."
+    },
+    "agreementsOverview": {
+      "amountNotApplicable": "No aplicable (derecho ilimitado)"
     }
   },
   "nav": {

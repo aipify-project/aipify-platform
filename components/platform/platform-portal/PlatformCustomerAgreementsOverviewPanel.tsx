@@ -244,8 +244,14 @@ export function PlatformCustomerAgreementsOverviewPanel({ labels, locale }: Pane
       },
     });
     const amountLabel =
-      formatAgreementAmount(agreement.amount, agreement.currency, locale) ??
-      labels.notAvailable;
+      agreement.amountPresentation === "not_applicable"
+        ? labels.amountNotApplicable
+        : (formatAgreementAmount(
+            agreement.amount,
+            agreement.currency,
+            locale,
+            agreement.amountPresentation,
+          ) ?? labels.notAvailable);
     const endLabel =
       agreement.duration === "lifetime" || !agreement.endsAt
         ? labels.noEndDate

@@ -1030,7 +1030,7 @@
         "paid": "Paid invoices",
         "amount": "Amount",
         "outstanding": "Outstanding",
-        "paidSum": "Sum of paid amounts",
+        "paidSum": "Sum of verified paid amounts",
         "unavailable": "Not available",
         "latestInvoice": "Latest invoice",
         "invoiceNumber": "Invoice number",
@@ -1088,7 +1088,12 @@
         "errorInvalidInvoiceStreet": "Enter a valid invoice street address.",
         "errorInvalidInvoicePostalCode": "Enter a valid invoice postal code.",
         "errorInvalidInvoiceCity": "Enter a valid invoice city.",
-        "errorInvalidInvoiceCountry": "Select a valid invoice country."
+        "errorInvalidInvoiceCountry": "Select a valid invoice country.",
+        "errorRegistrationProfileMissing": "Company registration details are not set up for this customer yet. Ask a Platform Admin to apply the registration-profile ensure update, then try again. Your entered values are kept.",
+        "discardUnsavedTitle": "Discard unsaved company details?",
+        "discardUnsavedBody": "You have unsaved changes. Discard them, or keep editing to retry save.",
+        "discardUnsavedConfirm": "Discard changes",
+        "discardUnsavedKeepEditing": "Keep editing"
       },
       "productTruthLayersTitle": "Product layers",
       "productTruthLayersNote": "Agreement, license, entitlement, site and runtime are separate. One green layer does not activate the others.",
@@ -1853,7 +1858,8 @@
         "lifetime": "Unlimited",
         "monthly": "Monthly",
         "yearly": "Yearly"
-      }
+      },
+      "amountNotApplicable": "Not applicable (unlimited entitlement)"
     },
     "licensesOverview": {
       "title": "Licenses",

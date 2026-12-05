@@ -1,0 +1,59 @@
+# HANDOFF — Customer identity / company profile shared contract
+Date: 2026-12-05
+Agent: 1
+Feature owner: PLATFORM ADMIN (write) · APP (read reuse)
+Status: PUBLISHED_FOR_CROSS_AGENT_INTEGRATION
+
+================================================================================
+CANONICAL SOURCES (do not invent parallel registries)
+================================================================================
+Code:
+  lib/customer-identity-profile/
+  lib/platform-portal/customer-company-address.ts
+  lib/platform-portal/customer-company-address-write.ts
+  lib/platform-portal/company-address-edit-form.ts
+  buildCustomerCompanyProfile() — summary + edit initial projection
+
+Core tables (tenant/customer scoped):
+  organization_registration_profiles  — company street/phone/website/country
+  payment_profiles                    — invoice/billing address
+  customers / companies               — display name, legal linkage
+
+Platform write RPC:
+  update_platform_portal_customer_company_address(...)
+  (ensure-registration Staging YES pack may be required when registration row missing)
+
+================================================================================
+FIELD SEPARATION
+================================================================================
+| Concern | Source | Notes |
+|---------|--------|-------|
+| Legal name / org number | registration + high-risk identity flow | LOCKED in ordinary company edit |
+| Company display / website / phone / street | organization_registration_profiles | Platform Admin ordinary edit |
+| Invoice / billing address | payment_profiles | Same-as-company copies effective company values |
+| Contact person | customers contact fields | Separate from company address |
+| Brand / Email Studio / Page Studio | program-specific stores | Reuse company projection only; do not write legal identity |
+
+================================================================================
+CONSUMERS
+================================================================================
+Platform Customer 360 detail — CompanyAddressSection / CompanyAddressEditCard
+APP billing / company profile — buildCustomerCompanyProfile reuse
+Sales Partner recruitment / Email Studio / Page Studio — read shared projection when needed;
+  do not patch Platform company edit UI from other agent branches without this contract.
+
+================================================================================
+INTEGRATION RULES
+================================================================================
+1. Never treat unsaved edit draft as Core truth.
+2. Never infer legal identity from personal contact fields.
+3. Same-as-company must use current form company values (including in-progress edits).
+4. Failed save retains draft; success reloads via canonical read.
+5. Missing registration profile is a Core ensure YES lane — UI maps
+   registration_profile_missing to localized actionable copy (no false success).
+
+================================================================================
+OUT OF SCOPE FOR OTHER AGENTS
+================================================================================
+Website Kompis public chain · Stripe writes · invoice amount mutation · MRR snapshot apply
+UnoNight application DB · aipify.tech

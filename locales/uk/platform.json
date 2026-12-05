@@ -1030,7 +1030,7 @@
         "paid": "Оплачені рахунки",
         "amount": "Сума",
         "outstanding": "Заборгованість",
-        "paidSum": "Сума оплачених сум",
+        "paidSum": "Сума перевірених сплачених сум",
         "unavailable": "Недоступно",
         "latestInvoice": "Останній рахунок",
         "invoiceNumber": "Номер рахунку",
@@ -1088,7 +1088,12 @@
         "errorInvalidInvoiceStreet": "Вкажіть коректну вуличну адресу для рахунку.",
         "errorInvalidInvoicePostalCode": "Вкажіть коректний поштовий індекс для рахунку.",
         "errorInvalidInvoiceCity": "Вкажіть коректне місто для рахунку.",
-        "errorInvalidInvoiceCountry": "Виберіть коректну країну для рахунку."
+        "errorInvalidInvoiceCountry": "Виберіть коректну країну для рахунку.",
+        "errorRegistrationProfileMissing": "Реєстраційні дані компанії ще не налаштовані для цього клієнта. Попросіть адміністратора платформи застосувати оновлення профілю реєстрації, а потім спробуйте знову. Введені значення збережено.",
+        "discardUnsavedTitle": "Відхилити незбережені дані компанії?",
+        "discardUnsavedBody": "У вас є незбережені зміни. Відхиліть їх або продовжіть редагування, щоб повторити збереження.",
+        "discardUnsavedConfirm": "Відхилити зміни",
+        "discardUnsavedKeepEditing": "Продовжити редагування"
       },
       "productTruthLayersTitle": "Шари продукту",
       "productTruthLayersNote": "Угода, ліцензія, право, сайт і runtime окремі. Один зелений шар не активує інші.",
@@ -1853,7 +1858,8 @@
         "lifetime": "Безстрокова",
         "monthly": "Щомісячна",
         "yearly": "Щорічна"
-      }
+      },
+      "amountNotApplicable": "Не застосовується (безстрокове право)"
     },
     "licensesOverview": {
       "title": "Ліцензії",

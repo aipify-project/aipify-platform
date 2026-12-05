@@ -137,6 +137,8 @@ async function loadInvoiceSummary(
       dueDate: text(invoice.due_date),
       issuedAt: text(invoice.issued_at),
       paidAt: text(invoice.paid_at),
+      kidNumber: text(invoice.kid_number),
+      providerPaymentId: text(invoice.provider_payment_id),
     };
   });
 

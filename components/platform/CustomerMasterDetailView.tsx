@@ -1041,7 +1041,15 @@ export default function CustomerMasterDetailView({
                     label={labels.status}
                     value={labels.statusLabels[subscription.status] ?? subscription.status}
                   />
-                  <HeaderField label={labels.price} value={`${subscription.price_amount} ${subscription.currency}`} />
+                  <HeaderField
+                    label={labels.price}
+                    value={
+                      String(subscription.billing_cycle ?? "").toLowerCase() === "lifetime"
+                        ? (labels.invoicePlaceholderNote ??
+                          "Not applicable (unlimited entitlement)")
+                        : `${subscription.price_amount} ${subscription.currency}`
+                    }
+                  />
                   <HeaderField label={labels.billingCycle} value={subscription.billing_cycle} />
                   <HeaderField label={labels.nextBillingDate} value={formatDate(subscription.next_billing_date, locale)} />
                 </dl>

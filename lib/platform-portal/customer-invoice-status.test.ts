@@ -97,6 +97,7 @@ test("summary separates currencies, refuses incomplete reads, and keeps zero pai
   assert.equal(summary.readState, "ready");
   assert.equal(summary.overdueCount, 2);
   assert.equal(summary.paidCount, 2);
+  assert.equal(summary.placeholderPaidCount, 0);
   assert.deepEqual(summary.overdueAmounts, [
     { currency: "EUR", amount: 299 },
     { currency: "NOK", amount: 100 },
@@ -105,7 +106,7 @@ test("summary separates currencies, refuses incomplete reads, and keeps zero pai
     { currency: "EUR", amount: 5 },
     { currency: "NOK", amount: 10 },
   ]);
-  assert.equal(summary.paidMeasure, "summed_paid_amount");
+  assert.equal(summary.paidMeasure, "summed_verified_paid_cash");
   assert.equal(summary.latest?.id, "7");
   assert.equal(summary.latest?.presentation, "open");
   assert.equal(summary.nextBillingDate, "2026-12-01");
@@ -144,6 +145,38 @@ test("timezone boundary uses the calendar date in the given zone", () => {
   );
   assert.equal(beforeMidnight.ok && beforeMidnight.presentation, "open");
   assert.equal(afterMidnight.ok && afterMidnight.presentation, "overdue");
+});
+
+test("manual Lifetime placeholder paid invoices are excluded from verified paid cash KPIs", () => {
+  const summary = summarizePlatformInvoices({
+    complete: true,
+    today,
+    invoices: [
+      row({
+        id: "ph",
+        status: "paid",
+        amount: 299,
+        currency: "EUR",
+        kidNumber: "KID-PLACEHOLDER-000001",
+        providerPaymentId: null,
+        issuedAt: "2026-09-01",
+      }),
+      row({
+        id: "cash",
+        status: "paid",
+        amount: 499,
+        currency: "NOK",
+        kidNumber: "KID-REAL-1",
+        providerPaymentId: "in_1UhA4YJYPkrdM68V13P7M7DG",
+        issuedAt: "2026-10-01",
+      }),
+    ],
+  });
+  assert.equal(summary.readState, "ready");
+  assert.equal(summary.paidCount, 1);
+  assert.equal(summary.placeholderPaidCount, 1);
+  assert.deepEqual(summary.paidAmounts, [{ currency: "NOK", amount: 499 }]);
+  assert.equal(summary.paidMeasure, "summed_verified_paid_cash");
 });
 
 test("money format keeps counts as counts and NOK as kr", () => {
