@@ -151,12 +151,6 @@ function str(value: unknown, fallback = ""): string {
   return typeof value === "string" && value.trim() ? value.trim() : fallback;
 }
 
-function strList(value: unknown, fallback: string[]): string[] {
-  if (!Array.isArray(value)) return fallback;
-  const out = value.map((item) => str(item)).filter(Boolean);
-  return out.length > 0 ? out : fallback;
-}
-
 function faqList(value: unknown): Array<{ q: string; a: string }> {
   if (!Array.isArray(value)) return [];
   return value
