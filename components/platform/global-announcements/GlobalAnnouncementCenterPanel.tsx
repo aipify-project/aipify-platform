@@ -26,7 +26,11 @@ type GlobalAnnouncementCenterPanelProps = {
   backHref: string;
 };
 
-type LoadErrorKind = "forbidden" | "not_provisioned" | "error";
+type LoadErrorKind =
+  | "forbidden"
+  | "not_provisioned"
+  | "read_rpc_write_blocked"
+  | "error";
 
 function OverviewCard({ label, value }: { label: string; value: string | number }) {
   return (
@@ -105,7 +109,10 @@ export function GlobalAnnouncementCenterPanel({
           payload?.code === "not_provisioned" ||
             payload?.error === "announcement_center_not_provisioned"
             ? "not_provisioned"
-            : "error",
+            : payload?.code === "read_rpc_write_blocked" ||
+                payload?.error === "announcement_center_read_rpc_write_blocked"
+              ? "read_rpc_write_blocked"
+              : "error",
         );
         return;
       }
@@ -196,13 +203,17 @@ export function GlobalAnnouncementCenterPanel({
         ? labels.accessDeniedTitle
         : loadError === "not_provisioned"
           ? labels.notProvisionedTitle
-          : labels.errorTitle;
+          : loadError === "read_rpc_write_blocked"
+            ? labels.readRpcWriteBlockedTitle
+            : labels.errorTitle;
     const message =
       loadError === "forbidden"
         ? labels.accessDeniedMessage
         : loadError === "not_provisioned"
           ? labels.notProvisionedMessage
-          : labels.errorMessage;
+          : loadError === "read_rpc_write_blocked"
+            ? labels.readRpcWriteBlockedMessage
+            : labels.errorMessage;
     return (
       <div className="mx-auto max-w-3xl space-y-4 p-6" role="alert">
         <Link href={backHref} className="text-sm font-medium text-indigo-600 hover:text-indigo-700">

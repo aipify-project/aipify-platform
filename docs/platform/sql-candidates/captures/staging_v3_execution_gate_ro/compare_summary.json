@@ -1,0 +1,78 @@
+{
+  "candidate_bytes": {
+    "ann_v3": true,
+    "ann_rb": true,
+    "mine_v2": true,
+    "mine_rb": true
+  },
+  "live_counts": {
+    "identity": "get_platform_app_portal_support_request_counts()",
+    "owner": "postgres",
+    "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+    "def_sha256": "e8ec7752048fc3312e8b1f7e31c85b10321708fdcfeda3f91a60e36d86e77492",
+    "channel": "in ('web', 'partner')",
+    "open_filter": "count(*) filter (where r.status in ('open', 'in_review', 'reopened'))",
+    "waiting_filters": [
+      "r.status in ('waiting_for_customer', 'waiting_for_aipify')"
+    ],
+    "critical": "in ('critical', 'urgent')",
+    "uuid_overload_present": false
+  },
+  "mine_v2_vs_live_all": {
+    "channel_match": true,
+    "open_match": false,
+    "critical_match": false,
+    "waiting_match": true,
+    "liveChan": "in ('web', 'partner')",
+    "v2Chan": "in ('web', 'partner')",
+    "liveOpen": "count(*) filter (where r.status in ('open', 'in_review', 'reopened'))",
+    "v2Open": "count(*) filter (\n      where r.status in ('open', 'in_review', 'reopened')\n    )",
+    "liveCrit": "in ('critical', 'urgent')",
+    "v2Crit": "in ('critical', 'urgent', 'high')",
+    "liveWait": [
+      "r.status in ('waiting_for_customer', 'waiting_for_aipify')"
+    ],
+    "v2Wait": [
+      "r.status in ('waiting_for_customer', 'waiting_for_aipify')"
+    ]
+  },
+  "live_list": {
+    "identity": "list_platform_app_portal_support_requests(p_status text, p_channel text, p_category text, p_priority text, p_company_id uuid, p_date_from timestamp with time zone, p_date_to timestamp with time zone, p_search text, p_sort text, p_page integer, p_page_size integer)",
+    "has_p_assigned_support_owner_id": false,
+    "channel": "in ('web', 'partner')",
+    "channel_match_counts": true
+  },
+  "announcement_live": {
+    "center_acl": "{=X/postgres,postgres=X/postgres,authenticated=X/postgres}",
+    "center_owner": "postgres",
+    "center_writes": {
+      "insert": true,
+      "update": true,
+      "seedish": true
+    },
+    "build_row_acl": "<default>",
+    "build_row_has_admin_gate": false,
+    "sibling_action_exists": true
+  },
+  "announcement_v3_delta": {
+    "build_admin_gate": true,
+    "revoke_authenticated": true,
+    "center_insert_removed": true,
+    "center_update_removed": true,
+    "delivery_non_null_count": true
+  },
+  "voc": {
+    "submit_installed": true,
+    "helpers_acl": [
+      {
+        "acl": "{postgres=X/postgres}",
+        "identity": "_voc273_build_feedback_row(p_id uuid, p_include_customer boolean)"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "identity": "_voc273_log_audit(p_feedback_id uuid, p_event_type text, p_summary text, p_context jsonb)"
+      }
+    ],
+    "replay": "FORBIDDEN — already installed"
+  }
+}

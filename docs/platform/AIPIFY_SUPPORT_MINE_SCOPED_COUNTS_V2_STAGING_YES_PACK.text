@@ -1,0 +1,11 @@
+AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_STAGING_YES_PACK
+======================================================================
+HOLD — V2 superseded by V2.1 after Staging RO preflight.
+Do not apply V2. Use:
+  docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_1_STAGING_YES_PACK.text
+  Token: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+  SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+
+Reason: live Staging All counts keep critical≠high and a separate `high` KPI;
+V2 would silently fold high into critical.
+

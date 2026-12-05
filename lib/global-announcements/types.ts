@@ -91,6 +91,9 @@ export type GlobalAnnouncementLabels = {
   accessDeniedMessage: string;
   notProvisionedTitle: string;
   notProvisionedMessage: string;
+  /** STABLE read RPC still attempting INSERT/UPDATE — Core YES required. */
+  readRpcWriteBlockedTitle: string;
+  readRpcWriteBlockedMessage: string;
   retry: string;
   back: string;
   principle: string;

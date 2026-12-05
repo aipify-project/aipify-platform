@@ -1,0 +1,12 @@
+{
+  "center_privs": {
+    "anon": false,
+    "public": false,
+    "authenticated": true
+  },
+  "counts_uuid_privs": {
+    "anon": false,
+    "authenticated": true
+  },
+  "mine_null_path_has_high": true
+}

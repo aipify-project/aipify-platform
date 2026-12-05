@@ -248,6 +248,19 @@ assert.equal(kpiReady.usesLoadedPage, true);
 const kpiNoCounts = computeSupportKpis({ status: "ready", counts: null, items: [] });
 assert.equal(kpiNoCounts.open.state, "unavailable");
 assert.deepEqual(kpiNoCounts.inProgress, { state: "value", value: 0, source: "page" });
+// Mine / page-scoped KPIs must follow the visible list, not global Core counts.
+const mineRows = [
+  ticket("m1", { assigned_support_owner_id: "me", status: "closed" }),
+];
+const kpiMine = computeSupportKpis({
+  status: "ready",
+  counts: { total: 20, open: 9, waiting: 2, resolved_or_closed: 9 },
+  items: mineRows,
+  preferPageScope: true,
+});
+assert.deepEqual(kpiMine.open, { state: "value", value: 0, source: "page" });
+assert.deepEqual(kpiMine.resolved, { state: "value", value: 1, source: "page" });
+assert.equal(kpiMine.usesLoadedPage, true);
 
 assert.deepEqual(nextStatusOptions("open", SUPPORT_STATUS_TRANSITIONS)[0], "open");
 assert.ok(nextStatusOptions("open", SUPPORT_STATUS_TRANSITIONS).includes("in_progress"));
@@ -274,6 +287,31 @@ assert.deepEqual(
   ["event", "reply_draft", "internal_note"],
 );
 assert.equal(timeline[1].deliveryStatus, "blocked_unconfigured");
+// Audit-only rows (event_type, no direction) stay in Activity — never conversation.
+const auditOnly = normalizeSupportTimeline([
+  {
+    id: "a1",
+    event_type: "customer_portal_reply",
+    description: "Customer posted a portal message",
+    created_at: "2026-01-03T00:00:00Z",
+  },
+  {
+    id: "a2",
+    event_type: "public_reply_sent",
+    description: "Public reply persisted to customer inbox (email not sent)",
+    created_at: "2026-01-03T01:00:00Z",
+  },
+  {
+    id: "m1",
+    direction: "inbound",
+    body_text: "Real customer reply",
+    created_at: "2026-01-03T00:00:01Z",
+  },
+]);
+assert.deepEqual(
+  auditOnly.map((e) => e.kind),
+  ["event", "event", "customer_message"],
+);
 assert.equal(resolveTicketDescription({ description: "Full tekst" }, "preview"), "Full tekst");
 assert.equal(resolveTicketDescription(null, "preview"), "preview");
 assert.equal(ticketFromDetailItem("x", null), null);
@@ -287,6 +325,7 @@ const conversationView = buildSupportConversationView(
       text: "Created",
       at: "2026-01-01T00:00:00Z",
       deliveryStatus: null,
+      eventType: "created",
     },
     {
       id: "msg-1",
@@ -294,6 +333,7 @@ const conversationView = buildSupportConversationView(
       text: "Need help with billing",
       at: "2026-01-01T01:00:00Z",
       deliveryStatus: null,
+      eventType: null,
     },
     {
       id: "msg-2",
@@ -301,6 +341,7 @@ const conversationView = buildSupportConversationView(
       text: "We are looking into it",
       at: "2026-01-01T02:00:00Z",
       deliveryStatus: "inbox_persisted",
+      eventType: null,
     },
     {
       id: "note-1",
@@ -308,6 +349,7 @@ const conversationView = buildSupportConversationView(
       text: "Check invoice",
       at: "2026-01-01T01:30:00Z",
       deliveryStatus: null,
+      eventType: null,
     },
   ],
   "Opening request body",
@@ -329,6 +371,7 @@ const seededOpening = buildSupportConversationView(
       text: "Opening request body",
       at: "2026-01-01T00:00:00Z",
       deliveryStatus: null,
+      eventType: null,
     },
   ],
   "Opening request body",

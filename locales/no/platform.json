@@ -6571,7 +6571,9 @@
       "delivered": "Levert",
       "read": "Lest",
       "unknown": "Ukjent"
-    }
+    },
+    "readRpcWriteBlockedTitle": "Kunngjøringssenteret trenger en Core-lesefiks",
+    "readRpcWriteBlockedMessage": "Oversikts-RPC-en er merket som skrivebeskyttet, men prøver likevel å skrive når den er tom. Bruk den godkjente STABLE-korreksjonen med egen YES. Ingen kunngjøringer er endret."
   },
   "revenueOperations": {
     "title": "Revenue Operations",
@@ -8903,7 +8905,7 @@
     "filterAll": "Alle",
     "search": "Søk",
     "searchPlaceholder": "Søk i emne eller kunde",
-    "mineScopeNote": "Viser saker tildelt deg blant de sist aktive sakene.",
+    "mineScopeNote": "KPI-ene for Mine saker matcher det serverfiltrerte Mine-resultatet som er lastet for deg — ikke hele Support-innboksen.",
     "dirtyLeave": "Du har ulagret tekst på denne saken. Forlate uten å lagre?",
     "saved": "Lagret",
     "tabs": {
@@ -8923,7 +8925,7 @@
       "unavailable": "Ikke tilgjengelig",
       "loading": "Laster",
       "sourceNote": "Tallene bygger kun på reelle kundehenvendelser.",
-      "pageNote": "Under behandling og Kritiske telles fra sakene som er lastet på denne siden."
+      "pageNote": "Tallene er basert på sakene som vises i denne listen nå."
     },
     "statusLabels": {
       "new": "Ny",
@@ -8943,7 +8945,8 @@
       "normal": "Normal",
       "high": "Høy",
       "critical": "Kritisk",
-      "urgent": "Haster"
+      "urgent": "Haster",
+      "notSpecified": "Ikke angitt"
     },
     "categoryLabels": {
       "general": "Generelt",
@@ -9024,7 +9027,7 @@
       "statusActive": "Aktiv",
       "statusArchived": "Arkivert",
       "filterStatus": "Status",
-      "filterLanguage": "Språk",
+      "filterLanguage": "Malspråk",
       "filterAll": "Alle",
       "saveDraft": "Lagre utkast",
       "activate": "Aktiver",
@@ -9040,7 +9043,8 @@
       "statusLabel": "Status",
       "persistReady": "Maler lagres for dette arbeidsområdet. Utkast og sletting lagres ikke ennå. Arkivering og gjenoppretting lagres.",
       "confirmAction": "Bekreft",
-      "cancelConfirm": "Avbryt"
+      "cancelConfirm": "Avbryt",
+      "templateLocaleHelp": "Malspråk endrer bare språket i svarmalen. Det endrer ikke språket i Plattform-grensesnittet."
     },
     "signature": {
       "title": "Firmasignatur",
@@ -9177,7 +9181,17 @@
       "composerTabsAria": "Skrivområde",
       "composerReplyTab": "Svar til kunde",
       "composerNoteTab": "Internt notat",
-      "internalOnlyBadge": "Kun supportteamet"
+      "internalOnlyBadge": "Kun supportteamet",
+      "eventTypeLabels": {
+        "created": "Sak opprettet",
+        "status_changed": "Status oppdatert",
+        "assigned": "Tildeling oppdatert",
+        "customer_portal_reply": "Kundemelding fra portal registrert",
+        "public_reply_sent": "Offentlig svar registrert",
+        "external_reply_draft": "Eksternt svarutkast",
+        "inbound_message": "Innkommende melding registrert",
+        "internal_note": "Internt notat registrert"
+      }
     },
     "customerId": "Kunde-ID",
     "attachments": "Vedlegg",
@@ -9236,7 +9250,19 @@
           "description": "Quoted special integration or training."
         }
       }
-    }
+    },
+    "productLabels": {
+      "kompis_web": "Buddy Web",
+      "kompis_bedrift": "Buddy Bedrift",
+      "kompis_bedrift_app": "Buddy Bedrift",
+      "sales_partner": "Sales Partner",
+      "sales_partner_merchant": "Merchant Sales Partner",
+      "general": "Kontostøtte",
+      "account": "Kontostøtte",
+      "billing": "Fakturering",
+      "license": "Lisens"
+    },
+    "mineScopeTruncatedNote": "KPI teller bare de tildelte sakene som er lastet for Mine saker (paginert). Flere tildelte saker kan finnes utenfor denne siden — totalene er ikke hele Mine-datasettet før Core Mine-tellinger finnes."
   },
   "customersHub": {
     "tabsAria": "Faner i Kunder-seksjonen",

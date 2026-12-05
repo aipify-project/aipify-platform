@@ -22,6 +22,8 @@ export function buildGlobalAnnouncementLabels(t: Translator): GlobalAnnouncement
     accessDeniedMessage: t(`${p}.accessDeniedMessage`),
     notProvisionedTitle: t(`${p}.notProvisionedTitle`),
     notProvisionedMessage: t(`${p}.notProvisionedMessage`),
+    readRpcWriteBlockedTitle: t(`${p}.readRpcWriteBlockedTitle`),
+    readRpcWriteBlockedMessage: t(`${p}.readRpcWriteBlockedMessage`),
     retry: t(`${p}.retry`),
     back: t(`${p}.back`),
     principle: t(`${p}.principle`),

@@ -1,0 +1,99 @@
+AIPIFY_SUPPORT_COMMUNICATION_OWNER_QA_V3_SECURITY_FINALIZATION — Agent3 RESULT
+Date: 2026-12-05
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+
+======================================================================
+1) RELEASE / PR #806
+======================================================================
+HEAD: d4e9190b5288687781a0f31c69b93a946e991114
+Reconciled: merged origin/main (#803/#804) cleanly — mergeable base refreshed
+At last check: OPEN · MERGEABLE · UNSTABLE · both Vercel Production contexts PENDING
+No merge while pending. Owner merge link: PR #806 when both checks SUCCESS.
+PR description updated to drop obsolete V1 YES advertisement.
+No SQL on merge.
+
+CODE_READY: YES (security V3 pack + Mine counts wiring + main integrated)
+LIVE: NOT_RUN
+
+======================================================================
+2) Announcement SQL V3 (NOT APPLIED) — security
+======================================================================
+V1/V2 HOLD (not approved).
+
+V3 candidate:
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+  SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+rollback:
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3_rollback.sql
+  SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+  (restores STABLE+INSERT defect; does NOT regrant helper to authenticated)
+preflight RO:
+  path=docs/platform/sql-candidates/production_get_global_announcement_center_preapply_capture_v3.sql
+  SHA256=6af33a14f2d2984532a3db681b788854fc08896a469eb1e51e6d947b2dbf5f4d
+YES PACK:
+  docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3_STAGING_YES_PACK.text
+Fixture pack (SQL TBD):
+  docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_V3_SYNTHETIC_FIXTURE_STAGING_YES_PACK.text
+
+Security matrix (local contract PASS; Staging E2E NOT_RUN):
+  helper grant to authenticated: FORBIDDEN in V3 (revoked; no grant)
+  helper platform-admin gate: REQUIRED in body
+  main RPC grant authenticated + internal admin gate: YES
+  anon / ordinary customer direct helper: must DENY after apply (Staging E2E)
+  platform admin GET empty: must succeed without writes (Staging E2E)
+
+Delivery provenance:
+  count(delivery_success_rate)=non-null sample size
+  0 samples → null + unavailable (not verified)
+  AVG 0 with samples → verified 0
+  basis=mean_of_non_null_announcement_analytics_rates (unweighted)
+
+Local test PASS:
+  npx tsx lib/global-announcements/read-only-stable-v3.contract.test.ts
+
+======================================================================
+3) Support Mine counts
+======================================================================
+Ordinary code: counts?assigned_to=me + adapter fallback + UI prefers Core Mine
+totals when counts.total === list pagination total; else truncated honesty.
+SQL candidate (NOT APPLIED):
+  SHA256=44628e136e2e4ac1002019de6dd7bab1bc0533acf796c36d7c93126026cf25df
+  YES: docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_STAGING_YES_PACK.text
+
+======================================================================
+4) CC / VOC index
+======================================================================
+docs/platform/AIPIFY_COMMUNICATION_CENTER_REMAINING_YES_PACK_INDEX_V3_SECURITY.text
+Agent 2: company-seller-results handoff already on main (#803) — recipient contract stays Agent 2.
+
+======================================================================
+5) Completeness
+======================================================================
+CODE_READY                 PASS
+LIVE                       NOT_RUN (Vercel pending)
+FUNCTIONAL_COMPLETE        PARTIAL
+CORE_INTEGRATION_COMPLETE  PARTIAL (V3 sealed, not applied)
+DESIGN_COMPLETE            PASS (no redesign; registry icons preserved)
+LAYOUT_COMPLETE            CODE_PASS · VISUAL_QA NOT_RUN
+I18N_COMPLETE              PASS (prior es+core keys retained)
+VISUAL_QA_COMPLETE         NOT_RUN
+OWNER_REQUIREMENTS_COMPLETE PARTIAL (await V3 YES + merge)
+OVERALL_COMPLETE           NO
+
+======================================================================
+OWNER NEXT
+======================================================================
+1) Merge #806 when Vercel green
+2) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+3) Optional: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V1
+4) Staging E2E role-denial + empty GET proofs before any Production proposal
+
+
+Immutable GitHub links:
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/sql-candidates/platform_support_mine_scoped_counts_v1.sql
+
+STOPP — no SQL applied.

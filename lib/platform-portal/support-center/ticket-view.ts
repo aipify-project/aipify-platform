@@ -46,6 +46,11 @@ export type SupportKpiInput = {
   status: "loading" | "ready" | "unavailable";
   counts: SupportTicketCounts | null;
   items: readonly PlatformSupportTicketsListItem[];
+  /**
+   * When true, prefer page-scoped KPIs from `items` (Mine / filtered views)
+   * instead of global Core counts that would disagree with the visible list.
+   */
+  preferPageScope?: boolean;
 };
 
 const LOADING: SupportKpiState = { state: "loading" };
@@ -89,8 +94,29 @@ export function computeSupportKpis(input: SupportKpiInput): SupportKpiSet {
       ? { state: "value", value, source: "counts" }
       : UNAVAILABLE;
 
+  const pageOpen = input.items.filter((i) =>
+    ["new", "open", "reopened"].includes(i.status.toLowerCase()),
+  ).length;
+  const pageWaiting = input.items.filter((i) =>
+    i.status.toLowerCase().startsWith("waiting"),
+  ).length;
+  const pageResolved = input.items.filter((i) =>
+    ["resolved", "closed", "archived"].includes(i.status.toLowerCase()),
+  ).length;
   const pageCritical = input.items.filter((i) => isCriticalPriority(i.priority)).length;
   const pageInProgress = input.items.filter((i) => i.status === "in_progress").length;
+
+  if (input.preferPageScope) {
+    return {
+      open: { state: "value", value: pageOpen, source: "page" },
+      inProgress: { state: "value", value: pageInProgress, source: "page" },
+      waiting: { state: "value", value: pageWaiting, source: "page" },
+      critical: { state: "value", value: pageCritical, source: "page" },
+      resolved: { state: "value", value: pageResolved, source: "page" },
+      usesLoadedPage: true,
+    };
+  }
+
   const criticalFromCounts = fromCounts(input.counts?.critical ?? null);
   const inProgressFromCounts = fromCounts(input.counts?.in_progress ?? null);
 
@@ -136,6 +162,8 @@ export type SupportTimelineEntry = {
   at: string | null;
   /** Reply delivery state when the entry came from the message thread. */
   deliveryStatus: string | null;
+  /** Core event_type when the row is an audit/activity entry. */
+  eventType: string | null;
 };
 
 function asString(value: unknown): string | null {
@@ -162,33 +190,25 @@ export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
     const meta = metadataRecord(r.metadata);
     const text = asString(r.body_text) ?? asString(r.body) ?? asString(r.description);
     if (!text) return;
-    const direction =
-      asString(r.direction) ??
-      asString(meta?.direction) ??
-      (asString(r.event_type) === "inbound_message" ||
-      asString(r.event_type) === "customer_portal_reply"
-        ? "inbound"
-        : null);
+    // Core contract: message-thread rows carry `direction`.
+    // Audit/activity rows carry `event_type` (+ description) without direction.
+    // Never promote audit text into conversation bubbles via event_type alone.
+    const direction = asString(r.direction) ?? asString(meta?.direction);
     const delivery =
       asString(r.delivery_status) ?? asString(meta?.delivery_status);
     const eventType = asString(r.event_type);
     let kind: SupportTimelineEntryKind = "event";
-    if (direction === "internal_note" || eventType === "internal_note") {
+    if (direction === "internal_note") {
       kind = "internal_note";
-    } else if (direction === "inbound" || eventType === "inbound_message") {
+    } else if (direction === "inbound") {
       kind = "customer_message";
-    } else if (
-      direction === "outbound" ||
-      eventType === "external_reply_draft" ||
-      eventType === "public_reply_sent"
-    ) {
-      // Draft/blocked stay drafts; delivered inbox replies are customer-visible replies.
+    } else if (direction === "outbound") {
       kind =
-        eventType === "external_reply_draft" ||
-        delivery === "blocked_unconfigured" ||
-        delivery === "draft"
+        delivery === "blocked_unconfigured" || delivery === "draft"
           ? "reply_draft"
           : "reply";
+    } else if (!direction && eventType) {
+      kind = "event";
     }
     entries.push({
       id: asString(r.id) ?? `row-${index}`,
@@ -196,6 +216,7 @@ export function normalizeSupportTimeline(raw: unknown): SupportTimelineEntry[] {
       text,
       at: asString(r.created_at) ?? asString(r.at),
       deliveryStatus: delivery,
+      eventType,
     });
   });
   return entries;
@@ -303,6 +324,7 @@ export function buildSupportConversationView(
           text: desc,
           at: null,
           deliveryStatus: null,
+          eventType: null,
         }
       : desc && hasMatchingCustomer
         ? conversationRaw.find(

@@ -36,7 +36,35 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
     "reopened",
     "archived",
   ] as const;
-  const priorityKeys = ["low", "normal", "high", "critical", "urgent"] as const;
+  const priorityKeys = [
+    "low",
+    "normal",
+    "high",
+    "critical",
+    "urgent",
+    "notSpecified",
+  ] as const;
+  const productKeys = [
+    "kompis_web",
+    "kompis_bedrift",
+    "kompis_bedrift_app",
+    "sales_partner",
+    "sales_partner_merchant",
+    "general",
+    "account",
+    "billing",
+    "license",
+  ] as const;
+  const eventTypeKeys = [
+    "created",
+    "status_changed",
+    "assigned",
+    "customer_portal_reply",
+    "public_reply_sent",
+    "external_reply_draft",
+    "inbound_message",
+    "internal_note",
+  ] as const;
   const categoryKeys = [
     "general",
     "onboarding",
@@ -140,6 +168,7 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
     search: s("search"),
     searchPlaceholder: s("searchPlaceholder"),
     mineScopeNote: s("mineScopeNote"),
+    mineScopeTruncatedNote: s("mineScopeTruncatedNote"),
     dirtyLeave: s("dirtyLeave"),
     saved: s("saved"),
     tabAll: s("tabs.all"),
@@ -201,6 +230,7 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
         "statusArchived",
         "filterStatus",
         "filterLanguage",
+        "templateLocaleHelp",
         "filterAll",
         "saveDraft",
         "activate",
@@ -336,9 +366,11 @@ function buildSupportCenterLabels(t: (key: string) => string): SupportCenterLabe
         "assignmentUpdated",
       ] as const),
       entryKinds: pick(t, "detail.entryKinds", entryKindKeys),
+      eventTypeLabels: pick(t, "detail.eventTypeLabels", eventTypeKeys),
       deliveryLabels: pick(t, "detail.deliveryLabels", deliveryKeys),
       writeErrors: pick(t, "detail.writeErrors", writeErrorKeys),
     },
+    productLabels: pick(t, "productLabels", productKeys),
     v2: {
       ...pick(t, "v2", [
         "opsTitle",

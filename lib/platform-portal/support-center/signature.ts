@@ -9,6 +9,10 @@ import { COMPANY_CONFIG } from "@/lib/company/company.config";
 export const SUPPORT_SIGNATURE_LOGO_URL =
   "https://aipify.ai/website-kompis/design-v1/brand/aipify-logo-light.png" as const;
 
+/** Dark-surface logo — no white plate; used for dark preview only. */
+export const SUPPORT_SIGNATURE_LOGO_DARK_URL =
+  "https://aipify.ai/website-kompis/design-v1/brand/aipify-logo-dark.png" as const;
+
 export const SUPPORT_SIGNATURE_LOGO_ALT = "Aipify" as const;
 
 export type SupportSignatureDraft = {
@@ -100,8 +104,12 @@ export function renderSupportSignatureText(draft: SupportSignatureDraft): string
 /**
  * Safe HTML signature — table layout, escaped text, no scripts/tracking.
  * Logo uses absolute HTTPS URL; alt text always present.
+ * `theme: dark` swaps to the dark brand asset (no white plate) for previews.
  */
-export function renderSupportSignatureHtml(draft: SupportSignatureDraft): string {
+export function renderSupportSignatureHtml(
+  draft: SupportSignatureDraft,
+  options: { theme?: "light" | "dark" } = {},
+): string {
   const rows: string[] = [];
   const agentBits = [draft.agentName.trim(), draft.agentTitle.trim()]
     .filter(Boolean)
@@ -145,10 +153,13 @@ export function renderSupportSignatureHtml(draft: SupportSignatureDraft): string
     );
   }
 
-  const logoUrl = sanitizeHttpUrl(draft.logoUrl) ?? SUPPORT_SIGNATURE_LOGO_URL;
+  const logoUrl =
+    options.theme === "dark"
+      ? SUPPORT_SIGNATURE_LOGO_DARK_URL
+      : sanitizeHttpUrl(draft.logoUrl) ?? SUPPORT_SIGNATURE_LOGO_URL;
   const logoBlock =
     draft.includeLogo
-      ? `<tr><td style="padding-bottom:12px;"><img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(SUPPORT_SIGNATURE_LOGO_ALT)}" width="140" height="42" style="display:block;border:0;outline:none;text-decoration:none;max-width:140px;height:auto;" /></td></tr>`
+      ? `<tr><td style="padding-bottom:12px;background:transparent;"><img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(SUPPORT_SIGNATURE_LOGO_ALT)}" width="140" height="42" style="display:block;border:0;outline:none;text-decoration:none;max-width:140px;height:auto;background:transparent;" /></td></tr>`
       : "";
 
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">

@@ -6294,7 +6294,9 @@
       "delivered": "Leveret",
       "read": "Læst",
       "unknown": "Ukendt"
-    }
+    },
+    "readRpcWriteBlockedTitle": "Meddelelsescentret kræver en Core-læsefix",
+    "readRpcWriteBlockedMessage": "Oversigts-RPC’en er markeret som skrivebeskyttet, men forsøger alligevel at skrive, når den er tom. Brug den godkendte STABLE-rettelse med separat YES. Ingen meddelelser er ændret."
   },
   "revenueOperations": {
     "title": "Revenue Operations",
@@ -8648,7 +8650,7 @@
     "filterAll": "Alle",
     "search": "Søg",
     "searchPlaceholder": "Søg i emne eller kunde",
-    "mineScopeNote": "Viser sager tildelt dig blandt de senest aktive sager.",
+    "mineScopeNote": "KPI’erne for Mine sager matcher det serverfiltrerede Mine-resultat, der er indlæst for dig — ikke hele Support-indbakken.",
     "dirtyLeave": "Du har ugemt tekst på denne sag. Forlad uden at gemme?",
     "saved": "Gemt",
     "tabs": {
@@ -8668,7 +8670,7 @@
       "unavailable": "Ikke tilgængelig",
       "loading": "Indlæser",
       "sourceNote": "Tallene bygger kun på reelle kundehenvendelser.",
-      "pageNote": "I gang og Kritiske tælles fra de sager, der er indlæst på denne side."
+      "pageNote": "Tallene er baseret på de sager, der vises i denne liste nu."
     },
     "statusLabels": {
       "new": "Ny",
@@ -8688,7 +8690,8 @@
       "normal": "Normal",
       "high": "Høj",
       "critical": "Kritisk",
-      "urgent": "Hastende"
+      "urgent": "Hastende",
+      "notSpecified": "Ikke angivet"
     },
     "categoryLabels": {
       "general": "Generelt",
@@ -8769,7 +8772,7 @@
       "statusActive": "Aktiv",
       "statusArchived": "Arkiveret",
       "filterStatus": "Status",
-      "filterLanguage": "Sprog",
+      "filterLanguage": "Skabelonsprog",
       "filterAll": "Alle",
       "saveDraft": "Gem udkast",
       "activate": "Aktivér",
@@ -8785,7 +8788,8 @@
       "statusLabel": "Status",
       "persistReady": "Skabeloner gemmes for dette arbejdsområde. Udkast og sletning gemmes ikke endnu. Arkivering og gendannelse gemmes.",
       "confirmAction": "Bekræft",
-      "cancelConfirm": "Annuller"
+      "cancelConfirm": "Annuller",
+      "templateLocaleHelp": "Skabelonsprog ændrer kun sproget i svarmalen. Det ændrer ikke sproget i Platform-grænsefladen."
     },
     "signature": {
       "title": "Firmasignatur",
@@ -8922,7 +8926,17 @@
       "composerTabsAria": "Svarværktøj",
       "composerReplyTab": "Svar til kunde",
       "composerNoteTab": "Internt notat",
-      "internalOnlyBadge": "Kun supportteamet"
+      "internalOnlyBadge": "Kun supportteamet",
+      "eventTypeLabels": {
+        "created": "Sag oprettet",
+        "status_changed": "Status opdateret",
+        "assigned": "Tildeling opdateret",
+        "customer_portal_reply": "Kundebesked fra portal registreret",
+        "public_reply_sent": "Offentligt svar registreret",
+        "external_reply_draft": "Eksternt svarsudkast",
+        "inbound_message": "Indgående besked registreret",
+        "internal_note": "Internt notat registreret"
+      }
     },
     "customerId": "Kunde-ID",
     "attachments": "Bilag",
@@ -8981,7 +8995,19 @@
           "description": "Quoted special integration or training."
         }
       }
-    }
+    },
+    "productLabels": {
+      "kompis_web": "Buddy Web",
+      "kompis_bedrift": "Buddy Virksomhed",
+      "kompis_bedrift_app": "Buddy Virksomhed",
+      "sales_partner": "Sales Partner",
+      "sales_partner_merchant": "Merchant Sales Partner",
+      "general": "Kontosupport",
+      "account": "Kontosupport",
+      "billing": "Fakturering",
+      "license": "Licens"
+    },
+    "mineScopeTruncatedNote": "KPI tæller kun de tildelte sager, der er indlæst for Mine sager (pagineret). Flere tildelte sager kan findes uden for denne side — totalerne er ikke hele Mine-datasættet, før Core Mine-tællinger findes."
   },
   "customersHub": {
     "tabsAria": "Faner i Kunder-sektionen",

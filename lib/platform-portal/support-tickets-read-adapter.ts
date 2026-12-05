@@ -626,22 +626,53 @@ export async function getPlatformSupportTicketTimelinePage(
 
 export async function getPlatformSupportTicketCounts(
   supabase: RpcClient,
+  params: { assignedSupportOwnerId?: string | null } = {},
 ): Promise<PlatformSupportTicketsCountsOk | PlatformSupportTicketsReadDenied> {
   if (!canInvokePlatformSupportTicketsReadRpc()) {
     return denyInactivePlatformSupportTicketsRead();
   }
 
-  const { data, error } = await supabase.rpc(
-    "get_platform_app_portal_support_request_counts",
-  );
+  const assignedOwner =
+    params.assignedSupportOwnerId &&
+    /^[0-9a-f-]{36}$/i.test(params.assignedSupportOwnerId)
+      ? params.assignedSupportOwnerId
+      : null;
+
+  // Prefer Mine-scoped Core counts when available; fall back to global zero-arg.
+  let data: unknown = null;
+  let error: { message?: string } | null = null;
+  if (assignedOwner) {
+    const scoped = await supabase.rpc("get_platform_app_portal_support_request_counts", {
+      p_assigned_support_owner_id: assignedOwner,
+    });
+    data = scoped.data;
+    error = scoped.error;
+    if (
+      error &&
+      /p_assigned_support_owner_id|could not find the function|pgrst202|42883|function.*does not exist/i.test(
+        error.message ?? "",
+      )
+    ) {
+      const fallback = await supabase.rpc("get_platform_app_portal_support_request_counts");
+      data = fallback.data;
+      error = fallback.error;
+    }
+  } else {
+    const global = await supabase.rpc("get_platform_app_portal_support_request_counts");
+    data = global.data;
+    error = global.error;
+  }
 
   if (error) {
     const message = error.message ?? "";
-    if (isAccessDeniedMessage(message)) {
-      return deny("forbidden", "Forbidden");
-    }
     if (isMissingRpcMessage(message)) {
       return deny("rpc_unavailable", "Support ticket read RPC is unavailable.");
+    }
+    if (/support request counts unavailable/i.test(message)) {
+      return deny("rpc_unavailable", "Support ticket counts are unavailable.");
+    }
+    if (isAccessDeniedMessage(message)) {
+      return deny("forbidden", "Forbidden");
     }
     return deny("unknown", "Unable to load support ticket counts.");
   }

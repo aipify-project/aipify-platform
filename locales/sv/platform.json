@@ -4711,7 +4711,9 @@
       "delivered": "Levererad",
       "read": "Läst",
       "unknown": "Okänd"
-    }
+    },
+    "readRpcWriteBlockedTitle": "Meddelandecentret behöver en Core-läsfix",
+    "readRpcWriteBlockedMessage": "Översikts-RPC:n är markerad som skrivskyddad men försöker ändå skriva när den är tom. Använd den godkända STABLE-korrigeringen med separat YES. Inga meddelanden har ändrats."
   },
   "voiceOfCustomer": {
     "title": "Kundfeedbackcenter",
@@ -9170,7 +9172,7 @@
     "filterAll": "Alla",
     "search": "Sök",
     "searchPlaceholder": "Sök i ämne eller kund",
-    "mineScopeNote": "Visar ärenden tilldelade dig bland de senast aktiva ärendena.",
+    "mineScopeNote": "KPI:erna för Mina ärenden matchar det serverfiltrerade Mine-resultatet som är inläst för dig — inte hela Support-inkorgen.",
     "dirtyLeave": "Du har osparad text i det här ärendet. Lämna utan att spara?",
     "saved": "Sparat",
     "tabs": {
@@ -9190,7 +9192,7 @@
       "unavailable": "Ej tillgänglig",
       "loading": "Läser in",
       "sourceNote": "Siffrorna bygger enbart på verkliga kundärenden.",
-      "pageNote": "Pågående och Kritiska räknas från de ärenden som är inlästa på den här sidan."
+      "pageNote": "Siffrorna baseras på ärendena som visas i den här listan just nu."
     },
     "statusLabels": {
       "new": "Ny",
@@ -9210,7 +9212,8 @@
       "normal": "Normal",
       "high": "Hög",
       "critical": "Kritisk",
-      "urgent": "Brådskande"
+      "urgent": "Brådskande",
+      "notSpecified": "Inte angivet"
     },
     "categoryLabels": {
       "general": "Allmänt",
@@ -9291,7 +9294,7 @@
       "statusActive": "Aktiv",
       "statusArchived": "Arkiverad",
       "filterStatus": "Status",
-      "filterLanguage": "Språk",
+      "filterLanguage": "Mallspråk",
       "filterAll": "Alla",
       "saveDraft": "Spara utkast",
       "activate": "Aktivera",
@@ -9307,7 +9310,8 @@
       "statusLabel": "Status",
       "persistReady": "Mallar sparas för den här arbetsytan. Utkast och borttagning sparas inte ännu. Arkivering och återställning sparas.",
       "confirmAction": "Bekräfta",
-      "cancelConfirm": "Avbryt"
+      "cancelConfirm": "Avbryt",
+      "templateLocaleHelp": "Mallspråk ändrar bara språket i svarsmallen. Det ändrar inte språket i Plattformsgränssnittet."
     },
     "signature": {
       "title": "Företagssignatur",
@@ -9444,7 +9448,17 @@
       "composerTabsAria": "Svarskompositör",
       "composerReplyTab": "Svara till kund",
       "composerNoteTab": "Intern anteckning",
-      "internalOnlyBadge": "Endast supportteamet"
+      "internalOnlyBadge": "Endast supportteamet",
+      "eventTypeLabels": {
+        "created": "Ärende skapat",
+        "status_changed": "Status uppdaterad",
+        "assigned": "Tilldelning uppdaterad",
+        "customer_portal_reply": "Kundmeddelande från portal registrerat",
+        "public_reply_sent": "Offentligt svar registrerat",
+        "external_reply_draft": "Externt svarsutkast",
+        "inbound_message": "Inkommande meddelande registrerat",
+        "internal_note": "Intern anteckning registrerad"
+      }
     },
     "customerId": "Kund-ID",
     "attachments": "Bilagor",
@@ -9503,7 +9517,19 @@
           "description": "Quoted special integration or training."
         }
       }
-    }
+    },
+    "productLabels": {
+      "kompis_web": "Buddy Web",
+      "kompis_bedrift": "Buddy Företag",
+      "kompis_bedrift_app": "Buddy Företag",
+      "sales_partner": "Sales Partner",
+      "sales_partner_merchant": "Merchant Sales Partner",
+      "general": "Kontosupport",
+      "account": "Kontosupport",
+      "billing": "Fakturering",
+      "license": "Licens"
+    },
+    "mineScopeTruncatedNote": "KPI räknar bara de tilldelade ärenden som är inlästa för Mina ärenden (paginerat). Fler tilldelade ärenden kan finnas utanför den här sidan — totalerna är inte hela Mine-datasetet förrän Core Mine-räkningar finns."
   },
   "customersHub": {
     "tabsAria": "Flikar i Kundsektionen",

@@ -59,7 +59,14 @@ export default function SupportSignatureTab({ labels, stored, onStored }: Props)
 
   const form = edits ?? stored.signature;
   const dirty = edits !== null && !sameSignature(edits, stored.signature);
-  const html = useMemo(() => renderSupportSignatureHtml(form), [form]);
+  const htmlLight = useMemo(
+    () => renderSupportSignatureHtml(form, { theme: "light" }),
+    [form],
+  );
+  const htmlDark = useMemo(
+    () => renderSupportSignatureHtml(form, { theme: "dark" }),
+    [form],
+  );
   const text = useMemo(() => renderSupportSignatureText(form), [form]);
 
   const fieldLabels: Record<(typeof FIELD_KEYS)[number], string> = {
@@ -242,13 +249,13 @@ export default function SupportSignatureTab({ labels, stored, onStored }: Props)
       <div className="space-y-4">
         <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white p-4">
           <h3 className="mb-3 text-sm font-semibold text-slate-800">{sl.previewLight}</h3>
-          <div dangerouslySetInnerHTML={{ __html: html }} />
+          <div dangerouslySetInnerHTML={{ __html: htmlLight }} />
         </div>
         <div className="rounded-xl border border-slate-700 bg-slate-900 p-4">
           <h3 className="mb-3 text-sm font-semibold text-slate-100">{sl.previewDark}</h3>
           <div
-            className="support-signature-dark-preview"
-            dangerouslySetInnerHTML={{ __html: html }}
+            className="support-signature-dark-preview bg-transparent"
+            dangerouslySetInnerHTML={{ __html: htmlDark }}
           />
         </div>
         <div className="rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)] p-4">

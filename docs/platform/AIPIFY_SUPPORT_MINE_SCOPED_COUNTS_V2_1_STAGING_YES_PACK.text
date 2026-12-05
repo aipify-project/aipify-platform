@@ -1,0 +1,27 @@
+AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_1_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+V1 HOLD · V2 HOLD (All regression: folded high into critical; dropped live `high` KPI).
+
+YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1.sql
+SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+
+rollback=
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1_rollback.sql
+  SHA256=a39472c820a450eb3d2100481eaee85568c79fed3a6a6473be4445999b799872
+  note=restores exact Staging live zero-arg capture e8ec7752…
+
+Preflight evidence (RO PASS 2026-12-05):
+  docs/platform/sql-candidates/captures/staging_v3_execution_gate_ro/
+  live counts: zero-arg only · critical=urgent|critical · high separate · web/partner
+  live list: NO p_assigned_support_owner_id (Mine list remains adapter/client-scoped until separate list YES)
+
+Postflight after YES:
+  - All zero-arg counts match preflight snapshot (incl. high)
+  - named UUID Mine totals; PostgREST no PGRST203
+  - anon deny; platform gate; structured internal_error ≠ fake zeros
+  - do not drop unrelated overloads
+
+Production: separate YES later.

@@ -1,0 +1,63 @@
+AIPIFY_SUPPORT_COMMUNICATION_CURRENT_JOB_FINAL_CLOSURE — Agent3 RESULT
+Date: 2026-12-05
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+Repo: aipify-project/aipify-platform · branch agent/communication-center-v1-functional
+
+======================================================================
+RELEASE
+======================================================================
+Prior tip 8a44201dd: Vercel Production FAILED — typecheck
+  PlatformSupportCenterPanel AipifyIcon size={14} not in AipifyIconSize (16|20|24|32)
+Fix: size={16} on KPI tile, tabs, channel status icons
+Merged origin/main (incl. #818/#815/#816) into branch for release base
+Seal HEAD: 7aa4057fc352a037b85e1440c4669587d67f8570
+Merge/LIVE: pending green checks after this fix push
+Owner PR if gates block: https://github.com/aipify-project/aipify-platform/pull/806
+No SQL on merge.
+
+Accepted prior evidence: Support ticket 4C60A877 owner-confirmed; prior green Support tests.
+
+======================================================================
+ORDINARY CODE (current job)
+======================================================================
+Support Owner QA (already delivered; preserved):
+  five KPIs · Mine/list honesty · product binding · Ikke angitt priority
+  3-col workspace · pinned original · sticky composer · Activity≠Conversation
+  template language ≠ UI locale · registry icons · purple wells · icon+text status
+Announcement ordinary: read_rpc_write_blocked honesty until Core YES
+Typecheck release blocker: FIXED this closure
+
+======================================================================
+PROTECTED SQL (NOT APPLIED)
+======================================================================
+Consolidated pack:
+  docs/platform/AIPIFY_SUPPORT_COMMUNICATION_CURRENT_JOB_STAGING_CONSOLIDATED_YES_PACK.text
+1) Announcement V3 SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+2) Mine counts V2.1 SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+3) Seller groups (verify installed first)
+4) VOC: installed — no replay; need auth fixture for submit E2E
+Staging RO access: available via existing CLI token (prior gate PASS) — not re-run identically
+
+======================================================================
+COMPLETION FLAGS
+======================================================================
+CODE_COMPLETE              PASS (typecheck fix + prior Support QA)
+LIVE                       NOT_RUN (await green after fix; then auto-merge)
+OPERATIONAL                PARTIAL (Announcement empty until V3 YES; Mine Core until V2.1 YES)
+E2E                        NOT_RUN (needs Staging admin session + YES applies)
+OWNER_QA                   PARTIAL (Support accepted; Announcement/CC residual on YES)
+OVERALL_COMPLETE           false
+
+======================================================================
+OWNER NEXT
+======================================================================
+1) After Vercel both Production SUCCESS → merge #806 (or confirm auto-merge)
+2) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3 (b223f97b…)
+3) YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1 (dd7afdc4…)
+4) Staging platform-admin session for authenticated E2E / VOC submit proof
+
+Immutable:
+  https://github.com/aipify-project/aipify-platform/blob/7aa4057fc352a037b85e1440c4669587d67f8570/docs/platform/AIPIFY_SUPPORT_COMMUNICATION_CURRENT_JOB_STAGING_CONSOLIDATED_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/pull/806
+
+STOP — no next job. No SQL applied.

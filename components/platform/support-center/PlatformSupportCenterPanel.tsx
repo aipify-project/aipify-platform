@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AipifyIcon, AipifyIconTile } from "@/components/ui/aipify-icon";
+import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
+import { AIPIFY_STATUS_ICONS } from "@/lib/design/icons/status-icons";
+import type { AipifyIconDefinition } from "@/lib/design/icons/types";
 import { listSupportChannelActivations } from "@/lib/platform-portal/support-center/channel-status";
 import { getSupportCenterGateState } from "@/lib/platform-portal/support-center/gates";
 import { listSupportReplyStarterTemplates } from "@/lib/platform-portal/support-center/reply-templates";
@@ -74,6 +78,9 @@ type LoadState =
       items: PlatformSupportTicketsListItem[];
       counts: SupportTicketCounts | null;
       viewerUserId: string | null;
+      /** Core pagination total for the active filter (Mine / search). */
+      listTotal: number | null;
+      mineFilterServerApplied: boolean;
     };
 
 type DetailLoad = {
@@ -123,19 +130,24 @@ function KpiCard({
   label,
   kpi,
   labels,
+  icon,
 }: {
   label: string;
   kpi: SupportKpiState;
   labels: SupportCenterLabels;
+  icon: AipifyIconDefinition;
 }) {
   return (
     <article
       title={kpi.state === "value" && kpi.source === "page" ? labels.kpiPageNote : undefined}
       className="flex min-h-[5.5rem] flex-col justify-between rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4"
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
-        {label}
-      </p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
+          {label}
+        </p>
+        <AipifyIconTile icon={icon} size={16} variant="compact" />
+      </div>
       {kpi.state === "value" ? (
         <p className="mt-2 text-2xl font-semibold text-[color:var(--aipify-text)]">
           {kpi.value}
@@ -311,11 +323,17 @@ export default function PlatformSupportCenterPanel({
       if (debouncedSearch) params.set("search", debouncedSearch);
       // Server-side Mine filter (paginated). Falls back client-side if Core lacks param.
       if (tab === "mine") params.set("assigned_to", "me");
+      const countsParams = new URLSearchParams();
+      if (tab === "mine") countsParams.set("assigned_to", "me");
+      const countsQuery = countsParams.toString();
       const [listRes, countsRes] = await Promise.all([
         fetch(`/api/platform-portal/support-requests?${params.toString()}`, {
           cache: "no-store",
         }),
-        fetch("/api/platform-portal/support-requests/counts", { cache: "no-store" }),
+        fetch(
+          `/api/platform-portal/support-requests/counts${countsQuery ? `?${countsQuery}` : ""}`,
+          { cache: "no-store" },
+        ),
       ]);
       if (requestId !== requestRef.current) return;
 
@@ -341,6 +359,9 @@ export default function PlatformSupportCenterPanel({
       const listJson = (await listRes.json()) as {
         items?: PlatformSupportTicketsListItem[];
         viewerUserId?: string | null;
+        pagination?: { total?: number; page_size?: number };
+        filters?: { mine_filter_server_applied?: boolean };
+        mineFilterApplied?: boolean;
       };
       let counts: SupportTicketCounts | null = null;
       if (countsRes.ok) {
@@ -363,12 +384,21 @@ export default function PlatformSupportCenterPanel({
           : null;
       }
       if (requestId !== requestRef.current) return;
+      const items = Array.isArray(listJson.items) ? listJson.items : [];
+      const listTotal =
+        typeof listJson.pagination?.total === "number"
+          ? listJson.pagination.total
+          : null;
       setLoad({
         kind: "ready",
-        items: Array.isArray(listJson.items) ? listJson.items : [],
+        items,
         counts,
         viewerUserId:
           typeof listJson.viewerUserId === "string" ? listJson.viewerUserId : null,
+        listTotal,
+        mineFilterServerApplied: Boolean(
+          listJson.filters?.mine_filter_server_applied ?? listJson.mineFilterApplied,
+        ),
       });
     } catch {
       if (requestId !== requestRef.current) return;
@@ -503,6 +533,21 @@ export default function PlatformSupportCenterPanel({
     debouncedSearch || statusFilter || priorityFilter || channelFilter,
   );
 
+  const listTotal = load.kind === "ready" ? load.listTotal : null;
+  const mineKpiIncomplete =
+    tab === "mine" &&
+    load.kind === "ready" &&
+    typeof listTotal === "number" &&
+    listTotal > visibleItems.length;
+  // When Mine Core counts exist (assigned_to=me), prefer those totals over page slice.
+  // Until Mine-scoped counts SQL is applied, counts stay global → keep page scope + truncated note.
+  const mineCountsLikelyScoped =
+    tab === "mine" &&
+    load.kind === "ready" &&
+    load.mineFilterServerApplied &&
+    load.counts != null &&
+    typeof listTotal === "number" &&
+    load.counts.total === listTotal;
   const kpis = computeSupportKpis({
     status:
       load.kind === "loading"
@@ -511,7 +556,9 @@ export default function PlatformSupportCenterPanel({
           ? "ready"
           : "unavailable",
     counts: load.kind === "ready" ? load.counts : null,
-    items: readyItems,
+    items: tab === "mine" || hasFilters ? visibleItems : readyItems,
+    preferPageScope:
+      hasFilters || (tab === "mine" && !mineCountsLikelyScoped),
   });
 
   const detailForSelected =
@@ -796,12 +843,28 @@ export default function PlatformSupportCenterPanel({
 
   // ----- render ----------------------------------------------------------------
 
-  const tabs: { id: SupportCenterTabId; label: string }[] = [
-    { id: "all", label: labels.tabAll },
-    { id: "mine", label: labels.tabMine },
-    { id: "templates", label: labels.tabTemplates },
-    { id: "signature", label: labels.tabSignature },
-    { id: "channels", label: labels.tabChannels },
+  const tabs: {
+    id: SupportCenterTabId;
+    label: string;
+    icon: AipifyIconDefinition;
+  }[] = [
+    { id: "all", label: labels.tabAll, icon: AIPIFY_APP_ICONS["comm.inbox"] },
+    { id: "mine", label: labels.tabMine, icon: AIPIFY_APP_ICONS["comm.support"] },
+    {
+      id: "templates",
+      label: labels.tabTemplates,
+      icon: AIPIFY_APP_ICONS["comm.templates"],
+    },
+    {
+      id: "signature",
+      label: labels.tabSignature,
+      icon: AIPIFY_APP_ICONS["comm.signature"],
+    },
+    {
+      id: "channels",
+      label: labels.tabChannels,
+      icon: AIPIFY_APP_ICONS["action.manage"],
+    },
   ];
 
   function renderListArea() {
@@ -875,12 +938,13 @@ export default function PlatformSupportCenterPanel({
             hasInternalCustomerOpsCapability: Boolean(viewerUserId),
             authenticated: Boolean(viewerUserId),
           },
+          productLabels: labels.productLabels,
         })
       : null;
 
     return (
-      <div className="grid gap-4 xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(260px,320px)] lg:grid-cols-[minmax(260px,300px)_minmax(0,1fr)] xl:items-start">
-        <div className="hidden max-h-[calc(100vh-12rem)] overflow-y-auto lg:block">
+      <div className="grid gap-4 xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(260px,320px)] lg:grid-cols-[minmax(260px,300px)_minmax(0,1fr)] xl:items-stretch">
+        <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto overscroll-contain lg:block">
           {visibleItems.length > 0 ? (
             <SupportTicketList
               items={visibleItems}
@@ -896,7 +960,7 @@ export default function PlatformSupportCenterPanel({
             </p>
           )}
         </div>
-        <div className="min-w-0 min-h-0">
+        <div className="flex min-h-0 min-w-0 max-h-[calc(100vh-12rem)] flex-col overflow-hidden">
           {selectedTicket ? (
             <SupportTicketDetail
               labels={labels}
@@ -956,7 +1020,7 @@ export default function PlatformSupportCenterPanel({
           )}
         </div>
         {opsModel ? (
-          <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto xl:block">
+          <div className="hidden max-h-[calc(100vh-12rem)] min-h-0 overflow-y-auto overscroll-contain xl:block">
             <SupportCustomerOpsPanel
               labels={labels}
               model={opsModel}
@@ -1012,12 +1076,13 @@ export default function PlatformSupportCenterPanel({
                   type="button"
                   onClick={() => setTab(item.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)] ${
+                  className={`inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)] ${
                     active
                       ? "bg-[color:var(--aipify-companion-purple)] font-semibold text-white shadow-sm"
                       : "text-[color:var(--aipify-text-secondary)] hover:bg-[color:var(--aipify-surface)] hover:text-[color:var(--aipify-text)]"
                   }`}
                 >
+                  <AipifyIcon icon={item.icon} size={16} />
                   {item.label}
                 </button>
               </li>
@@ -1104,11 +1169,36 @@ export default function PlatformSupportCenterPanel({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <KpiCard label={labels.kpiNew} kpi={kpis.open} labels={labels} />
-            <KpiCard label={labels.kpiInProgress} kpi={kpis.inProgress} labels={labels} />
-            <KpiCard label={labels.kpiWaiting} kpi={kpis.waiting} labels={labels} />
-            <KpiCard label={labels.kpiCritical} kpi={kpis.critical} labels={labels} />
-            <KpiCard label={labels.kpiResolved} kpi={kpis.resolved} labels={labels} />
+            <KpiCard
+              label={labels.kpiNew}
+              kpi={kpis.open}
+              labels={labels}
+              icon={AIPIFY_APP_ICONS["comm.inbox"]}
+            />
+            <KpiCard
+              label={labels.kpiInProgress}
+              kpi={kpis.inProgress}
+              labels={labels}
+              icon={AIPIFY_APP_ICONS["comm.messages"]}
+            />
+            <KpiCard
+              label={labels.kpiWaiting}
+              kpi={kpis.waiting}
+              labels={labels}
+              icon={AIPIFY_STATUS_ICONS["status.pending"]}
+            />
+            <KpiCard
+              label={labels.kpiCritical}
+              kpi={kpis.critical}
+              labels={labels}
+              icon={AIPIFY_STATUS_ICONS["status.attention"]}
+            />
+            <KpiCard
+              label={labels.kpiResolved}
+              kpi={kpis.resolved}
+              labels={labels}
+              icon={AIPIFY_STATUS_ICONS["status.success"]}
+            />
           </div>
           <p className="text-xs text-[color:var(--aipify-text-secondary)]">
             {labels.kpiSourceNote}
@@ -1116,7 +1206,9 @@ export default function PlatformSupportCenterPanel({
           </p>
           {tab === "mine" ? (
             <p className="text-xs text-[color:var(--aipify-text-secondary)]">
-              {labels.mineScopeNote}
+              {mineKpiIncomplete
+                ? labels.mineScopeTruncatedNote
+                : labels.mineScopeNote}
             </p>
           ) : null}
 
@@ -1182,6 +1274,20 @@ export default function PlatformSupportCenterPanel({
                       : ch.status === "prepared_only"
                         ? labels.channels.preparedOnly
                         : labels.channels.notActivated;
+              const statusIcon =
+                ch.status === "active" || ch.status === "incoming_live"
+                  ? AIPIFY_STATUS_ICONS["status.active"]
+                  : ch.status === "prepared_only" || ch.status === "staging_only"
+                    ? AIPIFY_STATUS_ICONS["status.pending"]
+                    : AIPIFY_STATUS_ICONS["status.inactive"];
+              const channelIcon =
+                ch.id === "web"
+                  ? AIPIFY_APP_ICONS["system.cloud"]
+                  : ch.id === "app"
+                    ? AIPIFY_APP_ICONS["comm.inbox"]
+                    : ch.id === "partner" || ch.id === "merchant"
+                      ? AIPIFY_APP_ICONS["comm.support"]
+                      : AIPIFY_APP_ICONS["action.manage"];
               const copy = {
                 web: [
                   labels.channels.web,
@@ -1214,13 +1320,13 @@ export default function PlatformSupportCenterPanel({
               return (
                 <li key={ch.id} className={`rounded-xl border p-4 ${tone}`}>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-semibold">{copy[0]}</h3>
+                    <h3 className="inline-flex items-center gap-2 font-semibold">
+                      <AipifyIcon icon={channelIcon} size={16} />
+                      {copy[0]}
+                    </h3>
                     <span className="inline-flex flex-col items-end gap-0.5 text-xs font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <span
-                          aria-hidden
-                          className="h-1.5 w-1.5 rounded-full bg-current opacity-70"
-                        />
+                        <AipifyIcon icon={statusIcon} size={16} />
                         {statusLabel}
                       </span>
                       {ch.runtimeHealth === "unverified" ? (

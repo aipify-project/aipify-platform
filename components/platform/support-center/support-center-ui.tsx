@@ -25,13 +25,24 @@ export function statusTone(status: string): string {
   return "bg-slate-50 text-slate-700 border-slate-200";
 }
 
+export function normalizePriorityCode(priority: string | null | undefined): string {
+  const p = (priority ?? "").trim().toLowerCase();
+  if (!p || p === "-" || p === "—" || p === "–" || p === "null" || p === "undefined") {
+    return "notSpecified";
+  }
+  return p;
+}
+
 export function priorityTone(priority: string): string {
-  const p = priority.toLowerCase();
+  const p = normalizePriorityCode(priority);
   if (p === "critical" || p === "urgent") {
     return "bg-rose-50 text-rose-800 border-rose-200";
   }
   if (p === "high") {
     return "bg-orange-50 text-orange-900 border-orange-200";
+  }
+  if (p === "notSpecified") {
+    return "bg-slate-50 text-slate-600 border-slate-200";
   }
   return "bg-slate-50 text-slate-700 border-slate-200";
 }
@@ -40,15 +51,25 @@ export function StatusChip({
   code,
   map,
   tone,
+  kind = "status",
 }: {
   code: string;
   map: Record<string, string>;
   tone: string;
+  kind?: "status" | "priority";
 }) {
-  const label = map[code] ?? map[code.toLowerCase()] ?? "—";
-  const key = code.toLowerCase();
+  const resolvedCode =
+    kind === "priority" ? normalizePriorityCode(code) : code.trim() || code;
+  const label =
+    kind === "priority"
+      ? priorityLabelFor(map, code)
+      : (map[resolvedCode] ?? map[resolvedCode.toLowerCase()] ?? "—");
+  const key = resolvedCode.toLowerCase();
   const Icon =
-    key === "closed" || key === "archived" || key === "critical" || key === "urgent"
+    key === "closed" ||
+    key === "archived" ||
+    key === "critical" ||
+    key === "urgent"
       ? AlertCircle
       : key.startsWith("waiting")
         ? Clock
@@ -82,7 +103,21 @@ export function FlashMessage({ flash }: { flash: SupportFlash | null }) {
 }
 
 export function labelFor(map: Record<string, string>, code: string): string {
-  return map[code] ?? map[code.toLowerCase()] ?? "—";
+  const normalized = code.trim();
+  return (
+    map[normalized] ??
+    map[normalized.toLowerCase()] ??
+    map.notSpecified ??
+    "—"
+  );
+}
+
+export function priorityLabelFor(
+  map: Record<string, string>,
+  priority: string | null | undefined,
+): string {
+  const code = normalizePriorityCode(priority);
+  return map[code] ?? map[code.toLowerCase()] ?? map.notSpecified ?? "—";
 }
 
 export function assigneeLabelFor(

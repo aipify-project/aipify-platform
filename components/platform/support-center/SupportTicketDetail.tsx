@@ -186,7 +186,7 @@ export default function SupportTicketDetail(props: Props) {
     }`;
 
   return (
-    <article className="flex min-h-[70vh] flex-col overflow-hidden rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)]">
+    <article className="flex h-full min-h-[70vh] max-h-full flex-col overflow-hidden rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)]">
       <header className="sticky top-0 z-10 space-y-3 border-b border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] px-4 py-3 sm:px-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -237,6 +237,7 @@ export default function SupportTicketDetail(props: Props) {
               code={ticket.priority}
               map={labels.priorityLabels}
               tone={priorityTone(ticket.priority)}
+              kind="priority"
             />
           </Meta>
           <Meta label={labels.channel}>
@@ -522,22 +523,28 @@ export default function SupportTicketDetail(props: Props) {
                 </p>
               ) : (
                 <ol className="space-y-2">
-                  {view.activity.map((entry) => (
-                    <li
-                      key={entry.id}
-                      className="rounded-lg border border-[color:var(--aipify-border)] bg-white px-3 py-2.5"
-                    >
-                      <p className="flex flex-wrap items-center gap-x-2 text-xs text-[color:var(--aipify-text-secondary)]">
-                        <span className="font-semibold text-[color:var(--aipify-text)]">
-                          {labels.detail.entryKinds[entry.kind]}
-                        </span>
-                        <span>{formatDate(entry.at)}</span>
-                      </p>
-                      <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[color:var(--aipify-text)]">
-                        {entry.text}
-                      </p>
-                    </li>
-                  ))}
+                  {view.activity.map((entry) => {
+                    const eventLabel =
+                      entry.eventType && labels.detail.eventTypeLabels?.[entry.eventType]
+                        ? labels.detail.eventTypeLabels[entry.eventType]
+                        : labels.detail.entryKinds[entry.kind];
+                    return (
+                      <li
+                        key={entry.id}
+                        className="rounded-lg border border-[color:var(--aipify-border)] bg-white px-3 py-2.5"
+                      >
+                        <p className="flex flex-wrap items-center gap-x-2 text-xs text-[color:var(--aipify-text-secondary)]">
+                          <span className="font-semibold text-[color:var(--aipify-text)]">
+                            {eventLabel}
+                          </span>
+                          <span>{formatDate(entry.at)}</span>
+                        </p>
+                        <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[color:var(--aipify-text)]">
+                          {entry.text}
+                        </p>
+                      </li>
+                    );
+                  })}
                 </ol>
               )}
             </div>

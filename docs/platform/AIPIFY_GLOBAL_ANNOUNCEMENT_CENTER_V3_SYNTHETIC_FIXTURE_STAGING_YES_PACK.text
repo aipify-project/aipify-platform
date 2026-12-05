@@ -1,0 +1,21 @@
+AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_V3_SYNTHETIC_FIXTURE_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — separate from V3 function YES.
+Do NOT apply fixtures under the function YES token.
+env=staging:auedugihkduoaikfusqe · Production forbidden
+
+Purpose (after V3 function PASS):
+  Controlled synthetic rows for empty / populated / expired / >50 /
+  NULL-vs-zero-vs-mixed analytics / role denial / GET no-write proofs.
+  Cleanup required. No email/push. No real customer content.
+
+Token (when fixture SQL is sealed in a follow-up commit):
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_V3_SYNTHETIC_FIXTURES
+
+Prerequisites:
+  1) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3 PASS
+  2) Fixture SQL candidate + SHA256 + rollback committed/pushed
+  3) Owner names exact fixture file SHA256 in send format
+
+Until fixture SQL exists: BLOCKED — this pack is the approval index placeholder only.
+No fixture SQL is applied under this instruction.

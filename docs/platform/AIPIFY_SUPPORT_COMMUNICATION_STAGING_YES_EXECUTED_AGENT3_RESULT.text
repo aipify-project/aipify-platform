@@ -1,0 +1,74 @@
+AIPIFY_SUPPORT_COMMUNICATION — STAGING YES EXECUTED + FINAL CLOSURE RESULT
+Date: 2026-12-05
+Agent: 3
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+Approved pack commit: d34ccfdec1d3c1fada30bf24ed8126a9e7819d62
+Target: staging:auedugihkduoaikfusqe
+
+======================================================================
+STAGING APPLY (ordered)
+======================================================================
+1) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+   Result: APPLIED PASS
+2) YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+   SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+   Result: APPLIED PASS
+3) YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1
+   SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+   Result: APPLIED PASS (was not installed)
+VOC SQL: NOT REPLAYED
+
+Postflight PASS:
+  Announcement GET: no INSERT/UPDATE · delivery non-null count present
+  _gacc272_build_row: admin gate · anon/auth/public EXECUTE=false
+  get_global_announcement_center: anon/public EXECUTE=false · authenticated=true
+  Counts overloads: () + (uuid) both authenticated
+  Mine body retains separate high KPI
+  tcm_seller_groups present
+  announcements=0 · audit=2 (no inflation from empty GET in this check)
+Capture: docs/platform/sql-candidates/captures/staging_consolidated_apply_20261205/
+Apply script: scripts/staging/support-communication-consolidated-staging-apply.mjs
+
+Production SQL: NO (this cycle)
+Email: NO · Push: NO · Public publication: NO
+
+======================================================================
+RELEASE #806
+======================================================================
+HEAD: d34ccfdec1d3c1fada30bf24ed8126a9e7819d62
+At execute time: MERGEABLE · Vercel both Production contexts PENDING redeploy after typecheck fix
+Auto-merge: enabled when possible / owner merge if Forbidden
+LIVE: pending green checks + merge + alias ancestry
+
+======================================================================
+PRODUCTION YES PACK (prepared only)
+======================================================================
+docs/platform/AIPIFY_SUPPORT_COMMUNICATION_PRODUCTION_YES_PACK.text
+Tokens:
+  YES_APPLY_PRODUCTION_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+  YES_APPLY_PRODUCTION_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+  YES_APPLY_PRODUCTION_TCM_SELLER_GROUPS_CORE_V1
+
+======================================================================
+COMPLETION
+======================================================================
+CODE_COMPLETE     PASS
+STAGING_CORE      PASS (3 applies)
+LIVE              NOT_RUN (await Vercel green + merge)
+OPERATIONAL       PARTIAL until LIVE + authenticated UI E2E
+E2E               PARTIAL (SQL postflight PASS; role-session E2E needs admin fixture)
+OWNER_QA          PARTIAL
+OVERALL_COMPLETE  false until LIVE proven
+
+OWNER NEXT
+1) Confirm #806 LIVE when both Production Vercel SUCCESS
+2) Optional authenticated Staging UI E2E (empty Announcement, Mine counts)
+3) Separate Production YES tokens from Production YES PACK (not this cycle)
+
+Immutable GitHub links (commit a2880bf1f3e9ec3b308ac58f5f32f2d8682bab4e):
+  https://github.com/aipify-project/aipify-platform/blob/a2880bf1f3e9ec3b308ac58f5f32f2d8682bab4e/docs/platform/AIPIFY_SUPPORT_COMMUNICATION_PRODUCTION_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/a2880bf1f3e9ec3b308ac58f5f32f2d8682bab4e/docs/platform/sql-candidates/captures/staging_consolidated_apply_20261205/apply_summary.json
+  https://github.com/aipify-project/aipify-platform/pull/806
+
+STOP — no next main assignment. No Production SQL.

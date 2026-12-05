@@ -29,12 +29,28 @@ export async function GET(request: NextRequest) {
         /function .*get_global_announcement_center|does not exist|schema cache/i.test(
           error.message,
         );
+      // STABLE read RPC that still INSERT/UPDATEs → Postgres rejects non-volatile writes.
+      const readWriteBlocked =
+        /cannot execute (INSERT|UPDATE|DELETE).*non-volatile|is not allowed in a non-volatile function|STABLE functions? cannot/i.test(
+          error.message,
+        );
       return NextResponse.json(
         {
-          error: missing ? "announcement_center_not_provisioned" : error.message,
-          code: missing ? "not_provisioned" : "rpc_error",
+          error: missing
+            ? "announcement_center_not_provisioned"
+            : readWriteBlocked
+              ? "announcement_center_read_rpc_write_blocked"
+              : error.message,
+          code: missing
+            ? "not_provisioned"
+            : readWriteBlocked
+              ? "read_rpc_write_blocked"
+              : "rpc_error",
         },
-        { status: missing ? 503 : 400, headers: NO_STORE },
+        {
+          status: missing || readWriteBlocked ? 503 : 400,
+          headers: NO_STORE,
+        },
       );
     }
 

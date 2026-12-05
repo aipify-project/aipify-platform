@@ -1,0 +1,72 @@
+AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_STAGING_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Owner QA 05.12.2026: Announcement Center shows
+  “Announcement Center is temporarily unavailable”.
+
+ROOT CAUSE (verified RO both envs):
+  public.get_global_announcement_center is LANGUAGE plpgsql STABLE
+  but seeds INSERT + expire UPDATE on empty/read.
+  Postgres rejects non-volatile writes → API 400/503 → UI unavailable.
+  Staging + Production currently have 0 announcement rows.
+
+FIX (candidate only — do NOT apply until named YES below):
+  Keep STABLE + SECURITY DEFINER + platform admin gate.
+  Remove seed INSERT and expire UPDATE from the read path.
+  Empty table → honest empty center (is_empty=true).
+
+Does NOT reapply Phase 272 full stack.
+Does NOT send email/push.
+Does NOT invent announcements.
+
+Ordinary-code companion (shipped in same Agent3 V3 closure branch):
+  API maps non-volatile INSERT/UPDATE failure → code=read_rpc_write_blocked
+  UI shows honest Core-fix copy (not generic temporarily unavailable)
+  until this YES is applied.
+
+STOP before Staging SQL until owner sends the named token below.
+
+======================================================================
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V1
+======================================================================
+env=staging:auedugihkduoaikfusqe
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v1.sql
+SHA256=fbb6f2d08a0add8a5b7a9ab8247baf5e908c7215a3787967e6316f4df8bdf727
+
+preapply_capture=
+  docs/platform/sql-candidates/production_get_global_announcement_center_preapply_capture_v1.sql
+  SHA256=63026742b09b7e1b90fce0f8d67da3ffa8627f486706bd9b12d22759363100f9
+  (RO capture script — run/record BEFORE apply on Staging; retain body for rollback)
+
+Apply rules:
+  1) Verify sealed SHA256 before apply
+  2) Capture current pg_get_functiondef(get_global_announcement_center) BEFORE apply
+  3) Apply CREATE OR REPLACE in one transaction
+  4) Preserve SECURITY DEFINER, STABLE, _gacc272_require_platform_admin, grants
+  5) Confirm function body has ZERO INSERT/UPDATE/DELETE
+  6) Authenticated overview returns empty center when 0 rows (not error)
+
+Postflight (Staging):
+  GET /api/global-announcements/overview → 200 with is_empty=true (or populated list)
+  UI no longer shows temporarily unavailable / read_rpc_write_blocked
+  No seed rows invented by the read RPC
+  No email/push side effects
+
+Forbidden under this Staging YES:
+  Production apply (separate Production YES required)
+  Phase 272 reinstall / VOC / Presence reinstall
+  email / push mass-send
+  inventing fixture announcements without separate YES
+
+======================================================================
+OWNER SEND FORMAT
+======================================================================
+YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V1
+
+env=staging:auedugihkduoaikfusqe
+
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v1.sql
+SHA256=fbb6f2d08a0add8a5b7a9ab8247baf5e908c7215a3787967e6316f4df8bdf727
+
+After Staging PASS, a separate Production YES PACK will be sealed
+(with Production pre-apply capture of the live function body).

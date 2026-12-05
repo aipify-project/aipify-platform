@@ -1,0 +1,53 @@
+AIPIFY_SUPPORT_COMMUNICATION — PRODUCTION YES PACK
+======================================================================
+PREPARED ONLY — Staging PASS does NOT authorize Production apply.
+Production SQL = NO under the Staging execution that produced this pack.
+Email=NO · Push=NO · Public publication=NO
+
+Staging gate (done 2026-12-05 · auedugihkduoaikfusqe):
+  Announcement V3 APPLIED · Mine counts V2.1 APPLIED · Seller groups V1 APPLIED
+  Postflight PASS (no GET writes; helper least-privilege; counts ()+(uuid); seller table)
+  Capture: docs/platform/sql-candidates/captures/staging_consolidated_apply_20261205/
+
+----------------------------------------------------------------------
+1) YES_APPLY_PRODUCTION_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+----------------------------------------------------------------------
+env=production:qbcqoixhrvhnuwphefvw
+path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+rollback=
+  path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3_rollback.sql
+  SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+preflight required: RO capture of live Production defs/ACL for
+  get_global_announcement_center(jsonb) and _gacc272_build_row(uuid)
+  + announcement/audit counts before/after
+staging_gate=PASS
+
+----------------------------------------------------------------------
+2) YES_APPLY_PRODUCTION_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+----------------------------------------------------------------------
+env=production:qbcqoixhrvhnuwphefvw
+path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1.sql
+SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+rollback=
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1_rollback.sql
+  SHA256=a39472c820a450eb3d2100481eaee85568c79fed3a6a6473be4445999b799872
+preflight required: compare Production live All counts body to V2.1 null-path
+  (critical≠high; separate high). STOP and re-seal if Production All differs.
+staging_gate=PASS
+
+----------------------------------------------------------------------
+3) YES_APPLY_PRODUCTION_TCM_SELLER_GROUPS_CORE_V1
+----------------------------------------------------------------------
+env=production:qbcqoixhrvhnuwphefvw
+path=docs/platform/sql-candidates/staging_tcm_seller_groups_core_v1.sql
+SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+rollback=
+  path=docs/platform/sql-candidates/staging_tcm_seller_groups_core_rollback_v1.sql
+  SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
+preflight required: RO check to_regclass('public.tcm_seller_groups') — skip if installed
+  Confirm Production deps: _tcm_require_program, _tcm_is_tenant_admin, _mta_app_user_id
+staging_gate=PASS (Staging applied this cycle)
+
+ORDER: 1 → 2 → 3. Separate exact owner YES each. No VOC Production replay from this pack.
+No apply from this document alone.
