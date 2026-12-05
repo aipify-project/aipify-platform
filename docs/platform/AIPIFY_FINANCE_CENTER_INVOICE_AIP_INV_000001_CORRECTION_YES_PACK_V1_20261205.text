@@ -30,16 +30,18 @@ IMMUTABLE ARTIFACTS
 | 2 | docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql | 1a589a1f263d676a38d5ed1a9d79436cb6d6a5ef76451eb450e78a1bbacf2746 |
 | 3 | docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_verify_readonly.sql | 43a69db4067b08969db5c4b7c651a82643ce9dfb617d51327ed01d24941afb04 |
 
-Immutable artifact commit: (filled after push — see seal footer)
+Immutable SQL artifact commit: fa84f1847159f2be7788a3df7e111fc93b2b1cee
+Pack links commit: dd134682da0cbcad0ef24caf56dcba98878e4ac5
 Branch: agent1/finance-invoice-correction-yes-pack-20261205
+PR: https://github.com/aipify-project/aipify-platform/pull/872
 PR #851: NOT rebuilt. Audit docs consolidated into this Finance release from
   origin/agent1/finance-mrr-arr-production-result-20261205 @ 1a3a74f5609cfa4e62875fc15c17f84be942de48
 
-Direct links (update seal commit after push):
+Direct links:
   https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql
   https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_verify_readonly.sql
-  https://github.com/aipify-project/aipify-platform/blob/fa84f1847159f2be7788a3df7e111fc93b2b1cee/docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
+  https://github.com/aipify-project/aipify-platform/blob/dd134682da0cbcad0ef24caf56dcba98878e4ac5/docs/platform/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
 
 Downloads mirror (local):
   ~/Downloads/AIPIFY_FINANCE_CENTER_INVOICE_AIP_INV_000001_CORRECTION_YES_PACK_V1_20261205.text
