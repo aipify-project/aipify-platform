@@ -1,8 +1,5 @@
 import "server-only";
 
-import fs from "node:fs";
-import path from "node:path";
-
 export type SeedArticleFrontmatter = {
   title: string;
   slug: string;
@@ -63,6 +60,12 @@ function inferKeywordsFromTitle(title: string, body: string): string[] {
   return [...keywords];
 }
 
+function markdownSlugFromSourcePath(sourcePath: string): string {
+  const normalized = sourcePath.replace(/\\/g, "/");
+  const fileName = normalized.slice(normalized.lastIndexOf("/") + 1);
+  return fileName.endsWith(".md") ? fileName.slice(0, -3) : fileName;
+}
+
 function parsePlainMarkdownArticle(content: string, sourcePath: string): ParsedSeedArticle | null {
   const trimmed = content.trim();
   if (!trimmed || trimmed.startsWith("---")) return null;
@@ -70,7 +73,7 @@ function parsePlainMarkdownArticle(content: string, sourcePath: string): ParsedS
   if (!titleMatch?.[1]) return null;
 
   const title = titleMatch[1].trim();
-  const slug = path.basename(sourcePath, ".md");
+  const slug = markdownSlugFromSourcePath(sourcePath);
   const body = trimmed.replace(/^#\s+.+\n+/, "").trim();
   const category = inferCategoryFromSourcePath(sourcePath);
   const articleType = sourcePath.includes("/faq/") ? "faq" : "guide";
@@ -125,10 +128,19 @@ function parseSeedFileContent(content: string, sourcePath: string): ParsedSeedAr
   return articles;
 }
 
+/**
+ * Runtime filesystem walk only. Keep Node builtins out of the top-level module
+ * graph so Turbopack does not NFT-trace the whole repo into client chunks.
+ */
 export function loadSeedKnowledgeArticles(rootDir?: string): ParsedSeedArticle[] {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const fs = require("node:fs") as typeof import("node:fs");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const path = require("node:path") as typeof import("node:path");
+
   const base =
     rootDir ??
-    path.join(/* turbopackIgnore: true */ process.cwd(), "content/knowledge/aipify");
+    path.join(/* turbopackIgnore: true */ process.cwd(), "content", "knowledge", "aipify");
   if (!fs.existsSync(base)) return [];
 
   const articles: ParsedSeedArticle[] = [];

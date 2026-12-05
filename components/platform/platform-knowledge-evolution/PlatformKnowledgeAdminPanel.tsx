@@ -43,9 +43,11 @@ import {
 import {
   labelKompisKnowledgeVideoPanelRef,
   labelKompisKnowledgeVideoProductRef,
+} from "@/lib/platform-kompis-knowledge-video/display-labels";
+import {
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
-} from "@/lib/platform-kompis-knowledge-video";
+} from "@/lib/platform-kompis-knowledge-video/targeting-register";
 import { assertBulkPublicationAllowed } from "@/lib/platform-knowledge-evolution/csv-import/distribution";
 import type { WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
 
