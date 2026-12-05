@@ -427,8 +427,8 @@
     },
     "integrations": {
       "hub": {
-        "title": "Integrationer",
-        "subtitle": "Anslut externa plattformar till Aipify — självservice med skrivskyddad åtkomst som standard.",
+        "title": "Integrationscenter",
+        "subtitle": "Koppla Aipify till systemen ditt företag redan använder.",
         "loading": "Laddar integrationer…",
         "loadError": "Integreringarna kunde inte läsas in. Försök igen.",
         "categoryFallback": "Övrigt",
@@ -490,7 +490,26 @@
         "duplicateWarningPreferred": "Föredragen anslutning",
         "duplicateWarningCleanup": "Granska varje anslutning och ta bort dubbletter efter att du bekräftat vilken leverantör som ska behållas.",
         "activateIntegration": "Aktivera integrationen",
-        "deactivateIntegration": "Inaktivera integrationen"
+        "deactivateIntegration": "Inaktivera integrationen",
+        "centerTitle": "Integrationscenter",
+        "centerSubtitle": "Koppla Aipify till systemen ditt företag redan använder.",
+        "tabOverview": "Översikt",
+        "tabMine": "Mina integrationer",
+        "tabAll": "Alla integrationer",
+        "tabActivity": "Aktivitetslogg",
+        "tabSecurity": "Säkerhet",
+        "kpiConnected": "Anslutna",
+        "kpiNeedsAttention": "Kräver uppföljning",
+        "kpiAvailable": "Tillgängliga",
+        "viewIntegration": "Visa integration",
+        "testConnection": "Testa anslutning",
+        "activityUnavailable": "Aktivitetshistorik är inte tillgänglig för den här arbetsytan ännu.",
+        "securityBody": "Uppgifter lagras krypterade. Hemligheter visas aldrig igen efter sparning. Handelsuppföljning för Sales Partner hanteras separat i Sales Partner-inställningar.",
+        "notAvailableYet": "Inte tillgängligt ännu",
+        "categoryAll": "Alla",
+        "searchPlaceholder": "Sök efter namn",
+        "overviewNextAction": "Granska anslutningar som behöver uppmärksamhet och öppna Alla integrationer för att lägga till stödda plattformar.",
+        "merchantCommerceNote": "Butiksbetalningsspårning för Sales Partner hanteras under Sales Partner → Inställningar → Spårning."
       },
       "providerNames": {
         "custom_api": "Anpassat API",

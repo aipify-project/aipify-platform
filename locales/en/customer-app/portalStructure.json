@@ -6238,8 +6238,8 @@
     },
     "integrations": {
       "hub": {
-        "title": "Integrations",
-        "subtitle": "Connect external platforms to Aipify — self-service setup with read-only access by default.",
+        "title": "Integration Center",
+        "subtitle": "Connect Aipify to the systems your business already uses.",
         "loading": "Loading integrations…",
         "loadError": "Integrations could not be loaded. Try again.",
         "categoryFallback": "Other",
@@ -6301,7 +6301,26 @@
         "duplicateWarningPreferred": "Preferred connection",
         "duplicateWarningCleanup": "Review each connection and remove duplicates after confirming which provider should remain.",
         "activateIntegration": "Activate integration",
-        "deactivateIntegration": "Deactivate integration"
+        "deactivateIntegration": "Deactivate integration",
+        "centerTitle": "Integration Center",
+        "centerSubtitle": "Connect Aipify to the systems your business already uses.",
+        "tabOverview": "Overview",
+        "tabMine": "My integrations",
+        "tabAll": "All integrations",
+        "tabActivity": "Activity log",
+        "tabSecurity": "Security",
+        "kpiConnected": "Connected",
+        "kpiNeedsAttention": "Needs attention",
+        "kpiAvailable": "Available",
+        "viewIntegration": "View integration",
+        "testConnection": "Test connection",
+        "activityUnavailable": "Activity history is not available yet for this workspace.",
+        "securityBody": "Credentials stay encrypted. Secrets are never shown again after save. Merchant commerce tracking is managed separately in Sales Partner settings.",
+        "notAvailableYet": "Not available yet",
+        "categoryAll": "All",
+        "searchPlaceholder": "Search by name",
+        "overviewNextAction": "Review connections that need attention, then open All integrations to add supported platforms.",
+        "merchantCommerceNote": "Store payment tracking for Sales Partner is managed under Sales Partner → Settings → Tracking."
       },
       "providerNames": {
         "custom_api": "Custom API",

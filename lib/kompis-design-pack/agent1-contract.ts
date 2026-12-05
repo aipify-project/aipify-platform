@@ -24,7 +24,7 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
   siteScope: DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.siteScope,
   requiredFromAgent1: [
     "Catalog product row design_pack published in Product Center channel",
-    "One-time NOK variant 24900 minor ex VAT after YES_DESIGN_PACK_STRIPE_BIND",
+    "One-time NOK variant 49900 minor ex VAT after YES_DESIGN_PACK_STRIPE_BIND",
     "Stripe Price (one_time) bind — Agent 1 only; Agent 2 never creates",
     "Checkout metadata includes installation_id / website scope",
     "Verified payment → idempotent entitlement on that installation_id only",
@@ -36,7 +36,7 @@ export const DESIGN_PACK_AGENT1_CONTRACT = {
   ],
   forbiddenFromAgent2: [
     "Stripe price create",
-    "Hardcoded 249 NOK / 24900 in customer UI price surfaces",
+    "Hardcoded 499 NOK / 49900 (or legacy 249) in customer UI price surfaces",
     "Manual license activation / Production entitlement writes",
     "Checkout CTA while purchaseCtaAllowed=false",
     "Org-wide premium unlock from product key alone",

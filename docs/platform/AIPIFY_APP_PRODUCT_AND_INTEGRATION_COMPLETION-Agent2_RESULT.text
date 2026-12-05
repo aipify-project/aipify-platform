@@ -1,0 +1,91 @@
+AIPIFY_APP_PRODUCT_AND_INTEGRATION_COMPLETION — Agent 2 RESULT
+Date: 2026-12-05
+Repo: aipify-project/aipify-platform
+Branch: agent/app-product-integration-completion-v1-20261205
+Worktree: /Users/veltrix/Development/aipify-app-product-integration-completion-v1-20261205
+Feature owner: CUSTOMER APP
+Baseline main at start: 3494f543e7c2f2320e15e878cdbc9fad7cac6c7d
+
+────────────────────────────────────────
+SCOPE / NON-SCOPE
+────────────────────────────────────────
+IN SCOPE (this delivery):
+  1) Product Store residual gaps vs #762 + mandate
+  2) Design Pack owner policy 499 NOK (supersedes 249) — NO Stripe/price activation
+  3) Integration Center V1 APP hub upgrade (general integrations)
+
+OUT OF SCOPE (queued — not started):
+  Platform Customer Center · License Center · Platform Dashboard · Page Studio
+  Subscription / Sales Partner rebuild (#809 / SCC V3 accepted LIVE — not rebuilt)
+  Agent 4 CIC registry/OAuth/import/ledger writers (consume only)
+  Agent 3 editor files (not modified)
+  Checkout / Stripe bind / Design Pack purchase CTA live
+
+────────────────────────────────────────
+PRODUCT STORE
+────────────────────────────────────────
+Preserved #762 single full sales page (ProductStoreDetails) — no tab strip.
+Uniform 16:9 heroes (aspect-video) retained on detail media.
+Prices remain Core/published catalog readers — no hardcoded UI amounts for sale.
+Design Pack:
+  DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.amountMinorNokExVat = 49900
+  purchaseCtaAllowed / stripeBindAllowed remain false
+  isDesignPackUiHardcodedPriceLeak treats 24900 and 49900 as leak in customer UI
+  CTA mode stays "view" / Se Design Pack until separate YES
+Tests PASS: design-pack-v6.test.ts, v8-operational.test.ts, product-store-v1.test.ts
+
+────────────────────────────────────────
+INTEGRATION CENTER V1 (APP)
+────────────────────────────────────────
+Surface: existing App Portal integrations hub (AppPortalIntegrationsHubPanel)
+  Tabs: Overview · My integrations · All integrations · Activity · Security
+  KPIs: Connected · Needs attention · Available (tabular 0 for verified empty)
+  Catalog grid with category filter + search
+  Activity: honest activityUnavailable (no fake timeline)
+  Security: encrypted-credential copy + CIC separation note
+  Merchant commerce: link to /app/sales-partner/settings?tab=tracking
+    (consume Agent 4 contract path — no duplicate provider registry/OAuth/import/ledger)
+i18n: portalStructure.integrations.hub.* in en/no/sv/da/pl/uk/es
+Canonical status via connectionToCanonicalInput + resolveIntegrationCanonicalStatus
+
+────────────────────────────────────────
+DESIGN / I18N
+────────────────────────────────────────
+AppLayoutClasses / 1560 / purple wells / green selection / icon+text status preserved.
+No global redesign. No Subscription/Sales Partner surface rebuild.
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+PASS: npx tsx --test lib/kompis-design-pack/design-pack-v6.test.ts
+PASS: npx tsx --test lib/app-commerce/v8-operational.test.ts
+PASS: npx tsx --test lib/app-portal/customer-catalog/product-store-v1.test.ts
+PASS: tsc --noEmit (no errors on touched hub/design-pack paths)
+
+────────────────────────────────────────
+PROTECTED GATES
+────────────────────────────────────────
+No protected SQL applied.
+No Stripe / price activation / checkout LIVE.
+No Production synthetic fixtures.
+No Agent 3 file edits.
+No Website Kompis public chain edits.
+
+────────────────────────────────────────
+RELEASE
+────────────────────────────────────────
+PR: (filled after open)
+Merge SHA: (filled after merge)
+Production aipify-platform: (filled after verify)
+Production aipify-platform-iz5z: (filled after verify)
+LIVE: PENDING until both Production aliases READY on merge SHA
+
+────────────────────────────────────────
+BLOCKERS / NEXT
+────────────────────────────────────────
+Design Pack checkout / Stripe bind — needs separate owner YES (YES_DESIGN_PACK_STRIPE_BIND / YES_DESIGN_PACK_CHECKOUT_LIVE).
+Integration activity history persistence — not in this phase (honest unavailable).
+Platform queue (Customer Center / License / Dashboard / Page Studio) — subsequent owner assignment.
+VISUAL_QA_BLOCKED for authenticated APP session (SSO) — functional + i18n + tests shipped.
+
+END OF RESULT.
