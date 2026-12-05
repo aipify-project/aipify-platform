@@ -3997,7 +3997,9 @@
         "billing": "Fakturering",
         "security": "Säkerhet",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "Du har osparade ändringar. Ignorera dem och fortsätt?",
+      "categoryCountLabel": "frågor"
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",

@@ -89,6 +89,17 @@ function emptyEditor(categoryKey: string): EditorState {
   };
 }
 
+function editorSnapshot(state: EditorState): string {
+  return JSON.stringify({
+    articleId: state.articleId,
+    title: state.title,
+    body: state.body,
+    audiences: state.audiences,
+    categoryKey: state.categoryKey,
+    subcategoryKey: state.subcategoryKey,
+  });
+}
+
 export function PlatformKnowledgeAdminPanel({
   kind,
   labels,
@@ -110,6 +121,7 @@ export function PlatformKnowledgeAdminPanel({
   const [categoryDraftKey, setCategoryDraftKey] = useState("");
   const [categoryDraftLabel, setCategoryDraftLabel] = useState("");
   const [editor, setEditor] = useState<EditorState>(() => emptyEditor(""));
+  const [editorBaseline, setEditorBaseline] = useState(() => editorSnapshot(emptyEditor("")));
   const [csvOpen, setCsvOpen] = useState(false);
   const [categoryBusy, setCategoryBusy] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
@@ -254,24 +266,66 @@ export function PlatformKnowledgeAdminPanel({
     if (page > pageCount - 1) setPage(0);
   }, [page, pageCount]);
 
-  useEffect(() => {
-    if (shouldClearEditorSelection(editor.articleId, filtered)) {
-      setEditor(emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : ""));
-    }
-  }, [filtered, editor.articleId, filters.categoryKey]);
+  const editorDirty = editorSnapshot(editor) !== editorBaseline;
 
-  const selectArticle = useCallback((article: KnowledgeAdminArticleView) => {
-    setEditor({
-      articleId: article.id,
-      title: article.title,
-      body: article.summary,
-      audiences: article.audiences ?? [],
-      workflowStatus: article.workflow_status,
-      externalId: article.externalId ?? "",
-      categoryKey: article.categoryKey ?? "",
-      subcategoryKey: article.subcategoryKey ?? "",
-    });
-  }, []);
+  const confirmDiscardUnsaved = useCallback(() => {
+    if (!editorDirty) return true;
+    return window.confirm(labels.unsavedChangesConfirm);
+  }, [editorDirty, labels.unsavedChangesConfirm]);
+
+  useEffect(() => {
+    if (!shouldClearEditorSelection(editor.articleId, filtered)) return;
+    if (!confirmDiscardUnsaved()) return;
+    const next = emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : "");
+    setEditor(next);
+    setEditorBaseline(editorSnapshot(next));
+  }, [filtered, editor.articleId, filters.categoryKey, confirmDiscardUnsaved]);
+
+  useEffect(() => {
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (!editorDirty) return;
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [editorDirty]);
+
+  const selectArticle = useCallback(
+    (article: KnowledgeAdminArticleView) => {
+      if (editor.articleId === article.id) return;
+      if (!confirmDiscardUnsaved()) return;
+      const next: EditorState = {
+        articleId: article.id,
+        title: article.title,
+        body: article.summary,
+        audiences: article.audiences ?? [],
+        workflowStatus: article.workflow_status,
+        externalId: article.externalId ?? "",
+        categoryKey: article.categoryKey ?? "",
+        subcategoryKey: article.subcategoryKey ?? "",
+      };
+      setEditor(next);
+      setEditorBaseline(editorSnapshot(next));
+    },
+    [confirmDiscardUnsaved, editor.articleId],
+  );
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const article of articles) {
+      const key = article.categoryKey?.trim() || "";
+      const sub = article.subcategoryKey?.trim() || "";
+      if (!key) {
+        counts.set("__unassigned__", (counts.get("__unassigned__") ?? 0) + 1);
+        continue;
+      }
+      // Parent filter count: all articles assigned to this category (incl. any subcategory).
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+      if (sub) counts.set(sub, (counts.get(sub) ?? 0) + 1);
+    }
+    return counts;
+  }, [articles]);
 
   const categoryLabel = useCallback(
     (key: string) => {
@@ -340,7 +394,9 @@ export function PlatformKnowledgeAdminPanel({
     }
     await runAction(payload);
     // Preserve true unknown — never invent General after save.
-    setEditor(emptyEditor(editor.categoryKey.trim()));
+    const next = emptyEditor(editor.categoryKey.trim());
+    setEditor(next);
+    setEditorBaseline(editorSnapshot(next));
   }, [editor, kind, runAction]);
 
   const heading = kind === "faq" ? labels.title : labels.articlesTitle;
@@ -564,7 +620,10 @@ export function PlatformKnowledgeAdminPanel({
                   <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
                     <HelpIcon className="size-3.5" aria-hidden />
                   </span>
-                  {categoryLabel(node.key)}
+                  <span className="flex-1">{categoryLabel(node.key)}</span>
+                  <span className="tabular-nums text-[11px] text-slate-500">
+                    {categoryCounts.get(node.key) ?? 0}
+                  </span>
                 </button>
                 {active && children.length > 0 ? (
                   <div className="ml-4 space-y-1 border-l border-slate-100 pl-2">
@@ -589,7 +648,10 @@ export function PlatformKnowledgeAdminPanel({
                           }}
                           aria-pressed={childActive}
                         >
-                          {categoryLabel(child.key)}
+                          <span className="flex-1">{categoryLabel(child.key)}</span>
+                          <span className="tabular-nums text-[11px] text-slate-500">
+                            {categoryCounts.get(child.key) ?? 0}
+                          </span>
                         </button>
                       );
                     })}
@@ -813,11 +875,14 @@ export function PlatformKnowledgeAdminPanel({
               <button
                 type="button"
                 className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
-                onClick={() =>
-                  setEditor(
-                    emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : ""),
-                  )
-                }
+                onClick={() => {
+                  if (!confirmDiscardUnsaved()) return;
+                  const next = emptyEditor(
+                    filters.categoryKey !== "all" ? filters.categoryKey : "",
+                  );
+                  setEditor(next);
+                  setEditorBaseline(editorSnapshot(next));
+                }}
               >
                 {labels.createNew}
               </button>
@@ -1030,16 +1095,19 @@ export function PlatformKnowledgeAdminPanel({
                 type="button"
                 disabled={busy}
                 className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
-                onClick={() =>
-                  void runAction({
-                    action: "update_article_metadata",
-                    article_id: editor.articleId,
-                    title: editor.title.trim(),
-                    summary: editor.body.trim(),
-                    category_key: editor.categoryKey.trim().toLowerCase() || null,
-                    subcategory_key: editor.subcategoryKey.trim().toLowerCase() || null,
-                  })
-                }
+                onClick={() => {
+                  void (async () => {
+                    await runAction({
+                      action: "update_article_metadata",
+                      article_id: editor.articleId,
+                      title: editor.title.trim(),
+                      summary: editor.body.trim(),
+                      category_key: editor.categoryKey.trim().toLowerCase() || null,
+                      subcategory_key: editor.subcategoryKey.trim().toLowerCase() || null,
+                    });
+                    setEditorBaseline(editorSnapshot(editor));
+                  })();
+                }}
               >
                 {labels.saveDraft}
               </button>

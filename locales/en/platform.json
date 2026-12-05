@@ -3994,7 +3994,9 @@
         "billing": "Billing",
         "security": "Security",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "You have unsaved changes. Discard them and continue?",
+      "categoryCountLabel": "questions"
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",

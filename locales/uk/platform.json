@@ -3997,7 +3997,9 @@
         "billing": "Оплата",
         "security": "Безпека",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "Є незбережені зміни. Відхилити їх і продовжити?",
+      "categoryCountLabel": "питання"
     },
     "csvImport": {
       "downloadTemplate": "Завантажити шаблон CSV",

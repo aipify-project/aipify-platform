@@ -3997,7 +3997,9 @@
         "billing": "Rozliczenia",
         "security": "Bezpieczeństwo",
         "mfa": "MFA"
-      }
+      },
+      "unsavedChangesConfirm": "Masz niezapisane zmiany. Odrzucić je i kontynuować?",
+      "categoryCountLabel": "pytania"
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",

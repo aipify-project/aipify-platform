@@ -1,0 +1,78 @@
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_YES_PACK_V2
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Environment: Production qbcqoixhrvhnuwphefvw ONLY
+
+Prerequisite (Staging remaining PASS — accepted):
+  YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+  Evidence: docs/platform/AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_APPLY_RESULT.text
+
+Exact YES token:
+YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V2_QBCQOIX
+
+Also require:
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_V2_EXECUTE=1
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_V2_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+Apply:
+  docs/platform/sql-candidates/20261205123000_production_knowledge_center_core_contract_v2.sql
+  SHA256: e59a84ef9f5acdeb003ff83c208761b3653726cfba0c68ca8159027c8f67d2bb
+
+Rollback:
+  docs/platform/sql-candidates/production_knowledge_center_core_contract_v2_rollback.sql
+  SHA256: 2cd555aff27664032ff60ee6ae29148525502221db301ae55ed0b44476e47907
+
+SUPERSEDES (do not apply these outdated packs):
+  - AIPIFY_KNOWLEDGE_OWNER_QA_METADATA_BACKFILL_PRODUCTION_YES_PACK_V1 (five-only)
+  - AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_YES_PACK_V1 (pre-105 verification)
+
+========================================================================
+VERIFIED PRODUCTION RO POPULATION (105 drafts)
+========================================================================
+
+Total draft rows in knowledge_evolution_articles: 105
+- 100 × aipify-app-v1-001 … aipify-app-v1-100
+- 5 × pkcsv-faq-owner-qa-% (owner QA)
+
+Authoritative CSV for the 100:
+  Owner Downloads/AIPIFY_APP_FAQ_100_NO_V1.csv
+  SHA256: 4f986544e1dafe835ad89271abf41d718bd6d4c333bde9eaea0b698170d2766b
+
+CSV vs Core compare (100):
+  MATCH 100 / MISMATCH 0
+  locale, category_key, subcategory_key, audiences already correct in Core.
+  Action for these 100: projection + create/import/update contract only — NO data overwrite.
+
+Owner QA five (require NULL metadata recovery only; audiences already correct):
+  pkcsv-faq-owner-qa-install-no-no → owner-qa-install-no / no / install / wordpress
+  pkcsv-faq-owner-qa-subscription-en-en → owner-qa-subscription-en / en / subscription / plans
+  pkcsv-faq-owner-qa-team-sv-sv → owner-qa-team-sv / sv / team / roles
+  pkcsv-faq-owner-qa-support-da-da → owner-qa-support-da / da / support / tickets
+  pkcsv-faq-owner-qa-onboarding-pl-pl → owner-qa-onboarding-pl / pl / onboarding / first-login
+  Updates gated: external_id is null AND category_key is null (will not overwrite correct metadata)
+
+Pre-apply Production gaps (RO):
+  _kel278_build_article_row: missing category_key + canonical_url projection
+  record_knowledge_evolution_action: no category on create; no update_article_metadata
+  import_platform_knowledge_draft: no product_refs/canonical persistence
+  columns canonical_url/source_ref/source_content_hash: absent
+
+This pack applies:
+1) Additive columns
+2) import/create/update_article_metadata persistence
+3) Full metadata projection (incl. canonical/source/hash)
+4) Conditional backfill of the five owner-QA NULL metadata rows only
+5) Phantom localization cleanup for those five after locale filled
+
+PRESERVE:
+- All 105 records (IDs/content/audiences/draft/ownership)
+- 100 app rows untouched for metadata values
+- UnoNight FAQ outside this mutation set
+- No bulk publication / no customer Kompis distribution
+
+PRODUCTION_SQL=NO until this exact YES
+BULK_PUBLICATION=NO
+PRODUCTION_FIXTURES=NO
+UNONIGHT_MUTATION=NO
+AUTOMATIC_ROLLBACK=NO
