@@ -22,7 +22,7 @@ export async function loadKompisWebSalesRouteContext(): Promise<KompisWebSalesRo
   const dict = await getDictionary(locale, ["common", "marketing"]);
   const marketing = { ...(dict.marketing as Record<string, unknown>) };
   const common = dict.common as Record<string, string>;
-  const labels = parseKompisWebSalesLabels(marketing);
+  const labels = parseKompisWebSalesLabels(marketing, locale);
   return {
     locale,
     labels,

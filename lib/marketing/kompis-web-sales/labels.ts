@@ -1,5 +1,6 @@
 import type { MarketingDictionary } from "@/lib/marketing/get-marketing-context";
 import { getSection } from "@/lib/marketing/parse-marketing";
+import { formatKompisWebQuotaFigure } from "./plan-cta";
 import { getKompisWebSalesPlanTruth } from "./plans-from-catalog";
 
 export type KompisWebSalesLabels = {
@@ -98,22 +99,23 @@ export type KompisWebSalesLabels = {
       features: string[];
       cta: string;
     };
-    paid: {
-      name: string;
-      tagline: string;
-      quota: string;
-      quotaFigure: string;
-      quotaUnit: string;
-      priceMonthly: string;
-      priceAnnual: string;
-      priceNote: string;
-      features: string[];
-      cta: string;
-      checkoutUnavailable: string;
-    };
-    pro: {
-      name: string;
-      tagline: string;
+      paid: {
+        name: string;
+        badge: string;
+        tagline: string;
+        quota: string;
+        quotaFigure: string;
+        quotaUnit: string;
+        priceMonthly: string;
+        priceAnnual: string;
+        priceNote: string;
+        features: string[];
+        cta: string;
+        checkoutUnavailable: string;
+      };
+      pro: {
+        name: string;
+        tagline: string;
       quota: string;
       quotaFigure: string;
       quotaUnit: string;
@@ -154,6 +156,9 @@ export type KompisWebSalesLabels = {
     metaTitle: string;
     metaDescription: string;
     backHome: string;
+    selectedPlanFree: string;
+    selectedPlanStandard: string;
+    selectedPlanPro: string;
     collectTitle: string;
     collectSubtitle: string;
     accountTitle: string;
@@ -239,8 +244,13 @@ function asFaq(value: unknown): Array<{ question: string; answer: string }> {
     .filter((row): row is { question: string; answer: string } => Boolean(row));
 }
 
-export function parseKompisWebSalesLabels(marketing: MarketingDictionary): KompisWebSalesLabels {
+export function parseKompisWebSalesLabels(
+  marketing: MarketingDictionary,
+  locale = "en",
+): KompisWebSalesLabels {
   const truth = getKompisWebSalesPlanTruth();
+  const paidFigure = formatKompisWebQuotaFigure(truth.paidAnswerQuota, locale);
+  const proFigure = formatKompisWebQuotaFigure(truth.proAnswerQuota, locale);
   const raw = getSection<Record<string, unknown>>(marketing, "kompisWebSales");
   const nav = (raw.nav ?? {}) as Record<string, unknown>;
   const moreProducts = (raw.moreProducts ?? {}) as Record<string, unknown>;
@@ -394,19 +404,19 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       title: asString(pricing.title, "Start free. Upgrade when you need more answers."),
       subtitle: asString(
         pricing.subtitle,
-        "Owner-decided Buddy Web packages. Free starts without a card. Standard and Pro are planned paid upgrade paths — checkout is not live yet.",
+        "Three Buddy Web packages for website owners. Free starts without a card. Standard and Pro add monthly answer capacity.",
       ),
       asideTitle: asString(pricing.asideTitle, "Simple packages for website owners"),
       asideBody: asString(
         pricing.asideBody,
-        "Begin with a free lifetime answer allowance. Move to Standard or Pro when your site needs monthly capacity — checkout goes live in a later billing gate.",
+        "Begin with a free lifetime answer allowance. Choose Standard or Pro when your site needs renewing monthly capacity.",
       ),
       plannedNote: asString(
         pricing.plannedNote,
-        `Packages below follow the owner-decided Buddy Web catalog (Free ${truth.freeAnswerQuota}, Standard ${truth.paidAnswerQuota}/month, Pro ${truth.proAnswerQuota}/month). Live checkout is not enabled yet — start free registration to continue.`,
+        "Purchase for Standard and Pro opens soon. You can create your workspace now with the package preselected.",
       ),
       free: {
-        badge: asString(free.badge, "Best place to start"),
+        badge: asString(free.badge, "No card required"),
         name: asString(free.name, "Free"),
         quota: asString(free.quota, `${truth.freeAnswerQuota} answers total`).replace(
           "{quota}",
@@ -415,21 +425,19 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
         quotaFigure: asString(free.quotaFigure, String(truth.freeAnswerQuota)),
         quotaUnit: asString(free.quotaUnit, "free answers · lifetime per website"),
         noCardPill: asString(free.noCardPill, "No credit card required"),
-        price: asString(free.price, "No card · lifetime total per website license"),
+        price: asString(free.price, "NOK 0 · lifetime total per website"),
         features: asStringList(free.features),
         cta: asString(free.cta, "Start free"),
       },
       paid: {
         name: asString(paid.name, "Standard"),
+        badge: asString(paid.badge, "Best Place to Start"),
         tagline: asString(paid.tagline, "For growing websites"),
-        quota: asString(paid.quota, `${truth.paidAnswerQuota} answers per month`).replace(
+        quota: asString(paid.quota, `${paidFigure} answers per month`).replace(
           "{quota}",
-          String(truth.paidAnswerQuota),
+          paidFigure,
         ),
-        quotaFigure: asString(
-          paid.quotaFigure,
-          String(truth.paidAnswerQuota).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
-        ),
+        quotaFigure: asString(paid.quotaFigure, paidFigure),
         quotaUnit: asString(paid.quotaUnit, "answers per month"),
         priceMonthly: asString(
           paid.priceMonthly,
@@ -443,25 +451,22 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
         )
           .replace("{amount}", truth.paidAnnualDisplay)
           .replace("{currency}", truth.paidCurrency),
-        priceNote: asString(paid.priceNote, "Listed planned price · checkout not live yet"),
+        priceNote: asString(paid.priceNote, "Listed price · purchase opens soon"),
         features: asStringList(paid.features),
-        cta: asString(paid.cta, "Start free"),
+        cta: asString(paid.cta, "Continue with Standard"),
         checkoutUnavailable: asString(
           paid.checkoutUnavailable,
-          "Paid checkout is not live yet. Start free to continue, then upgrade when Standard checkout opens.",
+          "Create your workspace with Standard selected. Payment opens in the next step when checkout is available.",
         ),
       },
       pro: {
         name: asString(pro.name, "Pro"),
         tagline: asString(pro.tagline, "For high-traffic websites"),
-        quota: asString(pro.quota, `${truth.proAnswerQuota} answers per month`).replace(
+        quota: asString(pro.quota, `${proFigure} answers per month`).replace(
           "{quota}",
-          String(truth.proAnswerQuota),
+          proFigure,
         ),
-        quotaFigure: asString(
-          pro.quotaFigure,
-          String(truth.proAnswerQuota).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
-        ),
+        quotaFigure: asString(pro.quotaFigure, proFigure),
         quotaUnit: asString(pro.quotaUnit, "answers per month"),
         priceMonthly: asString(
           pro.priceMonthly,
@@ -475,20 +480,20 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
         )
           .replace("{amount}", truth.proAnnualDisplay)
           .replace("{currency}", truth.paidCurrency),
-        priceNote: asString(pro.priceNote, "Listed planned price · checkout not live yet"),
+        priceNote: asString(pro.priceNote, "Listed price · purchase opens soon"),
         features: (() => {
           const listed = asStringList(pro.features);
           if (listed.length > 0) return listed;
           return [
-            "10,000 renewing answers per month per website license",
+            `${proFigure} renewing answers per month per website license`,
             "Same Buddy Web product — highest listed monthly capacity",
-            "Activated after verified payment when checkout opens",
+            "Create your workspace now with Pro preselected",
           ];
         })(),
-        cta: asString(pro.cta, "Start free"),
+        cta: asString(pro.cta, "Continue with Pro"),
         checkoutUnavailable: asString(
           pro.checkoutUnavailable,
-          "Paid checkout is not live yet. Start free to continue, then upgrade when Pro checkout opens.",
+          "Create your workspace with Pro selected. Payment opens in the next step when checkout is available.",
         ),
       },
     },
@@ -524,6 +529,15 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
         "Create your free Buddy Web account with work email, website, company, and language.",
       ),
       backHome: asString(start.backHome, "Back to Buddy Web"),
+      selectedPlanFree: asString(start.selectedPlanFree, "Selected package: Free"),
+      selectedPlanStandard: asString(
+        start.selectedPlanStandard,
+        "Selected package: Standard — continue to create your workspace",
+      ),
+      selectedPlanPro: asString(
+        start.selectedPlanPro,
+        "Selected package: Pro — continue to create your workspace",
+      ),
       collectTitle: asString(start.collectTitle, "Create your free account"),
       collectSubtitle: asString(start.collectSubtitle, "Four details to begin. No credit card required."),
       accountTitle: asString(start.accountTitle, "Secure your account"),

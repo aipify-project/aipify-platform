@@ -17,9 +17,11 @@ import {
   type PublicFooterEnabledLocale,
 } from "@/lib/i18n/public-locales";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
+import { kompisWebPlanStartHref } from "@/lib/marketing/kompis-web-sales/plan-cta";
 import "./kompis-web-sales.css";
 
-const BRAND_MARK = "/brand/aipify-kompis-avatar.png";
+/** Approved Buddy Web / Platform Kompis mark — not legacy first-gen avatar. */
+const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
 const HERO_MASCOT = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
 const HERO_GLOW = "/website-kompis/dashboard/kompis_hero_glow_premium_v2.png";
 
@@ -65,12 +67,12 @@ function ChevronDown() {
 function PlanCheckIcon() {
   return (
     <svg className="kompis-web-sales-plan-check" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="10" fill="currentColor" opacity="0.12" />
+      <circle cx="10" cy="10" r="10" fill="currentColor" opacity="0.16" />
       <path
         d="M6.2 10.2 8.7 12.7 13.8 7.4"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.1"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -91,6 +93,12 @@ export default function KompisWebSalesPage({
 }: Props) {
   const router = useRouter();
   const registrationHref = startHref || labels.hrefs.start;
+  const freePlanHref = kompisWebPlanStartHref("free", registrationHref.split("?")[0] || "/start");
+  const standardPlanHref = kompisWebPlanStartHref(
+    "standard",
+    registrationHref.split("?")[0] || "/start",
+  );
+  const proPlanHref = kompisWebPlanStartHref("pro", registrationHref.split("?")[0] || "/start");
   const faqHref = localePaths ? "#faq" : labels.hrefs.faq;
   const [pending, startTransition] = useTransition();
   const [langOpen, setLangOpen] = useState(false);
@@ -555,7 +563,7 @@ export default function KompisWebSalesPage({
               <p className="kompis-web-sales-note">{labels.pricing.plannedNote}</p>
             </div>
             <div className="kompis-web-sales-plans">
-              <article className="kompis-web-sales-plan kompis-web-sales-plan-featured">
+              <article className="kompis-web-sales-plan kompis-web-sales-plan-free">
                 <span className="kompis-web-sales-plan-badge">{labels.pricing.free.badge}</span>
                 <h3>{labels.pricing.free.name}</h3>
                 <p className="kompis-web-sales-plan-figure" aria-label={labels.pricing.free.quota}>
@@ -573,14 +581,15 @@ export default function KompisWebSalesPage({
                   ))}
                 </ul>
                 <Link
-                  href={registrationHref}
-                  className="kompis-web-sales-primary kompis-web-sales-plan-cta"
+                  href={freePlanHref}
+                  className="kompis-web-sales-secondary kompis-web-sales-plan-cta"
                   {...marketingDataAttr("cta_click", "kompis_web_sales_pricing_free")}
                 >
                   {labels.pricing.free.cta}
                 </Link>
               </article>
-              <article className="kompis-web-sales-plan kompis-web-sales-plan-standard">
+              <article className="kompis-web-sales-plan kompis-web-sales-plan-standard kompis-web-sales-plan-featured">
+                <span className="kompis-web-sales-plan-ribbon">{labels.pricing.paid.badge}</span>
                 <span className="kompis-web-sales-plan-tagline">{labels.pricing.paid.tagline}</span>
                 <h3>{labels.pricing.paid.name}</h3>
                 <p className="kompis-web-sales-plan-figure" aria-label={labels.pricing.paid.quota}>
@@ -601,8 +610,8 @@ export default function KompisWebSalesPage({
                   ))}
                 </ul>
                 <Link
-                  href={registrationHref}
-                  className="kompis-web-sales-secondary kompis-web-sales-plan-cta"
+                  href={standardPlanHref}
+                  className="kompis-web-sales-primary kompis-web-sales-plan-cta"
                   {...marketingDataAttr("cta_click", "kompis_web_sales_pricing_paid")}
                 >
                   {labels.pricing.paid.cta}
@@ -630,7 +639,7 @@ export default function KompisWebSalesPage({
                   ))}
                 </ul>
                 <Link
-                  href={registrationHref}
+                  href={proPlanHref}
                   className="kompis-web-sales-secondary kompis-web-sales-plan-cta"
                   {...marketingDataAttr("cta_click", "kompis_web_sales_pricing_pro")}
                 >

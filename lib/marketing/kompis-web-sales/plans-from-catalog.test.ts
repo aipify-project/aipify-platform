@@ -36,19 +36,33 @@ assert.notEqual(labels.hrefs.becomeSeller, labels.hrefs.certifiedSalesPartner);
 assert.ok(labels.pricing.free.quota.includes("150"));
 assert.equal(labels.pricing.free.quotaFigure, "150");
 assert.ok(labels.pricing.free.noCardPill.length > 0);
-assert.ok(labels.pricing.paid.quota.includes("2500"));
+assert.ok(labels.pricing.paid.quota.includes("2500") || labels.pricing.paid.quota.includes("2,500"));
 assert.equal(labels.pricing.paid.quotaFigure, "2,500");
 assert.ok(labels.pricing.paid.priceMonthly.includes("599"));
 assert.ok(labels.pricing.paid.priceNote.length > 0);
-assert.equal(labels.pricing.paid.cta, "Start free");
+assert.match(labels.pricing.paid.cta, /Standard/i);
+assert.match(labels.pricing.paid.badge, /Best Place to Start/i);
+assert.doesNotMatch(labels.pricing.paid.checkoutUnavailable, /billing gate|not live yet/i);
 assert.equal(truth.proMonthlyDisplay, "1 199");
 assert.equal(truth.proAnnualDisplay, "11 990");
 assert.ok(labels.pricing.pro.quota.includes("10000") || labels.pricing.pro.quota.includes("10,000"));
 assert.equal(labels.pricing.pro.quotaFigure, "10,000");
 assert.ok(labels.pricing.pro.priceMonthly.includes("1 199"));
 assert.ok(labels.pricing.pro.priceNote.length > 0);
-assert.equal(labels.pricing.pro.cta, "Start free");
-assert.ok(labels.pricing.pro.checkoutUnavailable.toLowerCase().includes("checkout"));
+assert.match(labels.pricing.pro.cta, /Pro/i);
+assert.doesNotMatch(labels.pricing.pro.checkoutUnavailable, /billing gate|not live yet/i);
 assert.ok(labels.demo.illustrationBadge.toLowerCase().includes("illustration"));
+
+const noLabels = parseKompisWebSalesLabels(
+  JSON.parse(
+    require("node:fs").readFileSync(
+      require("node:path").join(process.cwd(), "locales/no/marketing.json"),
+      "utf8",
+    ),
+  ) as Record<string, unknown>,
+  "no",
+);
+assert.equal(noLabels.pricing.paid.quotaFigure, "2\u00a0500");
+assert.match(noLabels.pricing.paid.badge, /BESTE STED Å STARTE/i);
 
 console.log("kompis-web-sales plans/labels: PASS");

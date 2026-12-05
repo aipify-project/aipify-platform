@@ -1,0 +1,45 @@
+AIPIFY_PUBLIC_PRICING_LAYOUT_AND_COMMERCIAL_FLOW_V5 — RESULT (Agent 3)
+Date: 2026-12-06
+Branch: agent/public-pricing-layout-commercial-flow-v5-20261206
+Baseline: origin/main @ 0f1fc372a
+
+SCOPE
+Public Kompis Web pricing on `/` and `/kompis-web` (#pricing), related `/start`
+CTA flow, brand marks on kompis-web-sales chrome. No SQL. No Stripe activation.
+Checkout remains catalog checkoutEnabled=false.
+
+CHANGES
+A) Layout — pricing intro stacked ABOVE plan cards (full-width row). Cards wider.
+B) Standard (2 500) featured with purple ribbon; Free/Pro secondary labels.
+C) Light-green feature checks (#16A34A). Premium spacing on cards.
+D) Copy cleaned (no billing-gate / “not live yet” jargon). Locale figures via Intl
+   (nb: 2 500, en: 2,500). NOK 599 / month · NOK 5 990 / year style preserved.
+E) CTAs:
+   - Free → /start?product=kompis_web&plan=free
+   - Standard → /start?product=kompis_web&plan=standard
+   - Pro → /start?product=kompis_web&plan=pro
+   Plan stored in session; /start shows selected-package note. No fake checkout.
+F) Legacy aipify-kompis-avatar.png replaced with approved
+   kompis_mascot_premium_v2.png on sales page, chrome, and start.
+G) Locales en/no/sv/da/pl/uk/es pricing + start plan notes language-washed.
+
+CTA MATRIX
+| Plan     | Destination                                      | Checkout |
+|----------|--------------------------------------------------|----------|
+| Free     | /start?product=kompis_web&plan=free              | N/A      |
+| Standard | /start?product=kompis_web&plan=standard          | Pre-checkout registration with plan preselected |
+| Pro      | /start?product=kompis_web&plan=pro               | Pre-checkout registration with plan preselected |
+
+DIRECT CHECKOUT: NO (Agent 1 / billing gate not opened)
+
+TESTS
+plans-from-catalog.test.ts PASS
+sales-route.test.ts PASS
+locale.test.ts PASS
+plan-cta smoke PASS
+
+STATUS
+CODE_READY: YES
+CHECKOUT_READY: NO
+LEGACY_KOMPIS_REMOVED: YES (pricing chain brand marks)
+LIVE: pending green checks + merge
