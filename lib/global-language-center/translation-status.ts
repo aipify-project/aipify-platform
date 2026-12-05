@@ -73,10 +73,23 @@ export function resolveKnowledgeObjectFamilyId(input: {
     .slice(0, 32);
 }
 
+/**
+ * Agent 5 Production knowledge identity uses `external_id` on
+ * `knowledge_evolution_articles` (+ locale rows in knowledge_evolution_localizations).
+ * Do not apply legacy Website Kompis FAQ `translation_group_id` candidates unless
+ * separately verified necessary and compatible.
+ */
 export const AGENT5_SHARED_LOCALE_CONTRACT = {
   ownerAgents: ["agent_3_communication_language", "agent_5_kompis"] as const,
   localeIdField: "locale",
-  familyIdField: "translation_group_id",
+  /** Production knowledge identity (Agent 5 category identity Core). */
+  familyIdField: "external_id",
+  /** Legacy Website FAQ candidate only — NOT required when external_id is live. */
+  legacyWebsiteFaqFamilyField: "translation_group_id",
+  legacyWebsiteFaqCandidatesNotApplied: [
+    "docs/platform/NOT_APPLIED_website_kompis_faq_locale_family_v1.sql",
+    "docs/platform/NOT_APPLIED_website_kompis_faq_locale_family_link_v1.sql",
+  ] as const,
   sourceVersionField: "source_version",
   sourceHashField: "source_hash",
   translationStatusField: "translation_status",
@@ -87,5 +100,6 @@ export const AGENT5_SHARED_LOCALE_CONTRACT = {
     "lib/i18n/customer-active-locale-registry.ts",
     "lib/global-language-center/locale-registry.ts",
     "lib/global-language-center/translation-status.ts",
+    "docs/platform/sql-candidates/20261205193000_platform_knowledge_category_identity_core_v1.sql",
   ] as const,
 } as const;

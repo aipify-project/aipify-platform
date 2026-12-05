@@ -1,0 +1,104 @@
+AIPIFY GLOBAL LANGUAGE CENTER V1 — Agent 3 — Y1 STAGING YES PACK (EXECUTABLE)
+Status: READY_FOR_OWNER_YES (SQL_APPLY=NO until exact token)
+Date: 2026-12-05
+Scope: Durable Language Center persistence on Staging only.
+Does NOT authorize Production apply, paid OpenAI, GSC writes, canonical migration, or email send.
+
+======================================================================
+1. WHAT THIS YES AUTHORIZES
+======================================================================
+- Apply the Staging SQL candidate below to Staging project ref auedugihkduoaikfusqe only.
+- Create additive tables:
+  platform_language_definitions
+  platform_language_markets
+  platform_translation_units
+  platform_translation_versions
+  platform_language_center_audit
+- Create SECURITY DEFINER RPCs:
+  get_platform_language_center_bundle
+  upsert_platform_language_definition
+  upsert_platform_translation_unit
+  publish_platform_translation_version
+- Authoritative locale enablement remains TypeScript registries (no competing aipify_locale_registry).
+- Knowledge identity remains Agent 5 external_id — this pack does NOT apply FAQ translation_group_id candidates.
+
+======================================================================
+2. CANDIDATE FILES (must be committed + pushed before YES)
+======================================================================
+Candidate:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  SHA256: 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+
+Rollback / recovery:
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  SHA256: 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+
+RESULT:
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_TRANSLATION_MARKET_SEO_CENTER_V1-Agent3_RESULT.text
+
+This YES PACK:
+  docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
+
+GitHub commit SHA: FILL_AFTER_PUSH
+Direct links: FILL_AFTER_PUSH
+
+======================================================================
+3. ENVIRONMENT BINDING
+======================================================================
+Staging project ref (ONLY for this pack): auedugihkduoaikfusqe
+Production project ref (NOT authorized): qbcqoixhrvhnuwphefvw
+
+Observed project ref required in owner reply:
+AIPIFY_LANGUAGE_CENTER_Y1_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+======================================================================
+4. PREFLIGHT
+======================================================================
+1) Confirm candidate SHA256 matches 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+2) Confirm rollback SHA256 matches 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+3) Confirm GitHub commit includes both SQL files + this YES PACK + RESULT
+4) Confirm target is Staging auedugihkduoaikfusqe (not Production)
+5) Confirm candidate body does NOT create aipify_locale_registry
+6) Confirm no Production fixtures / no email / no GSC / no paid OpenAI in this apply
+7) Read-only verification query before apply:
+   select to_regclass('public.platform_language_definitions');  -- expect null
+
+======================================================================
+5. POSTFLIGHT (read-only + functional E2E after apply)
+======================================================================
+SQL checks:
+- to_regclass('public.platform_language_definitions') is not null
+- to_regclass('public.platform_translation_units') is not null
+- to_regclass('public.platform_translation_versions') is not null
+- to_regclass('public.platform_language_center_audit') is not null
+- Tables revoked from anon/authenticated
+- RPCs executable by authenticated platform admin only
+
+Functional E2E (Staging, platform admin session):
+1) GET /api/platform/language-center → durablePersistenceAvailable=true
+2) POST create_draft_locale {id:fi,displayName:Suomi} → durable=true
+3) POST upsert translation unit (via RPC or follow-up API) with source_hash → row stored
+4) POST publish_platform_translation_version → version row + audit event
+5) History tab shows durable audit events
+6) Confirm paid/GSC/email gates remain false in bundle.gates
+
+======================================================================
+6. REQUIRED OWNER TOKEN FORMAT
+======================================================================
+YES LANGUAGE_CENTER_Y1_STAGING_PERSISTENCE_V1 auedugihkduoaikfusqe 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+
+Also set:
+AIPIFY_LANGUAGE_CENTER_Y1_EXECUTE=1
+AIPIFY_LANGUAGE_CENTER_Y1_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+======================================================================
+7. EXPLICITLY NOT AUTHORIZED
+======================================================================
+- Production apply (qbcqoixhrvhnuwphefvw)
+- Paid OpenAI / new secrets (Y2)
+- GSC writes / sitemap submit (Y3 write)
+- Canonical URL migration /dk|/se|/ua (Y4)
+- FAQ translation_group_id SQL (Y5 legacy — reuse external_id instead)
+- Actual email / test-send / transport (Y6)
+
+END OF EXECUTABLE Y1 STAGING YES PACK.

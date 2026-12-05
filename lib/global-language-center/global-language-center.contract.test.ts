@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import {
   AGENT5_SHARED_LOCALE_CONTRACT,
   GLOBAL_LANGUAGE_CENTER_CONTRACT,
@@ -196,6 +197,7 @@ test("translation adapter mock completes and paid provider stays blocked", () =>
 
 test("shared Agent 5 contract forbids competing SQL locale registry", () => {
   assert.equal(AGENT5_SHARED_LOCALE_CONTRACT.competingSqlLocaleRegistryForbidden, true);
+  assert.equal(AGENT5_SHARED_LOCALE_CONTRACT.familyIdField, "external_id");
   assert.ok(
     AGENT5_SHARED_LOCALE_CONTRACT.authoritativeModules.includes(
       "lib/global-language-center/locale-registry.ts",
@@ -241,4 +243,16 @@ test("draft locale upsert appears in language center bundle metadata", () => {
   assert.equal(bundle.gates.paidTranslationAllowed, false);
   assert.equal(bundle.gates.gscWritesAllowed, false);
   assert.equal(bundle.gates.emailSendAllowed, false);
+});
+
+test("Y1 staging SQL candidate forbids competing locale registry and wires RPCs", () => {
+  const body = readFileSync(
+    "supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql",
+    "utf8",
+  );
+  assert.doesNotMatch(body, /create table if not exists public\.aipify_locale_registry/i);
+  assert.match(body, /platform_language_definitions/);
+  assert.match(body, /platform_translation_units/);
+  assert.match(body, /get_platform_language_center_bundle/);
+  assert.match(body, /external_id/);
 });

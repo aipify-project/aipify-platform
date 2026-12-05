@@ -11,6 +11,13 @@ import { scanLocaleCoverage } from "./coverage";
 import { buildSeoReadinessReport } from "./seo-readiness";
 import { LANGUAGE_CENTER_TABS } from "./tabs";
 import { TRANSLATION_ADAPTER_POLICY } from "./translation-adapter";
+import { buildPublicSeoInventory } from "./seo-inventory";
+import { getGscReadOnlyStatus } from "./gsc-readiness";
+import {
+  TRANSLATION_PROVIDER_MODEL_CARDS,
+  TRANSLATION_PROVIDER_POLICY,
+  estimatePaidCostPer1000Entries,
+} from "./translation-provider";
 
 export type LanguageCenterBundle = {
   contract: typeof GLOBAL_LANGUAGE_CENTER_CONTRACT;
@@ -22,6 +29,8 @@ export type LanguageCenterBundle = {
   markets: ReturnType<typeof getGlobalMarketDefinitions>;
   coverage: ReturnType<typeof scanLocaleCoverage>;
   seo: ReturnType<typeof buildSeoReadinessReport>;
+  seoInventory: ReturnType<typeof buildPublicSeoInventory>;
+  gsc: ReturnType<typeof getGscReadOnlyStatus>;
   history: ReturnType<typeof listHistory>;
   gates: {
     paidTranslationAllowed: false;
@@ -31,6 +40,11 @@ export type LanguageCenterBundle = {
     durablePersistenceRequiresYes: true;
   };
   translationPolicy: typeof TRANSLATION_ADAPTER_POLICY;
+  translationProvider: {
+    policy: typeof TRANSLATION_PROVIDER_POLICY;
+    models: typeof TRANSLATION_PROVIDER_MODEL_CARDS;
+    estimatedUsdPer1000: number;
+  };
 };
 
 export function buildLanguageCenterBundle(): LanguageCenterBundle {
@@ -73,6 +87,8 @@ export function buildLanguageCenterBundle(): LanguageCenterBundle {
       },
     }),
     history: listHistory(50),
+    seoInventory: buildPublicSeoInventory(),
+    gsc: getGscReadOnlyStatus(),
     gates: {
       paidTranslationAllowed: false,
       gscWritesAllowed: false,
@@ -81,5 +97,10 @@ export function buildLanguageCenterBundle(): LanguageCenterBundle {
       durablePersistenceRequiresYes: true,
     },
     translationPolicy: TRANSLATION_ADAPTER_POLICY,
+    translationProvider: {
+      policy: TRANSLATION_PROVIDER_POLICY,
+      models: TRANSLATION_PROVIDER_MODEL_CARDS,
+      estimatedUsdPer1000: estimatePaidCostPer1000Entries().estimatedUsdPer1000,
+    },
   };
 }

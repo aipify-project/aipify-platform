@@ -460,6 +460,15 @@ export function PlatformLanguageCenterPanel({ labels, locale }: Props) {
           </div>
           <p className="mt-2 text-xs text-amber-800">{labels.gscBlocked}</p>
           <p className="mt-1 text-xs text-amber-800">{labels.migrationBlocked}</p>
+          <p className="mt-1 text-xs text-slate-600">
+            {labels.paidBlocked} · est. ${bundle.translationProvider.estimatedUsdPer1000.toFixed(2)} / 1000
+            entries ({bundle.translationProvider.models[0]?.providerModelId})
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-slate-600">
+            {bundle.gsc.setupInstructions.slice(0, 3).map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
           <div className="mt-4 overflow-x-auto">
             <table className="min-w-full text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-slate-500">
