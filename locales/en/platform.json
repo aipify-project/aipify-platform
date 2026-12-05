@@ -552,7 +552,7 @@
       "viewBrain": "Open Brain Dashboard",
       "loading": "Loading brain metrics...",
       "approvedPatterns": "Approved patterns",
-      "awaitingReview": "Awaiting review",
+      "awaitingReview": "Patterns awaiting review",
       "healingSuccessRate": "Self-healing success",
       "learningConfidence": "Learning confidence",
       "automationCoverage": "Automation coverage",
@@ -582,7 +582,8 @@
       "patterns": {
         "title": "Approved patterns",
         "empty": "No approved patterns yet.",
-        "approved": "Approved for global use"
+        "approved": "Approved for global use",
+        "detections": "{count} detections"
       },
       "environments": {
         "title": "Learning by environment",
@@ -601,7 +602,16 @@
     "linkPlatformHealth": "Platform status",
     "linkAuditLogs": "Event log",
     "linkInstallations": "Installations",
-    "linkSupport": "Support"
+    "linkSupport": "Support",
+    "observedAtLabel": "Last checked: {time}",
+    "healthUnknownLabel": "Unknown",
+    "healthReasons": {
+      "stale_service_observations": "Some service observations are older than the freshness window.",
+      "no_service_observations": "No service observations are available yet.",
+      "services_unobserved": "Services are registered but not yet observed. Status remains unknown.",
+      "health_center_rpc_missing": "Platform health Core is not available for this session.",
+      "health_center_parse_failed": "Platform health data could not be interpreted."
+    }
   },
   "customerType": {
     "company": "Company",
@@ -6272,7 +6282,7 @@
     "loading": "Loading platform health dashboard…",
     "back": "Back to Platform",
     "principle": "Aipify Group AS uses this center to observe platform health, manage incidents, and review deployments with full audit transparency.",
-    "emptyState": "No open incidents. Platform health data will appear here when available.",
+    "emptyState": "Incident and alert monitoring has no registered events yet. Service status stays unknown until observations arrive.",
     "sections": {
       "services": "System health overview",
       "executiveSummary": "Executive summary",
@@ -6371,7 +6381,13 @@
     "loadErrorTitle": "Could not load platform status",
     "loadErrorMessage": "Health signals could not be verified. Try again or check Platform Admin access.",
     "retry": "Try again",
-    "unknownVerified": "Status: unknown / cannot be verified until a health signal is confirmed."
+    "unknownVerified": "Status: unknown / cannot be verified until a health signal is confirmed.",
+    "notMeasured": "Not measured",
+    "noVerifiedDeployment": "No verified deployment evidence is available. Status remains unknown.",
+    "orgScopeNote": "Organizations counted from Core customer companies (non-platform). Internal, staging, pilot, and commercial tenants may all be included when present.",
+    "subscriptionScopeNote": "Subscriptions counted from Core rows with active or trial status.",
+    "monitoringEmptyTitle": "No registered incidents or alerts",
+    "monitoringEmptyBody": "Incident and alert tables are empty. This is not evidence that services are healthy — it means no monitoring events have been registered yet."
   },
   "system": {
     "title": "System status",

@@ -412,7 +412,8 @@
       "patterns": {
         "title": "Godkjente mønstre",
         "empty": "Ingen godkjente mønstre ennå.",
-        "approved": "Godkjent for global bruk"
+        "approved": "Godkjent for global bruk",
+        "detections": "{count} deteksjoner"
       },
       "environments": {
         "title": "Læring per miljø",
@@ -428,7 +429,7 @@
       "viewBrain": "Open Brain Dashboard",
       "loading": "Loading brain metrics...",
       "approvedPatterns": "Approved patterns",
-      "awaitingReview": "Awaiting review",
+      "awaitingReview": "Mønstre som venter på gjennomgang",
       "healingSuccessRate": "Self-healing success",
       "learningConfidence": "Learning confidence",
       "automationCoverage": "Automation coverage",
@@ -453,7 +454,16 @@
     "linkPlatformHealth": "Plattformstatus",
     "linkAuditLogs": "Hendelseslogg",
     "linkInstallations": "Installasjoner",
-    "linkSupport": "Support"
+    "linkSupport": "Support",
+    "observedAtLabel": "Sist kontrollert: {time}",
+    "healthUnknownLabel": "Ukjent",
+    "healthReasons": {
+      "stale_service_observations": "Noen tjenesteobservasjoner er eldre enn ferskhetsvinduet.",
+      "no_service_observations": "Ingen tjenesteobservasjoner er tilgjengelige ennå.",
+      "services_unobserved": "Tjenester er registrert, men ikke observert ennå. Status forblir ukjent.",
+      "health_center_rpc_missing": "Plattformhelse i Core er ikke tilgjengelig for denne økten.",
+      "health_center_parse_failed": "Plattformhelsedata kunne ikke tolkes."
+    }
   },
   "customerType": {
     "company": "Bedrift",
@@ -3158,7 +3168,7 @@
     "loading": "Laster plattformhelse-dashboard…",
     "back": "Tilbake til plattform",
     "principle": "Aipify Group AS bruker dette senteret til å observere plattformhelse, håndtere hendelser og gjennomgå utrullinger med full revisjonssporing.",
-    "emptyState": "Ingen åpne hendelser. Plattformhelsedata vises her når tilgjengelig.",
+    "emptyState": "Hendelses- og varslingsovervåking har ingen registrerte hendelser ennå. Tjenestestatus forblir ukjent til observasjoner kommer.",
     "sections": {
       "services": "Systemhelseoversikt",
       "executiveSummary": "Ledelsessammendrag",
@@ -3257,7 +3267,13 @@
     "loadErrorTitle": "Kunne ikke laste plattformstatus",
     "loadErrorMessage": "Helsetegn kunne ikke verifiseres. Prøv igjen eller kontroller Platform Admin-tilgang.",
     "retry": "Prøv igjen",
-    "unknownVerified": "Status: ukjent / kan ikke verifiseres før et helsesignal er bekreftet."
+    "unknownVerified": "Status: ukjent / kan ikke verifiseres før et helsesignal er bekreftet.",
+    "notMeasured": "Ikke målt",
+    "noVerifiedDeployment": "Ingen verifisert utrullingsinformasjon er tilgjengelig. Status forblir ukjent.",
+    "orgScopeNote": "Organisasjoner telles fra Core-kundeselskaper (ikke plattform). Interne, staging-, pilot- og kommersielle leietakere kan inngå når de finnes.",
+    "subscriptionScopeNote": "Abonnementer telles fra Core-rader med aktiv eller prøvestatus.",
+    "monitoringEmptyTitle": "Ingen registrerte hendelser eller varsler",
+    "monitoringEmptyBody": "Hendelses- og varslingstabellene er tomme. Dette er ikke bevis for at tjenester er friske — det betyr at ingen overvåkingshendelser er registrert ennå."
   },
   "system": {
     "title": "Systemstatus",

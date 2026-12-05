@@ -2245,13 +2245,34 @@
     "linkPlatformHealth": "Estado de plataforma",
     "linkAuditLogs": "Registro de eventos",
     "linkInstallations": "Instalaciones",
-    "linkSupport": "Soporte"
+    "linkSupport": "Soporte",
+    "observedAtLabel": "Última comprobación: {time}",
+    "healthUnknownLabel": "Desconocido",
+    "healthReasons": {
+      "stale_service_observations": "Algunas observaciones de servicio son más antiguas que la ventana de frescura.",
+      "no_service_observations": "Aún no hay observaciones de servicio disponibles.",
+      "services_unobserved": "Los servicios están registrados pero aún no observados. El estado permanece desconocido.",
+      "health_center_rpc_missing": "La salud de la plataforma en Core no está disponible en esta sesión.",
+      "health_center_parse_failed": "No se pudieron interpretar los datos de salud de la plataforma."
+    },
+    "learning": {
+      "patterns": {
+        "detections": "{count} detecciones"
+      }
+    }
   },
   "platformHealthOperationsCenter": {
     "loadErrorTitle": "No se pudo cargar el estado de plataforma",
     "loadErrorMessage": "No se pudieron verificar las señales de salud. Inténtalo de nuevo o comprueba el acceso de Platform Admin.",
     "retry": "Reintentar",
-    "unknownVerified": "Estado: desconocido / no se puede verificar hasta confirmar una señal de salud."
+    "unknownVerified": "Estado: desconocido / no se puede verificar hasta confirmar una señal de salud.",
+    "notMeasured": "No medido",
+    "noVerifiedDeployment": "No hay evidencia de despliegue verificada. El estado permanece desconocido.",
+    "orgScopeNote": "Organizaciones contadas desde empresas cliente de Core (no plataforma). Pueden incluirse internas, staging, piloto y comerciales cuando existan.",
+    "subscriptionScopeNote": "Suscripciones contadas desde filas Core con estado active o trial.",
+    "monitoringEmptyTitle": "Sin incidentes ni alertas registrados",
+    "monitoringEmptyBody": "Las tablas de incidentes y alertas están vacías. Esto no demuestra que los servicios estén sanos: significa que aún no hay eventos de supervisión registrados.",
+    "emptyState": "La supervisión de incidentes y alertas aún no tiene eventos registrados. El estado del servicio permanece desconocido hasta que haya observaciones."
   },
   "driftHub": {
     "tabsAria": "Pestañas de Operaciones",
