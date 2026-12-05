@@ -2,7 +2,10 @@ AIPIFY EMAIL STUDIO V1 — REMAINING ORIGINAL REQUIREMENTS COMPLETION — Agent 
 Date: 2026-12-05
 Branch: agent/email-studio-v1-remaining-completion
 COMPLETE: false
-CODE_LIVE: pending PR merge
+CODE_LIVE: true
+PR: https://github.com/aipify-project/aipify-platform/pull/865 MERGED
+HEAD / merge: 2fe7c50c3d3c3d65bfc875e78feae02cfcb292bc
+OWNER_QA: VISUAL_QA_BLOCKED
 Accepted baseline: #860 / #863 LIVE; Production deploy success reported; Core persistence/isolation/history/activation/contract PASS (not re-run beyond targeted delta).
 
 ======================================================================
