@@ -56,6 +56,14 @@ docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
 docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
   SHA256: 623c314ee39f8bd44618bbea56420a2db8889daf76a9cd175a901c985fad5bb3
 
+Immutable blobs (eb493189abd694aa9c7d175e9fd488ff9531ece7):
+  YES_G: https://github.com/aipify-project/aipify-platform/blob/eb493189abd694aa9c7d175e9fd488ff9531ece7/supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+  YES_E seed: https://github.com/aipify-project/aipify-platform/blob/eb493189abd694aa9c7d175e9fd488ff9531ece7/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_seed_v1.sql
+  YES_E verify: https://github.com/aipify-project/aipify-platform/blob/eb493189abd694aa9c7d175e9fd488ff9531ece7/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_verify_v1.sql
+  YES_E cleanup: https://github.com/aipify-project/aipify-platform/blob/eb493189abd694aa9c7d175e9fd488ff9531ece7/docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
+  Agent2 handoff: https://github.com/aipify-project/aipify-platform/blob/eb493189abd694aa9c7d175e9fd488ff9531ece7/docs/platform/AIPIFY_AGENT2_COMMERCIAL_READ_V2_HANDOFF.text
+
+
 ========================================================================
 YES_F HOLD — historical agreement + enforcement
 ========================================================================
