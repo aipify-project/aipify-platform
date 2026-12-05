@@ -1,0 +1,60 @@
+AIPIFY — STAGING APPLY RESULT
+TITLE: Platform Health Operations Center RPC ensure (fail-closed) V1
+DATE: 2026-12-05
+ENVIRONMENT: Staging only (auedugihkduoaikfusqe)
+TOKEN: YES_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1
+IMMUTABLE_COMMIT: 34b242cc9a1214eb6ff752d249a8d93b2e9a3359
+VERDICT: STAGING_PASS
+
+## SHA256 verification (pre-apply — all matched)
+
+```
+596dccd280eb89cd2f8b3d57e13e0a79c819a3cb7ad876f37f963cb4dd0438ef  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql
+bce0aa1431ff1802e0f048848f79a97e1b80db0b4dec93703dd2dc0458cbd857  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_rollback.sql
+3e8d7b312465e34dd2f34e03ecc4b28c71a1dadd4d90aaee45741ef568b5404a  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql
+```
+
+## Apply
+
+- Project ref: auedugihkduoaikfusqe (Staging)
+- Forward SQL applied once via Supabase Management API database/query
+- Apply response: [] (success)
+- Production project qbcqoixhrvhnuwphefvw: NOT touched
+- No hotfix / no rollback / no pilot configuration changes
+- No synthetic seed inserts
+
+## Verify SQL result
+
+```
+get_rpc_exists=true
+action_rpc_exists=true
+incidents_table_exists=true
+alerts_table_exists=true
+```
+
+## Functional probes (read-only)
+
+```
+get_rpc_exists=true
+action_rpc_exists=true
+incidents_table_exists=true
+alerts_table_exists=true
+derive_returns_unknown=true
+uptime_null_literal=true
+```
+
+Fail-closed contract present: service status default returns `unknown`; `platform_uptime_pct` null literal retained (no invent-green 99.9).
+
+## Explicit non-actions
+
+- No Production SQL
+- No automatic rollback
+- No builds / redeploys
+- No pilot configuration changes
+- Unknown remains unknown
+
+## Next
+
+Return sealed Production YES pack. Production apply requires separate exact owner YES.
+
+END OF RESULT.

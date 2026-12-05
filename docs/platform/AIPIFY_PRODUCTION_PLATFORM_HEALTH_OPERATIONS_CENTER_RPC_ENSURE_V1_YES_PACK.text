@@ -1,0 +1,75 @@
+AIPIFY — PRODUCTION YES PACK
+TITLE: Platform Health Operations Center RPC ensure (fail-closed) V1
+ENVIRONMENT: Production only (qbcqoixhrvhnuwphefvw) — apply ONLY with exact owner YES token below
+APPLY: Do not apply without exact owner YES token naming this pack
+PROPOSED_EXACT_YES_TOKEN: YES_PRODUCTION_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1
+
+## Purpose
+Ensure `get_platform_health_operations_center` / `perform_platform_health_operations_action` and health tables exist on Production, without inventing platform_uptime_pct or default-green service status. Real Core health data only. Unknown remains unknown.
+
+## Staging gate (PASSED)
+- Token: YES_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1
+- Staging ref: auedugihkduoaikfusqe
+- Immutable SQL commit: 34b242cc9a1214eb6ff752d249a8d93b2e9a3359
+- Apply RESULT: docs/platform/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_APPLY_RESULT.text
+- Verdict: STAGING_PASS (verify + fail-closed probes)
+
+## Root cause (Production QA)
+Owner Overview/Health showed `health_center_rpc_missing` / empty unavailable Health when Core RPC was absent. Phase 256 migration invents `v_uptime := 99.9` and defaults services to `operational` without verified observation — forbidden for operational green claims.
+
+## Immutable SQL commit (candidates)
+- Commit: `34b242cc9a1214eb6ff752d249a8d93b2e9a3359`
+- Tree: https://github.com/aipify-project/aipify-platform/tree/34b242cc9a1214eb6ff752d249a8d93b2e9a3359
+
+## Candidates (SHA256) — same sealed artifacts as Staging
+
+See `docs/platform/sql-candidates/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1.sha256.txt`
+
+```
+596dccd280eb89cd2f8b3d57e13e0a79c819a3cb7ad876f37f963cb4dd0438ef  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql
+bce0aa1431ff1802e0f048848f79a97e1b80db0b4dec93703dd2dc0458cbd857  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_rollback.sql
+3e8d7b312465e34dd2f34e03ecc4b28c71a1dadd4d90aaee45741ef568b5404a  docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql
+```
+
+- Forward: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1.sql
+- Rollback: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_rollback.sql (nondestructive; restores phase256 invent-green shapes; does not drop tables)
+- Verify: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/sql-candidates/20261205183000_staging_platform_health_operations_center_rpc_ensure_v1_verify.sql
+- Staging YES PACK: https://github.com/aipify-project/aipify-platform/blob/34b242cc9a1214eb6ff752d249a8d93b2e9a3359/docs/platform/AIPIFY_STAGING_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1_YES_PACK.text
+- Staging APPLY RESULT + this Production YES PACK: sealed in the commit that adds these docs (links updated after push)
+
+## Expected changes (Production)
+- CREATE TABLE IF NOT EXISTS for incidents/notes/alerts/deployments/audit
+- REPLACE helpers + get RPC: `platform_uptime_pct` null; service status default `unknown` (not operational)
+- REPLACE action RPC for incident/alert/deployment management
+- Grants to authenticated; notify pgrst reload
+- No demo seed inserts
+- No synthetic metrics or invented operational status
+
+## Prerequisites
+- Staging PASS recorded (this pack)
+- Production project ref confirmed: qbcqoixhrvhnuwphefvw
+- Verify all three SHA256 hashes before execution
+- Apply forward once; run verify SQL
+- No Staging re-apply from this pack
+- No automatic hotfix or rollback
+- No pilot configuration changes
+- No unnecessary builds
+
+## Authorization
+Owner YES with exact token:
+YES_PRODUCTION_PLATFORM_HEALTH_OPERATIONS_CENTER_RPC_ENSURE_V1
+
+## Postflight
+1. Run verify SQL (RPC + tables exist)
+2. Confirm derive returns `unknown`; uptime null literal present
+3. Call get RPC as platform admin — uptime null; services not invent-green
+4. Hit `/platform/operations/platform-health` and Overview health projection — no false operational green
+5. Record Production PASS; STOP
+
+## Rollback / recovery
+Apply rollback candidate only on separate owner YES — restores invent-green derive/uptime for recovery only; tables retained. No automatic rollback.
+
+## Explicit non-authority until YES
+This pack is sealed for owner authorization. Do not apply Production SQL until the exact YES token above is issued.
+
+END OF YES PACK.
