@@ -14,6 +14,7 @@
     },
     "nav": {
       "product": "Producto",
+      "salesPartner": "Sales Partner",
       "how": "Cómo funciona",
       "pricing": "Precios",
       "faq": "FAQ",
@@ -22,6 +23,12 @@
       "language": "Idioma",
       "languageMenu": "Elegir idioma",
       "languageSwitchFailed": "El cambio de idioma falló. Inténtalo de nuevo."
+    },
+    "moreProducts": {
+      "title": "También de Aipify",
+      "salesPartnerTitle": "Sales Partner",
+      "salesPartnerBody": "Sales Partner ayuda a los comercios a crear su propia red de vendedores para sus productos — separado de Growth Partners.",
+      "salesPartnerCta": "Explorar Sales Partner"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -1025,11 +1032,13 @@
       "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
       "howTitle": "How it works",
       "howSteps": [
-        "Connect a supported store or configure products in Aipify.",
-        "Set products, capacity, and commission rules.",
-        "Recruit and approve sellers.",
-        "Share branded links and materials.",
-        "Track verified sales and settle commissions honestly."
+        "Conecta una tienda compatible o configura productos compatibles en Aipify.",
+        "Importa borradores de productos y revísalos antes de publicarlos.",
+        "Configura comisiones por producto y variante.",
+        "Personaliza y publica una página de captación cuando esté autorizado.",
+        "Aprueba vendedores dentro de tu capacidad de plazas.",
+        "Comparte enlaces y materiales específicos por vendedor.",
+        "Sigue ventas verificadas y revisa comisiones."
       ],
       "experienceTitle": "Seller and admin experience",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -1085,6 +1094,8 @@
       "finalCta": "Contact Aipify",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
+      "integrationsTitle": "Integraciones",
+      "illustrationBadge": "Ilustrativo",
       "tiktokOmittedNote": "TikTok Shop is an internal future idea only and is not claimed as available here."
     }
   }

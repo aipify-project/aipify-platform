@@ -8255,6 +8255,7 @@
     },
     "nav": {
       "product": "Product",
+      "salesPartner": "Sales Partner",
       "how": "How it works",
       "pricing": "Pricing",
       "faq": "FAQ",
@@ -8263,6 +8264,12 @@
       "language": "Language",
       "languageMenu": "Choose language",
       "languageSwitchFailed": "Language switch failed. Please try again."
+    },
+    "moreProducts": {
+      "title": "Also available from Aipify",
+      "salesPartnerTitle": "Sales Partner",
+      "salesPartnerBody": "Sales Partner helps merchants build their own seller network for their products — separate from Growth Partners.",
+      "salesPartnerCta": "Explore Sales Partner"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -8802,11 +8809,13 @@
       "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
       "howTitle": "How it works",
       "howSteps": [
-        "Connect a supported store or configure products in Aipify.",
-        "Set products, capacity, and commission rules.",
-        "Recruit and approve sellers.",
-        "Share branded links and materials.",
-        "Track verified sales and settle commissions honestly."
+        "Connect a supported store or configure supported products in Aipify.",
+        "Import draft products and review them before they go live.",
+        "Configure product and variant commissions.",
+        "Brand and publish a recruitment page where authorized.",
+        "Approve sellers within your seat allowance.",
+        "Share seller-specific links and materials.",
+        "Follow verified sales and review commissions."
       ],
       "experienceTitle": "Seller and admin experience",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -8853,6 +8862,22 @@
         {
           "q": "How do I buy a package?",
           "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+        },
+        {
+          "q": "Who pays seller commissions?",
+          "a": "The merchant funds product-sales commissions according to their program rules. Aipify subscription fees are separate from seller commissions."
+        },
+        {
+          "q": "What happens on returns or refunds?",
+          "a": "Verified sales states stay distinct. Refunded or cancelled sales do not create duplicate commissions."
+        },
+        {
+          "q": "How do sellers access the program?",
+          "a": "Merchants approve applicants within capacity. Sellers then receive seller-specific links and materials for approved products."
+        },
+        {
+          "q": "How do I get started?",
+          "a": "Request Sales Partner access through support. Live checkout opens when payment gates are confirmed — capacity information is shown honestly meanwhile."
         }
       ],
       "trustTitle": "Privacy and trust",
@@ -8862,6 +8887,8 @@
       "finalCta": "Contact Aipify",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
+      "integrationsTitle": "Integrations",
+      "illustrationBadge": "Illustrative",
       "tiktokOmittedNote": "TikTok Shop is an internal future idea only and is not claimed as available here."
     }
   }

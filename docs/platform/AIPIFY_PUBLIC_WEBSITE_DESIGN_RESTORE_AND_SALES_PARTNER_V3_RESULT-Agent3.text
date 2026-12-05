@@ -1,0 +1,77 @@
+AIPIFY_PUBLIC_WEBSITE_DESIGN_RESTORE_AND_SALES_PARTNER_V3 — RESULT
+Agent 3 | Aipify Group AS | 2026-12-05
+Branch: agent/public-website-design-restore-sales-partner-v3-20261205
+Worktree: aipify-public-website-design-restore-v3-agent3
+STOP after report. DO NOT merge/LIVE until owner visual Preview approval.
+
+======================================================================
+BASELINE / #886 SHAs
+======================================================================
+  origin/main (start): 20bb513099a3010d802b4969d55adbff914293fd  (#886 merge)
+  #886 merge parents:  f572809ce24671b20a55bbdf5a1c26e4f77b87d8  (main before #886)
+                       ac22d7c7bb3e739bc67895173cfe7ace496d2c68  (#886 tip)
+  Design baseline:     f572809ce (approved Kompis Web / Buddy Web public composition)
+  Implementation tip before merge recorded in brief: 3bb9bc261 (inside #886)
+
+======================================================================
+CHANGE MATRIX (surgical)
+======================================================================
+  File | Baseline | #886 regression | V3 action
+  -----|----------|-----------------|----------
+  app/(kompis-sales)/page.tsx | KompisWebSalesPage | PublicPlatformHome text shell | RESTORED baseline page
+  app/(kompis-sales)/layout.tsx | no Companion | WebsiteCompanionAssistant mount | PRESERVED (#886 valid fix)
+  app/(kompis-sales)/sales-partner/page.tsx | n/a | new route + plain chrome | KEEP route; restyle via sales chrome
+  components/.../KompisWebSalesPage.tsx | approved hero/nav | hardcoded EN Sales Partner link | localized nav + additive moreProducts card
+  components/.../KompisWebSalesChrome.tsx | approved chrome | no SP link | additive Sales Partner nav/footer
+  PublicPlatformHome/Chrome/css | n/a | new narrow design system | REMOVED
+  SalesPartnerLandingPage.tsx | n/a | public-platform text cards | rebuilt on kompis-web-sales tokens + SP visual asset
+  SalesPartnerCalculator.tsx | n/a | public-platform calc | restyled; samples 10×3×500 / 50×3×500
+  lib/.../calculator+plans | n/a | capacity from Core LEVEL_REQUIREMENTS | PRESERVED (checkout remain closed)
+  locales/*/marketing.json | kompisWebSales | +publicPlatform | additive nav/moreProducts/howSteps/FAQ keys
+  app/sitemap.ts | no SP | +SP +kompis-web | keep /sales-partner; drop /kompis-web (baseline redirect)
+
+  Preserved later commits: Email Studio #883, Shopify #885, billing/APP/knowledge — untouched
+  /kompis-web → / permanent redirect: baseline intentional (canonical Buddy Web = `/`)
+
+======================================================================
+A–I ACCEPTANCE (code)
+======================================================================
+  A Hero — PASS (kompis-web-sales hero + /brand/sales-partner-product-visual.png)
+  B Segments — PASS (feature-strip cards)
+  C Integrations — PASS (honest Shopify pending; TikTok omitted)
+  D How-it-works — PASS (7 steps)
+  E Product demo — PASS (illustrative badge + experience cards; no fake dashboards)
+  F Recruitment — covered in how/demo copy (brand/publish/approve)
+  G Calculator — PASS (interactive; 15_000 / 75_000 unit proof)
+  H Pricing — PASS (50-seller BEST CHOICE; interest CTA; purchaseUiAllowed=false)
+  I FAQ + final CTA + footer — PASS (sales chrome FAQ + final)
+
+======================================================================
+KOMPIS
+======================================================================
+  Mount: PRESERVED in (kompis-sales)/layout.tsx
+  Frozen Website Kompis Public Chain: not modified
+  ANSWER_E2E_NOT_RUN (no paid calls)
+  OWNER_QA: open launcher on Preview home + /sales-partner after deploy
+
+======================================================================
+TESTS (once)
+======================================================================
+  npx tsx lib/marketing/public-platform/public-platform.contract.test.ts → PASS
+  npx tsx lib/marketing/kompis-web-sales/sales-chrome-routes.test.ts → PASS
+  npx tsx lib/marketing/kompis-web-sales/plans-from-catalog.test.ts → PASS
+  npx tsx lib/marketing/public-brand-shell-correction.test.ts → PASS
+
+======================================================================
+STATUS FLAGS
+======================================================================
+  CODE_READY: YES (pending PR green checks)
+  VISUAL_EVIDENCE: PENDING_PREVIEW (screenshots after Preview URL)
+  OWNER_VISUAL_APPROVAL: PENDING
+  PRODUCTION_LIVE: NO
+  OVERALL_COMPLETE: NO
+
+  Checkout/prices: still Agent 1 gated (interest CTA only)
+
+END.
+STOP — await owner Preview visual approval before merge/LIVE.

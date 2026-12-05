@@ -708,6 +708,7 @@
     },
     "nav": {
       "product": "Продукт",
+      "salesPartner": "Sales Partner",
       "how": "Як це працює",
       "pricing": "Ціни",
       "faq": "FAQ",
@@ -716,6 +717,12 @@
       "language": "Мова",
       "languageMenu": "Оберіть мову",
       "languageSwitchFailed": "Зміну мови не вдалося. Спробуйте ще раз."
+    },
+    "moreProducts": {
+      "title": "Також від Aipify",
+      "salesPartnerTitle": "Sales Partner",
+      "salesPartnerBody": "Sales Partner допомагає продавцям будувати власну мережу продавців для своїх товарів — окремо від Growth Partners.",
+      "salesPartnerCta": "Ознайомитися з Sales Partner"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -1259,11 +1266,13 @@
       "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
       "howTitle": "How it works",
       "howSteps": [
-        "Connect a supported store or configure products in Aipify.",
-        "Set products, capacity, and commission rules.",
-        "Recruit and approve sellers.",
-        "Share branded links and materials.",
-        "Track verified sales and settle commissions honestly."
+        "Підключіть підтримуваний магазин або налаштуйте підтримувані продукти в Aipify.",
+        "Імпортуйте чернетки продуктів і перегляньте їх перед публікацією.",
+        "Налаштуйте комісії для продуктів і варіантів.",
+        "Оформте бренд і опублікуйте сторінку рекрутингу, коли це дозволено.",
+        "Схвалюйте продавців у межах ліміту місць.",
+        "Діліться посиланнями й матеріалами для конкретних продавців.",
+        "Відстежуйте підтверджені продажі та переглядайте комісії."
       ],
       "experienceTitle": "Seller and admin experience",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -1319,6 +1328,8 @@
       "finalCta": "Contact Aipify",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
+      "integrationsTitle": "Інтеграції",
+      "illustrationBadge": "Ілюстративно",
       "tiktokOmittedNote": "TikTok Shop is an internal future idea only and is not claimed as available here."
     }
   }

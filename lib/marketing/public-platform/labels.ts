@@ -96,6 +96,8 @@ export type SalesPartnerLandingLabels = {
   finalCta: string;
   distinctFromGrowth: string;
   shopifyStatus: string;
+  integrationsTitle: string;
+  illustrationBadge: string;
   tiktokOmittedNote: string;
 };
 
@@ -319,6 +321,8 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.shopifyStatus,
         "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
       ),
+      integrationsTitle: str(sp.integrationsTitle, "Integrations"),
+      illustrationBadge: str(sp.illustrationBadge, "Illustrative"),
       tiktokOmittedNote: str(
         sp.tiktokOmittedNote,
         "TikTok Shop is an internal future idea only and is not claimed as available here.",

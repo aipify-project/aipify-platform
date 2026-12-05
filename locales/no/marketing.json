@@ -8520,6 +8520,7 @@
     },
     "nav": {
       "product": "Produkt",
+      "salesPartner": "Sales Partner",
       "how": "Slik fungerer det",
       "pricing": "Priser",
       "faq": "FAQ",
@@ -8528,6 +8529,12 @@
       "language": "Språk",
       "languageMenu": "Velg språk",
       "languageSwitchFailed": "Språkbytte feilet. Prøv igjen."
+    },
+    "moreProducts": {
+      "title": "Også fra Aipify",
+      "salesPartnerTitle": "Sales Partner",
+      "salesPartnerBody": "Sales Partner hjelper handelsbedrifter å bygge eget selgernettverk for egne produkter — atskilt fra Growth Partners.",
+      "salesPartnerCta": "Utforsk Sales Partner"
     },
     "hero": {
       "eyebrow": "Aipify Kompis Web",
@@ -9067,11 +9074,13 @@
       "segmentBusiness": "Businesses — build an ambassador or partner sales layer around your offerings.",
       "howTitle": "Slik fungerer det",
       "howSteps": [
-        "Connect a supported store or configure products in Aipify.",
-        "Set products, capacity, and commission rules.",
-        "Recruit and approve sellers.",
-        "Share branded links and materials.",
-        "Track verified sales and settle commissions honestly."
+        "Koble til en støttet butikk eller konfigurer støttede produkter i Aipify.",
+        "Importer produktutkast og gjennomgå dem før de publiseres.",
+        "Sett provisjon for produkter og varianter.",
+        "Merk og publiser en rekrutteringsside der det er autorisert.",
+        "Godkjenn selgere innen setegrensen.",
+        "Del selgerspesifikke lenker og materiell.",
+        "Følg verifiserte salg og gjennomgå provisjoner."
       ],
       "experienceTitle": "Seller and admin experience",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -9127,6 +9136,8 @@
       "finalCta": "Kontakt Aipify",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
       "shopifyStatus": "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
+      "integrationsTitle": "Integrasjoner",
+      "illustrationBadge": "Illustrerende",
       "tiktokOmittedNote": "TikTok Shop is an internal future idea only and is not claimed as available here."
     }
   }
