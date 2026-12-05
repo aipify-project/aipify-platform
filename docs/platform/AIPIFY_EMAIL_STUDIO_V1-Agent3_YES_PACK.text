@@ -1,0 +1,73 @@
+AIPIFY EMAIL STUDIO V1 — Agent 3 — YES PACK
+Status: READY_FOR_OWNER_YES (not applied)
+Date: 2026-12-05
+Scope: Protected Core persistence for tenant Email Studio drafts/active versions only.
+Transport / actual email send: NOT included (remains fail-closed).
+
+======================================================================
+1. WHAT THIS YES AUTHORIZES
+======================================================================
+- Apply the Email Studio persistence candidate SQL below to the named environment only.
+- Create table email_studio_template_versions (+ indexes) for organization/program scoped drafts and active versions.
+- Does NOT enable EMAIL_STUDIO_PERSISTENCE_ACTIVATED / PUBLISH / TEST_SEND flags.
+- Does NOT authorize Staging or Production email transport.
+- Does NOT authorize DNS, provider accounts, secrets, Stripe, or Support Center redesign.
+- Follow-up owner YES still required to flip activation flags and ship RPCs.
+
+======================================================================
+2. CANDIDATE FILES (committed)
+======================================================================
+Candidate:
+  supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+  SHA256: 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+
+Rollback / recovery:
+  supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+  SHA256: fe7a3f4097a6fb14f66649514654f972c352041b10b0e1c8acb2741e27aff957
+
+RESULT:
+  docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_RESULT.text
+
+======================================================================
+3. TARGET ENVIRONMENTS (owner must name exactly one per YES)
+======================================================================
+Staging project ref: auedugihkduoaikfusqe
+Production project ref: qbcqoixhrvhnuwphefvw
+Default recommendation for first apply: Staging only.
+
+======================================================================
+4. PREFLIGHT
+======================================================================
+- Confirm candidate SHA256 matches above.
+- Confirm GitHub commit SHA on the approval includes both candidate files.
+- Confirm no Production synthetic fixtures.
+- Confirm transport gates remain false after apply.
+- Confirm Support Center / Communication Center V3 work is not replayed.
+
+======================================================================
+5. POSTFLIGHT
+======================================================================
+- \d public.email_studio_template_versions exists
+- Unique partial indexes for one draft + one active per org/program/template/locale
+- Table revoked from anon/authenticated; service_role only
+- APP still shows persistenceBlocked until separate activation YES
+- No outbox rows created by this SQL
+
+======================================================================
+6. REQUIRED OWNER TOKEN FORMAT
+======================================================================
+YES EMAIL_STUDIO_PERSISTENCE_V1 <ENV> <FULL_SHA256_OF_CANDIDATE>
+
+Example (Staging):
+YES EMAIL_STUDIO_PERSISTENCE_V1 STAGING 770dde229ffe82b8f122e2696019e940f567f9af86b69281eb0bc82510b12ed0
+
+======================================================================
+7. EXPLICITLY NOT AUTHORIZED BY THIS PACK
+======================================================================
+- Actual email send (Staging or Production)
+- Provider webhook / DNS / From-domain verification writes
+- Flipping EMAIL_STUDIO_*_ACTIVATED flags
+- Language Center workstream
+- Support Center redesign
+
+END OF YES PACK.

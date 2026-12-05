@@ -424,12 +424,25 @@ function escapeHtml(value: string): string {
     .replace(/>/g, "&gt;");
 }
 
+export type RenderSalesPartnerEmailContentOverrides = {
+  subject?: string;
+  intro?: string;
+  ctaLabel?: string;
+  signature?: string;
+  preheader?: string;
+};
+
 export type RenderSalesPartnerEmailInput = {
   templateKey: string;
   locale: string;
   branding: SalesPartnerWhiteLabelBranding;
   variables?: Record<string, string>;
   ctaHref?: string | null;
+  /**
+   * Tenant Email Studio draft overrides — never mutate Aipify Original templates.
+   * Server renderer still appends the locked Aipify system footer.
+   */
+  contentOverrides?: RenderSalesPartnerEmailContentOverrides;
   /**
    * Promotional Growth Partner recruitment CTA in shared footer.
    * Default false — contractual/lifecycle notices stay neutral until
@@ -467,15 +480,28 @@ export function renderSalesPartnerSystemEmail(
   if (!template) return { ok: false, reason: "unknown_template" };
 
   const vars = input.variables ?? {};
-  const subject = applyVars(pickLocale(template.defaultSubject, input.locale), vars).replace(
+  const overrides = input.contentOverrides;
+  const subjectSource =
+    overrides?.subject?.trim() || pickLocale(template.defaultSubject, input.locale);
+  const introSource =
+    overrides?.intro?.trim() || pickLocale(template.defaultIntro, input.locale);
+  const ctaLabelSource =
+    overrides?.ctaLabel?.trim() || pickLocale(template.defaultCtaLabel, input.locale);
+  const subject = applyVars(subjectSource, vars).replace(
     /&lt;|&gt;|&amp;|&quot;|&#39;/g,
     (m) =>
       ({ "&lt;": "<", "&gt;": ">", "&amp;": "&", "&quot;": '"', "&#39;": "'" } as Record<string, string>)[
         m
       ] ?? m,
   );
-  const intro = applyVars(pickLocale(template.defaultIntro, input.locale), vars);
-  const ctaLabel = applyVars(pickLocale(template.defaultCtaLabel, input.locale), vars);
+  const intro = applyVars(introSource, vars);
+  const ctaLabel = applyVars(ctaLabelSource, vars);
+  const signatureOverride = overrides?.signature?.trim()
+    ? applyVars(overrides.signature.trim(), vars)
+    : "";
+  const preheader = overrides?.preheader?.trim()
+    ? applyVars(overrides.preheader.trim(), vars)
+    : "";
   const ctaHref = input.ctaHref?.trim() || null;
   if (ctaHref) {
     try {
@@ -511,7 +537,16 @@ export function renderSalesPartnerSystemEmail(
       ? `<p style="margin:24px 0;"><a href="${escapeHtml(ctaHref)}" style="display:inline-block;background:${primary};color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;">${ctaLabel}</a></p>`
       : "";
 
+  const signatureBlock = signatureOverride
+    ? `<p style="margin:28px 0 0;font-size:13px;color:#475569;white-space:pre-line;">${signatureOverride}</p>`
+    : `<p style="margin:28px 0 0;font-size:13px;color:#475569;">${company}${support ? `<br/>${support}` : ""}</p>`;
+
+  const preheaderBlock = preheader
+    ? `<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">${preheader}</div>`
+    : "";
+
   const html = `<!DOCTYPE html><html><body style="margin:0;background:#F7F6F3;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">
+  ${preheaderBlock}
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#F7F6F3;padding:24px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" style="max-width:560px;background:#ffffff;border-radius:16px;padding:28px 24px;border:1px solid #e2e8f0;">
@@ -520,7 +555,7 @@ export function renderSalesPartnerSystemEmail(
           <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0f172a;">${escapeHtml(subject)}</h1>
           <p style="margin:0 0 12px;font-size:15px;line-height:1.6;">${intro}</p>
           ${ctaBlock}
-          <p style="margin:28px 0 0;font-size:13px;color:#475569;">${company}${support ? `<br/>${support}` : ""}</p>
+          ${signatureBlock}
           <p style="margin:12px 0 0;font-size:11px;color:#94a3b8;">
             ${terms ? `<a href="${terms}" style="color:#94a3b8;">Terms</a>` : ""}
             ${terms && privacy ? " · " : ""}
@@ -535,12 +570,13 @@ export function renderSalesPartnerSystemEmail(
 
   const plainText = [
     subject,
+    preheader ? `\n${preheader}` : "",
     "",
-    pickLocale(template.defaultIntro, input.locale),
+    introSource,
     ctaHref ? `\n${ctaLabel}: ${ctaHref}` : "",
     "",
-    company,
-    support,
+    signatureOverride || company,
+    signatureOverride ? "" : support,
     systemFooter.plainText.trim(),
   ]
     .filter((line) => line !== "")
