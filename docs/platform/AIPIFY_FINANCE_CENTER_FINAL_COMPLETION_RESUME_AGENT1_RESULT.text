@@ -2,7 +2,7 @@
 Date: 2026-12-05
 Repo: aipify-project/aipify-platform
 Worktree branch: agent1/finance-center-final-completion-20261205
-Follow-up PR: https://github.com/aipify-project/aipify-platform/pull/846 · commit `bf3fa7540`
+Follow-up PR: https://github.com/aipify-project/aipify-platform/pull/846 MERGED · merge SHA `5d72847bc21f043da6a2dbde7c5e5f57390ffea0`
 Feature owner: PLATFORM ADMIN
 Prior accepted: PR #827 LIVE · synthetic archive #837 PASS · PR #842 MERGED PASS
 
@@ -64,8 +64,8 @@ SQL candidates not authored this round (DRAFT pack); no apply.
 - No tsc/full CI re-litigation of #842
 
 ## 6. Release of this diff
-- Locales + contract docs + this RESULT → PR from `agent1/finance-center-final-completion-20261205`
-- Auto-merge when required checks green; ordinary Production thereafter
+- Locales + contract docs + this RESULT → PR #846 MERGED to main (`5d72847bc`)
+- Ordinary Production deploy follows Vercel main pipeline (no extra rebuild requested)
 - No SQL / Stripe / economic writes in this PR
 
 ## 7. Owner visual QA paths (exact)
@@ -95,7 +95,7 @@ VISUAL_PASS: owner only after checklist. Agent does not claim authenticated VISU
 1. Owner visual QA completion
 2. Phase B Core SQL candidate authoring + sealed YES (Staging first) for MRR/ARR/series
 3. Optional FX YES before cross-currency totals
-4. Merge/LIVE of this localization+docs PR when checks green
+4. Ordinary Production alias refresh for #846 via main pipeline (no agent rebuild)
 
 ## 9. Prior #842 corrections
 Accepted PASS (not re-litigated): Sales honesty, SaaS invoices, payment status inactive, audit display, provider cards, SPA under Subscriptions, design width/icons.
