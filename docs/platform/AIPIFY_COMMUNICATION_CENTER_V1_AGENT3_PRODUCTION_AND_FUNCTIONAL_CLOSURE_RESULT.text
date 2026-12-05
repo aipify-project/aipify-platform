@@ -1,0 +1,118 @@
+AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_PRODUCTION_AND_FUNCTIONAL_CLOSURE_RESULT
+======================================================================
+Agent: Agent 3
+Approved docs commit baseline: 96b3ade0dd9030457a10d0005cc39f4f4afe46f6
+env Production applies: qbcqoixhrvhnuwphefvw
+email=forbidden · push=forbidden · Stripe=forbidden
+Presence Stack: not reinstalled · no destructive VOC data ops
+
+======================================================================
+FUNCTIONAL_COMPLETE
+======================================================================
+PARTIAL → Core messaging/VOC/presence unread functional paths live.
+Seller groups in-panel editor not Core-backed (blocked).
+Bounded Staging harness T01–T12 PASS; T13–T30 owner visual/50-seller gated.
+
+======================================================================
+DESIGN_COMPLETE
+======================================================================
+YES for shipped panel surfaces: Light Enterprise cards, purple icon chips,
+green selected outlines, icon+text status, compact CTAs, no dash KPI placeholders,
+explicit unverified copy when Core counts unavailable.
+
+======================================================================
+LAYOUT_COMPLETE
+======================================================================
+YES: AppLayoutClasses 1560px; desktop 4/8 split; mobile conversation back stack.
+
+======================================================================
+I18N_COMPLETE
+======================================================================
+YES for touched Communication Center strings in en/no/sv/da/pl/uk (+ es extended).
+Dynamic registry reused via getCustomerAppDictionaryForSplits.
+
+======================================================================
+CORE_INTEGRATION_COMPLETE
+======================================================================
+YES for reused single Communication Core planes:
+  TCM messages · Presence notifications · Communications announcements surface ·
+  Seller directory (/api/app/sales-partner/sellers) · VOC feedback ·
+  delivery status labels · tenant isolation.
+NO parallel communication system introduced.
+Seller-groups Core RPC: NOT present — remaining YES below.
+
+======================================================================
+VISUAL_QA_COMPLETE
+======================================================================
+NO — owner visual QA / 50-seller screenshot pack still required (D15).
+Do not treat typecheck or harness PASS as VISUAL_PASS.
+
+======================================================================
+OWNER_REQUIREMENTS_COMPLETE
+======================================================================
+NO — remaining blockers listed below.
+
+======================================================================
+STEP 1 — VOC PRODUCTION
+======================================================================
+YES_APPLY_PRODUCTION_VOC_FEEDBACK_CORE_SYNC → PASS
+SHA verified:
+  base  8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
+  align 288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
+Capture dir:
+  docs/platform/sql-candidates/captures/production_cc_v1_preapply_1796415428453/
+Apply: one transaction begin; base; align; commit
+VOC row_count preserved: 0 → 0
+Postflight: insights no greatest(17); notify pending; active admin; helper grants=0;
+            submit still _app_resolve_customer_tenant_for_auth
+Rollback file sealed (execution requires separate YES; prefer captured defs restore):
+  staging_voc_feedback_core_sync_rollback_v1.sql
+  SHA256=247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
+
+======================================================================
+STEP 2 — PRODUCTION LIST UNREAD
+======================================================================
+YES_APPLY_PRESENCE_NOTIFICATIONS_UNREAD_READ_AT_ALIGN_PRODUCTION → PASS
+SHA256=9ba3d2231c4b88cd6714a8359ebb6ab242b5d8198c65a301cf73b2c6c6d01456
+Captured prior list_presence_notifications def+ACL
+Postflight protections: dedupe · is_test · archived_at is null · read_at is null ·
+  tenant auth · distinct on · unread_count read_at
+
+======================================================================
+STEP 3 — PRODUCTION INBOX UNREAD
+======================================================================
+YES_APPLY_PRESENCE_NOTIFICATION_INBOX_UNREAD_READ_AT_ALIGN_PRODUCTION → PASS
+depends=STEP_2_PASS
+SHA256=c4a9ae108215031cf5389c3e69ccab371bce0caa7369206c6c0ec49396095a6d
+Captured prior inbox def+ACL
+Postflight: dedupe · is_test · read_at · tenant · counts.unread read_at
+
+======================================================================
+STEP 4 — COMMUNICATION CENTER ORDINARY CODE
+======================================================================
+Seller directory wired into compose + seller KPI (authoritative active memberships).
+Announcements CTA reuses /app/communications (existing Core surface).
+Announcement KPI uses /api/app/communications overview when found.
+Seller groups remain disabled (no additive Core).
+Staging harness: scripts/cc-v1-staging-functional-harness.mjs → PASS (T01–T12)
+
+======================================================================
+EXACT REMAINING BLOCKERS + YES PACK
+======================================================================
+docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_REMAINING_AFTER_PRODUCTION_CLOSURE_YES_PACK.text
+
+1) YES_COMMUNICATION_CENTER_V1_SELLER_GROUPS_CORE_SQL
+   Additive seller-groups RPCs on existing Communication Core only — separate exact SQL YES
+2) YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
+   Owner screenshots / 50-seller visual acceptance (VISUAL_QA_COMPLETE)
+3) YES_BOUNDED_VOC_OR_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING
+   Still requires owner-named recipients/from/reply_to (no real email this pass)
+4) VOC Production rollback execution (if ever needed)
+   Separate YES; prefer restore from capture dir over destructive rollback SQL
+
+======================================================================
+STOPP
+======================================================================
+No real email/push. No Production customer fixtures. No Stripe.
+No Presence Stack reinstall. No unnecessary builds.
+END.

@@ -1845,12 +1845,23 @@
       "kpiAwaiting": "Очікує відповіді",
       "kpiConversations": "Розмови",
       "newMessage": "Нове повідомлення",
-      "newMessageHint": "Оберіть продавця з нещодавніх розмов. Повний пошук продавців з’явиться після YES каталогу.",
+      "newMessageHint": "Оберіть авторизованого активного продавця з каталогу програми.",
       "cancelCompose": "Скасувати",
       "subjectPlaceholder": "Тема",
       "announcementsUnavailable": "Оголошення ще недоступні в цій панелі.",
       "statusUnread": "Непрочитане",
-      "statusRead": "Прочитане"
+      "statusRead": "Прочитане",
+      "kpiSellers": "Продавці",
+      "kpiAnnouncements": "Оголошення",
+      "kpiUnavailable": "Ще недоступно",
+      "newAnnouncement": "Нове оголошення",
+      "sellerGroups": "Групи продавців",
+      "corePendingHint": "Групи продавців відкриються після адитивного ядра груп Communication Center. Чернетки та заплановане — на поверхні Комунікацій.",
+      "folderAnnouncements": "Оголошення",
+      "folderDrafts": "Чернетки",
+      "folderScheduled": "Заплановано",
+      "sellersUnavailable": "Кількість продавців з’явиться з авторитетним каталогом.",
+      "announcementsCountUnavailable": "Кількість оголошень з’явиться, коли ядро Комунікацій доступне для організації."
     }
   }
 }

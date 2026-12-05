@@ -105,20 +105,50 @@ export function buildSupportConversation(
   const entries: SupportConversationEntry[] = [];
 
   const messages = detail.messages ?? [];
-  if (messages.length > 0) {
-    for (const message of messages) {
-      if (message.visibility && message.visibility !== "customer_visible") continue;
-      entries.push(messageToEntry(message, labels));
-    }
-  } else {
+  const openingBody = (req.description_full || req.description || "").trim();
+  const visibleMessages = messages.filter(
+    (message) => !message.visibility || message.visibility === "customer_visible",
+  );
+
+  // Always keep the original customer submission visible. After Platform replies,
+  // Core often has only reply rows in messages[] while the opening text remains
+  // on the request description — never drop that chronology.
+  const openingAlreadyPresent =
+    openingBody.length > 0 &&
+    visibleMessages.some((message) => {
+      const body = (message.body || "").trim();
+      const role = (message.author_role || "").toLowerCase();
+      const isCustomer =
+        !role ||
+        (!role.includes("platform") &&
+          !role.includes("support") &&
+          !role.includes("aipify") &&
+          role !== "agent");
+      return isCustomer && body === openingBody;
+    });
+
+  if (openingBody.length > 0 && !openingAlreadyPresent) {
     entries.push({
       id: `opening:${req.id}`,
       kind: "message",
       side: "customer",
       author_name: req.created_by || labels.customerFallback,
-      body: req.description_full || req.description || labels.openingMessage,
+      body: openingBody,
       created_at: req.created_at,
     });
+  } else if (visibleMessages.length === 0) {
+    entries.push({
+      id: `opening:${req.id}`,
+      kind: "message",
+      side: "customer",
+      author_name: req.created_by || labels.customerFallback,
+      body: openingBody || labels.openingMessage,
+      created_at: req.created_at,
+    });
+  }
+
+  for (const message of visibleMessages) {
+    entries.push(messageToEntry(message, labels));
   }
 
   for (const event of detail.status_history ?? []) {

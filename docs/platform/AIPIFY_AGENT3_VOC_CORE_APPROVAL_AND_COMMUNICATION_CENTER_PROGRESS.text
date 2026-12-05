@@ -1,0 +1,27 @@
+AIPIFY_AGENT3_VOC_CORE_APPROVAL_AND_COMMUNICATION_CENTER_PROGRESS
+======================================================================
+Agent: Agent 3
+FINAL MINIMAL PATCH after review of commit db1448919.
+STOP before SQL apply. No Presence changes. No UI rebuild. No Production. No email/push.
+
+FINAL SEALED SHA256
+  base     = 8f233b770e964870e006540e537495316effdb56fcef9bcf0c7f1990413c7655
+  align    = 288cf86997a81bc2ca4c693d6017fd07870342a21c7f4163ff2464ba3c35829c
+  rollback = 247cb7fba0ae4b1a7766d1257e15d92f86f1c86ef60261f62dea1952f0d3851c
+
+MINIMAL PATCH ITEMS
+  1) get_voc_global_insights dollar quoting fixed (as $$ … $$;)
+  2) notify_customer always customer_notify_pending until authoritative Communication Core delivery verification
+  3) REVOKE only real _voc273_log_audit(uuid, text, text, jsonb) — defaults do not create a 3-arg overload
+  4) active super_admin / platform_admin status required (coalesce(status,'active')='active')
+  5) Structural SQL syntax validated; authenticated Staging postflight plan executable after YES apply
+
+YES PACK: docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_VOC_STAGING_YES_PACK.text
+TESTS: scripts/cc-v1-staging-voc-core-postflight-tests.mjs
+
+Presence Stack: untouched
+SQL apply: not run
+Production: not run
+
+STOPP.
+END.

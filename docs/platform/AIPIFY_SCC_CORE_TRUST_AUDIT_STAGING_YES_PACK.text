@@ -1,0 +1,120 @@
+AIPIFY_SCC_CORE_TRUST_AUDIT_STAGING_YES_PACK
+Agent 4 | 2026-12-04 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Option A from AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_STAGING_RESULT.
+target=auedugihkduoaikfusqe · production=NO
+No parallel audit · no substitute function · no Production SQL · no Stripe/payouts/email.
+
+────────────────────────────────────────
+A) SEALED FORWARD (exact)
+────────────────────────────────────────
+File:
+  supabase/migrations/candidates/20261204240000_core_trust_audit_events_staging_parity_v1.sql
+SHA256:
+  df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698
+
+Objects:
+  public.trust_audit_events
+    FK tenant_id → customers(id) ON DELETE CASCADE
+    FK installation_id → installations(id) ON DELETE SET NULL
+    FK user_id → auth.users(id) ON DELETE SET NULL
+    outcome check: success|failure|blocked|pending
+    RLS enabled; revoke all from public/authenticated/anon
+    index (tenant_id, created_at desc)
+    immutable trigger trust_audit_events_immutable → _trust_audit_immutable()
+  public.record_trust_audit_event(uuid, text, text, text, text, text, uuid, jsonb)
+    security definer; search_path=public
+    body verified equal to Production qbcqoixhrvhnuwphefvw
+    grant execute → authenticated, service_role
+    revoke → public, anon
+
+Source baseline (reference, not applied as whole Phase 19):
+  supabase/migrations/20260610600000_trust_architecture_phase19.sql
+  SHA256: e7c72fad9bb8b45f22011deeaeb9b00b1197be98008d480a101dbd5799613d54
+  Extract: table + immutable + record only.
+  Explicitly excluded: get_customer_security_overview, get_platform_trust_governance
+  (Staging lacks company_users; not required by sealed SCC V2).
+
+────────────────────────────────────────
+B) INSTALLATION ORDER
+────────────────────────────────────────
+1) Read-only preflight (section D) — STOP on any FAIL
+2) Apply forward file (section A) to auedugihkduoaikfusqe ONLY
+3) Postflight + function tests (section E)
+4) Do NOT apply SCC integrity V2 in this pack
+5) Do NOT apply rejected V1 (b7fd39a5…)
+
+────────────────────────────────────────
+C) ROLLBACK (exact)
+────────────────────────────────────────
+File:
+  scripts/staging/core-trust-audit-staging-rollback.sql
+SHA256:
+  759fcb80e421f414745f8f2b832fdb6abf46151da0c501aef6bb16682dc06eb1
+Drops: trigger, record_trust_audit_event, _trust_audit_immutable, trust_audit_events.
+Warning: removes audit rows created after forward apply.
+
+────────────────────────────────────────
+D) READ-ONLY PREFLIGHT (must PASS before apply)
+────────────────────────────────────────
+target == auedugihkduoaikfusqe
+forward sha256 == df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698
+rollback sha256 == 759fcb80e421f414745f8f2b832fdb6abf46151da0c501aef6bb16682dc06eb1
+to_regclass('public.customers') IS NOT NULL
+to_regclass('public.installations') IS NOT NULL
+to_regclass('public.trust_audit_events') IS NULL           (fresh install expected)
+to_regprocedure('public.record_trust_audit_event(uuid, text, text, text, text, text, uuid, jsonb)') IS NULL
+production project qbcqoixhrvhnuwphefvw not targeted
+Rejected SCC V1 not in this apply set
+
+Additional dependency scan (documented — not blocking this pack):
+  company_users ABSENT on Staging → security overview RPC excluded (OK)
+  SCC V2 still ABSENT (expected; separate YES after this)
+  Sealed SCC V2 unchanged: 3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+
+────────────────────────────────────────
+E) POSTFLIGHT + FUNCTION TESTS
+────────────────────────────────────────
+PF1 trust_audit_events exists + RLS=true
+PF2 record_trust_audit_event signature exists
+PF3 authenticated + service_role have EXECUTE; anon revoked
+PF4 UPDATE/DELETE on trust_audit_events raises immutable
+PF5 record_trust_audit_event with valid customers.id + outcome=success inserts row
+PF6 record_trust_audit_event with unknown tenant_id fails FK (tenant isolation)
+PF7 invalid outcome rejected
+PF8 md5(pg_get_functiondef(record…)) == Production baseline
+    Production fn md5 observed: bbcda1ba22ab7e432f4d654945f11c73
+    (re-check after apply; bodies must match)
+
+────────────────────────────────────────
+F) PRESERVED / FORBIDDEN
+────────────────────────────────────────
+SCC V2 sealed candidate NOT modified (3bb39be8…)
+Rejected V1 NEVER applied
+No hub rebuild · no PR required for this pack · no Vercel · no Production
+
+────────────────────────────────────────
+G) AFTER THIS PACK (next token — not this YES)
+────────────────────────────────────────
+Re-issue YES Staging SCC ledger settlements integrity V2
+  sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+Note: trust_audit_events.tenant_id FK → customers(id). Staging SYNTH
+sales_partner_programs.owner_tenant_id values currently do not exist in
+customers/organizations; SCC E2E after V2 must use a tenant_id that exists
+in public.customers (or map branding org→customer) or audit inserts fail FK.
+
+────────────────────────────────────────
+OWNER REPLY TOKEN
+────────────────────────────────────────
+YES Staging Core Trust Audit parity:
+  target=auedugihkduoaikfusqe
+  allow=SQL_TRUST_AUDIT_ONLY
+  production=NO
+  file=supabase/migrations/candidates/20261204240000_core_trust_audit_events_staging_parity_v1.sql
+  sha256=df55b3adfe7a3882945c630bb19d295ec4bdf489d9acd3bb7ebdda20f88f2698
+  rollback_file=scripts/staging/core-trust-audit-staging-rollback.sql
+  rollback_sha256=759fcb80e421f414745f8f2b832fdb6abf46151da0c501aef6bb16682dc06eb1
+  scc_v2_sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  scc_v2_apply=NO
+
+EXECUTED=false · SQL_APPLY=forbidden_until_owner_YES

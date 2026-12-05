@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "capture_dir": "docs/platform/sql-candidates/captures/production_cc_v1_preapply_1796415428453",
+  "voc": {
+    "rowCountBefore": 0,
+    "post": {
+      "row_count": 0,
+      "super_active": true,
+      "helper_grants": 0,
+      "notify_pending": true,
+      "no_caller_delivery": true,
+      "submit_app_resolve": true,
+      "insights_no_greatest": true
+    }
+  },
+  "list": {
+    "has_dedupe": true,
+    "has_is_test": true,
+    "has_archived_null": true,
+    "has_read_at_null": true,
+    "has_tenant": true,
+    "list_distinct_on": true,
+    "unread_count_read_at": true
+  },
+  "inbox": {
+    "has_dedupe": true,
+    "has_is_test": true,
+    "has_read_at_null": true,
+    "has_tenant": true,
+    "counts_unread": true
+  }
+}

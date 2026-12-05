@@ -1,0 +1,97 @@
+AIPIFY_COMMUNICATION_CENTER_OWNER_QA_CORRECTIONS_RESULT
+======================================================================
+Agent 3 · Owner Production QA corrections (04.12.2026 21:25–21:32)
+UTC: 2026-12-04T20:50:00Z
+COMPLETE=false (protected reply SQL sealed not applied; VOC Core OK — Production APP deploy pending)
+
+Retained owner PASS (not reopened):
+  APP/Platform notification clears · ticket create · Platform receive · Platform reply · APP receives Platform reply
+
+======================================================================
+P0 — CUSTOMER SUPPORT REPLY FK (ticket 4C60A877)
+======================================================================
+ROOT CAUSE (verified Production RO):
+  platform_support_ticket_messages.author_user_id
+    FK → auth.users(id)
+  reply_app_portal_support_request inserts
+    v_user_id = public.users.id from _apsr271_access_context()
+  Ticket creator:
+    public.users.id = 0f1ea9dd-… · auth_user_id = 0644bb1a-…
+  public.users.id is NOT in auth.users → FK violation on customer reply.
+
+Canonical identities (preserved):
+  APP message author_user_id     = public.users.id
+  Platform mirror author_user_id = auth.uid() (auth.users.id)
+  FK retained · no anonymous/fabricated authors · tenant isolation retained
+
+SQL YES (NOT APPLIED):
+  docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+  SHA256=7127f06d674b8cd4d057f4bc12d8f537c2569f58ada10abd1d471a19d643aea4
+  Rollback:
+  docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+  Token: YES_APPLY_STAGING_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+  Production apply requires separate named YES after Staging two-way PASS.
+
+Ordinary code (this pass):
+  API /api/aipify/support-requests/[id]/reply sanitizes FK/Postgres errors
+  (never returns constraint/table names to customers)
+
+Staging two-way verify: blocked until Staging SQL YES apply.
+
+======================================================================
+P0 — VOC FEEDBACK PRODUCTION
+======================================================================
+ROOT CAUSE:
+  Production Core submit_voc_feedback is healthy for the owner identity.
+  Simulated auth.uid()=0644bb1a-… → _app_resolve ready_candidate + company_id OK
+  → submit_voc_feedback returns ok=true (rolled back; no fixture left).
+  No VOC SQL reinstall required / none performed.
+  Owner UI failure aligns with Production APP deploy still PENDING for #794
+  (Vercel aipify-platform + iz5z pending at investigation time) and/or
+  transient client mapping of Core denials.
+
+Ordinary code (this pass):
+  mapVocSubmitError: "Not authorized" → workspace_unavailable (not generic)
+  API logs bounded diagnostics server-side; customer still gets localized codes
+
+======================================================================
+P1 — SUPPORT CONVERSATION HISTORY
+======================================================================
+ROOT CAUSE:
+  buildSupportConversation dropped request.description once messages[] was non-empty.
+  Create path did not seed opening customer_visible message (description only).
+
+Ordinary code fix:
+  Always keep opening description in APP chronology when not already present.
+Protected SQL (same YES pack): seed opening APP+Platform message on create.
+
+======================================================================
+P1 — PLATFORM TECHNICAL PANEL
+======================================================================
+Ordinary code:
+  Product refs mapped (kompis_web → Buddy Web); no raw snake_case primary label
+  Account tickets use compact context (hide install noise)
+  Button overflow fixed (break-words / single-column actions)
+  Agent 1 / YES wording removed from customer-facing ops copy
+  Paid-service status localized via paidServiceCatalogPrepared
+  Locales: en/no/sv/da/pl/uk
+
+======================================================================
+P1 — ERROR HANDLING
+======================================================================
+Customer reply API + VOC submit: no raw Postgres/FK/table names to UI.
+Diagnostics only in authorized server logs.
+
+======================================================================
+SELLER GROUPS / POLISH
+======================================================================
+Deferred per owner priority — prior seal retained; not in this correction pass.
+
+======================================================================
+RELEASE
+======================================================================
+Ordinary code → PR + merge when checks green.
+Protected SQL → exact YES only (Staging first).
+
+STOP before SQL apply / email / Presence reinstall.
+END.

@@ -1,0 +1,72 @@
+AIPIFY_SCC_MERCHANT_LEDGER_CORE_READY_APP_ACTIVATION_RESULT
+Agent 4 | 2026-12-04 | helpers=0
+YES App MERCHANT_LEDGER_CORE_READY activation — EXECUTED.
+
+────────────────────────────────────────
+AUTHORIZATION
+────────────────────────────────────────
+target=app_flag_only
+production_sql=DONE
+file=lib/sales-partner-commercial-product/merchant-ledger-status.ts
+set_MERCHANT_LEDGER_CORE_READY=true
+sql_reapply=NO
+trust_audit=VERIFY_PRESENT_ONLY
+stripe=NO
+payouts=NO
+email=NO
+hub_rebuild=NO
+
+────────────────────────────────────────
+CHANGE
+────────────────────────────────────────
+MERCHANT_LEDGER_CORE_READY: false → true
+Shared numeric display:
+  lib/sales-partner-commercial-product/ledger-numeric-display.ts
+Hub/Results: no numeric dash placeholders; unverified uses salesHub.kpiUnverifiedValue
+Locales: en/no/sv/da/pl/uk/es kpiUnverifiedValue
+Layout preserved: AppLayoutClasses · APP_CONTENT_MAX_WIDTH_PX=1560
+
+────────────────────────────────────────
+AF1–AF6 POSTFLIGHT
+────────────────────────────────────────
+AF1 PASS — MERCHANT_LEDGER_CORE_READY === true
+AF2 PASS — resolveMerchantLedgerStatus empty/populated (not core_writer_pending when ready)
+AF3 PASS — AppLayoutClasses retained; 1560px constant unchanged; no hub rebuild
+AF4 PASS — ledger-numeric-display tests 5/5; counts 0; money 0,00+currency; percent 0.00%; no dashes; no fabricated money without currency
+AF5 PASS — ledger route has no Stripe/payout/email side effects
+AF6 PASS — Production RPCs retained from V2+hotfix RESULT (d4faf855…); no SQL reapply this task
+           (create/list/transition/eligible VOLATILE; anon execute writers=false)
+
+────────────────────────────────────────
+HANDOFFS
+────────────────────────────────────────
+Agent 1: docs/platform/AIPIFY_SCC_AGENT1_VERIFIED_PAYMENT_HANDOFF.text
+Agent 2: docs/platform/AIPIFY_SCC_AGENT2_ACTIVITY_RESULTS_HANDOFF.text
+
+────────────────────────────────────────
+NON-ACTIONS
+────────────────────────────────────────
+No new SQL · No Production customer fixtures · No Staging retests
+No real payouts · No email · No Trust Audit reinstall · No hub rebuild
+
+────────────────────────────────────────
+SHIP
+────────────────────────────────────────
+PR=https://github.com/aipify-project/aipify-platform/pull/792
+PR_STATE=MERGED
+merge_commit=218163cfe13490d2da320b4f548a0874a4e9752e
+activation_commit=1592aead98acee725549998659e6cd5073e17a9a
+typecheck_fix_commit=cc303ca90749de7358db4fafc04f99da2f579757
+Vercel Production (aipify-platform)=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/75j3MTh3PgZwVsYKg14rkf2eXTKw
+Vercel Production (aipify-platform-iz5z)=success
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/EFL4ARyUQrBXDn1Q5qEvPyJyHjSN
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+APP_FLAG=true
+PRODUCTION_SQL=unchanged (prior PASS)
+LIVE_DEPLOY=success
+COMPLETE=true
+STOP.

@@ -35,18 +35,68 @@ export type CustomerOpsPanelModel = {
   access: InternalCustomerOpsAccessDecision;
   customerName: string;
   productLabel: string;
+  productRefRaw: string | null;
   channel: string;
   companyId: string;
   domainLabel: string | null;
   licenseStatusLabel: string;
   installationStatusLabel: string;
   lastSignalLabel: string;
-  paidServiceStatusLabel: string;
+  paidServiceStatusCode: string;
   scopeLabel: string;
   actions: CustomerOpsActionState[];
   professionalServicesStatusCode: string;
   secureAccessVaultLive: false;
+  /** Account / general tickets without install product context. */
+  compactAccountContext: boolean;
 };
+
+const PRODUCT_REF_LABELS: Record<string, string> = {
+  kompis_web: "Buddy Web",
+  kompis_bedrift: "Buddy Company",
+  kompis_bedrift_app: "Buddy Company",
+  sales_partner: "Sales Partner",
+  app_portal: "Customer APP",
+  general: "Account support",
+  account: "Account support",
+  billing: "Billing",
+  license: "License",
+};
+
+function humanizeProductRef(raw: string): string {
+  return raw
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .trim();
+}
+
+export function resolveSupportProductLabel(
+  relatedModule: string | null | undefined,
+  productLabel: string | null | undefined,
+): { label: string; raw: string | null; compactAccountContext: boolean } {
+  const labeled = productLabel?.trim() || "";
+  const raw = relatedModule?.trim() || "";
+  if (labeled && !/^[a-z0-9_]+$/i.test(labeled)) {
+    return { label: labeled, raw: raw || null, compactAccountContext: false };
+  }
+  const key = (labeled || raw).toLowerCase();
+  if (!key) {
+    return { label: "Account support", raw: null, compactAccountContext: true };
+  }
+  if (PRODUCT_REF_LABELS[key]) {
+    return {
+      label: PRODUCT_REF_LABELS[key]!,
+      raw: key,
+      compactAccountContext: key === "general" || key === "account" || key === "billing",
+    };
+  }
+  // Never show raw snake_case product ids as the primary label.
+  return {
+    label: humanizeProductRef(key),
+    raw: key,
+    compactAccountContext: false,
+  };
+}
 
 function blocked(
   id: CustomerOpsActionId,
@@ -64,23 +114,30 @@ export function buildCustomerOpsPanelModel(input: {
   actor: InternalCustomerOpsActor;
   verifiedDomain?: string | null;
   lastHeartbeatAt?: string | null;
+  licenseStatusLabel?: string | null;
+  installationStatusLabel?: string | null;
 }): CustomerOpsPanelModel {
   const access = authorizeInternalCustomerOps(input.actor);
   const services = getProfessionalServicesCatalogStatus();
-  const secure = getSecureAccessGateState();
+  void getSecureAccessGateState();
+
+  const product = resolveSupportProductLabel(
+    input.ticket.related_module,
+    input.ticket.product_label,
+  );
 
   const baseActions: CustomerOpsActionState[] = [
     blocked(
       "view_public_embed",
-      "Public embed is shown only when Core classifies the snippet as public. Private tokens stay hidden.",
+      "Shown only when Core classifies an embed as public for this customer.",
     ),
     blocked(
       "copy_public_embed",
-      "Copy stays blocked until a server-classified public embed is available for this ticket scope.",
+      "Copy stays unavailable until a server-classified public embed exists.",
     ),
     blocked(
       "verify_installation",
-      "Installation verification reuses the existing read-only verifier. Scope and SSRF guards are required before live checks.",
+      "Installation verification requires an authorized Core verifier for this scope.",
     ),
     blocked(
       "open_website",
@@ -88,32 +145,35 @@ export function buildCustomerOpsPanelModel(input: {
     ),
     blocked(
       "secure_access",
-      "Secure access vault is prepared but not activated. Prefer delegated collaborator access.",
+      "Secure access remains closed. Prefer delegated collaborator access.",
     ),
     blocked(
       "installation_history",
-      "Installation history reads existing Core events only — wire pending authorized adapter.",
+      "Installation history appears when Core events are authorized for this ticket.",
     ),
   ];
+
+  const customerName = input.ticket.company_name?.trim() || "Customer";
+  const unavailable = "Unavailable";
 
   if (!access.ok) {
     return {
       access,
-      customerName: input.ticket.company_name?.trim() || "—",
-      productLabel: input.ticket.product_label?.trim() || input.ticket.related_module || "—",
+      customerName,
+      productLabel: product.label,
+      productRefRaw: product.raw,
       channel: input.ticket.channel,
       companyId: input.ticket.company_id,
       domainLabel: input.verifiedDomain?.trim() || null,
-      licenseStatusLabel: "Unavailable",
-      installationStatusLabel: "Unavailable",
-      lastSignalLabel: "Unavailable",
-      paidServiceStatusLabel: services.message,
+      licenseStatusLabel: unavailable,
+      installationStatusLabel: unavailable,
+      lastSignalLabel: unavailable,
+      paidServiceStatusCode: services.statusCode,
       scopeLabel: "Blocked",
-      actions: baseActions.map((a) =>
-        blocked(a.id, access.message),
-      ),
+      actions: baseActions.map((a) => blocked(a.id, access.message)),
       professionalServicesStatusCode: services.statusCode,
       secureAccessVaultLive: false,
+      compactAccountContext: product.compactAccountContext,
     };
   }
 
@@ -129,21 +189,35 @@ export function buildCustomerOpsPanelModel(input: {
     }
   }
 
+  // Account tickets without install/product context stay compact — hide install noise.
+  const actions = product.compactAccountContext
+    ? baseActions.filter((a) => a.id === "secure_access" || a.id === "open_website")
+    : baseActions;
+
   return {
     access,
-    customerName: input.ticket.company_name?.trim() || "—",
-    productLabel: input.ticket.product_label?.trim() || input.ticket.related_module || "—",
+    customerName,
+    productLabel: product.label,
+    productRefRaw: product.raw,
     channel: input.ticket.channel,
     companyId: input.ticket.company_id,
     domainLabel: domain,
-    licenseStatusLabel: "License status from Core — no secret keys shown",
-    installationStatusLabel: "Installation status from Core verifier when available",
+    licenseStatusLabel:
+      input.licenseStatusLabel?.trim() || "Verified license status unavailable",
+    installationStatusLabel:
+      input.installationStatusLabel?.trim() ||
+      (product.compactAccountContext
+        ? "Not applicable for account support"
+        : "Verified installation status unavailable"),
     lastSignalLabel: input.lastHeartbeatAt?.trim() || "No verified signal yet",
-    paidServiceStatusLabel: services.message,
-    scopeLabel: "Ticket + authorized customer installations only",
-    actions: baseActions,
+    paidServiceStatusCode: services.statusCode,
+    scopeLabel: product.compactAccountContext
+      ? "Account support — customer identity only"
+      : "Ticket + authorized customer installations only",
+    actions,
     professionalServicesStatusCode: services.statusCode,
     secureAccessVaultLive: false,
+    compactAccountContext: product.compactAccountContext,
   };
 }
 

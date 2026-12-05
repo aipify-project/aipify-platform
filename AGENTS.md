@@ -26,13 +26,30 @@ Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-c
 
 **Owner decision: 04.12.2026.** Consolidates Light Enterprise, Enterprise Design & Communication, and the Global Design System contract. All future APP / customer-facing UI work must follow this standard automatically. Design control is part of ordinary acceptance before a task is declared done.
 
-Mandatory highlights: APP content width **1560px** (`AppLayoutClasses`); global icon pack; consistent menus/tabs/buttons/colors; **green** outline for active choices; **purple** active sidebar; status = icon + text; counts show **0** (never dash placeholders); money shows **0,00** with currency; percents with two decimals; unverified sources labeled; shared card/KPI/table/chart/empty components; dynamic language register; responsive layout; **no** competing local design standards.
+Mandatory highlights: APP content width **1560px** (`AppLayoutClasses`); shared global semantic icon registry; shared menus/navigation; approved colors; **purple** active sidebar; **green** selected outlines; purple icon wells where appropriate; status = icon + text (not isolated dots); compact CTAs; shared cards/KPI/tables/charts; counts **0**; money **0,00** + currency; percents **0,00 %**; no numeric dash placeholders; explicit localized unverified state; no fabricated values; dynamic language register; responsive desktop/mobile; no text overflow; no developer/agent/YES-token copy in operational UI; professional localized errors; **no** competing local design standards.
 
 Implement via reusable components and shared formatters — not repeated local special-cases. Do **not** start wholesale redesigns; fix deviations when the panel is already in scope.
 
 Cursor rule: [.cursor/rules/aipify-global-design-standard.mdc](./.cursor/rules/aipify-global-design-standard.mdc) (`alwaysApply: true`)
 
 Related: [AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md](./AIPIFY_DESIGN_STANDARD_V1_LIGHT_ENTERPRISE.md) · [ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md](./ENTERPRISE_DESIGN_COMMUNICATION_STANDARD.md) · [docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md](./docs/design/AIPIFY_GLOBAL_DESIGN_SYSTEM_CONTRACT_V1.md) · [.cursor/rules/aipify-global-design-system.mdc](./.cursor/rules/aipify-global-design-system.mdc)
+
+---
+
+## Permanent protected SQL approval documentation (mandatory)
+
+Every protected SQL owner approval request must include artifacts that are **already committed and pushed**:
+
+1. SQL candidate file(s)
+2. Exact **SHA256** per file
+3. **RESULT**
+4. **YES PACK**
+5. **Rollback / recovery** candidate
+6. Exact **GitHub commit SHA** and **direct file links**
+
+No local-only approval artifacts. No unnecessary documentation roundtrips. Cost Control V2 still applies.
+
+Cursor rule: [.cursor/rules/aipify-protected-sql-approval-documentation.mdc](./.cursor/rules/aipify-protected-sql-approval-documentation.mdc) (`alwaysApply: true`)
 
 ---
 

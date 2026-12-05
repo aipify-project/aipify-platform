@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { Users, UserPlus, Mail, Ban, Shield } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
@@ -107,22 +108,35 @@ export function SalesPartnerSellersAdminPanel({
     };
   }, [licenseActive, tab, labels.retry]);
 
-  const tiles: Array<{ id: SellerSubTab; label: string; href: string }> = [
-    { id: "active", label: labels.sellersTabActive, href: "/app/sales-partner/sellers?tab=active" },
+  const tiles: Array<{
+    id: SellerSubTab;
+    label: string;
+    href: string;
+    icon: typeof Users;
+  }> = [
+    {
+      id: "active",
+      label: labels.sellersTabActive,
+      href: "/app/sales-partner/sellers?tab=active",
+      icon: Users,
+    },
     {
       id: "applications",
       label: labels.sellersTabApplications,
       href: "/app/sales-partner/sellers?tab=applications",
+      icon: Shield,
     },
     {
       id: "invitations",
       label: labels.sellersTabInvitations,
       href: "/app/sales-partner/sellers?tab=invitations",
+      icon: Mail,
     },
     {
       id: "suspended",
       label: labels.sellersTabSuspended,
       href: "/app/sales-partner/sellers?tab=suspended",
+      icon: Ban,
     },
   ];
 
@@ -177,12 +191,25 @@ export function SalesPartnerSellersAdminPanel({
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
       <header className="space-y-2">
-        <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
-          {labels.sellersTitle}
-        </h1>
-        <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.sellersSubtitle}
-        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0 space-y-2">
+            <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
+              {labels.sellersTitle}
+            </h1>
+            <p className="max-w-2xl text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.sellersSubtitle}
+            </p>
+          </div>
+          {licenseActive ? (
+            <Link
+              href="/app/sales-partner/sellers?tab=invitations"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7950DF] px-3 text-sm font-semibold text-white"
+            >
+              <UserPlus className="h-4 w-4" aria-hidden />
+              {labels.sellersInviteCta}
+            </Link>
+          ) : null}
+        </div>
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <AipifyStatusBadge
             kind={licenseActive ? (active > 0 ? "completed" : "waiting") : "needs_attention"}
@@ -194,49 +221,58 @@ export function SalesPartnerSellersAdminPanel({
                   : labels.sellersStatusEmpty
             }
           />
-          {licenseLevelKey ? (
-            <span className="text-sm text-[color:var(--aipify-text-muted)]">
-              {labels.opsPlanLabel}: {licenseLevelKey}
-            </span>
-          ) : null}
         </div>
       </header>
 
       <section className="grid gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.sellersActiveLabel}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">{active}</p>
-        </div>
-        <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.opsCapacityLabel}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">{max == null ? "—" : max}</p>
-        </div>
-        <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.sellersAvailableLabel}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">
-            {available == null ? "—" : available}
-          </p>
-        </div>
-        <div className="rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4">
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.sellersPendingLabel}</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">{pending}</p>
-        </div>
+        {[
+          { label: labels.sellersActiveLabel, value: String(active), icon: Users },
+          {
+            label: labels.opsCapacityLabel,
+            value: max == null ? labels.salesHubKpiUnverifiedValue : String(max),
+            icon: Shield,
+          },
+          {
+            label: labels.sellersAvailableLabel,
+            value: available == null ? labels.salesHubKpiUnverifiedValue : String(available),
+            icon: UserPlus,
+          },
+          { label: labels.sellersPendingLabel, value: String(pending), icon: Mail },
+        ].map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.label}
+              className="flex gap-3 rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-4"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7950DF]">
+                <Icon className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">{card.label}</p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums">{card.value}</p>
+              </div>
+            </div>
+          );
+        })}
       </section>
 
       <nav className="flex flex-wrap gap-2" aria-label={labels.sellersTitle}>
         {tiles.map((t) => {
           const selected = t.id === tab;
+          const Icon = t.icon;
           return (
             <Link
               key={t.id}
               href={t.href}
-              className={`rounded-xl px-3 py-2 text-sm font-medium ${
+              className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
                 selected
-                  ? "border-2 border-emerald-500 bg-white"
+                  ? "border-2 border-[#16A34A] bg-white"
                   : "border border-[color:var(--aipify-border)] bg-white"
               }`}
               aria-current={selected ? "page" : undefined}
             >
+              <Icon className="h-4 w-4 text-[#7950DF]" aria-hidden />
               {t.label}
             </Link>
           );
@@ -266,6 +302,13 @@ export function SalesPartnerSellersAdminPanel({
                   <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                     {labels.sellersEmptyBody}
                   </p>
+                  <Link
+                    href="/app/sales-partner/sellers?tab=invitations"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#7950DF] px-3 text-sm font-semibold text-white"
+                  >
+                    <UserPlus className="h-4 w-4" aria-hidden />
+                    {labels.sellersInviteCta}
+                  </Link>
                 </>
               ) : rows.length > 0 ? (
                 <>

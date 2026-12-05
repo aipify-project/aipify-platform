@@ -1,0 +1,107 @@
+AIPIFY_SALES_PARTNER_OWNER_QA_FINAL_CLOSURE_V2 — Agent 2 RESULT
+Date: 2026-12-05 | Agent: 2 APP / Customer Experience
+Base main: 52fd04b7ddaeb31201e1d1baec390be0b6f36a72 (PR #800 LIVE — not repeated)
+Cost Control V2 · No SQL · No Stripe · No Production fixtures · No Integration Center
+
+================================================================
+SOURCES
+================================================================
+Owner job: ~/Downloads/AIPIFY_SALES_PARTNER_OWNER_QA_FINAL_CLOSURE_V2-Agent2.text
+Original dashboard job: ~/Downloads/App Panel Jobber/AIPIFY_SALES_PARTNER_DASHBOARD_V1-Agent2.text (found)
+AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4.text: NOT FOUND in Downloads archive — used
+  docs/platform/AIPIFY_SCC_AGENT2_ACTIVITY_RESULTS_HANDOFF.text + existing RESULT instead.
+AGENTS.md + aipify-global-design-standard.mdc + protected-sql-approval-documentation.mdc read.
+
+================================================================
+D01–D11 MATRIX
+================================================================
+D01 Overview          PASS — plan localized (Starter…), KPI spacing, no dash placeholders
+D02 Setup             PASS — existing 5 required + optional upgrade retained; unknown≠not started
+D03 Recruitment       PASS — 4 compact KPIs; visits marked unavailable; recent applications list
+D04 Activity          PASS — period + type filters; program+ledger feeds; dedup; newest first
+D05 Results           PASS — full structure always visible (empty/unavailable/populated); period filter;
+                        4 main KPIs + pending/ready; chart empty shell; company seller table structure
+                        (personal seller overview NOT used as company aggregate)
+D06 Sellers           PASS — purple icon wells, green tabs+icons, Invite CTA in header + empty
+D07 Sales & commission PASS — overview KPIs use ledger 0/0,00 when verified; placeholder note when
+                        unverified (not giant Unverified-only value); six tabs retained
+D08 Marketing         PASS — header + icon tabs harmonized; existing Core surfaces retained
+D09 Messages          BLOCKED (Agent 3) — observation only: compose lacks recipient picker;
+                        no parallel edit. Nav from APP retained. Dependency for Agent 3 YES.
+D10 Settings          PASS (existing) — organizationName prefill path retained; no publish in this job
+D11 Tracking/store    PASS (existing) — design retained; no new OAuth/secrets; Agent 1 owns adapters
+
+================================================================
+T01–T15 MATRIX
+================================================================
+T01 Tabs empty/unavailable/populated structure   PASS (code)
+T02 Capacity Overview/Sellers same Core          PASS (capacity API)
+T03 Setup five requirements + CTAs               PASS (existing + retained)
+T04 Recruitment KPIs + sources                   PASS (visits unavailable marked)
+T05 Activity real events/filters/dedup           PASS (code)
+T06 Results period/KPI/chart/seller table        PASS (code); company seller overview Core contract absent → unavailable label
+T07 Sellers invite/activate Staging              NOT_RUN (no Staging session; no Production invites)
+T08 Sales six tabs numeric honesty               PASS (code); no economic writes
+T09 Marketing four tabs                          PASS (chrome); deep materials ACL NOT_RUN auth
+T10 Settings prefill/preview                     PASS (existing prefill); publish NOT_RUN
+T11 Store status/CTA                             PASS (retained); no false connect
+T12 Desktop/mobile authenticated visual          VISUAL_QA_COMPLETE=false — auth session unavailable
+T13 Locales / no overflow / no developer copy    PASS (en/no/sv/da/pl/uk/es keys added)
+T14 Tenant isolation / no parallel Core          PASS
+T15 Focused tests + tsc                          PASS
+
+================================================================
+COMPLETENESS FLAGS
+================================================================
+FUNCTIONAL_COMPLETE=false (Agent 3 messages + Agent 1 payments + Staging E2E remain)
+DESIGN_COMPLETE=true (touched surfaces vs Global Design Standard)
+LAYOUT_COMPLETE=true (1560 / spacing / structure-always-visible)
+I18N_COMPLETE=true (touched keys in core+es locales)
+CORE_INTEGRATION_COMPLETE=true (ledger agent2 + activity APIs; no parallel register)
+VISUAL_QA_COMPLETE=false
+OWNER_REQUIREMENTS_COMPLETE=false (visual owner acceptance + D09 + payment chain remain)
+OVERALL_COMPLETE=false
+
+================================================================
+REMAINING DEPENDENCIES
+================================================================
+Agent 3 — Communication Center recipient picker / seller directory (D09)
+Agent 1 — verified payment / store adapters for live conversion population
+Agent 4 — company-level seller results overview (distinct from personal seller overview)
+Owner — authenticated desktop/mobile visual acceptance on Production URLs
+
+================================================================
+OWNER VISUAL TEST STEPS (when session available)
+================================================================
+1. /app/sales-partner?tab=overview — KPI spacing + localized plan name
+2. tab=results — empty customer still sees KPI grid, period chips, chart shell, seller table
+3. tab=activity — filters change visible list
+4. /app/sales-partner/sellers — Invite CTA + icon KPI/tabs
+5. /app/sales-partner/sales — overview KPI shows 0/0,00 or labeled placeholder, not giant Unverified only
+6. Mobile width check: filters and CTAs usable, no overflow
+
+================================================================
+CHANGED FILES (primary)
+================================================================
+components/.../SalesPartnerDashboardResultsPanel.tsx
+components/.../SalesPartnerDashboardActivityPanel.tsx
+components/.../SalesPartnerCommercialDashboard.tsx
+components/.../SalesPartnerSellersAdminPanel.tsx
+components/.../SalesPartnerSalesCommissionHubPanel.tsx
+components/.../SalesPartnerRecruitmentOverviewCard.tsx
+components/.../SalesPartnerMarketingHubPanel.tsx
+lib/.../labels.ts
+locales/{en,no,sv,da,pl,uk,es}/customer-app/growthPartners.json
+docs/platform/AIPIFY_SALES_PARTNER_OWNER_QA_FINAL_CLOSURE_V2-Agent2_RESULT.text
+
+================================================================
+RELEASE
+================================================================
+PR / merge SHA / Production aliases: filled after push+merge
+No SQL applied. No unnecessary rebuilds beyond ordinary PR deploy.
+
+HEAD (branch tip): b9f862d3dd6d370da256110370c9f24d3e59fd3f
+RESULT: https://github.com/aipify-project/aipify-platform/blob/b9f862d3dd6d370da256110370c9f24d3e59fd3f/docs/platform/AIPIFY_SALES_PARTNER_OWNER_QA_FINAL_CLOSURE_V2-Agent2_RESULT.text
+Branch: https://github.com/aipify-project/aipify-platform/tree/agent/app-sales-partner-owner-qa-final-closure-v2-20261204
+
+STOP.

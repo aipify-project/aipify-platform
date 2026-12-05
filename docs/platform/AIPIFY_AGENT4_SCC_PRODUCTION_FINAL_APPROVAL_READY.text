@@ -1,0 +1,148 @@
+AIPIFY_AGENT4_SCC_PRODUCTION_FINAL_APPROVAL_READY
+Agent 4 | 2026-12-04 | helpers=0
+APPROVAL_READY=true · SQL_APPLIED=false · production writes=FORBIDDEN under this document
+Source task: /Users/veltrix/Downloads/App Panel Jobber/AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4.text
+Staging evidence: AIPIFY_SCC_LEDGER_SETTLEMENTS_INTEGRITY_V2_STAGING_RESULT.text (T01–T14 PASS)
+
+════════════════════════════════════════
+STEP 1 — PRODUCTION PREFLIGHT (read-only)
+════════════════════════════════════════
+target=qbcqoixhrvhnuwphefvw
+
+SHA256 VERIFIED (local artifacts):
+  V2      3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155  PASS
+  hotfix  b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255  PASS
+  legacy_rollback 57c31c690746b3ee9781e960649e7671d0fb8413319f3dbbeb102c7f3a04b492  PASS
+  nondestructive_rollback fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9  PASS
+
+Core Trust Audit on Production:
+  trust_audit_events              PRESENT  PASS
+  record_trust_audit_event(...)   PRESENT  PASS
+  → Do NOT install trust-audit candidate. STOP rule satisfied (present).
+
+Y2 / helpers baseline:
+  conversion_events, settlements   PRESENT
+  branding resolve/assert + merchant program resolve  PRESENT
+  create/list/eligible/lines/idem  ABSENT (ready for forward)
+
+MERCHANT_LEDGER_CORE_READY:
+  code=false (lib/.../merchant-ledger-status.ts) — remains disabled; App flag flip separate YES
+
+Atomic exposure control:
+  V2 alone leaves eligible STABLE+FOR SHARE (broken if called).
+  Mitigation: apply V2 then hotfix immediately in same maintenance window;
+  APP fail-closed until both succeed; MERCHANT_LEDGER_CORE_READY stays false.
+  Operator note: scripts/production/scc-integrity-v2-hotfix-atomic-forward.sql
+  sha256=4c3a4f2fb606bc8e7ef2d276bb0a41e60f34b42034816221d12993d5f525ae8a
+
+Rollback / recovery:
+  LEGACY scripts/staging/scc-integrity-v2-rollback.sql DROPS settlement_lines + idempotency
+    → DESTRUCTIVE to line/idempotency history — NOT preferred for Production.
+  PRODUCTION preferred:
+    scripts/production/scc-integrity-v2-hotfix-rollback-nondestructive.sql
+    sha256=fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9
+    Drops RPC surface only (readers/writers/eligible).
+    PRESERVES conversion_events, settlements rows, settlement_lines, idempotency,
+    trust_audit_events. Does not rewrite status_check (avoids destroying extended statuses).
+  Forward fix after rollback: re-apply sealed V2 + hotfix under new YES.
+
+════════════════════════════════════════
+STEP 2 — REQUIREMENTS MATRIX (owner task file)
+════════════════════════════════════════
+Owner file: AIPIFY_SALES_COMMISSION_CENTER_V1-Agent4.text (Downloads/App Panel Jobber)
+
+| Requirement | Status | Notes |
+|---|---|---|
+| Merchant ≠ Growth Partners / CSP | PASS intent | Separate program_key tenant_commercial |
+| Sales Hub shell (6 tabs, KPI, empty CTAs) | PASS code | Hub shipped #783; NOT rebuilt this round |
+| 1560px AppLayoutClasses | PASS | hub uses AppLayoutClasses; APP_CONTENT_MAX_WIDTH_PX=1560 |
+| Status icon+text | PASS intent | AipifyStatus patterns / salesHub labels |
+| No fake zeros / fail-closed ledger | PASS | MERCHANT_LEDGER_CORE_READY=false |
+| Core readers conversion/ledger/settlements | READY SQL | V2 sealed; Staging PASS |
+| Settlement eligibility earned+payable | READY SQL | + hotfix VOLATILE |
+| Idempotency + payload_hash | READY SQL | Staging T06/T07 PASS |
+| Void releases; paid locks; no double pay | READY SQL | Staging T09/T10 PASS |
+| Refund/chargeback before approve/paid | READY SQL | Staging T02/T08 PASS |
+| Monthly 2nd / annual 1st / no renewal | PASS policy | qualifyFixedCommission T11–T13 |
+| Manual documented payout money_transfer=false | READY SQL | Staging T10 PASS |
+| Seller overview RPC | READY SQL | list_seller_overview in V2 |
+| Agent 1 verified payment contract | PASS code | agent1-verified-payment-contract.ts |
+| Agent 2 activity/results contracts | PASS code | merchant-ledger-contracts.ts |
+| Trust audit on settlement writes | READY | Production trust present; Staging T14 |
+| i18n salesHub locales | PASS prior | en/no/sv/da/pl/uk/es |
+| Product import / CIC / live payments | BLOCKED | Agent 1 + CIC YES |
+| Email E01–E09 send | BLOCKED | Agent 3 YES |
+| Visual QA authenticated 1440/1920/768/390 | BLOCKED | VISUAL_QA_BLOCKED |
+| MERCHANT_LEDGER_CORE_READY live | BLOCKED | separate App YES after Production SQL |
+
+Design: follow existing Light Enterprise + AppLayout; no hub rebuild; no parallel economy.
+Documented gaps remain functional/integration (payments, email, visual QA, app flag) — not redesign.
+
+════════════════════════════════════════
+STEP 3 — CONSOLIDATED PRODUCTION YES PACK
+════════════════════════════════════════
+THIS IS NOT AUTHORIZATION.
+
+INSTALL ORDER:
+  1) Read-only preflight (this document §STEP 1) — STOP on FAIL
+  2) Apply V2 (exact file+sha)
+  3) Apply hotfix immediately (exact file+sha)
+  4) Postflight (below)
+  5) Leave MERCHANT_LEDGER_CORE_READY=false
+  6) STOP — no App flag, Stripe, email, or Production data seeds
+
+FORWARD FILES:
+  A) supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+     sha256=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  B) supabase/migrations/candidates/20261204241000_scc_settlement_eligible_volatile_hotfix_v1.sql
+     sha256=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
+
+ROLLBACK (Production preferred):
+  scripts/production/scc-integrity-v2-hotfix-rollback-nondestructive.sql
+  sha256=fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9
+
+REJECTED never apply:
+  b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+
+TRUST AUDIT:
+  VERIFY_PRESENT only (already true on Production). Do not apply trust-audit candidate.
+
+BOUNDED PRODUCTION POSTFLIGHT (no customer synthetic writes unless separate YES):
+  PF1 create/list/transition/eligible exist
+  PF2 eligible provolatile='v'
+  PF3 settlement_lines + idempotency RLS enabled; revoke authenticated/anon table
+  PF4 record_trust_audit_event still present
+  PF5 MERCHANT_LEDGER_CORE_READY remains false in deployed code
+  PF6 no anon execute on settlement writers
+
+APP ACTIVATION:
+  MERCHANT_LEDGER_CORE_READY flip = SEPARATE YES after Production SQL PASS
+  Until then APP ledger API returns core_writer_pending / empty rows (fail-closed)
+
+OWNER TOKEN:
+YES Production SCC ledger settlements integrity V2+hotfix:
+  target=qbcqoixhrvhnuwphefvw
+  allow=SQL_READERS_AND_SETTLEMENT_WRITERS
+  staging=DONE
+  trust_audit=VERIFY_PRESENT_ONLY
+  file_v2=supabase/migrations/candidates/20261204234500_sales_partner_merchant_ledger_settlements_integrity_v2.sql
+  sha256_v2=3bb39be8ceb4ec1c64f141047ea211e03b929def9285b48336f23f5d9feb7155
+  file_hotfix=supabase/migrations/candidates/20261204241000_scc_settlement_eligible_volatile_hotfix_v1.sql
+  sha256_hotfix=b58bc68a3124bf6f8786d84408f64eae170832c1a593779cd10cd6cbc32fe255
+  rollback=scripts/production/scc-integrity-v2-hotfix-rollback-nondestructive.sql
+  rollback_sha256=fca7e07851dd791f484199ff660ef50bcea8846292c65bba80e39e0b38792ff9
+  reject_sha256=b7fd39a51d671f38334eed0b05ff744bf6b6614b47558ea2e6f5b3e6aa597a55
+  app_flag_MERCHANT_LEDGER_CORE_READY=NO
+  destructive_legacy_rollback=NOT_AUTHORIZED
+
+════════════════════════════════════════
+VERDICT
+════════════════════════════════════════
+PRODUCTION_BASELINE=READY
+TRUST_AUDIT=PRESENT
+NONDESTRUCTIVE_ROLLBACK=SEALED
+ATOMIC_INSTALL_PATH=DOCUMENTED
+HUB_REBUILD=NO
+SQL_APPLY=forbidden_until_owner_YES
+COMPLETE=false
+STOP before Production.

@@ -24,6 +24,13 @@ import { SalesPartnerCommissionRulesPanel } from "./SalesPartnerCommissionRulesP
 import { SalesPartnerProductCommissionPanel } from "./SalesPartnerProductCommissionPanel";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import type { MerchantLedgerStatusKind } from "@/lib/sales-partner-commercial-product/merchant-ledger-status";
+import type { DashboardResultsView } from "@/lib/sales-partner-commercial-product/dashboard-results";
+import type { Agent2ResultsSummary } from "@/lib/sales-partner-commercial-product/merchant-ledger-contracts";
+import {
+  formatLedgerCount,
+  formatLedgerMoneyMinor,
+  ledgerNumericText,
+} from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 import {
   parseSalesCommissionCenterTab,
   salesCommissionCenterTabHref,
@@ -40,6 +47,9 @@ type KpiCard = {
   id: string;
   label: string;
   href: string;
+  value: string;
+  hint: string | null;
+  icon: typeof Wallet;
 };
 
 export function SalesPartnerSalesCommissionHubPanel({
@@ -55,6 +65,9 @@ export function SalesPartnerSalesCommissionHubPanel({
 
   const [ledgerKind, setLedgerKind] = useState<MerchantLedgerStatusKind | null>(null);
   const [ledgerLoading, setLedgerLoading] = useState(false);
+  const [results, setResults] = useState<DashboardResultsView | null>(null);
+  const [summary, setSummary] = useState<Agent2ResultsSummary | null>(null);
+  const [overviewLoading, setOverviewLoading] = useState(false);
 
   const ledgerSurface =
     tab === "sales" || tab === "commissions" || tab === "settlements" ? tab : null;
@@ -88,6 +101,45 @@ export function SalesPartnerSalesCommissionHubPanel({
     };
   }, [licenseActive, ledgerSurface]);
 
+  useEffect(() => {
+    if (!licenseActive || tab !== "overview") {
+      return;
+    }
+    let cancelled = false;
+    setOverviewLoading(true);
+    (async () => {
+      try {
+        const res = await fetch(`/api/app/sales-partner/ledger?surface=sales`, {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          results?: DashboardResultsView;
+          agent2?: { resultsSummary?: Agent2ResultsSummary | null };
+        } | null;
+        if (cancelled) return;
+        if (res.ok && data?.ok && data.results) {
+          setResults(data.results);
+          setSummary(data.agent2?.resultsSummary ?? null);
+        } else {
+          setResults(null);
+          setSummary(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setResults(null);
+          setSummary(null);
+        }
+      } finally {
+        if (!cancelled) setOverviewLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [licenseActive, tab]);
+
   const tiles: Array<{
     id: SalesCommissionCenterTab;
     label: string;
@@ -101,36 +153,109 @@ export function SalesPartnerSalesCommissionHubPanel({
     { id: "reports", label: labels.salesHubTabReports, icon: FileSpreadsheet },
   ];
 
+  const unverified = labels.salesHubKpiUnverifiedValue;
+  const displayLocale = locale || "en";
+  const currency = results?.kpis.currency ?? null;
+  const emptyVerified = results?.kind === "empty";
+  const unavailable = !results || results.kind === "unavailable" || results.kind === "core_pending";
+  const earnedCurrency =
+    summary && Object.keys(summary.earnedCommissionMinorByCurrency).find((c) => /^[A-Z]{3}$/.test(c));
+  const paidCurrency =
+    summary && Object.keys(summary.paidSettlementMinorByCurrency).find((c) => /^[A-Z]{3}$/.test(c));
+  const moneyCurrency = currency ?? earnedCurrency ?? paidCurrency ?? null;
+
+  function moneyValue(amount: number | null): { value: string; hint: string | null } {
+    if (overviewLoading) return { value: "…", hint: null };
+    if (unavailable) {
+      if (moneyCurrency) {
+        return {
+          value: ledgerNumericText(formatLedgerMoneyMinor(0, moneyCurrency, displayLocale), unverified),
+          hint: labels.salesHubKpiPlaceholderNote,
+        };
+      }
+      return { value: unverified, hint: labels.salesHubKpiUnavailableHint };
+    }
+    return {
+      value: ledgerNumericText(
+        formatLedgerMoneyMinor(emptyVerified ? 0 : amount, moneyCurrency, displayLocale),
+        unverified,
+      ),
+      hint: null,
+    };
+  }
+
+  function countValue(amount: number | null): { value: string; hint: string | null } {
+    if (overviewLoading) return { value: "…", hint: null };
+    if (unavailable) {
+      return { value: "0", hint: labels.salesHubKpiPlaceholderNote };
+    }
+    return {
+      value: ledgerNumericText(formatLedgerCount(emptyVerified ? 0 : amount), unverified),
+      hint: null,
+    };
+  }
+
+  const revenueDisp = moneyValue(results?.kpis.netRevenueMinor ?? null);
+  const salesDisp = countValue(results?.kpis.confirmedSalesCount ?? null);
+  const earnedDisp = moneyValue(
+    summary
+      ? (earnedCurrency ? summary.earnedCommissionMinorByCurrency[earnedCurrency]! : 0)
+      : results?.kpis.commissionEarnedMinor ?? null,
+  );
+  const pendingDisp = countValue(summary?.pendingQualificationCount ?? null);
+  const readyDisp = countValue(summary?.readySettlementCount ?? null);
+  const paidDisp = moneyValue(
+    summary && paidCurrency ? summary.paidSettlementMinorByCurrency[paidCurrency]! : null,
+  );
+
   const kpis: KpiCard[] = [
     {
       id: "revenue_ex_vat",
       label: labels.salesHubKpiRevenueExVat,
       href: salesCommissionCenterTabHref("sales"),
+      value: revenueDisp.value,
+      hint: revenueDisp.hint,
+      icon: Wallet,
     },
     {
       id: "confirmed_sales",
       label: labels.salesHubKpiConfirmedSales,
       href: salesCommissionCenterTabHref("sales"),
+      value: salesDisp.value,
+      hint: salesDisp.hint,
+      icon: ShoppingBag,
     },
     {
       id: "earned_commissions",
       label: labels.salesHubKpiEarnedCommissions,
       href: salesCommissionCenterTabHref("commissions"),
+      value: earnedDisp.value,
+      hint: earnedDisp.hint,
+      icon: Calculator,
     },
     {
       id: "pending_qualification",
       label: labels.salesHubKpiPendingQualification,
       href: salesCommissionCenterTabHref("commissions"),
+      value: pendingDisp.value,
+      hint: pendingDisp.hint,
+      icon: RefreshCw,
     },
     {
       id: "ready_for_settlement",
       label: labels.salesHubKpiReadyForSettlement,
       href: salesCommissionCenterTabHref("settlements"),
+      value: readyDisp.value,
+      hint: readyDisp.hint,
+      icon: Landmark,
     },
     {
       id: "paid_in_period",
       label: labels.salesHubKpiPaidInPeriod,
       href: salesCommissionCenterTabHref("settlements"),
+      value: paidDisp.value,
+      hint: paidDisp.hint,
+      icon: FileSpreadsheet,
     },
   ];
 
@@ -312,17 +437,31 @@ export function SalesPartnerSalesCommissionHubPanel({
             className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
             aria-label={labels.salesHubKpiRegion}
           >
-            {kpis.map((kpi) => (
-              <Link
-                key={kpi.id}
-                href={kpi.href}
-                className="flex min-h-[110px] flex-col justify-between rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm transition hover:border-[#7950DF]/40"
-              >
-                <p className="text-xs font-medium text-[#64748B]">{kpi.label}</p>
-                <p className="mt-2 text-[1.65rem] font-semibold tabular-nums text-[#172033]">—</p>
-                <p className="mt-1 text-xs text-[#64748B]">{labels.salesHubKpiUnavailableHint}</p>
-              </Link>
-            ))}
+            {kpis.map((kpi) => {
+              const Icon = kpi.icon;
+              return (
+                <Link
+                  key={kpi.id}
+                  href={kpi.href}
+                  className="flex min-h-[110px] flex-col justify-between rounded-xl border border-[#E1E5EB] bg-white p-4 shadow-sm transition hover:border-[#7950DF]/40"
+                >
+                  <div className="flex items-start gap-2">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7950DF]">
+                      <Icon className="h-4 w-4" aria-hidden />
+                    </span>
+                    <p className="text-xs font-medium text-[#64748B]">{kpi.label}</p>
+                  </div>
+                  <p className="mt-2 text-[1.65rem] font-semibold tabular-nums text-[#172033]">
+                    {kpi.value}
+                  </p>
+                  {kpi.hint ? (
+                    <p className="mt-1 text-xs text-[#64748B]">{kpi.hint}</p>
+                  ) : (
+                    <p className="mt-1 text-xs text-transparent">.</p>
+                  )}
+                </Link>
+              );
+            })}
           </section>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">

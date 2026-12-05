@@ -1,0 +1,115 @@
+AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_STAGING_APPLY_RESULT
+======================================================================
+Agent 3 · YES_APPLY_STAGING_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+UTC: 2026-12-04T21:00:00Z (apply + E2E cycle)
+COMPLETE=true on Staging · production=forbidden (no Production SQL this cycle)
+
+Feature owner: PLATFORM ADMIN (support Core RPCs) + CUSTOMER APP (portal reply surface)
+Cost Control V2: respected · no VOC SQL · no Presence reinstall · no email/push · no unnecessary builds
+
+======================================================================
+APPROVED INPUTS (sealed)
+======================================================================
+token=YES_APPLY_STAGING_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_V1
+env=staging:auedugihkduoaikfusqe
+production=forbidden
+approved_merge=2ef1dc05f27287b2d5a101e4c102a734ea8de90d
+path=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_v1.sql
+SHA256=7127f06d674b8cd4d057f4bc12d8f537c2569f58ada10abd1d471a19d643aea4
+rollback=docs/platform/sql-candidates/platform_support_customer_reply_author_auth_uid_rollback_v1.sql
+rollback_SHA256=5d291f84996fc74d0a61d2f6b11b3b47adf86f4eca11ebed6558e4ce4b02633e
+hash_verify=PASS (local file SHA256 matches sealed values)
+
+======================================================================
+PREFLIGHT → APPLY → POSTFLIGHT (Staging)
+======================================================================
+Pre-apply (Staging): reply lacked v_auth_uid platform mirror; create did not seed opening messages.
+Apply: both corrected RPC definitions in one Management API transaction
+  - public.reply_app_portal_support_request(uuid,text,text)
+  - public.create_app_portal_support_request(text,text,text,text,text)
+Preserved: authorization (_apsr271_*), idempotency table, tenant isolation, notify fail-closed,
+  platform_support_ticket_messages.author_user_id FK → auth.users
+
+Post-apply markers (Staging):
+  reply_has_v_auth_uid=true
+  reply_plat_uses_auth=true
+  create_seeds_app=true
+  create_seeds_plat=true
+  fk_auth_users=auth.users
+
+Identity contract (verified):
+  APP message author_user_id     = public.users.id
+  Platform mirror author_user_id = auth.uid() (auth.users.id)
+
+======================================================================
+AUTHENTICATED STAGING E2E (PASS)
+======================================================================
+Harness: scripts/cc-v1-staging-support-reply-author-e2e.mjs
+Fixtures:
+  customer auth/user 16649acd-2e18-49b8-965d-1cb10c54f6a3
+  company a69a32dc-012d-40c4-a7b3-c9d42e890f1f
+  platform super 23d6ff89-3645-4278-a7d6-cf390a333ee2
+  cross-tenant customer 629343fb-8774-4b81-a7f2-f61d97a82a8b
+  legacy ticket b25014fd-4c31-461d-a1c9-b1eb1a6f5da5 (description only, msg_count=0)
+
+Result marker SYNTH_REPLY_AUTH_1796418058104 · ticket 353caf1c-a1cf-4837-8f96-c9eb4fb81a73 (cleaned)
+
+E01 create ticket                         PASS
+E02 opening seed APP+Platform             PASS (1+1)
+E03 author split users.id vs auth.uid()   PASS
+E04 Platform reply #1                     PASS (waiting_for_customer · inbox_persisted · email not_sent)
+E05 APP receives reply + opening          PASS
+E06 no internal leak on APP get           PASS
+E07 customer reply                        PASS (FK OK · platform mirror OK · operator_notify_count=2)
+E08 idempotent retry                      PASS (idempotent=true · count=1)
+E09 Platform receives customer reply      PASS
+E10 Platform reply #2                     PASS
+E11 chronology both surfaces              PASS (app=4 · plat=4 customer_visible/inbound+outbound)
+E12 no duplicate opening message          PASS (opening_dup=1)
+E13 internal_note private to Platform     PASS (APP get leaked=false · plat_note=1)
+E14 unauthorized / cross-tenant denied    PASS (APP portal access denied / not found)
+E15 legacy ticket without seeded opening  PASS (reply ok · description retained · prior_msgs=0)
+
+No actual email/push sends. Notifications used existing inbox_persisted / operator notify paths only.
+
+======================================================================
+PR #799 PRODUCTION DEPLOYMENT STATUS
+======================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/799
+state=MERGED
+mergedAt=2026-12-04T20:47:23Z
+mergeCommit=2ef1dc05f27287b2d5a101e4c102a734ea8de90d
+Vercel – aipify-platform: SUCCESS
+  https://vercel.com/unonight-platform-s-projects/aipify-platform/7vFDj4G1NqNgMaxvBvPjCBxhxVM1
+Vercel – aipify-platform-iz5z: SUCCESS
+  https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/36gGMPjMXjxAragH65WtqXrcmyMF
+Ordinary-code Production deploy: COMPLETE (Deployment has completed · commit status success)
+Production SQL for this reply-author seal: NOT applied (forbidden this cycle)
+
+======================================================================
+PRODUCTION RO SNAPSHOT (read-only · no write)
+======================================================================
+project=qbcqoixhrvhnuwphefvw
+reply_has_v_auth_uid=false
+reply_plat_uses_auth=false
+create_seeds_opening=false
+fk_auth_users=auth.users
+→ Production still needs separate named YES (see Production YES PACK)
+
+======================================================================
+OUT OF SCOPE (honored)
+======================================================================
+No VOC SQL reinstall
+No Presence reinstall
+No Production SQL
+No Production fixtures
+No unnecessary builds
+
+======================================================================
+NEXT
+======================================================================
+Exact Production YES PACK:
+  docs/platform/AIPIFY_SUPPORT_CUSTOMER_REPLY_AUTHOR_AUTH_UID_PRODUCTION_YES_PACK.text
+
+STOP.
+END.

@@ -18,13 +18,24 @@ export type TenantSellerMessagesPanelLabels = {
   kpiUnread: string;
   kpiAwaiting: string;
   kpiConversations: string;
+  kpiSellers: string;
+  kpiAnnouncements: string;
+  kpiUnavailable: string;
   newMessage: string;
   newMessageHint: string;
+  newAnnouncement: string;
+  sellerGroups: string;
+  corePendingHint: string;
   cancelCompose: string;
   subjectPlaceholder: string;
   announcementsUnavailable: string;
+  sellersUnavailable: string;
+  announcementsCountUnavailable: string;
   statusUnread: string;
   statusRead: string;
+  folderAnnouncements: string;
+  folderDrafts: string;
+  folderScheduled: string;
   folders: Record<"inbox" | "sent" | "archive" | "trash", string>;
   actions: Record<"restore" | "archive" | "remove" | "markRead", string>;
   delivery: Record<"recorded" | "delivered" | "read" | "unknown", string>;
@@ -81,10 +92,19 @@ export async function getTenantSellerMessagesPanelLabels(
     kpiUnread: str(panel.kpiUnread, "Unread messages"),
     kpiAwaiting: str(panel.kpiAwaiting, "Awaiting reply"),
     kpiConversations: str(panel.kpiConversations, "Conversations"),
+    kpiSellers: str(panel.kpiSellers, "Sellers"),
+    kpiAnnouncements: str(panel.kpiAnnouncements, "Announcements"),
+    kpiUnavailable: str(panel.kpiUnavailable, "Not available yet"),
     newMessage: str(panel.newMessage, "New message"),
     newMessageHint: str(
       panel.newMessageHint,
-      "Choose a seller from recent conversations. Full seller search arrives with the directory YES.",
+      "Choose an authorised active seller from your programme directory.",
+    ),
+    newAnnouncement: str(panel.newAnnouncement, "New announcement"),
+    sellerGroups: str(panel.sellerGroups, "Seller groups"),
+    corePendingHint: str(
+      panel.corePendingHint,
+      "Seller groups open after additive Communication Center groups Core. Drafts and scheduled stay on the Communications surface.",
     ),
     cancelCompose: str(panel.cancelCompose, "Cancel"),
     subjectPlaceholder: str(panel.subjectPlaceholder, "Subject"),
@@ -92,8 +112,19 @@ export async function getTenantSellerMessagesPanelLabels(
       panel.announcementsUnavailable,
       "Announcements are not available in this panel yet.",
     ),
+    sellersUnavailable: str(
+      panel.sellersUnavailable,
+      "Seller count opens with the authoritative directory.",
+    ),
+    announcementsCountUnavailable: str(
+      panel.announcementsCountUnavailable,
+      "Announcement counts open with announcements Core.",
+    ),
     statusUnread: str(panel.statusUnread, "Unread"),
     statusRead: str(panel.statusRead, "Read"),
+    folderAnnouncements: str(panel.folderAnnouncements, "Announcements"),
+    folderDrafts: str(panel.folderDrafts, "Drafts"),
+    folderScheduled: str(panel.folderScheduled, "Scheduled"),
     folders: {
       inbox: str(folders.inbox, "Inbox"),
       sent: str(folders.sent, "Sent"),

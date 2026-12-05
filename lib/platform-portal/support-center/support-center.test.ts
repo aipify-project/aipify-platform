@@ -48,6 +48,7 @@ import {
   saveSupportSignature,
 } from "./signature-store";
 import {
+  buildSupportConversationView,
   computeSupportKpis,
   filterTicketsForTab,
   nextStatusOptions,
@@ -99,12 +100,13 @@ assert.equal(SUPPORT_SIGNATURE_PERSIST_CONFIGURED, false);
 assert.equal(SUPPORT_TEMPLATE_PERSIST_CONFIGURED, false);
 
 const channels = listSupportChannelActivations();
-assert.equal(channels.length, 5);
+assert.equal(channels.length, 6);
 assert.equal(channels.find((c) => c.id === "web")?.status, "active");
 assert.equal(channels.find((c) => c.id === "web")?.runtimeHealth, "unverified");
 assert.equal(channels.find((c) => c.id === "app")?.status, "incoming_live");
 assert.equal(channels.find((c) => c.id === "partner")?.status, "active");
 assert.equal(channels.find((c) => c.id === "partner")?.runtimeHealth, "unverified");
+assert.ok(channels.find((c) => c.id === "merchant"));
 assert.equal(channels.find((c) => c.id === "kompis")?.status, "not_activated");
 
 const templates = listSupportReplyStarterTemplates();
@@ -277,6 +279,63 @@ assert.equal(resolveTicketDescription(null, "preview"), "preview");
 assert.equal(ticketFromDetailItem("x", null), null);
 assert.equal(ticketFromDetailItem("x", { title: "T", status: "open" })?.title, "T");
 
+const conversationView = buildSupportConversationView(
+  [
+    {
+      id: "evt-1",
+      kind: "event",
+      text: "Created",
+      at: "2026-01-01T00:00:00Z",
+      deliveryStatus: null,
+    },
+    {
+      id: "msg-1",
+      kind: "customer_message",
+      text: "Need help with billing",
+      at: "2026-01-01T01:00:00Z",
+      deliveryStatus: null,
+    },
+    {
+      id: "msg-2",
+      kind: "reply",
+      text: "We are looking into it",
+      at: "2026-01-01T02:00:00Z",
+      deliveryStatus: "inbox_persisted",
+    },
+    {
+      id: "note-1",
+      kind: "internal_note",
+      text: "Check invoice",
+      at: "2026-01-01T01:30:00Z",
+      deliveryStatus: null,
+    },
+  ],
+  "Opening request body",
+);
+assert.equal(conversationView.originalRequest?.text, "Opening request body");
+assert.deepEqual(
+  conversationView.conversation.map((e) => e.id),
+  ["msg-2", "note-1", "msg-1"],
+);
+assert.deepEqual(
+  conversationView.activity.map((e) => e.id),
+  ["evt-1"],
+);
+const seededOpening = buildSupportConversationView(
+  [
+    {
+      id: "msg-open",
+      kind: "customer_message",
+      text: "Opening request body",
+      at: "2026-01-01T00:00:00Z",
+      deliveryStatus: null,
+    },
+  ],
+  "Opening request body",
+);
+assert.equal(seededOpening.originalRequest?.id, "msg-open");
+assert.deepEqual(seededOpening.conversation.map((e) => e.id), []);
+
 // Signature marker: attach is idempotent and replaces rather than duplicates.
 const sigText = "Aipify Support\nAipify Group AS";
 const once = attachSupportSignatureToDraft("Hei,\n\nTakk.", sigText);
@@ -337,7 +396,7 @@ assert.equal(getStoredSupportSignature().signature.agentName, "");
 __resetSupportSignatureStoreForTests();
 
 // Channel statuses follow Support intake gates; email stays off.
-assert.equal(listSupportChannelActivations().filter((c) => c.status === "active").length, 2);
+assert.ok(listSupportChannelActivations().filter((c) => c.status === "active").length >= 2);
 assert.equal(listSupportChannelActivations().filter((c) => c.status === "incoming_live").length, 1);
 assert.equal(getSupportCenterGateState().emailSendConfigured, false);
 

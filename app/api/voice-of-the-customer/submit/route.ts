@@ -47,6 +47,11 @@ export async function POST(request: Request) {
       },
     });
     if (error) {
+      console.error("[voc-submit]", {
+        code: (error as { code?: string }).code ?? null,
+        message: (error.message ?? "").slice(0, 300),
+        userId: user.id,
+      });
       return NextResponse.json(
         { ok: false, error: mapVocSubmitError(error.message) },
         { status: 400 },

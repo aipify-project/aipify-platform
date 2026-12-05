@@ -103,8 +103,8 @@ export function getProfessionalServicesCatalogStatus(): ProfessionalServicesCata
     publishedOffers: [],
     drafts: PROFESSIONAL_SERVICE_OFFER_DRAFTS,
     statusCode: "catalog_prepared_not_published",
-    message:
-      "Professional Services offers are prepared for Product Center. Checkout and Stripe products stay off until a separate owner YES with Agent 1.",
+    // Localized at the panel via supportCenter.v2.paidServiceCatalogPrepared.
+    message: "catalog_prepared_not_published",
   };
 }
 

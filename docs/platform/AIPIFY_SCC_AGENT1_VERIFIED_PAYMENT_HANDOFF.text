@@ -1,0 +1,51 @@
+AIPIFY_SCC_AGENT1_VERIFIED_PAYMENT_HANDOFF
+Agent 4 → Agent 1 | 2026-12-04 | functional handoff only
+NO SQL · NO Stripe SaaS · NO payouts · NO fixtures under this handoff
+
+────────────────────────────────────────
+CONTEXT
+────────────────────────────────────────
+Production Core ledger settlements integrity V2+hotfix = APPLIED
+MERCHANT_LEDGER_CORE_READY = true (App activation)
+Agent 4 owns conversion → commission → settlement Core readers/writers.
+Agent 1 delivers verified merchant payment events into Core.
+
+────────────────────────────────────────
+CONTRACT (authoritative code)
+────────────────────────────────────────
+lib/sales-partner-commercial-product/agent1-verified-payment-contract.ts
+  AGENT1_VERIFIED_PAYMENT_CONTRACT_ID=merchant_verified_payment_handoff_v1
+  assertAgent1PaymentReadyForLedger(...)
+  AGENT1_PAYMENT_REQUIREMENTS
+
+Required event fields (summary):
+  ownerTenantId · programId (tenant_commercial) · provider · providerStoreId
+  providerEventId · economicOrderId · eventKind · paidCaptured
+  currency · netEligibleMinor · salesLinkToken · sellerMembershipId
+  occurredAtIso · idempotencyKey · signatureValid
+  originalEconomicCommissionKey (refund/chargeback)
+
+Hard rules:
+  signedWebhooks=true · replayProtection=true · idempotencyRequired=true
+  noCreditOnUnsigned · noCreditOnClickAlone
+  separateFromAipifySubscriptionStripe=true
+  localFixtureCreditInProduction=false
+  deliverIntoCoreTable=sales_partner_merchant_conversion_events
+  consumeByAgent4Rpc=list_sales_partner_merchant_conversion_events
+
+────────────────────────────────────────
+READY FOR AGENT 1
+────────────────────────────────────────
+Core list/create/transition RPCs LIVE on Production (qbcqoixhrvhnuwphefvw)
+APP ledger API calls Core when MERCHANT_LEDGER_CORE_READY=true
+Agent 1 must NOT invent ledger rows client-side
+Agent 1 must NOT mix Aipify subscription Stripe into merchant ledger
+
+────────────────────────────────────────
+OUT OF SCOPE FOR AGENT 1 (this handoff)
+────────────────────────────────────────
+Settlement payouts / money_transfer
+Email E01–E09
+Growth Partners / CSP ledger
+Hub redesign
+STOP — await Agent 1 task YES
