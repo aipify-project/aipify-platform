@@ -51,6 +51,7 @@ export default function KompisWebSalesChrome({
           </Link>
           <nav className="kompis-web-sales-nav-links" aria-label={labels.footer.product}>
             <Link href={`${labels.hrefs.home}#product`}>{labels.nav.product}</Link>
+            <Link href={labels.hrefs.salesPartner}>{labels.nav.salesPartner}</Link>
             <Link href={`${labels.hrefs.home}#how`}>{labels.nav.how}</Link>
             <Link href={`${labels.hrefs.home}#pricing`}>{labels.nav.pricing}</Link>
             <Link href={labels.hrefs.faq}>{labels.nav.faq}</Link>
@@ -75,6 +76,7 @@ export default function KompisWebSalesChrome({
         </div>
         <div className="kompis-web-sales-shell kompis-web-sales-mobile-nav" aria-label={labels.footer.product}>
           <Link href={`${labels.hrefs.home}#product`}>{labels.nav.product}</Link>
+          <Link href={labels.hrefs.salesPartner}>{labels.nav.salesPartner}</Link>
           <Link href={`${labels.hrefs.home}#how`}>{labels.nav.how}</Link>
           <Link href={`${labels.hrefs.home}#pricing`}>{labels.nav.pricing}</Link>
           <Link href={labels.hrefs.faq}>{labels.nav.faq}</Link>
@@ -114,6 +116,7 @@ export default function KompisWebSalesChrome({
           </Link>
           <nav className="kompis-web-sales-footer-links" aria-label={labels.footer.home}>
             <Link href={`${labels.hrefs.home}#product`}>{labels.footer.product}</Link>
+            <Link href={labels.hrefs.salesPartner}>{labels.nav.salesPartner}</Link>
             <Link href={`${labels.hrefs.home}#how`}>{labels.footer.how}</Link>
             <Link href={`${labels.hrefs.home}#pricing`}>{labels.footer.pricing}</Link>
             <Link href={labels.hrefs.faq}>{labels.footer.faq}</Link>
