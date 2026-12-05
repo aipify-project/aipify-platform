@@ -10465,7 +10465,8 @@
       "suggestionCustomers": "Gdzie otwieram umowy i licencje klientów?",
       "openDeepLink": "Otwórz",
       "suggestedActions": "Sugerowane działania",
-      "openAction": "Otwórz"
+      "openAction": "Otwórz",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Platform {name}",

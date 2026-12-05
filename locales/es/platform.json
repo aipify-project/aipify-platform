@@ -3475,7 +3475,8 @@
       "suggestionCustomers": "¿Dónde abro acuerdos y licencias de clientes?",
       "openDeepLink": "Abrir",
       "suggestedActions": "Acciones sugeridas",
-      "openAction": "Abrir"
+      "openAction": "Abrir",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Platform {name}",

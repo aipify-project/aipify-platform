@@ -10465,7 +10465,8 @@
       "suggestionCustomers": "Де відкрити угоди та ліцензії клієнтів?",
       "openDeepLink": "Відкрити",
       "suggestedActions": "Пропоновані дії",
-      "openAction": "Відкрити"
+      "openAction": "Відкрити",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Platform {name}",

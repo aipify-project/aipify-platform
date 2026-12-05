@@ -9059,7 +9059,7 @@
       "eyebrow": "Aipify Sales Partner",
       "title": "Hvorfor selge alene når du kan bygge ditt eget salgsteam?",
       "subtitle": "Rekrutter uavhengige selgere, ambassadører og skapere til å promotere produktene dine — med ditt merke, dine regler og tydelig provisjon.",
-      "primaryCta": "Be om Sales Partner-tilgang",
+      "primaryCta": "Velg en pakke",
       "secondaryCta": "Se hvordan det fungerer",
       "networkTitle": "Ditt nettverk. Dine produkter.",
       "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
@@ -9074,13 +9074,34 @@
       "segmentBusiness": "Bygg et ambassadør- eller partnersalgslag rundt tilbudene dine.",
       "howTitle": "Slik fungerer det",
       "howSteps": [
-        "Koble til en støttet butikk eller konfigurer støttede produkter i Aipify.",
-        "Importer produktutkast og gjennomgå dem før de publiseres.",
-        "Sett provisjon for produkter og varianter.",
-        "Merk og publiser en rekrutteringsside der det er autorisert.",
-        "Godkjenn selgere innen setegrensen.",
-        "Del selgerspesifikke lenker og materiell.",
-        "Følg verifiserte salg og gjennomgå provisjoner."
+        {
+          "title": "Koble til butikk",
+          "body": "Koble til en støttet butikk eller konfigurer støttede produkter i Aipify."
+        },
+        {
+          "title": "Gjennomgå produkter",
+          "body": "Importer produktutkast og gjennomgå dem før de publiseres."
+        },
+        {
+          "title": "Sett provisjon",
+          "body": "Konfigurer produkt- og variantprovisjon for verifiserte salg."
+        },
+        {
+          "title": "Merk rekruttering",
+          "body": "Merk og publiser en rekrutteringsside der det er tillatt."
+        },
+        {
+          "title": "Godkjenn selgere",
+          "body": "Godkjenn selgere innenfor kapasiteten din."
+        },
+        {
+          "title": "Del selgerlenker",
+          "body": "Del selgerspesifikke lenker og materiell med godkjente selgere."
+        },
+        {
+          "title": "Følg resultater",
+          "body": "Følg verifiserte salg og gjennomgå provisjon i ett arbeidsområde."
+        }
       ],
       "experienceTitle": "Selger- og adminopplevelse",
       "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
@@ -9092,7 +9113,7 @@
       "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Følg programaktivitet med tydelig tilgjengelighet når datakilder er koblet til.",
-      "calculatorTitle": "Illustrerende omsetningskalkulator",
+      "calculatorTitle": "Omsetningskalkulator",
       "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
       "calculatorSellers": "Sellers",
       "calculatorSales": "Sales per seller / month",
@@ -9105,37 +9126,53 @@
       "calculatorExample50": "Eksempel: 50 selgere",
       "plansTitle": "Kapasitetspakker",
       "plansSubtitle": "Alle pakker har samme Sales Partner-funksjoner. Det som endres er kapasiteten.",
-      "plansBestChoice": "Beste valg",
+      "plansBestChoice": "Best Choice",
       "plansSellers": "{count} selgere",
-      "plansInterestCta": "Be om denne pakken",
-      "plansPriceUnavailable": "Pris publiseres når kjøp er tilgjengelig. Kapasitet vises nå.",
+      "plansInterestCta": "Meld interesse",
+      "plansPriceUnavailable": "Publiserte priser vises her når kjøp åpner.",
       "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
       "faqTitle": "Sales Partner FAQ",
       "faqs": [
         {
-          "q": "Is Sales Partner the same as Growth Partners?",
-          "a": "No. Sales Partner is a merchant-owned seller program for your products. Growth Partners earn by referring Aipify subscriptions."
+          "q": "Er Sales Partner det samme som Growth Partners?",
+          "a": "Nei. Sales Partner er et selgerprogram du eier for dine produkter. Growth Partners tjener på å henvise Aipify-abonnementer."
         },
         {
-          "q": "Does Aipify guarantee income?",
-          "a": "No. Any calculator figures are illustrative only and never guaranteed."
+          "q": "Garantierer Aipify inntekt?",
+          "a": "Nei. Tall i kalkulatoren er kun illustrative og aldri garantert."
         },
         {
-          "q": "Is Shopify approved in the App Store?",
-          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+          "q": "Er Shopify godkjent i App Store?",
+          "a": "En Shopify-app er registrert. App Store-godkjenning er ikke fullført ennå."
         },
         {
-          "q": "How do I buy a package?",
-          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+          "q": "Hvordan kjøper jeg en pakke?",
+          "a": "Kjøp er ikke åpent ennå. Meld interesse for ønsket kapasitetspakke, så bekrefter Aipify neste steg."
+        },
+        {
+          "q": "Hvem betaler selgerprovisjon?",
+          "a": "Handelsbedriften finansierer provisjon på produktsalg etter egne programregler. Aipify-abonnement er atskilt fra selgerprovisjon."
+        },
+        {
+          "q": "Hva skjer ved retur eller refusjon?",
+          "a": "Verifiserte salgsstatuser holdes atskilt. Refunderte eller kansellerte salg skaper ikke dobbel provisjon."
+        },
+        {
+          "q": "Hvordan får selgere tilgang?",
+          "a": "Handelsbedriften godkjenner søkere innen kapasitet. Selgere får deretter lenker og materiell for godkjente produkter."
+        },
+        {
+          "q": "Hvordan kommer jeg i gang?",
+          "a": "Velg en kapasitetspakke og meld interesse. Live kjøp åpner når Aipify bekrefter checkout — kapasitet vises ærlig i mellomtiden."
         }
       ],
-      "trustTitle": "Privacy and trust",
+      "trustTitle": "Personvern og tillit",
       "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
       "finalTitle": "Klar til å bygge salgsteamet?",
       "finalBody": "Velg kapasiteten som passer teamet ditt. Vi bekrefter tilgjengelighet og neste steg sammen med deg.",
-      "finalCta": "Kontakt Aipify",
+      "finalCta": "Velg en pakke",
       "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
-      "shopifyStatus": "Shopify-tilkobling er under etablering. Ikke tilgjengelig i Shopify App Store ennå.",
+      "shopifyStatus": "Shopify-app er registrert. Ikke godkjent i Shopify App Store ennå.",
       "integrationsTitle": "Integrasjoner",
       "illustrationBadge": "Illustrerende",
       "tiktokOmittedNote": "",
@@ -9144,17 +9181,29 @@
       "benefitCommissionTitle": "Tydelig provisjon",
       "benefitCentralTitle": "Én arbeidsflate",
       "segmentEcommerceTitle": "Nettbutikker",
-      "segmentCreatorsTitle": "Creators og influencere",
-      "segmentBusinessTitle": "Bedrifter",
-      "experienceAdminTitle": "For bedriften din",
+      "segmentCreatorsTitle": "Skapere og influensere",
+      "segmentBusinessTitle": "For virksomheten din",
+      "experienceAdminTitle": "For virksomheten din",
       "experienceAdminBody": "Administrer kapasitet, merkevare, produkter, provisjoner og godkjenning av selgere på ett sted.",
       "experienceSellerTitle": "For selgerne dine",
       "experienceSellerBody": "Selgere får egne lenker, materiell og resultater for produktene du godkjenner.",
       "plansFeatureSame": "Samme Sales Partner-funksjoner",
       "plansFeatureCapacity": "Opptil {count} aktive selgere",
-      "wooCommerceStatus": "WooCommerce følger verifisert plattformstøtte — spør oss om aktuell status.",
+      "wooCommerceStatus": "WooCommerce-status er bekreftet hos Aipify — spør oss om aktuell klarhet.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "plansPurchaseClosedNote": "Kjøp er ikke åpent ennå. Kapasitet vises nå — meld interesse, så bekrefter vi neste steg.",
+      "experienceAdminFeature1": "Kapasitet, merkevare og produktprovisjon på ett sted",
+      "experienceAdminFeature2": "Godkjenn selgere innenfor pakkekapasiteten",
+      "experienceSellerFeature1": "Selgerspesifikke lenker og materiell for godkjente produkter",
+      "experienceSellerFeature2": "Tydelige resultater for verifiserte salg — ingen inntektsgaranti",
+      "interestFormTitle": "Be om tilgang til Sales Partner",
+      "interestFormSubtitle": "Dette er en interessehenvendelse — ikke et kjøp. Supportsiden fungerer fortsatt for andre spørsmål uten produktkontekst.",
+      "interestSubmit": "Send interessehenvendelse",
+      "interestSubjectPackage": "Sales Partner-interesse — {package} ({capacity} selgere)",
+      "interestSubjectGeneral": "Interesse for Sales Partner-tilgang",
+      "interestMessagePackage": "Jeg er interessert i Sales Partner {package} ({capacity} aktive selgere). Bekreft gjerne tilgjengelighet og neste steg. Dette er en interessehenvendelse, ikke et kjøp.",
+      "interestMessageGeneral": "Jeg er interessert i Sales Partner-tilgang. Bekreft gjerne tilgjengelige kapasitetspakker og neste steg. Dette er en interessehenvendelse, ikke et kjøp."
     }
   }
 }

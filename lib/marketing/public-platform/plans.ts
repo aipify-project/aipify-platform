@@ -9,6 +9,7 @@ import {
   type SalesPartnerCommercialLevelKey,
 } from "@/lib/sales-partner-commercial-product/constants";
 import { buildSalesPartnerSalesPageModel } from "@/lib/sales-partner-commercial-product/sales-page";
+import { publicSalesPartnerInterestHref } from "./interest";
 
 export type PublicSalesPartnerPlanCard = {
   levelKey: Exclude<SalesPartnerCommercialLevelKey, "custom">;
@@ -41,10 +42,4 @@ export function buildPublicSalesPartnerPlanCards(): PublicSalesPartnerPlanCard[]
   });
 }
 
-export function publicSalesPartnerInterestHref(levelKey: string): string {
-  const params = new URLSearchParams({
-    intent: "sales_partner",
-    level: levelKey,
-  });
-  return `/contact/support?${params.toString()}`;
-}
+export { publicSalesPartnerInterestHref };

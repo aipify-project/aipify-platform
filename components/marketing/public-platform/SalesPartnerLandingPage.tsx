@@ -104,13 +104,13 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <p className="kompis-web-sales-lead">{sp.subtitle}</p>
           <p className="kompis-web-sales-note">{sp.distinctFromGrowth}</p>
           <div className="kompis-web-sales-cta-row">
-            <Link
-              href={labels.hrefs.contact}
+            <a
+              href="#plans"
               className="kompis-web-sales-primary"
-              {...marketingDataAttr("cta_click", "sales_partner_hero_interest")}
+              {...marketingDataAttr("cta_click", "sales_partner_hero_plans")}
             >
               {sp.primaryCta}
-            </Link>
+            </a>
             <a href="#how" className="kompis-web-sales-cta-quiet">
               {sp.secondaryCta}
             </a>
@@ -178,16 +178,18 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
         </div>
         <div className="sp-card-grid is-3">
           <article className="sp-card">
-            <Image src={SHOPIFY_MARK} alt="" width={40} height={40} className="sp-integration-logo" />
+            <div className="sp-integration-logo-frame">
+              <Image src={SHOPIFY_MARK} alt="" width={132} height={40} className="sp-integration-logo" />
+            </div>
             <h3>{sp.integrationsShopifyTitle}</h3>
             <p>{sp.shopifyStatus}</p>
-            <span className="sp-status">{sp.illustrationBadge}</span>
           </article>
           <article className="sp-card">
-            <Image src={WOO_MARK} alt="" width={40} height={40} className="sp-integration-logo" />
+            <div className="sp-integration-logo-frame">
+              <Image src={WOO_MARK} alt="" width={132} height={40} className="sp-integration-logo" />
+            </div>
             <h3>{sp.integrationsWooTitle}</h3>
             <p>{sp.wooCommerceStatus}</p>
-            <span className="sp-status">{sp.illustrationBadge}</span>
           </article>
           <article className="sp-card">
             <span className="kompis-web-sales-feature-icon" aria-hidden="true">
@@ -207,11 +209,12 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
         </div>
         <div className="sp-how-grid">
           {sp.howSteps.map((step, index) => (
-            <article key={step} className="kompis-web-sales-how-card">
+            <article key={step.title} className="kompis-web-sales-how-card">
               <div className="kompis-web-sales-how-card-top">
                 <span className="kompis-web-sales-step-index">{index + 1}</span>
+                <h3 className="sp-how-title">{step.title}</h3>
               </div>
-              <p>{step}</p>
+              <p>{step.body}</p>
             </article>
           ))}
         </div>
@@ -223,17 +226,53 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <p>{sp.experienceBody}</p>
         </div>
         <div className="sp-experience-grid">
-          <article className="sp-card">
-            <Image src={SP_PRODUCT_VISUAL} alt="" width={420} height={240} style={{ width: "100%", height: "auto", borderRadius: 12 }} />
+          <article className="sp-card sp-experience-card">
+            <div className="sp-experience-media">
+              <Image
+                src={SP_PRODUCT_VISUAL}
+                alt=""
+                width={640}
+                height={360}
+                className="sp-experience-image"
+              />
+            </div>
             <h3>{sp.experienceAdminTitle}</h3>
             <p>{sp.experienceAdminBody}</p>
+            <ul className="sp-experience-features">
+              <li>
+                <PlanCheckIcon />
+                <span>{sp.experienceAdminFeature1}</span>
+              </li>
+              <li>
+                <PlanCheckIcon />
+                <span>{sp.experienceAdminFeature2}</span>
+              </li>
+            </ul>
           </article>
-          <article className="sp-card">
-            <span className="kompis-web-sales-badge">{sp.illustrationBadge}</span>
+          <article className="sp-card sp-experience-card">
+            <div className="sp-experience-media sp-experience-media-balanced" aria-hidden="true">
+              <span className="kompis-web-sales-feature-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 10c4.4 0 8 2.2 8 5v1H4v-1c0-2.8 3.6-5 8-5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+              <span className="sp-experience-media-label">{sp.experienceSellerTitle}</span>
+            </div>
             <h3>{sp.experienceSellerTitle}</h3>
             <p>{sp.experienceSellerBody}</p>
-            <p>{sp.emailStudioBody}</p>
-            <p>{sp.analyticsBody}</p>
+            <ul className="sp-experience-features">
+              <li>
+                <PlanCheckIcon />
+                <span>{sp.experienceSellerFeature1}</span>
+              </li>
+              <li>
+                <PlanCheckIcon />
+                <span>{sp.experienceSellerFeature2}</span>
+              </li>
+            </ul>
           </article>
         </div>
       </section>
@@ -250,6 +289,7 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
         <div className="sp-section-head">
           <h2 id="sp-plans">{sp.plansTitle}</h2>
           <p>{sp.plansSubtitle}</p>
+          <p className="sp-plans-note">{sp.plansPurchaseClosedNote}</p>
         </div>
         <div className="sp-plans-grid">
           {plans.map((plan) => (
@@ -266,7 +306,6 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                     {sp.plansSellers.replace("{count}", "").trim() || "sellers"}
                   </span>
                 </p>
-                <p className="kompis-web-sales-hint">{sp.plansPriceUnavailable}</p>
                 <ul className="kompis-web-sales-plan-features">
                   <li>
                     <PlanCheckIcon />
@@ -324,13 +363,13 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
             <h2 id="sp-final">{sp.finalTitle}</h2>
             <p>{sp.finalBody}</p>
             <div className="kompis-web-sales-cta-row">
-              <Link
-                href={labels.hrefs.contact}
+              <a
+                href="#plans"
                 className="kompis-web-sales-primary"
-                {...marketingDataAttr("cta_click", "sales_partner_final_interest")}
+                {...marketingDataAttr("cta_click", "sales_partner_final_plans")}
               >
                 {sp.finalCta}
-              </Link>
+              </a>
             </div>
           </div>
         </div>

@@ -44,6 +44,11 @@ type Props = {
   verificationLabels: HumanVerificationLabels;
   /** When false, the form stays visible but cannot create a ticket. */
   intakeLive?: boolean;
+  /** Optional prefill for commercial interest (module/package context). */
+  defaults?: {
+    subject?: string;
+    message?: string;
+  };
 };
 
 type FormStatus = "idle" | "submitting" | "blocked" | "done" | "error";
@@ -72,6 +77,7 @@ export default function SupportIntakeForm({
   labels,
   verificationLabels,
   intakeLive = false,
+  defaults,
 }: Props) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -79,8 +85,8 @@ export default function SupportIntakeForm({
   const idempotencyKey = useRef(crypto.randomUUID());
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [message, setMessage] = useState("");
+  const [subject, setSubject] = useState(defaults?.subject?.trim() ?? "");
+  const [message, setMessage] = useState(defaults?.message?.trim() ?? "");
   const {
     requireVerification,
     guardFields,

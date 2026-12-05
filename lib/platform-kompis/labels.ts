@@ -88,6 +88,8 @@ function titleKeyForWorkspace(workspace: PlatformKompisWorkspace): string {
       return "titleGrowthPartner";
     case "merchant_sales_partner":
       return "titleSalesPartner";
+    case "public":
+      return "titlePublic";
     case "app":
       return "titleApp";
     default:

@@ -88,6 +88,55 @@ const EXTRA_ALIASES: Record<string, string[]> = {
  * Stable APP destinations that remain valid even when portal nav groups change.
  * Keys are the public action contract — href updates happen here only.
  */
+/** Public aipify.ai destinations — public_aipify audience only. */
+const CORE_PUBLIC_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
+  {
+    actionKey: "public.salesPartner",
+    href: "/sales-partner",
+    labelKey: "marketing.publicPlatform.nav.salesPartner",
+    iconId: "nav.help",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["sales partner", "seller program", "salgspartner", "capacity package"],
+  },
+  {
+    actionKey: "public.salesPartnerPlans",
+    href: "/sales-partner#plans",
+    labelKey: "marketing.publicPlatform.salesPartner.plansTitle",
+    iconId: "nav.help",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["packages", "capacity", "pricing", "pakker", "priser"],
+  },
+  {
+    actionKey: "public.growthPartners",
+    href: "/growth-partners",
+    labelKey: "marketing.publicPlatform.nav.growthPartners",
+    iconId: "nav.help",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["growth partners", "growth partner", "vekstpartner"],
+  },
+  {
+    actionKey: "public.contactInterest",
+    href: "/contact/support?intent=sales_partner_interest&module=sales_partner",
+    labelKey: "marketing.publicPlatform.salesPartner.primaryCta",
+    iconId: "nav.help",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["request access", "contact", "meld interesse", "buy", "purchase"],
+  },
+  {
+    actionKey: "public.kompisWeb",
+    href: "/kompis-web",
+    labelKey: "marketing.publicPlatform.home.buddyWebName",
+    iconId: "nav.help",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["kompis web", "buddy web", "website companion"],
+  },
+];
+
 const CORE_APP_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
   {
     actionKey: "teamMembers",
@@ -223,6 +272,7 @@ export function listKompisNavigationActions(): readonly KompisNavigationActionDe
   const byKey = new Map<string, KompisNavigationActionDefinition>();
   // Overlay first so stable action keys win over transient portal nav ids.
   for (const entry of [
+    ...CORE_PUBLIC_ACTION_OVERLAY,
     ...CORE_APP_ACTION_OVERLAY,
     ...buildFromAppRoutes(),
     ...buildFromPlatformNav(),

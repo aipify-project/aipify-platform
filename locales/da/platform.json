@@ -9965,7 +9965,8 @@
       "suggestionCustomers": "Hvor åbner jeg kundeaftaler og licenser?",
       "openDeepLink": "Åbn",
       "suggestedActions": "Foreslåede handlinger",
-      "openAction": "Åbn"
+      "openAction": "Åbn",
+      "titlePublic": "{name}"
     },
     "hub": {
       "title": "Platform {name}",
