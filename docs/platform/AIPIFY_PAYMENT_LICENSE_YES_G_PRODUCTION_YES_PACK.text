@@ -31,7 +31,7 @@ Staging RESULT highlights:
   8-arg set_platform_portal_customer_commercial_plan live
   Authenticated RPC E2E: lifetime duration + starter package 1/1 PASS
   Synthetic cleanup PASS (0 leftover rows)
-  assert_license_capacity: N/A_MISSING_ON_STAGING (not required for YES_G capacity contract)
+  assert_license_capacity: NOT_RUN (absent on Staging; sealed SQL unchanged; other verify gates PASS)
   Report: docs/platform/AIPIFY_PAYMENT_LICENSE_YES_G_E_STAGING_EXECUTE_REPORT.json
 
 ------------------------------------------------------------------------
