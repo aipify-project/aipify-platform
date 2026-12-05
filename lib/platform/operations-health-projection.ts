@@ -85,12 +85,14 @@ function projectService(
   nowMs: number,
 ): OperationsHealthServiceProjection {
   const checkedAt = service.checked_at?.trim() ? service.checked_at : null;
+  // Unknown without a prior observation is not "stale" — it was never measured.
+  const stale = checkedAt != null && isStale(checkedAt, nowMs);
   return {
     key: service.key,
     label: service.label || service.key,
     status: service.status,
     checkedAt,
-    stale: isStale(checkedAt, nowMs),
+    stale,
   };
 }
 
@@ -105,19 +107,34 @@ export function projectOperationsHealthFromCenter(
   const services = center.services.map((s) => projectService(s, nowMs));
   const summary = center.executive_summary;
   const anyStale = services.some((s) => s.stale);
+  const allUnknownUnobserved = services.length > 0 && services.every(
+    (s) => s.status === "unknown" && !s.checkedAt,
+  );
   const state: OperationsHealthObservationState =
-    services.length === 0 ? "partial" : anyStale ? "partial" : "ready";
+    services.length === 0
+      ? "partial"
+      : allUnknownUnobserved
+        ? "partial"
+        : anyStale
+          ? "partial"
+          : "ready";
 
-  // Uptime: only surface when Core sent a finite number AND at least one fresh service
-  // check exists — otherwise leave null (no invented 99.9%).
-  const hasFreshService = services.some((s) => !s.stale);
+  // Uptime: only surface when Core sent a finite measured value AND a fresh observation exists.
+  const hasFreshService = services.some((s) => s.checkedAt != null && !s.stale);
   const uptimeRaw = summary.platform_uptime_pct;
   const platformUptimePct =
-    hasFreshService && Number.isFinite(uptimeRaw) ? uptimeRaw : null;
+    hasFreshService && uptimeRaw != null && Number.isFinite(uptimeRaw) ? uptimeRaw : null;
 
   return {
     state,
-    reason: services.length === 0 ? "no_service_observations" : anyStale ? "stale_service_observations" : null,
+    reason:
+      services.length === 0
+        ? "no_service_observations"
+        : allUnknownUnobserved
+          ? "services_unobserved"
+          : anyStale
+            ? "stale_service_observations"
+            : null,
     observedAt: new Date(nowMs).toISOString(),
     definitionVersion: OPERATIONS_HEALTH_PROJECTION_VERSION,
     openIncidents: summary.open_incidents,
@@ -151,17 +168,12 @@ export function summarizeOperationsHealthStatus(
   }
   if (projection.services.length === 0) return "unknown";
   if (projection.services.some((s) => s.status === "incident")) return "incident";
-  if (
-    projection.services.some(
-      (s) =>
-        s.status === "degraded" ||
-        s.status === "maintenance" ||
-        s.status === "unknown" ||
-        s.stale,
-    )
-  ) {
+  if (projection.services.some((s) => s.status === "degraded" || s.status === "maintenance")) {
     return "degraded";
   }
-  if (projection.state === "partial") return "degraded";
+  if (projection.services.some((s) => s.stale)) return "degraded";
+  // Pure unknown / unobserved is not degraded — do not invent attention severity.
+  if (projection.services.every((s) => s.status === "unknown")) return "unknown";
+  if (projection.state === "partial") return "unknown";
   return "operational";
 }

@@ -1,0 +1,82 @@
+AIPIFY — RESULT
+TASK: AIPIFY_OPERATIONS_CENTER_REAL_TELEMETRY_OWNER_QA_MASTER_V1 — Agent 2
+DATE: 2026-12-05
+BRANCH: agent/operations-center-real-telemetry-owner-qa-v1
+BASE: origin/main @ 4b019c0bc
+OVERALL_COMPLETE: false
+PAGE_STUDIO: not started
+
+## Verdict
+Ordinary honesty/localization/presentation corrections shipped for Operations Overview + Platform Health (and related Overview panels). Real telemetry ingestion beyond existing Core tables remains gated behind a protected YES pack. Authenticated owner visual QA remains PENDING. No PR #875 replay. No Production/Staging SQL applied in this delivery.
+
+## Provenance matrix (high-signal)
+
+| Displayed value | Source | Scope | Freshness | Provenance | Availability | Owner | Dependency |
+|---|---|---|---|---|---|---|---|
+| Overview banner reason | operations-health-projection.reason | platform | observedAt | machine code → localized healthReasons | partial/unavailable | Platform Ops | Health RPC |
+| Overview service rows | get_platform_health_operations_center.services | platform | checked_at / null | Core fail-closed unknown | ready/partial | Platform Ops | Health RPC |
+| Null uptime | executive_summary.platform_uptime_pct | platform | measured only | null → Not measured | measured\|not measured | Platform Ops | uptime series (gated) |
+| Current deployment | platform_health_deployments / RPC deployment | platform | deployed_at required | no invent Successful | verified\|unknown | Platform Ops | Vercel intake (gated) |
+| Orgs / subscriptions | Core companies + subscriptions counts | platform-wide | live query | include non-platform cos; active/trial | available | shared license/customer | Agent 1 contracts |
+| Since-login 47/6%/approval | get_since_last_login_engine items | platform_admin | previous_login window | fixture phrasing filtered | honest empty if all filtered | Platform Ops | Agent 3/1 sources for real |
+| Learning detections 31/24/… | /api/platform/learning patterns | platform | pattern timestamps | seed titles excluded via intelligence-provenance | empty if only seeds | Agent 5 coord | Learning Core |
+| Brain “awaiting review” | get_intelligence_brain_dashboard | platform | RPC | patterns awaiting — not Action Center approvals | available | Agent 5 | Intelligence RPC |
+| Action Center KPIs | filterOperationalActions | platform | action feed | demo_seed excluded | 0 = verified empty ops | Platform Ops | Action engine |
+| Install classifications | installation-classification + registry | install | last contact | internal≠health | available | Install Engine | heartbeat (read-only) |
+| Pilot state | Unonight pilot Core | pilot | config | paused preserved | read-only | Pilot Control | no activation |
+
+## Per-page before → after
+
+### Overview
+- BEFORE: raw `stale_service_observations`; English service labels; ISO observedAt; unknown→Important; fixture since-login (47/6%/approval); seed learning detections; invent health/revenue recommended actions.
+- AFTER: localized healthReasons; localized service labels/statuses; localized observedAt; unknown→Unknown (not Important); fixture since-login summaries filtered; seed patterns excluded from learning list/totals; invent health-ratio/revenue recommendations removed.
+
+### Platform Health
+- BEFORE: null uptime rendered `0%`; fake Successful deployment with `—` version; empty monitoring looked like “healthy/no incidents”.
+- AFTER: null → localized Not measured (`Ikke målt` in no); deployment unknown without version+time; monitoring empty title/body distinguishes zero registered events from healthy services; org/subscription scope notes; create-incident retained.
+
+### Installations / Action Center / Event log / Pilot
+- Existing #875 contracts preserved (classification, Action Center views, seed exclusion, protected dialog).
+- No pilot state changes executed. No discovery/sync.
+- Further copy polish for empty observation explanations remains incremental; no competing queues introduced.
+
+## Actual operational data availability
+- Health RPC + tables: LIVE (prior Production SQL)
+- Incident/alert/deployment rows: currently empty → unknown services, Not measured uptime, unknown deployment
+- Real Vercel deployment intake / measured uptime series / scheduled health writes: NOT activated (YES pack)
+
+## Protected packs
+- Draft token: `YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1`
+- File: docs/platform/AIPIFY_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1_YES_PACK.text
+- SQL candidates / SHA256: not sealed yet — STOP at approval boundary (no apply)
+
+## Tests run
+- npx tsx lib/platform/operations-health-projection.test.ts — ok
+- npx tsx lib/platform-health-operations-center/parse.test.ts — ok
+- npx tsx lib/since-last-login/parse.test.ts — ok
+- npx tsx lib/platform/action-history-provenance.test.ts — ok
+
+## Code / LIVE status
+- Ordinary code PR: pending merge after checks
+- Production aliases LIVE check: report after merge READY on descendant SHA (no historical polling)
+
+## Remaining external prerequisites
+1. Owner YES for telemetry ingestion SQL + optional Vercel webhook/schedule
+2. Real support/finance since-login contracts from Agent 3 / Agent 1 when available
+3. Authenticated owner visual QA on six Operations pages
+4. Page Studio (queued — not started)
+
+## Owner QA routes
+1. https://app.aipify.ai/platform/operations
+2. https://app.aipify.ai/platform/operations/platform-health
+3. https://app.aipify.ai/platform/installations
+4. https://app.aipify.ai/platform/operations/actions?view=pending
+5. https://app.aipify.ai/platform/operations/audit-logs
+6. https://app.aipify.ai/platform/unonight-pilot
+
+## Explicit non-claims
+- OVERALL_COMPLETE=false (telemetry incomplete + owner QA pending)
+- No fabricated service green / uptime / deployment success
+- No SQL hotfix/rollback/pilot activation/Page Studio
+
+END OF RESULT.

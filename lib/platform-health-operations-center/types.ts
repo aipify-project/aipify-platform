@@ -19,7 +19,8 @@ export type PlatformHealthService = {
 export type PlatformHealthExecutiveSummary = {
   active_organizations: number;
   active_subscriptions: number;
-  platform_uptime_pct: number;
+  /** Null when Core has no measured uptime — never coerce to 0%. */
+  platform_uptime_pct: number | null;
   open_incidents: number;
   resolved_incidents_this_month: number;
   critical_alerts: number;
@@ -86,10 +87,13 @@ export type PlatformHealthOperationsCenter = {
   incidents: PlatformHealthIncident[];
   resolved_incidents: PlatformHealthResolvedIncident[];
   alerts: PlatformHealthAlert[];
-  deployment: PlatformHealthDeployment;
+  /** Null when Core has no verified deployment evidence — never invent Successful. */
+  deployment: PlatformHealthDeployment | null;
   deployment_history: PlatformHealthDeployment[];
   audit_logs: PlatformHealthAuditEntry[];
   can_manage: boolean;
+  /** True when incident/alert tables exist but contain no registered rows. */
+  monitoring_tables_empty: boolean;
 };
 
 export type PlatformHealthOperationsLabels = {
@@ -103,6 +107,12 @@ export type PlatformHealthOperationsLabels = {
   principle: string;
   emptyState: string;
   unknownVerified: string;
+  notMeasured: string;
+  noVerifiedDeployment: string;
+  orgScopeNote: string;
+  subscriptionScopeNote: string;
+  monitoringEmptyTitle: string;
+  monitoringEmptyBody: string;
   sections: {
     services: string;
     executiveSummary: string;

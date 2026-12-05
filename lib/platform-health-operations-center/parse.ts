@@ -54,7 +54,7 @@ function parseService(raw: unknown): PlatformHealthService | null {
 
 function parseExecutiveSummary(raw: unknown): PlatformHealthExecutiveSummary {
   const row = asRecord(raw) ?? {};
-  // Never invent uptime — missing Core value stays 0 and projection nulls it when unverified.
+  // Never invent uptime — missing Core value stays null (UI shows localized "not measured").
   const uptimeRaw = row.platform_uptime_pct;
   const uptime =
     uptimeRaw == null || uptimeRaw === ""
@@ -63,7 +63,7 @@ function parseExecutiveSummary(raw: unknown): PlatformHealthExecutiveSummary {
   return {
     active_organizations: asNumber(row.active_organizations),
     active_subscriptions: asNumber(row.active_subscriptions),
-    platform_uptime_pct: Number.isFinite(uptime) ? uptime : 0,
+    platform_uptime_pct: Number.isFinite(uptime) ? uptime : null,
     open_incidents: asNumber(row.open_incidents),
     resolved_incidents_this_month: asNumber(row.resolved_incidents_this_month),
     critical_alerts: asNumber(row.critical_alerts),
@@ -132,12 +132,16 @@ function parseAlert(raw: unknown): PlatformHealthAlert | null {
 
 function parseDeployment(raw: unknown): PlatformHealthDeployment | null {
   const row = asRecord(raw);
-  if (!row || !row.version) return null;
+  if (!row) return null;
+  const version = asString(row.version).trim();
+  const deployedAt = asString(row.deployed_at).trim();
+  // Require verified identity — version alone with empty time/actor is not evidence.
+  if (!version || version === "—" || version === "-" || !deployedAt) return null;
   return {
     id: row.id ? asString(row.id) : undefined,
-    version: asString(row.version),
+    version,
     previous_version: row.previous_version ? asString(row.previous_version) : null,
-    deployed_at: asString(row.deployed_at),
+    deployed_at: deployedAt,
     initiator: asString(row.initiator),
     status: parseEnum(row.status, DEPLOYMENT_STATUSES, "successful"),
   };
@@ -184,13 +188,7 @@ export function parsePlatformHealthOperationsCenter(
     ? row.audit_logs.map(parseAudit).filter((a): a is PlatformHealthAuditEntry => a !== null)
     : [];
 
-  const deployment = parseDeployment(row.deployment) ?? {
-    version: "—",
-    previous_version: null,
-    deployed_at: "",
-    initiator: "",
-    status: "successful" as const,
-  };
+  const deployment = parseDeployment(row.deployment);
 
   return {
     principle: asString(row.principle),
@@ -203,5 +201,10 @@ export function parsePlatformHealthOperationsCenter(
     deployment_history: deploymentHistory,
     audit_logs: auditLogs,
     can_manage: asBool(row.can_manage, false),
+    monitoring_tables_empty:
+      incidents.length === 0 &&
+      alerts.length === 0 &&
+      deploymentHistory.length === 0 &&
+      auditLogs.length === 0,
   };
 }

@@ -222,39 +222,8 @@ export function buildRecommendedActions(
     });
   }
 
-  const healthScore = metrics
-    ? Math.round(
-        ((metrics.installations.active /
-          Math.max(metrics.installations.total, 1)) *
-          100)
-      )
-    : null;
-
-  if (healthScore != null && healthScore < 90) {
-    const t = templates.healthDropped;
-    actions.push({
-      id: "health-dropped",
-      icon: "warning",
-      title: t.title,
-      reason: t.reason.replace("{score}", String(healthScore)),
-      suggestedAction: t.action,
-      priority: "important",
-      href: "/platform/installations",
-    });
-  }
-
-  if (metrics && metrics.growth.new_customers_30d > 0) {
-    const t = templates.revenueOpportunity;
-    actions.push({
-      id: "revenue-opportunity",
-      icon: "insight",
-      title: t.title,
-      reason: t.reason,
-      suggestedAction: t.action,
-      priority: "informational",
-      href: "/platform/metrics",
-    });
-  }
+  // Do not invent health from installation active/total ratios, and do not invent
+  // revenue opportunities from growth counters without a verified finance contract.
 
   return actions;
 }

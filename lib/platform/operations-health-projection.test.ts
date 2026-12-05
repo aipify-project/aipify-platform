@@ -28,16 +28,11 @@ const baseCenter = (overrides: Partial<PlatformHealthOperationsCenter> = {}): Pl
   incidents: [],
   resolved_incidents: [],
   alerts: [],
-  deployment: {
-    version: "1",
-    previous_version: null,
-    deployed_at: "",
-    initiator: "",
-    status: "successful",
-  },
+  deployment: null,
   deployment_history: [],
   audit_logs: [],
   can_manage: true,
+  monitoring_tables_empty: true,
   ...overrides,
 });
 
@@ -70,6 +65,27 @@ assert.equal(summarizeOperationsHealthStatus(stale), "degraded");
 const emptyServices = projectOperationsHealthFromCenter(baseCenter({ services: [] }));
 assert.equal(emptyServices.state, "partial");
 assert.equal(summarizeOperationsHealthStatus(emptyServices), "unknown");
+
+const unobserved = projectOperationsHealthFromCenter(
+  baseCenter({
+    services: [
+      { key: "database", label: "Database", status: "unknown", checked_at: "" },
+      { key: "authentication", label: "Auth", status: "unknown", checked_at: "" },
+    ],
+    executive_summary: {
+      active_organizations: 7,
+      active_subscriptions: 2,
+      platform_uptime_pct: null,
+      open_incidents: 0,
+      resolved_incidents_this_month: 0,
+      critical_alerts: 0,
+    },
+  }),
+);
+assert.equal(unobserved.reason, "services_unobserved");
+assert.equal(unobserved.platformUptimePct, null);
+assert.equal(unobserved.services.every((s) => !s.stale), true);
+assert.equal(summarizeOperationsHealthStatus(unobserved), "unknown");
 
 assert.equal(projectOperationsHealthFromRaw(null).state, "error");
 

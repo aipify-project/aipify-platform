@@ -5,6 +5,7 @@ export type {
 } from "./types";
 export {
   parseSinceLastLoginEngineBundle,
+  isFixtureProneSinceLastLoginSummary,
   severityAccentClass,
   severityTextClass,
 } from "./parse";
