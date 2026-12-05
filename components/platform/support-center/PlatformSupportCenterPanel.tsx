@@ -146,7 +146,7 @@ function KpiCard({
         <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
           {label}
         </p>
-        <AipifyIconTile icon={icon} size={14} variant="compact" />
+        <AipifyIconTile icon={icon} size={16} variant="compact" />
       </div>
       {kpi.state === "value" ? (
         <p className="mt-2 text-2xl font-semibold text-[color:var(--aipify-text)]">
@@ -1082,7 +1082,7 @@ export default function PlatformSupportCenterPanel({
                       : "text-[color:var(--aipify-text-secondary)] hover:bg-[color:var(--aipify-surface)] hover:text-[color:var(--aipify-text)]"
                   }`}
                 >
-                  <AipifyIcon icon={item.icon} size={14} />
+                  <AipifyIcon icon={item.icon} size={16} />
                   {item.label}
                 </button>
               </li>
@@ -1326,7 +1326,7 @@ export default function PlatformSupportCenterPanel({
                     </h3>
                     <span className="inline-flex flex-col items-end gap-0.5 text-xs font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <AipifyIcon icon={statusIcon} size={14} />
+                        <AipifyIcon icon={statusIcon} size={16} />
                         {statusLabel}
                       </span>
                       {ch.runtimeHealth === "unverified" ? (

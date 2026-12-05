@@ -1,0 +1,48 @@
+AIPIFY_SUPPORT_COMMUNICATION_CURRENT_JOB — CONSOLIDATED STAGING YES PACK
+======================================================================
+PREPARED ONLY — this file is NOT authorization.
+env=staging:auedugihkduoaikfusqe · Production forbidden under these tokens
+No email/push/public publication. No blind rollback/drop.
+Do not revive Announcement V1/V2 or Mine V1/V2. Do not replay VOC if installed.
+
+ORDERED OPERATIONS (exact tokens)
+----------------------------------------------------------------------
+1) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+   SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+   rollback=
+     path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3_rollback.sql
+     SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+   why=Staging GET still INSERT/UPDATE; _gacc272_build_row PUBLIC-executable without admin gate
+   preflight capture=docs/platform/sql-candidates/captures/staging_v3_execution_gate_ro/
+
+2) YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+   path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1.sql
+   SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+   rollback=
+     path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1_rollback.sql
+     SHA256=a39472c820a450eb3d2100481eaee85568c79fed3a6a6473be4445999b799872
+   why=Mine KPI Core totals; matches live All (critical≠high; separate high)
+   note=Staging list still lacks p_assigned_support_owner_id — Mine list remains adapter-scoped
+
+3) YES_APPLY_STAGING_TCM_SELLER_GROUPS_CORE_V1  (only if not already installed — verify RO first)
+   Pack=docs/platform/AIPIFY_COMMUNICATION_CENTER_V1_AGENT3_SELLER_GROUPS_STAGING_YES_PACK.text
+   SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+   rollback SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
+
+4) VOC actual submit E2E — NO REPLAY of Core sync (already installed on Staging)
+   Need: authenticated platform/customer fixture session for submit proof only
+   Token if Core missing only: YES_APPLY_STAGING_VOC_FEEDBACK_CORE_SYNC (verify first)
+
+5) Optional / gated (not required for Support ordinary LIVE)
+   YES_COMMUNICATION_CENTER_V1_OWNER_VISUAL_QA_D15
+   YES_BOUNDED_COMMUNICATION_EMAIL_TRANSPORT_TEST_STAGING (owner-named recipients)
+
+HOLD (do not apply)
+----------------------------------------------------------------------
+Announcement V1/V2 · Mine V1 · Mine V2 (All regression)
+
+Owner action if apply blocked
+----------------------------------------------------------------------
+Send the exact token + SHA256 for step 1 and/or 2 above.
+Provide authorized Staging platform-admin session for authenticated E2E (no new users/secrets).
