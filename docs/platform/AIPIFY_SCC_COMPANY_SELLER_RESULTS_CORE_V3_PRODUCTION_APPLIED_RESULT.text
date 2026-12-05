@@ -1,0 +1,50 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_PRODUCTION_APPLIED_RESULT
+Agent 4 | 2026-12-05 | helpers=0
+Owner YES: SQL_COMPANY_SELLER_RESULTS_READER_V3_PRODUCTION
+target=qbcqoixhrvhnuwphefvw (Aipify Core) — Management API identity PASS
+payouts=NO · stripe=NO · email=NO · fixtures=NO
+Staging E2E accepted PASS (no re-run).
+
+────────────────────────────────────────
+APPLY
+────────────────────────────────────────
+file=supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql
+sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
+rollback=scripts/production/scc-company-seller-results-v3-rollback-nondestructive.sql
+rollback_sha256=d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0
+staging_baseline_commit=0d77ab29154c2750569ece75c835903db74eb3c7
+prior_rpc=absent → DROP rollback OK
+APPLY=PASS
+POST_ACL=PASS (exists · provolatile=s · anon_exec=false · auth_exec=true)
+POST_SMOKE=PASS
+  real tenant org=32d748eb-9a66-4174-a416-18a813610d3e
+  program=dd03a1cc-6a5f-43ed-8095-290892e42f35
+  definition=merchant_company_seller_results_v3
+  availability=empty_verified · page_state=page_empty · total_sellers=0
+  (verified zero — honest empty; no invented KPIs)
+POST_ANON_DENY=PASS
+evidence=scripts/production/scc-company-seller-results-v3-production-apply-last.json
+
+SQL_APPLIED_PRODUCTION=true
+OPERATIONAL_PRODUCTION=true
+
+────────────────────────────────────────
+STAGING (accepted)
+────────────────────────────────────────
+SQL_APPLIED_STAGING=true · E2E=PASS · OPERATIONAL_STAGING=true
+RESULT=docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_EXECUTED_RESULT.text
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+CODE_COMPLETE=true
+SQL_APPLIED_STAGING=true
+SQL_APPLIED_PRODUCTION=true
+OPERATIONAL_STAGING=true
+OPERATIONAL_PRODUCTION=true
+E2E_STAGING=PASS (accepted)
+VISUAL=NOT_RUN (Agent 2 UI ownership)
+OWNER_PRODUCTION_YES=EXECUTED
+OVERALL_COMPLETE=true for Core reader dependency (company seller results V3)
+Agent 2 may consume GET /api/app/sales-partner/company-seller-results against LIVE Core.
+STOP — no further SQL in this job.
