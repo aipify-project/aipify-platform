@@ -54,6 +54,49 @@ export type EmailStudioLabels = {
   moveDown: string;
   removeSection: string;
   syntheticNote: string;
+  allLanguages: string;
+  languageFilter: string;
+  localeCount: string;
+  missingTranslation: string;
+  duplicateSection: string;
+  hideSection: string;
+  showSection: string;
+  brandColors: string;
+  headerBackground: string;
+  canvasBackground: string;
+  bodyBackground: string;
+  headingColor: string;
+  bodyColor: string;
+  buttonBackground: string;
+  buttonTextColor: string;
+  fontFamily: string;
+  fontSystem: string;
+  fontSerif: string;
+  fontRounded: string;
+  logoUpload: string;
+  logoUploadBlocked: string;
+  logoUseBranding: string;
+  logoRemove: string;
+  resetDesign: string;
+  kompisTitle: string;
+  kompisSubtitle: string;
+  kompisImprove: string;
+  kompisTranslate: string;
+  kompisProfessional: string;
+  kompisPersonal: string;
+  kompisShorter: string;
+  kompisSubject: string;
+  kompisAccept: string;
+  kompisReject: string;
+  kompisMockNote: string;
+  senderSettingsTitle: string;
+  senderSettingsNote: string;
+  undo: string;
+  redo: string;
+  hiddenSection: string;
+  contrastWarning: string;
+  fullPreview: string;
+  fullPreviewBlocked: string;
   variables: Record<string, string>;
   sectionTypes: Record<string, string>;
   categories: Record<string, string>;
@@ -112,6 +155,49 @@ export function buildEmailStudioLabels(
     moveDown: t(`${NS}.moveDown`),
     removeSection: t(`${NS}.removeSection`),
     syntheticNote: t(`${NS}.syntheticNote`),
+    allLanguages: t(`${NS}.allLanguages`),
+    languageFilter: t(`${NS}.languageFilter`),
+    localeCount: t(`${NS}.localeCount`),
+    missingTranslation: t(`${NS}.missingTranslation`),
+    duplicateSection: t(`${NS}.duplicateSection`),
+    hideSection: t(`${NS}.hideSection`),
+    showSection: t(`${NS}.showSection`),
+    brandColors: t(`${NS}.brandColors`),
+    headerBackground: t(`${NS}.headerBackground`),
+    canvasBackground: t(`${NS}.canvasBackground`),
+    bodyBackground: t(`${NS}.bodyBackground`),
+    headingColor: t(`${NS}.headingColor`),
+    bodyColor: t(`${NS}.bodyColor`),
+    buttonBackground: t(`${NS}.buttonBackground`),
+    buttonTextColor: t(`${NS}.buttonTextColor`),
+    fontFamily: t(`${NS}.fontFamily`),
+    fontSystem: t(`${NS}.fontSystem`),
+    fontSerif: t(`${NS}.fontSerif`),
+    fontRounded: t(`${NS}.fontRounded`),
+    logoUpload: t(`${NS}.logoUpload`),
+    logoUploadBlocked: t(`${NS}.logoUploadBlocked`),
+    logoUseBranding: t(`${NS}.logoUseBranding`),
+    logoRemove: t(`${NS}.logoRemove`),
+    resetDesign: t(`${NS}.resetDesign`),
+    kompisTitle: t(`${NS}.kompisTitle`),
+    kompisSubtitle: t(`${NS}.kompisSubtitle`),
+    kompisImprove: t(`${NS}.kompisImprove`),
+    kompisTranslate: t(`${NS}.kompisTranslate`),
+    kompisProfessional: t(`${NS}.kompisProfessional`),
+    kompisPersonal: t(`${NS}.kompisPersonal`),
+    kompisShorter: t(`${NS}.kompisShorter`),
+    kompisSubject: t(`${NS}.kompisSubject`),
+    kompisAccept: t(`${NS}.kompisAccept`),
+    kompisReject: t(`${NS}.kompisReject`),
+    kompisMockNote: t(`${NS}.kompisMockNote`),
+    senderSettingsTitle: t(`${NS}.senderSettingsTitle`),
+    senderSettingsNote: t(`${NS}.senderSettingsNote`),
+    undo: t(`${NS}.undo`),
+    redo: t(`${NS}.redo`),
+    hiddenSection: t(`${NS}.hiddenSection`),
+    contrastWarning: t(`${NS}.contrastWarning`),
+    fullPreview: t(`${NS}.fullPreview`),
+    fullPreviewBlocked: t(`${NS}.fullPreviewBlocked`),
     variables: {
       first_name: t(`${NS}.variables.first_name`),
       company_name: t(`${NS}.variables.company_name`),

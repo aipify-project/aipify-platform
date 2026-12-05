@@ -4,6 +4,8 @@
  * Transport stays fail-closed until separate owner YES.
  */
 
+import type { EmailStudioDesignTokens } from "./design";
+
 export const EMAIL_STUDIO_MODULE_ID = "email_studio_v1" as const;
 
 /**
@@ -51,6 +53,8 @@ export type EmailStudioDraft = {
   signature: string;
   senderDisplayName: string;
   sections: EmailStudioSection[];
+  /** Scoped design tokens — never apply to locked Aipify footer. */
+  design: EmailStudioDesignTokens;
   /** Optimistic concurrency token — null until Core persistence. */
   revision: string | null;
 };
@@ -74,7 +78,12 @@ export const EMAIL_STUDIO_VARIABLES: readonly {
   previewSample: string;
 }[] = [
   { key: "first_name", templatePlaceholder: "seller_name", previewSample: "Alex" },
-  { key: "company_name", templatePlaceholder: "company_name", previewSample: "NETTSTED_NAVN" },
+  {
+    key: "company_name",
+    templatePlaceholder: "company_name",
+    /** Illustrative only — runtime replaces with branding company name. */
+    previewSample: "Your company",
+  },
   { key: "product_name", templatePlaceholder: "product_name", previewSample: "Model Profile" },
   { key: "commission_amount", templatePlaceholder: "commission_amount", previewSample: "250" },
   { key: "sale_amount", templatePlaceholder: "sale_amount", previewSample: "1000" },
@@ -94,3 +103,5 @@ export const EMAIL_STUDIO_VARIABLES: readonly {
 ] as const;
 
 export type EmailStudioPreviewMode = "desktop" | "mobile" | "plain";
+
+export type { EmailStudioDesignTokens } from "./design";

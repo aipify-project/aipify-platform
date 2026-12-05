@@ -1,18 +1,26 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
   Braces,
   CheckCircle2,
+  Copy,
   Eye,
+  EyeOff,
   FileText,
+  GripVertical,
   Lock,
   Mail,
+  Palette,
+  Plus,
   RotateCcw,
   Save,
   Send,
+  Sparkles,
+  Undo2,
+  Redo2,
   X,
 } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -21,11 +29,20 @@ import {
   listMerchantProgramEmailTemplates,
   salesPartnerEmailSendGates,
 } from "@/lib/sales-partner-commercial-product";
+import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import {
+  EMAIL_STUDIO_ADDABLE_SECTION_TYPES,
+  EMAIL_STUDIO_DESIGN_PRESETS,
   EMAIL_STUDIO_VARIABLES,
+  addSection,
   assertAipifyFooterLocked,
+  buildEmailStudioKompisSuggestion,
+  buildEmailStudioLibraryLocaleCounts,
   createEmailStudioDraftFromTemplate,
+  defaultEmailStudioDesign,
+  duplicateSection,
+  filterTemplatesByLocaleAvailability,
   gateEmailStudioActivate,
   gateEmailStudioSaveDraft,
   gateEmailStudioTestSend,
@@ -33,9 +50,15 @@ import {
   moveSection,
   previewEmailStudioDraft,
   removeOptionalSection,
+  reorderSection,
+  resolveStudioCompanyDisplayName,
+  sanitizeEmailStudioDesign,
+  toggleSectionVisibility,
   type EmailStudioDraft,
+  type EmailStudioKompisSuggestion,
   type EmailStudioPreviewMode,
   type EmailStudioSection,
+  type EmailStudioSectionType,
 } from "@/lib/email-studio";
 import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
 
@@ -76,9 +99,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   const studio = labels.emailStudio;
   const merchantTemplates = useMemo(() => listMerchantProgramEmailTemplates(), []);
   const localeDefs = useMemo(() => getCustomerActiveLocaleDefinitions(), []);
+  const localeCounts = useMemo(() => buildEmailStudioLibraryLocaleCounts(), []);
   const [mode, setMode] = useState<StudioMode>("library");
   const [selected, setSelected] = useState(merchantTemplates[0]?.key ?? "");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
+  const [languageFilter, setLanguageFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [draftLocale, setDraftLocale] = useState(locale);
   const [draft, setDraft] = useState<EmailStudioDraft | null>(null);
@@ -86,9 +111,43 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   const [selectedSectionId, setSelectedSectionId] = useState<string | null>(null);
   const [actionBusy, setActionBusy] = useState(false);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
+  const [branding, setBranding] = useState<SalesPartnerWhiteLabelBranding | null>(null);
+  const [undoStack, setUndoStack] = useState<EmailStudioDraft[]>([]);
+  const [redoStack, setRedoStack] = useState<EmailStudioDraft[]>([]);
+  const [kompisSuggestion, setKompisSuggestion] = useState<EmailStudioKompisSuggestion | null>(
+    null,
+  );
+  const [showAddSection, setShowAddSection] = useState(false);
+  const [dragSectionId, setDragSectionId] = useState<string | null>(null);
   const [historyRows, setHistoryRows] = useState<
     Array<{ id: string; versionStatus: string; revision: string; subject: string; updatedAt: string }>
   >([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/app/sales-partner/branding", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const data = (await res.json().catch(() => null)) as {
+          branding?: SalesPartnerWhiteLabelBranding;
+        } | null;
+        if (!cancelled && data?.branding) setBranding(data.branding);
+      } catch {
+        if (!cancelled) setBranding(null);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const companyDisplayName = resolveStudioCompanyDisplayName(
+    branding?.senderDisplayName || branding?.companyName,
+    "Your company",
+  );
 
   const categories = useMemo(() => {
     const set = new Set(merchantTemplates.map((t) => t.category));
@@ -97,7 +156,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return merchantTemplates.filter((row) => {
+    const byLocale = filterTemplatesByLocaleAvailability(languageFilter, merchantTemplates);
+    return byLocale.filter((row) => {
       if (categoryFilter !== "all" && row.category !== categoryFilter) return false;
       if (!q) return true;
       const subject =
@@ -108,7 +168,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         row.key.toLowerCase().includes(q)
       );
     });
-  }, [merchantTemplates, categoryFilter, search, locale]);
+  }, [merchantTemplates, categoryFilter, languageFilter, search, locale]);
 
   const template = useMemo(
     () => merchantTemplates.find((row) => row.key === selected) ?? null,
@@ -117,8 +177,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
 
   const preview = useMemo(() => {
     if (!draft) return null;
-    return previewEmailStudioDraft({ draft });
-  }, [draft]);
+    return previewEmailStudioDraft({ draft, branding });
+  }, [draft, branding]);
 
   const saveGate = gateEmailStudioSaveDraft();
   const activateGate = gateEmailStudioActivate();
@@ -128,10 +188,14 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   async function openEditor(templateKey: string) {
     setActionNotice(null);
     setSelected(templateKey);
+    setUndoStack([]);
+    setRedoStack([]);
+    setKompisSuggestion(null);
     const fallback = createEmailStudioDraftFromTemplate(
       templateKey,
       draftLocale,
-      "NETTSTED_NAVN",
+      companyDisplayName,
+      branding?.primaryColor,
     );
     if (!fallback) return;
     let next = fallback;
@@ -242,8 +306,61 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   function patchDraft(updater: (current: EmailStudioDraft) => EmailStudioDraft) {
     setDraft((current) => {
       if (!current) return current;
+      setUndoStack((stack) => [...stack.slice(-29), current]);
+      setRedoStack([]);
       return markDraftDirty(syncDraftFromSections(updater(current)));
     });
+  }
+
+  function undoDraft() {
+    setUndoStack((stack) => {
+      if (!stack.length || !draft) return stack;
+      const previous = stack[stack.length - 1]!;
+      setRedoStack((redo) => [...redo, draft]);
+      setDraft(previous);
+      return stack.slice(0, -1);
+    });
+  }
+
+  function redoDraft() {
+    setRedoStack((stack) => {
+      if (!stack.length || !draft) return stack;
+      const next = stack[stack.length - 1]!;
+      setUndoStack((undo) => [...undo, draft]);
+      setDraft(next);
+      return stack.slice(0, -1);
+    });
+  }
+
+  function runKompis(action: Parameters<typeof buildEmailStudioKompisSuggestion>[0]["action"]) {
+    if (!draft) return;
+    const field = action === "propose_subject" ? "subject" : "body";
+    const text = field === "subject" ? draft.subject : draft.body;
+    setKompisSuggestion(
+      buildEmailStudioKompisSuggestion({
+        action,
+        field,
+        text,
+        targetLocale: draft.locale,
+      }),
+    );
+  }
+
+  function acceptKompis() {
+    if (!draft || !kompisSuggestion) return;
+    patchDraft((current) => {
+      if (kompisSuggestion.field === "subject") {
+        return { ...current, subject: kompisSuggestion.suggested };
+      }
+      const sections = updateSectionContent(
+        current.sections,
+        current.sections.find((s) => s.type === "text")?.id ?? "",
+        "text",
+        kompisSuggestion.suggested,
+      );
+      return { ...current, body: kompisSuggestion.suggested, sections };
+    });
+    setKompisSuggestion(null);
   }
 
   function insertVariable(placeholder: string) {
@@ -282,7 +399,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       const next = createEmailStudioDraftFromTemplate(
         draft.templateKey,
         draft.locale,
-        draft.senderDisplayName,
+        resolveStudioCompanyDisplayName(draft.senderDisplayName, companyDisplayName),
+        branding?.primaryColor,
       );
       if (!next) return;
       setDraft(next);
@@ -300,7 +418,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     const next = createEmailStudioDraftFromTemplate(
       draft.templateKey,
       nextLocale,
-      draft.senderDisplayName,
+      resolveStudioCompanyDisplayName(draft.senderDisplayName, companyDisplayName),
+      branding?.primaryColor,
     );
     if (!next) return;
     // Preserve local edits when switching locale only if already drafting on same content keys
@@ -315,10 +434,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         ctaLabel: draft.ctaLabel,
         signature: draft.signature,
         sections: draft.sections,
+        design: draft.design,
+        senderDisplayName: draft.senderDisplayName,
       });
       return;
     }
-    setDraft(next);
+    setDraft({ ...next, design: draft.design, senderDisplayName: draft.senderDisplayName });
   }
 
   const versionLabel =
@@ -410,9 +531,13 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 onChange={(e) =>
                   patchDraft((current) => ({
                     ...current,
-                    senderDisplayName: e.target.value,
+                    senderDisplayName: resolveStudioCompanyDisplayName(
+                      e.target.value,
+                      companyDisplayName,
+                    ),
                   }))
                 }
+                placeholder={companyDisplayName}
               />
             </label>
             <label className="block space-y-1 text-sm">
@@ -508,6 +633,216 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               />
             </label>
 
+            <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] p-3">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <Palette className="h-4 w-4 text-[color:var(--aipify-companion-purple)]" aria-hidden />
+                {studio.brandColors}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {EMAIL_STUDIO_DESIGN_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    aria-label={preset.id}
+                    className="h-8 w-8 rounded-full border border-[color:var(--aipify-border)]"
+                    style={{ background: preset.headerBackground }}
+                    onClick={() =>
+                      patchDraft((current) => ({
+                        ...current,
+                        design: sanitizeEmailStudioDesign({
+                          ...current.design,
+                          headerBackground: preset.headerBackground,
+                          buttonBackground: preset.buttonBackground,
+                        }),
+                      }))
+                    }
+                  />
+                ))}
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {(
+                  [
+                    ["headerBackground", studio.headerBackground],
+                    ["canvasBackground", studio.canvasBackground],
+                    ["bodyBackground", studio.bodyBackground],
+                    ["headingColor", studio.headingColor],
+                    ["bodyColor", studio.bodyColor],
+                    ["buttonBackground", studio.buttonBackground],
+                    ["buttonTextColor", studio.buttonTextColor],
+                  ] as const
+                ).map(([key, label]) => (
+                  <label key={key} className="space-y-1 text-xs">
+                    <span className="font-medium">{label}</span>
+                    <input
+                      type="color"
+                      className="h-9 w-full rounded-lg border border-[color:var(--aipify-border)] bg-white"
+                      value={draft.design[key]}
+                      onChange={(e) =>
+                        patchDraft((current) => ({
+                          ...current,
+                          design: sanitizeEmailStudioDesign({
+                            ...current.design,
+                            [key]: e.target.value,
+                          }),
+                        }))
+                      }
+                    />
+                  </label>
+                ))}
+              </div>
+              <label className="block space-y-1 text-xs">
+                <span className="font-medium">{studio.fontFamily}</span>
+                <select
+                  className="h-9 w-full rounded-xl border border-[color:var(--aipify-border)] px-2"
+                  value={draft.design.fontFamily}
+                  onChange={(e) =>
+                    patchDraft((current) => ({
+                      ...current,
+                      design: sanitizeEmailStudioDesign({
+                        ...current.design,
+                        fontFamily: e.target.value as "system" | "serif" | "rounded",
+                      }),
+                    }))
+                  }
+                >
+                  <option value="system">{studio.fontSystem}</option>
+                  <option value="serif">{studio.fontSerif}</option>
+                  <option value="rounded">{studio.fontRounded}</option>
+                </select>
+              </label>
+              <p className="text-xs text-[color:var(--aipify-text-muted)]">{studio.contrastWarning}</p>
+              <div className="space-y-2">
+                <p className="text-xs font-medium">{studio.logoUpload}</p>
+                <label className="flex items-center gap-2 text-xs">
+                  <input
+                    type="checkbox"
+                    checked={
+                      draft.sections.find((s) => s.type === "logo")?.content.useBrandingLogo !==
+                      "0"
+                    }
+                    onChange={(e) =>
+                      patchDraft((current) => {
+                        const logo = current.sections.find((s) => s.type === "logo");
+                        if (!logo) return current;
+                        return {
+                          ...current,
+                          sections: updateSectionContent(
+                            current.sections,
+                            logo.id,
+                            "useBrandingLogo",
+                            e.target.checked ? "1" : "0",
+                          ),
+                        };
+                      })
+                    }
+                  />
+                  {studio.logoUseBranding}
+                </label>
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {studio.logoUploadBlocked}
+                </p>
+                <button
+                  type="button"
+                  className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium"
+                  onClick={() =>
+                    patchDraft((current) => ({
+                      ...current,
+                      design: defaultEmailStudioDesign(branding?.primaryColor),
+                    }))
+                  }
+                >
+                  {studio.resetDesign}
+                </button>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs font-semibold">{studio.senderSettingsTitle}</p>
+                <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {studio.senderSettingsNote}
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-2 rounded-xl border border-[color:var(--aipify-border)] p-3">
+              <div className="flex items-center gap-2 text-sm font-medium">
+                <Sparkles className="h-4 w-4 text-[color:var(--aipify-companion-purple)]" aria-hidden />
+                {studio.kompisTitle}
+              </div>
+              <p className="text-xs text-[color:var(--aipify-text-secondary)]">{studio.kompisSubtitle}</p>
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ["improve_text", studio.kompisImprove],
+                    ["translate", studio.kompisTranslate],
+                    ["more_professional", studio.kompisProfessional],
+                    ["more_personal", studio.kompisPersonal],
+                    ["shorter", studio.kompisShorter],
+                    ["propose_subject", studio.kompisSubject],
+                  ] as const
+                ).map(([action, label]) => (
+                  <button
+                    key={action}
+                    type="button"
+                    className="rounded-xl border border-[color:var(--aipify-border)] px-2.5 py-1.5 text-xs font-medium"
+                    onClick={() => runKompis(action)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {kompisSuggestion ? (
+                <div className="space-y-2 rounded-xl bg-[color:var(--aipify-canvas,#F7F6F3)] p-3 text-xs">
+                  <p className="whitespace-pre-wrap">{kompisSuggestion.suggested}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      className="rounded-xl bg-[color:var(--aipify-companion-purple)] px-3 py-1.5 font-medium text-white"
+                      onClick={acceptKompis}
+                    >
+                      {studio.kompisAccept}
+                    </button>
+                    <button
+                      type="button"
+                      className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1.5 font-medium"
+                      onClick={() => setKompisSuggestion(null)}
+                    >
+                      {studio.kompisReject}
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+              <p className="text-xs text-[color:var(--aipify-text-muted)]">{studio.kompisMockNote}</p>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={!undoStack.length}
+                onClick={undoDraft}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium disabled:opacity-50"
+              >
+                <Undo2 className="h-4 w-4" aria-hidden />
+                {studio.undo}
+              </button>
+              <button
+                type="button"
+                disabled={!redoStack.length}
+                onClick={redoDraft}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium disabled:opacity-50"
+              >
+                <Redo2 className="h-4 w-4" aria-hidden />
+                {studio.redo}
+              </button>
+              <button
+                type="button"
+                title={studio.fullPreviewBlocked}
+                disabled
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium opacity-60"
+              >
+                <Eye className="h-4 w-4" aria-hidden />
+                {studio.fullPreview}
+              </button>
+            </div>
+
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sm font-medium">
                 <Braces className="h-4 w-4 text-[color:var(--aipify-companion-purple)]" aria-hidden />
@@ -528,7 +863,37 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
             </div>
 
             <div className="space-y-2">
-              <h2 className="text-sm font-semibold">{studio.sectionsTitle}</h2>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold">{studio.sectionsTitle}</h2>
+                <button
+                  type="button"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
+                  onClick={() => setShowAddSection((v) => !v)}
+                >
+                  <Plus className="h-4 w-4 text-[color:var(--aipify-companion-purple)]" aria-hidden />
+                  {studio.addSection}
+                </button>
+              </div>
+              {showAddSection ? (
+                <div className="flex flex-wrap gap-2 rounded-xl border border-[color:var(--aipify-border)] p-2">
+                  {EMAIL_STUDIO_ADDABLE_SECTION_TYPES.map((type) => (
+                    <button
+                      key={type}
+                      type="button"
+                      className="rounded-xl border border-[color:var(--aipify-border)] px-2.5 py-1.5 text-xs font-medium"
+                      onClick={() => {
+                        patchDraft((current) => ({
+                          ...current,
+                          sections: addSection(current.sections, type as EmailStudioSectionType),
+                        }));
+                        setShowAddSection(false);
+                      }}
+                    >
+                      {studio.sectionTypes[type] ?? type}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <ul className="space-y-2">
                 {draft.sections.map((section) => {
                   const selectedRow = section.id === selectedSectionId;
@@ -539,8 +904,38 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                           selectedRow
                             ? "border-2 border-emerald-500"
                             : "border-[color:var(--aipify-border)]"
-                        }`}
+                        } ${!section.visible ? "opacity-60" : ""}`}
+                        draggable={!section.locked}
+                        onDragStart={() => {
+                          if (!section.locked) setDragSectionId(section.id);
+                        }}
+                        onDragOver={(e) => {
+                          if (!section.locked && dragSectionId) e.preventDefault();
+                        }}
+                        onDrop={(e) => {
+                          e.preventDefault();
+                          if (!dragSectionId || section.locked) return;
+                          patchDraft((current) => ({
+                            ...current,
+                            sections: reorderSection(
+                              current.sections,
+                              dragSectionId,
+                              section.id,
+                            ),
+                          }));
+                          setDragSectionId(null);
+                        }}
+                        onDragEnd={() => setDragSectionId(null)}
                       >
+                        {!section.locked ? (
+                          <span
+                            className="cursor-grab text-[color:var(--aipify-text-muted)]"
+                            aria-hidden
+                            title={studio.moveUp}
+                          >
+                            <GripVertical className="h-4 w-4" />
+                          </span>
+                        ) : null}
                         <button
                           type="button"
                           className="min-w-0 flex-1 text-left text-sm font-medium"
@@ -551,6 +946,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                               <Lock className="h-3.5 w-3.5 text-[color:var(--aipify-text-muted)]" aria-hidden />
                             ) : null}
                             {studio.sectionTypes[section.type] ?? section.type}
+                            {!section.visible ? (
+                              <span className="text-xs text-[color:var(--aipify-text-muted)]">
+                                ({studio.hiddenSection})
+                              </span>
+                            ) : null}
                           </span>
                           {section.locked ? (
                             <span className="mt-0.5 block text-xs text-[color:var(--aipify-text-muted)]">
@@ -585,6 +985,36 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                               }
                             >
                               <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={studio.duplicateSection}
+                              className="rounded-lg border border-[color:var(--aipify-border)] p-1.5"
+                              onClick={() =>
+                                patchDraft((current) => ({
+                                  ...current,
+                                  sections: duplicateSection(current.sections, section.id),
+                                }))
+                              }
+                            >
+                              <Copy className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              aria-label={section.visible ? studio.hideSection : studio.showSection}
+                              className="rounded-lg border border-[color:var(--aipify-border)] p-1.5"
+                              onClick={() =>
+                                patchDraft((current) => ({
+                                  ...current,
+                                  sections: toggleSectionVisibility(current.sections, section.id),
+                                }))
+                              }
+                            >
+                              {section.visible ? (
+                                <EyeOff className="h-3.5 w-3.5" />
+                              ) : (
+                                <Eye className="h-3.5 w-3.5" />
+                              )}
                             </button>
                             <button
                               type="button"
@@ -648,7 +1078,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 <dt className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
                   {studio.previewFrom}
                 </dt>
-                <dd className="font-medium">{draft.senderDisplayName || "NETTSTED_NAVN"}</dd>
+                <dd className="font-medium">
+                  {resolveStudioCompanyDisplayName(
+                    draft.senderDisplayName || companyDisplayName,
+                    companyDisplayName,
+                  )}
+                </dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
@@ -793,6 +1228,56 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               category}
           </button>
         ))}
+      </div>
+
+      <div className="space-y-2">
+        <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+          {studio.languageFilter}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setLanguageFilter("all")}
+            className={`rounded-xl px-3 py-2 text-sm font-medium ${
+              languageFilter === "all"
+                ? "border-2 border-emerald-500 bg-white"
+                : "border border-[color:var(--aipify-border)] bg-white"
+            }`}
+          >
+            {studio.allLanguages}
+            <span className="ml-2 text-xs text-[color:var(--aipify-text-muted)]">
+              {studio.localeCount.replace(
+                "{count}",
+                String(localeCounts.uniqueTemplates),
+              )}
+            </span>
+          </button>
+          {localeCounts.byLocale.map((row) => {
+            const def = localeDefs.find((d) => d.locale === row.localeId);
+            const active = languageFilter === row.localeId;
+            return (
+              <button
+                key={row.localeId}
+                type="button"
+                onClick={() => setLanguageFilter(row.localeId)}
+                className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
+                  active
+                    ? "border-2 border-emerald-500 bg-white"
+                    : "border border-[color:var(--aipify-border)] bg-white"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={def?.flagSrc} alt="" className="h-4 w-6 rounded-sm object-cover" />
+                <span className="uppercase tracking-wide">
+                  {(def?.nativeLabel ?? row.localeId).toLocaleUpperCase(locale)}
+                </span>
+                <span className="text-xs text-[color:var(--aipify-text-muted)]">
+                  {studio.localeCount.replace("{count}", String(row.catalogAvailable))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="grid gap-4 xl:grid-cols-12">

@@ -14,6 +14,7 @@ import {
   type EmailStudioSection,
 } from "./types";
 import { assertAipifyFooterLocked } from "./sections";
+import { sanitizeEmailStudioDesign } from "./design";
 
 export type EmailStudioVersionStatus = "draft" | "active" | "archived";
 
@@ -103,6 +104,24 @@ function mapRow(row: DbRow): EmailStudioStoredVersion {
 }
 
 export function storedVersionToDraft(row: EmailStudioStoredVersion): EmailStudioDraft {
+  const designFromLogo = row.sections.find((s) => s.type === "logo")?.content ?? {};
+  const design = sanitizeEmailStudioDesign(
+    {
+      headerBackground: designFromLogo.headerBackground,
+      canvasBackground: designFromLogo.canvasBackground,
+      bodyBackground: designFromLogo.bodyBackground,
+      headingColor: designFromLogo.headingColor,
+      bodyColor: designFromLogo.bodyColor,
+      buttonBackground: designFromLogo.buttonBackground,
+      buttonTextColor: designFromLogo.buttonTextColor,
+      fontFamily: designFromLogo.fontFamily as "system" | "serif" | "rounded" | undefined,
+      logoPlacement: designFromLogo.logoPlacement as "left" | "center" | undefined,
+      logoMaxWidthPx: designFromLogo.logoMaxWidthPx
+        ? Number(designFromLogo.logoMaxWidthPx)
+        : undefined,
+    },
+    designFromLogo.headerBackground || undefined,
+  );
   return {
     templateKey: row.templateKey,
     locale: row.locale,
@@ -115,6 +134,7 @@ export function storedVersionToDraft(row: EmailStudioStoredVersion): EmailStudio
     signature: row.signature,
     senderDisplayName: row.senderDisplayName,
     sections: row.sections,
+    design,
     revision: row.revision,
   };
 }
@@ -271,6 +291,27 @@ export async function saveEmailStudioDraft(input: {
     }
 
     const revision = randomUUID();
+    const design = sanitizeEmailStudioDesign(input.draft.design);
+    const sections = input.draft.sections.map((s) =>
+      s.type === "logo"
+        ? {
+            ...s,
+            content: {
+              ...s.content,
+              headerBackground: design.headerBackground,
+              canvasBackground: design.canvasBackground,
+              bodyBackground: design.bodyBackground,
+              headingColor: design.headingColor,
+              bodyColor: design.bodyColor,
+              buttonBackground: design.buttonBackground,
+              buttonTextColor: design.buttonTextColor,
+              fontFamily: design.fontFamily,
+              logoPlacement: design.logoPlacement,
+              logoMaxWidthPx: String(design.logoMaxWidthPx),
+            },
+          }
+        : s,
+    );
     const payload = {
       organization_id: input.organizationId,
       program_id: programId,
@@ -284,7 +325,7 @@ export async function saveEmailStudioDraft(input: {
       cta_label: input.draft.ctaLabel ?? "",
       signature: input.draft.signature ?? "",
       sender_display_name: input.draft.senderDisplayName ?? "",
-      sections: input.draft.sections,
+      sections,
       based_on_original_key: input.draft.templateKey,
       revision,
       updated_by: input.userId,
