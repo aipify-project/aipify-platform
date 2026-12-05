@@ -38,7 +38,7 @@ assert.match(overview, /SALES_PARTNER_SELLER_SIGN_IN_PATH/);
 assert.doesNotMatch(overview, /invitation.?token|private.?token/i);
 
 assert.match(settings, /recruitmentAddLanguage/);
-assert.match(settings, /LOCALE_FLAG/);
+assert.match(settings, /getCustomerActiveLocaleDefinitions|LocaleFlagMark|flagSrc/);
 assert.doesNotMatch(settings, /<select[\s\S]*recruitmentAddLanguage/);
 
 assert.match(marketing, /marketingInviteSellersCta/);

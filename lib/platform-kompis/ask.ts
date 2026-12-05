@@ -28,6 +28,11 @@ import {
   isPlatformAdminKompisWorkspace,
   resolvePlatformAdminAnswerLocale,
 } from "./platform-admin-answer-policy";
+import {
+  resolveKompisNavigationActions,
+  workspaceToNavigationSurface,
+  type KompisResolvedNavigationAction,
+} from "@/lib/kompis-navigation";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -74,6 +79,8 @@ export type PlatformKompisAskResult = {
   ok: boolean;
   answer: string;
   sources: PlatformKompisAskSource[];
+  /** Verified navigation actions — separate from source citations. */
+  actions: KompisResolvedNavigationAction[];
   pageContext: ReturnType<typeof toSafePageContextPayload>;
   modelRoute: ReturnType<typeof resolvePlatformKompisModelRoute>;
   confidence: string | null;
@@ -82,6 +89,24 @@ export type PlatformKompisAskResult = {
   faqEvidenceCount?: number;
   videoRecommendations?: KompisKnowledgeVideoRecommendation[];
 };
+
+function resolveAskActions(input: {
+  message: string;
+  scope: PlatformKompisScope;
+  t: Translator;
+  actionKeys?: readonly string[];
+}): KompisResolvedNavigationAction[] {
+  const surface = workspaceToNavigationSurface(input.scope.workspace);
+  const resolved = resolveKompisNavigationActions({
+    query: input.message,
+    actionKeys: input.actionKeys,
+    surface,
+    audiences: input.scope.audiences,
+    t: input.t,
+    limit: 3,
+  });
+  return resolved.actions;
+}
 
 function safeInternalHref(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -153,6 +178,7 @@ export async function askPlatformKompis(
       ok: false,
       answer: "",
       sources: [],
+      actions: [],
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: null,
@@ -166,6 +192,7 @@ export async function askPlatformKompis(
       ok: true,
       answer: input.t("platform.platformKompis.assistant.privateMemoryBlocked"),
       sources: [],
+      actions: [],
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: "high",
@@ -178,6 +205,7 @@ export async function askPlatformKompis(
       ok: true,
       answer: input.t("platform.platformKompis.assistant.unauthorizedAnalysis"),
       sources: [],
+      actions: [],
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: "high",
@@ -204,6 +232,7 @@ export async function askPlatformKompis(
         ok: true,
         answer: sanitizeKompisAnswerText(guidance.answer),
         sources: guidance.sources,
+        actions: resolveAskActions({ message, scope: input.scope, t: input.t }),
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: "high",
@@ -291,10 +320,20 @@ export async function askPlatformKompis(
       allowedPanelRefs: input.allowedPanelRefs,
     });
 
+    const actions = resolveAskActions({
+      message,
+      scope: input.scope,
+      t: input.t,
+      actionKeys: (answerBody.actions ?? [])
+        .map((action) => action.routeKey)
+        .filter((key): key is string => Boolean(key)),
+    });
+
     return {
       ok: true,
       answer: answer || unknown,
       sources: [...faqSources, ...coreSources],
+      actions,
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: answerBody.confidence ?? (faqEvidence.length > 0 ? "high" : null),
@@ -321,6 +360,7 @@ export async function askPlatformKompis(
           label: sanitizeKompisSourceLabel(item.title, sourceFallback),
           kind: "faq",
         })),
+        actions: resolveAskActions({ message, scope: input.scope, t: input.t }),
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: "high",
@@ -338,6 +378,7 @@ export async function askPlatformKompis(
       ok: false,
       answer: "",
       sources: [],
+      actions: [],
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: null,

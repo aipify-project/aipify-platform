@@ -55,6 +55,8 @@ export type PlatformKompisAssistantLabels = {
   suggestionKnowledgeDrafts: string;
   suggestionCustomers: string;
   openDeepLink: string;
+  suggestedActions: string;
+  openAction: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -148,6 +150,8 @@ export function buildPlatformKompisAssistantLabels(
     suggestionKnowledgeDrafts: t(`${p}.suggestionKnowledgeDrafts`),
     suggestionCustomers: t(`${p}.suggestionCustomers`),
     openDeepLink: t(`${p}.openDeepLink`),
+    suggestedActions: t(`${p}.suggestedActions`),
+    openAction: t(`${p}.openAction`),
   };
 }
 

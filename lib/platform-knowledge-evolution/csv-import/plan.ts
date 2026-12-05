@@ -16,6 +16,7 @@ import {
   containsDisallowedMarkup,
   isAllowedKnowledgeLocale,
   isSafeCanonicalUrl,
+  parseActionKeys,
   parseAudienceKeys,
   parsePanelKeys,
   parseProductKeys,
@@ -44,6 +45,7 @@ export type KnowledgeCsvPlannedRow = {
   subcategoryKey: string;
   productKeys: string[];
   panelKeys: string[];
+  actionKeys: string[];
   title: string;
   body: string;
   canonicalUrl: string;
@@ -166,6 +168,7 @@ export function planKnowledgeCsvImport(input: {
     const subcategoryKey = get("subcategory_key");
     const productRaw = get("product_keys");
     const panelRaw = get("panel_keys");
+    const actionRaw = get("action_keys");
     const canonicalUrl = get("canonical_url");
     const sourceRef = get("source_ref");
     const title =
@@ -240,6 +243,10 @@ export function planKnowledgeCsvImport(input: {
     if (panels.unknown.length) {
       issues.push({ field: "panel_keys", code: "unknown_panel" });
     }
+    const actions = parseActionKeys(actionRaw);
+    if (actions.unknown.length) {
+      issues.push({ field: "action_keys", code: "unknown_action_key" });
+    }
 
     const slug = buildImportSlug({
       kind: input.kind,
@@ -280,6 +287,7 @@ export function planKnowledgeCsvImport(input: {
       subcategoryKey,
       productKeys: products.valid,
       panelKeys: panels.valid,
+      actionKeys: actions.valid,
       title,
       body,
       canonicalUrl,

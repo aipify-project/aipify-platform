@@ -1,0 +1,97 @@
+AIPIFY_SALES_PARTNER_COMPLETE_MASTER — CONSOLIDATED PROTECTED YES PACK
+Date: 2026-12-05 | Agent 4
+THIS FILE IS NOT AUTHORIZATION. Reply with exact owner tokens below.
+Ordinary APP/Settings code merges separately when CI is green.
+No Production protected writes · OAuth · vault · SQL · economic ops until exact YES.
+
+PR #869 design preserved. Asset gaps do not block independent functional completion.
+Coordinate Agent 3 Email Studio / shared branding — no overlapping writers.
+
+────────────────────────────────────────
+ALREADY AUTHORIZED / APPLIED (do not re-ask)
+────────────────────────────────────────
+- Staging SQL A+B1+C+D + Core E2E PASS
+- Production SQL A+B1+C+D on qbcqoixhrvhnuwphefvw (pack 6b66575fc)
+- Production PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true (both aliases)
+- MERCHANT_SALES_LINK_WRITES_ACTIVATED=true (already live)
+- AIPIFY_PRODUCTION_MERCHANT_GATES=1 (already live; other prior writers also true)
+- #848 merged (product/collections Core writers + commission gate)
+
+────────────────────────────────────────
+ITEM 1 — Preview unscoped env cleanup (non-Production)
+────────────────────────────────────────
+See: docs/platform/AIPIFY_SALES_PARTNER_PREVIEW_UNSCOPED_ENV_CLEANUP_YES_PACK.text
+Ask:
+YES preview_unscoped_env_cleanup_aipify-platform
+  project=aipify-platform
+  projectId=prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+  delete_ids=yHZCEqK5QjunPjVc,jZLkrX3vpnbBgitd
+  keys=AIPIFY_CORE_ENV,AIPIFY_STAGING_MERCHANT_GATES
+  target=preview
+  gitBranch=null
+  production=NO
+  unrelated=NO
+
+────────────────────────────────────────
+ITEM 2 — CIC Shopify + WooCommerce live authorize + vault (Production)
+────────────────────────────────────────
+Scope: Settings → Tracking wizard authorize/test/activate for shopify + woocommerce only.
+Uses Platform → Core → APP integration secret stream (no client plaintext after save).
+Forbidden without this YES: LIVE_OAUTH · VAULT_WRITES · Stripe · payouts · refunds · email.
+Ask:
+YES cic_shopify_woocommerce_live_oauth_vault_production
+  providers=shopify,woocommerce
+  target=production
+  projects=aipify-platform,aipify-platform-iz5z
+  core=qbcqoixhrvhnuwphefvw
+  vault=YES
+  live_oauth=YES
+  stripe=NO
+  economic_activation=NO
+  email=NO
+
+────────────────────────────────────────
+ITEM 3 — Recruitment publish confirmation path (Production operational proof)
+────────────────────────────────────────
+Writers already gated on. This YES authorizes owner-supervised Production publish proof
+(no fixtures): draft save → publish → public /join/{slug} application → admin approve/activate
+within license capacity (get_sales_partner_program_license_snapshot / role_seller_active_only).
+Ask:
+YES production_recruitment_publish_and_seller_application_journey
+  target=qbcqoixhrvhnuwphefvw
+  fixtures=NO
+  economic_activation=NO
+  email=NO
+
+────────────────────────────────────────
+ITEM 4 — Attribution economic activation (LOCKED — separate policy)
+────────────────────────────────────────
+economic_activation CHECK remains not_activated until this exact YES.
+Ask (only when owner intends economic unlock — currently NOT requested):
+YES sp_attribution_economic_activation_production
+  target=qbcqoixhrvhnuwphefvw
+  economic_activation=<owner_value>
+  window_days=<owner_value_or_null>
+  stripe=NO
+  payouts=NO
+  refunds=NO
+
+────────────────────────────────────────
+ITEM 5 — Official CIC brand kits (optional; does not block function)
+────────────────────────────────────────
+ASSET_GAP: BigCommerce · Adobe Commerce · Wix · Squarespace (CATEGORY_ICON today).
+Shopify/Woo remain TEMPORARY_FALLBACK until trademark clearance.
+Ask when assets ready:
+YES cic_official_brand_assets_install
+  providers=<list>
+  files=<paths>
+  clearance=<documented>
+
+────────────────────────────────────────
+FORBIDDEN WITHOUT SEPARATE YES
+────────────────────────────────────────
+SQL schema changes · automatic rollback · Production fixtures · Stripe · payouts ·
+refunds · email send · Staging master on Production · economic activation by implication
+
+END OF CONSOLIDATED YES PACK.
+Delivery of this file is NOT approval.

@@ -11,7 +11,10 @@ import {
   type ActionCenterDashboard,
   type PlatformAction,
 } from "@/lib/platform/action-engine";
-import { filterOperationalActions } from "@/lib/platform/action-history-provenance";
+import {
+  computeActionCenterOperationalMetrics,
+  filterOperationalActions,
+} from "@/lib/platform/action-history-provenance";
 import { createClient } from "@/lib/supabase/client";
 
 type PlatformActionsListPanelProps = {
@@ -126,26 +129,31 @@ export default function PlatformActionsListPanel({
         </div>
       ) : null}
 
-      {showDashboard && dashboard && (
+      {showDashboard && (
         <>
           <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Metric label={labels.metrics.pending} value={String(dashboard.metrics.pending)} />
-            <Metric label={labels.metrics.approved} value={String(dashboard.metrics.approved)} />
-            <Metric label={labels.metrics.executed} value={String(dashboard.metrics.executed)} />
-            <Metric label={labels.metrics.failed} value={String(dashboard.metrics.failed)} />
+            {(() => {
+              const metrics = computeActionCenterOperationalMetrics(actions);
+              return (
+                <>
+                  <Metric label={labels.metrics.pending} value={String(metrics.pending)} />
+                  <Metric label={labels.metrics.approved} value={String(metrics.approved)} />
+                  <Metric label={labels.metrics.executed} value={String(metrics.executed)} />
+                  <Metric label={labels.metrics.failed} value={String(metrics.followUp)} />
+                </>
+              );
+            })()}
           </dl>
-          <section className="rounded-2xl border border-violet-100 bg-violet-50/30 p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
-              {labels.lifecycle}
-            </p>
-            <p className="mt-2 text-sm font-medium text-gray-800">
-              {dashboard.lifecycle.join(" → ")}
-            </p>
-            <p className="mt-2 text-xs text-gray-600">
-              {labels.metrics.hoursSaved}: {dashboard.metrics.hours_saved.toFixed(1)}h ·{" "}
-              {labels.metrics.rollbacks}: {dashboard.metrics.rollbacks}
-            </p>
-          </section>
+          {dashboard ? (
+            <section className="rounded-2xl border border-violet-100 bg-violet-50/30 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">
+                {labels.lifecycle}
+              </p>
+              <p className="mt-2 text-sm font-medium text-gray-800">
+                {dashboard.lifecycle.join(" → ")}
+              </p>
+            </section>
+          ) : null}
         </>
       )}
 

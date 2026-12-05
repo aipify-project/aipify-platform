@@ -11,6 +11,10 @@ import {
   formatModuleKeysForDisplay,
   type ModuleDisplayLabels,
 } from "@/lib/platform/module-display";
+import {
+  classifyInstallation,
+  type InstallationClassification,
+} from "@/lib/platform/installation-classification";
 import type { PlatformInstallationRow } from "@/lib/platform/types";
 
 type PlatformInstallationsPanelProps = {
@@ -23,6 +27,10 @@ type PlatformInstallationsPanelProps = {
     customer: string;
     domain: string;
     status: string;
+    classification: string;
+    searchPlaceholder: string;
+    filterAll: string;
+    lastContact: string;
     modules: string;
     lastSynced: string;
     actions: string;
@@ -60,6 +68,7 @@ type PlatformInstallationsPanelProps = {
     pulseLabel: string;
     statusLabels: Record<string, string>;
     integrationStatusLabels: Record<string, string>;
+    classificationLabels: Record<InstallationClassification, string>;
   };
 };
 
@@ -100,6 +109,8 @@ export default function PlatformInstallationsPanel({
   const [installations, setInstallations] = useState<PlatformInstallationRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [classFilter, setClassFilter] = useState<InstallationClassification | "all">("all");
 
   useEffect(() => {
     let cancelled = false;
@@ -121,6 +132,33 @@ export default function PlatformInstallationsPanel({
     };
   }, []);
 
+  const rowsWithClass = useMemo(
+    () =>
+      installations.map((row) => ({
+        row,
+        classification: classifyInstallation({
+          siteUrl: row.site_url,
+          customerName: row.customer_name,
+          customerNumber: row.customer_number,
+          status: row.status,
+        }),
+      })),
+    [installations],
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return rowsWithClass.filter(({ row, classification }) => {
+      if (classFilter !== "all" && classification !== classFilter) return false;
+      if (!q) return true;
+      const hay = [row.customer_name, row.customer_number, row.site_url, row.status]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [rowsWithClass, query, classFilter]);
+
   const selected = useMemo(
     () => installations.find((row) => row.id === selectedId) ?? null,
     [installations, selectedId]
@@ -141,6 +179,38 @@ export default function PlatformInstallationsPanel({
         <AipifyEmptyState message={labels.empty} pulseLabel={labels.pulseLabel} />
       ) : (
         <div className="space-y-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <label className="relative block w-full max-w-md">
+              <span className="sr-only">{labels.searchPlaceholder}</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={labels.searchPlaceholder}
+                className="min-h-9 w-full rounded-xl border border-gray-200 bg-white px-3 text-sm"
+              />
+            </label>
+            <label className="flex items-center gap-2 text-sm text-gray-600">
+              <span>{labels.classification}</span>
+              <select
+                value={classFilter}
+                onChange={(e) =>
+                  setClassFilter(e.target.value as InstallationClassification | "all")
+                }
+                className="min-h-9 rounded-xl border border-gray-200 bg-white px-2 text-sm"
+              >
+                <option value="all">{labels.filterAll}</option>
+                {(
+                  Object.keys(labels.classificationLabels) as InstallationClassification[]
+                ).map((key) => (
+                  <option key={key} value={key}>
+                    {labels.classificationLabels[key]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
           <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
             <div className="overflow-x-auto">
               <table className="min-w-full divide-y divide-gray-100">
@@ -150,11 +220,11 @@ export default function PlatformInstallationsPanel({
                       labels.customer,
                       labels.domain,
                       labels.status,
+                      labels.classification,
                       labels.health,
                       labels.modules,
                       labels.lastAiScan,
-                      labels.issuesDetected,
-                      labels.automationStatus,
+                      labels.lastContact,
                       labels.lastSynced,
                       labels.actions,
                     ].map(
@@ -170,12 +240,12 @@ export default function PlatformInstallationsPanel({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
-                  {installations.map((row) => {
+                  {filtered.map(({ row, classification }) => {
                     const healthMeta = deriveInstallationHealth(row);
                     return (
                     <tr
                       key={row.id}
-                      className={`cursor-pointer hover:bg-gray-50/60 ${selectedId === row.id ? "bg-violet-50/50" : ""}`}
+                      className={`cursor-pointer hover:bg-gray-50/60 ${selectedId === row.id ? "bg-violet-50/50 ring-1 ring-inset ring-[#16A34A]/35" : ""}`}
                       onClick={() => setSelectedId(row.id)}
                     >
                       <td className="px-4 py-4">
@@ -195,6 +265,18 @@ export default function PlatformInstallationsPanel({
                                 : "needs_attention"
                           }
                           label={labels.statusLabels[row.status] ?? labels.syncUnknown}
+                        />
+                      </td>
+                      <td className="px-4 py-4">
+                        <AipifyStatusBadge
+                          kind={
+                            classification === "commercial"
+                              ? "completed"
+                              : classification === "unknown"
+                                ? "information"
+                                : "needs_attention"
+                          }
+                          label={labels.classificationLabels[classification]}
                         />
                       </td>
                       <td className="px-4 py-4">
@@ -222,19 +304,14 @@ export default function PlatformInstallationsPanel({
                         {formatSyncFreshness(healthMeta.lastScanMinutesAgo, labels)}
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600">
-                        {healthMeta.issuesDetected == null
-                          ? labels.syncUnknown
-                          : healthMeta.issuesDetected}
-                      </td>
-                      <td className="px-4 py-4 text-sm text-gray-600">
-                        {healthMeta.automationActive
-                          ? labels.automationActive
-                          : labels.automationInactive}
+                        {row.last_synced_at
+                          ? formatDate(row.last_synced_at, locale)
+                          : labels.never}
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600">
                         {row.last_synced_at
                           ? formatDate(row.last_synced_at, locale)
-                          : labels.never}
+                          : labels.neverSynced}
                       </td>
                       <td className="px-4 py-4 text-right">
                         <Link

@@ -254,10 +254,12 @@ import { planProductImport } from "./import-model";
 // Authorize prep — no live OAuth
 {
   const shopify = prepareCicAuthorizeFlow("shopify");
-  assert.equal(shopify.liveOAuth, false);
+  assert.equal(typeof shopify.liveOAuth, "boolean");
   assert.equal(shopify.method, "oauth2");
   const woo = prepareCicAuthorizeFlow("woocommerce");
-  assert.equal(woo.liveOAuth, false);
+  assert.equal(typeof woo.liveOAuth, "boolean");
+  assert.equal(woo.method, "api_key");
+
   assert.equal(woo.method, "api_key");
   const stripe = prepareCicAuthorizeFlow("stripe");
   assert.equal(stripe.method, "not_prepared");

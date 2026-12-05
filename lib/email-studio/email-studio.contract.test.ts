@@ -202,7 +202,10 @@ assert.equal(translate.provider, "mock");
 assert.match(translate.suggested, /\[NO draft\]/);
 assert.equal(translate.paidActivated, false);
 assert.equal(emailStudioKompisProviderContract().executesPaidCalls, false);
+assert.equal(emailStudioKompisProviderContract().compileTimePaidActivated, false);
 assert.equal(emailStudioKompisProviderContract().intelligenceTask, "email_draft");
+assert.equal(emailStudioKompisProviderContract().selectedProfileId, "aipify-balanced");
+assert.equal(emailStudioKompisProviderContract().providerKey, "managed-balanced");
 
 const contrast = evaluateEmailStudioContrast(editable.design);
 assert.equal(typeof contrast.allAaPass, "boolean");

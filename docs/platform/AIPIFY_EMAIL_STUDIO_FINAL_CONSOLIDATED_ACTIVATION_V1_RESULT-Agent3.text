@@ -1,0 +1,101 @@
+AIPIFY_EMAIL_STUDIO_FINAL_CONSOLIDATED_ACTIVATION_V1 — RESULT
+Agent 3 | Aipify Group AS | 2026-12-05
+Accepted prior LIVE: #860/#863/#865/#868/#870 · no rebuild of completed lanes
+Production aliases READY/LIVE (prior evidence + main lineage)
+
+======================================================================
+COMPLETED IN THIS ASSIGNMENT
+======================================================================
+C — SENDER DOMAIN (read-only) PASS
+  Provider: Resend
+  Apex aipify.ai SPF: v=spf1 include:_spf.domeneshop.no ~all (Domeneshop preserved)
+  send.aipify.ai SPF: v=spf1 include:amazonses.com ~all
+  send.aipify.ai MX: 10 feedback-smtp.eu-west-1.amazonses.com
+  DKIM: resend._domainkey.aipify.ai present (p=…)
+  DMARC: v=DMARC1; p=none
+  DNS writes: NONE (authorized read-only only)
+
+A — LOGO STORAGE
+  Staging SQL replay: SKIPPED (artifacts already installed; SHA match prior YES)
+  Staging Preview flag SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED: present (Encrypted)
+  Production preflight: SALES_PARTNER_PRIVATE_STORAGE_ACTIVATED=true + AIPIFY_PRODUCTION_MERCHANT_GATES=1 already set
+  Conditional Production YES therefore requires NO SQL and NO flag mutation (already LIVE)
+  Shared branding logo contract reused (no parallel logo systems)
+  Code: MIME/size/magic, path isolation, no hard-delete — prior + retained
+  Functional browser/API upload-reload-replace-remove against Staging session:
+    BLOCKED in agent process — Preview Secrets (service role / storage) are Encrypted and not pullable locally
+  Owner QA path: logged-in APP Preview → Email Studio → Upload logo → preview → save → reload → replace → remove
+
+B — CONTROLLED TEST-SEND
+  Exact YES received:
+    YES EMAIL_STUDIO_TEST_SEND STAGING recipient=svein@bedriftsystem.no template=partner_application_approved locale=no from="Aipify Group AS <partners@aipify.ai>" reply_to=partners@aipify.ai attempts=1
+  Code shipped:
+    lib/email-studio/test-send-executor.ts
+    scripts/email-studio/controlled-test-send-once.ts
+  Compile-time EMAIL_STUDIO_TEST_SEND_ACTIVATED=false (mass gates remain false)
+  Execution in this agent process: BLOCKED — RESEND_API_KEY Encrypted on Preview; pull returns empty
+  Owner/runtime command (when RESEND available in process):
+    AIPIFY_EMAIL_STUDIO_TEST_SEND_CONFIRM=1 \
+    AIPIFY_EMAIL_STUDIO_TEST_SEND_OWNER_TOKEN='YES EMAIL_STUDIO_TEST_SEND STAGING recipient=svein@bedriftsystem.no template=partner_application_approved locale=no from="Aipify Group AS <partners@aipify.ai>" reply_to=partners@aipify.ai attempts=1' \
+    RESEND_API_KEY=… \
+    npx tsx scripts/email-studio/controlled-test-send-once.ts
+
+D — KOMPIS PAID (Staging YES)
+  YES EMAIL_STUDIO_KOMPIS_PAID STAGING profile=aipify-balanced daily_limit=50 org_scope=tenant provider_key=managed-balanced
+  Code shipped:
+    lib/email-studio/kompis-paid.ts (daily counters, concurrency, token caps 4000/4000, cost estimate)
+    lib/email-studio/kompis-paid-completion.ts (Intelligence selection + openai-compatible leaf)
+    scripts/email-studio/kompis-paid-six-actions-once.ts
+    API assist path executes paid only when Staging runtime arm + preflight PASS
+  Preview flag EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED=true added on aipify-platform + aipify-platform-iz5z
+  Preflight before first paid call:
+    profile aipify-balanced / provider managed-balanced / infra model gpt-4.1-mini / list price 0.40·1.60 USD/1M
+    estimated ≈ USD 0.00096 / request · ≈ USD 0.96 / 1000
+  STOP before paid provider calls in this process:
+    AIPIFY_KOMPIS_AI_API_KEY (or OPENAI_API_KEY) not present on Preview env listing
+  Six assist functions remain available as mock_local_draft when paid leaf unavailable
+  Suggestions stay draft-only (user accept required)
+
+GLOBAL
+  customer_identity_profile_v1_20261205 wired via lib/email-studio/company-identity.ts
+  Verified company name preferred over localized fallback; placeholders scrubbed
+  Locales en/no/sv/da/pl/uk/es retained for Email Studio keys (prior + identity fallbacks)
+  Contract test: lib/email-studio/email-studio.contract.test.ts PASS
+
+======================================================================
+ACTUAL COSTS
+======================================================================
+Paid Kompis calls executed this assignment: 0
+Estimated if unlocked: ~USD 0.96 per 1000 assists (gpt-4.1-mini list)
+Controlled email send executed this assignment: 0 (blocked on Encrypted RESEND pull)
+
+======================================================================
+REMAINING BLOCKERS / EXACT TOKENS
+======================================================================
+1) Execute B once where RESEND_API_KEY is available in-process (script above). No new YES required — exact YES already supplied.
+2) Add AIPIFY_KOMPIS_AI_API_KEY to Staging Preview (both APP projects), then run:
+     EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED=true AIPIFY_CORE_ENV=staging AIPIFY_STAGING_MERCHANT_GATES=1 \
+     AIPIFY_EMAIL_STUDIO_KOMPIS_PAID_CONFIRM=1 npx tsx scripts/email-studio/kompis-paid-six-actions-once.ts
+   No new YES required for D — Staging YES already supplied; blocked only on missing provider secret.
+3) Owner Staging logo matrix QA on Preview after this PR LIVE (upload/preview/save/reload/replace/remove).
+4) Optional durable multi-instance Kompis usage ledger SQL — separate YES if required beyond process-local Staging counters.
+5) MERCHANT_MATERIALS_WRITES — still closed (not authorized).
+6) Mass send / DNS writes / Production logo SQL replay — not authorized / not needed.
+
+Production logo storage conditional YES:
+  YES EMAIL_STUDIO_LOGO_STORAGE PRODUCTION 472f23b0d28703cb3f86cd6fb41ca3c37a1a7cf8c6406b594f6dc02752c33f2f
+  Status: ACCEPTED as confirmation — Production flag already true; no SQL replay; no env mutation performed.
+
+======================================================================
+OWNER QA PATHS
+======================================================================
+- Email Studio (no): verify company name from branding (not “Your company” / NETTSTED_NAVN)
+- Logo upload on Staging Preview with storage gate
+- Kompis: local-draft badge until paid secret present; after secret, draft suggestions still require Accept
+- Sender settings: domain verify disabled; DNS copy honest
+- Delivery overview: unavailable (not fake zeros)
+
+Existing pack (still valid): docs/platform/AIPIFY_EMAIL_STUDIO_V1_REMAINING_REQUIREMENTS_CONSOLIDATED_YES_PACK-Agent3.text
+
+END OF RESULT.
+STOP.

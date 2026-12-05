@@ -468,8 +468,24 @@ export type SalesPartnerCommercialLabels = {
   cicWizardMerchantAuthHeading: string;
   cicWizardMerchantAuthBody: string;
   cicWizardShopifyPrepHint: string;
+  cicWizardShopifyLiveHint: string;
   cicWizardWooPrepHint: string;
+  cicWizardWooLiveHint: string;
   cicWizardVaultOnlyHint: string;
+  cicWizardMerchantConsent: string;
+  cicWizardShopifyShopLabel: string;
+  cicWizardShopifyShopPlaceholder: string;
+  cicWizardWooStoreLabel: string;
+  cicWizardWooKeyLabel: string;
+  cicWizardWooSecretLabel: string;
+  cicWizardAuthorizeAction: string;
+  cicWizardVaultSaveAction: string;
+  cicWizardAuthorizeSaved: string;
+  cicWizardAuthorizeFailed: string;
+  cicWizardPlatformCredMissing: string;
+  cicWizardTestAction: string;
+  cicWizardTestPassed: string;
+  cicWizardTestFailed: string;
   cicWizardTestHeading: string;
   cicWizardTestBody: string;
   cicWizardImportHeading: string;
@@ -481,6 +497,8 @@ export type SalesPartnerCommercialLabels = {
   cicWizardBlockedNoProvider: string;
   cicWizardBlockedNeedsScopes: string;
   cicWizardBlockedAwaitingAuthYes: string;
+  cicWizardBlockedNeedsMerchantConsent: string;
+  cicWizardBlockedNeedsServerAuth: string;
   cicWizardBlockedNeedsHealth: string;
   cicWizardBlockedNoLicense: string;
   cicDashboardEmptyTitle: string;
@@ -1258,8 +1276,24 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     cicWizardMerchantAuthHeading: t(`${NS}.settings.cicWizardMerchantAuthHeading`),
     cicWizardMerchantAuthBody: t(`${NS}.settings.cicWizardMerchantAuthBody`),
     cicWizardShopifyPrepHint: t(`${NS}.settings.cicWizardShopifyPrepHint`),
+    cicWizardShopifyLiveHint: t(`${NS}.settings.cicWizardShopifyLiveHint`),
     cicWizardWooPrepHint: t(`${NS}.settings.cicWizardWooPrepHint`),
+    cicWizardWooLiveHint: t(`${NS}.settings.cicWizardWooLiveHint`),
     cicWizardVaultOnlyHint: t(`${NS}.settings.cicWizardVaultOnlyHint`),
+    cicWizardMerchantConsent: t(`${NS}.settings.cicWizardMerchantConsent`),
+    cicWizardShopifyShopLabel: t(`${NS}.settings.cicWizardShopifyShopLabel`),
+    cicWizardShopifyShopPlaceholder: t(`${NS}.settings.cicWizardShopifyShopPlaceholder`),
+    cicWizardWooStoreLabel: t(`${NS}.settings.cicWizardWooStoreLabel`),
+    cicWizardWooKeyLabel: t(`${NS}.settings.cicWizardWooKeyLabel`),
+    cicWizardWooSecretLabel: t(`${NS}.settings.cicWizardWooSecretLabel`),
+    cicWizardAuthorizeAction: t(`${NS}.settings.cicWizardAuthorizeAction`),
+    cicWizardVaultSaveAction: t(`${NS}.settings.cicWizardVaultSaveAction`),
+    cicWizardAuthorizeSaved: t(`${NS}.settings.cicWizardAuthorizeSaved`),
+    cicWizardAuthorizeFailed: t(`${NS}.settings.cicWizardAuthorizeFailed`),
+    cicWizardPlatformCredMissing: t(`${NS}.settings.cicWizardPlatformCredMissing`),
+    cicWizardTestAction: t(`${NS}.settings.cicWizardTestAction`),
+    cicWizardTestPassed: t(`${NS}.settings.cicWizardTestPassed`),
+    cicWizardTestFailed: t(`${NS}.settings.cicWizardTestFailed`),
     cicWizardTestHeading: t(`${NS}.settings.cicWizardTestHeading`),
     cicWizardTestBody: t(`${NS}.settings.cicWizardTestBody`),
     cicWizardImportHeading: t(`${NS}.settings.cicWizardImportHeading`),
@@ -1271,6 +1305,8 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     cicWizardBlockedNoProvider: t(`${NS}.settings.cicWizardBlockedNoProvider`),
     cicWizardBlockedNeedsScopes: t(`${NS}.settings.cicWizardBlockedNeedsScopes`),
     cicWizardBlockedAwaitingAuthYes: t(`${NS}.settings.cicWizardBlockedAwaitingAuthYes`),
+    cicWizardBlockedNeedsMerchantConsent: t(`${NS}.settings.cicWizardBlockedNeedsMerchantConsent`),
+    cicWizardBlockedNeedsServerAuth: t(`${NS}.settings.cicWizardBlockedNeedsServerAuth`),
     cicWizardBlockedNeedsHealth: t(`${NS}.settings.cicWizardBlockedNeedsHealth`),
     cicWizardBlockedNoLicense: t(`${NS}.settings.cicWizardBlockedNoLicense`),
     cicDashboardEmptyTitle: t(`${NS}.settings.cicDashboardEmptyTitle`),

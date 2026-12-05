@@ -6,6 +6,11 @@
  */
 
 import { selectModelProfile } from "@/lib/intelligence/router";
+import {
+  EMAIL_STUDIO_KOMPIS_PAID_COMPILE_TIME,
+  isEmailStudioKompisPaidRuntimeActivated,
+  preflightEmailStudioKompisPaidRouting,
+} from "./kompis-paid";
 
 export const EMAIL_STUDIO_KOMPIS_ACTIONS = [
   "improve_text",
@@ -18,8 +23,8 @@ export const EMAIL_STUDIO_KOMPIS_ACTIONS = [
 
 export type EmailStudioKompisAction = (typeof EMAIL_STUDIO_KOMPIS_ACTIONS)[number];
 
-/** Flip only after exact paid-provider YES — never execute paid calls from this assignment. */
-export const EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED = false;
+/** Compile-time remains false — Staging runtime arm via EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED env. */
+export const EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED = EMAIL_STUDIO_KOMPIS_PAID_COMPILE_TIME;
 
 export type EmailStudioKompisSuggestion = {
   action: EmailStudioKompisAction;
@@ -33,7 +38,13 @@ export type EmailStudioKompisSuggestion = {
   intelligenceTask: "email_draft";
   preservesPlaceholders: true;
   preservesFooter: true;
-  note: "mock_local_draft" | "paid_provider_blocked" | "paid_provider_ready";
+  note:
+    | "mock_local_draft"
+    | "paid_provider_blocked"
+    | "paid_provider_ready"
+    | "paid_provider_executed";
+  estimatedUsd?: number | null;
+  infrastructureModelAlias?: string | null;
 };
 
 const PLACEHOLDER_RE = /\{\{\s*[a-zA-Z0-9_]+\s*\}\}/g;
@@ -89,18 +100,22 @@ function mockTransform(
 }
 
 /**
- * Production-ready assist entry — selects Core intelligence profile, never bills unless paid YES.
- * Until EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED, returns honest mock drafts only.
+ * Sync assist entry — mock unless Staging paid runtime is armed.
+ * Paid HTTP execution is async via completeEmailStudioKompisPaidAssist (server route).
  */
 export function buildEmailStudioKompisSuggestion(input: {
   action: EmailStudioKompisAction;
   field: EmailStudioKompisSuggestion["field"];
   text: string;
   targetLocale?: string;
+  paidSuggestionText?: string | null;
+  paidCallExecuted?: boolean;
+  estimatedUsd?: number | null;
+  infrastructureModelAlias?: string | null;
 }): EmailStudioKompisSuggestion {
   const original = input.text.trim();
   const selection = selectModelProfile({ task: "email_draft" });
-  const paidActivated = Boolean(EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED);
+  const paidActivated = isEmailStudioKompisPaidRuntimeActivated();
 
   if (!paidActivated) {
     const suggested = restorePlaceholders(
@@ -120,10 +135,53 @@ export function buildEmailStudioKompisSuggestion(input: {
       preservesPlaceholders: true,
       preservesFooter: true,
       note: "mock_local_draft",
+      estimatedUsd: null,
+      infrastructureModelAlias: null,
     };
   }
 
-  // Paid path is prepared but must not execute under this assignment.
+  if (input.paidCallExecuted && input.paidSuggestionText) {
+    return {
+      action: input.action,
+      field: input.field,
+      original,
+      suggested: restorePlaceholders(input.paidSuggestionText, original),
+      provider: "aipify_intelligence",
+      paidCall: true,
+      paidActivated: true,
+      modelProfileId: selection?.profile_id ?? null,
+      intelligenceTask: "email_draft",
+      preservesPlaceholders: true,
+      preservesFooter: true,
+      note: "paid_provider_executed",
+      estimatedUsd: input.estimatedUsd ?? null,
+      infrastructureModelAlias: input.infrastructureModelAlias ?? null,
+    };
+  }
+
+  const preflight = preflightEmailStudioKompisPaidRouting();
+  if (!preflight.ok) {
+    return {
+      action: input.action,
+      field: input.field,
+      original,
+      suggested: restorePlaceholders(
+        mockTransform(input.action, original, input.targetLocale),
+        original,
+      ),
+      provider: "mock",
+      paidCall: false,
+      paidActivated: true,
+      modelProfileId: selection?.profile_id ?? null,
+      intelligenceTask: "email_draft",
+      preservesPlaceholders: true,
+      preservesFooter: true,
+      note: "paid_provider_blocked",
+      estimatedUsd: null,
+      infrastructureModelAlias: null,
+    };
+  }
+
   return {
     action: input.action,
     field: input.field,
@@ -136,19 +194,25 @@ export function buildEmailStudioKompisSuggestion(input: {
     intelligenceTask: "email_draft",
     preservesPlaceholders: true,
     preservesFooter: true,
-    note: "paid_provider_blocked",
+    note: "paid_provider_ready",
+    estimatedUsd: preflight.estimatedUsdPerRequest,
+    infrastructureModelAlias: preflight.infrastructureModelAlias,
   };
 }
 
 export function emailStudioKompisProviderContract() {
   const selection = selectModelProfile({ task: "email_draft" });
+  const paidActivated = isEmailStudioKompisPaidRuntimeActivated();
+  const preflight = paidActivated ? preflightEmailStudioKompisPaidRouting() : null;
   return {
     actions: EMAIL_STUDIO_KOMPIS_ACTIONS,
-    paidActivated: EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED,
+    paidActivated,
+    compileTimePaidActivated: EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED,
     intelligenceTask: "email_draft" as const,
     selectedProfileId: selection?.profile_id ?? null,
     providerKey: selection?.provider_key ?? null,
-    executesPaidCalls: false,
+    executesPaidCalls: Boolean(paidActivated && preflight && preflight.ok),
     mutatesCustomerKompisRuntime: false,
+    routing: preflight,
   };
 }

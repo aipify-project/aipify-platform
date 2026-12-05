@@ -152,7 +152,13 @@ export function summarizeOperationsHealthStatus(
   if (projection.services.length === 0) return "unknown";
   if (projection.services.some((s) => s.status === "incident")) return "incident";
   if (
-    projection.services.some((s) => s.status === "degraded" || s.status === "maintenance" || s.stale)
+    projection.services.some(
+      (s) =>
+        s.status === "degraded" ||
+        s.status === "maintenance" ||
+        s.status === "unknown" ||
+        s.stale,
+    )
   ) {
     return "degraded";
   }

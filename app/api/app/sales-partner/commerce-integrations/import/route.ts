@@ -18,6 +18,7 @@ import {
 } from "@/lib/commerce-integration-center/operational-register";
 import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/product-commission-register";
 import { draftToUpsertRpcArgs } from "@/lib/sales-partner-commercial-product/product-commission-core";
+import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "@/lib/commerce-integration-center/live-oauth-vault-gate";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -77,7 +78,7 @@ export async function POST(request: Request) {
     }
 
     const mode = body?.mode === "live" ? "live" : "mock";
-    if (mode === "live") {
+    if (mode === "live" && !CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED) {
       return NextResponse.json(
         {
           ok: false,
@@ -85,6 +86,32 @@ export async function POST(request: Request) {
           liveOAuth: false,
         },
         { status: 403, headers: NO_STORE },
+      );
+    }
+    if (mode === "live" && CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED) {
+      // Live catalog import requires a vault-backed connection health PASS first.
+      // Without a verified connection_id, refuse — never invent credentials or mock as live.
+      const connectionId =
+        typeof body?.connectionId === "string" ? body.connectionId.trim() : "";
+      if (!connectionId) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: "live_import_requires_verified_connection",
+            liveOAuth: true,
+          },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "live_catalog_fetch_pending_adapter_credential_bind",
+          liveOAuth: true,
+          connection_id: connectionId,
+          hint: "Authorize + health PASS first; live listProducts binds vault credentials next.",
+        },
+        { status: 503, headers: NO_STORE },
       );
     }
 

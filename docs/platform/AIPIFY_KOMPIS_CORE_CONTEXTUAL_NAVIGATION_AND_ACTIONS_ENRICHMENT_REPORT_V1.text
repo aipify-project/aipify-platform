@@ -1,0 +1,31 @@
+AIPIFY_KOMPIS_CORE_CONTEXTUAL_NAVIGATION_AND_ACTIONS_ENRICHMENT_REPORT_V1
+Date: 2026-12-05
+Agent: 5
+Status: READ-ONLY — no writes / no backfill / no reimport
+
+Purpose
+  Suggest verified action_keys for knowledge rows that already carry a safe internal
+  canonical_url. Distinguishes source reference from executable destination.
+
+How to use
+  import { suggestActionKeysFromCanonicalUrl } from "@/lib/kompis-navigation";
+  Pass each draft's canonical_url. Confidence:
+    high = exact registry href match
+    moderate = prefix/path overlap
+    low = external/unsafe/unresolved (source-only; never invent action)
+
+Owner baseline preserved
+  805 Aipify draft entries remain intact. This report never mutates rows.
+  Any metadata backfill requires a separate bounded YES with exact identities.
+
+Example intents already covered by Core registry (query resolution works without CSV action_keys):
+  upload company logo → companyProfile (/app/settings/company-profile)
+  invoices → invoices (/app/account/invoices)
+  invite a colleague → teamMembers (/app/team)
+  connect Shopify → connectIntegration (/app/integrations/available-apps)
+  platform customer register → platform.customers
+  product center / operations / knowledge → platform nav action keys
+
+Unresolved rows
+  External https:// canonical_url values remain source references only.
+  No automatic action_key assignment without owner approval.

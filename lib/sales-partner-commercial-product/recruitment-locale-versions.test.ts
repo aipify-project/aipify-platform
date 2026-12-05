@@ -6,9 +6,9 @@ import {
   emptyRecruitmentLocaleContent,
   extractLocaleContentFromDraft,
 } from "./recruitment-locale-versions";
-import { LOCALES } from "@/lib/i18n/config";
+import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
 
-assert.deepEqual([...RECRUITMENT_EDITABLE_LOCALES], [...LOCALES]);
+assert.deepEqual([...RECRUITMENT_EDITABLE_LOCALES], [...CUSTOMER_ACTIVE_LOCALE_ORDER]);
 assert.equal(RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED, false);
 
 const empty = emptyRecruitmentLocaleContent();

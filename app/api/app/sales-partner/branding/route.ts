@@ -39,7 +39,7 @@ type CoreBrandingRow = {
 function mapCoreBranding(row: CoreBrandingRow | null | undefined): SalesPartnerWhiteLabelBranding {
   if (!row) return defaultSalesPartnerWhiteLabel();
   return {
-    companyName: String(row.company_name ?? "").trim() || "Your company",
+    companyName: String(row.company_name ?? "").trim(),
     programName: String(row.program_name ?? "").trim() || "Sales Partner",
     logoPath: row.logo_path ?? null,
     primaryColor: row.primary_color ?? "#7C3AED",

@@ -4,6 +4,30 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SalesPartnerSettingsHubPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSettingsHubPanel";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { createClient } from "@/lib/supabase/server";
+
+/**
+ * Resolve authorized company display name from Sales Partner branding Core.
+ * Never invent "Your company" — empty means unresolved / operator must set.
+ */
+async function resolveAuthorizedCompanyName(): Promise<string | null> {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.rpc("get_sales_partner_program_branding", {
+      p_program_key: "tenant_commercial",
+    });
+    if (error || !data || typeof data !== "object") return null;
+    const payload = data as {
+      ok?: boolean;
+      branding?: { company_name?: string | null } | null;
+    };
+    if (payload.ok === false) return null;
+    const name = String(payload.branding?.company_name ?? "").trim();
+    return name || null;
+  } catch {
+    return null;
+  }
+}
 
 export default async function SalesPartnerSettingsPage() {
   const ctx = await loadCommercialSalesPartnerPage();
@@ -18,6 +42,7 @@ export default async function SalesPartnerSettingsPage() {
   }
 
   const locale = await getLocale();
+  const organizationName = await resolveAuthorizedCompanyName();
 
   return (
     <Suspense
@@ -30,7 +55,7 @@ export default async function SalesPartnerSettingsPage() {
       <SalesPartnerSettingsHubPanel
         labels={ctx.labels}
         locale={locale}
-        organizationName={null}
+        organizationName={organizationName}
       />
     </Suspense>
   );

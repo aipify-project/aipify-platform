@@ -5,6 +5,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
 import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
+import { KompisActionKeyPicker } from "@/components/platform/platform-kompis/KompisActionKeyPicker";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import { PLATFORM_KOMPIS_AUDIENCES } from "@/lib/platform-kompis/audiences";
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "@/lib/platform-kompis/persistence";
@@ -74,6 +75,7 @@ type EditorState = {
   externalId: string;
   categoryKey: string;
   subcategoryKey: string;
+  actionKeys: string[];
 };
 
 function emptyEditor(categoryKey: string): EditorState {
@@ -86,6 +88,7 @@ function emptyEditor(categoryKey: string): EditorState {
     externalId: "",
     categoryKey,
     subcategoryKey: "",
+    actionKeys: [],
   };
 }
 
@@ -97,6 +100,7 @@ function editorSnapshot(state: EditorState): string {
     audiences: state.audiences,
     categoryKey: state.categoryKey,
     subcategoryKey: state.subcategoryKey,
+    actionKeys: state.actionKeys,
   });
 }
 
@@ -304,6 +308,7 @@ export function PlatformKnowledgeAdminPanel({
         externalId: article.externalId ?? "",
         categoryKey: article.categoryKey ?? "",
         subcategoryKey: article.subcategoryKey ?? "",
+        actionKeys: article.actionKeys ?? [],
       };
       setEditor(next);
       setEditorBaseline(editorSnapshot(next));
@@ -391,6 +396,9 @@ export function PlatformKnowledgeAdminPanel({
       payload.audiences = editor.audiences;
       payload.visibility_purposes =
         editor.audiences.length > 0 ? ["faq_display", "kompis_retrieval"] : [];
+    }
+    if (editor.actionKeys.length > 0) {
+      payload.action_keys = editor.actionKeys;
     }
     await runAction(payload);
     // Preserve true unknown — never invent General after save.
@@ -884,7 +892,7 @@ export function PlatformKnowledgeAdminPanel({
                   setEditorBaseline(editorSnapshot(next));
                 }}
               >
-                {labels.createNew}
+                {kind === "article" ? labels.newArticle : labels.createNew}
               </button>
             </div>
           </div>
@@ -895,8 +903,8 @@ export function PlatformKnowledgeAdminPanel({
               setFilters((prev) => ({ ...prev, query: event.target.value }));
               setPage(0);
             }}
-            placeholder={labels.searchPlaceholder}
-            aria-label={labels.searchPlaceholder}
+            placeholder={kind === "article" ? labels.searchArticles : labels.searchPlaceholder}
+            aria-label={kind === "article" ? labels.searchArticles : labels.searchPlaceholder}
           />
           {pageItems.length === 0 ? (
             <p className="text-sm text-slate-500">{labels.emptyList}</p>
@@ -1051,6 +1059,19 @@ export function PlatformKnowledgeAdminPanel({
           {!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED && audiencesPendingNote ? (
             <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
           ) : null}
+
+          <KompisActionKeyPicker
+            labels={{
+              title: labels.actionKeysTitle,
+              search: labels.actionKeysSearch,
+              empty: labels.actionKeysEmpty,
+              remove: labels.actionKeysRemove,
+              unavailable: labels.actionKeysUnavailable,
+            }}
+            selected={editor.actionKeys}
+            onChange={(actionKeys) => setEditor((prev) => ({ ...prev, actionKeys }))}
+            surface="platform"
+          />
 
           <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-3">
             <p className="text-xs font-medium text-slate-600">{labels.recipientsPreview}</p>

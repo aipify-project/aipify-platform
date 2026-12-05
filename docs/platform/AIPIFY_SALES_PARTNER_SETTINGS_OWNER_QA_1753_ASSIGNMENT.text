@@ -1,0 +1,60 @@
+AIPIFY_SALES_PARTNER_SETTINGS — OWNER QA 17:49–17:53 ASSIGNMENT FOLD-IN
+Date: 2026-12-05 | Agent 4
+PR #869 visual direction: ACCEPTED — preserve Settings design, icons, section cards, green selected outlines.
+No new standalone design assignment. No parallel systems. No extra builds solely for these observations.
+No protected writes without exact YES.
+
+────────────────────────────────────────
+INCLUDED IN CURRENT SALES PARTNER COMPLETION
+────────────────────────────────────────
+
+A) Recruitment language flags — DONE (code)
+   Dynamic customer-active locale registry (`getCustomerActiveLocaleDefinitions` / `flagSrc`).
+   Editable locales = CUSTOMER_ACTIVE_LOCALE_ORDER (not ad-hoc emoji map).
+
+B) Recruitment preview content locale — DONE (code)
+   Full preview opens with `?contentLocale=` independent of APP UI locale.
+   Preview chrome dictionary loads for content locale; `lang` on preview main.
+
+C) Authorized company profile + branding — DONE (code)
+   Settings page resolves company via `get_sales_partner_program_branding`.
+   Removed "Your company" placeholder from branding defaults / mapCoreBranding.
+   Recruitment continues to merge branding logo/name from Core GET.
+
+D) Recruitment persistence / publication — GATED (no new YES this turn)
+   Continues through existing `/api/app/sales-partner/recruitment` + Production merchant gates.
+   Writers already activated under prior Production activation; no new SQL/env this fold-in.
+
+E) Commission configuration + CIC workflows — ONGOING
+   Commission rules panel remains Settings → Commission.
+   CIC Phase A/B surfaces remain Settings → Tracking.
+   Real OAuth / vault / live connect: blocked without separate exact YES (LIVE_OAUTH=NO).
+
+F) Official provider logos (BigCommerce, Adobe Commerce, Wix, Squarespace) — ASSET_GAP
+   No authorized brand kits installed (CATEGORY_ICON). Documented in
+   `public/branding/commerce-integrations/README.md`.
+   Owner must supply official brand-kit files or trademark clearance before OFFICIAL_INSTALLED.
+   Do not ship Simple Icons / redrawn marks as “official”.
+
+G) Program + Settlement tabs — CONSOLIDATION PROPOSED (routes preserved)
+   Both tabs are explanatory duplicates of functional destinations:
+     Program → Recruitment + Commission settings
+     Settlement → Sales → Settlements
+   UI now states consolidation explicitly with CTAs; routes/contracts preserved until
+   dependency verification. Exact YES required before removing hub tabs.
+
+────────────────────────────────────────
+AGENT 3 COORDINATION (not Agent 4 scope)
+────────────────────────────────────────
+Email Studio: company name, shared logo preview, upload control, sticky preview,
+template family vs language variant counts, remove owner-YES copy, localize sender
+verification, locked Aipify footer, Kompis/transport via protected approval only.
+
+────────────────────────────────────────
+CONSTRAINTS HONORED
+────────────────────────────────────────
+ECONOMIC_ACTIVATION unchanged · LIVE_OAUTH=NO · VAULT=NO · STRIPE=NO
+No overlapping component writers · no protected SQL this fold-in
+PR #869 visual language preserved (green #16954B / #16A34A outlines)
+
+END.

@@ -1,11 +1,15 @@
 "use client";
 
+import type { ReactNode } from "react";
+
 type Props = {
   selected: boolean;
   label: string;
   description?: string;
   onSelect: () => void;
   disabled?: boolean;
+  /** Optional leading mark (e.g. locale flag from customer-active registry). */
+  leading?: ReactNode;
 };
 
 /**
@@ -18,6 +22,7 @@ export function CommissionChoiceTile({
   description,
   onSelect,
   disabled = false,
+  leading,
 }: Props) {
   return (
     <button
@@ -31,7 +36,10 @@ export function CommissionChoiceTile({
           : "border border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-secondary)] hover:border-[color:var(--aipify-border-accent)]"
       }`}
     >
-      <span className="block">{label}</span>
+      <span className="flex items-center gap-2">
+        {leading ? <span className="shrink-0" aria-hidden>{leading}</span> : null}
+        <span className="block">{label}</span>
+      </span>
       {description ? (
         <span className="mt-0.5 block text-xs font-normal text-[color:var(--aipify-text-muted)]">
           {description}

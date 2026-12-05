@@ -54,6 +54,16 @@ test("Nordic Retail AS and Baltic Commerce classify as demo_seed", () => {
     "demo_seed",
   );
   assert.equal(isDemoSeedAction(stub({ action_key: "clear_cache" })), true);
+  assert.equal(
+    isDemoSeedAction(
+      stub({
+        action_key: "retry_webhook",
+        customer_name: "Aipify Group AS",
+        environment_type: "internal",
+      }),
+    ),
+    true,
+  );
 });
 
 test("operational filter excludes demo seed by default", () => {
