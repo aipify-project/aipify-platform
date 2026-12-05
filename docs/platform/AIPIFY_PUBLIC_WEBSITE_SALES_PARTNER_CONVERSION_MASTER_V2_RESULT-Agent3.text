@@ -1,0 +1,97 @@
+AIPIFY_PUBLIC_WEBSITE_SALES_PARTNER_CONVERSION_MASTER_V2 — RESULT
+Agent 3 | Aipify Group AS | 2026-12-05
+Branch: agent/public-website-sales-partner-conversion-master-v2-20261205
+Worktree: aipify-public-website-sales-partner-conversion-master-v2-agent3
+Base: origin/main @ 723200cb5
+STOP after this report.
+
+======================================================================
+PREFLIGHT (recorded)
+======================================================================
+  Public chrome owner: app/(kompis-sales) (indexable aipify.ai)
+  Legacy marketing shell: app/(marketing) (robots index:false)
+  Prior `/` served Buddy Web-only KompisWebSalesPage
+  No prior `/sales-partner` public marketing route
+  Growth Partners: /growth-partners · Certified: /certified-sales-partner
+  Catalog capacity source: SALES_PARTNER_COMMERCIAL_LEVEL_REQUIREMENTS
+    starter 10 · business 50 · professional 100 · enterprise 250
+  Checkout: purchaseUiAllowed=false (Agent 1) — interest CTA only
+  GA4: existing MarketingAnalyticsShell + consent (G-8RWDW82MTE via shared shell)
+
+======================================================================
+KOMPIS ROOT CAUSE + FIX
+======================================================================
+  ROOT_CAUSE: app/(kompis-sales)/layout.tsx did not mount WebsiteCompanionAssistant.
+  Home hero used decorative mascot/mock chat only — not the interactive Companion.
+  FIX: Mount shared WebsiteCompanionAssistant once in (kompis-sales)/layout.tsx
+       using parseWebsiteCompanionLabels + cookie locale (same marketing companion).
+  Frozen Website Kompis Public Chain loader/runtime files: NOT modified.
+  CODE_LIVE companion mount: pending merge/deploy of this PR.
+  AUTHENTICATED_E2E / paid answer quality: not claimed PASS (gated runtime).
+  OWNER_QA: open https://aipify.ai/ (after LIVE) and confirm floating Companion launcher.
+
+======================================================================
+PUBLIC ROUTES DELIVERED
+======================================================================
+  /                     Aipify product platform home (new)
+  /sales-partner        Conversion Sales Partner landing (new, canonical)
+  /kompis-web           Buddy Web product landing (preserved)
+  /growth-partners      Growth Partners (preserved, distinct)
+  /certified-sales-partner  Certified recruitment (preserved)
+  Sitemap: + /sales-partner + /kompis-web
+
+======================================================================
+SALES PARTNER LANDING
+======================================================================
+  Hero (NO): Hvorfor selge alene når du kan bygge ditt eget salgsteam?
+  Sections: network, benefits, segments, how-it-works, experience,
+            commission, Email Studio, Companion, analytics, calculator,
+            plans (50-seller BEST CHOICE / Beste valg), FAQ, trust, final CTA
+  Plans: business (50) marked bestChoice with purple border
+  Prices: unpublished honest copy — interest CTA → /contact/support?intent=sales_partner
+  Calculator: illustrative gross + optional commission; 10 vs 50 examples; no PII storage
+  Shopify: draft/pending wording only · TikTok: omitted from claims
+  No UnoNight endorsement · no fabricated testimonials
+
+======================================================================
+LOCALES
+======================================================================
+  publicPlatform keys in marketing.json: en, no, sv, da, pl, uk, es
+  Norwegian hero + Beste valg localized; other locales have native nav/title overlays
+  Remaining body copy may still lean English where full literary translation
+  was not completed in this pass — keys exist and parsers fail closed to EN fallbacks
+
+======================================================================
+DESIGN / WIDTH
+======================================================================
+  Public platform shell max-width 1360px
+  Sticky nav, product cards, plan highlight, calculator, FAQ, footer Sales Partner link
+  Mobile menu + 375px-oriented flex layouts
+
+======================================================================
+TESTS
+======================================================================
+  npx tsx lib/marketing/public-platform/public-platform.contract.test.ts → PASS
+  npx tsx lib/marketing/kompis-web-sales/sales-chrome-routes.test.ts → PASS
+
+======================================================================
+DEPENDENCIES / BLOCKERS
+======================================================================
+  Agent 1: live checkout/prices for Sales Partner packages (purchaseUiAllowed)
+  Agent 4: Shopify App Store approval evidence before any “approved/live” claim
+  Agent 5: knowledge publish for richer Companion answers (no draft auto-publish)
+  Legal: existing privacy/terms/DPA links reused; no silent compliance claims
+
+======================================================================
+STATUS FLAGS
+======================================================================
+  CODE_LIVE: PENDING (await PR merge + ordinary Production aliases)
+  OPERATIONAL: PARTIAL (interest path live in code; paid checkout closed by contract)
+  AUTHENTICATED_E2E: NOT_RUN
+  OWNER_QA: REQUIRED (home width, Companion launcher, /sales-partner, locales)
+  OVERALL_COMPLETE: NO — checkout/price LIVE + owner visual QA remain
+
+PR / commit: filled after push
+
+END.
+STOP.
