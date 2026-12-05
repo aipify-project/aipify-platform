@@ -57,6 +57,7 @@ type CustomerDetailViewProps = {
     providerLabels: Record<string, string>;
     paymentStatusLabels: Record<string, string>;
     invoiceStatusLabels: Record<string, string>;
+    invoicePlaceholderNote?: string;
   };
 };
 
@@ -295,7 +296,12 @@ export default function CustomerDetailView({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
-                  {invoices.map((invoice) => (
+                  {invoices.map((invoice) => {
+                    const isPlaceholder =
+                      typeof invoice.kid_number === "string" &&
+                      invoice.kid_number.startsWith("KID-PLACEHOLDER") &&
+                      !invoice.provider_payment_id;
+                    return (
                     <tr key={invoice.id}>
                       <td className="py-3 pr-4 font-mono text-sm">
                         {invoice.invoice_number}
@@ -307,6 +313,12 @@ export default function CustomerDetailView({
                             labels.invoiceStatusLabels[invoice.status] ?? invoice.status
                           }
                         />
+                        {isPlaceholder ? (
+                          <p className="mt-1 text-xs text-amber-800">
+                            {labels.invoicePlaceholderNote ??
+                              "Lifetime placeholder — not verified cash"}
+                          </p>
+                        ) : null}
                       </td>
                       <td className="py-3 pr-4 font-mono text-sm text-gray-600">
                         {invoice.kid_number ?? "—"}
@@ -318,7 +330,8 @@ export default function CustomerDetailView({
                         {formatDate(invoice.issued_at, locale)}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

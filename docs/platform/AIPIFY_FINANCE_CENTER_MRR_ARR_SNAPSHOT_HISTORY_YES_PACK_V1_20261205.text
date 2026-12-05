@@ -1,0 +1,50 @@
+# YES PACK — Platform Finance MRR/ARR snapshot history V1 (SEALED — NOT EXECUTED)
+Date: 2026-12-05
+Agent: 1
+SQL_APPLY=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO · AUTOMATIC_ROLLBACK=NO
+FABRICATED_METRICS=NO
+
+================================================================================
+STATUS
+================================================================================
+Sealed separately from invoice register correction.
+Do NOT execute under YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_*.
+Requires exact separate owner YES before any apply.
+
+Required future token (not active):
+  YES_PRODUCTION_PLATFORM_FINANCE_MRR_ARR_SNAPSHOT_HISTORY_V1_20261205
+
+Environment when later authorized:
+  Staging auedugihkduoaikfusqe (compat first)
+  Production qbcqoixhrvhnuwphefvw
+
+================================================================================
+ARTIFACTS
+================================================================================
+Forward (refuse stub until full DDL + separate YES):
+  docs/platform/sql-candidates/20261205200000_platform_finance_mrr_arr_snapshot_history_v1.sql
+
+Rollback (noop while forward creates nothing):
+  docs/platform/sql-candidates/20261205200000_platform_finance_mrr_arr_snapshot_history_v1_rollback.sql
+
+Parent metric contract:
+  finance_metrics_v1_20261205
+  get_platform_finance_metric_series currently returns
+  state=unavailable · reason=historical_mrr_snapshots_not_persisted for mrr|arr
+
+================================================================================
+SCOPE WHEN LATER YES
+================================================================================
+- Persist immutable MRR/ARR snapshots from verified recurring subscriptions only
+- Never invent historical recurring revenue
+- Never include Lifetime, SPA one-time, or invoice placeholders
+- Wire metric_series('mrr'|'arr') to snapshot table when history exists
+- Empty verified recurring set may record verified zero — not Unavailable invention
+
+================================================================================
+SHA256
+================================================================================
+Forward SHA256: 1119f1533295b3ad2caa259235957c73f46f16985648a5d808e14dd2559b8949
+Rollback SHA256: d1a9f79fd8a4b02c8d0f7a0bce2bbc7a7e0786f750b904ab146f7e2b2bd4db47
+
+END YES PACK — NO EXECUTE

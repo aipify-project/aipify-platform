@@ -9963,7 +9963,7 @@
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturaer",
-    "subtitle": "Bekreftede betalte Stripe-fakturaer fra Core. Manuelle Lifetime-fakturaer ligger i listen under.",
+    "subtitle": "Bekreftede betalte Stripe-fakturaer fra Core. Manuelle Lifetime-plassholdere vises nedenfor og er ikke verifisert kontant.",
     "loading": "Laster Stripe-fakturaer…",
     "loadError": "Kunne ikke laste Stripe-fakturaer.",
     "retry": "Prøv igjen",
@@ -10252,5 +10252,31 @@
     "executive_insights": "Lederbriefing",
     "notifications": "Varsler",
     "unknown": "Ukjent modul"
+  },
+  "financeInvoiceRegister": {
+    "title": "Verifisert kontantfaktura-register",
+    "subtitle": "Autoritativt fakturaregister for bekreftet Stripe-kontant. Manuelle Lifetime-plassholdere er ekskludert fra verifisert kontant.",
+    "loading": "Laster fakturaregister…",
+    "loadError": "Kunne ikke laste fakturaregisteret.",
+    "retry": "Prøv igjen",
+    "empty": "Ingen verifiserte kontantfakturaer i registeret.",
+    "invoiceNumber": "Fakturareferanse",
+    "customer": "Kunde",
+    "amount": "Beløp",
+    "status": "Status",
+    "issued": "Utstedt",
+    "paymentStatus": "Betalingsstatus",
+    "recordClass": "Økonomiklasse",
+    "stripeReference": "Betalingshendelse",
+    "openCustomer": "Åpne kunde",
+    "unavailable": "Ikke tilgjengelig",
+    "statusPaid": "Betalt",
+    "classVerifiedCash": "Verifisert Stripe-kontant",
+    "classPlaceholder": "Lifetime-plassholder",
+    "classEntitlement": "Rettighetsdokument",
+    "classOther": "Manuelt dokument",
+    "verifiedCashHint": "Bruker finance_invoice_register_v1_20261205. Plassholder-EUR er ikke bekreftet omsetning.",
+    "receiptLink": "Åpne kvittering",
+    "placeholderNotCashNote": "Manuell Lifetime-plassholder — rettighetsdokument, ikke verifisert Stripe-kontant."
   }
 }

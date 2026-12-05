@@ -10208,7 +10208,7 @@
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS invoices",
-    "subtitle": "Confirmed paid Stripe invoices from Core. Manual Lifetime invoices remain in the list below.",
+    "subtitle": "Confirmed paid Stripe invoices from Core. Manual Lifetime placeholders remain below and are not verified cash.",
     "loading": "Loading Stripe invoices…",
     "loadError": "Could not load Stripe invoices.",
     "retry": "Try again",
@@ -10475,5 +10475,31 @@
     "executive_insights": "Executive Briefing",
     "notifications": "Notifications",
     "unknown": "Unknown module"
+  },
+  "financeInvoiceRegister": {
+    "title": "Verified cash invoice register",
+    "subtitle": "Authoritative invoice register for confirmed Stripe cash. Manual Lifetime placeholders are excluded from verified cash.",
+    "loading": "Loading invoice register…",
+    "loadError": "Could not load the invoice register.",
+    "retry": "Try again",
+    "empty": "No verified cash invoices in the register.",
+    "invoiceNumber": "Invoice reference",
+    "customer": "Customer",
+    "amount": "Amount",
+    "status": "Status",
+    "issued": "Issued",
+    "paymentStatus": "Payment status",
+    "recordClass": "Economic class",
+    "stripeReference": "Payment event",
+    "openCustomer": "Open customer",
+    "unavailable": "Unavailable",
+    "statusPaid": "Paid",
+    "classVerifiedCash": "Verified Stripe cash",
+    "classPlaceholder": "Lifetime placeholder",
+    "classEntitlement": "Entitlement document",
+    "classOther": "Manual document",
+    "verifiedCashHint": "Uses finance_invoice_register_v1_20261205. Placeholder EUR documents are not confirmed revenue.",
+    "receiptLink": "Open receipt",
+    "placeholderNotCashNote": "Manual Lifetime placeholder — entitlement document, not verified Stripe cash."
   }
 }

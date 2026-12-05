@@ -3369,7 +3369,7 @@
   },
   "billingSaasInvoices": {
     "title": "Facturas SaaS de Stripe",
-    "subtitle": "Facturas Stripe pagadas confirmadas desde Core. Las facturas Lifetime manuales permanecen en la lista inferior.",
+    "subtitle": "Facturas Stripe pagadas confirmadas desde Core. Los marcadores Lifetime manuales permanecen abajo y no son efectivo verificado.",
     "loading": "Cargando facturas de Stripe…",
     "loadError": "No se pudieron cargar las facturas de Stripe.",
     "retry": "Reintentar",
@@ -3997,5 +3997,31 @@
     "executive_insights": "Briefing ejecutivo",
     "notifications": "Notificaciones",
     "unknown": "Módulo desconocido"
+  },
+  "financeInvoiceRegister": {
+    "title": "Registro de facturas de efectivo verificado",
+    "subtitle": "Registro autoritativo de facturas para efectivo Stripe confirmado. Los marcadores Lifetime manuales se excluyen del efectivo verificado.",
+    "loading": "Cargando registro de facturas…",
+    "loadError": "No se pudo cargar el registro de facturas.",
+    "retry": "Reintentar",
+    "empty": "No hay facturas de efectivo verificado en el registro.",
+    "invoiceNumber": "Referencia de factura",
+    "customer": "Cliente",
+    "amount": "Importe",
+    "status": "Estado",
+    "issued": "Emitida",
+    "paymentStatus": "Estado del pago",
+    "recordClass": "Clase económica",
+    "stripeReference": "Evento de pago",
+    "openCustomer": "Abrir cliente",
+    "unavailable": "No disponible",
+    "statusPaid": "Pagada",
+    "classVerifiedCash": "Efectivo Stripe verificado",
+    "classPlaceholder": "Marcador Lifetime",
+    "classEntitlement": "Documento de derecho",
+    "classOther": "Documento manual",
+    "verifiedCashHint": "Usa finance_invoice_register_v1_20261205. Los marcadores EUR no son ingresos confirmados.",
+    "receiptLink": "Abrir recibo",
+    "placeholderNotCashNote": "Marcador Lifetime manual — documento de derecho, no efectivo Stripe verificado."
   }
 }

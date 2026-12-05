@@ -316,6 +316,7 @@ type CustomerMasterDetailViewProps = {
     planTypeLabels: Record<string, string>;
     providerLabels: Record<string, string>;
     invoiceStatusLabels: Record<string, string>;
+    invoicePlaceholderNote?: string;
     userRoleLabels: Record<string, string>;
     userStatusLabels: Record<string, string>;
     supportCategoryLabels: Record<string, string>;
@@ -1089,7 +1090,12 @@ export default function CustomerMasterDetailView({
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-gray-100">
-                        {invoices.map((invoice) => (
+                        {invoices.map((invoice) => {
+                          const isPlaceholder =
+                            typeof invoice.kid_number === "string" &&
+                            invoice.kid_number.startsWith("KID-PLACEHOLDER") &&
+                            !invoice.provider_payment_id;
+                          return (
                           <tr key={invoice.id}>
                             <td className="px-4 py-3 font-mono text-sm">{invoice.invoice_number}</td>
                             <td className="px-4 py-3">
@@ -1097,6 +1103,12 @@ export default function CustomerMasterDetailView({
                                 status={invoice.status}
                                 label={labels.invoiceStatusLabels[invoice.status] ?? invoice.status}
                               />
+                              {isPlaceholder ? (
+                                <p className="mt-1 text-xs text-amber-800">
+                                  {labels.invoicePlaceholderNote ??
+                                    "Lifetime placeholder — not verified cash"}
+                                </p>
+                              ) : null}
                             </td>
                             <td className="px-4 py-3 text-sm">{formatDate(invoice.due_date, locale)}</td>
                             <td className="px-4 py-3 text-sm">
@@ -1113,7 +1125,8 @@ export default function CustomerMasterDetailView({
                               </button>
                             </td>
                           </tr>
-                        ))}
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>

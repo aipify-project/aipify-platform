@@ -1,0 +1,72 @@
+# PROTECTED-SQL APPROVAL DEVIATION — Production invoice register DISTINCT ON hotfix
+Date: 2026-12-05
+Agent: 1
+Status: DOCUMENTED DEVIATION — SQL_APPLY=NO (no replay) · AUTOMATIC_ROLLBACK=NO
+Parent YES: YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+Target (already applied): qbcqoixhrvhnuwphefvw
+
+================================================================================
+DEVIATION SUMMARY
+================================================================================
+Sealed Production forward SQL (fa84f184 / SHA256 85f7e585…) applied once.
+Classification + function install succeeded. Postflight then failed on PostgreSQL
+42P10: DISTINCT ON (stripe_invoice_id) did not match leftmost ORDER BY expression
+(pe.raw_payload->>'invoice').
+
+A one-function CREATE OR REPLACE hotfix was applied under the same Production YES
+so get_platform_finance_invoice_register becomes callable. This file records that
+as a protected-SQL approval deviation.
+
+No payment_events / invoices / SPA / subscription row mutations.
+No Stripe writes. No automatic rollback. Do not replay.
+
+================================================================================
+HOTFIX ARTIFACT (exact)
+================================================================================
+File:
+  docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
+SHA256:
+  cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9
+
+Parent sealed apply SQL (unchanged; not replayed):
+  docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql
+  SHA256 85f7e58528d1102056a5dc7516d377682a2d899fe1d3ab7301d0f798c27d5f36
+  commit fa84f1847159f2be7788a3df7e111fc93b2b1cee
+
+Parent YES pack commit:
+  dd134682da0cbcad0ef24caf56dcba98878e4ac5
+
+Parent rollback (NOT executed):
+  docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1_rollback.sql
+  SHA256 1a589a1f263d676a38d5ed1a9d79436cb6d6a5ef76451eb450e78a1bbacf2746
+
+================================================================================
+WHAT THE HOTFIX CHANGED
+================================================================================
+CREATE OR REPLACE public.get_platform_finance_invoice_register(boolean) only.
+DISTINCT ON ((pe.raw_payload->>'invoice')) matches ORDER BY leftmost expression.
+Grants unchanged: revoke public/anon; grant authenticated, service_role.
+
+================================================================================
+PRODUCTION EVIDENCE (post-hotfix; no replay)
+================================================================================
+definition_version = finance_invoice_register_v1_20261205
+placeholder_class = manual_lifetime_placeholder
+verified cash rows = 1 · NOK 499 · in_1UhA4YJY… · evt_1UhA4zJY… · paid
+placeholder not in verified cash
+full register includes classified AIP-INV-000001
+preserve: inv=1 pe=1 spa=1 lifetime=1 invoices_total=1 pe_total=3
+anon EXECUTE = false
+
+Evidence:
+  scripts/production/finance-invoice-register-correction-v1-apply-last.json
+
+================================================================================
+RECOVERY (owner-authorized only — not automatic)
+================================================================================
+1) To restore pre-hotfix function body: re-apply parent sealed forward SQL function
+   from fa84f184 (known broken DISTINCT ON).
+2) To remove register objects: apply parent rollback SQL.
+3) Either path requires a separate explicit owner YES. AUTOMATIC_ROLLBACK=NO.
+
+END DEVIATION

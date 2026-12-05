@@ -1,0 +1,119 @@
+# RESULT — YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+Date: 2026-12-05
+Agent: 1
+SQL_APPLY=YES (once) · STRIPE_WRITES=NO · AUTOMATIC_ROLLBACK=NO · FABRICATED_METRICS=NO
+
+================================================================================
+1. SQL PREFLIGHT / POSTFLIGHT
+================================================================================
+Production: qbcqoixhrvhnuwphefvw
+Immutable SQL commit: fa84f1847159f2be7788a3df7e111fc93b2b1cee
+YES pack commit: dd134682da0cbcad0ef24caf56dcba98878e4ac5
+
+Forward SHA256: 85f7e58528d1102056a5dc7516d377682a2d899fe1d3ab7301d0f798c27d5f36
+Rollback SHA256: 1a589a1f263d676a38d5ed1a9d79436cb6d6a5ef76451eb450e78a1bbacf2746
+Verify RO SHA256: 43a69db4067b08969db5c4b7c651a82643ce9dfb617d51327ed01d24941afb04
+
+Staging compat (auedugihkduoaikfusqe): PASS with known drift
+  - invoices table absent on Staging
+  - shared objects present: is_platform_admin, payment_events, subscriptions, SPA, super_admin
+  - note: staging_invoices_absent_known_drift_production_is_authoritative_for_invoice_register
+
+Production preflight: PASS
+  inv_placeholder=1 · pe_499=1 · spa_499=1 · lifetime_active=1
+  invoices_total=1 · pe_total=3
+  stripe invoice ref in_1UhA4YJYPkrdM68V13P7M7DG
+
+Production apply: sealed forward applied once.
+
+Hotfix deviation (same YES; CREATE OR REPLACE function only):
+  docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
+  SHA256 cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9
+  Root cause: DISTINCT ON / ORDER BY mismatch (42P10)
+  Deviation doc:
+    AIPIFY_FINANCE_CENTER_INVOICE_REGISTER_DISTINCT_ON_HOTFIX_PROTECTED_SQL_DEVIATION_V1_20261205.text
+
+Postflight: PASS
+  definition_version = finance_invoice_register_v1_20261205
+  placeholder_class = manual_lifetime_placeholder
+  verified cash = 1 row NOK 499 (in_1UhA4YJY… / evt_1UhA4zJY… / paid)
+  AIP-INV-000001 excluded from verified cash; present in full register as placeholder
+  anon EXECUTE = false
+  preserve counts unchanged (inv/pe/spa/lifetime/totals)
+
+Evidence JSON:
+  scripts/production/finance-invoice-register-correction-v1-apply-last.json
+
+================================================================================
+2. FINANCIAL RECONCILIATION
+================================================================================
+| Item | Result |
+|------|--------|
+| Verified cash | NOK 499.00 · paid · Stripe invoice in_1UhA4YJYPkrdM68V13P7M7DG |
+| Payment event | evt_1UhA4zJYPkrdM68VOOjFcV3j (preserved, not duplicated) |
+| Customer org | 32d748eb-9a66-4174-a416-18a813610d3e |
+| Product path | Sales Partner Starter via SPA payment_ref (entitlement preserved) |
+| Stripe subscription | sub_1UhA4wJYPkrdM68Vkqk3ncS5 |
+| Placeholder | AIP-INV-000001 EUR 299 · manual_lifetime_placeholder · not verified cash |
+| Gross cash series contract | finance_metrics_v1_20261205 (unchanged; NOK 499 already sourced from payment_events) |
+
+No duplicate invoice INSERT. No duplicate payment_events. No Stripe writes.
+
+================================================================================
+3. PRESERVED RECORDS
+================================================================================
+- invoices 5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf amount EUR 299 (history retained)
+- Lifetime subscription bf8a5bcc-92b6-4f1e-bc65-de8c1bafb26f active
+- SPA starter for evt_1UhA4zJY…
+- payment_events evt_ + pe_total=3
+- invoices_total=1
+
+================================================================================
+4. CONNECTED UI SURFACES
+================================================================================
+Shared contracts:
+  finance_invoice_register_v1_20261205
+  finance_metrics_v1_20261205
+
+Surfaces updated / consuming authoritative reads:
+- Platform Dashboard — finance-metrics MRR + gross cash series (existing)
+- Finance Center Overview — same metrics contract (existing)
+- Sales Register — /platform/billing/sales (existing SPA cash path)
+- Invoice Register — NEW panel + API get_platform_finance_invoice_register
+- Customer invoices list — economic class badge; placeholder not treated as verified cash
+- Customer agreements/detail — placeholder honesty note on invoice rows
+- Receipt/invoice links — saas-invoices document/receipt for in_ refs
+
+API:
+  GET /api/platform/billing/finance-invoice-register?verifiedCashOnly=true
+
+i18n: financeInvoiceRegister keys in en/no/sv/da/pl/uk (+ es)
+
+================================================================================
+5. BOTH PRODUCTION ALIASES
+================================================================================
+Project ref: qbcqoixhrvhnuwphefvw
+Owner YES token:
+  YES_PRODUCTION_PLATFORM_FINANCE_INVOICE_REGISTER_CORRECTION_AIP_INV_000001_V1_20261205
+
+================================================================================
+6. REMAINING SNAPSHOT YES PACK (NOT EXECUTED)
+================================================================================
+docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_SNAPSHOT_HISTORY_YES_PACK_V1_20261205.text
+Forward stub:
+  docs/platform/sql-candidates/20261205200000_platform_finance_mrr_arr_snapshot_history_v1.sql
+Requires separate exact YES. No invented historical recurring revenue.
+
+================================================================================
+7. OWNER QA PATHS
+================================================================================
+1. /platform — Dashboard MRR unavailable/0 + gross cash NOK 499 series
+2. /platform/billing — Finance Overview KPIs + cash chart
+3. /platform/billing/sales — Sales Register SPA NOK 499
+4. /platform/billing/invoices — Verified cash register shows NOK 499 in_; AIP-INV-000001 below as Lifetime placeholder
+5. /platform/customers/{org}?tab=subscription — agreements + invoice placeholder note
+6. Receipt link from register → saas-invoices document for in_1UhA4YJY…
+
+PR: #872 (preserve consolidated audit; do not rebuild #851)
+
+END RESULT — STOP

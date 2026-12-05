@@ -14,6 +14,7 @@ import {
   calendarDateInTimeZone,
   classifyPlatformInvoice,
 } from "@/lib/platform-portal/customer-invoice-status";
+import { inferStoredInvoiceEconomicClass } from "@/lib/platform-portal/finance-metrics-contract";
 import { PlatformLayoutClasses } from "@/lib/design";
 import { createClient } from "@/lib/supabase/client";
 import type { CustomerRecord, Invoice, InvoiceAction } from "@/lib/platform/types";
@@ -51,6 +52,11 @@ type InvoicesPanelProps = {
     notRegistered: string;
     backToCustomer: string;
     filteredEmpty: string;
+    economicClass?: string;
+    classPlaceholder?: string;
+    classVerifiedCash?: string;
+    classOther?: string;
+    placeholderNotCashNote?: string;
   };
   timeZone: string;
   customerId: string | null;
@@ -230,6 +236,9 @@ export default function InvoicesPanel({
                     {labels.status}
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                    {labels.economicClass ?? "Economic class"}
+                  </th>
+                  <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                     {labels.kid}
                   </th>
                   <th className="px-6 py-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
@@ -244,6 +253,16 @@ export default function InvoicesPanel({
                 {filtered.rows.map((invoice) => {
                   const customer = customers[invoice.customer_id];
                   const busy = actingId === invoice.id;
+                  const economicClass = inferStoredInvoiceEconomicClass({
+                    kidNumber: invoice.kid_number,
+                    providerPaymentId: invoice.provider_payment_id,
+                  });
+                  const economicLabel =
+                    economicClass === "manual_lifetime_placeholder"
+                      ? (labels.classPlaceholder ?? "Lifetime placeholder")
+                      : economicClass === "verified_stripe_cash"
+                        ? (labels.classVerifiedCash ?? "Verified Stripe cash")
+                        : (labels.classOther ?? "Manual document");
 
                   return (
                     <tr key={invoice.id} className="hover:bg-gray-50/60">
@@ -278,6 +297,22 @@ export default function InvoicesPanel({
                           status={invoice.status}
                           label={labels.statusLabels[invoice.status] ?? invoice.status}
                         />
+                      </td>
+                      <td className="px-6 py-4">
+                        <span
+                          className={
+                            economicClass === "manual_lifetime_placeholder"
+                              ? "inline-flex rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900"
+                              : "inline-flex rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700"
+                          }
+                          title={
+                            economicClass === "manual_lifetime_placeholder"
+                              ? labels.placeholderNotCashNote
+                              : undefined
+                          }
+                        >
+                          {economicLabel}
+                        </span>
                       </td>
                       <td className="px-6 py-4 text-sm text-gray-600">
                         {presentKid({

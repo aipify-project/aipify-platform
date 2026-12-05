@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   formatCurrencyMapDisplay,
+  inferStoredInvoiceEconomicClass,
+  parsePlatformFinanceInvoiceRegisterPayload,
   parsePlatformFinanceMrrPayload,
   parsePlatformFinanceSeriesPayload,
   unavailableMrrPayload,
@@ -66,4 +68,37 @@ test("cash series rows parse per currency", () => {
   assert.equal(parsed.state, "value");
   assert.equal(parsed.rows[0]?.currency, "NOK");
   assert.equal(parsed.rows[0]?.value, 499);
+});
+
+test("invoice register parses verified cash and classifies placeholder heuristic", () => {
+  const parsed = parsePlatformFinanceInvoiceRegisterPayload({
+    definition_version: "finance_invoice_register_v1_20261205",
+    verified_cash_only: true,
+    state: "value",
+    rows: [
+      {
+        row_id: "evt:in_1",
+        source: "stripe_payment_event_projection",
+        document_number: "in_1UhA4YJYPkrdM68V13P7M7DG",
+        status: "paid",
+        currency: "nok",
+        amount_major: 499,
+        organization_id: "org-1",
+        record_class: "verified_stripe_cash",
+        stripe_invoice_id: "in_1UhA4YJYPkrdM68V13P7M7DG",
+        provider_event_id: "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      },
+    ],
+  });
+  assert.equal(parsed.state, "value");
+  assert.equal(parsed.rows[0]?.currency, "NOK");
+  assert.equal(parsed.rows[0]?.amountMajor, 499);
+  assert.equal(parsed.rows[0]?.recordClass, "verified_stripe_cash");
+  assert.equal(
+    inferStoredInvoiceEconomicClass({
+      kidNumber: "KID-PLACEHOLDER-000001",
+      providerPaymentId: null,
+    }),
+    "manual_lifetime_placeholder",
+  );
 });

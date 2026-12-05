@@ -10205,7 +10205,7 @@
   },
   "billingSaasInvoices": {
     "title": "Рахунки SaaS Stripe",
-    "subtitle": "Підтверджені оплачені рахунки Stripe з Core. Ручні Lifetime-рахунки залишаються в списку нижче.",
+    "subtitle": "Підтверджені оплачені рахунки Stripe з Core. Ручні Lifetime-заповнювачі залишаються нижче і не є верифікованою готівкою.",
     "loading": "Завантаження рахунків Stripe…",
     "loadError": "Не вдалося завантажити рахунки Stripe.",
     "retry": "Спробувати знову",
@@ -10472,5 +10472,31 @@
     "executive_insights": "Короткий звіт керівництва",
     "notifications": "Сповіщення",
     "unknown": "Невідомий модуль"
+  },
+  "financeInvoiceRegister": {
+    "title": "Реєстр верифікованих грошових рахунків",
+    "subtitle": "Авторитетний реєстр рахунків для підтвердженої готівки Stripe. Ручні Lifetime-заповнювачі виключені з верифікованої готівки.",
+    "loading": "Завантаження реєстру рахунків…",
+    "loadError": "Не вдалося завантажити реєстр рахунків.",
+    "retry": "Спробувати знову",
+    "empty": "Немає верифікованих грошових рахунків у реєстрі.",
+    "invoiceNumber": "Посилання на рахунок",
+    "customer": "Клієнт",
+    "amount": "Сума",
+    "status": "Статус",
+    "issued": "Виставлено",
+    "paymentStatus": "Статус оплати",
+    "recordClass": "Економічний клас",
+    "stripeReference": "Подія оплати",
+    "openCustomer": "Відкрити клієнта",
+    "unavailable": "Недоступно",
+    "statusPaid": "Оплачено",
+    "classVerifiedCash": "Верифікована готівка Stripe",
+    "classPlaceholder": "Lifetime-заповнювач",
+    "classEntitlement": "Документ права",
+    "classOther": "Ручний документ",
+    "verifiedCashHint": "Використовує finance_invoice_register_v1_20261205. EUR-заповнювач не є підтвердженим доходом.",
+    "receiptLink": "Відкрити квитанцію",
+    "placeholderNotCashNote": "Ручний Lifetime-заповнювач — документ права, не верифікована готівка Stripe."
   }
 }
