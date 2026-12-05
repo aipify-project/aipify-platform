@@ -1,0 +1,101 @@
+AIPIFY_SALES_PARTNER_COMPLETE_MASTER — PROTECTED ACTIVATION RESULT
+AGENT 4 | 2026-12-05
+EXECUTED scopes: Item 1 · Item 2 (code+env; owner login pending) · Item 3 (gates verified; owner journey pending)
+ECONOMIC_ACTIVATION=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+
+────────────────────────────────────────
+IMMUTABLE PACK VERIFY
+────────────────────────────────────────
+Commit ref: f7703c98f180ee5c0e2c7ae7366a5a160811cd47 (#852)
+Consolidated YES pack SHA256: c38825c1afdb93e3bc1b3749e04478e701f2bf3b44163cebc34bd5ae06fd313b MATCH
+Item 1 detail pack SHA256: 240f07c6a2e4599d782695bcaf2b47ad8c8ec4b1b4ea1c031edbc4a370c0039e MATCH
+
+────────────────────────────────────────
+PRODUCTION ALIASES (code LIVE vs functional E2E)
+────────────────────────────────────────
+PR #852 merge SHA f7703c98f — both Vercel contexts SUCCESS:
+  aipify-platform      https://vercel.com/unonight-platform-s-projects/aipify-platform/4RuGPZYx1Pq62k2t151jjnCDqsyW
+  aipify-platform-iz5z https://vercel.com/unonight-platform-s-projects/aipify-platform-iz5z/G88Qy2NaJmTY7S5j8j5hYaHfvJZU
+Code LIVE for #852: YES (both aliases green on merge SHA).
+Functional E2E merchant OAuth / recruitment publish: NOT claimed (owner login/consent required).
+
+────────────────────────────────────────
+ITEM 1 — PREVIEW CLEANUP
+────────────────────────────────────────
+Token: YES preview_unscoped_env_cleanup_aipify-platform
+Team: unonight-platform-s-projects (team_JX0k4xOSmGQlKDxDaka9U6PL)
+Project: aipify-platform prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+Deleted (200 OK):
+  yHZCEqK5QjunPjVc AIPIFY_CORE_ENV target=[preview] gitBranch=null
+  jZLkrX3vpnbBgitd AIPIFY_STAGING_MERCHANT_GATES target=[preview] gitBranch=null
+Post-verify ABSENT: both IDs
+Preserved branch-scoped Preview + Production AIPIFY_CORE_ENV (untouched)
+Recovery writes: not executed (require separate approval)
+
+────────────────────────────────────────
+ITEM 2 — LIVE SHOPIFY / WOO OAUTH + VAULT
+────────────────────────────────────────
+Token: YES cic_shopify_woocommerce_live_oauth_vault_production
+Core RO verify qbcqoixhrvhnuwphefvw:
+  commerce_integration_* tables PRESENT
+  list_commerce_integration_connections PRESENT
+  save/test/activate app_portal vault RPCs PRESENT
+  license + branding RPCs PRESENT
+Production env both aliases:
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true CREATED
+Merchant writer gates already true (unchanged): PRODUCT_COMMISSION · MERCHANT_SALES_LINK · RECRUITMENT_* · SELLER_*
+Shopify platform app credentials: ABSENT on both aliases
+  → live OAuth start returns 503 platform_credentials_not_configured (fail-closed)
+Ordinary code delivered (this branch/PR):
+  live-oauth-vault-gate · authorize-prep liveOAuth · wizard merchant consent
+  Shopify OAuth start/callback → Core vault stream
+  WooCommerce vault save → Core vault stream
+  locales en/no/sv/da/pl/uk/es + labels
+Owner steps (required before claiming connection PASS):
+  See docs/platform/AIPIFY_SALES_PARTNER_SHOPIFY_WOO_OWNER_SETUP_STEPS.text
+  1) Operators set AIPIFY_SHOPIFY_APP_CLIENT_ID/SECRET on both Production aliases
+  2) UnoNight owner logs in → Settings → Tracking → consent → Authorize/Save
+  3) Test health → import drafts only
+Actual merchant authorization/health evidence: NOT COMPLETED (no owner login/consent in this session; no invented credentials)
+
+────────────────────────────────────────
+ITEM 3 — RECRUITMENT / SELLER JOURNEY
+────────────────────────────────────────
+Token: YES production_recruitment_publish_and_seller_application_journey
+Production gates both aliases PRESENT=true:
+  RECRUITMENT_LANDING_WRITES_ACTIVATED
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+  SELLER_APPLICATION_WRITES_ACTIVATED
+  SELLER_SEAT_ACTIVATION_ACTIVATED
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1 · AIPIFY_CORE_ENV=production
+Core: get_sales_partner_program_license_snapshot + role_seller_active_only contracts reused (no duplicate registration)
+fixtures=NO · economic_activation=NO · email=NO
+Owner-supervised journey STOP — exact steps:
+  1) Log in as UnoNight company owner on Production APP
+  2) Sales Partner → Settings → Program/Recruitment: draft save (writes gate on)
+  3) Publish landing (publish gate on) — owner confirms actual publication
+  4) Open public /join/{slug} and submit a real applicant (no invented fixtures)
+  5) Admin approve/activate seller within license seat limits
+  6) Verify capacity via get_sales_partner_program_license_snapshot / role_seller_active_only
+Evidence of publish/application/approval: NOT COMPLETED (requires owner actions above)
+Recovery: unpublish / reject / withdraw via existing authorized UI — no automatic rollback SQL
+
+────────────────────────────────────────
+REMAINING BLOCKERS
+────────────────────────────────────────
+1) Platform Shopify app CLIENT_ID/SECRET not configured on Production aliases
+2) Owner login + merchant consent for live store connection
+3) Owner-supervised recruitment publish → application → seller approval
+4) Live catalog listProducts credential bind after vault health (503 until connected)
+5) Item 4 economic activation LOCKED (not requested)
+
+────────────────────────────────────────
+MERGE / FOLLOW-UP
+────────────────────────────────────────
+Ordinary CIC live unlock PR: see GitHub after push (auto-merge when mandatory checks green)
+#852 merge SHA: f7703c98f180ee5c0e2c7ae7366a5a160811cd47
+Email Studio (Agent 3) and PR #869 Settings design: preserved / not regressively redesigned
+Four Settings tabs + legacy deep links: preserved
+
+STOP after RESULT.
+END.

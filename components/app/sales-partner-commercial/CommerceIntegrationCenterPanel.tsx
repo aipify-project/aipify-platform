@@ -5,7 +5,8 @@
  * Extends existing /app/sales-partner/settings?tab=tracking (no parallel route).
  */
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   CodeXml,
   CreditCard,
@@ -185,6 +186,7 @@ function categoryLabel(
 }
 
 export function CommerceIntegrationCenterPanel({ labels }: Props) {
+  const searchParams = useSearchParams();
   const [category, setCategory] = useState<CicCategoryId>("all");
   const [query, setQuery] = useState("");
   const [wizardProvider, setWizardProvider] = useState<CicProviderId | null>(
@@ -193,6 +195,22 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
   const [importProvider, setImportProvider] = useState<CicProviderId | null>(
     "shopify",
   );
+  const [oauthConnectionId, setOauthConnectionId] = useState<string | null>(null);
+  const [oauthAuthorized, setOauthAuthorized] = useState(false);
+
+  useEffect(() => {
+    const cic = searchParams.get("cic");
+    const oauth = searchParams.get("oauth");
+    const connectionId = searchParams.get("connection_id");
+    if (cic === "shopify" && isCicPhaseBWizardProvider("shopify")) {
+      setWizardProvider("shopify");
+      setImportProvider("shopify");
+    }
+    if (oauth === "authorized" && connectionId) {
+      setOauthAuthorized(true);
+      setOauthConnectionId(connectionId);
+    }
+  }, [searchParams]);
 
   const providers = useMemo(
     () => filterCicProviders({ category, query }),
@@ -360,6 +378,8 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
         <CommerceConnectionWizard
           labels={labels}
           providerId={wizardProvider}
+          initialAuthorized={oauthAuthorized}
+          initialConnectionId={oauthConnectionId}
           onClose={() => setWizardProvider(null)}
         />
       ) : null}
