@@ -2,63 +2,41 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-LIVE=PR #831 MERGED (CSV draft import) — isolation identity SQL NOT applied
-STATUS: Consolidated Staging YES PACK authored. Bulk publication remains fail-closed. No Production provisioning. No Global Analytics.
+LIVE=PR #831 MERGED (CSV draft import)
+STATUS: Staging V1 YES executed → APPLY ABORTED (clean rollback). V1.1 YES PACK prepared. No Production writes.
 
 ========================================================================
-MANDATORY ISOLATION FLAGS (separate)
+STAGING V1 EXECUTION (2026-12-05)
 ========================================================================
+Token used: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_AUEDUGIH
+EXECUTE=1 · OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+Approved commit: 5ee91ee4541f3894f17eefb234fc00f60ad2c3dd
+Apply SHA256 verified: fe6fd6d55eb8567651b98e3a8d6e393ce9f40aeac9c703eaca1f711c1c7a1c0a
+Result: APPLY_HTTP_400 — subscriptions.max_users NOT NULL; V1 inserted null
+Post-failure probe: customer/org/sub/install all NULL (transaction rolled back)
+Fixtures preserved: 11111111-… and 33333333-… still active
+PRODUCTION_SQL=NO · PRODUCTION_PROVISIONING=NO
 
-INTERNAL_LICENSE_VERIFIED = PARTIAL
-- Staging: platform company PASS; Aipify Group customer/org/license MISSING until YES apply
-- Production (read-only): AIP-000002 org + organization_app_license_state active; dedicated non-billable subscription row MISSING
-- Target after Staging YES apply + verify: true
-
-INSTALLATION_ISOLATION_VERIFIED = MISSING
-- Staging + Production: 0 platform-company installs today
-- Fixture/UnoNight must never be used as Aipify fallback
-- Target after Staging YES apply + verify: true
-
-KNOWLEDGE_DISTRIBUTION_VERIFIED = PASS (unit/contract) · LIVE_ACTORS=PENDING
-- Unit: drafts fail-closed; six audiences isolate; customer Web/Bedrift auto-distribution denied; client override reject includes embedding/index/cache/learning keys
-- Staging actor checklist: see YES_PACK_V1 §STAGING_ACTOR_TESTS (mandatory; not optional)
-- Bulk publication: BLOCKED
-
-CSV STATUS
-- Preview / template / import_drafts: LIVE (PR #831 merge 5b21ce133)
-- Owner import instructions: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
-- Auto-publish / bulk publication: BLOCKED
+V1 apply token is REVOKED for further apply. Use V1.1.
 
 ========================================================================
-YES PACK (awaiting exact owner token)
+STAGING V1.1 (AWAITING EXACT OWNER YES)
 ========================================================================
-docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
-Token: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_AUEDUGIH
-SQL: docs/platform/sql-candidates/20261205180000_staging_aipify_group_internal_identity_v1.sql
-Rollback: docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1.sql
-Verify RO: docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1.sql
-Runner: scripts/aipify-internal-identity-staging-isolation-runner.mjs
-NO SQL APPLY WITHOUT EXACT OWNER YES. NO PRODUCTION PROVISIONING.
-
-Deterministic Staging IDs (not Production clones):
-- company (existing): 2d77cb52-2f26-413d-846f-633a0a83d3b0
-- customer/org: a0f1ce00-5a6e-4a11-9c01-1de071f1ca7e
-- install: a0f1ce00-1157-4a11-9011-1de071f10001
-- subscription: a0f1ce00-5b65-4a11-9011-1de071f10002 provider=aipify_internal_non_billable
+docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1_1.text
+Token: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_1_AUEDUGIH
+Apply: docs/platform/sql-candidates/20261205183000_staging_aipify_group_internal_identity_v1_1.sql
+SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
+Rollback SHA256: d60ed446dc7a5c78461f32217216f3006bf11923067146a7fb54466c05f580a5
+Verify SHA256: 1e3ebf3a9c789eaee2b217537ade9e536260968138fb17bb2849f74e781fd078
+Delta: max_users=1000 (Staging NOT NULL constraint)
 
 ========================================================================
-NON-PROTECTED CONTINUATION THIS ROUND
+MANDATORY ISOLATION FLAGS — STAGING ONLY (not Production)
 ========================================================================
-- Expanded client override reject (embeddings/indexes/caches/learning)
-- Six-audience isolation tests
-- Leak-surface tests for CSV drafts
-- Staging isolation runner (dry-run default)
-- CSV owner instructions
+INTERNAL_LICENSE_VERIFIED = false
+INSTALLATION_ISOLATION_VERIFIED = false
+KNOWLEDGE_DISTRIBUTION_VERIFIED = false (live actors pending; unit/contract 24/24 accepted)
+Bulk publication: fail-closed
+COMPLETE=false
 
-NOT DONE
-- Owner YES + Staging SQL apply
-- Live Staging actor probes with authorized sessions
-- Code gate flip to PASS (only after verify + actors)
-- Visual QA: VISUAL_QA_BLOCKED
-- Global Analytics: NOT_STARTED
-- Production internal install/license: OUT OF SCOPE this pack
+CSV draft import remains LIVE. Global Analytics NOT_STARTED.
