@@ -51,6 +51,8 @@ Required REVOKE FROM anon is OUTSIDE sealed schema/RPC YES scope
 
 Exact supplemental YES pack:
   docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES_PACK.text
+  commit: def5c8347b9d19d33d2d74703e1ac717f557e6b6
+  https://github.com/aipify-project/aipify-platform/blob/def5c8347b9d19d33d2d74703e1ac717f557e6b6/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES_PACK.text
 
 COPYABLE OWNER BLOCK:
 TOKEN: CIC_V1_PHASE_B_PRODUCTION_ANON_REVOKE_YES=1
@@ -58,9 +60,11 @@ ENV: Production ONLY project_ref=qbcqoixhrvhnuwphefvw
 Candidate:
   docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE.sql
   sha256: 9256593d63055c42480af0506f1861fb67614ad7794303a08bcb463bcb2674f9
+  https://github.com/aipify-project/aipify-platform/blob/def5c8347b9d19d33d2d74703e1ac717f557e6b6/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE.sql
 Rollback:
   docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE_ROLLBACK.sql
   sha256: 8ad0200365ec6a42ba654afb3cc5ff6b552db60ec950f01335b855907fa60adb
+  https://github.com/aipify-project/aipify-platform/blob/def5c8347b9d19d33d2d74703e1ac717f557e6b6/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_PRODUCTION_ANON_EXECUTE_REVOKE_ROLLBACK.sql
 
 No schema/RPC replay. No Staging. No Live OAuth/Stripe/payouts/refunds/email.
 
