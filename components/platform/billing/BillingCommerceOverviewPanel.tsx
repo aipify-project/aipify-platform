@@ -3,9 +3,22 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import type { BillingCommerceCenterPayload } from "@/lib/platform/billing-commerce-center/types";
 import { PlatformLayoutClasses, PlatformStatusToneClasses } from "@/lib/design";
 import { formatEconomyCount, type EconomyPhrases } from "@/lib/platform/economy-display";
+
+type SalesPayload = {
+  total?: number;
+  grossByCurrency?: Record<string, number>;
+  rows?: Array<{
+    organizationId?: string | null;
+    productKey?: string | null;
+    productLabel?: string | null;
+    amountMajor?: number | null;
+    currency?: string | null;
+  }>;
+};
 
 type BillingCommerceOverviewPanelProps = {
   labels: {
@@ -32,6 +45,9 @@ type BillingCommerceOverviewPanelProps = {
       receivedPayments: string;
       secondaryHeading: string;
       unknownNote: string;
+      productBreakdown?: string;
+      grossCollectedHint?: string;
+      openSales?: string;
     };
     sections: {
       finance: string;
@@ -65,15 +81,34 @@ function OverviewStat({
   );
 }
 
+function formatGrossByCurrency(
+  gross: Record<string, number> | undefined,
+  locale: string,
+  unavailable: string,
+): string {
+  if (!gross || Object.keys(gross).length === 0) return unavailable;
+  const parts = Object.entries(gross)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([currency, amount]) => formatAppMoney(amount, currency, locale))
+    .filter(Boolean) as string[];
+  return parts.length > 0 ? parts.join(" · ") : unavailable;
+}
+
 export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverviewPanelProps) {
   const [center, setCenter] = useState<BillingCommerceCenterPayload | null>(null);
+  const [sales, setSales] = useState<SalesPayload | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     setLoading(true);
-    const res = await fetch("/api/platform/billing/commerce-center?section=overview");
-    if (res.ok) setCenter((await res.json()) as BillingCommerceCenterPayload);
+    const [centerRes, salesRes] = await Promise.all([
+      fetch("/api/platform/billing/commerce-center?section=overview"),
+      fetch("/api/platform/billing/sales?limit=100"),
+    ]);
+    if (centerRes.ok) setCenter((await centerRes.json()) as BillingCommerceCenterPayload);
     else setCenter(null);
+    if (salesRes.ok) setSales((await salesRes.json()) as SalesPayload);
+    else setSales(null);
     setLoading(false);
   }, []);
 
@@ -96,7 +131,7 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
 
   const stats = center.stats ?? {};
   const locale = labels.locale ?? "en";
-  const unavailable = labels.economy?.unavailable ?? "—";
+  const unavailable = labels.economy?.unavailable ?? "Unavailable";
   const countText = (value: unknown) => {
     if (value === null || value === undefined || value === "") return unavailable;
     const formatted = formatEconomyCount(value as number | string, locale);
@@ -105,6 +140,40 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
   const overdueRaw = stats.overdue_customers;
   const overdueNumber = typeof overdueRaw === "number" ? overdueRaw : Number(overdueRaw);
   const followUpTitle = labels.followUpTitle ?? labels.relatedOperations;
+
+  const grossText = formatGrossByCurrency(sales?.grossByCurrency, locale, unavailable);
+  const receivedPayments =
+    typeof sales?.total === "number"
+      ? countText(sales.total)
+      : Array.isArray(sales?.rows)
+        ? countText(sales.rows.length)
+        : unavailable;
+  const payingOrgs = new Set(
+    (sales?.rows ?? [])
+      .map((row) => row.organizationId)
+      .filter((id): id is string => typeof id === "string" && id.length > 0),
+  );
+  const payingCustomers =
+    payingOrgs.size > 0 ? countText(payingOrgs.size) : sales ? countText(0) : unavailable;
+
+  const productTotals = new Map<string, { label: string; amount: number; currency: string; count: number }>();
+  for (const row of sales?.rows ?? []) {
+    if (row.amountMajor == null || !row.currency) continue;
+    const key = row.productKey ?? row.productLabel ?? "unknown";
+    const label = row.productLabel ?? row.productKey ?? unavailable;
+    const existing = productTotals.get(key);
+    if (existing && existing.currency === row.currency.toUpperCase()) {
+      existing.amount += row.amountMajor;
+      existing.count += 1;
+    } else if (!existing) {
+      productTotals.set(key, {
+        label,
+        amount: row.amountMajor,
+        currency: row.currency.toUpperCase(),
+        count: 1,
+      });
+    }
+  }
 
   return (
     <div className="space-y-5 lg:space-y-6">
@@ -117,17 +186,44 @@ export function BillingCommerceOverviewPanel({ labels }: BillingCommerceOverview
         {labels.primaryKpis ? (
           <>
             <dl className={PlatformLayoutClasses.metricGrid}>
-              <OverviewStat label={labels.primaryKpis.revenue} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.revenue} value={grossText} />
               <OverviewStat label={labels.primaryKpis.mrr} value={unavailable} />
               <OverviewStat label={labels.primaryKpis.arr} value={unavailable} />
-              <OverviewStat label={labels.primaryKpis.payingCustomers} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.payingCustomers} value={payingCustomers} />
               <OverviewStat
                 label={labels.primaryKpis.outstandingInvoices}
                 value={countText(stats.open_invoices)}
               />
-              <OverviewStat label={labels.primaryKpis.receivedPayments} value={unavailable} />
+              <OverviewStat label={labels.primaryKpis.receivedPayments} value={receivedPayments} />
             </dl>
-            <p className="text-xs text-slate-500">{labels.primaryKpis.unknownNote}</p>
+            <p className="text-xs text-slate-500">
+              {labels.primaryKpis.grossCollectedHint ?? labels.primaryKpis.unknownNote}
+            </p>
+            {productTotals.size > 0 ? (
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5">
+                <h2 className="text-sm font-semibold text-slate-900">
+                  {labels.primaryKpis.productBreakdown ?? "Revenue by product"}
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm text-slate-700">
+                  {Array.from(productTotals.values()).map((item) => (
+                    <li key={`${item.label}-${item.currency}`} className="flex flex-wrap justify-between gap-2">
+                      <span>
+                        {item.label} · {countText(item.count)}
+                      </span>
+                      <span className="font-semibold tabular-nums">
+                        {formatAppMoney(item.amount, item.currency, locale) ?? unavailable}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/platform/billing/sales"
+                  className="mt-3 inline-flex text-sm font-medium text-violet-700 underline-offset-2 hover:underline"
+                >
+                  {labels.primaryKpis.openSales ?? labels.modules.licensePurchases ?? labels.openModule}
+                </Link>
+              </div>
+            ) : null}
             <h2 className="pt-2 text-sm font-semibold text-slate-800">
               {labels.primaryKpis.secondaryHeading}
             </h2>

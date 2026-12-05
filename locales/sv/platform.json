@@ -2284,7 +2284,10 @@
       "outstandingInvoices": "Utestående fakturor",
       "receivedPayments": "Mottagna betalningar",
       "secondaryHeading": "Kundtal (sekundärt)",
-      "unknownNote": "MRR, ARR, intäkter och betalande kunder förblir Otillgängligt tills Core bekräftar ett valutascope. Engångsbetalningar räknas aldrig som MRR. Öppna Försäljning för verifierade betalda händelser."
+      "unknownNote": "MRR, ARR, intäkter och betalande kunder förblir Otillgängligt tills Core bekräftar ett valutascope. Engångsbetalningar räknas aldrig som MRR. Öppna Försäljning för verifierade betalda händelser.",
+      "productBreakdown": "Bekräftade inbetalningar per produkt",
+      "grossCollectedHint": "Intäkts-KPI visar bekräftad bruttoinbetalning från Försäljning (kassa). MRR och ARR förblir Otillgängligt tills en återkommande abonnemangsfeed finns. Engångsbetalningar är aldrig MRR. Valutor blandas inte.",
+      "openSales": "Öppna försäljningsregister"
     }
   },
   "unifiedBillingAdmin": {
@@ -2342,7 +2345,9 @@
     },
     "honestyNote": "Listan visar kundavtal från Core. Betalda produktköp (till exempel Sales Partner) visas under Försäljning och kan finnas som produktberättiganden utan egen avtalsrad här. Interna icke-fakturerbara licenser är inte kommersiell MRR. Lifetime är obegränsad avtalslängd — inte obegränsad kapacitet.",
     "salesLink": "Öppna försäljning",
-    "noNextChargeLifetime": "Ingen återkommande debitering"
+    "noNextChargeLifetime": "Ingen återkommande debitering",
+    "productEntitlementsTitle": "Bekräftade produktköp",
+    "productEntitlementsSubtitle": "Betalda produktköp från Försäljning. Visas för synlighet — inte skapade som avtalsrader ovan."
   },
   "paymentProviders": {
     "title": "Betalningsleverantörer",
@@ -2588,7 +2593,8 @@
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
       "countries": "Supported countries",
-      "configure": "Configure provider"
+      "configure": "Configure provider",
+      "historicalLiveNote": "Aktuell konfiguration är Sandbox eller inaktiverad. Bekräftade LIVE-betalningar under Försäljning förblir giltig historik och nekas inte av denna status."
     },
     "settlements": {
       "today": "Today's settlements",

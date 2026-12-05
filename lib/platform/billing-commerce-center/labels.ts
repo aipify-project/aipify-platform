@@ -165,6 +165,9 @@ export function buildBillingCommerceCenterLabels(t: Translator, locale = "en") {
       receivedPayments: t(`${p}.primaryKpis.receivedPayments`),
       secondaryHeading: t(`${p}.primaryKpis.secondaryHeading`),
       unknownNote: t(`${p}.primaryKpis.unknownNote`),
+      productBreakdown: t(`${p}.primaryKpis.productBreakdown`),
+      grossCollectedHint: t(`${p}.primaryKpis.grossCollectedHint`),
+      openSales: t(`${p}.primaryKpis.openSales`),
     },
     overviewStats: {
       activeCustomers: t(`${p}.overviewStats.activeCustomers`),

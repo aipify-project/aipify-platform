@@ -2103,14 +2103,17 @@
       "taxDisplayBody": "Kun katalogvisning. Satser og beregningslogikk endres ikke her."
     },
     "primaryKpis": {
-      "revenue": "Omsetning (bekreftet)",
+      "revenue": "Brutto innbetalt (bekreftet)",
       "mrr": "MRR",
       "arr": "ARR",
       "payingCustomers": "Betalende kunder",
       "outstandingInvoices": "Utestående fakturaer",
-      "receivedPayments": "Mottatte betalinger",
+      "receivedPayments": "Bekreftede betalinger",
       "secondaryHeading": "Kundetall (sekundært)",
-      "unknownNote": "MRR, ARR, omsetning og betalende kunder forblir Ikke tilgjengelig til Core bekrefter ett valutascope. Engangsbetalinger telles aldri som MRR. Åpne Salg for verifiserte betalte hendelser."
+      "unknownNote": "MRR, ARR, omsetning og betalende kunder forblir Ikke tilgjengelig til Core bekrefter ett valutascope. Engangsbetalinger telles aldri som MRR. Åpne Salg for verifiserte betalte hendelser.",
+      "productBreakdown": "Bekreftet innbetaling per produkt",
+      "grossCollectedHint": "Omsetnings-KPI viser bekreftet brutto innbetalt fra Salg (kontant). MRR og ARR forblir Ikke tilgjengelig til en gjentakende abonnementsfeed er koblet. Engangsbetalinger er aldri MRR. Valutaer blandes ikke.",
+      "openSales": "Åpne salgsregister"
     }
   },
   "subscriptions": {
@@ -2146,7 +2149,9 @@
     },
     "honestyNote": "Listen viser kundeavtaler fra Core. Betalte produktkjøp (for eksempel Sales Partner) ligger under Salg og kan finnes som produktrettigheter uten egen avtale-rad her. Interne ikke-fakturerbare lisenser er ikke kommersiell MRR. Lifetime er ubegrenset avtalevarighet — ikke ubegrenset kapasitet.",
     "salesLink": "Åpne Salg",
-    "noNextChargeLifetime": "Ingen gjentakende trekk"
+    "noNextChargeLifetime": "Ingen gjentakende trekk",
+    "productEntitlementsTitle": "Bekreftede produktkjøp",
+    "productEntitlementsSubtitle": "Betalte produktkjøp fra Salg. Vises for synlighet — ikke opprettet som avtale-rader ovenfor."
   },
   "paymentProviders": {
     "title": "Betalingsleverandører",
@@ -4434,80 +4439,81 @@
     }
   },
   "paymentOperations": {
-    "title": "Payment Operations Center",
-    "subtitle": "Complete visibility and control over Aipify's global payment infrastructure.",
-    "loading": "Preparing payment operations overview…",
-    "back": "Back to billing",
-    "principle": "Aipify should never depend on a single payment provider. The platform must remain resilient through provider diversity.",
-    "foundingPrinciple": "Payment infrastructure is not only about collecting money. It is about removing friction, increasing trust, and enabling global growth. Aipify Group AS. From Norway. For the world.",
+    "title": "Betalingsoperasjonssenter",
+    "subtitle": "Oversikt og kontroll over Aipify sin betalingsinfrastruktur.",
+    "loading": "Forbereder betalingsoperasjoner…",
+    "back": "Tilbake til økonomi",
+    "principle": "Aipify skal ikke avhenge av én betalingsleverandør. Plattformen må tåle leverandørmangfold.",
+    "foundingPrinciple": "Betalingsinfrastruktur handler om å fjerne friksjon, øke tillit og muliggjøre global vekst. Aipify Group AS. Fra Norge. For verden.",
     "sections": {
-      "executiveSummary": "Executive payment summary",
-      "summary": "Operations overview",
-      "providers": "Payment providers",
-      "configuration": "Provider configuration",
-      "settlements": "Settlement center",
-      "regionalCoverage": "Regional coverage map",
-      "alerts": "Alert center",
-      "audit": "Audit log"
+      "executiveSummary": "Ledelsesoppsummering betaling",
+      "summary": "Driftsstatus",
+      "providers": "Betalingsleverandører",
+      "configuration": "Leverandørkonfigurasjon",
+      "settlements": "Oppgjør",
+      "regionalCoverage": "Regional dekning",
+      "alerts": "Varsler",
+      "audit": "Revisjonslogg"
     },
     "executive": {
-      "healthScore": "Payment infrastructure health score",
-      "healthHealthy": "Healthy",
-      "criticalProviders": "Critical provider status",
-      "criticalProvidersOperational": "All critical providers operational.",
-      "criticalProvidersDegraded": "One or more critical providers require attention.",
-      "warningsAttention": "{count} warning requires review.",
-      "warningsNone": "No warnings require attention.",
-      "nextSettlement": "Next expected settlement",
-      "nextSettlementNone": "No pending settlements scheduled.",
-      "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total",
+      "healthScore": "Helsescore for betalingsinfrastruktur",
+      "healthHealthy": "Sunne",
+      "criticalProviders": "Status for kritiske leverandører",
+      "criticalProvidersOperational": "Alle kritiske leverandører er operative.",
+      "criticalProvidersDegraded": "Én eller flere kritiske leverandører krever oppmerksomhet.",
+      "warningsAttention": "{count} advarsel krever gjennomgang.",
+      "warningsNone": "Ingen advarsler krever oppmerksomhet.",
+      "nextSettlement": "Neste forventede oppgjør",
+      "nextSettlementNone": "Ingen ventende oppgjør planlagt.",
+      "expectedSettlementTotal": "Forventet oppgjørssum",
+      "pendingSettlementTotal": "Ventende oppgjørssum",
       "criticalProvidersInactive": "Ingen kritiske leverandører er aktivert. Konfigurasjon er inaktiv — ikke et driftsavbrudd. Historiske betalte hendelser kan fortsatt finnes."
     },
     "indicators": {
-      "healthy": "Healthy",
-      "stable": "Stable",
-      "attention": "Requires attention",
-      "critical": "Critical issue",
-      "needsReview": "Needs review"
+      "healthy": "Sunne",
+      "stable": "Stabil",
+      "attention": "Krever oppmerksomhet",
+      "critical": "Kritisk",
+      "needsReview": "Må gjennomgås"
     },
     "summary": {
-      "activeProviders": "Active payment providers",
-      "countriesSupported": "Countries supported",
-      "pendingSetups": "Pending provider setups",
-      "enterpriseCustomers": "Enterprise invoice customers",
-      "monthlyVolume": "Monthly transaction volume",
-      "failedEvents": "Failed payment events"
+      "activeProviders": "Aktive betalingsleverandører",
+      "countriesSupported": "Støttede land",
+      "pendingSetups": "Ventende oppsett",
+      "enterpriseCustomers": "Enterprise-fakturakunder",
+      "monthlyVolume": "Månedlig transaksjonsvolum",
+      "failedEvents": "Mislykkede betalingshendelser"
     },
     "provider": {
       "status": "Status",
-      "capabilities": "Capabilities",
-      "regions": "Regions",
-      "environment": "Environment",
-      "apiStatus": "API status",
-      "lastSync": "Last synchronization",
-      "apiKeyStatus": "API key status",
-      "webhookStatus": "Webhook status",
-      "settlementStatus": "Settlement status",
-      "currencies": "Supported currencies",
-      "countries": "Supported countries",
-      "configure": "Configure provider"
+      "capabilities": "Kapabiliteter",
+      "regions": "Regioner",
+      "environment": "Miljø",
+      "apiStatus": "API-status",
+      "lastSync": "Sist synkronisert",
+      "apiKeyStatus": "API-nøkkelstatus",
+      "webhookStatus": "Webhook-status",
+      "settlementStatus": "Oppgjørsstatus",
+      "currencies": "Valutaer",
+      "countries": "Land",
+      "configure": "Konfigurer leverandør",
+      "historicalLiveNote": "Gjeldende konfigurasjon er Sandbox eller deaktivert. Bekreftede LIVE-betalinger under Salg forblir gyldig historikk og nektes ikke av denne statusen."
     },
     "settlements": {
-      "today": "Today's settlements",
-      "pending": "Pending settlements",
-      "failed": "Failed settlements",
-      "estimatedPayout": "Estimated payout",
-      "empty": "No settlement records in this category.",
-      "columnTotal": "Total"
+      "today": "Dagens oppgjør",
+      "pending": "Ventende oppgjør",
+      "failed": "Mislykkede oppgjør",
+      "estimatedPayout": "Estimert utbetaling",
+      "empty": "Ingen oppgjørsrader i denne kategorien.",
+      "columnTotal": "Totalt"
     },
     "alerts": {
-      "recommendedAction": "Recommended action",
-      "empty": "No open payment infrastructure alerts.",
+      "recommendedAction": "Anbefalt handling",
+      "empty": "Ingen åpne betalingsinfrastrukturvarsler.",
       "actions": {
-        "reviewProvider": "Review provider",
-        "viewLogs": "View logs",
-        "runDiagnostic": "Run diagnostic"
+        "reviewProvider": "Gjennomgå leverandør",
+        "viewLogs": "Se logger",
+        "runDiagnostic": "Kjør diagnostikk"
       },
       "recommendations": {
         "settlementDelay": "Review settlement batch and confirm provider payout schedule.",
@@ -4532,24 +4538,24 @@
       "critical": "Critical"
     },
     "statuses": {
-      "operational": "Operational",
-      "pendingSetup": "Setup Required",
-      "setupRequired": "Setup Required",
-      "requiresAttention": "Requires attention",
-      "disabled": "Disabled",
-      "completed": "Completed",
-      "pending": "Pending",
-      "failed": "Failed",
-      "current": "Current",
-      "attention": "Requires attention"
+      "operational": "Operativ",
+      "pendingSetup": "Oppsett kreves",
+      "setupRequired": "Oppsett kreves",
+      "requiresAttention": "Krever oppmerksomhet",
+      "disabled": "Deaktivert",
+      "completed": "Fullført",
+      "pending": "Ventende",
+      "failed": "Mislykket",
+      "current": "Gjeldende",
+      "attention": "Krever oppmerksomhet"
     },
     "apiStatuses": {
-      "connected": "Connected",
-      "disconnected": "Disconnected"
+      "connected": "Tilkoblet",
+      "disconnected": "Frakoblet"
     },
     "environments": {
       "sandbox": "Sandbox",
-      "production": "Production"
+      "production": "Produksjon"
     },
     "providers": {
       "stripe": "Stripe",
@@ -4575,12 +4581,12 @@
     },
     "audit": {
       "action": "Action",
-      "before": "Before",
-      "after": "After",
-      "empty": "No payment operations audit entries yet.",
-      "actor": "Actor",
-      "workspace": "Workspace",
-      "timestamp": "Timestamp",
+      "before": "Før",
+      "after": "Etter",
+      "empty": "Ingen revisjonshendelser i dette filteret.",
+      "actor": "Aktør",
+      "workspace": "Arbeidsområde",
+      "timestamp": "Tidspunkt",
       "filterAll": "All events",
       "filterPayments": "Payments",
       "filterProviders": "Providers",

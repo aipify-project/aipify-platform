@@ -57,6 +57,8 @@ type SubscriptionsPanelProps = {
     honestyNote?: string;
     salesLink?: string;
     noNextChargeLifetime?: string;
+    productEntitlementsTitle?: string;
+    productEntitlementsSubtitle?: string;
   };
 };
 
@@ -81,17 +83,40 @@ export default function SubscriptionsPanel({ locale, labels }: SubscriptionsPane
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [filter, setFilter] = useState<"all" | AgreementClass>("all");
+  const [productSales, setProductSales] = useState<
+    Array<{
+      organizationId: string | null;
+      customerName?: string | null;
+      customerNumber?: string | null;
+      productLabel?: string | null;
+      productKey?: string | null;
+      amountMajor: number | null;
+      currency: string | null;
+      paidAt: string;
+      invoiceHref?: string | null;
+      customerHref?: string | null;
+    }>
+  >([]);
 
   useEffect(() => {
     let cancelled = false;
 
     async function load() {
       const supabase = createClient();
-      const { data, error } = await supabase.rpc("list_platform_subscriptions");
+      const [{ data, error }, salesRes] = await Promise.all([
+        supabase.rpc("list_platform_subscriptions"),
+        fetch("/api/platform/billing/sales?limit=50"),
+      ]);
 
       if (!cancelled) {
         setLoadError(Boolean(error));
         setRows(error || !data ? [] : (data as SubscriptionRow[]));
+        if (salesRes.ok) {
+          const payload = (await salesRes.json()) as { rows?: typeof productSales };
+          setProductSales(Array.isArray(payload.rows) ? payload.rows : []);
+        } else {
+          setProductSales([]);
+        }
         setLoading(false);
       }
     }
@@ -277,6 +302,60 @@ export default function SubscriptionsPanel({ locale, labels }: SubscriptionsPane
           </div>
         </div>
       )}
+
+      {productSales.length > 0 ? (
+        <section className="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div>
+            <h2 className="text-base font-semibold text-slate-900">
+              {labels.productEntitlementsTitle ?? "Confirmed product purchases"}
+            </h2>
+            <p className="mt-1 text-sm text-slate-600">
+              {labels.productEntitlementsSubtitle ??
+                "Paid product checkouts from Sales. Shown for visibility — not invented as agreement rows above."}
+            </p>
+          </div>
+          <ul className="divide-y divide-slate-100">
+            {productSales.map((sale) => (
+              <li key={`${sale.paidAt}-${sale.productKey}-${sale.organizationId}`} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                <div>
+                  {sale.customerHref ? (
+                    <Link href={sale.customerHref} className="font-medium text-violet-700 hover:underline">
+                      {sale.customerName && sale.customerNumber
+                        ? `${sale.customerName} (${sale.customerNumber})`
+                        : sale.customerName ?? sale.customerNumber ?? labels.unavailable}
+                    </Link>
+                  ) : (
+                    <span className="font-medium">
+                      {sale.customerName ?? sale.customerNumber ?? labels.unavailable}
+                    </span>
+                  )}
+                  <p className="text-xs text-slate-500">
+                    {sale.productLabel ?? sale.productKey ?? labels.unavailable}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-semibold tabular-nums">
+                    {moneyText(
+                      formatEconomyMoney({
+                        amount: sale.amountMajor,
+                        currency: sale.currency,
+                        locale,
+                        scale: "major",
+                      }),
+                      labels.unavailable,
+                    )}
+                  </p>
+                  {sale.invoiceHref ? (
+                    <Link href={sale.invoiceHref} className="text-xs text-violet-700 hover:underline">
+                      {labels.salesLink ?? "Sales"}
+                    </Link>
+                  ) : null}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

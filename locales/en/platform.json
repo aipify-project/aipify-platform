@@ -2277,14 +2277,17 @@
       "taxDisplayBody": "Catalogue display only. Rates and calculation logic are unchanged here."
     },
     "primaryKpis": {
-      "revenue": "Revenue (confirmed)",
+      "revenue": "Gross collected (confirmed)",
       "mrr": "MRR",
       "arr": "ARR",
       "payingCustomers": "Paying customers",
       "outstandingInvoices": "Outstanding invoices",
-      "receivedPayments": "Received payments",
+      "receivedPayments": "Confirmed payments",
       "secondaryHeading": "Customer counts (secondary)",
-      "unknownNote": "MRR, ARR, revenue totals, and paying-customer counts stay Unavailable until Core confirms a single-currency commercial scope. One-time payments are never treated as MRR. Open Sales for verified paid events."
+      "unknownNote": "MRR, ARR, revenue totals, and paying-customer counts stay Unavailable until Core confirms a single-currency commercial scope. One-time payments are never treated as MRR. Open Sales for verified paid events.",
+      "productBreakdown": "Confirmed collections by product",
+      "grossCollectedHint": "Revenue KPI shows confirmed gross collected from Sales (cash). MRR and ARR stay Unavailable until a recurring subscription feed is wired. One-time payments are never MRR. Currencies are never mixed.",
+      "openSales": "Open Sales register"
     }
   },
   "unifiedBillingAdmin": {
@@ -2342,7 +2345,9 @@
     },
     "honestyNote": "This list shows customer agreements from Core. Paid product checkouts (for example Sales Partner) appear under Sales and may exist as product entitlements without a separate agreement row here. Internal non-billable licenses are not commercial MRR. Lifetime is unlimited agreement duration — not unlimited capacity.",
     "salesLink": "Open Sales",
-    "noNextChargeLifetime": "No recurring charge"
+    "noNextChargeLifetime": "No recurring charge",
+    "productEntitlementsTitle": "Confirmed product purchases",
+    "productEntitlementsSubtitle": "Paid product checkouts from Sales. Shown for visibility — not invented as agreement rows above."
   },
   "paymentProviders": {
     "title": "Payment Infrastructure",
@@ -2588,7 +2593,8 @@
       "settlementStatus": "Settlement status",
       "currencies": "Supported currencies",
       "countries": "Supported countries",
-      "configure": "Configure provider"
+      "configure": "Configure provider",
+      "historicalLiveNote": "Current configuration is Sandbox or disabled. Confirmed LIVE paid events in Sales remain valid history and are not denied by this status."
     },
     "settlements": {
       "today": "Today's settlements",

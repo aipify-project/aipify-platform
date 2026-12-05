@@ -1,53 +1,58 @@
-# RESULT — Finance Center Owner QA Corrections (Agent 1)
+# RESULT — Finance Center Owner QA Corrections (Agent 1) — consolidated
 
 **Date:** 2026-12-05  
+**PR:** https://github.com/aipify-project/aipify-platform/pull/842  
 **Branch:** `agent1/finance-center-owner-qa-corrections-20261205`  
-**Feature owner:** PLATFORM ADMIN (Finance / Core contract)  
-**SQL / Stripe writes / refunds / invoice send:** NO (not requested)
+**Feature owner:** PLATFORM ADMIN (Finance / Core contract)
 
-## Verdict flags
+## Status flags
 
 | Flag | Value |
 |------|-------|
-| CODE_LIVE | PENDING (await PR merge / deploy) |
-| OPERATIONAL | PARTIAL (read-path honesty improved; document retrieve still gated) |
+| CODE_LIVE | PENDING (await green Vercel gates + merge) |
+| OPERATIONAL | PARTIAL |
 | OWNER_QA | PARTIAL (no authenticated browser proof this round) |
-| OWNER_VISUAL_QA | PARTIAL (prior owner screenshots 1–11; agent did not re-capture) |
+| OWNER_VISUAL_QA | PARTIAL (owner screenshots remain acceptance reference) |
 | COMPLETE | false |
 
-## Image 1–11 mapping (owner screenshots 06:49:59–06:54:18)
+## Owner QA corrections — explicit marks
 
-| # | Observed | Root cause | Change this round |
-|---|----------|------------|-------------------|
-| 1–2 | Oversikt KPIs / secondary customer counts | Commerce center stats lack verified single-currency MRR/ARR/revenue | Primary 6 KPIs show Unavailable with honesty note; customer counts secondary |
-| 3 | Salg: UUID customer, raw `sales_partner_commercial`, `paid` | Sales API lacked customer enrich + product labels | Customer name + AIP-000001, Sales Partner label, Betalt, Stripe, `formatAppMoney`, invoice/customer links |
-| 4 | Fakturaer empty Stripe SaaS while sale shows `in_…` | SaaS list previously excluded Unonight via commerce org exclusion; Stripe API list not used | Core `evt_` projection for SaaS invoices; customer enrich; document CTA shows pending (retrieve gated) |
-| 5 | Historisk AIP-INV-000001 EUR 299 | Manual Lifetime invoice path | Preserved via existing `InvoicesPanel` / `list_platform_invoices` — not merged into NOK sales |
-| 6–7 | Abonnement: Internal + Lifetime only; no Sales Partner agreement row | `list_platform_subscriptions` reads `subscriptions` table only; paid SPA is entitlement/sale, not invented agreement | Honesty banner + commercial/internal/lifetime filters; link to Sales; do not create subscription from sale |
-| 8–9 | Payment Ops 0% Healthy + “all critical operational” contradiction; Sandbox Stripe vs LIVE 499 | Health treated disabled providers as critical-operational; config ≠ historical evt_ | `critical_provider_status=inactive` when none enabled; attention not false green; icon+text status (no dots); full width; removed duplicate Back |
-| 10 | MVA all Unavailable / dashes | Tax verification center empty/unverified for scope | Localized availability note; empty sections use Unavailable (not bare dash) |
-| 11 | Innstillinger plain cards | Missing semantic icons | Purple icon wells + Lucide icons on four existing deep links |
+| # | Correction | Mark | Evidence / blocker |
+|---|------------|------|--------------------|
+| P0.1 | Sales: org name, product label, Betalt, money, links | **PASS** (code) | Sales API enrich + `PlatformSalesPanel`; NOK 499 preserved |
+| P0.2 | SaaS invoices vs `in_…` sale reference | **PASS** (code) | Core `evt_` projection; EUR 299 Lifetime separate |
+| P0.3 | Invoice/receipt availability for NOK 499 | **PASS** (code path) | List links to existing gated `/document?kind=receipt` (on-demand Stripe retrieve). Live open **NOT_RUN** without owner session |
+| P0.4 | Subscriptions: commercial / internal / lifetime | **PASS** (code) | Filters + honesty banner |
+| P0.5 | Sales Partner visibility under Subscriptions | **PASS** (code) | Confirmed product purchases section from Sales API — **not** invented agreement row |
+| P0.6 | Payment status honesty (not false critical operational) | **PASS** (code) | `critical_provider_status=inactive` when none enabled |
+| P0.7 | Stripe Sandbox vs confirmed LIVE payment | **PASS** (code) | Provider card note: config Sandbox/disabled ≠ denial of LIVE Sales history |
+| P1.1 | Overview revenue / MRR / ARR / paying / outstanding / product | **PASS** (code honesty) | Gross collected + payment count + paying orgs + product breakdown from Sales; **MRR/ARR Unavailable** (no recurring feed). Charts beyond product list **BLOCKED** (no verified time-series contract) |
+| P1.2 | Payment Ops width / remove duplicate Back / icon+text status | **PASS** (code) | Full width; Back removed; Lucide icon+text |
+| P1.3 | Compact provider cards + secondary tab separation | **PASS** (code) | Compact status fields; configure → `/platform/billing/payment-providers`; secondary IA already in `finance-tabs.ts` |
+| P1.4 | Human-readable audit (no raw JSON) | **PASS** (code) | `summarizeAuditChange` / masked secrets |
+| P1.5 | Payment Operations localization | **PASS** (NO) / **PARTIAL** (sv/da/pl/uk/es) | NO fully localized for primary POC strings; other locales still mix EN fallback for older POC keys (new keys present). Authenticated language switch **NOT_RUN** |
+| P1.6 | Accounting localization / Phase 27 / refunds wording | **PASS** (prior keys) / **NOT_RUN** (owner visual) | Accounting uses `unifiedBillingAdmin` / commerce labels; no Phase 27 in accounting UI paths checked. Full visual **NOT_RUN** |
+| P1.7 | MVA availability honesty | **PASS** (code) | Localized availability note; empty → Unavailable |
+| P1.8 | Settings semantic icons | **PASS** (code) | Purple wells + Lucide |
+| Gate | Previously passed unit tests (saas Core projection, critical providers) | **PASS** (not re-litigated beyond regression) | Re-run only for new `audit-display` + critical-providers after typefix |
+| Gate | Authenticated desktop/mobile visual QA all tabs | **NOT_RUN** | No owner session |
+| Gate | SQL / Stripe writes / economic writes | **NOT_RUN** (correctly skipped) | No YES requested |
+| Gate | PR #842 merge / LIVE | **BLOCKED** → fix pushed | Prior deploy failed typecheck (`needsReview`); fix included this commit. Await green Vercel |
 
-## Data lineage (read-only capture)
+## Data honesty preserved
 
-See `docs/platform/sql-candidates/captures/finance_center_owner_qa_ro_lineage.json`:
+- No fabricated MRR/ARR/revenue charts/time series
+- No invented Sales Partner `subscriptions` row
+- EUR 299 Lifetime invoice not merged into NOK sales
+- Stripe list API not used for invoice list; document retrieve remains on-demand gated route only
+- No SQL apply, no Production fixtures, no provider activation
 
-- Paid LIVE path: `evt_1UhA4z…` → `in_1UhA4YJY…` → 49900 nok → org `32d748eb…` Unonight / AIP-000001 / product `sales_partner_commercial`
-- Manual invoice: AIP-INV-000001 EUR 299 paid (separate register)
-- Stripe provider settings: `mode=test`, `enabled=false`, last health July 2026 — current config, not denial of historical LIVE evt_
+## Tests this round
 
-## Blockers / YES candidates (not opened this round)
+- `npx tsx lib/payment-operations/audit-display.test.ts` — PASS
+- `npx tsx lib/payment-operations/derived.critical-providers.test.ts` — PASS (regression after type fix)
+- `tsc --noEmit` — PASS for touched surfaces (full project clean on filtered errors)
 
-1. **Stripe document retrieve for Platform SaaS PDF/receipt** — list is Core-only; download route remains gated (`stripe_document_not_retrieved`). Needs separate owner YES if live Stripe retrieve on Platform list/download is required.
-2. **Sales Partner agreement row in `subscriptions`** — YES_F HOLD; do not invent from one sale; Agent2 commercial read owns APP presentation.
-3. **Verified MRR/ARR/paying-customer Core contract** — Overview correctly shows Unavailable until single-currency commercial scope is confirmed.
-4. **Authenticated visual QA** — Desktop + mobile + secondary payment tabs: BLOCKED without owner session in this agent run. Click paths: `/platform/billing` → Sales / Invoices / Agreements / Payments / VAT / Accounting / Settings.
+## Click paths for owner visual QA
 
-## Tests run
-
-- `npx tsx lib/platform-portal/saas-invoices-read.test.ts` — PASS (incl. Core projection for Unonight evt_)
-- `npx tsx lib/payment-operations/derived.critical-providers.test.ts` — PASS (inactive critical providers)
-
-## Explicit non-actions
-
-No SQL apply, no Stripe API list/write, no refund/payout, no invoice generation/send, no provider activation, no reset/rollback, no Production fixtures, no Agent2/3/4/5 surface ownership changes beyond Finance honesty.
+`/platform/billing` → Overview · Sales · Invoices · Agreements · Payments (secondary: providers/profiles/health/disputes) · VAT · Accounting · Settings

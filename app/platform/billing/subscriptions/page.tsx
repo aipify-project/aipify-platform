@@ -55,6 +55,8 @@ export default async function PlatformBillingSubscriptionsPage() {
         honestyNote: t("platform.subscriptions.honestyNote"),
         salesLink: t("platform.subscriptions.salesLink"),
         noNextChargeLifetime: t("platform.subscriptions.noNextChargeLifetime"),
+        productEntitlementsTitle: t("platform.subscriptions.productEntitlementsTitle"),
+        productEntitlementsSubtitle: t("platform.subscriptions.productEntitlementsSubtitle"),
       }}
     />
   );

@@ -147,6 +147,7 @@ export type PaymentOperationsLabels = {
     currencies: string;
     countries: string;
     configure: string;
+    historicalLiveNote: string;
   };
   settlements: {
     today: string;

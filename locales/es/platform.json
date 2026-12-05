@@ -1231,7 +1231,10 @@
       "outstandingInvoices": "Facturas pendientes",
       "receivedPayments": "Pagos recibidos",
       "secondaryHeading": "Conteos de clientes (secundario)",
-      "unknownNote": "MRR, ARR, ingresos y clientes de pago permanecen No disponible hasta que Core confirme un alcance de moneda. Los pagos únicos nunca son MRR. Abra Ventas para eventos pagados verificados."
+      "unknownNote": "MRR, ARR, ingresos y clientes de pago permanecen No disponible hasta que Core confirme un alcance de moneda. Los pagos únicos nunca son MRR. Abra Ventas para eventos pagados verificados.",
+      "productBreakdown": "Cobros confirmados por producto",
+      "grossCollectedHint": "El KPI de ingresos muestra el bruto cobrado confirmado desde Ventas (caja). MRR y ARR permanecen No disponible hasta que exista un feed de suscripción recurrente. Los pagos únicos nunca son MRR. No se mezclan monedas.",
+      "openSales": "Abrir registro de ventas"
     }
   },
   "unifiedBillingAdmin": {
@@ -2750,7 +2753,9 @@
     },
     "honestyNote": "La lista muestra acuerdos de cliente desde Core. Las compras de producto pagadas (por ejemplo Sales Partner) aparecen en Ventas y pueden existir como derechos de producto sin una fila de acuerdo aquí. Las licencias internas no facturables no son MRR comercial. Lifetime es duración ilimitada del acuerdo — no capacidad ilimitada.",
     "salesLink": "Abrir Ventas",
-    "noNextChargeLifetime": "Sin cargo recurrente"
+    "noNextChargeLifetime": "Sin cargo recurrente",
+    "productEntitlementsTitle": "Compras de producto confirmadas",
+    "productEntitlementsSubtitle": "Compras de producto pagadas desde Ventas. Se muestran por visibilidad — no se inventan como filas de acuerdo arriba."
   },
   "paymentProviders": {
     "statuses": {
@@ -3663,6 +3668,9 @@
       "nextSettlementNone": "No hay asentamientos pendientes programados.",
       "expectedSettlementTotal": "Total de asentamiento esperado",
       "pendingSettlementTotal": "Total de asentamiento pendiente"
+    },
+    "provider": {
+      "historicalLiveNote": "La configuración actual es Sandbox o está deshabilitada. Los pagos LIVE confirmados en Ventas siguen siendo historial válido y no se niegan con este estado."
     }
   }
 }

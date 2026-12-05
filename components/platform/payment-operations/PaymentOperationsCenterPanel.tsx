@@ -37,6 +37,7 @@ import {
   type SettlementRecord,
 } from "@/lib/payment-operations";
 import type { PaymentProviderKey } from "@/lib/payment-providers";
+import { summarizeAuditChange } from "@/lib/payment-operations/audit-display";
 
 type PaymentOperationsCenterPanelProps = {
   labels: PaymentOperationsLabels;
@@ -67,7 +68,7 @@ function StatusIndicator({
   const Icon =
     indicator === "healthy"
       ? CheckCircle2
-      : indicator === "attention" || indicator === "needsReview"
+      : indicator === "attention"
         ? AlertTriangle
         : indicator === "critical"
           ? XCircle
@@ -291,10 +292,6 @@ function ProviderOpsCard({
   provider: PaymentOperationsProvider;
   labels: PaymentOperationsLabels;
 }) {
-  const caps =
-    provider.operational_capabilities.length > 0
-      ? provider.operational_capabilities
-      : provider.capabilities;
   const providerKey = provider.provider_key as PaymentProviderKey;
   const providerName = labels.providers[provider.provider_key] ?? provider.name;
 
@@ -305,30 +302,7 @@ function ProviderOpsCard({
       </ProviderCardAssets>
 
       <ProviderCardBody>
-        <h3 className="text-lg font-semibold tracking-tight text-neutral-900">{providerName}</h3>
-
-        <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
-            {labels.provider.capabilities}
-          </p>
-          <ul className="mt-2 space-y-1 text-sm text-neutral-700">
-            {caps.map((cap) => (
-              <li key={cap}>• {labels.capabilities[cap] ?? cap}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mt-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500">
-            {labels.provider.regions}
-          </p>
-          <p className="mt-2 text-sm text-neutral-700">
-            {(provider.supported_countries.length > 0
-              ? provider.supported_countries
-              : provider.regions
-            ).join(" · ")}
-          </p>
-        </div>
+        <h3 className="text-base font-semibold tracking-tight text-neutral-900">{providerName}</h3>
 
         <ProviderCardOperationalDetails>
           <ProviderCardDetail
@@ -353,10 +327,6 @@ function ProviderOpsCard({
             value={provider.webhook_status.replace(/_/g, " ")}
           />
           <ProviderCardDetail
-            label={labels.provider.settlementStatus}
-            value={labels.statuses[provider.settlement_status] ?? provider.settlement_status}
-          />
-          <ProviderCardDetail
             label={labels.provider.lastSync}
             value={
               provider.last_synchronization
@@ -364,20 +334,19 @@ function ProviderOpsCard({
                 : "—"
             }
           />
-          <ProviderCardDetail
-            label={labels.provider.currencies}
-            value={provider.supported_currencies.join(", ")}
-          />
-          <ProviderCardDetail
-            label={labels.provider.countries}
-            value={provider.supported_countries.join(", ")}
-          />
         </ProviderCardOperationalDetails>
+
+        {!provider.enabled && provider.provider_key === "stripe" ? (
+          <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            {labels.provider.historicalLiveNote ??
+              "Current configuration is Sandbox / disabled. Confirmed LIVE paid events in Sales remain valid history and are not denied by this status."}
+          </p>
+        ) : null}
 
         <ProviderCardActions>
           <Link
-            href="/platform/payment-providers"
-            className="rounded-lg bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+            href="/platform/billing/payment-providers"
+            className="rounded-lg bg-neutral-900 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
           >
             {labels.provider.configure}
           </Link>
@@ -575,11 +544,11 @@ export function PaymentOperationsCenterPanel({
                 <div className="mt-2 grid gap-2 text-xs text-gray-600 sm:grid-cols-2">
                   <p>
                     <span className="font-medium text-gray-500">{labels.audit.before}: </span>
-                    {JSON.stringify(entry.before_value)}
+                    {summarizeAuditChange(entry.before_value, labels.audit.empty)}
                   </p>
                   <p>
                     <span className="font-medium text-gray-500">{labels.audit.after}: </span>
-                    {JSON.stringify(entry.after_value)}
+                    {summarizeAuditChange(entry.after_value, labels.audit.empty)}
                   </p>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">

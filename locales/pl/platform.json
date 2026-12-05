@@ -2284,7 +2284,10 @@
       "outstandingInvoices": "Zaległe faktury",
       "receivedPayments": "Otrzymane płatności",
       "secondaryHeading": "Liczby klientów (wtórne)",
-      "unknownNote": "MRR, ARR, przychody i płacący klienci pozostają Niedostępne, dopóki Core nie potwierdzi jednego zakresu waluty. Płatności jednorazowe nigdy nie są MRR. Otwórz Sprzedaż dla zweryfikowanych płatnych zdarzeń."
+      "unknownNote": "MRR, ARR, przychody i płacący klienci pozostają Niedostępne, dopóki Core nie potwierdzi jednego zakresu waluty. Płatności jednorazowe nigdy nie są MRR. Otwórz Sprzedaż dla zweryfikowanych płatnych zdarzeń.",
+      "productBreakdown": "Potwierdzone wpływy wg produktu",
+      "grossCollectedHint": "KPI przychodu pokazuje potwierdzoną brutto zebraną kwotę ze Sprzedaży (gotówka). MRR i ARR pozostają Niedostępne, dopóki nie ma feedu subskrypcji cyklicznej. Płatności jednorazowe nigdy nie są MRR. Waluty nie są mieszane.",
+      "openSales": "Otwórz rejestr sprzedaży"
     }
   },
   "unifiedBillingAdmin": {
@@ -2342,7 +2345,9 @@
     },
     "honestyNote": "Lista pokazuje umowy klientów z Core. Opłacone zakupy produktów (np. Sales Partner) są w Sprzedaży i mogą istnieć jako uprawnienia produktowe bez osobnego wiersza umowy tutaj. Wewnętrzne licencje niebillable nie są komercyjnym MRR. Lifetime to nieograniczony czas umowy — nie nieograniczona pojemność.",
     "salesLink": "Otwórz Sprzedaż",
-    "noNextChargeLifetime": "Brak cyklicznej opłaty"
+    "noNextChargeLifetime": "Brak cyklicznej opłaty",
+    "productEntitlementsTitle": "Potwierdzone zakupy produktów",
+    "productEntitlementsSubtitle": "Opłacone zakupy produktów ze Sprzedaży. Pokazane dla widoczności — nie wymyślone jako wiersze umów powyżej."
   },
   "paymentProviders": {
     "title": "Dostawcy płatności",
@@ -2588,7 +2593,8 @@
       "settlementStatus": "Status rozliczenia",
       "currencies": "Obsługiwane waluty",
       "countries": "Obsługiwane kraje",
-      "configure": "Konfiguruj dostawcę"
+      "configure": "Konfiguruj dostawcę",
+      "historicalLiveNote": "Bieżąca konfiguracja to Sandbox lub wyłączona. Potwierdzone płatności LIVE w Sprzedaży pozostają ważną historią i nie są negowane przez ten status."
     },
     "settlements": {
       "today": "Dzisiejsze rozliczenia",

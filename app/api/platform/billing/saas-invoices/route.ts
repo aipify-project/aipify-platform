@@ -93,13 +93,11 @@ export async function GET() {
             customerNumber: customer?.customerNumber ?? null,
             providerEventId: row.providerEventId,
             provider: row.provider,
-            documentUrl:
-              row.documentKind != null
-                ? `/api/platform/billing/saas-invoices/${encodeURIComponent(row.id)}/document?kind=${
-                    row.documentKind
-                  }`
-                : null,
-            documentKind: row.documentKind,
+            // On-demand document retrieve via existing gated route (not Stripe list enrichment).
+            documentUrl: `/api/platform/billing/saas-invoices/${encodeURIComponent(row.id)}/document?kind=${
+              row.documentKind ?? "receipt"
+            }`,
+            documentKind: row.documentKind ?? "receipt",
             documentSource: row.documentSource,
             documentUnavailableReason: row.documentUnavailableReason,
           };

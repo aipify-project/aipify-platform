@@ -86,6 +86,7 @@ export function buildPaymentOperationsLabels(t: Translator): PaymentOperationsLa
       currencies: t(`${p}.provider.currencies`),
       countries: t(`${p}.provider.countries`),
       configure: t(`${p}.provider.configure`),
+      historicalLiveNote: t(`${p}.provider.historicalLiveNote`),
     },
     settlements: {
       today: t(`${p}.settlements.today`),
