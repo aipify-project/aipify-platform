@@ -1,21 +1,16 @@
 {
   "ref": "qbcqoixhrvhnuwphefvw",
-  "mode": "read_only",
+  "mode": "read_only_post_merge",
   "sql_apply": "NO",
+  "durable_present": false,
   "inventory": {
-    "vault": "app_portal_integration_credential_vault",
     "enqueue": null,
     "process": null,
     "compliance": null,
-    "removed_at": true,
-    "connections": "app_portal_integration_connections",
-    "fingerprint": true
+    "connections": "app_portal_integration_connections"
   },
-  "protected_gates": {
+  "gates": {
     "production_durable_apply": "CLOSED",
-    "vault_delete": "CLOSED",
-    "stripe": "CLOSED",
-    "merchant_install": "CLOSED",
-    "app_store_submit": "CLOSED"
+    "vault_delete": "CLOSED"
   }
 }
