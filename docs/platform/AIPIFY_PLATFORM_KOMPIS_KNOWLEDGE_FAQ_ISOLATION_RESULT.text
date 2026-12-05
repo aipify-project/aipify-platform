@@ -2,90 +2,51 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-ASSIGNMENT_STOPPED=true (2026-12-05 — no further execution until authorized actor access or owner QA evidence)
-STATUS: Production identity + Core RO isolation ACCEPTED. Authenticated actor E2E recorded as
-OUTSTANDING SECURITY ACCEPTANCE GATE (not PASS). Bulk publication FAIL-CLOSED. Bulk YES PACK
-prepared but inactive. Agent stopped: no cookie/keychain/session/DNS discovery, no SQL replay,
-no re-run of passed tests. Global Analytics NOT_STARTED.
-OWNER: will review CSV UI and provide canonical CSV template.
-ENGINEERING (not manual owner QA): API, cache, index, and cross-tenant security verification.
+STATUS: Production identity + Core RO isolation ACCEPTED. CSV dialog visually accepted.
+Knowledge Center FAQ/Articles administration UI upgraded. Category Core persistence YES pending.
+AUTHENTICATED_ACTOR_E2E outstanding security acceptance gate. Bulk FAIL-CLOSED.
+Global Analytics NOT_STARTED.
 
 ========================================================================
-STAGING (accepted — no replay)
+KNOWLEDGE CENTER ADMIN (code shipped this turn)
 ========================================================================
-INTERNAL_LICENSE_VERIFIED=true
-INSTALLATION_ISOLATION_VERIFIED=true
-KNOWLEDGE_DISTRIBUTION_VERIFIED=true
-STAGING_REPLAY=NO
+- Language filters: flags + uppercase native names + per-language counts (active locale registry)
+- Dynamic category/subcategory tree with create / rename / archive (session tree)
+- Product / panel / audience / publication-status filters
+- CSV category validation + locale-aware external_id dedupe; free-text subcategory until children registered
+- Group translations by stable knowledge identity (pkcsv-{kind}-{externalId}-{locale})
+- Translation complete / partial / missing / outdated indicators
+- Equivalent Articles administration (shared PlatformKnowledgeAdminPanel)
+- Ownership + distribution visibility (aipify_internal; bulk blocked banner)
+- Locales/products/panels from Core registries (not a parallel hardcoded language DB)
+- Three-column layout preserved; purple icon wells; green selected outlines
+- i18n: en/no/sv/da/pl/uk (+ es) faqAdmin keys
+
+Category durable Core persistence: NOT applied (awaiting YES below).
+AUTHENTICATED_ACTOR_E2E = false (outstanding gate)
+BULK_PUBLICATION_ENABLED = false
+UNONIGHT_MUTATION = NO · STRIPE = NO · EMAIL = NO · STAGING_REPLAY = NO
 
 ========================================================================
-PRODUCTION CORE (accepted)
+PRODUCTION CORE (accepted earlier)
 ========================================================================
 PRODUCTION_INTERNAL_LICENSE_VERIFIED = true
 PRODUCTION_INSTALLATION_ISOLATION_VERIFIED = true
-PRODUCTION_KNOWLEDGE_DISTRIBUTION_VERIFIED = true
-  (Core RO only — not authenticated HTTP/UI E2E)
-
-Identity: AIP-000002 exclusive · install b1f1ce00-1157-… environment=internal · platform company
-Subscription b1f1ce00-5b65-… aipify_internal_non_billable active/0
-Never used: AIP-000003 · UnoNight as fallback
-
-Core RO isolation re-check (2026-12-05, no mutation):
-  FAQ tenant_public_companion_faq_items:
-    total=6451 · on_internal=0 · on_AIP-000002=0 · on_UnoNight=6451 · on_AIP-000003=0
-    UNONIGHT_FAQ_PRESERVED_6451=true
-  KE articles: total=0 published=0 published_customer_products=0
-  Embeddings tables (knowledge_embeddings / embedding_chunks / tenant_faq_embeddings): absent
-  Site index documents: total=213 · on_internal=0 · on_AIP-000002=0 · on_UnoNight=212
-  Site index chunks: total=3329 · on_AIP-000002=0 · on_UnoNight=3327
-  organization_companion_offline_cache: total=0
-  customer_learning_memory: AIP-000002=0 · UnoNight=3 · AIP-000003=0
-  knowledge_faq_items sample org=UnoNight (customer KC) — not bound to internal install
-  UnoNight active install 180c9d31-… untouched (negative control only)
-
-Code gates:
-  INTERNAL_LICENSE=PASS · INSTALLATION=PASS · DIST=PASS · AUTHENTICATED_ACTOR_E2E=MISSING
-  isBulkKnowledgePublicationEnabled()=false
+PRODUCTION_KNOWLEDGE_DISTRIBUTION_VERIFIED = true (Core RO)
+UnoNight FAQ preserved 6451
 
 ========================================================================
-AUTHENTICATED_ACTOR_E2E
+REMAINING YES PACKS
 ========================================================================
-AUTHENTICATED_ACTOR_E2E = false
-OUTSTANDING_SECURITY_ACCEPTANCE_GATE = AUTHENTICATED_ACTOR_E2E
-Evidence status: BLOCKED_NO_AUTHORIZED_SESSION (agent stopped; no further discovery)
-  - Prior probe: /platform/knowledge → login redirect; no session env in agent
-  - Core/contract PASS ≠ authenticated HTTP/UI E2E PASS
-  - Gate remains MISSING in INTERNAL_IDENTITY_GATES; bulk cannot enable
+1) Category + knowledge identity Core persistence
+   Token: YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX
+   Pack: docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_YES_PACK_V1.text
+   Apply: docs/platform/sql-candidates/20261205193000_platform_knowledge_category_identity_core_v1.sql
+   SHA256: d44cc70e53f99f2f2c9c40c7be7795d6650417e8e3d2dfaec596788bc8b66739
 
-Reference paths (inactive until access/evidence):
-  docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_AUTHENTICATED_ACTOR_E2E_OWNER_PATHS.text
-  Owner CSV UI review + canonical template: owner-owned
-  API / cache / index / cross-tenant security verification: engineering-owned
+2) Bulk publication (inactive until AUTHENTICATED_ACTOR_E2E PASS)
+   Token: YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+   Pack: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
 
-========================================================================
-BULK / COMPLETE / EXCLUSIONS
-========================================================================
-BULK_PUBLICATION_ENABLED = false
-Bulk YES PACK (prepared, inactive):
-  docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_YES_PACK_V1.text
-  Token (do not send until AUTHENTICATED_ACTOR_E2E security gate PASS):
-    YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
-
-COMPLETE = false
-ASSIGNMENT_STOPPED = true
-
-STRIPE=NO
-EMAIL=NO
-UNONIGHT_MUTATION=NO
-STAGING_REPLAY=NO
-GLOBAL_ANALYTICS=NOT_STARTED
-PRODUCTION_FIXTURES_CREATED=NO
-SESSION_COOKIE_KEYCHAIN_DNS_DISCOVERY=STOPPED
-
-========================================================================
-RESUME CONDITIONS (do not execute before these)
-========================================================================
-- Authorized actor access available to agent, OR
-- Owner QA evidence for the security acceptance gate, AND/OR
-- Exact bulk YES token after gate PASS
-Until then: STOP. No SQL, no test replay, no bulk enable, no Global Analytics.
+ENGINEERING remaining (not manual owner CSV QA): authenticated API/cache/index/cross-tenant
+security verification when authorized actor access exists.

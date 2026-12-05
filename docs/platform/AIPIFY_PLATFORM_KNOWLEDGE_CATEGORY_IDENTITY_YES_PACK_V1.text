@@ -1,0 +1,42 @@
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Purpose: Durable Core category/subcategory tree + external_id knowledge identity for FAQ/Articles
+
+Exact YES token:
+YES_PRODUCTION_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_V1_QBCQOIX
+
+Also require:
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_EXECUTE=1
+AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+(Optional Staging-first: OBSERVED_PROJECT_REF=auedugihkduoaikfusqe with separate Staging token if owner requires)
+
+════════════════════════════════════════════════════════════════════════
+WHY
+════════════════════════════════════════════════════════════════════════
+Admin UI now manages a live category tree and locale-aware FAQ/article identity in APP code.
+Session bootstrap is provisional. Durable multi-instance persistence needs Core tables/RPCs.
+
+Does NOT enable bulk publication.
+Does NOT flip AUTHENTICATED_ACTOR_E2E.
+Does NOT mutate UnoNight FAQ (6451 must remain).
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS + SHA256
+════════════════════════════════════════════════════════════════════════
+1) Apply candidate
+   Path: docs/platform/sql-candidates/20261205193000_platform_knowledge_category_identity_core_v1.sql
+   SHA256: d44cc70e53f99f2f2c9c40c7be7795d6650417e8e3d2dfaec596788bc8b66739
+2) This YES PACK
+   Path: docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_YES_PACK_V1.text
+3) Admin RESULT
+   Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
+
+Also still inactive (separate):
+  YES_PRODUCTION_KOMPIS_KNOWLEDGE_BULK_PUBLICATION_V1_QBCQOIX
+  (requires AUTHENTICATED_ACTOR_E2E security gate PASS first)
+
+EXCLUDED: Stripe · email · UnoNight mutation · Global Analytics · bulk publish enablement · auth session discovery
+
+Owner: reply with exact category-identity token only when approving SQL apply.

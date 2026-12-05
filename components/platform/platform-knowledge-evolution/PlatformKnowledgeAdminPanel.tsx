@@ -1,0 +1,850 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { AIPIFY_ICONS } from "@/lib/design/icons";
+import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
+import { PlatformKompisAudiencePicker } from "@/components/platform/platform-kompis/PlatformKompisAudiencePicker";
+import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
+import { PLATFORM_KOMPIS_AUDIENCES } from "@/lib/platform-kompis/audiences";
+import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "@/lib/platform-kompis/persistence";
+import {
+  parseKnowledgeEvolutionCenter,
+  type KnowledgeEvolutionCenterLabels,
+} from "@/lib/platform-knowledge-evolution";
+import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
+import type { PlatformKnowledgeCsvKind } from "@/lib/platform-knowledge-evolution/csv-import";
+import { KnowledgeCsvImportDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog";
+import type { PlatformKnowledgeAdminLabels } from "@/lib/platform-knowledge-evolution/admin/admin-labels";
+import {
+  archiveCategoryNode,
+  categoryChildren,
+  categoryTreeRoots,
+  createBootstrapCategoryRegistry,
+  renameCategoryNode,
+  upsertCategoryNode,
+  type KnowledgeCategoryRegistry,
+} from "@/lib/platform-knowledge-evolution/admin/category-registry";
+import {
+  EMPTY_KNOWLEDGE_ADMIN_FILTERS,
+  enrichArticleForAdmin,
+  filterKnowledgeAdminArticles,
+  type KnowledgeAdminArticleView,
+  type KnowledgeAdminFilters,
+} from "@/lib/platform-knowledge-evolution/admin/filters";
+import { buildKnowledgeLocaleFilterOptions } from "@/lib/platform-knowledge-evolution/admin/locale-filters";
+import {
+  evaluateTranslationCompleteness,
+  translationBadgeForArticle,
+} from "@/lib/platform-knowledge-evolution/admin/translation-status";
+import {
+  labelKompisKnowledgeVideoPanelRef,
+  labelKompisKnowledgeVideoProductRef,
+  listKompisKnowledgeVideoPanelRefs,
+  listKompisKnowledgeVideoProductRefs,
+} from "@/lib/platform-kompis-knowledge-video";
+import { assertBulkPublicationAllowed } from "@/lib/platform-knowledge-evolution/csv-import/distribution";
+import type { WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
+
+const OVERVIEW_TIMEOUT_MS = 20_000;
+const PAGE_SIZE = 12;
+
+type PlatformKnowledgeAdminPanelProps = {
+  kind: PlatformKnowledgeCsvKind;
+  labels: PlatformKnowledgeAdminLabels;
+  evolutionLabels: KnowledgeEvolutionCenterLabels;
+  audienceLabels: Record<PlatformKompisAudience, string>;
+  audiencesGroupLabel: string;
+  audiencesPendingNote?: string;
+  csvImportLabels: KnowledgeCsvImportLabels;
+};
+
+type EditorState = {
+  articleId: string | null;
+  title: string;
+  body: string;
+  audiences: PlatformKompisAudience[];
+  workflowStatus: WorkflowStatus | "new";
+  externalId: string;
+  categoryKey: string;
+  subcategoryKey: string;
+};
+
+function emptyEditor(categoryKey: string): EditorState {
+  return {
+    articleId: null,
+    title: "",
+    body: "",
+    audiences: [],
+    workflowStatus: "new",
+    externalId: "",
+    categoryKey,
+    subcategoryKey: "",
+  };
+}
+
+export function PlatformKnowledgeAdminPanel({
+  kind,
+  labels,
+  evolutionLabels,
+  audienceLabels,
+  audiencesGroupLabel,
+  audiencesPendingNote,
+  csvImportLabels,
+}: PlatformKnowledgeAdminPanelProps) {
+  const [articles, setArticles] = useState<KnowledgeAdminArticleView[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [filters, setFilters] = useState<KnowledgeAdminFilters>(EMPTY_KNOWLEDGE_ADMIN_FILTERS);
+  const [page, setPage] = useState(0);
+  const [categoryRegistry, setCategoryRegistry] = useState<KnowledgeCategoryRegistry>(() =>
+    createBootstrapCategoryRegistry(),
+  );
+  const [categoryDraftKey, setCategoryDraftKey] = useState("");
+  const [categoryDraftLabel, setCategoryDraftLabel] = useState("");
+  const [editor, setEditor] = useState<EditorState>(() => emptyEditor("general"));
+  const [csvOpen, setCsvOpen] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const HelpIcon = AIPIFY_ICONS["comm.support"].component;
+  const FolderIcon = AIPIFY_ICONS["nav.knowledge"].component;
+  const bulkBlocked = !assertBulkPublicationAllowed().ok;
+
+  const load = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), OVERVIEW_TIMEOUT_MS);
+    setLoading(true);
+    setErrorMessage(null);
+    try {
+      const res = await fetch("/api/platform-knowledge-evolution/overview", {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        setArticles([]);
+        setErrorMessage(labels.errorTitle);
+        return;
+      }
+      const parsed = parseKnowledgeEvolutionCenter(await res.json());
+      if (!parsed) {
+        setArticles([]);
+        setErrorMessage(labels.errorTitle);
+        return;
+      }
+      const next = parsed.articles
+        .filter((article) =>
+          kind === "faq"
+            ? article.source === "faq_update" ||
+              article.source === "internal_documentation" ||
+              article.slug.startsWith("pkcsv-faq-")
+            : !article.slug.startsWith("pkcsv-faq-"),
+        )
+        .map(enrichArticleForAdmin);
+      setArticles(next);
+    } catch (error) {
+      if (controller.signal.aborted) setErrorMessage(labels.timedOut);
+      else setErrorMessage(labels.errorTitle);
+      if (!(error instanceof DOMException && error.name === "AbortError")) setArticles([]);
+    } finally {
+      window.clearTimeout(timeoutId);
+      if (abortRef.current === controller) setLoading(false);
+    }
+  }, [kind, labels.errorTitle, labels.timedOut]);
+
+  useEffect(() => {
+    void load();
+    return () => abortRef.current?.abort();
+  }, [load]);
+
+  const localeOptions = useMemo(() => buildKnowledgeLocaleFilterOptions(articles), [articles]);
+  const completeness = useMemo(() => evaluateTranslationCompleteness(articles), [articles]);
+  const filtered = useMemo(
+    () => filterKnowledgeAdminArticles(articles, filters),
+    [articles, filters],
+  );
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pageItems = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const roots = categoryTreeRoots(categoryRegistry);
+  const subcats = editor.categoryKey
+    ? categoryChildren(categoryRegistry, editor.categoryKey)
+    : [];
+  const products = listKompisKnowledgeVideoProductRefs();
+  const panels = listKompisKnowledgeVideoPanelRefs();
+
+  useEffect(() => {
+    if (page > pageCount - 1) setPage(0);
+  }, [page, pageCount]);
+
+  const selectArticle = useCallback((article: KnowledgeAdminArticleView) => {
+    setEditor({
+      articleId: article.id,
+      title: article.title,
+      body: article.summary,
+      audiences: article.audiences ?? [],
+      workflowStatus: article.workflow_status,
+      externalId: article.externalId ?? "",
+      categoryKey: article.categoryKey ?? "general",
+      subcategoryKey: article.subcategoryKey ?? "",
+    });
+  }, []);
+
+  const runAction = useCallback(async (payload: Record<string, unknown>) => {
+    setBusy(true);
+    try {
+      const res = await fetch("/api/platform-knowledge-evolution/actions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        const parsed = parseKnowledgeEvolutionCenter(await res.json());
+        if (parsed) setArticles(parsed.articles.map(enrichArticleForAdmin));
+      }
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
+  const saveDraft = useCallback(async () => {
+    if (!editor.title.trim() || editor.articleId) return;
+    const payload: Record<string, unknown> = {
+      action: "create_article",
+      title: editor.title.trim(),
+      summary: editor.body.trim(),
+      source: kind === "faq" ? "faq_update" : "internal_documentation",
+    };
+    if (PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED) {
+      payload.audiences = editor.audiences;
+      payload.visibility_purposes =
+        editor.audiences.length > 0 ? ["faq_display", "kompis_retrieval"] : [];
+    }
+    await runAction(payload);
+    setEditor(emptyEditor(editor.categoryKey || "general"));
+  }, [editor, kind, runAction]);
+
+  const heading = kind === "faq" ? labels.title : labels.articlesTitle;
+  const subtitle = kind === "faq" ? labels.subtitle : labels.articlesSubtitle;
+  const listTitle = kind === "faq" ? labels.questionListTitle : evolutionLabels.sections.articles;
+  const titleField = kind === "faq" ? labels.fieldQuestion : labels.fieldTitle;
+  const bodyField = kind === "faq" ? labels.fieldAnswer : labels.fieldBody;
+
+  if (loading && articles.length === 0) {
+    return (
+      <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 p-6">
+        <AipifyLoader centered />
+        <span className="sr-only">{labels.loading}</span>
+      </div>
+    );
+  }
+
+  if (errorMessage && articles.length === 0) {
+    return (
+      <div className="space-y-4 p-6">
+        <h2 className="text-xl font-semibold text-slate-900">{labels.errorTitle}</h2>
+        <p className="text-sm text-slate-600">{errorMessage}</p>
+        <button
+          type="button"
+          className="rounded-xl bg-violet-700 px-4 py-2 text-sm font-medium text-white"
+          onClick={() => void load()}
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className={`${PlatformLayoutClasses.sectionGap} w-full`}>
+      <div>
+        <h2 className="text-xl font-semibold text-slate-900">{heading}</h2>
+        <p className={`mt-2 ${PlatformLayoutClasses.pageSubtitle}`}>{subtitle}</p>
+        <p className="mt-3 text-xs text-slate-500">{labels.noDefaultAll}</p>
+      </div>
+
+      <div className="flex flex-wrap gap-2" aria-label={labels.languagesTitle}>
+        <button
+          type="button"
+          className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
+            filters.locale === "all"
+              ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+              : PlatformLayoutClasses.tabIdle
+          }`}
+          aria-pressed={filters.locale === "all"}
+          onClick={() => {
+            setFilters((prev) => ({ ...prev, locale: "all" }));
+            setPage(0);
+          }}
+        >
+          {labels.languageAll}
+          <span className="rounded-md bg-white/80 px-1.5 text-xs tabular-nums text-slate-700">
+            {articles.length}
+          </span>
+        </button>
+        {localeOptions.map((option) => {
+          const active = filters.locale === option.locale;
+          return (
+            <button
+              key={option.locale}
+              type="button"
+              className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
+                active
+                  ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                  : PlatformLayoutClasses.tabIdle
+              }`}
+              aria-pressed={active}
+              onClick={() => {
+                setFilters((prev) => ({ ...prev, locale: option.locale }));
+                setPage(0);
+              }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={option.flagSrc} alt="" className="size-4 rounded-sm" />
+              <span>{option.nativeNameUpper}</span>
+              <span className="rounded-md bg-white/80 px-1.5 text-xs tabular-nums text-slate-700">
+                {option.count}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap gap-2" aria-label={labels.filtersTitle}>
+        <select
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          value={filters.productKey}
+          aria-label={labels.filterProduct}
+          onChange={(event) => {
+            setFilters((prev) => ({
+              ...prev,
+              productKey: event.target.value as KnowledgeAdminFilters["productKey"],
+            }));
+            setPage(0);
+          }}
+        >
+          <option value="all">
+            {labels.filterProduct}: {labels.filterAll}
+          </option>
+          {products.map((key) => (
+            <option key={key} value={key}>
+              {labelKompisKnowledgeVideoProductRef(key, "en")}
+            </option>
+          ))}
+        </select>
+        <select
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          value={filters.panelKey}
+          aria-label={labels.filterPanel}
+          onChange={(event) => {
+            setFilters((prev) => ({
+              ...prev,
+              panelKey: event.target.value as KnowledgeAdminFilters["panelKey"],
+            }));
+            setPage(0);
+          }}
+        >
+          <option value="all">
+            {labels.filterPanel}: {labels.filterAll}
+          </option>
+          {panels.map((key) => (
+            <option key={key} value={key}>
+              {labelKompisKnowledgeVideoPanelRef(key)}
+            </option>
+          ))}
+        </select>
+        <select
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          value={filters.audience}
+          aria-label={labels.filterAudience}
+          onChange={(event) => {
+            setFilters((prev) => ({
+              ...prev,
+              audience: event.target.value as KnowledgeAdminFilters["audience"],
+            }));
+            setPage(0);
+          }}
+        >
+          <option value="all">
+            {labels.filterAudience}: {labels.filterAll}
+          </option>
+          {PLATFORM_KOMPIS_AUDIENCES.map((key) => (
+            <option key={key} value={key}>
+              {audienceLabels[key]}
+            </option>
+          ))}
+        </select>
+        <select
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+          value={filters.workflowStatus}
+          aria-label={labels.filterStatus}
+          onChange={(event) => {
+            setFilters((prev) => ({
+              ...prev,
+              workflowStatus: event.target.value as KnowledgeAdminFilters["workflowStatus"],
+            }));
+            setPage(0);
+          }}
+        >
+          <option value="all">
+            {labels.filterStatus}: {labels.filterAll}
+          </option>
+          {(Object.keys(evolutionLabels.workflowStatuses) as WorkflowStatus[]).map((key) => (
+            <option key={key} value={key}>
+              {evolutionLabels.workflowStatuses[key]}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-[240px_minmax(0,1fr)_minmax(0,1.1fr)]">
+        <aside className={`${PlatformLayoutClasses.card} space-y-3`}>
+          <h3 className="text-sm font-semibold text-slate-900">{labels.categoriesTitle}</h3>
+          <button
+            type="button"
+            className={`flex w-full min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium ring-1 ${
+              filters.categoryKey === "all"
+                ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                : PlatformLayoutClasses.tabIdle
+            }`}
+            aria-pressed={filters.categoryKey === "all"}
+            onClick={() => {
+              setFilters((prev) => ({ ...prev, categoryKey: "all", subcategoryKey: "all" }));
+              setPage(0);
+            }}
+          >
+            <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+              <FolderIcon className="size-3.5" aria-hidden />
+            </span>
+            {labels.categoryAll}
+          </button>
+          {roots.map((node) => {
+            const active = filters.categoryKey === node.key;
+            const children = categoryChildren(categoryRegistry, node.key);
+            return (
+              <div key={node.key} className="space-y-1">
+                <button
+                  type="button"
+                  className={`flex w-full min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-left text-sm font-medium ring-1 ${
+                    active
+                      ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                      : PlatformLayoutClasses.tabIdle
+                  }`}
+                  aria-pressed={active}
+                  onClick={() => {
+                    setFilters((prev) => ({
+                      ...prev,
+                      categoryKey: node.key,
+                      subcategoryKey: "all",
+                    }));
+                    setEditor((prev) => ({ ...prev, categoryKey: node.key, subcategoryKey: "" }));
+                    setPage(0);
+                  }}
+                >
+                  <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
+                    <HelpIcon className="size-3.5" aria-hidden />
+                  </span>
+                  {node.label}
+                </button>
+                {active && children.length > 0 ? (
+                  <div className="ml-4 space-y-1 border-l border-slate-100 pl-2">
+                    <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                      {labels.subcategoryTitle}
+                    </p>
+                    {children.map((child) => {
+                      const childActive = filters.subcategoryKey === child.key;
+                      return (
+                        <button
+                          key={child.key}
+                          type="button"
+                          className={`flex w-full min-h-9 items-center rounded-lg px-2 py-1.5 text-left text-xs font-medium ring-1 ${
+                            childActive
+                              ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
+                              : "bg-white text-slate-700 ring-slate-100"
+                          }`}
+                          onClick={() => {
+                            setFilters((prev) => ({ ...prev, subcategoryKey: child.key }));
+                            setEditor((prev) => ({ ...prev, subcategoryKey: child.key }));
+                            setPage(0);
+                          }}
+                        >
+                          {child.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            );
+          })}
+
+          <div className="space-y-2 border-t border-slate-100 pt-3">
+            <input
+              className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
+              placeholder={labels.categoryKeyPlaceholder}
+              value={categoryDraftKey}
+              onChange={(event) => setCategoryDraftKey(event.target.value)}
+            />
+            <input
+              className="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs"
+              placeholder={labels.categoryLabelPlaceholder}
+              value={categoryDraftLabel}
+              onChange={(event) => setCategoryDraftLabel(event.target.value)}
+            />
+            <div className="flex flex-wrap gap-1">
+              <button
+                type="button"
+                className="rounded-lg bg-violet-700 px-2 py-1 text-[11px] font-medium text-white"
+                onClick={() => {
+                  if (!categoryDraftKey.trim()) return;
+                  setCategoryRegistry((prev) =>
+                    upsertCategoryNode(prev, {
+                      key: categoryDraftKey,
+                      label: categoryDraftLabel || categoryDraftKey,
+                      parentKey:
+                        filters.categoryKey !== "all" ? filters.categoryKey : null,
+                    }),
+                  );
+                  setCategoryDraftKey("");
+                  setCategoryDraftLabel("");
+                }}
+              >
+                {labels.categoryCreate}
+              </button>
+              {filters.categoryKey !== "all" ? (
+                <>
+                  <button
+                    type="button"
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium"
+                    onClick={() => {
+                      if (!categoryDraftLabel.trim()) return;
+                      setCategoryRegistry((prev) =>
+                        renameCategoryNode(prev, filters.categoryKey, categoryDraftLabel),
+                      );
+                      setCategoryDraftLabel("");
+                    }}
+                  >
+                    {labels.categoryRename}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium"
+                    onClick={() => {
+                      setCategoryRegistry((prev) =>
+                        archiveCategoryNode(prev, filters.categoryKey),
+                      );
+                      setFilters((prev) => ({
+                        ...prev,
+                        categoryKey: "all",
+                        subcategoryKey: "all",
+                      }));
+                    }}
+                  >
+                    {labels.categoryArchive}
+                  </button>
+                </>
+              ) : null}
+            </div>
+            <p className="text-[11px] text-slate-500">{labels.categoryPersistenceNote}</p>
+          </div>
+        </aside>
+
+        <section className={`${PlatformLayoutClasses.card} space-y-3`}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-slate-900">{listTitle}</h3>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={`/api/platform-knowledge-evolution/csv-import/template?kind=${kind}`}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700"
+              >
+                {csvImportLabels.downloadTemplate}
+              </a>
+              <button
+                type="button"
+                className="rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900"
+                onClick={() => setCsvOpen(true)}
+              >
+                {csvImportLabels.importCsv}
+              </button>
+              <button
+                type="button"
+                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
+                onClick={() =>
+                  setEditor(emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : "general"))
+                }
+              >
+                {labels.createNew}
+              </button>
+            </div>
+          </div>
+          <input
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            value={filters.query}
+            onChange={(event) => {
+              setFilters((prev) => ({ ...prev, query: event.target.value }));
+              setPage(0);
+            }}
+            placeholder={labels.searchPlaceholder}
+            aria-label={labels.searchPlaceholder}
+          />
+          {pageItems.length === 0 ? (
+            <p className="text-sm text-slate-500">{labels.emptyList}</p>
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {pageItems.map((article) => {
+                const active = editor.articleId === article.id;
+                const badge = translationBadgeForArticle(article, completeness);
+                const badgeLabel =
+                  badge === "complete"
+                    ? labels.translationComplete
+                    : badge === "outdated"
+                      ? labels.translationOutdated
+                      : badge === "missing"
+                        ? labels.translationMissing
+                        : labels.translationPartial;
+                return (
+                  <li key={article.id}>
+                    <button
+                      type="button"
+                      className={`w-full px-2 py-3 text-left ${
+                        active ? "bg-emerald-50/80 outline outline-1 outline-emerald-500" : "hover:bg-slate-50"
+                      }`}
+                      onClick={() => selectArticle(article)}
+                    >
+                      <p className="text-sm font-medium text-slate-900">{article.title}</p>
+                      <p className="mt-1 line-clamp-2 text-xs text-slate-500">
+                        {article.summary || "—"}
+                      </p>
+                      <p className="mt-1 text-[11px] text-slate-500">
+                        {labels.identityLabel}: {article.externalId || article.id.slice(0, 8)} ·{" "}
+                        {evolutionLabels.workflowStatuses[article.workflow_status]} · {badgeLabel}
+                      </p>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {pageCount > 1 ? (
+            <div className="flex items-center justify-between gap-2 pt-2">
+              <button
+                type="button"
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs disabled:opacity-50"
+                disabled={page === 0}
+                onClick={() => setPage((value) => Math.max(0, value - 1))}
+              >
+                ←
+              </button>
+              <span className="text-xs tabular-nums text-slate-500">
+                {page + 1} / {pageCount}
+              </span>
+              <button
+                type="button"
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs disabled:opacity-50"
+                disabled={page >= pageCount - 1}
+                onClick={() => setPage((value) => Math.min(pageCount - 1, value + 1))}
+              >
+                →
+              </button>
+            </div>
+          ) : null}
+        </section>
+
+        <section className={`${PlatformLayoutClasses.card} space-y-4`}>
+          <h3 className="text-sm font-semibold text-slate-900">{labels.editorTitle}</h3>
+          <div className="rounded-xl border border-violet-100 bg-violet-50/60 px-3 py-3">
+            <p className="text-xs font-medium text-violet-900">{labels.ownershipTitle}</p>
+            <p className="mt-1 text-sm text-violet-950">{labels.ownershipInternal}</p>
+            <p className="mt-2 text-xs font-medium text-violet-900">{labels.distributionTitle}</p>
+            <p className="mt-1 text-sm text-violet-950">
+              {labels.distributionNone}
+              {bulkBlocked ? ` · ${labels.distributionBlocked}` : ""}
+            </p>
+          </div>
+          {editor.externalId ? (
+            <p className="text-xs text-slate-500">
+              {labels.identityLabel}: <span className="font-medium text-slate-800">{editor.externalId}</span>
+            </p>
+          ) : null}
+          <label className="block space-y-1 text-sm">
+            <span className="text-xs font-medium text-slate-600">{titleField}</span>
+            <input
+              className="w-full rounded-xl border border-slate-200 px-3 py-2"
+              value={editor.title}
+              onChange={(event) => setEditor((prev) => ({ ...prev, title: event.target.value }))}
+            />
+          </label>
+          <label className="block space-y-1 text-sm">
+            <span className="text-xs font-medium text-slate-600">{bodyField}</span>
+            <textarea
+              className="w-full rounded-xl border border-slate-200 px-3 py-2"
+              rows={6}
+              value={editor.body}
+              onChange={(event) => setEditor((prev) => ({ ...prev, body: event.target.value }))}
+            />
+          </label>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="block space-y-1 text-sm">
+              <span className="text-xs font-medium text-slate-600">{labels.categoriesTitle}</span>
+              <select
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                value={editor.categoryKey}
+                onChange={(event) =>
+                  setEditor((prev) => ({
+                    ...prev,
+                    categoryKey: event.target.value,
+                    subcategoryKey: "",
+                  }))
+                }
+              >
+                {roots.map((node) => (
+                  <option key={node.key} value={node.key}>
+                    {node.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="block space-y-1 text-sm">
+              <span className="text-xs font-medium text-slate-600">{labels.subcategoryTitle}</span>
+              <select
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                value={editor.subcategoryKey}
+                onChange={(event) =>
+                  setEditor((prev) => ({ ...prev, subcategoryKey: event.target.value }))
+                }
+              >
+                <option value="">{labels.filterAll}</option>
+                {subcats.map((node) => (
+                  <option key={node.key} value={node.key}>
+                    {node.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <PlatformKompisAudiencePicker
+            labels={audienceLabels}
+            selected={editor.audiences}
+            onChange={(audiences) => setEditor((prev) => ({ ...prev, audiences }))}
+            groupLabel={audiencesGroupLabel}
+            disabled={!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED || Boolean(editor.articleId)}
+          />
+          {!PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED && audiencesPendingNote ? (
+            <p className="text-xs text-slate-500">{audiencesPendingNote}</p>
+          ) : null}
+
+          <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-3">
+            <p className="text-xs font-medium text-slate-600">{labels.recipientsPreview}</p>
+            {editor.audiences.length === 0 ? (
+              <p className="mt-1 text-sm text-slate-500">{labels.recipientsEmpty}</p>
+            ) : (
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {editor.audiences.map((audience) => (
+                  <li
+                    key={audience}
+                    className="rounded-lg bg-white px-2 py-1 text-xs text-slate-700 ring-1 ring-slate-200"
+                  >
+                    {audienceLabels[audience]}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <p className="mt-2 text-[11px] text-slate-500">
+              {labels.visibilityFaq} · {labels.visibilityKompis}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-dashed border-slate-200 px-3 py-3">
+            <p className="text-xs font-medium text-slate-600">{labels.previewTitle}</p>
+            <p className="mt-2 text-sm font-medium text-slate-900">{editor.title || "—"}</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-slate-600">{editor.body || "—"}</p>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {!editor.articleId ? (
+              <button
+                type="button"
+                disabled={busy || !editor.title.trim()}
+                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                onClick={() => void saveDraft()}
+              >
+                {labels.saveDraft}
+              </button>
+            ) : null}
+            {editor.articleId && editor.workflowStatus === "draft" ? (
+              <button
+                type="button"
+                disabled={busy}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
+                onClick={() =>
+                  void runAction({
+                    action: "update_workflow_status",
+                    article_id: editor.articleId,
+                    workflow_status: "review_required",
+                  })
+                }
+              >
+                {labels.submitReview}
+              </button>
+            ) : null}
+            {editor.articleId && editor.workflowStatus === "review_required" ? (
+              <button
+                type="button"
+                disabled={busy}
+                className="rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-medium text-white"
+                onClick={() =>
+                  void runAction({
+                    action: "approve_article",
+                    article_id: editor.articleId,
+                    approval_role: "knowledge_admin",
+                  })
+                }
+              >
+                {labels.approve}
+              </button>
+            ) : null}
+            {editor.articleId && editor.workflowStatus === "approved" ? (
+              <button
+                type="button"
+                disabled={busy}
+                className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white"
+                onClick={() =>
+                  void runAction({
+                    action: "publish_article",
+                    article_id: editor.articleId,
+                  })
+                }
+              >
+                {labels.publish}
+              </button>
+            ) : null}
+            {editor.articleId && editor.workflowStatus !== "archived" ? (
+              <button
+                type="button"
+                disabled={busy}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
+                onClick={() =>
+                  void runAction({
+                    action: "archive_article",
+                    article_id: editor.articleId,
+                  })
+                }
+              >
+                {labels.archive}
+              </button>
+            ) : null}
+          </div>
+        </section>
+      </div>
+
+      <KnowledgeCsvImportDialog
+        kind={kind}
+        labels={csvImportLabels}
+        open={csvOpen}
+        onClose={() => setCsvOpen(false)}
+        onImported={() => void load()}
+      />
+    </div>
+  );
+}

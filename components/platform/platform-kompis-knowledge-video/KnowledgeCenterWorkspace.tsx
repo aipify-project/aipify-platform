@@ -7,9 +7,10 @@ import { KnowledgeEvolutionCenterPanel } from "@/components/platform/platform-kn
 import { PlatformKnowledgeFaqAdminPanel } from "@/components/platform/platform-kompis/PlatformKnowledgeFaqAdminPanel";
 import type { KnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
-import type { PlatformKnowledgeFaqAdminLabels } from "@/lib/platform-kompis/faq-admin-labels";
 import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
+import type { PlatformKnowledgeAdminLabels } from "@/lib/platform-knowledge-evolution/admin/admin-labels";
 import type { KompisKnowledgeVideoAdminLabels } from "@/lib/platform-kompis-knowledge-video";
+import { PlatformKnowledgeAdminPanel } from "@/components/platform/platform-knowledge-evolution/PlatformKnowledgeAdminPanel";
 import { AudienceClassificationQueuePanel } from "./AudienceClassificationQueuePanel";
 import { KompisKnowledgeVideoAdminPanel } from "./KompisKnowledgeVideoAdminPanel";
 
@@ -25,7 +26,7 @@ export type KnowledgeCenterTabId =
 type KnowledgeCenterWorkspaceProps = {
   evolutionLabels: KnowledgeEvolutionCenterLabels;
   videoLabels: KompisKnowledgeVideoAdminLabels;
-  faqLabels: PlatformKnowledgeFaqAdminLabels;
+  faqLabels: PlatformKnowledgeAdminLabels;
   csvImportLabels: KnowledgeCsvImportLabels;
   audienceLabels: Record<PlatformKompisAudience, string>;
   audiencesGroupLabel: string;
@@ -120,14 +121,14 @@ export function KnowledgeCenterWorkspace({
         />
       ) : null}
       {tab === "articles" ? (
-        <KnowledgeEvolutionCenterPanel
-          labels={evolutionLabels}
-          backHref={backHref}
+        <PlatformKnowledgeAdminPanel
+          kind="article"
+          labels={faqLabels}
+          evolutionLabels={evolutionLabels}
           audienceLabels={audienceLabels}
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
           csvImportLabels={csvImportLabels}
-          focus="articles"
         />
       ) : null}
       {tab === "videos" ? (
