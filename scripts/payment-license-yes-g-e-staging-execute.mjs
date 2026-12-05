@@ -369,9 +369,10 @@ select jsonb_build_object(
     verifyCore?.helper?.present === true;
   if (!verifyPass) throw new Error(`YES_E_VERIFY_FAILED ${JSON.stringify(verifyCore)}`);
   out.yesE.verifyPass = true;
+  // Missing on Staging: record NOT_RUN. Do not skip or weaken other verify gates; sealed SQL unchanged.
   out.yesE.assertLicenseCapacity = verifyCore?.assert_license_capacity_present
     ? "PRESENT"
-    : "N/A_MISSING_ON_STAGING";
+    : "NOT_RUN";
 
   // Authenticated RPC E2E on synthetic customer (GoTrue + PostgREST; no local supabase-js)
   const { anon, service, url } = await getKeys(token);

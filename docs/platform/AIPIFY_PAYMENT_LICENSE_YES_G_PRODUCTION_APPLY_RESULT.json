@@ -1,0 +1,91 @@
+{
+  "token": "YES_G_PRODUCTION_APPLY_V2_20261205",
+  "target": "qbcqoixhrvhnuwphefvw",
+  "staging": "auedugihkduoaikfusqe",
+  "artifactCommit": "0fe68e4fa6f2157bfe730ba8294e68de2018e8f1",
+  "yesA": "REJECTED",
+  "yesF": "HOLD",
+  "stripe": "NO",
+  "email": "NO",
+  "financeCenter": "NOT_STARTED",
+  "fixtures": "NO",
+  "hashVerify": {
+    "APPLY": {
+      "pass": true,
+      "sha": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
+      "expected": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
+      "rel": "supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql"
+    },
+    "ROLLBACK": {
+      "pass": true,
+      "sha": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
+      "expected": "948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e",
+      "rel": "docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql"
+    }
+  },
+  "projectIdentity": {
+    "id": "qbcqoixhrvhnuwphefvw",
+    "name": "Aipify Core",
+    "ref": "qbcqoixhrvhnuwphefvw",
+    "region": "eu-west-1"
+  },
+  "preflight": {
+    "plans": true,
+    "assign_args": "p_customer_id uuid, p_plan_id uuid, p_mode text, p_start_mode text, p_trial_days integer, p_internal_reason text, p_idempotency_key text",
+    "starter_plan": {
+      "is_active": true,
+      "max_users": 1,
+      "max_domains": 1,
+      "billing_cycle": "monthly",
+      "max_installations": 1
+    },
+    "subscriptions": true,
+    "helper_present": false,
+    "assign_arg_count": 7,
+    "subscription_count": 1,
+    "subscription_fingerprint": "ffac3271f1f331833a8771dc804a0d81",
+    "product_package_key_present": false,
+    "assert_license_capacity_present": true,
+    "assert_license_capacity_identity": "p_customer_id uuid, p_check_installation boolean, p_check_domain boolean, p_domain text"
+  },
+  "apply": {
+    "applied": true,
+    "rel": "supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql",
+    "sha": "4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4",
+    "artifactCommit": "0fe68e4fa6f2157bfe730ba8294e68de2018e8f1"
+  },
+  "postflight": {
+    "assign_args": "p_customer_id uuid, p_plan_id uuid, p_mode text, p_start_mode text, p_trial_days integer, p_internal_reason text, p_idempotency_key text, p_product_package_key text",
+    "helper_present": true,
+    "helper_starter": {
+      "max_users": 1,
+      "max_domains": 1,
+      "package_key": "starter",
+      "max_installations": 1
+    },
+    "assign_arg_count": 8,
+    "subscription_count": 1,
+    "subscription_fingerprint": "ffac3271f1f331833a8771dc804a0d81",
+    "product_package_key_present": true,
+    "assign_has_product_package_key": true,
+    "null_product_package_key_count": 1,
+    "assert_license_capacity_present": true,
+    "assert_license_capacity_identity": "p_customer_id uuid, p_check_installation boolean, p_check_domain boolean, p_domain text",
+    "nonnull_product_package_key_count": 0
+  },
+  "capacityPreservation": {
+    "pass": true,
+    "beforeFingerprint": "ffac3271f1f331833a8771dc804a0d81",
+    "afterFingerprint": "ffac3271f1f331833a8771dc804a0d81",
+    "beforeCount": 1,
+    "afterCount": 1,
+    "note": "Fingerprint excludes product_package_key so nullable column add does not count as capacity mutation"
+  },
+  "overall": true,
+  "capacityEnforcementCompatibility": {
+    "pass": true,
+    "present": true,
+    "identityUnchanged": true,
+    "identity": "p_customer_id uuid, p_check_installation boolean, p_check_domain boolean, p_domain text"
+  }
+}
