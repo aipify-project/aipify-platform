@@ -2149,9 +2149,9 @@
     "legalReviewBanner": "Granska avgifts- och momsvisningen med redovisning och juridik innan kassabeteende ändras.",
     "relatedOperations": "Relaterade åtgärder",
     "relatedLinks": {
-      "paymentOperations": "Betalningsåtgärder",
-      "revenueOperations": "Intäktsåtgärder",
-      "subscriptionOperations": "Avtalsåtgärder"
+      "paymentOperations": "Betalnings- och aktiveringskontroll",
+      "revenueOperations": "Aktiveringskontroll",
+      "subscriptionOperations": "Prenumerationscenter"
     },
     "overviewStats": {
       "activeCustomers": "Aktiva kunder",
@@ -2231,6 +2231,44 @@
       "customersHint": "Kundidentitet hör hemma i kundregistret. Denna vy är endast stödjande faktureringsmetadata.",
       "productHint": "Business Packs och licensposter är produktområden. Primär navigering finns under Produkt.",
       "sellersHint": "Försäljningslänkar, attribution och säljarprovisioner hör under Säljare i sidomenyn."
+    },
+    "tabs": {
+      "overview": "Översikt",
+      "sales": "Försäljning",
+      "invoices": "Fakturor",
+      "payments": "Betalningar",
+      "subscriptions": "Prenumerationer",
+      "tax": "Moms och avgifter",
+      "accounting": "Bokföring",
+      "settings": "Inställningar"
+    },
+    "secondary": {
+      "salesAll": "All försäljning",
+      "invoicesAll": "Alla fakturor",
+      "enterpriseInvoices": "Företagsfakturor",
+      "creditNotes": "Kreditnotor",
+      "paymentControl": "Betalnings- och aktiveringskontroll",
+      "paymentHealth": "Betalningshälsa",
+      "activationControl": "Aktiveringskontroll",
+      "subscriptionsAll": "Alla avtal",
+      "subscriptionOperations": "Prenumerationscenter",
+      "taxVerification": "Momsvalideringar",
+      "settingsOverview": "Inställningsöversikt"
+    },
+    "secondaryNavAria": "Finance Center undernavigering",
+    "followUpTitle": "Kräver uppföljning",
+    "settingsPage": {
+      "title": "Ekonomiinställningar",
+      "subtitle": "Befintlig faktura-, betalnings-, skattevisnings- och bokföringskonfiguration — inga nya behörigheter.",
+      "scopeNote": "Endast godkända funktioner visas. Support kan inte ändra leverantör, återbetalning eller avräkning härifrån.",
+      "paymentSettingsTitle": "Betalningsprofiler",
+      "paymentSettingsBody": "Fakturaadresser och betalningsprofiler. Utför inte betalningar.",
+      "invoiceIdentityTitle": "Faktureringsidentitet (metadata)",
+      "invoiceIdentityBody": "Kundens faktureringsmetadata som stödjer fakturor — organisationer finns i kundregistret.",
+      "accountingTitle": "Bokföringsintegrationer",
+      "accountingBody": "Konfigurationsstatus för bokföringsanslutningar. Inte livebokföring.",
+      "taxDisplayTitle": "Skatteregler (visning)",
+      "taxDisplayBody": "Endast katalogvisning. Satser och beräkningslogik ändras inte här."
     }
   },
   "unifiedBillingAdmin": {

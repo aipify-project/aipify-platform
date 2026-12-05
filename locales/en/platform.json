@@ -2149,9 +2149,9 @@
     "legalReviewBanner": "Review tax and VAT display with accounting and legal before changing checkout behaviour.",
     "relatedOperations": "Related operations",
     "relatedLinks": {
-      "paymentOperations": "Payment operations",
-      "revenueOperations": "Revenue operations",
-      "subscriptionOperations": "Agreement operations"
+      "paymentOperations": "Payment and activation control",
+      "revenueOperations": "Activation control",
+      "subscriptionOperations": "Agreement center"
     },
     "overviewStats": {
       "activeCustomers": "Active customers",
@@ -2231,6 +2231,44 @@
       "customersHint": "Customer identity belongs in the customer register. This billing view is supporting metadata only.",
       "productHint": "Business Packs and license records are product concerns. Primary navigation is under Product.",
       "sellersHint": "Sales links, attribution and seller commissions belong under Sellers in the sidebar."
+    },
+    "tabs": {
+      "overview": "Overview",
+      "sales": "Sales",
+      "invoices": "Invoices",
+      "payments": "Payments",
+      "subscriptions": "Subscriptions",
+      "tax": "VAT and duties",
+      "accounting": "Accounting",
+      "settings": "Settings"
+    },
+    "secondary": {
+      "salesAll": "All sales",
+      "invoicesAll": "All invoices",
+      "enterpriseInvoices": "Enterprise invoices",
+      "creditNotes": "Credit notes",
+      "paymentControl": "Payment and activation control",
+      "paymentHealth": "Payment health",
+      "activationControl": "Activation control",
+      "subscriptionsAll": "All agreements",
+      "subscriptionOperations": "Agreement operations",
+      "taxVerification": "Tax validation log",
+      "settingsOverview": "Settings overview"
+    },
+    "secondaryNavAria": "Finance Center secondary navigation",
+    "followUpTitle": "Needs follow-up",
+    "settingsPage": {
+      "title": "Finance settings",
+      "subtitle": "Existing invoice, payment, tax display, and accounting configuration — no new privileges.",
+      "scopeNote": "Only approved capabilities are listed. Support cannot change providers, refunds, or settlements from this hub.",
+      "paymentSettingsTitle": "Payment profiles",
+      "paymentSettingsBody": "Billing addresses and payment profiles. Does not execute payments.",
+      "invoiceIdentityTitle": "Billing identity metadata",
+      "invoiceIdentityBody": "Customer billing metadata supporting invoices — organisations stay in the customer register.",
+      "accountingTitle": "Accounting integrations",
+      "accountingBody": "Configuration status for accounting connections. Not live posting.",
+      "taxDisplayTitle": "Tax rules (display)",
+      "taxDisplayBody": "Catalogue display only. Rates and calculation logic are unchanged here."
     }
   },
   "unifiedBillingAdmin": {

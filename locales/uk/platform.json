@@ -2149,9 +2149,9 @@
     "legalReviewBanner": "Перегляньте показ зборів і ПДВ з бухгалтерією та юристами перед зміною каси.",
     "relatedOperations": "Пов’язані дії",
     "relatedLinks": {
-      "paymentOperations": "Платіжні дії",
-      "revenueOperations": "Дії з доходу",
-      "subscriptionOperations": "Дії з угод"
+      "paymentOperations": "Контроль платежів і активації",
+      "revenueOperations": "Контроль активації",
+      "subscriptionOperations": "Центр підписок"
     },
     "overviewStats": {
       "activeCustomers": "Активні клієнти",
@@ -2231,6 +2231,44 @@
       "customersHint": "Ідентичність клієнта належить до реєстру клієнтів. Цей екран містить лише розрахункові метадані.",
       "productHint": "Business Packs і ліцензії належать до Продукту. Основна навігація — у розділі Продукт.",
       "sellersHint": "Посилання на продаж, атрибуція та комісії продавців належать до Продавців у бічному меню."
+    },
+    "tabs": {
+      "overview": "Огляд",
+      "sales": "Продажі",
+      "invoices": "Рахунки",
+      "payments": "Платежі",
+      "subscriptions": "Підписки",
+      "tax": "ПДВ та збори",
+      "accounting": "Бухгалтерія",
+      "settings": "Налаштування"
+    },
+    "secondary": {
+      "salesAll": "Усі продажі",
+      "invoicesAll": "Усі рахунки",
+      "enterpriseInvoices": "Корпоративні рахунки",
+      "creditNotes": "Кредитні ноти",
+      "paymentControl": "Контроль платежів і активації",
+      "paymentHealth": "Стан платежів",
+      "activationControl": "Контроль активації",
+      "subscriptionsAll": "Усі угоди",
+      "subscriptionOperations": "Центр підписок",
+      "taxVerification": "Журнал перевірки ПДВ",
+      "settingsOverview": "Огляд налаштувань"
+    },
+    "secondaryNavAria": "Додаткова навігація Finance Center",
+    "followUpTitle": "Потребує уваги",
+    "settingsPage": {
+      "title": "Фінансові налаштування",
+      "subtitle": "Наявна конфігурація рахунків, платежів, відображення податків і бухгалтерії — без нових прав.",
+      "scopeNote": "Показано лише затверджені можливості. Підтримка не може змінювати провайдера, повернення чи розрахунки звідси.",
+      "paymentSettingsTitle": "Платіжні профілі",
+      "paymentSettingsBody": "Платіжні адреси та профілі. Не виконує платежі.",
+      "invoiceIdentityTitle": "Ідентичність для рахунків (метадані)",
+      "invoiceIdentityBody": "Метадані клієнта для рахунків — організації залишаються в реєстрі клієнтів.",
+      "accountingTitle": "Бухгалтерські інтеграції",
+      "accountingBody": "Статус конфігурації бухгалтерських зʼєднань. Без живого проведення.",
+      "taxDisplayTitle": "Податкові правила (відображення)",
+      "taxDisplayBody": "Лише каталог. Ставки та логіку розрахунку тут не змінюємо."
     }
   },
   "unifiedBillingAdmin": {

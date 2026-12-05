@@ -1096,9 +1096,9 @@
     "subNavAria": "Navegación de Acuerdos y ventas — finanzas",
     "relatedOperations": "Operaciones relacionadas",
     "relatedLinks": {
-      "paymentOperations": "Operaciones de pago",
-      "revenueOperations": "Operaciones de ingresos",
-      "subscriptionOperations": "Operaciones de acuerdos"
+      "paymentOperations": "Control de pagos y activación",
+      "revenueOperations": "Control de activación",
+      "subscriptionOperations": "Centro de suscripciones"
     },
     "overviewStats": {
       "activeCustomers": "Clientes activos",
@@ -1177,6 +1177,44 @@
       "disputes": "Refund requests, credit notes, and payment disputes.",
       "reports": "Finance reports for revenue, VAT, agreements and partner commissions.",
       "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting."
+    },
+    "tabs": {
+      "overview": "Resumen",
+      "sales": "Ventas",
+      "invoices": "Facturas",
+      "payments": "Pagos",
+      "subscriptions": "Suscripciones",
+      "tax": "IVA e impuestos",
+      "accounting": "Contabilidad",
+      "settings": "Ajustes"
+    },
+    "secondary": {
+      "salesAll": "Todas las ventas",
+      "invoicesAll": "Todas las facturas",
+      "enterpriseInvoices": "Facturas empresariales",
+      "creditNotes": "Notas de crédito",
+      "paymentControl": "Control de pagos y activación",
+      "paymentHealth": "Salud de pagos",
+      "activationControl": "Control de activación",
+      "subscriptionsAll": "Todos los acuerdos",
+      "subscriptionOperations": "Centro de suscripciones",
+      "taxVerification": "Registro de validación fiscal",
+      "settingsOverview": "Resumen de ajustes"
+    },
+    "secondaryNavAria": "Navegación secundaria del Finance Center",
+    "followUpTitle": "Requiere seguimiento",
+    "settingsPage": {
+      "title": "Ajustes financieros",
+      "subtitle": "Configuración existente de facturas, pagos, visualización fiscal y contabilidad — sin privilegios nuevos.",
+      "scopeNote": "Solo se listan capacidades aprobadas. Soporte no puede cambiar proveedor, reembolsos ni liquidaciones desde aquí.",
+      "paymentSettingsTitle": "Perfiles de pago",
+      "paymentSettingsBody": "Direcciones de facturación y perfiles de pago. No ejecuta pagos.",
+      "invoiceIdentityTitle": "Identidad de facturación (metadatos)",
+      "invoiceIdentityBody": "Metadatos de facturación del cliente — las organizaciones permanecen en el registro de clientes.",
+      "accountingTitle": "Integraciones contables",
+      "accountingBody": "Estado de configuración de conexiones contables. Sin asientos en vivo.",
+      "taxDisplayTitle": "Reglas fiscales (visualización)",
+      "taxDisplayBody": "Solo catálogo. No se cambian tasas ni lógica de cálculo aquí."
     }
   },
   "unifiedBillingAdmin": {

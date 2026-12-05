@@ -1,0 +1,30 @@
+# YES PACK — Finance Center synthetic settlement/alert cleanup (NOT APPLIED)
+Date: 2026-12-05
+Status: AWAITING OWNER YES — no SQL applied
+Target Production: qbcqoixhrvhnuwphefvw ONLY (Staging dry-run first after YES)
+Stripe=NO · Email=NO · Refunds=NO · Capacity=NO · Customer agreements=NO
+
+## Exact owner token
+YES_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_V1_20261205
+
+## Intent
+Archive/remove documented June 2026 seed settlements and alerts that inflate operative Payment Ops KPIs (Klarna 45 200 + DNB 95 000 pending pattern). Preserve:
+- LIVE Stripe 499,00 NOK payment_events (evt_1UhA4zJY…)
+- SPA activation tied to that event
+- Historical paid invoice AIP-INV-000001 299,00 EUR
+- All real customer agreements, entitlements, users
+
+## Evidence (read-only)
+settlements=6 · alerts=4 with identical created_at 2026-06-15T11:13:26Z (seed pattern)
+Pending Klarna 45200 NOK + DNB 95000 NOK = 140200 NOK matches owner screenshot.
+
+## Required before apply (to be completed in follow-up after YES)
+1. Candidate SQL with full SHA256 (immutable file under docs/platform/sql-candidates/)
+2. Exact PK list for settlements + alerts
+3. Before/after counts
+4. Nondestructive rollback / restore SQL
+5. Staging dry-run evidence
+6. Abort if 499 event rows or EUR299 invoice rows would be touched
+
+## Do not apply until token above is returned verbatim.
+END.
