@@ -5,7 +5,7 @@ PR: https://github.com/aipify-project/aipify-platform/pull/806
 ======================================================================
 1) RELEASE / PR #806
 ======================================================================
-HEAD (this RESULT commit — filled after push): see git tip
+HEAD: d4e9190b5288687781a0f31c69b93a946e991114
 Reconciled: merged origin/main (#803/#804) cleanly — mergeable base refreshed
 At last check: OPEN · MERGEABLE · UNSTABLE · both Vercel Production contexts PENDING
 No merge while pending. Owner merge link: PR #806 when both checks SUCCESS.
@@ -88,5 +88,12 @@ OWNER NEXT
    SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
 3) Optional: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V1
 4) Staging E2E role-denial + empty GET proofs before any Production proposal
+
+
+Immutable GitHub links:
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3_STAGING_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/d4e9190b5288687781a0f31c69b93a946e991114/docs/platform/sql-candidates/platform_support_mine_scoped_counts_v1.sql
 
 STOPP — no SQL applied.
