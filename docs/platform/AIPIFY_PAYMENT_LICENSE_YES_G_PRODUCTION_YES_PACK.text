@@ -1,0 +1,51 @@
+# AIPIFY — Production YES PACK (YES_G) — NOT REQUESTING APPLY YET
+Agent 1 | Payment/License Owner QA Closure V2
+Date: 2026-12-05
+
+Status: DRAFT / HOLD until Staging YES_G + YES_E execute PASS
+Production project: qbcqoixhrvhnuwphefvw
+Staging prerequisite: BLOCKED (auedugihkduoaikfusqe missing public.plans + public.subscriptions)
+
+YES_A=REJECTED (lifetime ≠ unlimited)
+YES_F=HOLD (no Prod datarepair / capacity UPDATE)
+YES_G Production: NOT APPROVED — do not apply
+
+------------------------------------------------------------------------
+When Staging execute is green, Production approval token (proposed)
+------------------------------------------------------------------------
+YES_G_PRODUCTION_APPLY_V2_20261205  (do not use until Staging PASS recorded)
+
+------------------------------------------------------------------------
+Artifact (same as Staging-approved SHA256)
+------------------------------------------------------------------------
+Commit: 0fe68e4fa6f2157bfe730ba8294e68de2018e8f1
+File: supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+SHA256: 4fcbc3de242cd75e201fa1d785646f906a98d72110419d6555c77859e2e23ee4
+Blob: https://github.com/aipify-project/aipify-platform/blob/0fe68e4fa6f2157bfe730ba8294e68de2018e8f1/supabase/migrations/candidates/20261205020000_subscription_product_package_duration_separation_v1.sql
+
+Rollback:
+  docs/platform/sql-candidates/yes_g_subscription_product_package_duration_separation_rollback_v1.sql
+  SHA256: 948049ba0467bd6851fcf9593f556ab53da443cac7b0ce06f58a15ddc54d956e
+  + restore 7-arg function from 20261934100000_platform_portal_customer_commercial_plan.sql
+
+------------------------------------------------------------------------
+Production apply rules (future)
+------------------------------------------------------------------------
+1) Snapshot assign function def + ACL + ownership (RO)
+2) Confirm no existing customer row mutations in migration (schema+RPC only)
+3) Apply YES_G candidate once
+4) Post-check: product_package_key column · helper · 8-arg RPC · no coalesce retain
+5) Do NOT run YES_E on Production
+6) Do NOT run YES_F
+7) Stripe=NO · Email=NO · aipify.tech=NO
+
+------------------------------------------------------------------------
+Preserved product rules
+------------------------------------------------------------------------
+Lifetime duration independent of product capacity
+Kompis/new standard package: 1 user + 1 installation (starter catalog)
+Domains separate (preserved on commercial replace)
+SP Starter capacity separate / untouched
+Existing agreements/entitlements not overwritten by YES_G apply
+
+END.
