@@ -1,5 +1,7 @@
 AIPIFY EMAIL STUDIO V1 — Agent 3 — RESULT
 Date: 2026-12-05
+HEAD: ad037ff55f3825972d14c9ef7ac8642949a39c14
+Branch: agent/email-studio-v1
 COMPLETE: false (persistence + transport lanes gated; visual QA / auth session not claimed)
 CODE_READY: true (ordinary APP studio + locked-footer preview over existing Sales Partner Core)
 

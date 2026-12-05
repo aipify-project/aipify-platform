@@ -28,6 +28,13 @@ Rollback / recovery:
 RESULT:
   docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_RESULT.text
 
+GitHub commit (branch agent/email-studio-v1; update after merge if needed):
+  ad037ff55f3825972d14c9ef7ac8642949a39c14
+  https://github.com/aipify-project/aipify-platform/blob/ad037ff55f3825972d14c9ef7ac8642949a39c14/supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/ad037ff55f3825972d14c9ef7ac8642949a39c14/supabase/migrations/candidates/20261205120000_email_studio_tenant_template_versions_v1.rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/ad037ff55f3825972d14c9ef7ac8642949a39c14/docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/ad037ff55f3825972d14c9ef7ac8642949a39c14/docs/platform/AIPIFY_EMAIL_STUDIO_V1-Agent3_RESULT.text
+
 ======================================================================
 3. TARGET ENVIRONMENTS (owner must name exactly one per YES)
 ======================================================================
