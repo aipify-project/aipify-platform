@@ -65,8 +65,10 @@ export function assertCapacityMatchesCoreRequirements(): {
   return mismatches.length === 0 ? { ok: true } : { ok: false, mismatches };
 }
 
-export function mayUseShopifyBillingApi(strategy = SHOPIFY_APP_STORE_BILLING_STRATEGY): boolean {
-  return strategy.shopifyBillingApi === true;
+export function mayUseShopifyBillingApi(
+  strategy: { shopifyBillingApi: boolean } = SHOPIFY_APP_STORE_BILLING_STRATEGY,
+): boolean {
+  return Boolean(strategy.shopifyBillingApi);
 }
 
 /**
