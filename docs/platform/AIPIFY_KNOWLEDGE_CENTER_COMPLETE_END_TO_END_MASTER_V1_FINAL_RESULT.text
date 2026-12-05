@@ -1,0 +1,122 @@
+AIPIFY_KNOWLEDGE_CENTER_COMPLETE_END_TO_END_MASTER_V1_FINAL_RESULT
+Date: 2026-12-05
+Agent: 5
+COMPLETE=false
+
+PR: https://github.com/aipify-project/aipify-platform/pull/859
+Branch tip (this RESULT push): pending after commit
+Pack/SQL reference: 15eafe892
+Production Core apply: PASS (V2)
+AUTHENTICATED_ACTOR_E2E: BLOCKED (no actor session evidence)
+
+Production aliases probed (HTTP):
+- https://aipify.ai → 200
+- https://app.aipify.ai → 200
+- https://www.aipify.ai → 200
+(LIVE merge of PR #859 still pending Vercel aipify-platform check at RESULT time)
+
+========================================================================
+REQUIREMENT MATRIX
+========================================================================
+
+1. Staging projection YES
+PASS — previously applied; accepted; not replayed
+
+2. Staging Core contract remaining YES
+PASS — applied once
+  Token YES_STAGING_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_V1_AUEDUGIH
+  Evidence: AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_REMAINING_STAGING_APPLY_RESULT.text
+
+3. Production Core contract V2 YES
+PASS — applied once (no replay)
+  Token YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V2_QBCQOIX
+  Forward SHA256 e59a84ef9f5acdeb003ff83c208761b3653726cfba0c68ca8159027c8f67d2bb
+  Rollback SHA256 2cd555aff27664032ff60ee6ae29148525502221db301ae55ed0b44476e47907
+  Evidence: AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_V2_APPLY_RESULT.text
+  Preflight: 105 drafts (100 app + 5 owner-QA null meta)
+  Postflight: 105 preserved; 100 app sample unchanged; 5 owner-QA metadata filled
+  Projection smoke: owner-qa-support-da → support/tickets/da; app-v1-001 projects identity/category
+  Columns: canonical_url, source_ref, source_content_hash present
+  RPCs: import product/canonical; create category; update_article_metadata; _kel278 projects all required keys
+
+4. Core knowledge contract fields
+PASS (Core persistence + projection after V2)
+  category/subcategory, locale, external_id, audiences, ownership_scope,
+  product_refs/panel_refs keys, canonical_url, source_ref, source_content_hash, draft workflow
+PASS (code parse/types/import payload)
+BLOCKED: authenticated list/detail UI proof
+
+5. Category management
+PASS (code): Core create/rename/archive/reorder via API; counts; filters; unassigned label
+BLOCKED: authenticated actor proof
+
+6. CSV import center
+PASS (code + unit): draft-only, diagnostics, no General invent, product/panel/canonical payload
+PASS (Production data): 100 app rows already matched CSV; import path ready for future batches
+BLOCKED: authenticated Staging/Production import actor E2E
+
+7. Language / translation
+PASS (code): authoritative locale registry, identity grouping, actual-variant counts, outdated via review_needed/hash-ready
+BLOCKED: authenticated seven-locale family E2E
+
+8. FAQ / article editor
+PASS (code): create/save/metadata save, unsaved confirm + beforeunload, audience green outline, archive/review/approve/publish controls, empty selection
+BLOCKED: authenticated session reload proof; version restore UX beyond audit history
+
+9. Seven Knowledge Center tabs
+PASS (code wiring): overview, faq, articles, videos, evolution, classification, history
+  History surfaces audit bundle; videos/classification preserved
+BLOCKED: authenticated walkthrough
+
+10. Recover 105 population
+PASS
+  100 aipify-app-v1-001..100: no overwrite (sample identical pre/post)
+  5 owner-QA: metadata recovered only where null
+  All 105 IDs/draft status preserved
+
+11. Security / distribution
+PASS (code + unit + apply scope)
+  aipify_internal ownership retained on owner-QA
+  BULK_PUBLICATION=NO · no APP customer Kompis changes · no UnoNight mutation in apply scope
+
+12. Design / localization
+PASS (code): purple icons, green selection, three-column admin, unsaved/count i18n en/no/sv/da/pl/uk/es
+BLOCKED: owner visual QA on LIVE after merge
+
+13. End-to-end acceptance A–O
+  A–L: PARTIAL/PASS code+Core; actor NOT_RUN/BLOCKED
+  M PASS (no UnoNight mutation)
+  N BLOCKED — AUTHENTICATED_ACTOR_E2E
+  O BLOCKED — actor tab walk
+
+========================================================================
+REMAINING BLOCKERS
+========================================================================
+1. AUTHENTICATED_ACTOR_E2E — no session/cookies discovered; owner must run Platform Admin QA
+2. PR #859 LIVE merge — aipify-platform Vercel check pending at RESULT time (iz5z already green)
+3. COMPLETE=true forbidden until actor evidence + LIVE alias verification of UI behavior
+
+========================================================================
+OWNER QA PATH (required for COMPLETE)
+========================================================================
+1. Confirm PR #859 merged LIVE on both aliases (app.aipify.ai, aipify.ai)
+2. Platform Admin → Knowledge Center FAQ
+3. Filters:
+   - DA + Support + Tickets → only owner-qa-support-da; audience Platform Support selected
+   - NO + Install + WordPress → only owner-qa-install-no; Platform Admin + Platform Support
+4. Language counts include 100 NO app drafts + 5 owner locales as expected
+5. Select aipify-app-v1-001 → category/subcategory/audience persist after refresh
+6. Create/rename category → reload persists
+7. Walk all seven tabs; History shows audit events
+8. Confirm 105 drafts remain; no customer Kompis distribution; bulk publish still closed
+
+FLAGS
+BULK_PUBLICATION=NO
+PRODUCTION_FIXTURES=NO
+UNONIGHT_MUTATION=NO
+PAID_AI_CALLS=NO
+APP_CUSTOMER_KOMPIS_CHANGES=NO
+AUTOMATIC_ROLLBACK=NO
+
+Premium Chat V2 / Global Analytics: not started
+STOP.

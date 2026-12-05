@@ -1,0 +1,29 @@
+AIPIFY_KNOWLEDGE_CENTER_CORE_CONTRACT_PRODUCTION_V2_APPLY_RESULT
+Date: 2026-12-05T15:35:00.000Z
+Target: qbcqoixhrvhnuwphefvw
+YES: YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V2_QBCQOIX
+Pack reference: 15eafe892
+Forward SHA256: e59a84ef9f5acdeb003ff83c208761b3653726cfba0c68ca8159027c8f67d2bb
+Rollback SHA256: 2cd555aff27664032ff60ee6ae29148525502221db301ae55ed0b44476e47907
+Staging prior: ACCEPTED (not replayed)
+Apply executed once. Automatic rollback: not run.
+
+PASS SHA256_FORWARD — e59a84ef9f5acdeb003ff83c208761b3653726cfba0c68ca8159027c8f67d2bb
+PASS SHA256_ROLLBACK — 2cd555aff27664032ff60ee6ae29148525502221db301ae55ed0b44476e47907
+PASS TARGET_REF — qbcqoixhrvhnuwphefvw
+PASS YES_TOKEN — YES_PRODUCTION_KNOWLEDGE_CENTER_CORE_CONTRACT_V2_QBCQOIX
+PASS PACK_REF — 15eafe892
+PASS STAGING_PRIOR — accepted_not_replayed
+PASS PREFLIGHT_POPULATION — drafts=105 app100=100 owner5=5 owner5_null_meta=5 app100_with_meta=100
+PASS PREFLIGHT_APP_SAMPLE — 001/050/100 captured
+PASS APPLY — docs/platform/sql-candidates/20261205123000_production_knowledge_center_core_contract_v2.sql
+PASS POSTFLIGHT_POPULATION — drafts=105 app100=100 owner5=5 owner5_filled=5 app100_with_meta=100
+PASS POSTFLIGHT_APP_UNCHANGED — sample 001/050/100 identical to preflight (no overwrite)
+PASS POSTFLIGHT_OWNER5 — all five filled (install/subscription/team/support/onboarding)
+PASS POSTFLIGHT_RPC — proj_cat/cu/hash/own + create_ck + update_article_metadata + import product/canonical + columns true
+PASS POSTFLIGHT_PROJECTION_SMOKE — owner-qa-support-da → support/tickets/da; app-v1-001 projects category/external_id/locale
+PASS AUTOMATIC_ROLLBACK — not_run_by_design
+PASS BULK_PUBLICATION — NO
+PASS UNONIGHT_MUTATION — NO_SCOPE_IN_THIS_APPLY
+
+Note: initial apply script postflight used invalid composite ->> syntax; verification completed with corrected lateral query without re-applying SQL.
