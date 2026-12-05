@@ -8614,13 +8614,13 @@
     },
     "pricing": {
       "title": "Start gratis. Opgrader, når du har brug for flere svar.",
-      "subtitle": "Ejerbestemte Kompis Web-pakker. Gratis starter uden kort. Standard og Pro er planlagte betalte opgraderinger — betaling er ikke live endnu.",
-      "plannedNote": "Pakkerne følger Kompis Web-kataloget. Live betaling er ikke aktiv endnu — start gratis for at fortsætte.",
+      "subtitle": "Tre Kompis Web-pakker til webstedsejere. Gratis starter uden kort. Standard og Pro giver månedlig svarskapacitet.",
+      "plannedNote": "Køb for Standard og Pro åbner snart. Du kan oprette arbejdsområdet nu med valgt pakke forudvalgt.",
       "free": {
-        "badge": "Bedste sted at starte",
+        "badge": "Intet kort kræves",
         "name": "Gratis",
         "quota": "{quota} svar i alt",
-        "price": "Livstidstotal · intet kort · ingen automatisk fornyelse",
+        "price": "NOK 0 · livstid i alt pr. websted",
         "features": [
           "150 gratis svar i hele licensens levetid",
           "Ingen kortregistrering og ingen automatisk fornyelse",
@@ -8636,18 +8636,19 @@
         "priceMonthly": "{currency} {amount} / måned",
         "priceAnnual": "{currency} {amount} / år",
         "features": [
-          "2.500 fornyende svar pr. måned pr. website-licens",
+          "2 500 fornyende svar pr. måned pr. webstedlicens",
           "Samme Kompis Web-produkt — mere månedlig kapacitet",
-          "Aktiveres efter verificeret betaling, når checkout åbner"
+          "Opret arbejdsområdet nu med Standard forudvalgt"
         ],
-        "cta": "Start gratis",
-        "checkoutUnavailable": "Betalt kasse er ikke live endnu. Start gratis for at fortsætte, og opgrader når Standard-kassen åbner.",
-        "tagline": "Til voksende websites",
+        "cta": "Fortsæt med Standard",
+        "checkoutUnavailable": "Opret arbejdsområdet med Standard valgt. Betaling åbner i næste trin, når køb er tilgængeligt.",
+        "tagline": "Til voksende websteder",
         "quotaUnit": "svar hver måned",
-        "priceNote": "Opført planlagt pris · checkout er ikke live endnu"
+        "priceNote": "Opført pris · køb åbner snart",
+        "badge": "BEDSTE STED AT STARTE"
       },
       "asideTitle": "Enkle pakker til websiteejere",
-      "asideBody": "Start med en gratis livstids-kvote for svar. Gå til Standard eller Pro, når webstedet har brug for månedlig kapacitet — betaling åbner i en senere faktureringsport.",
+      "asideBody": "Start med en gratis livstidskvote for svar. Vælg Standard eller Pro, når webstedet har brug for fornyende månedlig kapacitet.",
       "pro": {
         "name": "Pro",
         "tagline": "Til websteder med høj trafik",
@@ -8655,14 +8656,14 @@
         "quotaUnit": "svar hver måned",
         "priceMonthly": "{currency} {amount} / måned",
         "priceAnnual": "{currency} {amount} / år",
-        "priceNote": "Anført planlagt pris · betaling er ikke live endnu",
+        "priceNote": "Opført pris · køb åbner snart",
         "features": [
-          "10.000 fornyende svar pr. måned pr. website-licens",
+          "10 000 fornyende svar pr. måned pr. webstedlicens",
           "Samme Kompis Web-produkt — højeste listede månedskapacitet",
-          "Aktiveres efter bekræftet betaling, når checkout åbner"
+          "Opret arbejdsområdet nu med Pro forudvalgt"
         ],
-        "cta": "Start gratis",
-        "checkoutUnavailable": "Betalt checkout er ikke live endnu. Start gratis for at fortsætte, og opgrader når Pro-checkout åbner."
+        "cta": "Fortsæt med Pro",
+        "checkoutUnavailable": "Opret arbejdsområdet med Pro valgt. Betaling åbner i næste trin, når køb er tilgængeligt."
       }
     },
     "faq": {
@@ -8747,7 +8748,10 @@
       "errorGeneric": "Noget gik galt. Prøv igen.",
       "errorExists": "Der findes allerede en konto med denne e-mail. Log ind i stedet.",
       "errorRateLimit": "For mange forsøg. Vent og prøv igen.",
-      "errorWebsite": "Angiv en gyldig websiteadresse (for eksempel example.com)."
+      "errorWebsite": "Angiv en gyldig websiteadresse (for eksempel example.com).",
+      "selectedPlanFree": "Valgt pakke: Gratis",
+      "selectedPlanStandard": "Valgt pakke: Standard — fortsæt for at oprette arbejdsområdet",
+      "selectedPlanPro": "Valgt pakke: Pro — fortsæt for at oprette arbejdsområdet"
     },
     "growthPartners": {
       "title": "Aipify Growth Partners",

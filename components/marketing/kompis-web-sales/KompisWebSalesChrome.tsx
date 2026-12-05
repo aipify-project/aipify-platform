@@ -6,7 +6,7 @@ import { marketingDataAttr } from "@/lib/marketing/analytics";
 import KompisWebSalesLocaleSwitcher from "./KompisWebSalesLocaleSwitcher";
 import "./kompis-web-sales.css";
 
-const BRAND_MARK = "/brand/aipify-kompis-avatar.png";
+const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
 
 type Props = {
   labels: KompisWebSalesLabels;

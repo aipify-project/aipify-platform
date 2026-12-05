@@ -8373,13 +8373,13 @@
     },
     "pricing": {
       "title": "Start free. Upgrade when you need more answers.",
-      "subtitle": "Owner-decided Buddy Web packages. Free starts without a card. Standard and Pro are planned paid upgrade paths — checkout is not live yet.",
-      "plannedNote": "These packages follow the Buddy Web catalog. Live purchase checkout is not enabled yet — start free to continue.",
+      "subtitle": "Three Buddy Web packages for website owners. Free starts without a card. Standard and Pro add monthly answer capacity.",
+      "plannedNote": "Purchase for Standard and Pro opens soon. You can create your workspace now with the package preselected.",
       "free": {
-        "badge": "Best place to start",
+        "badge": "No card required",
         "name": "Free",
         "quota": "{quota} answers total",
-        "price": "Lifetime total · no card · no automatic renewal",
+        "price": "NOK 0 · lifetime total per website",
         "features": [
           "150 free answers for the life of the website license",
           "No card registration and no automatic renewal",
@@ -8397,16 +8397,17 @@
         "features": [
           "2,500 renewing answers per month per website license",
           "Same Buddy Web product — more monthly capacity",
-          "Activated after verified payment when checkout opens"
+          "Create your workspace now with Standard preselected"
         ],
-        "cta": "Start free",
-        "checkoutUnavailable": "Paid checkout is not live yet. Start free to continue, then upgrade when Standard checkout opens.",
+        "cta": "Continue with Standard",
+        "checkoutUnavailable": "Create your workspace with Standard selected. Payment opens in the next step when checkout is available.",
         "tagline": "For growing websites",
         "quotaUnit": "answers every month",
-        "priceNote": "Listed planned price · checkout not live yet"
+        "priceNote": "Listed price · purchase opens soon",
+        "badge": "Best Place to Start"
       },
       "asideTitle": "Simple packages for website owners",
-      "asideBody": "Begin with a free lifetime answer allowance. Move to Standard or Pro when your site needs monthly capacity — checkout goes live in a later billing gate.",
+      "asideBody": "Begin with a free lifetime answer allowance. Choose Standard or Pro when your site needs renewing monthly capacity.",
       "pro": {
         "name": "Pro",
         "tagline": "For high-traffic websites",
@@ -8414,14 +8415,14 @@
         "quotaUnit": "answers every month",
         "priceMonthly": "{currency} {amount} / month",
         "priceAnnual": "{currency} {amount} / year",
-        "priceNote": "Listed planned price · checkout not live yet",
+        "priceNote": "Listed price · purchase opens soon",
         "features": [
           "10,000 renewing answers per month per website license",
           "Same Buddy Web product — highest listed monthly capacity",
-          "Activated after verified payment when checkout opens"
+          "Create your workspace now with Pro preselected"
         ],
-        "cta": "Start free",
-        "checkoutUnavailable": "Paid checkout is not live yet. Start free to continue, then upgrade when Pro checkout opens."
+        "cta": "Continue with Pro",
+        "checkoutUnavailable": "Create your workspace with Pro selected. Payment opens in the next step when checkout is available."
       }
     },
     "faq": {
@@ -8506,7 +8507,10 @@
       "errorTerms": "Accept Terms and Privacy to continue.",
       "errorGeneric": "Something went wrong. Please try again.",
       "errorExists": "An account with this email already exists. Sign in instead.",
-      "errorRateLimit": "Too many attempts. Please wait and try again."
+      "errorRateLimit": "Too many attempts. Please wait and try again.",
+      "selectedPlanFree": "Selected package: Free",
+      "selectedPlanStandard": "Selected package: Standard — continue to create your workspace",
+      "selectedPlanPro": "Selected package: Pro — continue to create your workspace"
     }
   },
   "certifiedSalesPartner": {

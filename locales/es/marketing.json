@@ -123,13 +123,13 @@
     },
     "pricing": {
       "title": "Empieza gratis. Mejora cuando necesites más respuestas.",
-      "subtitle": "Paquetes Buddy Web definidos por el propietario. Free empieza sin tarjeta. Standard y Pro son rutas de pago previstas — el checkout aún no está activo.",
-      "plannedNote": "Estos paquetes siguen el catálogo de Buddy Web. El checkout de compra aún no está activo — empieza gratis para continuar.",
+      "subtitle": "Three Buddy Web packages for website owners. Free starts without a card. Standard and Pro add monthly answer capacity.",
+      "plannedNote": "Purchase for Standard and Pro opens soon. You can create your workspace now with the package preselected.",
       "free": {
-        "badge": "Mejor punto de partida",
+        "badge": "No card required",
         "name": "Gratis",
         "quota": "{quota} respuestas en total",
-        "price": "Total de por vida · sin tarjeta · sin renovación automática",
+        "price": "NOK 0 · lifetime total per website",
         "features": [
           "150 respuestas gratis durante la vida de la licencia del sitio",
           "Sin registro de tarjeta y sin renovación automática",
@@ -145,33 +145,34 @@
         "priceMonthly": "{currency} {amount} / mes",
         "priceAnnual": "{currency} {amount} / año",
         "features": [
-          "2.500 respuestas renovadas al mes por licencia de sitio",
-          "El mismo producto Buddy Web — más capacidad mensual",
-          "Se activa tras el pago verificado cuando abra el checkout"
+          "2,500 renewing answers per month per website license",
+          "Same Buddy Web product — more monthly capacity",
+          "Create your workspace now with Standard preselected"
         ],
-        "cta": "Empezar gratis",
-        "checkoutUnavailable": "El checkout de pago aún no está activo. Empieza gratis para continuar y mejora cuando abra Standard.",
-        "tagline": "Para sitios en crecimiento",
+        "cta": "Continuar con Standard",
+        "checkoutUnavailable": "Create your workspace with Standard selected. Payment opens in the next step when checkout is available.",
+        "tagline": "For growing websites",
         "quotaUnit": "respuestas cada mes",
-        "priceNote": "Precio previsto listado · el pago aún no está activo"
+        "priceNote": "Listed price · purchase opens soon",
+        "badge": "Mejor lugar para empezar"
       },
       "asideTitle": "Paquetes simples para dueños de sitios",
-      "asideBody": "Empieza con un cupo gratuito de respuestas de por vida. Pasa a Standard o Pro cuando tu sitio necesite capacidad mensual — el checkout se activa en una puerta de facturación posterior.",
+      "asideBody": "Begin with a free lifetime answer allowance. Choose Standard or Pro when your site needs renewing monthly capacity.",
       "pro": {
         "name": "Pro",
-        "tagline": "Para sitios con mucho tráfico",
+        "tagline": "For high-traffic websites",
         "quota": "{quota} respuestas al mes",
         "quotaUnit": "respuestas cada mes",
         "priceMonthly": "{currency} {amount} / mes",
         "priceAnnual": "{currency} {amount} / año",
-        "priceNote": "Precio previsto del catálogo · el pago aún no está activo",
+        "priceNote": "Listed price · purchase opens soon",
         "features": [
-          "10 000 respuestas renovables al mes por licencia de sitio",
-          "El mismo producto Buddy Web — mayor capacidad mensual del catálogo",
-          "Se activa tras un pago verificado cuando el checkout esté disponible"
+          "10,000 renewing answers per month per website license",
+          "Same Buddy Web product — highest listed monthly capacity",
+          "Create your workspace now with Pro preselected"
         ],
-        "cta": "Empezar gratis",
-        "checkoutUnavailable": "El checkout de pago aún no está activo. Empieza gratis y actualiza a Pro cuando el pago esté disponible."
+        "cta": "Continuar con Pro",
+        "checkoutUnavailable": "Create your workspace with Pro selected. Payment opens in the next step when checkout is available."
       }
     },
     "faq": {
@@ -256,7 +257,10 @@
       "errorGeneric": "Algo salió mal. Inténtalo de nuevo.",
       "errorExists": "Ya existe una cuenta con este email. Inicia sesión.",
       "errorRateLimit": "Demasiados intentos. Espera e inténtalo de nuevo.",
-      "errorWebsite": "Introduce una dirección web válida (por ejemplo example.com)."
+      "errorWebsite": "Introduce una dirección web válida (por ejemplo example.com).",
+      "selectedPlanFree": "Paquete seleccionado: Gratis",
+      "selectedPlanStandard": "Paquete seleccionado: Standard — continúa para crear tu espacio",
+      "selectedPlanPro": "Paquete seleccionado: Pro — continúa para crear tu espacio"
     },
     "growthPartners": {
       "title": "Aipify Growth Partners",

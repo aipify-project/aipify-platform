@@ -8629,13 +8629,13 @@
     },
     "pricing": {
       "title": "Start gratis. Oppgrader når du trenger flere svar.",
-      "subtitle": "Eiers bestemte Kompis Web-pakker. Gratis starter uten kort. Standard og Pro er planlagte betalte oppgraderinger — betaling er ikke live ennå.",
-      "plannedNote": "Pakkene følger Kompis Web-katalogen. Live kjøpskasse er ikke aktiv ennå — start gratis for å gå videre.",
+      "subtitle": "Tre Kompis Web-pakker for nettstedeiere. Gratis starter uten kort. Standard og Pro gir månedlig svarkapasitet.",
+      "plannedNote": "Kjøp for Standard og Pro åpner snart. Du kan opprette arbeidsområdet nå med valgt pakke forhåndsvalgt.",
       "free": {
-        "badge": "Beste sted å starte",
+        "badge": "Ingen kort kreves",
         "name": "Gratis",
         "quota": "{quota} svar totalt",
-        "price": "Livstids total · ingen kort · ingen automatisk fornyelse",
+        "price": "NOK 0 · livstid totalt per nettside",
         "features": [
           "150 gratis svar for hele lisensens levetid",
           "Ingen kortregistrering og ingen automatisk fornyelse",
@@ -8653,16 +8653,17 @@
         "features": [
           "2 500 fornyende svar per måned per nettsidlisens",
           "Samme Kompis Web-produkt — mer månedlig kapasitet",
-          "Aktiveres etter verifisert betaling når checkout åpner"
+          "Opprett arbeidsområdet nå med Standard forhåndsvalgt"
         ],
-        "cta": "Start gratis",
-        "checkoutUnavailable": "Betalt kasse er ikke live ennå. Start gratis for å fortsette, og oppgrader når Standard-kassen åpner.",
-        "tagline": "For voksende nettsider",
+        "cta": "Fortsett med Standard",
+        "checkoutUnavailable": "Opprett arbeidsområdet med Standard valgt. Betaling åpner i neste steg når kjøp er tilgjengelig.",
+        "tagline": "For voksende nettsteder",
         "quotaUnit": "svar hver måned",
-        "priceNote": "Oppført planlagt pris · betaling er ikke live ennå"
+        "priceNote": "Oppført pris · kjøp åpner snart",
+        "badge": "BESTE STED Å STARTE"
       },
       "asideTitle": "Enkle pakker for nettstedeiere",
-      "asideBody": "Start med en gratis livstids-kvote for svar. Gå til Standard eller Pro når nettstedet trenger månedlig kapasitet — betaling åpnes i en senere faktureringsport.",
+      "asideBody": "Start med en gratis livstidskvote for svar. Velg Standard eller Pro når nettstedet trenger fornyende månedlig kapasitet.",
       "pro": {
         "name": "Pro",
         "tagline": "For nettsteder med høy trafikk",
@@ -8670,14 +8671,14 @@
         "quotaUnit": "svar hver måned",
         "priceMonthly": "{currency} {amount} / måned",
         "priceAnnual": "{currency} {amount} / år",
-        "priceNote": "Oppført planlagt pris · betaling er ikke live ennå",
+        "priceNote": "Oppført pris · kjøp åpner snart",
         "features": [
           "10 000 fornyende svar per måned per nettstedslisens",
           "Samme Kompis Web-produkt — høyeste listede månedskapasitet",
-          "Aktiveres etter bekreftet betaling når betaling åpnes"
+          "Opprett arbeidsområdet nå med Pro forhåndsvalgt"
         ],
-        "cta": "Start gratis",
-        "checkoutUnavailable": "Betalt utsjekk er ikke live ennå. Start gratis for å fortsette, og oppgrader når Pro-utsjekk åpnes."
+        "cta": "Fortsett med Pro",
+        "checkoutUnavailable": "Opprett arbeidsområdet med Pro valgt. Betaling åpner i neste steg når kjøp er tilgjengelig."
       }
     },
     "faq": {
@@ -8762,7 +8763,10 @@
       "errorGeneric": "Noe gikk galt. Prøv igjen.",
       "errorExists": "Det finnes allerede en konto med denne e-posten. Logg inn i stedet.",
       "errorRateLimit": "For mange forsøk. Vent litt og prøv igjen.",
-      "errorWebsite": "Skriv inn en gyldig nettstedsadresse (for eksempel example.com)."
+      "errorWebsite": "Skriv inn en gyldig nettstedsadresse (for eksempel example.com).",
+      "selectedPlanFree": "Valgt pakke: Gratis",
+      "selectedPlanStandard": "Valgt pakke: Standard — fortsett for å opprette arbeidsområdet",
+      "selectedPlanPro": "Valgt pakke: Pro — fortsett for å opprette arbeidsområdet"
     },
     "growthPartners": {
       "title": "Aipify Growth Partners",

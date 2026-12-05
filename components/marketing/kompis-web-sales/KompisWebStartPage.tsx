@@ -23,9 +23,15 @@ import {
 import { AUTH_REDIRECT_PATHS, buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
 import { createClient } from "@/lib/supabase/client";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
+import {
+  isKompisWebPublicPlanId,
+  readKompisWebSelectedPlan,
+  writeKompisWebSelectedPlan,
+  type KompisWebPublicPlanId,
+} from "@/lib/marketing/kompis-web-sales/plan-cta";
 import "./kompis-web-sales.css";
 
-const BRAND_MARK = "/brand/aipify-kompis-avatar.png";
+const BRAND_MARK = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
 
 type Step = "collect" | "account" | "success";
 
@@ -75,8 +81,17 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<KompisWebPublicPlanId | null>(null);
 
   useEffect(() => {
+    const planFromQuery = search.get("plan");
+    if (isKompisWebPublicPlanId(planFromQuery)) {
+      writeKompisWebSelectedPlan(planFromQuery);
+      setSelectedPlan(planFromQuery);
+    } else {
+      setSelectedPlan(readKompisWebSelectedPlan());
+    }
+
     const handoff = readSignupHandoff();
     if (handoff) {
       const next = fromValues(handoff);
@@ -90,6 +105,7 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
     }
 
     // One-time migration: absorb legacy query prefill, then strip PII from the URL.
+    // Preserve product+plan only when present (no PII).
     const languageRaw = search.get("language");
     const languageValue =
       languageRaw && isPublicFooterEnabledLocale(languageRaw) ? languageRaw : locale;
@@ -110,6 +126,15 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
       router.replace(labels.hrefs.start);
     } else if (search.toString() && (search.get("email") || search.get("company") || search.get("website"))) {
       router.replace(labels.hrefs.start);
+    } else if (
+      search.toString() &&
+      isKompisWebPublicPlanId(search.get("plan")) &&
+      !search.get("email") &&
+      !search.get("company") &&
+      !search.get("website")
+    ) {
+      // Keep plan in session; clean URL so plan is not lost across refresh.
+      router.replace(labels.hrefs.start);
     }
   }, [labels.hrefs.start, locale, router, search]);
 
@@ -117,6 +142,15 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
     () => start.successBody.replace("{email}", email.trim() || "…"),
     [email, start.successBody],
   );
+
+  const selectedPlanNote =
+    selectedPlan === "free"
+      ? start.selectedPlanFree
+      : selectedPlan === "standard"
+        ? start.selectedPlanStandard
+        : selectedPlan === "pro"
+          ? start.selectedPlanPro
+          : null;
 
   function onCollect(event: FormEvent) {
     event.preventDefault();
@@ -236,6 +270,11 @@ export default function KompisWebStartPage({ labels, locale, appName }: Props) {
             <p className="kompis-web-sales-hint" style={{ marginTop: 0 }}>
               {start.collectSubtitle}
             </p>
+            {selectedPlanNote ? (
+              <p className="kompis-web-sales-plan-nocard" style={{ marginBottom: 16 }}>
+                {selectedPlanNote}
+              </p>
+            ) : null}
             <div className="kompis-web-sales-field">
               <label htmlFor="kws-start-email">{labels.signupCard.emailLabel}</label>
               <input
