@@ -7,6 +7,7 @@
 -- after organization sync, using constraint-valid defaults (employee_range='1-5',
 -- organization_type='company'). Empty address fields are filled by authorized
 -- company-address write. Never invent addresses. Never Stripe. Never mutate invoices.
+-- Also sets customers.id explicitly via gen_random_uuid() for environments without DEFAULT.
 -- AUTOMATIC_ROLLBACK=NO · HISTORICAL_INVOICE_MUTATION=NO
 
 create or replace function public.create_platform_portal_customer(p_organization_number text, p_legal_name text, p_display_name text, p_slug text, p_country text DEFAULT NULL::text, p_environment_type text DEFAULT 'production'::text)
@@ -159,7 +160,9 @@ begin
   v_placeholder_email := 'platform-provisioned+' || v_slug || '@noreply.aipify.internal';
   v_timezone := case when v_country = 'NO' then 'Europe/Oslo' else 'UTC' end;
 
+  -- Explicit id: portable across environments where customers.id has no DEFAULT.
   insert into public.customers (
+    id,
     customer_number,
     company_id,
     customer_type,
@@ -173,6 +176,7 @@ begin
     slug,
     timezone
   ) values (
+    gen_random_uuid(),
     v_customer_number,
     v_company_id,
     'company',
@@ -308,7 +312,7 @@ begin
     )
   );
 end;
-$$
+$$;
 
 revoke all on function public.create_platform_portal_customer(
   text, text, text, text, text, text

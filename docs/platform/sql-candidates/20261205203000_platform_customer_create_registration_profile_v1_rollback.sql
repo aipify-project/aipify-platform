@@ -245,7 +245,7 @@ begin
     )
   );
 end;
-$$
+$$;
 
 revoke all on function public.create_platform_portal_customer(
   text, text, text, text, text, text

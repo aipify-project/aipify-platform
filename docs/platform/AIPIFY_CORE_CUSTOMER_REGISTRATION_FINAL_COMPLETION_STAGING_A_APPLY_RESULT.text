@@ -1,0 +1,44 @@
+# STAGING APPLY RESULT — Pack A ensure registration CHECK constraint fix V2
+Date: 2026-12-05 / 2026-12-06
+Environment: Staging auedugihkduoaikfusqe ONLY
+Token used: YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+Feature owner: PLATFORM ADMIN
+SQL_APPLY: YES (once) · ROLLBACK: NOT executed · PRODUCTION: NO
+
+================================================================================
+PREFLIGHT
+================================================================================
+CODE_LIVE accepted: c41f2dc28 (PR #884) both Production projects
+Immutable SQL artifact commit (Pack A bytes): 199ea6427
+SHA256 forward matched sealed:
+  ec910d1316b0bc5807b95f4cea5bc26c2b380f153ce6e06151cc7e2ebccd2a00
+Schema CHECK permitted values match sealed literals employee_range='1-5', organization_type='company'
+UNIQUE(customer_id) · UNIQUE(organization_id) · FKs present
+
+================================================================================
+APPLY
+================================================================================
+CREATE OR REPLACE update_platform_portal_customer_company_address — once
+Post markers: has_valid_employee_range_literal=true · has_valid_organization_type_literal=true
+has_invalid_v1_triple_literal=false · has_ensure_marker=true
+
+================================================================================
+FUNCTIONAL RPC VERIFICATION (actual execution — PASS)
+================================================================================
+1 Existing customer without registration → ensure path used
+2 Company-address save via update_platform_portal_customer_company_address → ok=true, registration_created=true
+3 Same-as-company invoice address persisted on payment_profiles
+4 Reload returned saved street/postal/city/country (+ invoice mirror)
+5 Existing registration untouched fields preserved on street-only update (website/phone/postal/city/country/company_name/organization_number)
+6 Repeat save → registration_created=false · reg_count=1 (no duplicate)
+8 Partial update preserves untouched fields (covered with #5)
+9 Unauthorized (non-admin JWT) → forbidden/platform_admin
+10 Actual RPC execution PASS (not body-only inspection)
+
+Accepted finance corrections: untouched
+No Stripe / financial writes / Production SQL / competing registry
+
+================================================================================
+VERDICT
+================================================================================
+STAGING_A_PASS

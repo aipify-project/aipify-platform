@@ -1,0 +1,83 @@
+# SEALED CONSOLIDATED PRODUCTION YES PACK
+# AIPIFY_CORE_CUSTOMER_REGISTRATION_FINAL_COMPLETION
+Date: 2026-12-06
+Agent: 1
+Status: SEALED — SQL_APPLY=NO until exact owner YES tokens below
+Feature owner: PLATFORM ADMIN
+Prerequisite: Staging A + Staging B PASS on auedugihkduoaikfusqe
+
+================================================================================
+OWNER TOKENS (exact — apply in dependency order)
+================================================================================
+1) YES_PRODUCTION_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+2) YES_PRODUCTION_PLATFORM_CUSTOMER_CREATE_REGISTRATION_PROFILE_V1_20261205
+
+Environment binding (when authorized):
+  Production Supabase project ref: qbcqoixhrvhnuwphefvw ONLY
+  Staging: already applied under Staging tokens (do not re-apply Staging)
+
+SQL_APPLY=NO · DELETE=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO (until tokens)
+AUTOMATIC_ROLLBACK=NO · PRODUCTION_FIXTURES=NO · HISTORICAL_INVOICE_MUTATION=NO
+NO_CUSTOMER_SPECIFIC_SQL · NO_COMPETING_REGISTRY · NO_UNONIGHT_SPECIFIC_IMPL
+
+================================================================================
+CODE_LIVE (ordinary — already accepted)
+================================================================================
+PR #884 · merge c41f2dc28 · both Production Vercel projects LIVE accepted
+
+================================================================================
+STAGING EVIDENCE (prerequisite)
+================================================================================
+Pack A RESULT:
+  docs/platform/AIPIFY_CORE_CUSTOMER_REGISTRATION_FINAL_COMPLETION_STAGING_A_APPLY_RESULT.text
+  Token: YES_STAGING_PLATFORM_COMPANY_ADDRESS_ENSURE_REGISTRATION_PROFILE_CONSTRAINT_FIX_V2_20261205
+  Functional RPC persistence PASS (ensure + same-as-company + reload + no duplicate + unauth deny)
+
+Pack B RESULT:
+  docs/platform/AIPIFY_CORE_CUSTOMER_REGISTRATION_FINAL_COMPLETION_STAGING_B_APPLY_RESULT.text
+  Token: YES_STAGING_PLATFORM_CUSTOMER_CREATE_REGISTRATION_PROFILE_V1_20261205
+  Functional create+registration PASS (after sealed-byte corrections documented there)
+
+================================================================================
+IMMUTABLE ARTIFACTS + SHA256 (Production apply must match these bytes)
+================================================================================
+
+### Pack A — ensure CHECK constraint fix V2 (unchanged from original seal)
+
+| # | File | SHA256 |
+|---|------|--------|
+| A1 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql | ec910d1316b0bc5807b95f4cea5bc26c2b380f153ce6e06151cc7e2ebccd2a00 |
+| A2 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql | 1f710f0fe06b483b0bc475c2b328b58f7bd9f68266e61b5c3dc78e89d0b74bb9 |
+| A3 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql | 254b4ece8b230e7e355b91d16b33758fc0b29097ec971e13977c8ac5f830c0f7 |
+
+Pack A original immutable commit: 199ea642786c76d68ed63940b73f58eac7af8a29
+
+### Pack B — customer create registration profile V1 (corrected sealed bytes)
+
+| # | File | SHA256 |
+|---|------|--------|
+| B1 | docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1.sql | e60b32fd10dc09af77cb4329ea76f4f7dfd1d45db7403c29fcdd0efd34e4c8a0 |
+| B2 | docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1_rollback.sql | f4ec8aea15c23ac9a236855c1a96db437a84794c758776c9c49a956b85e64f43 |
+| B3 | docs/platform/sql-candidates/20261205203000_platform_customer_create_registration_profile_v1_verify_readonly.sql | a6e5ed90e2833b9847bed4ed820cf377dc31d499bb1509236586c45592da977a |
+
+Pack B corrections vs first seal (required):
+- `$$;` terminator
+- explicit `customers.id = gen_random_uuid()` for environments without column DEFAULT
+
+Do NOT apply obsolete forward SHA256 07305b43b73bc5bc6f44cc01128b6d410fa00acd6290c91ef57e676c2649b2f1
+
+Immutable commit for corrected Pack B + this YES pack: (fill after push of this commit)
+
+================================================================================
+PRODUCTION APPLY ORDER (when YES)
+================================================================================
+1. SHA256 preflight all six files vs table above
+2. Apply A1 once → run A3 verify_readonly → functional address ensure on a missing-reg customer
+3. Apply B1 once → run B3 verify_readonly → functional create with registration_profile=true
+4. Confirm AIP-INV-000001 / accepted finance presentation unchanged
+5. No automatic rollback
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+MRR/ARR · Stripe · Staging re-apply · automatic hotfix · synthetic Production fixtures

@@ -1,0 +1,56 @@
+# STAGING APPLY RESULT — Pack B create_platform_portal_customer registration profile V1
+Date: 2026-12-06
+Environment: Staging auedugihkduoaikfusqe ONLY
+Token used: YES_STAGING_PLATFORM_CUSTOMER_CREATE_REGISTRATION_PROFILE_V1_20261205
+Feature owner: PLATFORM ADMIN
+SQL_APPLY: YES (applied; corrected sealed bytes — see below) · ROLLBACK: NOT executed · PRODUCTION: NO
+
+================================================================================
+PREFLIGHT / SEALED BYTE CORRECTIONS (required to execute)
+================================================================================
+Staging previously had NO create_platform_portal_customer overload.
+Registration CHECKs match sealed defaults ('1-5', 'company').
+Deps present: _ppsf258_require_platform_access · _mta_sync_organization_from_customer ·
+  format_customer_number · record_platform_admin_audit_event · is_platform_admin
+Missing on Staging (only used for internal env path): _platform_portal_is_active_super_admin ·
+  _platform_portal_internal_customer_create_authorized — not required for production creates.
+
+Sealed-file corrections before functional PASS (hashes changed from original YES pack):
+1) Missing statement terminator after function body: $$ → $$;
+2) Staging schema drift: customers.id NOT NULL with no DEFAULT (Production has gen_random_uuid()).
+   Insert now sets id = gen_random_uuid() explicitly (portable Core).
+
+Applied forward SHA256 (corrected):
+  e60b32fd10dc09af77cb4329ea76f4f7dfd1d45db7403c29fcdd0efd34e4c8a0
+Rollback SHA256 (terminator fix only):
+  f4ec8aea15c23ac9a236855c1a96db437a84794c758776c9c49a956b85e64f43
+Verify readonly SHA256 (unchanged):
+  a6e5ed90e2833b9847bed4ed820cf377dc31d499bb1509236586c45592da977a
+
+Original pre-correction forward SHA256 (do not use for Production):
+  07305b43b73bc5bc6f44cc01128b6d410fa00acd6290c91ef57e676c2649b2f1
+
+================================================================================
+APPLY
+================================================================================
+CREATE OR REPLACE create_platform_portal_customer(text×6) — once (corrected bytes)
+Markers: onboarding insert · employee_range '1-5' · organization_type 'company' ·
+  returns registration_profile true · explicit gen_random_uuid() for customers.id
+
+================================================================================
+FUNCTIONAL RPC VERIFICATION (actual execution — PASS)
+================================================================================
+7 New customer create → created.registration_profile=true · one registration row ·
+   employee_range='1-5' · organization_type='company' · org row exists
+8 Follow-up company-address fill preserves company_name + organization_number
+9 Unauthorized create (non-admin JWT) → access denied / forbidden class
+10 Actual RPC execution PASS
+
+No invented employee counts / organization types / legal numbers beyond caller inputs +
+constraint-valid structural defaults.
+No Stripe / financial writes / Production SQL / competing registry / UnoNight-specific code.
+
+================================================================================
+VERDICT
+================================================================================
+STAGING_B_PASS
