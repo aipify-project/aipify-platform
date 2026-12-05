@@ -39,13 +39,17 @@ import {
   assertAipifyFooterLocked,
   buildEmailStudioKompisSuggestion,
   buildEmailStudioLibraryLocaleCounts,
+  buildEmailStudioSenderStatus,
+  compareEmailStudioDrafts,
   createEmailStudioDraftFromTemplate,
   defaultEmailStudioDesign,
   duplicateSection,
+  evaluateEmailStudioContrast,
   filterTemplatesByLocaleAvailability,
   gateEmailStudioActivate,
   gateEmailStudioSaveDraft,
   gateEmailStudioTestSend,
+  getEmailStudioDeliveryAnalytics,
   markDraftDirty,
   moveSection,
   previewEmailStudioDraft,
@@ -54,6 +58,7 @@ import {
   resolveStudioCompanyDisplayName,
   sanitizeEmailStudioDesign,
   toggleSectionVisibility,
+  validateEmailStudioActivation,
   type EmailStudioDraft,
   type EmailStudioKompisSuggestion,
   type EmailStudioPreviewMode,
@@ -119,6 +124,9 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
   );
   const [showAddSection, setShowAddSection] = useState(false);
   const [dragSectionId, setDragSectionId] = useState<string | null>(null);
+  const [logoUploadAllowed, setLogoUploadAllowed] = useState(false);
+  const [logoBusy, setLogoBusy] = useState(false);
+  const [compareAgainst, setCompareAgainst] = useState<EmailStudioDraft | null>(null);
   const [historyRows, setHistoryRows] = useState<
     Array<{ id: string; versionStatus: string; revision: string; subject: string; updatedAt: string }>
   >([]);
@@ -127,6 +135,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     let cancelled = false;
     void (async () => {
       try {
+        const logoGate = await fetch("/api/app/sales-partner/branding/logo", {
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        const logoJson = (await logoGate.json().catch(() => ({}))) as { uploadAllowed?: boolean };
+        if (!cancelled) setLogoUploadAllowed(Boolean(logoJson.uploadAllowed));
         const res = await fetch("/api/app/sales-partner/branding", {
           credentials: "same-origin",
           cache: "no-store",
@@ -272,6 +286,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       setActionNotice(studio.draftNote);
       return;
     }
+    const validation = validateEmailStudioActivation(draft);
+    if (!validation.ok) {
+      setActionNotice(studio.activationBlocked);
+      return;
+    }
     setActionBusy(true);
     setActionNotice(null);
     try {
@@ -280,6 +299,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "activate",
+          draft,
           templateKey: draft.templateKey,
           locale: draft.locale,
           expectedRevision: draft.revision,
@@ -292,7 +312,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       };
       if (!res.ok || !json.ok || !json.draft) {
         setActionNotice(
-          json.reason === "conflict" ? studio.draftNote : studio.publishBlocked,
+          json.reason === "validation_failed"
+            ? studio.activationBlocked
+            : json.reason === "conflict"
+              ? studio.draftNote
+              : studio.publishBlocked,
         );
         return;
       }
@@ -300,6 +324,144 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
       setActionNotice(studio.activeNote);
     } finally {
       setActionBusy(false);
+    }
+  }
+
+  async function openFullPreview() {
+    if (!draft) return;
+    setActionBusy(true);
+    try {
+      const res = await fetch("/api/app/sales-partner/email-studio/full-preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draft, branding }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; path?: string };
+      if (res.ok && json.ok && json.path) {
+        window.open(json.path, "_blank", "noopener,noreferrer");
+        return;
+      }
+      setActionNotice(studio.fullPreviewBlocked);
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
+  async function prepareTestSend() {
+    if (!draft) return;
+    setActionBusy(true);
+    try {
+      const res = await fetch("/api/app/sales-partner/email-studio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "test_send",
+          draft,
+          branding,
+          recipient: null,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; reason?: string };
+      setActionNotice(
+        json.ok ? studio.testSendPrepare : studio.testSendBlocked,
+      );
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
+  async function uploadBrandingLogo(file: File) {
+    if (!logoUploadAllowed || logoBusy) return;
+    setLogoBusy(true);
+    setActionNotice(null);
+    try {
+      const prefix = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+      const magic_prefix_b64 = btoa(String.fromCharCode(...prefix));
+      const intent = await fetch("/api/app/sales-partner/branding/logo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "upload_intent",
+          filename: file.name.replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 120),
+          mime: file.type,
+          byte_length: file.size,
+          magic_prefix_b64,
+        }),
+      });
+      const intentJson = (await intent.json().catch(() => ({}))) as {
+        ok?: boolean;
+        signed_url?: string;
+        path?: string;
+        mime?: string;
+        reason?: string;
+      };
+      if (!intent.ok || !intentJson.ok || !intentJson.signed_url || !intentJson.path) {
+        setActionNotice(studio.logoUploadBlocked);
+        return;
+      }
+      const put = await fetch(intentJson.signed_url, {
+        method: "PUT",
+        headers: { "Content-Type": intentJson.mime || file.type },
+        body: file,
+      });
+      if (!put.ok) {
+        setActionNotice(studio.logoUploadBlocked);
+        return;
+      }
+      const patch = await fetch("/api/app/sales-partner/branding", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          companyName: branding?.companyName ?? companyDisplayName,
+          programName: branding?.programName ?? "Sales Partner",
+          primaryColor: branding?.primaryColor ?? "#7C3AED",
+          secondaryColor: branding?.secondaryColor ?? "#6366F1",
+          websiteUrl: branding?.websiteUrl ?? null,
+          supportContact: branding?.supportContact ?? null,
+          replyToEmail: branding?.replyToEmail ?? null,
+          termsUrl: branding?.termsUrl ?? null,
+          privacyUrl: branding?.privacyUrl ?? null,
+          senderDisplayName: branding?.senderDisplayName ?? companyDisplayName,
+          customFromAllowed: Boolean(branding?.customFromAllowed),
+          domainVerified: Boolean(branding?.customFromAllowed),
+          programLocales: branding?.programLocales ?? ["en"],
+          defaultLocale: branding?.defaultLocale ?? "en",
+          socialLinks: branding?.socialLinks ?? [],
+          logoPath: intentJson.path,
+          logoMime: intentJson.mime,
+          logoByteLength: file.size,
+          idempotencyKey: `logo-${Date.now()}`,
+        }),
+      });
+      const patchJson = (await patch.json().catch(() => ({}))) as {
+        saved?: boolean;
+        branding?: SalesPartnerWhiteLabelBranding;
+      };
+      if (patch.ok && patchJson.saved && patchJson.branding) {
+        setBranding(patchJson.branding);
+        setActionNotice(studio.logoUploadReady);
+      } else {
+        setActionNotice(studio.logoUploadBlocked);
+      }
+    } finally {
+      setLogoBusy(false);
+    }
+  }
+
+  async function removeBrandingLogo() {
+    setLogoBusy(true);
+    try {
+      const res = await fetch("/api/app/sales-partner/branding/logo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "remove" }),
+      });
+      if (res.ok) {
+        setBranding((current) => (current ? { ...current, logoPath: null } : current));
+        setActionNotice(studio.logoRemove);
+      }
+    } finally {
+      setLogoBusy(false);
     }
   }
 
@@ -713,6 +875,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               <p className="text-xs text-[color:var(--aipify-text-muted)]">{studio.contrastWarning}</p>
               <div className="space-y-2">
                 <p className="text-xs font-medium">{studio.logoUpload}</p>
+                {branding?.logoPath ? (
+                  <p className="truncate text-xs text-[color:var(--aipify-text-secondary)]">
+                    {branding.logoPath}
+                  </p>
+                ) : null}
                 <label className="flex items-center gap-2 text-xs">
                   <input
                     type="checkbox"
@@ -738,24 +905,84 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                   />
                   {studio.logoUseBranding}
                 </label>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  disabled={!logoUploadAllowed || logoBusy}
+                  className="block w-full text-xs"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) void uploadBrandingLogo(file);
+                    e.currentTarget.value = "";
+                  }}
+                />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={logoBusy || !branding?.logoPath}
+                    className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium disabled:opacity-50"
+                    onClick={() => void removeBrandingLogo()}
+                  >
+                    {studio.logoRemove}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium"
+                    onClick={() =>
+                      patchDraft((current) => ({
+                        ...current,
+                        design: defaultEmailStudioDesign(branding?.primaryColor),
+                      }))
+                    }
+                  >
+                    {studio.resetDesign}
+                  </button>
+                </div>
                 <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                  {studio.logoUploadBlocked}
+                  {logoUploadAllowed ? studio.logoUploadReady : studio.logoUploadBlocked}
                 </p>
-                <button
-                  type="button"
-                  className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium"
-                  onClick={() =>
-                    patchDraft((current) => ({
-                      ...current,
-                      design: defaultEmailStudioDesign(branding?.primaryColor),
-                    }))
-                  }
-                >
-                  {studio.resetDesign}
-                </button>
+                {(() => {
+                  const contrast = evaluateEmailStudioContrast(draft.design);
+                  return (
+                    <p
+                      className={`text-xs ${contrast.allAaPass ? "text-emerald-700" : "text-amber-700"}`}
+                      role="status"
+                    >
+                      {contrast.allAaPass ? studio.contrastPass : studio.contrastFail}
+                    </p>
+                  );
+                })()}
               </div>
               <div className="space-y-1">
                 <p className="text-xs font-semibold">{studio.senderSettingsTitle}</p>
+                {(() => {
+                  const sender = buildEmailStudioSenderStatus(branding);
+                  const domainLabel =
+                    sender.domainStatus === "verified"
+                      ? studio.domainVerified
+                      : sender.domainStatus === "pending_verification"
+                        ? studio.domainPending
+                        : studio.domainNotConfigured;
+                  return (
+                    <>
+                      <p className="text-xs text-[color:var(--aipify-text-secondary)]">
+                        {domainLabel}
+                        {sender.replyTo ? ` · ${sender.replyTo}` : ""}
+                      </p>
+                      <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                        SPF/DKIM/DMARC: unknown · {studio.dnsInstructions}
+                      </p>
+                      <button
+                        type="button"
+                        disabled
+                        title={studio.dnsInstructions}
+                        className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-1.5 text-xs font-medium opacity-60"
+                      >
+                        {studio.verifyDomain}
+                      </button>
+                    </>
+                  );
+                })()}
                 <p className="text-xs text-[color:var(--aipify-text-muted)]">
                   {studio.senderSettingsNote}
                 </p>
@@ -834,9 +1061,9 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               </button>
               <button
                 type="button"
-                title={studio.fullPreviewBlocked}
-                disabled
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium opacity-60"
+                disabled={actionBusy}
+                onClick={() => void openFullPreview()}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium disabled:opacity-50"
               >
                 <Eye className="h-4 w-4" aria-hidden />
                 {studio.fullPreview}
@@ -1141,9 +1368,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
           </button>
           <button
             type="button"
-            disabled
-            title={studio.testSendBlocked}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium opacity-60"
+            disabled={actionBusy}
+            title={testGate.allowed ? studio.testSendPrepare : studio.testSendBlocked}
+            onClick={() => void prepareTestSend()}
+            className={`inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium ${
+              !testGate.allowed ? "opacity-60" : ""
+            }`}
           >
             <Send className="h-4 w-4" aria-hidden />
             {studio.sendTest}
@@ -1169,13 +1399,62 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               </p>
               <ul className="space-y-1 text-xs text-[color:var(--aipify-text-secondary)]">
                 {historyRows.slice(0, 8).map((row) => (
-                  <li key={row.id}>
-                    {row.versionStatus} · {row.subject} · {row.updatedAt}
+                  <li key={row.id} className="flex flex-wrap items-center gap-2">
+                    <span>
+                      {row.versionStatus} · {row.subject} · {row.updatedAt}
+                    </span>
+                    <button
+                      type="button"
+                      className="rounded-lg border border-[color:var(--aipify-border)] px-2 py-0.5 text-[11px] font-medium"
+                      onClick={() => {
+                        // Compare current editor draft against the historical subject snapshot
+                        // until full version body fetch by id is available from Core.
+                        setCompareAgainst({
+                          ...draft,
+                          subject: row.subject,
+                          versionStatus:
+                            row.versionStatus === "active"
+                              ? "active"
+                              : row.versionStatus === "draft"
+                                ? "draft"
+                                : "original",
+                          revision: row.revision,
+                        });
+                      }}
+                    >
+                      {studio.compareVersions}
+                    </button>
                   </li>
                 ))}
               </ul>
+              {compareAgainst ? (
+                <p className="text-xs text-[color:var(--aipify-text-secondary)]">
+                  {studio.compareChanged.replace(
+                    "{count}",
+                    String(compareEmailStudioDrafts(compareAgainst, draft).changedCount),
+                  )}
+                </p>
+              ) : null}
             </div>
           ) : null}
+          <div className="w-full space-y-1 rounded-xl border border-[color:var(--aipify-border)] p-3">
+            <p className="text-xs font-semibold">{studio.analyticsTitle}</p>
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">{studio.analyticsUnavailable}</p>
+            {(() => {
+              const analytics = getEmailStudioDeliveryAnalytics();
+              const live = analytics.metrics.filter((m) => m.availability !== "unavailable");
+              if (!live.length) return null;
+              return (
+                <ul className="grid gap-1 text-xs text-[color:var(--aipify-text-secondary)] sm:grid-cols-3">
+                  {live.map((metric) => (
+                    <li key={metric.id}>
+                      {metric.id}: {metric.value ?? 0}
+                    </li>
+                  ))}
+                </ul>
+              );
+            })()}
+          </div>
         </div>
 
         <ProductOfAipifyFooter module="sales_partner" contentKey="email_studio_v1" />

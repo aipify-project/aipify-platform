@@ -18,6 +18,11 @@ import {
   readEmailStudioVersionHistory,
   readEmailStudioWorkingVersion,
 } from "@/lib/email-studio/core-rpc-read";
+import { prepareEmailStudioTestSend } from "@/lib/email-studio/test-send";
+import { buildEmailStudioKompisSuggestion } from "@/lib/email-studio/kompis-assist";
+import { validateEmailStudioActivation } from "@/lib/email-studio/activation-validation";
+import { getEmailStudioDeliveryAnalytics } from "@/lib/email-studio/delivery-analytics";
+import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
 
 export const dynamic = "force-dynamic";
 
@@ -148,6 +153,12 @@ export async function POST(request: Request) {
       templateKey?: string;
       locale?: string;
       expectedRevision?: string | null;
+      branding?: SalesPartnerWhiteLabelBranding | null;
+      recipient?: string | null;
+      environment?: "staging" | "production";
+      kompisAction?: string;
+      kompisField?: "subject" | "body" | "heading" | "signature";
+      kompisText?: string;
     };
     const action = typeof body.action === "string" ? body.action.trim() : "";
 
@@ -178,8 +189,15 @@ export async function POST(request: Request) {
         typeof body.expectedRevision === "string"
           ? body.expectedRevision
           : body.draft?.revision;
-      if (!templateKey || !locale || !expectedRevision) {
+      if (!templateKey || !locale || !expectedRevision || !body.draft) {
         return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      const validation = validateEmailStudioActivation(body.draft);
+      if (!validation.ok) {
+        return NextResponse.json(
+          { ok: false, reason: "validation_failed", validation },
+          { status: 400 },
+        );
       }
       const activated = await activateEmailStudioDraft({
         organizationId: access.organizationId,
@@ -198,7 +216,55 @@ export async function POST(request: Request) {
         ok: true,
         draft: storedVersionToDraft(activated.value),
         version: activated.value,
+        validation,
       });
+    }
+
+    if (action === "test_send") {
+      if (!body.draft) {
+        return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      const prepared = prepareEmailStudioTestSend({
+        draft: body.draft,
+        branding: body.branding ?? null,
+        recipient: body.recipient,
+        environment: body.environment,
+      });
+      if (!prepared.ok) {
+        return NextResponse.json(prepared, { status: 403 });
+      }
+      return NextResponse.json(prepared);
+    }
+
+    if (action === "assist") {
+      const kompisAction = body.kompisAction;
+      const field = body.kompisField ?? "body";
+      const text = typeof body.kompisText === "string" ? body.kompisText : body.draft?.body ?? "";
+      if (
+        !kompisAction ||
+        !["improve_text", "translate", "more_professional", "more_personal", "shorter", "propose_subject"].includes(
+          kompisAction,
+        )
+      ) {
+        return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      const suggestion = buildEmailStudioKompisSuggestion({
+        action: kompisAction as
+          | "improve_text"
+          | "translate"
+          | "more_professional"
+          | "more_personal"
+          | "shorter"
+          | "propose_subject",
+        field,
+        text,
+        targetLocale: body.draft?.locale ?? body.locale ?? "en",
+      });
+      return NextResponse.json({ ok: true, suggestion });
+    }
+
+    if (action === "analytics") {
+      return NextResponse.json({ ok: true, analytics: getEmailStudioDeliveryAnalytics() });
     }
 
     if (action === "restore") {

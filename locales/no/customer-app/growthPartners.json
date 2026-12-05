@@ -1473,7 +1473,21 @@
       "hiddenSection": "Skjult",
       "contrastWarning": "Kontroller kontrast for lesbarhet, særlig lys tekst på gull.",
       "fullPreview": "Åpne full forhåndsvisning",
-      "fullPreviewBlocked": "Fullside forhåndsvisning av ulagret utkast er ikke aktivert i denne fullføringsrunden."
+      "fullPreviewBlocked": "Fullside forhåndsvisning av ulagret utkast er ikke aktivert i denne fullføringsrunden.",
+      "compareVersions": "Sammenlign versjoner",
+      "compareChanged": "{count} felt endret",
+      "contrastPass": "Kontrasten ser lesbar ut",
+      "contrastFail": "Forbedre kontrasten før aktivering — særlig lys tekst på gull",
+      "activationBlocked": "Malen kan ikke aktiveres før nødvendige felt er rettet.",
+      "analyticsTitle": "Leveringsoversikt",
+      "analyticsUnavailable": "Leveringsmålinger er utilgjengelige til en autoritativ leveringskilde er koblet til.",
+      "domainNotConfigured": "Avsenderdomene er ikke konfigurert",
+      "domainPending": "Venter på domeneverifisering",
+      "domainVerified": "Avsenderdomene er verifisert",
+      "verifyDomain": "Verifiser domene",
+      "dnsInstructions": "DNS-instruksjoner blir tilgjengelige etter eksakt eier-YES for leverandør-/DNS-skriving. SPF, DKIM og DMARC forblir ukjent til da.",
+      "testSendPrepare": "Forbered testsending",
+      "logoUploadReady": "Logoopplasting er klar for dette arbeidsområdet."
     }
   }
 }

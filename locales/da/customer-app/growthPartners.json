@@ -1473,7 +1473,21 @@
       "hiddenSection": "Hidden",
       "contrastWarning": "Check contrast for readability, especially light text on gold.",
       "fullPreview": "Open full preview",
-      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass."
+      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass.",
+      "compareVersions": "Sammenlign versioner",
+      "compareChanged": "{count} felter ændret",
+      "contrastPass": "Kontrasten ser læsbar ud",
+      "contrastFail": "Forbedr kontrasten før aktivering — særligt lys tekst på guld",
+      "activationBlocked": "Skabelonen kan ikke aktiveres, før påkrævede felter er rettet.",
+      "analyticsTitle": "Leveringsoversigt",
+      "analyticsUnavailable": "Leveringsmålinger er utilgængelige, indtil en autoritativ leveringskilde er tilsluttet.",
+      "domainNotConfigured": "Afsenderdomæne er ikke konfigureret",
+      "domainPending": "Afventer domæneverificering",
+      "domainVerified": "Afsenderdomæne verificeret",
+      "verifyDomain": "Verificer domæne",
+      "dnsInstructions": "DNS-instruktioner bliver tilgængelige efter eksakt ejer-YES for udbyder-/DNS-skrivning. SPF, DKIM og DMARC forbliver ukendte indtil da.",
+      "testSendPrepare": "Forbered testforsendelse",
+      "logoUploadReady": "Logo-upload er klar til dette arbejdsområde."
     }
   }
 }

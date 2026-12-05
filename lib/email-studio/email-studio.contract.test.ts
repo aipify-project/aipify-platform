@@ -8,19 +8,27 @@ import {
   assertAipifyFooterLocked,
   buildEmailStudioKompisSuggestion,
   buildEmailStudioLibraryLocaleCounts,
+  buildEmailStudioSenderStatus,
+  compareEmailStudioDrafts,
   createEmailStudioDraftFromTemplate,
   duplicateSection,
+  emailStudioKompisProviderContract,
+  evaluateEmailStudioContrast,
   filterTemplatesByLocaleAvailability,
   gateEmailStudioActivate,
   gateEmailStudioSaveDraft,
   gateEmailStudioTestSend,
+  getEmailStudioDeliveryAnalytics,
   moveSection,
   previewEmailStudioDraft,
   removeOptionalSection,
   resolveStudioCompanyDisplayName,
   sanitizeEmailStudioDesign,
   toggleSectionVisibility,
+  validateEmailStudioActivation,
 } from "./index";
+import { gateEmailStudioBrandingLogoUpload } from "./branding-logo";
+import { prepareEmailStudioTestSend } from "./test-send";
 import { listMerchantProgramEmailTemplates } from "@/lib/sales-partner-commercial-product/email-templates";
 import { salesPartnerEmailSendGates } from "@/lib/sales-partner-commercial-product/email-engine";
 
@@ -147,5 +155,41 @@ const translate = buildEmailStudioKompisSuggestion({
 });
 assert.equal(translate.provider, "mock");
 assert.match(translate.suggested, /\[NO draft\]/);
+assert.equal(translate.paidActivated, false);
+assert.equal(emailStudioKompisProviderContract().executesPaidCalls, false);
+assert.equal(emailStudioKompisProviderContract().intelligenceTask, "email_draft");
+
+const contrast = evaluateEmailStudioContrast(editable.design);
+assert.equal(typeof contrast.allAaPass, "boolean");
+assert.ok(contrast.pairs.length >= 4);
+
+const activation = validateEmailStudioActivation(editable);
+assert.equal(activation.ok, true);
+
+const compare = compareEmailStudioDrafts(editable, {
+  ...editable,
+  subject: "Changed subject",
+});
+assert.equal(compare.changedCount >= 1, true);
+
+const analytics = getEmailStudioDeliveryAnalytics();
+assert.equal(analytics.note, "metrics_unavailable_until_delivery_source");
+assert.ok(analytics.metrics.every((m) => m.availability === "unavailable" && m.value === null));
+
+const sender = buildEmailStudioSenderStatus(null);
+assert.equal(sender.dnsWritesAllowed, false);
+assert.equal(sender.verifyActionAllowed, false);
+
+const logoGate = gateEmailStudioBrandingLogoUpload();
+assert.equal(typeof logoGate.ok, "boolean");
+
+const testPrep = prepareEmailStudioTestSend({
+  draft: editable,
+  recipient: "owner@example.com",
+});
+assert.equal(testPrep.ok, false);
+if (!testPrep.ok) {
+  assert.ok(testPrep.reason === "test_send_closed" || testPrep.reason === "transport_closed");
+}
 
 console.log("email-studio.contract.test.ts: PASS");

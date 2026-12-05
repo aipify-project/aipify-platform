@@ -918,7 +918,21 @@
       "hiddenSection": "Hidden",
       "contrastWarning": "Check contrast for readability, especially light text on gold.",
       "fullPreview": "Open full preview",
-      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass."
+      "fullPreviewBlocked": "Full-page draft preview URL is not enabled in this completion pass.",
+      "compareVersions": "Comparar versiones",
+      "compareChanged": "{count} campos modificados",
+      "contrastPass": "El contraste se ve legible",
+      "contrastFail": "Mejora el contraste antes de activar — especialmente texto claro sobre dorado",
+      "activationBlocked": "No se puede activar la plantilla hasta corregir los campos obligatorios.",
+      "analyticsTitle": "Resumen de entrega",
+      "analyticsUnavailable": "Las métricas de entrega no están disponibles hasta conectar una fuente autorizada.",
+      "domainNotConfigured": "Dominio de remitente no configurado",
+      "domainPending": "Esperando verificación del dominio",
+      "domainVerified": "Dominio de remitente verificado",
+      "verifyDomain": "Verificar dominio",
+      "dnsInstructions": "Las instrucciones DNS estarán disponibles tras un YES exacto del propietario para escrituras de proveedor/DNS. SPF, DKIM y DMARC seguirán desconocidos hasta entonces.",
+      "testSendPrepare": "Preparar envío de prueba",
+      "logoUploadReady": "La carga de logo está lista para este espacio de trabajo."
     }
   }
 }
