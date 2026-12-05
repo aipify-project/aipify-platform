@@ -97,8 +97,12 @@ export type PlatformPortalDashboardHubLabels = {
   openUpdates: string;
   chartTableAlt: string;
   chartUnavailableTitle: string;
+  salesTrendTitle: string;
   productRevenueUnavailable: string;
   mrrArrUnavailable: string;
+  mrrArrTitle: string;
+  mrrLabel: string;
+  arrLabel: string;
   supportResolved: string;
   tabs: {
     overview: string;
