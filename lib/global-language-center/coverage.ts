@@ -1,36 +1,28 @@
 /**
  * Namespace translation coverage vs English baseline (file-backed locales/).
  * Marks missing keys; does not call paid providers.
+ *
+ * Keep Node fs/path behind runtime require so Turbopack does not NFT-trace
+ * filesystem walks into client Knowledge Center chunks. Import this leaf from
+ * server/API code only — not from the client-safe package barrel.
  */
 
-import { readdirSync, readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
 import { LOCALES, type Locale } from "@/lib/i18n/config";
 import { buildSourceFingerprint } from "./translation-status";
+import type { CoverageScanResult, LocaleCoverageRow } from "./coverage-types";
 import type { TranslationUnitRecord } from "./types";
 
-export type LocaleCoverageRow = {
-  localeId: string;
-  namespace: string;
-  baselineKeys: number;
-  presentKeys: number;
-  missingKeys: number;
-  completenessPct: number;
-};
+export type { CoverageScanResult, LocaleCoverageRow } from "./coverage-types";
 
-export type CoverageScanResult = {
-  scannedAt: string;
-  baselineLocale: "en";
-  rows: LocaleCoverageRow[];
-  staleUnits: TranslationUnitRecord[];
-  totalsByLocale: Array<{
-    localeId: string;
-    baselineKeys: number;
-    presentKeys: number;
-    missingKeys: number;
-    completenessPct: number;
-  }>;
-};
+function nodeFs(): typeof import("node:fs") {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require("node:fs") as typeof import("node:fs");
+}
+
+function nodePath(): typeof import("node:path") {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  return require("node:path") as typeof import("node:path");
+}
 
 function flattenKeys(value: unknown, prefix = ""): string[] {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
@@ -48,7 +40,13 @@ function flattenKeys(value: unknown, prefix = ""): string[] {
   return keys;
 }
 
-function loadNamespaceJson(locale: string, namespace: string, localesRoot: string): Record<string, unknown> | null {
+function loadNamespaceJson(
+  locale: string,
+  namespace: string,
+  localesRoot: string,
+): Record<string, unknown> | null {
+  const { existsSync, readFileSync } = nodeFs();
+  const { join } = nodePath();
   const path = join(localesRoot, locale, `${namespace}.json`);
   if (!existsSync(path)) return null;
   try {
@@ -59,6 +57,8 @@ function loadNamespaceJson(locale: string, namespace: string, localesRoot: strin
 }
 
 function discoverNamespaces(localesRoot: string): string[] {
+  const { existsSync, readdirSync } = nodeFs();
+  const { join } = nodePath();
   const enDir = join(localesRoot, "en");
   if (!existsSync(enDir)) return [];
   return readdirSync(enDir)
@@ -72,6 +72,7 @@ export function scanLocaleCoverage(options?: {
   locales?: readonly string[];
   namespaces?: readonly string[];
 }): CoverageScanResult {
+  const { join } = nodePath();
   const localesRoot = options?.localesRoot ?? join(process.cwd(), "locales");
   const locales = options?.locales ?? (LOCALES as readonly string[]);
   const namespaces = options?.namespaces ?? discoverNamespaces(localesRoot);

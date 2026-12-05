@@ -1,0 +1,90 @@
+AIPIFY GLOBAL LANGUAGE CENTER V1 — Agent 3 — PREPARED APPROVALS (Y2–Y6)
+Status: PREPARED — not executable until separate exact owner YES per item
+Date: 2026-12-05
+SQL_APPLY=NO · PAID_API_CALLS=NO · GSC_WRITES=NO · CANONICAL_MIGRATION=NO · EMAIL_SEND=NO
+
+======================================================================
+Y2 — OPENAI TRANSLATION (prepared; no paid calls / no new secrets)
+======================================================================
+Integration path:
+  lib/global-language-center/translation-provider.ts
+  routes via lib/intelligence/selectModelProfile (Aipify Intelligence)
+  mock path remains lib/global-language-center/translation-adapter.ts
+
+Recommended cost-effective model (API): gpt-4o-mini
+  Input $0.15 / 1M · Output $0.60 / 1M (OpenAI standard pricing page, as of 2026-12-05)
+Budget nano option: gpt-5-nano ($0.05 / $0.40)
+Stronger quality option: gpt-5-mini ($0.25 / $2.00)
+
+Estimated cost per 1000 short UI entries (≈120 in + 140 out tokens):
+  ~$0.102 USD on gpt-4o-mini (verify before paid YES)
+
+Batch strategy:
+  max 40 units/chunk · dry-run required · idempotency source_hash+target+namespace+key
+  default budgets $25/day · $250/month · stop at limit
+
+Coordinate with Agent 5: shared source_hash/version + external_id family; never send credentials/tokens.
+
+Still required for activation YES (separate pack later):
+  - Server secret (suggested AipIFY_OPENAI_API_KEY) via secret manager
+  - Exact model snapshot lock
+  - Staging paid dry-run budget ceiling
+  - Production paid enablement
+
+======================================================================
+Y3 — GOOGLE SEARCH CONSOLE (read-only prepared; writes separate)
+======================================================================
+Code:
+  lib/global-language-center/gsc-readiness.ts
+  Current sitemap inventory from app/sitemap.ts
+
+Read-only status: unavailable until owner connects property credentials.
+WritesAllowed=false always in current code.
+
+Owner setup instructions (in UI bundle.gsc.setupInstructions):
+  1) Verify property https://aipify.ai
+  2) Store OAuth/service credentials server-side only
+  3) Enable read-only sitemap list + URL inspection GET after credential YES
+  4) Sitemap submit / indexing writes require SEPARATE exact YES
+
+Protected write YES (future): sitemap submit + URL inspection write only.
+
+======================================================================
+Y4 — INTERNATIONAL SEO (inventory + dynamic routing prepared)
+======================================================================
+Inventory:
+  lib/global-language-center/seo-inventory.ts
+  Live sitemap paths are host-root (no /no|/da prefixes yet)
+  Dynamic resolver: lib/global-language-center/public-routing.ts
+  Proposed /dk|/se|/ua fail closed
+  Hreflang policy: reciprocal only for distinct published 200 URLs (V11 honesty)
+
+Canonical migration NOT prepared as executable apply — requires owner migration plan + YES.
+
+======================================================================
+Y5 — KNOWLEDGE INTEGRATION (reuse Agent 5; do not apply legacy FAQ family)
+======================================================================
+Agent 5 Production/durable identity:
+  external_id on knowledge_evolution_articles
+  categories: platform_knowledge_categories candidate
+  Docs: docs/platform/AIPIFY_PLATFORM_KNOWLEDGE_CATEGORY_IDENTITY_YES_PACK_V1.text
+  SQL: docs/platform/sql-candidates/20261205193000_platform_knowledge_category_identity_core_v1.sql
+
+Agent 3 contract now sets familyIdField=external_id
+Legacy NOT_APPLIED website_kompis FAQ translation_group_id candidates:
+  DO NOT APPLY without separate necessity/compatibility verification.
+  No duplicate knowledge identity architecture.
+
+======================================================================
+Y6 — EMAIL AND NOTIFICATIONS (locale only; send blocked)
+======================================================================
+Code:
+  lib/global-language-center/email-studio-locale.ts
+  planEmailStudioLocale + planSupportReplyLocales
+  Integrates Email Studio gates (test-send remains closed) + Support bilingual preview
+
+EMAIL_SEND=NO · transport/test-send remain fail-closed.
+
+======================================================================
+END OF PREPARED APPROVALS
+======================================================================

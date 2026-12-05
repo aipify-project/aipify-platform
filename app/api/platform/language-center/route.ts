@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import {
-  appendHistory,
-  buildLanguageCenterBundle,
-  previewBilingualSupportMessage,
-  runTranslationBatch,
-  upsertDraftLocale,
-  type MetadataLocaleInput,
-} from "@/lib/global-language-center";
+import { buildLanguageCenterBundle } from "@/lib/global-language-center/center-bundle";
+import { LANGUAGE_CENTER_RPC, interpretLanguageCenterRpcError } from "@/lib/global-language-center/core-rpc";
+import { appendHistory, upsertDraftLocale } from "@/lib/global-language-center/draft-store";
+import { planSupportReplyLocales } from "@/lib/global-language-center/email-studio-locale";
+import type { MetadataLocaleInput } from "@/lib/global-language-center/locale-registry";
+import { runTranslationBatch } from "@/lib/global-language-center/translation-adapter";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +30,29 @@ export async function GET() {
   try {
     const access = await requirePlatformAdmin();
     if ("error" in access && access.error) return access.error;
-    return NextResponse.json(buildLanguageCenterBundle(), { headers: NO_STORE });
+    const bundle = buildLanguageCenterBundle();
+
+    const { data, error } = await access.supabase!.rpc(LANGUAGE_CENTER_RPC.getBundle);
+    if (!error && data) {
+      return NextResponse.json(
+        {
+          ...bundle,
+          durable: data,
+          durablePersistenceAvailable: true,
+        },
+        { headers: NO_STORE },
+      );
+    }
+
+    const missing = interpretLanguageCenterRpcError(error?.message).missing;
+    return NextResponse.json(
+      {
+        ...bundle,
+        durablePersistenceAvailable: false,
+        durablePersistenceReason: missing ? "rpc_missing_awaiting_staging_yes" : "rpc_error",
+      },
+      { headers: NO_STORE },
+    );
   } catch {
     return NextResponse.json(
       { error: "Failed to load Language Center" },
@@ -64,12 +84,46 @@ export async function POST(request: Request) {
         customerActive: false,
         publicEnabled: false,
       };
+
+      const { data: durable, error: durableError } = await access.supabase!.rpc(
+        LANGUAGE_CENTER_RPC.upsertLanguage,
+        {
+          p_payload: {
+            locale_id: input.id,
+            bcp47: input.bcp47,
+            display_name: input.displayName,
+            native_name: input.nativeName,
+            direction: input.direction,
+            status: "draft",
+          },
+        },
+      );
+      if (!durableError && durable) {
+        return NextResponse.json(
+          {
+            ok: true,
+            durable: true,
+            draft: durable,
+            bundle: buildLanguageCenterBundle(),
+          },
+          { headers: NO_STORE },
+        );
+      }
+
       const result = upsertDraftLocale(input, access.user!.id);
       if (!result.ok) {
         return NextResponse.json({ error: result.error }, { status: 400, headers: NO_STORE });
       }
       return NextResponse.json(
-        { ok: true, draft: result.draft, bundle: buildLanguageCenterBundle() },
+        {
+          ok: true,
+          durable: false,
+          durablePersistenceReason: interpretLanguageCenterRpcError(durableError?.message).missing
+            ? "rpc_missing_awaiting_staging_yes"
+            : "rpc_error_fallback_process_store",
+          draft: result.draft,
+          bundle: buildLanguageCenterBundle(),
+        },
         { headers: NO_STORE },
       );
     }
@@ -95,11 +149,8 @@ export async function POST(request: Request) {
     }
 
     if (action === "preview_bilingual_support") {
-      const preview = previewBilingualSupportMessage({
+      const planned = planSupportReplyLocales({
         originalText: String(payload.originalText ?? ""),
-        originalLocaleId: payload.originalLocaleId
-          ? String(payload.originalLocaleId)
-          : null,
         staffUiLocale: String(payload.staffUiLocale ?? "en"),
         recipientPreferredLocale: payload.recipientPreferredLocale
           ? String(payload.recipientPreferredLocale)
@@ -108,7 +159,15 @@ export async function POST(request: Request) {
           ? String(payload.organizationDefaultLocale)
           : null,
       });
-      return NextResponse.json({ ok: true, preview }, { headers: NO_STORE });
+      return NextResponse.json(
+        {
+          ok: true,
+          preview: planned.preview,
+          emailPlan: planned.emailPlan,
+          sendAllowed: false,
+        },
+        { headers: NO_STORE },
+      );
     }
 
     if (action === "refresh_coverage") {
