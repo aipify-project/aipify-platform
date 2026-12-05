@@ -77,7 +77,17 @@ export type PortfolioLabels = {
   kpiCustomerRelationship: string;
   kpiActiveProducts: string;
   kpiFixedCosts: string;
+  kpiOpenInvoices: string;
   kpiPaymentStatus: string;
+  valueUnverified: string;
+  fixedCostsHint: string;
+  openInvoicesHint: string;
+  openInvoicesUnavailable: string;
+  productAgreementsTitle: string;
+  agreementPlanLabel: string;
+  agreementRenewalLabel: string;
+  salesPartnerMonthlyHint: string;
+  salesPartnerMonthlySeparate: string;
   actionAddWebsite: string;
   actionPaymentInfo: string;
   exploreStoreLink: string;
@@ -200,7 +210,17 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     kpiCustomerRelationship: t(`${NS}.kpiCustomerRelationship`),
     kpiActiveProducts: t(`${NS}.kpiActiveProducts`),
     kpiFixedCosts: t(`${NS}.kpiFixedCosts`),
+    kpiOpenInvoices: t(`${NS}.kpiOpenInvoices`),
     kpiPaymentStatus: t(`${NS}.kpiPaymentStatus`),
+    valueUnverified: t(`${NS}.valueUnverified`),
+    fixedCostsHint: t(`${NS}.fixedCostsHint`),
+    openInvoicesHint: t(`${NS}.openInvoicesHint`),
+    openInvoicesUnavailable: t(`${NS}.openInvoicesUnavailable`),
+    productAgreementsTitle: t(`${NS}.productAgreementsTitle`),
+    agreementPlanLabel: t(`${NS}.agreementPlanLabel`),
+    agreementRenewalLabel: t(`${NS}.agreementRenewalLabel`),
+    salesPartnerMonthlyHint: t(`${NS}.salesPartnerMonthlyHint`),
+    salesPartnerMonthlySeparate: t(`${NS}.salesPartnerMonthlySeparate`),
     actionAddWebsite: t(`${NS}.actionAddWebsite`),
     actionPaymentInfo: t(`${NS}.actionPaymentInfo`),
     exploreStoreLink: t(`${NS}.exploreStoreLink`),

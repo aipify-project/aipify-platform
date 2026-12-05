@@ -9,6 +9,8 @@ export const MERCHANT_LEDGER_RPC = {
   listCommissionLedger: "list_sales_partner_merchant_commission_ledger",
   listSettlements: "list_sales_partner_merchant_settlements",
   listSellerOverview: "list_sales_partner_merchant_seller_overview",
+  /** Company aggregate — not personal seller overview. Candidate until YES-applied. */
+  listCompanySellerResults: "list_sales_partner_merchant_company_seller_results",
   createSettlement: "create_sales_partner_merchant_settlement",
   transitionSettlement: "transition_sales_partner_merchant_settlement",
 } as const;

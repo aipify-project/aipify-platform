@@ -1,0 +1,53 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1_YES_PACK
+Agent 4 | 2026-12-05 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
+Closes Agent 2 #802 dependency: company-level seller results Core read.
+No Stripe · payouts · email · Production fixtures under this pack.
+
+────────────────────────────────────────
+SCOPE
+────────────────────────────────────────
+ADD company aggregate RPC only.
+DO NOT replace personal list_sales_partner_merchant_seller_overview.
+DO NOT change earned/settlement money semantics.
+DO NOT activate payouts.
+APP typed contract + thin API already ship in code (fail-closed until RPC applied).
+
+────────────────────────────────────────
+FORWARD
+────────────────────────────────────────
+file=supabase/migrations/candidates/20261205013000_sales_partner_merchant_company_seller_results_v1.sql
+sha256=c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac
+
+────────────────────────────────────────
+ROLLBACK (non-destructive)
+────────────────────────────────────────
+file=scripts/production/scc-company-seller-results-v1-rollback-nondestructive.sql
+sha256=a213444da8f44868e93d4878197c3dbab1a67654b7a238e39f02d5395ce366b7
+Drops RPC only. Preserves economic + audit history.
+
+────────────────────────────────────────
+INSTALL ORDER
+────────────────────────────────────────
+1) Read-only preflight: V2 integrity present; assert_write_actor present; company RPC absent
+2) Apply forward candidate (exact sha)
+3) Postflight: RPC exists; provolatile stable; anon execute=false; authenticated execute=true
+4) Optional Staging synthetic multi-seller QA (separate) — no Prod fixtures
+5) STOP — App already fail-closed until RPC LIVE
+
+────────────────────────────────────────
+OWNER TOKEN
+────────────────────────────────────────
+YES Staging|Production SCC company seller results Core V1:
+  target=<auedugihkduoaikfusqe|qbcqoixhrvhnuwphefvw>
+  allow=SQL_COMPANY_SELLER_RESULTS_READER
+  file=supabase/migrations/candidates/20261205013000_sales_partner_merchant_company_seller_results_v1.sql
+  sha256=c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac
+  rollback=scripts/production/scc-company-seller-results-v1-rollback-nondestructive.sql
+  rollback_sha256=a213444da8f44868e93d4878197c3dbab1a67654b7a238e39f02d5395ce366b7
+  payouts=NO
+  stripe=NO
+  email=NO
+  fixtures=NO
+
+EXECUTED=false · STOP until owner YES · no SQL apply under RESULT alone
