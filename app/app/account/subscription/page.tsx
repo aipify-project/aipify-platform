@@ -104,8 +104,9 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
         paymentProfile,
         stripeCheckout,
       });
-      // Prefer verified/partial customer data; suppress placeholders; show gaps honestly.
-      if (best.quality === "registered" || best.quality === "partial") {
+      // Only a complete legal billing profile is shown as the invoice address.
+      // Partial Stripe checkout (e.g. postal+country) must not appear as verified.
+      if (best.isCompleteLegalBillingProfile) {
         paymentAddress = {
           street: best.street,
           postalCode: best.postalCode,

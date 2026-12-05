@@ -98,6 +98,14 @@ export type CommercialInvoiceProfileRead = {
   country: string | null;
   source: "payment_profile" | "registration" | "stripe_checkout_customer_details" | "none";
   placeholderSuppressed: boolean;
+  /** Fields still missing for a complete legal billing profile. */
+  missingFields: Array<"street" | "postalCode" | "city" | "country">;
+  /**
+   * True only when quality=registered (complete street+postal+city+country).
+   * Partial Stripe checkout (e.g. 5008/NO) must stay false — Agent 2 must not
+   * present partial as a verified legal invoice profile.
+   */
+  isCompleteLegalBillingProfile: boolean;
 };
 
 export type Agent2CommercialReadModel = {
@@ -231,6 +239,8 @@ export function emptyAgent2CommercialReadModel(
       country: null,
       source: "none",
       placeholderSuppressed: false,
+      missingFields: ["street", "postalCode", "city", "country"],
+      isCompleteLegalBillingProfile: false,
     },
     verification: {
       overall: verification,

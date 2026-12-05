@@ -46,6 +46,10 @@ export {
   pickBestInvoiceAddress,
   readStripeCheckoutCustomerAddress,
 } from "./invoice-address-from-payment-events";
+export {
+  CAPACITY_AUTHORITY_EXECUTABLE,
+  COMMERCIAL_ASSIGNMENT_PATH_MATRIX,
+} from "./assignment-path-matrix";
 export { loadAppCommerceCatalog } from "./load-catalog";
 export {
   buildAppCommerceCatalog,
