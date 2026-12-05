@@ -1,0 +1,25 @@
+AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED DRAFT — AWAITING OWNER YES — DO NOT APPLY
+Scope: Platform Admin Kompis answer feedback persistence only
+
+Exact YES token (not active until owner issues YES):
+YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1_AUEDUGIH_THEN_QBCQOIX
+
+Required env gates when apply is authorized:
+AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_STAGING_EXECUTE=1
+AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+
+Purpose:
+Create Platform-operator-scoped feedback storage for thumbs-up/down on
+authenticated Platform Admin Kompis answers. Must not write into
+companion_answer_feedback (APP tenant) or website_kompis_answer_feedback.
+
+Until YES is applied:
+/api/platform-kompis/answer-feedback returns persistence=disabled with honest UI copy.
+Copy answer remains available. No fake recorded=true.
+
+SQL candidate: to be authored Staging-first with SHA256 + rollback before apply.
+No Production apply without Staging PASS and separate Production YES.
+No Global Analytics. No customer Kompis feedback contract changes.
