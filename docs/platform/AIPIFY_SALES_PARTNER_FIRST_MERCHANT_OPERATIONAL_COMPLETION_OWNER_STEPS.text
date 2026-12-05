@@ -1,0 +1,142 @@
+AIPIFY_SALES_PARTNER_FIRST_MERCHANT_OPERATIONAL_COMPLETION — OWNER STEPS
+AGENT 4 | 2026-12-05
+Accepts consolidated activation RESULT. No repeat of cleanup / SQL / gates / deploy checks.
+ECONOMIC_ACTIVATION=LOCKED · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO
+THIS FILE IS NOT AUTHORIZATION for secret writes. Owner configures secrets outside chat.
+
+══════════════════════════════════════════════════════════════════════
+ACCEPTED BASELINE (do not re-verify)
+══════════════════════════════════════════════════════════════════════
+- Preview unscoped cleanup DONE
+- CIC live gate CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true both aliases
+- #852 f7703c98f · #881 24fdeea13 on main
+- Recruitment / seller writer gates already ON Production
+- Core vault + CIC tables/RPCs present
+
+══════════════════════════════════════════════════════════════════════
+PHASE 1 — CENTRAL AIPIFY SHOPIFY APP (platform operators)
+══════════════════════════════════════════════════════════════════════
+
+PURPOSE
+One Aipify Group AS Shopify app that many independent merchant customers install.
+UnoNight is the first authorized merchant pilot — not a hardcoded Core exception.
+
+DISTRIBUTION MODEL
+- Shopify Partners → App → Public / Custom distribution that supports multi-store OAuth
+  (Partner Dashboard “App” with OAuth install for multiple shops — NOT a single-store
+  custom-app secret pasted per merchant into Aipify).
+- Each merchant shop authorizes the same Aipify client_id; tokens stored per-tenant
+  in Core vault (provider_key=shopify) via Platform → Core → APP secret stream.
+
+EXISTING APP
+- Production Vercel (both aipify-platform + aipify-platform-iz5z):
+  AIPIFY_SHOPIFY_APP_CLIENT_ID     = ABSENT
+  AIPIFY_SHOPIFY_APP_CLIENT_SECRET = ABSENT
+  AIPIFY_SHOPIFY_APP_REDIRECT_URI  = ABSENT
+- Conclusion: no Production-configured central Shopify app credentials yet.
+  If a Partners org/app already exists offline, reuse it and only wire env + allowlist.
+  Do not create a second parallel app unless the existing one cannot multi-store OAuth.
+
+MINIMUM SCOPES (code contract)
+  read_products
+  read_orders
+  read_inventory
+Source: lib/commerce-integration-center/adapters/shopify.ts SHOPIFY_REQUESTED_SCOPES
+API version documented: 2024-10
+
+OAUTH CALLBACK PATH (relative)
+  /api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+OAuth start (APP):
+  POST /api/app/sales-partner/commerce-integrations/oauth/shopify/start
+
+ABSOLUTE CALLBACK URLS (allowlist in Shopify Partners)
+Primary Production Customer APP host (documented):
+  https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+If aipify-platform-iz5z serves a distinct public host used for APP OAuth, allowlist that host too.
+Optional override env (both projects, Production, Sensitive):
+  AIPIFY_SHOPIFY_APP_REDIRECT_URI=https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+When unset, server builds redirect from request origin + callback path.
+
+REQUIRED SHOPIFY PARTNER CONFIG
+1) App name: Aipify (customer-facing) — owned by Aipify Group AS
+2) App URL / home: Production APP base (Customer APP)
+3) Allowed redirection URL(s): absolute callback(s) above — exact match
+4) Scopes: read_products, read_orders, read_inventory (minimum)
+5) Distribution: multi-merchant OAuth install (Partner app), not per-merchant hardcoded keys
+6) GDPR / compliance webhooks: configure when ready (not blocking this owner YES pack)
+
+SECURE VERCEL ENV (owner writes secrets — NOT via chat)
+Projects (both, Production target, no gitBranch):
+  aipify-platform      prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+  aipify-platform-iz5z  prj_rekqU1SLEr3v2ifYuUkQ5d4fKR7j
+Team: unonight-platform-s-projects
+Keys (Sensitive / Encrypted — never paste values into chat/Git/RESULT):
+  AIPIFY_SHOPIFY_APP_CLIENT_ID=<from Partners>
+  AIPIFY_SHOPIFY_APP_CLIENT_SECRET=<from Partners>
+  AIPIFY_SHOPIFY_APP_REDIRECT_URI=<optional absolute callback>
+Already present (do not recreate):
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true
+After env save: redeploy or wait for next Production deploy so runtime reads secrets.
+No unauthorized agent env writes under this assignment.
+
+══════════════════════════════════════════════════════════════════════
+PHASE 2 — FIRST MERCHANT (UnoNight) — OWNER-AUTHORIZED
+══════════════════════════════════════════════════════════════════════
+Precondition: Phase 1 credentials live on BOTH aliases.
+
+1) Log in as UnoNight company owner on Production Customer APP
+2) Sales Partner → Settings → Tracking → Shopify → Connect
+3) Review scopes → check merchant consent
+4) Enter shop domain as <shop>.myshopify.com → Authorize with Shopify
+5) Approve install in Shopify admin → return to APP (oauth=authorized)
+6) Run connection test (server vault decrypt — client must not resend secret)
+7) Activate when health PASS
+8) Import products as DRAFTS only — never auto-publish
+9) Preserve variants, images, prices, currencies, collections; set commission before publish
+10) Publish products only via explicit owner/admin action after commission config
+
+Evidence required before claiming connection PASS:
+  - OAuth state validated · vault fingerprint only in UI · health PASS · drafts not live
+
+Recovery: rotation_required / disconnect / deactivate via authorized APP only.
+
+══════════════════════════════════════════════════════════════════════
+PHASE 3 — RECRUITMENT (owner-supervised)
+══════════════════════════════════════════════════════════════════════
+Gates already ON — do not re-toggle.
+
+1) Owner: Settings → Recruitment — edit page; reuse Core company + branding
+   (get_sales_partner_program_branding / customer_identity_profile — no duplicate registration)
+2) Save draft (RECRUITMENT_LANDING_WRITES_ACTIVATED)
+3) Preview: /app/sales-partner/recruitment/preview (content locale)
+4) STOP for owner confirmation → Publish (RECRUITMENT_LANDING_PUBLISH_ACTIVATED)
+5) Public application: /join/{slug} — real applicant only (fixtures=NO)
+6) Admin approve/activate seller within get_sales_partner_program_license_snapshot /
+   role_seller_active_only seat limits
+7) Confirm seller APP access for approved seat
+
+Preserve Email Studio (Agent 3). Coordinate identity with Agent 1
+(customer_identity_profile_v1_20261205). No synthetic Production applications.
+
+══════════════════════════════════════════════════════════════════════
+PHASE 4 — COMPLETION CHECKS (no redesign)
+══════════════════════════════════════════════════════════════════════
+- Four Settings tabs + legacy deep links preserved
+- Semantic icons + Light Enterprise layout
+- Locales for CIC live strings: en/no/sv/da/pl/uk/es (growthPartners.settings.*)
+- Email Studio integration untouched
+- Economic activation remains LOCKED
+
+══════════════════════════════════════════════════════════════════════
+REMAINING BLOCKERS (owner authorization boundary)
+══════════════════════════════════════════════════════════════════════
+B1) Owner configures Shopify Partners app (or confirms existing) with multi-merchant OAuth
+B2) Owner sets AIPIFY_SHOPIFY_APP_CLIENT_ID/SECRET (both Production projects) outside chat
+B3) Owner confirms absolute Production APP host(s) for callback allowlist
+B4) Owner login + merchant consent for UnoNight Shopify connect → health → draft import
+B5) Owner confirmation to publish recruitment landing + real applicant + admin approval
+B6) Live catalog bind after vault health (import remains draft-only until explicit publish)
+B7) Economic activation LOCKED (separate YES)
+
+STOP. No secrets in replies. No agent env writes. No Stripe/email/SQL/economic activation.
+END.

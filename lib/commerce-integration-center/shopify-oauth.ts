@@ -48,7 +48,17 @@ export async function exchangeShopifyAccessToken(opts: {
   code: string;
   clientId: string;
   clientSecret: string;
-}): Promise<{ accessToken: string; scope: string } | { error: string }> {
+}): Promise<
+  | {
+      accessToken: string;
+      scope: string;
+      expiresIn: number | null;
+      refreshToken: string | null;
+      refreshTokenExpiresIn: number | null;
+    }
+  | { error: string }
+> {
+  // New public apps must use expiring offline tokens (Shopify auth docs).
   const res = await fetch(`https://${opts.shop}/admin/oauth/access_token`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -56,14 +66,30 @@ export async function exchangeShopifyAccessToken(opts: {
       client_id: opts.clientId,
       client_secret: opts.clientSecret,
       code: opts.code,
+      expiring: "1",
     }),
   });
   if (!res.ok) {
     return { error: "shopify_token_exchange_failed" };
   }
-  const json = (await res.json()) as { access_token?: string; scope?: string };
+  const json = (await res.json()) as {
+    access_token?: string;
+    scope?: string;
+    expires_in?: number;
+    refresh_token?: string;
+    refresh_token_expires_in?: number;
+  };
   if (!json.access_token) return { error: "shopify_token_missing" };
-  return { accessToken: json.access_token, scope: json.scope ?? "" };
+  return {
+    accessToken: json.access_token,
+    scope: json.scope ?? "",
+    expiresIn: typeof json.expires_in === "number" ? json.expires_in : null,
+    refreshToken: typeof json.refresh_token === "string" ? json.refresh_token : null,
+    refreshTokenExpiresIn:
+      typeof json.refresh_token_expires_in === "number"
+        ? json.refresh_token_expires_in
+        : null,
+  };
 }
 
 /** Opaque fingerprint for audit — never the raw token. */

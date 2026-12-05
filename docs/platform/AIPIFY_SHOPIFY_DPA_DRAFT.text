@@ -1,0 +1,54 @@
+AIPIFY GROUP AS — DATA PROCESSING ADDENDUM (DRAFT) FOR SHOPIFY MERCHANTS
+Status: DRAFT · LEGAL REVIEW REQUIRED · DO NOT PUBLISH / EXECUTE WITHOUT OWNER APPROVAL
+Date: 2026-12-05 | Agent 4 | Contact partners@aipify.ai
+
+This draft is a working outline for counsel. It is not an executed DPA and not legal advice.
+
+1. Parties
+Controller: Merchant customer of Aipify (store operator)
+Processor: Aipify Group AS
+
+2. Subject matter
+Processing of merchant store and limited order attribution data via Aipify Sales Partner
+Shopify app and Aipify Core to provide Sales Partner functionality.
+
+3. Duration
+For the term of the merchant’s Aipify agreement and Shopify app installation, plus
+deletion/return periods after uninstall (shop/redact) subject to lawful retention.
+
+4. Nature and purpose
+OAuth connection; catalog draft import; sales attribution; commission eligibility support;
+connection analytics. No data sale. No advertising networks.
+
+5. Types of personal data (intended minimum)
+Shop identifiers; product identifiers and commercial fields; order/line/variant IDs;
+quantities; financial status; currency; timestamps. Not intended: customer name, email,
+phone, address. If transiently received in webhook JSON, not persisted for attribution.
+
+6. Categories of data subjects
+Merchant staff users of Aipify; end-customers of the merchant only insofar as order IDs
+are processed for attribution (no contact PII by design).
+
+7. Subprocessors (confirm before publish)
+- Vercel, Inc. — application hosting
+- Supabase — database/auth (Aipify Core)
+- Stripe, Inc. — Aipify subscription billing (separate from Shopify order data)
+Owner/legal must confirm current list, locations, and SCCs/transfer tools.
+
+8. Security measures
+Encryption in transit (TLS); credential encryption at rest (AES-256-GCM); tenant isolation;
+RBAC; audit logging; secret rotation/revocation paths; no plaintext credential return.
+
+9. Assistance with data subject requests
+Processor assists Controller via Shopify mandatory compliance webhooks and Aipify support
+channel partners@aipify.ai. Acknowledgements within Shopify timelines; completion within
+30 days except lawful retention.
+
+10. Deletion / return
+On shop/redact or contract end: delete or return Merchant Data within required timelines,
+except archives legally required. Durable Production deletion requires operational YES.
+
+11. Audits / breach notice
+Standard processor audit and breach notification clauses — counsel to complete.
+
+END OF DRAFT — NOT FOR EXECUTION WITHOUT OWNER/LEGAL APPROVAL.
