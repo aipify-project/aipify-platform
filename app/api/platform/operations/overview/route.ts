@@ -8,6 +8,7 @@ import type { PlatformMetrics } from "@/lib/platform/types";
 import {
   projectOperationsHealthFromRaw,
   unavailableOperationsHealthProjection,
+  type OperationsHealthProjection,
 } from "@/lib/platform/operations-health-projection";
 import type { OperationsOverviewPayload } from "@/lib/platform/operations-overview";
 

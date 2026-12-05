@@ -100,7 +100,7 @@ export function buildEmailStudioKompisSuggestion(input: {
 }): EmailStudioKompisSuggestion {
   const original = input.text.trim();
   const selection = selectModelProfile({ task: "email_draft" });
-  const paidActivated = EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED === true;
+  const paidActivated = Boolean(EMAIL_STUDIO_KOMPIS_PAID_ACTIVATED);
 
   if (!paidActivated) {
     const suggested = restorePlaceholders(
