@@ -41,6 +41,12 @@ APPLIED_RESULT (schema lane already done):
   path: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
   sha256: 2a818ea414fd54193f588da7fbdb2384fa1717944a1ea9feb856a80284eb09bd
 
-COMMIT_SHA: PENDING_PUSH
+COMMIT_SHA: 3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC.sql
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_RPC_ROLLBACK.sql
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_APPLIED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/3092c9b97cbd04a9f28ec5ba23e7f8e441a8617a/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RPC_YES_PACK.text
 
 END.
