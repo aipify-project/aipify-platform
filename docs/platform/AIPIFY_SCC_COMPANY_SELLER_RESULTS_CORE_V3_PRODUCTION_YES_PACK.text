@@ -1,0 +1,73 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_PRODUCTION_YES_PACK
+Agent 4 | 2026-12-05 | helpers=0 | EXECUTED=false
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Prepared after Staging reader + fixtures E2E PASS
+  (AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_EXECUTED_RESULT).
+target=qbcqoixhrvhnuwphefvw · staging=NO under this pack
+No Stripe · payouts · email · Production fixtures.
+
+────────────────────────────────────────
+PREREQUISITES
+────────────────────────────────────────
+Staging SQL_APPLIED=true · E2E=PASS · OPERATIONAL_STAGING=true
+Forward/rollback bytes unchanged vs Staging YES:
+  forward sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
+  rollback sha256=d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0
+V1/V2 remain HOLD — do not apply.
+
+────────────────────────────────────────
+A) SEALED FORWARD
+────────────────────────────────────────
+file=supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql
+sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
+definition=merchant_company_seller_results_v3
+rpc=list_sales_partner_merchant_company_seller_results(text,timestamptz,timestamptz,integer,integer)
+
+────────────────────────────────────────
+B) ROLLBACK
+────────────────────────────────────────
+file=scripts/production/scc-company-seller-results-v3-rollback-nondestructive.sql
+sha256=d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0
+Preflight: snapshot pg_get_functiondef + ACL if RPC already exists.
+If prior absent: DROP is correct recovery.
+
+────────────────────────────────────────
+C) INSTALL ORDER
+────────────────────────────────────────
+1) Confirm target == qbcqoixhrvhnuwphefvw via authorized identity (not self-asserted only)
+2) Re-hash forward/rollback locally — STOP on mismatch
+3) Read-only preflight: Integrity V2/hotfix eligible helper present; deps present
+4) Snapshot prior RPC if present
+5) Apply forward exactly once
+6) Postflight: exists · STABLE · anon execute=false · authenticated=true
+   definition=merchant_company_seller_results_v3 · period_bound + confirmed_/eligible_ keys
+7) Authenticated owner/admin smoke on a real Production tenant (no synthetic fixtures)
+8) STOP — no Production fixtures in this pack
+
+────────────────────────────────────────
+D) EXPLICITLY FORBIDDEN
+────────────────────────────────────────
+Production fixtures / seed / cleanup
+Stripe · payouts · email · secrets rotation
+Applying V1 or V2 candidates
+Changing ledger writers
+
+────────────────────────────────────────
+OWNER TOKEN — PRODUCTION READER
+────────────────────────────────────────
+YES Production SCC company seller results Core V3 reader:
+  target=qbcqoixhrvhnuwphefvw
+  allow=SQL_COMPANY_SELLER_RESULTS_READER_V3_PRODUCTION
+  file=supabase/migrations/candidates/20261205030000_sales_partner_merchant_company_seller_results_v3.sql
+  sha256=90d7f503056a18eee1f44655eebe8c9e26251a83fa12e6d92bab00c003069aad
+  rollback=scripts/production/scc-company-seller-results-v3-rollback-nondestructive.sql
+  rollback_sha256=d3673242d59f89b18a8b109e1f5f529d85174dc02412f734ce7fe94a04d2e3b0
+  staging_result=docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V3_STAGING_EXECUTED_RESULT.text
+  staging_baseline_commit=0d77ab29154c2750569ece75c835903db74eb3c7
+  payouts=NO
+  stripe=NO
+  email=NO
+  fixtures=NO
+  production=YES
+
+EXECUTED=false · STOP until owner YES · no Production apply under Staging RESULT alone
