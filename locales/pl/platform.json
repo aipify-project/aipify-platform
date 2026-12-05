@@ -4707,7 +4707,9 @@
       "delivered": "Dostarczono",
       "read": "Przeczytano",
       "unknown": "Nieznany"
-    }
+    },
+    "readRpcWriteBlockedTitle": "Centrum komunikatów wymaga poprawki odczytu Core",
+    "readRpcWriteBlockedMessage": "RPC przeglądu jest oznaczone jako tylko do odczytu, ale nadal próbuje zapisywać, gdy jest puste. Zastosuj zatwierdzoną korektę STABLE z osobnym YES. Żadne komunikaty nie zostały zmienione."
   },
   "voiceOfCustomer": {
     "title": "Centrum Opinii Klientów",
@@ -9126,7 +9128,7 @@
     "filterAll": "Wszystkie",
     "search": "Szukaj",
     "searchPlaceholder": "Szukaj w temacie lub u klienta",
-    "mineScopeNote": "Pokazuje zgłoszenia przypisane do Ciebie spośród ostatnio aktywnych.",
+    "mineScopeNote": "KPI Moich zgłoszeń liczą tylko zgłoszenia widoczne dla Ciebie — nie całą skrzynkę Support.",
     "dirtyLeave": "Masz niezapisany tekst w tym zgłoszeniu. Wyjść bez zapisywania?",
     "saved": "Zapisano",
     "tabs": {
@@ -9146,7 +9148,7 @@
       "unavailable": "Niedostępne",
       "loading": "Ładowanie",
       "sourceNote": "Liczby opierają się wyłącznie na rzeczywistych zgłoszeniach klientów.",
-      "pageNote": "„W toku” i „Krytyczne” są liczone ze zgłoszeń załadowanych na tej stronie."
+      "pageNote": "Liczby pochodzą ze zgłoszeń obecnie widocznych na tej liście."
     },
     "statusLabels": {
       "new": "Nowe",
@@ -9166,7 +9168,8 @@
       "normal": "Normalny",
       "high": "Wysoki",
       "critical": "Krytyczny",
-      "urgent": "Pilny"
+      "urgent": "Pilny",
+      "notSpecified": "Nie określono"
     },
     "categoryLabels": {
       "general": "Ogólne",
@@ -9247,7 +9250,7 @@
       "statusActive": "Aktywny",
       "statusArchived": "Zarchiwizowany",
       "filterStatus": "Status",
-      "filterLanguage": "Język",
+      "filterLanguage": "Język szablonu",
       "filterAll": "Wszystkie",
       "saveDraft": "Zapisz szkic",
       "activate": "Aktywuj",
@@ -9263,7 +9266,8 @@
       "statusLabel": "Status",
       "persistReady": "Szablony są zapisywane dla tego obszaru roboczego. Szkic i usuwanie nie są jeszcze zapisywane. Archiwizacja i przywracanie są zapisywane.",
       "confirmAction": "Potwierdź",
-      "cancelConfirm": "Anuluj"
+      "cancelConfirm": "Anuluj",
+      "templateLocaleHelp": "Język szablonu zmienia tylko język treści odpowiedzi. Nie zmienia języka interfejsu Platformy."
     },
     "signature": {
       "title": "Podpis firmowy",
@@ -9400,7 +9404,17 @@
       "composerTabsAria": "Edytor odpowiedzi",
       "composerReplyTab": "Odpowiedź do klienta",
       "composerNoteTab": "Notatka wewnętrzna",
-      "internalOnlyBadge": "Tylko zespół wsparcia"
+      "internalOnlyBadge": "Tylko zespół wsparcia",
+      "eventTypeLabels": {
+        "created": "Utworzono zgłoszenie",
+        "status_changed": "Zaktualizowano status",
+        "assigned": "Zaktualizowano przypisanie",
+        "customer_portal_reply": "Zarejestrowano wiadomość z portalu klienta",
+        "public_reply_sent": "Zarejestrowano publiczną odpowiedź",
+        "external_reply_draft": "Szkic odpowiedzi zewnętrznej",
+        "inbound_message": "Zarejestrowano wiadomość przychodzącą",
+        "internal_note": "Zarejestrowano notatkę wewnętrzną"
+      }
     },
     "customerId": "Identyfikator klienta",
     "attachments": "Załączniki",
@@ -9459,6 +9473,17 @@
           "description": "Quoted special integration or training."
         }
       }
+    },
+    "productLabels": {
+      "kompis_web": "Buddy Web",
+      "kompis_bedrift": "Buddy Firma",
+      "kompis_bedrift_app": "Buddy Firma",
+      "sales_partner": "Sales Partner",
+      "sales_partner_merchant": "Merchant Sales Partner",
+      "general": "Wsparcie konta",
+      "account": "Wsparcie konta",
+      "billing": "Rozliczenia",
+      "license": "Licencja"
     }
   },
   "customersHub": {

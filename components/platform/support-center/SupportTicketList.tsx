@@ -104,6 +104,7 @@ function TicketTable({ items, selectedId, viewerUserId, locale, labels, onOpen }
                       code={row.priority}
                       map={labels.priorityLabels}
                       tone={priorityTone(row.priority)}
+                      kind="priority"
                     />
                   </td>
                   <td className="whitespace-nowrap px-3 py-3 text-sm text-[color:var(--aipify-text)]">
@@ -185,6 +186,7 @@ function TicketCards({
                   code={row.priority}
                   map={labels.priorityLabels}
                   tone={priorityTone(row.priority)}
+                  kind="priority"
                 />
               </span>
               <span className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[color:var(--aipify-text-secondary)]">

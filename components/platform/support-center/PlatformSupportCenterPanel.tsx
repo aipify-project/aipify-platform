@@ -2,6 +2,22 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  CircleDashed,
+  Clock3,
+  FileText,
+  FolderOpen,
+  Globe2,
+  Inbox,
+  MessageSquare,
+  PenLine,
+  Radio,
+  Settings2,
+  UserRound,
+} from "lucide-react";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { listSupportChannelActivations } from "@/lib/platform-portal/support-center/channel-status";
@@ -123,19 +139,26 @@ function KpiCard({
   label,
   kpi,
   labels,
+  icon: Icon,
 }: {
   label: string;
   kpi: SupportKpiState;
   labels: SupportCenterLabels;
+  icon: LucideIcon;
 }) {
   return (
     <article
       title={kpi.state === "value" && kpi.source === "page" ? labels.kpiPageNote : undefined}
       className="flex min-h-[5.5rem] flex-col justify-between rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4"
     >
-      <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
-        {label}
-      </p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
+          {label}
+        </p>
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-[color:var(--aipify-companion-purple)]">
+          <Icon className="h-3.5 w-3.5" aria-hidden />
+        </span>
+      </div>
       {kpi.state === "value" ? (
         <p className="mt-2 text-2xl font-semibold text-[color:var(--aipify-text)]">
           {kpi.value}
@@ -511,7 +534,9 @@ export default function PlatformSupportCenterPanel({
           ? "ready"
           : "unavailable",
     counts: load.kind === "ready" ? load.counts : null,
-    items: readyItems,
+    // Mine / filtered views must not show global Core counts that disagree with the list.
+    items: tab === "mine" || hasFilters ? visibleItems : readyItems,
+    preferPageScope: tab === "mine" || hasFilters,
   });
 
   const detailForSelected =
@@ -796,12 +821,12 @@ export default function PlatformSupportCenterPanel({
 
   // ----- render ----------------------------------------------------------------
 
-  const tabs: { id: SupportCenterTabId; label: string }[] = [
-    { id: "all", label: labels.tabAll },
-    { id: "mine", label: labels.tabMine },
-    { id: "templates", label: labels.tabTemplates },
-    { id: "signature", label: labels.tabSignature },
-    { id: "channels", label: labels.tabChannels },
+  const tabs: { id: SupportCenterTabId; label: string; icon: LucideIcon }[] = [
+    { id: "all", label: labels.tabAll, icon: Inbox },
+    { id: "mine", label: labels.tabMine, icon: UserRound },
+    { id: "templates", label: labels.tabTemplates, icon: FileText },
+    { id: "signature", label: labels.tabSignature, icon: PenLine },
+    { id: "channels", label: labels.tabChannels, icon: Settings2 },
   ];
 
   function renderListArea() {
@@ -875,6 +900,7 @@ export default function PlatformSupportCenterPanel({
             hasInternalCustomerOpsCapability: Boolean(viewerUserId),
             authenticated: Boolean(viewerUserId),
           },
+          productLabels: labels.productLabels,
         })
       : null;
 
@@ -1012,12 +1038,13 @@ export default function PlatformSupportCenterPanel({
                   type="button"
                   onClick={() => setTab(item.id)}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)] ${
+                  className={`inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)] ${
                     active
                       ? "bg-[color:var(--aipify-companion-purple)] font-semibold text-white shadow-sm"
                       : "text-[color:var(--aipify-text-secondary)] hover:bg-[color:var(--aipify-surface)] hover:text-[color:var(--aipify-text)]"
                   }`}
                 >
+                  <item.icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                   {item.label}
                 </button>
               </li>
@@ -1104,11 +1131,26 @@ export default function PlatformSupportCenterPanel({
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            <KpiCard label={labels.kpiNew} kpi={kpis.open} labels={labels} />
-            <KpiCard label={labels.kpiInProgress} kpi={kpis.inProgress} labels={labels} />
-            <KpiCard label={labels.kpiWaiting} kpi={kpis.waiting} labels={labels} />
-            <KpiCard label={labels.kpiCritical} kpi={kpis.critical} labels={labels} />
-            <KpiCard label={labels.kpiResolved} kpi={kpis.resolved} labels={labels} />
+            <KpiCard label={labels.kpiNew} kpi={kpis.open} labels={labels} icon={FolderOpen} />
+            <KpiCard
+              label={labels.kpiInProgress}
+              kpi={kpis.inProgress}
+              labels={labels}
+              icon={MessageSquare}
+            />
+            <KpiCard label={labels.kpiWaiting} kpi={kpis.waiting} labels={labels} icon={Clock3} />
+            <KpiCard
+              label={labels.kpiCritical}
+              kpi={kpis.critical}
+              labels={labels}
+              icon={AlertTriangle}
+            />
+            <KpiCard
+              label={labels.kpiResolved}
+              kpi={kpis.resolved}
+              labels={labels}
+              icon={CheckCircle2}
+            />
           </div>
           <p className="text-xs text-[color:var(--aipify-text-secondary)]">
             {labels.kpiSourceNote}
@@ -1182,6 +1224,20 @@ export default function PlatformSupportCenterPanel({
                       : ch.status === "prepared_only"
                         ? labels.channels.preparedOnly
                         : labels.channels.notActivated;
+              const StatusIcon =
+                ch.status === "active" || ch.status === "incoming_live"
+                  ? CheckCircle2
+                  : ch.status === "prepared_only" || ch.status === "staging_only"
+                    ? CircleDashed
+                    : Radio;
+              const ChannelIcon =
+                ch.id === "web"
+                  ? Globe2
+                  : ch.id === "app"
+                    ? Inbox
+                    : ch.id === "partner" || ch.id === "merchant"
+                      ? UserRound
+                      : Settings2;
               const copy = {
                 web: [
                   labels.channels.web,
@@ -1214,13 +1270,13 @@ export default function PlatformSupportCenterPanel({
               return (
                 <li key={ch.id} className={`rounded-xl border p-4 ${tone}`}>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-semibold">{copy[0]}</h3>
+                    <h3 className="inline-flex items-center gap-2 font-semibold">
+                      <ChannelIcon className="h-4 w-4 shrink-0" aria-hidden />
+                      {copy[0]}
+                    </h3>
                     <span className="inline-flex flex-col items-end gap-0.5 text-xs font-medium">
                       <span className="inline-flex items-center gap-1.5">
-                        <span
-                          aria-hidden
-                          className="h-1.5 w-1.5 rounded-full bg-current opacity-70"
-                        />
+                        <StatusIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                         {statusLabel}
                       </span>
                       {ch.runtimeHealth === "unverified" ? (

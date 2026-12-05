@@ -51,12 +51,24 @@ export type CustomerOpsPanelModel = {
   compactAccountContext: boolean;
 };
 
-const PRODUCT_REF_LABELS: Record<string, string> = {
+/** Channel codes are not product identities — never map them to Buddy Web / packs. */
+const CHANNEL_REF_KEYS = new Set([
+  "app_portal",
+  "email",
+  "chat",
+  "phone",
+  "assistant",
+  "web",
+  "partner",
+  "merchant",
+]);
+
+const PRODUCT_REF_FALLBACK_EN: Record<string, string> = {
   kompis_web: "Buddy Web",
   kompis_bedrift: "Buddy Company",
   kompis_bedrift_app: "Buddy Company",
   sales_partner: "Sales Partner",
-  app_portal: "Customer APP",
+  sales_partner_merchant: "Merchant Sales Partner",
   general: "Account support",
   account: "Account support",
   billing: "Billing",
@@ -73,24 +85,43 @@ function humanizeProductRef(raw: string): string {
 export function resolveSupportProductLabel(
   relatedModule: string | null | undefined,
   productLabel: string | null | undefined,
+  productLabels?: Record<string, string> | null,
 ): { label: string; raw: string | null; compactAccountContext: boolean } {
   const labeled = productLabel?.trim() || "";
   const raw = relatedModule?.trim() || "";
+  const accountFallback =
+    productLabels?.account ??
+    productLabels?.general ??
+    PRODUCT_REF_FALLBACK_EN.account!;
+
+  // Prefer a human Core product label (never snake_case / plan keys).
   if (labeled && !/^[a-z0-9_]+$/i.test(labeled)) {
     return { label: labeled, raw: raw || null, compactAccountContext: false };
   }
-  const key = (labeled || raw).toLowerCase();
-  if (!key) {
-    return { label: "Account support", raw: null, compactAccountContext: true };
-  }
-  if (PRODUCT_REF_LABELS[key]) {
+
+  const key = (raw || labeled).toLowerCase();
+  if (!key || CHANNEL_REF_KEYS.has(key)) {
     return {
-      label: PRODUCT_REF_LABELS[key]!,
-      raw: key,
-      compactAccountContext: key === "general" || key === "account" || key === "billing",
+      label: accountFallback,
+      raw: null,
+      compactAccountContext: true,
     };
   }
-  // Never show raw snake_case product ids as the primary label.
+
+  const localized =
+    productLabels?.[key] ??
+    PRODUCT_REF_FALLBACK_EN[key] ??
+    null;
+  if (localized) {
+    return {
+      label: localized,
+      raw: key,
+      compactAccountContext:
+        key === "general" || key === "account" || key === "billing" || key === "license",
+    };
+  }
+
+  // Unknown product ref — humanize, never invent Buddy Web from APP channel.
   return {
     label: humanizeProductRef(key),
     raw: key,
@@ -116,14 +147,28 @@ export function buildCustomerOpsPanelModel(input: {
   lastHeartbeatAt?: string | null;
   licenseStatusLabel?: string | null;
   installationStatusLabel?: string | null;
+  productLabels?: Record<string, string> | null;
+  copy?: {
+    customerFallback?: string;
+    unavailable?: string;
+    licenseUnavailable?: string;
+    installationUnavailable?: string;
+    installationNotApplicable?: string;
+    noSignal?: string;
+    scopeBlocked?: string;
+    scopeAccount?: string;
+    scopeInstall?: string;
+  };
 }): CustomerOpsPanelModel {
   const access = authorizeInternalCustomerOps(input.actor);
   const services = getProfessionalServicesCatalogStatus();
   void getSecureAccessGateState();
+  const copy = input.copy ?? {};
 
   const product = resolveSupportProductLabel(
     input.ticket.related_module,
     input.ticket.product_label,
+    input.productLabels,
   );
 
   const baseActions: CustomerOpsActionState[] = [
@@ -153,8 +198,9 @@ export function buildCustomerOpsPanelModel(input: {
     ),
   ];
 
-  const customerName = input.ticket.company_name?.trim() || "Customer";
-  const unavailable = "Unavailable";
+  const customerName =
+    input.ticket.company_name?.trim() || copy.customerFallback || "Customer";
+  const unavailable = copy.unavailable || "Unavailable";
 
   if (!access.ok) {
     return {
@@ -169,7 +215,7 @@ export function buildCustomerOpsPanelModel(input: {
       installationStatusLabel: unavailable,
       lastSignalLabel: unavailable,
       paidServiceStatusCode: services.statusCode,
-      scopeLabel: "Blocked",
+      scopeLabel: copy.scopeBlocked || "Blocked",
       actions: baseActions.map((a) => blocked(a.id, access.message)),
       professionalServicesStatusCode: services.statusCode,
       secureAccessVaultLive: false,
@@ -203,17 +249,20 @@ export function buildCustomerOpsPanelModel(input: {
     companyId: input.ticket.company_id,
     domainLabel: domain,
     licenseStatusLabel:
-      input.licenseStatusLabel?.trim() || "Verified license status unavailable",
+      input.licenseStatusLabel?.trim() ||
+      copy.licenseUnavailable ||
+      "Verified license status unavailable",
     installationStatusLabel:
       input.installationStatusLabel?.trim() ||
       (product.compactAccountContext
-        ? "Not applicable for account support"
-        : "Verified installation status unavailable"),
-    lastSignalLabel: input.lastHeartbeatAt?.trim() || "No verified signal yet",
+        ? copy.installationNotApplicable || "Not applicable for account support"
+        : copy.installationUnavailable || "Verified installation status unavailable"),
+    lastSignalLabel:
+      input.lastHeartbeatAt?.trim() || copy.noSignal || "No verified signal yet",
     paidServiceStatusCode: services.statusCode,
     scopeLabel: product.compactAccountContext
-      ? "Account support — customer identity only"
-      : "Ticket + authorized customer installations only",
+      ? copy.scopeAccount || "Account support — customer identity only"
+      : copy.scopeInstall || "Ticket + authorized customer installations only",
     actions,
     professionalServicesStatusCode: services.statusCode,
     secureAccessVaultLive: false,

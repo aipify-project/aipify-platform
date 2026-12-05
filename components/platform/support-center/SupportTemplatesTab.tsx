@@ -195,6 +195,9 @@ export default function SupportTemplatesTab({
           </p>
           <p className="mt-1 text-xs text-[color:var(--aipify-text-secondary)]">{tl.draftBlocked}</p>
           <p className="mt-1 text-xs text-[color:var(--aipify-text-secondary)]">{tl.deleteBlocked}</p>
+          <p className="mt-1 text-xs text-[color:var(--aipify-text-secondary)]">
+            {tl.templateLocaleHelp}
+          </p>
           <p className="mt-1 text-xs text-[color:var(--aipify-text-secondary)]">{tl.localeNote}</p>
         </div>
         <button type="button" className={primaryButtonClass} onClick={startNew}>
@@ -257,9 +260,10 @@ export default function SupportTemplatesTab({
               className="max-h-[32rem] space-y-2 overflow-y-auto pr-1"
             >
               {filtered.map((tpl) => {
+                const rowKey = `${tpl.id}::${tpl.locale}`;
                 const active = tpl.id === selectedId && mode !== "new";
                 return (
-                  <li key={tpl.id}>
+                  <li key={rowKey}>
                     <button
                       type="button"
                       onClick={() => select(tpl.id)}

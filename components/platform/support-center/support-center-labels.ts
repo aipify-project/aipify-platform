@@ -102,7 +102,9 @@ export type SupportCenterLabels = {
     statusActive: string;
     statusArchived: string;
     filterStatus: string;
+    /** Template content language — never the Platform UI language. */
     filterLanguage: string;
+    templateLocaleHelp: string;
     filterAll: string;
     saveDraft: string;
     activate: string;
@@ -236,9 +238,12 @@ export type SupportCenterLabels = {
     statusUpdated: string;
     assignmentUpdated: string;
     entryKinds: Record<string, string>;
+    /** Localized Core event_type labels for Activity rows. */
+    eventTypeLabels: Record<string, string>;
     deliveryLabels: Record<string, string>;
     writeErrors: Record<string, string>;
   };
+  productLabels: Record<string, string>;
   v2: {
     opsTitle: string;
     opsEyebrow: string;

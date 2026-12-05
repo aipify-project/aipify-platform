@@ -4707,7 +4707,9 @@
       "delivered": "Доставлено",
       "read": "Прочитано",
       "unknown": "Невідомо"
-    }
+    },
+    "readRpcWriteBlockedTitle": "Центру оголошень потрібне виправлення читання Core",
+    "readRpcWriteBlockedMessage": "Оглядовий RPC позначений як лише для читання, але все одно намагається писати, коли порожній. Застосуйте затверджене STABLE-виправлення з окремим YES. Оголошення не змінювалися."
   },
   "voiceOfCustomer": {
     "title": "Центр зворотного зв'язку з клієнтами",
@@ -9126,7 +9128,7 @@
     "filterAll": "Усі",
     "search": "Пошук",
     "searchPlaceholder": "Пошук за темою або клієнтом",
-    "mineScopeNote": "Показує призначені вам звернення серед останніх активних.",
+    "mineScopeNote": "KPI для Моїх звернень рахують лише звернення, які зараз видно вам — не всю скриньку Support.",
     "dirtyLeave": "У цьому зверненні є незбережений текст. Вийти без збереження?",
     "saved": "Збережено",
     "tabs": {
@@ -9146,7 +9148,7 @@
       "unavailable": "Недоступно",
       "loading": "Завантаження",
       "sourceNote": "Цифри ґрунтуються лише на реальних зверненнях клієнтів.",
-      "pageNote": "«У роботі» та «Критичні» підраховано за зверненнями, завантаженими на цій сторінці."
+      "pageNote": "Цифри базуються на зверненнях, які зараз показані в цьому списку."
     },
     "statusLabels": {
       "new": "Нове",
@@ -9166,7 +9168,8 @@
       "normal": "Звичайний",
       "high": "Високий",
       "critical": "Критичний",
-      "urgent": "Терміновий"
+      "urgent": "Терміновий",
+      "notSpecified": "Не вказано"
     },
     "categoryLabels": {
       "general": "Загальне",
@@ -9247,7 +9250,7 @@
       "statusActive": "Активний",
       "statusArchived": "Архівований",
       "filterStatus": "Статус",
-      "filterLanguage": "Мова",
+      "filterLanguage": "Мова шаблону",
       "filterAll": "Усі",
       "saveDraft": "Зберегти чернетку",
       "activate": "Активувати",
@@ -9263,7 +9266,8 @@
       "statusLabel": "Статус",
       "persistReady": "Шаблони зберігаються для цього робочого простору. Чернетка і видалення ще не зберігаються. Архів і відновлення зберігаються.",
       "confirmAction": "Підтвердити",
-      "cancelConfirm": "Скасувати"
+      "cancelConfirm": "Скасувати",
+      "templateLocaleHelp": "Мова шаблону змінює лише мову тексту відповіді. Вона не змінює мову інтерфейсу Платформи."
     },
     "signature": {
       "title": "Підпис компанії",
@@ -9400,7 +9404,17 @@
       "composerTabsAria": "Редактор відповіді",
       "composerReplyTab": "Відповідь клієнту",
       "composerNoteTab": "Внутрішня нотатка",
-      "internalOnlyBadge": "Лише команда підтримки"
+      "internalOnlyBadge": "Лише команда підтримки",
+      "eventTypeLabels": {
+        "created": "Звернення створено",
+        "status_changed": "Статус оновлено",
+        "assigned": "Призначення оновлено",
+        "customer_portal_reply": "Записано повідомлення з порталу клієнта",
+        "public_reply_sent": "Записано публічну відповідь",
+        "external_reply_draft": "Чернетка зовнішньої відповіді",
+        "inbound_message": "Записано вхідне повідомлення",
+        "internal_note": "Записано внутрішню нотатку"
+      }
     },
     "customerId": "Ідентифікатор клієнта",
     "attachments": "Вкладення",
@@ -9459,6 +9473,17 @@
           "description": "Quoted special integration or training."
         }
       }
+    },
+    "productLabels": {
+      "kompis_web": "Buddy Web",
+      "kompis_bedrift": "Buddy Компанія",
+      "kompis_bedrift_app": "Buddy Компанія",
+      "sales_partner": "Sales Partner",
+      "sales_partner_merchant": "Merchant Sales Partner",
+      "general": "Підтримка облікового запису",
+      "account": "Підтримка облікового запису",
+      "billing": "Оплата",
+      "license": "Ліцензія"
     }
   },
   "customersHub": {

@@ -1,0 +1,71 @@
+AIPIFY_SUPPORT_COMMUNICATION_OWNER_QA_FINAL_CLOSURE_V3 — Agent3 RESULT
+Date: 2026-12-05
+Branch: agent/communication-center-v1-functional (integrated origin/main @ fdac36a14 + this delta)
+Repo: aipify-project/aipify-platform
+
+SCOPE
+  Finish existing Support + Communication Center Owner QA — no new architecture.
+  Preserve #801 LIVE two-way APP support. No Email Studio / Global Language Center.
+  SQL sealed as candidate only — no apply without named YES.
+
+======================================================================
+FINDINGS / FIXES
+======================================================================
+
+SUPPORT — Owner QA UI (ordinary code)
+  [PASS] KPI cards: Lucide icons on all five cards (purple wells)
+  [PASS] Main tabs: icon + localized text (All / Mine / Templates / Signature / Channels)
+  [PASS] Priority empty / dash / null → localized “Ikke angitt” / Not specified (notSpecified)
+  [PASS] Mine KPIs preferPageScope from visible Mine list (fixes 9 closed vs 1 list)
+  [PASS] Product binding: channel codes (app_portal) never invent Buddy Web; i18n productLabels
+  [PASS] Conversation vs Activity: timeline classify by direction only; audit event_type → Activity
+  [PASS] Activity labels use Core eventTypeLabels when present
+  [PASS] Templates: “Template language” + help — does not change Platform UI locale
+  [PASS] Channels: icon + text status (no lone dots); configured / live / not activated retained
+  [PASS] Paid service / secure access remain gated (vault live=false; catalog prepared only)
+  [PASS] Support email transport remains gated (emailSendBlocked copy retained)
+  [KEPT] 3-column workspace, pinned original, newest-first conversation, sticky composer
+
+ANNOUNCEMENT CENTER
+  [ROOT CAUSE] get_global_announcement_center STABLE + INSERT/UPDATE on empty read
+  [PASS] Ordinary code: API code=read_rpc_write_blocked + honest UI copy
+  [SEALED] SQL candidate + Staging YES PACK (NOT APPLIED)
+    path=docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v1.sql
+    SHA256=fbb6f2d08a0add8a5b7a9ab8247baf5e908c7215a3787967e6316f4df8bdf727
+    YES PACK=docs/platform/AIPIFY_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_STAGING_YES_PACK.text
+  [BLOCKED] Empty/populated Announcement Center until Staging YES apply
+
+COMMUNICATION CENTER remaining (T13–30 / VOC Staging)
+  [DEFERRED] Safe ordinary-code Support+Announcement honesty shipped first.
+  VOC Staging / remaining CC YES PACKs already sealed earlier — not reapplied.
+  No new schema invented in this cycle beyond Announcement read-only candidate.
+
+======================================================================
+TESTS
+======================================================================
+  npx tsx lib/platform-portal/support-center/support-center.test.ts → ok
+  npx tsx lib/platform-portal/support-center/v2/support-center-v2.contract.test.ts → ok
+  tsc --noEmit (touched Support / announcement paths) → clean
+  Staging authenticated E2E / visual Owner QA → pending after merge + Announcement YES
+
+======================================================================
+MATRIX
+======================================================================
+FUNCTIONAL_COMPLETE     PARTIAL — Support QA code PASS; Announcement empty center needs SQL YES
+DESIGN_COMPLETE         PASS — icons, purple wells, green active frame retained, no redesign
+LAYOUT_COMPLETE         PASS — 3-col / sticky / independent scroll retained
+I18N_COMPLETE           PASS — en/no/sv/da/pl/uk keys for notSpecified, product, eventType, template help, announcement readRpc
+OWNER_QA_COMPLETE       PARTIAL — Support items addressed; Announcement blocked on YES; CC T13–30 residual
+OVERALL_COMPLETE        NO — wait Staging Announcement YES + PR LIVE + residual CC verification
+
+======================================================================
+NEXT OWNER ACTIONS
+======================================================================
+1) Review/merge ordinary-code PR (Support QA + announcement honesty)
+2) If Announcement Center should open empty in Staging:
+   send YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V1
+   (exact pack above — SHA256 required)
+3) Production Announcement YES only after Staging PASS (separate pack)
+4) Continue CC T13–30 / VOC Staging only with existing YES PACKs — no reapply
+
+STOPP — no SQL applied in this cycle.

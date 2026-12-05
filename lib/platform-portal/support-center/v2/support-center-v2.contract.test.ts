@@ -121,6 +121,30 @@ function main() {
   );
   assert.notEqual(panel.productLabel, "kompis_web");
 
+  // APP channel alone must never invent Buddy Web.
+  const appOnly = buildCustomerOpsPanelModel({
+    ticket: {
+      ...ticket,
+      channel: "app_portal",
+      related_module: "app_portal",
+      product_label: null,
+    },
+    actor: {
+      pathname: "/platform/support",
+      role: "platform_support",
+      assignmentActive: true,
+      hasInternalCustomerOpsCapability: true,
+      authenticated: true,
+    },
+    productLabels: {
+      account: "Account support",
+      kompis_web: "Buddy Web",
+    },
+  });
+  assert.equal(appOnly.productLabel, "Account support");
+  assert.equal(appOnly.compactAccountContext, true);
+  assert.notEqual(appOnly.productLabel, "Buddy Web");
+
   const marketing = explainSharedMarketingPublishGateAuthority();
   assert.equal(marketing.parallelGateAllowed, false);
   assert.equal(marketing.compileTimeDefault, false);

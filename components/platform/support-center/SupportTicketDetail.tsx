@@ -237,6 +237,7 @@ export default function SupportTicketDetail(props: Props) {
               code={ticket.priority}
               map={labels.priorityLabels}
               tone={priorityTone(ticket.priority)}
+              kind="priority"
             />
           </Meta>
           <Meta label={labels.channel}>
@@ -522,22 +523,28 @@ export default function SupportTicketDetail(props: Props) {
                 </p>
               ) : (
                 <ol className="space-y-2">
-                  {view.activity.map((entry) => (
-                    <li
-                      key={entry.id}
-                      className="rounded-lg border border-[color:var(--aipify-border)] bg-white px-3 py-2.5"
-                    >
-                      <p className="flex flex-wrap items-center gap-x-2 text-xs text-[color:var(--aipify-text-secondary)]">
-                        <span className="font-semibold text-[color:var(--aipify-text)]">
-                          {labels.detail.entryKinds[entry.kind]}
-                        </span>
-                        <span>{formatDate(entry.at)}</span>
-                      </p>
-                      <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[color:var(--aipify-text)]">
-                        {entry.text}
-                      </p>
-                    </li>
-                  ))}
+                  {view.activity.map((entry) => {
+                    const eventLabel =
+                      entry.eventType && labels.detail.eventTypeLabels?.[entry.eventType]
+                        ? labels.detail.eventTypeLabels[entry.eventType]
+                        : labels.detail.entryKinds[entry.kind];
+                    return (
+                      <li
+                        key={entry.id}
+                        className="rounded-lg border border-[color:var(--aipify-border)] bg-white px-3 py-2.5"
+                      >
+                        <p className="flex flex-wrap items-center gap-x-2 text-xs text-[color:var(--aipify-text-secondary)]">
+                          <span className="font-semibold text-[color:var(--aipify-text)]">
+                            {eventLabel}
+                          </span>
+                          <span>{formatDate(entry.at)}</span>
+                        </p>
+                        <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[color:var(--aipify-text)]">
+                          {entry.text}
+                        </p>
+                      </li>
+                    );
+                  })}
                 </ol>
               )}
             </div>
