@@ -17,7 +17,7 @@ Production qbcqoixhrvhnuwphefvw requires a SEPARATE YES after Staging E2E PASS.
 SQL_APPLY=NO · STRIPE_WRITES=NO · FINANCIAL_MUTATIONS=NO · PRODUCTION_FIXTURES=NO · FABRICATED_METRICS=NO
 
 ================================================================================
-IMMUTABLE ARTIFACTS (committed + pushed — fill commit SHA after push)
+IMMUTABLE ARTIFACTS (committed + pushed)
 ================================================================================
 
 | # | File | SHA256 |
@@ -26,12 +26,15 @@ IMMUTABLE ARTIFACTS (committed + pushed — fill commit SHA after push)
 | 2 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql | 6a75b812156a4730da07cd99543473b14d1a3819d4ee900e6a8c98ed8b229f9c |
 | 3 | docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql | a073ef0eea9e778d9e15351db546aa497a8c29f0c35647f8398efb7f03a4c793 |
 
-GitHub commit SHA (immutable pack commit): fd1db14c6131a4345ef6ed98a75060e04fc237e9
-Direct links (replace COMMIT):
+SQL artifact commit (immutable SQL bytes): fd1db14c6131a4345ef6ed98a75060e04fc237e9
+Sealed YES pack commit (this document + links): be3da48472a69be168dabd8f463e13eaffbf66a3
+PR: https://github.com/aipify-project/aipify-platform/pull/847
+
+Direct links:
   https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/20261205080000_staging_platform_finance_mrr_arr_metric_series_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_rollback_v1.sql
   https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/sql-candidates/staging_platform_finance_mrr_arr_metric_series_verify_readonly_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/fd1db14c6131a4345ef6ed98a75060e04fc237e9/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_YES_PACK_V1.text
+  https://github.com/aipify-project/aipify-platform/blob/be3da48472a69be168dabd8f463e13eaffbf66a3/docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_YES_PACK_V1.text
 
 Definition version: finance_metrics_v1_20261205
 

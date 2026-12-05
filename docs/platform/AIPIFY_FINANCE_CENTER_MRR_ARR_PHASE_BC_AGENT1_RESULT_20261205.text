@@ -19,8 +19,11 @@ Prior accepted: #842 LIVE · #846 LIVE · localization + deployment verification
 
 ## Sealed Staging YES PACK
 docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_METRIC_SERIES_STAGING_YES_PACK_V1.text
+PR: https://github.com/aipify-project/aipify-platform/pull/847
 Token: YES_STAGING_PLATFORM_FINANCE_MRR_ARR_METRIC_SERIES_V1_20261205
 Env: Staging auedugihkduoaikfusqe
+SQL commit: fd1db14c6131a4345ef6ed98a75060e04fc237e9
+Pack commit: be3da48472a69be168dabd8f463e13eaffbf66a3
 
 | File | SHA256 |
 |------|--------|
