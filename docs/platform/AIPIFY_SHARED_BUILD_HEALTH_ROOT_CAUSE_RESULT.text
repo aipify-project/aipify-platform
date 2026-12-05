@@ -1,7 +1,7 @@
 AIPIFY_SHARED_BUILD_HEALTH_ROOT_CAUSE — RESULT
 Date: 2026-12-05
 Agent: 3 (single investigation — no parallel tracks)
-Status: ROOT CAUSE IDENTIFIED · ORDINARY CODE CORRECTION SHIPPED ON agent/language-center-v1
+Status: ROOT CAUSE IDENTIFIED · ORDINARY CODE MERGED LIVE (main 3208d1d19 · Production SUCCESS both projects)
 
 ════════════════════════════════════════════════════════════════════════
 ROOT CAUSE (shared)
@@ -115,5 +115,10 @@ MERGE / LIVE POLICY FOR THIS CORRECTION
 
 Ordinary code only. Merge #853 when both Vercel Preview checks are green.
 No protected SQL apply. No env mutation. No lockfile change.
+
+EXECUTED:
+- Preview #853 PASS both projects @ 0f81f9c0e
+- #853 MERGED → main 3208d1d19 (with #854 seed isolation)
+- Production aipify-platform + aipify-platform-iz5z SUCCESS @ 3208d1d19
 
 END OF RESULT.
