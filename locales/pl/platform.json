@@ -2174,7 +2174,7 @@
       "vatEngine": "Opłaty i VAT",
       "paymentProviders": "Dostawcy płatności",
       "taxRules": "Reguły podatkowe (wyświetlanie)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Pakiety biznesowe",
       "licensePurchases": "Sprzedaż",
       "domainLicenses": "Licencje domenowe",
       "growthPartnerAttribution": "Linki sprzedażowe i atrybucja",
@@ -2193,7 +2193,7 @@
       "vatEngine": "Opłaty i VAT",
       "paymentProviders": "Dostawcy płatności",
       "taxRules": "Reguły podatkowe (wyświetlanie)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Pakiety biznesowe",
       "licensePurchases": "Zakupy licencji",
       "domainLicenses": "Licencje domenowe",
       "growthPartnerAttribution": "Linki sprzedażowe i atrybucja",
@@ -2206,22 +2206,25 @@
     },
     "moduleDescriptions": {
       "customerIdentity": "Billing identity metadata only — organisations live in the customer register.",
-      "billingProfiles": "Payment profiles and billing addresses. Does not execute payments from this screen.",
-      "subscriptions": "Customer agreements and plan lifecycle across organisations.",
-      "invoices": "Faktury wystawiane przez Aipify klientom — nie faktury dostawców.",
+      "billingProfiles": "Zarządzaj profilami rozliczeniowymi i warunkami płatności.",
+      "subscriptions": "Przeglądaj subskrypcje i status umów.",
+      "invoices": "Faktury klientów i noty kredytowe.",
       "vatEngine": "Wyświetlanie VAT i opłat. Reguły kalkulacji nie są zmieniane tutaj.",
       "paymentProviders": "Konfiguracja i status dostawców. Odłączeni dostawcy nigdy nie mogą wyglądać na podłączonych.",
-      "taxRules": "Display of tax rule catalogues. Rates and calculation logic are out of scope for this view.",
-      "businessPacks": "Business Pack catalogue references for licensing.",
-      "licensePurchases": "License purchase history tied to checkout records.",
-      "domainLicenses": "Included and purchased domain license pools per organisation.",
-      "growthPartnerAttribution": "Seller attribution from first touch through commission eligibility.",
-      "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting.",
-      "licenses": "License registry for subscription, domain, and capacity licenses.",
+      "taxRules": "Zasady VAT i konfiguracja podatkowa.",
+      "businessPacks": "Odniesienia do katalogu Business Pack na potrzeby licencjonowania.",
+      "licensePurchases": "Historia zakupów licencji powiązana z rekordami checkout.",
+      "domainLicenses": "Pule licencji domenowych wliczonych i zakupionych per organizacja.",
+      "growthPartnerAttribution": "Atrybucja sprzedawcy od pierwszego kontaktu do uprawnienia do prowizji.",
+      "accountingIntegration": "Integracja księgowa i połączenie z księgowością.",
+      "licenses": "Rejestr licencji subskrypcyjnych, domenowych i pojemnościowych.",
       "commissions": "Seller commission eligibility and payout preparation from paid invoices.",
-      "accountingExport": "Prepare customer, invoice, payment, VAT and commission exports for accounting systems.",
-      "disputes": "Refund requests, credit notes, and payment disputes.",
-      "reports": "Finance reports for revenue, VAT, agreements and partner commissions."
+      "accountingExport": "Eksport do systemów księgowych.",
+      "disputes": "Spory i chargebacki.",
+      "reports": "Raporty finansowe i przeglądy.",
+      "taxVerification": "Weryfikuj obliczenia VAT i zgodność.",
+      "paymentHealth": "Kondycja płatności, webhooki i status dostawców.",
+      "enterpriseInvoices": "Faktury Enterprise i ręczne faktury."
     },
     "subNavAria": "Nawigacja Umowy i sprzedaż — finanse",
     "groups": {
@@ -2292,24 +2295,24 @@
   },
   "unifiedBillingAdmin": {
     "licenses": {
-      "title": "License registry",
-      "subtitle": "Subscription, domain, Business Pack, and user capacity licenses connected to billing records."
+      "title": "Rejestr licencji",
+      "subtitle": "Licencje subskrypcji, domen, Business Pack i pojemności powiązane z zapisami rozliczeniowymi."
     },
     "commissions": {
-      "title": "Seller commissions",
-      "subtitle": "Partner attribution, commission eligibility, and payout preparation from paid invoices."
+      "title": "Prowizje sprzedawców",
+      "subtitle": "Atrybucja partnerów, uprawnienie do prowizji i przygotowanie wypłat z opłaconych faktur."
     },
     "disputes": {
-      "title": "Refunds and payment disputes",
-      "subtitle": "Refund requests, approvals, credit notes, and payment disputes."
+      "title": "Zwroty i spory płatnicze",
+      "subtitle": "Wnioski o zwrot, zatwierdzenia, noty kredytowe i spory płatnicze."
     },
     "reports": {
-      "title": "Finance reports",
-      "subtitle": "Revenue, VAT, agreement, partner commission, and accounting export summaries."
+      "title": "Raporty finansowe",
+      "subtitle": "Podsumowania przychodów, VAT, umów, prowizji partnerów i eksportu księgowego."
     },
     "accountingExport": {
-      "title": "Accounting export",
-      "subtitle": "Prepare customer, invoice, payment, VAT, and commission exports for Fiken and other systems."
+      "title": "Eksport księgowy",
+      "subtitle": "Przygotuj eksport klientów, faktur, płatności, VAT i prowizji do Fiken i innych systemów."
     }
   },
   "subscriptions": {
@@ -2667,12 +2670,12 @@
       "google_pay": "Google Pay",
       "international_customers": "Klienci międzynarodowi",
       "nordic_payments": "Płatności nordyckie",
-      "mobile_checkout": "Płatność mobilna",
+      "mobile_checkout": "Mobilna kasa",
       "fast_authentication": "Szybkie uwierzytelnianie",
       "pay_now": "Zapłać teraz",
       "pay_later": "Zapłać później",
       "installments": "Raty",
-      "enterprise_invoicing": "Fakturowanie enterprise",
+      "enterprise_invoicing": "Fakturowanie Enterprise",
       "bank_transfers": "Przelewy bankowe",
       "payment_terms": "Warunki płatności"
     },
@@ -2684,14 +2687,14 @@
       "actor": "Wykonawca",
       "workspace": "Obszar roboczy",
       "timestamp": "Znacznik czasu",
-      "filterAll": "Wszystkie zdarzenia",
+      "filterAll": "Wszystkie",
       "filterPayments": "Płatności",
       "filterProviders": "Dostawcy",
       "filterWebhooks": "Webhooki",
       "filterInvoices": "Faktury",
       "filterSettlements": "Rozliczenia",
-      "filterConfiguration": "Zmiany konfiguracji",
-      "filterSecurity": "Zdarzenia bezpieczeństwa"
+      "filterConfiguration": "Konfiguracja",
+      "filterSecurity": "Bezpieczeństwo"
     }
   },
   "revenueOperations": {

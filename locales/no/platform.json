@@ -2000,7 +2000,7 @@
       "vatEngine": "Avgifter og MVA",
       "paymentProviders": "Betalingsleverandører",
       "taxRules": "Skatteregler (visning)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Forretningspakker",
       "licensePurchases": "Salg",
       "domainLicenses": "Domenelisenser",
       "growthPartnerAttribution": "Salgslenker og attribusjon",
@@ -2019,7 +2019,7 @@
       "vatEngine": "Avgifter og MVA",
       "paymentProviders": "Betalingsleverandører",
       "taxRules": "Skatteregler (visning)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Forretningspakker",
       "licensePurchases": "Lisenskjøp",
       "domainLicenses": "Domenelisenser",
       "growthPartnerAttribution": "Salgslenker og attribusjon",
@@ -4516,26 +4516,26 @@
         "runDiagnostic": "Kjør diagnostikk"
       },
       "recommendations": {
-        "settlementDelay": "Review settlement batch and confirm provider payout schedule.",
-        "webhookInterruption": "Verify webhook endpoint health and replay failed events if needed.",
-        "providerOutage": "Confirm provider status page and enable failover routing if required.",
-        "securityIncident": "Review trust audit logs and confirm credential rotation status.",
-        "operationalUpdate": "No action required — monitor provider status.",
-        "reviewRecommended": "Review when convenient — no immediate customer impact expected.",
-        "monitor": "Continue monitoring — no action required."
+        "settlementDelay": "Gjennomgå oppgjørsbatch og bekreft leverandørens utbetalingsplan.",
+        "webhookInterruption": "Kontroller webhook-endepunktets helse og spill av mislykkede hendelser ved behov.",
+        "providerOutage": "Bekreft leverandørens statusside og aktiver failover om nødvendig.",
+        "securityIncident": "Gjennomgå trust-revisjonslogger og bekreft rotasjonsstatus for legitimasjon.",
+        "operationalUpdate": "Ingen handling kreves — overvåk leverandørstatus.",
+        "reviewRecommended": "Gjennomgå når det passer — ingen umiddelbar kundepåvirkning forventes.",
+        "monitor": "Fortsett overvåking — ingen handling kreves."
       }
     },
     "regional": {
-      "nordics": "Nordics",
-      "europe": "Europe",
-      "north_america": "North America",
-      "asia_pacific": "Asia-Pacific",
+      "nordics": "Norden",
+      "europe": "Europa",
+      "north_america": "Nord-Amerika",
+      "asia_pacific": "Asia-Stillehavet",
       "enterprise": "Enterprise"
     },
     "severities": {
       "info": "Info",
-      "warning": "Warning",
-      "critical": "Critical"
+      "warning": "Advarsel",
+      "critical": "Kritisk"
     },
     "statuses": {
       "operational": "Operativ",
@@ -4564,37 +4564,37 @@
       "dnb": "DNB Invoice"
     },
     "capabilities": {
-      "card_payments": "Card payments",
-      "global_subscriptions": "Global subscriptions",
+      "card_payments": "Kortbetalinger",
+      "global_subscriptions": "Globale abonnementer",
       "apple_pay": "Apple Pay",
       "google_pay": "Google Pay",
-      "international_customers": "International customers",
-      "nordic_payments": "Nordic payments",
-      "mobile_checkout": "Mobile checkout",
-      "fast_authentication": "Fast authentication",
-      "pay_now": "Pay now",
-      "pay_later": "Pay later",
-      "installments": "Installments",
-      "enterprise_invoicing": "Enterprise invoicing",
-      "bank_transfers": "Bank transfers",
-      "payment_terms": "Payment terms"
+      "international_customers": "Internasjonale kunder",
+      "nordic_payments": "Nordiske betalinger",
+      "mobile_checkout": "Mobil utsjekk",
+      "fast_authentication": "Rask autentisering",
+      "pay_now": "Betal nå",
+      "pay_later": "Betal senere",
+      "installments": "Avdrag",
+      "enterprise_invoicing": "Enterprise-fakturering",
+      "bank_transfers": "Bankoverføringer",
+      "payment_terms": "Betalingsvilkår"
     },
     "audit": {
-      "action": "Action",
+      "action": "Handling",
       "before": "Før",
       "after": "Etter",
       "empty": "Ingen revisjonshendelser i dette filteret.",
       "actor": "Aktør",
       "workspace": "Arbeidsområde",
       "timestamp": "Tidspunkt",
-      "filterAll": "All events",
-      "filterPayments": "Payments",
-      "filterProviders": "Providers",
+      "filterAll": "Alle",
+      "filterPayments": "Betalinger",
+      "filterProviders": "Leverandører",
       "filterWebhooks": "Webhooks",
-      "filterInvoices": "Invoices",
-      "filterSettlements": "Settlements",
-      "filterConfiguration": "Configuration changes",
-      "filterSecurity": "Security events"
+      "filterInvoices": "Fakturaer",
+      "filterSettlements": "Oppgjør",
+      "filterConfiguration": "Konfigurasjon",
+      "filterSecurity": "Sikkerhet"
     }
   },
   "paymentHealth": {
@@ -10046,6 +10046,28 @@
       "installations": "Installasjoner",
       "domains": "Domener",
       "history": "Historikk"
+    }
+  },
+  "unifiedBillingAdmin": {
+    "licenses": {
+      "title": "Lisensregister",
+      "subtitle": "Abonnement-, domen-, Business Pack- og kapasitetslisenser koblet til bilagsdata."
+    },
+    "commissions": {
+      "title": "Selgerprovisjoner",
+      "subtitle": "Partnerattribusjon, provisjonsberettigelse og utbetalingsforberedelse fra betalte fakturaer."
+    },
+    "disputes": {
+      "title": "Refusjoner og betalingstvister",
+      "subtitle": "Refusjonsforespørsler, godkjenninger, kreditnotaer og betalingstvister."
+    },
+    "reports": {
+      "title": "Økonomirapporter",
+      "subtitle": "Oppsummeringer for omsetning, MVA, avtaler, partnerprovisjon og regnskapseksport."
+    },
+    "accountingExport": {
+      "title": "Regnskapseksport",
+      "subtitle": "Forbered eksport av kunde, faktura, betaling, MVA og provisjon til Fiken og andre systemer."
     }
   }
 }

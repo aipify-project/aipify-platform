@@ -2174,7 +2174,7 @@
       "vatEngine": "Avgifter och moms",
       "paymentProviders": "Betalleverantörer",
       "taxRules": "Skatteregler (visning)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Affärspaket",
       "licensePurchases": "Försäljning",
       "domainLicenses": "Domänlicenser",
       "growthPartnerAttribution": "Försäljningslänkar och attribution",
@@ -2193,7 +2193,7 @@
       "vatEngine": "Avgifter och moms",
       "paymentProviders": "Betalleverantörer",
       "taxRules": "Skatteregler (visning)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Affärspaket",
       "licensePurchases": "Licensköp",
       "domainLicenses": "Domänlicenser",
       "growthPartnerAttribution": "Försäljningslänkar och attribution",
@@ -2206,22 +2206,25 @@
     },
     "moduleDescriptions": {
       "customerIdentity": "Billing identity metadata only — organisations live in the customer register.",
-      "billingProfiles": "Payment profiles and billing addresses. Does not execute payments from this screen.",
-      "subscriptions": "Customer agreements and plan lifecycle across organisations.",
-      "invoices": "Fakturor som Aipify utfärdar till kunder — inte leverantörsfakturor.",
+      "billingProfiles": "Hantera faktureringsprofiler och betalningsvillkor.",
+      "subscriptions": "Visa prenumerationer och avtalsstatus.",
+      "invoices": "Kundfakturor och kreditnotor.",
       "vatEngine": "Visning av avgifter och moms. Beräkningsregler ändras inte här.",
       "paymentProviders": "Leverantörskonfiguration och hälsa. Frånkopplade leverantörer får aldrig visas som betalda/anslutna.",
-      "taxRules": "Display of tax rule catalogues. Rates and calculation logic are out of scope for this view.",
-      "businessPacks": "Business Pack catalogue references for licensing.",
-      "licensePurchases": "License purchase history tied to checkout records.",
-      "domainLicenses": "Included and purchased domain license pools per organisation.",
-      "growthPartnerAttribution": "Seller attribution from first touch through commission eligibility.",
-      "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting.",
-      "licenses": "License registry for subscription, domain, and capacity licenses.",
+      "taxRules": "Momsregler och skattekonfiguration.",
+      "businessPacks": "Referenser till Business Pack-katalogen för licensiering.",
+      "licensePurchases": "Licensköpshistorik kopplad till checkout-poster.",
+      "domainLicenses": "Inkluderade och köpta domänlicenspooler per organisation.",
+      "growthPartnerAttribution": "Säljarattribution från första kontakt till provisionsberättigande.",
+      "accountingIntegration": "Redovisningsintegration och bokföringskoppling.",
+      "licenses": "Licensregister för prenumeration-, domän- och kapacitetslicenser.",
       "commissions": "Seller commission eligibility and payout preparation from paid invoices.",
-      "accountingExport": "Prepare customer, invoice, payment, VAT and commission exports for accounting systems.",
-      "disputes": "Refund requests, credit notes, and payment disputes.",
-      "reports": "Finance reports for revenue, VAT, agreements and partner commissions."
+      "accountingExport": "Export till redovisningssystem.",
+      "disputes": "Tvister och chargebacks.",
+      "reports": "Ekonomiska rapporter och översikter.",
+      "taxVerification": "Verifiera momsberäkningar och efterlevnad.",
+      "paymentHealth": "Betalningshälsa, webhookar och leverantörsstatus.",
+      "enterpriseInvoices": "Enterprise-fakturor och manuella fakturor."
     },
     "subNavAria": "Navigering för Avtal och försäljning — ekonomi",
     "groups": {
@@ -2292,24 +2295,24 @@
   },
   "unifiedBillingAdmin": {
     "licenses": {
-      "title": "License registry",
-      "subtitle": "Subscription, domain, Business Pack, and user capacity licenses connected to billing records."
+      "title": "Licensregister",
+      "subtitle": "Prenumerations-, domän-, Business Pack- och kapacitetlicenser kopplade till faktureringsposter."
     },
     "commissions": {
-      "title": "Seller commissions",
-      "subtitle": "Partner attribution, commission eligibility, and payout preparation from paid invoices."
+      "title": "Säljarprovisioner",
+      "subtitle": "Partnerattribuering, provisionsberättigande och utbetalningsförberedelse från betalda fakturor."
     },
     "disputes": {
-      "title": "Refunds and payment disputes",
-      "subtitle": "Refund requests, approvals, credit notes, and payment disputes."
+      "title": "Återbetalningar och betalningstvister",
+      "subtitle": "Återbetalningsbegäran, godkännanden, kreditnotor och betalningstvister."
     },
     "reports": {
-      "title": "Finance reports",
-      "subtitle": "Revenue, VAT, agreement, partner commission, and accounting export summaries."
+      "title": "Ekonomirapporter",
+      "subtitle": "Sammanfattningar för intäkter, moms, avtal, partnerprovision och bokföringsexport."
     },
     "accountingExport": {
-      "title": "Accounting export",
-      "subtitle": "Prepare customer, invoice, payment, VAT, and commission exports for Fiken and other systems."
+      "title": "Bokföringsexport",
+      "subtitle": "Förbered export av kund, faktura, betalning, moms och provision till Fiken och andra system."
     }
   },
   "subscriptions": {
@@ -2536,123 +2539,123 @@
     }
   },
   "paymentOperations": {
-    "title": "Payment Operations Center",
-    "subtitle": "Complete visibility and control over Aipify's global payment infrastructure.",
-    "loading": "Preparing payment operations overview…",
-    "back": "Back to billing",
-    "principle": "Aipify should never depend on a single payment provider. The platform must remain resilient through provider diversity.",
-    "foundingPrinciple": "Payment infrastructure is not only about collecting money. It is about removing friction, increasing trust, and enabling global growth. Aipify Group AS. From Norway. For the world.",
+    "title": "Betalningsoperationscenter",
+    "subtitle": "Översikt och kontroll över Aipifys betalningsinfrastruktur.",
+    "loading": "Förbereder betalningsoperationer…",
+    "back": "Tillbaka till ekonomi",
+    "principle": "Aipify ska inte bero på en enda betalningsleverantör. Plattformen måste tåla leverantörsmångfald.",
+    "foundingPrinciple": "Betalningsinfrastruktur handlar om att minska friktion, öka förtroende och möjliggöra global tillväxt. Aipify Group AS. Från Norge. För världen.",
     "sections": {
-      "executiveSummary": "Executive payment summary",
-      "summary": "Operations overview",
-      "providers": "Payment providers",
-      "configuration": "Provider configuration",
-      "settlements": "Settlement center",
-      "regionalCoverage": "Regional coverage map",
-      "alerts": "Alert center",
-      "audit": "Audit log"
+      "executiveSummary": "Ledningssammanfattning betalning",
+      "summary": "Driftsstatus",
+      "providers": "Betalningsleverantörer",
+      "configuration": "Leverantörskonfiguration",
+      "settlements": "Avräkning",
+      "regionalCoverage": "Regional täckning",
+      "alerts": "Varningar",
+      "audit": "Revisionslogg"
     },
     "executive": {
-      "healthScore": "Payment infrastructure health score",
-      "healthHealthy": "Healthy",
-      "criticalProviders": "Critical provider status",
-      "criticalProvidersOperational": "All critical providers operational.",
-      "criticalProvidersDegraded": "One or more critical providers require attention.",
-      "warningsAttention": "{count} warning requires review.",
-      "warningsNone": "No warnings require attention.",
-      "nextSettlement": "Next expected settlement",
-      "nextSettlementNone": "No pending settlements scheduled.",
-      "expectedSettlementTotal": "Expected settlement total",
-      "pendingSettlementTotal": "Pending settlement total",
+      "healthScore": "Hälsopoäng för betalningsinfrastruktur",
+      "healthHealthy": "Hälsosam",
+      "criticalProviders": "Status för kritiska leverantörer",
+      "criticalProvidersOperational": "Alla kritiska leverantörer är operativa.",
+      "criticalProvidersDegraded": "En eller flera kritiska leverantörer kräver uppmärksamhet.",
+      "warningsAttention": "{count} varning kräver granskning.",
+      "warningsNone": "Inga varningar kräver uppmärksamhet.",
+      "nextSettlement": "Nästa förväntade avräkning",
+      "nextSettlementNone": "Inga väntande avräkningar planerade.",
+      "expectedSettlementTotal": "Förväntad avräkningssumma",
+      "pendingSettlementTotal": "Väntande avräkningssumma",
       "criticalProvidersInactive": "Inga kritiska leverantörer är aktiverade. Konfigurationen är inaktiv — inte ett driftsavbrott. Historiska betalda händelser kan fortfarande finnas."
     },
     "indicators": {
-      "healthy": "Healthy",
-      "stable": "Stable",
-      "attention": "Requires attention",
-      "critical": "Critical issue",
-      "needsReview": "Needs review"
+      "healthy": "Hälsosam",
+      "stable": "Stabil",
+      "attention": "Kräver uppmärksamhet",
+      "critical": "Kritisk",
+      "needsReview": "Behöver granskas"
     },
     "summary": {
-      "activeProviders": "Active payment providers",
-      "countriesSupported": "Countries supported",
-      "pendingSetups": "Pending provider setups",
-      "enterpriseCustomers": "Enterprise invoice customers",
-      "monthlyVolume": "Monthly transaction volume",
-      "failedEvents": "Failed payment events"
+      "activeProviders": "Aktiva betalningsleverantörer",
+      "countriesSupported": "Stödda länder",
+      "pendingSetups": "Väntande uppsättningar",
+      "enterpriseCustomers": "Enterprise-fakturakunder",
+      "monthlyVolume": "Månatlig transaktionsvolym",
+      "failedEvents": "Misslyckade betalningshändelser"
     },
     "provider": {
       "status": "Status",
-      "capabilities": "Capabilities",
-      "regions": "Regions",
-      "environment": "Environment",
-      "apiStatus": "API status",
-      "lastSync": "Last synchronization",
-      "apiKeyStatus": "API key status",
-      "webhookStatus": "Webhook status",
-      "settlementStatus": "Settlement status",
-      "currencies": "Supported currencies",
-      "countries": "Supported countries",
-      "configure": "Configure provider",
+      "capabilities": "Funktioner",
+      "regions": "Regioner",
+      "environment": "Miljö",
+      "apiStatus": "API-status",
+      "lastSync": "Senast synkroniserad",
+      "apiKeyStatus": "API-nyckelstatus",
+      "webhookStatus": "Webhook-status",
+      "settlementStatus": "Avräkningsstatus",
+      "currencies": "Valutor",
+      "countries": "Länder",
+      "configure": "Konfigurera leverantör",
       "historicalLiveNote": "Aktuell konfiguration är Sandbox eller inaktiverad. Bekräftade LIVE-betalningar under Försäljning förblir giltig historik och nekas inte av denna status."
     },
     "settlements": {
-      "today": "Today's settlements",
-      "pending": "Pending settlements",
-      "failed": "Failed settlements",
-      "estimatedPayout": "Estimated payout",
-      "empty": "No settlement records in this category.",
-      "columnTotal": "Total"
+      "today": "Dagens avräkningar",
+      "pending": "Väntande avräkningar",
+      "failed": "Misslyckade avräkningar",
+      "estimatedPayout": "Beräknad utbetalning",
+      "empty": "Inga avräkningsrader i denna kategori.",
+      "columnTotal": "Totalt"
     },
     "alerts": {
-      "recommendedAction": "Recommended action",
-      "empty": "No open payment infrastructure alerts.",
+      "recommendedAction": "Rekommenderad åtgärd",
+      "empty": "Inga öppna betalningsinfrastrukturvarningar.",
       "actions": {
-        "reviewProvider": "Review provider",
-        "viewLogs": "View logs",
-        "runDiagnostic": "Run diagnostic"
+        "reviewProvider": "Granska leverantör",
+        "viewLogs": "Visa loggar",
+        "runDiagnostic": "Kör diagnostik"
       },
       "recommendations": {
-        "settlementDelay": "Review settlement batch and confirm provider payout schedule.",
-        "webhookInterruption": "Verify webhook endpoint health and replay failed events if needed.",
-        "providerOutage": "Confirm provider status page and enable failover routing if required.",
-        "securityIncident": "Review trust audit logs and confirm credential rotation status.",
-        "operationalUpdate": "No action required — monitor provider status.",
-        "reviewRecommended": "Review when convenient — no immediate customer impact expected.",
-        "monitor": "Continue monitoring — no action required."
+        "settlementDelay": "Granska avräkningsbatch och bekräfta leverantörens utbetalningsschema.",
+        "webhookInterruption": "Verifiera webhook-slutpunktens hälsa och spela om misslyckade händelser vid behov.",
+        "providerOutage": "Bekräfta leverantörens statussida och aktivera failover om det krävs.",
+        "securityIncident": "Granska trust-revisionsloggar och bekräfta rotationsstatus för uppgifter.",
+        "operationalUpdate": "Ingen åtgärd krävs — övervaka leverantörsstatus.",
+        "reviewRecommended": "Granska när det passar — ingen omedelbar kundpåverkan förväntas.",
+        "monitor": "Fortsätt övervaka — ingen åtgärd krävs."
       }
     },
     "regional": {
-      "nordics": "Nordics",
-      "europe": "Europe",
-      "north_america": "North America",
-      "asia_pacific": "Asia-Pacific",
+      "nordics": "Norden",
+      "europe": "Europa",
+      "north_america": "Nordamerika",
+      "asia_pacific": "Asien-Stillahavet",
       "enterprise": "Enterprise"
     },
     "severities": {
       "info": "Info",
-      "warning": "Warning",
-      "critical": "Critical"
+      "warning": "Varning",
+      "critical": "Kritisk"
     },
     "statuses": {
-      "operational": "Operational",
-      "pendingSetup": "Setup Required",
-      "setupRequired": "Setup Required",
-      "requiresAttention": "Requires attention",
-      "disabled": "Disabled",
-      "completed": "Completed",
-      "pending": "Pending",
-      "failed": "Failed",
-      "current": "Current",
-      "attention": "Requires attention"
+      "operational": "Operativ",
+      "pendingSetup": "Inställning krävs",
+      "setupRequired": "Inställning krävs",
+      "requiresAttention": "Kräver uppmärksamhet",
+      "disabled": "Inaktiverad",
+      "completed": "Slutförd",
+      "pending": "Väntande",
+      "failed": "Misslyckad",
+      "current": "Aktuell",
+      "attention": "Kräver uppmärksamhet"
     },
     "apiStatuses": {
-      "connected": "Connected",
-      "disconnected": "Disconnected"
+      "connected": "Ansluten",
+      "disconnected": "Frånkopplad"
     },
     "environments": {
       "sandbox": "Sandbox",
-      "production": "Production"
+      "production": "Produktion"
     },
     "providers": {
       "stripe": "Stripe",
@@ -2661,37 +2664,37 @@
       "dnb": "DNB Invoice"
     },
     "capabilities": {
-      "card_payments": "Card payments",
-      "global_subscriptions": "Global subscriptions",
+      "card_payments": "Kortbetalningar",
+      "global_subscriptions": "Globala prenumerationer",
       "apple_pay": "Apple Pay",
       "google_pay": "Google Pay",
-      "international_customers": "International customers",
-      "nordic_payments": "Nordic payments",
-      "mobile_checkout": "Mobile checkout",
-      "fast_authentication": "Fast authentication",
-      "pay_now": "Pay now",
-      "pay_later": "Pay later",
-      "installments": "Installments",
-      "enterprise_invoicing": "Enterprise invoicing",
-      "bank_transfers": "Bank transfers",
-      "payment_terms": "Payment terms"
+      "international_customers": "Internationella kunder",
+      "nordic_payments": "Nordiska betalningar",
+      "mobile_checkout": "Mobil kassa",
+      "fast_authentication": "Snabb autentisering",
+      "pay_now": "Betala nu",
+      "pay_later": "Betala senare",
+      "installments": "Avbetalning",
+      "enterprise_invoicing": "Enterprise-fakturering",
+      "bank_transfers": "Banköverföringar",
+      "payment_terms": "Betalningsvillkor"
     },
     "audit": {
-      "action": "Action",
-      "before": "Before",
-      "after": "After",
-      "empty": "No payment operations audit entries yet.",
-      "actor": "Actor",
-      "workspace": "Workspace",
-      "timestamp": "Timestamp",
-      "filterAll": "All events",
-      "filterPayments": "Payments",
-      "filterProviders": "Providers",
+      "action": "Åtgärd",
+      "before": "Före",
+      "after": "Efter",
+      "empty": "Inga revisionshändelser i detta filter.",
+      "actor": "Aktör",
+      "workspace": "Arbetsyta",
+      "timestamp": "Tidpunkt",
+      "filterAll": "Alla",
+      "filterPayments": "Betalningar",
+      "filterProviders": "Leverantörer",
       "filterWebhooks": "Webhooks",
-      "filterInvoices": "Invoices",
-      "filterSettlements": "Settlements",
-      "filterConfiguration": "Configuration changes",
-      "filterSecurity": "Security events"
+      "filterInvoices": "Fakturor",
+      "filterSettlements": "Avräkningar",
+      "filterConfiguration": "Konfiguration",
+      "filterSecurity": "Säkerhet"
     }
   },
   "revenueOperations": {
