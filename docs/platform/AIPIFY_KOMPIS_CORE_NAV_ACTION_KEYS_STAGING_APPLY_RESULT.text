@@ -1,0 +1,45 @@
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_APPLY_RESULT
+Date: 2026-12-05T19:12:41.584Z
+Target: auedugihkduoaikfusqe
+YES: YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH
+Artifact commit: fd769e1794d8137281cf0759a51d8cef45fe8fc9
+Forward SHA256: 43a8e2548b56672350f03ac571bcf12db85eecd0b65a4a0ee6eaf1cc85a29143
+Rollback SHA256: 62a196b3c3d9ca9ac9cde9cf7921c35a37d586e8b04d62bff9beaaddd2f4b45e
+Verification inventory SHA256: 3d1631478cf33fbc1a031bdcaad4ec97096aff81ad85e69cbdda007b859de2b6
+Staging baseline: {"total":17,"faq_rows":12,"article_rows":5,"drafts":13,"published":2}
+
+FAQ_ACTION_KEYS_SUPPORT=YES (shared knowledge_evolution_articles + import kind=faq)
+ARTICLE_ACTION_KEYS_SUPPORT=YES (shared knowledge_evolution_articles + import kind=article)
+CSV_LEGACY_HEADERS=COMPATIBLE (action_keys optional)
+UNKNOWN_ACTION_KEYS=REJECTED_IN_APP_PLANNER (isKnownKompisActionKey)
+REGISTRY_RESOLUTION=lib/kompis-navigation (no invented routes)
+IDENTITY_CONTEXT=customer_identity_profile_v1_20261205 (reuse; no parallel store)
+PRODUCTION_BASELINE_NOTE=705 FAQ + 100 articles (Production); Staging verified against its own preflight baseline
+
+PASS SHA256_FORWARD — 43a8e2548b56672350f03ac571bcf12db85eecd0b65a4a0ee6eaf1cc85a29143
+PASS SHA256_ROLLBACK — 62a196b3c3d9ca9ac9cde9cf7921c35a37d586e8b04d62bff9beaaddd2f4b45e
+PASS SHA256_VERIFICATION_INVENTORY — 3d1631478cf33fbc1a031bdcaad4ec97096aff81ad85e69cbdda007b859de2b6
+PASS ARTIFACT_COMMIT — fd769e1794d8137281cf0759a51d8cef45fe8fc9
+PASS TARGET_REF — auedugihkduoaikfusqe
+PASS YES_TOKEN — YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH
+PASS PREFLIGHT_COUNTS — {"total":17,"faq_rows":12,"article_rows":5,"drafts":13,"published":2}
+PASS PREFLIGHT_COLUMN — {"n":1}
+PASS APPLY — docs/platform/sql-candidates/20261205200000_staging_knowledge_article_action_keys_v1.sql
+PASS POSTFLIGHT_COLUMN — {"data_type":"ARRAY","udt_name":"_text"}
+PASS POSTFLIGHT_PROJECTION — {"has_action_keys":true}
+PASS POSTFLIGHT_IMPORT_FN — {"has_action_keys":true,"has_v_action_keys":true}
+PASS POSTFLIGHT_COUNTS_UNCHANGED — {"total":17,"faq_rows":12,"article_rows":5,"drafts":13,"published":2}
+PASS POSTFLIGHT_DURABLE_FAQ — {"article_id":"24c693f2-b5ba-4848-99f9-d17f1aef80ad","source":"faq_update","action_keys":["platform.customers"],"projected_action_keys":["platform.customers"]}
+PASS POSTFLIGHT_CLEANUP_FAQ — agent5-action-keys-faq-mxasi1u2
+PASS POSTFLIGHT_DURABLE_ARTICLE — {"article_id":"5f3e5f61-d1d8-49f9-81be-73043caef973","source":"internal_documentation","action_keys":["platform.customers"],"projected_action_keys":["platform.customers"]}
+PASS POSTFLIGHT_CLEANUP_ARTICLE — agent5-action-keys-article-mxasi1u2
+PASS POSTFLIGHT_IMPORT_RPC_AUTH — import_platform_knowledge_draft retains platform-admin gate; body includes action_keys persistence
+PASS POSTFLIGHT_FINAL_COUNTS — {"total":17,"faq_rows":12,"article_rows":5}
+PASS AUTOMATIC_ROLLBACK — not_run_by_design
+PASS PRODUCTION_SQL — not_run
+PASS BULK_PUBLICATION — not_run
+PASS UNONIGHT_MUTATION — not_run
+
+STAGING_PASS=YES
+PRODUCTION_SQL_WITHOUT_YES=NO
+AUTOMATIC_ROLLBACK=NO

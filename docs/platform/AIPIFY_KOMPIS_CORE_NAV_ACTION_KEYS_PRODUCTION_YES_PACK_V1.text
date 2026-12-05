@@ -1,0 +1,48 @@
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_PRODUCTION_YES_PACK_V1
+Date: 2026-12-05
+Agent: 5
+Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
+Environment: Production qbcqoixhrvhnuwphefvw ONLY
+
+Prerequisite (Staging PASS — accepted):
+  YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH
+  Evidence: docs/platform/AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_APPLY_RESULT.text
+  Staging target: auedugihkduoaikfusqe
+  Artifact commit (Staging sealed): fd769e1794d8137281cf0759a51d8cef45fe8fc9
+
+Exact YES token:
+YES_PRODUCTION_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_QBCQOIX
+
+Also require:
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_PRODUCTION_EXECUTE=1
+AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_PRODUCTION_OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+
+Apply:
+  docs/platform/sql-candidates/20261205210000_production_knowledge_article_action_keys_v1.sql
+  SHA256: 2a3f1f502cb739deb7ac3a2bff6c26e4fc45d9bf29e49d1e3e6c3af18feb317d
+
+Rollback:
+  docs/platform/sql-candidates/production_knowledge_article_action_keys_v1_rollback.sql
+  SHA256: 4d99173830ae1afe33bad9fc5d8bde8c26e8b65f11d0230874855cef870b12d2
+
+Verification inventory:
+  docs/platform/sql-candidates/AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_PRODUCTION_YES_PACK_V1.sha256.txt
+  SHA256: 22c3ddfa75931da6c1eb5b05e99318e3b72e584b8ecf22bc4afdf272cc951a61
+
+Purpose:
+1) Additive column knowledge_evolution_articles.action_keys text[]
+2) import_platform_knowledge_draft persists optional action_keys (FAQ + article kinds)
+3) _kel278_build_article_row projects action_keys
+4) Draft-only semantics; no publication; no content overwrite of 705 FAQ + 100 articles
+
+PRESERVE:
+- Production baseline 705 FAQ + 100 articles (805 drafts)
+- Existing identities, translations, categories, audiences
+- UnoNight FAQ outside this table scope
+- No bulk publication / no customer Kompis distribution
+- No invented routes; navigation via lib/kompis-navigation + customer_identity_profile_v1_20261205
+
+PRODUCTION_SQL=NO until this exact YES
+STAGING_SQL=already_applied
+BULK_PUBLICATION=NO
+AUTOMATIC_ROLLBACK=NO
