@@ -1,0 +1,47 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION — STAGING E2E RESULT (CONSOLIDATED)
+Date: 2026-12-05 | Agent 4
+Target: Staging auedugihkduoaikfusqe
+PRODUCTION_FLAGS=NO · PRODUCTION_SQL=NO · ECONOMIC_ACTIVATION=NO · LIVE_OAUTH=NO
+VAULT=NO · STRIPE=NO · PAYOUTS=NO · REFUNDS=NO · EMAIL=NO · AUTOMATIC_ROLLBACK=NO
+SQL A+B1+C+D: accepted prior PASS (not replayed)
+CIC Phase B: not replayed
+
+======================================================================
+OVERALL: PASS
+======================================================================
+
+CODE
+  PR #848 merged → 64d1e9f4e921f35e44c199f0c0a1cfabd8ccb203 on origin/main
+  Fail-closed PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED env gate wired
+  APP Core paths: product-commissions · import · seller-collections · sales-link v2
+  Unit gates: staging-activation-gates · product-commission-register · matrix · isolation PASS
+
+FLAGS (Staging Preview branch only)
+  Branch: agent4/sales-partner-core-persistence-yes-pack-20261205
+  Projects: aipify-platform · aipify-platform-iz5z (unonight-platform-s-projects)
+  AIPIFY_CORE_ENV=staging
+  AIPIFY_STAGING_MERCHANT_GATES=1
+  PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED=true
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=true
+  Production flags: not set (PRODUCTION_FLAGS=NO)
+
+NOTE — accidental shared Preview Secrets for AIPIFY_CORE_ENV / AIPIFY_STAGING_MERCHANT_GATES
+  were created briefly without gitBranch during an earlier attempt. Branch-scoped Config values
+  for this assignment branch were set correctly afterward. Owner cleanup of the unscoped
+  Preview Secret duplicates is recommended (separate YES) — not Production.
+
+CORE E2E (JWT-impersonated Staging RPCs — authorized actor owner on commercial tenant)
+  imported_remains_draft PASS (auto_published=false, status=draft)
+  publish_without_commission_blocked PASS (publish_gate_failed: sales_link + commission)
+  publish_with_commission PASS
+  published_available PASS (publishedOnly list)
+  tenant_isolation PASS (foreign auth cannot resolve org context / products)
+  curated_exact_selection PASS (resolve returns exactly the two selected published products)
+  product_link · collection_link · general_store_referral_link PASS
+  sales_links fixture a501 preserved · count 1→4 (three E2E links added)
+  attribution window_days=30 Staging proposal PASS · economic_activation=not_activated
+  commission_from_click_alone=false PASS
+  core_persistence_new_session PASS
+  conversion_ledger unchanged 0 PASS
+
+END OF RESULT.
