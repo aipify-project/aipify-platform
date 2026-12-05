@@ -114,6 +114,8 @@ Requires separate exact YES. No invented historical recurring revenue.
 5. /platform/customers/{org}?tab=subscription — agreements + invoice placeholder note
 6. Receipt link from register → saas-invoices document for in_1UhA4YJY…
 
+Delivery commit: 179440d883107068b43002ac8680968b4bc37efb
 PR: #872 (preserve consolidated audit; do not rebuild #851)
+Auto-merge: enable when mandatory checks green
 
 END RESULT — STOP

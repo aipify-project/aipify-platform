@@ -27,6 +27,10 @@ File:
   docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
 SHA256:
   cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9
+Delivery commit (hotfix bytes on branch):
+  179440d883107068b43002ac8680968b4bc37efb
+GitHub link:
+  https://github.com/aipify-project/aipify-platform/blob/179440d883107068b43002ac8680968b4bc37efb/docs/platform/sql-candidates/20261205193000_production_platform_finance_invoice_register_distinct_on_hotfix_v1.sql
 
 Parent sealed apply SQL (unchanged; not replayed):
   docs/platform/sql-candidates/20261205190000_platform_finance_invoice_register_correction_v1.sql
