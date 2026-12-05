@@ -87,3 +87,48 @@ export {
   type CicAdapterLaneStatus,
   type CicAdapterStatusRow,
 } from "./adapter-status";
+
+export {
+  validateCicProductPublish,
+  validateCicProductPublishBulk,
+  type CicPublishCandidate,
+  type CicPublishGateIssue,
+  type CicPublishGateResult,
+} from "./publish-gate";
+
+export {
+  CIC_ATTRIBUTION_POLICY_VERSION,
+  defaultCicAttributionPolicyProposal,
+  evaluateCicAttributionEligibility,
+  type CicAttributionDecision,
+  type CicAttributionEvidence,
+  type CicAttributionPolicyProposal,
+  type CicAttributionTouchModel,
+} from "./attribution-policy";
+
+export {
+  buildCicCollectionShareLink,
+  buildCicGeneralStoreReferralLink,
+  buildCicProductShareLink,
+  filterAuthorizedPublishedProducts,
+  validateCicSellerCollection,
+  type CicSellerCollection,
+  type CicSellerLinkKind,
+  type CicSellerShareLink,
+} from "./seller-collections";
+
+export {
+  decideCommissionSyncOverwrite,
+  type CicCommissionSnapshot,
+  type CicSyncCommissionDecision,
+} from "./commission-snapshot";
+
+export {
+  prepareCicAuthorizeFlow,
+  type CicAuthorizePrep,
+} from "./authorize-prep";
+
+export type {
+  CicLaunchPriority,
+  CicLaunchVisibility,
+} from "./types";

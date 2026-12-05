@@ -1,0 +1,98 @@
+AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_AND_PUBLISH — RESULT
+Date: 2026-12-05 | Agent 4
+STATUS: CODE_READY (ordinary) · COMPLETE=false (credentials / economic activation / live OAuth pending)
+Feature owner: CUSTOMER APP (surface) + Core contracts (validation only)
+
+======================================================================
+BASE
+======================================================================
+Repo: aipify-project/aipify-platform
+Worktree: wt-agent4-sales-partner-store-attribution-publish-20261205
+Branch: agent4/sales-partner-store-attribution-publish-20261205
+Base: origin/main 3494f543e7c2f2320e15e878cdbc9fad7cac6c7d
+CIC Phase B Production RESULT accepted (9c8c4e083) — no schema/RPC/anon replay
+
+======================================================================
+OWNER PRIORITIZATION DELIVERED (safe ordinary code)
+======================================================================
+1) Registry launch visibility
+   - Shopify + WooCommerce: primary_storefront (default)
+   - BigCommerce, Adobe Commerce, Wix, Squarespace: established_storefront (default)
+   - WordPress, API/Webhooks, Universal Tracking: referral_attribution (default)
+   - Stripe/PayPal/Vipps/Klarna/Square/Mollie: advanced_dormant + unavailable
+   - Default UI hides payment adapters; Payments category shows future-scope hint
+
+2) Mandatory publish gate (server validation only)
+   - lib/commerce-integration-center/publish-gate.ts
+   - Requires name, description, image, price>0, currency, HTTPS sales link,
+     explicit percent OR fixed commission (no implicit zero), active source,
+     eligible variants when required
+   - Bulk: only validated rows pass; failures returned per index
+   - Import remains draft (salesEligible=false) — no auto publish
+
+3) Attribution policy proposal (NOT economically activated)
+   - lib/commerce-integration-center/attribution-policy.ts
+   - Configurable touch model + windowDays
+   - Requires redirect token, consent, checkout metadata, verified order lines,
+     payment verified; clicks/payment alone insufficient
+   - evaluateCicAttributionEligibility always fail-closed until separate YES
+
+4) Seller links / personal collections
+   - lib/commerce-integration-center/seller-collections.ts
+   - Product / collection / general store referral paths
+   - Seller register filter: published + tenant/program isolation only
+
+5) Commission snapshot lock
+   - lib/commerce-integration-center/commission-snapshot.ts
+   - Sync cannot silently overwrite approved published commission
+
+6) Authorize prep (no live OAuth / no secrets)
+   - lib/commerce-integration-center/authorize-prep.ts
+   - Shopify OAuth metadata + Woo API-key vault field contract
+   - liveOAuth=false; mocks remain labeled mock
+
+7) i18n — en/no/sv/da/pl/uk/es growthPartners CIC strings updated
+
+======================================================================
+TESTS
+======================================================================
+npx tsx lib/commerce-integration-center/registry.test.ts → ok
+npx tsx lib/commerce-integration-center/phase-b.test.ts → ok
+npx tsx lib/commerce-integration-center/attribution-publish.test.ts → ok
+
+======================================================================
+NOT DONE / BLOCKERS (honest)
+======================================================================
+CREDENTIAL / LIVE
+  - Shopify live OAuth + merchant app credentials
+  - WooCommerce Core vault stream save/test/activate
+  - Sandbox E2E against real provider sandboxes
+  - Live OAuth=NO · Stripe=NO · Payouts=NO · Refunds=NO · Email=NO
+
+ECONOMIC / SQL
+  - Attribution policy economic activation (separate YES)
+  - Sales-link / collection writer Core RPCs if missing (separate YES)
+  - Product commission register writes remain fail-closed
+  - merchant_verified_payment_handoff_v1 / SCC V3 — reuse only; no duplicate writers
+
+ADAPTER DEPTH
+  - BigCommerce / Magento / Wix / Squarespace: registry + pending adapters only
+  - WordPress / API / Universal: referral priority marked; runtime tracking pending
+  - Payment adapters: intentionally dormant (not developed)
+
+CROSS-AGENT
+  - Agent 2 read UX coordination for seller shelf/collections UI polish
+  - Agent 1 verified payment contracts for live evidence
+  - Agent 3 communications templates when connection/import live
+  - Agent 5 analytics events when attribution activates
+
+VISUAL_QA_BLOCKED: no authenticated Production session this turn
+
+======================================================================
+NEXT APPROVAL (only if owner wants economic / credential lanes)
+======================================================================
+No protected SQL YES pack required for this ordinary-code delivery.
+If activating attribution economics or live OAuth:
+  - Separate exact owner YES with SHA256 candidates + target + recovery
+
+END OF RESULT.

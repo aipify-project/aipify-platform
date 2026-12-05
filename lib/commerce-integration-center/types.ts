@@ -90,6 +90,20 @@ export type CicProviderCapabilities = {
   verified: readonly CicCapability[];
 };
 
+/**
+ * Launch visibility (owner 2026-12-05 prioritization).
+ * - default: shown in Integration Center primary filters
+ * - advanced_dormant: registry retained, hidden from default UI (payment adapters not developed now)
+ */
+export type CicLaunchVisibility = "default" | "advanced_dormant";
+
+/** Owner launch priority for storefront / attribution focus. */
+export type CicLaunchPriority =
+  | "primary_storefront"
+  | "established_storefront"
+  | "referral_attribution"
+  | "payment_dormant";
+
 export type CicProviderDefinition = {
   id: CicProviderId;
   /** 1–15 registry order from master work order. */
@@ -102,6 +116,8 @@ export type CicProviderDefinition = {
   capabilities: CicProviderCapabilities;
   /** Phase A default UI status — never claim connected without verified auth. */
   phaseAStatus: CicConnectionStatus;
+  launchVisibility: CicLaunchVisibility;
+  launchPriority: CicLaunchPriority;
   brand: {
     status: CicBrandAssetStatus;
     /** Local path under public/ when an installed mark exists. */
