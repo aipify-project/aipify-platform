@@ -1136,7 +1136,7 @@
       "vatEngine": "Impuestos e IVA",
       "paymentProviders": "Proveedores de pago",
       "taxRules": "Reglas fiscales (visualización)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Paquetes empresariales",
       "licensePurchases": "Ventas",
       "domainLicenses": "Licencias de dominio",
       "growthPartnerAttribution": "Enlaces de venta y atribución",
@@ -1155,7 +1155,7 @@
       "vatEngine": "Impuestos e IVA",
       "paymentProviders": "Proveedores de pago",
       "taxRules": "Reglas fiscales (visualización)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Paquetes empresariales",
       "licensePurchases": "Compras de licencias",
       "domainLicenses": "Licencias de dominio",
       "growthPartnerAttribution": "Enlaces de venta y atribución",
@@ -1168,22 +1168,25 @@
     },
     "moduleDescriptions": {
       "customerIdentity": "Billing identity metadata only — organisations live in the customer register.",
-      "billingProfiles": "Payment profiles and billing addresses. Does not execute payments from this screen.",
-      "subscriptions": "Customer agreements and plan lifecycle across organisations.",
-      "invoices": "Facturas que Aipify emite a los clientes — no facturas de proveedores.",
+      "billingProfiles": "Gestione perfiles de facturación y condiciones de pago.",
+      "subscriptions": "Consulte suscripciones y estado de acuerdos.",
+      "invoices": "Facturas de clientes y notas de crédito.",
       "vatEngine": "Visualización de impuestos e IVA. Las reglas de cálculo no se cambian aquí.",
       "paymentProviders": "Configuración y estado de proveedores. Los desconectados nunca deben mostrarse como conectados.",
-      "taxRules": "Display of tax rule catalogues. Rates and calculation logic are out of scope for this view.",
-      "businessPacks": "Business Pack catalogue references for licensing.",
-      "licensePurchases": "License purchase history tied to checkout records.",
-      "domainLicenses": "Included and purchased domain license pools per organisation.",
-      "growthPartnerAttribution": "Seller attribution from first touch through commission eligibility.",
-      "licenses": "License registry for subscription, domain, and capacity licenses.",
+      "taxRules": "Reglas de IVA y configuración fiscal.",
+      "businessPacks": "Referencias del catálogo Business Pack para licencias.",
+      "licensePurchases": "Historial de compras de licencias vinculado a registros de checkout.",
+      "domainLicenses": "Grupos de licencias de dominio incluidas y compradas por organización.",
+      "growthPartnerAttribution": "Atribución del vendedor desde el primer contacto hasta la elegibilidad de comisión.",
+      "licenses": "Registro de licencias de suscripción, dominio y capacidad.",
       "commissions": "Seller commission eligibility and payout preparation from paid invoices.",
-      "accountingExport": "Prepare customer, invoice, payment, VAT and commission exports for accounting systems.",
-      "disputes": "Refund requests, credit notes, and payment disputes.",
-      "reports": "Finance reports for revenue, VAT, agreements and partner commissions.",
-      "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting."
+      "accountingExport": "Exportación a sistemas contables.",
+      "disputes": "Disputas y contracargos.",
+      "reports": "Informes financieros y resúmenes.",
+      "accountingIntegration": "Integración contable y conexión de libros.",
+      "taxVerification": "Verifique cálculos de IVA y cumplimiento.",
+      "paymentHealth": "Salud de pagos, webhooks y estado de proveedores.",
+      "enterpriseInvoices": "Facturas Enterprise y facturas manuales."
     },
     "tabs": {
       "overview": "Resumen",
@@ -1239,24 +1242,24 @@
   },
   "unifiedBillingAdmin": {
     "licenses": {
-      "title": "License registry",
-      "subtitle": "Subscription, domain, Business Pack, and user capacity licenses connected to billing records."
+      "title": "Registro de licencias",
+      "subtitle": "Licencias de suscripción, dominio, Business Pack y capacidad vinculadas a registros de facturación."
     },
     "commissions": {
-      "title": "Seller commissions",
-      "subtitle": "Partner attribution, commission eligibility, and payout preparation from paid invoices."
+      "title": "Comisiones de vendedores",
+      "subtitle": "Atribución de socios, elegibilidad de comisión y preparación de pagos desde facturas pagadas."
     },
     "disputes": {
-      "title": "Refunds and payment disputes",
-      "subtitle": "Refund requests, approvals, credit notes, and payment disputes."
+      "title": "Reembolsos y disputas de pago",
+      "subtitle": "Solicitudes de reembolso, aprobaciones, notas de crédito y disputas de pago."
     },
     "reports": {
-      "title": "Finance reports",
-      "subtitle": "Revenue, VAT, agreement, partner commission, and accounting export summaries."
+      "title": "Informes financieros",
+      "subtitle": "Resúmenes de ingresos, IVA, acuerdos, comisiones de socios y exportación contable."
     },
     "accountingExport": {
-      "title": "Accounting export",
-      "subtitle": "Prepare customer, invoice, payment, VAT, and commission exports for Fiken and other systems."
+      "title": "Exportación contable",
+      "subtitle": "Prepare exportaciones de cliente, factura, pago, IVA y comisión para Fiken y otros sistemas."
     }
   },
   "communications": {
@@ -3684,22 +3687,162 @@
     }
   },
   "paymentOperations": {
+    "title": "Centro de operaciones de pago",
+    "subtitle": "Visibilidad y control de la infraestructura de pagos de Aipify.",
+    "loading": "Preparando operaciones de pago…",
+    "back": "Volver a finanzas",
+    "principle": "Aipify no debe depender de un solo proveedor de pagos. La plataforma debe tolerar diversidad de proveedores.",
+    "foundingPrinciple": "La infraestructura de pagos reduce fricción, aumenta confianza y permite el crecimiento global. Aipify Group AS. Desde Noruega. Para el mundo.",
+    "sections": {
+      "executiveSummary": "Resumen ejecutivo de pagos",
+      "summary": "Estado operativo",
+      "providers": "Proveedores de pago",
+      "configuration": "Configuración de proveedores",
+      "settlements": "Liquidaciones",
+      "regionalCoverage": "Cobertura regional",
+      "alerts": "Alertas",
+      "audit": "Registro de auditoría"
+    },
     "executive": {
       "healthScore": "Puntuación de salud de la infraestructura de pagos",
       "healthHealthy": "Saludable",
       "criticalProviders": "Estado de proveedores críticos",
-      "criticalProvidersOperational": "Todos los proveedores críticos operativos.",
+      "criticalProvidersOperational": "Todos los proveedores críticos están operativos.",
       "criticalProvidersDegraded": "Uno o más proveedores críticos requieren atención.",
-      "criticalProvidersInactive": "Ningún proveedor crítico está habilitado. La configuración está inactiva — no es una interrupción. Pueden existir eventos de pago históricos.",
       "warningsAttention": "{count} aviso requiere revisión.",
       "warningsNone": "Ningún aviso requiere atención.",
-      "nextSettlement": "Próximo asentamiento esperado",
-      "nextSettlementNone": "No hay asentamientos pendientes programados.",
-      "expectedSettlementTotal": "Total de asentamiento esperado",
-      "pendingSettlementTotal": "Total de asentamiento pendiente"
+      "nextSettlement": "Próxima liquidación esperada",
+      "nextSettlementNone": "No hay liquidaciones pendientes programadas.",
+      "expectedSettlementTotal": "Total de liquidación esperado",
+      "pendingSettlementTotal": "Total de liquidación pendiente",
+      "criticalProvidersInactive": "Ningún proveedor crítico está habilitado. La configuración está inactiva — no es una interrupción. Pueden existir eventos de pago históricos."
+    },
+    "indicators": {
+      "healthy": "Saludable",
+      "stable": "Estable",
+      "attention": "Requiere atención",
+      "critical": "Crítico",
+      "needsReview": "Requiere revisión"
+    },
+    "summary": {
+      "activeProviders": "Proveedores de pago activos",
+      "countriesSupported": "Países admitidos",
+      "pendingSetups": "Configuraciones pendientes",
+      "enterpriseCustomers": "Clientes de factura Enterprise",
+      "monthlyVolume": "Volumen mensual de transacciones",
+      "failedEvents": "Eventos de pago fallidos"
     },
     "provider": {
+      "status": "Estado",
+      "capabilities": "Capacidades",
+      "regions": "Regiones",
+      "environment": "Entorno",
+      "apiStatus": "Estado de API",
+      "lastSync": "Última sincronización",
+      "apiKeyStatus": "Estado de clave API",
+      "webhookStatus": "Estado de webhook",
+      "settlementStatus": "Estado de liquidación",
+      "currencies": "Monedas",
+      "countries": "Países",
+      "configure": "Configurar proveedor",
       "historicalLiveNote": "La configuración actual es Sandbox o está deshabilitada. Los pagos LIVE confirmados en Ventas siguen siendo historial válido y no se niegan con este estado."
+    },
+    "settlements": {
+      "today": "Liquidaciones de hoy",
+      "pending": "Liquidaciones pendientes",
+      "failed": "Liquidaciones fallidas",
+      "estimatedPayout": "Pago estimado",
+      "empty": "No hay filas de liquidación en esta categoría.",
+      "columnTotal": "Total"
+    },
+    "alerts": {
+      "recommendedAction": "Acción recomendada",
+      "empty": "No hay alertas abiertas de infraestructura de pagos.",
+      "actions": {
+        "reviewProvider": "Revisar proveedor",
+        "viewLogs": "Ver registros",
+        "runDiagnostic": "Ejecutar diagnóstico"
+      },
+      "recommendations": {
+        "settlementDelay": "Revise el lote de liquidación y confirme el calendario de pagos del proveedor.",
+        "webhookInterruption": "Verifique la salud del endpoint webhook y reprocese eventos fallidos si es necesario.",
+        "providerOutage": "Confirme la página de estado del proveedor y active failover si se requiere.",
+        "securityIncident": "Revise registros de confianza y confirme el estado de rotación de credenciales.",
+        "operationalUpdate": "No se requiere acción — supervise el estado del proveedor.",
+        "reviewRecommended": "Revise cuando sea conveniente — no se espera impacto inmediato al cliente.",
+        "monitor": "Continúe supervisando — no se requiere acción."
+      }
+    },
+    "regional": {
+      "nordics": "Nórdicos",
+      "europe": "Europa",
+      "north_america": "Norteamérica",
+      "asia_pacific": "Asia-Pacífico",
+      "enterprise": "Enterprise"
+    },
+    "severities": {
+      "info": "Info",
+      "warning": "Advertencia",
+      "critical": "Crítico"
+    },
+    "statuses": {
+      "operational": "Operativo",
+      "pendingSetup": "Configuración requerida",
+      "setupRequired": "Configuración requerida",
+      "requiresAttention": "Requiere atención",
+      "disabled": "Deshabilitado",
+      "completed": "Completado",
+      "pending": "Pendiente",
+      "failed": "Fallido",
+      "current": "Actual",
+      "attention": "Requiere atención"
+    },
+    "apiStatuses": {
+      "connected": "Conectado",
+      "disconnected": "Desconectado"
+    },
+    "environments": {
+      "sandbox": "Sandbox",
+      "production": "Producción"
+    },
+    "providers": {
+      "stripe": "Stripe",
+      "vipps": "Vipps MobilePay",
+      "klarna": "Klarna",
+      "dnb": "DNB Invoice"
+    },
+    "capabilities": {
+      "card_payments": "Pagos con tarjeta",
+      "global_subscriptions": "Suscripciones globales",
+      "apple_pay": "Apple Pay",
+      "google_pay": "Google Pay",
+      "international_customers": "Clientes internacionales",
+      "nordic_payments": "Pagos nórdicos",
+      "mobile_checkout": "Checkout móvil",
+      "fast_authentication": "Autenticación rápida",
+      "pay_now": "Pagar ahora",
+      "pay_later": "Pagar después",
+      "installments": "Cuotas",
+      "enterprise_invoicing": "Facturación Enterprise",
+      "bank_transfers": "Transferencias bancarias",
+      "payment_terms": "Condiciones de pago"
+    },
+    "audit": {
+      "action": "Acción",
+      "before": "Antes",
+      "after": "Después",
+      "empty": "No hay eventos de auditoría en este filtro.",
+      "actor": "Actor",
+      "workspace": "Espacio de trabajo",
+      "timestamp": "Marca de tiempo",
+      "filterAll": "Todas",
+      "filterPayments": "Pagos",
+      "filterProviders": "Proveedores",
+      "filterWebhooks": "Webhooks",
+      "filterInvoices": "Facturas",
+      "filterSettlements": "Liquidaciones",
+      "filterConfiguration": "Configuración",
+      "filterSecurity": "Seguridad"
     }
   }
 }

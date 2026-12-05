@@ -1,0 +1,41 @@
+# YES PACK DRAFT — Finance Center MRR/ARR/time-series Core (Phase B)
+Date: 2026-12-05
+Status: DRAFT — not executable · SQL_APPLY=NO · Staging-first when owner YES names this pack
+Parent plan: docs/platform/AIPIFY_FINANCE_CENTER_MRR_ARR_TIMESERIES_CORE_CONTRACT_PLAN_20261205.text
+
+## Intent
+Author and (only after explicit owner YES) Staging-apply additive read-only RPCs:
+- `get_platform_finance_mrr_by_currency()`
+- `get_platform_finance_metric_series(p_metric text, p_from date, p_to date, p_grain text)`
+
+No mutation of `payment_events`, Sales Register, Stripe, refunds, payouts, or invoice history.
+
+## Required sealed artifacts (protected SQL rule)
+
+| # | Artifact | Status this delivery |
+|---|---|---|
+| 1 | SQL candidate file(s) under approved candidates path | NOT AUTHORED — next gated coding step after owner requests draft SQL |
+| 2 | Exact SHA256 per candidate file | PENDING file authoring |
+| 3 | RESULT document | Plan + this pack + Final Completion RESULT |
+| 4 | YES PACK (this file) | DRAFT |
+| 5 | Rollback / recovery candidate (or explicit nondestructive rollback SQL) | PENDING — expect DROP FUNCTION IF EXISTS for new RPCs only |
+| 6 | GitHub commit SHA + direct file links | PENDING after candidate commit |
+
+## Environment / gates
+- Team: unonight-platform-s-projects
+- Order: Staging apply → preflight preserve guards (NOK 499 evt_, SPA activation, EUR 299) → E2E read checks → Production YES separate
+- Preflight: confirm `is_platform_admin()` gate; revoke public/anon; no seed MRR
+- Postflight: Finance Overview still honest if RPC empty; MRR Unavailable until recurring rows exist; cash gross unchanged
+- Share metric definitions with Agent 2 Platform Dashboard — one economy engine
+
+## Preserve guards (must appear in candidate)
+- LIVE Stripe payment_succeeded ≈ 499,00 NOK (`evt_1UhA4zJY%`) remains
+- SPA Starter activation for that payment remains
+- Historical AIP-INV-000001 EUR 299,00 remains separate
+- No Sales Register reset
+
+## Owner action required
+Reply with exact YES naming this pack + request to author SQL candidates before any Staging apply.
+Until then: Finance UI keeps MRR/ARR/charts Unavailable (honest).
+
+END.

@@ -2174,7 +2174,7 @@
       "vatEngine": "Збори та ПДВ",
       "paymentProviders": "Платіжні провайдери",
       "taxRules": "Податкові правила (відображення)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Бізнес-пакети",
       "licensePurchases": "Продажі",
       "domainLicenses": "Доменні ліцензії",
       "growthPartnerAttribution": "Посилання на продаж і атрибуція",
@@ -2193,7 +2193,7 @@
       "vatEngine": "Збори та ПДВ",
       "paymentProviders": "Платіжні провайдери",
       "taxRules": "Податкові правила (відображення)",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Бізнес-пакети",
       "licensePurchases": "Купівля ліцензій",
       "domainLicenses": "Доменні ліцензії",
       "growthPartnerAttribution": "Посилання на продаж і атрибуція",
@@ -2206,22 +2206,25 @@
     },
     "moduleDescriptions": {
       "customerIdentity": "Billing identity metadata only — organisations live in the customer register.",
-      "billingProfiles": "Payment profiles and billing addresses. Does not execute payments from this screen.",
-      "subscriptions": "Customer agreements and plan lifecycle across organisations.",
-      "invoices": "Рахунки, які Aipify виставляє клієнтам — не рахунки постачальників.",
+      "billingProfiles": "Керуйте профілями рахунків і умовами оплати.",
+      "subscriptions": "Переглядайте підписки та статус угод.",
+      "invoices": "Рахунки клієнтів і кредитні ноти.",
       "vatEngine": "Відображення ПДВ і зборів. Правила розрахунку тут не змінюються.",
       "paymentProviders": "Конфігурація та стан провайдерів. Відключені провайдери ніколи не мають виглядати підключеними.",
-      "taxRules": "Display of tax rule catalogues. Rates and calculation logic are out of scope for this view.",
-      "businessPacks": "Business Pack catalogue references for licensing.",
-      "licensePurchases": "License purchase history tied to checkout records.",
-      "domainLicenses": "Included and purchased domain license pools per organisation.",
-      "growthPartnerAttribution": "Seller attribution from first touch through commission eligibility.",
-      "accountingIntegration": "Accounting system connections. Status reflects configuration — not live posting.",
-      "licenses": "License registry for subscription, domain, and capacity licenses.",
+      "taxRules": "Правила ПДВ і податкова конфігурація.",
+      "businessPacks": "Посилання на каталог Business Pack для ліцензування.",
+      "licensePurchases": "Історія покупок ліцензій, пов’язана з checkout-записами.",
+      "domainLicenses": "Включені та придбані пули доменних ліцензій за організацією.",
+      "growthPartnerAttribution": "Атрибуція продавця від першого контакту до права на комісію.",
+      "accountingIntegration": "Інтеграція бухгалтерії та зв’язок з обліком.",
+      "licenses": "Реєстр ліцензій підписок, доменів і ємності.",
       "commissions": "Seller commission eligibility and payout preparation from paid invoices.",
-      "accountingExport": "Prepare customer, invoice, payment, VAT and commission exports for accounting systems.",
-      "disputes": "Refund requests, credit notes, and payment disputes.",
-      "reports": "Finance reports for revenue, VAT, agreements and partner commissions."
+      "accountingExport": "Експорт до бухгалтерських систем.",
+      "disputes": "Суперечки та чарджбеки.",
+      "reports": "Фінансові звіти та огляди.",
+      "taxVerification": "Перевіряйте розрахунки ПДВ і відповідність.",
+      "paymentHealth": "Стан платежів, вебхуки та статус провайдерів.",
+      "enterpriseInvoices": "Рахунки Enterprise і ручні рахунки."
     },
     "subNavAria": "Навігація Угоди та продажі — фінанси",
     "groups": {
@@ -2292,24 +2295,24 @@
   },
   "unifiedBillingAdmin": {
     "licenses": {
-      "title": "License registry",
-      "subtitle": "Subscription, domain, Business Pack, and user capacity licenses connected to billing records."
+      "title": "Реєстр ліцензій",
+      "subtitle": "Ліцензії підписки, доменів, Business Pack і ємності, пов’язані з розрахунковими записами."
     },
     "commissions": {
-      "title": "Seller commissions",
-      "subtitle": "Partner attribution, commission eligibility, and payout preparation from paid invoices."
+      "title": "Комісії продавців",
+      "subtitle": "Атрибуція партнерів, право на комісію та підготовка виплат з оплачених рахунків."
     },
     "disputes": {
-      "title": "Refunds and payment disputes",
-      "subtitle": "Refund requests, approvals, credit notes, and payment disputes."
+      "title": "Повернення та платіжні спори",
+      "subtitle": "Запити на повернення, схвалення, кредитні ноти та платіжні спори."
     },
     "reports": {
-      "title": "Finance reports",
-      "subtitle": "Revenue, VAT, agreement, partner commission, and accounting export summaries."
+      "title": "Фінансові звіти",
+      "subtitle": "Підсумки доходу, ПДВ, угод, партнерських комісій і бухгалтерського експорту."
     },
     "accountingExport": {
-      "title": "Accounting export",
-      "subtitle": "Prepare customer, invoice, payment, VAT, and commission exports for Fiken and other systems."
+      "title": "Бухгалтерський експорт",
+      "subtitle": "Підготуйте експорт клієнтів, рахунків, платежів, ПДВ і комісій до Fiken та інших систем."
     }
   },
   "subscriptions": {
@@ -2668,11 +2671,11 @@
       "international_customers": "Міжнародні клієнти",
       "nordic_payments": "Північні платежі",
       "mobile_checkout": "Мобільна каса",
-      "fast_authentication": "Швидка аутентифікація",
-      "pay_now": "Сплатіть зараз",
-      "pay_later": "Платіть пізніше",
+      "fast_authentication": "Швидка автентифікація",
+      "pay_now": "Сплатити зараз",
+      "pay_later": "Сплатити пізніше",
       "installments": "Розстрочка",
-      "enterprise_invoicing": "Виставлення рахунків підприємством",
+      "enterprise_invoicing": "Виставлення рахунків Enterprise",
       "bank_transfers": "Банківські перекази",
       "payment_terms": "Умови оплати"
     },
@@ -2684,14 +2687,14 @@
       "actor": "Актор",
       "workspace": "Робоча область",
       "timestamp": "Мітка часу",
-      "filterAll": "Всі події",
+      "filterAll": "Усі",
       "filterPayments": "Платежі",
       "filterProviders": "Провайдери",
       "filterWebhooks": "Вебхуки",
-      "filterInvoices": "Рахунки-фактури",
-      "filterSettlements": "Населені пункти",
-      "filterConfiguration": "Зміни конфігурації",
-      "filterSecurity": "Події безпеки"
+      "filterInvoices": "Рахунки",
+      "filterSettlements": "Розрахунки",
+      "filterConfiguration": "Конфігурація",
+      "filterSecurity": "Безпека"
     }
   },
   "revenueOperations": {
