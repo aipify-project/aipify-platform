@@ -1,39 +1,62 @@
 AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS — YES PACK
 Date: 2026-12-05 | Agent 4
 THIS FILE IS NOT AUTHORIZATION. Reply with exact owner token below.
-EXECUTED=false
+EXECUTED=false · SQL_APPLIED=false · VAULT_DELETE=false · SUBMITTED=false
 
 Context: Ordinary code ships HTTPS acknowledgement endpoint:
   POST https://app.aipify.ai/api/webhooks/shopify/compliance
 HMAC base64 verified; invalid → 401; topics customers/data_request, customers/redact, shop/redact.
 Durable Production vault/connection deletion and customer-data export execution are NOT authorized
-by ordinary merge alone.
+by ordinary merge or by YES shopify_cli_compliance_webhooks_deploy alone.
+
+CLI compliance webhook subscription (separate YES):
+  docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_YES_PACK.text
+  Deploy RESULT (identity-gated, not deployed):
+  docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_DEPLOY_RESULT.text
 
 ────────────────────────────────────────
 A) SCOPE
 ────────────────────────────────────────
-1) Partner Dashboard / shopify.app.toml (owner):
+1) Partner / CLI compliance subscription (prerequisite, separate YES):
    [webhooks]
    api_version = "2026-10"
    [[webhooks.subscriptions]]
    compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
    uri = "https://app.aipify.ai/api/webhooks/shopify/compliance"
+   App ONLY: Aipify Sales Partner — never Unonight PlatformV3
 
-2) Optional SQL (separate apply after YES): durable shopify_compliance_requests table
-   storing shop_id, shop_domain, topic, webhook idempotency key, customer_external_id,
-   order_ids, status, due_at — NEVER email/phone/raw payload.
+2) Optional SQL (separate apply after this YES + protected SQL pack):
+   durable shopify_compliance_requests table (candidate to be sealed before apply)
+   Columns (intent): shop_id, shop_domain, topic, webhook_idempotency_key,
+   customer_external_id, order_ids (jsonb IDs only), status, due_at, audited_at
+   NEVER email / phone / raw Shopify payload / secrets
+   Requires: SHA256 · RESULT · YES PACK · rollback · GitHub commit links before apply
 
-3) Production durable execution after YES:
-   - customers/data_request: export attribution IDs only to merchant (no PII we do not store)
+3) Production durable execution after this YES:
+   - customers/data_request: prepare attribution IDs-only export for merchant
+     (no PII Aipify does not store; no email send without separate YES)
    - customers/redact: delete any stored rows keyed by customer/order IDs (if any)
-   - shop/redact: revoke vault credential + disconnect shopify connection for shop_domain
-     within 30 days (except lawful retention)
+   - shop/redact: revoke vault credential + disconnect Shopify connection for shop_domain
+     within 30 days (except lawful retention) — only if
+     production_vault_delete_on_shop_redact=YES
 
 ────────────────────────────────────────
 B) FORBIDDEN WITHOUT THIS YES
 ────────────────────────────────────────
 Production vault token deletion · shop disconnect writes · customer data export sends ·
-Partner Dashboard submission · App Store listing publish
+Partner Dashboard / App Store listing publish · SQL apply without protected pack ·
+Unonight app changes · economic activation · Stripe · email
+
+────────────────────────────────────────
+C) APPROVAL PREPARATION STATUS
+────────────────────────────────────────
+ACK route LIVE: yes
+CLI TOML candidate sealed: yes (SHA b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d)
+CLI deploy completed: no (identity gate — see DEPLOY RESULT)
+SQL candidate sealed for durable table: not yet (create only after owner chooses sql_durable_table=YES)
+Privacy/DPA drafts: ready, unpublished (legal gate)
+App Store readiness checklist:
+  docs/platform/AIPIFY_SHOPIFY_APP_STORE_READINESS_CHECKLIST.text
 
 ────────────────────────────────────────
 OWNER REPLY TOKEN
@@ -47,5 +70,7 @@ YES shopify_compliance_webhooks_durable_execution
   email=NO
   stripe=NO
   economic_activation=NO
+  unonight=NO
+  app_store_submit=NO
 
 END OF YES PACK.

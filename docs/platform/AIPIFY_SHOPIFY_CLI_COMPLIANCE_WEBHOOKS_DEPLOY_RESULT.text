@@ -1,0 +1,95 @@
+AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_DEPLOY — RESULT
+Agent 4 | 2026-12-05
+TOKEN: YES shopify_cli_compliance_webhooks_deploy (received)
+DEPLOYED=false · APP_STORE_SUBMIT=NO · MERCHANT_INSTALL=NO · SQL=NO · ECONOMIC_ACTIVATION=NO
+Unonight PlatformV3: NOT modified · No shopify app deploy executed
+
+══════════════════════════════════════════════════════════════════════
+1) PRECONDITIONS
+══════════════════════════════════════════════════════════════════════
+Candidate file:
+  docs/platform/candidates/shopify.app.aipify-sales-partner.toml
+Approved SHA256:
+  b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d
+Verified SHA256 (pre client_id insert):
+  b85188a03caaacdcf7cf181d33b4a37712235e1cb574ca0cfd7403a34e70af6d
+HASH_MATCH=yes
+
+PR #887:
+  state=MERGED
+  mergeCommit=45b5fbc235b45691fef403b741f9dda73432634e
+  mergedAt=2026-12-05T21:47:46Z
+  required Vercel checks=SUCCESS (aipify-platform · aipify-platform-iz5z)
+  url=https://github.com/aipify-project/aipify-platform/pull/887
+
+Final configuration hash (after public client_id insert):
+  NOT_COMPUTED — client_id remains OWNER_SET_PUBLIC_CLIENT_ID (no insert performed)
+
+══════════════════════════════════════════════════════════════════════
+2) ORGANIZATION / APPLICATION IDENTITY (gate)
+══════════════════════════════════════════════════════════════════════
+Required target:
+  App = Aipify Sales Partner (Aipify Group AS public draft / v1.0.1 lineage)
+Forbidden:
+  Unonight Shopify app · PlatformV3 · any other Partners/Dev Dashboard app
+
+Observed Dev Dashboard session (Chrome, logged-in):
+  Organization switcher label = "Unonight Shop"
+  Organization path id = 221504984
+  URL = https://dev.shopify.com/dashboard/221504984/apps
+  Apps listed = Unonight PlatformV3 only
+    app path = /apps/378352173057
+  Org menu shows no alternate Aipify Group AS organization
+
+IDENTITY_VERDICT=REJECT
+Reason: Accessible Dev Dashboard organization is Unonight Shop, not Aipify Sales Partner.
+Deploy would violate unonight=NO. Stopped before shopify app deploy.
+
+Shopify CLI session note:
+  Local CLI identity token present but Partners/App Management GraphQL returned 401 unauthorized.
+  Vercel Production env: AIPIFY_SHOPIFY_APP_CLIENT_ID PRESENT type=sensitive on both aliases,
+  but API decrypt returns empty value (value_len=0) — public Client ID not recoverable via token.
+  vercel env pull writes [SENSITIVE] placeholder for Client ID.
+
+══════════════════════════════════════════════════════════════════════
+3) DEPLOY
+══════════════════════════════════════════════════════════════════════
+shopify app deploy: NOT RUN (identity gate failed; public client_id unavailable)
+Released version verify: N/A
+Compliance topics verify (customers/data_request, customers/redact, shop/redact): N/A (not released)
+v1.0.1 settings unchanged verify: N/A (no deploy; candidate still preserves scopes/URLs/legacy=false)
+
+══════════════════════════════════════════════════════════════════════
+4) CONTINUED ASSIGNMENT (non-deploy)
+══════════════════════════════════════════════════════════════════════
+Durable processing approval preparation:
+  YES pack ready (EXECUTED=false):
+    docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_WEBHOOKS_YES_PACK.text
+  Token when owner ready:
+    YES shopify_compliance_webhooks_durable_execution
+  Scope prepared: durable request table (optional SQL) · data_request export IDs ·
+    customers/redact · shop/redact vault revoke — no email/Stripe/economic activation
+
+Privacy documentation:
+  Merchant privacy notice draft: docs/platform/AIPIFY_SHOPIFY_MERCHANT_PRIVACY_NOTICE_DRAFT.text
+  DPA draft: docs/platform/AIPIFY_SHOPIFY_DPA_DRAFT.text
+  Status: DRAFT only — legal publish NOT authorized; listing URLs not set by agent
+
+App Store readiness:
+  Checklist: docs/platform/AIPIFY_SHOPIFY_APP_STORE_READINESS_CHECKLIST.text
+  Master evidence: docs/platform/AIPIFY_SHOPIFY_APP_STORE_PRIVACY_COMPLIANCE_MASTER_RESULT.text
+  Submission: NO (explicit)
+
+══════════════════════════════════════════════════════════════════════
+5) OWNER UNBLOCK (minimum to complete this YES)
+══════════════════════════════════════════════════════════════════════
+1) Open Dev Dashboard for the Aipify Group AS / Aipify Sales Partner organization
+   (not Unonight Shop 221504984).
+2) Provide or paste the public Client ID for Aipify Sales Partner only
+   (or re-auth Shopify CLI against that org so config link resolves the correct app).
+3) Re-issue / continue YES after identity + client_id are confirmed — agent will:
+   verify candidate hash → insert public client_id → record final SHA256 →
+   deploy once to Aipify Sales Partner only → verify version + three topics + v1.0.1 settings.
+
+STOP. DEPLOYED=false. OVERALL_COMPLETE=false.
+END.
