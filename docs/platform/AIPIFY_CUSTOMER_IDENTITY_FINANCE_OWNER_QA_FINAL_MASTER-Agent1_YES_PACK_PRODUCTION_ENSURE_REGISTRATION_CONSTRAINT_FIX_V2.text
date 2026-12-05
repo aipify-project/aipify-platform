@@ -39,7 +39,7 @@ IMMUTABLE ARTIFACTS (same sealed bytes as Staging pack)
 | 2 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql | 1f710f0fe06b483b0bc475c2b328b58f7bd9f68266e61b5c3dc78e89d0b74bb9 |
 | 3 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql | 254b4ece8b230e7e355b91d16b33758fc0b29097ec971e13977c8ac5f830c0f7 |
 
-Immutable SQL artifact commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
+Immutable SQL artifact commit: 199ea642786c76d68ed63940b73f58eac7af8a29
 
 ================================================================================
 PRODUCTION VERIFY (after YES apply)
@@ -56,10 +56,10 @@ OUT OF SCOPE
 ================================================================================
 MRR/ARR · automatic SQL hotfix · Stripe · create-customer onboarding pack (separate YES)
 
-Immutable GitHub commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
-https://github.com/aipify-project/aipify-platform/commit/5be25f59f746e82f776ab1c71b5529b4356f2df5
+Immutable GitHub commit: 199ea642786c76d68ed63940b73f58eac7af8a29
+https://github.com/aipify-project/aipify-platform/commit/199ea642786c76d68ed63940b73f58eac7af8a29
 
 Direct links:
-https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
-https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql

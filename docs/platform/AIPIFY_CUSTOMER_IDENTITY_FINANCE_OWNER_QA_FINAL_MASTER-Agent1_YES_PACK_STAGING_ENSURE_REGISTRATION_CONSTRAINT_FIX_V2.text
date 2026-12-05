@@ -51,10 +51,10 @@ OUT OF SCOPE
 ================================================================================
 Production apply · create_platform_portal_customer onboarding pack (separate YES) · MRR/ARR · Stripe
 
-Immutable GitHub commit: 5be25f59f746e82f776ab1c71b5529b4356f2df5
-https://github.com/aipify-project/aipify-platform/commit/5be25f59f746e82f776ab1c71b5529b4356f2df5
+Immutable GitHub commit: 199ea642786c76d68ed63940b73f58eac7af8a29
+https://github.com/aipify-project/aipify-platform/commit/199ea642786c76d68ed63940b73f58eac7af8a29
 
 Direct links:
-https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
-https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/5be25f59f746e82f776ab1c71b5529b4356f2df5/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/199ea642786c76d68ed63940b73f58eac7af8a29/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_verify_readonly.sql
