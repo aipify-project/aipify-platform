@@ -4,11 +4,14 @@ Agent: 5
 Status: SEALED — AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN
 Environment: Production qbcqoixhrvhnuwphefvw ONLY
 
+Immutable artifact commit (this pack):
+  1407d91b392859565e2cd44566963b8faa6c1127
+
 Prerequisite (Staging PASS — accepted):
   YES_STAGING_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_AUEDUGIH
   Evidence: docs/platform/AIPIFY_KOMPIS_CORE_NAV_ACTION_KEYS_STAGING_APPLY_RESULT.text
   Staging target: auedugihkduoaikfusqe
-  Artifact commit (Staging sealed): fd769e1794d8137281cf0759a51d8cef45fe8fc9
+  Artifact commit (Staging sealed SQL): fd769e1794d8137281cf0759a51d8cef45fe8fc9
 
 Exact YES token:
 YES_PRODUCTION_KNOWLEDGE_ARTICLE_ACTION_KEYS_V1_QBCQOIX
