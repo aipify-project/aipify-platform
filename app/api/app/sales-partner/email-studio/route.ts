@@ -20,6 +20,8 @@ import {
 } from "@/lib/email-studio/core-rpc-read";
 import { prepareEmailStudioTestSend } from "@/lib/email-studio/test-send";
 import { buildEmailStudioKompisSuggestion } from "@/lib/email-studio/kompis-assist";
+import { completeEmailStudioKompisPaidAssist } from "@/lib/email-studio/kompis-paid-completion";
+import { isEmailStudioKompisPaidRuntimeActivated } from "@/lib/email-studio/kompis-paid";
 import { validateEmailStudioActivation } from "@/lib/email-studio/activation-validation";
 import { getEmailStudioDeliveryAnalytics } from "@/lib/email-studio/delivery-analytics";
 import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
@@ -248,17 +250,54 @@ export async function POST(request: Request) {
       ) {
         return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
       }
+      const actionKey = kompisAction as
+        | "improve_text"
+        | "translate"
+        | "more_professional"
+        | "more_personal"
+        | "shorter"
+        | "propose_subject";
+      const targetLocale = body.draft?.locale ?? body.locale ?? "en";
+
+      if (isEmailStudioKompisPaidRuntimeActivated()) {
+        const paid = await completeEmailStudioKompisPaidAssist({
+          organizationId: access.organizationId,
+          action: actionKey,
+          text,
+          targetLocale,
+        });
+        if (paid.ok) {
+          const suggestion = buildEmailStudioKompisSuggestion({
+            action: actionKey,
+            field,
+            text,
+            targetLocale,
+            paidSuggestionText: paid.text,
+            paidCallExecuted: true,
+            estimatedUsd: paid.estimatedUsd,
+            infrastructureModelAlias: paid.modelAlias,
+          });
+          return NextResponse.json({
+            ok: true,
+            suggestion,
+            paid: {
+              estimatedUsd: paid.estimatedUsd,
+              inputTokens: paid.inputTokens,
+              outputTokens: paid.outputTokens,
+              modelAlias: paid.modelAlias,
+              profileId: paid.profileId,
+              providerKey: paid.providerKey,
+              latencyMs: paid.latencyMs,
+            },
+          });
+        }
+      }
+
       const suggestion = buildEmailStudioKompisSuggestion({
-        action: kompisAction as
-          | "improve_text"
-          | "translate"
-          | "more_professional"
-          | "more_personal"
-          | "shorter"
-          | "propose_subject",
+        action: actionKey,
         field,
         text,
-        targetLocale: body.draft?.locale ?? body.locale ?? "en",
+        targetLocale,
       });
       return NextResponse.json({ ok: true, suggestion });
     }

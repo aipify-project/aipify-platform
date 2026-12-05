@@ -67,6 +67,7 @@ import {
   type EmailStudioSection,
   type EmailStudioSectionType,
 } from "@/lib/email-studio";
+import { resolveEmailStudioCompanyIdentity } from "@/lib/email-studio/company-identity";
 import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
 
 type Props = {
@@ -156,10 +157,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
 
   const companyFallback = studio.companyFallback || "Your company";
   const programFallback = studio.programFallback || "Seller Program";
-  const companyDisplayName = resolveStudioCompanyDisplayName(
-    branding?.senderDisplayName || branding?.companyName,
-    companyFallback,
-  );
+  const companyIdentity = resolveEmailStudioCompanyIdentity({
+    branding,
+    fallbackLabel: companyFallback,
+  });
+  const companyDisplayName = companyIdentity.companyName;
 
   const categories = useMemo(() => {
     const set = new Set(merchantTemplates.map((t) => t.category));
