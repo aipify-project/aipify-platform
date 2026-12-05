@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SalesPartnerLandingPage from "@/components/marketing/public-platform/SalesPartnerLandingPage";
+import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { loadPublicPlatformRouteContext } from "@/lib/marketing/public-platform/route-context";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,6 +21,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PublicSalesPartnerPage() {
-  const { locale, labels, appName } = await loadPublicPlatformRouteContext();
-  return <SalesPartnerLandingPage labels={labels} locale={locale} appName={appName} />;
+  const [{ locale, labels, appName }, chrome] = await Promise.all([
+    loadPublicPlatformRouteContext(),
+    loadKompisWebSalesRouteContext(),
+  ]);
+
+  return (
+    <SalesPartnerLandingPage
+      chromeLabels={chrome.labels}
+      labels={labels}
+      locale={locale}
+      appName={appName}
+    />
+  );
 }

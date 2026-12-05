@@ -1,0 +1,300 @@
+/* Sales Partner landing only — does not alter shared Buddy Web / home chrome. */
+.sp-landing {
+  --sp-gap: clamp(28px, 4vw, 48px);
+}
+
+.sp-landing .sp-section {
+  padding-block: var(--sp-gap);
+}
+
+.sp-landing .sp-section-head {
+  width: 100%;
+  margin: 0 0 22px;
+}
+
+.sp-landing .sp-section-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  letter-spacing: -0.04em;
+  text-align: left;
+}
+
+.sp-landing .sp-section-head p {
+  margin: 0;
+  color: var(--sales-muted);
+  line-height: 1.55;
+  font-size: 1.05rem;
+  max-width: 48rem;
+}
+
+/* 1. Hero — two balanced columns, larger product visual */
+.sp-landing .sp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+.sp-landing .sp-hero-copy {
+  min-width: 0;
+  max-width: none;
+}
+
+.sp-landing .sp-hero-copy .kompis-web-sales-display {
+  max-width: min(18ch, 100%);
+}
+
+.sp-landing .sp-hero-visual {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  min-height: clamp(280px, 36vw, 440px);
+}
+
+.sp-landing .sp-hero-visual .kompis-web-sales-mascot-glow,
+.sp-landing .sp-hero-visual .kompis-web-sales-mascot-glow-img {
+  inset: auto;
+  width: min(100%, 560px);
+  height: auto;
+}
+
+.sp-landing .sp-hero-product {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 40px rgba(80, 69, 160, 0.18));
+}
+
+/* 2–3. Equal-width card grids */
+.sp-landing .sp-card-grid {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.sp-landing .sp-card-grid.is-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sp-landing .sp-card-grid.is-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.sp-landing .sp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  padding: 22px 20px;
+  background: var(--sales-surface);
+  border: 1px solid var(--sales-stroke);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(80, 69, 160, 0.06);
+  min-height: 100%;
+}
+
+.sp-landing .sp-card h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.sp-landing .sp-card p {
+  margin: 0;
+  color: var(--sales-muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.sp-landing .sp-card .kompis-web-sales-feature-icon {
+  justify-self: start;
+}
+
+/* 4. Integrations */
+.sp-landing .sp-integration-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.sp-landing .sp-status {
+  display: inline-flex;
+  margin-top: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--sales-purple-pale);
+  color: var(--sales-purple-deep);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+/* 5. How it works — full-width title, responsive step grid */
+.sp-landing .sp-how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.sp-landing .sp-how-grid .kompis-web-sales-how-card {
+  min-height: 148px;
+}
+
+/* 6. Experience split */
+.sp-landing .sp-experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* 7. Calculator */
+.sp-landing .sp-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sp-landing .sp-calc-result {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff, #f7f6ff);
+  border: 1px solid var(--sales-stroke);
+}
+
+/* 8–9. Capacity packages + ribbon */
+.sp-landing .sp-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.sp-landing .sp-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px 22px;
+  overflow: visible;
+}
+
+.sp-landing .sp-plan-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.sp-landing .sp-plan .kompis-web-sales-plan-cta {
+  margin-top: auto;
+}
+
+.sp-landing .sp-plan-featured {
+  border: 2px solid var(--sales-purple);
+  padding-top: 40px;
+}
+
+.sp-landing .sp-ribbon {
+  position: absolute;
+  top: 14px;
+  right: -8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 24px);
+  padding: 8px 14px 8px 16px;
+  border-radius: 8px 0 0 8px;
+  background: linear-gradient(100deg, #6b4ef0, #4f63f7);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 820;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(87, 92, 245, 0.35);
+  white-space: nowrap;
+}
+
+.sp-landing .sp-ribbon::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -8px;
+  border-top: 8px solid #3f2db8;
+  border-right: 8px solid transparent;
+}
+
+/* 10. FAQ */
+.sp-landing .sp-faq-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.sp-landing .sp-faq-grid .kompis-web-sales-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sp-landing .sp-faq-grid .kompis-web-sales-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sp-landing .sp-faq-chevron {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.18s ease;
+}
+
+.sp-landing .sp-faq-grid .kompis-web-sales-faq-item[open] .sp-faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 1100px) {
+  .sp-landing .sp-card-grid.is-4,
+  .sp-landing .sp-how-grid,
+  .sp-landing .sp-plans-grid,
+  .sp-landing .sp-calc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .sp-landing .sp-hero,
+  .sp-landing .sp-experience-grid,
+  .sp-landing .sp-card-grid.is-3,
+  .sp-landing .sp-card-grid.is-4,
+  .sp-landing .sp-how-grid,
+  .sp-landing .sp-plans-grid,
+  .sp-landing .sp-calc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-landing .sp-ribbon {
+    right: 12px;
+    left: 12px;
+    max-width: none;
+    justify-content: center;
+    border-radius: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .sp-landing .sp-ribbon::after {
+    display: none;
+  }
+
+  .sp-landing .sp-plan-featured {
+    padding-top: 56px;
+  }
+}

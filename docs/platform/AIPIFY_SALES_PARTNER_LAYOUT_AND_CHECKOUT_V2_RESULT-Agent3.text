@@ -1,0 +1,69 @@
+AIPIFY_SALES_PARTNER_LAYOUT_AND_CHECKOUT_V2 — RESULT
+Agent 3 | Aipify Group AS | 2026-12-05
+Continues PR #889 (same branch). Preview only — no merge/LIVE.
+
+======================================================================
+SCOPE GUARD
+======================================================================
+  Home (KompisWebSalesPage) unchanged in this polish.
+  Companion mount in (kompis-sales)/layout.tsx preserved.
+  Exclusive Sales Partner files + publicPlatform locale keys only.
+
+======================================================================
+REQUIREMENTS 1–11
+======================================================================
+  1 Hero — PASS (scoped .sp-hero 2-col; larger /brand/sales-partner-product-visual.png)
+  2 Teams — PASS (.sp-card-grid.is-3 equal columns; title+body+icons)
+  3 What You Gain — PASS (4 equal cards; Title Case EN)
+  4 Integrations — PASS (Shopify/Woo marks; customer-facing status; no internal jargon)
+  5 How It Works — PASS (full-width heading; 7 steps in .sp-how-grid)
+  6 Seller/Admin — PASS (split experience cards; illustrative badge)
+  7 Calculator — PASS (layout + currency label; same compute; 15k/75k tests)
+  8 Capacity Packages — PASS (heading above; 4-col desktop / 2x2 / 1-col)
+  9 Business 50 ribbon — PASS (.sp-ribbon BEST CHOICE / BESTE VALG)
+  10 FAQ — PASS (chevron accordion; cleaner final CTA)
+  11 Language — PASS (EN Title Case section titles; localized NO/SV/DA/PL/UK/ES keys)
+
+======================================================================
+CHECKOUT HANDOFF (Agent 1) — CHECKOUT_READY=NO
+======================================================================
+  Authoritative gate: lib/app-commerce/checkout-policy.ts
+    resolveAppCommerceCheckoutGate() · AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED
+  Sales Partner model: lib/sales-partner-commercial-product/sales-page.ts
+    buildSalesPartnerSalesPageModel() · purchaseUiAllowed: false (hard)
+    feature checkout_purchase depends_agent → agent1
+  Public cards: lib/marketing/public-platform/plans.ts
+    purchaseUiAllowed: false · ctaMode: "interest"
+    CTA: /contact/support?intent=sales_partner&level={levelKey}
+  No Stripe session/route invented by Agent 3.
+  Agent 1 target: package select → server Stripe Checkout → webhook proof →
+    Core license/capacity → secure activation (new buyers without full pre-reg).
+
+======================================================================
+CHANGED FILES
+======================================================================
+  components/marketing/public-platform/SalesPartnerLandingPage.tsx
+  components/marketing/public-platform/SalesPartnerCalculator.tsx
+  components/marketing/public-platform/sales-partner-landing.css (new)
+  lib/marketing/public-platform/labels.ts
+  lib/marketing/public-platform/public-platform.contract.test.ts
+  locales/{en,no,sv,da,pl,uk,es}/marketing.json (publicPlatform.salesPartner)
+  docs/platform/AIPIFY_SALES_PARTNER_LAYOUT_AND_CHECKOUT_V2_RESULT-Agent3.text
+
+======================================================================
+STATUS
+======================================================================
+  PR: https://github.com/aipify-project/aipify-platform/pull/889
+  CODE_READY: YES (after push + green Preview checks)
+  VISUAL_EVIDENCE: BLOCKED (Preview SSO) — owner visual gate required
+  CHECKOUT_READY: NO
+  OWNER_APPROVAL: PENDING
+  PRODUCTION_LIVE: NO
+
+  Preview (after deploy):
+    https://aipify-platform-iz5z-ii5llm991-unonight-platform-s-projects.vercel.app/sales-partner
+    https://aipify-platform-iz5z-ii5llm991-unonight-platform-s-projects.vercel.app/
+  (URLs refresh on new Preview deployment — use PR #889 Vercel comment.)
+
+END.
+STOP.

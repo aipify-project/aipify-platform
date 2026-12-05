@@ -1,34 +1,35 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { computePublicSalesPartnerIllustration } from "./calculator";
 import { buildPublicSalesPartnerPlanCards } from "./plans";
 import { parsePublicPlatformLabels } from "./labels";
+import { parseKompisWebSalesLabels } from "@/lib/marketing/kompis-web-sales/labels";
 
 const root = process.cwd();
 
 {
   const ten = computePublicSalesPartnerIllustration({
     sellers: 10,
-    salesPerSellerPerMonth: 20,
-    averageOrderValue: 1000,
+    salesPerSellerPerMonth: 3,
+    averageOrderValue: 500,
     commissionPercent: 10,
   });
   assert.equal(ten.ok, true);
   if (ten.ok) {
-    assert.equal(ten.grossTurnover, 200_000);
-    assert.equal(ten.commissionCost, 20_000);
+    assert.equal(ten.grossTurnover, 15_000);
+    assert.equal(ten.commissionCost, 1_500);
   }
 
   const fifty = computePublicSalesPartnerIllustration({
     sellers: 50,
-    salesPerSellerPerMonth: 20,
-    averageOrderValue: 1000,
+    salesPerSellerPerMonth: 3,
+    averageOrderValue: 500,
     commissionPercent: 10,
   });
   assert.equal(fifty.ok, true);
   if (fifty.ok) {
-    assert.equal(fifty.grossTurnover, 1_000_000);
+    assert.equal(fifty.grossTurnover, 75_000);
   }
 
   assert.equal(
@@ -56,14 +57,47 @@ const root = process.cwd();
   assert.match(labels.salesPartner.title, /sales team/i);
   assert.equal(labels.hrefs.salesPartner, "/sales-partner");
   assert.ok(labels.salesPartner.faqs.length >= 3);
+  assert.ok(labels.salesPartner.howSteps.length >= 7);
+  assert.ok(labels.salesPartner.integrationsTitle.length > 0);
+  assert.match(labels.salesPartner.benefitsTitle, /What You Gain|Det du får/i);
+  assert.match(labels.salesPartner.plansTitle, /Capacity Packages|Kapasitet/i);
+  assert.doesNotMatch(labels.salesPartner.shopifyStatus, /not labeled approved|internal future/i);
+  assert.doesNotMatch(labels.salesPartner.finalBody, /inventing checkout/i);
+  assert.ok(labels.salesPartner.experienceAdminTitle.length > 0);
+  assert.ok(labels.salesPartner.plansFeatureSame.length > 0);
+
+  const sales = parseKompisWebSalesLabels(marketing as never);
+  assert.equal(sales.hrefs.salesPartner, "/sales-partner");
+  assert.ok(sales.nav.salesPartner.length > 0);
+  assert.ok(sales.moreProducts.salesPartnerCta.length > 0);
 }
 
 {
   const layout = readFileSync(join(root, "app/(kompis-sales)/layout.tsx"), "utf8");
   assert.match(layout, /WebsiteCompanionAssistant/);
   assert.match(layout, /Does not fork/);
-  assert.ok(
-    require("node:fs").existsSync(join(root, "app/(kompis-sales)/sales-partner/page.tsx")),
+
+  const home = readFileSync(join(root, "app/(kompis-sales)/page.tsx"), "utf8");
+  assert.match(home, /KompisWebSalesPage/);
+  assert.doesNotMatch(home, /PublicPlatformHome/);
+
+  assert.ok(existsSync(join(root, "app/(kompis-sales)/sales-partner/page.tsx")));
+
+  const spLanding = readFileSync(
+    join(root, "components/marketing/public-platform/SalesPartnerLandingPage.tsx"),
+    "utf8",
+  );
+  assert.match(spLanding, /KompisWebSalesChrome/);
+  assert.match(spLanding, /kompis_mascot_idea_facing_in\.png/);
+  assert.match(spLanding, /sp-ribbon/);
+  assert.match(spLanding, /sp-plans-grid/);
+  assert.match(spLanding, /sp-hero/);
+  assert.doesNotMatch(spLanding, /PublicPlatformChrome/);
+  assert.doesNotMatch(spLanding, /internal future idea/i);
+  // Hero must reuse APP workspace mascot, not the SP product dashboard visual.
+  assert.match(
+    spLanding,
+    /SP_HERO_MASCOT[\s\S]*kompis_mascot_idea_facing_in\.png/,
   );
 }
 
