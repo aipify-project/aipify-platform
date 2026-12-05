@@ -4,9 +4,9 @@
  */
 
 import { kompisFamilyName } from "@/lib/brand/kompis-buddy-display";
-import { CORE_LOCALES, type Locale, isValidLocale } from "@/lib/i18n/config";
+import { CORE_LOCALES, type CoreLocale, isCoreLocale } from "@/lib/i18n/config";
 
-export type PlatformAdminAnswerLocale = Locale;
+export type PlatformAdminAnswerLocale = CoreLocale;
 
 const PLATFORM_ONLY_WORKSPACES = new Set(["platform", "support"]);
 
@@ -15,7 +15,7 @@ export function isPlatformAdminKompisWorkspace(workspace: string): boolean {
 }
 
 /** Lightweight message-language detection for Platform answer preference. */
-export function detectPlatformAdminMessageLocale(message: string): Locale | null {
+export function detectPlatformAdminMessageLocale(message: string): CoreLocale | null {
   const text = message.trim();
   if (!text) return null;
 
@@ -47,12 +47,12 @@ export function resolvePlatformAdminAnswerLocale(input: {
   message: string;
   uiLocale: string;
 }): PlatformAdminAnswerLocale {
-  if (input.requestedLocale && isValidLocale(input.requestedLocale)) {
+  if (input.requestedLocale && isCoreLocale(input.requestedLocale)) {
     return input.requestedLocale;
   }
   const detected = detectPlatformAdminMessageLocale(input.message);
   if (detected) return detected;
-  if (isValidLocale(input.uiLocale)) return input.uiLocale;
+  if (isCoreLocale(input.uiLocale)) return input.uiLocale;
   return "en";
 }
 
@@ -168,8 +168,10 @@ function copyForLocale(
   table: Record<string, GuidanceCopy>,
   locale: string,
 ): GuidanceCopy {
-  if (locale in table) return table[locale]!;
-  if (CORE_LOCALES.includes(locale as Locale) && locale in table) return table[locale]!;
+  if (isCoreLocale(locale) && locale in table) return table[locale]!;
+  if ((CORE_LOCALES as readonly string[]).includes(locale) && locale in table) {
+    return table[locale]!;
+  }
   return table.en!;
 }
 
