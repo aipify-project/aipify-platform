@@ -1,0 +1,2447 @@
+AIPIFY_KOMPIS_CORE_ACTION_REGISTRY_REFERENCE_V1
+Date: 2026-12-05
+Agent: 5
+Status: READ-ONLY REFERENCE — no database changes
+Source: lib/kompis-navigation (listKompisNavigationActions)
+Total registered action keys: 169
+
+CLASSIFICATION
+  All entries in this registry are NAVIGATION destinations (navigate).
+  They are NOT protected mutation / execute-protected-action adapters.
+  Navigation never grants access; destination re-authorizes actor + tenant.
+  Protected action execution remains Trust/Action Center / AEF — out of this registry.
+
+========================================================================
+UI vs DATABASE CLASSIFICATION (805 drafts preserved)
+========================================================================
+Owner UI / business baseline: 705 FAQ + 100 articles = 805 drafts.
+Production Core source classification (post action_keys apply, unchanged counts):
+  source=faq_update              → 700 rows
+  source=internal_documentation  → 105 rows
+  total                          → 805 rows (all draft; published=0)
+
+Relation:
+  The UI splits FAQ vs Articles by Knowledge Center product surface / kind
+  (FAQ editor vs article editor, CSV kind=faq|article).
+  The database stores both in knowledge_evolution_articles and classifies by
+  `source` (faq_update vs internal_documentation) plus import kind metadata.
+  705/100 is the owner-facing catalog split; 700/105 is the live source column
+  split for the same 805 identities. No rows were deleted or republished.
+  action_keys column added with default {} — no enrichment/backfill.
+
+========================================================================
+CSV HEADERS
+========================================================================
+FAQ required:
+  external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,question,answer,canonical_url,source_ref
+FAQ optional:
+  action_keys
+
+Article required:
+  external_id,locale,audience_keys,category_key,subcategory_key,product_keys,panel_keys,title,body,canonical_url,source_ref
+Article optional:
+  action_keys
+
+Multi-value delimiter: |
+canonical_url = source/reference only (not executable).
+action_keys = pipe-delimited Core registry keys; labels/icons/hrefs from registry.
+
+Valid examples:
+  action_keys=teamMembers
+  action_keys=companyProfile|invoices
+  action_keys=platform.customers|platform.knowledgeCenter
+  action_keys=connectIntegration
+
+Invalid examples (rejected as unknown_action_key):
+  action_keys=/app/team
+  action_keys=https://evil.example
+  action_keys=not_a_real_key
+
+========================================================================
+ACTION KEY CATALOG
+========================================================================
+
+---
+action_key: accountInvoices
+label_en: Account Invoices
+label_no: Account Invoices
+label_key: customerApp.portalStructure.nav.accountInvoices
+icon: nav.settings
+canonical_destination: /app/account/invoices
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: billing
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: invoices | faktura | billing invoices | where are invoices
+
+---
+action_key: accountSubscription
+label_en: Account Subscription
+label_no: Account Subscription
+label_key: customerApp.portalStructure.nav.accountSubscription
+icon: nav.help
+canonical_destination: /app/account/subscription
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: billing
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: subscription | abonnement | license
+
+---
+action_key: appDashboard
+label_en: App Dashboard
+label_no: App Dashboard
+label_key: customerApp.portalStructure.nav.appDashboard
+icon: nav.help
+canonical_destination: /app
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: companyProfile
+label_en: Company Profile
+label_no: Company Profile
+label_key: customerApp.portalStructure.nav.companyProfile
+icon: nav.organizations
+canonical_destination: /app/settings/company-profile
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: logo | branding | company logo | bedriftslogo | upload logo | upload company logo
+
+---
+action_key: connectIntegration
+label_en: Description
+label_no: Description
+label_key: customerApp.companionPlatformKnowledge.routes.connectIntegration.description
+icon: nav.installation
+canonical_destination: /app/integrations/available-apps
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: shopify | connect shopify | integrasjon | connect integration
+
+---
+action_key: growthPartnersHome
+label_en: Growth Partners Home
+label_no: Growth Partners Home
+label_key: customerApp.portalStructure.nav.growthPartnersHome
+icon: nav.help
+canonical_destination: /partners
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: invoices
+label_en: Account Invoices
+label_no: Account Invoices
+label_key: customerApp.portalStructure.nav.accountInvoices
+icon: nav.settings
+canonical_destination: /app/account/invoices
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: invoices | faktura | billing invoices | where are invoices
+
+---
+action_key: kompisBedriftComms
+label_en: Kompis Bedrift Comms
+label_no: Kompis Bedrift Comms
+label_key: customerApp.portalStructure.nav.kompisBedriftComms
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/communications
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftConnection
+label_en: Kompis Bedrift Connection
+label_no: Kompis Bedrift Connection
+label_key: customerApp.portalStructure.nav.kompisBedriftConnection
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/connection
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftDashboard
+label_en: Kompis Bedrift Dashboard
+label_no: Kompis Bedrift Dashboard
+label_key: customerApp.portalStructure.nav.kompisBedriftDashboard
+icon: nav.help
+canonical_destination: /app/kompis-bedrift
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftDocuments
+label_en: Kompis Bedrift Documents
+label_no: Kompis Bedrift Documents
+label_key: customerApp.portalStructure.nav.kompisBedriftDocuments
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/documents
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftEmployees
+label_en: Kompis Bedrift Employees
+label_no: Kompis Bedrift Employees
+label_key: customerApp.portalStructure.nav.kompisBedriftEmployees
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/employees
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftFaq
+label_en: Kompis Bedrift Faq
+label_no: Kompis Bedrift Faq
+label_key: customerApp.portalStructure.nav.kompisBedriftFaq
+icon: nav.knowledge
+canonical_destination: /app/kompis-bedrift/knowledge
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftMeetings
+label_en: Kompis Bedrift Meetings
+label_no: Kompis Bedrift Meetings
+label_key: customerApp.portalStructure.nav.kompisBedriftMeetings
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/meetings
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftModules
+label_en: Kompis Bedrift Modules
+label_no: Kompis Bedrift Modules
+label_key: customerApp.portalStructure.nav.kompisBedriftModules
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/modules
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisBedriftSettings
+label_en: Kompis Bedrift Settings
+label_no: Kompis Bedrift Settings
+label_key: customerApp.portalStructure.nav.kompisBedriftSettings
+icon: nav.help
+canonical_destination: /app/kompis-bedrift/settings
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisWebConnection
+label_en: Kompis Web Connection
+label_no: Kompis Web Connection
+label_key: customerApp.portalStructure.nav.kompisWebConnection
+icon: nav.help
+canonical_destination: /app/website-kompis/connection
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisWebDashboard
+label_en: Kompis Web Dashboard
+label_no: Kompis Web Dashboard
+label_key: customerApp.portalStructure.nav.kompisWebDashboard
+icon: nav.help
+canonical_destination: /app/website-kompis
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisWebFaq
+label_en: Kompis Web Faq
+label_no: Kompis Web Faq
+label_key: customerApp.portalStructure.nav.kompisWebFaq
+icon: nav.knowledge
+canonical_destination: /app/website-kompis/faq
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisWebQa
+label_en: Kompis Web Qa
+label_no: Kompis Web Qa
+label_key: customerApp.portalStructure.nav.kompisWebQa
+icon: nav.help
+canonical_destination: /app/website-kompis/feedback
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: kompisWebSettings
+label_en: Kompis Web Settings
+label_no: Kompis Web Settings
+label_key: customerApp.portalStructure.nav.kompisWebSettings
+icon: nav.help
+canonical_destination: /app/website-kompis/settings
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.absenceCoverage
+label_en: Absence Coverage
+label_no: Absence Coverage
+label_key: partnersPortal.nav.absenceCoverage
+icon: nav.help
+canonical_destination: /partners/absence
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.absenceSettings
+label_en: Absence Settings
+label_no: Absence Settings
+label_key: partnersPortal.nav.absenceSettings
+icon: nav.help
+canonical_destination: /partners/settings/absence
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.businessContinuity
+label_en: Business Continuity
+label_no: Business Continuity
+label_key: partnersPortal.nav.businessContinuity
+icon: nav.help
+canonical_destination: /partners/business-continuity
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.campaignTemplates
+label_en: Campaign Templates
+label_no: Campaign Templates
+label_key: partnersPortal.nav.campaignTemplates
+icon: nav.help
+canonical_destination: /partners/marketing/campaigns
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.certifications
+label_en: Certifications
+label_no: Certifications
+label_key: partnersPortal.nav.certifications
+icon: nav.help
+canonical_destination: /partners/academy/certifications
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.emailTemplates
+label_en: Email Templates
+label_no: Email Templates
+label_key: partnersPortal.nav.emailTemplates
+icon: nav.help
+canonical_destination: /partners/marketing/email-templates
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.followUps
+label_en: Follow Ups
+label_no: Follow Ups
+label_key: partnersPortal.nav.followUps
+icon: nav.customers
+canonical_destination: /partners/customers/follow-ups
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.goals
+label_en: Goals
+label_no: Goals
+label_key: partnersPortal.nav.goals
+icon: nav.help
+canonical_destination: /partners/goals
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.historicalPerformance
+label_en: Historical Performance
+label_no: Historical Performance
+label_key: partnersPortal.nav.historicalPerformance
+icon: nav.help
+canonical_destination: /partners/performance/history
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.knowledgeMaterials
+label_en: Knowledge Materials
+label_no: Knowledge Materials
+label_key: partnersPortal.nav.knowledgeMaterials
+icon: nav.knowledge
+canonical_destination: /partners/academy/knowledge
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.leads
+label_en: Leads
+label_no: Leads
+label_key: partnersPortal.nav.leads
+icon: nav.customers
+canonical_destination: /partners/customers/leads
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.marketingAssets
+label_en: Marketing Assets
+label_no: Marketing Assets
+label_key: partnersPortal.nav.marketingAssets
+icon: nav.help
+canonical_destination: /partners/marketing/assets
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.notifications
+label_en: Notifications
+label_no: Notifications
+label_key: partnersPortal.nav.notifications
+icon: nav.help
+canonical_destination: /partners/account/notifications
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.overview
+label_en: Overview
+label_no: Overview
+label_key: partnersPortal.nav.overview
+icon: nav.help
+canonical_destination: /partners
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.partnerMetrics
+label_en: Partner Metrics
+label_no: Partner Metrics
+label_key: partnersPortal.nav.partnerMetrics
+icon: nav.help
+canonical_destination: /partners/performance/metrics
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.performanceSummary
+label_en: Performance Summary
+label_no: Performance Summary
+label_key: partnersPortal.nav.performanceSummary
+icon: nav.help
+canonical_destination: /partners/performance-summary
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.pipeline
+label_en: Pipeline
+label_no: Pipeline
+label_key: partnersPortal.nav.pipeline
+icon: nav.customers
+canonical_destination: /partners/customers/pipeline
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.productCatalog
+label_en: Product Catalog
+label_no: Product Catalog
+label_key: partnersPortal.nav.productCatalog
+icon: nav.help
+canonical_destination: /partners/marketing/product-catalog
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.profile
+label_en: Profile
+label_no: Profile
+label_key: partnersPortal.nav.profile
+icon: nav.help
+canonical_destination: /partners/account/profile
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.prospects
+label_en: Prospects
+label_no: Prospects
+label_key: partnersPortal.nav.prospects
+icon: nav.customers
+canonical_destination: /partners/customers/prospects
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.rankings
+label_en: Rankings
+label_no: Rankings
+label_key: partnersPortal.nav.rankings
+icon: nav.help
+canonical_destination: /partners/performance/rankings
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.referralLinks
+label_en: Referral Links
+label_no: Referral Links
+label_key: partnersPortal.nav.referralLinks
+icon: nav.help
+canonical_destination: /partners/referrals/links
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.referralPerformance
+label_en: Referral Performance
+label_no: Referral Performance
+label_key: partnersPortal.nav.referralPerformance
+icon: nav.help
+canonical_destination: /partners/referrals/performance
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.referralRewards
+label_en: Referral Rewards
+label_no: Referral Rewards
+label_key: partnersPortal.nav.referralRewards
+icon: nav.help
+canonical_destination: /partners/referrals/rewards
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.revenueAttribution
+label_en: Revenue Attribution
+label_no: Revenue Attribution
+label_key: partnersPortal.nav.revenueAttribution
+icon: nav.help
+canonical_destination: /partners/performance/revenue-attribution
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.salesPlaybooks
+label_en: Sales Playbooks
+label_no: Sales Playbooks
+label_key: partnersPortal.nav.salesPlaybooks
+icon: nav.help
+canonical_destination: /partners/academy/playbooks
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.settings
+label_en: Settings
+label_no: Settings
+label_key: partnersPortal.nav.settings
+icon: nav.help
+canonical_destination: /partners/account/settings
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.settlementPortal
+label_en: Settlement Portal
+label_no: Settlement Portal
+label_key: partnersPortal.nav.settlementPortal
+icon: nav.help
+canonical_destination: /partners/settlement
+surfaces: growth_partner|merchant_sales_partner
+audiences: growth_partner|merchant_sales_partner
+required_role: Growth Partner portal actor; Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: commission | provisjon | my commission | settlement
+
+---
+action_key: partners.teamMembers
+label_en: Team Members
+label_no: Team Members
+label_key: partnersPortal.nav.teamMembers
+icon: nav.team
+canonical_destination: /partners/account/team
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.teamTime
+label_en: Team Time
+label_no: Team Time
+label_key: partnersPortal.nav.teamTime
+icon: nav.team
+canonical_destination: /partners/team-time
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.trainingPrograms
+label_en: Training Programs
+label_no: Training Programs
+label_key: partnersPortal.nav.trainingPrograms
+icon: nav.help
+canonical_destination: /partners/academy/training
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: partners.workforceScheduling
+label_en: Workforce Scheduling
+label_no: Workforce Scheduling
+label_key: partnersPortal.nav.workforceScheduling
+icon: nav.help
+canonical_destination: /partners/workforce-scheduling
+surfaces: growth_partner
+audiences: growth_partner
+required_role: Growth Partner portal actor
+entitlement: none_declared_in_registry
+tenant_context: Partner program scope; attribution only — partners do not own customers.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.actions
+label_en: Action Center
+label_no: Action Center
+label_key: platform.nav.actions
+icon: nav.help
+canonical_destination: /platform/actions
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.activityLogs
+label_en: Activity log
+label_no: Aktivitetslogg
+label_key: platform.nav.activityLogs
+icon: nav.help
+canonical_destination: /platform/governance/activity-logs
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.analyticsCustomerJourneys
+label_en: Customer Journeys
+label_no: Kundereiser
+label_key: platform.nav.analyticsCustomerJourneys
+icon: nav.customers
+canonical_destination: /platform/analytics/customer-journeys
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.analyticsOverview
+label_en: Analytics
+label_no: Analyse
+label_key: platform.nav.analyticsOverview
+icon: nav.help
+canonical_destination: /platform/analytics
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.analyticsProductOfAipify
+label_en: Product of Aipify
+label_no: Product of Aipify
+label_key: platform.nav.analyticsProductOfAipify
+icon: nav.help
+canonical_destination: /platform/analytics/product-of-aipify
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.announcementCenter
+label_en: Announcement Center
+label_no: Kunngjøringssenter
+label_key: platform.nav.announcementCenter
+icon: nav.help
+canonical_destination: /platform/communications/announcement-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.aosCore
+label_en: AOS Core Center
+label_no: AOS Core Center
+label_key: platform.nav.aosCore
+icon: nav.help
+canonical_destination: /platform/aos-core
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.appStoreRevenue
+label_en: App Store Revenue
+label_no: App Store Revenue
+label_key: platform.nav.appStoreRevenue
+icon: nav.help
+canonical_destination: /platform/store/revenue
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.automations
+label_en: Automations
+label_no: Automatiseringer
+label_key: platform.nav.automations
+icon: nav.help
+canonical_destination: /platform/automations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.billing
+label_en: Billing
+label_no: Fakturering
+label_key: platform.nav.billing
+icon: nav.settings
+canonical_destination: /platform/billing
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.buildHealthCenter
+label_en: Build Health Center
+label_no: Build Health Center
+label_key: platform.nav.buildHealthCenter
+icon: nav.help
+canonical_destination: /platform/operations/build-health
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.businessPackRuntime
+label_en: Pack Runtime
+label_no: Pack Runtime
+label_key: platform.nav.businessPackRuntime
+icon: nav.help
+canonical_destination: /platform/business-pack-runtime
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.businessPacks
+label_en: Business Packs
+label_no: Business Packs
+label_key: platform.nav.businessPacks
+icon: nav.help
+canonical_destination: /platform/business-pack-factory
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.changeOperations
+label_en: Change Operations
+label_no: Endringsoperasjoner
+label_key: platform.nav.changeOperations
+icon: nav.help
+canonical_destination: /platform/change-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.commercialIntelligence
+label_en: Revenue Center
+label_no: Inntektssenter
+label_key: platform.nav.commercialIntelligence
+icon: nav.help
+canonical_destination: /platform/revenue
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.commissions
+label_en: Seller commissions
+label_no: Selgerprovisjoner
+label_key: platform.nav.commissions
+icon: nav.help
+canonical_destination: /platform/sellers/commissions
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.communications
+label_en: Communication
+label_no: Kommunikasjon
+label_key: platform.nav.communications
+icon: nav.help
+canonical_destination: /platform/communications
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.companionMarketplace
+label_en: Companion Marketplace
+label_no: Companion Marketplace
+label_key: platform.nav.companionMarketplace
+icon: nav.help
+canonical_destination: /platform/companion-marketplace
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.companionPersonality
+label_en: Companion Personality Center
+label_no: Companion Personality Center
+label_key: platform.nav.companionPersonality
+icon: nav.help
+canonical_destination: /platform/companion/personality
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.customerLifecycle
+label_en: Lifecycle Center
+label_no: Livssyklussenter
+label_key: platform.nav.customerLifecycle
+icon: nav.customers
+canonical_destination: /platform/customers/lifecycle-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.customers
+label_en: Customers
+label_no: Kunder
+label_key: platform.nav.customers
+icon: nav.customers
+canonical_destination: /platform/customers
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+aliases: customer register | kunder | customer list
+
+---
+action_key: platform.customerSuccess
+label_en: Customer success
+label_no: Kundesuksess
+label_key: platform.nav.customerSuccess
+icon: nav.customers
+canonical_destination: /platform/customer-success
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.customerSuccessOperations
+label_en: Success Operations
+label_no: Suksessoperasjoner
+label_key: platform.nav.customerSuccessOperations
+icon: nav.customers
+canonical_destination: /platform/customers/success-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.deployments
+label_en: Publishing
+label_no: Publiseringer
+label_key: platform.nav.deployments
+icon: nav.help
+canonical_destination: /platform/operations/deployments
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.developerEcosystem
+label_en: Developer Center
+label_no: Developer Center
+label_key: platform.nav.developerCenter
+icon: nav.help
+canonical_destination: /platform/developers
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.documentation
+label_en: Documentation
+label_no: Dokumentasjon
+label_key: platform.nav.documentation
+icon: nav.knowledge
+canonical_destination: /platform/knowledge/documentation
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.ecosystemCenter
+label_en: Ecosystem Center
+label_no: Ecosystem Center
+label_key: platform.nav.ecosystemCenter
+icon: nav.help
+canonical_destination: /platform/ecosystem
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.executive
+label_en: Executive Center
+label_no: Executive Center
+label_key: platform.nav.executive
+icon: nav.help
+canonical_destination: /platform/executive
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.executiveOperationsCenter
+label_en: Operations Center
+label_no: Operasjonssenter
+label_key: platform.nav.executiveOperationsCenter
+icon: nav.help
+canonical_destination: /platform/executive/operations-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.feedbackCenter
+label_en: Feedback Center
+label_no: Tilbakemeldingssenter
+label_key: platform.nav.feedbackCenter
+icon: nav.help
+canonical_destination: /platform/product/feedback-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.governanceRecords
+label_en: Governance records
+label_no: Styringsregistre
+label_key: platform.nav.governanceRecords
+icon: nav.help
+canonical_destination: /platform/governance/compliance-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.growthPartnerAttribution
+label_en: Sales links & attribution
+label_no: Salgslenker og attribusjon
+label_key: platform.nav.growthPartnerAttribution
+icon: nav.settings
+canonical_destination: /platform/billing/growth-partner-attribution
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.growthPartners
+label_en: Growth Partners
+label_no: Selgerregister
+label_key: platform.nav.growthPartners
+icon: nav.help
+canonical_destination: /platform/pilot-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.impact
+label_en: Impact Metrics
+label_no: Effektmålinger
+label_key: platform.nav.impact
+icon: nav.help
+canonical_destination: /platform/impact
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.installationOversight
+label_en: Installations
+label_no: Installasjoner
+label_key: platform.nav.installationOversight
+icon: nav.installation
+canonical_destination: /platform/installations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.installations
+label_en: Installations
+label_no: Installasjoner
+label_key: platform.nav.installations
+icon: nav.installation
+canonical_destination: /platform/installations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+aliases: installations | installasjoner
+
+---
+action_key: platform.installEngine
+label_en: Install Engine
+label_no: Install Engine
+label_key: platform.nav.installEngine
+icon: nav.installation
+canonical_destination: /platform/install-engine
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.intelligence
+label_en: Intelligence
+label_no: Intelligence
+label_key: platform.nav.intelligence
+icon: nav.help
+canonical_destination: /platform/intelligence
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.invoices
+label_en: Customer invoices
+label_no: Kundefakturaer
+label_key: platform.nav.invoices
+icon: nav.settings
+canonical_destination: /platform/billing/invoices
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.knowledgeCenter
+label_en: Knowledge Center
+label_no: Kunnskapssenter
+label_key: platform.nav.knowledgeCenter
+icon: nav.knowledge
+canonical_destination: /platform/knowledge/evolution-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+aliases: knowledge center | kunnskapssenter
+
+---
+action_key: platform.kompisAi
+label_en: Buddy
+label_no: Kompis
+label_key: platform.nav.kompisAi
+icon: nav.help
+canonical_destination: /platform/kompis-ai
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.languageCenter
+label_en: Language Center
+label_no: Språksenter
+label_key: platform.nav.languageCenter
+icon: nav.help
+canonical_destination: /platform/language-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.licenses
+label_en: License registry
+label_no: Lisensregister
+label_key: platform.nav.licenses
+icon: nav.help
+canonical_destination: /platform/licenses
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.marketingSeo
+label_en: SEO & Organic Discovery
+label_no: SEO & Organic Discovery
+label_key: platform.nav.marketingSeo
+icon: nav.help
+canonical_destination: /platform/marketing/seo
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.marketplace
+label_en: Marketplace
+label_no: Markedsplass
+label_key: platform.nav.marketplace
+icon: nav.help
+canonical_destination: /platform/skills
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.metrics
+label_en: Platform Metrics
+label_no: Platform Metrics
+label_key: platform.nav.metrics
+icon: nav.help
+canonical_destination: /platform/metrics
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.moduleRegistry
+label_en: Module Registry
+label_no: Module Registry
+label_key: platform.nav.moduleRegistry
+icon: nav.help
+canonical_destination: /platform/modules/registry
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.operationsAuditLogs
+label_en: Event log
+label_no: Hendelseslogg
+label_key: platform.nav.operationsAuditLogs
+icon: nav.help
+canonical_destination: /platform/operations/audit-logs
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.operationsOverview
+label_en: Operations overview
+label_no: Driftsoversikt
+label_key: platform.nav.operationsOverview
+icon: nav.help
+canonical_destination: /platform/operations/overview
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+aliases: operations | drift
+
+---
+action_key: platform.organizations
+label_en: Organizations
+label_no: Organisasjoner
+label_key: platform.nav.organizations
+icon: nav.customers
+canonical_destination: /platform/customers
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.overview
+label_en: Dashboard
+label_no: Dashboard
+label_key: platform.nav.overview
+icon: nav.help
+canonical_destination: /platform
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.paymentAnalytics
+label_en: Payment Analytics
+label_no: Betalingsanalyse
+label_key: platform.nav.paymentAnalytics
+icon: nav.settings
+canonical_destination: /platform/billing/payment-analytics
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.paymentHealth
+label_en: Payment Health
+label_no: Betalingshelse
+label_key: platform.nav.paymentHealth
+icon: nav.settings
+canonical_destination: /platform/billing/payment-health
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.paymentOperations
+label_en: Payment Operations Center
+label_no: Betalingsoperasjonssenter
+label_key: platform.nav.paymentOperations
+icon: nav.settings
+canonical_destination: /platform/billing/payment-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.paymentProviders
+label_en: Payment providers
+label_no: Payment providers
+label_key: platform.nav.paymentProviders
+icon: nav.settings
+canonical_destination: /platform/payment-providers
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.payments
+label_en: Finance overview
+label_no: Økonomioversikt
+label_key: platform.nav.payments
+icon: nav.settings
+canonical_destination: /platform/billing
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.pilotInstall
+label_en: Pilot Install
+label_no: Pilotinstallasjon
+label_key: platform.nav.pilotInstall
+icon: nav.installation
+canonical_destination: /platform/install/unonight
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.pilotOperations
+label_en: Pilot control
+label_no: Pilotkontroll
+label_key: platform.nav.pilotOperations
+icon: nav.help
+canonical_destination: /platform/pilot-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.platformAcademyStudio
+label_en: Growth Partner Academy
+label_no: Growth Partner Academy
+label_key: platform.nav.platformAcademyStudio
+icon: nav.help
+canonical_destination: /platform/academy
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.platformComplianceGovernanceCenter
+label_en: Compliance Center
+label_no: Compliance-senter
+label_key: platform.nav.platformComplianceGovernanceCenter
+icon: nav.help
+canonical_destination: /platform/governance/compliance-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.platformHealth
+label_en: Platform status
+label_no: Plattformstatus
+label_key: platform.nav.platformHealth
+icon: nav.help
+canonical_destination: /platform/operations/platform-health
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.platformHealthOperationsCenter
+label_en: Platform Health
+label_no: Plattformhelse
+label_key: platform.nav.platformHealthOperationsCenter
+icon: nav.help
+canonical_destination: /platform/operations/platform-health
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.platformKnowledgeEvolutionCenter
+label_en: Knowledge Evolution
+label_no: Kunnskapsevolusjon
+label_key: platform.nav.platformKnowledgeEvolutionCenter
+icon: nav.knowledge
+canonical_destination: /platform/knowledge/evolution-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.platformPlaybookCenter
+label_en: Playbooks
+label_no: Playbooks
+label_key: platform.nav.platformPlaybookCenter
+icon: nav.help
+canonical_destination: /platform/operations/playbooks
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.presencePilot
+label_en: Presence Pilot
+label_no: Tilstedeværelsespilot
+label_key: platform.nav.presencePilot
+icon: nav.help
+canonical_destination: /platform/presence-pilot
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.productManagement
+label_en: Product management
+label_no: Produktstyring
+label_key: platform.nav.productManagement
+icon: nav.help
+canonical_destination: /platform/sellers/products
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+aliases: product center | produkter
+
+---
+action_key: platform.productReleaseCenter
+label_en: Release Center
+label_no: Release-senter
+label_key: platform.nav.productReleaseCenter
+icon: nav.help
+canonical_destination: /platform/product/release-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.productRoadmapCenter
+label_en: Roadmap Center
+label_no: Roadmap-senter
+label_key: platform.nav.productRoadmapCenter
+icon: nav.help
+canonical_destination: /platform/product/roadmap-center
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.providerOnboarding
+label_en: Provider onboarding
+label_no: Provider-onboarding
+label_key: platform.nav.providerOnboarding
+icon: nav.help
+canonical_destination: /platform/provider-onboarding
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.publishAndVerify
+label_en: Publishing & verification
+label_no: Publisering og verifisering
+label_key: platform.nav.publishAndVerify
+icon: nav.help
+canonical_destination: /platform/operations/deployments
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.reliabilityOperations
+label_en: Reliability Operations
+label_no: Reliability Operations
+label_key: platform.nav.reliabilityOperations
+icon: nav.help
+canonical_destination: /platform/reliability
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.revenueOperations
+label_en: Revenue Operations
+label_no: Revenue Operations
+label_key: platform.nav.revenueOperations
+icon: nav.settings
+canonical_destination: /platform/billing/revenue-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sales
+label_en: Sales
+label_no: Salg
+label_key: platform.nav.sales
+icon: nav.settings
+canonical_destination: /platform/billing/sales
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.securityReviews
+label_en: Security
+label_no: Sikkerhet
+label_key: platform.nav.securityReviews
+icon: nav.security
+canonical_destination: /platform/trust/security
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersAcademy
+label_en: Academy & tests
+label_no: Academy og tester
+label_key: platform.nav.sellersAcademy
+icon: nav.help
+canonical_destination: /platform/sellers/academy
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersAttribution
+label_en: Sales links
+label_no: Salgslenker
+label_key: platform.nav.sellersAttribution
+icon: nav.help
+canonical_destination: /platform/sellers/attribution
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersAudit
+label_en: Exceptions & audit
+label_no: Avvik og audit
+label_key: platform.nav.sellersAudit
+icon: nav.help
+canonical_destination: /platform/sellers/audit
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersCommissionRates
+label_en: Commission rates
+label_no: Provisjonspriser
+label_key: platform.nav.sellersCommissionRates
+icon: nav.help
+canonical_destination: /platform/sellers/commission-rates
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersLeadsSales
+label_en: Leads & sales
+label_no: Leads og salg
+label_key: platform.nav.sellersLeadsSales
+icon: nav.help
+canonical_destination: /platform/sellers/leads-sales
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersMaterials
+label_en: Marketing materials
+label_no: Markedsmateriell
+label_key: platform.nav.sellersMaterials
+icon: nav.help
+canonical_destination: /platform/sellers/materials
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersMessages
+label_en: Communication
+label_no: Kommunikasjon
+label_key: platform.nav.sellersMessages
+icon: nav.help
+canonical_destination: /platform/sellers/messages
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersOverview
+label_en: Sellers
+label_no: Selgere
+label_key: platform.nav.sellersOverview
+icon: nav.help
+canonical_destination: /platform/sellers
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersPartners
+label_en: Partners
+label_no: Partnere
+label_key: platform.nav.sellersPartners
+icon: nav.help
+canonical_destination: /platform/sellers/partners
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersProducts
+label_en: Products
+label_no: Produkter
+label_key: platform.nav.sellersProducts
+icon: nav.help
+canonical_destination: /platform/sellers/products
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersSettings
+label_en: Seller settings
+label_no: Selgerinnstillinger
+label_key: platform.nav.sellersSettings
+icon: nav.help
+canonical_destination: /platform/sellers/settings
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.sellersSettlements
+label_en: Settlements & payouts
+label_no: Oppgjør og utbetalinger
+label_key: platform.nav.sellersSettlements
+icon: nav.help
+canonical_destination: /platform/sellers/settlements
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.skillGovernancePipeline
+label_en: Skill Governance Pipeline
+label_no: Skill Governance Pipeline
+label_key: platform.nav.skillGovernancePipeline
+icon: nav.help
+canonical_destination: /platform/skills/governance
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.skills
+label_en: Skills Marketplace
+label_no: Skills Marketplace
+label_key: platform.nav.skillsMarketplace
+icon: nav.help
+canonical_destination: /platform/skills
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.subscriptionOperations
+label_en: Subscription Operations
+label_no: Abonnementsdrift
+label_key: platform.nav.subscriptionOperations
+icon: nav.settings
+canonical_destination: /platform/billing/subscription-operations
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.subscriptions
+label_en: Customer agreements
+label_no: Kundeavtaler
+label_key: platform.nav.subscriptions
+icon: nav.help
+canonical_destination: /platform/subscriptions
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.superRevision
+label_en: Revision log
+label_no: Revisjonslogg
+label_key: platform.nav.superRevision
+icon: nav.help
+canonical_destination: /platform/governance/super-revision
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.superRoleAccess
+label_en: Roles & access
+label_no: Roller og tilganger
+label_key: platform.nav.superRoleAccess
+icon: nav.team
+canonical_destination: /platform/governance/role-access
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.support
+label_en: Support
+label_no: Support
+label_key: platform.nav.support
+icon: nav.help
+canonical_destination: /platform/support
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.system
+label_en: System settings
+label_no: Systeminnstillinger
+label_key: platform.nav.system
+icon: nav.help
+canonical_destination: /platform/system
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.taxVerification
+label_en: Tax verification
+label_no: Tax Verification
+label_key: platform.nav.taxVerification
+icon: nav.settings
+canonical_destination: /platform/billing/tax-verification
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.trust
+label_en: Trust Center
+label_no: Trust Center
+label_key: platform.nav.trust
+icon: nav.help
+canonical_destination: /platform/trust
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.unonightPilot
+label_en: Pilot control
+label_no: Pilotkontroll
+label_key: platform.nav.unonightPilot
+icon: nav.help
+canonical_destination: /platform/unonight-pilot
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.updates
+label_en: Updates
+label_no: Oppdateringer
+label_key: platform.nav.updates
+icon: nav.help
+canonical_destination: /platform/updates
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.verifiedProviders
+label_en: Verified Provider Registry
+label_no: Verifisert leverandørregister
+label_key: platform.nav.verifiedProviders
+icon: nav.help
+canonical_destination: /platform/providers
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.websiteGovernance
+label_en: Website Governance
+label_no: Website Governance
+label_key: platform.nav.websiteGovernance
+icon: nav.help
+canonical_destination: /platform/website-governance
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.websiteIntelligence
+label_en: Website Intelligence
+label_no: Website Intelligence
+label_key: platform.nav.websiteIntelligence
+icon: nav.help
+canonical_destination: /platform/website-intelligence
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.websiteKompisPlans
+label_en: Buddy Web plans
+label_no: Kompis Web-planer
+label_key: platform.nav.websiteKompisPlans
+icon: nav.help
+canonical_destination: /platform/communications/website-kompis-plans
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: platform.websiteReleaseVerification
+label_en: Website verification
+label_no: Nettsideverifisering
+label_key: platform.nav.websiteReleaseVerification
+icon: nav.help
+canonical_destination: /platform/website-verification
+surfaces: platform|support
+audiences: platform_admin|platform_support
+required_role: platform_admin (platform_admins); platform_support (platform_admins)
+entitlement: none_declared_in_registry
+tenant_context: Platform operator context; no cross-tenant customer operational data. Company context via authorized Core lookups (customer_identity_profile_v1_20261205 when needed).
+classification: navigation (not protected_action_execution)
+
+---
+action_key: preferences
+label_en: Preferences
+label_no: Preferences
+label_key: customerApp.portalStructure.nav.preferences
+icon: nav.settings
+canonical_destination: /app/account/preferences
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: preferences | innstillinger
+
+---
+action_key: rolesPermissions
+label_en: Roles & Permissions
+label_no: Roles & Permissions
+label_key: customerApp.portalStructure.pages.rolesPermissions.title
+icon: nav.team
+canonical_destination: /app/organization/team
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: team roles | roller | role access
+
+---
+action_key: salesPartnerMarketing
+label_en: Sales Partner Marketing
+label_no: Sales Partner Marketing
+label_key: customerApp.portalStructure.nav.salesPartnerMarketing
+icon: nav.help
+canonical_destination: /app/sales-partner/marketing
+surfaces: merchant_sales_partner
+audiences: merchant_sales_partner
+required_role: Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: salesPartnerMessages
+label_en: Sales Partner Messages
+label_no: Sales Partner Messages
+label_key: customerApp.portalStructure.nav.salesPartnerMessages
+icon: nav.help
+canonical_destination: /app/sales-partner/messages
+surfaces: merchant_sales_partner
+audiences: merchant_sales_partner
+required_role: Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: salesPartnerOverview
+label_en: Sales Partner Overview
+label_no: Sales Partner Overview
+label_key: customerApp.portalStructure.nav.salesPartnerOverview
+icon: nav.help
+canonical_destination: /app/sales-partner
+surfaces: merchant_sales_partner
+audiences: merchant_sales_partner
+required_role: Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: salesPartnerSales
+label_en: Sales Partner Commissions
+label_no: Sales Partner Commissions
+label_key: customerApp.portalStructure.nav.salesPartnerCommissions
+icon: nav.help
+canonical_destination: /app/sales-partner/sales
+surfaces: merchant_sales_partner
+audiences: merchant_sales_partner
+required_role: Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: salesPartnerSellers
+label_en: Sales Partner Sellers
+label_no: Sales Partner Sellers
+label_key: customerApp.portalStructure.nav.salesPartnerSellers
+icon: nav.help
+canonical_destination: /app/sales-partner/sellers
+surfaces: merchant_sales_partner
+audiences: merchant_sales_partner
+required_role: Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: salesPartnerSettings
+label_en: Sales Partner Settings
+label_no: Sales Partner Settings
+label_key: customerApp.portalStructure.nav.salesPartnerSettings
+icon: nav.help
+canonical_destination: /app/sales-partner/settings
+surfaces: merchant_sales_partner
+audiences: merchant_sales_partner
+required_role: Merchant Sales Partner actor
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: softwareStore
+label_en: Software Store
+label_no: Software Store
+label_key: customerApp.portalStructure.nav.softwareStore
+icon: nav.help
+canonical_destination: /app/explore
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: subscription
+label_en: Account Subscription
+label_no: Account Subscription
+label_key: customerApp.portalStructure.nav.accountSubscription
+icon: nav.settings
+canonical_destination: /app/account/subscription
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: subscription | abonnement | license
+
+---
+action_key: supportTickets
+label_en: Support Tickets
+label_no: Support Tickets
+label_key: customerApp.portalStructure.nav.supportTickets
+icon: nav.help
+canonical_destination: /app/support/requests
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+---
+action_key: teamMembers
+label_en: Team Members
+label_no: Teammedlemmer
+label_key: customerApp.portalStructure.pages.teamMembers.title
+icon: nav.team
+canonical_destination: /app/team
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+aliases: invite a colleague | invite colleague | invite team | inviter kollega | colleague | team member
+
+---
+action_key: workspaceDashboard
+label_en: Workspace Dashboard
+label_no: Workspace Dashboard
+label_key: customerApp.portalStructure.nav.workspaceDashboard
+icon: nav.help
+canonical_destination: /app/dashboard
+surfaces: app
+audiences: app_customer
+required_role: customer users owner|admin|support|staff|read_only (tenant-scoped)
+entitlement: none_declared_in_registry
+tenant_context: APP tenant: server-resolved company_id/organization; reuse customer_identity_profile_v1_20261205; client must not supply tenant IDs for routing.
+classification: navigation (not protected_action_execution)
+
+END OF REGISTRY REFERENCE
+Global Analytics remains next in queue.
+STOP.
