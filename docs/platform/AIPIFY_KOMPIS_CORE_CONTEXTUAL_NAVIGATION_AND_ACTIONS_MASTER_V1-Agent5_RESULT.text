@@ -7,8 +7,10 @@ Baseline accepted: PR #874 / 537d1a05e (CSV capacity + Platform Kompis Premium)
 ========================================================================
 STATUS MATRIX
 ========================================================================
-CODE_LIVE: PENDING_MERGE (this RESULT sealed with PR evidence when green)
-OPERATIONAL: PARTIAL — navigation resolution + action cards ship in code;
+CODE_LIVE: YES — PR #878 merged 9495e878f; both aliases READY on descendant
+  Production SHA 0e2ee32be (includes this merge). Exact-SHA iz5z deploy of
+  9495e878f was superseded/canceled; later Production SHA covers both aliases.
+OPERATIONAL: PARTIAL — navigation resolution + action cards live in code;
   durable action_keys persistence awaits Staging SQL YES
 AUTHENTICATED_E2E: NOT_RUN (no owner session / no auth bypass)
 OWNER_QA: REQUIRED — prompts listed below
