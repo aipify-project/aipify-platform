@@ -2,45 +2,81 @@ AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT
 Date: 2026-12-05 | Agent 5 | Branch: agent/knowledge-faq-isolation-yes-pack
 
 COMPLETE=false
-STATUS: Staging V1.1 APPLIED + postflight + actor suite PASS (Staging only). Production YES PACK prepared — NOT applied. Bulk publication fail-closed.
+STATUS: Staging V1.1 PASS (accepted). Production internal identity V1 APPLIED + Core RO postflight PASS. Authenticated actor HTTP/UI E2E NOT RUN. Bulk publication remain FAIL-CLOSED.
 
 ========================================================================
 STAGING VERIFICATION STATUSES (auedugihkduoaikfusqe ONLY — not Production)
 ========================================================================
 INTERNAL_LICENSE_VERIFIED = true
-  - customer a0f1ce00-5a6e-4a11-9c01-1de071f1ca7e AIP-000005 slug=aipify-group environment=internal
-  - subscription a0f1ce00-5b65-… provider=aipify_internal_non_billable status=active price=0 max_users=1000
-
 INSTALLATION_ISOLATION_VERIFIED = true
-  - install a0f1ce00-1157-… on platform company 2d77cb52-… environment=internal status=active
-  - fixtures 11111111-… / 33333333-… preserved active (customer)
-  - UnoNight companies on Staging: 0
-  - Never used customer install as Aipify fallback
-
 KNOWLEDGE_DISTRIBUTION_VERIFIED = true
-  - Prior 24/24 contract tests ACCEPTED
-  - P1–P6 / N1–N7 PASS (Core + accepted contracts; HTTP UI sessions not provided → Core/contract evidence)
-  - tenant_public_companion_faq_items: 3 on fixture installs only; 0 on internal install; 0 for internal tenant
-  - published KE rows with website_kompis/kompis_bedrift product_refs: 0
-  - CSV/Web/Bedrift auto-distribution remain denied; bulk publish code still fail-closed for Production
+STAGING_REPLAY = NO (accepted; not re-executed)
 
 ========================================================================
-STAGING V1.1 EXECUTION
+PRODUCTION EXECUTION (qbcqoixhrvhnuwphefvw)
 ========================================================================
-Token: YES_STAGING_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_1_AUEDUGIH
-EXECUTE=1 · OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
-Approved commit: 61a30699391c2aa77f0dd42b035789a6791fa3da
-Apply SHA256: 2f1065e5e161a63d21c04b515f3178cdd9b29eb5d85763a6b3f8ee430abc7ccb
-V1 revoked / not replayed
-APPLY_HTTP_201 · POSTFLIGHT identity present · fixtures untouched
+Token: YES_PRODUCTION_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_QBCQOIX
+EXECUTE=1 · OBSERVED_PROJECT_REF=qbcqoixhrvhnuwphefvw
+Approved artifact commit: f28284be3d972c502e324b5bf928ceca0ec5d905
+Apply SHA256: 2ff73fbfdeb7cdb55dea3d5d25ec18fd515d8dfa55d3caa4c4f70b86b0a3a902
+Rollback SHA256: d642675aa523eee2f8c43825d585fe26a8141de367d917a532b32ac98f1aa2fa
+Verify SHA256: 524d3803a6c3f646274e31224478010c87708bb378e562e7b9fb98103d3f5742
+HASH_GATE=PASS (working tree + sealed commit f28284be3)
+APPLY=HTTP_201 · sealed candidate only · no Staging SQL replay
+Reuse exclusive: AIP-000002 97a4bbcd-a223-47bd-9a3e-eadab02aaf1c
+Never used: AIP-000003 · UnoNight / customer install fallback
+
+Sealed verify RO postflight:
+  platform company 2697c432-… slug=aipify is_platform=true
+  customer AIP-000002 slug=aipify-group on platform company
+  subscription b1f1ce00-5b65-… provider=aipify_internal_non_billable status=active
+    license_service_status=active price_amount=0 plan_key=enterprise max_users=1000
+  installation b1f1ce00-1157-… environment_type=internal status=active revoked_at=null
+    site_url=https://app.aipify.ai company=platform
+  separation: aip000003_not_used_as_internal=true · platform_internal_active_installs=1
+  unonight_installs remain 1 (untouched)
+  organization_app_license_state AIP-000002 app_license_status=active preserved
 
 ========================================================================
-PRODUCTION (SEPARATE — NOT VERIFIED BY STAGING)
+PRODUCTION VERIFICATION STATUSES (separate from Staging)
 ========================================================================
-PRODUCTION_SQL=NO · PRODUCTION_PROVISIONING=NO
+PRODUCTION_INTERNAL_LICENSE_VERIFIED = true
+PRODUCTION_INSTALLATION_ISOLATION_VERIFIED = true
+PRODUCTION_KNOWLEDGE_DISTRIBUTION_VERIFIED = true
+  - Core RO only (not authenticated HTTP/UI E2E)
+  - tenant_public_companion_faq_items: total=6451 · on_internal=0 · on_AIP-000002=0 · on_UnoNight=6451
+  - knowledge_evolution_articles: total=0 published=0 (no customer-product published leak)
+  - knowledge_embeddings / site_index_documents: tables absent
+  - customer_learning_memory: AIP-000002=0 · UnoNight tenant=3 (customer learning untouched)
+  - Code gates: INTERNAL_LICENSE=PASS · INSTALLATION=PASS · DIST=PASS · AUTHENTICATED_ACTOR_E2E=MISSING
+  - isBulkKnowledgePublicationEnabled()=false (requires AUTHENTICATED_ACTOR_E2E=PASS)
+
+AUTHENTICATED_ACTOR_E2E = false
+  - No AIPIFY_INTERNAL_IDENTITY_SESSION / Production actor sessions present
+  - Core/contract PASS ≠ authenticated HTTP/UI E2E PASS
+  - Required before bulk: authorized actor isolation across retrieval, FAQ, articles,
+    embeddings, indexes, caches, and learning data — against real Production env+install identity
+
+BULK_PUBLICATION_ENABLED = false
+COMPLETE = false
+
+STRIPE=NO
+EMAIL=NO
+UNONIGHT_MUTATION=NO
+STAGING_REPLAY=NO
+GLOBAL_ANALYTICS=NOT_STARTED
+
+========================================================================
+REMAINING ACTIVATION REQUIREMENTS (before COMPLETE / bulk)
+========================================================================
+1) Provide Production authorized actor sessions for P1–P6 / N1–N7 (or equivalent)
+   against AIP-000002 internal install b1f1ce00-1157-… only — never UnoNight / AIP-000003.
+2) Prove authenticated HTTP/UI isolation for retrieval, FAQ, articles, embeddings,
+   indexes, caches, and learning surfaces.
+3) Flip INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E to PASS only after that evidence
+   (never by hardcoded global flags alone).
+4) Then enable bulk publication under a separate explicit owner YES if still required.
+5) Global Analytics remains NOT_STARTED (out of scope).
+
 YES PACK: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_PRODUCTION_YES_PACK_V1.text
-Token (awaiting): YES_PRODUCTION_AIPIFY_GROUP_INTERNAL_IDENTITY_V1_QBCQOIX
-Code INTERNAL_IDENTITY_GATES for bulk: INTERNAL_LICENSE=PARTIAL · INSTALLATION=MISSING · DIST=PASS
-STAGING_INTERNAL_IDENTITY_GATES recorded PASS without enabling Production bulk
-
-CSV draft import LIVE (PR #831). Global Analytics NOT_STARTED. UNONIGHT_MUTATION=NO. STRIPE=NO. EMAIL=NO.
+CSV draft import remains LIVE (PR #831) with bulk fail-closed.

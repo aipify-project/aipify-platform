@@ -1,7 +1,7 @@
 AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_PRODUCTION_YES_PACK_V1
 Date: 2026-12-05
 Agent: 5
-Status: AWAITING EXACT OWNER YES — DO NOT APPLY WITHOUT TOKEN BELOW
+Status: APPLIED 2026-12-05 — Production identity + Core RO postflight PASS; AUTHENTICATED_ACTOR_E2E pending; bulk fail-closed
 Environment: Production Core ONLY — qbcqoixhrvhnuwphefvw
 Staging prerequisite: V1.1 PASS on auedugih (completed 2026-12-05)
 
@@ -30,9 +30,9 @@ PRODUCTION READ-ONLY PREFLIGHT (prior probes)
 - Platform company: 2697c432-d03d-44f6-839c-66200fd20b55 slug=aipify is_platform=true
 - Reuse customer/org: 97a4bbcd-a223-47bd-9a3e-eadab02aaf1c AIP-000002 (do not recreate)
 - organization_app_license_state: active (keep)
-- Dedicated non-billable subscriptions provider=aipify_internal_non_billable: MISSING
-- Platform internal install: MISSING
-- Forbidden: AIP-000003 cad9c228-… · Unonight 7126b75f-… / 32d748eb-…
+- Dedicated non-billable subscription provider=aipify_internal_non_billable: PRESENT (b1f1ce00-5b65-…)
+- Platform internal install: PRESENT (b1f1ce00-1157-… environment_type=internal)
+- Forbidden: AIP-000003 cad9c228-… · Unonight 7126b75f-… / 32d748eb-… (untouched; not used as fallback)
 
 Deterministic new IDs:
   install b1f1ce00-1157-4b11-9011-1de071f10001

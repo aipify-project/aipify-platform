@@ -27,16 +27,20 @@ export const STAGING_INTERNAL_IDENTITY_GATES = {
 
 /**
  * Authoritative gates for bulk publication enablement.
- * Requires Production identity + isolation independently verified.
- * Staging PASS must not flip these to PASS.
+ * Production Core identity (AIP-000002 / internal install) verified 2026-12-05.
+ * Staging PASS must never alone enable Production bulk.
+ * AUTHENTICATED_ACTOR_E2E remains MISSING until live authorized sessions prove
+ * isolation across retrieval, FAQ, articles, embeddings, indexes, caches, learning.
  */
 export const INTERNAL_IDENTITY_GATES = {
-  /** Production dedicated non-billable internal license row still MISSING. */
-  INTERNAL_LICENSE_VERIFIED: "PARTIAL" as IsolationGateStatus,
-  /** Production platform-company internal install still MISSING. */
-  INSTALLATION_ISOLATION_VERIFIED: "MISSING" as IsolationGateStatus,
-  /** Contract + Staging actors PASS; Production live actors still required for bulk. */
+  /** Production non-billable internal license on AIP-000002 (qbcqoix). */
+  INTERNAL_LICENSE_VERIFIED: "PASS" as IsolationGateStatus,
+  /** Production platform-company internal install (environment_type=internal). */
+  INSTALLATION_ISOLATION_VERIFIED: "PASS" as IsolationGateStatus,
+  /** Core RO + contract: no internal FAQ bind; no published KE customer-product leak. */
   KNOWLEDGE_DISTRIBUTION_VERIFIED: "PASS" as IsolationGateStatus,
+  /** Live authenticated HTTP/UI actor suite — not substitutable by hardcoded Core flags. */
+  AUTHENTICATED_ACTOR_E2E: "MISSING" as IsolationGateStatus,
 } as const;
 
 export const PLATFORM_KNOWLEDGE_OWNERSHIP_SCOPE = "aipify_internal" as const;
@@ -66,7 +70,8 @@ export function isBulkKnowledgePublicationEnabled(): boolean {
   return (
     INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED === "PASS" &&
     INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED === "PASS" &&
-    INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED === "PASS"
+    INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED === "PASS" &&
+    INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E === "PASS"
   );
 }
 

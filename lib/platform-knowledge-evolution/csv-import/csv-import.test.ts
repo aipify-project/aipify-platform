@@ -136,6 +136,7 @@ test("client tenant/install overrides are rejected", () => {
 
 test("KNOWLEDGE_DISTRIBUTION_VERIFIED: drafts never enter customer retrieval", () => {
   assert.equal(INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED, "PASS");
+  assert.notEqual(INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E, "PASS");
   assert.equal(isBulkKnowledgePublicationEnabled(), false);
   assert.equal(assertBulkPublicationAllowed().ok, false);
 

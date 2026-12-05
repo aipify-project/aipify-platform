@@ -16,12 +16,14 @@ import { PLATFORM_KOMPIS_AUDIENCES } from "@/lib/platform-kompis/audiences";
 
 const encoder = (value: string) => new TextEncoder().encode(value);
 
-test("bulk publication remains fail-closed until Production license+install PASS", () => {
-  // Staging may be PASS; Production bulk authority stays fail-closed.
+test("bulk publication remains fail-closed until authenticated Production actor E2E PASS", () => {
+  // Staging may be PASS; Production Core identity may be PASS; bulk still needs live actors.
   assert.equal(STAGING_INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
   assert.equal(STAGING_INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
-  assert.notEqual(INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
-  assert.notEqual(INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
+  assert.equal(INTERNAL_IDENTITY_GATES.INTERNAL_LICENSE_VERIFIED, "PASS");
+  assert.equal(INTERNAL_IDENTITY_GATES.INSTALLATION_ISOLATION_VERIFIED, "PASS");
+  assert.equal(INTERNAL_IDENTITY_GATES.KNOWLEDGE_DISTRIBUTION_VERIFIED, "PASS");
+  assert.notEqual(INTERNAL_IDENTITY_GATES.AUTHENTICATED_ACTOR_E2E, "PASS");
   assert.equal(isBulkKnowledgePublicationEnabled(), false);
   assert.equal(assertBulkPublicationAllowed().ok, false);
 });
