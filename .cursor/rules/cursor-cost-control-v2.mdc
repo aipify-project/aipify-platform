@@ -30,5 +30,7 @@ Ultra quota is exhausted. On-Demand is approved for ordinary development only.
 9. Limit unnecessary Vercel builds and redeploys.
 10. Do not re-check deployments already verified success in this task.
 11. Keep all mandatory security and quality controls.
+12. Keep production bundler **`AIPIFY_USE_TURBOPACK=1` / TURBOPACK=1** — do not switch to webpack to “fix” compile failures (webpack OOM risk). Fix server/client import boundaries instead.
+13. Reuse sealed shared build-health RESULT (`docs/platform/AIPIFY_SHARED_BUILD_HEALTH_ROOT_CAUSE_RESULT.text`, Production LIVE `3208d1d19`). Do **not** start a new shared build investigation or extra verification-only builds when that evidence already covers the failure class.
 
 Goal: maximum development progress at the lowest possible cost.

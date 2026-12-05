@@ -1,0 +1,25 @@
+AIPIFY TURBOPACK IMPORT BOUNDARY RULES — RESULT
+Date: 2026-12-05
+Agent: 2
+
+ACCEPTED
+- Shared build-health RESULT sealed (#856 → main 75cb73d70)
+- Production LIVE both aliases at 3208d1d19 accepted
+- Keep AIPIFY_USE_TURBOPACK=1 / TURBOPACK=1
+
+DONE
+- Merged PR #856 (docs seal) when Vercel Preview both projects green
+- Extended existing permanent rules only (no competing rule system):
+  - .cursor/rules/cursor-cost-control-v2.mdc — TURBOPACK=1; reuse sealed RESULT; no new shared build investigation / verification-only builds
+  - .cursor/rules/architecture-review.mdc — server/client import boundary lessons (leaf imports; no fs via barrels; server-only / runtime require; do not disable Turbopack)
+  - AGENTS.md — permanent pointer to the above
+
+HANDOFFS (unchanged ownership)
+- Agent 1 owns #851 rebase
+- Agent 4 owns separate Preview configuration cleanup YES
+- No environment changes in this task
+- No additional builds solely for verification
+- No repeated passed tests
+- No new shared build investigation
+
+STOP.

@@ -20,6 +20,8 @@ Ultra quota is exhausted. On-Demand is approved for ordinary development. Prefer
 
 Cursor rule: [.cursor/rules/cursor-cost-control-v2.mdc](./.cursor/rules/cursor-cost-control-v2.mdc)
 
+Keep **`AIPIFY_USE_TURBOPACK=1` / TURBOPACK=1**. Do not flip to webpack to clear compile failures — isolate server/client import graphs instead. Reuse sealed shared build-health RESULT (`docs/platform/AIPIFY_SHARED_BUILD_HEALTH_ROOT_CAUSE_RESULT.text`); do not reopen a parallel shared build investigation when that evidence already applies. Server/client boundary detail: [.cursor/rules/architecture-review.mdc](./.cursor/rules/architecture-review.mdc).
+
 ---
 
 ## Permanent Aipify Global Design Standard (mandatory)
