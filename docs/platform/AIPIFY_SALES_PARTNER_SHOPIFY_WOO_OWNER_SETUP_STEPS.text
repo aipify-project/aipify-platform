@@ -1,6 +1,6 @@
 AIPIFY — Shopify / WooCommerce owner setup steps (Sales Partner)
 Date: 2026-12-05 | Agent 4
-LIVE_OAUTH=NO · credentials never requested in chat · Core vault only
+LIVE_OAUTH=YES (authorized) · credentials never requested in chat · Core vault only
 
 ======================================================================
 DISTINCTION (mandatory)
@@ -9,6 +9,11 @@ DISTINCTION (mandatory)
    - Shopify Partner / custom app: client id + secret, redirect allowlist, scopes
    - WooCommerce: partner/app registration if used; otherwise merchant REST keys only
    - Stored in platform secret stores / env — never in Customer App UI, chat, RESULT, or YES packs
+   - Required Production env (both aliases):
+     AIPIFY_SHOPIFY_APP_CLIENT_ID
+     AIPIFY_SHOPIFY_APP_CLIENT_SECRET
+     optional AIPIFY_SHOPIFY_APP_REDIRECT_URI
+     CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true
 
 2) Merchant store authorization (each customer company)
    - Shopify: merchant installs/approves the Aipify app for their shop (OAuth)
@@ -16,33 +21,44 @@ DISTINCTION (mandatory)
    - After save: Core returns stored/fingerprint/version/status only — no plaintext
 
 ======================================================================
-SHOPIFY — owner steps (sandbox first)
+SHOPIFY — owner steps (Production, after live YES)
 ======================================================================
 A. Platform
    1. Create/configure merchant app in Shopify Partners with scopes matching
       lib/commerce-integration-center/adapters/shopify.ts SHOPIFY_REQUESTED_SCOPES
    2. Set callback to APP path:
       /api/app/sales-partner/commerce-integrations/oauth/shopify/callback
-   3. Store client id/secret in approved platform secret channel (not chat)
-B. Merchant (after Staging YES for live OAuth lane)
-   1. Open Sales Partner → Settings → Tracking → Shopify → Connect wizard
-   2. Review scopes → Authorize (liveOAuth remains false until YES)
-   3. Test connection → import products as drafts only
-C. Evidence required before claiming sandbox PASS
+   3. Store client id/secret in Production env on aipify-platform + aipify-platform-iz5z
+      (never paste into chat)
+B. Merchant (UnoNight pilot — first authorized merchant, not a Core hardcode)
+   1. Log in as company owner on Production APP
+   2. Open Sales Partner → Settings → Tracking → Shopify → Connect wizard
+   3. Review scopes → confirm merchant consent → enter shop domain → Authorize
+   4. Approve install in Shopify → return to APP → Test connection → import drafts only
+C. Evidence required before claiming LIVE connection PASS
    - Signed OAuth state validation
-   - Webhook signature verification
-   - Order line mapping to merchant_verified_payment_handoff_v1 (no parallel ledger)
+   - Vault row stored (fingerprint only in UI)
+   - Server health PASS via /api/app-portal/integrations/test
+   - No plaintext secrets in responses or logs
 
 ======================================================================
 WOOCOMMERCE — owner steps
 ======================================================================
 A. Platform
-   1. Confirm Core vault stream routes live (Platform → Core → APP save/test/activate)
-B. Merchant (after Staging YES for vault credentials)
+   1. Confirm CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED=true on both Production aliases
+   2. Confirm Core vault stream RPCs live (save/test/activate)
+B. Merchant
    1. In WooCommerce: create REST API key with read permissions needed for catalog/orders
-   2. In Aipify APP Integrations / Commerce wizard: enter store URL + keys once
-   3. Save → Test (server decrypts vault; client must not resend key) → Activate
+   2. In Aipify APP Settings → Tracking → WooCommerce wizard: enter store URL + keys once
+   3. Confirm merchant consent → Save to vault → Test (server decrypts; client must not resend) → Activate
    4. Import drafts only; commission + publish gate before seller visibility
+
+======================================================================
+RECOVERY
+======================================================================
+- Mark rotation_required / disconnect via authorized APP flows
+- Deactivate connection and revoke grant only through authorized recovery
+- No automatic rollback SQL
 
 ======================================================================
 FORBIDDEN
@@ -50,6 +66,6 @@ FORBIDDEN
 - Asking for secrets in Cursor chat
 - Marking mock catalogs as connected/operational
 - Auto-publishing imported products
-- Stripe / payouts / refunds / email send as part of this setup
+- Stripe / payouts / refunds / email send / economic activation as part of this setup
 
 END.

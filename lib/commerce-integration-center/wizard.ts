@@ -4,6 +4,7 @@
  */
 
 import type { CicProviderId } from "./types";
+import { CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED } from "./live-oauth-vault-gate";
 
 export const CIC_WIZARD_STEPS = [
   "select_system",
@@ -54,6 +55,8 @@ export type CicWizardSession = {
   environment: "test" | "live";
   externalAccountLabel: string | null;
   scopesReviewed: boolean;
+  /** Merchant explicitly consents before live authorize/vault write. */
+  merchantConsentAck: boolean;
   /** True only after server-verified authorize — never set from client alone. */
   authorizedVerified: boolean;
   /** True only after server health PASS. */
@@ -63,6 +66,8 @@ export type CicWizardSession = {
     | "cicWizardBlockedNoProvider"
     | "cicWizardBlockedNeedsScopes"
     | "cicWizardBlockedAwaitingAuthYes"
+    | "cicWizardBlockedNeedsMerchantConsent"
+    | "cicWizardBlockedNeedsServerAuth"
     | "cicWizardBlockedNeedsHealth"
     | "cicWizardBlockedNoLicense"
     | null;
@@ -74,9 +79,10 @@ export function createCicWizardSession(
   return refreshWizardDisabledReason({
     providerId,
     step: providerId ? "select_account" : "select_system",
-    environment: "test",
+    environment: CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED ? "live" : "test",
     externalAccountLabel: null,
     scopesReviewed: false,
+    merchantConsentAck: false,
     authorizedVerified: false,
     healthPassed: false,
     disabledReasonKey: null,
@@ -104,6 +110,7 @@ export function retreatCicWizardStep(
 export function refreshWizardDisabledReason(
   session: CicWizardSession,
 ): CicWizardSession {
+  const live = CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED;
   let disabledReasonKey: CicWizardSession["disabledReasonKey"] = null;
   if (!session.providerId) {
     disabledReasonKey = "cicWizardBlockedNoProvider";
@@ -113,9 +120,19 @@ export function refreshWizardDisabledReason(
   ) {
     disabledReasonKey = "cicWizardBlockedNeedsScopes";
   } else if (session.step === "authorize") {
-    disabledReasonKey = "cicWizardBlockedAwaitingAuthYes";
+    if (!live) {
+      disabledReasonKey = "cicWizardBlockedAwaitingAuthYes";
+    } else if (!session.merchantConsentAck) {
+      disabledReasonKey = "cicWizardBlockedNeedsMerchantConsent";
+    } else if (!session.authorizedVerified) {
+      disabledReasonKey = "cicWizardBlockedNeedsServerAuth";
+    }
   } else if (session.step === "test" && !session.authorizedVerified) {
-    disabledReasonKey = "cicWizardBlockedAwaitingAuthYes";
+    disabledReasonKey = live
+      ? "cicWizardBlockedNeedsServerAuth"
+      : "cicWizardBlockedAwaitingAuthYes";
+  } else if (session.step === "test" && !session.healthPassed) {
+    disabledReasonKey = "cicWizardBlockedNeedsHealth";
   } else if (session.step === "import_activate" && !session.healthPassed) {
     disabledReasonKey = "cicWizardBlockedNeedsHealth";
   }

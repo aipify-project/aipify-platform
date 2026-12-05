@@ -129,6 +129,14 @@ export {
 } from "./authorize-prep";
 
 export {
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ACTIVATED,
+  CIC_SHOPIFY_WOO_LIVE_OAUTH_VAULT_ENV,
+  CIC_VAULT_PROVIDER_KEYS,
+  getShopifyPlatformAppEnv,
+  resolveCicLiveOAuthVaultActivated,
+} from "./live-oauth-vault-gate";
+
+export {
   OPERATIONAL_REGISTER_PERSISTENCE,
   archiveOperationalProduct,
   clearOperationalRegisterForTests,
