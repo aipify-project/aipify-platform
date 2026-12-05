@@ -7,10 +7,13 @@ Worktree: /Users/veltrix/Development/aipify-language-center-v1-agent3
 ======================================================================
 STATUS SUMMARY
 ======================================================================
-CODE_LIVE: PENDING_PR (ordinary code; no protected SQL / secrets / paid calls)
+CODE_LIVE: PENDING_MERGE — PR #845 · commit d8e372824 (ordinary code; no protected SQL / secrets / paid calls)
 OPERATIONAL: PARTIAL — Core locale/market/translation contracts + mock adapter shipped
 OWNER_QA: NOT_RUN (Platform Language Center UI owned by Agent 2; no authenticated visual QA claimed)
 OVERALL_COMPLETE: false
+
+PR: https://github.com/aipify-project/aipify-platform/pull/845
+Commit: d8e37282401f40610fc0cf0bb23b55984186a648
 
 Email Studio prior job: ACCEPTED LIVE — no replay in this mandate.
 
