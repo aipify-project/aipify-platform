@@ -155,6 +155,15 @@ export {
 } from "./shopify-compliance-durable";
 
 export {
+  assertCapacityMatchesCoreRequirements,
+  listShopifySalesPartnerCapacityPackages,
+  mayUseShopifyBillingApi,
+  SHOPIFY_APP_STORE_BILLING_STRATEGY,
+  SHOPIFY_SALES_PARTNER_CAPACITY_PACKAGES,
+  shopifyInstallEntitlementAuthority,
+} from "./shopify-billing-core-contract";
+
+export {
   OPERATIONAL_REGISTER_PERSISTENCE,
   archiveOperationalProduct,
   clearOperationalRegisterForTests,

@@ -1,64 +1,61 @@
-AIPIFY SALES PARTNER × SHOPIFY BILLING — AGENT 1 INTEGRATION CONTRACT
-Agent 4 (Shopify App Store compliance) ↔ Agent 1 (Commercial / Finance / Licensing)
+AIPIFY SALES PARTNER × SHOPIFY BILLING — AGENT 1 INTEGRATION CONTRACT (V2)
+Agent 4 (Shopify-specific) ↔ Agent 1 (Commercial pricing + central billing)
 Date: 2026-12-05 | Status: PROPOSAL · NOT ACTIVATED · ECONOMIC_ACTIVATION=LOCKED
 
-Purpose: Prevent duplicate billing when the public Shopify app is listed, while reusing
-existing Aipify Core licensing and entitlement architecture.
+Code mirror:
+  lib/commerce-integration-center/shopify-billing-core-contract.ts
 
 ────────────────────────────────────────
-1) AUTHORITATIVE BILLING MODEL (DEFAULT)
+1) SAME PRODUCT · SAME CAPACITY · SAME AUTHORITY
 ────────────────────────────────────────
-Merchants pay Aipify via existing Aipify subscription / License Center / commercial packages:
-- Core tables: plans, subscriptions, tenant modules / entitlements
-- Customer surface: /app/settings/billing (and License Center)
-- Processor for Aipify fees: Stripe (existing) — NOT Shopify Billing API by default
-
-Shopify App Store listing may be Free / “subscription managed in Aipify” unless owner
-explicitly chooses Shopify Billing later.
-
-────────────────────────────────────────
-2) SHOPIFY BILLING API — REQUIREMENTS IF EVER ENABLED
-────────────────────────────────────────
-Only after separate owner YES (not this pack):
-- Decide charge model: appSubscriptionCreate vs one-time vs usage
-- Map Shopify charge → Core entitlement (single source of truth)
-- Idempotent webhook handling for APP_SUBSCRIPTIONS_UPDATE / PURCHASES_UPDATE
-- Never create a second parallel entitlement store
-- Never bill the same seat/capability twice (Shopify + Stripe)
-
-Until that YES: do NOT call Shopify Billing GraphQL; do NOT request billing scopes;
-do NOT show Shopify-managed pricing as the collection method.
+Product: Aipify Sales Partner (identical commercial product — not a Shopify-only SKU).
+Capacity packages (active seller seats — Agent 1 catalog binds prices):
+  starter → 10 sellers
+  business → 50 sellers
+  professional → 100 sellers
+  enterprise → 250 sellers
+Entitlement SoR (Core only):
+  tables: sales_partner_program_licenses + sales_partner_programs (tenant_commercial)
+  snapshot: get_sales_partner_program_license_snapshot
+  activation: activate_sales_partner_commercial_license_from_payment (Agent 1 / Stripe)
+Forbidden:
+  - Duplicate Stripe + Shopify subscriptions for the same entitlement period
+  - Additional customer database for Shopify billing
+  - Hardcoded live prices in Shopify integration code
+  - Shopify Billing API / billing scopes until separate owner YES
 
 ────────────────────────────────────────
-3) INTEGRATION CONTRACT WITH AGENT 1
+2) AUTHORITATIVE BILLING MODEL (DEFAULT)
+────────────────────────────────────────
+Merchants pay Aipify via existing subscription / License Center / commercial packages.
+Processor: Stripe (Agent 1) — NOT Shopify Billing API by default.
+App Store listing: Free / “subscription managed in Aipify” unless owner chooses Shopify Billing later.
+Shopify install never creates a second license store.
+
+────────────────────────────────────────
+3) OWNERSHIP SPLIT
 ────────────────────────────────────────
 Agent 1 owns:
-- Commercial package definitions, invoice/MRR surfaces, Stripe collection
-- Entitlement truth in Core (license service status, plan_key, modules)
-- Any future mapping table from Shopify charge id → subscription/entitlement
+  - Commercial package definitions and published prices
+  - Stripe collection, invoices, Finance Center MRR
+  - Entitlement truth and payment → license activation
+  - Any future Shopify charge id → Core entitlement mapping table
 
 Agent 4 owns:
-- Shopify app OAuth, compliance webhooks, App Store privacy readiness
-- Explicit prohibition of Shopify Billing in Sales Partner app config unless YES
-
-Shared rules:
-1. Entitlement checks for Sales Partner features MUST use Core license helpers
-   (assert_license_capacity / get_customer_license_center / tenant modules) —
-   never a Shopify-only paid flag.
-2. If Shopify Billing is later enabled, Agent 1 designs the bridge; Agent 4 wires
-   Shopify webhooks only to Agent 1’s approved Core RPCs.
-3. Economic activation (payouts, commissions settlement, Stripe payouts) remains LOCKED
-   and out of scope for App Store privacy compliance.
-4. Unonight Shopify app / PlatformV3 billing remains untouched and separate.
+  - Shopify OAuth, compliance webhooks, App Store privacy/readiness
+  - Safe integration contract module (shopify-billing-core-contract.ts)
+  - Explicit prohibition of Shopify Billing in Sales Partner app config unless YES
+  - Wiring Shopify webhooks ONLY to Agent 1 approved Core RPCs if Billing bridge YES later
 
 ────────────────────────────────────────
-4) DUPLICATE BILLING PREVENTION CHECKLIST
+4) DUPLICATE BILLING PREVENTION
 ────────────────────────────────────────
 [ ] Listing price text points to Aipify subscription (or Free + in-app upgrade)
 [ ] No Shopify Billing scopes on Aipify Sales Partner app
 [ ] No dual active Stripe + Shopify charges for same entitlement period
 [ ] Uninstall / shop/redact does not leave orphan Shopify charges (N/A until Billing YES)
 [ ] Finance Center MRR does not double-count Shopify-originated fees
+[ ] Capacity matrix matches Core requirements 10/50/100/250 (unit-tested)
 
 ────────────────────────────────────────
 5) OWNER DECISION TOKENS (EXACT)
@@ -67,8 +64,10 @@ Default (recommended now):
   YES shopify_app_store_billing_strategy_aipify_core_only
     shopify_billing_api=NO
     stripe_aipify_subscriptions=EXISTING
+    capacity_packages=10/50/100/250
     duplicate_billing_guard=YES
     economic_activation=NO
+    agent1_confirm=YES
 
 Alternative (future, Agent 1 lead):
   YES shopify_billing_api_bridge_v1
@@ -82,5 +81,6 @@ Alternative (future, Agent 1 lead):
 6) OUT OF SCOPE
 ────────────────────────────────────────
 SQL apply · merchant install · App Store submit · legal publication · Unonight changes
+Actual Stripe charges · Shopify Billing GraphQL · economic activation / payouts
 
-END OF CONTRACT DRAFT.
+END OF CONTRACT V2.

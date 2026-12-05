@@ -1,0 +1,72 @@
+AIPIFY MARKETPLACE INTEGRATION BOUNDARIES — ARCHITECTURE ONLY
+Agent 4 | 2026-12-05
+Status: ARCHITECTURE · NO WordPress/WooCommerce/TikTok implementation in this task
+
+────────────────────────────────────────
+PURPOSE
+────────────────────────────────────────
+Reuse the Shopify Sales Partner integration shape for future marketplaces without
+duplicating billing, entitlement, or compliance ownership.
+
+────────────────────────────────────────
+SHARED CORE BOUNDARIES (ALL MARKETPLACES)
+────────────────────────────────────────
+Layer: APP (customer) + Install/OAuth adapters + Core RPCs
+Feature owner split:
+  - Agent 1: commercial pricing, Stripe, license activation, Finance Center
+  - Agent 4 (channel): OAuth, webhooks, privacy minimize, App Store/channel listing readiness
+  - Core: entitlement SoR (sales_partner_program_licenses), vault, audit
+
+Rules:
+1) One Sales Partner product — channel adapters do not invent parallel SKUs
+2) Capacity packages remain 10 / 50 / 100 / 250 active sellers (Core license)
+3) No duplicate subscriptions (channel bill + Stripe) for the same entitlement
+4) No additional customer databases per channel
+5) No hardcoded live prices in channel adapters
+6) Secrets: Platform → Core → APP vault stream only
+7) Privacy: store IDs / metadata; avoid contact PII unless separately approved
+8) Compliance webhooks / deletion: channel-specific topics, shared durable pattern
+9) Economic activation / payouts remain separately gated
+10) Customer names never hardcoded in Core
+
+────────────────────────────────────────
+CHANNEL ADAPTER INTERFACE (CONCEPTUAL)
+────────────────────────────────────────
+Each marketplace adapter provides:
+  - install / OAuth start + callback
+  - scope / permission declaration
+  - webhook HMAC verify + topic allowlist
+  - privacy minimize for inbound payloads
+  - connection health projection into CIC / app portal
+  - optional catalog draft import (read-first)
+
+Each adapter MUST NOT provide:
+  - independent entitlement store
+  - independent Stripe customer table
+  - silent Production vault deletes
+  - channel-specific pricing constants as live charges
+
+────────────────────────────────────────
+FUTURE CHANNEL NOTES (DO NOT BUILD NOW)
+────────────────────────────────────────
+WordPress / WooCommerce:
+  - Install Engine / embedded plugin path; map native WP roles
+  - Reuse CIC vault patterns; compliance via store/customer delete hooks as applicable
+
+TikTok Shop:
+  - Separate OAuth + webhook contract; same Core license SoR
+  - Attribution IDs only until PCD review completed for that channel
+
+Other marketplaces:
+  - Same boundaries; new adapter folder under commerce-integration-center / install
+  - New App Store / partner listing pack per channel — never clone Unonight apps
+
+────────────────────────────────────────
+SHOPIFY REFERENCE IMPLEMENTATION
+────────────────────────────────────────
+OAuth: app/api/app/sales-partner/commerce-integrations/oauth/shopify/*
+Compliance: app/api/webhooks/shopify/compliance + shopify-compliance-durable.ts
+Billing contract: shopify-billing-core-contract.ts (Core-only default)
+Unonight PlatformV3: out of scope — never modify as the reusable template
+
+END OF ARCHITECTURE NOTE.

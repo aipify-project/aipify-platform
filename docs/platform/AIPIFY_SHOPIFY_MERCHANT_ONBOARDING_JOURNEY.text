@@ -1,0 +1,59 @@
+AIPIFY SALES PARTNER — MERCHANT INSTALLATION / ONBOARDING JOURNEY
+Agent 4 | 2026-12-05
+Status: DOCUMENTED · E2E EXECUTED=NO · Unonight=NO · Economic activation=LOCKED
+
+────────────────────────────────────────
+END-TO-END PATH (IMPLEMENTED SURFACES)
+────────────────────────────────────────
+1) Shopify installation (Shopify-initiated)
+   GET /api/app/sales-partner/commerce-integrations/oauth/shopify/install?shop=…
+   - Shop from Shopify query (App Store 2.3.1 — no manual myshopify typing)
+   - HMAC verified when Shopify signs the request
+   - Cookie stores OAuth state; organization_id null until Aipify session bind
+
+2) Authorization
+   Shopify authorize URL → scopes read_products, read_orders, read_inventory
+   Callback:
+   /api/app/sales-partner/commerce-integrations/oauth/shopify/callback
+   - State + shop match; token exchange; vault encrypt; fingerprint in access_summary
+   - Redirect to /app/sales-partner/settings?tab=tracking&cic=shopify
+
+3) Secure Aipify account association
+   - Merchant signs into existing Aipify APP session (reuse company / registration)
+   - No duplicate company identity when organization already exists
+   - Connection rows scoped to resolved organization (CIC / app portal vault)
+
+4) Subscription selection
+   - Capacity packages 10 / 50 / 100 / 250 via Aipify Core Sales Partner commercial levels
+   - Prices from Agent 1 published catalog — never hardcoded in Shopify routes
+   - Shopify Billing API = OFF under Core-only strategy
+
+5) Verified entitlement
+   - get_sales_partner_program_license_snapshot / license SoR
+   - Module projection alone insufficient (entitlement-contract.ts)
+
+6) Sales Partner dashboard
+   - /app/sales-partner/* operational surfaces (existing APP)
+
+7) Store connection health
+   - Tracking tab + CIC status after OAuth (fingerprint present; secret absent)
+
+8) Draft product import
+   - Read-only product fetch → Sales Partner draft catalog (no commission settlement)
+
+────────────────────────────────────────
+REUSE RULES
+────────────────────────────────────────
+- Reuse existing Aipify registration and company identity
+- Do not re-collect legal entity fields already verified in Core
+- Do not create a parallel Shopify customer CRM
+- Do not touch Unonight PlatformV3 Shopify application
+
+────────────────────────────────────────
+E2E EXECUTION GATE
+────────────────────────────────────────
+Plan: docs/platform/AIPIFY_SHOPIFY_DEV_STORE_E2E_VERIFICATION_PLAN.text
+Token: YES shopify_sales_partner_dev_store_e2e
+Until YES: plan only — no merchant / development-store install by Agent 4
+
+END.

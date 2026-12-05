@@ -1,0 +1,125 @@
+AIPIFY_SHOPIFY_APP_STORE_COMPLETE_READINESS_MASTER_V2 — RESULT
+Agent 4 | 2026-12-05
+OVERALL_COMPLETE=false
+SQL_APPLY=NO · MERCHANT_INSTALL=NO · LEGAL_PUBLISH=NO · APP_STORE_SUBMIT=NO
+ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched · APP_CONFIG=preserved
+Branch synced with origin/main (durable path retained on conflicts)
+
+══════════════════════════════════════════════════════════════════════
+COMPLETED FUNCTIONALITY
+══════════════════════════════════════════════════════════════════════
+Compliance intake (HMAC) + privacy minimize + three-topic ACK route
+Durable enqueue/process code path (fail-soft until SQL):
+  lib/commerce-integration-center/shopify-compliance-durable.ts
+  app/api/webhooks/shopify/compliance/route.ts
+Shopify-initiated OAuth install + callback + vault fingerprint
+Core billing contract module (no charge):
+  lib/commerce-integration-center/shopify-billing-core-contract.ts
+  capacity 10/50/100/250 · Shopify Billing API=false · Core SoR only
+CLI compliance webhook registration for Aipify Sales Partner (prior RESULT)
+Documentation packs: Privacy/DPA EN drafts · nine PCD answers · listing EN ·
+  retention/deletion · reviewer access · onboarding journey · E2E plan ·
+  marketplace architecture boundaries · Agent 1 billing contract V2 ·
+  Staging durable YES pack (hashes + rollback + verification controls)
+
+══════════════════════════════════════════════════════════════════════
+BOTH PRODUCTION DEPLOYMENT STATUSES
+══════════════════════════════════════════════════════════════════════
+A) Shopify Partners / CLI app release
+   Status: DONE (prior owner YES shopify_cli_compliance_webhooks_deploy)
+   App: Aipify Sales Partner · org Aipify Group AS (252493913)
+   Released config: aipify-sales-partner-3 (+ compliance topics →
+     https://app.aipify.ai/api/webhooks/shopify/compliance · api 2026-10)
+   Evidence: docs/platform/AIPIFY_SHOPIFY_CLI_COMPLIANCE_WEBHOOKS_DEPLOY_RESULT.text
+   Unonight org 221504984: not used
+
+B) Aipify Production application (app.aipify.ai / Vercel)
+   Status: PARTIAL
+   LIVE from main merges: HMAC compliance ACK route + privacy minimize (#885 lineage)
+   NOT yet Production LIVE from this branch tip: durable enqueue/process module,
+     shopify-billing-core-contract, MASTER V2 docs (pending PR merge + green deploy)
+   Durable SQL: NOT applied (Staging or Production)
+
+══════════════════════════════════════════════════════════════════════
+COMPLIANCE READINESS
+══════════════════════════════════════════════════════════════════════
+Registration + HTTP ACK: READY / deployed (Shopify side)
+Durable processing code: READY on branch
+Durable SQL table/RPCs: BLOCKED on Staging YES
+  Candidate SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+  Rollback SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+  Pack: docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+Controls documented: authenticated intake · idempotency · shop isolation ·
+  processing history · retry · 30-day due_at retention
+Vault delete on shop/redact: BLOCKED (env + durable_execution YES)
+Dev-store webhook proof: BLOCKED (E2E YES)
+
+══════════════════════════════════════════════════════════════════════
+BILLING READINESS
+══════════════════════════════════════════════════════════════════════
+Strategy default: Aipify Core + Stripe (Agent 1) · Shopify Billing API=NO
+Same product · same capacity 10/50/100/250 · same license SoR
+No duplicate subscriptions · no extra customer DB · no hardcoded live prices
+Contract: docs/platform/AIPIFY_SHOPIFY_BILLING_AGENT1_INTEGRATION_CONTRACT.text
+Code: shopify-billing-core-contract.ts (unit-tested)
+Economic activation: LOCKED
+Owner token pending: YES shopify_app_store_billing_strategy_aipify_core_only
+Agent 1 confirm pending
+
+══════════════════════════════════════════════════════════════════════
+DEVELOPMENT-STORE TEST READINESS
+══════════════════════════════════════════════════════════════════════
+Plan READY:
+  docs/platform/AIPIFY_SHOPIFY_DEV_STORE_E2E_VERIFICATION_PLAN.text
+  docs/platform/AIPIFY_SHOPIFY_MERCHANT_ONBOARDING_JOURNEY.text
+Execution: NOT RUN (requires YES shopify_sales_partner_dev_store_e2e)
+Depends on: Staging durable SQL for full durable proof; OAuth path otherwise
+
+══════════════════════════════════════════════════════════════════════
+APP STORE SUBMISSION READINESS
+══════════════════════════════════════════════════════════════════════
+Materials READY (drafts — not published / not submitted):
+  Listing EN · Privacy · DPA · nine questions · retention · reviewer access ·
+  submission checklist
+Submit: BLOCKED until owner gates below
+Screenshots / support URL / app icon: OWNER assets still required
+
+Marketplace architecture (future channels): DOCUMENTED ONLY
+  docs/platform/AIPIFY_MARKETPLACE_INTEGRATION_BOUNDARIES_ARCHITECTURE.text
+  No WordPress/WooCommerce/TikTok build started
+
+══════════════════════════════════════════════════════════════════════
+EXACT OUTSTANDING OWNER APPROVALS
+══════════════════════════════════════════════════════════════════════
+1) YES apply_shopify_compliance_durable_staging_auedugihkduoaikfusqe
+     SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+2) After Staging verify — separate Production durable SQL YES
+3) YES shopify_compliance_webhooks_durable_execution
+     sql_durable_table=YES
+     production_vault_delete_on_shop_redact=YES_OR_NO
+     email=NO stripe=NO economic_activation=NO unonight=NO
+4) LEGAL approve + publish Privacy Policy + DPA URLs
+5) OWNER attest nine PCD answers in Partner UI
+6) YES shopify_app_store_billing_strategy_aipify_core_only
+     (+ Agent 1 confirm; shopify_billing_api=NO; capacity=10/50/100/250)
+7) YES shopify_sales_partner_dev_store_e2e
+8) OWNER final listing assets (screenshots, support URL, icon)
+9) YES shopify_app_store_submit_aipify_sales_partner (only after 1–8)
+10) Ordinary code merge to main / Production deploy for durable+billing contract
+    (allowed when checks green — not a protected SQL/legal/submit token)
+
+══════════════════════════════════════════════════════════════════════
+REMAINING BLOCKERS
+══════════════════════════════════════════════════════════════════════
+- Staging (then Production) durable SQL not applied
+- Vault delete policy undecided
+- Privacy/DPA unpublished
+- Nine questions not attested in Partner UI
+- Billing strategy owner + Agent 1 confirmation missing
+- Dev-store E2E not executed
+- Listing visual assets incomplete
+- Durable code path not yet confirmed LIVE on Production after merge
+- App Store submission not authorized
+
+STOP. No unauthorized SQL / install / legal publish / submit / economic activation.
+END.

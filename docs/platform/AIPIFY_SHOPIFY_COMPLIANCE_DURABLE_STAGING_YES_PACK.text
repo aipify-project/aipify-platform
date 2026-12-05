@@ -72,6 +72,26 @@ STAGING VERIFICATION (after Item A YES)
 5) No email / Stripe / Unonight writes
 
 ────────────────────────────────────────
+COMPLIANCE CONTROLS (verify — not optional)
+────────────────────────────────────────
+Authenticated intake:
+  Invalid HMAC → HTTP 401; valid HMAC → HTTP 200 ACK then durable enqueue/process
+Idempotency:
+  UNIQUE(webhook_idempotency_key); enqueue ON CONFLICT returns same row (replay=true)
+Tenant / shop isolation:
+  process shop/redact updates only provider_key=shopify AND matching shop_domain;
+  privileges revoked from public/anon/authenticated; EXECUTE to service_role only
+Processing history:
+  shopify_compliance_requests keeps status + result_summary + timestamps (IDs only)
+Retry handling:
+  Re-call process_shopify_compliance_request for failed / awaiting_vault_delete_yes;
+  completed / completed_no_data returns idempotent=true without re-work
+Retention:
+  due_at = now + 30 days (Shopify window); history retained for audit;
+  vault soft-revoke only when p_allow_vault_delete=true; no hard-delete of audit rows
+  Detail: docs/platform/AIPIFY_SHOPIFY_DATA_RETENTION_AND_DELETION.text
+
+────────────────────────────────────────
 GITHUB ARTIFACTS
 ────────────────────────────────────────
 SQL content commit: 551fc718129d6faeca2bde00b432acf6085f008c

@@ -1,0 +1,52 @@
+AIPIFY SALES PARTNER — DATA RETENTION AND DELETION (SHOPIFY)
+Agent 4 | 2026-12-05 | Evidence-based · DRAFT for listing / PCD answers
+
+────────────────────────────────────────
+1) WHAT IS STORED
+────────────────────────────────────────
+- OAuth connection metadata and encrypted vault credentials (provider_key=shopify)
+  scoped to the merchant organization / installation — access token not shown in UI
+- Attribution / commerce slices: shop domain, order/product/customer external IDs
+  (privacy minimize path — no email/phone/name by design)
+- Compliance request history rows (after durable SQL apply): topic, shop ids,
+  customer external id, order id lists, status, result_summary — never raw webhook body
+
+────────────────────────────────────────
+2) RETENTION
+────────────────────────────────────────
+- Compliance processing deadline: due_at = received + 30 days (Shopify mandatory window)
+- Compliance history: retained for audit / replay proof; contains IDs only
+- Vault credentials: retained while connection active; soft-revoked on shop/redact when
+  owner authorizes vault delete (env AIPIFY_SHOPIFY_COMPLIANCE_VAULT_DELETE_ON_SHOP_REDACT)
+- Hard-delete of audit/history rows is NOT performed by compliance processors
+- License / subscription records remain under Aipify Core licensing retention (Agent 1)
+
+────────────────────────────────────────
+3) DELETION / REDACTION TOPICS
+────────────────────────────────────────
+customers/data_request:
+  Produce ID-only export metadata for the merchant; no email send from webhook path
+customers/redact:
+  No contact PII rows by design → completed_no_data (or equivalent) with empty deletion set
+shop/redact:
+  Revoke Shopify CIC connections matching shop_domain; soft-revoke vault credentials
+  when vault-delete YES is set; otherwise status awaiting_vault_delete_yes
+
+────────────────────────────────────────
+4) IDEMPOTENCY · RETRY · HISTORY
+────────────────────────────────────────
+- Idempotency: unique webhook_idempotency_key (Shopify webhook id hash)
+- Replay of same key updates updated_at and returns prior row (enqueue.replay)
+- Process is idempotent for completed / completed_no_data
+- Retry: re-invoke process_shopify_compliance_request for failed / awaiting rows
+  (no silent auto-email; no parallel worker invented here)
+- Tenant isolation: revoke paths filter provider_key=shopify + shop_domain;
+  table privileges revoked from anon/authenticated; service_role only
+
+────────────────────────────────────────
+5) NOT CLAIMED
+────────────────────────────────────────
+Guaranteed physical destruction timelines beyond soft-revoke · GDPR legal advice ·
+Unonight PlatformV3 data paths
+
+END.

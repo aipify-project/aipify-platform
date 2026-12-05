@@ -14,6 +14,12 @@ A) APP CONFIG / IDENTITY
 [DONE] v1.0.1 settings preserved (scopes/URLs/embedded/legacy)
 [DONE] Production CLIENT_ID/SECRET present (owner-configured)
 [OWNER] Listing screenshots, support URL, app icon final assets
+[READY] English listing draft (title/description/benefits/install/support)
+        docs/platform/AIPIFY_SHOPIFY_APP_STORE_LISTING_EN_DRAFT.text
+[READY] Reviewer access draft
+        docs/platform/AIPIFY_SHOPIFY_APP_STORE_REVIEWER_ACCESS.text
+[READY] Retention / deletion documentation
+        docs/platform/AIPIFY_SHOPIFY_DATA_RETENTION_AND_DELETION.text
 
 ────────────────────────────────────────
 B) PRIVACY / PROTECTED CUSTOMER DATA
@@ -44,11 +50,14 @@ C) COMPLIANCE WEBHOOKS (DURABLE)
 ────────────────────────────────────────
 D) BILLING (NO DUPLICATES)
 ────────────────────────────────────────
-[READY] Agent 1 contract — Aipify Core licensing default; Shopify Billing API=NO
+[READY] Agent 1 contract V2 — Core licensing; capacity 10/50/100/250; Shopify Billing=NO
         docs/platform/AIPIFY_SHOPIFY_BILLING_AGENT1_INTEGRATION_CONTRACT.text
+        lib/commerce-integration-center/shopify-billing-core-contract.ts
 [OWNER] YES shopify_app_store_billing_strategy_aipify_core_only
 [AGENT1] Confirm Finance Center will not double-count if Billing ever added
 [DONE] No Shopify Billing scopes on current app config
+[READY] Merchant onboarding journey documented
+        docs/platform/AIPIFY_SHOPIFY_MERCHANT_ONBOARDING_JOURNEY.text
 
 ────────────────────────────────────────
 E) FUNCTIONAL / UX REVIEW GATES
