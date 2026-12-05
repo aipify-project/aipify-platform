@@ -4,6 +4,10 @@ Repo: aipify-project/aipify-platform
 Worktree: .worktrees/global-checkout-account-activation-v1-20261206
 Branch: agent1/global-checkout-account-activation-master-v1-20261206
 Base: origin/main 0f1fc372a (#889)
+Commit: 5a45c576316f6bf3fc82ba7a14c5c965e0f45940
+PR: https://github.com/aipify-project/aipify-platform/pull/893
+Merge SHA: pending
+Vercel Production READY/alias: pending merge (aipify-platform + aipify-platform-iz5z)
 
 ================================================================================
 VERDICT
@@ -143,7 +147,7 @@ Future YES (not requested here):
 ================================================================================
 8. STATUS FLAGS (SEPARATE)
 ================================================================================
-CODE_LIVE:              PENDING_PR (ordinary code; gates closed)
+CODE_LIVE:              PR_OPEN #893 @ 5a45c5763 (ordinary code; gates closed; merge pending)
 CHECKOUT_OPERATIONAL:   false
 OWNER_E2E:              NOT_RUN
 ECONOMIC_ACTIVATION:    false
