@@ -1,0 +1,109 @@
+AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_APPLY_RESULT
+Date: 2026-12-05
+Agent: 5
+Branch: agent/kompis-video-staging-lifecycle-runner-v2
+YES token: YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH
+Target: auedugihkduoaikfusqe
+Production SQL: NO
+Video E2E: HOLD
+Stripe / Email / Paid API / Data deletion: NO
+
+════════════════════════════════════════════════════════════════════════
+VERDICT
+════════════════════════════════════════════════════════════════════════
+
+APPLY_STATUS=BLOCKED_FOUNDATION_MISSING
+POLICY_ENFORCED=false
+POSTFLIGHT=NOT_RUN
+OVERALL_COMPLETE=false
+LIVE=false
+
+Sealed Staging YES accepted and SHA256-locked. Pre-apply capture + recovery path confirmed.
+Forward SQL did not apply: Staging lacks Intelligence/Learning/Presence foundation relations the sealed CREATE OR REPLACE bodies compile against.
+No partial residue (Management API statement batch rolled back; zero policy functions present after attempt).
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+
+PASS SHA256_FORWARD 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+PASS SHA256_ROLLBACK aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+PASS TARGET_REF auedugihkduoaikfusqe
+PASS RECOVERY_PATH docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+  → re-apply historical phase12 upsert + phase14 review bodies; no DELETE of intelligence_* rows
+PASS PREAPPLY_CAPTURE docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_PREAPPLY_CAPTURE.text
+  functions=[] grants=[] (baseline empty — nothing to restore for these four symbols)
+
+════════════════════════════════════════════════════════════════════════
+APPLY ATTEMPT
+════════════════════════════════════════════════════════════════════════
+
+FAIL APPLY_FORWARD
+HTTP 400 / 42P01: relation "public.intelligence_patterns" does not exist
+CONTEXT: compilation of PL/pgSQL function "review_intelligence_pattern"
+
+Staging dependency probe (read-only, post-fail):
+- intelligence_patterns: MISSING
+- intelligence_reviews: MISSING
+- customer_learning_settings: MISSING
+- ai_patterns: MISSING
+- global_patterns: MISSING
+- record_presence_event(): MISSING
+- is_platform_admin(): present
+- customers / platform_admins: present
+
+Staging schema_migrations count ≈ 120 (sparse Core subset). No intelligence_* / learning_* versions recorded.
+Production (read-only earlier probe): intelligence_patterns, intelligence_reviews, customer_learning_settings, ai_patterns + upsert/review functions PRESENT — Production SQL still forbidden by this order.
+
+════════════════════════════════════════════════════════════════════════
+POSTFLIGHT
+════════════════════════════════════════════════════════════════════════
+
+NOT_RUN — sealed SQL not installed. Negative probes deferred until foundation + re-apply.
+
+════════════════════════════════════════════════════════════════════════
+ORDINARY CODE
+════════════════════════════════════════════════════════════════════════
+
+Already on branch tip before this apply order:
+67e0838a4923f95b4c49f571858dc95f6a0b483f — Seal Intelligence Policy Core YES pack
+9878c1d34f2a044d0acddab944c6d63d905748b0 — Complete Intelligence Policy Core code phases
+
+Contract SHA256: bde977bdcfbf5fe9fc69c27086e95d9da1bcf27b69015ed78abb879e07bf1bfc
+Settings honesty remains informational until Core status RPC is live on target.
+
+Merge/deploy of ordinary code: see companion commit + PR status in this RESULT closeout.
+No Production SQL. No video E2E. No Stripe/email/paid API/data deletion.
+
+════════════════════════════════════════════════════════════════════════
+NEXT OWNER YES (REQUIRED BEFORE RETRY)
+════════════════════════════════════════════════════════════════════════
+
+YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_SYNC_AUEDUGIH (proposed)
+Purpose: bring Staging auedugih to the minimum Intelligence Engine + Learning Engine + Presence symbols required by the sealed policy SQL, using existing historical migrations only (not a rewrite of the sealed SHA).
+
+Minimum symbols after foundation sync:
+- public.ai_patterns
+- public.intelligence_patterns
+- public.intelligence_reviews
+- public.global_patterns
+- public.customer_learning_settings
+- public.record_presence_event(...)
+- historical upsert/review bodies from phase12/phase14 (pre-policy baseline)
+
+Then re-execute YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH unchanged
+(SHA256 forward 843946cb… / rollback aa61ef31…).
+
+════════════════════════════════════════════════════════════════════════
+ARTIFACTS
+════════════════════════════════════════════════════════════════════════
+
+Apply runner: scripts/staging/intelligence-policy-enforcement-core-v1-staging-apply.mjs
+SHA256: 423dc14f515e5681a8ded6aff1387c426a74ae922ae11fdf4cf3e80b4bcde06c
+  (includes FOUNDATION_PREFLIGHT gate — re-confirmed FAIL with explicit missing list)
+Capture: docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_PREAPPLY_CAPTURE.text
+Sealed YES pack: docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_YES_PACK.text
+Foundation YES pack (next): docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_SYNC_YES_PACK.text
+Production YES pack: docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION_YES_PACK.text
+
+STOP — Staging policy SQL not live.

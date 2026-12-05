@@ -1,0 +1,132 @@
+AIPIFY_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_YES_PACK_V2
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT EXECUTE WITHOUT EXACT V2 YES
+Prior token YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_AUEDUGIH: REVOKED (do not reuse)
+
+Exact YES token:
+YES_PLATFORM_KOMPIS_VIDEO_STAGING_LIFECYCLE_V2_AUEDUGIH
+
+Also require for any write:
+PLATFORM_KOMPIS_VIDEO_STAGING_EXECUTE=1
+Existing authorized session env vars (values never printed in reports):
+PLATFORM_KOMPIS_VIDEO_SESSION_PLATFORM_ADMIN
+PLATFORM_KOMPIS_VIDEO_SESSION_APP_SAME_TENANT
+PLATFORM_KOMPIS_VIDEO_SESSION_GROWTH_PARTNER_OWN_SCOPE
+PLATFORM_KOMPIS_VIDEO_SESSION_MERCHANT
+PLATFORM_KOMPIS_VIDEO_SESSION_UNRELATED_TENANT
+PLATFORM_KOMPIS_VIDEO_STAGING_APP_ORIGIN=https://<staging-app-host>
+
+════════════════════════════════════════════════════════════════════════
+ENVIRONMENT
+════════════════════════════════════════════════════════════════════════
+
+Staging ONLY: auedugihkduoaikfusqe
+Production FORBIDDEN: qbcqoixhrvhnuwphefvw
+Real Staging APP HTTPS routes only — no local HTTP mirror as E2E proof
+No auth user create · no super_admin SQL grant · no service-role as user JWT
+No DELETE/purge · archive-only cleanup · no public YouTube publish · no paid API
+
+════════════════════════════════════════════════════════════════════════
+HISTORICAL RUNNER (NOT APPROVED)
+════════════════════════════════════════════════════════════════════════
+
+scripts/kompis-knowledge-video-http-e2e-staging.mjs
+- Creates auth user, grants super_admin via Management API SQL
+- Forces persistence env, local HTTP mirror, same admin JWT for APP/Growth/merchant
+- YouTube draft instead of MP4; signed playback hardcoded blocked
+- DELETE audit/video/admin/auth; owner_label='synth' broad cleanup risk
+- Now refuses to run (exit 2). Must not be invoked by this pack.
+
+════════════════════════════════════════════════════════════════════════
+SUCCESSOR RUNNER + DEPENDENCIES
+════════════════════════════════════════════════════════════════════════
+
+Runner: scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
+Guards: lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+Guards tests: lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+Fixture: fixtures/staging/kompis-knowledge-video-synth-v2.mp4
+Real routes (post-YES): /api/platform-kompis-knowledge-video/{upload-intent,actions,list,authorized,signed-playback}
+Storage TTL contract: lib/platform-kompis-knowledge-video/storage-contract.ts (≤120s)
+
+Marker: SYNTH_KV_STAGING_LIFECYCLE_<runId>
+Locales metadata: en,no,sv,da,pl,uk,es
+Cleanup: archive marker fixtures only
+
+════════════════════════════════════════════════════════════════════════
+SHA256 + IMMUTABLE LINKS (commit 4f082a82591ea91f01369723c5c3be91c43f8fbe)
+════════════════════════════════════════════════════════════════════════
+
+fixtures/staging/kompis-knowledge-video-synth-v2.mp4
+SHA256: de17900c6e6225de65eec7b1970c03636113a98dc8a9c0e9ea5e937fa7ad32f8
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/fixtures/staging/kompis-knowledge-video-synth-v2.mp4
+
+scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
+SHA256: 82fa5191131c82dd7989650782f5f048bc4dd4e7614d5afa5ad6ba03fbb74a5b
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+SHA256: a09ec7fa7c5034b960a1307cb0e2216fa4e216e3f403301b8615c2b4060a840f
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.ts
+
+lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+SHA256: 4ce74e0107ba16d30bbacd03ed160fd28ada404612ce3254b2557f713ebe3cb5
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/lib/platform-kompis-knowledge-video/staging-lifecycle-runner-guards.test.ts
+
+lib/platform-kompis-knowledge-video/storage-contract.ts
+SHA256: 8332899a496c0342fce6ac9c378bd63326674fde4ed46fef810a30a4a7916a06
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/lib/platform-kompis-knowledge-video/storage-contract.ts
+
+Historical (refuses run): scripts/kompis-knowledge-video-http-e2e-staging.mjs
+SHA256: 810f5a04abca87ca8966bb4bc8cd121bb442ec83451eb223aaf4d96ce9079f54
+https://github.com/aipify-project/aipify-platform/blob/4f082a82591ea91f01369723c5c3be91c43f8fbe/scripts/kompis-knowledge-video-http-e2e-staging.mjs
+
+Pack file sealed against package commit 4f082a825…; this seal-note commit does not change runner/fixture bytes.
+
+════════════════════════════════════════════════════════════════════════
+PERMITTED WRITES (after exact V2 YES + EXECUTE=1 + sessions)
+════════════════════════════════════════════════════════════════════════
+
+1. upload_mp4 register of synth fixture under marker title
+2. signed preview/playback mint TTL ≤120s; verify expiration
+3. publish_internal
+4. recommendation allow APP same tenant + Growth own scope
+5. merchant deny · unrelated tenant deny · signed-out 401
+6. archive cleanup of marker only
+7. idempotent replay of archive/publish_internal without new Prod fixtures
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT MATRIX (local evidence already)
+════════════════════════════════════════════════════════════════════════
+
+GUARD_PROJECT_REF PASS
+GUARD_NO_AUTH_CREATE PASS
+GUARD_NO_LOCAL_MIRROR PASS
+GUARD_CLEANUP_ARCHIVE_ONLY PASS
+GUARD_SOURCE_MP4 PASS
+GUARD_TTL PASS
+GUARD_LOCALES PASS
+GUARD_HISTORICAL_RUNNER PASS
+FIXTURE_MP4 PASS
+GUARD_YES_TOKEN BLOCKED (expected until owner YES)
+SESSION_* BLOCKED (expected — existing sessions required)
+STAGING_WRITES NOT_RUN
+
+Unit tests: staging-lifecycle-runner-guards.test.ts PASS (10)
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK / RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Archive all videos with title/description containing SYNTH_KV_STAGING_LIFECYCLE_
+Do not run destructive storage purge SQL
+Retain bucket kompis-knowledge-videos
+
+════════════════════════════════════════════════════════════════════════
+#807 RELEASE
+════════════════════════════════════════════════════════════════════════
+
+Separate from this pack. Owner merges #807 when Vercel green.
+This pack lives on branch agent/kompis-video-staging-lifecycle-runner-v2.
+
+STOP until exact V2 YES.

@@ -1,0 +1,98 @@
+AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_SYNC_YES_PACK
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT APPLY WITHOUT EXACT YES
+Proposed exact YES token:
+YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_SYNC_AUEDUGIH
+
+Environment: Staging ONLY auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw FORBIDDEN
+No Stripe / email / paid API / video E2E / data deletion
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Staging is a sparse Core subset (~120 schema_migrations) and lacks the
+Intelligence Engine + Learning Engine + Presence symbols required to compile
+the already-sealed policy SQL
+(YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH /
+SHA256 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249).
+
+This pack authorizes Staging-only foundation sync from existing historical
+migrations (create-if-not-exists / replace historical function bodies).
+It does NOT authorize the policy enforcement SQL (separate sealed YES).
+
+════════════════════════════════════════════════════════════════════════
+MINIMUM REQUIRED SYMBOLS
+════════════════════════════════════════════════════════════════════════
+
+Tables:
+- public.ai_patterns
+- public.intelligence_patterns
+- public.intelligence_reviews
+- public.global_patterns
+- public.customer_learning_settings
+
+Functions:
+- public.record_presence_event(...) (signature as used by review_intelligence_pattern)
+- historical public.upsert_intelligence_pattern(...) from phase12
+- historical public.review_intelligence_pattern(...) from phase14 (pre-policy)
+
+════════════════════════════════════════════════════════════════════════
+SOURCE MIGRATIONS (REPO — SHA256 TO BE PINNED AT APPLY SEAL)
+════════════════════════════════════════════════════════════════════════
+
+supabase/migrations/20260610280000_self_learning_foundation.sql
+  (ai_patterns + related self-learning tables as required by FKs)
+
+supabase/migrations/20260610310000_intelligence_engine_phase12.sql
+  (intelligence_patterns, intelligence_reviews, global_patterns, historical upsert)
+
+supabase/migrations/20260610330000_intelligence_ux_phase14.sql
+  (historical review_intelligence_pattern)
+
+supabase/migrations/20260611700000_learning_engine_phase29.sql
+  (customer_learning_settings + learning RLS revoke pattern)
+
+Presence dependency: locate and include the historical migration that defines
+public.record_presence_event used by phase12/14 review path — pin path+SHA256
+in the apply RESULT before execution.
+
+Operator rule: apply only what is missing (IF NOT EXISTS / create or replace).
+No DROP of customer/business data. No Production touch.
+
+════════════════════════════════════════════════════════════════════════
+PRE / POST
+════════════════════════════════════════════════════════════════════════
+
+Pre:
+- Capture Staging to_regclass / pg_proc for the symbols above
+- Confirm target auedugihkduoaikfusqe only
+- Pin SHA256 of every migration file actually executed
+
+Post:
+- All minimum symbols present
+- Historical upsert/review callable (admin gates as originally defined)
+- Then STOP — do not auto-apply policy SQL; require re-invocation of
+  YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH
+
+════════════════════════════════════════════════════════════════════════
+ROLLBACK / RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Nondestructive: leave created tables in place (empty).
+If function bodies must revert, restore from pre-apply capture only.
+No DELETE/TRUNCATE of intelligence_* or customer_learning_* rows.
+
+════════════════════════════════════════════════════════════════════════
+RELATION TO POLICY YES
+════════════════════════════════════════════════════════════════════════
+
+Order:
+1) This foundation YES → Staging symbols present
+2) YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH → sealed policy SQL
+3) Staging postflight PASS
+4) Separate Production YES pack (still NO today)
+
+STOP — not applied.

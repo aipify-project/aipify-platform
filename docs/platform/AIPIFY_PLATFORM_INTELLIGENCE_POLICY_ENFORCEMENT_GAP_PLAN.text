@@ -1,7 +1,7 @@
 AIPIFY_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_GAP_PLAN
 Date: 2026-12-05
 Agent: 5
-Status: DOCUMENTED REMAINING REQUIREMENT — NOT IMPLEMENTED — NOT COMPLETE
+Status: CODE PHASES SHIPPED — CORE SQL HARDENING PACKED — NOT APPLIED — POLICY_ENFORCED=false
 
 ════════════════════════════════════════════════════════════════════════
 WHAT EXISTS TODAY (authoritative Core reuse)
@@ -37,6 +37,11 @@ Admin gate + environment_type CHECK alone do NOT prove:
 
 Do not declare OWNER_REQUIREMENTS_COMPLETE or OVERALL_COMPLETE while this gap remains product-required.
 
+TypeScript contract guards (no SQL / no policy activation):
+- lib/platform/intelligence-policy-contract.ts (+ tests)
+- Settings remain informational; promote metadata-only deny; global promote requires admin+review; enterprise/customer tenant isolation mapping
+- Does NOT replace Core RPC enforcement — still requires separate owner YES for protected SQL/runtime
+
 ════════════════════════════════════════════════════════════════════════
 BOUNDED IMPLEMENTATION / APPROVAL PLAN (future YES)
 ════════════════════════════════════════════════════════════════════════
@@ -62,11 +67,32 @@ Out of scope without separate owner YES:
 - Speculative new policy schema replacing Learning Engine
 
 ════════════════════════════════════════════════════════════════════════
+READ-ONLY PATH INVENTORY (no schema change this task)
+════════════════════════════════════════════════════════════════════════
+
+Ingestion / review / promote:
+- record / upsert intelligence_patterns (environment_type + tenant_id columns)
+- review_intelligence_pattern (admin + audit → global_patterns)
+- get_intelligence_learning_queue / get_global_patterns / get_intelligence_brain_dashboard
+- get_intelligence_audit_log
+
+Customer consent (reuse — do not duplicate):
+- customer_learning_settings.adaptive_consent_at
+- get_customer_learning_center
+
+Deny evidence still required before claiming enforcement COMPLETE:
+- non-admin review deny
+- cross-tenant pattern read deny
+- auto-promote without review deny
+- metadata-only promote reject of forbidden content keys
+
+════════════════════════════════════════════════════════════════════════
 DEPENDENCY
 ════════════════════════════════════════════════════════════════════════
 
 Release of PR #807 (provenance/UI honesty) does NOT close this gap.
 Owner visual QA after LIVE does NOT close this gap.
+Staging video YES V2 does NOT close this gap.
 Requires separate exact owner YES for any Core policy enforcement SQL/runtime change.
 
 STOP.
