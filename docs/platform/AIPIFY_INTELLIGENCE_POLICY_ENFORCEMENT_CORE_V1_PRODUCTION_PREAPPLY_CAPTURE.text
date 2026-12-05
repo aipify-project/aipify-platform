@@ -1,0 +1,29 @@
+AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION_PREAPPLY_CAPTURE
+project_ref=qbcqoixhrvhnuwphefvw
+captured_at=2026-12-05T02:45:09.040Z
+yes=YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION
+forward_sha256=843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+rollback_sha256=aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+
+{
+  "project": "postgres",
+  "captured_at": "2026-12-05T02:45:09.347116+00:00",
+  "functions": [
+    {
+      "name": "review_intelligence_pattern",
+      "identity": "review_intelligence_pattern(uuid,text,text)",
+      "owner": "postgres",
+      "security_definer": true,
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition": "CREATE OR REPLACE FUNCTION public.review_intelligence_pattern(p_pattern_id uuid, p_action text, p_notes text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$ declare v_reviewer text; v_pattern public.intelligence_patterns%rowtype; v_global_id uuid; v_action text; v_new_status text; begin if not public.is_platform_admin() then raise exception 'Not authorized'; end if; v_action := case p_action when 'approve' then 'approve_global' when 'request_more_data' then 'needs_more_evidence' else p_action end; select email into v_reviewer from auth.users where id = auth.uid(); select * into v_pattern from public.intelligence_patterns where id = p_pattern_id; if v_pattern.id is null then raise exception 'Pattern not found'; end if; insert into public.intelligence_reviews (pattern_id, reviewer_email, action, notes) values (p_pattern_id, coalesce(v_reviewer, 'platform-admin'), v_action, p_notes); perform public.record_presence_event('platform', 'approval', 'Pattern review: ' || v_pattern.pattern_title, coalesce(p_notes, v_action), 'completed', 'low', true, v_action in ('needs_more_evidence', 'reject'), null, jsonb_build_object('pattern_id', p_pattern_id, 'action', v_action)); if v_action = 'approve_global' then v_new_status := 'approved_global'; update public.intelligence_patterns set approval_status = v_new_status, updated_at = now() where id = p_pattern_id; insert into public.global_patterns (intelligence_pattern_id, pattern_title, category, suggested_action, confidence_score, detection_count, source_environment, approved_by) values (p_pattern_id, v_pattern.pattern_title, v_pattern.category, v_pattern.suggested_action, v_pattern.confidence_score, v_pattern.detection_count, case when v_pattern.environment_type = 'global' then 'internal' else v_pattern.environment_type end, coalesce(v_reviewer, 'platform-admin')) on conflict (pattern_title) do update set detection_count = excluded.detection_count, confidence_score = excluded.confidence_score, suggested_action = excluded.suggested_action, approved_at = now() returning id into v_global_id; update public.ai_patterns set approved_for_global_use = true, updated_at = now() where pattern_name = v_pattern.pattern_title; elsif v_action = 'keep_internal' then update public.intelligence_patterns set approval_status = 'internal_only', updated_at = now() where id = p_pattern_id; elsif v_action = 'needs_more_evidence' then update public.intelligence_patterns set approval_status = 'needs_more_data', updated_at = now() where id = p_pattern_id; elsif v_action = 'reject' then update public.intelligence_patterns set approval_status = 'rejected', updated_at = now() where id = p_pattern_id; end if; return jsonb_build_object('pattern_id', p_pattern_id, 'action', v_action, 'status', v_new_status, 'global_pattern_id', v_global_id); end; $function$\n"
+    },
+    {
+      "name": "upsert_intelligence_pattern",
+      "identity": "upsert_intelligence_pattern(text,text,text,text,integer,text,uuid,uuid)",
+      "owner": "postgres",
+      "security_definer": true,
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+      "definition": "CREATE OR REPLACE FUNCTION public.upsert_intelligence_pattern(p_pattern_title text, p_category text, p_environment_type text, p_suggested_action text, p_confidence_score integer DEFAULT 50, p_potential_impact text DEFAULT 'medium'::text, p_tenant_id uuid DEFAULT NULL::uuid, p_source_ai_pattern_id uuid DEFAULT NULL::uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public'\nAS $function$ declare v_id uuid; begin insert into public.intelligence_patterns (pattern_title, category, environment_type, tenant_id, detection_count, confidence_score, potential_impact, suggested_action, source_ai_pattern_id, first_detected, last_detected, updated_at) values (p_pattern_title, p_category, p_environment_type, p_tenant_id, 1, p_confidence_score, p_potential_impact, p_suggested_action, p_source_ai_pattern_id, now(), now(), now()) on conflict (pattern_title, environment_type) do update set detection_count = public.intelligence_patterns.detection_count + 1, last_detected = now(), confidence_score = least(100, public.intelligence_patterns.confidence_score + 2), updated_at = now() returning id into v_id; return v_id; end; $function$\n"
+    }
+  ]
+}

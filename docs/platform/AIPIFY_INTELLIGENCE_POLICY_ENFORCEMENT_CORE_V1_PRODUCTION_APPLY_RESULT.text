@@ -1,0 +1,72 @@
+AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION_APPLY_RESULT
+Date: 2026-12-05
+Agent: 5
+
+YES: YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION
+Target: qbcqoixhrvhnuwphefvw
+Forward SHA256: 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+Rollback SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+Pre-apply tip: 27f61e3f9e05b45855334d8b091019cd656fee7e
+
+Staging PASS accepted — no Staging replay.
+Video E2E: HOLD
+Commercial Kompis: FROZEN
+Global Analytics: NOT_STARTED
+Stripe / Email / Paid API / Data deletion: NO
+
+════════════════════════════════════════════════════════════════════════
+VERDICT
+════════════════════════════════════════════════════════════════════════
+
+APPLY_STATUS=PASS
+POLICY_ENFORCED=true (Production Core RPCs)
+POSTFLIGHT=PASS
+STAGING_REPLAY=NO
+OVERALL_COMPLETE=false (Owner visual QA / Settings LIVE honesty NOT claimed here)
+LIVE=false (no Vercel/deploy claim in this order; SQL Core only)
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+
+PASS YES_TOKEN
+PASS TARGET_REF qbcqoixhrvhnuwphefvw (Staging refused by operator)
+PASS SHA256 forward / rollback
+PASS FOUNDATION (intelligence_patterns, reviews, learning settings, ai_patterns,
+     global_patterns, record_presence_event, upsert/review present)
+PASS PREAPPLY_CAPTURE
+     docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_PRODUCTION_PREAPPLY_CAPTURE.text
+PASS RECOVERY_PATH
+     docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+     — re-apply historical phase12 upsert + phase14 review; no DELETE of intelligence_*
+
+════════════════════════════════════════════════════════════════════════
+APPLY
+════════════════════════════════════════════════════════════════════════
+
+PASS APPLY_B1 — applied sealed policy SQL (8415 bytes)
+     docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+PASS POSTGREST_RELOAD — notified
+No A1–A5 Staging foundation replay on Production.
+
+════════════════════════════════════════════════════════════════════════
+POSTFLIGHT
+════════════════════════════════════════════════════════════════════════
+
+PASS upsert customer without tenant_id → tenant_id_required_for_scoped_environment
+PASS upsert enterprise without learning settings → unknown_learning_consent_fail_closed
+PASS review without admin → Not authorized
+PASS get_intelligence_policy_enforcement_status without admin → Not authorized
+PASS _intelligence_text_has_forbidden_content exists
+PASS rejected pattern status gate → blocked for promote
+
+════════════════════════════════════════════════════════════════════════
+RECOVERY
+════════════════════════════════════════════════════════════════════════
+
+Rollback SHA256 aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+Restore function bodies from ROLLBACK.sql / pre-apply capture.
+Optional drop of policy-only helpers if capture showed them absent.
+NO DELETE/TRUNCATE of intelligence_* / customer_learning_* rows.
+
+STOP.
