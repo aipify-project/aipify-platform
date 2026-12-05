@@ -1,15 +1,11 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import {
-  LANGUAGE_CENTER_RPC,
-  appendHistory,
-  buildLanguageCenterBundle,
-  interpretLanguageCenterRpcError,
-  planSupportReplyLocales,
-  runTranslationBatch,
-  upsertDraftLocale,
-  type MetadataLocaleInput,
-} from "@/lib/global-language-center";
+import { buildLanguageCenterBundle } from "@/lib/global-language-center/center-bundle";
+import { LANGUAGE_CENTER_RPC, interpretLanguageCenterRpcError } from "@/lib/global-language-center/core-rpc";
+import { appendHistory, upsertDraftLocale } from "@/lib/global-language-center/draft-store";
+import { planSupportReplyLocales } from "@/lib/global-language-center/email-locale";
+import type { MetadataLocaleInput } from "@/lib/global-language-center/locale-registry";
+import { runTranslationBatch } from "@/lib/global-language-center/translation-adapter";
 
 export const dynamic = "force-dynamic";
 

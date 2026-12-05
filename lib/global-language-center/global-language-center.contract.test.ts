@@ -22,8 +22,8 @@ import {
   runTranslationBatch,
   toNativeUppercaseName,
   upsertDraftLocale,
-  buildLanguageCenterBundle,
 } from "./index";
+import { buildLanguageCenterBundle } from "./center-bundle";
 
 test("bootstrap registry exposes seven published customer-active locales", () => {
   const rows = listPublishedGlobalLocales();

@@ -7,7 +7,7 @@ import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AipifyIcon } from "@/components/ui/aipify-icon";
 import { AIPIFY_APP_ICONS } from "@/lib/design/icons/app-icons";
 import { PlatformLayoutClasses } from "@/lib/design/platform-layout";
-import type { LanguageCenterBundle } from "@/lib/global-language-center/center-bundle";
+import type { LanguageCenterBundle } from "@/lib/global-language-center/center-bundle-types";
 import type { LanguageCenterLabels } from "@/lib/global-language-center/labels";
 import {
   LANGUAGE_CENTER_TAB_ICONS,

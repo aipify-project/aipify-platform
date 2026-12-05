@@ -1,0 +1,108 @@
+AIPIFY_SHARED_BUILD_HEALTH_ROOT_CAUSE — RESULT
+Date: 2026-12-05
+Agent: 3 (single investigation — no parallel tracks)
+Status: ROOT CAUSE IDENTIFIED · ORDINARY CODE CORRECTION SHIPPED ON agent/language-center-v1
+
+════════════════════════════════════════════════════════════════════════
+ROOT CAUSE (shared)
+════════════════════════════════════════════════════════════════════════
+
+Primary shared Preview/Production compile failure is NOT independent
+branch regressions and is NOT Node/npm lockfile corruption.
+
+Turbopack NFT traces Node filesystem modules into client chunks when
+server leaf modules that use node:fs are reachable from the client
+module graph via package barrels.
+
+Confirmed vectors:
+
+1) Language Center barrel `@/lib/global-language-center`
+   → re-exported `./coverage` with static `import … from "node:fs"`
+   → pulled via `lib/platform-kompis/locale-contract.ts` into
+     Knowledge Center client graph (KnowledgeCenterWorkspace).
+
+2) Knowledge CSV / seed path (`lib/aipify/knowledge/import-seed.ts`)
+   with top-level `node:fs` / `node:path` (Agent 5 PR #849 → #854).
+   Agent 5 documents Production fail after #849 as
+   KnowledgeCenterWorkspace + node:fs.
+
+Successful main (`origin/main` after Platform Dashboard #844) already
+contains ordinary leaf-import fix:
+  acd797767 — locale-contract imports locale-registry + translation-status
+  leaves instead of the Language Center barrel.
+
+Main Vercel Production SUCCESS at tip while agent Previews based on
+pre-fix SHAs (notably after #849 / 24d9aa7d7) fail both projects.
+
+════════════════════════════════════════════════════════════════════════
+AFFECTED BRANCHES / PRs (observed)
+════════════════════════════════════════════════════════════════════════
+
+| Agent | PR / branch | Symptom | Relation |
+|-------|-------------|---------|----------|
+| 3 | #853 agent/language-center-v1 | Preview FAIL both Vercel projects | Missing main leaf-import fix; barrel still exported coverage+fs |
+| 1 | #851 docs Finance RESULT | Preview FAIL both (docs-only) | Base 24d9aa7d7 inherits shared fs/client graph; not Finance code |
+| 5 | #854 knowledge turbopack fs fix | Deploying fix | Same root cause; also proposes vercel.json TURBOPACK=0 |
+| 4 | #852 SP attribution | Preview recovered SUCCESS | Base 24d9aa7d7; separate unscoped Preview env YES pack (config) |
+| 2 | Platform Dashboard #844 / #855 | main SUCCESS after leaf-import fix | Delivered acd797767 correction path |
+| main | 813c5ab4b+ | Production SUCCESS both projects | Green control |
+
+Agent 4 unscoped Preview entries (SEPARATE from compile root cause):
+  Project aipify-platform — Sensitive Preview env WITHOUT gitBranch:
+    AIPIFY_CORE_ENV id=yHZCEqK5QjunPjVc
+    AIPIFY_STAGING_MERCHANT_GATES id=jZLkrX3vpnbBgitd
+  Risk: every Preview inherits Staging Core/merchant gates.
+  Cleanup requires exact owner YES token
+  `YES preview_unscoped_env_cleanup_aipify-platform`
+  (NOT executed — no env deletes in this investigation).
+
+════════════════════════════════════════════════════════════════════════
+COMPARED TO SUCCESSFUL MAIN
+════════════════════════════════════════════════════════════════════════
+
+- main tip: SUCCESS aipify-platform + aipify-platform-iz5z
+- AIPIFY_USE_TURBOPACK remains "1" on main (unchanged)
+- Node/npm integrity: no lockfile change required for this root cause
+- Shared Preview env: Agent 4 unscoped entries are config risk, not the
+  Turbopack compile failure
+
+════════════════════════════════════════════════════════════════════════
+CORRECTION (ordinary code — this Agent 3 branch)
+════════════════════════════════════════════════════════════════════════
+
+1. Merged origin/main → absorbs acd797767 locale-contract leaf imports.
+2. Language Center hardening:
+   - coverage.ts: runtime `require("node:fs"|"node:path")` (no static import)
+   - coverage-types.ts + center-bundle-types.ts: client-safe types
+   - Package barrel no longer re-exports coverage/center-bundle scanners
+   - API route uses leaf imports for buildLanguageCenterBundle
+   - Client panel imports LanguageCenterBundle from center-bundle-types only
+3. Contract tests: 15/15 PASS
+4. Did NOT change vercel.json / TURBOPACK flag (protected config)
+5. Did NOT delete env vars
+6. Did NOT modify lockfiles
+
+════════════════════════════════════════════════════════════════════════
+REMAINING BLOCKERS
+════════════════════════════════════════════════════════════════════════
+
+1. Agent 5 PR #854 ordinary import-seed require() + seed route isolation
+   still useful defense-in-depth while TURBOPACK=1.
+2. #854 also sets AIPIFY_USE_TURBOPACK=0 in vercel.json — PROTECTED
+   global build config → requires separate exact owner YES. Do not merge
+   that portion without YES.
+3. Agent 4 unscoped Preview Sensitive env cleanup → separate owner YES
+   (token above). Do not delete without YES.
+4. Language Center Y1 Staging SQL / paid translation / GSC writes /
+   email send remain gated (unchanged).
+5. Docs-only agent Previews (#851 etc.) stay red until they rebase onto
+   main tip that includes the client-boundary fixes (or #854 lands).
+
+════════════════════════════════════════════════════════════════════════
+MERGE / LIVE POLICY FOR THIS CORRECTION
+════════════════════════════════════════════════════════════════════════
+
+Ordinary code only. Merge #853 when both Vercel Preview checks are green.
+No protected SQL apply. No env mutation. No lockfile change.
+
+END OF RESULT.
