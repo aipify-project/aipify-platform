@@ -4,8 +4,10 @@ Repo: aipify-project/aipify-platform
 Branch: fix/payment-license-owner-qa-closure-v2-20261205
 PR: https://github.com/aipify-project/aipify-platform/pull/805
 
-HEAD (code): 0aca47ee4452ddf3cc96720620a5f5fb6b33cf74
-  (continuation pack: eb493189abd694aa9c7d175e9fd488ff9531ece7)
+HEAD (code): 100d320b4c6d6bbc2e743796ab1aa1001bf73894
+Merge commit (main): 0f7370333572d189887208cf710faebeda41fcce
+PR #805: MERGED 2026-12-05T00:36:43Z
+Continuation pack commit: eb493189abd694aa9c7d175e9fd488ff9531ece7
 Base integrated: origin/main merged (includes #803 SCC seller results)
 
 Approvals: YES_A REJECTED · YES_E/F/G NOT APPROVED · no SQL apply this cycle
@@ -88,8 +90,13 @@ per-product entitlements, invoice quality semantics, no proposed-as-live.
 ORDINARY CODE / RELEASE
 ========================================================================
 Portal + placeholder suppress + Agent2 contract + capacity helpers + path matrix
-PR #805 — merge/LIVE when checks green; PR body must not propose Lifetime null sync.
-Deploy verify after merge: both Production aliases (aipify-platform + iz5z) ancestry.
+PR #805 MERGED — body corrected (no Lifetime null sync).
+Production deploy ancestry PASS for merge 0f7370333572d189887208cf710faebeda41fcce:
+  aipify-platform  dpl_BY4ga49k7BzKeVTHY2VYzer9sC6S  Ready Production
+    aliases: app.aipify.ai · aipify-platform.vercel.app · git-main
+  aipify-platform-iz5z  dpl_B8jhKpK5tBixaJyzADA6vAw8WkKh  Ready Production
+    aliases: aipify.ai · www.aipify.ai · super.aipify.ai · git-main
+  GitHub commit statuses: both Vercel contexts SUCCESS for 0f737033
 
 ========================================================================
 TESTS
@@ -100,7 +107,7 @@ PASS resolve-stripe-portal-customer.test.ts
 NOT_RUN Staging YES_E E2E
 NOT_RUN YES_G apply
 NOT_RUN Owner authenticated portal/receipt QA
-NOT_RUN Production deploy ancestry (post-merge)
+PASS Production deploy ancestry (post-merge) — both aliases on merge SHA
 
 ========================================================================
 COMPLETE FLAGS
