@@ -42,5 +42,5 @@ Immutable SQL commit: 36f18eb93d0d3eac891d95467004847b93c684e4
 B1 SQL: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/supabase/migrations/candidates/20261205071100_sales_partner_merchant_product_commission_writers_v1_1.sql
 Rollback: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/supabase/migrations/candidates/20261205074000_sales_partner_store_attribution_core_persistence_v1.rollback.sql
 RESULT: https://github.com/aipify-project/aipify-platform/blob/36f18eb93d0d3eac891d95467004847b93c684e4/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_SQL_APPLY_RESULT.text
-YES PACK: https://github.com/aipify-project/aipify-platform/blob/b6722e948c7de9376af32570bdb0cf9b12e52155/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_B1_WRITERS_HOTFIX_YES_PACK.text
-YES pack commit: b6722e948c7de9376af32570bdb0cf9b12e52155
+YES PACK: https://github.com/aipify-project/aipify-platform/blob/d1578135d7c53e1eea1b282d3968424733f11d9c/docs/platform/AIPIFY_SALES_PARTNER_STORE_ATTRIBUTION_STAGING_B1_WRITERS_HOTFIX_YES_PACK.text
+YES pack commit: d1578135d7c53e1eea1b282d3968424733f11d9c
