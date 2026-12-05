@@ -1,7 +1,9 @@
 AIPIFY_SUPPORT_COMMUNICATION_OWNER_QA_FINAL_CLOSURE_V3 — Agent3 RESULT
 Date: 2026-12-05
-Branch: agent/communication-center-v1-functional (integrated origin/main @ fdac36a14 + this delta)
+Branch: agent/communication-center-v1-functional @ 1c24ecae4
 Repo: aipify-project/aipify-platform
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+NOTE: gh status/merge GraphQL Forbidden after push — owner merge when checks green.
 
 SCOPE
   Finish existing Support + Communication Center Owner QA — no new architecture.
