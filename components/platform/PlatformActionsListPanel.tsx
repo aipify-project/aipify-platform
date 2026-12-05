@@ -4,12 +4,14 @@ import { useCallback, useEffect, useState } from "react";
 import PlatformActionCard, {
   type PlatformActionCardLabels,
 } from "@/components/platform/PlatformActionCard";
+import { PlatformActionHistoryTable } from "@/components/platform/PlatformActionHistoryTable";
 import {
   parseActionCenterDashboard,
   parsePlatformActions,
   type ActionCenterDashboard,
   type PlatformAction,
 } from "@/lib/platform/action-engine";
+import { filterOperationalActions } from "@/lib/platform/action-history-provenance";
 import { createClient } from "@/lib/supabase/client";
 
 type PlatformActionsListPanelProps = {
@@ -31,11 +33,29 @@ type PlatformActionsListPanelProps = {
     };
     card: PlatformActionCardLabels;
     loadError?: string;
+    historySearch?: string;
+    historyIncludeDemo?: string;
+    historyDemoBadge?: string;
+    historyDemoNote?: string;
+    historyOpenDetails?: string;
+    historyCloseDetails?: string;
+    historyColumns?: {
+      timestamp: string;
+      event: string;
+      customer: string;
+      environment: string;
+      source: string;
+      risk: string;
+      result: string;
+      details: string;
+    };
   };
   showDashboard?: boolean;
   showActions?: boolean;
   /** Parent page owns title/subtitle chrome. */
   hideHeader?: boolean;
+  /** Compact read-only history table (no execute / restore). */
+  historyTable?: boolean;
 };
 
 export default function PlatformActionsListPanel({
@@ -45,6 +65,7 @@ export default function PlatformActionsListPanel({
   showDashboard = false,
   showActions = false,
   hideHeader = false,
+  historyTable = false,
 }: PlatformActionsListPanelProps) {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -132,11 +153,37 @@ export default function PlatformActionsListPanel({
         <p role="alert" className="text-sm text-rose-700">
           {labels.loadError ?? labels.empty}
         </p>
+      ) : historyTable ? (
+        <PlatformActionHistoryTable
+          actions={actions}
+          locale={locale}
+          labels={{
+            searchPlaceholder: labels.historySearch ?? "Search",
+            includeDemo: labels.historyIncludeDemo ?? "Show demo / seed records",
+            demoBadge: labels.historyDemoBadge ?? "Demo",
+            demoNote:
+              labels.historyDemoNote ??
+              "Confirmed seed/demo rows (e.g. Nordic Retail AS, Baltic Commerce) are hidden from operational totals unless enabled.",
+            columns: labels.historyColumns ?? {
+              timestamp: "Timestamp",
+              event: "Event",
+              customer: "Customer",
+              environment: "Environment",
+              source: "Source",
+              risk: "Risk",
+              result: "Result",
+              details: "Details",
+            },
+            openDetails: labels.historyOpenDetails ?? "Details",
+            closeDetails: labels.historyCloseDetails ?? "Close",
+            empty: labels.empty,
+          }}
+        />
       ) : actions.length === 0 ? (
         <p className="text-sm text-gray-500">{labels.empty}</p>
       ) : (
         <div className="space-y-4">
-          {actions.map((action) => (
+          {filterOperationalActions(actions, false).map((action) => (
             <PlatformActionCard
               key={action.id}
               action={action}

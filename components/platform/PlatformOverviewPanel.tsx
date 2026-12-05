@@ -203,17 +203,14 @@ export default function PlatformOverviewPanel({
         setMetrics(payload.metrics);
         setHealthProjection(payload.health ?? null);
 
-        const usable =
-          Boolean(payload.snapshot) ||
-          payload.health?.state === "ready" ||
-          payload.health?.state === "partial";
-
-        if (!usable || payload.loadState === "unavailable" || payload.loadState === "error") {
-          setLoadError(true);
-          return;
-        }
-
-        setPartialLoad(payload.loadState === "partial" || !payload.snapshot);
+        // Authenticated 200 responses always render the Operations shell.
+        // Unavailable / error Core signals use honest banners — not a full-page failure.
+        setPartialLoad(
+          payload.loadState === "partial" ||
+            payload.loadState === "unavailable" ||
+            payload.loadState === "error" ||
+            !payload.snapshot,
+        );
         setLoadError(false);
       } catch {
         if (!cancelled) {
@@ -328,7 +325,9 @@ export default function PlatformOverviewPanel({
           role="status"
           className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-50"
         >
-          {labels.loadErrorMessage}
+          {healthProjection?.reason
+            ? `${labels.note} (${healthProjection.reason})`
+            : labels.note}
           <button
             type="button"
             onClick={() => setReloadToken((token) => token + 1)}

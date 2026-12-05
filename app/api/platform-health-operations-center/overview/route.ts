@@ -49,47 +49,46 @@ export async function GET() {
         );
       }
       if (isMissingRpc(error)) {
-        // Honest unavailable — no fabricated zero KPIs
+        // Honest unavailable — no fabricated zero KPIs; HTTP 200 so UI can render shell
         return NextResponse.json({
           coreContractMissing: true,
+          loadState: "unavailable",
           projection: unavailableOperationsHealthProjection(
             "health_center_rpc_missing",
             "unavailable",
           ),
         });
       }
-      return NextResponse.json(
-        {
-          error: error.message,
-          projection: unavailableOperationsHealthProjection("health_center_read_failed", "error"),
-        },
-        { status: 400 },
-      );
+      // Do not hard-fail the page on Core read errors — return projection for honest UI
+      return NextResponse.json({
+        error: error.message,
+        loadState: "error",
+        coreContractMissing: false,
+        projection: unavailableOperationsHealthProjection("health_center_read_failed", "error"),
+      });
     }
 
     const parsed = parsePlatformHealthOperationsCenter(data);
     if (!parsed) {
-      return NextResponse.json(
-        {
-          error: "Invalid response",
-          projection: unavailableOperationsHealthProjection("health_center_parse_failed", "error"),
-        },
-        { status: 500 },
-      );
+      return NextResponse.json({
+        error: "Invalid response",
+        loadState: "error",
+        coreContractMissing: false,
+        projection: unavailableOperationsHealthProjection("health_center_parse_failed", "error"),
+      });
     }
 
     return NextResponse.json({
       ...parsed,
+      loadState: "ready",
       projection: projectOperationsHealthFromCenter(parsed),
       coreContractMissing: false,
     });
   } catch {
-    return NextResponse.json(
-      {
-        error: "Failed to load platform health operations center",
-        projection: unavailableOperationsHealthProjection("health_center_exception", "error"),
-      },
-      { status: 500 },
-    );
+    return NextResponse.json({
+      error: "Failed to load platform health operations center",
+      loadState: "error",
+      projection: unavailableOperationsHealthProjection("health_center_exception", "error"),
+    });
   }
 }

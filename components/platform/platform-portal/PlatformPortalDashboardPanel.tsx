@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ComponentType } from "react";
 import {
   Activity,
+  AlertTriangle,
   Building2,
   ChevronRight,
+  CreditCard,
   Headset,
   LayoutDashboard,
   Package,
+  ShoppingCart,
   TrendingUp,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -126,6 +130,7 @@ function MetricCard({
   variant = "neutral",
   href,
   actionLabel,
+  icon: Icon,
 }: {
   label: string;
   value: string | number;
@@ -134,12 +139,20 @@ function MetricCard({
   variant?: MetricVariant;
   href?: string;
   actionLabel?: string;
+  icon?: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
 }) {
   const styles = METRIC_VARIANT_STYLES[variant];
   const body = (
     <>
       <div className="flex items-start justify-between gap-3">
-        <dt className={`text-xs font-medium uppercase tracking-wide ${styles.label}`}>{label}</dt>
+        <div className="flex min-w-0 items-start gap-2">
+          {Icon ? (
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7C3AED]">
+              <Icon className="h-3.5 w-3.5" aria-hidden />
+            </span>
+          ) : null}
+          <dt className={`text-xs font-medium uppercase tracking-wide ${styles.label}`}>{label}</dt>
+        </div>
         {variant === "warning" || variant === "danger" || variant === "success" ? (
           <AttentionStatusIcon variant={variant} />
         ) : null}
@@ -792,6 +805,7 @@ export function PlatformPortalDashboardPanel({
           </div>
           <dl className={PlatformLayoutClasses.metricGrid}>
             <MetricCard
+              icon={ShoppingCart}
               label={labels.rolling24hSales}
               value={formatSalesGross(
                 live.rolling24hSalesGross,
@@ -806,6 +820,7 @@ export function PlatformPortalDashboardPanel({
               actionLabel={labels.openAllSales}
             />
             <MetricCard
+              icon={CreditCard}
               label={labels.todaysSales}
               value={formatSalesGross(
                 live.todaysSalesGross,
@@ -820,6 +835,7 @@ export function PlatformPortalDashboardPanel({
               actionLabel={labels.openTodaysSales}
             />
             <MetricCard
+              icon={Users}
               label={labels.todaysNewCustomers}
               value={countText(live.todaysNewCustomers, labels.unavailable)}
               hint={labels.defTodaysNewCustomers}
@@ -829,6 +845,7 @@ export function PlatformPortalDashboardPanel({
               actionLabel={labels.openTodaysNewCustomers}
             />
             <MetricCard
+              icon={Building2}
               label={labels.rolling24hNewCustomers}
               value={countText(live.rolling24hNewCustomers, labels.unavailable)}
               hint={labels.defRolling24hNewCustomers}
@@ -837,35 +854,61 @@ export function PlatformPortalDashboardPanel({
               href="/platform/customers"
               actionLabel={labels.openTodaysNewCustomers}
             />
+            <MetricCard
+              icon={AlertTriangle}
+              label={labels.organizationsRequiringAttention}
+              value={countText(live.organizationsAttention, labels.unavailable)}
+              hint={labels.defAttention}
+              scope={labels.scopeCustomerOrganizations}
+              variant={countCardVariant(live.organizationsAttention)}
+              href="/platform/customers"
+              actionLabel={labels.openCustomers}
+            />
+            <MetricCard
+              icon={Headset}
+              label={labels.criticalSupport}
+              value={countText(live.supportCritical, labels.unavailable)}
+              hint={labels.defSupportCritical}
+              scope={labels.scopeSupportInbox}
+              variant="neutral"
+              href="/platform/support"
+              actionLabel={labels.openSupport}
+            />
           </dl>
 
           {activeTab === "overview" || activeTab === "sales" ? (
-            <div className="mt-5 space-y-4" data-area="sales-period-series">
-              <FinanceCashSeriesChart
-                series={cashSeries}
-                locale={locale}
-                unavailable={
-                  cashSeries?.state === "unavailable"
-                    ? hubLabels.periodSeriesUnavailable
-                    : labels.unavailable
-                }
-                title={hubLabels.salesTrendTitle}
-                hint={
-                  financeMrr?.cashVsAccountingNote ?? PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE
-                }
-                periodLabel={
-                  period === "7d"
-                    ? hubLabels.period7d
-                    : period === "30d"
-                      ? hubLabels.period30d
-                      : hubLabels.period12m
-                }
-              />
-              <div className="rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-700 dark:bg-slate-950">
+            <div
+              className="mt-5 grid gap-4 xl:grid-cols-12"
+              data-area="sales-period-series"
+            >
+              <div className="xl:col-span-8">
+                <FinanceCashSeriesChart
+                  series={cashSeries}
+                  locale={locale}
+                  unavailable={
+                    cashSeries?.state === "unavailable"
+                      ? hubLabels.periodSeriesUnavailable
+                      : labels.unavailable
+                  }
+                  title={hubLabels.salesTrendTitle}
+                  hint={
+                    financeMrr?.cashVsAccountingNote ?? PLATFORM_FINANCE_CASH_VS_ACCOUNTING_NOTE
+                  }
+                  periodLabel={
+                    period === "7d"
+                      ? hubLabels.period7d
+                      : period === "30d"
+                        ? hubLabels.period30d
+                        : hubLabels.period12m
+                  }
+                  verifiedZeroLabel="0"
+                />
+              </div>
+              <div className="xl:col-span-4 rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-700 dark:bg-slate-950">
                 <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                   {hubLabels.mrrArrTitle}
                 </h3>
-                <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                <dl className="mt-3 grid gap-3">
                   <div>
                     <dt className="text-xs uppercase tracking-wide text-slate-500">
                       {hubLabels.mrrLabel}
@@ -897,11 +940,9 @@ export function PlatformPortalDashboardPanel({
                     </dd>
                   </div>
                 </dl>
-                {financeMrr?.mrrDefinition ? (
-                  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                    {financeMrr.mrrDefinition}
-                  </p>
-                ) : null}
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                  {financeMrr?.mrrDefinition ?? hubLabels.mrrArrUnavailable}
+                </p>
                 <Link
                   href="/platform/billing"
                   className="mt-3 inline-flex text-sm font-semibold text-slate-700 underline-offset-2 hover:underline dark:text-slate-200"

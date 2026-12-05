@@ -9112,7 +9112,8 @@
       "deployments": "Publiseringer",
       "websiteVerification": "Nettsideverifisering",
       "verificationHistory": "Historikk",
-      "kompis": "Kompis"
+      "kompis": "Kompis",
+      "actionCenter": "Handlingssenter"
     },
     "auditLogs": {
       "title": "Hendelseslogg",
@@ -9124,7 +9125,23 @@
       "empty": "Ingen plattformhandlinger er registrert ennå.",
       "loadError": "Kunne ikke laste feeden for plattformhandlinger.",
       "retry": "Prøv igjen",
-      "openActions": "Åpne Action Center"
+      "openActions": "Åpne Action Center",
+      "historySearch": "Søk i hendelser",
+      "historyIncludeDemo": "Vis demo-/seed-poster",
+      "historyDemoBadge": "Demo-seed",
+      "historyDemoNote": "Bekreftede seed-rader (Nordic Retail AS, Baltic Commerce og tilhørende action_engine-fixtures) holdes utenfor operative summer med mindre de slås på. Success i seed er ikke bevis på live kjøring.",
+      "historyOpenDetails": "Detaljer",
+      "historyCloseDetails": "Lukk",
+      "historyColumns": {
+        "timestamp": "Tidspunkt",
+        "event": "Hendelse",
+        "customer": "Kunde",
+        "environment": "Miljø",
+        "source": "Kilde",
+        "risk": "Risiko",
+        "result": "Resultat",
+        "details": "Detaljer"
+      }
     },
     "deployments": {
       "title": "Publiseringer",
@@ -9139,6 +9156,16 @@
       "empty": "Ingen plattformoppdateringer er registrert ennå.",
       "loadError": "Kunne ikke laste publiseringshistorikk.",
       "retry": "Prøv igjen"
+    },
+    "actionCenter": {
+      "title": "Handlingssenter",
+      "subtitle": "Ventende godkjenninger, godkjente handlinger som venter på kjøring, og oppfølging ved feil. Godkjenning betyr ikke automatisk kjøring.",
+      "approvalNote": "Fail-closed: ukjent opphav, utløpt godkjenning, manglende adapter eller tillatelse stopper kjøring.",
+      "linkPending": "Venter på godkjenning",
+      "linkApproved": "Godkjente handlinger",
+      "linkFollowUp": "Krever oppfølging",
+      "linkTemplates": "Handlingsmaler",
+      "linkPolicies": "Godkjenningsregler"
     }
   },
   "supportCenter": {
@@ -10187,7 +10214,7 @@
     "period30d": "30 dager",
     "period12m": "12 måneder",
     "periodNote": "Perioden gjelder bare trendserier. Øyeblikksstatus forblir gjeldende.",
-    "periodSeriesUnavailable": "Periodegrafer er utilgjengelige inntil verifiserte salgs- og vekstserier leveres. I dag (Europe/Oslo) og siste 24 timer er fortsatt tilgjengelige.",
+    "periodSeriesUnavailable": "Periodekontant bruker verifisert innbetalt beløp fra Finance — ikke ubekreftede salg.",
     "refresh": "Oppdater",
     "attentionTitle": "Krever din oppmerksomhet",
     "attentionAllClear": "Alt i orden — verifiserte kilder viser ingen handling.",
@@ -10201,7 +10228,7 @@
     "chartTableAlt": "Tabellvisning",
     "chartUnavailableTitle": "Salgstrendgraf utilgjengelig",
     "productRevenueUnavailable": "Produktsalgsstolper er utilgjengelige inntil en verifisert produktsalgsserie er koblet.",
-    "mrrArrUnavailable": "MRR og ARR er utilgjengelige inntil gjentakende avtaleregning er verifisert fra Finance-lesere.",
+    "mrrArrUnavailable": "MRR/ARR utilgjengelig inntil verifiserte gjentakende avtaler finnes i Finance.",
     "supportResolved": "Løste henvendelser",
     "tabs": {
       "overview": "Oversikt",

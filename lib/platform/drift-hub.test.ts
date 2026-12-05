@@ -32,7 +32,7 @@ test("sidebar Drift group keeps three hubs plus system status", () => {
 test("operations hub tabs cover former sidebar destinations", () => {
   assert.deepEqual(
     DRIFT_OPERATIONS_TABS.map((t) => t.id),
-    ["overview", "platformHealth", "installations", "auditLogs", "pilot"],
+    ["overview", "platformHealth", "installations", "actionCenter", "auditLogs", "pilot"],
   );
   assert.deepEqual(
     DRIFT_PUBLISH_VERIFY_TABS.map((t) => t.id),

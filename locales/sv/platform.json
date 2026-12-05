@@ -9383,7 +9383,8 @@
       "deployments": "Publiceringar",
       "websiteVerification": "Webbplatsverifiering",
       "verificationHistory": "Historik",
-      "kompis": "Kompis"
+      "kompis": "Kompis",
+      "actionCenter": "Åtgärdscenter"
     },
     "auditLogs": {
       "title": "Händelselogg",
@@ -9395,7 +9396,23 @@
       "empty": "Inga plattformsåtgärder registrerade ännu.",
       "loadError": "Kunde inte ladda plattformshandlingsfeeden.",
       "retry": "Försök igen",
-      "openActions": "Öppna Action Center"
+      "openActions": "Öppna Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publiceringar",
@@ -9410,6 +9427,16 @@
       "empty": "Inga plattformsuppdateringar registrerade ännu.",
       "loadError": "Kunde inte ladda publiceringshistorik.",
       "retry": "Försök igen"
+    },
+    "actionCenter": {
+      "title": "Åtgärdscenter",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "supportCenter": {

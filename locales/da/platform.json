@@ -8860,7 +8860,8 @@
       "deployments": "Publiceringer",
       "websiteVerification": "Webstedverificering",
       "verificationHistory": "Historik",
-      "kompis": "Kompis"
+      "kompis": "Kompis",
+      "actionCenter": "Handlingscenter"
     },
     "auditLogs": {
       "title": "Hændelseslog",
@@ -8872,7 +8873,23 @@
       "empty": "No platform actions recorded yet.",
       "loadError": "Could not load the platform actions feed.",
       "retry": "Try again",
-      "openActions": "Open Action Center"
+      "openActions": "Open Action Center",
+      "historySearch": "Search events",
+      "historyIncludeDemo": "Show demo / seed records",
+      "historyDemoBadge": "Demo seed",
+      "historyDemoNote": "Confirmed seed rows (Nordic Retail AS, Baltic Commerce and related action_engine fixtures) stay out of operational totals unless enabled. Success in seed data is not proof of live execution.",
+      "historyOpenDetails": "Details",
+      "historyCloseDetails": "Close",
+      "historyColumns": {
+        "timestamp": "Timestamp",
+        "event": "Event",
+        "customer": "Customer",
+        "environment": "Environment",
+        "source": "Source",
+        "risk": "Risk",
+        "result": "Result",
+        "details": "Details"
+      }
     },
     "deployments": {
       "title": "Publiceringer",
@@ -8887,6 +8904,16 @@
       "empty": "Ingen platformopdateringer registreret endnu.",
       "loadError": "Kunne ikke indlæse publiceringshistorik.",
       "retry": "Prøv igen"
+    },
+    "actionCenter": {
+      "title": "Handlingscenter",
+      "subtitle": "Pending approvals, approved actions awaiting execution, and follow-up for failed runs. Approval does not mean automatic execution.",
+      "approvalNote": "Fail-closed: unknown provenance, stale approvals, missing adapters, or missing permission block execution.",
+      "linkPending": "Pending approval",
+      "linkApproved": "Approved actions",
+      "linkFollowUp": "Follow-up required",
+      "linkTemplates": "Action templates",
+      "linkPolicies": "Approval policies"
     }
   },
   "supportCenter": {
