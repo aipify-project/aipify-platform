@@ -207,6 +207,7 @@ export default function KompisWebSalesPage({
 
           <nav className="kompis-web-sales-nav-links" aria-label={labels.nav.product}>
             <a href="#product">{labels.nav.product}</a>
+            <Link href={labels.hrefs.salesPartner}>{labels.nav.salesPartner}</Link>
             <a href="#how">{labels.nav.how}</a>
             <a href="#pricing">{labels.nav.pricing}</a>
             <a href="#faq">{labels.nav.faq}</a>
@@ -264,6 +265,7 @@ export default function KompisWebSalesPage({
         </div>
         <div className="kompis-web-sales-shell kompis-web-sales-mobile-nav" aria-label={labels.nav.product}>
           <a href="#product">{labels.nav.product}</a>
+          <Link href={labels.hrefs.salesPartner}>{labels.nav.salesPartner}</Link>
           <a href="#how">{labels.nav.how}</a>
           <a href="#pricing">{labels.nav.pricing}</a>
           <a href="#faq">{labels.nav.faq}</a>
@@ -438,6 +440,33 @@ export default function KompisWebSalesPage({
                 <span>{item.body}</span>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section
+          className="kompis-web-sales-shell kompis-web-sales-section"
+          id="more-products"
+          aria-labelledby="kompis-web-sales-more-products-title"
+        >
+          <div className="kompis-web-sales-demo-intro">
+            <h2 id="kompis-web-sales-more-products-title" className="kompis-web-sales-section-title">
+              {labels.moreProducts.title}
+            </h2>
+          </div>
+          <div className="kompis-web-sales-demo-grid">
+            <article className="kompis-web-sales-demo-card">
+              <h3>{labels.moreProducts.salesPartnerTitle}</h3>
+              <p className="kompis-web-sales-section-lead">{labels.moreProducts.salesPartnerBody}</p>
+              <div className="kompis-web-sales-cta-row" style={{ marginTop: 16 }}>
+                <Link
+                  href={labels.hrefs.salesPartner}
+                  className="kompis-web-sales-secondary"
+                  {...marketingDataAttr("cta_click", "kompis_web_sales_more_products_sales_partner")}
+                >
+                  {labels.moreProducts.salesPartnerCta}
+                </Link>
+              </div>
+            </article>
           </div>
         </section>
 

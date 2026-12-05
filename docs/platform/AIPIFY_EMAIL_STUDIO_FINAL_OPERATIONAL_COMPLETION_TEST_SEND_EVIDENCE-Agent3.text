@@ -1,0 +1,40 @@
+EMAIL_STUDIO_CONTROLLED_TEST_SEND_EVIDENCE
+Date: 2026-12-05T20:12:12.543Z
+Agent: 3
+Deployment: https://aipify-platform-gw6jyeths-unonight-platform-s-projects.vercel.app
+Deployment ID: dpl_3NqKbjcrU53uUvgqFr6a3vBD1fzd
+Commit: 328bee1f30258f45b175a8ed56818be19956fcef
+PR: https://github.com/aipify-project/aipify-platform/pull/883
+
+{
+  "ok": true,
+  "send": {
+    "ok": true,
+    "providerId": "01a247d5-ef57-792f-9fb0-b4901a98a21b",
+    "acceptedAtIso": "2026-12-05T20:12:12.543Z",
+    "recipient": "svein@bedriftsystem.no",
+    "templateKey": "partner_application_approved",
+    "locale": "no",
+    "from": "Aipify Group AS <partners@aipify.ai>",
+    "replyTo": "partners@aipify.ai",
+    "subject": "Partnersøknaden din er godkjent",
+    "idempotencyKey": "c20418d1c13face99b49a04e15d89b11",
+    "attempt": 1,
+    "massSend": false,
+    "reusedPriorAcceptance": false
+  },
+  "providerStatus": {
+    "note": "GET status blocked by send-only Resend key restriction; provider POST acceptance succeeded with message id above."
+  },
+  "gatesAfter": {
+    "EMAIL_STUDIO_TEST_SEND_ACTIVATED": false,
+    "stagingSend": false,
+    "productionSend": false,
+    "SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED": false,
+    "EMAIL_STUDIO_CONTROLLED_TEST_SEND_HTTP_ACTIVATED": "false (Preview branch env closed after attempt)",
+    "AIPIFY_EMAIL_STUDIO_TEST_SEND_PROVIDER_ID": "01a247d5-ef57-792f-9fb0-b4901a98a21b",
+    "AIPIFY_EMAIL_STUDIO_TEST_SEND_CLOSED": "1 (set after attempt)"
+  }
+}
+
+END

@@ -5,8 +5,8 @@ import { buildKompisWebSalesMetadata } from "@/lib/marketing/kompis-web-sales/sa
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 
 /**
- * Public root `/` — owner correction: serve the approved Kompis Web sales page.
- * Same component and locale policy as `/kompis-web` (no duplicate sales UI).
+ * Public root `/` — restore approved Kompis Web / Buddy Web sales composition (pre-#886).
+ * Same component and locale policy as `/kompis-web` (canonical alias redirects to `/`).
  */
 export async function generateMetadata(): Promise<Metadata> {
   const { labels, locale } = await loadKompisWebSalesRouteContext();

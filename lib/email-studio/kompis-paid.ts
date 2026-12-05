@@ -10,6 +10,7 @@ import {
   DOCUMENTED_MODEL_LIST_PRICES_USD_PER_1M,
 } from "@/lib/platform-kompis/model-routing";
 import { resolveKompisPlannerProfile } from "@/lib/kompis-operator/model-profiles";
+import { isEmailStudioIntelligenceApiKeyConfigured } from "./intelligence-credentials";
 
 export const EMAIL_STUDIO_KOMPIS_PAID_COMPILE_TIME = false as const;
 
@@ -152,14 +153,13 @@ export function preflightEmailStudioKompisPaidRouting(): EmailStudioKompisRoutin
     };
   }
 
-  const apiKeyConfigured = Boolean(
-    process.env.AIPIFY_KOMPIS_AI_API_KEY?.trim() || process.env.OPENAI_API_KEY?.trim(),
-  );
+  const apiKeyConfigured = isEmailStudioIntelligenceApiKeyConfigured();
   if (!apiKeyConfigured) {
     return {
       ok: false,
       reason: "api_key_missing",
-      detail: "AIPIFY_KOMPIS_AI_API_KEY (or OPENAI_API_KEY) required for paid Intelligence leaf.",
+      detail:
+        "Aipify Intelligence Core credential required (AIPIFY_OPENAI_API_KEY or OPENAI_API_KEY). AIPIFY_KOMPIS_AI_API_KEY is optional legacy alias only — no separate AI runtime.",
     };
   }
 

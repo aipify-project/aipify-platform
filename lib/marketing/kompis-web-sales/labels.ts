@@ -6,6 +6,7 @@ export type KompisWebSalesLabels = {
   meta: { title: string; description: string };
   nav: {
     product: string;
+    salesPartner: string;
     how: string;
     pricing: string;
     faq: string;
@@ -14,6 +15,12 @@ export type KompisWebSalesLabels = {
     language: string;
     languageMenu: string;
     languageSwitchFailed: string;
+  };
+  moreProducts: {
+    title: string;
+    salesPartnerTitle: string;
+    salesPartnerBody: string;
+    salesPartnerCta: string;
   };
   hero: {
     eyebrow: string;
@@ -186,6 +193,7 @@ export type KompisWebSalesLabels = {
     growthPartners: "/growth-partners";
     becomeSeller: "/growth-partners#apply";
     certifiedSalesPartner: "/certified-sales-partner";
+    salesPartner: "/sales-partner";
     faq: "/#faq";
     home: "/";
     aipify: "https://aipify.ai";
@@ -235,6 +243,7 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
   const truth = getKompisWebSalesPlanTruth();
   const raw = getSection<Record<string, unknown>>(marketing, "kompisWebSales");
   const nav = (raw.nav ?? {}) as Record<string, unknown>;
+  const moreProducts = (raw.moreProducts ?? {}) as Record<string, unknown>;
   const hero = (raw.hero ?? {}) as Record<string, unknown>;
   const growthPartners = (raw.growthPartners ?? {}) as Record<string, unknown>;
   const signupCard = (raw.signupCard ?? {}) as Record<string, unknown>;
@@ -275,6 +284,7 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
     },
     nav: {
       product: asString(nav.product, "Product"),
+      salesPartner: asString(nav.salesPartner, "Sales Partner"),
       how: asString(nav.how, "How it works"),
       pricing: asString(nav.pricing, "Pricing"),
       faq: asString(nav.faq, "FAQ"),
@@ -283,6 +293,15 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       language: asString(nav.language, "Language"),
       languageMenu: asString(nav.languageMenu, "Choose language"),
       languageSwitchFailed: asString(nav.languageSwitchFailed, "Language switch failed. Please try again."),
+    },
+    moreProducts: {
+      title: asString(moreProducts.title, "Also available from Aipify"),
+      salesPartnerTitle: asString(moreProducts.salesPartnerTitle, "Sales Partner"),
+      salesPartnerBody: asString(
+        moreProducts.salesPartnerBody,
+        "Sales Partner helps merchants build their own seller network for their products — separate from Growth Partners.",
+      ),
+      salesPartnerCta: asString(moreProducts.salesPartnerCta, "Explore Sales Partner"),
     },
     hero: {
       eyebrow: asString(hero.eyebrow, "Aipify Buddy Web"),
@@ -553,6 +572,7 @@ export function parseKompisWebSalesLabels(marketing: MarketingDictionary): Kompi
       growthPartners: "/growth-partners",
       becomeSeller: "/growth-partners#apply",
       certifiedSalesPartner: "/certified-sales-partner",
+      salesPartner: "/sales-partner",
       faq: "/#faq",
       home: "/",
       aipify: "https://aipify.ai",
