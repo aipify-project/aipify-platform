@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { buildLanguageCenterBundle } from "@/lib/global-language-center/center-bundle";
 import { LANGUAGE_CENTER_RPC, interpretLanguageCenterRpcError } from "@/lib/global-language-center/core-rpc";
 import { appendHistory, upsertDraftLocale } from "@/lib/global-language-center/draft-store";
-import { planSupportReplyLocales } from "@/lib/global-language-center/email-locale";
+import { planSupportReplyLocales } from "@/lib/global-language-center/email-studio-locale";
 import type { MetadataLocaleInput } from "@/lib/global-language-center/locale-registry";
 import { runTranslationBatch } from "@/lib/global-language-center/translation-adapter";
 

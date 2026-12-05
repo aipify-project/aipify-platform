@@ -77,10 +77,21 @@ CORRECTION (ordinary code — this Agent 3 branch)
    - Package barrel no longer re-exports coverage/center-bundle scanners
    - API route uses leaf imports for buildLanguageCenterBundle
    - Client panel imports LanguageCenterBundle from center-bundle-types only
-3. Contract tests: 15/15 PASS
-4. Did NOT change vercel.json / TURBOPACK flag (protected config)
-5. Did NOT delete env vars
-6. Did NOT modify lockfiles
+3. Branch-local typecheck defects (validate-deployment early fail ~2–3 min):
+   - translation-provider imported missing TranslationBatchRequest from ./types
+     → fixed to import from translation-adapter
+   - API leaf import typo planSupportReplyLocales from email-locale
+     → corrected to email-studio-locale
+4. Shared Knowledge seed isolation (Agent 5 ordinary pattern, no vercel.json change):
+   - import-seed-content route no longer imports import-seed
+   - import-seed uses runtime require for node:fs/path
+   - Knowledge admin panel uses leaf video helper imports (no barrel)
+5. Contract tests: 15/15 PASS
+6. Did NOT change vercel.json / TURBOPACK flag (protected config)
+   Note: Agent 5 briefly set TURBOPACK=0 → webpack OOM at 16GB compile heap;
+   restored TURBOPACK=1. Keep turbopack; fix graph isolation instead.
+7. Did NOT delete env vars
+8. Did NOT modify lockfiles
 
 ════════════════════════════════════════════════════════════════════════
 REMAINING BLOCKERS

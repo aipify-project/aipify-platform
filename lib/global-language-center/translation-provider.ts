@@ -5,8 +5,12 @@
 
 import { selectModelProfile } from "@/lib/intelligence/router";
 import type { IntelligenceTask } from "@/lib/intelligence/tasks";
-import { TRANSLATION_ADAPTER_POLICY, estimateTranslationBatch } from "./translation-adapter";
-import type { TranslationBatchRequest, TranslationJobEstimate } from "./types";
+import {
+  TRANSLATION_ADAPTER_POLICY,
+  estimateTranslationBatch,
+  type TranslationBatchRequest,
+} from "./translation-adapter";
+import type { TranslationJobEstimate } from "./types";
 
 /** Extends Intelligence tasks without mutating shipped profiles until YES. */
 export const TRANSLATION_INTELLIGENCE_TASK = "content_translation" as const satisfies string;
