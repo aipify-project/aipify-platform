@@ -22,9 +22,9 @@ assert.equal(PLATFORM_PRODUCT_ADMIN_WRITES_ACTIVATED, false);
 assert.equal(SUBSCRIPTION_MUTATIONS_ACTIVATED, false);
 assert.equal(COMMERCIAL_EMAIL_TRANSPORT_ALLOWED, false);
 assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.priceApproved, true);
-assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.approvedAmountMinorNokExVat, 24900);
+assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.approvedAmountMinorNokExVat, 49900);
 assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.stripeBindAllowed, false);
-assert.equal(isDesignPackForbiddenHardcodedPrice(24900), true);
+assert.equal(isDesignPackForbiddenHardcodedPrice(49900), true);
 assert.equal(decideDesignPackAddonPublish().allowed, false);
 assert.equal(
   DESIGN_PACK_AGENT1_CONTRACT.openYesId,

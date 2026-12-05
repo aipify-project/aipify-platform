@@ -1,6 +1,6 @@
 /**
  * Design Pack add-on — Agent 1 commercial contract coordinated with Agent 2.
- * Owner approved 249 NOK one-time ex VAT · per website. Stripe bind still gated.
+ * Owner approved 499 NOK one-time ex VAT · per website (supersedes 249). Stripe bind still gated.
  */
 
 import { DESIGN_PACK_AGENT1_CONTRACT } from "@/lib/kompis-design-pack/agent1-contract";
@@ -74,7 +74,13 @@ export function isDesignPackOwnerApprovedAmount(
 
 /** Reject UI/code that treats the approved amount as a hardcoded customer-facing price string. */
 export function isDesignPackUiHardcodedPriceLeak(source: string): boolean {
-  return /\b249\s*NOK\b/i.test(source) || /\b24900\b/.test(source);
+  // Never hardcode customer-facing Design Pack amounts — Core/catalog owns display.
+  return (
+    /\b249\s*NOK\b/i.test(source) ||
+    /\b24900\b/.test(source) ||
+    /\b499\s*NOK\b/i.test(source) ||
+    /\b49900\b/.test(source)
+  );
 }
 
 /**

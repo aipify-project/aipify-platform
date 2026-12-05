@@ -78,7 +78,7 @@ export const ADMIN_PRODUCT_ARCHITECTURE_MATRIX: readonly AdminProductArchitectur
       "docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql",
     schemaSupportsAdminGrantToday: false,
     notes:
-      "Site-scoped only (installation_id). Org-level admin_provision_commercial_entitlement stays fail-closed. Paid catalog 24900 NOK minor ex VAT one-time after Stripe YES — never hardcoded in UI.",
+      "Site-scoped only (installation_id). Org-level admin_provision_commercial_entitlement stays fail-closed. Paid catalog 49900 NOK minor ex VAT one-time after Stripe YES — never hardcoded in UI.",
   },
   {
     productKey: "future_catalog_product",

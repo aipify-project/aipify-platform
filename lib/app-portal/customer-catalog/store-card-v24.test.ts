@@ -73,6 +73,7 @@ for (const locale of locales) {
   assert.ok(String(catalog.kompisWebBenefit1).length > 2);
   assert.ok(String(catalog.kompisBedriftBenefit1).length > 2);
   assert.ok(String(catalog.designPackBenefit1).length > 2);
+  assert.ok(String(catalog.seeDesignPack).length > 2);
 }
 
 assert.match(

@@ -81,6 +81,14 @@ export async function createAppCommerceCheckout(
       message: "This offer is not available for purchase.",
     };
   }
+  // One-time offers (e.g. Design Pack) stay display-only until a separate checkout YES.
+  if (matched.price.interval === "one_time") {
+    return {
+      ok: false,
+      error: "offer_not_purchasable",
+      message: "One-time purchase is not open yet.",
+    };
+  }
   if (
     matched.product.productKey === "sales_partner_commercial" &&
     input.hasActiveCommercialSalesPartnerLicense === true

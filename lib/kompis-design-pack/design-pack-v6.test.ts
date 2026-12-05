@@ -36,18 +36,20 @@ assert.doesNotMatch(DESIGN_PACK_PRODUCT.learnMoreHref, /\/app\/store\?product=/)
 assert.equal(COMMERCIAL_RUNTIME_MASTER.purchaseCtaAllowed, false);
 assert.equal(DESIGN_PACK_PRODUCT.productKey, DESIGN_PACK_PRODUCT_KEY);
 assert.equal(DESIGN_PACK_PRODUCT.siteScope, "per_site_license");
-assert.equal(DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.amountMinorNokExVat, 24900);
+assert.equal(DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.amountMinorNokExVat, 49900);
 assert.equal(DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.billingKind, "one_time");
 assert.equal(DESIGN_PACK_OWNER_APPROVED_COMMERCIAL.pricePolicyApproved, true);
 assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.priceApproved, true);
 assert.equal(DESIGN_PACK_ADDON_COMMERCIAL_CONTRACT.stripeBindAllowed, false);
-assert.equal(isDesignPackOwnerApprovedAmount(24900), true);
+assert.equal(isDesignPackOwnerApprovedAmount(49900), true);
+assert.equal(isDesignPackOwnerApprovedAmount(24900), false);
 assert.equal(isDesignPackUiHardcodedPriceLeak("Price 249 NOK"), true);
+assert.equal(isDesignPackUiHardcodedPriceLeak("Price 499 NOK"), true);
 assert.equal(isDesignPackUiHardcodedPriceLeak("Aipify Design Pack"), false);
 
 assert.deepEqual(
   decideDesignPackAddonPublish({
-    ownerApprovedAmountMinor: 24900,
+    ownerApprovedAmountMinor: 49900,
     stripePriceId: "price_test",
     stripeBindOwnerYes: true,
     checkoutLiveOwnerYes: true,

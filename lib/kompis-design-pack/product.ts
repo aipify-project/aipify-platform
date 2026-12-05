@@ -16,7 +16,8 @@ export const DESIGN_PACK_CAPABILITY_KEY = KOMPIS_DESIGN_STUDIO_CAPABILITY_KEY;
 /** Owner-approved commercial terms — catalog/Stripe bind still Agent 1 + separate YES. */
 export const DESIGN_PACK_OWNER_APPROVED_COMMERCIAL = {
   productName: "Aipify Design Pack",
-  amountMinorNokExVat: 24900,
+  /** Owner mandate 2026-12-05: 499 NOK supersedes prior 249 NOK policy amount. */
+  amountMinorNokExVat: 49900,
   currency: "NOK",
   vatExcluded: true,
   billingKind: "one_time" as const,
@@ -43,7 +44,7 @@ export const DESIGN_PACK_PRODUCT = {
   manageHref: "/app/website-kompis/design-studio",
   purchaseOwner: "agent_1_central_catalog" as const,
   /** Policy note — never render this string as a customer price without Core variants. */
-  approvedPriceNote: "24900_NOK_minor_ex_vat_one_time_OWNER_APPROVED",
+  approvedPriceNote: "49900_NOK_minor_ex_vat_one_time_OWNER_APPROVED_NOT_STRIPE_LIVE",
   priceHardcoded: false,
   /** CTA stays closed until Agent 1 flips commercial runtime after Stripe bind YES. */
   purchaseCtaAllowed: COMMERCIAL_RUNTIME_MASTER.purchaseCtaAllowed,

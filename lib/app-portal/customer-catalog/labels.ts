@@ -44,6 +44,7 @@ export type CustomerCatalogLabels = {
   oneTime: string;
   perWebsite: string;
   productInfo: string;
+  seeDesignPack: string;
   stateActive: string;
   stateLifetime: string;
   stateNotLicensed: string;
@@ -148,6 +149,7 @@ export function buildCustomerCatalogLabels(t: Translator): CustomerCatalogLabels
     oneTime: pick("oneTime"),
     perWebsite: pick("perWebsite"),
     productInfo: pick("productInfo"),
+    seeDesignPack: pick("seeDesignPack"),
     stateActive: pick("stateActive"),
     stateLifetime: pick("stateLifetime"),
     stateNotLicensed: pick("stateNotLicensed"),
