@@ -1,0 +1,1 @@
+1141528d0c7bb4aa39ab4d2f3b1fc9bebec4587ffe9270ae3912a4abc6135917  docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1.sql

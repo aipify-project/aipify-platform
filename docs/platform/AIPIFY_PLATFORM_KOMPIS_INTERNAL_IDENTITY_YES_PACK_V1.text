@@ -81,7 +81,8 @@ ARCHITECTURE CHOICE (existing Core only)
 ════════════════════════════════════════════════════════════════════════
 ARTIFACTS + SHA256 (fill after commit; verify before apply)
 ════════════════════════════════════════════════════════════════════════
-Package commit: PENDING_PUSH (filled immediately after first push of this pack)
+Package commit (SQL + runner + CSV instructions): 5ee91ee4541f3894f17eefb234fc00f60ad2c3dd
+Seal commit (this YES pack + sha256 sidecars): see git history tip after push
 Repo: https://github.com/aipify-project/aipify-platform
 
 Stable content hashes (SQL / runner / CSV instructions — re-hash YES pack after commit-link seal):
@@ -91,36 +92,36 @@ Stable content hashes (SQL / runner / CSV instructions — re-hash YES pack afte
    Mirror: supabase/migrations/candidates/20261205180000_staging_aipify_group_internal_identity_v1.sql
    Mirror: docs/sql-candidates/20261205180000_staging_aipify_group_internal_identity_v1.sql
    SHA256: fe6fd6d55eb8567651b98e3a8d6e393ce9f40aeac9c703eaca1f711c1c7a1c0a
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/docs/platform/sql-candidates/20261205180000_staging_aipify_group_internal_identity_v1.sql
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/docs/platform/sql-candidates/20261205180000_staging_aipify_group_internal_identity_v1.sql
 
 2) Rollback / recovery
    Path: docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1.sql
    SHA256: cfa37e53c04bc482a1995b1504f665b98a469c6cabf9dec1dc693fcae4bf1f7e
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1.sql
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/docs/platform/sql-candidates/staging_aipify_group_internal_identity_rollback_v1.sql
 
 3) Read-only verify
    Path: docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1.sql
    SHA256: 1141528d0c7bb4aa39ab4d2f3b1fc9bebec4587ffe9270ae3912a4abc6135917
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1.sql
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/docs/platform/sql-candidates/staging_aipify_group_internal_identity_verify_readonly_v1.sql
 
 4) YES PACK (this file)
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
-   SHA256: PENDING_SEAL (recomputed after GitHub commit links are written)
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
+   SHA256: see docs/platform/sql-candidates/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.sha256.txt
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/docs/platform/AIPIFY_PLATFORM_KOMPIS_INTERNAL_IDENTITY_YES_PACK_V1.text
 
 5) RESULT (updated continuously)
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_FAQ_ISOLATION_RESULT.text
 
 6) CSV owner instructions
    Path: docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
    SHA256: d33422c015e03ce509e4febb1119296e82c54bfb270f1dc5334e8587b9bf21d2
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/docs/platform/AIPIFY_PLATFORM_KOMPIS_KNOWLEDGE_CSV_OWNER_IMPORT_INSTRUCTIONS.text
 
 7) Isolation runner
    Path: scripts/aipify-internal-identity-staging-isolation-runner.mjs
    SHA256: 5a3d2956b9837e066d97299a521c4d992273a958a4ad113d5701e8fe0dfa55dc
-   Link: https://github.com/aipify-project/aipify-platform/blob/PENDING_PUSH/scripts/aipify-internal-identity-staging-isolation-runner.mjs
+   Link: https://github.com/aipify-project/aipify-platform/blob/5ee91ee4541f3894f17eefb234fc00f60ad2c3dd/scripts/aipify-internal-identity-staging-isolation-runner.mjs
 
 ════════════════════════════════════════════════════════════════════════
 APPLY ORDER (after exact YES)
