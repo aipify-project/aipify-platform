@@ -67,6 +67,9 @@ YES rollback_shopify_production_durable_compliance_qbcqoixhrvhnuwphefvw
 ────────────────────────────────────────
 GITHUB / IMMUTABLE COMMIT
 ────────────────────────────────────────
-Filled after push.
+Commit: bfef9a498cc1cf22dbc90ab34a8879332a392dcb
+https://github.com/aipify-project/aipify-platform/commit/bfef9a498cc1cf22dbc90ab34a8879332a392dcb
+YES pack: https://github.com/aipify-project/aipify-platform/blob/bfef9a498cc1cf22dbc90ab34a8879332a392dcb/docs/platform/AIPIFY_SHOPIFY_PRODUCTION_DURABLE_COMPLIANCE_YES_PACK.text
+Staging apply RESULT: https://github.com/aipify-project/aipify-platform/blob/bfef9a498cc1cf22dbc90ab34a8879332a392dcb/docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_APPLY_RESULT.text
 
 END OF PRODUCTION YES PACK.
