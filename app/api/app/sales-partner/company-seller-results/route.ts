@@ -79,7 +79,7 @@ export async function GET(request: Request) {
       ok: Boolean(results?.ok),
       results,
       coreReady: true,
-      handoff: "agent4_company_seller_results_v2",
+      handoff: "agent4_company_seller_results_v3",
     });
   } catch {
     return NextResponse.json(
