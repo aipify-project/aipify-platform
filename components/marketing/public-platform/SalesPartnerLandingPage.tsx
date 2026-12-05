@@ -11,6 +11,7 @@ import {
 } from "@/lib/marketing/public-platform/plans";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import "@/components/marketing/kompis-web-sales/kompis-web-sales.css";
+import "./sales-partner-landing.css";
 
 type Props = {
   chromeLabels: KompisWebSalesLabels;
@@ -28,11 +29,20 @@ const LEVEL_LABELS: Record<string, string> = {
 
 const SP_VISUAL = "/brand/sales-partner-product-visual.png";
 const HERO_GLOW = "/website-kompis/dashboard/kompis_hero_glow_premium_v2.png";
+const SHOPIFY_MARK = "/branding/commerce-integrations/shopify-mark.svg";
+const WOO_MARK = "/branding/commerce-integrations/woocommerce-mark.svg";
 
 const SEGMENT_ICONS = [
   <path key="e" d="M4 7h16v12H4V7Zm2 2v8h12V9H6Zm3-5h6v2H9V4Z" fill="currentColor" />,
   <path key="c" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 10c4.4 0 8 2.2 8 5v1H4v-1c0-2.8 3.6-5 8-5Z" fill="currentColor" />,
   <path key="b" d="M3 19V9l9-5 9 5v10H3Zm2-2h14v-7.2L12 6.2 5 9.8V17Z" fill="currentColor" />,
+];
+
+const BENEFIT_ICONS = [
+  <path key="r" d="M4 12a8 8 0 1 1 16 0H4Zm8-6a6 6 0 0 0-5.65 4h11.3A6 6 0 0 0 12 6Z" fill="currentColor" />,
+  <path key="br" d="M5 4h14v4H5V4Zm1 6h12v10H6V10Zm3 2v6h6v-6H9Z" fill="currentColor" />,
+  <path key="co" d="M12 3 4 7v4c0 5 3.4 9.4 8 10 4.6-.6 8-5 8-10V7l-8-4Zm0 2.2 6 3v3.5c0 3.7-2.4 7-6 7.7-3.6-.7-6-4-6-7.7V8.2l6-3Z" fill="currentColor" />,
+  <path key="ws" d="M4 5h7v14H4V5Zm9 0h7v6h-7V5Zm0 8h7v6h-7v-6Z" fill="currentColor" />,
 ];
 
 function PlanCheckIcon() {
@@ -51,18 +61,27 @@ function PlanCheckIcon() {
   );
 }
 
+function FaqChevron() {
+  return (
+    <svg className="sp-faq-chevron" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, appName }: Props) {
   const sp = labels.salesPartner;
   const plans = buildPublicSalesPartnerPlanCards();
-  const segments = [sp.segmentEcommerce, sp.segmentCreators, sp.segmentBusiness];
-  const benefits = [sp.benefitReach, sp.benefitBrand, sp.benefitCommission, sp.benefitCentral];
-  const demoCards = [
-    { title: sp.experienceTitle, body: sp.experienceBody },
-    { title: sp.commissionTitle, body: sp.commissionBody },
-    { title: sp.emailStudioTitle, body: sp.emailStudioBody },
-    { title: sp.kompisTitle, body: sp.kompisBody },
-    { title: sp.analyticsTitle, body: sp.analyticsBody },
-    { title: sp.networkTitle, body: sp.networkBody },
+  const segments = [
+    { title: sp.segmentEcommerceTitle, body: sp.segmentEcommerce, icon: SEGMENT_ICONS[0] },
+    { title: sp.segmentCreatorsTitle, body: sp.segmentCreators, icon: SEGMENT_ICONS[1] },
+    { title: sp.segmentBusinessTitle, body: sp.segmentBusiness, icon: SEGMENT_ICONS[2] },
+  ];
+  const benefits = [
+    { title: sp.benefitReachTitle, body: sp.benefitReach, icon: BENEFIT_ICONS[0] },
+    { title: sp.benefitBrandTitle, body: sp.benefitBrand, icon: BENEFIT_ICONS[1] },
+    { title: sp.benefitCommissionTitle, body: sp.benefitCommission, icon: BENEFIT_ICONS[2] },
+    { title: sp.benefitCentralTitle, body: sp.benefitCentral, icon: BENEFIT_ICONS[3] },
   ];
 
   return (
@@ -71,10 +90,10 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
       locale={locale}
       appName={appName}
       showTitle={false}
-      mainClassName=" "
+      mainClassName="sp-landing"
     >
-      <section className="kompis-web-sales-shell kompis-web-sales-hero" aria-labelledby="sp-title">
-        <div className="kompis-web-sales-hero-copy">
+      <section className="kompis-web-sales-shell sp-hero" aria-labelledby="sp-title">
+        <div className="sp-hero-copy">
           <p className="kompis-web-sales-eyebrow">{sp.eyebrow}</p>
           <h1 id="sp-title" className="kompis-web-sales-display">
             {sp.title}
@@ -95,152 +114,148 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           </div>
         </div>
 
-        <div className="kompis-web-sales-mascot-stage">
-          <div className="kompis-web-sales-mascot-glow" aria-hidden="true" />
+        <div className="sp-hero-visual" aria-hidden="true">
+          <div className="kompis-web-sales-mascot-glow" />
           <Image
             src={HERO_GLOW}
             alt=""
-            width={520}
-            height={292}
+            width={560}
+            height={320}
             className="kompis-web-sales-mascot-glow-img"
             priority
           />
           <Image
-            className="kompis-web-sales-mascot"
+            className="sp-hero-product"
             src={SP_VISUAL}
             alt=""
-            width={420}
-            height={320}
+            width={640}
+            height={480}
             priority
-            style={{ objectFit: "contain" }}
           />
         </div>
       </section>
 
-      <section className="kompis-web-sales-shell kompis-web-sales-section" aria-labelledby="sp-segments">
-        <div className="kompis-web-sales-demo-intro">
-          <h2 id="sp-segments" className="kompis-web-sales-section-title">
-            {sp.segmentsTitle}
-          </h2>
+      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-segments">
+        <div className="sp-section-head">
+          <h2 id="sp-segments">{sp.segmentsTitle}</h2>
         </div>
-        <div className="kompis-web-sales-feature-strip">
-          {segments.map((body, index) => (
-            <article key={body} className="kompis-web-sales-feature-item">
+        <div className="sp-card-grid is-3">
+          {segments.map((item) => (
+            <article key={item.title} className="sp-card">
               <span className="kompis-web-sales-feature-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">{SEGMENT_ICONS[index]}</svg>
+                <svg viewBox="0 0 24 24">{item.icon}</svg>
               </span>
-              <span>{body}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="kompis-web-sales-shell kompis-web-sales-section" aria-labelledby="sp-benefits">
-        <div className="kompis-web-sales-demo-intro">
-          <h2 id="sp-benefits" className="kompis-web-sales-section-title">
-            {sp.benefitsTitle}
-          </h2>
+      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-benefits">
+        <div className="sp-section-head">
+          <h2 id="sp-benefits">{sp.benefitsTitle}</h2>
         </div>
-        <div className="kompis-web-sales-how-grid">
-          {benefits.map((text) => (
-            <article key={text} className="kompis-web-sales-how-card">
-              <p>{text}</p>
+        <div className="sp-card-grid is-4">
+          {benefits.map((item) => (
+            <article key={item.title} className="sp-card">
+              <span className="kompis-web-sales-feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">{item.icon}</svg>
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="kompis-web-sales-shell kompis-web-sales-section" aria-labelledby="sp-integrations">
-        <div className="kompis-web-sales-demo-intro">
-          <h2 id="sp-integrations" className="kompis-web-sales-section-title">
-            {sp.integrationsTitle}
-          </h2>
-          <p className="kompis-web-sales-section-lead">{sp.shopifyStatus}</p>
-          <p className="kompis-web-sales-note">{sp.tiktokOmittedNote}</p>
+      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-integrations">
+        <div className="sp-section-head">
+          <h2 id="sp-integrations">{sp.integrationsTitle}</h2>
+        </div>
+        <div className="sp-card-grid is-3">
+          <article className="sp-card">
+            <Image src={SHOPIFY_MARK} alt="" width={40} height={40} className="sp-integration-logo" />
+            <h3>{sp.integrationsShopifyTitle}</h3>
+            <p>{sp.shopifyStatus}</p>
+            <span className="sp-status">{sp.illustrationBadge}</span>
+          </article>
+          <article className="sp-card">
+            <Image src={WOO_MARK} alt="" width={40} height={40} className="sp-integration-logo" />
+            <h3>{sp.integrationsWooTitle}</h3>
+            <p>{sp.wooCommerceStatus}</p>
+            <span className="sp-status">{sp.illustrationBadge}</span>
+          </article>
+          <article className="sp-card">
+            <span className="kompis-web-sales-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 7h16v3H4V7Zm0 5h10v7H4v-7Zm12 0h4v7h-4v-7Z" fill="currentColor" />
+              </svg>
+            </span>
+            <h3>{sp.commissionTitle}</h3>
+            <p>{sp.commissionBody}</p>
+          </article>
         </div>
       </section>
 
-      <section
-        className="kompis-web-sales-shell kompis-web-sales-section"
-        id="how"
-        aria-labelledby="sp-how"
-      >
-        <div className="kompis-web-sales-how">
-          <div className="kompis-web-sales-how-copy">
-            <h2 id="sp-how">{sp.howTitle}</h2>
-          </div>
-          <div className="kompis-web-sales-how-grid">
-            {sp.howSteps.map((step, index) => (
-              <article key={step} className="kompis-web-sales-how-card">
-                <div className="kompis-web-sales-how-card-top">
-                  <span className="kompis-web-sales-step-index">{index + 1}</span>
-                </div>
-                <p>{step}</p>
-              </article>
-            ))}
-          </div>
+      <section className="kompis-web-sales-shell sp-section" id="how" aria-labelledby="sp-how">
+        <div className="sp-section-head">
+          <h2 id="sp-how">{sp.howTitle}</h2>
         </div>
-      </section>
-
-      <section className="kompis-web-sales-shell kompis-web-sales-section" aria-labelledby="sp-demo">
-        <div className="kompis-web-sales-demo-intro">
-          <h2 id="sp-demo" className="kompis-web-sales-section-title">
-            {sp.experienceTitle}
-          </h2>
-          <span className="kompis-web-sales-badge">{sp.illustrationBadge}</span>
-        </div>
-        <div className="kompis-web-sales-demo-grid">
-          {demoCards.map((card) => (
-            <article key={card.title} className="kompis-web-sales-demo-card">
-              <h3>{card.title}</h3>
-              <p className="kompis-web-sales-section-lead">{card.body}</p>
+        <div className="sp-how-grid">
+          {sp.howSteps.map((step, index) => (
+            <article key={step} className="kompis-web-sales-how-card">
+              <div className="kompis-web-sales-how-card-top">
+                <span className="kompis-web-sales-step-index">{index + 1}</span>
+              </div>
+              <p>{step}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section
-        className="kompis-web-sales-shell kompis-web-sales-section"
-        id="calculator"
-        aria-labelledby="sp-calc"
-      >
-        <div className="kompis-web-sales-demo-intro">
-          <h2 id="sp-calc" className="kompis-web-sales-section-title">
-            {sp.calculatorTitle}
-          </h2>
-          <p className="kompis-web-sales-section-lead">{sp.calculatorSubtitle}</p>
+      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-experience">
+        <div className="sp-section-head">
+          <h2 id="sp-experience">{sp.experienceTitle}</h2>
+          <p>{sp.experienceBody}</p>
+        </div>
+        <div className="sp-experience-grid">
+          <article className="sp-card">
+            <Image src={SP_VISUAL} alt="" width={420} height={240} style={{ width: "100%", height: "auto", borderRadius: 12 }} />
+            <h3>{sp.experienceAdminTitle}</h3>
+            <p>{sp.experienceAdminBody}</p>
+          </article>
+          <article className="sp-card">
+            <span className="kompis-web-sales-badge">{sp.illustrationBadge}</span>
+            <h3>{sp.experienceSellerTitle}</h3>
+            <p>{sp.experienceSellerBody}</p>
+            <p>{sp.emailStudioBody}</p>
+            <p>{sp.analyticsBody}</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="kompis-web-sales-shell sp-section" id="calculator" aria-labelledby="sp-calc">
+        <div className="sp-section-head">
+          <h2 id="sp-calc">{sp.calculatorTitle}</h2>
+          <p>{sp.calculatorSubtitle}</p>
         </div>
         <SalesPartnerCalculator labels={sp} locale={locale} />
       </section>
 
-      <section
-        className="kompis-web-sales-shell kompis-web-sales-section"
-        id="plans"
-        aria-labelledby="sp-plans"
-      >
-        <div className="kompis-web-sales-pricing">
-          <div className="kompis-web-sales-pricing-copy">
-            <h2 id="sp-plans">{sp.plansTitle}</h2>
-            <p className="kompis-web-sales-pricing-lead">{sp.plansSubtitle}</p>
-            <p className="kompis-web-sales-note">{sp.plansPriceUnavailable}</p>
-          </div>
-          <div className="kompis-web-sales-plans">
-            {plans.map((plan) => (
-              <article
-                key={plan.levelKey}
-                className={
-                  plan.bestChoice
-                    ? "kompis-web-sales-plan kompis-web-sales-plan-featured"
-                    : "kompis-web-sales-plan kompis-web-sales-plan-standard"
-                }
-              >
-                {plan.bestChoice ? (
-                  <span className="kompis-web-sales-plan-badge">{sp.plansBestChoice}</span>
-                ) : (
-                  <span className="kompis-web-sales-plan-tagline">
-                    {LEVEL_LABELS[plan.levelKey] ?? plan.levelKey}
-                  </span>
-                )}
+      <section className="kompis-web-sales-shell sp-section" id="plans" aria-labelledby="sp-plans">
+        <div className="sp-section-head">
+          <h2 id="sp-plans">{sp.plansTitle}</h2>
+          <p>{sp.plansSubtitle}</p>
+        </div>
+        <div className="sp-plans-grid">
+          {plans.map((plan) => (
+            <article
+              key={plan.levelKey}
+              className={`kompis-web-sales-plan sp-plan${plan.bestChoice ? " kompis-web-sales-plan-featured sp-plan-featured" : ""}`}
+            >
+              {plan.bestChoice ? <span className="sp-ribbon">{sp.plansBestChoice}</span> : null}
+              <div className="sp-plan-body">
                 <h3>{LEVEL_LABELS[plan.levelKey] ?? plan.levelKey}</h3>
                 <p className="kompis-web-sales-plan-figure">
                   <span className="kompis-web-sales-plan-figure-num">{plan.maxActiveSellers}</span>
@@ -248,17 +263,15 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                     {sp.plansSellers.replace("{count}", "").trim() || "sellers"}
                   </span>
                 </p>
-                <p className="kompis-web-sales-hint">
-                  {sp.plansExVatHint}: {plan.referencePriceMajorNokExVat}
-                </p>
+                <p className="kompis-web-sales-hint">{sp.plansPriceUnavailable}</p>
                 <ul className="kompis-web-sales-plan-features">
                   <li>
                     <PlanCheckIcon />
-                    <span>{sp.plansSellers.replace("{count}", String(plan.maxActiveSellers))}</span>
+                    <span>{sp.plansFeatureSame}</span>
                   </li>
                   <li>
                     <PlanCheckIcon />
-                    <span>{sp.plansPriceUnavailable}</span>
+                    <span>{sp.plansFeatureCapacity.replace("{count}", String(plan.maxActiveSellers))}</span>
                   </li>
                 </ul>
                 <Link
@@ -272,25 +285,22 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
                 >
                   {sp.plansInterestCta}
                 </Link>
-              </article>
-            ))}
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section
-        className="kompis-web-sales-shell kompis-web-sales-section"
-        id="faq"
-        aria-labelledby="sp-faq"
-      >
-        <h2 id="sp-faq" className="kompis-web-sales-section-title">
-          {sp.faqTitle}
-        </h2>
-        <div className="kompis-web-sales-faq-grid" style={{ marginTop: 18 }}>
+      <section className="kompis-web-sales-shell sp-section" id="faq" aria-labelledby="sp-faq">
+        <div className="sp-section-head">
+          <h2 id="sp-faq">{sp.faqTitle}</h2>
+        </div>
+        <div className="sp-faq-grid">
           {sp.faqs.map((item) => (
             <details key={item.q} className="kompis-web-sales-faq-item">
               <summary>
                 <span>{item.q}</span>
+                <FaqChevron />
               </summary>
               <p>{item.a}</p>
             </details>
@@ -298,25 +308,27 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
         </div>
       </section>
 
-      <section className="kompis-web-sales-shell kompis-web-sales-section" aria-labelledby="sp-trust">
-        <h2 id="sp-trust" className="kompis-web-sales-section-title">
-          {sp.trustTitle}
-        </h2>
-        <p className="kompis-web-sales-section-lead">{sp.trustBody}</p>
+      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-trust">
+        <div className="sp-section-head">
+          <h2 id="sp-trust">{sp.trustTitle}</h2>
+          <p>{sp.trustBody}</p>
+        </div>
       </section>
 
-      <section className="kompis-web-sales-shell kompis-web-sales-section" aria-labelledby="sp-final">
+      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-final">
         <div className="kompis-web-sales-final">
-          <h2 id="sp-final">{sp.finalTitle}</h2>
-          <p>{sp.finalBody}</p>
-          <div className="kompis-web-sales-cta-row">
-            <Link
-              href={labels.hrefs.contact}
-              className="kompis-web-sales-primary"
-              {...marketingDataAttr("cta_click", "sales_partner_final_interest")}
-            >
-              {sp.finalCta}
-            </Link>
+          <div>
+            <h2 id="sp-final">{sp.finalTitle}</h2>
+            <p>{sp.finalBody}</p>
+            <div className="kompis-web-sales-cta-row">
+              <Link
+                href={labels.hrefs.contact}
+                className="kompis-web-sales-primary"
+                {...marketingDataAttr("cta_click", "sales_partner_final_interest")}
+              >
+                {sp.finalCta}
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -59,6 +59,12 @@ const root = process.cwd();
   assert.ok(labels.salesPartner.faqs.length >= 3);
   assert.ok(labels.salesPartner.howSteps.length >= 7);
   assert.ok(labels.salesPartner.integrationsTitle.length > 0);
+  assert.match(labels.salesPartner.benefitsTitle, /What You Gain|Det du får/i);
+  assert.match(labels.salesPartner.plansTitle, /Capacity Packages|Kapasitet/i);
+  assert.doesNotMatch(labels.salesPartner.shopifyStatus, /not labeled approved|internal future/i);
+  assert.doesNotMatch(labels.salesPartner.finalBody, /inventing checkout/i);
+  assert.ok(labels.salesPartner.experienceAdminTitle.length > 0);
+  assert.ok(labels.salesPartner.plansFeatureSame.length > 0);
 
   const sales = parseKompisWebSalesLabels(marketing as never);
   assert.equal(sales.hrefs.salesPartner, "/sales-partner");
@@ -83,7 +89,11 @@ const root = process.cwd();
   );
   assert.match(spLanding, /KompisWebSalesChrome/);
   assert.match(spLanding, /sales-partner-product-visual/);
+  assert.match(spLanding, /sp-ribbon/);
+  assert.match(spLanding, /sp-plans-grid/);
+  assert.match(spLanding, /sp-hero/);
   assert.doesNotMatch(spLanding, /PublicPlatformChrome/);
+  assert.doesNotMatch(spLanding, /internal future idea/i);
 }
 
 console.log("public-platform.contract.test.ts: PASS");

@@ -49,18 +49,29 @@ export type SalesPartnerLandingLabels = {
   networkTitle: string;
   networkBody: string;
   benefitsTitle: string;
+  benefitReachTitle: string;
   benefitReach: string;
+  benefitBrandTitle: string;
   benefitBrand: string;
+  benefitCommissionTitle: string;
   benefitCommission: string;
+  benefitCentralTitle: string;
   benefitCentral: string;
   segmentsTitle: string;
+  segmentEcommerceTitle: string;
   segmentEcommerce: string;
+  segmentCreatorsTitle: string;
   segmentCreators: string;
+  segmentBusinessTitle: string;
   segmentBusiness: string;
   howTitle: string;
   howSteps: string[];
   experienceTitle: string;
   experienceBody: string;
+  experienceAdminTitle: string;
+  experienceAdminBody: string;
+  experienceSellerTitle: string;
+  experienceSellerBody: string;
   commissionTitle: string;
   commissionBody: string;
   emailStudioTitle: string;
@@ -84,6 +95,8 @@ export type SalesPartnerLandingLabels = {
   plansSubtitle: string;
   plansBestChoice: string;
   plansSellers: string;
+  plansFeatureSame: string;
+  plansFeatureCapacity: string;
   plansInterestCta: string;
   plansPriceUnavailable: string;
   plansExVatHint: string;
@@ -96,7 +109,10 @@ export type SalesPartnerLandingLabels = {
   finalCta: string;
   distinctFromGrowth: string;
   shopifyStatus: string;
+  wooCommerceStatus: string;
   integrationsTitle: string;
+  integrationsShopifyTitle: string;
+  integrationsWooTitle: string;
   illustrationBadge: string;
   tiktokOmittedNote: string;
 };
@@ -216,39 +232,58 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
         sp.networkBody,
         "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without turning Aipify into a multi-level recruitment scheme.",
       ),
-      benefitsTitle: str(sp.benefitsTitle, "What you gain"),
+      benefitsTitle: str(sp.benefitsTitle, "What You Gain"),
+      benefitReachTitle: str(sp.benefitReachTitle, "Wider reach"),
       benefitReach: str(sp.benefitReach, "Reach more buyers through trusted people who already talk to your market."),
+      benefitBrandTitle: str(sp.benefitBrandTitle, "Your brand"),
       benefitBrand: str(sp.benefitBrand, "Keep your own brand on recruitment pages and seller materials."),
+      benefitCommissionTitle: str(sp.benefitCommissionTitle, "Clear commissions"),
       benefitCommission: str(
         sp.benefitCommission,
         "Configure legitimate single-level product commissions — not recruitment fees or downline rewards.",
       ),
+      benefitCentralTitle: str(sp.benefitCentralTitle, "One workspace"),
       benefitCentral: str(sp.benefitCentral, "Manage sellers, products, and results from one workspace."),
-      segmentsTitle: str(sp.segmentsTitle, "Built for three kinds of teams"),
+      segmentsTitle: str(sp.segmentsTitle, "Built for Three Kinds of Teams"),
+      segmentEcommerceTitle: str(sp.segmentEcommerceTitle, "Online stores"),
       segmentEcommerce: str(
         sp.segmentEcommerce,
-        "E-commerce — expand reach with affiliate-style sellers on supported commerce channels.",
+        "Expand reach with sellers on supported commerce channels.",
       ),
+      segmentCreatorsTitle: str(sp.segmentCreatorsTitle, "Creators and influencers"),
       segmentCreators: str(
         sp.segmentCreators,
-        "Creators and influencers — promote products from supported stores with trackable links.",
+        "Promote products from supported stores with trackable links.",
       ),
+      segmentBusinessTitle: str(sp.segmentBusinessTitle, "Businesses"),
       segmentBusiness: str(
         sp.segmentBusiness,
-        "Businesses — build an ambassador or partner sales layer around your offerings.",
+        "Build an ambassador or partner sales layer around your offerings.",
       ),
-      howTitle: str(sp.howTitle, "How it works"),
+      howTitle: str(sp.howTitle, "How It Works"),
       howSteps: strList(sp.howSteps, [
-        "Connect a supported store or configure products in Aipify.",
-        "Set products, capacity, and commission rules.",
-        "Recruit and approve sellers.",
-        "Share branded links and materials.",
-        "Track verified sales and settle commissions honestly.",
+        "Connect a supported store or configure supported products in Aipify.",
+        "Import draft products and review them before they go live.",
+        "Configure product and variant commissions.",
+        "Brand and publish a recruitment page where authorized.",
+        "Approve sellers within your seat allowance.",
+        "Share seller-specific links and materials.",
+        "Follow verified sales and review commissions.",
       ]),
-      experienceTitle: str(sp.experienceTitle, "Seller and admin experience"),
+      experienceTitle: str(sp.experienceTitle, "Seller and Admin Experience"),
       experienceBody: str(
         sp.experienceBody,
-        "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results — without APP admin privileges.",
+        "Merchants manage capacity and branding. Sellers get a clear workspace for links, materials, and results.",
+      ),
+      experienceAdminTitle: str(sp.experienceAdminTitle, "For your business"),
+      experienceAdminBody: str(
+        sp.experienceAdminBody,
+        "Configure capacity, branding, products, commissions, and seller approvals in one place.",
+      ),
+      experienceSellerTitle: str(sp.experienceSellerTitle, "For your sellers"),
+      experienceSellerBody: str(
+        sp.experienceSellerBody,
+        "Sellers receive their own links, materials, and results for the products you approve.",
       ),
       commissionTitle: str(sp.commissionTitle, "Commissions and attribution"),
       commissionBody: str(
@@ -258,17 +293,17 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       emailStudioTitle: str(sp.emailStudioTitle, "Email Studio"),
       emailStudioBody: str(
         sp.emailStudioBody,
-        "Prepare branded partner emails in APP. Sending stays gated until authorized — drafts never pretend a message was delivered.",
+        "Prepare branded partner emails in Aipify before your team sends them.",
       ),
       kompisTitle: str(sp.kompisTitle, "Companion assistance"),
       kompisBody: str(
         sp.kompisBody,
-        "Aipify Companion can explain products, capacity, and next steps using published public knowledge — never private tenant data.",
+        "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
       ),
       analyticsTitle: str(sp.analyticsTitle, "Analytics"),
       analyticsBody: str(
         sp.analyticsBody,
-        "Follow program activity with honest empty and unavailable states when sources are not live.",
+        "Follow program activity with clear availability when data sources are connected.",
       ),
       calculatorTitle: str(sp.calculatorTitle, "Illustrative turnover calculator"),
       calculatorSubtitle: str(
@@ -287,17 +322,19 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       ),
       calculatorExample10: str(sp.calculatorExample10, "Example: 10 sellers"),
       calculatorExample50: str(sp.calculatorExample50, "Example: 50 sellers"),
-      plansTitle: str(sp.plansTitle, "Capacity packages"),
+      plansTitle: str(sp.plansTitle, "Capacity Packages"),
       plansSubtitle: str(
         sp.plansSubtitle,
-        "Same product capabilities — seller capacity differs. Live checkout opens when payment gates are confirmed.",
+        "Every package includes the same Sales Partner capabilities. Capacity is what changes.",
       ),
-      plansBestChoice: str(sp.plansBestChoice, "Best choice"),
+      plansBestChoice: str(sp.plansBestChoice, "Best Choice"),
       plansSellers: str(sp.plansSellers, "{count} sellers"),
+      plansFeatureSame: str(sp.plansFeatureSame, "Same Sales Partner capabilities"),
+      plansFeatureCapacity: str(sp.plansFeatureCapacity, "Up to {count} active sellers"),
       plansInterestCta: str(sp.plansInterestCta, "Request this package"),
       plansPriceUnavailable: str(
         sp.plansPriceUnavailable,
-        "Purchase price publishes when checkout is available. Reference capacity is shown now.",
+        "Price publishes when purchase is available. Capacity is shown now.",
       ),
       plansExVatHint: str(sp.plansExVatHint, "Reference monthly amount excl. VAT (when published)"),
       faqTitle: str(sp.faqTitle, "Sales Partner FAQ"),
@@ -310,7 +347,7 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       finalTitle: str(sp.finalTitle, "Ready to build your sales team?"),
       finalBody: str(
         sp.finalBody,
-        "Tell us which capacity package fits. We will confirm availability without inventing checkout.",
+        "Choose the capacity that fits your team. We will confirm availability and next steps with you.",
       ),
       finalCta: str(sp.finalCta, "Contact Aipify"),
       distinctFromGrowth: str(
@@ -319,14 +356,17 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       ),
       shopifyStatus: str(
         sp.shopifyStatus,
-        "Shopify: public app draft established; App Store review is pending. Not labeled approved or live.",
+        "Shopify connection is being established. Not yet available in the Shopify App Store.",
+      ),
+      wooCommerceStatus: str(
+        sp.wooCommerceStatus,
+        "WooCommerce readiness follows verified platform support — ask us for current status.",
       ),
       integrationsTitle: str(sp.integrationsTitle, "Integrations"),
+      integrationsShopifyTitle: str(sp.integrationsShopifyTitle, "Shopify"),
+      integrationsWooTitle: str(sp.integrationsWooTitle, "WooCommerce"),
       illustrationBadge: str(sp.illustrationBadge, "Illustrative"),
-      tiktokOmittedNote: str(
-        sp.tiktokOmittedNote,
-        "TikTok Shop is an internal future idea only and is not claimed as available here.",
-      ),
+      tiktokOmittedNote: str(sp.tiktokOmittedNote, ""),
     },
     hrefs: {
       home: "/",

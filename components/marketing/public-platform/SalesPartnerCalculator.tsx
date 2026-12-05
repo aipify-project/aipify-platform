@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { computePublicSalesPartnerIllustration } from "@/lib/marketing/public-platform/calculator";
 import type { SalesPartnerLandingLabels } from "@/lib/marketing/public-platform/labels";
 import "@/components/marketing/kompis-web-sales/kompis-web-sales.css";
+import "./sales-partner-landing.css";
 
 type Props = {
   labels: SalesPartnerLandingLabels;
@@ -23,7 +24,6 @@ function formatMoney(value: number, locale: string, currency: string): string {
   }
 }
 
-/** Owner acceptance samples: 10×3×500 = 15 000 · 50×3×500 = 75 000. */
 const SAMPLE_SALES = 3;
 const SAMPLE_AOV = 500;
 const SAMPLE_COMMISSION = 10;
@@ -47,7 +47,7 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
 
   return (
     <div className="kompis-web-sales-panel" aria-label={labels.calculatorTitle}>
-      <div className="kompis-web-sales-demo-grid" style={{ gap: 16 }}>
+      <div className="sp-calc-grid">
         <div className="kompis-web-sales-field">
           <label htmlFor="sp-calc-sellers">{labels.calculatorSellers}</label>
           <input
@@ -71,7 +71,7 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
           />
         </div>
         <div className="kompis-web-sales-field">
-          <label htmlFor="sp-calc-aov">{labels.calculatorAov}</label>
+          <label htmlFor="sp-calc-aov">{labels.calculatorAov} ({currency})</label>
           <input
             id="sp-calc-aov"
             type="number"
@@ -95,7 +95,7 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
         </div>
       </div>
 
-      <div style={{ marginTop: 18 }}>
+      <div className="sp-calc-result">
         {result.ok ? (
           <>
             <p className="kompis-web-sales-plan-price-main">
@@ -114,7 +114,7 @@ export default function SalesPartnerCalculator({ labels, locale, currency = "NOK
           </p>
         )}
         <p className="kompis-web-sales-hint">{labels.calculatorDisclaimer}</p>
-        <div className="kompis-web-sales-cta-row" style={{ marginTop: 12 }}>
+        <div className="kompis-web-sales-cta-row" style={{ marginTop: 12, marginBottom: 0 }}>
           <button
             type="button"
             className="kompis-web-sales-secondary"
