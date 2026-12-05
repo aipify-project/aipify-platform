@@ -59,13 +59,13 @@ RESULT:
   path: docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RESULT.text
   sha256: 855dabf6e762a43a0654a985211423606886157e57b69766bcb51272467ad7d6
 
-COMMIT_SHA: PENDING_PUSH (filled after push)
+COMMIT_SHA (schema+RESULT artifacts): 413a7f8e6789748620361f7a946950de7e45eb63
 
-Direct links after push (replace COMMIT):
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA_ROLLBACK.sql
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/COMMIT/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_YES_PACK.text
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/413a7f8e6789748620361f7a946950de7e45eb63/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA.sql
+  https://github.com/aipify-project/aipify-platform/blob/413a7f8e6789748620361f7a946950de7e45eb63/docs/platform/candidates/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_STAGING_SCHEMA_ROLLBACK.sql
+  https://github.com/aipify-project/aipify-platform/blob/413a7f8e6789748620361f7a946950de7e45eb63/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/413a7f8e6789748620361f7a946950de7e45eb63/docs/platform/AIPIFY_COMMERCE_INTEGRATION_CENTER_V1_PHASE_B_YES_PACK.text
 
 APPLY_STATUS: NOT APPLIED
 
