@@ -72,8 +72,13 @@ Already on branch tip before this apply order:
 Contract SHA256: bde977bdcfbf5fe9fc69c27086e95d9da1bcf27b69015ed78abb879e07bf1bfc
 Settings honesty remains informational until Core status RPC is live on target.
 
-Merge/deploy of ordinary code: see companion commit + PR status in this RESULT closeout.
-No Production SQL. No video E2E. No Stripe/email/paid API/data deletion.
+ORDINARY CODE MERGE
+PR: https://github.com/aipify-project/aipify-platform/pull/815
+MERGED: 2026-12-05T01:27:22Z
+Merge SHA: 196bd6a42bce370fd65b3b98d553ade533b867ab
+Branch tip at merge: 23d6a0c347449330a5507ecc66af3866d7e1a5e5
+Vercel gates: SUCCESS (aipify-platform + aipify-platform-iz5z) before merge
+Production SQL: NO · Video E2E: HOLD · Stripe/Email/Paid API/Data deletion: NO
 
 ════════════════════════════════════════════════════════════════════════
 NEXT OWNER YES (REQUIRED BEFORE RETRY)
