@@ -1,22 +1,18 @@
 -- CANDIDATE ONLY — Staging auedugihkduoaikfusqe — DO NOT APPLY without exact YES_E.
--- Synthetic Starter 1/1/1 customer for Core provisioning verification.
--- No Production. No real payment. No email send.
+-- Synthetic identity for Starter 1 user / 1 installation package verification.
+-- Preconditions: YES_G applied on Staging; public.plans.starter has max_users=1, max_installations=1.
+-- No Production. No real payment. No email. No auth user creation.
 
--- Preconditions:
---   * Staging project auedugihkduoaikfusqe
---   * public.plans.starter = 1/1/1 verified
---   * YES_G helper preferred but seed can use direct starter plan_id
-
--- Synthetic IDs (reserved; never collide with Production)
+-- Synthetic IDs (fixed; never use in Production)
 -- company:  a1111111-e111-4111-8111-111111111101
--- customer: a1111111-e111-4111-8111-111111111102
+-- customer: a1111111-e111-4111-8111-111111111102  (= organization id)
 
 begin;
 
--- Pre counts (record in RESULT before apply)
--- select count(*) from companies where id = 'a1111111-e111-4111-8111-111111111101';
--- select count(*) from customers where id = 'a1111111-e111-4111-8111-111111111102';
--- select count(*) from subscriptions where customer_id = 'a1111111-e111-4111-8111-111111111102';
+-- Pre counts (must be 0 before first seed)
+-- select count(*) from public.companies where id = 'a1111111-e111-4111-8111-111111111101';
+-- select count(*) from public.customers where id = 'a1111111-e111-4111-8111-111111111102';
+-- select count(*) from public.subscriptions where customer_id = 'a1111111-e111-4111-8111-111111111102';
 
 insert into public.companies (id, name, slug, is_platform)
 values (
@@ -25,18 +21,64 @@ values (
   'synthetic-starter-111-v2',
   false
 )
-on conflict (id) do nothing;
+on conflict (id) do update
+set
+  name = excluded.name,
+  slug = excluded.slug,
+  is_platform = false;
 
--- customers / organizations linkage must follow Staging schema conventions;
--- expand with exact Staging required columns on YES_E apply pack.
--- Placeholder: operator completes insert using Staging-validated customer create RPC
--- prefer: set_platform_portal_customer_commercial_plan with starter plan_id + mode=recurring
+insert into public.customers (
+  id,
+  customer_number,
+  company_id,
+  customer_type,
+  company_name,
+  organization_number,
+  email,
+  country,
+  language,
+  status,
+  environment_type,
+  slug,
+  timezone
+) values (
+  'a1111111-e111-4111-8111-111111111102',
+  public.format_customer_number(nextval('public.customer_number_seq')),
+  'a1111111-e111-4111-8111-111111111101',
+  'company',
+  'SYNTHETIC_STARTER_111',
+  'INT-STAGING-YES-E-STARTER111',
+  'staging-harness+synthetic-starter-111-v2@noreply.aipify.internal',
+  'XX',
+  'en',
+  'active',
+  'staging',
+  'synthetic-starter-111-v2',
+  'UTC'
+)
+on conflict (id) do update
+set
+  company_id = excluded.company_id,
+  company_name = excluded.company_name,
+  organization_number = excluded.organization_number,
+  email = excluded.email,
+  country = excluded.country,
+  status = 'active',
+  environment_type = 'staging',
+  slug = excluded.slug;
 
--- Expected post-assert:
---   subscriptions.plan_key = 'starter'
---   max_users=1, max_installations=1, max_domains=1
---   billing_cycle in ('monthly','yearly') — not lifetime unless duration test
+perform public._mta_sync_organization_from_customer(
+  'a1111111-e111-4111-8111-111111111102'::uuid
+);
+
+if not exists (
+  select 1
+  from public.organizations o
+  where o.id = 'a1111111-e111-4111-8111-111111111102'::uuid
+) then
+  raise exception 'YES_E_ORGANIZATION_SYNC_FAILED';
+end if;
 
 commit;
 
--- Cleanup candidate: docs/platform/sql-candidates/staging_yes_e_synthetic_starter_111_cleanup_v1.sql
+-- Next: staging_yes_e_synthetic_starter_111_assign_v1.sql

@@ -575,6 +575,8 @@ export type SetPlatformPortalCustomerCommercialPlanInput = {
   mode: "lifetime" | "recurring";
   startMode: "now" | "trial";
   trialDays: number | null;
+  /** Capacity package — required for lifetime duration; optional for recurring (inherits plan key). */
+  productPackageKey: "starter" | "growth" | "business" | "enterprise" | null;
   internalReason: string;
   idempotencyKey: string;
 };
