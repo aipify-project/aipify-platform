@@ -5,13 +5,14 @@ SQL_APPLY=NO · STAGING_EXCEPTION=NO · PRODUCTION_WRITE=NO · VAULT_DELETE=NO
 STRIPE=NO · AGENT1_CHECKOUT=NO · MERCHANT_INSTALL=NO · APP_STORE_SUBMIT=NO
 ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched
 OVERALL_COMPLETE=false
+Branch tip (pack stamp content): 776cbb9c186bc7ec66fad6b533bf5c796c242519
+Docs tip: f872aca23 (stamp commit)
 
 ══════════════════════════════════════════════════════════════════════
 1) TS2367 / PR #890
 ══════════════════════════════════════════════════════════════════════
 TS2367 fix committed: 2588c2666 (mayUseShopifyBillingApi typing)
-At RESULT draft time: Vercel checks were still PENDING after tip including docs.
-Ordinary merge: only when required checks are green (no force-merge).
+PR #890: OPEN — merge only when required Vercel checks are green (no force-merge).
 Agent 1 Global Checkout / Stripe / account activation: not touched.
 
 ══════════════════════════════════════════════════════════════════════
