@@ -1,8 +1,11 @@
 AIPIFY_KNOWLEDGE_CSV_OWNER_QA_CORRECTIONS_RESULT
 Date: 2026-12-05
 Agent: 5
-Status: CODE SHIPPED — COMPLETE=false until Production projection/backfill YES + owner reload QA
-Repo worktree: aipify-agent5-kc-csv-owner-qa-fix @ origin/main
+Status: PR #849 MERGED TO MAIN — COMPLETE=false until Staging projection YES → Production backfill YES + owner reload QA
+Repo worktree: aipify-agent5-kc-csv-owner-qa-fix
+PR: https://github.com/aipify-project/aipify-platform/pull/849
+Merge commit: 24d9aa7d7c41d599db336808abd189524448cc3e
+Follow-up typecheck fix: 2cf6495ac5db9e6dd19622291ed366da5a42c99a (squash-included)
 
 ════════════════════════════════════════════════════════════════════════
 ROOT CAUSE (storage vs projection)
@@ -38,7 +41,7 @@ ORDINARY CODE FIXES (this PR)
 - categories API + Core tree load; persistence note when Core active
 - CSV preview: localized Klar/Ready + locale/category/sub/audience columns
 - Articles share same admin contracts
-- Targeted tests: 7 PASS
+- Targeted tests: 5 PASS (owner-qa-filters)
 
 ════════════════════════════════════════════════════════════════════════
 PROTECTED SQL (NOT APPLIED — needs exact owner YES)
