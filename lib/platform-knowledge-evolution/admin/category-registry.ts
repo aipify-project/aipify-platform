@@ -13,18 +13,36 @@ export type KnowledgeCategoryNode = {
   sortOrder: number;
 };
 
-/** Provisional bootstrap only — replaced by Core-managed tree after YES apply. */
+/**
+ * Provisional bootstrap mirrors Core seed keys (including acceptance subcategories).
+ * Runtime prefers Core `list_platform_knowledge_categories` when available.
+ */
 export const PLATFORM_KNOWLEDGE_CATEGORY_BOOTSTRAP: readonly KnowledgeCategoryNode[] = [
   { key: "general", label: "General", parentKey: null, archived: false, sortOrder: 10 },
   { key: "install", label: "Install", parentKey: null, archived: false, sortOrder: 20 },
+  { key: "wordpress", label: "WordPress", parentKey: "install", archived: false, sortOrder: 21 },
   { key: "subscription", label: "Subscription", parentKey: null, archived: false, sortOrder: 30 },
+  { key: "plans", label: "Plans", parentKey: "subscription", archived: false, sortOrder: 31 },
   { key: "team", label: "Team", parentKey: null, archived: false, sortOrder: 40 },
+  { key: "roles", label: "Roles", parentKey: "team", archived: false, sortOrder: 41 },
   { key: "support", label: "Support", parentKey: null, archived: false, sortOrder: 50 },
+  { key: "tickets", label: "Tickets", parentKey: "support", archived: false, sortOrder: 51 },
   { key: "onboarding", label: "Onboarding", parentKey: null, archived: false, sortOrder: 60 },
+  { key: "first-login", label: "First login", parentKey: "onboarding", archived: false, sortOrder: 61 },
   { key: "academy", label: "Academy", parentKey: null, archived: false, sortOrder: 70 },
   { key: "billing", label: "Billing", parentKey: null, archived: false, sortOrder: 80 },
   { key: "security", label: "Security", parentKey: null, archived: false, sortOrder: 90 },
+  { key: "mfa", label: "MFA", parentKey: "security", archived: false, sortOrder: 91 },
 ] as const;
+
+export function createCoreCategoryRegistry(
+  nodes: readonly KnowledgeCategoryNode[],
+): KnowledgeCategoryRegistry {
+  return {
+    persistence: "core",
+    nodes: [...nodes].sort((a, b) => a.sortOrder - b.sortOrder || a.key.localeCompare(b.key)),
+  };
+}
 
 export type KnowledgeCategoryRegistry = {
   persistence: "bootstrap_session" | "core";

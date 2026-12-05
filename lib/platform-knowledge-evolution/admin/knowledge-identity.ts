@@ -46,15 +46,21 @@ export type KnowledgeIdentityGroup<T extends { id: string; slug: string; title: 
 };
 
 export function groupArticlesByKnowledgeIdentity<
-  T extends { id: string; slug: string; title: string },
+  T extends {
+    id: string;
+    slug: string;
+    title: string;
+    external_id?: string | null;
+    locale?: string | null;
+  },
 >(articles: readonly T[]): KnowledgeIdentityGroup<T>[] {
   const map = new Map<string, KnowledgeIdentityGroup<T>>();
   for (const article of articles) {
     const parsed = parseKnowledgeIdentityFromSlug(article.slug);
-    const externalId = parsed?.externalId || article.id;
+    const externalId = (article.external_id || parsed?.externalId || article.id).trim();
     const key = knowledgeIdentityKey(externalId);
     const existing = map.get(key);
-    const locale = parsed?.locale;
+    const locale = (article.locale || parsed?.locale || "").toLowerCase() || null;
     if (existing) {
       existing.items.push(article);
       if (locale && !existing.locales.includes(locale)) existing.locales.push(locale);

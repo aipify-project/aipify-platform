@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   assertBulkPublicationAllowed,
-  buildDraftCreatePayloadsFromPlans,
   previewKnowledgeCsvBatch,
+  rowsReadyForDraftImport,
   type PlatformKnowledgeCsvKind,
 } from "@/lib/platform-knowledge-evolution/csv-import";
-import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
-import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
+import { parseKnowledgeIdentityFromSlug } from "@/lib/platform-knowledge-evolution/admin/knowledge-identity";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import { createClient } from "@/lib/supabase/server";
 
@@ -16,8 +15,9 @@ function parseKind(value: FormDataEntryValue | null): PlatformKnowledgeCsvKind |
 }
 
 /**
- * Import valid CSV rows as DRAFT only.
+ * Import valid CSV rows as DRAFT only via import_platform_knowledge_draft.
  * Never publishes. Never calls paid AI. Never auto-distributes to customer installs.
+ * Does not seed phantom localization rows for all enabled locales.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -36,7 +36,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "confirmation_required" }, { status: 400 });
     }
 
-    // Hard block any publish intent — isolation gates incomplete or not.
     if (String(form.get("publish") ?? "") === "true" || String(form.get("auto_publish") ?? "") === "true") {
       const bulk = assertBulkPublicationAllowed();
       return NextResponse.json(
@@ -59,15 +58,25 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    let existingArticles: { slug: string; workflowStatus: string }[] = [];
+    let existingArticles: {
+      slug: string;
+      workflowStatus: string;
+      externalId?: string | null;
+      locale?: string | null;
+    }[] = [];
     const overview = await supabase.rpc("get_knowledge_evolution_center", { p_filters: {} });
     if (!overview.error) {
       const parsed = parseKnowledgeEvolutionCenter(overview.data);
       if (parsed) {
-        existingArticles = parsed.articles.map((article) => ({
-          slug: article.slug,
-          workflowStatus: article.workflow_status,
-        }));
+        existingArticles = parsed.articles.map((article) => {
+          const identity = parseKnowledgeIdentityFromSlug(article.slug);
+          return {
+            slug: article.slug,
+            workflowStatus: article.workflow_status,
+            externalId: article.external_id || identity?.externalId || null,
+            locale: article.locale || identity?.locale || null,
+          };
+        });
       }
     }
 
@@ -105,31 +114,54 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "client_override_forbidden", preview }, { status: 400 });
     }
 
-    const payloads = buildDraftCreatePayloadsFromPlans(preview.plans);
-    const locales = listAuthoritativeEnabledLocalesForFaq();
-    const saved: string[] = [];
-    const failed: Array<{ slug: string; code: string }> = [];
+    const importable = preview.plans
+      .flatMap((plan) => rowsReadyForDraftImport(plan))
+      .filter((row) => row.status === "ready");
+    const skipped = preview.plans
+      .flatMap((plan) => plan.rows)
+      .filter((row) => row.status !== "ready" && row.status !== "example_skipped");
 
-    for (const payload of payloads) {
-      const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
+    const saved: string[] = [];
+    const failed: Array<{ external_id: string; locale: string; code: string }> = [];
+    const duplicates: Array<{ external_id: string; locale: string }> = [];
+
+    for (const row of importable) {
+      const { data, error } = await supabase.rpc("import_platform_knowledge_draft", {
         p_payload: {
-          ...payload,
-          locales: [...locales],
-          // Never allow workflow_status override from CSV import path.
-          action: "create_article",
+          kind,
+          external_id: row.externalId,
+          locale: row.locale,
+          category_key: row.categoryKey,
+          subcategory_key: row.subcategoryKey || null,
+          question: row.title,
+          answer: row.body,
+          audience_keys: row.audiences,
+          source_ref: row.sourceRef || null,
         },
       });
       if (error) {
-        const mapped = knowledgeEvolutionRpcClientError(error, "action");
-        failed.push({ slug: payload.slug, code: mapped.code });
+        failed.push({
+          external_id: row.externalId,
+          locale: row.locale,
+          code: error.message || "import_rpc_failed",
+        });
         continue;
       }
-      const parsed = parseKnowledgeEvolutionCenter(data);
-      if (!parsed) {
-        failed.push({ slug: payload.slug, code: "invalid_response" });
+      const result =
+        data && typeof data === "object" ? (data as Record<string, unknown>) : null;
+      if (result?.ok === true) {
+        saved.push(`${row.externalId}::${row.locale}`);
         continue;
       }
-      saved.push(payload.slug);
+      if (result?.code === "duplicate_external_locale") {
+        duplicates.push({ external_id: row.externalId, locale: row.locale });
+        continue;
+      }
+      failed.push({
+        external_id: row.externalId,
+        locale: row.locale,
+        code: String(result?.code || "import_rejected"),
+      });
     }
 
     return NextResponse.json({
@@ -140,8 +172,11 @@ export async function POST(request: NextRequest) {
       previewTotals: preview.totals,
       savedCount: saved.length,
       failedCount: failed.length,
+      skippedCount: skipped.length,
+      duplicateCount: duplicates.length,
       saved,
       failed,
+      duplicates,
       note: "Imported rows are drafts under Aipify internal ownership. Bulk publication remains blocked until isolation gates PASS.",
     });
   } catch {

@@ -5485,7 +5485,28 @@
       "articlesTitle": "Artikeladministration",
       "articlesSubtitle": "Administrer Aipify-interne artikler med samme sprog-, kategori- og publikumskontroller som FAQ.",
       "fieldTitle": "Titel",
-      "fieldBody": "Brødtekst"
+      "fieldBody": "Brødtekst",
+      "translationSource": "Kildesprog",
+      "translationUnknown": "Oversættelsesstatus ukendt",
+      "categoryPersistenceActive": "Kategorier gemmes i Core og er tilgængelige på tværs af sessioner.",
+      "categoryUnassigned": "Ikke tildelt kategori",
+      "categoryLabels": {
+        "general": "Generelt",
+        "install": "Installation",
+        "wordpress": "WordPress",
+        "subscription": "Abonnement",
+        "plans": "Planer",
+        "team": "Team",
+        "roles": "Roller",
+        "support": "Support",
+        "tickets": "Sager",
+        "onboarding": "Onboarding",
+        "firstLogin": "Første login",
+        "academy": "Akademi",
+        "billing": "Fakturering",
+        "security": "Sikkerhed",
+        "mfa": "MFA"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV-skabelon",
@@ -5516,7 +5537,17 @@
       "row": "Række",
       "status": "Status",
       "titleColumn": "Titel",
-      "issues": "Problemer"
+      "issues": "Problemer",
+      "statusReady": "Klar",
+      "statusInvalid": "Ugyldig",
+      "statusDuplicate": "Dublet",
+      "statusConflict": "Publiceret konflikt",
+      "statusExample": "Eksempel sprunget over",
+      "colLocale": "Sprog",
+      "colCategory": "Kategori",
+      "colSubcategory": "Underkategori",
+      "colAudience": "Målgruppe",
+      "skipped": "Sprunget over"
     }
   },
   "knowledgeEvolutionCenter": {

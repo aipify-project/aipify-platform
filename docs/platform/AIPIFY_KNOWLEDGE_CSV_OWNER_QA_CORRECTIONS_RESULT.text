@@ -1,0 +1,77 @@
+AIPIFY_KNOWLEDGE_CSV_OWNER_QA_CORRECTIONS_RESULT
+Date: 2026-12-05
+Agent: 5
+Status: CODE SHIPPED — COMPLETE=false until Production projection/backfill YES + owner reload QA
+Repo worktree: aipify-agent5-kc-csv-owner-qa-fix @ origin/main
+
+════════════════════════════════════════════════════════════════════════
+ROOT CAUSE (storage vs projection)
+════════════════════════════════════════════════════════════════════════
+Production RO evidence for five owner QA drafts (preserved, not deleted):
+
+STORAGE (knowledge_evolution_articles):
+  audiences text[]          → CORRECT (platform_admin|… etc.)
+  external_id / locale /
+  category_key / subcategory_key → NULL (create_article path never wrote them)
+  health_status             → needs_review
+  localizations             → 7 pending rows per article (all enabled locales)
+                             from import passing locales:[...registry]
+
+PROJECTION:
+  _kel278_build_article_row returns audiences/product/panel but NOT
+  external_id/locale/category_key/subcategory_key
+  parseArticle dropped audiences even when present
+  enrichArticleForAdmin invented categoryKey=general|support and audiences=[]
+  locale filter/counts treated every pending localization as a present translation
+  → All/NO/SV/DA/EN/PL/UK all showed 5; selecting NO still listed Polish
+  translation badge used needs_review → "outdated" for standalone sources
+  UI still showed categoryPersistenceNote requiring YES despite Core categories SQL
+
+════════════════════════════════════════════════════════════════════════
+ORDINARY CODE FIXES (this PR)
+════════════════════════════════════════════════════════════════════════
+- parseArticle: audiences, product_refs, panel_refs, external_id, locale, category_*
+- enrich/filter/locale counts: actual variant locale only; no General invent; audiences from Core
+- translation: source/partial/complete; not outdated from missing siblings / needs_review alone
+- CSV import uses import_platform_knowledge_draft (no all-locale phantom shells)
+- preview duplicate detection by external_id+locale (slug + identity)
+- categories API + Core tree load; persistence note when Core active
+- CSV preview: localized Klar/Ready + locale/category/sub/audience columns
+- Articles share same admin contracts
+- Targeted tests: 7 PASS
+
+════════════════════════════════════════════════════════════════════════
+PROTECTED SQL (NOT APPLIED — needs exact owner YES)
+════════════════════════════════════════════════════════════════════════
+Staging-first projection:
+  docs/platform/sql-candidates/20261205103000_staging_knowledge_article_metadata_projection_v1.sql
+  SHA256: 65222f585f9c8ba28ab63f5e4b4541497af4f47c174b143bbf74779edc70e8b1
+  Rollback SHA256: 54914f1ff818e19f96940d83d8980ca45907fe953c29576574cb2203ecdfe309
+  Token: YES_STAGING_KNOWLEDGE_ARTICLE_METADATA_PROJECTION_V1_AUEDUGIH
+
+Production projection + owner-qa backfill (after Staging PASS):
+  docs/platform/sql-candidates/20261205103500_production_owner_qa_metadata_backfill_v1.sql
+  SHA256: c81e2645752ff683e567840fc2ab2bc3e72fbb9c9c0518f6b1938b35ba5a1738
+  Token: YES_PRODUCTION_KNOWLEDGE_OWNER_QA_METADATA_BACKFILL_V1_QBCQOIX
+  Fills external_id/locale/category/sub on the five drafts; removes phantom localizations;
+  does not delete drafts; does not touch FAQ 6451.
+
+Until Production backfill YES: UI can filter locales via slug, show audiences from Core,
+but category/subcategory remain Unassigned for the five existing drafts (stored null).
+
+════════════════════════════════════════════════════════════════════════
+OWNER QA PATH (after deploy; after backfill YES for full category display)
+════════════════════════════════════════════════════════════════════════
+1) /platform/knowledge/evolution-center → FAQ
+2) Reload. Language counts for the five drafts should be All=5, NO/EN/SV/DA/PL=1, UK/ES=0
+   (plus any other independent rows outside this set).
+3) Select NORSK → only Norwegian question. Editor audiences green-selected.
+4) After Production backfill YES: category/subcategory WordPress/plans/roles/tickets/first-login.
+5) Re-preview same CSV → 5 duplicates, 0 writes if not confirmed.
+6) Do not publish. Do not enable bulk.
+
+AUTHENTICATED_ACTOR_E2E: OUTSTANDING (no browser session evidence this turn)
+BULK_PUBLICATION: NO
+UNONIGHT_MUTATION: NO
+GLOBAL_ANALYTICS: NOT_STARTED
+COMPLETE: false

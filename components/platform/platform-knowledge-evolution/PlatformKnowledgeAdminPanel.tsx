@@ -21,14 +21,17 @@ import {
   categoryChildren,
   categoryTreeRoots,
   createBootstrapCategoryRegistry,
+  createCoreCategoryRegistry,
   renameCategoryNode,
   upsertCategoryNode,
+  type KnowledgeCategoryNode,
   type KnowledgeCategoryRegistry,
 } from "@/lib/platform-knowledge-evolution/admin/category-registry";
 import {
   EMPTY_KNOWLEDGE_ADMIN_FILTERS,
   enrichArticleForAdmin,
   filterKnowledgeAdminArticles,
+  shouldClearEditorSelection,
   type KnowledgeAdminArticleView,
   type KnowledgeAdminFilters,
 } from "@/lib/platform-knowledge-evolution/admin/filters";
@@ -158,6 +161,26 @@ export function PlatformKnowledgeAdminPanel({
     return () => abortRef.current?.abort();
   }, [load]);
 
+  useEffect(() => {
+    void (async () => {
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/categories", {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          persistence?: string;
+          nodes?: KnowledgeCategoryNode[];
+        };
+        if (json.persistence === "core" && Array.isArray(json.nodes) && json.nodes.length > 0) {
+          setCategoryRegistry(createCoreCategoryRegistry(json.nodes));
+        }
+      } catch {
+        // Keep bootstrap registry when Core categories are unavailable.
+      }
+    })();
+  }, []);
+
   const localeOptions = useMemo(() => buildKnowledgeLocaleFilterOptions(articles), [articles]);
   const completeness = useMemo(() => evaluateTranslationCompleteness(articles), [articles]);
   const filtered = useMemo(
@@ -172,10 +195,17 @@ export function PlatformKnowledgeAdminPanel({
     : [];
   const products = listKompisKnowledgeVideoProductRefs();
   const panels = listKompisKnowledgeVideoPanelRefs();
+  const coreCategories = categoryRegistry.persistence === "core";
 
   useEffect(() => {
     if (page > pageCount - 1) setPage(0);
   }, [page, pageCount]);
+
+  useEffect(() => {
+    if (shouldClearEditorSelection(editor.articleId, filtered)) {
+      setEditor(emptyEditor(filters.categoryKey !== "all" ? filters.categoryKey : ""));
+    }
+  }, [filtered, editor.articleId, filters.categoryKey]);
 
   const selectArticle = useCallback((article: KnowledgeAdminArticleView) => {
     setEditor({
@@ -185,10 +215,39 @@ export function PlatformKnowledgeAdminPanel({
       audiences: article.audiences ?? [],
       workflowStatus: article.workflow_status,
       externalId: article.externalId ?? "",
-      categoryKey: article.categoryKey ?? "general",
+      categoryKey: article.categoryKey ?? "",
       subcategoryKey: article.subcategoryKey ?? "",
     });
   }, []);
+
+  const categoryLabel = useCallback(
+    (key: string) => {
+      const localized = labels.categoryLabels?.[key];
+      if (localized) return localized;
+      return categoryRegistry.nodes.find((node) => node.key === key)?.label || key;
+    },
+    [categoryRegistry.nodes, labels.categoryLabels],
+  );
+
+  const translationLabel = useCallback(
+    (badge: ReturnType<typeof translationBadgeForArticle>) => {
+      switch (badge) {
+        case "complete":
+          return labels.translationComplete;
+        case "partial":
+          return labels.translationPartial;
+        case "missing":
+          return labels.translationMissing;
+        case "outdated":
+          return labels.translationOutdated;
+        case "source":
+          return labels.translationSource;
+        default:
+          return labels.translationUnknown;
+      }
+    },
+    [labels],
+  );
 
   const runAction = useCallback(async (payload: Record<string, unknown>) => {
     setBusy(true);
@@ -417,6 +476,7 @@ export function PlatformKnowledgeAdminPanel({
               <FolderIcon className="size-3.5" aria-hidden />
             </span>
             {labels.categoryAll}
+            <span className="ml-auto text-xs tabular-nums text-slate-600">{articles.length}</span>
           </button>
           {roots.map((node) => {
             const active = filters.categoryKey === node.key;
@@ -444,7 +504,7 @@ export function PlatformKnowledgeAdminPanel({
                   <span className="inline-flex size-7 items-center justify-center rounded-lg bg-violet-50 text-violet-700 ring-1 ring-violet-100">
                     <HelpIcon className="size-3.5" aria-hidden />
                   </span>
-                  {node.label}
+                  {categoryLabel(node.key)}
                 </button>
                 {active && children.length > 0 ? (
                   <div className="ml-4 space-y-1 border-l border-slate-100 pl-2">
@@ -467,8 +527,9 @@ export function PlatformKnowledgeAdminPanel({
                             setEditor((prev) => ({ ...prev, subcategoryKey: child.key }));
                             setPage(0);
                           }}
+                          aria-pressed={childActive}
                         >
-                          {child.label}
+                          {categoryLabel(child.key)}
                         </button>
                       );
                     })}
@@ -545,7 +606,11 @@ export function PlatformKnowledgeAdminPanel({
                 </>
               ) : null}
             </div>
-            <p className="text-[11px] text-slate-500">{labels.categoryPersistenceNote}</p>
+            <p className="text-[11px] text-slate-500">
+              {coreCategories
+                ? labels.categoryPersistenceActive
+                : labels.categoryPersistenceNote}
+            </p>
           </div>
         </aside>
 
@@ -594,14 +659,12 @@ export function PlatformKnowledgeAdminPanel({
               {pageItems.map((article) => {
                 const active = editor.articleId === article.id;
                 const badge = translationBadgeForArticle(article, completeness);
-                const badgeLabel =
-                  badge === "complete"
-                    ? labels.translationComplete
-                    : badge === "outdated"
-                      ? labels.translationOutdated
-                      : badge === "missing"
-                        ? labels.translationMissing
-                        : labels.translationPartial;
+                const catText = article.categoryKey
+                  ? categoryLabel(article.categoryKey)
+                  : labels.categoryUnassigned;
+                const subText = article.subcategoryKey
+                  ? categoryLabel(article.subcategoryKey)
+                  : "";
                 return (
                   <li key={article.id}>
                     <button
@@ -617,7 +680,10 @@ export function PlatformKnowledgeAdminPanel({
                       </p>
                       <p className="mt-1 text-[11px] text-slate-500">
                         {labels.identityLabel}: {article.externalId || article.id.slice(0, 8)} ·{" "}
-                        {evolutionLabels.workflowStatuses[article.workflow_status]} · {badgeLabel}
+                        {article.variantLocale?.toUpperCase() || "—"} · {catText}
+                        {subText ? ` / ${subText}` : ""} ·{" "}
+                        {evolutionLabels.workflowStatuses[article.workflow_status]} ·{" "}
+                        {translationLabel(badge)}
                       </p>
                     </button>
                   </li>
@@ -697,9 +763,10 @@ export function PlatformKnowledgeAdminPanel({
                   }))
                 }
               >
+                <option value="">{labels.categoryUnassigned}</option>
                 {roots.map((node) => (
                   <option key={node.key} value={node.key}>
-                    {node.label}
+                    {categoryLabel(node.key)}
                   </option>
                 ))}
               </select>
@@ -716,7 +783,7 @@ export function PlatformKnowledgeAdminPanel({
                 <option value="">{labels.filterAll}</option>
                 {subcats.map((node) => (
                   <option key={node.key} value={node.key}>
-                    {node.label}
+                    {categoryLabel(node.key)}
                   </option>
                 ))}
               </select>

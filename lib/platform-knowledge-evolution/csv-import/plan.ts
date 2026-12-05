@@ -73,6 +73,8 @@ export type KnowledgeCsvPlan = {
 type ExistingArticleRef = {
   slug: string;
   workflowStatus: string;
+  externalId?: string | null;
+  locale?: string | null;
 };
 
 function headerIndex(headers: string[], name: string): number {
@@ -108,6 +110,17 @@ export function planKnowledgeCsvImport(input: {
   const existingBySlug = new Map(
     (input.existingArticles ?? []).map((article) => [article.slug, article]),
   );
+  const existingByIdentity = new Map<string, ExistingArticleRef>();
+  for (const article of input.existingArticles ?? []) {
+    const fromSlug = article.slug.match(
+      /^pkcsv-(?:faq|article)-(.+)-([a-z]{2,3}(?:-[a-z0-9]+)*)(?:-r\d+)?$/i,
+    );
+    const externalId = (article.externalId || fromSlug?.[1] || "").trim().toLowerCase();
+    const locale = (article.locale || fromSlug?.[2] || "").trim().toLowerCase();
+    if (externalId && locale) {
+      existingByIdentity.set(localeAwareImportKey(externalId, locale), article);
+    }
+  }
   const seenKeys = new Set<string>();
   const rows: KnowledgeCsvPlannedRow[] = [];
   let truncated = false;
@@ -218,7 +231,8 @@ export function planKnowledgeCsvImport(input: {
       status = "duplicate";
       issues.push({ field: "external_id", code: "duplicate_in_batch_locale" });
     } else if (status === "ready") {
-      const existing = existingBySlug.get(slug);
+      const existing =
+        existingBySlug.get(slug) || existingByIdentity.get(upsertKey) || null;
       if (existing?.workflowStatus === "published") {
         status = "conflict_published";
         issues.push({ field: "external_id", code: "published_exists_new_draft" });
