@@ -1,0 +1,165 @@
+AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK
+Date: 2026-12-05
+Agent: 5
+Status: READY FOR OWNER REVIEW — DO NOT APPLY WITHOUT EXACT YES
+Exact YES token (proposed):
+YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
+
+Environment: Staging ONLY auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw FORBIDDEN
+Video E2E: HOLD
+Commercial Kompis Web/Bedrift runtime: FROZEN
+No Stripe / email / paid API / data deletion
+
+This is ONE approval window. It consolidates:
+  (A) Staging foundation sync (historical migrations, additive)
+  (B) Already-sealed Intelligence Policy Enforcement Core V1 SQL
+Prior separate tokens (foundation-only / policy-only) are superseded by this pack
+for Staging execution. Production remains a separate future YES.
+
+════════════════════════════════════════════════════════════════════════
+PURPOSE
+════════════════════════════════════════════════════════════════════════
+
+Staging is a sparse Core subset and cannot compile the sealed policy SQL until
+Intelligence + Presence + Learning foundation symbols exist.
+
+This YES authorizes Staging-only apply of pinned historical migrations (create
+if not exists / create or replace) then the sealed policy SQL, preserving all
+existing schema, permissions, and data (no DROP/TRUNCATE of business tables).
+
+════════════════════════════════════════════════════════════════════════
+APPLY ORDER (STRICT)
+════════════════════════════════════════════════════════════════════════
+
+A1. supabase/migrations/20260610280000_self_learning_foundation.sql
+    SHA256: 9b99908b009294d38a791e9299c84cde8a60db7e28670ed8f070ca9e5bf0f043
+    Provides: public.ai_patterns (+ self-learning tables required by FKs)
+
+A2. supabase/migrations/20260610310000_intelligence_engine_phase12.sql
+    SHA256: 36a59fc3676483d730b48ef9ab59faab43d722712c76e161aaa2cb1195e95379
+    Provides: intelligence_patterns, intelligence_reviews, global_patterns,
+              historical upsert_intelligence_pattern
+
+A3. supabase/migrations/20260610320000_presence_system_phase13.sql
+    SHA256: a1d60355e57da188711b0fa520e7b6f46e7bdd50df613607170bac7f76edfb4c
+    Provides: presence_events, presence_settings,
+              public.record_presence_event(text,text,text,text,text,text,boolean,boolean,uuid,jsonb)
+    Required by phase14 + sealed policy review path.
+
+A4. supabase/migrations/20260610330000_intelligence_ux_phase14.sql
+    SHA256: 4b17e162424eaad61af3793ba8620b1bc7b7c7b88596209257fc9a45b6349ede
+    Provides: approval_status constraint widen + historical review_intelligence_pattern
+              (calls record_presence_event)
+
+A5. supabase/migrations/20260611700000_learning_engine_phase29.sql
+    SHA256: 9d70e0e57a3999ff36efd2e9cd1bae24ae828c781121767a1feb6516257bcd46
+    Provides: customer_learning_settings (+ learning RLS revoke pattern)
+
+B1. docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+    SHA256: 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+    Provides: consent/tenant/metadata fail-closed upsert + review gates +
+              get_intelligence_policy_enforcement_status()
+
+Skip A-step only when ALL of that step’s minimum symbols already exist
+(to_regclass / pg_proc probe). Never skip B1 after A completes unless B1
+symbols already match sealed policy bodies (re-apply CREATE OR REPLACE is OK).
+
+Operator: scripts/staging/intelligence-staging-foundation-and-policy-v1-apply.mjs
+SHA256: 05c66ac693c7eb70f69ecf6770cda75f540a0ae7fbb88901645bc6dceb6a9316
+(refuses non-Staging; requires exact YES argv/env; verifies every SHA256 before apply).
+
+════════════════════════════════════════════════════════════════════════
+MINIMUM SYMBOLS AFTER FULL WINDOW
+════════════════════════════════════════════════════════════════════════
+
+Tables: ai_patterns, intelligence_patterns, intelligence_reviews, global_patterns,
+        customer_learning_settings, presence_events, presence_settings
+Functions: record_presence_event(...), upsert_intelligence_pattern(...),
+           review_intelligence_pattern(...),
+           _intelligence_text_has_forbidden_content(...),
+           get_intelligence_policy_enforcement_status()
+
+Preserve: existing customers/users/platform_admins rows; existing RLS/grants
+on unrelated tables; no DELETE/TRUNCATE of intelligence_* or customer_learning_*.
+
+════════════════════════════════════════════════════════════════════════
+PREFLIGHT
+════════════════════════════════════════════════════════════════════════
+
+1. Confirm project ref auedugihkduoaikfusqe (hard refuse qbcqoixhrvhnuwphefvw)
+2. Verify SHA256 of A1–A5 + B1 + recovery files match this pack
+3. Capture current defs/ACL for:
+   upsert_intelligence_pattern, review_intelligence_pattern,
+   record_presence_event, get_intelligence_policy_enforcement_status,
+   _intelligence_text_has_forbidden_content
+4. Capture to_regclass for minimum tables
+5. Confirm recovery path below
+
+════════════════════════════════════════════════════════════════════════
+POSTFLIGHT (required; do not repeat unrelated prior tests)
+════════════════════════════════════════════════════════════════════════
+
+1. Foundation symbols present (tables + record_presence_event)
+2. upsert customer env without tenant_id → tenant_id_required_for_scoped_environment
+3. upsert enterprise without customer_learning_settings → unknown_learning_consent_fail_closed
+4. review_intelligence_pattern without admin JWT → Not authorized
+5. get_intelligence_policy_enforcement_status without admin → Not authorized
+6. rejected/archived promote path blocked (cannot_promote_rejected_or_archived_pattern
+   when admin path available; otherwise status-gate probe)
+7. get_intelligence_policy_enforcement_status as platform admin → enforced flags
+
+════════════════════════════════════════════════════════════════════════
+RECOVERY / ROLLBACK
+════════════════════════════════════════════════════════════════════════
+
+Recovery candidate:
+docs/platform/sql-candidates/intelligence_staging_foundation_and_policy_v1_RECOVERY.sql
+SHA256: 4374c78f0d37b90662e1cd41ad2353100913d068ff08853ae52ba4119b2c70da
+
+Policy body rollback:
+docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
+→ re-apply historical phase12 upsert + phase14 review bodies
+
+Foundation: NONDESTRUCTIVE — leave created tables and rows in place.
+Restore function bodies from pre-apply capture if needed.
+NO DELETE / TRUNCATE of intelligence_*, customer_learning_*, presence_*, ai_patterns.
+
+════════════════════════════════════════════════════════════════════════
+EXPECTED EFFECT
+════════════════════════════════════════════════════════════════════════
+
+Staging gains Intelligence/Presence/Learning foundation, then Core policy
+enforcement (tenant, learning consent fail-closed, metadata-only, rejected
+promote block, status RPC). Settings may flip pending→enforced after status RPC.
+No automatic global publish. No Production SQL. No video E2E. No commercial
+Kompis runtime changes.
+
+════════════════════════════════════════════════════════════════════════
+NEGATIVE ACCESS TESTS
+════════════════════════════════════════════════════════════════════════
+
+1. Non-admin review → Not authorized
+2. Customer upsert without tenant_id → tenant_id_required_for_scoped_environment
+3. Enterprise upsert without learning settings → unknown_learning_consent_fail_closed
+4. approve_global on rejected → cannot_promote_rejected_or_archived_pattern
+5. Review notes with email-like content → forbidden_content_in_review_notes
+
+════════════════════════════════════════════════════════════════════════
+IMMUTABLE LINKS (fill tip SHA after seal push)
+════════════════════════════════════════════════════════════════════════
+
+YES pack / migrations / policy SQL / recovery / apply runner:
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610280000_self_learning_foundation.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610310000_intelligence_engine_phase12.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610320000_presence_system_phase13.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260610330000_intelligence_ux_phase14.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/supabase/migrations/20260611700000_learning_engine_phase29.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/docs/platform/sql-candidates/intelligence_staging_foundation_and_policy_v1_RECOVERY.sql
+https://github.com/aipify-project/aipify-platform/blob/<SEAL_SHA>/scripts/staging/intelligence-staging-foundation-and-policy-v1-apply.mjs
+
+STOP — Staging foundation + policy SQL NOT APPROVED / NOT APPLIED.

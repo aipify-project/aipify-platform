@@ -1,0 +1,26 @@
+-- AIPIFY Intelligence Staging Foundation + Policy Core V1 — RECOVERY
+-- Staging ONLY auedugihkduoaikfusqe after YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
+-- Production FORBIDDEN.
+--
+-- NONDESTRUCTIVE recovery:
+-- 1) Do NOT DROP/TRUNCATE intelligence_*, customer_learning_*, presence_*, ai_patterns, global_patterns.
+-- 2) Do NOT revoke unrelated grants or delete customer/business rows.
+-- 3) Policy function bodies: re-apply historical phase12 upsert + phase14 review from
+--    docs/platform/sql-candidates/intelligence_policy_enforcement_core_v1_ROLLBACK.sql
+--    (SHA256 aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86).
+-- 4) Optional helper introduced only by policy SQL may be dropped if capture showed it absent:
+--    drop function if exists public._intelligence_text_has_forbidden_content(text);
+--    drop function if exists public.get_intelligence_policy_enforcement_status();
+-- 5) Foundation tables created by A1–A5 remain in place (empty OK). Restore any overwritten
+--    function bodies from the Staging pre-apply capture file taken before the consolidated apply.
+-- 6) Re-record schema_migrations only if an apply incorrectly baselined a failed file —
+--    never delete migration history rows that correspond to successful DDL.
+--
+-- Exact operator sequence after owner recovery YES (if separate from this pack):
+--   a. Confirm project_ref = auedugihkduoaikfusqe
+--   b. Apply intelligence_policy_enforcement_core_v1_ROLLBACK.sql bodies (or capture restore)
+--   c. Optionally drop policy-only helpers listed above when capture was empty
+--   d. Verify to_regclass / pg_proc — tables remain; policy helpers match recovery intent
+--   e. STOP — no Production touch
+
+select 'intelligence_staging_foundation_and_policy_v1_RECOVERY_noop' as recovery_marker;

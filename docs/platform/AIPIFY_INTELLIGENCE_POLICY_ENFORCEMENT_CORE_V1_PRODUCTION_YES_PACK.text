@@ -13,20 +13,15 @@ No Stripe / email / paid API / video E2E / data deletion
 BLOCKERS (CURRENT)
 ════════════════════════════════════════════════════════════════════════
 
-1. Staging sealed apply BLOCKED — foundation missing on auedugih
-   (intelligence_patterns, intelligence_reviews, customer_learning_settings,
-    ai_patterns, global_patterns, record_presence_event)
-   See: docs/platform/AIPIFY_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_STAGING_APPLY_RESULT.text
-2. Required prerequisite YES (proposed):
-   YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_SYNC_AUEDUGIH
-3. After foundation: re-apply sealed Staging YES
-   YES_PLATFORM_INTELLIGENCE_POLICY_ENFORCEMENT_CORE_V1_AUEDUGIH
-   Forward SHA256: 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
-   Rollback SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
-4. Staging postflight must PASS (tenant fail-closed, consent fail-closed,
-   non-admin deny, rejected promote block, status RPC)
-5. Separate exact Production YES with Production-targeted capture + recovery
+1. Staging consolidated window NOT APPROVED / NOT APPLIED:
+   YES_PLATFORM_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_AUEDUGIH
+   Pack: docs/platform/AIPIFY_INTELLIGENCE_STAGING_FOUNDATION_AND_POLICY_CORE_V1_YES_PACK.text
+   Covers foundation A1–A5 (incl. Presence phase13) + policy B1 in one window
+2. Staging postflight must PASS after that YES
+3. Separate exact Production YES with Production-targeted capture + recovery
    — this pack is the template only; do not treat as apply authority
+Policy SQL SHA256 (unchanged): 843946cb0878c521ed165f927d94b8648cd8825f098ffbb9eb03a0687616e249
+Rollback SHA256: aa61ef31792343fc6be1d314559e8f29f53b013fb157ef6a61e4416c72ef3f86
 
 ════════════════════════════════════════════════════════════════════════
 CANDIDATE ARTIFACTS (SAME SEALED SQL — Production apply still NO)
