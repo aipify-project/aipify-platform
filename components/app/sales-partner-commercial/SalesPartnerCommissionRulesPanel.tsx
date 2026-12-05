@@ -2,10 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Percent, Scale } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import { CommissionSplitPreview } from "@/components/app/sales-partner-commercial/CommissionSplitPreview";
+import {
+  SettingsActionFooter,
+  SettingsGatedCallout,
+  SettingsSectionCard,
+} from "@/components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome";
 import {
   defaultMerchantCommissionRuleDraft,
   MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED,
@@ -119,12 +125,26 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
       : null;
 
   return (
-    <section className={`${AppLayoutClasses.card} space-y-4`}>
-      <header className="space-y-1">
-        <h2 className="font-semibold">{labels.commissionRuleTitle}</h2>
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.commissionRuleSubtitle}
-        </p>
+    <div className={AppLayoutClasses.sectionGap}>
+      <SettingsSectionCard
+        title={labels.commissionRuleTitle}
+        description={labels.commissionRuleSubtitle}
+        icon={Percent}
+        statusLabel={
+          MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+            ? persisted
+              ? labels.settingsBadgeReady
+              : labels.settingsBadgeDraft
+            : labels.settingsBadgeRequiresActivation
+        }
+        statusKind={
+          MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+            ? persisted
+              ? "completed"
+              : "waiting"
+            : "restricted"
+        }
+      >
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
           {labels.commissionRuleOverrideHint}{" "}
           <Link
@@ -137,14 +157,23 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
         <p className="text-xs text-[color:var(--aipify-text-muted)]">
           {persisted ? labels.commissionRulePersistedHint : labels.commissionRuleUnsetHint}
         </p>
-      </header>
+        {!MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED ? (
+          <SettingsGatedCallout
+            title={labels.settingsBadgeRequiresActivation}
+            body={labels.commissionRuleSaveBlocked}
+            statusLabel={labels.settingsBadgeNotActivated}
+          />
+        ) : null}
+      </SettingsSectionCard>
 
       <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
+        <SettingsSectionCard
+          title={labels.productCommissionSectionCommission}
+          icon={Scale}
+          className="space-y-4"
+        >
         <div className="space-y-4">
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
-              {labels.productCommissionSectionCommission}
-            </p>
             <div className="grid grid-cols-2 gap-2">
               {(["fixed", "percent"] as const).map((mode) => (
                 <CommissionChoiceTile
@@ -244,12 +273,19 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
             </span>
           </label>
 
-          <div className="flex flex-wrap gap-2">
+          <SettingsActionFooter
+            note={
+              notice ??
+              (!MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+                ? labels.commissionRuleSaveBlocked
+                : undefined)
+            }
+          >
             <button
               type="button"
               disabled={saving || !MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED}
               onClick={() => void onSave()}
-              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              className="inline-flex min-h-9 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
               title={
                 !MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
                   ? labels.commissionRuleSaveBlocked
@@ -258,17 +294,9 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
             >
               {labels.save}
             </button>
-          </div>
-          {notice ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
-              {notice}
-            </p>
-          ) : (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-              {labels.commissionRuleSaveBlocked}
-            </p>
-          )}
+          </SettingsActionFooter>
         </div>
+        </SettingsSectionCard>
 
         <CommissionSplitPreview
           locale={locale}
@@ -287,6 +315,6 @@ export function SalesPartnerCommissionRulesPanel({ labels, locale = "en" }: Prop
           }}
         />
       </div>
-    </section>
+    </div>
   );
 }

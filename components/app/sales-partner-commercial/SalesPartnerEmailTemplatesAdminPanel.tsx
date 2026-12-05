@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import {
   listMerchantProgramEmailTemplates,
@@ -73,12 +74,6 @@ type Props = {
 };
 
 type StudioMode = "library" | "editor";
-
-function versionBadgeClass(status: EmailStudioDraft["versionStatus"]): string {
-  if (status === "active") return "border-emerald-500 text-emerald-700";
-  if (status === "draft") return "border-amber-500 text-amber-700";
-  return "border-[color:var(--aipify-border)] text-[color:var(--aipify-text-muted)]";
-}
 
 function syncDraftFromSections(draft: EmailStudioDraft): EmailStudioDraft {
   const heading = draft.sections.find((s) => s.type === "heading")?.content.text ?? draft.heading;
@@ -622,14 +617,14 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     const footerOk = assertAipifyFooterLocked(draft.sections);
     return (
       <div className={`${AppLayoutClasses.sectionGap}`}>
-        <header className="space-y-3">
+        <header className="space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5 shadow-[0_1px_2px_rgba(32,35,54,0.04)] sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
-              <span className="mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[color:var(--aipify-companion-purple)]">
+              <span className="mt-0.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
                 <Mail className="h-5 w-5" aria-hidden />
               </span>
               <div className="min-w-0 space-y-1">
-                <h1 className="text-2xl font-semibold">{studio.title}</h1>
+                <h2 className="text-xl font-semibold tracking-tight">{studio.title}</h2>
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                   {template.defaultSubject[draft.locale] ??
                     template.defaultSubject.en ??
@@ -638,15 +633,20 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`rounded-xl border px-3 py-1 text-xs font-medium uppercase tracking-wide ${versionBadgeClass(draft.versionStatus)}`}
-              >
-                {versionLabel}
-              </span>
+              <AipifyStatusBadge
+                kind={
+                  draft.versionStatus === "active"
+                    ? "completed"
+                    : draft.versionStatus === "draft"
+                      ? "waiting"
+                      : "information"
+                }
+                label={versionLabel}
+              />
               <button
                 type="button"
                 onClick={() => setMode("library")}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
               >
                 <X className="h-4 w-4" aria-hidden />
                 {studio.backToLibrary}
@@ -654,7 +654,10 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
             </div>
           </div>
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">{versionNote}</p>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+          <p
+            className="rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
+            role="status"
+          >
             {studio.transportBlocked}
           </p>
 
@@ -1464,100 +1467,108 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0EAFE] text-[color:var(--aipify-companion-purple)]">
-            <Mail className="h-5 w-5" aria-hidden />
-          </span>
-          <div>
-            <h1 className="text-2xl font-semibold">{studio.title}</h1>
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{studio.subtitle}</p>
+      <header className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5 shadow-[0_1px_2px_rgba(32,35,54,0.04),0_8px_24px_rgba(32,35,54,0.05)] sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F0EAFE] text-[#7C3AED]">
+              <Mail className="h-5 w-5" aria-hidden />
+            </span>
+            <div className="min-w-0 space-y-1">
+              <h2 className="text-xl font-semibold tracking-tight">{studio.title}</h2>
+              <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+                {studio.subtitle}
+              </p>
+            </div>
           </div>
+          <AipifyStatusBadge kind="restricted" label={labels.settingsBadgePrepared} />
         </div>
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
+        <p
+          className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/60 px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]"
+          role="status"
+        >
           {studio.transportBlocked}
         </p>
-      </header>
 
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setCategoryFilter("all")}
-          className={`rounded-xl px-3 py-2 text-sm font-medium ${
-            categoryFilter === "all"
-              ? "border-2 border-emerald-500 bg-white"
-              : "border border-[color:var(--aipify-border)] bg-white"
-          }`}
-        >
-          {studio.filterAll}
-        </button>
-        {categories.map((category) => (
-          <button
-            key={category}
-            type="button"
-            onClick={() => setCategoryFilter(category)}
-            className={`rounded-xl px-3 py-2 text-sm font-medium ${
-              categoryFilter === category
-                ? "border-2 border-emerald-500 bg-white"
-                : "border border-[color:var(--aipify-border)] bg-white"
-            }`}
-          >
-            {studio.categories[category] ??
-              labels.emailCategoryLabels[category] ??
-              category}
-          </button>
-        ))}
-      </div>
-
-      <div className="space-y-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
-          {studio.languageFilter}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setLanguageFilter("all")}
-            className={`rounded-xl px-3 py-2 text-sm font-medium ${
-              languageFilter === "all"
-                ? "border-2 border-emerald-500 bg-white"
-                : "border border-[color:var(--aipify-border)] bg-white"
-            }`}
-          >
-            {studio.allLanguages}
-            <span className="ml-2 text-xs text-[color:var(--aipify-text-muted)]">
-              {studio.localeCount.replace(
-                "{count}",
-                String(localeCounts.uniqueTemplates),
-              )}
-            </span>
-          </button>
-          {localeCounts.byLocale.map((row) => {
-            const def = localeDefs.find((d) => d.locale === row.localeId);
-            const active = languageFilter === row.localeId;
-            return (
+        <div className="mt-4 space-y-3 border-t border-[color:var(--aipify-border)] pt-4">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={studio.filterAll}>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter("all")}
+              className={`inline-flex min-h-9 items-center rounded-xl px-3 text-sm font-medium ${
+                categoryFilter === "all"
+                  ? "border-2 border-[#16A34A] bg-white shadow-sm"
+                  : "border border-[color:var(--aipify-border)] bg-white hover:border-[color:var(--aipify-companion-purple)]/40"
+              }`}
+            >
+              {studio.filterAll}
+            </button>
+            {categories.map((category) => (
               <button
-                key={row.localeId}
+                key={category}
                 type="button"
-                onClick={() => setLanguageFilter(row.localeId)}
-                className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${
-                  active
-                    ? "border-2 border-emerald-500 bg-white"
-                    : "border border-[color:var(--aipify-border)] bg-white"
+                onClick={() => setCategoryFilter(category)}
+                className={`inline-flex min-h-9 items-center rounded-xl px-3 text-sm font-medium ${
+                  categoryFilter === category
+                    ? "border-2 border-[#16A34A] bg-white shadow-sm"
+                    : "border border-[color:var(--aipify-border)] bg-white hover:border-[color:var(--aipify-companion-purple)]/40"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={def?.flagSrc} alt="" className="h-4 w-6 rounded-sm object-cover" />
-                <span className="uppercase tracking-wide">
-                  {(def?.nativeLabel ?? row.localeId).toLocaleUpperCase(locale)}
-                </span>
-                <span className="text-xs text-[color:var(--aipify-text-muted)]">
-                  {studio.localeCount.replace("{count}", String(row.catalogAvailable))}
+                {studio.categories[category] ??
+                  labels.emailCategoryLabels[category] ??
+                  category}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
+              {studio.languageFilter}
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setLanguageFilter("all")}
+                className={`inline-flex min-h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium ${
+                  languageFilter === "all"
+                    ? "border-2 border-[#16A34A] bg-white shadow-sm"
+                    : "border border-[color:var(--aipify-border)] bg-white hover:border-[color:var(--aipify-companion-purple)]/40"
+                }`}
+              >
+                {studio.allLanguages}
+                <span className="rounded-md bg-[color:var(--aipify-surface-muted)] px-1.5 py-0.5 text-xs tabular-nums text-[color:var(--aipify-text-muted)]">
+                  {studio.localeCount.replace(
+                    "{count}",
+                    String(localeCounts.uniqueTemplates),
+                  )}
                 </span>
               </button>
-            );
-          })}
+              {localeCounts.byLocale.map((row) => {
+                const def = localeDefs.find((d) => d.locale === row.localeId);
+                const active = languageFilter === row.localeId;
+                return (
+                  <button
+                    key={row.localeId}
+                    type="button"
+                    onClick={() => setLanguageFilter(row.localeId)}
+                    className={`inline-flex min-h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium ${
+                      active
+                        ? "border-2 border-[#16A34A] bg-white shadow-sm"
+                        : "border border-[color:var(--aipify-border)] bg-white hover:border-[color:var(--aipify-companion-purple)]/40"
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={def?.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                    <span>{def?.nativeLabel ?? row.localeId}</span>
+                    <span className="rounded-md bg-[color:var(--aipify-surface-muted)] px-1.5 py-0.5 text-xs tabular-nums text-[color:var(--aipify-text-muted)]">
+                      {studio.localeCount.replace("{count}", String(row.catalogAvailable))}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
-      </div>
+      </header>
 
       <div className="grid gap-4 xl:grid-cols-12">
         <div className={`${AppLayoutClasses.card} space-y-3 xl:col-span-5`}>

@@ -119,7 +119,7 @@ export function MerchantIntegrationCard({
           onClick={() => {
             if (!ctaDisabled) onCtaClick?.();
           }}
-          className={`mt-auto inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-[10px] border border-[color:var(--aipify-companion-purple)]/40 bg-white px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] disabled:cursor-not-allowed ${
+          className={`mt-auto inline-flex min-h-9 w-full items-center justify-center gap-2 rounded-[10px] border border-[color:var(--aipify-companion-purple)]/40 bg-white px-3 text-sm font-medium text-[color:var(--aipify-companion-purple)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)] disabled:cursor-not-allowed ${
             ctaDisabled ? "opacity-70" : "hover:bg-[color:var(--aipify-companion-purple)]/5"
           }`}
         >
