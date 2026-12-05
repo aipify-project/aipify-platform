@@ -6,7 +6,11 @@ ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched · APP_CONFIG=preserved
 Branch synced with origin/main (durable path retained on conflicts)
 Staging verification (2026-12-06): hashes PASS · preflight BLOCKED (CIC tables missing on
   auedugihkduoaikfusqe) · see AIPIFY_SHOPIFY_COMPLIANCE_STAGING_SQL_VERIFICATION_RESULT.text
-PR #890: typecheck fix pushed; Vercel was FAILURE pending redeploy green
+CIC reconciliation (2026-12-06): Staging vs Production compare DONE; consolidated Staging YES
+  pack sealed (A1+A2+A3+B) — SQL_APPLY=NO
+  docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_AND_DURABLE_CONSOLIDATED_YES_PACK.text
+  docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQUISITE_RECONCILIATION_RESULT.text
+PR #890: TS2367 fixed; merge only when checks green
 Agent 1 Global Checkout/Stripe/activation: OUT OF SCOPE (no duplicate development)
 
 ══════════════════════════════════════════════════════════════════════

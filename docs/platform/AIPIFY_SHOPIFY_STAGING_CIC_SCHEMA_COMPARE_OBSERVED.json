@@ -1,0 +1,194 @@
+{
+  "mode": "read_only_schema_compare",
+  "sql_apply": "NO",
+  "production_write": "NO",
+  "staging": {
+    "ref": "auedugihkduoaikfusqe",
+    "inventory": {
+      "reg": {
+        "users": "users",
+        "vault": null,
+        "enqueue": null,
+        "process": null,
+        "companies": "companies",
+        "providers": null,
+        "compliance": null,
+        "connections": null,
+        "apsf260_access": "_apsf260_require_app_access()",
+        "apsf260i_admin": null
+      },
+      "rls": {},
+      "grants": [],
+      "fn_exec": [],
+      "indexes": [],
+      "columns_vault": [],
+      "columns_compliance": [],
+      "columns_connections": []
+    }
+  },
+  "production": {
+    "ref": "qbcqoixhrvhnuwphefvw",
+    "inventory": {
+      "reg": {
+        "users": "users",
+        "vault": "app_portal_integration_credential_vault",
+        "enqueue": null,
+        "process": null,
+        "companies": "companies",
+        "providers": "app_portal_integration_providers",
+        "compliance": null,
+        "connections": "app_portal_integration_connections",
+        "apsf260_access": "_apsf260_require_app_access()",
+        "apsf260i_admin": "_apsf260i_require_integrations_admin()"
+      },
+      "rls": {
+        "app_portal_integration_providers": {
+          "rls": true,
+          "forced": false
+        },
+        "app_portal_integration_connections": {
+          "rls": true,
+          "forced": false
+        },
+        "app_portal_integration_credential_vault": {
+          "rls": true,
+          "forced": false
+        }
+      },
+      "grants": [
+        {
+          "priv": "DELETE",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "INSERT",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "REFERENCES",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "SELECT",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "TRIGGER",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "TRUNCATE",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "UPDATE",
+          "table": "app_portal_integration_connections",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "DELETE",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "INSERT",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "REFERENCES",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "SELECT",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "TRIGGER",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "TRUNCATE",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        },
+        {
+          "priv": "UPDATE",
+          "table": "app_portal_integration_credential_vault",
+          "grantee": "service_role"
+        }
+      ],
+      "fn_exec": [],
+      "indexes": [
+        {
+          "index": "app_portal_integration_connections_company_idx",
+          "table": "app_portal_integration_connections"
+        },
+        {
+          "index": "app_portal_integration_connections_company_provider_active_uidx",
+          "table": "app_portal_integration_connections"
+        },
+        {
+          "index": "app_portal_integration_connections_pkey",
+          "table": "app_portal_integration_connections"
+        },
+        {
+          "index": "app_portal_integration_connections_removed_idx",
+          "table": "app_portal_integration_connections"
+        },
+        {
+          "index": "app_portal_integration_credential_vault_pkey",
+          "table": "app_portal_integration_credential_vault"
+        },
+        {
+          "index": "app_portal_integration_vault_connection_active_idx",
+          "table": "app_portal_integration_credential_vault"
+        }
+      ],
+      "columns_vault": [
+        "id",
+        "company_id",
+        "connection_id",
+        "vault_key",
+        "encrypted_payload",
+        "key_version",
+        "revoked_at",
+        "rotated_at",
+        "created_at",
+        "encryption_key_fingerprint",
+        "envelope_version"
+      ],
+      "columns_compliance": [],
+      "columns_connections": [
+        "id",
+        "company_id",
+        "provider_key",
+        "setup_type",
+        "status",
+        "permission_level",
+        "approved_scopes",
+        "masked_credential_hint",
+        "credentials_reference",
+        "access_summary",
+        "last_test_success_at",
+        "last_test_failed_at",
+        "last_test_error",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "activated_at",
+        "deactivated_at",
+        "removed_at"
+      ]
+    }
+  }
+}

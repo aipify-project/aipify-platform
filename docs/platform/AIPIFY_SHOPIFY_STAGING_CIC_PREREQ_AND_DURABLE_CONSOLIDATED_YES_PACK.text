@@ -1,0 +1,148 @@
+AIPIFY SHOPIFY — STAGING CIC PREREQUISITE + DURABLE COMPLIANCE
+CONSOLIDATED YES PACK (SEALED)
+THIS FILE IS NOT AUTHORIZATION. Reply with the exact owner token below.
+Date: 2026-12-06 | Agent 4 | MASTER V2 / PR #890
+EXECUTED=false · SQL_APPLY=NO · STAGING_EXCEPTION=NO · PRODUCTION=NO
+VAULT_DELETE=NO · STRIPE=NO · AGENT1_CHECKOUT=NO · MERCHANT_INSTALL=NO
+APP_STORE_SUBMIT=NO · ECONOMIC_ACTIVATION=NO · UNONIGHT=NO
+
+────────────────────────────────────────
+TARGET ENVIRONMENT
+────────────────────────────────────────
+Staging ONLY: auedugihkduoaikfusqe (aipify-core-staging)
+Production qbcqoixhrvhnuwphefvw: NOT authorized by this pack
+
+────────────────────────────────────────
+OBSERVED READ-ONLY COMPARE (2026-12-06)
+────────────────────────────────────────
+Evidence: docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_SCHEMA_COMPARE_OBSERVED.json
+Helper: supabase/migrations/candidates/20261206003000_shopify_staging_cic_schema_compare_readonly.sql
+  SHA256=1b88258ebc7097d88eee8130a101e10f98e2be5ff93dcd9dabed5ad05e8278c3
+
+Staging: companies/users/_apsf260_require_app_access PRESENT
+         CIC providers/connections/vault ABSENT
+         durable compliance table/RPCs ABSENT
+Production: CIC providers/connections/vault PRESENT (19 conn cols / 11 vault cols)
+            durable compliance table/RPCs ABSENT
+            durable-required columns present (provider_key, removed_at, access_summary,
+              status, vault.revoked_at, vault.connection_id)
+
+No Staging exception. No replacement tables. No competing credential store.
+
+────────────────────────────────────────
+AUTHORITATIVE ARTIFACTS (REUSE CORE — DO NOT REPLACE)
+────────────────────────────────────────
+A1 — CIC foundation (Phase 260 addon) [existing migration]
+  File: supabase/migrations/20261535000000_app_portal_integrations_self_onboarding_phase260_addon.sql
+  SHA256: 0135923f97df46695f590219c8b557fa557596487ba7a9c722a9f7de1da08971
+  Creates: providers, connections, credential_vault, audit_logs + RLS revoke + shopify provider
+
+A2 — CIC state consistency (removed_at / status vocabulary) [existing migration]
+  File: supabase/migrations/20261900000000_app_portal_integration_state_consistency.sql
+  SHA256: 772395ef0a63550b5ac8b1795aafe7731e90f4718c0388364fbc5aa2cb98af88
+  Required for durable shop/redact removed_at semantics
+
+A3 — Secret stream parity (vault fingerprint / status) [existing migration]
+  File: supabase/migrations/20261936700000_platform_core_app_integration_secret_stream_v1.sql
+  SHA256: abcb6f50a5611c10b770c2a86639dc75098209ecebcdeca98ea701bbbc13be22
+  Aligns Staging vault/connection vocabulary with Production Core stream
+  Does NOT invent a second vault
+
+B — Durable Shopify compliance [PREVIOUSLY SEALED — UNCHANGED]
+  File: supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+  SHA256: 622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+  Prior pack: docs/platform/AIPIFY_SHOPIFY_COMPLIANCE_DURABLE_STAGING_YES_PACK.text
+  Compatible; not silently modified
+
+────────────────────────────────────────
+DEPENDENCY ORDER (FORWARD APPLY)
+────────────────────────────────────────
+1) A1 Phase 260 CIC foundation
+2) A2 State consistency (removed_at)
+3) A3 Secret stream V1
+4) B Durable compliance enqueue/process table+RPCs
+
+Do not reorder. Do not skip A1–A3 via Staging exception.
+
+────────────────────────────────────────
+ROLLBACK ARTIFACTS + ORDER
+────────────────────────────────────────
+R-B — Durable rollback (unchanged prior artifact)
+  File: supabase/migrations/candidates/20261205223000_shopify_compliance_durable_requests_v1.rollback.sql
+  SHA256: b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+
+R-A — Staging CIC foundation recovery rollback (new candidate)
+  File: supabase/migrations/candidates/20261206003100_shopify_staging_cic_foundation_rollback.sql
+  SHA256: c495028e11c3688ff3022fa4379576f49906f0aa91f54e7db38dff1cee5611f3
+  Staging-only; drops CIC tables/providers after durable rollback
+  Does NOT hard-delete Production; does NOT touch Unonight
+
+Rollback order if recovery needed:
+  1) R-B durable
+  2) R-A CIC foundation (Staging only)
+
+────────────────────────────────────────
+MINIMUM DEPENDENCY INSTALLATION (STAGING)
+────────────────────────────────────────
+Minimum functional set for durable shop/redact + Core vault reuse:
+  A1 + A2 + B
+Recommended Production-parity set (this pack):
+  A1 + A2 + A3 + B
+A3 included so Staging matches Production vault fingerprint/status stream.
+
+────────────────────────────────────────
+VERIFICATION ARTIFACTS (AFTER OWNER YES APPLY)
+────────────────────────────────────────
+Re-run read-only helper / inventory and expect Staging:
+  connections + vault + providers present
+  RLS enabled on CIC + compliance tables
+  anon/authenticated lack table privileges (revoked)
+  enqueue/process exist; EXECUTE for service_role only; not for anon/authenticated
+  compliance indexes: status_due + shop_domain (+ idempotency unique)
+Functional:
+  enqueue idempotent on webhook_idempotency_key
+  process customers/data_request → completed (IDs only)
+  process customers/redact → completed_no_data
+  process shop/redact without vault YES → awaiting_vault_delete_yes
+  No email · no Stripe · no Production write · no vault delete env set by this pack
+
+────────────────────────────────────────
+FUNCTIONAL ACCEPTANCE CRITERIA
+────────────────────────────────────────
+[ ] Staging CIC tables exist and match Production column needs for durable path
+[ ] Durable table + RPCs present with service_role-only EXECUTE
+[ ] Idempotency unique key enforced
+[ ] shop/redact scopes provider_key=shopify + shop_domain only
+[ ] Prior durable SQL SHA unchanged (622683def8d1…)
+[ ] Unonight untouched
+[ ] SQL not applied to Production under this token
+
+────────────────────────────────────────
+EXPLICIT OWNER YES TOKEN
+────────────────────────────────────────
+YES apply_shopify_staging_cic_prereq_and_durable_auedugihkduoaikfusqe
+  order=A1,A2,A3,B
+  A1_SHA256=0135923f97df46695f590219c8b557fa557596487ba7a9c722a9f7de1da08971
+  A2_SHA256=772395ef0a63550b5ac8b1795aafe7731e90f4718c0388364fbc5aa2cb98af88
+  A3_SHA256=abcb6f50a5611c10b770c2a86639dc75098209ecebcdeca98ea701bbbc13be22
+  B_SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+  production=NO
+  vault_delete=NO
+  stripe=NO
+  agent1_checkout=NO
+  merchant_install=NO
+  app_store_submit=NO
+  unonight=NO
+
+Rollback token (only if recovery needed):
+YES rollback_shopify_staging_cic_prereq_and_durable_auedugihkduoaikfusqe
+  order=R-B,R-A
+  RB_SHA256=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+  RA_SHA256=c495028e11c3688ff3022fa4379576f49906f0aa91f54e7db38dff1cee5611f3
+
+────────────────────────────────────────
+GITHUB / IMMUTABLE COMMIT
+────────────────────────────────────────
+Filled after push of this pack (branch tip + direct file links).
+
+END OF CONSOLIDATED YES PACK.

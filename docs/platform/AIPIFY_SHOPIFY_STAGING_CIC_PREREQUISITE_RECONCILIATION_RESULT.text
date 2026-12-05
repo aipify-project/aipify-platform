@@ -1,0 +1,81 @@
+AIPIFY_SHOPIFY_STAGING_CIC_PREREQUISITE_RECONCILIATION — RESULT
+Agent 4 | 2026-12-06
+Continues: AIPIFY_SHOPIFY_APP_STORE_COMPLETE_READINESS_MASTER_V2 · PR #890
+SQL_APPLY=NO · STAGING_EXCEPTION=NO · PRODUCTION_WRITE=NO · VAULT_DELETE=NO
+STRIPE=NO · AGENT1_CHECKOUT=NO · MERCHANT_INSTALL=NO · APP_STORE_SUBMIT=NO
+ECONOMIC_ACTIVATION=LOCKED · UNONIGHT=untouched
+OVERALL_COMPLETE=false
+
+══════════════════════════════════════════════════════════════════════
+1) TS2367 / PR #890
+══════════════════════════════════════════════════════════════════════
+TS2367 fix committed: 2588c2666 (mayUseShopifyBillingApi typing)
+At RESULT draft time: Vercel checks were still PENDING after tip including docs.
+Ordinary merge: only when required checks are green (no force-merge).
+Agent 1 Global Checkout / Stripe / account activation: not touched.
+
+══════════════════════════════════════════════════════════════════════
+2) READ-ONLY SCHEMA COMPARE (STAGING vs PRODUCTION)
+══════════════════════════════════════════════════════════════════════
+Observed JSON:
+  docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_SCHEMA_COMPARE_OBSERVED.json
+Readonly helper SHA256:
+  1b88258ebc7097d88eee8130a101e10f98e2be5ff93dcd9dabed5ad05e8278c3
+
+Staging auedugihkduoaikfusqe:
+  PRESENT: companies, users, _apsf260_require_app_access()
+  ABSENT: providers, connections, vault, compliance, enqueue, process
+Production qbcqoixhrvhnuwphefvw:
+  PRESENT: CIC providers/connections/vault (+ RLS/indexes/grants inventory captured)
+  ABSENT: durable compliance table/RPCs
+  Durable column needs: SATISFIED on Production CIC
+
+══════════════════════════════════════════════════════════════════════
+3) AUTHORITATIVE CIC ARTIFACTS (REUSED — NO REPLACEMENT ARCHITECTURE)
+══════════════════════════════════════════════════════════════════════
+Create origin: 20261535000000_app_portal_integrations_self_onboarding_phase260_addon.sql
+State/removed_at: 20261900000000_app_portal_integration_state_consistency.sql
+Secret stream: 20261936700000_platform_core_app_integration_secret_stream_v1.sql
+Durable (preserved prior seal): candidates/20261205223000_shopify_compliance_durable_requests_v1.sql
+  SHA256=622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f (UNCHANGED)
+
+══════════════════════════════════════════════════════════════════════
+4) MINIMUM STAGING DEPENDENCY INSTALL
+══════════════════════════════════════════════════════════════════════
+Functional minimum for durable shop/redact against Core vault:
+  Phase260 (A1) + state consistency (A2) + durable (B)
+Recommended / pack default (Production parity):
+  A1 + A2 + secret stream (A3) + B
+No competing credential storage. No new vault tables.
+
+══════════════════════════════════════════════════════════════════════
+5) CONSOLIDATED STAGING APPROVAL PACKAGE
+══════════════════════════════════════════════════════════════════════
+docs/platform/AIPIFY_SHOPIFY_STAGING_CIC_PREREQ_AND_DURABLE_CONSOLIDATED_YES_PACK.text
+
+Forward SHA256:
+  A1=0135923f97df46695f590219c8b557fa557596487ba7a9c722a9f7de1da08971
+  A2=772395ef0a63550b5ac8b1795aafe7731e90f4718c0388364fbc5aa2cb98af88
+  A3=abcb6f50a5611c10b770c2a86639dc75098209ecebcdeca98ea701bbbc13be22
+  B =622683def8d1bae9a80f3d3077f014ba0e8f1adb90beb1ebf28ddee747af049f
+
+Rollback SHA256:
+  R-B=b78fe721ad00a05ea785e9c969a5686f712850ae37e0da133f36896a82c369c1
+  R-A=c495028e11c3688ff3022fa4379576f49906f0aa91f54e7db38dff1cee5611f3
+
+Owner token:
+  YES apply_shopify_staging_cic_prereq_and_durable_auedugihkduoaikfusqe
+    order=A1,A2,A3,B (+ exact SHA lines in YES pack)
+
+══════════════════════════════════════════════════════════════════════
+EXACT OUTSTANDING OWNER APPROVALS
+══════════════════════════════════════════════════════════════════════
+1) Merge PR #890 when Vercel checks green (ordinary code)
+2) YES apply_shopify_staging_cic_prereq_and_durable_auedugihkduoaikfusqe
+     (exact SHA lines in consolidated YES pack)
+3) Prior MASTER V2 gates remain: Production SQL (separate), durable_execution/vault,
+   legal publish, billing strategy, E2E, App Store submit
+
+STOP. No SQL apply. No Staging exception. No Production write. No vault deletion.
+No Stripe / Agent 1 checkout. No merchant install. No App Store submission.
+END.
