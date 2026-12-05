@@ -1,6 +1,12 @@
 #!/usr/bin/env node
 /**
- * YES_KOMPIS_KNOWLEDGE_VIDEO_HTTP_E2E_STAGING
+ * HISTORICAL ONLY — NOT APPROVED FOR OWNER QA V2 LIFECYCLE.
+ * Superseded by: scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs
+ * This runner creates auth users, grants super_admin via SQL, uses a local HTTP mirror,
+ * reuses one admin JWT across roles, creates YouTube drafts, and DELETEs audit/video rows
+ * (including broad owner_label='synth' cleanup). Do not execute. Do not cite as YES evidence.
+ *
+ * YES_KOMPIS_KNOWLEDGE_VIDEO_HTTP_E2E_STAGING (legacy label — revoked for lifecycle pack)
  * Staging ONLY: auedugihkduoaikfusqe
  * Persistence ON for this process. Synthetic content only.
  * Storage-dependent playback remains blocked (mintPendingStorageYes).
@@ -80,6 +86,10 @@ function send(res, status, payload) {
 }
 
 async function main() {
+  console.error(
+    "REFUSING TO RUN: historical kompis-knowledge-video-http-e2e-staging.mjs is not approved. Use scripts/kompis-knowledge-video-staging-lifecycle-runner-v2.mjs after exact V2 YES.",
+  );
+  process.exit(2);
   if (STAGING_REF === PRODUCTION_REF) throw new Error("Refusing Production");
   console.log(`Kompis Knowledge Video HTTP E2E Staging → ${STAGING_REF}`);
   console.log(`MARKER=${MARKER}`);
