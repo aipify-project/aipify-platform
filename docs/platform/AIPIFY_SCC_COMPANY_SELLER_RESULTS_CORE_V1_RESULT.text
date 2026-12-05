@@ -1,0 +1,92 @@
+AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1_RESULT
+Agent 4 | 2026-12-05 | helpers=0
+Dependency from Agent 2 #802 — company seller results Core contract.
+
+────────────────────────────────────────
+CONTRACT
+────────────────────────────────────────
+definition=merchant_company_seller_results_v1
+rpc=list_sales_partner_merchant_company_seller_results
+NOT personal merchant_seller_overview_v1
+code=lib/sales-partner-commercial-product/company-seller-results-contract.ts
+api=GET /api/app/sales-partner/company-seller-results (thin; fail-closed until RPC applied)
+auth=tenant write actor (_sp_branding_assert_write_actor) · program_key=tenant_commercial
+money=minor units by currency · money_transfer=false
+availability=populated | empty_verified | unavailable
+fields per seller:
+  sellerMembershipId · sellerUserId · displayName (nullable)
+  activeStatus · verifiedSalesCount · verifiedOrdersCount
+  netRevenueMinorByCurrency
+  commissionPending/Earned/Eligible/Settled MinorByCurrency
+  refundChargebackCount · refundChargebackMinorByCurrency
+  sourceUpdatedAt · period · pagination.totalSellers
+
+Example (synthetic — no customer data):
+{
+  "definition": "merchant_company_seller_results_v1",
+  "ok": true,
+  "availability": "populated",
+  "programKey": "tenant_commercial",
+  "pagination": { "limit": 100, "offset": 0, "totalSellers": 2 },
+  "rows": [{
+    "sellerMembershipId": "m1",
+    "displayName": null,
+    "activeStatus": "active",
+    "verifiedSalesCount": 2,
+    "netRevenueMinorByCurrency": { "NOK": 10000, "EUR": 5000 },
+    "commissionEarnedMinorByCurrency": { "NOK": 1000, "EUR": 500 },
+    "commissionEligibleMinorByCurrency": { "NOK": 1000 },
+    "commissionSettledMinorByCurrency": { "NOK": 1000 },
+    "refundChargebackCount": 0
+  }],
+  "moneyTransfer": false,
+  "notPersonalSellerOverview": true
+}
+
+────────────────────────────────────────
+DATA SOURCES
+────────────────────────────────────────
+sales_partner_program_memberships (seller rows)
+sales_partner_merchant_conversion_events
+sales_partner_merchant_settlements
+sales_partner_merchant_settlement_lines (eligible = earned not reserved/paid_locked)
+Reuses Integrity V2 semantics. Growth Partners / CSP excluded.
+
+────────────────────────────────────────
+SQL (not applied)
+────────────────────────────────────────
+candidate=supabase/migrations/candidates/20261205013000_sales_partner_merchant_company_seller_results_v1.sql
+sha256=c938ce7cb1309d431fd85f06a10dc004eaf8b81bf08f2f52274e0d6bbd7771ac
+rollback=scripts/production/scc-company-seller-results-v1-rollback-nondestructive.sql
+rollback_sha256=a213444da8f44868e93d4878197c3dbab1a67654b7a238e39f02d5395ce366b7
+YES_PACK=docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_CORE_V1_YES_PACK.text
+SQL_APPLIED=false
+
+────────────────────────────────────────
+TESTS
+────────────────────────────────────────
+company-seller-results-contract.test.ts — 6/6 PASS
+  multi-seller · multi-currency · period · pagination
+  unavailable · empty_verified · not personal overview
+
+────────────────────────────────────────
+SCOPE / NON-SCOPE
+────────────────────────────────────────
+IN: typed contract · aggregation · thin API · SQL candidate · Agent 2 handoff
+OUT: APP dashboard UI redesign · payouts · Stripe · email · Prod fixtures
+OUT: changing earned/settlement writers · personal seller overview RPC
+OVERALL_COMPLETE=this dependency only (not entire Sales Partner)
+
+────────────────────────────────────────
+AGENT 2 HANDOFF
+────────────────────────────────────────
+docs/platform/AIPIFY_SCC_COMPANY_SELLER_RESULTS_AGENT2_HANDOFF.text
+Until SQL YES+apply: API returns availability=unavailable reason=company_seller_results_rpc_pending
+
+────────────────────────────────────────
+VERDICT
+────────────────────────────────────────
+CODE_COMPLETE=true
+SQL_APPLIED=false
+COMPLETE=pending_merge_for_code · SQL awaits separate YES
+STOP before SQL apply.
