@@ -1,0 +1,93 @@
+AIPIFY_SUPPORT_COMMUNICATION_V3_STAGING_EXECUTION_GATE — Agent3 RESULT
+Date: 2026-12-05
+PR: https://github.com/aipify-project/aipify-platform/pull/806
+HEAD checked: e389ef9b20e225762b0aecab21795dad847d17fc
+Seal HEAD: 7cf32be92347ed3aa9dd98ad4968c57722a4c2c6
+
+======================================================================
+A) Staging access + mandatory RO preflight
+======================================================================
+Access path used: existing Supabase CLI login → Management API
+  project=auedugihkduoaikfusqe · ~/.supabase/access-token present
+Missing for role E2E (not for RO SQL): authenticated platform-admin browser/
+  PostgREST session fixture (no password reset / no new admin accounts).
+Preflight: PASS (captures under docs/platform/sql-candidates/captures/staging_v3_execution_gate_ro/)
+Candidate byte hashes: PASS (Announcement V3 + Mine V2 + rollbacks as named)
+
+Live Staging findings:
+  counts(): postgres · ACL authenticated only · web/partner · no uuid overload
+  critical=urgent|critical; high SEPARATE KPI; structured internal_error on non-auth fail
+  list(...): NO p_assigned_support_owner_id · same web/partner visibility
+  get_global_announcement_center: INSERT+UPDATE on GET (defect LIVE)
+  _gacc272_build_row: ACL <default> · EXECUTE anon/authenticated/public/service_role=true
+    · NO admin gate in body
+  VOC submit installed; helpers EXECUTE postgres-only → do NOT replay VOC
+
+======================================================================
+B) Candidates for conditional Staging YES (this .text is NOT YES)
+======================================================================
+Announcement V3 — still eligible (addresses live write + helper PUBLIC execute):
+  YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+  SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+  rollback SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+  V1/V2 Announcement HOLD
+
+Mine counts:
+  V2 HOLD — would regress All (folds high into critical; drops `high`)
+  V2.1 NEW (matches live All + required uuid + NULL::uuid wrapper):
+  YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+  path=docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1.sql
+  SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+  rollback SHA256=a39472c820a450eb3d2100481eaee85568c79fed3a6a6473be4445999b799872
+  Note: direct UUID RPC remains platform-gated; API me-only unchanged.
+  List Core assignee filter still absent on Staging — separate candidate if needed.
+
+No SQL applied. No Production. No sends.
+
+======================================================================
+C) CC / VOC remaining approvals (real residues only)
+======================================================================
+VOC Core: ALREADY installed on Staging — no replay
+Seller groups / directory / 50-seller visual / bounded email / signature:
+  unchanged YES index items; Agent2 APP UI; Agent3 Core only
+Auth/fixture still blocks authenticated Staging E2E (T13–30, VOC submit proof)
+
+======================================================================
+D) Release
+======================================================================
+#806 OPEN · MERGEABLE · UNSTABLE · Vercel Production contexts still pending/null
+Merge/LIVE: NOT_RUN
+Owner link: https://github.com/aipify-project/aipify-platform/pull/806
+
+======================================================================
+Completeness
+======================================================================
+CODE_READY                 PASS (V2.1 sealed this gate)
+LIVE                       NOT_RUN
+CORE_INTEGRATION_COMPLETE  PARTIAL
+FUNCTIONAL_COMPLETE        PARTIAL
+DESIGN_COMPLETE            PASS
+LAYOUT_COMPLETE            CODE_PASS · VISUAL_QA NOT_RUN
+I18N_COMPLETE              PASS
+VISUAL_QA_COMPLETE         NOT_RUN
+OWNER_REQUIREMENTS_COMPLETE PARTIAL
+PREFLIGHT                  PASS
+OVERALL_COMPLETE           false
+
+======================================================================
+OWNER NEXT (exact)
+======================================================================
+1) Merge #806 when both Production Vercel READY + ancestry proof
+2) YES_APPLY_STAGING_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+3) YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+   SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+   (do NOT apply Mine V2)
+4) Provide/authorize Staging platform-admin session for authenticated E2E
+
+Immutable GitHub links (commit 7cf32be92347ed3aa9dd98ad4968c57722a4c2c6):
+  https://github.com/aipify-project/aipify-platform/blob/7cf32be92347ed3aa9dd98ad4968c57722a4c2c6/docs/platform/sql-candidates/platform_support_mine_scoped_counts_v2_1.sql
+  https://github.com/aipify-project/aipify-platform/blob/7cf32be92347ed3aa9dd98ad4968c57722a4c2c6/docs/platform/sql-candidates/get_global_announcement_center_read_only_stable_v3.sql
+  https://github.com/aipify-project/aipify-platform/blob/7cf32be92347ed3aa9dd98ad4968c57722a4c2c6/docs/platform/sql-candidates/captures/staging_v3_execution_gate_ro/preflight_summary.json
+
+STOPP — no SQL applied.

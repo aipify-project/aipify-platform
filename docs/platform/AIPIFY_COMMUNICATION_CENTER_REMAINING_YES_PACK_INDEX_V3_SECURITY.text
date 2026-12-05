@@ -37,12 +37,13 @@ before any apply. Agent 2 owns APP/merchant recipient contract — no parallel b
 
 6) Support Mine-scoped counts
    V1 HOLD SHA256=44628e136e2e4ac1002019de6dd7bab1bc0533acf796c36d7c93126026cf25df
-     (uuid DEFAULT NULL + zero-arg → PostgREST ambiguity risk)
-   V2 (apply candidate):
-   Token: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2
-   Pack: docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_STAGING_YES_PACK.text
-   Candidate SHA256=b651b70763fec81c1f43606b6c55ce6de8e948cfee90c70b5377fd64d8dcab53
-   Rollback SHA256=f8f492b14b26c1ebb7c29d1268df900670922611b249fa5f8a4003b78d6286ac
-   State: NOT APPLIED
+   V2 HOLD SHA256=b651b70763fec81c1f43606b6c55ce6de8e948cfee90c70b5377fd64d8dcab53
+     (All regression vs Staging live: folds high into critical)
+   V2.1 (apply candidate — matches live All + required uuid):
+   Token: YES_APPLY_STAGING_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+   Pack: docs/platform/AIPIFY_SUPPORT_MINE_SCOPED_COUNTS_V2_1_STAGING_YES_PACK.text
+   Candidate SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+   Rollback SHA256=a39472c820a450eb3d2100481eaee85568c79fed3a6a6473be4445999b799872
+   State: NOT APPLIED · Staging RO preflight PASS 2026-12-05
 
 STOP — no apply from this index alone.

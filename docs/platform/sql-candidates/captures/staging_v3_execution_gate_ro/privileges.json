@@ -1,0 +1,50 @@
+{
+  "privs": [
+    {
+      "fn": "get_platform_app_portal_support_request_counts()",
+      "anon": false,
+      "public": false,
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "fn": "get_global_announcement_center(jsonb)",
+      "anon": true,
+      "public": true,
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "fn": "_gacc272_build_row(uuid)",
+      "anon": true,
+      "public": true,
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "fn": "submit_voc_feedback",
+      "anon": false,
+      "public": false,
+      "service_role": false,
+      "authenticated": true
+    }
+  ],
+  "service_role_in_acls": [
+    {
+      "acl": "<default>",
+      "identity": "_gacc272_build_row(p_id uuid)"
+    },
+    {
+      "acl": "{=X/postgres,postgres=X/postgres,authenticated=X/postgres}",
+      "identity": "get_global_announcement_center(p_filters jsonb)"
+    },
+    {
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "identity": "get_platform_app_portal_support_request_counts()"
+    },
+    {
+      "acl": "{=X/postgres,postgres=X/postgres,authenticated=X/postgres}",
+      "identity": "record_global_announcement_action(p_payload jsonb)"
+    }
+  ]
+}

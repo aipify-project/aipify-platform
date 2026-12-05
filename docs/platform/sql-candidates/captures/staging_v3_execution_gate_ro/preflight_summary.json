@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "env": "auedugihkduoaikfusqe",
+  "counts": [
+    {
+      "identity": "get_platform_app_portal_support_request_counts()",
+      "owner": "postgres",
+      "prosecdef": true,
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "def_sha256": "e8ec7752048fc3312e8b1f7e31c85b10321708fdcfeda3f91a60e36d86e77492",
+      "def_len": 2559,
+      "mentions": {
+        "merchant": false,
+        "waiting_internal": false,
+        "web_partner": true,
+        "insert": false,
+        "update": false,
+        "default_null": false,
+        "require_admin": true,
+        "delivery_count": false
+      }
+    }
+  ],
+  "list": [
+    {
+      "identity": "list_platform_app_portal_support_requests(p_status text, p_channel text, p_category text, p_priority text, p_company_id uuid, p_date_from timestamp with time zone, p_date_to timestamp with time zone, p_search text, p_sort text, p_page integer, p_page_size integer)",
+      "owner": "postgres",
+      "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+      "def_sha256": "fbf6fefcf9f0420e0ea65290896007a11b13e47703e5d89a62cdb3df7d5b49f3",
+      "def_len": 5737,
+      "mentions": {
+        "merchant": false,
+        "waiting_internal": false,
+        "web_partner": true,
+        "insert": false,
+        "update": false,
+        "default_null": true,
+        "require_admin": true,
+        "delivery_count": false
+      }
+    }
+  ],
+  "gacc_center": [
+    {
+      "identity": "get_global_announcement_center(p_filters jsonb)",
+      "owner": "postgres",
+      "acl": "{=X/postgres,postgres=X/postgres,authenticated=X/postgres}",
+      "def_sha256": "e3a55c83140ce9799e28250e2b629207c04c9d2921108d2bad770e58dbe4b066",
+      "def_len": 5945,
+      "mentions": {
+        "merchant": false,
+        "waiting_internal": false,
+        "web_partner": false,
+        "insert": true,
+        "update": true,
+        "default_null": false,
+        "require_admin": true,
+        "delivery_count": false
+      }
+    }
+  ],
+  "gacc_build_row": [
+    {
+      "identity": "_gacc272_build_row(p_id uuid)",
+      "owner": "postgres",
+      "acl": "<default>",
+      "def_sha256": "1344f96ae0b3c966008c855028c76ef3d807c89d44da87737446dddb57e05bb0",
+      "def_len": 1383,
+      "mentions": {
+        "merchant": false,
+        "waiting_internal": false,
+        "web_partner": false,
+        "insert": false,
+        "update": false,
+        "default_null": false,
+        "require_admin": false,
+        "delivery_count": false
+      }
+    }
+  ],
+  "gacc_action": true,
+  "voc_submit": true,
+  "voc_helpers": [
+    {
+      "acl": "{postgres=X/postgres}",
+      "identity": "_voc273_build_feedback_row(p_id uuid, p_include_customer boolean)"
+    },
+    {
+      "acl": "{postgres=X/postgres}",
+      "identity": "_voc273_log_audit(p_feedback_id uuid, p_event_type text, p_summary text, p_context jsonb)"
+    }
+  ],
+  "capture": "docs/platform/sql-candidates/captures/staging_v3_execution_gate_ro/preflight_probe.json"
+}
