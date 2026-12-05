@@ -2294,8 +2294,13 @@
       "cashSeriesTitle": "Bruttoinbetalning (kontant) per månad",
       "cashSeriesHint": "Endast bekräftade kontantinbetalningar. Inte redovisningsmässig omsättning och inte MRR. Valutor hålls åtskilda.",
       "cashSeriesPeriod": "Period",
-      "mrrChartUnavailableHint": "MRR-trenddiagram förblir otillgängliga tills Core lagrar historiska MRR-ögonblicksbilder. Aktuell MRR backfylls inte i historiken.",
-      "mrrDefinitionHint": "MRR är normaliserat återkommande SaaS-värde (årligt ÷ 12). Lifetime, engångsköp, gratis, plattformsägda och Sales Partner-aktiveringar undantas. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "MRR/ARR-trenddiagram förblir otillgängliga tills oföränderliga dagliga ögonblicksbilder finns för vald period. Aktuell MRR backfylls inte i historiken.",
+      "mrrDefinitionHint": "MRR är normaliserat återkommande SaaS-värde (årligt ÷ 12). Lifetime, engångsköp, gratis, plattformsägda och Sales Partner-aktiveringar undantas. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR per månad",
+      "mrrSeriesHint": "Endast oföränderliga dagliga ögonblicksbilder. Dagar utan bild förblir otillgängliga. Lifetime, SPA engångs och platshållare undantas.",
+      "arrSeriesTitle": "ARR per månad",
+      "arrSeriesHint": "ARR = 12 × MRR vid varje ögonblicksbild. Valutor hålls åtskilda. Verifierad nolla är en tom fångad dag.",
+      "verifiedZeroLabel": "0"
     }
   },
   "unifiedBillingAdmin": {
@@ -10212,7 +10217,7 @@
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturor",
-    "subtitle": "Bekräftade betalda Stripe-fakturor från Core. Manuella Lifetime-fakturor finns i listan nedan.",
+    "subtitle": "Bekräftade betalda Stripe-fakturor från Core. Manuella Lifetime-platshållare visas nedan och är inte verifierad kassa.",
     "loading": "Laddar Stripe-fakturor…",
     "loadError": "Kunde inte ladda Stripe-fakturor.",
     "retry": "Försök igen",
@@ -10485,5 +10490,31 @@
     "executive_insights": "Ledningsbriefing",
     "notifications": "Aviseringar",
     "unknown": "Okänd modul"
+  },
+  "financeInvoiceRegister": {
+    "title": "Verifierat kassafakturaregister",
+    "subtitle": "Auktoritativt fakturaregister för bekräftad Stripe-kassa. Manuella Lifetime-platshållare undantas från verifierad kassa.",
+    "loading": "Läser in fakturaregister…",
+    "loadError": "Kunde inte läsa in fakturaregistret.",
+    "retry": "Försök igen",
+    "empty": "Inga verifierade kassafakturor i registret.",
+    "invoiceNumber": "Fakturareferens",
+    "customer": "Kund",
+    "amount": "Belopp",
+    "status": "Status",
+    "issued": "Utfärdad",
+    "paymentStatus": "Betalningsstatus",
+    "recordClass": "Ekonomiklass",
+    "stripeReference": "Betalingshändelse",
+    "openCustomer": "Öppna kund",
+    "unavailable": "Otillgänglig",
+    "statusPaid": "Betald",
+    "classVerifiedCash": "Verifierad Stripe-kassa",
+    "classPlaceholder": "Lifetime-platshållare",
+    "classEntitlement": "Rättighetsdokument",
+    "classOther": "Manuellt dokument",
+    "verifiedCashHint": "Använder finance_invoice_register_v1_20261205. Platshållar-EUR är inte bekräftad omsättning.",
+    "receiptLink": "Öppna kvitto",
+    "placeholderNotCashNote": "Manuell Lifetime-platshållare — rättighetsdokument, inte verifierad Stripe-kassa."
   }
 }

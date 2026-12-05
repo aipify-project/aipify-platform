@@ -1,0 +1,61 @@
+{
+  "phase": "hotfix_postflight",
+  "hotfixSha": "cf7ee0a3d88cf578024adb6fbf1552c15feef23ed64581928e938267c65eedc9",
+  "def": "finance_invoice_register_v1_20261205",
+  "placeholder_class": "manual_lifetime_placeholder",
+  "preserve": {
+    "inv": 1,
+    "pe": 1,
+    "spa": 1,
+    "lifetime": 1,
+    "invoices_total": 1,
+    "pe_total": 3
+  },
+  "anon_exec": false,
+  "verified_row_count": 1,
+  "full_row_count": 2,
+  "nok_projection": {
+    "row_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j:in_1UhA4YJYPkrdM68V13P7M7DG",
+    "source": "stripe_payment_event_projection",
+    "status": "paid",
+    "paid_at": "2026-11-29T20:46:51.660902+00:00",
+    "currency": "NOK",
+    "issued_at": "2026-11-29T20:46:51.660902+00:00",
+    "created_at": "2026-11-29T20:46:51.660902+00:00",
+    "kid_number": null,
+    "amount_major": 499,
+    "record_class": "verified_stripe_cash",
+    "document_number": "in_1UhA4YJYPkrdM68V13P7M7DG",
+    "organization_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+    "subscription_id": null,
+    "provider_event_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+    "stripe_invoice_id": "in_1UhA4YJYPkrdM68V13P7M7DG",
+    "definition_version": "finance_invoice_register_v1_20261205",
+    "provider_payment_id": "in_1UhA4YJYPkrdM68V13P7M7DG",
+    "stripe_subscription_id": "sub_1UhA4wJYPkrdM68Vkqk3ncS5"
+  },
+  "placeholder_leaked_into_verified": false,
+  "full_has_classified_placeholder": true,
+  "verified_rows": [
+    {
+      "row_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j:in_1UhA4YJYPkrdM68V13P7M7DG",
+      "source": "stripe_payment_event_projection",
+      "status": "paid",
+      "paid_at": "2026-11-29T20:46:51.660902+00:00",
+      "currency": "NOK",
+      "issued_at": "2026-11-29T20:46:51.660902+00:00",
+      "created_at": "2026-11-29T20:46:51.660902+00:00",
+      "kid_number": null,
+      "amount_major": 499,
+      "record_class": "verified_stripe_cash",
+      "document_number": "in_1UhA4YJYPkrdM68V13P7M7DG",
+      "organization_id": "32d748eb-9a66-4174-a416-18a813610d3e",
+      "subscription_id": null,
+      "provider_event_id": "evt_1UhA4zJYPkrdM68VOOjFcV3j",
+      "stripe_invoice_id": "in_1UhA4YJYPkrdM68V13P7M7DG",
+      "definition_version": "finance_invoice_register_v1_20261205",
+      "provider_payment_id": "in_1UhA4YJYPkrdM68V13P7M7DG",
+      "stripe_subscription_id": "sub_1UhA4wJYPkrdM68Vkqk3ncS5"
+    }
+  ]
+}

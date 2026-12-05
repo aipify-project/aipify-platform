@@ -1,3 +1,4 @@
+import { PlatformFinanceInvoiceRegisterPanel } from "@/components/platform/billing/PlatformFinanceInvoiceRegisterPanel";
 import { PlatformSaasInvoicesSection } from "@/components/platform/billing/PlatformSaasInvoicesSection";
 import InvoicesPanel from "@/components/platform/InvoicesPanel";
 import { invoiceStatusLabels } from "@/lib/platform/labels";
@@ -28,9 +29,38 @@ export default async function PlatformBillingInvoicesPage({ searchParams }: Page
   const dict = await getDictionary(locale, ["platform", "branding"]);
   const t = createTranslator(dict);
   const s = "platform.billingSaasInvoices";
+  const r = "platform.financeInvoiceRegister";
 
   return (
     <>
+      <PlatformFinanceInvoiceRegisterPanel
+        locale={locale}
+        labels={{
+          title: t(`${r}.title`),
+          subtitle: t(`${r}.subtitle`),
+          loading: t(`${r}.loading`),
+          loadError: t(`${r}.loadError`),
+          retry: t(`${r}.retry`),
+          empty: t(`${r}.empty`),
+          invoiceNumber: t(`${r}.invoiceNumber`),
+          customer: t(`${r}.customer`),
+          amount: t(`${r}.amount`),
+          status: t(`${r}.status`),
+          issued: t(`${r}.issued`),
+          paymentStatus: t(`${r}.paymentStatus`),
+          recordClass: t(`${r}.recordClass`),
+          stripeReference: t(`${r}.stripeReference`),
+          openCustomer: t(`${r}.openCustomer`),
+          unavailable: t(`${r}.unavailable`),
+          statusPaid: t(`${r}.statusPaid`),
+          classVerifiedCash: t(`${r}.classVerifiedCash`),
+          classPlaceholder: t(`${r}.classPlaceholder`),
+          classEntitlement: t(`${r}.classEntitlement`),
+          classOther: t(`${r}.classOther`),
+          verifiedCashHint: t(`${r}.verifiedCashHint`),
+          receiptLink: t(`${r}.receiptLink`),
+        }}
+      />
       <PlatformSaasInvoicesSection
         locale={locale}
         labels={{
@@ -84,6 +114,11 @@ export default async function PlatformBillingInvoicesPage({ searchParams }: Page
           notRegistered: t("platform.economyDisplay.notRegistered"),
           backToCustomer: t("platform.invoices.backToCustomer"),
           filteredEmpty: t("platform.invoices.filteredEmpty"),
+          economicClass: t(`${r}.recordClass`),
+          classPlaceholder: t(`${r}.classPlaceholder`),
+          classVerifiedCash: t(`${r}.classVerifiedCash`),
+          classOther: t(`${r}.classOther`),
+          placeholderNotCashNote: t(`${r}.placeholderNotCashNote`),
         }}
         timeZone={resolveAuthoritativeTimeZone()}
         customerId={rawCustomer && UUID_REGEX.test(rawCustomer) ? rawCustomer : null}

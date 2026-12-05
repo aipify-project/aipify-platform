@@ -2078,8 +2078,13 @@
       "cashSeriesTitle": "Bruttoindbetaling (kontant) pr. måned",
       "cashSeriesHint": "Kun bekræftede kontantindbetalinger. Ikke regnskabsmæssig omsætning og ikke MRR. Valutaer holdes adskilt.",
       "cashSeriesPeriod": "Periode",
-      "mrrChartUnavailableHint": "MRR-trenddiagrammer forbliver utilgængelige, indtil Core gemmer historiske MRR-øjebliksbilleder. Aktuel MRR udfyldes ikke bagud i historikken.",
-      "mrrDefinitionHint": "MRR er normaliseret tilbagevendende SaaS-værdi (årligt ÷ 12). Lifetime, engangskøb, gratis, platformejede og Sales Partner-aktiveringer er udeladt. ARR = 12 × MRR."
+      "mrrChartUnavailableHint": "MRR/ARR-tendensdiagrammer forbliver utilgængelige, indtil uforanderlige daglige øjebliksbilleder findes for den valgte periode. Aktuel MRR udfyldes ikke bagud i historikken.",
+      "mrrDefinitionHint": "MRR er normaliseret tilbagevendende SaaS-værdi (årligt ÷ 12). Lifetime, engangskøb, gratis, platformejede og Sales Partner-aktiveringer er udeladt. ARR = 12 × MRR.",
+      "mrrSeriesTitle": "MRR pr. måned",
+      "mrrSeriesHint": "Kun uforanderlige daglige øjebliksbilleder. Dage uden billede forbliver utilgængelige. Lifetime, SPA engangs og pladsholdere er ekskluderet.",
+      "arrSeriesTitle": "ARR pr. måned",
+      "arrSeriesHint": "ARR = 12 × MRR ved hvert øjebliksbillede. Valutaer holdes adskilt. Verificeret nul er en tom fanget dag.",
+      "verifiedZeroLabel": "0"
     }
   },
   "subscriptions": {
@@ -9712,7 +9717,7 @@
   },
   "billingSaasInvoices": {
     "title": "Stripe SaaS-fakturaer",
-    "subtitle": "Bekræftede betalte Stripe-fakturaer fra Core. Manuelle Lifetime-fakturaer ligger i listen nedenfor.",
+    "subtitle": "Bekræftede betalte Stripe-fakturaer fra Core. Manuelle Lifetime-pladsholdere vises nedenfor og er ikke verificeret kontant.",
     "loading": "Indlæser Stripe-fakturaer…",
     "loadError": "Kunne ikke indlæse Stripe-fakturaer.",
     "retry": "Prøv igen",
@@ -9985,5 +9990,31 @@
     "executive_insights": "Lederbriefing",
     "notifications": "Notifikationer",
     "unknown": "Ukendt modul"
+  },
+  "financeInvoiceRegister": {
+    "title": "Verificeret kontantfakturaregister",
+    "subtitle": "Autoritativt fakturaregister for bekræftet Stripe-kontant. Manuelle Lifetime-pladsholdere er udeladt fra verificeret kontant.",
+    "loading": "Indlæser fakturaregister…",
+    "loadError": "Kunne ikke indlæse fakturaregisteret.",
+    "retry": "Prøv igen",
+    "empty": "Ingen verificerede kontantfakturaer i registeret.",
+    "invoiceNumber": "Fakturareference",
+    "customer": "Kunde",
+    "amount": "Beløb",
+    "status": "Status",
+    "issued": "Udstedt",
+    "paymentStatus": "Betalingsstatus",
+    "recordClass": "Økonomiklasse",
+    "stripeReference": "Betalingshændelse",
+    "openCustomer": "Åbn kunde",
+    "unavailable": "Utilgængelig",
+    "statusPaid": "Betalt",
+    "classVerifiedCash": "Verificeret Stripe-kontant",
+    "classPlaceholder": "Lifetime-pladsholder",
+    "classEntitlement": "Rettighedsdokument",
+    "classOther": "Manuelt dokument",
+    "verifiedCashHint": "Bruger finance_invoice_register_v1_20261205. Pladsholder-EUR er ikke bekræftet omsætning.",
+    "receiptLink": "Åbn kvittering",
+    "placeholderNotCashNote": "Manuel Lifetime-pladsholder — rettighedsdokument, ikke verificeret Stripe-kontant."
   }
 }
