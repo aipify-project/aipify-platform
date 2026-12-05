@@ -336,12 +336,34 @@ export type SalesPartnerCommercialLabels = {
   commissionSplitEmpty: string;
   settingsTitle: string;
   settingsSubtitle: string;
+  settingsIntro: string;
+  settingsTabsAria: string;
   settingsTabRecruitment: string;
   settingsTabCommunication: string;
   settingsTabProgram: string;
   settingsTabTracking: string;
   settingsTabSettlement: string;
   settingsProgramBody: string;
+  settingsBadgeReady: string;
+  settingsBadgeDraft: string;
+  settingsBadgePrepared: string;
+  settingsBadgeNotActivated: string;
+  settingsBadgeRequiresActivation: string;
+  settingsProgramCapacityTitle: string;
+  settingsProgramCapacityBody: string;
+  settingsProgramInviteTitle: string;
+  settingsProgramInviteBody: string;
+  settingsProgramNextTitle: string;
+  settingsProgramNextBody: string;
+  settingsProgramLicenseNote: string;
+  settingsSettlementTitle: string;
+  settingsSettlementOverview: string;
+  settingsSettlementManualNote: string;
+  settingsSettlementWhatTitle: string;
+  settingsSettlementWhatBody: string;
+  settingsSettlementPointRecord: string;
+  settingsSettlementPointManual: string;
+  settingsSettlementPointNoTransfer: string;
   settingsTrackingBody: string;
   settingsTrackingOperational: string;
   settingsTrackingPrepared: string;
@@ -1105,12 +1127,34 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     commissionSplitEmpty: t(`${NS}.commissionSplit.empty`),
     settingsTitle: t(`${NS}.settings.title`),
     settingsSubtitle: t(`${NS}.settings.subtitle`),
+    settingsIntro: t(`${NS}.settings.intro`),
+    settingsTabsAria: t(`${NS}.settings.tabsAria`),
     settingsTabRecruitment: t(`${NS}.settings.tabRecruitment`),
     settingsTabCommunication: t(`${NS}.settings.tabCommunication`),
     settingsTabProgram: t(`${NS}.settings.tabProgram`),
     settingsTabTracking: t(`${NS}.settings.tabTracking`),
     settingsTabSettlement: t(`${NS}.settings.tabSettlement`),
     settingsProgramBody: t(`${NS}.settings.programBody`),
+    settingsBadgeReady: t(`${NS}.settings.badgeReady`),
+    settingsBadgeDraft: t(`${NS}.settings.badgeDraft`),
+    settingsBadgePrepared: t(`${NS}.settings.badgePrepared`),
+    settingsBadgeNotActivated: t(`${NS}.settings.badgeNotActivated`),
+    settingsBadgeRequiresActivation: t(`${NS}.settings.badgeRequiresActivation`),
+    settingsProgramCapacityTitle: t(`${NS}.settings.programCapacityTitle`),
+    settingsProgramCapacityBody: t(`${NS}.settings.programCapacityBody`),
+    settingsProgramInviteTitle: t(`${NS}.settings.programInviteTitle`),
+    settingsProgramInviteBody: t(`${NS}.settings.programInviteBody`),
+    settingsProgramNextTitle: t(`${NS}.settings.programNextTitle`),
+    settingsProgramNextBody: t(`${NS}.settings.programNextBody`),
+    settingsProgramLicenseNote: t(`${NS}.settings.programLicenseNote`),
+    settingsSettlementTitle: t(`${NS}.settings.settlementTitle`),
+    settingsSettlementOverview: t(`${NS}.settings.settlementOverview`),
+    settingsSettlementManualNote: t(`${NS}.settings.settlementManualNote`),
+    settingsSettlementWhatTitle: t(`${NS}.settings.settlementWhatTitle`),
+    settingsSettlementWhatBody: t(`${NS}.settings.settlementWhatBody`),
+    settingsSettlementPointRecord: t(`${NS}.settings.settlementPointRecord`),
+    settingsSettlementPointManual: t(`${NS}.settings.settlementPointManual`),
+    settingsSettlementPointNoTransfer: t(`${NS}.settings.settlementPointNoTransfer`),
     settingsTrackingBody: t(`${NS}.settings.trackingBody`),
     settingsTrackingOperational: t(`${NS}.settings.trackingOperational`),
     settingsTrackingPrepared: t(`${NS}.settings.trackingPrepared`),

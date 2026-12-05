@@ -1,12 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Eye, Globe2, LayoutTemplate, Megaphone } from "lucide-react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
 import { CommissionChoiceTile } from "@/components/app/sales-partner-commercial/CommissionChoiceTile";
 import { SalesPartnerRecruitmentLandingView } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentLandingView";
+import {
+  SettingsActionFooter,
+  SettingsIconWell,
+  SettingsSectionCard,
+} from "@/components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome";
 import {
   defaultRecruitmentLandingDraft,
   RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
@@ -34,16 +40,6 @@ type Props = {
   organizationName?: string | null;
   /** Operator UI locale — distinct from content language being edited. */
   operatorLocale?: Locale;
-};
-
-const LOCALE_FLAG: Partial<Record<Locale, string>> = {
-  en: "🇬🇧",
-  no: "🇳🇴",
-  sv: "🇸🇪",
-  da: "🇩🇰",
-  pl: "🇵🇱",
-  uk: "🇺🇦",
-  es: "🇪🇸",
 };
 
 export function SalesPartnerRecruitmentSettingsPanel({
@@ -259,11 +255,22 @@ export function SalesPartnerRecruitmentSettingsPanel({
 
   return (
     <div className={`${AppLayoutClasses.sectionGap}`}>
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold">{labels.recruitmentTitle}</h1>
-        <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
-          {labels.recruitmentSubtitle}
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-start gap-3">
+          <SettingsIconWell icon={Megaphone} />
+          <div className="min-w-0 space-y-1">
+            <h2 className="text-xl font-semibold tracking-tight">{labels.recruitmentTitle}</h2>
+            <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+              {labels.recruitmentSubtitle}
+            </p>
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.recruitmentOperatorLocaleHint.replace(
+                "{locale}",
+                LOCALE_LABELS[operatorLocale],
+              )}
+            </p>
+          </div>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <AipifyStatusBadge
             kind={draft.status === "published" ? "completed" : "waiting"}
@@ -282,29 +289,28 @@ export function SalesPartnerRecruitmentSettingsPanel({
             }`}
           />
         </div>
-        <p className="text-xs text-[color:var(--aipify-text-muted)]">
-          {labels.recruitmentOperatorLocaleHint.replace(
-            "{locale}",
-            LOCALE_LABELS[operatorLocale],
-          )}
-        </p>
       </header>
 
       <div className="grid gap-4 xl:grid-cols-12">
-        <section className={`${AppLayoutClasses.card} xl:col-span-7 space-y-4`}>
-          <h2 className="font-semibold">{labels.recruitmentEditorTitle}</h2>
-
-          {/* Language administration */}
+        <div className="space-y-4 xl:col-span-7">
+        <SettingsSectionCard
+          title={labels.recruitmentLanguagesTitle}
+          description={labels.recruitmentEditorTitle}
+          icon={Globe2}
+          statusLabel={
+            localeStatus === "published"
+              ? labels.settingsBadgeReady
+              : labels.settingsBadgeDraft
+          }
+          statusKind={localeStatus === "published" ? "completed" : "waiting"}
+        >
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
-              {labels.recruitmentLanguagesTitle}
-            </p>
             <div className="flex flex-wrap gap-2">
               {enabledLocales.map((loc) => (
                 <CommissionChoiceTile
                   key={loc}
                   selected={contentLocale === loc}
-                  label={`${LOCALE_FLAG[loc] ?? ""} ${LOCALE_LABELS[loc]}`.trim()}
+                  label={LOCALE_LABELS[loc]}
                   description={
                     (versions[loc]?.status ?? "draft") === "published"
                       ? labels.recruitmentStatusPublished
@@ -329,9 +335,8 @@ export function SalesPartnerRecruitmentSettingsPanel({
                       key={loc}
                       type="button"
                       onClick={() => addLanguage(loc)}
-                      className="inline-flex min-h-10 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium hover:border-[#16954B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                      className="inline-flex min-h-9 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium hover:border-[#16954B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
                     >
-                      <span aria-hidden>{LOCALE_FLAG[loc] ?? ""}</span>
                       {LOCALE_LABELS[loc]}
                     </button>
                   ))}
@@ -343,19 +348,27 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 type="button"
                 onClick={onTranslateWithKompis}
                 disabled={!RECRUITMENT_KOMPIS_TRANSLATE_ACTIVATED}
-                className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                className="inline-flex min-h-9 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
                 title={labels.recruitmentTranslateBlocked}
               >
                 {labels.recruitmentTranslateWithKompis}
               </button>
             </div>
           </div>
+        </SettingsSectionCard>
 
-          {/* Shared identity */}
+        <SettingsSectionCard
+          title={labels.recruitmentSharedIdentity}
+          description={labels.recruitmentFixedHeroNote}
+          icon={LayoutTemplate}
+          statusLabel={
+            RECRUITMENT_LANDING_WRITES_ACTIVATED
+              ? labels.settingsBadgeDraft
+              : labels.settingsBadgeRequiresActivation
+          }
+          statusKind={RECRUITMENT_LANDING_WRITES_ACTIVATED ? "waiting" : "restricted"}
+        >
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
-              {labels.recruitmentSharedIdentity}
-            </p>
             {(
               [
                 ["companyDisplayName", labels.fieldCompany],
@@ -373,23 +386,28 @@ export function SalesPartnerRecruitmentSettingsPanel({
               </label>
             ))}
           </div>
+        </SettingsSectionCard>
 
-          {/* Localized content */}
+        <SettingsSectionCard
+          title={labels.recruitmentLocalizedContent.replace(
+            "{locale}",
+            LOCALE_LABELS[contentLocale],
+          )}
+          icon={Megaphone}
+          statusLabel={
+            localeStatus === "published"
+              ? labels.settingsBadgeReady
+              : labels.settingsBadgeDraft
+          }
+          statusKind={localeStatus === "published" ? "completed" : "waiting"}
+        >
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
-              {labels.recruitmentLocalizedContent.replace(
-                "{locale}",
-                LOCALE_LABELS[contentLocale],
-              )}
-            </p>
             {(
               [
                 ["programDisplayName", labels.fieldProgram],
                 ["headline", labels.recruitmentHeadline],
                 ["intro", labels.recruitmentIntro],
                 ["benefitsText", labels.recruitmentBenefits],
-                ["termsUrl", labels.fieldTerms],
-                ["privacyUrl", labels.fieldPrivacy],
               ] as const
             ).map(([key, label]) => (
               <label key={key} className="block space-y-1 text-sm">
@@ -411,50 +429,79 @@ export function SalesPartnerRecruitmentSettingsPanel({
               </label>
             ))}
           </div>
+        </SettingsSectionCard>
 
-          {/* Advanced: slug */}
-          <div className="space-y-2">
-            <button
-              type="button"
-              onClick={() => setAdvancedOpen((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-              aria-expanded={advancedOpen}
-            >
-              <span>{labels.recruitmentAdvancedSlug}</span>
-              <span className="text-[color:var(--aipify-text-muted)]" aria-hidden>
-                {advancedOpen ? "−" : "+"}
-              </span>
-            </button>
-            {advancedOpen ? (
-              <label className="block space-y-1 text-sm">
-                <span className="text-[color:var(--aipify-text-secondary)]">
-                  {labels.recruitmentSlug}
-                </span>
-                <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                  {labels.recruitmentSlugHint}
-                </p>
+        <SettingsSectionCard
+          title={labels.fieldTerms}
+          description={labels.recruitmentEditorTitle}
+          icon={Globe2}
+        >
+          <div className="space-y-3">
+            {(
+              [
+                ["termsUrl", labels.fieldTerms],
+                ["privacyUrl", labels.fieldPrivacy],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="block space-y-1 text-sm">
+                <span className="text-[color:var(--aipify-text-secondary)]">{label}</span>
                 <input
-                  value={draft.slugCandidate}
-                  onChange={(e) => patch("slugCandidate", e.target.value)}
+                  value={String(draft[key] ?? "")}
+                  onChange={(e) => patch(key, e.target.value)}
                   className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
                 />
               </label>
-            ) : null}
+            ))}
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => setAdvancedOpen((v) => !v)}
+                className="flex w-full items-center justify-between rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                aria-expanded={advancedOpen}
+              >
+                <span>{labels.recruitmentAdvancedSlug}</span>
+                <span className="text-[color:var(--aipify-text-muted)]" aria-hidden>
+                  {advancedOpen ? "−" : "+"}
+                </span>
+              </button>
+              {advancedOpen ? (
+                <label className="block space-y-1 text-sm">
+                  <span className="text-[color:var(--aipify-text-secondary)]">
+                    {labels.recruitmentSlug}
+                  </span>
+                  <p className="text-xs text-[color:var(--aipify-text-muted)]">
+                    {labels.recruitmentSlugHint}
+                  </p>
+                  <input
+                    value={draft.slugCandidate}
+                    onChange={(e) => patch("slugCandidate", e.target.value)}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                  />
+                </label>
+              ) : null}
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 pt-2">
+          <SettingsActionFooter
+            note={
+              notice ??
+              (!RECRUITMENT_LANDING_WRITES_ACTIVATED
+                ? labels.recruitmentSaveBlocked
+                : labels.recruitmentGateDiagnosis)
+            }
+          >
             <button
               type="button"
               disabled={saving || !RECRUITMENT_LANDING_WRITES_ACTIVATED}
               onClick={() => void onSave()}
-              className="inline-flex min-h-10 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              className="inline-flex min-h-9 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
               {labels.save}
             </button>
             <button
               type="button"
               disabled={!RECRUITMENT_LANDING_PUBLISH_ACTIVATED}
-              className="inline-flex min-h-10 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              className="inline-flex min-h-9 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
               title={labels.recruitmentPublishBlocked}
             >
               {labels.recruitmentPublish}
@@ -462,28 +509,21 @@ export function SalesPartnerRecruitmentSettingsPanel({
             <button
               type="button"
               onClick={openFullPagePreview}
-              className="inline-flex min-h-10 items-center justify-center rounded-[10px] border-2 border-[#16954B] bg-white px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+              className="inline-flex min-h-9 items-center justify-center gap-2 rounded-[10px] border-2 border-[#16A34A] bg-white px-4 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
+              <Eye className="h-4 w-4" aria-hidden />
               {labels.recruitmentFullPreview}
             </button>
-          </div>
-          <p className="text-xs text-[color:var(--aipify-text-muted)]">
-            {labels.recruitmentGateDiagnosis}
-          </p>
-          {notice ? (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
-              {notice}
-            </p>
-          ) : (
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-              {labels.recruitmentSaveBlocked}
-            </p>
-          )}
-        </section>
+          </SettingsActionFooter>
+        </SettingsSectionCard>
+        </div>
 
-        <aside className={`${AppLayoutClasses.card} xl:col-span-5 space-y-3`}>
+        <aside className={`${AppLayoutClasses.card} space-y-3 xl:col-span-5 xl:sticky xl:top-4 xl:self-start`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-semibold">{labels.recruitmentPreviewTitle}</h2>
+            <div className="flex items-center gap-2">
+              <SettingsIconWell icon={Eye} />
+              <h2 className="font-semibold">{labels.recruitmentPreviewTitle}</h2>
+            </div>
             <div className="flex gap-1">
               <CommissionChoiceTile
                 selected={previewMode === "desktop"}
@@ -501,7 +541,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
             {labels.recruitmentFixedHeroNote}
           </p>
           <div
-            className={`mx-auto ${previewMode === "mobile" ? "max-w-[320px]" : "w-full"}`}
+            className={`mx-auto overflow-hidden rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/40 p-2 ${previewMode === "mobile" ? "max-w-[320px]" : "w-full"}`}
           >
             <SalesPartnerRecruitmentLandingView
               compact

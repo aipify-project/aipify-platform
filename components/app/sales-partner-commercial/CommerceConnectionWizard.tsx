@@ -10,8 +10,13 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle,
+  KeyRound,
+  Layers,
   Plug,
   ShieldCheck,
+  Store,
+  TestTube2,
+  Upload,
   X,
 } from "lucide-react";
 import {
@@ -93,27 +98,42 @@ export function CommerceConnectionWizard({
           </button>
         </header>
 
-        <ol className="flex flex-wrap gap-2 px-5 py-3" aria-label={labels.cicWizardStepsLabel}>
+        <ol
+          className="flex flex-wrap gap-2 border-b border-[color:var(--aipify-border)] px-5 py-3"
+          aria-label={labels.cicWizardStepsLabel}
+        >
           {CIC_WIZARD_STEP_DEFS.map((s) => {
             const active = s.id === session.step;
             const done = s.index < stepDef.index;
+            const StepIcon =
+              s.id === "select_system"
+                ? Layers
+                : s.id === "select_account"
+                  ? Store
+                  : s.id === "review_permissions"
+                    ? KeyRound
+                    : s.id === "authorize"
+                      ? ShieldCheck
+                      : s.id === "test"
+                        ? TestTube2
+                        : Upload;
             return (
               <li
                 key={s.id}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium ${
+                className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium ${
                   active
-                    ? "border-2 border-[#16A34A] bg-white"
+                    ? "border-2 border-[#16A34A] bg-white text-[color:var(--aipify-text-primary)] shadow-sm"
                     : done
-                      ? "border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/60"
+                      ? "border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted)]/60 text-[color:var(--aipify-text-primary)]"
                       : "border border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-muted)]"
                 }`}
               >
                 {done ? (
                   <CheckCircle className="h-3.5 w-3.5 text-[#16A34A]" aria-hidden />
-                ) : null}
-                <span>
-                  {s.index}. {stepTitle(s.labelKey, labels)}
-                </span>
+                ) : (
+                  <StepIcon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                )}
+                <span>{stepTitle(s.labelKey, labels)}</span>
               </li>
             );
           })}
