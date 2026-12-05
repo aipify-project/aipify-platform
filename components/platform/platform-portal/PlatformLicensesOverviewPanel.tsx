@@ -464,7 +464,6 @@ export function PlatformLicensesOverviewPanel({
   }
 
   const showKpis = view === "overview" || view === "register";
-  const showRegister = view !== "history";
 
   return (
     <div className="w-full max-w-none space-y-6" data-theme-support="light-dark">
@@ -523,7 +522,6 @@ export function PlatformLicensesOverviewPanel({
       </dl>
       ) : null}
 
-      {showRegister ? (
       <section className="space-y-3" aria-label={labels.title}>
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -766,7 +764,6 @@ export function PlatformLicensesOverviewPanel({
           </div>
         ) : null}
       </section>
-      ) : null}
     </div>
   );
 }
