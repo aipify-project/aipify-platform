@@ -3453,7 +3453,13 @@
       "unknown": "I could not find verified knowledge for this question in the authorized scope.",
       "cancelled": "Request cancelled.",
       "privateMemoryBlocked": "Private customer memory is not available in this workspace.",
-      "unauthorizedAnalysis": "El análisis entre clientes no está disponible en este espacio de trabajo."
+      "unauthorizedAnalysis": "El análisis entre clientes no está disponible en este espacio de trabajo.",
+      "suggestionThisPage": "¿Qué puedo hacer en esta página?",
+      "suggestionInstallations": "¿Dónde reviso las instalaciones de clientes?",
+      "suggestionRoleAccess": "¿Cómo gestiono el acceso por roles de Platform?",
+      "suggestionKnowledgeDrafts": "¿Cómo los borradores de Knowledge Center siguen internos hasta publicarse?",
+      "suggestionCustomers": "¿Dónde abro acuerdos y licencias de clientes?",
+      "openDeepLink": "Abrir"
     },
     "hub": {
       "title": "Platform {name}",
@@ -3706,7 +3712,14 @@
       "row": "Fila",
       "status": "Estado",
       "titleColumn": "Título",
-      "issues": "Problemas"
+      "issues": "Problemas",
+      "totalRows": "Filas totales",
+      "remaining": "Restantes",
+      "overCapacity": "Este archivo supera el límite de 10.000 filas. No se omitió ninguna fila en silencio: divida el archivo o reduzca las filas y valide de nuevo.",
+      "validating": "Validando filas…",
+      "importing": "Importando borradores por lotes…",
+      "progress": "Progreso",
+      "resumeHint": "Si la importación se interrumpe, vuelva a iniciar con los mismos archivos para reanudar de forma segura sin duplicar borradores."
     }
   },
   "licensesHub": {

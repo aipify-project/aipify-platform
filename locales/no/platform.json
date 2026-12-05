@@ -5876,7 +5876,14 @@
       "colCategory": "Kategori",
       "colSubcategory": "Underkategori",
       "colAudience": "Målgruppe",
-      "skipped": "Hoppet over"
+      "skipped": "Hoppet over",
+      "totalRows": "Totalt antall rader",
+      "remaining": "Gjenstår",
+      "overCapacity": "Filen overskrider grensen på 10 000 rader. Ingen rader ble fjernet i stillhet — del filen eller reduser antall rader, og valider på nytt.",
+      "validating": "Validerer rader…",
+      "importing": "Importerer utkast i batcher…",
+      "progress": "Fremdrift",
+      "resumeHint": "Hvis importen avbrytes, start på nytt med de samme filene for å fortsette trygt uten å lage duplikate utkast."
     }
   },
   "knowledgeEvolutionCenter": {
@@ -10085,7 +10092,13 @@
       "feedbackReasonOther": "Annet",
       "feedbackSubmit": "Send tilbakemelding",
       "feedbackCancel": "Avbryt",
-      "welcomeSuggestionsHint": "Spør om denne siden, installasjoner eller rolletilgang."
+      "welcomeSuggestionsHint": "Spør om denne siden, installasjoner eller rolletilgang.",
+      "suggestionThisPage": "Hva kan jeg gjøre på denne siden?",
+      "suggestionInstallations": "Hvor vurderer jeg kundeinstallasjoner?",
+      "suggestionRoleAccess": "Hvordan administrerer jeg Plattform-rolletilgang?",
+      "suggestionKnowledgeDrafts": "Hvordan forblir Knowledge Center-utkast interne til publisering?",
+      "suggestionCustomers": "Hvor åpner jeg kundeavtaler og lisenser?",
+      "openDeepLink": "Åpne"
     },
     "hub": {
       "title": "Plattform {name}",

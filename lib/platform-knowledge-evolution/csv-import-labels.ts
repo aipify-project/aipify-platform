@@ -19,6 +19,13 @@ export type KnowledgeCsvImportLabels = {
   conflicts: string;
   examplesSkipped: string;
   files: string;
+  totalRows: string;
+  remaining: string;
+  overCapacity: string;
+  validating: string;
+  importing: string;
+  progress: string;
+  resumeHint: string;
   importResult: string;
   saved: string;
   failed: string;
@@ -63,6 +70,13 @@ export function buildKnowledgeCsvImportLabels(t: Translator): KnowledgeCsvImport
     conflicts: t(`${p}.conflicts`),
     examplesSkipped: t(`${p}.examplesSkipped`),
     files: t(`${p}.files`),
+    totalRows: t(`${p}.totalRows`),
+    remaining: t(`${p}.remaining`),
+    overCapacity: t(`${p}.overCapacity`),
+    validating: t(`${p}.validating`),
+    importing: t(`${p}.importing`),
+    progress: t(`${p}.progress`),
+    resumeHint: t(`${p}.resumeHint`),
     importResult: t(`${p}.importResult`),
     saved: t(`${p}.saved`),
     failed: t(`${p}.failed`),

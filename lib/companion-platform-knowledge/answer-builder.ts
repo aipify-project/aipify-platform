@@ -100,6 +100,7 @@ export function buildSourcesForAnswer(
       id: "knowledge-center",
       label: t("customerApp.companionPlatformKnowledge.sources.knowledgeCenter"),
       kind: "knowledge_center",
+      href: "/platform/knowledge",
     });
   }
 
@@ -112,6 +113,7 @@ export function buildSourcesForAnswer(
           id: route.routeKey,
           label: routeLabel,
           kind: "route_registry",
+          href: route.href.startsWith("/platform") ? route.href : undefined,
         });
       }
     }

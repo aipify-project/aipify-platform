@@ -22,9 +22,17 @@ export const PLATFORM_KNOWLEDGE_CSV_SCHEMA_VERSION = "platform-knowledge-csv-v1"
 export const PLATFORM_KNOWLEDGE_CSV_MULTI_VALUE_DELIMITER = "|";
 
 export const PLATFORM_KNOWLEDGE_CSV_MAX_FILES = 100;
-export const PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE = 500;
-export const PLATFORM_KNOWLEDGE_CSV_MAX_BYTES_PER_FILE = 1_048_576;
-export const PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES = 10_485_760;
+/** Hard session ceiling — never silently truncate; over-capacity hard-fails the file. */
+export const PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION = 10_000;
+/** @deprecated Prefer PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION — same value. */
+export const PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_FILE =
+  PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION;
+/** Bounded import/write batch size to avoid request timeouts. */
+export const PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE = 100;
+/** How many diagnostic rows to return in compact preview responses. */
+export const PLATFORM_KNOWLEDGE_CSV_PREVIEW_ROW_SAMPLE = 100;
+export const PLATFORM_KNOWLEDGE_CSV_MAX_BYTES_PER_FILE = 20_971_520;
+export const PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES = 52_428_800;
 
 export type PlatformKnowledgeCsvKind = "faq" | "article";
 

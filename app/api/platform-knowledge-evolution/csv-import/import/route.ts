@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   assertBulkPublicationAllowed,
+  listReadyImportRows,
   previewKnowledgeCsvBatch,
-  rowsReadyForDraftImport,
+  sliceImportBatch,
+  PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE,
   type PlatformKnowledgeCsvKind,
 } from "@/lib/platform-knowledge-evolution/csv-import";
 import { parseKnowledgeIdentityFromSlug } from "@/lib/platform-knowledge-evolution/admin/knowledge-identity";
@@ -14,10 +16,16 @@ function parseKind(value: FormDataEntryValue | null): PlatformKnowledgeCsvKind |
   return null;
 }
 
+function parseNonNegativeInt(value: FormDataEntryValue | null, fallback: number): number {
+  const raw = typeof value === "string" ? Number.parseInt(value, 10) : Number.NaN;
+  if (!Number.isFinite(raw) || raw < 0) return fallback;
+  return Math.floor(raw);
+}
+
 /**
  * Import valid CSV rows as DRAFT only via import_platform_knowledge_draft.
- * Never publishes. Never calls paid AI. Never auto-distributes to customer installs.
- * Does not seed phantom localization rows for all enabled locales.
+ * Bounded batches avoid request timeouts. Never publishes. Never calls paid AI.
+ * Never auto-distributes to customer installs. Safe resume via batch_offset.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -102,6 +110,7 @@ export async function POST(request: NextRequest) {
       existingArticles,
       defaultCategoryKey,
       defaultAudiences,
+      compactRows: false,
       clientBody: {
         tenant_id: form.get("tenant_id") ?? undefined,
         company_id: form.get("company_id") ?? undefined,
@@ -113,10 +122,25 @@ export async function POST(request: NextRequest) {
     if (preview.errors.some((error) => error.code.startsWith("client_override"))) {
       return NextResponse.json({ error: "client_override_forbidden", preview }, { status: 400 });
     }
+    if (preview.totals.overCapacity) {
+      return NextResponse.json(
+        {
+          error: "over_capacity",
+          previewTotals: preview.totals,
+          note: "File exceeds the import session row ceiling. No rows were imported.",
+        },
+        { status: 400 },
+      );
+    }
 
-    const importable = preview.plans
-      .flatMap((plan) => rowsReadyForDraftImport(plan))
-      .filter((row) => row.status === "ready");
+    const readyRows = listReadyImportRows(preview.plans);
+    const batchOffset = parseNonNegativeInt(form.get("batch_offset"), 0);
+    const batchSize = parseNonNegativeInt(
+      form.get("batch_size"),
+      PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE,
+    );
+    const sliced = sliceImportBatch(readyRows, batchOffset, batchSize);
+
     const skipped = preview.plans
       .flatMap((plan) => plan.rows)
       .filter((row) => row.status !== "ready" && row.status !== "example_skipped");
@@ -125,7 +149,7 @@ export async function POST(request: NextRequest) {
     const failed: Array<{ external_id: string; locale: string; code: string }> = [];
     const duplicates: Array<{ external_id: string; locale: string }> = [];
 
-    for (const row of importable) {
+    for (const row of sliced.batch) {
       const { data, error } = await supabase.rpc("import_platform_knowledge_draft", {
         p_payload: {
           kind,
@@ -173,6 +197,12 @@ export async function POST(request: NextRequest) {
       ownership: preview.ownership,
       bulkPublicationEnabled: false,
       previewTotals: preview.totals,
+      batchOffset: sliced.batchOffset,
+      batchSize: sliced.batchSize,
+      totalReady: sliced.totalReady,
+      nextOffset: sliced.nextOffset,
+      remaining: sliced.remaining,
+      done: sliced.nextOffset === null,
       savedCount: saved.length,
       failedCount: failed.length,
       skippedCount: skipped.length,

@@ -10,13 +10,22 @@ import type { PlatformKnowledgeCsvKind } from "@/lib/platform-knowledge-evolutio
 type PreviewResponse = {
   ownership?: { workflowStatus?: string; autoPublish?: boolean };
   bulkPublicationEnabled?: boolean;
+  limits?: {
+    maxRowsPerSession?: number;
+    importBatchSize?: number;
+  };
   totals?: {
     files: number;
+    totalRows?: number;
     ready: number;
     invalid: number;
     duplicates: number;
     conflictPublished: number;
     exampleSkipped: number;
+    remaining?: number;
+    overCapacity?: boolean;
+    maxRowsAllowed?: number;
+    truncated?: boolean;
   };
   plans?: Array<{
     fileName: string;
@@ -35,13 +44,29 @@ type PreviewResponse = {
   error?: string;
 };
 
-type ImportResponse = {
+type ImportBatchResponse = {
   savedCount?: number;
   failedCount?: number;
   skippedCount?: number;
   duplicateCount?: number;
+  totalReady?: number;
+  nextOffset?: number | null;
+  remaining?: number;
+  done?: boolean;
   note?: string;
   error?: string;
+};
+
+type ImportProgress = {
+  savedCount: number;
+  failedCount: number;
+  skippedCount: number;
+  duplicateCount: number;
+  processedReady: number;
+  totalReady: number;
+  remaining: number;
+  done: boolean;
+  note?: string;
 };
 
 type KnowledgeCsvImportDialogProps = {
@@ -52,6 +77,10 @@ type KnowledgeCsvImportDialogProps = {
   onImported?: () => void;
 };
 
+function resumeStorageKey(kind: string, fileNames: string[]): string {
+  return `aipify.kc.csv.import.resume.${kind}.${fileNames.join("|")}`;
+}
+
 export function KnowledgeCsvImportDialog({
   kind,
   labels,
@@ -61,8 +90,9 @@ export function KnowledgeCsvImportDialog({
 }: KnowledgeCsvImportDialogProps) {
   const [files, setFiles] = useState<FileList | null>(null);
   const [busy, setBusy] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "validating" | "importing">("idle");
   const [preview, setPreview] = useState<PreviewResponse | null>(null);
-  const [importResult, setImportResult] = useState<ImportResponse | null>(null);
+  const [importProgress, setImportProgress] = useState<ImportProgress | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const title = kind === "faq" ? labels.dialogTitleFaq : labels.dialogTitleArticle;
@@ -87,8 +117,9 @@ export function KnowledgeCsvImportDialog({
       return;
     }
     setBusy(true);
+    setPhase("validating");
     setErrorMessage(null);
-    setImportResult(null);
+    setImportProgress(null);
     try {
       const res = await fetch("/api/platform-knowledge-evolution/csv-import/preview", {
         method: "POST",
@@ -101,44 +132,146 @@ export function KnowledgeCsvImportDialog({
         return;
       }
       setPreview(json);
+      if (json.totals?.overCapacity) {
+        setErrorMessage(labels.overCapacity);
+      }
     } catch {
       setErrorMessage(labels.previewFailed);
     } finally {
       setBusy(false);
+      setPhase("idle");
     }
-  }, [buildForm, files, labels.noFiles, labels.previewFailed]);
+  }, [buildForm, files, labels.noFiles, labels.overCapacity, labels.previewFailed]);
 
   const runImport = useCallback(async () => {
     if (!files || files.length === 0) {
       setErrorMessage(labels.noFiles);
       return;
     }
-    setBusy(true);
-    setErrorMessage(null);
+    if (preview?.totals?.overCapacity) {
+      setErrorMessage(labels.overCapacity);
+      return;
+    }
+
+    const batchSize = preview?.limits?.importBatchSize ?? 100;
+    const storageKey = resumeStorageKey(kind, fileNames);
+    let offset = 0;
     try {
-      const form = buildForm();
-      form.set("confirm", "import_drafts");
-      const res = await fetch("/api/platform-knowledge-evolution/csv-import/import", {
-        method: "POST",
-        body: form,
-      });
-      const json = (await res.json()) as ImportResponse;
-      if (!res.ok) {
-        setErrorMessage(labels.importFailed);
-        return;
+      const stored = window.sessionStorage.getItem(storageKey);
+      if (stored) {
+        const parsed = JSON.parse(stored) as { offset?: number };
+        if (typeof parsed.offset === "number" && parsed.offset > 0) {
+          offset = parsed.offset;
+        }
       }
-      setImportResult(json);
+    } catch {
+      offset = 0;
+    }
+
+    setBusy(true);
+    setPhase("importing");
+    setErrorMessage(null);
+
+    let savedCount = 0;
+    let failedCount = 0;
+    let skippedCount = 0;
+    let duplicateCount = 0;
+    let totalReady = preview?.totals?.ready ?? 0;
+    let remaining = totalReady;
+    let note: string | undefined;
+    let done = false;
+
+    try {
+      while (!done) {
+        const form = buildForm();
+        form.set("confirm", "import_drafts");
+        form.set("batch_offset", String(offset));
+        form.set("batch_size", String(batchSize));
+        const res = await fetch("/api/platform-knowledge-evolution/csv-import/import", {
+          method: "POST",
+          body: form,
+        });
+        const json = (await res.json()) as ImportBatchResponse;
+        if (!res.ok) {
+          setErrorMessage(
+            json.error === "over_capacity" ? labels.overCapacity : labels.importFailed,
+          );
+          try {
+            window.sessionStorage.setItem(storageKey, JSON.stringify({ offset }));
+          } catch {
+            /* ignore */
+          }
+          return;
+        }
+
+        savedCount += json.savedCount ?? 0;
+        failedCount += json.failedCount ?? 0;
+        skippedCount = json.skippedCount ?? skippedCount;
+        duplicateCount += json.duplicateCount ?? 0;
+        totalReady = json.totalReady ?? totalReady;
+        remaining = json.remaining ?? Math.max(0, totalReady - (offset + batchSize));
+        note = json.note;
+        done = json.done === true || json.nextOffset == null;
+        offset = typeof json.nextOffset === "number" ? json.nextOffset : offset + batchSize;
+
+        const progress: ImportProgress = {
+          savedCount,
+          failedCount,
+          skippedCount,
+          duplicateCount,
+          processedReady: Math.min(totalReady, totalReady - remaining),
+          totalReady,
+          remaining,
+          done,
+          note,
+        };
+        setImportProgress(progress);
+
+        try {
+          if (done) {
+            window.sessionStorage.removeItem(storageKey);
+          } else {
+            window.sessionStorage.setItem(storageKey, JSON.stringify({ offset }));
+          }
+        } catch {
+          /* ignore */
+        }
+      }
       onImported?.();
     } catch {
       setErrorMessage(labels.importFailed);
+      try {
+        window.sessionStorage.setItem(storageKey, JSON.stringify({ offset }));
+      } catch {
+        /* ignore */
+      }
     } finally {
       setBusy(false);
+      setPhase("idle");
     }
-  }, [buildForm, files, labels.importFailed, labels.noFiles, onImported]);
+  }, [
+    buildForm,
+    fileNames,
+    files,
+    kind,
+    labels.importFailed,
+    labels.noFiles,
+    labels.overCapacity,
+    onImported,
+    preview,
+  ]);
 
   if (!open) return null;
 
   const readyCount = preview?.totals?.ready ?? 0;
+  const totalRows = preview?.totals?.totalRows ?? 0;
+  const overCapacity = preview?.totals?.overCapacity === true;
+  const progressRatio =
+    importProgress && importProgress.totalReady > 0
+      ? Math.min(1, importProgress.processedReady / importProgress.totalReady)
+      : phase === "validating"
+        ? 0.35
+        : 0;
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 pt-16">
@@ -167,6 +300,7 @@ export function KnowledgeCsvImportDialog({
         <p className="mt-3 text-xs text-slate-500">{labels.ownershipNote}</p>
         <p className="mt-1 text-xs text-amber-800">{labels.bulkPublishBlocked}</p>
         <p className="mt-1 text-xs text-slate-500">{labels.draftOnlyNote}</p>
+        <p className="mt-1 text-xs text-slate-500">{labels.resumeHint}</p>
 
         <div className="mt-4 space-y-3">
           <label className="block text-sm font-medium text-slate-800">
@@ -179,7 +313,7 @@ export function KnowledgeCsvImportDialog({
               onChange={(event) => {
                 setFiles(event.target.files);
                 setPreview(null);
-                setImportResult(null);
+                setImportProgress(null);
               }}
             />
           </label>
@@ -195,15 +329,15 @@ export function KnowledgeCsvImportDialog({
             <button
               type="button"
               disabled={busy}
-              className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+              className="inline-flex h-9 min-h-9 items-center rounded-lg bg-violet-700 px-3 text-xs font-medium text-white disabled:opacity-50"
               onClick={() => void runPreview()}
             >
               {labels.preview}
             </button>
             <button
               type="button"
-              disabled={busy || readyCount === 0}
-              className="rounded-lg border border-emerald-600 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-900 outline outline-1 outline-emerald-500 disabled:opacity-50"
+              disabled={busy || readyCount === 0 || overCapacity}
+              className="inline-flex h-9 min-h-9 items-center rounded-lg border border-emerald-600 bg-emerald-50 px-3 text-xs font-medium text-emerald-900 outline outline-1 outline-emerald-500 disabled:opacity-50"
               onClick={() => void runImport()}
             >
               {labels.importDrafts}
@@ -212,12 +346,36 @@ export function KnowledgeCsvImportDialog({
           <p className="text-xs text-slate-500">{labels.confirmHint}</p>
         </div>
 
+        {busy ? (
+          <div className="mt-4 space-y-2" aria-live="polite">
+            <p className="text-xs font-medium text-slate-700">
+              {phase === "validating"
+                ? labels.validating
+                : phase === "importing"
+                  ? labels.importing
+                  : labels.progress}
+              {importProgress
+                ? ` · ${importProgress.processedReady}/${importProgress.totalReady}`
+                : null}
+            </p>
+            <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-violet-600 transition-all"
+                style={{ width: `${Math.max(8, Math.round(progressRatio * 100))}%` }}
+              />
+            </div>
+          </div>
+        ) : null}
+
         {errorMessage ? <p className="mt-3 text-sm text-rose-700">{errorMessage}</p> : null}
 
         {preview?.totals ? (
           <div className="mt-4 grid grid-cols-2 gap-2 text-xs sm:grid-cols-3">
             <div className="rounded-xl bg-slate-50 px-3 py-2">
               {labels.files}: {preview.totals.files}
+            </div>
+            <div className="rounded-xl bg-slate-50 px-3 py-2">
+              {labels.totalRows}: {totalRows}
             </div>
             <div className="rounded-xl bg-emerald-50 px-3 py-2">
               {labels.ready}: {preview.totals.ready}
@@ -233,6 +391,9 @@ export function KnowledgeCsvImportDialog({
             </div>
             <div className="rounded-xl bg-slate-50 px-3 py-2">
               {labels.examplesSkipped}: {preview.totals.exampleSkipped}
+            </div>
+            <div className="rounded-xl bg-slate-50 px-3 py-2">
+              {labels.remaining}: {preview.totals.remaining ?? 0}
             </div>
           </div>
         ) : null}
@@ -277,16 +438,16 @@ export function KnowledgeCsvImportDialog({
           </div>
         ) : null}
 
-        {importResult ? (
+        {importProgress ? (
           <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-sm text-emerald-950">
             <p className="font-medium">{labels.importResult}</p>
             <p className="mt-1">
-              {labels.saved}: {importResult.savedCount ?? 0} · {labels.failed}:{" "}
-              {importResult.failedCount ?? 0} · {labels.skipped}:{" "}
-              {importResult.skippedCount ?? 0} · {labels.duplicates}:{" "}
-              {importResult.duplicateCount ?? 0}
+              {labels.saved}: {importProgress.savedCount} · {labels.failed}:{" "}
+              {importProgress.failedCount} · {labels.skipped}:{" "}
+              {importProgress.skippedCount} · {labels.duplicates}:{" "}
+              {importProgress.duplicateCount} · {labels.remaining}: {importProgress.remaining}
             </p>
-            {importResult.note ? <p className="mt-1 text-xs">{importResult.note}</p> : null}
+            {importProgress.note ? <p className="mt-1 text-xs">{importProgress.note}</p> : null}
           </div>
         ) : null}
       </div>

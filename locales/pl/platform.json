@@ -4040,7 +4040,14 @@
       "colCategory": "Kategoria",
       "colSubcategory": "Podkategoria",
       "colAudience": "Odbiorcy",
-      "skipped": "Pominięto"
+      "skipped": "Pominięto",
+      "totalRows": "Łączna liczba wierszy",
+      "remaining": "Pozostało",
+      "overCapacity": "Plik przekracza limit 10 000 wierszy. Żadne wiersze nie zostały po cichu usunięte — podziel plik lub zmniejsz liczbę wierszy i zweryfikuj ponownie.",
+      "validating": "Weryfikowanie wierszy…",
+      "importing": "Importowanie wersji roboczych partiami…",
+      "progress": "Postęp",
+      "resumeHint": "Jeśli import zostanie przerwany, uruchom ponownie te same pliki, aby bezpiecznie wznowić bez duplikatów wersji roboczych."
     }
   },
   "knowledgeEvolutionCenter": {
@@ -10327,7 +10334,13 @@
       "feedbackReasonOther": "Inne",
       "feedbackSubmit": "Wyślij opinię",
       "feedbackCancel": "Anuluj",
-      "welcomeSuggestionsHint": "Zapytaj o tę stronę, instalacje lub dostęp ról."
+      "welcomeSuggestionsHint": "Zapytaj o tę stronę, instalacje lub dostęp ról.",
+      "suggestionThisPage": "Co mogę zrobić na tej stronie?",
+      "suggestionInstallations": "Gdzie sprawdzam instalacje klientów?",
+      "suggestionRoleAccess": "Jak zarządzać dostępem ról Platformy?",
+      "suggestionKnowledgeDrafts": "Jak wersje robocze Knowledge Center pozostają wewnętrzne do publikacji?",
+      "suggestionCustomers": "Gdzie otwieram umowy i licencje klientów?",
+      "openDeepLink": "Otwórz"
     },
     "hub": {
       "title": "Platform {name}",

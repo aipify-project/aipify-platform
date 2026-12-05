@@ -49,6 +49,12 @@ export type PlatformKompisAssistantLabels = {
   feedbackSubmit: string;
   feedbackCancel: string;
   welcomeSuggestionsHint: string;
+  suggestionThisPage: string;
+  suggestionInstallations: string;
+  suggestionRoleAccess: string;
+  suggestionKnowledgeDrafts: string;
+  suggestionCustomers: string;
+  openDeepLink: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -136,6 +142,12 @@ export function buildPlatformKompisAssistantLabels(
     feedbackSubmit: t(`${p}.feedbackSubmit`),
     feedbackCancel: t(`${p}.feedbackCancel`),
     welcomeSuggestionsHint: t(`${p}.welcomeSuggestionsHint`),
+    suggestionThisPage: t(`${p}.suggestionThisPage`),
+    suggestionInstallations: t(`${p}.suggestionInstallations`),
+    suggestionRoleAccess: t(`${p}.suggestionRoleAccess`),
+    suggestionKnowledgeDrafts: t(`${p}.suggestionKnowledgeDrafts`),
+    suggestionCustomers: t(`${p}.suggestionCustomers`),
+    openDeepLink: t(`${p}.openDeepLink`),
   };
 }
 

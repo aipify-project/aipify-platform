@@ -76,6 +76,8 @@ export type PlatformKnowledgeSourceRef = {
   label: string;
   kind: PlatformKnowledgeSourceKind;
   meta?: string;
+  /** Optional verified in-app path for operator deep links. */
+  href?: string;
 };
 
 export type PlatformCorpusEntry = {

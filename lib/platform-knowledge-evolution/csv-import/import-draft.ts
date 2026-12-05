@@ -6,9 +6,12 @@ import {
   rejectClientOwnershipOverrides,
 } from "./distribution";
 import {
+  PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE,
   PLATFORM_KNOWLEDGE_CSV_MAX_BYTES_PER_FILE,
   PLATFORM_KNOWLEDGE_CSV_MAX_FILES,
+  PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
   PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES,
+  PLATFORM_KNOWLEDGE_CSV_PREVIEW_ROW_SAMPLE,
   type PlatformKnowledgeCsvKind,
 } from "./schema";
 import { parseKnowledgeCsvBytes } from "./parse";
@@ -24,6 +27,20 @@ export type KnowledgeCsvFileInput = {
   bytes: Uint8Array;
 };
 
+export type KnowledgeCsvPreviewTotals = {
+  files: number;
+  totalRows: number;
+  ready: number;
+  invalid: number;
+  duplicates: number;
+  conflictPublished: number;
+  exampleSkipped: number;
+  remaining: number;
+  overCapacity: boolean;
+  maxRowsAllowed: number;
+  truncated: boolean;
+};
+
 export type KnowledgeCsvPreviewResult = {
   kind: PlatformKnowledgeCsvKind;
   ownership: ReturnType<typeof buildCsvImportOwnership>;
@@ -32,16 +49,11 @@ export type KnowledgeCsvPreviewResult = {
     maxFiles: number;
     maxBytesPerFile: number;
     maxTotalBytes: number;
+    maxRowsPerSession: number;
+    importBatchSize: number;
   };
   plans: KnowledgeCsvPlan[];
-  totals: {
-    files: number;
-    ready: number;
-    invalid: number;
-    duplicates: number;
-    conflictPublished: number;
-    exampleSkipped: number;
-  };
+  totals: KnowledgeCsvPreviewTotals;
   errors: Array<{ fileName: string; code: string }>;
 };
 
@@ -66,6 +78,74 @@ export type KnowledgeCsvDraftActionPayload = {
   workflow_status_forced: "draft";
 };
 
+function emptyTotals(): KnowledgeCsvPreviewTotals {
+  return {
+    files: 0,
+    totalRows: 0,
+    ready: 0,
+    invalid: 0,
+    duplicates: 0,
+    conflictPublished: 0,
+    exampleSkipped: 0,
+    remaining: 0,
+    overCapacity: false,
+    maxRowsAllowed: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
+    truncated: false,
+  };
+}
+
+function sumPlans(plans: readonly KnowledgeCsvPlan[]): KnowledgeCsvPreviewTotals {
+  const totalRows = plans.reduce((sum, plan) => sum + plan.summary.totalRows, 0);
+  const ready = plans.reduce((sum, plan) => sum + plan.summary.ready, 0);
+  const invalid = plans.reduce((sum, plan) => sum + plan.summary.invalid, 0);
+  const duplicates = plans.reduce((sum, plan) => sum + plan.summary.duplicates, 0);
+  const conflictPublished = plans.reduce(
+    (sum, plan) => sum + plan.summary.conflictPublished,
+    0,
+  );
+  const exampleSkipped = plans.reduce(
+    (sum, plan) => sum + plan.summary.exampleSkipped,
+    0,
+  );
+  const accounted = ready + invalid + duplicates + exampleSkipped;
+  // conflictPublished is already counted inside ready for importability; remaining
+  // covers over-capacity unvalidated rows and any accounting gap.
+  const overCapacity = plans.some((plan) => plan.summary.overCapacity);
+  const remaining = Math.max(0, totalRows - accounted);
+  return {
+    files: plans.length,
+    totalRows,
+    ready,
+    invalid,
+    duplicates,
+    conflictPublished,
+    exampleSkipped,
+    remaining,
+    overCapacity,
+    maxRowsAllowed: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
+    truncated: false,
+  };
+}
+
+/** Compact plans for API responses — full validation kept; diagnostic sample only. */
+export function compactKnowledgeCsvPlansForPreview(
+  plans: readonly KnowledgeCsvPlan[],
+  sampleSize: number = PLATFORM_KNOWLEDGE_CSV_PREVIEW_ROW_SAMPLE,
+): KnowledgeCsvPlan[] {
+  return plans.map((plan) => {
+    if (plan.rows.length <= sampleSize) return plan;
+    const issuesFirst = plan.rows.filter((row) => row.status !== "ready");
+    const readySample = plan.rows
+      .filter((row) => row.status === "ready")
+      .slice(0, Math.max(10, sampleSize - issuesFirst.length));
+    const sample = [...issuesFirst.slice(0, sampleSize), ...readySample].slice(
+      0,
+      sampleSize,
+    );
+    return { ...plan, rows: sample };
+  });
+}
+
 export function previewKnowledgeCsvBatch(input: {
   kind: PlatformKnowledgeCsvKind;
   files: readonly KnowledgeCsvFileInput[];
@@ -73,10 +153,18 @@ export function previewKnowledgeCsvBatch(input: {
   defaultAudiences?: readonly PlatformKompisAudience[];
   defaultCategoryKey?: string;
   clientBody?: Record<string, unknown>;
+  compactRows?: boolean;
 }): KnowledgeCsvPreviewResult {
   const ownership = buildCsvImportOwnership();
   const bulkPublicationEnabled = assertBulkPublicationAllowed().ok;
   const errors: Array<{ fileName: string; code: string }> = [];
+  const limits = {
+    maxFiles: PLATFORM_KNOWLEDGE_CSV_MAX_FILES,
+    maxBytesPerFile: PLATFORM_KNOWLEDGE_CSV_MAX_BYTES_PER_FILE,
+    maxTotalBytes: PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES,
+    maxRowsPerSession: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
+    importBatchSize: PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE,
+  };
 
   if (input.clientBody) {
     const override = rejectClientOwnershipOverrides(input.clientBody);
@@ -85,20 +173,9 @@ export function previewKnowledgeCsvBatch(input: {
         kind: input.kind,
         ownership,
         bulkPublicationEnabled,
-        limits: {
-          maxFiles: PLATFORM_KNOWLEDGE_CSV_MAX_FILES,
-          maxBytesPerFile: PLATFORM_KNOWLEDGE_CSV_MAX_BYTES_PER_FILE,
-          maxTotalBytes: PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES,
-        },
+        limits,
         plans: [],
-        totals: {
-          files: 0,
-          ready: 0,
-          invalid: 0,
-          duplicates: 0,
-          conflictPublished: 0,
-          exampleSkipped: 0,
-        },
+        totals: emptyTotals(),
         errors: [{ fileName: "*", code: override.code }],
       };
     }
@@ -127,42 +204,65 @@ export function previewKnowledgeCsvBatch(input: {
       errors.push({ fileName: file.fileName, code: `parse_${parsed.error}` });
       continue;
     }
-    plans.push(
-      planKnowledgeCsvImport({
-        kind: input.kind,
-        fileName: file.fileName,
-        table: parsed.table,
-        existingArticles: input.existingArticles,
-        defaultAudiences: input.defaultAudiences,
-        defaultCategoryKey: input.defaultCategoryKey,
-      }),
-    );
+    const plan = planKnowledgeCsvImport({
+      kind: input.kind,
+      fileName: file.fileName,
+      table: parsed.table,
+      existingArticles: input.existingArticles,
+      defaultAudiences: input.defaultAudiences,
+      defaultCategoryKey: input.defaultCategoryKey,
+    });
+    if (plan.summary.overCapacity) {
+      errors.push({ fileName: file.fileName, code: "over_capacity" });
+    }
+    plans.push(plan);
   }
 
-  const totals = {
-    files: plans.length,
-    ready: plans.reduce((sum, plan) => sum + plan.summary.ready, 0),
-    invalid: plans.reduce((sum, plan) => sum + plan.summary.invalid, 0),
-    duplicates: plans.reduce((sum, plan) => sum + plan.summary.duplicates, 0),
-    conflictPublished: plans.reduce(
-      (sum, plan) => sum + plan.summary.conflictPublished,
-      0,
-    ),
-    exampleSkipped: plans.reduce((sum, plan) => sum + plan.summary.exampleSkipped, 0),
-  };
+  const responsePlans =
+    input.compactRows === false ? plans : compactKnowledgeCsvPlansForPreview(plans);
 
   return {
     kind: input.kind,
     ownership,
     bulkPublicationEnabled,
-    limits: {
-      maxFiles: PLATFORM_KNOWLEDGE_CSV_MAX_FILES,
-      maxBytesPerFile: PLATFORM_KNOWLEDGE_CSV_MAX_BYTES_PER_FILE,
-      maxTotalBytes: PLATFORM_KNOWLEDGE_CSV_MAX_TOTAL_BYTES,
-    },
-    plans,
-    totals,
+    limits,
+    plans: responsePlans,
+    totals: sumPlans(plans),
     errors,
+  };
+}
+
+export function listReadyImportRows(
+  plans: readonly KnowledgeCsvPlan[],
+): KnowledgeCsvPlannedRow[] {
+  return plans
+    .flatMap((plan) => rowsReadyForDraftImport(plan))
+    .filter((row) => row.status === "ready");
+}
+
+export function sliceImportBatch(
+  rows: readonly KnowledgeCsvPlannedRow[],
+  batchOffset: number,
+  batchSize: number = PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE,
+): {
+  batch: KnowledgeCsvPlannedRow[];
+  batchOffset: number;
+  batchSize: number;
+  totalReady: number;
+  nextOffset: number | null;
+  remaining: number;
+} {
+  const offset = Math.max(0, Math.floor(batchOffset));
+  const size = Math.max(1, Math.min(Math.floor(batchSize), PLATFORM_KNOWLEDGE_CSV_IMPORT_BATCH_SIZE));
+  const batch = rows.slice(offset, offset + size);
+  const nextOffset = offset + batch.length;
+  return {
+    batch,
+    batchOffset: offset,
+    batchSize: size,
+    totalReady: rows.length,
+    nextOffset: nextOffset < rows.length ? nextOffset : null,
+    remaining: Math.max(0, rows.length - nextOffset),
   };
 }
 

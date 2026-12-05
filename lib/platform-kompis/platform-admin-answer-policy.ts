@@ -178,7 +178,10 @@ function copyForLocale(
 export function buildPlatformAdminGuidanceAnswer(input: {
   intent: Exclude<PlatformAdminGuidanceIntent, null>;
   answerLocale: string;
-}): { answer: string; sources: Array<{ id: string; label: string; kind: string }> } {
+}): {
+  answer: string;
+  sources: Array<{ id: string; label: string; kind: string; href?: string }>;
+} {
   const copy =
     input.intent === "team_roles"
       ? copyForLocale(TEAM_ROLES_COPY, input.answerLocale)
@@ -190,6 +193,7 @@ export function buildPlatformAdminGuidanceAnswer(input: {
         id: copy.href,
         label: copy.sourceLabel,
         kind: "platform_route",
+        href: copy.href,
       },
     ],
   };

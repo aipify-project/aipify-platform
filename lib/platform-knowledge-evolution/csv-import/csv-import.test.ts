@@ -11,12 +11,16 @@ import {
 } from "./distribution";
 import {
   buildDraftCreatePayloadsFromPlans,
+  listReadyImportRows,
   previewKnowledgeCsvBatch,
+  sliceImportBatch,
 } from "./import-draft";
 import { parseKnowledgeCsvBytes } from "./parse";
 import { planKnowledgeCsvImport } from "./plan";
 import { buildKnowledgeCsvTemplate } from "./template";
 import {
+  PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS,
+  PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
   PLATFORM_KNOWLEDGE_CSV_MULTI_VALUE_DELIMITER,
   PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS,
 } from "./schema";
@@ -207,4 +211,124 @@ test("BOM + quoted comma CSV parses", () => {
   if ("error" in parsed) return;
   assert.equal(parsed.table.delimiter, ",");
   assert.equal(parsed.table.rows[0]?.[7], '"Quoted, question"');
+});
+
+test("600-row FAQ CSV validates every row without silent truncation", () => {
+  const header = PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS.join(",");
+  const lines = [header];
+  for (let i = 1; i <= 600; i += 1) {
+    lines.push(
+      [
+        `faq-cap-${String(i).padStart(4, "0")}`,
+        "en",
+        "platform_admin",
+        "support",
+        "tickets",
+        "",
+        "",
+        `Question ${i}?`,
+        `Answer ${i}.`,
+        "/platform/knowledge",
+        "capacity-pack",
+      ].join(","),
+    );
+  }
+  const preview = previewKnowledgeCsvBatch({
+    kind: "faq",
+    files: [{ fileName: "AIPIFY_APP_FAQ_600_TRANSLATIONS_V1.csv", bytes: encoder(lines.join("\n")) }],
+    compactRows: false,
+  });
+  assert.equal(preview.totals.totalRows, 600);
+  assert.equal(preview.totals.ready, 600);
+  assert.equal(preview.totals.invalid, 0);
+  assert.equal(preview.totals.duplicates, 0);
+  assert.equal(preview.totals.remaining, 0);
+  assert.equal(preview.totals.truncated, false);
+  assert.equal(preview.totals.overCapacity, false);
+  assert.equal(preview.plans[0]?.rows.length, 600);
+});
+
+test("over-capacity file hard-fails without silent truncation", () => {
+  const over = PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION + 1;
+  const plan = planKnowledgeCsvImport({
+    kind: "faq",
+    fileName: "over.csv",
+    table: {
+      headers: [...PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS],
+      rows: Array.from({ length: over }, () =>
+        Array.from({ length: PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS.length }, () => "x"),
+      ),
+      delimiter: ",",
+    },
+  });
+  assert.equal(plan.summary.totalRows, over);
+  assert.equal(plan.summary.ready, 0);
+  assert.equal(plan.summary.overCapacity, true);
+  assert.equal(plan.summary.truncated, false);
+  assert.equal(plan.rows.length, 0);
+
+  const preview = previewKnowledgeCsvBatch({
+    kind: "faq",
+    files: [
+      {
+        fileName: "tiny-over.csv",
+        bytes: encoder(
+          [
+            PLATFORM_KNOWLEDGE_FAQ_CSV_HEADERS.join(","),
+            // Force planner path via preview wiring; capacity gate covered above.
+            [
+              "faq-ok-1",
+              "en",
+              "platform_admin",
+              "support",
+              "",
+              "",
+              "",
+              "Q?",
+              "A.",
+              "/platform",
+              "ok",
+            ].join(","),
+          ].join("\n"),
+        ),
+      },
+    ],
+  });
+  assert.equal(preview.totals.truncated, false);
+  const ready = listReadyImportRows(preview.plans);
+  const batch = sliceImportBatch(ready, 0, 50);
+  assert.equal(batch.batch.length, 1);
+  assert.equal(batch.nextOffset, null);
+  assert.equal(batch.remaining, 0);
+});
+
+test("article import uses the same capacity contract as FAQ", () => {
+  const header = PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS.join(",");
+  const lines = [header];
+  for (let i = 1; i <= 520; i += 1) {
+    lines.push(
+      [
+        `article-cap-${i}`,
+        "no",
+        "platform_support",
+        "install",
+        "wordpress",
+        "",
+        "",
+        `Tittel ${i}`,
+        `Brødtekst ${i}`,
+        "/platform/knowledge",
+        "article-cap",
+      ].join(","),
+    );
+  }
+  const preview = previewKnowledgeCsvBatch({
+    kind: "article",
+    files: [{ fileName: "articles-520.csv", bytes: encoder(lines.join("\n")) }],
+    compactRows: false,
+  });
+  assert.equal(preview.totals.totalRows, 520);
+  assert.equal(preview.totals.ready, 520);
+  assert.equal(preview.totals.truncated, false);
+  assert.equal(preview.kind, "article");
 });

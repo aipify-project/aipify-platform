@@ -4040,7 +4040,14 @@
       "colCategory": "Категорія",
       "colSubcategory": "Підкатегорія",
       "colAudience": "Аудиторія",
-      "skipped": "Пропущено"
+      "skipped": "Пропущено",
+      "totalRows": "Усього рядків",
+      "remaining": "Залишилось",
+      "overCapacity": "Файл перевищує ліміт у 10 000 рядків. Жоден рядок не було тихо відкинуто — розділіть файл або зменшіть кількість рядків і перевірте знову.",
+      "validating": "Перевірка рядків…",
+      "importing": "Імпорт чернеток пакетами…",
+      "progress": "Прогрес",
+      "resumeHint": "Якщо імпорт перерветься, запустіть знову ті самі файли, щоб безпечно продовжити без дублікатів чернеток."
     }
   },
   "knowledgeEvolutionCenter": {
@@ -10327,7 +10334,13 @@
       "feedbackReasonOther": "Інше",
       "feedbackSubmit": "Надіслати відгук",
       "feedbackCancel": "Скасувати",
-      "welcomeSuggestionsHint": "Запитайте про цю сторінку, встановлення або доступ ролей."
+      "welcomeSuggestionsHint": "Запитайте про цю сторінку, встановлення або доступ ролей.",
+      "suggestionThisPage": "Що я можу зробити на цій сторінці?",
+      "suggestionInstallations": "Де переглянути встановлення клієнтів?",
+      "suggestionRoleAccess": "Як керувати доступом ролей Platform?",
+      "suggestionKnowledgeDrafts": "Як чернетки Knowledge Center лишаються внутрішніми до публікації?",
+      "suggestionCustomers": "Де відкрити угоди та ліцензії клієнтів?",
+      "openDeepLink": "Відкрити"
     },
     "hub": {
       "title": "Platform {name}",

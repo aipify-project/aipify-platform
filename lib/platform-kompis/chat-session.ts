@@ -23,7 +23,7 @@ export type PlatformKompisChatMessage = {
   id: string;
   role: "user" | "assistant";
   content: string;
-  sources?: Array<{ id: string; label: string }>;
+  sources?: Array<{ id: string; label: string; href?: string }>;
   videoRecommendations?: PlatformKompisChatVideoRecommendation[];
 };
 
@@ -58,9 +58,14 @@ function normalizeMessages(raw: unknown): PlatformKompisChatMessage[] {
             if (!source || typeof source !== "object") return null;
             const s = source as Record<string, unknown>;
             if (typeof s.id !== "string" || typeof s.label !== "string") return null;
-            return { id: s.id, label: s.label };
+            const href =
+              typeof s.href === "string" &&
+              (s.href.startsWith("/platform/") || s.href === "/platform")
+                ? s.href
+                : undefined;
+            return href ? { id: s.id, label: s.label, href } : { id: s.id, label: s.label };
           })
-          .filter((s): s is { id: string; label: string } => s !== null)
+          .filter((s): s is { id: string; label: string; href?: string } => s !== null)
       : undefined;
     let videoRecommendations: PlatformKompisChatVideoRecommendation[] | undefined;
     if (Array.isArray(row.videoRecommendations)) {
