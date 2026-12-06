@@ -8373,17 +8373,17 @@
     },
     "pricing": {
       "title": "Start free. Upgrade when you need more answers.",
-      "subtitle": "Three Buddy Web packages for website owners. Free starts without a card. Standard and Pro add monthly answer capacity.",
-      "plannedNote": "Purchase for Standard and Pro opens soon. You can create your workspace now with the package preselected.",
+      "subtitle": "Start free with 150 answers. Choose Standard or Pro when your website needs more capacity.",
+      "plannedNote": "Payment for Standard and Pro opens soon. You can create the workspace now with your selected package preselected.",
       "free": {
         "badge": "No card required",
         "name": "Free",
         "quota": "{quota} answers total",
         "price": "NOK 0 · lifetime total per website",
         "features": [
-          "150 free answers for the life of the website license",
-          "No card registration and no automatic renewal",
-          "Upgrade to Standard when you need monthly capacity"
+          "150 answers total per website license",
+          "No payment card and no automatic renewal",
+          "Connect your website when you are ready"
         ],
         "cta": "Start free",
         "quotaUnit": "free answers · lifetime per website",

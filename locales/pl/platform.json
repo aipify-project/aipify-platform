@@ -10501,7 +10501,13 @@
       "suggestionCustomers": "Gdzie otwieram umowy i licencje klientów?",
       "openDeepLink": "Otwórz",
       "suggestedActions": "Sugerowane działania",
-      "openAction": "Otwórz"
+      "openAction": "Otwórz",
+      "titlePublic": "{name}",
+      "suggestionPublicPricing": "Ile kosztuje Kompis Web?",
+      "suggestionPublicStart": "Jak zacząć za darmo z Kompis Web?",
+      "suggestionPublicSalesPartner": "Czym jest Sales Partner?",
+      "suggestionPublicInstall": "Jak zainstalować Kompis Web na stronie?",
+      "suggestionPublicContact": "Jak skontaktować się z Aipify?"
     },
     "hub": {
       "title": "Platform {name}",

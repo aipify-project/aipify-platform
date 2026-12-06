@@ -4844,10 +4844,10 @@
   },
   "websiteCompanion": {
     "title": "Aipify",
-    "prompt": "Finn det du trenger — priser, kunnskap, Business Packs eller demo.",
-    "presenceLabel": "Companion status",
+    "prompt": "Finn det du trenger — priser, kunnskap eller hvordan du kommer i gang.",
+    "presenceLabel": "Kompis-status",
     "chat": {
-      "welcome": "Spør Aipify om priser, Business Packs, kom i gang eller hvordan plattformen fungerer.",
+      "welcome": "Spør Aipify om priser, Kompis Web, hvordan du kommer i gang eller hvordan plattformen fungerer.",
       "inputPlaceholder": "Skriv et spørsmål …",
       "send": "Send",
       "sendAria": "Send melding",
@@ -4877,24 +4877,24 @@
     },
     "actions": {
       "knowledge": {
-        "label": "Browse Knowledge",
+        "label": "Utforsk kunnskap",
         "href": "/knowledge",
-        "description": "Articles, guides, and operational intelligence."
+        "description": "Artikler, guider og operativ innsikt."
       },
       "businessPacks": {
-        "label": "Explore Business Packs",
+        "label": "Utforsk Business Packs",
         "href": "/pricing#business-packs",
-        "description": "Industry modules you activate when ready."
+        "description": "Moduler du aktiverer etter behov."
       },
       "companion": {
-        "label": "Understand Companion",
+        "label": "Forstå Companion",
         "href": "/why-aipify",
-        "description": "How Aipify guides — without overwhelming."
+        "description": "Hvordan Aipify Companion støtter teamet."
       },
       "pricing": {
-        "label": "View Pricing",
+        "label": "Se priser",
         "href": "/pricing",
-        "description": "Plans and modular activation."
+        "description": "Pakkene for Kompis Web og mer."
       },
       "bookDemo": {
         "label": "Book a Demo",
@@ -4904,7 +4904,7 @@
       "growthPartners": {
         "label": "Growth Partners",
         "href": "/growth-partners",
-        "description": "Professional partnership program."
+        "description": "Tjen ved å henvise Aipify-abonnementer."
       }
     }
   },
@@ -8629,17 +8629,17 @@
     },
     "pricing": {
       "title": "Start gratis. Oppgrader når du trenger flere svar.",
-      "subtitle": "Tre Kompis Web-pakker for nettstedeiere. Gratis starter uten kort. Standard og Pro gir månedlig svarkapasitet.",
-      "plannedNote": "Kjøp for Standard og Pro åpner snart. Du kan opprette arbeidsområdet nå med valgt pakke forhåndsvalgt.",
+      "subtitle": "Start gratis med 150 svar. Velg Standard eller Pro når nettsiden trenger mer kapasitet.",
+      "plannedNote": "Betaling for Standard og Pro åpner snart. Du kan opprette arbeidsområdet nå med valgt pakke forhåndsvalgt.",
       "free": {
         "badge": "Ingen kort kreves",
         "name": "Gratis",
         "quota": "{quota} svar totalt",
         "price": "NOK 0 · livstid totalt per nettside",
         "features": [
-          "150 gratis svar for hele lisensens levetid",
-          "Ingen kortregistrering og ingen automatisk fornyelse",
-          "Oppgrader til Standard når du trenger månedlig kapasitet"
+          "150 svar totalt per nettsidlisens",
+          "Ingen kredittkort og ingen automatisk fornyelse",
+          "Koble til nettsiden når du er klar"
         ],
         "cta": "Start gratis",
         "quotaUnit": "gratis svar · livstid per nettside",
@@ -8659,11 +8659,11 @@
         "checkoutUnavailable": "Opprett arbeidsområdet med Standard valgt. Betaling åpner i neste steg når kjøp er tilgjengelig.",
         "tagline": "For voksende nettsteder",
         "quotaUnit": "svar hver måned",
-        "priceNote": "Oppført pris · kjøp åpner snart",
+        "priceNote": "Oppført pris · betaling åpner snart",
         "badge": "BESTE STED Å STARTE"
       },
       "asideTitle": "Enkle pakker for nettstedeiere",
-      "asideBody": "Start med en gratis livstidskvote for svar. Velg Standard eller Pro når nettstedet trenger fornyende månedlig kapasitet.",
+      "asideBody": "Tre Kompis Web-pakker for nettstedeiere — samme produkt, ulik kapasitet.",
       "pro": {
         "name": "Pro",
         "tagline": "For nettsteder med høy trafikk",
@@ -8671,7 +8671,7 @@
         "quotaUnit": "svar hver måned",
         "priceMonthly": "{currency} {amount} / måned",
         "priceAnnual": "{currency} {amount} / år",
-        "priceNote": "Oppført pris · kjøp åpner snart",
+        "priceNote": "Oppført pris · betaling åpner snart",
         "features": [
           "10 000 fornyende svar per måned per nettstedslisens",
           "Samme Kompis Web-produkt — høyeste listede månedskapasitet",
@@ -9066,12 +9066,12 @@
       "primaryCta": "Be om Sales Partner-tilgang",
       "secondaryCta": "Se hvordan det fungerer",
       "networkTitle": "Ditt nettverk. Dine produkter.",
-      "networkBody": "Aipify helps merchants run a seller program: invite partners, approve sellers, share links, and track verified sales — without multi-level recruitment schemes.",
+      "networkBody": "Aipify hjelper bedrifter med et selgerprogram: inviter partnere, godkjenn selgere, del lenker og følg verifiserte salg — uten flernivå-rekruttering.",
       "benefitsTitle": "Det du får",
-      "benefitReach": "Reach more buyers through trusted people who already talk to your market.",
-      "benefitBrand": "Keep your own brand on recruitment pages and seller materials.",
-      "benefitCommission": "Configure legitimate single-level product commissions — not recruitment fees or downline rewards.",
-      "benefitCentral": "Manage sellers, products, and results from one workspace.",
+      "benefitReach": "Nå flere kjøpere gjennom mennesker som allerede snakker med markedet ditt.",
+      "benefitBrand": "Behold eget merke på rekrutteringssider og selgermateriell.",
+      "benefitCommission": "Sett legitim enkeltnivå-provisjon på produkter — ikke rekrutteringsgebyrer eller nedlinjebelønninger.",
+      "benefitCentral": "Administrer selgere, produkter og resultater fra én arbeidsflate.",
       "segmentsTitle": "Bygget for tre typer team",
       "segmentEcommerce": "Utvid rekkevidden med selgere på støttede handelskanaler.",
       "segmentCreators": "Promoter produkter fra støttede butikker med sporbare lenker.",
@@ -9087,24 +9087,24 @@
         "Følg verifiserte salg og gjennomgå provisjoner."
       ],
       "experienceTitle": "Selger- og adminopplevelse",
-      "experienceBody": "Merchants manage capacity and branding in APP. Sellers get a clear workspace for links, materials, and results.",
-      "commissionTitle": "Commissions and attribution",
-      "commissionBody": "Commissions apply to verified product sales. Pending, qualified, and refunded states stay distinct. Duplicate commissions are rejected.",
+      "experienceBody": "Bedrifter styrer kapasitet og merkevare i APP. Selgere får en tydelig arbeidsflate for lenker, materiell og resultater.",
+      "commissionTitle": "Provisjon og attribusjon",
+      "commissionBody": "Provisjon gjelder verifiserte produktsalg. Ventende, kvalifiserte og refunderte statuser holdes adskilt. Duplikatprovisjon avvises.",
       "emailStudioTitle": "Email Studio",
       "emailStudioBody": "Forbered merkevaretilpassede partnere-e-poster i Aipify før teamet sender dem.",
-      "kompisTitle": "Companion assistance",
-      "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
+      "kompisTitle": "Hjelp fra Aipify",
+      "kompisBody": "Aipify kan forklare produkter, kapasitet og neste steg ut fra publisert offentlig kunnskap.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Følg programaktivitet med tydelig tilgjengelighet når datakilder er koblet til.",
       "calculatorTitle": "Illustrerende omsetningskalkulator",
-      "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
-      "calculatorSellers": "Sellers",
-      "calculatorSales": "Sales per seller / month",
-      "calculatorAov": "Average order value",
-      "calculatorCommission": "Commission % (optional)",
+      "calculatorSubtitle": "Utforsk scenarier. Dette er ikke en prognose og ikke fortjeneste.",
+      "calculatorSellers": "Selgere",
+      "calculatorSales": "Salg per selger / måned",
+      "calculatorAov": "Gjennomsnittlig ordreverdi",
+      "calculatorCommission": "Provisjon % (valgfritt)",
       "calculatorGross": "Illustrerende bruttoomsetning",
       "calculatorCommissionCost": "Illustrerende provisjonskostnad",
-      "calculatorDisclaimer": "Assumptions are illustrative only. Results exclude taxes, refunds, chargebacks, and unpaid commissions. No income is guaranteed.",
+      "calculatorDisclaimer": "Forutsetningene er kun illustrative. Resultatene ekskluderer skatter, refusjoner, chargebacks og ubetalte provisjoner. Ingen inntekt er garantert.",
       "calculatorExample10": "Eksempel: 10 selgere",
       "calculatorExample50": "Eksempel: 50 selgere",
       "plansTitle": "Kapasitetspakker",
@@ -9112,33 +9112,33 @@
       "plansBestChoice": "Beste valg",
       "plansSellers": "{count} selgere",
       "plansInterestCta": "Be om denne pakken",
-      "plansPriceUnavailable": "Pris publiseres når kjøp er tilgjengelig. Kapasitet vises nå.",
-      "plansExVatHint": "Reference monthly amount excl. VAT (when published)",
-      "faqTitle": "Sales Partner FAQ",
+      "plansPriceUnavailable": "Kapasitet er tilgjengelig nå. Pris publiseres når kjøp åpner.",
+      "plansExVatHint": "Referanse månedsbeløp eks. mva. (når publisert)",
+      "faqTitle": "Ofte stilte spørsmål om Sales Partner",
       "faqs": [
         {
-          "q": "Is Sales Partner the same as Growth Partners?",
-          "a": "No. Sales Partner is a merchant-owned seller program for your products. Growth Partners earn by referring Aipify subscriptions."
+          "q": "Er Sales Partner det samme som Growth Partners?",
+          "a": "Nei. Sales Partner er et bedriftseid selgerprogram for produktene dine. Growth Partners tjener på å henvise Aipify-abonnementer."
         },
         {
-          "q": "Does Aipify guarantee income?",
-          "a": "No. Any calculator figures are illustrative only and never guaranteed."
+          "q": "Garantierer Aipify inntekt?",
+          "a": "Nei. Kalkulatorstall er kun illustrative og aldri garanterte."
         },
         {
-          "q": "Is Shopify approved in the App Store?",
-          "a": "A public app draft exists. App Store review is pending — it is not labeled approved or live."
+          "q": "Er Shopify godkjent i App Store?",
+          "a": "Det finnes et offentlig app-utkast. App Store-gjennomgang pågår — den er ikke merket som godkjent eller live."
         },
         {
-          "q": "How do I buy a package?",
-          "a": "Request access through support. Checkout opens when payment gates are confirmed by Aipify."
+          "q": "Hvordan kjøper jeg en pakke?",
+          "a": "Be om tilgang via support. Kasse åpner når betalingsportene er bekreftet av Aipify."
         }
       ],
-      "trustTitle": "Privacy and trust",
-      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "trustTitle": "Personvern og tillit",
+      "trustBody": "Kundedata blir hos kunden. Offentlige sider viser aldri private leietakeropplysninger.",
       "finalTitle": "Klar til å bygge salgsteamet?",
       "finalBody": "Velg kapasiteten som passer teamet ditt. Vi bekrefter tilgjengelighet og neste steg sammen med deg.",
       "finalCta": "Kontakt Aipify",
-      "distinctFromGrowth": "Sales Partner is a merchant-owned seller program. Growth Partners earn by referring Aipify subscriptions — a separate program.",
+      "distinctFromGrowth": "Sales Partner er et bedriftseid selgerprogram. Growth Partners tjener på å henvise Aipify-abonnementer — et separat program.",
       "shopifyStatus": "Shopify-tilkobling er under etablering. Ikke tilgjengelig i Shopify App Store ennå.",
       "integrationsTitle": "Integrasjoner",
       "illustrationBadge": "Illustrerende",

@@ -17,7 +17,7 @@ export default function GrowthPartnerPortalPreview({ portal }: Props) {
 
   return (
     <section aria-labelledby="gp-portal-title" className={`${PublicMarketingClasses.sectionAlt} py-16 sm:py-20`}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="gp-portal-title" className={PublicMarketingClasses.sectionHeading}>{portal.title}</h2>
           <p className="mt-4 text-lg leading-relaxed text-aipify-text-secondary">{portal.subtitle}</p>

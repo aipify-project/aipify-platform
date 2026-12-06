@@ -11,7 +11,7 @@ type Props = {
 export default function GrowthPartnerFinalCta({ finalCta }: Props) {
   return (
     <section className="border-t border-aipify-border">
-      <div className={`${PublicMarketingClasses.container} py-16 sm:py-20`}>
+      <div className="w-full py-16 sm:py-20">
         <div className="rounded-3xl border border-aipify-border bg-gradient-to-br from-aipify-accent-soft/60 via-aipify-surface to-violet-50/40 px-8 py-12 text-center sm:px-12">
           <h2 className={PublicMarketingClasses.sectionTitle}>{finalCta.title}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-aipify-text-secondary">{finalCta.subtitle}</p>

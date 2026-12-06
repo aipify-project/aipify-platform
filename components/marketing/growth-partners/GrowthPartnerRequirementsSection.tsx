@@ -8,7 +8,7 @@ type Props = {
 export default function GrowthPartnerRequirementsSection({ requirements }: Props) {
   return (
     <section aria-labelledby="gp-requirements-title" className={`${PublicMarketingClasses.sectionAlt} py-16 sm:py-20`}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <h2 id="gp-requirements-title" className={`text-center ${PublicMarketingClasses.sectionHeading}`}>
           {requirements.title}
         </h2>

@@ -8,7 +8,7 @@ type Props = {
 export default function GrowthPartnerJourney({ journey }: Props) {
   return (
     <section id="partner-journey" aria-labelledby="gp-journey-title" className={`${PublicMarketingClasses.section} scroll-mt-24`}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <h2 id="gp-journey-title" className={`text-center ${PublicMarketingClasses.sectionHeading}`}>
           {journey.title}
         </h2>

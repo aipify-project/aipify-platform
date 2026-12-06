@@ -10,7 +10,7 @@ export default function GrowthPartnerCommissionSection({ commission }: Props) {
 
   return (
     <section aria-labelledby="gp-commission-title" className={PublicMarketingClasses.section}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="gp-commission-title" className={PublicMarketingClasses.sectionHeading}>
             {commission.title}

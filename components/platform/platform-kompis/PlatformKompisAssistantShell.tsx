@@ -274,15 +274,25 @@ export function PlatformKompisAssistantShell({
     await sendMessage(input);
   }, [input, sendMessage]);
 
-  const suggestions = premium
-    ? buildPlatformKompisSuggestedQuestions(pageContext, {
-        suggestionThisPage: labels.suggestionThisPage,
-        suggestionInstallations: labels.suggestionInstallations,
-        suggestionRoleAccess: labels.suggestionRoleAccess,
-        suggestionKnowledgeDrafts: labels.suggestionKnowledgeDrafts,
-        suggestionCustomers: labels.suggestionCustomers,
-      })
-    : [];
+  const suggestions =
+    premium || workspace === "public"
+      ? buildPlatformKompisSuggestedQuestions(
+          pageContext,
+          {
+            suggestionThisPage: labels.suggestionThisPage,
+            suggestionInstallations: labels.suggestionInstallations,
+            suggestionRoleAccess: labels.suggestionRoleAccess,
+            suggestionKnowledgeDrafts: labels.suggestionKnowledgeDrafts,
+            suggestionCustomers: labels.suggestionCustomers,
+            suggestionPublicPricing: labels.suggestionPublicPricing,
+            suggestionPublicStart: labels.suggestionPublicStart,
+            suggestionPublicSalesPartner: labels.suggestionPublicSalesPartner,
+            suggestionPublicInstall: labels.suggestionPublicInstall,
+            suggestionPublicContact: labels.suggestionPublicContact,
+          },
+          workspace,
+        )
+      : [];
 
   const pageLabel = resolveKompisPageLabel(pageContext.pageId, labels);
   const panel =

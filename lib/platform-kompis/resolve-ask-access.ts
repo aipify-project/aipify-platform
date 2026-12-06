@@ -26,14 +26,27 @@ export async function resolvePlatformKompisAskAccess(input: {
   supabase: SupabaseClient;
   requestedWorkspace: PlatformKompisWorkspace;
 }): Promise<PlatformKompisAskAccess> {
+  const requested = input.requestedWorkspace;
+
+  // Public website (aipify.ai marketing) — anonymous Platform Kompis Core with
+  // public_aipify audience only. Never escalate to authenticated workspaces.
+  if (requested === "public") {
+    return {
+      ok: true,
+      workspace: "public",
+      organizationId: null,
+      programScopeId: null,
+      userRole: "read_only",
+      isPlatformOperator: false,
+    };
+  }
+
   const {
     data: { user },
   } = await input.supabase.auth.getUser();
   if (!user) {
     return { ok: false, status: 401, error: "unauthorized" };
   }
-
-  const requested = input.requestedWorkspace;
 
   if (requested === "platform" || requested === "support") {
     const profile = await getPlatformProfile(input.supabase);
@@ -111,6 +124,5 @@ export async function resolvePlatformKompisAskAccess(input: {
     };
   }
 
-  // public workspace is Website Kompis demo — not this authenticated ask route.
   return { ok: false, status: 403, error: "forbidden" };
 }

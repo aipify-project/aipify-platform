@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import MarketingFooter from "@/components/marketing/MarketingFooter";
 import MarketingNavbar from "@/components/marketing/MarketingNavbar";
-import WebsiteCompanionAssistant from "@/components/marketing/WebsiteCompanionAssistant";
+import PublicAipifyKompisMount from "@/components/marketing/PublicAipifyKompisMount";
 import { AipifyMarketingClasses } from "@/lib/design/light-enterprise-theme";
 import {
   buildMarketingSearchFromDictionary,
-  parseWebsiteCompanionLabels,
   parseWebsiteSearchLabels,
 } from "@/lib/marketing/governance/labels";
 import { getMarketingContext } from "@/lib/marketing/get-marketing-context";
@@ -22,7 +21,6 @@ export default async function MarketingLayout({
   const { marketing, common, locale } = await getMarketingContext();
   const nav = getSection<Record<string, string>>(marketing, "nav");
   const searchLabels = parseWebsiteSearchLabels(marketing);
-  const companion = parseWebsiteCompanionLabels(marketing);
   const searchIndex = buildMarketingSearchFromDictionary(marketing);
 
   const consentDict = await getDictionary(locale, ["analyticsConsent"]);
@@ -43,7 +41,7 @@ export default async function MarketingLayout({
       />
       <main className="flex-1">{children}</main>
       <MarketingFooter appName={common.appName} marketing={marketing} locale={locale} />
-      <WebsiteCompanionAssistant {...companion} locale={locale} />
+      <PublicAipifyKompisMount locale={locale} />
     </div>
     </AnalyticsConsentProvider>
   );
