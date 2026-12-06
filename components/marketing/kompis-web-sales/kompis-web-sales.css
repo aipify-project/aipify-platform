@@ -499,6 +499,29 @@ a.kompis-web-sales-cta-quiet:hover {
   align-items: start;
 }
 
+.kompis-web-sales-partners-band {
+  display: grid;
+  width: 100%;
+  gap: 18px;
+}
+
+.kompis-web-sales-partners-copy {
+  max-width: 52rem;
+}
+
+.kompis-web-sales-partners-copy h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  letter-spacing: -0.04em;
+}
+
+.kompis-web-sales-partners-copy p {
+  margin: 0;
+  color: var(--sales-muted);
+  line-height: 1.55;
+  font-size: 1.05rem;
+}
+
 .kompis-web-sales-how-copy h2 {
   text-align: left;
   margin: 0 0 14px;
@@ -716,7 +739,7 @@ a.kompis-web-sales-cta-quiet:hover {
   overflow: hidden;
   background: #fff;
   display: grid;
-  grid-template-columns: 148px 1fr;
+  grid-template-columns: minmax(180px, 0.42fr) minmax(0, 1fr);
   min-height: 260px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
@@ -728,24 +751,38 @@ a.kompis-web-sales-cta-quiet:hover {
   display: grid;
   gap: 8px;
   align-content: start;
+  min-width: 0;
 }
 
-.kompis-web-sales-control-nav span {
+.kompis-web-sales-control-nav button {
   display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
   padding: 8px 10px;
+  border: 0;
   border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--sales-muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.kompis-web-sales-control-nav span[data-active="true"] {
+.kompis-web-sales-control-nav button[data-active="true"],
+.kompis-web-sales-control-nav button[aria-selected="true"] {
   background: #fff;
   color: var(--sales-purple-deep);
   box-shadow: 0 6px 14px rgba(80, 69, 160, 0.08);
 }
 
 .kompis-web-sales-control-main {
+  min-width: 0;
   padding: 18px 16px;
   background:
     radial-gradient(280px 140px at 100% 0%, rgba(105, 87, 241, 0.08), transparent 55%),
@@ -759,20 +796,14 @@ a.kompis-web-sales-cta-quiet:hover {
   font-size: 0.94rem;
 }
 
-.kompis-web-sales-control-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.kompis-web-sales-control-pills span {
-  display: inline-flex;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--sales-purple-pale);
-  color: var(--sales-purple-deep);
-  font-size: 0.82rem;
-  font-weight: 700;
+.kompis-web-sales-control-feature-title {
+  margin: 0;
+  color: var(--sales-ink);
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .kompis-web-sales-control-list {
@@ -839,7 +870,8 @@ a.kompis-web-sales-cta-quiet:hover {
   background: var(--sales-surface);
   border: 1px solid var(--sales-stroke);
   border-radius: 26px;
-  padding: 32px 28px 26px;
+  /* Equal top reserve so ribbon never displaces title/CTA baselines */
+  padding: 48px 28px 26px;
   box-shadow: 0 14px 40px rgba(80, 69, 160, 0.08);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
   min-height: 100%;
@@ -858,7 +890,7 @@ a.kompis-web-sales-cta-quiet:hover {
 
 .kompis-web-sales-plan-featured {
   border: 2px solid var(--sales-purple);
-  padding-top: 40px;
+  padding-top: 48px;
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(105, 87, 241, 0.16), transparent 55%),
     radial-gradient(90% 60% at 0% 100%, rgba(79, 99, 247, 0.08), transparent 50%),
@@ -884,6 +916,7 @@ a.kompis-web-sales-cta-quiet:hover {
   z-index: 2;
   display: inline-flex;
   align-items: center;
+  max-width: calc(100% - 24px);
   padding: 7px 14px;
   border-radius: 999px 4px 4px 999px;
   background: linear-gradient(100deg, #6b4ef0, #4f63f7);
@@ -893,24 +926,15 @@ a.kompis-web-sales-cta-quiet:hover {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   box-shadow: 0 10px 24px rgba(87, 92, 245, 0.28);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.kompis-web-sales-plan-badge {
-  display: inline-flex;
-  align-self: flex-start;
-  margin-bottom: 14px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--sales-purple-pale);
-  color: var(--sales-purple-deep);
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-
+.kompis-web-sales-plan-badge,
 .kompis-web-sales-plan-tagline {
   display: inline-flex;
   align-self: flex-start;
+  min-height: 28px;
   margin-bottom: 14px;
   padding: 6px 12px;
   border-radius: 999px;
@@ -919,10 +943,12 @@ a.kompis-web-sales-cta-quiet:hover {
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.02em;
+  align-items: center;
 }
 
 .kompis-web-sales-plan h3 {
   margin: 0 0 16px;
+  min-height: 1.9em;
   font-size: 1.55rem;
   letter-spacing: -0.03em;
 }
@@ -1410,10 +1436,24 @@ a.kompis-web-sales-cta-quiet:hover {
 
   .kompis-web-sales-control-nav {
     grid-auto-flow: column;
-    grid-auto-columns: max-content;
+    grid-auto-columns: minmax(140px, 1fr);
     overflow-x: auto;
     border-right: 0;
     border-bottom: 1px solid var(--sales-stroke);
+  }
+
+  .kompis-web-sales-control-nav button {
+    white-space: normal;
+  }
+
+  .kompis-web-sales-partners-copy {
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .kompis-web-sales-partners-copy h2,
+  .kompis-web-sales-partners-copy p {
+    text-align: center;
   }
 
   .kompis-web-sales-mascot-stage {

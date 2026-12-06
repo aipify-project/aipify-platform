@@ -9,7 +9,7 @@ type Props = {
 export default function GrowthPartnerFaqAccordion({ faq }: Props) {
   return (
     <section aria-labelledby="gp-faq-title" className={`${PublicMarketingClasses.sectionAlt} py-16 sm:py-20`}>
-      <div className={`${PublicMarketingClasses.containerWide} max-w-3xl`}>
+      <div className="w-full max-w-3xl">
         <h2 id="gp-faq-title" className={`text-center ${PublicMarketingClasses.sectionHeading}`}>{faq.title}</h2>
         <div className="mt-10">
           <PricingFaqAccordion items={faq.items} />

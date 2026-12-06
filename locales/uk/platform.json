@@ -10501,7 +10501,13 @@
       "suggestionCustomers": "Де відкрити угоди та ліцензії клієнтів?",
       "openDeepLink": "Відкрити",
       "suggestedActions": "Пропоновані дії",
-      "openAction": "Відкрити"
+      "openAction": "Відкрити",
+      "titlePublic": "{name}",
+      "suggestionPublicPricing": "Скільки коштує Kompis Web?",
+      "suggestionPublicStart": "Як почати безкоштовно з Kompis Web?",
+      "suggestionPublicSalesPartner": "Що таке Sales Partner?",
+      "suggestionPublicInstall": "Як встановити Kompis Web на сайт?",
+      "suggestionPublicContact": "Як зв’язатися з Aipify?"
     },
     "hub": {
       "title": "Platform {name}",

@@ -48,8 +48,7 @@ export default async function GrowthPartnersPage() {
       appName={appName}
       locale={locale}
       showTitle={false}
-      contentMaxWidth={1120}
-      mainClassName="kompis-web-sales-shell w-full max-w-[1120px] px-4 pb-16 pt-8 sm:px-6"
+      mainClassName="kompis-web-sales-shell w-full pb-16 pt-8"
     >
       <GrowthPartnersPageContent
         labels={section}

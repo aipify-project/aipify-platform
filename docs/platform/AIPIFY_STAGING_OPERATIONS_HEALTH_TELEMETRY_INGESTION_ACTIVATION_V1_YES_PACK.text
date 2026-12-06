@@ -1,0 +1,44 @@
+AIPIFY — STAGING YES PACK (SEALED — NOT APPLIED)
+TITLE: Operations Health telemetry ingestion activation V1
+EXACT_OWNER_YES_TOKEN: YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+ENVIRONMENT: Staging only — `auedugihkduoaikfusqe`
+STATUS: Awaiting exact owner YES · SQL_APPLIED=false · PRODUCTION=false
+PREREQUISITE: YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1 applied (STAGING_SQL_APPLIED=true)
+
+## Purpose
+Flip `platform_health_telemetry_settings.ingestion_enabled` to true on Staging so ingest RPCs may accept platform-admin writes.
+Does NOT by itself register Vercel webhooks, cron probes, secrets, or Production changes.
+
+## Exact YES token
+YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+
+Optional:
+  environment=staging
+  project=auedugihkduoaikfusqe
+  sha256_forward=362f64cc079938534621bc7ddb1bf2ba978f7812fe3cd787843f3731adc537e7
+  sha256_rollback=1d3f119c8a5af90a89c8c15e0cff32e9a03150a00c93807e0fa12405eb585c38
+  sha256_verify=cf89a3fecdd3d49f3d205a2755a10deeacbf79a8802429d2f10878ae86f5ee91
+  vercel_webhook=SEPARATE_IF_REQUIRED
+  production=NO
+  synthetic_metrics=NO
+  pilot=NO
+
+## Immutable commit
+703d30b7f9a909877247117a335cfd29045c1475
+
+## Candidates (SHA256)
+```
+362f64cc079938534621bc7ddb1bf2ba978f7812fe3cd787843f3731adc537e7  docs/platform/sql-candidates/20261206011000_staging_operations_health_telemetry_ingestion_activation_v1.sql
+1d3f119c8a5af90a89c8c15e0cff32e9a03150a00c93807e0fa12405eb585c38  docs/platform/sql-candidates/20261206011000_staging_operations_health_telemetry_ingestion_activation_v1_rollback.sql
+cf89a3fecdd3d49f3d205a2755a10deeacbf79a8802429d2f10878ae86f5ee91  docs/platform/sql-candidates/20261206011000_staging_operations_health_telemetry_ingestion_activation_v1_verify.sql
+```
+
+## External prerequisites (still separate)
+- Authorized Vercel deployment event intake credentials/webhook registration (if used)
+- Authenticated health-check / probe schedule (if used)
+- No synthetic Production metrics
+
+## Rollback
+Apply activation rollback → ingestion_enabled=false; history retained.
+
+END OF YES PACK.

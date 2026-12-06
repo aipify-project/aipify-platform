@@ -10504,7 +10504,13 @@
       "suggestionCustomers": "Where do I open customer agreements and licenses?",
       "openDeepLink": "Open",
       "suggestedActions": "Suggested actions",
-      "openAction": "Open"
+      "openAction": "Open",
+      "titlePublic": "{name}",
+      "suggestionPublicPricing": "What does Kompis Web cost?",
+      "suggestionPublicStart": "How do I start free with Kompis Web?",
+      "suggestionPublicSalesPartner": "What is Sales Partner?",
+      "suggestionPublicInstall": "How do I install Kompis Web on my website?",
+      "suggestionPublicContact": "How do I contact Aipify?"
     },
     "hub": {
       "title": "Platform {name}",

@@ -8,7 +8,7 @@ type Props = {
 export default function GrowthPartnerBusinessModelSection({ businessModel }: Props) {
   return (
     <section aria-labelledby="gp-model-title" className={PublicMarketingClasses.section}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <div className="mx-auto max-w-3xl text-center">
           <h2 id="gp-model-title" className={PublicMarketingClasses.sectionHeading}>{businessModel.title}</h2>
           <p className="mt-4 text-lg leading-relaxed text-aipify-text-secondary">{businessModel.intro}</p>

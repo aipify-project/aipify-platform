@@ -1,0 +1,60 @@
+AIPIFY — RESULT
+TASK: YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1 — Staging apply
+DATE: 2026-12-06
+AGENT: 2
+STAGING_SQL_APPLIED: true
+INGESTION_ENABLED: false
+PRODUCTION_SQL: false
+PAGE_STUDIO: queued
+OVERALL_COMPLETE: false
+
+## Preflight (PASS)
+- TARGET=auedugihkduoaikfusqe
+- IMMUTABLE_COMMIT=af35afcfee119fed7b78c8465eff0070e070005f
+- FORWARD_SHA256=6c37dbccb6ffa7a8cb59120aa32ebc0bf49a03a46e20ec22d346201fb73b667f (match)
+- ROLLBACK_SHA256=3f8c1280729fe1b128f33ae48654f504ef8782dd7ae201e552fb975748c06ac7 (match)
+- VERIFY_SHA256=3f927f56532bb9805d57b944eea4d8709c75bd1e6d25e3be4c7a27d50b53dfdf (match)
+
+## Apply
+- Forward SQL applied once via Management API to Staging only
+- Runner: scripts/staging/operations-health-telemetry-ingestion-v1-staging-apply.mjs
+- Evidence JSON: docs/platform/AIPIFY_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1_APPLY_LAST.json
+
+## Verification results (all PASS)
+| Check | Result |
+|---|---|
+| Schema/RPC objects present | PASS |
+| ingestion_enabled=false | PASS |
+| RLS on uptime samples | PASS |
+| anon/authenticated table SELECT denied | PASS |
+| anon ingest EXECUTE denied | PASS |
+| Uptime samples=0 → computed_uptime null | PASS |
+| Services without observations → unknown (no invent-green) | PASS |
+| Verified deployments=0 → current unknown/null | PASS |
+| open_incidents=0 confirmed zero registered | PASS |
+| ingest without platform admin → Not authorized | PASS |
+| get_platform_health_operations_center without admin → Not authorized | PASS |
+| Sealed verify artifact executed | PASS |
+
+## Functional blockers (remaining — not defects of this YES)
+1. Real sample/observation/deployment rows require separate ingestion activation + authorized providers
+2. Platform-admin JWT session needed for live UI get RPC proof (Management API path correctly denies without admin)
+3. authenticated EXECUTE grant on ingest RPCs remains gated by is_platform_admin + ingestion_enabled
+4. Owner visual QA still pending on Production UI
+5. Page Studio queued
+
+## Explicit non-actions
+- No Production SQL
+- No ingestion_enabled=true
+- No webhook/schedule/secret registration
+- No pilot activation
+- No synthetic Production data
+- No automatic rollback/hotfix/replay
+- No Page Studio
+
+## Next exact approval packages (sealed, not applied)
+1. YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+2. YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
+(See companion YES pack files committed with this RESULT.)
+
+END OF RESULT.

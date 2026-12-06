@@ -10005,7 +10005,13 @@
       "suggestionCustomers": "Hvor åbner jeg kundeaftaler og licenser?",
       "openDeepLink": "Åbn",
       "suggestedActions": "Foreslåede handlinger",
-      "openAction": "Åbn"
+      "openAction": "Åbn",
+      "titlePublic": "{name}",
+      "suggestionPublicPricing": "Hvad koster Kompis Web?",
+      "suggestionPublicStart": "Hvordan starter jeg gratis med Kompis Web?",
+      "suggestionPublicSalesPartner": "Hvad er Sales Partner?",
+      "suggestionPublicInstall": "Hvordan installerer jeg Kompis Web på hjemmesiden?",
+      "suggestionPublicContact": "Hvordan kontakter jeg Aipify?"
     },
     "hub": {
       "title": "Platform {name}",

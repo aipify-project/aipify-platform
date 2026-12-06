@@ -1,39 +1,96 @@
-AIPIFY — PROTECTED YES PACK (NOT APPLIED)
-TITLE: Operations Health telemetry ingestion + deployment event intake V1
-PROPOSED_EXACT_YES_TOKEN: YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
-ENVIRONMENT: Staging first (auedugihkduoaikfusqe) — Production separate after Staging PASS
-STATUS: SEALED FOR OWNER AUTHORIZATION ONLY — DO NOT APPLY WITHOUT EXACT YES
+AIPIFY — STAGING YES PACK (SEALED — NOT APPLIED)
+TITLE: Operations Health telemetry ingestion capacity V1
+EXACT_OWNER_YES_TOKEN: YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
+ENVIRONMENT: Staging only — Supabase project `auedugihkduoaikfusqe`
+STATUS: Awaiting exact owner YES · SQL_APPLIED=false · INGESTION_ACTIVATION=false · PRODUCTION=false
+PAGE_STUDIO: queued (out of scope)
 
 ## Purpose
-Activate remaining real telemetry lanes for Platform Health after ordinary code honesty fixes:
-- Authorized Vercel Production/Staging deployment event intake (dedupe by project/deployment/commit/env)
-- Optional scheduled authenticated health-check writes into Core observation tables
-- Integration provider status read path persistence (no secret disclosure)
-- Measured uptime time-series storage with explicit sample window / coverage / gaps
+Seal additive Core capacity for real telemetry ingestion after PR #882 honesty code is LIVE:
+- Uptime sample table + coverage-gated measured uptime (null when unmeasured)
+- Service observation table (measured status; unknown without observation/evidence)
+- Deployment event identity columns + ingest RPC with Vercel project/deployment dedupe
+- Settings gate `ingestion_enabled=false` by default — apply does NOT activate ingestion
 
-## Already live without this YES (ordinary code)
-- Fail-closed Core RPCs (prior Production SQL)
-- Null uptime → localized Not measured
-- No Successful deployment without version+time evidence
-- Unknown services not auto-Important
-- Fixture since-login / seed learning pattern exclusion from ordinary Overview
-- Read-only adapters inventory: lib/platform/operations-health-telemetry.ts
+## Dependency order
+1. FAIL-CLOSED health RPC ensure already LIVE (prior Staging+Production YES / #875 path) — prerequisite PASS
+2. Ordinary code honesty LIVE — PR #882 → main `8e27e70f42999831e839ffee50e6eed1c301da1f` — prerequisite PASS
+3. THIS PACK — Staging SQL apply only after exact YES token (schema + ingest RPCs; gate OFF)
+4. Separate activation YES (future) — flip `ingestion_enabled`, register Vercel webhook / schedule probes, credentials
+5. Separate Production SQL YES after Staging PASS + verification
+6. Page Studio remains queued
 
-## Requires this YES (do not execute now)
-1. SQL candidates for observation/uptime/deployment-ingest tables + RPCs (forward + rollback + verify)
-2. Exact SHA256 of each candidate after immutable commit
-3. Staging apply → verify → RESULT
-4. Separate Production YES after Staging PASS
-5. Credential / webhook registration for Vercel event intake if not already present
-6. Cron / secure event ingestion schedule enablement
+## Exact YES token (reply with this exact string)
+YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
+
+Optional confirmation lines:
+  environment=staging
+  project=auedugihkduoaikfusqe
+  sha256_forward=6c37dbccb6ffa7a8cb59120aa32ebc0bf49a03a46e20ec22d346201fb73b667f
+  sha256_rollback=3f8c1280729fe1b128f33ae48654f504ef8782dd7ae201e552fb975748c06ac7
+  sha256_verify=3f927f56532bb9805d57b944eea4d8709c75bd1e6d25e3be4c7a27d50b53dfdf
+  ingestion_activation=NO
+  production=NO
+  synthetic_metrics=NO
+  pilot=NO
+
+## Immutable commit
+af35afcfee119fed7b78c8465eff0070e070005f
+
+## Candidates (SHA256)
+```
+6c37dbccb6ffa7a8cb59120aa32ebc0bf49a03a46e20ec22d346201fb73b667f  docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1.sql
+3f8c1280729fe1b128f33ae48654f504ef8782dd7ae201e552fb975748c06ac7  docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_rollback.sql
+3f927f56532bb9805d57b944eea4d8709c75bd1e6d25e3be4c7a27d50b53dfdf  docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_verify.sql
+```
+
+Ledger: docs/platform/sql-candidates/AIPIFY_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1.sha256.txt
+
+## Direct file links (filled after seal commit)
+- Forward: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1.sql
+- Rollback: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_rollback.sql
+- Verify: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/20261206010000_staging_operations_health_telemetry_ingestion_v1_verify.sql
+- SHA256 ledger: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/sql-candidates/AIPIFY_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1.sha256.txt
+- YES PACK: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/AIPIFY_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1_YES_PACK.text
+- RESULT: https://github.com/aipify-project/aipify-platform/blob/af35afcfee119fed7b78c8465eff0070e070005f/docs/platform/AIPIFY_OPERATIONS_CENTER_REAL_TELEMETRY_OWNER_QA_MASTER-Agent2_TELEMETRY_SQL_YES_RESULT.text
+
+## Data sources (authorized; no invent)
+| Lane | Source | Table / RPC | Empty handling |
+|---|---|---|---|
+| Uptime | authenticated health checks / scheduled probes (after activation) | platform_health_uptime_samples → _phoc_telemetry_compute_uptime_pct | 0 samples ⇒ null (not measured); coverage below threshold ⇒ null; measured 0.00 allowed |
+| Deployments | authorized Vercel event intake / manual admin | platform_health_deployments (+ vercel_* / git_sha) | no verified version+deployed_at ⇒ unknown current deploy |
+| Service health | observations + fail-closed derive (incidents/alerts/jobs/updates) | platform_health_service_observations + _phoc256_derive_service_status | no observation + no evidence ⇒ unknown (not operational) |
+| Incidents / alerts | existing Core tables | platform_health_incidents / platform_health_alerts | count 0 = confirmed zero registered; empty monitoring ≠ healthy invent |
+
+## Unknown vs confirmed zero
+- platform_uptime_pct null = unknown / not measured (UI: Not measured / Ikke målt)
+- platform_uptime_pct 0.00 = confirmed measured zero availability in covered window
+- open_incidents 0 = confirmed zero open registered incidents
+- service status unknown + checked_at null = never observed
+- service status with old checked_at = stale observation (not invent green)
+- empty deployment history = no verified deployment evidence (not Successful)
+
+## Functional verification criteria (after Staging apply — still gate OFF)
+1. Verify SQL: all tables/RPCs exist; ingestion_enabled=false
+2. get_platform_health_operations_center as platform admin:
+   - executive_summary.platform_uptime_pct is null when uptime_sample_count=0
+   - telemetry.ingestion_enabled=false; uptime_availability=not_measured
+   - services without evidence remain unknown
+   - open_incidents/critical_alerts are numeric counts (0 allowed)
+3. ingest_* RPCs raise `ingestion_not_enabled` while gate false
+4. No synthetic Production metrics; no webhook/cron registration from this pack
+5. Rollback candidate restores ensure-V1 get/build_services; retains history tables
 
 ## Explicit non-authority
-- No SQL apply from this pack until exact YES token is issued
-- No automatic hotfix or rollback
-- No synthetic transactions, real mail, customer writes, or pilot activation
+- No SQL apply without exact YES token above
+- No ingestion_enabled=true (separate activation YES)
+- No Vercel webhook registration / secrets / paid APIs
+- No Production apply from this pack
+- No pilot activation / discovery / sync
 - No Page Studio
+- No automatic hotfix/rollback
 
 ## Rollback
-Nondestructive rollback SQL must restore prior RPC/table contracts without deleting legitimate incident/alert/deployment history.
+Apply rollback candidate — nondestructive; drops ingest RPCs; restores ensure-V1 read RPCs; keeps samples/observations/settings history; forces ingestion_enabled=false.
 
-END OF YES PACK (STAGING TOKEN DRAFT — finalize SHA256 + commit links when SQL candidates are sealed).
+END OF YES PACK.
