@@ -8,13 +8,18 @@ import {
   buildPlatformKompisHubLabels,
 } from "@/lib/platform-kompis/labels";
 import { buildKompisKnowledgeVideoAdminLabels } from "@/lib/platform-kompis-knowledge-video";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { buildKompisActionLabelCatalog } from "@/lib/kompis-navigation";
+import { getCustomerAppPageDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function PlatformKnowledgeEvolutionCenterPage() {
   const locale = await getLocale();
-  const dict = await getDictionary(locale, ["platform"]);
+  // Platform + APP portalStructure + partners so Core Action Registry labelKeys resolve.
+  const dict = await getCustomerAppPageDictionary(locale, {
+    splits: ["portalStructure"],
+    namespaces: ["platform", "partnersPortal"],
+  });
   const t = createTranslator(dict);
 
   return (
@@ -30,6 +35,7 @@ export default async function PlatformKnowledgeEvolutionCenterPage() {
         audiencesGroupLabel={t("platform.platformKompis.audiencesGroup")}
         audiencesPendingNote={t("platform.platformKompis.audiencesPendingPersistence")}
         navAriaLabel={t("platform.knowledge.centerNav.aria")}
+        actionLabels={buildKompisActionLabelCatalog(t)}
         centerNavLabels={{
           overview: t("platform.knowledge.centerNav.overview"),
           faq: t("platform.knowledge.centerNav.faq"),

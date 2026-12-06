@@ -4042,11 +4042,24 @@
       "newArticle": "New article",
       "searchArticles": "Search articles",
       "allArticles": "All articles",
-      "actionKeysTitle": "Navigation actions",
-      "actionKeysSearch": "Search destinations",
-      "actionKeysEmpty": "No navigation actions selected",
+      "actionKeysTitle": "Navigation destinations",
+      "actionKeysSearch": "Search by page or function name",
+      "actionKeysEmpty": "No destinations selected yet.",
       "actionKeysRemove": "Remove",
-      "actionKeysUnavailable": "No matching destinations"
+      "actionKeysUnavailable": "No matching destinations for the selected audiences.",
+      "actionKeysSelectedCount": "{count} selected",
+      "actionKeysAudiencesRequired": "Select audiences first to see matching destinations.",
+      "actionKeysLanguageCenterNote": "Menu names follow Global Language Center translations.",
+      "actionKeysLanguageCenterLink": "Open Language Center",
+      "actionKeyGroups": {
+        "platform": "Platform",
+        "app": "APP",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "sales_partner": "Sales Partner",
+        "growth_partners": "Growth Partners",
+        "public": "Public website"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",

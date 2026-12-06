@@ -3746,11 +3746,24 @@
       "newArticle": "Nuevo artículo",
       "searchArticles": "Buscar artículos",
       "allArticles": "Todos los artículos",
-      "actionKeysTitle": "Acciones de navegación",
-      "actionKeysSearch": "Buscar destinos",
-      "actionKeysEmpty": "No hay acciones de navegación seleccionadas",
+      "actionKeysTitle": "Destinos de navegación",
+      "actionKeysSearch": "Buscar por nombre de página o función",
+      "actionKeysEmpty": "Aún no hay destinos seleccionados.",
       "actionKeysRemove": "Quitar",
-      "actionKeysUnavailable": "No hay destinos coincidentes"
+      "actionKeysUnavailable": "No hay coincidencias para las audiencias seleccionadas.",
+      "actionKeysSelectedCount": "{count} seleccionados",
+      "actionKeysAudiencesRequired": "Seleccione audiencias primero para ver destinos disponibles.",
+      "actionKeysLanguageCenterNote": "Los nombres del menú siguen las traducciones del Centro global de idiomas.",
+      "actionKeysLanguageCenterLink": "Abrir Centro de idiomas",
+      "actionKeyGroups": {
+        "platform": "Plataforma",
+        "app": "APP",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "sales_partner": "Sales Partner",
+        "growth_partners": "Growth Partners",
+        "public": "Sitio web público"
+      }
     },
     "nav": {
       "evolutionCenter": "Centro de evolución"

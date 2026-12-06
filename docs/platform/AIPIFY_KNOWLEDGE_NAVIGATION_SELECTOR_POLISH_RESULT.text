@@ -1,0 +1,34 @@
+AIPIFY KNOWLEDGE NAVIGATION SELECTOR POLISH — RESULT
+Agent: Agent 5
+Date: 2026-12-06
+Status: CODE_COMPLETE (await LIVE)
+
+========================================================================
+WHAT CHANGED
+========================================================================
+Polished FAQ + Articles destination picker (KompisActionKeyPicker) on
+existing Core Action Registry — no new navigation registry.
+
+- Translated menu names via buildKompisActionLabelCatalog (platform +
+  customerApp portalStructure + partnersPortal dictionaries)
+- Semantic icons improved from href patterns (same icon family as nav)
+- Primary UI hides action_keys and URL paths (Core values unchanged)
+- Groups: Platform, APP, Kompis Web, Kompis Bedrift, Sales Partner,
+  Growth Partners, Public website
+- Filters catalog by entry audiences
+- Search on translated labels + aliases only
+- Selected: green border (#16A34A), light green bg, checkmark + count
+- CSV / stored action_keys preserved
+- Link to Global Language Center governance tab
+- i18n: en/no/sv/da/pl/uk/es
+
+========================================================================
+FILES
+========================================================================
+components/platform/platform-kompis/KompisActionKeyPicker.tsx
+lib/kompis-navigation/destination-groups.ts
+lib/kompis-navigation/registry.ts (icon mapping only)
+app/platform/knowledge/evolution-center/page.tsx
+locales/*/platform.json (faqAdmin action key picker strings)
+
+No SQL. No ACL / role / Core destination changes.

@@ -14,8 +14,16 @@ type PlatformKnowledgeFaqAdminPanelProps = {
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
   csvImportLabels: KnowledgeCsvImportLabels;
+  actionLabels?: Record<string, string>;
 };
 
 export function PlatformKnowledgeFaqAdminPanel(props: PlatformKnowledgeFaqAdminPanelProps) {
-  return <PlatformKnowledgeAdminPanel kind="faq" {...props} labels={props.labels as PlatformKnowledgeAdminLabels} />;
+  return (
+    <PlatformKnowledgeAdminPanel
+      kind="faq"
+      {...props}
+      labels={props.labels as PlatformKnowledgeAdminLabels}
+      actionLabels={props.actionLabels}
+    />
+  );
 }

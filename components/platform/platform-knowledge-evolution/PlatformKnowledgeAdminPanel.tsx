@@ -64,6 +64,8 @@ type PlatformKnowledgeAdminPanelProps = {
   audiencesGroupLabel: string;
   audiencesPendingNote?: string;
   csvImportLabels: KnowledgeCsvImportLabels;
+  /** Translated Core Action Registry labels (actionKey → display name). */
+  actionLabels?: Record<string, string>;
 };
 
 type EditorState = {
@@ -112,6 +114,7 @@ export function PlatformKnowledgeAdminPanel({
   audiencesGroupLabel,
   audiencesPendingNote,
   csvImportLabels,
+  actionLabels,
 }: PlatformKnowledgeAdminPanelProps) {
   const [articles, setArticles] = useState<KnowledgeAdminArticleView[]>([]);
   const [loading, setLoading] = useState(true);
@@ -1067,10 +1070,16 @@ export function PlatformKnowledgeAdminPanel({
               empty: labels.actionKeysEmpty,
               remove: labels.actionKeysRemove,
               unavailable: labels.actionKeysUnavailable,
+              selectedCount: labels.actionKeysSelectedCount,
+              audiencesRequired: labels.actionKeysAudiencesRequired,
+              languageCenterNote: labels.actionKeysLanguageCenterNote,
+              languageCenterLink: labels.actionKeysLanguageCenterLink,
+              groups: labels.actionKeyGroups,
             }}
             selected={editor.actionKeys}
             onChange={(actionKeys) => setEditor((prev) => ({ ...prev, actionKeys }))}
-            surface="platform"
+            audiences={editor.audiences}
+            actionLabels={actionLabels}
           />
 
           <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-3">
