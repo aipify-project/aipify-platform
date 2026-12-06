@@ -105,15 +105,15 @@ ANALYTICS
 - No new dashboard; no duplicate event taxonomy introduced in this PR
 
 ACCEPTANCE FLAGS
-CODE_LIVE: pending merge + both Vercel aliases READY
+CODE_LIVE: PASS — PR #915 merge b4dd2f9f4; hotfix PR #916 merge ceda724fc; both aliases READY
 CONTENT_VERIFIED: PASS (editorial guides + company EN/NO baseline shipped)
 LOCALE_MATRIX_PASS: PASS for discovery article family (7/7); legacy KC pl/uk/es debt remains
-CRAWLABILITY_VERIFIED: PASS at code level (sitemap/robots/index/canonical); LIVE confirm after deploy
+CRAWLABILITY_VERIFIED: PASS LIVE — sitemap/robots updated; / /knowledge /company /security /how-aipify-works /discovery articles return 200 with robots=index,follow
 PUBLIC_KNOWLEDGE_RETRIEVAL_VERIFIED: DEPENDENCY (Agent 5 Core public_aipify publication)
 INDEXING_OBSERVED: OWNER_ACTION / UNKNOWN until GSC coverage
 AI_VISIBILITY_OBSERVED: OWNER_ACTION (manual benchmark)
 OWNER_VISUAL_QA: BLOCKED (no owner browser session in agent; design chrome preserved)
-OVERALL_COMPLETE: pending green CI + LIVE aliases + owner GSC/Bing steps
+OVERALL_COMPLETE: CODE+CONTENT+CRAWL LIVE PASS; INDEXING/AI_VISIBILITY/OWNER_VISUAL remain OWNER_ACTION; PUBLIC_KNOWLEDGE_RETRIEVAL DEPENDENCY Agent 5
 
 NEXT OWNER ACTIONS (once)
 1. Merge PR when checks green; confirm aipify-platform + aipify-platform-iz5z READY
@@ -123,3 +123,9 @@ NEXT OWNER ACTIONS (once)
 5. Agent 1/4 for checkout + marketplace claim upgrades when verified
 
 STOP after consolidated RESULT.
+
+
+HOTFIX (same assignment window)
+PR #916 — remove non-serializable resolvePageTitle from Platform Kompis labels
+(client boundary). Root cause of post-#915 public 500; not introduced by SEO content
+files. LIVE restored after ceda724fc deploy.
