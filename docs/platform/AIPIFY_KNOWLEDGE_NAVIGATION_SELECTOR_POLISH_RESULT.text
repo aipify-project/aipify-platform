@@ -1,7 +1,17 @@
 AIPIFY KNOWLEDGE NAVIGATION SELECTOR POLISH — RESULT
 Agent: Agent 5
 Date: 2026-12-06
-Status: CODE_COMPLETE (await LIVE)
+Status: CODE_LIVE
+
+========================================================================
+LIVE
+========================================================================
+PR: https://github.com/aipify-project/aipify-platform/pull/907
+Merge SHA: ac39519e218eb732c98cbad4110a5dc88a024acb
+Production deploy: dpl_9RQMPhcNDKnFmkFGQdwsR89DcpAP
+Production status: Ready (target=production)
+Aliases include: https://app.aipify.ai
+Vercel checks on merge SHA: aipify-platform SUCCESS · iz5z SUCCESS
 
 ========================================================================
 WHAT CHANGED
