@@ -14,7 +14,18 @@ import {
 import { CANONICAL_PRODUCT_REGISTRY } from "./registry";
 
 assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.sku === "AIP-KOMPIS-WEB"));
+assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.productKey === "design_pack"));
+assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.sku === "AIP-DESIGN-PACK"));
+const designPack = CANONICAL_PRODUCT_REGISTRY.find((p) => p.productKey === "design_pack");
+assert.equal(designPack?.category, "addons");
+assert.equal(designPack?.heroImagePath, "/brand/design-pack-product-visual.png");
 assert.ok(CANONICAL_PRODUCT_REGISTRY.every((p) => p.copy.en && p.copy.no));
+assert.ok(
+  designPack &&
+    (["en", "no", "sv", "da", "pl", "uk", "es"] as const).every(
+      (locale) => designPack.copy[locale]?.localeApproved === true,
+    ),
+);
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.publishApp, "core_csp_sales_products");
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.publishSale, "core_csp_sales_products");
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.percentCommission, "blocked_needs_owner_contract");
