@@ -1,0 +1,87 @@
+{
+  "app": "Aipify Sales Partner",
+  "client_id_public": "8db85615dc50c6a432bd53356ff9a224",
+  "org": "Aipify Group AS",
+  "org_id": "252493913",
+  "address": "https://app.aipify.ai/api/webhooks/shopify/compliance",
+  "api_version": "2026-10",
+  "topics_triggered": [
+    {
+      "topic": "customers/data_request",
+      "cli_status": "enqueued"
+    },
+    {
+      "topic": "customers/redact",
+      "cli_status": "enqueued"
+    },
+    {
+      "topic": "shop/redact",
+      "cli_status": "enqueued"
+    }
+  ],
+  "production_durable_rows_after_trigger": {
+    "rows": [
+      {
+        "id": "260a8415-386e-40df-8106-3d6ed2749c8c",
+        "idem": "1b45aee770d5",
+        "topic": "shop/redact",
+        "status": "awaiting_vault_delete_yes",
+        "created_at": "2026-12-06T00:49:09.105682+00:00",
+        "shop_domain": "{shop}.myshopify.com",
+        "result_action": "shop_redact_pending_vault_yes"
+      },
+      {
+        "id": "63f82d4f-e742-402b-95d2-e4b230076af2",
+        "idem": "aac7c75e53ab",
+        "topic": "customers/redact",
+        "status": "completed_no_data",
+        "created_at": "2026-12-06T00:49:02.484973+00:00",
+        "shop_domain": "{shop}.myshopify.com",
+        "result_action": "redact_customer_ids"
+      },
+      {
+        "id": "245290ab-9d80-47fc-98ba-2a4ab171434c",
+        "idem": "52d5cc2e2fb9",
+        "topic": "customers/data_request",
+        "status": "completed",
+        "created_at": "2026-12-06T00:48:56.53667+00:00",
+        "shop_domain": "{shop}.myshopify.com",
+        "result_action": "export_ids_only"
+      },
+      {
+        "id": "e6cfd8c2-8579-43d6-a34f-c8c9f9bd673a",
+        "idem": "e2e-sr-mxb4g",
+        "topic": "shop/redact",
+        "status": "awaiting_vault_delete_yes",
+        "created_at": "2026-12-06T00:47:33.00883+00:00",
+        "shop_domain": "e2e-dev.myshopify.com",
+        "result_action": "shop_redact_pending_vault_yes"
+      },
+      {
+        "id": "9e977055-57a9-43e6-83f6-fe5b60e0b77f",
+        "idem": "e2e-cr-mxb4g",
+        "topic": "customers/redact",
+        "status": "completed_no_data",
+        "created_at": "2026-12-06T00:47:32.652709+00:00",
+        "shop_domain": "e2e-dev.myshopify.com",
+        "result_action": "redact_customer_ids"
+      },
+      {
+        "id": "fc9bb9da-ae2d-4455-89d5-85d7eea5756d",
+        "idem": "e2e-dr-mxb4g",
+        "topic": "customers/data_request",
+        "status": "completed",
+        "created_at": "2026-12-06T00:47:31.978626+00:00",
+        "shop_domain": "e2e-dev.myshopify.com",
+        "result_action": "export_ids_only"
+      }
+    ]
+  },
+  "unauthorized_http": {
+    "status": 401,
+    "body": {
+      "ok": false
+    }
+  },
+  "vault_delete": "NO"
+}

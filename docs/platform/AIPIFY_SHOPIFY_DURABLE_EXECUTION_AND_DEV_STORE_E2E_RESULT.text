@@ -1,0 +1,103 @@
+AIPIFY_SHOPIFY_DURABLE_EXECUTION_AND_DEV_STORE_E2E — RESULT
+Agent 4 | 2026-12-06
+TOKENS:
+  YES shopify_compliance_webhooks_durable_execution
+    sql_durable_table=YES production_vault_delete_on_shop_redact=NO
+    email=NO stripe=NO economic_activation=NO unonight=NO app_store_submit=NO
+  YES shopify_sales_partner_dev_store_e2e
+    app=Aipify Sales Partner org=Aipify Group AS
+    unonight=NO app_store_submit=NO economic_activation=NO
+    email=NO stripe_charges=NO vault_delete=NO
+Pack: docs/platform/AIPIFY_SHOPIFY_DURABLE_EXECUTION_AND_DEV_STORE_E2E_YES_PACK.text
+SQL_APPLY=NO · VAULT_DELETE=NO · UNONIGHT=untouched · STRIPE=NO · AGENT1=NO
+APP_STORE_SUBMIT=NO · ECONOMIC_ACTIVATION=NO
+OVERALL_COMPLETE=false (OAuth install requires owner interactive session)
+
+══════════════════════════════════════════════════════════════════════
+1) DURABLE EXECUTION ACTIVATION — PASS
+══════════════════════════════════════════════════════════════════════
+Scope verified: activate runtime durable path only; vault delete remains DISABLED.
+Recovery: leave AIPIFY_SHOPIFY_COMPLIANCE_VAULT_DELETE_ON_SHOP_REDACT unset/false;
+  optional durable rollback remains prior RB_SHA (not executed).
+
+Evidence:
+  docs/platform/AIPIFY_SHOPIFY_DURABLE_EXECUTION_ACTIVATION_EVIDENCE.json
+Production Core (p_allow_vault_delete=false):
+  customers/data_request → completed / export_ids_only
+  customers/redact → completed_no_data
+  shop/redact → awaiting_vault_delete_yes
+  idempotency same id + process idempotent=true
+  anon/authenticated EXECUTE denied; service_role allowed
+
+Live HTTP unauthorized:
+  POST /api/webhooks/shopify/compliance with invalid HMAC → 401 {"ok":false}
+
+Live Shopify CLI webhook deliveries (App: Aipify Sales Partner · client_id 8db85615…):
+  docs/platform/AIPIFY_SHOPIFY_WEBHOOK_TRIGGER_RECENT_ROWS.json
+  customers/data_request → completed (durable)
+  customers/redact → completed_no_data
+  shop/redact → awaiting_vault_delete_yes
+  durable_execution != pending_sql_candidate_apply (SQL present; path live)
+
+══════════════════════════════════════════════════════════════════════
+2) DEVELOPMENT-STORE E2E — PARTIAL
+══════════════════════════════════════════════════════════════════════
+PASS (actual, not contract-only):
+  [x] Correct app identity in CLI: Aipify Sales Partner (not Unonight)
+  [x] Webhook authentication denial (401)
+  [x] Durable processing of all three topics on Production
+  [x] Duplicate-event protection (idempotent enqueue/process)
+  [x] Unauthorized RPC denial
+  [x] Vault deletion gate closed on shop/redact
+
+PASS (install route readiness — no token exchange without owner store):
+  [x] Install endpoint rejects invalid shop (400 invalid_shop_domain)
+  [x] Valid shop form returns 307 to Shopify OAuth authorize with
+      scopes read_products,read_orders,read_inventory and callback on app.aipify.ai
+      (client_id redacted in evidence; cookie state httpOnly)
+
+BLOCKED — owner interactive Shopify + APP session required:
+  [ ] OAuth consent completion on a real development store the owner controls
+  [ ] Secure credential persistence fingerprint for that shop
+  [ ] Merchant/tenant association in APP (organization_id bind)
+  [ ] Integration health UI verification
+  [ ] Read-only product/variant sync into draft (no auto-publish)
+
+Reason: Agent 4 cannot complete Shopify Admin login / store picker without
+owner interaction. Headless inventing of a store or using Unonight is forbidden.
+
+────────────────────────────────────────
+EXACT OWNER INSTRUCTIONS (INSTALL COMPLETION)
+────────────────────────────────────────
+1) Open Shopify Dev Dashboard for org Aipify Group AS (252493913) only —
+   never Unonight 221504984.
+2) App: Aipify Sales Partner (client_id 8db85615dc50c6a432bd53356ff9a224).
+3) Choose “Test on development store” → select a non-production development store.
+4) Complete OAuth consent (scopes: read_products, read_orders, read_inventory).
+5) Sign into Aipify APP as the test organization owner/admin so the callback
+   can associate the shop with the existing company (no duplicate registration).
+6) Open Sales Partner → settings/tracking → confirm connection health and
+   fingerprint present (secret never shown).
+7) Run read-only product import into draft only (no publish).
+8) Reply with: YES shopify_sales_partner_dev_store_e2e_evidence_attach
+   shop=<dev-store>.myshopify.com (no secrets)
+   Agent 4 will then verify Core vault row fingerprint + draft import evidence.
+
+Install URL template (Shopify-initiated preferred):
+  https://app.aipify.ai/api/app/sales-partner/commerce-integrations/oauth/shopify/install?shop=<dev-store>.myshopify.com
+
+══════════════════════════════════════════════════════════════════════
+3) REMAINING APP STORE SUBMISSION BLOCKERS
+══════════════════════════════════════════════════════════════════════
+1) Complete owner interactive development-store OAuth + draft import evidence
+2) LEGAL publish Privacy Policy + DPA URLs
+3) OWNER attest nine PCD answers in Partner UI
+4) YES shopify_app_store_billing_strategy_aipify_core_only (+ Agent 1 confirm)
+5) Listing screenshots / support URL / app icon final assets
+6) YES shopify_app_store_submit_aipify_sales_partner (only after 1–5)
+Optional later: vault delete YES (not required for submit if shop/redact
+  awaiting_vault_delete_yes is accepted with follow-up policy)
+
+STOP. No Unonight · no vault deletion · no SQL · no Stripe/Billing · no charges ·
+no email · no legal publish · no App Store submit · no Agent 1 checkout changes.
+END.
