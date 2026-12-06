@@ -76,3 +76,26 @@ Compare URL (if gh PR create blocked):
 https://github.com/aipify-project/aipify-platform/compare/main...agent/commercial-readiness-marketing-learning-email-v1-20261206
 
 END
+
+
+======================================================================
+STAGING SUPPORT EMAIL — FEATURE GATES + BOUNDED SEND (2026-12-06)
+======================================================================
+Feature gates Preview-only (aipify-platform):
+  SUPPORT_EMAIL_TRANSPORT_ENABLED=true
+  SUPPORT_EMAIL_DELIVERY_LIVE=true
+  Reused RESEND_API_KEY + AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT
+  NO Production · NO new Resend key/domain · NO SQL
+
+Bounded send (attempts=1):
+  event=support_public_reply
+  to=svein@bedriftsystem.no
+  idempotency_key=support-public-reply-staging-bounded-1
+  providerMessageId=01a24c0e-30f1-721f-aaea-652743871d03
+  providerAccepted=true (Resend POST /emails)
+  last_event status API: restricted_api_key 401 (send-only key — expected)
+  outboxSafety: held before+after · compileTimeProviderArmed=false
+  HTTP window SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_HTTP closed after send
+  Evidence: docs/platform/AIPIFY_SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_SEND_EVIDENCE.text
+  Owner inbox confirmation: pending
+

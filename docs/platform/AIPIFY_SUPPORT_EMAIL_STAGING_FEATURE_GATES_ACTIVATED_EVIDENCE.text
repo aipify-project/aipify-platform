@@ -1,0 +1,21 @@
+SUPPORT_EMAIL_STAGING_FEATURE_GATES_ACTIVATED_EVIDENCE
+Date: 2026-12-06
+Owner: YES ACTIVATE SUPPORT EMAIL FEATURE GATES Staging auedugihkduoaikfusqe
+
+Activated on Vercel project aipify-platform (prj_tPgcqwgUAAkGvBy802arVXVYf1fv) — Preview only:
+  SUPPORT_EMAIL_TRANSPORT_ENABLED=true  id=qLeR9lDycnmhrm9M  target=[preview]
+  SUPPORT_EMAIL_DELIVERY_LIVE=true      id=RQTfskteX7MqOgmV  target=[preview]
+
+Reused (unchanged):
+  RESEND_API_KEY (sensitive, production+preview) id=dcViSkLXZh8YYmYD
+  AIPIFY_SYSTEM_EMAIL_FROM_DEFAULT = Aipify Group AS <partners@aipify.ai> (code constant)
+
+NOT Production.
+NOT bulk.
+HTTP one-shot window (Preview only, temporary):
+  SUPPORT_PUBLIC_REPLY_STAGING_BOUNDED_HTTP=true
+
+Compile-time SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED remains false.
+Unrelated outbox cannot release without provider arm.
+
+END
