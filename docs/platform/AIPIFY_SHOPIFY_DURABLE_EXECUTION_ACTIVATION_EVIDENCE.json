@@ -1,0 +1,54 @@
+{
+  "activation": "durable_execution_authorized_vault_delete_NO",
+  "production_vault_delete": false,
+  "topics": {
+    "p1": {
+      "id": "fc9bb9da-ae2d-4455-89d5-85d7eea5756d",
+      "ok": true,
+      "status": "completed",
+      "result_summary": {
+        "note": "No customer email/phone/name stored by design; merchant receives ID inventory only.",
+        "action": "export_ids_only",
+        "order_ids": [
+          "1"
+        ],
+        "shop_domain": "e2e-dev.myshopify.com",
+        "customer_external_id": "c1"
+      }
+    },
+    "p2": {
+      "id": "9e977055-57a9-43e6-83f6-fe5b60e0b77f",
+      "ok": true,
+      "status": "completed_no_data",
+      "result_summary": {
+        "note": "No customer contact PII persisted; attribution IDs retained only if lawful program accounting requires (owner policy).",
+        "action": "redact_customer_ids",
+        "order_ids": [
+          "2"
+        ],
+        "rows_deleted": 0,
+        "customer_external_id": "c2"
+      }
+    },
+    "p3": {
+      "id": "e6cfd8c2-8579-43d6-a34f-c8c9f9bd673a",
+      "ok": true,
+      "status": "awaiting_vault_delete_yes",
+      "result_summary": {
+        "note": "Connection/vault revoke blocked until owner YES production_vault_delete_on_shop_redact=YES",
+        "action": "shop_redact_pending_vault_yes",
+        "shop_domain": "e2e-dev.myshopify.com"
+      }
+    }
+  },
+  "idempotency": {
+    "same_id": true,
+    "process_idempotent": true
+  },
+  "unauthorized_rpc": {
+    "compliance": "shopify_compliance_requests",
+    "anon_enqueue": false,
+    "auth_enqueue": false,
+    "service_enqueue": true
+  }
+}
