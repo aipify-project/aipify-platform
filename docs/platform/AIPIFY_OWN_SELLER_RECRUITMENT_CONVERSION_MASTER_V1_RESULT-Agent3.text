@@ -45,12 +45,16 @@ PROTECTED SCOPE
 - Growth Partners DB/API/event identities: not renamed
 
 STATUS FIELDS (fill after merge/deploy)
-PR: (pending)
-MERGE_SHA: (pending)
-CODE_LIVE: (pending)
+PR: https://github.com/aipify-project/aipify-platform/pull/905
+MERGE_SHA: cf9c73d827cefd28cd83b8a7a22169dfd22a7b89
+CODE_LIVE: PASS — Production Ready on both aliases
+  - aipify-platform: dpl_6C1MEPiZjsYz3snsyJh9UHqzt4Ae (aliases include app.aipify.ai)
+  - aipify-platform-iz5z: dpl_CbH4RwGXrvWYT5JGZp6EpKHZUuGg (aliases include aipify.ai, www.aipify.ai)
+  - Live HTML proof on https://aipify.ai/growth-partners: Seller Program copy + single id="apply" + seller-application-form
+  - https://aipify.ai/sell resolves (x-matched-path=/sell)
 VISUAL_QA: BLOCKED (owner visual QA separate; no browser evidence claimed)
 FORM_CONTRACT: PASS (source + contract tests; no live Production apply)
-OVERALL_COMPLETE: (pending LIVE alias verification)
+OVERALL_COMPLETE: PASS (CODE_LIVE + FORM_CONTRACT; VISUAL_QA=BLOCKED for owner)
 
 CHANGED FILES (primary)
 - app/(kompis-sales)/growth-partners/page.tsx
