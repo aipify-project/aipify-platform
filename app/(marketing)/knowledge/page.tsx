@@ -13,7 +13,19 @@ import { getKnowledgePageRedesignLabels } from "@/lib/marketing/parse-knowledge-
 export async function generateMetadata(): Promise<Metadata> {
   const { marketing } = await getMarketingContext();
   const labels = getKnowledgePageRedesignLabels(marketing);
-  return { title: labels.hero.title, description: labels.hero.subtitle };
+  return {
+    title: labels.hero.title,
+    description: labels.hero.subtitle,
+    robots: { index: true, follow: true },
+    alternates: { canonical: "https://aipify.ai/knowledge" },
+    openGraph: {
+      title: labels.hero.title,
+      description: labels.hero.subtitle,
+      url: "https://aipify.ai/knowledge",
+      siteName: "Aipify",
+      type: "website",
+    },
+  };
 }
 
 export default async function KnowledgePage() {

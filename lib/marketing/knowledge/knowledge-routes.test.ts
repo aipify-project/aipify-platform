@@ -14,7 +14,18 @@ import { PUBLIC_BUSINESS_PACK_SLUGS, PUBLIC_KNOWLEDGE_INDUSTRIES } from "./types
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../../..");
-const LOCALES = ["en", "no", "sv", "da"] as const;
+const LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
+const CORE_CONTENT_LOCALES = ["en", "no", "sv", "da"] as const;
+const DISCOVERY_SLUGS = [
+  "what-is-aipify",
+  "buddy-web-for-websites",
+  "buddy-business-vs-buddy-web",
+  "sales-partner-seller-network",
+  "become-an-aipify-seller",
+  "aipify-app-workspace",
+  "aipify-trust-and-security",
+  "aipify-common-questions",
+] as const;
 
 function test(name: string, fn: () => void) {
   try {
@@ -61,12 +72,15 @@ test("warehouse pack is in marketing business pack registry", () => {
   assert.equal(entry?.detailHref, "/business-packs/warehouse");
 });
 
-test("nineteen article slugs in registry with i18n keys in all core locales", () => {
+test("registry article slugs with i18n keys in core locales; discovery guides in all seven", () => {
   const registrySlugs = getAllArticleSlugs();
-  assert.equal(registrySlugs.length, 19);
-  assert.equal(PUBLIC_KNOWLEDGE_ARTICLE_REGISTRY.length, 19);
+  assert.equal(registrySlugs.length, 29);
+  assert.equal(PUBLIC_KNOWLEDGE_ARTICLE_REGISTRY.length, 29);
+  for (const slug of DISCOVERY_SLUGS) {
+    assert.ok(registrySlugs.includes(slug), `missing discovery slug ${slug}`);
+  }
 
-  for (const locale of LOCALES) {
+  for (const locale of CORE_CONTENT_LOCALES) {
     const marketing = loadMarketing(locale);
     const articles = (publicKnowledge(marketing).articles ?? {}) as Record<
       string,
@@ -91,6 +105,28 @@ test("nineteen article slugs in registry with i18n keys in all core locales", ()
       assert.ok(
         Array.isArray(article.sections) && article.sections.length >= 3,
         `${locale}: insufficient sections for ${slug}`,
+      );
+    }
+  }
+
+  for (const locale of LOCALES) {
+    const marketing = loadMarketing(locale);
+    const articles = (publicKnowledge(marketing).articles ?? {}) as Record<
+      string,
+      {
+        title?: string;
+        keyTakeaways?: Record<string, string>;
+        readingTime?: string;
+        publishedDate?: string;
+        sections?: unknown[];
+      }
+    >;
+    for (const slug of DISCOVERY_SLUGS) {
+      const article = articles[slug];
+      assert.ok(article?.title, `${locale}: missing discovery article ${slug}`);
+      assert.ok(
+        Array.isArray(article.sections) && article.sections.length >= 3,
+        `${locale}: insufficient discovery sections for ${slug}`,
       );
     }
   }

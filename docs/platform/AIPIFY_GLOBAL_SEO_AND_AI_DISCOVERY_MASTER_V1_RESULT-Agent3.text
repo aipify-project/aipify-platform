@@ -1,0 +1,125 @@
+AIPIFY_GLOBAL_SEO_AND_AI_DISCOVERY_MASTER_V1 — RESULT (Agent 3)
+Date: 2026-12-06
+Branch: agent/global-seo-ai-discovery-v1-20261206
+Baseline: origin/main @ 843cd674a (post #913)
+
+OBJECTIVE
+Make aipify.ai an authoritative, internationally discoverable source about the
+entire Aipify business platform (not chatbot-only): public content, technical SEO,
+localization, discovery and measurement. Preserve approved sales chrome.
+No ranking / revenue / AI-citation guarantees.
+
+FEATURE OWNER: PUBLIC MARKETING (presentation + crawlability)
+Agent 5 owns Core public_aipify publication / locale registry validation.
+Agent 1 owns checkout/catalog authority. Agent 4 owns marketplace readiness.
+
+PROTECTED SCOPE DIFF
+- No Website Kompis Public Chain edits
+- No seller application backend / three-step form field changes
+- No Stripe / SQL / secrets / checkout gate open
+- No homepage hero redesign; sales shell width unchanged
+- Public Kompis mount unchanged (PublicAipifyKompisMount → PlatformKompis)
+
+CHANGED FILES (primary)
+- app/sitemap.ts — expanded indexable set via PUBLIC_SEO_SITEMAP_PATHS
+- app/robots.ts — allow discovery routes; keep private/app disallow
+- lib/seo/public-discovery.ts (+ test) — SoT paths, breadcrumbs JSON-LD, claims
+- lib/marketing/public-customer-journey-v10.ts (+ test) — sitemap SoT sync
+- lib/marketing/public-legacy-activation-matrix-v3.ts — knowledge/company keep/index
+- lib/marketing/parse-marketing.ts — dotted getSection (fixes how-aipify-works / companion)
+- lib/marketing/knowledge/registry.ts — 8 discovery guides (+ knowledge-routes.test)
+- app/(marketing)/{knowledge,knowledge/articles/[slug],company,security,how-aipify-works}/page.tsx
+  — robots index + canonical + OG; article/how-it-works BreadcrumbList JSON-LD
+- locales/{en,no,sv,da,pl,uk,es}/marketing.json — discovery articles (+ company EN/NO)
+
+PUBLIC CONTENT DELIVERED
+Discovery articles (7 locales titles/bodies present):
+  /knowledge/articles/what-is-aipify
+  /knowledge/articles/buddy-web-for-websites
+  /knowledge/articles/buddy-business-vs-buddy-web
+  /knowledge/articles/sales-partner-seller-network
+  /knowledge/articles/become-an-aipify-seller
+  /knowledge/articles/aipify-app-workspace
+  /knowledge/articles/aipify-trust-and-security
+  /knowledge/articles/aipify-common-questions
+Kompis/Buddy naming: NO/SV/DA → Kompis; EN/PL/UK/ES → Buddy.
+Indexable hubs: /knowledge, /company, /security, /how-aipify-works (crash fixed).
+
+TECHNICAL SEO EVIDENCE (code)
+- Sitemap SoT includes home, sales-partner, seller recruitment, legal, company,
+  security, how-aipify-works, knowledge + 8 discovery articles
+- Intentional noindex retained: /start, /product, /pricing, /login, /register,
+  /app, /platform, /sell (canonical → /growth-partners), /kompis-web
+- Cookie locales: no false same-URL hreflang (existing V11 policy preserved)
+- JSON-LD: existing Organization/WebSite/SoftwareApplication on sales home;
+  BreadcrumbList on knowledge articles + how-aipify-works
+- Canonical host: https://aipify.ai
+
+SOURCE-TO-CLAIM (summary)
+See PUBLIC_SEO_SOURCE_CLAIMS in lib/seo/public-discovery.ts
+- Group AS / Bergen / Works for You: verified (owner + company copy)
+- Free 150 / Standard 2500 / Pro 10000 / SP 10·50·100·250: qualified (Product Center)
+- Own Seller free ≠ Sales Partner: verified (recruitment LIVE)
+- Direct checkout operational: DEPENDENCY (Agent 1)
+- Shopify/Woo marketplace approval: UNKNOWN/DEPENDENCY (Agent 4)
+- TikTok Shop: planned only (qualified)
+- Core public_aipify live FAQ projection: DEPENDENCY (Agent 5)
+
+TESTS RUN
+- npx tsx lib/seo/public-discovery.test.ts → ok
+- npx tsx lib/seo/public-sitemap-guard.test.ts → ok
+- npx tsx lib/marketing/public-customer-journey-v10.test.ts → ok
+- npx tsx lib/marketing/public-legacy-activation-matrix-v3.test.ts → ok
+- npx tsx lib/marketing/knowledge/knowledge-routes.test.ts → ok
+- npx tsx lib/marketing/kompis-web-sales/structured-data.test.ts → ok
+
+LOCALE MATRIX
+- Discovery article family: en/no/sv/da/pl/uk/es present (automated test)
+- Legacy KC articles still incomplete in pl/uk/es (pre-existing debt; not newly indexed
+  as the only discovery surface — discovery set is complete in seven locales)
+- Cookie UI locale ≠ separate indexable URL
+
+OWNER STEPS — Search Console / Bing (no account changes performed)
+1. Confirm domain property for aipify.ai in Google Search Console (DNS already owner-owned)
+2. Submit https://aipify.ai/sitemap.xml
+3. URL Inspection on /, /sales-partner, /growth-partners, /knowledge,
+   /knowledge/articles/what-is-aipify, /company, /security, /how-aipify-works
+4. Bing Webmaster Tools: import GSC or verify host; submit same sitemap; IndexNow optional
+5. Do not claim indexing until coverage reports show URLs
+
+AI QUESTION BENCHMARK (owner manual; do not fabricate provider answers)
+NO+EN minimum set — record date, provider, cited URLs, discrepancies:
+- What is Aipify? / Hva er Aipify?
+- Buddy/Kompis Web vs Business
+- Free 150 / paid levels
+- Sales Partner purpose + capacities + Best Choice 50
+- Aipify Seller free program vs Sales Partner purchase
+- APP capabilities (public description)
+- WordPress/Shopify readiness (must not invent app-store approval)
+- Security / data ownership
+Correction map → canonical pages listed under PUBLIC CONTENT DELIVERED +
+  / , /sales-partner , /growth-partners , /security , /company
+
+ANALYTICS
+- Reuse GA4 G-8RWDW82MTE + existing consent shell (unchanged)
+- No new dashboard; no duplicate event taxonomy introduced in this PR
+
+ACCEPTANCE FLAGS
+CODE_LIVE: pending merge + both Vercel aliases READY
+CONTENT_VERIFIED: PASS (editorial guides + company EN/NO baseline shipped)
+LOCALE_MATRIX_PASS: PASS for discovery article family (7/7); legacy KC pl/uk/es debt remains
+CRAWLABILITY_VERIFIED: PASS at code level (sitemap/robots/index/canonical); LIVE confirm after deploy
+PUBLIC_KNOWLEDGE_RETRIEVAL_VERIFIED: DEPENDENCY (Agent 5 Core public_aipify publication)
+INDEXING_OBSERVED: OWNER_ACTION / UNKNOWN until GSC coverage
+AI_VISIBILITY_OBSERVED: OWNER_ACTION (manual benchmark)
+OWNER_VISUAL_QA: BLOCKED (no owner browser session in agent; design chrome preserved)
+OVERALL_COMPLETE: pending green CI + LIVE aliases + owner GSC/Bing steps
+
+NEXT OWNER ACTIONS (once)
+1. Merge PR when checks green; confirm aipify-platform + aipify-platform-iz5z READY
+2. Spot-check LIVE: /how-aipify-works 200; /knowledge robots=index; sitemap lists new URLs
+3. GSC/Bing submit + sample URL inspection
+4. Run AI question benchmark; file gaps to Agent 5 if Core projection missing
+5. Agent 1/4 for checkout + marketplace claim upgrades when verified
+
+STOP after consolidated RESULT.

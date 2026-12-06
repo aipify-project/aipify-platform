@@ -37,15 +37,17 @@ assert.notEqual(
 );
 
 const sitemapSrc = readFileSync(join(process.cwd(), "app/sitemap.ts"), "utf8");
-for (const path of PUBLIC_SITEMAP_PATHS_V10) {
-  if (path === "") {
-    assert.match(sitemapSrc, new RegExp('path:\\s*""'));
-  } else {
-    assert.match(sitemapSrc, new RegExp(`path:\\s*"${path.replace("/", "\\/")}"`));
-  }
-}
+assert.match(sitemapSrc, /PUBLIC_SEO_SITEMAP_PATHS/);
+assert.ok(PUBLIC_SITEMAP_PATHS_V10.includes(""));
+assert.ok(PUBLIC_SITEMAP_PATHS_V10.includes("/sales-partner"));
+assert.ok(PUBLIC_SITEMAP_PATHS_V10.includes("/knowledge"));
+assert.ok(PUBLIC_SITEMAP_PATHS_V10.includes("/company"));
 for (const path of PUBLIC_INTENTIONAL_NOINDEX_PATHS_V10) {
-  assert.doesNotMatch(sitemapSrc, new RegExp(`path:\\s*"${path.replace("/", "\\/")}"`));
+  assert.equal(
+    PUBLIC_SITEMAP_PATHS_V10.includes(path as (typeof PUBLIC_SITEMAP_PATHS_V10)[number]),
+    false,
+    `intentional noindex path must not be in sitemap SoT: ${path}`,
+  );
 }
 
 // V11: no false same-URL hreflang

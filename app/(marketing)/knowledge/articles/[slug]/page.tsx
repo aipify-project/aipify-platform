@@ -11,6 +11,7 @@ import {
 } from "@/lib/marketing/knowledge/load";
 import { getAllArticleSlugs } from "@/lib/marketing/knowledge/registry";
 import { getKnowledgePageRedesignLabels } from "@/lib/marketing/parse-knowledge-page";
+import { buildBreadcrumbListJsonLd } from "@/lib/seo/public-discovery";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -23,7 +24,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { marketing } = await getMarketingContext();
   const article = getPublicKnowledgeArticle(marketing, slug);
   if (!article) return {};
-  return { title: article.title, description: article.metaDescription };
+  const canonical = `https://aipify.ai/knowledge/articles/${slug}`;
+  return {
+    title: article.title,
+    description: article.metaDescription,
+    robots: { index: true, follow: true },
+    alternates: { canonical },
+    openGraph: {
+      title: article.title,
+      description: article.metaDescription,
+      url: canonical,
+      siteName: "Aipify",
+      type: "article",
+    },
+  };
 }
 
 export default async function KnowledgeArticlePage({ params }: PageProps) {
@@ -49,17 +63,28 @@ export default async function KnowledgeArticlePage({ params }: PageProps) {
   });
 
   const faqs = getPublicKnowledgeFaqs(marketing, slug);
+  const breadcrumbJsonLd = buildBreadcrumbListJsonLd([
+    { name: "Aipify", path: "/" },
+    { name: labels.title || "Knowledge", path: "/knowledge" },
+    { name: article.title, path: `/knowledge/articles/${slug}` },
+  ]);
 
   return (
-    <PublicKnowledgeArticlePageContent
-      article={article}
-      labels={labels}
-      nested={redesign.nested}
-      cta={redesign.cta}
-      relatedArticleLinks={relatedArticleLinks}
-      relatedBusinessPackLinks={relatedBusinessPackLinks}
-      categoryName={category?.name ?? article.categoryId}
-      faqs={faqs}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <PublicKnowledgeArticlePageContent
+        article={article}
+        labels={labels}
+        nested={redesign.nested}
+        cta={redesign.cta}
+        relatedArticleLinks={relatedArticleLinks}
+        relatedBusinessPackLinks={relatedBusinessPackLinks}
+        categoryName={category?.name ?? article.categoryId}
+        faqs={faqs}
+      />
+    </>
   );
 }

@@ -4748,11 +4748,11 @@
     "company": {
       "meta": {
         "title": "Company — Aipify Group AS",
-        "description": "Mission, vision, values, and the story behind Aipify — the Business Operating System from Bergen, Norway."
+        "description": "Aipify Group AS in Bergen builds Aipify — a Norwegian digital business platform. Aipify Works for You."
       },
       "title": "Aipify Group AS",
-      "subtitle": "From Norway. For the world.",
-      "intro": "Aipify Group AS builds the Business Operating System for modern organizations — operational intelligence with governance, trust, and human control built in.",
+      "subtitle": "Aipify Works for You. From Norway. For the world.",
+      "intro": "Aipify – Works for You. One Platform. More Opportunities. Aipify is a Norwegian-developed digital business platform from Aipify Group AS in Bergen. We develop tools that help businesses manage customer conversations, knowledge, sales and digital administration — with governance and human control built in.",
       "variant": "full",
       "sections": {
         "mission": {
@@ -4776,8 +4776,8 @@
           "body": "Aipify is led by operators and builders committed to enterprise-grade software, transparent governance, and long-term customer relationships."
         },
         "growthPartners": {
-          "title": "Growth Partners",
-          "body": "Professional partners extend Aipify with implementation, industry expertise, and regional presence — a Growth Partner program, never affiliate marketing."
+          "title": "Aipify Seller Program",
+          "body": "It is free to apply to become an Aipify Seller and represent approved Aipify products after approval and training. This is distinct from the paid Sales Partner product that merchants use to build their own seller networks."
         },
         "contact": {
           "title": "Contact",
@@ -6107,6 +6107,358 @@
         },
         "readingTime": "4 min read",
         "publishedDate": "2026-06-21"
+      },
+      "what-is-aipify": {
+        "title": "What is Aipify?",
+        "metaDescription": "Aipify is a Norwegian-developed digital business platform from Aipify Group AS in Bergen. One platform for customer conversations, knowledge, sales and administration — Aipify Works for You.",
+        "introduction": "Aipify – Works for You. One Platform. More Opportunities. Aipify is a Norwegian-developed digital business platform from Aipify Group AS in Bergen. We develop tools that help businesses manage customer conversations, knowledge, sales and digital administration. Choose the products and capacity that suit your business and manage available services from one workspace. From customer service to sales: Aipify Works for You.",
+        "sections": [
+          {
+            "heading": "Product family at a glance",
+            "body": "Aipify includes public website assistants (Buddy Web), controlled internal workspaces (Buddy Business), Sales Partner for merchant seller networks, the free Aipify Seller program for representing Aipify products, and the Aipify APP customer workspace. Products activate according to license and entitlement — not every capability is included by default."
+          },
+          {
+            "heading": "Public assistants versus authenticated workspaces",
+            "body": "Public assistants meet visitors on your website using approved knowledge. Authenticated APP and Buddy Business surfaces serve your team with role-based access. Customer account registration is separate from applying to become an Aipify Seller."
+          },
+          {
+            "heading": "Norwegian company identity",
+            "body": "Aipify Group AS develops Aipify in Norway with a base in Bergen. The brand promise is companionship and operational support — not replacing employees or claiming to run a company alone. Aipify is not a full CRM/ERP replacement."
+          },
+          {
+            "heading": "How to choose where to start",
+            "body": "Start with Buddy Web if visitors need answers on your public site. Explore Sales Partner if you want to recruit sellers for your own products. Apply to the Aipify Seller program if you want to sell Aipify products. Use the APP after you have a customer workspace to manage services and entitlements."
+          },
+          {
+            "heading": "Limitations and honesty",
+            "body": "Availability, prices and capacity come from Product Center / Core. Direct checkout and some marketplace listings may still be gated. Unverified claims are omitted or clearly qualified on public pages."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Service company website",
+            "body": "A local service business installs Buddy Web so visitors can find opening hours, services and next steps from approved FAQ — then upgrades capacity when traffic grows."
+          },
+          {
+            "title": "Brand with ambassadors",
+            "body": "A merchant uses Sales Partner to recruit independent sellers under their own brand and commission rules, managed from the customer workspace."
+          }
+        ],
+        "readingTime": "8 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Aipify is one Norwegian business platform — not a generic chatbot product.",
+          "2": "Public assistants, internal workspaces, Sales Partner and the Aipify Seller program serve different audiences.",
+          "3": "Humans stay in control; Aipify informs, prepares and supports."
+        }
+      },
+      "buddy-web-for-websites": {
+        "title": "Buddy Web for your public website",
+        "metaDescription": "Buddy Web is a digital assistant for your public website. Start free with 150 answers and no payment card. Upgrade to Standard 2,500 or Pro 10,000 monthly answers when you need more capacity.",
+        "introduction": "Always There for Your Customers. Buddy Web is a digital assistant for your public website. It helps visitors find information, understand products and services, and navigate using approved knowledge. Start free with 150 answers and no payment card. Choose more capacity as your needs grow.",
+        "sections": [
+          {
+            "heading": "Free total versus paid monthly capacity",
+            "body": "The free plan provides 150 answers in total for evaluation — not a recurring monthly free quota. Standard provides 2,500 answers per month and Pro provides 10,000 answers per month. Exact entitlement scope (license, domain, installation) follows Core Product Center — do not assume unlimited domains without verification."
+          },
+          {
+            "heading": "Approved knowledge and answer limits",
+            "body": "Buddy Web answers from administrator-approved website sources, FAQ and documents where supported. Responses can be wrong; humans remain available. Feedback controls help improve approved content over time."
+          },
+          {
+            "heading": "Install and appearance",
+            "body": "Use the authorized Aipify embed/install method for your site. Language and appearance follow product settings. Do not assume WordPress directory or Shopify App Store listing until those marketplace approvals are verified."
+          },
+          {
+            "heading": "Upgrades, cancellation and support",
+            "body": "Upgrade when capacity needs grow. Cancellation and billing terms follow the published subscription and refund policies linked from the public site. Customer support is available through the official contact channels."
+          },
+          {
+            "heading": "Practical customer-service uses",
+            "body": "Common uses include product questions on online stores, service information for local businesses, and hospitality FAQ — without claiming booking execution unless that capability is separately verified."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Online store FAQ",
+            "body": "Visitors ask about shipping and returns; Buddy Web answers from approved FAQ and links to the relevant policy page."
+          },
+          {
+            "title": "Growing past free capacity",
+            "body": "After the free 150 answers are used, the business chooses Standard 2,500 to keep helping visitors without interruption."
+          }
+        ],
+        "readingTime": "9 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Free Buddy Web = 150 answers total, no payment card required to start.",
+          "2": "Standard 2,500 and Pro 10,000 are monthly paid capacity levels.",
+          "3": "Answers come from approved knowledge; humans stay available."
+        }
+      },
+      "buddy-business-vs-buddy-web": {
+        "title": "Buddy Business vs Buddy Web",
+        "metaDescription": "Buddy Business is a controlled workspace for employees and internal teams. Buddy Web serves public website visitors. Compare audience, access, purpose, sources and privacy.",
+        "introduction": "Your Knowledge. Your Digital Colleague. Buddy Business is a controlled workspace designed for employees and internal teams, unlike Buddy Web, which serves public website visitors. Its purpose is to make approved internal knowledge and work information easier to find and use.",
+        "sections": [
+          {
+            "heading": "Audience and access",
+            "body": "Buddy Web is public-facing on your website. Buddy Business is access-controlled for staff. Customer documents and private knowledge must not be exposed to public search or public assistants."
+          },
+          {
+            "heading": "Purpose and sources",
+            "body": "Buddy Web helps visitors with approved public information. Buddy Business helps teams find approved internal procedures, documents and work context. Administration and roles differ accordingly."
+          },
+          {
+            "heading": "Privacy boundary",
+            "body": "Public and private knowledge are separated by design. Tenant isolation and permissions govern who can see internal content. Public pages never dump private drafts or customer tenant records."
+          },
+          {
+            "heading": "Availability and pricing",
+            "body": "If detailed Buddy Business price or feature availability is not published on the official product page, that is stated plainly — contact Aipify or open the product page rather than inventing terms."
+          },
+          {
+            "heading": "When to use which",
+            "body": "Use Buddy Web for visitor questions. Use Buddy Business when employees need a governed internal knowledge colleague. Many organizations eventually use both under one Aipify workspace."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Visitor vs employee question",
+            "body": "A visitor asks public opening hours on the website (Buddy Web). An employee asks for the internal refund procedure (Buddy Business)."
+          },
+          {
+            "title": "Shared brand, different boundaries",
+            "body": "Both products are extensions of Aipify — not separate AI brands — with clear public versus internal privacy boundaries."
+          }
+        ],
+        "readingTime": "8 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Buddy Web = public visitors; Buddy Business = internal teams.",
+          "2": "Private knowledge stays out of public search and public assistants.",
+          "3": "Both are capabilities of one Aipify — not separate AI products."
+        }
+      },
+      "sales-partner-seller-network": {
+        "title": "Aipify Sales Partner — build your seller network",
+        "metaDescription": "Aipify Sales Partner helps businesses recruit and manage independent sellers around their own products and commission rules. Capacities: 10, 50, 100 or 250 sellers.",
+        "introduction": "Build Your Sales Network. Grow Your Business. Why sell alone when you can build a network of sellers and ambassadors? Aipify Sales Partner is designed for businesses that want to recruit, manage and work with independent sellers around their own products, brand and commission rules. Choose the capacity that suits your business: 10, 50, 100 or 250 sellers.",
+        "sections": [
+          {
+            "heading": "What Sales Partner is for",
+            "body": "Sales Partner is a paid merchant product. You recruit sellers for your own brand — not for selling Aipify products. Merchant-defined commission rules are distinct from Aipify’s own seller commissions."
+          },
+          {
+            "heading": "Capacity choices",
+            "body": "Published capacities are 10, 50, 100 and 250 seller seats. The 50 level is highlighted as Best Choice on the public cards. Active-seat definition follows Core entitlement."
+          },
+          {
+            "heading": "Verified capabilities",
+            "body": "Where available in product: recruitment page, branding, application and approval, seller seats, product/variant selection, commission rules, personal referral links, attribution for verified orders, seller dashboard, analytics and support. Do not claim unactivated features."
+          },
+          {
+            "heading": "Integrations status",
+            "body": "Provider readiness (for example Shopify or WooCommerce) must be stated precisely. Public app-store approval is not claimed until verified. Checkout remains gated until independently authorized as operational."
+          },
+          {
+            "heading": "Practical examples",
+            "body": "Ecommerce brands, service businesses and ambassador networks can use Sales Partner to organize independent sellers — illustrative examples are not guaranteed sales results."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Ambassador network",
+            "body": "A brand invites ambassadors through a branded recruitment page, approves applications, and tracks referral orders under merchant commission rules."
+          },
+          {
+            "title": "Capacity planning",
+            "body": "A growing merchant starts at 50 seats (Best Choice highlight) and plans upgrades only when active sellers approach capacity."
+          }
+        ],
+        "readingTime": "9 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Sales Partner is for merchants building their own seller networks.",
+          "2": "Capacities: 10, 50, 100, 250 — 50 is Best Choice on public cards.",
+          "3": "Becoming an Aipify Seller is a different, free program."
+        }
+      },
+      "become-an-aipify-seller": {
+        "title": "Become an Aipify Seller",
+        "metaDescription": "Join the free Aipify Seller program. Sell approved Aipify products, complete training, and earn one-time commission on qualifying sales. Application and approval required.",
+        "introduction": "Start Selling Aipify Products. Help businesses discover digital solutions and earn commission on qualifying sales. It is free to become an Aipify Seller – no registration fee. Application, approval and required training apply. Access to approved products and sales tools follows your eligibility.",
+        "sections": [
+          {
+            "heading": "Free to join — not employment",
+            "body": "There is no registration fee. Approval and training apply. The program is independent — not employment and not a guarantee of earnings. Becoming an Aipify Seller is not purchasing Sales Partner."
+          },
+          {
+            "heading": "Tools after eligibility",
+            "body": "Depending on rights: Seller Dashboard, product catalog with prices and sales arguments, personal sales links, social sharing, leads, customers, sales and commission status, settlement history, Sales Academy, certification, approved marketing material, and guidance. Unactivated features are not promised."
+          },
+          {
+            "heading": "Commission qualification",
+            "body": "Commission is one-time on qualifying sales under published rules: monthly after the second successful paid billing period, annual after first confirmed annual payment. Refunds and chargebacks affect eligibility and history. There is no recurring renewal commission."
+          },
+          {
+            "heading": "How to apply",
+            "body": "Use the public Aipify Seller recruitment page (/growth-partners, with /sell alias). The apply form is a single #apply anchor. Do not confuse this program with the paid Sales Partner merchant product."
+          },
+          {
+            "heading": "Next steps",
+            "body": "Submit an application, complete required training after approval, then use approved tools within your rights. Review legal and eligibility terms on the recruitment page."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Independent seller",
+            "body": "An approved seller shares a personal link for Buddy Web, helps a business choose capacity, and earns one-time commission when qualification rules are met."
+          },
+          {
+            "title": "Training first",
+            "body": "After approval, the seller completes Sales Academy modules before promoting products with approved materials."
+          }
+        ],
+        "readingTime": "8 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Aipify Seller is free to join subject to approval — no registration fee.",
+          "2": "Commission is one-time on qualifying sales; not recurring renewals.",
+          "3": "This program is distinct from purchasing Sales Partner."
+        }
+      },
+      "aipify-app-workspace": {
+        "title": "Aipify APP — your customer workspace",
+        "metaDescription": "Aipify APP brings available products and administration together: services, entitlements, knowledge, billing references and next steps in one customer workspace.",
+        "introduction": "Your Business. One Workspace. Aipify APP brings your available products and administration together. Manage your services and entitlements, find relevant knowledge, and get guidance on your next step within your workspace.",
+        "sections": [
+          {
+            "heading": "What the APP is for",
+            "body": "The APP is the authenticated customer workspace — not a public marketing page and not indexed as a substitute for product guides. Daily work may still happen inside the customer’s own systems when Aipify is installed there."
+          },
+          {
+            "heading": "Typical capabilities",
+            "body": "Depending on license: dashboard, product store / My Products, subscriptions and renewals, licenses and capacity, invoices and payment history, company profile, team and roles, Buddy Web management, Buddy Business, Sales Partner, knowledge/FAQ, domains and installations, integrations, support tickets, security, messages, notifications and statistics."
+          },
+          {
+            "heading": "Included versus purchased versus planned",
+            "body": "Not every customer receives every capability. Separate included, purchased and planned features. Checkout status must match the verified flow — do not assume payment is live if gates remain closed."
+          },
+          {
+            "heading": "Access and onboarding",
+            "body": "Registration and product selection lead into the workspace after eligibility. Use official public login/onboarding entry points — never expose private tenant data on public pages."
+          },
+          {
+            "heading": "Public guides versus private APP",
+            "body": "Public guides explain how the APP works. Authenticated /app routes remain private and are excluded from the public sitemap."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Managing Buddy Web capacity",
+            "body": "A customer opens the APP to review Buddy Web plan capacity and find the next upgrade step without leaving the workspace."
+          },
+          {
+            "title": "Team roles",
+            "body": "An owner invites teammates with appropriate roles so operations staff can manage knowledge without billing access."
+          }
+        ],
+        "readingTime": "8 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Aipify APP is the customer’s authenticated workspace.",
+          "2": "Capabilities depend on license — not every feature for every customer.",
+          "3": "Public pages explain APP; /app itself stays private and non-indexed."
+        }
+      },
+      "aipify-trust-and-security": {
+        "title": "Trust, security and governance at Aipify",
+        "metaDescription": "How Aipify approaches access, product rights, approved knowledge, isolation and human approval — without absolute security claims or invented certifications.",
+        "introduction": "Aipify is built for governed operations: clear access, product rights, approved knowledge, language support and common system functions explained in plain language. Customers own their data; Aipify provides the intelligence and coordination layer.",
+        "sections": [
+          {
+            "heading": "Access and permissions",
+            "body": "Role-based access and tenant isolation keep customer data separated. Platform operators do not browse private customer operational content as a matter of course."
+          },
+          {
+            "heading": "Approved knowledge",
+            "body": "Public assistants use approved public knowledge. Internal assistants use approved internal sources. Customer documents are not exposed to public search."
+          },
+          {
+            "heading": "Human approval",
+            "body": "Sensitive actions require human approval. Aipify prepares and recommends; people decide. Absolute security guarantees and invented compliance badges are not used."
+          },
+          {
+            "heading": "Policies and contact",
+            "body": "Current terms, privacy, DPA and support links are published on aipify.ai. Read those documents for binding legal terms — product guides summarize, they do not replace legal text."
+          },
+          {
+            "heading": "What we do not claim",
+            "body": "No fabricated certifications, no absolute breach impossibility claims, and no sensitive architecture details beyond what is appropriate for a public audience."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Public versus private knowledge",
+            "body": "A public FAQ can be used by Buddy Web; an internal HR policy stays inside Buddy Business with role checks."
+          },
+          {
+            "title": "Approval before send",
+            "body": "A drafted customer reply can require human approval before it is sent — audit trails record the decision."
+          }
+        ],
+        "readingTime": "8 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Tenant isolation and role-based access protect customer data.",
+          "2": "Public and private knowledge stay separated.",
+          "3": "Humans approve sensitive actions; no absolute security hype."
+        }
+      },
+      "aipify-common-questions": {
+        "title": "Common questions about Aipify",
+        "metaDescription": "Straight answers about Buddy Web free capacity, Sales Partner vs Aipify Seller, installation, integrations readiness, fees and data protection — with links to canonical pages.",
+        "introduction": "These answers cover the questions buyers and sellers ask most often. Each answer is direct and points to the canonical public page. No ranking promises and no invented marketplace approvals.",
+        "sections": [
+          {
+            "heading": "Free versus paid Buddy Web",
+            "body": "Free includes 150 answers total with no card required to start. Standard is 2,500 answers per month; Pro is 10,000 per month. See the Buddy Web product page for current offers from Product Center."
+          },
+          {
+            "heading": "Sales Partner versus Aipify Seller",
+            "body": "Sales Partner is a paid product for merchants who recruit sellers for their own brand. Aipify Seller is Aipify’s free recruitment program for people who sell Aipify products after approval."
+          },
+          {
+            "heading": "Installation skill and existing websites",
+            "body": "Buddy Web uses the authorized install/embed flow. You do not need to rebuild your website. Marketplace directory listings are only claimed when verified."
+          },
+          {
+            "heading": "Fees, commission and support",
+            "body": "Product prices come from Product Center. Aipify Seller commission is one-time on qualifying sales under published rules. Account support is available via official contact channels."
+          },
+          {
+            "heading": "Data protection",
+            "body": "Customers own their data. Public assistants do not expose private tenant documents. See Privacy, Terms and Security pages for details."
+          }
+        ],
+        "examples": [
+          {
+            "title": "Choosing a starting product",
+            "body": "If you need visitor help on a website, start with Buddy Web. If you need a seller network for your brand, review Sales Partner. If you want to sell Aipify, apply as an Aipify Seller."
+          },
+          {
+            "title": "Where checkout stands",
+            "body": "Public CTAs follow the current verified gate. Interest and start flows remain available when direct checkout is not yet operational."
+          }
+        ],
+        "readingTime": "7 min read",
+        "publishedDate": "2026-12-06",
+        "keyTakeaways": {
+          "1": "Free Buddy Web is 150 total answers; paid plans add monthly capacity.",
+          "2": "Sales Partner ≠ Aipify Seller program.",
+          "3": "Canonical product and policy pages are the source of truth."
+        }
       }
     },
     "businessPacks": {

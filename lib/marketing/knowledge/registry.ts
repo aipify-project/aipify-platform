@@ -152,6 +152,64 @@ export const PUBLIC_KNOWLEDGE_ARTICLE_REGISTRY: PublicKnowledgeArticleMeta[] = [
     searchIntents: ["Executive Visibility"],
     relatedBusinessPacks: ["finance", "support"],
   }),
+
+  // Global SEO & AI Discovery Master V1 — public product guides
+  article("what-is-aipify", "getting-started", {
+    searchIntents: ["Business Operating System", "Operational Intelligence"],
+    relatedArticles: [
+      "buddy-web-for-websites",
+      "buddy-business-vs-buddy-web",
+      "aipify-app-workspace",
+      "aipify-common-questions",
+    ],
+    relatedFeatures: ["Companion", "Knowledge Center", "Trust Center"],
+  }),
+  article("buddy-web-for-websites", "companion", {
+    searchIntents: ["Companion Platform", "Knowledge Management"],
+    relatedArticles: [
+      "buddy-business-vs-buddy-web",
+      "what-is-aipify",
+      "aipify-common-questions",
+      "how-aipify-install-works",
+    ],
+    relatedFeatures: ["Companion", "Install Engine", "Knowledge Center"],
+    relatedIntegrations: ["wordpress", "shopify", "woocommerce"],
+  }),
+  article("buddy-business-vs-buddy-web", "companion", {
+    searchIntents: ["Enterprise Companion", "Knowledge Management"],
+    relatedArticles: ["buddy-web-for-websites", "what-is-aipify", "aipify-app-workspace"],
+    relatedFeatures: ["Companion", "Employee Knowledge", "Trust Center"],
+  }),
+  article("sales-partner-seller-network", "growth-partners", {
+    searchIntents: ["Operational Intelligence"],
+    relatedArticles: ["become-an-aipify-seller", "what-is-aipify", "aipify-common-questions"],
+    relatedFeatures: ["Sales Partner", "Seller Dashboard"],
+  }),
+  article("become-an-aipify-seller", "growth-partners", {
+    searchIntents: ["Operational Intelligence"],
+    relatedArticles: ["sales-partner-seller-network", "what-is-aipify", "aipify-common-questions"],
+    relatedFeatures: ["Seller Dashboard", "Sales Academy"],
+  }),
+  article("aipify-app-workspace", "getting-started", {
+    searchIntents: ["Business Operating System", "Operational Visibility"],
+    relatedArticles: ["what-is-aipify", "buddy-business-vs-buddy-web", "getting-started-with-aipify"],
+    relatedFeatures: ["Command Center", "License Center", "Knowledge Center"],
+  }),
+  article("aipify-trust-and-security", "security", {
+    searchIntents: ["Governed Automation", "Human-Centered AI"],
+    relatedArticles: ["governance-and-human-approval", "what-is-aipify", "aipify-common-questions"],
+    relatedFeatures: ["Trust Center", "Approvals", "Governance"],
+  }),
+  article("aipify-common-questions", "getting-started", {
+    searchIntents: ["Business Operating System", "Companion Platform"],
+    relatedArticles: [
+      "what-is-aipify",
+      "buddy-web-for-websites",
+      "sales-partner-seller-network",
+      "become-an-aipify-seller",
+    ],
+    relatedFeatures: ["Companion", "Sales Partner", "Trust Center"],
+  }),
 ];
 
 export const PUBLIC_KNOWLEDGE_INDUSTRY_PACK_MAP: Record<PublicKnowledgeIndustryId, PublicBusinessPackSlug[]> = {
