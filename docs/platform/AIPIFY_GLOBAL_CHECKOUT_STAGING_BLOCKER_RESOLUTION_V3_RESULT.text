@@ -1,0 +1,93 @@
+AIPIFY_GLOBAL_CHECKOUT_STAGING_BLOCKER_RESOLUTION_V3 — RESULT
+Agent 1 · 2026-12-06
+Continues Staging execution · Phase A NOT repeated
+
+================================================================================
+VERDICT
+================================================================================
+Read-only preparation complete. Consolidated approval-ready YES pack sealed.
+No Production writes. No shared Preview env changes. No live Stripe prices. No charges.
+No gate activation (isolation not yet PASS).
+STAGING_FUNCTIONAL_PASS: false
+CHECKOUT_OPERATIONAL: false
+
+Full pack:
+  docs/platform/AIPIFY_GLOBAL_CHECKOUT_STAGING_BLOCKER_RESOLUTION_V3_YES_PACK.text
+
+================================================================================
+1) ENVIRONMENT ISOLATION — PREPARED (NOT APPLIED)
+================================================================================
+Finding: default aipify-platform Preview NEXT_PUBLIC_SUPABASE_URL → Production Core
+  host qbcqoixhrvhnuwphefvw.supabase.co (BLOCKER for TEST checkout)
+
+Dedicated config prepared (branch-scoped Preview ONLY):
+  Project: aipify-platform
+  Git branch: agent1/global-checkout-account-activation-master-v1-20261206
+  Core: https://auedugihkduoaikfusqe.supabase.co
+  Stripe: sk_test_/rk_test_ + TEST webhook secret
+  Webhook: https://<branch-preview-host>/api/webhooks/stripe
+  Returns: /activate · /pricing
+  Gates stay 0 until isolation verify + later gates YES
+
+unonight-staging project exists but has 0 env vars and no git connection — not usable without separate build-out.
+
+Shared Preview / other agent branch envs: NOT modified.
+
+Token: YES_STAGING_CHECKOUT_RUNTIME_ISOLATION_V3_20261206
+
+================================================================================
+2) CATALOG ACCESS — SEALED APPROVAL PACKAGE
+================================================================================
+Token: YES_STAGING_PUBLIC_CHECKOUT_CATALOG_READ_V1_20261206
+Immutable commit: f0dee8e384a2536623fe5a1b060c516f87581d1c
+
+Forward SHA256: 3d820e4fcd1320c5d0975885f7cfd24404cdb3d3ca05a26fef8d59769dcf8c1b
+  docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/f0dee8e384a2536623fe5a1b060c516f87581d1c/docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1.sql
+
+Rollback SHA256: aba7638670ad289d821a96a49be2ba329ea999cdac1ff035226f232fc6d1bc65
+  docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/f0dee8e384a2536623fe5a1b060c516f87581d1c/docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1_rollback.sql
+
+RPC exposes published commercial offers only · service_role execute · anon/auth revoked
+NOT applied (awaiting exact YES)
+
+================================================================================
+3) STRIPE TEST MATRIX — READ-ONLY RECONCILIATION
+================================================================================
+Agent Stripe TEST inventory: NOT_RUN (no sk_test_ available without pulling shared Preview secrets)
+Runner prepared: scripts/staging/stripe-test-price-inventory-readonly.mjs
+  (owner: STRIPE_SECRET_KEY=sk_test_… node … — refuses live keys)
+
+Documented existing TEST reuse:
+  price_1Uh2xcJYPkrdM68VKKc4Y2hJ / prod_ViTvt43tRKdImX → Starter month 499 NOK
+
+Ready now: 1/12 offers (SP Starter month)
+Create needed (authoritative amounts): Kompis 599/5990/1199/11990 + SP Business/Pro/Enterprise month
+Blocked (no Core annual amount): all 4 SP yearly offers — do not invent
+
+Tokens:
+  YES_STRIPE_TEST_PUBLIC_CHECKOUT_PRICE_MATRIX_V3_20261206
+  YES_STAGING_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V3_20261206
+
+================================================================================
+4) GATES + E2E — PACKAGED, NOT EXECUTED
+================================================================================
+YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_RUNTIME_V3_20261206
+YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V3_20261206
+Blocked until isolation + catalog SQL + ≥1 purchasable path verified on Staging-bound host.
+
+================================================================================
+REMAINING OWNER ACTIONS (EXACT ORDER)
+================================================================================
+1. YES_STAGING_CHECKOUT_RUNTIME_ISOLATION_V3_20261206
+2. YES_STAGING_PUBLIC_CHECKOUT_CATALOG_READ_V1_20261206
+3. Run TEST inventory with sk_test_ (script) OR supply inventory JSON
+4. YES_STRIPE_TEST_PUBLIC_CHECKOUT_PRICE_MATRIX_V3_20261206 (+ optional SP annual amount authority)
+5. YES_STAGING_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V3_20261206
+6. YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_RUNTIME_V3_20261206
+7. YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V3_20261206
+
+Production YES pack: NOT prepared until Staging functional PASS.
+
+STOP.

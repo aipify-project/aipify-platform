@@ -1,0 +1,47 @@
+{
+  "token": "YES_STAGING_CHECKOUT_RUNTIME_ISOLATION_V3_20261206",
+  "status": "PREPARED_NOT_APPLIED",
+  "isolationStrategy": "vercel_git_branch_scoped_preview_env",
+  "vercelProject": "aipify-platform",
+  "vercelTeam": "unonight-platform-s-projects",
+  "gitBranchOnly": "agent1/global-checkout-account-activation-master-v1-20261206",
+  "doNotModify": [
+    "shared Preview env without gitBranch",
+    "Production env",
+    "other agents' branch-scoped Preview envs",
+    "aipify-platform-iz5z Production"
+  ],
+  "stagingCore": {
+    "projectRef": "auedugihkduoaikfusqe",
+    "url": "https://auedugihkduoaikfusqe.supabase.co"
+  },
+  "productionCoreForbidden": {
+    "projectRef": "qbcqoixhrvhnuwphefvw",
+    "url": "https://qbcqoixhrvhnuwphefvw.supabase.co"
+  },
+  "requiredEnv": {
+    "AIPIFY_CORE_ENV": "staging",
+    "NEXT_PUBLIC_SUPABASE_URL": "https://auedugihkduoaikfusqe.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "<STAGING_ANON>",
+    "SUPABASE_SERVICE_ROLE_KEY": "<STAGING_SERVICE_ROLE>",
+    "STRIPE_SECRET_KEY": "<sk_test_or_rk_test>",
+    "STRIPE_WEBHOOK_SECRET": "<whsec_test_endpoint>",
+    "AIPIFY_APP_COMMERCE_TEST_CHECKOUT": "1",
+    "AIPIFY_PUBLIC_CHECKOUT_ENABLED": "0",
+    "NEXT_PUBLIC_APP_URL": "https://<branch-preview-host>"
+  },
+  "webhookDestination": "https://<branch-preview-host>/api/webhooks/stripe",
+  "returnUrls": {
+    "successPath": "/activate",
+    "cancelPath": "/pricing"
+  },
+  "verifyBeforeGates": [
+    "supabase host contains auedugihkduoaikfusqe",
+    "stripe key prefix sk_test_ or rk_test_",
+    "AIPIFY_PUBLIC_CHECKOUT_ENABLED remains 0 until gates YES",
+    "other branches shared Preview unchanged"
+  ],
+  "rejectedAlternatives": {
+    "unonight-staging": "exists but zero env vars and git not connected"
+  }
+}

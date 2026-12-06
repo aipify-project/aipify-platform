@@ -1,0 +1,192 @@
+# AIPIFY_GLOBAL_CHECKOUT_STAGING_BLOCKER_RESOLUTION_V3 — CONSOLIDATED YES PACK
+Date: 2026-12-06
+Status: AWAITING OWNER YES — nothing in this pack applied except prior Phase A (already PASS)
+Agent 1 · branch agent1/global-checkout-account-activation-master-v1-20261206
+Artifact tip: f0dee8e384a2536623fe5a1b060c516f87581d1c (catalog SQL + guest loader)
+Phase A: DONE — do not re-apply activation store
+
+Forbidden: Production writes · live Stripe prices · actual charges · shared/global Preview env mutation · Shopify Billing · gate open before isolation PASS
+
+================================================================================
+1) ENVIRONMENT ISOLATION (DEDICATED STAGING RUNTIME)
+================================================================================
+Exact token: YES_STAGING_CHECKOUT_RUNTIME_ISOLATION_V3_20261206
+
+Recommended shape (does NOT mutate shared Preview defaults):
+  Git-branch-scoped Preview env on project aipify-platform
+  Branch ONLY: agent1/global-checkout-account-activation-master-v1-20261206
+  (Vercel per-git-branch Config/Secret — other agents' shared Preview untouched)
+
+Alternative (heavier): new dedicated Vercel project aipify-platform-staging-checkout
+  Observed empty candidate: unonight-staging (no env, git not connected) — not ready.
+
+Required variables on that branch/project ONLY:
+  AIPIFY_CORE_ENV=staging
+  NEXT_PUBLIC_SUPABASE_URL=https://auedugihkduoaikfusqe.supabase.co
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=<Staging anon>
+  SUPABASE_SERVICE_ROLE_KEY=<Staging service_role>
+  STRIPE_SECRET_KEY=sk_test_… or rk_test_…   (TEST only)
+  STRIPE_WEBHOOK_SECRET=whsec_…              (TEST endpoint secret)
+  AIPIFY_APP_COMMERCE_TEST_CHECKOUT=1
+  AIPIFY_PUBLIC_CHECKOUT_ENABLED=0           (until gates YES after isolation verify)
+  NEXT_PUBLIC_APP_URL=https://<branch-preview-host>
+  # optional explicit aliases used by checkout return:
+  AIPIFY_PUBLIC_CHECKOUT_SUCCESS_PATH=/activate
+  AIPIFY_PUBLIC_CHECKOUT_CANCEL_PATH=/pricing
+
+Webhook destination (TEST):
+  https://<branch-preview-host>/api/webhooks/stripe
+  Events: reuse existing SaaS Stripe webhook set (checkout.session.*, invoice.*, customer.subscription.*)
+
+Return / activation URLs:
+  success: {NEXT_PUBLIC_APP_URL}/activate?purchaseRef=…&checkout=success
+  cancel:  {NEXT_PUBLIC_APP_URL}/pricing (or cancelPath)
+
+Isolation verification BEFORE gates (owner or agent after YES):
+  1. Preview deployment for THIS branch only
+  2. Runtime probe: NEXT_PUBLIC_SUPABASE_URL host contains auedugihkduoaikfusqe
+  3. Runtime probe: STRIPE_SECRET_KEY prefix sk_test_ or rk_test_
+  4. Confirm shared Preview (other branches) still points at Production Core if that was prior state
+  5. FAIL CLOSED if host is qbcqoixhrvhnuwphefvw
+
+Rollback isolation:
+  Remove branch-scoped env vars for agent1/global-checkout… only
+  Do not change Production or other branches' Preview vars
+
+================================================================================
+2) CATALOG ACCESS SQL
+================================================================================
+Exact token: YES_STAGING_PUBLIC_CHECKOUT_CATALOG_READ_V1_20261206
+
+Immutable commit: f0dee8e384a2536623fe5a1b060c516f87581d1c
+GitHub:
+  https://github.com/aipify-project/aipify-platform/blob/f0dee8e384a2536623fe5a1b060c516f87581d1c/docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/f0dee8e384a2536623fe5a1b060c516f87581d1c/docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1_rollback.sql
+
+Forward
+  Path: docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1.sql
+  SHA256: 3d820e4fcd1320c5d0975885f7cfd24404cdb3d3ca05a26fef8d59769dcf8c1b
+
+Rollback
+  Path: docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1_rollback.sql
+  SHA256: aba7638670ad289d821a96a49be2ba329ea999cdac1ff035226f232fc6d1bc65
+
+Creates: get_public_checkout_published_catalog() — service_role ONLY
+Returns: published commercial offers only (publication_status=published)
+Does NOT expose: private customers, financial ledgers, admin tables, org invent
+Apply target: auedugihkduoaikfusqe ONLY
+Verify: to_regprocedure present; has_function_privilege(anon/authenticated execute)=false; service_role execute=true
+Rollback: drop function
+
+Code consumer (already in tip): lib/global-checkout/load-public-checkout-catalog.ts
+
+================================================================================
+3) STRIPE TEST PRODUCT MATRIX + CORE BINDINGS
+================================================================================
+Exact tokens:
+  YES_STRIPE_TEST_PUBLIC_CHECKOUT_PRICE_MATRIX_V3_20261206   (create missing TEST prices in Stripe Dashboard)
+  YES_STAGING_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V3_20261206 (bind/publish Core rows on Staging)
+
+Authoritative amounts (NOT invented):
+  Kompis Web — WEBSITE_KOMPIS_PLAN_CATALOG (owner 2026-10-13):
+    standard month 599 NOK · year 5990 NOK (10× month policy)
+    pro month 1199 NOK · year 11990 NOK
+  Sales Partner monthly — sales_partner_license_levels / CSP (Staging Core):
+    starter 499 · business 1499 · professional 2499 · enterprise 4999 NOK ex VAT
+  Sales Partner yearly — NO Core/Product Center annual amount on Staging
+    → BLOCKED until owner publishes annual authority (do not invent 10×)
+
+Known existing Stripe TEST bind (reuse — do not recreate):
+  offer: sales_partner_commercial_starter_month_nok
+  product: prod_ViTvt43tRKdImX
+  price:   price_1Uh2xcJYPkrdM68VKKc4Y2hJ
+  amount:  49900 minor NOK / month
+
+Read-only inventory runner (owner provides TEST key locally):
+  STRIPE_SECRET_KEY=sk_test_… node scripts/staging/stripe-test-price-inventory-readonly.mjs
+  Agent could not inventory Stripe TEST account: no sk_test_ available without shared-Preview secret pull
+  (shared Preview secrets are [SENSITIVE] and must not be copied into this branch blindly)
+
+12-offer reconciliation (Staging Core + Product Center authority):
+
+| # | offer_id | amount | Stripe TEST | Core Staging |
+|---|----------|--------|-------------|--------------|
+| 1 | kompis_web_standard_month_nok | 599 | MISSING / create | MISSING |
+| 2 | kompis_web_standard_year_nok | 5990 | MISSING / create | MISSING |
+| 3 | kompis_web_pro_month_nok | 1199 | MISSING / create | MISSING |
+| 4 | kompis_web_pro_year_nok | 11990 | MISSING / create | MISSING |
+| 5 | sales_partner_commercial_starter_month_nok | 499 | REUSE price_1Uh2xc… | READY published |
+| 6 | sales_partner_commercial_starter_year_nok | — | BLOCKED amount authority | MISSING |
+| 7 | sales_partner_commercial_business_month_nok | 1499 | MISSING / create | draft unbound |
+| 8 | sales_partner_commercial_business_year_nok | — | BLOCKED amount authority | MISSING |
+| 9 | sales_partner_commercial_professional_month_nok | 2499 | MISSING / create | draft unbound |
+|10 | sales_partner_commercial_professional_year_nok | — | BLOCKED amount authority | MISSING |
+|11 | sales_partner_commercial_enterprise_month_nok | 4999 | MISSING / create | draft unbound |
+|12 | sales_partner_commercial_enterprise_year_nok | — | BLOCKED amount authority | MISSING |
+
+Stripe TEST creation scope (Dashboard, TEST mode only — after YES_STRIPE_TEST…):
+  Create Product(s) + recurring Price NOK for each MISSING monthly/yearly with amount above
+  Nickname/metadata offer_id = exact offer_id
+  Return price_… ids to Core bind YES
+  FORBIDDEN: livemode create · copy LIVE price_1Uh7ej… into Staging · invent amounts
+
+Core bind scope (Staging SQL/RPC after prices exist — YES_STAGING_CORE_PUBLISH…):
+  Upsert csp_product_variant_prices.provider_price_id
+  Upsert app_commerce_published_offers stripe_price_id + publication_status=published + purchasable=true
+  Only for offers with authorized amount + TEST price id
+  Side effects: catalog rows only · 0 charges · 0 customers
+
+================================================================================
+4) CHECKOUT GATES (AFTER ISOLATION + CATALOG + ≥1 PURCHASABLE OFFER)
+================================================================================
+Exact token: YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_RUNTIME_V3_20261206
+
+On isolated branch/project only:
+  AIPIFY_PUBLIC_CHECKOUT_ENABLED=1
+  AIPIFY_APP_COMMERCE_TEST_CHECKOUT=1
+Never set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED on Production for this token.
+purchaseCtaAllowed remains false until E2E PASS (Agent 3).
+
+Rollback: set AIPIFY_PUBLIC_CHECKOUT_ENABLED=0 on that branch/project only.
+
+================================================================================
+5) E2E TEST PAYMENT + ACTIVATION
+================================================================================
+Exact token: YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V3_20261206
+
+Prereqs: isolation PASS · catalog SQL applied · Starter (or more) purchasable · gates ON · TEST webhook
+Scope: Stripe TEST card only · Staging Core · no Production
+Steps:
+  1. POST /api/public-checkout/session { productFamily, planKey:starter, interval:month, idempotencyKey }
+  2. Complete hosted Checkout with TEST card
+  3. Webhook → record_public_checkout_payment_verified (idempotent)
+  4. Issue/consume activation token (single-use)
+  5. Confirm organization_id not invented without binder YES
+  6. Confirm capacity 10 sellers for Starter from package matrix
+
+Forbidden without this YES: real charges · Production E2E
+
+================================================================================
+DEPENDENCY ORDER
+================================================================================
+1. YES_STAGING_CHECKOUT_RUNTIME_ISOLATION_V3_20261206  → bind branch env → verify host=staging + sk_test_
+2. YES_STAGING_PUBLIC_CHECKOUT_CATALOG_READ_V1_20261206 → apply SQL 3d820e4f… on auedugihkduoaikfusqe
+3. Owner runs stripe-test-price-inventory-readonly.mjs with sk_test_
+4. YES_STRIPE_TEST_PUBLIC_CHECKOUT_PRICE_MATRIX_V3_20261206 → create missing TEST prices
+5. YES_STAGING_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V3_20261206 → bind/publish Staging offers
+6. YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_RUNTIME_V3_20261206 → open gates on isolated runtime only
+7. YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V3_20261206 → controlled TEST payment
+8. Separate Production sequence ONLY after Staging functional PASS
+
+Recovery:
+  Gates: set PUBLIC_CHECKOUT_ENABLED=0
+  Catalog SQL: apply rollback aba76386…
+  Offers: set purchasable=false / unpublish Staging rows (no customer delete)
+  Isolation: delete branch-scoped env vars only
+  Never auto-replay Production · never automatic rollback without owner
+
+================================================================================
+OUT OF SCOPE
+================================================================================
+Phase A re-apply · Production SQL · live Stripe · shared Preview mutation · Shopify Billing
+Duplicate customers · economic activation claims · inventing SP annual amounts
