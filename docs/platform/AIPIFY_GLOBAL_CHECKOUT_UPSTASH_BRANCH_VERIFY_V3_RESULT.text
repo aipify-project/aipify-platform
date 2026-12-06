@@ -1,0 +1,121 @@
+AIPIFY_GLOBAL_CHECKOUT — BRANCH UPSTASH VERIFY + REDEPLOY V3
+Agent 1 · 2026-12-06
+OWNER_CONFIGURATION_COMPLETE=true (branch Secrets claimed updated)
+PROJECT=aipify-platform
+BRANCH=agent1/global-checkout-account-activation-master-v1-20261206
+
+NO Production env mutation · NO shared Preview Stripe/Core mutation · NO SQL
+NO new infra/credentials · NO aipify.tech changes · NO secret values in this report
+Gates: AIPIFY_PUBLIC_CHECKOUT_ENABLED remains 0
+
+================================================================================
+VERDICT
+================================================================================
+BRANCH_UPSTASH_SECRETS_PRESENT: PARTIAL
+  UPSTASH_REDIS_REST_URL   → branch-scoped Secret · updated ~43m (owner)
+  UPSTASH_REDIS_REST_TOKEN → branch-scoped Secret · age still ~146d (NOT refreshed)
+PREVIEW_REDEPLOY: PASS (one redeploy)
+  From: dpl_9uNULKbY9TBqzJ7RKGpE4SJpSQ9G
+  To:   dpl_8YquWbDdudeDuQRvUCqjjTRQAWU1
+  URL:  https://aipify-platform-2avist8h1-unonight-platform-s-projects.vercel.app
+  Alias git-agent1-096e7e → Ready on new deployment
+RATE_LIMIT_UNAVAILABLE: STILL PRESENT (FAIL)
+  POST …/api/public-checkout/session → 503 rate_limit_unavailable (alias + new URL)
+  POST …/api/support-intake/web → 503 rate_limit_unavailable
+UPSTASH_OWNERSHIP_AIPIFY_AI_VS_TECH: NOT CRYPTOGRAPHICALLY PROVEN BY AGENT
+  Secrets not decryptable via CLI; Vercel Storage list empty (manual env, not Marketplace)
+  No aipify.tech marker observable without URL reveal
+  Owner must confirm Upstash Console org/project is aipify.ai (not aipify.tech)
+CHECKOUT_GATES: CLOSED (unchanged)
+WEBHOOK_DESTINATION_CORRECTION: STILL REQUIRED (see below)
+
+STAGING_FUNCTIONAL_PASS: false
+
+================================================================================
+1) UPSTASH CONFIG OBSERVED
+================================================================================
+Branch overrides (env ls):
+  UPSTASH_REDIS_REST_URL    Preview (agent1/global-checkout-…)  ~43m ago
+  UPSTASH_REDIS_REST_TOKEN  Preview (agent1/global-checkout-…)  ~146d ago
+
+Shared (unchanged, as owner stated):
+  UPSTASH_REDIS_REST_URL    Preview, Production  ~146d ago
+
+Env pull: both branch Upstash values [SENSITIVE] — host/protocol not classifiable locally.
+Code requires https://*.upstash.io REST pair; mismatched URL/token → pipeline fail → 503.
+
+Most probable exact cause after owner URL update + redeploy:
+  Branch TOKEN was not updated to the token for the new URL’s database
+  (URL age 43m vs TOKEN age 146d on the same branch scope).
+  Result: resolveSharedRateLimitBackend connects with invalid pair → fail closed.
+
+================================================================================
+2) REDEPLOY
+================================================================================
+Command: vercel redeploy dpl_9uNULKbY9TBqzJ7RKGpE4SJpSQ9G --non-interactive
+Result: Ready in ~6m · dpl_8YquWbDdudeDuQRvUCqjjTRQAWU1
+No Production deploy. No second redundant deploy after failure analysis.
+
+================================================================================
+3) RATE-LIMIT PROBES (POST-REDEPLOY)
+================================================================================
+Alias https://aipify-platform-git-agent1-096e7e-unonight-platform-s-projects.vercel.app
+  public-checkout/session → 503 rate_limit_unavailable
+  support-intake/web → 503 rate_limit_unavailable
+New URL https://aipify-platform-2avist8h1-…
+  public-checkout/session → 503 rate_limit_unavailable
+
+rate_limit_unavailable has NOT cleared.
+
+================================================================================
+4) OWNERSHIP CHECK (aipify.ai vs aipify.tech)
+================================================================================
+Agent cannot decrypt branch UPSTASH_REDIS_REST_URL.
+Vercel Storage/Marketplace: no linked Upstash resource listed (credentials are manual Secrets).
+Required owner confirmation (Dashboard only; do not paste URL/token to chat):
+  Upstash Console → confirm organization/project is Aipify / aipify.ai
+  Reject any aipify.tech-linked database for this branch pair
+  REST URL must be https://<id>.upstash.io (no redis://, no aipify.tech host)
+
+================================================================================
+5) MINIMUM CORRECTION (NO NEW DB / NO NEW CREDENTIAL PRODUCT)
+================================================================================
+1. Vercel → aipify-platform → Env → Preview → git branch
+   agent1/global-checkout-account-activation-master-v1-20261206
+2. Edit UPSTASH_REDIS_REST_TOKEN (branch Secret) — set the REST token that
+   belongs to the SAME database as the newly set UPSTASH_REDIS_REST_URL
+   (copy from Upstash Console → that DB → REST API). Do not create a new database.
+3. Confirm URL is https://*.upstash.io and org is aipify.ai (not aipify.tech).
+4. Reply TOKEN_BRANCH_UPDATED=true · UPSTASH_ORG=aipify.ai
+5. Agent performs ONE further Preview redeploy + re-probe
+   Expect: public-checkout no longer returns rate_limit_unavailable
+   (gate-closed / offer errors OK while PUBLIC_CHECKOUT=0)
+
+Do not change shared Preview/Production Upstash in this step (owner already left them unchanged).
+
+================================================================================
+6) EXACT WEBHOOK DESTINATION CORRECTION REQUIREMENTS
+================================================================================
+Still required (no change performed):
+
+Existing endpoint: “Aipify Staging Stripe Webhook” (Test mode) — REUSE
+Current destination host: aipify-platform-b4fr5goiu-… (old Preview · feat-co-43c45b)
+Required isolated destination (stable alias):
+  https://aipify-platform-git-agent1-096e7e-unonight-platform-s-projects.vercel.app/api/webhooks/stripe
+Append Vercel Protection Bypass query params from Deployment Protection UI
+  (AUTOMATION_BYPASS=exists — do not paste secret into chat/git)
+Preserve: signing secret · event list · endpoint id
+Forbidden: new webhook · LIVE/Production webhook edit · key rotation
+
+Owner YES token (when ready):
+  YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+
+Recommended order: fix branch Upstash TOKEN → redeploy/probe PASS → then webhook YES
+  (delivery proof can run after Upstash; checkout E2E needs rate limiter green)
+
+================================================================================
+7) GATES
+================================================================================
+AIPIFY_PUBLIC_CHECKOUT_ENABLED=0 on branch — not opened.
+
+STOP.

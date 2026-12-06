@@ -1,0 +1,82 @@
+AIPIFY DESIGN PACK — COMMERCIAL ACTIVATION RECONCILE V3
+Agent 1 · 2026-12-06
+Status classification: COMMERCIAL_ACTIVATION_PENDING (not PRODUCT_DEVELOPMENT_PENDING)
+
+OWNER CORRECTION ABSORBED:
+  Design Pack is an existing completed product awaiting commercial activation.
+  Latest price authority: 499 NOK ex VAT · one-time · per website installation.
+  No new Design Studio · no duplicate entitlement system · no duplicate Stripe products.
+
+================================================================================
+HISTORICAL DELIVERY EVIDENCE (PRESERVE)
+================================================================================
+PR #586 MERGED 2026-11-29 · merge 4e9623d16cc025f43d060c905f8ac3724ad9490e
+  Title: Design Pack protected runtime master V6
+  RESULT: docs/platform/AIPIFY_KOMPIS_DESIGN_PACK_PROTECTED_RUNTIME_MASTER_V6_RESULT.text
+  Delivered: Appearance UI + Design Studio APP LIVE · commercial CODE_READY ·
+             purchaseCtaAllowed=false · Public Chain untouched
+
+PR #736 MERGED 2026-11-30 · merge 46359957c4287f5cf6a7e38020b0ab9e1751ffd0
+  Title: Design Pack site entitlement Staging YES pack after G1
+  RESULT: docs/platform/AIPIFY_AGENT_1_COMMERCIAL_OPERATIONAL_CLOSURE_AFTER_G1_V2_RESULT.text
+  Delivered: site-writer SQL candidates + Staging YES pack PREPARED
+  Explicit: SQL APPLY NOT executed (await Staging YES)
+
+PR #824 MERGED 2026-12-05 · merge 414832e3933a9a74cdce6d2df40f7649e6c8b195
+  Title: Product Store Design Pack 499 + Integration Center V1
+  RESULT: docs/platform/AIPIFY_APP_PRODUCT_AND_INTEGRATION_COMPLETION-Agent2_RESULT.text
+  Delivered: APP Product Store Design Pack presentation · 49900 minor policy ·
+             See Design Pack CTA · checkout still rejects one_time until YES ·
+             stripeBindAllowed=false · purchaseCtaAllowed=false
+
+Contracts LIVE in code (do not rebuild):
+  lib/kompis-design-pack/* · lib/app-commerce/design-pack-addon-contract.ts
+  APP explore/store presentation · Design Studio premium unlock fail-closed
+  Agent 1/2/3 contracts for Stripe bind / checkout / email
+
+================================================================================
+CORE RECONCILE (READ-ONLY · 2026-12-06)
+================================================================================
+Staging auedugihkduoaikfusqe:
+  admin_commercial_site_entitlements           = false
+  admin_provision_design_pack_site_entitlement = false
+  admin_revoke_design_pack_site_entitlement    = false
+  list_design_pack_site_entitlements           = false
+
+Production qbcqoixhrvhnuwphefvw:
+  admin_commercial_site_entitlements           = false
+  admin_provision_design_pack_site_entitlement = false
+
+Conclusion: historical SQL candidates were NEVER applied. Re-apply of “completed”
+product UI is forbidden; applying the existing site-writer candidate remains the
+activation gap — only after exact owner YES. Do not invent a second entitlement plane.
+
+Candidate hashes (unchanged vs PR #736 / V2 YES pack):
+  Forward  de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+  Grants   86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+  Rollback 67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
+  Immutable commit for files: 1e1cddb9e41b12e63666443af1bf7632fdf81904
+
+================================================================================
+VERIFICATION ARTIFACT (REQUIRED BEFORE ANY APPLY)
+================================================================================
+File: docs/platform/AIPIFY_DESIGN_PACK_SITE_WRITER_STAGING_VERIFY_V3.text
+(see companion) — permission/isolation checklist sealed for owner confirmation.
+APPLY_STATUS: NOT_APPLIED · awaiting YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+Note: V2 YES pack verification section was minimal; V3 verify artifact extends checks.
+Owner must confirm this verification scope before mutation (no implicit extension).
+
+================================================================================
+REMAINING COMMERCIAL ACTIVATION SEQUENCE
+================================================================================
+1. Product Center publication of design_pack (Core publish_app / variants) — BLOCKED
+2. APP store presentation — CODE present (#824); Core publish still required for truth
+3. Stripe TEST product/price reconcile + bind (49900 one_time) — YES_DESIGN_PACK_STRIPE_BIND
+   Do not create duplicate if price already exists — inventory first
+4. Site-scoped entitlement writer apply Staging — YES pack above (objects absent today)
+5. Checkout activation — YES_DESIGN_PACK_CHECKOUT_LIVE (gates closed until Upstash/webhook)
+6. E2E purchase → entitledInstallIds → premium theme unlock — after 1–5
+
+Price authority (current): 499 NOK ex VAT one-time per installation (supersedes 249).
+
+STOP — no SQL apply · no Stripe create · no Design Studio rebuild this pass.

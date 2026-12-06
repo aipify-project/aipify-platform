@@ -37,6 +37,12 @@ export {
   type AppStorefrontViewModel,
 } from "./app-storefront-view-model";
 export {
+  AGENT2_PRODUCT_CARD_OWNERSHIP,
+  resolveAgent2ProductCardState,
+  type Agent2ProductCardContract,
+  type Agent2ProductCardState,
+} from "./agent2-card-states";
+export {
   applyAuthoritativeCorePricing,
   deriveCustomerPriceFromCoreVariants,
   loadAuthoritativeVariantsForProducts,
