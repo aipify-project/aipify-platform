@@ -101,6 +101,10 @@ export type PlatformKompisAssistantLabels = {
   openDeepLink: string;
   suggestedActions: string;
   openAction: string;
+  poweredByAipify: string;
+  quickActionGetStarted: string;
+  quickActionFindInfo: string;
+  quickActionContactSupport: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -242,6 +246,10 @@ export function buildPlatformKompisAssistantLabels(
     openDeepLink: t(`${p}.openDeepLink`),
     suggestedActions: t(`${p}.suggestedActions`),
     openAction: t(`${p}.openAction`),
+    poweredByAipify: t(`${p}.poweredByAipify`),
+    quickActionGetStarted: t(`${p}.quickActionGetStarted`),
+    quickActionFindInfo: t(`${p}.quickActionFindInfo`),
+    quickActionContactSupport: t(`${p}.quickActionContactSupport`),
   };
 }
 

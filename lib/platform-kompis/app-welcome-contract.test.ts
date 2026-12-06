@@ -24,7 +24,11 @@ assert.match(shell, /PlatformKompisWelcomeMascot/);
 assert.match(shell, /sendMessage\(retryText, \{ retry: true \}\)/);
 assert.match(shell, /insufficientEvidence/);
 assert.match(shell, /\/app\/support\/requests\?new=1/);
-assert.match(actions, /kompis_mascot_premium_v2\.png/);
+assert.match(
+  readFileSync(join(process.cwd(), "lib/platform-kompis/presentation.ts"), "utf8"),
+  /kompis_mascot_premium_v2\.png/,
+);
+assert.match(actions, /KOMPIS_ASSISTANT_ASSETS/);
 assert.match(appLayout, /workspace="app"/);
 assert.doesNotMatch(shell, /WebsiteKompisEmbedWidget/);
 

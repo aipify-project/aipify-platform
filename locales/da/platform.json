@@ -10119,7 +10119,11 @@
       "welcomeBodyPublic": "Jeg hjælper dig med produkter, priser og med at blive Aipify Seller.",
       "actionPublicAipifySeller": "Ansøg til Aipify Seller",
       "actionPublicStart": "Start gratis registrering",
-      "actionPublicKompisWeb": "Kompis Web produktside"
+      "actionPublicKompisWeb": "Kompis Web produktside",
+      "poweredByAipify": "Drevet af Aipify",
+      "quickActionGetStarted": "Kom i gang",
+      "quickActionFindInfo": "Find information",
+      "quickActionContactSupport": "Kontakt support"
     },
     "hub": {
       "title": "Platform {name}",

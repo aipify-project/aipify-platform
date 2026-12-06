@@ -10373,7 +10373,11 @@
       "welcomeBodyPublic": "Jeg hjelper deg med produkter, priser og å bli Aipify Seller.",
       "actionPublicAipifySeller": "Søk til Aipify Seller",
       "actionPublicStart": "Start gratis registrering",
-      "actionPublicKompisWeb": "Kompis Web produktside"
+      "actionPublicKompisWeb": "Kompis Web produktside",
+      "poweredByAipify": "Drevet av Aipify",
+      "quickActionGetStarted": "Kom i gang",
+      "quickActionFindInfo": "Finn informasjon",
+      "quickActionContactSupport": "Kontakt support"
     },
     "hub": {
       "title": "Plattform {name}",

@@ -3601,7 +3601,11 @@
       "welcomeBodyPublic": "Te ayudo con productos, precios y a convertirte en Aipify Seller.",
       "actionPublicAipifySeller": "Solicitar Aipify Seller",
       "actionPublicStart": "Empezar registro gratuito",
-      "actionPublicKompisWeb": "Página del producto Buddy Web"
+      "actionPublicKompisWeb": "Página del producto Buddy Web",
+      "poweredByAipify": "Impulsado por Aipify",
+      "quickActionGetStarted": "Empezar",
+      "quickActionFindInfo": "Buscar información",
+      "quickActionContactSupport": "Contactar soporte"
     },
     "hub": {
       "title": "Platform {name}",

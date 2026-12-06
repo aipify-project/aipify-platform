@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import { AipifyCompanionLauncherIcon } from "@/components/branding/AipifyCompanionLauncherIcon";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { AipifyOverlayClasses } from "@/lib/design/overlay-layer";
 import {
@@ -19,6 +18,13 @@ import {
   type PlatformKompisChatMessage,
   type PlatformKompisChatVideoRecommendation,
 } from "@/lib/platform-kompis/chat-session";
+import {
+  KOMPIS_ASSISTANT_ASSETS,
+  KOMPIS_FLOATING_PANEL_CLASS,
+  KOMPIS_FLOATING_PANEL_EXPANDED_CLASS,
+  KOMPIS_LAUNCHER_BUTTON_CLASS,
+  KOMPIS_LAUNCHER_RING_CLASS,
+} from "@/lib/platform-kompis/presentation";
 import {
   PlatformKompisAnswerActions,
   PlatformKompisAssistantAvatar,
@@ -169,7 +175,12 @@ export function PlatformKompisAssistantShell({
   experience = "default",
 }: PlatformKompisAssistantShellProps) {
   const premium = experience === "platform_premium";
-  const richChat = premium || workspace === "app";
+  const richChat =
+    premium ||
+    workspace === "app" ||
+    workspace === "public" ||
+    workspace === "growth_partner" ||
+    workspace === "merchant_sales_partner";
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -351,7 +362,7 @@ export function PlatformKompisAssistantShell({
   }, [input, sendMessage]);
 
   const suggestions =
-    richChat || workspace === "public"
+    richChat
       ? buildPlatformKompisSuggestedQuestions(
           pageContext,
           {
@@ -370,6 +381,9 @@ export function PlatformKompisAssistantShell({
             suggestionPublicSellerTools: labels.suggestionPublicSellerTools,
             suggestionPublicInstall: labels.suggestionPublicInstall,
             suggestionPublicContact: labels.suggestionPublicContact,
+            quickActionGetStarted: labels.quickActionGetStarted,
+            quickActionFindInfo: labels.quickActionFindInfo,
+            quickActionContactSupport: labels.quickActionContactSupport,
             suggestionAppWhatCanIDo: labels.suggestionAppWhatCanIDo,
             suggestionAppProducts: labels.suggestionAppProducts,
             suggestionAppGetStarted: labels.suggestionAppGetStarted,
@@ -445,9 +459,8 @@ export function PlatformKompisAssistantShell({
       : workspace === "public"
         ? labels.welcomeBodyPublic
         : labels.welcomeBodyPlatform;
-  const welcomeHint =
-    workspace === "app" ? labels.welcomeSuggestionsHintApp : labels.welcomeSuggestionsHint;
-  const PlusIcon = AIPIFY_ICONS["action.create"].component;
+  const ChevronIcon = AIPIFY_ICONS["action.next"].component;
+  const SendIcon = AIPIFY_ICONS["comm.send"].component;
   const resetConversation = () => {
     abortRef.current?.abort();
     setMessages([]);
@@ -468,99 +481,120 @@ export function PlatformKompisAssistantShell({
               onClick={() => setOpen(false)}
             />
             <div
-              className={`${AipifyOverlayClasses.companionPanel} ${
-                expanded ? "w-full max-w-3xl" : "w-full max-w-md"
-              }`}
+              className={
+                richChat
+                  ? expanded
+                    ? KOMPIS_FLOATING_PANEL_EXPANDED_CLASS
+                    : KOMPIS_FLOATING_PANEL_CLASS
+                  : `${AipifyOverlayClasses.companionPanel} w-full max-w-md`
+              }
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
             >
-              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
-                <div className="flex min-w-0 items-center gap-2">
-                  {richChat ? <PlatformKompisAssistantAvatar label={labels.assistantSender} /> : null}
-                  <div className="min-w-0">
-                    <h2
-                      id={titleId}
-                      className={`truncate font-semibold text-slate-900 ${
-                        richChat ? "text-[1.125rem] leading-snug" : "text-base"
-                      }`}
-                    >
+              <div className="flex shrink-0 items-center gap-3 border-b border-[#e5e1ef] px-4 py-3.5">
+                {richChat ? (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- approved Aipify wordmark */}
+                    <img
+                      src={KOMPIS_ASSISTANT_ASSETS.logoDark}
+                      alt=""
+                      width={115}
+                      height={30}
+                      className="h-7 w-auto shrink-0"
+                      aria-hidden
+                    />
+                    <div className="min-w-0 flex-1">
+                      <h2
+                        id={titleId}
+                        className="truncate text-sm font-semibold text-[#62647d]"
+                      >
+                        {labels.title}
+                      </h2>
+                      {workspace !== "public" ? (
+                        <p className="truncate text-[11px] text-[#62647d]/80">
+                          {labels.pageContext}: {pageLabel}
+                        </p>
+                      ) : null}
+                    </div>
+                  </>
+                ) : (
+                  <div className="min-w-0 flex-1">
+                    <h2 id={titleId} className="truncate text-base font-semibold text-slate-900">
                       {labels.title}
                     </h2>
-                    <p
-                      className={`truncate ${
-                        richChat ? "text-[0.8125rem] text-slate-600" : "text-xs text-slate-500"
-                      }`}
-                    >
-                      {richChat ? labels.subtitle : `${labels.pageContext}: ${pageLabel}`}
+                    <p className="truncate text-xs text-slate-500">
+                      {labels.pageContext}: {pageLabel}
                     </p>
-                    {richChat ? (
-                      <p className="truncate text-[0.8125rem] text-slate-600">
-                        {labels.pageContext}: {pageLabel}
-                      </p>
-                    ) : null}
                   </div>
-                </div>
-                <div className="flex items-center gap-1">
+                )}
+                <div className="flex shrink-0 items-center gap-0.5">
+                  {richChat ? (
+                    <button
+                      type="button"
+                      className="rounded-lg px-2.5 py-2 text-xs font-semibold text-[#7430ef] hover:bg-[#f5f0ff]"
+                      onClick={resetConversation}
+                    >
+                      {labels.startNewChat}
+                    </button>
+                  ) : null}
                   <button
                     type="button"
-                    className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+                    className="grid size-11 place-items-center rounded-[10px] text-[#62647d] hover:bg-[#f5f0ff] hover:text-[#7430ef]"
                     onClick={() => setExpanded((value) => !value)}
                     aria-label={expanded ? labels.collapse : labels.expand}
                   >
-                    {expanded ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
+                    {expanded ? <Minimize className="size-[22px]" /> : <Maximize className="size-[22px]" />}
                   </button>
                   <button
                     type="button"
-                    className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+                    className="grid size-11 place-items-center rounded-[10px] text-[#62647d] hover:bg-[#f5f0ff] hover:text-[#7430ef]"
                     onClick={() => setOpen(false)}
                     aria-label={labels.close}
                   >
-                    <XIcon className="size-4" />
+                    <XIcon className="size-[22px]" />
                   </button>
                 </div>
               </div>
 
-              {richChat ? (
-                <div className="shrink-0 border-b border-slate-200 px-4 py-2.5">
-                  <button
-                    type="button"
-                    className="inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#7C3AED] px-4 text-[0.875rem] font-medium text-white transition hover:bg-[#6D28D9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C3AED]"
-                    onClick={resetConversation}
-                  >
-                    <PlusIcon className="size-4 shrink-0" aria-hidden />
-                    {labels.startNewChat}
-                  </button>
-                </div>
-              ) : null}
-
               <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
                 {messages.length === 0 ? (
-                  <div className="space-y-3">
+                  <div className="flex min-h-full flex-col items-center justify-center space-y-3 py-2 text-center">
                     {richChat ? (
                       <>
                         <PlatformKompisWelcomeMascot alt={labels.mascotAlt} />
-                        <div className="space-y-1.5 text-center">
-                          <p className="text-[1.375rem] font-semibold leading-snug text-slate-900">
+                        <div className="space-y-2">
+                          <p className="text-[1.5rem] font-semibold leading-tight tracking-tight text-[#171927]">
                             {welcomeTitle}
                           </p>
-                          <p className="text-[0.9375rem] leading-relaxed text-slate-700">
+                          <p className="text-[0.9375rem] leading-relaxed text-[#62647d]">
                             {welcomeBody}
                           </p>
                         </div>
-                        <p className="text-[0.8125rem] text-slate-600">{welcomeHint}</p>
-                        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                          {suggestions.map((item) => (
-                            <button
-                              key={item.id}
-                              type="button"
-                              disabled={sending}
-                              className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-[0.875rem] font-medium leading-snug text-slate-800 outline-offset-2 hover:border-violet-300 hover:bg-violet-50 disabled:opacity-50"
-                              onClick={() => void sendMessage(item.prompt)}
-                            >
-                              <span className="line-clamp-3 w-full text-left">{item.prompt}</span>
-                            </button>
-                          ))}
+                        <div className="mt-1 grid w-full gap-2.5">
+                          {suggestions.map((item) => {
+                            const Icon =
+                              item.iconId && AIPIFY_ICONS[item.iconId]
+                                ? AIPIFY_ICONS[item.iconId].component
+                                : AIPIFY_ICONS["nav.help"].component;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                disabled={sending}
+                                className="flex min-h-12 w-full items-center gap-3.5 rounded-[14px] border border-[#e5e1ef] bg-white px-3.5 py-3 text-left text-[#171927] transition hover:border-[#cdbdf4] hover:bg-[#fbf9ff] disabled:opacity-50"
+                                onClick={() => void sendMessage(item.prompt)}
+                              >
+                                <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-[#7430ef]">
+                                  <Icon className="size-[18px]" aria-hidden />
+                                </span>
+                                <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">
+                                  {item.title ?? item.prompt}
+                                </span>
+                                <ChevronIcon className="size-4 shrink-0 text-[#62647d]" aria-hidden />
+                              </button>
+                            );
+                          })}
                         </div>
                       </>
                     ) : (
@@ -768,7 +802,7 @@ export function PlatformKompisAssistantShell({
               </div>
 
               <form
-                className="sticky bottom-0 shrink-0 border-t border-slate-200 bg-white p-3"
+                className="shrink-0 border-t border-[#e5e1ef] bg-white px-3.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-3"
                 onSubmit={(event) => {
                   event.preventDefault();
                   void send();
@@ -777,29 +811,58 @@ export function PlatformKompisAssistantShell({
                 <label className="sr-only" htmlFor={`${titleId}-input`}>
                   {labels.placeholder}
                 </label>
-                <div className="flex gap-2">
-                  <input
-                    id={`${titleId}-input`}
-                    value={input}
-                    onChange={(event) => setInput(event.target.value)}
-                    placeholder={labels.placeholder}
-                    className={`min-h-11 flex-1 rounded-xl border border-slate-200 px-3 ${
-                      richChat ? "text-base text-slate-900" : "text-sm"
-                    }`}
-                    disabled={sending}
-                  />
+                <div className="flex items-end gap-2.5">
+                  {richChat ? (
+                    <textarea
+                      id={`${titleId}-input`}
+                      value={input}
+                      rows={1}
+                      onChange={(event) => setInput(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" && !event.shiftKey) {
+                          event.preventDefault();
+                          void send();
+                        }
+                      }}
+                      placeholder={labels.placeholder}
+                      className="max-h-28 min-h-[46px] flex-1 resize-none rounded-3xl border border-[#dcd6e9] bg-white px-4 py-3 text-base text-[#171927] outline-offset-2 placeholder:text-[#77788f] disabled:opacity-50"
+                      disabled={sending}
+                    />
+                  ) : (
+                    <input
+                      id={`${titleId}-input`}
+                      value={input}
+                      onChange={(event) => setInput(event.target.value)}
+                      placeholder={labels.placeholder}
+                      className="min-h-11 flex-1 rounded-xl border border-slate-200 px-3 text-sm"
+                      disabled={sending}
+                    />
+                  )}
                   <button
                     type="submit"
                     disabled={sending || !input.trim()}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 font-medium text-white disabled:opacity-50 ${
-                      richChat ? "text-[0.9375rem]" : "text-sm"
-                    }`}
+                    aria-label={labels.send}
+                    className={
+                      richChat
+                        ? "grid size-[46px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#8b48fa] to-[#6928e8] text-white shadow-[0_3px_10px_rgb(104_42_220_/_15%)] disabled:opacity-50"
+                        : "inline-flex min-h-11 items-center gap-2 rounded-xl bg-violet-700 px-4 text-sm font-medium text-white disabled:opacity-50"
+                    }
                   >
-                    <MessageCircle className="size-4" />
-                    {labels.send}
+                    {richChat ? (
+                      <SendIcon className="size-5" aria-hidden />
+                    ) : (
+                      <>
+                        <MessageCircle className="size-4" />
+                        {labels.send}
+                      </>
+                    )}
                   </button>
                 </div>
-                {!richChat ? (
+                {richChat ? (
+                  <p className="mt-2 text-center text-[10px] leading-snug text-[#62647d]">
+                    {labels.poweredByAipify}
+                  </p>
+                ) : (
                   <button
                     type="button"
                     className="mt-2 text-xs font-medium text-violet-700"
@@ -807,7 +870,7 @@ export function PlatformKompisAssistantShell({
                   >
                     {labels.newConversation}
                   </button>
-                ) : null}
+                )}
               </form>
             </div>
           </>,
@@ -821,10 +884,10 @@ export function PlatformKompisAssistantShell({
       type="button"
       className={
         floatingPublicLauncher
-          ? "relative flex h-14 w-14 items-center justify-center rounded-full border border-aipify-border bg-white text-slate-800 shadow-lg transition hover:border-violet-300 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2"
+          ? KOMPIS_LAUNCHER_BUTTON_CLASS
           : compact
-            ? "inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-xl border border-[#E8E4F2] bg-white text-[#64748B] transition hover:border-[#7C3AED]/35 hover:text-[#7C3AED] sm:h-12 sm:min-w-12"
-            : "inline-flex min-h-11 items-center gap-2 rounded-xl border border-aipify-border bg-white px-3 py-2 text-sm font-medium text-slate-800 transition hover:border-violet-300 hover:bg-violet-50"
+            ? "relative inline-flex h-11 min-h-11 min-w-11 items-center justify-center rounded-full border border-[#e6ddf7] bg-white shadow-sm transition hover:shadow-md sm:h-12 sm:min-w-12"
+            : "relative inline-flex h-12 min-h-12 min-w-12 items-center justify-center rounded-full border border-[#e6ddf7] bg-white shadow-sm transition hover:shadow-md"
       }
       aria-expanded={open}
       aria-controls={titleId}
@@ -832,15 +895,21 @@ export function PlatformKompisAssistantShell({
       title={open ? labels.close : labels.open}
       onClick={() => setOpen((value) => !value)}
     >
-      <AipifyCompanionLauncherIcon
-        size={floatingPublicLauncher ? 40 : 22}
-        withRing={floatingPublicLauncher}
-        title=""
-        ariaLabel=""
+      <span
+        className={
+          floatingPublicLauncher
+            ? KOMPIS_LAUNCHER_RING_CLASS
+            : "absolute inset-0 rounded-full bg-[#F0EAFE] opacity-90"
+        }
+        aria-hidden
       />
-      {compact || floatingPublicLauncher ? null : (
-        <span>{open ? labels.close : labels.open}</span>
-      )}
+      {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot launcher */}
+      <img
+        src={KOMPIS_ASSISTANT_ASSETS.mascot}
+        alt=""
+        className={`relative z-[1] object-contain ${floatingPublicLauncher ? "size-9" : "size-7"}`}
+        aria-hidden
+      />
     </button>
   );
 

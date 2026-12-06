@@ -17,6 +17,9 @@ const labels = {
   suggestionPublicSellerTools: "seller tools?",
   suggestionPublicInstall: "install?",
   suggestionPublicContact: "contact?",
+  quickActionGetStarted: "Get started",
+  quickActionFindInfo: "Find information",
+  quickActionContactSupport: "Contact support",
   suggestionAppWhatCanIDo: "What can I do here?",
   suggestionAppProducts: "Which products can I use?",
   suggestionAppGetStarted: "How do I get started?",
@@ -42,10 +45,12 @@ const publicQs = buildPlatformKompisSuggestedQuestions(
   labels,
   "public",
 );
-assert.equal(publicQs.length, 4);
+assert.equal(publicQs.length, 3);
 assert.ok(publicQs.every((q) => !/installations|roles|drafts|customers/i.test(q.prompt)));
-assert.ok(publicQs.some((q) => q.id === "pricing"));
+assert.ok(publicQs.some((q) => q.id === "find"));
 assert.ok(publicQs.some((q) => q.id === "start"));
+assert.ok(publicQs.some((q) => q.id === "contact"));
+assert.ok(publicQs.every((q) => Boolean(q.title && q.iconId)));
 
 const spQs = buildPlatformKompisSuggestedQuestions(
   { pageId: "sales", pathname: "/sales-partner", locale: "no" } as never,
@@ -59,9 +64,10 @@ const sellerQs = buildPlatformKompisSuggestedQuestions(
   labels,
   "public",
 );
-assert.equal(sellerQs.length, 5);
+assert.equal(sellerQs.length, 3);
 assert.equal(sellerQs[0]?.id, "seller-become");
 assert.ok(sellerQs.every((q) => q.id.startsWith("seller-")));
+assert.ok(sellerQs.every((q) => Boolean(q.title && q.iconId)));
 
 const platformQs = buildPlatformKompisSuggestedQuestions(
   { pageId: "dashboard", pathname: "/platform", locale: "en" } as never,
