@@ -74,11 +74,14 @@ export async function createPublicCheckoutSession(
     };
   }
 
+  const vercelEnv = env.VERCEL_ENV ?? (env.NODE_ENV === "production" ? "production" : "unknown");
   const resolved = resolvePurchasableOffer({
     catalog: input.catalog,
     productFamily: input.request.productFamily,
     planKey: input.request.planKey,
     interval: input.request.interval,
+    // Staging/TEST may bind an authorized TEST price_ distinct from the known LIVE id.
+    enforceKnownLiveStripePriceId: vercelEnv === "production",
   });
   if (!resolved.ok) {
     return {

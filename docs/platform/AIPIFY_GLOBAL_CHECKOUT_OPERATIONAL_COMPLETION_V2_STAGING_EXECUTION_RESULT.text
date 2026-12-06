@@ -1,0 +1,156 @@
+AIPIFY_GLOBAL_CHECKOUT_OPERATIONAL_COMPLETION_V2_STAGING_EXECUTION — RESULT
+Agent 1 · 2026-12-06
+TARGET=auedugihkduoaikfusqe · Stripe TEST only · Production FORBIDDEN
+
+================================================================================
+PREFLIGHT
+================================================================================
+Immutable SQL commit (activation store): a6d9b03f3c07f05ab2a0e521f7e826124614ba1b
+FORWARD_SHA256: 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32  MATCH
+ROLLBACK_SHA256: 134ac9a460a9b8703229e0f62300085af713e52978b058b9d54288d12be757ef  MATCH
+Environment: Staging Supabase auedugihkduoaikfusqe ONLY for SQL
+No Production SQL · No live Stripe price create · No actual charges
+
+================================================================================
+A) ACTIVATION STORAGE SQL — PASS
+================================================================================
+Token: YES_STAGING_PUBLIC_CHECKOUT_ACTIVATION_STORE_V1_20261206
+Applied once via scripts/staging/public-checkout-activation-store-v1-staging-apply.mjs
+Postflight: purchases+tokens tables · 3 RPCs · RLS on · anon/auth select=false · service_role select=true
+Capture: scripts/staging/public-checkout-activation-store-v1-staging-apply-last.json
+
+RPC smoke (synthetic, NO Stripe charge):
+  record_public_checkout_payment_verified → ok, payment_received
+  same event replay → ok, replayed=true (idempotent)
+  issue_public_checkout_activation_token → ok
+  consume once → ok, activation_pending, organization_id=null (no invent)
+  consume replay → activation_token_invalid (single-use)
+  Capture: scripts/staging/public-checkout-activation-rpc-smoke-last.json
+  purchaseRef: stg_e2e_1796517523219
+
+================================================================================
+B) PURCHASABLE OFFERS — PARTIAL (verified; no price invent)
+================================================================================
+Token: YES_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V1_20261206
+Foundation on Staging: app_commerce_published_offers + get_app_commerce_published_catalog = present
+
+VERIFIED READY (Staging):
+  sales_partner_commercial_starter_month_nok
+    amount 499.00 NOK · purchasable=true · published
+    stripe_price_id=price_1Uh2xcJYPkrdM68VKKc4Y2hJ  (authorized Staging TEST bind; not LIVE)
+
+MISSING Stripe TEST price mappings / unpublished (NOT invented):
+  kompis_web_standard_month_nok
+  kompis_web_standard_year_nok
+  kompis_web_pro_month_nok
+  kompis_web_pro_year_nok
+  sales_partner_commercial_starter_year_nok
+  sales_partner_commercial_business_month_nok   (draft amount 1499, stripe_price_id=null)
+  sales_partner_commercial_business_year_nok
+  sales_partner_commercial_professional_month_nok (draft 2499, unbound)
+  sales_partner_commercial_professional_year_nok
+  sales_partner_commercial_enterprise_month_nok (draft 4999, unbound)
+  sales_partner_commercial_enterprise_year_nok
+
+Owner action for B completion: create/bind Stripe TEST prices in Stripe Dashboard,
+then publish Core rows — Aipify must not create Stripe Prices from this agent.
+
+Free 150-answer registration path unchanged (no card) — code path preserved.
+
+================================================================================
+C) STRIPE TEST CONFIG — PARTIAL / BLOCKED FOR APP RUNTIME
+================================================================================
+Token: YES_STRIPE_PUBLIC_GUEST_CHECKOUT_CONFIG_V1_20261206
+Preview env (aipify-platform) names present:
+  STRIPE_SECRET_KEY (Secret)
+  STRIPE_WEBHOOK_SECRET (Secret)
+  AIPIFY_APP_COMMERCE_TEST_CHECKOUT present on some Preview bindings
+Secret values not pullable via CLI ([SENSITIVE]) — cannot cryptographically prove sk_test_ from agent.
+Guest session factory code: requires isStripeSecretTestMode outside Production.
+
+CRITICAL ENVIRONMENT MISMATCH:
+  Default Preview NEXT_PUBLIC_SUPABASE_URL host = qbcqoixhrvhnuwphefvw.supabase.co (PRODUCTION Core)
+  Staging SQL/offers live on auedugihkduoaikfusqe
+  Opening public checkout on default Preview would hit Production Core — FORBIDDEN under this YES.
+
+Owner config required:
+  1. Preview (or dedicated Staging host) bound to Staging Supabase URL + Staging service role
+  2. Confirm STRIPE_SECRET_KEY is sk_test_/rk_test_ on that host
+  3. Webhook endpoint for that host with TEST webhook secret
+  4. Deploy guest catalog code + apply catalog-read SQL (below)
+
+================================================================================
+D) STAGING GATES — NOT OPENED
+================================================================================
+Token: YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_V1_20261206
+AIPIFY_PUBLIC_CHECKOUT_ENABLED was NOT set.
+Reason: no Staging-bound runtime host verified; Preview defaults to Production Core.
+Would violate Staging-only / no Production gate changes.
+
+When Staging host exists:
+  AIPIFY_PUBLIC_CHECKOUT_ENABLED=1
+  AIPIFY_APP_COMMERCE_TEST_CHECKOUT=1
+  Never set AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED on Production for this token.
+
+================================================================================
+E) TEST PAYMENT E2E — NOT_RUN / BLOCKED
+================================================================================
+Token: YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V1_20261206
+Blocked by:
+  1) No Staging-bound app runtime (Preview → Production Core)
+  2) Guest catalog RPC not yet authorized/applied (see F)
+  3) Missing TEST price matrix for full catalog (Starter only ready)
+No actual Stripe Checkout session completed. No charges.
+
+Activation binder (org/customer association after consume) remains separate — consume returns
+organization_id=null by design (no duplicate invent).
+
+================================================================================
+F) ADDITIONAL STAGING SQL REQUIRED (NOT APPLIED — missing exact YES)
+================================================================================
+Guest checkout cannot load catalog via authenticated get_app_commerce_published_catalog
+(auth.uid required). Prepared service_role-only RPC:
+
+  docs/platform/sql-candidates/20261206020000_public_checkout_published_catalog_read_v1.sql
+  SHA256: 3d820e4fcd1320c5d0975885f7cfd24404cdb3d3ca05a26fef8d59769dcf8c1b
+  Rollback: …_rollback.sql
+  SHA256: aba7638670ad289d821a96a49be2ba329ea999cdac1ff035226f232fc6d1bc65
+
+Exact token needed:
+  YES_STAGING_PUBLIC_CHECKOUT_CATALOG_READ_V1_20261206
+
+Code ready (not LIVE until merge + Staging host):
+  lib/global-checkout/load-public-checkout-catalog.ts
+  app/api/public-checkout/session/route.ts uses service-role public catalog
+  Staging/TEST skips LIVE price-id enforce (TEST bind ≠ LIVE id)
+
+================================================================================
+AGENT 3 / 4
+================================================================================
+Agent 3: consume canonical /api/public-checkout/session — purchaseCtaAllowed remains false
+Agent 4: Shopify dual-billing still blocked
+No public purchase buttons enabled
+
+================================================================================
+STATUS
+================================================================================
+A_SQL:                      PASS
+B_OFFERS:                   PARTIAL (Starter month TEST only)
+C_STRIPE:                   PARTIAL (secrets named; TEST mode + Staging host unproven)
+D_GATES:                    NOT_OPENED (safe stop)
+E_E2E:                      BLOCKED
+CHECKOUT_OPERATIONAL:       false
+STAGING_FUNCTIONAL_PASS:    false
+PRODUCTION_YES_PACK:        NOT_PREPARED (requires Staging functional PASS)
+
+================================================================================
+REMAINING OWNER ACTIONS (exact)
+================================================================================
+1. YES_STAGING_PUBLIC_CHECKOUT_CATALOG_READ_V1_20261206
+   Apply SHA256 3d820e4f… on auedugihkduoaikfusqe
+2. Bind Preview/Staging runtime to Staging Core (auedugihkduoaikfusqe) — not Production
+3. Confirm Stripe TEST secret on that runtime (sk_test_/rk_test_)
+4. Provide/bind missing Stripe TEST price IDs for Kompis Standard/Pro + SP capacities/intervals
+5. Re-issue D then E after 1–4: open Staging gates → controlled TEST payment E2E
+
+STOP.

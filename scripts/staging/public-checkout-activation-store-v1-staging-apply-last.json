@@ -1,0 +1,23 @@
+{
+  "token": "YES_STAGING_PUBLIC_CHECKOUT_ACTIVATION_STORE_V1_20261206",
+  "target": "auedugihkduoaikfusqe",
+  "forward": "docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1.sql",
+  "forwardSha": "0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32",
+  "rollback": "docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1_rollback.sql",
+  "rollbackSha": "134ac9a460a9b8703229e0f62300085af713e52978b058b9d54288d12be757ef",
+  "artifactCommit": "a6d9b03f3c07f05ab2a0e521f7e826124614ba1b",
+  "appliedAt": "2026-12-06T00:32:51.102Z",
+  "postflight": {
+    "purchases_ok": true,
+    "tokens_ok": true,
+    "rpc_count": 3,
+    "anon_purchases_select": false,
+    "auth_purchases_select": false,
+    "service_purchases_select": true,
+    "anon_tokens_select": false,
+    "auth_tokens_select": false,
+    "service_tokens_select": true,
+    "rls_enabled": true
+  },
+  "status": "PASS"
+}

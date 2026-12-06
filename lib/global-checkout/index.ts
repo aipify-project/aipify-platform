@@ -54,7 +54,7 @@ export {
   type ActivationDecision,
   type ActivationBuyerKind,
 } from "./account-activation";
-// activation-tokens + guest-webhook import service_role — use leaf paths from API routes.
+// activation-tokens + guest-webhook + load-public-checkout-catalog import service_role — use leaf paths from API routes.
 export { AGENT3_PUBLIC_CHECKOUT_HANDOFF } from "./agent3-handoff";
 export { AGENT4_SHOPIFY_BILLING_CHANNEL_CONTRACT } from "./agent4-shopify-channel";
 export {

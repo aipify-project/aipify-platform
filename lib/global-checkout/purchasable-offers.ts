@@ -94,6 +94,8 @@ export function resolvePurchasableOffer(input: {
   productFamily: GlobalCheckoutProductFamily;
   planKey: string;
   interval: GlobalCheckoutBillingInterval;
+  /** When false, skip LIVE price-id match (Staging/TEST may bind a different authorized price_). */
+  enforceKnownLiveStripePriceId?: boolean;
 }): PurchasableOfferResolveResult {
   const expected =
     listExpectedPurchasableOffers().find(
@@ -138,6 +140,7 @@ export function resolvePurchasableOffer(input: {
     return { ok: false, expected, reason: "stripe_price_unbound" };
   }
   if (
+    input.enforceKnownLiveStripePriceId !== false &&
     expected.knownLiveStripePriceId &&
     matched.price.stripePriceId !== expected.knownLiveStripePriceId
   ) {

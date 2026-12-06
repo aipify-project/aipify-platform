@@ -1,7 +1,5 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
-import { loadAppCommerceCatalog } from "@/lib/app-commerce/load-catalog";
-import { createClient } from "@/lib/supabase/server";
 import {
   createPublicCheckoutSession,
   enforcePublicCheckoutRateLimit,
@@ -9,6 +7,7 @@ import {
   type GlobalCheckoutProductFamily,
   type PublicCheckoutClientRequest,
 } from "@/lib/global-checkout";
+import { loadPublicCheckoutCatalog } from "@/lib/global-checkout/load-public-checkout-catalog";
 
 export const dynamic = "force-dynamic";
 
@@ -118,8 +117,8 @@ export async function POST(request: Request) {
 
     let catalog;
     try {
-      const supabase = await createClient();
-      catalog = await loadAppCommerceCatalog({ supabase, billing: null });
+      // Guest channel: service-role public catalog RPC (no APP login / no tenant invent).
+      catalog = await loadPublicCheckoutCatalog();
     } catch {
       catalog = {
         source: "empty" as const,

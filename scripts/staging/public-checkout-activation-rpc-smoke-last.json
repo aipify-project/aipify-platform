@@ -1,0 +1,53 @@
+{
+  "target": "auedugihkduoaikfusqe",
+  "purchaseRef": "stg_e2e_1796517523219",
+  "record1": {
+    "ok": true,
+    "status": "payment_received",
+    "replayed": false,
+    "purchase_id": "11610759-b0a3-4e5f-9130-b61985a914a6"
+  },
+  "record2_idempotent": {
+    "ok": true,
+    "status": "payment_received",
+    "replayed": true,
+    "purchase_id": "11610759-b0a3-4e5f-9130-b61985a914a6"
+  },
+  "issued": {
+    "ok": true,
+    "expires_at": "2026-12-06T01:38:43.765446+00:00",
+    "purchase_id": "11610759-b0a3-4e5f-9130-b61985a914a6"
+  },
+  "consume1": {
+    "ok": true,
+    "status": "activation_pending",
+    "offer_id": "sales_partner_commercial_starter_month_nok",
+    "plan_key": "starter",
+    "customer_id": null,
+    "product_key": "sales_partner_commercial",
+    "company_name": "STAGING E2E ORG",
+    "purchase_ref": "stg_e2e_1796517523219",
+    "product_family": "sales_partner_commercial",
+    "organization_id": null,
+    "billing_interval": "month",
+    "buyer_email_normalized": "staging-e2e+guest@example.com"
+  },
+  "consume2_replay": {
+    "ok": false,
+    "error": "activation_token_invalid"
+  },
+  "state": {
+    "status": "activation_pending",
+    "payment_verified": true,
+    "offer_id": "sales_partner_commercial_starter_month_nok",
+    "plan_key": "starter",
+    "billing_interval": "month",
+    "currency": "NOK",
+    "amount_major": "499",
+    "purchase_rows": 1,
+    "token_rows": 1,
+    "consumed_rows": 1
+  },
+  "note": "Synthetic Staging RPC smoke — NO Stripe charge, NO Production writes",
+  "at": "2026-12-06T00:38:44.171Z"
+}
