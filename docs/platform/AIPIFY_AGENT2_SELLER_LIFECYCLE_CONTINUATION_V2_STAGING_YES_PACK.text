@@ -1,0 +1,97 @@
+AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2 — STAGING YES PACK
+Date: 2026-12-06
+Agent: Agent 2
+THIS FILE IS NOT AUTHORIZATION until owner replies with the exact token below.
+Target: Staging Core auedugihkduoaikfusqe ONLY · production=NO
+Vercel team: unonight-platform-s-projects
+Projects for flags: aipify-platform · aipify-platform-iz5z (Preview / Staging-gated only)
+Production Core qbcqoixhrvhnuwphefvw: READ-ONLY under this pack.
+
+HISTORICAL CHECKPOINT (DO NOT REAPPLY)
+- PR #924 CODE_LIVE 4f33f5427 — applications approve/decline UI + decide API
+- Agent 4 Staging Y1–Y7 EXECUTED (V8) · Y8/Y9 EXECUTED (V9) on auedugihkduoaikfusqe
+- Tables/RPCs already present: sales_partner_recruitment_landings, seller_applications,
+  get/upsert/publish/unpublish recruitment, list/decide applications, seat capacity
+- Do NOT re-run Y1–Y9 SQL. Preserve EXECUTE evidence.
+
+GAP THIS PACK CLOSES (GENUINELY MISSING)
+1) Anon-safe published recruitment read by slug (Agent 2 owns recruitment public contract;
+   Agent 4 must consume — no competing public writer/read system)
+2) Anon-safe public application submit with honeypot + idempotency + duplicate pending guard
+3) Staging Preview flags for public apply + reactivation of merchant journey gates on the
+   current Staging Preview branch (prior V9 flags were bound to an older Preview branch)
+
+────────────────────────────────────────
+A) SQL FORWARD (apply once)
+────────────────────────────────────────
+File:
+  supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+SHA256:
+  f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+Effects:
+  create get_public_sales_partner_recruitment_landing(text) — EXECUTE to anon+authenticated
+  create submit_public_sales_partner_seller_application(...) — EXECUTE to anon+authenticated
+  published fields only; unpublished/invalid → not_found; honeypot ignored; no seat grant on apply
+
+VERIFY (read-only after apply):
+  supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+  SHA256: f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
+
+ROLLBACK (nondestructive to rows):
+  supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+  SHA256: 92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
+
+Apply order: FORWARD → VERIFY → (only if needed) ROLLBACK
+Expected readback: both functions present; anon_exec=true; invalid slug → reason invalid_slug/not_found
+
+────────────────────────────────────────
+B) STAGING PREVIEW FLAGS (no Production)
+────────────────────────────────────────
+Scope: Preview env with AIPIFY_CORE_ENV=staging AND AIPIFY_STAGING_MERCHANT_GATES=1
+Both projects. Prefer a dedicated Staging Preview branch or current merchant Staging branch.
+Do NOT set these on Production.
+
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED=true
+  RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+  SELLER_APPLICATION_WRITES_ACTIVATED=true
+  SELLER_SEAT_ACTIVATION_ACTIVATED=true
+
+Notes:
+- Compile defaults remain false; Production AIPIFY_CORE_ENV=production keeps gates off.
+- Shared marketing / email transport NOT included (Agent 3/4 separate YES).
+
+────────────────────────────────────────
+C) BOUNDED FIXTURES
+────────────────────────────────────────
+Reuse existing V9 synthetic tenants a001/b002 only if still present.
+Do not seed Production. Do not use real UnoNight applicants.
+Cleanup: exact fixture IDs from Agent 4 V9 EXECUTE RESULT only.
+
+────────────────────────────────────────
+D) OUT OF SCOPE (separate packs)
+────────────────────────────────────────
+- Production SQL / Production flags
+- Stripe / payments / payouts (Agent 1)
+- Real email send (Agent 3)
+- Shared marketing storage bucket
+- UnoNight live customer data
+
+────────────────────────────────────────
+OWNER REPLY TOKEN (copy exactly)
+────────────────────────────────────────
+YES Staging Agent2 seller lifecycle continuation V2:
+  target=auedugihkduoaikfusqe
+  allow=public_recruitment_read_apply_sql,staging_preview_flags
+  production=NO
+  forward_sha256=f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+  rollback_sha256=92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
+  verify_sha256=f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
+
+COMMIT_SHA: 6316c7ba299be9e67713634406243562853d1622
+GitHub file links (after push to branch agent/commercial-readiness-seller-lifecycle-continuation-v2-20261206):
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_YES_PACK.text
+EXECUTED=false · Do not apply without the exact token above.

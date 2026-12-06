@@ -1157,7 +1157,17 @@
       "sellerPortalBody": "Godkända säljare loggar in via den delade Aipify-arbetsytan — inte en separat portal.",
       "sellerPortalCopy": "Kopiera inloggningslänk",
       "sellerPortalOpen": "Öppna säljarinloggning",
-      "recruitmentLinkTitle": "Offentlig rekryteringssida"
+      "recruitmentLinkTitle": "Offentlig rekryteringssida",
+      "publicApplyTitle": "Ansök om att gå med i det här säljarprogrammet",
+      "publicApplyFullName": "Fullständigt namn",
+      "publicApplyEmail": "E-post",
+      "publicApplyCompany": "Företag (valfritt)",
+      "publicApplySubmit": "Skicka ansökan",
+      "publicApplySuccess": "Ansökan mottagen. Programadministratören granskar den.",
+      "publicApplyBlocked": "Offentliga ansökningar är inte öppna för det här programmet ännu.",
+      "publicApplyInvalid": "Ange ett giltigt namn och e-postadress.",
+      "publicApplyDuplicate": "En ansökan med den här e-postadressen väntar redan.",
+      "publicApplyRetry": "Något oväntat hände. Försök igen."
     },
     "overview": {
       "setupRecruitment": "Rekryteringssida",

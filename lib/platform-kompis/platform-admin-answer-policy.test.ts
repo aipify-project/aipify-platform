@@ -17,11 +17,16 @@ test("Platform Admin workspace gate — APP and partners excluded", () => {
   assert.equal(isPlatformAdminKompisWorkspace("public"), false);
 });
 
-test("Swedish team-role question resolves sv answer locale and Platform guidance", () => {
+test("Swedish team-role question detects sv; UI locale remains authoritative", () => {
   const message = "Hur hanterar jag teamroller?";
   assert.equal(detectPlatformAdminMessageLocale(message), "sv");
+  // Selected UI language is authoritative — message detection must not override it.
   assert.equal(
     resolvePlatformAdminAnswerLocale({ message, uiLocale: "no" }),
+    "no",
+  );
+  assert.equal(
+    resolvePlatformAdminAnswerLocale({ message, uiLocale: "sv" }),
     "sv",
   );
   assert.equal(detectPlatformAdminGuidanceIntent(message), "team_roles");

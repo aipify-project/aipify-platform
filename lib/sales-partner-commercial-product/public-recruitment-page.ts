@@ -49,6 +49,3 @@ export function resolvePublicRecruitmentPage(input: {
     },
   };
 }
-
-/** Fail-closed public registration until Core application writer is authorized. */
-export const PUBLIC_RECRUITMENT_APPLY_ACTIVATED = false;
