@@ -19,11 +19,11 @@ Rollback / recovery (nondestructive to unrelated data):
   docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_rollback_v1.sql
   SHA256: 67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
 
-GitHub commit SHA: (set after push of this pack)
+GitHub commit SHA: 1e1cddb9e41b12e63666443af1bf7632fdf81904
 Direct file links (after push):
-  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_rollback_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1e1cddb9e41b12e63666443af1bf7632fdf81904/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1e1cddb9e41b12e63666443af1bf7632fdf81904/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1e1cddb9e41b12e63666443af1bf7632fdf81904/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_rollback_v1.sql
 
 ================================================================================
 IMPACT
