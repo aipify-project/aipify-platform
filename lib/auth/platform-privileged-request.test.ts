@@ -115,6 +115,13 @@ test("explicit exclusions remain unprivileged", () => {
   assert.equal(classify("/api/aipify/v1/platform-snapshot").privileged, false);
 });
 
+test("platform-kompis ask/feedback are unprivileged; knowledge-video stays privileged", () => {
+  assert.equal(classify("/api/platform-kompis/ask").privileged, false);
+  assert.equal(classify("/api/platform-kompis/answer-feedback").privileged, false);
+  assert.equal(classify("/api/platform-kompis-knowledge-video/list").privileged, true);
+  assert.equal(classify("/api/platform-kompis-knowledge-video/actions").privileged, true);
+});
+
 test("customer tenant observability routes are not platform-privileged", () => {
   for (const path of CUSTOMER_TENANT_OBSERVABILITY_PATHS) {
     assert.equal(classify(path).privileged, false, path);

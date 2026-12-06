@@ -62,6 +62,13 @@ export const CONDITIONAL_PAYMENT_PROVIDERS_PATH = "/api/payment-providers";
 export const EXCLUDED_PLATFORM_GUARD_PATHS = [
   "/api/aipify/v1/platform-snapshot",
   "/api/super-portal/",
+  /**
+   * Aipify Kompis Core ask/feedback — workspace auth is enforced inside the route
+   * (public anonymous + APP/Platform/seller scopes). Must not inherit the blanket
+   * `/api/platform-*` AAL2 edge guard or public aipify.ai Kompis cannot ask.
+   * Does not match `/api/platform-kompis-knowledge-video/*` (still privileged).
+   */
+  "/api/platform-kompis",
 ] as const;
 
 /** Customer tenant observability — org-scoped RPCs, not cross-tenant Platform admin. */
