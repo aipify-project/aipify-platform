@@ -14,7 +14,18 @@ import {
 import { CANONICAL_PRODUCT_REGISTRY } from "./registry";
 
 assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.sku === "AIP-KOMPIS-WEB"));
+assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.productKey === "design_pack"));
+assert.ok(CANONICAL_PRODUCT_REGISTRY.some((p) => p.sku === "AIP-DESIGN-PACK"));
+const designPack = CANONICAL_PRODUCT_REGISTRY.find((p) => p.productKey === "design_pack");
+assert.equal(designPack?.category, "addons");
+assert.equal(designPack?.heroImagePath, "/brand/design-pack-product-visual.png");
 assert.ok(CANONICAL_PRODUCT_REGISTRY.every((p) => p.copy.en && p.copy.no));
+assert.ok(
+  designPack &&
+    (["en", "no", "sv", "da", "pl", "uk", "es"] as const).every(
+      (locale) => designPack.copy[locale]?.localeApproved === true,
+    ),
+);
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.publishApp, "core_csp_sales_products");
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.publishSale, "core_csp_sales_products");
 assert.equal(PRODUCT_CATALOG_FIELD_OWNERSHIP.percentCommission, "blocked_needs_owner_contract");
@@ -164,5 +175,36 @@ const skus = CANONICAL_PRODUCT_REGISTRY.map((p) => p.sku);
 assert.equal(new Set(skus).size, skus.length, "SKU uniqueness");
 const keys = CANONICAL_PRODUCT_REGISTRY.map((p) => p.productKey);
 assert.equal(new Set(keys).size, keys.length, "productKey uniqueness");
+
+// Core channel applied + no design_pack publish_app → must not invent APP listing.
+const coreEmptyDesign = buildUnifiedCatalog({
+  locale: "en",
+  coreChannelApplied: true,
+  coreProducts: [
+    {
+      id: "csp-web",
+      productKey: "kompis_web",
+      title: "Buddy Web",
+      currency: null,
+      fixedCommissionAmount: null,
+      published: false,
+      publishSale: false,
+      publishApp: true,
+      productType: "subscription",
+      categoryId: "kompis",
+      dependsOnProductKeys: [],
+      updatedAt: null,
+    },
+  ],
+});
+assert.ok(
+  !filterAppStoreProducts(coreEmptyDesign).some((p) => p.productKey === "design_pack"),
+  "Core channel applied without design_pack publish_app must hide Design Pack",
+);
+const dpHidden = coreEmptyDesign.find((p) => p.productKey === "design_pack");
+assert.equal(dpHidden?.app.visibleInStore, false);
+assert.equal(dpHidden?.app.source, "core");
+assert.equal(dpHidden?.purchaseReadiness, "info_only");
+assert.equal(dpHidden?.customerPrice.status, "unavailable");
 
 console.log("unified-catalog.test.ts: ok");

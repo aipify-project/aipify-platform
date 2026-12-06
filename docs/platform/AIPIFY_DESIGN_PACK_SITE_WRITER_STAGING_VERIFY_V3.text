@@ -1,0 +1,63 @@
+AIPIFY DESIGN PACK SITE WRITER — STAGING VERIFICATION ARTIFACT V3
+Agent 1 · 2026-12-06
+Token (pending): YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+TARGET=auedugihkduoaikfusqe
+Purpose: sealed post-apply verification + preflight — NOT an apply authorization.
+
+IMMUTABLE_COMMIT=1e1cddb9e41b12e63666443af1bf7632fdf81904
+FORWARD_SHA256=de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+GRANTS_SHA256=86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+ROLLBACK_SHA256=67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
+
+PREFLIGHT (read-only · executed 2026-12-06)
+  table_exists=false · provision_rpc=false · revoke_rpc=false · list_rpc=false
+  → Not a re-apply of existing objects; first apply of prepared #736 candidate if YES granted.
+  Production also absent — no Production apply in this token.
+
+================================================================================
+EXPECTED PERMISSION / ISOLATION CHECKS (post-apply · Staging only)
+================================================================================
+P1 Table public.admin_commercial_site_entitlements exists; RLS enabled;
+   revoke all from public, anon, authenticated; service_role has select/insert/update.
+P2 RPCs exist:
+   admin_provision_design_pack_site_entitlement(uuid,uuid,text,text,text,text,boolean)
+   admin_revoke_design_pack_site_entitlement(uuid,uuid,text,text,boolean)
+   list_design_pack_site_entitlements(uuid)
+P3 EXECUTE grants: authenticated + service_role on provision/revoke/list;
+   helpers _design_pack_* EXECUTE service_role only.
+P4 Anon EXECUTE on provision/revoke/list = false (forbidden).
+P5 Authenticated non-platform_admin → exception forbidden.
+P6 provision without p_confirmation=true → confirmation_required.
+P7 provision without active Kompis Web (website_kompis/kompis_web) →
+   requires_active_kompis_web.
+P8 installation_id not belonging to organization → install_not_authorized_for_organization.
+P9 Idempotent replay same idempotency_key → ok=true, idempotent=true, same entitlement_id.
+P10 Second active grant same (org, install, design_pack) → unique violation /
+    active_design_pack_already_exists_for_installation.
+P11 Org-level admin_provision_commercial_entitlement for design_pack remains
+    fail-closed (design_pack_site_scope_required) — no org-wide premium unlock.
+P12 list_design_pack_site_entitlements returns only rows for requested organization_id
+    (cross-tenant denial).
+P13 Revoke → status=revoked; premium unlock must not treat revoked install as entitled.
+P14 product_key check constraint = design_pack only (no other products on this table).
+
+FIXTURE POLICY
+  No real customer/UnoNight mutations.
+  Authorized isolated Staging fixtures require separate explicit owner scope if not
+  included in the YES token text. Without fixture YES: schema+grant+permission probes
+  only (P1–P6, P11, P14); defer P7–P13 data mutations.
+
+NON-EFFECTS (must remain true)
+  No Stripe objects · no checkout gate flip · no Public Chain edits · no Design Studio rebuild
+  No Production Core writes · no email send
+
+APPLY ORDER (only after exact owner YES naming this verify artifact)
+  1) forward SQL (SHA above)
+  2) grants SQL (SHA above)
+  3) run P1–P14 (or schema subset if fixtures unauthorized)
+  No automatic rollback/replay. Rollback candidate SHA above if owner orders recovery.
+
+OWNER CONFIRMATION REQUIRED
+  This verification artifact extends the V2 YES pack’s minimal “RPC exists” note.
+  Reply: VERIFY_SCOPE_ACCEPTED=true · YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  before any apply.

@@ -10600,6 +10600,7 @@
       "appProductsNextStep": "Otwórz Rozliczenia, aby sprawdzić umowę, lub Moduły, aby zobaczyć, co można aktywować.",
       "appProductsUnavailable": "Nie udało się ustalić licencjonowanych produktów z Core w tej sesji. Otwórz Rozliczenia, aby sprawdzić posiadane produkty, lub skontaktuj się z obsługą, jeśli dostęp wygląda nieprawidłowo.",
       "appProductsSourceLabel": "Twoja umowa i moduły",
+      "appProductsDesignPackNote": "Design Pack jest przypisany do witryny: wymaga aktywnej witryny i nadania na poziomie witryny. Samo przypisanie na poziomie organizacji nie wystarczy — otwórz Website Kompis Design Studio dla witryny, którą zarządzasz.",
       "suggestionPublicSellerBecome": "Jak zostać sprzedawcą Aipify?",
       "suggestionPublicSellerFree": "Czy zostanie sprzedawcą jest bezpłatne?",
       "suggestionPublicSellerProducts": "Jakie produkty mogę sprzedawać?",

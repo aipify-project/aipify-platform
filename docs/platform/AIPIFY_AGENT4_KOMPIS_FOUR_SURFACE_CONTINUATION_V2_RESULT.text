@@ -1,0 +1,115 @@
+# AIPIFY_AGENT4_KOMPIS_FOUR_SURFACE_CONTINUATION_V2_RESULT
+Date: 2026-12-06
+Agent: 4
+Parent: docs/platform/AIPIFY_COMMERCIAL_READINESS_MASTER_V1_AGENT4_KOMPIS_FOUR_SURFACE_OPERATIONAL_RESULT.text (#930)
+Branch: agent4/kompis-four-surface-continuation-v2-20261206
+Base: origin/main @ a8a6e4ec9 (merge #930)
+
+────────────────────────────────────────
+DELTAS ONLY (do not repeat unchanged #930 public PASS)
+────────────────────────────────────────
+1) Seller workspace guidance (code)
+   - NEW lib/platform-kompis/seller-workspace-guidance.ts
+   - Wired in lib/platform-kompis/ask.ts for growth_partner + merchant_sales_partner
+   - Own seller: sealed Agent 1 timing rules (2nd paid monthly; first confirmed annual/one-time; no renewal commission) — navigation/guidance only, no invented amounts
+   - Merchant seller: tenant-scoped only; never Aipify own program; rates from tenant Core; no exam keys
+   - Unit tests: seller-workspace-guidance.test.ts PASS
+
+2) APP entitlement — Design Pack site dependency
+   - app-entitlement-products.ts appends appProductsDesignPackNote
+   - Locales en/no/sv/da/pl/uk/es: site-scoped grant + Design Studio next step
+   - No invented Design Pack ownership; owned/available still from Core RPCs only
+
+3) Platform agreements path
+   - Unit path still PASS (functional-final-correction-v3 + platform-admin-answer-policy)
+   - Test updated: UI locale authoritative (matches product rule); message detection still returns sv
+
+4) Support handoff (code inspection — no signed-in browser)
+   - PlatformKompisAssistantShell openSupportHandoff writes sessionStorage aipifySupportAssistantContext with question + page + locale
+   - Prefill only; no auto-submit in handoff path (Agent 3 owns ticket email delivery)
+
+5) Public regression after local changes (Production LIVE pre-merge baseline)
+   - POST https://aipify.ai/api/platform-kompis/ask pricing → 200 catalog plans (checkout not live)
+   - POST seller recruitment → 200 /aipify-seller guidance
+   - POST app.aipify.ai platform workspace anonymous → 401 unauthorized
+   - No Website Kompis / Bedrift public chain files touched
+
+6) Auth / signed-in E2E
+   - No usable authorized staging/test browser sessions in Agent 4 environment
+   - AUTH_SESSION_SEARCH=none_usable
+   - Signed-in PASS not fabricated
+
+────────────────────────────────────────
+TESTS (targeted)
+────────────────────────────────────────
+npx tsx --test \
+  lib/platform-kompis/seller-workspace-guidance.test.ts \
+  lib/platform-kompis/platform-admin-answer-policy.test.ts \
+  lib/platform-kompis/public-catalog-answers.test.ts \
+  lib/platform-kompis/functional-final-correction-v3.test.ts
+→ 10/10 PASS
+
+────────────────────────────────────────
+FUNCTIONAL MATRIX (V2)
+────────────────────────────────────────
+PUBLIC anonymous catalog/seller: PASS (LIVE smoke retained)
+PLATFORM anon: PASS (401)
+PLATFORM signed-in agreements/nav: OWNER_QA_PENDING
+APP signed-in “Hvilke produkter kan jeg bruke?”: OWNER_QA_PENDING
+  (code: Core entitlement + Design Pack note ready; requires session)
+SELLER own (growth_partner): UNIT PASS · OWNER_QA_PENDING for portal ledger surfaces
+SELLER merchant: UNIT PASS · OWNER_QA_PENDING
+Feedback / new chat / locale drawer E2E: OWNER_QA_PENDING (unchanged from #930)
+Agent 5 published knowledge beyond catalog short-circuits: DEPENDENCY open
+
+────────────────────────────────────────
+AGENT 5 DEPENDENCY STATUS
+────────────────────────────────────────
+KEC / audience-scoped published FAQ beyond sealed catalog + guidance short-circuits: still Agent 5.
+Drafts must not leak; Agent 4 did not import/publish knowledge.
+Missing deeper articles: accurately reported as unknown / catalog-only until Agent 5 publishes.
+
+────────────────────────────────────────
+OWNER SIGNED-IN QA CHECKLIST (COMPACT — unchanged intent from #930)
+────────────────────────────────────────
+1. Platform AAL2 @ https://app.aipify.ai/platform
+   Ask: “Where do I open customer agreements and licenses?”
+   Expect: Sales and finance → Customer agreements; Modules → License registry
+2. APP owner @ https://app.aipify.ai/app (non-Unonight ready org)
+   Ask NO: “Hvilke produkter kan jeg bruke?”
+   Expect: owned vs available from Core + Design Pack site-scope note; no {placeholders}
+   Support handoff: editable draft, no auto-submit
+3. Seller @ https://app.aipify.ai/partners (own and/or merchant as applicable)
+   Ask commission / sales links
+   Expect: own timing rules OR merchant tenant-scope; no cross-tenant; no exam keys; no invented NOK/%
+4. Public @ https://aipify.ai — widget mount, pricing/seller chips, new chat (desktop+mobile)
+
+────────────────────────────────────────
+RELEASE / DEPLOY
+────────────────────────────────────────
+Ordinary code+i18n+RESULT. No SQL / Stripe / secrets / Production data writes.
+PR / merge / both Vercel projects (aipify-platform + aipify-platform-iz5z) recorded at merge time below.
+
+PR: (fill on open)
+HEAD: (fill on push)
+Production aliases verified after merge: (fill)
+
+────────────────────────────────────────
+FLAGS
+────────────────────────────────────────
+CODE_LIVE=pending_merge (prior public #921/#926 remain LIVE @ b4bc440464bf until this PR merges)
+FUNCTIONAL_OPERATIONAL=partial
+  — public PASS; seller/APP Design Pack/platform agreements unit+code deltas shipped
+  — authenticated browser surfaces still OWNER_E2E
+OWNER_QA=OWNER_QA_PENDING (sole authenticated blocker: no agent browser sessions)
+OVERALL_COMPLETE=false
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
+SHOPIFY_CHECKPOINT_UNTOUCHED=true
+
+────────────────────────────────────────
+PROTECTED APPROVALS
+────────────────────────────────────────
+None requested.
+
+END OF RESULT.
+STOP.

@@ -1,0 +1,208 @@
+AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 1 KICKOFF RESULT
+2026-12-06
+Authority: AIPIFY_COMMERCIAL_READINESS_MASTER_V1_AGENT1_PRODUCT_CATALOG_CHECKOUT_COMMISSION
+
+================================================================================
+ENVIRONMENT CONFIRMATION
+================================================================================
+REPO:              aipify-project/aipify-platform
+REMOTE:            https://github.com/aipify-project/aipify-platform.git
+BASE:              origin/main @ 32d3059ef23096cb979d1cb4ce8ea8ed36c84ee4
+                   (Merge PR #919 own-seller-recruitment-final-polish-v2)
+BRANCH:            agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206
+WORKTREE:          .worktrees/commercial-readiness-master-v1-agent1-20261206
+VERCEL_PROJECT:    aipify-platform
+PROJECT_ID:        prj_tPgcqwgUAAkGvBy802arVXVYf1fv
+TEAM:              unonight-platform-s-projects (orgId team_JX0k4xOSmGQlKDxDaka9U6PL)
+MISMATCH:          NONE — proceed
+
+Prior assignment worktree LEFT INTACT:
+  .worktrees/global-checkout-account-activation-v1-20261206
+  branch agent1/global-checkout-account-activation-master-v1-20261206 @ a4847fd99
+  Checkpoint: AIPIFY_GLOBAL_CHECKOUT_ACCOUNT_ACTIVATION_V3_SAFE_CHECKPOINT.text
+  Upstash:    AIPIFY_GLOBAL_CHECKOUT_UPSTASH_BRANCH_VERIFY_V3_RESULT.text
+
+================================================================================
+VERDICT (KICKOFF)
+================================================================================
+CODE_LIVE:               false (no commercial-readiness PR yet)
+FUNCTIONAL_OPERATIONAL:  false
+OWNER_QA:                not started
+OVERALL_COMPLETE:        false
+STAGING_FUNCTIONAL_PASS: false (checkout gates remain closed)
+
+Prior checkout blockers still block Scope 2 E2E. Scope 1–5 audited against
+main; no commercial mutations, no Production writes, no gate opens.
+
+================================================================================
+SCOPE 1 — PRODUCT CATALOG AUDIT (Kompis Web · Sales Partner · Design Pack)
+================================================================================
+
+A) Kompis Web (product_key=kompis_web)
+  Registry: CANONICAL_PRODUCT_REGISTRY — present · defaultAppPublished=true
+  Module: website_kompis · openHref foundation Kompis Web dashboard
+  Free allowance: 150 lifetime answers — WEBSITE_KOMPIS_PLAN_CATALOG +
+    variantsForProduct("kompis_web") planned scaffolds (150 / 2500 / 10000)
+  Paid planned display: Standard 599 / 5990 · Pro 1199 / 11990 NOK
+    status planned_not_stripe_live · checkoutEnabled=false in plan catalog
+  Authoritative pricing RPC: get_csp_product_variants_bundle
+  Staging prior evidence: NO kompis_web / website_kompis CSP variants published
+  Public free flow path: /start?product=kompis_web&plan=free (preserve)
+  APP store: Core channel csp_list_app_store_products must publish_app —
+    registry alone must not invent APP listing when Core returns publish_app=false
+  STATUS: CODE present · Core publish/Stripe LIVE incomplete · honest unavailable OK
+
+B) Sales Partner (product_key=sales_partner_commercial)
+  Registry: present · defaultAppPublished=true · defaultSaleEligible=false
+  Module: sales_partner_commercial · /app/store/sales-partner
+  Entitlement: activate_sales_partner_commercial_license_from_payment
+  LIVE/TEST binding known: sales_partner_commercial_starter_month_nok
+    price_1Uh2xc… / prod_ViTvt… / 499 NOK month (reuse — do not recreate)
+  Staging: Starter published+purchasable; Business/Pro/Enterprise unbound;
+    yearly authority missing (must not invent annual)
+  STATUS: Starter CODE+partial Staging · full matrix incomplete
+
+C) Design Pack (product_key=design_pack) — NOT a standalone unrestricted offer
+  NOT in CANONICAL_PRODUCT_REGISTRY (gap vs “APP must show all three”)
+  Contract: lib/kompis-design-pack/product.ts + agent1-contract.ts
+           + lib/app-commerce/design-pack-addon-contract.ts
+  Dependency (actual):
+    dependsOnProductKeys: kompis_web / website_kompis
+    requiresActiveKompisWeb=true
+    siteScope=per_site_license (installation_id) — org-wide key alone NEVER unlocks
+    premium themes unlock only via entitledInstallIds[] containing selected install
+  Owner price policy: 49900 minor NOK ex VAT one_time APPROVED
+    (YES_DESIGN_PACK_OWNER_PRICE · YES_DESIGN_PACK_SITE_SCOPE)
+    priceHardcoded=false · must not render 499/249 in customer UI from constants
+  purchaseCtaAllowed=false until YES_DESIGN_PACK_CHECKOUT_LIVE
+  stripeBindAllowed=false until YES_DESIGN_PACK_STRIPE_BIND
+  Visual asset exists: public/brand/design-pack-product-visual.png
+  i18n present across 7 locales (customerCatalog / portalStructure / platform)
+  STATUS: CODE_READY contracts · catalog registry gap · Stripe/Core publish BLOCKED
+
+Product Center / APP presentation rule (Agent 1):
+  Publishable presentation must use Core CSP + variants — never invent prices.
+  Coordinate UI chrome with Agent 2; Agent 1 owns economic/entitlement contracts.
+
+================================================================================
+SCOPE 2 — CHECKOUT RESUME (from Upstash RESULT + checkpoint)
+================================================================================
+Carry-forward (STRICT ORDER — gates stay CLOSED):
+
+1. Branch Upstash TOKEN mismatch (URL refreshed ~43m; TOKEN age ~146d)
+   → rate_limit_unavailable STILL 503 after one Preview redeploy dpl_8YquWbD…
+   → Owner: TOKEN_BRANCH_UPDATED=true · UPSTASH_ORG=aipify.ai
+   → Then ONE Preview redeploy + re-probe on
+     agent1/global-checkout-account-activation-master-v1-20261206
+     (or successor Preview once commercial branch inherits Upstash)
+
+2. Webhook destination correction (reuse existing TEST endpoint)
+   Current: aipify-platform-b4fr5goiu… (old Preview)
+   Required: https://aipify-platform-git-agent1-096e7e-unonight-platform-s-projects.vercel.app/api/webhooks/stripe
+            + Automation Bypass query (AUTOMATION_BYPASS=exists — never paste secret)
+   YES: YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+   Preserve signing secret · event list · endpoint id
+   Forbidden: new webhook · LIVE edit · key rotation
+
+3. Stripe TEST inventory / missing price binds for unbound offers
+4. Design Pack Stripe one-time bind (YES_DESIGN_PACK_STRIPE_BIND) after site writer
+5. Only then: AIPIFY_PUBLIC_CHECKOUT_ENABLED=1 on Staging branch runtime
+6. E2E: checkout · cancel · recovery · account association · invoice · entitlement ·
+   duplicate webhook · refund — per available offer only
+
+Checkout paths operational today:
+  Production public checkout: NOT claimed operational (gates/rate-limit history)
+  Staging public-checkout/session: BLOCKED by rate_limit_unavailable
+  Free Kompis Web registration path: separate — must remain unaffected
+  SP Starter Stripe TEST binding probe: previously PASS when Preview inherited rk_test
+  Activation store Phase A synthetic RPC smoke: prior evidence only (not Stripe E2E)
+
+================================================================================
+SCOPE 3 — ECONOMIC / COMMISSION CONTRACTS
+================================================================================
+Aipify seller (own program) — code contract present:
+  lib/product-catalog/commission-rules.ts · qualifyFixedCommission
+  month → pending on first confirmed payment; accrue after second paid period
+  year → accrue on first confirmed annual payment
+  one_time → accrue on first confirmed payment
+  renewal → no_commission
+  refund/chargeback/cancel → reclassify keep history
+  Percent: qualifyPercentCommission blocked (percent_core_blocked) until Core YES
+
+Merchant Sales Partner:
+  Existing merchant ledger contracts + variant commission Core helpers
+  Percent settlement not activatable from UI
+  Isolation: Aipify program ≠ tenant merchant program (program/org scoped)
+  STATUS: CODE contracts exist · Staging attributed E2E NOT_RUN this kickoff
+
+================================================================================
+SCOPE 4 — MERCHANT PRODUCT → SELLER VIEW → LEDGER
+================================================================================
+Contracts: partner-storefront-view-model · partner-variant-commission-read ·
+  sales-partner-commercial-product merchant writers
+Agent 2 consumes; Agent 1 owns Core entitlement/commission truth
+Settlement projections only — no real bank payouts in tests
+STATUS: NOT_RUN end-to-end this kickoff
+
+================================================================================
+SCOPE 5 — EVENT CONTRACTS (Agent 3 / Agent 4)
+================================================================================
+product-communication agnostic-template-model includes:
+  sale_confirmed · commission_earned · commission_corrected · commission_paid
+  product_activated · plan_upgraded/downgraded · access_suspended/reactivated
+No second email writer (Agent 3 owns send)
+Agent 4 knowledge: consume contracts — no invented prices
+STATUS: event keys present · transportAllowed=false on many contractual rows
+
+================================================================================
+ACCEPTANCE MATRIX (kickoff)
+================================================================================
+A1 catalog→APP→checkout→payment→entitlement→owned
+  Kompis Web paid: BLOCKED (Core variants + Stripe + gates)
+  Kompis Web free: PRESERVE (not re-verified this kickoff)
+  Sales Partner Starter: PARTIAL (Staging published; E2E blocked Upstash/webhook)
+  Sales Partner other tiers: BLOCKED (unbound / no annual invent)
+  Design Pack: BLOCKED (registry gap + Stripe bind YES + per-site writer)
+A2 free flow unaffected: NOT_RUN (preserve mandate)
+A3 tenant product→seller→ledger: NOT_RUN
+A4 Aipify own program second-month/annual: CODE present · E2E NOT_RUN
+A5 merchant fixed/percent + refund/replay: CODE/partial · E2E NOT_RUN
+A6 cross-tenant/program isolation: CODE contracts · E2E NOT_RUN
+A7 Core readback + 7 locales: i18n present for Design Pack/SP/Web · Core readback NOT_RUN
+A8 UnoNight pilot economic test plan: NOT prepared (await Staging functional)
+
+================================================================================
+PROTECTED APPROVALS REQUIRED (exact)
+================================================================================
+1. TOKEN_BRANCH_UPDATED=true · UPSTASH_ORG=aipify.ai
+   (match branch UPSTASH_REDIS_REST_TOKEN to new URL DB — aipify.ai org)
+2. YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+3. YES_DESIGN_PACK_STRIPE_BIND (+ later YES_DESIGN_PACK_CHECKOUT_LIVE)
+4. YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1 (site entitlement)
+5. Separate Staging gate open + E2E YES (existing V3 tokens) after 1–2 PASS
+6. Production YES packs only after STAGING_FUNCTIONAL_PASS=true
+
+No commercial price invention. No Production Core. No aipify.tech. No secret expose.
+
+================================================================================
+SAFE CODE DELTA (this kickoff — no Stripe / no SQL / no gates)
+================================================================================
+Added design_pack to CANONICAL_PRODUCT_REGISTRY (7 locales + approved hero visual).
+  category=addons · purchaseReadiness=info_only · customerPrice.status=unavailable
+  No hardcoded 499/249 in UI surfaces from this change.
+Unit evidence:
+  unified-catalog.test.ts: ok
+  design-pack-v6.test.ts: ok (freeze_drift_documented=3)
+  buildUnifiedCatalog en → design_pack in filterAppStoreProducts when Core channel
+  not applied (registry_fallback); price unavailable; readiness info_only
+
+================================================================================
+NEXT SAFE WORK
+================================================================================
+1. Agent 2 UI sync for Design Pack card states (owned/available/unavailable)
+2. YES_DESIGN_PACK_STRIPE_BIND pack (one_time 49900) — no invent; no create yet
+3. Resume Scope 2 probes only after TOKEN_BRANCH_UPDATED=true · UPSTASH_ORG=aipify.ai
+4. Webhook destination YES after Upstash PASS
+5. Merchant ledger / own-seller commission E2E on Staging after checkout green
+
+STOP at approval boundary for Upstash TOKEN + webhook + Design Pack Stripe.

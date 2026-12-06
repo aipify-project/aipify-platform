@@ -166,6 +166,61 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     },
   },
   {
+    productKey: "design_pack",
+    sku: "AIP-DESIGN-PACK",
+    category: "addons",
+    /**
+     * Registry fallback listing only when Core APP channel is unavailable.
+     * Purchase stays closed until Agent 1 Stripe bind + checkout YES;
+     * Core publish_app / site-scoped entitlement remain authoritative.
+     */
+    defaultAppPublished: true,
+    defaultSaleEligible: true,
+    moduleKey: "kompis_design_studio",
+    openHref: "/app/website-kompis/design-studio",
+    logoSrc: "/website-kompis/design-v1/brand/aipify-mark.svg",
+    heroImagePath: "/brand/design-pack-product-visual.png",
+    accent: "violet",
+    letter: "D",
+    copy: {
+      en: copy(
+        "Aipify Design Pack",
+        "Premium themes for Buddy Web — per website",
+        "Unlock premium visitor themes for an active Buddy Web website after confirmed payment. Standard themes stay free. This add-on requires Buddy Web and is licensed per website."
+      ),
+      no: copy(
+        "Aipify Design Pack",
+        "Premiumtemaer for Kompis Web — per nettsted",
+        "Lås opp premium besøkstemaer for et aktivt Kompis Web-nettsted etter bekreftet betaling. Standardtemaer forblir gratis. Dette tillegget krever Kompis Web og lisensieres per nettsted."
+      ),
+      sv: copy(
+        "Aipify Design Pack",
+        "Premiumteman för Kompis Web — per webbplats",
+        "Lås upp premiumteman för besökare på en aktiv Kompis Web-webbplats efter bekräftad betalning. Standardteman förblir gratis. Tillägget kräver Kompis Web och licensieras per webbplats."
+      ),
+      da: copy(
+        "Aipify Design Pack",
+        "Premiumtemaer til Kompis Web — pr. website",
+        "Lås premium besøgstemaer op for et aktivt Kompis Web-website efter bekræftet betaling. Standardtemaer forbliver gratis. Tilføjelsen kræver Kompis Web og licenseres pr. website."
+      ),
+      pl: copy(
+        "Aipify Design Pack",
+        "Motywy premium Buddy Web — per witryna",
+        "Odblokuj motywy premium dla odwiedzających na aktywnej witrynie Buddy Web po potwierdzonej płatności. Motywy standardowe pozostają darmowe. Dodatek wymaga Buddy Web i jest licencjonowany per witryna."
+      ),
+      uk: copy(
+        "Aipify Design Pack",
+        "Преміум-теми Buddy Web — на сайт",
+        "Розблокуйте преміум-теми для відвідувачів активного сайту Buddy Web після підтвердженої оплати. Стандартні теми залишаються безкоштовними. Додаток потребує Buddy Web і ліцензується на сайт."
+      ),
+      es: copy(
+        "Aipify Design Pack",
+        "Temas premium de Buddy Web — por sitio",
+        "Desbloquea temas premium para visitantes en un sitio Buddy Web activo tras el pago confirmado. Los temas estándar siguen siendo gratis. Este complemento requiere Buddy Web y se licencia por sitio."
+      ),
+    },
+  },
+  {
     productKey: "aipify_voice",
     sku: "AIP-VOICE",
     category: "voice",

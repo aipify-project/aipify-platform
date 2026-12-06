@@ -147,6 +147,8 @@ export async function buildAppEntitlementProductsAnswer(input: {
     }
 
     lines.push("");
+    lines.push(t("platform.platformKompis.assistant.appProductsDesignPackNote"));
+    lines.push("");
     lines.push(t("platform.platformKompis.assistant.appProductsNextStep"));
 
     if (!billing.has_customer && !modules.has_customer && owned.length === 0 && available.length === 0) {

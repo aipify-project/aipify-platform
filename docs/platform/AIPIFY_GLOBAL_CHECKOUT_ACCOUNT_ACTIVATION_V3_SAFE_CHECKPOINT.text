@@ -1,0 +1,58 @@
+AIPIFY_GLOBAL_CHECKOUT_ACCOUNT_ACTIVATION — SAFE CHECKPOINT (Agent 1)
+2026-12-06
+Purpose: Close prior assignment before AIPIFY_COMMERCIAL_READINESS_MASTER_V1
+         without destroying worktrees, secrets, or remote state.
+
+================================================================================
+CHECKPOINT STATUS
+================================================================================
+PRIOR_ASSIGNMENT: Global Checkout + Account Activation Master / Staging V3
+BRANCH: agent1/global-checkout-account-activation-master-v1-20261206
+WORKTREE: .worktrees/global-checkout-account-activation-v1-20261206
+HEAD_COMMIT: a4847fd99057508946840a74a90308bf48984a3b
+STAGING_FUNCTIONAL_PASS: false
+CHECKOUT_GATES: CLOSED (AIPIFY_PUBLIC_CHECKOUT_ENABLED=0)
+PRODUCTION_CORE_WRITES: NONE
+PRODUCTION_ENV_MUTATION: NONE
+SHARED_PREVIEW_MUTATION: NONE (Stripe/Core untouched; Upstash shared left unchanged)
+
+This worktree is LEFT INTACT. Uncommitted RESULT docs and staging evidence
+JSON remain local for continuity. No reset/clean of other agents' worktrees.
+
+================================================================================
+WHAT IS COMPLETE
+================================================================================
+1. Staging Core isolation on branch Preview → auedugihkduoaikfusqe (PASS)
+2. Catalog-read SQL applied on Staging ONLY (PASS · SHA 3d820e4f…)
+3. Stripe TEST Sandbox reuse assessment + original account reconcile (docs)
+4. Runtime Stripe TEST binding probe for SP Starter (PASS once Preview inherited)
+5. Staging access: Deployment Protection kept ON; Automation Bypass exists
+6. Webhook destination correction requirements documented (not applied)
+7. One Preview redeploy after owner branch Upstash URL update
+   → dpl_8YquWbDdudeDuQRvUCqjjTRQAWU1 / alias git-agent1-096e7e Ready
+
+================================================================================
+OPEN BLOCKERS (CARRY INTO COMMERCIAL READINESS SCOPE 2)
+================================================================================
+1. Branch UPSTASH_REDIS_REST_TOKEN age ~146d vs URL ~43m → mismatched pair
+   → rate_limit_unavailable STILL 503 after redeploy
+   → Owner: TOKEN_BRANCH_UPDATED=true · UPSTASH_ORG=aipify.ai
+2. Webhook “Aipify Staging Stripe Webhook” still points at old b4fr5goiu host
+   → Requires YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+   → Target alias: …git-agent1-096e7e…/api/webhooks/stripe + Bypass query
+3. Full offer matrix incomplete on Staging (Kompis Web rows missing;
+   SP Business/Pro/Enterprise unbound; yearly authority missing)
+4. Gates remain closed until Upstash + webhook + inventory prerequisites PASS
+
+Authoritative Upstash RESULT:
+  docs/platform/AIPIFY_GLOBAL_CHECKOUT_UPSTASH_BRANCH_VERIFY_V3_RESULT.text
+
+================================================================================
+HANDOFF TO COMMERCIAL READINESS MASTER V1
+================================================================================
+New assignment starts from origin/main in a SEPARATE isolated worktree.
+Checkout Scope 2 resumes from this checkpoint + Upstash RESULT — do not
+re-invent Stripe TEST account, webhook endpoint, or Upstash databases.
+Gates stay closed until prerequisites pass.
+
+STOP (prior assignment checkpointed).

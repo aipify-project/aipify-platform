@@ -191,6 +191,8 @@ function purchaseReadiness(
   if (entitlement?.active) return "active_open";
   // Checkout is fail-closed in Production for these products today.
   if (productKey === "aipify_voice") return "info_only";
+  // Design Pack: never imply buy until Stripe bind + checkout YES (Agent 1).
+  if (productKey === "design_pack") return "info_only";
   return "contact";
 }
 
