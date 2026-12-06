@@ -1,0 +1,36 @@
+AIPIFY_AGENT3_PUBLIC_PAGE_POLISH_AND_CTA_CONSOLIDATED_V1 — RESULT (Agent 3)
+
+Date: 2026-12-06
+Branch: agent/public-page-polish-shared-cta-v1-20261206
+Commit: 4a78b8a93
+Merge: 93cc33c4384ff5f5f70cfe5ec1ad0497062dcb45
+PR: https://github.com/aipify-project/aipify-platform/pull/922 (MERGED)
+Supersedes: #920
+
+STATUS
+- CODE_LIVE: YES
+- BOTH_ALIASES: YES (aipify-platform + aipify-platform-iz5z SUCCESS)
+- LIVE_DPL: dpl_31J3NBRdaQZskvYZ98xopSkVB86T
+- SQL / secrets / payment / Kompis Core chain: untouched
+- OWNER_VISUAL_QA: PENDING (agent HTTP markers only; no interactive browser QA)
+- OVERALL_COMPLETE: YES for code delivery; visual owner QA still open
+
+AUTHORITATIVE SELLER APPLY
+- Free Aipify Seller Program: /growth-partners#apply (alias /sell)
+- Certified Sales Partner B2B track: /certified-sales-partner (kept separate; cross-link to free Seller Program)
+
+SHARED BOTTOM CTA PAGES
+- / (home)
+- /sales-partner
+- /certified-sales-partner
+- /contact/support
+- Not double-mounted: /growth-partners (own final CTA), legal pages (typography + footer only)
+
+LIVE MARKERS (2026-12-06)
+- Home: kompis-web-sales-final · plan-price-free · continueHint · Become an Aipify Seller card
+- /sales-partner: shared final · sp-trust-points · sp-integration-logo-well · Recruit sellers / All packages include…
+- /certified-sales-partner: Apply to Certified · Looking for the free · growth-partners#apply · shared final
+- /privacy: kompis-web-sales-legal-heading · kompis-web-sales-legal-body
+- HTTP 200: / /sales-partner /growth-partners /certified-sales-partner /privacy /terms /cookies /dpa /subscription-refund /contact/support
+
+END
