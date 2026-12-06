@@ -23,6 +23,11 @@ export function looksLikeRpcIdentifier(value: string): boolean {
   return false;
 }
 
+/** Unreplaced i18n/template tokens must never reach customers as “facts”. */
+export function containsUnresolvedTemplatePlaceholders(text: string): boolean {
+  return /\{[a-zA-Z][a-zA-Z0-9_]*\}/.test(text);
+}
+
 export function sanitizeKompisAnswerText(text: string): string {
   if (!text) return text;
   let out = text

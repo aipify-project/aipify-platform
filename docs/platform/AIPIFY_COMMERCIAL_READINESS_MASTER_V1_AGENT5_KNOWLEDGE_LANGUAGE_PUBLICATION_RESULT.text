@@ -1,0 +1,142 @@
+AIPIFY_COMMERCIAL_READINESS_MASTER_V1 — AGENT 5 RESULT
+Knowledge Center, Global Language & Published Knowledge Operational Closure
+Date: 2026-12-06
+Agent: 5
+Branch: agent/commercial-readiness-knowledge-language-v1
+Base main at start: 32d3059ef
+
+STATUS FLAGS
+IMPORT_RECONCILED=true
+IMPORT_CONTRACT_OPERATIONAL=true (code+unit; no reimport of owner Academy files)
+ARTICLE_EXPORT_OPERATIONAL=true (code+unit; authenticated LIVE export OWNER_QA)
+FAQ_EXPORT_OPERATIONAL=true (code+unit; authenticated LIVE export OWNER_QA)
+BULK_ACTIONS_OPERATIONAL=partial (selection/preview/UI present; publish/unpublish/archive/delete remain fail-closed)
+PUBLIC_RETRIEVAL_VERIFIED=false (0 published rows in Production Core — cannot verify published retrieval)
+KNOWLEDGE_RETRIEVAL_OPERATIONAL=partial (draft exclusion + audience contracts remain; no published corpus)
+ALL_SEVEN_LOCALES=true (en/no/sv/da/pl/uk/es keys added for export + bulk)
+COMMERCIAL_KNOWLEDGE_COVERAGE=true (matrix below; gaps listed; no invented commercial facts)
+ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
+CODE_LIVE=pending_merge
+OWNER_QA=required
+OVERALL_COMPLETE=false
+
+========================================================================
+E-CRITERIA
+========================================================================
+E1 Academy reconcile ........ PASS (read-only Production qbcqoix)
+E2 Real CSV export .......... PASS code/unit; OWNER_QA for signed-in download
+E3 Import contract .......... PASS (wrong-type reject + mid-batch stop)
+E4 Bulk controls ............ PARTIAL (UI+gate; no owner writes executed)
+E5 Retrieval four surfaces .. BLOCKED (no published knowledge; Agent 4 needs published corpus)
+E6 Seven locales / icons .... PASS code (semantic category icons; Articles≠All questions)
+E7 Coverage matrix .......... PASS (counts only; missing topics listed)
+E8 Owner QA checklist ....... NOT_RUN (requires Platform Admin session)
+
+========================================================================
+PHASE A — ACADEMY RECONCILIATION (Production qbcqoix, read-only)
+========================================================================
+Source CSVs (Downloads, UTF-8 BOM handled):
+  Articles: 287 rows / 287 unique external_id / 41 per locale
+  FAQ:      287 rows / 287 unique external_id / 41 per locale
+
+Persisted in knowledge_evolution_articles:
+  Academy articles external_id prefix: 187 present / 100 missing / 0 unexpected / 0 dup
+  Academy FAQ external_id prefix:      187 present / 100 missing / 0 unexpected / 0 dup
+  Missing NNN union (both types): 015–029 (exact ID lists in
+    docs/platform/academy_recon_article_missing_ids.text
+    docs/platform/academy_recon_faq_missing_ids.text)
+
+Root cause (evidence):
+  Import batch size=100. CSV order batch2 rows 101–200 = NNN 015–029 band.
+  187 = 100 + 87 ⇒ middle batch failed while HTTP loop advanced offset.
+  knowledge_imports table empty (no durable import log rows).
+  No article→FAQ conversion: academy articles source=internal_documentation;
+  academy FAQ source=faq_update.
+
+FAQ displayed-count defect (confirmed):
+  Old FAQ filter included source=internal_documentation → FAQ UI = 1887 (all rows).
+  Strict FAQ = 1090; Articles = 797 — matches owner Articles screenshot; FAQ was inflated.
+  Fixed via resolvePlatformKnowledgeContentKind / filterArticlesByContentKind.
+
+Repair proposal (NO write in this assignment):
+  Re-import only the 100 missing external_ids per type as drafts after CODE_LIVE,
+  using corrected importer (stops on failed batch; downloadable failed-row report).
+  Separate owner YES if any Production write beyond ordinary draft import UI.
+
+========================================================================
+PHASE B — REAL CSV EXPORT
+========================================================================
+- Template button preserved.
+- New Export CSV (distinct) → GET /api/platform-knowledge-evolution/csv-export
+- Scope: current kind + locale/category filters; optional selected ids
+- UTF-8 CSV; quoting; formula sanitization; metadata workflow_status + ownership_scope
+- Filename aipify-platform-knowledge-{kind}-{locale}-{date}.csv
+- Empty export → 404 export_empty (no fake success)
+- Unit: export.test.ts PASS
+
+Owner steps (Norwegian export):
+  1. Sign in Platform Admin → /platform/knowledge (FAQ or Articles tab)
+  2. Language filter = Norwegian (no)
+  3. Click Export CSV (not Download CSV template)
+  4. Expect row count header X-Aipify-Export-Row-Count matching filtered Norwegian rows
+     Articles no≈637; FAQ no≈326 after filter fix (pre-fix FAQ UI showed 963 all-kinds)
+
+========================================================================
+PHASE C — BULK / RETRIEVAL / LANGUAGE
+========================================================================
+Bulk:
+  Selection single/multi/all-filtered + count + green selected chrome.
+  Publish/Unpublish/Archive/Delete buttons visible but disabled.
+  assertBulkPublicationAllowed still false (AUTHENTICATED_ACTOR_E2E=MISSING).
+  No owner records published/deleted in this assignment.
+
+Retrieval:
+  Production published count = 0 across FAQ+Articles categories sampled.
+  PUBLIC_RETRIEVAL_VERIFIED cannot pass until owner publishes approved public_aipify drafts.
+  Agent 4 interface: existing Core retrieval + audience keys; no new runtime.
+  Draft/archived exclusion remains via workflow_status contracts.
+
+Language / UX:
+  Articles category “All” uses allArticles (not All questions).
+  Semantic category icons (academy=graduation-cap, support=headset, billing=invoice, …).
+  Navigation selector + Global Language Center preserved (prior #904/#907/#911).
+  Original customer Website Kompis / Bedrift chain untouched.
+
+========================================================================
+COMMERCIAL COVERAGE MATRIX (Production counts; drafts only)
+========================================================================
+Articles by category: general 300, academy 187, billing 70, onboarding 50, support 50,
+  security 40, install 40, subscription 30, team 30 (all draft).
+FAQ by category: general 312, academy 187, subscription 104, install 97, support 89,
+  security 81, billing 78, onboarding 71, team 71 (essentially all draft).
+Audiences present: app_customer 1003, growth_partner 334, merchant_sales_partner 250,
+  public_aipify 198, platform_support 103, platform_admin 101.
+
+Missing verified topics (do NOT invent content — owner supply later):
+  - Design Pack dedicated knowledge (no distinct category/product_keys evidence)
+  - Commission/settlement & Aipify fixed one-time vs merchant policy (no dedicated corpus)
+  - Seller program isolation guidance (Aipify-owned vs merchant) as published FAQs
+  - Academy missing NNN 015–029 for all locales (import gap, not new authorship)
+  - Any published public_aipify onboarding for Kompis Web / Sales Partner / Design Pack
+
+========================================================================
+PROTECTED / NOT DONE
+========================================================================
+- No SQL apply, no mass publish/delete, no paid AI, no Academy reimport write.
+- No AUTHENTICATED_ACTOR_E2E session available to this agent.
+- Bulk publish remains fail-closed until isolation actor gate PASS + owner YES for writes.
+
+========================================================================
+OWNER QA CHECKLIST
+========================================================================
+Role: Platform Admin
+Routes: /platform/knowledge (FAQ + Articles), /platform/language-center
+1. FAQ total ≈ 1090 (not 1887); Articles ≈ 797
+2. Academy category counts 187 each type; missing 015–029 still absent until repair import
+3. Export CSV Norwegian FAQ + Articles downloads real rows (not template)
+4. Import FAQ file on Articles tab → wrong_content_type, zero writes
+5. Category icons differ (Academy ≠ Support headset-only)
+6. Bulk select shows count; publish buttons disabled with isolation note
+7. Language Center still loads; no regression on nav selector destinations
+
+STOP. Await CODE_LIVE merge verification + owner QA. No new Academy import until E1 repair approved.

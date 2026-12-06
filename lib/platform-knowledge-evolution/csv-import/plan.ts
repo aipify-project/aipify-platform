@@ -94,6 +94,18 @@ function requiredHeaders(kind: PlatformKnowledgeCsvKind): readonly string[] {
     : PLATFORM_KNOWLEDGE_ARTICLE_CSV_HEADERS;
 }
 
+/** Reject FAQ uploaded as Articles (and vice versa) instead of silently remapping fields. */
+export function detectWrongKnowledgeCsvContentType(
+  kind: PlatformKnowledgeCsvKind,
+  headers: readonly string[],
+): boolean {
+  const has = (name: string) => headerIndex([...headers], name) >= 0;
+  if (kind === "article") {
+    return (has("question") || has("answer")) && !(has("title") && has("body"));
+  }
+  return (has("title") || has("body")) && !(has("question") && has("answer"));
+}
+
 export function planKnowledgeCsvImport(input: {
   kind: PlatformKnowledgeCsvKind;
   fileName: string;
@@ -107,6 +119,7 @@ export function planKnowledgeCsvImport(input: {
   const headers = input.table.headers;
   const expected = requiredHeaders(input.kind);
   const missingHeaders = expected.filter((name) => headerIndex(headers, name) < 0);
+  const wrongContentType = detectWrongKnowledgeCsvContentType(input.kind, headers);
   const categoryRegistry = input.categoryRegistry ?? createBootstrapCategoryRegistry();
   // Never invent General — only an explicit, known defaultCategoryKey may fill blanks.
   const defaultCategory =
@@ -134,23 +147,25 @@ export function planKnowledgeCsvImport(input: {
   const overCapacity = totalRows > PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION;
 
   // Never silently truncate. Over-capacity files hard-fail with accurate totals.
-  if (overCapacity) {
+  if (overCapacity || wrongContentType) {
     return {
       kind: input.kind,
       fileName: input.fileName,
       summary: {
         totalRows,
         ready: 0,
-        invalid: 0,
+        invalid: wrongContentType ? totalRows : 0,
         duplicates: 0,
         conflictPublished: 0,
         exampleSkipped: 0,
         truncated: false,
-        overCapacity: true,
+        overCapacity,
         maxRowsAllowed: PLATFORM_KNOWLEDGE_CSV_MAX_ROWS_PER_SESSION,
       },
       rows: [],
-      missingHeaders,
+      missingHeaders: wrongContentType
+        ? [...missingHeaders, "wrong_content_type"]
+        : missingHeaders,
     };
   }
 

@@ -38,6 +38,13 @@ import {
   buildAppEntitlementProductsAnswer,
   isAppEntitlementProductsQuery,
 } from "./app-entitlement-products";
+import { containsUnresolvedTemplatePlaceholders } from "./answer-sanitize";
+import {
+  buildPublicKompisWebPricingAnswer,
+  buildPublicSellerProgramAnswer,
+  isPublicKompisWebPricingQuery,
+  isPublicSellerProgramQuery,
+} from "./public-catalog-answers";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -269,6 +276,80 @@ export async function askPlatformKompis(
     }
   }
 
+  // Public aipify.ai — never answer from APP tenant subscription corpus.
+  if (input.scope.workspace === "public") {
+    if (isPublicKompisWebPricingQuery(message)) {
+      const pricing = buildPublicKompisWebPricingAnswer(answerLocale);
+      if (pricing) {
+        return {
+          ok: true,
+          answer: sanitizeKompisAnswerText(pricing.answer),
+          sources: [
+            {
+              id: pricing.sourceId,
+              label: sanitizeKompisSourceLabel(
+                pricing.sourceLabel,
+                input.t("platform.platformKompis.assistant.sources"),
+              ),
+              kind: "catalog",
+            },
+          ],
+          actions: resolveAskActions({
+            message,
+            scope: input.scope,
+            t: input.t,
+            actionKeys: pricing.actionKeys,
+          }),
+          pageContext: toSafePageContextPayload(pageContext),
+          modelRoute,
+          confidence: pricing.confidence,
+          usedTool: false,
+          faqEvidenceCount: 0,
+          videoRecommendations: attachKompisKnowledgeVideosToAsk({
+            scope: input.scope,
+            videos: input.knowledgeVideos ?? [],
+            allowedProductRefs: input.allowedProductRefs,
+            allowedPanelRefs: input.allowedPanelRefs,
+          }),
+        };
+      }
+    }
+    if (isPublicSellerProgramQuery(message)) {
+      const seller = buildPublicSellerProgramAnswer(answerLocale);
+      return {
+        ok: true,
+        answer: sanitizeKompisAnswerText(seller.answer),
+        sources: [
+          {
+            id: seller.sourceId,
+            label: sanitizeKompisSourceLabel(
+              seller.sourceLabel,
+              input.t("platform.platformKompis.assistant.sources"),
+            ),
+            kind: "catalog",
+          },
+        ],
+        actions: resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: seller.actionKeys,
+        }),
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: seller.confidence,
+        usedTool: false,
+        faqEvidenceCount: 0,
+        videoRecommendations: attachKompisKnowledgeVideosToAsk({
+          scope: input.scope,
+          videos: input.knowledgeVideos ?? [],
+          allowedProductRefs: input.allowedProductRefs,
+          allowedPanelRefs: input.allowedPanelRefs,
+        }),
+      };
+    }
+  }
+
   if (input.scope.workspace === "app" && isAppEntitlementProductsQuery(message)) {
     if (!input.supabase) {
       return {
@@ -382,11 +463,23 @@ export async function askPlatformKompis(
     const unknown = input.t("platform.platformKompis.assistant.unknown");
     const sourceFallback = input.t("platform.platformKompis.assistant.sources");
     const merged = mergeFaqWithCoreAnswer(faqEvidence, parts, unknown);
-    const answer = sanitizeKompisAnswerText(
+    let answer = sanitizeKompisAnswerText(
       platformAdminSurface
         ? adaptPlatformAdminAnswerTerminology(merged, answerLocale)
         : merged,
     );
+
+    // Public/commercial shells must not surface APP tenant templates with {placeholders}
+    // or unverified subscription copy as if they were published public facts.
+    if (
+      (input.scope.workspace === "public" ||
+        input.scope.workspace === "growth_partner" ||
+        input.scope.workspace === "merchant_sales_partner") &&
+      (containsUnresolvedTemplatePlaceholders(answer) ||
+        /\bOpen Billing\b|\bOpen Subscription\b|\{planLabel\}|\{planKey\}/i.test(answer))
+    ) {
+      answer = input.t("platform.platformKompis.assistant.unknown");
+    }
 
     const faqSources: PlatformKompisAskSource[] = faqEvidence.map((item) => ({
       id: item.id,

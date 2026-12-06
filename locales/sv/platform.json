@@ -4062,7 +4062,17 @@
         "sales_partner": "Sales Partner",
         "growth_partners": "Growth Partners",
         "public": "Offentlig webbplats"
-      }
+      },
+      "bulkSelectedCount": "{count} valda",
+      "bulkSelectAllFiltered": "Välj alla filtrerade",
+      "bulkClearSelection": "Rensa urval",
+      "bulkPreviewTitle": "Förhandsgranskning av massåtgärder",
+      "bulkPublish": "Publicera valda",
+      "bulkUnpublish": "Avpublicera valda",
+      "bulkArchive": "Arkivera valda",
+      "bulkDelete": "Ta bort valda",
+      "bulkRequiresConfirmation": "Massändringar kräver uttrycklig bekräftelse och förblir blockerade tills isoleringsgrindarna är godkända.",
+      "articleCountLabel": "artiklar"
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",
@@ -4110,7 +4120,12 @@
       "validating": "Validerar rader…",
       "importing": "Importerar utkast i batcher…",
       "progress": "Förlopp",
-      "resumeHint": "Om importen avbryts, starta igen med samma filer för att återuppta säkert utan dubblettutkast."
+      "resumeHint": "Om importen avbryts, starta igen med samma filer för att återuppta säkert utan dubblettutkast.",
+      "exportCsv": "Exportera CSV",
+      "exportEmpty": "Inga matchande poster att exportera för aktuella filter.",
+      "wrongContentType": "Fel innehållstyp för den här fliken. Använd FAQ-import för FAQ-filer och Artikel-import för artikel-filer.",
+      "batchFailedStop": "Importen stoppades eftersom en batch hade fel. Ladda ner felrapporten, åtgärda eller försök igen från samma offset — övriga rader hoppades inte över.",
+      "downloadFailedRows": "Ladda ner misslyckade rader"
     }
   },
   "knowledgeEvolutionCenter": {

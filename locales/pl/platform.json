@@ -4062,7 +4062,17 @@
         "sales_partner": "Sales Partner",
         "growth_partners": "Growth Partners",
         "public": "Publiczna witryna"
-      }
+      },
+      "bulkSelectedCount": "Wybrano: {count}",
+      "bulkSelectAllFiltered": "Zaznacz wszystkie odfiltrowane",
+      "bulkClearSelection": "Wyczyść wybór",
+      "bulkPreviewTitle": "Podgląd działań zbiorczych",
+      "bulkPublish": "Opublikuj wybrane",
+      "bulkUnpublish": "Cofnij publikację wybranych",
+      "bulkArchive": "Zarchiwizuj wybrane",
+      "bulkDelete": "Usuń wybrane",
+      "bulkRequiresConfirmation": "Zmiany zbiorcze wymagają wyraźnego potwierdzenia i pozostają zablokowane do czasu przejścia bramek izolacji.",
+      "articleCountLabel": "artykuły"
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",
@@ -4110,7 +4120,12 @@
       "validating": "Weryfikowanie wierszy…",
       "importing": "Importowanie wersji roboczych partiami…",
       "progress": "Postęp",
-      "resumeHint": "Jeśli import zostanie przerwany, uruchom ponownie te same pliki, aby bezpiecznie wznowić bez duplikatów wersji roboczych."
+      "resumeHint": "Jeśli import zostanie przerwany, uruchom ponownie te same pliki, aby bezpiecznie wznowić bez duplikatów wersji roboczych.",
+      "exportCsv": "Eksportuj CSV",
+      "exportEmpty": "Brak pasujących rekordów do eksportu dla bieżących filtrów.",
+      "wrongContentType": "Zły typ treści dla tej karty. Użyj importu FAQ dla plików FAQ i importu artykułów dla plików artykułów.",
+      "batchFailedStop": "Import zatrzymany, ponieważ partia miała błędy. Pobierz raport błędów, popraw lub spróbuj ponownie z tego samego offsetu — pozostałe wiersze nie zostały pominięte.",
+      "downloadFailedRows": "Pobierz nieudane wiersze"
     }
   },
   "knowledgeEvolutionCenter": {
