@@ -1157,7 +1157,17 @@
       "sellerPortalBody": "Godkjente selgere logger inn via det delte Aipify-arbeidsområdet — ikke en separat portal.",
       "sellerPortalCopy": "Kopier innloggingslenke",
       "sellerPortalOpen": "Åpne selgerinnlogging",
-      "recruitmentLinkTitle": "Offentlig rekrutteringsside"
+      "recruitmentLinkTitle": "Offentlig rekrutteringsside",
+      "publicApplyTitle": "Søk om å bli med i dette selgerprogrammet",
+      "publicApplyFullName": "Fullt navn",
+      "publicApplyEmail": "E-post",
+      "publicApplyCompany": "Selskap (valgfritt)",
+      "publicApplySubmit": "Send søknad",
+      "publicApplySuccess": "Søknaden er mottatt. Programadministratoren vurderer den.",
+      "publicApplyBlocked": "Offentlige søknader er ikke åpne for dette programmet ennå.",
+      "publicApplyInvalid": "Skriv inn gyldig navn og e-post.",
+      "publicApplyDuplicate": "En søknad med denne e-posten er allerede under behandling.",
+      "publicApplyRetry": "Noe uventet skjedde. Prøv igjen."
     },
     "overview": {
       "setupRecruitment": "Rekrutteringsside",

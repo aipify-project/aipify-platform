@@ -625,7 +625,17 @@
       "sellerPortalBody": "Los vendedores aprobados inician sesión en el espacio compartido de Aipify — no en un portal separado.",
       "sellerPortalCopy": "Copiar enlace de acceso",
       "sellerPortalOpen": "Abrir acceso de vendedor",
-      "recruitmentLinkTitle": "Página pública de reclutamiento"
+      "recruitmentLinkTitle": "Página pública de reclutamiento",
+      "publicApplyTitle": "Solicita unirte a este programa de vendedores",
+      "publicApplyFullName": "Nombre completo",
+      "publicApplyEmail": "Correo electrónico",
+      "publicApplyCompany": "Empresa (opcional)",
+      "publicApplySubmit": "Enviar solicitud",
+      "publicApplySuccess": "Solicitud recibida. El administrador del programa la revisará.",
+      "publicApplyBlocked": "Las solicitudes públicas aún no están abiertas para este programa.",
+      "publicApplyInvalid": "Introduce un nombre y un correo válidos.",
+      "publicApplyDuplicate": "Ya hay una solicitud pendiente con este correo.",
+      "publicApplyRetry": "Ocurrió algo inesperado. Inténtalo de nuevo."
     },
     "overview": {
       "setupRecruitment": "Página de reclutamiento",

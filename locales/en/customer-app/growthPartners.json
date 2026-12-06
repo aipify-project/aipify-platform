@@ -1176,7 +1176,17 @@
       "sellerPortalBody": "Approved sellers sign in through the shared Aipify workspace — not a separate portal.",
       "sellerPortalCopy": "Copy sign-in link",
       "sellerPortalOpen": "Open seller sign-in",
-      "recruitmentLinkTitle": "Public recruitment page"
+      "recruitmentLinkTitle": "Public recruitment page",
+      "publicApplyTitle": "Apply to join this seller program",
+      "publicApplyFullName": "Full name",
+      "publicApplyEmail": "Email",
+      "publicApplyCompany": "Company (optional)",
+      "publicApplySubmit": "Submit application",
+      "publicApplySuccess": "Application received. The program administrator will review it.",
+      "publicApplyBlocked": "Public applications are not open for this program yet.",
+      "publicApplyInvalid": "Enter a valid name and email.",
+      "publicApplyDuplicate": "An application with this email is already pending.",
+      "publicApplyRetry": "Something unexpected happened. Please try again."
     },
     "overview": {
       "setupRecruitment": "Recruitment page",

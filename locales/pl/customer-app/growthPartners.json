@@ -653,7 +653,17 @@
       "sellerPortalBody": "Zatwierdzeni sprzedawcy logują się przez wspólną przestrzeń Aipify — nie przez osobny portal.",
       "sellerPortalCopy": "Kopiuj link logowania",
       "sellerPortalOpen": "Otwórz logowanie sprzedawcy",
-      "recruitmentLinkTitle": "Publiczna strona rekrutacji"
+      "recruitmentLinkTitle": "Publiczna strona rekrutacji",
+      "publicApplyTitle": "Aplikuj do tego programu sprzedawców",
+      "publicApplyFullName": "Imię i nazwisko",
+      "publicApplyEmail": "E-mail",
+      "publicApplyCompany": "Firma (opcjonalnie)",
+      "publicApplySubmit": "Wyślij wniosek",
+      "publicApplySuccess": "Wniosek otrzymany. Administrator programu go rozpatrzy.",
+      "publicApplyBlocked": "Publiczne wnioski nie są jeszcze otwarte dla tego programu.",
+      "publicApplyInvalid": "Podaj prawidłowe imię i nazwisko oraz e-mail.",
+      "publicApplyDuplicate": "Wniosek z tym e-mailem już oczekuje.",
+      "publicApplyRetry": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
     },
     "overview": {
       "setupRecruitment": "Strona rekrutacyjna",

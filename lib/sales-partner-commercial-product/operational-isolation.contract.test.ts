@@ -15,7 +15,7 @@ import { MERCHANT_CONVERSION_INGEST_ACTIVATED } from "./merchant-conversion";
 import { PRODUCTION_LOCAL_FIXTURE_CREDIT_ALLOWED } from "./conversion-contract-v27";
 import { MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED } from "./commission-rules";
 import { PRODUCT_COMMISSION_REGISTER_WRITES_ACTIVATED } from "./product-commission-register";
-import { PUBLIC_RECRUITMENT_APPLY_ACTIVATED } from "./public-recruitment-page";
+import { PUBLIC_RECRUITMENT_APPLY_ACTIVATED } from "./public-recruitment-core";
 import { exampleCommissionMajor, validateMerchantCommissionRuleDraft } from "./commission-rules";
 
 assert.equal(SELLER_SEAT_ACTIVATION_ACTIVATED, false);

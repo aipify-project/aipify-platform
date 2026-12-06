@@ -653,7 +653,17 @@
       "sellerPortalBody": "Схвалені продавці входять через спільний робочий простір Aipify — не через окремий портал.",
       "sellerPortalCopy": "Копіювати посилання для входу",
       "sellerPortalOpen": "Відкрити вхід продавця",
-      "recruitmentLinkTitle": "Публічна сторінка рекрутингу"
+      "recruitmentLinkTitle": "Публічна сторінка рекрутингу",
+      "publicApplyTitle": "Подати заявку до цієї програми продавців",
+      "publicApplyFullName": "Повне ім’я",
+      "publicApplyEmail": "Електронна пошта",
+      "publicApplyCompany": "Компанія (необов’язково)",
+      "publicApplySubmit": "Надіслати заявку",
+      "publicApplySuccess": "Заявку отримано. Адміністратор програми її розгляне.",
+      "publicApplyBlocked": "Публічні заявки для цієї програми ще не відкриті.",
+      "publicApplyInvalid": "Введіть коректне ім’я та електронну пошту.",
+      "publicApplyDuplicate": "Заявка з цією електронною поштою вже очікує розгляду.",
+      "publicApplyRetry": "Сталася неочікувана помилка. Спробуйте ще раз."
     },
     "overview": {
       "setupRecruitment": "Сторінка рекрутингу",
