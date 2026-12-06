@@ -9981,7 +9981,7 @@
         "bannerUploadHint": "Upload stays gated until Core writers and storage are activated.",
         "bannerCreatePackage": "Opret bannerpakke",
         "bannerWritesBlocked": "Upload og publicering af bannere er lukket, indtil Core-writers er aktiveret.",
-        "bannerFormatReadyNote": "Format-ready means published and size-validated — not ad-network approval.",
+        "bannerFormatReadyNote": "Valgte kanaler begrænser anbefalede formater. Formatklar betyder størrelsesvalideret til download/deling — ikke automatisk posting eller annoncegodkendelse.",
         "bannerEmptyCampaigns": "Ingen bannerpakker endnu.",
         "bannerProgramKind": "Program"
       }

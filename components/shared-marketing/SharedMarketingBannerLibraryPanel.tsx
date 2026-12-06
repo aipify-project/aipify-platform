@@ -75,9 +75,23 @@ export function SharedMarketingBannerLibraryPanel({ labels, programKind }: Props
   const gated = !writesActivated || !storageActivated;
 
   function toggleChannel(key: SharedMarketingChannelKey) {
-    setChannels((prev) =>
-      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
-    );
+    setChannels((prev) => {
+      const next = prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key];
+      if (format && next.length > 0) {
+        const stillValid = SHARED_MARKETING_FORMATS.some(
+          (entry) =>
+            entry.key === format &&
+            entry.recommendedChannels.some((channel) => next.includes(channel)),
+        );
+        if (!stillValid) {
+          const first = SHARED_MARKETING_FORMATS.find((entry) =>
+            entry.recommendedChannels.some((channel) => next.includes(channel)),
+          );
+          setFormat(first?.key ?? null);
+        }
+      }
+      return next;
+    });
   }
 
   return (
@@ -109,6 +123,7 @@ export function SharedMarketingBannerLibraryPanel({ labels, programKind }: Props
           selected={channels}
           onToggle={toggleChannel}
           disabled={false}
+          groupLabel={labels.channelsTitle}
         />
       </section>
 
@@ -118,6 +133,8 @@ export function SharedMarketingBannerLibraryPanel({ labels, programKind }: Props
           selected={format}
           onSelect={setFormat}
           disabled={false}
+          channels={channels}
+          groupLabel={labels.formatsTitle}
         />
         <p className="text-xs text-[color:var(--aipify-text-muted)]">{labels.formatReadyNote}</p>
       </section>
