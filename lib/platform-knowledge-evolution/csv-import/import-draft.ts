@@ -217,6 +217,9 @@ export function previewKnowledgeCsvBatch(input: {
     if (plan.summary.overCapacity) {
       errors.push({ fileName: file.fileName, code: "over_capacity" });
     }
+    if (plan.missingHeaders.includes("wrong_content_type")) {
+      errors.push({ fileName: file.fileName, code: "wrong_content_type" });
+    }
     plans.push(plan);
   }
 

@@ -4059,7 +4059,17 @@
         "sales_partner": "Sales Partner",
         "growth_partners": "Growth Partners",
         "public": "Public website"
-      }
+      },
+      "bulkSelectedCount": "{count} selected",
+      "bulkSelectAllFiltered": "Select all filtered",
+      "bulkClearSelection": "Clear selection",
+      "bulkPreviewTitle": "Bulk actions preview",
+      "bulkPublish": "Publish selected",
+      "bulkUnpublish": "Unpublish selected",
+      "bulkArchive": "Archive selected",
+      "bulkDelete": "Delete selected",
+      "bulkRequiresConfirmation": "Bulk changes require explicit confirmation and remain blocked until isolation gates pass.",
+      "articleCountLabel": "articles"
     },
     "csvImport": {
       "downloadTemplate": "Download CSV template",
@@ -4107,7 +4117,12 @@
       "validating": "Validating rows…",
       "importing": "Importing draft batches…",
       "progress": "Progress",
-      "resumeHint": "If import is interrupted, start again with the same files to resume safely without duplicating drafts."
+      "resumeHint": "If import is interrupted, start again with the same files to resume safely without duplicating drafts.",
+      "exportCsv": "Export CSV",
+      "exportEmpty": "No matching records to export for the current filters.",
+      "wrongContentType": "Wrong content type for this tab. Use the FAQ importer for FAQ files and the Articles importer for article files.",
+      "batchFailedStop": "Import stopped because a batch had failures. Download the failed-row report, fix or retry from the same offset — remaining rows were not skipped.",
+      "downloadFailedRows": "Download failed rows"
     }
   },
   "knowledgeEvolutionCenter": {
