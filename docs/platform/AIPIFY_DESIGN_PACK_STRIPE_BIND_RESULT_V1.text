@@ -1,0 +1,71 @@
+AIPIFY DESIGN PACK — STRIPE TEST CREATE + STAGING CORE BIND RESULT V1
+Agent 1 · 2026-12-06
+Token consumed: YES_DESIGN_PACK_STRIPE_BIND
+Owner inventory: STRIPE_TEST_INVENTORY_OWNER_VERIFIED=true · DESIGN_PACK=ABSENT
+Classification: COMMERCIAL_ACTIVATION_PENDING (checkout gate still closed)
+
+================================================================================
+STRIPE TEST (Sandbox acct_1Tqd36JYPkrdM68V) — CREATED (exact one)
+================================================================================
+product_id = prod_VlEKycNRwvXKH8
+price_id   = price_1UjhsbJYPkrdM68V7BfyVRmm
+mode       = TEST (livemode=false)
+name       = Aipify Design Pack
+amount     = 49900 minor · currency=nok · type=one_time · tax_behavior=exclusive
+metadata   = product_key=design_pack
+             license_scope=per_website_installation
+             depends_on=kompis_web
+             billing_kind=one_time
+             requires_installation_id=true (price)
+
+PRESERVED (unchanged):
+  Sales Partner Starter product prod_ViTvt43tRKdImX
+  Sales Partner Starter price   price_1Uh2xcJYPkrdM68VKKc4Y2hJ
+
+NO new Stripe account · NO new API keys · NO Production Stripe mutations · NO duplicates
+
+================================================================================
+STAGING CORE BIND (auedugihkduoaikfusqe) — APPLIED
+================================================================================
+SQL candidate:
+  docs/platform/sql-candidates/staging_design_pack_commerce_catalog_bind_v1.sql
+SHA256:
+  460b3576980aea8eada5f0a9d3e96d82c19695bff483106caccd66ce2d17a136
+
+Binding verification (read-back):
+  csp_sales_products.design_pack
+    sku=AIP-DESIGN-PACK · master_active=true · publish_app=true · publish_sale=false
+    product_type=addon · category_id=addons · depends_on_product_keys=[kompis_web]
+  csp_product_variants.design_pack/standard · active=true
+  csp_product_variant_prices.design_pack/standard/one_time/NOK
+    amount_minor=49900 · vat_label=exclusive · provider=stripe
+    provider_product_id=prod_VlEKycNRwvXKH8
+    provider_price_id=price_1UjhsbJYPkrdM68V7BfyVRmm
+    purchasable=false · active=true
+
+SP Starter preserved on Staging:
+  provider_product_id=prod_ViTvt43tRKdImX
+  provider_price_id=price_1Uh2xcJYPkrdM68VKKc4Y2hJ
+  purchasable=true · amount_minor=49900
+
+Production Core (qbcqoixhrvhnuwphefvw):
+  No Design Pack CSP bind write in this YES (Staging-only).
+
+================================================================================
+GATES STILL CLOSED
+================================================================================
+purchaseCtaAllowed / purchasable = false until YES_DESIGN_PACK_CHECKOUT_LIVE
+No Design Pack SQL entitlement replay
+No checkout session smoke / financial test
+No app_commerce_published_offers row (offers table rejects one_time interval)
+
+================================================================================
+NEXT BOUNDARY (separate YES)
+================================================================================
+1. YES_DESIGN_PACK_CHECKOUT_LIVE — open CTA + purchasable after Upstash/webhook ready
+2. Product Center / APP listing smoke (publish_app already true on Staging)
+3. Site-scoped entitlement writer path (separate YES if still deferred)
+4. E2E Staging checkout after checkout YES
+
+STATUS: STRIPE_TEST_CREATE_OK · STAGING_CSP_BIND_OK · CHECKOUT_CLOSED
+END.
