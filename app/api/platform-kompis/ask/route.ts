@@ -59,7 +59,8 @@ export async function POST(request: NextRequest) {
       "companion",
       "companionPlatformKnowledge",
       "portalStructure",
-      "commercialPackages",
+      // commercialPackages.* feature labels live under the settings split.
+      "settings",
     ]);
     const t = createTranslator({ ...dict, customerApp: customerAppDict.customerApp });
 
