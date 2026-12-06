@@ -88,18 +88,19 @@ OWNER SIGNED-IN QA CHECKLIST (COMPACT — unchanged intent from #930)
 RELEASE / DEPLOY
 ────────────────────────────────────────
 Ordinary code+i18n+RESULT. No SQL / Stripe / secrets / Production data writes.
-PR / merge / both Vercel projects (aipify-platform + aipify-platform-iz5z) recorded at merge time below.
-
-PR: (fill on open)
-HEAD: (fill on push)
-Production aliases verified after merge: (fill)
+PR: https://github.com/aipify-project/aipify-platform/pull/932
+HEAD (pre-merge): 327021ece5da1a16baf2b9d3b3f6788491db1697
+MERGE SHA: 933ce7f3b194ea7d3e5870613b94b981d8a9cc57
+Production aipify-platform: G3vAeeoP5ggALHUWTFJh9fGQ2M3v (Vercel status SUCCESS)
+Production aipify-platform-iz5z: 2QuKyaQXizpTB27BPwK1NcU6c3AP (Vercel status SUCCESS)
+Aliases: app.aipify.ai / aipify.ai — post-merge public ask smoke 200 pricing+seller retained
 
 ────────────────────────────────────────
 FLAGS
 ────────────────────────────────────────
-CODE_LIVE=pending_merge (prior public #921/#926 remain LIVE @ b4bc440464bf until this PR merges)
+CODE_LIVE=true (PR #932 merge 933ce7f3 · both Vercel Production SUCCESS)
 FUNCTIONAL_OPERATIONAL=partial
-  — public PASS; seller/APP Design Pack/platform agreements unit+code deltas shipped
+  — public PASS; seller/APP Design Pack/platform agreements unit+code deltas LIVE
   — authenticated browser surfaces still OWNER_E2E
 OWNER_QA=OWNER_QA_PENDING (sole authenticated blocker: no agent browser sessions)
 OVERALL_COMPLETE=false
