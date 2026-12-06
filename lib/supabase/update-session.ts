@@ -110,7 +110,10 @@ export async function updateSession(request: NextRequest) {
 
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
-    const safeNext = sanitizeNextPath(pathname);
+    // Preserve query (e.g. cic=shopify&oauth=pending_bind) for Sales Partner post-install return.
+    const nextCandidate = `${pathname}${request.nextUrl.search || ""}`;
+    const safeNext = sanitizeNextPath(nextCandidate) ?? sanitizeNextPath(pathname);
+    loginUrl.search = "";
     loginUrl.searchParams.set("next", safeNext ?? pathname);
     return finish(NextResponse.redirect(loginUrl));
   }
@@ -138,8 +141,16 @@ export async function updateSession(request: NextRequest) {
       const effectiveNext =
         next ?? (portal === "partner" && pathname === "/login" ? "/partners" : null);
       const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = resolvePostLoginPath(host, access.role, effectiveNext);
-      redirectUrl.search = "";
+      const postLogin = resolvePostLoginPath(host, access.role, effectiveNext);
+      // Preserve query from sanitized next (Sales Partner CIC oauth return).
+      try {
+        const parsed = new URL(postLogin, "https://app.aipify.ai");
+        redirectUrl.pathname = parsed.pathname;
+        redirectUrl.search = parsed.search;
+      } catch {
+        redirectUrl.pathname = postLogin;
+        redirectUrl.search = "";
+      }
       return finish(NextResponse.redirect(redirectUrl));
     }
 
