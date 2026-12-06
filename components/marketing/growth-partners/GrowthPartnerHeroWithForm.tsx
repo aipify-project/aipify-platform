@@ -35,7 +35,7 @@ export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }
         }}
       />
       <Image
-        src="/brand/aipify-kompis-avatar.png"
+        src="/website-kompis/dashboard/kompis_mascot_premium_v2.png"
         alt=""
         width={520}
         height={520}
@@ -48,7 +48,7 @@ export default function GrowthPartnerHeroWithForm({ labels, verificationLabels }
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1240px] px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+      <div className="relative w-full py-12 sm:py-14">
         <div className="grid items-start gap-8 lg:grid-cols-[44%_56%] lg:gap-10">
           <div className="relative z-[1] max-w-xl">
             <span className={PublicMarketingClasses.eyebrow}>{hero.eyebrow}</span>

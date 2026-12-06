@@ -11,7 +11,7 @@ type Props = {
 export default function GrowthPartnerCertificationSection({ certification, partnerAdvisor }: Props) {
   return (
     <section aria-labelledby="gp-cert-title" className={`${PublicMarketingClasses.sectionAlt} py-16 sm:py-20`}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-start">
           <div>
             <h2 id="gp-cert-title" className={PublicMarketingClasses.sectionHeading}>{certification.title}</h2>

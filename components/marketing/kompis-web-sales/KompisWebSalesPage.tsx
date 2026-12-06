@@ -111,6 +111,10 @@ export default function KompisWebSalesPage({
   const [signupLanguage, setSignupLanguage] = useState(locale);
   const [signupError, setSignupError] = useState<string | null>(null);
   const [signupInvalidField, setSignupInvalidField] = useState<SignupCollectField | null>(null);
+  const [controlActiveIndex, setControlActiveIndex] = useState(0);
+  const controlItems = labels.demo.controlItems;
+  const activeControlItem =
+    controlItems[controlActiveIndex] ?? controlItems[0] ?? labels.demo.controlTitle;
   const emailInputRef = useRef<HTMLInputElement>(null);
   const websiteInputRef = useRef<HTMLInputElement>(null);
   const companyInputRef = useRef<HTMLInputElement>(null);
@@ -534,20 +538,27 @@ export default function KompisWebSalesPage({
             <article className="kompis-web-sales-demo-card">
               <h3>{labels.demo.controlTitle}</h3>
               <div className="kompis-web-sales-control-shell">
-                <div className="kompis-web-sales-control-nav" aria-hidden="true">
-                  {labels.demo.controlItems.slice(0, 4).map((item, index) => (
-                    <span key={item} data-active={index === 0 ? "true" : undefined}>
+                <div
+                  className="kompis-web-sales-control-nav"
+                  role="tablist"
+                  aria-label={labels.demo.controlTitle}
+                >
+                  {controlItems.slice(0, 4).map((item, index) => (
+                    <button
+                      key={item}
+                      type="button"
+                      role="tab"
+                      aria-selected={index === controlActiveIndex}
+                      data-active={index === controlActiveIndex ? "true" : undefined}
+                      onClick={() => setControlActiveIndex(index)}
+                    >
                       {item}
-                    </span>
+                    </button>
                   ))}
                 </div>
-                <div className="kompis-web-sales-control-main">
+                <div className="kompis-web-sales-control-main" role="tabpanel">
                   <p className="kompis-web-sales-control-kicker">{labels.demo.controlBody}</p>
-                  <div className="kompis-web-sales-control-pills">
-                    {labels.demo.controlItems.map((item) => (
-                      <span key={item}>{item}</span>
-                    ))}
-                  </div>
+                  <h4 className="kompis-web-sales-control-feature-title">{activeControlItem}</h4>
                 </div>
               </div>
             </article>
@@ -559,7 +570,6 @@ export default function KompisWebSalesPage({
             <div className="kompis-web-sales-pricing-copy">
               <h2 id="kompis-web-sales-pricing-title">{labels.pricing.title}</h2>
               <p className="kompis-web-sales-pricing-lead">{labels.pricing.subtitle}</p>
-              <p className="kompis-web-sales-pricing-aside">{labels.pricing.asideBody}</p>
               <p className="kompis-web-sales-note">{labels.pricing.plannedNote}</p>
             </div>
             <div className="kompis-web-sales-plans">
@@ -570,7 +580,6 @@ export default function KompisWebSalesPage({
                   <span className="kompis-web-sales-plan-figure-num">{labels.pricing.free.quotaFigure}</span>
                   <span className="kompis-web-sales-plan-figure-unit">{labels.pricing.free.quotaUnit}</span>
                 </p>
-                <p className="kompis-web-sales-plan-nocard">{labels.pricing.free.noCardPill}</p>
                 <p className="kompis-web-sales-plan-price-line">{labels.pricing.free.price}</p>
                 <ul className="kompis-web-sales-plan-features">
                   {labels.pricing.free.features.map((feature) => (
@@ -656,8 +665,8 @@ export default function KompisWebSalesPage({
           id="growth-partners"
           aria-labelledby="kompis-web-sales-partners-title"
         >
-          <div className="kompis-web-sales-how">
-            <div className="kompis-web-sales-how-copy">
+          <div className="kompis-web-sales-partners-band">
+            <div className="kompis-web-sales-partners-copy">
               <h2 id="kompis-web-sales-partners-title">{labels.growthPartners.title}</h2>
               <p>{labels.growthPartners.body}</p>
               <p className="kompis-web-sales-note">{labels.growthPartners.commissionNote}</p>

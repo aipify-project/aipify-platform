@@ -8,7 +8,7 @@ type Props = {
 export default function GrowthPartnerSplitSection({ split }: Props) {
   return (
     <section aria-labelledby="gp-split-title" className={PublicMarketingClasses.section}>
-      <div className={PublicMarketingClasses.containerWide}>
+      <div className="w-full">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 id="gp-split-title" className={PublicMarketingClasses.sectionHeading}>

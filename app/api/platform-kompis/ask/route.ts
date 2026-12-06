@@ -50,7 +50,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: access.error }, { status: access.status });
     }
 
-    const dict = await getDictionary(locale, ["platform"]);
+    const dictNamespaces =
+      access.workspace === "public"
+        ? (["platform", "marketing"] as const)
+        : (["platform"] as const);
+    const dict = await getDictionary(locale, [...dictNamespaces]);
     const customerAppDict = await getCustomerAppDictionaryForSplits(locale, [
       "companion",
       "companionPlatformKnowledge",

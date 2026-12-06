@@ -54,6 +54,11 @@ export type PlatformKompisAssistantLabels = {
   suggestionRoleAccess: string;
   suggestionKnowledgeDrafts: string;
   suggestionCustomers: string;
+  suggestionPublicPricing: string;
+  suggestionPublicStart: string;
+  suggestionPublicSalesPartner: string;
+  suggestionPublicInstall: string;
+  suggestionPublicContact: string;
   openDeepLink: string;
   suggestedActions: string;
   openAction: string;
@@ -88,6 +93,8 @@ function titleKeyForWorkspace(workspace: PlatformKompisWorkspace): string {
       return "titleGrowthPartner";
     case "merchant_sales_partner":
       return "titleSalesPartner";
+    case "public":
+      return "titlePublic";
     case "app":
       return "titleApp";
     default:
@@ -149,6 +156,11 @@ export function buildPlatformKompisAssistantLabels(
     suggestionRoleAccess: t(`${p}.suggestionRoleAccess`),
     suggestionKnowledgeDrafts: t(`${p}.suggestionKnowledgeDrafts`),
     suggestionCustomers: t(`${p}.suggestionCustomers`),
+    suggestionPublicPricing: t(`${p}.suggestionPublicPricing`),
+    suggestionPublicStart: t(`${p}.suggestionPublicStart`),
+    suggestionPublicSalesPartner: t(`${p}.suggestionPublicSalesPartner`),
+    suggestionPublicInstall: t(`${p}.suggestionPublicInstall`),
+    suggestionPublicContact: t(`${p}.suggestionPublicContact`),
     openDeepLink: t(`${p}.openDeepLink`),
     suggestedActions: t(`${p}.suggestedActions`),
     openAction: t(`${p}.openAction`),

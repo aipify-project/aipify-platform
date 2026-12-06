@@ -181,15 +181,26 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 28px 22px 22px;
+  /* Shared top reserve for ribbon across all four cards */
+  padding: 48px 22px 22px;
   overflow: visible;
 }
 
 .sp-landing .sp-plan-body {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
   flex: 1;
   gap: 12px;
+  min-height: 100%;
+}
+
+.sp-landing .sp-plan .kompis-web-sales-plan-figure {
+  margin: 0;
+}
+
+.sp-landing .sp-plan h3 {
+  margin: 0;
+  min-height: 1.6em;
 }
 
 .sp-landing .sp-plan .kompis-web-sales-plan-cta {
@@ -198,7 +209,7 @@
 
 .sp-landing .sp-plan-featured {
   border: 2px solid var(--sales-purple);
-  padding-top: 40px;
+  padding-top: 48px;
 }
 
 .sp-landing .sp-ribbon {

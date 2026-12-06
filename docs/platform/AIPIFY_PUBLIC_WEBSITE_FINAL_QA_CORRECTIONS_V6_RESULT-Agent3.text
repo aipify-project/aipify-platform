@@ -1,0 +1,54 @@
+AIPIFY_PUBLIC_WEBSITE_FINAL_QA_CORRECTIONS_V6 — RESULT (Agent 3)
+Date: 2026-12-06
+Branch: agent/public-website-final-qa-corrections-v6-20261206
+Baseline: origin/main @ 664e68eea
+
+SCOPE
+Public website QA corrections after #894. No SQL. No Stripe activation.
+No Website Kompis Public Chain edits.
+
+PUBLIC WRAPPER
+Token/class: `.kompis-web-sales-shell` with `--sales-content-max: 1280px`
+padding-inline: clamp(16px, 2.8vw, 36px)
+Home approved `--max: 1240px` remains for legacy approved-home CSS only.
+Growth Partners `/growth-partners` now uses sales shell (1280) — removed nested
+`max-w-[1120px]` and inner `containerWide` horizontal wrappers.
+
+CTA MATRIX (Kompis Web)
+| Plan     | Destination |
+|----------|-------------|
+| Free     | /start?product=kompis_web&plan=free |
+| Standard | /start?product=kompis_web&plan=standard |
+| Pro      | /start?product=kompis_web&plan=pro |
+
+CTA MATRIX (Sales Partner capacity)
+| Plan | Destination |
+|------|-------------|
+| 10 / 50 / 100 / 250 | existing interest href with level preselected (fail-closed; no payment) |
+
+DIRECT CHECKOUT: NO (Agent 1 gate)
+KOMPIS_RETRIEVAL_VERIFIED: BLOCKED for live published FAQ proof — code routes
+anonymous ask through Platform Kompis workspace=public / public_aipify only.
+Agent 5 owns publication. Isolation unit tests PASS.
+
+PUBLIC KOMPIS
+Component: PublicAipifyKompisMount → PlatformKompisAssistantMount
+API: POST /api/platform-kompis/ask
+Core: resolvePlatformKompisAskAccess(public) anonymous + retrieval audience public_aipify
+Layouts: app/(kompis-sales)/layout.tsx + app/(marketing)/layout.tsx
+Legacy WebsiteCompanionAssistant removed from both public layouts.
+
+SCREENSHOT ISSUES
+1 Public width / Growth Partners: CODE_PASS (visual browser SSO often blocked)
+2 Sales Partner pricing alignment: CODE_PASS
+3 Kompis Web pricing ribbon/intro: CODE_PASS
+4 Ditt kontrollsenter clipping: CODE_PASS
+5 Language wash touched surfaces: CODE_PASS (en/no + public suggestion keys all 7)
+6 Public Kompis runtime: CODE_PASS / RETRIEVAL live FAQ: BLOCKED (Agent 5)
+
+STATUS
+CODE_LIVE: pending merge
+VISUAL_QA: BLOCKED (Preview SSO / no owner visual session in agent)
+CHECKOUT_OPERATIONAL: NO
+KOMPIS_RETRIEVAL_VERIFIED: BLOCKED (publication dependency)
+OVERALL_COMPLETE: pending green checks + merge + LIVE aliases
