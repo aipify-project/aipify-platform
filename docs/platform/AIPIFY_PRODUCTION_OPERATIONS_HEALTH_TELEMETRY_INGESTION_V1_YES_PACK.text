@@ -1,0 +1,47 @@
+AIPIFY — PRODUCTION YES PACK (SEALED — NOT APPLIED)
+TITLE: Operations Health telemetry ingestion capacity V1 (Production install)
+EXACT_OWNER_YES_TOKEN: YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
+ENVIRONMENT: Production only — `qbcqoixhrvhnuwphefvw`
+STATUS: Awaiting exact owner YES · SQL_APPLIED=false · INGESTION_ACTIVATION=false
+PREREQUISITE: Staging capacity apply PASS (YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1)
+
+## Purpose
+Install the same additive telemetry schema/RPCs on Production with ingestion_enabled remaining false until a separate Production activation YES.
+
+## Exact YES token
+YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1
+
+Optional:
+  environment=production
+  project=qbcqoixhrvhnuwphefvw
+  sha256_forward=6f8a5bb2e05a08892f7e7299ca9fbf92961e582ddfd22ff76c0c2f62cbaabef5
+  sha256_rollback=65eda99179815ad34be1011520935b6d42398ab6bcbf046ab6c0f76ab5f299b8
+  sha256_verify=15bf0426282db67408dfa30bced1635e8622f8f9ee45060160efa4d711f42bd1
+  ingestion_activation=NO
+  synthetic_metrics=NO
+  pilot=NO
+  page_studio=NO
+
+## Immutable commit
+703d30b7f9a909877247117a335cfd29045c1475
+
+## Candidates (SHA256)
+```
+6f8a5bb2e05a08892f7e7299ca9fbf92961e582ddfd22ff76c0c2f62cbaabef5  docs/platform/sql-candidates/20261206012000_production_operations_health_telemetry_ingestion_v1.sql
+65eda99179815ad34be1011520935b6d42398ab6bcbf046ab6c0f76ab5f299b8  docs/platform/sql-candidates/20261206012000_production_operations_health_telemetry_ingestion_v1_rollback.sql
+15bf0426282db67408dfa30bced1635e8622f8f9ee45060160efa4d711f42bd1  docs/platform/sql-candidates/20261206012000_production_operations_health_telemetry_ingestion_v1_verify.sql
+```
+
+## Dependency order
+1. Staging capacity LIVE — DONE
+2. Optional Staging activation YES (recommended before Production traffic)
+3. THIS Production capacity install (gate OFF)
+4. Separate Production activation YES later
+5. Page Studio remains queued
+
+## Explicit non-authority
+- No apply without exact YES token
+- No ingestion_enabled=true from this pack
+- No webhook/secret/pilot/Page Studio
+
+END OF YES PACK.
