@@ -1,32 +1,39 @@
-import GrowthPartnerBusinessModelSection from "./GrowthPartnerBusinessModelSection";
-import GrowthPartnerCertificationSection from "./GrowthPartnerCertificationSection";
+import GrowthPartnerBenefitsSection from "./GrowthPartnerBenefitsSection";
 import GrowthPartnerCommissionSection from "./GrowthPartnerCommissionSection";
 import GrowthPartnerFaqAccordion from "./GrowthPartnerFaqAccordion";
 import GrowthPartnerFinalCta from "./GrowthPartnerFinalCta";
 import GrowthPartnerHeroWithForm from "./GrowthPartnerHeroWithForm";
 import GrowthPartnerJourney from "./GrowthPartnerJourney";
 import GrowthPartnerPortalPreview from "./GrowthPartnerPortalPreview";
+import GrowthPartnerProductsSection from "./GrowthPartnerProductsSection";
 import GrowthPartnerRequirementsSection from "./GrowthPartnerRequirementsSection";
-import GrowthPartnerSplitSection from "./GrowthPartnerSplitSection";
 import type { GrowthPartnersPageContentProps } from "./types";
 
 export type { GrowthPartnersPageRedesignLabels as GrowthPartnersPageLabels } from "./types";
 
-export default function GrowthPartnersPageContent({ labels, verificationLabels }: GrowthPartnersPageContentProps) {
+type Props = GrowthPartnersPageContentProps & {
+  locale: string;
+};
+
+export default function GrowthPartnersPageContent({
+  labels,
+  verificationLabels,
+  locale,
+}: Props) {
   return (
     <div className="text-[#1f2235]">
       <GrowthPartnerHeroWithForm labels={labels} verificationLabels={verificationLabels} />
-      <div className="space-y-2 pb-4">
-        <GrowthPartnerSplitSection split={labels.split} />
-        <GrowthPartnerPortalPreview portal={labels.portalPreview} />
+      <div className="pb-4">
+        <GrowthPartnerBenefitsSection benefits={labels.benefits} />
+        <GrowthPartnerProductsSection products={labels.products} />
         <GrowthPartnerJourney journey={labels.journey} />
-        <GrowthPartnerCertificationSection
-          certification={labels.certification}
-          partnerAdvisor={labels.partnerAdvisor}
+        <GrowthPartnerCommissionSection commission={labels.commission} locale={locale} />
+        <GrowthPartnerPortalPreview portal={labels.portalPreview} />
+        <GrowthPartnerRequirementsSection
+          requirements={labels.requirements}
+          support={labels.support}
+          distinctFromSalesPartner={labels.distinctFromSalesPartner}
         />
-        <GrowthPartnerCommissionSection commission={labels.commission} />
-        <GrowthPartnerRequirementsSection requirements={labels.requirements} />
-        <GrowthPartnerBusinessModelSection businessModel={labels.businessModel} />
         <GrowthPartnerFaqAccordion faq={labels.faq} />
         <GrowthPartnerFinalCta finalCta={labels.finalCta} />
       </div>

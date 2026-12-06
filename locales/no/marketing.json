@@ -50,7 +50,7 @@
     "security": "Sikkerhet",
     "pilot": "Pilot",
     "knowledge": "Kunnskapssenter",
-    "growthPartners": "Growth Partners",
+    "growthPartners": "Bli selger for Aipify",
     "earlyAccess": "Tidlig tilgang",
     "bookDemo": "Bestill demo",
     "contact": "Kontakt",
@@ -93,7 +93,7 @@
     "contact": "Kontakt",
     "earlyAccess": "Tidlig tilgang",
     "bookDemo": "Bestill demo",
-    "growthPartners": "Growth Partners",
+    "growthPartners": "Bli selger for Aipify",
     "copyright": "Aipify Group AS. Alle rettigheter reservert.",
     "privacyNote": "Aipify bistår ansatte. Aipify overvåker ikke skjermer, tastetrykk, private filer eller nettleserhistorikk.",
     "languageRegion": "Språk og region",
@@ -514,7 +514,7 @@
   "primaryCtas": {
     "bookDemo": "Book demo",
     "earlyAccess": "Be om tidlig tilgang",
-    "growthPartners": "Bli Growth Partner",
+    "growthPartners": "Bli selger for Aipify",
     "seeHowItWorks": "Se hvordan det fungerer"
   },
   "categoryStatement": {
@@ -3004,7 +3004,7 @@
     "subtitle": "Utforsk en demonstrasjon, be om tidlig tilgang, eller lær om Growth Partner-programmet.",
     "bookDemo": "Book demo",
     "earlyAccess": "Be om tidlig tilgang",
-    "growthPartners": "Bli Growth Partner"
+    "growthPartners": "Bli selger for Aipify"
   },
   "growthPartners": {
     "meta": {
@@ -5388,7 +5388,7 @@
           "description": "Profesjonelt Growth Partner-program — sertifisering, attribusjon og B2B-partnerskap med Aipify."
         },
         "cta": {
-          "primary": "Bli Growth Partner",
+          "primary": "Bli selger for Aipify",
           "secondary": "Kontakt partnerskap",
           "primaryHref": "/growth-partners",
           "secondaryHref": "/contact"
@@ -7183,46 +7183,35 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Representer godkjente Aipify-produkter",
-      "description": "Søk om å bli Aipify Growth Partner. Presenter produkter som er publisert og godkjent for Growth Partners i den sentrale Core-katalogen, under partneravtalen."
+      "title": "Aipify selgerprogram — Bli Aipify-selger",
+      "description": "Søk gratis om å bli Aipify-selger. Representer godkjente Aipify-produkter, fullfør opplæring og tjen engangsprovisjon på kvalifiserte salg."
     },
     "breadcrumbs": {
       "home": "Hjem",
-      "current": "Growth Partners"
+      "current": "Aipify selgerprogram"
     },
     "hero": {
-      "eyebrow": "AIPIFY GROWTH PARTNER",
-      "headline": "Bli Aipify-partner. Hjelp bedrifter med smartere kundeservice og intern kunnskap.",
-      "copy": "Driver du et selskap eller et enkeltpersonforetak? Søk om å bli Growth Partner, presenter produkter som er publisert og godkjent for Aipify Growth Partners i den sentrale Core-katalogen, og tjen engangsprovisjon på kvalifiserte salg under partneravtalen.",
+      "eyebrow": "AIPIFY SELGERPROGRAM",
+      "headline": "Bli selger for Aipify",
+      "copy": "Hjelp bedrifter med å finne smarte digitale løsninger, bygg ditt eget salgsarbeid og tjen provisjon på kvalifiserte salg av Aipifys produkter.",
+      "freeBadge": "Gratis å bli selger – ingen registreringsavgift.",
+      "supportingLine": "Du får tilgang til salgsverktøy, opplæring og godkjent markedsmateriell etter nødvendig godkjenning.",
+      "primaryCta": "Bli selger for Aipify",
+      "secondaryCta": "Se hvordan det fungerer",
       "keyPoints": [
         {
-          "text": "Representer kun produkter som er publisert og godkjent for Aipify Growth Partners i den sentrale Core-katalogen — ikke alle katalogvarer eller ikke-lanserte funksjoner."
+          "text": "Gratis søknad — ingen registreringsavgift"
         },
         {
-          "text": "Drift som registrert virksomhet eller enkeltpersonforetak (ENK) — gjennomfør vurdering og eventuell påkrevd sertifisering før salgsrettigheter."
+          "text": "Provisjon på kvalifiserte salg av godkjente produkter"
         },
         {
-          "text": "Engangsprovisjon på kvalifiserte salg. Inntekt er ikke garantert. Utbetaling følger gjeldende partneravtale."
+          "text": "Opplæring, selgerverktøy og støtte etter godkjenning"
         }
-      ],
-      "trustStatus": [
-        "Selskap eller enkeltpersonforetak",
-        "Søknadsvurdering",
-        "Partneravtale",
-        "Provisjon på kvalifiserte salg"
-      ],
-      "whatHappensNext": {
-        "title": "Hva skjer videre",
-        "steps": [
-          "Send inn søknaden med registrerte virksomhetsopplysninger.",
-          "Aipify vurderer søknaden din og bekrefter neste steg.",
-          "Fullfør Academy-moduler, eksamen og sertifisering når det kreves for produktene du skal representere.",
-          "Etter godkjenning og sertifisering bruker du personlige salgslenker og partnerverktøy for godkjente produkter."
-        ]
-      }
+      ]
     },
     "form": {
-      "title": "Søk om å bli Growth Partner",
+      "title": "Søk om å bli Aipify-selger",
       "stepAbout": "Om deg",
       "stepBusiness": "Virksomhet",
       "stepAccount": "Konto",
@@ -7283,7 +7272,7 @@
       "checkboxInfoAccurate": "Jeg bekrefter at opplysningene jeg oppgir er korrekte.",
       "checkboxTerms": "Jeg godtar",
       "termsLinkLabel": "vilkårene for Growth Partner",
-      "submit": "Søk om å bli Growth Partner",
+      "submit": "Søk om å bli Aipify-selger",
       "submitting": "Sender søknaden din…",
       "errorGeneric": "Noe gikk galt. Prøv igjen.",
       "errorPasswordMismatch": "Passordene må være like og minst 8 tegn.",
@@ -7300,7 +7289,7 @@
         "Bruk Kontakt support hvis du har spørsmål under onboarding."
       ],
       "successContact": "Spørsmål? Bruk Kontakt support — Aipify svarer med tydelige neste steg.",
-      "successPortalCta": "Fortsett til Growth Partner-arbeidsområdet",
+      "successPortalCta": "Fortsett til selgerarbeidsflaten",
       "errorExistingAccount": "Det finnes allerede en konto med denne e-postadressen. Logg inn med passordet ditt for å fortsette denne søknaden.",
       "errorEmailConfirmRequired": "Bekreft e-postadressen din fra meldingen vi sendte, og logg deretter inn for å fullføre Growth Partner-søknaden.",
       "errorSignInRequired": "Logg inn med Aipify-kontoen din for å sende inn denne søknaden.",
@@ -7312,7 +7301,8 @@
         "strong": "Sterkt passord",
         "match": "Passordene er like",
         "mismatch": "Passordene er ikke like"
-      }
+      },
+      "intro": "Fortell oss litt om deg og virksomheten din. Vi vurderer søknaden og gir deg beskjed om neste steg."
     },
     "split": {
       "youBuild": {
@@ -7338,117 +7328,78 @@
       }
     },
     "portalPreview": {
-      "title": "Partnerarbeidsområde (illustrasjon)",
-      "subtitle": "Kun illustrasjon — ikke ekte partnerdata. Faktisk Academy, salgslenker, leads, provisjoner og materiell vises etter godkjenning og tilgang.",
+      "title": "Selgerarbeidsflaten din",
+      "subtitle": "Godkjente selgere får tilgang til salgslenker, resultater, ressurser og Academy etter tilgangsnivå.",
+      "chromeLabel": "Selgerpanel",
+      "illustrationCaption": "Illustrerende oppsett — ikke live private data.",
       "tabs": {
-        "leads": "Leads",
-        "commissions": "Provisjoner",
-        "certification": "Sertifisering",
+        "leads": "Aktivitet",
+        "commissions": "Provisjon",
+        "certification": "Academy",
         "resources": "Ressurser"
       },
-      "previewNote": "Illustrasjon — kun eksempeltekster. Ikke ekte tall og ikke kundedata.",
       "leads": {
-        "heading": "Lead-pipeline",
+        "heading": "Salgsaktivitet",
         "rows": [
           {
-            "label": "Nye henvendelser",
-            "value": "Illustrasjon"
+            "label": "Personlige lenker",
+            "value": "Tilgjengelig etter godkjenning"
           },
           {
-            "label": "Under vurdering",
-            "value": "Illustrasjon"
+            "label": "Resultater",
+            "value": "Sporbart i panelet"
           },
           {
-            "label": "Kvalifisert",
-            "value": "Illustrasjon"
-          },
-          {
-            "label": "Attribuerte kunder",
-            "value": "Illustrasjon"
+            "label": "Provisjonsstatus",
+            "value": "Synlig når kvalifisert"
           }
         ]
       },
       "commissions": {
-        "heading": "Provisjonsoversikt",
+        "heading": "Provisjon",
         "rows": [
           {
-            "label": "Kvalifiserte salg",
-            "value": "Spores etter godkjenning"
-          },
-          {
-            "label": "Opptjent provisjon",
-            "value": "Etter kvalifiseringsregler"
-          },
-          {
-            "label": "Utbetalingsstatus",
-            "value": "Manuelt etter avtale"
-          },
-          {
-            "label": "Korreksjoner",
-            "value": "Refusjoner / tilbakeføringer med historikk"
+            "label": "Status",
+            "value": "Etter avtale"
           }
         ]
       },
       "certification": {
-        "heading": "Sertifiseringsfremdrift",
+        "heading": "Academy",
         "modules": [
           {
-            "name": "Grunnleggende om godkjente produkter",
-            "status": "Påkrevd når tilbudt"
-          },
-          {
-            "name": "Academy-moduler og eksamen",
-            "status": "Påkrevd når tilbudt"
-          },
-          {
-            "name": "Ansvarlig salg og grunnleggende sikkerhet",
-            "status": "Påkrevd når tilbudt"
-          },
-          {
-            "name": "Salgslenker og materiell",
-            "status": "Etter sertifisering"
+            "name": "Nødvendig opplæring",
+            "status": "Påkrevd"
           }
         ]
       },
       "resources": {
-        "heading": "Partnerressurser",
+        "heading": "Ressurser",
         "items": [
-          "Oversikter over godkjente produkter fra Growth Partner-katalogen",
-          "Academy-moduler og eksamen (når tilbudt)",
-          "Personlige salgslenker etter sertifisering",
-          "Markedsmateriell (når publisert for partnere)",
-          "Provisjonsoversikt i partnerarbeidsområdet",
-          "Oversikt over partneravtalen"
+          "Godkjent produktmateriell",
+          "Salgslenker",
+          "Støtteveiledning"
         ]
-      },
-      "chromeLabel": "Growth Partner-arbeidsområde (illustrasjon)"
+      }
     },
     "journey": {
-      "title": "Slik fungerer partnerskapet",
+      "title": "Fra søknad til første salg",
       "steps": [
         {
-          "title": "Søk",
-          "description": "Send inn opplysninger om selskapet eller enkeltpersonforetaket i den veiledede søknaden på denne siden."
+          "title": "Søk gratis",
+          "description": "Send inn søknaden med virksomhetsopplysninger. Det er ingen registreringsavgift."
         },
         {
-          "title": "Vurdering",
-          "description": "Aipify vurderer søknaden din i Platform Admin mot gjeldende partnerkrav."
+          "title": "Vurdering og opplæring",
+          "description": "Aipify vurderer søknaden, og nødvendig salgsopplæring starter."
         },
         {
-          "title": "Academy",
-          "description": "Fullfør påkrevde Academy-moduler, eksamen og sertifisering for de godkjente produktene du skal representere."
+          "title": "Bli godkjent",
+          "description": "Fullfør sertifisering og få salgsrettigheter når du er godkjent."
         },
         {
-          "title": "Godkjenning",
-          "description": "Salgsrettigheter følger etter vellykket vurdering og sertifisering — ikke før. Denne søknaden oppretter ikke en betalt kundelisens."
-        },
-        {
-          "title": "Representer",
-          "description": "Presenter kun produkter fra Core-katalogen som er godkjent for Growth Partners, med personlige salgslenker og godkjent materiell."
-        },
-        {
-          "title": "Tjen",
-          "description": "Engangsprovisjon på kvalifiserte salg. Ingen fornyelsesprovisjon. Inntekt er ikke garantert. Utbetaling er manuell i henhold til partneravtalen."
+          "title": "Start salget",
+          "description": "Bruk selgerpanelet, personlige lenker og godkjent materiell."
         }
       ]
     },
@@ -7468,77 +7419,75 @@
       "note": "Onboarding dekker posisjonering av godkjente, leverte produkter. Planlagte eller ikke-operative funksjoner må ikke selges som tilgjengelige. Sertifisering innebærer ikke offentlig, statlig eller uavhengig profesjonell autorisasjon."
     },
     "commission": {
-      "title": "Provisjon og attribusjon",
-      "intro": "Provisjon er et engangsbeløp per kvalifisert salg. Satsen kan være et fast beløp eller en prosentandel når produktet er konfigurert slik i Core. Prosentandeler gjelder faktisk netto betalt ekskl. MVA etter rabatter. Denne siden publiserer ikke konkrete satser.",
-      "rulesTitle": "Slik fungerer provisjon",
+      "title": "Tjen provisjon på kvalifiserte salg",
+      "intro": "Du får avtalt engangsprovisjon når et salg oppfyller vilkårene. Det er ingen løpende provisjon på fornyelser. Faktiske satser og utbetaling følger gjeldende selgeravtale.",
+      "rulesTitle": "Slik fungerer kvalifikasjon",
       "rules": [
-        "Engangsprovisjon per kvalifisert salg — ingen løpende fornyelsesprovisjon.",
-        "Fast beløp eller prosentandel når produktet er konfigurert slik i Core.",
-        "Prosentandel av faktisk netto betalt ekskl. MVA, etter rabatter.",
-        "Månedlige abonnement: registreres ved salg; opptjenes etter den andre vellykkede betalte perioden.",
-        "Årlige abonnement: opptjenes etter den første bekreftede årsbetalingen.",
-        "Engangskjøp: opptjenes etter bekreftet betaling når salget kvalifiserer.",
-        "Refusjoner og tilbakeføringer (chargebacks) korrigerer provisjonsstatus; historikk beholdes.",
-        "Utbetaling er manuell etter gjeldende partneravtale — ikke automatisk."
+        "Engangsprovisjon på kvalifiserte verifiserte produktsalg — ikke rekrutteringsbelønning.",
+        "Månedlige abonnementer kvalifiserer typisk etter andre vellykkede betalte periode.",
+        "Årlige abonnementer kvalifiserer typisk etter første bekreftede årsbetaling.",
+        "Engangskjøp kvalifiserer etter verifisert kvalifiserende betaling.",
+        "Refusjoner og chargebacks justerer provisjonsstatus; historikk beholdes.",
+        "Utbetalinger er manuelle etter selgeravtalen. Gratisplaner gir ikke provisjon.",
+        "Det er ingen provisjon for å rekruttere andre selgere.",
+        "Inntekt er ikke garantert — resultatet avhenger av kvalifiserte salg og gjeldende avtale."
       ],
       "lifecycleTitle": "Fra salg til utbetaling",
       "lifecycleStages": [
-        "Kunden attribueres til partnerkontoen din",
-        "Salget registreres mot kvalifiseringsreglene",
-        "Provisjon opptjenes når betalingsreglene er oppfylt",
-        "Status korrigeres ved refusjon eller tilbakeføring",
-        "Manuell gjennomgang av utbetaling etter partneravtalen",
-        "Utbetaling til din registrerte virksomhet"
+        "Verifisert kvalifiserende salg",
+        "Provisjon registreres som ventende eller kvalifisert",
+        "Justering etter refusjon ved behov",
+        "Manuell utbetaling etter avtale"
       ],
-      "exampleTitle": "Hva du ser i partnerarbeidsområdet",
+      "exampleTitle": "Illustrerende eksempel",
       "exampleRows": [
         {
-          "label": "Attribusjonsstatus",
-          "value": "Synlig etter godkjenning"
+          "label": "Hypotetiske kvalifiserte salg",
+          "value": "Du fyller inn"
         },
         {
-          "label": "Provisjonsgrunnlag",
-          "value": "Per produktkonfigurasjon i Core"
+          "label": "Hypotetisk provisjon per salg",
+          "value": "Du fyller inn"
         },
         {
-          "label": "Opptjeningsregler",
-          "value": "Månedlig / årlig / engangs som beskrevet over"
-        },
-        {
-          "label": "Utbetaling",
-          "value": "Manuell — ikke automatisk"
+          "label": "Resultat",
+          "value": "Kun illustrasjon"
         }
       ],
-      "disclaimer": "Ingen inntektsgaranti. Eksakte beløp følger produktkonfigurasjon og gjeldende partneravtale. Uverifiserte juridiske påstander eller påstander om utbetaling publiseres ikke som endelige her."
+      "disclaimer": "Inntekt er ikke garantert. Faktisk provisjon avhenger av kvalifiserte salg og gjeldende avtale.",
+      "calculator": {
+        "title": "Beregn et eksempel på provisjon",
+        "salesLabel": "Hypotetiske kvalifiserte salg / måned",
+        "amountLabel": "Hypotetisk provisjon per salg (NOK)",
+        "monthlyTotal": "Illustrerende månedstotal",
+        "annualTotal": "Illustrerende årstotal",
+        "computeHint": "Skriv inn dine egne hypotetiske tall. Ingen standardsats hevdes.",
+        "disclaimer": "Dette er et regneeksempel, ikke en inntektsprognose. Inntekt er ikke garantert. Faktisk provisjon avhenger av kvalifiserte salg og gjeldende avtale."
+      }
     },
     "requirements": {
-      "title": "Krav",
+      "title": "Hvem kan bli selger?",
+      "copy": "Programmet er for registrerte selskaper og enkeltpersonforetak som ønsker å representere Aipify profesjonelt. Søknaden vurderes, og nødvendig opplæring og godkjenning må være fullført før salgsrettigheter gis. Dette er et selvstendig provisjonsbasert samarbeid, ikke en ansettelse.",
       "cards": [
         {
-          "title": "Registrert selskap eller enkeltpersonforetak",
-          "body": "Søk som selskap eller enkeltpersonforetak (ENK) med gyldige registreringsopplysninger for ditt land."
+          "title": "Registrert virksomhet",
+          "body": "Registrert selskap eller enkeltpersonforetak kreves."
         },
         {
-          "title": "Sertifisering påkrevd",
-          "body": "Fullfør Aipify-opplæring og sertifisering før aktive salgsrettigheter gis."
+          "title": "Vurdering og sertifisering",
+          "body": "Søknader vurderes. Nødvendig opplæring må fullføres før salgsrettigheter gis."
         },
         {
           "title": "Profesjonell opptreden",
-          "body": "Representer Aipify Group AS profesjonelt og følg retningslinjene for merkevare og styring."
-        },
-        {
-          "title": "Transparent rapportering",
-          "body": "Før nøyaktige oversikter over din selvstendige virksomhets skatte- og rapporteringsplikter."
+          "body": "Selgere følger gjeldende selgeravtale og profesjonelle standarder."
         }
       ],
       "checklistTitle": "Før du søker",
       "checklistItems": [
-        "Selskap eller enkeltpersonforetak med gyldige registreringsopplysninger",
-        "Forståelse av at godkjenning kreves før du kan selge",
-        "Forpliktelse til korrekte opplysninger og profesjonell representasjon",
-        "Aksept av vilkårene for Growth Partner"
-      ],
-      "copy": "Gyldig registrering og godkjenning kreves før salgsrettigheter gis. Aipify garanterer ikke inntekt — inntjening avhenger av din aktivitet og partneravtalen."
+        "Bekreft at du driver som registrert virksomhet eller enkeltpersonforetak",
+        "Vær klar til å fullføre nødvendig opplæring",
+        "Gå gjennom selgeravtalen når den er tilgjengelig"
+      ]
     },
     "businessModel": {
       "title": "Selvstendig forretningsmodell",
@@ -7577,51 +7526,59 @@
       "title": "Ofte stilte spørsmål",
       "items": [
         {
-          "question": "Hva er en Aipify Growth Partner?",
-          "answer": "Et registrert selskap eller enkeltpersonforetak som søker om å presentere produkter godkjent for Growth Partners i Core-katalogen og tjene engangsprovisjon på kvalifiserte salg under partneravtalen — ikke et enkelt affiliate-lenkeprogram."
+          "question": "Er det gratis å bli selger?",
+          "answer": "Ja. Det er ingen søknads- eller registreringsavgift for å bli selger. Tredjepartskostnader utenfor Aipify dekkes ikke."
         },
         {
-          "question": "Er dette et affiliate- eller henvisningsprogram?",
-          "answer": "Nei. Growth Partners driver registrerte virksomheter, gjennomfører påkrevd vurdering og sertifisering, og bygger langsiktige kunderelasjoner under partnervilkår."
+          "question": "Må jeg ha et firma?",
+          "answer": "Ja. Eksisterende krav om registrert selskap eller enkeltpersonforetak gjelder."
         },
         {
-          "question": "Hva kreves for å søke?",
-          "answer": "Oppgi korrekte registreringsopplysninger for selskap eller enkeltpersonforetak, godta vilkårene for Growth Partner, og gjennomfør vurdering og eventuell påkrevd Academy-sertifisering før salgsrettigheter."
+          "question": "Er dette en ansettelse?",
+          "answer": "Nei. Dette er et selvstendig provisjonsbasert selgersamarbeid under avtale."
         },
         {
-          "question": "Hvilke produkter kan jeg presentere?",
-          "answer": "Kun produkter som er publisert og godkjent for Aipify Growth Partners i den sentrale Core-katalogen. Ikke presenter ikke-lanserte eller ikke-operative funksjoner som tilgjengelige."
+          "question": "Hva kan jeg selge?",
+          "answer": "Kun produkter som er godkjent for Aipify selgerprogram. Tilgjengelighet følger publisert katalog."
         },
         {
-          "question": "Når kan jeg begynne å selge?",
-          "answer": "Salgsrettigheter følger søknadsvurdering og eventuell påkrevd sertifisering. Inntil da skal du ikke presentere deg som godkjent, aktiv selger for Aipify. Denne søknaden oppretter ikke en betalt kundelisens."
+          "question": "Når kan jeg begynne?",
+          "answer": "Etter søknadsvurdering og nødvendig opplæring, sertifisering og godkjenning."
         },
         {
-          "question": "Hvordan håndteres provisjon?",
-          "answer": "Engangsprovisjon per kvalifisert salg. Fast beløp eller prosentandel per produktkonfigurasjon; prosentandeler av netto betalt ekskl. MVA etter rabatter. Regler for månedlig, årlig og engangsopptjening er beskrevet over. Ingen fornyelsesprovisjon. Utbetaling er manuell. Refusjoner og tilbakeføringer korrigerer status med historikk."
+          "question": "Hvordan tjener jeg provisjon?",
+          "answer": "Avtalt engangsprovisjon for kvalifiserte verifiserte produktsalg. Ingen rekrutteringsprovisjon og ingen løpende provisjon på fornyelser."
         },
         {
-          "question": "Eier jeg kundene jeg tar med?",
-          "answer": "Kundekontoer administreres på Aipify Platform. Partnere får attribusjon og provisjon i henhold til partneravtalen."
+          "question": "Når opptjenes provisjonen?",
+          "answer": "Månedlige planer typisk etter andre vellykkede betalte periode; årlig etter første bekreftede årsbetaling; engangssalg etter kvalifiserende verifisert betaling. Utbetaling er separat og manuell etter avtale."
         },
         {
-          "question": "Hvilken støtte gir Aipify?",
-          "answer": "Veiledning fra Partner Success Team via Kontakt support. Academy, salgslenker, leads, provisjonsoversikt og materiell avhenger av hva som er aktivert etter godkjenning."
+          "question": "Hva skjer ved refusjon?",
+          "answer": "Provisjonsstatus justeres etter reglene. Historikk beholdes."
         },
         {
-          "question": "Kan enkeltpersonforetak (ENK) søke?",
-          "answer": "Ja. Selskaper og enkeltpersonforetak kan søke når de oppfyller registrerings- og partnerkravene."
+          "question": "Får jeg salgsverktøy?",
+          "answer": "Godkjente selgere får tilgjengelig selgerpanel, personlige lenker, ressurser og relevant opplæring etter tilgang."
         },
         {
-          "question": "Hvordan kommer jeg i gang?",
-          "answer": "Fullfør søknaden på denne siden med identiteten fra Aipify-kontoen din. Aipify vurderer innsendingen og bekrefter neste steg."
+          "question": "Er dette det samme som Sales Partner?",
+          "answer": "Nei. Aipify-selgere representerer Aipifys produkter. Sales Partner er et produkt for bedrifter som styrer egne selgernettverk."
+        },
+        {
+          "question": "Hvordan får jeg hjelp?",
+          "answer": "Bruk Aipifys autoriserte supportkanal og tilgjengelig selgerveiledning."
+        },
+        {
+          "question": "Er inntekten garantert?",
+          "answer": "Nei. Inntekt avhenger av kvalifiserte salg og gjeldende avtale."
         }
       ]
     },
     "finalCta": {
-      "title": "Klar for å bli partner med Aipify?",
-      "subtitle": "Søk som Growth Partner for godkjente produkter i Core-katalogen. Engangsprovisjon følger partneravtalen — inntekt er ikke garantert.",
-      "primary": "Søk om å bli Growth Partner",
+      "title": "Klar til å selge Aipifys produkter?",
+      "subtitle": "Ta første steg i dag. Det er gratis å bli selger, og du kan søke direkte her.",
+      "primary": "Bli selger for Aipify",
       "secondary": "Kontakt support"
     },
     "partnerAdvisor": {
@@ -7640,7 +7597,81 @@
         "Orientering om godkjente katalogprodukter"
       ]
     },
-    "footerNote": "Aipify Group AS · Bergen, Norge"
+    "footerNote": "Selgerprogrammet administreres under eksisterende Growth Partners-avtale der dette er juridisk påkrevd.",
+    "benefits": {
+      "title": "Alt du trenger for å komme i gang",
+      "items": [
+        {
+          "icon": "commission",
+          "title": "Tjen provisjon",
+          "body": "Få avtalt engangsprovisjon på kvalifiserte salg av godkjente produkter."
+        },
+        {
+          "icon": "academy",
+          "title": "Lær med Aipify",
+          "body": "Gjennomfør nødvendig salgsopplæring og sertifisering."
+        },
+        {
+          "icon": "dashboard",
+          "title": "Ditt eget selgerpanel",
+          "body": "Følg salgsaktiviteten din og se status på provisjonen."
+        },
+        {
+          "icon": "links",
+          "title": "Personlige salgslenker",
+          "body": "Del godkjente produkter med potensielle kunder."
+        },
+        {
+          "icon": "marketing",
+          "title": "Markedsmateriell",
+          "body": "Bruk godkjente produktbilder og salgstekster."
+        },
+        {
+          "icon": "support",
+          "title": "Hjelp når du trenger det",
+          "body": "Få veiledning fra Aipify gjennom tilgjengelige støttekanaler."
+        },
+        {
+          "icon": "flexible",
+          "title": "Fleksibelt salgsarbeid",
+          "body": "Bygg salgsarbeidet ditt som selvstendig virksomhet innenfor gjeldende vilkår."
+        },
+        {
+          "icon": "products",
+          "title": "Produkter som hjelper bedrifter",
+          "body": "Presenter godkjente Aipify-løsninger som passer kundens behov."
+        }
+      ]
+    },
+    "products": {
+      "title": "Produkter du kan representere",
+      "body": "Godkjente selgere kan representere Aipify-produkter som er publisert og godkjent for selgerprogrammet. Tilgjengelighet følger den publiserte offentlige katalogen.",
+      "items": [
+        {
+          "name": "Kompis Web",
+          "body": "Nettsidehjelper for besøksspørsmål basert på godkjent sidekunnskap.",
+          "href": "/#product"
+        },
+        {
+          "name": "Sales Partner",
+          "body": "Et produkt bedrifter kan lisensiere for egne selgernettverk — adskilt fra å bli Aipify-selger.",
+          "href": "/sales-partner"
+        },
+        {
+          "name": "Aipify-pakker",
+          "body": "Se publiserte offentlige produktpakker og kapasitet på prissiden.",
+          "href": "/#pricing"
+        }
+      ],
+      "footnote": "Individuell produkttilgang bekreftes etter godkjenning. Siden finner ikke på upubliserte tilbud eller priser."
+    },
+    "support": {
+      "title": "Vi hjelper deg i gang",
+      "body": "Spørsmål om Aipify selgerprogram kan sendes via Aipify support.",
+      "cta": "Kontakt support",
+      "href": "/contact/support"
+    },
+    "distinctFromSalesPartner": "Aipify selgerprogram rekrutterer selvstendige selgere for Aipifys produkter. Sales Partner er et separat kommersielt produkt for bedrifter som bygger egne selgernettverk."
   },
   "knowledgePageRedesign": {
     "hero": {
@@ -8733,7 +8764,7 @@
       "contact": "Kontakt",
       "home": "Aipify hjem",
       "tagline": "Aipify works for you",
-      "becomeSeller": "Bli selger"
+      "becomeSeller": "Bli selger for Aipify"
     },
     "start": {
       "metaTitle": "Start gratis | Kompis Web",
@@ -8769,11 +8800,11 @@
       "selectedPlanPro": "Valgt pakke: Pro — fortsett for å opprette arbeidsområdet"
     },
     "growthPartners": {
-      "title": "Aipify Growth Partners",
-      "body": "Uavhengige partnere kan søke, fullføre opplæring og sertifisering, dele godkjente salgslenker og tjene provisjon på kvalifiserte betalte produktsalg — aldri på gratisplaner.",
-      "commissionNote": "Provisjon er produktspesifikk og utbetales først etter kvalifiserende bekreftede betalinger. Det er ikke garantert inntekt, ansettelse eller livstidsprovisjon.",
-      "cta": "Bli selger",
-      "learnMore": "Les mer om Growth Partners",
+      "title": "Aipify selgerprogram",
+      "body": "Bli Aipify-selger gratis. Representer godkjente Aipify-produkter og tjen provisjon på kvalifiserte salg — adskilt fra Sales Partner-produktet.",
+      "commissionNote": "Gratis å søke. Ingen registreringsavgift.",
+      "cta": "Bli selger for Aipify",
+      "learnMore": "Les om selgerprogrammet",
       "certifiedPartnerCta": "Sertifisert Sales Partner",
       "certifiedPartnerNote": "Ser du etter Aipify Group AS sitt sertifiserte Sales Partner-program? Det er en egen rekrutteringsvei — ikke Growth Partners-søknaden."
     }
@@ -9028,7 +9059,7 @@
       "salesPartner": "Sales Partner",
       "howItWorks": "Slik fungerer det",
       "pricing": "Priser",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Bli selger for Aipify",
       "languageMenu": "Språk",
       "login": "Logg inn",
       "startFree": "Start gratis",

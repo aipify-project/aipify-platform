@@ -32,8 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Growth Partners public info + application — same Kompis Web sales chrome as `/`.
- * Free approved seller program (not the paid Sales Partner product module).
+ * Aipify Seller Program public recruitment + existing Growth Partners application form.
+ * Distinct from the paid Sales Partner product module.
  */
 export default async function GrowthPartnersPage() {
   const { labels: salesLabels, appName, locale } = await loadKompisWebSalesRouteContext();
@@ -53,6 +53,7 @@ export default async function GrowthPartnersPage() {
       <GrowthPartnersPageContent
         labels={section}
         verificationLabels={buildHumanVerificationLabels(t)}
+        locale={locale}
       />
     </KompisWebSalesChrome>
   );

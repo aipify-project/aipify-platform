@@ -50,7 +50,7 @@
     "security": "Security",
     "pilot": "Pilot",
     "knowledge": "Knowledge",
-    "growthPartners": "Growth Partners",
+    "growthPartners": "Become an Aipify Seller",
     "earlyAccess": "Early Access",
     "bookDemo": "Book Demo",
     "contact": "Contact",
@@ -93,7 +93,7 @@
     "contact": "Contact",
     "earlyAccess": "Early Access",
     "bookDemo": "Book Demo",
-    "growthPartners": "Growth Partners",
+    "growthPartners": "Become an Aipify Seller",
     "copyright": "Aipify Group AS. All rights reserved.",
     "privacyNote": "Aipify assists employees. It does not monitor screens, keystrokes, private files, or browsing history.",
     "languageRegion": "Language & region",
@@ -513,7 +513,7 @@
   "primaryCtas": {
     "bookDemo": "Book Demo",
     "earlyAccess": "Request Early Access",
-    "growthPartners": "Become Growth Partner",
+    "growthPartners": "Become an Aipify Seller",
     "seeHowItWorks": "See How It Works"
   },
   "categoryStatement": {
@@ -3129,7 +3129,7 @@
     "subtitle": "Explore a demonstration, request early access, or learn about the Growth Partner program.",
     "bookDemo": "Book Demo",
     "earlyAccess": "Request Early Access",
-    "growthPartners": "Become Growth Partner"
+    "growthPartners": "Become an Aipify Seller"
   },
   "growthPartners": {
     "meta": {
@@ -5136,7 +5136,7 @@
           "description": "Professional Growth Partner program — certification, attribution, and B2B partnership with Aipify."
         },
         "cta": {
-          "primary": "Become a Growth Partner",
+          "primary": "Become an Aipify Seller",
           "secondary": "Contact partnerships",
           "primaryHref": "/growth-partners",
           "secondaryHref": "/contact"
@@ -6931,46 +6931,35 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Represent approved Aipify products",
-      "description": "Apply to become an Aipify Growth Partner. Present products published and approved for Growth Partners in the central Core catalog, under the partner agreement."
+      "title": "Aipify Seller Program — Become an Aipify Seller",
+      "description": "Apply free to become an Aipify Seller. Represent approved Aipify products, complete training, and earn one-time commission on qualifying sales."
     },
     "breadcrumbs": {
       "home": "Home",
-      "current": "Growth Partners"
+      "current": "Aipify Seller Program"
     },
     "hero": {
-      "eyebrow": "AIPIFY GROWTH PARTNER",
-      "headline": "Become an Aipify partner. Help businesses with smarter customer service and internal knowledge.",
-      "copy": "Do you run a company or a sole proprietorship? Apply to become a Growth Partner, present products published and approved for Aipify Growth Partners in the central Core catalog, and earn one-time commission on qualified sales under the partner agreement.",
+      "eyebrow": "AIPIFY SELLER PROGRAM",
+      "headline": "Start Selling Aipify Products",
+      "copy": "Help businesses discover smarter digital solutions, build your own sales activity and earn commission on qualifying sales of Aipify products.",
+      "freeBadge": "Free to become a seller — no registration fee.",
+      "supportingLine": "Get access to sales tools, training and approved marketing resources after the required approval.",
+      "primaryCta": "Become an Aipify Seller",
+      "secondaryCta": "See How It Works",
       "keyPoints": [
         {
-          "text": "Represent only products published and approved for Aipify Growth Partners in the central Core catalog — not every catalog item or unreleased capability."
+          "text": "Free application — no registration fee"
         },
         {
-          "text": "Operate as a registered company or sole proprietorship — complete review and any required certification before selling rights."
+          "text": "Commission on qualifying sales of approved products"
         },
         {
-          "text": "One-time commission on qualified sales. Income is not guaranteed. Payout follows the current partner agreement."
+          "text": "Training, seller tools and support after approval"
         }
-      ],
-      "trustStatus": [
-        "Company or sole proprietorship",
-        "Application review",
-        "Partner agreement",
-        "Commission on eligible sales"
-      ],
-      "whatHappensNext": {
-        "title": "What happens next",
-        "steps": [
-          "Submit your application with registered business details.",
-          "Aipify reviews your application and confirms next steps.",
-          "Complete Academy modules, exam, and certification when required for the products you will represent.",
-          "After approval and certification, use personal sales links and partner tools for approved products."
-        ]
-      }
+      ]
     },
     "form": {
-      "title": "Apply to become a Growth Partner",
+      "title": "Apply to Become an Aipify Seller",
       "stepAbout": "About you",
       "stepBusiness": "Business",
       "stepAccount": "Account",
@@ -7031,7 +7020,7 @@
       "checkboxInfoAccurate": "I confirm that the information I provide is correct.",
       "checkboxTerms": "I agree to the",
       "termsLinkLabel": "Growth Partner Terms & Conditions",
-      "submit": "Apply to become a Growth Partner",
+      "submit": "Apply to Become an Aipify Seller",
       "submitting": "Submitting your application…",
       "errorGeneric": "Something went wrong. Please try again.",
       "errorPasswordMismatch": "Passwords must match and be at least 8 characters.",
@@ -7048,7 +7037,7 @@
         "Use Contact support if you have questions during onboarding."
       ],
       "successContact": "Questions? Use Contact support — Aipify responds with clear next steps.",
-      "successPortalCta": "Continue to Growth Partner workspace",
+      "successPortalCta": "Continue to seller workspace",
       "errorExistingAccount": "An account with this email already exists. Sign in with your password to continue this application.",
       "errorEmailConfirmRequired": "Confirm your email from the message we sent, then sign in to finish your Growth Partner application.",
       "errorSignInRequired": "Sign in with your Aipify account to submit this application.",
@@ -7060,7 +7049,8 @@
         "strong": "Strong password",
         "match": "Passwords match",
         "mismatch": "Passwords do not match"
-      }
+      },
+      "intro": "Tell us a little about yourself and your business. We will review your application and let you know the next steps."
     },
     "split": {
       "youBuild": {
@@ -7086,117 +7076,78 @@
       }
     },
     "portalPreview": {
-      "title": "Partner workspace (illustration)",
-      "subtitle": "Illustration only — not live partner data. Actual Academy, sales links, leads, commissions, and materials appear after approval and access.",
+      "title": "Your seller workspace",
+      "subtitle": "Approved sellers get access to sales links, results, resources and Academy according to their access.",
+      "chromeLabel": "Seller workspace",
+      "illustrationCaption": "Illustrative layout — not live private data.",
       "tabs": {
-        "leads": "Leads",
+        "leads": "Activity",
         "commissions": "Commissions",
-        "certification": "Certification",
+        "certification": "Academy",
         "resources": "Resources"
       },
-      "previewNote": "Illustration — sample labels only. Not live metrics, not customer data.",
       "leads": {
-        "heading": "Lead pipeline",
+        "heading": "Sales activity",
         "rows": [
           {
-            "label": "New inquiries",
-            "value": "Illustration"
+            "label": "Personal links",
+            "value": "Available after approval"
           },
           {
-            "label": "In review",
-            "value": "Illustration"
+            "label": "Results",
+            "value": "Tracked in workspace"
           },
           {
-            "label": "Qualified",
-            "value": "Illustration"
-          },
-          {
-            "label": "Attributed customers",
-            "value": "Illustration"
+            "label": "Commission status",
+            "value": "Visible when qualified"
           }
         ]
       },
       "commissions": {
-        "heading": "Commission overview",
+        "heading": "Commissions",
         "rows": [
           {
-            "label": "Qualified sales",
-            "value": "Tracked after approval"
-          },
-          {
-            "label": "Earned commissions",
-            "value": "After qualification rules"
-          },
-          {
-            "label": "Payout status",
-            "value": "Manual per agreement"
-          },
-          {
-            "label": "Corrections",
-            "value": "Refunds / chargebacks with history"
+            "label": "Status",
+            "value": "Per agreement"
           }
         ]
       },
       "certification": {
-        "heading": "Certification progress",
+        "heading": "Academy",
         "modules": [
           {
-            "name": "Approved product fundamentals",
-            "status": "Required when offered"
-          },
-          {
-            "name": "Academy modules & exam",
-            "status": "Required when offered"
-          },
-          {
-            "name": "Responsible selling & security basics",
-            "status": "Required when offered"
-          },
-          {
-            "name": "Sales links & materials",
-            "status": "After certification"
+            "name": "Required training",
+            "status": "Required"
           }
         ]
       },
       "resources": {
-        "heading": "Partner resources",
+        "heading": "Resources",
         "items": [
-          "Approved product overviews from the Growth Partner catalog",
-          "Academy modules and exam (when offered)",
-          "Personal sales links after certification",
-          "Marketing materials (when published for partners)",
-          "Commission overview in the partner workspace",
-          "Partner agreement overview"
+          "Approved product materials",
+          "Sales links",
+          "Support guidance"
         ]
-      },
-      "chromeLabel": "Growth Partner workspace (illustration)"
+      }
     },
     "journey": {
-      "title": "How partnership works",
+      "title": "From Application to Your First Sale",
       "steps": [
         {
-          "title": "Apply",
-          "description": "Submit company or sole proprietorship details in the guided application on this page."
+          "title": "Apply for Free",
+          "description": "Submit your application with business details. There is no registration fee."
         },
         {
-          "title": "Review",
-          "description": "Aipify reviews your application in Platform Admin against current partner requirements."
+          "title": "Review and Training",
+          "description": "Aipify reviews your application and required sales training begins."
         },
         {
-          "title": "Academy",
-          "description": "Complete required Academy modules, exam, and certification for the approved products you will represent."
+          "title": "Get Approved",
+          "description": "Complete certification and receive selling rights when approved."
         },
         {
-          "title": "Approval",
-          "description": "Selling rights follow successful review and certification — not before. This application does not create a paid customer license."
-        },
-        {
-          "title": "Represent",
-          "description": "Present only Core-catalog products approved for Growth Partners, using personal sales links and approved materials."
-        },
-        {
-          "title": "Earn",
-          "description": "One-time commission on qualified sales. No renewal commission. Income is not guaranteed. Payout is manual per the partner agreement."
+          "title": "Start Selling",
+          "description": "Use your seller workspace, personal links and approved materials."
         }
       ]
     },
@@ -7216,77 +7167,75 @@
       "note": "Onboarding covers positioning for approved, shipped products only. Planned or non-operative features must not be sold as available. Certification does not imply public, government, or independent professional authorization."
     },
     "commission": {
-      "title": "Commission and attribution",
-      "intro": "Commission is one-time per qualified sale. Rates may be a fixed amount or a percentage when the product is configured that way in Core. Percentages apply to actual net paid excluding VAT after discounts. This page does not publish specific rates.",
-      "rulesTitle": "How commission works",
+      "title": "Earn Commission on Qualifying Sales",
+      "intro": "Receive an agreed one-time commission when a sale meets the qualifying conditions. There is no recurring renewal commission. Actual rates and payouts follow the applicable seller agreement.",
+      "rulesTitle": "How qualification works",
       "rules": [
-        "One-time commission per qualified sale — no ongoing renewal commission.",
-        "Fixed amount or percentage when the product is configured that way in Core.",
-        "Percentage of actual net paid excluding VAT, after discounts.",
-        "Monthly plans: registered at sale; earned after the second successful paid period.",
-        "Annual plans: earned after the first confirmed annual payment.",
-        "One-time purchases: earned after confirmed payment when the sale qualifies.",
-        "Refunds and chargebacks correct commission status; history is retained.",
-        "Payout is manual under the current partner agreement — not automatic."
+        "One-time commission on qualifying verified product sales — not recruitment rewards.",
+        "Monthly subscriptions typically qualify after the second successful paid period.",
+        "Annual subscriptions typically qualify after the first confirmed annual payment.",
+        "One-time purchases qualify after a verified qualifying payment.",
+        "Refunds and chargebacks adjust commission status; history is preserved.",
+        "Payouts are manual according to the seller agreement. Free plans do not earn commission.",
+        "There is no commission for recruiting other sellers.",
+        "Income is not guaranteed — results depend on qualifying sales and the applicable agreement."
       ],
       "lifecycleTitle": "From sale to payout",
       "lifecycleStages": [
-        "Customer attributed to your partner account",
-        "Sale registered against qualification rules",
-        "Commission earned when payment rules are met",
-        "Status corrected if refund or chargeback occurs",
-        "Manual payout review per the partner agreement",
-        "Payout to your registered business"
+        "Verified qualifying sale",
+        "Commission recorded as pending or qualified",
+        "Adjustments after refunds if needed",
+        "Manual payout per agreement"
       ],
-      "exampleTitle": "What you see in the partner workspace",
+      "exampleTitle": "Illustrative example",
       "exampleRows": [
         {
-          "label": "Attribution status",
-          "value": "Visible after approval"
+          "label": "Hypothetical qualifying sales",
+          "value": "Entered by you"
         },
         {
-          "label": "Commission basis",
-          "value": "Per product configuration in Core"
+          "label": "Hypothetical commission each",
+          "value": "Entered by you"
         },
         {
-          "label": "Earning rules",
-          "value": "Monthly / annual / one-time as above"
-        },
-        {
-          "label": "Payout",
-          "value": "Manual — not automatic"
+          "label": "Result",
+          "value": "Illustrative only"
         }
       ],
-      "disclaimer": "No guaranteed income. Exact amounts follow product configuration and the current partner agreement. Unverified legal or payout claims are not published as final here."
+      "disclaimer": "Income is not guaranteed. Actual commission depends on qualifying sales and the applicable agreement.",
+      "calculator": {
+        "title": "Explore a Commission Example",
+        "salesLabel": "Hypothetical qualifying sales / month",
+        "amountLabel": "Hypothetical commission per sale (NOK)",
+        "monthlyTotal": "Illustrative monthly total",
+        "annualTotal": "Illustrative annual total",
+        "computeHint": "Enter your own hypothetical numbers. No default rate is claimed.",
+        "disclaimer": "This is an illustrative calculation, not an income forecast. Income is not guaranteed. Actual commission depends on qualifying sales and the applicable agreement."
+      }
     },
     "requirements": {
-      "title": "Requirements",
+      "title": "Who Can Become a Seller?",
+      "copy": "The program is for registered businesses and sole proprietors who want to represent Aipify professionally. Applications are reviewed, and required training and approval must be completed before selling rights are granted. This is an independent commission-based arrangement, not employment.",
       "cards": [
         {
-          "title": "Registered company or sole proprietorship",
-          "body": "Apply as a company or sole proprietorship (ENK) with valid business registration details for your jurisdiction."
+          "title": "Registered business",
+          "body": "A registered company or sole proprietorship is required."
         },
         {
-          "title": "Certification required",
-          "body": "Complete Aipify training and certification before active selling rights are granted."
+          "title": "Review and certification",
+          "body": "Applications are reviewed. Required training must be completed before selling rights are granted."
         },
         {
           "title": "Professional conduct",
-          "body": "Represent Aipify Group AS professionally and follow brand and governance guidelines."
-        },
-        {
-          "title": "Transparent reporting",
-          "body": "Maintain accurate records for your independent business tax and reporting obligations."
+          "body": "Sellers follow the applicable seller agreement and professional standards."
         }
       ],
       "checklistTitle": "Before you apply",
       "checklistItems": [
-        "Company or sole proprietorship with valid registration details",
-        "Understanding that approval is required before selling",
-        "Commitment to accurate information and professional representation",
-        "Acceptance of Growth Partner Terms & Conditions"
-      ],
-      "copy": "Valid registration and approval are required before selling rights. Aipify does not guarantee income — earnings depend on your activity and the partner agreement."
+        "Confirm you operate as a registered business or sole proprietor",
+        "Be ready to complete required training",
+        "Review the seller agreement when provided"
+      ]
     },
     "businessModel": {
       "title": "Independent business model",
@@ -7325,51 +7274,59 @@
       "title": "Frequently asked questions",
       "items": [
         {
-          "question": "What is an Aipify Growth Partner?",
-          "answer": "A registered company or sole proprietorship that applies to present products approved for Growth Partners in the Core catalog and earn one-time commission on qualified sales under the partner agreement — not a simple affiliate link program."
+          "question": "Is it free to become a seller?",
+          "answer": "Yes. There is no application or seller registration fee. Third-party business costs outside Aipify are not covered by Aipify."
         },
         {
-          "question": "Is this an affiliate or referral program?",
-          "answer": "No. Growth Partners operate registered businesses, complete required review and certification, and build longer-term customer relationships under partner terms."
+          "question": "Do I need a registered business?",
+          "answer": "Yes. Existing registered company or sole proprietor requirements apply."
         },
         {
-          "question": "What are the requirements to apply?",
-          "answer": "Provide accurate registration details for a company or sole proprietorship, accept the Growth Partner Terms, and complete review and any required Academy certification before selling rights."
+          "question": "Is this employment?",
+          "answer": "No. This is an independent commission-based seller arrangement under agreement."
         },
         {
-          "question": "Which products can I present?",
-          "answer": "Only products published and approved for Aipify Growth Partners in the central Core catalog. Do not present unreleased or non-operative features as available."
+          "question": "What can I sell?",
+          "answer": "Only products approved for the Aipify seller program. Availability follows the published catalog."
         },
         {
           "question": "When can I start selling?",
-          "answer": "Selling rights follow application review and any required certification. Until then, you should not represent Aipify as an approved active seller. This application does not create a paid customer license."
+          "answer": "After application review and required training, certification and approval."
         },
         {
-          "question": "How are commissions handled?",
-          "answer": "One-time commission per qualified sale. Fixed or percentage per product configuration; percentages on net paid excluding VAT after discounts. Monthly, annual, and one-time earning rules are described above. No renewal commission. Payout is manual. Refunds and chargebacks correct status with history."
+          "question": "How do I earn commission?",
+          "answer": "Agreed one-time commission for qualifying verified product sales. There is no recruitment commission and no recurring renewal commission."
         },
         {
-          "question": "Do I own the customers I bring?",
-          "answer": "Customer accounts are administered on the Aipify Platform. Partners receive attribution and commission according to the partner agreement."
+          "question": "When is commission earned?",
+          "answer": "Monthly plans typically after the second successful paid period; annual after the first confirmed annual payment; one-time sales after a qualifying verified payment. Payout is separate and manual per agreement."
         },
         {
-          "question": "What support does Aipify provide?",
-          "answer": "Partner Success Team guidance via Contact support. Academy, sales links, leads, commission overview, and materials depend on what is enabled after approval."
+          "question": "What happens after a refund?",
+          "answer": "Commission status is adjusted according to the rules. History is preserved."
         },
         {
-          "question": "Can sole proprietorships (ENK) apply?",
-          "answer": "Yes. Companies and sole proprietorships may apply when they meet registration and partner requirements."
+          "question": "Do I get sales tools?",
+          "answer": "Approved sellers receive the available seller workspace, personal links, resources and relevant training according to access."
         },
         {
-          "question": "How do I get started?",
-          "answer": "Complete the application on this page using your Aipify account identity. Aipify reviews your submission and confirms next steps."
+          "question": "Is this the same as Sales Partner?",
+          "answer": "No. Aipify Sellers represent Aipify products. Sales Partner is a product for businesses managing their own seller networks."
+        },
+        {
+          "question": "How do I get help?",
+          "answer": "Use Aipify’s authorized support channel and available seller guidance."
+        },
+        {
+          "question": "Is income guaranteed?",
+          "answer": "No. Income depends on qualifying sales and the applicable agreement."
         }
       ]
     },
     "finalCta": {
-      "title": "Ready to partner with Aipify?",
-      "subtitle": "Apply as a Growth Partner for approved Core-catalog products. One-time commission follows the partner agreement — income is not guaranteed.",
-      "primary": "Apply to become a Growth Partner",
+      "title": "Ready to Sell Aipify Products?",
+      "subtitle": "Take the first step today. Becoming a seller is free, and you can apply right here.",
+      "primary": "Become an Aipify Seller",
       "secondary": "Contact support"
     },
     "partnerAdvisor": {
@@ -7388,7 +7345,81 @@
         "Orientation for approved catalog products"
       ]
     },
-    "footerNote": "Aipify Group AS · Bergen, Norway"
+    "footerNote": "The seller program is administered under the existing Growth Partners agreement framework where legally required.",
+    "benefits": {
+      "title": "Everything You Need to Get Started",
+      "items": [
+        {
+          "icon": "commission",
+          "title": "Earn Commission",
+          "body": "Receive the agreed one-time commission on qualifying sales of approved products."
+        },
+        {
+          "icon": "academy",
+          "title": "Learn with Aipify",
+          "body": "Complete the required sales training and certification."
+        },
+        {
+          "icon": "dashboard",
+          "title": "Your Own Seller Dashboard",
+          "body": "Follow your sales activity and commission status."
+        },
+        {
+          "icon": "links",
+          "title": "Personal Sales Links",
+          "body": "Share approved products with potential customers."
+        },
+        {
+          "icon": "marketing",
+          "title": "Marketing Resources",
+          "body": "Use approved product images and sales copy."
+        },
+        {
+          "icon": "support",
+          "title": "Help When You Need It",
+          "body": "Get guidance through Aipify's available support channels."
+        },
+        {
+          "icon": "flexible",
+          "title": "Flexible Sales Activity",
+          "body": "Build your sales activity as an independent business under the applicable terms."
+        },
+        {
+          "icon": "products",
+          "title": "Products That Help Businesses",
+          "body": "Present approved Aipify solutions that fit your customers' needs."
+        }
+      ]
+    },
+    "products": {
+      "title": "Products You Can Represent",
+      "body": "Eligible sellers may represent Aipify products that are published and approved for the seller program. Availability follows the published public catalog.",
+      "items": [
+        {
+          "name": "Kompis Web",
+          "body": "Website companion for visitor questions grounded in approved site knowledge.",
+          "href": "/#product"
+        },
+        {
+          "name": "Sales Partner",
+          "body": "A product businesses can license to run their own seller networks — distinct from becoming an Aipify Seller.",
+          "href": "/sales-partner"
+        },
+        {
+          "name": "Aipify packages",
+          "body": "Explore published public product packages and capacities on the pricing page.",
+          "href": "/#pricing"
+        }
+      ],
+      "footnote": "Individual product eligibility is confirmed after approval. This page does not invent unpublished offers or prices."
+    },
+    "support": {
+      "title": "We Help You Get Started",
+      "body": "Questions about the Aipify Seller Program can be sent through Aipify support.",
+      "cta": "Contact support",
+      "href": "/contact/support"
+    },
+    "distinctFromSalesPartner": "Aipify Seller Program recruits independent sellers for Aipify products. Sales Partner is a separate commercial product for businesses building their own seller networks."
   },
   "knowledgePageRedesign": {
     "hero": {
@@ -8299,11 +8330,11 @@
       "errorWebsite": "Enter a valid website address (for example example.com)."
     },
     "growthPartners": {
-      "title": "Aipify Growth Partners",
-      "body": "Independent partners can apply, complete training and certification, share approved sales links, and earn commission on qualified paid product sales — never on free plans.",
-      "commissionNote": "Commission is product-specific and paid only after qualifying confirmed payments. It is not guaranteed income, employment, or lifetime recurring payout.",
-      "cta": "Become a seller",
-      "learnMore": "Learn about Growth Partners",
+      "title": "Aipify Seller Program",
+      "body": "Become an Aipify Seller for free. Represent approved Aipify products and earn commission on qualifying sales — distinct from the Sales Partner product.",
+      "commissionNote": "Free to apply. No registration fee.",
+      "cta": "Become an Aipify Seller",
+      "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Certified Sales Partner",
       "certifiedPartnerNote": "Looking for Aipify Group AS’s Certified Aipify Sales Partner program? That is a separate recruitment path — not the Growth Partners apply flow."
     },
@@ -8475,7 +8506,7 @@
       "subscriptionPolicy": "Subscription & refunds",
       "dpa": "Data processing",
       "contact": "Contact",
-      "becomeSeller": "Become a seller",
+      "becomeSeller": "Become an Aipify Seller",
       "home": "Aipify home",
       "tagline": "Aipify works for you"
     },
@@ -8763,7 +8794,7 @@
       "salesPartner": "Sales Partner",
       "howItWorks": "How it works",
       "pricing": "Pricing",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Become an Aipify Seller",
       "languageMenu": "Language",
       "login": "Log in",
       "startFree": "Start free",

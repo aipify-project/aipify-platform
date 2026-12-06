@@ -242,46 +242,35 @@
   },
   "growthPartnersPageRedesign": {
     "meta": {
-      "title": "Growth Partners — Prezentuj zatwierdzone produkty Aipify",
-      "description": "Złóż wniosek o status Aipify Growth Partner. Prezentuj produkty opublikowane i zatwierdzone dla Growth Partners w centralnym katalogu Core, zgodnie z umową partnerską."
+      "title": "Program sprzedawców Aipify — Zostań sprzedawcą Aipify",
+      "description": "Aplikuj bezpłatnie, aby zostać sprzedawcą Aipify. Reprezentuj zatwierdzone produkty Aipify, ukończ szkolenie i zarabiaj jednorazową prowizję od kwalifikujących się sprzedaży."
     },
     "breadcrumbs": {
       "home": "Strona główna",
-      "current": "Growth Partners"
+      "current": "Program sprzedawców Aipify"
     },
     "hero": {
-      "eyebrow": "AIPIFY GROWTH PARTNER",
-      "headline": "Zostań partnerem Aipify. Pomagaj firmom w lepszej obsłudze klienta i wiedzy wewnętrznej.",
-      "copy": "Prowadzisz firmę lub jednoosobową działalność gospodarczą? Złóż wniosek o status Growth Partner, prezentuj produkty opublikowane i zatwierdzone dla Aipify Growth Partners w centralnym katalogu Core i zarabiaj jednorazową prowizję od kwalifikowanych sprzedaży zgodnie z umową partnerską.",
+      "eyebrow": "PROGRAM SPRZEDAWCÓW AIPIFY",
+      "headline": "Zostań sprzedawcą Aipify",
+      "copy": "Pomagaj firmom odkrywać inteligentniejsze rozwiązania cyfrowe, buduj własną działalność sprzedażową i zarabiaj prowizję od kwalifikujących się sprzedaży produktów Aipify.",
+      "freeBadge": "Bezpłatne zostaniem sprzedawcą — bez opłaty rejestracyjnej.",
+      "supportingLine": "Po wymaganym zatwierdzeniu uzyskasz dostęp do narzędzi sprzedażowych, szkoleń i zatwierdzonych materiałów marketingowych.",
+      "primaryCta": "Zostań sprzedawcą Aipify",
+      "secondaryCta": "Zobacz, jak to działa",
       "keyPoints": [
         {
-          "text": "Prezentuj wyłącznie produkty opublikowane i zatwierdzone dla Aipify Growth Partners w centralnym katalogu Core — nie wszystkie pozycje katalogu ani niewdrożone funkcje."
+          "text": "Bezpłatna aplikacja — bez opłaty rejestracyjnej"
         },
         {
-          "text": "Działaj jako zarejestrowana firma lub jednoosobowa działalność gospodarcza — ukończ weryfikację i ewentualną wymaganą certyfikację przed uzyskaniem praw sprzedaży."
+          "text": "Prowizja od kwalifikujących się sprzedaży zatwierdzonych produktów"
         },
         {
-          "text": "Jednorazowa prowizja od kwalifikowanych sprzedaży. Dochód nie jest gwarantowany. Wypłata następuje zgodnie z obowiązującą umową partnerską."
+          "text": "Szkolenie, narzędzia sprzedawcy i wsparcie po zatwierdzeniu"
         }
-      ],
-      "trustStatus": [
-        "Firma lub jednoosobowa działalność gospodarcza",
-        "Weryfikacja wniosku",
-        "Umowa partnerska",
-        "Prowizja od kwalifikowanych sprzedaży"
-      ],
-      "whatHappensNext": {
-        "title": "Co dalej",
-        "steps": [
-          "Prześlij wniosek wraz z danymi zarejestrowanej firmy.",
-          "Aipify weryfikuje wniosek i potwierdza kolejne kroki.",
-          "Ukończ moduły Academy, egzamin i certyfikację, gdy są wymagane dla produktów, które będziesz reprezentować.",
-          "Po zatwierdzeniu i certyfikacji korzystaj z osobistych linków sprzedażowych i narzędzi partnerskich dla zatwierdzonych produktów."
-        ]
-      }
+      ]
     },
     "form": {
-      "title": "Złóż wniosek o status Growth Partner",
+      "title": "Aplikuj, aby zostać sprzedawcą Aipify",
       "stepAbout": "O Tobie",
       "stepBusiness": "Firma",
       "stepAccount": "Konto",
@@ -342,7 +331,7 @@
       "checkboxInfoAccurate": "Potwierdzam, że podane przeze mnie informacje są prawdziwe.",
       "checkboxTerms": "Akceptuję",
       "termsLinkLabel": "Regulamin Growth Partner",
-      "submit": "Złóż wniosek o status Growth Partner",
+      "submit": "Aplikuj, aby zostać sprzedawcą Aipify",
       "submitting": "Wysyłanie wniosku…",
       "errorGeneric": "Coś poszło nie tak. Spróbuj ponownie.",
       "errorPasswordMismatch": "Hasła muszą być takie same i mieć co najmniej 8 znaków.",
@@ -359,7 +348,7 @@
         "Skorzystaj z kontaktu z pomocą techniczną, jeśli masz pytania podczas wdrożenia."
       ],
       "successContact": "Pytania? Skontaktuj się z pomocą techniczną — Aipify odpowie z jasnymi kolejnymi krokami.",
-      "successPortalCta": "Przejdź do przestrzeni roboczej Growth Partner",
+      "successPortalCta": "Przejdź do obszaru sprzedawcy",
       "errorExistingAccount": "Konto z tym adresem e-mail już istnieje. Zaloguj się hasłem, aby kontynuować wniosek.",
       "errorEmailConfirmRequired": "Potwierdź adres e-mail w wysłanej wiadomości, a następnie zaloguj się, aby dokończyć wniosek Growth Partner.",
       "errorSignInRequired": "Zaloguj się na konto Aipify, aby wysłać ten wniosek.",
@@ -371,7 +360,8 @@
         "strong": "Silne hasło",
         "match": "Hasła są zgodne",
         "mismatch": "Hasła nie są zgodne"
-      }
+      },
+      "intro": "Opowiedz nam trochę o sobie i swojej firmie. Przejrzymy wniosek i poinformujemy o kolejnych krokach."
     },
     "split": {
       "youBuild": {
@@ -397,117 +387,78 @@
       }
     },
     "portalPreview": {
-      "title": "Przestrzeń robocza partnera (ilustracja)",
-      "subtitle": "Wyłącznie ilustracja — to nie są rzeczywiste dane partnera. Faktyczne Academy, linki sprzedażowe, leady, prowizje i materiały pojawią się po zatwierdzeniu i przyznaniu dostępu.",
+      "title": "Twój obszar sprzedawcy",
+      "subtitle": "Zatwierdzeni sprzedawcy uzyskują dostęp do linków sprzedażowych, wyników, zasobów i Academy zgodnie z uprawnieniami.",
+      "chromeLabel": "Panel sprzedawcy",
+      "illustrationCaption": "Układ poglądowy — nie są to żywe dane prywatne.",
       "tabs": {
-        "leads": "Leady",
+        "leads": "Aktywność",
         "commissions": "Prowizje",
-        "certification": "Certyfikacja",
+        "certification": "Academy",
         "resources": "Zasoby"
       },
-      "previewNote": "Ilustracja — wyłącznie przykładowe etykiety. To nie są rzeczywiste wskaźniki ani dane klientów.",
       "leads": {
-        "heading": "Lejek leadów",
+        "heading": "Aktywność sprzedażowa",
         "rows": [
           {
-            "label": "Nowe zapytania",
-            "value": "Ilustracja"
+            "label": "Osobiste linki",
+            "value": "Dostępne po zatwierdzeniu"
           },
           {
-            "label": "W trakcie weryfikacji",
-            "value": "Ilustracja"
+            "label": "Wyniki",
+            "value": "Śledzone w obszarze"
           },
           {
-            "label": "Zakwalifikowane",
-            "value": "Ilustracja"
-          },
-          {
-            "label": "Przypisani klienci",
-            "value": "Ilustracja"
+            "label": "Status prowizji",
+            "value": "Widoczny po kwalifikacji"
           }
         ]
       },
       "commissions": {
-        "heading": "Przegląd prowizji",
+        "heading": "Prowizje",
         "rows": [
           {
-            "label": "Kwalifikowane sprzedaże",
-            "value": "Śledzone po zatwierdzeniu"
-          },
-          {
-            "label": "Naliczone prowizje",
-            "value": "Po spełnieniu zasad kwalifikacji"
-          },
-          {
-            "label": "Status wypłaty",
-            "value": "Ręcznie, zgodnie z umową"
-          },
-          {
-            "label": "Korekty",
-            "value": "Zwroty / chargebacki z historią"
+            "label": "Status",
+            "value": "Według umowy"
           }
         ]
       },
       "certification": {
-        "heading": "Postęp certyfikacji",
+        "heading": "Academy",
         "modules": [
           {
-            "name": "Podstawy zatwierdzonych produktów",
-            "status": "Wymagane, gdy oferowane"
-          },
-          {
-            "name": "Moduły Academy i egzamin",
-            "status": "Wymagane, gdy oferowane"
-          },
-          {
-            "name": "Odpowiedzialna sprzedaż i podstawy bezpieczeństwa",
-            "status": "Wymagane, gdy oferowane"
-          },
-          {
-            "name": "Linki sprzedażowe i materiały",
-            "status": "Po certyfikacji"
+            "name": "Wymagane szkolenie",
+            "status": "Wymagane"
           }
         ]
       },
       "resources": {
-        "heading": "Zasoby partnera",
+        "heading": "Zasoby",
         "items": [
-          "Przeglądy zatwierdzonych produktów z katalogu Growth Partner",
-          "Moduły Academy i egzamin (gdy oferowane)",
-          "Osobiste linki sprzedażowe po certyfikacji",
-          "Materiały marketingowe (gdy opublikowane dla partnerów)",
-          "Przegląd prowizji w przestrzeni roboczej partnera",
-          "Przegląd umowy partnerskiej"
+          "Zatwierdzone materiały produktowe",
+          "Linki sprzedażowe",
+          "Wskazówki wsparcia"
         ]
-      },
-      "chromeLabel": "Przestrzeń robocza Growth Partner (ilustracja)"
+      }
     },
     "journey": {
-      "title": "Jak działa partnerstwo",
+      "title": "Od wniosku do pierwszej sprzedaży",
       "steps": [
         {
-          "title": "Wniosek",
-          "description": "Prześlij dane firmy lub jednoosobowej działalności gospodarczej w kreatorze wniosku na tej stronie."
+          "title": "Aplikuj za darmo",
+          "description": "Prześlij wniosek z danymi firmy. Nie ma opłaty rejestracyjnej."
         },
         {
-          "title": "Weryfikacja",
-          "description": "Aipify weryfikuje Twój wniosek w Platform Admin pod kątem aktualnych wymagań partnerskich."
+          "title": "Weryfikacja i szkolenie",
+          "description": "Aipify weryfikuje wniosek i rozpoczyna wymagane szkolenie sprzedażowe."
         },
         {
-          "title": "Academy",
-          "description": "Ukończ wymagane moduły Academy, egzamin i certyfikację dla zatwierdzonych produktów, które będziesz reprezentować."
+          "title": "Uzyskaj zatwierdzenie",
+          "description": "Ukończ certyfikację i uzyskaj prawa sprzedaży po zatwierdzeniu."
         },
         {
-          "title": "Zatwierdzenie",
-          "description": "Prawa sprzedaży przysługują po pomyślnej weryfikacji i certyfikacji — nie wcześniej. Ten wniosek nie tworzy płatnej licencji klienta."
-        },
-        {
-          "title": "Reprezentuj",
-          "description": "Prezentuj wyłącznie produkty z katalogu Core zatwierdzone dla Growth Partners, korzystając z osobistych linków sprzedażowych i zatwierdzonych materiałów."
-        },
-        {
-          "title": "Zarabiaj",
-          "description": "Jednorazowa prowizja od kwalifikowanych sprzedaży. Brak prowizji od odnowień. Dochód nie jest gwarantowany. Wypłata jest ręczna, zgodnie z umową partnerską."
+          "title": "Zacznij sprzedawać",
+          "description": "Korzystaj z obszaru sprzedawcy, osobistych linków i zatwierdzonych materiałów."
         }
       ]
     },
@@ -527,77 +478,75 @@
       "note": "Wdrożenie obejmuje pozycjonowanie wyłącznie zatwierdzonych, dostępnych produktów. Funkcji planowanych lub nieoperacyjnych nie wolno sprzedawać jako dostępnych. Certyfikacja nie oznacza autoryzacji publicznej, rządowej ani niezależnej autoryzacji zawodowej."
     },
     "commission": {
-      "title": "Prowizja i atrybucja",
-      "intro": "Prowizja jest jednorazowa za kwalifikowaną sprzedaż. Stawki mogą być kwotą stałą lub procentem, gdy produkt jest tak skonfigurowany w Core. Procent dotyczy faktycznie zapłaconej kwoty netto bez VAT po rabatach. Ta strona nie publikuje konkretnych stawek.",
-      "rulesTitle": "Jak działa prowizja",
+      "title": "Zarabiaj prowizję od kwalifikujących się sprzedaży",
+      "intro": "Otrzymujesz uzgodnioną jednorazową prowizję, gdy sprzedaż spełnia warunki. Nie ma cyklicznej prowizji od odnowień. Rzeczywiste stawki i wypłaty wynikają z obowiązującej umowy sprzedawcy.",
+      "rulesTitle": "Jak działa kwalifikacja",
       "rules": [
-        "Jednorazowa prowizja za kwalifikowaną sprzedaż — bez prowizji od odnowień.",
-        "Kwota stała lub procent, gdy produkt jest tak skonfigurowany w Core.",
-        "Procent od faktycznie zapłaconej kwoty netto bez VAT, po rabatach.",
-        "Plany miesięczne: rejestrowane przy sprzedaży; naliczane po drugim pomyślnie opłaconym okresie.",
-        "Plany roczne: naliczane po pierwszej potwierdzonej płatności rocznej.",
-        "Zakupy jednorazowe: naliczane po potwierdzonej płatności, gdy sprzedaż spełnia warunki kwalifikacji.",
+        "Jednorazowa prowizja od kwalifikujących się zweryfikowanych sprzedaży produktów — nie nagrody za rekrutację.",
+        "Subskrypcje miesięczne zwykle kwalifikują się po drugim udanym okresie płatnym.",
+        "Subskrypcje roczne zwykle kwalifikują się po pierwszej potwierdzonej płatności rocznej.",
+        "Zakupy jednorazowe kwalifikują się po zweryfikowanej kwalifikującej płatności.",
         "Zwroty i chargebacki korygują status prowizji; historia jest zachowywana.",
-        "Wypłata jest ręczna zgodnie z obowiązującą umową partnerską — nie automatyczna."
+        "Wypłaty są ręczne zgodnie z umową sprzedawcy. Plany darmowe nie dają prowizji.",
+        "Nie ma prowizji za rekrutację innych sprzedawców.",
+        "Dochód nie jest gwarantowany — wynik zależy od kwalifikujących się sprzedaży i obowiązującej umowy."
       ],
       "lifecycleTitle": "Od sprzedaży do wypłaty",
       "lifecycleStages": [
-        "Klient przypisany do Twojego konta partnerskiego",
-        "Sprzedaż zarejestrowana zgodnie z regułami kwalifikacji",
-        "Prowizja naliczona po spełnieniu reguł płatności",
-        "Status skorygowany w razie zwrotu lub chargebacku",
-        "Ręczna weryfikacja wypłaty zgodnie z umową partnerską",
-        "Wypłata na Twoją zarejestrowaną firmę"
+        "Zweryfikowana kwalifikująca sprzedaż",
+        "Prowizja zapisana jako oczekująca lub kwalifikująca",
+        "Korekta po zwrocie, jeśli potrzeba",
+        "Ręczna wypłata według umowy"
       ],
-      "exampleTitle": "Co widzisz w przestrzeni roboczej partnera",
+      "exampleTitle": "Przykład poglądowy",
       "exampleRows": [
         {
-          "label": "Status atrybucji",
-          "value": "Widoczny po zatwierdzeniu"
+          "label": "Hipotetyczne kwalifikujące się sprzedaże",
+          "value": "Wprowadzasz Ty"
         },
         {
-          "label": "Podstawa prowizji",
-          "value": "Według konfiguracji produktu w Core"
+          "label": "Hipotetyczna prowizja za sprzedaż",
+          "value": "Wprowadzasz Ty"
         },
         {
-          "label": "Zasady naliczania",
-          "value": "Miesięczne / roczne / jednorazowe jak powyżej"
-        },
-        {
-          "label": "Wypłata",
-          "value": "Ręczna — nie automatyczna"
+          "label": "Wynik",
+          "value": "Tylko ilustracja"
         }
       ],
-      "disclaimer": "Brak gwarancji dochodu. Dokładne kwoty wynikają z konfiguracji produktu i obowiązującej umowy partnerskiej. Niezweryfikowane twierdzenia prawne lub dotyczące wypłat nie są tutaj publikowane jako ostateczne."
+      "disclaimer": "Dochód nie jest gwarantowany. Rzeczywista prowizja zależy od kwalifikujących się sprzedaży i obowiązującej umowy.",
+      "calculator": {
+        "title": "Oblicz przykładową prowizję",
+        "salesLabel": "Hipotetyczne kwalifikujące się sprzedaże / miesiąc",
+        "amountLabel": "Hipotetyczna prowizja za sprzedaż (NOK)",
+        "monthlyTotal": "Poglądowa suma miesięczna",
+        "annualTotal": "Poglądowa suma roczna",
+        "computeHint": "Wprowadź własne hipotetyczne liczby. Nie podajemy domyślnej stawki.",
+        "disclaimer": "To obliczenie poglądowe, nie prognoza dochodu. Dochód nie jest gwarantowany. Rzeczywista prowizja zależy od kwalifikujących się sprzedaży i obowiązującej umowy."
+      }
     },
     "requirements": {
-      "title": "Wymagania",
+      "title": "Kto może zostać sprzedawcą?",
+      "copy": "Program jest dla zarejestrowanych firm i jednoosobowych działalności, które chcą profesjonalnie reprezentować Aipify. Wnioski są weryfikowane, a wymagane szkolenie i zatwierdzenie muszą zostać ukończone przed przyznaniem praw sprzedaży. To niezależne, prowizyjne porozumienie, nie zatrudnienie.",
       "cards": [
         {
-          "title": "Zarejestrowana firma lub jednoosobowa działalność gospodarcza",
-          "body": "Złóż wniosek jako firma lub jednoosobowa działalność gospodarcza (JDG) z prawidłowymi danymi rejestracyjnymi obowiązującymi w Twojej jurysdykcji."
+          "title": "Zarejestrowana firma",
+          "body": "Wymagana jest zarejestrowana firma lub jednoosobowa działalność."
         },
         {
-          "title": "Wymagana certyfikacja",
-          "body": "Ukończ szkolenie i certyfikację Aipify, zanim zostaną przyznane aktywne prawa sprzedaży."
+          "title": "Weryfikacja i certyfikacja",
+          "body": "Wnioski są weryfikowane. Wymagane szkolenie musi zostać ukończone przed przyznaniem praw sprzedaży."
         },
         {
           "title": "Profesjonalne postępowanie",
-          "body": "Reprezentuj Aipify Group AS profesjonalnie i przestrzegaj wytycznych dotyczących marki i nadzoru."
-        },
-        {
-          "title": "Przejrzyste raportowanie",
-          "body": "Prowadź rzetelną dokumentację na potrzeby obowiązków podatkowych i sprawozdawczych Twojej niezależnej działalności."
+          "body": "Sprzedawcy przestrzegają obowiązującej umowy sprzedawcy i standardów zawodowych."
         }
       ],
-      "checklistTitle": "Zanim złożysz wniosek",
+      "checklistTitle": "Przed aplikacją",
       "checklistItems": [
-        "Firma lub jednoosobowa działalność gospodarcza z prawidłowymi danymi rejestracyjnymi",
-        "Świadomość, że przed rozpoczęciem sprzedaży wymagane jest zatwierdzenie",
-        "Zobowiązanie do podawania prawdziwych informacji i profesjonalnej reprezentacji",
-        "Akceptacja Regulaminu Growth Partner"
-      ],
-      "copy": "Prawidłowa rejestracja i zatwierdzenie są wymagane przed przyznaniem praw sprzedaży. Aipify nie gwarantuje dochodu — zarobki zależą od Twojej aktywności i umowy partnerskiej."
+        "Potwierdź, że działasz jako zarejestrowana firma lub jednoosobowa działalność",
+        "Bądź gotowy ukończyć wymagane szkolenie",
+        "Przejrzyj umowę sprzedawcy, gdy będzie dostępna"
+      ]
     },
     "businessModel": {
       "title": "Niezależny model biznesowy",
@@ -636,52 +585,60 @@
       "title": "Często zadawane pytania",
       "items": [
         {
-          "question": "Kim jest Aipify Growth Partner?",
-          "answer": "Zarejestrowana firma lub jednoosobowa działalność gospodarcza, która ubiega się o prezentowanie produktów zatwierdzonych dla Growth Partners w katalogu Core i zarabianie jednorazowej prowizji od kwalifikowanych sprzedaży zgodnie z umową partnerską — to nie jest prosty program linków afiliacyjnych."
+          "question": "Czy zostaniem sprzedawcą jest bezpłatne?",
+          "answer": "Tak. Nie ma opłaty aplikacyjnej ani rejestracyjnej. Koszty zewnętrzne poza Aipify nie są pokrywane."
         },
         {
-          "question": "Czy to program afiliacyjny lub poleceń?",
-          "answer": "Nie. Growth Partners prowadzą zarejestrowane firmy, przechodzą wymaganą weryfikację i certyfikację oraz budują długoterminowe relacje z klientami na warunkach partnerskich."
+          "question": "Czy potrzebuję zarejestrowanej firmy?",
+          "answer": "Tak. Obowiązują istniejące wymagania dotyczące zarejestrowanej firmy lub jednoosobowej działalności."
         },
         {
-          "question": "Jakie są wymagania, aby złożyć wniosek?",
-          "answer": "Podaj prawdziwe dane rejestracyjne firmy lub jednoosobowej działalności gospodarczej, zaakceptuj Regulamin Growth Partner oraz przejdź weryfikację i ewentualną wymaganą certyfikację Academy, zanim zostaną przyznane prawa sprzedaży."
+          "question": "Czy to zatrudnienie?",
+          "answer": "Nie. To niezależne, prowizyjne porozumienie sprzedawcy na podstawie umowy."
         },
         {
-          "question": "Jakie produkty mogę prezentować?",
-          "answer": "Wyłącznie produkty opublikowane i zatwierdzone dla Aipify Growth Partners w centralnym katalogu Core. Nie przedstawiaj niewdrożonych ani nieoperacyjnych funkcji jako dostępnych."
+          "question": "Co mogę sprzedawać?",
+          "answer": "Tylko produkty zatwierdzone w programie sprzedawców Aipify. Dostępność wynika z opublikowanego katalogu."
         },
         {
           "question": "Kiedy mogę zacząć sprzedawać?",
-          "answer": "Prawa sprzedaży przysługują po weryfikacji wniosku i ewentualnej wymaganej certyfikacji. Do tego czasu nie powinieneś przedstawiać się jako zatwierdzony, aktywny sprzedawca Aipify. Ten wniosek nie tworzy płatnej licencji klienta."
+          "answer": "Po weryfikacji wniosku oraz wymaganym szkoleniu, certyfikacji i zatwierdzeniu."
         },
         {
-          "question": "Jak rozliczane są prowizje?",
-          "answer": "Jednorazowa prowizja za kwalifikowaną sprzedaż. Kwota stała lub procent zgodnie z konfiguracją produktu; procenty liczone od kwoty netto zapłaconej bez VAT po rabatach. Zasady naliczania dla planów miesięcznych, rocznych i zakupów jednorazowych opisano powyżej. Brak prowizji od odnowień. Wypłata jest ręczna. Zwroty i chargebacki korygują status z zachowaniem historii."
+          "question": "Jak zarabiam prowizję?",
+          "answer": "Uzgodniona jednorazowa prowizja za kwalifikujące się zweryfikowane sprzedaże produktów. Bez prowizji za rekrutację i bez cyklicznej prowizji od odnowień."
         },
         {
-          "question": "Czy jestem właścicielem klientów, których przyprowadzam?",
-          "answer": "Konta klientów są administrowane na Aipify Platform. Partnerzy otrzymują atrybucję i prowizję zgodnie z umową partnerską."
+          "question": "Kiedy prowizja jest naliczana?",
+          "answer": "Plany miesięczne zwykle po drugim udanym okresie płatnym; roczne po pierwszej potwierdzonej płatności rocznej; sprzedaże jednorazowe po kwalifikującej zweryfikowanej płatności. Wypłata jest osobna i ręczna według umowy."
         },
         {
-          "question": "Jakie wsparcie zapewnia Aipify?",
-          "answer": "Wskazówki od Partner Success Team poprzez kontakt z pomocą techniczną. Academy, linki sprzedażowe, leady, przegląd prowizji i materiały zależą od tego, co zostanie aktywowane po zatwierdzeniu."
+          "question": "Co dzieje się po zwrocie?",
+          "answer": "Status prowizji jest korygowany zgodnie z zasadami. Historia jest zachowywana."
         },
         {
-          "question": "Czy jednoosobowe działalności gospodarcze (JDG) mogą składać wnioski?",
-          "answer": "Tak. Firmy i jednoosobowe działalności gospodarcze mogą składać wnioski, jeśli spełniają wymagania rejestracyjne i partnerskie."
+          "question": "Czy dostaję narzędzia sprzedażowe?",
+          "answer": "Zatwierdzeni sprzedawcy otrzymują dostępny obszar sprzedawcy, osobiste linki, zasoby i odpowiednie szkolenie zgodnie z uprawnieniami."
         },
         {
-          "question": "Jak zacząć?",
-          "answer": "Wypełnij wniosek na tej stronie, korzystając z tożsamości swojego konta Aipify. Aipify weryfikuje zgłoszenie i potwierdza kolejne kroki."
+          "question": "Czy to to samo co Sales Partner?",
+          "answer": "Nie. Sprzedawcy Aipify reprezentują produkty Aipify. Sales Partner to produkt dla firm zarządzających własnymi sieciami sprzedawców."
+        },
+        {
+          "question": "Jak uzyskać pomoc?",
+          "answer": "Korzystaj z autoryzowanego kanału wsparcia Aipify i dostępnych wskazówek dla sprzedawców."
+        },
+        {
+          "question": "Czy dochód jest gwarantowany?",
+          "answer": "Nie. Dochód zależy od kwalifikujących się sprzedaży i obowiązującej umowy."
         }
       ]
     },
     "finalCta": {
-      "title": "Gotowy na partnerstwo z Aipify?",
-      "subtitle": "Złóż wniosek jako Growth Partner dla zatwierdzonych produktów katalogu Core. Jednorazowa prowizja wynika z umowy partnerskiej — dochód nie jest gwarantowany.",
-      "primary": "Złóż wniosek o status Growth Partner",
-      "secondary": "Skontaktuj się z pomocą techniczną"
+      "title": "Gotowy, aby sprzedawać produkty Aipify?",
+      "subtitle": "Zrób pierwszy krok już dziś. Zostaniem sprzedawcą jest bezpłatne, a możesz aplikować tutaj.",
+      "primary": "Zostań sprzedawcą Aipify",
+      "secondary": "Skontaktuj się ze wsparciem"
     },
     "partnerAdvisor": {
       "title": "Partner Success Team",
@@ -699,7 +656,81 @@
         "Wprowadzenie do zatwierdzonych produktów katalogu"
       ]
     },
-    "footerNote": "Aipify Group AS · Bergen, Norwegia"
+    "footerNote": "Program sprzedawców jest administrowany w ramach istniejącej umowy Growth Partners, gdy jest to prawnie wymagane.",
+    "benefits": {
+      "title": "Wszystko, czego potrzebujesz, aby zacząć",
+      "items": [
+        {
+          "icon": "commission",
+          "title": "Zarabiaj prowizję",
+          "body": "Otrzymuj uzgodnioną jednorazową prowizję od kwalifikujących się sprzedaży zatwierdzonych produktów."
+        },
+        {
+          "icon": "academy",
+          "title": "Ucz się z Aipify",
+          "body": "Ukończ wymagane szkolenie sprzedażowe i certyfikację."
+        },
+        {
+          "icon": "dashboard",
+          "title": "Własny panel sprzedawcy",
+          "body": "Śledź aktywność sprzedażową i status prowizji."
+        },
+        {
+          "icon": "links",
+          "title": "Osobiste linki sprzedażowe",
+          "body": "Udostępniaj zatwierdzone produkty potencjalnym klientom."
+        },
+        {
+          "icon": "marketing",
+          "title": "Materiały marketingowe",
+          "body": "Korzystaj z zatwierdzonych zdjęć produktów i tekstów sprzedażowych."
+        },
+        {
+          "icon": "support",
+          "title": "Pomoc, gdy jej potrzebujesz",
+          "body": "Uzyskaj wskazówki przez dostępne kanały wsparcia Aipify."
+        },
+        {
+          "icon": "flexible",
+          "title": "Elastyczna działalność sprzedażowa",
+          "body": "Buduj sprzedaż jako niezależną działalność na obowiązujących warunkach."
+        },
+        {
+          "icon": "products",
+          "title": "Produkty, które pomagają firmom",
+          "body": "Prezentuj zatwierdzone rozwiązania Aipify dopasowane do potrzeb klientów."
+        }
+      ]
+    },
+    "products": {
+      "title": "Produkty, które możesz reprezentować",
+      "body": "Uprawnieni sprzedawcy mogą reprezentować produkty Aipify opublikowane i zatwierdzone w programie sprzedawców. Dostępność wynika z publicznego katalogu.",
+      "items": [
+        {
+          "name": "Buddy Web",
+          "body": "Asystent witryny odpowiadający na pytania odwiedzających na podstawie zatwierdzonej wiedzy o stronie.",
+          "href": "/#product"
+        },
+        {
+          "name": "Sales Partner",
+          "body": "Produkt, który firmy mogą licencjonować do własnych sieci sprzedawców — odrębny od zostania sprzedawcą Aipify.",
+          "href": "/sales-partner"
+        },
+        {
+          "name": "Pakiety Aipify",
+          "body": "Przeglądaj opublikowane publiczne pakiety produktów i pojemności na stronie cen.",
+          "href": "/#pricing"
+        }
+      ],
+      "footnote": "Indywidualna dostępność produktów jest potwierdzana po zatwierdzeniu. Ta strona nie wymyśla nieopublikowanych ofert ani cen."
+    },
+    "support": {
+      "title": "Pomożemy Ci zacząć",
+      "body": "Pytania o program sprzedawców Aipify można wysłać przez wsparcie Aipify.",
+      "cta": "Skontaktuj się ze wsparciem",
+      "href": "/contact/support"
+    },
+    "distinctFromSalesPartner": "Program sprzedawców Aipify rekrutuje niezależnych sprzedawców produktów Aipify. Sales Partner to osobny produkt komercyjny dla firm budujących własne sieci sprzedawców."
   },
   "kompisWebSales": {
     "meta": {
@@ -921,7 +952,7 @@
       "contact": "Kontakt",
       "home": "Strona Aipify",
       "tagline": "Aipify works for you",
-      "becomeSeller": "Zostań sprzedawcą"
+      "becomeSeller": "Zostań sprzedawcą Aipify"
     },
     "start": {
       "metaTitle": "Zacznij za darmo | Buddy Web",
@@ -957,11 +988,11 @@
       "selectedPlanPro": "Wybrany pakiet: Pro — kontynuuj, aby utworzyć przestrzeń roboczą"
     },
     "growthPartners": {
-      "title": "Aipify Growth Partners",
-      "body": "Niezależni partnerzy mogą aplikować, ukończyć szkolenie i certyfikację, udostępniać zatwierdzone linki sprzedażowe i zarabiać prowizję od kwalifikowanych płatnych sprzedaży produktów — nigdy od planów darmowych.",
-      "commissionNote": "Prowizja jest zależna od produktu i wypłacana dopiero po kwalifikujących potwierdzonych płatnościach. To nie jest gwarantowany dochód, zatrudnienie ani dożywotnia prowizja.",
-      "cta": "Zostań sprzedawcą",
-      "learnMore": "Dowiedz się więcej o Growth Partners",
+      "title": "Aipify Seller Program",
+      "body": "Become an Aipify Seller for free. Represent approved Aipify products and earn commission on qualifying sales — distinct from the Sales Partner product.",
+      "commissionNote": "Free to apply. No registration fee.",
+      "cta": "Become an Aipify Seller",
+      "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Certyfikowany Sales Partner",
       "certifiedPartnerNote": "Szukasz programu Certified Sales Partner Aipify Group AS? To osobna ścieżka rekrutacji — nie wniosek Growth Partners."
     }
@@ -1220,7 +1251,7 @@
       "salesPartner": "Sales Partner",
       "howItWorks": "Jak to działa",
       "pricing": "Cennik",
-      "growthPartners": "Growth Partners",
+      "growthPartners": "Zostań sprzedawcą Aipify",
       "languageMenu": "Język",
       "login": "Zaloguj się",
       "startFree": "Zacznij za darmo",

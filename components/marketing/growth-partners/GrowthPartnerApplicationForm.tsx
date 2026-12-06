@@ -53,7 +53,11 @@ function asRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 }
 
-export default function GrowthPartnerApplicationForm({ labels, verificationLabels, id = "apply" }: Props) {
+export default function GrowthPartnerApplicationForm({
+  labels,
+  verificationLabels,
+  id = "seller-application-form",
+}: Props) {
   const [step, setStep] = useState<Step>(1);
   const [country, setCountry] = useState("NO");
   const [phoneDial, setPhoneDial] = useState("+47");
@@ -117,7 +121,7 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
       }
       // Restore field values after paint
       requestAnimationFrame(() => {
-        const form = document.getElementById("apply") as HTMLFormElement | null;
+        const form = document.getElementById(id) as HTMLFormElement | null;
         if (!form) {
           setDraftReady(true);
           return;
@@ -136,7 +140,7 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
     } catch {
       setDraftReady(true);
     }
-  }, []);
+  }, [id]);
 
   function persistDraft(form: HTMLFormElement, nextStep: Step) {
     try {
@@ -401,6 +405,9 @@ export default function GrowthPartnerApplicationForm({ labels, verificationLabel
           {labels.stepCounter.replace("{current}", String(step)).replace("{total}", "3")}
         </span>
       </div>
+      {labels.intro ? (
+        <p className="mt-3 text-sm leading-relaxed text-aipify-text-secondary">{labels.intro}</p>
+      ) : null}
 
       <div className="mt-4" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-1.5 w-full rounded-full bg-aipify-surface-muted">

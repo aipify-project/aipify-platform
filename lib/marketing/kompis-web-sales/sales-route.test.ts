@@ -60,8 +60,8 @@ assert.equal(contactRule?.permanent, true);
 assert.equal(labels.hrefs.contact, "/contact/support");
 assert.equal(labels.hrefs.becomeSeller, "/growth-partners#apply");
 assert.equal(labels.hrefs.growthPartners, "/growth-partners");
-assert.equal(labels.growthPartners.cta, "Become a seller");
-assert.equal(labels.growthPartners.learnMore, "Learn about Growth Partners");
+assert.equal(labels.growthPartners.cta, "Become an Aipify Seller");
+assert.equal(labels.growthPartners.learnMore, "Learn about the Seller Program");
 assert.notEqual(labels.growthPartners.cta, labels.growthPartners.learnMore);
 
 console.log("kompis-web-sales sales-route metadata: PASS");

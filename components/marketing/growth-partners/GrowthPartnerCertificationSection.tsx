@@ -9,8 +9,10 @@ type Props = {
 };
 
 export default function GrowthPartnerCertificationSection({ certification, partnerAdvisor }: Props) {
+  if (!certification) return null;
+
   return (
-    <section aria-labelledby="gp-cert-title" className={`${PublicMarketingClasses.sectionAlt} py-16 sm:py-20`}>
+    <section aria-labelledby="gp-cert-title" className={`${PublicMarketingClasses.section} py-16 sm:py-20`}>
       <div className="w-full">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 lg:items-start">
           <div>

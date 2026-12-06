@@ -5,6 +5,7 @@ export type GrowthPartnerKeyPoint = { text: string };
 
 export type GrowthPartnerFormLabels = {
   title: string;
+  intro?: string;
   stepAbout: string;
   stepBusiness: string;
   stepAccount: string;
@@ -64,27 +65,55 @@ export type GrowthPartnerFormLabels = {
   successPortalCta: string;
 };
 
+export type GrowthPartnerBenefitCard = {
+  title: string;
+  body: string;
+  icon: string;
+};
+
+export type GrowthPartnerProductCard = {
+  name: string;
+  body: string;
+  href: string;
+};
+
 export type GrowthPartnersPageRedesignLabels = {
   meta: { title: string; description: string };
   hero: {
     eyebrow: string;
     headline: string;
     copy: string;
+    freeBadge: string;
+    supportingLine: string;
+    primaryCta: string;
+    secondaryCta: string;
     keyPoints: GrowthPartnerKeyPoint[];
-    trustStatus: string[];
-    whatHappensNext: { title: string; steps: string[] };
+    trustStatus?: string[];
+    whatHappensNext?: { title: string; steps: string[] };
   };
   form: GrowthPartnerFormLabels;
-  split: {
+  benefits: {
+    title: string;
+    items: GrowthPartnerBenefitCard[];
+  };
+  /** Legacy split retained for parsers; prefer `benefits`. */
+  split?: {
     youBuild: { title: string; items: string[] };
     aipifyProvides: { title: string; items: string[] };
+  };
+  products: {
+    title: string;
+    body: string;
+    items: GrowthPartnerProductCard[];
+    footnote: string;
   };
   portalPreview: {
     title: string;
     subtitle: string;
     chromeLabel: string;
+    illustrationCaption: string;
     tabs: { leads: string; commissions: string; certification: string; resources: string };
-    previewNote: string;
+    previewNote?: string;
     leads: { heading: string; rows: Array<{ label: string; value: string }> };
     commissions: { heading: string; rows: Array<{ label: string; value: string }> };
     certification: { heading: string; modules: Array<{ name: string; status: string }> };
@@ -94,7 +123,7 @@ export type GrowthPartnersPageRedesignLabels = {
     title: string;
     steps: Array<{ title: string; description: string }>;
   };
-  certification: {
+  certification?: {
     title: string;
     intro: string;
     topics: string[];
@@ -110,6 +139,15 @@ export type GrowthPartnersPageRedesignLabels = {
     exampleTitle: string;
     exampleRows: Array<{ label: string; value: string }>;
     disclaimer: string;
+    calculator: {
+      title: string;
+      salesLabel: string;
+      amountLabel: string;
+      monthlyTotal: string;
+      annualTotal: string;
+      computeHint: string;
+      disclaimer: string;
+    };
   };
   requirements: {
     title: string;
@@ -118,7 +156,13 @@ export type GrowthPartnersPageRedesignLabels = {
     checklistItems: string[];
     copy: string;
   };
-  businessModel: {
+  support: {
+    title: string;
+    body: string;
+    cta: string;
+    href: string;
+  };
+  businessModel?: {
     title: string;
     intro: string;
     columns: Array<{ title: string; items: string[] }>;
@@ -130,8 +174,9 @@ export type GrowthPartnersPageRedesignLabels = {
     primary: string;
     secondary: string;
   };
-  partnerAdvisor: PartnerAdvisorLabels;
+  partnerAdvisor?: PartnerAdvisorLabels;
   footerNote: string;
+  distinctFromSalesPartner: string;
 };
 
 export type GrowthPartnersPageLabels = GrowthPartnersPageRedesignLabels;

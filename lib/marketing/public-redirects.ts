@@ -11,6 +11,7 @@ export const MARKETING_PUBLIC_REDIRECTS: Redirect[] = [
   { source: "/become-a-partner", destination: "/growth-partners", permanent: true },
   { source: "/sell-aipify", destination: "/growth-partners", permanent: true },
   { source: "/start-selling", destination: "/growth-partners", permanent: true },
+  /** Soft campaign alias /sell is a noindex page with hash-preserving client redirect. */
   /** Former sales alias — one indexable home. */
   { source: "/kompis-web", destination: "/", permanent: true },
   /** Enterprise demo is not part of the Kompis Web self-serve funnel. */

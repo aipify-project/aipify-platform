@@ -275,7 +275,7 @@ export function parseCtaBandLabels(marketing: MarketingDictionary): {
     subtitle: ctaBand.subtitle ?? "",
     bookDemo: ctaBand.bookDemo ?? primaryCtas.bookDemo ?? "Book Demo",
     earlyAccess: ctaBand.earlyAccess ?? primaryCtas.earlyAccess ?? "Request Early Access",
-    growthPartners: ctaBand.growthPartners ?? primaryCtas.growthPartners ?? "Become Growth Partner",
+    growthPartners: ctaBand.growthPartners ?? primaryCtas.growthPartners ?? "Become an Aipify Seller",
   };
 }
 

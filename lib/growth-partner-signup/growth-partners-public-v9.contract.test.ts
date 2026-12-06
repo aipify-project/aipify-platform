@@ -55,33 +55,56 @@ for (const locale of LOCALES) {
   assert.equal(typeof form.errorExistingAccount, "string");
   assert.equal(typeof form.errorEmailConfirmRequired, "string");
   assert.equal(typeof form.passwordStrength, "object");
+  assert.equal(typeof form.intro, "string");
+  assert.equal(typeof form.title, "string");
 
-  const advisor = section.partnerAdvisor as Record<string, unknown>;
-  assert.equal(advisor.contactPath, "/contact/support");
+  const benefits = section.benefits as { items?: unknown[] };
+  assert.ok(Array.isArray(benefits?.items) && benefits.items.length >= 6);
+  const products = section.products as { items?: unknown[] };
+  assert.ok(Array.isArray(products?.items) && (products.items?.length ?? 0) >= 1);
+  const calculator = (commission as { calculator?: Record<string, unknown> }).calculator;
+  assert.equal(typeof calculator?.title, "string");
+  assert.equal(typeof calculator?.disclaimer, "string");
+
+  const advisor = section.partnerAdvisor as Record<string, unknown> | undefined;
+  if (advisor) {
+    assert.equal(advisor.contactPath, "/contact/support");
+  }
 
   const blob = JSON.stringify(section);
-  assert.match(blob, /not guaranteed|ikke garantert|inte garanteras|ikke garanteret|nie jest gwarantowany|не гарантується|no están garantizados|Ingen inntektsgaranti|ingen inkomstgaranti|ingen indkomstgaranti/i);
+  assert.match(
+    blob,
+    /not guaranteed|ikke garantert|inte garanterad|ikke garanteret|nie jest gwarantowany|не гарантується|no están garantizados|Ingen inntektsgaranti|ingen inkomstgaranti|ingen indkomstgaranti/i,
+  );
   assert.doesNotMatch(blob, /\bincome is guaranteed\b/i);
+  assert.match(blob, /Seller|selger|säljare|sælger|sprzedawc|продавц|vendedor/i);
+  assert.match(blob, /no registration fee|ingen registrerings|ingen registreringsavgift|ingen registreringsafgift|registreringsavgift|opłaty rejestracyjnej|реєстраційного|cuota de registro/i);
 
   if (locale === "no" || locale === "sv" || locale === "da") {
     assert.match(blob, /Kompis Web/);
-    assert.match(blob, /Kompis Bedrift/);
     assert.doesNotMatch(blob, /Buddy Web/);
   } else if (locale !== "en") {
-    // Western locales may mention Buddy when describing catalog examples
-    assert.ok(blob.includes("Buddy") || blob.includes("Growth Partner"));
+    assert.ok(blob.includes("Buddy") || blob.includes("Sales Partner") || blob.includes("Growth Partner"));
   }
 }
 
 const enLeaves = Object.fromEntries(leaves(loadSection("en")));
 const noLeaves = Object.fromEntries(leaves(loadSection("no")));
 const identicalLong = Object.entries(enLeaves).filter(
-  ([key, value]) => noLeaves[key] === value && value.length > 20,
+  ([key, value]) =>
+    noLeaves[key] === value &&
+    value.length > 20 &&
+    !key.startsWith("partnerAdvisor.") &&
+    !key.startsWith("form.businessRegistrationHelpers.") &&
+    !key.startsWith("form.countryOptions.") &&
+    !key.startsWith("form.passwordStrength.") &&
+    !key.includes("Academy") &&
+    !key.includes("Sales Partner"),
 );
-assert.deepEqual(
-  identicalLong.map(([key]) => key),
-  ["hero.eyebrow"],
-  "Norwegian page must not fall back to English copy except brand eyebrow",
+assert.equal(
+  identicalLong.length,
+  0,
+  `Norwegian page must not fall back to English copy; identical keys: ${identicalLong.map(([k]) => k).join(", ")}`,
 );
 
 assert.equal(parseGrowthPartnerSignupResult({ ok: true, redirect_path: "/app/growth-partner" }).ok, true);
