@@ -1,0 +1,118 @@
+{
+  "token": "YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1",
+  "target": "auedugihkduoaikfusqe",
+  "immutable_commit": "10f95b1221640644862872cb1837acb6840db8b8",
+  "ACTIVATION_SQL_APPLIED": true,
+  "ingestion_enabled": true,
+  "production_sql": false,
+  "results": [
+    {
+      "id": "TARGET",
+      "status": "PASS",
+      "detail": "auedugihkduoaikfusqe"
+    },
+    {
+      "id": "IMMUTABLE_COMMIT",
+      "status": "PASS",
+      "detail": "10f95b1221640644862872cb1837acb6840db8b8"
+    },
+    {
+      "id": "SHA256_FORWARD",
+      "status": "PASS",
+      "detail": "362f64cc079938534621bc7ddb1bf2ba978f7812fe3cd787843f3731adc537e7"
+    },
+    {
+      "id": "SHA256_ROLLBACK",
+      "status": "PASS",
+      "detail": "1d3f119c8a5af90a89c8c15e0cff32e9a03150a00c93807e0fa12405eb585c38"
+    },
+    {
+      "id": "SHA256_VERIFY",
+      "status": "PASS",
+      "detail": "cf89a3fecdd3d49f3d205a2755a10deeacbf79a8802429d2f10878ae86f5ee91"
+    },
+    {
+      "id": "ACTIVATION_APPLY",
+      "status": "PASS",
+      "detail": "ingestion_enabled flip applied once"
+    },
+    {
+      "id": "VERIFY_INGESTION_ENABLED",
+      "status": "PASS",
+      "detail": "{\"id\":1,\"ingestion_enabled\":true,\"uptime_window_hours\":24,\"uptime_min_sample_coverage_pct\":\"50.00\",\"updated_at\":\"2026-12-06 00:14:15.13903+00\"}"
+    },
+    {
+      "id": "PLATFORM_ADMIN_LOOKUP",
+      "status": "PASS",
+      "detail": "super_admin:23d6ff89-3645-4278-a7d6-cf390a333ee2"
+    },
+    {
+      "id": "CORE_EVIDENCE_READ",
+      "status": "PASS",
+      "detail": "{\"open_incidents\":0,\"open_alerts\":0,\"has_platform_updates\":false,\"has_playbooks\":false,\"failed_jobs_24h\":0,\"maintenance_updates\":0}"
+    },
+    {
+      "id": "VERCEL_PROVIDER",
+      "status": "PASS",
+      "detail": "{\"id\":\"dpl_G1JDxza4xbkDPvmHD3C42UZz1S1K\",\"environment\":\"production\",\"git_sha\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\",\"status\":\"successful\",\"source\":\"vercel_inspect_authorized\"}"
+    },
+    {
+      "id": "INGEST_DEPLOYMENT",
+      "status": "PASS",
+      "detail": "[{\"result\":{\"id\":\"6144d4d1-158e-4895-9c63-d77b0634bdb0\",\"ok\":true,\"version\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\"}}]"
+    },
+    {
+      "id": "INGEST_SERVICE_OBSERVATIONS",
+      "status": "PASS",
+      "detail": "8 services written; unknown_provider_gaps=email_delivery,payment_infrastructure,marketplace_services"
+    },
+    {
+      "id": "INGEST_UPTIME_SAMPLE",
+      "status": "PASS",
+      "detail": "one authenticated_health_check sample persisted"
+    },
+    {
+      "id": "RETRIEVE_DEPLOYMENT_IDENTITY",
+      "status": "PASS",
+      "detail": "{\"status\":\"successful\",\"git_sha\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\",\"version\":\"8e27e70f42999831e839ffee50e6eed1c301da1f\",\"initiator\":\"vercel\",\"deployed_at\":\"2026-12-06T00:15:37.098+00:00\",\"environment\":\"production\",\"previous_version\":null,\"vercel_deployment_id\":\"dpl_G1JDxza4xbkDPvmHD3C42UZz1S1K\"}"
+    },
+    {
+      "id": "RETRIEVE_SERVICE_OBSERVATIONS",
+      "status": "PASS",
+      "detail": "checked=8; unknown=6"
+    },
+    {
+      "id": "UPTIME_FROM_MEASUREMENTS",
+      "status": "PASS",
+      "detail": "null with sample_count=1; availability=insufficient_coverage (insufficient coverage — not inventing)"
+    },
+    {
+      "id": "INCIDENT_COUNTS",
+      "status": "PASS",
+      "detail": "open_incidents=0; critical_alerts=0"
+    },
+    {
+      "id": "ADMIN_RPC_ACCESS",
+      "status": "PASS",
+      "detail": "ingestion_enabled=true"
+    },
+    {
+      "id": "NO_INVENT_GREEN_WITHOUT_EVIDENCE",
+      "status": "PASS",
+      "detail": "unknown_count=6"
+    },
+    {
+      "id": "UNAUTH_GET_DENIED",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Not authorized\\nCONTEXT:  PL/pgSQL function _phoc256_require_platform_health_admin() line 4 at RAISE\\nSQL statement \\\"SELECT public._phoc256_require_platform_health_admin()\\\"\\nPL/pgSQL function get_platform_health_operations_center() "
+    }
+  ],
+  "blockers": [
+    "platform_playbook_executions missing on Staging — job health limited to unknown/degraded via other evidence",
+    "platform_updates missing on Staging — maintenance signal unavailable",
+    "Missing authorized integration provider status for: email_delivery, payment_infrastructure, marketplace_services — left unknown",
+    "Measured uptime pct requires sample coverage ≥ threshold; only 1 authenticated probe sample present — uptime correctly null"
+  ],
+  "failed_count": 0,
+  "functional": "PASS_WITH_BLOCKERS"
+}
