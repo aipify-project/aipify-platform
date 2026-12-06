@@ -9,6 +9,14 @@ function iconForHref(href: string): KompisNavigationActionDefinition["iconId"] {
   if (path.includes("billing") || path.includes("invoice") || path.includes("payment")) {
     return "nav.settings";
   }
+  if (
+    path.includes("subscription") ||
+    path.includes("agreement") ||
+    path.includes("license") ||
+    path.includes("/pricing")
+  ) {
+    return "nav.settings";
+  }
   if (path.includes("team") || path.includes("role") || path.includes("employee")) {
     return "nav.team";
   }
@@ -21,12 +29,19 @@ function iconForHref(href: string): KompisNavigationActionDefinition["iconId"] {
   if (path.includes("customer")) return "nav.customers";
   if (path.includes("security")) return "nav.security";
   if (path.includes("language") || path.includes("translation")) return "nav.language";
-  if (path.includes("kompis-web") || path.includes("/web/")) return "nav.website";
+  if (path.includes("kompis-web") || path.includes("/web/") || path === "/") return "nav.website";
   if (path.includes("kompis-bedrift")) return "nav.organizations";
-  if (path.includes("sales-partner")) return "nav.sellers";
+  if (path.includes("sales-partner") || path.includes("growth-partner") || path.includes("seller")) {
+    return "nav.sellers";
+  }
   if (path.includes("/partners")) return "nav.sellers";
   if (path.includes("calendar") || path.includes("meeting")) return "nav.calendar";
-  if (path.includes("dashboard") || path.includes("overview") || path.includes("home")) {
+  if (
+    path.includes("dashboard") ||
+    path.includes("overview") ||
+    path.includes("home") ||
+    path === "/start"
+  ) {
     return "nav.dashboard";
   }
   if (path.includes("setting")) return "nav.settings";
@@ -63,6 +78,9 @@ function audiencesForSurface(
         break;
       case "merchant_sales_partner":
         out.add("merchant_sales_partner");
+        break;
+      case "public":
+        out.add("public_aipify");
         break;
       default:
         break;
@@ -114,6 +132,47 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   ],
   operationsOverview: ["operations", "drift"],
 };
+
+/**
+ * Public marketing destinations for aipify.ai Kompis (exact allowlisted hrefs).
+ * Canonical Aipify own-seller apply = /growth-partners — never merchant recruit routes.
+ */
+const CORE_PUBLIC_ACTION_OVERLAY: KompisNavigationActionDefinition[] = [
+  {
+    actionKey: "public.aipifySeller",
+    href: "/growth-partners",
+    labelKey: "platform.platformKompis.assistant.actionPublicAipifySeller",
+    iconId: "nav.sellers",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: [
+      "aipify seller",
+      "become a seller",
+      "bli selger",
+      "seller apply",
+      "growth partners",
+      "selgerprogram",
+    ],
+  },
+  {
+    actionKey: "public.start",
+    href: "/start",
+    labelKey: "platform.platformKompis.assistant.actionPublicStart",
+    iconId: "nav.dashboard",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["start", "register", "sign up", "gratis", "free plan", "registrer"],
+  },
+  {
+    actionKey: "public.kompisWeb",
+    href: "/",
+    labelKey: "platform.platformKompis.assistant.actionPublicKompisWeb",
+    iconId: "nav.website",
+    surfaces: ["public"],
+    audiences: ["public_aipify"],
+    aliases: ["kompis web", "buddy web", "website kompis", "pricing", "pris"],
+  },
+];
 
 /**
  * Stable APP destinations that remain valid even when portal nav groups change.
@@ -254,6 +313,7 @@ export function listKompisNavigationActions(): readonly KompisNavigationActionDe
   const byKey = new Map<string, KompisNavigationActionDefinition>();
   // Overlay first so stable action keys win over transient portal nav ids.
   for (const entry of [
+    ...CORE_PUBLIC_ACTION_OVERLAY,
     ...CORE_APP_ACTION_OVERLAY,
     ...buildFromAppRoutes(),
     ...buildFromPlatformNav(),

@@ -10604,12 +10604,18 @@
       "appProductsPlanUnverified": "Nie udało się potwierdzić nazwy umowy z Core w tej sesji.",
       "appProductsOwnedUnverified": "Posiadanych produktów nie udało się potwierdzić z Core — to stan niedostępny, a nie potwierdzony pusty katalog.",
       "appProductsAvailableUnverified": "Opcji zakupu/aktywacji nie udało się potwierdzić z Core.",
-      "appDesignPackActivation": "Aktywacja Design Pack jest na poziomie witryny: potrzebujesz aktywnej witryny Kompis Web i nadania na poziomie witryny. Komercyjny checkout Design Pack nie jest jeszcze potwierdzony jako operacyjny — otwórz Rozliczenia/Moduły oraz Website Kompis Design Studio dla witryny, którą zarządzasz. Nie wymyślam własności ani cen.",
+      "appDesignPackActivation": "Design Pack aktywuje się per witryna: potrzebujesz aktywnej witryny Kompis Web i uprawnienia na poziomie witryny. Otwórz Subskrypcję lub Moduły, aby sprawdzić dostęp, a następnie Website Kompis Design Studio dla witryny, którą zarządzasz. Zakup Design Pack nie jest jeszcze potwierdzony jako dostępny — nie wymyślam własności ani cen.",
       "suggestionPublicSellerBecome": "Jak zostać sprzedawcą Aipify?",
       "suggestionPublicSellerFree": "Czy zostanie sprzedawcą jest bezpłatne?",
       "suggestionPublicSellerProducts": "Jakie produkty mogę sprzedawać?",
       "suggestionPublicSellerCommission": "Jak działa prowizja?",
-      "suggestionPublicSellerTools": "Jakie narzędzia sprzedażowe otrzymam?"
+      "suggestionPublicSellerTools": "Jakie narzędzia sprzedażowe otrzymam?",
+      "pageTitlePublic": "Strona główna",
+      "welcomeTitlePublic": "Cześć, mam na imię {name}.",
+      "welcomeBodyPublic": "Pomagam w produktach, cenach i dołączeniu do Aipify Seller.",
+      "actionPublicAipifySeller": "Aplikuj do Aipify Seller",
+      "actionPublicStart": "Rozpocznij darmową rejestrację",
+      "actionPublicKompisWeb": "Strona produktu Buddy Web"
     },
     "hub": {
       "title": "Platform {name}",

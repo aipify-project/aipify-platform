@@ -230,6 +230,9 @@ export function PlatformKompisAssistantShell({
     trackKompisSessionStart(`platform_${workspace}`);
   }, [open, workspace]);
 
+  const messagesRef = useRef(messages);
+  messagesRef.current = messages;
+
   const sendMessage = useCallback(
     async (rawText: string, options?: { retry?: boolean }) => {
       const text = rawText.trim();
@@ -237,6 +240,16 @@ export function PlatformKompisAssistantShell({
       setError(null);
       setErrorKind(null);
       setQuestionCopied(false);
+
+      // Prior turns only — current message is sent separately as `message`.
+      const priorForAsk = messagesRef.current
+        .filter((entry) => entry.role === "user" || entry.role === "assistant")
+        .slice(-6)
+        .map((entry) => ({
+          role: entry.role,
+          content: entry.content.slice(0, 500),
+        }));
+
       if (!options?.retry) {
         const userMessage: PlatformKompisChatMessage = {
           id: `u-${Date.now()}`,
@@ -263,6 +276,7 @@ export function PlatformKompisAssistantShell({
             pathname,
             workspace,
             locale,
+            conversationHistory: priorForAsk,
           }),
           signal: controller.signal,
         });
@@ -420,9 +434,17 @@ export function PlatformKompisAssistantShell({
     }
   };
   const welcomeTitle =
-    workspace === "app" ? labels.welcomeTitleApp : labels.welcomeTitlePlatform;
+    workspace === "app"
+      ? labels.welcomeTitleApp
+      : workspace === "public"
+        ? labels.welcomeTitlePublic
+        : labels.welcomeTitlePlatform;
   const welcomeBody =
-    workspace === "app" ? labels.welcomeBodyApp : labels.welcomeBodyPlatform;
+    workspace === "app"
+      ? labels.welcomeBodyApp
+      : workspace === "public"
+        ? labels.welcomeBodyPublic
+        : labels.welcomeBodyPlatform;
   const welcomeHint =
     workspace === "app" ? labels.welcomeSuggestionsHintApp : labels.welcomeSuggestionsHint;
   const PlusIcon = AIPIFY_ICONS["action.create"].component;

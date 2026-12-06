@@ -10607,12 +10607,18 @@
       "appProductsPlanUnverified": "I could not verify the current agreement name from Core for this session.",
       "appProductsOwnedUnverified": "Owned products could not be verified from Core right now — this is unavailable, not a confirmed empty catalog.",
       "appProductsAvailableUnverified": "Purchase/activation options could not be verified from Core right now.",
-      "appDesignPackActivation": "Design Pack activation stays site-scoped: you need an active Kompis Web website and a site-level grant. Commercial checkout for Design Pack is not confirmed operational yet — open Billing/Modules and Website Kompis Design Studio for the site you manage. I will not invent ownership or prices.",
+      "appDesignPackActivation": "Design Pack is activated per website: you need an active Kompis Web site and a site-level grant. Open Billing or Modules to check access, then open Website Kompis Design Studio for the site you manage. Purchase checkout for Design Pack is not confirmed live yet — I will not invent ownership or prices.",
       "suggestionPublicSellerBecome": "How do I become an Aipify Seller?",
       "suggestionPublicSellerFree": "Is it free to become a seller?",
       "suggestionPublicSellerProducts": "Which products can I sell?",
       "suggestionPublicSellerCommission": "How does commission work?",
-      "suggestionPublicSellerTools": "Which sales tools do I get?"
+      "suggestionPublicSellerTools": "Which sales tools do I get?",
+      "pageTitlePublic": "Home",
+      "welcomeTitlePublic": "Hello, my name is {name}.",
+      "welcomeBodyPublic": "I’m here to help with products, pricing, and becoming an Aipify Seller.",
+      "actionPublicAipifySeller": "Apply to Aipify Seller",
+      "actionPublicStart": "Start free registration",
+      "actionPublicKompisWeb": "Buddy Web product page"
     },
     "hub": {
       "title": "Platform {name}",

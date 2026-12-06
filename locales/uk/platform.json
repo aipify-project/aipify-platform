@@ -10604,12 +10604,18 @@
       "appProductsPlanUnverified": "Не вдалося підтвердити назву угоди з Core для цієї сесії.",
       "appProductsOwnedUnverified": "Наявні продукти не вдалося підтвердити з Core — це недоступність, а не підтверджений порожній каталог.",
       "appProductsAvailableUnverified": "Варіанти купівлі/активації не вдалося підтвердити з Core.",
-      "appDesignPackActivation": "Активація Design Pack прив’язана до сайту: потрібен активний сайт Kompis Web і надання на рівні сайту. Комерційний checkout Design Pack ще не підтверджено як операційний — відкрийте Оплату/Модулі та Website Kompis Design Studio для сайту, яким ви керуєте. Я не вигадую власність чи ціни.",
+      "appDesignPackActivation": "Design Pack активується для кожного сайту: потрібен активний сайт Kompis Web і дозвіл на рівні сайту. Відкрийте Підписку або Модулі, щоб перевірити доступ, а потім Website Kompis Design Studio для сайту, яким ви керуєте. Покупка Design Pack ще не підтверджена як жива — я не вигадую власність чи ціни.",
       "suggestionPublicSellerBecome": "Як стати продавцем Aipify?",
       "suggestionPublicSellerFree": "Чи безоплатно ставати продавцем?",
       "suggestionPublicSellerProducts": "Які продукти я можу продавати?",
       "suggestionPublicSellerCommission": "Як працює комісія?",
-      "suggestionPublicSellerTools": "Які інструменти продажу я отримую?"
+      "suggestionPublicSellerTools": "Які інструменти продажу я отримую?",
+      "pageTitlePublic": "Головна",
+      "welcomeTitlePublic": "Привіт, мене звати {name}.",
+      "welcomeBodyPublic": "Я допомагаю з продуктами, цінами та тим, як стати Aipify Seller.",
+      "actionPublicAipifySeller": "Подати заявку до Aipify Seller",
+      "actionPublicStart": "Почати безкоштовну реєстрацію",
+      "actionPublicKompisWeb": "Сторінка продукту Buddy Web"
     },
     "hub": {
       "title": "Platform {name}",
