@@ -4045,11 +4045,24 @@
       "newArticle": "Нова стаття",
       "searchArticles": "Пошук статей",
       "allArticles": "Усі статті",
-      "actionKeysTitle": "Дії навігації",
-      "actionKeysSearch": "Пошук призначень",
-      "actionKeysEmpty": "Не вибрано дій навігації",
+      "actionKeysTitle": "Цілі навігації",
+      "actionKeysSearch": "Шукати за назвою сторінки або функції",
+      "actionKeysEmpty": "Ще не вибрано жодної цілі.",
       "actionKeysRemove": "Видалити",
-      "actionKeysUnavailable": "Немає відповідних призначень"
+      "actionKeysUnavailable": "Немає збігів для вибраних аудиторій.",
+      "actionKeysSelectedCount": "Вибрано: {count}",
+      "actionKeysAudiencesRequired": "Спочатку виберіть аудиторії, щоб побачити доступні цілі.",
+      "actionKeysLanguageCenterNote": "Назви меню беруться з перекладів Глобального мовного центру.",
+      "actionKeysLanguageCenterLink": "Відкрити Мовний центр",
+      "actionKeyGroups": {
+        "platform": "Платформа",
+        "app": "APP",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "sales_partner": "Sales Partner",
+        "growth_partners": "Growth Partners",
+        "public": "Публічний сайт"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Завантажити шаблон CSV",

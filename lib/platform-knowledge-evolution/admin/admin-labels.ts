@@ -48,6 +48,19 @@ export type PlatformKnowledgeAdminExtraLabels = {
   actionKeysEmpty: string;
   actionKeysRemove: string;
   actionKeysUnavailable: string;
+  actionKeysSelectedCount: string;
+  actionKeysAudiencesRequired: string;
+  actionKeysLanguageCenterNote: string;
+  actionKeysLanguageCenterLink: string;
+  actionKeyGroups: {
+    platform: string;
+    app: string;
+    kompis_web: string;
+    kompis_bedrift: string;
+    sales_partner: string;
+    growth_partners: string;
+    public: string;
+  };
 };
 
 export type PlatformKnowledgeAdminLabels = PlatformKnowledgeFaqAdminLabels &
@@ -119,5 +132,18 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
     actionKeysEmpty: t(`${p}.actionKeysEmpty`),
     actionKeysRemove: t(`${p}.actionKeysRemove`),
     actionKeysUnavailable: t(`${p}.actionKeysUnavailable`),
+    actionKeysSelectedCount: t(`${p}.actionKeysSelectedCount`),
+    actionKeysAudiencesRequired: t(`${p}.actionKeysAudiencesRequired`),
+    actionKeysLanguageCenterNote: t(`${p}.actionKeysLanguageCenterNote`),
+    actionKeysLanguageCenterLink: t(`${p}.actionKeysLanguageCenterLink`),
+    actionKeyGroups: {
+      platform: t(`${p}.actionKeyGroups.platform`),
+      app: t(`${p}.actionKeyGroups.app`),
+      kompis_web: t(`${p}.actionKeyGroups.kompis_web`),
+      kompis_bedrift: t(`${p}.actionKeyGroups.kompis_bedrift`),
+      sales_partner: t(`${p}.actionKeyGroups.sales_partner`),
+      growth_partners: t(`${p}.actionKeyGroups.growth_partners`),
+      public: t(`${p}.actionKeyGroups.public`),
+    },
   };
 }

@@ -5742,11 +5742,24 @@
       "newArticle": "Ny artikel",
       "searchArticles": "Søg i artikler",
       "allArticles": "Alle artikler",
-      "actionKeysTitle": "Navigationshandlinger",
-      "actionKeysSearch": "Søg destinationer",
-      "actionKeysEmpty": "Ingen navigationshandlinger valgt",
+      "actionKeysTitle": "Navigationsmål",
+      "actionKeysSearch": "Søg efter side- eller funktionsnavn",
+      "actionKeysEmpty": "Ingen destinationer er valgt endnu.",
       "actionKeysRemove": "Fjern",
-      "actionKeysUnavailable": "Ingen matchende destinationer"
+      "actionKeysUnavailable": "Ingen match for valgte målgrupper.",
+      "actionKeysSelectedCount": "{count} valgt",
+      "actionKeysAudiencesRequired": "Vælg målgrupper først for at se tilgængelige destinationer.",
+      "actionKeysLanguageCenterNote": "Menunavne følger oversættelser i Globalt sprogcenter.",
+      "actionKeysLanguageCenterLink": "Åbn Sprogcenter",
+      "actionKeyGroups": {
+        "platform": "Platform",
+        "app": "APP",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "sales_partner": "Sales Partner",
+        "growth_partners": "Growth Partners",
+        "public": "Offentlig hjemmeside"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Download CSV-skabelon",

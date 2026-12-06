@@ -35,6 +35,7 @@ type KnowledgeCenterWorkspaceProps = {
   locale: string;
   centerNavLabels: Record<KnowledgeCenterTabId, string>;
   navAriaLabel: string;
+  actionLabels?: Record<string, string>;
 };
 
 export function KnowledgeCenterWorkspace({
@@ -49,6 +50,7 @@ export function KnowledgeCenterWorkspace({
   locale,
   centerNavLabels,
   navAriaLabel,
+  actionLabels,
 }: KnowledgeCenterWorkspaceProps) {
   const [tab, setTab] = useState<KnowledgeCenterTabId>("overview");
   const OverviewIcon = AIPIFY_ICONS["nav.dashboard"].component;
@@ -118,6 +120,7 @@ export function KnowledgeCenterWorkspace({
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
           csvImportLabels={csvImportLabels}
+          actionLabels={actionLabels}
         />
       ) : null}
       {tab === "articles" ? (
@@ -129,6 +132,7 @@ export function KnowledgeCenterWorkspace({
           audiencesGroupLabel={audiencesGroupLabel}
           audiencesPendingNote={audiencesPendingNote}
           csvImportLabels={csvImportLabels}
+          actionLabels={actionLabels}
         />
       ) : null}
       {tab === "videos" ? (

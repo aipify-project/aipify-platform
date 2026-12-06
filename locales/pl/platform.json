@@ -4045,11 +4045,24 @@
       "newArticle": "Nowy artykuł",
       "searchArticles": "Szukaj artykułów",
       "allArticles": "Wszystkie artykuły",
-      "actionKeysTitle": "Akcje nawigacji",
-      "actionKeysSearch": "Szukaj miejsc docelowych",
-      "actionKeysEmpty": "Nie wybrano akcji nawigacji",
+      "actionKeysTitle": "Cele nawigacji",
+      "actionKeysSearch": "Szukaj według nazwy strony lub funkcji",
+      "actionKeysEmpty": "Nie wybrano jeszcze żadnych miejsc docelowych.",
       "actionKeysRemove": "Usuń",
-      "actionKeysUnavailable": "Brak pasujących miejsc docelowych"
+      "actionKeysUnavailable": "Brak dopasowań dla wybranych grup odbiorców.",
+      "actionKeysSelectedCount": "Wybrano: {count}",
+      "actionKeysAudiencesRequired": "Najpierw wybierz grupy odbiorców, aby zobaczyć dostępne miejsca docelowe.",
+      "actionKeysLanguageCenterNote": "Nazwy menu pochodzą z tłumaczeń Globalnego centrum językowego.",
+      "actionKeysLanguageCenterLink": "Otwórz Centrum językowe",
+      "actionKeyGroups": {
+        "platform": "Platforma",
+        "app": "APP",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "sales_partner": "Sales Partner",
+        "growth_partners": "Growth Partners",
+        "public": "Publiczna witryna"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Pobierz szablon CSV",

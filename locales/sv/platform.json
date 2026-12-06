@@ -4045,11 +4045,24 @@
       "newArticle": "Ny artikel",
       "searchArticles": "Sök artiklar",
       "allArticles": "Alla artiklar",
-      "actionKeysTitle": "Navigeringsåtgärder",
-      "actionKeysSearch": "Sök destinationer",
-      "actionKeysEmpty": "Inga navigeringsåtgärder valda",
+      "actionKeysTitle": "Navigeringsmål",
+      "actionKeysSearch": "Sök efter sid- eller funktionsnamn",
+      "actionKeysEmpty": "Inga destinationer har valts ännu.",
       "actionKeysRemove": "Ta bort",
-      "actionKeysUnavailable": "Inga matchande destinationer"
+      "actionKeysUnavailable": "Inga träffar för valda målgrupper.",
+      "actionKeysSelectedCount": "{count} valda",
+      "actionKeysAudiencesRequired": "Välj målgrupper först för att se tillgängliga destinationer.",
+      "actionKeysLanguageCenterNote": "Menynamn följer översättningar i Globalt språkcenter.",
+      "actionKeysLanguageCenterLink": "Öppna Språkcenter",
+      "actionKeyGroups": {
+        "platform": "Plattform",
+        "app": "APP",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "sales_partner": "Sales Partner",
+        "growth_partners": "Growth Partners",
+        "public": "Offentlig webbplats"
+      }
     },
     "csvImport": {
       "downloadTemplate": "Ladda ner CSV-mall",

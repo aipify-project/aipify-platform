@@ -5,14 +5,31 @@ import type { KompisNavigationActionDefinition, KompisNavigationSurface } from "
 import { isSafeKompisInternalHref } from "./unsafe";
 
 function iconForHref(href: string): KompisNavigationActionDefinition["iconId"] {
-  if (href.includes("billing") || href.includes("invoice") || href.includes("payment")) {
+  const path = href.toLowerCase();
+  if (path.includes("billing") || path.includes("invoice") || path.includes("payment")) {
     return "nav.settings";
   }
-  if (href.includes("team") || href.includes("role")) return "nav.team";
-  if (href.includes("install") || href.includes("integration")) return "nav.installation";
-  if (href.includes("knowledge") || href.includes("faq")) return "nav.knowledge";
-  if (href.includes("customer")) return "nav.customers";
-  if (href.includes("security")) return "nav.security";
+  if (path.includes("team") || path.includes("role") || path.includes("employee")) {
+    return "nav.team";
+  }
+  if (path.includes("install") || path.includes("integration") || path.includes("connection")) {
+    return "nav.installation";
+  }
+  if (path.includes("knowledge") || path.includes("faq") || path.includes("document")) {
+    return "nav.knowledge";
+  }
+  if (path.includes("customer")) return "nav.customers";
+  if (path.includes("security")) return "nav.security";
+  if (path.includes("language") || path.includes("translation")) return "nav.language";
+  if (path.includes("kompis-web") || path.includes("/web/")) return "nav.website";
+  if (path.includes("kompis-bedrift")) return "nav.organizations";
+  if (path.includes("sales-partner")) return "nav.sellers";
+  if (path.includes("/partners")) return "nav.sellers";
+  if (path.includes("calendar") || path.includes("meeting")) return "nav.calendar";
+  if (path.includes("dashboard") || path.includes("overview") || path.includes("home")) {
+    return "nav.dashboard";
+  }
+  if (path.includes("setting")) return "nav.settings";
   return "nav.help";
 }
 
