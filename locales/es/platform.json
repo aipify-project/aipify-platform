@@ -3586,6 +3586,7 @@
       "appProductsNextStep": "Abre Facturación para revisar tu acuerdo, o Módulos para ver qué se puede activar.",
       "appProductsUnavailable": "No pude establecer tus productos con licencia desde Core en esta sesión. Abre Facturación para revisar lo que tienes, o contacta a atención al cliente si el acceso parece incorrecto.",
       "appProductsSourceLabel": "Tu acuerdo y módulos",
+      "appProductsDesignPackNote": "Design Pack es específico del sitio: requiere un sitio activo y una concesión por sitio. La asignación solo a nivel de organización no basta — abre Website Kompis Design Studio para el sitio que administras.",
       "suggestionPublicSellerBecome": "¿Cómo me hago vendedor de Aipify?",
       "suggestionPublicSellerFree": "¿Es gratis hacerse vendedor?",
       "suggestionPublicSellerProducts": "¿Qué productos puedo vender?",
