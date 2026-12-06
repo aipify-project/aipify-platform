@@ -1,0 +1,96 @@
+{
+  "token": "YES_STAGING_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1",
+  "target": "auedugihkduoaikfusqe",
+  "immutable_commit": "af35afcfee119fed7b78c8465eff0070e070005f",
+  "STAGING_SQL_APPLIED": true,
+  "ingestion_enabled": false,
+  "production_sql": false,
+  "results": [
+    {
+      "id": "TARGET",
+      "status": "PASS",
+      "detail": "auedugihkduoaikfusqe"
+    },
+    {
+      "id": "IMMUTABLE_COMMIT",
+      "status": "PASS",
+      "detail": "af35afcfee119fed7b78c8465eff0070e070005f"
+    },
+    {
+      "id": "SHA256_FORWARD",
+      "status": "PASS",
+      "detail": "6c37dbccb6ffa7a8cb59120aa32ebc0bf49a03a46e20ec22d346201fb73b667f"
+    },
+    {
+      "id": "SHA256_ROLLBACK",
+      "status": "PASS",
+      "detail": "3f8c1280729fe1b128f33ae48654f504ef8782dd7ae201e552fb975748c06ac7"
+    },
+    {
+      "id": "SHA256_VERIFY",
+      "status": "PASS",
+      "detail": "3f927f56532bb9805d57b944eea4d8709c75bd1e6d25e3be4c7a27d50b53dfdf"
+    },
+    {
+      "id": "PRE_IDENTITY",
+      "status": "PASS",
+      "detail": "[{\"db\":\"postgres\",\"jwt_role\":null}]"
+    },
+    {
+      "id": "FORWARD_APPLY",
+      "status": "PASS",
+      "detail": "applied once"
+    },
+    {
+      "id": "VERIFY_ARTIFACT",
+      "status": "PASS",
+      "detail": "[{\"uptime_sample_count\":0,\"observation_count\":0,\"open_incident_count\":0}]"
+    },
+    {
+      "id": "INGESTION_ENABLED_FALSE",
+      "status": "PASS",
+      "detail": "{\"ingestion_enabled\":false,\"uptime_window_hours\":24,\"uptime_min_sample_coverage_pct\":\"50.00\"}"
+    },
+    {
+      "id": "UNAUTHORIZED_TABLE_ACCESS_DENIED",
+      "status": "PASS",
+      "detail": "{\"anon_uptime_select\":false,\"auth_uptime_select\":false,\"anon_obs_select\":false,\"auth_obs_select\":false,\"anon_settings_select\":false,\"auth_settings_select\":false,\"anon_ingest_exec\":false,\"auth_ingest_exec\":true,\"uptime_rls\":true}"
+    },
+    {
+      "id": "UPTIME_NULL_WHEN_UNMEASURED",
+      "status": "PASS",
+      "detail": "{\"uptime_samples\":0,\"observations\":0,\"open_incidents\":0,\"computed_uptime\":null}"
+    },
+    {
+      "id": "OPEN_INCIDENTS_CONFIRMED_ZERO_OR_COUNT",
+      "status": "PASS",
+      "detail": "open_incidents=0"
+    },
+    {
+      "id": "SERVICES_NO_INVENT_GREEN",
+      "status": "PASS",
+      "detail": "[{\"key\":\"authentication\",\"label\":\"Authentication services\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"database\",\"label\":\"Database connectivity\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"email_delivery\",\"label\":\"Email delivery systems\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"payment_infrastructure\",\"label\":\"Payment infrastructure\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"background_jobs\",\"label\":\"Background jobs\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"file_storage\",\"label\":\"File storage services\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"marketplace_services\",\"label\":\"Marketplace services\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"notification_services\",\"label\":\"Notification services\",\"status\":\"unknown\",\"checked_at\":null}]"
+    },
+    {
+      "id": "DEPLOYMENT_EVIDENCE_CONTRACT",
+      "status": "PASS",
+      "detail": "{\"verified_deployments\":0,\"current_verified\":null}"
+    },
+    {
+      "id": "INGEST_BLOCKED_WITHOUT_ADMIN_OR_GATE",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Not authorized\\nCONTEXT:  PL/pgSQL function _phoc256_require_platform_health_admin() line 4 at RAISE\\nSQL statement \\\"SELECT public._phoc256_require_platform_health_admin()\\\"\\nPL/pgSQL function _phoc_telemetry_require_ingest_allowed() line 5 at PERFORM\\nSQL statement \\\"SELECT public._phoc_telemetry_require_ingest_allowed()\\\"\\nPL/pgS"
+    },
+    {
+      "id": "GET_RPC_REQUIRES_PLATFORM_ADMIN",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Not authorized\\nCONTEXT:  PL/pgSQL function _phoc256_require_platform_health_admin() line 4 at RAISE\\nSQL statement \\\"SELECT public._phoc256_require_platform_health_admin()\\\"\\nPL/pgSQL function get_platform_health_operations_center() line 14 at PERFORM\\n\"}"
+    },
+    {
+      "id": "SCHEMA_RPCS_PRESENT",
+      "status": "PASS",
+      "detail": "[{\"settings\":true,\"samples\":true,\"observations\":true,\"ingest_uptime\":true,\"ingest_obs\":true,\"ingest_deploy\":true,\"get_rpc\":true}]"
+    }
+  ],
+  "failed_count": 0
+}
