@@ -21,12 +21,17 @@ export function PlatformKompisAnswerActions({
   answerText,
   workspace,
   locale,
+  questionText = "",
+  pathname = "",
 }: {
   labels: PlatformKompisAssistantLabels;
   messageId: string;
   answerText: string;
   workspace: string;
   locale: string;
+  /** Prior user question — required for APP companion Core feedback reuse. */
+  questionText?: string;
+  pathname?: string;
 }) {
   const feedbackUnavailableLabel =
     workspace === "app" ? labels.feedbackUnavailableApp : labels.feedbackUnavailable;
@@ -59,6 +64,38 @@ export function PlatformKompisAnswerActions({
   const submitFeedback = async (nextVote: "up" | "down", nextReason?: NegativeReason | null) => {
     setVote(nextVote);
     try {
+      // APP reuses existing companion Core feedback — never invent a parallel APP table.
+      if (workspace === "app") {
+        const question = questionText.trim() || answerText.trim().slice(0, 200) || "app-kompis";
+        const res = await fetch("/api/aipify/companion/answer-feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            conversation_id: `platform-kompis-app:${pathname || "app"}`,
+            message_id: messageId,
+            question,
+            answer_summary: answerText.slice(0, 4000),
+            sources: [],
+            route_context: pathname || null,
+            language: locale,
+            feedback_type: nextVote === "up" ? "helpful" : "not_helpful",
+            negative_reason: nextReason ?? null,
+            metadata: { surface: "platform_kompis_app", workspace: "app" },
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          recorded?: boolean;
+          error?: string;
+        };
+        if (!res.ok || json.recorded !== true) {
+          setStatus(feedbackUnavailableLabel);
+          return;
+        }
+        setStatus(labels.feedbackThanks);
+        setShowReasons(false);
+        return;
+      }
+
       const res = await fetch("/api/platform-kompis/answer-feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

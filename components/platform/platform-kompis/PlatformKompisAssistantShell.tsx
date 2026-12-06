@@ -437,7 +437,7 @@ export function PlatformKompisAssistantShell({
                     )}
                   </div>
                 ) : null}
-                {messages.map((message) =>
+                {messages.map((message, messageIndex) =>
                   richChat ? (
                     <div
                       key={message.id}
@@ -518,6 +518,12 @@ export function PlatformKompisAssistantShell({
                             answerText={message.content}
                             workspace={workspace}
                             locale={locale}
+                            pathname={pathname}
+                            questionText={
+                              [...messages.slice(0, messageIndex)]
+                                .reverse()
+                                .find((entry) => entry.role === "user")?.content ?? ""
+                            }
                           />
                         ) : null}
                       </div>
