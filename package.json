@@ -33,6 +33,7 @@
     "test:verified-apex-www-faq-eligibility": "npx --yes tsx lib/website-kompis-verified-apex-www-faq-eligibility/verified-apex-www-faq-eligibility.contract.test.ts",
     "test:staging-wk-faq-baseline-chain": "npx --yes tsx lib/website-kompis-verified-apex-www-faq-eligibility/staging-baseline-chain.contract.test.ts",
     "validate:marketing-i18n": "npx --yes tsx scripts/validate-marketing-i18n.ts",
+    "validate:global-language-governance": "npx --yes tsx scripts/validate-global-language-governance.ts",
     "sync:marketing-i18n": "node scripts/sync-marketing-i18n.mjs",
     "generate:customer-app-splits": "node scripts/generate-customer-app-split-locales.mjs",
     "generate:aipify-api-registry": "node scripts/generate-aipify-api-registry.mjs --apply",

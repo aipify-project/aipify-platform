@@ -1,5 +1,6 @@
 export const LANGUAGE_CENTER_TABS = [
   "languages",
+  "governance",
   "translations",
   "markets_seo",
   "history",
@@ -18,6 +19,7 @@ export function parseLanguageCenterTab(
 
 export const LANGUAGE_CENTER_TAB_ICONS = {
   languages: "nav.language",
+  governance: "nav.security",
   translations: "nav.language",
   markets_seo: "nav.website",
   history: "nav.history",

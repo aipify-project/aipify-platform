@@ -1,0 +1,69 @@
+AIPIFY GLOBAL LANGUAGE CENTER GOVERNANCE V1 — RESULT
+Agent: Agent 5
+Branch: agent/global-language-center-governance-v1
+Date: 2026-12-06
+Status: CODE_COMPLETE (await LIVE)
+
+========================================================================
+WHAT SHIPPED
+========================================================================
+Extended existing Platform Language Center (/platform/language-center) —
+did not create a competing language system.
+
+1) Central governance overview
+   - New Governance tab in Language Center
+   - Monitored surfaces: public_marketing, public_pricing, sales_partner,
+     kompis_web, customer_app, platform_admin
+   - Status per surface: complete / deviation / missing / partial
+   - Real missing-key totals + English-leftover samples (no fake scores)
+   - Contracts:
+     global_language_governance_v1_20261206
+     global_locale_presentation_v1_20261206
+
+2) Technical enforcement
+   - lib/global-language-center/english-leak-scan.ts
+   - lib/global-language-center/governance-report.ts
+   - npm run validate:global-language-governance
+     fails on commercial English leftovers in core locales
+     and verifies locale number/currency presentation samples
+
+3) Locale presentation
+   - lib/global-language-center/locale-presentation.ts
+   - formatPublicPlanPrice now uses central formatter
+   - Norwegian: "3 990 kr / måned"
+   - English: "NOK 799 / month"
+   - pl/uk/es no longer fall back to en-US thousand commas
+
+4) Concrete public commercial cleanup (this round)
+   - Sales Partner calculatorSales + kompisBody (no/sv/da/pl/uk/es)
+   - websiteCompanion pricing / bookDemo labels (no/sv/da)
+   - public marketing CTA leftovers (no/sv/da)
+   - Kompis Web pricing CTAs/features (pl/uk/es)
+   - Governance gate now reports 0 commercial English leftovers for core locales
+
+5) SQL
+   - None. No YES packs required.
+
+========================================================================
+HOW IT WORKS
+========================================================================
+Platform Admin opens /platform/language-center → Governance tab.
+Bundle from GET /api/platform/language-center includes:
+  coverage (existing filesystem scan vs English baseline)
+  governance (surface status + English leak hits)
+
+CI/local gate:
+  npm run validate:global-language-governance
+
+========================================================================
+VERIFICATION
+========================================================================
+npx tsx lib/global-language-center/governance.contract.test.ts → ok
+npx tsx lib/global-language-center/global-language-center.contract.test.ts → 16 pass
+npx tsx scripts/validate-global-language-governance.ts → pass
+npx tsx lib/marketing/pricing-comparison/pricing-comparison.test.ts → pass
+
+========================================================================
+LIVE GATE
+========================================================================
+Merge PR → Production Ready on merge SHA or descendant → CODE_LIVE → STOP.

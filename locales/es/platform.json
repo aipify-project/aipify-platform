@@ -3994,7 +3994,8 @@
       "languages": "Idiomas",
       "translations": "Traducciones",
       "markets_seo": "Países y SEO",
-      "history": "Historial"
+      "history": "Historial",
+      "governance": "Gobernanza"
     },
     "columns": {
       "language": "Idioma",
@@ -4026,13 +4027,39 @@
       "published": "Publicado",
       "translation_in_progress": "Traducción en curso",
       "ready_for_review": "Listo para revisión",
-      "archived": "Archivado"
+      "archived": "Archivado",
+      "complete": "Completo",
+      "deviation": "Desviación",
+      "missing": "Claves faltantes",
+      "partial": "Parcial"
     },
     "metrics": {
       "activeLanguages": "Idiomas publicados",
       "draftLanguages": "Idiomas en borrador",
       "publishedMarkets": "Mercados publicados",
-      "missingKeys": "Claves faltantes"
+      "missingKeys": "Claves faltantes",
+      "surfacesWithDeviation": "Superficies con desviación",
+      "englishLeaks": "Restos en inglés"
+    },
+    "title": "Centro global de idiomas",
+    "subtitle": "Gobernanza central del idioma para páginas públicas, APP, Plataforma y módulos compartidos — cobertura, desviaciones y presentación de locale.",
+    "governance": {
+      "title": "Gobernanza del idioma",
+      "subtitle": "Superficies supervisadas con cobertura real y restos en inglés. El cero verificado muestra 0.",
+      "surfacesTitle": "Superficies supervisadas",
+      "leaksTitle": "Restos en inglés (muestra)",
+      "noLeaks": "No hay restos en inglés supervisados en rutas comerciales orientadas al cliente.",
+      "missingKeys": "Claves faltantes",
+      "englishLeaks": "Restos en inglés",
+      "presentationContract": "Contrato de presentación de locale",
+      "surfaces": {
+        "public_marketing": "Marketing público",
+        "public_pricing": "Precios públicos",
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "customer_app": "APP del cliente",
+        "platform_admin": "Admin de plataforma"
+      }
     }
   },
   "dashboardHub": {

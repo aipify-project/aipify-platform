@@ -2990,8 +2990,8 @@
     }
   },
   "languageCenter": {
-    "title": "Språksenter",
-    "subtitle": "Utvid Aipify internasjonalt uten utviklerinvolvering — administrer språk sentralt fra Platform Admin.",
+    "title": "Globalt språksenter",
+    "subtitle": "Sentral språkstyring for offentlige sider, APP, Plattform og delte moduler — dekning, avvik og locale-presentasjon.",
     "loading": "Laster språksenter...",
     "empty": "Språksenter er ikke tilgjengelig ennå.",
     "principle": "Det skal ta minutter — ikke måneder — å legge til et nytt språk.",
@@ -3021,7 +3021,11 @@
       "published": "Publisert",
       "translation_in_progress": "Oversettelse pågår",
       "ready_for_review": "Klar for kontroll",
-      "archived": "Arkivert"
+      "archived": "Arkivert",
+      "complete": "Komplett",
+      "deviation": "Avvik",
+      "missing": "Manglende nøkler",
+      "partial": "Delvis"
     },
     "columns": {
       "language": "Språk",
@@ -3070,13 +3074,34 @@
       "languages": "Språk",
       "translations": "Oversettelser",
       "markets_seo": "Land og SEO",
-      "history": "Historikk"
+      "history": "Historikk",
+      "governance": "Styring"
     },
     "metrics": {
       "activeLanguages": "Publiserte språk",
       "draftLanguages": "Kladd-språk",
       "publishedMarkets": "Publiserte markeder",
-      "missingKeys": "Manglende nøkler"
+      "missingKeys": "Manglende nøkler",
+      "surfacesWithDeviation": "Flater med avvik",
+      "englishLeaks": "Engelske rester"
+    },
+    "governance": {
+      "title": "Språkstyring",
+      "subtitle": "Overvåkede flater med reell dekning og funn av engelske rester. Verifisert null viser 0.",
+      "surfacesTitle": "Overvåkede flater",
+      "leaksTitle": "Engelske rester (utvalg)",
+      "noLeaks": "Ingen overvåkede engelske rester i kundevendte kommersielle stier.",
+      "missingKeys": "Manglende nøkler",
+      "englishLeaks": "Engelske rester",
+      "presentationContract": "Kontrakt for locale-presentasjon",
+      "surfaces": {
+        "public_marketing": "Offentlig markedsføring",
+        "public_pricing": "Offentlige priser",
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "customer_app": "Kunde-APP",
+        "platform_admin": "Plattformadmin"
+      }
     }
   },
   "updates": {

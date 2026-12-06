@@ -2832,7 +2832,7 @@
     },
     "finalCta": {
       "title": "See how Aipify could work inside your organization.",
-      "subtitle": "Book a demo to walk through Command Brief, Business Packs, and governed workflows — or explore packs at your own pace.",
+      "subtitle": "Book en demo for å gå gjennom Command Brief, Business Packs og styrte arbeidsflyter — eller utforsk pakker i ditt eget tempo.",
       "primary": "Book demo",
       "secondary": "Utforsk Business Packs",
       "tertiary": "Be om tidlig tilgang"
@@ -3862,7 +3862,7 @@
         "Subscription updated",
         "Permissions updated",
         "Features activated",
-        "Continue working"
+        "Fortsett arbeidet"
       ]
     },
     "upgradePath": {
@@ -4833,7 +4833,7 @@
   },
   "implementationCta": {
     "title": "Ready to begin?",
-    "subtitle": "Book a demo, request early access, or speak with Aipify — implementation questions always have a visible next step.",
+    "subtitle": "Book en demo, be om tidlig tilgang, eller snakk med Aipify — implementeringsspørsmål har alltid et synlig neste steg.",
     "bookDemo": "Book Demo",
     "earlyAccess": "Request Early Access",
     "speakWithAipify": "Speak With Aipify"
@@ -4897,7 +4897,7 @@
         "description": "Pakkene for Kompis Web og mer."
       },
       "bookDemo": {
-        "label": "Book a Demo",
+        "label": "Book en demo",
         "href": "/book-demo",
         "description": "See Aipify aligned to your organization."
       },
@@ -7175,7 +7175,7 @@
       },
       "cta": {
         "title": "Ready to see it in your organization?",
-        "subtitle": "Book a demo or start a consultative conversation with the Aipify team.",
+        "subtitle": "Book en demo eller start en rådgivende samtale med Aipify-teamet.",
         "bookDemo": "Book demo",
         "getStarted": "Schedule Demo"
       }

@@ -35,9 +35,21 @@ export type LanguageCenterLabels = {
   runPreview: string;
   tabs: {
     languages: string;
+    governance: string;
     translations: string;
     markets_seo: string;
     history: string;
+  };
+  governance: {
+    title: string;
+    subtitle: string;
+    surfacesTitle: string;
+    leaksTitle: string;
+    noLeaks: string;
+    missingKeys: string;
+    englishLeaks: string;
+    presentationContract: string;
+    surfaces: Record<string, string>;
   };
   columns: {
     language: string;
@@ -64,6 +76,8 @@ export type LanguageCenterLabels = {
     draftLanguages: string;
     publishedMarkets: string;
     missingKeys: string;
+    surfacesWithDeviation: string;
+    englishLeaks: string;
   };
 };
 
@@ -102,9 +116,28 @@ export function buildLanguageCenterLabels(t: T): LanguageCenterLabels {
     runPreview: t(`${p}.runPreview`),
     tabs: {
       languages: t(`${p}.tabs.languages`),
+      governance: t(`${p}.tabs.governance`),
       translations: t(`${p}.tabs.translations`),
       markets_seo: t(`${p}.tabs.markets_seo`),
       history: t(`${p}.tabs.history`),
+    },
+    governance: {
+      title: t(`${p}.governance.title`),
+      subtitle: t(`${p}.governance.subtitle`),
+      surfacesTitle: t(`${p}.governance.surfacesTitle`),
+      leaksTitle: t(`${p}.governance.leaksTitle`),
+      noLeaks: t(`${p}.governance.noLeaks`),
+      missingKeys: t(`${p}.governance.missingKeys`),
+      englishLeaks: t(`${p}.governance.englishLeaks`),
+      presentationContract: t(`${p}.governance.presentationContract`),
+      surfaces: {
+        public_marketing: t(`${p}.governance.surfaces.public_marketing`),
+        public_pricing: t(`${p}.governance.surfaces.public_pricing`),
+        sales_partner: t(`${p}.governance.surfaces.sales_partner`),
+        kompis_web: t(`${p}.governance.surfaces.kompis_web`),
+        customer_app: t(`${p}.governance.surfaces.customer_app`),
+        platform_admin: t(`${p}.governance.surfaces.platform_admin`),
+      },
     },
     columns: {
       language: t(`${p}.columns.language`),
@@ -135,12 +168,18 @@ export function buildLanguageCenterLabels(t: T): LanguageCenterLabels {
       translation_in_progress: t(`${p}.status.translation_in_progress`),
       ready_for_review: t(`${p}.status.ready_for_review`),
       archived: t(`${p}.status.archived`),
+      complete: t(`${p}.status.complete`),
+      deviation: t(`${p}.status.deviation`),
+      missing: t(`${p}.status.missing`),
+      partial: t(`${p}.status.partial`),
     },
     metrics: {
       activeLanguages: t(`${p}.metrics.activeLanguages`),
       draftLanguages: t(`${p}.metrics.draftLanguages`),
       publishedMarkets: t(`${p}.metrics.publishedMarkets`),
       missingKeys: t(`${p}.metrics.missingKeys`),
+      surfacesWithDeviation: t(`${p}.metrics.surfacesWithDeviation`),
+      englishLeaks: t(`${p}.metrics.englishLeaks`),
     },
   };
 }

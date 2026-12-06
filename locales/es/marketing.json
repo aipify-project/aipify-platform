@@ -145,7 +145,7 @@
         "priceMonthly": "{currency} {amount} / mes",
         "priceAnnual": "{currency} {amount} / año",
         "features": [
-          "2,500 renewing answers per month per website license",
+          "2500 respuestas renovables al mes por licencia de sitio web",
           "Same Buddy Web product — more monthly capacity",
           "Create your workspace now with Standard preselected"
         ],
@@ -167,7 +167,7 @@
         "priceAnnual": "{currency} {amount} / año",
         "priceNote": "Listed price · purchase opens soon",
         "features": [
-          "10,000 renewing answers per month per website license",
+          "10 000 respuestas renovables al mes por licencia de sitio web",
           "Same Buddy Web product — highest listed monthly capacity",
           "Create your workspace now with Pro preselected"
         ],
@@ -1051,13 +1051,13 @@
       "emailStudioTitle": "Email Studio",
       "emailStudioBody": "Prepara correos de partner con tu marca en Aipify antes de que el equipo los envíe.",
       "kompisTitle": "Companion assistance",
-      "kompisBody": "Aipify Companion can explain products, capacity, and next steps using published public knowledge.",
+      "kompisBody": "Aipify Companion puede explicar productos, capacidad y siguientes pasos a partir del conocimiento público publicado.",
       "analyticsTitle": "Analytics",
       "analyticsBody": "Sigue la actividad del programa con disponibilidad clara cuando hay fuentes conectadas.",
       "calculatorTitle": "Illustrative turnover calculator",
       "calculatorSubtitle": "Explore scenarios. This is not a forecast and not profit.",
       "calculatorSellers": "Sellers",
-      "calculatorSales": "Sales per seller / month",
+      "calculatorSales": "Ventas por vendedor / mes",
       "calculatorAov": "Average order value",
       "calculatorCommission": "Commission % (optional)",
       "calculatorGross": "Illustrative gross turnover",
