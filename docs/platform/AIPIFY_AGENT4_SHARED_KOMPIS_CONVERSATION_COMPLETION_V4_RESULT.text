@@ -1,43 +1,41 @@
 AIPIFY — RESULT
 TASK: AIPIFY_AGENT4_SHARED_KOMPIS_CONVERSATION_COMPLETION_V4
+(+ ADDENDUM: AIPIFY_AGENT4_V4_ADDENDUM_UNONIGHT_WIDGET_DESIGN)
 DATE: 2026-12-06
 AGENT: 4
-BASE_MAIN: 3087db037ea6cc4a2d34189ea085f92bd8bf8051 (both Vercel commit statuses SUCCESS)
 
-## Root cause (multi-turn freeze)
-EVIDENCE: PlatformKompisAssistantShell sendMessage POST body previously sent only message/pathname/workspace/locale. Prior turns lived in sessionStorage only and were never presented to askPlatformKompis. First-turn deterministic shortcuts (seller/pricing/agreements/Design Pack) worked; vague follow-ups (“Hvor søker jeg?”, “Hvor finner jeg dem?”) fell through to Core searchPlatformKnowledge and left the UI in sending until AbortController (45s) or hang.
+## V4 conversation (merged)
+PR: https://github.com/aipify-project/aipify-platform/pull/943
+MERGE_SHA: f216f3e31a3693f37c6a9bf242d4f65dcbd01196
+BASE_MAIN_BEFORE: 3087db037
+Production commit statuses on merge tip: Vercel aipify-platform SUCCESS · aipify-platform-iz5z SUCCESS
 
-FIX: Bounded untrusted conversationHistory (max 6 turns × 500 chars) from shell → ask route → askPlatformKompis. Server validates role/length/count; never uses history as auth/tenant/facts. resolveConversationIntent maps contextual follow-ups onto prior topic so shortcuts stay deterministic. Unresolved vague follow-ups return localized unknown without Core search hang.
+ROOT_CAUSE: ask transport omitted prior turns; vague follow-ups fell through to Core search and hung UI until abort.
+FIX: bounded conversationHistory + topic follow-up resolution; public actions /growth-partners+/start+/; concise Design Pack; page/welcome labels.
 
-## Minimal delta / Core reuse
-- Reused: shared PlatformKompisAssistantShell, /api/platform-kompis/ask, askPlatformKompis shortcuts, Kompis navigation registry/resolve, AbortController current-controller guards (preserved).
-- Added: lib/platform-kompis/conversation-context.ts; public navigation overlay (public.aipifySeller → /growth-partners, public.start → /start, public.kompisWeb → /); exact public href allowlist in unsafe.ts; preferActionKeysOnly + source href dedupe vs actions; public page/welcome labels; concise Design Pack copy.
+## Visual addendum (this batch)
+SOURCE_ASSETS (Aipify-owned, not UnoNight repo):
+- public/website-kompis/design-v1/aipify-kompis.css (token authority — not imported into frozen chain)
+- /website-kompis/dashboard/kompis_mascot_premium_v2.png
+- /website-kompis/design-v1/images/aipify-kompis-avatar.png
+- /website-kompis/design-v1/brand/aipify-logo-dark.png
+PRESENTATION_MODULE: lib/platform-kompis/presentation.ts
+SHELL: floating rounded panel (not full-height drawer default); mascot launcher with lavender surround; compact logo+Kompis header; text New chat; stacked quick-action cards; multiline composer + circular send; localized Powered by footer.
+PROTECTED: no Website Kompis Public Chain / embed / Bedrift edits; no SQL/Stripe/secrets.
 
-## Files changed
-Shell + ask route + ask.ts · conversation-context(+tests) · public-catalog-answers · app-entitlement-products · labels · kompis-navigation registry/unsafe/tests · locales en/no/sv/da/pl/uk/es platform.json · this RESULT
-
-## Surface results (automated contract)
-A. Platform agreements → follow-up “Hvor finner jeg dem?” resolves via conversation topic; actions platform.subscriptions/licenses; icons not nav.help; source deep-links do not duplicate action hrefs. OWNER_QA still required for live signed-in list/summary.
-B. APP Design Pack answer is single concise customer-friendly block (no duplicate note / no “commercial checkout” jargon); “Hvor finner jeg det?” after Design Pack topic resolves. Entitlement product ownership still OWNER_QA on LIVE org.
-C. Public seller three-turn contract: apply → “Hvor søker jeg?” → “Hva må jeg gjøre etterpå?” keeps seller context + clickable /growth-partners + /start actions (no raw /aipify-seller). Pricing follow-up topic preserved. Public browser multi-turn: pending after Production LIVE.
-D. Lifecycle: prior AbortError current-controller fix preserved; history bounded; new-chat still clears session. Seller signed-in: NOT_RUN (deferred).
-
-## Tests run
-npx tsx: conversation-context.test.ts · conversation-completion-v4.test.ts · public-catalog-answers.test.ts · kompis-navigation.test.ts · functional-final-correction-v3.test.ts → PASS
-Local full tsc: SKIPPED (worktree has no node_modules); Vercel Preview is the typecheck gate.
-
-## Delivery status
-PR/merge SHA: pending
-Preview aipify-platform / aipify-platform-iz5z: pending
-Production both SUCCESS: pending
-CODE_LIVE=false
-FUNCTIONAL_OPERATIONAL=partial (contract tests PASS; signed-in OWNER_QA pending; public browser pending LIVE)
+## Flags
+CODE_LIVE=true (V4 conversation on main Production SUCCESS both projects)
+FUNCTIONAL_OPERATIONAL=partial (contract tests PASS; signed-in OWNER_QA pending; public browser after visual LIVE)
 OWNER_QA=OWNER_QA_PENDING
 SELLER_QA=NOT_RUN
+VISUAL_QA=pending_preview_merge_production
 OVERALL_COMPLETE=false
 ORIGINAL_CUSTOMER_CHAIN_UNCHANGED=true
 
-## Prior PASS preserved
-#940 settings split / abort guards / public FAB / first-turn catalog answers / Norwegian Abonnement label — not undone.
+## Remaining owner QA
+1. Public desktop/mobile: launcher mascot, open/close, three-turn seller follow-up with clickable action.
+2. Platform: agreements → “Hvor finner jeg dem?” no spinner.
+3. APP: products → Design Pack → “Hvor finner jeg det?”.
+4. Locale NO/EN: Kompis/Buddy naming + quick-action titles + Powered by footer.
 
 END OF RESULT.

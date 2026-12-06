@@ -1,9 +1,13 @@
+import type { AipifyIconId } from "@/lib/design/icons";
 import type { PlatformKompisPageContext } from "./page-context";
 import type { PlatformKompisWorkspace } from "./scope";
 
 export type PlatformKompisSuggestedQuestion = {
   id: string;
   prompt: string;
+  /** Short card title when empty-state uses stacked action cards. */
+  title?: string;
+  iconId?: AipifyIconId;
 };
 
 type SuggestionLabels = {
@@ -22,6 +26,9 @@ type SuggestionLabels = {
   suggestionPublicSellerTools: string;
   suggestionPublicInstall: string;
   suggestionPublicContact: string;
+  quickActionGetStarted: string;
+  quickActionFindInfo: string;
+  quickActionContactSupport: string;
   suggestionAppWhatCanIDo: string;
   suggestionAppProducts: string;
   suggestionAppGetStarted: string;
@@ -53,28 +60,61 @@ export function buildPlatformKompisSuggestedQuestions(
 ): PlatformKompisSuggestedQuestion[] {
   if (workspace === "public") {
     const path = pageContext.pathname.toLowerCase();
-    const publicBase: PlatformKompisSuggestedQuestion[] = [
-      { id: "pricing", prompt: labels.suggestionPublicPricing },
-      { id: "start", prompt: labels.suggestionPublicStart },
-      { id: "install", prompt: labels.suggestionPublicInstall },
-      { id: "contact", prompt: labels.suggestionPublicContact },
+    const publicCards: PlatformKompisSuggestedQuestion[] = [
+      {
+        id: "start",
+        title: labels.quickActionGetStarted,
+        prompt: labels.suggestionPublicStart,
+        iconId: "nav.dashboard",
+      },
+      {
+        id: "find",
+        title: labels.quickActionFindInfo,
+        prompt: labels.suggestionPublicPricing,
+        iconId: "nav.knowledge",
+      },
+      {
+        id: "contact",
+        title: labels.quickActionContactSupport,
+        prompt: labels.suggestionPublicContact,
+        iconId: "comm.support",
+      },
     ];
     if (path.includes("growth-partner") || path.includes("/sell")) {
       return [
-        { id: "seller-become", prompt: labels.suggestionPublicSellerBecome },
-        { id: "seller-free", prompt: labels.suggestionPublicSellerFree },
-        { id: "seller-products", prompt: labels.suggestionPublicSellerProducts },
-        { id: "seller-commission", prompt: labels.suggestionPublicSellerCommission },
-        { id: "seller-tools", prompt: labels.suggestionPublicSellerTools },
-      ].slice(0, 5);
+        {
+          id: "seller-become",
+          title: labels.quickActionGetStarted,
+          prompt: labels.suggestionPublicSellerBecome,
+          iconId: "nav.sellers",
+        },
+        {
+          id: "seller-products",
+          title: labels.quickActionFindInfo,
+          prompt: labels.suggestionPublicSellerProducts,
+          iconId: "nav.knowledge",
+        },
+        {
+          id: "seller-commission",
+          title: labels.quickActionContactSupport,
+          prompt: labels.suggestionPublicSellerCommission,
+          iconId: "nav.settings",
+        },
+      ];
     }
     if (path.includes("sales-partner")) {
-      return [
-        { id: "sales-partner", prompt: labels.suggestionPublicSalesPartner },
-        ...publicBase,
-      ].slice(0, 4);
+      const salesCards: PlatformKompisSuggestedQuestion[] = [
+        {
+          id: "sales-partner",
+          title: labels.quickActionGetStarted,
+          prompt: labels.suggestionPublicSalesPartner,
+          iconId: "nav.sellers",
+        },
+        ...publicCards.slice(1),
+      ];
+      return salesCards.slice(0, 3);
     }
-    return publicBase.slice(0, 4);
+    return publicCards;
   }
 
   if (workspace === "app") {

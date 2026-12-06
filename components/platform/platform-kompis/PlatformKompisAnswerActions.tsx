@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
+import { KOMPIS_ASSISTANT_ASSETS } from "@/lib/platform-kompis/presentation";
 
 const NEGATIVE_REASONS = [
   "incorrect",
@@ -214,16 +215,14 @@ export function PlatformKompisAnswerActions({
   );
 }
 
-const KOMPIS_MASCOT_SRC = "/website-kompis/dashboard/kompis_mascot_premium_v2.png";
-
 export function PlatformKompisAssistantAvatar({ label }: { label: string }) {
   return (
     <span
-      className="inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F0EAFE] ring-1 ring-violet-100"
+      className="inline-flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F0EAFE] ring-1 ring-[#e6ddf7]"
       aria-label={label}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- approved static mascot asset */}
-      <img src={KOMPIS_MASCOT_SRC} alt="" className="size-8 object-contain" aria-hidden />
+      <img src={KOMPIS_ASSISTANT_ASSETS.avatar} alt="" className="size-9 object-contain" aria-hidden />
     </span>
   );
 }
@@ -234,12 +233,12 @@ export function PlatformKompisWelcomeMascot({
   alt: string;
 }) {
   return (
-    <div className="mx-auto flex w-full max-w-[220px] justify-center px-2 sm:max-w-[200px]">
+    <div className="mx-auto flex w-full max-w-[160px] justify-center px-2 sm:max-w-[148px]">
       {/* eslint-disable-next-line @next/next/no-img-element -- approved static mascot asset */}
       <img
-        src={KOMPIS_MASCOT_SRC}
+        src={KOMPIS_ASSISTANT_ASSETS.mascot}
         alt={alt}
-        className="h-auto w-[min(100%,220px)] max-w-[220px] object-contain sm:max-w-[180px] max-sm:max-w-[150px]"
+        className="h-auto w-[min(100%,148px)] object-contain"
       />
     </div>
   );

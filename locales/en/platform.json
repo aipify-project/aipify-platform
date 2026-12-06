@@ -10618,7 +10618,11 @@
       "welcomeBodyPublic": "I’m here to help with products, pricing, and becoming an Aipify Seller.",
       "actionPublicAipifySeller": "Apply to Aipify Seller",
       "actionPublicStart": "Start free registration",
-      "actionPublicKompisWeb": "Buddy Web product page"
+      "actionPublicKompisWeb": "Buddy Web product page",
+      "poweredByAipify": "Powered by Aipify",
+      "quickActionGetStarted": "Get started",
+      "quickActionFindInfo": "Find information",
+      "quickActionContactSupport": "Contact support"
     },
     "hub": {
       "title": "Platform {name}",

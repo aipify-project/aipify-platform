@@ -10615,7 +10615,11 @@
       "welcomeBodyPublic": "Pomagam w produktach, cenach i dołączeniu do Aipify Seller.",
       "actionPublicAipifySeller": "Aplikuj do Aipify Seller",
       "actionPublicStart": "Rozpocznij darmową rejestrację",
-      "actionPublicKompisWeb": "Strona produktu Buddy Web"
+      "actionPublicKompisWeb": "Strona produktu Buddy Web",
+      "poweredByAipify": "Napędzane przez Aipify",
+      "quickActionGetStarted": "Zacznij",
+      "quickActionFindInfo": "Znajdź informacje",
+      "quickActionContactSupport": "Kontakt z pomocą"
     },
     "hub": {
       "title": "Platform {name}",

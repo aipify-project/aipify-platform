@@ -10615,7 +10615,11 @@
       "welcomeBodyPublic": "Jag hjälper dig med produkter, priser och att bli Aipify Seller.",
       "actionPublicAipifySeller": "Ansök till Aipify Seller",
       "actionPublicStart": "Starta gratis registrering",
-      "actionPublicKompisWeb": "Kompis Web produktsida"
+      "actionPublicKompisWeb": "Kompis Web produktsida",
+      "poweredByAipify": "Drivs av Aipify",
+      "quickActionGetStarted": "Kom igång",
+      "quickActionFindInfo": "Hitta information",
+      "quickActionContactSupport": "Kontakta support"
     },
     "hub": {
       "title": "Plattform {name}",
