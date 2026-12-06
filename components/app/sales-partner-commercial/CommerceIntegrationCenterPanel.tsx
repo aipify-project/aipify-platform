@@ -212,6 +212,44 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    const oauth = searchParams.get("oauth");
+    const shop = searchParams.get("shop");
+    if (oauth !== "pending_bind" || !shop) return;
+
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          "/api/app/sales-partner/commerce-integrations/oauth/shopify/complete-pending",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ shop, merchant_consent: true }),
+          },
+        );
+        const json = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          connection_id?: string | null;
+          stored?: boolean;
+        } | null;
+        if (cancelled || !res.ok || !json?.ok) return;
+        if (json.connection_id) {
+          setOauthAuthorized(true);
+          setOauthConnectionId(json.connection_id);
+          setWizardProvider("shopify");
+          setImportProvider("shopify");
+        }
+      } catch {
+        // Leave pending state; merchant can retry from wizard after org is ready.
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [searchParams]);
+
   const providers = useMemo(
     () => filterCicProviders({ category, query }),
     [category, query],

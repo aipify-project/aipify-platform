@@ -14,6 +14,11 @@ import {
 } from "@/lib/commerce-integration-center/shopify-oauth";
 import { verifyShopifyOAuthCallbackHmac } from "@/lib/commerce-integration-center/shopify-hmac";
 import { SHOPIFY_REQUESTED_SCOPES } from "@/lib/commerce-integration-center/adapters/shopify";
+import {
+  SHOPIFY_OAUTH_PENDING_COOKIE,
+  SHOPIFY_OAUTH_PENDING_MAX_AGE_SEC,
+  serializeShopifyOAuthPending,
+} from "@/lib/commerce-integration-center/shopify-oauth-pending";
 
 const OAUTH_COOKIE = "aipify_cic_shopify_oauth";
 const SETTINGS_TRACKING =
@@ -23,6 +28,43 @@ function redirectWith(request: Request, query: Record<string, string>) {
   const u = new URL(SETTINGS_TRACKING, request.url);
   for (const [k, v] of Object.entries(query)) u.searchParams.set(k, v);
   return NextResponse.redirect(u);
+}
+
+/**
+ * Core save_app_portal_integration_connection only writes vault rows when
+ * setup_type = 'manual'. OAuth tokens are still OAuth in access_summary.auth_flow;
+ * setup_type uses the vault-write path until a separate SQL YES expands oauth storage.
+ */
+async function saveShopifyVaultConnection(input: {
+  encryptedCiphertext: string;
+  shop: string;
+  scope: string;
+  tokenFingerprint: string;
+  encryptionKeyFingerprint: string;
+  envelopeVersion: number;
+  organizationId: string | null;
+  expiringOffline: boolean;
+}) {
+  const supabase = await createClient();
+  return supabase.rpc("save_app_portal_integration_connection", {
+    p_provider_key: CIC_VAULT_PROVIDER_KEYS.shopify,
+    p_setup_type: "manual",
+    p_permission_level: "read_only",
+    p_approved_scopes: [...SHOPIFY_REQUESTED_SCOPES],
+    p_api_key: input.encryptedCiphertext,
+    p_access_summary: {
+      provider: CIC_VAULT_PROVIDER_KEYS.shopify,
+      auth_flow: "oauth",
+      shop: input.shop,
+      scope: input.scope,
+      token_fingerprint: input.tokenFingerprint,
+      encryption_key_fingerprint: input.encryptionKeyFingerprint,
+      envelope_version: input.envelopeVersion,
+      organization_id: input.organizationId,
+      expiring_offline: input.expiringOffline,
+      // Never store raw token/PII in access_summary.
+    },
+  });
 }
 
 export async function GET(request: Request) {
@@ -106,39 +148,65 @@ export async function GET(request: Request) {
       : exchanged.accessToken;
     const encrypted = encryptIntegrationPortalCredential(vaultMaterial);
     const fingerprint = fingerprintShopifyToken(exchanged.accessToken);
+    const organizationId = session.organization_id ?? null;
+    const expiringOffline = Boolean(exchanged.refreshToken);
 
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc("save_app_portal_integration_connection", {
-      p_provider_key: CIC_VAULT_PROVIDER_KEYS.shopify,
-      p_setup_type: "oauth",
-      p_permission_level: "read_only",
-      p_approved_scopes: [...SHOPIFY_REQUESTED_SCOPES],
-      p_api_key: encrypted.ciphertext,
-      p_access_summary: {
-        provider: CIC_VAULT_PROVIDER_KEYS.shopify,
-        shop,
-        scope: exchanged.scope,
-        token_fingerprint: fingerprint,
-        encryption_key_fingerprint: encrypted.keyFingerprint,
-        envelope_version: encrypted.envelopeVersion,
-        organization_id: session.organization_id ?? null,
-        expiring_offline: Boolean(exchanged.refreshToken),
-        // Never store raw token/PII in access_summary.
-      },
+    const { data, error } = await saveShopifyVaultConnection({
+      encryptedCiphertext: encrypted.ciphertext,
+      shop,
+      scope: exchanged.scope,
+      tokenFingerprint: fingerprint,
+      encryptionKeyFingerprint: encrypted.keyFingerprint,
+      envelopeVersion: encrypted.envelopeVersion,
+      organizationId,
+      expiringOffline,
     });
 
     if (error) {
+      // Shopify install often completes before APP org membership is ready.
+      // Hold encrypted material briefly; merchant completes bind in Sales Partner APP.
       console.error("[cic/shopify/oauth/callback]", error.message);
-      return redirectWith(request, { oauth: "denied", reason: "vault_save_failed" });
+      cookieStore.set(
+        SHOPIFY_OAUTH_PENDING_COOKIE,
+        serializeShopifyOAuthPending({
+          shop,
+          encrypted_ciphertext: encrypted.ciphertext,
+          token_fingerprint: fingerprint,
+          encryption_key_fingerprint: encrypted.keyFingerprint,
+          envelope_version: encrypted.envelopeVersion,
+          scope: exchanged.scope,
+          expiring_offline: expiringOffline,
+          created_at: Date.now(),
+        }),
+        {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          maxAge: SHOPIFY_OAUTH_PENDING_MAX_AGE_SEC,
+          path: "/",
+        },
+      );
+      return redirectWith(request, {
+        oauth: "pending_bind",
+        shop,
+        fingerprint,
+        reason: "app_organization_required",
+      });
     }
 
-    const row = (data ?? {}) as { connection_id?: string; status?: string };
+    const row = (data ?? {}) as {
+      connection_id?: string;
+      status?: string;
+      stored?: boolean;
+      fingerprint?: string;
+    };
     return redirectWith(request, {
       oauth: "authorized",
       connection_id: row.connection_id ?? "",
       status: row.status ?? "pending",
       shop,
       fingerprint,
+      stored: row.stored === false ? "false" : "true",
     });
   } catch (error) {
     console.error(

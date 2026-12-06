@@ -1,0 +1,99 @@
+AIPIFY SHOPIFY — DEVELOPMENT STORE E2E RESULT (CONSOLIDATED)
+Agent 4 | 2026-12-06
+OWNER_INSTALLATION=PASS · UNONIGHT=NO · PUBLICATION=NO · STRIPE=NO · VAULT_DELETE=NO
+APP_STORE_SUBMIT=NO · EXTRA_SQL=NO
+
+────────────────────────────────────────
+STORE IDENTITY
+────────────────────────────────────────
+Store name: Aipify Demo Store
+Organization (Shopify Partners): Aipify Group AS (252493913)
+App: Aipify Sales Partner (client_id 8db85615dc50c6a432bd53356ff9a224)
+Canonical myshopify domain: aipify-demo-store.myshopify.com
+Evidence: `shopify store list --organization-id 252493913`
+
+────────────────────────────────────────
+E2E CHECKLIST
+────────────────────────────────────────
+1) Canonical domain
+   PASS — aipify-demo-store.myshopify.com
+
+2) OAuth callback completion
+   PARTIAL — Install entry LIVE (HTTP 307 → Shopify authorize for Demo Store).
+   Shopify Partners shows app installed (OWNER_INSTALLATION=PASS).
+   Production Core has NO new shopify connection for Demo Store after owner install
+   (only historical Unonight shopify row — untouched).
+   Root causes found:
+   a) Post-install APP layout redirected Platform dual-role users to /platform
+      when membership_missing (owner observed Platform Admin Dashboard).
+   b) Callback vault save requires APP integrations-admin company context;
+      Shopify-initiated install sets organization_id=null; save failed → no row.
+   c) Live save RPC only writes credential vault when setup_type='manual';
+      callback previously used setup_type='oauth' (would not vault even on success).
+
+3) Secure token persistence + fingerprint
+   BLOCKED_UNTIL_REBIND — no Demo Store vault row / fingerprint in Production yet.
+   Ordinary-code fix shipped:
+   - Callback uses vault-write setup_type path + access_summary.auth_flow=oauth
+   - On APP-context failure: httpOnly pending cookie (ciphertext only) +
+     oauth=pending_bind redirect into Sales Partner APP
+   - POST .../oauth/shopify/complete-pending binds vault after org ready
+   Re-open app from Shopify Admin (or install URL) after deploy to complete bind.
+   Unonight company shopify connection not modified.
+
+4) Tenant association
+   BLOCKED_UNTIL_APP_ORG — no customer company row for “Aipify Demo Store” /
+   “Aipify Group AS” customer APP tenant observed in Production companies inventory
+   beyond platform company `aipify` (is_platform=true). Bind requires ready APP
+   organization with settings.manage — not Platform Admin alone.
+
+5) Post-install redirect (merchant must never land in Platform Admin)
+   FIXED (code) — pending LIVE deploy of this branch:
+   - resolveAppLayoutBranch: Sales Partner paths → bootstrap (not platform)
+     when membership_missing + platform access
+   - Login next preserves query (cic/oauth/shop)
+   - Post-login redirect preserves search from sanitized next
+   Target return: /app/sales-partner/settings?tab=tracking&cic=shopify
+
+6) Integration health
+   BLOCKED_UNTIL_REBIND — no Demo Store connection to health-check.
+   Live health/listProducts still require vault-backed bind
+   (adapter refuses live without credentials).
+
+7) Draft-only product import + variant mapping
+   MAPPING_PASS (mock evidence) — planProductImport maps product+variant:
+     gid://shopify/Product/1001 + Variant/2001 → mapped_variant / insert
+     gid://shopify/Product/1002 + Variant/2002 → mapped_variant / insert
+   LIVE_DRAFT_IMPORT=BLOCKED — requires vault bind + live catalog adapter bind
+   (route returns live_catalog_fetch_pending_adapter_credential_bind).
+   Publication=NO (draft only when import path available).
+
+────────────────────────────────────────
+ORDINARY CODE CORRECTIONS (THIS RESULT)
+────────────────────────────────────────
+- lib/tenant/resolve-app-layout-branch.ts (+ tests)
+- app/app/layout.tsx (pass pathname)
+- lib/supabase/update-session.ts (preserve CIC query on login/next)
+- oauth/shopify/callback/route.ts (vault-write path + pending_bind)
+- oauth/shopify/complete-pending/route.ts (new)
+- shopify-oauth-pending.ts (+ tests)
+- CommerceIntegrationCenterPanel.tsx (auto complete-pending)
+
+────────────────────────────────────────
+FOLLOW-UPS (NOT EXECUTED)
+────────────────────────────────────────
+- Owner: re-open Aipify Sales Partner from Demo Store after LIVE deploy;
+  complete APP org bootstrap if membership_missing; confirm oauth=authorized
+  + fingerprint in access_summary; never Unonight.
+- Optional SQL YES: allow save_app_portal_integration_connection to vault when
+  setup_type='oauth' (today ordinary code uses manual write path + auth_flow=oauth).
+- Live listProducts credential bind after vault health PASS.
+- Privacy/DPA publish · PCD · billing · App Store submit — separate YES tracks.
+
+────────────────────────────────────────
+CONSTRAINTS HONORED
+────────────────────────────────────────
+NO Unonight changes · NO product publication · NO Stripe/billing activation
+NO vault deletion · NO App Store submission · NO additional SQL apply
+
+END.

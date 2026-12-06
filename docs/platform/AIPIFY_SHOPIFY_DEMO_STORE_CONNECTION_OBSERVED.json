@@ -1,0 +1,33 @@
+{
+  "count": [
+    {
+      "n": 1
+    }
+  ],
+  "recent": [
+    {
+      "id": "fe15b5be-ef21-4873-8b93-85a50600df55",
+      "company_id": "7126b75f-0cd9-4727-ab89-e7970df9a163",
+      "status": "active",
+      "removed_at": null,
+      "updated_at": "2026-06-25 13:00:31.960106+00",
+      "shop": null,
+      "fp": null,
+      "summary_prefix": "{}"
+    }
+  ],
+  "companies": [
+    {
+      "id": "2697c432-d03d-44f6-839c-66200fd20b55",
+      "name": "Aipify",
+      "slug": "aipify",
+      "is_platform": true
+    },
+    {
+      "id": "34e6bc12-9bba-4ba4-b1da-4a33d5f3f1c2",
+      "name": "Aipify Internal Website Staging",
+      "slug": "website-verification-staging-3e04914c",
+      "is_platform": false
+    }
+  ]
+}

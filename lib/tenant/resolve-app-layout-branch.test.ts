@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { resolveAppLayoutBranch } from "@/lib/tenant/resolve-app-layout-branch";
+import {
+  isSalesPartnerAppSurface,
+  resolveAppLayoutBranch,
+} from "@/lib/tenant/resolve-app-layout-branch";
 
 console.log("resolve-app-layout-branch.test.ts");
 
@@ -7,6 +10,28 @@ assert.equal(
   resolveAppLayoutBranch({ state: "membership_missing", hasPlatformAccess: true }),
   "platform",
 );
+
+assert.equal(
+  resolveAppLayoutBranch({
+    state: "membership_missing",
+    hasPlatformAccess: true,
+    pathname: "/app/sales-partner/settings",
+  }),
+  "bootstrap",
+);
+
+assert.equal(
+  resolveAppLayoutBranch({
+    state: "membership_missing",
+    hasPlatformAccess: true,
+    pathname: "/app/executive",
+  }),
+  "platform",
+);
+
+assert.equal(isSalesPartnerAppSurface("/app/sales-partner"), true);
+assert.equal(isSalesPartnerAppSurface("/app/sales-partner/settings"), true);
+assert.equal(isSalesPartnerAppSurface("/app/settings"), false);
 
 assert.equal(
   resolveAppLayoutBranch({ state: "membership_missing", hasPlatformAccess: false }),

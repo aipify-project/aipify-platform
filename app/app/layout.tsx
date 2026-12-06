@@ -127,6 +127,7 @@ export default async function AppLayout({
   const layoutBranch = resolveAppLayoutBranch({
     state: orgContext.state,
     hasPlatformAccess: platformAccess.isPlatformAdmin,
+    pathname: requestPathname,
   });
   const serverWorkspaceName =
     orgContext.state === "ready"
