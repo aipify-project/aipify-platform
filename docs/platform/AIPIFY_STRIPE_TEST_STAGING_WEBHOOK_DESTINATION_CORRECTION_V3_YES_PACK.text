@@ -1,0 +1,48 @@
+AIPIFY STRIPE TEST — STAGING WEBHOOK DESTINATION CORRECTION V3 YES PACK
+Agent 1 · 2026-12-06
+Token (NOT granted by Continuation briefs): YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+Mode: TEST only · destination-only · reuse existing endpoint
+
+================================================================================
+EXISTING ENDPOINT IDENTITY (REUSE — DO NOT CREATE)
+================================================================================
+Dashboard name: “Aipify Staging Stripe Webhook”
+Mode: TEST
+Current destination host (evidence): aipify-platform-b4fr5goiu-… (old Preview · feat-co-43c45b)
+Preserve: endpoint id · signing secret (whsec) · enabled state
+Event types (preserve existing six / minimum set — do not shrink):
+  checkout.session.completed
+  checkout.session.expired
+  invoice.payment_succeeded
+  invoice.paid
+  customer.subscription.updated
+  customer.subscription.deleted
+(If Dashboard lists a verified six-event set that differs only by naming, preserve exact
+ Dashboard list; do not rotate secret.)
+
+================================================================================
+TARGET (CANONICAL CHECKOUT RUNTIME)
+================================================================================
+Branch: agent1/global-checkout-account-activation-master-v1-20261206
+Stable alias:
+  https://aipify-platform-git-agent1-096e7e-unonight-platform-s-projects.vercel.app/api/webhooks/stripe
+Append existing Vercel Deployment Protection Automation Bypass query parameters
+  (AUTOMATION_BYPASS=exists — never paste secret into chat/git).
+Environment: Stripe TEST → Staging isolated Preview (Core auedugihkduoaikfusqe on that branch).
+Dependency: Upstash rate-limit must PASS on that runtime before E2E proof is meaningful.
+
+================================================================================
+FORBIDDEN
+================================================================================
+New webhook endpoint · LIVE/Production webhook edit · signing secret rotation
+Shared Preview/Production env mutation · protection disable · aipify.tech
+
+================================================================================
+POST-YES VERIFY
+================================================================================
+1) Destination URL matches alias above + bypass query
+2) Send Stripe TEST signed event → 2xx from handler
+3) Bad/missing signature → reject (prior PASS retained)
+4) Application handling recorded for expected event types (not HTTP-only)
+
+STOP — awaiting Upstash confirmation then this exact YES.

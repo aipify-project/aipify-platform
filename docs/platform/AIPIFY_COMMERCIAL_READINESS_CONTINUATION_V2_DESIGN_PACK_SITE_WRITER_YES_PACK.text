@@ -1,8 +1,12 @@
 AIPIFY COMMERCIAL READINESS CONTINUATION V2 — Design Pack site entitlement writer YES PACK
 Agent 1 · 2026-12-06
+Classification: COMMERCIAL_ACTIVATION_PENDING (existing product — not new Design Studio work)
 Token (not yet granted): YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
 Target: Staging Core auedugihkduoaikfusqe ONLY
 Production qbcqoixhrvhnuwphefvw: NOT in scope
+Verify artifact (required before apply): docs/platform/AIPIFY_DESIGN_PACK_SITE_WRITER_STAGING_VERIFY_V3.text
+Preflight 2026-12-06: Staging/Production site entitlement objects ABSENT (not a re-apply).
+Owner must send VERIFY_SCOPE_ACCEPTED=true with the YES token.
 
 ================================================================================
 IMMUTABLE ARTIFACTS (commit after push — fill SHA on seal)

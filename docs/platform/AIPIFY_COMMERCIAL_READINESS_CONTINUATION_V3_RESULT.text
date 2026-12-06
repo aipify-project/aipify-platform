@@ -1,0 +1,74 @@
+AIPIFY_AGENT1_COMMERCIAL_READINESS_CONTINUATION_V3 — RESULT
+2026-12-06 | Agent 1
+
+================================================================================
+STATUS FLAGS
+================================================================================
+CODE_LIVE: false (PR #923 OPEN · Vercel aipify-platform + iz5z FAILED on head 2e503cec7)
+FUNCTIONAL_OPERATIONAL: false
+STAGING_FUNCTIONAL_PASS: false
+OWNER_QA: pending
+OVERALL_COMPLETE: false
+DESIGN_PACK_CLASSIFICATION: COMMERCIAL_ACTIVATION_PENDING
+CHECKOUT_GATES: CLOSED
+
+PR: https://github.com/aipify-project/aipify-platform/pull/923
+HEAD: 2e503cec7e99e81b4ab1c552a2d54254eeea0905
+Deploy note: Vercel statuses fail; CLI inspect blocked by npm ECOMPROMISED in this
+environment — owner/dashboard logs needed for root cause before merge/LIVE.
+
+================================================================================
+OWNER CORRECTION — DESIGN PACK
+================================================================================
+Absorbed: existing completed product · not new development.
+Historical PRs #586 / #736 / #824 preserved (see reconcile RESULT).
+Latest price authority: 499 NOK ex VAT · one-time · per website installation.
+No Design Studio rebuild · no duplicate entitlement/Stripe · no design changes.
+
+Staging Core reconcile (read-only): site entitlement table/RPCs ABSENT
+  → prepared #736 candidate still required for activation AFTER exact YES
+  → NOT a rebuild of Design Studio; NOT a second entitlement system
+Production: also absent (no Production apply).
+
+Docs:
+  docs/platform/AIPIFY_DESIGN_PACK_COMMERCIAL_ACTIVATION_RECONCILE_V3_RESULT.text
+  docs/platform/AIPIFY_DESIGN_PACK_SITE_WRITER_STAGING_VERIFY_V3.text
+  (extends V2 YES pack with full P1–P14 permission/isolation checks)
+
+APPLY: STOPPED — need VERIFY_SCOPE_ACCEPTED=true +
+  YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+
+================================================================================
+UPSTASH / WEBHOOK / CHECKOUT
+================================================================================
+Upstash: pair NOT confirmed (ages observed earlier; mismatch not proven).
+Canonical E2E branch: agent1/global-checkout-account-activation-master-v1-20261206
+No redeploy this pass.
+Webhook YES pack prepared (destination-only; not granted):
+  docs/platform/AIPIFY_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_YES_PACK.text
+  Target: …git-agent1-096e7e…/api/webhooks/stripe + existing Automation Bypass
+V3 checkout phases 4–7: NOT RUN (prerequisites unmet).
+
+================================================================================
+AGENT INTERFACE AVAILABILITY (D)
+================================================================================
+Agent 2 UI: consume lib/product-catalog/agent2-card-states.ts (+ app/partner storefront VMs)
+  Availability: CODE on PR #923 branch — CODE_LIVE after merge/READY
+Agent 3: existing product-communication event keys; transportAllowed largely false;
+  no second sender from Agent 1
+Agent 4: consume Core-published price/product facts only — no invented 499 display
+Attributed Staging ledger E2E: NOT_RUN (unit PASS retained from V2 — not E2E)
+
+================================================================================
+REMAINING APPROVALS (CONSOLIDATED)
+================================================================================
+1. PR #923 deploy failure fix / green Vercel both projects → merge → alias READY
+2. VERIFY_SCOPE_ACCEPTED=true · YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+3. UPSTASH_PAIR_CONFIRMED=true · UPSTASH_ORG=aipify.ai (owner evidence)
+4. YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+5. YES_DESIGN_PACK_STRIPE_BIND (inventory first — no duplicate product)
+6. YES_DESIGN_PACK_CHECKOUT_LIVE + Staging gate/E2E tokens from prior V3 chain
+7. Production packs only after STAGING_FUNCTIONAL_PASS=true
+
+Independent safe code already on PR #923 (Agent 2 states, economics tests, registry).
+No false PASS. STOP at protected boundaries.
