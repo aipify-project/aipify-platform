@@ -16,12 +16,14 @@ MISMATCH: NONE · aipify.tech: untouched
 ================================================================================
 STATUS FLAGS
 ================================================================================
-CODE_LIVE: false (continuation commit pending merge of PR #923+)
+CODE_LIVE: false (PR #923 OPEN · tip c509e8174 — not merged)
 FUNCTIONAL_OPERATIONAL: false
 STAGING_FUNCTIONAL_PASS: false
 OWNER_QA: pending
 OVERALL_COMPLETE: false
 CHECKOUT_GATES: CLOSED
+PR: https://github.com/aipify-project/aipify-platform/pull/923
+TIP: c509e81741ed77c238ad34557ae6ecc47aff4017
 
 ================================================================================
 EXECUTION A — CATALOG / PRESENTATION (completed this pass)
