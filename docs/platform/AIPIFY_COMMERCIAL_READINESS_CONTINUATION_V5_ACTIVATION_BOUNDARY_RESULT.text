@@ -1,0 +1,137 @@
+AIPIFY COMMERCIAL READINESS — CONTINUATION V5 ACTIVATION BOUNDARY RESULT
+Agent 1 · 2026-12-06
+Branch tip: 9bbb38879be1cc68eada5b379acf4244f43b89a2 (pre-this RESULT; tip updates after push)
+Accepted checkpoint: PR #923 a010f5e1a LIVE — not repeated.
+
+STATUS FLAGS
+  CODE_LIVE: true (catalog contracts, Agent 2 card states, Design Pack registry, PR #923)
+  STAGING_FUNCTIONAL_PASS: false
+  FUNCTIONAL_OPERATIONAL: false
+  OWNER_QA: false
+  OVERALL_COMPLETE: false
+  Classification: COMMERCIAL_ACTIVATION_PENDING
+
+================================================================================
+1) DESIGN PACK — APPROVAL BOUNDARY (NO TOKEN SUBSTITUTION)
+================================================================================
+V4 does NOT supersede the site-writer token. Current exact token remains:
+
+  VERIFY_SCOPE_ACCEPTED=true
+  YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+
+Target: Staging Core auedugihkduoaikfusqe ONLY
+Production qbcqoixhrvhnuwphefvw: NOT authorized by this token
+
+Fresh read-only reconcile 2026-12-06 (Staging):
+  table_exists=false
+  provision_rpc=false
+  revoke_rpc=false
+  list_rpc=false
+→ Writer NOT operational. Not a reinstall/skip. First apply of prepared candidate if YES granted.
+
+Immutable SQL candidates (unchanged hashes · sealed commit 1e1cddb9e41b12e63666443af1bf7632fdf81904):
+  Forward  SHA256 de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+  Grants   SHA256 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+  Rollback SHA256 67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
+
+Direct links:
+  https://github.com/aipify-project/aipify-platform/blob/1e1cddb9e41b12e63666443af1bf7632fdf81904/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1e1cddb9e41b12e63666443af1bf7632fdf81904/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1e1cddb9e41b12e63666443af1bf7632fdf81904/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_rollback_v1.sql
+
+YES pack:
+  https://github.com/aipify-project/aipify-platform/blob/9bbb38879be1cc68eada5b379acf4244f43b89a2/docs/platform/AIPIFY_COMMERCIAL_READINESS_CONTINUATION_V2_DESIGN_PACK_SITE_WRITER_YES_PACK.text
+  SHA256 be1ffbdd261d7a8868038b0b9b1f24115716d5c814cbb905434708c939326921
+
+Verify artifact (must be named in YES):
+  https://github.com/aipify-project/aipify-platform/blob/9bbb38879be1cc68eada5b379acf4244f43b89a2/docs/platform/AIPIFY_DESIGN_PACK_SITE_WRITER_STAGING_VERIFY_V3.text
+  SHA256 f0f000e1dc85e027065a3656374a15497eb85c944d623ea7b8849afeb54739a1
+
+Price authority (already owner-approved; does NOT authorize Stripe writes):
+  49900 NOK minor ex VAT · one_time · per website installation · requires active Kompis Web
+  No org-wide unlock · entitledInstallIds site scope · no UI hardcode
+
+Product Center / APP listing — remaining action:
+  Core publish_app for design_pack (publish_app=true + master_active as required).
+  Registry fallback must stay non-purchasable / honest unavailable until Core + checkout readiness.
+  Checklist pack:
+    https://github.com/aipify-project/aipify-platform/blob/9bbb38879be1cc68eada5b379acf4244f43b89a2/docs/platform/AIPIFY_DESIGN_PACK_PRODUCT_CENTER_PUBLICATION_READINESS_V4.text
+    SHA256 c8ab39f82b81a0b44a5f8667a2ea18926266af2c722673d94fd50cd8c750b88b
+  Protected write: Product Center / Core channel mutation needs separate owner authorization
+  if not covered by an existing Product Center YES (none granted in V5).
+
+================================================================================
+2) STRIPE INVENTORY — BLOCKED ON AGENT KEY ACCESS
+================================================================================
+Local agent shell: STRIPE_* unset. Vercel secret decrypt for inventory was not used
+(no key export/print). Inventory therefore NOT proven match/absent this pass.
+
+Reuse known Sales Partner Starter TEST binding (do not recreate):
+  price_1Uh2xcJYPkrdM68VKKc4Y2hJ · prod_ViTvt43tRKdImX · month 49900 NOK
+  Endpoint reuse: existing Staging TEST webhook (destination correction separate)
+
+Design Pack Stripe pack (bind NOT authorized):
+  https://github.com/aipify-project/aipify-platform/blob/9bbb38879be1cc68eada5b379acf4244f43b89a2/docs/platform/AIPIFY_DESIGN_PACK_STRIPE_INVENTORY_AND_BIND_YES_PACK_V4.text
+  SHA256 76e92e43c72301d9be844bec0a88e9db8c117d5c701e9e932b29ac5cc6a739d7
+
+ONE minimal owner action for inventory evidence (no secret in chat):
+  Stripe Dashboard → TEST mode → Products
+  Filter/search: design_pack / Design Pack / amount 49900 NOK one_time
+  Reply with: existing prod_/price_ ids OR “ABSENT”
+  Then grant YES_DESIGN_PACK_STRIPE_BIND only if bind/create-if-absent is intended
+  (price approval alone does NOT authorize Stripe writes).
+
+Proposed mutation (ONLY after inventory + YES_DESIGN_PACK_STRIPE_BIND):
+  If ABSENT: create TEST product+one_time price 49900 nok, metadata product_key=design_pack,
+             installation_id required at checkout; livemode=false
+  If MATCH: bind existing ids only — no duplicate
+  Recovery: archive/unpublish mistaken TEST objects; never delete LIVE; rollback = unbind Core mapping
+
+================================================================================
+3) UPSTASH / CHECKOUT BLOCKER (NO RE-PROBE)
+================================================================================
+Carry-forward Upstash V3: rate_limit_unavailable STILL PRESENT after one redeploy.
+Age delta URL vs TOKEN does not prove mismatch. No further redeploy this pass.
+Owner must confirm same DB pair + aipify.ai org in Upstash Console (not aipify.tech).
+After confirmed config change only: one targeted redeploy + probe.
+
+Webhook (after Upstash PASS):
+  YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+  Pack: docs/platform/AIPIFY_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_YES_PACK.text
+  Destination only → git-agent1-096e7e …/api/webhooks/stripe + existing Automation Bypass
+  Preserve endpoint id, signing secret, event list.
+
+Checkout gates remain closed. YES_DESIGN_PACK_CHECKOUT_LIVE separate after Staging proof.
+Preserve isolated checkout branch agent1/global-checkout-account-activation-master-v1-20261206
+  worktree …/global-checkout-account-activation-v1-20261206 @ a4847fd99
+
+================================================================================
+4) COMMERCIAL E2E — INDEPENDENT PREP (NO CLAIMED PASS)
+================================================================================
+Unit/code evidence retained (not re-run unless affected): Agent 2 card states · seller economics.
+Functional paths still missing: catalog Core publish → checkout → payment → site entitlement →
+  owned card → premium unlock; cancel/recovery; idempotency; refund/chargeback history;
+  own-seller monthly P2 / annual first / one-time first; merchant attributed settlement projection.
+
+Agent coordination (consume, do not duplicate):
+  Agent 2: agent2-card-states + storefront/seller lifecycle VMs
+  Agent 3: existing event contracts only
+  Agent 4: verified Core facts only
+  Agent 5: knowledge publication (separate track)
+
+UnoNight pilot: prepare steps only — no live tenant mutation this pass.
+
+================================================================================
+SMALLEST NEXT OWNER APPROVALS (ORDER)
+================================================================================
+A) VERIFY_SCOPE_ACCEPTED=true · YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+   (names V3 verify artifact + SHA256 trio above · Staging only)
+B) Stripe TEST inventory reply (prod_/price_ or ABSENT) — dashboard only
+C) YES_DESIGN_PACK_STRIPE_BIND (after B; no duplicate)
+D) Upstash pair/org confirmation → one redeploy
+E) YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+F) Product Center / Core publish_app authorization for design_pack (if separate YES required)
+G) YES_DESIGN_PACK_CHECKOUT_LIVE after Staging functional proof
+
+STOP — no SQL apply · no Stripe mutation · no gate open · no endless Upstash probe.
+Independent safe preparation sealed; activation awaits exact YES tokens above.
