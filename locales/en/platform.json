@@ -10579,7 +10579,15 @@
       "suggestionAppSalesPartnerStart": "How do I get started with Sales Partner?",
       "suggestionAppSalesPartnerRecruit": "How do I recruit sellers?",
       "suggestionAppSalesPartnerCommissions": "How do I manage commissions?",
-      "suggestionAppSalesPartnerResults": "Where do I find my sales results?"
+      "suggestionAppSalesPartnerResults": "Where do I find my sales results?",
+      "appProductsPlanLine": "Your current agreement includes: {plan}.",
+      "appProductsOwnedIntro": "Products and capabilities you already have access to:",
+      "appProductsOwnedEmpty": "I could not confirm any owned products for this organization yet.",
+      "appProductsAvailableIntro": "Products available to purchase or activate (not owned yet):",
+      "appProductsAvailableEmpty": "No additional purchase options were listed for this organization right now.",
+      "appProductsNextStep": "Open Billing to review your agreement, or Modules to see what can be activated.",
+      "appProductsUnavailable": "I could not establish your licensed products from Core for this session. Open Billing to review what you own, or contact customer service if access looks wrong.",
+      "appProductsSourceLabel": "Your agreement and modules"
     },
     "hub": {
       "title": "Platform {name}",

@@ -10334,7 +10334,15 @@
       "suggestionAppSalesPartnerStart": "Hvordan kommer jeg i gang med Sales Partner?",
       "suggestionAppSalesPartnerRecruit": "Hvordan rekrutterer jeg selgere?",
       "suggestionAppSalesPartnerCommissions": "Hvordan administrerer jeg provisjoner?",
-      "suggestionAppSalesPartnerResults": "Hvor finner jeg salgsresultatene mine?"
+      "suggestionAppSalesPartnerResults": "Hvor finner jeg salgsresultatene mine?",
+      "appProductsPlanLine": "Din nåværende avtale inkluderer: {plan}.",
+      "appProductsOwnedIntro": "Produkter og funksjoner du allerede har tilgang til:",
+      "appProductsOwnedEmpty": "Jeg kunne ikke bekrefte eide produkter for denne organisasjonen ennå.",
+      "appProductsAvailableIntro": "Produkter tilgjengelige for kjøp eller aktivering (ikke eid ennå):",
+      "appProductsAvailableEmpty": "Ingen flere kjøpsalternativer er listet for denne organisasjonen akkurat nå.",
+      "appProductsNextStep": "Åpne Fakturering for å se avtalen, eller Moduler for å se hva som kan aktiveres.",
+      "appProductsUnavailable": "Jeg kunne ikke hente lisensierte produkter fra Core for denne økten. Åpne Fakturering for å se hva du eier, eller kontakt kundeservice hvis tilgangen ser feil ut.",
+      "appProductsSourceLabel": "Din avtale og moduler"
     },
     "hub": {
       "title": "Plattform {name}",

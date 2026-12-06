@@ -98,6 +98,20 @@ const EXTRA_ALIASES: Record<string, string[]> = {
   productManagement: ["product center", "produkter"],
   installations: ["installations", "installasjoner"],
   knowledgeCenter: ["knowledge center", "kunnskapssenter"],
+  subscriptions: [
+    "customer agreements",
+    "kundeavtaler",
+    "agreements",
+    "abonnement",
+    "where do i open customer agreements",
+  ],
+  licenses: [
+    "license registry",
+    "lisensregister",
+    "customer licenses",
+    "kundelisenser",
+    "where do i open licenses",
+  ],
   operationsOverview: ["operations", "drift"],
 };
 

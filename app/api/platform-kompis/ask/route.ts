@@ -110,6 +110,7 @@ export async function POST(request: NextRequest) {
       t,
       customerAppDict: customerAppDict.customerApp as Record<string, unknown>,
       knowledgeVideos,
+      supabase,
     });
 
     if (!result.ok && result.errorCode === "empty_message") {
