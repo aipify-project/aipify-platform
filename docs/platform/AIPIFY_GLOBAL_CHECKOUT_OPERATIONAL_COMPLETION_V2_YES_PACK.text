@@ -1,8 +1,9 @@
 # AIPIFY_GLOBAL_CHECKOUT_OPERATIONAL_COMPLETION_V2 — CONSOLIDATED YES PACK
 Date: 2026-12-06
 Status: AWAITING OWNER YES — nothing in this pack has been applied
-Agent 1 · branch agent1/global-checkout-account-activation-master-v1-20261206
-PR: https://github.com/aipify-project/aipify-platform/pull/893
+Agent 1 · ordinary code MERGED #893 · merge 94c7c6b04601622f52c1fcbec6f91bbe412b5205
+PR: https://github.com/aipify-project/aipify-platform/pull/893 (MERGED)
+CODE_LIVE on both Production aliases via descendant b0a0abab3 (gates closed)
 
 Environments
 - Staging Supabase: auedugihkduoaikfusqe ONLY for SQL first
@@ -103,7 +104,7 @@ Forbidden without this YES: real charges · Production E2E · economic activatio
 ================================================================================
 DEPENDENCY ORDER
 ================================================================================
-1. Merge ordinary code PR #893 (gates closed)
+1. Merge ordinary code PR #893 (gates closed) — DONE 94c7c6b0 · CODE_LIVE
 2. YES A Staging SQL apply + verify
 3. YES B publish/bind Core purchasable offers (no price invent in Aipify)
 4. YES C Stripe TEST config confirm

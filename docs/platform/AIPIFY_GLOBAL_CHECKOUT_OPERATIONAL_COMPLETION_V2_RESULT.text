@@ -5,6 +5,7 @@ Continues MASTER V1 · PR https://github.com/aipify-project/aipify-platform/pull
 ================================================================================
 VERDICT
 ================================================================================
+Ordinary code MERGED and LIVE on both Production aliases (via main descendant).
 Guest Stripe Checkout session factory is wired and fail-closed.
 Purchasable offer resolution uses Core catalog only (expected offerIds documented).
 Activation token Core store SQL prepared (NOT applied).
@@ -14,12 +15,22 @@ Gates remain closed. No charges. No live Stripe price creation. No unauthorized 
 CHECKOUT_OPERATIONAL remains false until owner YES packs A–E complete.
 
 ================================================================================
-PR / DEPLOY
+PR / DEPLOY (IMMUTABLE)
 ================================================================================
-PR: #893
-Ordinary code: pushed on branch; merge when required checks green after this tip.
-Vercel both projects: prior tip b1eae35 failed typecheck on test narrowing — fixed in this tip.
-Production aliases: verify after merge READY on aipify-platform + aipify-platform-iz5z.
+PR: #893 MERGED
+Merge commit: 94c7c6b04601622f52c1fcbec6f91bbe412b5205
+Branch tip that shipped factory + YES packs: a6478cccc (included in merge)
+Direct Production deploys for merge SHA: canceled from Vercel Dashboard (queue collapse)
+Production LIVE evidence (descendant containing merge):
+  Git SHA: b0a0abab39848dc4f8ba5668453ef208582293d9
+  Ancestor proof: 94c7c6b0 ⊆ b0a0abab3 ⊆ origin/main
+  aipify-platform     Production READY  dpl_DVefmfdiKQeEbK2yrnfPdhfT9qPT
+    https://aipify-platform-i38iiar85-unonight-platform-s-projects.vercel.app
+    GitHub status: success — Deployment has completed
+  aipify-platform-iz5z Production READY dpl_GEoY9T1wFFcm5kUCRmvKrsokBh8e
+    https://aipify-platform-iz5z-49erfwv41-unonight-platform-s-projects.vercel.app
+    GitHub status: success — Deployment has completed
+CODE_LIVE: true (gates closed; no economic activation)
 
 ================================================================================
 OPERATIONAL DELTA (V2)
@@ -54,36 +65,46 @@ OPERATIONAL DELTA (V2)
 ================================================================================
 TESTS
 ================================================================================
-npx tsx lib/global-checkout/global-checkout.contract.test.ts → 12/10 PASS (A–I + factory + offers)
+npx tsx lib/global-checkout/global-checkout.contract.test.ts → PASS (A–I + factory + offers)
 E2E TEST payment: NOT_RUN (requires YES E)
+No unauthorized SQL apply. No actual charges. No live Stripe price creation.
 
 ================================================================================
 CONSOLIDATED YES — REMAINING OWNER APPROVALS
 ================================================================================
 Full pack: docs/platform/AIPIFY_GLOBAL_CHECKOUT_OPERATIONAL_COMPLETION_V2_YES_PACK.text
+GitHub: https://github.com/aipify-project/aipify-platform/blob/main/docs/platform/AIPIFY_GLOBAL_CHECKOUT_OPERATIONAL_COMPLETION_V2_YES_PACK.text
 
 A YES_STAGING_PUBLIC_CHECKOUT_ACTIVATION_STORE_V1_20261206
-  SQL SHA256 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32
-  Rollback SHA256 134ac9a460a9b8703229e0f62300085af713e52978b058b9d54288d12be757ef
+  Path: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1.sql
+  SHA256: 0777fa3b868378de10dcf93baf09ef80dca98c7ff298d4aedaf5f383db98bf32
+  Rollback: docs/platform/sql-candidates/20261206013000_public_checkout_activation_store_v1_rollback.sql
+  Rollback SHA256: 134ac9a460a9b8703229e0f62300085af713e52978b058b9d54288d12be757ef
+  Env first: Staging Supabase auedugihkduoaikfusqe ONLY
+  Production follow-up token: YES_PRODUCTION_PUBLIC_CHECKOUT_ACTIVATION_STORE_V1_20261206
 
 B YES_CORE_PUBLISH_PUBLIC_CHECKOUT_OFFERS_V1_20261206
   Bind Core published purchasable offers (no Stripe price create in Aipify)
+  Expected: kompis_web_standard/pro_{month|year}_nok · sales_partner_commercial_{starter|business|professional|enterprise}_{month|year}_nok
+  Known LIVE binding: sales_partner_commercial_starter_month_nok (do not recreate)
 
 C YES_STRIPE_PUBLIC_GUEST_CHECKOUT_CONFIG_V1_20261206
   Confirm TEST/LIVE secrets + webhook permissions (no charges)
 
 D YES_PUBLIC_CHECKOUT_GATES_ON_STAGING_V1_20261206
   AIPIFY_PUBLIC_CHECKOUT_ENABLED=1 + commerce gate (Staging first)
+  Production: YES_PUBLIC_CHECKOUT_GATES_ON_PRODUCTION_V1_20261206 after Staging PASS
 
 E YES_STAGING_PUBLIC_CHECKOUT_E2E_TEST_PAYMENT_V1_20261206
-  Controlled Stripe TEST payment + activation proof
+  Controlled Stripe TEST payment + activation proof (no Production charges)
 
-Then separate Production sequence A→D (and optional Production E2E with its own YES).
+Dependency order: A → B → C → D → E (Staging). Separate Production A→D after Staging PASS.
+Agent 3 enables purchase CTAs only after CHECKOUT_OPERATIONAL=true.
 
 ================================================================================
 STATUS FLAGS
 ================================================================================
-CODE_LIVE:              PR_OPEN #893 (merge when green)
+CODE_LIVE:              true
 CHECKOUT_OPERATIONAL:   false
 OWNER_E2E:              NOT_RUN
 ECONOMIC_ACTIVATION:    false
@@ -92,8 +113,8 @@ OVERALL_COMPLETE:       false
 ================================================================================
 NEXT OWNER ACTION
 ================================================================================
-1. Merge #893 when checks green; confirm both Production aliases READY.
-2. Reply with exact Staging YES token A (SQL) when ready to apply.
-3. Do not open gates or run E2E until A–C complete.
+1. Reply with exact Staging YES token A when ready to apply SQL.
+2. Do not open gates or run E2E until A–C complete.
+3. Agent 3/4 must not enable public purchase buttons until CHECKOUT_OPERATIONAL=true.
 
 STOP.
