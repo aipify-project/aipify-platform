@@ -148,16 +148,16 @@ Public browser POST-FIX: record after Production deploy (launcher fixed + open/a
 Signed-in Platform/APP: OWNER retest required — no fabricated sessions.
 
 V3 release:
-PR: https://github.com/aipify-project/aipify-platform/pull/937
-MERGE SHA: 291c13fb552d7e85584f0ba71526a7c6e51a4d10
-Production aipify-platform: dpl_7Lffe6e8Gt47t5Zxzn34FpXyUVtx FAILURE
-Production aipify-platform-iz5z: dpl_8kmngBay4bcqZDpT3P8t8GBm8YvS FAILURE
-Hotfix: invalid customer-app split "commercialPackages" → use "settings" (follow-up PR)
+PR #937 merge 291c13fb (initial) — Production FAILED (TS2339 PromiseLike.catch)
+PR #940 merge 091d9bb6 — Production SUCCESS both projects
+Production aipify-platform: 22UEWQHNK28kzjx3msfvoRN1ikXH SUCCESS
+Production aipify-platform-iz5z: 66mZDSc97qYPCFzQPQuNfBWvHBLu SUCCESS
+Public browser POST-FIX: desktop+mobile fixed launcher visible; open → pricing ask → seller follow-up → close PASS
 
 V3 FLAGS
-CODE_LIVE=false (merge on main but Production deploy FAILED — aliases still prior LIVE)
-FUNCTIONAL_OPERATIONAL=partial
-OWNER_QA=OWNER_QA_FAIL_PARTIAL
+CODE_LIVE=true (091d9bb6 · both Production SUCCESS)
+FUNCTIONAL_OPERATIONAL=partial (public browser PASS; Platform/APP signed-in OWNER retest still required; seller NOT_RUN)
+OWNER_QA=OWNER_QA_FAIL_PARTIAL (A–C signed-in retest open; D public PASS; E seller NOT_RUN)
 OVERALL_COMPLETE=false
 
 OWNER RETEST (exact)
