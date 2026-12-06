@@ -104,6 +104,7 @@ export type SalesPartnerLandingLabels = {
   faqs: Array<{ q: string; a: string }>;
   trustTitle: string;
   trustBody: string;
+  trustPoints: string[];
   finalTitle: string;
   finalBody: string;
   finalCta: string;
@@ -325,11 +326,14 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       plansTitle: str(sp.plansTitle, "Capacity Packages"),
       plansSubtitle: str(
         sp.plansSubtitle,
-        "Every package includes the same Sales Partner capabilities. Capacity is what changes.",
+        "All packages include seller recruitment, personal links, commission tracking and program tools. Capacity is what changes.",
       ),
       plansBestChoice: str(sp.plansBestChoice, "Best Choice"),
       plansSellers: str(sp.plansSellers, "{count} sellers"),
-      plansFeatureSame: str(sp.plansFeatureSame, "Same Sales Partner capabilities"),
+      plansFeatureSame: str(
+        sp.plansFeatureSame,
+        "Recruit sellers, share sales links, track commissions and manage your program",
+      ),
       plansFeatureCapacity: str(sp.plansFeatureCapacity, "Up to {count} active sellers"),
       plansInterestCta: str(sp.plansInterestCta, "Request this package"),
       plansPriceUnavailable: str(
@@ -342,8 +346,16 @@ export function parsePublicPlatformLabels(marketing: Record<string, unknown>): P
       trustTitle: str(sp.trustTitle, "Privacy and trust"),
       trustBody: str(
         sp.trustBody,
-        "Customer data stays with the customer. Public pages never expose private tenant records. Review privacy, terms, and DPA from the footer.",
+        "Sales Partner is built so customer operational data stays with the customer organization.",
       ),
+      trustPoints: Array.isArray(sp.trustPoints)
+        ? (sp.trustPoints as unknown[]).map((item) => String(item)).filter(Boolean)
+        : [
+            "Public pages never expose private seller or customer records.",
+            "Program activity follows the access rights of your organization.",
+            "Privacy, terms and DPA are available from the site footer.",
+            "Aipify does not invent availability, pricing or results on this page.",
+          ],
       finalTitle: str(sp.finalTitle, "Ready to build your sales team?"),
       finalBody: str(
         sp.finalBody,

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { KompisWebSalesLabels } from "@/lib/marketing/kompis-web-sales/labels";
 import type { PublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
+import KompisWebSalesFinalPromo from "./KompisWebSalesFinalPromo";
 import KompisWebSalesLocaleSwitcher from "./KompisWebSalesLocaleSwitcher";
 import "./kompis-web-sales.css";
 
@@ -21,6 +22,12 @@ type Props = {
   showTitle?: boolean;
   /** Extra class on the main content shell. */
   mainClassName?: string;
+  /**
+   * Mount the shared homepage-style final promo before the footer.
+   * Leave false when the page already renders its own final CTA (home, growth-partners).
+   */
+  showFinalPromo?: boolean;
+  finalPromoAnalyticsPrefix?: string;
 };
 
 /**
@@ -37,6 +44,8 @@ export default function KompisWebSalesChrome({
   subtitle,
   showTitle = true,
   mainClassName,
+  showFinalPromo = false,
+  finalPromoAnalyticsPrefix = "public_chrome_final",
 }: Props) {
   const maxWidth =
     typeof contentMaxWidth === "number" ? `${contentMaxWidth}px` : contentMaxWidth;
@@ -107,6 +116,15 @@ export default function KompisWebSalesChrome({
           children
         )}
       </main>
+
+      {showFinalPromo ? (
+        <KompisWebSalesFinalPromo
+          labels={labels.finalCta}
+          primaryHref={labels.hrefs.start}
+          secondaryHref={labels.hrefs.contact}
+          analyticsPrefix={finalPromoAnalyticsPrefix}
+        />
+      ) : null}
 
       <footer className="kompis-web-sales-footer">
         <div className="kompis-web-sales-shell kompis-web-sales-footer-inner">

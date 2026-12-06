@@ -1,0 +1,24 @@
+AIPIFY SHOPIFY — SAFE CHECKPOINT BEFORE KOMPIS FOUR-SURFACE
+Agent 4 | 2026-12-06
+
+Previous assignment: Shopify Sales Partner durable execution + Demo Store E2E.
+Status: SAFE CHECKPOINT · NO FURTHER SHOPIFY WORK IN THIS ASSIGNMENT
+
+Sealed evidence on main:
+- docs/platform/AIPIFY_SHOPIFY_DEV_STORE_E2E_RESULT.text
+- PR #908 MERGED · LIVE Production e7c4997051e4 (redirect/vault pending-bind fix)
+- PR #910 MERGED (RESULT LIVE stamp)
+
+Remaining Shopify (NOT this assignment):
+- Owner re-open app from aipify-demo-store.myshopify.com after APP org bind
+- Vault fingerprint / health / live draft import
+- App Store submit · Privacy/DPA · billing YES tracks
+
+Constraints carried forward: Unonight=NO · publication=NO · Stripe=NO · vault_delete=NO · extra SQL=NO
+
+New assignment starts: AIPIFY_COMMERCIAL_READINESS_MASTER_V1 Agent 4
+Kompis/Buddy four-surface operational (Platform · APP · seller · public aipify.ai)
+Worktree: wt-agent4-kompis-four-surface-operational-20261206
+Branch: agent4/kompis-four-surface-operational-20261206 @ origin/main
+
+END.

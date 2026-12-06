@@ -8969,8 +8969,11 @@
     "moreProducts": {
       "title": "Också från Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Sales Partner hjälper handlare att bygga sitt eget säljarnätverk för sina produkter — separat från Growth Partners.",
-      "salesPartnerCta": "Utforska Sales Partner"
+      "salesPartnerBody": "För företag som vill rekrytera och leda sitt eget säljarnätverk kring sina produkter.",
+      "salesPartnerCta": "Utforska Sales Partner",
+      "sellerTitle": "Bli Aipify-säljare",
+      "sellerBody": "Ansök gratis för att representera godkända Aipify-produkter och tjäna provision på kvalificerade försäljningar.",
+      "sellerCta": "Ansök om att bli säljare"
     },
     "hero": {
       "eyebrow": "Aipify Kompis Web",
@@ -8994,7 +8997,7 @@
       "companyPlaceholder": "Ditt företag",
       "languageLabel": "Språk",
       "submit": "Skapa gratis konto",
-      "continueHint": "Fortsätter till enkel Kompis Web-registrering. Inget kort krävs för den gratis svarkvoten.",
+      "continueHint": "Fortsätter till Aipify-kontoregistrering med uppgifterna du angav. Inget kort krävs för den gratis svarsallokeringen.",
       "errorRequired": "Fyll i alla obligatoriska fält.",
       "errorEmail": "Ange en giltig arbetsmejl.",
       "errorWebsite": "Ange en giltig webbplatsadress (till exempel example.com)."
@@ -9211,7 +9214,7 @@
       "cta": "Become an Aipify Seller",
       "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Certifierad Sales Partner",
-      "certifiedPartnerNote": "Letar du efter Aipify Group AS:s certifierade Sales Partner-program? Det är en separat rekryteringsväg — inte Growth Partners-ansökan."
+      "certifiedPartnerNote": "Behöver du Certified Aipify Sales Partner-spåret för oberoende B2B-partners? Det är ett separat Aipify Group AS-program — inte den kostnadsfria Aipify-säljaransökan."
     }
   },
   "certifiedSalesPartner": {
@@ -9245,9 +9248,11 @@
       "eyebrow": "Certified Aipify Sales Partner",
       "title": "Sälj Aipify med certifiering, spårbara länkar och rättvis provision",
       "subtitle": "Ansök som oberoende B2B-partner till Aipify Group AS. Genomför produktutbildning, dela godkända länkar och tjäna engångsprovision efter kundens andra lyckade betalda period.",
-      "programNote": "Detta är Aipify Group AS eget Certified Aipify Sales Partner-program — inte kundens Growth Partners-produkt.",
-      "cta": "Ansök nu",
-      "secondaryCta": "Så fungerar det"
+      "programNote": "Detta är Aipify Group AS:s Certified Aipify Sales Partner-program för oberoende B2B-partners — inte det kostnadsfria Aipify-säljarprogrammet.",
+      "cta": "Ansök till Certified Sales Partner",
+      "secondaryCta": "Så fungerar det",
+      "sellerProgramAlt": "Letar du efter det kostnadsfria Aipify-säljarprogrammet i stället?",
+      "sellerProgramCta": "Ansök som Aipify-säljare"
     },
     "aside": {
       "title": "Från ansökan till utbetalning",
@@ -9544,7 +9549,7 @@
       "calculatorExample10": "Example: 10 sellers",
       "calculatorExample50": "Example: 50 sellers",
       "plansTitle": "Kapacitetspaket",
-      "plansSubtitle": "Alla paket har samma Sales Partner-funktioner. Det som skiljer är kapaciteten.",
+      "plansSubtitle": "Alla paket inkluderar säljarrekrytering, personliga länkar, provisionsuppföljning och programverktyg. Kapaciteten är det som ändras.",
       "plansBestChoice": "Bästa valet",
       "plansSellers": "{count} säljare",
       "plansInterestCta": "Request this package",
@@ -9570,7 +9575,7 @@
         }
       ],
       "trustTitle": "Privacy and trust",
-      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "trustBody": "Sales Partner är byggt så att kundens operativa data stannar hos kundorganisationen.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Välj kapaciteten som passar ditt team. Vi bekräftar tillgänglighet och nästa steg tillsammans.",
       "finalCta": "Contact Aipify",
@@ -9590,11 +9595,17 @@
       "experienceAdminBody": "Hantera kapacitet, varumärke, produkter, provisioner och säljargodkännanden på ett ställe.",
       "experienceSellerTitle": "För dina säljare",
       "experienceSellerBody": "Säljare får egna länkar, material och resultat för produkterna du godkänner.",
-      "plansFeatureSame": "Samma Sales Partner-funktioner",
+      "plansFeatureSame": "Rekrytera säljare, dela säljlänkar, följ provision och hantera programmet",
       "plansFeatureCapacity": "Upp till {count} aktiva säljare",
       "wooCommerceStatus": "WooCommerce följer verifierat plattformsstöd — fråga oss om aktuell status.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "trustPoints": [
+        "Offentliga sidor visar aldrig privata säljar- eller kunduppgifter.",
+        "Programaktivitet följer organisationens behörigheter.",
+        "Integritet, villkor och personuppgiftsbiträdesavtal finns i sidfoten.",
+        "Aipify hittar inte på tillgänglighet, priser eller resultat på denna sida."
+      ]
     }
   },
   "publicCheckout": {
