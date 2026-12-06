@@ -10358,6 +10358,7 @@
       "appProductsNextStep": "Åpne Fakturering for å se avtalen, eller Moduler for å se hva som kan aktiveres.",
       "appProductsUnavailable": "Jeg kunne ikke hente lisensierte produkter fra Core for denne økten. Åpne Fakturering for å se hva du eier, eller kontakt kundeservice hvis tilgangen ser feil ut.",
       "appProductsSourceLabel": "Din avtale og moduler",
+      "appProductsDesignPackNote": "Design Pack er nettstedsspesifikk: den krever aktivt nettsted og tilordning per nettsted. Organisasjonsnivå alene er ikke nok — åpne Website Kompis Design Studio for nettstedet du administrerer.",
       "suggestionPublicSellerBecome": "Hvordan blir jeg selger for Aipify?",
       "suggestionPublicSellerFree": "Er det gratis å bli selger?",
       "suggestionPublicSellerProducts": "Hvilke produkter kan jeg selge?",

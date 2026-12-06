@@ -45,6 +45,7 @@ import {
   isPublicKompisWebPricingQuery,
   isPublicSellerProgramQuery,
 } from "./public-catalog-answers";
+import { buildSellerWorkspaceGuidanceAnswer } from "./seller-workspace-guidance";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -338,6 +339,50 @@ export async function askPlatformKompis(
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: seller.confidence,
+        usedTool: false,
+        faqEvidenceCount: 0,
+        videoRecommendations: attachKompisKnowledgeVideosToAsk({
+          scope: input.scope,
+          videos: input.knowledgeVideos ?? [],
+          allowedProductRefs: input.allowedProductRefs,
+          allowedPanelRefs: input.allowedPanelRefs,
+        }),
+      };
+    }
+  }
+
+  if (
+    input.scope.workspace === "growth_partner" ||
+    input.scope.workspace === "merchant_sales_partner"
+  ) {
+    const sellerGuidance = buildSellerWorkspaceGuidanceAnswer({
+      workspace: input.scope.workspace,
+      locale: answerLocale,
+      message,
+    });
+    if (sellerGuidance) {
+      return {
+        ok: true,
+        answer: sanitizeKompisAnswerText(sellerGuidance.answer),
+        sources: [
+          {
+            id: sellerGuidance.sourceId,
+            label: sanitizeKompisSourceLabel(
+              sellerGuidance.sourceLabel,
+              input.t("platform.platformKompis.assistant.sources"),
+            ),
+            kind: "catalog",
+          },
+        ],
+        actions: resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: sellerGuidance.actionKeys,
+        }),
+        pageContext: toSafePageContextPayload(pageContext),
+        modelRoute,
+        confidence: sellerGuidance.confidence,
         usedTool: false,
         faqEvidenceCount: 0,
         videoRecommendations: attachKompisKnowledgeVideosToAsk({
