@@ -4,6 +4,7 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import {
   normalizeRecruitmentSlug,
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED,
   resolvePublicRecruitmentPage,
 } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
 
@@ -12,6 +13,9 @@ type Props = { params: Promise<{ slug: string }> };
 /**
  * Public Aipify-hosted recruitment landing — fixed hero; no draft leak.
  * Feature owner: CUSTOMER APP (public surface) — content from published program only.
+ *
+ * Public published readback requires an anon-safe Core RPC (Agent 4). Until that
+ * contract exists, this page stays fail-closed and never invents a published page.
  */
 export default async function PublicSalesPartnerRecruitmentPage({ params }: Props) {
   const { slug: raw } = await params;
@@ -21,7 +25,7 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
   const t = createTranslator(dict);
   const NS = "customerApp.salesPartnerCommercial.recruitment";
 
-  // No published Core snapshot wired yet — always safe unpublished response.
+  // Fail-closed: no anon public published-landing RPC is available in Core yet.
   const resolved = resolvePublicRecruitmentPage({
     slug: slug ?? "",
     published: false,
@@ -65,6 +69,11 @@ export default async function PublicSalesPartnerRecruitmentPage({ params }: Prop
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{page.commissionSummary}</p>
           ) : null}
           <p className="text-xs text-[color:var(--aipify-text-muted)]">{t(`${NS}.noIncomePromise`)}</p>
+          {!PUBLIC_RECRUITMENT_APPLY_ACTIVATED ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {t(`${NS}.publishBlocked`)}
+            </p>
+          ) : null}
         </div>
       </div>
       <ProductOfAipifyFooter module="sales_partner" contentKey="public_recruitment" />

@@ -783,7 +783,16 @@
       "statusInvited": "Invitert",
       "statusSuspended": "Suspendert",
       "statusInactive": "Inaktiv",
-      "statusOther": "Annet"
+      "statusOther": "Annet",
+      "applicationApprove": "Godkjenn",
+      "applicationDecline": "Avslå",
+      "applicationWriterBlocked": "Søknadsbeslutninger er ikke aktivert for denne organisasjonen ennå. Kapasitet og oversikt bruker fortsatt live programdata.",
+      "applicationApproved": "Søknad godkjent.",
+      "applicationDeclined": "Søknad avslått.",
+      "applicationCapacityBlocked": "Alle selgerplasser er i bruk. Frigjør en plass eller oppgrader kapasitet før godkjenning.",
+      "applicationDecideFailed": "Kunne ikke oppdatere denne søknaden. Prøv igjen.",
+      "applicationApplicantLabel": "Søker",
+      "applicationCompanyLabel": "Selskap"
     },
     "marketing": {
       "title": "Markedsføring",

@@ -783,7 +783,16 @@
       "statusInvited": "Inviteret",
       "statusSuspended": "Suspenderet",
       "statusInactive": "Inaktiv",
-      "statusOther": "Andet"
+      "statusOther": "Andet",
+      "applicationApprove": "Godkend",
+      "applicationDecline": "Afvis",
+      "applicationWriterBlocked": "Ansøgningsbeslutninger er endnu ikke aktiveret for denne organisation. Kapacitet og oversigt bruger stadig live programdata.",
+      "applicationApproved": "Ansøgning godkendt.",
+      "applicationDeclined": "Ansøgning afvist.",
+      "applicationCapacityBlocked": "Alle sælgerpladser er i brug. Frigør en plads eller opgrader kapacitet før godkendelse.",
+      "applicationDecideFailed": "Kunne ikke opdatere denne ansøgning. Prøv igen.",
+      "applicationApplicantLabel": "Ansøger",
+      "applicationCompanyLabel": "Virksomhed"
     },
     "marketing": {
       "title": "Marketing",

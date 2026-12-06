@@ -279,7 +279,16 @@
       "statusInvited": "Zaproszony",
       "statusSuspended": "Zawieszony",
       "statusInactive": "Nieaktywny",
-      "statusOther": "Inny"
+      "statusOther": "Inny",
+      "applicationApprove": "Zatwierdź",
+      "applicationDecline": "Odrzuć",
+      "applicationWriterBlocked": "Decyzje o wnioskach nie są jeszcze aktywne dla tej organizacji. Pojemność i lista nadal korzystają z aktualnych danych programu.",
+      "applicationApproved": "Wniosek zatwierdzony.",
+      "applicationDeclined": "Wniosek odrzucony.",
+      "applicationCapacityBlocked": "Wszystkie miejsca sprzedawców są zajęte. Zwolnij miejsce lub zwiększ pojemność przed zatwierdzeniem.",
+      "applicationDecideFailed": "Nie udało się zaktualizować tego wniosku. Spróbuj ponownie.",
+      "applicationApplicantLabel": "Wnioskodawca",
+      "applicationCompanyLabel": "Firma"
     },
     "marketing": {
       "title": "Marketing",
