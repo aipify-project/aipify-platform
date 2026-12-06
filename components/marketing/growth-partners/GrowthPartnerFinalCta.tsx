@@ -32,7 +32,8 @@ export default function GrowthPartnerFinalCta({ finalCta }: Props) {
             </a>
             <a
               href="/contact/support"
-              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/50 bg-transparent px-7 py-3 text-base font-semibold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7C3AED] sm:w-auto"
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-white/60 bg-transparent px-7 py-3 text-base font-semibold text-white transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#7C3AED] active:text-white sm:w-auto"
+              style={{ color: "#FFFFFF", borderColor: "rgba(255,255,255,0.6)" }}
               {...marketingDataAttr("cta_click", "seller_recruitment_final_support")}
             >
               {finalCta.secondary}

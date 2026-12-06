@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
+import KompisWebSalesFinalPromo from "@/components/marketing/kompis-web-sales/KompisWebSalesFinalPromo";
 import SalesPartnerCalculator from "@/components/marketing/public-platform/SalesPartnerCalculator";
 import type { KompisWebSalesLabels } from "@/lib/marketing/kompis-web-sales/labels";
 import type { PublicPlatformLabels } from "@/lib/marketing/public-platform/labels";
@@ -101,9 +102,13 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <h1 id="sp-title" className="kompis-web-sales-display">
             {sp.title}
           </h1>
-          <p className="kompis-web-sales-lead">{sp.subtitle}</p>
-          <p className="kompis-web-sales-note">{sp.distinctFromGrowth}</p>
-          <div className="kompis-web-sales-cta-row">
+          <p className="kompis-web-sales-lead" style={{ marginBottom: 12 }}>
+            {sp.subtitle}
+          </p>
+          <p className="kompis-web-sales-note" style={{ marginBottom: 28 }}>
+            {sp.distinctFromGrowth}
+          </p>
+          <div className="kompis-web-sales-cta-row" style={{ marginTop: 4 }}>
             <Link
               href={labels.hrefs.contact}
               className="kompis-web-sales-primary"
@@ -178,13 +183,29 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
         </div>
         <div className="sp-card-grid is-3">
           <article className="sp-card">
-            <Image src={SHOPIFY_MARK} alt="" width={40} height={40} className="sp-integration-logo" />
+            <div className="sp-integration-logo-well">
+              <Image
+                src={SHOPIFY_MARK}
+                alt=""
+                width={160}
+                height={46}
+                className="sp-integration-logo"
+              />
+            </div>
             <h3>{sp.integrationsShopifyTitle}</h3>
             <p>{sp.shopifyStatus}</p>
             <span className="sp-status">{sp.illustrationBadge}</span>
           </article>
           <article className="sp-card">
-            <Image src={WOO_MARK} alt="" width={40} height={40} className="sp-integration-logo" />
+            <div className="sp-integration-logo-well">
+              <Image
+                src={WOO_MARK}
+                alt=""
+                width={180}
+                height={46}
+                className="sp-integration-logo"
+              />
+            </div>
             <h3>{sp.integrationsWooTitle}</h3>
             <p>{sp.wooCommerceStatus}</p>
             <span className="sp-status">{sp.illustrationBadge}</span>
@@ -316,25 +337,26 @@ export default function SalesPartnerLandingPage({ chromeLabels, labels, locale, 
           <h2 id="sp-trust">{sp.trustTitle}</h2>
           <p>{sp.trustBody}</p>
         </div>
+        {sp.trustPoints?.length ? (
+          <ul className="sp-trust-points">
+            {sp.trustPoints.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : null}
       </section>
 
-      <section className="kompis-web-sales-shell sp-section" aria-labelledby="sp-final">
-        <div className="kompis-web-sales-final">
-          <div>
-            <h2 id="sp-final">{sp.finalTitle}</h2>
-            <p>{sp.finalBody}</p>
-            <div className="kompis-web-sales-cta-row">
-              <Link
-                href={labels.hrefs.contact}
-                className="kompis-web-sales-primary"
-                {...marketingDataAttr("cta_click", "sales_partner_final_interest")}
-              >
-                {sp.finalCta}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <KompisWebSalesFinalPromo
+        labels={{
+          title: sp.finalTitle,
+          subtitle: sp.finalBody,
+          primary: sp.finalCta,
+          secondary: chromeLabels.finalCta.primary,
+        }}
+        primaryHref={labels.hrefs.contact}
+        secondaryHref={chromeLabels.hrefs.start}
+        analyticsPrefix="sales_partner_final"
+      />
     </KompisWebSalesChrome>
   );
 }

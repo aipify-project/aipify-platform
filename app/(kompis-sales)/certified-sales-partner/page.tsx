@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CertifiedSalesPartnerRegistrationForm } from "@/components/marketing/CertifiedSalesPartnerRegistrationForm";
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
 import PublicSafeBackLink from "@/components/marketing/PublicSafeBackLink";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
+import { marketingDataAttr } from "@/lib/marketing/analytics";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { buildCspRegistrationFormLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
@@ -51,6 +53,8 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
       locale={locale}
       showTitle={false}
       contentMaxWidth={1120}
+      showFinalPromo
+      finalPromoAnalyticsPrefix="certified_sales_partner_final"
     >
       <div className="kompis-web-sales-section" style={{ paddingTop: 8 }}>
         <p className="kompis-web-sales-eyebrow">
@@ -65,7 +69,7 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
         <p className="kompis-web-sales-note" style={{ maxWidth: 640, marginTop: 10 }}>
           {t("marketing.certifiedSalesPartner.hero.programNote")}
         </p>
-        <div className="kompis-web-sales-cta-row" style={{ marginTop: 22 }}>
+        <div className="kompis-web-sales-cta-row" style={{ marginTop: 28 }}>
           <a href="#apply" className="kompis-web-sales-primary">
             {t("marketing.certifiedSalesPartner.hero.cta")}
           </a>
@@ -78,6 +82,16 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
             fallbackHref={salesLabels.hrefs.home}
           />
         </div>
+        <p className="kompis-web-sales-note" style={{ maxWidth: 640, marginTop: 18 }}>
+          {t("marketing.certifiedSalesPartner.hero.sellerProgramAlt")}{" "}
+          <Link
+            href={salesLabels.hrefs.becomeSeller}
+            className="kompis-web-sales-inline-link"
+            {...marketingDataAttr("cta_click", "certified_sales_partner_to_seller_program")}
+          >
+            {t("marketing.certifiedSalesPartner.hero.sellerProgramCta")}
+          </Link>
+        </p>
         <ul className="kompis-web-sales-feature-strip" style={{ marginTop: 32 }}>
           {[
             t("marketing.certifiedSalesPartner.points.independent"),

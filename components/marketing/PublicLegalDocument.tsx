@@ -25,23 +25,21 @@ export default function PublicLegalDocument({ document, relatedLabels }: Props) 
   ).filter(([id]) => id !== document.id);
 
   return (
-    <div className="space-y-8">
+    <div className="kompis-web-sales-legal-doc space-y-9">
       {document.draftNotice ? (
-        <p className="kompis-web-sales-hint" role="note" style={{ lineHeight: 1.65 }}>
+        <p className="kompis-web-sales-legal-note" role="note">
           {document.draftNotice}
         </p>
       ) : null}
       {document.sections.map((section) => (
-        <article key={section.title}>
-          <h2 style={{ fontSize: "1.15rem", fontWeight: 650, margin: 0 }}>{section.title}</h2>
-          <p className="kompis-web-sales-hint" style={{ marginTop: 10, lineHeight: 1.65, whiteSpace: "pre-wrap" }}>
-            {section.body}
-          </p>
+        <article key={section.title} className="kompis-web-sales-legal-section">
+          <h2 className="kompis-web-sales-legal-heading">{section.title}</h2>
+          <p className="kompis-web-sales-legal-body">{section.body}</p>
         </article>
       ))}
-      <nav aria-label={document.title} className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <nav aria-label={document.title} className="kompis-web-sales-legal-related">
         {related.map(([id, label, href]) => (
-          <a key={id} href={href} className="underline-offset-2 hover:underline">
+          <a key={id} href={href}>
             {label}
           </a>
         ))}

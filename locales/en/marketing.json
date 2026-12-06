@@ -8721,8 +8721,11 @@
     "moreProducts": {
       "title": "Also available from Aipify",
       "salesPartnerTitle": "Sales Partner",
-      "salesPartnerBody": "Sales Partner helps merchants build their own seller network for their products — separate from Growth Partners.",
-      "salesPartnerCta": "Explore Sales Partner"
+      "salesPartnerBody": "For companies that want to recruit and manage their own seller network around their products.",
+      "salesPartnerCta": "Explore Sales Partner",
+      "sellerTitle": "Become an Aipify Seller",
+      "sellerBody": "Apply free to represent approved Aipify products and earn commission on qualifying sales.",
+      "sellerCta": "Apply to become a seller"
     },
     "hero": {
       "eyebrow": "Aipify Buddy Web",
@@ -8746,7 +8749,7 @@
       "companyPlaceholder": "Your company",
       "languageLabel": "Language",
       "submit": "Create free account",
-      "continueHint": "Continues to a simple Buddy Web signup. No card is required for the free answer allowance.",
+      "continueHint": "Continues to Aipify account registration with the details you entered. No card is required for the free answer allowance.",
       "errorRequired": "Please fill in all required fields.",
       "errorEmail": "Enter a valid work email.",
       "errorWebsite": "Enter a valid website address (for example example.com)."
@@ -8758,7 +8761,7 @@
       "cta": "Become an Aipify Seller",
       "learnMore": "Learn about the Seller Program",
       "certifiedPartnerCta": "Certified Sales Partner",
-      "certifiedPartnerNote": "Looking for Aipify Group AS’s Certified Aipify Sales Partner program? That is a separate recruitment path — not the Growth Partners apply flow."
+      "certifiedPartnerNote": "Need the Certified Aipify Sales Partner track for independent B2B partners? That is a separate Aipify Group AS program — not the free Aipify Seller Program application."
     },
     "benefits": {
       "title": "Why website owners choose Buddy Web",
@@ -8997,8 +9000,10 @@
       "eyebrow": "Certified Aipify Sales Partner",
       "title": "Sell Aipify with certification, trackable links and fair commission",
       "subtitle": "Apply as an independent B2B partner of Aipify Group AS. Complete product training, share approved links, and earn a one-time commission after a customer’s second successful paid period.",
-      "programNote": "This is Aipify Group AS’s own Certified Aipify Sales Partner program — not a customer Growth Partners product.",
-      "cta": "Apply now",
+      "programNote": "This is Aipify Group AS’s Certified Aipify Sales Partner program for independent B2B partners — not the free Aipify Seller Program.",
+      "sellerProgramAlt": "Looking for the free Aipify Seller Program instead?",
+      "sellerProgramCta": "Apply as an Aipify Seller",
+      "cta": "Apply to Certified Sales Partner",
       "secondaryCta": "How it works"
     },
     "aside": {
@@ -9296,7 +9301,7 @@
       "calculatorExample10": "Example: 10 sellers",
       "calculatorExample50": "Example: 50 sellers",
       "plansTitle": "Capacity Packages",
-      "plansSubtitle": "Every package includes the same Sales Partner capabilities. Capacity is what changes.",
+      "plansSubtitle": "All packages include seller recruitment, personal links, commission tracking and program tools. Capacity is what changes.",
       "plansBestChoice": "Best Choice",
       "plansSellers": "{count} sellers",
       "plansInterestCta": "Request this package",
@@ -9338,7 +9343,7 @@
         }
       ],
       "trustTitle": "Privacy and trust",
-      "trustBody": "Customer data stays with the customer. Public pages never expose private tenant records.",
+      "trustBody": "Sales Partner is built so customer operational data stays with the customer organization.",
       "finalTitle": "Ready to build your sales team?",
       "finalBody": "Choose the capacity that fits your team. We will confirm availability and next steps with you.",
       "finalCta": "Contact Aipify",
@@ -9358,11 +9363,17 @@
       "experienceAdminBody": "Configure capacity, branding, products, commissions, and seller approvals in one place.",
       "experienceSellerTitle": "For your sellers",
       "experienceSellerBody": "Sellers receive their own links, materials, and results for the products you approve.",
-      "plansFeatureSame": "Same Sales Partner capabilities",
+      "plansFeatureSame": "Recruit sellers, share sales links, track commissions and manage your program",
       "plansFeatureCapacity": "Up to {count} active sellers",
       "wooCommerceStatus": "WooCommerce readiness follows verified platform support — ask us for current status.",
       "integrationsShopifyTitle": "Shopify",
-      "integrationsWooTitle": "WooCommerce"
+      "integrationsWooTitle": "WooCommerce",
+      "trustPoints": [
+        "Public pages never expose private seller or customer records.",
+        "Program activity follows the access rights of your organization.",
+        "Privacy, terms and DPA are available from the site footer.",
+        "Aipify does not invent availability, pricing or results on this page."
+      ]
     }
   },
   "publicCheckout": {

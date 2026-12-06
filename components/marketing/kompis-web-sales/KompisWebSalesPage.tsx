@@ -18,6 +18,7 @@ import {
 } from "@/lib/i18n/public-locales";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import { kompisWebPlanStartHref } from "@/lib/marketing/kompis-web-sales/plan-cta";
+import KompisWebSalesFinalPromo from "./KompisWebSalesFinalPromo";
 import "./kompis-web-sales.css";
 
 /** Approved Buddy Web / Platform Kompis mark — not legacy first-gen avatar. */
@@ -298,13 +299,15 @@ export default function KompisWebSalesPage({
               {labels.hero.titleBefore}{" "}
               <span className="kompis-web-sales-gradient-text">{labels.hero.titleHighlight}</span>
             </h1>
-            <p className="kompis-web-sales-lead">{labels.hero.subtitle}</p>
+            <p className="kompis-web-sales-lead" style={{ marginBottom: closedNotice ? 12 : 32 }}>
+              {labels.hero.subtitle}
+            </p>
             {closedNotice ? (
-              <p className="kompis-web-sales-note" role="status">
+              <p className="kompis-web-sales-note" role="status" style={{ marginBottom: 28 }}>
                 {closedNotice}
               </p>
             ) : null}
-            <div className="kompis-web-sales-cta-row">
+            <div className="kompis-web-sales-cta-row" style={{ marginTop: 4 }}>
               <Link
                 href={registrationHref}
                 className="kompis-web-sales-primary"
@@ -479,6 +482,19 @@ export default function KompisWebSalesPage({
                 </Link>
               </div>
             </article>
+            <article className="kompis-web-sales-demo-card">
+              <h3>{labels.moreProducts.sellerTitle}</h3>
+              <p className="kompis-web-sales-section-lead">{labels.moreProducts.sellerBody}</p>
+              <div className="kompis-web-sales-cta-row" style={{ marginTop: 16 }}>
+                <Link
+                  href={labels.hrefs.becomeSeller}
+                  className="kompis-web-sales-secondary"
+                  {...marketingDataAttr("cta_click", "kompis_web_sales_more_products_seller")}
+                >
+                  {labels.moreProducts.sellerCta}
+                </Link>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -580,7 +596,11 @@ export default function KompisWebSalesPage({
                   <span className="kompis-web-sales-plan-figure-num">{labels.pricing.free.quotaFigure}</span>
                   <span className="kompis-web-sales-plan-figure-unit">{labels.pricing.free.quotaUnit}</span>
                 </p>
-                <p className="kompis-web-sales-plan-price-line">{labels.pricing.free.price}</p>
+                <p className="kompis-web-sales-plan-price-line">
+                  <span className="kompis-web-sales-plan-price-main kompis-web-sales-plan-price-free">
+                    {labels.pricing.free.price}
+                  </span>
+                </p>
                 <ul className="kompis-web-sales-plan-features">
                   {labels.pricing.free.features.map((feature) => (
                     <li key={feature}>
@@ -719,37 +739,12 @@ export default function KompisWebSalesPage({
           </div>
         </section>
 
-        <section className="kompis-web-sales-shell kompis-web-sales-section">
-          <div className="kompis-web-sales-final">
-            <div>
-              <h2>{labels.finalCta.title}</h2>
-              <p>{labels.finalCta.subtitle}</p>
-              <div className="kompis-web-sales-cta-row">
-                <Link
-                  href={registrationHref}
-                  className="kompis-web-sales-primary"
-                  {...marketingDataAttr("cta_click", "kompis_web_sales_final_start_free")}
-                >
-                  {labels.finalCta.primary}
-                </Link>
-                <Link
-                  href={labels.hrefs.contact}
-                  className="kompis-web-sales-cta-quiet"
-                  {...marketingDataAttr("cta_click", "kompis_web_sales_final_contact")}
-                >
-                  {labels.finalCta.secondary}
-                </Link>
-              </div>
-            </div>
-            <Image
-              className="kompis-web-sales-final-mascot"
-              src={HERO_MASCOT}
-              alt=""
-              width={220}
-              height={220}
-            />
-          </div>
-        </section>
+        <KompisWebSalesFinalPromo
+          labels={labels.finalCta}
+          primaryHref={registrationHref}
+          secondaryHref={labels.hrefs.contact}
+          analyticsPrefix="kompis_web_sales_final"
+        />
         {interestPanel ? (
           <section
             className="kompis-web-sales-shell kompis-web-sales-section kompis-web-sales-interest-wrap"

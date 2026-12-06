@@ -22,6 +22,9 @@ export type KompisWebSalesLabels = {
     salesPartnerTitle: string;
     salesPartnerBody: string;
     salesPartnerCta: string;
+    sellerTitle: string;
+    sellerBody: string;
+    sellerCta: string;
   };
   hero: {
     eyebrow: string;
@@ -309,9 +312,15 @@ export function parseKompisWebSalesLabels(
       salesPartnerTitle: asString(moreProducts.salesPartnerTitle, "Sales Partner"),
       salesPartnerBody: asString(
         moreProducts.salesPartnerBody,
-        "Sales Partner helps merchants build their own seller network for their products — separate from Growth Partners.",
+        "Sales Partner helps merchants build their own seller network for their products — separate from the Aipify Seller Program.",
       ),
       salesPartnerCta: asString(moreProducts.salesPartnerCta, "Explore Sales Partner"),
+      sellerTitle: asString(moreProducts.sellerTitle, "Become an Aipify Seller"),
+      sellerBody: asString(
+        moreProducts.sellerBody,
+        "Apply free to represent approved Aipify products and earn commission on qualifying sales.",
+      ),
+      sellerCta: asString(moreProducts.sellerCta, "Apply to become a seller"),
     },
     hero: {
       eyebrow: asString(hero.eyebrow, "Aipify Buddy Web"),
@@ -343,7 +352,7 @@ export function parseKompisWebSalesLabels(
       submit: asString(signupCard.submit, "Create free account"),
       continueHint: asString(
         signupCard.continueHint,
-        "Continues to the real Aipify registration. No card is required for the free answer allowance.",
+        "Continues to Aipify account registration with the details you entered. No card is required for the free answer allowance.",
       ),
       errorRequired: asString(signupCard.errorRequired, "Please fill in all required fields."),
       errorEmail: asString(signupCard.errorEmail, "Enter a valid work email."),
