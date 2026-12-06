@@ -190,23 +190,17 @@ export function resolveConversationIntent(input: {
       if (topic === "platform_agreements") return { kind: "platform_agreements" };
       return { kind: "none" };
     case "app":
-      if (topic === "app_design_pack" || topic === "app_products") {
-        // "how do I activate it" / "where do I find it" after products → design pack when asked
+      if (topic === "app_design_pack") return { kind: "app_design_pack" };
+      if (topic === "app_products") {
         const q = input.message.toLowerCase();
+        // If prior product answer already mentioned Design Pack, route activation/find follow-ups there.
         if (
-          topic === "app_products" &&
-          (/\b(design\s*pack|aktiver|activate)\b/.test(q) ||
-            isContextualFollowUpQuery(input.message))
+          /\bdesign\b/.test(historyCorpus(input.history)) &&
+          /\b(design\s*pack|aktiver|activate|hvor finner|where (do i )?find|where is)\b/.test(q)
         ) {
-          // Prefer design-pack only when history already mentioned it; else keep products.
-          if (topic === "app_design_pack" || /\bdesign\b/.test(historyCorpus(input.history))) {
-            return { kind: "app_design_pack" };
-          }
-          if (/\b(hvor finner|where.*(find|is)|aktiver|activate)\b/.test(q)) {
-            return { kind: "app_products" };
-          }
+          return { kind: "app_design_pack" };
         }
-        return { kind: topic };
+        return { kind: "app_products" };
       }
       return { kind: "none" };
     default:
