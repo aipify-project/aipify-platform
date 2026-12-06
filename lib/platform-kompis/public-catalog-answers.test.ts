@@ -29,7 +29,10 @@ assert.match(pricingNo.answer, /150/);
 
 const seller = buildPublicSellerProgramAnswer("en");
 assert.match(seller.answer, /Aipify Seller/);
-assert.doesNotMatch(seller.answer, /Growth Partners/);
+assert.match(seller.answer, /Growth Partners/);
+assert.ok(seller.actionKeys.includes("public.aipifySeller"));
+assert.doesNotMatch(seller.answer, /\/aipify-seller/);
+assert.ok((pricingEn?.actionKeys ?? []).includes("public.kompisWeb"));
 
 assert.equal(containsUnresolvedTemplatePlaceholders("Hello {planLabel}"), true);
 assert.equal(containsUnresolvedTemplatePlaceholders("Hello world"), false);

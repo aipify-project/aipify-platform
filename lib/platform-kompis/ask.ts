@@ -48,6 +48,13 @@ import {
   isPublicSellerProgramQuery,
 } from "./public-catalog-answers";
 import { buildSellerWorkspaceGuidanceAnswer } from "./seller-workspace-guidance";
+import {
+  buildPublicSellerFollowUpAnswer,
+  isContextualFollowUpQuery,
+  parseBoundedConversationHistory,
+  resolveConversationIntent,
+  type KompisConversationTurn,
+} from "./conversation-context";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -82,6 +89,11 @@ export type PlatformKompisAskInput = {
    * Empty / omitted keeps commercial Core retrieval unchanged.
    */
   knowledgeVideos?: readonly KompisKnowledgeVideo[];
+  /**
+   * Bounded prior turns from the client session — untrusted.
+   * Server validates role/length/count; never uses history as auth or facts.
+   */
+  conversationHistory?: unknown;
 };
 
 export type PlatformKompisAskSource = {
@@ -112,10 +124,13 @@ function resolveAskActions(input: {
   scope: PlatformKompisScope;
   t: Translator;
   actionKeys?: readonly string[];
+  /** When explicit keys are provided, skip query matching to avoid duplicate/noisy actions. */
+  preferActionKeysOnly?: boolean;
 }): KompisResolvedNavigationAction[] {
   const surface = workspaceToNavigationSurface(input.scope.workspace);
+  const hasKeys = Boolean(input.actionKeys && input.actionKeys.length > 0);
   const resolved = resolveKompisNavigationActions({
-    query: input.message,
+    query: hasKeys && input.preferActionKeysOnly !== false ? undefined : input.message,
     actionKeys: input.actionKeys,
     surface,
     audiences: input.scope.audiences,
@@ -123,6 +138,17 @@ function resolveAskActions(input: {
     limit: 3,
   });
   return resolved.actions;
+}
+
+function withoutDuplicateSourceHrefs(
+  sources: PlatformKompisAskSource[],
+  actions: KompisResolvedNavigationAction[],
+): PlatformKompisAskSource[] {
+  if (actions.length === 0) return sources;
+  const hrefs = new Set(actions.map((action) => action.href));
+  return sources.map((source) =>
+    source.href && hrefs.has(source.href) ? { ...source, href: undefined } : source,
+  );
 }
 
 function safeInternalHref(value: unknown): string | undefined {
@@ -238,8 +264,21 @@ export async function askPlatformKompis(
       })
     : input.scope.locale;
 
+  const conversationHistory: KompisConversationTurn[] = parseBoundedConversationHistory(
+    input.conversationHistory,
+  );
+  const conversationIntent = resolveConversationIntent({
+    message,
+    history: conversationHistory,
+    workspace: input.scope.workspace,
+    directMatch: null,
+  });
+
   if (platformAdminSurface) {
-    const guidanceIntent = detectPlatformAdminGuidanceIntent(message);
+    let guidanceIntent = detectPlatformAdminGuidanceIntent(message);
+    if (!guidanceIntent && conversationIntent.kind === "platform_agreements") {
+      guidanceIntent = "customer_agreements_licenses";
+    }
     if (guidanceIntent) {
       const guidance = buildPlatformAdminGuidanceAnswer({
         intent: guidanceIntent,
@@ -254,16 +293,18 @@ export async function askPlatformKompis(
               }
             : undefined,
       });
+      const actions = resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: guidance.actionKeys,
+        preferActionKeysOnly: true,
+      });
       return {
         ok: true,
         answer: sanitizeKompisAnswerText(guidance.answer),
-        sources: guidance.sources,
-        actions: resolveAskActions({
-          message,
-          scope: input.scope,
-          t: input.t,
-          actionKeys: guidance.actionKeys,
-        }),
+        sources: withoutDuplicateSourceHrefs(guidance.sources, actions),
+        actions,
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: "high",
@@ -281,9 +322,21 @@ export async function askPlatformKompis(
 
   // Public aipify.ai — never answer from APP tenant subscription corpus.
   if (input.scope.workspace === "public") {
-    if (isPublicKompisWebPricingQuery(message)) {
+    const wantPricing =
+      isPublicKompisWebPricingQuery(message) || conversationIntent.kind === "public_pricing";
+    const wantSeller =
+      isPublicSellerProgramQuery(message) || conversationIntent.kind === "public_seller";
+
+    if (wantPricing) {
       const pricing = buildPublicKompisWebPricingAnswer(answerLocale);
       if (pricing) {
+        const actions = resolveAskActions({
+          message,
+          scope: input.scope,
+          t: input.t,
+          actionKeys: pricing.actionKeys,
+          preferActionKeysOnly: true,
+        });
         return {
           ok: true,
           answer: sanitizeKompisAnswerText(pricing.answer),
@@ -297,12 +350,7 @@ export async function askPlatformKompis(
               kind: "catalog",
             },
           ],
-          actions: resolveAskActions({
-            message,
-            scope: input.scope,
-            t: input.t,
-            actionKeys: pricing.actionKeys,
-          }),
+          actions,
           pageContext: toSafePageContextPayload(pageContext),
           modelRoute,
           confidence: pricing.confidence,
@@ -317,8 +365,28 @@ export async function askPlatformKompis(
         };
       }
     }
-    if (isPublicSellerProgramQuery(message)) {
-      const seller = buildPublicSellerProgramAnswer(answerLocale);
+    if (wantSeller) {
+      const sellerDirect = isPublicSellerProgramQuery(message);
+      const seller = sellerDirect
+        ? buildPublicSellerProgramAnswer(answerLocale)
+        : (() => {
+            const followUp = buildPublicSellerFollowUpAnswer(answerLocale);
+            return {
+              ok: true as const,
+              answer: followUp.answer,
+              confidence: "moderate" as const,
+              sourceId: "aipify-seller-public",
+              sourceLabel: "Aipify Seller",
+              actionKeys: followUp.actionKeys,
+            };
+          })();
+      const actions = resolveAskActions({
+        message,
+        scope: input.scope,
+        t: input.t,
+        actionKeys: seller.actionKeys,
+        preferActionKeysOnly: true,
+      });
       return {
         ok: true,
         answer: sanitizeKompisAnswerText(seller.answer),
@@ -332,12 +400,7 @@ export async function askPlatformKompis(
             kind: "catalog",
           },
         ],
-        actions: resolveAskActions({
-          message,
-          scope: input.scope,
-          t: input.t,
-          actionKeys: seller.actionKeys,
-        }),
+        actions,
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
         confidence: seller.confidence,
@@ -397,7 +460,10 @@ export async function askPlatformKompis(
     }
   }
 
-  if (input.scope.workspace === "app" && isAppDesignPackActivationQuery(message)) {
+  if (
+    input.scope.workspace === "app" &&
+    (isAppDesignPackActivationQuery(message) || conversationIntent.kind === "app_design_pack")
+  ) {
     const designPack = buildAppDesignPackActivationAnswer({ t: input.t });
     return {
       ok: true,
@@ -415,6 +481,7 @@ export async function askPlatformKompis(
         scope: input.scope,
         t: input.t,
         actionKeys: designPack.actionKeys,
+        preferActionKeysOnly: true,
       }),
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
@@ -430,7 +497,10 @@ export async function askPlatformKompis(
     };
   }
 
-  if (input.scope.workspace === "app" && isAppEntitlementProductsQuery(message)) {
+  if (
+    input.scope.workspace === "app" &&
+    (isAppEntitlementProductsQuery(message) || conversationIntent.kind === "app_products")
+  ) {
     if (!input.supabase) {
       return {
         ok: false,
@@ -465,6 +535,7 @@ export async function askPlatformKompis(
           scope: input.scope,
           t: input.t,
           actionKeys: entitlement.actionKeys,
+          preferActionKeysOnly: true,
         }),
         pageContext: toSafePageContextPayload(pageContext),
         modelRoute,
@@ -490,10 +561,32 @@ export async function askPlatformKompis(
         scope: input.scope,
         t: input.t,
         actionKeys: ["subscription"],
+        preferActionKeysOnly: true,
       }),
       pageContext: toSafePageContextPayload(pageContext),
       modelRoute,
       confidence: "medium",
+      usedTool: false,
+      faqEvidenceCount: 0,
+    };
+  }
+
+  // Vague follow-ups without a resolvable prior topic must not hang on Core search.
+  if (
+    (input.scope.workspace === "public" ||
+      input.scope.workspace === "app" ||
+      platformAdminSurface) &&
+    isContextualFollowUpQuery(message) &&
+    conversationIntent.kind === "none"
+  ) {
+    return {
+      ok: true,
+      answer: sanitizeKompisAnswerText(input.t("platform.platformKompis.assistant.unknown")),
+      sources: [],
+      actions: [],
+      pageContext: toSafePageContextPayload(pageContext),
+      modelRoute,
+      confidence: "low",
       usedTool: false,
       faqEvidenceCount: 0,
     };

@@ -111,18 +111,10 @@ export type AppEntitlementProductsAnswer = {
 export function buildAppDesignPackActivationAnswer(input: {
   t: Translator;
 }): AppEntitlementProductsAnswer {
+  // Concise once — no duplicate site-scope note or internal jargon.
   return {
     ok: true,
-    answer: [
-      input.t("platform.platformKompis.assistant.appDesignPackActivation"),
-      "",
-      input.t("platform.platformKompis.assistant.appProductsDesignPackNote"),
-      "",
-      input.t("platform.platformKompis.assistant.appProductsNextStep"),
-    ]
-      .filter(Boolean)
-      .join("\n")
-      .trim(),
+    answer: input.t("platform.platformKompis.assistant.appDesignPackActivation").trim(),
     actionKeys: ["subscription"],
     confidence: "medium",
   };

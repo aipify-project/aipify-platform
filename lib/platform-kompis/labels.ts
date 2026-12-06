@@ -33,6 +33,7 @@ export type PlatformKompisAssistantLabels = {
   duration: string;
   /** Localized page titles for known nav ids (never raw camelCase in UI). */
   pageTitleKnowledgeCenter: string;
+  pageTitlePublic: string;
   assistantSender: string;
   youSender: string;
   copyAnswer: string;
@@ -54,6 +55,8 @@ export type PlatformKompisAssistantLabels = {
   welcomeBodyApp: string;
   welcomeTitlePlatform: string;
   welcomeBodyPlatform: string;
+  welcomeTitlePublic: string;
+  welcomeBodyPublic: string;
   welcomeSuggestionsHintApp: string;
   suggestionThisPage: string;
   suggestionInstallations: string;
@@ -171,6 +174,7 @@ export function buildPlatformKompisAssistantLabels(
     videosUnavailable: t(`${p}.videosUnavailable`),
     duration: t(`${p}.duration`),
     pageTitleKnowledgeCenter: t("platform.nav.knowledgeCenter"),
+    pageTitlePublic: t(`${p}.pageTitlePublic`),
     assistantSender: withName(t(`${p}.assistantSender`), name),
     youSender: t(`${p}.youSender`),
     copyAnswer: t(`${p}.copyAnswer`),
@@ -192,6 +196,8 @@ export function buildPlatformKompisAssistantLabels(
     welcomeBodyApp: t(`${p}.welcomeBodyApp`),
     welcomeTitlePlatform: withName(t(`${p}.welcomeTitlePlatform`), name),
     welcomeBodyPlatform: t(`${p}.welcomeBodyPlatform`),
+    welcomeTitlePublic: withName(t(`${p}.welcomeTitlePublic`), name),
+    welcomeBodyPublic: t(`${p}.welcomeBodyPublic`),
     welcomeSuggestionsHintApp: t(`${p}.welcomeSuggestionsHintApp`),
     suggestionThisPage: t(`${p}.suggestionThisPage`),
     suggestionInstallations: t(`${p}.suggestionInstallations`),
@@ -245,10 +251,11 @@ export function buildPlatformKompisAssistantLabels(
  */
 export function resolvePlatformKompisPageTitle(
   pageId: string,
-  labels: Pick<PlatformKompisAssistantLabels, "pageTitleKnowledgeCenter">,
+  labels: Pick<PlatformKompisAssistantLabels, "pageTitleKnowledgeCenter" | "pageTitlePublic">,
   _titleKey?: string | null,
 ): string {
   if (pageId === "knowledgeCenter") return labels.pageTitleKnowledgeCenter;
+  if (pageId === "public") return labels.pageTitlePublic;
   return pageId
     .replace(/([a-z])([A-Z])/g, "$1 $2")
     .replace(/[_-]+/g, " ")

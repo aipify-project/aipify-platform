@@ -39,7 +39,9 @@ export function isPublicSellerProgramQuery(message: string): boolean {
       q,
     ) ||
     (/\b(seller|selger)\b/.test(q) &&
-      /\b(become|bli|join|how|hvordan|apply|søk)\b/.test(q))
+      /\b(become|bli|join|how|hvordan|apply|søk|ansök|ansøg)\b/.test(q)) ||
+    /\b(hvor søker jeg).*\b(selger|seller)\b/.test(q) ||
+    /\b(hvor søker jeg for å bli selger)\b/.test(q)
   );
 }
 
@@ -60,24 +62,24 @@ export function buildPublicKompisWebPricingAnswer(locale: string): PublicCatalog
         `• Gratis: ${truth.freeAnswerQuota} svar totalt, uten kort.\n` +
         `• Standard: ${truth.paidAnswerQuota.toLocaleString("nb-NO")} svar/mnd — ${truth.paidMonthlyDisplay}/mnd eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}).\n` +
         `• Pro: ${truth.proAnswerQuota.toLocaleString("nb-NO")} svar/mnd — ${truth.proMonthlyDisplay}/mnd eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-        `Se /kompis-web for detaljer. Direkte kasse er ikke aktiv ennå — bruk Start for å registrere interesse.`
+        `Åpne produktsiden for detaljer. Direkte kasse er ikke aktiv ennå — bruk Start for å registrere interesse.`
       : isSv
         ? `${productName} har tre planerade planer (betalning är inte live ännu):\n` +
           `• Gratis: ${truth.freeAnswerQuota} svar totalt, utan kort.\n` +
           `• Standard: ${truth.paidAnswerQuota.toLocaleString("sv-SE")} svar/mån — ${truth.paidMonthlyDisplay}/mån eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}).\n` +
           `• Pro: ${truth.proAnswerQuota.toLocaleString("sv-SE")} svar/mån — ${truth.proMonthlyDisplay}/mån eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-          `Se /kompis-web för detaljer. Direkt kassa är inte aktiv ännu.`
+          `Öppna produktsidan för detaljer. Direkt kassa är inte aktiv ännu — använd Start för att registrera intresse.`
         : isDa
           ? `${productName} har tre planlagte planer (betaling er ikke live endnu):\n` +
             `• Gratis: ${truth.freeAnswerQuota} svar i alt, uden kort.\n` +
             `• Standard: ${truth.paidAnswerQuota.toLocaleString("da-DK")} svar/md. — ${truth.paidMonthlyDisplay}/md. eller ${truth.paidAnnualDisplay}/år (${truth.paidCurrency}).\n` +
             `• Pro: ${truth.proAnswerQuota.toLocaleString("da-DK")} svar/md. — ${truth.proMonthlyDisplay}/md. eller ${truth.proAnnualDisplay}/år (${truth.paidCurrency}).\n` +
-            `Se /kompis-web for detaljer. Direkte kasse er ikke aktiv endnu.`
+            `Åbn produktsiden for detaljer. Direkte kasse er ikke aktiv endnu — brug Start for at registrere interesse.`
           : `${productName} has three planned plans (checkout is not live yet):\n` +
             `• Free: ${truth.freeAnswerQuota} answers in total, no card required.\n` +
             `• Standard: ${truth.paidAnswerQuota.toLocaleString("en-GB")} answers/month — ${truth.paidMonthlyDisplay}/month or ${truth.paidAnnualDisplay}/year (${truth.paidCurrency}).\n` +
             `• Pro: ${truth.proAnswerQuota.toLocaleString("en-GB")} answers/month — ${truth.proMonthlyDisplay}/month or ${truth.proAnnualDisplay}/year (${truth.paidCurrency}).\n` +
-            `See /kompis-web for details. Direct checkout is not active yet — use Start to register interest.`;
+            `Open the product page for details. Direct checkout is not active yet — use Start to register interest.`;
 
     return {
       ok: true,
@@ -85,7 +87,7 @@ export function buildPublicKompisWebPricingAnswer(locale: string): PublicCatalog
       confidence: "high",
       sourceId: "kompis-web-sales-catalog",
       sourceLabel: productName,
-      actionKeys: [],
+      actionKeys: ["public.kompisWeb", "public.start"],
     };
   } catch {
     return null;
@@ -97,12 +99,12 @@ export function buildPublicSellerProgramAnswer(locale: string): PublicCatalogAns
   const isSv = locale === "sv";
   const isDa = locale === "da";
   const answer = isNo
-    ? "Aipify Seller er Aipify sitt eget selgerprogram. Du kan søke, fullføre opplæring og sertifisering, dele godkjente salgslenker og tjene provisjon på kvalifiserte betalte produktsalg — ikke på gratisplaner. Se /aipify-seller for stegene."
+    ? "Aipify Seller er Aipify sitt eget selgerprogram. Du kan søke via Growth Partners, fullføre opplæring og sertifisering, dele godkjente salgslenker og tjene provisjon på kvalifiserte betalte produktsalg — ikke på gratisplaner. Bruk handlingen nedenfor for å åpne søknaden."
     : isSv
-      ? "Aipify Seller är Aipifys eget säljarprogram. Du kan ansöka, genomföra utbildning och certifiering, dela godkända säljlänkar och tjäna provision på kvalificerade betalda produktsälj — inte på gratisplaner. Se /aipify-seller."
+      ? "Aipify Seller är Aipifys eget säljarprogram. Du kan ansöka via Growth Partners, genomföra utbildning och certifiering, dela godkända säljlänkar och tjäna provision på kvalificerade betalda produktsälj — inte på gratisplaner. Använd åtgärden nedan för att öppna ansökan."
       : isDa
-        ? "Aipify Seller er Aipifys eget sælgerprogram. Du kan ansøge, gennemføre træning og certificering, dele godkendte salgslinks og tjene provision på kvalificerede betalte produktsalg — ikke på gratisplaner. Se /aipify-seller."
-        : "Aipify Seller is Aipify’s own seller program. You can apply, complete training and certification, share approved sales links, and earn commission on qualified paid product sales — never on free plans. See /aipify-seller for the steps.";
+        ? "Aipify Seller er Aipifys eget sælgerprogram. Du kan ansøge via Growth Partners, gennemføre træning og certificering, dele godkendte salgslinks og tjene provision på kvalificerede betalte produktsalg — ikke på gratisplaner. Brug handlingen nedenfor for at åbne ansøgningen."
+        : "Aipify Seller is Aipify’s own seller program. You can apply via Growth Partners, complete training and certification, share approved sales links, and earn commission on qualified paid product sales — never on free plans. Use the action below to open the application.";
 
   return {
     ok: true,
@@ -110,6 +112,6 @@ export function buildPublicSellerProgramAnswer(locale: string): PublicCatalogAns
     confidence: "moderate",
     sourceId: "aipify-seller-public",
     sourceLabel: "Aipify Seller",
-    actionKeys: [],
+    actionKeys: ["public.aipifySeller", "public.start"],
   };
 }

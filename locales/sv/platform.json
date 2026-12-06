@@ -10604,12 +10604,18 @@
       "appProductsPlanUnverified": "Jag kunde inte verifiera avtalsnamnet från Core för den här sessionen.",
       "appProductsOwnedUnverified": "Ägda produkter kunde inte verifieras från Core just nu — detta är otillgängligt, inte en bekräftad tom katalog.",
       "appProductsAvailableUnverified": "Köp-/aktiveringsalternativ kunde inte verifieras från Core just nu.",
-      "appDesignPackActivation": "Design Pack-aktivering är webbplatsspecifik: du behöver en aktiv Kompis Web-webbplats och tilldelning per webbplats. Kommersiell checkout för Design Pack är inte bekräftad som operativ ännu — öppna Fakturering/Moduler och Website Kompis Design Studio för webbplatsen du hanterar. Jag uppger inte ägarskap eller priser utan Core-bevis.",
+      "appDesignPackActivation": "Design Pack aktiveras per webbplats: du behöver en aktiv Kompis Web-webbplats och en webbplatsbehörighet. Öppna Abonnemang eller Moduler för att kontrollera åtkomst, och sedan Website Kompis Design Studio för webbplatsen du hanterar. Köp av Design Pack är inte bekräftat live ännu — jag anger inte ägarskap eller priser.",
       "suggestionPublicSellerBecome": "Hur blir jag säljare för Aipify?",
       "suggestionPublicSellerFree": "Är det gratis att bli säljare?",
       "suggestionPublicSellerProducts": "Vilka produkter kan jag sälja?",
       "suggestionPublicSellerCommission": "Hur fungerar provisionen?",
-      "suggestionPublicSellerTools": "Vilka säljverktyg får jag?"
+      "suggestionPublicSellerTools": "Vilka säljverktyg får jag?",
+      "pageTitlePublic": "Hem",
+      "welcomeTitlePublic": "Hej, jag heter {name}.",
+      "welcomeBodyPublic": "Jag hjälper dig med produkter, priser och att bli Aipify Seller.",
+      "actionPublicAipifySeller": "Ansök till Aipify Seller",
+      "actionPublicStart": "Starta gratis registrering",
+      "actionPublicKompisWeb": "Kompis Web produktsida"
     },
     "hub": {
       "title": "Plattform {name}",
