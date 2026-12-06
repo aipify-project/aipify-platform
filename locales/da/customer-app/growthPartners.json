@@ -1152,7 +1152,7 @@
       "fullPreviewBanner": "Operatørforhåndsvisning — samme offentlige skabelon. Ikke offentliggjort. Indsendelse forbliver deaktiveret.",
       "fullPreviewUnavailable": "Forhåndsvisning er utilgængelig. Åbn rekrutteringseditoren og vælg fuld sideforhåndsvisning igen.",
       "fullPreviewBack": "Tilbage til editor",
-      "gateDiagnosis": "Gem og Offentliggør forbliver lukket, indtil Agent 4 aktiverer kladdelagring og offentliggørelse for din organisation.",
+      "gateDiagnosis": "Gem og Offentliggør åbner, når kladde-lagring for rekruttering er autoriseret for din organisation. Hvis de stadig er lukket efter opdatering, kontakt Aipify support.",
       "sellerPortalTitle": "Sælgerlogin",
       "sellerPortalBody": "Godkendte sælgere logger ind via det delte Aipify-arbejdsområde — ikke en separat portal.",
       "sellerPortalCopy": "Kopiér loginlink",
@@ -1167,7 +1167,11 @@
       "publicApplyBlocked": "Offentlige ansøgninger er endnu ikke åbne for dette program.",
       "publicApplyInvalid": "Indtast et gyldigt navn og e-mail.",
       "publicApplyDuplicate": "En ansøgning med denne e-mail afventer allerede.",
-      "publicApplyRetry": "Noget uventet skete. Prøv igen."
+      "publicApplyRetry": "Noget uventet skete. Prøv igen.",
+      "slugLockedHint": "Denne offentlige adresse er permanent efter offentliggørelse. Eksisterende ansøgninger og delte links fortsætter med at virke.",
+      "published": "Rekrutteringssiden er offentliggjort. Det offentlige link bruger den samme permanente adresse.",
+      "gateReady": "Kladde-lagring er tilgængelig. Gem dine ændringer, og offentliggør når du er klar.",
+      "publicUrlLabel": "Offentlig side"
     },
     "overview": {
       "setupRecruitment": "Rekrutteringsside",

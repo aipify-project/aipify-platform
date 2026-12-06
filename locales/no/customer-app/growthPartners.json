@@ -1152,7 +1152,7 @@
       "fullPreviewBanner": "Operatørforhåndsvisning — samme offentlige mal. Ikke publisert. Innsending forblir deaktivert.",
       "fullPreviewUnavailable": "Forhåndsvisning er utilgjengelig. Åpne rekrutteringseditoren og velg full sideforhåndsvisning på nytt.",
       "fullPreviewBack": "Tilbake til editor",
-      "gateDiagnosis": "Lagre og Publiser forblir stengt til Agent 4 aktiverer utkastlagring og publisering for organisasjonen din.",
+      "gateDiagnosis": "Lagre og Publiser åpner når utkastlagring for rekruttering er autorisert for organisasjonen din. Hvis de fortsatt er stengt etter oppfriskning, kontakt Aipify support.",
       "sellerPortalTitle": "Selgerinnlogging",
       "sellerPortalBody": "Godkjente selgere logger inn via det delte Aipify-arbeidsområdet — ikke en separat portal.",
       "sellerPortalCopy": "Kopier innloggingslenke",
@@ -1167,7 +1167,11 @@
       "publicApplyBlocked": "Offentlige søknader er ikke åpne for dette programmet ennå.",
       "publicApplyInvalid": "Skriv inn gyldig navn og e-post.",
       "publicApplyDuplicate": "En søknad med denne e-posten er allerede under behandling.",
-      "publicApplyRetry": "Noe uventet skjedde. Prøv igjen."
+      "publicApplyRetry": "Noe uventet skjedde. Prøv igjen.",
+      "slugLockedHint": "Denne offentlige adressen er permanent etter publisering. Eksisterende søknader og delte lenker fortsetter å fungere.",
+      "published": "Rekrutteringssiden er publisert. Den offentlige lenken bruker samme permanente adresse.",
+      "gateReady": "Utkastlagring er tilgjengelig. Lagre endringene, og publiser når du er klar.",
+      "publicUrlLabel": "Offentlig side"
     },
     "overview": {
       "setupRecruitment": "Rekrutteringsside",

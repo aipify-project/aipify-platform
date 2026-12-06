@@ -1171,7 +1171,7 @@
       "fullPreviewBanner": "Operator preview — same public template. Not published. Registration submit stays disabled.",
       "fullPreviewUnavailable": "Preview content is unavailable. Open the recruitment editor and choose full-page preview again.",
       "fullPreviewBack": "Back to editor",
-      "gateDiagnosis": "Save and Publish stay closed until Agent 4 activates recruitment draft writes and publish for your organization (RECRUITMENT_LANDING_WRITES_ACTIVATED / PUBLISH_ACTIVATED).",
+      "gateDiagnosis": "Save and Publish open when recruitment draft storage is authorized for your organization. If they stay closed after refresh, contact Aipify support.",
       "sellerPortalTitle": "Seller sign-in",
       "sellerPortalBody": "Approved sellers sign in through the shared Aipify workspace — not a separate portal.",
       "sellerPortalCopy": "Copy sign-in link",
@@ -1186,7 +1186,11 @@
       "publicApplyBlocked": "Public applications are not open for this program yet.",
       "publicApplyInvalid": "Enter a valid name and email.",
       "publicApplyDuplicate": "An application with this email is already pending.",
-      "publicApplyRetry": "Something unexpected happened. Please try again."
+      "publicApplyRetry": "Something unexpected happened. Please try again.",
+      "slugLockedHint": "This public address is permanent after publishing. Existing applications and shared links keep working.",
+      "published": "Recruitment page published. The public link uses the same permanent address.",
+      "gateReady": "Draft storage is available. Save your changes, then publish when ready.",
+      "publicUrlLabel": "Public page"
     },
     "overview": {
       "setupRecruitment": "Recruitment page",

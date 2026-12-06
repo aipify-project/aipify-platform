@@ -15,8 +15,6 @@ import {
 } from "@/components/app/sales-partner-commercial/settings/SalesPartnerSettingsChrome";
 import {
   defaultRecruitmentLandingDraft,
-  RECRUITMENT_LANDING_PUBLISH_ACTIVATED,
-  RECRUITMENT_LANDING_WRITES_ACTIVATED,
   validateRecruitmentLandingDraft,
   type RecruitmentLandingDraft,
 } from "@/lib/sales-partner-commercial-product/recruitment-landing";
@@ -83,6 +81,12 @@ export function SalesPartnerRecruitmentSettingsPanel({
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
   const [notice, setNotice] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  /** Server-resolved writer gates — never import compile-time env constants into this client panel. */
+  const [writesActivated, setWritesActivated] = useState(false);
+  const [publishActivated, setPublishActivated] = useState(false);
+  const [capabilitiesLoaded, setCapabilitiesLoaded] = useState(false);
+  const slugLocked = draft.status === "published" && Boolean(draft.slugCandidate?.trim());
 
   useEffect(() => {
     let cancelled = false;
@@ -97,12 +101,21 @@ export function SalesPartnerRecruitmentSettingsPanel({
           organizationName?: string;
           localeVersions?: RecruitmentLocaleVersionMap;
           contentLocale?: Locale;
+          writesActivated?: boolean;
+          publishActivated?: boolean;
         } | null;
         if (cancelled) return;
+        setWritesActivated(Boolean(data?.writesActivated));
+        setPublishActivated(Boolean(data?.publishActivated));
+        setCapabilitiesLoaded(true);
         const base = defaultRecruitmentLandingDraft(
           data?.organizationName ?? organizationName,
         );
         const landing = data?.landing ? { ...base, ...data.landing } : base;
+        // Prepopulate identity only when Core has no saved value.
+        if (!String(landing.companyDisplayName ?? "").trim() && organizationName?.trim()) {
+          landing.companyDisplayName = organizationName.trim();
+        }
         setDraft(landing);
         const initialLocale =
           data?.contentLocale && isCustomerActiveLocale(data.contentLocale)
@@ -120,7 +133,10 @@ export function SalesPartnerRecruitmentSettingsPanel({
           RECRUITMENT_EDITABLE_LOCALES.filter((loc) => map[loc] != null || loc === initialLocale),
         );
       } catch {
-        if (!cancelled) setNotice(labels.retry);
+        if (!cancelled) {
+          setCapabilitiesLoaded(true);
+          setNotice(labels.retry);
+        }
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -218,27 +234,34 @@ export function SalesPartnerRecruitmentSettingsPanel({
     }
   }
 
-  async function onSave() {
-    if (saving) return;
+  async function onSave(): Promise<boolean> {
+    if (saving) return false;
+    if (!writesActivated) {
+      setNotice(labels.recruitmentSaveBlocked);
+      return false;
+    }
     const validated = validateRecruitmentLandingDraft(draft);
     if (!validated.ok) {
       setNotice(labels.recruitmentValidationFailed);
-      return;
+      return false;
     }
     setSaving(true);
     setNotice(null);
     const nextVersions = persistCurrentLocaleIntoMap(validated.value, contentLocale, versions);
     setVersions(nextVersions);
     try {
+      const payload = {
+        ...validated.value,
+        // Permanent URL: never send a changed slug after first publish.
+        slugCandidate: slugLocked ? draft.slugCandidate : validated.value.slugCandidate,
+        contentLocale,
+        localeVersions: nextVersions,
+      };
       const res = await fetch("/api/app/sales-partner/recruitment", {
         method: "PATCH",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...validated.value,
-          contentLocale,
-          localeVersions: nextVersions,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = (await res.json().catch(() => null)) as {
         saved?: boolean;
@@ -246,10 +269,17 @@ export function SalesPartnerRecruitmentSettingsPanel({
         notice?: string;
         error?: string;
         writesActivated?: boolean;
+        landing?: Partial<RecruitmentLandingDraft>;
       } | null;
+      if (typeof data?.writesActivated === "boolean") {
+        setWritesActivated(data.writesActivated);
+      }
       if (data?.saved === true && data?.persisted === true) {
+        if (data.landing) {
+          setDraft((prev) => ({ ...prev, ...data.landing }));
+        }
         setNotice(labels.recruitmentSaved);
-        return;
+        return true;
       }
       if (
         data?.writesActivated === false ||
@@ -257,12 +287,86 @@ export function SalesPartnerRecruitmentSettingsPanel({
         data?.notice === "recruitment_core_writer_pending"
       ) {
         setNotice(labels.recruitmentSaveBlocked);
+        return false;
+      }
+      const reason = (data?.error ?? data?.notice ?? "").trim();
+      setNotice(reason ? `${labels.retry} (${reason})` : labels.retry);
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function onPublish() {
+    if (publishing) return;
+    if (!publishActivated || !writesActivated) {
+      setNotice(labels.recruitmentPublishBlocked);
+      return;
+    }
+    const validated = validateRecruitmentLandingDraft(draft);
+    if (!validated.ok) {
+      setNotice(labels.recruitmentValidationFailed);
+      return;
+    }
+    setPublishing(true);
+    setNotice(null);
+    try {
+      // Persist draft first so publish reads authoritative Core state.
+      const saved = await onSave();
+      if (!saved) return;
+      const res = await fetch("/api/app/sales-partner/recruitment/publish", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "publish",
+          confirmation: true,
+          idempotencyKey: crypto.randomUUID(),
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        persisted?: boolean;
+        notice?: string;
+        error?: string;
+        publishActivated?: boolean;
+        writesActivated?: boolean;
+        result?: {
+          landing?: { status?: string; slug?: string; public_path?: string | null };
+        } | null;
+      } | null;
+      if (typeof data?.publishActivated === "boolean") {
+        setPublishActivated(data.publishActivated);
+      }
+      if (typeof data?.writesActivated === "boolean") {
+        setWritesActivated(data.writesActivated);
+      }
+      if (data?.ok === true && data?.persisted === true) {
+        const landing = data.result?.landing;
+        setDraft((prev) => ({
+          ...prev,
+          status: "published",
+          slugCandidate:
+            typeof landing?.slug === "string" && landing.slug.trim()
+              ? landing.slug.trim()
+              : prev.slugCandidate,
+          publicPath:
+            typeof landing?.public_path === "string" ? landing.public_path : prev.publicPath,
+        }));
+        setNotice(labels.recruitmentPublished);
+        return;
+      }
+      if (
+        data?.notice === "recruitment_publish_not_activated" ||
+        data?.publishActivated === false
+      ) {
+        setNotice(labels.recruitmentPublishBlocked);
         return;
       }
       const reason = (data?.error ?? data?.notice ?? "").trim();
       setNotice(reason ? `${labels.retry} (${reason})` : labels.retry);
     } finally {
-      setSaving(false);
+      setPublishing(false);
     }
   }
 
@@ -390,11 +494,15 @@ export function SalesPartnerRecruitmentSettingsPanel({
           description={labels.recruitmentFixedHeroNote}
           icon={LayoutTemplate}
           statusLabel={
-            RECRUITMENT_LANDING_WRITES_ACTIVATED
+            !capabilitiesLoaded
               ? labels.settingsBadgeDraft
-              : labels.settingsBadgeRequiresActivation
+              : writesActivated
+                ? labels.settingsBadgeDraft
+                : labels.settingsBadgeRequiresActivation
           }
-          statusKind={RECRUITMENT_LANDING_WRITES_ACTIVATED ? "waiting" : "restricted"}
+          statusKind={
+            !capabilitiesLoaded ? "waiting" : writesActivated ? "waiting" : "restricted"
+          }
         >
           <div className="space-y-3">
             {(
@@ -498,12 +606,19 @@ export function SalesPartnerRecruitmentSettingsPanel({
                     {labels.recruitmentSlug}
                   </span>
                   <p className="text-xs text-[color:var(--aipify-text-muted)]">
-                    {labels.recruitmentSlugHint}
+                    {slugLocked
+                      ? labels.recruitmentSlugLockedHint
+                      : labels.recruitmentSlugHint}
                   </p>
                   <input
                     value={draft.slugCandidate}
-                    onChange={(e) => patch("slugCandidate", e.target.value)}
-                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+                    onChange={(e) => {
+                      if (slugLocked) return;
+                      patch("slugCandidate", e.target.value);
+                    }}
+                    readOnly={slugLocked}
+                    aria-readonly={slugLocked}
+                    className="w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2 read-only:bg-[color:var(--aipify-surface-muted,#f5f5f4)]"
                   />
                 </label>
               ) : null}
@@ -513,14 +628,18 @@ export function SalesPartnerRecruitmentSettingsPanel({
           <SettingsActionFooter
             note={
               notice ??
-              (!RECRUITMENT_LANDING_WRITES_ACTIVATED
-                ? labels.recruitmentSaveBlocked
-                : labels.recruitmentGateDiagnosis)
+              (!capabilitiesLoaded
+                ? null
+                : !writesActivated
+                  ? labels.recruitmentSaveBlocked
+                  : draft.publicPath
+                    ? `${labels.recruitmentPublicUrlLabel}: ${draft.publicPath}`
+                    : labels.recruitmentGateReady)
             }
           >
             <button
               type="button"
-              disabled={saving || !RECRUITMENT_LANDING_WRITES_ACTIVATED}
+              disabled={saving || publishing || !writesActivated}
               onClick={() => void onSave()}
               className="inline-flex min-h-9 items-center justify-center rounded-[10px] bg-[var(--app-primary)] px-4 text-sm font-medium text-white shadow-sm disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
             >
@@ -528,9 +647,12 @@ export function SalesPartnerRecruitmentSettingsPanel({
             </button>
             <button
               type="button"
-              disabled={!RECRUITMENT_LANDING_PUBLISH_ACTIVATED}
+              disabled={saving || publishing || !publishActivated || !writesActivated}
+              onClick={() => void onPublish()}
               className="inline-flex min-h-9 items-center justify-center rounded-[10px] border border-[color:var(--aipify-border)] px-4 text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-              title={labels.recruitmentPublishBlocked}
+              title={
+                !publishActivated ? labels.recruitmentPublishBlocked : labels.recruitmentPublish
+              }
             >
               {labels.recruitmentPublish}
             </button>
