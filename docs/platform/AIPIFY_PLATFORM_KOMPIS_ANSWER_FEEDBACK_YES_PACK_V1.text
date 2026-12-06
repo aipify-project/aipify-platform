@@ -1,25 +1,62 @@
-AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_YES_PACK_V1
-Date: 2026-12-05
-Agent: 5
-Status: SEALED DRAFT — AWAITING OWNER YES — DO NOT APPLY
-Scope: Platform Admin Kompis answer feedback persistence only
+AIPIFY — YES PACK (SEALED DRAFT — NOT APPLIED)
+TITLE: Platform Kompis answer feedback persistence V1
+EXACT_OWNER_YES_TOKEN: YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1
+STATUS: AWAITING OWNER YES · SQL_APPLIED=false
+AGENT: 2
+DATE: 2026-12-06
 
-Exact YES token (not active until owner issues YES):
-YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1_AUEDUGIH_THEN_QBCQOIX
+## Purpose
+Enable Platform Admin / Platform Support Kompis thumbs feedback persistence via
+`platform_kompis_answer_feedback` + `record_platform_kompis_answer_feedback`.
 
-Required env gates when apply is authorized:
-AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_STAGING_EXECUTE=1
-AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_STAGING_OBSERVED_PROJECT_REF=auedugihkduoaikfusqe
+APP authenticated Kompis reuses existing Core `record_companion_answer_feedback`
+through `/api/aipify/companion/answer-feedback` — no parallel APP feedback table.
 
-Purpose:
-Create Platform-operator-scoped feedback storage for thumbs-up/down on
-authenticated Platform Admin Kompis answers. Must not write into
-companion_answer_feedback (APP tenant) or website_kompis_answer_feedback.
+Must NOT write:
+- companion_answer_feedback from Platform Admin path
+- website_kompis_answer_feedback (customer public chain)
 
 Until YES is applied:
-/api/platform-kompis/answer-feedback returns persistence=disabled with honest UI copy.
-Copy answer remains available. No fake recorded=true.
+`/api/platform-kompis/answer-feedback` returns persistence=disabled with honest UI.
+Copy remains available. No fake recorded=true.
 
-SQL candidate: to be authored Staging-first with SHA256 + rollback before apply.
-No Production apply without Staging PASS and separate Production YES.
-No Global Analytics. No customer Kompis feedback contract changes.
+## Exact YES token
+YES_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1
+
+Optional:
+  environment=staging_first
+  staging_project=auedugihkduoaikfusqe
+  production_project=qbcqoixhrvhnuwphefvw
+  sha256_forward=c91045a8d1fe092ea2724880a6f572b26c0adfce43d9ec54a2882846661c1cc0
+  sha256_rollback=2d72c01882ca687a87c3b29a01baadcf5454f5eeeb0a4c89849812b8fcea10f5
+  sha256_verify=525ed865f3b479d78e51bb8f41ffb9265a1be5f079d5e614669feda33466572d
+
+## Candidates (SHA256)
+```
+c91045a8d1fe092ea2724880a6f572b26c0adfce43d9ec54a2882846661c1cc0  docs/platform/sql-candidates/20261206020000_platform_kompis_answer_feedback_v1.sql
+2d72c01882ca687a87c3b29a01baadcf5454f5eeeb0a4c89849812b8fcea10f5  docs/platform/sql-candidates/20261206020000_platform_kompis_answer_feedback_v1_rollback.sql
+525ed865f3b479d78e51bb8f41ffb9265a1be5f079d5e614669feda33466572d  docs/platform/sql-candidates/20261206020000_platform_kompis_answer_feedback_v1_verify.sql
+```
+
+Ledger: docs/platform/sql-candidates/AIPIFY_PLATFORM_KOMPIS_ANSWER_FEEDBACK_V1.sha256.txt
+
+## Dependency order
+1. Staging apply forward → verify
+2. Wire route to RPC only after Staging PASS (separate code follow-up if needed)
+3. Separate Production YES after Staging PASS — never Production-first
+
+## Rollback
+Apply rollback candidate: drop RPC write path; retain table history unless owner
+explicitly authorizes destructive drop.
+
+## Explicit non-authority
+- No SQL apply without exact YES token
+- No Production apply without Staging PASS + separate Production YES
+- No Website Kompis / customer chain changes
+- No paid API usage
+- No Global Analytics training from votes
+
+## Immutable commit
+f54f093b6e11eae524f4c1fd7fa678372c3d8c7f
+
+END OF YES PACK.
