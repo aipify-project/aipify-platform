@@ -1,0 +1,87 @@
+{
+  "token": "YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1",
+  "target": "qbcqoixhrvhnuwphefvw",
+  "immutable_commit": "10f95b1221640644862872cb1837acb6840db8b8",
+  "PRODUCTION_SQL_APPLIED": true,
+  "ingestion_enabled": false,
+  "activation": false,
+  "results": [
+    {
+      "id": "TARGET",
+      "status": "PASS",
+      "detail": "qbcqoixhrvhnuwphefvw"
+    },
+    {
+      "id": "IMMUTABLE_COMMIT",
+      "status": "PASS",
+      "detail": "10f95b1221640644862872cb1837acb6840db8b8"
+    },
+    {
+      "id": "SHA256_FORWARD",
+      "status": "PASS",
+      "detail": "6f8a5bb2e05a08892f7e7299ca9fbf92961e582ddfd22ff76c0c2f62cbaabef5"
+    },
+    {
+      "id": "SHA256_ROLLBACK",
+      "status": "PASS",
+      "detail": "65eda99179815ad34be1011520935b6d42398ab6bcbf046ab6c0f76ab5f299b8"
+    },
+    {
+      "id": "SHA256_VERIFY",
+      "status": "PASS",
+      "detail": "15bf0426282db67408dfa30bced1635e8622f8f9ee45060160efa4d711f42bd1"
+    },
+    {
+      "id": "SCHEMA_COMPATIBILITY",
+      "status": "PASS",
+      "detail": "{\"get_rpc\":true,\"admin_helper\":true,\"build_services\":true,\"derive_status\":true,\"incidents\":true,\"alerts\":true,\"deployments\":true,\"audit_logs\":true,\"telemetry_settings_pre\":false}"
+    },
+    {
+      "id": "FORWARD_APPLY",
+      "status": "PASS",
+      "detail": "applied once"
+    },
+    {
+      "id": "VERIFY_ARTIFACT",
+      "status": "PASS",
+      "detail": "[{\"uptime_sample_count\":0,\"observation_count\":0,\"open_incident_count\":0}]"
+    },
+    {
+      "id": "INGESTION_ENABLED_FALSE",
+      "status": "PASS",
+      "detail": "{\"ingestion_enabled\":false,\"uptime_window_hours\":24,\"uptime_min_sample_coverage_pct\":\"50.00\"}"
+    },
+    {
+      "id": "SCHEMA_RPCS_PRESENT",
+      "status": "PASS",
+      "detail": "{\"settings\":true,\"samples\":true,\"observations\":true,\"ingest_uptime\":true,\"ingest_obs\":true,\"ingest_deploy\":true,\"compute_uptime\":true,\"get_rpc\":true}"
+    },
+    {
+      "id": "RLS_AND_GRANTS",
+      "status": "PASS",
+      "detail": "{\"anon_uptime_select\":false,\"auth_uptime_select\":false,\"anon_obs_select\":false,\"auth_obs_select\":false,\"anon_settings_select\":false,\"anon_ingest_exec\":false,\"uptime_rls\":true}"
+    },
+    {
+      "id": "UPTIME_NULL_WHEN_UNMEASURED",
+      "status": "PASS",
+      "detail": "{\"uptime_samples\":0,\"observations\":0,\"open_incidents\":0,\"computed_uptime\":null}"
+    },
+    {
+      "id": "SERVICES_NO_FABRICATED_GREEN",
+      "status": "PASS",
+      "detail": "[{\"key\":\"authentication\",\"label\":\"Authentication services\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"database\",\"label\":\"Database connectivity\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"email_delivery\",\"label\":\"Email delivery systems\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"payment_infrastructure\",\"label\":\"Payment infrastructure\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"background_jobs\",\"label\":\"Background jobs\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"file_storage\",\"label\":\"File storage services\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"marketplace_services\",\"label\":\"Marketplace services\",\"status\":\"unknown\",\"checked_at\":null},{\"key\":\"notification_services\",\"label\":\"Notification services\",\"status\":\"unknown\",\"checked_at\":null}]"
+    },
+    {
+      "id": "GET_RPC_STILL_REQUIRES_ADMIN",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Not authorized\\nCONTEXT:  PL/pgSQL function _phoc256_require_platform_health_admin() line 4 at RAISE\\nSQL statement \\\"SELECT public._phoc256_require_platform_health_admin()\\\"\\nPL/pgSQL function get_platform_health_operations_center() "
+    },
+    {
+      "id": "INGEST_BLOCKED_WHILE_DISABLED",
+      "status": "PASS",
+      "detail": "SQL HTTP 400: {\"message\":\"Failed to run sql query: ERROR:  P0001: Not authorized\\nCONTEXT:  PL/pgSQL function _phoc256_require_platform_health_admin() line 4 at RAISE\\nSQL statement \\\"SELECT public._phoc256_require_platform_health_admin()\\\"\\nPL/pgSQL function _phoc_telemetry_require_ingest_allowed() line 5 at PERFORM\\nSQL statement \\\"SELECT public._phoc_telemetry_require_ingest_allowed()\\\"\\nPL/pgS"
+    }
+  ],
+  "failed_count": 0,
+  "functional": "PASS"
+}

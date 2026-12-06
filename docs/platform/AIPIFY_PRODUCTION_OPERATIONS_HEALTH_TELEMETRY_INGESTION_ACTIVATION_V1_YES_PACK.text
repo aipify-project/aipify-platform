@@ -1,0 +1,46 @@
+AIPIFY — PRODUCTION YES PACK (SEALED — NOT APPLIED)
+TITLE: Operations Health telemetry ingestion activation V1 (Production)
+EXACT_OWNER_YES_TOKEN: YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+ENVIRONMENT: Production only — `qbcqoixhrvhnuwphefvw`
+STATUS: Awaiting exact owner YES · SQL_APPLIED=false
+PREREQUISITE: YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_V1 applied (PRODUCTION_SQL_APPLIED=true, gate OFF)
+
+## Purpose
+Flip `platform_health_telemetry_settings.ingestion_enabled` to true on Production so platform-admin ingest RPCs may accept writes.
+Does NOT by itself register Vercel webhooks, cron probes, secrets, or create synthetic metrics.
+
+## Exact YES token
+YES_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1
+
+Optional:
+  environment=production
+  project=qbcqoixhrvhnuwphefvw
+  sha256_forward=faa955bbcfbb9f416add7783c79357216ad132ce73b6f8def1cf1d2ab442fb15
+  sha256_rollback=1a1c1a3ac4c83a970070ed07784737b85b8e209c9e4c44664f79e51a31f81401
+  sha256_verify=a6965d7998ce9a2b79bbc1587e0fa51feb073d16a81a8c4095087602b02931bb
+  vercel_webhook=SEPARATE_IF_REQUIRED
+  synthetic_metrics=NO
+  pilot=NO
+  page_studio=NO
+
+## Immutable commit
+240f475ecd058586378d0790c65ee4bd5a4072ee
+
+## Candidates (SHA256)
+```
+faa955bbcfbb9f416add7783c79357216ad132ce73b6f8def1cf1d2ab442fb15  docs/platform/sql-candidates/20261206013000_production_operations_health_telemetry_ingestion_activation_v1.sql
+1a1c1a3ac4c83a970070ed07784737b85b8e209c9e4c44664f79e51a31f81401  docs/platform/sql-candidates/20261206013000_production_operations_health_telemetry_ingestion_activation_v1_rollback.sql
+a6965d7998ce9a2b79bbc1587e0fa51feb073d16a81a8c4095087602b02931bb  docs/platform/sql-candidates/20261206013000_production_operations_health_telemetry_ingestion_activation_v1_verify.sql
+```
+
+Ledger: docs/platform/sql-candidates/AIPIFY_PRODUCTION_OPERATIONS_HEALTH_TELEMETRY_INGESTION_ACTIVATION_V1.sha256.txt
+
+## Rollback
+Apply activation rollback → ingestion_enabled=false; history retained.
+
+## Explicit non-authority
+- No apply without exact YES token
+- No synthetic Production metrics
+- No pilot / Page Studio / paid provider signup from this pack
+
+END OF YES PACK.
