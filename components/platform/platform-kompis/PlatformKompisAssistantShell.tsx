@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation";
 import { AipifyCompanionLauncherIcon } from "@/components/branding/AipifyCompanionLauncherIcon";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { AipifyOverlayClasses } from "@/lib/design/overlay-layer";
-import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
+import {
+  resolvePlatformKompisPageTitle,
+  type PlatformKompisAssistantLabels,
+} from "@/lib/platform-kompis/labels";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisPageContext } from "@/lib/platform-kompis/page-context";
 import {
@@ -35,7 +38,7 @@ function resolveKompisPageLabel(
   labels: PlatformKompisAssistantLabels,
   titleKey?: string | null,
 ): string {
-  return labels.resolvePageTitle(titleKey, pageId);
+  return resolvePlatformKompisPageTitle(pageId, labels, titleKey);
 }
 
 function supportHrefForWorkspace(workspace: PlatformKompisWorkspace): string {

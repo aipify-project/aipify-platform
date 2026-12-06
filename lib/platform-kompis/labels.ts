@@ -93,8 +93,6 @@ export type PlatformKompisAssistantLabels = {
   openDeepLink: string;
   suggestedActions: string;
   openAction: string;
-  /** Resolve localized page title from page-context titleKey; never show raw ids. */
-  resolvePageTitle: (titleKey: string | null | undefined, pageId: string) => string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -228,26 +226,23 @@ export function buildPlatformKompisAssistantLabels(
     openDeepLink: t(`${p}.openDeepLink`),
     suggestedActions: t(`${p}.suggestedActions`),
     openAction: t(`${p}.openAction`),
-    resolvePageTitle: (titleKey, pageId) => {
-      if (titleKey) {
-        const translated = t(titleKey);
-        if (
-          translated &&
-          translated !== titleKey &&
-          !translated.startsWith("platform.") &&
-          !translated.startsWith("dashboard.") &&
-          !translated.startsWith("customerApp.")
-        ) {
-          return translated;
-        }
-      }
-      if (pageId === "knowledgeCenter") return t("platform.nav.knowledgeCenter");
-      return pageId
-        .replace(/([a-z])([A-Z])/g, "$1 $2")
-        .replace(/[_-]+/g, " ")
-        .replace(/\b\w/g, (char) => char.toUpperCase());
-    },
   };
+}
+
+/**
+ * Client-safe page title for Kompis context chips.
+ * Must not live on serializable labels props (functions break Client Components).
+ */
+export function resolvePlatformKompisPageTitle(
+  pageId: string,
+  labels: Pick<PlatformKompisAssistantLabels, "pageTitleKnowledgeCenter">,
+  _titleKey?: string | null,
+): string {
+  if (pageId === "knowledgeCenter") return labels.pageTitleKnowledgeCenter;
+  return pageId
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 
 export function buildPlatformKompisHubLabels(
