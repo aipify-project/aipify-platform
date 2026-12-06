@@ -1,0 +1,50 @@
+AIPIFY COMMERCIAL READINESS CONTINUATION V2 — Design Pack site entitlement writer YES PACK
+Agent 1 · 2026-12-06
+Token (not yet granted): YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+Target: Staging Core auedugihkduoaikfusqe ONLY
+Production qbcqoixhrvhnuwphefvw: NOT in scope
+
+================================================================================
+IMMUTABLE ARTIFACTS (commit after push — fill SHA on seal)
+================================================================================
+Forward:
+  docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  SHA256: de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+
+Grants:
+  docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  SHA256: 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+Rollback / recovery (nondestructive to unrelated data):
+  docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_rollback_v1.sql
+  SHA256: 67e791e2ffcaa81229298f6b495be8fffb533124111aed770385a447fe0c84b6
+
+GitHub commit SHA: (set after push of this pack)
+Direct file links (after push):
+  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/<COMMIT>/docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_rollback_v1.sql
+
+================================================================================
+IMPACT
+================================================================================
+Creates site-scoped Design Pack entitlement table + provision/revoke/list RPCs.
+Requires active Kompis Web on tenant; per installation_id; org-wide unlock forbidden.
+Does NOT create Stripe prices, open checkout gates, send email, or touch Public Chain.
+Does NOT authorize YES_DESIGN_PACK_STRIPE_BIND or YES_DESIGN_PACK_CHECKOUT_LIVE.
+
+Apply order (Staging only after exact owner YES):
+  1) forward SQL
+  2) grants SQL
+Verify: list_design_pack_site_entitlements RPC exists; service_role/platform paths per SQL.
+Rollback: apply rollback SQL candidate above.
+
+================================================================================
+DEPENDENCY CHAIN (do not skip)
+================================================================================
+1. YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1  ← this pack
+2. YES_DESIGN_PACK_STRIPE_BIND (separate — one_time 49900 NOK ex VAT)
+3. YES_DESIGN_PACK_CHECKOUT_LIVE (separate — after Staging functional proof)
+4. Production packs only after STAGING_FUNCTIONAL_PASS=true
+
+STOP — awaiting owner YES. No apply without exact token.

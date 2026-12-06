@@ -176,4 +176,35 @@ assert.equal(new Set(skus).size, skus.length, "SKU uniqueness");
 const keys = CANONICAL_PRODUCT_REGISTRY.map((p) => p.productKey);
 assert.equal(new Set(keys).size, keys.length, "productKey uniqueness");
 
+// Core channel applied + no design_pack publish_app → must not invent APP listing.
+const coreEmptyDesign = buildUnifiedCatalog({
+  locale: "en",
+  coreChannelApplied: true,
+  coreProducts: [
+    {
+      id: "csp-web",
+      productKey: "kompis_web",
+      title: "Buddy Web",
+      currency: null,
+      fixedCommissionAmount: null,
+      published: false,
+      publishSale: false,
+      publishApp: true,
+      productType: "subscription",
+      categoryId: "kompis",
+      dependsOnProductKeys: [],
+      updatedAt: null,
+    },
+  ],
+});
+assert.ok(
+  !filterAppStoreProducts(coreEmptyDesign).some((p) => p.productKey === "design_pack"),
+  "Core channel applied without design_pack publish_app must hide Design Pack",
+);
+const dpHidden = coreEmptyDesign.find((p) => p.productKey === "design_pack");
+assert.equal(dpHidden?.app.visibleInStore, false);
+assert.equal(dpHidden?.app.source, "core");
+assert.equal(dpHidden?.purchaseReadiness, "info_only");
+assert.equal(dpHidden?.customerPrice.status, "unavailable");
+
 console.log("unified-catalog.test.ts: ok");

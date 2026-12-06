@@ -1,0 +1,128 @@
+AIPIFY_AGENT1_COMMERCIAL_READINESS_CONTINUATION_V2 — RESULT
+2026-12-06 | Agent 1
+
+================================================================================
+ENVIRONMENT
+================================================================================
+REPO: aipify-project/aipify-platform
+WORKTREE: .worktrees/commercial-readiness-master-v1-agent1-20261206
+BRANCH: agent1/commercial-readiness-master-v1-product-catalog-checkout-20261206
+VERCEL: aipify-platform · team unonight-platform-s-projects
+STAGING CORE: auedugihkduoaikfusqe · PRODUCTION CORE: qbcqoixhrvhnuwphefvw
+PRIOR CHECKOUT WT PRESERVED: global-checkout-account-activation-v1-20261206 @ a4847fd99
+MAIN INTEGRATION: merged origin/main @ 93cc33c43 into branch (merge commit on tip)
+MISMATCH: NONE · aipify.tech: untouched
+
+================================================================================
+STATUS FLAGS
+================================================================================
+CODE_LIVE: false (continuation commit pending merge of PR #923+)
+FUNCTIONAL_OPERATIONAL: false
+STAGING_FUNCTIONAL_PASS: false
+OWNER_QA: pending
+OVERALL_COMPLETE: false
+CHECKOUT_GATES: CLOSED
+
+================================================================================
+EXECUTION A — CATALOG / PRESENTATION (completed this pass)
+================================================================================
+- design_pack remains in CANONICAL_PRODUCT_REGISTRY (kickoff); price unavailable; info_only
+- Core channel honesty: when coreChannelApplied=true without publish_app, Design Pack
+  is NOT listed (unified-catalog.test extended) — registry_fallback cannot bypass Core
+- Agent 2 shared contract shipped:
+  lib/product-catalog/agent2-card-states.ts
+  States: owned | available | published | dependency_required | unavailable | info_only
+  Design Pack: per-site entitlement; org-wide unlock forbidden; purchasable always false
+  until sealed checkout YES
+- Tests PASS: agent2-card-states · unified-catalog · design-pack-v6
+
+Agent 2 ownership boundaries:
+  Agent 1: agent2-card-states · app-storefront-view-model · kompis-design-pack entitlement
+  Agent 2: seller/admin UI consuming those types — no parallel catalog writers
+
+================================================================================
+EXECUTION B — INFRASTRUCTURE (targeted metadata; no redeploy)
+================================================================================
+Canonical checkout E2E runtime: STILL
+  branch agent1/global-checkout-account-activation-master-v1-20261206
+  alias git-agent1-096e7e (unchanged destination for webhook YES)
+Commercial readiness branch is NOT the isolated Stripe/Upstash E2E runtime.
+Do not migrate branch credentials or retarget webhook to commercial-readiness branch.
+
+Upstash metadata (names/ages only; values not revealed) on Preview:
+  UPSTASH_REDIS_REST_URL  · Preview (agent1/global-checkout-…) · ~10h ago
+  UPSTASH_REDIS_REST_TOKEN · Preview (agent1/global-checkout-…) · ~147d ago
+  UPSTASH_REDIS_REST_URL  · shared Preview, Production · ~147d ago
+Age delta is OBSERVED; credential mismatch is NOT proven (owner reported editing both).
+DB ownership aipify.ai vs aipify.tech: still unverified without Console confirmation.
+rate_limit_unavailable previously observed after dpl_8YquWbD… — not re-probed this pass
+  (no confirmed configuration change → no redeploy).
+
+Exact owner GUI action IF connectivity still fails after owner confirms pair in Console:
+  Vercel → aipify-platform → Settings → Environment Variables → Preview →
+  git branch agent1/global-checkout-account-activation-master-v1-20261206 →
+  open UPSTASH_REDIS_REST_TOKEN → paste REST token from the SAME Upstash DB as the
+  branch URL (Upstash Console → that database → REST API) → Save.
+  Do not create a new database. Do not paste secrets into chat.
+  Then reply UPSTASH_PAIR_CONFIRMED=true · UPSTASH_ORG=aipify.ai for ONE Preview redeploy.
+
+Webhook (after Upstash PASS only):
+  YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206
+  Destination-only to existing TEST endpoint “Aipify Staging Stripe Webhook”:
+  https://aipify-platform-git-agent1-096e7e-unonight-platform-s-projects.vercel.app/api/webhooks/stripe
+  + existing Automation Bypass query · preserve signing secret / endpoint id / events
+
+================================================================================
+EXECUTION C — ECONOMIC ACTIVATION (packs only; no apply)
+================================================================================
+Design Pack site writer YES pack sealed (paths + SHA256):
+  docs/platform/AIPIFY_COMMERCIAL_READINESS_CONTINUATION_V2_DESIGN_PACK_SITE_WRITER_YES_PACK.text
+  Forward de5e56ff… · Grants 86601afb… · Rollback 67e791e2…
+Chain: site writer → YES_DESIGN_PACK_STRIPE_BIND → YES_DESIGN_PACK_CHECKOUT_LIVE
+No SQL apply · no Stripe create · no gate open this pass.
+SP Starter price_1Uh2xcJYPkrdM68VKKc4Y2hJ / prod_ViTvt43tRKdImX reused (not recreated).
+Annual amounts: still missing authority — not invented.
+
+================================================================================
+EXECUTION D — SELLER ECONOMICS (safe code/tests)
+================================================================================
+New deterministic lifecycle test:
+  lib/sales-partner-commercial-product/seller-economics-lifecycle.test.ts PASS
+Covers: own-seller month pending→second accrue · annual first · renewal excluded ·
+  refund reclassify · percent blocked in own program · merchant fixed/percent net basis ·
+  refund/chargeback adjustment · settlement contract id · no moneyTransfer.
+Existing merchant-commission-math.test.ts PASS (cited).
+Agent 2: consume commission-settlement-contracts + partner-storefront-view-model.
+Agent 3: existing event keys only — no second email writer.
+UnoNight pilot plan: deferred until Staging checkout green (no live tenant mutation).
+
+================================================================================
+FUNCTIONAL MATRIX
+================================================================================
+Kompis Web
+  Catalog/registry: PASS (planned) · APP Core publish: depends Core · Checkout: BLOCKED
+  Free 150 /start?product=kompis_web&plan=free: PRESERVE (not mutated)
+  Paid Standard/Pro: planned display only — not verified purchasable
+Sales Partner
+  Starter Staging partial: carry-forward evidence · E2E BLOCKED (Upstash/webhook/gates)
+  Other tiers / annual: BLOCKED unbound / no annual invent
+Design Pack
+  Registry + Agent 2 states: PASS (code) · Core publish: BLOCKED · Site writer: YES pack ready
+  Stripe/checkout: BLOCKED · Entitlement owned/wrong-site/dependency: unit PASS
+
+Own-seller commission rules: unit PASS · Staging attributed E2E: NOT_RUN
+Merchant fixed/percent: unit PASS · UI percent blocked · E2E: NOT_RUN
+
+================================================================================
+CONSOLIDATED APPROVALS REMAINING
+================================================================================
+1. UPSTASH_PAIR_CONFIRMED=true · UPSTASH_ORG=aipify.ai (Console+Vercel GUI if still failing)
+2. YES_STRIPE_TEST_STAGING_WEBHOOK_DESTINATION_CORRECTION_V3_20261206 (after Upstash PASS)
+3. YES_STAGING_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1 (this pack)
+4. YES_DESIGN_PACK_STRIPE_BIND
+5. YES_DESIGN_PACK_CHECKOUT_LIVE (+ Staging gate/E2E tokens from prior V3 chain)
+6. Production packs only after STAGING_FUNCTIONAL_PASS=true
+
+Do not re-request already executed Isolation/Catalog-read YESes.
+
+STOP at approval boundary after independent safe work.
