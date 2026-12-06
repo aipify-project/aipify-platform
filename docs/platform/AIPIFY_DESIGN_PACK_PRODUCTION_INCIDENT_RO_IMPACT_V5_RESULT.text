@@ -1,0 +1,71 @@
+AIPIFY DESIGN PACK — PRODUCTION INCIDENT READ-ONLY IMPACT V5
+Agent 1 · 2026-12-06
+Target inspected: qbcqoixhrvhnuwphefvw (Aipify Core Production)
+Mode: READ-ONLY · NO rollback · NO SQL apply · NO Stripe · NO Staging replay
+
+================================================================================
+FINDINGS
+================================================================================
+Schema present (accidental apply):
+  table admin_commercial_site_entitlements · RLS enabled=true
+  RPCs: provision / revoke / list · helpers present
+  Grants: table service_role only (anon/authenticated table privs empty)
+  RPC EXECUTE: authenticated+service_role on public RPCs; helpers service_role only
+  product_key CHECK = design_pack only
+
+Entitlement data:
+  row_count=0 · active_count=0 · design_pack_rows=0
+  → No customer/site premium unlock granted by this incident
+
+Fail-closed controls retained:
+  site provision without confirmation → confirmation_required (prior probe)
+  org-level admin_provision_commercial_entitlement body contains
+    design_pack_site_scope_required (source inspect; no call executed this pass)
+
+Checkout / premium access:
+  COMMERCIAL_RUNTIME_MASTER: liveCheckout=false · purchaseCtaAllowed=false · liveStripeWrites=false
+  Production Vercel has AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED key present (value not decrypted
+  this pass); public checkout branch flag remains Preview-scoped only.
+  Zero active site entitlements ⇒ no unauthorized Design Pack premium theme unlock via this table.
+
+Kompis Web:
+  install table present · website_kompis / kompis_web RPC surfaces present
+  kompis-related public RPC count=123 (surface intact; no destructive DDL observed)
+
+Staging:
+  Prior Staging PASS evidence preserved · no Staging SQL replay this pass
+
+Tool harden (this commit):
+  scripts/supabase-apply-sql.mjs — --project mandatory; allow-list only
+  Staging auedugihkduoaikfusqe | Production qbcqoixhrvhnuwphefvw; unknown ref fail-closed
+  No default Production target
+
+================================================================================
+IMPACT ASSESSMENT
+================================================================================
+Customer impact: NONE observed (empty entitlement table; checkout CTA closed in code).
+Risk residual: schema/RPC surface exists on Production ahead of authorized Production YES;
+  callable by platform-authenticated paths if misused, but confirmation + site-scope +
+  Kompis Web dependency gates remain.
+
+================================================================================
+RECOMMENDATION
+================================================================================
+RETAIN on Production (preferred while retention decision pending), because:
+  1) Zero rows / no premium grants
+  2) Objects match the intended Staging activation package (same SHA256 candidates)
+  3) Rollback would remove a fail-closed empty schema that Staging already verified
+  4) Avoids churn before Product Center / Stripe / checkout YES sequence
+
+Rollback only if owner requires Production schema parity with pre-incident state before
+any further commercial YES — use exact rollback SHA256 67e791e2… under a named
+Production rollback YES (not granted here).
+
+STATUS
+  PRODUCTION_SCHEMA_PRESENT: true
+  PRODUCTION_ENTITLEMENT_ROWS: 0
+  UNAUTHORIZED_PREMIUM_ACCESS: false (evidence)
+  CHECKOUT_CODE_CLOSED: true
+  KOMPIS_WEB_SURFACE_INTACT: true
+  STAGING_PASS_PRESERVED: true
+  SQL_TOOL_HARDENED: true (pending push)

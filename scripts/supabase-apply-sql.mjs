@@ -28,7 +28,11 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const DEFAULT_PROJECT_REF = "qbcqoixhrvhnuwphefvw";
+/** Known Aipify Core refs — fail closed unless --project matches exactly. */
+const ALLOWED_PROJECT_REFS = new Set([
+  "auedugihkduoaikfusqe", // Staging aipify-core-staging
+  "qbcqoixhrvhnuwphefvw", // Production Aipify Core
+]);
 const MIGRATIONS_DIR = path.join(ROOT, "supabase", "migrations");
 
 /** Per-request timeout and retry policy for Management API calls. */
@@ -48,7 +52,27 @@ function argValue(flag) {
 const fromVersion = argValue("--from") || "0";
 const fileArg = argValue("--file");
 const projectArg = argValue("--project");
-const PROJECT_REF = projectArg || DEFAULT_PROJECT_REF;
+
+function resolveProjectRef() {
+  if (!projectArg || !String(projectArg).trim()) {
+    console.error(
+      "Refusing to run: --project <ref> is mandatory (no default Production target).\n" +
+        "Allowed: auedugihkduoaikfusqe (Staging) | qbcqoixhrvhnuwphefvw (Production)"
+    );
+    process.exit(1);
+  }
+  const ref = String(projectArg).trim();
+  if (!ALLOWED_PROJECT_REFS.has(ref)) {
+    console.error(
+      `Refusing to run: unknown --project ${ref} (environment mismatch / fail closed).\n` +
+        "Allowed: auedugihkduoaikfusqe (Staging) | qbcqoixhrvhnuwphefvw (Production)"
+    );
+    process.exit(1);
+  }
+  return ref;
+}
+
+const PROJECT_REF = resolveProjectRef();
 
 function getToken() {
   if (process.env.SUPABASE_ACCESS_TOKEN) {
@@ -325,9 +349,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(
-    `Supabase project: ${PROJECT_REF}${projectArg ? "" : " (default Production — pass --project <ref> to override)"}`
-  );
+  console.log(`Supabase project: ${PROJECT_REF} (explicit --project)`);
 
   switch (command) {
     case "list":
