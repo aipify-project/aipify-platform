@@ -8,7 +8,9 @@ import type { ProductCatalogPurchaseReadiness, UnifiedCatalogProduct } from "./t
 
 export type CatalogCheckoutCta =
   | { kind: "buy"; enabled: false; reason: "checkout_not_live" }
+  | { kind: "buy"; enabled: true }
   | { kind: "upgrade"; enabled: false; reason: "checkout_not_live" }
+  | { kind: "upgrade"; enabled: true }
   | { kind: "open"; href: string }
   | { kind: "contact" }
   | { kind: "info_only" }
