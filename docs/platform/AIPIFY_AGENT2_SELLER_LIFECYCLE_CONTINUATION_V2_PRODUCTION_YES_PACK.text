@@ -1,0 +1,178 @@
+AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2 — PRODUCTION ACTIVATION YES PACK
+Date: 2026-12-06
+Agent: Agent 2
+THIS FILE IS NOT AUTHORIZATION until owner replies with the exact token below.
+EXECUTED=false · No Production mutations until exact YES.
+
+================================================================================
+STAGING CHECKPOINT (ACCEPTED — DO NOT REPLAY)
+================================================================================
+STAGING_FUNCTIONAL_PASS=true (B1–B2 Core) accepted by owner.
+Preserve evidence commit: 9b488a69529b9f32ac806f57c1b4824d615fe666
+  docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_STAGING_EXECUTE_RESULT.text
+Staging Core auedugihkduoaikfusqe:
+  - Public recruitment read/apply SQL APPLIED once (forward SHA below)
+  - Preview flags SET on agent/design-pack-theme-runtime-preview-v14 (both Vercel projects)
+  - B1–B2 journey PASS (configure → publish → anon read → apply → approve → seller access)
+NO Staging SQL replay · NO repeated B1–B2 unless a correction impacts them · NO new recruitment development.
+
+Immutable SQL artifact commit (content SHA256 below):
+  6316c7ba299be9e67713634406243562853d1622
+Code path already on main (ordinary): PR #933 → acfa3d93883277dc3b87cd9579e0669c543d34c0
+
+================================================================================
+PRODUCTION PREFLIGHT (READ-ONLY — 2026-12-06)
+================================================================================
+Executor: hardened supabase-apply-sql.mjs @ cc615eff7 with mandatory --project
+Production identity (Management API):
+  ref/id = qbcqoixhrvhnuwphefvw
+  name   = Aipify Core
+  region = eu-west-1
+  status = ACTIVE_HEALTHY
+
+Verified present on Production (do NOT re-create):
+  tables: sales_partner_recruitment_landings · sales_partner_seller_applications
+  writers: upsert/publish recruitment · list/decide applications · activate seat
+  (Y1–Y9 class objects — do NOT reapply Agent 4 Y1–Y9 SQL)
+
+Verified ABSENT on Production (this pack’s SQL gap):
+  get_public_sales_partner_recruitment_landing
+  submit_public_sales_partner_seller_application
+  → count of these public RPCs = 0
+
+Staging remains auedugihkduoaikfusqe — never target Staging with this token.
+
+================================================================================
+A) PRODUCTION SQL (apply once after YES)
+================================================================================
+Target: qbcqoixhrvhnuwphefvw ONLY
+Command pattern (hardened; no default project):
+  node scripts/supabase-apply-sql.mjs exec --project qbcqoixhrvhnuwphefvw --file <ABS_PATH>
+
+FORWARD (same Staging-proven candidate — no new SQL authoring):
+  File: supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+  SHA256: f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+  GitHub (immutable):
+    https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+  Effects:
+    create get_public_sales_partner_recruitment_landing(text) — EXECUTE anon+authenticated
+    create submit_public_sales_partner_seller_application(...) — EXECUTE anon+authenticated
+    published fields only; no drafts/tenant private data; honeypot+idempotency; no seat on apply
+
+VERIFY (read-only after forward):
+  File: supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+  SHA256: f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
+  Expected: both functions present; anon_exec=true; auth_exec=true;
+            '' → invalid_slug; unknown slug → not_found
+
+ROLLBACK (nondestructive to table rows — drop public functions only):
+  File: supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+  SHA256: 92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
+  Use only on owner instruction after failed verify — never auto-rollback / never replay forward
+
+Apply order: FORWARD once → VERIFY → (owner-directed ROLLBACK only if needed)
+No schema_migrations false-baseline of candidate filenames unless separately approved.
+
+================================================================================
+B) PRODUCTION MERCHANT GATE ACTIVATION (after SQL verify)
+================================================================================
+Vercel team: unonight-platform-s-projects
+Projects: aipify-platform · aipify-platform-iz5z
+Target: Production environment ONLY (not Preview)
+
+Required masters:
+  AIPIFY_CORE_ENV=production          (must already be Production; confirm, do not invent Staging)
+  AIPIFY_PRODUCTION_MERCHANT_GATES=1  (Production master — NEVER set AIPIFY_STAGING_MERCHANT_GATES on Production)
+
+Named gates (compile defaults remain false until these are true):
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED=true
+  RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+  SELLER_APPLICATION_WRITES_ACTIVATED=true
+  SELLER_SEAT_ACTIVATION_ACTIVATED=true
+
+Out of this pack (separate YES if needed):
+  SHARED_MARKETING_* · private storage · Stripe · real email send · Agent 1 economic writers
+
+After flags: one controlled Production redeploy of current green main SHA only
+  (forbidden while shared main-branch build issue is unresolved; no redeploy of failing commits)
+
+================================================================================
+C) OWNER BROWSER QA — UnoNight recruitment & seller registration
+================================================================================
+Scope: Production APP after SQL+flags+green deploy. Owner session required.
+No automated real email · no Stripe · no synthetic Production seed in this pack.
+
+Actors:
+  1) Merchant org owner/admin (UnoNight / authorized Production tenant)
+  2) Prospective seller (public browser / anonymous join)
+  3) Same merchant admin for approve/decline
+
+Paths:
+  Configure/publish: /app/sales-partner → Settings → Recruitment
+  Public join:       /join/sales-partner/{published-slug}
+  Review/decide:     /app/sales-partner → Sellers → Applications
+  Seller access:     /app/sales-partner (seller-scoped workspace after approval/seat)
+
+Expected:
+  B1: save/reload/publish/unpublish; public page shows published fields only; unpublished/invalid fail closed
+  B2: public apply → appears in Applications → Approve grants controlled access path;
+      Decline does not grant; capacity blocks overbook; unauthorized actor denied
+  Visual: seven-locale check on touched surfaces if language switch used; status = icon+text
+
+Report honestly: OWNER_QA PASS | PARTIAL | BLOCKED (session/auth/deploy)
+
+================================================================================
+D) HARD BLOCKERS BEFORE ANY PRODUCTION MUTATION
+================================================================================
+1) Shared main-branch build must be green (Agent 4 owns PR #937/#939 class failure —
+   typecheck: app-entitlement-products.ts · platform-kompis/ask commercialPackages).
+   Agent 2 will not merge or redeploy while Preview/Production builds fail.
+2) Exact owner YES token below (this pack).
+3) Both Vercel Preview checks green on the activation branch/SHA before merge of any
+   activation follow-up; both Production projects SUCCESS before CODE_LIVE claim.
+4) Confirm Production still lacks the two public RPCs immediately before apply
+   (re-run read-only preflight with --project qbcqoixhrvhnuwphefvw).
+
+================================================================================
+E) OUT OF SCOPE
+================================================================================
+- Staging SQL replay / Staging B1–B2 retest (unless correction impacts)
+- New recruitment features / competing public RPCs (Agent 4 consumes Agent 2 contract)
+- Stripe / payouts / real email / marketing storage
+- UnoNight repository or live customer data mutation beyond owner browser QA actions
+- Dependency/lockfile/build-config changes
+
+================================================================================
+OWNER REPLY TOKEN (copy exactly)
+================================================================================
+YES Production Agent2 seller lifecycle continuation V2:
+  target=qbcqoixhrvhnuwphefvw
+  allow=public_recruitment_read_apply_sql,production_merchant_gates,owner_browser_qa
+  staging_replay=NO
+  forward_sha256=f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+  rollback_sha256=92722f88687e7411608fb2a19c3703d7b4589f265da17aff9837be7a535a7d83
+  verify_sha256=f601f004a639342f6e1365e774792347a2581b076f08b1d4c41482031cb785ce
+  immutable_sql_commit=6316c7ba299be9e67713634406243562853d1622
+  staging_evidence_commit=9b488a69529b9f32ac806f57c1b4824d615fe666
+
+After YES (order):
+  1) Wait for green main (Agent 4 shared build fix) — no apply on broken main deploy path
+  2) Reconfirm Production preflight (RPCs still absent)
+  3) Apply FORWARD once → VERIFY on qbcqoixhrvhnuwphefvw
+  4) Set Production gates (section B) on both projects
+  5) Redeploy current green Production SHA once
+  6) Owner browser QA (section C)
+
+PACK_COMMIT: c2176b43c61457ab0bc7d261d857dc8bbdc42d53
+GitHub pack:
+  https://github.com/aipify-project/aipify-platform/blob/c2176b43c61457ab0bc7d261d857dc8bbdc42d53/docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_PRODUCTION_YES_PACK.text
+Forward:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160000_sales_partner_public_recruitment_read_apply_v1.sql
+Rollback:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160001_sales_partner_public_recruitment_read_apply_v1_rollback.sql
+Verify:
+  https://github.com/aipify-project/aipify-platform/blob/6316c7ba299be9e67713634406243562853d1622/supabase/migrations/candidates/20261206160002_sales_partner_public_recruitment_read_apply_v1_verify.sql
+
+EXECUTED=false
+END OF PRODUCTION YES PACK.

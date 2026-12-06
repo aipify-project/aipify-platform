@@ -1,0 +1,79 @@
+AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2 — PRODUCTION EXECUTE RESULT
+Date: 2026-12-06
+Agent: Agent 2
+Owner YES token received (exact match)
+target=qbcqoixhrvhnuwphefvw
+allow=public_recruitment_read_apply_sql,production_merchant_gates,owner_browser_qa
+staging_replay=NO
+
+================================================================================
+PRECONDITIONS
+================================================================================
+Shared main build: origin/main 091d9bb6fedf13188bb2de482443ac618b516ef7
+  Vercel – aipify-platform SUCCESS · Vercel – aipify-platform-iz5z SUCCESS
+Production YES pack: PR #941 · pack commit c2176b43c / stamp 7e17d2a84
+  https://github.com/aipify-project/aipify-platform/blob/7e17d2a84/docs/platform/AIPIFY_AGENT2_SELLER_LIFECYCLE_CONTINUATION_V2_PRODUCTION_YES_PACK.text
+Staging evidence preserved: 9b488a695 · NO Staging SQL replay · NO B1–B2 retest
+Executor: hardened cc615eff7 with --project qbcqoixhrvhnuwphefvw
+
+================================================================================
+SQL
+================================================================================
+Preflight: public_rpc_n=0 (missing — apply required)
+Identity: Aipify Core · qbcqoixhrvhnuwphefvw · ACTIVE_HEALTHY
+Forward SHA256 verified:
+  f2059d58db0383440dd0876f42fe0bf4e586553c3e6c52033404610231210d92
+FORWARD applied ONCE · APPLY_FORWARD_OK
+VERIFY: both RPCs present · anon_exec=true · auth_exec=true
+  get('') → invalid_slug · unknown slug → not_found
+ROLLBACK: not run
+
+================================================================================
+PRODUCTION GATES (both projects · Production target only)
+================================================================================
+AIPIFY_CORE_ENV=production
+AIPIFY_PRODUCTION_MERCHANT_GATES=1
+PUBLIC_RECRUITMENT_APPLY_ACTIVATED=true
+RECRUITMENT_LANDING_WRITES_ACTIVATED=true
+RECRUITMENT_LANDING_PUBLISH_ACTIVATED=true
+SELLER_APPLICATION_WRITES_ACTIVATED=true
+SELLER_SEAT_ACTIVATION_ACTIVATED=true
+AIPIFY_STAGING_MERCHANT_GATES: never set on Production
+Redeploy (gate pickup from green main 091d9bb6f):
+  aipify-platform      dpl_655v7Z25yezfKNMy63Yer8pi2bMv
+  aipify-platform-iz5z dpl_4sD6gC7oPmQQmAmcefTFYb9Q7hZv
+
+================================================================================
+UNONIGHT OWNER BROWSER QA PATH (manual — no automated applications)
+================================================================================
+Prereq: owner Production session · gates live after redeploy READY
+
+1) Merchant configure/publish
+   URL: https://app.aipify.ai/app/sales-partner/settings?tab=recruitment
+   (or current Production APP host) → save → publish → note published slug
+
+2) Public recruitment read + apply (anonymous / second browser)
+   URL: https://aipify.ai/join/sales-partner/{published-slug}
+   Confirm published fields only; submit one real owner-approved test application only if owner chooses
+   (this execute did NOT create UnoNight applications)
+
+3) Admin review/decide
+   URL: https://app.aipify.ai/app/sales-partner (Sellers → Applications)
+   Approve or Decline with capacity visible; decline must not grant access
+
+4) Seller access
+   Approved seller signs in → /app/sales-partner seller-scoped workspace
+
+Report: OWNER_QA PASS | PARTIAL | BLOCKED
+
+================================================================================
+STATUS
+================================================================================
+Production SQL: APPLIED
+Production gates: SET
+STAGING_FUNCTIONAL_PASS: true (preserved)
+OWNER_QA: PENDING (owner browser path above)
+OVERALL_COMPLETE: false until owner QA
+No Stripe · No real email automation · No Staging replay
+
+END OF PRODUCTION EXECUTE RESULT.
